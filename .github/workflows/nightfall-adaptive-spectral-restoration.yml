@@ -634,7 +634,7 @@ jobs:
           path: .asr-cache/V4Quadratic
           key: ${{ runner.os }}-nightfall-asr-v41-V4Quadratic-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean') }}
       - name: Restore certified Corollaries dependency object
-        id: cache-weighted
+        id: cache-corollaries
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: .asr-cache/Corollaries
@@ -650,7 +650,7 @@ jobs:
           cache="$GITHUB_WORKSPACE/.asr-cache/Corollaries"
           obj=/tmp/mathlib4/.lake/build/lib/lean
           mkdir -p "$cache"
-          if [ "${{ steps.cache-weighted.outputs.cache-hit }}" = true ]; then
+          if [ "${{ steps.cache-corollaries.outputs.cache-hit }}" = true ]; then
             (cd "$cache" && sha256sum -c SHA256SUMS)
             cp "$cache"/"$M".* "$obj/"
           else
@@ -662,7 +662,7 @@ jobs:
           fi
           echo 'Reused certified Corollaries source, receipt run 46191743603 / artifact 15281757822' > receipts/adaptive-restoration/Corollaries-dependency.txt
       - name: Save materialized Corollaries dependency
-        if: steps.cache-weighted.outputs.cache-hit != 'true'
+        if: steps.cache-corollaries.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: .asr-cache/Corollaries
