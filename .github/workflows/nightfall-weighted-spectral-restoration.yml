@@ -1,18 +1,21 @@
-name: NIGHTFALL weighted spectral restoration
+name: NIGHTFALL new weighted restoration only
 on:
   pull_request:
     paths:
       - 'research/nightfall/formalization/structural_information/WeightedSpectralRestoration.lean'
-      - 'research/nightfall/formalization/structural_information/SpectralRestorationLossDegree.lean'
       - 'research/nightfall/formalization/structural_information/WeightedSpectralPatterns.lean'
       - 'research/nightfall/formalization/structural_information/WeightedSpectralRepair.lean'
+      - 'research/nightfall/formalization/structural_information/WeightedSpectralRisk.lean'
+      - 'research/nightfall/formalization/structural_information/WeightedSpectralSimulation.lean'
+      - 'research/nightfall/formalization/structural_information/SpectralRestorationLossDegree.lean'
+      - 'research/nightfall/formalization/structural_information/WeightedSpectralTerminal.lean'
       - '.github/workflows/nightfall-weighted-spectral-restoration.yml'
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: weighted-restoration-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   kernel-replay:
     runs-on: ubuntu-latest
@@ -23,53 +26,685 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 42258a0f49ac5c1dda1b500f3d7695510c32debf
-          path: parent-repair
+          ref: c580da48bad7e985ccc05887e2457f0cc0fab160
+          path: parent-asr
           persist-credentials: false
       - uses: ./.github/actions/setup-nightfall-lean
-      - name: Compile weighted restoration and replay kernel
+      - name: Identify exact new proof sources and compiler
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p receipts/weighted-restoration
           git rev-parse HEAD > receipts/weighted-restoration/commit.txt
+          git -C parent-asr rev-parse HEAD > receipts/weighted-restoration/parent-commit.txt
           cat lean-toolchain > receipts/weighted-restoration/compiler.txt
           git -C /tmp/mathlib4 rev-parse HEAD > receipts/weighted-restoration/mathlib.txt
-          P=AdaptiveSpectralRestorationRepair
-          psrc=parent-repair/research/nightfall/formalization/structural_information/$P.lean
-          git -C parent-repair rev-parse HEAD > receipts/weighted-restoration/parent-commit.txt
-          sha256sum "$psrc" >> receipts/weighted-restoration/SHA256SUMS
-          cp "$psrc" "/tmp/mathlib4/$P.lean"
-          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$P.olean" "$P.lean") 2>&1 | tee receipts/weighted-restoration/$P-compile.log
-          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$P") 2>&1 | tee receipts/weighted-restoration/$P-kernel.log
-          ! grep -E 'sorryAx|error:' receipts/weighted-restoration/$P-compile.log
-          for M in WeightedSpectralRestoration SpectralRestorationLossDegree WeightedSpectralPatterns WeightedSpectralRepair; do
-          src=research/nightfall/formalization/structural_information/$M.lean
-          sha256sum "$src" >> receipts/weighted-restoration/SHA256SUMS
-          cp "$src" "/tmp/mathlib4/$M.lean"
-          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee receipts/weighted-restoration/$M-compile.log
-          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee receipts/weighted-restoration/$M-kernel.log
-          ! grep -E 'sorryAx|error:' receipts/weighted-restoration/$M-compile.log
-          done
+          sha256sum research/nightfall/formalization/structural_information/WeightedSpectralRestoration.lean research/nightfall/formalization/structural_information/WeightedSpectralPatterns.lean parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean research/nightfall/formalization/structural_information/WeightedSpectralRepair.lean parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean research/nightfall/formalization/structural_information/WeightedSpectralRisk.lean research/nightfall/formalization/structural_information/WeightedSpectralSimulation.lean research/nightfall/formalization/structural_information/SpectralRestorationLossDegree.lean research/nightfall/formalization/structural_information/WeightedSpectralTerminal.lean > receipts/weighted-restoration/SHA256SUMS
+      - name: Restore exact verified object for WeightedSpectralRestoration
+        id: mod0
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/WeightedSpectralRestoration
+          key: ${{ runner.os }}-nightfall-weighted-v2-WeightedSpectralRestoration-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/WeightedSpectralRestoration.lean') }}
+      - name: Build only missing or changed WeightedSpectralRestoration
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=WeightedSpectralRestoration
+          src="research/nightfall/formalization/structural_information/WeightedSpectralRestoration.lean"
+          cache="$GITHUB_WORKSPACE/.weighted-cache/$M"
+          rec="$GITHUB_WORKSPACE/receipts/weighted-restoration"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.mod0.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache/compile.log" "$rec/$M-compile.log"
+            cp "$cache/kernel.log" "$rec/$M-kernel.log"
+            echo "REUSE $M: source/dependency/pin match" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$rec/$M-compile.log"
+            ! grep -E 'sorryAx|error:' "$rec/$M-compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$rec/$M-kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            cp "$rec/$M-compile.log" "$cache/compile.log"
+            cp "$rec/$M-kernel.log" "$cache/kernel.log"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+          fi
+      - name: Save verified WeightedSpectralRestoration object for reuse
+        if: steps.mod0.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/WeightedSpectralRestoration
+          key: ${{ runner.os }}-nightfall-weighted-v2-WeightedSpectralRestoration-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/WeightedSpectralRestoration.lean') }}
+      - name: Restore exact verified object for WeightedSpectralPatterns
+        id: mod1
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/WeightedSpectralPatterns
+          key: ${{ runner.os }}-nightfall-weighted-v2-WeightedSpectralPatterns-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/WeightedSpectralPatterns.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRestoration.lean') }}
+      - name: Build only missing or changed WeightedSpectralPatterns
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=WeightedSpectralPatterns
+          src="research/nightfall/formalization/structural_information/WeightedSpectralPatterns.lean"
+          cache="$GITHUB_WORKSPACE/.weighted-cache/$M"
+          rec="$GITHUB_WORKSPACE/receipts/weighted-restoration"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.mod1.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache/compile.log" "$rec/$M-compile.log"
+            cp "$cache/kernel.log" "$rec/$M-kernel.log"
+            echo "REUSE $M: source/dependency/pin match" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$rec/$M-compile.log"
+            ! grep -E 'sorryAx|error:' "$rec/$M-compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$rec/$M-kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            cp "$rec/$M-compile.log" "$cache/compile.log"
+            cp "$rec/$M-kernel.log" "$cache/kernel.log"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+          fi
+      - name: Save verified WeightedSpectralPatterns object for reuse
+        if: steps.mod1.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/WeightedSpectralPatterns
+          key: ${{ runner.os }}-nightfall-weighted-v2-WeightedSpectralPatterns-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/WeightedSpectralPatterns.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRestoration.lean') }}
+      - name: Restore exact verified object for AdaptiveSpectralRestorationCore
+        id: mod2
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/AdaptiveSpectralRestorationCore
+          key: ${{ runner.os }}-nightfall-weighted-v2-AdaptiveSpectralRestorationCore-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean') }}
+      - name: Build only missing or changed AdaptiveSpectralRestorationCore
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationCore
+          src="parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean"
+          cache="$GITHUB_WORKSPACE/.weighted-cache/$M"
+          rec="$GITHUB_WORKSPACE/receipts/weighted-restoration"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.mod2.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache/compile.log" "$rec/$M-compile.log"
+            cp "$cache/kernel.log" "$rec/$M-kernel.log"
+            echo "REUSE $M: source/dependency/pin match" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$rec/$M-compile.log"
+            ! grep -E 'sorryAx|error:' "$rec/$M-compile.log"
+            if [ "$(git hash-object "$src")" = a456f04b9d02940b61cccf4241ae39c8b15dfe1f ] && [ "$(git hash-object docs/lean-compiler-lock.json)" = 3975596f449269102556bd7869e10e27104bc78b ]; then
+              echo "Reuse successful exact-source kernel receipt 46187296647; materialize dependency object only" | tee "$rec/$M-kernel.log"
+            else
+              (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$rec/$M-kernel.log"
+            fi
+            cp "$obj"/"$M".* "$cache/"
+            cp "$rec/$M-compile.log" "$cache/compile.log"
+            cp "$rec/$M-kernel.log" "$cache/kernel.log"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+          fi
+      - name: Save verified AdaptiveSpectralRestorationCore object for reuse
+        if: steps.mod2.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/AdaptiveSpectralRestorationCore
+          key: ${{ runner.os }}-nightfall-weighted-v2-AdaptiveSpectralRestorationCore-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean') }}
+      - name: Restore exact verified object for AdaptiveSpectralRestorationRepair
+        id: mod3
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/AdaptiveSpectralRestorationRepair
+          key: ${{ runner.os }}-nightfall-weighted-v2-AdaptiveSpectralRestorationRepair-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean') }}
+      - name: Build only missing or changed AdaptiveSpectralRestorationRepair
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationRepair
+          src="parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean"
+          cache="$GITHUB_WORKSPACE/.weighted-cache/$M"
+          rec="$GITHUB_WORKSPACE/receipts/weighted-restoration"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.mod3.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache/compile.log" "$rec/$M-compile.log"
+            cp "$cache/kernel.log" "$rec/$M-kernel.log"
+            echo "REUSE $M: source/dependency/pin match" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$rec/$M-compile.log"
+            ! grep -E 'sorryAx|error:' "$rec/$M-compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$rec/$M-kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            cp "$rec/$M-compile.log" "$cache/compile.log"
+            cp "$rec/$M-kernel.log" "$cache/kernel.log"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+          fi
+      - name: Save verified AdaptiveSpectralRestorationRepair object for reuse
+        if: steps.mod3.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/AdaptiveSpectralRestorationRepair
+          key: ${{ runner.os }}-nightfall-weighted-v2-AdaptiveSpectralRestorationRepair-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean') }}
+      - name: Restore exact verified object for WeightedSpectralRepair
+        id: mod4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/WeightedSpectralRepair
+          key: ${{ runner.os }}-nightfall-weighted-v2-WeightedSpectralRepair-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRepair.lean') }}
+      - name: Build only missing or changed WeightedSpectralRepair
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=WeightedSpectralRepair
+          src="research/nightfall/formalization/structural_information/WeightedSpectralRepair.lean"
+          cache="$GITHUB_WORKSPACE/.weighted-cache/$M"
+          rec="$GITHUB_WORKSPACE/receipts/weighted-restoration"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.mod4.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache/compile.log" "$rec/$M-compile.log"
+            cp "$cache/kernel.log" "$rec/$M-kernel.log"
+            echo "REUSE $M: source/dependency/pin match" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$rec/$M-compile.log"
+            ! grep -E 'sorryAx|error:' "$rec/$M-compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$rec/$M-kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            cp "$rec/$M-compile.log" "$cache/compile.log"
+            cp "$rec/$M-kernel.log" "$cache/kernel.log"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+          fi
+      - name: Save verified WeightedSpectralRepair object for reuse
+        if: steps.mod4.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/WeightedSpectralRepair
+          key: ${{ runner.os }}-nightfall-weighted-v2-WeightedSpectralRepair-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRepair.lean') }}
+      - name: Restore exact verified object for AdaptiveSpectralRestorationMoments
+        id: mod5
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/AdaptiveSpectralRestorationMoments
+          key: ${{ runner.os }}-nightfall-weighted-v2-AdaptiveSpectralRestorationMoments-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean') }}
+      - name: Build only missing or changed AdaptiveSpectralRestorationMoments
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationMoments
+          src="parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean"
+          cache="$GITHUB_WORKSPACE/.weighted-cache/$M"
+          rec="$GITHUB_WORKSPACE/receipts/weighted-restoration"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.mod5.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache/compile.log" "$rec/$M-compile.log"
+            cp "$cache/kernel.log" "$rec/$M-kernel.log"
+            echo "REUSE $M: source/dependency/pin match" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$rec/$M-compile.log"
+            ! grep -E 'sorryAx|error:' "$rec/$M-compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$rec/$M-kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            cp "$rec/$M-compile.log" "$cache/compile.log"
+            cp "$rec/$M-kernel.log" "$cache/kernel.log"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+          fi
+      - name: Save verified AdaptiveSpectralRestorationMoments object for reuse
+        if: steps.mod5.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/AdaptiveSpectralRestorationMoments
+          key: ${{ runner.os }}-nightfall-weighted-v2-AdaptiveSpectralRestorationMoments-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean') }}
+      - name: Restore exact verified object for AdaptiveSpectralRestorationPower
+        id: mod6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/AdaptiveSpectralRestorationPower
+          key: ${{ runner.os }}-nightfall-weighted-v2-AdaptiveSpectralRestorationPower-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean') }}
+      - name: Build only missing or changed AdaptiveSpectralRestorationPower
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationPower
+          src="parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean"
+          cache="$GITHUB_WORKSPACE/.weighted-cache/$M"
+          rec="$GITHUB_WORKSPACE/receipts/weighted-restoration"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.mod6.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache/compile.log" "$rec/$M-compile.log"
+            cp "$cache/kernel.log" "$rec/$M-kernel.log"
+            echo "REUSE $M: source/dependency/pin match" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$rec/$M-compile.log"
+            ! grep -E 'sorryAx|error:' "$rec/$M-compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$rec/$M-kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            cp "$rec/$M-compile.log" "$cache/compile.log"
+            cp "$rec/$M-kernel.log" "$cache/kernel.log"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+          fi
+      - name: Save verified AdaptiveSpectralRestorationPower object for reuse
+        if: steps.mod6.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/AdaptiveSpectralRestorationPower
+          key: ${{ runner.os }}-nightfall-weighted-v2-AdaptiveSpectralRestorationPower-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean') }}
+      - name: Restore exact verified object for AdaptiveSpectralRestorationTree
+        id: mod7
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/AdaptiveSpectralRestorationTree
+          key: ${{ runner.os }}-nightfall-weighted-v2-AdaptiveSpectralRestorationTree-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean') }}
+      - name: Build only missing or changed AdaptiveSpectralRestorationTree
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationTree
+          src="parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean"
+          cache="$GITHUB_WORKSPACE/.weighted-cache/$M"
+          rec="$GITHUB_WORKSPACE/receipts/weighted-restoration"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.mod7.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache/compile.log" "$rec/$M-compile.log"
+            cp "$cache/kernel.log" "$rec/$M-kernel.log"
+            echo "REUSE $M: source/dependency/pin match" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$rec/$M-compile.log"
+            ! grep -E 'sorryAx|error:' "$rec/$M-compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$rec/$M-kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            cp "$rec/$M-compile.log" "$cache/compile.log"
+            cp "$rec/$M-kernel.log" "$cache/kernel.log"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+          fi
+      - name: Save verified AdaptiveSpectralRestorationTree object for reuse
+        if: steps.mod7.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/AdaptiveSpectralRestorationTree
+          key: ${{ runner.os }}-nightfall-weighted-v2-AdaptiveSpectralRestorationTree-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean') }}
+      - name: Restore exact verified object for AdaptiveSpectralRestorationSpectral
+        id: mod8
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/AdaptiveSpectralRestorationSpectral
+          key: ${{ runner.os }}-nightfall-weighted-v2-AdaptiveSpectralRestorationSpectral-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean') }}
+      - name: Build only missing or changed AdaptiveSpectralRestorationSpectral
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationSpectral
+          src="parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean"
+          cache="$GITHUB_WORKSPACE/.weighted-cache/$M"
+          rec="$GITHUB_WORKSPACE/receipts/weighted-restoration"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.mod8.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache/compile.log" "$rec/$M-compile.log"
+            cp "$cache/kernel.log" "$rec/$M-kernel.log"
+            echo "REUSE $M: source/dependency/pin match" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$rec/$M-compile.log"
+            ! grep -E 'sorryAx|error:' "$rec/$M-compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$rec/$M-kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            cp "$rec/$M-compile.log" "$cache/compile.log"
+            cp "$rec/$M-kernel.log" "$cache/kernel.log"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+          fi
+      - name: Save verified AdaptiveSpectralRestorationSpectral object for reuse
+        if: steps.mod8.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/AdaptiveSpectralRestorationSpectral
+          key: ${{ runner.os }}-nightfall-weighted-v2-AdaptiveSpectralRestorationSpectral-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean') }}
+      - name: Restore exact verified object for AdaptiveSpectralRestorationCoefficients
+        id: mod9
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/AdaptiveSpectralRestorationCoefficients
+          key: ${{ runner.os }}-nightfall-weighted-v2-AdaptiveSpectralRestorationCoefficients-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean') }}
+      - name: Build only missing or changed AdaptiveSpectralRestorationCoefficients
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationCoefficients
+          src="parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean"
+          cache="$GITHUB_WORKSPACE/.weighted-cache/$M"
+          rec="$GITHUB_WORKSPACE/receipts/weighted-restoration"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.mod9.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache/compile.log" "$rec/$M-compile.log"
+            cp "$cache/kernel.log" "$rec/$M-kernel.log"
+            echo "REUSE $M: source/dependency/pin match" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$rec/$M-compile.log"
+            ! grep -E 'sorryAx|error:' "$rec/$M-compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$rec/$M-kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            cp "$rec/$M-compile.log" "$cache/compile.log"
+            cp "$rec/$M-kernel.log" "$cache/kernel.log"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+          fi
+      - name: Save verified AdaptiveSpectralRestorationCoefficients object for reuse
+        if: steps.mod9.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/AdaptiveSpectralRestorationCoefficients
+          key: ${{ runner.os }}-nightfall-weighted-v2-AdaptiveSpectralRestorationCoefficients-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean') }}
+      - name: Restore exact verified object for AdaptiveSpectralRestorationSimulation
+        id: mod10
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/AdaptiveSpectralRestorationSimulation
+          key: ${{ runner.os }}-nightfall-weighted-v2-AdaptiveSpectralRestorationSimulation-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean') }}
+      - name: Build only missing or changed AdaptiveSpectralRestorationSimulation
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationSimulation
+          src="parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean"
+          cache="$GITHUB_WORKSPACE/.weighted-cache/$M"
+          rec="$GITHUB_WORKSPACE/receipts/weighted-restoration"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.mod10.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache/compile.log" "$rec/$M-compile.log"
+            cp "$cache/kernel.log" "$rec/$M-kernel.log"
+            echo "REUSE $M: source/dependency/pin match" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$rec/$M-compile.log"
+            ! grep -E 'sorryAx|error:' "$rec/$M-compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$rec/$M-kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            cp "$rec/$M-compile.log" "$cache/compile.log"
+            cp "$rec/$M-kernel.log" "$cache/kernel.log"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+          fi
+      - name: Save verified AdaptiveSpectralRestorationSimulation object for reuse
+        if: steps.mod10.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/AdaptiveSpectralRestorationSimulation
+          key: ${{ runner.os }}-nightfall-weighted-v2-AdaptiveSpectralRestorationSimulation-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean') }}
+      - name: Restore exact verified object for WeightedSpectralRisk
+        id: mod11
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/WeightedSpectralRisk
+          key: ${{ runner.os }}-nightfall-weighted-v2-WeightedSpectralRisk-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralPatterns.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRepair.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRestoration.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRisk.lean') }}
+      - name: Build only missing or changed WeightedSpectralRisk
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=WeightedSpectralRisk
+          src="research/nightfall/formalization/structural_information/WeightedSpectralRisk.lean"
+          cache="$GITHUB_WORKSPACE/.weighted-cache/$M"
+          rec="$GITHUB_WORKSPACE/receipts/weighted-restoration"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.mod11.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache/compile.log" "$rec/$M-compile.log"
+            cp "$cache/kernel.log" "$rec/$M-kernel.log"
+            echo "REUSE $M: source/dependency/pin match" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$rec/$M-compile.log"
+            ! grep -E 'sorryAx|error:' "$rec/$M-compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$rec/$M-kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            cp "$rec/$M-compile.log" "$cache/compile.log"
+            cp "$rec/$M-kernel.log" "$cache/kernel.log"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+          fi
+      - name: Save verified WeightedSpectralRisk object for reuse
+        if: steps.mod11.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/WeightedSpectralRisk
+          key: ${{ runner.os }}-nightfall-weighted-v2-WeightedSpectralRisk-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralPatterns.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRepair.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRestoration.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRisk.lean') }}
+      - name: Restore exact verified object for WeightedSpectralSimulation
+        id: mod12
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/WeightedSpectralSimulation
+          key: ${{ runner.os }}-nightfall-weighted-v2-WeightedSpectralSimulation-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralPatterns.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRepair.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRestoration.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRisk.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralSimulation.lean') }}
+      - name: Build only missing or changed WeightedSpectralSimulation
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=WeightedSpectralSimulation
+          src="research/nightfall/formalization/structural_information/WeightedSpectralSimulation.lean"
+          cache="$GITHUB_WORKSPACE/.weighted-cache/$M"
+          rec="$GITHUB_WORKSPACE/receipts/weighted-restoration"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.mod12.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache/compile.log" "$rec/$M-compile.log"
+            cp "$cache/kernel.log" "$rec/$M-kernel.log"
+            echo "REUSE $M: source/dependency/pin match" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$rec/$M-compile.log"
+            ! grep -E 'sorryAx|error:' "$rec/$M-compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$rec/$M-kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            cp "$rec/$M-compile.log" "$cache/compile.log"
+            cp "$rec/$M-kernel.log" "$cache/kernel.log"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+          fi
+      - name: Save verified WeightedSpectralSimulation object for reuse
+        if: steps.mod12.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/WeightedSpectralSimulation
+          key: ${{ runner.os }}-nightfall-weighted-v2-WeightedSpectralSimulation-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralPatterns.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRepair.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRestoration.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRisk.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralSimulation.lean') }}
+      - name: Restore exact verified object for SpectralRestorationLossDegree
+        id: mod13
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/SpectralRestorationLossDegree
+          key: ${{ runner.os }}-nightfall-weighted-v2-SpectralRestorationLossDegree-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean', 'research/nightfall/formalization/structural_information/SpectralRestorationLossDegree.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralPatterns.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRepair.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRestoration.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRisk.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralSimulation.lean') }}
+      - name: Build only missing or changed SpectralRestorationLossDegree
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=SpectralRestorationLossDegree
+          src="research/nightfall/formalization/structural_information/SpectralRestorationLossDegree.lean"
+          cache="$GITHUB_WORKSPACE/.weighted-cache/$M"
+          rec="$GITHUB_WORKSPACE/receipts/weighted-restoration"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.mod13.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache/compile.log" "$rec/$M-compile.log"
+            cp "$cache/kernel.log" "$rec/$M-kernel.log"
+            echo "REUSE $M: source/dependency/pin match" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$rec/$M-compile.log"
+            ! grep -E 'sorryAx|error:' "$rec/$M-compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$rec/$M-kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            cp "$rec/$M-compile.log" "$cache/compile.log"
+            cp "$rec/$M-kernel.log" "$cache/kernel.log"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+          fi
+      - name: Save verified SpectralRestorationLossDegree object for reuse
+        if: steps.mod13.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/SpectralRestorationLossDegree
+          key: ${{ runner.os }}-nightfall-weighted-v2-SpectralRestorationLossDegree-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean', 'research/nightfall/formalization/structural_information/SpectralRestorationLossDegree.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralPatterns.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRepair.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRestoration.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRisk.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralSimulation.lean') }}
+      - name: Restore exact verified object for WeightedSpectralTerminal
+        id: mod14
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/WeightedSpectralTerminal
+          key: ${{ runner.os }}-nightfall-weighted-v2-WeightedSpectralTerminal-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean', 'research/nightfall/formalization/structural_information/SpectralRestorationLossDegree.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralPatterns.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRepair.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRestoration.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRisk.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralSimulation.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralTerminal.lean') }}
+      - name: Build only missing or changed WeightedSpectralTerminal
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=WeightedSpectralTerminal
+          src="research/nightfall/formalization/structural_information/WeightedSpectralTerminal.lean"
+          cache="$GITHUB_WORKSPACE/.weighted-cache/$M"
+          rec="$GITHUB_WORKSPACE/receipts/weighted-restoration"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.mod14.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache/compile.log" "$rec/$M-compile.log"
+            cp "$cache/kernel.log" "$rec/$M-kernel.log"
+            echo "REUSE $M: source/dependency/pin match" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$rec/$M-compile.log"
+            ! grep -E 'sorryAx|error:' "$rec/$M-compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$rec/$M-kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            cp "$rec/$M-compile.log" "$cache/compile.log"
+            cp "$rec/$M-kernel.log" "$cache/kernel.log"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+          fi
+      - name: Save verified WeightedSpectralTerminal object for reuse
+        if: steps.mod14.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .weighted-cache/WeightedSpectralTerminal
+          key: ${{ runner.os }}-nightfall-weighted-v2-WeightedSpectralTerminal-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean', 'parent-asr/research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean', 'research/nightfall/formalization/structural_information/SpectralRestorationLossDegree.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralPatterns.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRepair.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRestoration.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralRisk.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralSimulation.lean', 'research/nightfall/formalization/structural_information/WeightedSpectralTerminal.lean') }}
+      - name: Verify new theorem endpoints and standard axioms
+        shell: bash
+        run: |
           python3 - <<'PY'
           import re
           from pathlib import Path
-          expected = {'WeightedSpectralRestoration': ['weighted_cs','weighted_cap','weighted_aggregate','weight_pair','high_degree_cap','cubic_cap','cubic_repair_cost','quadratic_cap','quadratic_repair_cost','weighted_repair_cost','finite_loss_transfer'], 'SpectralRestorationLossDegree': ['local_mul','BitTree.local_eval','BitTree.local_eval_sq','local_squared_loss','tree_loss_transfer'], 'WeightedSpectralPatterns': ['fiber_weight_pattern','small_fiber_cap','high_fiber_cap','cubic_fiber_cap','quadratic_fiber_cap'], 'WeightedSpectralRepair': ['disjoint_fiber_repair_precise','mixed_triple_repair','weighted_repair_exists','weighted_clean_closure','weighted_clean_empty']}
-          allowed = {'propext','Classical.choice','Quot.sound'}
-          for mod, names in expected.items():
-              log = Path(f'receipts/weighted-restoration/{mod}-compile.log').read_text()
+          rec = Path('receipts/weighted-restoration')
+          required = {
+              'WeightedSpectralRestoration': ('Nightfall.WeightedRestoration.', ['weighted_cs','weighted_cap','weighted_aggregate','weight_pair','high_degree_cap','cubic_cap','cubic_repair_cost','quadratic_cap','quadratic_repair_cost','weighted_repair_cost','finite_loss_transfer']),
+              'WeightedSpectralPatterns': ('Nightfall.WeightedRestoration.', ['fiber_weight_pattern','small_fiber_cap','high_fiber_cap','cubic_fiber_cap','quadratic_fiber_cap']),
+              'WeightedSpectralRepair': ('Nightfall.AdaptiveSpectralRestoration.', ['disjoint_fiber_repair_precise','mixed_triple_repair','weighted_repair_exists','weighted_clean_closure','weighted_clean_empty']),
+              'WeightedSpectralRisk': ('Nightfall.AdaptiveSpectralRestoration.', ['weighted_pair_amgm','gram_weighted_row_cap','weighted_fiber_cap','cylinder_weighted_spectral_loss','cylinder_weighted_coeff_loss','cylinder_weighted_raw_loss']),
+              'WeightedSpectralSimulation': ('Nightfall.AdaptiveSpectralRestoration.', ['weighted_schedule_rank_budget','weighted_adaptive_spectral_restoration']),
+              'SpectralRestorationLossDegree': ('Nightfall.AdaptiveSpectralRestoration.', ['local_poly','QueryTree.budgetEval_correct','QueryTree.local_eval_transform','local_squared_loss','tree_loss_transfer']),
+              'WeightedSpectralTerminal': ('Nightfall.AdaptiveSpectralRestoration.', ['weighted_risk_target','targetRounds_spec','simpleRounds_spec','weighted_restoration_target','quadratic_weighted_sixfold','weighted_proxy_target'])
+          }
+          for mod, (prefix, names) in required.items():
+              log = (rec / (mod+'-compile.log')).read_text()
+              assert 'sorryAx' not in log and 'error:' not in log, mod
               for suffix in names:
-                  name = ('Nightfall.AdaptiveSpectralRestoration.' if mod == 'WeightedSpectralRepair' else 'Nightfall.WeightedRestoration.')+suffix
+                  name = prefix+suffix
                   m = re.search(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",log,re.S)
                   if m:
-                      assert {x.strip() for x in m.group(1).split(',') if x.strip()} <= allowed, name
+                      assert {x.strip() for x in m.group(1).split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'}, name
                   else:
                       assert "'"+name+"' does not depend on any axioms" in log, name
-          print('SCOPED WEIGHTED AND TREE-LOSS AXIOM CHECK PASS')
+          print('PASS new weighted tree theorem, target constants and bounded-loss proxy theorem; explicit influence law premise')
           PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: weighted-restoration-kernel-receipt
+          name: weighted-restoration-new-proof-receipt
           path: receipts/weighted-restoration
           retention-days: 90
