@@ -300,7 +300,7 @@ theorem cylinder_derivative_eq (D : Submodule K (Word ι)) (p : Word ι → ℝ)
   simp only [active_sum,active_energy] at he
   simpa only [derivativeEnergy,derivative_expansion,influence,F] using he
 
-noncomputable def uniformMass (ι : Type*) [Fintype ι] : Word ι → ℝ :=
+noncomputable def uniformMass (ι : Type*) [Fintype ι] [DecidableEq ι] : Word ι → ℝ :=
   fun _ => 1/(Fintype.card (Word ι):ℝ)
 
 theorem uniformMass_sum : ∑ x : Word ι, uniformMass ι x = 1 := by
@@ -320,7 +320,10 @@ theorem uniform_gram_orthogonal (S T : Finset ι) (hne : S ≠ T) :
     simp [residual,sub_eq_zero,indicator_injective.eq_iff,hne]
   have h := cylinder_gram_zero (⊥ : Submodule K (Word ι)) (uniformMass ι)
     (uniformMass_inv _) ∅ 0 S T (by simp) (by simp) hn
-  simpa [cylinderMass] using h
+  have he : cylinderMass (uniformMass ι) ∅ 0 = uniformMass ι := by
+    funext x
+    simp [cylinderMass]
+  rwa [he] at h
 
 theorem uniform_parseval (a : Coeff ι) :
     ∑ x,uniformMass ι x*(poly a x)^2 = ∑ S : Finset ι,(a S)^2 := by
@@ -366,7 +369,7 @@ theorem uniform_energy_le (a : Coeff ι)
 
 theorem uniform_mean_range (a : Coeff ι)
     (hb : ∀ x,0 ≤ poly a x ∧ poly a x ≤ 1) : 0 ≤ a ∅ ∧ a ∅ ≤ 1 := by
-  rw [← uniform_mean]
+  rw [← uniform_mean a]
   constructor
   · apply Finset.sum_nonneg
     intro x _
