@@ -133,7 +133,7 @@ theorem rawPhi_drop (a : Coeff ι) (h h' : History ι) (x : Word ι)
     (fun j _ _ => sq_nonneg ((poly a x-poly a (x+Pi.single j 1))/2))
   have he := Finset.add_sum_erase F (fun j => derivativeEnergy a j x) hF
   unfold rawPhi
-  change _ ≤ ∑ j ∈ F.erase i,derivativeEnergy a j x at hle
+  change (∑ j ∈ (univ : Finset ι)\h'.1,derivativeEnergy a j x) ≤ ∑ j ∈ F.erase i,derivativeEnergy a j x at hle
   change derivativeEnergy a i x + (∑ j ∈ F.erase i,derivativeEnergy a j x) =
     ∑ j ∈ F,derivativeEnergy a j x at he
   change _ ≤ (∑ j ∈ F,derivativeEnergy a j x)-_
@@ -180,7 +180,7 @@ theorem cylinder_raw_phi (D : Submodule K (Word ι)) (p : Word ι → ℝ)
   have hi' : i ∈ h.1 := by
     by_contra hn
     exact hi (Finset.mem_sdiff.mpr ⟨Finset.mem_univ _,hn⟩)
-  rw [influence_read_zero _ h.1 (restrict_unread a h.1 h.2) i hi',mul_zero]
+  rw [historyCoeff, influence_read_zero _ h.1 (restrict_unread a h.1 h.2) i hi',mul_zero]
 
 theorem cylinder_raw_loss (D : Submodule K (Word ι)) (p : Word ι → ℝ)
     (hp0 : ∀ x,0 ≤ p x) (hp : invariantMass (annihilator D) p)
@@ -235,7 +235,11 @@ theorem state_mass_eq (next : History ι → Finset ι) (hnext : ∀ h,h.1 ⊆ n
   have he' : (∀ i ∈ (runSchedule next x t).1,y i=recordRead (runSchedule next x t).1 x i) ↔
       (∀ i ∈ (runSchedule next x t).1,y i=x i) := by
     constructor <;> intro hh i hi <;> simpa [recordRead,hi] using hh i hi
-  rw [he',← he]
+  by_cases hh : runSchedule next y t=runSchedule next x t
+  · simp [hh,he'.mpr (he.mp hh)]
+  · have hn : ¬ (∀ i ∈ (runSchedule next x t).1,y i=recordRead (runSchedule next x t).1 x i) :=
+      fun h => hh (he.mpr (he'.mp h))
+    simp [hh,hn]
 
 /-- Transfer a conditional cylinder inequality to an arbitrary adaptive
 schedule by partitioning its actual histories. -/
@@ -478,8 +482,8 @@ theorem adaptive_spectral_restoration_error
   let B := ((d:ℝ)/4)^(-e)
   let z := (m:ℝ)/tau
   let t := ⌈(z^e-B)/(e*k)⌉₊
-  have hd0 : 0 < (d:ℝ) := by exact_mod_cast (show 0<d by omega)
-  have hm0 : 0 < (m:ℝ) := by exact_mod_cast (show 0<m by omega)
+  have hd0 : 0 < (d:ℝ) := by exact_mod_cast (show 0 < d by omega)
+  have hm0 : 0 < (m:ℝ) := by exact_mod_cast (show 0 < m by omega)
   have he : 0 < e := by dsimp [e]; linarith
   have hk : 0 < k := div_pos ha0 (Real.rpow_pos_of_pos hd0 _)
   have hz : 0 < z := div_pos hm0 htau
