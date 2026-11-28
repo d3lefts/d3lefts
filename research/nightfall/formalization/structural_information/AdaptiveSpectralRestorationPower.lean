@@ -34,7 +34,7 @@ theorem rpow_reciprocal_step (u v k p : ℝ)
     calc
       _ = u^(-p)+p*k*(u^(-p)*u^p) := by ring
       _ = _ := by rw [hprod,mul_one]
-  have h := mul_le_mul_of_nonneg_left hscaled (Real.rpow_nonneg hu.le _)
+  have h := mul_le_mul_of_nonneg_left hscaled (Real.rpow_nonneg hu.le (-p))
   rwa [hleft,hright] at h
 
 theorem rpow_potential (u : ℕ → ℝ) (k p B : ℝ)
@@ -81,7 +81,7 @@ theorem rpow_jensen {Ω : Type*} [Fintype Ω]
     (∑ i,p i*x i)^alpha ≤ ∑ i,p i*(x i)^alpha := by
   simpa only [smul_eq_mul] using
     (convexOn_rpow ha).map_sum_le (s := (Finset.univ : Finset Ω))
-      (fun i _ => hp i) h1 (fun i _ => hx i)
+      (fun i _ => hp i) h1 (fun i _ => (show x i ∈ Set.Ici (0:ℝ) from hx i))
 
 #print axioms rpow_reciprocal_step
 #print axioms rpow_potential
