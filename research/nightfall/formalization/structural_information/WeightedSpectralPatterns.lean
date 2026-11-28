@@ -102,7 +102,7 @@ theorem high_fiber_cap {ι : Type*} [DecidableEq ι] (F : Finset ι) (w : ι →
   have hld : (0:ℝ)<(↑(d-1):ℝ) := by exact_mod_cast (show 0<d-1 by omega)
   have hdd : (0:ℝ)<(d:ℝ) := by exact_mod_cast (show 0<d by omega)
   have hd' : (4:ℝ)≤d := by exact_mod_cast hd
-  have hsub : (↑(d-1):ℝ)=(d:ℝ)-1 := by exact_mod_cast (show d-1+1=d by omega)
+  have hsub : (↑(d-1):ℝ)=(d:ℝ)-1 := by rw [Nat.cast_sub (show 1≤d by omega), Nat.cast_one]
   rw [hsub]
   rcases (show l=0 ∨ l=1 by omega) with rfl | rfl
   · simp only [Nat.cast_zero, zero_div,zero_add]
