@@ -14,14 +14,14 @@ noncomputable def weightedCloseSet (D : Submodule K (Word ι)) (d m : ℕ)
     (hd : 2 ≤ d) (hm : 1 ≤ m) (c : ℝ)
     (hc1 : (2*d-2 : ℕ) ≤ c)
     (hc2 : (d*(m+1) : ℕ) ≤ c*(m:ℝ))
-    (hc3 : ((3*d-1:ℕ):ℝ)≤2*c) (A : Finset ι) : Finset ι :=
+    (hc3 : ((3*d-1:ℕ):ℝ) ≤ 2*c) (A : Finset ι) : Finset ι :=
   Classical.choose (weighted_clean_closure D d m hd hm c hc1 hc2 hc3 A)
 
 theorem weightedCloseSet_spec (D : Submodule K (Word ι)) (d m : ℕ)
     (hd : 2 ≤ d) (hm : 1 ≤ m) (c : ℝ)
     (hc1 : (2*d-2 : ℕ) ≤ c)
     (hc2 : (d*(m+1) : ℕ) ≤ c*(m:ℝ))
-    (hc3 : ((3*d-1:ℕ):ℝ)≤2*c) (A : Finset ι) :
+    (hc3 : ((3*d-1:ℕ):ℝ) ≤ 2*c) (A : Finset ι) :
     let B := weightedCloseSet D d m hd hm c hc1 hc2 hc3 A
     A ⊆ B ∧ WeightedClean D B d m ∧
       (B.card:ℝ)-A.card ≤ c*((dualRank D B:ℝ)-dualRank D A) :=
@@ -31,7 +31,7 @@ noncomputable def weightedNextRead (D : Submodule K (Word ι)) (d m : ℕ)
     (hd : 2 ≤ d) (hm : 1 ≤ m) (c : ℝ)
     (hc1 : (2*d-2 : ℕ) ≤ c)
     (hc2 : (d*(m+1) : ℕ) ≤ c*(m:ℝ))
-    (hc3 : ((3*d-1:ℕ):ℝ)≤2*c)
+    (hc3 : ((3*d-1:ℕ):ℝ) ≤ 2*c)
     (chooseCoord : History ι → Option ι) (h : History ι) : Finset ι :=
   match chooseCoord h with
   | none => h.1
@@ -41,7 +41,7 @@ theorem weightedNextRead_spec (D : Submodule K (Word ι)) (d m : ℕ)
     (hd : 2 ≤ d) (hm : 1 ≤ m) (c : ℝ)
     (hc1 : (2*d-2 : ℕ) ≤ c)
     (hc2 : (d*(m+1) : ℕ) ≤ c*(m:ℝ))
-    (hc3 : ((3*d-1:ℕ):ℝ)≤2*c)
+    (hc3 : ((3*d-1:ℕ):ℝ) ≤ 2*c)
     (chooseCoord : History ι → Option ι) (h : History ι)
     (hclean : WeightedClean D h.1 d m) :
     let B := weightedNextRead D d m hd hm c hc1 hc2 hc3 chooseCoord h
@@ -67,7 +67,7 @@ theorem weighted_schedule_rank_budget (D : Submodule K (Word ι)) (d m : ℕ)
     (hd : 2 ≤ d) (hm : 1 ≤ m) (c rho : ℝ)
     (hc1 : (2*d-2 : ℕ) ≤ c)
     (hc2 : (d*(m+1) : ℕ) ≤ c*(m:ℝ))
-    (hc3 : ((3*d-1:ℕ):ℝ)≤2*c)
+    (hc3 : ((3*d-1:ℕ):ℝ) ≤ 2*c)
     (hslack : c*rho < 1)
     (hdensity : ∀ A : Finset ι, (dualRank D A:ℝ) ≤ rho*A.card)
     (chooseCoord : History ι → Option ι) (x : Word ι) (t : ℕ) :
@@ -100,7 +100,7 @@ theorem weightedNextRead_mono (D : Submodule K (Word ι)) (d m : ℕ)
     (hd : 2 ≤ d) (hm : 1 ≤ m) (c : ℝ)
     (hc1 : (2*d-2 : ℕ) ≤ c)
     (hc2 : (d*(m+1) : ℕ) ≤ c*(m:ℝ))
-    (hc3 : ((3*d-1:ℕ):ℝ)≤2*c)
+    (hc3 : ((3*d-1:ℕ):ℝ) ≤ 2*c)
     (chooseCoord : History ι → Option ι) (h : History ι) :
     h.1 ⊆ weightedNextRead D d m hd hm c hc1 hc2 hc3 chooseCoord h := by
   cases he : chooseCoord h with
@@ -114,12 +114,12 @@ theorem weightedNextRead_mono (D : Submodule K (Word ι)) (d m : ℕ)
 theorem weighted_adaptive_spectral_restoration
     (C : Submodule K (Word ι)) (a : Coeff ι) (d m t : ℕ)
     (hd : 2 ≤ d) (hm : 1 ≤ m)
-    (hmcap : m≤if d=2 then 4 else 3) (hdeg : degreeLE a d)
+    (hmcap : m ≤ if d=2 then 4 else 3) (hdeg : degreeLE a d)
     (hbounded : ∀ x,0 ≤ poly a x ∧ poly a x ≤ 1)
     (a0 alpha c rho : ℝ) (ha0 : 0 < a0) (halpha : 1 < alpha)
     (hlaw : InfluenceLaw ι d a0 alpha)
     (hc1 : (2*d-2 : ℕ) ≤ c) (hc2 : (d*(m+1) : ℕ) ≤ c*(m:ℝ))
-    (hc3 : ((3*d-1:ℕ):ℝ)≤2*c)
+    (hc3 : ((3*d-1:ℕ):ℝ) ≤ 2*c)
     (hslack : c*rho < 1)
     (hdensity : ∀ A : Finset ι, (dualRank (annihilator C) A:ℝ) ≤ rho*A.card) :
     ∃ T : QueryTree ι,
@@ -127,7 +127,7 @@ theorem weighted_adaptive_spectral_restoration
         T.queries x ≤ Fintype.card ι ∧ 0 ≤ T.eval x ∧ T.eval x ≤ 1) ∧
       ∀ p : Word ι → ℝ, (∀ x,0 ≤ p x) → (∑ x,p x)=1 →
         invariantMass C p →
-        (∑ x,p x*(poly a x-T.eval x)^2) ≤
+        (∑ x,p x*(poly a x-T.eval x)^2) ≤ 
         riskCap d*(((d:ℝ)/4)^(-(alpha-1))+
           (alpha-1)*(a0/(d:ℝ)^alpha)*(t:ℝ))^(-1/(alpha-1)) := by
   classical
@@ -186,7 +186,7 @@ theorem weighted_adaptive_spectral_restoration
       rw [mul_comm ((d:ℝ)/4)]
       exact mul_le_mul_of_nonneg_left (historyPhi_le a d hdeg hbounded _) (hp0 x)
     have hdrop (j : ℕ) (x : Word ι) :
-        rawPhi a (runSchedule next x (j+1)) x ≤
+        rawPhi a (runSchedule next x (j+1)) x ≤ 
           rawPhi a (runSchedule next x j) x-spentEnergy a choose (runSchedule next x j) x := by
       let h := runSchedule next x j
       change rawPhi a (next h,recordRead (next h) x) x ≤ rawPhi a h x-spentEnergy a choose h x
@@ -202,7 +202,7 @@ theorem weighted_adaptive_spectral_restoration
         simpa [spentEnergy,hs] using rawPhi_drop a h (next h,recordRead (next h) x) x
           (hnext h) i hi.1 hib
     have hlocal (h : History ι) (hc : Clean D h.1 d m) :
-        (∑ x,cylinderMass p h.1 h.2 x*(k*(historyPhi a h)^alpha)) ≤
+        (∑ x,cylinderMass p h.1 h.2 x*(k*(historyPhi a h)^alpha)) ≤ 
           ∑ x,cylinderMass p h.1 h.2 x*spentEnergy a choose h x := by
       have hmass : 0 ≤ ∑ x,cylinderMass p h.1 h.2 x := by
         apply Finset.sum_nonneg
