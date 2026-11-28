@@ -74,6 +74,7 @@ of weight 2 and weight 3. Only (1,2) exceeds the weighted cap. -/
 theorem cubic_cap (l h : ℕ) (hl : l ≤ 1) (hm : l+h ≤ 3)
     (hex : ¬ (l=1 ∧ h=2)) :
     (l:ℝ)/2+(h:ℝ)/3 ≤ 1 := by
+  have hh : h ≤ 3 := by omega
   interval_cases l <;> interval_cases h <;> norm_num at *
 
 theorem cubic_repair_cost : (2:ℕ)+3+3 ≤ 4*2 := by decide
@@ -82,6 +83,7 @@ theorem cubic_repair_cost : (2:ℕ)+3+3 ≤ 4*2 := by decide
 theorem quadratic_cap (l h : ℕ) (hl : l ≤ 1) (hm : l+h ≤ 4)
     (hex : ¬ (l=1 ∧ h=3)) :
     (l:ℝ)+(h:ℝ)/2 ≤ 2 := by
+  have hh : h ≤ 4 := by omega
   interval_cases l <;> interval_cases h <;> norm_num at *
 
 theorem quadratic_repair_cost : (2:ℝ)*(1+2+2) ≤ 5*2 := by norm_num
