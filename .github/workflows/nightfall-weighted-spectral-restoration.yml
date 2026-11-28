@@ -4,6 +4,7 @@ on:
     paths:
       - 'research/nightfall/formalization/structural_information/WeightedSpectralRestoration.lean'
       - 'research/nightfall/formalization/structural_information/SpectralRestorationLossDegree.lean'
+      - 'research/nightfall/formalization/structural_information/WeightedSpectralPatterns.lean'
       - '.github/workflows/nightfall-weighted-spectral-restoration.yml'
   workflow_dispatch:
 permissions:
@@ -28,7 +29,7 @@ jobs:
           git rev-parse HEAD > receipts/weighted-restoration/commit.txt
           cat lean-toolchain > receipts/weighted-restoration/compiler.txt
           git -C /tmp/mathlib4 rev-parse HEAD > receipts/weighted-restoration/mathlib.txt
-          for M in WeightedSpectralRestoration SpectralRestorationLossDegree; do
+          for M in WeightedSpectralRestoration SpectralRestorationLossDegree WeightedSpectralPatterns; do
           src=research/nightfall/formalization/structural_information/$M.lean
           sha256sum "$src" >> receipts/weighted-restoration/SHA256SUMS
           cp "$src" "/tmp/mathlib4/$M.lean"
@@ -39,7 +40,7 @@ jobs:
           python3 - <<'PY'
           import re
           from pathlib import Path
-          expected = {'WeightedSpectralRestoration': ['weighted_cs','weighted_cap','weighted_aggregate','weight_pair','high_degree_cap','cubic_cap','cubic_repair_cost','quadratic_cap','quadratic_repair_cost','weighted_repair_cost','finite_loss_transfer'], 'SpectralRestorationLossDegree': ['local_mul','BitTree.local_eval','BitTree.local_eval_sq','local_squared_loss','tree_loss_transfer']}
+          expected = {'WeightedSpectralRestoration': ['weighted_cs','weighted_cap','weighted_aggregate','weight_pair','high_degree_cap','cubic_cap','cubic_repair_cost','quadratic_cap','quadratic_repair_cost','weighted_repair_cost','finite_loss_transfer'], 'SpectralRestorationLossDegree': ['local_mul','BitTree.local_eval','BitTree.local_eval_sq','local_squared_loss','tree_loss_transfer'], 'WeightedSpectralPatterns': ['fiber_weight_pattern','small_fiber_cap','high_fiber_cap','cubic_fiber_cap','quadratic_fiber_cap']}
           allowed = {'propext','Classical.choice','Quot.sound'}
           for mod, names in expected.items():
               log = Path(f'receipts/weighted-restoration/{mod}-compile.log').read_text()
