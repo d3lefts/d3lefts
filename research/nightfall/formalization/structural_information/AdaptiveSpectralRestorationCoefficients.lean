@@ -212,4 +212,176 @@ theorem poly_centered (a : Coeff ι) (x : Word ι) :
 #print axioms derivative_expansion
 #print axioms derivative_restrict
 #print axioms poly_centered
+
+/-- Remove identically zero coefficients, without changing any expansion. -/
+noncomputable def active (a : Coeff ι) (F : Finset (Finset ι)) : Finset (Finset ι) :=
+  F.filter (fun S => a S ≠ 0)
+
+theorem active_subset (a : Coeff ι) (F : Finset (Finset ι)) : active a F ⊆ F :=
+  Finset.filter_subset _ _
+
+theorem active_sum (a : Coeff ι) (F : Finset (Finset ι)) (b : Finset ι → ℝ) :
+    ∑ S ∈ active a F,a S*b S = ∑ S ∈ F,a S*b S := by
+  classical
+  apply Finset.sum_subset (active_subset a F)
+  intro S hS hn
+  have hz : a S=0 := by
+    by_contra hh
+    exact hn (Finset.mem_filter.mpr ⟨hS,hh⟩)
+  simp [hz]
+
+theorem active_energy (a : Coeff ι) (F : Finset (Finset ι)) :
+    ∑ S ∈ active a F,(a S)^2 = ∑ S ∈ F,(a S)^2 := by
+  simpa [pow_two] using active_sum a F a
+
+theorem active_support (a : Coeff ι) (A : Finset ι) (d : ℕ)
+    (hd : degreeLE a d) (hu : unreadCoeffs a A) (F : Finset (Finset ι)) :
+    ∀ S ∈ active a F,S.card ≤ d ∧ Disjoint A S := by
+  classical
+  intro S hS
+  have hn := (Finset.mem_filter.mp hS).2
+  exact ⟨le_of_not_gt (fun h => hn (hd S h)),by
+    by_contra h; exact hn (hu S h)⟩
+
+theorem cylinder_coeff_loss (D : Submodule K (Word ι)) (p : Word ι → ℝ)
+    (hp0 : ∀ x, 0 ≤ p x) (hp : invariantMass (annihilator D) p)
+    (A : Finset ι) (h : Word ι) (d m : ℕ) (hc : Clean D A d m)
+    (a : Coeff ι) (hd : degreeLE a d) (hu : unreadCoeffs a A) :
+    (∑ x,cylinderMass p A h x*(poly a x-a ∅)^2)
+      ≤ (∑ x,cylinderMass p A h x)*(m:ℝ)*energy a := by
+  classical
+  let F : Finset (Finset ι) := univ.erase ∅
+  have hb := cylinder_spectral_loss D p hp0 hp A h d m hc (active a F)
+    (active_support a A d hd hu F) a
+  simp only [active_sum,active_energy] at hb
+  exact (by simpa only [poly_centered,energy,F] using hb)
+
+theorem shared_support_bound (S T : Finset ι) (i : ι) (hiS : i ∈ S) (hiT : i ∈ T)
+    (d : ℕ) (hS : S.card ≤ d) (hT : T.card ≤ d) :
+    (support (indicator S-indicator T)).card ≤ 2*d-2 := by
+  classical
+  have hsub : support (indicator S-indicator T) ⊆ S.erase i ∪ T.erase i := by
+    intro j hj
+    have hn := (mem_support _ _).1 hj
+    by_cases hjs : j ∈ S <;> by_cases hjt : j ∈ T
+    · exfalso; apply hn; simp [indicator,hjs,hjt]
+    · exact Finset.mem_union_left _ (Finset.mem_erase.mpr ⟨fun h => hjt (h.symm ▸ hiT),hjs⟩)
+    · exact Finset.mem_union_right _ (Finset.mem_erase.mpr ⟨fun h => hjs (h.symm ▸ hiS),hjt⟩)
+    · exfalso; apply hn; simp [indicator,hjs,hjt]
+  have hcard := (Finset.card_le_card hsub).trans (Finset.card_union_le _ _)
+  rw [Finset.card_erase_of_mem hiS,Finset.card_erase_of_mem hiT] at hcard
+  have hspos := Finset.card_pos.mpr ⟨i,hiS⟩
+  have htpos := Finset.card_pos.mpr ⟨i,hiT⟩
+  omega
+
+/-- Actual conditional derivative moment is exactly the product-cube
+influence, because every pair of active derivative supports shares i. -/
+theorem cylinder_derivative_eq (D : Submodule K (Word ι)) (p : Word ι → ℝ)
+    (hp : invariantMass (annihilator D) p)
+    (A : Finset ι) (h : Word ι) (d m : ℕ) (hc : Clean D A d m)
+    (a : Coeff ι) (hd : degreeLE a d) (hu : unreadCoeffs a A) (i : ι) :
+    (∑ x,cylinderMass p A h x*derivativeEnergy a i x) =
+      (∑ x,cylinderMass p A h x)*influence a i := by
+  classical
+  let F : Finset (Finset ι) := univ.filter (fun S => i ∈ S)
+  have hF := active_support a A d hd hu F
+  have hz (S : Finset ι) (hS : S ∈ active a F) (T : Finset ι)
+      (hT : T ∈ active a F) (hne : S ≠ T) :
+      gram (cylinderMass p A h) (indicator S) (indicator T)=0 := by
+    apply cylinder_gram_zero D p hp A h S T (hF S hS).2 (hF T hT).2
+    intro hr
+    have hn : indicator S-indicator T ≠ 0 := fun he =>
+      hne (indicator_injective (sub_eq_zero.mp he))
+    have hsi : i ∈ S := (Finset.mem_filter.mp (active_subset a F hS)).2
+    have hti : i ∈ T := (Finset.mem_filter.mp (active_subset a F hT)).2
+    exact (not_lt_of_ge (shared_support_bound S T i hsi hti d (hF S hS).1 (hF T hT).1))
+      (hc.1 _ hr hn)
+  have he := gram_orthogonal_energy (cylinderMass p A h) (active a F) a hz
+  simp only [active_sum,active_energy] at he
+  simpa only [derivativeEnergy,derivative_expansion,influence,F] using he
+
+noncomputable def uniformMass (ι : Type*) [Fintype ι] : Word ι → ℝ :=
+  fun _ => 1/(Fintype.card (Word ι):ℝ)
+
+theorem uniformMass_sum : ∑ x : Word ι, uniformMass ι x = 1 := by
+  classical
+  have hpos : (0:ℝ) < Fintype.card (Word ι) := by
+    exact_mod_cast (Fintype.card_pos_iff.mpr (show Nonempty (Word ι) from ⟨0⟩))
+  simp only [uniformMass,Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
+  field_simp
+
+theorem uniformMass_inv (D : Submodule K (Word ι)) :
+    invariantMass D (uniformMass ι) := fun _ _ _ => rfl
+
+theorem uniform_gram_orthogonal (S T : Finset ι) (hne : S ≠ T) :
+    gram (uniformMass ι) (indicator S) (indicator T)=0 := by
+  classical
+  have hn : indicator S-indicator T ∉ residual (⊥ : Submodule K (Word ι)) ∅ := by
+    simp [residual,sub_eq_zero,indicator_injective.eq_iff,hne]
+  have h := cylinder_gram_zero (⊥ : Submodule K (Word ι)) (uniformMass ι)
+    (uniformMass_inv _) ∅ 0 S T (by simp) (by simp) hn
+  simpa [cylinderMass] using h
+
+theorem uniform_parseval (a : Coeff ι) :
+    ∑ x,uniformMass ι x*(poly a x)^2 = ∑ S : Finset ι,(a S)^2 := by
+  have h := gram_orthogonal_energy (uniformMass ι) univ a
+    (fun S _ T _ hn => uniform_gram_orthogonal S T hn)
+  simpa [poly,uniformMass_sum] using h
+
+theorem uniform_mean (a : Coeff ι) :
+    ∑ x,uniformMass ι x*poly a x = a ∅ := by
+  classical
+  unfold poly
+  simp only [Finset.mul_sum]
+  rw [Finset.sum_comm,Finset.sum_eq_single (∅ : Finset ι)]
+  · simp only [char_zero,mul_one]
+    rw [← Finset.sum_mul,uniformMass_sum,one_mul]
+  · intro S _ hn
+    have hz := uniform_gram_orthogonal S ∅ hn
+    simp only [gram,char_zero,mul_one] at hz
+    calc
+      (∑ x,uniformMass ι x*(a S*character (indicator S) x)) =
+          a S*∑ x,uniformMass ι x*character (indicator S) x := by
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro x _
+            ring
+      _ = 0 := by rw [hz,mul_zero]
+  · simp
+
+theorem uniform_energy_le (a : Coeff ι)
+    (hb : ∀ x,0 ≤ poly a x ∧ poly a x ≤ 1) : energy a ≤ 1/4 := by
+  have hh : (∑ x,uniformMass ι x*(poly a x)^2) ≤
+      ∑ x,uniformMass ι x*poly a x := by
+    apply Finset.sum_le_sum
+    intro x _
+    have h := mul_nonneg (hb x).1 (sub_nonneg.mpr (hb x).2)
+    apply mul_le_mul_of_nonneg_left
+    · nlinarith
+    · unfold uniformMass; positivity
+  rw [uniform_parseval,uniform_mean] at hh
+  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ (∅ : Finset ι))] at hh
+  change (a ∅)^2+energy a ≤ a ∅ at hh
+  nlinarith [sq_nonneg (a ∅-1/2)]
+
+theorem uniform_mean_range (a : Coeff ι)
+    (hb : ∀ x,0 ≤ poly a x ∧ poly a x ≤ 1) : 0 ≤ a ∅ ∧ a ∅ ≤ 1 := by
+  rw [← uniform_mean]
+  constructor
+  · apply Finset.sum_nonneg
+    intro x _
+    exact mul_nonneg (by unfold uniformMass; positivity) (hb x).1
+  · rw [← uniformMass_sum (ι := ι)]
+    apply Finset.sum_le_sum
+    intro x _
+    simpa using mul_le_mul_of_nonneg_left (hb x).2
+      (by unfold uniformMass; positivity : 0 ≤ uniformMass ι x)
+
+#print axioms cylinder_coeff_loss
+#print axioms cylinder_derivative_eq
+#print axioms uniform_parseval
+#print axioms uniform_mean
+#print axioms uniform_energy_le
+#print axioms uniform_mean_range
+
 end Nightfall.AdaptiveSpectralRestoration
