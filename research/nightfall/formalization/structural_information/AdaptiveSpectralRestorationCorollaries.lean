@@ -38,7 +38,9 @@ theorem quadratic_density_error (C : Submodule K (Word ι)) (a : Coeff ι)
     have hrate : 2*((2:ℝ)+(t:ℝ)/105.42)⁻¹ ≤ tau := by
       rw [← div_eq_mul_inv]
       apply (div_le_iff₀ hpos).2
-      nlinarith
+      rw [div_eq_mul_inv]
+      norm_num at *
+      nlinarith [hmul, htau]
     exact hr.trans (by
       convert hrate using 1 <;> ring)
 
@@ -48,7 +50,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
 def cutMap (src dst : ι → V) : (V → K) →ₗ[K] Word ι where
   toFun := fun f e => f (src e)-f (dst e)
   map_add' := by intro f g; ext e; simp <;> abel
-  map_smul' := by intro c f; ext e; simp [smul_sub]
+  map_smul' := by intro c f; ext e; simp <;> ring
 
 def cutCode (src dst : ι → V) : Submodule K (Word ι) :=
   LinearMap.range (cutMap src dst)
@@ -230,6 +232,7 @@ theorem local_mul (A B : Finset ι) (f g : Word ι → ℝ)
     (hf : LocalOn A f) (hg : LocalOn B g) :
     LocalOn (A∪B) (fun x => f x*g x) := by
   intro x y h
+  change f x*g x=f y*g y
   rw [hf x y (fun i hi => h i (Finset.mem_union_left _ hi)),
     hg x y (fun i hi => h i (Finset.mem_union_right _ hi))]
 
@@ -380,7 +383,6 @@ theorem poly_square_moment (a : Coeff ι) (d : ℕ) (hd : degreeLE a d)
     rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro T _
-    rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro x _
     ring
