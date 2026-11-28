@@ -693,6 +693,8 @@ theorem adaptive_spectral_restoration_weighted_error
   exact (hRisk p hp0 hp1 hp).trans hrate
 
 
+set_option pp.fullNames true
+
 #print axioms disjoint_fiber_repair_exact
 #print axioms paid_closure
 #print axioms weighted_clean_row
