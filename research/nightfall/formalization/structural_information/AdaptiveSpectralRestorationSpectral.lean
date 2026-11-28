@@ -129,9 +129,9 @@ theorem gram_row_cap {J : Type*} [DecidableEq J]
     apply Finset.sum_congr rfl
     intro j _
     by_cases hij : R i j
-      · simp [hij, (hsym i j).mp hij]
-      · have hji : ¬ R j i := fun h => hij ((hsym j i).mp h)
-        simp [hij, hji]
+    · simp [hij, (hsym i j).mp hij]
+    · have hji : ¬ R j i := fun h => hij ((hsym j i).mp h)
+      simp [hij, hji]
   have heq : (∑ i ∈ F,∑ j ∈ F,if R i j then mass*((a i)^2+(a j)^2)/2 else 0) =
       mass/2*((∑ i ∈ F,∑ j ∈ F,if R i j then (a i)^2 else 0)+
         (∑ i ∈ F,∑ j ∈ F,if R i j then (a j)^2 else 0)) := by
