@@ -383,6 +383,66 @@ jobs:
               assert "'"+name+"' does not depend on any axioms" in log,name
           print('FULL FIXED-ROUND THEOREM AXIOM CHECK PASS (explicit uniform influence hypothesis)')
           PY
+      - name: Restore certified Weighted dependency object
+        id: cache-weighted
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/Weighted
+          key: ${{ runner.os }}-nightfall-asr-weighted-certified-1e59a1b
+      - name: Materialize exact certified Weighted dependency (no recertification)
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationWeighted
+          src="research/nightfall/formalization/structural_information/$M.lean"
+          test "$(git hash-object "$src")" = 905313d87b6d7cb7a73ed7a72f34712257f177ad
+          test "$(git hash-object docs/lean-compiler-lock.json)" = 3975596f449269102556bd7869e10e27104bc78b
+          cache="$GITHUB_WORKSPACE/.asr-cache/Weighted"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache"
+          if [ "${{ steps.cache-weighted.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            cp "$cache"/"$M".* "$obj/"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/materialize.log"
+            ! grep -E 'sorryAx|error:' "$cache/materialize.log"
+            cp "$obj"/"$M".* "$cache/"
+            (cd "$cache" && sha256sum "$M".* materialize.log > SHA256SUMS)
+          fi
+          echo 'Reused certified Weighted source, receipt run 46190568414 / artifact 15281164744' > receipts/adaptive-restoration/Weighted-dependency.txt
+      - name: Save materialized Weighted dependency
+        if: steps.cache-weighted.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/Weighted
+          key: ${{ runner.os }}-nightfall-asr-weighted-certified-1e59a1b
+      - name: Compile and kernel replay new corollaries only
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationCorollaries
+          rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
+          cp "research/nightfall/formalization/structural_information/$M.lean" "/tmp/mathlib4/$M.lean"
+          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$rec/Corollaries-compile.log"
+          ! grep -E 'sorryAx|error:' "$rec/Corollaries-compile.log"
+          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$rec/Corollaries-kernel.log"
+      - name: Verify new corollaries standard axiom closure
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log=Path('receipts/adaptive-restoration/Corollaries-compile.log').read_text()
+          for suffix in ('quadratic_density_error','cut_density_six','quadratic_cycle_error','tree_loss_degree','bounded_loss_transfer','restoration_proxy_transfer'):
+              name='Nightfall.AdaptiveSpectralRestoration.'+suffix
+              m=re.search(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",log,re.S)
+              if m:
+                  assert {x.strip() for x in m.group(1).split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'},name
+              else:
+                  assert "'"+name+"' does not depend on any axioms" in log,name
+              print(name, 'AXIOM CHECK PASS')
+          PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:

@@ -308,7 +308,7 @@ theorem uniformMass_sum : ∑ x : Word ι, uniformMass ι x = 1 := by
   have hpos : (0:ℝ) < Fintype.card (Word ι) := by
     exact_mod_cast (Fintype.card_pos_iff.mpr (show Nonempty (Word ι) from ⟨0⟩))
   simp only [uniformMass,Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
-  field_simp
+  field_simp [ne_of_gt hpos]
 
 theorem uniformMass_inv (D : Submodule K (Word ι)) :
     invariantMass D (uniformMass ι) := fun _ _ _ => rfl
@@ -323,7 +323,8 @@ theorem uniform_gram_orthogonal (S T : Finset ι) (hne : S ≠ T) :
   have he : cylinderMass (uniformMass ι) ∅ 0 = uniformMass ι := by
     funext x
     simp [cylinderMass]
-  rwa [he] at h
+  rw [he] at h
+  exact h
 
 theorem uniform_parseval (a : Coeff ι) :
     ∑ x,uniformMass ι x*(poly a x)^2 = ∑ S : Finset ι,(a S)^2 := by

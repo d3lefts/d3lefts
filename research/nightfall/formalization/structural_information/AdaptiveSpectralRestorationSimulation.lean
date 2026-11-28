@@ -133,7 +133,7 @@ theorem rawPhi_drop (a : Coeff ι) (h h' : History ι) (x : Word ι)
     (fun j _ _ => sq_nonneg ((poly a x-poly a (x+Pi.single j 1))/2))
   have he := Finset.add_sum_erase F (fun j => derivativeEnergy a j x) hF
   unfold rawPhi
-  change (∑ j ∈ (univ : Finset ι)\h'.1,derivativeEnergy a j x) ≤ ∑ j ∈ F.erase i,derivativeEnergy a j x at hle
+  change (∑ j ∈ univ\h'.1,derivativeEnergy a j x) ≤ ∑ j ∈ F.erase i,derivativeEnergy a j x at hle
   change derivativeEnergy a i x + (∑ j ∈ F.erase i,derivativeEnergy a j x) =
     ∑ j ∈ F,derivativeEnergy a j x at he
   change _ ≤ (∑ j ∈ F,derivativeEnergy a j x)-_
@@ -180,7 +180,8 @@ theorem cylinder_raw_phi (D : Submodule K (Word ι)) (p : Word ι → ℝ)
   have hi' : i ∈ h.1 := by
     by_contra hn
     exact hi (Finset.mem_sdiff.mpr ⟨Finset.mem_univ _,hn⟩)
-  rw [historyCoeff, influence_read_zero _ h.1 (restrict_unread a h.1 h.2) i hi',mul_zero]
+  change (∑ x,cylinderMass p h.1 h.2 x)*influence (restrictCoeff a h.1 h.2) i = 0
+  rw [influence_read_zero _ h.1 (restrict_unread a h.1 h.2) i hi',mul_zero]
 
 theorem cylinder_raw_loss (D : Submodule K (Word ι)) (p : Word ι → ℝ)
     (hp0 : ∀ x,0 ≤ p x) (hp : invariantMass (annihilator D) p)
@@ -235,12 +236,12 @@ theorem state_mass_eq (next : History ι → Finset ι) (hnext : ∀ h,h.1 ⊆ n
   have he' : (∀ i ∈ (runSchedule next x t).1,y i=recordRead (runSchedule next x t).1 x i) ↔
       (∀ i ∈ (runSchedule next x t).1,y i=x i) := by
     constructor <;> intro hh i hi <;> simpa [recordRead,hi] using hh i hi
-  by_cases hh : runSchedule next y t=runSchedule next x t
-  · have hm := he'.mpr (he.mp hh)
-    rw [if_pos hh, if_pos hm]
-  · have hn : ¬ (∀ i ∈ (runSchedule next x t).1,y i=recordRead (runSchedule next x t).1 x i) :=
-      fun h => hh (he.mpr (he'.mp h))
-    simp [hh,hn]
+  by_cases hs : runSchedule next y t = runSchedule next x t
+  · have hh := he'.2 (he.mp hs)
+    rw [if_pos hs,if_pos hh]
+  · have hh : ¬ (∀ i ∈ (runSchedule next x t).1,y i=recordRead (runSchedule next x t).1 x i) :=
+      fun h => hs (he.mpr (he'.mp h))
+    rw [if_neg hs,if_neg hh]
 
 /-- Transfer a conditional cylinder inequality to an arbitrary adaptive
 schedule by partitioning its actual histories. -/
