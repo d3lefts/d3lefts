@@ -664,8 +664,8 @@ theorem adaptive_spectral_restoration_weighted_error
   let B := ((d:ℝ)/4)^(-e)
   let z := (riskFactor d:ℝ)/tau
   let t := ⌈(z^e-B)/(e*k)⌉₊
-  have hd0 : 0 < (d:ℝ) := by exact_mod_cast (show 0<d by omega)
-  have hm0 : 0 < (riskFactor d:ℝ) := by exact_mod_cast (show 0<riskFactor d by unfold riskFactor; split_ifs <;> omega)
+  have hd0 : 0 < (d:ℝ) := by exact_mod_cast (show 0 < d by omega)
+  have hm0 : 0 < (riskFactor d:ℝ) := by exact_mod_cast (show 0 < riskFactor d by unfold riskFactor; split_ifs <;> omega)
   have he : 0 < e := by dsimp [e]; linarith
   have hk : 0 < k := div_pos ha0 (Real.rpow_pos_of_pos hd0 _)
   have hz : 0 < z := div_pos hm0 htau
