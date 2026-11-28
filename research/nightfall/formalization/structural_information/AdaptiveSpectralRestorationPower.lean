@@ -80,7 +80,7 @@ theorem rpow_jensen {Ω : Type*} [Fintype Ω]
     (hx : ∀ i, 0 ≤ x i) (alpha : ℝ) (ha : 1 ≤ alpha) :
     (∑ i,p i*x i)^alpha ≤ ∑ i,p i*(x i)^alpha := by
   simpa only [smul_eq_mul] using
-    (convexOn_rpow ha).map_sum_le (s := (Finset.univ : Finset Ω))
+    (convexOn_rpow ha).map_sum_le (t := (Finset.univ : Finset Ω)) (w := p) (p := x)
       (fun i _ => hp i) h1 (fun i _ => (show x i ∈ Set.Ici (0:ℝ) from hx i))
 
 #print axioms rpow_reciprocal_step
