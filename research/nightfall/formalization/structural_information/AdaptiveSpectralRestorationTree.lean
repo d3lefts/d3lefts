@@ -84,7 +84,9 @@ def runSchedule (next : History ι → Finset ι) (x : Word ι) : ℕ → Histor
 
 theorem schedule_record (next : History ι → Finset ι) (x : Word ι) (t : ℕ) :
     (runSchedule next x t).2 = recordRead (runSchedule next x t).1 x := by
-  cases t <;> simp [runSchedule,recordRead]
+  cases t with
+  | zero => ext i; simp [runSchedule,recordRead]
+  | succ t => rfl
 
 theorem schedule_cylinder (next : History ι → Finset ι)
     (hnext : ∀ h, h.1 ⊆ next h) (x y : Word ι) (t : ℕ) :
