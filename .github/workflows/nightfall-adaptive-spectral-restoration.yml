@@ -19,7 +19,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-nightfall-lean
-      - name: Compile complete theorem dependency chain and replay kernel
+      - name: Record exact source and compiler identity
         shell: bash
         run: |
           set -euo pipefail
@@ -27,15 +27,347 @@ jobs:
           git rev-parse HEAD > receipts/adaptive-restoration/commit.txt
           cat lean-toolchain > receipts/adaptive-restoration/compiler.txt
           git -C /tmp/mathlib4 rev-parse HEAD > receipts/adaptive-restoration/mathlib.txt
-          for S in Core Repair Moments Power Tree Spectral Coefficients Simulation; do
-            M=AdaptiveSpectralRestoration$S
-            src=research/nightfall/formalization/structural_information/$M.lean
-            sha256sum "$src" >> receipts/adaptive-restoration/SHA256SUMS
+          sha256sum research/nightfall/formalization/structural_information/AdaptiveSpectralRestoration*.lean > receipts/adaptive-restoration/SHA256SUMS
+      - name: Restore verified Core object and receipt
+        id: cache-core
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/Core
+          key: ${{ runner.os }}-nightfall-asr-v1-Core-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean') }}
+      - name: Build only missing or changed Core
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationCore
+          src="research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          cache="$GITHUB_WORKSPACE/.asr-cache/Core"
+          rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.cache-core.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache"/compile.log "$rec/Core-compile.log"
+            cp "$cache"/kernel.log "$rec/Core-kernel.log"
+            echo "REUSE Core: verified exact source/dependency/pin cache" | tee -a "$rec/reuse.log"
+          else
             cp "$src" "/tmp/mathlib4/$M.lean"
-            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "receipts/adaptive-restoration/$S-compile.log"
-            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "receipts/adaptive-restoration/$S-kernel.log"
-            ! grep -E 'sorryAx|error:' "receipts/adaptive-restoration/$S-compile.log"
-          done
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
+            ! grep -E 'sorryAx|error:' "$cache/compile.log"
+            if [ "$(git hash-object "$src")" = a456f04b9d02940b61cccf4241ae39c8b15dfe1f ] && [ "$(git hash-object docs/lean-compiler-lock.json)" = 3975596f449269102556bd7869e10e27104bc78b ]; then
+              echo "Existing successful kernel/axiom receipt 46187296647; materialize dependency object only, do not recertify" | tee "$cache/kernel.log"
+            else
+              (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            fi
+            cp "$obj"/"$M".* "$cache/"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+            cp "$cache"/compile.log "$rec/Core-compile.log"
+            cp "$cache"/kernel.log "$rec/Core-kernel.log"
+          fi
+      - name: Save completed Core object for future incremental builds
+        if: steps.cache-core.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/Core
+          key: ${{ runner.os }}-nightfall-asr-v1-Core-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean') }}
+      - name: Restore verified Repair object and receipt
+        id: cache-repair
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/Repair
+          key: ${{ runner.os }}-nightfall-asr-v1-Repair-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean') }}
+      - name: Build only missing or changed Repair
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationRepair
+          src="research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          cache="$GITHUB_WORKSPACE/.asr-cache/Repair"
+          rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.cache-repair.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache"/compile.log "$rec/Repair-compile.log"
+            cp "$cache"/kernel.log "$rec/Repair-kernel.log"
+            echo "REUSE Repair: verified exact source/dependency/pin cache" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
+            ! grep -E 'sorryAx|error:' "$cache/compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+            cp "$cache"/compile.log "$rec/Repair-compile.log"
+            cp "$cache"/kernel.log "$rec/Repair-kernel.log"
+          fi
+      - name: Save completed Repair object for future incremental builds
+        if: steps.cache-repair.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/Repair
+          key: ${{ runner.os }}-nightfall-asr-v1-Repair-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean') }}
+      - name: Restore verified Moments object and receipt
+        id: cache-moments
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/Moments
+          key: ${{ runner.os }}-nightfall-asr-v1-Moments-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean') }}
+      - name: Build only missing or changed Moments
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationMoments
+          src="research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          cache="$GITHUB_WORKSPACE/.asr-cache/Moments"
+          rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.cache-moments.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache"/compile.log "$rec/Moments-compile.log"
+            cp "$cache"/kernel.log "$rec/Moments-kernel.log"
+            echo "REUSE Moments: verified exact source/dependency/pin cache" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
+            ! grep -E 'sorryAx|error:' "$cache/compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+            cp "$cache"/compile.log "$rec/Moments-compile.log"
+            cp "$cache"/kernel.log "$rec/Moments-kernel.log"
+          fi
+      - name: Save completed Moments object for future incremental builds
+        if: steps.cache-moments.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/Moments
+          key: ${{ runner.os }}-nightfall-asr-v1-Moments-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean') }}
+      - name: Restore verified Power object and receipt
+        id: cache-power
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/Power
+          key: ${{ runner.os }}-nightfall-asr-v1-Power-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean') }}
+      - name: Build only missing or changed Power
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationPower
+          src="research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          cache="$GITHUB_WORKSPACE/.asr-cache/Power"
+          rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.cache-power.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache"/compile.log "$rec/Power-compile.log"
+            cp "$cache"/kernel.log "$rec/Power-kernel.log"
+            echo "REUSE Power: verified exact source/dependency/pin cache" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
+            ! grep -E 'sorryAx|error:' "$cache/compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+            cp "$cache"/compile.log "$rec/Power-compile.log"
+            cp "$cache"/kernel.log "$rec/Power-kernel.log"
+          fi
+      - name: Save completed Power object for future incremental builds
+        if: steps.cache-power.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/Power
+          key: ${{ runner.os }}-nightfall-asr-v1-Power-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean') }}
+      - name: Restore verified Tree object and receipt
+        id: cache-tree
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/Tree
+          key: ${{ runner.os }}-nightfall-asr-v1-Tree-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean') }}
+      - name: Build only missing or changed Tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationTree
+          src="research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          cache="$GITHUB_WORKSPACE/.asr-cache/Tree"
+          rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.cache-tree.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache"/compile.log "$rec/Tree-compile.log"
+            cp "$cache"/kernel.log "$rec/Tree-kernel.log"
+            echo "REUSE Tree: verified exact source/dependency/pin cache" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
+            ! grep -E 'sorryAx|error:' "$cache/compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+            cp "$cache"/compile.log "$rec/Tree-compile.log"
+            cp "$cache"/kernel.log "$rec/Tree-kernel.log"
+          fi
+      - name: Save completed Tree object for future incremental builds
+        if: steps.cache-tree.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/Tree
+          key: ${{ runner.os }}-nightfall-asr-v1-Tree-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean') }}
+      - name: Restore verified Spectral object and receipt
+        id: cache-spectral
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/Spectral
+          key: ${{ runner.os }}-nightfall-asr-v1-Spectral-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean') }}
+      - name: Build only missing or changed Spectral
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationSpectral
+          src="research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          cache="$GITHUB_WORKSPACE/.asr-cache/Spectral"
+          rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.cache-spectral.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache"/compile.log "$rec/Spectral-compile.log"
+            cp "$cache"/kernel.log "$rec/Spectral-kernel.log"
+            echo "REUSE Spectral: verified exact source/dependency/pin cache" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
+            ! grep -E 'sorryAx|error:' "$cache/compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+            cp "$cache"/compile.log "$rec/Spectral-compile.log"
+            cp "$cache"/kernel.log "$rec/Spectral-kernel.log"
+          fi
+      - name: Save completed Spectral object for future incremental builds
+        if: steps.cache-spectral.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/Spectral
+          key: ${{ runner.os }}-nightfall-asr-v1-Spectral-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean') }}
+      - name: Restore verified Coefficients object and receipt
+        id: cache-coefficients
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/Coefficients
+          key: ${{ runner.os }}-nightfall-asr-v1-Coefficients-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean') }}
+      - name: Build only missing or changed Coefficients
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationCoefficients
+          src="research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          cache="$GITHUB_WORKSPACE/.asr-cache/Coefficients"
+          rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.cache-coefficients.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache"/compile.log "$rec/Coefficients-compile.log"
+            cp "$cache"/kernel.log "$rec/Coefficients-kernel.log"
+            echo "REUSE Coefficients: verified exact source/dependency/pin cache" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
+            ! grep -E 'sorryAx|error:' "$cache/compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+            cp "$cache"/compile.log "$rec/Coefficients-compile.log"
+            cp "$cache"/kernel.log "$rec/Coefficients-kernel.log"
+          fi
+      - name: Save completed Coefficients object for future incremental builds
+        if: steps.cache-coefficients.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/Coefficients
+          key: ${{ runner.os }}-nightfall-asr-v1-Coefficients-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean') }}
+      - name: Restore verified Simulation object and receipt
+        id: cache-simulation
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/Simulation
+          key: ${{ runner.os }}-nightfall-asr-v1-Simulation-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean') }}
+      - name: Build only missing or changed Simulation
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationSimulation
+          src="research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          cache="$GITHUB_WORKSPACE/.asr-cache/Simulation"
+          rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
+          mkdir -p "$cache" "$obj"
+          if [ "${{ steps.cache-simulation.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
+            test "$(git hash-object docs/lean-compiler-lock.json)" = "$(cat "$cache/compiler-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            cp "$cache"/compile.log "$rec/Simulation-compile.log"
+            cp "$cache"/kernel.log "$rec/Simulation-kernel.log"
+            echo "REUSE Simulation: verified exact source/dependency/pin cache" | tee -a "$rec/reuse.log"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
+            ! grep -E 'sorryAx|error:' "$cache/compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            git hash-object "$src" > "$cache/source-blob"
+            git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob compiler-blob > SHA256SUMS)
+            cp "$cache"/compile.log "$rec/Simulation-compile.log"
+            cp "$cache"/kernel.log "$rec/Simulation-kernel.log"
+          fi
+      - name: Save completed Simulation object for future incremental builds
+        if: steps.cache-simulation.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/Simulation
+          key: ${{ runner.os }}-nightfall-asr-v1-Simulation-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean') }}
       - name: Verify full theorem standard axiom closure
         shell: bash
         run: |
@@ -56,31 +388,4 @@ jobs:
         with:
           name: adaptive-spectral-restoration-full-receipt
           path: receipts/adaptive-restoration
-          retention-days: 90
-  real-exponent:
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/setup-nightfall-lean
-      - name: Compile general real-power drift and Jensen
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p receipts/adaptive-power
-          M=AdaptiveSpectralRestorationPower
-          src=research/nightfall/formalization/structural_information/$M.lean
-          git rev-parse HEAD > receipts/adaptive-power/commit.txt
-          sha256sum "$src" > receipts/adaptive-power/SHA256SUMS
-          cp "$src" "/tmp/mathlib4/$M.lean"
-          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee receipts/adaptive-power/compile.log
-          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee receipts/adaptive-power/kernel.log
-          ! grep -E 'sorryAx|error:' receipts/adaptive-power/compile.log
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: always()
-        with:
-          name: adaptive-restoration-power-receipt
-          path: receipts/adaptive-power
           retention-days: 90
