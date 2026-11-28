@@ -238,10 +238,10 @@ theorem state_mass_eq (next : History ι → Finset ι) (hnext : ∀ h,h.1 ⊆ n
     constructor <;> intro hh i hi <;> simpa [recordRead,hi] using hh i hi
   by_cases hs : runSchedule next y t = runSchedule next x t
   · have hh := he'.2 (he.mp hs)
-    simp [hs,hh]
+    rw [if_pos hs,if_pos hh]
   · have hh : ¬ (∀ i ∈ (runSchedule next x t).1,y i=recordRead (runSchedule next x t).1 x i) :=
       fun h => hs (he.mpr (he'.mp h))
-    simp [hs,hh]
+    rw [if_neg hs,if_neg hh]
 
 /-- Transfer a conditional cylinder inequality to an arbitrary adaptive
 schedule by partitioning its actual histories. -/
