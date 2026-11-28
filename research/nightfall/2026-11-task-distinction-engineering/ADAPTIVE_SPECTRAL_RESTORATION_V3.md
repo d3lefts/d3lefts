@@ -1,0 +1,49 @@
+# Adaptive Spectral Restoration — v3 research manuscript checkpoint
+Date: 2026-11-28. Author-side consolidation; not a submission or priority claim.
+Credit: NIGHTFALL parent theorem and the parallel weighted-restoration/corollary proof lineage. Preserve both lineages and their immutable receipts.
+
+## 1. Certified dependencies and scope
+- v0.2 theorem: PR #1250, exact tested head 60384a5cc3e11ee81d6de7960e32202ebae9c060, run 46190372567, artifact 15281382226; merged to main at b8ca0b6048857a2e9df7632bcba8cfd3d1836c10.
+- Weighted fixed-round and error-target theorems: PR #1252, exact tested head 1e59a1ba7c994b4d1bb66b7c1eb9f5cb099075d3, run 46190568414, artifact 15281164744. Job 141120295901 succeeded, including kernel replay and weighted standard-axiom audit; all eight parent objects reused. Certified on isolated branch, not yet integrated into main as of inspection. Its baseline is 9f91210ea573b6d4dce6c3109f8835c0fca68df3, not the final v0.2 head. Parent source differences must be reconciled by the active parallel lineage, not blindly copied over main. PR #1251 is a separate exploratory lineage, not the successful weighted receipt.
+- Lean 4.36.0-rc2 / Mathlib 9d581dfff2e41de989072ea63abf3daf69311520, unchanged.
+- The two central results explicitly assume the uniform-cube influence law; numerical and graph instantiations and the transfer below are author-side corollaries until their own matching certificates are available. No human prepublication review gate.
+
+## 2. Main theorem (weighted)
+Let C <= F_2^n, D=C^perp, r_D(A)=dim {v in D: supp(v) subset A}, rho=max_{nonempty A} r_D(A)/|A| (zero when n=0). Let f:{-1,1}^n -> [0,1] have multilinear degree at most d>=2 on the entire cube. Assume the uniform-cube influence law max_i Inf_i(g)>=a_d Var_U(g)^alpha, a_d>0, alpha>1, for bounded degree<=d functions, with half-difference normalization. Set k=a_d/d^alpha, e=alpha-1.
+Use one of the two certified WeightedMode choices:
+* d=2, M=4, c=5/2, K=2;
+* d>=3, M=3, c=2d-2, K=1.
+Require c rho<1. For each integer t>=0 there exists a single deterministic original-bit query tree T, independent of the input law P, with output in [0,1], pathwise query cost <= min(n,floor(t/(1-c rho))) and simultaneous squared risk
+  E_P[(f-T)^2] <= K [(4/d)^e + e k t]^(-1/e)
+for every C-translation-invariant P, equivalently every mixture of uniform affine cosets.
+For target tau>0 choose t=ceil_+(((K/tau)^e-(4/d)^e)/(e k)), with ceil_+ = max(0,ceil).
+The unweighted v0.2 theorem remains available with K=M and all its original permissible (M,c). In particular v3 is not claiming the weighted quadratic factor 2 across the full rho<1/2 regime.
+
+## 3. Proof mechanism and independently checked weighted estimate
+The v0.2 algorithm queries a primary influential coordinate, then repairs short residual dual words (weight <=2d-2) and large spectral fibers. All repairs cost <= c times their increase in r_D. The weighted theorem extends this to a paid closure: continue while a strict superset B of A has |B|-|A| <= c(r_D(B)-r_D(A)). Termination follows from strict growth; a density bound excludes a nonempty paid expansion at A=empty. At every checkpoint |A| <= t+c r_D(A); solving gives the query bound.
+At a clean checkpoint distinct supports in a nonconstant fiber are disjoint: their symmetric difference is a nonzero residual dual word, and intersection would give weight <=2d-2. Pair sizes sum >=2d-1, so each member of a nonsingleton fiber has size >=d-1 and at most one member has size d-1.
+A fiber of size j has j-1 independent residual differences, by disjointness. Querying its union costs the sum of its support sizes, and lifts those j-1 differences into the paid rank increment. Thus:
+* d=2: at most four members by ordinary clean closure. If a singleton has two distinct partners, the three disjoint supports have sizes 1,2,2 and union cost 5, rank increment >=2, forbidden by paid closure at c=5/2. Hence singleton rows have <=2 entries, degree-two rows <=4.
+* d=3: at most three members; if a degree-two support has two partners their sizes are 2,3,3, cost 8, rank increment >=2, forbidden at c=4. Thus each row has at most its support degree entries.
+* d>=4: at most three members, and every member of a nonsingleton fiber has size >=d-1>=3; singleton fibers satisfy the same row bound.
+For each nonempty support S, therefore |F(S)|<=K |S|. By (a_S +/- a_T)^2>=0, 2|a_S a_T|<=a_S^2+a_T^2. Grouping by fibers, risk <= sum_S |F(S)| a_S^2 <= K sum_S |S| a_S^2 = K Psi. Signs do not alter the inequality. The constant term is isolated and matches the conditional mean. The original derivative moment identities, tower drift and Jensen remain unchanged, so u_{t+1}<=u_t-k u_t^alpha and the certified real-power potential closes the bound.
+This is a risk improvement, not a change in the influence exponent. At fixed d,c and small tau, replacing the old K=M by the weighted K improves the leading round budget by (M/K)^(alpha-1). At d=2 with alpha=2, factor 2; at d=3 with alpha=5/2, factor 3^(3/2); at d>=4 compared with the optimized old M=2, factor 2^(3/2). The certified weighted mode uses M=3 even in the latter case; the old M=2 is feasible because 3d<=2(2d-2). Keep exact ceilings for finite tau.
+
+## 4. Quadratic and graph corollaries (author-side)
+Paper II gives Var(g)^2 <= 105.42 B^2 max Inf_i for degree<=2; for g in [0,1], center at 1/2 and use B=1/2. Thus a_2=4/105.42, alpha=2, k=1/105.42. Weighted t=ceil_+(105.42(2/tau-2)), with coarser ceil(210.84/tau).
+For a connected undirected graph with edge connectivity lambda>=6, take C its binary cycle space and D its cut space. r_D(A)=components(G-A)-1: a cut supported in A is determined by a binary assignment to components of G-A modulo constants. If there are k>=2 components, their boundaries each have at least lambda edges, counted twice at most, so 2|A|>=lambda k>=lambda(k-1). When k=1 rank is zero. Hence rho<=2/lambda. At c=5/2 the query bound is
+  min(n, floor(lambda/(lambda-5) * ceil_+(105.42(2/tau-2)))).
+In particular lambda=6 yields <=6 ceil(210.84/tau). This halves the leading v0.2 budget 6 ceil(421.68/tau) with the same density threshold. The graph need not be regular. For d>=3, lambda>4d-4 suffices with K=1.
+For a uniform cycle law of a loopless connected graph, any product component supported in C is a point mass (no unit coordinate vector in C). Consequently Wyner common information equals log_2 |C|=|E|-|V|+1 bits. For six-regular graphs that is 2|E|/3+1. The separation is between sufficient simulation mechanisms, not between minimum query complexities. For high-girth graph families the earlier accessible-latent lower bound also applies; do not claim every moment-equivalent proxy has extensive Wyner cost.
+
+## 5. Distribution transfer (author-side corollary; independent of source construction)
+For any tree T of maximum depth q and f of degree d, use path leaf indicators L_l(x)=product of literals (1+/-x_i)/2; repeated coordinates can be removed, inconsistent leaves vanish. Since T=sum_l v_l L_l and T^2=sum_l v_l^2 L_l, both have multilinear degree <=q, not 2q. On the cube the actual squared loss H=(f-T)^2=f^2-2fT+T^2 has degree <= k0=min(n,max(2d,d+q)).
+Consequently, if an arbitrary input law P agrees with an invariant proxy Q on all marginals through k0, its risk is exactly the same as Q's for the constructed tree. This is a consequence of moment matching, not a novel claim about moment matching itself. For the actual weighted tree, q can be bounded by min(n,floor(t/(1-c rho))). The hypothesis is at that degree, not merely 2d. If instead TV(P,Q)<=eta, bounded loss gives risk <=tau+eta.
+A useful more local version: writing Fourier coefficients Hhat(S), exact discrepancy is sum_S Hhat(S)(E_P chi_S-E_Q chi_S); it is bounded in absolute value by the sum of absolute products. Only nonzero loss coefficients matter. This is a verifiable task-specific sufficient criterion.
+New direct invariant-proxy formulation: for arbitrary P let Q=P*Unif(C) (add an independent uniform codeword in binary notation). Then Q is C-invariant, and E_Q chi_S=E_P chi_S if indicator(S) in D, zero otherwise. If all nondual moments of P through k0 vanish, the two laws agree on all k0 marginals, and the same tree works for P even if P is not C-invariant. More generally
+  risk_P <= tau + sum_{S: indicator(S) notin D, |S|<=k0} |Hhat(S)| |E_P chi_S|.
+Proof: convolution multiplies character expectations, and average of a nontrivial character on C is zero by pairing with a codeword on which it is -1. This construction fixes the proxy, rather than requiring a search for one. No dimension-independent guarantee follows from a uniform per-moment error alone without controlling the weighted sum. This extension is elementary and should be presented as a corollary, not a new flagship theorem.
+
+## 6. Publication positioning and scope
+The novel candidate is rank-paid spectral restoration plus weighted risk and influence-driven potential, not generalized Hamming weights, affine Fourier orthogonality, density-restoring partitions, or elementary bounded-loss transfer. Credit Wei (generalized Hamming weights), the Aaronson–Ambainis influence framework, and existing density-restoration literature. The dated priority audit is provisional; a complete literature bibliography and adversarial priority check remain before making a priority claim. Preserve the source-oblivious quantifier order and explicit influence hypothesis. Do not absorb Simon-law dyadic interpolation or frangible-gap work into this manuscript.
+Next decisive step: integrate the parallel branch's exact certified weighted terminal with final main baseline and verify corollary receipts without rebuilding previously certified papers. Do not mark the author-side corollaries as kernel-certified before checking their exact declarations and replay.
