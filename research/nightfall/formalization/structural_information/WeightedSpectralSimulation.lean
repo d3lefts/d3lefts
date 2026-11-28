@@ -1,4 +1,4 @@
-import WeightedSpectralRisk
+import WeightedSpectralCoefficientRisk
 
 /-! Weighted terminal: actual original-bit query tree and simultaneous
 risk guarantee for all invariant laws. Reuses the new parent paper's
