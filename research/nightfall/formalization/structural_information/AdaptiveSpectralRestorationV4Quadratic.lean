@@ -169,19 +169,19 @@ theorem gram_reciprocal_weighted {J : Type*} [DecidableEq J]
     · rw [if_pos h]
       have hwi := hw i hi
       have hwj := hw j hj
-      have hpair : |a i|*|a j| ≤ (b i j+b j i)/2 := by
-        apply (mul_le_mul_right (mul_pos hwi hwj)).mp
+      have hpair : |a i| * |a j| ≤ (b i j+b j i)/2 := by
+        apply (mul_le_mul_right₀ (mul_pos hwi hwj)).mp
         have he : (b i j+b j i)/2*(w i*w j)=
-            ((w i*|a i|)^2+(w j*|a j|)^2)/2 := by
+            ((w i * |a i|)^2+(w j * |a j|)^2)/2 := by
           dsimp [b]
           rw [mul_pow,mul_pow,sq_abs,sq_abs]
           field_simp [ne_of_gt hwi,ne_of_gt hwj] <;> ring
         rw [he]
-        nlinarith [sq_nonneg (w i*|a i|-w j*|a j|)]
+        nlinarith [sq_nonneg (w i * |a i|-w j * |a j|)]
       calc
         _ ≤ |a i*a j*G i j| := le_abs_self _
-        _ = |a i|*|a j|*|G i j| := by rw [abs_mul,abs_mul]
-        _ ≤ |a i|*|a j|*mass := mul_le_mul_of_nonneg_left (habs i hi j hj) (by positivity)
+        _ = |a i| * |a j| * |G i j| := by rw [abs_mul,abs_mul]
+        _ ≤ |a i| * |a j| * mass := mul_le_mul_of_nonneg_left (habs i hi j hj) (by positivity)
         _ ≤ _ := by nlinarith [mul_le_mul_of_nonneg_right hpair hmass]
     · rw [if_neg h,hzero i hi j hj h,mul_zero]
   have hsum := Finset.sum_le_sum (fun i hi =>
@@ -347,11 +347,10 @@ theorem variable_quadratic_prefix_error
   have hc1 : ((2*2-2:ℕ):ℝ) ≤ c := by norm_num; exact hc.2.1
   have hc2 : ((2*(m+1):ℕ):ℝ) ≤ c*(m:ℝ) := hc.2.2
   have hK : 0 < (m:ℝ)/2 := by positivity
-  have hround : (((((m:ℝ)/2)/tau)^(2-1)-((2:ℝ)/4)^(-(2-1)))/
-        ((2-1)*(4/105.42/(2:ℝ)^(2:ℝ)))) =
+  have hround : (((((m:ℝ)/2)/tau)^((2:ℝ)-1)-((2:ℝ)/4)^(-((2:ℝ)-1)))/
+        (((2:ℝ)-1)*(4/105.42/(2:ℝ)^(2:ℝ)))) =
         105.42*((m:ℝ)/(2*tau)-2) := by
-    norm_num [Real.rpow_natCast,Real.rpow_neg_one]
-    ring
+    norm_num [Real.rpow_natCast,Real.rpow_neg_one] <;> ring
   have h := restoration_prefix_error C a 2 m (by omega) (by omega) hd hb
     (4/105.42) 2 c ((m:ℝ)/2) tau (by norm_num) (by norm_num) htau hlaw hc1 hc2 hK S
     (by
@@ -381,7 +380,8 @@ theorem variable_quadratic_density_error
   obtain ⟨A,_,hq,hcost⟩ := (hT x).1
   have hc := (quadratic_mode_charge m hm).1
   have hcharge : (A.card:ℝ) ≤ (t:ℝ)+c*dualRank (annihilator C) A := by
-    simpa [dualRank_empty] using hcost
+    change (A.card:ℝ)-((∅:Finset ι).card:ℝ) ≤ (t:ℝ)+c*((dualRank (annihilator C) A:ℝ)-dualRank (annihilator C) ∅) at hcost
+    simpa only [Finset.card_empty,Nat.cast_zero,dualRank_empty,sub_zero] using hcost
   have hh := density_charge (A.card:ℝ) (dualRank (annihilator C) A) t c rho hc
     (sub_pos.mpr hslack) hcharge (hdensity A)
   exact ⟨hq ▸ Nat.le_floor hh,(hT x).2⟩
@@ -399,12 +399,103 @@ theorem quadratic_mode_covers_half (rho : ℝ) (hr : rho < 1/2) :
     have hratio : 2*rho/(1-2*rho) < (m:ℝ) := (le_max_right _ _).trans_lt hm
     have hmul := (div_lt_iff₀ hpos).mp hratio
     refine ⟨m,by exact_mod_cast hm2.le,?_⟩
-    apply (mul_lt_mul_right hm0).mp
+    apply (mul_lt_mul_right₀ hm0).mp
     have he : (2+2/(m:ℝ))*rho*(m:ℝ)=2*rho*(m:ℝ)+2*rho := by
-      field_simp
-      <;> ring
+      field_simp [ne_of_gt hm0] <;> ring
     rw [he]
     nlinarith
+
+theorem variable_quadratic_hybrid_error
+    (C : Submodule K (Word ι)) (a : Coeff ι) (m : ℕ) (hm : 2 ≤ m)
+    (hdeg : degreeLE a 2) (hb : ∀ x,0 ≤ poly a x ∧ poly a x ≤ 1)
+    (hlaw : InfluenceLaw ι 2 (4/105.42) 2) (tau : ℝ) (htau : 0 < tau) :
+    let c : ℝ := 2+2/(m:ℝ)
+    let t := ⌈105.42*((m:ℝ)/(2*tau)-2)⌉₊
+    ∃ T : QueryTree ι, (∀ x, (∀ S : Finset ι,
+      T.queries x ≤ S.card+residualProfile (annihilator C) S c t) ∧
+      T.queries x ≤ Fintype.card ι ∧ 0 ≤ T.eval x ∧ T.eval x ≤ 1) ∧
+      ∀ p : Word ι → ℝ,(∀ x,0 ≤ p x) → (∑ x,p x)=1 → invariantMass C p →
+        (∑ x,p x*(poly a x-T.eval x)^2) ≤ tau := by
+  classical
+  dsimp only
+  let c : ℝ := 2+2/(m:ℝ)
+  let t := ⌈105.42*((m:ℝ)/(2*tau)-2)⌉₊
+  let cost : Finset ι → ℕ := fun S => S.card+residualProfile (annihilator C) S c t
+  obtain ⟨S,_,hmin⟩ := Finset.exists_min_image (univ : Finset (Finset ι)) cost Finset.univ_nonempty
+  obtain ⟨T,hT,hRisk⟩ := variable_quadratic_prefix_error C a m hm hdeg hb hlaw tau htau S
+  refine ⟨T,?_,hRisk⟩
+  intro x
+  obtain ⟨A,hSA,hq,hcost⟩ := (hT x).1
+  obtain ⟨B,hdis,hcard,hcharge⟩ := prefix_charge_residual (annihilator C) S A hSA c t hcost
+  have hB : B.card ≤ residualProfile (annihilator C) S c t := by
+    unfold residualProfile
+    exact Finset.le_sup (f:=Finset.card) (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hdis,hcharge⟩)
+  refine ⟨fun X => ?_,(hT x).2⟩
+  exact (show T.queries x ≤ cost S by rw [hq,hcard]; exact Nat.add_le_add_left hB _).trans
+    (hmin X (Finset.mem_univ X))
+
+theorem variable_quadratic_localized_error
+    (C : Submodule K (Word ι)) (a : Coeff ι) (m : ℕ) (hm : 2 ≤ m)
+    (hdeg : degreeLE a 2) (hb : ∀ x,0 ≤ poly a x ∧ poly a x ≤ 1)
+    (hlaw : InfluenceLaw ι 2 (4/105.42) 2) (tau L : ℝ) (htau : 0 < tau)
+    (hL : 0 < L) (hLc : 2+2/(m:ℝ) < L) :
+    let c : ℝ := 2+2/(m:ℝ)
+    let t := ⌈105.42*((m:ℝ)/(2*tau)-2)⌉₊
+    ∃ T : QueryTree ι, (∀ x,
+      T.queries x ≤ (leastCore (annihilator C) L hL).card+⌊(t:ℝ)/(1-c/L)⌋₊ ∧
+      T.queries x ≤ Fintype.card ι ∧ 0 ≤ T.eval x ∧ T.eval x ≤ 1) ∧
+      ∀ p : Word ι → ℝ,(∀ x,0 ≤ p x) → (∑ x,p x)=1 → invariantMass C p →
+        (∑ x,p x*(poly a x-T.eval x)^2) ≤ tau := by
+  classical
+  dsimp only
+  let S := leastCore (annihilator C) L hL
+  let c : ℝ := 2+2/(m:ℝ)
+  let t := ⌈105.42*((m:ℝ)/(2*tau)-2)⌉₊
+  have hfeas := (leastCore_spec (annihilator C) L hL).2.1
+  obtain ⟨T,hT,hRisk⟩ := variable_quadratic_prefix_error C a m hm hdeg hb hlaw tau htau S
+  refine ⟨T,?_,hRisk⟩
+  intro x
+  obtain ⟨A,hSA,hq,hcost⟩ := (hT x).1
+  obtain ⟨B,hdis,hcard,hcharge⟩ := prefix_charge_residual (annihilator C) S A hSA c t hcost
+  have hc : 0 ≤ c := (quadratic_mode_charge m hm).1
+  have hdens := hfeas B hdis
+  have hslack : 0 < 1-c/L := sub_pos.mpr ((div_lt_one hL).mpr hLc)
+  have hB : (B.card:ℝ) ≤ (t:ℝ)/(1-c/L) := by
+    have he : c*(1/L)=c/L := by ring
+    have hs : 0<1-c*(1/L) := by rwa [he]
+    have hch : (B.card:ℝ)≤(t:ℝ)+c*dualRank (residual (annihilator C) S) B := by linarith
+    have hde : (dualRank (residual (annihilator C) S) B:ℝ)≤(1/L)*(B.card:ℝ) := by
+      convert hdens using 1 <;> ring
+    have hh := density_charge _ _ _ c (1/L) hc hs hch hde
+    rwa [he] at hh
+  have hfloor := Nat.le_floor hB
+  exact ⟨by rw [hq,hcard]; exact Nat.add_le_add_left hfloor _,(hT x).2⟩
+
+theorem variable_quadratic_profile_error
+    (C : Submodule K (Word ι)) (a : Coeff ι) (m : ℕ) (hm : 2 ≤ m)
+    (hdeg : degreeLE a 2) (hb : ∀ x,0 ≤ poly a x ∧ poly a x ≤ 1)
+    (hlaw : InfluenceLaw ι 2 (4/105.42) 2) (tau : ℝ) (htau : 0 < tau) (q : ℕ)
+    (hprofile : let c : ℝ := 2+2/(m:ℝ)
+      let t := ⌈105.42*((m:ℝ)/(2*tau)-2)⌉₊
+      ∀ j ≤ dualRank (annihilator C) univ, (generalizedWeight (annihilator C) j:ℝ) ≤ (t:ℝ)+c*j →
+        min (Fintype.card ι) ⌊(t:ℝ)+c*j⌋₊ ≤ q) :
+    ∃ T : QueryTree ι,(∀ x,T.queries x ≤ q ∧ T.queries x ≤ Fintype.card ι ∧ 0 ≤ T.eval x ∧ T.eval x ≤ 1) ∧
+      ∀ p : Word ι → ℝ,(∀ x,0 ≤ p x) → (∑ x,p x)=1 → invariantMass C p →
+        (∑ x,p x*(poly a x-T.eval x)^2) ≤ tau := by
+  let c : ℝ := 2+2/(m:ℝ)
+  let t := ⌈105.42*((m:ℝ)/(2*tau)-2)⌉₊
+  obtain ⟨T,hT,hRisk⟩ := variable_quadratic_prefix_error C a m hm hdeg hb hlaw tau htau ∅
+  have hc : 0 ≤ c := (quadratic_mode_charge m hm).1
+  have henv := (rank_profile_envelope (annihilator C) c hc t q).2 hprofile
+  refine ⟨T,?_,hRisk⟩
+  intro x
+  obtain ⟨A,_,hq,hcost⟩ := (hT x).1
+  have hcharge : (A.card:ℝ)-c*dualRank (annihilator C) A ≤ t := by
+    change (A.card:ℝ)-((∅:Finset ι).card:ℝ) ≤ (t:ℝ)+c*((dualRank (annihilator C) A:ℝ)-dualRank (annihilator C) ∅) at hcost
+    simp only [Finset.card_empty,Nat.cast_zero,dualRank_empty,sub_zero] at hcost
+    linarith
+  exact ⟨hq ▸ henv A hcharge,(hT x).2⟩
+
 
 set_option pp.fullNames true
 #print axioms quadratic_reciprocal_row
@@ -412,4 +503,7 @@ set_option pp.fullNames true
 #print axioms variable_quadratic_prefix_error
 #print axioms variable_quadratic_density_error
 #print axioms quadratic_mode_covers_half
+#print axioms variable_quadratic_localized_error
+#print axioms variable_quadratic_profile_error
+#print axioms variable_quadratic_hybrid_error
 end Nightfall.AdaptiveSpectralRestoration
