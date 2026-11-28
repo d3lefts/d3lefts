@@ -26,7 +26,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: c580da48bad7e985ccc05887e2457f0cc0fab160
+          ref: f32540636ba0ac246ba7db1cf270852f71ed31c7
           path: parent-asr
           persist-credentials: false
       - uses: ./.github/actions/setup-nightfall-lean
