@@ -5,6 +5,8 @@ on:
       - 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean'
       - 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean'
       - 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean'
+      - 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean'
+      - 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean'
       - '.github/workflows/nightfall-adaptive-spectral-restoration.yml'
   workflow_dispatch:
 permissions:
@@ -46,6 +48,17 @@ jobs:
           (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee receipts/adaptive-restoration/repair-compile.log
           (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee receipts/adaptive-restoration/repair-kernel.log
           ! grep -E 'sorryAx|error:' receipts/adaptive-restoration/repair-compile.log
+      - name: Compile residual character moments and kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationMoments
+          src=research/nightfall/formalization/structural_information/$M.lean
+          sha256sum "$src" >> receipts/adaptive-restoration/SHA256SUMS
+          cp "$src" "/tmp/mathlib4/$M.lean"
+          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee receipts/adaptive-restoration/moments-compile.log
+          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee receipts/adaptive-restoration/moments-kernel.log
+          ! grep -E 'sorryAx|error:' receipts/adaptive-restoration/moments-compile.log
       - name: Report standard axioms of scoped declarations
         shell: bash
         run: |
@@ -67,4 +80,31 @@ jobs:
         with:
           name: adaptive-spectral-restoration-core-receipt
           path: receipts/adaptive-restoration
+          retention-days: 90
+  real-exponent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-nightfall-lean
+      - name: Compile general real-power drift and Jensen
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipts/adaptive-power
+          M=AdaptiveSpectralRestorationPower
+          src=research/nightfall/formalization/structural_information/$M.lean
+          git rev-parse HEAD > receipts/adaptive-power/commit.txt
+          sha256sum "$src" > receipts/adaptive-power/SHA256SUMS
+          cp "$src" "/tmp/mathlib4/$M.lean"
+          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee receipts/adaptive-power/compile.log
+          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee receipts/adaptive-power/kernel.log
+          ! grep -E 'sorryAx|error:' receipts/adaptive-power/compile.log
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: adaptive-restoration-power-receipt
+          path: receipts/adaptive-power
           retention-days: 90
