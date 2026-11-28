@@ -5,7 +5,7 @@ import AdaptiveSpectralRestorationCore
 The coefficient set is finite, with degree and unread support constraints. -/
 set_option maxHeartbeats 5000000
 namespace Nightfall.AdaptiveSpectralRestoration
-open Finset
+open Finset Classical
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 theorem clean_fiber_card (D : Submodule K (Word ι)) (A : Finset ι)
@@ -38,12 +38,12 @@ theorem clean_fiber_card (D : Submodule K (Word ι)) (A : Finset ι)
 theorem neg_word (w : Word ι) : -w=w := by
   ext i
   change -(w i)=w i
-  fin_cases w i <;> decide
+  have h : ∀ a : K, -a=a := by decide
+  exact h (w i)
 
 theorem character_mul (w v x : Word ι) :
     character w x*character v x = character (w-v) x := by
-  rw [sub_eq_add_neg,neg_word,character,dot_add_left,signK_add]
-  rfl
+  simp only [sub_eq_add_neg,neg_word,character,dot_add_left,signK_add]
 
 theorem abs_character (w x : Word ι) : |character w x|=1 := by
   unfold character signK
@@ -102,12 +102,12 @@ theorem gram_row_cap {J : Type*} [DecidableEq J]
       a i*a j*G i j ≤ if R i j then mass*((a i)^2+(a j)^2)/2 else 0 := by
     by_cases h : R i j
     · rw [if_pos h]
-      have h1 : |a i|*|a j| ≤ ((a i)^2+(a j)^2)/2 := by
+      have h1 : |a i| * |a j| ≤ ((a i)^2+(a j)^2)/2 := by
         nlinarith [sq_nonneg (|a i|-|a j|),sq_abs (a i),sq_abs (a j)]
       calc
         _ ≤ |a i*a j*G i j| := le_abs_self _
-        _ = |a i|*|a j|*|G i j| := by rw [abs_mul,abs_mul]
-        _ ≤ |a i|*|a j|*mass := mul_le_mul_of_nonneg_left (habs i hi j hj) (by positivity)
+        _ = |a i| * |a j| * |G i j| := by rw [abs_mul,abs_mul]
+        _ ≤ |a i| * |a j| * mass := mul_le_mul_of_nonneg_left (habs i hi j hj) (by positivity)
         _ ≤ _ := by nlinarith [mul_le_mul_of_nonneg_right h1 hmass]
     · rw [if_neg h,hzero i hi j hj h,mul_zero]
   have hsum := Finset.sum_le_sum (fun i hi =>

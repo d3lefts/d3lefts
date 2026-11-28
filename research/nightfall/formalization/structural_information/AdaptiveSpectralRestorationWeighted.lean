@@ -6,7 +6,7 @@ the baseline modules, compiler or influence hypothesis. -/
 set_option maxHeartbeats 5000000
 set_option maxRecDepth 10000
 namespace Nightfall.AdaptiveSpectralRestoration
-open Finset
+open Finset Classical
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 def PaidClosed (D : Submodule K (Word ι)) (A : Finset ι) (c : ℝ) : Prop :=
@@ -196,9 +196,10 @@ theorem weighted_clean_row (D : Submodule K (Word ι)) (A : Finset ι) (d m : �
   have hcard : G.card ≤ m := clean_fiber_card D A d m hclean F
     (fun S hS => ⟨(hF S hS).1,(hF S hS).2.1⟩) S0 h0
   have hpos := Finset.card_pos.mpr (hF S0 h0).2.2
+  change G.card ≤ riskFactor d * S0.card
   by_cases hsingle : G.card ≤ 1
   · have hk : 1 ≤ riskFactor d := by unfold riskFactor; split_ifs <;> omega
-    exact hsingle.trans (by nlinarith)
+    exact hsingle.trans (Nat.succ_le_of_lt (Nat.mul_pos (by omega) hpos))
   have hne : (G.erase S0).Nonempty := by
     apply Finset.card_pos.mp
     rw [Finset.card_erase_of_mem hG0]
@@ -244,12 +245,12 @@ theorem gram_row_weighted {J : Type*} [DecidableEq J]
       a i*a j*G i j ≤ if R i j then mass*((a i)^2+(a j)^2)/2 else 0 := by
     by_cases h : R i j
     · rw [if_pos h]
-      have h1 : |a i|*|a j| ≤ ((a i)^2+(a j)^2)/2 := by
+      have h1 : |a i| * |a j| ≤ ((a i)^2+(a j)^2)/2 := by
         nlinarith [sq_nonneg (|a i|-|a j|),sq_abs (a i),sq_abs (a j)]
       calc
         _ ≤ |a i*a j*G i j| := le_abs_self _
-        _ = |a i|*|a j|*|G i j| := by rw [abs_mul,abs_mul]
-        _ ≤ |a i|*|a j|*mass := mul_le_mul_of_nonneg_left (habs i hi j hj) (by positivity)
+        _ = |a i| * |a j| * |G i j| := by rw [abs_mul,abs_mul]
+        _ ≤ |a i| * |a j| * mass := mul_le_mul_of_nonneg_left (habs i hi j hj) (by positivity)
         _ ≤ _ := by nlinarith [mul_le_mul_of_nonneg_right h1 hmass]
     · rw [if_neg h,hzero i hi j hj h,mul_zero]
   have hsum := Finset.sum_le_sum (fun i hi =>
