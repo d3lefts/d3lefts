@@ -580,6 +580,59 @@ jobs:
         with:
           path: .asr-cache/V4Simulation
           key: ${{ runner.os }}-nightfall-asr-v41-V4Simulation-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean') }}
+      - name: Restore certified V4Quadratic object if exact
+        id: cache-V4Quadratic
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/V4Quadratic
+          key: ${{ runner.os }}-nightfall-asr-v41-V4Quadratic-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean') }}
+      - name: Replay only missing or changed V4Quadratic
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationV4Quadratic
+          rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
+          cache="$GITHUB_WORKSPACE/.asr-cache/V4Quadratic"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache"
+          if [ "${{ steps.cache-V4Quadratic.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "research/nightfall/formalization/structural_information/$M.lean")" = "$(cat "$cache/source-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            echo "REUSE V4Quadratic: certified exact source and dependency key" | tee -a "$rec/reuse.log"
+          else
+            cp "research/nightfall/formalization/structural_information/$M.lean" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
+            ! grep -E 'sorryAx|error:' "$cache/compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            git hash-object "research/nightfall/formalization/structural_information/$M.lean" > "$cache/source-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob > SHA256SUMS)
+          fi
+          cp "$cache/compile.log" "$rec/V4Quadratic-compile.log"
+          cp "$cache/kernel.log" "$rec/V4Quadratic-kernel.log"
+      - name: Audit V4Quadratic exact declarations
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log=Path('receipts/adaptive-restoration/V4Quadratic-compile.log').read_text()
+          for suffix in ('quadratic_reciprocal_row','gram_reciprocal_weighted','variable_quadratic_prefix_error','variable_quadratic_density_error','quadratic_mode_covers_half'):
+              name='Nightfall.AdaptiveSpectralRestoration.'+suffix
+              m=re.search(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",log,re.S)
+              if m:
+                  assert {x.strip() for x in m.group(1).split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'},name
+              else:
+                  assert "'"+name+"' does not depend on any axioms" in log,name
+              print(name, 'AXIOM CHECK PASS')
+          PY
+      - name: Save certified V4Quadratic object
+        if: steps.cache-V4Quadratic.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/V4Quadratic
+          key: ${{ runner.os }}-nightfall-asr-v41-V4Quadratic-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean') }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:

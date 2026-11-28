@@ -15,19 +15,17 @@ theorem restoration_from_prefix
     (hlaw : InfluenceLaw ι d a0 alpha)
     (hc1 : (2*d-2 : ℕ) ≤ c) (hc2 : (d*(m+1) : ℕ) ≤ c*(m:ℝ))
     (hK : 0 ≤ Kfac) (S : Finset ι)
-    (hLoss : ∀ p : Word ι → ℝ, (∀ x,0≤p x) → invariantMass C p →
+    (hLoss : ∀ p : Word ι → ℝ, (∀ x,0 ≤ p x) → invariantMass C p →
       ∀ h : History ι, Clean (annihilator C) h.1 d m →
       PaidClosed (annihilator C) h.1 c →
-      (∑ x,cylinderMass p h.1 h.2 x*(poly a x-historyOutput a h)^2)
-      ≤ (∑ x,cylinderMass p h.1 h.2 x)*Kfac*historyPhi a h) :
+      (∑ x,cylinderMass p h.1 h.2 x*(poly a x-historyOutput a h)^2) ≤ (∑ x,cylinderMass p h.1 h.2 x)*Kfac*historyPhi a h) :
     ∃ T : QueryTree ι,
-      (∀ x,(∃ A : Finset ι, S⊆A ∧ T.queries x=A.card ∧
+      (∀ x,(∃ A : Finset ι, S ⊆ A ∧ T.queries x=A.card ∧
         (A.card:ℝ)-S.card ≤ (t:ℝ)+c*((dualRank (annihilator C) A:ℝ)-dualRank (annihilator C) S)) ∧
         T.queries x ≤ Fintype.card ι ∧ 0 ≤ T.eval x ∧ T.eval x ≤ 1) ∧
       ∀ p : Word ι → ℝ, (∀ x,0 ≤ p x) → (∑ x,p x)=1 →
         invariantMass C p →
-        (∑ x,p x*(poly a x-T.eval x)^2) ≤
-        Kfac*(((d:ℝ)/4)^(-(alpha-1))+
+        (∑ x,p x*(poly a x-T.eval x)^2) ≤ Kfac*(((d:ℝ)/4)^(-(alpha-1))+
           (alpha-1)*(a0/(d:ℝ)^alpha)*(t:ℝ))^(-1/(alpha-1)) := by
   classical
   let D := annihilator C
@@ -38,7 +36,7 @@ theorem restoration_from_prefix
   let A₀ := weightedCloseSet D d m hd hm c hc1 hc2 S
   let offset : ℕ := if A₀=∅ then 0 else 1
   let regular := weightedNextRead D d m hd hm c hc1 hc2 choose
-  let next : History ι → Finset ι := fun h => if h.1=∅ ∧ A₀≠∅ then A₀ else regular h
+  let next : History ι → Finset ι := fun h => if h.1=∅ ∧ A₀ ≠ ∅ then A₀ else regular h
   let output := historyOutput a
   let T := compileSchedule next output (t+offset) (∅,0)
   have hd0 : 0 < d := by omega
@@ -49,7 +47,7 @@ theorem restoration_from_prefix
   have he : 0 < e := by dsimp [e]; linarith
   have hB : 0 < B := Real.rpow_pos_of_pos (by positivity) _
   have hinit := weightedCloseSet_spec D d m hd hm c hc1 hc2 S
-  change S⊆A₀ ∧ PaidClosed D A₀ c ∧
+  change S ⊆ A₀ ∧ PaidClosed D A₀ c ∧
     (A₀.card:ℝ)-S.card ≤ c*((dualRank D A₀:ℝ)-dualRank D S) at hinit
   have hnext : ∀ h,h.1 ⊆ next h := by
     intro h
@@ -59,26 +57,26 @@ theorem restoration_from_prefix
     · exact weightedNextRead_mono D d m hd hm c hc1 hc2 choose h
   have hstart (x : Word ι) : runSchedule next x offset=(A₀,recordRead A₀ x) := by
     by_cases hz : A₀=∅
-    · simp [offset,hz,runSchedule,recordRead]
+    · simp [offset,hz,runSchedule]
+      ext i; simp [recordRead]
     · simp [offset,hz,runSchedule,next]
-  have hreg (h : History ι) (hh : A₀⊆h.1) : next h=regular h := by
+  have hreg (h : History ι) (hh : A₀ ⊆ h.1) : next h=regular h := by
     dsimp [next]
     split_ifs with he
     · exfalso
       exact he.2 (Finset.subset_empty.mp (he.1 ▸ hh))
     · rfl
   have hbudget (x : Word ι) (j : ℕ) :
-      A₀⊆(runSchedule next x (j+offset)).1 ∧
+      A₀ ⊆ (runSchedule next x (j+offset)).1 ∧
       PaidClosed D (runSchedule next x (j+offset)).1 c ∧
-      ((runSchedule next x (j+offset)).1.card:ℝ)-S.card ≤
-        (j:ℝ)+c*((dualRank D (runSchedule next x (j+offset)).1:ℝ)-dualRank D S) := by
+      ((runSchedule next x (j+offset)).1.card:ℝ)-S.card ≤ (j:ℝ)+c*((dualRank D (runSchedule next x (j+offset)).1:ℝ)-dualRank D S) := by
     induction j with
     | zero => simp only [Nat.zero_add,hstart]; exact ⟨Finset.Subset.rfl,hinit.2.1,by simpa using hinit.2.2⟩
     | succ j ih =>
       rw [show j+1+offset=j+offset+1 by omega,runSchedule]
       let h := runSchedule next x (j+offset)
       have hs := weightedNextRead_spec D d m hd hm c hc1 hc2 choose h ih.2.1
-      change h.1⊆regular h ∧ PaidClosed D (regular h) c ∧
+      change h.1 ⊆ regular h ∧ PaidClosed D (regular h) c ∧
         ((regular h).card:ℝ)-h.1.card ≤ 1+c*((dualRank D (regular h):ℝ)-dualRank D h.1) at hs
       rw [hreg h ih.1]
       refine ⟨ih.1.trans hs.1,hs.2.1,?_⟩
@@ -123,8 +121,7 @@ theorem restoration_from_prefix
       rw [mul_comm ((d:ℝ)/4)]
       exact mul_le_mul_of_nonneg_left (historyPhi_le a d hdeg hbounded _) (hp0 x)
     have hdrop (j : ℕ) (x : Word ι) :
-        rawPhi a (runSchedule next x (j+1+offset)) x ≤
-          rawPhi a (runSchedule next x (j+offset)) x-spentEnergy a choose (runSchedule next x (j+offset)) x := by
+        rawPhi a (runSchedule next x (j+1+offset)) x ≤ rawPhi a (runSchedule next x (j+offset)) x-spentEnergy a choose (runSchedule next x (j+offset)) x := by
       rw [show j+1+offset=j+offset+1 by omega,runSchedule]
       let h := runSchedule next x (j+offset)
       change rawPhi a (next h,recordRead (next h) x) x ≤ rawPhi a h x-spentEnergy a choose h x
@@ -141,8 +138,7 @@ theorem restoration_from_prefix
         simpa [spentEnergy,hs] using rawPhi_drop a h (next h,recordRead (next h) x) x
           (hnext h) i hi.1 hib
     have hlocal (h : History ι) (hc : Clean D h.1 d m) :
-        (∑ x,cylinderMass p h.1 h.2 x*(k*(historyPhi a h)^alpha)) ≤
-          ∑ x,cylinderMass p h.1 h.2 x*spentEnergy a choose h x := by
+        (∑ x,cylinderMass p h.1 h.2 x*(k*(historyPhi a h)^alpha)) ≤ ∑ x,cylinderMass p h.1 h.2 x*spentEnergy a choose h x := by
       have hmass : 0 ≤ ∑ x,cylinderMass p h.1 h.2 x := by
         apply Finset.sum_nonneg
         intro x _
@@ -210,15 +206,14 @@ theorem restoration_prefix_error
     (htau : 0 < tau) (hlaw : InfluenceLaw ι d a0 alpha)
     (hc1 : (2*d-2 : ℕ) ≤ c) (hc2 : (d*(m+1) : ℕ) ≤ c*(m:ℝ))
     (hK : 0 < Kfac) (S : Finset ι)
-    (hLoss : ∀ p : Word ι → ℝ, (∀ x,0≤p x) → invariantMass C p →
+    (hLoss : ∀ p : Word ι → ℝ, (∀ x,0 ≤ p x) → invariantMass C p →
       ∀ h : History ι, Clean (annihilator C) h.1 d m →
       PaidClosed (annihilator C) h.1 c →
-      (∑ x,cylinderMass p h.1 h.2 x*(poly a x-historyOutput a h)^2)
-      ≤ (∑ x,cylinderMass p h.1 h.2 x)*Kfac*historyPhi a h) :
+      (∑ x,cylinderMass p h.1 h.2 x*(poly a x-historyOutput a h)^2) ≤ (∑ x,cylinderMass p h.1 h.2 x)*Kfac*historyPhi a h) :
     let t := ⌈((Kfac/tau)^(alpha-1)-((d:ℝ)/4)^(-(alpha-1)))/
       ((alpha-1)*(a0/(d:ℝ)^alpha))⌉₊
     ∃ T : QueryTree ι,
-      (∀ x,(∃ A : Finset ι, S⊆A ∧ T.queries x=A.card ∧
+      (∀ x,(∃ A : Finset ι, S ⊆ A ∧ T.queries x=A.card ∧
         (A.card:ℝ)-S.card ≤ (t:ℝ)+c*((dualRank (annihilator C) A:ℝ)-dualRank (annihilator C) S)) ∧
         T.queries x ≤ Fintype.card ι ∧ 0 ≤ T.eval x ∧ T.eval x ≤ 1) ∧
       ∀ p : Word ι → ℝ, (∀ x,0 ≤ p x) → (∑ x,p x)=1 →
@@ -262,39 +257,39 @@ theorem restoration_prefix_error
 /-- A verified weighted mode supplies the concrete cylinder bound. -/
 theorem fixed_mode_prefix_error
     (C : Submodule K (Word ι)) (a : Coeff ι) (d m : ℕ)
-    (hd : 2≤d) (hm : 1≤m) (hdeg : degreeLE a d)
-    (hb : ∀ x,0≤poly a x ∧ poly a x≤1)
-    (a0 alpha c tau : ℝ) (ha0 : 0<a0) (halpha : 1<alpha) (htau : 0<tau)
+    (hd : 2 ≤ d) (hm : 1 ≤ m) (hdeg : degreeLE a d)
+    (hb : ∀ x,0 ≤ poly a x ∧ poly a x ≤ 1)
+    (a0 alpha c tau : ℝ) (ha0 : 0 < a0) (halpha : 1 < alpha) (htau : 0 < tau)
     (hlaw : InfluenceLaw ι d a0 alpha)
-    (hc1 : (2*d-2:ℕ)≤c) (hc2 : (d*(m+1):ℕ)≤c*(m:ℝ))
+    (hc1 : (2*d-2:ℕ) ≤ c) (hc2 : (d*(m+1):ℕ) ≤ c*(m:ℝ))
     (hmode : WeightedMode d m c) (S : Finset ι) :
     let t := ⌈(((riskFactor d:ℝ)/tau)^(alpha-1)-((d:ℝ)/4)^(-(alpha-1)))/
       ((alpha-1)*(a0/(d:ℝ)^alpha))⌉₊
     ∃ T : QueryTree ι,
-      (∀ x,(∃ A : Finset ι, S⊆A ∧ T.queries x=A.card ∧
+      (∀ x,(∃ A : Finset ι, S ⊆ A ∧ T.queries x=A.card ∧
         (A.card:ℝ)-S.card ≤ (t:ℝ)+c*((dualRank (annihilator C) A:ℝ)-dualRank (annihilator C) S)) ∧
-        T.queries x≤Fintype.card ι ∧ 0≤T.eval x ∧ T.eval x≤1) ∧
-      ∀ p : Word ι → ℝ,(∀ x,0≤p x) → (∑ x,p x)=1 → invariantMass C p →
-        (∑ x,p x*(poly a x-T.eval x)^2)≤tau := by
+        T.queries x ≤ Fintype.card ι ∧ 0 ≤ T.eval x ∧ T.eval x ≤ 1) ∧
+      ∀ p : Word ι → ℝ,(∀ x,0 ≤ p x) → (∑ x,p x)=1 → invariantMass C p →
+        (∑ x,p x*(poly a x-T.eval x)^2) ≤ tau := by
   have hK : 0 < (riskFactor d:ℝ) := by
     exact_mod_cast (show 0 < riskFactor d by unfold riskFactor; split_ifs <;> omega)
   apply restoration_prefix_error C a d m hd hm hdeg hb a0 alpha c (riskFactor d) tau
     ha0 halpha htau hlaw hc1 hc2 hK S
   intro p hp0 hp h hclean hpaid
   have hp' : invariantMass (annihilator (annihilator C)) p := by rwa [annihilator_involutive]
-  have hc : 0≤c := le_trans (by positivity : (0:ℝ)≤((2*d-2:ℕ):ℝ)) hc1
+  have hc : 0 ≤ c := le_trans (by positivity : (0:ℝ) ≤ ((2*d-2:ℕ):ℝ)) hc1
   exact cylinder_weighted_raw_loss (annihilator C) p hp0 hp' a d m c hmode hc hdeg h hclean hpaid
 
 noncomputable def residualProfile (D : Submodule K (Word ι)) (S : Finset ι)
     (c : ℝ) (t : ℕ) : ℕ :=
   ((univ : Finset (Finset ι)).filter (fun B => Disjoint S B ∧
-      (B.card:ℝ)-c*dualRank (residual D S) B≤t)).sup Finset.card
+      (B.card:ℝ)-c*dualRank (residual D S) B ≤ t)).sup Finset.card
 
 theorem prefix_charge_residual (D : Submodule K (Word ι)) (S A : Finset ι)
-    (hSA : S⊆A) (c : ℝ) (t : ℕ)
-    (h : (A.card:ℝ)-S.card≤(t:ℝ)+c*((dualRank D A:ℝ)-dualRank D S)) :
+    (hSA : S ⊆ A) (c : ℝ) (t : ℕ)
+    (h : (A.card:ℝ)-S.card ≤ (t:ℝ)+c*((dualRank D A:ℝ)-dualRank D S)) :
     ∃ B : Finset ι, Disjoint S B ∧ A.card=S.card+B.card ∧
-      (B.card:ℝ)-c*dualRank (residual D S) B≤t := by
+      (B.card:ℝ)-c*dualRank (residual D S) B ≤ t := by
   classical
   let B := A\S
   have hb : Disjoint S B := Finset.disjoint_left.mpr
@@ -316,23 +311,25 @@ theorem prefix_charge_residual (D : Submodule K (Word ι)) (S A : Finset ι)
   have hcard := Finset.card_union_of_disjoint hb
   rw [hu] at hcard
   have hc' : (A.card:ℝ)=(S.card:ℝ)+B.card := by exact_mod_cast hcard
-  exact ⟨B,hb,hcard,by linarith⟩
+  refine ⟨B,hb,hcard,?_⟩
+  rw [← hr',hc'] at h
+  linarith
 
 theorem fixed_mode_hybrid_error
     (C : Submodule K (Word ι)) (a : Coeff ι) (d m : ℕ)
-    (hd : 2≤d) (hm : 1≤m) (hdeg : degreeLE a d)
-    (hb : ∀ x,0≤poly a x ∧ poly a x≤1)
-    (a0 alpha c tau : ℝ) (ha0 : 0<a0) (halpha : 1<alpha) (htau : 0<tau)
+    (hd : 2 ≤ d) (hm : 1 ≤ m) (hdeg : degreeLE a d)
+    (hb : ∀ x,0 ≤ poly a x ∧ poly a x ≤ 1)
+    (a0 alpha c tau : ℝ) (ha0 : 0 < a0) (halpha : 1 < alpha) (htau : 0 < tau)
     (hlaw : InfluenceLaw ι d a0 alpha)
-    (hc1 : (2*d-2:ℕ)≤c) (hc2 : (d*(m+1):ℕ)≤c*(m:ℝ))
+    (hc1 : (2*d-2:ℕ) ≤ c) (hc2 : (d*(m+1):ℕ) ≤ c*(m:ℝ))
     (hmode : WeightedMode d m c) :
     let t := ⌈(((riskFactor d:ℝ)/tau)^(alpha-1)-((d:ℝ)/4)^(-(alpha-1)))/
       ((alpha-1)*(a0/(d:ℝ)^alpha))⌉₊
     ∃ T : QueryTree ι, (∀ x, (∀ S : Finset ι,
-      T.queries x≤S.card+residualProfile (annihilator C) S c t) ∧
-      T.queries x≤Fintype.card ι ∧ 0≤T.eval x ∧ T.eval x≤1) ∧
-      ∀ p : Word ι → ℝ,(∀ x,0≤p x) → (∑ x,p x)=1 → invariantMass C p →
-        (∑ x,p x*(poly a x-T.eval x)^2)≤tau := by
+      T.queries x ≤ S.card+residualProfile (annihilator C) S c t) ∧
+      T.queries x ≤ Fintype.card ι ∧ 0 ≤ T.eval x ∧ T.eval x ≤ 1) ∧
+      ∀ p : Word ι → ℝ,(∀ x,0 ≤ p x) → (∑ x,p x)=1 → invariantMass C p →
+        (∑ x,p x*(poly a x-T.eval x)^2) ≤ tau := by
   classical
   dsimp only
   let t := ⌈(((riskFactor d:ℝ)/tau)^(alpha-1)-((d:ℝ)/4)^(-(alpha-1)))/
@@ -344,28 +341,28 @@ theorem fixed_mode_hybrid_error
   intro x
   obtain ⟨A,hSA,hq,hcost⟩ := (hT x).1
   obtain ⟨B,hdis,hcard,hcharge⟩ := prefix_charge_residual (annihilator C) S A hSA c t hcost
-  have hB : B.card≤residualProfile (annihilator C) S c t := by
+  have hB : B.card ≤ residualProfile (annihilator C) S c t := by
     unfold residualProfile
     exact Finset.le_sup (f:=Finset.card) (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hdis,hcharge⟩)
   refine ⟨fun X => ?_,(hT x).2⟩
-  exact (show T.queries x≤cost S by rw [hq,hcard]; exact Nat.add_le_add_left hB _).trans
+  exact (show T.queries x ≤ cost S by rw [hq,hcard]; exact Nat.add_le_add_left hB _).trans
     (hmin X (Finset.mem_univ X))
 
 theorem fixed_mode_localized_error
     (C : Submodule K (Word ι)) (a : Coeff ι) (d m : ℕ)
-    (hd : 2≤d) (hm : 1≤m) (hdeg : degreeLE a d)
-    (hb : ∀ x,0≤poly a x ∧ poly a x≤1)
-    (a0 alpha c tau L : ℝ) (ha0 : 0<a0) (halpha : 1<alpha) (htau : 0<tau)
+    (hd : 2 ≤ d) (hm : 1 ≤ m) (hdeg : degreeLE a d)
+    (hb : ∀ x,0 ≤ poly a x ∧ poly a x ≤ 1)
+    (a0 alpha c tau L : ℝ) (ha0 : 0 < a0) (halpha : 1 < alpha) (htau : 0 < tau)
     (hlaw : InfluenceLaw ι d a0 alpha)
-    (hc1 : (2*d-2:ℕ)≤c) (hc2 : (d*(m+1):ℕ)≤c*(m:ℝ))
-    (hmode : WeightedMode d m c) (hL : 0<L) (hLc : c<L) :
+    (hc1 : (2*d-2:ℕ) ≤ c) (hc2 : (d*(m+1):ℕ) ≤ c*(m:ℝ))
+    (hmode : WeightedMode d m c) (hL : 0 < L) (hLc : c < L) :
     let t := ⌈(((riskFactor d:ℝ)/tau)^(alpha-1)-((d:ℝ)/4)^(-(alpha-1)))/
       ((alpha-1)*(a0/(d:ℝ)^alpha))⌉₊
     ∃ T : QueryTree ι, (∀ x,
-      T.queries x≤(leastCore (annihilator C) L hL).card+⌊(t:ℝ)/(1-c/L)⌋₊ ∧
-      T.queries x≤Fintype.card ι ∧ 0≤T.eval x ∧ T.eval x≤1) ∧
-      ∀ p : Word ι → ℝ,(∀ x,0≤p x) → (∑ x,p x)=1 → invariantMass C p →
-        (∑ x,p x*(poly a x-T.eval x)^2)≤tau := by
+      T.queries x ≤ (leastCore (annihilator C) L hL).card+⌊(t:ℝ)/(1-c/L)⌋₊ ∧
+      T.queries x ≤ Fintype.card ι ∧ 0 ≤ T.eval x ∧ T.eval x ≤ 1) ∧
+      ∀ p : Word ι → ℝ,(∀ x,0 ≤ p x) → (∑ x,p x)=1 → invariantMass C p →
+        (∑ x,p x*(poly a x-T.eval x)^2) ≤ tau := by
   classical
   dsimp only
   let S := leastCore (annihilator C) L hL
@@ -377,10 +374,10 @@ theorem fixed_mode_localized_error
   intro x
   obtain ⟨A,hSA,hq,hcost⟩ := (hT x).1
   obtain ⟨B,hdis,hcard,hcharge⟩ := prefix_charge_residual (annihilator C) S A hSA c t hcost
-  have hc : 0≤c := le_trans (by positivity : (0:ℝ)≤((2*d-2:ℕ):ℝ)) hc1
+  have hc : 0 ≤ c := le_trans (by positivity : (0:ℝ) ≤ ((2*d-2:ℕ):ℝ)) hc1
   have hdens := hfeas B hdis
-  have hslack : 0<1-c/L := sub_pos.mpr ((div_lt_one hL).mpr hLc)
-  have hB : (B.card:ℝ)≤(t:ℝ)/(1-c/L) := by
+  have hslack : 0 < 1-c/L := sub_pos.mpr ((div_lt_one hL).mpr hLc)
+  have hB : (B.card:ℝ) ≤ (t:ℝ)/(1-c/L) := by
     apply density_charge _ _ _ c (1/L) hc
     · convert hslack using 1 <;> ring
     · linarith
@@ -390,28 +387,28 @@ theorem fixed_mode_localized_error
 
 theorem fixed_mode_profile_error
     (C : Submodule K (Word ι)) (a : Coeff ι) (d m : ℕ)
-    (hd : 2≤d) (hm : 1≤m) (hdeg : degreeLE a d)
-    (hb : ∀ x,0≤poly a x ∧ poly a x≤1)
-    (a0 alpha c tau : ℝ) (ha0 : 0<a0) (halpha : 1<alpha) (htau : 0<tau)
+    (hd : 2 ≤ d) (hm : 1 ≤ m) (hdeg : degreeLE a d)
+    (hb : ∀ x,0 ≤ poly a x ∧ poly a x ≤ 1)
+    (a0 alpha c tau : ℝ) (ha0 : 0 < a0) (halpha : 1 < alpha) (htau : 0 < tau)
     (hlaw : InfluenceLaw ι d a0 alpha)
-    (hc1 : (2*d-2:ℕ)≤c) (hc2 : (d*(m+1):ℕ)≤c*(m:ℝ))
+    (hc1 : (2*d-2:ℕ) ≤ c) (hc2 : (d*(m+1):ℕ) ≤ c*(m:ℝ))
     (hmode : WeightedMode d m c) (q : ℕ)
     (hprofile : let t := ⌈(((riskFactor d:ℝ)/tau)^(alpha-1)-((d:ℝ)/4)^(-(alpha-1)))/
       ((alpha-1)*(a0/(d:ℝ)^alpha))⌉₊
-      ∀ j≤dualRank (annihilator C) univ, (generalizedWeight (annihilator C) j:ℝ)≤(t:ℝ)+c*j →
-        min (Fintype.card ι) ⌊(t:ℝ)+c*j⌋₊≤q) :
-    ∃ T : QueryTree ι,(∀ x,T.queries x≤q ∧ T.queries x≤Fintype.card ι ∧ 0≤T.eval x ∧ T.eval x≤1) ∧
-      ∀ p : Word ι → ℝ,(∀ x,0≤p x) → (∑ x,p x)=1 → invariantMass C p →
-        (∑ x,p x*(poly a x-T.eval x)^2)≤tau := by
+      ∀ j ≤ dualRank (annihilator C) univ, (generalizedWeight (annihilator C) j:ℝ) ≤ (t:ℝ)+c*j →
+        min (Fintype.card ι) ⌊(t:ℝ)+c*j⌋₊ ≤ q) :
+    ∃ T : QueryTree ι,(∀ x,T.queries x ≤ q ∧ T.queries x ≤ Fintype.card ι ∧ 0 ≤ T.eval x ∧ T.eval x ≤ 1) ∧
+      ∀ p : Word ι → ℝ,(∀ x,0 ≤ p x) → (∑ x,p x)=1 → invariantMass C p →
+        (∑ x,p x*(poly a x-T.eval x)^2) ≤ tau := by
   let t := ⌈(((riskFactor d:ℝ)/tau)^(alpha-1)-((d:ℝ)/4)^(-(alpha-1)))/
     ((alpha-1)*(a0/(d:ℝ)^alpha))⌉₊
   obtain ⟨T,hT,hRisk⟩ := fixed_mode_prefix_error C a d m hd hm hdeg hb a0 alpha c tau ha0 halpha htau hlaw hc1 hc2 hmode ∅
-  have hc : 0≤c := le_trans (by positivity : (0:ℝ)≤((2*d-2:ℕ):ℝ)) hc1
+  have hc : 0 ≤ c := le_trans (by positivity : (0:ℝ) ≤ ((2*d-2:ℕ):ℝ)) hc1
   have henv := (rank_profile_envelope (annihilator C) c hc t q).2 hprofile
   refine ⟨T,?_,hRisk⟩
   intro x
   obtain ⟨A,_,hq,hcost⟩ := (hT x).1
-  have hcharge : (A.card:ℝ)-c*dualRank (annihilator C) A≤t := by
+  have hcharge : (A.card:ℝ)-c*dualRank (annihilator C) A ≤ t := by
     simp [dualRank_empty] at hcost
     linarith
   exact ⟨hq ▸ henv A hcharge,(hT x).2⟩
