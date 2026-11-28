@@ -133,7 +133,7 @@ theorem rawPhi_drop (a : Coeff ι) (h h' : History ι) (x : Word ι)
     (fun j _ _ => sq_nonneg ((poly a x-poly a (x+Pi.single j 1))/2))
   have he := Finset.add_sum_erase F (fun j => derivativeEnergy a j x) hF
   unfold rawPhi
-  change ∑ j ∈ F.erase i,derivativeEnergy a j x ≤ _ at hle
+  change _ ≤ ∑ j ∈ F.erase i,derivativeEnergy a j x at hle
   change derivativeEnergy a i x + (∑ j ∈ F.erase i,derivativeEnergy a j x) =
     ∑ j ∈ F,derivativeEnergy a j x at he
   change _ ≤ (∑ j ∈ F,derivativeEnergy a j x)-_
@@ -451,5 +451,62 @@ theorem adaptive_spectral_restoration
 
 #print axioms aggregate_phi_eq
 #print axioms adaptive_spectral_restoration
+
+
+/-- The exact error-target theorem, with the sharper primary budget.
+Natural ceiling is zero for negative arguments, automatically handling
+the zero-round case in v0.2. -/
+theorem adaptive_spectral_restoration_error
+    (C : Submodule K (Word ι)) (a : Coeff ι) (d m : ℕ)
+    (hd : 2 ≤ d) (hm : 1 ≤ m) (hdeg : degreeLE a d)
+    (hbounded : ∀ x,0 ≤ poly a x ∧ poly a x ≤ 1)
+    (a0 alpha c rho tau : ℝ) (ha0 : 0 < a0) (halpha : 1 < alpha)
+    (htau : 0 < tau) (hlaw : InfluenceLaw ι d a0 alpha)
+    (hc1 : (2*d-2 : ℕ) ≤ c) (hc2 : (d*(m+1) : ℕ) ≤ c*(m:ℝ))
+    (hslack : c*rho < 1)
+    (hdensity : ∀ A : Finset ι, (dualRank (annihilator C) A:ℝ) ≤ rho*A.card) :
+    let t := ⌈(((m:ℝ)/tau)^(alpha-1)-((d:ℝ)/4)^(-(alpha-1)))/
+      ((alpha-1)*(a0/(d:ℝ)^alpha))⌉₊
+    ∃ T : QueryTree ι,
+      (∀ x,(T.queries x:ℝ) ≤ (t:ℝ)/(1-c*rho) ∧
+        T.queries x ≤ Fintype.card ι ∧ 0 ≤ T.eval x ∧ T.eval x ≤ 1) ∧
+      ∀ p : Word ι → ℝ, (∀ x,0 ≤ p x) → (∑ x,p x)=1 →
+        invariantMass C p → (∑ x,p x*(poly a x-T.eval x)^2) ≤ tau := by
+  dsimp only
+  let e := alpha-1
+  let k := a0/(d:ℝ)^alpha
+  let B := ((d:ℝ)/4)^(-e)
+  let z := (m:ℝ)/tau
+  let t := ⌈(z^e-B)/(e*k)⌉₊
+  have hd0 : 0 < (d:ℝ) := by exact_mod_cast (show 0<d by omega)
+  have hm0 : 0 < (m:ℝ) := by exact_mod_cast (show 0<m by omega)
+  have he : 0 < e := by dsimp [e]; linarith
+  have hk : 0 < k := div_pos ha0 (Real.rpow_pos_of_pos hd0 _)
+  have hz : 0 < z := div_pos hm0 htau
+  have ht := Nat.le_ceil ((z^e-B)/(e*k))
+  change (z^e-B)/(e*k) ≤ (t:ℝ) at ht
+  have hbase : z^e ≤ B+e*k*(t:ℝ) := by
+    have hh := (div_le_iff₀ (mul_pos he hk)).mp ht
+    linarith
+  have hpow := Real.rpow_le_rpow_of_nonpos (Real.rpow_pos_of_pos hz e) hbase
+    (show -1/e ≤ 0 by exact div_nonpos_of_nonpos_of_nonneg (by norm_num) he.le)
+  have hinv : (z^e)^(-1/e) = tau/(m:ℝ) := by
+    rw [← Real.rpow_mul hz.le]
+    have hh : e*(-1/e)=(-1:ℝ) := by field_simp
+    rw [hh,Real.rpow_neg_one]
+    dsimp [z]
+    field_simp
+  rw [hinv] at hpow
+  have hrate : (m:ℝ)*(B+e*k*(t:ℝ))^(-1/e) ≤ tau := by
+    have hh := mul_le_mul_of_nonneg_left hpow hm0.le
+    have heq : (m:ℝ)*(tau/(m:ℝ))=tau := by field_simp
+    exact hh.trans_eq heq
+  obtain ⟨T,hT,hRisk⟩ := adaptive_spectral_restoration C a d m t hd hm hdeg hbounded
+    a0 alpha c rho ha0 halpha hlaw hc1 hc2 hslack hdensity
+  refine ⟨T,hT,?_⟩
+  intro p hp0 hp1 hp
+  exact (hRisk p hp0 hp1 hp).trans hrate
+
+#print axioms adaptive_spectral_restoration_error
 
 end Nightfall.AdaptiveSpectralRestoration
