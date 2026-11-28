@@ -383,6 +383,32 @@ jobs:
               assert "'"+name+"' does not depend on any axioms" in log,name
           print('FULL FIXED-ROUND THEOREM AXIOM CHECK PASS (explicit uniform influence hypothesis)')
           PY
+      - name: Compile and kernel replay weighted theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationWeighted
+          rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
+          cp "research/nightfall/formalization/structural_information/$M.lean" "/tmp/mathlib4/$M.lean"
+          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$rec/Weighted-compile.log"
+          ! grep -E 'sorryAx|error:' "$rec/Weighted-compile.log"
+          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$rec/Weighted-kernel.log"
+      - name: Verify weighted theorem standard axiom closure
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log=Path('receipts/adaptive-restoration/Weighted-compile.log').read_text()
+          for suffix in ('adaptive_spectral_restoration_weighted','adaptive_spectral_restoration_weighted_error'):
+              name='Nightfall.AdaptiveSpectralRestoration.'+suffix
+              m=re.search(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",log,re.S)
+              if m:
+                  assert {x.strip() for x in m.group(1).split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'},name
+              else:
+                  assert "'"+name+"' does not depend on any axioms" in log,name
+              print(name, 'AXIOM CHECK PASS')
+          PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
