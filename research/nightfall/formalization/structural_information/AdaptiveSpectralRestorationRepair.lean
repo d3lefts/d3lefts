@@ -100,7 +100,10 @@ noncomputable def liftFamily {κ : Type*} [Fintype κ]
   map_smul' := by
     intro a x
     apply Subtype.ext
-    simp only [Prod.fst_smul,Prod.snd_smul,Submodule.coe_smul,Pi.smul_apply,smul_add,Finset.smul_sum,smul_smul]
+    change a • (x.1 : Word ι) + ∑ j, (a * x.2 j) • v j =
+      a • ((x.1 : Word ι) + ∑ j, x.2 j • v j)
+    rw [smul_add, Finset.smul_sum]
+    simp only [smul_smul]
 
 theorem rank_gain {κ : Type*} [Fintype κ] [DecidableEq κ]
     (D : Submodule K (Word ι)) (A B : Finset ι) (hAB : A ⊆ B)
@@ -134,7 +137,9 @@ theorem rank_gain {κ : Type*} [Fintype κ] [DecidableEq κ]
   simpa [dualRank, Module.finrank_prod, Module.finrank_pi] using h
 
 theorem nonzero_eq_one (a : K) (h : a ≠ 0) : a = 1 := by
-  fin_cases a <;> simp_all
+  fin_cases a
+  · exact (h rfl).elim
+  · rfl
 
 /-- First repair rule: a nonzero short residual word pays for its support
 by a genuine rank increment of the actual dual code. -/
