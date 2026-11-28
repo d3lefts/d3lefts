@@ -222,15 +222,14 @@ theorem cylinder_weighted_coeff_loss (D : Submodule K (Word ι)) (p : Word ι �
   have hb := cylinder_weighted_spectral_loss D p hp0 hp A h d m hd hmcap hc
     (active a F) (active_support a A d hdeg hu F) hn a
   rw [active_sum] at hb
-  rw [total_influence,← poly_centered]
-  change _ ≤ (∑ x,cylinderMass p A h x)*riskCap d*(∑ S : Finset ι,(S.card:ℝ)*(a S)^2)
+  rw [total_influence]
   have hmass : 0≤∑ x,cylinderMass p A h x := by
     apply Finset.sum_nonneg
     intro x _
     unfold cylinderMass
     split_ifs <;> simp [hp0 x]
   apply (show _ ≤ (∑ x,cylinderMass p A h x)*riskCap d*
-      (∑ S∈active a F,(S.card:ℝ)*(a S)^2) from by simpa [F,poly_centered] using hb).trans
+      (∑ S∈active a F,(S.card:ℝ)*(a S)^2) from by simpa only [F,poly_centered] using hb).trans
   apply mul_le_mul_of_nonneg_left
   · apply Finset.sum_le_sum_of_subset_of_nonneg
     · exact Finset.subset_univ _
