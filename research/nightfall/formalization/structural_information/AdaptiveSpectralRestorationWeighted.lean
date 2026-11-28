@@ -374,9 +374,8 @@ theorem cylinder_weighted_coeff_loss (D : Submodule K (Word ι)) (p : Word ι �
     intro x _
     unfold cylinderMass
     split_ifs <;> simp [hp0 x]
-  exact (by
-    rw [poly_centered]
-    exact hb.trans (mul_le_mul_of_nonneg_left hsum (mul_nonneg hmass (by positivity))))
+  simpa only [poly_centered, F] using
+    hb.trans (mul_le_mul_of_nonneg_left hsum (mul_nonneg hmass (by positivity)))
 
 noncomputable def weightedCloseSet (D : Submodule K (Word ι)) (d m : ℕ)
     (hd : 2 ≤ d) (hm : 1 ≤ m) (c : ℝ)
