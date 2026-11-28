@@ -13,7 +13,7 @@ permissions:
   contents: read
 concurrency:
   group: adaptive-spectral-restoration-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   kernel-replay:
     runs-on: ubuntu-latest
@@ -59,6 +59,17 @@ jobs:
           (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee receipts/adaptive-restoration/moments-compile.log
           (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee receipts/adaptive-restoration/moments-kernel.log
           ! grep -E 'sorryAx|error:' receipts/adaptive-restoration/moments-compile.log
+      - name: Compile binary query schedule and replay kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationTree
+          src=research/nightfall/formalization/structural_information/$M.lean
+          sha256sum "$src" >> receipts/adaptive-restoration/SHA256SUMS
+          cp "$src" "/tmp/mathlib4/$M.lean"
+          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee receipts/adaptive-restoration/tree-compile.log
+          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee receipts/adaptive-restoration/tree-kernel.log
+          ! grep -E 'sorryAx|error:' receipts/adaptive-restoration/tree-compile.log
       - name: Report standard axioms of scoped declarations
         shell: bash
         run: |
