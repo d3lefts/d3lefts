@@ -66,24 +66,24 @@ def BadMixedTriple (D : Submodule K (Word ι)) (A : Finset ι) (d : ℕ) : Prop 
 /-- Every exceptional mixed triple pays exactly its actual support cost
 using the parent module's concrete rank-gain injection. -/
 theorem mixed_triple_repair (D : Submodule K (Word ι)) (A : Finset ι)
-    (d : ℕ) (hd : 2≤d) (c : ℝ) (hc : 0≤c)
-    (hcharge : ((3*d-1:ℕ):ℝ)≤2*c)
-    (hshort : ∀ w ∈ residual D A, w≠0 → 2*d-2 < (support w).card)
+    (d : ℕ) (hd : 2 ≤ d) (c : ℝ) (hc : 0 ≤ c)
+    (hcharge : ((3*d-1:ℕ):ℝ) ≤ 2*c)
+    (hshort : ∀ w ∈ residual D A, w ≠ 0 → 2*d-2 < (support w).card)
     (hbad : BadMixedTriple D A d) :
-    ∃ B : Finset ι, A ⊆ B ∧ A≠B ∧
+    ∃ B : Finset ι, A ⊆ B ∧ A ≠ B ∧
       (B.card:ℝ)-A.card ≤ c*((dualRank D B:ℝ)-dualRank D A) := by
   classical
   obtain ⟨S0,S,h0,hs,hread,hinj,hrel⟩ := hbad
-  have h0le : S0.card≤d := by omega
-  have hsle (j : Fin 2) : (S j).card≤d := by rw [hs j]
-  have hne (j : Fin 2) : S j≠S0 := by
+  have h0le : S0.card ≤ d := by omega
+  have hsle (j : Fin 2) : (S j).card ≤ d := by rw [hs j]
+  have hne (j : Fin 2) : S j ≠ S0 := by
     intro he
     have hh := congrArg Finset.card he
     rw [hs j,h0] at hh
     omega
   have hbase (j : Fin 2) : Disjoint S0 (S j) :=
     (fiber_disjoint D A d hshort (S j) S0 (hsle j) h0le (hne j) (hrel j)).symm
-  have hpair (j k : Fin 2) (hjk : j≠k) : Disjoint (S j) (S k) := by
+  have hpair (j k : Fin 2) (hjk : j ≠ k) : Disjoint (S j) (S k) := by
     apply fiber_disjoint D A d hshort _ _ (hsle j) (hsle k) (fun h => hjk (hinj h))
     have hh := (residual D A).sub_mem (hrel j) (hrel k)
     convert hh using 1
@@ -92,13 +92,13 @@ theorem mixed_triple_repair (D : Submodule K (Word ι)) (A : Finset ι)
   obtain ⟨B,hAB,hcard,hr⟩ := disjoint_fiber_repair_precise D A S0 S hnon hread hbase hpair hrel
   have hsum : (∑ j : Fin 2,(S j).card)=2*d := by simp [hs,two_mul]
   rw [h0,hsum] at hcard
-  have hr' : dualRank D A+2≤dualRank D B := by simpa using hr
+  have hr' : dualRank D A+2 ≤ dualRank D B := by simpa using hr
   have hreal : (2:ℝ) ≤ (dualRank D B:ℝ)-dualRank D A := by
-    have h : (dualRank D A:ℝ)+2≤dualRank D B := by exact_mod_cast hr'
+    have h : (dualRank D A:ℝ)+2 ≤ dualRank D B := by exact_mod_cast hr'
     linarith
-  have hcard' : B.card≤A.card+(3*d-1) := by omega
-  have hreal' : (B.card:ℝ)-A.card≤((3*d-1:ℕ):ℝ) := by
-    have h : (B.card:ℝ)≤(A.card:ℝ)+((3*d-1:ℕ):ℝ) := by exact_mod_cast hcard'
+  have hcard' : B.card ≤ A.card+(3*d-1) := by omega
+  have hreal' : (B.card:ℝ)-A.card ≤ ((3*d-1:ℕ):ℝ) := by
+    have h : (B.card:ℝ) ≤ (A.card:ℝ)+((3*d-1:ℕ):ℝ) := by exact_mod_cast hcard'
     linarith
   refine ⟨B,hAB,?_,hreal'.trans (hcharge.trans ?_)⟩
   · intro he; subst B; omega
@@ -108,32 +108,32 @@ def WeightedClean (D : Submodule K (Word ι)) (A : Finset ι) (d m : ℕ) : Prop
   Clean D A d m ∧ ¬ BadMixedTriple D A d
 
 theorem weighted_repair_exists (D : Submodule K (Word ι)) (A : Finset ι) (d m : ℕ)
-    (hd : 2≤d) (hm : 1≤m) (c : ℝ)
-    (hc1 : (2*d-2:ℕ)≤c) (hc2 : (d*(m+1):ℕ)≤c*(m:ℝ))
-    (hc3 : ((3*d-1:ℕ):ℝ)≤2*c)
+    (hd : 2 ≤ d) (hm : 1 ≤ m) (c : ℝ)
+    (hc1 : (2*d-2:ℕ) ≤ c) (hc2 : (d*(m+1):ℕ) ≤ c*(m:ℝ))
+    (hc3 : ((3*d-1:ℕ):ℝ) ≤ 2*c)
     (hdirty : ¬ WeightedClean D A d m) :
-    ∃ B : Finset ι,A⊆B ∧ A≠B ∧
-      (B.card:ℝ)-A.card≤c*((dualRank D B:ℝ)-dualRank D A) := by
+    ∃ B : Finset ι,A ⊆ B ∧ A ≠ B ∧
+      (B.card:ℝ)-A.card ≤ c*((dualRank D B:ℝ)-dualRank D A) := by
   classical
   by_cases hclean : Clean D A d m
   · have hbad : BadMixedTriple D A d := by
       by_contra hn
       exact hdirty ⟨hclean,hn⟩
-    have hc : 0≤c := le_trans (by positivity : (0:ℝ)≤((2*d-2:ℕ):ℝ)) hc1
+    have hc : 0 ≤ c := le_trans (by positivity : (0:ℝ) ≤ ((2*d-2:ℕ):ℝ)) hc1
     exact mixed_triple_repair D A d hd c hc hc3 hclean.1 hbad
   · exact repair_exists D A d m hd hm c hc1 hc2 hclean
 
 theorem weighted_clean_closure (D : Submodule K (Word ι)) (d m : ℕ)
-    (hd : 2≤d) (hm : 1≤m) (c : ℝ)
-    (hc1 : (2*d-2:ℕ)≤c) (hc2 : (d*(m+1):ℕ)≤c*(m:ℝ))
-    (hc3 : ((3*d-1:ℕ):ℝ)≤2*c) (A : Finset ι) :
-    ∃ B : Finset ι,A⊆B ∧ WeightedClean D B d m ∧
-      (B.card:ℝ)-A.card≤c*((dualRank D B:ℝ)-dualRank D A) := by
+    (hd : 2 ≤ d) (hm : 1 ≤ m) (c : ℝ)
+    (hc1 : (2*d-2:ℕ) ≤ c) (hc2 : (d*(m+1):ℕ) ≤ c*(m:ℝ))
+    (hc3 : ((3*d-1:ℕ):ℝ) ≤ 2*c) (A : Finset ι) :
+    ∃ B : Finset ι,A ⊆ B ∧ WeightedClean D B d m ∧
+      (B.card:ℝ)-A.card ≤ c*((dualRank D B:ℝ)-dualRank D A) := by
   classical
   let n := Fintype.card ι
   have aux : ∀ k : ℕ, ∀ A : Finset ι,n-A.card=k →
-      ∃ B : Finset ι,A⊆B ∧ WeightedClean D B d m ∧
-      (B.card:ℝ)-A.card≤c*((dualRank D B:ℝ)-dualRank D A) := by
+      ∃ B : Finset ι,A ⊆ B ∧ WeightedClean D B d m ∧
+      (B.card:ℝ)-A.card ≤ c*((dualRank D B:ℝ)-dualRank D A) := by
     intro k
     induction k using Nat.strong_induction_on with
     | h k ih =>
@@ -141,25 +141,25 @@ theorem weighted_clean_closure (D : Submodule K (Word ι)) (d m : ℕ)
       by_cases hclean : WeightedClean D A d m
       · exact ⟨A,Finset.Subset.rfl,hclean,by simp⟩
       · obtain ⟨B,hAB,hne,hcost⟩ := weighted_repair_exists D A d m hd hm c hc1 hc2 hc3 hclean
-        have hlt : A.card<B.card := Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨hAB,hne⟩)
-        have hBn : B.card≤n := Finset.card_le_univ B
-        have hsmall : n-B.card<k := by omega
+        have hlt : A.card < B.card := Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨hAB,hne⟩)
+        have hBn : B.card ≤ n := Finset.card_le_univ B
+        have hsmall : n-B.card < k := by omega
         obtain ⟨E,hBE,hE,hcostE⟩ := ih (n-B.card) hsmall B rfl
         exact ⟨E,hAB.trans hBE,hE,by linarith⟩
   exact aux (n-A.card) A rfl
 
 theorem weighted_clean_empty (D : Submodule K (Word ι)) (d m : ℕ)
-    (hd : 2≤d) (hm : 1≤m) (c rho : ℝ)
-    (hc1 : (2*d-2:ℕ)≤c) (hc2 : (d*(m+1):ℕ)≤c*(m:ℝ))
-    (hc3 : ((3*d-1:ℕ):ℝ)≤2*c)
-    (hslack : c*rho<1)
-    (hdensity : ∀ A : Finset ι,(dualRank D A:ℝ)≤rho*A.card) :
+    (hd : 2 ≤ d) (hm : 1 ≤ m) (c rho : ℝ)
+    (hc1 : (2*d-2:ℕ) ≤ c) (hc2 : (d*(m+1):ℕ) ≤ c*(m:ℝ))
+    (hc3 : ((3*d-1:ℕ):ℝ) ≤ 2*c)
+    (hslack : c*rho < 1)
+    (hdensity : ∀ A : Finset ι,(dualRank D A:ℝ) ≤ rho*A.card) :
     WeightedClean D ∅ d m := by
   classical
   by_contra h
   obtain ⟨B,_,hne,hcost⟩ := weighted_repair_exists D ∅ d m hd hm c hc1 hc2 hc3 h
-  have hc : 0≤c := le_trans (by positivity : (0:ℝ)≤((2*d-2:ℕ):ℝ)) hc1
-  have hb : (0:ℝ)<B.card := by
+  have hc : 0 ≤ c := le_trans (by positivity : (0:ℝ) ≤ ((2*d-2:ℕ):ℝ)) hc1
+  have hb : (0:ℝ) < B.card := by
     exact_mod_cast (Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr (Ne.symm hne)))
   simp [dualRank_empty] at hcost
   have hbnd := mul_le_mul_of_nonneg_left (hdensity B) hc
