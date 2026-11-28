@@ -225,4 +225,84 @@ theorem batch_query_count (A B : Finset ι) (hAB : A ⊆ B) :
 #print axioms fillList_apply
 #print axioms compile_one_fill
 #print axioms batch_query_count
+
+theorem nextRead_mono (D : Submodule K (Word ι)) (d m : ℕ)
+    (hd : 2 ≤ d) (hm : 1 ≤ m) (c : ℝ)
+    (hc1 : (2*d-2 : ℕ) ≤ c)
+    (hc2 : (d*(m+1) : ℕ) ≤ c*(m:ℝ))
+    (chooseCoord : History ι → Option ι) (h : History ι) :
+    h.1 ⊆ nextRead D d m hd hm c hc1 hc2 chooseCoord h := by
+  cases he : chooseCoord h with
+  | none => simp [nextRead,he]
+  | some i =>
+    simp only [nextRead,he]
+    exact (Finset.subset_insert _ _).trans
+      (closeSet_spec D d m hd hm c hc1 hc2 (insert i h.1)).1
+
+def advanceSchedule (next : History ι → Finset ι) (x : Word ι) :
+    ℕ → History ι → History ι
+  | 0,h => h
+  | t+1,h =>
+    let B := next h
+    advanceSchedule next x t (B,recordRead B x)
+
+theorem advance_last (next : History ι → Finset ι) (x : Word ι) (t : ℕ)
+    (h : History ι) :
+    advanceSchedule next x (t+1) h =
+      let B := next (advanceSchedule next x t h)
+      (B,recordRead B x) := by
+  induction t generalizing h with
+  | zero => rfl
+  | succ t ih =>
+    simp only [advanceSchedule]
+    exact ih _
+
+theorem advance_run (next : History ι → Finset ι) (x : Word ι) (t : ℕ) :
+    advanceSchedule next x t (∅,0) = runSchedule next x t := by
+  induction t with
+  | zero => rfl
+  | succ t ih => rw [advance_last,ih,runSchedule]
+
+/-- Correctness of compilation for each actual input. It returns the
+prediction of the final schedule state and charges every queried bit. -/
+theorem compileSchedule_correct (next : History ι → Finset ι)
+    (hnext : ∀ h, h.1 ⊆ next h) (output : History ι → ℝ) (x : Word ι)
+    (t : ℕ) (A : Finset ι) :
+    let h : History ι := (A,recordRead A x)
+    (compileSchedule next output t h).eval x =
+      output (advanceSchedule next x t h) ∧
+    (compileSchedule next output t h).queries x+A.card =
+      (advanceSchedule next x t h).1.card := by
+  classical
+  induction t generalizing A with
+  | zero => simp [compileSchedule,advanceSchedule,QueryTree.eval,QueryTree.queries]
+  | succ t ih =>
+    let h : History ι := (A,recordRead A x)
+    let B := next h
+    have hab : A ⊆ B := hnext h
+    have hfill := compile_one_fill A B hab x
+    have hh := ih B
+    have hc := batch_query_count A B hab
+    change (readList (recordRead A x) (fun v => compileSchedule next output t (B,v))
+      (B\A).toList).eval x = output (advanceSchedule next x t (B,recordRead B x)) ∧
+      (readList (recordRead A x) (fun v => compileSchedule next output t (B,v))
+      (B\A).toList).queries x+A.card =
+        (advanceSchedule next x t (B,recordRead B x)).1.card
+    rw [readList_eval,readList_queries,hfill]
+    exact ⟨hh.1,by omega⟩
+
+theorem compiled_schedule_terminal (next : History ι → Finset ι)
+    (hnext : ∀ h, h.1 ⊆ next h) (output : History ι → ℝ) (x : Word ι) (t : ℕ) :
+    (compileSchedule next output t (∅,0)).eval x = output (runSchedule next x t) ∧
+    (compileSchedule next output t (∅,0)).queries x = (runSchedule next x t).1.card := by
+  have h := compileSchedule_correct next hnext output x t ∅
+  have hz : recordRead (∅ : Finset ι) x = 0 := by ext i; simp [recordRead]
+  simp only [hz,Finset.card_empty,add_zero,advance_run] at h
+  exact h
+
+#print axioms nextRead_mono
+#print axioms advance_last
+#print axioms compileSchedule_correct
+#print axioms compiled_schedule_terminal
+
 end Nightfall.AdaptiveSpectralRestoration
