@@ -119,7 +119,10 @@ theorem annihilator_involutive (C : Submodule K (Word ι)) :
 noncomputable def signK (a : K) : ℝ := if a=0 then 1 else -1
 
 theorem signK_add (a b : K) : signK (a+b) = signK a*signK b := by
-  fin_cases a <;> fin_cases b <;> norm_num [signK]
+  let s : K → ℤ := fun a => if a=0 then 1 else -1
+  have h : ∀ x y : K,s (x+y)=s x*s y := by decide
+  have hr := congrArg (fun z : ℤ => (z:ℝ)) (h a b)
+  simpa [s,signK,Int.cast_ite,Int.cast_mul] using hr
 
 theorem signK_sq (a : K) : signK a ^ 2 = 1 := by
   unfold signK
@@ -145,7 +148,7 @@ theorem cylinder_invariant (C : Submodule K (Word ι)) (p : Word ι → ℝ)
   have he : (∀ i ∈ A, (x+z) i=h i) ↔ (∀ i ∈ A, x i=h i) := by
     simp only [Pi.add_apply]
     constructor <;> intro hh i hi <;> simpa [hread i hi] using hh i hi
-  simp [cylinderMass,he,hp z hz x]
+  simp only [cylinderMass,he,hp z hz x]
 
 /-- A conditional cylinder has zero character moment whenever its
 unread frequency is outside the projected dual. Works on arbitrary
@@ -159,8 +162,8 @@ theorem cylinder_character_zero (D : Submodule K (Word ι)) (p : Word ι → ℝ
   let e : Word ι ≃ Word ι :=
     { toFun := fun x => x+z
       invFun := fun x => x-z
-      left_inv := by intro x; abel
-      right_inv := by intro x; abel }
+      left_inv := by intro x; change x+z-z=x; exact add_sub_cancel_right x z
+      right_inv := by intro x; change x-z+z=x; exact sub_add_cancel x z }
   have he := Equiv.sum_comp e (fun x => cylinderMass p A h x * character w x)
   have hsign : character w z = -1 := by simp [character,hdot,signK]
   have hsum : (∑ x, cylinderMass p A h (x+z)*character w (x+z)) =
