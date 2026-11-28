@@ -199,7 +199,7 @@ theorem cylinder_spectral_loss (D : Submodule K (Word ι)) (p : Word ι → ℝ)
         apply Finset.sum_congr rfl
         intro T _
         simp [G,gram,Finset.mul_sum]
-  exact heq.trans_le hb
+  exact heq.le.trans hb
 
 #print axioms clean_fiber_card
 #print axioms character_mul
@@ -207,4 +207,59 @@ theorem cylinder_spectral_loss (D : Submodule K (Word ι)) (p : Word ι → ℝ)
 #print axioms cylinder_gram_zero
 #print axioms gram_row_cap
 #print axioms cylinder_spectral_loss
+
+theorem gram_expand (p : Word ι → ℝ) (F : Finset (Finset ι))
+    (a : Finset ι → ℝ) :
+    (∑ x,p x*(∑ S ∈ F,a S*character (indicator S) x)^2) =
+      ∑ S ∈ F,∑ T ∈ F,a S*a T*gram p (indicator S) (indicator T) := by
+  classical
+  calc
+    _ = ∑ x,∑ S ∈ F,∑ T ∈ F,
+        a S*a T*(p x*character (indicator S) x*character (indicator T) x) := by
+      apply Finset.sum_congr rfl
+      intro x _
+      rw [pow_two,Finset.sum_mul,Finset.mul_sum]
+      simp only [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro S _
+      apply Finset.sum_congr rfl
+      intro T _
+      ring
+    _ = _ := by
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro S _
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro T _
+      simp [gram,Finset.mul_sum]
+
+theorem gram_diag (p : Word ι → ℝ) (w : Word ι) :
+    gram p w w = ∑ x,p x := by
+  unfold gram
+  apply Finset.sum_congr rfl
+  intro x _
+  have h : character w x * character w x = 1 := by
+    rw [← pow_two,character,signK_sq]
+  rw [mul_assoc,h,mul_one]
+
+theorem gram_orthogonal_energy (p : Word ι → ℝ) (F : Finset (Finset ι))
+    (a : Finset ι → ℝ)
+    (hz : ∀ S ∈ F, ∀ T ∈ F, S ≠ T → gram p (indicator S) (indicator T)=0) :
+    (∑ x,p x*(∑ S ∈ F,a S*character (indicator S) x)^2) =
+      (∑ x,p x)*(∑ S ∈ F,(a S)^2) := by
+  classical
+  rw [gram_expand,Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro S hS
+  rw [Finset.sum_eq_single S]
+  · rw [gram_diag]
+    ring
+  · intro T hT hn
+    rw [hz S hS T hT (Ne.symm hn),mul_zero]
+  · exact fun hn => False.elim (hn hS)
+
+#print axioms gram_expand
+#print axioms gram_orthogonal_energy
+
 end Nightfall.AdaptiveSpectralRestoration
