@@ -5,6 +5,7 @@ on:
       - 'research/nightfall/formalization/structural_information/WeightedSpectralRestoration.lean'
       - 'research/nightfall/formalization/structural_information/SpectralRestorationLossDegree.lean'
       - 'research/nightfall/formalization/structural_information/WeightedSpectralPatterns.lean'
+      - 'research/nightfall/formalization/structural_information/WeightedSpectralRepair.lean'
       - '.github/workflows/nightfall-weighted-spectral-restoration.yml'
   workflow_dispatch:
 permissions:
@@ -20,6 +21,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 42258a0f49ac5c1dda1b500f3d7695510c32debf
+          path: parent-repair
+          persist-credentials: false
       - uses: ./.github/actions/setup-nightfall-lean
       - name: Compile weighted restoration and replay kernel
         shell: bash
@@ -29,7 +35,15 @@ jobs:
           git rev-parse HEAD > receipts/weighted-restoration/commit.txt
           cat lean-toolchain > receipts/weighted-restoration/compiler.txt
           git -C /tmp/mathlib4 rev-parse HEAD > receipts/weighted-restoration/mathlib.txt
-          for M in WeightedSpectralRestoration SpectralRestorationLossDegree WeightedSpectralPatterns; do
+          P=AdaptiveSpectralRestorationRepair
+          psrc=parent-repair/research/nightfall/formalization/structural_information/$P.lean
+          git -C parent-repair rev-parse HEAD > receipts/weighted-restoration/parent-commit.txt
+          sha256sum "$psrc" >> receipts/weighted-restoration/SHA256SUMS
+          cp "$psrc" "/tmp/mathlib4/$P.lean"
+          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$P.olean" "$P.lean") 2>&1 | tee receipts/weighted-restoration/$P-compile.log
+          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$P") 2>&1 | tee receipts/weighted-restoration/$P-kernel.log
+          ! grep -E 'sorryAx|error:' receipts/weighted-restoration/$P-compile.log
+          for M in WeightedSpectralRestoration SpectralRestorationLossDegree WeightedSpectralPatterns WeightedSpectralRepair; do
           src=research/nightfall/formalization/structural_information/$M.lean
           sha256sum "$src" >> receipts/weighted-restoration/SHA256SUMS
           cp "$src" "/tmp/mathlib4/$M.lean"
@@ -40,12 +54,12 @@ jobs:
           python3 - <<'PY'
           import re
           from pathlib import Path
-          expected = {'WeightedSpectralRestoration': ['weighted_cs','weighted_cap','weighted_aggregate','weight_pair','high_degree_cap','cubic_cap','cubic_repair_cost','quadratic_cap','quadratic_repair_cost','weighted_repair_cost','finite_loss_transfer'], 'SpectralRestorationLossDegree': ['local_mul','BitTree.local_eval','BitTree.local_eval_sq','local_squared_loss','tree_loss_transfer'], 'WeightedSpectralPatterns': ['fiber_weight_pattern','small_fiber_cap','high_fiber_cap','cubic_fiber_cap','quadratic_fiber_cap']}
+          expected = {'WeightedSpectralRestoration': ['weighted_cs','weighted_cap','weighted_aggregate','weight_pair','high_degree_cap','cubic_cap','cubic_repair_cost','quadratic_cap','quadratic_repair_cost','weighted_repair_cost','finite_loss_transfer'], 'SpectralRestorationLossDegree': ['local_mul','BitTree.local_eval','BitTree.local_eval_sq','local_squared_loss','tree_loss_transfer'], 'WeightedSpectralPatterns': ['fiber_weight_pattern','small_fiber_cap','high_fiber_cap','cubic_fiber_cap','quadratic_fiber_cap'], 'WeightedSpectralRepair': ['disjoint_fiber_repair_precise','mixed_triple_repair','weighted_repair_exists','weighted_clean_closure','weighted_clean_empty']}
           allowed = {'propext','Classical.choice','Quot.sound'}
           for mod, names in expected.items():
               log = Path(f'receipts/weighted-restoration/{mod}-compile.log').read_text()
               for suffix in names:
-                  name = 'Nightfall.WeightedRestoration.'+suffix
+                  name = ('Nightfall.AdaptiveSpectralRestoration.' if mod == 'WeightedSpectralRepair' else 'Nightfall.WeightedRestoration.')+suffix
                   m = re.search(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",log,re.S)
                   if m:
                       assert {x.strip() for x in m.group(1).split(',') if x.strip()} <= allowed, name
