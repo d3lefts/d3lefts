@@ -69,13 +69,16 @@ theorem reciprocal_step (u v k : ℝ) (hu : 0 < u) (hv : 0 < v)
   have h := mul_le_mul_of_nonneg_right hdrift hfac
   have hneg : 0 ≤ k^2*u^3 := by positivity
   have hprod : v*(1+k*u) ≤ u := by nlinarith
-  have hid : (1/u+k)*u = 1+k*u := by field_simp; ring
+  have hid : (1/u+k)*u = 1+k*u := by field_simp
   apply (le_div_iff₀ hv).2
-  apply (mul_le_mul_right₀ hu).1
-  calc
-    (1/u+k)*v*u = v*((1/u+k)*u) := by ring
-    _ = v*(1+k*u) := by rw [hid]
-    _ ≤ 1*u := by simpa using hprod
+  by_contra! hn
+  have hstrict := mul_lt_mul_of_pos_right hn hu
+  have heq : (1/u+k)*v*u = v*(1+k*u) := by
+    calc
+      _ = v*((1/u+k)*u) := by ring
+      _ = _ := by rw [hid]
+  rw [heq, one_mul] at hstrict
+  exact (not_lt_of_ge hprod) hstrict
 
 theorem quadratic_potential (u : ℕ → ℝ) (k B : ℝ)
     (hk : 0 ≤ k) (hB : 0 < B)
