@@ -378,10 +378,13 @@ theorem fixed_mode_localized_error
   have hdens := hfeas B hdis
   have hslack : 0 < 1-c/L := sub_pos.mpr ((div_lt_one hL).mpr hLc)
   have hB : (B.card:ℝ) ≤ (t:ℝ)/(1-c/L) := by
-    apply density_charge _ _ _ c (1/L) hc
-    · convert hslack using 1 <;> ring
-    · linarith
-    · convert hdens using 1 <;> ring
+    have he : c*(1/L)=c/L := by ring
+    have hs : 0<1-c*(1/L) := by rwa [he]
+    have hch : (B.card:ℝ)≤(t:ℝ)+c*dualRank (residual (annihilator C) S) B := by linarith
+    have hde : (dualRank (residual (annihilator C) S) B:ℝ)≤(1/L)*(B.card:ℝ) := by
+      convert hdens using 1 <;> ring
+    have hh := density_charge _ _ _ c (1/L) hc hs hch hde
+    rwa [he] at hh
   have hfloor := Nat.le_floor hB
   exact ⟨by rw [hq,hcard]; exact Nat.add_le_add_left hfloor _,(hT x).2⟩
 
@@ -409,7 +412,8 @@ theorem fixed_mode_profile_error
   intro x
   obtain ⟨A,_,hq,hcost⟩ := (hT x).1
   have hcharge : (A.card:ℝ)-c*dualRank (annihilator C) A ≤ t := by
-    simp [dualRank_empty] at hcost
+    change (A.card:ℝ)-((∅:Finset ι).card:ℝ) ≤ (t:ℝ)+c*((dualRank (annihilator C) A:ℝ)-dualRank (annihilator C) ∅) at hcost
+    simp only [Finset.card_empty,Nat.cast_zero,dualRank_empty,sub_zero] at hcost
     linarith
   exact ⟨hq ▸ henv A hcharge,(hT x).2⟩
 
