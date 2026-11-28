@@ -1,12 +1,8 @@
-name: NIGHTFALL adaptive spectral restoration core
+name: NIGHTFALL adaptive spectral restoration full theorem
 on:
   pull_request:
     paths:
-      - 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean'
-      - 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean'
-      - 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean'
-      - 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean'
-      - 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean'
+      - 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestoration*.lean'
       - '.github/workflows/nightfall-adaptive-spectral-restoration.yml'
   workflow_dispatch:
 permissions:
@@ -23,7 +19,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-nightfall-lean
-      - name: Compile scoped core and replay kernel
+      - name: Compile complete theorem dependency chain and replay kernel
         shell: bash
         run: |
           set -euo pipefail
@@ -31,65 +27,34 @@ jobs:
           git rev-parse HEAD > receipts/adaptive-restoration/commit.txt
           cat lean-toolchain > receipts/adaptive-restoration/compiler.txt
           git -C /tmp/mathlib4 rev-parse HEAD > receipts/adaptive-restoration/mathlib.txt
-          M=AdaptiveSpectralRestorationCore
-          src=research/nightfall/formalization/structural_information/$M.lean
-          sha256sum "$src" > receipts/adaptive-restoration/SHA256SUMS
-          cp "$src" "/tmp/mathlib4/$M.lean"
-          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee receipts/adaptive-restoration/compile.log
-          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee receipts/adaptive-restoration/kernel.log
-      - name: Compile actual binary repair algebra and kernel replay
-        shell: bash
-        run: |
-          set -euo pipefail
-          M=AdaptiveSpectralRestorationRepair
-          src=research/nightfall/formalization/structural_information/$M.lean
-          sha256sum "$src" >> receipts/adaptive-restoration/SHA256SUMS
-          cp "$src" "/tmp/mathlib4/$M.lean"
-          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee receipts/adaptive-restoration/repair-compile.log
-          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee receipts/adaptive-restoration/repair-kernel.log
-          ! grep -E 'sorryAx|error:' receipts/adaptive-restoration/repair-compile.log
-      - name: Compile residual character moments and kernel replay
-        shell: bash
-        run: |
-          set -euo pipefail
-          M=AdaptiveSpectralRestorationMoments
-          src=research/nightfall/formalization/structural_information/$M.lean
-          sha256sum "$src" >> receipts/adaptive-restoration/SHA256SUMS
-          cp "$src" "/tmp/mathlib4/$M.lean"
-          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee receipts/adaptive-restoration/moments-compile.log
-          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee receipts/adaptive-restoration/moments-kernel.log
-          ! grep -E 'sorryAx|error:' receipts/adaptive-restoration/moments-compile.log
-      - name: Compile binary query schedule and replay kernel
-        shell: bash
-        run: |
-          set -euo pipefail
-          M=AdaptiveSpectralRestorationTree
-          src=research/nightfall/formalization/structural_information/$M.lean
-          sha256sum "$src" >> receipts/adaptive-restoration/SHA256SUMS
-          cp "$src" "/tmp/mathlib4/$M.lean"
-          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee receipts/adaptive-restoration/tree-compile.log
-          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee receipts/adaptive-restoration/tree-kernel.log
-          ! grep -E 'sorryAx|error:' receipts/adaptive-restoration/tree-compile.log
-      - name: Report standard axioms of scoped declarations
+          for S in Core Repair Moments Power Tree Spectral Coefficients Simulation; do
+            M=AdaptiveSpectralRestoration$S
+            src=research/nightfall/formalization/structural_information/$M.lean
+            sha256sum "$src" >> receipts/adaptive-restoration/SHA256SUMS
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "receipts/adaptive-restoration/$S-compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "receipts/adaptive-restoration/$S-kernel.log"
+            ! grep -E 'sorryAx|error:' "receipts/adaptive-restoration/$S-compile.log"
+          done
+      - name: Verify full theorem standard axiom closure
         shell: bash
         run: |
           python3 - <<'PY'
           import re
           from pathlib import Path
-          log=Path('receipts/adaptive-restoration/compile.log').read_text()
-          for suffix in ['rank_charge','density_charge','fiber_energy','fiber_cap','weighted_energy','reciprocal_step','quadratic_potential','quadratic_risk_and_cost']:
-              name='Nightfall.AdaptiveSpectralRestoration.'+suffix
-              m=re.search(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",log,re.S)
-              if m:
-                  assert {x.strip() for x in m.group(1).split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'},name
-              else:
-                  assert "'"+name+"' does not depend on any axioms" in log,name
-          print('SCOPED CORE AXIOM CHECK PASS; NOT FULL THEOREM CERTIFICATION')
+          log=Path('receipts/adaptive-restoration/Simulation-compile.log').read_text()
+          name='Nightfall.AdaptiveSpectralRestoration.adaptive_spectral_restoration'
+          m=re.search(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",log,re.S)
+          if m:
+              assert {x.strip() for x in m.group(1).split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'},name
+          else:
+              assert "'"+name+"' does not depend on any axioms" in log,name
+          print('FULL FIXED-ROUND THEOREM AXIOM CHECK PASS (explicit uniform influence hypothesis)')
           PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: adaptive-spectral-restoration-core-receipt
+          name: adaptive-spectral-restoration-full-receipt
           path: receipts/adaptive-restoration
           retention-days: 90
   real-exponent:
