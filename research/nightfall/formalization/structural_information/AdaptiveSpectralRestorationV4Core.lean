@@ -81,8 +81,8 @@ theorem projected_rank_identity (D : Submodule K (Word ι)) (A B : Finset ι)
   have hker := le_antisymm (G.finrank_le_finrank_of_surjective hGsurj)
     (G.finrank_le_finrank_of_injective hGin)
   have hr := F.finrank_range_add_finrank_ker
-  rw [LinearMap.range_eq_top.mpr hsurj,Submodule.finrank_top,hker] at hr
-  exact hr
+  rw [LinearMap.range_eq_top.mpr hsurj,hker] at hr
+  simpa [dualRank,U,V] using hr
 
 noncomputable def surplus (D : Submodule K (Word ι)) (L : ℝ) (A : Finset ι) : ℝ :=
   L*(dualRank D A:ℝ)-A.card
@@ -127,7 +127,7 @@ theorem feasible_iff_no_increment (D : Submodule K (Word ι)) (L : ℝ) (hL : 0<
     have hr' : (dualRank (residual D S) (B\S):ℝ)+dualRank D S = dualRank D B := by exact_mod_cast hr
     have hc := Finset.card_sdiff_of_subset hSB
     have hcs : ((B\S).card:ℝ)+(S.card:ℝ)=B.card := by
-      exact_mod_cast (show (B\S).card+S.card=B.card by omega)
+      exact_mod_cast (show (B\S).card+S.card=B.card by rw [hc]; exact Nat.sub_add_cancel (Finset.card_le_card hSB))
     have hh := (le_div_iff₀ hL).mp (h _ hdis)
     unfold surplus
     nlinarith
@@ -213,7 +213,7 @@ theorem core_generalized_weight (D : Submodule K (Word ι)) (L : ℝ) (hL : 0<L)
   have hminR : (generalizedWeight D j:ℝ)≤S.card := by exact_mod_cast hmin
   have hcard : S.card=generalizedWeight D j := by
     have hcardR : (A.card:ℝ)=(generalizedWeight D j:ℝ) := by exact_mod_cast hA
-    change surplus D L A≤surplus D L S at hmax
+    change surplus D L A≤ surplus D L S at hmax
     unfold surplus at hmax
     change L*(dualRank D A:ℝ)-A.card≤L*(j:ℝ)-S.card at hmax
     have hh := mul_le_mul_of_nonneg_left hr hL.le
@@ -234,11 +234,12 @@ theorem core_generalized_weight (D : Submodule K (Word ι)) (L : ℝ) (hL : 0<L)
     have hmaxB : CoreMax D L B := by
       intro X
       have h := hs.1 X
-      change surplus D L X≤surplus D L S at h
-      unfold surplus at h ⊢
-      change surplus D L X ≤ _ at h
-      have hS : surplus D L S=L*(j:ℝ)-generalizedWeight D j := by simp [surplus,hcard,j]
-      have hB' : L*(k:ℝ)-generalizedWeight D k≤surplus D L B := by
+      change surplus D L X≤ surplus D L S at h
+      have hS : surplus D L S=L*(j:ℝ)-generalizedWeight D j := by
+        unfold surplus
+        change L*(j:ℝ)-(S.card:ℝ)=_
+        rw [hcard]
+      have hB' : L*(k:ℝ)-generalizedWeight D k≤ surplus D L B := by
         unfold surplus
         rw [hcardB]
         linarith [mul_le_mul_of_nonneg_left hkR hL.le]
@@ -278,13 +279,16 @@ theorem rank_profile_envelope (D : Submodule K (Word ι)) (c : ℝ) (hc : 0≤c)
       simpa [hA] using hweight
     obtain ⟨B,hAB,hB⟩ := enlarge_to_card A k
       (le_min (Finset.card_le_univ _) hfloor) (min_le_left _ _)
-    have hkr : (k:ℝ)≤(t:ℝ)+c*j :=
-      (by exact_mod_cast (min_le_right (Fintype.card ι) ⌊(t:ℝ)+c*j⌋₊)).trans (Nat.floor_le hnon)
+    have hkfloor : (k:ℝ) ≤ (⌊(t:ℝ)+c*j⌋₊:ℕ) := by
+      exact_mod_cast (show k≤⌊(t:ℝ)+c*j⌋₊ from min_le_right _ _)
+    have hkr : (k:ℝ)≤(t:ℝ)+c*j := hkfloor.trans (Nat.floor_le hnon)
     have hr : (j:ℝ)≤dualRank D B := by exact_mod_cast ha.trans (dualRank_mono D hAB)
     have hfeas : (B.card:ℝ)-c*dualRank D B≤t := by
       rw [hB]
       linarith [mul_le_mul_of_nonneg_left hr hc]
-    simpa [hB] using h B hfeas
+    change k≤q
+    rw [← hB]
+    exact h B hfeas
   · intro h A hfeas
     let j := dualRank D A
     have hj : j≤dualRank D univ := dualRank_mono D (Finset.subset_univ _)
