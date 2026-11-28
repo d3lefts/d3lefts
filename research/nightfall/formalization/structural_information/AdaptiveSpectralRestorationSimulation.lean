@@ -236,7 +236,8 @@ theorem state_mass_eq (next : History ι → Finset ι) (hnext : ∀ h,h.1 ⊆ n
       (∀ i ∈ (runSchedule next x t).1,y i=x i) := by
     constructor <;> intro hh i hi <;> simpa [recordRead,hi] using hh i hi
   by_cases hh : runSchedule next y t=runSchedule next x t
-  · simp [hh,he'.mpr (he.mp hh)]
+  · have hm := he'.mpr (he.mp hh)
+    rw [if_pos hh, if_pos hm]
   · have hn : ¬ (∀ i ∈ (runSchedule next x t).1,y i=recordRead (runSchedule next x t).1 x i) :=
       fun h => hh (he.mpr (he'.mp h))
     simp [hh,hn]
