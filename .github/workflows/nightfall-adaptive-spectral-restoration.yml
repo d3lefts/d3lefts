@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean'
+      - 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean'
+      - 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean'
       - '.github/workflows/nightfall-adaptive-spectral-restoration.yml'
   workflow_dispatch:
 permissions:
@@ -33,6 +35,17 @@ jobs:
           cp "$src" "/tmp/mathlib4/$M.lean"
           (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee receipts/adaptive-restoration/compile.log
           (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee receipts/adaptive-restoration/kernel.log
+      - name: Compile actual binary repair algebra and kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationRepair
+          src=research/nightfall/formalization/structural_information/$M.lean
+          sha256sum "$src" >> receipts/adaptive-restoration/SHA256SUMS
+          cp "$src" "/tmp/mathlib4/$M.lean"
+          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee receipts/adaptive-restoration/repair-compile.log
+          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee receipts/adaptive-restoration/repair-kernel.log
+          ! grep -E 'sorryAx|error:' receipts/adaptive-restoration/repair-compile.log
       - name: Report standard axioms of scoped declarations
         shell: bash
         run: |
