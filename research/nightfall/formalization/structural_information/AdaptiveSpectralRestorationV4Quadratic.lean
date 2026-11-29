@@ -170,13 +170,14 @@ theorem gram_reciprocal_weighted {J : Type*} [DecidableEq J]
       have hwi := hw i hi
       have hwj := hw j hj
       have hpair : |a i| * |a j| ≤ (b i j+b j i)/2 := by
-        apply (mul_le_mul_right₀ (mul_pos hwi hwj)).mp
+        by_contra hn
+        have hbad := mul_lt_mul_of_pos_right (lt_of_not_ge hn) (mul_pos hwi hwj)
         have he : (b i j+b j i)/2*(w i*w j)=
             ((w i * |a i|)^2+(w j * |a j|)^2)/2 := by
           dsimp [b]
           rw [mul_pow,mul_pow,sq_abs,sq_abs]
           field_simp [ne_of_gt hwi,ne_of_gt hwj] <;> ring
-        rw [he]
+        rw [he] at hbad
         nlinarith [sq_nonneg (w i * |a i|-w j * |a j|)]
       calc
         _ ≤ |a i*a j*G i j| := le_abs_self _
@@ -194,7 +195,7 @@ theorem gram_reciprocal_weighted {J : Type*} [DecidableEq J]
     dsimp [b]
     rw [← Finset.mul_sum]
     rw [mul_comm Kfac]
-    exact mul_le_mul_of_nonneg_left (hrow i hi) (by positivity)
+    exact mul_le_mul_of_nonneg_left (hrow i hi) (mul_nonneg (hw i hi).le (sq_nonneg _))
   have hB : (∑ i∈F,∑ j∈F,if R i j then b j i else 0)=
       ∑ i∈F,∑ j∈F,if R i j then b i j else 0 := by
     rw [Finset.sum_comm]
@@ -358,6 +359,7 @@ theorem variable_quadratic_prefix_error
       have hp' : invariantMass (annihilator (annihilator C)) p := by rwa [annihilator_involutive]
       exact cylinder_variable_quad_raw_loss (annihilator C) p hp0 hp' a m hm c rfl hc.1 hd h hclean hpaid)
   dsimp only at h
+  simp only [Nat.cast_ofNat] at h
   rw [hround] at h
   exact h
 
@@ -399,10 +401,11 @@ theorem quadratic_mode_covers_half (rho : ℝ) (hr : rho < 1/2) :
     have hratio : 2*rho/(1-2*rho) < (m:ℝ) := (le_max_right _ _).trans_lt hm
     have hmul := (div_lt_iff₀ hpos).mp hratio
     refine ⟨m,by exact_mod_cast hm2.le,?_⟩
-    apply (mul_lt_mul_right₀ hm0).mp
+    by_contra hn
+    have hbad := mul_le_mul_of_nonneg_right (le_of_not_gt hn) hm0.le
     have he : (2+2/(m:ℝ))*rho*(m:ℝ)=2*rho*(m:ℝ)+2*rho := by
       field_simp [ne_of_gt hm0] <;> ring
-    rw [he]
+    rw [one_mul,he] at hbad
     nlinarith
 
 theorem variable_quadratic_hybrid_error
