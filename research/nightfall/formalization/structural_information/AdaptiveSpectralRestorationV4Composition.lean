@@ -181,6 +181,7 @@ theorem compileLatent_queries (R : κ → QueryTree ι) (T : QueryTree κ) (x : 
       r*((b (decodeBit ((R j).eval x))).queries (recoveredWord R x)+1)
     rw [Nat.mul_succ]
     have h := ih (decodeBit ((R j).eval x))
+    have hj := hR j
     omega
 
 noncomputable def fullReadTree (a : Coeff ι) : QueryTree ι :=
@@ -221,7 +222,8 @@ theorem representation_compile
       exact ⟨le_refl _,hb x⟩
     · intro z _
       rw [(fullReadTree_spec a (Phi z)).2,sub_self]
-      exact (by positivity)
+      simp only [zero_pow (by decide : (2:ℕ) ≠ 0)]
+      exact sq_nonneg _
 
 noncomputable def pushMass (Phi : Word κ → Word ι) (p : Word κ → ℝ) (x : Word ι) : ℝ :=
   ∑ z,if Phi z=x then p z else 0
