@@ -15,6 +15,7 @@ open Finset
 open Nightfall.TensorCharacterV12.Wave6
 open Nightfall.TensorCharacterV12.Selector
 open Nightfall.TensorCharacterV12.ActualBlockSum
+open Nightfall.TensorCharacterV21 (rowWeight rowWeight_apply rowWeight_zero rowWeight_norm)
 set_option maxHeartbeats 20000000
 noncomputable section
 
@@ -94,7 +95,8 @@ theorem sel_const (U : Finset I) (hU : U.Nonempty) (r : ℝ) (x : I → Bool) :
     sel U (fun _ => r) x = 0 := by
   obtain ⟨i, hi⟩ := hU
   rw [← Finset.insert_erase hi, sel_insert _ _ (by simp)]
-  simp
+  have hc : sel (U.erase i) (fun _ => r) (flip1 x i) = sel (U.erase i) (fun _ => r) x := rfl
+  rw [hc, sub_self, zero_div]
 
 theorem sel_add (U : Finset I) (f g : (I → Bool) → ℝ) (x : I → Bool) :
     sel U (f + g) x = sel U f x + sel U g x := by
@@ -147,6 +149,7 @@ theorem sel_mul_local (U W : Finset I) (hd : Disjoint U W)
   have hVU := Finset.mem_powerset.mp hV
   have hgx : g (flipSet x V) = g x :=
     hg _ _ (flipSet_agree x V W (hd.mono_left hVU))
+  dsimp only
   rw [hgx]
   ring
 
@@ -252,7 +255,7 @@ theorem local_expansion (W : Finset I) (g : (I → Bool) → ℝ) (hg : Local g 
     rw [Finset.sum_powerset_insert ha]
     have h1 : (∑ V ∈ W.powerset, (if a ∈ V then (lT (V.erase a) - lF (V.erase a)) / 2
         else (lT V + lF V) / 2) * monomial x V) = (gT x + gF x) / 2 := by
-      rw [hT x, hF x, ← add_div, ← Finset.sum_add_distrib, Finset.sum_div]
+      rw [hT x, hF x, ← Finset.sum_add_distrib, Finset.sum_div]
       apply Finset.sum_congr rfl
       intro V hV
       have haV : a ∉ V := fun h => ha (Finset.mem_powerset.mp hV h)
@@ -273,23 +276,18 @@ theorem local_expansion (W : Finset I) (g : (I → Bool) → ℝ) (hg : Local g 
       rw [hm]
       ring
     rw [h1, h2]
-    have hgx : g x = if x a then gT x else gF x := by
-      cases hxa : x a
-      · simp only [gF]
-        rw [if_neg (by decide)]
-        rw [← hxa, Function.update_eq_self]
-      · simp only [gT]
-        rw [if_pos rfl]
-        rw [← hxa, Function.update_eq_self]
-    rw [hgx]
     cases hxa : x a
-    · rw [if_neg (by decide)]
-      simp only [sign]
-      rw [if_neg (by decide)]
+    · have hg' : g x = gF x := by
+        show g x = g (Function.update x a false)
+        rw [← hxa, Function.update_eq_self]
+      have hs : sign false = (-1:ℝ) := by simp [sign]
+      rw [hg', hs]
       ring
-    · rw [if_pos rfl]
-      simp only [sign]
-      rw [if_pos rfl]
+    · have hg' : g x = gT x := by
+        show g x = g (Function.update x a true)
+        rw [← hxa, Function.update_eq_self]
+      have hs : sign true = (1:ℝ) := by simp [sign]
+      rw [hg', hs]
       ring
 
 /-- Multiplying a selected polynomial by a function local to the selected set
@@ -305,7 +303,9 @@ theorem isPoly_local_selector (U : Finset I) (g : (I → Bool) → ℝ) (hg : Lo
     exact degree_smul _ _ h (degree_deletion U V c h hc)
   · intro x
     have hfe : f = fun y => ambientEval y c := funext hfc
-    rw [hfe, sel_eval, hlam x, Finset.sum_mul, map_sum]
+    rw [hfe]
+    dsimp only
+    rw [sel_eval, hlam x, Finset.sum_mul, map_sum]
     apply Finset.sum_congr rfl
     intro V hV
     rw [map_smul, smul_eq_mul, mul_assoc,
@@ -320,6 +320,7 @@ theorem isPoly_sum {A : Type*} (T : Finset A) (F : A → (I → Bool) → ℝ) (
     intro t _
     exact hc t.1 t.2
   · intro x
+    dsimp only
     rw [map_sum, ← Finset.sum_attach T (fun t => F t x)]
     apply Finset.sum_congr rfl
     intro t _
@@ -407,6 +408,7 @@ theorem clusterLin_local {B : Type*} [DecidableEq B] (block : I → B) (b : B)
     · simp [replaceBlk, hi]
     · have hn : i ∉ V := fun h => hi (hlocal U hU i ((Finset.mem_powerset.mp hV) h))
       simp [replaceBlk, hi, flipSet, hn]
+  dsimp only
   rw [he]
 
 /-- Lemma 5 applied to the block sums of one partition (exact finite form). -/
