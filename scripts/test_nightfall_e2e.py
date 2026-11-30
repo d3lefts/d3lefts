@@ -437,5 +437,30 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(len(rows),101)
         self.assertEqual(rows[-1]["id"],901)
 
+    def test_complete_mapping_with_missing_source_preserves_independent_replay(self):
+        second = dict(U, id="second", directory="research/nightfall/missing",
+                      declarations=["Example.other"])
+        doc = dict(D,units=[U,second])
+        class Fake:
+            repo="owner/repo"
+            def get(self,suffix):
+                return {"id":5,"head_repository":{"full_name":self.repo},"head_sha":"a"*40,
+                        "event":"push","path":e.WORKFLOW,"workflow_id":77,"head_branch":"nightfall/e2e-example"}
+            def jobs(self,run):
+                return []
+        def fp(commit,paths):
+            if second["directory"] in paths:
+                raise subprocess.CalledProcessError(1,"git")
+            return {"unit":"hash"}
+        with patch.object(e,"load_coverage",return_value=coverage_for([U,second])), \
+             patch.object(e,"workflow_history",return_value=[]), \
+             patch.object(e,"fingerprint",side_effect=fp), \
+             patch.object(e.Path,"is_file",return_value=True):
+            state=e.plan(Fake(),doc,"a"*40,5)
+        self.assertEqual([u["id"] for u in state["pending"]],["wave-1"])
+        self.assertEqual([u["id"] for u in state["blocked"]],["second"])
+        with patch.object(e,"coverage_result",return_value={"complete":False,"missing":[{"id":"second"}]}):
+            self.assertEqual(e.close(Fake(),state,5)["status"],"incomplete")
+
 if __name__ == "__main__":
     unittest.main()
