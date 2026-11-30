@@ -257,11 +257,13 @@ theorem full_pure_fiber_lower (k0 k1 : K) (hne : k0≠k1) (d : ℕ)
   rw [← Finset.card_univ,← Finset.card_powersetCard]
   apply Finset.card_le_card_of_injOn (f := splitSupport k0 k1 hne)
   · intro S hS
-    simp only [primitiveFiber, Finset.mem_filter, Finset.mem_univ, true_and]
-    refine ⟨splitSupport_primitive k0 k1 hne S,?_,
+    have hcard : (splitSupport k0 k1 hne S).card ≤ d := by
+      rw [splitSupport_card,(Finset.mem_powersetCard.mp hS).2]
+      omega
+    unfold primitiveFiber
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+      splitSupport_primitive k0 k1 hne S,hcard,
       splitSupport_frequency k0 k1 hne S⟩
-    rw [splitSupport_card,(Finset.mem_powersetCard.mp hS).2]
-    omega
   · intro S _ T _ he
     have hh := congrArg (varying (fun a : J → pureFactor K => a)) he
     rwa [splitSupport_varying,splitSupport_varying] at hh
