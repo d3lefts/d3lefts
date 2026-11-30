@@ -1,0 +1,177 @@
+{
+  "schema": "nightfall-e2e/v1",
+  "manuscript": "Tensor Character v2.1",
+  "coverage_id": "tensor-character-v21",
+  "manuscript_sha256": "e1b2093e46add80431cc022ba7f89568da1098e4f01840084b8cfaf2c9c23310",
+  "units": [
+    {
+      "id": "direct-canonical-reduction",
+      "directory": "research/nightfall/tensor-character-v21-direct",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.reduce_best",
+        "Nightfall.TensorCharacterV21.reduce_primitive",
+        "Nightfall.TensorCharacterV21.reduce_fixed",
+        "Nightfall.TensorCharacterV21.reduce_idempotent",
+        "Nightfall.TensorCharacterV21.feasible_split",
+        "Nightfall.TensorCharacterV21.reduce_direct_sum",
+        "Nightfall.TensorCharacterV21.direct_exponent",
+        "Nightfall.TensorCharacterV21.quantum_exponent",
+        "Nightfall.TensorCharacterV21.direct_exponent_table"
+      ],
+      "legacy": []
+    },
+    {
+      "id": "model",
+      "directory": "research/nightfall/tensor-character-v21-model",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.actual_tensor_source",
+        "Nightfall.TensorCharacterV21.actual_uniform_character_orthogonality",
+        "Nightfall.TensorCharacterV21.actual_walsh_model"
+      ],
+      "legacy": []
+    },
+    {
+      "id": "locality",
+      "directory": "research/nightfall/tensor-character-v21-locality",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.actual_connected_locality",
+        "Nightfall.TensorCharacterV21.actual_localization_cover"
+      ],
+      "legacy": []
+    },
+    {
+      "id": "block-sum",
+      "directory": "research/nightfall/tensor-character-v21-block-sum",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.actual_signed_block_bound"
+      ],
+      "legacy": []
+    },
+    {
+      "id": "symbol-ring",
+      "directory": "research/nightfall/tensor-character-v21-symbol-ring",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.symbol_support",
+        "Nightfall.TensorCharacterV21.symbol_frequency_zero",
+        "Nightfall.TensorCharacterV21.symbol_factor",
+        "Nightfall.TensorCharacterV21.symbol_mobius_reconstruct",
+        "Nightfall.TensorCharacterV21.symbol_log_partition"
+      ],
+      "legacy": []
+    },
+    {
+      "id": "connected-log",
+      "directory": "research/nightfall/tensor-character-v21-connected-log",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.symbol_log_disconnected_zero",
+        "Nightfall.TensorCharacterV21.symbol_log_small_zero",
+        "Nightfall.TensorCharacterV21.symbol_log_norm_bound"
+      ],
+      "legacy": []
+    },
+    {
+      "id": "direct-operator",
+      "directory": "research/nightfall/tensor-character-v21-direct-operator",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.direct_operator_identity",
+        "Nightfall.TensorCharacterV21.local_operator_norm",
+        "Nightfall.TensorCharacterV21.local_operator_degree",
+        "Nightfall.TensorCharacterV21.local_operator_disjoint"
+      ],
+      "legacy": []
+    },
+    {
+      "id": "norm-terminal",
+      "directory": "research/nightfall/tensor-character-v21-norm-terminal",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.connected_operator_bound",
+        "Nightfall.TensorCharacterV21.colored_operator_identity",
+        "Nightfall.TensorCharacterV21.direct_extension_norm",
+        "Nightfall.TensorCharacterV21.direct_primitive_extension"
+      ],
+      "legacy": []
+    },
+    {
+      "id": "fiber",
+      "directory": "research/nightfall/tensor-character-v21-fiber",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.primitive_fiber_bound",
+        "Nightfall.TensorCharacterV21.small_primitive_fiber_bound"
+      ],
+      "legacy": []
+    },
+    {
+      "id": "root-influence",
+      "directory": "research/nightfall/tensor-character-v21-root-influence",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.root_influence_sum"
+      ],
+      "legacy": []
+    },
+    {
+      "id": "simulation",
+      "directory": "research/nightfall/tensor-character-v21-simulation",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.nonadaptive_simulation"
+      ],
+      "legacy": []
+    },
+    {
+      "id": "quantum",
+      "directory": "research/nightfall/tensor-character-v21-quantum",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.quantum_acceptance_degree",
+        "Nightfall.TensorCharacterV21.quantum_nonadaptive_simulation"
+      ],
+      "legacy": []
+    },
+    {
+      "id": "transfer",
+      "directory": "research/nightfall/tensor-character-v21-transfer",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.polynomial_loss_transfer"
+      ],
+      "legacy": []
+    },
+    {
+      "id": "wyner",
+      "directory": "research/nightfall/tensor-character-v21-wyner",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.robust_representation_obstruction"
+      ],
+      "legacy": []
+    },
+    {
+      "id": "tensor-separation",
+      "directory": "research/nightfall/tensor-character-v21-tensor-separation",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.tensor_code_separation"
+      ],
+      "legacy": []
+    },
+    {
+      "id": "general-localization",
+      "directory": "research/nightfall/tensor-character-v21-general-localization",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.general_localization_simulation"
+      ],
+      "legacy": []
+    }
+  ]
+}
