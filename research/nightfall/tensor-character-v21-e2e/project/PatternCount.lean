@@ -7,7 +7,7 @@ set_option maxRecDepth 100000
 noncomputable section
 
 def canonicalLabel (c : Fin 4 → Fin 5) : Prop :=
-  ∀ i, c i=0 ∨ ∃ j : Fin 4, c i=j.succ ∧ j≤i ∧ c j=j.succ
+  ∀ i : Fin 4, c i = 0 ∨ ∃ j : Fin 4, c i = j.succ ∧ j ≤ i ∧ c j = j.succ
 
 instance (c : Fin 4 → Fin 5) : Decidable (canonicalLabel c) := by
   unfold canonicalLabel
@@ -61,6 +61,8 @@ theorem blockLabel_injective (P Q : Finset (Finset (Fin 4)))
     have h : ∃ D ∈ Q,i∈D := by
       by_contra hn
       simp [blockLabel,hn] at hlabel
+      have hv := congrArg (fun x : Fin 5 => x.val) hlabel
+      simp at hv
     obtain ⟨D,hD,hiD⟩ := h
     have hmins : C.min' ⟨i,hi⟩ = D.min' ⟨i,hiD⟩ := by
       rw [blockLabel_mem Q hQ D hD i hiD] at hlabel
@@ -73,6 +75,8 @@ theorem blockLabel_injective (P Q : Finset (Finset (Fin 4)))
         have hx : ∃ F ∈ Q,j∈F := by
           by_contra hn
           simp [blockLabel,hn] at hjlabel
+          have hv := congrArg (fun x : Fin 5 => x.val) hjlabel
+          simp at hv
         obtain ⟨F,hF,hjF⟩ := hx
         have hm : F.min' ⟨j,hjF⟩=D.min' ⟨i,hiD⟩ := by
           rw [blockLabel_mem Q hQ F hF j hjF] at hjlabel
@@ -88,6 +92,8 @@ theorem blockLabel_injective (P Q : Finset (Finset (Fin 4)))
         have hx : ∃ F ∈ P,j∈F := by
           by_contra hn
           simp [blockLabel,hn] at hjlabel
+          have hv := congrArg (fun x : Fin 5 => x.val) hjlabel
+          simp at hv
         obtain ⟨F,hF,hjF⟩ := hx
         have hm : F.min' ⟨j,hjF⟩=C.min' ⟨i,hi⟩ := by
           rw [blockLabel_mem P hP F hF j hjF] at hjlabel
@@ -100,8 +106,9 @@ theorem blockLabel_injective (P Q : Finset (Finset (Fin 4)))
     exact hCD.symm ▸ hD
   exact Finset.Subset.antisymm (hsub P Q hP hQ he) (hsub Q P hQ hP he.symm)
 
-def refPatterns {I : Type*} [DecidableEq I] (B : Finset I) : Finset (Finset (Finset I)) :=
-  B.powerset.powerset.filter (fun P => RefPattern B P)
+def refPatterns {I : Type*} [DecidableEq I] (B : Finset I) : Finset (Finset (Finset I)) := by
+  classical
+  exact B.powerset.powerset.filter (fun P => RefPattern B P)
 
 theorem mem_refPatterns {I : Type*} [DecidableEq I] (B : Finset I) (P : Finset (Finset I)) :
     P∈refPatterns B ↔ RefPattern B P := by
@@ -118,7 +125,7 @@ theorem refPatterns_card_le {I : Type*} [DecidableEq I] (B : Finset I) (hB : B.c
   classical
   let e : B ↪ Fin 4 :=
     ⟨fun i => Fin.castLE (by simpa using hB) (Fintype.equivFin B i),
-      fun i j h => (Fintype.equivFin B).injective (Fin.ext (congrArg Fin.val h))⟩
+      fun i j h => (Fintype.equivFin B).injective (Fin.ext (congrArg (fun x : Fin 4 => x.val) h))⟩
   let a : I → Fin 4 := fun i => if hi : i∈B then e ⟨i,hi⟩ else 0
   have ha : Set.InjOn a (↑B : Set I) := by
     intro i hi j hj h

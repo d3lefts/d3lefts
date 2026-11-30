@@ -110,7 +110,7 @@ theorem robust_representation_obstruction (C : Finset (I → Bool)) (hC : 2≤C.
       H ν-∑ j,w j*H (prodMass (p j)) ∧
       (1-2*eta)*(C.card:ℝ)≤(Fintype.card (Fin n):ℝ)*Λn at h
     refine ⟨(max_le_max le_rfl ?_).trans h.1,?_⟩
-    · have hh := mul_le_mul_of_nonneg_left (sub_le_sub_left hlog _) hpos
+    · have hh := mul_le_mul_of_nonneg_left (sub_le_sub_left hlog (Real.log (C.card:ℝ))) hpos
       linarith
     · apply (div_le_iff₀ (by linarith : 0<Λ)).mpr
       have hc := h.2
