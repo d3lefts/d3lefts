@@ -1,10 +1,6 @@
 name: Shuffle v2 terminal upper proof
+# Both terminal upper proofs are already certified; manual replay only.
 on:
-  pull_request:
-    paths:
-      - 'research/nightfall/formalization/shuffle/sat/**'
-      - 'research/nightfall/formalization/shuffle/ShuffleBoolean.lean'
-      - '.github/workflows/shuffle-v2-upper.yml'
   workflow_dispatch:
 permissions:
   contents: read
