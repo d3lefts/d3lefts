@@ -66,7 +66,7 @@ theorem rank_equal_splits {I P K : Type*} [Fintype I] [DecidableEq I]
     have hm : p i ∈ Submodule.span F2 (Set.range (p ∘ a)) := by
       rw [hsp]
       exact Submodule.subset_span ⟨i,rfl⟩
-    obtain ⟨c,hc⟩ := Submodule.mem_span_range_iff_exists_fun.mp hm
+    obtain ⟨c,hc⟩ := (Submodule.mem_span_range_iff_exists_fun (R := F2)).mp hm
     refine ⟨c,fun x => ?_⟩
     simpa [Finset.sum_apply,Pi.smul_apply,smul_eq_mul,Function.comp_apply] using (congrFun hc x).symm
   have hnew (i : I) : ∃ d : B → F2, ∀ x y, p i x*b i y =
@@ -74,7 +74,7 @@ theorem rank_equal_splits {I P K : Type*} [Fintype I] [DecidableEq I]
     have hm : tens p b i ∈ Submodule.span F2 (Set.range (tens p b ∘ a)) := by
       rw [hsp']
       exact Submodule.subset_span ⟨i,rfl⟩
-    obtain ⟨d,hd⟩ := Submodule.mem_span_range_iff_exists_fun.mp hm
+    obtain ⟨d,hd⟩ := (Submodule.mem_span_range_iff_exists_fun (R := F2)).mp hm
     refine ⟨d,fun x y => ?_⟩
     simpa [Finset.sum_apply,Pi.smul_apply,smul_eq_mul,Function.comp_apply,tens] using (congrFun hd (x,y)).symm
   choose c hc using hold
@@ -221,7 +221,11 @@ theorem connected_locality {I K : Type*} [Fintype I] [DecidableEq I]
     | succ j ih =>
       intro hj
       have hp := ih (by omega)
-      rw [Finset.range_succ,Finset.filter_insert]
+      have hR : range (j+1) = insert j (range j) := by
+        ext k
+        simp only [Finset.mem_range,Finset.mem_insert]
+        omega
+      rw [hR,Finset.filter_insert]
       split
       · rename_i hv
         rw [Finset.card_insert_of_notMem (by simp)]

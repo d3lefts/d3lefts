@@ -24,8 +24,10 @@ def Splits {I P : Type*} [Fintype I] (p : I → P → F2) (A : Finset I) : Prop 
 def Connected {I P : Type*} [Fintype I] (p : I → P → F2) : Prop :=
   ∀ A : Finset I, A.Nonempty → A ≠ univ → ¬ Splits p A
 
-def Coord (K : Type*) : ℕ → Type _
-  | 0 => PUnit
+universe u
+
+def Coord (K : Type u) : ℕ → Type u
+  | 0 => PUnit.{u+1}
   | n+1 => Coord K n × K
 
 instance coordFintype (K : Type*) [Fintype K] (n : ℕ) : Fintype (Coord K n) := by
@@ -43,5 +45,7 @@ def prefixTensor {I K : Type*} (f : I → ℕ → K → F2) :
 
 def Varying {I K : Type*} (f : I → ℕ → K → F2) (j : ℕ) : Prop :=
   ∃ i i', f i j ≠ f i' j
+
+noncomputable instance varyingDecidable {I K : Type*} (f : I → ℕ → K → F2) : DecidablePred (Varying f) := Classical.decPred _
 
 end Nightfall.TensorCharacterV12.Wave4
