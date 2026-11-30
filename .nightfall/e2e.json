@@ -241,6 +241,20 @@
       "modules": [
         "SimulationCore"
       ]
+    },
+    {
+      "id": "connected-bound-core",
+      "directory": "research/nightfall/tensor-character-v21-connected-bound-core",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.signedSelector_eval",
+        "Nightfall.TensorCharacterV21.connected_block_sum_bound",
+        "Nightfall.TensorCharacterV21.localized_connected_operator_bound"
+      ],
+      "legacy": [],
+      "modules": [
+        "ConnectedBound"
+      ]
     }
   ]
 }

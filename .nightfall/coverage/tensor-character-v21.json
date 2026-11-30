@@ -393,6 +393,15 @@
         "Nightfall.TensorCharacterV21.degree_fourth_moment",
         "Nightfall.TensorCharacterV21.subpoly_l2_l1"
       ]
+    },
+    {
+      "id": "dependency-actual-connected-bound",
+      "location": "Equation 8: signed selector row bridge and finite localization partition norm estimate",
+      "declarations": [
+        "Nightfall.TensorCharacterV21.signedSelector_eval",
+        "Nightfall.TensorCharacterV21.connected_block_sum_bound",
+        "Nightfall.TensorCharacterV21.localized_connected_operator_bound"
+      ]
     }
   ],
   "archived_receipts": [

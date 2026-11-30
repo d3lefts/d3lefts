@@ -1,0 +1,1 @@
+Section 6 equation (8): derives actual signed selector rows from the cube polynomial, kills constants, bounds each block by choose(n,u), invokes the certified v1.2 signed stochastic block sum, and sums over the localization partitions. The tensor-specific instantiation and composition into (9) remain separate. No theorem endpoint is replaced by a conditional surrogate.
