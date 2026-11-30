@@ -86,7 +86,7 @@ theorem actual_general_shift
   refine ⟨J,hJ,fun x => clip (ambientEval x a),fun x =>
     Nightfall.TensorCharacterV21.clip_range _,?_,h⟩
   intro x y hxy
-  rw [hdep x y hxy]
+  exact congrArg clip (hdep x y hxy)
 
 
 end
