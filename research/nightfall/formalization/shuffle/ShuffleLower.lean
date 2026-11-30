@@ -27,7 +27,7 @@ theorem isum_zero {n : Nat} (f : Fin n → Int)
 theorem isum_nonpos {n : Nat} (f : Fin n → Int)
     (h : ∀ i, f i ≤ 0) : isum n f ≤ 0 := by
   induction n with
-  | zero => decide
+  | zero => change (0 : Int) ≤ 0; omega
   | succ n ih =>
     have hh := ih (fun i : Fin n => f i.succ) (fun i => h i.succ)
     have h0 := h 0
@@ -53,12 +53,20 @@ theorem isum_single {n : Nat} (f : Fin n → Int) (i : Fin n)
     revert h
     refine Fin.cases ?_ (fun j => ?_) i
     · intro h
-      have hz := isum_zero (fun j : Fin n => f j.succ) (fun j => h j.succ (by simp))
+      have hz := isum_zero (fun j : Fin n => f j.succ) (fun j => h j.succ (by
+        intro he
+        have hv := congrArg (fun z : Fin (n+1) => z.val) he
+        change j.val + 1 = 0 at hv
+        omega))
       change f 0 + isum n (fun j => f j.succ) = f 0
       rw [hz]
       omega
     · intro h
-      have h0 : f 0 = 0 := h 0 (by simp)
+      have h0 : f 0 = 0 := h 0 (by
+        intro he
+        have hv := congrArg (fun z : Fin (n+1) => z.val) he
+        change 0 = j.val + 1 at hv
+        omega)
       have ht := ih (fun q : Fin n => f q.succ) j (fun q hq =>
         h q.succ (by intro he; exact hq (Fin.ext (by have hv := congrArg Fin.val he; simp at hv; omega))))
       change f 0 + isum n (fun q => f q.succ) = f j.succ
@@ -355,7 +363,8 @@ theorem window_dual_sound {n k t : Nat} {x : Word n} (hk : 0 < k)
     have htest := checkProfiles_sound labels (p.start+k*t) (profileTest k t cmp tree)
       inds p.start [] hord hbounds hcheck
     have hmap : inds.map labels = blockLabels p labels a := by
-      simp [inds,blockLabels,map_ofFn_eq]
+      unfold inds blockLabels
+      exact map_ofFn_eq _ _
     have htest' : profileTest k t cmp tree (blockLabels p labels a) = true := by
       simpa only [List.reverse_nil,List.nil_append,hmap] using htest
     have hle : profileWeight (dualLookup (signature cmp t (blockLabels p labels a)) tree)
@@ -364,7 +373,9 @@ theorem window_dual_sound {n k t : Nat} {x : Word n} (hk : 0 < k)
       common_signature p labels cmp agree common a a0
     rw [hsig] at hle
     rw [← isum_ofFn]
-    simpa [profileWeight,blockLabels,map_ofFn_eq,w] using hle
+    unfold profileWeight blockLabels at hle
+    rw [map_ofFn_eq] at hle
+    exact hle
   have hsum := isum_nonpos _ hnonpos
   rw [partition_isum p (fun q => weightAt w (labels q.val))] at hsum
   have hbad : windowTotal n k t p.start labels w ≤ 0 := hsum
