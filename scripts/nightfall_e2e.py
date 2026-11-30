@@ -576,10 +576,9 @@ def plan(api, doc, current, current_run):
              if set(u["declarations"]) & (expected-archived_names)]
     mapped = archived_names | {d for u in units for d in u["declarations"]}
     gaps = missing_mapping(coverage, mapped)
-    if gaps:
-        blocked.extend(gaps)
-        return state()
-    history = list(workflow_history(api, this))
+    # A missing mapping is a closure blocker, not a reason to discard other work.
+    blocked.extend(gaps)
+    history = list(workflow_history(api, this)) if units else []
     job_cache = {}
     for u in units:
         recovered = {d for r in reused for d in r["declarations"]}
@@ -675,6 +674,11 @@ def close(api, state, run_id):
         records.extend(archived)
     coverage = coverage_result(api, contract, records)
     coverage["archive_errors"] = archive_errors
+    # A failed redundant unit is not a missing theorem if another independently
+    # verified unit supplies every required declaration. Preserve diagnostics.
+    verified = set(coverage.get("verified_declarations", []))
+    outstanding = [r for r in outstanding if not r.get("declarations") or
+                   not set(r["declarations"]) <= verified]
     certified = not outstanding and coverage["complete"]
     return {"schema": "nightfall-e2e-closure/v2", "manuscript": state["manuscript"],
             "commit": state["commit"], "run": run_id, "checked_units": records,
