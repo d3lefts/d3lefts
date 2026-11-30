@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from nightfall_e2e import named_evidence, validate, git
+from nightfall_e2e import named_evidence, validate, git, statement_identity
 
 
 def local_imports(source):
@@ -75,7 +75,7 @@ def dependency_order(project, roots):
     return order
 
 
-# Rewrite only an explicitly marked proof body; leave the statement unchanged.
+# Proof-search helper retained for development only. Certification never calls it.
 REPAIR_MARKER = re.compile(
     r'(?m)^([ \t]+)-- NIGHTFALL_AUTOPROVE\n\1fail "NIGHTFALL_AUTOPROVE"$')
 REPAIR_TACTICS = (
@@ -134,30 +134,39 @@ def replay(unit, evidence, workspace, root):
         project = root / unit["directory"] / "project"
         modules = dependency_order(project, unit["modules"])
         (evidence / "module-order.json").write_text(json.dumps(modules, indent=2) + "\n")
+        if "statement_types" in unit:
+            sm = unit["statement_module"]
+            if sm not in modules:
+                raise ValueError("Main must import the frozen statement module")
+            frozen = project.joinpath(*sm.split(".")).with_suffix(".lean").read_bytes()
+            if hashlib.sha256(frozen).hexdigest() != unit["statement_sha256"]:
+                raise ValueError("frozen statement source hash mismatch; obtain author review before changing it")
+        source_hashes = {}
         for module in modules:
             rel = Path(*module.split("."))
             source = src / rel.with_suffix(".lean")
             target = obj / rel.with_suffix(".olean")
             source.parent.mkdir(parents=True, exist_ok=True)
             target.parent.mkdir(parents=True, exist_ok=True)
-            original = (project / rel.with_suffix(".lean")).read_text(encoding="utf-8")
-            candidate, repairs = repair_marked_proofs(original)
-            source.write_text(candidate, encoding="utf-8")
-            if repairs:
-                snapshot = evidence / "generated-source" / rel.with_suffix(".lean")
-                snapshot.parent.mkdir(parents=True, exist_ok=True)
-                snapshot.write_bytes(source.read_bytes())
-                print("Proof search: " + module + " (" + str(repairs) + " goals); SHA256 " +
-                      hashlib.sha256(source.read_bytes()).hexdigest(), flush=True)
+            original = (project / rel.with_suffix(".lean")).read_bytes()
+            if REPAIR_MARKER.search(original.decode("utf-8")):
+                raise RuntimeError("Unfinished proof in " + module + "; complete and commit the Lean source before certification")
+            source.write_bytes(original)
+            source_hashes[module] = hashlib.sha256(original).hexdigest()
+            (evidence / "source-sha256.json").write_text(json.dumps(source_hashes, indent=2) + "\n")
             run(module + "-compile", ["lean", "-o", str(target), str(source)])
             run(module + "-kernel", ["leanchecker", "-v", module])
         audit = src / "NightfallNamedAudit.lean"
-        audit.write_text("".join("import " + m + "\n" for m in unit["modules"]) +
+        checks = "".join("example : " + proposition + " := @" + endpoint + "\n"
+                         for endpoint, proposition in unit.get("statement_types", {}).items())
+        audit.write_text("".join("import " + m + "\n" for m in unit["modules"]) + checks +
                          "".join("#print axioms " + n + "\n" for n in unit["declarations"]))
         log = run("named-axioms", ["lean", str(audit)])
         missing = [n for n in unit["declarations"] if not named_evidence(log, n)]
         if missing:
             raise RuntimeError("Missing or nonstandard axiom evidence: " + ", ".join(missing))
+        if "statement_types" in unit:
+            print("PASS: frozen statement audit " + statement_identity(unit), flush=True)
         print("PASS: source-only kernel replay and named axiom audit", flush=True)
 
 

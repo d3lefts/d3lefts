@@ -1,76 +1,35 @@
-# Receipt-first manuscript certification controller
+# Manuscript Lean certification
 
-Opt-in only. Existing compiler workflows and active certification branches are unchanged.
+## Default workflow
 
-For a new manuscript branch named `nightfall/e2e-<name>`, commit all independent replay units and `.nightfall/e2e.json` together. Each unit directory must provide its existing pinned, fail-closed `run.sh <evidence-directory>`. This controller does not modify Lean, the compiler lock, proof statements, or the runner's exact type/axiom/comparator checks. Declare every external repository input (including shared scripts and pins) in `inputs`; keep all other dependencies locked in the unit directory. Do not use implicit cross-unit build state: each unit must independently replay its own imports. Use a final unit to replay any actual cross-unit theorem; its directory and input paths must include all dependencies.
+1. Close the mathematical manuscript and freeze its exact SHA-256.
+2. Recover existing proof sources and receipts. Complete all Lean definitions and proofs in one shared project directory, with one coherent model. Use ordinary Lean modules and a terminal Main.lean importing the entire proof chain. Resolve actual Lean diagnostics on the pinned GitHub compiler; no local compiler.
+3. Submit the reviewed manuscript coverage inventory and one source-only replay unit. The shared runner compiles the transitive import graph in a single pinned environment, independently checks the kernels, audits all required declarations and produces the full manuscript receipt. Repair any compiler failure in the source, not the infrastructure.
 
-Example manifest (illustrative, not an active certification):
+## Input
 
-```json
-{
-  "schema": "nightfall-e2e/v1",
-  "manuscript": "Example v1",
-  "units": [{
-    "id": "wave-1",
-    "directory": "research/nightfall/example-wave1",
-    "inputs": ["docs/lean-compiler-lock.json", "lean-toolchain"],
-    "declarations": ["Example.main"],
-    "legacy": []
-  }]
-}
-```
-
-To reuse a verified older unit, add its exact original successful run ID, workflow path, job name and proof step name to its `legacy` list. The controller checks the original same-repository push/dispatch run and successful proof step, and compares Git object identities of the whole unit directory, external inputs and legacy workflow at the original and current commits. Legacy endpoint coverage must be mapped accurately by the manifest author; a success does not establish arbitrary new declarations. Preserve old workflow files while migrating. No legacy run is started.
-
-Every qualifying branch push starts the controller. Independent units are replayed in parallel (up to four) without fail-fast; the original pinned runner remains responsible for checking theorem types and axioms. Controller history is paginated across the branch and other branches and searched for identical inputs and unit specs; successful proof jobs are reused even if sibling jobs or the aggregate failed. Missing historical commits or changed inputs are not reused. API errors fail closed. The final job records original job URLs, exact source commits, Git input objects, new/reused status, and unresolved units in an artifact and job summary. A failed proof stays failed; a corrected source push automatically retries outstanding units. Deterministic mathematical failures are not blindly retried inside a job. Infrastructure package setup gets bounded retries.
-
-Historically, v1 returned `all-declared-units-checked`; that status is retired as an E2E success criterion. The v2 gate below requires full manuscript coverage. A reviewed manuscript-to-endpoint map and strict runner verification are required. This is a replay and closure controller, not an autonomous proof-writing agent or a local Lean installation. GitHub may cancel older pending runs under concurrency; the latest qualifying source push is the intended continuation. The receipt history scan is bounded; include explicit legacy references for older successes. Keep existing certification workflows until a migration is validated, and avoid enabling both systems for identical work.
-
-
-## Full-manuscript acceptance (v2 closure)
-
-The first shuffle pilot exposed a false success: two recovered units passed while the paper was incomplete. A replay-only subset is now a failing E2E closure, even when all scheduled jobs succeeded. The old status `all-declared-units-checked` is not a manuscript certificate.
-
-Before scheduling manuscript E2E work, prepare the manuscript-to-declaration inventory from the actual full manuscript, identify the exact PDF/source SHA-256, and have another reviewer check the completeness and mathematical correspondence of the map. Keep the inventory separately on main at `.nightfall/coverage/<coverage-id>.json` via ordinary reviewed integration; the active replay branch cannot supply its own baseline. Do not omit unformalized claims to obtain a green result. A replay plan includes the matching `coverage_id`, exact `manuscript` title/version, and `manuscript_sha256`. Example inventory format (illustrative only):
+Use .nightfall/coverage/<id>.json with schema nightfall-manuscript-coverage/v1, coverage_id, manuscript, manuscript_sha256, review_reference, obligations (id, location, declarations), and replay_units. For a new manuscript, replay_units has one entry:
 
 ```json
 {
-  "schema": "nightfall-manuscript-coverage/v1",
-  "coverage_id": "example-v1",
-  "manuscript": "Example v1",
-  "manuscript_sha256": "<64 lowercase hex characters>",
-  "review_reference": "<real review link or source record>",
-  "obligations": [
-    {"id": "upper", "location": "Theorem 1, upper bound", "declarations": ["Example.upper"]},
-    {"id": "lower", "location": "Theorem 1, lower bound", "declarations": ["Example.lower"]}
-  ]
+  "id": "manuscript",
+  "directory": "research/nightfall/example",
+  "modules": ["Main"],
+  "declarations": ["Example.main"],
+  "statement_module": "Statements",
+  "statement_sha256": "<SHA-256 of reviewed Statements.lean>",
+  "statement_types": {"Example.main": "Example.Spec.main"}
 }
 ```
 
-The controller reads the inventory from the exact main commit and binds it by SHA-256. It preserves all replay receipts, even when the coverage gate fails. The final job checks each required named declaration in original successful job logs with standard axioms only; a green runner alone, a claimed declaration name, missing evidence or an absent inventory cannot close a manuscript. Existing runners should emit actual `#print axioms` evidence for the named endpoints. Missing endpoints are reported by manuscript location. Only `manuscript-e2e-certified` yields a green closure. The reviewed mapping establishes intended theorem types and scope; the controller cannot infer mathematical equivalence between prose and Lean or authenticate a review solely from a reference string. Do not treat passing engineering tests as a paper certification. Existing in-flight workflows remain at their original immutable source; do not launch duplicates solely to apply this change. Future integration should reuse original receipts and migrate only once the active run ends.
+Place source under the directory's project/ subdirectory. The runner discovers transitive local imports automatically; Mathlib and Lean stay pinned. No copied definitions, new Lake project, bespoke run.sh, per-lemma workflow or additional compiler lock. Use the same definitions for every theorem. Freeze Statements.lean before proof construction, with each reviewed proposition defined over the shared actual model and no extra hypotheses. Main imports it. Each endpoint must typecheck against the frozen proposition in a generated Lean audit, not merely have a matching name. The manuscript inventory must map the actual entire manuscript, including hypotheses and theorem meanings; names alone are insufficient. Model and statement correspondence still requires mathematical review; a hash is not a semantic reviewer. Read cached diagnostic feedback before pushing another revision. New full certification requires a single typed Main replay; legacy archives remain supported for historical receipts only.
 
+Use the existing controller workflow_dispatch manuscript_id input, or commit the small identity pointer .nightfall/e2e.json on a nightfall/e2e-* branch. The pointer needs only schema nightfall-e2e/v1, coverage_id, manuscript and manuscript_sha256. New inventories may live on the source branch until merged; already registered manuscript identities are read from main.
 
-If the reviewed inventory also contains a `replay_units` array (same unit schema as the replay manifest), the planner automatically adds every omitted canonical unit. The branch cannot redefine a canonical unit's directory, inputs or declarations. It can add newly recovered legacy receipts. Missing sources or runners are reported as exact blockers, not silently dropped. The full-manuscript entry will not start an unmapped subset; ordinary research/component compiler CI remains independent. For receipt-only recovery use `receipt_only: true` with legacy references and, when necessary, exact `input_paths` to compare instead of the entire directory. Same-repository historical pull-request runs are accepted only if the original workflow explicitly checked out the PR head, the logs confirm that exact SHA, the named proof step succeeded, the source fingerprints match, and every declared endpoint has allowed-axiom output. Failed receipt-only recovery does not trigger a duplicate compile. Review the completeness of external input paths as part of the manuscript mapping.
+## Acceptance and evidence
 
-Reserve the `nightfall/e2e-*` branch prefix for real manuscript replay plans only. Use `nightfall/certification-*` for controller engineering changes, which run PR regression tests without accidentally starting a manuscript run.
+The only full closure status is manuscript-e2e-certified. Proof search, diagnostic compilation, source candidates and individual successful jobs are not a full manuscript certificate. The source-only runner copies checked-in Lean bytes unchanged, records source hashes and refuses explicit unfinished proof placeholders. No generated proof is silently substituted for the checked-in source. Original verified receipts remain reusable; fully covered archived manuscripts require zero new Lean compilation. Existing historical runners, exact comparator evidence and archived receipts remain supported. New source-only plans cannot split a manuscript across multiple replay units. Do not rebuild old papers to test unrelated infrastructure.
 
+Controller regression tests and positive/negative compiler smoke tests run only for relevant engineering PRs, not manuscript coverage edits or ordinary manuscript replays. Independent component diagnostics remain available; missing proofs cannot be hidden by a green partial result.
 
-## Recover already-completed manuscripts without compilation
-
-A manuscript inventory may include `archived_receipts`: immutable original run, job, exact job and proof-step names, source commit, workflow path and declarations, plus the original `lean_source_commit`. These are direct historical proof receipts for the specific manuscript hash, not claims about the newest working tree. The controller verifies same-repository run provenance, exact original successful job/step, checked-out source commit, actual Lean pin, and standard-axiom endpoint output. Success in one job of a failed matrix run remains valid. No controller revision, branch rename or branch deletion invalidates an immutable archived proof. A receipt-only audit is available via the controller's workflow dispatch `coverage_id` input on main; it installs no Lean and writes the original job links and missing obligations to the closure artifact. The normal planner consumes the same archive before scheduling any unit, checks other branches, and does not recompile a proof solely due to a controller revision when proof inputs are identical and original named evidence is present. The canonical inventory can be assembled from existing manuscript reviews and receipts; do not commission new formalization for already verified results solely to meet bookkeeping. A missing proof remains a failure; an unreadable receipt is an evidence recovery problem, not evidence the mathematics is false.
-
-
-## Shared engine (all manuscripts)
-
-New manuscript branches inherit a thin caller invoking the shared reusable workflow on main. The engine resolves its controller commit once for the run; source checkout stays at the exact triggering manuscript commit. Existing branches need the caller migrated once; future controller changes do not require copying scripts into them. Historical jobs keep their original names; reusable-workflow jobs use the certification prefix. Reuse recognizes either. Exact six-kernel comparator acceptance is valid named evidence when the original immutable comparator configuration lists the theorem, its axiom allowlist is standard, the original runner used the paranoid comparator and its log confirms the checked-out source and toolchain pin. This is not a substitute for checking the manuscript-to-theorem mapping. Newly supplied manuscripts can carry their exact full inventory on the certification branch until integrated on main, avoiding a separate administrative round trip. The archive-only reconciliation workflow iterates all archived inventories, not a particular manuscript. Genuine Lean proof failures still require a proof-producing agent; this engine is not itself a general theorem prover.
-
-## Mandatory receipt-first preflight
-
-The shared planner resolves the exact full-manuscript inventory and checks archived original receipts before it inspects replay sources or schedules Lean. A fully covered manuscript closes without a new compiler job, even if its old source branch no longer exists. A missing or incomplete manuscript mapping is reported with the missing claim locations and no misleading subset replay. The agent must finish that mapping from existing manuscript review and proof records; it is not a request for the owner to repeat authorization. For a new manuscript the reviewed inventory may be committed with the complete plan on its immutable source branch; no separate administrative merge is needed. Historical green jobs are only reused after their original named proof output or pinned comparator evidence is checked. Unrelated replay units are excluded; existing standalone research CI is unaffected. Original archive records are verified once at planning, and stale redundant archive references do not veto otherwise complete independently verified coverage. Canonical archive-only inventories are automatically reconciled on main integration, without Lean.
-
-### Keep independent work progressing
-Once the full manuscript mapping is present, missing source or receipt obligations remain explicit blockers to closure, but must never clear otherwise runnable independent jobs. Partial progress is retained as evidence for the same manuscript task, not reported as E2E success. This regression was found on Tensor Character v2.1: 14 archived jobs recovered, two newly available source units suppressed by missing future units. The shared planner now schedules those available units while retaining all missing obligations. The final gate remains unchanged.
-
-## Default source-only manuscript submission
-
-Use the existing inventory's `replay_units` list, with `id`, `directory`, `declarations`, and `modules` (Lean module names in dependency order). Place ordinary `.lean` files under `<directory>/project/`, matching module names, e.g. `Core.lean` and `Terminal.lean`. No `run.sh`, Lake project, duplicated compiler lock, or separate proof-wave manifests are needed. The branch identity pointer `.nightfall/e2e.json` needs only the schema, coverage ID, manuscript title and SHA-256; canonical replay units are read from the inventory. Existing runners remain supported for historical receipts and specialized comparator checks. The shared engine uses the existing pinned GitHub setup and its Mathlib cache, compiles the listed modules into an isolated temporary directory, independently replays each module with `leanchecker`, and generates a named axiom audit itself. A completed manuscript with all accepted receipts still launches zero Lean jobs. A source-only unit is an independent dependency closure; the module list must contain its own imports in topological order. This is a single-submission fast path, not a guarantee that arbitrary prose can be translated into correct Lean on the first try. No weakening of the full-manuscript gate.
+The compiler lock, original proof sources and archived run identities are unchanged.
