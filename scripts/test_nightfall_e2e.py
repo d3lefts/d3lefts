@@ -462,5 +462,17 @@ class ControllerTests(unittest.TestCase):
         with patch.object(e,"coverage_result",return_value={"complete":False,"missing":[{"id":"second"}]}):
             self.assertEqual(e.close(Fake(),state,5)["status"],"incomplete")
 
+    def test_source_only_manifest(self):
+        unit = dict(U, modules=["A", "B.Terminal"])
+        doc = dict(D, units=[unit])
+        self.assertEqual(e.validate(doc), [unit])
+        self.assertEqual(e.spec(unit)["modules"], ["A", "B.Terminal"])
+        self.assertIn("scripts/nightfall_source_replay.py", e.inputs(unit, e.WORKFLOW))
+        for bad in ([], ["../A"], ["A", "A"], ["A; bad"]):
+            with self.assertRaises(ValueError):
+                e.validate(dict(D, units=[dict(unit, modules=bad)]))
+        self.assertEqual(e.validate(dict(D, units=[])), [])
+        self.assertEqual(e.validate({"schema":D["schema"],"manuscript":"pointer"}), [])
+
 if __name__ == "__main__":
     unittest.main()
