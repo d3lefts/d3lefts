@@ -8,7 +8,7 @@ variable {I V : Type*} [Fintype I] [DecidableEq I]
   [AddCommGroup V] [Module (ZMod 2) V] [Fintype V] [DecidableEq V]
 
 theorem bit_cases (b : ZMod 2) : b = 0 ∨ b = 1 := by
-  fin_cases b <;> simp
+  fin_cases b <;> first | exact Or.inl rfl | exact Or.inr rfl
 
 theorem mem_retained (a : I → V) (S R : Finset I) :
     R ∈ retained a S ↔ R ⊆ S ∧ frequency a R = frequency a S := by
