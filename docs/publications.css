@@ -18,3 +18,12 @@
 .nf-pub-citation{overflow-wrap:anywhere}
 .nf-pub-footer{padding:30px 0 55px}
 @media(max-width:600px){.nf-pub-entry{grid-template-columns:28px minmax(0,1fr);gap:10px;padding:22px 0}.nf-pub-hero h1{font-size:clamp(42px,12vw,72px)}.nf-pub-detail h1{font-size:clamp(32px,8vw,52px)}}
+
+/* Research program overview: preserve the existing type and palette. */
+.nf-program-thesis { max-width: 74ch; font-size: clamp(1.15rem, 2.2vw, 1.55rem); line-height: 1.55; }
+.nf-program-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 18rem),1fr)); gap: 1.5rem; margin-top: 2rem; }
+.nf-program-grid article { border-top: 1px solid var(--line); padding-top: 1.2rem; min-width: 0; }
+.nf-program-grid h3 { font-family: var(--serif); font-size: 1.45rem; font-weight: 400; margin: .5rem 0; }
+.nf-program-grid article p { line-height: 1.65; }
+.nf-portfolio details { margin: 1rem 0; }
+.nf-portfolio summary { cursor: pointer; }

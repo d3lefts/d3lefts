@@ -4,7 +4,9 @@ const fs = require("node:fs");
 const path = require("node:path");
 const root = path.resolve(__dirname,"..");
 const read = p => fs.readFileSync(path.join(root,p),"utf8");
-function build(reg,home,moon,sitemap){
+const graphPath = "research/nightfall/2026-11-task-distinction-engineering/DISCOVERY_GRAPH.json";
+const renderPortfolio = c=>{const base="https://github.com/d3lefts/d3lefts/";const rows=c.completed_for_replay.map(id=>`<li><strong>Paper ${id}</strong> — replay complete · ${c.receipt_index[id].map(r=>{const m=/^(PR #|run )(\d+)$/.exec(r);if(!m)throw Error("Unrecognized receipt: "+r);return `<a href="${base}${m[1]==="PR #"?"pull/":"actions/runs/"}${m[2]}">${r}</a>`;}).join(" · ")}</li>`).join("");return `<section class="wrap nf-pub-section nf-portfolio" id="portfolio-certification" aria-labelledby="portfolio-title"><p class="nf-pub-kicker">FORMAL VERIFICATION / SOURCE-DRIVEN STATUS</p><h2 id="portfolio-title">The proof record.</h2><p>${c.completed_for_replay.length} paper replay tasks are closed in the canonical portfolio checkpoint (${c.date}). These receipts cover the implemented proof chains; publication, manuscript-to-declaration correspondence, mathematical novelty and external human review are separate questions.</p><details><summary>Inspect paper-by-paper Lean receipts</summary><ul class="nf-pub-evidence">${rows}</ul></details><div class="nf-pub-links"><a href="${base}blob/main/${graphPath}">Canonical certification checkpoint ↗</a><a href="https://github.com/d3lefts/d3lefts/pull/1253">Adaptive Spectral Restoration v4.3: newer theorem endpoints ↗</a></div></section>`};
+function build(reg,home,moon,sitemap,checkpoint){
  const e=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
  const origin="https://d3lefts.github.io/d3lefts/";
  const records=[...reg.records].sort((a,b)=>a.number-b.number);
@@ -32,7 +34,10 @@ function build(reg,home,moon,sitemap){
  }
  const block=(src,marker,content,anchor)=>{const a=`<!-- ${marker}:start -->`,b=`<!-- ${marker}:end -->`,str=a+"\n"+content+"\n"+b;if(src.includes(a)){const i=src.indexOf(a),j=src.indexOf(b,i);if(j<0)fail("Unclosed "+marker);return src.slice(0,i)+str+src.slice(j+b.length);}const i=src.indexOf(anchor);if(i<0)fail("Missing "+anchor);return src.slice(0,i)+str+"\n"+src.slice(i);};
  const featured=records.filter(r=>r.featured).slice(0,3);
+ const portfolio=renderPortfolio(checkpoint);
+ out["docs/publications.html"]=out["docs/publications.html"].replace("</section></main><footer","</section>"+portfolio+"</main><footer");
  out["docs/index.html"]=block(home,"nightfall-publications",section("Selected publications.",featured),'<section class="nf-observatory wrap"');
+ out["docs/index.html"]=block(out["docs/index.html"],"nightfall-portfolio",portfolio,'<aside class="nf-origin-story wrap nf-first-minute"');
  out["docs/new-moon.html"]=block(moon,"nightfall-publications",section("On the scholarly record.",featured),'<section class="moon-dispatch wrap"');
  const csslink='<link rel="stylesheet" href="publications.css">';
  for(const f of ["docs/index.html","docs/new-moon.html"]){if(!out[f].includes(csslink))out[f]=out[f].replace("</head>",csslink+"\n</head>");}
@@ -44,7 +49,7 @@ function build(reg,home,moon,sitemap){
  out["docs/sitemap.xml"]=block(sitemap,"nightfall-publications",sitemapContent,"</urlset>");
  return out;
 }
-const output = build(JSON.parse(read("papers/publications.json")),read("docs/index.html"),read("docs/new-moon.html"),read("docs/sitemap.xml"));
+const output = build(JSON.parse(read("papers/publications.json")),read("docs/index.html"),read("docs/new-moon.html"),read("docs/sitemap.xml"),JSON.parse(read(graphPath)).portfolio_certification_checkpoint);
 for (const [p,content] of Object.entries(output)) {
   if (process.argv.includes("--check")) {
     if (!fs.existsSync(path.join(root,p)) || read(p)!==content) { console.error("Stale generated publication file: "+p);process.exitCode=1; }
