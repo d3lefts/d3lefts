@@ -297,5 +297,40 @@ class ControllerTests(unittest.TestCase):
     def test_zero_replay_units_valid_for_archive_only(self):
         self.assertEqual(e.validate(dict(D,units=[])),[])
 
+
+    def test_lake_wrapped_axioms_and_comparator_evidence(self):
+        line = "2026-11-30T08:49:21.000Z info: Solution.lean:162:0: 'Example.theorem' depends on axioms: [propext,\n2026-11-30T08:49:21.001Z  Classical.choice,\n2026-11-30T08:49:21.002Z  Quot.sound]"
+        self.assertTrue(e.named_evidence(line, "Example.theorem"))
+        self.assertFalse(e.named_evidence(line.replace("Quot.sound", "sorryAx"), "Example.theorem"))
+        self.assertFalse(e.named_evidence(line[:-1], "Example.theorem"))
+        self.assertFalse(e.named_evidence("echo "+line, "Example.theorem"))
+        cfg = {"challenge_module":"Challenge","solution_module":"Solution","theorem_names":["Example.theorem"],"permitted_axioms":["propext","Classical.choice","Quot.sound"]}
+        runner = 'set -euo pipefail\ncp -a "$src/project" "$work/project"\ncd "$work/project"\nlake comparator --paranoid\ngrep -F "Your solution is okay!"'
+        log = "\n".join(["Exporting #[Example.theorem, propext] from Challenge","Exporting #[Example.theorem, propext] from Solution",*[k+" kernel accepts the solution" for k in e.COMPARATOR_KERNELS],"Your solution is okay!"])
+        self.assertTrue(e.comparator_evidence(log,cfg,runner,["Example.theorem"]))
+        self.assertFalse(e.comparator_evidence(log.replace("nanoda kernel accepts the solution","nanoda kernel rejected"),cfg,runner,["Example.theorem"]))
+        self.assertFalse(e.comparator_evidence(log,dict(cfg,permitted_axioms=["sorryAx"]),runner,["Example.theorem"]))
+        self.assertFalse(e.comparator_evidence(log,cfg,runner,["Example.missing"]))
+        self.assertFalse(e.comparator_evidence(log.replace("from Solution","from Fake"),cfg,runner,["Example.theorem"]))
+        self.assertFalse(e.comparator_evidence(log,cfg,"echo 'Your solution is okay!'",["Example.theorem"]))
+
+    def test_close_uses_verified_archive_records(self):
+        class Fake:
+            repo="owner/repo"
+            def get(self,suffix):
+                return {"id":5,"head_repository":{"full_name":self.repo},"head_sha":"a"*40,
+                        "event":"push","path":e.WORKFLOW}
+            def jobs(self,run):
+                return []
+        coverage={"baseline_commit":"b"*40,"baseline_sha256":"c"*64,"path":"example.json",
+                  "manuscript_sha256":"d"*64,"review_reference":"review",
+                  "obligations":[{"id":"theorem","location":"Theorem 1","declarations":["Example.theorem"]}],
+                  "archived_receipts":[{"job":7}]}
+        state={"manuscript":"Example","commit":"a"*40,"pending":[],"reused":[],"coverage":coverage}
+        with patch.object(e,"verify_archive",return_value=([{"job":7,"archived":True,"declarations":["Example.theorem"]}],[])):
+            self.assertEqual(e.close(Fake(),state,5)["status"],"manuscript-e2e-certified")
+        with patch.object(e,"verify_archive",return_value=([],[{"job":7,"error":"missing"}])):
+            self.assertEqual(e.close(Fake(),state,5)["status"],"incomplete")
+
 if __name__ == "__main__":
     unittest.main()
