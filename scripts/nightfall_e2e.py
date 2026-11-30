@@ -35,7 +35,7 @@ def path(value):
 def validate(doc):
     if doc.get("schema") != "nightfall-e2e/v1" or not isinstance(doc.get("manuscript"), str) or not doc["manuscript"].strip():
         raise ValueError("manifest must identify manuscript and schema")
-    units = doc["units"]
+    units = doc.get("units", [])
     if not isinstance(units, list) or not 0 <= len(units) <= 64:
         raise ValueError("require 0–64 independent replay units")
     ids = set()
@@ -51,6 +51,16 @@ def validate(doc):
             path(p)
         if not isinstance(u.get("declarations"), list) or not u["declarations"] or not all(isinstance(d, str) and d.strip() for d in u["declarations"]):
             raise ValueError("name the checked endpoints for every unit")
+        if "modules" in u:
+            modules = u["modules"]
+            if not isinstance(modules, list) or not modules or len(set(modules)) != len(modules) or not all(
+                isinstance(m, str) and re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*", m) for m in modules
+            ):
+                raise ValueError("modules must be distinct Lean module names in dependency order")
+            if u.get("receipt_only"):
+                raise ValueError("source-only modules cannot be receipt-only")
+            if not all(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*", n) for n in u["declarations"]):
+                raise ValueError("source-only runner requires plain declaration names")
         if u.get("receipt_only") and not u.get("legacy"):
             raise ValueError("receipt-only unit requires legacy references")
         for old in u.get("legacy", []):
@@ -355,11 +365,16 @@ def coverage_result(api, coverage, records):
 
 
 def spec(u):
-    return {k: u[k] for k in ("id", "directory", "declarations")} | {"inputs": sorted(u.get("inputs", []))}
+    v = {k: u[k] for k in ("id", "directory", "declarations")} | {"inputs": sorted(u.get("inputs", []))}
+    if "modules" in u:
+        v["modules"] = u["modules"]
+    return v
 
 
 def inputs(u, workflow):
-    return sorted(set([u["directory"], *u.get("inputs", []), workflow] + ([SCRIPT] if workflow == WORKFLOW else [])))
+    extra = ["docs/lean-compiler-lock.json", "lean-toolchain", ".github/actions/setup-nightfall-lean/action.yml",
+             "scripts/nightfall_source_replay.py"] if "modules" in u else []
+    return sorted(set([u["directory"], *u.get("inputs", []), workflow, *extra] + ([SCRIPT] if workflow == WORKFLOW else [])))
 
 
 def fingerprint(commit, paths):
@@ -486,6 +501,14 @@ def job_evidence(api, run, job, unit):
         log = api.logs(job["id"])
         if run["head_sha"] not in clean_log(log):
             return False
+        if "modules" in unit:
+            lock = json.loads(git("show", f"{run['head_sha']}:docs/lean-compiler-lock.json"))
+            pin = lock["lean_source_commit"]
+            if not any(re.search(r"Lean \(version [^,]+, [^,]+, commit "+re.escape(pin)+r", Release\)", line)
+                       for line in clean_log(log)):
+                return False
+            if "PASS: source-only kernel replay and named axiom audit" not in clean_log(log):
+                return False
         return set(unit["declarations"]) <= verified_names(
             api, dict(unit, source_commit=run["head_sha"]), log)
     except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
@@ -569,7 +592,13 @@ def plan(api, doc, current, current_run):
             except subprocess.CalledProcessError:
                 blocked.append(dict(spec(u), conclusion="missing-source", url=None))
                 continue
-            if not (Path(u["directory"]) / "run.sh").is_file():
+            if "modules" in u:
+                missing = [m for m in u["modules"] if not
+                    (Path(u["directory"]) / "project" / (m.replace(".", "/") + ".lean")).is_file()]
+                if missing:
+                    blocked.append(dict(spec(u), conclusion="missing-module", missing_modules=missing, url=None))
+                    continue
+            elif not (Path(u["directory"]) / "run.sh").is_file():
                 blocked.append(dict(spec(u), conclusion="missing-runner", url=None))
                 continue
         found = None
@@ -580,7 +609,9 @@ def plan(api, doc, current, current_run):
             exact = same_inputs(old, current, paths)
             # Controller-only changes must not invalidate an unchanged proof runner.
             # When infrastructure differs, demand actual named endpoint evidence.
-            proof_paths = sorted(set([u["directory"], *u.get("inputs", []), "lean-toolchain"]))
+            proof_paths = sorted(set([u["directory"], *u.get("inputs", []), "lean-toolchain"] +
+                (["docs/lean-compiler-lock.json", ".github/actions/setup-nightfall-lean/action.yml",
+                  "scripts/nightfall_source_replay.py"] if "modules" in u else [])))
             if not exact and not same_inputs(old, current, proof_paths):
                 continue
             try:
