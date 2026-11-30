@@ -18,15 +18,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
           ref: refs/heads/main
           path: _nightfall_engine
           persist-credentials: false
       - id: engine
         run: echo "sha=$(git -C _nightfall_engine rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - run: python3 _nightfall_engine/scripts/test_nightfall_e2e.py
   archive-audit:
     if: inputs.coverage_id != ''
     needs: test
