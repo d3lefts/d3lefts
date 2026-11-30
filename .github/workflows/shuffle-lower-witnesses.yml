@@ -1,0 +1,78 @@
+name: Shuffle concrete lower witnesses
+on:
+  pull_request:
+    branches: [nightfall/shuffle-n5-shards]
+    paths:
+      - 'research/nightfall/formalization/shuffle/lower_duals.py'
+      - '.github/workflows/shuffle-lower-witnesses.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shuffle-lower-witnesses-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  witnesses:
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [2, 3, 4, 5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install pinned Lean and untrusted LP generator dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          python -m venv "$RUNNER_TEMP/shuffle-lp"
+          "$RUNNER_TEMP/shuffle-lp/bin/pip" install numpy scipy
+      - name: Generate exact integer certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p lower-output/logs lower-output/modules
+          "$RUNNER_TEMP/shuffle-lp/bin/python" research/nightfall/formalization/shuffle/lower_duals.py ${{ matrix.k }} lower-output/modules | tee lower-output/logs/generation.log
+          git rev-parse HEAD > lower-output/logs/commit.txt
+          sha256sum lower-output/modules/*.lean > lower-output/logs/source.sha256
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/shuffle-lower-deps
+          key: shuffle-lower-deps-${{ runner.os }}-${{ hashFiles('lean-toolchain','research/nightfall/formalization/shuffle/ShuffleCore.lean','research/nightfall/formalization/shuffle/ShuffleBoolean.lean') }}
+      - name: Materialize only certified imports
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=research/nightfall/formalization/shuffle
+          export LEAN_PATH="$RUNNER_TEMP/shuffle-lower-deps"
+          mkdir -p "$LEAN_PATH"
+          for mod in ShuffleCore ShuffleBoolean ShuffleLower; do
+            if [ ! -f "$LEAN_PATH/$mod.olean" ]; then
+              lean -o "$LEAN_PATH/$mod.olean" "$dir/$mod.lean" > "lower-output/logs/$mod.log"
+            fi
+          done
+      - name: Verify concrete windows and terminal lower theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$RUNNER_TEMP/shuffle-lower-deps"
+          cd lower-output/modules
+          base=$(head -1 modules.txt)
+          last=$(tail -1 modules.txt)
+          lean -o "$LEAN_PATH/$base.olean" "$base.lean" > "../logs/$base.log" 2>&1
+          export LEAN_PATH
+          sed '1d;$d' modules.txt | xargs -P 3 -I '{}' bash -c 'set -e; lean -o "$LEAN_PATH/$1.olean" "$1.lean" > "../logs/$1.log" 2>&1 || { cat "../logs/$1.log"; exit 1; }; echo "$1 verified"' _ '{}'
+          lean -o "$LEAN_PATH/$last.olean" "$last.lean" 2>&1 | tee "../logs/$last.log"
+          grep -F "'Nightfall.Shuffle.N${{ matrix.k }}_lower' depends on axioms:" "../logs/$last.log"
+          if grep -Er 'sorryAx|Lean\.ofReduceBool|_native|uses .sorry.' ../logs/; then exit 1; fi
+          cp "$LEAN_PATH"/Lower*.olean ../
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-concrete-lower-k${{ matrix.k }}
+          path: lower-output/
