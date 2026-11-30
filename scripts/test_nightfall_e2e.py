@@ -407,9 +407,9 @@ class ControllerTests(unittest.TestCase):
     def test_history_search_pages_beyond_first_hundred(self):
         class Fake:
             def get(self,suffix):
-                if "page=1" in suffix:
+                if suffix.endswith("&page=1"):
                     return {"workflow_runs":[{"id":i} for i in range(100)]}
-                if "page=2" in suffix:
+                if suffix.endswith("&page=2"):
                     return {"workflow_runs":[{"id":901}]}
                 raise AssertionError(suffix)
         rows=list(e.workflow_history(Fake(),{"workflow_id":7,"head_branch":"test"}))
