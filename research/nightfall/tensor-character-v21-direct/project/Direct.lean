@@ -162,10 +162,11 @@ theorem reduce_primitive {I G : Type*} [LinearOrder I] [AddCommGroup G]
   let R := reduce p S
   have hr : Best p S R := reduce_best p S
   intro C hC hn hz
+  change C ⊆ R at hC
   have hs := Finset.sum_sdiff (s₁ := C) (s₂ := R) (f := p) hC
   change freq p (R \ C) + freq p C = freq p R at hs
   rw [hz,add_zero] at hs
-  have hc := Finset.card_sdiff_add_card_eq_card hC
+  have hc : (R \ C).card + C.card = R.card := Finset.card_sdiff_add_card_eq_card hC
   have hpos : 0 < C.card := Finset.card_pos.mpr hn
   have hf : Feasible p S (R \ C) :=
     ⟨Finset.sdiff_subset.trans hr.1.1,hs.trans hr.1.2⟩
