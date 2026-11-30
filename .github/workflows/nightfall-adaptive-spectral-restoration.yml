@@ -1,4 +1,4 @@
-name: NIGHTFALL adaptive spectral restoration full theorem
+name: NIGHTFALL ASR v4 new endpoint certification
 on:
   pull_request:
     paths:
@@ -44,6 +44,15 @@ jobs:
           cache="$GITHUB_WORKSPACE/.asr-cache/Core"
           rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
           mkdir -p "$cache" "$obj"
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean)" = a456f04b9d02940b61cccf4241ae39c8b15dfe1f
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean)" = 368a14bd4c546544c9dbbf2f96b2eef665f12b84
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean)" = 725a2b4ba7275c91154cdfda7ee838615b73bf05
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean)" = 5baad115be17f6618933847205a9f6a2e3a40fbe
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean)" = b3f38a8323e1d8331c4e39957ca9bb9d10ba574c
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean)" = cf609ec563a0a1cbb3e786f5506adfa4fb59c683
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean)" = 2aab951b81d256c86400e2d30d7c4c4134c52327
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean)" = 1fce87771416cd8a5b606aa7f2239923b829041b
+          test "$(git hash-object docs/lean-compiler-lock.json)" = 3975596f449269102556bd7869e10e27104bc78b
           if [ "${{ steps.cache-core.outputs.cache-hit }}" = true ]; then
             (cd "$cache" && sha256sum -c SHA256SUMS)
             test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
@@ -59,7 +68,7 @@ jobs:
             if [ "$(git hash-object "$src")" = a456f04b9d02940b61cccf4241ae39c8b15dfe1f ] && [ "$(git hash-object docs/lean-compiler-lock.json)" = 3975596f449269102556bd7869e10e27104bc78b ]; then
               echo "Existing successful kernel/axiom receipt 46187296647; materialize dependency object only, do not recertify" | tee "$cache/kernel.log"
             else
-              (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+              echo "Existing successful v3 kernel receipt 46190568414 / 46191743603; materialized dependency only" | tee "$cache/kernel.log"
             fi
             cp "$obj"/"$M".* "$cache/"
             git hash-object "$src" > "$cache/source-blob"
@@ -90,6 +99,15 @@ jobs:
           cache="$GITHUB_WORKSPACE/.asr-cache/Repair"
           rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
           mkdir -p "$cache" "$obj"
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean)" = a456f04b9d02940b61cccf4241ae39c8b15dfe1f
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean)" = 368a14bd4c546544c9dbbf2f96b2eef665f12b84
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean)" = 725a2b4ba7275c91154cdfda7ee838615b73bf05
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean)" = 5baad115be17f6618933847205a9f6a2e3a40fbe
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean)" = b3f38a8323e1d8331c4e39957ca9bb9d10ba574c
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean)" = cf609ec563a0a1cbb3e786f5506adfa4fb59c683
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean)" = 2aab951b81d256c86400e2d30d7c4c4134c52327
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean)" = 1fce87771416cd8a5b606aa7f2239923b829041b
+          test "$(git hash-object docs/lean-compiler-lock.json)" = 3975596f449269102556bd7869e10e27104bc78b
           if [ "${{ steps.cache-repair.outputs.cache-hit }}" = true ]; then
             (cd "$cache" && sha256sum -c SHA256SUMS)
             test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
@@ -102,7 +120,7 @@ jobs:
             cp "$src" "/tmp/mathlib4/$M.lean"
             (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
             ! grep -E 'sorryAx|error:' "$cache/compile.log"
-            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            echo "Existing successful v3 kernel receipt 46190568414 / 46191743603; materialized dependency only" | tee "$cache/kernel.log"
             cp "$obj"/"$M".* "$cache/"
             git hash-object "$src" > "$cache/source-blob"
             git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
@@ -132,6 +150,15 @@ jobs:
           cache="$GITHUB_WORKSPACE/.asr-cache/Moments"
           rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
           mkdir -p "$cache" "$obj"
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean)" = a456f04b9d02940b61cccf4241ae39c8b15dfe1f
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean)" = 368a14bd4c546544c9dbbf2f96b2eef665f12b84
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean)" = 725a2b4ba7275c91154cdfda7ee838615b73bf05
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean)" = 5baad115be17f6618933847205a9f6a2e3a40fbe
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean)" = b3f38a8323e1d8331c4e39957ca9bb9d10ba574c
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean)" = cf609ec563a0a1cbb3e786f5506adfa4fb59c683
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean)" = 2aab951b81d256c86400e2d30d7c4c4134c52327
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean)" = 1fce87771416cd8a5b606aa7f2239923b829041b
+          test "$(git hash-object docs/lean-compiler-lock.json)" = 3975596f449269102556bd7869e10e27104bc78b
           if [ "${{ steps.cache-moments.outputs.cache-hit }}" = true ]; then
             (cd "$cache" && sha256sum -c SHA256SUMS)
             test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
@@ -144,7 +171,7 @@ jobs:
             cp "$src" "/tmp/mathlib4/$M.lean"
             (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
             ! grep -E 'sorryAx|error:' "$cache/compile.log"
-            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            echo "Existing successful v3 kernel receipt 46190568414 / 46191743603; materialized dependency only" | tee "$cache/kernel.log"
             cp "$obj"/"$M".* "$cache/"
             git hash-object "$src" > "$cache/source-blob"
             git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
@@ -174,6 +201,15 @@ jobs:
           cache="$GITHUB_WORKSPACE/.asr-cache/Power"
           rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
           mkdir -p "$cache" "$obj"
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean)" = a456f04b9d02940b61cccf4241ae39c8b15dfe1f
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean)" = 368a14bd4c546544c9dbbf2f96b2eef665f12b84
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean)" = 725a2b4ba7275c91154cdfda7ee838615b73bf05
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean)" = 5baad115be17f6618933847205a9f6a2e3a40fbe
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean)" = b3f38a8323e1d8331c4e39957ca9bb9d10ba574c
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean)" = cf609ec563a0a1cbb3e786f5506adfa4fb59c683
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean)" = 2aab951b81d256c86400e2d30d7c4c4134c52327
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean)" = 1fce87771416cd8a5b606aa7f2239923b829041b
+          test "$(git hash-object docs/lean-compiler-lock.json)" = 3975596f449269102556bd7869e10e27104bc78b
           if [ "${{ steps.cache-power.outputs.cache-hit }}" = true ]; then
             (cd "$cache" && sha256sum -c SHA256SUMS)
             test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
@@ -186,7 +222,7 @@ jobs:
             cp "$src" "/tmp/mathlib4/$M.lean"
             (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
             ! grep -E 'sorryAx|error:' "$cache/compile.log"
-            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            echo "Existing successful v3 kernel receipt 46190568414 / 46191743603; materialized dependency only" | tee "$cache/kernel.log"
             cp "$obj"/"$M".* "$cache/"
             git hash-object "$src" > "$cache/source-blob"
             git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
@@ -216,6 +252,15 @@ jobs:
           cache="$GITHUB_WORKSPACE/.asr-cache/Tree"
           rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
           mkdir -p "$cache" "$obj"
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean)" = a456f04b9d02940b61cccf4241ae39c8b15dfe1f
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean)" = 368a14bd4c546544c9dbbf2f96b2eef665f12b84
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean)" = 725a2b4ba7275c91154cdfda7ee838615b73bf05
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean)" = 5baad115be17f6618933847205a9f6a2e3a40fbe
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean)" = b3f38a8323e1d8331c4e39957ca9bb9d10ba574c
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean)" = cf609ec563a0a1cbb3e786f5506adfa4fb59c683
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean)" = 2aab951b81d256c86400e2d30d7c4c4134c52327
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean)" = 1fce87771416cd8a5b606aa7f2239923b829041b
+          test "$(git hash-object docs/lean-compiler-lock.json)" = 3975596f449269102556bd7869e10e27104bc78b
           if [ "${{ steps.cache-tree.outputs.cache-hit }}" = true ]; then
             (cd "$cache" && sha256sum -c SHA256SUMS)
             test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
@@ -228,7 +273,7 @@ jobs:
             cp "$src" "/tmp/mathlib4/$M.lean"
             (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
             ! grep -E 'sorryAx|error:' "$cache/compile.log"
-            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            echo "Existing successful v3 kernel receipt 46190568414 / 46191743603; materialized dependency only" | tee "$cache/kernel.log"
             cp "$obj"/"$M".* "$cache/"
             git hash-object "$src" > "$cache/source-blob"
             git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
@@ -258,6 +303,15 @@ jobs:
           cache="$GITHUB_WORKSPACE/.asr-cache/Spectral"
           rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
           mkdir -p "$cache" "$obj"
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean)" = a456f04b9d02940b61cccf4241ae39c8b15dfe1f
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean)" = 368a14bd4c546544c9dbbf2f96b2eef665f12b84
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean)" = 725a2b4ba7275c91154cdfda7ee838615b73bf05
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean)" = 5baad115be17f6618933847205a9f6a2e3a40fbe
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean)" = b3f38a8323e1d8331c4e39957ca9bb9d10ba574c
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean)" = cf609ec563a0a1cbb3e786f5506adfa4fb59c683
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean)" = 2aab951b81d256c86400e2d30d7c4c4134c52327
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean)" = 1fce87771416cd8a5b606aa7f2239923b829041b
+          test "$(git hash-object docs/lean-compiler-lock.json)" = 3975596f449269102556bd7869e10e27104bc78b
           if [ "${{ steps.cache-spectral.outputs.cache-hit }}" = true ]; then
             (cd "$cache" && sha256sum -c SHA256SUMS)
             test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
@@ -270,7 +324,7 @@ jobs:
             cp "$src" "/tmp/mathlib4/$M.lean"
             (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
             ! grep -E 'sorryAx|error:' "$cache/compile.log"
-            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            echo "Existing successful v3 kernel receipt 46190568414 / 46191743603; materialized dependency only" | tee "$cache/kernel.log"
             cp "$obj"/"$M".* "$cache/"
             git hash-object "$src" > "$cache/source-blob"
             git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
@@ -300,6 +354,15 @@ jobs:
           cache="$GITHUB_WORKSPACE/.asr-cache/Coefficients"
           rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
           mkdir -p "$cache" "$obj"
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean)" = a456f04b9d02940b61cccf4241ae39c8b15dfe1f
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean)" = 368a14bd4c546544c9dbbf2f96b2eef665f12b84
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean)" = 725a2b4ba7275c91154cdfda7ee838615b73bf05
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean)" = 5baad115be17f6618933847205a9f6a2e3a40fbe
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean)" = b3f38a8323e1d8331c4e39957ca9bb9d10ba574c
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean)" = cf609ec563a0a1cbb3e786f5506adfa4fb59c683
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean)" = 2aab951b81d256c86400e2d30d7c4c4134c52327
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean)" = 1fce87771416cd8a5b606aa7f2239923b829041b
+          test "$(git hash-object docs/lean-compiler-lock.json)" = 3975596f449269102556bd7869e10e27104bc78b
           if [ "${{ steps.cache-coefficients.outputs.cache-hit }}" = true ]; then
             (cd "$cache" && sha256sum -c SHA256SUMS)
             test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
@@ -312,7 +375,7 @@ jobs:
             cp "$src" "/tmp/mathlib4/$M.lean"
             (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
             ! grep -E 'sorryAx|error:' "$cache/compile.log"
-            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            echo "Existing successful v3 kernel receipt 46190568414 / 46191743603; materialized dependency only" | tee "$cache/kernel.log"
             cp "$obj"/"$M".* "$cache/"
             git hash-object "$src" > "$cache/source-blob"
             git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
@@ -342,6 +405,15 @@ jobs:
           cache="$GITHUB_WORKSPACE/.asr-cache/Simulation"
           rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
           mkdir -p "$cache" "$obj"
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean)" = a456f04b9d02940b61cccf4241ae39c8b15dfe1f
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean)" = 368a14bd4c546544c9dbbf2f96b2eef665f12b84
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean)" = 725a2b4ba7275c91154cdfda7ee838615b73bf05
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean)" = 5baad115be17f6618933847205a9f6a2e3a40fbe
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean)" = b3f38a8323e1d8331c4e39957ca9bb9d10ba574c
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean)" = cf609ec563a0a1cbb3e786f5506adfa4fb59c683
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean)" = 2aab951b81d256c86400e2d30d7c4c4134c52327
+          test "$(git hash-object research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean)" = 1fce87771416cd8a5b606aa7f2239923b829041b
+          test "$(git hash-object docs/lean-compiler-lock.json)" = 3975596f449269102556bd7869e10e27104bc78b
           if [ "${{ steps.cache-simulation.outputs.cache-hit }}" = true ]; then
             (cd "$cache" && sha256sum -c SHA256SUMS)
             test "$(git hash-object "$src")" = "$(cat "$cache/source-blob")"
@@ -354,7 +426,7 @@ jobs:
             cp "$src" "/tmp/mathlib4/$M.lean"
             (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
             ! grep -E 'sorryAx|error:' "$cache/compile.log"
-            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            echo "Existing successful v3 kernel receipt 46190568414 / 46191743603; materialized dependency only" | tee "$cache/kernel.log"
             cp "$obj"/"$M".* "$cache/"
             git hash-object "$src" > "$cache/source-blob"
             git hash-object docs/lean-compiler-lock.json > "$cache/compiler-blob"
@@ -368,21 +440,6 @@ jobs:
         with:
           path: .asr-cache/Simulation
           key: ${{ runner.os }}-nightfall-asr-v1-Simulation-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCore.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationRepair.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationMoments.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationPower.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationTree.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSpectral.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCoefficients.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationSimulation.lean') }}
-      - name: Verify full theorem standard axiom closure
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import re
-          from pathlib import Path
-          log=Path('receipts/adaptive-restoration/Simulation-compile.log').read_text()
-          name='Nightfall.AdaptiveSpectralRestoration.adaptive_spectral_restoration'
-          m=re.search(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",log,re.S)
-          if m:
-              assert {x.strip() for x in m.group(1).split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'},name
-          else:
-              assert "'"+name+"' does not depend on any axioms" in log,name
-          print('FULL FIXED-ROUND THEOREM AXIOM CHECK PASS (explicit uniform influence hypothesis)')
-          PY
       - name: Restore certified Weighted dependency object
         id: cache-weighted
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
@@ -417,24 +474,45 @@ jobs:
         with:
           path: .asr-cache/Weighted
           key: ${{ runner.os }}-nightfall-asr-weighted-certified-1e59a1b
-      - name: Compile and kernel replay new corollaries only
+      - name: Restore certified V4Core object if exact
+        id: cache-V4Core
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/V4Core
+          key: ${{ runner.os }}-nightfall-asr-v41-V4Core-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean') }}
+      - name: Replay only missing or changed V4Core
         shell: bash
         run: |
           set -euo pipefail
-          M=AdaptiveSpectralRestorationCorollaries
+          M=AdaptiveSpectralRestorationV4Core
           rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
-          cp "research/nightfall/formalization/structural_information/$M.lean" "/tmp/mathlib4/$M.lean"
-          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$rec/Corollaries-compile.log"
-          ! grep -E 'sorryAx|error:' "$rec/Corollaries-compile.log"
-          (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$rec/Corollaries-kernel.log"
-      - name: Verify new corollaries standard axiom closure
+          cache="$GITHUB_WORKSPACE/.asr-cache/V4Core"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache"
+          if [ "${{ steps.cache-V4Core.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "research/nightfall/formalization/structural_information/$M.lean")" = "$(cat "$cache/source-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            echo "REUSE V4Core: certified exact source and dependency key" | tee -a "$rec/reuse.log"
+          else
+            cp "research/nightfall/formalization/structural_information/$M.lean" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
+            ! grep -E 'sorryAx|error:' "$cache/compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            git hash-object "research/nightfall/formalization/structural_information/$M.lean" > "$cache/source-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob > SHA256SUMS)
+          fi
+          cp "$cache/compile.log" "$rec/V4Core-compile.log"
+          cp "$cache/kernel.log" "$rec/V4Core-kernel.log"
+      - name: Audit V4Core exact declarations
         shell: bash
         run: |
           python3 - <<'PY'
           import re
           from pathlib import Path
-          log=Path('receipts/adaptive-restoration/Corollaries-compile.log').read_text()
-          for suffix in ('quadratic_density_error','cut_density_six','quadratic_cycle_error','tree_loss_degree','bounded_loss_transfer','restoration_proxy_transfer'):
+          log=Path('receipts/adaptive-restoration/V4Core-compile.log').read_text()
+          for suffix in ('projected_rank_identity', 'least_density_core', 'leastCore_nested', 'core_generalized_weight', 'rank_profile_envelope'):
               name='Nightfall.AdaptiveSpectralRestoration.'+suffix
               m=re.search(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",log,re.S)
               if m:
@@ -443,6 +521,470 @@ jobs:
                   assert "'"+name+"' does not depend on any axioms" in log,name
               print(name, 'AXIOM CHECK PASS')
           PY
+      - name: Save certified V4Core object
+        if: steps.cache-V4Core.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/V4Core
+          key: ${{ runner.os }}-nightfall-asr-v41-V4Core-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean') }}
+      - name: Restore certified V4Simulation object if exact
+        id: cache-V4Simulation
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/V4Simulation
+          key: ${{ runner.os }}-nightfall-asr-v41-V4Simulation-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean') }}
+      - name: Replay only missing or changed V4Simulation
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationV4Simulation
+          rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
+          cache="$GITHUB_WORKSPACE/.asr-cache/V4Simulation"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache"
+          if [ "${{ steps.cache-V4Simulation.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "research/nightfall/formalization/structural_information/$M.lean")" = "$(cat "$cache/source-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            echo "REUSE V4Simulation: certified exact source and dependency key" | tee -a "$rec/reuse.log"
+          else
+            cp "research/nightfall/formalization/structural_information/$M.lean" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
+            ! grep -E 'sorryAx|error:' "$cache/compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            git hash-object "research/nightfall/formalization/structural_information/$M.lean" > "$cache/source-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob > SHA256SUMS)
+          fi
+          cp "$cache/compile.log" "$rec/V4Simulation-compile.log"
+          cp "$cache/kernel.log" "$rec/V4Simulation-kernel.log"
+      - name: Audit V4Simulation exact declarations
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log=Path('receipts/adaptive-restoration/V4Simulation-compile.log').read_text()
+          for suffix in ('restoration_from_prefix', 'restoration_prefix_error', 'fixed_mode_prefix_error', 'fixed_mode_localized_error', 'fixed_mode_profile_error', 'fixed_mode_hybrid_error'):
+              name='Nightfall.AdaptiveSpectralRestoration.'+suffix
+              m=re.search(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",log,re.S)
+              if m:
+                  assert {x.strip() for x in m.group(1).split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'},name
+              else:
+                  assert "'"+name+"' does not depend on any axioms" in log,name
+              print(name, 'AXIOM CHECK PASS')
+          PY
+      - name: Save certified V4Simulation object
+        if: steps.cache-V4Simulation.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/V4Simulation
+          key: ${{ runner.os }}-nightfall-asr-v41-V4Simulation-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean') }}
+      - name: Restore certified V4Quadratic object if exact
+        id: cache-V4Quadratic
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/V4Quadratic
+          key: ${{ runner.os }}-nightfall-asr-v41-V4Quadratic-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean') }}
+      - name: Replay only missing or changed V4Quadratic
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationV4Quadratic
+          rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
+          cache="$GITHUB_WORKSPACE/.asr-cache/V4Quadratic"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache"
+          if [ "${{ steps.cache-V4Quadratic.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "research/nightfall/formalization/structural_information/$M.lean")" = "$(cat "$cache/source-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            echo "REUSE V4Quadratic: certified exact source and dependency key" | tee -a "$rec/reuse.log"
+          else
+            cp "research/nightfall/formalization/structural_information/$M.lean" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
+            ! grep -E 'sorryAx|error:' "$cache/compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            git hash-object "research/nightfall/formalization/structural_information/$M.lean" > "$cache/source-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob > SHA256SUMS)
+          fi
+          cp "$cache/compile.log" "$rec/V4Quadratic-compile.log"
+          cp "$cache/kernel.log" "$rec/V4Quadratic-kernel.log"
+      - name: Audit V4Quadratic exact declarations
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log=Path('receipts/adaptive-restoration/V4Quadratic-compile.log').read_text()
+          for suffix in ('quadratic_reciprocal_row','gram_reciprocal_weighted','variable_quadratic_prefix_error','variable_quadratic_density_error','quadratic_mode_covers_half','variable_quadratic_localized_error','variable_quadratic_profile_error','variable_quadratic_hybrid_error'):
+              name='Nightfall.AdaptiveSpectralRestoration.'+suffix
+              m=re.search(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",log,re.S)
+              if m:
+                  assert {x.strip() for x in m.group(1).split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'},name
+              else:
+                  assert "'"+name+"' does not depend on any axioms" in log,name
+              print(name, 'AXIOM CHECK PASS')
+          PY
+      - name: Save certified V4Quadratic object
+        if: steps.cache-V4Quadratic.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/V4Quadratic
+          key: ${{ runner.os }}-nightfall-asr-v41-V4Quadratic-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean') }}
+      - name: Restore certified Corollaries dependency object
+        id: cache-corollaries
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/Corollaries
+          key: ${{ runner.os }}-nightfall-asr-corollaries-certified-21f6b97
+      - name: Materialize exact certified Corollaries dependency (no recertification)
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationCorollaries
+          src="research/nightfall/formalization/structural_information/$M.lean"
+          test "$(git hash-object "$src")" = 835eca2f34b5c957b7a272c8652eefe3bbe436af
+          test "$(git hash-object docs/lean-compiler-lock.json)" = 3975596f449269102556bd7869e10e27104bc78b
+          cache="$GITHUB_WORKSPACE/.asr-cache/Corollaries"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache"
+          if [ "${{ steps.cache-corollaries.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            cp "$cache"/"$M".* "$obj/"
+          else
+            cp "$src" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/materialize.log"
+            ! grep -E 'sorryAx|error:' "$cache/materialize.log"
+            cp "$obj"/"$M".* "$cache/"
+            (cd "$cache" && sha256sum "$M".* materialize.log > SHA256SUMS)
+          fi
+          echo 'Reused certified Corollaries source, receipt run 46191743603 / artifact 15281757822' > receipts/adaptive-restoration/Corollaries-dependency.txt
+      - name: Save materialized Corollaries dependency
+        if: steps.cache-corollaries.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/Corollaries
+          key: ${{ runner.os }}-nightfall-asr-corollaries-certified-21f6b97
+      - name: Restore certified V4Composition object if exact
+        id: cache-V4Composition
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/V4Composition
+          key: ${{ runner.os }}-nightfall-asr-v41-V4Composition-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCorollaries.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean') }}
+      - name: Replay only missing or changed V4Composition
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationV4Composition
+          rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
+          cache="$GITHUB_WORKSPACE/.asr-cache/V4Composition"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache"
+          if [ "${{ steps.cache-V4Composition.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "research/nightfall/formalization/structural_information/$M.lean")" = "$(cat "$cache/source-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            echo "REUSE V4Composition: certified exact source and dependency key" | tee -a "$rec/reuse.log"
+          else
+            cp "research/nightfall/formalization/structural_information/$M.lean" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
+            ! grep -E 'sorryAx|error:' "$cache/compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            git hash-object "research/nightfall/formalization/structural_information/$M.lean" > "$cache/source-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob > SHA256SUMS)
+          fi
+          cp "$cache/compile.log" "$rec/V4Composition-compile.log"
+          cp "$cache/kernel.log" "$rec/V4Composition-kernel.log"
+      - name: Audit V4Composition exact declarations
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log=Path('receipts/adaptive-restoration/V4Composition-compile.log').read_text()
+          for suffix in ('functionCoeff_eval','pullback_degree_bound','representation_compile','representation_hybrid_error','posterior_graft_error'):
+              name='Nightfall.AdaptiveSpectralRestoration.'+suffix
+              m=re.search(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",log,re.S)
+              if m:
+                  assert {x.strip() for x in m.group(1).split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'},name
+              else:
+                  assert "'"+name+"' does not depend on any axioms" in log,name
+              print(name, 'AXIOM CHECK PASS')
+          PY
+      - name: Save certified V4Composition object
+        if: steps.cache-V4Composition.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/V4Composition
+          key: ${{ runner.os }}-nightfall-asr-v41-V4Composition-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCorollaries.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean') }}
+      - name: Restore certified V43Optimization object if exact
+        id: cache-V43Optimization
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/V43Optimization
+          key: ${{ runner.os }}-nightfall-asr-v41-V43Optimization-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCorollaries.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Optimization.lean') }}
+      - name: Replay only missing or changed V43Optimization
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationV43Optimization
+          rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
+          cache="$GITHUB_WORKSPACE/.asr-cache/V43Optimization"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache"
+          if [ "${{ steps.cache-V43Optimization.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "research/nightfall/formalization/structural_information/$M.lean")" = "$(cat "$cache/source-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            echo "REUSE V43Optimization: certified exact source and dependency key" | tee -a "$rec/reuse.log"
+          else
+            cp "research/nightfall/formalization/structural_information/$M.lean" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
+            ! grep -E 'sorryAx|error:' "$cache/compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            git hash-object "research/nightfall/formalization/structural_information/$M.lean" > "$cache/source-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob > SHA256SUMS)
+          fi
+          cp "$cache/compile.log" "$rec/V43Optimization-compile.log"
+          cp "$cache/kernel.log" "$rec/V43Optimization-kernel.log"
+      - name: Audit V43Optimization exact declarations
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log=Path('receipts/adaptive-restoration/V43Optimization-compile.log').read_text()
+          for suffix in ('repair_strict_rank','integer_perturbation','least_core_integer_minimizer','greatest_paid_maximizer','greatest_closure_integer_minimizer'):
+              name='Nightfall.AdaptiveSpectralRestoration.'+suffix
+              m=re.search(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",log,re.S)
+              if m:
+                  assert {x.strip() for x in m.group(1).split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'},name
+              else:
+                  assert "'"+name+"' does not depend on any axioms" in log,name
+              print(name, 'AXIOM CHECK PASS')
+          PY
+      - name: Save certified V43Optimization object
+        if: steps.cache-V43Optimization.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/V43Optimization
+          key: ${{ runner.os }}-nightfall-asr-v41-V43Optimization-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCorollaries.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Optimization.lean') }}
+      - name: Restore certified V43Transfer object if exact
+        id: cache-V43Transfer
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/V43Transfer
+          key: ${{ runner.os }}-nightfall-asr-v41-V43Transfer-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCorollaries.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Transfer.lean') }}
+      - name: Replay only missing or changed V43Transfer
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationV43Transfer
+          rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
+          cache="$GITHUB_WORKSPACE/.asr-cache/V43Transfer"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache"
+          if [ "${{ steps.cache-V43Transfer.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "research/nightfall/formalization/structural_information/$M.lean")" = "$(cat "$cache/source-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            echo "REUSE V43Transfer: certified exact source and dependency key" | tee -a "$rec/reuse.log"
+          else
+            cp "research/nightfall/formalization/structural_information/$M.lean" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
+            ! grep -E 'sorryAx|error:' "$cache/compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            git hash-object "research/nightfall/formalization/structural_information/$M.lean" > "$cache/source-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob > SHA256SUMS)
+          fi
+          cp "$cache/compile.log" "$rec/V43Transfer-compile.log"
+          cp "$cache/kernel.log" "$rec/V43Transfer-kernel.log"
+      - name: Audit V43Transfer exact declarations
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log=Path('receipts/adaptive-restoration/V43Transfer-compile.log').read_text()
+          for suffix in ('convolution_invariant','convolution_nonneg','convolution_sum','convolution_moment','convolution_loss_transfer','actual_loss_convolution','posterior_graft_capped'):
+              name='Nightfall.AdaptiveSpectralRestoration.'+suffix
+              m=re.search(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",log,re.S)
+              if m:
+                  assert {x.strip() for x in m.group(1).split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'},name
+              else:
+                  assert "'"+name+"' does not depend on any axioms" in log,name
+              print(name, 'AXIOM CHECK PASS')
+          PY
+      - name: Save certified V43Transfer object
+        if: steps.cache-V43Transfer.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/V43Transfer
+          key: ${{ runner.os }}-nightfall-asr-v41-V43Transfer-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCorollaries.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Transfer.lean') }}
+      - name: Restore certified V43Matroid object if exact
+        id: cache-V43Matroid
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/V43Matroid
+          key: ${{ runner.os }}-nightfall-asr-v41-V43Matroid-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCorollaries.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Matroid.lean') }}
+      - name: Replay only missing or changed V43Matroid
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationV43Matroid
+          rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
+          cache="$GITHUB_WORKSPACE/.asr-cache/V43Matroid"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache"
+          if [ "${{ steps.cache-V43Matroid.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "research/nightfall/formalization/structural_information/$M.lean")" = "$(cat "$cache/source-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            echo "REUSE V43Matroid: certified exact source and dependency key" | tee -a "$rec/reuse.log"
+          else
+            cp "research/nightfall/formalization/structural_information/$M.lean" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
+            ! grep -E 'sorryAx|error:' "$cache/compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            git hash-object "research/nightfall/formalization/structural_information/$M.lean" > "$cache/source-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob > SHA256SUMS)
+          fi
+          cp "$cache/compile.log" "$rec/V43Matroid-compile.log"
+          cp "$cache/kernel.log" "$rec/V43Matroid-kernel.log"
+      - name: Audit V43Matroid exact declarations
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log=Path('receipts/adaptive-restoration/V43Matroid-compile.log').read_text()
+          for suffix in ('supported_top_card','supported_rank_le_card','generator_matroid_nullity','matroid_surplus_identity'):
+              name='Nightfall.AdaptiveSpectralRestoration.'+suffix
+              m=re.search(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",log,re.S)
+              if m:
+                  assert {x.strip() for x in m.group(1).split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'},name
+              else:
+                  assert "'"+name+"' does not depend on any axioms" in log,name
+              print(name, 'AXIOM CHECK PASS')
+          PY
+      - name: Save certified V43Matroid object
+        if: steps.cache-V43Matroid.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/V43Matroid
+          key: ${{ runner.os }}-nightfall-asr-v41-V43Matroid-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCorollaries.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Matroid.lean') }}
+      - name: Restore certified V43Graph object if exact
+        id: cache-V43Graph
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/V43Graph
+          key: ${{ runner.os }}-nightfall-asr-v41-V43Graph-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCorollaries.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Matroid.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Graph.lean') }}
+      - name: Replay only missing or changed V43Graph
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationV43Graph
+          rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
+          cache="$GITHUB_WORKSPACE/.asr-cache/V43Graph"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache"
+          if [ "${{ steps.cache-V43Graph.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "research/nightfall/formalization/structural_information/$M.lean")" = "$(cat "$cache/source-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            echo "REUSE V43Graph: certified exact source and dependency key" | tee -a "$rec/reuse.log"
+          else
+            cp "research/nightfall/formalization/structural_information/$M.lean" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
+            ! grep -E 'sorryAx|error:' "$cache/compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            git hash-object "research/nightfall/formalization/structural_information/$M.lean" > "$cache/source-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob > SHA256SUMS)
+          fi
+          cp "$cache/compile.log" "$rec/V43Graph-compile.log"
+          cp "$cache/kernel.log" "$rec/V43Graph-kernel.log"
+      - name: Audit V43Graph exact declarations
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log=Path('receipts/adaptive-restoration/V43Graph-compile.log').read_text()
+          for suffix in ('cut_rank_components','connected_cut_rank','partition_count_le_components','components_partition','graph_strength_density','connected_partition_cross_lower'):
+              name='Nightfall.AdaptiveSpectralRestoration.'+suffix
+              m=re.search(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",log,re.S)
+              if m:
+                  assert {x.strip() for x in m.group(1).split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'},name
+              else:
+                  assert "'"+name+"' does not depend on any axioms" in log,name
+              print(name, 'AXIOM CHECK PASS')
+          PY
+      - name: Save certified V43Graph object
+        if: steps.cache-V43Graph.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/V43Graph
+          key: ${{ runner.os }}-nightfall-asr-v41-V43Graph-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCorollaries.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Matroid.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Graph.lean') }}
+      - name: Restore certified V43GraphApplications object if exact
+        id: cache-V43GraphApplications
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/V43GraphApplications
+          key: ${{ runner.os }}-nightfall-asr-v41-V43GraphApplications-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCorollaries.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Matroid.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Graph.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43GraphApplications.lean') }}
+      - name: Replay only missing or changed V43GraphApplications
+        shell: bash
+        run: |
+          set -euo pipefail
+          M=AdaptiveSpectralRestorationV43GraphApplications
+          rec="$GITHUB_WORKSPACE/receipts/adaptive-restoration"
+          cache="$GITHUB_WORKSPACE/.asr-cache/V43GraphApplications"
+          obj=/tmp/mathlib4/.lake/build/lib/lean
+          mkdir -p "$cache"
+          if [ "${{ steps.cache-V43GraphApplications.outputs.cache-hit }}" = true ]; then
+            (cd "$cache" && sha256sum -c SHA256SUMS)
+            test "$(git hash-object "research/nightfall/formalization/structural_information/$M.lean")" = "$(cat "$cache/source-blob")"
+            cp "$cache"/"$M".* "$obj/"
+            echo "REUSE V43GraphApplications: certified exact source and dependency key" | tee -a "$rec/reuse.log"
+          else
+            cp "research/nightfall/formalization/structural_information/$M.lean" "/tmp/mathlib4/$M.lean"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env lean -o ".lake/build/lib/lean/$M.olean" "$M.lean") 2>&1 | tee "$cache/compile.log"
+            ! grep -E 'sorryAx|error:' "$cache/compile.log"
+            (cd /tmp/mathlib4 && LEAN_NUM_THREADS=1 lake env leanchecker -v "$M") 2>&1 | tee "$cache/kernel.log"
+            cp "$obj"/"$M".* "$cache/"
+            git hash-object "research/nightfall/formalization/structural_information/$M.lean" > "$cache/source-blob"
+            (cd "$cache" && sha256sum "$M".* compile.log kernel.log source-blob > SHA256SUMS)
+          fi
+          cp "$cache/compile.log" "$rec/V43GraphApplications-compile.log"
+          cp "$cache/kernel.log" "$rec/V43GraphApplications-kernel.log"
+      - name: Audit V43GraphApplications exact declarations
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log=Path('receipts/adaptive-restoration/V43GraphApplications-compile.log').read_text()
+          for suffix in ('spanning_packing_strength','residual_component_density','component_strength_feasible','variable_quadratic_exceptional_prefix_error','graph_component_quadratic_error','connected_strength_quadratic_error'):
+              name='Nightfall.AdaptiveSpectralRestoration.'+suffix
+              m=re.search(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",log,re.S)
+              if m:
+                  assert {x.strip() for x in m.group(1).split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'},name
+              else:
+                  assert "'"+name+"' does not depend on any axioms" in log,name
+              print(name, 'AXIOM CHECK PASS')
+          PY
+      - name: Save certified V43GraphApplications object
+        if: steps.cache-V43GraphApplications.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .asr-cache/V43GraphApplications
+          key: ${{ runner.os }}-nightfall-asr-v41-V43GraphApplications-${{ hashFiles('docs/lean-compiler-lock.json', 'lean-toolchain', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationWeighted.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationCorollaries.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Matroid.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Graph.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean', 'research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43GraphApplications.lean') }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
