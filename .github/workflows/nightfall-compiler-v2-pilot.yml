@@ -14,7 +14,7 @@ concurrency:
 jobs:
   isolated-fixture:
     if: github.ref == 'refs/heads/nightfall/compiler-v2-isolated-pilot'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -25,6 +25,12 @@ jobs:
         run: python3 -m unittest -v test_fingerprint
       - name: Install sandbox support
         run: sudo apt-get update && sudo apt-get install -y bubblewrap zstd
+      - name: Preflight real Bubblewrap namespace isolation
+        run: |
+          set -euo pipefail
+          cat /etc/os-release
+          bwrap --version
+          bwrap --unshare-all --ro-bind / / --proc /proc --dev /dev --die-with-parent --new-session -- /bin/true
       - name: Isolated checker fixture
         run: bash research/nightfall/compiler-v2-pilot/run-fixture.sh "$RUNNER_TEMP/nightfall-v2-evidence"
       - name: Print evidence logs even on failure

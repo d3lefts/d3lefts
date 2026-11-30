@@ -50,6 +50,7 @@ for m in Solution WrongStatement ForbiddenAxiom MissingProof; do
 done
 config Solution
 /usr/bin/time -p lake comparator --paranoid 2>&1 | tee "$out/Solution-compare.log"
+grep -F "Your solution is okay!" "$out/Solution-compare.log"
 printf 'Solution\t0\n' > "$out/status.tsv"
 for m in WrongStatement ForbiddenAxiom MissingProof BrokenProof; do
   config "$m"
@@ -59,7 +60,17 @@ for m in WrongStatement ForbiddenAxiom MissingProof BrokenProof; do
   set -e
   printf '%s\t%s\n' "$m" "$rc" >> "$out/status.tsv"
   [[ "$rc" == 1 ]] || { echo "Unexpected exit code for $m: $rc"; exit 1; }
+  log="$out/$m-compare.log"
+  # Never mistake a broken sandbox or unrelated missing binary for a rejection.
+  if grep -Ei 'bwrap:|Permission denied|No such file or directory' "$log"; then
+    echo "Infrastructure error, not a semantic rejection" >&2
+    exit 1
+  fi
+  case "$m" in
+    WrongStatement) grep -F "Challenge and solution theorem statement do not match: 'Pilot.endpoint'" "$log" ;;
+    ForbiddenAxiom) grep -F "Illegal axiom detected: 'Pilot.forbidden'" "$log" ;;
+    MissingProof) grep -F "Illegal axiom detected: 'sorryAx'" "$log" ;;
+    BrokenProof) grep -E 'BrokenProof\.lean:[0-9]+:[0-9]+: error:' "$log" ;;
+  esac
 done
-# Exact version-specific diagnostic assertions are to be established from
-# the first hosted run; exit codes alone do not qualify this as accepted.
-echo "Controls returned expected codes; inspect diagnostics and independent checker logs before acceptance."
+echo "Positive comparison and all four specific rejection diagnostics passed. Review independent kernel logs before pilot acceptance."
