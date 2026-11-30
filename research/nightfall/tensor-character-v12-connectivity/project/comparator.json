@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Nightfall.TensorCharacterV12.Wave4.span_sum_compl",
+    "Nightfall.TensorCharacterV12.Wave4.relation_split_iff_disjoint",
+    "Nightfall.TensorCharacterV12.Wave4.relation_split_iff_rank_additive",
+    "Nightfall.TensorCharacterV12.Wave4.connected_iff_rank_connected",
+    "Nightfall.TensorCharacterV12.Wave4.independent_relation_splits",
+    "Nightfall.TensorCharacterV12.Wave4.connected_rank_strict"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "nightfall-source-reuse-map/v1",
+  "main_checked": "cc609a516d9e351aff1087e8af6506e152cdf41c",
+  "manuscript_sha256": "c1c112f211dbe3df4b1e9bcffd0853fe35cfb8651c14a0af5f207b506a26bdbb",
+  "policy": "do not schedule new equivalent declarations; use exact certified sources and construct only model adapters and new claims; a necessary transitive dependency build is distinct from targeting old results for recertification",
+  "verified_reuse": [
+    {
+      "pr": 1232,
+      "commit": "6fefad8b4d324cd3bb4a830545c6b24d184645de",
+      "receipt": "research/nightfall/all-order-tensor-physical-20261125/certificate.json",
+      "declarations": [
+        "AllOrderFourier.grouped_energy_bound",
+        "AllOrderFourier.active_fiber_risk",
+        "T2UniformParseval.uniform_parseval",
+        "T2ClippedEstimator.clipped_estimator_uniform_success",
+        "AllOrderMixedNorm.chaos_fourth",
+        "AllOrderMoments.avg_moment_interpolation",
+        "AllOrderPhysicalTerminal.physical_phase_identity"
+      ],
+      "scope": "reuse Fourier, moment, clipping, and physical acceptance components; old tensor localization exponent is weaker and not the present theorem",
+      "overlap": "Wave1 fiber_energy repeats grouped_energy_bound; do not count as new mathematics"
+    },
+    {
+      "pr": 1212,
+      "head": "b24c6c4fff0570878c722327a446abb2c32c9c28",
+      "run": 45659734888,
+      "declarations": [
+        "Nightfall.StructuralInformation.PaperVITensorTerminal.code_exact_parameters",
+        "Nightfall.StructuralInformation.PaperVITensorTerminal.tensor_representation_score"
+      ],
+      "scope": "exact code parameters and exact recovery special case; robust approximate recovery remains separate"
+    },
+    {
+      "pr": 1199,
+      "head": "c55dc5e5a4d63c29cfa8eda819b0eb7a977e54eb",
+      "run": 45631046471,
+      "declarations": [
+        "Nightfall.StructuralInformation.SynthesisTensorDistance.exact_distance"
+      ]
+    },
+    {
+      "pr": 1200,
+      "head": "b623f79f7ebc02ed5d53c7875c4bff2330879d0e",
+      "run": 45626765856,
+      "declarations": [
+        "Nightfall.SynthesisWynerEntropy.Recovery.leaves_card_le",
+        "Nightfall.SynthesisWynerEntropy.uniform_code_wyner_obstruction",
+        "Nightfall.SynthesisWynerEntropy.wyner_entropy_obstruction"
+      ],
+      "scope": "reuse exact-law entropy and decision tree leaf cap; do not claim robust event theorem as certified"
+    }
+  ],
+  "unavailable": [
+    {
+      "pr": 1228,
+      "receipt": "research/nightfall/robust-static-wyner-20261125/LOCAL_KERNEL_RECOVERY_20261125.json",
+      "archive": "NIGHTFALL_e2e_recovery_2026-11-25.tar.zst",
+      "sha256": "0c964cfdb6acf169f38545faec359b481fb141cf318f7865fd5cd1f3169c54a6",
+      "status": "searched library and prior sessions; archive bytes and robust-source declaration unavailable; metadata cannot establish Theorem 10; exclude redundant exact-case reproof"
+    }
+  ],
+  "new_gap": "Rank-additivity/relations equivalence for sharp locality; no matching proof found in checked predecessor. PR1257 contains markdown and finite checker only.",
+  "limitations": "Not exhaustive across inaccessible local archives. Previously accepted waves retained. Declaration prefixes in AllOrder modules are module labels for source lookup; final integration must use exact qualified namespaces."
+}
