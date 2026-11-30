@@ -24,6 +24,11 @@ open Nightfall.TensorCharacterV12.FiberCount (primitiveFiber Kbound)
 set_option maxHeartbeats 20000000
 noncomputable section
 
+/-- Decidable equality on tensor coordinates (classical; used only to form the
+finite type of secrets `Coord K L → F₂`). -/
+noncomputable instance coordDecidableEq {K : Type*} (n : ℕ) : DecidableEq (Coord K n) :=
+  Classical.decEq _
+
 section Bridges
 variable {I : Type*} [Fintype I] [DecidableEq I]
 
