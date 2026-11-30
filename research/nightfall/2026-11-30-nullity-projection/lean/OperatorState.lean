@@ -96,12 +96,18 @@ theorem circuit_adjoint_self (P : Option I→Operator E) (U : ℕ→Operator E)
     let e : E→ₗᵢ[ℂ]E := { C.toLinearMap with norm_map' := hn }
     exact e.inner_map_map
   ext z
-  apply inner_right_faithful (𝕜:=ℂ)
-  intro y
-  change inner ℂ y ((star C*C) z)=inner ℂ y z
-  rw [ContinuousLinearMap.mul_apply,ContinuousLinearMap.star_eq_adjoint,
-    ContinuousLinearMap.adjoint_inner_right]
-  exact hi y z
+  change (star C*C) z=z
+  have h (y : E) : inner ℂ y ((star C*C) z)=inner ℂ y z := by
+    rw [ContinuousLinearMap.mul_apply,ContinuousLinearMap.star_eq_adjoint,
+      ContinuousLinearMap.adjoint_inner_right]
+    exact hi y z
+  let v := (star C*C) z-z
+  have hz : inner ℂ v v=0 := by
+    change inner ℂ v ((star C*C) z-z)=0
+    rw [inner_sub_right,h v,sub_self]
+  have hn0 := congrArg Complex.re hz
+  rw [inner_self_eq_norm_sq_to_K,Complex.ofReal_re,Complex.zero_re] at hn0
+  exact sub_eq_zero.mp (norm_eq_zero.mp (by nlinarith [norm_nonneg v]))
 
 theorem operator_polynomial (P : Option I→Operator E) (U : ℕ→Operator E) (T : ℕ) :
     ∃ p : Poly I (Operator E),Degree T p ∧
@@ -213,7 +219,9 @@ theorem mixedAcceptance_poly (ω : OperatorState E) (P : Option I→Operator E)
           apply Finset.sum_congr rfl
           intro W _
           ring
-    exact ⟨hv,hv ▸ mixedAcceptance_range ω P U M T hM h1 hP hsum hU x hx⟩
+    refine ⟨hv,?_⟩
+    rw [hv]
+    exact mixedAcceptance_range ω P U M T hM h1 hP hsum hU x hx
 
 theorem arbitrary_mixed_simulation (a : I→V) (ω : OperatorState E)
     (P : Option I→Operator E) (U : ℕ→Operator E) (M : Operator E) (T : ℕ)
