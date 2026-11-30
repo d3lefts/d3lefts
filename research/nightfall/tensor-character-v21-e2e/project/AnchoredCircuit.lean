@@ -1,4 +1,5 @@
 import AnchoredGeometry
+import Model
 
 namespace Nightfall.TC21
 open Finset
@@ -71,8 +72,9 @@ theorem primitive_independent {I X : Type*} [Fintype I] [DecidableEq I]
     by_cases hb : c b=0
     · simp [S,hb]
     · have hone : c b=1 := by
-        generalize he : c b = z at hb ⊢
-        fin_cases z <;> simp_all
+        rcases Nightfall.TensorCharacterV21.binary_cases (c b) with hz | ho
+        · exact False.elim (hb hz)
+        · exact ho
       simp [S,hb,hone,e]
   exact hp (S.map e) hsub hS hzero
 
@@ -102,14 +104,22 @@ theorem anchored_independent (f : I → J → K → F2) (B : Finset I)
         ∏ k ∈ univ \ F,f b k (x k) := by
       apply Finset.prod_congr rfl
       intro k hk
-      congr 1
-      by_contra hn
-      exact (Finset.mem_sdiff.mp hk).2 (Finset.mem_filter.mpr
-        ⟨Finset.mem_univ _,i.val,i.property,b,hb,hn⟩)
+      have hf : f i.val k = f b k := by
+        by_contra hn
+        exact (Finset.mem_sdiff.mp hk).2 ((Nightfall.TensorCharacterV21.mem_varying_iff f B k).mpr
+          ⟨i.val,i.property,b,hb,hn⟩)
+      rw [hf]
     rw [← ht,mul_comm]
     exact (Finset.prod_sdiff (s₁ := F) (s₂ := univ)
       (f := fun k => f i.val k (x k)) (Finset.subset_univ F)).symm
-  simp_rw [he,← mul_assoc,← Finset.sum_mul,h,zero_mul]
+  calc
+    _ = (∑ i : B, c i*tensorOn f F i.val x)*(∏ k ∈ univ \ F,f b k (x k)) := by
+      rw [Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [he]
+      ring
+    _ = 0 := by rw [h,zero_mul]
 
 theorem anchored_circuit_free_sites (f : I → J → K → F2)
     (hb : ∀ i j,f i j≠0) (hcon : Connected (tensorOn f univ))
@@ -163,8 +173,10 @@ theorem actual_anchored_circuit_sites {I K : Type*} [Fintype I] [DecidableEq I]
     funext x
     obtain ⟨y,rfl⟩ := coordAssignment_surj L x
     simp only [Finset.sum_apply,Pi.zero_apply,hfull]
-    rw [← Finset.sum_coe_sort]
-    exact congrFun hE.2.1 y
+    have hh : (∑ i : E, prefixTensor f L i.val) = 0 := by
+      rw [Finset.sum_coe_sort]
+      exact hE.2.1
+    simpa only [Finset.sum_apply,Pi.zero_apply] using congrFun hh y
   have hproper (S : Finset E) (hS : S.Nonempty) (hS' : S≠univ) :
       (∑ i ∈ S,tensorOn a univ i)≠0 := by
     intro he
@@ -180,7 +192,7 @@ theorem actual_anchored_circuit_sites {I K : Type*} [Fintype I] [DecidableEq I]
         have hc := congrArg Finset.card heq
         rw [Finset.card_map] at hc
         simpa [Fintype.card_coe,hc]
-    apply hE.2.2 _ hsub (hS.map emb)
+    apply hE.2.2 _ hsub (Finset.Nonempty.map hS)
     rw [Finset.sum_map]
     funext x
     have h := congrFun he (coordAssignment L x)
@@ -197,7 +209,7 @@ theorem actual_anchored_circuit_sites {I K : Type*} [Fintype I] [DecidableEq I]
     apply hproper S hS
     intro he
     rw [he] at hSD
-    exact hDproper (Finset.eq_univ_of_univ_subset hSD)
+    exact hDproper (Finset.Subset.antisymm (Finset.subset_univ D) hSD)
   have hEcard : 1<Fintype.card E := by
     rw [Fintype.card_coe]
     have h := Finset.card_lt_card hBE

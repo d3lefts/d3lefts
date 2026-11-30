@@ -113,7 +113,7 @@ theorem tensorOn_rank_strict (f : I → J → K → F2)
   by_contra! h
   have hmono := tensor_rank_mono (tensorOn f S) (fun i => f i j) (fun i => hb i j)
   have heq := le_antisymm h hmono
-  obtain ⟨a,_,b,_,hne⟩ := (Finset.mem_filter.mp hv).2
+  obtain ⟨a,_,b,_,hne⟩ := (Nightfall.TensorCharacterV21.mem_varying_iff f univ j).mp hv
   let B := (univ : Finset I).filter (fun i => f i j = f a j)
   have hB : B.Nonempty := ⟨a,by simp [B]⟩
   have hproper : B ≠ univ := by
@@ -175,7 +175,7 @@ theorem tensorOn_rank_gain (f : I → J → K → F2) (hb : ∀ i j,f i j≠0)
         exact hprev.trans (tensor_rank_mono _ _ (fun i => hb i j))
   have hh := h (univ \ S) (Finset.disjoint_left.mpr
     (fun i hi hs => (Finset.mem_sdiff.mp hi).2 hs))
-  have h1 : S ∪ (univ \ S) = (univ : Finset J) := by ext i; simp; tauto
+  have h1 : S ∪ (univ \ S) = (univ : Finset J) := by ext i; simp <;> tauto
   have h2 : (univ \ S) ∩ V = V \ S := by ext i; simp; tauto
   rwa [h1,h2] at hh
 

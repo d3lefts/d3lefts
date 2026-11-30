@@ -11,12 +11,12 @@ noncomputable section
 
 /-- The actual pushforward of the uniform secret law, not an arbitrary
 distribution assumed to have the required risk. -/
-def tensorLaw {I P : Type*} [Fintype P] (g : I → P → F2) (x : I → Bool) : ℝ := by
+def tensorLaw {I P : Type*} [Fintype P] [DecidableEq P] (g : I → P → F2) (x : I → Bool) : ℝ := by
   classical
   exact ∑ s : P → F2, if secretSigns g s = x then
     1 / (Fintype.card (P → F2) : ℝ) else 0
 
-theorem tensorLaw_nonneg {I P : Type*} [Fintype P] (g : I → P → F2) (x : I → Bool) :
+theorem tensorLaw_nonneg {I P : Type*} [Fintype P] [DecidableEq P] (g : I → P → F2) (x : I → Bool) :
     0 ≤ tensorLaw g x := by
   classical
   unfold tensorLaw
@@ -24,7 +24,7 @@ theorem tensorLaw_nonneg {I P : Type*} [Fintype P] (g : I → P → F2) (x : I �
   intro s _
   split_ifs <;> positivity
 
-theorem tensorLaw_expect {I P : Type*} [Fintype I] [Fintype P]
+theorem tensorLaw_expect {I P : Type*} [Fintype I] [DecidableEq I] [Fintype P] [DecidableEq P]
     (g : I → P → F2) (h : (I → Bool) → ℝ) :
     (∑ x, tensorLaw g x * h x) =
       (∑ s : P → F2, h (secretSigns g s)) / (Fintype.card (P → F2) : ℝ) := by
@@ -40,7 +40,7 @@ theorem tensorLaw_expect {I P : Type*} [Fintype I] [Fintype P]
     simp [Ne.symm hx]
   · simp
 
-theorem tensorLaw_total {I P : Type*} [Fintype I] [Fintype P] (g : I → P → F2) :
+theorem tensorLaw_total {I P : Type*} [Fintype I] [DecidableEq I] [Fintype P] [DecidableEq P] (g : I → P → F2) :
     ∑ x, tensorLaw g x = 1 := by
   classical
   have h := tensorLaw_expect g (fun _ => (1:ℝ))
@@ -83,8 +83,9 @@ theorem tensor_loss_transfer_of_fiber {I K : Type*} [Fintype I] [LinearOrder I]
     unfold risk
     change (∑ x, tensorLaw (prefixTensor f L) x *
       (ambientEval x c - ambientEval x a)^2) ≤ r
-    rw [tensorLaw_expect]
-    exact (div_le_iff₀ (by positivity)).mpr (by simpa [mul_comm] using hR)
+    rw [tensorLaw_expect (prefixTensor f L) (fun x => (ambientEval x c - ambientEval x a)^2)]
+    have hN : 0 < (Fintype.card (Coord K L → F2) : ℝ) := by positivity
+    exact (div_le_iff₀ hN).mpr (by simpa [mul_comm] using hR)
   have hW : 0 ≤ Wt d (Qn K) L :=
     (show (0:ℝ) ≤ 1 by norm_num).trans (Wabs_ge_one _ _ (Aop_nonneg d (Qn K) L))
   have h := polynomial_loss_transfer mu nu (fun x => ambientEval x c)
@@ -94,7 +95,7 @@ theorem tensor_loss_transfer_of_fiber {I K : Type*} [Fintype I] [LinearOrder I]
   refine ⟨J,hJ,fun x => clip (ambientEval x a),fun x =>
     Nightfall.TensorCharacterV21.clip_range _,?_,h⟩
   intro x y hxy
-  rw [hdep x y hxy]
+  exact congrArg clip (hdep x y hxy)
 
 /-- The norm penalty has the manuscript's polynomial exponent. -/
 theorem transfer_penalty_poly (Q d : ℕ) :

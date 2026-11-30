@@ -55,8 +55,6 @@ theorem heavy_list_cap (C : Finset (I → Bool)) (D t b r : ℕ) (ht : 2*t<D)
         mul_le_mul_of_nonneg_left hH (by positivity)
       _ = _ := by ring
   unfold listCap
-  rw [Nat.cast_min]
-  push_cast
   apply min_le_min le_rfl
   rw [← Real.rpow_natCast]
   exact Real.rpow_le_rpow_of_exponent_le (by norm_num) he
@@ -90,7 +88,8 @@ theorem robust_representation_obstruction (C : Finset (I → Bool)) (hC : 2≤C.
   have hΛ : 1≤Λ := listCap_ge_one _ _ _ _ _ _ (by omega) ht
   have hΛn : 1≤Λn := by
     apply le_min (by exact_mod_cast (show 1≤C.card by omega))
-    exact_mod_cast (show 1≤(2:ℕ)^(r*(heavy L D t).card) from by positivity)
+    have hn : 0<(2:ℕ)^(r*(heavy L D t).card) := by positivity
+    exact_mod_cast (show 1≤(2:ℕ)^(r*(heavy L D t).card) by omega)
   have hΛle : Λn≤Λ := by
     have h := heavy_list_cap C D t b r ht L hL
     simpa [Λ,Λn,Nat.cast_min] using h
@@ -111,7 +110,7 @@ theorem robust_representation_obstruction (C : Finset (I → Bool)) (hC : 2≤C.
       H ν-∑ j,w j*H (prodMass (p j)) ∧
       (1-2*eta)*(C.card:ℝ)≤(Fintype.card (Fin n):ℝ)*Λn at h
     refine ⟨(max_le_max le_rfl ?_).trans h.1,?_⟩
-    · have hh := mul_le_mul_of_nonneg_left (sub_le_sub_left hlog _) hpos
+    · have hh := mul_le_mul_of_nonneg_left (sub_le_sub_left hlog (Real.log (C.card:ℝ))) hpos
       linarith
     · apply (div_le_iff₀ (by linarith : 0<Λ)).mpr
       have hc := h.2
@@ -135,8 +134,7 @@ theorem robust_representation_obstruction (C : Finset (I → Bool)) (hC : 2≤C.
   · rw [Real.log_div hM.ne' (by linarith : Λ≠0)]
     have he : ((1-2*eta)*((Real.log (C.card:ℝ)-Real.log Λ)/Real.log 2)-1)*Real.log 2 =
         (1-2*eta)*(Real.log (C.card:ℝ)-Real.log Λ)-Real.log 2 := by
-      field_simp
-      ring
+      field_simp <;> ring
     rw [he]
     exact (le_max_right _ _).trans hinfo
 
