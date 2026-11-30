@@ -1,0 +1,85 @@
+name: Shuffle exact N5 terminal assembly
+on:
+  pull_request:
+    branches: [nightfall/shuffle-final-bridges]
+    paths:
+      - 'research/nightfall/formalization/shuffle/ShuffleN5Exact.lean'
+      - '.github/workflows/shuffle-n5-exact.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: shuffle-n5-exact-assembly
+  cancel-in-progress: false
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Recover exact certified inputs only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p n5-exact-receipt "$RUNNER_TEMP/n5-exact-objects" "$RUNNER_TEMP/n5-exact-archives"
+          cd "$RUNNER_TEMP/n5-exact-archives"
+          # Wait only for the existing lower-bound job, never start or rerun it.
+          for i in $(seq 1 140); do
+            gh api /repos/d3lefts/d3lefts/actions/jobs/141676161860 > lower-job.json
+            test "$(jq -r .run_id lower-job.json)" = 46367396799
+            status="$(jq -r .status lower-job.json)"
+            if [ "$status" = completed ]; then
+              test "$(jq -r .conclusion lower-job.json)" = success
+              break
+            fi
+            sleep 30
+          done
+          test "$(jq -r .conclusion lower-job.json)" = success
+          gh api /repos/d3lefts/d3lefts/actions/runs/46367396799/artifacts > lower-artifacts.json
+          jq -e '[.artifacts[] | select(.name=="shuffle-concrete-lower-k5" and .expired==false)] | length==1' lower-artifacts.json
+          lower="$(jq -r '.artifacts[]|select(.name=="shuffle-concrete-lower-k5")|.id' lower-artifacts.json)"
+          digest="$(jq -r '.artifacts[]|select(.name=="shuffle-concrete-lower-k5")|.digest' lower-artifacts.json)"
+          test "$(jq -r '.artifacts[]|select(.name=="shuffle-concrete-lower-k5")|.workflow_run.head_sha' lower-artifacts.json)" = 9453c20bd7413e0ae51bcc1c982ad8a9da2b0905
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          gh api "/repos/d3lefts/d3lefts/actions/artifacts/$lower/zip" > lower.zip
+          echo "${digest#sha256:}  lower.zip" | sha256sum -c -
+          gh api /repos/d3lefts/d3lefts/actions/artifacts/15355106679/zip > upper.zip
+          echo '8601c8ffe15a2deec68c28b457793895172af8ff3608a949d3d5975bbf937f26  upper.zip' | sha256sum -c -
+          unzip -q upper.zip -d upper
+          unzip -q lower.zip -d lower
+          find upper -name '*.olean' -type f -exec cp '{}' "$RUNNER_TEMP/n5-exact-objects/" \;
+          find lower -name 'Lower*.olean' -type f -exec cp '{}' "$RUNNER_TEMP/n5-exact-objects/" \;
+          test -s "$RUNNER_TEMP/n5-exact-objects/BoundedTerminal.olean"
+          test -s "$RUNNER_TEMP/n5-exact-objects/LowerTerminal5.olean"
+          cp lower-job.json lower-artifacts.json "$GITHUB_WORKSPACE/n5-exact-receipt/"
+          sha256sum upper.zip lower.zip > "$GITHUB_WORKSPACE/n5-exact-receipt/archives.sha256"
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Verify new exact theorem without replaying either bound
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$RUNNER_TEMP/n5-exact-objects"
+          lean -o n5-exact-receipt/ShuffleN5Exact.olean research/nightfall/formalization/shuffle/ShuffleN5Exact.lean 2>&1 | tee n5-exact-receipt/exact.log
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('n5-exact-receipt/exact.log').read_text()
+          m=re.search(r"'Nightfall\.Shuffle\.N5_exact' depends on axioms: \[([^\]]*)\]",s)
+          assert m is not None,s
+          assert set(x.strip() for x in m.group(1).split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'},s
+          PY
+          sha256sum lean-toolchain research/nightfall/formalization/shuffle/ShuffleN5Exact.lean > n5-exact-receipt/source.sha256
+          git rev-parse HEAD > n5-exact-receipt/commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-n5-exact-terminal
+          path: n5-exact-receipt/
