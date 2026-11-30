@@ -71,7 +71,7 @@ theorem Kbound_poly (Q d : ℕ) (hd : 1 ≤ d) :
           _ ≤ L^e := by exact_mod_cast (pow_le_pow_right₀ hLr hj')
       _ ≤ (e+1)*(L^e*((d+1)*B^d)) := by
         rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-        exact Nat.mul_le_mul_right _ (by omega)
+        exact Nat.mul_le_mul_right _ (Nat.succ_le_succ (min_le_right L e))
       _ = _ := by ring
   have hLp : 0 < L := by omega
   have hpowp : 0 < L^e := by positivity
@@ -114,8 +114,9 @@ theorem general_query_numerator_poly (Q d : ℕ) (hd : 1 ≤ d) :
   have hW : 0 ≤ Wt d Q L :=
     (show (0 : ℝ) ≤ 1 by norm_num).trans (Wabs_ge_one _ _ (Aop_nonneg d Q L))
   have hH : a*Wt d Q L ≤ (a*Cw)*(L : ℝ)^(d-2) := by
-    rw [mul_assoc]
-    exact mul_le_mul_of_nonneg_left (hw L hL) ha
+    calc
+      a*Wt d Q L ≤ a*(Cw*(L : ℝ)^(d-2)) := mul_le_mul_of_nonneg_left (hw L hL) ha
+      _ = _ := by ring
   change (Kbound L Q d : ℝ)*(a*Wt d Q L)^2 ≤ _
   calc
     _ ≤ (Ck*(L : ℝ)^(2*d-2))*((a*Cw)*(L : ℝ)^(d-2))^2 :=
