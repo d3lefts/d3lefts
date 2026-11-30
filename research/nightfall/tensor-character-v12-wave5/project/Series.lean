@@ -63,7 +63,6 @@ theorem graded_product_squareCoeff {I : Type*} [DecidableEq I]
     have h := Finset.card_sdiff_add_card_eq_card hsub
     omega
   rw [Finset.sum_eq_single (U.card,(S \ U).card)]
-  · rfl
   · intro z hz hne
     have hz' := Finset.mem_antidiagonal.mp hz
     by_cases hp : z.1 = U.card
