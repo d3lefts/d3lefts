@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 import nightfall_e2e as e
+from nightfall_source_replay import dependency_order
 
 U = {"id": "wave-1", "directory": "research/nightfall/unit", "declarations": ["Example.theorem"], "inputs": ["lean-toolchain"]}
 D = {"schema": "nightfall-e2e/v1", "manuscript": "example", "units": [U]}
@@ -483,6 +484,19 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual([u["id"] for u in state["blocked"]],["second"])
         with patch.object(e,"coverage_result",return_value={"complete":False,"missing":[{"id":"second"}]}):
             self.assertEqual(e.close(Fake(),state,5)["status"],"incomplete")
+
+    def test_source_runner_recovers_transitive_imports_and_ignores_comments(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "Core.lean").write_text("import Mathlib\n")
+            (root / "Middle.lean").write_text("import Core\n")
+            (root / "Terminal.lean").write_text("/- /- nested -/\nimport Ghost\n-/\nimport Middle\n-- import Ghost\n")
+            (root / "Ghost.lean").write_text("import Terminal\n")
+            self.assertEqual(dependency_order(root, ["Terminal", "Core"]),
+                             ["Core", "Middle", "Terminal"])
+            (root / "Core.lean").write_text("import Terminal\n")
+            with self.assertRaisesRegex(ValueError, "Cyclic"):
+                dependency_order(root, ["Terminal"])
 
     def test_source_only_manifest(self):
         unit = dict(U, modules=["A", "B.Terminal"])
