@@ -28,7 +28,7 @@ theorem signed_block_bound (a M : ℝ) (d : ℕ) (p n : ℝ)
     (hn : |n| ≤ 2*(d:ℝ)^2*M) :
     |(a/2)*(p-n)| ≤ 2*(d:ℝ)^2*a*M := by
   rw [abs_mul,abs_of_nonneg (by linarith : 0 ≤ a/2)]
-  have h := abs_sub_le p n 0
+  have h := abs_sub_le p 0 n
   have h' : |p-n| ≤ 4*(d:ℝ)^2*M := by
     simp [abs_neg] at h
     linarith

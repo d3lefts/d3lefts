@@ -42,7 +42,8 @@ theorem log_mul {R : Type*} [CommRing R] [Algebra ℚ R]
     obtain ⟨u,hu⟩ := hu
     rw [← hu] at he
     have he' := congrArg (fun z : PowerSeries R => z*(↑u⁻¹ : PowerSeries R)) he
-    simpa [mul_assoc, hu] using he'
+    rw [← hu]
+    simpa [mul_assoc] using he'
   · simp [PowerSeries.constantCoeff_logOf hf, PowerSeries.constantCoeff_logOf hg,
       PowerSeries.constantCoeff_logOf hfg]
 
