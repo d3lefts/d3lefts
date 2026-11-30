@@ -141,11 +141,12 @@ theorem countLess_erase (xs : List Nat) (x j : Nat) (hj : j<xs.length) :
   | nil => simp at hj
   | cons a as ih =>
     cases j with
-    | zero => simp [eraseAt,atNat,countLess,Nat.add_comm]
+    | zero =>
+      by_cases ha : a<x <;> simp [eraseAt,atNat,countLess,ha]
     | succ j =>
       have h := ih j (by simpa using hj)
-      simp only [eraseAt,atNat,countLess]
-      omega
+      by_cases ha : a<x <;> by_cases hb : atNat as j<x <;>
+        simp [eraseAt,atNat,countLess,ha,hb] at h ⊢ <;> omega
 
 def extendCodes (x len cnt : Nat) : List Nat → List Nat → List Nat
   | y::ys,d::ds =>
