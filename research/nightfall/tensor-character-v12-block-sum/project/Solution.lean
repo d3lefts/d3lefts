@@ -250,6 +250,7 @@ theorem actual_cube_block_bound {I B : Type*}
       intro y _
       congr 1
       congr 1
+      congr 1
       funext i
       by_cases he : block i = b <;> simp [replaceBlock,he]
     _ ≤ _ := h'
