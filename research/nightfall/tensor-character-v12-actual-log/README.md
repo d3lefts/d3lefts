@@ -1,0 +1,2 @@
+# Actual independence-indicator logarithm support
+Derive factorization of the genuine primitive support indicator from disjoint binary row spans, rational Möbius multiplicativity via exact disjoint powerset bijection, and instantiate the previously accepted logarithm-support theorem on the actual weights. Also show the primitive-restriction weight series equals one. The partition-exponential reconstruction and magnitude bound remain separate.

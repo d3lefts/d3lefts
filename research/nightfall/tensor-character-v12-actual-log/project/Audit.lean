@@ -1,0 +1,11 @@
+import Solution
+#print axioms Nightfall.TensorCharacterV12.ActualLog.rowSpan_mono
+#print axioms Nightfall.TensorCharacterV12.ActualLog.primitive_union_iff
+#print axioms Nightfall.TensorCharacterV12.ActualLog.indicator_factor
+#print axioms Nightfall.TensorCharacterV12.ActualLog.mobius_disjoint_factor
+#print axioms Nightfall.TensorCharacterV12.ActualLog.weight_factor
+#print axioms Nightfall.TensorCharacterV12.ActualLog.weight_empty
+#print axioms Nightfall.TensorCharacterV12.ActualLog.actual_log_disconnected
+#print axioms Nightfall.TensorCharacterV12.ActualLog.mobiusQ_const_one
+#print axioms Nightfall.TensorCharacterV12.ActualLog.weight_primitive_zero
+#print axioms Nightfall.TensorCharacterV12.ActualLog.primitive_series_one

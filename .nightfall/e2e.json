@@ -259,6 +259,24 @@
         "Nightfall.TensorCharacterV12.ActualBlockSum.actual_cube_block_bound"
       ],
       "legacy": []
+    },
+    {
+      "id": "actual-log",
+      "directory": "research/nightfall/tensor-character-v12-actual-log",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV12.ActualLog.rowSpan_mono",
+        "Nightfall.TensorCharacterV12.ActualLog.primitive_union_iff",
+        "Nightfall.TensorCharacterV12.ActualLog.indicator_factor",
+        "Nightfall.TensorCharacterV12.ActualLog.mobius_disjoint_factor",
+        "Nightfall.TensorCharacterV12.ActualLog.weight_factor",
+        "Nightfall.TensorCharacterV12.ActualLog.weight_empty",
+        "Nightfall.TensorCharacterV12.ActualLog.actual_log_disconnected",
+        "Nightfall.TensorCharacterV12.ActualLog.mobiusQ_const_one",
+        "Nightfall.TensorCharacterV12.ActualLog.weight_primitive_zero",
+        "Nightfall.TensorCharacterV12.ActualLog.primitive_series_one"
+      ],
+      "legacy": []
     }
   ]
 }
