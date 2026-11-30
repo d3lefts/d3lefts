@@ -1,0 +1,102 @@
+{
+  "schema": "nightfall-lean-verification-receipt/v1",
+  "manuscript_sha256": "c1c112f211dbe3df4b1e9bcffd0853fe35cfb8651c14a0af5f207b506a26bdbb",
+  "scope": "wave 1 selected endpoints only; not e2e",
+  "status": "verified from hosted CI logs",
+  "commit": "fd97923c5a207e0a5ee05a678050595ae036e7ec",
+  "run_id": 46368249944,
+  "job_id": 141678858725,
+  "run_url": "https://github.com/d3lefts/d3lefts/actions/runs/46368249944",
+  "fingerprint": {
+    "files": {
+      "README.md": "9cabea6da5318460e9348b92c7d669281087b9a73f0c2c73c664b0396069ac25",
+      "fingerprint.py": "afeeb70fd4a7ee07a8c084a385c50688fe0233e5669d5dc708f151698739a7da",
+      "project/Bounds.lean": "6a68900d882561dab43f8228f6870f8df015e5ebd2b6879b14807bc2d0fa3e6b",
+      "project/Challenge.lean": "d0443010b6e4bfa90a1c2bb47feb0e7cec8395ef895749fa3a223beebdf38354",
+      "project/Deletion.lean": "3ddd7d8739be4ee953c83a1fc34ee53ccb735733318bf7b620baddf98ac26b7d",
+      "project/Models.lean": "3cb049ea3ea6a244a1373224919259e8040dccf1da14032e27e75084f958094b",
+      "project/Solution.lean": "b5d47979c42d8b7e9a362ce4e90b62822670c3a03efe0d229836e2903d16ad3f",
+      "project/Truncation.lean": "3560de653fe1d003c5ccbb47cb5a6a0ac6ec03a7a98fc52756ac0ac4bda4ffa6",
+      "project/comparator.json": "f010d0a6614264c95d0d0ac9438ca4b223c686003b00e777c8d38519f2c32c1b",
+      "project/lake-manifest.json": "33aaa514dfcd75a6aa6fd76e10cbe70d00cecd7b88d894ab6439581d64507e83",
+      "project/lakefile.toml": "a6b8f55ca14f222eebaee1e15a6b7823af0ea6d002ce4d2746fce2a216beea2b",
+      "project/lean-toolchain": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "release-lock.json": "79a42b0dec06ff15c039652c63f1df5de98bb705a6a7dc37a5752966b3b454ae",
+      "run.sh": "6385c9d6c55266337fb33c7bd5432410029c94c43d874058ff8e0a9d7c1473a0",
+      "verify-deps.py": "8f0952a7d62bd4136a71ab08e59dbc169cf6bb5e613951874ee4d97d3f9823e9"
+    },
+    "schema": "nightfall-input-fingerprint/v1",
+    "sha256": "cd84c40ad17aaf21ac34ec885cbcf3a26b2d172c9d197587b9008f778f054140"
+  },
+  "config": {
+    "challenge_module": "Challenge",
+    "solution_module": "Solution",
+    "theorem_names": [
+      "Nightfall.TensorCharacterV12.frequency_delete",
+      "Nightfall.TensorCharacterV12.primitive_subsupport",
+      "Nightfall.TensorCharacterV12.selector_disjoint",
+      "Nightfall.TensorCharacterV12.color_disjoint",
+      "Nightfall.TensorCharacterV12.exponent_closed",
+      "Nightfall.TensorCharacterV12.exponent_table",
+      "Nightfall.TensorCharacterV12.norm_recurrence_step",
+      "Nightfall.TensorCharacterV12.stochastic_row_split",
+      "Nightfall.TensorCharacterV12.threshold_card",
+      "Nightfall.TensorCharacterV12.threshold_energy",
+      "Nightfall.TensorCharacterV12.fiber_energy",
+      "Nightfall.TensorCharacterV12.threshold_fiber_budget"
+    ],
+    "definition_names": [],
+    "permitted_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "lean": {
+    "version": "4.36.0-rc2",
+    "commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+    "release_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b"
+  },
+  "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520",
+  "kernel_modes": [
+    "Lean paranoid",
+    "lean4lean",
+    "nanoda",
+    "con-leche",
+    "con-ron",
+    "Lean default"
+  ],
+  "timing_seconds": {
+    "cold": 12.79,
+    "warm": 2.24,
+    "standard": 4.71,
+    "paranoid": 54.98,
+    "resolve": 26.47,
+    "selective_cache": 29.5
+  },
+  "external_verified_declarations": {
+    "con-leche": 12051,
+    "con-ron": 12051
+  },
+  "limitations": [
+    "Challenge statements authored in same research effort; independent semantic review not yet obtained",
+    "No full-manuscript theorem claims",
+    "No archived standalone exports; this receipt preserves log-derived evidence, not a portable proof artifact"
+  ],
+  "log_excerpt": [
+    "2026-11-30T06:44:25.8534145Z Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Nightfall.TensorCharacterV12.frequency_delete, Nightfall.TensorCharacterV12.primitive_subsupport, Nightfall.TensorCharacterV12.selector_disjoint, Nightfall.TensorCharacterV12.color_disjoint, Nightfall.TensorCharacterV12.exponent_closed, Nightfall.TensorCharacterV12.exponent_table, Nightfall.TensorCharacterV12.norm_recurrence_step, Nightfall.TensorCharacterV12.stochastic_row_split, Nightfall.TensorCharacterV12.threshold_card, Nightfall.TensorCharacterV12.threshold_energy, Nightfall.TensorCharacterV12.fiber_energy, Nightfall.TensorCharacterV12.threshold_fiber_budget, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge",
+    "2026-11-30T06:44:34.3707898Z Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Nightfall.TensorCharacterV12.frequency_delete, Nightfall.TensorCharacterV12.primitive_subsupport, Nightfall.TensorCharacterV12.selector_disjoint, Nightfall.TensorCharacterV12.color_disjoint, Nightfall.TensorCharacterV12.exponent_closed, Nightfall.TensorCharacterV12.exponent_table, Nightfall.TensorCharacterV12.norm_recurrence_step, Nightfall.TensorCharacterV12.stochastic_row_split, Nightfall.TensorCharacterV12.threshold_card, Nightfall.TensorCharacterV12.threshold_energy, Nightfall.TensorCharacterV12.fiber_energy, Nightfall.TensorCharacterV12.threshold_fiber_budget, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution",
+    "2026-11-30T06:44:41.3418316Z Lean paranoid kernel accepts the solution",
+    "2026-11-30T06:44:48.4644262Z lean4lean kernel accepts the solution",
+    "2026-11-30T06:44:49.9149755Z nanoda kernel accepts the solution",
+    "2026-11-30T06:44:57.6592660Z con-leche: accepted 12051 declarations (--verified)",
+    "2026-11-30T06:44:57.6647740Z con-leche kernel accepts the solution",
+    "2026-11-30T06:45:07.2863951Z con-ron: accepted 12051 declarations (--verified)",
+    "2026-11-30T06:45:07.3910515Z con-ron kernel accepts the solution",
+    "2026-11-30T06:45:13.1787853Z Lean default kernel accepts the solution",
+    "2026-11-30T06:45:13.1788276Z Your solution is okay!",
+    "2026-11-30T06:45:13.1847786Z Your solution is okay!",
+    "2026-11-30T06:45:13.1861028Z Lean paranoid kernel accepts the solution",
+    "2026-11-30T06:45:13.1873428Z lean4lean kernel accepts the solution"
+  ]
+}
