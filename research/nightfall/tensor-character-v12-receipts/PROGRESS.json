@@ -1,0 +1,57 @@
+{
+  "schema": "nightfall-manuscript-certification-progress/v1",
+  "manuscript": "Tensor Character v1.2",
+  "sha256": "c1c112f211dbe3df4b1e9bcffd0853fe35cfb8651c14a0af5f207b506a26bdbb",
+  "status": "partial; not E2E",
+  "accepted_endpoint_count": 47,
+  "accepted": [
+    {
+      "wave": 1,
+      "count": 12,
+      "run": 46368249944
+    },
+    {
+      "wave": 2,
+      "count": 10,
+      "run": 46370082474
+    },
+    {
+      "wave": 3,
+      "count": 15,
+      "run": 46372704648
+    },
+    {
+      "wave": 4,
+      "count": 10,
+      "run": 46373837138
+    }
+  ],
+  "pending": [
+    {
+      "wave": 5,
+      "count": 12,
+      "prior_failed_run": 46374449387,
+      "patch": "752ea4be8df8597fbe4111c013618ad64529c621"
+    },
+    {
+      "wave": 6,
+      "count": 12,
+      "prior_failed_run": 46374384573,
+      "patch": "752ea4be8df8597fbe4111c013618ad64529c621"
+    }
+  ],
+  "remaining": [
+    "connect relation-split locality to rank-additive matroid connectivity and abstract pure tensor model",
+    "derive squarefree log/exp partition coefficients, support cancellation and coefficient bounds",
+    "construct actual selector and deletion operators and discharge localized color-separated norm estimates",
+    "prove general and small-degree fiber counts including rank-four tail rigidity and minimum-reference argument",
+    "complete cube root influence and actual character Parseval and query estimator composition with floor and fallback",
+    "link acceptance polynomial and distribution-transfer corollaries to actual model",
+    "robust Wyner list/entropy theorem and exact tensor-code separation composition"
+  ],
+  "existing_dependency_candidates": [
+    "Paper VI code_exact_parameters (verify receipt and match exact model)",
+    "existing finite circuit peeling and additive character Parseval modules (verify receipts and match exact model)"
+  ],
+  "scope_note": "Accepted comparator endpoints include conditional lemmas; count does not measure percentage of manuscript certified. No independent semantic review of challenge statements yet. No change to active toolchain or production branch."
+}
