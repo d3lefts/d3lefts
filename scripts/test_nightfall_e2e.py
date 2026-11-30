@@ -9,6 +9,11 @@ import nightfall_e2e as e
 
 U = {"id": "wave-1", "directory": "research/nightfall/unit", "declarations": ["Example.theorem"], "inputs": ["lean-toolchain"]}
 D = {"schema": "nightfall-e2e/v1", "manuscript": "example", "units": [U]}
+
+def coverage_for(units):
+    return {"baseline_commit":"b"*40,"baseline_sha256":"c"*64,"path":"example.json",
+            "manuscript_sha256":"d"*64,"review_reference":"review",
+            "obligations":[{"id":u["id"],"location":u["id"],"declarations":u["declarations"]} for u in units]}
 GOOD = {"name": "certify wave-1", "conclusion": "success", "steps": [{"name": "Replay", "conclusion": "success"}]}
 
 class ControllerTests(unittest.TestCase):
@@ -89,7 +94,7 @@ class ControllerTests(unittest.TestCase):
 
     def test_planner_reuses_partial_success_and_invalidates_changed_input(self):
         current, old = "a"*40, "b"*40
-        unit2 = dict(U, id="wave-2")
+        unit2 = dict(U, id="wave-2", declarations=["Example.second"])
         doc = dict(D, units=[U, unit2])
         class Fake:
             repo = "owner/repo"
@@ -103,14 +108,18 @@ class ControllerTests(unittest.TestCase):
                 return [dict(GOOD, id=123, html_url="https://example.invalid/job/123"),
                         dict(GOOD, name="certify wave-2", conclusion="failure", id=124)]
         import json
-        with patch.object(e, "fingerprint", return_value={"unit": "hash"}), \
+        with patch.object(e, "load_coverage", return_value=coverage_for(doc["units"])), \
+             patch.object(e, "job_evidence", return_value=True), \
+             patch.object(e, "fingerprint", return_value={"unit": "hash"}), \
              patch.object(e.Path, "is_file", return_value=True), \
              patch.object(e, "git", return_value=json.dumps(doc)), \
              patch.object(e, "same_inputs", return_value=True):
             r = e.plan(Fake(), doc, current, 5)
             self.assertEqual([v["id"] for v in r["reused"]], ["wave-1"])
             self.assertEqual([v["id"] for v in r["pending"]], ["wave-2"])
-        with patch.object(e, "fingerprint", return_value={"unit": "hash"}), \
+        with patch.object(e, "load_coverage", return_value=coverage_for(doc["units"])), \
+             patch.object(e, "job_evidence", return_value=True), \
+             patch.object(e, "fingerprint", return_value={"unit": "hash"}), \
              patch.object(e.Path, "is_file", return_value=True), \
              patch.object(e, "same_inputs", return_value=False):
             r = e.plan(Fake(), doc, current, 5)
@@ -135,13 +144,17 @@ class ControllerTests(unittest.TestCase):
             def jobs(self, run):
                 return [{"name": "new-endpoints", "id": 91, "html_url": "https://example.invalid/job/91",
                          "conclusion": "success", "steps": [{"name": "Compare", "conclusion": "success"}]}]
-        with patch.object(e, "fingerprint", return_value={"unit": "hash"}), \
+        with patch.object(e, "load_coverage", return_value=coverage_for(doc["units"])), \
+             patch.object(e, "job_evidence", return_value=True), \
+             patch.object(e, "fingerprint", return_value={"unit": "hash"}), \
              patch.object(e.Path, "is_file", return_value=True), \
              patch.object(e, "same_inputs", return_value=True):
             r = e.plan(Fake(), doc, current, 5)
             self.assertEqual(r["pending"], [])
             self.assertEqual(r["reused"][0]["run"], 9)
-        with patch.object(e, "fingerprint", return_value={"unit": "hash"}), \
+        with patch.object(e, "load_coverage", return_value=coverage_for(doc["units"])), \
+             patch.object(e, "job_evidence", return_value=True), \
+             patch.object(e, "fingerprint", return_value={"unit": "hash"}), \
              patch.object(e.Path, "is_file", return_value=True), \
              patch.object(e, "same_inputs", return_value=False):
             r = e.plan(Fake(), doc, current, 5)
@@ -331,6 +344,77 @@ class ControllerTests(unittest.TestCase):
             self.assertEqual(e.close(Fake(),state,5)["status"],"manuscript-e2e-certified")
         with patch.object(e,"verify_archive",return_value=([],[{"job":7,"error":"missing"}])):
             self.assertEqual(e.close(Fake(),state,5)["status"],"incomplete")
+
+
+    def test_receipt_first_returns_without_history_or_replay_for_complete_manuscript(self):
+        class Fake:
+            repo = "owner/repo"
+            def get(self, suffix):
+                if suffix != "/actions/runs/5":
+                    raise AssertionError("unnecessary history or source query: "+suffix)
+                return {"id":5,"head_repository":{"full_name":self.repo},"head_sha":"a"*40,
+                        "event":"push","path":e.WORKFLOW}
+        contract = dict(coverage_for([U]), archived_receipts=[{"job":7}])
+        rec = {"job":7,"archived":True,"declarations":U["declarations"]}
+        with patch.object(e,"load_coverage",return_value=contract), \
+             patch.object(e,"verify_archive",return_value=([rec],[])), \
+             patch.object(e,"expand_units",side_effect=AssertionError("do not plan new compilation")):
+            state = e.plan(Fake(),dict(D,units=[]),"a"*40,5)
+        self.assertEqual(state["pending"],[])
+        self.assertEqual(state["blocked"],[])
+        self.assertEqual(state["reused"],[rec])
+
+    def test_receipt_first_refuses_unmapped_subset_before_lean(self):
+        class Fake:
+            repo = "owner/repo"
+            def get(self, suffix):
+                if suffix != "/actions/runs/5":
+                    raise AssertionError("no history or proof jobs before complete mapping")
+                return {"id":5,"head_repository":{"full_name":self.repo},"head_sha":"a"*40,
+                        "event":"push","path":e.WORKFLOW}
+        second = dict(U,id="second",declarations=["Example.other"])
+        for contract in ({"error":"missing canonical inventory"}, coverage_for([U,second])):
+            with patch.object(e,"load_coverage",return_value=contract):
+                state=e.plan(Fake(),D,"a"*40,5)
+            self.assertEqual(state["pending"],[])
+            self.assertTrue(state["blocked"])
+
+    def test_planner_rejects_green_without_named_evidence_and_ignores_unrelated_units(self):
+        current, old = "a"*40, "b"*40
+        unrelated = dict(U,id="unrelated",declarations=["Example.unrelated"])
+        doc = dict(D,units=[U,unrelated])
+        class Fake:
+            repo="owner/repo"
+            def get(self,suffix):
+                base={"head_repository":{"full_name":self.repo},"event":"push","path":e.WORKFLOW,
+                      "workflow_id":77,"head_branch":"nightfall/e2e-example"}
+                if suffix=="/actions/runs/5":
+                    return dict(base,id=5,head_sha=current,status="in_progress")
+                return {"workflow_runs":[dict(base,id=4,head_sha=old,status="completed")]}
+            def jobs(self,run):
+                return [dict(GOOD,id=123,html_url="https://example.invalid/job/123")]
+        import json
+        with patch.object(e,"load_coverage",return_value=coverage_for([U])), \
+             patch.object(e,"fingerprint",return_value={"unit":"hash"}), \
+             patch.object(e.Path,"is_file",return_value=True), \
+             patch.object(e,"git",return_value=json.dumps(doc)), \
+             patch.object(e,"same_inputs",return_value=True), \
+             patch.object(e,"job_evidence",return_value=False):
+            state=e.plan(Fake(),doc,current,5)
+        self.assertEqual(state["reused"],[])
+        self.assertEqual([u["id"] for u in state["pending"]],["wave-1"])
+
+    def test_history_search_pages_beyond_first_hundred(self):
+        class Fake:
+            def get(self,suffix):
+                if "page=1" in suffix:
+                    return {"workflow_runs":[{"id":i} for i in range(100)]}
+                if "page=2" in suffix:
+                    return {"workflow_runs":[{"id":901}]}
+                raise AssertionError(suffix)
+        rows=list(e.workflow_history(Fake(),{"workflow_id":7,"head_branch":"test"}))
+        self.assertEqual(len(rows),101)
+        self.assertEqual(rows[-1]["id"],901)
 
 if __name__ == "__main__":
     unittest.main()
