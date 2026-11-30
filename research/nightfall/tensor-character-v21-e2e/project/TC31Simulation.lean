@@ -14,7 +14,8 @@ open Nightfall.TensorCharacterV12.FiberCount (primitiveFiber)
 noncomputable section
 set_option maxHeartbeats 30000000
 
-variable {I P : Type*} [Fintype I] [LinearOrder I] [Fintype P] [DecidableEq P]
+section FiberMaximum
+variable {I P : Type*} [Fintype I] [DecidableEq I] [Fintype P] [DecidableEq P]
 
 def fiberMaximum (g : I → P → F2) (d : ℕ) : ℕ :=
   univ.sup (fun z : P → F2 => (primitiveFiber g d z).card)
@@ -34,6 +35,10 @@ theorem fiberMaximum_ge_one (g : I → P → F2) (d : ℕ) :
 theorem fiber_le_maximum (g : I → P → F2) (d : ℕ) (z : P → F2) :
     (primitiveFiber g d z).card≤fiberMaximum g d :=
   Finset.le_sup (Finset.mem_univ z)
+
+end FiberMaximum
+
+variable {I P : Type*} [Fintype I] [LinearOrder I] [Fintype P] [DecidableEq P]
 
 theorem markov_finite {X : Type*} [Fintype X] (f : X → ℝ)
     (ε δ : ℝ) (hε : 0<ε)
