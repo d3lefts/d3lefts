@@ -231,7 +231,9 @@ theorem fold_inc (prev : Nat → Match) (ps : List (Nat×Nat)) (c : Cuts) (z : N
     decide ((ps.foldl (cutStep prev) c).2≤z) =
       (decide (c.2≤z) || ps.any (fun a => (prev a.2).1 && decide (a.1<z))) := by
   induction ps generalizing c with
-  | nil => simp
+  | nil =>
+    change decide (c.2≤z)=(decide (c.2≤z) || false)
+    simp
   | cons a as ih =>
     change decide ((as.foldl (cutStep prev) (cutStep prev c a)).2≤z) =
       (decide (c.2≤z) || (((prev a.2).1 && decide (a.1<z)) ||
@@ -242,7 +244,9 @@ theorem fold_dec (prev : Nat → Match) (ps : List (Nat×Nat)) (c : Cuts) (z : N
     decide (z<(ps.foldl (cutStep prev) c).1) =
       (decide (z<c.1) || ps.any (fun a => (prev a.2).2 && decide (z≤a.1))) := by
   induction ps generalizing c with
-  | nil => simp
+  | nil =>
+    change decide (z<c.1)=(decide (z<c.1) || false)
+    simp
   | cons a as ih =>
     change decide (z<(as.foldl (cutStep prev) (cutStep prev c a)).1) =
       (decide (z<c.1) || (((prev a.2).2 && decide (z≤a.1)) ||

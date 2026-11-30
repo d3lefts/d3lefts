@@ -49,6 +49,20 @@
         "Nightfall.Shuffle.Graph.cuts_inc_exists",
         "Nightfall.Shuffle.Graph.cuts_dec_exists",
         "Nightfall.Shuffle.Graph.exactMatch_correct"
+      ],
+      "receipt_only": true,
+      "legacy": [
+        {
+          "run": 46380288805,
+          "workflow": ".github/workflows/shuffle-graph-semantics.yml",
+          "job": "semantics",
+          "step": "Import verified graph core and check semantic bridge",
+          "input_paths": [
+            "lean-toolchain",
+            "research/nightfall/formalization/shuffle/ShuffleGraphSemantics.lean",
+            "research/nightfall/formalization/shuffle/ShuffleGraphCounts.lean"
+          ]
+        }
       ]
     }
   ]
