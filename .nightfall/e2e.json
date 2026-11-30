@@ -206,7 +206,10 @@
       "declarations": [
         "Nightfall.TensorCharacterV21.quantum_acceptance_degree"
       ],
-      "legacy": []
+      "legacy": [],
+      "modules": [
+        "QuantumDegree"
+      ]
     },
     {
       "id": "color-separation",
@@ -215,7 +218,10 @@
       "declarations": [
         "Nightfall.TensorCharacterV21.colored_operator_identity"
       ],
-      "legacy": []
+      "legacy": [],
+      "modules": [
+        "Color"
+      ]
     },
     {
       "id": "simulation-core",
@@ -225,7 +231,10 @@
         "Nightfall.TensorCharacterV21.actual_frequency_parseval",
         "Nightfall.TensorCharacterV21.actual_threshold_simulation"
       ],
-      "legacy": []
+      "legacy": [],
+      "modules": [
+        "SimulationCore"
+      ]
     }
   ]
 }

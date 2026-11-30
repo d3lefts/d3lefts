@@ -34,7 +34,10 @@ theorem actual_frequency_parseval {A P : Type*} [Fintype P] [DecidableEq P]
   let C := (Fintype.card (P → Binary) : ℝ)
   calc
     _ = ∑ s : P → Binary, (∑ v : P → Binary, b v * binaryChar (pair s v))^2 := by
-      simp_rw [grouped_frequency_eval S z g]
+      apply Finset.sum_congr rfl
+      intro s _
+      rw [show (∑ v : P → Binary, b v * binaryChar (pair s v)) =
+        frequencyEval S z g s from grouped_frequency_eval S z g s]
     _ = ∑ s : P → Binary, ∑ v : P → Binary, ∑ w : P → Binary,
           (b v * b w) * (binaryChar (pair s v) * binaryChar (pair s w)) := by
       apply Finset.sum_congr rfl
@@ -59,7 +62,7 @@ theorem actual_frequency_parseval {A P : Type*} [Fintype P] [DecidableEq P]
       apply Finset.sum_congr rfl
       intro v _
       rw [Finset.sum_eq_single v]
-      · simp only [if_pos rfl]; ring
+      · simp <;> ring
       · intro w _ hne
         simp [Ne.symm hne]
       · simp
