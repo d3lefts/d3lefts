@@ -13,9 +13,18 @@ def binaryChar (z : Binary) : ℝ := if z = 0 then 1 else -1
 
 theorem binaryChar_zero : binaryChar 0 = 1 := by simp [binaryChar]
 theorem binaryChar_one : binaryChar 1 = -1 := by simp [binaryChar]
+theorem binary_cases (a : Binary) : a = 0 ∨ a = 1 := by
+  fin_cases a
+  · exact Or.inl rfl
+  · exact Or.inr rfl
+
+theorem binary_neg (a : Binary) : -a = a := by
+  rcases binary_cases a with h|h <;> rw [h] <;> decide
+
 theorem binaryChar_add (a b : Binary) :
     binaryChar (a+b) = binaryChar a * binaryChar b := by
-  fin_cases a <;> fin_cases b <;> decide
+  rcases binary_cases a with h₁|h₁ <;> rcases binary_cases b with h₂|h₂ <;> rw [h₁,h₂] <;>
+    norm_num [binaryChar_zero,binaryChar_one,show (1 : Binary)+1=0 by decide]
 
 def pair {P : Type*} [Fintype P] (s a : P → Binary) : Binary :=
   ∑ j, s j * a j
@@ -40,11 +49,7 @@ theorem character_sum {P : Type*} [Fintype P] [DecidableEq P] (a : P → Binary)
       by_contra! h
       exact ha (funext h)
     obtain ⟨j,hj⟩ := hne
-    have hj1 : a j = 1 := by
-      generalize h : a j = z
-      fin_cases z
-      · exact False.elim (hj h)
-      · exact h
+    have hj1 : a j = 1 := (binary_cases (a j)).resolve_left hj
     let e : P → Binary := fun k => if k = j then 1 else 0
     have hpair : pair e a = 1 := by
       unfold pair e
@@ -77,16 +82,15 @@ theorem actual_uniform_character_orthogonality {P : Type*} [Fintype P] [Decidabl
       funext j
       have hj := congrFun he j
       change a j+b j=0 at hj
-      generalize h1 : a j = u at hj ⊢
-      generalize h2 : b j = v at hj ⊢
-      fin_cases u <;> fin_cases v <;> simp_all
+      exact (eq_neg_of_add_eq_zero_left hj).trans (binary_neg _)
     · intro he
       subst b
       funext j
       change a j+a j=0
-      generalize h : a j = z
-      fin_cases z <;> decide
-  rw [h]
+      rcases binary_cases (a j) with hz|hz <;> rw [hz] <;> decide
+  by_cases hab : a=b
+  · rw [if_pos (h.mpr hab),if_pos hab]
+  · rw [if_neg (fun h0 => hab (h.mp h0)),if_neg hab]
 
 def cubeSign (b : Bool) : ℝ := if b then 1 else -1
 def secretSigns {I P : Type*} [Fintype P] (g : I → P → Binary)
