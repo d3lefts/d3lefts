@@ -39,7 +39,7 @@ jobs:
             echo 'Choose certification or receipt-only audit, not both.' >&2
             exit 1
           fi
-      - run: python3 _nightfall_engine/scripts/test_nightfall_e2e.py
+      # Controller regressions run in the separate engineering PR workflow.
   archive-audit:
     if: inputs.coverage_id != ''
     needs: test
