@@ -240,6 +240,18 @@ theorem actual_cube_block_bound {I B : Type*}
     (cubeFactor block) (fun _ => x) v a M h ha hM hdeg hz hnorm hbound'
   unfold signedReplacement at h'
   simp_rw [cube_block_value block p h hp] at h'
-  simpa only [replaceBlock] using h'
+  calc
+    |∑ b, ∑ y, v b y * ambientEval (fun i => if block i = b then y i else x i) p| =
+        |∑ b, ∑ y, v b y * ambientEval (fun i => replaceBlock (fun _ => x) b y (block i) i) p| := by
+      congr 1
+      apply Finset.sum_congr rfl
+      intro b _
+      apply Finset.sum_congr rfl
+      intro y _
+      congr 1
+      congr 1
+      funext i
+      by_cases he : block i = b <;> simp [replaceBlock,he]
+    _ ≤ _ := h'
 
 end Nightfall.TensorCharacterV12.ActualBlockSum
