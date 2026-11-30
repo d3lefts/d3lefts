@@ -7,6 +7,7 @@ import json
 import os
 import re
 import subprocess
+import time
 import urllib.request
 from pathlib import Path
 
@@ -399,6 +400,31 @@ def accepted_job(jobs, name, step):
     return None
 
 
+def retry_transient(operation, transient, attempts=4):
+    """Recover transient transport failures without converting missing evidence to success."""
+    for attempt in range(attempts):
+        try:
+            return operation()
+        except (OSError, subprocess.SubprocessError) as exc:
+            if attempt + 1 == attempts or not transient(exc):
+                raise
+            time.sleep(2 ** attempt)
+
+
+def transient_http(exc):
+    from urllib.error import HTTPError, URLError
+    if isinstance(exc, HTTPError):
+        return exc.code in (408, 429, 500, 502, 503, 504)
+    return isinstance(exc, (URLError, TimeoutError))
+
+
+def transient_cli(exc):
+    if isinstance(exc, subprocess.TimeoutExpired):
+        return True
+    return isinstance(exc, subprocess.CalledProcessError) and bool(
+        re.search(r"HTTP (?:408|429|500|502|503|504)\b", str(exc.stderr or "")))
+
+
 class API:
     def __init__(self):
         self.repo = os.environ["GITHUB_REPOSITORY"]
@@ -408,11 +434,15 @@ class API:
         req = urllib.request.Request("https://api.github.com/repos/" + self.repo + suffix,
             headers={"Authorization": "Bearer " + self.token, "Accept": "application/vnd.github+json",
                      "X-GitHub-Api-Version": "2022-11-28"})
-        with urllib.request.urlopen(req, timeout=45) as response:
-            return json.load(response)
+        def request():
+            with urllib.request.urlopen(req, timeout=45) as response:
+                return json.load(response)
+        return retry_transient(request, transient_http)
 
     def logs(self, job):
-        return subprocess.check_output(["gh", "api", "--allow-escape-sequences", f"/repos/{self.repo}/actions/jobs/{job}/logs"], text=True, timeout=90)
+        return retry_transient(lambda: subprocess.check_output(
+            ["gh", "api", "--allow-escape-sequences", f"/repos/{self.repo}/actions/jobs/{job}/logs"],
+            text=True, timeout=90, stderr=subprocess.PIPE), transient_cli)
 
     def jobs(self, run):
         jobs = []
