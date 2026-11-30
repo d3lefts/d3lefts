@@ -247,6 +247,29 @@ def receipt(run, job, unit, current, paths, reused):
             "input_objects": fingerprint(current, paths), "reused": reused}
 
 
+def recorded_plan_unit(api, jobs, old_commit, unit):
+    """Recover the actual effective plan, including units added by the inventory."""
+    j = next((j for j in jobs if j.get("name") == "plan" and j.get("conclusion") == "success"), None)
+    if not j:
+        return False
+    try:
+        log = api.logs(j["id"])
+    except (subprocess.SubprocessError, OSError):
+        return False
+    lines = [re.sub(r"^\d{4}-\d\d-\d\dT\S+\s+", "",
+                    re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", line)) for line in log.splitlines()]
+    for i, line in enumerate(lines):
+        if line.strip() != "{" or i + 1 == len(lines) or not lines[i+1].lstrip().startswith('"manuscript":'):
+            continue
+        try:
+            state, _ = json.JSONDecoder().raw_decode("\n".join(lines[i:]).lstrip())
+            if state.get("commit") == old_commit and any(spec(v) == spec(unit) for v in state.get("pending", [])):
+                return True
+        except (ValueError, KeyError, TypeError):
+            continue
+    return False
+
+
 def expand_units(doc, coverage):
     units = list(validate(doc))
     known = {u["id"]: u for u in units}
@@ -301,10 +324,10 @@ def plan(api, doc, current, current_run):
                 old_units = validate(json.loads(git("show", f"{old}:{PLAN}")))
             except (subprocess.CalledProcessError, ValueError, KeyError):
                 continue
-            if not any(spec(v) == spec(u) for v in old_units):
-                continue
             if r["id"] not in job_cache:
                 job_cache[r["id"]] = api.jobs(r["id"])
+            if not any(spec(v) == spec(u) for v in old_units) and not recorded_plan_unit(api, job_cache[r["id"]], old, u):
+                continue
             j = accepted_job(job_cache[r["id"]], "certify " + u["id"], "Replay")
             if j:
                 found = receipt(r, j, u, current, paths, True)

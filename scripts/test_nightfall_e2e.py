@@ -254,5 +254,21 @@ class ControllerTests(unittest.TestCase):
             api.log=api.log.replace("a"*40,"b"*40)
             self.assertFalse(e.legacy_pr_verified(api,run,{"id":1},U,run["path"]))
 
+    def test_auto_added_unit_reusable_from_actual_original_plan(self):
+        import json
+        second = dict(U, id="wave-2", declarations=["Example.second"])
+        class Fake:
+            def logs(self,job):
+                return self.log
+        api=Fake()
+        old="b"*40
+        state={"manuscript":"Example","commit":old,"pending":[second],"reused":[]}
+        api.log="\n".join("2026-11-30T08:00:00Z "+line for line in json.dumps(state,indent=2).splitlines())
+        jobs=[{"name":"plan","id":1,"conclusion":"success"}]
+        self.assertTrue(e.recorded_plan_unit(api,jobs,old,second))
+        self.assertFalse(e.recorded_plan_unit(api,jobs,"c"*40,second))
+        self.assertFalse(e.recorded_plan_unit(api,jobs,old,dict(second,declarations=["Example.wrong"])))
+        self.assertFalse(e.recorded_plan_unit(api,[],old,second))
+
 if __name__ == "__main__":
     unittest.main()
