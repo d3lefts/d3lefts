@@ -13,6 +13,12 @@ noncomputable section
 variable {I V : Type*} [Fintype I] [DecidableEq I]
   [AddCommGroup V] [Module (ZMod 2) V] [Fintype V] [DecidableEq V]
 
+noncomputable instance finiteDualFintype : Fintype (V →ₗ[ZMod 2] ZMod 2) := by
+  letI : Finite (V →ₗ[ZMod 2] ZMod 2) :=
+    Finite.of_injective (fun f : V →ₗ[ZMod 2] ZMod 2 => (f : V → ZMod 2))
+      (by intro f g h; ext v; exact congrFun h v)
+  exact Fintype.ofFinite _
+
 def frequency (a : I → V) (S : Finset I) : V := ∑ i ∈ S, a i
 
 def retained (a : I → V) (S : Finset I) : Finset (Finset I) :=
