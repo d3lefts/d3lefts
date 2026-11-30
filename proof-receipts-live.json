@@ -1,7 +1,17 @@
 {
   "schema": "nightfall.proof-receipt-index.v1",
   "policy": "Append-only named CI observations. Not new kernel execution or manuscript-wide certification.",
-  "last_scan": null,
+  "last_scan": {
+    "utc": "2026-11-30T07:04:21.664389+00:00",
+    "days": 2,
+    "explicit_runs": [
+      46358432813
+    ],
+    "jobs_read": 1,
+    "added": 46,
+    "unresolved": 0,
+    "budget_exhausted": false
+  },
   "records": [
     {
       "run": 46358432813,
@@ -10,48 +20,28 @@
       "workflow": "NIGHTFALL ASR v4 new endpoint certification",
       "run_head": "58a195bfc460487899e4dec485904b4246276e12",
       "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
-      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43GraphApplications.lean",
-      "blob": "9a493e0c19976624511cccc12a764820000d83bf",
-      "line": 34,
-      "declaration": "Nightfall.AdaptiveSpectralRestoration.spanning_packing_strength",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Transfer.lean",
+      "blob": "e9421fc4a1a5dd52fab9074829c9f03d7c0253c1",
+      "line": 186,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.actual_loss_convolution",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "gate_steps": [
-        "Replay only missing or changed V43GraphApplications",
-        "Audit V43GraphApplications exact declarations"
+        "Audit V43Transfer exact declarations"
       ],
       "kind": "observed-named-ci-report",
       "source_binding": "exact checkout; unique declaration line",
-      "evidence": "GitHub job log; named standard-axiom output and successful audit",
-      "date": "2026-11-30"
-    },
-    {
-      "run": 46358432813,
-      "job": 141647850903,
-      "attempt": 1,
-      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
-      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
-      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
-      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43GraphApplications.lean",
-      "blob": "9a493e0c19976624511cccc12a764820000d83bf",
-      "line": 122,
-      "declaration": "Nightfall.AdaptiveSpectralRestoration.residual_component_density",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "gate_steps": [
-        "Replay only missing or changed V43GraphApplications",
-        "Audit V43GraphApplications exact declarations"
-      ],
-      "kind": "observed-named-ci-report",
-      "source_binding": "exact checkout; unique declaration line",
-      "evidence": "GitHub job log; named standard-axiom output and successful audit",
-      "date": "2026-11-30"
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
     },
     {
       "run": 46358432813,
@@ -85,10 +75,100 @@
       "workflow": "NIGHTFALL ASR v4 new endpoint certification",
       "run_head": "58a195bfc460487899e4dec485904b4246276e12",
       "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Graph.lean",
+      "blob": "18c24ebc0c3127d0eb1573521fca096a27564297",
+      "line": 205,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.components_partition",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Graph exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Graph.lean",
+      "blob": "18c24ebc0c3127d0eb1573521fca096a27564297",
+      "line": 176,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.connected_cut_rank",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Graph exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Graph.lean",
+      "blob": "18c24ebc0c3127d0eb1573521fca096a27564297",
+      "line": 269,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.connected_partition_cross_lower",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Graph exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
       "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43GraphApplications.lean",
       "blob": "9a493e0c19976624511cccc12a764820000d83bf",
-      "line": 174,
-      "declaration": "Nightfall.AdaptiveSpectralRestoration.variable_quadratic_exceptional_prefix_error",
+      "line": 238,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.connected_strength_quadratic_error",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -102,6 +182,426 @@
       "source_binding": "exact checkout; unique declaration line",
       "evidence": "GitHub job log; named standard-axiom output and successful audit",
       "date": "2026-11-30"
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Transfer.lean",
+      "blob": "e9421fc4a1a5dd52fab9074829c9f03d7c0253c1",
+      "line": 19,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.convolution_invariant",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Transfer exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Transfer.lean",
+      "blob": "e9421fc4a1a5dd52fab9074829c9f03d7c0253c1",
+      "line": 157,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.convolution_loss_transfer",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Transfer exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Transfer.lean",
+      "blob": "e9421fc4a1a5dd52fab9074829c9f03d7c0253c1",
+      "line": 90,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.convolution_moment",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Transfer exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Transfer.lean",
+      "blob": "e9421fc4a1a5dd52fab9074829c9f03d7c0253c1",
+      "line": 39,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.convolution_nonneg",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Transfer exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Transfer.lean",
+      "blob": "e9421fc4a1a5dd52fab9074829c9f03d7c0253c1",
+      "line": 53,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.convolution_sum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Transfer exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean",
+      "blob": "8c54297d6db8216fa574c1b3a456d9268bb56dd9",
+      "line": 197,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.core_generalized_weight",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Core exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Graph.lean",
+      "blob": "18c24ebc0c3127d0eb1573521fca096a27564297",
+      "line": 147,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.cut_rank_components",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Graph exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean",
+      "blob": "2560d8fa31342c55b205175b1c9624f9bc79aeb8",
+      "line": 318,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.fixed_mode_hybrid_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Simulation exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean",
+      "blob": "2560d8fa31342c55b205175b1c9624f9bc79aeb8",
+      "line": 351,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.fixed_mode_localized_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Simulation exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean",
+      "blob": "2560d8fa31342c55b205175b1c9624f9bc79aeb8",
+      "line": 258,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.fixed_mode_prefix_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Simulation exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean",
+      "blob": "2560d8fa31342c55b205175b1c9624f9bc79aeb8",
+      "line": 391,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.fixed_mode_profile_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Simulation exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean",
+      "blob": "3cc160dbb59da57f9ef1b7948b65abf917dd5e76",
+      "line": 57,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.functionCoeff_eval",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Composition exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Matroid.lean",
+      "blob": "670f090056b432ca6284243689b4887cb0539c48",
+      "line": 82,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.generator_matroid_nullity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Matroid exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean",
+      "blob": "d0d515b3001d04dadbc6665a16686443e0711a4b",
+      "line": 155,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.gram_reciprocal_weighted",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Quadratic exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
     },
     {
       "run": 46358432813,
@@ -135,10 +635,580 @@
       "workflow": "NIGHTFALL ASR v4 new endpoint certification",
       "run_head": "58a195bfc460487899e4dec485904b4246276e12",
       "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Graph.lean",
+      "blob": "18c24ebc0c3127d0eb1573521fca096a27564297",
+      "line": 236,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.graph_strength_density",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Graph exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Optimization.lean",
+      "blob": "e70e882e1867707a479a5278c75aab731b2a57ab",
+      "line": 122,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.greatest_closure_integer_minimizer",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Optimization exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Optimization.lean",
+      "blob": "e70e882e1867707a479a5278c75aab731b2a57ab",
+      "line": 82,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.greatest_paid_maximizer",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Optimization exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Optimization.lean",
+      "blob": "e70e882e1867707a479a5278c75aab731b2a57ab",
+      "line": 22,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.integer_perturbation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Optimization exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean",
+      "blob": "8c54297d6db8216fa574c1b3a456d9268bb56dd9",
+      "line": 176,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.leastCore_nested",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Core exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Optimization.lean",
+      "blob": "e70e882e1867707a479a5278c75aab731b2a57ab",
+      "line": 45,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.least_core_integer_minimizer",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Optimization exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean",
+      "blob": "8c54297d6db8216fa574c1b3a456d9268bb56dd9",
+      "line": 144,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.least_density_core",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Core exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Matroid.lean",
+      "blob": "670f090056b432ca6284243689b4887cb0539c48",
+      "line": 116,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.matroid_surplus_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Matroid exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Graph.lean",
+      "blob": "18c24ebc0c3127d0eb1573521fca096a27564297",
+      "line": 188,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.partition_count_le_components",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Graph exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Transfer.lean",
+      "blob": "e9421fc4a1a5dd52fab9074829c9f03d7c0253c1",
+      "line": 204,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.posterior_graft_capped",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Transfer exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean",
+      "blob": "3cc160dbb59da57f9ef1b7948b65abf917dd5e76",
+      "line": 297,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.posterior_graft_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Composition exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean",
+      "blob": "8c54297d6db8216fa574c1b3a456d9268bb56dd9",
+      "line": 35,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.projected_rank_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Core exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean",
+      "blob": "3cc160dbb59da57f9ef1b7948b65abf917dd5e76",
+      "line": 95,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.pullback_degree_bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Composition exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean",
+      "blob": "d0d515b3001d04dadbc6665a16686443e0711a4b",
+      "line": 391,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.quadratic_mode_covers_half",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Quadratic exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean",
+      "blob": "d0d515b3001d04dadbc6665a16686443e0711a4b",
+      "line": 77,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.quadratic_reciprocal_row",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Quadratic exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean",
+      "blob": "8c54297d6db8216fa574c1b3a456d9268bb56dd9",
+      "line": 266,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.rank_profile_envelope",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Core exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Optimization.lean",
+      "blob": "e70e882e1867707a479a5278c75aab731b2a57ab",
+      "line": 10,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.repair_strict_rank",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Optimization exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean",
+      "blob": "3cc160dbb59da57f9ef1b7948b65abf917dd5e76",
+      "line": 201,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.representation_compile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Composition exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean",
+      "blob": "3cc160dbb59da57f9ef1b7948b65abf917dd5e76",
+      "line": 246,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.representation_hybrid_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Composition exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
       "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43GraphApplications.lean",
       "blob": "9a493e0c19976624511cccc12a764820000d83bf",
-      "line": 238,
-      "declaration": "Nightfall.AdaptiveSpectralRestoration.connected_strength_quadratic_error",
+      "line": 122,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.residual_component_density",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -152,8 +1222,330 @@
       "source_binding": "exact checkout; unique declaration line",
       "evidence": "GitHub job log; named standard-axiom output and successful audit",
       "date": "2026-11-30"
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean",
+      "blob": "2560d8fa31342c55b205175b1c9624f9bc79aeb8",
+      "line": 10,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.restoration_from_prefix",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Simulation exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean",
+      "blob": "2560d8fa31342c55b205175b1c9624f9bc79aeb8",
+      "line": 201,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.restoration_prefix_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Simulation exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43GraphApplications.lean",
+      "blob": "9a493e0c19976624511cccc12a764820000d83bf",
+      "line": 34,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.spanning_packing_strength",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Replay only missing or changed V43GraphApplications",
+        "Audit V43GraphApplications exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-11-30"
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Matroid.lean",
+      "blob": "670f090056b432ca6284243689b4887cb0539c48",
+      "line": 37,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.supported_rank_le_card",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Matroid exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Matroid.lean",
+      "blob": "670f090056b432ca6284243689b4887cb0539c48",
+      "line": 10,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.supported_top_card",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Matroid exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean",
+      "blob": "d0d515b3001d04dadbc6665a16686443e0711a4b",
+      "line": 366,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.variable_quadratic_density_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Quadratic exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43GraphApplications.lean",
+      "blob": "9a493e0c19976624511cccc12a764820000d83bf",
+      "line": 174,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.variable_quadratic_exceptional_prefix_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Replay only missing or changed V43GraphApplications",
+        "Audit V43GraphApplications exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-11-30"
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean",
+      "blob": "d0d515b3001d04dadbc6665a16686443e0711a4b",
+      "line": 411,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.variable_quadratic_hybrid_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Quadratic exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean",
+      "blob": "d0d515b3001d04dadbc6665a16686443e0711a4b",
+      "line": 440,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.variable_quadratic_localized_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Quadratic exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean",
+      "blob": "d0d515b3001d04dadbc6665a16686443e0711a4b",
+      "line": 330,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.variable_quadratic_prefix_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Quadratic exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46358432813,
+      "job": 141647850903,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "58a195bfc460487899e4dec485904b4246276e12",
+      "head": "6d60437ee3ee26798dc19e662b6a971c16058d95",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean",
+      "blob": "d0d515b3001d04dadbc6665a16686443e0711a4b",
+      "line": 477,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.variable_quadratic_profile_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Quadratic exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15349621051,
+        "sha256": "7927418db3ede4f88219c1d061d719042aead1a827cd03494ebdbbb7ef99df9a",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
     }
   ],
-  "scanned_jobs": [],
+  "scanned_jobs": [
+    141647850903
+  ],
   "unresolved": []
 }
