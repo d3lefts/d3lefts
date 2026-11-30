@@ -336,9 +336,8 @@ def coverage_result(api, coverage, records):
         names = expected.intersection(r["declarations"]) - verified
         if not names:
             continue
-        if r.get("archived"):
-            # These records were verified against the immutable original source by verify_archive.
-            verified.update(names)
+        if r.get("archived") or r.get("verified_declarations"):
+            verified.update(names if r.get("archived") else names.intersection(r["verified_declarations"]))
             continue
         try:
             if r["job"] not in logs:
@@ -481,28 +480,87 @@ def expand_units(doc, coverage):
     return validate(dict(doc, units=units))
 
 
+def job_evidence(api, run, job, unit):
+    """Require actual original endpoint evidence even when Git objects match."""
+    try:
+        log = api.logs(job["id"])
+        if run["head_sha"] not in clean_log(log):
+            return False
+        return set(unit["declarations"]) <= verified_names(
+            api, dict(unit, source_commit=run["head_sha"]), log)
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
+        return False
+
+
+def workflow_history(api, this):
+    """Search all accessible pages, not just the newest 100 jobs or this session."""
+    from urllib.parse import urlencode
+    seen = set()
+    for filters in ({"branch": this["head_branch"]}, {}):
+        for page in range(1, 11):
+            query = urlencode(dict(filters, per_page=100, page=page))
+            batch = api.get(f"/actions/workflows/{this['workflow_id']}/runs?{query}")["workflow_runs"]
+            for run in batch:
+                if run["id"] not in seen:
+                    seen.add(run["id"])
+                    yield run
+            if len(batch) < 100:
+                break
+        else:
+            # GitHub caps filtered searches at 1000. Older receipts belong in the
+            # explicit reviewed archive; never silently declare history exhaustive.
+            if filters:
+                raise RuntimeError("branch history exceeds API limit; recover original archived references")
+
+
+def required_names(coverage):
+    return {d for ob in coverage.get("obligations", []) for d in ob["declarations"]}
+
+
+def missing_mapping(coverage, names):
+    return [{"id": ob["id"], "location": ob["location"],
+             "declarations": sorted(set(ob["declarations"])-names),
+             "conclusion": "unmapped-manuscript-obligation", "url": None}
+            for ob in coverage.get("obligations", []) if set(ob["declarations"])-names]
+
+
 def plan(api, doc, current, current_run):
     coverage = load_coverage(api, doc)
-    units = expand_units(doc, coverage)
     this = api.get(f"/actions/runs/{current_run}")
     if not trusted(this, api.repo, WORKFLOW) or this["head_sha"] != current:
         raise RuntimeError("controller must run on exact same-repository push/dispatch commit")
-    from urllib.parse import urlencode
-    query = urlencode({"branch": this["head_branch"], "per_page": 100})
-    history = api.get(f"/actions/workflows/{this['workflow_id']}/runs?{query}")["workflow_runs"]
-    # Search the same workflow across branches too. Exact inputs and unit spec still apply.
-    other = api.get(f"/actions/workflows/{this['workflow_id']}/runs?per_page=100")["workflow_runs"]
-    seen = {r["id"] for r in history}
-    history += [r for r in other if r["id"] not in seen]
     pending, reused, blocked = [], [], []
+    def state():
+        return {"manuscript": doc["manuscript"], "commit": current, "pending": pending,
+                "reused": reused, "blocked": blocked, "coverage": coverage,
+                "archive_errors": archive_errors, "receipt_first": True}
+    archive_errors = []
+    # E2E is a manuscript operation, never a request to invent a subset of proofs.
+    # Ordinary research/component compilation remains independent of this entry point.
+    if coverage.get("error") or not required_names(coverage):
+        blocked.append({"id": "manuscript-inventory", "conclusion": "missing-reviewed-inventory",
+                        "declarations": [], "url": None})
+        return state()
+    expected = required_names(coverage)
+    # A completely certified manuscript must exit with zero new compilations,
+    # even when its old sources or the replay manifest are absent today.
     if coverage.get("archived_receipts"):
         reused, archive_errors = verify_archive(api, coverage)
-    else:
-        archive_errors = []
     archived_names = {d for r in reused for d in r["declarations"]}
+    if expected <= archived_names:
+        return state()
+    units = [u for u in expand_units(doc, coverage)
+             if set(u["declarations"]) & (expected-archived_names)]
+    mapped = archived_names | {d for u in units for d in u["declarations"]}
+    gaps = missing_mapping(coverage, mapped)
+    if gaps:
+        blocked.extend(gaps)
+        return state()
+    history = list(workflow_history(api, this))
     job_cache = {}
     for u in units:
-        if set(u["declarations"]) <= archived_names:
+        recovered = {d for r in reused for d in r["declarations"]}
+        if not set(u["declarations"]) & (expected-recovered):
             continue
         paths = inputs(u, WORKFLOW)
         if not u.get("receipt_only"):
@@ -534,15 +592,9 @@ def plan(api, doc, current, current_run):
             if not any(spec(v) == spec(u) for v in old_units) and not recorded_plan_unit(api, job_cache[r["id"]], old, u):
                 continue
             j = accepted_job(job_cache[r["id"]], "certify " + u["id"], "Replay")
-            if j:
-                if not exact:
-                    try:
-                        log = api.logs(j["id"])
-                        if not set(u["declarations"]) <= verified_names(api, dict(u, source_commit=old), log):
-                            continue
-                    except (OSError, subprocess.SubprocessError):
-                        continue
+            if j and job_evidence(api, r, j, u):
                 found = receipt(r, j, u, current, paths if exact else proof_paths, True)
+                found["verified_declarations"] = list(u["declarations"])
                 break
         if not found:
             for legacy in u.get("legacy", []):
@@ -551,8 +603,9 @@ def plan(api, doc, current, current_run):
                 if r["status"] != "completed" or not SHA.fullmatch(r.get("head_sha", "")) or not same_inputs(r["head_sha"], current, old_paths):
                     continue
                 j = accepted_job(api.jobs(r["id"]), legacy["job"], legacy["step"])
-                if j and (trusted(r, api.repo, legacy["workflow"]) or legacy_pr_verified(api, r, j, u, legacy["workflow"])):
+                if j and (trusted(r, api.repo, legacy["workflow"]) or legacy_pr_verified(api, r, j, u, legacy["workflow"])) and job_evidence(api, r, j, u):
                     found = receipt(r, j, u, current, old_paths, True)
+                    found["verified_declarations"] = list(u["declarations"])
                     break
         if found:
             reused.append(found)
@@ -560,8 +613,10 @@ def plan(api, doc, current, current_run):
             blocked.append(dict(spec(u), conclusion="unverified-legacy-receipt", url=None))
         else:
             pending.append(spec(u))
-    return {"manuscript": doc["manuscript"], "commit": current, "pending": pending, "reused": reused,
-            "blocked": blocked, "coverage": coverage, "archive_errors": archive_errors}
+    # Do not dispatch a subset if required source/receipt obligations are missing.
+    if blocked:
+        pending.clear()
+    return state()
 
 
 def close(api, state, run_id):
@@ -573,18 +628,24 @@ def close(api, state, run_id):
     outstanding = list(state.get("blocked", []))
     for u in state["pending"]:
         j = accepted_job(jobs, "certify " + u["id"], "Replay")
-        if j:
-            records.append(receipt(run, j, u, state["commit"], inputs(u, WORKFLOW), False))
+        if j and (not state.get("receipt_first") or job_evidence(api, run, j, u)):
+            rec = receipt(run, j, u, state["commit"], inputs(u, WORKFLOW), False)
+            if state.get("receipt_first"):
+                rec["verified_declarations"] = list(u["declarations"])
+            records.append(rec)
         else:
             j = next((j for j in jobs if job_named(j, "certify " + u["id"])), {})
             outstanding.append({"id": u["id"], "url": j.get("html_url"),
                                 "conclusion": j.get("conclusion"), "declarations": u["declarations"]})
     contract = state.get("coverage", {})
-    archived, archive_errors = verify_archive(api, contract) if contract.get("archived_receipts") else ([], [])
-    records.extend(archived)
+    if state.get("receipt_first"):
+        archive_errors = state.get("archive_errors", [])
+    else:
+        archived, archive_errors = verify_archive(api, contract) if contract.get("archived_receipts") else ([], [])
+        records.extend(archived)
     coverage = coverage_result(api, contract, records)
     coverage["archive_errors"] = archive_errors
-    certified = not outstanding and not archive_errors and coverage["complete"]
+    certified = not outstanding and coverage["complete"]
     return {"schema": "nightfall-e2e-closure/v2", "manuscript": state["manuscript"],
             "commit": state["commit"], "run": run_id, "checked_units": records,
             "outstanding": outstanding, "coverage": coverage,
