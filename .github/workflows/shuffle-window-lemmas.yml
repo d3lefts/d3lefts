@@ -1,0 +1,42 @@
+name: Shuffle full window and refinement lemmas
+on:
+  pull_request:
+    branches: [nightfall/shuffle-exact-lower]
+    paths:
+      - 'research/nightfall/formalization/shuffle/ShuffleWindows.lean'
+      - '.github/workflows/shuffle-window-lemmas.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install unchanged pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Check new window and bound lemmas
+        run: |
+          set -euo pipefail
+          dir=research/nightfall/formalization/shuffle
+          export LEAN_PATH="$RUNNER_TEMP/shuffle-window-deps"
+          mkdir -p "$LEAN_PATH" window-receipt
+          for mod in ShuffleCore ShuffleGeometry; do
+            lean -o "$LEAN_PATH/$mod.olean" "$dir/$mod.lean" > "window-receipt/$mod.log"
+          done
+          lean "$dir/ShuffleWindows.lean" 2>&1 | tee window-receipt/windows.log
+          if grep -Er 'sorryAx|Lean\.ofReduceBool|_native|uses .sorry.' window-receipt; then exit 1; fi
+          sha256sum lean-toolchain "$dir"/{ShuffleCore,ShuffleGeometry,ShuffleWindows}.lean > window-receipt/SHA256SUMS
+          git rev-parse HEAD > window-receipt/commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-window-lemmas
+          path: window-receipt/
