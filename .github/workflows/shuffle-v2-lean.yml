@@ -1,0 +1,42 @@
+name: Shuffle v2 Lean core
+on:
+  pull_request:
+    paths:
+      - 'research/nightfall/formalization/shuffle/**'
+      - '.github/workflows/shuffle-v2-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shuffle-v2-lean-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install repository-pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Kernel check shuffle core only
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          mkdir -p shuffle-lean-receipt
+          sha256sum lean-toolchain research/nightfall/formalization/shuffle/ShuffleCore.lean > shuffle-lean-receipt/inputs.sha256
+          git rev-parse HEAD > shuffle-lean-receipt/commit.txt
+          lean research/nightfall/formalization/shuffle/ShuffleCore.lean 2>&1 | tee shuffle-lean-receipt/core.log
+          if grep -E 'sorryAx|Lean\.ofReduceBool|uses .sorry.' shuffle-lean-receipt/core.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-lean-core-receipt
+          path: shuffle-lean-receipt/
