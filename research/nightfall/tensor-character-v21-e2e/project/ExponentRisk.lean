@@ -20,9 +20,11 @@ theorem Kbound_poly (Q d : ℕ) (hd : 1 ≤ d) :
   let C := 1 + (e+1)*(d+1)*B^d
   refine ⟨(C : ℝ), by positivity, ?_⟩
   intro L hL
-  have hB : 1 ≤ B := by
+  have hdp : 0 < d := by omega
+  have hBp : 0 < B := by
     dsimp [B]
     positivity
+  have hB : 1 ≤ B := by omega
   have hQ : (1 : ℝ) ≤ (Q+1 : ℕ) := by exact_mod_cast (show 1 ≤ Q+1 by omega)
   have hLr : (1 : ℝ) ≤ L := by exact_mod_cast hL
   have hinner (j : ℕ) (hj : j ≤ e) :
@@ -31,7 +33,7 @@ theorem Kbound_poly (Q d : ℕ) (hd : 1 ≤ d) :
       dsimp [B]
       apply Nat.mul_le_mul_left
       calc
-        Q^j ≤ (Q+1)^j := by gcongr
+        Q^j ≤ (Q+1)^j := by gcongr <;> omega
         _ ≤ (Q+1)^e := by
           exact_mod_cast (pow_le_pow_right₀ hQ hj)
     have hc : (Icc 1 d).card ≤ d+1 := by
@@ -48,7 +50,7 @@ theorem Kbound_poly (Q d : ℕ) (hd : 1 ≤ d) :
         have hu' := (Finset.mem_Icc.mp hu).2
         calc
           _ ≤ (d*Q^j)^u := Nat.choose_le_pow _ _
-          _ ≤ B^u := by gcongr
+          _ ≤ B^u := by gcongr <;> assumption
           _ ≤ B^d := by
             have hBr : (1 : ℝ) ≤ B := by exact_mod_cast hB
             exact_mod_cast (pow_le_pow_right₀ hBr hu')
@@ -71,18 +73,20 @@ theorem Kbound_poly (Q d : ℕ) (hd : 1 ≤ d) :
         rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
         exact Nat.mul_le_mul_right _ (by omega)
       _ = _ := by ring
-  have hpow : 1 ≤ L^e := by positivity
+  have hLp : 0 < L := by omega
+  have hpowp : 0 < L^e := by positivity
+  have hpow : 1 ≤ L^e := by omega
   have hnat : Kbound L Q d ≤ C*L^e := by
     unfold Kbound
     change max 1 (∑ j ∈ range (min L e+1),
       L.choose j * ∑ u ∈ Icc 1 d, (d*Q^j).choose u) ≤ C*L^e
     apply max_le
-    · dsimp [C]
-      positivity
+    · have hCp : 0 < C := by dsimp [C]; positivity
+      have hprod : 0 < C*L^e := Nat.mul_pos hCp hpowp
+      omega
     · apply hsum.trans
       dsimp [C]
-      gcongr
-      omega
+      gcongr <;> omega
   exact_mod_cast hnat
 
 theorem Wt_poly_all (Q d : ℕ) :
@@ -120,8 +124,7 @@ theorem general_query_numerator_poly (Q d : ℕ) (hd : 1 ≤ d) :
     _ = (Ck*(a*Cw)^2)*((L : ℝ)^(2*d-2)*((L : ℝ)^(d-2))^2) := by ring
     _ = _ := by
       rw [← pow_mul, ← pow_add]
-      congr 2
-      omega
+      congr 2 <;> omega
 
 end
 end Nightfall.TC21
