@@ -14,7 +14,7 @@ theorem squareIndex_apply {I : Type*} [DecidableEq I] (S : Finset I) (i : I) :
     rw [hh,Finsupp.add_apply,ih]
     by_cases h : a = i
     · subst a; simp [ha]
-    · simp [Finsupp.single_apply,h,eq_comm,h]
+    · simp [Finsupp.single_apply,h,Ne.symm h]
 
 theorem squareIndex_injective {I : Type*} [DecidableEq I] :
     Function.Injective (squareIndex (I := I)) := by
@@ -40,6 +40,7 @@ theorem squareIndex_sdiff {I : Type*} [DecidableEq I] (S U : Finset I)
     intro i hi hj
     exact (Finset.mem_sdiff.mp hj).2 hi
   rw [← squareIndex_union U (S \ U) hd]
+  apply congrArg squareIndex
   ext i
   constructor
   · intro hi
