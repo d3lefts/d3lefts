@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Nightfall.TensorCharacterV12.ActualBlockSum.replacement_product",
+    "Nightfall.TensorCharacterV12.ActualBlockSum.signed_replacement_expansion",
+    "Nightfall.TensorCharacterV12.ActualBlockSum.stochastic_replacement_bound",
+    "Nightfall.TensorCharacterV12.ActualBlockSum.signed_block_sum_pos",
+    "Nightfall.TensorCharacterV12.ActualBlockSum.signed_block_sum",
+    "Nightfall.TensorCharacterV12.ActualBlockSum.cube_block_monomial",
+    "Nightfall.TensorCharacterV12.ActualBlockSum.cube_block_value",
+    "Nightfall.TensorCharacterV12.ActualBlockSum.actual_cube_block_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

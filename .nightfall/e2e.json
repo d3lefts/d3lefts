@@ -243,6 +243,22 @@
         "Nightfall.TensorCharacterV12.FiberCount.primitive_fiber_bound"
       ],
       "legacy": []
+    },
+    {
+      "id": "actual-block-sum",
+      "directory": "research/nightfall/tensor-character-v12-block-sum",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV12.ActualBlockSum.replacement_product",
+        "Nightfall.TensorCharacterV12.ActualBlockSum.signed_replacement_expansion",
+        "Nightfall.TensorCharacterV12.ActualBlockSum.stochastic_replacement_bound",
+        "Nightfall.TensorCharacterV12.ActualBlockSum.signed_block_sum_pos",
+        "Nightfall.TensorCharacterV12.ActualBlockSum.signed_block_sum",
+        "Nightfall.TensorCharacterV12.ActualBlockSum.cube_block_monomial",
+        "Nightfall.TensorCharacterV12.ActualBlockSum.cube_block_value",
+        "Nightfall.TensorCharacterV12.ActualBlockSum.actual_cube_block_bound"
+      ],
+      "legacy": []
     }
   ]
 }
