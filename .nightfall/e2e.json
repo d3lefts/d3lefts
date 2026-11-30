@@ -178,6 +178,23 @@
         "Nightfall.TensorCharacterV12.TailRigidity.full_rank_tail_rigidity"
       ],
       "legacy": []
+    },
+    {
+      "id": "selector-deletion-norm",
+      "directory": "research/nightfall/tensor-character-v12-selector",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV12.Selector.monomial_flip",
+        "Nightfall.TensorCharacterV12.Selector.selector_single_eval",
+        "Nightfall.TensorCharacterV12.Selector.selector_single_bound",
+        "Nightfall.TensorCharacterV12.Selector.selector_insert",
+        "Nightfall.TensorCharacterV12.Selector.selector_bound",
+        "Nightfall.TensorCharacterV12.Selector.monomial_abs",
+        "Nightfall.TensorCharacterV12.Selector.deletion_ambient_eval",
+        "Nightfall.TensorCharacterV12.Selector.deletion_selector_identity",
+        "Nightfall.TensorCharacterV12.Selector.deletion_bound"
+      ],
+      "legacy": []
     }
   ]
 }
