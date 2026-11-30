@@ -231,5 +231,28 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(e.close(Fake(),state,5)["status"],"manuscript-e2e-certified")
         self.assertEqual(e.close(Fake(),dict(state,reused=[]),5)["status"],"incomplete")
 
+    def test_inventory_auto_adds_omitted_runnable_units(self):
+        second = dict(U, id="wave-2", declarations=["Example.second"])
+        coverage={"replay_units":[U,second]}
+        self.assertEqual([x["id"] for x in e.expand_units(D,coverage)],["wave-1","wave-2"])
+        bad=dict(U, declarations=["Example.unrelated"])
+        with self.assertRaises(ValueError):
+            e.expand_units(dict(D,units=[bad]),coverage)
+        self.assertEqual(e.expand_units(D,{}),[U])
+
+    def test_legacy_pr_requires_exact_checkout_and_named_output(self):
+        run={"head_repository":{"full_name":"owner/repo"},"head_sha":"a"*40,
+             "event":"pull_request","path":".github/workflows/legacy.yml"}
+        class Fake:
+            repo="owner/repo"
+            def logs(self,job):
+                return self.log
+        api=Fake()
+        api.log="2026-11-30T08:00:00Z "+"a"*40+"\n2026-11-30T08:00:01Z 'Example.theorem' depends on axioms: [propext]"
+        with patch.object(e,"git",return_value="ref: github.event.pull_request.head.sha"):
+            self.assertTrue(e.legacy_pr_verified(api,run,{"id":1},U,run["path"]))
+            api.log=api.log.replace("a"*40,"b"*40)
+            self.assertFalse(e.legacy_pr_verified(api,run,{"id":1},U,run["path"]))
+
 if __name__ == "__main__":
     unittest.main()

@@ -51,7 +51,11 @@ def validate(doc):
             path(p)
         if not isinstance(u.get("declarations"), list) or not u["declarations"] or not all(isinstance(d, str) and d.strip() for d in u["declarations"]):
             raise ValueError("name the checked endpoints for every unit")
+        if u.get("receipt_only") and not u.get("legacy"):
+            raise ValueError("receipt-only unit requires legacy references")
         for old in u.get("legacy", []):
+            for p in old.get("input_paths", []):
+                path(p)
             if type(old["run"]) is not int or old["run"] <= 0:
                 raise ValueError("legacy run must be a positive integer")
             if not path(old["workflow"]).startswith(".github/workflows/"):
@@ -87,6 +91,8 @@ def validate_coverage(contract, doc):
             isinstance(d, str) and d.strip() for d in ds
         ):
             raise ValueError("every manuscript obligation needs explicit named endpoints")
+    if "replay_units" in contract:
+        validate({"schema": "nightfall-e2e/v1", "manuscript": doc["manuscript"], "units": contract["replay_units"]})
     return obligations
 
 
@@ -109,7 +115,8 @@ def load_coverage(api, doc):
         return {"baseline_commit": main, "path": location,
                 "baseline_sha256": hashlib.sha256(raw).hexdigest(),
                 "manuscript_sha256": contract["manuscript_sha256"],
-                "review_reference": contract["review_reference"], "obligations": obligations}
+                "review_reference": contract["review_reference"], "obligations": obligations,
+                "replay_units": contract.get("replay_units", [])}
     except HTTPError as exc:
         if exc.code != 404:
             raise
@@ -219,27 +226,70 @@ def trusted(run, repo, workflow):
         SHA.fullmatch(run.get("head_sha", "")))
 
 
+def legacy_pr_verified(api, run, job, unit, workflow):
+    if run.get("event") != "pull_request" or (run.get("head_repository") or {}).get("full_name") != api.repo:
+        return False
+    if run.get("path", "").split("@")[0] != workflow or not SHA.fullmatch(run.get("head_sha", "")):
+        return False
+    body = git("show", f"{run['head_sha']}:{workflow}")
+    if "github.event.pull_request.head.sha" not in body:
+        return False
+    log = api.logs(job["id"])
+    lines = [re.sub(r"^\S+\s+", "", line).strip() for line in log.splitlines()]
+    if run["head_sha"] not in lines:
+        return False
+    return all(named_evidence(log, d) for d in unit["declarations"])
+
+
 def receipt(run, job, unit, current, paths, reused):
     return {"id": unit["id"], "declarations": unit["declarations"], "run": run["id"],
             "job": job["id"], "attempt": job.get("run_attempt"), "url": job["html_url"], "source_commit": run["head_sha"],
             "input_objects": fingerprint(current, paths), "reused": reused}
 
 
+def expand_units(doc, coverage):
+    units = list(validate(doc))
+    known = {u["id"]: u for u in units}
+    for canonical in coverage.get("replay_units", []):
+        old = known.get(canonical["id"])
+        if old:
+            if spec(old) != spec(canonical) or bool(old.get("receipt_only")) != bool(canonical.get("receipt_only")):
+                raise ValueError("replay plan cannot redefine inventory unit " + canonical["id"])
+            # A branch may add newly found legacy references, but cannot discard
+            # the reviewed baseline's original references.
+            merged = list(canonical.get("legacy", []))
+            for legacy in old.get("legacy", []):
+                if legacy not in merged:
+                    merged.append(legacy)
+            old = dict(old, legacy=merged)
+            units = [old if u["id"] == old["id"] else u for u in units]
+        else:
+            units.append(canonical)
+    return validate(dict(doc, units=units))
+
+
 def plan(api, doc, current, current_run):
-    units = validate(doc)
+    coverage = load_coverage(api, doc)
+    units = expand_units(doc, coverage)
     this = api.get(f"/actions/runs/{current_run}")
     if not trusted(this, api.repo, WORKFLOW) or this["head_sha"] != current:
         raise RuntimeError("controller must run on exact same-repository push/dispatch commit")
     from urllib.parse import urlencode
     query = urlencode({"branch": this["head_branch"], "per_page": 100})
     history = api.get(f"/actions/workflows/{this['workflow_id']}/runs?{query}")["workflow_runs"]
-    pending, reused = [], []
+    pending, reused, blocked = [], [], []
     job_cache = {}
     for u in units:
         paths = inputs(u, WORKFLOW)
-        fingerprint(current, paths)
-        if not (Path(u["directory"]) / "run.sh").is_file():
-            raise ValueError("missing run.sh for " + u["id"])
+        if not u.get("receipt_only"):
+            try:
+                fingerprint(current, paths)
+            except subprocess.CalledProcessError:
+                blocked.append(dict(spec(u), conclusion="missing-source", url=None))
+                continue
+            if not (Path(u["directory"]) / "run.sh").is_file():
+                blocked.append(dict(spec(u), conclusion="missing-runner", url=None))
+                continue
         found = None
         for r in history:
             if r["id"] == current_run or r["status"] != "completed" or not trusted(r, api.repo, WORKFLOW):
@@ -262,19 +312,21 @@ def plan(api, doc, current, current_run):
         if not found:
             for legacy in u.get("legacy", []):
                 r = api.get(f"/actions/runs/{legacy['run']}")
-                old_paths = inputs(u, legacy["workflow"])
-                if r["status"] != "completed" or not trusted(r, api.repo, legacy["workflow"]) or not same_inputs(r["head_sha"], current, old_paths):
+                old_paths = sorted(set(legacy["input_paths"] + [legacy["workflow"]])) if legacy.get("input_paths") else inputs(u, legacy["workflow"])
+                if r["status"] != "completed" or not SHA.fullmatch(r.get("head_sha", "")) or not same_inputs(r["head_sha"], current, old_paths):
                     continue
                 j = accepted_job(api.jobs(r["id"]), legacy["job"], legacy["step"])
-                if j:
+                if j and (trusted(r, api.repo, legacy["workflow"]) or legacy_pr_verified(api, r, j, u, legacy["workflow"])):
                     found = receipt(r, j, u, current, old_paths, True)
                     break
         if found:
             reused.append(found)
+        elif u.get("receipt_only"):
+            blocked.append(dict(spec(u), conclusion="unverified-legacy-receipt", url=None))
         else:
             pending.append(spec(u))
     return {"manuscript": doc["manuscript"], "commit": current, "pending": pending, "reused": reused,
-            "coverage": load_coverage(api, doc)}
+            "blocked": blocked, "coverage": coverage}
 
 
 def close(api, state, run_id):
@@ -283,7 +335,7 @@ def close(api, state, run_id):
         raise RuntimeError("closure commit mismatch")
     jobs = api.jobs(run_id)
     records = list(state["reused"])
-    outstanding = []
+    outstanding = list(state.get("blocked", []))
     for u in state["pending"]:
         j = accepted_job(jobs, "certify " + u["id"], "Replay")
         if j:
