@@ -40,6 +40,7 @@ theorem full_rank_tail_rigidity {B X Y K : Type*}
       calc
         M x y = ∑ i, a i x * b i y * t i k0 := by simpa [hk0] using (hfactor x y k0).symm
         _ = _ := by apply Finset.sum_congr rfl; intro i _; ring
+    change (fun x : X => M x y) ∈ Submodule.span (ZMod 2) (Set.range a)
     rw [he]
     exact Submodule.sum_mem _ (fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i,rfl⟩))
   have hle := Submodule.finrank_mono hspan
@@ -48,7 +49,9 @@ theorem full_rank_tail_rigidity {B X Y K : Type*}
     finrank_range_le_card a
   have hc : Fintype.card B = 4 := by omega
   have hli : LinearIndependent (ZMod 2) a :=
-    linearIndependent_iff_card_le_finrank_span.mpr (by omega)
+    linearIndependent_iff_card_le_finrank_span.mpr (by
+      change Fintype.card B ≤ Module.finrank (ZMod 2) (Submodule.span (ZMod 2) (Set.range a))
+      omega)
   refine ⟨hc,hli,fun i => ?_⟩
   have hby : ∃ y, b i y = 1 := by
     by_contra! h
