@@ -13,7 +13,9 @@ for(const [file,current] of [["docs/index.html","./"],["docs/constellation.html"
  assert.equal(selected.length,1,file+" has exactly one active destination");
  assert.equal(selected[0][1].match(/href="([^"]+)"/)?.[1],current);
 }
-const home=read("docs/index.html");
+const home=read("docs/research-overview.html");
+const frontDoor=read("docs/index.html");
+for(const href of ["publications.html","research-overview.html#flagships","constellation.html#map","review.html","research.html","evidence.html#public-downloads"])assert.ok(frontDoor.includes('href="'+href+'"'),"Compact front door retains "+href);
 assert.ok(home.includes('href="constellation.html#map"'),"Source-linked mechanism handoff");
 assert.ok(home.includes('href="observability.html#audit"'),"Active falsifiable theorem task handoff");
 assert.ok(read("docs/new-moon.html").includes('href="review.html#erdos"'),"Archived exact certificate review handoff");

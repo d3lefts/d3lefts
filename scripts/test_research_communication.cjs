@@ -31,7 +31,9 @@ for(const page of navPages){
  const links=[...nav.matchAll(/href="([^"]+)"/g)].map(x=>x[1]);
  assert.deepEqual(links,targets,page+": principal research navigation drift");
 }
-const home=read("docs/index.html");
+const home=read("docs/research-overview.html");
+const frontDoor=read("docs/index.html");
+assert.ok(frontDoor.includes('href="active-proof-passport.html#q2-influence"'),"Compact research front door retains the proof receipt");
 assert.ok(home.includes('href="active-proof-passport.html#q2-influence"'),"First-screen current proof passport missing");
 const current=JSON.parse(read("docs/current-site-evidence.json"));
 // Validate the exact source bytes behind each current editorial claim. A newer
