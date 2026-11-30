@@ -6,6 +6,12 @@ on:
       - 'scripts/test_sync_proof_receipts.py'
       - '.github/workflows/nightfall-proof-receipt-index.yml'
       - 'docs/proof-receipts*'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/sync_proof_receipts.py'
+      - 'scripts/test_sync_proof_receipts.py'
+      - '.github/workflows/nightfall-proof-receipt-index.yml'
   schedule:
     - cron: '27 */6 * * *'
   workflow_dispatch:
@@ -29,6 +35,21 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/test_sync_proof_receipts.py
       - run: node --check docs/proof-receipts.js
+      - name: Read-only real ASR artifact and exact source smoke test
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/sync_proof_receipts.py --run 46358432813 --output /tmp/receipt-smoke.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('/tmp/receipt-smoke.json'))
+          r=[r for r in d['records'] if r['run']==46358432813 and r['job']==141647850903]
+          assert len({x['declaration'] for x in r})==52, (len(r),d['unresolved'])
+          assert any(x.get('artifact',{}).get('id')==15349621051 for x in r)
+          assert 141647850903 in d['scanned_jobs']
+          print('PASS 52 ASR final named endpoints, exact source and original artifact custody; no new Lean run')
+          PY
   ingest:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: test
@@ -57,7 +78,11 @@ jobs:
             [[ "$RUN_ID" =~ ^[0-9]+$ ]]
             args+=(--run "$RUN_ID")
           fi
-          python3 scripts/sync_proof_receipts.py "${args[@]}"
+          if [[ "${GITHUB_EVENT_NAME}" == push ]]; then
+            python3 scripts/sync_proof_receipts.py --run 46358432813 --output proof-receipt-scan.json --write
+          else
+            python3 scripts/sync_proof_receipts.py "${args[@]}"
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:

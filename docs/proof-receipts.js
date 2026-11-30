@@ -35,6 +35,8 @@ document.addEventListener("DOMContentLoaded",async()=>{
       if(number(r.run))links.append(link("Original run "+r.run+" ↗",repo+"/actions/runs/"+r.run));
       if(number(r.run)&&number(r.job))links.append(link("Original job ↗",repo+"/actions/runs/"+r.run+"/job/"+r.job));
       if(sha(r.head))links.append(link("Exact checkout commit ↗",repo+"/commit/"+r.head));
+      if(number(r.run)&&number(r.artifact?.id))links.append(link("Original receipt artifact ↗",repo+"/actions/runs/"+r.run+"/artifacts/"+r.artifact.id));
+      if(r.artifact?.sha256)a.append(node("p","Artifact SHA-256 "+r.artifact.sha256,"nf-pub-meta"));
       if(safePath(r.path)&&sha(r.head))links.append(link(number(r.line)?"Declaration source (line "+r.line+") ↗":"Source at recorded commit ↗",source(r.path,r.head,r.line)));
       if(safePath(r.origin))links.append(link("Original historical ledger ↗",source(r.origin,"main")));
       a.append(links);$("receipt-results").append(a);

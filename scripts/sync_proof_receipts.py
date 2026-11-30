@@ -8,6 +8,9 @@ The public feed is updated by a separate data-branch-only workflow.
 import argparse
 import ast
 import base64
+import hashlib
+import io
+import zipfile
 import datetime as dt
 import json
 import os
@@ -165,7 +168,7 @@ class API:
         self.headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json",
                       "X-GitHub-Api-Version":"2022-11-28","User-Agent":"nightfall-proof-receipts"}
         self.opener=urllib.request.build_opener(NoRedirect())
-    def request(self,route,params=None,body=None,binary=False):
+    def request(self,route,params=None,body=None,binary=False,raw_bytes=False):
         url=self.root+route+("?" + urllib.parse.urlencode(params) if params else "")
         headers=dict(self.headers)
         if body is not None:headers["Content-Type"]="application/json"
@@ -182,7 +185,7 @@ class API:
         with response:
             raw=response.read(20_000_001 if binary else 40_000_001)
         require(len(raw)<=(20_000_000 if binary else 40_000_000),"oversized response")
-        return raw.decode(errors="replace") if binary else json.loads(raw)
+        return raw if raw_bytes else raw.decode(errors="replace") if binary else json.loads(raw)
     def pages(self,route,params,field):
         for page in range(1,11):
             d=self.request(route,{**params,"per_page":100,"page":page})
@@ -191,31 +194,105 @@ class API:
             if len(rows)<100:return
         raise ValueError("pagination exceeded safe bound")
 
-def ingest(api,data,runs,max_jobs):
+def read_archive(api, artifact, run, job):
+    """Validate archived bytes and associate them with one observed job.
+    Archive contents are data only: no extraction, imports, or execution.
+    """
+    require(not artifact.get("expired"),"receipt artifact expired")
+    require(artifact.get("workflow_run",{}).get("id")==run["id"],"artifact run mismatch")
+    require(artifact.get("workflow_run",{}).get("head_sha")==run["head_sha"],"artifact head mismatch")
+    created=artifact.get("created_at","")
+    require(job.get("started_at","") <= created <= job.get("completed_at",""),"artifact outside job interval")
+    raw=api.request("/actions/artifacts/"+str(artifact["id"])+"/zip",binary=True,raw_bytes=True)
+    digest=hashlib.sha256(raw).hexdigest()
+    require(artifact.get("digest")=="sha256:"+digest,"artifact digest missing or mismatched")
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        files=[x for x in z.infolist() if not x.is_dir()]
+        require(len(files)<=500 and sum(x.file_size for x in files)<=40_000_000,"oversized artifact expansion")
+        require(all(not x.filename.startswith("/") and ".." not in Path(x.filename).parts for x in files),"unsafe artifact path")
+        require(len({x.filename for x in files})==len(files),"duplicate archive names")
+        return {x.filename:z.read(x) for x in files},digest
+
+def asr_artifact(api,run,job,head,log):
+    # ASR's cached endpoints are re-audited in the final successful job.
+    # The final artifact carries the exact source SHA256 list and actual
+    # compiler reports. Merely reading AXIOM CHECK PASS lines is insufficient.
+    if not run.get("path","").startswith(".github/workflows/nightfall-adaptive-spectral-restoration.yml"):
+        return {},None
+    artifacts=[x for x in api.pages("/actions/runs/"+str(run["id"])+"/artifacts",{},"artifacts")
+               if x["name"]=="adaptive-spectral-restoration-full-receipt" and not x.get("expired")]
+    require(len(artifacts)==1,"ASR exact receipt artifact unavailable or ambiguous")
+    a=artifacts[0]
+    files,digest=read_archive(api,a,run,job)
+    def one(name):
+        rows=[v for k,v in files.items() if Path(k).name==name]
+        require(len(rows)==1,"missing/ambiguous ASR artifact member "+name)
+        return rows[0]
+    require(one("commit.txt").decode().strip()==head,"ASR receipt checkout mismatch")
+    lock=json.loads(git("show",head+":docs/lean-compiler-lock.json"))
+    pin=git("show",head+":lean-toolchain").decode().strip()
+    require(one("compiler.txt").decode().strip()==pin==lock["toolchain"],"ASR compiler pin mismatch")
+    require(one("mathlib.txt").decode().strip()==lock["mathlib_commit"],"ASR mathlib pin mismatch")
+    hashes={}
+    for row in one("SHA256SUMS").decode().splitlines():
+        m=re.fullmatch(r"([0-9a-f]{64})  (research/[^\n]+\.lean)",row)
+        require(m and m[2] not in hashes,"invalid ASR source digest manifest")
+        hashes[m[2]]=m[1]
+    passes={m[1] for m in re.finditer(r"^([A-Za-z_][A-Za-z0-9_'.]*) AXIOM CHECK PASS$", "\n".join(lines(log)),re.M)}
+    require(passes,"ASR named final audit markers absent")
+    result={}
+    for gate in gates(job):
+        m=re.fullmatch(r"Audit (V4[A-Za-z0-9]+) exact declarations",gate)
+        if not m:continue
+        module=m[1]
+        path="research/nightfall/formalization/structural_information/AdaptiveSpectralRestoration"+module+".lean"
+        require(path in hashes,"ASR module missing from source manifest")
+        src=git("show",head+":"+path)
+        require(hashlib.sha256(src).hexdigest()==hashes[path],"ASR module source bytes differ")
+        report=reports(one(module+"-compile.log").decode())
+        kernel=one(module+"-kernel.log")
+        require(kernel.strip() and b"sorryAx" not in kernel,"ASR missing/invalid kernel receipt log")
+        decls=dict(source_decls(src.decode()))
+        blob=git("rev-parse",head+":"+path).decode().strip()
+        for name in sorted(set(report)&passes&set(decls)):
+            require(name not in result,"ASR duplicate named location")
+            result[name]=(report[name],path,blob,decls[name],gate)
+    require(set(result)==passes,"ASR final named audit differs from validated artifact reports")
+    return result,{"id":a["id"],"sha256":digest,"toolchain":pin,"mathlib_commit":lock["mathlib_commit"]}
+
+def ingest(api,data,runs,max_jobs,retry_unresolved=False):
     existing=validate(data); scanned=set(data.get("scanned_jobs",[]))
     unresolved={str(x["job"]):x for x in data.get("unresolved",[])}
     counts={"jobs_read":0,"added":0,"unresolved":0,"budget_exhausted":False}
     for run in runs:
-        if run.get("head_repository",{}).get("full_name")!=api.repo:continue
+        if (run.get("head_repository") or {}).get("full_name")!=api.repo:continue
         if run.get("status")!="completed" or not SHA.fullmatch(run.get("head_sha","")):continue
         if not re.search(r"lean|kernel|proof|certif|formal",run.get("name",""),re.I):continue
         if not run.get("path","").startswith(".github/workflows/nightfall-"):continue
         for job in api.pages("/actions/runs/"+str(run["id"])+"/jobs",{"filter":"all"},"jobs"):
             jid=job["id"]; step=gates(job)
-            if jid in scanned or job.get("conclusion")!="success" or not step:continue
+            if jid in scanned or (str(jid) in unresolved and not retry_unresolved) or job.get("conclusion")!="success" or not step:continue
             if counts["jobs_read"]>=max_jobs:
                 counts["budget_exhausted"]=True; break
             counts["jobs_read"]+=1
             try:
                 log=api.request("/actions/jobs/"+str(jid)+"/logs",binary=True)
                 names=reports(log); head=checkout(log)
-                require(names,"no unambiguous standard-axiom named output (possibly cached or artifact-only)")
                 require(head,"no unique observed checkout commit")
                 if head!=run["head_sha"]:
                     meta=api.request("/commits/"+head)
                     require(run["head_sha"] in {p["sha"] for p in meta["parents"]},"checkout not tied to run head")
                 ensure_commit(head)
-                locations=locate(head,names)
+                artifact=None; artifact_error=None; detailed={}
+                try:
+                    detailed,artifact=asr_artifact(api,run,job,head,log)
+                except (ValueError,OSError,KeyError,zipfile.BadZipFile,subprocess.CalledProcessError) as exc:
+                    artifact_error=str(exc)
+                require(names or detailed,"no unambiguous named output; "+(artifact_error or "artifact-only or cached report needs adapter"))
+                locations=locate(head,{n:v for n,v in names.items() if n not in detailed})
+                for n,(deps,path,blob,line,gate) in detailed.items():
+                    if n in names: require(names[n]==deps,"artifact and job report conflict")
+                    names[n]=deps;locations[n]=(path,blob,line)
                 for name,(path,blob,line) in sorted(locations.items()):
                     row={"run":run["id"],"job":jid,"attempt":job.get("run_attempt") or run.get("run_attempt") or 1,
                          "workflow":run["name"],"run_head":run["head_sha"],"head":head,
@@ -223,10 +300,15 @@ def ingest(api,data,runs,max_jobs):
                          "gate_steps":step,"kind":"observed-named-ci-report","source_binding":"exact checkout; unique declaration line",
                          "evidence":"GitHub job log; named standard-axiom output and successful audit",
                          "date":(job.get("completed_at") or run.get("updated_at",""))[:10]}
+                    if name in detailed:
+                        row["artifact"]=artifact
+                        row["gate_steps"]=[detailed[name][4]]
+                        row["evidence"]="Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)"
                     if key(row) not in existing:
                         data["records"].append(row);existing.add(key(row));counts["added"]+=1
                 missing=sorted(set(names)-set(locations))
                 if missing:raise ValueError("Unresolved exact declaration locations: "+", ".join(missing))
+                if artifact_error:raise ValueError("Partial named log evidence; archive adapter unresolved: "+artifact_error)
                 scanned.add(jid);unresolved.pop(str(jid),None)
             except (ValueError, OSError, subprocess.CalledProcessError, KeyError) as exc:
                 # Do not consume a job with missing/expired log or source.
@@ -253,7 +335,12 @@ def main():
     repo=os.environ["GITHUB_REPOSITORY"]; require(repo=="d3lefts/d3lefts","wrong repository")
     api=API(repo,os.environ["GH_TOKEN"])
     entry=api.request("/contents/"+DATA_FILE,{"ref":DATA_BRANCH})
-    data=json.loads(base64.b64decode(entry["content"])) if entry.get("encoding")=="base64" else None
+    if entry.get("encoding")!="base64":
+        blob=api.request("/git/blobs/"+entry["sha"])
+        require(blob.get("encoding")=="base64","missing data blob")
+        entry_content=blob["content"]
+    else:entry_content=entry["content"]
+    data=json.loads(base64.b64decode(entry_content))
     require(data is not None,"missing data branch seed")
     validate(data)
     now=dt.datetime.now(dt.timezone.utc)
@@ -264,7 +351,7 @@ def main():
             for i in range(a.days-1,-1,-1):
                 day=(now.date()-dt.timedelta(days=i)).isoformat()
                 yield from api.pages("/actions/runs",{"created":day,"status":"completed"},"workflow_runs")
-    stats=ingest(api,data,runs(),a.max_jobs)
+    stats=ingest(api,data,runs(),a.max_jobs,retry_unresolved=bool(a.run))
     data["last_scan"]={"utc":now.isoformat(),"days":a.days,"explicit_runs":a.run,**stats}
     encoded=(json.dumps(data,ensure_ascii=False,indent=2)+"\n").encode()
     if a.output:a.output.write_bytes(encoded)
