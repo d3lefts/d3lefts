@@ -297,5 +297,27 @@ class ControllerTests(unittest.TestCase):
     def test_zero_replay_units_valid_for_archive_only(self):
         self.assertEqual(e.validate(dict(D,units=[])),[])
 
+    def test_comparator_is_original_named_evidence_not_log_only(self):
+        import json
+        record={"source_commit":"a"*40,"directory":"research/nightfall/unit","declarations":["Example.theorem","Example.other"]}
+        kernels=["Lean paranoid","lean4lean","nanoda","con-leche","con-ron","Lean default"]
+        log="\n".join(["a"*40,"Lean (version 4.36.0-rc2, x86_64, commit "+"b"*40+", Release)","Your solution is okay!"]+[k+" kernel accepts the solution" for k in kernels])
+        def source(api, commit, filename):
+            self.assertEqual(commit,"a"*40)
+            if filename.endswith("comparator.json"):
+                return json.dumps({"challenge_module":"Challenge","solution_module":"Solution",
+                    "theorem_names":["Example.theorem"],"permitted_axioms":["propext"]})
+            if filename.endswith("release-lock.json"):
+                return json.dumps({"lean_source_commit":"b"*40})
+            return 'lake comparator --paranoid\n grep "Your solution is okay!"'
+        with patch.object(e,"source_text",side_effect=source):
+            self.assertEqual(e.verified_names(object(),record,log),{"Example.theorem"})
+            self.assertEqual(e.verified_names(object(),record,log.replace("nanoda kernel accepts the solution","")),set())
+            self.assertEqual(e.verified_names(object(),record,log.replace("a"*40,"c"*40)),set())
+
+    def test_reusable_engine_job_names_are_accepted(self):
+        self.assertEqual(e.accepted_job([dict(GOOD,name="certification / certify wave-1")],"certify wave-1","Replay")["conclusion"],"success")
+        self.assertIsNone(e.accepted_job([dict(GOOD,name="unrelated / certify wave-1")],"certify wave-1","Replay"))
+
 if __name__ == "__main__":
     unittest.main()

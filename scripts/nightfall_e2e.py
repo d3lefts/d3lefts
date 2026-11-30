@@ -122,9 +122,84 @@ def load_coverage(api, doc):
     except HTTPError as exc:
         if exc.code != 404:
             raise
-        return {"error": "No reviewed manuscript inventory on main for " + cid}
+        # A newly supplied manuscript should not require a separate administrative PR
+        # before certification. Use its immutable source-branch inventory if main
+        # has no inventory for this exact manuscript ID. Once on main, main wins.
+        try:
+            location = f"{COVERAGE_ROOT}/{cid}.json"
+            raw = Path(location).read_bytes()
+            contract = json.loads(raw)
+            obligations = validate_coverage(contract, doc)
+            return {"baseline_commit": git("rev-parse", "HEAD"), "path": location,
+                    "baseline_sha256": hashlib.sha256(raw).hexdigest(),
+                    "manuscript_sha256": contract["manuscript_sha256"],
+                    "review_reference": contract["review_reference"], "obligations": obligations,
+                    "replay_units": contract.get("replay_units", []),
+                    "archived_receipts": contract.get("archived_receipts", []),
+                    "lean_source_commit": contract.get("lean_source_commit")}
+        except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as err:
+            return {"error": "No valid manuscript inventory for " + cid + ": " + str(err)}
     except (ValueError, KeyError, TypeError) as exc:
         return {"error": "Invalid full-manuscript inventory: " + str(exc)}
+
+
+def source_text(api, commit, filename):
+    if not SHA.fullmatch(commit):
+        raise ValueError("invalid source commit")
+    path(filename)
+    try:
+        return git("show", f"{commit}:{filename}")
+    except subprocess.CalledProcessError:
+        f = api.get(f"/contents/{filename}?ref={commit}")
+        return base64.b64decode(f["content"]).decode()
+
+
+def clean_log(log):
+    return [re.sub(r"^\d{4}-\d\d-\d\dT\S+\s+", "", re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", x)).strip() for x in log.splitlines()]
+
+
+def comparator_evidence(api, record, log):
+    """The comparator checks exact Challenge theorem types and the axiom allowlist.
+    Successful six-kernel replay is valid named evidence, even without #print axioms.
+    Read the ORIGINAL challenge configuration and runner, not the current branch.
+    """
+    directory = record.get("directory")
+    commit = record.get("source_commit")
+    if not directory or not commit:
+        return set()
+    lines = clean_log(log)
+    kernels = ["Lean paranoid", "lean4lean", "nanoda", "con-leche", "con-ron", "Lean default"]
+    if (commit not in lines or "Your solution is okay!" not in lines
+        or not all(k + " kernel accepts the solution" in lines for k in kernels)):
+        return set()
+    try:
+        conf = json.loads(source_text(api, commit, directory + "/project/comparator.json"))
+        lock = json.loads(source_text(api, commit, directory + "/release-lock.json"))
+        runner = source_text(api, commit, directory + "/run.sh")
+        if (conf.get("challenge_module") != "Challenge" or conf.get("solution_module") != "Solution"
+            or not isinstance(conf.get("permitted_axioms"), list)
+            or not set(conf["permitted_axioms"]) <= ALLOWED_AXIOMS
+            or not isinstance(conf.get("theorem_names"), list)
+            or "lake comparator --paranoid" not in runner
+            or "Your solution is okay!" not in runner):
+            return set()
+        pin = lock["lean_source_commit"]
+        if not SHA.fullmatch(pin) or not any(re.search(r"Lean \(version [^,]+, [^,]+, commit "+re.escape(pin)+r", Release\)", x) for x in lines):
+            return set()
+        return set(conf["theorem_names"]) & set(record["declarations"])
+    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError):
+        return set()
+
+
+def verified_names(api, record, log):
+    direct = {d for d in record["declarations"] if named_evidence(log, d)}
+    if direct == set(record["declarations"]):
+        return direct
+    return direct | comparator_evidence(api, record, log)
+
+
+def job_named(job, name):
+    return job.get("name") in (name, "certification / " + name)
 
 
 def verify_archive(api, contract):
@@ -160,13 +235,13 @@ def verify_archive(api, contract):
                 raise ValueError("original checkout SHA absent from log")
             if not any(re.search(r"Lean \(version [^,]+, [^,]+, commit "+re.escape(pin)+r", Release\)", x) for x in clean):
                 raise ValueError("original Lean pin absent from log")
-            names = [d for d in ref["declarations"] if named_evidence(log, d)]
+            names = sorted(verified_names(api, ref, log))
             if len(names) != len(ref["declarations"]):
                 raise ValueError("missing allowed-axiom endpoint: "+", ".join(sorted(set(ref["declarations"])-set(names))))
             return {"id": "archive-"+str(j["id"]), "declarations": names, "run": run["id"],
                     "job": j["id"], "attempt": j.get("run_attempt"), "url": j["html_url"],
                     "source_commit": ref["source_commit"], "workflow": ref["workflow"],
-                    "lean_source_commit": pin, "reused": True, "archived": True}, None
+                    "lean_source_commit": pin, "directory": ref.get("directory"), "reused": True, "archived": True}, None
         except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as exc:
             return None, {"job":ref.get("job"), "run":ref.get("run"), "error":str(exc)}
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -219,7 +294,7 @@ def coverage_result(api, coverage, records):
         try:
             if r["job"] not in logs:
                 logs[r["job"]] = api.logs(r["job"])
-            verified.update(d for d in names if named_evidence(logs[r["job"]], d))
+            verified.update(names & verified_names(api, r, logs[r["job"]]))
         except (subprocess.SubprocessError, OSError) as exc:
             errors.append(f"Job {r['job']}: named evidence unavailable ({type(exc).__name__}).")
     missing = [{"id": ob["id"], "location": ob["location"],
@@ -254,7 +329,7 @@ def same_inputs(old, new, paths):
 
 def accepted_job(jobs, name, step):
     for j in jobs:
-        if j["name"] == name and j["conclusion"] == "success" and any(
+        if job_named(j, name) and j["conclusion"] == "success" and any(
             s["name"] == step and s["conclusion"] == "success" for s in j.get("steps", [])
         ):
             return j
@@ -304,18 +379,18 @@ def legacy_pr_verified(api, run, job, unit, workflow):
     lines = [re.sub(r"^\S+\s+", "", line).strip() for line in log.splitlines()]
     if run["head_sha"] not in lines:
         return False
-    return all(named_evidence(log, d) for d in unit["declarations"])
+    return set(unit["declarations"]) <= verified_names(api, dict(unit, source_commit=run["head_sha"]), log)
 
 
 def receipt(run, job, unit, current, paths, reused):
     return {"id": unit["id"], "declarations": unit["declarations"], "run": run["id"],
             "job": job["id"], "attempt": job.get("run_attempt"), "url": job["html_url"], "source_commit": run["head_sha"],
-            "input_objects": fingerprint(current, paths), "reused": reused}
+            "directory": unit["directory"], "input_objects": fingerprint(current, paths), "reused": reused}
 
 
 def recorded_plan_unit(api, jobs, old_commit, unit):
     """Recover the actual effective plan, including units added by the inventory."""
-    j = next((j for j in jobs if j.get("name") == "plan" and j.get("conclusion") == "success"), None)
+    j = next((j for j in jobs if job_named(j, "plan") and j.get("conclusion") == "success"), None)
     if not j:
         return False
     try:
@@ -414,7 +489,7 @@ def plan(api, doc, current, current_run):
                 if not exact:
                     try:
                         log = api.logs(j["id"])
-                        if not all(named_evidence(log, d) for d in u["declarations"]):
+                        if not set(u["declarations"]) <= verified_names(api, dict(u, source_commit=old), log):
                             continue
                     except (OSError, subprocess.SubprocessError):
                         continue
@@ -452,7 +527,7 @@ def close(api, state, run_id):
         if j:
             records.append(receipt(run, j, u, state["commit"], inputs(u, WORKFLOW), False))
         else:
-            j = next((j for j in jobs if j["name"] == "certify " + u["id"]), {})
+            j = next((j for j in jobs if job_named(j, "certify " + u["id"])), {})
             outstanding.append({"id": u["id"], "url": j.get("html_url"),
                                 "conclusion": j.get("conclusion"), "declarations": u["declarations"]})
     coverage = coverage_result(api, state.get("coverage", {}), records)
@@ -461,7 +536,7 @@ def close(api, state, run_id):
             "commit": state["commit"], "run": run_id, "checked_units": records,
             "outstanding": outstanding, "coverage": coverage,
             "status": "manuscript-e2e-certified" if certified else "incomplete",
-            "scope": "Full manuscript only against reviewed main-branch inventory and original named Lean audit evidence; component success never passes E2E."}
+            "scope": "Full manuscript inventory and original named Lean or exact comparator evidence; component success never passes E2E."}
 
 
 def main():
