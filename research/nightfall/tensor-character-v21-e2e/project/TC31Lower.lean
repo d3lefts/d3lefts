@@ -37,7 +37,7 @@ def splitRow (k0 k1 : K) (S : Finset J) (p : Option S) : J → pureFactor K :=
   fun j => match p with
   | none => if j∈S then e0 k0 else e01 k0 k1
   | some i => if j=i.val then e0 k1 else
-      if j∈S ∧ j<i.val then e0 k0 else e01 k0 k1
+      if j∈S ∧ (j < i.val) then e0 k0 else e01 k0 k1
 
 def probe (k0 k1 : K) (S : Finset J) (p : Option S) : J → K :=
   fun j => match p with
@@ -170,7 +170,7 @@ theorem split_sum_valid (k0 k1 : K) (hne : k0≠k1) (S : Finset J)
       intro j _
       by_cases hji : j=i
       · simp [splitRow,p,hji,e0,hxi]
-      · by_cases hj : j∈S ∧ j<i
+      · by_cases hj : j∈S ∧ (j < i)
         · have hxj : x j=k0 := by
             rcases hx j with h|h
             · exact h
@@ -244,8 +244,9 @@ theorem splitSupport_frequency (k0 k1 : K) (hne : k0≠k1) (S : Finset J) :
     | none => by_cases h : j∈S <;> simp [splitRow,h,e0,e01,hj0,hj1]
     | some i =>
       by_cases h : j=i.val
-      · simp [splitRow,h,e0,hj1]
-      · by_cases h' : j∈S ∧ j<i.val <;> simp [splitRow,h,h',e0,e01,hj0,hj1]
+      · have hi : x i.val ≠ k1 := by simpa only [← h] using hj1
+        simp [splitRow,h,e0,hi]
+      · by_cases h' : j∈S ∧ (j < i.val) <;> simp [splitRow,h,h',e0,e01,hj0,hj1]
 
 theorem full_pure_fiber_lower (k0 k1 : K) (hne : k0≠k1) (d : ℕ)
     (hd : 1≤d) :
@@ -256,8 +257,8 @@ theorem full_pure_fiber_lower (k0 k1 : K) (hne : k0≠k1) (d : ℕ)
   rw [← Finset.card_univ,← Finset.card_powersetCard]
   apply Finset.card_le_card_of_injOn (f := splitSupport k0 k1 hne)
   · intro S hS
-    apply Finset.mem_filter.mpr
-    refine ⟨Finset.mem_univ _,splitSupport_primitive k0 k1 hne S,?_,
+    simp only [primitiveFiber, Finset.mem_filter, Finset.mem_univ, true_and]
+    refine ⟨splitSupport_primitive k0 k1 hne S,?_,
       splitSupport_frequency k0 k1 hne S⟩
     rw [splitSupport_card,(Finset.mem_powersetCard.mp hS).2]
     omega
@@ -275,7 +276,9 @@ theorem fullFactors_nonzero (L : ℕ) (k0 : K)
     (a : Fin L → pureFactor K) (j : ℕ) :
     fullFactors L k0 a j≠0 := by
   unfold fullFactors
-  split_ifs <;> exact Subtype.property _
+  split_ifs with h
+  · exact (a ⟨j,h⟩).property
+  · exact (e0 k0).property
 
 theorem full_prefix_eval (L : ℕ) (k0 : K)
     (a : Fin L → pureFactor K) (x : Nightfall.TensorCharacterV12.Wave4.Coord K L) :
