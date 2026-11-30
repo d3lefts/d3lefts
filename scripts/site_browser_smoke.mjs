@@ -443,7 +443,9 @@ try{
    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("nightfall.discovery.v1")).projects.length),previous,"Duplicate frozen branch cannot create two portfolios");
 
    await page.goto(origin+"index.html",{waitUntil:"load"});
-   assert.equal(await page.locator("#work.sf-library-invite").count(),1,"owner-curated full research library invitation");
+   assert.equal(await page.locator('#work[href="research.html"]').count(),1,"Compact homepage links directly to research library");
+   await page.goto(origin+"research-overview.html#work",{waitUntil:"load"});
+   assert.equal(await page.locator("#work.sf-library-invite").count(),1,"owner-curated full research library invitation retained in detailed overview");
    assert.equal(await page.locator('#work a[href="research.html"]').count(),1,"full research library entry");
    assert.equal(await page.locator('#work a[href="passport.html"]').count(),1,"separate original proof passport entry");
   }
