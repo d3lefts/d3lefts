@@ -88,12 +88,12 @@ theorem unit_offcube_bound (p : Coeff I) (d : ℕ) (hd : Degree p d)
   ring
 
 theorem chebAtTwo_nonneg (d : ℕ) : 0 ≤ chebAtTwo d := by
-  have hp : Degree (fun _ : Finset I => (0:ℝ)) d := fun _ _ => rfl
-  have hb : Bounded (fun _ : Finset I => (0:ℝ)) 1 := by
+  have hp : Degree (fun _ : Finset Unit => (0:ℝ)) d := fun _ _ => rfl
+  have hb : Bounded (fun _ : Finset Unit => (0:ℝ)) 1 := by
     intro x
-    change |∑ S : Finset I, 0 * ∏ i ∈ S, sign (x i)| ≤ 1
+    change |∑ S : Finset Unit, 0 * ∏ i ∈ S, sign (x i)| ≤ 1
     simp
-  have h := unit_offcube_bound (fun _ : Finset I => (0:ℝ)) d hp hb
+  have h := unit_offcube_bound (fun _ : Finset Unit => (0:ℝ)) d hp hb
     (fun _ => 0) (by simp)
   simpa [realEval] using h
 
