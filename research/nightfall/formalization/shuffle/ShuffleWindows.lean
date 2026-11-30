@@ -142,6 +142,7 @@ theorem window_gluing (w L : Nat) (hw : 2 ≤ w)
             by_cases hjz : j=z
             · subst j
               rw [← hn,yn]
+              simp
             · exact (yshared j (by omega)).2
           · by_cases hjz : j=z
             · subst j
@@ -177,7 +178,7 @@ theorem farOffsets_length (m : Nat) :
   | succ m ih =>
     simp only [farOffsets,List.length_append,List.length_map,List.length_range]
     rw [Nat.mul_add,ih]
-    rw [Nat.succ_mul]
+    simp only [Nat.add_mul, Nat.mul_add, Nat.mul_one, Nat.one_mul]
     omega
 
 def distantPairs (n w : Nat) : List (Fin n × Fin n) :=
