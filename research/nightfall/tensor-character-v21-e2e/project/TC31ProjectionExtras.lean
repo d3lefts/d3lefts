@@ -17,8 +17,9 @@ def supportMap (a : I → P → Binary) (S : Finset I) : (S → Binary) →ₗ[B
   toFun v := ∑ i : S,v i • a i.val
   map_add' x y := by simp [Pi.add_apply,add_smul,Finset.sum_add_distrib]
   map_smul' r x := by
-    simp only [Pi.smul_apply,smul_eq_mul,← mul_smul]
-    rw [Finset.smul_sum]
+    rcases binary_cases r with hr | hr
+    · rw [hr]; simp
+    · rw [hr]; simp
 
 def supportExtend (S : Finset I) (v : S → Binary) : I → Binary :=
   fun i => if h : i∈S then v ⟨i,h⟩ else 0
