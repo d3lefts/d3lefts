@@ -81,7 +81,13 @@ theorem deletion_comp_eval {I : Type*} [Fintype I] [DecidableEq I]
   classical
   change (∑ W : Finset I, if U ⊆ W ∧ W \ C = T then
     (∑ S : Finset I, if V ⊆ S ∧ S \ D = W then p S else 0) else 0) = _
-  simp_rw [← Finset.sum_ite_irrel]
+  have hdist (W : Finset I) :
+      (if U ⊆ W ∧ W \ C = T then
+        (∑ S : Finset I, if V ⊆ S ∧ S \ D = W then p S else 0) else 0) =
+      ∑ S : Finset I, if U ⊆ W ∧ W \ C = T then
+        (if V ⊆ S ∧ S \ D = W then p S else 0) else 0 := by
+    split_ifs <;> simp
+  simp_rw [hdist]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro S _
@@ -119,8 +125,7 @@ theorem deletion_commute_disjoint {I : Type*} [Fintype I] [DecidableEq I]
     ext i
     simp only [Finset.mem_sdiff]
     tauto
-  rw [h1,h2,he]
-  rw [and_comm (V ⊆ S) (U ⊆ S)]
+  by_cases hu : U ⊆ S <;> by_cases hv : V ⊆ S <;> simp [h1,h2,he,hu,hv]
 
 theorem local_operator_disjoint {I : Type*} [Fintype I] [DecidableEq I]
     (U V : Finset I) (ell k p : Coeff I) (hUV : Disjoint U V) :
@@ -130,12 +135,12 @@ theorem local_operator_disjoint {I : Type*} [Fintype I] [DecidableEq I]
   simp only [LinearMap.sum_apply, LinearMap.smul_apply, map_sum, map_smul, Finset.smul_sum]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
-  intro D hD
-  apply Finset.sum_congr rfl
   intro C hC
+  apply Finset.sum_congr rfl
+  intro D hD
   rw [deletion_commute_disjoint U C V D hUV (Finset.mem_powerset.mp hC)
     (Finset.mem_powerset.mp hD)]
-  rw [smul_comm (ell C) (k D)]
+  exact smul_comm (k D) (ell C) _
 
 noncomputable def directValue {I : Type*} [Fintype I] [DecidableEq I]
     (r : Finset I → Finset I) (p : Coeff I) (x : I → Bool) : ℝ :=
@@ -168,18 +173,21 @@ theorem direct_operator_identity {I : Type*} [Fintype I] [DecidableEq I]
   apply Finset.sum_congr rfl
   intro S _
   rw [← monomial_reduce_symbol r hr x S, ← hH S x]
-  rw [mul_assoc, Finset.mul_sum]
+  rw [← mul_assoc, Finset.mul_sum]
   symm
   calc
     (∑ U : Finset I, H U x * ((if U ⊆ S then p S else 0) * monomial x S)) =
-      ∑ U ∈ S.powerset, H U x * (p S * monomial x S) := by
-        rw [← Finset.sum_filter]
-        apply Finset.sum_congr _ _
-        · ext U
-          simp
-        · intro U hU
-          simp [Finset.mem_powerset.mp (by simpa using hU)]
+      ∑ U : Finset I, if U ⊆ S then H U x * (p S * monomial x S) else 0 := by
+        apply Finset.sum_congr rfl
+        intro U _
+        by_cases hu : U ⊆ S <;> simp [hu]
+    _ = ∑ U ∈ (univ : Finset (Finset I)).filter (fun U => U ⊆ S),
+          H U x * (p S * monomial x S) := by rw [Finset.sum_filter]
     _ = _ := by
+      have he : (univ : Finset (Finset I)).filter (fun U => U ⊆ S) = S.powerset := by
+        ext U
+        simp
+      rw [he]
       apply Finset.sum_congr rfl
       intro U _
       ring

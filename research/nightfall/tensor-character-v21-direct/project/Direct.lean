@@ -169,7 +169,8 @@ theorem reduce_primitive {I G : Type*} [LinearOrder I] [AddCommGroup G]
   have hpos : 0 < C.card := Finset.card_pos.mpr hn
   have hf : Feasible p S (R \ C) :=
     ⟨Finset.sdiff_subset.trans hr.1.1,hs.trans hr.1.2⟩
-  exact hr.2 _ hf (Or.inl (by omega))
+  have hlt : (R \ C).card < R.card := by omega
+  exact hr.2 _ hf (Or.inl hlt)
 
 theorem reduce_fixed {I G : Type*} [LinearOrder I] [AddCommGroup G]
     (p : I → G) (S : Finset I) (hp : Primitive p S) : reduce p S = S := by
