@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Nightfall.TensorCharacterV12.Wave6.primitive_small",
+    "Nightfall.TensorCharacterV12.Wave6.project_degree",
+    "Nightfall.TensorCharacterV12.Wave6.project_primitive",
+    "Nightfall.TensorCharacterV12.Wave6.deletion_degree",
+    "Nightfall.TensorCharacterV12.Wave6.deletion_code",
+    "Nightfall.TensorCharacterV12.Wave6.remainder_degree",
+    "Nightfall.TensorCharacterV12.Wave6.remainder_code",
+    "Nightfall.TensorCharacterV12.Wave6.degree_add",
+    "Nightfall.TensorCharacterV12.Wave6.degree_mono",
+    "Nightfall.TensorCharacterV12.Wave6.primitive_add",
+    "Nightfall.TensorCharacterV12.Wave6.recursive_extension",
+    "Nightfall.TensorCharacterV12.Wave6.primitive_extension_from_cluster_estimates"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
