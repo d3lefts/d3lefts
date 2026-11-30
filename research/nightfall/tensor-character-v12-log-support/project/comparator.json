@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Nightfall.TensorCharacterV12.LogSupport.constant_wSeries",
+    "Nightfall.TensorCharacterV12.LogSupport.map_logOf",
+    "Nightfall.TensorCharacterV12.LogSupport.prune_monomial",
+    "Nightfall.TensorCharacterV12.LogSupport.prune_wSeries",
+    "Nightfall.TensorCharacterV12.LogSupport.prune_outside_coefficient",
+    "Nightfall.TensorCharacterV12.LogSupport.log_outside_coefficient",
+    "Nightfall.TensorCharacterV12.LogSupport.log_disconnected_zero"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
