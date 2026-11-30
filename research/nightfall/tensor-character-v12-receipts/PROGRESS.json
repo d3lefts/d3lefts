@@ -3,7 +3,7 @@
   "manuscript": "Tensor Character v1.2",
   "sha256": "c1c112f211dbe3df4b1e9bcffd0853fe35cfb8651c14a0af5f207b506a26bdbb",
   "status": "partial; not E2E",
-  "accepted_endpoint_count": 59,
+  "accepted_endpoint_count": 77,
   "accepted": [
     {
       "wave": 1,
@@ -29,21 +29,25 @@
       "wave": 5,
       "count": 12,
       "run": 46376061913
-    }
-  ],
-  "pending": [
+    },
     {
       "wave": 6,
       "count": 12,
-      "prior_failed_run": 46376061962,
-      "repair": "replace restricted simp set with simp [hv] to discharge if True",
-      "status": "new patch pending"
+      "run": 46378769595,
+      "job": 141712724401
     },
     {
       "scope": "rank-additive connectivity bridge",
       "count": 6,
-      "run": 46376584718,
-      "status": "pending"
+      "run": 46378769595,
+      "job": 141712724460
+    }
+  ],
+  "pending": [
+    {
+      "scope": "rank-four full-rank tail rigidity",
+      "count": 1,
+      "status": "candidate; controller replay required"
     }
   ],
   "remaining": [
@@ -60,5 +64,11 @@
     "existing finite circuit peeling and additive character Parseval modules (verify receipts and match exact model)"
   ],
   "scope_note": "Accepted comparator endpoints include conditional lemmas; count does not measure percentage of manuscript certified. No independent semantic review of challenge statements yet. No change to active toolchain or production branch. Known overlap: fiber_energy was independently reproved despite existing grouped_energy_bound; count measures verified declarations, not novel contributions.",
-  "reuse_map": "REUSE_MAP.json"
+  "reuse_map": "REUSE_MAP.json",
+  "controller_closure": {
+    "run": 46378769595,
+    "artifact": 15357902038,
+    "commit": "c9bdfb4ffe336ca3525f6fb216f9590b893c124e",
+    "scope": "seven declared units only"
+  }
 }
