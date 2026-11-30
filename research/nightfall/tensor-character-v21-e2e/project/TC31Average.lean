@@ -211,7 +211,7 @@ theorem concrete_projection_norm (a : I → P → Binary) (d j : ℕ)
     (p : Coeff I) (M : ℝ) (hM : 0<M) (hd : Degree p d) (hp : Bounded p M) :
     Bounded (filterProjection a j p) (normProduct (2*chebAtTwo d) j*M) := by
   have hC : 0≤2*chebAtTwo d := by
-    have h := chebAtTwo_nonneg (I := I) d
+    have h := chebAtTwo_nonneg d
     linarith
   induction j generalizing p M with
   | zero => simpa [filterProjection,normProduct] using hp
