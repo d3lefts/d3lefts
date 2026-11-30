@@ -40,7 +40,7 @@ measure() {
 measure resolve timeout 300 lake resolve-deps
 cmp lake-manifest.json "$work/manifest.expected"
 python3 "$src/verify-deps.py" | tee "$out/dependencies.txt"
-measure selective-cache timeout 900 lake exe cache get Mathlib.Data.Finset.Powerset Mathlib.Data.Fintype.Powerset Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Module.LinearMap.Basic Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.LinearAlgebra.Basic Mathlib.Data.ZMod.Basic Mathlib.Tactic
+measure selective-cache timeout 900 lake exe cache get Mathlib.Data.Finset.Powerset Mathlib.Data.Fintype.Powerset Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Module.LinearMap.Basic Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.LinearAlgebra.Dimension.Constructions Mathlib.Data.ZMod.Basic Mathlib.Tactic
 python3 "$src/verify-deps.py" > "$out/dependencies-after-cache.txt"
 cmp lake-manifest.json "$work/manifest.expected"
 measure cold timeout 900 lake build Operator

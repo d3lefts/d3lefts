@@ -1,7 +1,7 @@
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Finset.Max
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.LinearAlgebra.Basic
+import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic
 
