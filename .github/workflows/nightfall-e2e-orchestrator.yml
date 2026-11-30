@@ -34,7 +34,8 @@ permissions:
   actions: read
 concurrency:
   group: nightfall-e2e-${{ github.ref }}
-  cancel-in-progress: false
+  # Only superseded PR validation is disposable; certification runs retain their receipts.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   test:
     if: github.event_name == 'pull_request'
