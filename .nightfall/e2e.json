@@ -17,7 +17,10 @@
         "Nightfall.TensorCharacterV21.reduce_direct_sum",
         "Nightfall.TensorCharacterV21.direct_exponent",
         "Nightfall.TensorCharacterV21.quantum_exponent",
-        "Nightfall.TensorCharacterV21.direct_exponent_table"
+        "Nightfall.TensorCharacterV21.direct_exponent_table",
+        "Nightfall.TensorCharacterV21.symbol_support",
+        "Nightfall.TensorCharacterV21.symbol_frequency_zero",
+        "Nightfall.TensorCharacterV21.symbol_factor"
       ],
       "legacy": []
     },
@@ -56,9 +59,6 @@
       "directory": "research/nightfall/tensor-character-v21-symbol-ring",
       "inputs": [],
       "declarations": [
-        "Nightfall.TensorCharacterV21.symbol_support",
-        "Nightfall.TensorCharacterV21.symbol_frequency_zero",
-        "Nightfall.TensorCharacterV21.symbol_factor",
         "Nightfall.TensorCharacterV21.symbol_mobius_reconstruct",
         "Nightfall.TensorCharacterV21.symbol_log_partition"
       ],

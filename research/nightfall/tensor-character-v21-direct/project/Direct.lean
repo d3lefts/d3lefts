@@ -330,6 +330,55 @@ theorem direct_exponent_table :
       directQueryExp 8 = 26 ∧ directQueryExp 10 = 34 ∧ directQueryExp 12 = 42 := by
   decide
 
+
+-- Actual pointwise sign-function symbols from manuscript §5.2.
+-- Defined over ℝ on arbitrary coordinate assignments, hence also on signs.
+noncomputable def symbol {I G : Type*} [LinearOrder I] [AddCommGroup G]
+    (p : I → G) (S : Finset I) (x : I → ℝ) : ℝ :=
+  ∏ i ∈ S \ reduce p S, x i
+
+theorem symbol_support {I G : Type*} [LinearOrder I] [AddCommGroup G]
+    (p : I → G) (S : Finset I) (x y : I → ℝ)
+    (h : ∀ i ∈ S, x i = y i) :
+    symbol p S x = symbol p S y := by
+  unfold symbol
+  apply Finset.prod_congr rfl
+  intro i hi
+  exact h i (Finset.mem_sdiff.mp hi).1
+
+theorem symbol_frequency_zero {I G : Type*} [LinearOrder I] [AddCommGroup G]
+    (p : I → G) (S : Finset I) :
+    freq p (S \ reduce p S) = 0 := by
+  have hr := reduce_best p S
+  have h := Finset.sum_sdiff (s₁ := reduce p S) (s₂ := S) (f := p) hr.1.1
+  change freq p (S \ reduce p S) + freq p (reduce p S) = freq p S at h
+  rw [hr.1.2] at h
+  exact add_right_cancel (h.trans (zero_add _).symm)
+
+theorem symbol_factor {I P : Type*} [LinearOrder I] (p : I → P → F2)
+    (A B : Finset I) (hd : Disjoint A B)
+    (hs : Disjoint (rowSpan p A) (rowSpan p B)) (x : I → ℝ) :
+    symbol p (A ∪ B) x = symbol p A x * symbol p B x := by
+  classical
+  have ha := (reduce_best p A).1.1
+  have hb := (reduce_best p B).1.1
+  have he : (A ∪ B) \ (reduce p A ∪ reduce p B) =
+      (A \ reduce p A) ∪ (B \ reduce p B) := by
+    ext i
+    simp only [Finset.mem_sdiff,Finset.mem_union]
+    constructor
+    · rintro ⟨hi,hn⟩
+      rcases hi with hi | hi
+      · exact Or.inl ⟨hi,fun h => hn (Or.inl h)⟩
+      · exact Or.inr ⟨hi,fun h => hn (Or.inr h)⟩
+    · rintro (⟨hi,hn⟩ | ⟨hi,hn⟩)
+      · exact ⟨Or.inl hi,fun h => h.elim hn
+          (fun h => Finset.disjoint_left.mp hd hi (hb h))⟩
+      · exact ⟨Or.inr hi,fun h => h.elim
+          (fun h => Finset.disjoint_left.mp hd (ha h) hi) hn⟩
+  unfold symbol
+  rw [reduce_direct_sum p A B hd hs,he,Finset.prod_union (hd.mono Finset.sdiff_subset Finset.sdiff_subset)]
+
 end Nightfall.TensorCharacterV21
 #print axioms Nightfall.TensorCharacterV21.reduce_best
 #print axioms Nightfall.TensorCharacterV21.reduce_primitive
@@ -340,3 +389,7 @@ end Nightfall.TensorCharacterV21
 #print axioms Nightfall.TensorCharacterV21.direct_exponent
 #print axioms Nightfall.TensorCharacterV21.quantum_exponent
 #print axioms Nightfall.TensorCharacterV21.direct_exponent_table
+
+#print axioms Nightfall.TensorCharacterV21.symbol_support
+#print axioms Nightfall.TensorCharacterV21.symbol_frequency_zero
+#print axioms Nightfall.TensorCharacterV21.symbol_factor
