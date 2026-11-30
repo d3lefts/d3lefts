@@ -54,11 +54,9 @@ theorem mem_zeroSets (a : I → P → Binary) (S T : Finset I) :
 theorem linear_comb_indicator (a : I → P → Binary) (S : Finset I) :
     (∑ i, indicator S i • a i) = frequency a S := by
   classical
-  unfold indicator frequency
+  simp only [indicator, ite_smul, one_smul, zero_smul, frequency]
   rw [← Finset.sum_filter]
-  apply Finset.sum_congr rfl
-  intro i _
-  by_cases hi : i ∈ S <;> simp [hi]
+  simp
 
 theorem sum_complement (a : I → P → Binary) (S T : Finset I) (h : T ⊆ S) :
     frequency a (S \ T) + frequency a T = frequency a S :=
