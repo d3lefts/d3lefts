@@ -1,0 +1,122 @@
+name: Shuffle pair-only baseline thresholds
+on:
+  pull_request:
+    branches: [nightfall/shuffle-window-lemmas]
+    paths:
+      - 'research/nightfall/formalization/shuffle/ShufflePair.lean'
+      - 'research/nightfall/formalization/shuffle/pair_lower_duals.py'
+      - 'research/nightfall/formalization/shuffle/sat/pair_*.py'
+      - '.github/workflows/shuffle-pair-baselines.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shuffle-pair-baselines-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  pair:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - k: 2
+            n: 6
+          - k: 3
+            n: 12
+          - k: 4
+            n: 26
+          - k: 5
+            n: 44
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install pinned Lean and untrusted LP dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          python -m venv "$RUNNER_TEMP/pair-lp"
+          "$RUNNER_TEMP/pair-lp/bin/pip" install numpy scipy
+      - name: Verify new pair-only checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=research/nightfall/formalization/shuffle
+          export LEAN_PATH="$RUNNER_TEMP/pair-objects"
+          mkdir -p "$LEAN_PATH" pair-output/logs
+          for mod in ShuffleCore ShuffleBoolean ShuffleGeometry ShuffleLower ShufflePair; do
+            lean -o "$LEAN_PATH/$mod.olean" "$dir/$mod.lean" 2>&1 | tee "pair-output/logs/$mod.log"
+          done
+      - name: Generate and verify pair-only avoiding witness
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$RUNNER_TEMP/pair-objects"
+          dir=research/nightfall/formalization/shuffle
+          "$RUNNER_TEMP/pair-lp/bin/python" "$dir/pair_lower_duals.py" ${{ matrix.k }} pair-output/lower | tee pair-output/logs/lower-generation.log
+          cd pair-output/lower
+          base=$(head -1 modules.txt)
+          last=$(tail -1 modules.txt)
+          lean -o "$LEAN_PATH/$base.olean" "$base.lean" 2>&1 | tee "../logs/$base.log"
+          sed '1d;$d' modules.txt | xargs -P 3 -I '{}' bash -c 'set -e; lean -o "$LEAN_PATH/$1.olean" "$1.lean" > "../logs/$1.log" 2>&1 || { cat "../logs/$1.log"; exit 1; }; echo "$1 verified"' _ '{}'
+          lean -o "$LEAN_PATH/$last.olean" "$last.lean" 2>&1 | tee "../logs/$last.log"
+      - name: Generate pair-only RUP proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=research/nightfall/formalization/shuffle/sat
+          mkdir -p pair-output/upper
+          python "$dir/pair_sat.py" generate ${{ matrix.k }} pair-output/upper
+          solver="$(dirname "$(elan which lean)")/cadical"
+          if [ ! -x "$solver" ]; then solver="$(command -v cadical)"; fi
+          set +e
+          timeout 600 "$solver" --plain --lrat --binary=false pair-output/upper/upper.cnf pair-output/upper/upper.lrat > pair-output/logs/solver.log 2>&1
+          rc=$?
+          set -e
+          tail -20 pair-output/logs/solver.log
+          test "$rc" -eq 20
+          python "$dir/pair_sat.py" reconstruct ${{ matrix.k }} pair-output/upper
+          python "$dir/pair_shards.py" split pair-output/upper/Upper.lean pair-output/modules
+      - name: Kernel-check only pair baseline proof modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=research/nightfall/formalization/shuffle/sat
+          timeout 125m python "$dir/pair_shards.py" build pair-output/upper/Upper.lean pair-output/modules --objects "$RUNNER_TEMP/pair-objects" --logs pair-output/logs --workers 3 --seconds 1800 | tee pair-output/logs/shards.log
+      - name: Exact pair-only theorem and small-case upper bridge
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$RUNNER_TEMP/pair-objects"
+          k=${{ matrix.k }}
+          n=${{ matrix.n }}
+          cat > pair-output/PairExact.lean <<EOF
+          import PairTerminal
+          import PairLowerTerminal$k
+          namespace Nightfall.Shuffle
+          theorem M${k}_exact : ExactPairThreshold $k $n :=
+            pair_exact_from_adjacent (by decide) M${k}_upper M${k}_lower
+          theorem N${k}_le_pair_baseline : Forces $k $n :=
+            pair_forces_unrestricted M${k}_upper
+          #print axioms M${k}_exact
+          #print axioms N${k}_le_pair_baseline
+          end Nightfall.Shuffle
+          EOF
+          lean -o "$LEAN_PATH/PairExact.olean" pair-output/PairExact.lean 2>&1 | tee pair-output/logs/exact.log
+          if grep -Er 'sorryAx|Lean\.ofReduceBool|_native|uses .sorry.' pair-output/logs; then exit 1; fi
+          git rev-parse HEAD > pair-output/logs/commit.txt
+          sha256sum lean-toolchain research/nightfall/formalization/shuffle/ShufflePair.lean pair-output/PairExact.lean > pair-output/logs/source.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-pair-baseline-k${{ matrix.k }}
+          path: |
+            pair-output/logs/
+            pair-output/lower/
+            pair-output/upper/
+            pair-output/PairExact.lean
