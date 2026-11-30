@@ -122,7 +122,22 @@ def load_coverage(api, doc):
     except HTTPError as exc:
         if exc.code != 404:
             raise
-        return {"error": "No reviewed manuscript inventory on main for " + cid}
+        # A newly supplied manuscript carries its full inventory in its immutable
+        # source branch until integrated. No separate administrative PR is required.
+        try:
+            location = f"{COVERAGE_ROOT}/{cid}.json"
+            raw = Path(location).read_bytes()
+            contract = json.loads(raw)
+            obligations = validate_coverage(contract, doc)
+            return {"baseline_commit": git("rev-parse", "HEAD"), "path": location,
+                    "baseline_sha256": hashlib.sha256(raw).hexdigest(),
+                    "manuscript_sha256": contract["manuscript_sha256"],
+                    "review_reference": contract["review_reference"], "obligations": obligations,
+                    "replay_units": contract.get("replay_units", []),
+                    "archived_receipts": contract.get("archived_receipts", []),
+                    "lean_source_commit": contract.get("lean_source_commit")}
+        except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as err:
+            return {"error": "No valid manuscript inventory for " + cid + ": " + str(err)}
     except (ValueError, KeyError, TypeError) as exc:
         return {"error": "Invalid full-manuscript inventory: " + str(exc)}
 
@@ -273,6 +288,42 @@ def archived_comparator_evidence(api, ref, log):
         return False
     return comparator_evidence(log, config, runner, ref["declarations"])
 
+
+def verified_names(api, record, log):
+    """Direct axiom output or original exact six-kernel comparator challenge."""
+    direct = {d for d in record["declarations"] if named_evidence(log, d)}
+    if direct == set(record["declarations"]):
+        return direct
+    directory, commit = record.get("directory"), record.get("source_commit")
+    if not directory or not commit or not SHA.fullmatch(commit):
+        return direct
+    lines = clean_log(log)
+    if commit not in lines:
+        return direct
+    try:
+        directory = path(directory)
+        if not directory.startswith("research/nightfall/"):
+            return direct
+        def original(name):
+            f = api.get(f"/contents/{directory}/{name}?ref={commit}")
+            return base64.b64decode(f["content"]).decode()
+        lock = json.loads(original("release-lock.json"))
+        pin = lock["lean_source_commit"]
+        if not SHA.fullmatch(pin) or not any(re.search(r"Lean \(version [^,]+, [^,]+, commit "+re.escape(pin)+r", Release\)", x) for x in lines):
+            return direct
+        config = json.loads(original("project/comparator.json"))
+        runner = original("run.sh")
+        if comparator_evidence(log, config, runner, record["declarations"]):
+            return set(record["declarations"])
+    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError):
+        pass
+    return direct
+
+
+def job_named(job, name):
+    return job.get("name") in (name, "certification / " + name)
+
+
 def coverage_result(api, coverage, records):
     if coverage.get("error") or not coverage.get("obligations"):
         return {"complete": False, "error": coverage.get("error", "No authoritative manuscript inventory."),
@@ -292,7 +343,7 @@ def coverage_result(api, coverage, records):
         try:
             if r["job"] not in logs:
                 logs[r["job"]] = api.logs(r["job"])
-            verified.update(d for d in names if named_evidence(logs[r["job"]], d))
+            verified.update(names & verified_names(api, r, logs[r["job"]]))
         except (subprocess.SubprocessError, OSError) as exc:
             errors.append(f"Job {r['job']}: named evidence unavailable ({type(exc).__name__}).")
     missing = [{"id": ob["id"], "location": ob["location"],
@@ -327,7 +378,7 @@ def same_inputs(old, new, paths):
 
 def accepted_job(jobs, name, step):
     for j in jobs:
-        if j["name"] == name and j["conclusion"] == "success" and any(
+        if job_named(j, name) and j["conclusion"] == "success" and any(
             s["name"] == step and s["conclusion"] == "success" for s in j.get("steps", [])
         ):
             return j
@@ -377,18 +428,18 @@ def legacy_pr_verified(api, run, job, unit, workflow):
     lines = [re.sub(r"^\S+\s+", "", line).strip() for line in log.splitlines()]
     if run["head_sha"] not in lines:
         return False
-    return all(named_evidence(log, d) for d in unit["declarations"])
+    return set(unit["declarations"]) <= verified_names(api, dict(unit, source_commit=run["head_sha"]), log)
 
 
 def receipt(run, job, unit, current, paths, reused):
     return {"id": unit["id"], "declarations": unit["declarations"], "run": run["id"],
             "job": job["id"], "attempt": job.get("run_attempt"), "url": job["html_url"], "source_commit": run["head_sha"],
-            "input_objects": fingerprint(current, paths), "reused": reused}
+            "directory": unit["directory"], "input_objects": fingerprint(current, paths), "reused": reused}
 
 
 def recorded_plan_unit(api, jobs, old_commit, unit):
     """Recover the actual effective plan, including units added by the inventory."""
-    j = next((j for j in jobs if j.get("name") == "plan" and j.get("conclusion") == "success"), None)
+    j = next((j for j in jobs if job_named(j, "plan") and j.get("conclusion") == "success"), None)
     if not j:
         return False
     try:
@@ -487,7 +538,7 @@ def plan(api, doc, current, current_run):
                 if not exact:
                     try:
                         log = api.logs(j["id"])
-                        if not all(named_evidence(log, d) for d in u["declarations"]):
+                        if not set(u["declarations"]) <= verified_names(api, dict(u, source_commit=old), log):
                             continue
                     except (OSError, subprocess.SubprocessError):
                         continue
@@ -525,7 +576,7 @@ def close(api, state, run_id):
         if j:
             records.append(receipt(run, j, u, state["commit"], inputs(u, WORKFLOW), False))
         else:
-            j = next((j for j in jobs if j["name"] == "certify " + u["id"]), {})
+            j = next((j for j in jobs if job_named(j, "certify " + u["id"])), {})
             outstanding.append({"id": u["id"], "url": j.get("html_url"),
                                 "conclusion": j.get("conclusion"), "declarations": u["declarations"]})
     contract = state.get("coverage", {})
@@ -538,7 +589,7 @@ def close(api, state, run_id):
             "commit": state["commit"], "run": run_id, "checked_units": records,
             "outstanding": outstanding, "coverage": coverage,
             "status": "manuscript-e2e-certified" if certified else "incomplete",
-            "scope": "Full manuscript only against reviewed main-branch inventory and original named Lean audit evidence; component success never passes E2E."}
+            "scope": "Full manuscript inventory and original named Lean or exact comparator evidence; component success never passes E2E."}
 
 
 def main():

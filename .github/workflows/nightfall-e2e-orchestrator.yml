@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/nightfall-e2e-orchestrator.yml'
+      - '.github/workflows/nightfall-e2e-engine.yml'
       - 'scripts/nightfall_e2e.py'
       - 'scripts/test_nightfall_e2e.py'
       - '.nightfall/coverage/**'
@@ -30,6 +31,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   test:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-22.04
     timeout-minutes: 5
     steps:
@@ -37,99 +39,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/test_nightfall_e2e.py
-  archive-audit:
-    if: github.event_name == 'workflow_dispatch' && inputs.coverage_id != ''
-    runs-on: ubuntu-22.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - name: Verify original manuscript receipts (no Lean installation)
-        env:
-          GH_TOKEN: ${{ github.token }}
-          COVERAGE_ID: ${{ inputs.coverage_id }}
-        run: |
-          [[ "$COVERAGE_ID" =~ ^[a-z0-9][a-z0-9-]{0,63}$ ]]
-          python3 scripts/nightfall_e2e.py audit --coverage-file ".nightfall/coverage/$COVERAGE_ID.json"
-      - if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: e2e-manuscript-receipt-audit
-          path: e2e-closure.json
-          if-no-files-found: error
-  plan:
-    if: github.event_name != 'pull_request' && inputs.coverage_id == '' && startsWith(github.ref, 'refs/heads/nightfall/e2e-')
-    needs: test
-    runs-on: ubuntu-22.04
-    timeout-minutes: 10
-    outputs:
-      state: ${{ steps.plan.outputs.state }}
-      matrix: ${{ steps.plan.outputs.matrix }}
-      has_pending: ${{ steps.plan.outputs.has_pending }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - id: plan
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/nightfall_e2e.py plan
-  replay:
-    needs: plan
-    if: needs.plan.outputs.has_pending == 'true'
-    name: certify ${{ matrix.id }}
-    strategy:
-      fail-fast: false
-      max-parallel: 4
-      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
-    runs-on: ubuntu-22.04
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - name: Install sandbox dependencies
-        run: |
-          set -euo pipefail
-          for attempt in 1 2 3; do
-            if sudo apt-get update && sudo apt-get install -y bubblewrap zstd time; then exit 0; fi
-            sleep 10
-          done
-          exit 1
-      - name: Replay
-        env:
-          GH_TOKEN: ${{ github.token }}
-          UNIT_DIRECTORY: ${{ matrix.directory }}
-          UNIT_ID: ${{ matrix.id }}
-        run: bash "$UNIT_DIRECTORY/run.sh" "$RUNNER_TEMP/nightfall-e2e/$UNIT_ID"
-      - name: Preserve evidence even on failure
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: e2e-${{ matrix.id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/nightfall-e2e/${{ matrix.id }}
-          if-no-files-found: warn
-          retention-days: 45
-  close:
-    if: always() && needs.plan.result == 'success'
-    needs: [plan, replay]
-    runs-on: ubuntu-22.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - name: Require full manuscript coverage and original named Lean evidence
-        env:
-          GH_TOKEN: ${{ github.token }}
-          E2E_STATE: ${{ needs.plan.outputs.state }}
-        run: python3 scripts/nightfall_e2e.py close
-      - if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: e2e-closure-${{ github.run_attempt }}
-          path: e2e-closure.json
-          if-no-files-found: error
-          retention-days: 45
+  certification:
+    if: github.event_name != 'pull_request'
+    uses: ./.github/workflows/nightfall-e2e-engine.yml
+    with:
+      coverage_id: ${{ inputs.coverage_id || '' }}

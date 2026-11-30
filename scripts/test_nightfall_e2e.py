@@ -332,5 +332,25 @@ class ControllerTests(unittest.TestCase):
         with patch.object(e,"verify_archive",return_value=([],[{"job":7,"error":"missing"}])):
             self.assertEqual(e.close(Fake(),state,5)["status"],"incomplete")
 
+    def test_current_comparator_receipt_is_bound_to_original_source_and_pin(self):
+        import base64,json
+        record={"source_commit":"a"*40,"directory":"research/nightfall/unit","declarations":["Example.theorem"]}
+        cfg={"challenge_module":"Challenge","solution_module":"Solution","theorem_names":["Example.theorem"],"permitted_axioms":["propext"]}
+        runner='set -euo pipefail\ncp -a "$src/project" "$work/project"\ncd "$work/project"\nlake comparator --paranoid\ngrep -F "Your solution is okay!"'
+        class Fake:
+            def get(self,suffix):
+                if not suffix.endswith("?ref="+"a"*40):
+                    raise AssertionError(suffix)
+                data=json.dumps(cfg) if "comparator.json" in suffix else (json.dumps({"lean_source_commit":"b"*40}) if "release-lock.json" in suffix else runner)
+                return {"content":base64.b64encode(data.encode()).decode()}
+        log="\n".join(["a"*40,"Lean (version 4.36.0-rc2, x86_64, commit "+"b"*40+", Release)","Exporting #[Example.theorem, propext] from Challenge","Exporting #[Example.theorem, propext] from Solution","Your solution is okay!"]+[k+" kernel accepts the solution" for k in e.COMPARATOR_KERNELS])
+        self.assertEqual(e.verified_names(Fake(),record,log),{"Example.theorem"})
+        self.assertEqual(e.verified_names(Fake(),record,log.replace("nanoda kernel accepts the solution","")),set())
+        self.assertEqual(e.verified_names(Fake(),record,log.replace("a"*40,"c"*40)),set())
+
+    def test_reusable_engine_job_names(self):
+        self.assertEqual(e.accepted_job([dict(GOOD,name="certification / certify wave-1")],"certify wave-1","Replay")["conclusion"],"success")
+        self.assertIsNone(e.accepted_job([dict(GOOD,name="unrelated / certify wave-1")],"certify wave-1","Replay"))
+
 if __name__ == "__main__":
     unittest.main()
