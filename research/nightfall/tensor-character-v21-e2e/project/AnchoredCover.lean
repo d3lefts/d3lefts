@@ -132,12 +132,15 @@ theorem anchored_cover_aux {I J A G : Type*} [DecidableEq I] [Fintype J] [Decida
             ⟨h,fun hh => hn (Finset.mem_union.mpr (Or.inr hh))⟩))
       have hfree' := hanchor E C hE hC hCpr
       have hloc := hlocal E hE
+      change (V \ varying f C).card+C.card+1≤E.card at hfree'
+      change V.card+2≤E.card at hloc
       have hcount := Finset.card_le_card hfsub
       have hcount' := Finset.card_union_le (V \ varying f C) (S \ anchors f P)
       have hVScard := Finset.card_union_le V S
       have hRcard : R.card+E.card=D.card := by
+        change (D \ E).card+E.card=D.card
         rw [Finset.card_sdiff_of_subset hED]
-        omega
+        exact Nat.sub_add_cancel (Finset.card_le_card hED)
       have hRUcard : (R∩U).card+A'.card=(D∩U).card := by
         have he : (D∩U) \ A'=R∩U := by
           ext i

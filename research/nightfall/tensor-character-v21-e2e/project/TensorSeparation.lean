@@ -1,5 +1,6 @@
 import RobustWyner
 import FinalSimulation
+import Mathlib.Analysis.SpecificLimits.Normed
 
 namespace Nightfall.TC21
 open Finset Real
@@ -137,7 +138,25 @@ theorem tensor_gap_eventually {B : ℕ → ℝ} (α : ℝ) (hα : α<1/2)
       show (2:ℝ)^n/2*(1-2*α)=(1-2*α)/2*(2:ℝ)^n by ring]
   linarith
 
+/-- The manuscript's polynomial-budget specialization of the asymptotic gap.
+The decay hypothesis is discharged by the pinned Mathlib geometric limit. -/
+theorem tensor_gap_polynomial {B : ℕ → ℝ} (α : ℝ) (hα : α<1/2)
+    (C : ℝ) (k : ℕ) (hC : 0≤C)
+    (hB : ∀ n,0≤B n ∧ B n≤C*(n:ℝ)^k) :
+    ∀ᶠ n in Filter.atTop,
+      (2:ℝ)^n/2≤(2:ℝ)^n-B n*(3/2:ℝ)^n/(1-2*α) := by
+  apply tensor_gap_eventually α hα
+  have hlim := (tendsto_pow_const_mul_const_pow_of_lt_one k
+    (show (0:ℝ)≤3/4 by norm_num) (show (3/4:ℝ)<1 by norm_num)).const_mul C
+  have hlim' : Filter.Tendsto (fun n : ℕ => C*((n:ℝ)^k*(3/4:ℝ)^n))
+      Filter.atTop (nhds 0) := by simpa only [mul_zero] using hlim
+  apply squeeze_zero (fun n => mul_nonneg (hB n).1 (by positivity)) ?_ hlim'
+  intro n
+  rw [← mul_assoc]
+  exact mul_le_mul_of_nonneg_right (hB n).2 (by positivity)
+
 end
 end Nightfall.TC21
+#print axioms Nightfall.TC21.tensor_gap_polynomial
 #print axioms Nightfall.TC21.tensor_code_separation
 #print axioms Nightfall.TC21.tensor_gap_eventually

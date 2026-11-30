@@ -28,7 +28,7 @@ theorem general_localization_simulation (g : I → P → F2)
       ⌊(Kf:ℝ)*(2*(d:ℝ)^2*3^(d-1)*Wabs d Aconst)^2/(ε^2*δ)⌋₊ ∧
       ∃ F : (J → Bool) → ℝ,
         ((univ.filter (fun s : P → F2 =>
-          ε<|F (fun i => secretSigns g s i.val)-ambientEval (secretSigns g s) c|)).card:ℝ)≤
+          ε < |F (fun i => secretSigns g s i.val)-ambientEval (secretSigns g s) c|)).card:ℝ)≤
         δ*(Fintype.card (P → F2):ℝ) := by
   set W := Wabs d Aconst with hW
   have hW1 : 1 ≤ W := Wabs_ge_one _ _ hA0

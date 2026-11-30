@@ -11,12 +11,12 @@ noncomputable section
 
 /-- The actual pushforward of the uniform secret law, not an arbitrary
 distribution assumed to have the required risk. -/
-def tensorLaw {I P : Type*} [Fintype P] (g : I → P → F2) (x : I → Bool) : ℝ := by
+def tensorLaw {I P : Type*} [Fintype P] [DecidableEq P] (g : I → P → F2) (x : I → Bool) : ℝ := by
   classical
   exact ∑ s : P → F2, if secretSigns g s = x then
     1 / (Fintype.card (P → F2) : ℝ) else 0
 
-theorem tensorLaw_nonneg {I P : Type*} [Fintype P] (g : I → P → F2) (x : I → Bool) :
+theorem tensorLaw_nonneg {I P : Type*} [Fintype P] [DecidableEq P] (g : I → P → F2) (x : I → Bool) :
     0 ≤ tensorLaw g x := by
   classical
   unfold tensorLaw

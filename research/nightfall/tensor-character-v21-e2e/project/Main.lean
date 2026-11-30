@@ -86,4 +86,5 @@ certificate until the complete pinned replay and frozen-type review pass. -/
 #print axioms Nightfall.StructuralInformation.PaperVITensorTerminal.code_exact_parameters
 #print axioms Nightfall.TC21.tensor_code_separation
 #print axioms Nightfall.TC21.tensor_gap_eventually
+#print axioms Nightfall.TC21.tensor_gap_polynomial
 #print axioms Nightfall.TC21.general_localization_simulation
