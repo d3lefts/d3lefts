@@ -1,0 +1,110 @@
+name: Shuffle global direct-triple classification
+on:
+  pull_request:
+    branches: [nightfall/shuffle-n5-terminal-assembly]
+    paths:
+      - 'research/nightfall/formalization/shuffle/ShuffleGlobalExceptions.lean'
+      - 'research/nightfall/formalization/shuffle/sat/classification_*.py'
+      - '.github/workflows/shuffle-global-exception-closure.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install existing pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Recover checked base objects and verify only new semantic bridge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p class-core/objects class-core/logs "$RUNNER_TEMP/bounded-import"
+          gh api /repos/d3lefts/d3lefts/actions/artifacts/15354540457/zip > "$RUNNER_TEMP/bounded.zip"
+          echo 'ec86501a6400aeac493bbc5884ffc2e165c698fdf63442f699d2f047b4c6dc27  '"$RUNNER_TEMP/bounded.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/bounded.zip" -d "$RUNNER_TEMP/bounded-import"
+          export LEAN_PATH="$PWD/class-core/objects"
+          for m in ShuffleCore ShuffleBoolean ShuffleGeometry ShuffleLower ShufflePair; do
+            find "$RUNNER_TEMP/bounded-import" -name "$m.olean" -exec cp '{}' "$LEAN_PATH/" \;
+            test -s "$LEAN_PATH/$m.olean"
+          done
+          for m in ShuffleExceptions ShuffleWindows ShuffleGlobalExceptions; do
+            lean -o "$LEAN_PATH/$m.olean" "research/nightfall/formalization/shuffle/$m.lean" 2>&1 | tee "class-core/logs/$m.log"
+          done
+          if grep -Er 'sorryAx|Lean\.ofReduceBool|_native|uses .sorry.' class-core/logs; then exit 1; fi
+          git rev-parse HEAD > class-core/commit.txt
+          sha256sum lean-toolchain research/nightfall/formalization/shuffle/ShuffleGlobalExceptions.lean > class-core/inputs.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shuffle-classification-core
+          path: class-core/
+  classify:
+    needs: core
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [4,5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: shuffle-classification-core
+          path: class-core
+      - name: Install existing pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Generate new classification clauses and LRAT proof
+        run: |
+          set -euo pipefail
+          dir=research/nightfall/formalization/shuffle/sat
+          mkdir -p classification/logs
+          g++ -O3 -std=c++17 "$dir/collect.cpp" -o "$RUNNER_TEMP/collect"
+          "$RUNNER_TEMP/collect" ${{ matrix.k }} > classification/long.txt 2>classification/logs/collect.log
+          python "$dir/classification_sat.py" generate ${{ matrix.k }} classification --long classification/long.txt
+          solver="$(dirname "$(elan which lean)")/cadical"
+          if [ ! -x "$solver" ]; then solver="$(command -v cadical)"; fi
+          set +e
+          timeout 900 "$solver" --plain --lrat --binary=false classification/upper.cnf classification/upper.lrat > classification/logs/solver.log 2>&1
+          rc=$?
+          set -e
+          test "$rc" -eq 20
+          python "$dir/classification_sat.py" reconstruct ${{ matrix.k }} classification
+          python "$dir/classification_shards.py" split classification/Upper.lean classification/modules
+      - name: Verify only new global classification proof
+        run: |
+          set -euo pipefail
+          dir=research/nightfall/formalization/shuffle/sat
+          export LEAN_PATH="$PWD/class-core/objects"
+          lean -o "$LEAN_PATH/ExceptionClauses.olean" classification/ExceptionClauses.lean 2>&1 | tee classification/logs/roots.log
+          python "$dir/classification_shards.py" build classification/Upper.lean classification/modules --objects "$LEAN_PATH" --logs classification/logs --workers 3 --seconds 2400 | tee classification/logs/build.log
+          grep -F "'Nightfall.Shuffle.global_classification_${{ matrix.k }}' depends on axioms:" classification/logs/ClassTerminal.log
+          if grep -Er 'sorryAx|Lean\.ofReduceBool|_native|uses .sorry.' classification/logs; then exit 1; fi
+          sha256sum lean-toolchain classification/Upper.lean classification/ExceptionClauses.lean research/nightfall/formalization/shuffle/ShuffleGlobalExceptions.lean > classification/logs/inputs.sha256
+          git rev-parse HEAD > classification/logs/commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-global-classification-k${{ matrix.k }}
+          path: |
+            classification/logs/
+            classification/ExceptionClauses.lean
+            classification/modules/plan.json
+            classification/Upper.lean
+            class-core/objects/Class*.olean
