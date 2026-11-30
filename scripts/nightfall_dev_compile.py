@@ -23,15 +23,25 @@ env = os.environ.copy()
 env["LEAN_PATH"] = str(obj) + os.pathsep + subprocess.check_output(
     ["lake", "env", "printenv", "LEAN_PATH"], cwd=workspace, text=True).strip()
 state = {}
+import hashlib
+key = {}
 def build(m):
     if any(state.get(d) != "ok" for d in deps[m]):
         state[m] = "skipped"; return m, "skipped", "", 0
     out = obj / Path(*m.split(".")).with_suffix(".olean")
     out.parent.mkdir(parents=True, exist_ok=True)
+    key[m] = hashlib.sha256((mods[m].read_text() + "".join(key[d] for d in sorted(deps[m]))).encode()).hexdigest()
+    stamp = out.with_suffix(".key")
+    if out.exists() and stamp.exists() and stamp.read_text() == key[m]:
+        state[m] = "ok"; return m, "ok", "(cached)", 0
     t = time.time()
     p = subprocess.run(["lean", "-o", str(out), str(mods[m])], cwd=project, env=env,
                        text=True, capture_output=True, timeout=3000)
     state[m] = "ok" if p.returncode == 0 else "fail"
+    if state[m] == "ok":
+        stamp.write_text(key[m])
+    elif stamp.exists():
+        stamp.unlink()
     return m, state[m], p.stdout + p.stderr, time.time() - t
 pending = set(mods)
 with ThreadPoolExecutor(max_workers=4) as ex:

@@ -233,8 +233,11 @@ private theorem root_derivative_bound (c : Finset I → ℝ) (d : ℕ) (hd : 1 �
       (subpoly U c x + (if flipBit i x i then -1 else 1)*g x))/2| = |g x|
     have hflip : flipBit i x i = !x i := by simp [flipBit]
     rw [hflip]
-    cases h : x i <;> simp [h] <;>
-      first | rw [show (subpoly U c x + -1*g x - (subpoly U c x + 1*g x))/2 = -g x by ring,abs_neg] | congr 1 <;> ring
+    rcases Bool.eq_false_or_eq_true (x i) with h | h <;> rw [h]
+    · rw [show (!true) = false from rfl, if_pos rfl, if_neg (by decide : ¬ (false = true))]
+      rw [show (subpoly U c x + -1*g x - (subpoly U c x + 1*g x))/2 = -g x by ring, abs_neg]
+    · rw [show (!false) = true from rfl, if_pos rfl, if_neg (by decide : ¬ (false = true))]
+      rw [show (subpoly U c x + 1*g x - (subpoly U c x + -1*g x))/2 = g x by ring]
   have hsum : (∑ S : Finset I with i ∈ S,(c S)^2) =
       ∑ S ∈ U.powerset,(c (insert i S))^2 := by
     rw [Finset.sum_filter,← Finset.powerset_univ,← hU,Finset.sum_powerset_insert hi]
