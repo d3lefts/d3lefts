@@ -14,6 +14,67 @@ from pathlib import Path
 from nightfall_e2e import named_evidence, validate, git
 
 
+def local_imports(source):
+    """Read plain Lean header imports, excluding nested comments."""
+    raw = source.read_text(encoding="utf-8-sig")
+    # Strip comments without joining tokens or changing line boundaries.
+    out, i, depth = [], 0, 0
+    while i < len(raw):
+        if raw.startswith("/-", i):
+            depth += 1
+            out.append(" ")
+            i += 2
+        elif depth and raw.startswith("-/", i):
+            depth -= 1
+            out.append(" ")
+            i += 2
+        elif depth:
+            out.append("\n" if raw[i] == "\n" else " ")
+            i += 1
+        elif raw.startswith("--", i):
+            end = raw.find("\n", i)
+            i = len(raw) if end == -1 else end
+        else:
+            out.append(raw[i])
+            i += 1
+    names = []
+    for line in "".join(out).splitlines():
+        line = line.strip()
+        if not line or line in ("module", "prelude"):
+            continue
+        match = re.fullmatch(r"(?:(?:public|private|meta)\s+)*import\s+(.+)", line)
+        if not match:
+            break
+        names.extend(n for n in match.group(1).split()
+                     if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*", n))
+    return names
+
+
+def dependency_order(project, roots):
+    """Automatically include all local transitive imports; Mathlib stays pinned."""
+    order, done, visiting = [], set(), set()
+
+    def visit(module):
+        if module in done:
+            return
+        if module in visiting:
+            raise ValueError("Cyclic local Lean imports: " + module)
+        source = project.joinpath(*module.split(".")).with_suffix(".lean")
+        if not source.is_file():
+            raise FileNotFoundError("Missing Lean root module: " + str(source))
+        visiting.add(module)
+        for dep in local_imports(source):
+            if project.joinpath(*dep.split(".")).with_suffix(".lean").is_file():
+                visit(dep)
+        visiting.remove(module)
+        done.add(module)
+        order.append(module)
+
+    for module in roots:
+        visit(module)
+    return order
+
+
 def replay(unit, evidence, workspace, root):
     validate({"schema": "nightfall-e2e/v1", "manuscript": "source replay", "units": [unit]})
     if "modules" not in unit:
@@ -53,13 +114,16 @@ def replay(unit, evidence, workspace, root):
                 if p.wait():
                     raise RuntimeError(label + " failed; see exact compiler diagnostic")
             return (evidence / (label + ".log")).read_text()
-        for module in unit["modules"]:
+        project = root / unit["directory"] / "project"
+        modules = dependency_order(project, unit["modules"])
+        (evidence / "module-order.json").write_text(json.dumps(modules, indent=2) + "\n")
+        for module in modules:
             rel = Path(*module.split("."))
             source = src / rel.with_suffix(".lean")
             target = obj / rel.with_suffix(".olean")
             source.parent.mkdir(parents=True, exist_ok=True)
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(root / unit["directory"] / "project" / rel.with_suffix(".lean"), source)
+            shutil.copyfile(project / rel.with_suffix(".lean"), source)
             run(module + "-compile", ["lean", "-o", str(target), str(source)])
             run(module + "-kernel", ["leanchecker", "-v", module])
         audit = src / "NightfallNamedAudit.lean"
