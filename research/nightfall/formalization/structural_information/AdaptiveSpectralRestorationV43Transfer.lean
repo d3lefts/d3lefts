@@ -23,8 +23,8 @@ theorem convolution_invariant (C : Submodule K (Word ι)) (p : Word ι → ℝ) 
   let e : C ≃ C :=
     { toFun := fun v => u+v
       invFun := fun v => v-u
-      left_inv := by intro v; abel
-      right_inv := by intro v; abel }
+      left_inv := by intro v; exact (by rw [add_comm u v,add_sub_cancel_right])
+      right_inv := by intro v; exact (by rw [add_comm u (v-u),sub_add_cancel]) }
   have he := Equiv.sum_comp e (fun v : C => p (x+v.val))
   unfold convolutionProxy
   congr 1
@@ -100,7 +100,7 @@ theorem convolution_moment (C : Submodule K (Word ι)) (p : Word ι → ℝ) (w 
       rw [Finset.sum_mul]
       apply Finset.sum_congr rfl
       intro x _
-      rw [div_eq_mul_inv,Finset.sum_mul,Finset.sum_mul]
+      simp only [div_eq_mul_inv,Finset.sum_mul]
       apply Finset.sum_congr rfl
       intro z _
       ring
@@ -110,7 +110,7 @@ theorem convolution_moment (C : Submodule K (Word ι)) (p : Word ι → ℝ) (w 
       simp [character,signK,hw z.val z.property]
     simp_rw [shifted_moment,hz,one_mul]
     simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
-    field_simp [ne_of_gt (code_card_pos C)]
+    field_simp [ne_of_gt (code_card_pos C)] <;> rfl
   · rw [if_neg hw]
     have h : ¬ ∀ v ∈ C,dot v w=0 := hw
     push_neg at h
@@ -149,7 +149,6 @@ theorem expectation_fourier (p f : Word ι → ℝ) :
       rw [Finset.sum_comm]
       apply Finset.sum_congr rfl
       intro S _
-      rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro x _
       ring
@@ -160,7 +159,7 @@ theorem convolution_loss_transfer (C : Submodule K (Word ι)) (p f : Word ι →
     (hrisk : ∑ x,convolutionProxy C p x*f x≤tau) :
     (∑ x,p x*f x) ≤ tau+
       ∑ S ∈ (univ : Finset (Finset ι)).filter (fun S => indicator S∉annihilator C ∧ S.card≤k),
-        |functionCoeff f S|*|charMoment p (indicator S)| := by
+        |functionCoeff f S| * |charMoment p (indicator S)| := by
   classical
   have hd := functionCoeff_degree f k hdeg
   have he : (∑ x,p x*f x)-(∑ x,convolutionProxy C p x*f x)=
@@ -178,7 +177,7 @@ theorem convolution_loss_transfer (C : Submodule K (Word ι)) (p f : Word ι →
   have hb : (∑ S ∈ (univ : Finset (Finset ι)).filter (fun S => indicator S∉annihilator C ∧ S.card≤k),
       functionCoeff f S*charMoment p (indicator S)) ≤
       ∑ S ∈ (univ : Finset (Finset ι)).filter (fun S => indicator S∉annihilator C ∧ S.card≤k),
-        |functionCoeff f S|*|charMoment p (indicator S)| := by
+        |functionCoeff f S| * |charMoment p (indicator S)| := by
     apply Finset.sum_le_sum
     intro S _
     simpa [abs_mul] using le_abs_self (functionCoeff f S*charMoment p (indicator S))
@@ -192,7 +191,7 @@ theorem actual_loss_convolution (C : Submodule K (Word ι)) (p : Word ι → ℝ
     let k := min (Fintype.card ι) (max (2*d) (d+Q))
     (∑ x,p x*f x) ≤ tau+
       ∑ S ∈ (univ : Finset (Finset ι)).filter (fun S => indicator S∉annihilator C ∧ S.card≤k),
-        |functionCoeff f S|*|charMoment p (indicator S)| := by
+        |functionCoeff f S| * |charMoment p (indicator S)| := by
   dsimp only
   apply convolution_loss_transfer
   · intro U hu
@@ -208,13 +207,13 @@ theorem posterior_graft_capped (P : QueryTree ι) (subtree : ℝ → QueryTree �
     (hsub : ∀ x,(subtree (P.eval x)).queries x≤q ∧
       0≤(subtree (P.eval x)).eval x ∧ (subtree (P.eval x)).eval x≤1) :
     ∃ T : QueryTree ι,
-      (∀ x,T.queries x≤min (Fintype.card ι) (h+q) ∧ 0≤T.eval x ∧ T.eval x≤1) ∧
+      (∀ x,T.queries x ≤ min (Fintype.card ι) (h+q) ∧ 0≤T.eval x ∧ T.eval x≤1) ∧
       ∀ (p : Word ι → ℝ) (tau : ℝ → ℝ), (∀ x,0≤p x) →
-        (∀ v∈(univ : Finset (Word ι)).image P.eval,
+        (∀ v ∈ (univ : Finset (Word ι)).image P.eval,
           (∑ x,if P.eval x=v then p x*(poly a x-(subtree v).eval x)^2 else 0) ≤
           tau v*(∑ x,if P.eval x=v then p x else 0)) →
         (∑ x,p x*(poly a x-T.eval x)^2)≤
-        ∑ v∈(univ : Finset (Word ι)).image P.eval,tau v*(∑ x,if P.eval x=v then p x else 0) := by
+        ∑ v ∈ (univ : Finset (Word ι)).image P.eval,tau v*(∑ x,if P.eval x=v then p x else 0) := by
   classical
   by_cases hc : h+q≤Fintype.card ι
   · refine ⟨graftTree subtree P,?_,?_⟩
@@ -229,7 +228,7 @@ theorem posterior_graft_capped (P : QueryTree ι) (subtree : ℝ → QueryTree �
       exact ⟨le_refl _,hb x⟩
     · intro p tau hp hlocal
       have hr := (posterior_graft_error P subtree a h q p tau hP hsub hlocal).2
-      have hnon : 0≤∑ x,p x*(poly a x-(graftTree subtree P).eval x)^2 :=
+      have hnon : 0 ≤ ∑ x,p x*(poly a x-(graftTree subtree P).eval x)^2 :=
         Finset.sum_nonneg fun x _ => mul_nonneg (hp x) (sq_nonneg _)
       have hz : (∑ x,p x*(poly a x-(fullReadTree a).eval x)^2)=0 := by
         simp only [fun x => (fullReadTree_spec a x).2,sub_self,zero_pow (by decide : (2:ℕ)≠0),mul_zero,Finset.sum_const_zero]
