@@ -498,6 +498,19 @@ class ControllerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Cyclic"):
                 dependency_order(root, ["Terminal"])
 
+    def test_direct_manuscript_intake_needs_no_duplicate_manifest(self):
+        import json
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc = dict(D, coverage_id="example", manuscript_sha256="d"*64)
+            contract = dict(doc, schema="nightfall-manuscript-coverage/v1",
+                            review_reference="review", obligations=coverage_for([U])["obligations"],
+                            replay_units=[U])
+            (root / "example.json").write_text(json.dumps(contract))
+            self.assertEqual(e.intake_doc("example", root / "absent.json", root), doc)
+            with self.assertRaises(ValueError):
+                e.intake_doc("../example", root / "absent.json", root)
+
     def test_source_only_manifest(self):
         unit = dict(U, modules=["A", "B.Terminal"])
         doc = dict(D, units=[unit])
