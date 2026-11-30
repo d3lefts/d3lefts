@@ -62,8 +62,11 @@ theorem signed_replacement_expansion {A B X : Type*}
           ∏ j ∈ (active a).erase b, f a j (x j) else 0 := by
     simp_rw [replacement_product]
     by_cases hb : b ∈ active a
-    · simp only [if_pos hb,mul_assoc]
+    · simp only [if_pos hb]
       rw [Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro y _
+      ring
     · simp only [if_neg hb]
       rw [← Finset.sum_mul,hz b,zero_mul]
   unfold signedReplacement blockValue
@@ -237,6 +240,6 @@ theorem actual_cube_block_bound {I B : Type*}
     (cubeFactor block) (fun _ => x) v a M h ha hM hdeg hz hnorm hbound'
   unfold signedReplacement at h'
   simp_rw [cube_block_value block p h hp] at h'
-  exact h'
+  simpa only [replaceBlock] using h'
 
 end Nightfall.TensorCharacterV12.ActualBlockSum

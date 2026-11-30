@@ -250,9 +250,10 @@ theorem primitive_fiber_bound {I J A G : Type*} [Fintype I] [DecidableEq I]
       obtain ⟨b,hb,hab⟩ := hmatch a ha
       apply Finset.mem_biUnion.mpr
       refine ⟨b,hb,?_⟩
-      unfold matchRows
-      rw [Finset.mem_filter]
-      exact ⟨Finset.mem_univ _,hab⟩
+      letI : DecidablePred (fun a : I => ∀ j ∉ S, f a j = f b j) :=
+        fun _ => Classical.propDecidable _
+      change a ∈ (univ : Finset I).filter (fun a => ∀ j ∉ S, f a j = f b j)
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,hab⟩
     have hfamily (j : ℕ) : (family j).card ≤ (Fintype.card J).choose j *
         ∑ u ∈ Icc 1 d, (d*(Fintype.card A)^j).choose u := by
       unfold family
