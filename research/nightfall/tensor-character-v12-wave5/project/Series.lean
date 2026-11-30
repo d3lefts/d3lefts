@@ -17,13 +17,13 @@ theorem wSeries_squareCoeff {I : Type*} [DecidableEq I]
     squareCoeff (wSeries w S) U = w U := by
   classical
   unfold squareCoeff wSeries
-  simp only [map_sum]
+  simp only [map_sum, MvPolynomial.coeff_sum]
   rw [Finset.sum_eq_single U]
   · simp [gradedMonomial,PowerSeries.coeff_monomial,MvPolynomial.coeff_monomial]
   · intro V _ hV
     have hi : squareIndex V ≠ squareIndex U := fun h => hV (squareIndex_injective h)
     by_cases hn : U.card = V.card
-    · simp [gradedMonomial,PowerSeries.coeff_monomial,hn,MvPolynomial.coeff_monomial,hi]
+    · simp [gradedMonomial,PowerSeries.coeff_monomial,hn,MvPolynomial.coeff_monomial,hi,Ne.symm hi]
     · simp [gradedMonomial,PowerSeries.coeff_monomial,hn]
   · intro hnot
     exact False.elim (hnot (Finset.mem_powerset.mpr h))
@@ -34,7 +34,7 @@ theorem wSeries_homogeneous {I : Type*} [DecidableEq I]
   classical
   intro n U hn
   unfold wSeries
-  simp only [map_sum]
+  simp only [map_sum, MvPolynomial.coeff_sum]
   apply Finset.sum_eq_zero
   intro V _
   by_cases h : n = V.card
@@ -53,7 +53,7 @@ theorem graded_product_squareCoeff {I : Type*} [DecidableEq I]
   classical
   unfold squareCoeff
   rw [PowerSeries.coeff_mul]
-  simp only [map_sum]
+  simp only [MvPolynomial.coeff_sum]
   simp_rw [coeff_mul_squarefree]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
@@ -82,7 +82,7 @@ theorem squareHomogeneous_mul {I : Type*} [DecidableEq I]
   classical
   intro n S hn
   rw [PowerSeries.coeff_mul]
-  simp only [map_sum]
+  simp only [MvPolynomial.coeff_sum]
   simp_rw [coeff_mul_squarefree]
   apply Finset.sum_eq_zero
   intro z hz
@@ -102,7 +102,7 @@ theorem wSeries_factor {I : Type*} [DecidableEq I]
   classical
   unfold wSeries
   rw [Finset.sum_mul_sum]
-  rw [← Finset.sum_product]
+  rw [← Finset.sum_product' ]
   refine Finset.sum_bij (fun U _ => (U ∩ A,U ∩ B)) ?_ ?_ ?_ ?_
   · intro U _
     exact Finset.mem_product.mpr ⟨Finset.mem_powerset.mpr Finset.inter_subset_right,

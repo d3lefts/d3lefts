@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Fintype.Powerset
-import Mathlib.LinearAlgebra.Basic
+import Mathlib.Algebra.Module.LinearMap.Basic
 import Mathlib.Tactic
 
 namespace Nightfall.TensorCharacterV12.Wave6
