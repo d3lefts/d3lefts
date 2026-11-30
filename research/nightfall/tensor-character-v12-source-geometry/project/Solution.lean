@@ -26,7 +26,21 @@ theorem nonzero_tensor_product {P K : Type*} (a : P → F2) (b : K → F2)
   simpa [hx,hy] using he
 
 theorem binary_product_one (a b : F2) (h : a*b=1) : a=1 ∧ b=1 := by
-  fin_cases a <;> fin_cases b <;> norm_num at h ⊢
+  have ha : a ≠ 0 := by
+    intro hz
+    rw [hz,zero_mul] at h
+    exact zero_ne_one h
+  have hb : b ≠ 0 := by
+    intro hz
+    rw [hz,mul_zero] at h
+    exact zero_ne_one h
+  constructor
+  · fin_cases a
+    · exact False.elim (ha rfl)
+    · rfl
+  · fin_cases b
+    · exact False.elim (hb rfl)
+    · rfl
 
 theorem tensor_factors_unique {P K : Type*} (a c : P → F2) (b d : K → F2)
     (ha : a ≠ 0) (hb : b ≠ 0)

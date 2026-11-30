@@ -33,7 +33,11 @@ theorem map_logOf {R S : Type*} [CommRing R] [CommRing S]
   have hs : PowerSeries.HasSubst (F-1) :=
     PowerSeries.HasSubst.of_constantCoeff_zero' (by simp [hF])
   simp only [PowerSeries.logOf_eq]
-  rw [PowerSeries.map_subst hs,PowerSeries.map_log,map_sub,map_one]
+  have hm := PowerSeries.map_subst (h := g) hs (PowerSeries.log R)
+  change PowerSeries.map g ((PowerSeries.log R).subst (F-1)) =
+    (PowerSeries.map g (PowerSeries.log R)).subst (PowerSeries.map g (F-1)) at hm
+  rw [PowerSeries.map_log,map_sub,map_one] at hm
+  exact hm
 
 theorem prune_monomial {I : Type*} [DecidableEq I]
     (A U : Finset I) (hU : U ⊆ A) (c : ℚ) :
@@ -51,7 +55,7 @@ theorem prune_monomial {I : Type*} [DecidableEq I]
   unfold prune
   rw [AlgHom.comp_apply,MvPolynomial.killCompl_monomial_eq_monomial_comapDomain_of_subset
     Subtype.val_injective c hs,MvPolynomial.rename_monomial,
-    Finsupp.mapDomain_comapDomain _ Subtype.val_injective hs]
+    Finsupp.mapDomain_comapDomain _ Subtype.val_injective (squareIndex U) hs]
 
 theorem prune_wSeries {I : Type*} [DecidableEq I]
     (A : Finset I) (w : Finset I → ℚ) :

@@ -3,7 +3,7 @@
   "manuscript": "Tensor Character v1.2",
   "sha256": "c1c112f211dbe3df4b1e9bcffd0853fe35cfb8651c14a0af5f207b506a26bdbb",
   "status": "partial; not E2E",
-  "accepted_endpoint_count": 78,
+  "accepted_endpoint_count": 87,
   "accepted": [
     {
       "wave": 1,
@@ -47,14 +47,15 @@
       "count": 1,
       "run": 46380502922,
       "job": 141719701126
-    }
-  ],
-  "pending": [
+    },
     {
       "scope": "actual selector/deletion contractions",
       "count": 9,
-      "run": 46381482874
-    },
+      "run": 46381482874,
+      "job": 141721650134
+    }
+  ],
+  "pending": [
     {
       "scope": "source tensor geometry / circuit locality",
       "count": 9,
