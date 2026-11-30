@@ -142,7 +142,7 @@ theorem countLess_erase (xs : List Nat) (x j : Nat) (hj : j<xs.length) :
   | cons a as ih =>
     cases j with
     | zero =>
-      by_cases ha : a<x <;> simp [eraseAt,atNat,countLess,ha]
+      by_cases ha : a<x <;> simp [eraseAt,atNat,countLess,ha] <;> omega
     | succ j =>
       have h := ih j (by simpa using hj)
       by_cases ha : a<x <;> by_cases hb : atNat as j<x <;>
