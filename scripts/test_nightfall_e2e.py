@@ -539,6 +539,24 @@ class ControllerTests(unittest.TestCase):
         ordinary = frozen + "  omega\n"
         self.assertEqual(repair_marked_proofs(ordinary), (ordinary, 0))
 
+    def test_typed_manuscript_requires_every_endpoint_in_one_main(self):
+        doc = {"coverage_id":"example","manuscript":"Example v1","manuscript_sha256":"d"*64}
+        u = dict(U, modules=["Main"], statement_module="Statements",
+                 statement_sha256="e"*64, statement_types={"Example.theorem":"Spec.result"})
+        contract = dict(doc, schema="nightfall-manuscript-coverage/v1", review_reference="review",
+                        obligations=coverage_for([U])["obligations"], replay_units=[u])
+        self.assertEqual(e.validate_coverage(contract,doc),contract["obligations"])
+        self.assertNotEqual(e.statement_identity(u), e.statement_identity(dict(u,statement_sha256="f"*64)))
+        for bad in (dict(u,modules=["A"]),dict(u,statement_types={}),
+                    dict(u,statement_module="Main"),dict(u,statement_sha256="invalid")):
+            with self.assertRaises(ValueError):
+                e.validate_coverage(dict(contract,replay_units=[bad]),doc)
+        with self.assertRaises(ValueError):
+            e.validate_coverage(dict(contract,replay_units=[dict(U,modules=["Main"])]),doc)
+        with self.assertRaises(ValueError):
+            e.validate_coverage(dict(contract,obligations=contract["obligations"]+
+                [{"id":"missing","location":"Corollary","declarations":["Example.missing"]}]),doc)
+
     def test_source_only_manifest(self):
         unit = dict(U, modules=["A", "B.Terminal"])
         doc = dict(D, units=[unit])

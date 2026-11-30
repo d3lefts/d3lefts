@@ -64,6 +64,19 @@ jobs:
             exit 1
           fi
           grep -iF 'unknown' "$RUNNER_TEMP/negative/named-axioms.log"
+      - name: Reject a conditional stand-in with the same named endpoint mechanism
+        run: |
+          set -euo pipefail
+          hash=$(sha256sum research/nightfall/compiler-smoke/project/SmokeStatements.lean | cut -d' ' -f1)
+          unit=$(printf '{"id":"typed","directory":"research/nightfall/compiler-smoke","modules":["SmokeTyped"],"declarations":["Nightfall.CompilerSmoke.typed"],"statement_module":"SmokeStatements","statement_sha256":"%s","statement_types":{"Nightfall.CompilerSmoke.typed":"Nightfall.CompilerSmoke.claim"}}' "$hash")
+          python3 scripts/nightfall_source_replay.py --unit "$unit" --out "$RUNNER_TEMP/typed"
+          grep -F 'PASS: frozen statement audit' "$RUNNER_TEMP/typed/named-axioms.log" || test -s "$RUNNER_TEMP/typed/source-sha256.json"
+          bad=$(printf '{"id":"conditional","directory":"research/nightfall/compiler-smoke","modules":["SmokeTyped"],"declarations":["Nightfall.CompilerSmoke.conditional"],"statement_module":"SmokeStatements","statement_sha256":"%s","statement_types":{"Nightfall.CompilerSmoke.conditional":"Nightfall.CompilerSmoke.claim"}}' "$hash")
+          if python3 scripts/nightfall_source_replay.py --unit "$bad" --out "$RUNNER_TEMP/conditional"; then
+            echo "Conditional stand-in incorrectly accepted"
+            exit 1
+          fi
+          grep -iE 'type mismatch|has type' "$RUNNER_TEMP/conditional/named-axioms.log"
       - name: Reject uncommitted proof generation during certification
         run: |
           if python3 scripts/nightfall_source_replay.py --unit '{"id":"proof-search","directory":"research/nightfall/compiler-smoke","modules":["SmokeRepair"],"declarations":["Nightfall.CompilerSmoke.repaired"]}' --out "$RUNNER_TEMP/repair"; then

@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from nightfall_e2e import named_evidence, validate, git
+from nightfall_e2e import named_evidence, validate, git, statement_identity
 
 
 def local_imports(source):
@@ -134,6 +134,13 @@ def replay(unit, evidence, workspace, root):
         project = root / unit["directory"] / "project"
         modules = dependency_order(project, unit["modules"])
         (evidence / "module-order.json").write_text(json.dumps(modules, indent=2) + "\n")
+        if "statement_types" in unit:
+            sm = unit["statement_module"]
+            if sm not in modules:
+                raise ValueError("Main must import the frozen statement module")
+            frozen = project.joinpath(*sm.split(".")).with_suffix(".lean").read_bytes()
+            if hashlib.sha256(frozen).hexdigest() != unit["statement_sha256"]:
+                raise ValueError("frozen statement source hash mismatch; obtain author review before changing it")
         source_hashes = {}
         for module in modules:
             rel = Path(*module.split("."))
@@ -150,12 +157,16 @@ def replay(unit, evidence, workspace, root):
             run(module + "-compile", ["lean", "-o", str(target), str(source)])
             run(module + "-kernel", ["leanchecker", "-v", module])
         audit = src / "NightfallNamedAudit.lean"
-        audit.write_text("".join("import " + m + "\n" for m in unit["modules"]) +
+        checks = "".join("example : " + proposition + " := @" + endpoint + "\n"
+                         for endpoint, proposition in unit.get("statement_types", {}).items())
+        audit.write_text("".join("import " + m + "\n" for m in unit["modules"]) + checks +
                          "".join("#print axioms " + n + "\n" for n in unit["declarations"]))
         log = run("named-axioms", ["lean", str(audit)])
         missing = [n for n in unit["declarations"] if not named_evidence(log, n)]
         if missing:
             raise RuntimeError("Missing or nonstandard axiom evidence: " + ", ".join(missing))
+        if "statement_types" in unit:
+            print("PASS: frozen statement audit " + statement_identity(unit), flush=True)
         print("PASS: source-only kernel replay and named axiom audit", flush=True)
 
 

@@ -15,11 +15,14 @@ Use .nightfall/coverage/<id>.json with schema nightfall-manuscript-coverage/v1, 
   "id": "manuscript",
   "directory": "research/nightfall/example",
   "modules": ["Main"],
-  "declarations": ["Example.main"]
+  "declarations": ["Example.main"],
+  "statement_module": "Statements",
+  "statement_sha256": "<SHA-256 of reviewed Statements.lean>",
+  "statement_types": {"Example.main": "Example.Spec.main"}
 }
 ```
 
-Place source under the directory's project/ subdirectory. The runner discovers transitive local imports automatically; Mathlib and Lean stay pinned. No copied definitions, new Lake project, bespoke run.sh, per-lemma workflow or additional compiler lock. Use the same definitions for every theorem. The manuscript inventory must map the actual entire manuscript, including hypotheses and theorem meanings; names alone are insufficient.
+Place source under the directory's project/ subdirectory. The runner discovers transitive local imports automatically; Mathlib and Lean stay pinned. No copied definitions, new Lake project, bespoke run.sh, per-lemma workflow or additional compiler lock. Use the same definitions for every theorem. Freeze Statements.lean before proof construction, with each reviewed proposition defined over the shared actual model and no extra hypotheses. Main imports it. Each endpoint must typecheck against the frozen proposition in a generated Lean audit, not merely have a matching name. The manuscript inventory must map the actual entire manuscript, including hypotheses and theorem meanings; names alone are insufficient. Model and statement correspondence still requires mathematical review; a hash is not a semantic reviewer. Read cached diagnostic feedback before pushing another revision. New full certification requires a single typed Main replay; legacy archives remain supported for historical receipts only.
 
 Use the existing controller workflow_dispatch manuscript_id input, or commit the small identity pointer .nightfall/e2e.json on a nightfall/e2e-* branch. The pointer needs only schema nightfall-e2e/v1, coverage_id, manuscript and manuscript_sha256. New inventories may live on the source branch until merged; already registered manuscript identities are read from main.
 

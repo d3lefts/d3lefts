@@ -33,6 +33,16 @@ def path(value):
     return value
 
 
+def statement_identity(unit):
+    """Digest the reviewed proposition map, not only endpoint names."""
+    fields = {k: unit[k] for k in ("statement_module", "statement_sha256", "statement_types")}
+    return hashlib.sha256(json.dumps(fields, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def strict_unit(contract):
+    return next((u for u in contract.get("replay_units", []) if "statement_types" in u), None)
+
+
 def validate(doc):
     if doc.get("schema") != "nightfall-e2e/v1" or not isinstance(doc.get("manuscript"), str) or not doc["manuscript"].strip():
         raise ValueError("manifest must identify manuscript and schema")
@@ -66,6 +76,20 @@ def validate(doc):
                 raise ValueError("source-only modules cannot be receipt-only")
             if not all(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*", n) for n in u["declarations"]):
                 raise ValueError("source-only runner requires plain declaration names")
+        statement_keys = {"statement_module", "statement_sha256", "statement_types"}
+        if statement_keys & u.keys():
+            if not statement_keys <= u.keys() or "modules" not in u:
+                raise ValueError("incomplete frozen statement specification")
+            if not SHA256.fullmatch(u["statement_sha256"]):
+                raise ValueError("exact frozen statement source SHA-256 required")
+            if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*", u["statement_module"]):
+                raise ValueError("invalid statement module")
+            types = u["statement_types"]
+            if not isinstance(types, dict) or set(types) != set(u["declarations"]) or not all(
+                isinstance(n, str) and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*", n)
+                for n in types.values()
+            ):
+                raise ValueError("every endpoint requires its frozen proposition name")
         if u.get("receipt_only") and not u.get("legacy"):
             raise ValueError("receipt-only unit requires legacy references")
         for old in u.get("legacy", []):
@@ -107,7 +131,17 @@ def validate_coverage(contract, doc):
         ):
             raise ValueError("every manuscript obligation needs explicit named endpoints")
     if "replay_units" in contract:
-        validate({"schema": "nightfall-e2e/v1", "manuscript": doc["manuscript"], "units": contract["replay_units"]})
+        units = validate({"schema": "nightfall-e2e/v1", "manuscript": doc["manuscript"], "units": contract["replay_units"]})
+        if any("modules" in u for u in units):
+            if len(units) != 1 or "statement_types" not in units[0] or units[0]["modules"] != ["Main"]:
+                raise ValueError("full manuscript requires one Main replay with frozen statement types")
+            if units[0]["statement_module"] == "Main":
+                raise ValueError("freeze statements separately from editable proofs")
+            expected = {n for ob in obligations for n in ob["declarations"]}
+            if set(units[0]["declarations"]) != expected:
+                raise ValueError("single Main replay must contain every manuscript endpoint")
+            if units[0].get("legacy"):
+                raise ValueError("typed Main replay cannot substitute legacy partial proof units")
     return obligations
 
 
@@ -133,7 +167,8 @@ def load_coverage(api, doc):
                 "review_reference": contract["review_reference"], "obligations": obligations,
                 "replay_units": contract.get("replay_units", []),
                 "archived_receipts": contract.get("archived_receipts", []),
-                "lean_source_commit": contract.get("lean_source_commit") }
+                "lean_source_commit": contract.get("lean_source_commit"),
+                "legacy_archive_only": strict_unit(contract) is None }
     except HTTPError as exc:
         if exc.code != 404:
             raise
@@ -150,7 +185,8 @@ def load_coverage(api, doc):
                     "review_reference": contract["review_reference"], "obligations": obligations,
                     "replay_units": contract.get("replay_units", []),
                     "archived_receipts": contract.get("archived_receipts", []),
-                    "lean_source_commit": contract.get("lean_source_commit")}
+                    "lean_source_commit": contract.get("lean_source_commit"),
+                    "legacy_archive_only": strict_unit(contract) is None}
         except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as err:
             return {"error": "No valid manuscript inventory for " + cid + ": " + str(err)}
     except (ValueError, KeyError, TypeError) as exc:
@@ -188,6 +224,13 @@ def verify_archive(api, contract):
             clean = [re.sub(r"^\d{4}-\d\d-\d\dT\S+\s+", "", re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", x)).strip() for x in log.splitlines()]
             if any(line.startswith("Proof search: ") for line in clean):
                 raise ValueError("generated proof must be committed before exact-source certification")
+            typed = strict_unit(contract)
+            if typed is not None and (set(ref["declarations"]) != expected or
+                "PASS: frozen statement audit " + statement_identity(typed) not in clean or
+                "PASS: source-only kernel replay and named axiom audit" not in clean):
+                raise ValueError("no single full typed manuscript replay")
+            if contract.get("legacy_archive_only") and run.get("created_at", "") > "2026-11-30T20:49:24Z":
+                raise ValueError("new manuscripts require a single typed Main replay, not legacy aggregation")
             if ref["source_commit"] not in clean:
                 raise ValueError("original checkout SHA absent from log")
             if not any(re.search(r"Lean \(version [^,]+, [^,]+, commit "+re.escape(pin)+r", Release\)", x) for x in clean):
@@ -213,7 +256,7 @@ def audit_inventory(api, file):
     raw = Path(file).read_bytes()
     contract = json.loads(raw)
     validate_coverage(contract, contract)
-    records, errors = verify_archive(api, contract)
+    records, errors = verify_archive(api, dict(contract, legacy_archive_only=strict_unit(contract) is None))
     verified = {d for r in records for d in r["declarations"]}
     missing = [{"id":ob["id"],"location":ob["location"],
                 "declarations":sorted(set(ob["declarations"])-verified)}
@@ -375,6 +418,9 @@ def spec(u):
     v = {k: u[k] for k in ("id", "directory", "declarations")} | {"inputs": sorted(u.get("inputs", []))}
     if "modules" in u:
         v["modules"] = u["modules"]
+    for key in ("statement_module", "statement_sha256", "statement_types"):
+        if key in u:
+            v[key] = u[key]
     return v
 
 
@@ -547,6 +593,8 @@ def job_evidence(api, run, job, unit):
                 return False  # generated source is not the checked-in source
             if "PASS: source-only kernel replay and named axiom audit" not in clean_log(log):
                 return False
+            if "statement_types" in unit and "PASS: frozen statement audit " + statement_identity(unit) not in clean_log(log):
+                return False
         return set(unit["declarations"]) <= verified_names(
             api, dict(unit, source_commit=run["head_sha"]), log)
     except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
@@ -610,6 +658,19 @@ def plan(api, doc, current, current_run):
     archived_names = {d for r in reused for d in r["declarations"]}
     if expected <= archived_names:
         return state()
+    if coverage.get("legacy_archive_only"):
+        blocked.append({"id": "main-replay", "conclusion": "migrate-incomplete-legacy-manuscript-to-one-typed-Main",
+                        "declarations": sorted(expected - archived_names), "url": None})
+        return state()
+    typed = strict_unit(coverage)
+    if typed is not None:
+        # Never combine partial receipts or independent environments for a new manuscript.
+        # A verified full typed archive already returned above.
+        reused.clear()
+        archived_names.clear()
+        all_units = expand_units(doc, coverage)
+        if len(all_units) != 1 or spec(all_units[0]) != spec(typed):
+            raise ValueError("one canonical Main replay only")
     units = [u for u in expand_units(doc, coverage)
              if set(u["declarations"]) & (expected-archived_names)]
     mapped = archived_names | {d for u in units for d in u["declarations"]}
