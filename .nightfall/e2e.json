@@ -66,7 +66,8 @@
       "directory": "research/nightfall/tensor-character-v21-symbol-ring",
       "inputs": [],
       "declarations": [
-        "Nightfall.TensorCharacterV21.symbol_log_partition"
+        "Nightfall.TensorCharacterV21.symbol_log_partition",
+        "Nightfall.TensorCharacterV21.symbol_log_small_zero"
       ],
       "legacy": []
     },
@@ -75,8 +76,6 @@
       "directory": "research/nightfall/tensor-character-v21-connected-log",
       "inputs": [],
       "declarations": [
-        "Nightfall.TensorCharacterV21.symbol_log_disconnected_zero",
-        "Nightfall.TensorCharacterV21.symbol_log_small_zero",
         "Nightfall.TensorCharacterV21.symbol_log_norm_bound"
       ],
       "legacy": []

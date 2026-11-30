@@ -1,0 +1,37 @@
+name = "NightfallTensorCharacterV21SymbolPartition"
+version = "0.1.0"
+defaultTargets = ["SymbolPartition"]
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "9d581dfff2e41de989072ea63abf3daf69311520"
+[[lean_lib]]
+name = "SymbolMobius"
+
+[[lean_lib]]
+name = "Direct"
+[[lean_lib]]
+name = "Mobius"
+[[lean_lib]]
+name = "Models"
+
+[[lean_lib]]
+name = "LogModels"
+
+[[lean_lib]]
+name = "Square"
+
+[[lean_lib]]
+name = "Series"
+
+[[lean_lib]]
+name = "LogAlgebra"
+
+[[lean_lib]]
+name = "LogSupport"
+
+[[lean_lib]]
+name = "SymbolLog"
+
+[[lean_lib]]
+name = "SymbolPartition"

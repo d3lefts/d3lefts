@@ -1,0 +1,1 @@
+Exact formal-series exponential inverse and squarefree ordered convolution reconstruction, using the already accepted sign-symbol support source. The identity is equation (6) with ordered blocks divided by k!, and the small-set vanishing theorem uses actual distinct nonzero binary rows. Log coefficient magnitude and full operator composition remain distinct.
