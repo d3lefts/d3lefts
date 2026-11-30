@@ -1,10 +1,12 @@
-import MixedAmplitude
+import NegativeControl
 
 /-!
-Source-only manuscript proof development entry.
-Main now imports the universal projection, exact tensor counts, scalar root
-estimate, Hilbert root and rank observation, physical scalar and amplitude
-simulation, finite-ensemble extension, and distribution-shift assembly.
-These are unelaborated proof scripts, not a successful kernel replay.
-See PROOF_SOURCE_STATUS.md for remaining manuscript-scope bridges.
+Binary-character observability v1 manuscript proof source.
+Includes all newly written principal and ancillary proof drafts, with
+the exact scalar, tensor, covariance, operator-state, finite-density,
+distribution-shift and negative-control endpoints.
+
+Source-only: this entry has not been elaborated or kernel checked.
+The frozen manuscript and pinned toolchain are unchanged.
+Historical cited comparisons retain their original proof scope.
 -/
