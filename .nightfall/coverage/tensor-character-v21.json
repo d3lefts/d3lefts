@@ -384,6 +384,15 @@
         "Nightfall.TensorCharacterV21.actual_frequency_parseval",
         "Nightfall.TensorCharacterV21.actual_threshold_simulation"
       ]
+    },
+    {
+      "id": "dependency-root-moments",
+      "location": "Lemma 10 finite sign polynomial Parseval, fourth moment, and L2/L1 interpolation",
+      "declarations": [
+        "Nightfall.TensorCharacterV21.subpoly_parseval",
+        "Nightfall.TensorCharacterV21.degree_fourth_moment",
+        "Nightfall.TensorCharacterV21.subpoly_l2_l1"
+      ]
     }
   ],
   "archived_receipts": [

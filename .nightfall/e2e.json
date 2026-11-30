@@ -117,7 +117,10 @@
       "directory": "research/nightfall/tensor-character-v21-root-influence",
       "inputs": [],
       "declarations": [
-        "Nightfall.TensorCharacterV21.root_influence_sum"
+        "Nightfall.TensorCharacterV21.root_influence_sum",
+        "Nightfall.TensorCharacterV21.subpoly_parseval",
+        "Nightfall.TensorCharacterV21.degree_fourth_moment",
+        "Nightfall.TensorCharacterV21.subpoly_l2_l1"
       ],
       "legacy": []
     },
