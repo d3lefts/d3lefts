@@ -1,0 +1,1 @@
+Actual uniform-secret Parseval and original-coordinate transcript truncation terminal. Reuses the v1.2 threshold-fiber budget unchanged. The final Theorem 2 still needs Theorem 1, Lemma 9 (including small-degree bound), and Lemma 10 composed; this conditional terminal is not represented as the full theorem.

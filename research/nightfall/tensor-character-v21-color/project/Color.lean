@@ -89,7 +89,7 @@ theorem colored_operator_identity {I : Type*} [Fintype I] [DecidableEq I]
       if colorOK k U c then w U else 0) =
         ∑ U ∈ T, ∑ c : I → Fin k, if colorOK k U c then w U else 0 := by
     exact Finset.sum_comm
-  rw [he, Finset.sum_div, Finset.mul_sum]
+  rw [he, ← Finset.sum_div, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro U hU
   by_cases hd : tupleDisjoint U
@@ -108,7 +108,7 @@ theorem colored_operator_identity {I : Type*} [Fintype I] [DecidableEq I]
         (k:ℝ)^Fintype.card I := by
       rw [← pow_add, Nat.add_sub_of_le hv]
     rw [← mul_div_assoc, ← mul_assoc, hp]
-    exact (mul_div_cancel_left₀ (w U) hn).symm
+    field_simp [hn]
   · rw [if_neg hd]
     have hz : (∑ c : I → Fin k, if colorOK k U c then w U else 0) = 0 := by
       apply Finset.sum_eq_zero

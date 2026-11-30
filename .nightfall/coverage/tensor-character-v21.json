@@ -376,6 +376,14 @@
         "Nightfall.TensorCharacterV12.RobustList.list_card_binary_recovery",
         "Nightfall.TensorCharacterV12.RobustList.finite_list_component_count"
       ]
+    },
+    {
+      "id": "dependency-actual-threshold-terminal",
+      "location": "Theorem 2: actual source Fourier parseval and transcript-estimator conditional terminal; not a substitute for the unconditional theorem.",
+      "declarations": [
+        "Nightfall.TensorCharacterV21.actual_frequency_parseval",
+        "Nightfall.TensorCharacterV21.actual_threshold_simulation"
+      ]
     }
   ],
   "archived_receipts": [

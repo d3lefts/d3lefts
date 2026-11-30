@@ -216,6 +216,16 @@
         "Nightfall.TensorCharacterV21.colored_operator_identity"
       ],
       "legacy": []
+    },
+    {
+      "id": "simulation-core",
+      "directory": "research/nightfall/tensor-character-v21-simulation-core",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.actual_frequency_parseval",
+        "Nightfall.TensorCharacterV21.actual_threshold_simulation"
+      ],
+      "legacy": []
     }
   ]
 }
