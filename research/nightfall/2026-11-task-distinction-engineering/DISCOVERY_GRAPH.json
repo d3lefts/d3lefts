@@ -353,8 +353,8 @@
       "from": "atlas_hereditary_hulls_20261129",
       "to": "q2",
       "operator": "conditional_moment_polytope_lifting",
-      "relation": "candidate_not_logical_implication",
-      "test": "Prove a valid mapping from arbitrary-law conditional moments to certified local constraints before attempting a bound; reject if no gain beyond established proof."
+      "relation": "conditional_source_reuse",
+      "test": "Candidate only, not a logical implication: Prove a valid mapping from arbitrary-law conditional moments to certified local constraints before attempting a bound; reject if no gain beyond established proof."
     },
     {
       "from": "atlas_hereditary_hulls_20261129",
