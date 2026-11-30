@@ -83,9 +83,10 @@ theorem unit_offcube_bound (p : Coeff I) (d : ℕ) (hd : Degree p d)
   have h := abs_le.mpr (show -chebAtTwo d ≤ (radial p w).eval 2 ∧
       (radial p w).eval 2 ≤ chebAtTwo d from ⟨by unfold chebAtTwo; linarith,hu⟩)
   rw [radial_eval] at h
-  convert h using 2
-  funext i
-  ring
+  have hscale : (fun i : I => (2 : ℝ) * (w i / 2)) = w := by
+    funext i
+    ring
+  simpa only [hscale] using h
 
 theorem chebAtTwo_nonneg (d : ℕ) : 0 ≤ chebAtTwo d := by
   have hp : Degree (fun _ : Finset Unit => (0:ℝ)) d := fun _ _ => rfl
