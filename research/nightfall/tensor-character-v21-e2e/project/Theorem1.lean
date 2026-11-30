@@ -195,7 +195,7 @@ theorem Wt_poly (h Q : ℕ) (hh : 3 ≤ h) :
   have hu1' : ∀ i, 3 ≤ u i ∧ u i ≤ h := fun i =>
     Finset.mem_Icc.mp (Fintype.mem_piFinset.mp hu1 i)
   have hA : ∏ i, Aop h Q L (u i) ≤ ∏ i, (a (u i) * (L:ℝ)^(u i - 2)) :=
-    Finset.prod_le_prod (fun i _ => Aop_nonneg _ _ _ _)
+    Finset.prod_le_prod₀ (fun i _ => Aop_nonneg _ _ _ _)
       (fun i _ => Aop_le h Q L (u i) hL (by have := hu1' i; omega))
   have hprod : ∏ i, (a (u i) * (L:ℝ)^(u i - 2)) =
       (∏ i, a (u i)) * (L:ℝ)^(∑ i, (u i - 2)) := by
