@@ -34,7 +34,7 @@ theorem primitive_fiber_sharp_abstract {I J A G : Type*} [Fintype I] [DecidableE
     (h₂ : ∀ x : G,x+x=0)
     (hlocal : ∀ E : Finset I, IsMinimalZeroCircuit g E → (varying f E).card+2≤E.card)
     (hanchor : ∀ E C : Finset I, IsMinimalZeroCircuit g E → C.Nonempty → C⊂E →
-      (varying f E \\ varying f C).card+C.card+1≤E.card)
+      (varying f E \ varying f C).card+C.card+1≤E.card)
     (d : ℕ) (hd : 1≤d) (hQ : 1≤Fintype.card A) (z : G) :
     (primitiveFiber g d z).card≤B31 (Fintype.card J) (Fintype.card A) d := by
   classical

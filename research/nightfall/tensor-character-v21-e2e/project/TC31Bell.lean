@@ -105,17 +105,17 @@ theorem refPatterns_card_bell {I : Type*} [DecidableEq I] (B : Finset I) (d : �
     have hh := congrArg Fin.val he
     simp at hh
   let complete (P : Finset (Finset (Fin (d+1)))) :=
-    insert (univ \\ P.biUnion id) P
+    insert (univ \ P.biUnion id) P
   have hcomplete (P : Finset (Finset (Fin (d+1))))
       (hP : RefPattern univ P) (hz : ∀ C ∈ P, (0 : Fin (d+1)) ∉ C) :
       complete P ∈ (refPatterns (univ : Finset (Fin (d+1)))).filter
         (fun P => P.biUnion id = univ) := by
-    have h0 : (0 : Fin (d+1)) ∈ univ \\ P.biUnion id := by
+    have h0 : (0 : Fin (d+1)) ∈ univ \ P.biUnion id := by
       simp only [Finset.mem_sdiff,Finset.mem_univ,true_and,Finset.mem_biUnion]
       rintro ⟨C,hC,h0⟩
       exact hz C hC h0
     have hdis (C : Finset (Fin (d+1))) (hC : C ∈ P) :
-        Disjoint (univ \\ P.biUnion id) C := by
+        Disjoint (univ \ P.biUnion id) C := by
       apply Finset.disjoint_left.mpr
       intro i hi hc
       exact (Finset.mem_sdiff.mp hi).2 (Finset.mem_biUnion.mpr ⟨C,hC,hc⟩)
