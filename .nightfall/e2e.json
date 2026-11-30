@@ -1,0 +1,55 @@
+{
+  "schema": "nightfall-e2e/v1",
+  "manuscript": "Shuffle v2.1 — scoped controller integration (graph core receipt plus semantic bridge; not manuscript closure)",
+  "units": [
+    {
+      "id": "graph-core",
+      "directory": "research/nightfall/formalization/shuffle",
+      "inputs": [
+        "lean-toolchain"
+      ],
+      "receipt_only": true,
+      "declarations": [
+        "Nightfall.Shuffle.Graph.rankRev_bound",
+        "Nightfall.Shuffle.Graph.rankRev_decode",
+        "Nightfall.Shuffle.Graph.deletionCodes_correct",
+        "Nightfall.Shuffle.Graph.cutTable_sound",
+        "Nightfall.Shuffle.Graph.polynomial_sound",
+        "Nightfall.Shuffle.Graph.stats_join",
+        "Nightfall.Shuffle.Graph.certified_counts"
+      ],
+      "legacy": [
+        {
+          "run": 46378521030,
+          "workflow": ".github/workflows/shuffle-graph-count-core.yml",
+          "job": "graph-core",
+          "step": "Import checked dependencies and check new graph-count lemmas",
+          "input_paths": [
+            "lean-toolchain",
+            "research/nightfall/formalization/shuffle/ShuffleGraphCounts.lean",
+            "research/nightfall/formalization/shuffle/ShuffleCore.lean",
+            "research/nightfall/formalization/shuffle/ShuffleGeometry.lean"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graph-semantics",
+      "directory": "research/nightfall/shuffle-e2e-semantic-bridge",
+      "inputs": [
+        "lean-toolchain",
+        "docs/lean-compiler-lock.json",
+        "research/nightfall/formalization/shuffle/ShuffleGraphSemantics.lean",
+        "research/nightfall/formalization/shuffle/ShuffleGraphCounts.lean"
+      ],
+      "declarations": [
+        "Nightfall.Shuffle.Graph.decodeRev_rankRev",
+        "Nightfall.Shuffle.Graph.decodeRev_nodup",
+        "Nightfall.Shuffle.Graph.deletion_standardize",
+        "Nightfall.Shuffle.Graph.cuts_inc_exists",
+        "Nightfall.Shuffle.Graph.cuts_dec_exists",
+        "Nightfall.Shuffle.Graph.exactMatch_correct"
+      ]
+    }
+  ]
+}
