@@ -12,7 +12,7 @@ def DirectComparison {n : Nat} (w : Nat) (x : Word n) : Comparison n :=
 
 theorem localRel_correct {n w : Nat} {x : Word n} (a b : Fin n) :
     localRel w x a.val b.val=true ↔ DirectComparison w x a b := by
-  simp [localRel,DirectComparison,wordVal,a.isLt,b.isLt]
+  simp [localRel,DirectComparison,wordVal,a.isLt,b.isLt, and_assoc]
 
 def DirectTriple {n : Nat} (k w : Nat) (x : Word n) : Prop :=
   ∃ cert : RawCertificate, cert.order=3 ∧ rawCheck n k cert (localRel w x)=true
