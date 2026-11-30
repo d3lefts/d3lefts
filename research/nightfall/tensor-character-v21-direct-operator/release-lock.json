@@ -1,0 +1,7 @@
+{
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "lean_source_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "platform": "Linux-x86_64",
+  "url": "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst",
+  "sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b"
+}

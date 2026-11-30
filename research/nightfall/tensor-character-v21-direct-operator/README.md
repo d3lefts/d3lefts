@@ -1,0 +1,2 @@
+# Direct operator algebra (v2.1)
+New proof source for the actual Walsh-coefficient local operator, norm, degree, disjoint commutation and the subset-inversion operator identity. Original selector proof source is imported as a dependency, not submitted as a new certification unit. The partition/log identity and application to the actual canonical symbol remain in the full manuscript coverage map. No closure asserted until Lean accepts the actual statements and the full manuscript gate passes.
