@@ -1,0 +1,1 @@
+Connected-operator bound for Tensor v2.1, Eq. (8). Reuses the independently kernel-checked v1.2 cube-block estimate and selector/row representation. The cover-form endpoint still requires a successful pinned Lean replay. No proof claim is made by this source checkpoint alone.

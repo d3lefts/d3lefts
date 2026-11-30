@@ -255,6 +255,17 @@
       "modules": [
         "ConnectedBound"
       ]
+    },
+    {
+      "id": "connected-bound",
+      "directory": "research/nightfall/tensor-character-v21-connected-bound",
+      "modules": [
+        "ConnectedBound"
+      ],
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.connected_operator_bound"
+      ]
     }
   ]
 }
