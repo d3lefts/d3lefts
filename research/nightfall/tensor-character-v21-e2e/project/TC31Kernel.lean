@@ -39,8 +39,9 @@ def supportedKer (a : I → P → Binary) (S : Finset I) : Submodule Binary (I �
     change (∀ i ∉ S, (r • x) i=0) ∧ (∑ i,(r • x) i • a i)=0
     change (∀ i ∉ S,x i=0) ∧ (∑ i,x i • a i)=0 at hx
     refine ⟨fun i hi => by simp [hx.1 i hi],?_⟩
-    simp only [Pi.smul_apply,smul_eq_mul,← mul_smul]
-    rw [← Finset.smul_sum,hx.2,smul_zero]
+    rcases binary_cases r with hr | hr
+    · rw [hr]; simp
+    · rw [hr]; simpa using hx.2
 
 def nullity (a : I → P → Binary) (S : Finset I) : ℕ :=
   Module.finrank Binary (supportedKer a S)
@@ -100,7 +101,9 @@ def zeroEquivKer (a : I → P → Binary) (S : Finset I) :
   toFun T := ⟨indicator T.val,by
     obtain ⟨hsub,hz⟩ := (mem_zeroSets a S T.val).mp T.property
     change (∀ i ∉ S,indicator T.val i=0) ∧ (∑ i,indicator T.val i • a i)=0
-    exact ⟨fun i hi => by simp [indicator,fun h => hi (hsub h)],
+    exact ⟨fun i hi => by
+      have hit : i ∉ T.val := fun h => hi (hsub h)
+      exact if_neg hit,
       (linear_comb_indicator a T.val).trans hz⟩⟩
   invFun v := ⟨coeffSupport v.val,by
     have hv := v.property
@@ -120,8 +123,13 @@ theorem nullity_count (a : I → P → Binary) (S : Finset I) :
   classical
   letI : Fintype (supportedKer a S) := Fintype.ofFinite _
   have h := Fintype.card_congr ((retainedEquivZero a S).trans (zeroEquivKer a S))
-  rw [Fintype.card_coe,card_eq_pow_finrank (K := Binary),ZMod.card] at h
-  exact h
+  let b := Module.finBasis Binary (supportedKer a S)
+  have hcard : Fintype.card (supportedKer a S) = 2^(nullity a S) := by
+    calc
+      _ = Fintype.card (Fin (nullity a S) → Binary) :=
+        Fintype.card_congr b.equivFun.toEquiv
+      _ = _ := by simp [Binary]
+  exact h.trans hcard
 
 theorem ker_mono (a : I → P → Binary) (S T : Finset I) (h : T ⊆ S) :
     supportedKer a T ≤ supportedKer a S := by
@@ -135,7 +143,7 @@ theorem actual_nullity_drop (a : I → P → Binary) (S T : Finset I)
   have hz := (mem_zeroSets a S _).mp (complement_retained_zero a S T h)
   have hproper : T ⊂ S := Finset.ssubset_iff_subset_ne.mpr ⟨hsub,hne⟩
   have hN : (S \ T).Nonempty := by
-    by_contra! hn
+    by_contra hn
     have he : S \ T = ∅ := Finset.not_nonempty_iff_eq_empty.mp hn
     apply hne
     apply Finset.Subset.antisymm hsub
@@ -155,8 +163,12 @@ theorem actual_nullity_drop (a : I → P → Binary) (S T : Finset I)
     change (∀ j ∉ T,v j=0) ∧ (∑ j,v j • a j)=0 at hv
     have hzero := hv.1 i (Finset.mem_sdiff.mp hi).2
     simp [v,indicator,hi] at hzero
-  have hlt : supportedKer a T < supportedKer a S :=
-    lt_of_le_not_le (ker_mono a S T hsub) (fun hh => hvT (hh hvS))
+  have hlt : supportedKer a T < supportedKer a S := by
+    apply lt_of_le_of_ne (ker_mono a S T hsub)
+    intro he
+    apply hvT
+    rw [he]
+    exact hvS
   exact Submodule.finrank_lt_finrank_of_lt hlt
 
 theorem nullity_le_card (a : I → P → Binary) (S : Finset I) :
@@ -172,7 +184,8 @@ theorem nullity_zero_primitive (a : I → P → Binary) (S : Finset I)
     (hu : nullity a S = 0) : Primitive a S := by
   intro C hC hn hz
   have hzC : C ∈ zeroSets a S := (mem_zeroSets a S C).mpr ⟨hC,hz⟩
-  have hz0 : ∅ ∈ zeroSets a S := by simp [zeroSets,frequency]
+  have hz0 : ∅ ∈ zeroSets a S :=
+    (mem_zeroSets a S ∅).mpr ⟨Finset.empty_subset _,by simp [frequency]⟩
   have hc := Fintype.card_congr (retainedEquivZero a S)
   simp only [Fintype.card_coe] at hc
   change nullityCount a S = (zeroSets a S).card at hc
