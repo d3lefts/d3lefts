@@ -1,0 +1,83 @@
+name: Shuffle v2 terminal upper proof
+on:
+  pull_request:
+    paths:
+      - 'research/nightfall/formalization/shuffle/sat/**'
+      - 'research/nightfall/formalization/shuffle/ShuffleBoolean.lean'
+      - '.github/workflows/shuffle-v2-upper.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shuffle-v2-upper-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  upper:
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [4, 5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Generate untrusted SAT proof and Lean proof source
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=research/nightfall/formalization/shuffle/sat
+          mkdir -p upper
+          g++ -O3 -std=c++17 "$dir/collect.cpp" -o upper/collect
+          upper/collect ${{ matrix.k }} > upper/long.txt
+          python "$dir/upper_sat.py" generate ${{ matrix.k }} upper --long upper/long.txt
+          solver="$(dirname "$(elan which lean)")/cadical"
+          if [ ! -x "$solver" ]; then solver="$(command -v cadical)"; fi
+          set +e
+          timeout 240 "$solver" --plain --lrat --binary=false upper/upper.cnf upper/upper.lrat > upper/solver.log 2>&1
+          rc=$?
+          set -e
+          tail -20 upper/solver.log
+          test "$rc" -eq 20
+          python "$dir/upper_sat.py" reconstruct ${{ matrix.k }} upper
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/shuffle-upper-objects
+          key: shuffle-upper-deps-${{ runner.os }}-${{ hashFiles('lean-toolchain','research/nightfall/formalization/shuffle/ShuffleCore.lean','research/nightfall/formalization/shuffle/ShuffleBoolean.lean') }}
+      - name: Kernel-check proof terms, not native SAT result
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=research/nightfall/formalization/shuffle
+          export LEAN_PATH="$RUNNER_TEMP/shuffle-upper-objects"
+          mkdir -p "$LEAN_PATH"
+          for module in ShuffleCore ShuffleBoolean; do
+            if [ ! -f "$LEAN_PATH/$module.olean" ]; then
+              lean -o "$LEAN_PATH/$module.olean" "$dir/$module.lean"
+            fi
+          done
+          lean upper/Upper.lean 2>&1 | tee upper/kernel.log
+          grep -E "Nightfall.Shuffle.N${{ matrix.k }}_upper.*axioms" upper/kernel.log
+          if grep -E 'sorryAx|_native|Lean.ofReduceBool|uses .sorry.' upper/kernel.log; then exit 1; fi
+          sha256sum lean-toolchain "$dir"/ShuffleCore.lean "$dir"/ShuffleBoolean.lean upper/Upper.lean upper/upper.cnf upper/upper.lrat > upper/SHA256SUMS
+          git rev-parse HEAD > upper/commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-upper-k${{ matrix.k }}
+          path: |
+            upper/long.txt
+            upper/upper.cnf
+            upper/upper.lrat
+            upper/solver.log
+            upper/Upper.lean
+            upper/kernel.log
+            upper/SHA256SUMS
+            upper/commit.txt
