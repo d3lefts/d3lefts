@@ -158,7 +158,8 @@ theorem covariance_eigenbasis [FiniteDimensional ℝ E] (a : I→V) (p : Poly I 
     change inner ℝ (b i) (C (b i))=_ at hq
     rw [he,real_inner_smul_right,real_inner_self_eq_norm_sq,b.orthonormal.norm_eq_one i] at hq
     rw [one_pow,mul_one] at hq
-    exact hq.ge.trans' (by positivity)
+    rw [hq]
+    positivity
   · intro i
     exact hsym.apply_eigenvectorBasis rfl i
 
