@@ -365,6 +365,17 @@
         "Nightfall.TensorCharacterV12.RobustProduct.product_mode_bound",
         "Nightfall.TensorCharacterV12.RobustProduct.isolated_product_mass"
       ]
+    },
+    {
+      "id": "dependency-robust-list",
+      "location": "Theorem 12: previously certified recovery-list cardinality and finite product-component counting; retained dependency, not a substitute for the information-theoretic endpoint.",
+      "declarations": [
+        "Nightfall.TensorCharacterV12.RobustList.list_mem",
+        "Nightfall.TensorCharacterV12.RobustList.list_projection_injective",
+        "Nightfall.TensorCharacterV12.RobustList.list_card_product",
+        "Nightfall.TensorCharacterV12.RobustList.list_card_binary_recovery",
+        "Nightfall.TensorCharacterV12.RobustList.finite_list_component_count"
+      ]
     }
   ],
   "archived_receipts": [
@@ -843,6 +854,36 @@
       "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
       "declarations": [
         "Nightfall.TensorCharacterV21.primitive_fiber_bound"
+      ]
+    },
+    {
+      "unit": "robust-list",
+      "run": 46386862811,
+      "job": 141739545734,
+      "name": "certify robust-list",
+      "step": "Replay",
+      "source_commit": "8b1f774b12f4ca86f149c636d3071461ff488f18",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "comparator_directory": "research/nightfall/tensor-character-v12-robust-list",
+      "declarations": [
+        "Nightfall.TensorCharacterV12.RobustList.list_mem",
+        "Nightfall.TensorCharacterV12.RobustList.list_projection_injective",
+        "Nightfall.TensorCharacterV12.RobustList.list_card_product",
+        "Nightfall.TensorCharacterV12.RobustList.list_card_binary_recovery",
+        "Nightfall.TensorCharacterV12.RobustList.finite_list_component_count"
+      ]
+    },
+    {
+      "unit": "symbol-ring",
+      "run": 46481703867,
+      "job": 142070893746,
+      "name": "certification / certify symbol-ring",
+      "step": "Replay",
+      "source_commit": "e5a51b94827175513d2af55dc0bf82f92af86c92",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "declarations": [
+        "Nightfall.TensorCharacterV21.symbol_log_partition",
+        "Nightfall.TensorCharacterV21.symbol_log_small_zero"
       ]
     }
   ]
