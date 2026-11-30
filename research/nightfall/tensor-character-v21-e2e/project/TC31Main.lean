@@ -1,4 +1,5 @@
 import TC31Asymptotic
+import TC31CoverageBridges
 import TC31Quantum
 import RobustWyner
 import PaperVITensorTerminal
@@ -45,3 +46,7 @@ against the frozen PDF. This is not a certification receipt. -/
 #print axioms Nightfall.StructuralInformation.PaperVITensorTerminal.code_exact_parameters
 #print axioms Nightfall.TC21.tensor_code_separation
 #print axioms Nightfall.TC21.tensor_gap_polynomial
+
+#print axioms Nightfall.TC31.projection_norm_all_bounds
+#print axioms Nightfall.TC31.projection_image_iff
+#print axioms Nightfall.TC31.degree_zero_shift_exact

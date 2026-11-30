@@ -137,10 +137,13 @@ theorem actual_nullity_drop (a : I → P → Binary) (S T : Finset I)
   have hN : (S \ T).Nonempty := by
     by_contra! hn
     have he : S \ T = ∅ := Finset.not_nonempty_iff_eq_empty.mp hn
-    have hh := Finset.card_sdiff hsub
-    rw [he,Finset.card_empty] at hh
-    have hlt := Finset.card_lt_card hproper
-    omega
+    apply hne
+    apply Finset.Subset.antisymm hsub
+    intro i hi
+    by_contra hit
+    have hm : i ∈ S \ T := Finset.mem_sdiff.mpr ⟨hi,hit⟩
+    rw [he] at hm
+    exact Finset.notMem_empty i hm
   obtain ⟨i,hi⟩ := hN
   let v := indicator (S \ T)
   have hvS : v ∈ supportedKer a S := by

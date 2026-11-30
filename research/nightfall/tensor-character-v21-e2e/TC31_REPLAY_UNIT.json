@@ -42,6 +42,9 @@
     "Nightfall.TC21.robust_representation_obstruction",
     "Nightfall.StructuralInformation.PaperVITensorTerminal.code_exact_parameters",
     "Nightfall.TC21.tensor_code_separation",
-    "Nightfall.TC21.tensor_gap_polynomial"
+    "Nightfall.TC21.tensor_gap_polynomial",
+    "Nightfall.TC31.projection_norm_all_bounds",
+    "Nightfall.TC31.projection_image_iff",
+    "Nightfall.TC31.degree_zero_shift_exact"
   ]
 }
