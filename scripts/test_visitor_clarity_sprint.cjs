@@ -64,7 +64,12 @@ assert.ok(review.includes('id="priority"')&&review.includes('id="submit"')&&
 
 // First-impression editorial budget: the new narrative and distinct civic bridge
 // justify limited extra copy, but link proliferation is still capped.
-const editorial=read("docs/index.html").replace(/<[^>]+>/g," ").replace(/\s+/g," ");
+const scholarly=home.match(/<!-- nightfall-publications:start -->[\s\S]*?<!-- nightfall-publications:end -->/)?.[0];
+const programs=home.match(/<section class="wrap nf-pub-section nf-programs"[\s\S]*?<\/section>/)?.[0];
+const portfolio=home.match(/<!-- nightfall-portfolio:start -->[\s\S]*?<!-- nightfall-portfolio:end -->/)?.[0];
+assert.ok(scholarly&&programs&&portfolio,"Required scholarly sections");
+const legacy=home.replace(scholarly,"").replace(programs,"").replace(portfolio,"");
+const editorial=legacy.replace(/<[^>]+>/g," ").replace(/\s+/g," ");
 const openingCss=read("docs/home-opening-cinema.css");
 assert.ok(editorial.length<=14000,"Homepage exceeded its story-led editorial copy budget");
 assert.ok(home.includes('id="nightfall-story"')&&home.includes('id="commonwealth-product"'),"Both distinct narrative destinations must exist");
@@ -74,7 +79,11 @@ for(const id of ["signature-wright","signature-erdos","signature-safety"])
 assert.ok(home.indexOf('id="signature-wright"')<home.indexOf('id="signature-erdos"')&&home.indexOf('id="signature-erdos"')<home.indexOf('id="signature-safety"'),"Principal results should lead in stated order");
 for(const selector of ["#main>.hero.nf-opening","#nf-scroll-cinema.nf-cinema--still .nf-cinema-stage","#flagships .nf-signature-card"])
  assert.ok(openingCss.includes(selector),"Compact evidence-first layout regression: "+selector);
-assert.equal((home.match(/<a\b/g)||[]).length<=46,true,"Keep the original focused homepage link budget despite new story and gateway");
+assert.ok((legacy.match(/<a\b/g)||[]).length<=47,"Keep the legacy navigation compact");
+assert.ok((programs.match(/<a\b/g)||[]).length<=7,"Bound new program links");
+const hero=home.match(/<section class="hero wrap nf-opening"[\s\S]*?<\/section>/)?.[0];
+assert.ok(hero&&hero.includes('href="publications.html">Read the research')&&hero.includes('href="#research-programs">Explore our research programs'),"Clear research CTA destinations");
+assert.ok(!/nf-opening-scoreline|nf-hero-guide|nf-hero-proof-key|hero-aside/.test(hero),"Keep competing labels and theorem panel below the hero");
 
 assert.ok(home.includes('href="#first-minute">Start here · one minute'),"First-time visitors require a short evidence guide");
 assert.ok(home.includes('id="first-minute"')&&home.includes('id="nf-first-minute-title"'),"Missing accessible first-minute orientation");

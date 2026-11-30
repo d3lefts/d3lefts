@@ -27,3 +27,23 @@
 .nf-program-grid article p { line-height: 1.65; }
 .nf-portfolio details { margin: 1rem 0; }
 .nf-portfolio summary { cursor: pointer; }
+
+/* Quiet first impression; proofs and methodological context follow the research entry. */
+#main > .hero.nf-opening { display:grid; grid-template-columns:minmax(0,1fr); min-height:0; padding-block:clamp(64px,10vw,144px); align-content:center; }
+#main > .hero.nf-opening .hero-main { max-width:820px; width:100%; }
+#main > .hero.nf-opening .nf-quiet-kicker { font:500 13px/1.5 var(--sans); color:var(--muted); margin:0 0 18px; }
+#main > .hero.nf-opening .hero-title { font-size:clamp(52px,7.5vw,104px); line-height:1.02; margin:0 0 22px; }
+#main > .hero.nf-opening .hero-description { font-size:clamp(16px,1.7vw,22px); line-height:1.55; max-width:45ch; margin:0; }
+#main > .hero.nf-opening .hero-actions { margin-top:28px; gap:20px; }
+#main > .hero.nf-opening .hero-actions .button { min-height:48px; }
+.nf-featured-proof { margin-block:24px 40px; }
+.nf-featured-proof-inner { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; border:1px solid var(--line); padding:clamp(18px,3vw,32px); }
+.nf-featured-proof-inner .nf-opening-overlap { padding:0; border:0; background:none; box-shadow:none; }
+@media(max-width:760px) {
+  #main > .hero.nf-opening { padding-block:42px 48px; }
+  #main > .hero.nf-opening .hero-title { font-size:clamp(38px,10.2vw,60px); line-height:1.04; margin-bottom:18px; }
+  #main > .hero.nf-opening .hero-description { font-size:16px; line-height:1.5; }
+  #main > .hero.nf-opening .hero-actions { margin-top:24px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+  #main > .hero.nf-opening .hero-actions .button { width:auto; max-width:100%; }
+  #main > .hero.nf-opening .hero-actions .text-link { padding-block:8px; }
+}
