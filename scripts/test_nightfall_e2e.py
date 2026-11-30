@@ -385,20 +385,42 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(state["blocked"],[])
         self.assertEqual(state["reused"],[rec])
 
-    def test_receipt_first_refuses_unmapped_subset_before_lean(self):
+    def test_missing_inventory_blocks_but_unmapped_obligation_does_not_block_replay(self):
         class Fake:
             repo = "owner/repo"
             def get(self, suffix):
-                if suffix != "/actions/runs/5":
-                    raise AssertionError("no history or proof jobs before complete mapping")
                 return {"id":5,"head_repository":{"full_name":self.repo},"head_sha":"a"*40,
                         "event":"push","path":e.WORKFLOW}
+        with patch.object(e,"load_coverage",return_value={"error":"missing canonical inventory"}):
+            state=e.plan(Fake(),D,"a"*40,5)
+        self.assertEqual(state["pending"],[])
+        self.assertTrue(state["blocked"])
         second = dict(U,id="second",declarations=["Example.other"])
-        for contract in ({"error":"missing canonical inventory"}, coverage_for([U,second])):
-            with patch.object(e,"load_coverage",return_value=contract):
-                state=e.plan(Fake(),D,"a"*40,5)
-            self.assertEqual(state["pending"],[])
-            self.assertTrue(state["blocked"])
+        with patch.object(e,"load_coverage",return_value=coverage_for([U,second])), \
+             patch.object(e,"workflow_history",return_value=[]), \
+             patch.object(e,"fingerprint",return_value={"unit":"hash"}), \
+             patch.object(e.Path,"is_file",return_value=True):
+            state=e.plan(Fake(),D,"a"*40,5)
+        self.assertEqual([u["id"] for u in state["pending"]],["wave-1"])
+        self.assertEqual([u["id"] for u in state["blocked"]],["second"])
+
+    def test_redundant_failed_unit_does_not_veto_complete_named_coverage(self):
+        class Fake:
+            repo = "owner/repo"
+            def get(self, suffix):
+                return {"id":5,"head_repository":{"full_name":self.repo},"head_sha":"a"*40,
+                        "event":"push","path":e.WORKFLOW}
+            def jobs(self, run):
+                return []
+        state = {"manuscript":"Example","commit":"a"*40,"pending":[],
+                 "reused":[],"blocked":[dict(U,conclusion="missing-source",url=None)],
+                 "coverage":{},"receipt_first":True}
+        with patch.object(e,"coverage_result",return_value={"complete":True,
+                          "verified_declarations":U["declarations"]}):
+            self.assertEqual(e.close(Fake(),state,5)["status"],"manuscript-e2e-certified")
+        with patch.object(e,"coverage_result",return_value={"complete":False,
+                          "verified_declarations":[]}):
+            self.assertEqual(e.close(Fake(),state,5)["status"],"incomplete")
 
     def test_planner_rejects_green_without_named_evidence_and_ignores_unrelated_units(self):
         current, old = "a"*40, "b"*40
