@@ -1,0 +1,83 @@
+name: Shuffle N5 recovered proof shards
+on:
+  pull_request:
+    branches: [nightfall/shuffle-v2-lean]
+    paths:
+      - '.github/workflows/shuffle-n5-shards.yml'
+      - 'research/nightfall/formalization/shuffle/n5_shards.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: shuffle-n5-shards-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  n5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Recover exact previous N5 artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p n5-recovery/original n5-recovery/logs
+          gh api /repos/d3lefts/d3lefts/actions/artifacts/15350478198/zip > n5-recovery/original.zip
+          echo '1f58390ab1853b5a5677bf19e9bd9918e2baee94c3a535cdfcb2c4bf4d16a9b1  n5-recovery/original.zip' | sha256sum -c -
+          unzip -q n5-recovery/original.zip -d n5-recovery/original
+          test -s n5-recovery/original/Upper.lean
+          sha256sum n5-recovery/original/Upper.lean > n5-recovery/logs/proof-source.sha256
+          git rev-parse HEAD > n5-recovery/logs/commit.txt
+      - name: Install unchanged pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Split exact frozen proof by dependency
+        run: python research/nightfall/formalization/shuffle/n5_shards.py split n5-recovery/original/Upper.lean n5-recovery/modules
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/n5-shuffle-objects
+          key: n5-shards-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain','research/nightfall/formalization/shuffle/ShuffleCore.lean','research/nightfall/formalization/shuffle/ShuffleBoolean.lean','research/nightfall/formalization/shuffle/n5_shards.py','n5-recovery/original/Upper.lean') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            n5-shards-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain','research/nightfall/formalization/shuffle/ShuffleCore.lean','research/nightfall/formalization/shuffle/ShuffleBoolean.lean','research/nightfall/formalization/shuffle/n5_shards.py','n5-recovery/original/Upper.lean') }}-
+      - name: Materialize previously certified imports if absent
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=research/nightfall/formalization/shuffle
+          export LEAN_PATH="$RUNNER_TEMP/n5-shuffle-objects"
+          mkdir -p "$LEAN_PATH"
+          for mod in ShuffleCore ShuffleBoolean; do
+            if [ ! -f "$LEAN_PATH/$mod.olean" ]; then
+              lean -o "$LEAN_PATH/$mod.olean" "$dir/$mod.lean" | tee "n5-recovery/logs/$mod.log"
+            fi
+          done
+      - name: Kernel-check independent shards and terminal theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version | tee n5-recovery/logs/toolchain.log
+          timeout 135m python research/nightfall/formalization/shuffle/n5_shards.py build n5-recovery/original/Upper.lean n5-recovery/modules --objects "$RUNNER_TEMP/n5-shuffle-objects" --logs n5-recovery/logs --workers 3 --seconds 2400 | tee n5-recovery/logs/shards.log
+          grep -F "'Nightfall.Shuffle.N5_upper' depends on axioms:" n5-recovery/logs/N5Terminal.log
+          sha256sum n5-recovery/modules/*.lean > n5-recovery/logs/modules.sha256
+          sha256sum lean-toolchain research/nightfall/formalization/shuffle/{ShuffleCore,ShuffleBoolean}.lean > n5-recovery/logs/dependencies.sha256
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: ${{ runner.temp }}/n5-shuffle-objects
+          key: n5-shards-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain','research/nightfall/formalization/shuffle/ShuffleCore.lean','research/nightfall/formalization/shuffle/ShuffleBoolean.lean','research/nightfall/formalization/shuffle/n5_shards.py','n5-recovery/original/Upper.lean') }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-n5-sharded-receipt
+          path: |
+            n5-recovery/logs/
+            n5-recovery/modules/plan.json
