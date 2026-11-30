@@ -3,7 +3,7 @@
   "manuscript": "Tensor Character v1.2",
   "sha256": "c1c112f211dbe3df4b1e9bcffd0853fe35cfb8651c14a0af5f207b506a26bdbb",
   "status": "partial; not E2E",
-  "accepted_endpoint_count": 47,
+  "accepted_endpoint_count": 59,
   "accepted": [
     {
       "wave": 1,
@@ -24,20 +24,26 @@
       "wave": 4,
       "count": 10,
       "run": 46373837138
+    },
+    {
+      "wave": 5,
+      "count": 12,
+      "run": 46376061913
     }
   ],
   "pending": [
     {
-      "wave": 5,
-      "count": 12,
-      "prior_failed_run": 46374449387,
-      "patch": "752ea4be8df8597fbe4111c013618ad64529c621"
-    },
-    {
       "wave": 6,
       "count": 12,
-      "prior_failed_run": 46374384573,
-      "patch": "752ea4be8df8597fbe4111c013618ad64529c621"
+      "prior_failed_run": 46376061962,
+      "repair": "replace restricted simp set with simp [hv] to discharge if True",
+      "status": "new patch pending"
+    },
+    {
+      "scope": "rank-additive connectivity bridge",
+      "count": 6,
+      "run": 46376584718,
+      "status": "pending"
     }
   ],
   "remaining": [
@@ -53,5 +59,6 @@
     "Paper VI code_exact_parameters (verify receipt and match exact model)",
     "existing finite circuit peeling and additive character Parseval modules (verify receipts and match exact model)"
   ],
-  "scope_note": "Accepted comparator endpoints include conditional lemmas; count does not measure percentage of manuscript certified. No independent semantic review of challenge statements yet. No change to active toolchain or production branch."
+  "scope_note": "Accepted comparator endpoints include conditional lemmas; count does not measure percentage of manuscript certified. No independent semantic review of challenge statements yet. No change to active toolchain or production branch. Known overlap: fiber_energy was independently reproved despite existing grouped_energy_bound; count measures verified declarations, not novel contributions.",
+  "reuse_map": "REUSE_MAP.json"
 }

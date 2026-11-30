@@ -1,8 +1,8 @@
 {
   "schema": "nightfall-lean-verification-receipt/v1",
-  "manuscript_sha256": "c1c112f211dbe3df4b1e9bcffd0853fe35cfb8651c14a0af5f207b506a26bdbb",
   "scope": "wave 2 selected endpoints only",
   "status": "verified from hosted CI logs",
+  "manuscript_sha256": "c1c112f211dbe3df4b1e9bcffd0853fe35cfb8651c14a0af5f207b506a26bdbb",
   "commit": "26b67314f1c3b57e903c7f862a5f98a6ae3f8fe8",
   "run_id": 46370082474,
   "job_id": 141684650030,
@@ -58,18 +58,9 @@
     "con-ron",
     "Lean default"
   ],
-  "external_verified_declarations": {
-    "con-leche": 8721,
-    "con-ron": 8721
-  },
-  "limitations": [
-    "No full paper certification",
-    "Author-side Challenge declarations",
-    "Log-derived receipt, not standalone portable exports"
-  ],
+  "lean_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520",
   "log_excerpt": [
-    "2026-11-30T06:59:27.9946984Z Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Nightfall.TensorCharacterV12.Wave2.sum_powerset_insert_eq, Nightfall.TensorCharacterV12.Wave2.mobius_insert, Nightfall.TensorCharacterV12.Wave2.mobius_reconstruct, Nightfall.TensorCharacterV12.Wave2.colorings_mem, Nightfall.TensorCharacterV12.Wave2.colorings_card, Nightfall.TensorCharacterV12.Wave2.disjoint_prescription, Nightfall.TensorCharacterV12.Wave2.signed_color_sum, Nightfall.TensorCharacterV12.Wave2.dual_probe, Nightfall.TensorCharacterV12.Wave2.prefix_factor_match, Nightfall.TensorCharacterV12.Wave2.prefix_group_projection, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge",
-    "2026-11-30T06:59:35.3727317Z Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Nightfall.TensorCharacterV12.Wave2.sum_powerset_insert_eq, Nightfall.TensorCharacterV12.Wave2.mobius_insert, Nightfall.TensorCharacterV12.Wave2.mobius_reconstruct, Nightfall.TensorCharacterV12.Wave2.colorings_mem, Nightfall.TensorCharacterV12.Wave2.colorings_card, Nightfall.TensorCharacterV12.Wave2.disjoint_prescription, Nightfall.TensorCharacterV12.Wave2.signed_color_sum, Nightfall.TensorCharacterV12.Wave2.dual_probe, Nightfall.TensorCharacterV12.Wave2.prefix_factor_match, Nightfall.TensorCharacterV12.Wave2.prefix_group_projection, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution",
     "2026-11-30T06:59:40.9326071Z Lean paranoid kernel accepts the solution",
     "2026-11-30T06:59:46.5636890Z lean4lean kernel accepts the solution",
     "2026-11-30T06:59:47.7418613Z nanoda kernel accepts the solution",
@@ -81,6 +72,37 @@
     "2026-11-30T07:00:10.8801726Z Your solution is okay!",
     "2026-11-30T07:00:10.8839969Z Your solution is okay!",
     "2026-11-30T07:00:10.8852355Z Lean paranoid kernel accepts the solution",
-    "2026-11-30T07:00:10.8862025Z lean4lean kernel accepts the solution"
+    "2026-11-30T07:00:10.8862025Z lean4lean kernel accepts the solution",
+    "2026-11-30T07:00:10.8873610Z nanoda kernel accepts the solution",
+    "2026-11-30T07:00:10.8883577Z con-leche kernel accepts the solution",
+    "2026-11-30T07:00:10.8893936Z con-ron kernel accepts the solution",
+    "2026-11-30T07:00:10.8903958Z Lean default kernel accepts the solution",
+    "2026-11-30T07:00:24.1366934Z === cold.time ===",
+    "2026-11-30T07:00:24.1368910Z \tElapsed (wall clock) time (h:mm:ss or m:ss): 0:11.29",
+    "2026-11-30T07:00:24.1370800Z \tMaximum resident set size (kbytes): 3549080",
+    "2026-11-30T07:00:24.1579928Z Lean paranoid kernel accepts the solution",
+    "2026-11-30T07:00:24.1581394Z lean4lean kernel accepts the solution",
+    "2026-11-30T07:00:24.1582196Z nanoda kernel accepts the solution",
+    "2026-11-30T07:00:24.1584046Z con-leche: accepted 8721 declarations (--verified)",
+    "2026-11-30T07:00:24.1584542Z con-leche kernel accepts the solution",
+    "2026-11-30T07:00:24.1586580Z con-ron: accepted 8721 declarations (--verified)",
+    "2026-11-30T07:00:24.1587058Z con-ron kernel accepts the solution",
+    "2026-11-30T07:00:24.1588130Z Lean default kernel accepts the solution",
+    "2026-11-30T07:00:24.1588682Z Your solution is okay!",
+    "2026-11-30T07:00:24.1589348Z === paranoid.time ===",
+    "2026-11-30T07:00:24.1592054Z \tElapsed (wall clock) time (h:mm:ss or m:ss): 0:49.63",
+    "2026-11-30T07:00:24.1593992Z \tMaximum resident set size (kbytes): 201332",
+    "2026-11-30T07:00:24.1618463Z === resolve.time ===",
+    "2026-11-30T07:00:24.1620371Z \tElapsed (wall clock) time (h:mm:ss or m:ss): 0:24.73",
+    "2026-11-30T07:00:24.1622625Z \tMaximum resident set size (kbytes): 895424",
+    "2026-11-30T07:00:24.1675294Z === selective-cache.time ===",
+    "2026-11-30T07:00:24.1678913Z \tElapsed (wall clock) time (h:mm:ss or m:ss): 0:31.76",
+    "2026-11-30T07:00:24.1680867Z \tMaximum resident set size (kbytes): 981072",
+    "2026-11-30T07:00:24.1706180Z === standard.time ===",
+    "2026-11-30T07:00:24.1715687Z \tElapsed (wall clock) time (h:mm:ss or m:ss): 0:02.89",
+    "2026-11-30T07:00:24.1717572Z \tMaximum resident set size (kbytes): 3148276",
+    "2026-11-30T07:00:24.1758578Z === warm.time ===",
+    "2026-11-30T07:00:24.1760607Z \tElapsed (wall clock) time (h:mm:ss or m:ss): 0:02.20",
+    "2026-11-30T07:00:24.1762907Z \tMaximum resident set size (kbytes): 902000"
   ]
 }

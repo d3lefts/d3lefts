@@ -66,7 +66,7 @@ theorem deletion_code {I G : Type*} [Fintype I] [DecidableEq I]
   by_cases hv : U ⊆ V
   · rw [if_pos hv]
     rw [Finset.sum_eq_single (V \ C)]
-    · simp only [hv, true_and, if_pos rfl]
+    · simp [hv]
       have hs := Finset.sum_sdiff (s₁ := C) (s₂ := V) (f := f) (hCU.trans hv)
       rw [hz,add_zero] at hs
       rw [hs]
