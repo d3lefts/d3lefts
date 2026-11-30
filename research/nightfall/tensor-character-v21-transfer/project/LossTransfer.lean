@@ -71,14 +71,15 @@ theorem degree_add {I : Type*} [Fintype I] {f g : Cube I → ℝ} {d : ℕ}
     HasDegree (fun x => f x+g x) d := by
   obtain ⟨a,ha,hfa⟩ := hf
   obtain ⟨b,hb,hgb⟩ := hg
-  refine ⟨fun S => a S+b S,fun S hs => by rw [ha S hs,hb S hs,add_zero],fun x => ?_⟩
+  refine ⟨fun S => a S+b S,fun S hs => by simp [ha S hs,hb S hs],fun x => ?_⟩
   simp only [add_mul,Finset.sum_add_distrib]
   rw [← hfa x,← hgb x]
 
 theorem degree_scale {I : Type*} [Fintype I] (r : ℝ) {f : Cube I → ℝ} {d : ℕ}
     (hf : HasDegree f d) : HasDegree (fun x => r*f x) d := by
   obtain ⟨a,ha,hfa⟩ := hf
-  refine ⟨fun S => r*a S,fun S hs => by rw [ha S hs,mul_zero],fun x => ?_⟩
+  refine ⟨fun S => r*a S,fun S hs => by simp [ha S hs],fun x => ?_⟩
+  change r*f x = ∑ S, (r*a S)*chi S x
   rw [hfa x,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro S _
