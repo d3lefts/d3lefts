@@ -34,6 +34,19 @@
         "Nightfall.TensorCharacterV12.RobustProduct.isolated_product_mass"
       ],
       "legacy": []
+    },
+    {
+      "id": "robust-list",
+      "directory": "research/nightfall/tensor-character-v12-robust-list",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV12.RobustList.list_mem",
+        "Nightfall.TensorCharacterV12.RobustList.list_projection_injective",
+        "Nightfall.TensorCharacterV12.RobustList.list_card_product",
+        "Nightfall.TensorCharacterV12.RobustList.list_card_binary_recovery",
+        "Nightfall.TensorCharacterV12.RobustList.finite_list_component_count"
+      ],
+      "legacy": []
     }
   ]
 }

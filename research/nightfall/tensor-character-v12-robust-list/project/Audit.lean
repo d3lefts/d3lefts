@@ -1,0 +1,6 @@
+import Solution
+#print axioms Nightfall.TensorCharacterV12.RobustList.list_mem
+#print axioms Nightfall.TensorCharacterV12.RobustList.list_projection_injective
+#print axioms Nightfall.TensorCharacterV12.RobustList.list_card_product
+#print axioms Nightfall.TensorCharacterV12.RobustList.list_card_binary_recovery
+#print axioms Nightfall.TensorCharacterV12.RobustList.finite_list_component_count

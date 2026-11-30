@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Nightfall.TensorCharacterV12.RobustList.list_mem",
+    "Nightfall.TensorCharacterV12.RobustList.list_projection_injective",
+    "Nightfall.TensorCharacterV12.RobustList.list_card_product",
+    "Nightfall.TensorCharacterV12.RobustList.list_card_binary_recovery",
+    "Nightfall.TensorCharacterV12.RobustList.finite_list_component_count"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
