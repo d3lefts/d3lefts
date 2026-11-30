@@ -31,6 +31,18 @@ class ControllerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             e.validate(d)
 
+    def test_standard_replay_modules_are_part_of_exact_unit_identity(self):
+        u = dict(U, modules=["Base", "Terminal"])
+        self.assertEqual(e.validate(dict(D,units=[u])),[u])
+        self.assertNotEqual(e.spec(U),e.spec(u))
+        self.assertNotEqual(e.spec(u),e.spec(dict(u,modules=["Terminal","Base"])))
+        self.assertIn("docs/lean-compiler-lock.json",e.inputs(u,e.WORKFLOW))
+        for modules in ([], ["Base","Base"], ["../Bad"], ["Mathlib"], ["NightfallNamedAudit"]):
+            with self.assertRaises(ValueError):
+                e.validate(dict(D,units=[dict(u,modules=modules)]))
+        with self.assertRaises(ValueError):
+            e.validate(dict(D,units=[dict(u,declarations=["Example.good\n#eval 1"])]))
+
     def test_success_requires_exact_job_and_step(self):
         self.assertEqual(e.accepted_job([GOOD], "certify wave-1", "Replay"), GOOD)
         for conclusion in ("failure", "cancelled", "skipped", None):

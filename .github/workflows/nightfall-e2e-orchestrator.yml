@@ -5,6 +5,7 @@ on:
       - '.github/workflows/nightfall-e2e-orchestrator.yml'
       - '.github/workflows/nightfall-e2e-engine.yml'
       - 'scripts/nightfall_e2e.py'
+      - 'scripts/nightfall_replay.py'
       - 'scripts/test_nightfall_e2e.py'
       - '.nightfall/coverage/**'
   push:
@@ -39,6 +40,11 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/test_nightfall_e2e.py
+      - uses: ./.github/actions/setup-nightfall-lean
+      - name: Exercise actual standard replay with fresh named dependent modules
+        env:
+          E2E_UNIT: '{"id":"smoke","directory":"research/nightfall/standard-replay-smoke","modules":["NightfallReplaySmokeBase","NightfallReplaySmokeEnd"],"declarations":["NightfallReplaySmoke.end_to_end"]}'
+        run: python3 scripts/nightfall_replay.py "$RUNNER_TEMP/standard-replay-smoke"
   certification:
     if: github.event_name != 'pull_request'
     uses: ./.github/workflows/nightfall-e2e-engine.yml
