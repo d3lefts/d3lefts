@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Nightfall.TensorCharacterV12.Wave4.tensor_independent",
+    "Nightfall.TensorCharacterV12.Wave4.tensor_rank_mono",
+    "Nightfall.TensorCharacterV12.Wave4.rank_equal_splits",
+    "Nightfall.TensorCharacterV12.Wave4.splits_extend",
+    "Nightfall.TensorCharacterV12.Wave4.prefix_splits_of_le",
+    "Nightfall.TensorCharacterV12.Wave4.prefix_initial_rank",
+    "Nightfall.TensorCharacterV12.Wave4.connected_locality",
+    "Nightfall.TensorCharacterV12.Wave4.normalized_loss_range",
+    "Nightfall.TensorCharacterV12.Wave4.risk_discrepancy_transfer",
+    "Nightfall.TensorCharacterV12.Wave4.weighted_markov"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
