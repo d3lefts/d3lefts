@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 import nightfall_e2e as e
+from nightfall_source_replay import dependency_order, repair_marked_proofs
 
 U = {"id": "wave-1", "directory": "research/nightfall/unit", "declarations": ["Example.theorem"], "inputs": ["lean-toolchain"]}
 D = {"schema": "nightfall-e2e/v1", "manuscript": "example", "units": [U]}
@@ -385,20 +386,42 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(state["blocked"],[])
         self.assertEqual(state["reused"],[rec])
 
-    def test_receipt_first_refuses_unmapped_subset_before_lean(self):
+    def test_missing_inventory_blocks_but_unmapped_obligation_does_not_block_replay(self):
         class Fake:
             repo = "owner/repo"
             def get(self, suffix):
-                if suffix != "/actions/runs/5":
-                    raise AssertionError("no history or proof jobs before complete mapping")
                 return {"id":5,"head_repository":{"full_name":self.repo},"head_sha":"a"*40,
                         "event":"push","path":e.WORKFLOW}
+        with patch.object(e,"load_coverage",return_value={"error":"missing canonical inventory"}):
+            state=e.plan(Fake(),D,"a"*40,5)
+        self.assertEqual(state["pending"],[])
+        self.assertTrue(state["blocked"])
         second = dict(U,id="second",declarations=["Example.other"])
-        for contract in ({"error":"missing canonical inventory"}, coverage_for([U,second])):
-            with patch.object(e,"load_coverage",return_value=contract):
-                state=e.plan(Fake(),D,"a"*40,5)
-            self.assertEqual(state["pending"],[])
-            self.assertTrue(state["blocked"])
+        with patch.object(e,"load_coverage",return_value=coverage_for([U,second])), \
+             patch.object(e,"workflow_history",return_value=[]), \
+             patch.object(e,"fingerprint",return_value={"unit":"hash"}), \
+             patch.object(e.Path,"is_file",return_value=True):
+            state=e.plan(Fake(),D,"a"*40,5)
+        self.assertEqual([u["id"] for u in state["pending"]],["wave-1"])
+        self.assertEqual([u["id"] for u in state["blocked"]],["second"])
+
+    def test_redundant_failed_unit_does_not_veto_complete_named_coverage(self):
+        class Fake:
+            repo = "owner/repo"
+            def get(self, suffix):
+                return {"id":5,"head_repository":{"full_name":self.repo},"head_sha":"a"*40,
+                        "event":"push","path":e.WORKFLOW}
+            def jobs(self, run):
+                return []
+        state = {"manuscript":"Example","commit":"a"*40,"pending":[],
+                 "reused":[],"blocked":[dict(U,conclusion="missing-source",url=None)],
+                 "coverage":{},"receipt_first":True}
+        with patch.object(e,"coverage_result",return_value={"complete":True,
+                          "verified_declarations":U["declarations"]}):
+            self.assertEqual(e.close(Fake(),state,5)["status"],"manuscript-e2e-certified")
+        with patch.object(e,"coverage_result",return_value={"complete":False,
+                          "verified_declarations":[]}):
+            self.assertEqual(e.close(Fake(),state,5)["status"],"incomplete")
 
     def test_planner_rejects_green_without_named_evidence_and_ignores_unrelated_units(self):
         current, old = "a"*40, "b"*40
@@ -461,6 +484,60 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual([u["id"] for u in state["blocked"]],["second"])
         with patch.object(e,"coverage_result",return_value={"complete":False,"missing":[{"id":"second"}]}):
             self.assertEqual(e.close(Fake(),state,5)["status"],"incomplete")
+
+    def test_source_runner_recovers_transitive_imports_and_ignores_comments(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "Core.lean").write_text("import Mathlib\n")
+            (root / "Middle.lean").write_text("import Core\n")
+            (root / "Terminal.lean").write_text("/- /- nested -/\nimport Ghost\n-/\nimport Middle\n-- import Ghost\n")
+            (root / "Ghost.lean").write_text("import Terminal\n")
+            self.assertEqual(dependency_order(root, ["Terminal", "Core"]),
+                             ["Core", "Middle", "Terminal"])
+            (root / "Core.lean").write_text("import Terminal\n")
+            with self.assertRaisesRegex(ValueError, "Cyclic"):
+                dependency_order(root, ["Terminal"])
+
+    def test_direct_manuscript_intake_needs_no_duplicate_manifest(self):
+        import json
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc = dict(D, coverage_id="example", manuscript_sha256="d"*64)
+            contract = dict(doc, schema="nightfall-manuscript-coverage/v1",
+                            review_reference="review", obligations=coverage_for([U])["obligations"],
+                            replay_units=[U])
+            (root / "example.json").write_text(json.dumps(contract))
+            self.assertEqual(e.intake_doc("example", root / "absent.json", root), doc)
+            with self.assertRaises(ValueError):
+                e.intake_doc("../example", root / "absent.json", root)
+
+    def test_retry_transient_http_and_fail_closed_on_missing(self):
+        from urllib.error import HTTPError
+        temporary = HTTPError("https://example.invalid", 503, "unavailable", {}, None)
+        missing = HTTPError("https://example.invalid", 404, "missing", {}, None)
+        from unittest.mock import Mock
+        operation = Mock(side_effect=[temporary, temporary, "original log"])
+        with patch.object(e.time, "sleep") as sleep:
+            self.assertEqual(e.retry_transient(operation, e.transient_http), "original log")
+            self.assertEqual(sleep.call_count, 2)
+        operation = Mock(side_effect=missing)
+        with self.assertRaises(HTTPError):
+            e.retry_transient(operation, e.transient_http)
+        self.assertEqual(operation.call_count, 1)
+        failure = subprocess.CalledProcessError(1, "gh", stderr="gh: HTTP 503")
+        self.assertTrue(e.transient_cli(failure))
+        self.assertFalse(e.transient_cli(subprocess.CalledProcessError(1, "gh", stderr="gh: HTTP 404")))
+
+    def test_proof_search_rewrites_only_explicit_placeholder(self):
+        frozen = 'theorem goal (n : Nat) : n + 0 = n := by\n'
+        old = frozen + '  -- NIGHTFALL_AUTOPROVE\n  fail "NIGHTFALL_AUTOPROVE"\n'
+        candidate, count = repair_marked_proofs(old)
+        self.assertEqual(count, 1)
+        self.assertTrue(candidate.startswith(frozen))
+        self.assertIn("omega", candidate)
+        self.assertNotIn("sorry", candidate)
+        ordinary = frozen + "  omega\n"
+        self.assertEqual(repair_marked_proofs(ordinary), (ordinary, 0))
 
     def test_source_only_manifest(self):
         unit = dict(U, modules=["A", "B.Terminal"])

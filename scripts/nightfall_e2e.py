@@ -7,6 +7,7 @@ import json
 import os
 import re
 import subprocess
+import time
 import urllib.request
 from pathlib import Path
 
@@ -399,6 +400,31 @@ def accepted_job(jobs, name, step):
     return None
 
 
+def retry_transient(operation, transient, attempts=4):
+    """Recover transient transport failures without converting missing evidence to success."""
+    for attempt in range(attempts):
+        try:
+            return operation()
+        except (OSError, subprocess.SubprocessError) as exc:
+            if attempt + 1 == attempts or not transient(exc):
+                raise
+            time.sleep(2 ** attempt)
+
+
+def transient_http(exc):
+    from urllib.error import HTTPError, URLError
+    if isinstance(exc, HTTPError):
+        return exc.code in (408, 429, 500, 502, 503, 504)
+    return isinstance(exc, (URLError, TimeoutError))
+
+
+def transient_cli(exc):
+    if isinstance(exc, subprocess.TimeoutExpired):
+        return True
+    return isinstance(exc, subprocess.CalledProcessError) and bool(
+        re.search(r"HTTP (?:408|429|500|502|503|504)\b", str(exc.stderr or "")))
+
+
 class API:
     def __init__(self):
         self.repo = os.environ["GITHUB_REPOSITORY"]
@@ -408,11 +434,15 @@ class API:
         req = urllib.request.Request("https://api.github.com/repos/" + self.repo + suffix,
             headers={"Authorization": "Bearer " + self.token, "Accept": "application/vnd.github+json",
                      "X-GitHub-Api-Version": "2022-11-28"})
-        with urllib.request.urlopen(req, timeout=45) as response:
-            return json.load(response)
+        def request():
+            with urllib.request.urlopen(req, timeout=45) as response:
+                return json.load(response)
+        return retry_transient(request, transient_http)
 
     def logs(self, job):
-        return subprocess.check_output(["gh", "api", "--allow-escape-sequences", f"/repos/{self.repo}/actions/jobs/{job}/logs"], text=True, timeout=90)
+        return retry_transient(lambda: subprocess.check_output(
+            ["gh", "api", "--allow-escape-sequences", f"/repos/{self.repo}/actions/jobs/{job}/logs"],
+            text=True, timeout=90, stderr=subprocess.PIPE), transient_cli)
 
     def jobs(self, run):
         jobs = []
@@ -576,10 +606,9 @@ def plan(api, doc, current, current_run):
              if set(u["declarations"]) & (expected-archived_names)]
     mapped = archived_names | {d for u in units for d in u["declarations"]}
     gaps = missing_mapping(coverage, mapped)
-    if gaps:
-        blocked.extend(gaps)
-        return state()
-    history = list(workflow_history(api, this))
+    # A missing mapping is a closure blocker, not a reason to discard other work.
+    blocked.extend(gaps)
+    history = list(workflow_history(api, this)) if units else []
     job_cache = {}
     for u in units:
         recovered = {d for r in reused for d in r["declarations"]}
@@ -617,7 +646,9 @@ def plan(api, doc, current, current_run):
             try:
                 old_units = validate(json.loads(git("show", f"{old}:{PLAN}")))
             except (subprocess.CalledProcessError, ValueError, KeyError):
-                continue
+                # Direct inventory intake has no separate plan file; recover the
+                # effective unit from the original successful plan job instead.
+                old_units = []
             if r["id"] not in job_cache:
                 job_cache[r["id"]] = api.jobs(r["id"])
             if not any(spec(v) == spec(u) for v in old_units) and not recorded_plan_unit(api, job_cache[r["id"]], old, u):
@@ -675,12 +706,39 @@ def close(api, state, run_id):
         records.extend(archived)
     coverage = coverage_result(api, contract, records)
     coverage["archive_errors"] = archive_errors
+    # A failed redundant unit is not a missing theorem if another independently
+    # verified unit supplies every required declaration. Preserve diagnostics.
+    verified = set(coverage.get("verified_declarations", []))
+    redundant = [r for r in outstanding if r.get("declarations") and
+                 set(r["declarations"]) <= verified]
+    outstanding = [r for r in outstanding if r not in redundant]
     certified = not outstanding and coverage["complete"]
     return {"schema": "nightfall-e2e-closure/v2", "manuscript": state["manuscript"],
             "commit": state["commit"], "run": run_id, "checked_units": records,
-            "outstanding": outstanding, "coverage": coverage,
+            "outstanding": outstanding, "resolved_redundant": redundant, "coverage": coverage,
             "status": "manuscript-e2e-certified" if certified else "incomplete",
             "scope": "Full manuscript inventory and original named Lean or exact comparator evidence; component success never passes E2E."}
+
+
+def intake_doc(manuscript_id, plan_path=Path(PLAN), coverage_root=Path(COVERAGE_ROOT)):
+    """One inventory is sufficient: no second hand-written replay manifest."""
+    if not manuscript_id:
+        return json.loads(plan_path.read_text())
+    if not ID.fullmatch(manuscript_id):
+        raise ValueError("Invalid manuscript ID")
+    contract = json.loads((coverage_root / (manuscript_id + ".json")).read_text())
+    if contract.get("coverage_id") != manuscript_id:
+        raise ValueError("Manuscript inventory ID mismatch")
+    validate_coverage(contract, contract)
+    # Existing manuscript plans may supply additional source or legacy mappings.
+    if plan_path.is_file():
+        candidate = json.loads(plan_path.read_text())
+        if candidate.get("coverage_id") == manuscript_id:
+            validate_coverage(contract, candidate)
+            return candidate
+    return {"schema": "nightfall-e2e/v1", "manuscript": contract["manuscript"],
+            "coverage_id": manuscript_id, "manuscript_sha256": contract["manuscript_sha256"],
+            "units": contract.get("replay_units", [])}
 
 
 def main():
@@ -700,7 +758,7 @@ def main():
         return
     run = int(os.environ["GITHUB_RUN_ID"])
     if args.mode == "plan":
-        state = plan(api, json.loads(Path(PLAN).read_text()), git("rev-parse", "HEAD"), run)
+        state = plan(api, intake_doc(os.environ.get("MANUSCRIPT_ID", "")), git("rev-parse", "HEAD"), run)
         compact = lambda v: json.dumps(v, separators=(",", ":"))
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
             print("state=" + compact(state), file=f)

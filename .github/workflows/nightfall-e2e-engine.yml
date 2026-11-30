@@ -2,6 +2,10 @@ name: NIGHTFALL shared manuscript certification engine
 on:
   workflow_call:
     inputs:
+      manuscript_id:
+        required: false
+        default: ''
+        type: string
       coverage_id:
         required: false
         default: ''
@@ -26,6 +30,15 @@ jobs:
           persist-credentials: false
       - id: engine
         run: echo "sha=$(git -C _nightfall_engine rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Validate intake mode
+        env:
+          MANUSCRIPT_ID: ${{ inputs.manuscript_id }}
+          COVERAGE_ID: ${{ inputs.coverage_id }}
+        run: |
+          if [[ -n "$MANUSCRIPT_ID" && -n "$COVERAGE_ID" ]]; then
+            echo 'Choose certification or receipt-only audit, not both.' >&2
+            exit 1
+          fi
       - run: python3 _nightfall_engine/scripts/test_nightfall_e2e.py
   archive-audit:
     if: inputs.coverage_id != ''
@@ -55,7 +68,7 @@ jobs:
           path: e2e-closure.json
           if-no-files-found: error
   plan:
-    if: github.event_name != 'pull_request' && inputs.coverage_id == '' && startsWith(github.ref, 'refs/heads/nightfall/e2e-')
+    if: github.event_name != 'pull_request' && inputs.coverage_id == '' && (inputs.manuscript_id != '' || startsWith(github.ref, 'refs/heads/nightfall/e2e-'))
     needs: test
     runs-on: ubuntu-22.04
     timeout-minutes: 10
@@ -76,6 +89,7 @@ jobs:
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
+          MANUSCRIPT_ID: ${{ inputs.manuscript_id }}
         run: python3 _nightfall_engine/scripts/nightfall_e2e.py plan
   replay:
     needs: [test, plan]

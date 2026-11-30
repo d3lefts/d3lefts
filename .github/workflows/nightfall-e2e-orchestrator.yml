@@ -8,6 +8,7 @@ on:
       - 'scripts/test_nightfall_e2e.py'
       - 'scripts/nightfall_source_replay.py'
       - '.nightfall/coverage/**'
+      - 'research/nightfall/compiler-smoke/**'
   push:
     branches: ['nightfall/e2e-*']
     paths:
@@ -20,6 +21,10 @@ on:
       - '.github/**'
   workflow_dispatch:
     inputs:
+      manuscript_id:
+        description: 'Certify a closed manuscript by inventory ID (recover and replay missing proofs)'
+        required: false
+        type: string
       coverage_id:
         description: 'Optional canonical manuscript ID for zero-compile receipt audit'
         required: false
@@ -29,7 +34,8 @@ permissions:
   actions: read
 concurrency:
   group: nightfall-e2e-${{ github.ref }}
-  cancel-in-progress: false
+  # Only superseded PR validation is disposable; certification runs retain their receipts.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   test:
     if: github.event_name == 'pull_request'
@@ -51,7 +57,7 @@ jobs:
       - uses: ./.github/actions/setup-nightfall-lean
       - name: Exercise two-module source-only build and real independent kernel checks
         run: |
-          python3 scripts/nightfall_source_replay.py --unit '{"id":"smoke","directory":"research/nightfall/compiler-smoke","modules":["SmokeCore","SmokeTerminal"],"declarations":["Nightfall.CompilerSmoke.result"]}' --out "$RUNNER_TEMP/smoke"
+          python3 scripts/nightfall_source_replay.py --unit '{"id":"smoke","directory":"research/nightfall/compiler-smoke","modules":["SmokeTerminal"],"declarations":["Nightfall.CompilerSmoke.result"]}' --out "$RUNNER_TEMP/smoke"
       - name: Reject a missing declaration in the same source-only runner
         run: |
           if python3 scripts/nightfall_source_replay.py --unit '{"id":"negative","directory":"research/nightfall/compiler-smoke","modules":["SmokeCore","SmokeTerminal"],"declarations":["Nightfall.CompilerSmoke.nonexistent"]}' --out "$RUNNER_TEMP/negative"; then
@@ -59,8 +65,19 @@ jobs:
             exit 1
           fi
           grep -iF 'unknown' "$RUNNER_TEMP/negative/named-axioms.log"
+      - name: Solve marked goal, independently kernel check and audit
+        run: |
+          python3 scripts/nightfall_source_replay.py --unit '{"id":"proof-search","directory":"research/nightfall/compiler-smoke","modules":["SmokeRepair"],"declarations":["Nightfall.CompilerSmoke.repaired"]}' --out "$RUNNER_TEMP/repair"
+          test -s "$RUNNER_TEMP/repair/generated-source/SmokeRepair.lean"
+      - name: Reject impossible marked goal
+        run: |
+          if python3 scripts/nightfall_source_replay.py --unit '{"id":"impossible","directory":"research/nightfall/compiler-smoke","modules":["SmokeImpossible"],"declarations":["Nightfall.CompilerSmoke.impossible"]}' --out "$RUNNER_TEMP/impossible"; then
+            echo "Unexpected acceptance"
+            exit 1
+          fi
   certification:
     if: github.event_name != 'pull_request'
     uses: ./.github/workflows/nightfall-e2e-engine.yml
     with:
       coverage_id: ${{ inputs.coverage_id || '' }}
+      manuscript_id: ${{ inputs.manuscript_id || '' }}
