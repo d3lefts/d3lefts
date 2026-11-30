@@ -114,7 +114,9 @@ theorem connected_vset (f : I → ℕ → K → F2) (L : ℕ) (hb : ∀ i j, f i
       apply hneA
       apply Finset.eq_univ_of_forall
       intro i
-      have : i.val ∈ A'.map (Function.Embedding.subtype _) := heq ▸ i.prop
+      have : i.val ∈ A'.map (Function.Embedding.subtype _) := by
+        rw [heq]
+        exact i.prop
       obtain ⟨j, hj, hji⟩ := Finset.mem_map.mp this
       exact (Subtype.ext hji) ▸ hj
     · exact hs
