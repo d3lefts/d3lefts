@@ -1,0 +1,48 @@
+name: Recover graph count shards and assemble terminals
+on:
+  pull_request:
+    branches: [nightfall/shuffle-graph-count-replay]
+    paths:
+      - 'research/nightfall/formalization/shuffle/recover_graph_shards.py'
+      - '.github/workflows/shuffle-graph-count-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [4,5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install unchanged pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Reuse all completed modules and check only missing modules
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python research/nightfall/formalization/shuffle/recover_graph_shards.py ${{ matrix.k }}
+          git rev-parse HEAD > graph-recovery/commit.txt
+          sha256sum lean-toolchain research/nightfall/formalization/shuffle/recover_graph_shards.py graph-recovery/GraphTerminal${{ matrix.k }}.lean > graph-recovery/source.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-graph-count-recovery-${{ matrix.k }}
+          path: |
+            graph-recovery/logs/
+            graph-recovery/receipt.json
+            graph-recovery/*.lean
+            graph-recovery/*.txt
+            graph-recovery/*.sha256
+            graph-recovery/objects/Graph*.olean
