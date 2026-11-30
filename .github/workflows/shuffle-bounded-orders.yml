@@ -1,0 +1,86 @@
+name: Shuffle restricted-order main theorems
+on:
+  pull_request:
+    branches: [nightfall/shuffle-exception-checks]
+    paths:
+      - 'research/nightfall/formalization/shuffle/ShuffleBounded.lean'
+      - 'research/nightfall/formalization/shuffle/bounded_shards.py'
+      - '.github/workflows/shuffle-bounded-orders.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  bounded:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - k: 4
+            artifact: 15349124121
+            digest: 65a19ef455a43d0b061c2d1085ccc6ab4b5f9eddb989357ff157766ff010d9a0
+            n: 20
+          - k: 5
+            artifact: 15350478198
+            digest: 1f58390ab1853b5a5677bf19e9bd9918e2baee94c3a535cdfcb2c4bf4d16a9b1
+            n: 31
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Recover exact original proof and strengthen avoidance premise
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p bounded/original bounded/logs
+          gh api /repos/d3lefts/d3lefts/actions/artifacts/${{ matrix.artifact }}/zip > bounded/original.zip
+          echo '${{ matrix.digest }}  bounded/original.zip' | sha256sum -c -
+          unzip -q bounded/original.zip -d bounded/original
+          dir=research/nightfall/formalization/shuffle
+          python "$dir/bounded_shards.py" specialize bounded/original/Upper.lean bounded/Strengthened.lean --k ${{ matrix.k }}
+          python "$dir/bounded_shards.py" split bounded/Strengthened.lean bounded/modules
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/bounded-objects
+          key: shuffle-bounded-${{ matrix.k }}-${{ runner.os }}-${{ hashFiles('lean-toolchain','research/nightfall/formalization/shuffle/*.lean','research/nightfall/formalization/shuffle/bounded_shards.py','bounded/Strengthened.lean') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            shuffle-bounded-${{ matrix.k }}-${{ runner.os }}-${{ hashFiles('lean-toolchain','research/nightfall/formalization/shuffle/*.lean','research/nightfall/formalization/shuffle/bounded_shards.py','bounded/Strengthened.lean') }}-
+      - name: Materialize dependencies and check new bounded-order declarations
+        run: |
+          set -euo pipefail
+          dir=research/nightfall/formalization/shuffle
+          export LEAN_PATH="$RUNNER_TEMP/bounded-objects"
+          mkdir -p "$LEAN_PATH"
+          for mod in ShuffleCore ShuffleBoolean ShuffleGeometry ShuffleLower ShufflePair ShuffleBounded; do
+            if [ ! -f "$LEAN_PATH/$mod.olean" ]; then
+              lean -o "$LEAN_PATH/$mod.olean" "$dir/$mod.lean" 2>&1 | tee "bounded/logs/$mod.log"
+            fi
+          done
+          python "$dir/bounded_shards.py" build bounded/Strengthened.lean bounded/modules --objects "$LEAN_PATH" --logs bounded/logs --workers 3 --seconds 2400 | tee bounded/logs/build.log
+          grep -F "'Nightfall.Shuffle.N${{ matrix.k }}_bounded' depends on axioms:" bounded/logs/BoundedTerminal.log
+          if grep -Er 'sorryAx|Lean\.ofReduceBool|_native|uses .sorry.' bounded/logs/; then exit 1; fi
+          sha256sum lean-toolchain bounded/Strengthened.lean "$dir/ShuffleBounded.lean" > bounded/logs/inputs.sha256
+          git rev-parse HEAD > bounded/logs/commit.txt
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: ${{ runner.temp }}/bounded-objects
+          key: shuffle-bounded-${{ matrix.k }}-${{ runner.os }}-${{ hashFiles('lean-toolchain','research/nightfall/formalization/shuffle/*.lean','research/nightfall/formalization/shuffle/bounded_shards.py','bounded/Strengthened.lean') }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-bounded-k${{ matrix.k }}
+          path: |
+            bounded/logs/
+            bounded/Strengthened.lean
+            bounded/modules/plan.json
+            ${{ runner.temp }}/bounded-objects/*.olean
