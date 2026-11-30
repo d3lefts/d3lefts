@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Nightfall.TensorCharacterV12.Wave5.squareIndex_apply",
+    "Nightfall.TensorCharacterV12.Wave5.squareIndex_injective",
+    "Nightfall.TensorCharacterV12.Wave5.squareIndex_union",
+    "Nightfall.TensorCharacterV12.Wave5.squareIndex_sdiff",
+    "Nightfall.TensorCharacterV12.Wave5.squareIndex_decompose",
+    "Nightfall.TensorCharacterV12.Wave5.coeff_mul_squarefree",
+    "Nightfall.TensorCharacterV12.Wave5.gradedMonomial_mul",
+    "Nightfall.TensorCharacterV12.Wave5.wSeries_squareCoeff",
+    "Nightfall.TensorCharacterV12.Wave5.wSeries_homogeneous",
+    "Nightfall.TensorCharacterV12.Wave5.graded_product_squareCoeff",
+    "Nightfall.TensorCharacterV12.Wave5.squareHomogeneous_mul",
+    "Nightfall.TensorCharacterV12.Wave5.wSeries_factor"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
