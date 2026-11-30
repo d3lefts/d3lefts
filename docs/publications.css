@@ -47,3 +47,19 @@
   #main > .hero.nf-opening .hero-actions .button { width:auto; max-width:100%; }
   #main > .hero.nf-opening .hero-actions .text-link { padding-block:8px; }
 }
+
+/* Research front door: compact six-section overview; detailed dossiers live separately. */
+.nf-compact-home .nf-pub-section { padding-block:clamp(38px,5vw,68px); }
+.nf-compact-home .nf-pub-section h2 { font-size:clamp(32px,4.3vw,56px); margin:8px 0 18px; }
+.nf-compact-home .nf-program-grid { gap:1.5rem; margin-block:20px 10px; }
+.nf-compact-home .nf-program-grid article p { margin:8px 0 12px; }
+.nf-compact-home .nf-program-grid article a { text-decoration:underline; text-underline-offset:4px; }
+.nf-compact-home .nf-featured-grid h3 { font-size:clamp(1.3rem,2.1vw,1.75rem); }
+.nf-compact-home .nf-program-thesis { font-size:clamp(1rem,1.65vw,1.25rem); }
+.nf-news-list { list-style:none; padding:0; margin:20px 0 0; }
+.nf-news-list li { display:grid; grid-template-columns:7rem minmax(0,1fr); gap:1rem; border-top:1px solid var(--line); padding:16px 0; }
+.nf-news-list time { color:var(--muted); font:500 12px/1.7 var(--mono); }
+.nf-news-list h3 { font:400 clamp(20px,2.6vw,30px)/1.24 var(--serif); margin:3px 0; overflow-wrap:break-word; }
+.nf-news-list p { margin:5px 0; line-height:1.55; }
+.nf-home-about > p:not(.nf-pub-kicker),.nf-portfolio > p:not(.nf-pub-kicker) { max-width:74ch; line-height:1.65; }
+@media(max-width:600px) { .nf-news-list li { grid-template-columns:1fr; gap:3px; } .nf-compact-home .nf-pub-section { padding-block:35px; } .nf-compact-home .nf-program-grid { gap:1rem; } }

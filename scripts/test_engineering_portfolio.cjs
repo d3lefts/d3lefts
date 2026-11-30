@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const read = p => fs.readFileSync(path.join(__dirname,"..",p),"utf8");
-const home = read("docs/index.html");
+const home = read("docs/research-overview.html");
 const engineering = read("docs/engineering.html");
 const evals = read("docs/evals.html");
 const stylesheet = read("docs/engineering.css");

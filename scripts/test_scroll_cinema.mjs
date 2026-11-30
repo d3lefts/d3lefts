@@ -43,7 +43,7 @@ try{
     assert.ok(v.toggle>=43.5,width+"px minimum switch touch target");
    }
   };
-  await page.goto(origin+"index.html",{waitUntil:"load"});
+  await page.goto(origin+"research-overview.html",{waitUntil:"load"});
   assert.equal(await page.locator("html").getAttribute("data-nf-experience"),"archive");
   assert.equal(await page.locator("html").getAttribute("data-nf-theme"),null);
   assert.equal(await page.locator("#nf-scroll-cinema").count(),1,"NULL FIELD owns the static source-bound cinema");
@@ -103,6 +103,8 @@ try{
   await page.locator(".nf-theme-toggle").click();
   await page.waitForURL("**/index.html");
   assert.equal(await page.locator("html").getAttribute("data-nf-experience"),"archive");
+  assert.equal(await page.locator(".nf-cinema--still").count(),0,"Compact home does not replay the full cinema");
+  await page.goto(origin+"research-overview.html",{waitUntil:"load"});
   assert.equal(await page.locator("#nf-scroll-cinema").getAttribute("data-motion"),"static");
   await checkViewport();
   assert.deepEqual(faults,[],width+"px browser faults: "+faults.join("; "));
@@ -110,7 +112,7 @@ try{
  }
  const reduced=await browser.newContext({viewport:{width:390,height:740},reducedMotion:"reduce"});
  const page=await reduced.newPage();
- await page.goto(origin+"index.html",{waitUntil:"load"});
+ await page.goto(origin+"research-overview.html",{waitUntil:"load"});
  assert.equal(await page.locator("#nf-scroll-cinema").getAttribute("data-motion"),"static");
  assert.equal(await page.locator(".nf-cinema-stage").evaluate(el=>getComputedStyle(el).position),"relative");
  await page.locator(".nf-theme-toggle").click();

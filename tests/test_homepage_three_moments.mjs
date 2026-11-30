@@ -2,7 +2,8 @@
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import test from "node:test";
-const field=readFileSync("docs/index.html","utf8");
+// This regression protects the previously published detailed overview now linked from the front door.
+const field=readFileSync("docs/research-overview.html","utf8");
 const moon=readFileSync("docs/new-moon.html","utf8");
 const styles=readFileSync("docs/home-rhythm.css","utf8");
 const count=(s,re)=>(s.match(re)||[]).length;

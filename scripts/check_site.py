@@ -98,7 +98,7 @@ def main() -> int:
         FAILURES.append("ACCESSIBILITY: homepage must lead to the full, accessible evidence archive")
     # Cross-page editorial and archival consistency is a correctness property,
     # distinct from arithmetic verification and from external mathematical review.
-    homepage_text = (DOCS / "index.html").read_text(encoding="utf-8")
+    homepage_text = (DOCS / "research-overview.html").read_text(encoding="utf-8")
     library_text = (DOCS / "research.html").read_text(encoding="utf-8")
     review_text = (DOCS / "review.html").read_text(encoding="utf-8")
     registry_text = (DOCS / "research-registry.js").read_text(encoding="utf-8")
@@ -201,9 +201,9 @@ def main() -> int:
         "29": "projects/pas-overview.md",
     }
     originality_audit = (ROOT / "research/nightfall/SITE_ORIGINALITY_AUDIT_20261028.md").read_text(encoding="utf-8")
-    homepage = pages[DOCS.joinpath("index.html").resolve()]
+    homepage = pages[DOCS.joinpath("research-overview.html").resolve()]
     static = set(homepage.research_rows)
-    homepage_text = (DOCS / "index.html").read_text(encoding="utf-8")
+    homepage_text = (DOCS / "research-overview.html").read_text(encoding="utf-8")
     new_library_invite = ('id="work"' in homepage_text and 'sf-library-invite' in homepage_text
                           and 'href="research.html"' in homepage_text
                           and 'href="passport.html"' in homepage_text)
@@ -212,7 +212,7 @@ def main() -> int:
             any(item not in originality_audit for item in ("Erdős minimum overlap", "Sidon (4,5)", "Proof After Scarcity")):
         FAILURES.append("ORIGINALITY GATE: three approved finite/bounded primary findings or their dated audit changed. "
                         "Any change requires a new dated prior-art audit and evidence review.")
-    homepage_text = (DOCS / "index.html").read_text(encoding="utf-8")
+    homepage_text = (DOCS / "research-overview.html").read_text(encoding="utf-8")
     # A public, guided claim-to-replay walkthrough must use real local verifier routes.
     hub = (DOCS / "exact-research.html").read_text(encoding="utf-8")
     if ('id="guided-replay"' not in hub or
@@ -398,7 +398,7 @@ def main() -> int:
     excluded = ("research/nightfall/projects/xi-dossier.md",
                 "research/nightfall/projects/xi-continuous-shift-rank22.md",
                 "research/nightfall/projects/quantum-prime-geometry/README.md")
-    public_index_files = (DOCS / "index.html", DOCS / "site.js", ROOT / "research/nightfall/README.md")
+    public_index_files = (DOCS / "index.html", DOCS / "research-overview.html", DOCS / "site.js", ROOT / "research/nightfall/README.md")
     for rel in excluded:
         if (ROOT / rel).exists():
             FAILURES.append("Out-of-program source still present: " + rel)

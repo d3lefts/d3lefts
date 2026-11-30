@@ -1,0 +1,20 @@
+{
+  "schema": "nightfall.home-research-updates.v1",
+  "as_of": "2026-11-29",
+  "entries": [
+    {
+      "date": "2026-11-29",
+      "title": "Adaptive Spectral Restoration v4.3",
+      "status": "Named Lean endpoints replayed",
+      "summary": "52 named endpoints audited, including the quadratic and distribution-transfer results.",
+      "url": "https://github.com/d3lefts/d3lefts/pull/1253"
+    },
+    {
+      "date": "2026-11-29",
+      "title": "Connected-cluster tensor simulation",
+      "status": "Author-side proof candidate",
+      "summary": "A proposed reduction in the tensor-depth exponent for fixed-degree simulation; independent proof review and Lean integration remain open.",
+      "url": "https://github.com/d3lefts/d3lefts/pull/1257"
+    }
+  ]
+}

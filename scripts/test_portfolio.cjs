@@ -87,7 +87,7 @@ for(const id of ["pf-live-records","pf-live-events","pf-live-summary"])assert(pa
 // Keep the portfolio itself noindex and outside the sitemap and README.
 // This changes the earlier unlisted-from-research contract intentionally.
 assert(read("docs/index.html").includes('href="portfolio.html">Professional portfolio &amp; résumé'),
-  "Research homepage footer has the approved professional-background route");
+  "Research homepage About section has the approved professional-background route");
 assert(read("docs/about.html").includes('href="portfolio.html">Professional background &amp; portfolio'),
   "Research About page has the approved portfolio route");
 for(const file of ["docs/sitemap.xml","README.md"]){

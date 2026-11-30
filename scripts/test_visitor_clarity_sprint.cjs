@@ -4,7 +4,7 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const read=path=>fs.readFileSync(path,"utf8");
-const home=read("docs/index.html");
+const home=read("docs/research-overview.html");
 const moon=read("docs/new-moon.html");
 const about=read("docs/about.html");
 const review=read("docs/review.html");

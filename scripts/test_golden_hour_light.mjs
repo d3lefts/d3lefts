@@ -85,7 +85,11 @@ try{
    };
    if(name==="index.html"){
     assert.equal(v.constellationRoute,true,"Homepage includes a dedicated Constellation destination without duplicating full graph");
-    const record=await page.evaluate(()=>{
+    assert.match(await page.locator(".hero-main .hero-actions .button").innerText(),/^Read the research/);
+    assert.equal(await page.locator(".hero-main .hero-actions .button").getAttribute("href"),"publications.html");
+    const proofPage=await context.newPage();
+    await proofPage.goto(origin+"research-overview.html",{waitUntil:"load"});
+    const record=await proofPage.evaluate(()=>{
       const aside=document.querySelector(".hero-aside .nf-opening-overlap");
       const displayed=document.querySelector(".hero-main .hero-actions .button");
       return {
@@ -111,6 +115,7 @@ try{
     assert.equal(record.source,true,"The proof panel links directly to the current Q2 proof receipt");
     assert.equal(record.ink,"rgb(234, 240, 245)","Current bound remains legible over black illustration");
     assert.equal(record.toolbar,"#020406","Browser chrome follows carbon-black identity");
+    await proofPage.close();
    }
    for(const [key,target] of Object.entries(expectations[name]||{})){
     assert.equal(v[key],target,name+" "+width+"px "+key+" matches Sunset Boulevard archive");
