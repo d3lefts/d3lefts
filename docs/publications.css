@@ -65,3 +65,109 @@
 @media(max-width:600px) { .nf-news-list li { grid-template-columns:1fr; gap:3px; } .nf-compact-home .nf-pub-section { padding-block:35px; } .nf-compact-home .nf-program-grid { gap:1rem; } }
 
 .nf-receipt-index h1{font:400 clamp(36px,6vw,76px)/1.06 var(--serif);margin:12px 0 20px}.nf-receipt-index label{display:block;margin-top:18px}.nf-receipt-index input,.nf-receipt-index select,.nf-receipt-index button{font:inherit;max-width:100%;color:inherit;background:transparent;border:1px solid var(--line);padding:12px;margin:6px 0}.nf-receipt-index input{width:min(100%,42rem)}#receipt-results article{border-top:1px solid var(--line);padding:18px 0;overflow-wrap:anywhere}#receipt-results article h3{font-size:1.1rem;margin:0 0 8px}#receipt-results article p{margin:6px 0;line-height:1.55}
+
+/* NULL FIELD / quiet spectrum.
+   Homepage-only color rhythm. The original black-cherry and diffraction
+   lilac palette is intentional; metallic gold remains NEW MOON's signal.
+   No new cards, artwork dependencies, motion, or scientific status colors. */
+#main.nf-compact-home {
+  --home-rose:var(--lf-primary);
+  --home-blush:#c996a6;
+  --home-lilac:var(--lf-blush);
+  --home-reading:#c9d2d9;
+  --home-signal:var(--nf-muted-signal);
+  --home-rule:rgba(193,154,168,.29);
+}
+#main.nf-compact-home > .hero.nf-opening .nf-quiet-kicker {
+  color:var(--home-rose);font-family:var(--mono);font-size:12px;
+  letter-spacing:.13em;text-transform:uppercase;
+}
+#main.nf-compact-home > .hero.nf-opening .nf-opening-sky--gold {
+  background:radial-gradient(ellipse at 83% 42%,rgba(184,75,104,.24),transparent 56%),
+    radial-gradient(ellipse at 69% 90%,rgba(177,185,219,.11),transparent 55%),
+    linear-gradient(150deg,#020406,#100b13 72%,#080d12);
+}
+#main.nf-compact-home > .hero.nf-opening .hero-description {color:var(--home-reading)}
+#main.nf-compact-home > .nf-pub-section {
+  position:relative;isolation:isolate;border-bottom:1px solid var(--home-rule);
+  --section-signal:var(--home-rose);
+  --section-wash:rgba(184,75,104,.11);
+  --section-cool:rgba(177,185,219,.04);
+}
+#main.nf-compact-home > .nf-pub-section::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 100% 0,var(--section-wash),transparent 65%),
+    radial-gradient(ellipse at 5% 100%,var(--section-cool),transparent 70%);
+}
+#main.nf-compact-home > .nf-pub-section::after {
+  content:"";position:absolute;top:0;left:0;width:clamp(42px,9vw,112px);
+  height:2px;background:linear-gradient(90deg,var(--section-signal),transparent);
+  pointer-events:none;
+}
+#main.nf-compact-home > .nf-programs {
+  --section-signal:var(--home-lilac);
+  --section-wash:rgba(177,185,219,.085);--section-cool:rgba(184,75,104,.045);
+}
+#main.nf-compact-home > .nf-home-news {
+  --section-signal:var(--home-blush);
+  --section-wash:rgba(193,154,168,.09);
+}
+#main.nf-compact-home > .nf-portfolio {
+  --section-signal:var(--home-rose);
+  --section-wash:rgba(184,75,104,.14);
+}
+#main.nf-compact-home > .nf-home-about {
+  --section-signal:var(--home-lilac);
+  --section-wash:rgba(177,185,219,.07);
+}
+#main.nf-compact-home .nf-pub-section > .nf-pub-kicker {
+  color:var(--section-signal);font-weight:600;letter-spacing:.12em;
+}
+#main.nf-compact-home .nf-pub-section h2 {color:var(--section-signal)}
+#main.nf-compact-home .nf-pub-section p:not(.nf-pub-kicker):not(.nf-pub-meta) {
+  color:var(--home-reading);
+}
+#main.nf-compact-home .nf-pub-section .nf-pub-meta {color:var(--home-signal)}
+#main.nf-compact-home .nf-featured-grid article {
+  border-top:1px solid var(--home-rule);
+  background:linear-gradient(155deg,rgba(193,154,168,.09),rgba(177,185,219,.025) 62%,transparent);
+  padding:clamp(16px,2vw,26px) clamp(12px,1.6vw,22px) 18px;
+}
+#main.nf-compact-home .nf-featured-grid article:nth-child(2) {border-top-color:var(--home-blush)}
+#main.nf-compact-home .nf-featured-grid article h3 {color:var(--home-blush)}
+#main.nf-compact-home .nf-programs .nf-program-thesis {
+  border-left:2px solid var(--home-blush);padding-left:16px;
+}
+#main.nf-compact-home .nf-programs .nf-program-grid article {
+  --program-signal:var(--home-rose);
+  border-top:1px solid var(--home-rule);
+  padding:18px 0 10px;
+}
+#main.nf-compact-home .nf-programs .nf-program-grid article:nth-child(even) {
+  --program-signal:var(--home-lilac);
+}
+#main.nf-compact-home .nf-programs article .nf-pub-kicker {color:var(--program-signal);font-weight:600}
+#main.nf-compact-home .nf-programs article h3 {color:var(--program-signal)}
+#main.nf-compact-home .nf-news-list li {border-top-color:var(--home-rule)}
+#main.nf-compact-home .nf-news-list time {color:var(--home-lilac)}
+#main.nf-compact-home :is(.nf-pub-section a,.hero-actions .text-link) {
+  color:var(--home-blush);text-decoration:underline;
+  text-decoration-color:var(--home-rose);text-decoration-thickness:1px;
+  text-underline-offset:5px;
+}
+#main.nf-compact-home :is(.nf-pub-section a,.hero-actions .text-link):hover {
+  color:var(--lf-primary-hover);text-decoration-color:currentColor;
+}
+#main.nf-compact-home :is(.nf-pub-section a,.hero-actions .text-link):focus-visible {
+  outline:2px solid var(--home-lilac);outline-offset:4px;
+}
+#main.nf-compact-home .nf-home-news h3 a {color:var(--home-lilac)}
+#main.nf-compact-home .nf-home-news h3 a:hover {color:var(--lf-primary-hover)}
+#main.nf-compact-home .nf-portfolio .nf-pub-links a:first-child {
+  color:var(--home-rose);font-weight:650;
+}
+@media(max-width:600px) {
+  #main.nf-compact-home .nf-programs article h3 {font-size:clamp(1.4rem,5.4vw,1.85rem)}
+  #main.nf-compact-home .nf-programs .nf-program-grid {gap:.5rem}
+  #main.nf-compact-home .nf-programs article .nf-pub-links {margin-top:12px}
+}
