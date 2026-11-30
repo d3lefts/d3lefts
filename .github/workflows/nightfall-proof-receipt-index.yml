@@ -1,0 +1,92 @@
+name: NIGHTFALL Proof Receipt Index
+on:
+  pull_request:
+    paths:
+      - 'scripts/sync_proof_receipts.py'
+      - 'scripts/test_sync_proof_receipts.py'
+      - '.github/workflows/nightfall-proof-receipt-index.yml'
+      - 'docs/proof-receipts*'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/sync_proof_receipts.py'
+      - 'scripts/test_sync_proof_receipts.py'
+      - '.github/workflows/nightfall-proof-receipt-index.yml'
+  schedule:
+    - cron: '27 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Recent UTC days to scan (1–30)'
+        default: '2'
+      run_id:
+        description: 'Optional exact historical GitHub run ID'
+        default: ''
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/test_sync_proof_receipts.py
+      - run: node --check docs/proof-receipts.js
+      - name: Read-only real ASR artifact and exact source smoke test
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/sync_proof_receipts.py --run 46358432813 --output /tmp/receipt-smoke.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('/tmp/receipt-smoke.json'))
+          r=[r for r in d['records'] if r['run']==46358432813 and r['job']==141647850903]
+          assert len({x['declaration'] for x in r})==52, (len(r),d['unresolved'])
+          assert any(x.get('artifact',{}).get('id')==15349621051 for x in r)
+          assert 141647850903 in d['scanned_jobs']
+          print('PASS 52 ASR final named endpoints, exact source and original artifact custody; no new Lean run')
+          PY
+  ingest:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    concurrency:
+      group: proof-receipt-data-writer
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Read original successful named job logs and append scoped receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAYS: ${{ inputs.days || '2' }}
+          RUN_ID: ${{ inputs.run_id || '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--days "$DAYS" --output proof-receipt-scan.json --write)
+          if [[ -n "$RUN_ID" ]]; then
+            [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+            args+=(--run "$RUN_ID")
+          fi
+          if [[ "${GITHUB_EVENT_NAME}" == push ]]; then
+            python3 scripts/sync_proof_receipts.py --run 46358432813 --output proof-receipt-scan.json --write
+          else
+            python3 scripts/sync_proof_receipts.py "${args[@]}"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: proof-receipt-index-scan
+          path: proof-receipt-scan.json
+          if-no-files-found: warn
+          retention-days: 30

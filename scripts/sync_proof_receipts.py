@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""Read-only Lean receipt discovery; never runs Lean or executes historical code.
+
+Only successful own-repository jobs with a named audit, an observed checkout
+commit and actual Lean axiom output are admitted. Unresolved cases stay leads.
+The public feed is updated by a separate data-branch-only workflow.
+"""
+import argparse
+import ast
+import base64
+import hashlib
+import io
+import zipfile
+import datetime as dt
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import urllib.error
+import urllib.parse
+import urllib.request
+
+SCHEMA = "nightfall.proof-receipt-index.v1"
+STANDARD = {"propext", "Classical.choice", "Quot.sound"}
+SHA = re.compile(r"[0-9a-f]{40}\Z")
+NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_'.]*\Z")
+ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
+STAMP = re.compile(r"^\d{4}-\d\d-\d\dT\S+Z ")
+AX = re.compile(r"^'([^'\n]+)' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])", re.M)
+CHECKER = re.compile(r"^(\S+\.json)\s+(\S+)\s+ACCEPT_STANDARD_AXIOMS\s+(\[[^\n]*\])$", re.M)
+GATE = re.compile(r"(?:audit.*(?:axiom|declaration|theorem|signature)|(?:axiom|declaration|theorem|signature).*audit|named.*(?:check|kernel|replay)|kernel.*(?:check|replay)|leanchecker|exact theorem type)", re.I)
+DATA_BRANCH = "proof-receipt-data"
+DATA_FILE = "proof-receipts-live.json"
+ROOT = Path(__file__).resolve().parents[1]
+
+def require(v, message):
+    if not v:
+        raise ValueError(message)
+
+def lines(log):
+    # GitHub prints shell source with ANSI cyan; never treat those commands
+    # (including literal #print/echo expressions) as compiler output.
+    return [STAMP.sub("", line.lstrip("\ufeff")) for line in log.splitlines()
+            if not ANSI.search(line)]
+
+def reports(log):
+    text = "\n".join(lines(log))
+    found = {}
+    for m in AX.finditer(text):
+        n = m[1]
+        deps = {v.strip() for v in (m[3] or "").split(",") if v.strip()}
+        found.setdefault(n, set()).add(tuple(sorted(deps)))
+    for m in CHECKER.finditer(text):
+        try:
+            vals = ast.literal_eval(m[3])
+            if not isinstance(vals, list) or not all(isinstance(x, str) for x in vals):
+                continue
+            found.setdefault(m[2], set()).add(tuple(sorted(set(vals))))
+        except (ValueError, SyntaxError):
+            continue
+    return {n: list(next(iter(v))) for n,v in found.items()
+            if NAME.fullmatch(n) and len(v)==1 and set(next(iter(v))) <= STANDARD}
+
+def checkout(log):
+    data = lines(log)
+    heads = {data[i+1].strip() for i,v in enumerate(data[:-1])
+             if re.search(r"/git log -1 --format=%H\s*$",v)
+             and SHA.fullmatch(data[i+1].strip())}
+    return next(iter(heads)) if len(heads)==1 else None
+
+def gates(job):
+    return [s["name"] for s in job.get("steps",[]) if s.get("conclusion")=="success"
+            and GATE.search(s.get("name",""))]
+
+def git(*args):
+    return subprocess.check_output(["git","-C",str(ROOT),*args],stderr=subprocess.PIPE)
+
+def ensure_commit(head):
+    try:
+        git("cat-file","-e",head+"^{commit}")
+    except subprocess.CalledProcessError:
+        git("fetch","--no-tags","--depth=1","origin",head)
+    require(git("rev-parse",head).decode().strip()==head,"checkout SHA mismatch")
+
+def strip_comments(text):
+    # Nested Lean block comments; retain line numbers. String literals are
+    # not a supported declaration grammar; ambiguous matches remain leads.
+    depth=0; out=[]; i=0
+    while i<len(text):
+        if text.startswith("/-",i):
+            depth+=1; out.extend("  "); i+=2
+        elif depth and text.startswith("-/",i):
+            depth-=1; out.extend("  "); i+=2
+        elif not depth and text.startswith("--",i):
+            j=text.find("\n",i); j=len(text) if j<0 else j
+            out.extend(" "*(j-i)); i=j
+        else:
+            out.append(text[i] if not depth or text[i]=="\n" else " "); i+=1
+    return "".join(out)
+
+def source_decls(text):
+    ns=[]; sections=[]; found=[]
+    for number,line in enumerate(strip_comments(text).splitlines(),1):
+        m=re.match(r"^\s*namespace\s+([A-Za-z_][\w'.]*)\s*$",line)
+        if m:
+            ns.append(m[1]); sections.append(("namespace",m[1])); continue
+        m=re.match(r"^\s*(?:noncomputable\s+)?section(?:\s+([A-Za-z_][\w'.]*))?\s*$",line)
+        if m:
+            sections.append(("section",m[1])); continue
+        m=re.match(r"^\s*end(?:\s+([A-Za-z_][\w'.]*))?\s*$",line)
+        if m and sections:
+            kind,name=sections[-1]
+            if m[1] is None or m[1]==name or (name and m[1]==name.split(".")[-1]):
+                sections.pop()
+                if kind=="namespace": ns.pop()
+            continue
+        m=re.match(r"^\s*(?:@\[[^\]]+\]\s*)?(?:(?:noncomputable|protected)\s+)*(?:theorem|lemma|def|opaque|abbrev)\s+([A-Za-z_][\w'.]*)\b",line)
+        if m:
+            raw=m[1]
+            if raw.startswith("_root_."): name=raw[7:]
+            else: name=".".join(ns+[raw])
+            found.append((name,number))
+    return found
+
+def locate(head, names):
+    # Search only exact historical Git objects, not current main or PR code.
+    suffixes=sorted({n.split(".")[-1] for n in names})
+    if not suffixes: return {}
+    pattern=r"(^|[[:space:]])(theorem|lemma|def|opaque|abbrev)[[:space:]]+([A-Za-z0-9_'.]+\.)?("+"|".join(re.escape(x) for x in suffixes)+r")([^A-Za-z0-9_']|$)"
+    try:
+        raw=git("grep","-l","-E",pattern,head,"--","*.lean").decode()
+    except subprocess.CalledProcessError as exc:
+        if exc.returncode==1:return {}
+        raise
+    matches={n:[] for n in names}
+    for item in raw.splitlines():
+        path=item.split(":",1)[1]
+        if not path.startswith("research/") or ".." in Path(path).parts:continue
+        data=git("show",head+":"+path).decode()
+        for name,line in source_decls(data):
+            if name in matches:
+                blob=git("rev-parse",head+":"+path).decode().strip()
+                matches[name].append((path,blob,line))
+    return {n:v[0] for n,v in matches.items() if len(v)==1}
+
+def key(row):
+    return tuple(row[k] for k in ("run","job","head","path","blob","declaration"))
+
+def validate(data):
+    require(data.get("schema")==SCHEMA,"unexpected feed schema")
+    keys=set()
+    for r in data["records"]:
+        require(all(isinstance(r.get(k),int) and r[k]>0 for k in ("run","job","line","attempt")),"bad receipt IDs")
+        require(SHA.fullmatch(r["head"]) and SHA.fullmatch(r["run_head"]) and SHA.fullmatch(r["blob"]),"invalid source identity")
+        require(r["path"].startswith("research/") and r["path"].endswith(".lean") and ".." not in Path(r["path"]).parts,"invalid source path")
+        require(NAME.fullmatch(r["declaration"]) and set(r["axioms"])<=STANDARD and r["gate_steps"],"invalid named audit")
+        require(key(r) not in keys,"duplicate receipt")
+        keys.add(key(r))
+    return keys
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,*args,**kw):return None
+
+class API:
+    def __init__(self,repo,token):
+        self.repo=repo; self.root="https://api.github.com/repos/"+repo
+        self.headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json",
+                      "X-GitHub-Api-Version":"2022-11-28","User-Agent":"nightfall-proof-receipts"}
+        self.opener=urllib.request.build_opener(NoRedirect())
+    def request(self,route,params=None,body=None,binary=False,raw_bytes=False):
+        url=self.root+route+("?" + urllib.parse.urlencode(params) if params else "")
+        headers=dict(self.headers)
+        if body is not None:headers["Content-Type"]="application/json"
+        req=urllib.request.Request(url,headers=headers,data=json.dumps(body).encode() if body is not None else None,
+                                   method="PUT" if body is not None else "GET")
+        try:
+            response=self.opener.open(req,timeout=45)
+        except urllib.error.HTTPError as exc:
+            if not binary or exc.code not in (301,302,303,307,308):raise
+            url=exc.headers["Location"]
+            require(urllib.parse.urlsplit(url).scheme=="https","non-HTTPS log redirect")
+            # Do not forward the GitHub token to signed artifact/log hosts.
+            response=urllib.request.urlopen(url,timeout=45)
+        with response:
+            raw=response.read(20_000_001 if binary else 40_000_001)
+        require(len(raw)<=(20_000_000 if binary else 40_000_000),"oversized response")
+        return raw if raw_bytes else raw.decode(errors="replace") if binary else json.loads(raw)
+    def pages(self,route,params,field):
+        for page in range(1,11):
+            d=self.request(route,{**params,"per_page":100,"page":page})
+            require(d.get("total_count",0)<=1000,"API window exceeds 1000; split search")
+            rows=d[field]; yield from rows
+            if len(rows)<100:return
+        raise ValueError("pagination exceeded safe bound")
+
+def read_archive(api, artifact, run, job):
+    """Validate archived bytes and associate them with one observed job.
+    Archive contents are data only: no extraction, imports, or execution.
+    """
+    require(not artifact.get("expired"),"receipt artifact expired")
+    require(artifact.get("workflow_run",{}).get("id")==run["id"],"artifact run mismatch")
+    require(artifact.get("workflow_run",{}).get("head_sha")==run["head_sha"],"artifact head mismatch")
+    created=artifact.get("created_at","")
+    require(job.get("started_at","") <= created <= job.get("completed_at",""),"artifact outside job interval")
+    raw=api.request("/actions/artifacts/"+str(artifact["id"])+"/zip",binary=True,raw_bytes=True)
+    digest=hashlib.sha256(raw).hexdigest()
+    require(artifact.get("digest")=="sha256:"+digest,"artifact digest missing or mismatched")
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        files=[x for x in z.infolist() if not x.is_dir()]
+        require(len(files)<=500 and sum(x.file_size for x in files)<=40_000_000,"oversized artifact expansion")
+        require(all(not x.filename.startswith("/") and ".." not in Path(x.filename).parts for x in files),"unsafe artifact path")
+        require(len({x.filename for x in files})==len(files),"duplicate archive names")
+        return {x.filename:z.read(x) for x in files},digest
+
+def asr_artifact(api,run,job,head,log):
+    # ASR's cached endpoints are re-audited in the final successful job.
+    # The final artifact carries the exact source SHA256 list and actual
+    # compiler reports. Merely reading AXIOM CHECK PASS lines is insufficient.
+    if not run.get("path","").startswith(".github/workflows/nightfall-adaptive-spectral-restoration.yml"):
+        return {},None
+    artifacts=[x for x in api.pages("/actions/runs/"+str(run["id"])+"/artifacts",{},"artifacts")
+               if x["name"]=="adaptive-spectral-restoration-full-receipt" and not x.get("expired")]
+    require(len(artifacts)==1,"ASR exact receipt artifact unavailable or ambiguous")
+    a=artifacts[0]
+    files,digest=read_archive(api,a,run,job)
+    def one(name):
+        rows=[v for k,v in files.items() if Path(k).name==name]
+        require(len(rows)==1,"missing/ambiguous ASR artifact member "+name)
+        return rows[0]
+    require(one("commit.txt").decode().strip()==head,"ASR receipt checkout mismatch")
+    lock=json.loads(git("show",head+":docs/lean-compiler-lock.json"))
+    pin=git("show",head+":lean-toolchain").decode().strip()
+    require(one("compiler.txt").decode().strip()==pin==lock["toolchain"],"ASR compiler pin mismatch")
+    require(one("mathlib.txt").decode().strip()==lock["mathlib_commit"],"ASR mathlib pin mismatch")
+    hashes={}
+    for row in one("SHA256SUMS").decode().splitlines():
+        m=re.fullmatch(r"([0-9a-f]{64})  (research/[^\n]+\.lean)",row)
+        require(m and m[2] not in hashes,"invalid ASR source digest manifest")
+        hashes[m[2]]=m[1]
+    passes={m[1] for m in re.finditer(r"^([A-Za-z_][A-Za-z0-9_'.]*) AXIOM CHECK PASS$", "\n".join(lines(log)),re.M)}
+    require(passes,"ASR named final audit markers absent")
+    result={}
+    for gate in gates(job):
+        m=re.fullmatch(r"Audit (V4[A-Za-z0-9]+) exact declarations",gate)
+        if not m:continue
+        module=m[1]
+        path="research/nightfall/formalization/structural_information/AdaptiveSpectralRestoration"+module+".lean"
+        require(path in hashes,"ASR module missing from source manifest")
+        src=git("show",head+":"+path)
+        require(hashlib.sha256(src).hexdigest()==hashes[path],"ASR module source bytes differ")
+        report=reports(one(module+"-compile.log").decode())
+        kernel=one(module+"-kernel.log")
+        require(kernel.strip() and b"sorryAx" not in kernel,"ASR missing/invalid kernel receipt log")
+        decls=dict(source_decls(src.decode()))
+        blob=git("rev-parse",head+":"+path).decode().strip()
+        for name in sorted(set(report)&passes&set(decls)):
+            require(name not in result,"ASR duplicate named location")
+            result[name]=(report[name],path,blob,decls[name],gate)
+    require(set(result)==passes,"ASR final named audit differs from validated artifact reports")
+    return result,{"id":a["id"],"sha256":digest,"toolchain":pin,"mathlib_commit":lock["mathlib_commit"]}
+
+def ingest(api,data,runs,max_jobs,retry_unresolved=False):
+    existing=validate(data); scanned=set(data.get("scanned_jobs",[]))
+    unresolved={str(x["job"]):x for x in data.get("unresolved",[])}
+    counts={"jobs_read":0,"added":0,"unresolved":0,"budget_exhausted":False}
+    for run in runs:
+        if (run.get("head_repository") or {}).get("full_name")!=api.repo:continue
+        if run.get("status")!="completed" or not SHA.fullmatch(run.get("head_sha","")):continue
+        if not re.search(r"lean|kernel|proof|certif|formal",run.get("name",""),re.I):continue
+        if not run.get("path","").startswith(".github/workflows/nightfall-"):continue
+        for job in api.pages("/actions/runs/"+str(run["id"])+"/jobs",{"filter":"all"},"jobs"):
+            jid=job["id"]; step=gates(job)
+            if jid in scanned or (str(jid) in unresolved and not retry_unresolved) or job.get("conclusion")!="success" or not step:continue
+            if counts["jobs_read"]>=max_jobs:
+                counts["budget_exhausted"]=True; break
+            counts["jobs_read"]+=1
+            try:
+                log=api.request("/actions/jobs/"+str(jid)+"/logs",binary=True)
+                names=reports(log); head=checkout(log)
+                require(head,"no unique observed checkout commit")
+                if head!=run["head_sha"]:
+                    meta=api.request("/commits/"+head)
+                    require(run["head_sha"] in {p["sha"] for p in meta["parents"]},"checkout not tied to run head")
+                ensure_commit(head)
+                artifact=None; artifact_error=None; detailed={}
+                try:
+                    detailed,artifact=asr_artifact(api,run,job,head,log)
+                except (ValueError,OSError,KeyError,zipfile.BadZipFile,subprocess.CalledProcessError) as exc:
+                    artifact_error=str(exc)
+                require(names or detailed,"no unambiguous named output; "+(artifact_error or "artifact-only or cached report needs adapter"))
+                locations=locate(head,{n:v for n,v in names.items() if n not in detailed})
+                for n,(deps,path,blob,line,gate) in detailed.items():
+                    if n in names: require(names[n]==deps,"artifact and job report conflict")
+                    names[n]=deps;locations[n]=(path,blob,line)
+                for name,(path,blob,line) in sorted(locations.items()):
+                    row={"run":run["id"],"job":jid,"attempt":job.get("run_attempt") or run.get("run_attempt") or 1,
+                         "workflow":run["name"],"run_head":run["head_sha"],"head":head,
+                         "path":path,"blob":blob,"line":line,"declaration":name,"axioms":names[name],
+                         "gate_steps":step,"kind":"observed-named-ci-report","source_binding":"exact checkout; unique declaration line",
+                         "evidence":"GitHub job log; named standard-axiom output and successful audit",
+                         "date":(job.get("completed_at") or run.get("updated_at",""))[:10]}
+                    if name in detailed:
+                        row["artifact"]=artifact
+                        row["gate_steps"]=[detailed[name][4]]
+                        row["evidence"]="Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)"
+                    if key(row) not in existing:
+                        data["records"].append(row);existing.add(key(row));counts["added"]+=1
+                missing=sorted(set(names)-set(locations))
+                if missing:raise ValueError("Unresolved exact declaration locations: "+", ".join(missing))
+                if artifact_error:raise ValueError("Partial named log evidence; archive adapter unresolved: "+artifact_error)
+                scanned.add(jid);unresolved.pop(str(jid),None)
+            except (ValueError, OSError, subprocess.CalledProcessError, KeyError) as exc:
+                # Do not consume a job with missing/expired log or source.
+                # Revisit in future bounded scans; retain the unresolved lead.
+                unresolved[str(jid)]={"run":run["id"],"job":jid,"run_head":run["head_sha"],
+                    "workflow":run["name"],"reason":str(exc)[:1000]}
+        if counts["budget_exhausted"]:break
+    data["records"].sort(key=lambda r:(r["run"],r["job"],r["declaration"]))
+    data["scanned_jobs"]=sorted(scanned)
+    data["unresolved"]=sorted(unresolved.values(),key=lambda x:x["job"])
+    counts["unresolved"]=len(unresolved)
+    validate(data)
+    return counts
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--days",type=int,default=2)
+    p.add_argument("--run",type=int,action="append",default=[])
+    p.add_argument("--max-jobs",type=int,default=160)
+    p.add_argument("--write",action="store_true")
+    p.add_argument("--output",type=Path)
+    a=p.parse_args()
+    require(1<=a.days<=30 and 1<=a.max_jobs<=500,"unsafe scan bounds")
+    repo=os.environ["GITHUB_REPOSITORY"]; require(repo=="d3lefts/d3lefts","wrong repository")
+    api=API(repo,os.environ["GH_TOKEN"])
+    entry=api.request("/contents/"+DATA_FILE,{"ref":DATA_BRANCH})
+    if entry.get("encoding")!="base64":
+        blob=api.request("/git/blobs/"+entry["sha"])
+        require(blob.get("encoding")=="base64","missing data blob")
+        entry_content=blob["content"]
+    else:entry_content=entry["content"]
+    data=json.loads(base64.b64decode(entry_content))
+    require(data is not None,"missing data branch seed")
+    validate(data)
+    now=dt.datetime.now(dt.timezone.utc)
+    def runs():
+        if a.run:
+            for rid in sorted(set(a.run)):yield api.request("/actions/runs/"+str(rid))
+        else:
+            for i in range(a.days-1,-1,-1):
+                day=(now.date()-dt.timedelta(days=i)).isoformat()
+                yield from api.pages("/actions/runs",{"created":day,"status":"completed"},"workflow_runs")
+    stats=ingest(api,data,runs(),a.max_jobs,retry_unresolved=bool(a.run))
+    data["last_scan"]={"utc":now.isoformat(),"days":a.days,"explicit_runs":a.run,**stats}
+    encoded=(json.dumps(data,ensure_ascii=False,indent=2)+"\n").encode()
+    if a.output:a.output.write_bytes(encoded)
+    if a.write:
+        # Compare-and-swap on one dedicated data file. Never mutate main.
+        api.request("/contents/"+DATA_FILE,body={"message":"Update verified named Lean receipt index",
+                    "content":base64.b64encode(encoded).decode(),"sha":entry["sha"],"branch":DATA_BRANCH})
+    print(json.dumps(stats,indent=2))
+    if stats["budget_exhausted"]:raise SystemExit("Scan budget exhausted; earlier verified rows retained; run again")
+
+if __name__=="__main__":main()
