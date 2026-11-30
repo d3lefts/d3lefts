@@ -51,6 +51,7 @@ theorem density_factorization (ρ : Operator E) (k : ℕ) (hρ : 0≤ρ)
     ∃ (b : OrthonormalBasis (Fin k) ℂ (LinearMap.range ρ.toLinearMap))
       (v : Fin k→E),
       ρ=∑ j,InnerProductSpace.rankOne ℂ (v j) (v j) ∧
+      (∀ j,v j∈LinearMap.range ρ.toLinearMap) ∧
       (∀ j,‖v j‖^2=(inner ℂ (b j : E) (ρ (b j : E))).re) := by
   obtain ⟨B,hs,hB,hker⟩ := positive_sqrt ρ hρ
   have he := density_range_eq B ρ k hB hker hk hr
@@ -59,7 +60,7 @@ theorem density_factorization (ρ : Operator E) (k : ℕ) (hρ : 0≤ρ)
   let b : OrthonormalBasis (Fin k) ℂ F :=
     (stdOrthonormalBasis ℂ F).reindex (finCongr hr)
   let v : Fin k→E := fun j=>B (b j : E)
-  refine ⟨b,v,?_,?_⟩
+  refine ⟨b,v,?_,?_,?_⟩
   · ext x
     have hx : B x∈F := by rw [show F=LinearMap.range ρ.toLinearMap from rfl,←he]; exact ⟨x,rfl⟩
     let z : F := ⟨B x,hx⟩
@@ -73,6 +74,9 @@ theorem density_factorization (ρ : Operator E) (k : ℕ) (hρ : 0≤ρ)
     rw [InnerProductSpace.rankOne_apply,b.repr_apply_apply]
     change inner ℂ (b j : E) (B x) • B (b j : E)=inner ℂ (B (b j : E)) x • B (b j : E)
     rw [← ContinuousLinearMap.adjoint_inner_left,IsSelfAdjoint.adjoint_eq hs]
+  · intro j
+    rw [← he]
+    exact ⟨(b j : E),rfl⟩
   · intro j
     have h : inner ℂ (v j) (v j)=inner ℂ (b j : E) (ρ (b j : E)) := by
       dsimp [v]
@@ -93,9 +97,9 @@ theorem density_trace_factorization (ρ : Operator E) (k : ℕ) (hρ : 0≤ρ)
     (htrace : ∀ b : OrthonormalBasis (Fin k) ℂ (LinearMap.range ρ.toLinearMap),
       densityTrace ρ b=1) :
     ∃ v : Fin k→E,ρ=∑ j,InnerProductSpace.rankOne ℂ (v j) (v j) ∧
-      ∑ j,‖v j‖^2=1 := by
-  obtain ⟨b,v,hv,hdiag⟩ := density_factorization ρ k hρ hk hr
-  refine ⟨v,hv,?_⟩
+      (∀ j,v j∈LinearMap.range ρ.toLinearMap) ∧ ∑ j,‖v j‖^2=1 := by
+  obtain ⟨b,v,hv,hm,hdiag⟩ := density_factorization ρ k hρ hk hr
+  refine ⟨v,hv,hm,?_⟩
   simp_rw [hdiag]
   exact htrace b
 
