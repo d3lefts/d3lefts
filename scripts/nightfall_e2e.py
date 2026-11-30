@@ -616,7 +616,9 @@ def plan(api, doc, current, current_run):
             try:
                 old_units = validate(json.loads(git("show", f"{old}:{PLAN}")))
             except (subprocess.CalledProcessError, ValueError, KeyError):
-                continue
+                # Direct inventory intake has no separate plan file; recover the
+                # effective unit from the original successful plan job instead.
+                old_units = []
             if r["id"] not in job_cache:
                 job_cache[r["id"]] = api.jobs(r["id"])
             if not any(spec(v) == spec(u) for v in old_units) and not recorded_plan_unit(api, job_cache[r["id"]], old, u):
