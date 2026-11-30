@@ -87,11 +87,13 @@ try{
     assert.equal(v.constellationRoute,true,"Homepage includes a dedicated Constellation destination without duplicating full graph");
     const record=await page.evaluate(()=>{
       const aside=document.querySelector(".hero-aside .nf-opening-overlap");
-      const displayed=document.querySelector(".hero-main .nf-opening-scoreline strong");
+      const displayed=document.querySelector(".hero-main .hero-actions .button");
       return {
         value:aside?.querySelector(".nf-opening-overlap-value")?.textContent.trim(),
         qualified:aside?.querySelector(".nf-opening-overlap-unit")?.textContent.trim(),
         firstFold:displayed?.textContent.trim(),
+        primaryHref:displayed?.getAttribute("href"),
+        proofBelow:!!document.querySelector(".nf-featured-proof .nf-opening-overlap")&&!document.querySelector("#main > .hero .nf-opening-overlap"),
         cells:aside?.querySelector(".nf-opening-overlap-facts strong")?.textContent.trim(),
         source:!!aside?.querySelector('a[href="active-proof-passport.html#q2-influence"]'),
         exact:aside?.querySelector(".nf-opening-overlap-unit abbr")?.getAttribute("title"),
@@ -99,12 +101,14 @@ try{
         toolbar:document.querySelector('meta[name="theme-color"]')?.content
       };
     });
-    assert.equal(record.value,"V² / [C₂ B²]","The current analytic quadratic denominator leads the hero");
+    assert.equal(record.value,"V² / [C₂ B²]","The current quadratic denominator remains visible");
     assert.ok(record.qualified.includes("C₂≈105.41623982")&&record.exact==="C₂=(2(1+√2)√3+11901/6250)²","Verified finite-product scalar must show its decimal and exact formula, separately");
-    assert.equal(record.firstFold,"DISCOVERY SHOULD COMPOUND","Story-led homepage mission is visible immediately");
-    assert.ok(record.qualified.includes("degree≤2")&&record.qualified.includes("Finite products"),"First-screen Lean result must disclose finite-product and degree-two scope");
-    assert.equal(record.cells,"2","Degree-two scope is disclosed in the hero");
-    assert.equal(record.source,true,"The hero links directly to the current Q2 proof passport");
+    assert.match(record.firstFold,/^Read the research/,"Direct research CTA is visible immediately");
+    assert.equal(record.primaryHref,"publications.html");
+    assert.equal(record.proofBelow,true,"The scoped Q2 result remains visible below the quiet hero");
+    assert.ok(record.qualified.includes("degree≤2")&&record.qualified.includes("Finite products"),"Displayed Lean result must disclose finite-product and degree-two scope");
+    assert.equal(record.cells,"2","Degree-two scope is disclosed in the proof panel");
+    assert.equal(record.source,true,"The proof panel links directly to the current Q2 proof receipt");
     assert.equal(record.ink,"rgb(234, 240, 245)","Current bound remains legible over black illustration");
     assert.equal(record.toolbar,"#020406","Browser chrome follows carbon-black identity");
    }
