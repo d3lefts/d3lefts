@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Development compile of a plain-module Lean source tree on the pinned GitHub runner.
+
+Compiles every local module in dependency order (in parallel where possible),
+continues past failures, and prints every diagnostic. Not a certification:
+certification uses scripts/nightfall_source_replay.py (kernel replay + axiom audit).
+"""
+import os, subprocess, sys, time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from nightfall_source_replay import local_imports
+
+project = Path(sys.argv[1]).resolve()
+workspace = Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/mathlib4")
+obj = Path("/tmp/nightfall-dev-obj"); obj.mkdir(parents=True, exist_ok=True)
+mods = {}
+for f in sorted(project.rglob("*.lean")):
+    m = ".".join(f.relative_to(project).with_suffix("").parts)
+    mods[m] = f
+deps = {m: [d for d in local_imports(f) if d in mods] for m, f in mods.items()}
+env = os.environ.copy()
+env["LEAN_PATH"] = str(obj) + os.pathsep + subprocess.check_output(
+    ["lake", "env", "printenv", "LEAN_PATH"], cwd=workspace, text=True).strip()
+state = {}
+def build(m):
+    if any(state.get(d) != "ok" for d in deps[m]):
+        state[m] = "skipped"; return m, "skipped", "", 0
+    out = obj / Path(*m.split(".")).with_suffix(".olean")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    t = time.time()
+    p = subprocess.run(["lean", "-o", str(out), str(mods[m])], cwd=project, env=env,
+                       text=True, capture_output=True, timeout=3000)
+    state[m] = "ok" if p.returncode == 0 else "fail"
+    return m, state[m], p.stdout + p.stderr, time.time() - t
+pending = set(mods)
+with ThreadPoolExecutor(max_workers=4) as ex:
+    running = {}
+    while pending or running:
+        for m in sorted(pending):
+            if all(d in state for d in deps[m]) and m not in running:
+                running[m] = ex.submit(build, m)
+        pending -= set(running)
+        done = [m for m, f in running.items() if f.done()]
+        for m in done:
+            _, st, log, dt = running.pop(m).result()
+            print(f"##### {m}: {st} ({dt:.0f}s)", flush=True)
+            if log.strip():
+                print(log, flush=True)
+        if not done:
+            time.sleep(0.5)
+print("===== SUMMARY =====")
+for m in sorted(mods):
+    print(f"{state.get(m)} {m}")
+sys.exit(0 if all(v == "ok" for v in state.values()) else 1)

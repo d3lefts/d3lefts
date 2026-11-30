@@ -1,0 +1,25 @@
+name: NIGHTFALL tensor v2.1 single-environment dev compile
+on:
+  push:
+    branches: ['nightfall/tc21-dev']
+    paths:
+      - 'research/nightfall/tensor-character-v21-e2e/**'
+      - 'scripts/nightfall_dev_compile.py'
+      - '.github/workflows/nightfall-tc21-dev.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tc21-dev
+  cancel-in-progress: true
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-nightfall-lean
+      - name: Compile all modules (development diagnostics only; not certification)
+        run: python3 scripts/nightfall_dev_compile.py research/nightfall/tensor-character-v21-e2e/project
