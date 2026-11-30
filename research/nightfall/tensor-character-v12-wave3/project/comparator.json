@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Nightfall.TensorCharacterV12.Wave3.log_derivative_mul",
+    "Nightfall.TensorCharacterV12.Wave3.log_mul",
+    "Nightfall.TensorCharacterV12.Wave3.log_coeff_split",
+    "Nightfall.TensorCharacterV12.Wave3.affine_degree",
+    "Nightfall.TensorCharacterV12.Wave3.blockPath_degree",
+    "Nightfall.TensorCharacterV12.Wave3.blockPath_derivative",
+    "Nightfall.TensorCharacterV12.Wave3.blockPath_eval",
+    "Nightfall.TensorCharacterV12.Wave3.product_expectation",
+    "Nightfall.TensorCharacterV12.Wave3.stochastic_path_bound",
+    "Nightfall.TensorCharacterV12.Wave3.unit_endpoint_markov",
+    "Nightfall.TensorCharacterV12.Wave3.markov_zero",
+    "Nightfall.TensorCharacterV12.Wave3.stochastic_derivative_bound",
+    "Nightfall.TensorCharacterV12.Wave3.signed_block_bound",
+    "Nightfall.TensorCharacterV12.Wave3.fourth_moment_step",
+    "Nightfall.TensorCharacterV12.Wave3.root_influence_from_moments"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

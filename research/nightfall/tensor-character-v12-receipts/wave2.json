@@ -1,0 +1,86 @@
+{
+  "schema": "nightfall-lean-verification-receipt/v1",
+  "manuscript_sha256": "c1c112f211dbe3df4b1e9bcffd0853fe35cfb8651c14a0af5f207b506a26bdbb",
+  "scope": "wave 2 selected endpoints only",
+  "status": "verified from hosted CI logs",
+  "commit": "26b67314f1c3b57e903c7f862a5f98a6ae3f8fe8",
+  "run_id": 46370082474,
+  "job_id": 141684650030,
+  "run_url": "https://github.com/d3lefts/d3lefts/actions/runs/46370082474",
+  "fingerprint": {
+    "files": {
+      "README.md": "f7867787ec4e62ddde6c3b9eceffe29541cdd0e167119af3c5332ca4d4bdd590",
+      "fingerprint.py": "afeeb70fd4a7ee07a8c084a385c50688fe0233e5669d5dc708f151698739a7da",
+      "project/Challenge.lean": "e204aedc8d1005ba6193683a8531be6ba1dc0e31411371ca4e76734ac5fbe2bb",
+      "project/Color.lean": "e6d07f23f49d134d48a4e3b562bad90a7b7430bdd72f582f46f050d48c2ede57",
+      "project/Mobius.lean": "ee13af25cde1dbffb35a26e2a3cd12df149f69da8048b7efb1cb21fbb783c5cb",
+      "project/Models.lean": "c3299e0e6257cc41a1e5d72bce005d20e0cafb23901ecbd14ab48b73ee7e2bb2",
+      "project/Prefix.lean": "1f9fb0b42843932fe82f5ae3ddc6cc41257699ffd1c1a39854bdfec2ac12466d",
+      "project/Solution.lean": "f0c3c0d6d63a25fa1b8ad041d13f106e9d26af8272bea479cae4c996794cca35",
+      "project/comparator.json": "77a86fca4d1b8e992a891254458c912660297ead5f9ebb9898c5d294847694b6",
+      "project/lake-manifest.json": "6a5864da0ed04fc0305c304a7cc8a075f74502cc2bf5d8f7bd953e3e59306d94",
+      "project/lakefile.toml": "a0e05f819594fa28c1d82dd18a113aca4fc14f630dd2e2cba0ba3983349ce997",
+      "project/lean-toolchain": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "release-lock.json": "79a42b0dec06ff15c039652c63f1df5de98bb705a6a7dc37a5752966b3b454ae",
+      "run.sh": "6deed686b1fdbbd38ff9594fa68a06b653c73e42c141a3b26e6508ce540327f8",
+      "verify-deps.py": "8f0952a7d62bd4136a71ab08e59dbc169cf6bb5e613951874ee4d97d3f9823e9"
+    },
+    "schema": "nightfall-input-fingerprint/v1",
+    "sha256": "b549a472c3d8c0bb4905e1cb2d4906876c3672458d00d26599ee287ee07e3fd7"
+  },
+  "config": {
+    "challenge_module": "Challenge",
+    "solution_module": "Solution",
+    "theorem_names": [
+      "Nightfall.TensorCharacterV12.Wave2.sum_powerset_insert_eq",
+      "Nightfall.TensorCharacterV12.Wave2.mobius_insert",
+      "Nightfall.TensorCharacterV12.Wave2.mobius_reconstruct",
+      "Nightfall.TensorCharacterV12.Wave2.colorings_mem",
+      "Nightfall.TensorCharacterV12.Wave2.colorings_card",
+      "Nightfall.TensorCharacterV12.Wave2.disjoint_prescription",
+      "Nightfall.TensorCharacterV12.Wave2.signed_color_sum",
+      "Nightfall.TensorCharacterV12.Wave2.dual_probe",
+      "Nightfall.TensorCharacterV12.Wave2.prefix_factor_match",
+      "Nightfall.TensorCharacterV12.Wave2.prefix_group_projection"
+    ],
+    "definition_names": [],
+    "permitted_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "kernel_modes": [
+    "Lean paranoid",
+    "lean4lean",
+    "nanoda",
+    "con-leche",
+    "con-ron",
+    "Lean default"
+  ],
+  "external_verified_declarations": {
+    "con-leche": 8721,
+    "con-ron": 8721
+  },
+  "limitations": [
+    "No full paper certification",
+    "Author-side Challenge declarations",
+    "Log-derived receipt, not standalone portable exports"
+  ],
+  "log_excerpt": [
+    "2026-11-30T06:59:27.9946984Z Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Nightfall.TensorCharacterV12.Wave2.sum_powerset_insert_eq, Nightfall.TensorCharacterV12.Wave2.mobius_insert, Nightfall.TensorCharacterV12.Wave2.mobius_reconstruct, Nightfall.TensorCharacterV12.Wave2.colorings_mem, Nightfall.TensorCharacterV12.Wave2.colorings_card, Nightfall.TensorCharacterV12.Wave2.disjoint_prescription, Nightfall.TensorCharacterV12.Wave2.signed_color_sum, Nightfall.TensorCharacterV12.Wave2.dual_probe, Nightfall.TensorCharacterV12.Wave2.prefix_factor_match, Nightfall.TensorCharacterV12.Wave2.prefix_group_projection, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge",
+    "2026-11-30T06:59:35.3727317Z Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Nightfall.TensorCharacterV12.Wave2.sum_powerset_insert_eq, Nightfall.TensorCharacterV12.Wave2.mobius_insert, Nightfall.TensorCharacterV12.Wave2.mobius_reconstruct, Nightfall.TensorCharacterV12.Wave2.colorings_mem, Nightfall.TensorCharacterV12.Wave2.colorings_card, Nightfall.TensorCharacterV12.Wave2.disjoint_prescription, Nightfall.TensorCharacterV12.Wave2.signed_color_sum, Nightfall.TensorCharacterV12.Wave2.dual_probe, Nightfall.TensorCharacterV12.Wave2.prefix_factor_match, Nightfall.TensorCharacterV12.Wave2.prefix_group_projection, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution",
+    "2026-11-30T06:59:40.9326071Z Lean paranoid kernel accepts the solution",
+    "2026-11-30T06:59:46.5636890Z lean4lean kernel accepts the solution",
+    "2026-11-30T06:59:47.7418613Z nanoda kernel accepts the solution",
+    "2026-11-30T06:59:55.2716254Z con-leche: accepted 8721 declarations (--verified)",
+    "2026-11-30T06:59:55.2759610Z con-leche kernel accepts the solution",
+    "2026-11-30T07:00:06.0592585Z con-ron: accepted 8721 declarations (--verified)",
+    "2026-11-30T07:00:06.1468411Z con-ron kernel accepts the solution",
+    "2026-11-30T07:00:10.8800957Z Lean default kernel accepts the solution",
+    "2026-11-30T07:00:10.8801726Z Your solution is okay!",
+    "2026-11-30T07:00:10.8839969Z Your solution is okay!",
+    "2026-11-30T07:00:10.8852355Z Lean paranoid kernel accepts the solution",
+    "2026-11-30T07:00:10.8862025Z lean4lean kernel accepts the solution"
+  ]
+}
