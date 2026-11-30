@@ -1,0 +1,48 @@
+name: Shuffle graph count proof core
+on:
+  pull_request:
+    branches: [nightfall/shuffle-n5-lower-sharded]
+    paths:
+      - 'research/nightfall/formalization/shuffle/ShuffleGraphCounts.lean'
+      - '.github/workflows/shuffle-graph-count-core.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  graph-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install unchanged pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Import checked dependencies and check new graph-count lemmas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p graph-core/objects graph-core/logs "$RUNNER_TEMP/upper"
+          gh api /repos/d3lefts/d3lefts/actions/artifacts/15354540457/zip > "$RUNNER_TEMP/upper.zip"
+          echo 'ec86501a6400aeac493bbc5884ffc2e165c698fdf63442f699d2f047b4c6dc27  '"$RUNNER_TEMP/upper.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/upper.zip" -d "$RUNNER_TEMP/upper"
+          export LEAN_PATH="$PWD/graph-core/objects"
+          for m in ShuffleCore ShuffleGeometry; do
+            find "$RUNNER_TEMP/upper" -name "$m.olean" -exec cp '{}' "$LEAN_PATH/" \;
+            test -s "$LEAN_PATH/$m.olean"
+          done
+          lean -o "$LEAN_PATH/ShuffleGraphCounts.olean" research/nightfall/formalization/shuffle/ShuffleGraphCounts.lean 2>&1 | tee graph-core/logs/core.log
+          if grep -Er 'sorryAx|Lean\.ofReduceBool|_native|error:' graph-core/logs; then exit 1; fi
+          git rev-parse HEAD > graph-core/commit.txt
+          sha256sum lean-toolchain research/nightfall/formalization/shuffle/ShuffleGraphCounts.lean > graph-core/inputs.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-graph-count-core
+          path: graph-core/
