@@ -62,7 +62,9 @@ theorem general_risk_of_projection
       frequencyEval A (fun S => ∑ i ∈ S, g i) (G c) s = ambientEval (secretSigns g s) c := by
     intro s
     have hcc := hGcode c (fun v => binaryChar (pair s v))
-    rw [ambient_code, ← hcc]
+    rw [ambient_code]
+    change _ = codeEval g (fun v => binaryChar (pair s v)) c
+    rw [← hcc]
     change (∑ S ∈ A, G c S * binaryChar (pair s (∑ i ∈ S, g i))) =
       ∑ S : Finset I, G c S * binaryChar (pair s (∑ i ∈ S, g i))
     apply Finset.sum_subset (Finset.subset_univ A)
