@@ -168,7 +168,8 @@ theorem prefix_splits_of_le {I K : Type*} [Fintype I]
     exact hs
   | succ L ih =>
     by_cases he : j = L+1
-    · simpa [← he] using hs
+    · subst j
+      exact hs
     · exact splits_extend (prefixTensor f L) (fun i => f i L) A (ih (by omega))
 
 theorem prefix_initial_rank {I K : Type*} [Nonempty I]

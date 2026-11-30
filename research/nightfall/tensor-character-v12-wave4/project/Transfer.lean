@@ -55,6 +55,8 @@ theorem weighted_markov {X : Type*} [Fintype X] (p E : X → ℝ)
     Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ A)
       (fun x _ _ => mul_nonneg (hp x) (sq_nonneg _))
   change ∑ x ∈ A,p x ≤ delta
-  exact (mul_le_mul_left₀ (by positivity : 0 < eps^2)).mp (ht.trans (hsub.trans hr))
+  by_contra! h
+  have hlt := mul_lt_mul_of_pos_left h (by positivity : 0 < eps^2)
+  exact (not_lt_of_ge (ht.trans (hsub.trans hr))) hlt
 
 end Nightfall.TensorCharacterV12.Wave4
