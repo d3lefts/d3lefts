@@ -1,0 +1,46 @@
+name: Shuffle graph semantic correspondence
+on:
+  pull_request:
+    branches: [nightfall/shuffle-graph-count-replay]
+    paths:
+      - 'research/nightfall/formalization/shuffle/ShuffleGraphSemantics.lean'
+      - '.github/workflows/shuffle-graph-semantics.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  semantics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install unchanged pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Import verified graph core and check semantic bridge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p graph-semantics/objects graph-semantics/logs "$RUNNER_TEMP/core"
+          gh api /repos/d3lefts/d3lefts/actions/artifacts/15358245017/zip > "$RUNNER_TEMP/core.zip"
+          echo 'e4d3d639fc5e5e07ae3e6a4efc00ad95f319ddfb1fcc0ca23e80ea583dcb614e  '"$RUNNER_TEMP/core.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/core.zip" -d "$RUNNER_TEMP/core"
+          export LEAN_PATH="$PWD/graph-semantics/objects"
+          find "$RUNNER_TEMP/core" -name '*.olean' -exec cp '{}' "$LEAN_PATH/" \;
+          test -s "$LEAN_PATH/ShuffleGraphCounts.olean"
+          lean -o "$LEAN_PATH/ShuffleGraphSemantics.olean" research/nightfall/formalization/shuffle/ShuffleGraphSemantics.lean 2>&1 | tee graph-semantics/logs/semantics.log
+          if grep -Er 'sorryAx|Lean\.ofReduceBool|_native|error:' graph-semantics/logs; then exit 1; fi
+          git rev-parse HEAD > graph-semantics/commit.txt
+          sha256sum lean-toolchain research/nightfall/formalization/shuffle/ShuffleGraphSemantics.lean > graph-semantics/inputs.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-graph-semantics
+          path: graph-semantics/
