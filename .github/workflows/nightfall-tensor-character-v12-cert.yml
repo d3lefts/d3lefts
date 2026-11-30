@@ -1,0 +1,36 @@
+name: NIGHTFALL Tensor Character v1.2 Compiler v2 wave 1
+on:
+  push:
+    branches: [nightfall/tensor-character-v12-compiler-v2]
+    paths:
+      - '.github/workflows/nightfall-tensor-character-v12-cert.yml'
+      - 'research/nightfall/tensor-character-v12-cert/**'
+permissions:
+  contents: read
+concurrency:
+  group: tensor-character-v12-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  new-endpoints:
+    if: github.ref == 'refs/heads/nightfall/tensor-character-v12-compiler-v2'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install sandbox dependencies
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap zstd time
+      - name: Compile and compare new tensor-character endpoints
+        run: bash research/nightfall/tensor-character-v12-cert/run.sh "$RUNNER_TEMP/tensor-character-v12"
+      - name: Print evidence
+        if: always()
+        run: |
+          dir="$RUNNER_TEMP/tensor-character-v12"
+          if [ -d "$dir" ]; then
+            for f in "$dir"/*; do
+              [ -f "$f" ] || continue
+              printf '\n=== %s ===\n' "$(basename "$f")"
+              case "$f" in *.log) tail -n 200 "$f";; *) cat "$f";; esac
+            done
+          fi

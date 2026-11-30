@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Nightfall.TensorCharacterV12.frequency_delete",
+    "Nightfall.TensorCharacterV12.primitive_subsupport",
+    "Nightfall.TensorCharacterV12.selector_disjoint",
+    "Nightfall.TensorCharacterV12.color_disjoint",
+    "Nightfall.TensorCharacterV12.exponent_closed",
+    "Nightfall.TensorCharacterV12.exponent_table",
+    "Nightfall.TensorCharacterV12.norm_recurrence_step",
+    "Nightfall.TensorCharacterV12.stochastic_row_split",
+    "Nightfall.TensorCharacterV12.threshold_card",
+    "Nightfall.TensorCharacterV12.threshold_energy",
+    "Nightfall.TensorCharacterV12.fiber_energy",
+    "Nightfall.TensorCharacterV12.threshold_fiber_budget"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
