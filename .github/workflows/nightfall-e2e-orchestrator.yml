@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/nightfall-e2e-orchestrator.yml'
+      - '.github/workflows/nightfall-e2e-engine.yml'
       - 'scripts/nightfall_e2e.py'
       - 'scripts/test_nightfall_e2e.py'
       - '.nightfall/coverage/**'
@@ -40,6 +41,6 @@ jobs:
       - run: python3 scripts/test_nightfall_e2e.py
   certification:
     if: github.event_name != 'pull_request'
-    uses: d3lefts/d3lefts/.github/workflows/nightfall-e2e-engine.yml@main
+    uses: ./.github/workflows/nightfall-e2e-engine.yml
     with:
       coverage_id: ${{ inputs.coverage_id || '' }}
