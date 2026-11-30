@@ -1,0 +1,24 @@
+{
+  "schema": "nightfall-e2e/v1",
+  "manuscript": "Tensor Character v1.2",
+  "coverage_id": "tensor-character-v12",
+  "manuscript_sha256": "c1c112f211dbe3df4b1e9bcffd0853fe35cfb8651c14a0af5f207b506a26bdbb",
+  "units": [
+    {
+      "id": "robust-geometry",
+      "directory": "research/nightfall/tensor-character-v12-robust-geometry",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV12.RobustGeometry.hd_triangle",
+        "Nightfall.TensorCharacterV12.RobustGeometry.hd_symm",
+        "Nightfall.TensorCharacterV12.RobustGeometry.local_encoder_distance",
+        "Nightfall.TensorCharacterV12.RobustGeometry.robust_light_pair",
+        "Nightfall.TensorCharacterV12.RobustGeometry.heavy_incidence_bound",
+        "Nightfall.TensorCharacterV12.RobustGeometry.rectangle_mem",
+        "Nightfall.TensorCharacterV12.RobustGeometry.rectangle_double_bound",
+        "Nightfall.TensorCharacterV12.RobustGeometry.rectangle_mode_bound"
+      ],
+      "legacy": []
+    }
+  ]
+}

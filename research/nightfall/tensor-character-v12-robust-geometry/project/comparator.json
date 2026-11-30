@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Nightfall.TensorCharacterV12.RobustGeometry.hd_triangle",
+    "Nightfall.TensorCharacterV12.RobustGeometry.hd_symm",
+    "Nightfall.TensorCharacterV12.RobustGeometry.local_encoder_distance",
+    "Nightfall.TensorCharacterV12.RobustGeometry.robust_light_pair",
+    "Nightfall.TensorCharacterV12.RobustGeometry.heavy_incidence_bound",
+    "Nightfall.TensorCharacterV12.RobustGeometry.rectangle_mem",
+    "Nightfall.TensorCharacterV12.RobustGeometry.rectangle_double_bound",
+    "Nightfall.TensorCharacterV12.RobustGeometry.rectangle_mode_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

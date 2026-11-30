@@ -1,0 +1,2 @@
+# Tensor Character v1.2, Theorem 10 geometry
+New proof candidates: actual Hamming triangle, light coordinate isolation under the joint approximate encoding/recovery conditions, heavy incidence bound, uniform rectangle mode inequality. No existing proof unit recompiled. The weighted product decomposition, list cardinality and entropy/Wyner terminal remain separate; do not promote these as the full manuscript. Pinned compiler and six-kernel comparator unchanged; additionally emit original declaration axiom audits for the v2 closure gate.
