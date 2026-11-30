@@ -198,7 +198,9 @@ theorem partition_count_le_components (src dst : ι → V) (A : Finset ι) (f : 
     obtain ⟨v,_,hv⟩ := Finset.mem_image.mp j.property
     exact ⟨componentOf src dst A v,Subtype.ext hv⟩
   have hh := Fintype.card_le_of_surjective F hs
-  simpa [partitionCount,componentCount,J] using hh
+  change Fintype.card ↥((univ : Finset V).image f) ≤ Fintype.card (GraphComponents src dst A) at hh
+  rw [Fintype.card_coe] at hh
+  exact hh
 
 theorem components_partition (src dst : ι → V) (A : Finset ι) :
     ∃ f : V → V, partitionCount f=componentCount src dst A ∧ partitionCross src dst f⊆A := by
@@ -219,7 +221,9 @@ theorem components_partition (src dst : ι → V) (A : Finset ι) :
       rwa [hrep,hrep] at hh
     have hcard := Fintype.card_le_of_injective g hin
     have hcard' : componentCount src dst A≤partitionCount f := by
-      simpa [partitionCount,componentCount,J] using hcard
+      change Fintype.card (GraphComponents src dst A) ≤ Fintype.card ↥((univ : Finset V).image f) at hcard
+      rw [Fintype.card_coe] at hcard
+      exact hcard
     exact le_antisymm (partition_count_le_components src dst A f hf) hcard'
   · intro e he
     by_contra hn
@@ -272,6 +276,7 @@ theorem connected_partition_cross_lower (src dst : ι → V) (hc : GraphConnecte
   have h1 := partition_count_le_components src dst A f hf
   have h2 := connected_cut_rank src dst hc A
   have h3 := supported_rank_le_card (cutCode src dst) A
+  change partitionCount f ≤ A.card+1
   omega
 
 set_option pp.fullNames true
