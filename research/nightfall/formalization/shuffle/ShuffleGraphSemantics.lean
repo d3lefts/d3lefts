@@ -83,8 +83,10 @@ theorem decodeRev_rankRev (xs : List Nat) (h : xs.Nodup) :
       (decodeRev xs.length ((rankRev xs*b+z)/b)).map
         (shiftRank ((rankRev xs*b+z)%b)) = (x::xs).map (countLess (x::xs))
     rw [hm,hd,ih hn.2]
-    simp only [List.map_cons,List.map_map,countLess,lt_irrefl,if_false,Nat.zero_add]
-    congr 1
+    have hh : countLess (x::xs) x=z := by simp [countLess,z]
+    rw [List.map_cons,hh]
+    simp only [List.map_map]
+    apply congrArg (List.cons z)
     apply List.map_congr_left
     intro y hy
     change shiftRank z (countLess xs y)=countLess (x::xs) y
@@ -229,19 +231,23 @@ theorem fold_inc (prev : Nat → Match) (ps : List (Nat×Nat)) (c : Cuts) (z : N
     decide ((ps.foldl (cutStep prev) c).2≤z) =
       (decide (c.2≤z) || ps.any (fun a => (prev a.2).1 && decide (a.1<z))) := by
   induction ps generalizing c with
-  | nil => simp
+  | nil => cases h : decide (c.2≤z) <;> rfl
   | cons a as ih =>
-    simp only [List.foldl_cons,List.any_cons]
-    rw [ih,cutStep_inc,Bool.or_assoc]
+    change decide ((as.foldl (cutStep prev) (cutStep prev c a)).2≤z) =
+      (decide (c.2≤z) || (((prev a.2).1 && decide (a.1<z)) ||
+        as.any (fun a => (prev a.2).1 && decide (a.1<z))))
+    rw [ih (cutStep prev c a),cutStep_inc,Bool.or_assoc]
 
 theorem fold_dec (prev : Nat → Match) (ps : List (Nat×Nat)) (c : Cuts) (z : Nat) :
     decide (z<(ps.foldl (cutStep prev) c).1) =
       (decide (z<c.1) || ps.any (fun a => (prev a.2).2 && decide (z≤a.1))) := by
   induction ps generalizing c with
-  | nil => simp
+  | nil => cases h : decide (z<c.1) <;> rfl
   | cons a as ih =>
-    simp only [List.foldl_cons,List.any_cons]
-    rw [ih,cutStep_dec,Bool.or_assoc]
+    change decide (z<(as.foldl (cutStep prev) (cutStep prev c a)).1) =
+      (decide (z<c.1) || (((prev a.2).2 && decide (z≤a.1)) ||
+        as.any (fun a => (prev a.2).2 && decide (z≤a.1))))
+    rw [ih (cutStep prev c a),cutStep_dec,Bool.or_assoc]
 
 theorem zip_mem_at (p ds : List Nat) (a b : Nat) (h : p.length=ds.length) :
     (a,b)∈p.zip ds ↔ ∃ j, j<p.length ∧ atNat p j=a ∧ atNat ds j=b := by
@@ -392,9 +398,9 @@ theorem exactMatch_correct (k : Nat) (p : List Nat) (hl : p.length=2*k)
         · rintro ⟨j,hj,h₁,h₂⟩
           have hj' : j<xs.length := by rwa [hlen] at hj
           rw [hcodeAt j hj'] at h₁
-          exact ⟨j,hj',decide_eq_true ((hcmp j hj').mp h₂),(hrest j hj').1.mp h₁⟩
+          exact ⟨j,hj',(hcmp j hj').mp h₂,(hrest j hj').1.mp h₁⟩
         · rintro ⟨j,hj,h₁,h₂⟩
-          refine ⟨j,by rwa [hlen],?_,(hcmp j hj).mpr (of_decide_eq_true h₁)⟩
+          refine ⟨j,by rwa [hlen],?_,(hcmp j hj).mpr h₁⟩
           rw [hcodeAt j hj]
           exact (hrest j hj).1.mpr h₂
       · rw [show z<c.1 ↔ ∃ j, j<p'.length ∧ (exactMatch k (atNat ds j)).2=true ∧ z≤atNat p' j from
