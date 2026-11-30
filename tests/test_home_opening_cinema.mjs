@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 
-const html=readFileSync('docs/index.html','utf8');
+const html=readFileSync('docs/research-overview.html','utf8');
 const nightHtml=readFileSync('docs/new-moon.html','utf8');
 const nightCss=readFileSync('docs/experience-pages.css','utf8');
 const css=readFileSync('docs/home-opening-cinema.css','utf8');
