@@ -75,7 +75,7 @@ def dependency_order(project, roots):
     return order
 
 
-# Rewrite only an explicitly marked proof body; leave the statement unchanged.
+# Proof-search helper retained for development only. Certification never calls it.
 REPAIR_MARKER = re.compile(
     r'(?m)^([ \t]+)-- NIGHTFALL_AUTOPROVE\n\1fail "NIGHTFALL_AUTOPROVE"$')
 REPAIR_TACTICS = (
@@ -134,21 +134,19 @@ def replay(unit, evidence, workspace, root):
         project = root / unit["directory"] / "project"
         modules = dependency_order(project, unit["modules"])
         (evidence / "module-order.json").write_text(json.dumps(modules, indent=2) + "\n")
+        source_hashes = {}
         for module in modules:
             rel = Path(*module.split("."))
             source = src / rel.with_suffix(".lean")
             target = obj / rel.with_suffix(".olean")
             source.parent.mkdir(parents=True, exist_ok=True)
             target.parent.mkdir(parents=True, exist_ok=True)
-            original = (project / rel.with_suffix(".lean")).read_text(encoding="utf-8")
-            candidate, repairs = repair_marked_proofs(original)
-            source.write_text(candidate, encoding="utf-8")
-            if repairs:
-                snapshot = evidence / "generated-source" / rel.with_suffix(".lean")
-                snapshot.parent.mkdir(parents=True, exist_ok=True)
-                snapshot.write_bytes(source.read_bytes())
-                print("Proof search: " + module + " (" + str(repairs) + " goals); SHA256 " +
-                      hashlib.sha256(source.read_bytes()).hexdigest(), flush=True)
+            original = (project / rel.with_suffix(".lean")).read_bytes()
+            if REPAIR_MARKER.search(original.decode("utf-8")):
+                raise RuntimeError("Unfinished proof in " + module + "; complete and commit the Lean source before certification")
+            source.write_bytes(original)
+            source_hashes[module] = hashlib.sha256(original).hexdigest()
+            (evidence / "source-sha256.json").write_text(json.dumps(source_hashes, indent=2) + "\n")
             run(module + "-compile", ["lean", "-o", str(target), str(source)])
             run(module + "-kernel", ["leanchecker", "-v", module])
         audit = src / "NightfallNamedAudit.lean"

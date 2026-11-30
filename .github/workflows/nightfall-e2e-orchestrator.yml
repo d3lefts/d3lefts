@@ -7,7 +7,6 @@ on:
       - 'scripts/nightfall_e2e.py'
       - 'scripts/test_nightfall_e2e.py'
       - 'scripts/nightfall_source_replay.py'
-      - '.nightfall/coverage/**'
       - 'research/nightfall/compiler-smoke/**'
   push:
     branches: ['nightfall/e2e-*']
@@ -65,16 +64,13 @@ jobs:
             exit 1
           fi
           grep -iF 'unknown' "$RUNNER_TEMP/negative/named-axioms.log"
-      - name: Solve marked goal, independently kernel check and audit
+      - name: Reject uncommitted proof generation during certification
         run: |
-          python3 scripts/nightfall_source_replay.py --unit '{"id":"proof-search","directory":"research/nightfall/compiler-smoke","modules":["SmokeRepair"],"declarations":["Nightfall.CompilerSmoke.repaired"]}' --out "$RUNNER_TEMP/repair"
-          test -s "$RUNNER_TEMP/repair/generated-source/SmokeRepair.lean"
-      - name: Reject impossible marked goal
-        run: |
-          if python3 scripts/nightfall_source_replay.py --unit '{"id":"impossible","directory":"research/nightfall/compiler-smoke","modules":["SmokeImpossible"],"declarations":["Nightfall.CompilerSmoke.impossible"]}' --out "$RUNNER_TEMP/impossible"; then
-            echo "Unexpected acceptance"
+          if python3 scripts/nightfall_source_replay.py --unit '{"id":"proof-search","directory":"research/nightfall/compiler-smoke","modules":["SmokeRepair"],"declarations":["Nightfall.CompilerSmoke.repaired"]}' --out "$RUNNER_TEMP/repair"; then
+            echo "Unexpected acceptance of unfinished source"
             exit 1
           fi
+          test ! -e "$RUNNER_TEMP/repair/generated-source"
   certification:
     if: github.event_name != 'pull_request'
     uses: ./.github/workflows/nightfall-e2e-engine.yml

@@ -544,6 +544,10 @@ class ControllerTests(unittest.TestCase):
         doc = dict(D, units=[unit])
         self.assertEqual(e.validate(doc), [unit])
         self.assertEqual(e.spec(unit)["modules"], ["A", "B.Terminal"])
+        with self.assertRaisesRegex(ValueError, "one source-only manuscript unit"):
+            e.validate(dict(D, units=[unit, dict(unit, id="other", directory="research/nightfall/other")]))
+        # Existing separate historical run.sh units are still readable.
+        self.assertEqual(len(e.validate(dict(D, units=[U, dict(U, id="other")]))), 2)
         self.assertIn("scripts/nightfall_source_replay.py", e.inputs(unit, e.WORKFLOW))
         for bad in ([], ["../A"], ["A", "A"], ["A; bad"]):
             with self.assertRaises(ValueError):

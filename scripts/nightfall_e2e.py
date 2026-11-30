@@ -39,6 +39,10 @@ def validate(doc):
     units = doc.get("units", [])
     if not isinstance(units, list) or not 0 <= len(units) <= 64:
         raise ValueError("require 0–64 independent replay units")
+    # New plain-source manuscripts use a single coherent import environment.
+    # Legacy run.sh units remain readable for historical receipt recovery.
+    if sum("modules" in u for u in units) > 1:
+        raise ValueError("use one source-only manuscript unit: one project, one import graph, all endpoints")
     ids = set()
     for u in units:
         if not isinstance(u["id"], str) or not ID.fullmatch(u["id"]) or u["id"] in ids:
@@ -182,6 +186,8 @@ def verify_archive(api, contract):
                 raise ValueError("original proof job or proof step did not pass")
             log = api.logs(j["id"])
             clean = [re.sub(r"^\d{4}-\d\d-\d\dT\S+\s+", "", re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", x)).strip() for x in log.splitlines()]
+            if any(line.startswith("Proof search: ") for line in clean):
+                raise ValueError("generated proof must be committed before exact-source certification")
             if ref["source_commit"] not in clean:
                 raise ValueError("original checkout SHA absent from log")
             if not any(re.search(r"Lean \(version [^,]+, [^,]+, commit "+re.escape(pin)+r", Release\)", x) for x in clean):
@@ -537,6 +543,8 @@ def job_evidence(api, run, job, unit):
             if not any(re.search(r"Lean \(version [^,]+, [^,]+, commit "+re.escape(pin)+r", Release\)", line)
                        for line in clean_log(log)):
                 return False
+            if any(line.startswith("Proof search: ") for line in clean_log(log)):
+                return False  # generated source is not the checked-in source
             if "PASS: source-only kernel replay and named axiom audit" not in clean_log(log):
                 return False
         return set(unit["declarations"]) <= verified_names(
