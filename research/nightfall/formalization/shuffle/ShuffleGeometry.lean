@@ -251,13 +251,13 @@ theorem finite_refinement_complete {n k : Nat} (hk : 0 < k)
       simp
       omega
 
-def prefix {n m : Nat} (h : n ≤ m) (i : Fin n) : Fin m :=
+def prefixEmbedding {n m : Nat} (h : n ≤ m) (i : Fin n) : Fin m :=
   ⟨i.val, Nat.lt_of_lt_of_le i.isLt h⟩
 
 theorem lift_partition {n m k t : Nat} (h : n ≤ m)
     (p : Partition n k t) :
-    ∃ q : Partition m k t, ∀ a i, q.block a i = prefix h (p.block a i) := by
-  let b : Fin k → Fin t → Fin m := fun a i => prefix h (p.block a i)
+    ∃ q : Partition m k t, ∀ a i, q.block a i = prefixEmbedding h (p.block a i) := by
+  let b : Fin k → Fin t → Fin m := fun a i => prefixEmbedding h (p.block a i)
   have hf : p.start + k*t ≤ m := Nat.le_trans p.fits h
   have ho : ∀ a i j, i.val < j.val → (b a i).val < (b a j).val :=
     fun a i j hh => p.ordered a i j hh
@@ -282,7 +282,7 @@ theorem lift_partition {n m k t : Nat} (h : n ≤ m)
 theorem forces_monotone {k n m : Nat} (h : n ≤ m) (force : Forces k n) :
     Forces k m := by
   intro x hx
-  let y : Word n := fun i => x (prefix h i)
+  let y : Word n := fun i => x (prefixEmbedding h i)
   have hy : InjectiveWord y := by
     intro i j he
     exact Fin.ext (congrArg Fin.val (hx _ _ he))
