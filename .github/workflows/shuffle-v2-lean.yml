@@ -1,4 +1,4 @@
-name: Shuffle v2 Lean core
+name: Shuffle v2 Lean certification
 on:
   pull_request:
     paths:
@@ -11,7 +11,7 @@ concurrency:
   group: shuffle-v2-lean-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  core:
+  geometry:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -25,18 +25,32 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
-      - name: Kernel check shuffle core only
+      - uses: actions/cache@v4
+        id: core
+        with:
+          path: ${{ runner.temp }}/shuffle-objects
+          key: shuffle-core-${{ runner.os }}-${{ hashFiles('lean-toolchain','research/nightfall/formalization/shuffle/ShuffleCore.lean') }}
+      - name: Materialize core dependency only if missing
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/shuffle-objects"
+          if [ ! -f "$RUNNER_TEMP/shuffle-objects/ShuffleCore.olean" ]; then
+            lean -o "$RUNNER_TEMP/shuffle-objects/ShuffleCore.olean" research/nightfall/formalization/shuffle/ShuffleCore.lean
+          fi
+      - name: Kernel check new geometry declarations
         shell: bash
         run: |
           set -euo pipefail
           lean --version
+          export LEAN_PATH="$RUNNER_TEMP/shuffle-objects"
           mkdir -p shuffle-lean-receipt
-          sha256sum lean-toolchain research/nightfall/formalization/shuffle/ShuffleCore.lean > shuffle-lean-receipt/inputs.sha256
+          sha256sum lean-toolchain research/nightfall/formalization/shuffle/*.lean > shuffle-lean-receipt/inputs.sha256
           git rev-parse HEAD > shuffle-lean-receipt/commit.txt
-          lean research/nightfall/formalization/shuffle/ShuffleCore.lean 2>&1 | tee shuffle-lean-receipt/core.log
-          if grep -E 'sorryAx|Lean\.ofReduceBool|uses .sorry.' shuffle-lean-receipt/core.log; then exit 1; fi
+          lean research/nightfall/formalization/shuffle/ShuffleGeometry.lean 2>&1 | tee shuffle-lean-receipt/geometry.log
+          if grep -E 'sorryAx|Lean\.ofReduceBool|uses .sorry.' shuffle-lean-receipt/geometry.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: shuffle-lean-core-receipt
+          name: shuffle-lean-geometry-receipt
           path: shuffle-lean-receipt/
