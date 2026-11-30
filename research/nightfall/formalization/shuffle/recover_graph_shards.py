@@ -6,7 +6,9 @@ out.mkdir(exist_ok=True); archives=out/"archives";archives.mkdir(exist_ok=True)
 obj=out/"objects";obj.mkdir(exist_ok=True);logs=out/"logs";logs.mkdir(exist_ok=True)
 RUN=46378807831; SHA="f878ac65d076ee873ac416a873f3822132e4db7c"
 base="/repos/d3lefts/d3lefts/actions/"
-def api(s):return subprocess.check_output(["gh","api",base+s])
+def api(s):
+    flags=["--allow-escape-sequences"] if s.endswith("/logs") else []
+    return subprocess.check_output(["gh","api",*flags,base+s])
 def js(s):return json.loads(api(s))
 def artifact(name):
     data=js(f"runs/{RUN}/artifacts?per_page=100")
@@ -68,6 +70,7 @@ for g in plan["groups"]:
     else:
         # Only an explicit post-success module marker authorizes reuse from a failed job.
         raw=api(f"jobs/{j['id']}/logs").decode("utf-8","replace")
+        raw=re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]","",raw)
         (logs/f"original-{k}-{i}.log").write_text(raw)
         successful={m for m in expected if re.search(r"(?m)^[^\n]*\b"+re.escape(m)+r" checked\s*$",raw)}
     for m in expected:

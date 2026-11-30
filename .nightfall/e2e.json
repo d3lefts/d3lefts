@@ -1,0 +1,18 @@
+{
+  "schema": "nightfall-e2e/v1",
+  "manuscript": "Exact shuffle thresholds v2.1 — outstanding graph terminal recovery",
+  "units": [
+    {
+      "id": "graph-five-terminal",
+      "directory": "research/nightfall/formalization/shuffle/e2e-graph5",
+      "inputs": [
+        "research/nightfall/formalization/shuffle/recover_graph_shards.py",
+        "lean-toolchain"
+      ],
+      "declarations": [
+        "Nightfall.Shuffle.Graph.graph_counts_5"
+      ],
+      "legacy": []
+    }
+  ]
+}
