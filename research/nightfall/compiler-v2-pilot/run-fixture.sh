@@ -49,12 +49,12 @@ for m in Solution WrongStatement ForbiddenAxiom MissingProof; do
   lake build "$m" > "$out/$m-build.log" 2>&1
 done
 config Solution
-lake comparator --paranoid 2>&1 | tee "$out/Solution-compare.log"
+/usr/bin/time -p lake comparator --paranoid 2>&1 | tee "$out/Solution-compare.log"
 printf 'Solution\t0\n' > "$out/status.tsv"
 for m in WrongStatement ForbiddenAxiom MissingProof BrokenProof; do
   config "$m"
   set +e
-  lake comparator --paranoid > "$out/$m-compare.log" 2>&1
+  /usr/bin/time -p lake comparator --paranoid > "$out/$m-compare.log" 2>&1
   rc=$?
   set -e
   printf '%s\t%s\n' "$m" "$rc" >> "$out/status.tsv"

@@ -1,7 +1,11 @@
 # Inert template. Do not activate on main.
 name: NIGHTFALL compiler v2 isolated fixture
 on:
-  workflow_dispatch:
+  push:
+    branches: [nightfall/compiler-v2-isolated-pilot]
+    paths:
+      - '.github/workflows/nightfall-compiler-v2-pilot.yml'
+      - 'research/nightfall/compiler-v2-pilot/**'
 permissions:
   contents: read
 concurrency:
@@ -23,5 +27,14 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y bubblewrap zstd
       - name: Isolated checker fixture
         run: bash research/nightfall/compiler-v2-pilot/run-fixture.sh "$RUNNER_TEMP/nightfall-v2-evidence"
-      # Add pinned upload-artifact action after verifying its release SHA.
-      # Keep logs available in Actions until evidence upload is integrated.
+      - name: Print evidence logs even on failure
+        if: always()
+        run: |
+          dir="$RUNNER_TEMP/nightfall-v2-evidence"
+          if [ -d "$dir" ]; then
+            for f in "$dir"/*; do
+              [ -f "$f" ] || continue
+              printf '\n=== %s ===\n' "$(basename "$f")"
+              cat "$f"
+            done
+          fi

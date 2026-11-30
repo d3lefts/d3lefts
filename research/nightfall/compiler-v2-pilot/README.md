@@ -12,7 +12,7 @@ Baseline: 8cbd6ce91dc7c2797f9acb619c192f2002be6e7f. Objective: reduce custom bui
 - Evidence: collect exit status and full output. Only a successful positive and all negative controls rejected with expected diagnostics permit pilot acceptance. A startup failure, unknown failure, or missing checker is a blocker, not a passing negative test.
 
 ## Cheapest experiment
-Copy the manual-only workflow template into a dedicated pilot branch under .github/workflows **after** runner coordination and review. Do not merge it or activate it on main. The template uses a separate no-Mathlib workspace and no shared caches. It does not modify the original compiler lock or workflow.
+Copy the branch-restricted workflow template into a dedicated pilot branch under .github/workflows **after** runner coordination and review. GitHub manual dispatch requires a default-branch workflow, so this template instead uses a narrowly scoped push trigger on the pilot branch. Do not merge it or activate it on main. The template uses a separate no-Mathlib workspace and no shared caches. It does not modify the original compiler lock or workflow.
 
 Python-only preflight (no Lean):
 ```sh
