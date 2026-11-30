@@ -23,8 +23,8 @@ theorem convolution_invariant (C : Submodule K (Word ι)) (p : Word ι → ℝ) 
   let e : C ≃ C :=
     { toFun := fun v => u+v
       invFun := fun v => v-u
-      left_inv := by intro v; exact (by rw [add_comm u v,add_sub_cancel_right])
-      right_inv := by intro v; exact (by rw [add_comm u (v-u),sub_add_cancel]) }
+      left_inv := by intro v; change u+v-u=v; rw [add_comm u v,add_sub_cancel_right]
+      right_inv := by intro v; change u+(v-u)=v; rw [add_comm u (v-u),sub_add_cancel] }
   have he := Equiv.sum_comp e (fun v : C => p (x+v.val))
   unfold convolutionProxy
   congr 1
