@@ -42,7 +42,7 @@ jobs:
       - run: python3 scripts/test_nightfall_e2e.py
   source-runner-smoke:
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -58,7 +58,7 @@ jobs:
             echo "Unexpected acceptance"
             exit 1
           fi
-          grep -F 'unknown' "$RUNNER_TEMP/negative/named-axioms.log"
+          grep -iF 'unknown' "$RUNNER_TEMP/negative/named-axioms.log"
   certification:
     if: github.event_name != 'pull_request'
     uses: ./.github/workflows/nightfall-e2e-engine.yml
