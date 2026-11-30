@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Nightfall.TensorCharacterV12.SourceGeometry.binary_one_coordinate",
+    "Nightfall.TensorCharacterV12.SourceGeometry.nonzero_tensor_product",
+    "Nightfall.TensorCharacterV12.SourceGeometry.binary_product_one",
+    "Nightfall.TensorCharacterV12.SourceGeometry.tensor_factors_unique",
+    "Nightfall.TensorCharacterV12.SourceGeometry.prefix_tensor_nonzero",
+    "Nightfall.TensorCharacterV12.SourceGeometry.prefix_tensor_unique",
+    "Nightfall.TensorCharacterV12.SourceGeometry.minimal_relation_connected",
+    "Nightfall.TensorCharacterV12.SourceGeometry.rank_connected_locality",
+    "Nightfall.TensorCharacterV12.SourceGeometry.minimal_circuit_locality"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
