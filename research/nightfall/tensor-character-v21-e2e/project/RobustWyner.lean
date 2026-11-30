@@ -20,7 +20,10 @@ theorem listCap_ge_one (M N D t b r : ℕ) (hM : 1≤M) (ht : 2*t<D) :
   unfold listCap
   apply le_min (by exact_mod_cast hM)
   apply Real.one_le_rpow (by norm_num)
-  have ht' : 0<(D:ℝ)-2*t := by exact_mod_cast (Nat.sub_pos_of_lt ht)
+  have ht' : 0<(D:ℝ)-2*t := by
+    have h : ((2*t:ℕ):ℝ)<D := by exact_mod_cast ht
+    push_cast at h
+    linarith
   positivity
 
 section Main
