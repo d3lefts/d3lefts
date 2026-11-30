@@ -1,0 +1,111 @@
+name: Recover checked shuffle classification terminals
+on:
+  pull_request:
+    branches: [nightfall/shuffle-global-exception-closure]
+    paths: ['.github/workflows/shuffle-classification-terminal-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - k: 4
+            job: 141696885412
+          - k: 5
+            job: 141696885431
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Recover exact checked objects, without replaying proof shards
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p receipt "$RUNNER_TEMP/archives" "$RUNNER_TEMP/class-objects"
+          cd "$RUNNER_TEMP/archives"
+          for i in $(seq 1 240); do
+            gh api /repos/d3lefts/d3lefts/actions/jobs/${{ matrix.job }} > job.json
+            test "$(jq -r .run_id job.json)" = 46373860498
+            if [ "$(jq -r .status job.json)" = completed ]; then break; fi
+            sleep 30
+          done
+          test "$(jq -r .status job.json)" = completed
+          gh api /repos/d3lefts/d3lefts/actions/runs/46373860498/artifacts > artifacts.json
+          name=shuffle-global-classification-k${{ matrix.k }}
+          id="$(jq -er --arg name "$name" '.artifacts[]|select(.name==$name and .expired==false)|.id' artifacts.json)"
+          digest="$(jq -er --arg name "$name" '.artifacts[]|select(.name==$name and .expired==false)|.digest' artifacts.json)"
+          test "$(jq -er --arg name "$name" '.artifacts[]|select(.name==$name and .expired==false)|.workflow_run.head_sha' artifacts.json)" = 122fd550cbe2b87ed5122dd5dc1f37554ae5236f
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          gh api "/repos/d3lefts/d3lefts/actions/artifacts/$id/zip" > proof.zip
+          echo "${digest#sha256:}  proof.zip" | sha256sum -c -
+          gh api /repos/d3lefts/d3lefts/actions/artifacts/15355078964/zip > core.zip
+          echo '856f6ff7289870d7b2d49cc695901e0a9e226783b96017a454953eaf34e24d7c  core.zip' | sha256sum -c -
+          unzip -q core.zip -d core
+          unzip -q proof.zip -d proof
+          find core -name '*.olean' -exec cp '{}' "$RUNNER_TEMP/class-objects/" \;
+          find proof -name 'ClassShard*.olean' -exec cp '{}' "$RUNNER_TEMP/class-objects/" \;
+          # Validate that every imported shard actually completed successfully.
+          python - <<'PY'
+          import json, pathlib, os, re
+          root=pathlib.Path('proof/classification')
+          plan=json.loads((root/'modules/plan.json').read_text())
+          completed=set(json.loads((root/'logs/completed.json').read_text()))
+          required=set(plan)-{'ClassTerminal'}
+          assert required <= completed, required-completed
+          obj=pathlib.Path(os.environ['RUNNER_TEMP'])/'class-objects'
+          for m in required:
+              assert (obj/(m+'.olean')).stat().st_size>0,m
+              assert not re.search(r'error:|sorryAx|Lean\.ofReduceBool|_native',(root/'logs'/(m+'.log')).read_text()),m
+          PY
+          cp job.json artifacts.json "$GITHUB_WORKSPACE/receipt/"
+          sha256sum core.zip proof.zip > "$GITHUB_WORKSPACE/receipt/archives.sha256"
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Fix only terminal tactic and verify theorem
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/archives/proof/classification"
+          export LEAN_PATH="$RUNNER_TEMP/class-objects"
+          lean -o "$LEAN_PATH/ExceptionClauses.olean" "$root/ExceptionClauses.lean" > receipt/roots.log
+          python - "$root/Upper.lean" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1])
+          s=p.read_text()
+          old='      by_contra hn\n      exact he ⟨c,hc,hn⟩'
+          new='      by_cases hh : ClauseSat (wordVal x) c\n      · exact hh\n      · exact False.elim (he ⟨c,hc,hh⟩)'
+          assert s.count(old)==1
+          p.write_text(s.replace(old,new))
+          PY
+          python research/nightfall/formalization/shuffle/sat/classification_shards.py split "$root/Upper.lean" receipt/modules
+          cmp "$root/modules/plan.json" receipt/modules/plan.json
+          lean -o receipt/ClassTerminal.olean receipt/modules/ClassTerminal.lean 2>&1 | tee receipt/terminal.log
+          python - <<'PY'
+          import re,pathlib
+          s=pathlib.Path('receipt/terminal.log').read_text()
+          m=re.search(r"'Nightfall\.Shuffle\.global_classification_${{ matrix.k }}' depends on axioms: \[([^\]]*)\]",s)
+          assert m and set(x.strip() for x in m.group(1).split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'},s
+          PY
+          sha256sum lean-toolchain receipt/modules/ClassTerminal.lean > receipt/inputs.sha256
+          git rev-parse HEAD > receipt/commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-classification-terminal-k${{ matrix.k }}
+          path: |
+            receipt/*.log
+            receipt/*.json
+            receipt/*.sha256
+            receipt/*.txt
+            receipt/*.olean
+            receipt/modules/ClassTerminal.lean
