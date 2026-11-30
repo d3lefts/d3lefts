@@ -35,8 +35,7 @@ theorem tensorLaw_expect {I P : Type*} [Fintype I] [Fintype P]
   apply Finset.sum_congr rfl
   intro s _
   rw [Finset.sum_eq_single (secretSigns g s)]
-  · simp
-    ring
+  · simp <;> ring
   · intro x _ hx
     simp [Ne.symm hx]
   · simp

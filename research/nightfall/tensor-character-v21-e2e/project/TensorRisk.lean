@@ -48,7 +48,12 @@ theorem dropCoords_bound (D : Finset I) (c : Coeff I) (M : ℝ) (hc : Bounded c 
     Bounded (dropCoords D c) M := by
   classical
   induction D using Finset.induction_on with
-  | empty => simpa [dropCoords] using hc
+  | empty =>
+    have he : dropCoords ∅ c = c := by
+      funext S
+      simp [dropCoords]
+    rw [he]
+    exact hc
   | insert i D hi ih =>
     have he : dropCoords (insert i D) c = dropOne i (dropCoords D c) := by
       funext S
@@ -68,7 +73,8 @@ theorem keep_bound (J : Finset I) (c : Coeff I) (M : ℝ) (hc : Bounded c M) :
         exact h i (by simp [hn]) hi
       · intro h i hi hs
         exact (Finset.mem_sdiff.mp hi).2 (h hs)
-    simp [keep, dropCoords, h]
+    unfold keep dropCoords
+    rw [h]
   rw [he]
   exact dropCoords_bound _ _ _ hc
 
