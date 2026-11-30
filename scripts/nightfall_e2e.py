@@ -677,12 +677,13 @@ def close(api, state, run_id):
     # A failed redundant unit is not a missing theorem if another independently
     # verified unit supplies every required declaration. Preserve diagnostics.
     verified = set(coverage.get("verified_declarations", []))
-    outstanding = [r for r in outstanding if not r.get("declarations") or
-                   not set(r["declarations"]) <= verified]
+    redundant = [r for r in outstanding if r.get("declarations") and
+                 set(r["declarations"]) <= verified]
+    outstanding = [r for r in outstanding if r not in redundant]
     certified = not outstanding and coverage["complete"]
     return {"schema": "nightfall-e2e-closure/v2", "manuscript": state["manuscript"],
             "commit": state["commit"], "run": run_id, "checked_units": records,
-            "outstanding": outstanding, "coverage": coverage,
+            "outstanding": outstanding, "resolved_redundant": redundant, "coverage": coverage,
             "status": "manuscript-e2e-certified" if certified else "incomplete",
             "scope": "Full manuscript inventory and original named Lean or exact comparator evidence; component success never passes E2E."}
 
