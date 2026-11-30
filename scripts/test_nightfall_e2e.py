@@ -1,0 +1,91 @@
+import copy
+import os
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+import nightfall_e2e as e
+
+U = {"id": "wave-1", "directory": "research/nightfall/unit", "declarations": ["Example.theorem"], "inputs": ["lean-toolchain"]}
+D = {"schema": "nightfall-e2e/v1", "manuscript": "example", "units": [U]}
+GOOD = {"name": "certify wave-1", "conclusion": "success", "steps": [{"name": "Replay", "conclusion": "success"}]}
+
+class ControllerTests(unittest.TestCase):
+    def test_manifest(self):
+        self.assertEqual(e.validate(D), [U])
+        for bad in ("../bad", "/tmp", "research/nightfall/../bad"):
+            d = copy.deepcopy(D)
+            d["units"][0]["directory"] = bad
+            with self.assertRaises(ValueError):
+                e.validate(d)
+        d = copy.deepcopy(D)
+        d["units"].append(U)
+        with self.assertRaises(ValueError):
+            e.validate(d)
+
+    def test_success_requires_exact_job_and_step(self):
+        self.assertEqual(e.accepted_job([GOOD], "certify wave-1", "Replay"), GOOD)
+        for conclusion in ("failure", "cancelled", "skipped", None):
+            j = copy.deepcopy(GOOD)
+            j["steps"][0]["conclusion"] = conclusion
+            self.assertIsNone(e.accepted_job([j], "certify wave-1", "Replay"))
+        self.assertIsNone(e.accepted_job([GOOD], "certify wave-2", "Replay"))
+        j = copy.deepcopy(GOOD)
+        j["conclusion"] = "failure"
+        self.assertIsNone(e.accepted_job([j], "certify wave-1", "Replay"))
+
+    def test_source_identity(self):
+        prev = os.getcwd()
+        with tempfile.TemporaryDirectory() as temp:
+            try:
+                os.chdir(temp)
+                def g(*args):
+                    return subprocess.check_output(["git", *args], text=True).strip()
+                g("init", "-q")
+                g("config", "user.email", "test@example.invalid")
+                g("config", "user.name", "test")
+                Path("unit").mkdir()
+                Path("unit/proof.lean").write_text("original")
+                Path("lock").write_text("pin")
+                g("add", ".")
+                g("commit", "-qm", "initial")
+                first = g("rev-parse", "HEAD")
+                Path("unrelated").write_text("not an input")
+                g("add", ".")
+                g("commit", "-qm", "unrelated")
+                second = g("rev-parse", "HEAD")
+                self.assertTrue(e.same_inputs(first, second, ["unit", "lock"]))
+                Path("unit/proof.lean").write_text("changed")
+                g("commit", "-qam", "proof changed")
+                third = g("rev-parse", "HEAD")
+                self.assertFalse(e.same_inputs(first, third, ["unit", "lock"]))
+                self.assertFalse(e.same_inputs(first, second, ["missing"]))
+            finally:
+                os.chdir(prev)
+
+    def test_reject_wrong_source(self):
+        run = {"head_repository": {"full_name": "owner/repo"}, "head_sha": "a"*40,
+               "event": "push", "path": e.WORKFLOW}
+        self.assertTrue(e.trusted(run, "owner/repo", e.WORKFLOW))
+        self.assertFalse(e.trusted(run, "other/repo", e.WORKFLOW))
+        self.assertFalse(e.trusted(dict(run, event="pull_request"), "owner/repo", e.WORKFLOW))
+
+    def test_partial_closure(self):
+        class Fake:
+            repo = "owner/repo"
+            def get(self, suffix):
+                return {"id": 5, "head_repository": {"full_name": self.repo}, "head_sha": "a"*40,
+                        "event": "push", "path": e.WORKFLOW}
+            def jobs(self, run):
+                return [dict(GOOD, id=123, html_url="https://example.invalid/job/123")]
+        missing = dict(U, id="wave-2")
+        state = {"manuscript": "example", "commit": "a"*40, "pending": [U, missing], "reused": []}
+        with patch.object(e, "fingerprint", return_value={"unit": "hash"}):
+            r = e.close(Fake(), state, 5)
+        self.assertEqual(r["status"], "incomplete")
+        self.assertEqual(r["checked_units"][0]["job"], 123)
+        self.assertEqual(r["outstanding"][0]["id"], "wave-2")
+
+if __name__ == "__main__":
+    unittest.main()
