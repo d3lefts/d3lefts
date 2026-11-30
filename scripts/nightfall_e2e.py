@@ -613,9 +613,8 @@ def plan(api, doc, current, current_run):
             blocked.append(dict(spec(u), conclusion="unverified-legacy-receipt", url=None))
         else:
             pending.append(spec(u))
-    # Do not dispatch a subset if required source/receipt obligations are missing.
-    if blocked:
-        pending.clear()
+    # Full inventory is mandatory, but an unavailable proof source must not suppress
+    # independent runnable units. Closure still fails while any obligation is missing.
     return state()
 
 
