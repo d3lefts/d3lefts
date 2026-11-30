@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 import nightfall_e2e as e
-from nightfall_source_replay import dependency_order
+from nightfall_source_replay import dependency_order, repair_marked_proofs
 
 U = {"id": "wave-1", "directory": "research/nightfall/unit", "declarations": ["Example.theorem"], "inputs": ["lean-toolchain"]}
 D = {"schema": "nightfall-e2e/v1", "manuscript": "example", "units": [U]}
@@ -510,6 +510,34 @@ class ControllerTests(unittest.TestCase):
             self.assertEqual(e.intake_doc("example", root / "absent.json", root), doc)
             with self.assertRaises(ValueError):
                 e.intake_doc("../example", root / "absent.json", root)
+
+    def test_retry_transient_http_and_fail_closed_on_missing(self):
+        from urllib.error import HTTPError
+        temporary = HTTPError("https://example.invalid", 503, "unavailable", {}, None)
+        missing = HTTPError("https://example.invalid", 404, "missing", {}, None)
+        from unittest.mock import Mock
+        operation = Mock(side_effect=[temporary, temporary, "original log"])
+        with patch.object(e.time, "sleep") as sleep:
+            self.assertEqual(e.retry_transient(operation, e.transient_http), "original log")
+            self.assertEqual(sleep.call_count, 2)
+        operation = Mock(side_effect=missing)
+        with self.assertRaises(HTTPError):
+            e.retry_transient(operation, e.transient_http)
+        self.assertEqual(operation.call_count, 1)
+        failure = subprocess.CalledProcessError(1, "gh", stderr="gh: HTTP 503")
+        self.assertTrue(e.transient_cli(failure))
+        self.assertFalse(e.transient_cli(subprocess.CalledProcessError(1, "gh", stderr="gh: HTTP 404")))
+
+    def test_proof_search_rewrites_only_explicit_placeholder(self):
+        frozen = 'theorem goal (n : Nat) : n + 0 = n := by\n'
+        old = frozen + '  -- NIGHTFALL_AUTOPROVE\n  fail "NIGHTFALL_AUTOPROVE"\n'
+        candidate, count = repair_marked_proofs(old)
+        self.assertEqual(count, 1)
+        self.assertTrue(candidate.startswith(frozen))
+        self.assertIn("omega", candidate)
+        self.assertNotIn("sorry", candidate)
+        ordinary = frozen + "  omega\n"
+        self.assertEqual(repair_marked_proofs(ordinary), (ordinary, 0))
 
     def test_source_only_manifest(self):
         unit = dict(U, modules=["A", "B.Terminal"])
