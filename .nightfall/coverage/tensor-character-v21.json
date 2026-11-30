@@ -26,9 +26,10 @@
     },
     {
       "id": "block-sum",
-      "location": "Lemma 5: full cube signed stochastic block estimate",
+      "location": "Lemma 5: full cube signed stochastic block estimate; original cube stochastic terminal plus finite operator row representation (norm and zero-constant hypotheses).",
       "declarations": [
-        "Nightfall.TensorCharacterV21.actual_signed_block_bound"
+        "Nightfall.TensorCharacterV21.actual_signed_block_bound",
+        "Nightfall.TensorCharacterV12.ActualBlockSum.actual_cube_block_bound"
       ]
     },
     {
