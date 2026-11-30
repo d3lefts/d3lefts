@@ -5,6 +5,12 @@ on:
       - '.nightfall/coverage/**'
       - 'scripts/nightfall_e2e.py'
       - '.github/workflows/nightfall-manuscript-receipts.yml'
+  push:
+    branches: [main]
+    paths:
+      - '.nightfall/coverage/**'
+      - 'scripts/nightfall_e2e.py'
+      - '.github/workflows/nightfall-manuscript-receipts.yml'
 permissions:
   contents: read
   actions: read
