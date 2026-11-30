@@ -1,4 +1,4 @@
-import TC31Main
+import TC31Simulation
 
 /-! Exact manuscript-law correspondence for TC31. This is an independent
 source contribution, not a successful kernel receipt. -/
