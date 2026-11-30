@@ -1,0 +1,1 @@
+Exact color-separation weighted sum identity in Section 6: count admissible colorings by an explicit equivalence with functions on the complement, eliminate overlapping tuples, and commute the finite sums. Applies pointwise to ordered products of local operators. The connected operator bound and the full operator-norm composition remain separate obligations.

@@ -98,7 +98,6 @@
       "inputs": [],
       "declarations": [
         "Nightfall.TensorCharacterV21.connected_operator_bound",
-        "Nightfall.TensorCharacterV21.colored_operator_identity",
         "Nightfall.TensorCharacterV21.direct_extension_norm",
         "Nightfall.TensorCharacterV21.direct_primitive_extension"
       ],
@@ -206,6 +205,15 @@
       "inputs": [],
       "declarations": [
         "Nightfall.TensorCharacterV21.quantum_acceptance_degree"
+      ],
+      "legacy": []
+    },
+    {
+      "id": "color-separation",
+      "directory": "research/nightfall/tensor-character-v21-color",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.colored_operator_identity"
       ],
       "legacy": []
     }
