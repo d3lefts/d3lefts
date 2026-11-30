@@ -227,6 +227,22 @@
         "Nightfall.TensorCharacterV12.LogSupport.log_disconnected_zero"
       ],
       "legacy": []
+    },
+    {
+      "id": "general-fiber-count",
+      "directory": "research/nightfall/tensor-character-v12-fiber-count",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV12.FiberCount.mem_blocksUnion_iff",
+        "Nightfall.TensorCharacterV12.FiberCount.varying_subset_sites",
+        "Nightfall.TensorCharacterV12.FiberCount.sites_budget",
+        "Nightfall.TensorCharacterV12.FiberCount.primitive_pair_cover",
+        "Nightfall.TensorCharacterV12.FiberCount.matchRows_card",
+        "Nightfall.TensorCharacterV12.FiberCount.eligible_card",
+        "Nightfall.TensorCharacterV12.FiberCount.shortSupports_card",
+        "Nightfall.TensorCharacterV12.FiberCount.primitive_fiber_bound"
+      ],
+      "legacy": []
     }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Nightfall.TensorCharacterV12.FiberCount.mem_blocksUnion_iff",
+    "Nightfall.TensorCharacterV12.FiberCount.varying_subset_sites",
+    "Nightfall.TensorCharacterV12.FiberCount.sites_budget",
+    "Nightfall.TensorCharacterV12.FiberCount.primitive_pair_cover",
+    "Nightfall.TensorCharacterV12.FiberCount.matchRows_card",
+    "Nightfall.TensorCharacterV12.FiberCount.eligible_card",
+    "Nightfall.TensorCharacterV12.FiberCount.shortSupports_card",
+    "Nightfall.TensorCharacterV12.FiberCount.primitive_fiber_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
