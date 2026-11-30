@@ -1,0 +1,25 @@
+name: NIGHTFALL shared direct runner smoke
+on:
+  pull_request:
+    paths:
+      - 'scripts/nightfall_direct_lean.py'
+      - '.github/actions/setup-nightfall-direct-lean/**'
+      - 'research/nightfall/direct-runner-smoke/**'
+      - '.github/workflows/nightfall-direct-runner-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  direct-runner-smoke:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-nightfall-direct-lean
+      - name: Exercise direct runner on a dependency and terminal
+        env:
+          GITHUB_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 scripts/nightfall_direct_lean.py --unit '{"id":"smoke","directory":"research/nightfall/direct-runner-smoke","modules":["DirectSmokeBase","DirectSmokeTerminal"],"declarations":["Nightfall.DirectSmoke.terminal"]}' --out "$RUNNER_TEMP/direct-smoke"
