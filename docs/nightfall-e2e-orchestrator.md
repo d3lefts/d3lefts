@@ -1,3 +1,23 @@
+# NIGHTFALL one-entry manuscript certification
+
+One request owns the full transition from an independently reviewed author-side proof to complete named Lean certification. A failed compile is a diagnostic inside the task, not a deliverable.
+
+1. Recover the reviewed full manuscript mapping and original receipts, bound to the exact manuscript hash. If complete, reconcile without Lean.
+2. Translate uncovered proof obligations into actual Lean statements and proofs using the pinned Mathlib and existing NIGHTFALL sources first. Prepare the complete dependency chain; group shared dependencies and parallelize independent chains. For ordinary proof modules, use the shared runner instead of authoring a new shell script, Lake project, release lock, comparator or passport.
+3. Submit the source batch and inventory on the manuscript branch. Repair actual compiler diagnostics within the same task; retain all accepted original receipts. Only the full closure is success.
+
+A direct unit in the existing manifest:
+
+```json
+{"id":"main-theorems","directory":"research/nightfall/example","modules":["Definitions","Proofs","Terminal"],"declarations":["Example.main"],"inputs":[]}
+```
+
+Ordered modules are relative to the unit directory, dotted names map to nested paths. The shared runner verifies the Lean and Mathlib pins, restores cached dependencies before copying manuscript sources, compiles each specified module, runs fresh leanchecker replay, and generates its own named axiom audit. It records exact source hashes. Legacy runner units and original receipts remain supported. No active manuscript branches are changed by this integration.
+
+The full reviewed coverage inventory remains the acceptance criterion. The shared engine is not a proof-producing agent: an independent paper proof does not guarantee first-attempt Lean elaboration. One user request is the target, not a guarantee of one compiler invocation. Do not ask the owner to repeat authorization for repairs.
+
+## Prior controller reference
+
 # Receipt-first manuscript certification controller
 
 Opt-in only. Existing compiler workflows and active certification branches are unchanged.

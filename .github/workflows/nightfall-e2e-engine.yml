@@ -26,7 +26,7 @@ jobs:
           persist-credentials: false
       - id: engine
         run: echo "sha=$(git -C _nightfall_engine rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - run: python3 _nightfall_engine/scripts/test_nightfall_e2e.py
+      # Controller regression tests run on engineering PRs, not manuscript submissions.
   archive-audit:
     if: inputs.coverage_id != ''
     needs: test
@@ -78,7 +78,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 _nightfall_engine/scripts/nightfall_e2e.py plan
   replay:
-    needs: plan
+    needs: [test, plan]
     if: needs.plan.outputs.has_pending == 'true'
     name: certify ${{ matrix.id }}
     strategy:
@@ -91,7 +91,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: matrix.direct
+        with:
+          ref: ${{ needs.test.outputs.engine_sha }}
+          path: _nightfall_engine
+          persist-credentials: false
+      - uses: ./_nightfall_engine/.github/actions/setup-nightfall-direct-lean
+        if: matrix.direct
       - name: Install sandbox dependencies
+        if: "!matrix.direct"
         run: |
           set -euo pipefail
           for attempt in 1 2 3; do
@@ -104,7 +113,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           UNIT_DIRECTORY: ${{ matrix.directory }}
           UNIT_ID: ${{ matrix.id }}
-        run: bash "$UNIT_DIRECTORY/run.sh" "$RUNNER_TEMP/nightfall-e2e/$UNIT_ID"
+          UNIT_JSON: ${{ toJSON(matrix) }}
+          DIRECT: ${{ matrix.direct }}
+        run: |
+          set -euo pipefail
+          if [[ "$DIRECT" == true ]]; then
+            python3 _nightfall_engine/scripts/nightfall_direct_lean.py --unit "$UNIT_JSON" --out "$RUNNER_TEMP/nightfall-e2e/$UNIT_ID"
+          else
+            bash "$UNIT_DIRECTORY/run.sh" "$RUNNER_TEMP/nightfall-e2e/$UNIT_ID"
+          fi
       - name: Preserve evidence even on failure
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
