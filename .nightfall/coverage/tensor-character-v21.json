@@ -832,6 +832,18 @@
         "Nightfall.TensorCharacterV21.primitive_symbol_series_one",
         "Nightfall.TensorCharacterV21.primitive_symbol_log_zero"
       ]
+    },
+    {
+      "unit": "fiber",
+      "run": 46471423974,
+      "job": 142034445392,
+      "name": "certification / certify fiber",
+      "step": "Replay",
+      "source_commit": "ebd486b61b674f609cf507077332eb7317ea5eb8",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "declarations": [
+        "Nightfall.TensorCharacterV21.primitive_fiber_bound"
+      ]
     }
   ]
 }

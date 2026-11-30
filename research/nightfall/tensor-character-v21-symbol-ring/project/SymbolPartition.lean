@@ -231,10 +231,7 @@ theorem binary_small_primitive {I P : Type*} [LinearOrder I]
     funext j
     have hj := congrFun hsum j
     change p a j + p b j = 0 at hj
-    have hneg : -(p b j) = p b j := by
-      generalize p b j = v
-      fin_cases v <;> decide
-    exact (eq_neg_of_add_eq_zero_left hj).trans hneg
+    exact (eq_neg_of_add_eq_zero_left hj).trans (ZMod.neg_eq_self_mod_two (p b j))
 
 theorem symbol_log_small_zero {I P : Type*} [LinearOrder I]
     (p : I → P → F2) (x : I → ℝ) (hn : ∀ i, p i ≠ 0)
