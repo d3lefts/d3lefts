@@ -53,11 +53,19 @@
       "legacy": []
     },
     {
+      "id": "symbol-mobius",
+      "directory": "research/nightfall/tensor-character-v21-symbol-mobius",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.symbol_mobius_reconstruct"
+      ],
+      "legacy": []
+    },
+    {
       "id": "symbol-ring",
       "directory": "research/nightfall/tensor-character-v21-symbol-ring",
       "inputs": [],
       "declarations": [
-        "Nightfall.TensorCharacterV21.symbol_mobius_reconstruct",
         "Nightfall.TensorCharacterV21.symbol_log_partition"
       ],
       "legacy": []
