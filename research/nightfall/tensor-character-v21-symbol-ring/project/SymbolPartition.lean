@@ -181,7 +181,9 @@ theorem exp_log_inverse {I : Type*}
   unfold PowerSeries.logOf
   rw [← PowerSeries.subst_comp_subst_apply PowerSeries.HasSubst.log hA,
     PowerSeries.subst_exp_log,PowerSeries.subst_add hA,PowerSeries.subst_X hA]
-  rw [PowerSeries.subst_one hA]
+  have hone : (1 : PowerSeries (MvPolynomial I ℝ)).subst (F-1) = 1 := by
+    rw [← PowerSeries.coe_substAlgHom hA, map_one]
+  rw [hone]
   abel
 
 -- Equation (6) in ordered-partition form: orderedPower enumerates disjoint
