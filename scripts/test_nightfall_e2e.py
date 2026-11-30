@@ -462,5 +462,40 @@ class ControllerTests(unittest.TestCase):
         with patch.object(e,"coverage_result",return_value={"complete":False,"missing":[{"id":"second"}]}):
             self.assertEqual(e.close(Fake(),state,5)["status"],"incomplete")
 
+
+    def test_direct_unit_no_custom_runner(self):
+        unit = dict(U, modules=["Base", "Terminal"])
+        self.assertEqual(e.validate(dict(D, units=[unit])), [unit])
+        self.assertEqual(e.spec(unit)["modules"], ["Base", "Terminal"])
+        self.assertEqual(str(e.module_source(unit["directory"], "Base.Inner")),
+                         unit["directory"]+"/Base/Inner.lean")
+        self.assertIn("docs/lean-compiler-lock.json", e.inputs(unit,e.WORKFLOW))
+        for bad in ([], ["Mathlib"], ["../Bad"], ["Base","Base"], ["NightfallDirectAudit"]):
+            with self.assertRaises(ValueError):
+                e.validate(dict(D,units=[dict(unit,modules=bad)]))
+
+    def test_direct_plan_uses_module_sources_not_runner(self):
+        current = "a"*40
+        unit = dict(U, modules=["Base","Terminal"])
+        doc = dict(D,units=[unit])
+        class Fake:
+            repo = "owner/repo"
+            def get(self,suffix):
+                return {"id":5,"head_repository":{"full_name":self.repo},"head_sha":current,
+                        "event":"push","path":e.WORKFLOW,"workflow_id":7,"head_branch":"test"}
+        with patch.object(e,"load_coverage",return_value=coverage_for([unit])), \
+             patch.object(e,"workflow_history",return_value=[]), \
+             patch.object(e,"fingerprint",return_value={}), \
+             patch.object(e.Path,"is_file",lambda p:p.suffix==".lean"):
+            result=e.plan(Fake(),doc,current,5)
+            self.assertEqual(result["pending"],[e.spec(unit)])
+        with patch.object(e,"load_coverage",return_value=coverage_for([unit])), \
+             patch.object(e,"workflow_history",return_value=[]), \
+             patch.object(e,"fingerprint",return_value={}), \
+             patch.object(e.Path,"is_file",lambda p:p.name=="Base.lean"):
+            result=e.plan(Fake(),doc,current,5)
+            self.assertEqual(result["pending"],[])
+            self.assertEqual(result["blocked"][0]["missing_modules"],["Terminal"])
+
 if __name__ == "__main__":
     unittest.main()

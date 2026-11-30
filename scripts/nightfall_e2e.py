@@ -18,6 +18,16 @@ SHA = re.compile(r"[0-9a-f]{40}\Z")
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 COVERAGE_ROOT = ".nightfall/coverage"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+MODULE = re.compile(r"[A-Za-z_][A-Za-z_0-9]*(?:\.[A-Za-z_][A-Za-z_0-9]*)*\Z")
+DIRECT_PINS = ["lean-toolchain", "docs/lean-compiler-lock.json"]
+
+
+def lean_name(name):
+    return isinstance(name, str) and all(p.replace("'", "_").isidentifier() for p in name.split("."))
+
+
+def module_source(directory, module):
+    return Path(directory).joinpath(*module.split(".")).with_suffix(".lean")
 
 
 def git(*args):
@@ -51,6 +61,14 @@ def validate(doc):
             path(p)
         if not isinstance(u.get("declarations"), list) or not u["declarations"] or not all(isinstance(d, str) and d.strip() for d in u["declarations"]):
             raise ValueError("name the checked endpoints for every unit")
+        if "modules" in u:
+            ms = u["modules"]
+            if not isinstance(ms, list) or not ms or not all(isinstance(m, str) and MODULE.fullmatch(m) for m in ms) or len(set(ms)) != len(ms):
+                raise ValueError("direct units need unique ordered Lean module names")
+            if any(m.split(".")[0] in {"Mathlib", "Lean", "Init", "Std", "Lake", "NightfallDirectAudit"} for m in ms):
+                raise ValueError("direct unit cannot overwrite compiler or library modules")
+            if not all(lean_name(n) for n in u["declarations"]):
+                raise ValueError("direct unit needs valid qualified Lean declaration names")
         if u.get("receipt_only") and not u.get("legacy"):
             raise ValueError("receipt-only unit requires legacy references")
         for old in u.get("legacy", []):
@@ -355,11 +373,14 @@ def coverage_result(api, coverage, records):
 
 
 def spec(u):
-    return {k: u[k] for k in ("id", "directory", "declarations")} | {"inputs": sorted(u.get("inputs", []))}
+    out = {k: u[k] for k in ("id", "directory", "declarations")} | {"inputs": sorted(u.get("inputs", []))}
+    if "modules" in u:
+        out["modules"] = u["modules"]
+    return out
 
 
 def inputs(u, workflow):
-    return sorted(set([u["directory"], *u.get("inputs", []), workflow] + ([SCRIPT] if workflow == WORKFLOW else [])))
+    return sorted(set([u["directory"], *u.get("inputs", []), workflow] + ([SCRIPT] if workflow == WORKFLOW else []) + (DIRECT_PINS if "modules" in u else [])))
 
 
 def fingerprint(commit, paths):
@@ -569,7 +590,12 @@ def plan(api, doc, current, current_run):
             except subprocess.CalledProcessError:
                 blocked.append(dict(spec(u), conclusion="missing-source", url=None))
                 continue
-            if not (Path(u["directory"]) / "run.sh").is_file():
+            if "modules" in u:
+                missing = [m for m in u["modules"] if not module_source(u["directory"], m).is_file()]
+                if missing:
+                    blocked.append(dict(spec(u), conclusion="missing-source", missing_modules=missing, url=None))
+                    continue
+            elif not (Path(u["directory"]) / "run.sh").is_file():
                 blocked.append(dict(spec(u), conclusion="missing-runner", url=None))
                 continue
         found = None
@@ -580,7 +606,7 @@ def plan(api, doc, current, current_run):
             exact = same_inputs(old, current, paths)
             # Controller-only changes must not invalidate an unchanged proof runner.
             # When infrastructure differs, demand actual named endpoint evidence.
-            proof_paths = sorted(set([u["directory"], *u.get("inputs", []), "lean-toolchain"]))
+            proof_paths = sorted(set([u["directory"], *u.get("inputs", []), "lean-toolchain"] + (DIRECT_PINS if "modules" in u else [])))
             if not exact and not same_inputs(old, current, proof_paths):
                 continue
             try:
@@ -673,7 +699,7 @@ def main():
         compact = lambda v: json.dumps(v, separators=(",", ":"))
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
             print("state=" + compact(state), file=f)
-            print("matrix=" + compact({"include": state["pending"]}), file=f)
+            print("matrix=" + compact({"include": [dict(u, direct=("modules" in u)) for u in state["pending"]]}), file=f)
             print("has_pending=" + str(bool(state["pending"])).lower(), file=f)
         print(json.dumps(state, indent=2))
     else:
