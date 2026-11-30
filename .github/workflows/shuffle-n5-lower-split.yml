@@ -1,0 +1,141 @@
+name: Shuffle N5 lower split verification and exact assembly
+on:
+  pull_request:
+    branches: [nightfall/shuffle-classification-terminal-recovery]
+    paths:
+      - 'research/nightfall/formalization/shuffle/ShuffleLowerSplit.lean'
+      - 'research/nightfall/formalization/shuffle/split_lower*.py'
+      - '.github/workflows/shuffle-n5-lower-split.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install pinned Lean and certificate generator
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          python -m venv "$RUNNER_TEMP/lp"
+          "$RUNNER_TEMP/lp/bin/pip" install numpy scipy
+      - name: Check subdivision bridge and prepare exact source modules
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p lower-prep/objects lower-prep/logs lower-prep/modules "$RUNNER_TEMP/upper"
+          gh api /repos/d3lefts/d3lefts/actions/artifacts/15355106679/zip > "$RUNNER_TEMP/upper.zip"
+          echo '8601c8ffe15a2deec68c28b457793895172af8ff3608a949d3d5975bbf937f26  '"$RUNNER_TEMP/upper.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/upper.zip" -d "$RUNNER_TEMP/upper"
+          export LEAN_PATH="$PWD/lower-prep/objects"
+          for m in ShuffleCore ShuffleBoolean ShuffleLower; do
+            find "$RUNNER_TEMP/upper" -name "$m.olean" -exec cp '{}' "$LEAN_PATH/" \;
+            test -s "$LEAN_PATH/$m.olean"
+          done
+          lean -o "$LEAN_PATH/ShuffleLowerSplit.olean" research/nightfall/formalization/shuffle/ShuffleLowerSplit.lean 2>&1 | tee lower-prep/logs/bridge.log
+          "$RUNNER_TEMP/lp/bin/python" research/nightfall/formalization/shuffle/split_lower.py lower-prep/modules | tee lower-prep/logs/generate.log
+          lean -o "$LEAN_PATH/LowerData5.olean" lower-prep/modules/LowerData5.lean 2>&1 | tee lower-prep/logs/data.log
+          if grep -Er 'sorryAx|Lean\.ofReduceBool|_native|error:' lower-prep/logs; then exit 1; fi
+          sha256sum lean-toolchain lower-prep/modules/*.lean > lower-prep/source.sha256
+          git rev-parse HEAD > lower-prep/commit.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shuffle-n5-lower-prep
+          path: lower-prep/
+  verify:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        group: [0,1,2,3,4,5,6,7,8]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: shuffle-n5-lower-prep
+          path: lower-prep
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Verify only assigned lower-bound profile subtrees
+        run: |
+          set -euo pipefail
+          mkdir -p lower-group/logs lower-group/objects
+          cp lower-prep/objects/*.olean lower-group/objects/
+          python research/nightfall/formalization/shuffle/split_lower_runner.py lower-prep/modules lower-group/objects lower-group/logs ${{ matrix.group }}
+          if grep -Er 'sorryAx|Lean\.ofReduceBool|_native|error:' lower-group/logs; then exit 1; fi
+          git rev-parse HEAD > lower-group/commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-n5-lower-group-${{ matrix.group }}
+          path: lower-group/
+  assemble:
+    needs: [prepare,verify]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: shuffle-n5-lower-prep
+          path: lower-prep
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shuffle-n5-lower-group-*
+          path: lower-groups
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Import verified objects and assemble exact N5
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p final-receipt/objects "$RUNNER_TEMP/upper"
+          gh api /repos/d3lefts/d3lefts/actions/artifacts/15355106679/zip > "$RUNNER_TEMP/upper.zip"
+          echo '8601c8ffe15a2deec68c28b457793895172af8ff3608a949d3d5975bbf937f26  '"$RUNNER_TEMP/upper.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/upper.zip" -d "$RUNNER_TEMP/upper"
+          export LEAN_PATH="$PWD/final-receipt/objects"
+          find "$RUNNER_TEMP/upper" -name '*.olean' -exec cp '{}' "$LEAN_PATH/" \;
+          find lower-groups -name 'Lower*.olean' -exec cp '{}' "$LEAN_PATH/" \;
+          cp lower-prep/objects/ShuffleLowerSplit.olean "$LEAN_PATH/"
+          lean -o "$LEAN_PATH/LowerTerminal5.olean" lower-prep/modules/LowerTerminal5.lean 2>&1 | tee final-receipt/lower.log
+          lean -o "$LEAN_PATH/ShuffleN5Exact.olean" research/nightfall/formalization/shuffle/ShuffleN5Exact.lean 2>&1 | tee final-receipt/exact.log
+          python - <<'PY'
+          import re,pathlib
+          for name,file in [('N5_lower','lower'),('N5_exact','exact')]:
+              s=pathlib.Path('final-receipt/'+file+'.log').read_text()
+              m=re.search(r"'Nightfall\.Shuffle\."+name+r"' depends on axioms: \[([^\]]*)\]",s)
+              assert m and set(x.strip() for x in m.group(1).split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'},s
+          PY
+          cp lower-prep/modules/LowerTerminal5.lean final-receipt/
+          cp research/nightfall/formalization/shuffle/ShuffleN5Exact.lean final-receipt/
+          sha256sum lean-toolchain final-receipt/*.lean > final-receipt/inputs.sha256
+          git rev-parse HEAD > final-receipt/commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-n5-lower-exact-terminal
+          path: final-receipt/
