@@ -1,0 +1,246 @@
+{
+  "schema": "nightfall-manuscript-coverage-draft/v1",
+  "coverage_id": "tensor-character-v12",
+  "manuscript": "Tensor Character v1.2",
+  "manuscript_sha256": "c1c112f211dbe3df4b1e9bcffd0853fe35cfb8651c14a0af5f207b506a26bdbb",
+  "source_checkpoint": "0cc3782a562f23fad9d465769b9038530324597a",
+  "controller_merge": "282a912806272ccc542d90922f9380cfa6871953",
+  "status": "unreviewed full manuscript obligation map; NOT authoritative coverage, NOT E2E",
+  "review_reference": null,
+  "obligations": [
+    {
+      "id": "model",
+      "location": "§2, pp. 2–3: binary pure tensors, arbitrary distinct restricted row family, uniform dual secret, ambient Walsh degree/norm",
+      "units": "source-geometry",
+      "existing_declaration_candidates": [
+        "prefix_tensor_unique",
+        "prefix_tensor_nonzero"
+      ],
+      "remaining": "Need exact restricted-row/full-family embedding, Walsh-to-character evaluation and uniform secret measure; no replacement by independent input law."
+    },
+    {
+      "id": "locality",
+      "location": "Lemma 4, p. 4: varying sites ≤ rank−1 ≤ |U|−2",
+      "units": "wave4, connectivity, source-geometry",
+      "existing_declaration_candidates": [
+        "connected_locality",
+        "connected_iff_rank_connected",
+        "rank_connected_locality",
+        "minimal_circuit_locality"
+      ],
+      "remaining": "Source geometry latest candidate; must match actual row subsets and nonzero factor model."
+    },
+    {
+      "id": "block-sum",
+      "location": "Lemma 5, pp. 4–5: signed disjoint-block operator bound 2h²a",
+      "units": "wave1, wave3, actual-block-sum",
+      "existing_declaration_candidates": [
+        "stochastic_row_split",
+        "markov_zero",
+        "stochastic_derivative_bound",
+        "actual_cube_block_bound"
+      ],
+      "remaining": "Prove correspondence of arbitrary local value matrices and full cube block representation; degree zero/zero norm edge cases."
+    },
+    {
+      "id": "mobius",
+      "location": "Equation (6), p. 5: independence subset transform",
+      "units": "wave2",
+      "existing_declaration_candidates": [
+        "mobius_reconstruct"
+      ],
+      "remaining": "Instantiate transform with actual primitive support indicator; prove multiplicativity for rank-additive splits."
+    },
+    {
+      "id": "partition",
+      "location": "Equation (7), p. 5: exponential/set-partition identity",
+      "units": "wave3, wave5, connected-log-support",
+      "existing_declaration_candidates": [
+        "log_mul",
+        "graded_product_squareCoeff",
+        "wSeries_factor",
+        "log_disconnected_zero"
+      ],
+      "remaining": "Missing explicit actual log/exp partition reconstruction, singleton/pair cancellation, ordered partition coefficient bound M_h."
+    },
+    {
+      "id": "log-support",
+      "location": "Lemma 6, p. 5: connected supports and |ℓ(U)|≤2^h h^(h+1)",
+      "units": "connected-log-support",
+      "existing_declaration_candidates": [
+        "log_disconnected_zero"
+      ],
+      "remaining": "Conditional factorization is not the independence-indicator theorem. Need instantiate Möbius weights, actual circuit selection and numerical coefficient bound."
+    },
+    {
+      "id": "deletion",
+      "location": "Equations (8)–(9), pp. 5–6: projection and degree-lowering circuit deletion",
+      "units": "wave1, wave6, selector-deletion-norm",
+      "existing_declaration_candidates": [
+        "frequency_delete",
+        "selector_disjoint",
+        "remainder_degree",
+        "remainder_code",
+        "deletion_bound"
+      ],
+      "remaining": "Need construct ordered connected-cluster tuple weights and prove actual projection identity; conditional remainder_code alone does not discharge weights."
+    },
+    {
+      "id": "local-block-norm",
+      "location": "Equation (10), p. 6: Ah,u and restricted color operator sums",
+      "units": "actual-block-sum, selector-deletion-norm, source-geometry",
+      "existing_declaration_candidates": [
+        "actual_cube_block_bound",
+        "selector_bound",
+        "deletion_bound",
+        "rank_connected_locality"
+      ],
+      "remaining": "Missing local matrix representation, block cardinality, local coefficient and exact varying-site sum bounds with arbitrary row restrictions."
+    },
+    {
+      "id": "color-product",
+      "location": "Equation (11), p. 6: disjoint coloring and Bh norm bound",
+      "units": "wave2, actual-block-sum",
+      "existing_declaration_candidates": [
+        "disjoint_prescription",
+        "signed_color_sum",
+        "actual_cube_block_bound"
+      ],
+      "remaining": "Missing composition of actual degree-preserving selector/deletion sums, finite expectation operator bound and precise ordered-size sum."
+    },
+    {
+      "id": "primitive-extension",
+      "location": "Theorem 1, equations (1),(12), pp. 3,6–7: linear primitive extension and O(L^e_h)",
+      "units": "wave1, wave6",
+      "existing_declaration_candidates": [
+        "exponent_closed",
+        "norm_recurrence_step",
+        "primitive_extension_from_cluster_estimates"
+      ],
+      "remaining": "Current theorem assumes cluster weights and norm estimates. Need actual unconditional construction with explicit B_h,W_h and uniform-in-L growth."
+    },
+    {
+      "id": "general-fibers",
+      "location": "Lemma 7 and equation (2), p. 7: primitive-fiber multiplicity",
+      "units": "general-fiber-count, source-geometry",
+      "existing_declaration_candidates": [
+        "primitive_fiber_bound",
+        "minimal_circuit_locality"
+      ],
+      "remaining": "General count currently assumes local circuit bound; match exact factor alphabet cardinality 2^q−1 and actual tensor row model."
+    },
+    {
+      "id": "small-fibers",
+      "location": "Equation (3), §7 refinement, pp. 7–8: d≤4 bound with Bell(5)=52",
+      "units": "tail-rigidity, general-fiber-count",
+      "existing_declaration_candidates": [
+        "full_rank_tail_rigidity",
+        "primitive_fiber_bound"
+      ],
+      "remaining": "Missing shortest full-family reference, 1/2/3/4-slot free-site inequality, rank-four two-site rank factorization, circuit pattern enumeration and exact cardinality terminal."
+    },
+    {
+      "id": "root-influence",
+      "location": "Lemma 8, equation (13), p. 8: sum sqrt(I)≤2d²3^(d−1)||G||",
+      "units": "wave3, wave1",
+      "existing_declaration_candidates": [
+        "fourth_moment_step",
+        "root_influence_from_moments",
+        "threshold_card",
+        "threshold_energy"
+      ],
+      "remaining": "Reuse earlier actual-cube moment/Parseval declarations where equivalent; need actual derivative polynomial Markov, fourth moment induction, influence identification and complete root sum."
+    },
+    {
+      "id": "uniform-risk",
+      "location": "Equation (14), pp. 8–9: exact character grouping and risk",
+      "units": "wave1, existing PR #1232",
+      "existing_declaration_candidates": [
+        "fiber_energy",
+        "threshold_fiber_budget",
+        "AllOrderFourier.grouped_energy_bound",
+        "T2UniformParseval.uniform_parseval"
+      ],
+      "remaining": "Resolve exact qualified names/model correspondence; prove uniform dual orthogonality and omitted-support estimator evaluation for the same G."
+    },
+    {
+      "id": "query-terminal",
+      "location": "Theorem 2, equation (4), pp. 3,8–9: deterministic nonadaptive original-coordinate query budget with floor",
+      "units": "wave1, wave4, wave6",
+      "existing_declaration_candidates": [
+        "threshold_fiber_budget",
+        "weighted_markov",
+        "primitive_extension_from_cluster_estimates"
+      ],
+      "remaining": "Missing unconditional terminal from source model to actual estimator; prove floor, full-read fallback, d=0/H=0 and epsilon/delta positivity."
+    },
+    {
+      "id": "quantum",
+      "location": "Corollary 3, p. 3: coherent oracle arbitrary complex Hilbert acceptance, degree ≤2T and clipping",
+      "units": "existing PR #1232",
+      "existing_declaration_candidates": [
+        "AllOrderPhysicalTerminal.physical_phase_identity",
+        "T2ClippedEstimator.clipped_estimator_uniform_success"
+      ],
+      "remaining": "Reuse physical acceptance components only after exact theorem-type review; connect to new arbitrary-restricted-row theorem and fixed-T asymptotic bound."
+    },
+    {
+      "id": "exponents",
+      "location": "Equation (1), Table 1, pp. 2–3,9: refined 1,7,20,32 and general d²/3+O(d)",
+      "units": "wave1",
+      "existing_declaration_candidates": [
+        "exponent_closed",
+        "exponent_table",
+        "norm_recurrence_step"
+      ],
+      "remaining": "Prove exact explicit norm/fiber polynomials imply stated asymptotic exponents; arithmetic alone not the theorem."
+    },
+    {
+      "id": "shift",
+      "location": "Corollary 9, equation (15), p. 9: fixed 2d test degree discrepancy, TV, domination",
+      "units": "wave4, existing PR #1232",
+      "existing_declaration_candidates": [
+        "normalized_loss_range",
+        "risk_discrepancy_transfer",
+        "T2ClippedEstimator.clipped_estimator_uniform_success"
+      ],
+      "remaining": "Need actual global bounded polynomial loss and degree proof, discrepancy supremum instantiation, clipping, total variation and domination and fallback."
+    },
+    {
+      "id": "robust-wyner",
+      "location": "Theorem 10, equation (16), pp. 10–11: approximate joint recovery and Wyner bound, component count",
+      "units": "existing PR #1200; inaccessible #1228 archive",
+      "existing_declaration_candidates": [
+        "Nightfall.SynthesisWynerEntropy.Recovery.leaves_card_le",
+        "Nightfall.SynthesisWynerEntropy.uniform_code_wyner_obstruction"
+      ],
+      "remaining": "Exact-recovery result not robust theorem. Missing joint event, unique nearest codeword, heavy/light isolated product mode, conditional Markov coupling, entropy list and K bound under approximate recovery; recover existing original source if available."
+    },
+    {
+      "id": "code-parameters",
+      "location": "Corollary 11, p. 11: length/rank/minimum distance 3^L,2^L,2^L",
+      "units": "existing PR #1212/#1199",
+      "existing_declaration_candidates": [
+        "Nightfall.StructuralInformation.PaperVITensorTerminal.code_exact_parameters",
+        "Nightfall.StructuralInformation.SynthesisTensorDistance.exact_distance"
+      ],
+      "remaining": "Verify immutable original named receipts and exact full-row q=2 source correspondence."
+    },
+    {
+      "id": "separation",
+      "location": "Corollary 11, equation (17), p. 11: robust exponential Wyner vs polynomial nonadaptive queries",
+      "units": "existing PR #1212, new query terminal, robust-wyner",
+      "existing_declaration_candidates": [
+        "Nightfall.StructuralInformation.PaperVITensorTerminal.tensor_representation_score"
+      ],
+      "remaining": "Exact score is weaker scope. Need actual robust information/K formula and asymptotic Ω(2^L) under fixed alpha,eta, polynomial br0 plus actual Corollary 3."
+    }
+  ],
+  "receipt_compatibility": {
+    "problem": "Historical tensor comparator jobs emit exact named Exporting lists and six accepted kernels, but not per-declaration #print axioms text. The v2 acceptance parser only recognizes the latter. Historical controller fingerprints also bind the older controller script/workflow; directly migrating to v2 will invalidate otherwise unchanged proof units.",
+    "example_job": "https://github.com/d3lefts/d3lefts/actions/runs/46381482874/job/141721650134",
+    "example_original_wave": "https://github.com/d3lefts/d3lefts/actions/runs/46368249944/job/141678858725",
+    "required": "Preserve original immutable receipts. Review the exact comparator config and audited runner; adapt receipt validation to support genuine comparator evidence with exact theorem types, axiom allowlist and source fingerprint, or recover audit evidence without recompiling successful proofs. Never lower acceptance to green job alone."
+  },
+  "coordination": "Active formalization branch is independently advancing; do not overwrite or start duplicate replay. Inventory deliberately outside .nightfall/coverage until separately reviewed and endpoints fully mapped."
+}
