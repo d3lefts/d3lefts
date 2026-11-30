@@ -1,0 +1,52 @@
+name: Shuffle lower dual soundness
+on:
+  pull_request:
+    branches: [nightfall/shuffle-n5-shards]
+    paths:
+      - 'research/nightfall/formalization/shuffle/ShuffleLower.lean'
+      - '.github/workflows/shuffle-lower-soundness.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shuffle-lower-soundness-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  lower:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/shuffle-lower-deps
+          key: shuffle-lower-deps-${{ runner.os }}-${{ hashFiles('lean-toolchain','research/nightfall/formalization/shuffle/ShuffleCore.lean','research/nightfall/formalization/shuffle/ShuffleBoolean.lean') }}
+      - name: Verify new mathematical soundness lemmas
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$RUNNER_TEMP/shuffle-lower-deps"
+          mkdir -p "$LEAN_PATH" lower-receipt
+          dir=research/nightfall/formalization/shuffle
+          for mod in ShuffleCore ShuffleBoolean; do
+            if [ ! -f "$LEAN_PATH/$mod.olean" ]; then
+              lean -o "$LEAN_PATH/$mod.olean" "$dir/$mod.lean" > "lower-receipt/$mod.log"
+            fi
+          done
+          lean "$dir/ShuffleLower.lean" 2>&1 | tee lower-receipt/lower.log
+          if grep -E 'sorryAx|Lean\.ofReduceBool|_native|uses .sorry.' lower-receipt/lower.log; then exit 1; fi
+          sha256sum lean-toolchain "$dir"/{ShuffleCore,ShuffleBoolean,ShuffleLower}.lean > lower-receipt/SHA256SUMS
+          git rev-parse HEAD > lower-receipt/commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-lower-soundness
+          path: lower-receipt/
