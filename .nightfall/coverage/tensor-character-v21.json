@@ -923,6 +923,31 @@
       "declarations": [
         "Nightfall.TensorCharacterV21.symbol_log_norm_bound"
       ]
+    },
+    {
+      "unit": "simulation-core",
+      "run": 46494375773,
+      "job": 142116179014,
+      "name": "certification / certify simulation-core",
+      "step": "Replay",
+      "source_commit": "da07720f7cd0dd8b004713486837c31b66926cb5",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "declarations": [
+        "Nightfall.TensorCharacterV21.actual_frequency_parseval",
+        "Nightfall.TensorCharacterV21.actual_threshold_simulation"
+      ]
+    },
+    {
+      "unit": "color-separation",
+      "run": 46494375773,
+      "job": 142116179142,
+      "name": "certification / certify color-separation",
+      "step": "Replay",
+      "source_commit": "da07720f7cd0dd8b004713486837c31b66926cb5",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "declarations": [
+        "Nightfall.TensorCharacterV21.colored_operator_identity"
+      ]
     }
   ]
 }

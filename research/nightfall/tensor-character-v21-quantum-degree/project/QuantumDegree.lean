@@ -124,7 +124,7 @@ theorem quantum_acceptance_degree {I E : Type*} [Fintype I] [DecidableEq I]
     intro j a
     cases a with
     | none => norm_num [querySign]
-    | some i => cases x i <;> norm_num [querySign,sign])
+    | some i => cases hxi : x i <;> norm_num [querySign,sign,hxi])
   rw [heval]
   exact (abs_le.mp hb).2
 

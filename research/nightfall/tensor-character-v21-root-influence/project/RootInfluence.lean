@@ -103,8 +103,11 @@ private theorem split_moments (i : I) (U : Finset I) (hi : i ∉ U)
     cases hb : x i <;> simp [flipBit,hb] <;> ring
   have e2 := congrArg avg (funext h2)
   have e4 := congrArg avg (funext h4)
-  simp only [av_add,av_scale,av_flip] at e2 e4
-  change _ = _ ∧ _ = _
+  simp only [av_add,av_scale] at e2 e4
+  rw [show (avg fun x => (F (flipBit i x))^2) = avg (fun x => (F x)^2) from av_flip i (fun x => (F x)^2)] at e2
+  rw [show (avg fun x => (F (flipBit i x))^4) = avg (fun x => (F x)^4) from av_flip i (fun x => (F x)^4)] at e4
+  change (avg fun x => (F x)^2) = (avg fun x => (f x)^2) + (avg fun x => (g x)^2) ∧
+    (avg fun x => (F x)^4) = (avg fun x => (f x)^4) + 6*(avg fun x => (f x)^2*(g x)^2) + (avg fun x => (g x)^4)
   exact ⟨by linarith only [e2],by linarith only [e4]⟩
 
 theorem subpoly_parseval (U : Finset I) (c : Finset I → ℝ) :
@@ -144,13 +147,12 @@ theorem degree_fourth_moment (U : Finset I) (c : Finset I → ℝ) (r : ℕ)
         intro S hS
         have hsub : insert i S ⊆ insert i U :=
           Finset.insert_subset_insert _ (Finset.mem_powerset.mp hS)
+        change c (insert i S) * chi S x = 0
         rw [hd _ hsub (Finset.card_pos.mpr ⟨i,Finset.mem_insert_self _ _⟩),zero_mul]
-      simp only [show (fun S => c (insert i S)) = (fun S => c (insert i S)) from rfl]
       change avg (fun x => (f x)^4) + 6*avg (fun x => (f x)^2*(g x)^2) +
         avg (fun x => (g x)^4) ≤ (9:ℝ)^0*(a+b)^2
       have hh : b = 0 := by simp [b,hg0,av_const]
-      simp [hh,hg0,av_const] 
-      simpa [a,f] using hf4
+      simpa [hh,hg0,av_const,a,f] using hf4
     | succ r =>
       have hg : ∀ S ⊆ U,r<S.card → c (insert i S)=0 := by
         intro S hs h
@@ -229,7 +231,9 @@ private theorem root_derivative_bound (c : Finset I → ℝ) (d : ℕ) (hd : 1 �
       subpoly_flip i U hi c x,subpoly_flip i U hi _ x]
     change |(subpoly U c x + (if x i then -1 else 1)*g x -
       (subpoly U c x + (if flipBit i x i then -1 else 1)*g x))/2| = |g x|
-    cases h : x i <;> simp only [flipBit,ite_true,h,Bool.not_false,Bool.not_true,if_true,if_false] <;>
+    have hflip : flipBit i x i = !x i := by simp [flipBit]
+    rw [hflip]
+    cases h : x i <;> simp [h] <;>
       first | rw [show (subpoly U c x + -1*g x - (subpoly U c x + 1*g x))/2 = -g x by ring,abs_neg] | congr 1 <;> ring
   have hsum : (∑ S : Finset I with i ∈ S,(c S)^2) =
       ∑ S ∈ U.powerset,(c (insert i S))^2 := by
