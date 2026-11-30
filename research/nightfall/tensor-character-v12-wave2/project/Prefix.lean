@@ -52,7 +52,9 @@ theorem prefix_factor_match {B P K : Type*}
       _ = _ := dual_probe p D (fun j => d j*b j y) i (hd i)
   have htwo : ∀ z : ZMod 2, z = 0 ∨ z = 1 := by
     intro z
-    fin_cases z <;> decide
+    fin_cases z
+    · exact Or.inl rfl
+    · exact Or.inr rfl
   rcases htwo (c i) with hc | hc <;> rcases htwo (d i) with hdi | hdi
   · exact ⟨hc.trans hdi.symm, fun hn => False.elim (hn hc)⟩
   · exfalso
@@ -67,7 +69,7 @@ theorem prefix_factor_match {B P K : Type*}
     funext y
     simpa [hc,hdi] using hxy y
 
-theorem prefix_group_projection {B P K : Type*} [Fintype B]
+theorem prefix_group_projection {B P K : Type*} [Fintype B] [Fintype K] [DecidableEq K]
     (p : B → P → ZMod 2) (b : B → K → ZMod 2)
     (u : P → ZMod 2) (a v : K → ZMod 2) (c : B → ZMod 2)
     (hold : ∀ x, u x = ∑ j, c j*p j x)

@@ -51,7 +51,7 @@ theorem prefix_factor_match {B P K : Type*}
     (ha : a ≠ 0) (hb : ∀ j, b j ≠ 0) :
     ∀ i, c i = d i ∧ (c i ≠ 0 → a = b i) := by sorry
 
-theorem prefix_group_projection {B P K : Type*} [Fintype B]
+theorem prefix_group_projection {B P K : Type*} [Fintype B] [Fintype K] [DecidableEq K]
     (p : B → P → ZMod 2) (b : B → K → ZMod 2)
     (u : P → ZMod 2) (a v : K → ZMod 2) (c : B → ZMod 2)
     (hold : ∀ x, u x = ∑ j, c j*p j x)
