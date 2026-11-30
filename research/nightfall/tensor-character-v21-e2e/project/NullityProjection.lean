@@ -187,10 +187,13 @@ theorem retained_primitive (a : I → V) (S : Finset I)
     have hne : (S \ T).Nonempty := by
       apply Finset.nonempty_iff_ne_empty.mpr
       intro he
-      exact hn (Finset.eq_of_subset_of_card_le hsub (by
-        have hh := Finset.card_sdiff hsub
-        rw [he,Finset.card_empty] at hh
-        omega))
+      apply hn
+      apply Finset.Subset.antisymm hsub
+      intro i hi
+      by_contra hit
+      have hmem : i ∈ S \ T := Finset.mem_sdiff.mpr ⟨hi, hit⟩
+      rw [he] at hmem
+      exact Finset.notMem_empty i hmem
     have hsum := Finset.sum_sdiff (f := a) hsub
     have hz : (∑ i ∈ S \ T, a i) = 0 := by
       unfold frequency at hfreq
