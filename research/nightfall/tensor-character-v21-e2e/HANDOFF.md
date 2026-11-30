@@ -40,6 +40,32 @@ next push.** Read logs via `GET /repos/d3lefts/d3lefts/actions/jobs/{id}/logs`.
 | Cor 11 ingredients | `polynomial_loss_transfer` | LossTransfer |
 | Cor 3 ingredients | `quantum_acceptance_degree` (pure state, contraction gates, effect 0≤E≤I) | QuantumDegree |
 
+## Kernel-certified so far
+
+Run 46508224368 (`kernel-replay` job, `nightfall_source_replay.py`, leanchecker + named axiom
+audit, only propext/Classical.choice/Quot.sound): `direct_primitive_extension` (Theorem 1 in
+full), `tensor_norm_bound`, `abstract_norm_bound`, `canonical_expansion`, `Wt_small`, `Wt_poly`,
+`simulation_of_fiber`, `nonadaptive_simulation_general` (Theorem 2 with K_d),
+`degree_zero_simulation`.
+
+## Existing sources to reuse for the rest (do not re-prove)
+
+- Theorem 12 core: commits 577337430a, 533feded8a, 8b1f774b12 →
+  `research/nightfall/tensor-character-v12-robust-{geometry,product,list}/project/*.lean`
+  (heavy/light incidence, isolated product mode mass, code list cardinality, component count);
+  entropy/general-auxiliary Wyner: `research/nightfall/formalization/product_space/SynthesisWynerEntropy.lean`
+  (`wynerGen`, `wyner_general_lower_of_component_entropy`) + `Route1WynerGeneral.lean`.
+- Corollary 13: `research/nightfall/formalization/structural_information/PaperVITensorTerminal.lean`
+  (`code_exact_parameters`) and `SynthesisTensorDistance.lean` (`exact_distance`).
+- K_d^small exceptional case: commit a6c8b7dc90 →
+  `research/nightfall/tensor-character-v12-tail-rigidity/project/Solution.lean` (`full_rank_tail_rigidity`).
+- Corollary 3: `QuantumDegree.quantum_acceptance_degree` (already in this project). Plan: finite
+  ensemble `acceptance = ∑ w_k Re⟨run ψ_k, E run ψ_k⟩`; c := ∑ w_k • g_k (degree 2T, values in
+  [0,1]); apply `nonadaptive_simulation_general` with d = 2T; clip F (|clip F − a| ≤ |F − a| from
+  `clip_loss_le` + `sq_le_sq`).
+- Exponents: `Kbound ≤ (1 + (2d−1)·∑_u C(dQ^{2d−2},u))·L^{2d−2}` (Q ≥ 1), times `Wt_poly`
+  (d ≥ 3) or `Wt_small` (d ≤ 2) → `C·L^{2d−2+2(d−2)}`; d = 2T gives 8T − 6.
+
 ## Remaining obligations (in order)
 
 1. **Theorem 2 exponents.** `∃ C, ∀ L ≥ 1, Kbound L Q d · (2d²3^{d-1}W_d)² ≤ C L^{2d-2+2(d-2)}`
