@@ -129,7 +129,7 @@ theorem nullity_count (a : I → P → Binary) (S : Finset I) :
       _ = Fintype.card (Fin (nullity a S) → Binary) :=
         Fintype.card_congr b.equivFun.toEquiv
       _ = _ := by simp [Binary]
-  exact h.trans hcard
+  simpa only [Fintype.card_coe, nullityCount] using h.trans hcard
 
 theorem ker_mono (a : I → P → Binary) (S T : Finset I) (h : T ⊆ S) :
     supportedKer a T ≤ supportedKer a S := by
