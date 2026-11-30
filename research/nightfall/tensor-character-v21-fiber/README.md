@@ -1,0 +1,1 @@
+Instantiate the certified general fiber counting theorem on the actual binary pure-tensor source. Pull each circuit back to its finite subtype, apply exact certified circuit locality, transport varying-site counts, and count the nonzero factor alphabet exactly. The small-degree refinement remains a separate endpoint.

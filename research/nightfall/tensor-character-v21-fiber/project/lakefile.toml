@@ -1,0 +1,37 @@
+name = "NightfallTensorCharacterV21ActualFiber"
+version = "0.1.0"
+defaultTargets = ["ActualFiber"]
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "9d581dfff2e41de989072ea63abf3daf69311520"
+
+[[lean_lib]]
+name = "GeometryModels"
+
+[[lean_lib]]
+name = "Geometry"
+
+[[lean_lib]]
+name = "Connectivity"
+
+[[lean_lib]]
+name = "SourceGeometry"
+
+[[lean_lib]]
+name = "FiberModels"
+
+[[lean_lib]]
+name = "TensorMinimalZeroCircuit"
+
+[[lean_lib]]
+name = "TensorZeroCircuitDecomposition"
+
+[[lean_lib]]
+name = "TensorSymmetricDifferenceXor"
+
+[[lean_lib]]
+name = "FiberCount"
+
+[[lean_lib]]
+name = "ActualFiber"

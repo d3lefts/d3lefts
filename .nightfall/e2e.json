@@ -110,8 +110,7 @@
       "directory": "research/nightfall/tensor-character-v21-fiber",
       "inputs": [],
       "declarations": [
-        "Nightfall.TensorCharacterV21.primitive_fiber_bound",
-        "Nightfall.TensorCharacterV21.small_primitive_fiber_bound"
+        "Nightfall.TensorCharacterV21.primitive_fiber_bound"
       ],
       "legacy": []
     },
@@ -191,6 +190,15 @@
         "Nightfall.TensorCharacterV21.symbol_mobius_primitive_zero",
         "Nightfall.TensorCharacterV21.primitive_symbol_series_one",
         "Nightfall.TensorCharacterV21.primitive_symbol_log_zero"
+      ],
+      "legacy": []
+    },
+    {
+      "id": "small-fiber",
+      "directory": "research/nightfall/tensor-character-v21-small-fiber",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.small_primitive_fiber_bound"
       ],
       "legacy": []
     }
