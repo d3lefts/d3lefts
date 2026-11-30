@@ -1,0 +1,67 @@
+name: Shuffle eight exceptional records
+on:
+  pull_request:
+    branches: [nightfall/shuffle-pair-baselines]
+    paths:
+      - 'research/nightfall/formalization/shuffle/ShuffleExceptions.lean'
+      - 'research/nightfall/formalization/shuffle/exception_*'
+      - '.github/workflows/shuffle-exceptions-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exception:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        record: [20238, 39895, 39896, 46863, 60618, 67585, 67586, 87243, orbits]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install pinned Lean and untrusted certificate generator
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          python -m venv "$RUNNER_TEMP/ex-lp"
+          "$RUNNER_TEMP/ex-lp/bin/pip" install numpy scipy
+      - name: Materialize imports and check new exception theorems
+        run: |
+          set -euo pipefail
+          dir=research/nightfall/formalization/shuffle
+          export LEAN_PATH="$RUNNER_TEMP/ex-objects"
+          mkdir -p "$LEAN_PATH" ex-output/logs ex-output/modules
+          for mod in ShuffleCore ShuffleBoolean ShuffleGeometry ShuffleLower ShufflePair ShuffleExceptions; do
+            lean -o "$LEAN_PATH/$mod.olean" "$dir/$mod.lean" 2>&1 | tee "ex-output/logs/$mod.log"
+          done
+      - name: Generate and kernel-check exact record certificates
+        run: |
+          set -euo pipefail
+          dir=research/nightfall/formalization/shuffle
+          export LEAN_PATH="$RUNNER_TEMP/ex-objects"
+          if [ '${{ matrix.record }}' = orbits ]; then
+            "$RUNNER_TEMP/ex-lp/bin/python" "$dir/exception_duals.py" orbits ex-output/modules/ExOrbits.lean
+            lean ex-output/modules/ExOrbits.lean 2>&1 | tee ex-output/logs/orbits.log
+          else
+            "$RUNNER_TEMP/ex-lp/bin/python" "$dir/exception_duals.py" ${{ matrix.record }} ex-output/modules | tee ex-output/logs/generate.log
+            cd ex-output/modules
+            base=$(head -1 modules.txt)
+            last=$(tail -1 modules.txt)
+            lean -o "$LEAN_PATH/$base.olean" "$base.lean" 2>&1 | tee "../logs/$base.log"
+            sed '1d;$d' modules.txt | xargs -P 3 -I '{}' bash -c 'set -e; lean -o "$LEAN_PATH/$1.olean" "$1.lean" > "../logs/$1.log" 2>&1 || { cat "../logs/$1.log"; exit 1; }; echo "$1 verified"' _ '{}'
+            lean "$last.lean" 2>&1 | tee "../logs/$last.log"
+            cd ../..
+          fi
+          if grep -Er 'sorryAx|Lean\.ofReduceBool|_native|uses .sorry.' ex-output/logs; then exit 1; fi
+          sha256sum ex-output/modules/*.lean > ex-output/logs/source.sha256
+          git rev-parse HEAD > ex-output/logs/commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-exception-${{ matrix.record }}
+          path: ex-output/
