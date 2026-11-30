@@ -3,14 +3,15 @@
   "manuscript": "Tensor Character v2.1",
   "coverage_id": "tensor-character-v21",
   "manuscript_sha256": "e1b2093e46add80431cc022ba7f89568da1098e4f01840084b8cfaf2c9c23310",
-  "review_reference": "Author-side v2.1 source mapped by ChatGPT 2026-11-30; Gemini and Claude reviewed v2.0 analytic mathematics and editorial corrections, not Lean statement equivalence. Explicit missing endpoint names remain outstanding and must not be treated as certified.",
+  "review_reference": "Author-side v2.1 source mapped by ChatGPT 2026-11-30; Gemini and Claude reviewed v2.0 analytic mathematics and editorial corrections, not Lean statement equivalence. Explicit missing endpoint names remain outstanding and must not be treated as certified.; v2.1 model and Lemma 4 use the exact existing v1.2 arbitrary-family prefix_tensor_nonzero, prefix_tensor_unique and rank_connected_locality declarations (original source 958d737e33a16ffa49cd6cc2c131ca11ecec1552, run 46382173925) rather than duplicate aliases. New source covers character orthogonality/Walsh law and actual outside-factor partition.",
   "lean_source_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
   "obligations": [
     {
       "id": "model",
       "location": "§2: actual arbitrary restricted pure-tensor rows and independent-cube Walsh model, code law and uniform dual secret",
       "declarations": [
-        "Nightfall.TensorCharacterV21.actual_tensor_source",
+        "Nightfall.TensorCharacterV12.SourceGeometry.prefix_tensor_nonzero",
+        "Nightfall.TensorCharacterV12.SourceGeometry.prefix_tensor_unique",
         "Nightfall.TensorCharacterV21.actual_uniform_character_orthogonality",
         "Nightfall.TensorCharacterV21.actual_walsh_model"
       ]
@@ -19,7 +20,7 @@
       "id": "locality",
       "location": "Lemma 4: connected rank and number of varying tensor sites; actual block localization",
       "declarations": [
-        "Nightfall.TensorCharacterV21.actual_connected_locality",
+        "Nightfall.TensorCharacterV12.SourceGeometry.rank_connected_locality",
         "Nightfall.TensorCharacterV21.actual_localization_cover"
       ]
     },

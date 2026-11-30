@@ -29,7 +29,6 @@
       "directory": "research/nightfall/tensor-character-v21-model",
       "inputs": [],
       "declarations": [
-        "Nightfall.TensorCharacterV21.actual_tensor_source",
         "Nightfall.TensorCharacterV21.actual_uniform_character_orthogonality",
         "Nightfall.TensorCharacterV21.actual_walsh_model"
       ],
@@ -40,7 +39,6 @@
       "directory": "research/nightfall/tensor-character-v21-locality",
       "inputs": [],
       "declarations": [
-        "Nightfall.TensorCharacterV21.actual_connected_locality",
         "Nightfall.TensorCharacterV21.actual_localization_cover"
       ],
       "legacy": []
