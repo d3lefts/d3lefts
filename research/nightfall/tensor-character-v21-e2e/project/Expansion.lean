@@ -24,6 +24,7 @@ open Nightfall.TensorCharacterV21 (reduce reduce_best symbol symbolMobius symbol
   symbol_mobius_reconstruct symbol_log_partition)
 set_option maxHeartbeats 20000000
 noncomputable section
+attribute [local instance 10] Classical.propDecidable
 
 variable {I : Type*} [Fintype I] [LinearOrder I]
 
@@ -48,6 +49,7 @@ theorem symbolMobius_local {G : Type*} [AddCommGroup G] (p : I → G) (x y : I �
   unfold symbolMobius Nightfall.TensorCharacterV12.Wave2.mobius
   apply Finset.sum_congr rfl
   intro T hT
+  dsimp only
   rw [Nightfall.TensorCharacterV21.symbol_support p T x y
     (fun i hi => h i (Finset.mem_powerset.mp hT hi))]
 
@@ -312,6 +314,7 @@ theorem orderedPower_eq_zero_of_lt (a : Finset I → ℝ) (ha : a ∅ = 0) :
     · rw [hv, ha, zero_mul]
     · have hVU := Finset.mem_powerset.mp hV
       have hpos : 0 < V.card := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hv)
+      have hle := Finset.card_le_card hVU
       have hlt : (U \ V).card < k := by
         rw [Finset.card_sdiff_of_subset hVU]
         omega
@@ -355,10 +358,8 @@ theorem canonical_expansion {G : Type*} [AddCommGroup G] (p : I → G) (c : Coef
   congr 1
   have he := orderedPower_tuple (fun V => ellC p V x)
     (fun U => ambientEval x (selector U c)) k
-  rw [he]
-  apply Finset.sum_congr rfl
-  intro V _
-  rw [sel_eval]
+  simp_rw [sel_eval]
+  exact he
 
 end
 end Nightfall.TC21
