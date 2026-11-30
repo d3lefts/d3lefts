@@ -1,0 +1,26 @@
+name = "NightfallTensorCharacterWave2"
+version = "0.1.0"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "9d581dfff2e41de989072ea63abf3daf69311520"
+
+[[lean_lib]]
+name = "Models"
+
+[[lean_lib]]
+name = "Mobius"
+
+[[lean_lib]]
+name = "Color"
+
+[[lean_lib]]
+name = "Prefix"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

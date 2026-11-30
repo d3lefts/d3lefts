@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Nightfall.TensorCharacterV12.Wave2.sum_powerset_insert_eq",
+    "Nightfall.TensorCharacterV12.Wave2.mobius_insert",
+    "Nightfall.TensorCharacterV12.Wave2.mobius_reconstruct",
+    "Nightfall.TensorCharacterV12.Wave2.colorings_mem",
+    "Nightfall.TensorCharacterV12.Wave2.colorings_card",
+    "Nightfall.TensorCharacterV12.Wave2.disjoint_prescription",
+    "Nightfall.TensorCharacterV12.Wave2.signed_color_sum",
+    "Nightfall.TensorCharacterV12.Wave2.dual_probe",
+    "Nightfall.TensorCharacterV12.Wave2.prefix_factor_match",
+    "Nightfall.TensorCharacterV12.Wave2.prefix_group_projection"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
