@@ -103,7 +103,7 @@ class API:
             return json.load(response)
 
     def logs(self, job):
-        return subprocess.check_output(["gh", "api", f"/repos/{self.repo}/actions/jobs/{job}/logs"], text=True)
+        return subprocess.check_output(["gh", "api", "--allow-escape-sequences", f"/repos/{self.repo}/actions/jobs/{job}/logs"], text=True)
 
     def jobs(self, run):
         jobs = []
