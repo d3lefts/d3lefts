@@ -584,7 +584,8 @@ try{
     assert.equal(await page.locator(".nf-experience-archive .hero-actions a").count(),2,"Active research offers direct theorem sources");
     assert.equal(await page.locator(".nf-experience-archive .hero-actions a").first().isVisible(),true,"Active research is visible in its own document");
     assert.equal(await page.locator(".nf-experience-underbelly").count(),0,"No duplicate theme fragments in NULL FIELD");
-    assert.equal(await page.locator(".flagship-context").count(),5,"Visible principal influence summary plus four scoped supporting research explanations");
+    assert.equal(await page.locator("main > section").count(),6,"Compact front door");
+    assert.equal(await page.locator(".flagship-context").count(),0,"Detailed evidence is not duplicated on the compact home");
     await page.locator(".nf-theme-toggle").click();
     await page.waitForURL("**/new-moon.html");
     assert.equal(await page.locator("html").getAttribute("data-nf-experience"),"moon","Toggle opens a separate New Moon document");
@@ -595,6 +596,8 @@ try{
     await page.locator(".nf-theme-toggle").click();
     await page.waitForURL("**/index.html");
 
+    await page.locator('a[href="research-overview.html#flagships"]').click();
+    assert.equal(await page.locator(".flagship-context").count(),5,"Preserved five scoped supporting research explanations");
     assert.match(await page.locator(".flagship-context").first().innerText(),/lower bound|dimension|influence/i,"Active influence evidence interpreted");
     await page.goto(origin+"research.html",{waitUntil:"load"});
     assert.match(await page.locator(".archive-coverage").innerText(),/40 research records.*Eleven detailed claim passports.*Five separately approved finite findings/s,"Library explains record hierarchy");
