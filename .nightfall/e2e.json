@@ -178,6 +178,21 @@
         "Nightfall.TensorCharacterV21.general_localization_simulation"
       ],
       "legacy": []
+    },
+    {
+      "id": "actual-symbol-log-support",
+      "directory": "research/nightfall/tensor-character-v21-symbol-log-support",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.symbol_mobius_factor",
+        "Nightfall.TensorCharacterV21.symbol_mobius_empty",
+        "Nightfall.TensorCharacterV21.symbol_mobius_norm",
+        "Nightfall.TensorCharacterV21.symbol_log_disconnected_zero",
+        "Nightfall.TensorCharacterV21.symbol_mobius_primitive_zero",
+        "Nightfall.TensorCharacterV21.primitive_symbol_series_one",
+        "Nightfall.TensorCharacterV21.primitive_symbol_log_zero"
+      ],
+      "legacy": []
     }
   ]
 }

@@ -61,7 +61,13 @@
       "declarations": [
         "Nightfall.TensorCharacterV21.symbol_log_disconnected_zero",
         "Nightfall.TensorCharacterV21.symbol_log_small_zero",
-        "Nightfall.TensorCharacterV21.symbol_log_norm_bound"
+        "Nightfall.TensorCharacterV21.symbol_log_norm_bound",
+        "Nightfall.TensorCharacterV21.symbol_mobius_factor",
+        "Nightfall.TensorCharacterV21.symbol_mobius_empty",
+        "Nightfall.TensorCharacterV21.symbol_mobius_norm",
+        "Nightfall.TensorCharacterV21.symbol_mobius_primitive_zero",
+        "Nightfall.TensorCharacterV21.primitive_symbol_series_one",
+        "Nightfall.TensorCharacterV21.primitive_symbol_log_zero"
       ]
     },
     {
@@ -702,6 +708,105 @@
         "Nightfall.TensorCharacterV12.RobustProduct.mode_gap_update",
         "Nightfall.TensorCharacterV12.RobustProduct.product_mode_bound",
         "Nightfall.TensorCharacterV12.RobustProduct.isolated_product_mass"
+      ]
+    },
+    {
+      "unit": "direct-canonical-reduction",
+      "run": 46392008181,
+      "job": 141758356513,
+      "name": "certification / certify direct-canonical-reduction",
+      "step": "Replay",
+      "source_commit": "3bd4de4563a262faffb8cad20e5f95cd077ee836",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "declarations": [
+        "Nightfall.TensorCharacterV21.reduce_best",
+        "Nightfall.TensorCharacterV21.reduce_primitive",
+        "Nightfall.TensorCharacterV21.reduce_fixed",
+        "Nightfall.TensorCharacterV21.reduce_idempotent",
+        "Nightfall.TensorCharacterV21.feasible_split",
+        "Nightfall.TensorCharacterV21.reduce_direct_sum",
+        "Nightfall.TensorCharacterV21.direct_exponent",
+        "Nightfall.TensorCharacterV21.quantum_exponent",
+        "Nightfall.TensorCharacterV21.direct_exponent_table",
+        "Nightfall.TensorCharacterV21.symbol_support",
+        "Nightfall.TensorCharacterV21.symbol_frequency_zero",
+        "Nightfall.TensorCharacterV21.symbol_factor"
+      ]
+    },
+    {
+      "unit": "locality",
+      "run": 46390805777,
+      "job": 141752874059,
+      "name": "certification / certify locality",
+      "step": "Replay",
+      "source_commit": "aac2b1c6e4ca351fd2d9d4c058628f584458d48c",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "declarations": [
+        "Nightfall.TensorCharacterV21.actual_localization_cover"
+      ]
+    },
+    {
+      "unit": "block-sum",
+      "run": 46390805777,
+      "job": 141752874202,
+      "name": "certification / certify block-sum",
+      "step": "Replay",
+      "source_commit": "aac2b1c6e4ca351fd2d9d4c058628f584458d48c",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "declarations": [
+        "Nightfall.TensorCharacterV21.actual_signed_block_bound"
+      ]
+    },
+    {
+      "unit": "direct-operator",
+      "run": 46390954174,
+      "job": 141755152539,
+      "name": "certification / certify direct-operator",
+      "step": "Replay",
+      "source_commit": "61e1f39648dcc5c16985e3fcadb55119eb5a1ef9",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "declarations": [
+        "Nightfall.TensorCharacterV21.direct_operator_identity",
+        "Nightfall.TensorCharacterV21.local_operator_norm",
+        "Nightfall.TensorCharacterV21.local_operator_degree",
+        "Nightfall.TensorCharacterV21.local_operator_disjoint"
+      ]
+    },
+    {
+      "unit": "transfer",
+      "run": 46461226427,
+      "job": 141998318250,
+      "name": "certification / certify transfer",
+      "step": "Replay",
+      "source_commit": "c9284453378a3cc57e456e27461f2d91de599ca4",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "declarations": [
+        "Nightfall.TensorCharacterV21.polynomial_loss_transfer"
+      ]
+    },
+    {
+      "unit": "model",
+      "run": 46464478155,
+      "job": 142014964465,
+      "name": "certification / certify model",
+      "step": "Replay",
+      "source_commit": "6c828c8582669024ffa7dda26e163fd37b10384d",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "declarations": [
+        "Nightfall.TensorCharacterV21.actual_uniform_character_orthogonality",
+        "Nightfall.TensorCharacterV21.actual_walsh_model"
+      ]
+    },
+    {
+      "unit": "symbol-mobius",
+      "run": 46467093087,
+      "job": 142019032220,
+      "name": "certification / certify symbol-mobius",
+      "step": "Replay",
+      "source_commit": "d3d76ba00476f642647180d5aa072bca3d9d4a5b",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "declarations": [
+        "Nightfall.TensorCharacterV21.symbol_mobius_reconstruct"
       ]
     }
   ]
