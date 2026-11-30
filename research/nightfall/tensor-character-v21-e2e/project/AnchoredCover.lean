@@ -111,9 +111,9 @@ theorem anchored_cover_aux {I J A G : Type*} [DecidableEq I] [Fintype J] [Decida
       let V := varying f E
       have hvar : varying f C⊆V := by
         intro j hj
-        obtain ⟨_,a,ha,b,hb,hn⟩ := Finset.mem_filter.mp hj
-        exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,a,(Finset.mem_inter.mp ha).1,
-          b,(Finset.mem_inter.mp hb).1,hn⟩
+        obtain ⟨a,ha,b,hb,hn⟩ := (Nightfall.TensorCharacterV21.mem_varying_iff f C j).mp hj
+        exact (Nightfall.TensorCharacterV21.mem_varying_iff f E j).mpr
+          ⟨a,(Finset.mem_inter.mp ha).1,b,(Finset.mem_inter.mp hb).1,hn⟩
       have hF' : anchors f (insert C P)=varying f C ∪ anchors f P := by
         simp [anchors,Finset.biUnion_insert]
       have hFsub : anchors f (insert C P) ⊆ V∪S := by
@@ -161,8 +161,8 @@ theorem anchored_cover_aux {I J A G : Type*} [DecidableEq I] [Fintype J] [Decida
           intro j hj
           by_contra hn
           apply hj
-          exact Finset.mem_union.mpr (Or.inl (Finset.mem_filter.mpr
-            ⟨Finset.mem_univ _,a,haE,b,hbE,hn⟩))
+          exact Finset.mem_union.mpr (Or.inl ((Nightfall.TensorCharacterV21.mem_varying_iff f E j).mpr
+            ⟨a,haE,b,hbE,hn⟩))
         · obtain ⟨b,hb,h⟩ := hmatch a (Finset.mem_inter.mpr
             ⟨Finset.mem_sdiff.mpr ⟨haD,haE⟩,haU⟩)
           refine ⟨b,Finset.mem_inter.mpr ⟨Finset.sdiff_subset

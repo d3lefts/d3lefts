@@ -83,8 +83,9 @@ theorem tensor_loss_transfer_of_fiber {I K : Type*} [Fintype I] [LinearOrder I]
     unfold risk
     change (∑ x, tensorLaw (prefixTensor f L) x *
       (ambientEval x c - ambientEval x a)^2) ≤ r
-    rw [tensorLaw_expect]
-    exact (div_le_iff₀ (by positivity)).mpr (by simpa [mul_comm] using hR)
+    rw [tensorLaw_expect (prefixTensor f L) (fun x => (ambientEval x c - ambientEval x a)^2)]
+    have hN : 0 < (Fintype.card (Coord K L → F2) : ℝ) := by positivity
+    exact (div_le_iff₀ hN).mpr (by simpa [mul_comm] using hR)
   have hW : 0 ≤ Wt d (Qn K) L :=
     (show (0:ℝ) ≤ 1 by norm_num).trans (Wabs_ge_one _ _ (Aop_nonneg d (Qn K) L))
   have h := polynomial_loss_transfer mu nu (fun x => ambientEval x c)

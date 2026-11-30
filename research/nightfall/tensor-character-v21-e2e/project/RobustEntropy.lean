@@ -40,9 +40,9 @@ theorem submass_entropy {X : Type*} [Fintype X] [DecidableEq X]
         rw [one_div,Real.log_inv]
         ring
       rw [hlog]
-      field_simp
+      field_simp <;> ring
     rw [hleft,hright] at hs
-    exact hs.trans (add_le_add_left
+    exact hs.trans (add_le_add_right
       (mul_le_mul_of_nonneg_left (Real.log_le_log hM hc) ha) _)
   · have he : S = ∅ := Finset.not_nonempty_iff_eq_empty.mp hS
     simp [he,Real.negMulLog_zero]
@@ -124,7 +124,9 @@ theorem channel_information_le (w : W → ℝ) (p : W → Z → ℝ) (k : Z → 
   have hq : ∀ j x z,0 ≤ q j x z := by
     intro j x z
     unfold q
-    split_ifs <;> positivity
+    split_ifs
+    · positivity
+    · exact div_nonneg (mul_nonneg (hp j z) (hk z x)) (hv j x)
   have hN : (Fintype.card Z:ℝ) ≠ 0 := by positivity
   have hq1 : ∀ j x,∑ z,q j x z = 1 := by
     intro j x

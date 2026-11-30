@@ -163,7 +163,7 @@ theorem actual_anchored_circuit_sites {I K : Type*} [Fintype I] [DecidableEq I]
     funext x
     obtain ⟨y,rfl⟩ := coordAssignment_surj L x
     simp only [Finset.sum_apply,Pi.zero_apply,hfull]
-    rw [← Finset.sum_coe_sort]
+    rw [Finset.sum_coe_sort]
     exact congrFun hE.2.1 y
   have hproper (S : Finset E) (hS : S.Nonempty) (hS' : S≠univ) :
       (∑ i ∈ S,tensorOn a univ i)≠0 := by
