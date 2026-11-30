@@ -84,6 +84,11 @@ theorem component_list_mass (C : Finset (I → Bool)) (E : (K → A) → I → B
         (fun x _ _ => mul_nonneg (hp z) (hk z x))
   have hs := Finset.sum_le_sum (s := (univ : Finset (K → A))) (fun z _ => hpoint z)
   rw [Finset.sum_add_distrib,Finset.sum_comm,← Finset.sum_filter] at hs
+  have hB : B = univ.filter (fun z => z ∈ validTuples C E R t ∧ ∃ i ∉ H,z i ≠ m i) := by
+    ext z
+    simp [B]
+  change _ ≤ (∑ x ∈ S,∑ z,p z*k z x)+∑ z ∈ B,p z
+  rw [hB]
   simpa [S,B] using hs
 
 end Geometry
@@ -138,11 +143,21 @@ theorem robust_mixture_lists (C : Finset (I → Bool)) (D t b r : ℕ) (ht : 2*t
     exact ((list_mem C E R H (m j) t x).mp hx).1
   have hvalid : 1-eta ≤ ∑ z ∈ V,ν z := by
     apply hs.trans
-    rw [Finset.sum_filter]
-    apply Finset.sum_le_sum
-    intro z _
-    have hv := mul_le_mul_of_nonneg_left (goodWords_mass_le_valid C E R t k hk hk1 z) (hν z)
-    by_cases hz : z∈V <;> simpa [V,hz] using hv
+    calc
+      _ ≤ ∑ z, if z∈V then ν z else 0 := by
+        apply Finset.sum_le_sum
+        intro z _
+        have hv := mul_le_mul_of_nonneg_left (goodWords_mass_le_valid C E R t k hk hk1 z) (hν z)
+        by_cases hz : z∈V
+        · have hz' : z ∈ validTuples C E R t := hz
+          simpa [hz,hz'] using hv
+        · have hz' : z ∉ validTuples C E R t := hz
+          simpa [hz,hz'] using hv
+      _ = ∑ z ∈ V,ν z := by
+        rw [← Finset.sum_filter]
+        congr 1
+        ext z
+        simp
   have hinvalid : (∑ z ∈ univ \ V,ν z)≤eta := by
     have hh := Finset.sum_sdiff (f := ν) (Finset.subset_univ V)
     linarith
@@ -211,10 +226,14 @@ theorem robust_mixture_information (C : Finset (I → Bool)) (hC : 2≤C.card)
   let v : W → (I → Bool) → ℝ := fun j x => ∑ z,prodMass (p j) z*k z x
   let a : W → ℝ := fun j => ∑ x ∈ S j,v j x
   have hΛ : 1≤Λ := by
-    dsimp [Λ,Λn]
-    exact_mod_cast (le_min (by omega : 1≤C.card) (by positivity : 1≤(2:ℕ)^(r*(heavy L D t).card)))
+    have hp : 0 < (2:ℕ)^(r*(heavy L D t).card) := by positivity
+    have hn : 1≤Λn := le_min (by omega) (by omega)
+    change (1:ℝ) ≤ (Λn:ℝ)
+    exact_mod_cast hn
   have hM : 1≤(C.card:ℝ) := by exact_mod_cast (show 1≤C.card by omega)
-  have hΛM : Λ≤(C.card:ℝ) := by exact_mod_cast (min_le_left C.card (2^(r*(heavy L D t).card)))
+  have hΛM : Λ≤(C.card:ℝ) := by
+    change (Λn:ℝ) ≤ (C.card:ℝ)
+    exact_mod_cast (show Λn ≤ C.card from min_le_left _ _)
   have hpos : ∀ j z,0≤prodMass (p j) z := fun j z =>
     Finset.prod_nonneg fun i _ => hp j i (z i)
   have hv : ∀ j x,0≤v j x := fun j x =>
@@ -248,7 +267,9 @@ theorem robust_mixture_information (C : Finset (I → Bool)) (hC : 2≤C.card)
   have hentropy (j : W) :
       H (v j) ≤ Real.log 2+a j*Real.log Λ+(1-a j)*Real.log (C.card:ℝ) :=
     list_entropy C (S j) (hS j) (v j) (hv j) (hv1 j) (hvs j) Λ hΛ hM
-      (by exact_mod_cast hcard j)
+      (by
+        change ((S j).card:ℝ) ≤ (Λn:ℝ)
+        exact_mod_cast hcard j)
   have havg := Finset.sum_le_sum (s := (univ : Finset W)) (fun j _ =>
     mul_le_mul_of_nonneg_left (hentropy j) (hw j))
   have ha : 1-2*eta≤∑ j,w j*a j := hmass
@@ -261,8 +282,10 @@ theorem robust_mixture_information (C : Finset (I → Bool)) (hC : 2≤C.card)
       _ ≤ ∑ j,w j*(Real.log 2+a j*Real.log Λ+(1-a j)*Real.log (C.card:ℝ)) := havg
       _ = _ := by
         simp only [mul_add,sub_mul,mul_sub,mul_one,Finset.sum_add_distrib,Finset.sum_sub_distrib]
-        rw [← Finset.sum_mul,hw1,one_mul]
-        rw [← Finset.sum_mul,← Finset.sum_mul]
+        simp only [one_mul]
+        simp_rw [← mul_assoc]
+        simp_rw [← Finset.sum_mul]
+        rw [hw1]
         ring
   have hdp := channel_information_le w (fun j => prodMass (p j)) k hw hpos hk hk1
   have he : (fun z => ∑ j,w j*prodMass (p j) z)=ν := funext (fun z => (hmix z).symm)
@@ -277,10 +300,11 @@ theorem robust_mixture_information (C : Finset (I → Bool)) (hC : 2≤C.card)
     (fun j x => w j*v j x) (fun j x => mul_nonneg (hw j) (hv j x))
     (fun x hx => by rw [hmixX,if_pos hx]) hS Λn hcard eta
     (by simpa only [← Finset.mul_sum] using hmass)
-  change max 0 ((1-2*eta)*(Real.log (C.card:ℝ)-Real.log Λ)-Real.log 2) ≤
+  have hout : max 0 ((1-2*eta)*(Real.log (C.card:ℝ)-Real.log Λ)-Real.log 2) ≤
     H ν-∑ j,w j*H (prodMass (p j)) ∧
-    (1-2*eta)*(C.card:ℝ)≤(Fintype.card W:ℝ)*Λ
-  exact ⟨max_le (by linarith) (by linarith),hcnt⟩
+    (1-2*eta)*(C.card:ℝ)≤(Fintype.card W:ℝ)*Λ :=
+    ⟨max_le (by linarith) (by linarith),hcnt⟩
+  simpa only [Λ,Λn,Nat.cast_min] using hout
 
 end Mixture
 end

@@ -24,7 +24,7 @@ theorem general_localization_simulation (g : I → P → F2)
     (hfib : ∀ z,(primitiveFiber g d z).card≤Kf)
     (c : Coeff I) (hc : Degree c d) (hbd : Bounded c 1)
     (ε δ : ℝ) (hε : 0<ε) (hδ : 0<δ) :
-    ∃ J : Finset I,J.card≤min (Fintype.card I)
+    ∃ J : Finset I,J.card≤ min (Fintype.card I)
       ⌊(Kf:ℝ)*(2*(d:ℝ)^2*3^(d-1)*Wabs d Aconst)^2/(ε^2*δ)⌋₊ ∧
       ∃ F : (J → Bool) → ℝ,
         ((univ.filter (fun s : P → F2 =>

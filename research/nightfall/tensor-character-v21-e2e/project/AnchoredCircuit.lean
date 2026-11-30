@@ -1,4 +1,5 @@
 import AnchoredGeometry
+import Model
 
 namespace Nightfall.TC21
 open Finset
@@ -112,7 +113,7 @@ theorem anchored_independent (f : I → J → K → F2) (B : Finset I)
     exact (Finset.prod_sdiff (s₁ := F) (s₂ := univ)
       (f := fun k => f i.val k (x k)) (Finset.subset_univ F)).symm
   calc
-    _ = (∑ i : B, c i*tensorOn f F i.val x)*(∏ k ∈ univ \\ F,f b k (x k)) := by
+    _ = (∑ i : B, c i*tensorOn f F i.val x)*(∏ k ∈ univ \ F,f b k (x k)) := by
       rw [Finset.sum_mul]
       apply Finset.sum_congr rfl
       intro i _

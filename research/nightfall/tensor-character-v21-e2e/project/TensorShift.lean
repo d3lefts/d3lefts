@@ -24,7 +24,7 @@ theorem tensorLaw_nonneg {I P : Type*} [Fintype P] (g : I → P → F2) (x : I �
   intro s _
   split_ifs <;> positivity
 
-theorem tensorLaw_expect {I P : Type*} [Fintype I] [Fintype P]
+theorem tensorLaw_expect {I P : Type*} [Fintype I] [DecidableEq I] [Fintype P] [DecidableEq P]
     (g : I → P → F2) (h : (I → Bool) → ℝ) :
     (∑ x, tensorLaw g x * h x) =
       (∑ s : P → F2, h (secretSigns g s)) / (Fintype.card (P → F2) : ℝ) := by
@@ -40,7 +40,7 @@ theorem tensorLaw_expect {I P : Type*} [Fintype I] [Fintype P]
     simp [Ne.symm hx]
   · simp
 
-theorem tensorLaw_total {I P : Type*} [Fintype I] [Fintype P] (g : I → P → F2) :
+theorem tensorLaw_total {I P : Type*} [Fintype I] [DecidableEq I] [Fintype P] [DecidableEq P] (g : I → P → F2) :
     ∑ x, tensorLaw g x = 1 := by
   classical
   have h := tensorLaw_expect g (fun _ => (1:ℝ))
