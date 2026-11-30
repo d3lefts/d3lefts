@@ -36,6 +36,10 @@ def nullity (a : I → V) (S : Finset I) : ℕ :=
 
 def primitive (a : I → V) (S : Finset I) : Prop := nullity a S = 0
 
+instance primitiveDecidable (a : I → V) (S : Finset I) : Decidable (primitive a S) := by
+  unfold primitive
+  infer_instance
+
 def character (s : V →ₗ[ZMod 2] ZMod 2) (v : V) : ℝ :=
   if s v = 0 then 1 else -1
 
