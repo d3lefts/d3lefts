@@ -77,7 +77,35 @@ try{
     await page.setViewportSize({width:390,height:844});
     const box=await primary.boundingBox();
     assert.ok(box&&box.y+box.height<=844,"Mobile primary CTA is visible in the first viewport");
+    const spectrum=await page.evaluate(()=>{
+      const q=s=>document.querySelector(s),color=s=>getComputedStyle(q(s)).color;
+      const contrast=(fg,bg)=>{
+        const l=s=>{const a=s.match(/[\d.]+/g).slice(0,3).map(Number).map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4});return .2126*a[0]+.7152*a[1]+.0722*a[2]};
+        return (Math.max(l(fg),l(bg))+.05)/(Math.min(l(fg),l(bg))+.05);
+      };
+      const colors={section:color("#flagships > .nf-pub-kicker"),heading:color("#research-programs h2"),odd:color("#research-programs article:nth-child(3) .nf-pub-kicker"),even:color("#research-programs article:nth-child(4) .nf-pub-kicker"),body:color("#research-programs article:nth-child(3) p:not(.nf-pub-kicker)"),link:color("#research-programs article:nth-child(3) a"),hero:color(".nf-quiet-kicker")};
+      return {colors,contrast:Object.values(colors).map(c=>contrast(c,"rgb(33, 30, 40)")),
+        wash:getComputedStyle(q("#research-programs"),"::before").backgroundImage,
+        featured:getComputedStyle(q(".nf-featured-grid article")).backgroundImage,
+        underline:getComputedStyle(q("#research-programs article a")).textDecorationColor,
+        overflow:document.documentElement.scrollWidth-innerWidth};
+    });
+    assert.equal(spectrum.colors.section,"rgb(228, 106, 132)","Original cherry accents restored");
+    assert.equal(spectrum.colors.heading,"rgb(177, 185, 219)","Research heading uses diffraction lilac");
+    assert.equal(spectrum.colors.odd,"rgb(228, 106, 132)","Warm program accent");
+    assert.equal(spectrum.colors.even,"rgb(177, 185, 219)","Cool program accent");
+    assert.equal(spectrum.colors.body,"rgb(201, 210, 217)","Soft silver reading text");
+    assert.equal(spectrum.colors.link,"rgb(201, 150, 166)","Blush contextual links");
+    assert.equal(spectrum.colors.hero,"rgb(228, 106, 132)");
+    assert.ok(spectrum.contrast.every(c=>c>=4.5),"Text contrast against conservative raised-plum background");
+    assert.match(spectrum.wash,/radial-gradient/);
+    assert.match(spectrum.featured,/linear-gradient/);
+    assert.equal(spectrum.underline,"rgb(228, 106, 132)");
+    assert.ok(spectrum.overflow<=3,"No mobile overflow");
     await screenshot("01-mobile-quiet-hero.png");
+    await page.locator("#research-programs article:nth-child(3)").scrollIntoViewIfNeeded();
+    await screenshot("01-mobile-restored-palette.png");
+    await page.evaluate(()=>window.scrollTo(0,0));
     if(desktopViewport) await page.setViewportSize(desktopViewport);
     await screenshot("01-desktop-home.png");
     await page.locator(".nf-theme-toggle").click();

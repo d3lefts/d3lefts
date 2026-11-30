@@ -95,13 +95,26 @@ try{
           ledger:document.querySelectorAll(".moon-ledger-row").length,
           archive:!!document.querySelector("#flagships"),
           route:document.documentElement.getAttribute("data-nf-experience"),
-          art:getComputedStyle(document.querySelector(".moon-disc")).backgroundImage
+          art:getComputedStyle(document.querySelector(".moon-disc")).backgroundImage,
+          crater:getComputedStyle(document.querySelector(".moon-disc"),"::before").backgroundImage,
+          skyPosition:getComputedStyle(document.querySelector(".moon-sky")).position,
+          skyPointer:getComputedStyle(document.querySelector(".moon-sky")).pointerEvents,
+          skyMask:getComputedStyle(document.querySelector(".moon-sky")).maskImage,
+          discShadow:getComputedStyle(document.querySelector(".moon-disc")).boxShadow
         }));
         assert.equal(accents.route,"moon","Night home is its own document");
         assert.ok(accents.sky&&accents.disc,"Distinct moonlit hero artwork is present");
         assert.equal(accents.ledger,5,"Five source-scoped open investigations, including product-space review, are visible");
         assert.equal(accents.archive,false,"Night page does not re-use archive card structure");
         assert.match(accents.art,/gradient/i,"Moonlight uses local CSS artwork");
+        assert.match(accents.art,/rgb\(4, 6, 11\)/,"Dark new-moon disc replaces the bright full-moon illustration");
+        assert.equal(accents.crater,"none","No cartoon crater circles");
+        assert.match(accents.discShadow,/226, 210, 140/,"Restrained lunar-gold rim");
+        assert.equal(accents.skyPointer,"none","Decorative sky cannot intercept links");
+        if(width===390){
+          assert.equal(accents.skyPosition,"absolute","No separate artwork block on mobile");
+          assert.match(accents.skyMask,/linear-gradient/,"Atmosphere fades behind content");
+        }
       }
     }else assert.equal(summary.golden,"#e46a84",p+" NULL FIELD cherry signal is primary");
    }
