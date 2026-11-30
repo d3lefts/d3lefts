@@ -1,0 +1,3 @@
+Synthetic acceptance fixture (not a research publication).
+For each natural number n, (n + 0) + 0 = n by the right identity of addition.
+For each natural number n, n + 1 > n by successor monotonicity.

@@ -1,0 +1,38 @@
+{
+  "schema": "nightfall-manuscript-coverage/v1",
+  "manuscript": "Synthetic compiler acceptance fixture (not research)",
+  "coverage_id": "compiler-acceptance-20261130",
+  "manuscript_sha256": "cb20e1e73bf6726cadf747a6af521a7253b114dcd32c30d7fe92dbb989371a90",
+  "review_reference": "Synthetic two elementary identities for integration testing only; no external review or publication claimed.",
+  "obligations": [
+    {
+      "id": "identity",
+      "location": "Line 2",
+      "declarations": [
+        "Nightfall.CompilerSmoke.result"
+      ]
+    },
+    {
+      "id": "successor",
+      "location": "Line 3",
+      "declarations": [
+        "Nightfall.CompilerSmoke.repaired"
+      ]
+    }
+  ],
+  "replay_units": [
+    {
+      "id": "acceptance",
+      "directory": "research/nightfall/compiler-smoke",
+      "modules": [
+        "SmokeTerminal",
+        "SmokeRepair"
+      ],
+      "declarations": [
+        "Nightfall.CompilerSmoke.result",
+        "Nightfall.CompilerSmoke.repaired"
+      ],
+      "inputs": []
+    }
+  ]
+}
