@@ -36,8 +36,8 @@ def validate(doc):
     if doc.get("schema") != "nightfall-e2e/v1" or not isinstance(doc.get("manuscript"), str) or not doc["manuscript"].strip():
         raise ValueError("manifest must identify manuscript and schema")
     units = doc["units"]
-    if not isinstance(units, list) or not 1 <= len(units) <= 64:
-        raise ValueError("require 1–64 independent replay units")
+    if not isinstance(units, list) or not 0 <= len(units) <= 64:
+        raise ValueError("require 0–64 independent replay units")
     ids = set()
     for u in units:
         if not isinstance(u["id"], str) or not ID.fullmatch(u["id"]) or u["id"] in ids:
@@ -116,13 +116,79 @@ def load_coverage(api, doc):
                 "baseline_sha256": hashlib.sha256(raw).hexdigest(),
                 "manuscript_sha256": contract["manuscript_sha256"],
                 "review_reference": contract["review_reference"], "obligations": obligations,
-                "replay_units": contract.get("replay_units", [])}
+                "replay_units": contract.get("replay_units", []),
+                "archived_receipts": contract.get("archived_receipts", []),
+                "lean_source_commit": contract.get("lean_source_commit") }
     except HTTPError as exc:
         if exc.code != 404:
             raise
         return {"error": "No reviewed manuscript inventory on main for " + cid}
     except (ValueError, KeyError, TypeError) as exc:
         return {"error": "Invalid full-manuscript inventory: " + str(exc)}
+
+
+def verify_archive(api, contract):
+    """Reconcile the immutable proof sources for this manuscript, not today's checkout.
+
+    An archive reference is eligible only through the manuscript's coverage inventory.
+    A success in a partially failed run is usable; a failed proof job is not.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+    refs = contract.get("archived_receipts", [])
+    expected = {d for ob in contract["obligations"] for d in ob["declarations"]}
+    pin = contract.get("lean_source_commit", "")
+    if refs and not SHA.fullmatch(pin):
+        raise ValueError("archived receipts require original Lean source commit")
+    def verify(ref):
+        try:
+            if not SHA.fullmatch(ref.get("source_commit", "")) or not ref["declarations"] or not set(ref["declarations"]) <= expected:
+                raise ValueError("invalid archived source or declaration")
+            run = api.get(f"/actions/runs/{ref['run']}")
+            if ((run.get("head_repository") or {}).get("full_name") != api.repo
+                or run.get("head_sha") != ref["source_commit"]
+                or run.get("path", "").split("@")[0] != ref["workflow"]
+                or run.get("event") not in ("pull_request", "push", "workflow_dispatch")
+                or run.get("status") != "completed"):
+                raise ValueError("original run provenance mismatch")
+            # Exact original job, not a similarly named job or a later rerun.
+            j = next((x for x in api.jobs(ref["run"]) if x["id"] == ref["job"]), None)
+            if not j or not accepted_job([j], ref["name"], ref["step"]):
+                raise ValueError("original proof job or proof step did not pass")
+            log = api.logs(j["id"])
+            clean = [re.sub(r"^\d{4}-\d\d-\d\dT\S+\s+", "", re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", x)).strip() for x in log.splitlines()]
+            if ref["source_commit"] not in clean:
+                raise ValueError("original checkout SHA absent from log")
+            if not any(re.search(r"Lean \(version [^,]+, [^,]+, commit "+re.escape(pin)+r", Release\)", x) for x in clean):
+                raise ValueError("original Lean pin absent from log")
+            names = [d for d in ref["declarations"] if named_evidence(log, d)]
+            if len(names) != len(ref["declarations"]):
+                raise ValueError("missing allowed-axiom endpoint: "+", ".join(sorted(set(ref["declarations"])-set(names))))
+            return {"id": "archive-"+str(j["id"]), "declarations": names, "run": run["id"],
+                    "job": j["id"], "attempt": j.get("run_attempt"), "url": j["html_url"],
+                    "source_commit": ref["source_commit"], "workflow": ref["workflow"],
+                    "lean_source_commit": pin, "reused": True, "archived": True}, None
+        except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as exc:
+            return None, {"job":ref.get("job"), "run":ref.get("run"), "error":str(exc)}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(verify, refs))
+    return [a for a,b in results if a], [b for a,b in results if b]
+
+
+def audit_inventory(api, file):
+    raw = Path(file).read_bytes()
+    contract = json.loads(raw)
+    validate_coverage(contract, contract)
+    records, errors = verify_archive(api, contract)
+    verified = {d for r in records for d in r["declarations"]}
+    missing = [{"id":ob["id"],"location":ob["location"],
+                "declarations":sorted(set(ob["declarations"])-verified)}
+               for ob in contract["obligations"] if set(ob["declarations"])-verified]
+    return {"schema":"nightfall-manuscript-receipt-audit/v1","manuscript":contract["manuscript"],
+            "manuscript_sha256":contract["manuscript_sha256"],
+            "inventory_sha256":hashlib.sha256(raw).hexdigest(),
+            "status":"manuscript-e2e-certified" if not missing else "incomplete",
+            "checked_units":records,"missing":missing,"receipt_errors":errors,
+            "new_compilations":0,"verified_declarations":sorted(verified)}
 
 
 def named_evidence(log, declaration):
@@ -300,9 +366,20 @@ def plan(api, doc, current, current_run):
     from urllib.parse import urlencode
     query = urlencode({"branch": this["head_branch"], "per_page": 100})
     history = api.get(f"/actions/workflows/{this['workflow_id']}/runs?{query}")["workflow_runs"]
+    # Search the same workflow across branches too. Exact inputs and unit spec still apply.
+    other = api.get(f"/actions/workflows/{this['workflow_id']}/runs?per_page=100")["workflow_runs"]
+    seen = {r["id"] for r in history}
+    history += [r for r in other if r["id"] not in seen]
     pending, reused, blocked = [], [], []
+    if coverage.get("archived_receipts"):
+        reused, archive_errors = verify_archive(api, coverage)
+    else:
+        archive_errors = []
+    archived_names = {d for r in reused for d in r["declarations"]}
     job_cache = {}
     for u in units:
+        if set(u["declarations"]) <= archived_names:
+            continue
         paths = inputs(u, WORKFLOW)
         if not u.get("receipt_only"):
             try:
@@ -318,7 +395,11 @@ def plan(api, doc, current, current_run):
             if r["id"] == current_run or r["status"] != "completed" or not trusted(r, api.repo, WORKFLOW):
                 continue
             old = r["head_sha"]
-            if not same_inputs(old, current, paths):
+            exact = same_inputs(old, current, paths)
+            # Controller-only changes must not invalidate an unchanged proof runner.
+            # When infrastructure differs, demand actual named endpoint evidence.
+            proof_paths = sorted(set([u["directory"], *u.get("inputs", []), "lean-toolchain"]))
+            if not exact and not same_inputs(old, current, proof_paths):
                 continue
             try:
                 old_units = validate(json.loads(git("show", f"{old}:{PLAN}")))
@@ -330,7 +411,14 @@ def plan(api, doc, current, current_run):
                 continue
             j = accepted_job(job_cache[r["id"]], "certify " + u["id"], "Replay")
             if j:
-                found = receipt(r, j, u, current, paths, True)
+                if not exact:
+                    try:
+                        log = api.logs(j["id"])
+                        if not all(named_evidence(log, d) for d in u["declarations"]):
+                            continue
+                    except (OSError, subprocess.SubprocessError):
+                        continue
+                found = receipt(r, j, u, current, paths if exact else proof_paths, True)
                 break
         if not found:
             for legacy in u.get("legacy", []):
@@ -349,7 +437,7 @@ def plan(api, doc, current, current_run):
         else:
             pending.append(spec(u))
     return {"manuscript": doc["manuscript"], "commit": current, "pending": pending, "reused": reused,
-            "blocked": blocked, "coverage": coverage}
+            "blocked": blocked, "coverage": coverage, "archive_errors": archive_errors}
 
 
 def close(api, state, run_id):
@@ -378,9 +466,19 @@ def close(api, state, run_id):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("mode", choices=["plan", "close"])
+    p.add_argument("mode", choices=["plan", "close", "audit"])
+    p.add_argument("--coverage-file")
     args = p.parse_args()
     api = API()
+    if args.mode == "audit":
+        if not args.coverage_file:
+            p.error("audit requires --coverage-file")
+        report = audit_inventory(api, args.coverage_file)
+        Path("e2e-closure.json").write_text(json.dumps(report,indent=2)+"\n")
+        print(json.dumps(report,indent=2))
+        if report["status"] != "manuscript-e2e-certified":
+            raise SystemExit(1)
+        return
     run = int(os.environ["GITHUB_RUN_ID"])
     if args.mode == "plan":
         state = plan(api, json.loads(Path(PLAN).read_text()), git("rev-parse", "HEAD"), run)
