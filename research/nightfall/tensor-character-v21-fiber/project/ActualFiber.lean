@@ -20,6 +20,12 @@ theorem prefix_restrict {I J K : Type*}
       prefixTensor f n (e i) z.1 * f (e i) n z.2
     rw [ih]
 
+theorem mem_varying_iff {I J A : Type*} [Fintype J] [DecidableEq J]
+    (f : I → J → A) (E : Finset I) (j : J) :
+    j ∈ varying f E ↔ ∃ a ∈ E, ∃ b ∈ E, f a j ≠ f b j := by
+  classical
+  simp [varying]
+
 theorem actual_circuit_sites {I K : Type*} [Fintype I] [DecidableEq I]
     [Fintype K] [DecidableEq K]
     (f : I → ℕ → K → F2) (L : ℕ) (hb : ∀ i j, f i j ≠ 0)
@@ -71,14 +77,13 @@ theorem actual_circuit_sites {I K : Type*} [Fintype I] [DecidableEq I]
     constructor
     · intro hj
       obtain ⟨k,hk,rfl⟩ := Finset.mem_map.mp hj
-      obtain ⟨_,a,ha,b,hb',hne⟩ := Finset.mem_filter.mp hk
+      obtain ⟨a,ha,b,hb',hne⟩ := (mem_varying_iff _ E k).mp hk
       exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr k.isLt,
         ⟨⟨a,ha⟩,⟨b,hb'⟩,hne⟩⟩
     · intro hj
       obtain ⟨hj,⟨a,b,hne⟩⟩ := Finset.mem_filter.mp hj
       let k : Fin L := ⟨j,Finset.mem_range.mp hj⟩
-      exact Finset.mem_map.mpr ⟨k,Finset.mem_filter.mpr ⟨Finset.mem_univ _,
-        a.val,a.property,b.val,b.property,hne⟩,rfl⟩
+      exact Finset.mem_map.mpr ⟨k,(mem_varying_iff _ E k).mpr ⟨a.val,a.property,b.val,b.property,hne⟩,rfl⟩
   have hcard := congrArg Finset.card he
   rw [Finset.card_map] at hcard
   rw [Fintype.card_coe,← hcard] at h
