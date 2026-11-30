@@ -20,6 +20,10 @@ on:
       - '.github/**'
   workflow_dispatch:
     inputs:
+      manuscript_id:
+        description: 'Certify a closed manuscript by inventory ID (recover and replay missing proofs)'
+        required: false
+        type: string
       coverage_id:
         description: 'Optional canonical manuscript ID for zero-compile receipt audit'
         required: false
@@ -64,3 +68,4 @@ jobs:
     uses: ./.github/workflows/nightfall-e2e-engine.yml
     with:
       coverage_id: ${{ inputs.coverage_id || '' }}
+      manuscript_id: ${{ inputs.manuscript_id || '' }}
