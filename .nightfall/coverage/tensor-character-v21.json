@@ -902,6 +902,18 @@
         "Nightfall.TensorCharacterV21.symbol_log_partition",
         "Nightfall.TensorCharacterV21.symbol_log_small_zero"
       ]
+    },
+    {
+      "unit": "connected-log",
+      "run": 46489356164,
+      "job": 142100925581,
+      "name": "certification / certify connected-log",
+      "step": "Replay",
+      "source_commit": "398f71fd4f959aac2e0c97b1ae58066358890b91",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "declarations": [
+        "Nightfall.TensorCharacterV21.symbol_log_norm_bound"
+      ]
     }
   ]
 }

@@ -122,7 +122,10 @@
         "Nightfall.TensorCharacterV21.degree_fourth_moment",
         "Nightfall.TensorCharacterV21.subpoly_l2_l1"
       ],
-      "legacy": []
+      "legacy": [],
+      "modules": [
+        "RootInfluence"
+      ]
     },
     {
       "id": "simulation",
