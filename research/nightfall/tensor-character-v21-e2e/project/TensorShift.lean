@@ -95,7 +95,7 @@ theorem tensor_loss_transfer_of_fiber {I K : Type*} [Fintype I] [LinearOrder I]
   refine ⟨J,hJ,fun x => clip (ambientEval x a),fun x =>
     Nightfall.TensorCharacterV21.clip_range _,?_,h⟩
   intro x y hxy
-  rw [hdep x y hxy]
+  exact congrArg clip (hdep x y hxy)
 
 /-- The norm penalty has the manuscript's polynomial exponent. -/
 theorem transfer_penalty_poly (Q d : ℕ) :

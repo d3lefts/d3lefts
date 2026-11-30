@@ -84,7 +84,7 @@ theorem component_list_mass (C : Finset (I → Bool)) (E : (K → A) → I → B
         (fun x _ _ => mul_nonneg (hp z) (hk z x))
   have hs := Finset.sum_le_sum (s := (univ : Finset (K → A))) (fun z _ => hpoint z)
   rw [Finset.sum_add_distrib,Finset.sum_comm,← Finset.sum_filter] at hs
-  exact hs
+  simpa [S,B] using hs
 
 end Geometry
 
@@ -99,7 +99,7 @@ No assumed list-success or entropy bound occurs in the statement. -/
 theorem robust_mixture_lists (C : Finset (I → Bool)) (D t b r : ℕ) (ht : 2*t < D)
     (E : (K → A) → I → Bool) (T : K → Recovery I A) (L : I → Finset K)
     (hlocal : ∀ i z z', (∀ j ∈ L i,z j=z' j) → E z i=E z' i)
-    (hL : ∀ i,(L i).card≤b) (hdepth : ∀ j,(T j).depth≤r)
+    (hL : ∀ i,(L i).card ≤ b) (hdepth : ∀ j,(T j).depth ≤ r)
     (hD : ∀ x ∈ C,∀ y ∈ C,x≠y → D≤hd x y)
     (ν : (K → A) → ℝ) (hν : ∀ z,0≤ν z) (hν1 : ∑ z,ν z=1)
     (k : (K → A) → (I → Bool) → ℝ) (hk : ∀ z x,0≤k z x)
@@ -111,9 +111,9 @@ theorem robust_mixture_lists (C : Finset (I → Bool)) (D t b r : ℕ) (ht : 2*t
     (hs : 1-eta ≤ ∑ z,ν z*(∑ x ∈ goodWords C E (fun x j => (T j).eval x) t z,k z x)) :
     ∃ S : W → Finset (I → Bool),
       (∀ j,S j ⊆ C) ∧
-      (∀ j,(S j).card≤min C.card (2^(r*(heavy L D t).card))) ∧
+      (∀ j,(S j).card ≤ min C.card (2^(r*(heavy L D t).card))) ∧
       (1-2*eta ≤ ∑ j,w j*(∑ x ∈ S j,∑ z,prodMass (p j) z*k z x)) ∧
-      (D-2*t)*(heavy L D t).card≤b*Fintype.card I := by
+      (D-2*t)*(heavy L D t).card ≤ b*Fintype.card I := by
   classical
   let R : (I → Bool) → K → A := fun x j => (T j).eval x
   let V := validTuples C E R t
@@ -126,7 +126,7 @@ theorem robust_mixture_lists (C : Finset (I → Bool)) (D t b r : ℕ) (ht : 2*t
   let B : W → Finset (K → A) := fun j => V.filter (fun z => ∃ i ∉ H,z i≠m j i)
   have hmass : ∀ j z,0≤prodMass (p j) z := fun j z =>
     Finset.prod_nonneg fun i _ => hp j i (z i)
-  have hlist : ∀ j,(S j).card≤min C.card (2^(r*H.card)) := by
+  have hlist : ∀ j,(S j).card ≤ min C.card (2^(r*H.card)) := by
     intro j
     apply list_card_binary_recovery C E R H (m j) D t r ht hD (fun i => (T i).leaves)
     · intro x _ i
@@ -186,7 +186,7 @@ theorem robust_mixture_information (C : Finset (I → Bool)) (hC : 2≤C.card)
     (D t b r : ℕ) (ht : 2*t < D)
     (E : (K → A) → I → Bool) (T : K → Recovery I A) (L : I → Finset K)
     (hlocal : ∀ i z z', (∀ j ∈ L i,z j=z' j) → E z i=E z' i)
-    (hL : ∀ i,(L i).card≤b) (hdepth : ∀ j,(T j).depth≤r)
+    (hL : ∀ i,(L i).card ≤ b) (hdepth : ∀ j,(T j).depth ≤ r)
     (hD : ∀ x ∈ C,∀ y ∈ C,x≠y → D≤hd x y)
     (ν : (K → A) → ℝ) (hν : ∀ z,0≤ν z) (hν1 : ∑ z,ν z=1)
     (k : (K → A) → (I → Bool) → ℝ) (hk : ∀ z x,0≤k z x)
