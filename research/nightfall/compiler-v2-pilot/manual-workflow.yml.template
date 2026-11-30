@@ -1,0 +1,27 @@
+# Inert template. Do not activate on main.
+name: NIGHTFALL compiler v2 isolated fixture
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nightfall-compiler-v2-fixture-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  isolated-fixture:
+    if: github.ref == 'refs/heads/nightfall/compiler-v2-isolated-pilot'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Python provenance tests
+        working-directory: research/nightfall/compiler-v2-pilot
+        run: python3 -m unittest -v test_fingerprint
+      - name: Install sandbox support
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap zstd
+      - name: Isolated checker fixture
+        run: bash research/nightfall/compiler-v2-pilot/run-fixture.sh "$RUNNER_TEMP/nightfall-v2-evidence"
+      # Add pinned upload-artifact action after verifying its release SHA.
+      # Keep logs available in Actions until evidence upload is integrated.

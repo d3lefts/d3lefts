@@ -1,0 +1,16 @@
+name = "NightfallCompilerPilot"
+version = "0.1.0"
+defaultTargets = ["Solution"]
+
+[[lean_lib]]
+name = "Challenge"
+[[lean_lib]]
+name = "Solution"
+[[lean_lib]]
+name = "WrongStatement"
+[[lean_lib]]
+name = "ForbiddenAxiom"
+[[lean_lib]]
+name = "MissingProof"
+[[lean_lib]]
+name = "BrokenProof"
