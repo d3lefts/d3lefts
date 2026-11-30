@@ -9,6 +9,7 @@ on:
     branches: ['nightfall/e2e-*']
     paths:
       - '.nightfall/e2e.json'
+      - '.nightfall/coverage/**'
       - 'research/nightfall/**'
       - 'scripts/**'
       - 'docs/lean-compiler-lock.json'
@@ -72,6 +73,7 @@ jobs:
           exit 1
       - name: Replay
         env:
+          GH_TOKEN: ${{ github.token }}
           UNIT_DIRECTORY: ${{ matrix.directory }}
           UNIT_ID: ${{ matrix.id }}
         run: bash "$UNIT_DIRECTORY/run.sh" "$RUNNER_TEMP/nightfall-e2e/$UNIT_ID"
@@ -92,7 +94,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Check all declared units and preserve original receipts
+      - name: Require full manuscript coverage and original named Lean evidence
         env:
           GH_TOKEN: ${{ github.token }}
           E2E_STATE: ${{ needs.plan.outputs.state }}

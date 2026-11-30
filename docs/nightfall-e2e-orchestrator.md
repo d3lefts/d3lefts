@@ -24,4 +24,32 @@ To reuse a verified older unit, add its exact original successful run ID, workfl
 
 Every qualifying branch push starts the controller. Independent units are replayed in parallel (up to four) without fail-fast; the original pinned runner remains responsible for checking theorem types and axioms. Up to 100 recent controller runs on that branch are searched for identical inputs and unit specs; successful proof jobs are reused even if sibling jobs or the aggregate failed. Missing historical commits or changed inputs are not reused. API errors fail closed. The final job records original job URLs, exact source commits, Git input objects, new/reused status, and unresolved units in an artifact and job summary. A failed proof stays failed; a corrected source push automatically retries outstanding units. Deterministic mathematical failures are not blindly retried inside a job. Infrastructure package setup gets bounded retries.
 
-The final status is deliberately `all-declared-units-checked`, not an automatic claim of manuscript-wide formal coverage. A reviewed manuscript-to-endpoint map and strict runner verification remain required. This is a replay and closure controller, not an autonomous proof-writing agent or a local Lean installation. GitHub may cancel older pending runs under concurrency; the latest qualifying source push is the intended continuation. The receipt history scan is bounded; include explicit legacy references for older successes. Keep existing certification workflows until a migration is validated, and avoid enabling both systems for identical work.
+Historically, v1 returned `all-declared-units-checked`; that status is retired as an E2E success criterion. The v2 gate below requires full manuscript coverage. A reviewed manuscript-to-endpoint map and strict runner verification are required. This is a replay and closure controller, not an autonomous proof-writing agent or a local Lean installation. GitHub may cancel older pending runs under concurrency; the latest qualifying source push is the intended continuation. The receipt history scan is bounded; include explicit legacy references for older successes. Keep existing certification workflows until a migration is validated, and avoid enabling both systems for identical work.
+
+
+## Full-manuscript acceptance (v2 closure)
+
+The first shuffle pilot exposed a false success: two recovered units passed while the paper was incomplete. A replay-only subset is now a failing E2E closure, even when all scheduled jobs succeeded. The old status `all-declared-units-checked` is not a manuscript certificate.
+
+Before final certification, prepare the manuscript-to-declaration inventory from the actual full manuscript, identify the exact PDF/source SHA-256, and have another reviewer check the completeness and mathematical correspondence of the map. Keep the inventory separately on main at `.nightfall/coverage/<coverage-id>.json` via ordinary reviewed integration; the active replay branch cannot supply its own baseline. Do not omit unformalized claims to obtain a green result. A replay plan includes the matching `coverage_id`, exact `manuscript` title/version, and `manuscript_sha256`. Example inventory format (illustrative only):
+
+```json
+{
+  "schema": "nightfall-manuscript-coverage/v1",
+  "coverage_id": "example-v1",
+  "manuscript": "Example v1",
+  "manuscript_sha256": "<64 lowercase hex characters>",
+  "review_reference": "<real review link or source record>",
+  "obligations": [
+    {"id": "upper", "location": "Theorem 1, upper bound", "declarations": ["Example.upper"]},
+    {"id": "lower", "location": "Theorem 1, lower bound", "declarations": ["Example.lower"]}
+  ]
+}
+```
+
+The controller reads the inventory from the exact main commit and binds it by SHA-256. It preserves all replay receipts, even when the coverage gate fails. The final job checks each required named declaration in original successful job logs with standard axioms only; a green runner alone, a claimed declaration name, missing evidence or an absent inventory cannot close a manuscript. Existing runners should emit actual `#print axioms` evidence for the named endpoints. Missing endpoints are reported by manuscript location. Only `manuscript-e2e-certified` yields a green closure. The reviewed mapping establishes intended theorem types and scope; the controller cannot infer mathematical equivalence between prose and Lean or authenticate a review solely from a reference string. Do not treat passing engineering tests as a paper certification. Existing in-flight workflows remain at their original immutable source; do not launch duplicates solely to apply this change. Future integration should reuse original receipts and migrate only once the active run ends.
+
+
+If the reviewed inventory also contains a `replay_units` array (same unit schema as the replay manifest), the planner automatically adds every omitted canonical unit. The branch cannot redefine a canonical unit's directory, inputs or declarations. It can add newly recovered legacy receipts. Missing sources or runners are reported as blockers, not silently dropped; independent available units still run. For receipt-only recovery use `receipt_only: true` with legacy references and, when necessary, exact `input_paths` to compare instead of the entire directory. Same-repository historical pull-request runs are accepted only if the original workflow explicitly checked out the PR head, the logs confirm that exact SHA, the named proof step succeeded, the source fingerprints match, and every declared endpoint has allowed-axiom output. Failed receipt-only recovery does not trigger a duplicate compile. Review the completeness of external input paths as part of the manuscript mapping.
+
+Reserve the `nightfall/e2e-*` branch prefix for real manuscript replay plans only. Use `nightfall/certification-*` for controller engineering changes, which run PR regression tests without accidentally starting a manuscript run.

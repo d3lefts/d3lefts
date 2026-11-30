@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Receipt-first orchestration of independent, self-contained Lean replay units."""
 import argparse
+import base64
+import hashlib
 import json
 import os
 import re
@@ -13,6 +15,9 @@ WORKFLOW = ".github/workflows/nightfall-e2e-orchestrator.yml"
 SCRIPT = "scripts/nightfall_e2e.py"
 ID = re.compile(r"[a-z0-9][a-z0-9-]{0,63}\Z")
 SHA = re.compile(r"[0-9a-f]{40}\Z")
+SHA256 = re.compile(r"[0-9a-f]{64}\Z")
+COVERAGE_ROOT = ".nightfall/coverage"
+ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 
 def git(*args):
@@ -46,7 +51,11 @@ def validate(doc):
             path(p)
         if not isinstance(u.get("declarations"), list) or not u["declarations"] or not all(isinstance(d, str) and d.strip() for d in u["declarations"]):
             raise ValueError("name the checked endpoints for every unit")
+        if u.get("receipt_only") and not u.get("legacy"):
+            raise ValueError("receipt-only unit requires legacy references")
         for old in u.get("legacy", []):
+            for p in old.get("input_paths", []):
+                path(p)
             if type(old["run"]) is not int or old["run"] <= 0:
                 raise ValueError("legacy run must be a positive integer")
             if not path(old["workflow"]).startswith(".github/workflows/"):
@@ -54,6 +63,106 @@ def validate(doc):
             if not all(isinstance(old[k], str) and old[k] for k in ("job", "step")):
                 raise ValueError("legacy exact job and proof step required")
     return units
+
+
+def validate_coverage(contract, doc):
+    """The baseline is a separate, reviewed manuscript inventory, not the replay plan."""
+    if contract.get("schema") != "nightfall-manuscript-coverage/v1":
+        raise ValueError("invalid manuscript coverage schema")
+    for key in ("coverage_id", "manuscript", "manuscript_sha256"):
+        if contract.get(key) != doc.get(key):
+            raise ValueError("coverage identity mismatch: " + key)
+    if not SHA256.fullmatch(contract.get("manuscript_sha256", "")):
+        raise ValueError("exact manuscript SHA-256 required")
+    if not isinstance(contract.get("review_reference"), str) or not contract["review_reference"].strip():
+        raise ValueError("manuscript-to-declaration review reference required")
+    obligations = contract.get("obligations")
+    if not isinstance(obligations, list) or not obligations:
+        raise ValueError("empty manuscript coverage inventory")
+    seen = set()
+    for ob in obligations:
+        if not isinstance(ob.get("id"), str) or not ID.fullmatch(ob["id"]) or ob["id"] in seen:
+            raise ValueError("invalid or duplicate manuscript obligation")
+        seen.add(ob["id"])
+        if not isinstance(ob.get("location"), str) or not ob["location"].strip():
+            raise ValueError("manuscript section or claim locator required")
+        ds = ob.get("declarations")
+        if not isinstance(ds, list) or not ds or len(set(ds)) != len(ds) or not all(
+            isinstance(d, str) and d.strip() for d in ds
+        ):
+            raise ValueError("every manuscript obligation needs explicit named endpoints")
+    if "replay_units" in contract:
+        validate({"schema": "nightfall-e2e/v1", "manuscript": doc["manuscript"], "units": contract["replay_units"]})
+    return obligations
+
+
+def load_coverage(api, doc):
+    cid = doc.get("coverage_id")
+    if not isinstance(cid, str) or not ID.fullmatch(cid) or not SHA256.fullmatch(doc.get("manuscript_sha256", "")):
+        return {"error": "Missing independent full-manuscript inventory ID or manuscript SHA-256."}
+    # Only the repository's main-branch inventory is authoritative. A replay branch
+    # cannot turn its own subset manifest into the coverage baseline.
+    from urllib.error import HTTPError
+    try:
+        main = api.get("/branches/main")["commit"]["sha"]
+        if not SHA.fullmatch(main):
+            raise ValueError("invalid baseline commit")
+        location = f"{COVERAGE_ROOT}/{cid}.json"
+        f = api.get(f"/contents/{location}?ref={main}")
+        raw = base64.b64decode(f["content"])
+        contract = json.loads(raw)
+        obligations = validate_coverage(contract, doc)
+        return {"baseline_commit": main, "path": location,
+                "baseline_sha256": hashlib.sha256(raw).hexdigest(),
+                "manuscript_sha256": contract["manuscript_sha256"],
+                "review_reference": contract["review_reference"], "obligations": obligations,
+                "replay_units": contract.get("replay_units", [])}
+    except HTTPError as exc:
+        if exc.code != 404:
+            raise
+        return {"error": "No reviewed manuscript inventory on main for " + cid}
+    except (ValueError, KeyError, TypeError) as exc:
+        return {"error": "Invalid full-manuscript inventory: " + str(exc)}
+
+
+def named_evidence(log, declaration):
+    # Accept actual Lean axiom-audit output, not an invocation or a green job alone.
+    for raw in log.splitlines():
+        line = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", raw).strip()
+        line = re.sub(r"^\d{4}-\d\d-\d\dT\S+\s+", "", line)
+        if line == f"'{declaration}' does not depend on any axioms":
+            return True
+        m = re.fullmatch(r"'" + re.escape(declaration) + r"' depends on axioms: \[([^\]]*)\]", line)
+        if m and set(x.strip() for x in m.group(1).split(",") if x.strip()) <= ALLOWED_AXIOMS:
+            return True
+    return False
+
+
+def coverage_result(api, coverage, records):
+    if coverage.get("error") or not coverage.get("obligations"):
+        return {"complete": False, "error": coverage.get("error", "No authoritative manuscript inventory."),
+                "missing": [], "verified_declarations": []}
+    expected = {d for ob in coverage["obligations"] for d in ob["declarations"]}
+    verified = set()
+    logs = {}
+    errors = []
+    for r in records:
+        names = expected.intersection(r["declarations"]) - verified
+        if not names:
+            continue
+        try:
+            if r["job"] not in logs:
+                logs[r["job"]] = api.logs(r["job"])
+            verified.update(d for d in names if named_evidence(logs[r["job"]], d))
+        except (subprocess.SubprocessError, OSError) as exc:
+            errors.append(f"Job {r['job']}: named evidence unavailable ({type(exc).__name__}).")
+    missing = [{"id": ob["id"], "location": ob["location"],
+                "declarations": sorted(set(ob["declarations"]) - verified)}
+               for ob in coverage["obligations"] if set(ob["declarations"]) - verified]
+    return {"complete": not missing, "baseline_commit": coverage["baseline_commit"],
+            "baseline_sha256": coverage["baseline_sha256"], "path": coverage["path"],
+            "manuscript_sha256": coverage["manuscript_sha256"], "review_reference": coverage["review_reference"],
+            "missing": missing, "verified_declarations": sorted(verified), "evidence_errors": errors}
 
 
 def spec(u):
@@ -98,6 +207,9 @@ class API:
         with urllib.request.urlopen(req, timeout=45) as response:
             return json.load(response)
 
+    def logs(self, job):
+        return subprocess.check_output(["gh", "api", "--allow-escape-sequences", f"/repos/{self.repo}/actions/jobs/{job}/logs"], text=True, timeout=90)
+
     def jobs(self, run):
         jobs = []
         for page in range(1, 11):
@@ -114,27 +226,93 @@ def trusted(run, repo, workflow):
         SHA.fullmatch(run.get("head_sha", "")))
 
 
+def legacy_pr_verified(api, run, job, unit, workflow):
+    if run.get("event") != "pull_request" or (run.get("head_repository") or {}).get("full_name") != api.repo:
+        return False
+    if run.get("path", "").split("@")[0] != workflow or not SHA.fullmatch(run.get("head_sha", "")):
+        return False
+    body = git("show", f"{run['head_sha']}:{workflow}")
+    if "github.event.pull_request.head.sha" not in body:
+        return False
+    log = api.logs(job["id"])
+    lines = [re.sub(r"^\S+\s+", "", line).strip() for line in log.splitlines()]
+    if run["head_sha"] not in lines:
+        return False
+    return all(named_evidence(log, d) for d in unit["declarations"])
+
+
 def receipt(run, job, unit, current, paths, reused):
     return {"id": unit["id"], "declarations": unit["declarations"], "run": run["id"],
             "job": job["id"], "attempt": job.get("run_attempt"), "url": job["html_url"], "source_commit": run["head_sha"],
             "input_objects": fingerprint(current, paths), "reused": reused}
 
 
+def recorded_plan_unit(api, jobs, old_commit, unit):
+    """Recover the actual effective plan, including units added by the inventory."""
+    j = next((j for j in jobs if j.get("name") == "plan" and j.get("conclusion") == "success"), None)
+    if not j:
+        return False
+    try:
+        log = api.logs(j["id"])
+    except (subprocess.SubprocessError, OSError):
+        return False
+    lines = [re.sub(r"^\d{4}-\d\d-\d\dT\S+\s+", "",
+                    re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", line)) for line in log.splitlines()]
+    for i, line in enumerate(lines):
+        if line.strip() != "{" or i + 1 == len(lines) or not lines[i+1].lstrip().startswith('"manuscript":'):
+            continue
+        try:
+            state, _ = json.JSONDecoder().raw_decode("\n".join(lines[i:]).lstrip())
+            if state.get("commit") == old_commit and any(spec(v) == spec(unit) for v in state.get("pending", [])):
+                return True
+        except (ValueError, KeyError, TypeError):
+            continue
+    return False
+
+
+def expand_units(doc, coverage):
+    units = list(validate(doc))
+    known = {u["id"]: u for u in units}
+    for canonical in coverage.get("replay_units", []):
+        old = known.get(canonical["id"])
+        if old:
+            if spec(old) != spec(canonical) or bool(old.get("receipt_only")) != bool(canonical.get("receipt_only")):
+                raise ValueError("replay plan cannot redefine inventory unit " + canonical["id"])
+            # A branch may add newly found legacy references, but cannot discard
+            # the reviewed baseline's original references.
+            merged = list(canonical.get("legacy", []))
+            for legacy in old.get("legacy", []):
+                if legacy not in merged:
+                    merged.append(legacy)
+            old = dict(old, legacy=merged)
+            units = [old if u["id"] == old["id"] else u for u in units]
+        else:
+            units.append(canonical)
+    return validate(dict(doc, units=units))
+
+
 def plan(api, doc, current, current_run):
-    units = validate(doc)
+    coverage = load_coverage(api, doc)
+    units = expand_units(doc, coverage)
     this = api.get(f"/actions/runs/{current_run}")
     if not trusted(this, api.repo, WORKFLOW) or this["head_sha"] != current:
         raise RuntimeError("controller must run on exact same-repository push/dispatch commit")
     from urllib.parse import urlencode
     query = urlencode({"branch": this["head_branch"], "per_page": 100})
     history = api.get(f"/actions/workflows/{this['workflow_id']}/runs?{query}")["workflow_runs"]
-    pending, reused = [], []
+    pending, reused, blocked = [], [], []
     job_cache = {}
     for u in units:
         paths = inputs(u, WORKFLOW)
-        fingerprint(current, paths)
-        if not (Path(u["directory"]) / "run.sh").is_file():
-            raise ValueError("missing run.sh for " + u["id"])
+        if not u.get("receipt_only"):
+            try:
+                fingerprint(current, paths)
+            except subprocess.CalledProcessError:
+                blocked.append(dict(spec(u), conclusion="missing-source", url=None))
+                continue
+            if not (Path(u["directory"]) / "run.sh").is_file():
+                blocked.append(dict(spec(u), conclusion="missing-runner", url=None))
+                continue
         found = None
         for r in history:
             if r["id"] == current_run or r["status"] != "completed" or not trusted(r, api.repo, WORKFLOW):
@@ -146,10 +324,10 @@ def plan(api, doc, current, current_run):
                 old_units = validate(json.loads(git("show", f"{old}:{PLAN}")))
             except (subprocess.CalledProcessError, ValueError, KeyError):
                 continue
-            if not any(spec(v) == spec(u) for v in old_units):
-                continue
             if r["id"] not in job_cache:
                 job_cache[r["id"]] = api.jobs(r["id"])
+            if not any(spec(v) == spec(u) for v in old_units) and not recorded_plan_unit(api, job_cache[r["id"]], old, u):
+                continue
             j = accepted_job(job_cache[r["id"]], "certify " + u["id"], "Replay")
             if j:
                 found = receipt(r, j, u, current, paths, True)
@@ -157,18 +335,21 @@ def plan(api, doc, current, current_run):
         if not found:
             for legacy in u.get("legacy", []):
                 r = api.get(f"/actions/runs/{legacy['run']}")
-                old_paths = inputs(u, legacy["workflow"])
-                if r["status"] != "completed" or not trusted(r, api.repo, legacy["workflow"]) or not same_inputs(r["head_sha"], current, old_paths):
+                old_paths = sorted(set(legacy["input_paths"] + [legacy["workflow"]])) if legacy.get("input_paths") else inputs(u, legacy["workflow"])
+                if r["status"] != "completed" or not SHA.fullmatch(r.get("head_sha", "")) or not same_inputs(r["head_sha"], current, old_paths):
                     continue
                 j = accepted_job(api.jobs(r["id"]), legacy["job"], legacy["step"])
-                if j:
+                if j and (trusted(r, api.repo, legacy["workflow"]) or legacy_pr_verified(api, r, j, u, legacy["workflow"])):
                     found = receipt(r, j, u, current, old_paths, True)
                     break
         if found:
             reused.append(found)
+        elif u.get("receipt_only"):
+            blocked.append(dict(spec(u), conclusion="unverified-legacy-receipt", url=None))
         else:
             pending.append(spec(u))
-    return {"manuscript": doc["manuscript"], "commit": current, "pending": pending, "reused": reused}
+    return {"manuscript": doc["manuscript"], "commit": current, "pending": pending, "reused": reused,
+            "blocked": blocked, "coverage": coverage}
 
 
 def close(api, state, run_id):
@@ -177,7 +358,7 @@ def close(api, state, run_id):
         raise RuntimeError("closure commit mismatch")
     jobs = api.jobs(run_id)
     records = list(state["reused"])
-    outstanding = []
+    outstanding = list(state.get("blocked", []))
     for u in state["pending"]:
         j = accepted_job(jobs, "certify " + u["id"], "Replay")
         if j:
@@ -186,10 +367,13 @@ def close(api, state, run_id):
             j = next((j for j in jobs if j["name"] == "certify " + u["id"]), {})
             outstanding.append({"id": u["id"], "url": j.get("html_url"),
                                 "conclusion": j.get("conclusion"), "declarations": u["declarations"]})
-    return {"schema": "nightfall-e2e-closure/v1", "manuscript": state["manuscript"],
+    coverage = coverage_result(api, state.get("coverage", {}), records)
+    certified = not outstanding and coverage["complete"]
+    return {"schema": "nightfall-e2e-closure/v2", "manuscript": state["manuscript"],
             "commit": state["commit"], "run": run_id, "checked_units": records,
-            "outstanding": outstanding, "status": "incomplete" if outstanding else "all-declared-units-checked",
-            "scope": "Replay coverage of declared independent units; manuscript-to-declaration mapping must be reviewed separately."}
+            "outstanding": outstanding, "coverage": coverage,
+            "status": "manuscript-e2e-certified" if certified else "incomplete",
+            "scope": "Full manuscript only against reviewed main-branch inventory and original named Lean audit evidence; component success never passes E2E."}
 
 
 def main():
@@ -215,8 +399,15 @@ def main():
                 print(f"- Checked {'(reused)' if r['reused'] else '(new)'}: [{r['id']}]({r['url']})", file=f)
             for r in report["outstanding"]:
                 print(f"- Outstanding: {r['id']} — {r['conclusion']} ({r['url']})", file=f)
+            c = report["coverage"]
+            if c.get("error"):
+                print("\nCoverage blocker: " + c["error"], file=f)
+            for ob in c["missing"]:
+                print(f"- Missing manuscript obligation: {ob['id']} ({ob['location']}): " + ", ".join(ob["declarations"]), file=f)
+            for err in c.get("evidence_errors", []):
+                print("- " + err, file=f)
             print("\n" + report["scope"], file=f)
-        if report["outstanding"]:
+        if report["status"] != "manuscript-e2e-certified":
             raise SystemExit(1)
 
 
