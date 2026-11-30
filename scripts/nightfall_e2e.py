@@ -688,6 +688,27 @@ def close(api, state, run_id):
             "scope": "Full manuscript inventory and original named Lean or exact comparator evidence; component success never passes E2E."}
 
 
+def intake_doc(manuscript_id, plan_path=Path(PLAN), coverage_root=Path(COVERAGE_ROOT)):
+    """One inventory is sufficient: no second hand-written replay manifest."""
+    if not manuscript_id:
+        return json.loads(plan_path.read_text())
+    if not ID.fullmatch(manuscript_id):
+        raise ValueError("Invalid manuscript ID")
+    contract = json.loads((coverage_root / (manuscript_id + ".json")).read_text())
+    if contract.get("coverage_id") != manuscript_id:
+        raise ValueError("Manuscript inventory ID mismatch")
+    validate_coverage(contract, contract)
+    # Existing manuscript plans may supply additional source or legacy mappings.
+    if plan_path.is_file():
+        candidate = json.loads(plan_path.read_text())
+        if candidate.get("coverage_id") == manuscript_id:
+            validate_coverage(contract, candidate)
+            return candidate
+    return {"schema": "nightfall-e2e/v1", "manuscript": contract["manuscript"],
+            "coverage_id": manuscript_id, "manuscript_sha256": contract["manuscript_sha256"],
+            "units": contract.get("replay_units", [])}
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("mode", choices=["plan", "close", "audit"])
@@ -705,7 +726,7 @@ def main():
         return
     run = int(os.environ["GITHUB_RUN_ID"])
     if args.mode == "plan":
-        state = plan(api, json.loads(Path(PLAN).read_text()), git("rev-parse", "HEAD"), run)
+        state = plan(api, intake_doc(os.environ.get("MANUSCRIPT_ID", "")), git("rev-parse", "HEAD"), run)
         compact = lambda v: json.dumps(v, separators=(",", ":"))
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
             print("state=" + compact(state), file=f)
