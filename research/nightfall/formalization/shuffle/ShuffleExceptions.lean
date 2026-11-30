@@ -41,9 +41,9 @@ theorem checked_encloses {n : Nat} {direct r : Nat → Nat → Bool}
   constructor
   · intro i j hc
     induction hc with
-    | edge he =>
-      have hh := allN_at (allN_at h.1.1 i.isLt) j.isLt
-      change direct i.val j.val=true at he
+    | @edge a b he =>
+      have hh := allN_at (allN_at h.1.1 a.isLt) b.isLt
+      change direct a.val b.val=true at he
       simpa [he] using hh
     | trans _ _ ih ih' => exact trans _ _ _ ih ih'
   · intro i j hi
