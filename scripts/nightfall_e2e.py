@@ -101,7 +101,7 @@ class API:
     def jobs(self, run):
         jobs = []
         for page in range(1, 11):
-            batch = self.get(f"/actions/runs/{run}/jobs?per_page=100&page={page}")["jobs"]
+            batch = self.get(f"/actions/runs/{run}/jobs?filter=all&per_page=100&page={page}")["jobs"]
             jobs += batch
             if len(batch) < 100:
                 return jobs
@@ -116,7 +116,7 @@ def trusted(run, repo, workflow):
 
 def receipt(run, job, unit, current, paths, reused):
     return {"id": unit["id"], "declarations": unit["declarations"], "run": run["id"],
-            "job": job["id"], "url": job["html_url"], "source_commit": run["head_sha"],
+            "job": job["id"], "attempt": job.get("run_attempt"), "url": job["html_url"], "source_commit": run["head_sha"],
             "input_objects": fingerprint(current, paths), "reused": reused}
 
 

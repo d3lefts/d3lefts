@@ -87,5 +87,66 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(r["checked_units"][0]["job"], 123)
         self.assertEqual(r["outstanding"][0]["id"], "wave-2")
 
+    def test_planner_reuses_partial_success_and_invalidates_changed_input(self):
+        current, old = "a"*40, "b"*40
+        unit2 = dict(U, id="wave-2")
+        doc = dict(D, units=[U, unit2])
+        class Fake:
+            repo = "owner/repo"
+            def get(self, suffix):
+                base = {"head_repository": {"full_name": self.repo}, "event": "push",
+                        "path": e.WORKFLOW, "workflow_id": 77, "head_branch": "nightfall/e2e-example"}
+                if suffix == "/actions/runs/5":
+                    return dict(base, id=5, head_sha=current, status="in_progress")
+                return {"workflow_runs": [dict(base, id=4, head_sha=old, status="completed", conclusion="failure")]}
+            def jobs(self, run):
+                return [dict(GOOD, id=123, html_url="https://example.invalid/job/123"),
+                        dict(GOOD, name="certify wave-2", conclusion="failure", id=124)]
+        import json
+        with patch.object(e, "fingerprint", return_value={"unit": "hash"}), \
+             patch.object(e.Path, "is_file", return_value=True), \
+             patch.object(e, "git", return_value=json.dumps(doc)), \
+             patch.object(e, "same_inputs", return_value=True):
+            r = e.plan(Fake(), doc, current, 5)
+            self.assertEqual([v["id"] for v in r["reused"]], ["wave-1"])
+            self.assertEqual([v["id"] for v in r["pending"]], ["wave-2"])
+        with patch.object(e, "fingerprint", return_value={"unit": "hash"}), \
+             patch.object(e.Path, "is_file", return_value=True), \
+             patch.object(e, "same_inputs", return_value=False):
+            r = e.plan(Fake(), doc, current, 5)
+            self.assertEqual(r["reused"], [])
+            self.assertEqual([v["id"] for v in r["pending"]], ["wave-1", "wave-2"])
+
+    def test_legacy_reuse_needs_exact_original_workflow_and_success(self):
+        current, old = "a"*40, "b"*40
+        workflow = ".github/workflows/legacy.yml"
+        unit = dict(U, legacy=[{"run": 9, "workflow": workflow, "job": "new-endpoints", "step": "Compare"}])
+        doc = dict(D, units=[unit])
+        class Fake:
+            repo = "owner/repo"
+            def get(self, suffix):
+                base = {"head_repository": {"full_name": self.repo}, "event": "push",
+                        "workflow_id": 77, "head_branch": "nightfall/e2e-example"}
+                if suffix == "/actions/runs/5":
+                    return dict(base, id=5, head_sha=current, status="in_progress", path=e.WORKFLOW)
+                if suffix == "/actions/runs/9":
+                    return dict(base, id=9, head_sha=old, status="completed", path=workflow)
+                return {"workflow_runs": []}
+            def jobs(self, run):
+                return [{"name": "new-endpoints", "id": 91, "html_url": "https://example.invalid/job/91",
+                         "conclusion": "success", "steps": [{"name": "Compare", "conclusion": "success"}]}]
+        with patch.object(e, "fingerprint", return_value={"unit": "hash"}), \
+             patch.object(e.Path, "is_file", return_value=True), \
+             patch.object(e, "same_inputs", return_value=True):
+            r = e.plan(Fake(), doc, current, 5)
+            self.assertEqual(r["pending"], [])
+            self.assertEqual(r["reused"][0]["run"], 9)
+        with patch.object(e, "fingerprint", return_value={"unit": "hash"}), \
+             patch.object(e.Path, "is_file", return_value=True), \
+             patch.object(e, "same_inputs", return_value=False):
+            r = e.plan(Fake(), doc, current, 5)
+            self.assertEqual(r["reused"], [])
+            self.assertEqual(r["pending"][0]["id"], "wave-1")
+
 if __name__ == "__main__":
     unittest.main()
