@@ -31,7 +31,7 @@ theorem markov_zero (P : Polynomial ℝ) (d : ℕ) (M : ℝ)
   let Q : Polynomial ℝ := C M⁻¹ * P.comp F
   have hF : F.natDegree ≤ 1 := by
     unfold F
-    apply Polynomial.natDegree_sub_le.trans
+    apply (Polynomial.natDegree_sub_le _ _).trans
     apply max_le
     · simp
     · exact (Polynomial.natDegree_C_mul_le _ _).trans (by simp)

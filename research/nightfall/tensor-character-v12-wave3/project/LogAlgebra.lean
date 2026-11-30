@@ -7,7 +7,7 @@ theorem log_derivative_mul {R : Type*} [CommRing R] [Algebra ℚ R]
     (f : PowerSeries R) (hf : PowerSeries.constantCoeff f = 1) :
     PowerSeries.derivative (PowerSeries.logOf f)*f = PowerSeries.derivative f := by
   have hs : PowerSeries.HasSubst (f-1) := PowerSeries.HasSubst.of_constantCoeff_zero' (by simp [hf])
-  let H := PowerSeries.substAlgHom hs
+  let H : PowerSeries R →ₐ[R] PowerSeries R := PowerSeries.substAlgHom hs
   have hh := congrArg H (PowerSeries.derivative_log_mul_one_add_X (A := R))
   rw [map_mul, map_add, map_one, PowerSeries.substAlgHom_X] at hh
   have h1 : H (PowerSeries.derivative (PowerSeries.log R))*f = 1 := by
@@ -42,7 +42,7 @@ theorem log_mul {R : Type*} [CommRing R] [Algebra ℚ R]
     obtain ⟨u,hu⟩ := hu
     rw [← hu] at he
     have he' := congrArg (fun z : PowerSeries R => z*(↑u⁻¹ : PowerSeries R)) he
-    simpa [mul_assoc] using he'
+    simpa [mul_assoc, hu] using he'
   · simp [PowerSeries.constantCoeff_logOf hf, PowerSeries.constantCoeff_logOf hg,
       PowerSeries.constantCoeff_logOf hfg]
 

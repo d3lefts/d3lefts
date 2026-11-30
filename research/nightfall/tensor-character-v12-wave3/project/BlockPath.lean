@@ -5,7 +5,7 @@ open Finset Polynomial
 set_option maxHeartbeats 8000000
 theorem affine_degree (u v : ℝ) : (affine u v).natDegree ≤ 1 := by
   unfold affine
-  exact Polynomial.natDegree_add_le.trans (max_le (by simp)
+  exact (Polynomial.natDegree_add_le _ _).trans (max_le (by simp)
     (by simpa using (Polynomial.natDegree_mul_le (p := (X : Polynomial ℝ)) (q := C (v-u)))))
 
 theorem blockPath_degree {A B : Type*} [DecidableEq B]
@@ -25,7 +25,7 @@ theorem blockPath_degree {A B : Type*} [DecidableEq B]
   | empty => simp
   | @insert a terms ha ih =>
     rw [Finset.sum_insert ha]
-    apply Polynomial.natDegree_add_le.trans
+    apply (Polynomial.natDegree_add_le _ _).trans
     apply max_le
     · exact (Polynomial.natDegree_C_mul_le _ _).trans ((hp a (active a)).trans (hs a (Finset.mem_insert_self _ _)))
     · exact ih (fun b hb => hs b (Finset.mem_insert_of_mem hb))
@@ -38,11 +38,11 @@ theorem blockPath_derivative {A B : Type*} [DecidableEq B]
         ∏ j ∈ (active a).erase b, u a j := by
   classical
   unfold blockPath
-  rw [Polynomial.derivative_sum, Polynomial.eval_sum]
+  rw [Polynomial.derivative_sum, Polynomial.eval_finsetSum]
   apply Finset.sum_congr rfl
   intro a _
   rw [Polynomial.derivative_mul, Polynomial.derivative_C, zero_mul, zero_add, Polynomial.eval_mul,
-    Polynomial.eval_C, Polynomial.derivative_prod_finset, Polynomial.eval_sum]
+    Polynomial.eval_C, Polynomial.derivative_prod_finset, Polynomial.eval_finsetSum]
   congr 1
   apply Finset.sum_congr rfl
   intro b _
@@ -54,7 +54,7 @@ theorem blockPath_eval {A B : Type*} (terms : Finset A)
       ∑ a ∈ terms, c a * ∏ b ∈ active a, ((1-t)*u a b+t*v a b) := by
   classical
   unfold blockPath
-  rw [Polynomial.eval_sum]
+  rw [Polynomial.eval_finsetSum]
   apply Finset.sum_congr rfl
   intro a _
   rw [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_prod]
@@ -75,7 +75,7 @@ theorem product_expectation {B X : Type*} [Fintype B] [DecidableEq B] [Fintype X
     · intro b hb; simp [F, (Finset.mem_sdiff.mp hb).2]
     · intro b hb; simp [F,hb]
   simp_rw [h1, ← Finset.prod_mul_distrib]
-  rw [← Fintype.prod_sum]
+  rw [← Fintype.prod_sum (fun b y => p b y * F b y)]
   symm
   apply Finset.prod_subset_one_on_sdiff (Finset.subset_univ S)
   · intro b hb
@@ -106,7 +106,6 @@ theorem stochastic_path_bound {A B X : Type*}
     intro b
     simp only [p,mix,Finset.sum_add_distrib,← Finset.mul_sum,h1 b]
     simp
-    ring
   have hfactor (a : A) (b : B) : (∑ y,p b y*f a b y) =
       (1-t)*f a b (x b)+t*(∑ y,T b y*f a b y) := by
     simp only [p,mix,add_mul,Finset.sum_add_distrib,mul_assoc,← Finset.mul_sum]
@@ -138,7 +137,7 @@ theorem stochastic_path_bound {A B X : Type*}
     congr 1
     apply Finset.prod_congr rfl
     intro b _
-    exact (hfactor a b).symm
+    simpa only [Finset.mul_sum] using (hfactor a b).symm
   rw [heq]
   calc
     _ ≤ ∑ z, |w z*blockValue terms active c f z| := Finset.abs_sum_le_sum_abs _ _
