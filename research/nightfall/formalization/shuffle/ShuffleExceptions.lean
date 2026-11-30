@@ -36,13 +36,13 @@ theorem checked_encloses {n : Nat} {direct r : Nat → Nat → Bool}
   have trans : ∀ i j l : Fin n, r i.val j.val=true → r j.val l.val=true →
       r i.val l.val=true := by
     intro i j l hi hj
-    have h₀ := allN_at (allN_at (allN_at h.2.2 i.isLt) j.isLt) l.isLt
+    have h₀ := allN_at (allN_at (allN_at h.2 i.isLt) j.isLt) l.isLt
     simpa [hi,hj] using h₀
   constructor
   · intro i j hc
     induction hc with
     | edge he =>
-      have hh := allN_at (allN_at h.1 i.isLt) j.isLt
+      have hh := allN_at (allN_at h.1.1 i.isLt) j.isLt
       change direct i.val j.val=true at he
       simpa [he] using hh
     | trans _ _ ih ih' => exact trans _ _ _ ih ih'
@@ -50,7 +50,7 @@ theorem checked_encloses {n : Nat} {direct r : Nat → Nat → Bool}
     cases he : r j.val i.val
     · rfl
     · have hh := trans i j i hi he
-      have hn := allN_at h.2.1 i.isLt
+      have hn := allN_at h.1.2 i.isLt
       simp [hh] at hn
 
 def RelPartition {n k t : Nat} (r : Nat → Nat → Bool) (p : Partition n k t) : Prop :=
@@ -214,16 +214,16 @@ theorem pathCheck_closure {n : Nat} {r : Nat → Nat → Bool}
   | nil => simp [pathCheck] at h
   | cons j js ih =>
     simp only [pathCheck,Bool.and_eq_true] at h
-    have hj : j<n := of_decide_eq_true h.1
+    have hj : j<n := of_decide_eq_true h.1.1
     let q : Fin n := ⟨j,hj⟩
-    have he : Closure (BComparison n r) a q := Closure.edge h.2.1
+    have he : Closure (BComparison n r) a q := Closure.edge h.1.2
     cases js with
     | nil =>
-      have hv : j=b.val := by simpa using h.2.2
+      have hv : j=b.val := by simpa using h.2
       have hq : q=b := Fin.ext hv
       simpa [hq] using he
     | cons u us =>
-      have hc : pathCheck n r b.val q.val (u::us)=true := by simpa using h.2.2
+      have hc : pathCheck n r b.val q.val (u::us)=true := by simpa using h.2
       exact Closure.trans he (ih q hc)
 
 structure PathRecord where
