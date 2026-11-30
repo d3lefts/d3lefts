@@ -51,6 +51,9 @@ done
 config Solution
 /usr/bin/time -p lake comparator --paranoid 2>&1 | tee "$out/Solution-compare.log"
 grep -F "Your solution is okay!" "$out/Solution-compare.log"
+for kernel in "Lean paranoid" lean4lean nanoda con-leche con-ron "Lean default"; do
+  grep -F "$kernel kernel accepts the solution" "$out/Solution-compare.log"
+done
 printf 'Solution\t0\n' > "$out/status.tsv"
 for m in WrongStatement ForbiddenAxiom MissingProof BrokenProof; do
   config "$m"
@@ -70,7 +73,7 @@ for m in WrongStatement ForbiddenAxiom MissingProof BrokenProof; do
     WrongStatement) grep -F "Challenge and solution theorem statement do not match: 'Pilot.endpoint'" "$log" ;;
     ForbiddenAxiom) grep -F "Illegal axiom detected: 'Pilot.forbidden'" "$log" ;;
     MissingProof) grep -F "Illegal axiom detected: 'sorryAx'" "$log" ;;
-    BrokenProof) grep -E 'BrokenProof\.lean:[0-9]+:[0-9]+: error:' "$log" ;;
+    BrokenProof) grep -E '^error: BrokenProof\.lean:[0-9]+:[0-9]+: Type mismatch' "$log" ;;
   esac
 done
 echo "Positive comparison and all four specific rejection diagnostics passed. Review independent kernel logs before pilot acceptance."
