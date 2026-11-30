@@ -21,7 +21,7 @@ noncomputable section
 attribute [local instance 10] Classical.propDecidable
 
 section Prod
-variable {I : Type*} [Fintype I] [DecidableEq I]
+variable {I : Type*} [Fintype I] [LinearOrder I]
 
 /-- The ordered product `S_0 ∘ S_1 ∘ ⋯ ∘ S_{k-1}` of cluster operators. -/
 def prodOp (ell : Finset I → (I → Bool) → ℝ) :
@@ -67,9 +67,9 @@ theorem prodOp_expand (ell : Finset I → (I → Bool) → ℝ) (hloc : ∀ U, L
       else 0
   | 0, T, _, f, x => by
     rw [Fintype.sum_unique]
-    have hm : ∀ i : Fin 0, (default : Fin 0 → Finset I) i ∈ T i := fun i => Fin.elim0 i
-    rw [if_pos hm]
-    simp [prodOp, sel_empty]
+    split_ifs with hm
+    · simp [prodOp, sel_empty]
+    · exact absurd (fun i => Fin.elim0 i) hm
   | k+1, T, hT, f, x => by
     have ih := prodOp_expand ell hloc k (Fin.tail T)
       (fun i j hij U hU V hV => hT i.succ j.succ
@@ -362,9 +362,9 @@ theorem abstract_norm_bound {G : Type*} [AddCommGroup G] (p : I → G)
   have hS0 : S 0 = ambientEval x c := by
     simp only [hS]
     rw [Fintype.sum_unique]
-    have hd : tupleDisjoint (default : Fin 0 → Finset I) := fun j => Fin.elim0 j
-    rw [if_pos hd]
-    simp [sel_empty]
+    split_ifs with hd
+    · simp [sel_empty]
+    · exact absurd (fun j => Fin.elim0 j) hd
   have hSk : ∀ k, 1 ≤ k → |S k| ≤ blockTerm h A k * M := fun k hk =>
     tuple_block_bound p h Act hAct3 hvan A hA0 hAct c hc M hM hb x k hk
   let φ : ℕ → ℝ := fun k => (1 / (k.factorial : ℝ)) * blockTerm h A k
