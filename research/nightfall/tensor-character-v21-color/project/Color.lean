@@ -6,6 +6,8 @@ import Mathlib.Tactic
 
 namespace Nightfall.TensorCharacterV21
 open Finset
+noncomputable section
+local instance (p : Prop) : Decidable p := Classical.propDecidable p
 set_option maxHeartbeats 20000000
 
 def colorOK {I : Type*} (k : ℕ) (U : Fin k → Finset I)
@@ -116,5 +118,6 @@ theorem colored_operator_identity {I : Type*} [Fintype I] [DecidableEq I]
       exact if_neg (fun hc => hd (color_implies_disjoint U c hc))
     rw [hz, zero_div, mul_zero]
 
+end
 end Nightfall.TensorCharacterV21
 #print axioms Nightfall.TensorCharacterV21.colored_operator_identity

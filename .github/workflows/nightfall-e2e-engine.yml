@@ -2,6 +2,10 @@ name: NIGHTFALL shared manuscript certification engine
 on:
   workflow_call:
     inputs:
+      manuscript_id:
+        required: false
+        default: ''
+        type: string
       coverage_id:
         required: false
         default: ''
@@ -26,6 +30,15 @@ jobs:
           persist-credentials: false
       - id: engine
         run: echo "sha=$(git -C _nightfall_engine rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Validate intake mode
+        env:
+          MANUSCRIPT_ID: ${{ inputs.manuscript_id }}
+          COVERAGE_ID: ${{ inputs.coverage_id }}
+        run: |
+          if [[ -n "$MANUSCRIPT_ID" && -n "$COVERAGE_ID" ]]; then
+            echo 'Choose certification or receipt-only audit, not both.' >&2
+            exit 1
+          fi
       - run: python3 _nightfall_engine/scripts/test_nightfall_e2e.py
   archive-audit:
     if: inputs.coverage_id != ''
@@ -55,7 +68,7 @@ jobs:
           path: e2e-closure.json
           if-no-files-found: error
   plan:
-    if: github.event_name != 'pull_request' && inputs.coverage_id == '' && startsWith(github.ref, 'refs/heads/nightfall/e2e-')
+    if: github.event_name != 'pull_request' && inputs.coverage_id == '' && (inputs.manuscript_id != '' || startsWith(github.ref, 'refs/heads/nightfall/e2e-'))
     needs: test
     runs-on: ubuntu-22.04
     timeout-minutes: 10
@@ -76,22 +89,32 @@ jobs:
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
+          MANUSCRIPT_ID: ${{ inputs.manuscript_id }}
         run: python3 _nightfall_engine/scripts/nightfall_e2e.py plan
   replay:
-    needs: plan
+    needs: [test, plan]
     if: needs.plan.outputs.has_pending == 'true'
     name: certify ${{ matrix.id }}
     strategy:
       fail-fast: false
       max-parallel: 4
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
-    runs-on: ubuntu-22.04
+    runs-on: ${{ matrix.modules != null && 'ubuntu-24.04' || 'ubuntu-22.04' }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: ./.github/actions/setup-nightfall-lean
+        if: matrix.modules != null
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: matrix.modules != null
+        with:
+          ref: ${{ needs.test.outputs.engine_sha }}
+          path: _nightfall_engine
+          persist-credentials: false
       - name: Install sandbox dependencies
+        if: matrix.modules == null
         run: |
           set -euo pipefail
           for attempt in 1 2 3; do
@@ -104,7 +127,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           UNIT_DIRECTORY: ${{ matrix.directory }}
           UNIT_ID: ${{ matrix.id }}
-        run: bash "$UNIT_DIRECTORY/run.sh" "$RUNNER_TEMP/nightfall-e2e/$UNIT_ID"
+          UNIT_JSON: ${{ toJSON(matrix) }}
+        run: |
+          if [[ "${{ matrix.modules != null }}" == true ]]; then
+            python3 _nightfall_engine/scripts/nightfall_source_replay.py --unit "$UNIT_JSON" --out "$RUNNER_TEMP/nightfall-e2e/$UNIT_ID"
+          else
+            bash "$UNIT_DIRECTORY/run.sh" "$RUNNER_TEMP/nightfall-e2e/$UNIT_ID"
+          fi
       - name: Preserve evidence even on failure
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

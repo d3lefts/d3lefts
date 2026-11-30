@@ -6,9 +6,17 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 import nightfall_e2e as e
+from nightfall_source_replay import dependency_order, repair_marked_proofs
 
 U = {"id": "wave-1", "directory": "research/nightfall/unit", "declarations": ["Example.theorem"], "inputs": ["lean-toolchain"]}
 D = {"schema": "nightfall-e2e/v1", "manuscript": "example", "units": [U]}
+
+def coverage_for(units):
+    return {"baseline_commit":"b"*40,"baseline_sha256":"c"*64,"path":"example.json",
+            "manuscript_sha256":"d"*64,"review_reference":"review",
+            "obligations":[{"id":u["id"],"location":u["id"],"declarations":u["declarations"]} for u in units]}
+GOOD = {"name": "certify wave-1", "conclusion": "success", "steps": [{"name": "Replay", "conclusion": "success"}]}
+
 GOOD = {"name": "certify wave-1", "conclusion": "success", "steps": [{"name": "Replay", "conclusion": "success"}]}
 
 class ControllerTests(unittest.TestCase):
@@ -89,7 +97,7 @@ class ControllerTests(unittest.TestCase):
 
     def test_planner_reuses_partial_success_and_invalidates_changed_input(self):
         current, old = "a"*40, "b"*40
-        unit2 = dict(U, id="wave-2")
+        unit2 = dict(U, id="wave-2", declarations=["Example.second"])
         doc = dict(D, units=[U, unit2])
         class Fake:
             repo = "owner/repo"
@@ -103,14 +111,18 @@ class ControllerTests(unittest.TestCase):
                 return [dict(GOOD, id=123, html_url="https://example.invalid/job/123"),
                         dict(GOOD, name="certify wave-2", conclusion="failure", id=124)]
         import json
-        with patch.object(e, "fingerprint", return_value={"unit": "hash"}), \
+        with patch.object(e, "load_coverage", return_value=coverage_for(doc["units"])), \
+             patch.object(e, "job_evidence", return_value=True), \
+             patch.object(e, "fingerprint", return_value={"unit": "hash"}), \
              patch.object(e.Path, "is_file", return_value=True), \
              patch.object(e, "git", return_value=json.dumps(doc)), \
              patch.object(e, "same_inputs", return_value=True):
             r = e.plan(Fake(), doc, current, 5)
             self.assertEqual([v["id"] for v in r["reused"]], ["wave-1"])
             self.assertEqual([v["id"] for v in r["pending"]], ["wave-2"])
-        with patch.object(e, "fingerprint", return_value={"unit": "hash"}), \
+        with patch.object(e, "load_coverage", return_value=coverage_for(doc["units"])), \
+             patch.object(e, "job_evidence", return_value=True), \
+             patch.object(e, "fingerprint", return_value={"unit": "hash"}), \
              patch.object(e.Path, "is_file", return_value=True), \
              patch.object(e, "same_inputs", return_value=False):
             r = e.plan(Fake(), doc, current, 5)
@@ -135,13 +147,17 @@ class ControllerTests(unittest.TestCase):
             def jobs(self, run):
                 return [{"name": "new-endpoints", "id": 91, "html_url": "https://example.invalid/job/91",
                          "conclusion": "success", "steps": [{"name": "Compare", "conclusion": "success"}]}]
-        with patch.object(e, "fingerprint", return_value={"unit": "hash"}), \
+        with patch.object(e, "load_coverage", return_value=coverage_for(doc["units"])), \
+             patch.object(e, "job_evidence", return_value=True), \
+             patch.object(e, "fingerprint", return_value={"unit": "hash"}), \
              patch.object(e.Path, "is_file", return_value=True), \
              patch.object(e, "same_inputs", return_value=True):
             r = e.plan(Fake(), doc, current, 5)
             self.assertEqual(r["pending"], [])
             self.assertEqual(r["reused"][0]["run"], 9)
-        with patch.object(e, "fingerprint", return_value={"unit": "hash"}), \
+        with patch.object(e, "load_coverage", return_value=coverage_for(doc["units"])), \
+             patch.object(e, "job_evidence", return_value=True), \
+             patch.object(e, "fingerprint", return_value={"unit": "hash"}), \
              patch.object(e.Path, "is_file", return_value=True), \
              patch.object(e, "same_inputs", return_value=False):
             r = e.plan(Fake(), doc, current, 5)
@@ -351,6 +367,189 @@ class ControllerTests(unittest.TestCase):
     def test_reusable_engine_job_names(self):
         self.assertEqual(e.accepted_job([dict(GOOD,name="certification / certify wave-1")],"certify wave-1","Replay")["conclusion"],"success")
         self.assertIsNone(e.accepted_job([dict(GOOD,name="unrelated / certify wave-1")],"certify wave-1","Replay"))
+
+    def test_receipt_first_returns_without_history_or_replay_for_complete_manuscript(self):
+        class Fake:
+            repo = "owner/repo"
+            def get(self, suffix):
+                if suffix != "/actions/runs/5":
+                    raise AssertionError("unnecessary history or source query: "+suffix)
+                return {"id":5,"head_repository":{"full_name":self.repo},"head_sha":"a"*40,
+                        "event":"push","path":e.WORKFLOW}
+        contract = dict(coverage_for([U]), archived_receipts=[{"job":7}])
+        rec = {"job":7,"archived":True,"declarations":U["declarations"]}
+        with patch.object(e,"load_coverage",return_value=contract), \
+             patch.object(e,"verify_archive",return_value=([rec],[])), \
+             patch.object(e,"expand_units",side_effect=AssertionError("do not plan new compilation")):
+            state = e.plan(Fake(),dict(D,units=[]),"a"*40,5)
+        self.assertEqual(state["pending"],[])
+        self.assertEqual(state["blocked"],[])
+        self.assertEqual(state["reused"],[rec])
+
+    def test_missing_inventory_blocks_but_unmapped_obligation_does_not_block_replay(self):
+        class Fake:
+            repo = "owner/repo"
+            def get(self, suffix):
+                return {"id":5,"head_repository":{"full_name":self.repo},"head_sha":"a"*40,
+                        "event":"push","path":e.WORKFLOW}
+        with patch.object(e,"load_coverage",return_value={"error":"missing canonical inventory"}):
+            state=e.plan(Fake(),D,"a"*40,5)
+        self.assertEqual(state["pending"],[])
+        self.assertTrue(state["blocked"])
+        second = dict(U,id="second",declarations=["Example.other"])
+        with patch.object(e,"load_coverage",return_value=coverage_for([U,second])), \
+             patch.object(e,"workflow_history",return_value=[]), \
+             patch.object(e,"fingerprint",return_value={"unit":"hash"}), \
+             patch.object(e.Path,"is_file",return_value=True):
+            state=e.plan(Fake(),D,"a"*40,5)
+        self.assertEqual([u["id"] for u in state["pending"]],["wave-1"])
+        self.assertEqual([u["id"] for u in state["blocked"]],["second"])
+
+    def test_redundant_failed_unit_does_not_veto_complete_named_coverage(self):
+        class Fake:
+            repo = "owner/repo"
+            def get(self, suffix):
+                return {"id":5,"head_repository":{"full_name":self.repo},"head_sha":"a"*40,
+                        "event":"push","path":e.WORKFLOW}
+            def jobs(self, run):
+                return []
+        state = {"manuscript":"Example","commit":"a"*40,"pending":[],
+                 "reused":[],"blocked":[dict(U,conclusion="missing-source",url=None)],
+                 "coverage":{},"receipt_first":True}
+        with patch.object(e,"coverage_result",return_value={"complete":True,
+                          "verified_declarations":U["declarations"]}):
+            self.assertEqual(e.close(Fake(),state,5)["status"],"manuscript-e2e-certified")
+        with patch.object(e,"coverage_result",return_value={"complete":False,
+                          "verified_declarations":[]}):
+            self.assertEqual(e.close(Fake(),state,5)["status"],"incomplete")
+
+    def test_planner_rejects_green_without_named_evidence_and_ignores_unrelated_units(self):
+        current, old = "a"*40, "b"*40
+        unrelated = dict(U,id="unrelated",declarations=["Example.unrelated"])
+        doc = dict(D,units=[U,unrelated])
+        class Fake:
+            repo="owner/repo"
+            def get(self,suffix):
+                base={"head_repository":{"full_name":self.repo},"event":"push","path":e.WORKFLOW,
+                      "workflow_id":77,"head_branch":"nightfall/e2e-example"}
+                if suffix=="/actions/runs/5":
+                    return dict(base,id=5,head_sha=current,status="in_progress")
+                return {"workflow_runs":[dict(base,id=4,head_sha=old,status="completed")]}
+            def jobs(self,run):
+                return [dict(GOOD,id=123,html_url="https://example.invalid/job/123")]
+        import json
+        with patch.object(e,"load_coverage",return_value=coverage_for([U])), \
+             patch.object(e,"fingerprint",return_value={"unit":"hash"}), \
+             patch.object(e.Path,"is_file",return_value=True), \
+             patch.object(e,"git",return_value=json.dumps(doc)), \
+             patch.object(e,"same_inputs",return_value=True), \
+             patch.object(e,"job_evidence",return_value=False):
+            state=e.plan(Fake(),doc,current,5)
+        self.assertEqual(state["reused"],[])
+        self.assertEqual([u["id"] for u in state["pending"]],["wave-1"])
+
+    def test_history_search_pages_beyond_first_hundred(self):
+        class Fake:
+            def get(self,suffix):
+                if suffix.endswith("&page=1"):
+                    return {"workflow_runs":[{"id":i} for i in range(100)]}
+                if suffix.endswith("&page=2"):
+                    return {"workflow_runs":[{"id":901}]}
+                raise AssertionError(suffix)
+        rows=list(e.workflow_history(Fake(),{"workflow_id":7,"head_branch":"test"}))
+        self.assertEqual(len(rows),101)
+        self.assertEqual(rows[-1]["id"],901)
+
+    def test_complete_mapping_with_missing_source_preserves_independent_replay(self):
+        second = dict(U, id="second", directory="research/nightfall/missing",
+                      declarations=["Example.other"])
+        doc = dict(D,units=[U,second])
+        class Fake:
+            repo="owner/repo"
+            def get(self,suffix):
+                return {"id":5,"head_repository":{"full_name":self.repo},"head_sha":"a"*40,
+                        "event":"push","path":e.WORKFLOW,"workflow_id":77,"head_branch":"nightfall/e2e-example"}
+            def jobs(self,run):
+                return []
+        def fp(commit,paths):
+            if second["directory"] in paths:
+                raise subprocess.CalledProcessError(1,"git")
+            return {"unit":"hash"}
+        with patch.object(e,"load_coverage",return_value=coverage_for([U,second])), \
+             patch.object(e,"workflow_history",return_value=[]), \
+             patch.object(e,"fingerprint",side_effect=fp), \
+             patch.object(e.Path,"is_file",return_value=True):
+            state=e.plan(Fake(),doc,"a"*40,5)
+        self.assertEqual([u["id"] for u in state["pending"]],["wave-1"])
+        self.assertEqual([u["id"] for u in state["blocked"]],["second"])
+        with patch.object(e,"coverage_result",return_value={"complete":False,"missing":[{"id":"second"}]}):
+            self.assertEqual(e.close(Fake(),state,5)["status"],"incomplete")
+
+    def test_source_runner_recovers_transitive_imports_and_ignores_comments(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "Core.lean").write_text("import Mathlib\n")
+            (root / "Middle.lean").write_text("import Core\n")
+            (root / "Terminal.lean").write_text("/- /- nested -/\nimport Ghost\n-/\nimport Middle\n-- import Ghost\n")
+            (root / "Ghost.lean").write_text("import Terminal\n")
+            self.assertEqual(dependency_order(root, ["Terminal", "Core"]),
+                             ["Core", "Middle", "Terminal"])
+            (root / "Core.lean").write_text("import Terminal\n")
+            with self.assertRaisesRegex(ValueError, "Cyclic"):
+                dependency_order(root, ["Terminal"])
+
+    def test_direct_manuscript_intake_needs_no_duplicate_manifest(self):
+        import json
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc = dict(D, coverage_id="example", manuscript_sha256="d"*64)
+            contract = dict(doc, schema="nightfall-manuscript-coverage/v1",
+                            review_reference="review", obligations=coverage_for([U])["obligations"],
+                            replay_units=[U])
+            (root / "example.json").write_text(json.dumps(contract))
+            self.assertEqual(e.intake_doc("example", root / "absent.json", root), doc)
+            with self.assertRaises(ValueError):
+                e.intake_doc("../example", root / "absent.json", root)
+
+    def test_retry_transient_http_and_fail_closed_on_missing(self):
+        from urllib.error import HTTPError
+        temporary = HTTPError("https://example.invalid", 503, "unavailable", {}, None)
+        missing = HTTPError("https://example.invalid", 404, "missing", {}, None)
+        from unittest.mock import Mock
+        operation = Mock(side_effect=[temporary, temporary, "original log"])
+        with patch.object(e.time, "sleep") as sleep:
+            self.assertEqual(e.retry_transient(operation, e.transient_http), "original log")
+            self.assertEqual(sleep.call_count, 2)
+        operation = Mock(side_effect=missing)
+        with self.assertRaises(HTTPError):
+            e.retry_transient(operation, e.transient_http)
+        self.assertEqual(operation.call_count, 1)
+        failure = subprocess.CalledProcessError(1, "gh", stderr="gh: HTTP 503")
+        self.assertTrue(e.transient_cli(failure))
+        self.assertFalse(e.transient_cli(subprocess.CalledProcessError(1, "gh", stderr="gh: HTTP 404")))
+
+    def test_proof_search_rewrites_only_explicit_placeholder(self):
+        frozen = 'theorem goal (n : Nat) : n + 0 = n := by\n'
+        old = frozen + '  -- NIGHTFALL_AUTOPROVE\n  fail "NIGHTFALL_AUTOPROVE"\n'
+        candidate, count = repair_marked_proofs(old)
+        self.assertEqual(count, 1)
+        self.assertTrue(candidate.startswith(frozen))
+        self.assertIn("omega", candidate)
+        self.assertNotIn("sorry", candidate)
+        ordinary = frozen + "  omega\n"
+        self.assertEqual(repair_marked_proofs(ordinary), (ordinary, 0))
+
+    def test_source_only_manifest(self):
+        unit = dict(U, modules=["A", "B.Terminal"])
+        doc = dict(D, units=[unit])
+        self.assertEqual(e.validate(doc), [unit])
+        self.assertEqual(e.spec(unit)["modules"], ["A", "B.Terminal"])
+        self.assertIn("scripts/nightfall_source_replay.py", e.inputs(unit, e.WORKFLOW))
+        for bad in ([], ["../A"], ["A", "A"], ["A; bad"]):
+            with self.assertRaises(ValueError):
+                e.validate(dict(D, units=[dict(unit, modules=bad)]))
+        self.assertEqual(e.validate(dict(D, units=[])), [])
+        self.assertEqual(e.validate({"schema":D["schema"],"manuscript":"pointer"}), [])
 
 if __name__ == "__main__":
     unittest.main()
