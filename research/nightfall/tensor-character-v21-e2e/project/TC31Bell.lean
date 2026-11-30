@@ -103,7 +103,9 @@ theorem refPatterns_card_bell {I : Type*} [DecidableEq I] (B : Finset I) (d : �
     have hib := (hP.1 D hD).2 hi
     simp only [a,dif_pos hib,e,Function.Embedding.coeFn_mk] at he
     have hh := congrArg Fin.val he
-    simp at hh
+    change (Fin.castLE (by simpa using hB)
+      ((Fintype.equivFin B) ⟨i, hib⟩) : Fin d).val + 1 = 0 at hh
+    omega
   let complete (P : Finset (Finset (Fin (d+1)))) :=
     insert (univ \ P.biUnion id) P
   have hcomplete (P : Finset (Finset (Fin (d+1))))
