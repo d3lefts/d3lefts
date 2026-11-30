@@ -74,7 +74,9 @@ theorem keep_bound (J : Finset I) (c : Coeff I) (M : ℝ) (hc : Bounded c M) :
       · intro h i hi hs
         exact (Finset.mem_sdiff.mp hi).2 (h hs)
     unfold keep dropCoords
-    rw [h]
+    by_cases hs : S ⊆ J
+    · rw [if_pos hs, if_pos (h.mpr hs)]
+    · rw [if_neg hs, if_neg (fun hh => hs (h.mp hh))]
   rw [he]
   exact dropCoords_bound _ _ _ hc
 

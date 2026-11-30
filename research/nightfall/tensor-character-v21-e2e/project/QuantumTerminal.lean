@@ -96,7 +96,18 @@ theorem quantum_simulation_of_fiber {I K A E : Type*}
   obtain ⟨J,hJ,F,hF,herr⟩ := acceptance_simulation_clipped_of_fiber
     f L hb hinj hK (2*T) (by omega) Kf hKf hfib c hd hbd ε δ hε hδ
   refine ⟨J,hJ,F,hF,?_⟩
-  simpa only [heval,ensembleAccept] using herr
+  have hset : (univ.filter (fun s : Coord K L → F2 =>
+        ε < |F (fun i => secretSigns (prefixTensor f L) s i.val) -
+          ensembleAccept P U ψ w effect T (secretSigns (prefixTensor f L) s)|)) =
+      (univ.filter (fun s : Coord K L → F2 =>
+        ε < |F (fun i => secretSigns (prefixTensor f L) s i.val) -
+          ambientEval (secretSigns (prefixTensor f L) s) c|)) := by
+    ext s
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    rw [heval]
+    rfl
+  rw [hset]
+  exact herr
 
 theorem quantum_zero_constant {I A E : Type*} [Fintype I] [LinearOrder I] [Fintype A]
     [NormedAddCommGroup E] [InnerProductSpace ℂ E]

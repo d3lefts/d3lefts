@@ -36,7 +36,7 @@ theorem sliced_mode_bound (V : Finset (K → A)) (H : Finset K) (m : K → A)
   have hq : ∀ h i a, 0 ≤ Q h i a := by
     intro h i a
     unfold Q
-    split_ifs <;> first | norm_num | exact hp i a
+    split_ifs <;> first | exact hp i a | norm_num
   have hmode : ∀ h i a, Q h i a ≤ Q h i (M h i) := by
     intro h i a
     by_cases hi : i ∈ H

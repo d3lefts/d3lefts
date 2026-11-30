@@ -73,8 +73,7 @@ theorem tensorOn_insert_rank (f : I → J → K → F2) (S : Finset J)
   apply le_antisymm
   · conv_lhs => rw [h1]
     exact rowRank_map_le _ _
-  · conv_lhs => skip
-    conv_rhs => rw [h2]
+  · conv_lhs => rw [h2]
     exact rowRank_map_le _ _
 
 theorem tensorOn_splits_insert (f : I → J → K → F2) (S : Finset J)
