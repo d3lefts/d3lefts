@@ -39,7 +39,8 @@ theorem factor_two_sum (j : Fin 2) :
     symm
     apply Finset.eq_of_subset_of_card_le (Finset.subset_univ _)
     simp [factor_card,axis_ne,first_ne_combined,second_ne_combined]
-  rw [← Finset.sum_univ, h]
+  change (∑ b ∈ (univ : Finset (Factor 2)),b.val j)=0
+  rw [h]
   rw [Finset.sum_insert,Finset.sum_pair]
   · fin_cases j <;> decide
   · exact second_ne_combined (by decide)
