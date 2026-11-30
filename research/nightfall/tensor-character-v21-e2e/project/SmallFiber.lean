@@ -158,9 +158,12 @@ theorem primitive_fiber_small_abstract {I J A G : Type*} [Fintype I] [DecidableE
           Finset.mem_powersetCard.mpr ⟨?_,rfl⟩⟩
         intro a ha
         obtain ⟨b,hb,h⟩ := hm a ha
-        exact Finset.mem_biUnion.mpr ⟨b,hb,by
-          unfold matchRows
-          exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩⟩
+        apply Finset.mem_biUnion.mpr
+        refine ⟨b,hb,?_⟩
+        letI : DecidablePred (fun a : I => ∀ j ∉ anchors f P ∪ H, f a j = f b j) :=
+          fun _ => Classical.propDecidable _
+        change a ∈ (univ : Finset I).filter (fun a => ∀ j ∉ anchors f P ∪ H, f a j = f b j)
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩
     let C := ∑ u ∈ Icc 1 d,(d*(Fintype.card A)^(2*d-2)).choose u
     have hfamily (P : Finset (Finset I)) (H : Finset J) : (family P H).card≤C := by
       by_cases h : (anchors f P∪H).card≤2*d-2
