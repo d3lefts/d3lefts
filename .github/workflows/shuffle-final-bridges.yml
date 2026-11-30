@@ -1,0 +1,71 @@
+name: Shuffle final mathematical bridges
+on:
+  pull_request:
+    branches: [nightfall/shuffle-bounded-orders]
+    paths:
+      - 'research/nightfall/formalization/shuffle/ShuffleLongRefinement.lean'
+      - '.github/workflows/shuffle-final-bridges.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  bridges:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Recover certified objects for exact N4 assembly
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p bridge-receipt "$RUNNER_TEMP/bridge-objects" "$RUNNER_TEMP/bridge-archives"
+          cd "$RUNNER_TEMP/bridge-archives"
+          gh api /repos/d3lefts/d3lefts/actions/artifacts/15354540457/zip > upper.zip
+          gh api /repos/d3lefts/d3lefts/actions/artifacts/15352149844/zip > lower.zip
+          echo 'ec86501a6400aeac493bbc5884ffc2e165c698fdf63442f699d2f047b4c6dc27  upper.zip' | sha256sum -c -
+          echo 'b02104abc40495254e8c075c1246186a74dc89cdd3041aeadd49f35121adb9ba  lower.zip' | sha256sum -c -
+          unzip -q upper.zip -d upper
+          unzip -q lower.zip -d lower
+          find upper -name '*.olean' -type f -exec cp '{}' "$RUNNER_TEMP/bridge-objects/" \;
+          find lower -name 'Lower*.olean' -type f -exec cp '{}' "$RUNNER_TEMP/bridge-objects/" \;
+          test -s "$RUNNER_TEMP/bridge-objects/BoundedTerminal.olean"
+          test -s "$RUNNER_TEMP/bridge-objects/LowerTerminal4.olean"
+      - name: Check final new theorem and actual exact N4 declaration
+        run: |
+          set -euo pipefail
+          dir=research/nightfall/formalization/shuffle
+          export LEAN_PATH="$RUNNER_TEMP/bridge-objects"
+          for mod in ShuffleCore ShuffleBoolean ShuffleGeometry ShuffleLower ShufflePair ShuffleBounded ShuffleWindows; do
+            if [ ! -f "$LEAN_PATH/$mod.olean" ]; then
+              lean -o "$LEAN_PATH/$mod.olean" "$dir/$mod.lean" > "bridge-receipt/$mod.log"
+            fi
+          done
+          lean "$dir/ShuffleLongRefinement.lean" 2>&1 | tee bridge-receipt/refinement.log
+          cat > bridge-receipt/N4Exact.lean <<'EOF'
+          import BoundedTerminal
+          import LowerTerminal4
+          namespace Nightfall.Shuffle
+          theorem N4_exact : ExactThreshold 4 20 :=
+            bounded_exact_from_adjacent (by decide) N4_bounded N4_lower
+          #print axioms N4_exact
+          end Nightfall.Shuffle
+          EOF
+          lean bridge-receipt/N4Exact.lean 2>&1 | tee bridge-receipt/exact.log
+          if grep -Er 'sorryAx|Lean\.ofReduceBool|_native|uses .sorry.' bridge-receipt; then exit 1; fi
+          sha256sum lean-toolchain "$dir/ShuffleLongRefinement.lean" bridge-receipt/N4Exact.lean > bridge-receipt/source.sha256
+          git rev-parse HEAD > bridge-receipt/commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-final-bridges
+          path: bridge-receipt/
