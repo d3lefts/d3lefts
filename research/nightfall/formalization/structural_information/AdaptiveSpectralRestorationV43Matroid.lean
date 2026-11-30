@@ -36,7 +36,7 @@ theorem supported_top_card (A : Finset ι) :
 
 theorem supported_rank_le_card (D : Submodule K (Word ι)) (A : Finset ι) :
     dualRank D A≤A.card := by
-  have h : supported D A≤supported (⊤ : Submodule K (Word ι)) A :=
+  have h : supported D A ≤ supported (⊤ : Submodule K (Word ι)) A :=
     fun v hv => ⟨Submodule.mem_top,hv.2⟩
   have hh := Submodule.finrank_mono h
   rw [supported_top_card] at hh
@@ -121,7 +121,9 @@ theorem matroid_surplus_identity (C : Submodule K (Word ι)) (rows : κ → Word
   have hr : (dualRank (annihilator C) A:ℝ)+
       (Module.finrank K (LinearMap.range (generatorColumnMap rows A)):ℝ)=A.card := by exact_mod_cast h
   unfold surplus
-  nlinarith
+  have he : (A.card:ℝ) = (dualRank (annihilator C) A:ℝ)+(Module.finrank K (LinearMap.range (generatorColumnMap rows A)):ℝ) := hr.symm
+  rw [he]
+  ring
 
 set_option pp.fullNames true
 #print axioms supported_top_card
