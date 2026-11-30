@@ -190,8 +190,8 @@ theorem effect_square_root [CompleteSpace E] (M : E→L[ℂ]E) (hM : 0≤M) (h1 
   have hsq : A*A=M := CFC.sqrt_mul_sqrt_self M hM
   have he (x : E) : ‖A x‖^2=(inner ℂ x (M x)).re := by
     have h : inner ℂ (A x) (A x)=inner ℂ x (M x) := by
-      rw [← ContinuousLinearMap.adjoint_inner_left,IsSelfAdjoint.adjoint_eq hs,
-        ← ContinuousLinearMap.comp_apply,← ContinuousLinearMap.mul_def,hsq]
+      rw [← ContinuousLinearMap.adjoint_inner_right,IsSelfAdjoint.adjoint_eq hs,
+        ← ContinuousLinearMap.mul_apply,hsq]
     have hh := congrArg Complex.re h
     simpa [inner_self_eq_norm_sq_to_K] using hh
   refine ⟨A,he,?_,?_⟩
