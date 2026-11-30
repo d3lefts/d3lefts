@@ -122,8 +122,8 @@ theorem scalar_subst_square {I : Type*} [DecidableEq I]
   unfold squareCoeff at h
   rw [h]
 
-def logScalar (k : ℕ) : ℝ := if k=0 then 0 else (-1:ℝ)^(k+1)/(k:ℝ)
-def expScalar (k : ℕ) : ℝ := 1/(k.factorial:ℝ)
+noncomputable def logScalar (k : ℕ) : ℝ := if k=0 then 0 else (-1:ℝ)^(k+1)/(k:ℝ)
+noncomputable def expScalar (k : ℕ) : ℝ := 1/(k.factorial:ℝ)
 
 theorem log_coeff_scalar {I : Type*} (k : ℕ) :
     PowerSeries.coeff k (PowerSeries.log (MvPolynomial I ℝ)) =
@@ -181,7 +181,8 @@ theorem exp_log_inverse {I : Type*}
   unfold PowerSeries.logOf
   rw [← PowerSeries.subst_comp_subst_apply PowerSeries.HasSubst.log hA,
     PowerSeries.subst_exp_log,PowerSeries.subst_add hA,PowerSeries.subst_X hA]
-  simp
+  rw [PowerSeries.subst_one hA]
+  abel
 
 -- Equation (6) in ordered-partition form: orderedPower enumerates disjoint
 -- blocks by removing the first block and recursing on its complement.
@@ -228,9 +229,10 @@ theorem binary_small_primitive {I P : Type*} [LinearOrder I]
     funext j
     have hj := congrFun hsum j
     change p a j + p b j = 0 at hj
-    generalize p a j = u at *
-    generalize p b j = v at *
-    fin_cases u <;> fin_cases v <;> simp_all
+    have hneg : -(p b j) = p b j := by
+      generalize p b j = v
+      fin_cases v <;> decide
+    exact (eq_neg_of_add_eq_zero_left hj).trans hneg
 
 theorem symbol_log_small_zero {I P : Type*} [LinearOrder I]
     (p : I → P → F2) (x : I → ℝ) (hn : ∀ i, p i ≠ 0)
