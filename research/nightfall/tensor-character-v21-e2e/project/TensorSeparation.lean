@@ -94,7 +94,7 @@ theorem tensor_code_separation {K A : Type} [Fintype K] [DecidableEq K]
     rw [code_card]
     calc
       2=2^1 := by decide
-      _≤_ := Nat.pow_le_pow_right (by decide) (by have h : 0 < (2:ℕ)^n := by positivity; omega)
+      _≤_ := Nat.pow_le_pow_right (by decide) (Nat.succ_le_of_lt (by positivity : 0 < (2:ℕ)^n))
   have hd' : 0<(2:ℝ)^n-2*t := by nlinarith [show 0<(2:ℝ)^n by positivity]
   have ht' : 2*t<2^n := by
     have hh : (2:ℝ)*t < 2^n := by linarith
@@ -109,7 +109,7 @@ theorem tensor_code_separation {K A : Type} [Fintype K] [DecidableEq K]
   let Λ := listCap (2^(2^n)) (3^n) (2^n) t b r
   let M : ℝ := ((2^(2^n):ℕ):ℝ)
   have hLpos : 0<Λ := lt_of_lt_of_le zero_lt_one
-    (listCap_ge_one _ _ _ _ _ _ (by have h : 0 < (2:ℕ)^(2^n) := by positivity; omega) ht')
+    (listCap_ge_one _ _ _ _ _ _ (Nat.succ_le_of_lt (by positivity : 0 < (2:ℕ)^(2^n))) ht')
   have hlog := Real.log_le_log (Real.rpow_pos_of_pos (by norm_num : (0:ℝ)<2) _) hratio
   rw [Real.log_rpow (by norm_num : (0:ℝ)<2)] at hlog
   have hlog2 : 0<Real.log 2 := Real.log_pos (by norm_num)
@@ -120,11 +120,10 @@ theorem tensor_code_separation {K A : Type} [Fintype K] [DecidableEq K]
   have hη : 0≤1-2*eta := by linarith
   refine ⟨(max_le_max le_rfl (sub_le_sub_right (mul_le_mul_of_nonneg_left hgap hη) _)).trans h.1,?_⟩
   intro m w p hw hw1 hp hp1 hmix
-  calc
-    _≤(1-2*eta)*(M/Λ) := mul_le_mul_of_nonneg_left hratio hη
-    _≤m := by
-      rw [← mul_div_assoc]
-      exact h.2 m w p hw hw1 hp hp1 hmix
+  have hm : (1-2*eta)*(M/Λ) ≤ (m:ℝ) := by
+    rw [← mul_div_assoc]
+    exact h.2 m w p hw hw1 hp hp1 hmix
+  exact (mul_le_mul_of_nonneg_left hratio hη).trans hm
 
 /-- Exponential versus polynomial asymptotic mechanism: any nonnegative
 sequence whose polynomial budget times (3/4)^n tends to zero eventually
