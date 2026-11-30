@@ -65,6 +65,7 @@ def main():
     expected_lean_sources = len(lean_registry["modules"])
     checks = [
         ("index.html", "archive", "flagships", "new-moon.html"),
+        ("research-overview.html", "archive", "flagships", "new-moon.html"),
         ("new-moon.html", "moon", "archived-records", "index.html"),
         ("active-proof-passport.html", None, "q2-influence", "index.html"),
         ("discovery-system.html", None, "cycle", "constellation.html#map"),
@@ -82,8 +83,10 @@ def main():
                 raise ValueError("Missing required section #" + anchor)
             if destination not in parsed.links:
                 raise ValueError("Missing direct destination link " + destination)
-            if path == "index.html" and "class=\"nf-claim-passport\"" not in html:
-                raise ValueError("Active proof-status summary missing in NULL FIELD")
+            if path == "research-overview.html" and "class=\"nf-claim-passport\"" not in html:
+                raise ValueError("Detailed active proof-status summaries missing")
+            if path == "index.html" and (not {"flagships", "research-programs", "selected-publications", "portfolio-certification", "about-nightfall"}.issubset(parsed.ids) or "publications.html" not in parsed.links or "research-overview.html#flagships" not in parsed.links):
+                raise ValueError("Compact homepage scientific navigation missing")
             if path == "new-moon.html" and ("verify_sidon30_standalone.py" not in html or "0.380856370118" not in html):
                 raise ValueError("Archived Erdős or Sidon evidence missing from deployed NEW MOON")
             if path == "discovery-system.html" and ("discovery-system.css" not in html or "Source-linked" not in html and "SOURCE-LINKED" not in html or "active-proof-passport.json" not in parsed.links):

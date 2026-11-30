@@ -1,7 +1,8 @@
 "use strict";
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
-const field=fs.readFileSync("docs/index.html","utf8");
+// Preserve the complete detailed overview regression; compact front-door checks live in test_compact_home.cjs.
+const field=fs.readFileSync("docs/research-overview.html","utf8");
 const moon=fs.readFileSync("docs/new-moon.html","utf8");
 const chrome=fs.readFileSync("docs/site.js","utf8");
 const nav=field.match(/<nav class="nav" id="site-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1]||"";
