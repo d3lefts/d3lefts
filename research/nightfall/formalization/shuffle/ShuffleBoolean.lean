@@ -149,7 +149,7 @@ structure Lit where
   positive : Bool
   deriving DecidableEq, Repr
 
-def Clause := List Lit
+abbrev Clause := List Lit
 def Valuation := Nat → Nat → Bool
 
 def negLit (l : Lit) : Lit := ⟨l.i,l.j,!l.positive⟩
@@ -163,10 +163,10 @@ theorem eval_negLit (v : Valuation) (l : Lit) :
   | mk i j p => cases p <;> simp [evalLit,negLit]
 
 def ClauseSat (v : Valuation) (c : Clause) : Prop :=
-  ∃ l ∈ c, evalLit v l = true
+  ∃ l : Lit, l ∈ c ∧ evalLit v l = true
 
 def AllFalse (v : Valuation) (c : Clause) : Prop :=
-  ∀ l ∈ c, evalLit v l = false
+  ∀ l : Lit, l ∈ c → evalLit v l = false
 
 def AllSat (v : Valuation) : List Clause → Prop
   | [] => True
