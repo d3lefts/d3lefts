@@ -16,7 +16,7 @@ set_option maxHeartbeats 30000000
 variable {J K : Type*} [Fintype J] [LinearOrder J]
   [Fintype K] [DecidableEq K]
 
-def pureFactor (K : Type*) [Fintype K] := {a : K → F2 // a ≠ 0}
+abbrev pureFactor (K : Type*) [Fintype K] := {a : K → F2 // a ≠ 0}
 
 def e0 (k0 : K) : pureFactor K :=
   ⟨fun k => if k=k0 then 1 else 0, by
@@ -265,6 +265,86 @@ theorem full_pure_fiber_lower (k0 k1 : K) (hne : k0≠k1) (d : ℕ)
     have hh := congrArg (varying (fun a : J → pureFactor K => a)) he
     rwa [splitSupport_varying,splitSupport_varying] at hh
 
+/-- Relate the explicit full-row model to the very same recursive tensor
+coordinates used by the upper bound. No change of source or query index. -/
+def fullFactors (L : ℕ) (k0 : K)
+    (a : Fin L → pureFactor K) (j : ℕ) : K → F2 :=
+  if h : j<L then (a ⟨j,h⟩).val else (e0 k0).val
+
+theorem fullFactors_nonzero (L : ℕ) (k0 : K)
+    (a : Fin L → pureFactor K) (j : ℕ) :
+    fullFactors L k0 a j≠0 := by
+  unfold fullFactors
+  split_ifs <;> exact Subtype.property _
+
+theorem full_prefix_eval (L : ℕ) (k0 : K)
+    (a : Fin L → pureFactor K) (x : Nightfall.TensorCharacterV12.Wave4.Coord K L) :
+    Nightfall.TensorCharacterV12.Wave4.prefixTensor (fullFactors L k0) L a x =
+      pureEval a (coordAssignment L x) := by
+  rw [prefix_as_assignment]
+  unfold pureEval
+  apply Finset.prod_congr rfl
+  intro j _
+  simp [fullFactors,j.isLt]
+
+theorem full_prefix_injective (L : ℕ) (k0 : K) :
+    Function.Injective (Nightfall.TensorCharacterV12.Wave4.prefixTensor (fullFactors L k0) L) := by
+  intro a b h
+  funext j
+  apply Subtype.ext
+  have h' := (Nightfall.TensorCharacterV12.SourceGeometry.prefix_tensor_unique
+    (fullFactors L k0) (fullFactors_nonzero L k0) a b L).mp h j.val j.isLt
+  simpa [fullFactors,j.isLt] using h'
+
+theorem full_fiber_model (L : ℕ) (k0 k1 : K) (d : ℕ) :
+    primitiveFiber (pureEval (J:=Fin L) (K:=K)) d (pureEval (fun _ : Fin L => e01 k0 k1)) =
+    primitiveFiber (Nightfall.TensorCharacterV12.Wave4.prefixTensor (fullFactors L k0) L) d
+      (Nightfall.TensorCharacterV12.Wave4.prefixTensor (fullFactors L k0) L
+        (fun _ : Fin L => e01 k0 k1)) := by
+  classical
+  let g := Nightfall.TensorCharacterV12.Wave4.prefixTensor (fullFactors L k0) L
+  let a0 : Fin L → pureFactor K := fun _ => e01 k0 k1
+  have hsum (C : Finset (Fin L → pureFactor K))
+      (z : (Fin L → K) → F2) (z' : Nightfall.TensorCharacterV12.Wave4.Coord K L → F2)
+      (hz : ∀ x,z' x=z (coordAssignment L x)) :
+      (∑ a ∈ C,pureEval a)=z ↔ (∑ a ∈ C,g a)=z' := by
+    constructor
+    · intro h
+      funext x
+      rw [hz x]
+      have hx := congrFun h (coordAssignment L x)
+      simp only [Finset.sum_apply] at hx ⊢
+      simpa only [g,full_prefix_eval] using hx
+    · intro h
+      funext y
+      obtain ⟨x,rfl⟩ := coordAssignment_surj L y
+      have hx := congrFun h x
+      simp only [Finset.sum_apply] at hx ⊢
+      rw [hz x] at hx
+      simpa only [g,full_prefix_eval] using hx
+  have hprim (C : Finset (Fin L → pureFactor K)) :
+      Primitive (pureEval (J:=Fin L) (K:=K)) C ↔ Primitive g C := by
+    constructor
+    · intro h T hT hn hz
+      exact h T hT hn ((hsum T 0 0 (fun _ => rfl)).mpr hz)
+    · intro h T hT hn hz
+      exact h T hT hn ((hsum T 0 0 (fun _ => rfl)).mp hz)
+  ext C
+  simp only [primitiveFiber,Finset.mem_filter,Finset.mem_univ,true_and]
+  rw [hprim,hsum C (pureEval a0) (g a0) (full_prefix_eval L k0 a0)]
+
+theorem actual_full_fiber_lower (L : ℕ) (k0 k1 : K) (hne : k0≠k1) (d : ℕ)
+    (hd : 1≤d) :
+    L.choose (d-1) ≤
+      (primitiveFiber (Nightfall.TensorCharacterV12.Wave4.prefixTensor (fullFactors L k0) L)
+        d (Nightfall.TensorCharacterV12.Wave4.prefixTensor (fullFactors L k0) L
+          (fun _ : Fin L => e01 k0 k1))).card := by
+  have h := full_pure_fiber_lower (J:=Fin L) k0 k1 hne d hd
+  rw [Fintype.card_fin,full_fiber_model L k0 k1 d] at h
+  exact h
+
 end
 end Nightfall.TC31
 #print axioms Nightfall.TC31.full_pure_fiber_lower
+
+#print axioms Nightfall.TC31.actual_full_fiber_lower
