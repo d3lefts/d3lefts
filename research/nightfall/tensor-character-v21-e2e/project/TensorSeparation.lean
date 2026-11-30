@@ -25,17 +25,25 @@ theorem tensor_list_ratio (n b r t : ℕ) (α : ℝ)
   have hd : 0<(2:ℝ)^n-2*t := by nlinarith
   have hden : 0<1-2*α := by linarith
   have hden' : (1-2*α)*(2:ℝ)^n≤(2:ℝ)^n-2*t := by nlinarith
-  have ht' : 2*t<2^n := by exact_mod_cast hd
+  have ht' : 2*t<2^n := by
+    have hh : (2:ℝ)*t < 2^n := by linarith
+    exact_mod_cast hh
   let A := (b:ℝ)*r*(3/2:ℝ)^n/(1-2*α)
   let a := (r:ℝ)*b*(3:ℝ)^n/((2:ℝ)^n-2*t)
   have ha : a≤A := by
     calc
       _≤(r:ℝ)*b*(3:ℝ)^n/((1-2*α)*(2:ℝ)^n) :=
         div_le_div_of_nonneg_left (by positivity) (mul_pos hden hpow) hden'
-      _=_ := by dsimp [A]; rw [div_pow]; ring
+      _=_ := by
+        dsimp [A]
+        rw [div_pow]
+        field_simp [hden.ne', hpow.ne'] <;> ring
   let M : ℝ := ((2^(2^n):ℕ):ℝ)
   let Λ := listCap (2^(2^n)) (3^n) (2^n) t b r
-  have hΛ : 0<Λ := lt_of_lt_of_le zero_lt_one (listCap_ge_one _ _ _ _ _ _ (by positivity) ht')
+  have hMnat : 1 ≤ (2:ℕ)^(2^n) := by
+    have h : 0 < (2:ℕ)^(2^n) := by positivity
+    omega
+  have hΛ : 0<Λ := lt_of_lt_of_le zero_lt_one (listCap_ge_one _ _ _ _ _ _ hMnat ht')
   have hM : 0<M := by dsimp [M]; positivity
   have hMpow : M=(2:ℝ)^((2:ℝ)^n) := by
     dsimp [M]
@@ -50,11 +58,12 @@ theorem tensor_list_ratio (n b r t : ℕ) (α : ℝ)
       push_cast
       exact min_le_right _ _
     exact hh.trans (Real.rpow_le_rpow_of_exponent_le (by norm_num) ha)
-  rw [Real.rpow_max (by norm_num : (1:ℝ)≤2)]
-  apply max_le
-  · rw [Real.rpow_zero]
+  change (2:ℝ)^(max 0 (tensorGap n b r α)) ≤ M/Λ
+  by_cases hg : tensorGap n b r α ≤ 0
+  · rw [max_eq_left hg, Real.rpow_zero]
     exact (le_div_iff₀ hΛ).mpr (by simpa using hΛM)
-  · change (2:ℝ)^((2:ℝ)^n-A)≤M/Λ
+  · rw [max_eq_right (le_of_lt (lt_of_not_ge hg))]
+    change (2:ℝ)^((2:ℝ)^n-A)≤M/Λ
     rw [Real.rpow_sub (by norm_num : (0:ℝ)<2),← hMpow]
     exact div_le_div_of_nonneg_left hM.le hΛ hΛA
 
@@ -79,15 +88,17 @@ theorem tensor_code_separation {K A : Type} [Fintype K] [DecidableEq K]
     (∀ (m : ℕ) (w : Fin m → ℝ) (p : Fin m → K → A → ℝ),
       (∀ j,0≤w j) → (∑ j,w j=1) → (∀ j i a,0≤p j i a) →
       (∀ j i,∑ a,p j i a=1) → (∀ z,ν z=∑ j,w j*prodMass (p j) z) →
-      (1-2*eta)*(2:ℝ)^(max 0 (tensorGap n b r α))≤m) := by
+      (1-2*eta)*(2:ℝ)^(max 0 (tensorGap n b r α)) ≤ (m:ℝ)) := by
   classical
   have hM : 2≤(code n).card := by
     rw [code_card]
     calc
       2=2^1 := by decide
-      _≤_ := Nat.pow_le_pow_right (by decide) (by positivity)
+      _≤_ := Nat.pow_le_pow_right (by decide) (by have h : 0 < (2:ℕ)^n := by positivity; omega)
   have hd' : 0<(2:ℝ)^n-2*t := by nlinarith [show 0<(2:ℝ)^n by positivity]
-  have ht' : 2*t<2^n := by exact_mod_cast hd'
+  have ht' : 2*t<2^n := by
+    have hh : (2:ℝ)*t < 2^n := by linarith
+    exact_mod_cast hh
   have h := robust_representation_obstruction (code n) hM (2^n) t b r ht' hb hr
     E T L hlocal hL hdepth (fun x hx y hy hne => code_distance n x y hx hy hne)
     ν hν hν1 k hk hk1 hks hunif eta heta heta' hs
@@ -98,7 +109,7 @@ theorem tensor_code_separation {K A : Type} [Fintype K] [DecidableEq K]
   let Λ := listCap (2^(2^n)) (3^n) (2^n) t b r
   let M : ℝ := ((2^(2^n):ℕ):ℝ)
   have hLpos : 0<Λ := lt_of_lt_of_le zero_lt_one
-    (listCap_ge_one _ _ _ _ _ _ (by positivity) ht')
+    (listCap_ge_one _ _ _ _ _ _ (by have h : 0 < (2:ℕ)^(2^n) := by positivity; omega) ht')
   have hlog := Real.log_le_log (Real.rpow_pos_of_pos (by norm_num : (0:ℝ)<2) _) hratio
   rw [Real.log_rpow (by norm_num : (0:ℝ)<2)] at hlog
   have hlog2 : 0<Real.log 2 := Real.log_pos (by norm_num)
