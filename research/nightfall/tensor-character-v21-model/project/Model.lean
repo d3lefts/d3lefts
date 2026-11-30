@@ -23,8 +23,13 @@ theorem binary_neg (a : Binary) : -a = a := by
 
 theorem binaryChar_add (a b : Binary) :
     binaryChar (a+b) = binaryChar a * binaryChar b := by
-  rcases binary_cases a with h₁|h₁ <;> rcases binary_cases b with h₂|h₂ <;> rw [h₁,h₂] <;>
-    norm_num [binaryChar_zero,binaryChar_one,show (1 : Binary)+1=0 by decide,show (2 : Binary)=0 by decide]
+  rcases binary_cases a with ha | ha <;> rcases binary_cases b with hb | hb
+  · rw [ha,hb,zero_add,binaryChar_zero,mul_one]
+  · rw [ha,hb,zero_add,binaryChar_zero,one_mul]
+  · rw [ha,hb,add_zero,binaryChar_zero,mul_one]
+  · have h : (1 : Binary) + 1 = 0 := by decide
+    rw [ha,hb,h,binaryChar_zero,binaryChar_one]
+    norm_num
 
 def pair {P : Type*} [Fintype P] (s a : P → Binary) : Binary :=
   ∑ j, s j * a j
