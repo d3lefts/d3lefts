@@ -5,7 +5,7 @@
   "numbered_results": 11,
   "numbered_results_with_candidate_paths": 11,
   "verified_v31_numbered_results": 0,
-  "scope": "Count of numbered statements with candidate proof paths, not proof validity, line coverage, or estimated remaining effort. Earlier receipts are retained but not reattributed to v3.1 without statement and dependency checking.",
+  "scope": "Count of numbered statements with candidate proof paths, not proof validity, line coverage, or estimated remaining effort. Earlier receipts are retained but not reattributed to v3.1 without statement and dependency checking. Exact PDF bytes independently recovered and SHA-256 verified; theorem numbers 7–12 follow the printed Remark 6. Statement-equivalence review and actual kernel replay remain pending.",
   "groups": [
     {
       "number": 1,
@@ -15,7 +15,9 @@
         "Nightfall.TC31.projection_fixed",
         "Nightfall.TC31.projected_monomial_convex",
         "Nightfall.TC31.W31_growth",
-        "Nightfall.TC31.small_degree_projection_identity"
+        "Nightfall.TC31.small_degree_projection_identity",
+        "Nightfall.TC31.projection_norm_all_bounds",
+        "Nightfall.TC31.projection_image_iff"
       ]
     },
     {
@@ -64,7 +66,7 @@
       ]
     },
     {
-      "number": 6,
+      "number": 7,
       "title": "Connected locality",
       "decls": [
         "Nightfall.TensorCharacterV12.SourceGeometry.rank_connected_locality",
@@ -73,7 +75,7 @@
       ]
     },
     {
-      "number": 7,
+      "number": 8,
       "title": "Reference-anchored circuit locality",
       "decls": [
         "Nightfall.TC21.actual_anchored_circuit_sites",
@@ -82,28 +84,29 @@
       ]
     },
     {
-      "number": 8,
+      "number": 9,
       "title": "Root-influence sum",
       "decls": [
         "Nightfall.TensorCharacterV21.root_influence_sum"
       ]
     },
     {
-      "number": 9,
+      "number": 10,
       "title": "Depth-independent loss transfer",
       "decls": [
-        "Nightfall.TC31.actual_general_shift"
+        "Nightfall.TC31.actual_general_shift",
+        "Nightfall.TC31.degree_zero_shift_exact"
       ]
     },
     {
-      "number": 10,
+      "number": 11,
       "title": "Robust representation obstruction (imported)",
       "decls": [
         "Nightfall.TC21.robust_representation_obstruction"
       ]
     },
     {
-      "number": 11,
+      "number": 12,
       "title": "Tensor-code separation",
       "decls": [
         "Nightfall.StructuralInformation.PaperVITensorTerminal.code_exact_parameters",
