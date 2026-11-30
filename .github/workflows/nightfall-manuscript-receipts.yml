@@ -1,0 +1,28 @@
+name: NIGHTFALL manuscript receipt reconciliation
+on:
+  pull_request:
+    paths:
+      - '.nightfall/coverage/**'
+      - 'scripts/nightfall_e2e.py'
+      - '.github/workflows/nightfall-manuscript-receipts.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  receipt-reconciliation:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Reconcile completed shuffle manuscript from original jobs only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/nightfall_e2e.py audit --coverage-file .nightfall/coverage/shuffle-v2-1.json
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: shuffle-v2-1-full-receipt-audit
+          path: e2e-closure.json
+          if-no-files-found: error
