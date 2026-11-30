@@ -1,0 +1,160 @@
+import SymbolLog
+import Mathlib.RingTheory.PowerSeries.Exp
+
+namespace Nightfall.TensorCharacterV21
+open Finset
+open RealSeries
+set_option maxHeartbeats 20000000
+
+noncomputable def orderedPower {I : Type*} [DecidableEq I] (a : Finset I → ℝ) :
+    ℕ → Finset I → ℝ
+  | 0, S => if S = ∅ then 1 else 0
+  | k+1, S => ∑ U ∈ S.powerset, a U * orderedPower a k (S \ U)
+
+theorem orderedPower_congr {I : Type*} [DecidableEq I]
+    (a b : Finset I → ℝ) (S : Finset I)
+    (h : ∀ T ⊆ S, a T = b T) (k : ℕ) :
+    orderedPower a k S = orderedPower b k S := by
+  induction k generalizing S with
+  | zero => rfl
+  | succ k ih =>
+    simp only [orderedPower]
+    apply Finset.sum_congr rfl
+    intro U hU
+    rw [h U (Finset.mem_powerset.mp hU),
+      ih (S \ U) (fun T hT => h T (hT.trans Finset.sdiff_subset))]
+
+theorem sq_one {I : Type*} [DecidableEq I] (S : Finset I) :
+    squareCoeff (1 : PowerSeries (MvPolynomial I ℝ)) S =
+      if S = ∅ then 1 else 0 := by
+  classical
+  by_cases h : S = ∅
+  · subst S
+    simp [squareCoeff,squareIndex,PowerSeries.coeff_one,MvPolynomial.coeff_one]
+  · have hc : S.card ≠ 0 := fun hz => h (Finset.card_eq_zero.mp hz)
+    simp [squareCoeff,PowerSeries.coeff_one,hc,h]
+
+theorem homogeneous_one {I : Type*} [DecidableEq I] :
+    SquareHomogeneous (1 : PowerSeries (MvPolynomial I ℝ)) := by
+  classical
+  intro n S hn
+  by_cases hz : n = 0
+  · subst n
+    have hS : S ≠ ∅ := by intro h; subst S; exact hn rfl
+    have hidx : 0 ≠ squareIndex S := by
+      intro h
+      apply hS
+      apply squareIndex_injective
+      simpa [squareIndex] using h.symm
+    simp [PowerSeries.coeff_one,MvPolynomial.coeff_one,hidx]
+  · simp [PowerSeries.coeff_one,hz]
+
+theorem homogeneous_sub {I : Type*} [DecidableEq I]
+    (F G : PowerSeries (MvPolynomial I ℝ))
+    (hF : SquareHomogeneous F) (hG : SquareHomogeneous G) :
+    SquareHomogeneous (F-G) := by
+  intro n S h
+  simp [map_sub,MvPolynomial.coeff_sub,hF n S h,hG n S h]
+
+theorem homogeneous_pow {I : Type*} [DecidableEq I]
+    (F : PowerSeries (MvPolynomial I ℝ)) (hF : SquareHomogeneous F) (k : ℕ) :
+    SquareHomogeneous (F^k) := by
+  induction k with
+  | zero => simpa using (homogeneous_one (I := I))
+  | succ k ih => rw [pow_succ']; exact squareHomogeneous_mul F _ hF ih
+
+theorem squareCoeff_pow_ordered {I : Type*} [DecidableEq I]
+    (F : PowerSeries (MvPolynomial I ℝ)) (hF : SquareHomogeneous F)
+    (k : ℕ) (S : Finset I) :
+    squareCoeff (F^k) S = orderedPower (squareCoeff F) k S := by
+  induction k generalizing S with
+  | zero => simpa [orderedPower] using sq_one S
+  | succ k ih =>
+    rw [pow_succ',graded_product_squareCoeff F _ hF (homogeneous_pow F hF k)]
+    simp_rw [ih]
+    rfl
+
+theorem coeff_subst_range {I : Type*}
+    (F A : PowerSeries (MvPolynomial I ℝ)) (hA : PowerSeries.constantCoeff A = 0)
+    (n : ℕ) :
+    PowerSeries.coeff n (F.subst A) =
+      ∑ k ∈ range (n+1), PowerSeries.coeff k F * PowerSeries.coeff n (A^k) := by
+  rw [PowerSeries.coeff_subst' (PowerSeries.HasSubst.of_constantCoeff_zero' hA)]
+  simp only [smul_eq_mul]
+  apply finsum_eq_sum_of_support_subset
+  intro k hk
+  by_contra hn
+  have hkn : n < k := by
+    have h : ¬ k < n+1 := fun h => hn (Finset.mem_range.mpr h)
+    omega
+  have horder : (k : ℕ∞) ≤ (A^k).order :=
+    PowerSeries.le_order_pow_of_constantCoeff_eq_zero k hA
+  have hz : PowerSeries.coeff n (A^k) = 0 :=
+    PowerSeries.coeff_of_lt_order n (lt_of_lt_of_le (by exact_mod_cast hkn) horder)
+  exact hk (by simp [hz])
+
+theorem scalar_subst_homogeneous {I : Type*} [DecidableEq I]
+    (F A : PowerSeries (MvPolynomial I ℝ)) (hA : PowerSeries.constantCoeff A = 0)
+    (hHom : SquareHomogeneous A) (c : ℕ → ℝ)
+    (hc : ∀ k, PowerSeries.coeff k F = MvPolynomial.C (c k)) :
+    SquareHomogeneous (F.subst A) := by
+  intro n S hn
+  rw [coeff_subst_range F A hA]
+  simp only [MvPolynomial.coeff_sum]
+  apply Finset.sum_eq_zero
+  intro k _
+  rw [hc,MvPolynomial.coeff_C_mul,homogeneous_pow A hHom k n S hn,mul_zero]
+
+theorem scalar_subst_square {I : Type*} [DecidableEq I]
+    (F A : PowerSeries (MvPolynomial I ℝ)) (hA : PowerSeries.constantCoeff A = 0)
+    (hHom : SquareHomogeneous A) (c : ℕ → ℝ)
+    (hc : ∀ k, PowerSeries.coeff k F = MvPolynomial.C (c k))
+    (S : Finset I) :
+    squareCoeff (F.subst A) S =
+      ∑ k ∈ range (S.card+1), c k * orderedPower (squareCoeff A) k S := by
+  unfold squareCoeff at *
+  rw [coeff_subst_range F A hA]
+  simp only [MvPolynomial.coeff_sum]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [hc,MvPolynomial.coeff_C_mul]
+  have h := squareCoeff_pow_ordered A hHom k S
+  unfold squareCoeff at h
+  rw [h]
+
+noncomputable def logScalar (k : ℕ) : ℝ := if k=0 then 0 else (-1:ℝ)^(k+1)/(k:ℝ)
+noncomputable def expScalar (k : ℕ) : ℝ := 1/(k.factorial:ℝ)
+
+theorem log_coeff_scalar {I : Type*} (k : ℕ) :
+    PowerSeries.coeff k (PowerSeries.log (MvPolynomial I ℝ)) =
+      MvPolynomial.C (logScalar k) := by
+  rw [PowerSeries.coeff_log]
+  by_cases h : k=0
+  · simp [logScalar,h]
+  · rw [if_neg h,IsScalarTower.algebraMap_apply ℚ ℝ (MvPolynomial I ℝ)]
+    simp [logScalar,h,MvPolynomial.algebraMap_eq]
+
+theorem exp_coeff_scalar {I : Type*} (k : ℕ) :
+    PowerSeries.coeff k (PowerSeries.exp (MvPolynomial I ℝ)) =
+      MvPolynomial.C (expScalar k) := by
+  rw [PowerSeries.coeff_exp,IsScalarTower.algebraMap_apply ℚ ℝ (MvPolynomial I ℝ)]
+  simp [expScalar,MvPolynomial.algebraMap_eq]
+
+theorem log_homogeneous {I : Type*} [DecidableEq I]
+    (F : PowerSeries (MvPolynomial I ℝ)) (h0 : PowerSeries.constantCoeff F = 1)
+    (hF : SquareHomogeneous F) : SquareHomogeneous (PowerSeries.logOf F) := by
+  unfold PowerSeries.logOf
+  exact scalar_subst_homogeneous _ _ (by simp [h0])
+    (homogeneous_sub F 1 hF homogeneous_one) logScalar log_coeff_scalar
+
+theorem log_square_formula {I : Type*} [DecidableEq I]
+    (F : PowerSeries (MvPolynomial I ℝ)) (h0 : PowerSeries.constantCoeff F = 1)
+    (hF : SquareHomogeneous F) (S : Finset I) :
+    squareCoeff (PowerSeries.logOf F) S =
+      ∑ k ∈ range (S.card+1), logScalar k * orderedPower (squareCoeff (F-1)) k S := by
+  unfold PowerSeries.logOf
+  exact scalar_subst_square _ _ (by simp [h0])
+    (homogeneous_sub F 1 hF homogeneous_one) logScalar log_coeff_scalar S
+
+
+end Nightfall.TensorCharacterV21

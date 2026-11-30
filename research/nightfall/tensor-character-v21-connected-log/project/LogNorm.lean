@@ -1,4 +1,4 @@
-import SymbolPartition
+import LogSeries
 import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 
 namespace Nightfall.TensorCharacterV21
@@ -121,7 +121,7 @@ theorem symbol_log_norm_bound {I G : Type*} [LinearOrder I] [AddCommGroup G]
     have hkh : ((k+1:ℕ):ℝ) ≤ (h:ℝ) := by exact_mod_cast (hkn.trans hs)
     have hhone : (1:ℝ) ≤ (h:ℝ) := by exact_mod_cast hh
     have habs : |logScalar (k+1)| = 1 / ((k+1:ℕ):ℝ) := by
-      simp [logScalar, abs_div, abs_pow, abs_of_pos hkpos]
+      simp [logScalar, abs_div, abs_pow] <;> positivity
     have hcancel : (1 / ((k+1:ℕ):ℝ)) *
         (2 * ((k+1:ℕ):ℝ))^S.card =
         (2:ℝ)^S.card * ((k+1:ℕ):ℝ)^(S.card-1) := by

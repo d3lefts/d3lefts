@@ -38,3 +38,6 @@ name = "SymbolPartition"
 
 [[lean_lib]]
 name = "LogNorm"
+
+[[lean_lib]]
+name = "LogSeries"
