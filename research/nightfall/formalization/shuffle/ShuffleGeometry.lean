@@ -263,7 +263,8 @@ theorem lift_partition {n m k t : Nat} (h : n ≤ m)
     fun a i j hh => p.ordered a i j hh
   have hd : ∀ a c i j, b a i = b c j → a = c ∧ i = j := by
     intro a c i j hh
-    exact p.disjoint a c i j (Fin.ext (congrArg Fin.val hh))
+    have hv := congrArg (fun z : Fin m => z.val) hh
+    exact p.disjoint a c i j (Fin.ext hv)
   have hc : ∀ z : Fin m, (p.start ≤ z.val ∧ z.val < p.start + k*t) ↔
       ∃ a i, b a i = z := by
     intro z
@@ -272,7 +273,8 @@ theorem lift_partition {n m k t : Nat} (h : n ≤ m)
       have hz' : z.val < n := Nat.lt_of_lt_of_le hz.2 p.fits
       let z' : Fin n := ⟨z.val,hz'⟩
       obtain ⟨a,i,hi⟩ := (p.covers z').mp hz
-      exact ⟨a,i,Fin.ext (congrArg Fin.val hi)⟩
+      have hv := congrArg (fun z : Fin n => z.val) hi
+      exact ⟨a,i,Fin.ext hv⟩
     · rintro ⟨a,i,hi⟩
       have hh := (p.covers (p.block a i)).mpr ⟨a,i,rfl⟩
       have hv : (p.block a i).val = z.val := congrArg Fin.val hi
@@ -285,7 +287,8 @@ theorem forces_monotone {k n m : Nat} (h : n ≤ m) (force : Forces k n) :
   let y : Word n := fun i => x (prefixEmbedding h i)
   have hy : InjectiveWord y := by
     intro i j he
-    exact Fin.ext (congrArg Fin.val (hx _ _ he))
+    have hv := congrArg (fun z : Fin m => z.val) (hx _ _ he)
+    exact Fin.ext hv
   obtain ⟨t,ht,p,hp⟩ := force y hy
   obtain ⟨q,hq⟩ := lift_partition h p
   refine ⟨t,ht,q,?_⟩
