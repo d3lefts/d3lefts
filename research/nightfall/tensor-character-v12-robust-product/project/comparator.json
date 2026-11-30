@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Nightfall.TensorCharacterV12.RobustProduct.positive_mem",
+    "Nightfall.TensorCharacterV12.RobustProduct.mode_cone",
+    "Nightfall.TensorCharacterV12.RobustProduct.indicator_product",
+    "Nightfall.TensorCharacterV12.RobustProduct.uniform_mode_gap",
+    "Nightfall.TensorCharacterV12.RobustProduct.mode_gap_update",
+    "Nightfall.TensorCharacterV12.RobustProduct.product_mode_bound",
+    "Nightfall.TensorCharacterV12.RobustProduct.isolated_product_mass"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

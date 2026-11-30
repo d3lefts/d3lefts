@@ -1,0 +1,2 @@
+# Theorem 10: weighted product-mode inequality
+Use the previously accepted uniform-rectangle injection theorem as a source dependency. The new mode-cone proof uses induction on the number of positive marginal atoms, peeling the smallest positive mass as an indicator of a rectangle side containing the mode. Multilinearity then proves the exact weighted isolated-set inequality for arbitrary finite nonnegative product weights, including zero probabilities and ties. This is only the product-law part of Theorem 10, not yet its list/entropy terminal.

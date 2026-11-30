@@ -1,0 +1,9 @@
+import Solution
+set_option pp.width 10000
+#print axioms Nightfall.TensorCharacterV12.RobustProduct.positive_mem
+#print axioms Nightfall.TensorCharacterV12.RobustProduct.mode_cone
+#print axioms Nightfall.TensorCharacterV12.RobustProduct.indicator_product
+#print axioms Nightfall.TensorCharacterV12.RobustProduct.uniform_mode_gap
+#print axioms Nightfall.TensorCharacterV12.RobustProduct.mode_gap_update
+#print axioms Nightfall.TensorCharacterV12.RobustProduct.product_mode_bound
+#print axioms Nightfall.TensorCharacterV12.RobustProduct.isolated_product_mass
