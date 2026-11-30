@@ -184,7 +184,7 @@ theorem retained_primitive (a : I → V) (S : Finset I)
   constructor
   · rintro ⟨hsub,hfreq⟩
     by_contra hn
-    have hne : (S \\ T).Nonempty := by
+    have hne : (S \ T).Nonempty := by
       apply Finset.nonempty_iff_ne_empty.mpr
       intro he
       exact hn (Finset.eq_of_subset_of_card_le hsub (by
@@ -192,11 +192,11 @@ theorem retained_primitive (a : I → V) (S : Finset I)
         rw [he,Finset.card_empty] at hh
         omega))
     have hsum := Finset.sum_sdiff (f := a) hsub
-    have hz : (∑ i ∈ S \\ T, a i) = 0 := by
+    have hz : (∑ i ∈ S \ T, a i) = 0 := by
       unfold frequency at hfreq
       rw [hfreq] at hsum
       exact add_right_cancel (hsum.trans (zero_add _).symm)
-    exact hp (S \\ T) Finset.sdiff_subset hne hz
+    exact hp (S \ T) Finset.sdiff_subset hne hz
   · intro he
     subst T
     exact ⟨Finset.Subset.refl S,rfl⟩
