@@ -77,7 +77,7 @@ theorem relation_split_iff_disjoint {I P : Type*} [Fintype I] [DecidableEq I]
     have hzero : z = 0 := by
       have hh : z ∈ rowSpan p A ⊓ rowSpan p Aᶜ := ⟨hz,hzB⟩
       rw [hd.eq_bot] at hh
-      exact Submodule.mem_bot.mp hh
+      simpa using hh
     simpa only [z,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,Pi.zero_apply] using congrFun hzero x
 
 theorem relation_split_iff_rank_additive {I P : Type*} [Fintype I] [DecidableEq I]
@@ -87,14 +87,13 @@ theorem relation_split_iff_rank_additive {I P : Type*} [Fintype I] [DecidableEq 
   rw [relation_split_iff_disjoint,disjoint_iff]
   have h := Submodule.finrank_sup_add_finrank_inf_eq (rowSpan p A) (rowSpan p Aᶜ)
   rw [span_sum_compl] at h
-  change rowRank p + Module.finrank F2 (rowSpan p A ⊓ rowSpan p Aᶜ) =
-      Module.finrank F2 (rowSpan p A) + Module.finrank F2 (rowSpan p Aᶜ) at h
+  unfold rowRank
   constructor
   · intro he
     rw [he,finrank_bot,add_zero] at h
     exact h
   · intro he
-    apply Submodule.finrank_eq_zero.mp
+    apply (Submodule.finrank_eq_zero).mp
     omega
 
 theorem connected_iff_rank_connected {I P : Type*} [Fintype I] [DecidableEq I]

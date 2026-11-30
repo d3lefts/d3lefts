@@ -70,6 +70,7 @@ theorem deletion_code {I G : Type*} [Fintype I] [DecidableEq I]
       have hs := Finset.sum_sdiff (s₁ := C) (s₂ := V) (f := f) (hCU.trans hv)
       rw [hz,add_zero] at hs
       rw [hs]
+      exact Or.inl rfl
     · intro S _ hS
       have hn : ¬ (U ⊆ V ∧ V \ C = S) := fun h => hS h.2.symm
       rw [if_neg hn,zero_mul]
