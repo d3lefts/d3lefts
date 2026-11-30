@@ -1,0 +1,383 @@
+{
+  "schema": "nightfall-tensor-v12-archive-candidates/v1",
+  "manuscript": "Tensor Character v1.2",
+  "manuscript_sha256": "c1c112f211dbe3df4b1e9bcffd0853fe35cfb8651c14a0af5f207b506a26bdbb",
+  "lean_source_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "status": "Original successful named comparator jobs, not a full manuscript closure; import into reviewed coverage inventory only after semantic mapping.",
+  "archived_receipts": [
+    {
+      "unit": "wave-1",
+      "run": 46368249944,
+      "job": 141678858725,
+      "name": "new-endpoints",
+      "step": "Compile and compare new tensor-character endpoints",
+      "source_commit": "fd97923c5a207e0a5ee05a678050595ae036e7ec",
+      "workflow": ".github/workflows/nightfall-tensor-character-v12-cert.yml",
+      "comparator_directory": "research/nightfall/tensor-character-v12-cert",
+      "declarations": [
+        "Nightfall.TensorCharacterV12.frequency_delete",
+        "Nightfall.TensorCharacterV12.primitive_subsupport",
+        "Nightfall.TensorCharacterV12.selector_disjoint",
+        "Nightfall.TensorCharacterV12.color_disjoint",
+        "Nightfall.TensorCharacterV12.exponent_closed",
+        "Nightfall.TensorCharacterV12.exponent_table",
+        "Nightfall.TensorCharacterV12.norm_recurrence_step",
+        "Nightfall.TensorCharacterV12.stochastic_row_split",
+        "Nightfall.TensorCharacterV12.threshold_card",
+        "Nightfall.TensorCharacterV12.threshold_energy",
+        "Nightfall.TensorCharacterV12.fiber_energy",
+        "Nightfall.TensorCharacterV12.threshold_fiber_budget"
+      ],
+      "original_input_objects": {
+        ".github/workflows/nightfall-tensor-character-v12-cert.yml": "d16300b4d50279aa7142c7c5bd727ebfc6fabf80",
+        "research/nightfall/tensor-character-v12-cert": "bd59fb83407694e2fcee8955ebac17f9ac565e65"
+      }
+    },
+    {
+      "unit": "wave-2",
+      "run": 46370082474,
+      "job": 141684650030,
+      "name": "new-endpoints",
+      "step": "Compile and compare wave 2 endpoints",
+      "source_commit": "26b67314f1c3b57e903c7f862a5f98a6ae3f8fe8",
+      "workflow": ".github/workflows/nightfall-tensor-character-v12-wave2.yml",
+      "comparator_directory": "research/nightfall/tensor-character-v12-wave2",
+      "declarations": [
+        "Nightfall.TensorCharacterV12.Wave2.sum_powerset_insert_eq",
+        "Nightfall.TensorCharacterV12.Wave2.mobius_insert",
+        "Nightfall.TensorCharacterV12.Wave2.mobius_reconstruct",
+        "Nightfall.TensorCharacterV12.Wave2.colorings_mem",
+        "Nightfall.TensorCharacterV12.Wave2.colorings_card",
+        "Nightfall.TensorCharacterV12.Wave2.disjoint_prescription",
+        "Nightfall.TensorCharacterV12.Wave2.signed_color_sum",
+        "Nightfall.TensorCharacterV12.Wave2.dual_probe",
+        "Nightfall.TensorCharacterV12.Wave2.prefix_factor_match",
+        "Nightfall.TensorCharacterV12.Wave2.prefix_group_projection"
+      ],
+      "original_input_objects": {
+        ".github/workflows/nightfall-tensor-character-v12-wave2.yml": "4fd1b82af41c222802187bade99ac2a0edcea106",
+        "research/nightfall/tensor-character-v12-wave2": "f4f19bb94138fab98f5eff8d50baba1be2e782d9"
+      }
+    },
+    {
+      "unit": "wave-3",
+      "run": 46372704648,
+      "job": 141693020077,
+      "name": "new-endpoints",
+      "step": "Compile and compare wave 3 endpoints",
+      "source_commit": "8dc709da5f3e1f3e4d22599a36f1badee0d20906",
+      "workflow": ".github/workflows/nightfall-tensor-character-v12-wave3.yml",
+      "comparator_directory": "research/nightfall/tensor-character-v12-wave3",
+      "declarations": [
+        "Nightfall.TensorCharacterV12.Wave3.log_derivative_mul",
+        "Nightfall.TensorCharacterV12.Wave3.log_mul",
+        "Nightfall.TensorCharacterV12.Wave3.log_coeff_split",
+        "Nightfall.TensorCharacterV12.Wave3.affine_degree",
+        "Nightfall.TensorCharacterV12.Wave3.blockPath_degree",
+        "Nightfall.TensorCharacterV12.Wave3.blockPath_derivative",
+        "Nightfall.TensorCharacterV12.Wave3.blockPath_eval",
+        "Nightfall.TensorCharacterV12.Wave3.product_expectation",
+        "Nightfall.TensorCharacterV12.Wave3.stochastic_path_bound",
+        "Nightfall.TensorCharacterV12.Wave3.unit_endpoint_markov",
+        "Nightfall.TensorCharacterV12.Wave3.markov_zero",
+        "Nightfall.TensorCharacterV12.Wave3.stochastic_derivative_bound",
+        "Nightfall.TensorCharacterV12.Wave3.signed_block_bound",
+        "Nightfall.TensorCharacterV12.Wave3.fourth_moment_step",
+        "Nightfall.TensorCharacterV12.Wave3.root_influence_from_moments"
+      ],
+      "original_input_objects": {
+        ".github/workflows/nightfall-tensor-character-v12-wave3.yml": "19ccc418dcb31b11e39e39ce0a183c3d4748bbf4",
+        "research/nightfall/tensor-character-v12-wave3": "172cc3915db9fa9aa6984eb4461f1d7824c65012"
+      }
+    },
+    {
+      "unit": "wave-4",
+      "run": 46373837138,
+      "job": 141696627243,
+      "name": "new-endpoints",
+      "step": "Compile and compare wave 4 endpoints",
+      "source_commit": "8c0d23cd210437b4b99d09bbbdc5ed88c68efa45",
+      "workflow": ".github/workflows/nightfall-tensor-character-v12-wave4.yml",
+      "comparator_directory": "research/nightfall/tensor-character-v12-wave4",
+      "declarations": [
+        "Nightfall.TensorCharacterV12.Wave4.tensor_independent",
+        "Nightfall.TensorCharacterV12.Wave4.tensor_rank_mono",
+        "Nightfall.TensorCharacterV12.Wave4.rank_equal_splits",
+        "Nightfall.TensorCharacterV12.Wave4.splits_extend",
+        "Nightfall.TensorCharacterV12.Wave4.prefix_splits_of_le",
+        "Nightfall.TensorCharacterV12.Wave4.prefix_initial_rank",
+        "Nightfall.TensorCharacterV12.Wave4.connected_locality",
+        "Nightfall.TensorCharacterV12.Wave4.normalized_loss_range",
+        "Nightfall.TensorCharacterV12.Wave4.risk_discrepancy_transfer",
+        "Nightfall.TensorCharacterV12.Wave4.weighted_markov"
+      ],
+      "original_input_objects": {
+        ".github/workflows/nightfall-tensor-character-v12-wave4.yml": "d1fbbe16c7ce7136d1a2ab447aababbd978e5ad0",
+        "research/nightfall/tensor-character-v12-wave4": "363e741ab23f32daa130578ede595be8f0595eb9"
+      }
+    },
+    {
+      "unit": "wave-5",
+      "run": 46376061913,
+      "job": 141703736069,
+      "name": "new-endpoints",
+      "step": "Compile and compare wave 5 endpoints",
+      "source_commit": "074d495db1567a5b9bf8c20f65a969f7fac4988d",
+      "workflow": ".github/workflows/nightfall-tensor-character-v12-wave5.yml",
+      "comparator_directory": "research/nightfall/tensor-character-v12-wave5",
+      "declarations": [
+        "Nightfall.TensorCharacterV12.Wave5.squareIndex_apply",
+        "Nightfall.TensorCharacterV12.Wave5.squareIndex_injective",
+        "Nightfall.TensorCharacterV12.Wave5.squareIndex_union",
+        "Nightfall.TensorCharacterV12.Wave5.squareIndex_sdiff",
+        "Nightfall.TensorCharacterV12.Wave5.squareIndex_decompose",
+        "Nightfall.TensorCharacterV12.Wave5.coeff_mul_squarefree",
+        "Nightfall.TensorCharacterV12.Wave5.gradedMonomial_mul",
+        "Nightfall.TensorCharacterV12.Wave5.wSeries_squareCoeff",
+        "Nightfall.TensorCharacterV12.Wave5.wSeries_homogeneous",
+        "Nightfall.TensorCharacterV12.Wave5.graded_product_squareCoeff",
+        "Nightfall.TensorCharacterV12.Wave5.squareHomogeneous_mul",
+        "Nightfall.TensorCharacterV12.Wave5.wSeries_factor"
+      ],
+      "original_input_objects": {
+        ".github/workflows/nightfall-tensor-character-v12-wave5.yml": "4f27592d8145168bf8be8d4c6df5952442551f5f",
+        "research/nightfall/tensor-character-v12-wave5": "0c4180ef672a9c1d93da7466ecc7ee06caad26e3"
+      }
+    },
+    {
+      "unit": "wave-6",
+      "run": 46378769595,
+      "job": 141712724401,
+      "name": "certify wave-6",
+      "step": "Replay",
+      "source_commit": "c9bdfb4ffe336ca3525f6fb216f9590b893c124e",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "comparator_directory": "research/nightfall/tensor-character-v12-wave6",
+      "declarations": [
+        "Nightfall.TensorCharacterV12.Wave6.primitive_small",
+        "Nightfall.TensorCharacterV12.Wave6.project_degree",
+        "Nightfall.TensorCharacterV12.Wave6.project_primitive",
+        "Nightfall.TensorCharacterV12.Wave6.deletion_degree",
+        "Nightfall.TensorCharacterV12.Wave6.deletion_code",
+        "Nightfall.TensorCharacterV12.Wave6.remainder_degree",
+        "Nightfall.TensorCharacterV12.Wave6.remainder_code",
+        "Nightfall.TensorCharacterV12.Wave6.degree_add",
+        "Nightfall.TensorCharacterV12.Wave6.degree_mono",
+        "Nightfall.TensorCharacterV12.Wave6.primitive_add",
+        "Nightfall.TensorCharacterV12.Wave6.recursive_extension",
+        "Nightfall.TensorCharacterV12.Wave6.primitive_extension_from_cluster_estimates"
+      ],
+      "original_input_objects": {
+        ".github/workflows/nightfall-e2e-orchestrator.yml": "3d3c90c11abc778d596a549398e0f5d14a340450",
+        "research/nightfall/tensor-character-v12-wave6": "fdbca24e3a3e1c3924bebc01995d59ba03c94f37",
+        "scripts/nightfall_e2e.py": "b2f203dd89a4bcb33c1091ee5aeefe69e370aa1f"
+      }
+    },
+    {
+      "unit": "connectivity",
+      "run": 46378769595,
+      "job": 141712724460,
+      "name": "certify connectivity",
+      "step": "Replay",
+      "source_commit": "c9bdfb4ffe336ca3525f6fb216f9590b893c124e",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "comparator_directory": "research/nightfall/tensor-character-v12-connectivity",
+      "declarations": [
+        "Nightfall.TensorCharacterV12.Wave4.span_sum_compl",
+        "Nightfall.TensorCharacterV12.Wave4.relation_split_iff_disjoint",
+        "Nightfall.TensorCharacterV12.Wave4.relation_split_iff_rank_additive",
+        "Nightfall.TensorCharacterV12.Wave4.connected_iff_rank_connected",
+        "Nightfall.TensorCharacterV12.Wave4.independent_relation_splits",
+        "Nightfall.TensorCharacterV12.Wave4.connected_rank_strict"
+      ],
+      "original_input_objects": {
+        ".github/workflows/nightfall-e2e-orchestrator.yml": "3d3c90c11abc778d596a549398e0f5d14a340450",
+        "research/nightfall/tensor-character-v12-connectivity": "d06dbcb27505f6224385979d9bddefb9e9582eb7",
+        "scripts/nightfall_e2e.py": "b2f203dd89a4bcb33c1091ee5aeefe69e370aa1f"
+      }
+    },
+    {
+      "unit": "tail-rigidity",
+      "run": 46380502922,
+      "job": 141719701126,
+      "name": "certify tail-rigidity",
+      "step": "Replay",
+      "source_commit": "a6c8b7dc90abf6ab8032359cdc8455f76ba7d59e",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "comparator_directory": "research/nightfall/tensor-character-v12-tail-rigidity",
+      "declarations": [
+        "Nightfall.TensorCharacterV12.TailRigidity.full_rank_tail_rigidity"
+      ],
+      "original_input_objects": {
+        ".github/workflows/nightfall-e2e-orchestrator.yml": "3d3c90c11abc778d596a549398e0f5d14a340450",
+        "research/nightfall/tensor-character-v12-tail-rigidity": "1e0eee97ccca0b03b697f9ae069b21d0b6c0a265",
+        "scripts/nightfall_e2e.py": "b2f203dd89a4bcb33c1091ee5aeefe69e370aa1f"
+      }
+    },
+    {
+      "unit": "selector-deletion-norm",
+      "run": 46381482874,
+      "job": 141721650134,
+      "name": "certify selector-deletion-norm",
+      "step": "Replay",
+      "source_commit": "4de474f6090be6686769143dc550cadf75a3f0f4",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "comparator_directory": "research/nightfall/tensor-character-v12-selector",
+      "declarations": [
+        "Nightfall.TensorCharacterV12.Selector.monomial_flip",
+        "Nightfall.TensorCharacterV12.Selector.selector_single_eval",
+        "Nightfall.TensorCharacterV12.Selector.selector_single_bound",
+        "Nightfall.TensorCharacterV12.Selector.selector_insert",
+        "Nightfall.TensorCharacterV12.Selector.selector_bound",
+        "Nightfall.TensorCharacterV12.Selector.monomial_abs",
+        "Nightfall.TensorCharacterV12.Selector.deletion_ambient_eval",
+        "Nightfall.TensorCharacterV12.Selector.deletion_selector_identity",
+        "Nightfall.TensorCharacterV12.Selector.deletion_bound"
+      ],
+      "original_input_objects": {
+        ".github/workflows/nightfall-e2e-orchestrator.yml": "3d3c90c11abc778d596a549398e0f5d14a340450",
+        "research/nightfall/tensor-character-v12-selector": "b98bb1e5e852215de449601a5690a9aca84eaeac",
+        "scripts/nightfall_e2e.py": "b2f203dd89a4bcb33c1091ee5aeefe69e370aa1f"
+      }
+    },
+    {
+      "unit": "source-geometry",
+      "run": 46382173925,
+      "job": 141724789092,
+      "name": "certify source-geometry",
+      "step": "Replay",
+      "source_commit": "958d737e33a16ffa49cd6cc2c131ca11ecec1552",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "comparator_directory": "research/nightfall/tensor-character-v12-source-geometry",
+      "declarations": [
+        "Nightfall.TensorCharacterV12.SourceGeometry.binary_one_coordinate",
+        "Nightfall.TensorCharacterV12.SourceGeometry.nonzero_tensor_product",
+        "Nightfall.TensorCharacterV12.SourceGeometry.binary_product_one",
+        "Nightfall.TensorCharacterV12.SourceGeometry.tensor_factors_unique",
+        "Nightfall.TensorCharacterV12.SourceGeometry.prefix_tensor_nonzero",
+        "Nightfall.TensorCharacterV12.SourceGeometry.prefix_tensor_unique",
+        "Nightfall.TensorCharacterV12.SourceGeometry.minimal_relation_connected",
+        "Nightfall.TensorCharacterV12.SourceGeometry.rank_connected_locality",
+        "Nightfall.TensorCharacterV12.SourceGeometry.minimal_circuit_locality"
+      ],
+      "original_input_objects": {
+        ".github/workflows/nightfall-e2e-orchestrator.yml": "3d3c90c11abc778d596a549398e0f5d14a340450",
+        "research/nightfall/tensor-character-v12-source-geometry": "41c82cdeb0763878aecef1dcbdfd1e9b48fe0675",
+        "scripts/nightfall_e2e.py": "b2f203dd89a4bcb33c1091ee5aeefe69e370aa1f"
+      }
+    },
+    {
+      "unit": "connected-log-support",
+      "run": 46382173925,
+      "job": 141724789136,
+      "name": "certify connected-log-support",
+      "step": "Replay",
+      "source_commit": "958d737e33a16ffa49cd6cc2c131ca11ecec1552",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "comparator_directory": "research/nightfall/tensor-character-v12-log-support",
+      "declarations": [
+        "Nightfall.TensorCharacterV12.LogSupport.constant_wSeries",
+        "Nightfall.TensorCharacterV12.LogSupport.map_logOf",
+        "Nightfall.TensorCharacterV12.LogSupport.prune_monomial",
+        "Nightfall.TensorCharacterV12.LogSupport.prune_wSeries",
+        "Nightfall.TensorCharacterV12.LogSupport.prune_outside_coefficient",
+        "Nightfall.TensorCharacterV12.LogSupport.log_outside_coefficient",
+        "Nightfall.TensorCharacterV12.LogSupport.log_disconnected_zero"
+      ],
+      "original_input_objects": {
+        ".github/workflows/nightfall-e2e-orchestrator.yml": "3d3c90c11abc778d596a549398e0f5d14a340450",
+        "research/nightfall/tensor-character-v12-log-support": "8f2f4d3b8da71e3c0986a3daf36c97e8b1cbc8f6",
+        "scripts/nightfall_e2e.py": "b2f203dd89a4bcb33c1091ee5aeefe69e370aa1f"
+      }
+    },
+    {
+      "unit": "general-fiber-count",
+      "run": 46384830218,
+      "job": 141732678662,
+      "name": "certify general-fiber-count",
+      "step": "Replay",
+      "source_commit": "7ec4df23c22189ef6ed852748bef674d738edf23",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "comparator_directory": "research/nightfall/tensor-character-v12-fiber-count",
+      "declarations": [
+        "Nightfall.TensorCharacterV12.FiberCount.mem_blocksUnion_iff",
+        "Nightfall.TensorCharacterV12.FiberCount.varying_subset_sites",
+        "Nightfall.TensorCharacterV12.FiberCount.sites_budget",
+        "Nightfall.TensorCharacterV12.FiberCount.primitive_pair_cover",
+        "Nightfall.TensorCharacterV12.FiberCount.matchRows_card",
+        "Nightfall.TensorCharacterV12.FiberCount.eligible_card",
+        "Nightfall.TensorCharacterV12.FiberCount.shortSupports_card",
+        "Nightfall.TensorCharacterV12.FiberCount.primitive_fiber_bound"
+      ],
+      "original_input_objects": {
+        ".github/workflows/nightfall-e2e-orchestrator.yml": "3d3c90c11abc778d596a549398e0f5d14a340450",
+        "research/nightfall/tensor-character-v12-fiber-count": "8aed4ffa243d257e69d63c3c2465e82677ccc3e1",
+        "scripts/nightfall_e2e.py": "b2f203dd89a4bcb33c1091ee5aeefe69e370aa1f"
+      }
+    },
+    {
+      "unit": "actual-block-sum",
+      "run": 46386012009,
+      "job": 141736591739,
+      "name": "certify actual-block-sum",
+      "step": "Replay",
+      "source_commit": "c2ea90db97d80f792ebbcb2eef04349eceea4a67",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "comparator_directory": "research/nightfall/tensor-character-v12-block-sum",
+      "declarations": [
+        "Nightfall.TensorCharacterV12.ActualBlockSum.replacement_product",
+        "Nightfall.TensorCharacterV12.ActualBlockSum.signed_replacement_expansion",
+        "Nightfall.TensorCharacterV12.ActualBlockSum.stochastic_replacement_bound",
+        "Nightfall.TensorCharacterV12.ActualBlockSum.signed_block_sum_pos",
+        "Nightfall.TensorCharacterV12.ActualBlockSum.signed_block_sum",
+        "Nightfall.TensorCharacterV12.ActualBlockSum.cube_block_monomial",
+        "Nightfall.TensorCharacterV12.ActualBlockSum.cube_block_value",
+        "Nightfall.TensorCharacterV12.ActualBlockSum.actual_cube_block_bound"
+      ]
+    },
+    {
+      "unit": "robust-geometry",
+      "run": 46384671113,
+      "job": 141732053355,
+      "name": "certify robust-geometry",
+      "step": "Replay",
+      "source_commit": "577337430a90e74898bb72168a52a643d8a1eb52",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "comparator_directory": "research/nightfall/tensor-character-v12-robust-geometry",
+      "declarations": [
+        "Nightfall.TensorCharacterV12.RobustGeometry.hd_triangle",
+        "Nightfall.TensorCharacterV12.RobustGeometry.hd_symm",
+        "Nightfall.TensorCharacterV12.RobustGeometry.local_encoder_distance",
+        "Nightfall.TensorCharacterV12.RobustGeometry.robust_light_pair",
+        "Nightfall.TensorCharacterV12.RobustGeometry.heavy_incidence_bound",
+        "Nightfall.TensorCharacterV12.RobustGeometry.rectangle_mem",
+        "Nightfall.TensorCharacterV12.RobustGeometry.rectangle_double_bound",
+        "Nightfall.TensorCharacterV12.RobustGeometry.rectangle_mode_bound"
+      ],
+      "original_input_objects": {
+        ".github/workflows/nightfall-e2e-orchestrator.yml": "4a8dd8fb1f6475b6fe8789830ddc753f28432f0d",
+        "research/nightfall/tensor-character-v12-robust-geometry": "496dea340dfe8829fc0208756b7a96f189b2a724",
+        "scripts/nightfall_e2e.py": "13dd88ac3a35b717e889357ff99cec66a250b77c"
+      }
+    },
+    {
+      "unit": "robust-product",
+      "run": 46386226027,
+      "job": 141737299834,
+      "name": "certify robust-product",
+      "step": "Replay",
+      "source_commit": "533feded8a7ba5767701017e2457f841dd39fec2",
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "comparator_directory": "research/nightfall/tensor-character-v12-robust-product",
+      "declarations": [
+        "Nightfall.TensorCharacterV12.RobustProduct.positive_mem",
+        "Nightfall.TensorCharacterV12.RobustProduct.mode_cone",
+        "Nightfall.TensorCharacterV12.RobustProduct.indicator_product",
+        "Nightfall.TensorCharacterV12.RobustProduct.uniform_mode_gap",
+        "Nightfall.TensorCharacterV12.RobustProduct.mode_gap_update",
+        "Nightfall.TensorCharacterV12.RobustProduct.product_mode_bound",
+        "Nightfall.TensorCharacterV12.RobustProduct.isolated_product_mass"
+      ]
+    }
+  ]
+}
