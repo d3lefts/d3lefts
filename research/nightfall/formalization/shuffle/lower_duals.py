@@ -87,11 +87,12 @@ def main(k,out):
     head="set_option maxRecDepth 100000\nset_option maxHeartbeats 0\nnamespace Nightfall.Shuffle\n"
     with (out/(base+".lean")).open("w") as f:
         print("import ShuffleLower\n"+head,file=f)
-        print(f"def witness{k} : Word {n} := fun i => ({leanlist(w)} : List Nat)[i.val]?.getD 0",file=f)
+        print(f"def value{k} (i : Nat) : Nat := ({leanlist(w)} : List Nat)[i]?.getD 0",file=f)
+        print(f"def witness{k} : Word {n} := fun i => value{k} i.val",file=f)
         print(f"def labels{k} (i : Nat) : Nat := ({leanlist(labels)} : List Nat)[i]?.getD 0",file=f)
         print(f"def cmp{k} (a b : Nat) : Bool := if a = b then ([{', '.join(str(x).lower() for x in asc)}] : List Bool)[a]?.getD false else decide (({leanlist(vals)} : List Nat)[a]?.getD 0 < ({leanlist(vals)} : List Nat)[b]?.getD 0)",file=f)
-        print(f"theorem injective{k} : InjectiveWord witness{k} := by\n  unfold InjectiveWord\n  decide +kernel",file=f)
-        print(f"theorem agree{k} : LabelsAgree witness{k} labels{k} cmp{k} := by\n  unfold LabelsAgree\n  decide +kernel",file=f)
+        print(f"theorem injective{k} : InjectiveWord witness{k} := by\n  have h : allN {n} (fun i => allN {n} (fun j => decide (value{k} i = value{k} j → i = j))) = true := by decide +kernel\n  intro i j he\n  apply Fin.ext\n  exact (of_decide_eq_true (allN_at (allN_at h i.isLt) j.isLt) : value{k} i.val = value{k} j.val → i.val = j.val) he",file=f)
+        print(f"theorem agree{k} : LabelsAgree witness{k} labels{k} cmp{k} := by\n  have h : allN {n} (fun i => allN {n} (fun j => decide (i < j → (cmp{k} (labels{k} i) (labels{k} j) = true ↔ value{k} i < value{k} j)))) = true := by decide +kernel\n  intro i j hij\n  exact (of_decide_eq_true (allN_at (allN_at h i.isLt) j.isLt) : i.val < j.val → (cmp{k} (labels{k} i.val) (labels{k} j.val) = true ↔ value{k} i.val < value{k} j.val)) hij",file=f)
         print("end Nightfall.Shuffle",file=f)
     names=[base]; ts=list(range(2,n//k+1))
     for t in ts:
