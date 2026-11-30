@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-11-25_v0.5",
+  "version": "2026-11-29_v0.6",
   "owner": "Devin J. Wright / NIGHTFALL",
   "research_status": "portfolio synthesis; no world-original general law certified",
   "claims": [
@@ -206,6 +206,20 @@
           "conclusion": "success"
         }
       ]
+    },
+    {
+      "id": "atlas_hereditary_hulls_20261129",
+      "domain": "finite_combinatorics",
+      "claim": "Exact 6- and 7-vertex (4,4) graph moment hulls (11 and 23 facets); hereditary averaging transports their constraints to larger graphs; at order 7 the six-order hull cuts the elementary counting relaxation from 1860 to 260 integer invariant triples, while all 124 realizable triples survive.",
+      "status": "independent_finite_certificate",
+      "source": "research/nightfall/combinatorial-atlas/HULL_EXPERIMENT_20261129.md",
+      "certificate": "PR #1255; discover_hulls.py + audit_hulls.cpp + hash-authenticated McKay seed; consolidated replay passed on Python 3.13.5, NetworkX 3.6.1, GCC 14.2.0; 22484 and 923012 admissible labeled graphs at n=6,7.",
+      "limit": "Finite Ramsey(4,4) graph scope only; no improved published Ramsey bound, global novelty, arbitrary-product influence implication, or external referee review.",
+      "representation": "(e,t,b) integer graph moments",
+      "mechanism": "Hereditary induced-subgraph averaging with exact binomial factors",
+      "operator": "integer supporting-plane generation and exact independent mask enumeration",
+      "next_test": "Only reopen on a concrete target: derive degree-conditioned neighborhood hulls, compare to published extremal bounds, or prove a mapping from a flagship problem's feasible conditional moment vectors to a verified local polytope. No further census expansion or full Ergodex replay this session.",
+      "operational_status": "paused_after_successful_pilot"
     }
   ],
   "transfers": [
@@ -334,6 +348,20 @@
       "operator": "reuse_immutable_kernel_receipts",
       "relation": "case_study_not_logical_implication",
       "test": "Recover exact-head successful receipt before new Paper VII work; distinguish prospectus hypotheses from proved results."
+    },
+    {
+      "from": "atlas_hereditary_hulls_20261129",
+      "to": "q2",
+      "operator": "conditional_moment_polytope_lifting",
+      "relation": "conditional_source_reuse",
+      "test": "Candidate only, not a logical implication: Prove a valid mapping from arbitrary-law conditional moments to certified local constraints before attempting a bound; reject if no gain beyond established proof."
+    },
+    {
+      "from": "atlas_hereditary_hulls_20261129",
+      "to": "thesis",
+      "operator": "hereditary_exact_constraint_transport",
+      "relation": "case_study_not_logical_implication",
+      "test": "Measure additional feasible-set reduction at fixed representation and record cost, coverage, certificate and limitations; next concrete test is degree-conditioned neighborhood counts."
     }
   ],
   "novelty_gates": [
