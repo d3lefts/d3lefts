@@ -24,18 +24,18 @@ theorem splits_extend {I P K : Type*} [Fintype I]
 
 theorem prefix_splits_of_le {I K : Type*} [Fintype I]
     (f : I → ℕ → K → F2) (A : Finset I) (j L : ℕ)
-    (hj : j ≤ L) (hs : Splits (prefix f j) A) :
-    Splits (prefix f L) A := by sorry
+    (hj : j ≤ L) (hs : Splits (prefixTensor f j) A) :
+    Splits (prefixTensor f L) A := by sorry
 
 theorem prefix_initial_rank {I K : Type*} [Nonempty I]
-    (f : I → ℕ → K → F2) : rowRank (prefix f 0) = 1 := by sorry
+    (f : I → ℕ → K → F2) : rowRank (prefixTensor f 0) = 1 := by sorry
 
 theorem connected_locality {I K : Type*} [Fintype I] [DecidableEq I]
     [Nonempty I] [Fintype K] [DecidableEq K]
     (f : I → ℕ → K → F2) (L : ℕ)
     (hb : ∀ i j, f i j ≠ 0)
-    (hcon : Connected (prefix f L)) :
-    ((range L).filter (Varying f)).card + 1 ≤ rowRank (prefix f L) := by sorry
+    (hcon : Connected (prefixTensor f L)) :
+    ((range L).filter (Varying f)).card + 1 ≤ rowRank (prefixTensor f L) := by sorry
 
 theorem normalized_loss_range (P G W : ℝ) (hp : 0 ≤ P ∧ P ≤ 1)
     (hW : 0 ≤ W) (hg : |G| ≤ W) :

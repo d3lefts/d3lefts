@@ -10,7 +10,7 @@ theorem normalized_loss_range (P G W : ℝ) (hp : 0 ≤ P ∧ P ≤ 1)
   have hp' : |P| ≤ 1 := by simpa [abs_of_nonneg hp.1] using hp.2
   have hb : |P-G| ≤ 1+W := by
     calc
-      _ ≤ |P|+|G| := abs_sub _ _
+      _ ≤ |P|+|G| := by simpa using abs_sub_le P 0 G
       _ ≤ _ := add_le_add hp' hg
   constructor
   · exact div_nonneg (sq_nonneg _) hden.le

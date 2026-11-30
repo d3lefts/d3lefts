@@ -36,10 +36,10 @@ instance coordFintype (K : Type*) [Fintype K] (n : ℕ) : Fintype (Coord K n) :=
     change Fintype (Coord K n × K)
     infer_instance
 
-def prefix {I K : Type*} (f : I → ℕ → K → F2) :
+def prefixTensor {I K : Type*} (f : I → ℕ → K → F2) :
     (n : ℕ) → I → Coord K n → F2
   | 0 => fun _ _ => 1
-  | n+1 => tens (prefix f n) (fun i => f i n)
+  | n+1 => tens (prefixTensor f n) (fun i => f i n)
 
 def Varying {I K : Type*} (f : I → ℕ → K → F2) (j : ℕ) : Prop :=
   ∃ i i', f i j ≠ f i' j

@@ -159,8 +159,8 @@ theorem splits_extend {I P K : Type*} [Fintype I]
 
 theorem prefix_splits_of_le {I K : Type*} [Fintype I]
     (f : I → ℕ → K → F2) (A : Finset I) (j L : ℕ)
-    (hj : j ≤ L) (hs : Splits (prefix f j) A) :
-    Splits (prefix f L) A := by
+    (hj : j ≤ L) (hs : Splits (prefixTensor f j) A) :
+    Splits (prefixTensor f L) A := by
   induction L with
   | zero =>
     have he : j = 0 := by omega
@@ -169,13 +169,13 @@ theorem prefix_splits_of_le {I K : Type*} [Fintype I]
   | succ L ih =>
     by_cases he : j = L+1
     · simpa [← he] using hs
-    · exact splits_extend (prefix f L) (fun i => f i L) A (ih (by omega))
+    · exact splits_extend (prefixTensor f L) (fun i => f i L) A (ih (by omega))
 
 theorem prefix_initial_rank {I K : Type*} [Nonempty I]
-    (f : I → ℕ → K → F2) : rowRank (prefix f 0) = 1 := by
+    (f : I → ℕ → K → F2) : rowRank (prefixTensor f 0) = 1 := by
   classical
   let e : Coord K 0 → F2 := fun _ => 1
-  have hr : Set.range (prefix f 0) = {e} := by
+  have hr : Set.range (prefixTensor f 0) = {e} := by
     ext x
     constructor
     · rintro ⟨i,rfl⟩
@@ -195,15 +195,15 @@ theorem connected_locality {I K : Type*} [Fintype I] [DecidableEq I]
     [Nonempty I] [Fintype K] [DecidableEq K]
     (f : I → ℕ → K → F2) (L : ℕ)
     (hb : ∀ i j, f i j ≠ 0)
-    (hcon : Connected (prefix f L)) :
-    ((range L).filter (Varying f)).card + 1 ≤ rowRank (prefix f L) := by
+    (hcon : Connected (prefixTensor f L)) :
+    ((range L).filter (Varying f)).card + 1 ≤ rowRank (prefixTensor f L) := by
   classical
-  have hmono (j : ℕ) : rowRank (prefix f j) ≤ rowRank (prefix f (j+1)) :=
-    tensor_rank_mono (prefix f j) (fun i => f i j) (fun i => hb i j)
+  have hmono (j : ℕ) : rowRank (prefixTensor f j) ≤ rowRank (prefixTensor f (j+1)) :=
+    tensor_rank_mono (prefixTensor f j) (fun i => f i j) (fun i => hb i j)
   have hstrict (j : ℕ) (hj : j < L) (hv : Varying f j) :
-      rowRank (prefix f j) < rowRank (prefix f (j+1)) := by
+      rowRank (prefixTensor f j) < rowRank (prefixTensor f (j+1)) := by
     by_contra! h
-    have heq : rowRank (prefix f (j+1)) = rowRank (prefix f j) := le_antisymm h (hmono j)
+    have heq : rowRank (prefixTensor f (j+1)) = rowRank (prefixTensor f j) := le_antisymm h (hmono j)
     obtain ⟨i,i',hii⟩ := hv
     let A := (univ : Finset I).filter (fun k => f k j = f i j)
     have hne : A.Nonempty := ⟨i,by simp [A]⟩
@@ -211,10 +211,10 @@ theorem connected_locality {I K : Type*} [Fintype I] [DecidableEq I]
       intro he
       have hm : i' ∈ A := he.symm ▸ Finset.mem_univ i'
       exact hii ((Finset.mem_filter.mp hm).2.symm)
-    have hsplit : Splits (prefix f j) A :=
-      rank_equal_splits (prefix f j) (fun i => f i j) (fun i => hb i j) heq (f i j)
+    have hsplit : Splits (prefixTensor f j) A :=
+      rank_equal_splits (prefixTensor f j) (fun i => f i j) (fun i => hb i j) heq (f i j)
     exact hcon A hne hproper (prefix_splits_of_le f A j L (by omega) hsplit)
-  have hmain : ∀ j ≤ L, ((range j).filter (Varying f)).card + 1 ≤ rowRank (prefix f j) := by
+  have hmain : ∀ j ≤ L, ((range j).filter (Varying f)).card + 1 ≤ rowRank (prefixTensor f j) := by
     intro j
     induction j with
     | zero => intro _; simp [prefix_initial_rank f]
