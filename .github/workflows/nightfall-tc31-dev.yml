@@ -4,14 +4,14 @@ on:
     branches: ['nightfall/tc31-dev']
     paths:
       - 'research/nightfall/tensor-character-v21-e2e/**'
-      - 'scripts/nightfall_dev_compile.py'
+      - 'scripts/nightfall_source_replay.py'
       - '.github/workflows/nightfall-tc31-dev.yml'
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: tc31-dev
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   kernel-replay:
     runs-on: ubuntu-24.04
@@ -21,9 +21,23 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-nightfall-lean
-      - name: Source-only kernel replay and named axiom audit (all v3.1 candidate endpoints)
+      - name: Restore verified module checkpoints (development only)
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ runner.temp }}/tc31-module-cache
+          key: ${{ runner.os }}-${{ runner.arch }}-tc31-dev-v1-${{ hashFiles('docs/lean-compiler-lock.json', 'scripts/nightfall_source_replay.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ${{ runner.os }}-${{ runner.arch }}-tc31-dev-v1-${{ hashFiles('docs/lean-compiler-lock.json', 'scripts/nightfall_source_replay.py') }}-
+      - name: Incremental development replay and fresh named axiom audit
         run: |
-          python3 scripts/nightfall_source_replay.py --out "$RUNNER_TEMP/tc31" --unit "$(cat research/nightfall/tensor-character-v21-e2e/TC31_REPLAY_UNIT.json)"
+          python3 scripts/nightfall_source_replay.py --out "$RUNNER_TEMP/tc31" \
+            --dev-module-cache "$RUNNER_TEMP/tc31-module-cache" \
+            --unit "$(cat research/nightfall/tensor-character-v21-e2e/TC31_REPLAY_UNIT.json)"
+      - name: Preserve successful checkpoints even if a later proof fails
+        if: ${{ !cancelled() }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ runner.temp }}/tc31-module-cache
+          key: ${{ runner.os }}-${{ runner.arch }}-tc31-dev-v1-${{ hashFiles('docs/lean-compiler-lock.json', 'scripts/nightfall_source_replay.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -31,3 +45,4 @@ jobs:
           path: ${{ runner.temp }}/tc31
           if-no-files-found: warn
           retention-days: 90
+

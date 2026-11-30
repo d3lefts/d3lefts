@@ -92,7 +92,65 @@ def repair_marked_proofs(text):
     return REPAIR_MARKER.subn(replace, text)
 
 
-def replay(unit, evidence, workspace, root):
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def module_key(module, source, dependencies, build_identity):
+    """Commit to exact source bytes and all transitive local build inputs."""
+    identity = [build_identity, module, digest(source), sorted(dependencies.items())]
+    return digest(json.dumps(identity, separators=(",", ":")).encode())
+
+
+def module_files(target):
+    return sorted(p for p in target.parent.glob(target.name + "*")
+                  if p.is_file() and not p.is_symlink())
+
+
+def restore_module(cache, key, target):
+    if cache is None:
+        return False
+    entry = cache / key
+    try:
+        manifest = json.loads((entry / "manifest.json").read_text())
+        if not isinstance(manifest, dict) or target.name not in manifest:
+            return False
+        payload = {}
+        for name, expected in manifest.items():
+            if Path(name).name != name or not name.startswith(target.name):
+                return False
+            source = entry / name
+            if source.is_symlink() or not source.is_file():
+                return False
+            data = source.read_bytes()
+            if digest(data) != expected:
+                return False
+            payload[name] = data
+        for name, data in payload.items():
+            (target.parent / name).write_bytes(data)
+        return True
+    except (OSError, ValueError, TypeError):
+        return False
+
+
+def checkpoint_module(cache, key, target):
+    if cache is None:
+        return
+    entry = cache / key
+    entry.mkdir(parents=True, exist_ok=True)
+    manifest = {}
+    for path in module_files(target):
+        data = path.read_bytes()
+        (entry / path.name).write_bytes(data)
+        manifest[path.name] = digest(data)
+    if target.name not in manifest:
+        raise RuntimeError("Missing compiled module: " + str(target))
+    tmp = entry / "manifest.pending"
+    tmp.write_text(json.dumps(manifest, sort_keys=True))
+    tmp.replace(entry / "manifest.json")
+
+
+def replay(unit, evidence, workspace, root, module_cache=None):
     validate({"schema": "nightfall-e2e/v1", "manuscript": "source replay", "units": [unit]})
     if "modules" not in unit:
         raise ValueError("source-only runner requires modules")
@@ -109,8 +167,15 @@ def replay(unit, evidence, workspace, root):
         raise RuntimeError("wrong Mathlib source")
     (evidence / "lean-version.txt").write_text(version)
     (evidence / "unit.json").write_text(json.dumps(unit, indent=2) + "\n")
-    # Keep our proof objects outside the cached Mathlib tree. Every new source
-    # is compiled, and every module is independently kernel-replayed.
+    # This opt-in cache speeds up development; it is deliberately disabled
+    # for the independent clean manuscript replay.
+    build_identity = [
+        "nightfall-dev-cache-v1", digest((root / "docs/lean-compiler-lock.json").read_bytes()),
+        digest(Path(__file__).read_bytes()), version, os.uname().sysname, os.uname().machine,
+    ]
+    if module_cache is not None:
+        module_cache.mkdir(parents=True, exist_ok=True)
+    # Keep our proof objects outside the cached Mathlib tree.
     with tempfile.TemporaryDirectory(prefix="nightfall-source-") as tmp:
         tmp = Path(tmp)
         src, obj = tmp / "src", tmp / "obj"
@@ -134,23 +199,44 @@ def replay(unit, evidence, workspace, root):
         project = root / unit["directory"] / "project"
         modules = dependency_order(project, unit["modules"])
         (evidence / "module-order.json").write_text(json.dumps(modules, indent=2) + "\n")
+        keys = {}
+        reused, checked = [], []
         for module in modules:
             rel = Path(*module.split("."))
             source = src / rel.with_suffix(".lean")
             target = obj / rel.with_suffix(".olean")
             source.parent.mkdir(parents=True, exist_ok=True)
             target.parent.mkdir(parents=True, exist_ok=True)
-            original = (project / rel.with_suffix(".lean")).read_text(encoding="utf-8")
-            candidate, repairs = repair_marked_proofs(original)
-            source.write_text(candidate, encoding="utf-8")
+            original = project / rel.with_suffix(".lean")
+            data = original.read_bytes()
+            candidate, repairs = repair_marked_proofs(data.decode("utf-8"))
+            if repairs and module_cache is not None:
+                raise RuntimeError("Commit proof source before using the development cache: " +
+                                   module)
+            source.write_bytes(candidate.encode("utf-8"))
             if repairs:
                 snapshot = evidence / "generated-source" / rel.with_suffix(".lean")
                 snapshot.parent.mkdir(parents=True, exist_ok=True)
                 snapshot.write_bytes(source.read_bytes())
                 print("Proof search: " + module + " (" + str(repairs) + " goals); SHA256 " +
                       hashlib.sha256(source.read_bytes()).hexdigest(), flush=True)
-            run(module + "-compile", ["lean", "-o", str(target), str(source)])
-            run(module + "-kernel", ["leanchecker", "-v", module])
+            deps = {name: keys[name] for name in local_imports(original) if name in keys}
+            key = keys[module] = module_key(module, data, deps, build_identity)
+            # Always freshly elaborate and kernel-replay the requested roots.
+            # Dependencies are eligible only after a prior successful kernel check.
+            cache = module_cache if module not in unit["modules"] else None
+            if restore_module(cache, key, target):
+                reused.append(module)
+                print("=== " + module + " restored kernel-checked checkpoint " + key + " ===",
+                      flush=True)
+            else:
+                run(module + "-compile", ["lean", "-o", str(target), str(source)])
+                run(module + "-kernel", ["leanchecker", "-v", module])
+                checkpoint_module(cache, key, target)
+                checked.append(module)
+            (evidence / "dev-module-replay.json").write_text(json.dumps(
+                {"development_cache_enabled": module_cache is not None, "reused": reused,
+                 "freshly_kernel_checked": checked}, indent=2) + "\n")
         audit = src / "NightfallNamedAudit.lean"
         audit.write_text("".join("import " + m + "\n" for m in unit["modules"]) +
                          "".join("#print axioms " + n + "\n" for n in unit["declarations"]))
@@ -158,7 +244,11 @@ def replay(unit, evidence, workspace, root):
         missing = [n for n in unit["declarations"] if not named_evidence(log, n)]
         if missing:
             raise RuntimeError("Missing or nonstandard axiom evidence: " + ", ".join(missing))
-        print("PASS: source-only kernel replay and named axiom audit", flush=True)
+        if module_cache is None:
+            print("PASS: source-only kernel replay and named axiom audit", flush=True)
+        else:
+            print("PASS: incremental development replay and named axiom audit (not a clean receipt)",
+                  flush=True)
 
 
 if __name__ == "__main__":
@@ -166,5 +256,9 @@ if __name__ == "__main__":
     p.add_argument("--unit", required=True, help="JSON unit object")
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--workspace", default="/tmp/mathlib4", type=Path)
+    p.add_argument("--dev-module-cache", type=Path,
+                   help="Opt-in incremental cache for development, never for clean certification")
     args = p.parse_args()
-    replay(json.loads(args.unit), args.out.resolve(), args.workspace.resolve(), Path.cwd())
+    replay(json.loads(args.unit), args.out.resolve(), args.workspace.resolve(), Path.cwd(),
+           args.dev_module_cache.resolve() if args.dev_module_cache else None)
+

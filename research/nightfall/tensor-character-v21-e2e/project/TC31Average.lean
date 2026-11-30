@@ -67,7 +67,7 @@ theorem average_mult_monomial (a : I → P → Binary) (S : Finset I)
   have h := average_add_monomial a S (fun _ => (1:ℝ))
   simp only [Finset.prod_const_one,Finset.sum_const,nsmul_eq_mul,mul_one] at h
   unfold secretAverage at h
-  rw [mul_div_assoc,h,mul_comm]
+  rw [mul_div_assoc,h,mul_comm,nullityCount]
 
 def avgA (a : I → P → Binary) (p : Coeff I) (w : I → ℝ) : ℝ :=
   secretAverage (fun s => realEval p (fun i => w i+cubeSign (secretSigns a s i)))
@@ -136,7 +136,7 @@ theorem stage_eval_average (a : I → P → Binary) (j : ℕ) (p : Coeff I)
   simp_rw [h,row_weight_eval]
   unfold realEval
   simp only [mul_add, Finset.sum_add_distrib, ← mul_div_assoc, mul_sub,
-    ← Finset.sum_div, Finset.sum_sub_distrib]
+    ← Finset.sum_div, Finset.sum_sub_distrib, w]
 
 theorem abs_secretAverage_le (f : (P → Binary) → ℝ) (B : ℝ)
     (h : ∀ s,|f s|≤B) : |secretAverage f|≤B := by
