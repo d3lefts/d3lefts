@@ -27,18 +27,19 @@ theorem monomial_flip {I : Type*} [DecidableEq I]
       apply Finset.prod_congr rfl
       intro j hj
       simp [flip,(Finset.mem_erase.mp hj).1]
+    have hsplit (v : I → Bool) :
+        monomial v S = sign (v i) * monomial v (S.erase i) := by
+      unfold monomial
+      calc
+        (∏ j ∈ S, sign (v j)) =
+            ∏ j ∈ insert i (S.erase i), sign (v j) := by rw [Finset.insert_erase hi]
+        _ = _ := Finset.prod_insert (by simp)
     calc
-      monomial (flip x i) S =
-          sign (flip x i i) * monomial (flip x i) (S.erase i) := by
-            conv_lhs => rw [← Finset.insert_erase hi]
-            simp [monomial,Finset.prod_insert]
+      monomial (flip x i) S = _ := hsplit (flip x i)
       _ = -(sign (x i) * monomial x (S.erase i)) := by
         rw [he]
         simp [flip,hneg]
-      _ = -monomial x S := by
-        congr 1
-        conv_rhs => rw [← Finset.insert_erase hi]
-        simp [monomial,Finset.prod_insert]
+      _ = -monomial x S := by rw [hsplit x]
   · rw [if_neg hi]
     unfold monomial
     apply Finset.prod_congr rfl
@@ -54,7 +55,7 @@ theorem selector_single_eval {I : Type*} [Fintype I] [DecidableEq I]
   change (∑ S : Finset I, (if {i} ⊆ S then p S else 0) * monomial x S) =
     ((∑ S : Finset I, p S * monomial x S) -
       (∑ S : Finset I, p S * monomial (flip x i) S))/2
-  rw [← Finset.sum_sub_distrib, ← Finset.sum_div]
+  rw [← Finset.sum_sub_distrib, Finset.sum_div]
   apply Finset.sum_congr rfl
   intro S _
   rw [monomial_flip]
@@ -82,7 +83,12 @@ theorem selector_bound {I : Type*} [Fintype I] [DecidableEq I]
   classical
   induction U using Finset.induction_on with
   | empty =>
-    simpa [selector] using hp
+    have h : selector ∅ p = p := by
+      funext S
+      change (if (∅ : Finset I) ⊆ S then p S else 0) = p S
+      rw [if_pos (Finset.empty_subset S)]
+    rw [h]
+    exact hp
   | insert i U hi ih =>
     rw [selector_insert]
     exact selector_single_bound i _ M ih
