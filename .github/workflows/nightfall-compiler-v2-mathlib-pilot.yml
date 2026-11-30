@@ -1,0 +1,37 @@
+# Pilot branch only. No production activation.
+name: NIGHTFALL compiler v2 Mathlib pilot
+on:
+  push:
+    branches: [nightfall/compiler-v2-isolated-pilot]
+    paths:
+      - '.github/workflows/nightfall-compiler-v2-mathlib-pilot.yml'
+      - 'research/nightfall/compiler-v2-mathlib-pilot/**'
+permissions:
+  contents: read
+concurrency:
+  group: nightfall-compiler-v2-mathlib-pilot-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  mathlib-pilot:
+    if: github.ref == 'refs/heads/nightfall/compiler-v2-isolated-pilot'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install sandbox dependencies
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap zstd time
+      - name: Mathlib pilot
+        run: bash research/nightfall/compiler-v2-mathlib-pilot/run-mathlib.sh "$RUNNER_TEMP/nightfall-v2-mathlib-evidence"
+      - name: Print measurement and verification evidence
+        if: always()
+        run: |
+          dir="$RUNNER_TEMP/nightfall-v2-mathlib-evidence"
+          if [ -d "$dir" ]; then
+            for f in "$dir"/*; do
+              [ -f "$f" ] || continue
+              printf '\n=== %s ===\n' "$(basename "$f")"
+              case "$f" in *.log) tail -n 150 "$f";; *) cat "$f";; esac
+            done
+          fi
