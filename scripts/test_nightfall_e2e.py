@@ -148,5 +148,88 @@ class ControllerTests(unittest.TestCase):
             self.assertEqual(r["reused"], [])
             self.assertEqual(r["pending"][0]["id"], "wave-1")
 
+    def test_actual_shuffle_subset_cannot_pass_e2e(self):
+        # Reproduces the first shuffle pilot: both declared units green, no independent
+        # manuscript inventory. Old close() returned success for this very pattern.
+        class Fake:
+            repo = "owner/repo"
+            def get(self, suffix):
+                return {"id": 5, "head_repository": {"full_name": self.repo}, "head_sha": "a"*40,
+                        "event": "push", "path": e.WORKFLOW}
+            def jobs(self, run):
+                return []
+        state = {"manuscript": "Shuffle v2.1 — scoped controller integration",
+                 "commit": "a"*40, "pending": [],
+                 "reused": [{"id":"graph-core","declarations":["Nightfall.Shuffle.Graph.certified_counts"]},
+                            {"id":"graph-semantics","declarations":["Nightfall.Shuffle.Graph.exactMatch_correct"]}]}
+        report = e.close(Fake(), state, 5)
+        self.assertEqual(report["outstanding"], [])
+        self.assertEqual(report["status"], "incomplete")
+        self.assertFalse(report["coverage"]["complete"])
+
+    def test_missing_obligation_wrong_axiom_and_complete_positive_control(self):
+        class Fake:
+            def logs(self, job):
+                return self.evidence[job]
+        api = Fake()
+        api.evidence = {1: "'Example.upper' depends on axioms: [propext, Quot.sound]",
+                        2: "'Example.lower' depends on axioms: [sorryAx]"}
+        coverage = {"baseline_commit":"b"*40,"baseline_sha256":"c"*64,
+                    "path":".nightfall/coverage/example.json","manuscript_sha256":"d"*64,
+                    "review_reference":"reviewed inventory",
+                    "obligations":[{"id":"upper","location":"Theorem 1 upper","declarations":["Example.upper"]},
+                                   {"id":"lower","location":"Theorem 1 lower","declarations":["Example.lower"]}]}
+        upper = {"job":1,"declarations":["Example.upper"]}
+        lower = {"job":2,"declarations":["Example.lower"]}
+        for records in ([upper], [upper,lower]):
+            out = e.coverage_result(api,coverage,records)
+            self.assertFalse(out["complete"])
+            self.assertEqual([x["id"] for x in out["missing"]],["lower"])
+        api.evidence[2] = "2026-11-30T08:00:00Z 'Example.lower' depends on axioms: [Classical.choice]"
+        self.assertTrue(e.coverage_result(api,coverage,[upper,lower])["complete"])
+        self.assertFalse(e.named_evidence("echo \"'Example.lower' does not depend on any axioms\"", "Example.lower"))
+
+    def test_independent_inventory_bound_to_exact_manuscript(self):
+        doc = {"coverage_id":"example","manuscript":"Example v1","manuscript_sha256":"d"*64}
+        contract = dict(doc,schema="nightfall-manuscript-coverage/v1",review_reference="review reference",
+                        obligations=[{"id":"upper","location":"Theorem 1","declarations":["Example.upper"]}])
+        self.assertEqual(e.validate_coverage(contract,doc),contract["obligations"])
+        for bad in (dict(doc,manuscript_sha256="e"*64),dict(doc,manuscript="Example v2")):
+            with self.assertRaises(ValueError):
+                e.validate_coverage(contract,bad)
+        for obligations in ([],[{"id":"upper","location":"Theorem 1","declarations":[]}]):
+            with self.assertRaises(ValueError):
+                e.validate_coverage(dict(contract,obligations=obligations),doc)
+        import base64,json
+        class Fake:
+            def get(self,suffix):
+                if suffix == "/branches/main":
+                    return {"commit":{"sha":"b"*40}}
+                self.last = suffix
+                return {"content":base64.b64encode(json.dumps(contract).encode()).decode()}
+        api = Fake()
+        got=e.load_coverage(api,doc)
+        self.assertEqual(api.last,"/contents/.nightfall/coverage/example.json?ref="+"b"*40)
+        self.assertEqual(got["obligations"],contract["obligations"])
+        self.assertIn("error",e.load_coverage(api,{}))
+
+    def test_full_closure_only_when_inventory_and_named_evidence_pass(self):
+        class Fake:
+            repo="owner/repo"
+            def get(self,suffix):
+                return {"id":5,"head_repository":{"full_name":self.repo},"head_sha":"a"*40,
+                        "event":"push","path":e.WORKFLOW}
+            def jobs(self,run):
+                return []
+            def logs(self,job):
+                return "'Example.theorem' depends on axioms: [propext]"
+        coverage={"baseline_commit":"b"*40,"baseline_sha256":"c"*64,"path":"example.json",
+                  "manuscript_sha256":"d"*64,"review_reference":"review",
+                  "obligations":[{"id":"theorem","location":"Theorem 1","declarations":["Example.theorem"]}]}
+        state={"manuscript":"Example","commit":"a"*40,"pending":[],
+               "reused":[{"job":1,"declarations":["Example.theorem"]}],"coverage":coverage}
+        self.assertEqual(e.close(Fake(),state,5)["status"],"manuscript-e2e-certified")
+        self.assertEqual(e.close(Fake(),dict(state,reused=[]),5)["status"],"incomplete")
+
 if __name__ == "__main__":
     unittest.main()
