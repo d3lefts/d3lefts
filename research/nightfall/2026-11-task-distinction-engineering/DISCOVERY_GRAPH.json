@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-11-29_v0.6",
+  "version": "2026-11-30_v0.7",
   "owner": "Devin J. Wright / NIGHTFALL",
   "research_status": "portfolio synthesis; no world-original general law certified",
   "claims": [
@@ -220,6 +220,20 @@
       "operator": "integer supporting-plane generation and exact independent mask enumeration",
       "next_test": "Only reopen on a concrete target: derive degree-conditioned neighborhood hulls, compare to published extremal bounds, or prove a mapping from a flagship problem's feasible conditional moment vectors to a verified local polytope. No further census expansion or full Ergodex replay this session.",
       "operational_status": "paused_after_successful_pilot"
+    },
+    {
+      "id": "external_hadwiger_3d_2611_32334v3",
+      "domain": "convex_geometry",
+      "claim": "External Hadwiger 3D theorem: all convex bodies in R^3 admit eight smaller common-scale positive homothets; sharp on affine cubes.",
+      "status": "external_author_reported_lean_not_replayed",
+      "source": "research/nightfall/2026-11-hadwiger-3d-ingestion/README.md",
+      "certificate": "arXiv:2611.32334v3 ancillary README reports standalone Challenge, Solution, ChallengeAudit and comparator; archive not independently replayed or hashed.",
+      "limit": "Not original Nightfall work; noncube <=7 and d>=4 remain open; connected-tree homothet lemma already known (Akopyan–Karasev–Petrov 2014).",
+      "representation": "Illumination and central symmetral",
+      "mechanism": "Bulk/residual decomposition, sharp mean-width rigidity, strict-margin lower-semicontinuous transfer",
+      "operator": "Affine contact-frame normalization and bounded residual repair",
+      "next_test": "Only on concrete target: compare strict LP homothet coverage of a 4D polytope residual against tree sufficient condition; reject naive dense tree partitions.",
+      "operational_status": "ingested_no_replay_requested"
     }
   ],
   "transfers": [
@@ -362,6 +376,20 @@
       "operator": "hereditary_exact_constraint_transport",
       "relation": "case_study_not_logical_implication",
       "test": "Measure additional feasible-set reduction at fixed representation and record cost, coverage, certificate and limitations; next concrete test is degree-conditioned neighborhood counts."
+    },
+    {
+      "from": "external_hadwiger_3d_2611_32334v3",
+      "to": "q2",
+      "operator": "contact_frame_extremal_rigidity",
+      "relation": "hypothesis_not_logical_implication",
+      "test": "Establish a norm-preserving mapping to conditional influence geometry before applying any rigidity theorem."
+    },
+    {
+      "from": "external_hadwiger_3d_2611_32334v3",
+      "to": "thesis",
+      "operator": "strict_margin_limit_transfer",
+      "relation": "case_study_not_logical_implication",
+      "test": "Transfer a lower-semicontinuous residual cost rather than discrete feasibility; verify common subsequence and strict slack."
     }
   ],
   "novelty_gates": [
