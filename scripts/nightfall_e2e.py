@@ -161,6 +161,9 @@ def verify_archive(api, contract):
             if not any(re.search(r"Lean \(version [^,]+, [^,]+, commit "+re.escape(pin)+r", Release\)", x) for x in clean):
                 raise ValueError("original Lean pin absent from log")
             names = [d for d in ref["declarations"] if named_evidence(log, d)]
+            if len(names) != len(ref["declarations"]) and ref.get("comparator_directory"):
+                if archived_comparator_evidence(api, dict(ref, lean_source_commit=pin), log):
+                    names = list(ref["declarations"])
             if len(names) != len(ref["declarations"]):
                 raise ValueError("missing allowed-axiom endpoint: "+", ".join(sorted(set(ref["declarations"])-set(names))))
             return {"id": "archive-"+str(j["id"]), "declarations": names, "run": run["id"],
@@ -191,18 +194,84 @@ def audit_inventory(api, file):
             "new_compilations":0,"verified_declarations":sorted(verified)}
 
 
+def clean_log(log):
+    return [re.sub(r"^\d{4}-\d\d-\d\dT\S+\s+", "", re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", x)).strip() for x in log.splitlines()]
+
+
 def named_evidence(log, declaration):
-    # Accept actual Lean axiom-audit output, not an invocation or a green job alone.
-    for raw in log.splitlines():
-        line = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", raw).strip()
-        line = re.sub(r"^\d{4}-\d\d-\d\dT\S+\s+", "", line)
+    # Lean's direct and Lake's info-prefixed/wrapped #print axioms output.
+    # Never match an echo, partial list, warning, or unrelated diagnostic.
+    lines = clean_log(log)
+    name = re.escape(declaration)
+    for i, raw in enumerate(lines):
+        line = re.sub(r"^info: [^\s:]+\.lean:\d+:\d+: ", "", raw)
         if line == f"'{declaration}' does not depend on any axioms":
             return True
-        m = re.fullmatch(r"'" + re.escape(declaration) + r"' depends on axioms: \[([^\]]*)\]", line)
+        prefix = f"'{declaration}' depends on axioms: ["
+        if not line.startswith(prefix):
+            continue
+        for extra in lines[i+1:i+8]:
+            if line.endswith("]"):
+                break
+            if not re.fullmatch(r"[A-Za-z0-9_.' ,]+\]?", extra):
+                break
+            line += " " + extra
+        m = re.fullmatch(r"'" + name + r"' depends on axioms: \[([^\]]*)\]", line)
         if m and set(x.strip() for x in m.group(1).split(",") if x.strip()) <= ALLOWED_AXIOMS:
             return True
     return False
 
+
+COMPARATOR_KERNELS = ("Lean paranoid", "lean4lean", "nanoda", "con-leche", "con-ron", "Lean default")
+
+
+def comparator_evidence(log, config, runner, declarations):
+    # Comparator enforces the exact Challenge/Solution type match and axiom whitelist.
+    # Bind the original committed config and actual six-kernel run; no green-job-only fallback.
+    if config.get("challenge_module") != "Challenge" or config.get("solution_module") != "Solution":
+        return False
+    names = config.get("theorem_names")
+    axioms = config.get("permitted_axioms")
+    if not isinstance(names, list) or not names or not all(isinstance(x, str) for x in names):
+        return False
+    if not isinstance(axioms, list) or not all(isinstance(x, str) for x in axioms):
+        return False
+    if not set(declarations) <= set(names) or not set(axioms) <= ALLOWED_AXIOMS:
+        return False
+    if not all(fragment in runner for fragment in (
+        "set -euo pipefail", 'cp -a "$src/project" "$work/project"',
+        'cd "$work/project"', "lake comparator --paranoid", 'grep -F "Your solution is okay!"')):
+        return False
+    lines = clean_log(log)
+    if not all(f"{k} kernel accepts the solution" in lines for k in COMPARATOR_KERNELS):
+        return False
+    if "Your solution is okay!" not in lines:
+        return False
+    exports = {}
+    for line in lines:
+        m = re.fullmatch(r"Exporting #\[(.*)\] from (Challenge|Solution)", line)
+        if m:
+            values = set(x.strip() for x in m.group(1).split(","))
+            if "sorryAx" in values:
+                return False
+            exports.setdefault(m.group(2), []).append(values)
+    return all(any(set(names) <= values for values in exports.get(module, []))
+               for module in ("Challenge", "Solution"))
+
+
+def archived_comparator_evidence(api, ref, log):
+    directory = path(ref["comparator_directory"])
+    if not directory.startswith("research/nightfall/"):
+        return False
+    def original_file(name):
+        result = api.get(f"/contents/{directory}/{name}?ref={ref['source_commit']}")
+        return base64.b64decode(result["content"]).decode("utf-8")
+    config = json.loads(original_file("project/comparator.json"))
+    runner = original_file("run.sh")
+    lock = json.loads(original_file("release-lock.json"))
+    if lock.get("lean_source_commit") != ref.get("lean_source_commit"):
+        return False
+    return comparator_evidence(log, config, runner, ref["declarations"])
 
 def coverage_result(api, coverage, records):
     if coverage.get("error") or not coverage.get("obligations"):
@@ -215,6 +284,10 @@ def coverage_result(api, coverage, records):
     for r in records:
         names = expected.intersection(r["declarations"]) - verified
         if not names:
+            continue
+        if r.get("archived"):
+            # These records were verified against the immutable original source by verify_archive.
+            verified.update(names)
             continue
         try:
             if r["job"] not in logs:
@@ -455,8 +528,12 @@ def close(api, state, run_id):
             j = next((j for j in jobs if j["name"] == "certify " + u["id"]), {})
             outstanding.append({"id": u["id"], "url": j.get("html_url"),
                                 "conclusion": j.get("conclusion"), "declarations": u["declarations"]})
-    coverage = coverage_result(api, state.get("coverage", {}), records)
-    certified = not outstanding and coverage["complete"]
+    contract = state.get("coverage", {})
+    archived, archive_errors = verify_archive(api, contract) if contract.get("archived_receipts") else ([], [])
+    records.extend(archived)
+    coverage = coverage_result(api, contract, records)
+    coverage["archive_errors"] = archive_errors
+    certified = not outstanding and not archive_errors and coverage["complete"]
     return {"schema": "nightfall-e2e-closure/v2", "manuscript": state["manuscript"],
             "commit": state["commit"], "run": run_id, "checked_units": records,
             "outstanding": outstanding, "coverage": coverage,
