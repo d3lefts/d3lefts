@@ -19,9 +19,13 @@ assert.ok(home.includes('id="signature-wright"') && home.includes('id="signature
 assert.ok(home.includes('id="signature-safety"'));
 assert.ok(home.includes('class="nf-engineering-gateway'));
 assert.ok(home.includes('href="engineering.html"'));
-assert.equal((home.match(/<section\b/g)||[]).length,13);
-assert.ok((home.match(/<a\b/g)||[]).length<=46);
-assert.ok(home.replace(/<[^>]+>/g," ").replace(/\s+/g," ").length<=14000);
+const scholarly=[/<!-- nightfall-publications:start -->[\s\S]*?<!-- nightfall-publications:end -->/, /<section class="wrap nf-pub-section nf-programs"[\s\S]*?<\/section>/, /<!-- nightfall-portfolio:start -->[\s\S]*?<!-- nightfall-portfolio:end -->/];
+assert.ok(scholarly.every(pattern=>pattern.test(home)),"Scholarly entry points retained");
+const legacy=scholarly.reduce((page,pattern)=>page.replace(pattern,""),home);
+assert.equal((legacy.match(/<section\b/g)||[]).length,13);
+assert.ok((legacy.match(/<a\b/g)||[]).length<=47);
+assert.ok(legacy.replace(/<[^>]+>/g," ").replace(/\s+/g," ").length<=14000);
+assert.ok((home.match(/<section\b/g)||[]).length<=16 && (home.match(/<a\b/g)||[]).length<=62);
 assert.ok(home.includes('href="experience-pages.css"'));
 assert.ok(read("docs/experience-pages.css").includes(".nf-engineering-gateway"));
 

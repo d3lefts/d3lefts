@@ -9,8 +9,8 @@ assert.equal((nav.match(/<a\b/g)||[]).length,4,"Keep the three primary research 
 for(const href of ['href="./" aria-current="page"','href="constellation.html"','href="publications.html"','href="review.html"'])assert.ok(nav.includes(href));
 const actions=[...field.matchAll(/<div class="hero-actions"[^>]*>([\s\S]*?)<\/div>/g)]
  .map(m=>[...m[1].matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(x=>x[1]));
-assert.deepEqual(actions,[["#first-minute","#flagships"]],
- "NIGHTFALL first screen must offer a one-minute evidence orientation and a direct flagship research route");
+assert.deepEqual(actions,[["publications.html","#research-programs"]],
+ "NIGHTFALL first screen must offer direct publication and research-program access");
 assert.ok(field.includes('id="first-minute"')&&field.indexOf('id="first-minute"')<field.indexOf('id="nightfall-story"'),"Evidence guide must precede the full research story");
 assert.ok(field.includes('href="mathematical-results.html"'),"Specialist mathematical research entry point missing");
 assert.ok(moon.includes('href="evidence.html#public-downloads"')&&moon.includes('href="review.html#erdos"'),
@@ -25,17 +25,21 @@ for(const path of ["erdos-paper.html","living-paper.html","passport.html?claim=s
  assert.ok(moon.includes(path),"Archive source route lost: "+path);
 assert.ok(moon.includes('id="sidon-toggle"')&&moon.includes('disabled title='),"Archived no-JS Sidon checker stays safe");
 assert.ok((field.match(/class="flagship-card /g)||[]).length>0,"Current programs retain status summaries");
-assert.ok((field.match(/<section\b/g)||[]).length<=13,"Active home remains selective");
-assert.ok((field.match(/<a\b/g)||[]).length<=46,"Active home link budget");
+const scholarly=[/<!-- nightfall-publications:start -->[\s\S]*?<!-- nightfall-publications:end -->/, /<section class="wrap nf-pub-section nf-programs"[\s\S]*?<\/section>/, /<!-- nightfall-portfolio:start -->[\s\S]*?<!-- nightfall-portfolio:end -->/];
+assert.ok(scholarly.every(pattern=>pattern.test(field)),"Scholarly entry points exist");
+const legacy=scholarly.reduce((page,pattern)=>page.replace(pattern,""),field);
+assert.ok((legacy.match(/<section\b/g)||[]).length<=13,"Legacy narrative remains selective");
+assert.ok((legacy.match(/<a\b/g)||[]).length<=47&&(field.match(/<a\b/g)||[]).length<=62,"Bound legacy and overall navigation");
 assert.ok(!field.includes("nf-section-index")&&!field.includes("nf-home-toolbox"),"No duplicate navigation");
 for(const id of ["flagships","featured-title","nf-scroll-cinema","observatory","review","work","research-systems"])
  assert.ok(field.includes('id="'+id+'"'),"Missing active anchor "+id);
 assert.ok(moon.includes('id="live-case"')&&moon.includes('id="archived-records"'));
 assert.ok(!field.includes('src="home-system.js"'),"Do not hydrate active cards using historical registry data");
 assert.ok(chrome.includes('["index.html","new-moon.html","constellation.html","review.html"].includes(page)'),"No duplicate home rails");
-const heroLink=field.match(/<a\b[^>]*href="([^"]+)"[^>]*class="nf-hero-jump"/)?.[1];
-assert.ok(heroLink,"A direct evidence link must precede the long hero copy");
+const hero=field.match(/<section class="hero wrap nf-opening"[\s\S]*?<\/section>/)?.[0];
+assert.ok(hero&&hero.includes('class="button" href="publications.html">Read the research'),"Primary CTA must be unambiguous and direct");
+assert.ok(!/nf-hero-guide|nf-opening-scoreline|nf-hero-proof-key|hero-aside/.test(hero),"No competing first-fold labels or proof panel");
 const publications=JSON.parse(fs.readFileSync("papers/publications.json","utf8"));
-assert.ok(publications.records.some(r=>heroLink==="https://doi.org/"+r.doi)||/^(recent-research|research-dispatch-\d{8}|active-proof-passport)\.html(?:#[-\w]+)?$/.test(heroLink),"Hero must lead to a registered publication or current evidence page");
+assert.ok(publications.records.length>0&&fs.existsSync("docs/publications.html"),"Publication CTA has a registered destination");
 assert.ok(field.includes("LEAN-CERTIFIED DEGREE-TWO THEOREM")&&field.includes("independent external review remain open"),"Displayed theorem must identify proof scope and review boundary");
 console.log("PASS: active NULL FIELD and historical NEW MOON with current theorem passport first");

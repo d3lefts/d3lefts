@@ -69,7 +69,7 @@ for(const [file,anchor] of Object.entries(roles)){
  assert.ok(body.includes('href="discovery-system.html"'),file+" omits system identity handoff");
 }
 const home=read("docs/index.html"),moon=read("docs/new-moon.html");
-assert.ok(home.includes("PROOF PASSPORTS + CONSTELLATION"),"Active home is not graph/passport centered");
+assert.ok(home.includes("EVIDENCE + CONSTELLATION")&&home.includes('id="portfolio-certification"')&&home.includes('href="publications.html#portfolio-certification"'),"Active home must expose the discovery graph and canonical proof record");
 assert.ok(home.includes("no edge certifies a transfer theorem"),"Home overstates relationship transfer");
 assert.equal((home.match(/class="nf-evidence-cycle"/g)||[]).length,1);
 assert.ok(moon.includes("THE PRESERVATION HALF OF THE DISCOVERY SYSTEM"),"Archive lifecycle absent");

@@ -65,8 +65,15 @@ test("Cross-entrance navigation is explicit and in both directions",()=>{
  }
  assert.ok(field.includes('href="new-moon.html#archived-records"'));
  assert.ok(moon.includes('href="index.html"'));
- assert.equal(count(field,/<a\b/g)<=46,true,"Story-led homepage preserves focused navigation");
- assert.ok(count(field,/<section\b/g)<=13,"Active homepage section budget");
+ const scholarly=field.match(/<!-- nightfall-publications:start -->[\s\S]*?<!-- nightfall-publications:end -->/)?.[0];
+ const programs=field.match(/<section class="wrap nf-pub-section nf-programs"[\s\S]*?<\/section>/)?.[0];
+ const portfolio=field.match(/<!-- nightfall-portfolio:start -->[\s\S]*?<!-- nightfall-portfolio:end -->/)?.[0];
+ assert.ok(scholarly&&programs&&portfolio,"All three new research entry sections must exist");
+ assert.ok(field.indexOf(scholarly)<field.indexOf(programs)&&field.indexOf(programs)<field.indexOf(portfolio)&&field.indexOf(portfolio)<field.indexOf('id="first-minute"'),"Publications and research architecture precede the historical narrative");
+ assert.equal(count(programs,/<article>/g),5,"Five research programs");
+ assert.ok(count(programs,/<a\b/g)<=7&&count(portfolio,/<a\b/g)===1,"Compact scholarly entry points");
+ assert.ok(count(field.replace(scholarly,"").replace(programs,"").replace(portfolio,""),/<a\b/g)<=47,"Legacy narrative navigation must not grow");
+ assert.ok(count(field,/<section\b/g)<=16,"Active homepage section budget including two new sections");
  assert.ok(count(field,/<details\b/g)<=2,"Avoid nested disclosures");
 });
 test("Both entrances retain accessible still artwork and scoped evidence links",()=>{
