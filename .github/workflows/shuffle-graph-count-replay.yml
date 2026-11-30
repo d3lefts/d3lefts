@@ -1,0 +1,229 @@
+name: Shuffle exact factor graph numeric replay
+on:
+  pull_request:
+    branches: [nightfall/shuffle-graph-counts]
+    paths:
+      - 'research/nightfall/formalization/shuffle/graph_count*'
+      - '.github/workflows/shuffle-graph-count-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install unchanged pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Check new core and generate exact graph certificates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p graph-prep/objects graph-prep/logs graph-prep/modules "$RUNNER_TEMP/upper"
+          gh api /repos/d3lefts/d3lefts/actions/artifacts/15354540457/zip > "$RUNNER_TEMP/upper.zip"
+          echo 'ec86501a6400aeac493bbc5884ffc2e165c698fdf63442f699d2f047b4c6dc27  '"$RUNNER_TEMP/upper.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/upper.zip" -d "$RUNNER_TEMP/upper"
+          export LEAN_PATH="$PWD/graph-prep/objects"
+          for m in ShuffleCore ShuffleGeometry; do
+            find "$RUNNER_TEMP/upper" -name "$m.olean" -exec cp '{}' "$LEAN_PATH/" \;
+            test -s "$LEAN_PATH/$m.olean"
+          done
+          lean -o "$LEAN_PATH/ShuffleGraphCounts.olean" research/nightfall/formalization/shuffle/ShuffleGraphCounts.lean 2>&1 | tee graph-prep/logs/core.log
+          if grep -Er 'sorryAx|Lean\.ofReduceBool|_native|error:' graph-prep/logs; then exit 1; fi
+          g++ -std=c++17 -O3 research/nightfall/formalization/shuffle/graph_counts.cpp -o "$RUNNER_TEMP/graph-counts"
+          "$RUNNER_TEMP/graph-counts" > graph-prep/data.json 2> >(tee graph-prep/logs/generation.log >&2)
+          python research/nightfall/formalization/shuffle/graph_count_sources.py graph-prep/data.json graph-prep/modules
+          sha256sum lean-toolchain graph-prep/modules/*.lean > graph-prep/source.sha256
+          git rev-parse HEAD > graph-prep/commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-graph-prep
+          path: graph-prep/
+  tables:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: shuffle-graph-prep
+          path: graph-prep
+      - name: Install unchanged pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Kernel-check compact recursive matching table
+        run: |
+          set -euo pipefail
+          mkdir -p graph-tables/objects graph-tables/logs
+          cp graph-prep/objects/*.olean graph-tables/objects/
+          python research/nightfall/formalization/shuffle/graph_count_runner.py graph-prep/modules graph-tables/objects graph-tables/logs tables
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-graph-tables
+          path: graph-tables/
+  data:
+    needs: [prepare,tables]
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [4,5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: shuffle-graph-prep
+          path: graph-prep
+      - uses: actions/download-artifact@v4
+        with:
+          name: shuffle-graph-tables
+          path: graph-tables
+      - name: Install unchanged pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Materialize sparse polynomial data
+        run: |
+          set -euo pipefail
+          mkdir -p graph-data/objects graph-data/logs
+          cp graph-tables/objects/*.olean graph-data/objects/
+          python research/nightfall/formalization/shuffle/graph_count_runner.py graph-prep/modules graph-data/objects graph-data/logs data ${{ matrix.k }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-graph-data-${{ matrix.k }}
+          path: graph-data/
+  verify:
+    needs: [prepare,data]
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - {k: 4, group: 0}
+          - {k: 4, group: 1}
+          - {k: 5, group: 0}
+          - {k: 5, group: 1}
+          - {k: 5, group: 2}
+          - {k: 5, group: 3}
+          - {k: 5, group: 4}
+          - {k: 5, group: 5}
+          - {k: 5, group: 6}
+          - {k: 5, group: 7}
+          - {k: 5, group: 8}
+          - {k: 5, group: 9}
+          - {k: 5, group: 10}
+          - {k: 5, group: 11}
+          - {k: 5, group: 12}
+          - {k: 5, group: 13}
+          - {k: 5, group: 14}
+          - {k: 5, group: 15}
+          - {k: 5, group: 16}
+          - {k: 5, group: 17}
+          - {k: 5, group: 18}
+          - {k: 5, group: 19}
+          - {k: 5, group: 20}
+          - {k: 5, group: 21}
+          - {k: 5, group: 22}
+          - {k: 5, group: 23}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: shuffle-graph-prep
+          path: graph-prep
+      - uses: actions/download-artifact@v4
+        with:
+          name: shuffle-graph-data-${{ matrix.k }}
+          path: graph-data
+      - name: Install unchanged pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Kernel-check independent graph row group
+        run: |
+          set -euo pipefail
+          mkdir -p graph-group/objects graph-group/logs
+          cp graph-data/objects/*.olean graph-group/objects/
+          python research/nightfall/formalization/shuffle/graph_count_runner.py graph-prep/modules graph-group/objects graph-group/logs group ${{ matrix.k }} ${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-graph-group-${{ matrix.k }}-${{ matrix.group }}
+          path: |
+            graph-group/logs/
+            graph-group/objects/GraphProof*.olean
+            graph-group/objects/GraphGroup*.olean
+  terminal:
+    needs: [prepare,data,verify]
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [4,5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: shuffle-graph-prep
+          path: graph-prep
+      - uses: actions/download-artifact@v4
+        with:
+          name: shuffle-graph-data-${{ matrix.k }}
+          path: graph-data
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shuffle-graph-group-${{ matrix.k }}-*
+          path: graph-groups
+      - name: Install unchanged pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Combine verified graph count objects
+        run: |
+          set -euo pipefail
+          mkdir -p graph-terminal/objects graph-terminal/logs
+          cp graph-data/objects/*.olean graph-terminal/objects/
+          find graph-groups -name '*.olean' -exec cp '{}' graph-terminal/objects/ \;
+          python research/nightfall/formalization/shuffle/graph_count_runner.py graph-prep/modules graph-terminal/objects graph-terminal/logs terminal ${{ matrix.k }}
+          grep -F "'Nightfall.Shuffle.Graph.graph_counts_${{ matrix.k }}' depends on axioms:" graph-terminal/logs/GraphTerminal${{ matrix.k }}.log
+          git rev-parse HEAD > graph-terminal/commit.txt
+          cp graph-prep/modules/GraphTerminal${{ matrix.k }}.lean graph-terminal/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shuffle-graph-terminal-${{ matrix.k }}
+          path: graph-terminal/
