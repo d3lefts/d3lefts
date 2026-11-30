@@ -177,9 +177,9 @@ try{
    assert.equal(await page.locator('.about-lead a[href="portfolio.html"]').count(),1,
      "Research About directly links to attributed professional work");
    await page.goto(origin+"index.html",{waitUntil:"load"});
-   assert.equal(await page.locator('.footer a[href="portfolio.html"]').count(),1,
-     "Research homepage footer exposes portfolio without changing primary navigation");
-   assert.equal(await page.locator('.footer a[href="review.html#start-here"]').count(),1,
+   assert.equal(await page.locator('#about-nightfall a[href="portfolio.html"]').count(),1,
+     "Research homepage About section exposes portfolio without changing primary navigation");
+   assert.equal(await page.locator('#portfolio-certification a[href="review.html#start-here"]').count(),1,
      "Homepage handoff points to runnable first review");
 
    // The complete source-linked map belongs to Constellation.

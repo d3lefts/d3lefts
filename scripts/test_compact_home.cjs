@@ -24,7 +24,7 @@ assert.equal((main.match(/class="nf-program-grid nf-featured-grid"/g)||[]).lengt
 assert.equal((main.match(/class="nf-program-grid">/g)||[]).length,1);
 assert.ok(main.includes("Implemented proof-chain replay is distinct")&&main.includes("external human review"));
 assert.ok(main.includes("Named Lean endpoints replayed")&&main.includes("Author-side proof candidate")&&main.includes("Registered preprint"));
-assert.ok(main.includes('href="evidence.html#public-downloads"')&&main.includes('href="review.html"'));
+assert.ok(main.includes('href="evidence.html#public-downloads"')&&main.includes('href="review.html#start-here"'));
 assert.ok(main.includes("Devin J. Wright")&&main.includes('href="about.html"'));
 assert.ok(home.replace(/<[^>]+>/g," ").replace(/\s+/g," ").length<=6500,"Compact copy budget");
 assert.ok((home.match(/<a\b/g)||[]).length<=50,"Compact link budget");
