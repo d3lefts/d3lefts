@@ -107,8 +107,11 @@ theorem density_trace_pairing {k : ℕ} (ρ : Operator E) (v : Fin k→E)
     (∑ i,(inner ℂ (b i : E) (ρ (A (b i : E)))).re)=
       factorStateValue v A := by
   classical
-  unfold factorStateValue
-  simp only [LinearMap.coe_mk,AddHom.coe_mk,hv,ContinuousLinearMap.sum_apply,inner_sum,Complex.re_sum]
+  have happly (x : E) : ρ x=∑ j,InnerProductSpace.rankOne ℂ (v j) (v j) x := by
+    simpa [ContinuousLinearMap.sum_apply] using congrArg (fun f : Operator E=>f x) hv
+  change (∑ i,(inner ℂ (b i : E) (ρ (A (b i : E)))).re)=
+    ∑ j,(inner ℂ (v j) (A (v j))).re
+  simp only [happly,inner_sum,Complex.re_sum]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro j _
