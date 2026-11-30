@@ -136,7 +136,6 @@
       "directory": "research/nightfall/tensor-character-v21-quantum",
       "inputs": [],
       "declarations": [
-        "Nightfall.TensorCharacterV21.quantum_acceptance_degree",
         "Nightfall.TensorCharacterV21.quantum_nonadaptive_simulation"
       ],
       "legacy": []
@@ -198,6 +197,15 @@
       "inputs": [],
       "declarations": [
         "Nightfall.TensorCharacterV21.small_primitive_fiber_bound"
+      ],
+      "legacy": []
+    },
+    {
+      "id": "quantum-degree",
+      "directory": "research/nightfall/tensor-character-v21-quantum-degree",
+      "inputs": [],
+      "declarations": [
+        "Nightfall.TensorCharacterV21.quantum_acceptance_degree"
       ],
       "legacy": []
     }
