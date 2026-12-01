@@ -1,0 +1,591 @@
+{
+  "source_commit": "891a0d198691b57e08b98db2ae65d3f384fbebf2",
+  "roots": [
+    "CausalObservationCap",
+    "AdaptiveInstrumentWyner",
+    "PaperIWynerAttainment"
+  ],
+  "modules": {
+    "AdaptiveInstrumentDegree": {
+      "sha": "4a9797c87caa446e962e6c40aec303acbb032519",
+      "imports": [
+        "Mathlib"
+      ],
+      "source": "research/nightfall/formalization/product_space/AdaptiveInstrumentDegree.lean"
+    },
+    "AdaptiveInstrumentWyner": {
+      "sha": "f2529517cb364979f0ea87786779b570aa79862b",
+      "imports": [
+        "AdaptiveInstrumentDegree",
+        "EfronSteinDegree",
+        "Route1WynerGeneral"
+      ],
+      "source": "research/nightfall/formalization/product_space/AdaptiveInstrumentWyner.lean"
+    },
+    "CausalObservationBudget": {
+      "sha": "bc636cbf611b32cc9523c341543039033519c731",
+      "imports": [
+        "CausalObservationPrivate"
+      ],
+      "source": "research/nightfall/formalization/product_space/CausalObservationBudget.lean"
+    },
+    "CausalObservationCap": {
+      "sha": "e2c2d797e62079360b3a3c20d801c72ffe3e782e",
+      "imports": [
+        "CausalObservationMeanLower"
+      ],
+      "source": "research/nightfall/formalization/product_space/CausalObservationCap.lean"
+    },
+    "CausalObservationComposition": {
+      "sha": "5d2f16e22c588cfc6517ba3ce12a3d74d1e70481",
+      "imports": [
+        "CausalObservationStage"
+      ],
+      "source": "research/nightfall/formalization/product_space/CausalObservationComposition.lean"
+    },
+    "CausalObservationGuarded": {
+      "sha": "d3194ffc5faf869dbd72d30e90716646781872b9",
+      "imports": [
+        "CausalObservationPinsker"
+      ],
+      "source": "research/nightfall/formalization/product_space/CausalObservationGuarded.lean"
+    },
+    "CausalObservationMeanLower": {
+      "sha": "fec004bdc2cb5a5dec2c42a202af2555a997ab12",
+      "imports": [
+        "CausalObservationComposition"
+      ],
+      "source": "research/nightfall/formalization/product_space/CausalObservationMeanLower.lean"
+    },
+    "CausalObservationOscillation": {
+      "sha": "59438be93a845857c03bd0ded0434818ad692b06",
+      "imports": [
+        "PaperVILinearCharge"
+      ],
+      "source": "research/nightfall/formalization/product_space/CausalObservationOscillation.lean"
+    },
+    "CausalObservationPinsker": {
+      "sha": "642f8a79764f253718962253579f6a7168957f87",
+      "imports": [
+        "CausalObservationBudget"
+      ],
+      "source": "research/nightfall/formalization/product_space/CausalObservationPinsker.lean"
+    },
+    "CausalObservationPrepass": {
+      "sha": "1834476da445eec70d399a08d1d0ee0dd443bb73",
+      "imports": [
+        "CausalObservationStopping"
+      ],
+      "source": "research/nightfall/formalization/product_space/CausalObservationPrepass.lean"
+    },
+    "CausalObservationPrivate": {
+      "sha": "52d15c4b507a3c00e466495edc9908d789a60102",
+      "imports": [
+        "CausalObservationOscillation"
+      ],
+      "source": "research/nightfall/formalization/product_space/CausalObservationPrivate.lean"
+    },
+    "CausalObservationStage": {
+      "sha": "1a4e6509d8c0be5a829f79cf750c09467877d90c",
+      "imports": [
+        "CausalObservationPrepass"
+      ],
+      "source": "research/nightfall/formalization/product_space/CausalObservationStage.lean"
+    },
+    "CausalObservationStopping": {
+      "sha": "1a5d430ab6e1cfb762dac1a2c67f26f7f712ca8e",
+      "imports": [
+        "CausalObservationGuarded"
+      ],
+      "source": "research/nightfall/formalization/product_space/CausalObservationStopping.lean"
+    },
+    "PaperIWynerAttainment": {
+      "sha": "7780e3e76d0e70f11710bbc0e315f863a4615b5b",
+      "imports": [
+        "Route1WynerGeneral"
+      ],
+      "source": "research/nightfall/formalization/product_space/PaperIWynerAttainment.lean"
+    },
+    "PaperVILinearCharge": {
+      "sha": "8bab32205aa2c45a540b9c321f33006b313b3217",
+      "imports": [
+        "PaperVIStageBudget",
+        "Route1WynerGeneral"
+      ],
+      "source": "research/nightfall/formalization/product_space/PaperVILinearCharge.lean"
+    },
+    "EfronSteinDegree": {
+      "sha": "7aae47034bced0f095059a16ff6d7280c28f3cf5",
+      "imports": [
+        "ProductSpaceTwoSidedBridge",
+        "ProductRowBound"
+      ],
+      "source": "research/nightfall/formalization/product_space/EfronSteinDegree.lean"
+    },
+    "Route1WynerGeneral": {
+      "sha": "4e896cdcf97c62e2640694e077f8b36f54e2105e",
+      "imports": [
+        "Route1WynerSimulation"
+      ],
+      "source": "research/nightfall/formalization/product_space/Route1WynerGeneral.lean"
+    },
+    "PaperVIStageBudget": {
+      "sha": "e2e2192f5f65671b14ce1e1b6fa981434cb9c2dc",
+      "imports": [
+        "PaperVIRiskTree"
+      ],
+      "source": "research/nightfall/formalization/product_space/PaperVIStageBudget.lean"
+    },
+    "ProductSpaceTwoSidedBridge": {
+      "sha": "01eaeec087624885167b44d4230f5ec872e59e4e",
+      "imports": [
+        "Mathlib",
+        "AaronsonAmbainis.DetTheorem",
+        "AaronsonAmbainis.TwoSided.Antipodal",
+        "AaronsonAmbainis.Bridge.Positivity"
+      ],
+      "source": "research/nightfall/formalization/product_space/ProductSpaceTwoSidedBridge.lean"
+    },
+    "ProductRowBound": {
+      "sha": "511779569e34820f7945c345001cbccf04ba4bd1",
+      "imports": [
+        "AaronsonAmbainis.Row.Main",
+        "AaronsonAmbainis.Pack.Main",
+        "AaronsonAmbainis.Dual.Main"
+      ],
+      "source": "research/nightfall/formalization/product_space/ProductRowBound.lean"
+    },
+    "Route1WynerSimulation": {
+      "sha": "fa6e5edbfee883187071447726b3945fd14e52a6",
+      "imports": [
+        "Route1PolylogSimulation"
+      ],
+      "source": "research/nightfall/formalization/product_space/Route1WynerSimulation.lean"
+    },
+    "PaperVIRiskTree": {
+      "sha": "c831bb9672c1f638df09278211f9ef091969414f",
+      "imports": [
+        "PaperVISquaredEnergy"
+      ],
+      "source": "research/nightfall/formalization/product_space/PaperVIRiskTree.lean"
+    },
+    "Route1PolylogSimulation": {
+      "sha": "5e2e8cd91f9a5acfac5ebcfde41f5833f6f03989",
+      "imports": [
+        "Route1Lift"
+      ],
+      "source": "research/nightfall/formalization/product_space/Route1PolylogSimulation.lean"
+    },
+    "PaperVISquaredEnergy": {
+      "sha": "1158e8fdf72f0521baba5afeefc2127d9ddb5f77",
+      "imports": [
+        "PaperVIProjectedCrux"
+      ],
+      "source": "research/nightfall/formalization/product_space/PaperVISquaredEnergy.lean"
+    },
+    "Route1Lift": {
+      "sha": "e15aa9a418124210bcd40efced284072916d2a4f",
+      "imports": [
+        "Route1KeyLemma"
+      ],
+      "source": "research/nightfall/formalization/product_space/Route1Lift.lean"
+    },
+    "PaperVIProjectedCrux": {
+      "sha": "316611344a479dd78db16a3dda4a48ea5eb49db8",
+      "imports": [
+        "QuadraticWynerMeanIncrementProgress",
+        "QuadraticWynerGoodQuery"
+      ],
+      "source": "research/nightfall/formalization/product_space/PaperVIProjectedCrux.lean"
+    },
+    "Route1KeyLemma": {
+      "sha": "e33ba43261e8de60d3b006f7b0384d4f6718f943",
+      "imports": [
+        "Route1Entropy",
+        "Route1StarMaximalBridge"
+      ],
+      "source": "research/nightfall/formalization/product_space/Route1KeyLemma.lean"
+    },
+    "AaronsonAmbainis.DetTheorem": {
+      "sha": "d922176ab325d87f9b835d1a324c48741be76395",
+      "imports": [
+        "AaronsonAmbainis.DetLow.Main",
+        "AaronsonAmbainis.DetBij.Main"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/DetTheorem.lean"
+    },
+    "AaronsonAmbainis.TwoSided.Antipodal": {
+      "sha": "82409ec519e6c141eaa8ba3f1f755db490cb1ae5",
+      "imports": [
+        "AaronsonAmbainis.TwoSided.Basic"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/TwoSided/Antipodal.lean"
+    },
+    "AaronsonAmbainis.Bridge.Positivity": {
+      "sha": "9a8f86e2afd7fcb012f0489af3d92974ed2469c2",
+      "imports": [
+        "AaronsonAmbainis.TwoSided.Overlap",
+        "AaronsonAmbainis.Bridge.Basic"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Bridge/Positivity.lean"
+    },
+    "AaronsonAmbainis.Row.Main": {
+      "sha": "4e38e5571d49d5d4f45d7df78681ccf07dbd846d",
+      "imports": [
+        "AaronsonAmbainis.Row.Markov",
+        "AaronsonAmbainis.Row.Block"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Row/Main.lean"
+    },
+    "AaronsonAmbainis.Pack.Main": {
+      "sha": "265453b0f96258da55d69f7fc0a85ab39631fba4",
+      "imports": [
+        "AaronsonAmbainis.Pack.Packing"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Pack/Main.lean"
+    },
+    "AaronsonAmbainis.Dual.Main": {
+      "sha": "8dffa46c30373195f0d885f9de395c9167b97107",
+      "imports": [
+        "AaronsonAmbainis.Dual.Cover",
+        "AaronsonAmbainis.Dual.Row"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Dual/Main.lean"
+    },
+    "QuadraticWynerMeanIncrementProgress": {
+      "sha": "01203c0002aff894e76b242da9efee9a28955d33",
+      "imports": [
+        "QuadraticWynerSeedResampling",
+        "QuadraticWynerSeedAverage",
+        "QuadraticWynerLabelProjection",
+        "Route1PolylogSimulation"
+      ],
+      "source": "research/nightfall/formalization/product_space/QuadraticWynerMeanIncrementProgress.lean"
+    },
+    "QuadraticWynerGoodQuery": {
+      "sha": "ec1081cb07f8216f8b69690684ce98205b573495",
+      "imports": [
+        "QuadraticWynerQuadraticProgress",
+        "Route1WynerSimulation"
+      ],
+      "source": "research/nightfall/formalization/product_space/QuadraticWynerGoodQuery.lean"
+    },
+    "Route1Entropy": {
+      "sha": "9fb860367262505452702d32e52de5eb2d1e8f1a",
+      "imports": [
+        "Route1PolylogTools"
+      ],
+      "source": "research/nightfall/formalization/product_space/Route1Entropy.lean"
+    },
+    "Route1StarMaximalBridge": {
+      "sha": "f7aae6acdbf6ce6a9fe8360f56d1dea3245985ae",
+      "imports": [
+        "Route1MaximalConditionalKernel",
+        "Route1StarCoupling"
+      ],
+      "source": "research/nightfall/formalization/product_space/Route1StarMaximalBridge.lean"
+    },
+    "AaronsonAmbainis.DetLow.Main": {
+      "sha": "e74294d7eac69bdbb1d69c50cfdb96abd9f6e545",
+      "imports": [
+        "AaronsonAmbainis.DetLow.Unit",
+        "AaronsonAmbainis.DetLow.NonZero",
+        "AaronsonAmbainis.DetLow.RowOps",
+        "AaronsonAmbainis.DetLow.Degree",
+        "AaronsonAmbainis.DetLow.Count"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/DetLow/Main.lean"
+    },
+    "AaronsonAmbainis.DetBij.Main": {
+      "sha": "e22bb56a2745d49bf34206d87c71d641ae3b231e",
+      "imports": [
+        "AaronsonAmbainis.DetBij.Perm"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/DetBij/Main.lean"
+    },
+    "AaronsonAmbainis.TwoSided.Basic": {
+      "sha": "f8b7765bfe4245e65caed142c2cb2d2258476c23",
+      "imports": [
+        "AaronsonAmbainis.AllPairsDefs"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/TwoSided/Basic.lean"
+    },
+    "AaronsonAmbainis.TwoSided.Overlap": {
+      "sha": "c3b319abe096d528d3e490aa7627c68c05ba70a4",
+      "imports": [
+        "AaronsonAmbainis.TwoSided.Basic"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/TwoSided/Overlap.lean"
+    },
+    "AaronsonAmbainis.Bridge.Basic": {
+      "sha": "082cd1460cb5ce12138bb87413bb8cb59eca289b",
+      "imports": [
+        "AaronsonAmbainis.Statements"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Bridge/Basic.lean"
+    },
+    "AaronsonAmbainis.Row.Markov": {
+      "sha": "ac4d328f7cc21da35470f38dec1db7ac78caf314",
+      "imports": [
+        "AaronsonAmbainis.RowDefs"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Row/Markov.lean"
+    },
+    "AaronsonAmbainis.Row.Block": {
+      "sha": "aec6f1ce24a7a4ae034782facbf9db63b1b16eff",
+      "imports": [
+        "AaronsonAmbainis.Row.Sensitivity",
+        "AaronsonAmbainis.Row.Gadget"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Row/Block.lean"
+    },
+    "AaronsonAmbainis.Pack.Packing": {
+      "sha": "8670a4cecd62aff3f78f86ce9074022007b3e9fe",
+      "imports": [
+        "AaronsonAmbainis.Pack.Scaled"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Pack/Packing.lean"
+    },
+    "AaronsonAmbainis.Dual.Cover": {
+      "sha": "c7f440abb181b7675b7228c6eb26a7e45163f1ee",
+      "imports": [
+        "AaronsonAmbainis.Dual.Sets",
+        "AaronsonAmbainis.Dual.Functional",
+        "AaronsonAmbainis.Dual.Core"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Dual/Cover.lean"
+    },
+    "AaronsonAmbainis.Dual.Row": {
+      "sha": "adf3d0b5d028ab8d1fbd770ae70f702f751fa704",
+      "imports": [
+        "AaronsonAmbainis.Dual.RowAux",
+        "AaronsonAmbainis.Dual.Cover"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Dual/Row.lean"
+    },
+    "QuadraticWynerSeedResampling": {
+      "sha": "f66024c46600201fed297f88b7eb9a4068920d66",
+      "imports": [
+        "QuadraticWynerSeedAverage",
+        "QuadraticWynerLabelProjection",
+        "MixedDifferenceDegree"
+      ],
+      "source": "research/nightfall/formalization/product_space/QuadraticWynerSeedResampling.lean"
+    },
+    "QuadraticWynerSeedAverage": {
+      "sha": "5167e8c4b682918ca49583e3c3de2edd1cdd177e",
+      "imports": [
+        "Route1Lift",
+        "QuadraticWynerLabelProjection"
+      ],
+      "source": "research/nightfall/formalization/product_space/QuadraticWynerSeedAverage.lean"
+    },
+    "QuadraticWynerLabelProjection": {
+      "sha": "64ae1263468d1b2c533440a17deb4fb8bbe745cc",
+      "imports": [
+        "Mathlib"
+      ],
+      "source": "research/nightfall/formalization/product_space/QuadraticWynerLabelProjection.lean"
+    },
+    "QuadraticWynerQuadraticProgress": {
+      "sha": "756c700636fdad38d83b7860229b0bf16a47c4dd",
+      "imports": [
+        "QuadraticWynerSeedResampling",
+        "QuadraticWynerQ2SourceBridge",
+        "Route1PolylogSimulation"
+      ],
+      "source": "research/nightfall/formalization/product_space/QuadraticWynerQuadraticProgress.lean"
+    },
+    "Route1PolylogTools": {
+      "sha": "4bbadc01ce383168ecea30cd01fbfd1189599f91",
+      "imports": [
+        "MixtureSimulation",
+        "Route1DegreeSourceBridge"
+      ],
+      "source": "research/nightfall/formalization/product_space/Route1PolylogTools.lean"
+    },
+    "Route1MaximalConditionalKernel": {
+      "sha": "3dcb28ec9bb97ac6e300275b6fa22212a4479e0a",
+      "imports": [
+        "Route1FiniteJointMass"
+      ],
+      "source": "research/nightfall/formalization/product_space/Route1MaximalConditionalKernel.lean"
+    },
+    "Route1StarCoupling": {
+      "sha": "41f98c40e5024bef180f13a9a091eaa684477171",
+      "imports": [
+        "Mathlib"
+      ],
+      "source": "research/nightfall/formalization/product_space/Route1StarCoupling.lean"
+    },
+    "AaronsonAmbainis.DetLow.Unit": {
+      "sha": "e58e8dbe03e5d2895d37c345c46e4b9cbc1d3577",
+      "imports": [
+        "AaronsonAmbainis.DetDefs"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/DetLow/Unit.lean"
+    },
+    "AaronsonAmbainis.DetLow.NonZero": {
+      "sha": "ab6a38bece1d8f9614d23464c8b73f2e8aea82fb",
+      "imports": [
+        "AaronsonAmbainis.DetLow.Basic"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/DetLow/NonZero.lean"
+    },
+    "AaronsonAmbainis.DetLow.RowOps": {
+      "sha": "784d3df166a2d7157ae8787f23e78cb5fe5f1418",
+      "imports": [
+        "AaronsonAmbainis.DetLow.Basic"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/DetLow/RowOps.lean"
+    },
+    "AaronsonAmbainis.DetLow.Degree": {
+      "sha": "d170afd8f63f87413414177817b61803d0d57d64",
+      "imports": [
+        "AaronsonAmbainis.DetLow.Basic"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/DetLow/Degree.lean"
+    },
+    "AaronsonAmbainis.DetLow.Count": {
+      "sha": "e605b373006f41f88eca22b1e081f91d029228d4",
+      "imports": [
+        "AaronsonAmbainis.DetLow.Basic"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/DetLow/Count.lean"
+    },
+    "AaronsonAmbainis.DetBij.Perm": {
+      "sha": "4ca578bba0ff6d0fc6c76bcc89dd250939ebede9",
+      "imports": [
+        "AaronsonAmbainis.DetBij.Identity"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/DetBij/Perm.lean"
+    },
+    "AaronsonAmbainis.AllPairsDefs": {
+      "sha": "d1512485ab940b7519e650d228ecb8b51916f893",
+      "imports": [
+        "AaronsonAmbainis.Statements"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/AllPairsDefs.lean"
+    },
+    "AaronsonAmbainis.Statements": {
+      "sha": "71c1a0cdbbabbb65e7069b300f96d6f44cae2eb9",
+      "imports": [
+        "AaronsonAmbainis.Defs"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Statements.lean"
+    },
+    "AaronsonAmbainis.RowDefs": {
+      "sha": "4ba294ad575cf0b17b6b5a07690f2a5bdba07a8b",
+      "imports": [
+        "AaronsonAmbainis.Statements"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/RowDefs.lean"
+    },
+    "AaronsonAmbainis.Row.Sensitivity": {
+      "sha": "2931fcd828e1bf131e40acc4dd9fa97a1529eef0",
+      "imports": [
+        "AaronsonAmbainis.Row.Extension"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Row/Sensitivity.lean"
+    },
+    "AaronsonAmbainis.Row.Gadget": {
+      "sha": "9411ba197d111aafff1c393302aa4c2f00aa89b6",
+      "imports": [
+        "AaronsonAmbainis.Row.Extension",
+        "AaronsonAmbainis.Row.Degree"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Row/Gadget.lean"
+    },
+    "AaronsonAmbainis.Pack.Scaled": {
+      "sha": "27fc22a801d079ea3afec0894315bff67af2cf51",
+      "imports": [
+        "AaronsonAmbainis.Pack.Gate",
+        "AaronsonAmbainis.Pack.Blocks"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Pack/Scaled.lean"
+    },
+    "AaronsonAmbainis.Dual.Sets": {
+      "sha": "2203fcbeccf8a74dc7d7ac06f5dacd52f4cb2505",
+      "imports": [
+        "AaronsonAmbainis.RowDefs"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Dual/Sets.lean"
+    },
+    "AaronsonAmbainis.Dual.Functional": {
+      "sha": "2eed45815d2658ba30a8677eaef41334bb052b2b",
+      "imports": [
+        "AaronsonAmbainis.RowDefs"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Dual/Functional.lean"
+    },
+    "AaronsonAmbainis.Dual.Core": {
+      "sha": "3a7c38a848e47e1e70d8d350199b39222f308c87",
+      "imports": [
+        "AaronsonAmbainis.RowDefs"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Dual/Core.lean"
+    },
+    "AaronsonAmbainis.Dual.RowAux": {
+      "sha": "1d2578f19f98eec6cc88c2a7d0234c036a0af067",
+      "imports": [
+        "AaronsonAmbainis.RowDefs",
+        "AaronsonAmbainis.TwoSided.Basic"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Dual/RowAux.lean"
+    },
+    "MixedDifferenceDegree": {
+      "sha": "dfcb0e1e55a082d30a9c6bf354ae611ea7c4c582",
+      "imports": [
+        "EfronSteinDegree",
+        "HeterogeneousAlphabets"
+      ],
+      "source": "research/nightfall/formalization/product_space/MixedDifferenceDegree.lean"
+    },
+    "QuadraticWynerQ2SourceBridge": {
+      "sha": "917b25a3d8189e93bad5d2ef0a9f766b0a7d7dcc",
+      "imports": [
+        "EfronSteinDegree",
+        "MixedDifferenceDegree",
+        "ActualSourceQ223802Terminal"
+      ],
+      "source": "research/nightfall/formalization/product_space/QuadraticWynerQ2SourceBridge.lean"
+    },
+    "MixtureSimulation": {
+      "sha": "6985a9ad4574d1a850d511ae8b66fc0b89aac8a9",
+      "imports": [
+        "ProductSimulation"
+      ],
+      "source": "research/nightfall/formalization/product_space/MixtureSimulation.lean"
+    },
+    "Route1DegreeSourceBridge": {
+      "sha": "5502bc64b30d9d0e8472ca8eacd0b6b6b53649da",
+      "imports": [
+        "ProductRowBound",
+        "Route1LatentDegree"
+      ],
+      "source": "research/nightfall/formalization/product_space/Route1DegreeSourceBridge.lean"
+    },
+    "Route1FiniteJointMass": {
+      "sha": "7f0e8c3efc7b4f4eee204fcb0ddd39f712d11421",
+      "imports": [
+        "Route1FiniteMaxCoupling"
+      ],
+      "source": "research/nightfall/formalization/product_space/Route1FiniteJointMass.lean"
+    }
+  },
+  "unresolved": [
+    "AaronsonAmbainis.DetDefs",
+    "AaronsonAmbainis.DetLow.Basic",
+    "AaronsonAmbainis.DetBij.Identity",
+    "AaronsonAmbainis.Defs",
+    "AaronsonAmbainis.Row.Extension",
+    "AaronsonAmbainis.Row.Degree",
+    "AaronsonAmbainis.Pack.Gate",
+    "AaronsonAmbainis.Pack.Blocks",
+    "HeterogeneousAlphabets",
+    "ActualSourceQ223802Terminal",
+    "ProductSimulation",
+    "Route1LatentDegree",
+    "Route1FiniteMaxCoupling"
+  ]
+}
