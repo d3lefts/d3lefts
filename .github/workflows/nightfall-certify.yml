@@ -1,0 +1,102 @@
+name: NIGHTFALL manuscript certification
+# One workflow for every manuscript.
+#  1. diagnostics: compiles every module of the unit's single Lean project on the pinned
+#     toolchain, continues past failures, reports ALL errors at once (cached between runs).
+#  2. receipt: only if diagnostics is fully green, a fresh uncached kernel replay
+#     (leanchecker + named axiom audit) of the unit's declared endpoints.
+# Select the unit in .nightfall/certify.json, or pass `unit` to workflow_dispatch.
+on:
+  push:
+    branches: ['cert/**']
+  workflow_dispatch:
+    inputs:
+      unit:
+        description: 'Path to the replay unit JSON (default: .nightfall/certify.json)'
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: certify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    outputs:
+      unit: ${{ steps.unit.outputs.unit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: unit
+        name: Resolve unit
+        run: |
+          U="${{ github.event.inputs.unit }}"
+          [ -z "$U" ] && U=$(python3 -c "import json;print(json.load(open('.nightfall/certify.json'))['unit'])")
+          D=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['directory'])" "$U")
+          echo "unit=$U" >> "$GITHUB_OUTPUT"
+          echo "project=$D/project" >> "$GITHUB_OUTPUT"
+          echo "key=$(echo "$D" | tr '/' '-')" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/setup-nightfall-lean
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: /tmp/nightfall-dev-obj
+          key: certify-obj-${{ steps.unit.outputs.key }}-${{ hashFiles('docs/lean-compiler-lock.json') }}-${{ github.run_id }}
+          restore-keys: certify-obj-${{ steps.unit.outputs.key }}-${{ hashFiles('docs/lean-compiler-lock.json') }}-
+      - name: Compile every module (all diagnostics, not certification)
+        id: compile
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 scripts/nightfall_dev_compile.py "${{ steps.unit.outputs.project }}" 2>&1 | tee /tmp/diagnostics.log
+      - if: ${{ !cancelled() }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: /tmp/nightfall-dev-obj
+          key: certify-obj-${{ steps.unit.outputs.key }}-${{ hashFiles('docs/lean-compiler-lock.json') }}-${{ github.run_id }}
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo '## Module status'
+            echo '```'
+            sed -n '/===== SUMMARY =====/,$p' /tmp/diagnostics.log | grep -v '^ok ' || true
+            echo "ok modules: $(grep -c '^ok ' /tmp/diagnostics.log || true)"
+            echo '```'
+            echo '## Errors'
+            echo '```'
+            grep -E '\.lean:[0-9]+:[0-9]+: error' /tmp/diagnostics.log | head -100 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: diagnostics
+          path: /tmp/diagnostics.log
+          retention-days: 30
+      - name: Fail unless every module compiled
+        if: steps.compile.outcome != 'success'
+        run: exit 1
+  receipt:
+    needs: diagnostics
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-nightfall-lean
+      - name: Fresh uncached kernel replay and named axiom audit
+        run: |
+          python3 scripts/nightfall_source_replay.py --out "$RUNNER_TEMP/receipt" \
+            --unit "$(cat '${{ needs.diagnostics.outputs.unit }}')" 2>&1 | tee "$RUNNER_TEMP/receipt.log"
+          ! grep -q sorryAx "$RUNNER_TEMP/receipt.log"
+          echo "Kernel receipt: PASS for commit $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kernel-receipt
+          path: |
+            ${{ runner.temp }}/receipt
+            ${{ runner.temp }}/receipt.log
+          retention-days: 90
