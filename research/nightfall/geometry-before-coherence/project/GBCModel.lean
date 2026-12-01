@@ -28,8 +28,8 @@ noncomputable def amplitude (L : ℕ) (θ : Word (Site L) → ℝ)
 noncomputable def pureState (L : ℕ) (θ : Word (Site L) → ℝ) : Op (Site L) :=
   fun x y => amplitude L θ x * star (amplitude L θ y)
 
-noncomputable def omega (L : ℕ) (θ : Word (Site L) → ℝ) (λ : ℝ) : Op (Site L) :=
-  dephase (λ : ℂ) (pureState L θ)
+noncomputable def omega (L : ℕ) (θ : Word (Site L) → ℝ) (damp : ℝ) : Op (Site L) :=
+  dephase (damp : ℂ) (pureState L θ)
 
 def psd {ι : Type*} [Fintype ι] (M : Op ι) : Prop :=
   (∀ x y, M x y = star (M y x)) ∧
@@ -64,8 +64,8 @@ def claimMixedUDA : Prop := ∀ L : ℕ, 2 ≤ L →
   (∀ M : Op (Site L), positiveOnCode L M → sharpUDA (2 * 3 ^ (L-1)) M)
 
 def claimDephasingUDA : Prop := ∀ L : ℕ, 2 ≤ L →
-  ∀ (θ : Word (Site L) → ℝ) (λ : ℝ), 0 ≤ λ → λ ≤ 1 →
-    sharpUDA (if λ = 1 then 2 ^ L else 2 * 3 ^ (L-1)) (omega L θ λ)
+  ∀ (θ : Word (Site L) → ℝ) (damp : ℝ), 0 ≤ damp → damp ≤ 1 →
+    sharpUDA (if damp = 1 then 2 ^ L else 2 * 3 ^ (L-1)) (omega L θ damp)
 
 noncomputable def siteHamming {L : ℕ} (s t : Site L) : ℕ := by
   classical
