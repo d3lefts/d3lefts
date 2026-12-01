@@ -91,7 +91,9 @@ theorem actual_general_simulation (g : I → P → F2) (d : ℕ) (hd : 1≤d)
   refine ⟨J,hJ,F,?_⟩
   simp_rw [he]
   apply markov_finite _ ε δ hε
-  simpa only [← neg_sub,neg_sq] using hR
+  refine (Finset.sum_congr rfl (fun s _ => ?_)).trans_le hR
+  beta_reduce
+  ring
 
 theorem actual_simulation_maximum (g : I → P → F2) (d : ℕ) (hd : 1≤d)
     (c : Coeff I) (hc : Degree c d) (hbd : Bounded c 1)
