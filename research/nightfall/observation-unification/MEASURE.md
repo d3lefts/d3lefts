@@ -289,7 +289,7 @@ where N_r(R) is the largest dimension of a subspace contained in the set r·R of
 * The refutation of Conjecture E is therefore evidence that the certificate calculus must contain a fiber leaf, which it does. It is not evidence against CI.
 * (Correction to an earlier chat guess: tensor N_r is not L-independent, so CI does not predict L-independent tensor cost.)
 
-**Sharpest open linear test.** Grid rows at T ≥ 3. They have N_r ≤ 2r and expensive frames (#954), and girth 4 falls outside the high-girth all-T theorem (#1130). Fiber bounds cover T ≤ 2 only. CI predicts poly(T) cost, independent of L.
+**Correction (1 Dec 2026):** grids at every T are already covered by #1229 Theorem B (bounded arity, via Boolean Bohnenblust–Hille). See `../linear-source-law/DOSSIER.md` for the open region.
 
 **General-source lower-side assets.**
 * #947: the low-degree Fourier test B_k(ν)² = Σ_{0<|S|≤k} (E_ν χ_S)². Advantage requires B_k to be non-negligible; this is the contrapositive of the spectral-shadow rule.
