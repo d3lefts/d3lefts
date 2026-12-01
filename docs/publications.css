@@ -171,3 +171,11 @@
   #main.nf-compact-home .nf-programs .nf-program-grid {gap:.5rem}
   #main.nf-compact-home .nf-programs article .nf-pub-links {margin-top:12px}
 }
+
+/* Source-linked open questions: same scholarly typographic system. */
+.nf-open-problem h2{max-width:22ch;color:var(--accent)}
+.nf-problem-spec{margin:24px 0;max-width:90ch}
+.nf-problem-spec>div{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.nf-problem-spec dt{font:600 12px/1.6 var(--mono);color:var(--muted)}
+.nf-problem-spec dd{margin:0;line-height:1.7;overflow-wrap:break-word}
+@media(max-width:600px){.nf-problem-spec>div{grid-template-columns:1fr;gap:6px}.nf-open-problem h2{font-size:clamp(32px,9vw,54px)}}

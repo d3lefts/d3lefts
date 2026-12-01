@@ -1,0 +1,88 @@
+{
+  "schema": "nightfall.open-problems.v1",
+  "as_of": "2026-11-30",
+  "checkpoint": "bc8ea3b197e9dcae984a11ae730e0124494603d8",
+  "scope": "Selected targets from pinned research records, not a claim of worldwide priority or a comprehensive literature survey. Report any known resolution with its proof and source.",
+  "problems": [
+    {
+      "id": "quadratic-sharp-constant",
+      "title": "The sharp quadratic influence constant",
+      "field": "Product probability",
+      "model": "Finite independent coordinates with arbitrary finite alphabets and marginal laws. Real f has Efron–Stein degree at most two, |f| ≤ B on positive support, and Iᵢ(f) = E[(f − Eᵢf)²], where Eᵢ averages only coordinate i.",
+      "question": "Determine the smallest universal C₂ satisfying Var(f)² ≤ C₂ B² maxᵢ Iᵢ(f).",
+      "baseline": "4 ≤ C₂ ≤ [2(1+√2)√3 + 11901/6250]² ≈ 105.41623982. The lower bound is analytic (biased mean-field witnesses); the upper bound has a named finite-product Lean receipt. The variance exponent two is sharp independently of the coefficient.",
+      "target": "Prove a strictly smaller universal upper bound, construct a rigorously checked ratio above 4, or determine the sharp coefficient.",
+      "first_test": "Reproduce the biased mean-field lower-bound family and compare exact energy budgets. Keep the resampling-variance normalization fixed. Finite search cannot establish a universal upper bound.",
+      "sources": [
+        {
+          "label": "Quadratic influence paper",
+          "href": "publication-quadratic-influence.html"
+        },
+        {
+          "label": "Named upper-bound run",
+          "href": "https://github.com/d3lefts/d3lefts/actions/runs/44124722630"
+        },
+        {
+          "label": "Analytic lower-bound correction",
+          "href": "https://github.com/d3lefts/d3lefts/blob/bc8ea3b197e9dcae984a11ae730e0124494603d8/research/nightfall/2026-11-quadratic-law-free-audit/Q2_EXPONENT_SHARPNESS_AND_INFINITE_ANALYTIC_TRANSFER.md"
+        },
+        {
+          "label": "Original biased mean-field proof",
+          "href": "https://github.com/d3lefts/d3lefts/pull/521"
+        }
+      ]
+    },
+    {
+      "id": "cubic-exponent-two",
+      "title": "Unrestricted cubic exponent two",
+      "field": "Analysis of functions / query complexity",
+      "model": "Finite arbitrary independent products, real f of Efron–Stein degree at most three, |f| ≤ B, and M = maxᵢ E[(f − Eᵢf)²].",
+      "question": "Does an absolute C₃ exist with Var(f)² ≤ C₃ B² M, uniformly in dimension, alphabet and marginal bias?",
+      "baseline": "For a top-cubic support vertex cover H, the restricted named theorem gives Var(f) ≤ D B √M + |H| M, with D = 2(1+√2)√3 + 11901/6250. The cover dependence cannot be discarded. The replica reduction has an unresolved source-consistent annealed maximum-influence step.",
+      "target": "Remove the cover dependence or refute the uniform inequality by a family with unbounded Var(f)²/(B²M).",
+      "first_test": "Attack the source-consistent replica inequality rather than the arbitrary random-environment analogue, which fails. Check rare-core and routing obstructions before asserting any fourth-moment shortcut.",
+      "sources": [
+        {
+          "label": "Cubic research checkpoint",
+          "href": "https://github.com/d3lefts/d3lefts/blob/bc8ea3b197e9dcae984a11ae730e0124494603d8/research/nightfall/cubic-q3/README.md"
+        },
+        {
+          "label": "Restricted theorem and remaining obligation",
+          "href": "https://github.com/d3lefts/d3lefts/blob/bc8ea3b197e9dcae984a11ae730e0124494603d8/research/nightfall/cubic-q3/Q3_RETIREMENT_LEDGER_20261117.md"
+        },
+        {
+          "label": "Restricted named kernel run",
+          "href": "https://github.com/d3lefts/d3lefts/actions/runs/44206657422"
+        },
+        {
+          "label": "Replica transfer",
+          "href": "https://github.com/d3lefts/d3lefts/blob/bc8ea3b197e9dcae984a11ae730e0124494603d8/research/nightfall/cubic-q3/REPLICA_BERNSTEIN_TRANSFER.md"
+        }
+      ]
+    },
+    {
+      "id": "causal-noise-phase-retrieval",
+      "title": "Sharp noise rates for causal intensity sensing",
+      "field": "Inverse problems",
+      "model": "For n ≥ 3, 0 ≤ r < R, deterministic causal rows aⱼ with norm ≤ 1 are continuous on all possible noisy real prefixes. Read zⱼ = ⟨aⱼ(z₁,…,zⱼ₋₁),x⟩² + eⱼ, with r ≤ ‖x‖ ≤ R and |eⱼ| ≤ σ. Decoder loss is min(‖x−y‖,‖x+y‖); the decoder need not be continuous.",
+      "question": "At m = 2n−2, determine the minimax worst-case error or uniform sharp-order bounds for 0 < σ < R²/2.",
+      "baseline": "The cited paper proof establishes on the ball (r = 0) an error floor min(R,√(2σ)) for every finite m, and exact annular error R for σ ≥ R²/2. This uses normalized rows, unrestricted sign-class outputs and n ≥ 2. The cited source does not claim full geometric kernel certification.",
+      "target": "Give matching low-noise upper and lower bounds, accounting for selector regularity. Distinguish global-prefix from reachable-prefix continuity and fixed from adaptive designs.",
+      "first_test": "Analyze the globally continuous model at n = 3, m = 4, R = 1. Check near-zero and negative corrupted readings and orthogonal collisions. A single poorly conditioned frame cannot prove a universal lower bound.",
+      "sources": [
+        {
+          "label": "Real phase retrieval paper",
+          "href": "publication-real-phase-retrieval.html"
+        },
+        {
+          "label": "Exact model and charter",
+          "href": "https://github.com/d3lefts/d3lefts/blob/bc8ea3b197e9dcae984a11ae730e0124494603d8/research/nightfall/pr1000-phase-retrieval-robustness/README.md"
+        },
+        {
+          "label": "Erasure and saturation proof",
+          "href": "https://github.com/d3lefts/d3lefts/blob/bc8ea3b197e9dcae984a11ae730e0124494603d8/research/nightfall/pr1000-phase-retrieval-robustness/BALL_ERASURE_SATURATION.md"
+        }
+      ]
+    }
+  ]
+}
