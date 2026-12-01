@@ -31,13 +31,15 @@ noncomputable def pureState (L : ℕ) (θ : Word (Site L) → ℝ) : Op (Site L)
 noncomputable def omega (L : ℕ) (θ : Word (Site L) → ℝ) (damp : ℝ) : Op (Site L) :=
   dephase (damp : ℂ) (pureState L θ)
 
-def psd {ι : Type*} [Fintype ι] [DecidableEq ι] (M : Op ι) : Prop :=
-  (∀ x y, M x y = star (M y x)) ∧
-  ∀ v : Word ι → ℂ,
-    0 ≤ (∑ x : Word ι, ∑ y : Word ι, star (v x) * M x y * v y).re
+noncomputable def psd {ι : Type*} [Fintype ι] [DecidableEq ι] (M : Op ι) : Prop := by
+  classical
+  exact (∀ x y, M x y = star (M y x)) ∧
+    ∀ v : Word ι → ℂ,
+      0 ≤ (∑ x : Word ι, ∑ y : Word ι, star (v x) * M x y * v y).re
 
-def density {ι : Type*} [Fintype ι] [DecidableEq ι] (M : Op ι) : Prop :=
-  psd M ∧ (∑ x : Word ι, M x x) = 1
+noncomputable def density {ι : Type*} [Fintype ι] [DecidableEq ι] (M : Op ι) : Prop := by
+  classical
+  exact psd M ∧ (∑ x : Word ι, M x x) = 1
 
 def marginalAgreement {ι : Type*} [Fintype ι] [DecidableEq ι]
     (k : ℕ) (M N : Op ι) : Prop :=
