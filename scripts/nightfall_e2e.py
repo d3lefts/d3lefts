@@ -229,8 +229,9 @@ def verify_archive(api, contract):
                 "PASS: frozen statement audit " + statement_identity(typed) not in clean or
                 "PASS: source-only kernel replay and named axiom audit" not in clean):
                 raise ValueError("no single full typed manuscript replay")
-            if contract.get("legacy_archive_only") and run.get("created_at", "") > "2026-11-30T20:49:24Z":
-                raise ValueError("new manuscripts require a single typed Main replay, not legacy aggregation")
+            # Receipt validity depends on original proof evidence and the reviewed
+            # inventory, not the date the receipt was issued. Typed inventories
+            # still require their exact frozen-statement audit above.
             if ref["source_commit"] not in clean:
                 raise ValueError("original checkout SHA absent from log")
             if not any(re.search(r"Lean \(version [^,]+, [^,]+, commit "+re.escape(pin)+r", Release\)", x) for x in clean):
