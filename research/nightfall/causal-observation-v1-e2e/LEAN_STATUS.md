@@ -19,3 +19,7 @@ No E2E selector or full-manuscript acceptance claim; no Lean job triggered.
 ## Exact guarded coefficient
 
 CausalObservationGuardFloor.lean strengthens the actual heavy-coordinate prepass and stage budget to the manuscript's floor coefficient and adds the A=0 endpoint via the actual paid guard tree. These are candidate Lean proof bodies, not new proof assumptions. The mixed degree-profile stage remains outstanding.
+
+## Actual capped policy
+
+CausalObservationTruncate.lean implements the capped Schedule itself, not just cap arithmetic. The no-read suffix selects targets using its own frozen paid history and reports conditional means. Candidate proofs establish release legality, min(m,n) read bound, exact path coupling off abort, and mean reporting after abort. Remaining: identify actual path measure with posterior weights, show section target matches original on every reached cylinder, and combine report-wise risk with finite-law cap and union estimates.
