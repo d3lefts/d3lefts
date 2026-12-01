@@ -28,3 +28,7 @@ Section 16 is a conjecture; no theorem claim. Preserve assumptions of correspond
 calibration, physical control, literature geometric expansions and finite-cutoff model.
 Next decisive step: exact 20x20 inverse and 9/16 probe matrices, then kernel-run
 only completed source after semantic review. No canonical replay selector until complete.
+
+## Exact principal finite inverse checkpoint
+
+Reconstructed the actual 20-probe matrix from the bivector basis and three Lorentz frames, then P M. Exact rational Gauss–Jordan confirmed both manuscript determinants and induced infinity norms: -1536/48828125, 155/4; -1171875/11672468669822098432, 217/2. Both left and right inverse products were checked exactly. The rational certificate and Lean finite inverse/norm candidates are now committed. Pending: Lean expression of the wedge-to-matrix construction (literal matrices currently bound by independent semantic check), determinant row-operation proof, real-linear inversion and minimality, and actual kernel elaboration. No certificate promotion.
