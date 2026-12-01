@@ -42,3 +42,20 @@ The original v2.1 manuscript was reconciled in successful run [46508609366](http
 ## Next decisive work
 
 Compile only the new source against exact dependency objects on the pinned runner, repair actual diagnostics, obtain independent statement review, and complete the missing source-connected endpoints. Do not start a full manuscript closure on an incomplete inventory or rerun Shuffle.
+
+## Follow-up source checkpoint (2026-12-01 UTC)
+
+Eight additional source candidates are now present on the CO branch; they have not yet been kernel replayed. No proof status is promoted by a source commit.
+
+| New source | Implemented candidate | Residual obligation |
+|---|---|---|
+| CausalObservationDepth.lean | Actual guard and heavy prepasses, fixed information block, floor/ceiling bound and zero-envelope/zero-round cases | Optimum-mixture bridge and min(n, depth), check exact source statements and kernel |
+| CausalObservationFeedback.lean | Weighted finite L2 majorant and actual same-innovation reference/observer trajectories | Connect to capped/uncapped source risk, fixed-control admissibility, explicit convolution and uniform bound |
+| CausalObservationDiminishing.lean | Full-row finite-chain corner envelope at K, 2K, 4K | Restriction and coordinate reversal transport, kernel |
+| CausalObservationTerminal.lean | Paid-history task selection, posterior section, actual finite-horizon schedule, deadline invariant and shared-budget assembly | Discharge StageExists from actual manuscript profiles on reachable histories (not an assumed global bound); normalized-source expectation semantics, exact private coefficients |
+| CausalObservationCap.lean | Actual cap, frozen history with reselected targets, pathwise no-abort report coupling, abort mass bound | Deadline-cylinder risk integration, joint probability bound, correspondence to schedule expected count |
+| CausalObservationCodeLower.lean | Isolated support implies exact general-latent Wyner entropy, Hamming triangle and isolation | Uniform-code entropy/cardinality, random linear-code existence, bounded Lipschitz extension, affine-fiber bent bias and integrated adaptive lower bound |
+| CausalObservationDegree.lean | Sharp rare-event charge 1/(2916 K d^4), actual stopped degree-phase tree conditional on local dichotomy | Sharp continuous small-switch Markov inequality, projected influence at exact printed coefficients, staged private sum and released-coordinate selection |
+| CausalObservationInstrumentBridge.lean | Complex matrix realification and actual two-address query update/degree representation | Arbitrary finite CP instrument physical cone/range and full tree correspondence |
+
+Global cross-directory import preflight #1312 passed its independent workflow (38 regression tests, actual 151-module Q2 import closure, pinned kernel smoke) and was merged as 146660c0f0dfe090784b756e63424f4b32ccb4d2. The CO branch has adopted the exact shared runner/controller source. Previous failed replays remain historical records. New scoped replay is not a complete typed Main and cannot promote manuscript coverage. No new global compiler changes. Freeze reviewed Statements.lean and Main.lean only after all source endpoints are implemented and correspondence is checked.
