@@ -97,6 +97,24 @@ So any lower bound of the form Q ≥ μ_{2T}(R)^c / poly(T, 1/ε, 1/δ) fails. T
 
 with the identity representation always allowed. SA-Q* asserts that Q_class is polynomially equivalent to min(rank R, μ*_{2T}(R)). Both counterexamples above are consistent with it: pairwise sums give μ* = O(1); Hadamard gives rank = m. The upper half follows from Proposition R plus the existing fiber bounds. **The lower half is open.** Proving it requires a hardness construction for a binary row source at constant T, and none is currently known in the repository; Forrelation is not a binary row source.
 
+## 3b. Theorem L: the lower half on subspace-complete row families
+
+**Theorem L.** Let R ⊆ F_2^m ∖ {0}, and suppose R ⊇ U ∖ {0} for a subspace U of dimension k. Then there is a one-query (T = 1) quantum algorithm with acceptance probability f(s) ∈ {0, 1} such that every deterministic classical row-query tree that outputs f(s) to within ε < 1/2 with failure probability ≤ 1/4 under uniform s has depth
+
+> q ≥ k − log₂(k + 2) − 3.
+
+If R = U ∖ {0}, then rank R = k and querying a basis costs k, so Q_class = Θ(k) = Θ(rank R) while the quantum cost is 1. **This verifies the lower half of SA-Q\* (with c = 1) on the full-subspace family**, which is the maximal-fiber regime: M(R) = 2^k.
+
+*Proof.*
+1. **Quantum side (Bernstein–Vazirani on U).** Identify U ≅ F_2^k and write y ∈ F_2^k for the restriction of s to U in dual coordinates. Prepare the uniform superposition over a ∈ U. Query the oracle controlled on a ≠ 0; the a = 0 phase is +1. Apply Hadamards. The register is then exactly |y⟩. Accept iff g(y) = 1, so f(s) = g(y) for an arbitrary Boolean g on F_2^k.
+2. **Reduction to parity trees on y.** Split s = (y, w) along a basis completing U. Under uniform s, y and w are independent and uniform. A row query returns a·s = α(a)·y ⊕ β(a)·w. For each fixed w, the classical tree is a depth-≤ q tree of affine parities of y. Rounding its output gives a Boolean predictor whose error, averaged over w, is at most the failure probability.
+3. **Counting.** A depth-q affine parity tree on F_2^k with Boolean leaves is one of at most 2^{(k+2)2^q} trees. For a uniformly random g and a fixed tree, the error is an average of 2^k independent fair bits. Hoeffding gives Pr[error ≤ 1/4] ≤ e^{−2^k/8}. If (k+2) 2^q ln 2 < 2^k/8, a union bound leaves some g for which every such tree has error > 1/4 for every w, hence on average. This holds for all q ≤ k − log₂(k+2) − 3. ∎
+
+**Scope.**
+* The ingredients, Bernstein–Vazirani and parity-tree counting for random functions, are standard. The contribution is placing this family inside SA-Q\*, as the instance where the rank side of min(rank, μ\*) is tight.
+* The separation is Θ(log |R|) versus 1, not superpolynomial.
+* The general lower half, for families with large intrinsic fibers μ\* but no large complete subspace, remains open. The natural next target is a union of many small complete subspaces glued by sparse relations.
+
 ## 4. Relation to earlier drafts
 
 This supersedes `../observation-unification/` (Conjecture U). U's rules (marginal shadows, representations, restrictions) are special mechanisms for clearing the secant set from the annihilator. SA states the duality directly, and SA-Q replaces U's certificate-completeness conjecture with a single fiber measure.
