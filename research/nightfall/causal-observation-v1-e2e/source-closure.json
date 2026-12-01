@@ -939,26 +939,137 @@
         "ActualProductHilbertJensen"
       ],
       "source": "research/nightfall/formalization/observability/ActualProductSoftNoise.lean"
+    },
+    "QuadraticRealizedRangeBudget": {
+      "sha": "bc3ec344bb47426a9db0508893f8588e7a5d8ea2",
+      "imports": [
+        "QuadraticOscillationBound"
+      ],
+      "source": "research/nightfall/formalization/observability/QuadraticRealizedRangeBudget.lean"
+    },
+    "QuadraticBernoulliSharp": {
+      "sha": "6e0f6a8aaaad950e00f9839cbfa194f5de201c0d",
+      "imports": [
+        "QuadraticBernoulliIdentity",
+        "QuadraticSwitchDifferenceTen"
+      ],
+      "source": "research/nightfall/formalization/observability/QuadraticBernoulliSharp.lean"
+    },
+    "ActualSourceOwnedFourthClosure": {
+      "sha": "310ed009a82912d522b63b9ab69aab826b169c0e",
+      "imports": [
+        "ActualSourceOwnedProjectedMomentJensen",
+        "ActualSourceOwnerOrientation"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceOwnedFourthClosure.lean"
+    },
+    "Q2625GoldenTrade": {
+      "sha": "cb48fc4b2c43313d49d97ef3d48dde53a23c9a11",
+      "imports": [
+        "Q2625Golden"
+      ],
+      "source": "research/nightfall/formalization/observability/Q2625GoldenTrade.lean"
+    },
+    "Q2625ScalarEnvelope": {
+      "sha": "fba1b5155d9f4aa369778ea88389089a2d760580",
+      "imports": [
+        "Mathlib"
+      ],
+      "source": "research/nightfall/formalization/observability/Q2625ScalarEnvelope.lean"
+    },
+    "ActualSourceOwnedFirstMomentCap": {
+      "sha": "056f7c6b9b6313643fe206b719bae108073f113b",
+      "imports": [
+        "ActualSourceSingletonEnergyBridge"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceOwnedFirstMomentCap.lean"
+    },
+    "ActualSourceQ2CoupledScalarClosure": {
+      "sha": "ddf285067db12026d3de107319934f016cd09390",
+      "imports": [
+        "ActualProductQ2ScalarClosure"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceQ2CoupledScalarClosure.lean"
+    },
+    "ActualSourceQ2CompositionGate": {
+      "sha": "54f81787b12324a0dec63d617362caeb24f954e9",
+      "imports": [
+        "ActualSourceOwnerOrientation",
+        "ActualSourcePairEnergyBridge",
+        "ActualSourceIntegratedSections",
+        "ActualSourceVarianceEnergy",
+        "ActualSourceInfluenceEnergy"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceQ2CompositionGate.lean"
+    },
+    "ActualSourceQ2SharpAdditiveSource": {
+      "sha": "c5192ac7a0fdf46a1edcafff07ebf79678643f1a",
+      "imports": [
+        "ActualSourceQ2SharpAdditive"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceQ2SharpAdditiveSource.lean"
+    },
+    "ActualSourceOwnedInfluence": {
+      "sha": "6faead71a0ea88530c7b397e54f145fc81bb116c",
+      "imports": [
+        "ActualSourceOwnedGraph",
+        "ActualSourcePairEnergyBridge",
+        "ActualSourceInfluenceEnergy"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceOwnedInfluence.lean"
+    },
+    "ActualSourcePairEnergyBridge": {
+      "sha": "52de2e1955aa3a77f98d1242b13828fc79401ddd",
+      "imports": [
+        "ActualSourceFinitePairMoment",
+        "ActualSourceCanonicalIdentification",
+        "ActualProductPairSector"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourcePairEnergyBridge.lean"
+    },
+    "ActualSourceSectionBudgetFive": {
+      "sha": "7fc6f6771aedebd8cf80c0d8fd6db50638edb208",
+      "imports": [
+        "ActualSourceSectionBudgetEight",
+        "QuadraticSectionTen"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceSectionBudgetFive.lean"
+    },
+    "ShiftedHilbertOddTerm": {
+      "sha": "33d45b8639be35fce2a78dde3ac3b8d616ab16de",
+      "imports": [
+        "HilbertManyIncrementMoment"
+      ],
+      "source": "research/nightfall/formalization/q2_shifted/ShiftedHilbertOddTerm.lean"
+    },
+    "ActualSourceOwnedSectionNorm": {
+      "sha": "1e72c7f0dabac9e324081e40ad21195ce28309fb",
+      "imports": [
+        "ActualSourceOwnedMomentEnergy"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceOwnedSectionNorm.lean"
     }
   },
   "unresolved": [
-    "QuadraticRealizedRangeBudget",
-    "QuadraticBernoulliSharp",
-    "ActualSourceOwnedFourthClosure",
-    "Q2625GoldenTrade",
-    "Q2625ScalarEnvelope",
-    "ActualSourceOwnedFirstMomentCap",
-    "ActualSourceQ2CoupledScalarClosure",
-    "ActualSourceQ2CompositionGate",
-    "ActualSourceQ2SharpAdditiveSource",
-    "ActualSourceOwnedInfluence",
-    "ActualSourcePairEnergyBridge",
-    "ActualSourceSectionBudgetFive",
-    "ShiftedHilbertOddTerm",
-    "ActualSourceOwnedSectionNorm",
     "ActualSourceProjectedPairJensen",
     "HilbertTwoIncrementMoment",
-    "ActualProductHilbertJensen"
+    "ActualProductHilbertJensen",
+    "QuadraticOscillationBound",
+    "QuadraticBernoulliIdentity",
+    "QuadraticSwitchDifferenceTen",
+    "ActualSourceOwnerOrientation",
+    "Q2625Golden",
+    "ActualSourceSingletonEnergyBridge",
+    "ActualProductQ2ScalarClosure",
+    "ActualSourceVarianceEnergy",
+    "ActualSourceInfluenceEnergy",
+    "ActualSourceQ2SharpAdditive",
+    "ActualSourceOwnedGraph",
+    "ActualSourceFinitePairMoment",
+    "ActualSourceCanonicalIdentification",
+    "ActualProductPairSector",
+    "QuadraticSectionTen",
+    "ActualSourceOwnedMomentEnergy"
   ],
   "source_roots": {
     "ActualESGreedyOwnership": "research/nightfall/formalization/observability",
