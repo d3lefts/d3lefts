@@ -265,6 +265,37 @@ This section replaces my own rederivations with the repository's existing result
 
 Everything else is existing NIGHTFALL work, now organized as rules.
 
+## 10. CI on linear sources: repository status (PR history #946–#1296)
+
+Setting: s is uniform in F₂^m, and the observed bits are ⟨g, s⟩ for rows g ∈ R. Restricted to these sources, CI is the "subspace-number dichotomy":
+
+> classical cost of 𝒬_T ≍ poly(T, N_{poly(T)}(R)),
+
+where N_r(R) is the largest dimension of a subspace contained in the set r·R of sums of at most r rows.
+
+| Component | Result | Status |
+|---|---|---|
+| Lower side | #948 Thm C / #953: if V ⊆ r·R has dim k, an r-query algorithm (BV on V, then a bent predicate) forces ≈ k/2 classical parity queries | paper; subsumes manuscript Thm 5.4 |
+| Upper side, frames | #948 Thms A, B: h-wise independence and (c, c′, h)-frames give poly(T, Λ_T) | paper; certificate = (P) → (T marginal) → product leaf |
+| Balanced rows (covering radius ≤ poly(dual distance)) | #948 Thm F: all-or-nothing; CI holds | paper |
+| Bounded doubling | #952 (merged): rank ≤ N₄ + 2K¹² + 8K²⁴ via PFR + Bogolyubov; CI holds | paper |
+| Direct sums of circuits | #958: Λ_T ≤ 2 max(1, h(4T) − 1), independent of K | paper (archived) |
+| **Frame form of Conjecture E** | **refuted**: grids (#954: N_r ≤ 2r, frame cost ≳ √L); tensor rows R(q, L) (#956–#958: N_r = O(r log m), yet Λ_T ≥ m^{1−η}) | paper; tensor subspace-evasiveness \|R ∩ W\| ≤ (dim W)^{log₂3} is Lean (#977) |
+| Fiber upper side on the refuting family | tensor T = 1 (#960); T = 2 (tensor T2 series); every fixed T (#1229, #1257; *Nullity* v4.0 Lean: O(L^{2T−1})) | mixed: paper and Lean |
+| Graph rows, T ≤ 2 | size-independent (*Beyond CI* paper); high-girth all-T (#1130) | paper |
+
+**Reading.** The frame form of the dichotomy is false, but CI's form survives on every family tested.
+* Tensor rows have N_r = O(r log m) = O(rL), and their true cost is poly(L) via the fiber leaf (L5).
+* The refutation of Conjecture E is therefore evidence that the certificate calculus must contain a fiber leaf, which it does. It is not evidence against CI.
+* (Correction to an earlier chat guess: tensor N_r is not L-independent, so CI does not predict L-independent tensor cost.)
+
+**Sharpest open linear test.** Grid rows at T ≥ 3. They have N_r ≤ 2r and expensive frames (#954), and girth 4 falls outside the high-girth all-T theorem (#1130). Fiber bounds cover T ≤ 2 only. CI predicts poly(T) cost, independent of L.
+
+**General-source lower-side assets.**
+* #947: the low-degree Fourier test B_k(ν)² = Σ_{0<|S|≤k} (E_ν χ_S)². Advantage requires B_k to be non-negligible; this is the contrapositive of the spectral-shadow rule.
+* #987 / #1137: a Route 1 converse (hardness forces C_W to be large), together with candidate Lean terminals for normalized circuits.
+* #883 (Lean) and #946: the diagonal mixture has exponential product-mixture rank but C_W < 2 bits.
+
 ## 7. Next steps
 
 1. **Rule L3 on slices** (§5 test). This is the cheapest external check.
