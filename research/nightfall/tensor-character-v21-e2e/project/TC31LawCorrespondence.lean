@@ -108,9 +108,41 @@ theorem actual_risk_maximum_law {Jx : Type*} [Fintype Jx] [LinearOrder Jx]
   have hN : 0<(Fintype.card (P → F2):ℝ) := by positivity
   exact (div_le_iff₀ hN).mpr (by simpa [mul_comm] using hR)
 
+
+/-- Exact conversion of secret-event counts to the manuscript's probability
+law; also covers non-injective secret-to-sign maps. -/
+theorem tensorLaw_event (g : I → P → F2) (E : (I → Bool) → Prop)
+    [DecidablePred E] :
+    (∑ x, tensorLaw g x * (if E x then (1:ℝ) else 0)) =
+      ((univ.filter (fun s : P → F2 => E (secretSigns g s))).card:ℝ) /
+        (Fintype.card (P → F2):ℝ) := by
+  rw [tensorLaw_expect g (fun x => if E x then (1:ℝ) else 0)]
+  congr 1
+  rw [← Finset.sum_filter]
+  simp
+
+/-- Theorem 3's probability-of-error version, directly on the source law. -/
+theorem actual_simulation_maximum_law {Jx : Type*} [Fintype Jx] [LinearOrder Jx]
+    (g : Jx → P → F2) (d : ℕ) (hd : 1≤d)
+    (c : Coeff Jx) (hc : Degree c d) (hbd : Bounded c 1)
+    (ε δ : ℝ) (hε : 0<ε) (hδ : 0<δ) :
+    ∃ J : Finset Jx, J.card≤min (Fintype.card Jx)
+      ⌊(fiberMaximum g d:ℝ)*(2*(d:ℝ)^2*3^(d-1)*W31 d)^2/(ε^2*δ)⌋₊ ∧
+      ∃ F : (J → Bool) → ℝ,
+        (∑ x, tensorLaw g x *
+          (if ε<|F (fun i => x i.val)-ambientEval x c| then (1:ℝ) else 0))≤δ := by
+  classical
+  obtain ⟨J,hJ,F,hF⟩ := actual_simulation_maximum g d hd c hc hbd ε δ hε hδ
+  refine ⟨J,hJ,F,?_⟩
+  rw [tensorLaw_event g (fun x => ε<|F (fun i => x i.val)-ambientEval x c|)]
+  have hN : 0<(Fintype.card (P → F2):ℝ) := by positivity
+  exact (div_le_iff₀ hN).mpr hF
+
 end
 end Nightfall.TC31
 #print axioms Nightfall.TC31.secretSigns_eq_iff_pairs
 #print axioms Nightfall.TC31.tensorLaw_constant_on_image
 #print axioms Nightfall.TC31.tensorLaw_uniform_image
 #print axioms Nightfall.TC31.actual_risk_maximum_law
+#print axioms Nightfall.TC31.tensorLaw_event
+#print axioms Nightfall.TC31.actual_simulation_maximum_law
