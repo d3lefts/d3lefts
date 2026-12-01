@@ -56,8 +56,15 @@ def repository_source_roots(root):
     """Only established canonical roots; never search arbitrary research drafts."""
     formal = root / "research/nightfall/formalization"
     vendor = formal / "vendor"
-    return [p for p in [formal / "product_space",
-            *(sorted(vendor.iterdir()) if vendor.is_dir() else [])] if p.is_dir()]
+    # Each immediate formalization directory is a canonical Lean source root.
+    # Vendored packages are one level deeper. Never scan unrelated drafts.
+    if not formal.is_dir():
+        return []
+    first_party = sorted(p for p in formal.iterdir()
+                         if p.is_dir() and p.name != "vendor" and not p.name.startswith("."))
+    packages = sorted(p for p in vendor.iterdir()
+                      if p.is_dir() and not p.name.startswith(".")) if vendor.is_dir() else []
+    return first_party + packages
 
 
 def resolve_dependencies(project, roots, fallback=(), external=()):
