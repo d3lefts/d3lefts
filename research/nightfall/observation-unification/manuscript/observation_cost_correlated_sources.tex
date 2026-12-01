@@ -57,7 +57,7 @@ the same holds when the coordinates are independent. We study the same estimatio
 is drawn from an arbitrary finite, possibly strongly correlated, source~$\nu$. We introduce two
 quantities that depend only on $\nu$, the target class and the error parameters. The first,
 $\kcert$, is the cost of the cheapest \emph{target-blind certificate}: an adaptive restriction tree
-whose leaves invoke sound simulation mechanisms. The second, $\kinfo$, is the largest lower bound
+built from representations, transfers to reference sources, and sound simulation mechanisms. The second, $\kinfo$, is the largest lower bound
 certified by information-rate, mean-gap and counting arguments. We prove
 \[
   \kinfo(\nu)\;\le\;\Obs(\nu)\;\le\;\kcert(\nu),
@@ -108,8 +108,8 @@ is circular.
 \subsection*{Contributions}
 \begin{enumerate}
 \item \textbf{Two source-defined measures.} The upper measure $\kcert$ (Section~\ref{sec:cert})
-is the cheapest target-blind certificate in an extensible calculus of adaptive restrictions and
-sound leaf mechanisms. The lower measure $\kinfo$ (Section~\ref{sec:info}) is built from an
+is the cheapest target-blind certificate in an extensible calculus of adaptive restrictions,
+representations, transfers and sound leaf mechanisms. The lower measure $\kinfo$ (Section~\ref{sec:info}) is built from an
 information-rate lemma with a typical-history chain rule, a mean-gap lemma and a counting lemma.
 Both depend only on $(\nu,\cG,\varepsilon,\delta)$ for a target class $\cG$, and both may adapt to
 observed transcripts.
@@ -139,9 +139,12 @@ A \emph{source} is a probability mass function $\nu$ on $\Omega=\prod_{i\in I}A_
 all $A_i$ finite. A function $f:\Omega\to\mathbb R$ has \emph{interaction degree} at most $d$ if
 $f=\sum_{S}g_S$, where each $g_S$ depends only on the coordinates in $S$ and $|S|\le d$. Let
 $\cF_d$ denote the $[0,1]$-valued functions of interaction degree at most $d$. Let $\cQ_T$ denote the
-acceptance probabilities of $T$-query quantum algorithms with a standard coordinate oracle. Then
+acceptance probabilities of $T$-query quantum algorithms with the standard coordinate oracle
+$|i,b\rangle\mapsto|i,\,b+x_i \bmod |A_i|\rangle$, identifying $A_i$ with $\mathbb Z_{|A_i|}$.
+Every amplitude after $T$ queries is a sum of products of at most $T$ indicators $[x_i=a]$, so
 $\cQ_T\subseteq\cF_{2T}$~\cite{BBCMW01}. A \emph{tree} is a deterministic adaptive decision tree that
-queries coordinates and outputs a real number. Its \emph{depth} is the maximum number of queries on
+queries coordinates and outputs a number in $[0,1]$. Clipping never increases the error against a
+$[0,1]$-valued target. Its \emph{depth} is the maximum number of queries on
 any input, and its \emph{transcript} $Y$ is the sequence of queried values.
 \end{definition}
 
@@ -162,8 +165,10 @@ $\tau=\varepsilon^2+\delta$.
 \section{The upper measure: target-blind certificates}\label{sec:cert}
 
 \begin{definition}[Leaf mechanism]
-A \emph{leaf mechanism} for $\cG$ is a pair $(\mathcal C,c)$. Here $\mathcal C$ is a predicate on
-quadruples $(\mu,\cG,\varepsilon,\delta)$, with $\mu$ a source, and $c(\mu,\cG,\varepsilon,\delta)\in\mathbb N$.
+A \emph{leaf mechanism} is a pair $(\mathcal C,c)$. Here $\mathcal C$ is a predicate on
+quadruples $(\mu,\cG,\varepsilon,\delta)$, where $\mu$ ranges over sources and $\cG$ over target classes
+(for instance $\cF_d$ for every $d$, so that rule~(P) below may change the class), and
+$c(\mu,\cG,\varepsilon,\delta)\in\mathbb N$.
 The mechanism is \emph{sound} if whenever $\mathcal C$ holds, every $f\in\cG$ has a tree of depth at
 most $c$ with $\Pr_\mu[|f-t|>\varepsilon]\le\delta$.
 \end{definition}
@@ -186,10 +191,20 @@ cost $c$ is one of the following:
   $\operatorname{supp}\lambda$ by an observed-coordinate tree of depth at most $r$. It comes with a
   certificate of cost $c'$ for $(\lambda,\cG^{\Phi},\varepsilon,\delta)$, where
   $\cG^{\Phi}=\{f\circ\Phi:f\in\cG\}$. Its cost is $c=r c'$.
+\item[(T)] \emph{Transfer.} A source $\rho$ on the same $\Omega$, parameters $(\varepsilon',\delta')$,
+  and a certificate of cost $c'$ for $(\rho,\cG,\varepsilon',\delta')$, such that the
+  \emph{transfer condition} holds: for every $f\in\cG$ and every tree $t$ of depth at most $c'$,
+  \[
+  \Pr_\rho[|f-t|>\varepsilon']\le\delta'\ \Longrightarrow\ \Pr_\mu[|f-t|>\varepsilon]\le\delta .
+  \]
+  Its cost is $c=c'$.
 \end{enumerate}
 $\kcert^{\cL}(\nu,\cG,\varepsilon,\delta)$ is the least cost of a certificate for
 $(\nu,\cG,\varepsilon,\delta)$.
 \end{definition}
+
+The transfer condition quantifies over all targets in $\cG$ and all shallow trees. It is therefore a
+property of $(\mu,\rho,\cG)$ and the parameters, never of a particular target.
 
 Leaves may invoke the trivial mechanism ``query every coordinate'', so $\kcert<\infty$. A
 certificate never refers to a particular target. The definition is target-blind and does not involve
@@ -209,6 +224,10 @@ $\sum_a\mu(x_j=a)\Pr_{\mu_{j=a}}[\,\cdot\,]\le\sum_a\mu(x_j=a)\delta_a\le\delta$
 For (P), take the latent tree for $f\circ\Phi$ and replace each latent query by its recovery tree.
 Recovery makes $\Phi$ injective on $\operatorname{supp}\lambda$, and the two trees agree on
 $\Phi(\operatorname{supp}\lambda)$. Pushing forward along $\Phi$ preserves the failure probability.
+
+For (T), fix $f\in\cG$. The certificate for $\rho$ supplies a tree of depth at most $c'$ with
+$\Pr_\rho[|f-t|>\varepsilon']\le\delta'$, and the transfer condition gives
+$\Pr_\mu[|f-t|>\varepsilon]\le\delta$ for the same tree.
 \end{proof}
 
 \begin{remark}
@@ -218,25 +237,31 @@ with degree $bd$.
 
 Table~\ref{tab:mech} lists mechanisms from the literature and from the NIGHTFALL program, with their
 status. Theorem~\ref{thm:sound} holds for any sub-family, so $\kcert$ only improves as further
-mechanisms are certified.
+mechanisms are certified. The mean-square transfer relations yield transfer conditions through
+Remark~\ref{rem:err}. For example, if $\E_\mu(f-t)^2\le\E_\rho(f-t)^2+\gamma$ for all depth-$c'$
+trees, then (T) holds whenever $(\varepsilon'^2+\delta'+\gamma)/\varepsilon^2\le\delta$.
 
 \begin{table}[ht]
 \small
-\caption{Leaf mechanisms used in this paper. ``Note'' means a written proof in a public repository
-technical note~\cite{NFrepo} that has not been independently reviewed.}\label{tab:mech}
+\caption{Mechanisms used in this paper. ``Lean'' means the stated bound is the conclusion of a
+kernel-checked theorem in~\cite{NFrepo}, or lies in the import closure of one. ``Note'' means a
+written proof in a repository technical note that has not been independently reviewed. In the
+transfer rows, $c$ is the depth of the reference tree.}\label{tab:mech}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
 \toprule
-Mechanism & Condition and cost & Status\\
-\midrule
-Product & $\mu$ is a product law; depth $\lceil 6\sqrt2\pi^6d^6/(\varepsilon^3\delta^{5/2})\rceil$ for $\cF_d$, independent of masses, alphabets and $n$ & Lean (finite products)~\cite{NFrepo}; builds on~\cite{Tur26}\\
-Wyner & any $\mu$; $\mathrm{poly}(d,1/\varepsilon,1/\delta)\,(1+C_W(\mu))$ & paper~\cite{W1} with Lean core\\
-Marginal shadow & $\mu,\mu'$ agree on all marginals of order $\max(2d,d+q)$; the risks of depth-$q$ trees coincide & note, finite core in Lean\\
-Spectral shadow & $\mu\ll\rho$; risk changes by at most $\tfrac12\|\Pi_{\le K}(d\mu/d\rho-1)\|_{L^2(\rho)}$ & note\\
-Access coupling & coupling of $\mu$ with a reference $\rho$; Theorem~\ref{thm:slice} & note\\
-Binary row fibers & rows with bounded primitive XOR-fiber multiplicity & paper~\cite{W8} (Lean v4.0)\\
+\multicolumn{3}{@{}l}{\emph{Leaf mechanisms (rule L)}}\\
+Full query & any $\mu$; cost $|I|$ & trivial\\
+Product & $\mu$ a product law; depth $\lceil 6\sqrt2\pi^6d^6/(\varepsilon^3\delta^{5/2})\rceil$ for $\cF_d$, independent of masses, alphabets and $|I|$ & Lean (\texttt{simulation\_degree}); method of~\cite{Tur26}\\
+Wyner & any $\mu$; $\mathrm{poly}(d,1/\varepsilon,1/\delta)\,(1+C_W(\mu))$ & paper~\cite{W1}; Lean\\
+Binary row fibers & rows with bounded primitive XOR-fiber multiplicity & paper~\cite{W8}; Lean (v4.0)\\
 Product mixtures & mixture of $M$ product laws; $\mathrm{polylog}(M)$ overhead & note\\
-Injective labels & random injection vs.\ i.i.d.\ labels; degree-$k$ error $\le\pi^2(k-1)^3/(6A)$ & note, after~\cite{Zha15}\\
 Generic & $\cQ_T$ only; $O(N^{1-1/(2T)})$ queries & \cite{AA15}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Transfer relations (rule T)}}\\
+Marginal shadow & $\mu,\rho$ agree on all marginals of order $\max(2d,d+c)$; then $\E_\mu(f-t)^2=\E_\rho(f-t)^2$ & note; finite core Lean\\
+Spectral shadow & $\mu\ll\rho$; $|\E_\mu(f-t)^2-\E_\rho(f-t)^2|\le\tfrac12\|\Pi_{\le K}(d\mu/d\rho-1)\|_{L^2(\rho)}$, $K=\max(2d,d+c)$ & note\\
+Access coupling & coupling of $\mu$ and $\rho$ with mismatch $\bar\eta$; failure grows by $(c+\pi^2d^2/(2u))\,\bar\eta$ & note; rows Lean\\
+Injective labels & random injection vs.\ i.i.d.\ labels on an alphabet of size $A$; $|\E_\mu g-\E_\rho g|\le\pi^2(k-1)^3/(6A)$ for degree-$k$ $g$ & note, after~\cite{Zha15}\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -298,20 +323,24 @@ histories have probability at most $\beta_j$.
 
 \begin{lemma}[Counting]\label{lem:count}
 Suppose $X$ is a function of $W$, and $W$ is uniform on a set of size $2^k$. Suppose every Boolean
-function of $W$ is $\eta$-realizable in $\cG$, and $(\sqrt\tau+\sqrt\eta)^2<1/16$. If every
-$f\in\cG$ admits a tree of depth $q$ with $\E(f-t)^2\le\tau$, then
-$\max_i|A_i|^{\,q}\ge 2^k/(8\ln(2|I|))$.
+function of $W$ is $\eta$-realizable in $\cG$, and $(\sqrt\tau+\sqrt\eta)^2<1/16$. Let
+$\alpha=\max_i|A_i|\ge2$. If every $f\in\cG$ admits a tree of depth $q$ with $\E(f-t)^2\le\tau$, then
+$\alpha^{q}\ge 2^k/(8\ln(2|I|))$. The same conclusion holds if every Boolean function of $W$ lies
+in $\cG$ exactly and every $f\in\cG$ admits a tree of depth $q$ with $\Pr[|f-t|>\varepsilon]\le\delta$,
+where $\varepsilon<1/2$ and $\delta\le1/4$.
 \end{lemma}
 
 \begin{proof}
-Write $\alpha=\max_i|A_i|$. A depth-$q$ tree with Boolean leaves is determined by at most $\alpha^q$
+(If $\alpha=1$, every function on $\Omega$ is constant and the hypotheses fail.) A depth-$q$ tree with Boolean leaves is determined by at most $\alpha^q$
 node labels and $\alpha^q$ leaf bits, so there are at most $(2|I|)^{\alpha^q}$ of them. For a fixed
 tree and a uniformly random Boolean $h$, Hoeffding's inequality gives error at most $1/4$ with
 probability at most $e^{-2^k/8}$.
 
 If $\alpha^q\ln(2|I|)<2^k/8$, a union bound yields an $h$ that every such tree errs on with
 probability greater than $1/4$. Rounding a real tree that approximates the realizing target gives a
-Boolean tree with error at most $4(\sqrt\tau+\sqrt\eta)^2<1/4$, a contradiction.
+Boolean tree with error at most $4(\sqrt\tau+\sqrt\eta)^2<1/4$, a contradiction. In the second
+form, rounding at $1/2$ a tree with $\Pr[|g-t|>\varepsilon]\le\delta$, $\varepsilon<1/2$, gives a
+Boolean tree with error at most $\delta\le1/4$, the same contradiction.
 \end{proof}
 
 \begin{definition}[Lower measure]
@@ -390,17 +419,21 @@ differences include every nonzero $s$, so every branch observes a collision and 
 
 On each branch, rule (P) with $b=r=1$ represents the table by the labels of the unqueried
 $s$-pairs. Given the transcript, these labels form a uniformly random injection into the unused
-labels. For $N\ge16$ this alphabet has size $A\ge N-2\sqrt N\ge N/2$. A target in $\cF_d$ becomes a
+labels. This alphabet has size $A\ge N-|\text{cover}|\ge N+1-\tfrac{3}{\sqrt2}\sqrt N\ge N/2$
+for $N\ge16$; the middle bound uses $2^{\lceil n/2\rceil}+2^{\lfloor n/2\rfloor}\le\tfrac{3}{\sqrt2}\sqrt N$. A target in $\cF_d$ becomes a
 target in $\cF_d$ on the pair-labels. Apply the product mechanism to i.i.d.\ uniform labels with
 accuracy $\varepsilon_0=\varepsilon\sqrt\delta/2$ and failure probability $\delta_0=\varepsilon^2\delta/8$.
 This gives a tree of depth $q_0=\mathrm{poly}(d,1/\varepsilon,1/\delta)$, and, after clipping,
 $\E_U(f-t)^2\le\varepsilon_0^2+\delta_0=3\varepsilon^2\delta/8$ under i.i.d.\ labels.
 
 The squared error $(f-t)^2$ is a $[0,1]$-valued function of interaction degree at most
-$K=\max(2d,d+q_0)$. The injective-label mechanism therefore changes its mean by at most
+$K=\max(2d,d+q_0)$. Indeed $f^2$ has degree at most $2d$ and $ft$ at most $d+q_0$. Moreover
+$t^2=\sum_\ell c_\ell^2\mathbf 1_\ell$ has degree at most $q_0$, because the leaf indicators
+$\mathbf 1_\ell$ are disjoint idempotents, each depending on at most $q_0$ coordinates. The injective-label mechanism therefore changes its mean by at most
 $\pi^2(K-1)^3/(6A)$, which is at most $\varepsilon^2\delta/16$ once $N\ge N_0$. Hence
 $\E_I(f-t)^2\le 7\varepsilon^2\delta/16$, and Markov's inequality gives
-$\Pr[|f-t|>\varepsilon]\le\delta$.
+$\Pr[|f-t|>\varepsilon]\le\delta$. In the language of Section~\ref{sec:cert}, the certificate is
+(R) on the cover, then (P), then (T) with the injective-label relation, then the product leaf.
 \end{proof}
 
 \begin{remark}
@@ -425,7 +458,9 @@ $\Obs_\cG\le k$ for every class $\cG$. Moreover, for $\cG\supseteq\cQ_1$, $\vare
 For the upper bound, query a basis; this determines $s$.
 
 For the lower bound, one query of Bernstein--Vazirani recovers $s$ exactly~\cite{BV97}, so every
-Boolean $g(s)$ lies in $\cQ_1$. Each query is a linear form in $s$, so a depth-$q$ tree is an affine
+Boolean $g(s)$ lies in $\cQ_1$. Given a tree with $\Pr[|g-t|>\varepsilon]\le\delta$ and
+$\varepsilon<1/2$, rounding at $1/2$ gives a Boolean tree that errs with probability at most
+$\delta\le1/4$. This is the second form of Lemma~\ref{lem:count}. Each query is a linear form in $s$, so a depth-$q$ tree is an affine
 parity tree on $\F_2^k$, and there are at most $2^{(k+2)2^q}$ of them. For a fixed tree and a random
 $g$, Hoeffding's inequality gives error at most $1/4$ with probability at most $e^{-2^k/8}$. A union
 bound applies when $(k+2)2^q\ln 2<2^k/8$, which holds for $q\le k-\log_2(k+2)-3$.
@@ -458,16 +493,17 @@ $V\sim\mathrm{Bin}(n,p)$.
 $\delta/2$ yields a tree for $\mu_p$ of depth $q_0$.
 
 \emph{Transfer.} Every $f\in\cF_d$ admits, at every point $y$, nonnegative weights $a_i(y)$ with
-$\sum_i a_i(y)\le\pi^2d^2/2$ and $|f(x)-f(y)|\le\sum_{i:x_i\ne y_i}a_i(y)$ (a fractional-certificate
-bound; Lean-certified in~\cite{NFrepo}). The tree's output on $X$ differs from its output on $Y$ only
+$\sum_i a_i(y)\le\pi^2d^2/2$ and $|f(x)-f(y)|\le\sum_{i:x_i\ne y_i}a_i(y)$ (a fractional-certificate bound following the method of~\cite{Tur26}; kernel-checked as
+\texttt{product\_row\_bound} in the import closure of \texttt{simulation\_degree}~\cite{NFrepo}). The tree's output on $X$ differs from its output on $Y$ only
 if some queried coordinate is flipped, which has probability at most $q_0\E\max_i\eta_i$. The target
 moves by more than $\varepsilon/2$ with probability at most
 $(\pi^2d^2/2)\E\max_i\eta_i/(\varepsilon/2)$. Hence the failure probability under $\nu$ is at most
 \[
 \frac\delta2+\Bigl(q_0+\frac{\pi^2d^2}{\varepsilon}\Bigr)\frac{\sqrt{p(1-p)}}{a\sqrt n}.
 \]
-This is at most $\delta$ when $n\ge N_0$, using $4p(1-p)\le1$. For $n<N_0$, query all $n$
-coordinates.
+This is at most $\delta$ when $n\ge N_0$, using $4p(1-p)\le1$. In the language of
+Section~\ref{sec:cert}, this is rule (T) with the access-coupling relation followed by the product
+leaf. For $n<N_0$, use the full-query leaf.
 \end{proof}
 
 \begin{remark}
@@ -513,7 +549,7 @@ Table~\ref{tab:cal} collects the calibrations.
 \toprule
 Source & $\kcert$ & $\kinfo$ & $\Obs$ & Status\\
 \midrule
-Product laws & $\mathrm{poly}$ & $\ge0$ & $\mathrm{poly}$ & proved~\cite{Tur26,NFrepo}\\
+Product laws & $\mathrm{poly}$ & --- & $\mathrm{poly}$ & proved~\cite{Tur26,NFrepo}\\
 Hamming slices & $\mathrm{poly}(\cdot,1/a)$ & --- & $\mathrm{poly}$ & Thm.~\ref{thm:slice}\\
 Duplicated / parity-type & $\mathrm{poly}$ (P), shadow & --- & $\mathrm{poly}$ & \cite{W1,NFrepo}\\
 Bernstein--Vazirani, dim.\ $k$ & $k$ & $k-O(\log k)$ & $\Theta(k)$ & Thm.~\ref{thm:bv}\\
@@ -619,7 +655,8 @@ Aaronson--Ambainis conjecture}, arXiv:2609.35327 (2026).
 totality: a framework for ruling out quantum speedups}, MFCS 2026; arXiv:2603.29256.
 \bibitem{HMP26} T.~Huffstutler, D.~Miloschewsky and S.~Podder, \emph{A short proof of the
 Aaronson--Ambainis conjecture via the completion framework}, arXiv:2611.12795 (2026).
-\bibitem{Nest16} \emph{Fourier 1-norm and quantum speed-up}, arXiv:1612.08070.
+\bibitem{Nest16} S.~A.~Grillo and F.~L.~Marquezino, \emph{Fourier 1-norm and quantum speed-up},
+Quantum Inf.\ Process.\ \textbf{18} (2019), 99. arXiv:1612.08070.
 \bibitem{Sim97} D.~R.~Simon, \emph{On the power of quantum computation}, SIAM J.\ Comput.\
 \textbf{26} (1997), 1474--1483.
 \bibitem{Tur26} D.~Turturean, \emph{A proof of the Aaronson--Ambainis conjecture}, arXiv:2611.09773
