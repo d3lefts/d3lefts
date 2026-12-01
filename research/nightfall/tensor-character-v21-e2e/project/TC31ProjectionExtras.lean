@@ -17,8 +17,7 @@ def supportMap (a : I → P → Binary) (S : Finset I) : (S → Binary) →ₗ[B
   toFun v := ∑ i : S,v i • a i.val
   map_add' x y := by simp [Pi.add_apply,add_smul,Finset.sum_add_distrib]
   map_smul' r x := by
-    simp only [Pi.smul_apply,smul_eq_mul,← mul_smul]
-    rw [Finset.smul_sum]
+    simp only [Pi.smul_apply,smul_eq_mul,RingHom.id_apply,Finset.smul_sum,mul_smul]
 
 def supportExtend (S : Finset I) (v : S → Binary) : I → Binary :=
   fun i => if h : i∈S then v ⟨i,h⟩ else 0
@@ -27,12 +26,11 @@ theorem supportExtend_sum (a : I → P → Binary) (S : Finset I) (v : S → Bin
     (∑ i,supportExtend S v i • a i)=supportMap a S v := by
   classical
   change (∑ i,supportExtend S v i • a i)=∑ i : S,v i • a i.val
-  rw [Finset.sum_coe_sort]
-  apply (Finset.sum_subset (Finset.subset_univ S)
-    (fun i _ hi => by simp [supportExtend,hi])).symm.trans
+  rw [← Finset.sum_subset (Finset.subset_univ S)
+    (fun i _ hi => by simp [supportExtend,hi]), ← Finset.sum_coe_sort S]
   apply Finset.sum_congr rfl
-  intro i hi
-  simp [supportExtend,hi]
+  intro i _
+  simp [supportExtend,i.property]
 
 def supportKerEquiv (a : I → P → Binary) (S : Finset I) :
     (supportMap a S).ker ≃ₗ[Binary] supportedKer a S where
