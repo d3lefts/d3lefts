@@ -41,3 +41,7 @@ Incidence.lean implements the actual recursively tensorized row and its binary d
 ## Actual coefficient tensor price separation
 
 Price.lean constructs local linear coefficient maps on finite product bases, explicit diagonal embedding/extraction, the sitewise tensor product, and coherent/dephased coefficient tensors for the actual code. The universal factor-two identity follows from local monotonicity in both directions, additivity and nonzero scalar invariance. These are the stated spectral-price properties, not an assumption of the desired gap. The external Euclidean spectral-system existence and mean-width theorem remain scoped literature inputs. Still needed: explicit strict positivity and suffix regrouping/decoding. No compilation or certification dispatched.
+
+## Generating checks and information-set decoding
+
+CodeGenerators.lean constructs every minimum-weight basis word, proves it spans the recursive code through actual binary sums, characterizes the code by all coordinate-line parity checks, and implements the explicit information-set encode/decode equivalence with cardinalities. This supplies the two generating-check mechanisms and the suffix local decoding substrate; no claim yet of stabilizer density-matrix uniqueness or full tensor regrouping.
