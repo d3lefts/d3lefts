@@ -1370,17 +1370,79 @@
         "ActualProductPairSector"
       ],
       "source": "research/nightfall/formalization/observability/ActualProductSoftStar.lean"
+    },
+    "ActualSourceGeneralMatching": {
+      "sha": "cd0e904fa0ca691954b79cff5cb6813a5ead84f9",
+      "imports": [
+        "ActualSourceQuadraticRectangles",
+        "QuadraticHybridTelescoping"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceGeneralMatching.lean"
+    },
+    "ActualSourceAmplitudeRectangles": {
+      "sha": "52a79d96044154ff8638d7a02e853b8255bd765f",
+      "imports": [
+        "ActualSourcePairAmplitudes",
+        "ActualSourceQuadraticRectangles",
+        "ActualSourceCanonicalIdentification",
+        "CenteredRectangles"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceAmplitudeRectangles.lean"
+    },
+    "WeightedGreedyMatching": {
+      "sha": "c77ae49d4f28e4fe5ab3a131825ef386e123e26c",
+      "imports": [
+        "Mathlib"
+      ],
+      "source": "research/nightfall/formalization/observability/WeightedGreedyMatching.lean"
+    },
+    "WeightedGreedyCover": {
+      "sha": "418c3dfc6f107970006252925954da2c4e372f7f",
+      "imports": [
+        "Mathlib",
+        "WeightedGreedyMatching"
+      ],
+      "source": "research/nightfall/formalization/observability/WeightedGreedyCover.lean"
+    },
+    "ActualProductResampleBridge": {
+      "sha": "0ea1ba7a71920ede0fb4c32b33f983573d393a6a",
+      "imports": [
+        "ActualSourceANOVA",
+        "ActualProductSourceMarginal"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualProductResampleBridge.lean"
+    },
+    "ActualProductSoftStarParseval": {
+      "sha": "f8b130cb1dca7214531165090acd4d51969c49bc",
+      "imports": [
+        "ActualProductSoftStarEnergy"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualProductSoftStarParseval.lean"
+    },
+    "ActualProductSourceDerivedStar": {
+      "sha": "74b3594976ff3201b55f2d9f6b43f543ec04de2d",
+      "imports": [
+        "ActualProductSourcePairCentering",
+        "ActualProductSoftStar",
+        "ActualProductSoftStarParseval"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualProductSourceDerivedStar.lean"
+    },
+    "QuadraticMatchedParity": {
+      "sha": "13ab8937bf14274eacce25caaf35f4c9fb9f55a3",
+      "imports": [
+        "Mathlib",
+        "ParityBlockCancellation"
+      ],
+      "source": "research/nightfall/formalization/observability/QuadraticMatchedParity.lean"
     }
   },
   "unresolved": [
-    "ActualSourceGeneralMatching",
-    "ActualSourceAmplitudeRectangles",
-    "WeightedGreedyMatching",
-    "WeightedGreedyCover",
-    "ActualProductResampleBridge",
-    "ActualProductSoftStarParseval",
-    "ActualProductSourceDerivedStar",
-    "QuadraticMatchedParity"
+    "ActualSourceQuadraticRectangles",
+    "QuadraticHybridTelescoping",
+    "CenteredRectangles",
+    "ActualProductSoftStarEnergy",
+    "ParityBlockCancellation"
   ],
   "source_roots": {
     "ActualESGreedyOwnership": "research/nightfall/formalization/observability",
