@@ -207,7 +207,7 @@ Then I(W; Y) ≤ Σ_{j≤q} (ρ_j^good + β_j log 2).
 
 Given AA-bias, Σ_{j≤q} ρ_j ≈ q² log N / N. Hence q = Ω(√(N / log N)), which matches κ_cert = O(√N) from rule L6 up to √log N.
 
-**Status.** The reduction is complete. The AA-bias estimate is the conditional-bias ingredient of Aaronson–Ambainis's classical Ω(√N/log N) lower bound (arXiv:1411.5729). The repo's open PR #948 also reports a lower bound of this order. The exact lemma statement in either source has **not** been checked here (no full-text access from this session). Forrelation is therefore calibrated two-sidedly up to √log N, **conditional on importing that estimate**.
+**Status.** The reduction is complete. The AA-bias estimate is the conditional-bias ingredient of Aaronson–Ambainis's classical Ω(√N/log N) lower bound (arXiv:1411.5729). The repo's closed PR #948 also reports a lower bound of this order. The exact lemma statement in either source has **not** been checked here (no full-text access from this session). Forrelation is therefore calibrated two-sidedly up to √log N, **conditional on importing that estimate**.
 
 ### 8.3 Priority update for the framework paper (arXiv:2603.29256, MFCS 2026)
 
