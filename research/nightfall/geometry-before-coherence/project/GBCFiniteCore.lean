@@ -7,6 +7,8 @@ namespace Nightfall.GBC
 abbrev Word (ι : Type*) := ι → ZMod 2
 
 noncomputable instance instFintypeZModTwo : Fintype (ZMod 2) := Fintype.ofFinite (ZMod 2)
+noncomputable instance instFintypeWord {ι : Type*} [Fintype ι] [DecidableEq ι] :
+    Fintype (Word ι) := Fintype.ofFinite (Word ι)
 abbrev Op (ι : Type*) := Matrix (Word ι) (Word ι) ℂ
 
 section Marginal
