@@ -1435,15 +1435,44 @@
         "ParityBlockCancellation"
       ],
       "source": "research/nightfall/formalization/observability/QuadraticMatchedParity.lean"
+    },
+    "ActualSourceQuadraticRectangles": {
+      "sha": "de5b9056d8d9dbcfa70d4d2407e20b286c1825a2",
+      "imports": [
+        "ActualSourceANOVA"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceQuadraticRectangles.lean"
+    },
+    "QuadraticHybridTelescoping": {
+      "sha": "8ff2638bb508a557c3bdb8f9dc09c42a6cb77d55",
+      "imports": [
+        "ParityBlockCancellation"
+      ],
+      "source": "research/nightfall/formalization/observability/QuadraticHybridTelescoping.lean"
+    },
+    "CenteredRectangles": {
+      "sha": "4c34adc87197f920a51cf127b83aa654394b26d5",
+      "imports": [
+        "Mathlib"
+      ],
+      "source": "research/nightfall/formalization/observability/CenteredRectangles.lean"
+    },
+    "ActualProductSoftStarEnergy": {
+      "sha": "09c9d3d122a5a33091e5a0ecc09c34e3377235e6",
+      "imports": [
+        "ActualProductSoftStar"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualProductSoftStarEnergy.lean"
+    },
+    "ParityBlockCancellation": {
+      "sha": "a96ca7887eaca3f2b3caa5a4d104b143524c1769",
+      "imports": [
+        "Mathlib"
+      ],
+      "source": "research/nightfall/formalization/observability/ParityBlockCancellation.lean"
     }
   },
-  "unresolved": [
-    "ActualSourceQuadraticRectangles",
-    "QuadraticHybridTelescoping",
-    "CenteredRectangles",
-    "ActualProductSoftStarEnergy",
-    "ParityBlockCancellation"
-  ],
+  "unresolved": [],
   "source_roots": {
     "ActualESGreedyOwnership": "research/nightfall/formalization/observability",
     "ActualProductHilbertJensen": "research/nightfall/formalization/observability",
