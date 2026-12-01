@@ -59,6 +59,33 @@ For independent rows, (★) is exactly the Aaronson–Ambainis inequality.
 | Tensor secant fibers | Quotient-fiber bound 1 + 12L(q+1)⁴ | paper (cover only in Lean) | #980 |
 | Rank-one rows xyᵀ | N_r = ra (Flanders); cost ≤ a² | paper | #948 `TOWERS` |
 
+### 2b. Additional bounds found in the second sweep (whole repository)
+
+**Upper side.**
+
+| Result | Content | Status | Source |
+|---|---|---|---|
+| All-order physical tensor simulation | Actual complex path/Born expansion through to a classical simulation terminal | **local Lean** (`Nightfall.AllOrder.Quantum.physical_tensor_simulation`; axioms propext, Classical.choice, Quot.sound only) | `all-order-tensor-physical-20261125/` (#1232) |
+| Primitive fiber localization, all fixed order | For R(q, L): linearly independent m-sets with XOR f number O_{q,m}(L^{2m−2}), via Lovitz–Petrov Cor. 21; sharp for pure f | paper | `robust-static-wyner-20261125/FIVE_FRONTIERS.md` §B |
+| Exact leaf-moment risk transfer | For a fixed tree partition, the uniform risk multiplier κ is characterized exactly by leaf masses, means and variances, even for singular laws | paper (elementary) | FIVE_FRONTIERS §C |
+
+**Lower side and obstructions.**
+
+| Result | Content | Status | Source |
+|---|---|---|---|
+| **Transcript-rank lower bound** | Any exact original-query compiler on a linear source pays ≥ the rank of its requested labels on every input; the online innovation compiler attains this | paper; mechanism classical (parity-tree direct sums, CCC 2025) | FIVE_FRONTIERS §A |
+| **Non-primitive fiber explosion** | For q = 2 and f = (1,…,1) there are 3^{L−1} − 1 non-primitive four-row supports with XOR f. No polynomial all-support count exists at fixed order; **quantum path cancellation is essential** | paper (explicit) | FIVE_FRONTIERS §B |
+| Static representation obstruction | Every exact or approximate query-local static representation of tensor sources has exponential b·r·(1 + C_W) | Lean (#1212) / paper (#1228 robust) | Paper VI; `robust-static-wyner-20261125/PROOF.md` |
+| Code mixture bound | A uniform [N, k] code with dual distance d⊥ ≥ br + 2 needs K ≥ 2^{k−N+N/r} product components; parity attains the bound exactly | paper | `formalization/product_space/WYNER_SIMULATION_BOUNDARY.md` |
+| Robust parity mixtures | K ≥ (1 − 2δ)·2^{m−1} at TV distance δ | paper; cf. Ahmed et al. arXiv:2607.27529 | same |
+| Dense Hadamard no-go (product setting) | Support-graph certificates cannot detect sharp behaviour; signed cancellation must be used | exact | `2026-11-heterogeneous-graph-overlap/HADAMARD_DENSE_NO_GO.md` |
+| Exact recovery capacities | Finite-field phase codes: transcript capacity gives exact adaptive query complexities and adaptive vs nonadaptive separations | paper (finite tables in Lean) | *Exact Adaptive Phase Retrieval Over Finite Fields*; `papers/specialized-complexity` |
+
+**Consequences for the plan.**
+1. At T = 1, pair fibers are automatically primitive, so a pair-multiplicity energy argument is sound.
+2. At T ≥ 2, any fiber-based measure must be **cancellation-aware**: it must count primitive supports only, as #1068, #1114 and #1229 do. The non-primitive explosion shows that a support-count invariant cannot work.
+3. The lower side has three distinct repository mechanisms: flat subspaces (Thm C), transcript rank (exact tasks) and the Route 1 converse (C_W). An LSL proof must show that flat subspaces are the only one that matters for bounded-degree estimation.
+
 ## 3. What is refuted (and why it matters)
 
 * **Frames are not the upper-side mechanism.**
