@@ -1263,23 +1263,124 @@
         "ActualProductSoftStar"
       ],
       "source": "research/nightfall/formalization/observability/ActualSourceNoiseEfronStein.lean"
+    },
+    "ActualESGreedyOwnership": {
+      "sha": "78747fd3a6a8d150d78ba16fd60f4eaf76a7b851",
+      "imports": [
+        "Mathlib"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualESGreedyOwnership.lean"
+    },
+    "ActualSourceMatchingCover": {
+      "sha": "52814088c12f83040dfeabe639b07efda3d36b7a",
+      "imports": [
+        "ActualSourceGeneralMatching",
+        "ActualSourceAmplitudeRectangles",
+        "WeightedGreedyMatching",
+        "WeightedGreedyCover"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceMatchingCover.lean"
+    },
+    "ActualSourcePairAmplitudes": {
+      "sha": "477d0a67616f3544d47371fb515e1c27ad7d620a",
+      "imports": [
+        "ActualProductSourcePairCentering"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourcePairAmplitudes.lean"
+    },
+    "ActualSourceFiniteSampleLaw": {
+      "sha": "789472f2415b2c200b7ea89fed0a8d80a8685180",
+      "imports": [
+        "HilbertManyIncrementMoment",
+        "ActualProductResampleBridge"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceFiniteSampleLaw.lean"
+    },
+    "ActualProductSourcePairCentering": {
+      "sha": "d012087f65bcf1e18557bba9889c43ce3e81b307",
+      "imports": [
+        "ActualProductSoftStarParseval"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualProductSourcePairCentering.lean"
+    },
+    "ActualSourceCanonicalPair": {
+      "sha": "13b78736afd93128448ce6a91e9e6096165acf15",
+      "imports": [
+        "ActualProductResampleBridge",
+        "ActualProductSourceDerivedStar"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceCanonicalPair.lean"
+    },
+    "ActualProductSourceMarginal": {
+      "sha": "890176166af0b17eb607ca08448f697e1a7ed338",
+      "imports": [
+        "ActualProductSoftNoise"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualProductSourceMarginal.lean"
+    },
+    "ActualSourceMeanSectionJensen": {
+      "sha": "778856d5bd56abf572b27a551c939600e84f2750",
+      "imports": [
+        "ActualSourceIntegratedSections",
+        "ActualSourceInfluenceEnergy"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceMeanSectionJensen.lean"
+    },
+    "ActualSourceConditionalSection": {
+      "sha": "2bbf5c46b94734c0654023fda47703cc9378f840",
+      "imports": [
+        "ActualSourceANOVA",
+        "ActualProductResampleBridge"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceConditionalSection.lean"
+    },
+    "ActualSourceConditionalProjection": {
+      "sha": "0274521fcba86d9a6ac1e094374214c10c8eab47",
+      "imports": [
+        "ActualSourceConditionalSection",
+        "ActualSourceCentered"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceConditionalProjection.lean"
+    },
+    "ActualSourceSingletonProjection": {
+      "sha": "57bc97f0e22efd7542a76fff1df89ae8ea55a539",
+      "imports": [
+        "ActualSourceCanonicalPair"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceSingletonProjection.lean"
+    },
+    "QuadraticSwitchingIdentity": {
+      "sha": "9bcbbf495bce4b39ffccc190d41556bac54ef85c",
+      "imports": [
+        "Mathlib",
+        "QuadraticMatchedParity"
+      ],
+      "source": "research/nightfall/formalization/observability/QuadraticSwitchingIdentity.lean"
+    },
+    "ActualSourceCentered": {
+      "sha": "c90cf2a8ba8ecf165901ddb0396eea0d0961da1a",
+      "imports": [
+        "ActualProductResampleBridge"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceCentered.lean"
+    },
+    "ActualProductSoftStar": {
+      "sha": "152a59fb4e5a2b7cd08d3c34f64a19292239f3fa",
+      "imports": [
+        "ActualProductPairSector"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualProductSoftStar.lean"
     }
   },
   "unresolved": [
-    "ActualESGreedyOwnership",
-    "ActualSourceMatchingCover",
-    "ActualSourcePairAmplitudes",
-    "ActualSourceFiniteSampleLaw",
-    "ActualProductSourcePairCentering",
-    "ActualSourceCanonicalPair",
-    "ActualProductSourceMarginal",
-    "ActualSourceMeanSectionJensen",
-    "ActualSourceConditionalSection",
-    "ActualSourceConditionalProjection",
-    "ActualSourceSingletonProjection",
-    "QuadraticSwitchingIdentity",
-    "ActualSourceCentered",
-    "ActualProductSoftStar"
+    "ActualSourceGeneralMatching",
+    "ActualSourceAmplitudeRectangles",
+    "WeightedGreedyMatching",
+    "WeightedGreedyCover",
+    "ActualProductResampleBridge",
+    "ActualProductSoftStarParseval",
+    "ActualProductSourceDerivedStar",
+    "QuadraticMatchedParity"
   ],
   "source_roots": {
     "ActualESGreedyOwnership": "research/nightfall/formalization/observability",
