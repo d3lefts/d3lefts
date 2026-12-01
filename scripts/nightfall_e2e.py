@@ -145,6 +145,25 @@ def validate_coverage(contract, doc):
     return obligations
 
 
+def recover_branch_receipts(baseline, branch):
+    """Append evidence only; the registered manuscript specification stays immutable."""
+    if not isinstance(branch, dict):
+        return list(baseline.get("archived_receipts", []))
+    receipts = list(baseline.get("archived_receipts", []))
+    # The branch cannot change obligations, the model/pin, or the proposition map.
+    if ({k: v for k, v in baseline.items() if k != "archived_receipts"} !=
+        {k: v for k, v in branch.items() if k != "archived_receipts"}):
+        return receipts
+    candidates = branch.get("archived_receipts", [])
+    if not isinstance(candidates, list):
+        return receipts
+    for ref in candidates:
+        if isinstance(ref, dict) and ref not in receipts:
+            receipts.append(ref)
+    # Every appended reference still passes verify_archive against original jobs.
+    return receipts
+
+
 def load_coverage(api, doc):
     cid = doc.get("coverage_id")
     if not isinstance(cid, str) or not ID.fullmatch(cid) or not SHA256.fullmatch(doc.get("manuscript_sha256", "")):
@@ -161,12 +180,27 @@ def load_coverage(api, doc):
         raw = base64.b64decode(f["content"])
         contract = json.loads(raw)
         obligations = validate_coverage(contract, doc)
+        receipts = list(contract.get("archived_receipts", []))
+        receipt_source_commit = None
+        # A branch can discover new receipts without a separate administrative
+        # merge. Read only committed bytes; retain the authoritative main inventory.
+        if Path(location).is_file():
+            try:
+                head = git("rev-parse", "HEAD")
+                local = json.loads(git("show", f"{head}:{location}"))
+                recovered = recover_branch_receipts(contract, local)
+                if recovered != receipts:
+                    receipts = recovered
+                    receipt_source_commit = head
+            except (ValueError, TypeError, OSError, subprocess.SubprocessError):
+                pass
         return {"baseline_commit": main, "path": location,
+                "receipt_source_commit": receipt_source_commit,
                 "baseline_sha256": hashlib.sha256(raw).hexdigest(),
                 "manuscript_sha256": contract["manuscript_sha256"],
                 "review_reference": contract["review_reference"], "obligations": obligations,
                 "replay_units": contract.get("replay_units", []),
-                "archived_receipts": contract.get("archived_receipts", []),
+                "archived_receipts": receipts,
                 "lean_source_commit": contract.get("lean_source_commit"),
                 "legacy_archive_only": strict_unit(contract) is None }
     except HTTPError as exc:
@@ -412,6 +446,7 @@ def coverage_result(api, coverage, records):
     return {"complete": not missing, "baseline_commit": coverage["baseline_commit"],
             "baseline_sha256": coverage["baseline_sha256"], "path": coverage["path"],
             "manuscript_sha256": coverage["manuscript_sha256"], "review_reference": coverage["review_reference"],
+            "receipt_source_commit": coverage.get("receipt_source_commit"),
             "missing": missing, "verified_declarations": sorted(verified), "evidence_errors": errors}
 
 
