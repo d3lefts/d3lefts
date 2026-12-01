@@ -40,3 +40,7 @@ CurvatureGeometry.lean encodes the actual bivector basis, Bianchi constraint, Lo
 ## Determinant construction
 
 Exact rational products pre*M = L*U verified for both matrices, with pre unit upper triangular, L unit lower triangular, and U upper triangular. Product of U diagonal equals the printed determinant in each case. CurvatureDeterminant.lean contains the actual matrix multiplication and triangular determinant proofs. This avoids factorial determinant evaluation. Candidate source only; no kernel run.
+
+## Ricci and optical continuation
+
+RicciOptics.lean gives the actual nine-direction trace-free Ricci data and inverse, inverse injectivity, sharp componentwise error bounds and attaining row signs; actual symmetric screen trace, determinant, Weyl strength, off-shell sixth-order coefficient identity and recovery; vacuum sixth-order cancellation/error; screen rotation strength invariance; and clock-corner fourth-order cancellation/error. These are mathematical proof source candidates, not a claim of an implemented smooth Lorentzian manifold, ODE Taylor, or sphere integration framework. Remaining: analytic and geometric bridges, general metric and covariance theorems, and explicit frozen complete endpoint map.

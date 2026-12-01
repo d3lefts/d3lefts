@@ -1,2 +1,2 @@
 import Algebra
-import CurvatureDeterminant
+import RicciOptics
