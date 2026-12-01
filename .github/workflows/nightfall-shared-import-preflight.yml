@@ -1,13 +1,14 @@
 name: NIGHTFALL shared import preflight regression
 on:
   push:
-    branches: ['nightfall/shared-import-preflight-20261130']
+    branches: ['nightfall/shared-import-preflight-20261130', 'nightfall/shared-cross-directory-imports-20261130']
   pull_request:
     paths:
       - 'scripts/nightfall_source_replay.py'
       - 'scripts/nightfall_e2e.py'
       - 'scripts/test_nightfall_e2e.py'
       - 'research/nightfall/import-preflight-smoke/**'
+      - 'research/nightfall/formalization/**'
       - '.github/workflows/nightfall-shared-import-preflight.yml'
 permissions:
   contents: read
@@ -39,6 +40,9 @@ jobs:
           modules, sources, objects, edges = resolve_dependencies(project, ["ProductSpaceTwoSidedBridge"], repository_source_roots(root), external)
           assert all(m in sources for m in ["AaronsonAmbainis.DetTheorem", "AaronsonAmbainis.TwoSided.Antipodal", "AaronsonAmbainis.Bridge.Positivity"])
           print("PASS: actual ProductSpaceTwoSidedBridge import closure", len(modules), "source modules")
+          modules, sources, objects, edges = resolve_dependencies(project, ["QuadraticWynerQ2SourceBridge"], repository_source_roots(root), external)
+          assert sources["ActualSourceQ223802Terminal"] == (root / "research/nightfall/formalization/observability/ActualSourceQ223802Terminal.lean").resolve()
+          print("PASS: actual cross-directory Q2 source closure", len(modules), "source modules")
           PY
       - name: Pinned compiler and kernel smoke using actual vendor source
         run: |
