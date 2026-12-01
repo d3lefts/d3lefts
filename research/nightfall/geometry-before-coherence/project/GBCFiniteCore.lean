@@ -92,33 +92,33 @@ end Marginal
 section Dephase
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-noncomputable def dephase (λ : ℂ) (M : Op ι) : Op ι :=
-  fun x y => λ ^ (diffSites x y).card * M x y
+noncomputable def dephase (damp : ℂ) (M : Op ι) : Op ι :=
+  fun x y => damp ^ (diffSites x y).card * M x y
 
 theorem diffSites_self (x : Word ι) : diffSites x x = ∅ := by
   ext i
   simp [diffSites]
 
-theorem dephase_diagonal (λ : ℂ) (M : Op ι) (x : Word ι) :
-    dephase λ M x x = M x x := by
+theorem dephase_diagonal (damp : ℂ) (M : Op ι) (x : Word ι) :
+    dephase damp M x x = M x x := by
   simp [dephase, diffSites_self]
 
 theorem dephase_one (M : Op ι) : dephase 1 M = M := by
   ext x y
   simp [dephase]
 
-theorem dephase_comp (λ μ : ℂ) (M : Op ι) :
-    dephase λ (dephase μ M) = dephase (λ * μ) M := by
+theorem dephase_comp (damp μ : ℂ) (M : Op ι) :
+    dephase damp (dephase μ M) = dephase (damp * μ) M := by
   ext x y
   simp [dephase, mul_pow, mul_assoc]
 
-theorem dephase_inverse (λ : ℂ) (hλ : λ ≠ 0) (M : Op ι) :
-    dephase λ⁻¹ (dephase λ M) = M := by
-  rw [dephase_comp, inv_mul_cancel₀ hλ, dephase_one]
+theorem dephase_inverse (damp : ℂ) (hdamp : damp ≠ 0) (M : Op ι) :
+    dephase damp⁻¹ (dephase damp M) = M := by
+  rw [dephase_comp, inv_mul_cancel₀ hdamp, dephase_one]
 
-theorem dephase_inverse_right (λ : ℂ) (hλ : λ ≠ 0) (M : Op ι) :
-    dephase λ (dephase λ⁻¹ M) = M := by
-  rw [dephase_comp, mul_inv_cancel₀ hλ, dephase_one]
+theorem dephase_inverse_right (damp : ℂ) (hdamp : damp ≠ 0) (M : Op ι) :
+    dephase damp (dephase damp⁻¹ M) = M := by
+  rw [dephase_comp, mul_inv_cancel₀ hdamp, dephase_one]
 
 end Dephase
 end Nightfall.GBC
