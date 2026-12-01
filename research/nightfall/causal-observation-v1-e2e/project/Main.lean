@@ -1,3 +1,3 @@
-import CausalObservationCap
+import CausalObservationDeadline
 import AdaptiveInstrumentWyner
 import PaperIWynerAttainment
