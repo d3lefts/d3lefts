@@ -12,7 +12,8 @@ theorem chebAtTwo_recurrence (n : ℕ) :
   unfold chebAtTwo
   push_cast
   rw [Polynomial.Chebyshev.T_add_two]
-  simp [Polynomial.eval_mul,Polynomial.eval_sub]
+  simp only [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_X,
+    Polynomial.eval_ofNat]
   ring
 
 theorem chebAtTwo_le_pow (n : ℕ) : chebAtTwo n≤(4:ℝ)^n := by
