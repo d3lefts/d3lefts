@@ -37,3 +37,7 @@ Marginals.lean adds candidates for evaluation injectivity, the exact distance in
 ## Incidence continuation
 
 Incidence.lean implements the actual recursively tensorized row and its binary dot evaluation, proves candidate row nonzero/injective, and formalizes the exact row-sum iff coordinate-line statement by induction and 27 local cases. This connects the row dependence classification to the actual code, not an abstract graph assumption. Uniform pushforward marginals, relabeling impossibility, and minimal Euclidean dimension remain separate proof units. All new source is pending elaboration.
+
+## Actual coefficient tensor price separation
+
+Price.lean constructs local linear coefficient maps on finite product bases, explicit diagonal embedding/extraction, the sitewise tensor product, and coherent/dephased coefficient tensors for the actual code. The universal factor-two identity follows from local monotonicity in both directions, additivity and nonzero scalar invariance. These are the stated spectral-price properties, not an assumption of the desired gap. The external Euclidean spectral-system existence and mean-width theorem remain scoped literature inputs. Still needed: explicit strict positivity and suffix regrouping/decoding. No compilation or certification dispatched.
