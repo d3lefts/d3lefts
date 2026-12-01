@@ -1,0 +1,19 @@
+L=2: 16 words, 4 information-set boxes; 64 phase flips, 256 two-flip paths; 512 full-space basis states and exact box marginals; PASS
+L=2: maximum weight 6; 15 injective supports; 240 individual off-diagonal recovery checks PASS
+L=3: 256 words, 8 information-set boxes; 2048 phase flips, 16384 two-flip paths; PASS
+L=3: maximum weight 18; 255 injective supports; 65280 individual off-diagonal recovery checks PASS
+Nullity: [1, 2, 3, 4, 5, 6, 7], 128 supports, max nullity 4, corrected exponential denominator PASS
+Nullity: [1, 1, 1, 1, 1], 32 supports, max nullity 4, corrected exponential denominator PASS
+Nullity: [0, 0, 1, 1], 16 supports, max nullity 3, corrected exponential denominator PASS
+L=2, lambda=0/1: 16 exact kernel eigenvalues, rank 16 PASS
+L=2, lambda=1/4: 16 exact kernel eigenvalues, rank 16 PASS
+L=2, lambda=1/2: 16 exact kernel eigenvalues, rank 16 PASS
+L=2, lambda=3/4: 16 exact kernel eigenvalues, rank 16 PASS
+L=2, lambda=1/1: 16 exact kernel eigenvalues, rank 1 PASS
+L=2: 84 triple expectation checks, 6 lines; direct evaluation agrees with recursion PASS
+L=3, lambda=0/1: 256 exact kernel eigenvalues, rank 256 PASS
+L=3, lambda=1/4: 256 exact kernel eigenvalues, rank 256 PASS
+L=3, lambda=1/2: 256 exact kernel eigenvalues, rank 256 PASS
+L=3, lambda=3/4: 256 exact kernel eigenvalues, rank 256 PASS
+L=3, lambda=1/1: 256 exact kernel eigenvalues, rank 1 PASS
+L=3: 2925 triple expectation checks, 27 lines; direct evaluation agrees with recursion PASS

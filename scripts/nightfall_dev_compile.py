@@ -14,8 +14,19 @@ from nightfall_source_replay import local_imports, dependency_order
 if sys.argv[1] == "--unit":
     unit = json.loads(sys.argv[2])
     project = (Path(unit["directory"]) / "project").resolve()
-    roots = dependency_order(project, unit["modules"])
     workspace = Path("/tmp/mathlib4")
+    # Resolve imports against the exact pinned Mathlib/Lean object paths before
+    # compiling local modules. The previous call omitted external paths, causing
+    # every plain source project importing Mathlib to fail dependency preflight.
+    pinned_path = subprocess.check_output(
+        ["lake", "env", "printenv", "LEAN_PATH"], cwd=workspace, text=True
+    ).strip()
+    external = [Path(p) for p in pinned_path.split(os.pathsep) if p]
+    external = [p if p.is_absolute() else workspace / p for p in external]
+    external.append(Path(subprocess.check_output(
+        ["lean", "--print-prefix"], text=True
+    ).strip()) / "lib/lean")
+    roots = dependency_order(project, unit["modules"], (), external)
 else:
     project = Path(sys.argv[1]).resolve()
     roots = None

@@ -1,0 +1,810 @@
+{
+  "schema": "gbc-v41-coverage-draft/1",
+  "manuscript": "Geometry Before Coherence v4.1",
+  "pdf_sha256": "a836fbc71638765e094f6cb9747e73a6eab26cc9ba295d3369b2ac82ed859efe",
+  "tex_sha256": "1d271784f324d20cc29594349607826ab7e614bc49354f4a7931af8bbec3d6bd",
+  "numbered_groups": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "status": "author-side semantic inventory; partial Lean typed target module; no new kernel receipt",
+  "obligations": [
+    {
+      "id": "C01",
+      "section": "§2 model",
+      "tex_lines": [
+        42,
+        55
+      ],
+      "module": "GBCCode",
+      "declaration": "Nightfall.GBC.evaluation_code_correspondence",
+      "statement_spec": "∀ L : Nat, eval(source_rows L) = eval(explicit rowEntry L) as labeled binary codes; cardinal length 3^L and dimension 2^L.",
+      "depends_on": [],
+      "status": "reuse_bridge",
+      "note": "PaperVITensorTerminal: evaluate, evaluate_injective, row_card, code_card, code_exact_parameters. Need explicit coordinate equivalence, not name-only reuse."
+    },
+    {
+      "id": "C02",
+      "section": "Lemma 4",
+      "tex_lines": [
+        141,
+        149
+      ],
+      "module": "GBCCode",
+      "declaration": "Nightfall.GBC.code_minimum_distance",
+      "statement_spec": "∀ L, minimum nonzero codeword weight = 2^L, with an attaining word.",
+      "depends_on": [
+        "C01"
+      ],
+      "status": "reuse_bridge",
+      "note": "SynthesisTensorDistance.exact_distance; PaperVITensorTerminal.code_distance. claimCodeMinDistance definition present."
+    },
+    {
+      "id": "C03",
+      "section": "Lemma 4",
+      "tex_lines": [
+        141,
+        149
+      ],
+      "module": "GBCCode",
+      "declaration": "Nightfall.GBC.line_checks_span_dual",
+      "statement_spec": "∀ L, span_F2(line indicators) = C_L^⊥; common parity kernel equals C_L; select n-r independent line checks.",
+      "depends_on": [
+        "C01"
+      ],
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "id": "C04",
+      "section": "Lemmas 4–5",
+      "tex_lines": [
+        141,
+        161
+      ],
+      "module": "GBCCode",
+      "declaration": "Nightfall.GBC.minimum_weight_information_basis",
+      "statement_spec": "∀ L, ∃ basis g indexed by Fin(2^L), wt(g_j)=2^L and restriction to supp(g_j) is a linear equivalence C_L ≃ F2^(supp(g_j)).",
+      "depends_on": [
+        "C01",
+        "C02"
+      ],
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "id": "G01",
+      "section": "Lemma 2",
+      "tex_lines": [
+        100,
+        111
+      ],
+      "module": "GBCIncidence",
+      "declaration": "Nightfall.GBC.triple_dependence_iff_line",
+      "statement_spec": "∀ L and distinct sites s,t,u, a_s+a_t+a_u=0 ↔ coordinate line; each row nonzero, every pair independent.",
+      "depends_on": [
+        "C01"
+      ],
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "id": "G02",
+      "section": "Lemma 2, §3",
+      "tex_lines": [
+        100,
+        116
+      ],
+      "module": "GBCIncidence",
+      "declaration": "Nightfall.GBC.uniform_marginals_and_cmi",
+      "statement_spec": "For uniform C_L: one-bit atom prob 1/2, pair atoms 1/4; triple atom prob 1/4 for even parity on lines and 0 otherwise, 1/8 off lines; classical CMI = 1 or 0 bits.",
+      "depends_on": [
+        "G01"
+      ],
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "id": "G03",
+      "section": "Theorem 1(1)",
+      "tex_lines": [
+        112,
+        115
+      ],
+      "module": "GBCIncidence",
+      "declaration": "Nightfall.GBC.geometry_reconstruction_order_exact",
+      "statement_spec": "∀ L≥2, geometryDetermines L 3 ∧ ∀ k<3, ¬geometryDetermines L k, with relabelings of fixed site set and graph target.",
+      "depends_on": [
+        "G02"
+      ],
+      "status": "typed_target",
+      "note": "claimGeometryOrder defined; no proof."
+    },
+    {
+      "id": "G04",
+      "section": "Theorem 1(1)",
+      "tex_lines": [
+        116,
+        120
+      ],
+      "module": "GBCEuclidean",
+      "declaration": "Nightfall.GBC.hamming_metric_embedding_minimal",
+      "statement_spec": "∀ L≥2, ∃ Φ : Site L → R^(2L), squared Euclidean distance = Hamming; ∀ m, existence of any exact embedding in R^m implies 2L≤m.",
+      "depends_on": [
+        "G03"
+      ],
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "id": "G05",
+      "section": "§3 robustness",
+      "tex_lines": [
+        122,
+        123
+      ],
+      "module": "GBCSampling",
+      "declaration": "Nightfall.GBC.parity_threshold_robust",
+      "statement_spec": "∀ triple estimates, sup abs error <1/2 from ideal triple moments → threshold 1/2 reconstructs exact labeled graph.",
+      "depends_on": [
+        "G02"
+      ],
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "id": "G06",
+      "section": "Corollary 3",
+      "tex_lines": [
+        124,
+        139
+      ],
+      "module": "GBCSampling",
+      "declaration": "Nightfall.GBC.geometry_sampling_exact_bound",
+      "statement_spec": "∀ L≥2, δ∈(0,1), m independent full samples, m≥ceil(log₂(binomial(3^L,3)/δ)) → Pr(exact graph recovery)≥1−δ; actual empirical all-even rule.",
+      "depends_on": [
+        "G02",
+        "G03"
+      ],
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "id": "G07",
+      "section": "Corollary 3",
+      "tex_lines": [
+        124,
+        139
+      ],
+      "module": "GBCSampling",
+      "declaration": "Nightfall.GBC.geometry_sampling_noisy_bound",
+      "statement_spec": "∀ L≥2, iid samples with triple moments η-close (0≤η<1/2), m≥2/(1/2−η)^2·ln(2·binomial(3^L,3)/δ) → Pr(threshold graph exact)≥1−δ.",
+      "depends_on": [
+        "G05"
+      ],
+      "status": "missing",
+      "note": "Concentration lemma may use Mathlib or proved finite Hoeffding; no independence across triples."
+    },
+    {
+      "id": "Q01",
+      "section": "§2, §4",
+      "tex_lines": [
+        50,
+        60
+      ],
+      "module": "GBCDensity",
+      "declaration": "Nightfall.GBC.actual_density_and_support",
+      "statement_spec": "∀ L≥2, θ, normalized amplitude yields density pureState; sigma=dephase 0 pureState independent of θ, trace one, code support, separable; pure differs from sigma.",
+      "depends_on": [
+        "C01"
+      ],
+      "status": "typed_target",
+      "note": "Explicit matrices and PSD/density predicates defined; correspondence with Mathlib PSD API pending."
+    },
+    {
+      "id": "Q02",
+      "section": "§4 Eq. (2)",
+      "tex_lines": [
+        150,
+        155
+      ],
+      "module": "GBCFiniteCore",
+      "declaration": "Nightfall.GBC.marginal_eq_below_distance",
+      "statement_spec": "∀ C,M,N code-supported with equal diagonal, distance≥d, A.card<d → actual partial trace marginal A M = marginal A N.",
+      "depends_on": [
+        "C02",
+        "Q01"
+      ],
+      "status": "candidate_source",
+      "note": "Generic lemma implemented; source-exact application pending."
+    },
+    {
+      "id": "Q03",
+      "section": "Lemma 6",
+      "tex_lines": [
+        163,
+        176
+      ],
+      "module": "GBCPhaseHamiltonian",
+      "declaration": "Nightfall.GBC.phase_flip_local_projectors",
+      "statement_spec": "∀ θ, selected info boxes, actual U_j on local basis z given exp(i(θ(c_j(z)+g_j)−θ(c_j(z)))), U_j†=U_j, U_j²=I, Q_j=(I−U_j)/2 orthogonal projectors; actual lifts preserve C and C^⊥.",
+      "depends_on": [
+        "C03",
+        "C04",
+        "Q01"
+      ],
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "id": "Q04",
+      "section": "Lemma 6 / Theorem 1(2)",
+      "tex_lines": [
+        163,
+        176
+      ],
+      "module": "GBCFidelity",
+      "declaration": "Nightfall.GBC.phase_parent_gap_one",
+      "statement_spec": "K=sum of n−r actual 3-site parity projectors and r actual 2^L-site Q_j; PSD, unique kernel span Ψ, K≥I−ρ, ∃ unit vector orthogonal Ψ with K v=v.",
+      "depends_on": [
+        "Q03"
+      ],
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "id": "Q05",
+      "section": "Theorem 1(2), §4",
+      "tex_lines": [
+        177,
+        185
+      ],
+      "module": "GBCFidelity",
+      "declaration": "Nightfall.GBC.phase_parent_fidelity_bound",
+      "statement_spec": "∀ density τ, 1−Tr(ρτ) ≤ Tr(Kτ) = Σ local Tr(E_a τ_Sa) ≤ 1/2 Σ traceNorm(τ_Sa−ρ_Sa).",
+      "depends_on": [
+        "Q04"
+      ],
+      "status": "missing",
+      "note": "Actual trace/partial trace relation and variational trace norm bound required."
+    },
+    {
+      "id": "Q06",
+      "section": "Theorem 1(2)",
+      "tex_lines": [
+        150,
+        188
+      ],
+      "module": "GBCFidelity",
+      "declaration": "Nightfall.GBC.arbitrary_phase_uda_order_exact",
+      "statement_spec": "∀ L≥2 θ, sharpUDA (2^L) (pureState L θ); competitor all density matrices.",
+      "depends_on": [
+        "Q01",
+        "Q02",
+        "Q05"
+      ],
+      "status": "typed_target",
+      "note": "claimPureUDA defined; no proof."
+    },
+    {
+      "id": "Q07",
+      "section": "§4 phase edge identity",
+      "tex_lines": [
+        185,
+        188
+      ],
+      "module": "GBCFiniteCore",
+      "declaration": "Nightfall.GBC.marginal_entry_of_injective_restriction",
+      "statement_spec": "∀ C,M code-supported, restriction injOn C, x,y∈C agree outside A → marginal entry at (x|A,y|A)=M_xy.",
+      "depends_on": [
+        "C04"
+      ],
+      "status": "candidate_source",
+      "note": "Generic finite-sum lemma implemented; used by mixed-state proof too."
+    },
+    {
+      "id": "M01",
+      "section": "Corollary 7",
+      "tex_lines": [
+        189,
+        202
+      ],
+      "module": "GBCMixedState",
+      "declaration": "Nightfall.GBC.intersecting_support_injective",
+      "statement_spec": "∀ L, g∈C_L nonzero → restriction to supp(g) injective on C_L; prove intersecting induction.",
+      "depends_on": [
+        "C01"
+      ],
+      "status": "typed_target",
+      "note": "claimIntersecting defined; no proof."
+    },
+    {
+      "id": "M02",
+      "section": "Corollary 7",
+      "tex_lines": [
+        189,
+        202
+      ],
+      "module": "GBCMixedState",
+      "declaration": "Nightfall.GBC.maximum_weight_exact",
+      "statement_spec": "∀ L≥1, max wt(C_L)=2·3^(L−1); mod-3 explicit witness in C_L.",
+      "depends_on": [
+        "C03"
+      ],
+      "status": "typed_target",
+      "note": "claimMaxWeight defined; no proof."
+    },
+    {
+      "id": "M03",
+      "section": "Corollary 7",
+      "tex_lines": [
+        189,
+        202
+      ],
+      "module": "GBCMixedState",
+      "declaration": "Nightfall.GBC.parity_expectation_forces_support",
+      "statement_spec": "∀ density τ whose parity marginals agree with a code-supported density, τ supported on C_L.",
+      "depends_on": [
+        "C03",
+        "Q01"
+      ],
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "id": "M04",
+      "section": "Corollary 7",
+      "tex_lines": [
+        189,
+        202
+      ],
+      "module": "GBCMixedState",
+      "declaration": "Nightfall.GBC.full_code_space_uda_upper",
+      "statement_spec": "∀ L≥2, density M supported on C_L → UDA (2·3^(L−1)) M among all densities.",
+      "depends_on": [
+        "Q07",
+        "M01",
+        "M02",
+        "M03"
+      ],
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "id": "M05",
+      "section": "Corollary 7",
+      "tex_lines": [
+        189,
+        202
+      ],
+      "module": "GBCMixedState",
+      "declaration": "Nightfall.GBC.full_rank_code_uda_lower",
+      "statement_spec": "∀ L≥2, M positive definite on C_L, ∀ k<w_L, ∃ distinct density N with identical marginals through k; explicit max-weight offdiagonal perturbation.",
+      "depends_on": [
+        "M02",
+        "Q02"
+      ],
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "id": "M06",
+      "section": "Corollary 7",
+      "tex_lines": [
+        189,
+        202
+      ],
+      "module": "GBCMixedState",
+      "declaration": "Nightfall.GBC.full_code_space_uda_order_exact",
+      "statement_spec": "All code-supported states UDA at w_L; full-code-space positive definite states sharpUDA w_L.",
+      "depends_on": [
+        "M04",
+        "M05"
+      ],
+      "status": "typed_target",
+      "note": "claimMixedUDA defined; no proof."
+    },
+    {
+      "id": "S01",
+      "section": "Theorem 1(3), §5",
+      "tex_lines": [
+        203,
+        226
+      ],
+      "module": "GBCSpectralPrice",
+      "declaration": "Nightfall.GBC.operator_tensor_local_restrictions",
+      "statement_spec": "Actual operator tensors: ρ̂=M⁻¹(T⊠T̄), σ̂=M⁻¹J^⊗n T; T real-coordinate conjugate equivalent; J left inverse; nonzero scalar locally invertible.",
+      "depends_on": [
+        "C01",
+        "Q01"
+      ],
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "id": "S02",
+      "section": "Theorem 1(3)",
+      "tex_lines": [
+        203,
+        226
+      ],
+      "module": "GBCSpectralPrice",
+      "declaration": "Nightfall.GBC.operator_tensor_price_double",
+      "statement_spec": "∀ compatible placed price H monotone under actual complex-linear local maps and additive under ⊠, H(ρ̂;x)=2H(σ̂;x)=2H(T;x).",
+      "depends_on": [
+        "S01"
+      ],
+      "status": "missing",
+      "note": "Algebraic price axioms explicitly attributed; not an independent proof of spectral existence."
+    },
+    {
+      "id": "S03",
+      "section": "Theorem 1(3)",
+      "tex_lines": [
+        219,
+        226
+      ],
+      "module": "GBCSpectralPrice",
+      "declaration": "Nightfall.GBC.price_positive_recovered_geometry",
+      "statement_spec": "At Φ, H(T_L)≥H(T_1)=3/2 via actual contraction to line, Fourier equivalence, unused-site rule and imported mean-width law.",
+      "depends_on": [
+        "G04",
+        "G02",
+        "S01"
+      ],
+      "status": "missing",
+      "note": "OpenAI Thm 1.1(2), 5.3 are explicit external premises."
+    },
+    {
+      "id": "S04",
+      "section": "Lemma 8",
+      "tex_lines": [
+        230,
+        237
+      ],
+      "module": "GBCRegrouping",
+      "declaration": "Nightfall.GBC.grouped_local_decoding",
+      "statement_spec": "∀ 1≤k≤L, actual grouped T_L mutually locally restrictable with T_k^⊠(2^(L−k)); block info set and column bijection.",
+      "depends_on": [
+        "C01",
+        "C04"
+      ],
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "id": "S05",
+      "section": "Theorem 1(4)",
+      "tex_lines": [
+        238,
+        252
+      ],
+      "module": "GBCRegrouping",
+      "declaration": "Nightfall.GBC.grouped_spectral_price_scale",
+      "statement_spec": "∀ common prefix placement, H(grouped σ̂_L)=2^(L−k)H(σ̂_k); same for canonical ρ̂; unit equilateral k=1 values (3/2)2^(L−1),3·2^(L−1).",
+      "depends_on": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "id": "D01",
+      "section": "§7 channel",
+      "tex_lines": [
+        253,
+        259
+      ],
+      "module": "GBCDephasing",
+      "declaration": "Nightfall.GBC.phase_damping_actual_channel",
+      "statement_spec": "∀ λ∈[0,1], local map (1+λ)/2 Id+(1−λ)/2 Z(·)Z CPTP; n-site product has actual entries ω_ce=M⁻¹ exp(i(θ(c)−θ(e))) λ^h(c,e).",
+      "depends_on": [
+        "Q01"
+      ],
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "id": "D02",
+      "section": "Theorem 9",
+      "tex_lines": [
+        260,
+        289
+      ],
+      "module": "GBCFiniteCore",
+      "declaration": "Nightfall.GBC.dephase_diagonal",
+      "statement_spec": "∀ λ∈C, M, x, dephase λ M x x=M x x.",
+      "depends_on": [
+        "D01"
+      ],
+      "status": "candidate_source",
+      "note": "Actual entrywise map implemented; channel equivalence remains pending."
+    },
+    {
+      "id": "D03",
+      "section": "Theorem 9",
+      "tex_lines": [
+        275,
+        289
+      ],
+      "module": "GBCDephasing",
+      "declaration": "Nightfall.GBC.dephase_positive_definite_on_code",
+      "statement_spec": "∀ θ and 0≤λ<1, positiveOnCode L (omega L θ λ), via positive definite 2×2 product kernel, principal restriction and phase conjugation.",
+      "depends_on": [
+        "D01",
+        "Q01"
+      ],
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "id": "D04",
+      "section": "Theorem 9",
+      "tex_lines": [
+        275,
+        289
+      ],
+      "module": "GBCFiniteCore",
+      "declaration": "Nightfall.GBC.dephase_inverse",
+      "statement_spec": "∀ λ≠0, dephase λ⁻¹ ∘ dephase λ = Id and right inverse; actual local restriction requires D01 and tensor-map proof.",
+      "depends_on": [
+        "D01"
+      ],
+      "status": "candidate_source",
+      "note": "Two inverse endpoints plus composition/identity candidates."
+    },
+    {
+      "id": "D05",
+      "section": "Theorem 9",
+      "tex_lines": [
+        260,
+        289
+      ],
+      "module": "GBCDephasing",
+      "declaration": "Nightfall.GBC.dephasing_geometry_and_uda_transition",
+      "statement_spec": "∀ L≥2 θ λ∈[0,1], diagonal geometry unchanged; sharpUDA (if λ=1 then 2^L else 2·3^(L−1)) omega.",
+      "depends_on": [
+        "G03",
+        "D01",
+        "D02",
+        "D03",
+        "Q06",
+        "M06"
+      ],
+      "status": "typed_target",
+      "note": "claimDephasingUDA defined; geometry conjunct still missing typed terminal."
+    },
+    {
+      "id": "D06",
+      "section": "Theorem 9",
+      "tex_lines": [
+        260,
+        289
+      ],
+      "module": "GBCDephasing",
+      "declaration": "Nightfall.GBC.dephasing_price_transition",
+      "statement_spec": "For canonical phase H(ω̂_λ)=2H(T_L) if λ>0, H(T_L) if λ=0, including grouped placement; strict at Φ. Arbitrary phase constancy on (0,1].",
+      "depends_on": [
+        "D01",
+        "D04",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "id": "D07",
+      "section": "§7 fidelity/continuity",
+      "tex_lines": [
+        286,
+        289
+      ],
+      "module": "GBCDephasing",
+      "declaration": "Nightfall.GBC.dephasing_fidelity_and_continuity",
+      "statement_spec": "For λ∈[0,1], Tr(ρ_θ ω_θλ) ≥ λ^w_L; λ↦ω continuous on [0,1].",
+      "depends_on": [
+        "D01",
+        "M02"
+      ],
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "id": "O01",
+      "section": "§8",
+      "tex_lines": [
+        295,
+        303
+      ],
+      "module": "GBCObservation",
+      "declaration": "Nightfall.GBC.microscopic_query_order_exact",
+      "statement_spec": "Known labeling, deterministic exact original-bit adaptive tree worst-case depth ≥2^L; nonadaptive information-set tree attains.",
+      "depends_on": [
+        "C01",
+        "C04"
+      ],
+      "status": "reuse_bridge",
+      "note": "PR #1228 innovation rank paper proof; exact decision-tree source connection needed."
+    },
+    {
+      "id": "O02",
+      "section": "§8",
+      "tex_lines": [
+        295,
+        303
+      ],
+      "module": "GBCObservation",
+      "declaration": "Nightfall.GBC.tensor_code_wyner_exact",
+      "statement_spec": "Actual multivariate Wyner inf I(W;X) under conditional independence for uniform code equals 2^L bits; min finite components = 2^(2^L).",
+      "depends_on": [
+        "C01",
+        "C02"
+      ],
+      "status": "reuse_bridge",
+      "note": "Route1 actual Wyner definition / Paper VI support rectangle; exact equality and attaining latent, units and zero-mass care required."
+    },
+    {
+      "id": "O03",
+      "section": "§8 imported simulation",
+      "tex_lines": [
+        299,
+        303
+      ],
+      "module": "GBCObservation",
+      "declaration": "Nightfall.GBC.tensor_character_import_bridge",
+      "statement_spec": "For fixed d≥1 bounded degree≤d full-cube real P, uniform actual code source, deterministic nonadaptive original-coordinate query bound O_d(L^(d−1)/(ε²δ)); retain exact TC31 theorem hypothesis and all constants.",
+      "depends_on": [
+        "C01"
+      ],
+      "status": "external_dependency_pending",
+      "note": "TC31 v3.1 active; not independent reproof or certified until exact corresponding receipt verified."
+    },
+    {
+      "id": "O04",
+      "section": "§8 imported robust obstruction",
+      "tex_lines": [
+        299,
+        303
+      ],
+      "module": "GBCObservation",
+      "declaration": "Nightfall.GBC.robust_representation_import_bridge",
+      "statement_spec": "Imported Tensor Character Thm 11 under actual encoding, recovery, distortion hypotheses; no unconditional query converse.",
+      "depends_on": [
+        "C01",
+        "C02"
+      ],
+      "status": "external_dependency_pending",
+      "note": "PR #1228 / TC31 actual exact theorem correspondence and receipt outstanding."
+    },
+    {
+      "id": "O05",
+      "section": "§8 rank observation",
+      "tex_lines": [
+        301,
+        303
+      ],
+      "module": "GBCObservation",
+      "declaration": "Nightfall.GBC.innovation_entropy_exact",
+      "statement_spec": "Uniform secret posterior given paid linear transcript; dependent next label deterministic, independent next label fair; adaptive choices do not change posterior fiber.",
+      "depends_on": [
+        "C01"
+      ],
+      "status": "reuse_bridge",
+      "note": "ASR #1253 rank infrastructure; PR #1228 online innovation proof; exact typed terminal required."
+    },
+    {
+      "id": "A01",
+      "section": "Appendix A",
+      "tex_lines": [
+        312,
+        321
+      ],
+      "module": "GBCNullityFlow",
+      "declaration": "Nightfall.GBC.nullity_generator_actual",
+      "statement_spec": "Indexed binary family incl zero/repeated rows, actual H0=A−D action on monomials, proper retained subsets count 2^u−1 and strict nullity descent; nonzero-row nullity=total correlation.",
+      "depends_on": [
+        "C01"
+      ],
+      "status": "external_dependency_pending",
+      "note": "TC31 triangular nullity lemma; generic model, not only tensor source."
+    },
+    {
+      "id": "A02",
+      "section": "Appendix A",
+      "tex_lines": [
+        321,
+        326
+      ],
+      "module": "GBCNullityFlow",
+      "declaration": "Nightfall.GBC.nullity_projection_actual",
+      "statement_spec": "G_d=∏_{j=1}^d(I+H0/(2^j−1)), image primitive, fixes primitive, H0G=GH0=0; d=0, zero/repeated rows covered.",
+      "depends_on": [
+        "A01"
+      ],
+      "status": "external_dependency_pending",
+      "note": "Reuse TC31 projection candidate/verified receipt if exact; no circular premise."
+    },
+    {
+      "id": "A03",
+      "section": "Appendix A",
+      "tex_lines": [
+        321,
+        326
+      ],
+      "module": "GBCNullityFlow",
+      "declaration": "Nightfall.GBC.nullity_semigroup_limit",
+      "statement_spec": "Actual finite-dimensional exp(tH0) tends to G_d as t→∞; Markov generator nonnegative offdiag and zero column sum, frequency invariant.",
+      "depends_on": [
+        "A01",
+        "A02"
+      ],
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "id": "A04",
+      "section": "Appendix A",
+      "tex_lines": [
+        327,
+        329
+      ],
+      "module": "GBCNullityFlow",
+      "declaration": "Nightfall.GBC.nullity_nonfactorization_and_stationary_factorization",
+      "statement_spec": "Explicit disjoint circuits counterexample to finite-time product; limiting G_d factors for matroid connected components via actual A,D product identities and annihilation.",
+      "depends_on": [
+        "A01",
+        "A02",
+        "A03"
+      ],
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "id": "T01",
+      "section": "Theorems 1 and 9, full manuscript",
+      "tex_lines": [
+        62,
+        89
+      ],
+      "module": "GBCMain",
+      "declaration": "Nightfall.GBC.geometry_before_coherence_v41",
+      "statement_spec": "Compose all exact manuscript endpoints without adding unproved internal assumptions; imported spectral axioms and TC31 results explicitly scoped; register separate appendix and observation coverage.",
+      "depends_on": [
+        "G03",
+        "G04",
+        "G06",
+        "G07",
+        "Q06",
+        "Q05",
+        "M06",
+        "S02",
+        "S03",
+        "S05",
+        "D05",
+        "D06",
+        "D07",
+        "O01",
+        "O02",
+        "O03",
+        "O04",
+        "O05",
+        "A03",
+        "A04"
+      ],
+      "status": "missing",
+      "note": ""
+    }
+  ]
+}

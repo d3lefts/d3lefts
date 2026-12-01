@@ -1,0 +1,349 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,lmodern}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\bx}{\boxtimes}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\geom}{k_{\mathrm{geom}}}
+\newcommand{\state}{k_{\mathrm{state}}}
+\newcommand{\price}{\mathcal H}
+\title[Geometry Before Coherence]{Geometry Before Coherence: Sharp Reconstruction Thresholds, Decoherence Transitions, and Spectral Prices in Tensor-Code States}
+\author{Devin J. Wright}
+\address{Independent researcher}
+\date{30 November 2026. Version 4.1 --- manuscript for peer review.}
+\keywords{Relational geometry, quantum marginal problem, binary tensor codes, stabilizer states, asymptotic tensor spectrum, dephasing, task-relative informational complexity.}
+\begin{document}
+\begin{abstract}
+For the binary tensor code $C_L=[3,2,2]^{\otimes L}$, $L\ge2$, third-order computational-basis marginals recover a labeled Hamming graph, while every pair is uniform. The square root of graph distance has minimal Euclidean dimension $2L$. We prove that every equal-amplitude coherent code state, with arbitrary codeword phases, is uniquely determined among all density matrices by marginals of order $2^L$, and no lower order suffices. The upper bound uses minimum-weight codewords whose supports are information sets, yielding a phase-dependent parent Hamiltonian with exact gap one and a fidelity certificate from selected marginals. The separation is exponential in depth $L$. Every state positive definite on the code space has sharp determination order $2\cdot3^{L-1}$. Under independent local dephasing, this larger order is required at every nonzero noise strength, even though the state varies continuously and geometry is unchanged. For the canonical unphased state, complete dephasing preserves geometry but halves the asymptotic spectral price of its operator tensor at the same placement. Regrouping suffix coordinates within prefix parties gives an exact scale law and, at the unit equilateral three-party quotient, dephased and canonical coherent prices $(3/2)2^{L-1}$ and $3\cdot2^{L-1}$. At every intermediate dephasing strength the canonical operator tensor retains its full coherent price: the price jumps only at complete dephasing, at the opposite endpoint from the determination-order jump. We also give a finite-sample geometry recovery guarantee and compare these orders with classical observation and latent representation costs. These are distinct informational quantities, not physical costs of decoherence. The model distinguishes relational geometry, quantum-state determination and asymptotic tensor cost without assuming a spacetime interpretation.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A geometry inferred from observable correlations need not specify the state that carries those correlations. This distinction is particularly relevant to proposals relating quantum information and geometry, including entanglement renormalization and holographic duality \cite{swingle}. Swingle and Kim study local-data reconstruction and its relation to holographic geometry \cite{swinglekim}; Vesperini and Franzosi recover connectivity information about graph states through Pauli correlators \cite{vesperini}. The graph in our construction is instead an incidence graph of classical parity constraints, not a graph-state preparation graph. An independent development assigns Euclidean costs to placed tensors through their asymptotic spectra \cite{openai}. These frameworks motivate a concrete question: can the same reconstructed geometry support different quantum states with sharply distinguishable tensor transformation invariants?
+
+We answer this question for a finite family of binary tensor-code states. The geometry is not supplied as coordinates to the observer: it is reconstructed on a labeled set of sites from low-order computational-basis data. The code family is a known model promise. We then equip the recovered graph with a specified Euclidean metric and compare two operator tensors at this identical placement. Our central result combines third-order geometric reconstruction, sharp pure and full-code-space mixed-state determination orders, and an exact spectral-price gap. The two thresholds change at opposite endpoints of a continuous dephasing path, while the geometry is constant. This provides an exact model of \emph{task-relative informational complexity}: the information required depends on the admissible state class, permitted observations, target property and resource criterion. The model supplies distinct sharp thresholds and spectral invariants, rather than a universal scalar measure of complexity.
+
+The component mathematics has established antecedents. Binary Segre incidence geometry is classical \cite{segre}; determination by stabilizer-generator marginals is known \cite{wu}; and the mean-width price law is due to OpenAI \cite[Theorems 1.1 and 5.3]{openai}. The contribution proposed here is the joint separation on one explicit model, including arbitrary-phase marginal uniqueness with a gap-one certificate, and a same-placement operator-tensor price identity for the canonical state with its exact multiscale benchmark. The general distinction between unique marginal determination and unique ground states is studied in \cite{uda}; our explicit construction establishes both. The arbitrary-phase result does not require the target to be a stabilizer state. Recent work gives general robustness bounds for unique determination \cite{yu}, including energy-to-infidelity estimates, and rank/range criteria for mixed-state determination \cite{qiu25,qiu26}. Our contribution is not a new general stability or range criterion: it is the explicit arbitrary-phase threshold, exact gap-one construction, full-code-space threshold and their joint realization with relational geometry and opposite-endpoint spectral transitions. No new general stabilizer tomography criterion or spectral existence theorem is asserted. The tensor-character nullity projection of \cite{wright} supplies a related algebraic redundancy mechanism, recorded separately in Appendix~\ref{app:flow}.
+
+\section{Model and main result}
+Let $B=\{0,1,2\}$, let $V=\F^2$, and put $v_0=(1,0)$, $v_1=(0,1)$, $v_2=v_0+v_1$. For $s=(s_1,\ldots,s_L)\in B^L$, define
+\[
+a_s=v_{s_1}\otimes\cdots\otimes v_{s_L}\in V^{\otimes L}.
+\]
+The code $C_L$ is the set of evaluations $(\ell(a_s))_{s\in B^L}$ as $\ell$ ranges over $(V^{\otimes L})^*$. Its length is $n_L=3^L$, dimension $r_L=2^L$, and cardinality $M_L=2^{r_L}$. Indeed, the $a_s$ with $s\in\{0,1\}^L$ form a basis. Equivalently, $C_L=C_1^{\otimes L}$ with $C_1=\{(a,b,a+b):a,b\in\F\}$. All code arithmetic is over $\F$; quantum states and spectral tensors below are over $\C$.
+
+On a labeled set $P$ of $n_L$ qubits, an unknown bijection $P\to B^L$ transports the code and its Hamming graph. The observer knows $L$ and the code family, not this bijection. Write
+\begin{align*}
+T_L&=\sum_{c\in C_L}\ket c, &\ket{\Psi_L}&=M_L^{-1/2}T_L,\\
+\rho_L&=\ket{\Psi_L}\bra{\Psi_L}, &\sigma_L&=M_L^{-1}\sum_{c\in C_L}\ket c\bra c.
+\end{align*}
+For any phase function $\theta:C_L\to\R$, write
+\[
+\ket{\Psi_{L,\theta}}=M_L^{-1/2}\sum_{c\in C_L}e^{i\theta(c)}\ket c,
+\qquad \rho_{L,\theta}=\ket{\Psi_{L,\theta}}\bra{\Psi_{L,\theta}}.
+\]
+The canonical state has $\theta=0$. The geometry task is to recover the graph on $P$ from exact computational-basis marginal distributions of order at most $k$, with the model promise that the full diagonal distribution is uniform on a relabeled $C_L$. The graph, not a choice of coordinate names, is the target. Denote the least sufficient $k$ by $\geom(L)$. The state task, in contrast, asks for the least $k$ such that all quantum reduced density matrices of $\rho_{L,\theta}$ on subsets of size at most $k$ determine it uniquely among \emph{all} density matrices on $P$; denote it by $\state(L,\theta)$. These definitions concern marginal order, not sample complexity, computational time, or number of distinct marginals.
+
+For a tensor $U$ with one factor at each site of a placement $x$, let $\price(U;x)$ be a fixed spectral price over $\C$ in the sense of \cite{openai}. At a fixed placement it is additive under the sitewise tensor product $\bx$ and monotone under local linear maps. In particular, mutual local restrictions have equal price, including embeddings with local left inverses and nonzero scalar rescalings. For the explicit Euclidean evaluations we require a compatible system realizing all Euclidean wire distances on the containing flat. Such systems exist by \cite[Theorem 1.1]{openai}. We write $\widehat\rho$ for a density matrix considered as a tensor with one local operator-space factor $\operatorname{End}(\C^2)$ per qubit, without imposing positivity restrictions on spectral tensor maps.
+
+\begin{theorem}[Geometry before coherence]\label{thm:main}
+For every $L\ge2$, the following hold.
+\begin{enumerate}
+\item $\geom(L)=3$. The recovered labeled graph is $G_L=K_3^{\square L}$, and the metric $d(s,t)=\sqrt{h(s,t)}$, where $h$ is graph distance, has minimal Euclidean embedding dimension $2L$.
+\item For every phase function $\theta$, $\state(L,\theta)=2^L$. The state $\rho_{L,\theta}$ and the fully separable state $\sigma_L$ have identical marginals on every subset of size less than $2^L$. Moreover there is a positive Hamiltonian $K_\theta$ consisting of $n_L-r_L$ three-site projectors and $r_L$ projectors on $2^L$ sites, with unique zero-energy state $\ket{\Psi_{L,\theta}}$ and exact spectral gap one. In particular for every density matrix $\tau$,
+\[
+1-\bra{\Psi_{L,\theta}}\tau\ket{\Psi_{L,\theta}}\le\tr(K_\theta\tau).
+\]
+\item For the canonical state $\rho_L$ (not arbitrary phases), at any common placement $x$ and for any fixed spectral price as above,
+\begin{equation}\label{eq:gap}
+\price(\widehat\rho_L;x)=2\price(\widehat\sigma_L;x).
+\end{equation}
+At the recovered unit-edge Euclidean placement, the dephased price is strictly positive for every compatible Euclidean system.
+\item Grouping suffix coordinates within each prefix party, for $1\le k\le L$, gives at every fixed placement $x^{(k)}$ of the $3^k$ grouped parties
+\begin{align*}
+\price(\widehat\sigma_L^{(k)};x^{(k)})&=2^{L-k}\price(\widehat\sigma_k;x^{(k)}),\\
+\price(\widehat\rho_L^{(k)};x^{(k)})&=2^{L-k}\price(\widehat\rho_k;x^{(k)}).
+\end{align*}
+At $k=1$, placing the three grouped parties at the vertices of a unit equilateral triangle gives respectively $(3/2)2^{L-1}$ and $3\cdot2^{L-1}$.
+\end{enumerate}
+\end{theorem}
+The proof occupies Sections~\ref{sec:geometry}--\ref{sec:scale}. Table~\ref{tab:summary} summarizes the different notions of reconstruction and price; the scale-law benchmark uses grouped parties, not a partial trace.
+
+\begin{table}[ht]
+\caption{Exact quantities in the model, $L\ge2$. The price rows refer only to the canonical coherent state. The last row is evaluated at the three-party unit equilateral quotient.}\label{tab:summary}
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Coherent state & Dephased state\\\midrule
+Geometry reconstruction order & $3$ & $3$\\
+Recovered Euclidean dimension & $2L$ & $2L$\\
+State determination order (any phase) & $2^L$ & $2\cdot3^{L-1}$\\
+Operator-tensor price (canonical) & $2\price(T_L;x)$ & $\price(T_L;x)$\\
+Quotient price (canonical) & $3\cdot 2^{L-1}$ & $\frac32\,2^{L-1}$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reconstruction of relational geometry}\label{sec:geometry}
+\begin{lemma}[Incidence from three-site distributions]\label{lem:lines}
+Under the uniform code law, every single bit is uniform and every pair of distinct bits is uniform on $\F^2$. A triple of distinct sites has the uniform even-parity distribution if it is a coordinate line of $B^L$, and the uniform distribution on $\F^3$ otherwise.
+\end{lemma}
+\begin{proof}
+For a subset $S$ of sites the restriction of a uniformly random linear functional is uniform on the image of the corresponding evaluation map. Its image dimension is $\rank_{\F}\{a_s:s\in S\}$. All the rows are nonzero and distinct, so every pair is independent. Three distinct rows are dependent if and only if their sum vanishes.
+
+Two pure rows differing at just one coordinate sum to the third pure row on that coordinate line, by $v_0+v_1+v_2=0$. Conversely, if $a_s,a_t$ differ at two or more coordinates, flatten along one differing coordinate against the remaining coordinates. The two local factors are independent, and the two remaining pure tails are distinct nonzero vectors, hence independent over $\F$ (a nonzero pure tensor determines its factors over $\F$, since the only nonzero scalar is one). Their sum has flattening rank two, so it cannot be pure. This proves the claimed line criterion. For a dependent triple the rank is two and the sole parity relation is the sum of the three bits; for an independent triple the rank is three.
+\end{proof}
+
+An observer joins two labeled sites if some third distinct site completes an even-parity triple. Lemma~\ref{lem:lines} makes the recovered edges precisely the Hamming-distance-one pairs. In information-theoretic terms, for distinct $a,b,c$, the classical conditional mutual information of the measured bits is one bit on a line and zero otherwise: the pair entropies are all two, the single-site entropy one, and the triple entropy either two or three. No inference about quantum conditional mutual information is necessary for the reconstruction.
+
+All relabelings produce identical data of order at most two. For $L\ge2$, the Hamming graph is neither complete nor empty; there exist permutations changing its edge set on the fixed labeled sites. Hence those data do not determine the labeled graph, proving the lower bound $\geom(L)\ge3$. Together with the explicit reconstruction this proves equality. If the target were merely the abstract isomorphism type, the model promise would already determine it; that is not the task here.
+
+For the Euclidean statement, let $e_0,e_1,e_2$ be the standard basis of $\R^3$ and take $w_i=(e_i-\tfrac13\mathbf1)/\sqrt2$ in the two-dimensional zero-sum plane. The map
+\[
+\Phi(s)=w_{s_1}\oplus\cdots\oplus w_{s_L}
+\quad\text{satisfies}\quad
+\|\Phi(s)-\Phi(t)\|^2=h(s,t).
+\]
+The affine span has dimension $2L$: fixing all but one coordinate produces differences spanning its two-dimensional plane, and these planes are independent. The centered Gram matrix of the squared-distance matrix is uniquely determined by double centering and has rank $2L$. Thus no lower-dimensional Euclidean embedding realizes these distances. The metric is determined once the square-root and unit-edge convention is chosen; the marginal data alone do not force this metric over all alternatives.
+
+\subsection*{Finite data and robustness}
+Let $m_{abc}=\mathbb E[X_aX_bX_c]$ for $X_a=(-1)^{c_a}$. On distinct triples this equals one on a coordinate line and zero elsewhere. Thus estimates with uniform absolute error strictly below $1/2$ recover the exact graph by thresholding at $1/2$. This deterministic statement also applies to imperfect observations of any state with the model diagonal.
+
+\begin{corollary}[Finite-sample geometry recovery]\label{cor:sampling}
+From $m$ independent full computational-basis samples of any state with the uniform code diagonal, the labeled geometry is recovered with probability at least $1-\delta$ if
+\[
+ m\ge \left\lceil\log_2\!\left(\binom{n_L}{3}/\delta\right)\right\rceil,\qquad 0<\delta<1.
+\]
+In particular $m=O(L+\log(1/\delta))$ suffices. If the actual triple expectations are within $\eta<1/2$ of the ideal values, then thresholding empirical means at $1/2$ succeeds with probability at least $1-\delta$ when
+\[
+ m\ge \frac{2}{(1/2-\eta)^2}\log\!\left(2\binom{n_L}{3}/\delta\right).
+\]
+Here the second logarithm is natural.
+\end{corollary}
+\begin{proof}
+In the exact model declare a triple a line when its observed parity is even in every sample. True lines always pass, while each nonline passes with probability $2^{-m}$ by character orthogonality and sample independence. A union bound proves the first statement. For the perturbed model use the mean of the observed signs and Hoeffding's inequality for variables in $[-1,1]$, followed by a union bound. The empirical error is strictly below $1/2-\eta$ except with probability at most the stated bound. No independence across triples within a sample is needed.
+\end{proof}
+These are sufficient numbers of full $n_L$-bit samples, not counts of individual reads or a claim of statistical optimality. A noisy-law guarantee is relative to the specified ideal labeling.
+
+\section{Sharp state determination order}\label{sec:state}
+\begin{lemma}[Distance and generating checks]\label{lem:code}
+The minimum nonzero weight of $C_L$ is $2^L$. The weight-$2^L$ words span $C_L$, and the coordinate-line indicators span $C_L^\perp$.
+\end{lemma}
+\begin{proof}
+The recursion $C_L=\{(a,b,a+b):a,b\in C_{L-1}\}$ follows from the first tensor factor. In every nonzero triple of blocks at least two blocks are nonzero. Induction from $C_1$ gives minimum weight at least $2^L$; products of local weight-two words attain equality. The two local codewords $(1,0,1)$ and $(0,1,1)$ form a basis of $C_1$. Their $2^L$ tensor products form a basis of $C_L$, each of weight $2^L$.
+
+Every line indicator is orthogonal to the evaluation code. Conversely, any array satisfying the parity constraint on every coordinate line is determined by its entries on $\{0,1\}^L$: replace any coordinate equal to $2$ by the sum of its two alternatives and induct on the number of such coordinates. Thus the common kernel of the line checks has dimension at most $2^L$ and contains $C_L$, which has this dimension. The kernel equals $C_L$; taking orthogonal complements proves the spanning assertion.
+\end{proof}
+
+For a subset $A\subseteq P$, the partial trace of $\ket c\bra{c'}$ is zero unless $c$ and $c'$ coincide on $P\setminus A$. Distinct codewords differ in at least $2^L$ positions, so for $|A|<2^L$ only diagonal terms survive. Consequently
+\begin{equation}\label{eq:identical}
+\tr_{P\setminus A}\rho_L=\tr_{P\setminus A}\sigma_L\qquad (|A|<2^L).
+\end{equation}
+For every $\theta$, the same calculation gives $(\rho_{L,\theta})_A=(\sigma_L)_A$ when $|A|<2^L$. Since a pure state differs from the mixed state $\sigma_L$, this proves the lower bound for every phase function, even with known labels.
+
+\begin{lemma}[Minimum-weight information-set supports]\label{lem:info}
+There is a basis $g_1,\ldots,g_{r_L}$ of $C_L$ such that each $A_j=\supp(g_j)$ has size $r_L$ and restriction $R_j:C_L\to\F^{A_j}$ is an isomorphism.
+\end{lemma}
+\begin{proof}
+Use the tensor-product basis of the two weight-two local codewords in Lemma~\ref{lem:code}. Each support is a Cartesian box of two symbols per factor. At each factor the two corresponding evaluation vectors are distinct and nonzero and therefore form a basis of $V$. Their tensor products form a basis of $V^{\otimes L}$. Evaluation on that basis is an isomorphism, proving the claim.
+\end{proof}
+
+\begin{lemma}[Phase-dependent local parent Hamiltonian]\label{lem:parent}
+For every $\theta$, there is a positive Hamiltonian $K_\theta$ with the locality, unique ground state and exact unit gap stated in Theorem~\ref{thm:main}.
+\end{lemma}
+\begin{proof}
+Choose $n_L-r_L$ independent coordinate-line indicators $b_i$ spanning $C_L^\perp$ and put $P_i=(I-Z(b_i))/2$, where $Z(b_i)\ket c=(-1)^{b_i\cdot c}\ket c$. Their common zero space is $\mathcal C=\operatorname{span}\{\ket c:c\in C_L\}$. Their sum is at least the identity on $\mathcal C^\perp$.
+
+For each $j$, let $c_j(z)=R_j^{-1}(z)$ for $z\in\F^{A_j}$ and define a local operator $U_j$ on the box $A_j$ by
+\[
+U_j\ket z=e^{i[\theta(c_j(z)+g_j)-\theta(c_j(z))]}\ket{z+\mathbf1}.
+\]
+Here $\mathbf1$ is the all-one word on $A_j$, and $c_j(z+\mathbf1)=c_j(z)+g_j$. Thus the phase on a reverse flip is the conjugate of the forward phase. The operator is a Hermitian unitary involution; $Q_j=(I-U_j)/2$ is a projector. Extend it by the identity outside $A_j$. Its action on each codeword is exactly the basis flip $c\mapsto c+g_j$ with the displayed phase. In particular $U_j$ preserves $\mathcal C$ and, by Hermiticity, $\mathcal C^\perp$.
+
+Set $K_\theta=\sum_i P_i+\sum_j Q_j$. On $\mathcal C$, conjugation by the diagonal unitary $D_\theta\ket c=e^{i\theta(c)}\ket c$ identifies $U_j$ with translation by $g_j$. Identifying codewords with their coefficients in the basis $(g_j)$, these translations are the independent logical Pauli $X$ operators on $r_L$ bits. The restricted Hamiltonian is unitarily equivalent to $\sum_{j=1}^{r_L}(I-X_j)/2$. It has one zero eigenvector (the uniform logical superposition) and integer eigenvalues $0,1,\ldots,r_L$, with eigenvalue one attained. After conjugation the zero vector is $\ket{\Psi_{L,\theta}}$. On $\mathcal C^\perp$ the parity sum is at least $I$, and the remaining terms are positive. Both subspaces reduce $K_\theta$, proving the unique zero state and exact unit gap on the full physical Hilbert space. The argument does not require the $Q_j$ to commute outside $\mathcal C$.
+\end{proof}
+
+The operator inequality $K_\theta\ge I-\rho_{L,\theta}$ gives the asserted fidelity certificate for every competing density matrix. All terms are determined by the selected marginals; if they agree with the target, the energy vanishes and $\tau=\rho_{L,\theta}$. This establishes the matching upper bound for every phase deformation, without a stabilizer assumption. At $\theta=0$ the construction reduces to the usual stabilizer marginal argument \cite{wu}. In particular, writing $S_a$ for the support of a projector term $E_a$ of $K_\theta$, one obtains the robust estimate
+\[
+1-\tr(\rho_{L,\theta}\tau)\le\sum_a \tr(E_a\tau_{S_a})
+\le\tfrac12\sum_a\|\tau_{S_a}-(\rho_{L,\theta})_{S_a}\|_1,
+\]
+where each projector in the sum is viewed locally. The final inequality uses the variational characterization of trace distance. This is a gap-one energy certificate, not a claim of dimension-independent sample complexity: the number of terms is $n_L$, and their target-dependent phases may require extensive classical description.
+
+The information-set argument also explains the direct marginal reconstruction: within the code space each box marginal matrix entry between $R_j(c)$ and $R_j(c+g_j)$ equals the individual coherence between those two words, since restriction to the box is injective and the words agree outside the box. Thus the measured phases specify edges of a connected logical hypercube. For a positive semidefinite competing matrix with uniform diagonal, these saturated coherences force all Gram vectors to agree up to the measured phases. The Hamiltonian proof above supplies the quantitative version.
+
+All phase-deformed states have the same diagonal distributions as $\sigma_L$ at every order and identical quantum marginals through order three. They are entangled (their one-qubit reductions are mixed while the full states are pure), whereas $\sigma_L$ is separable. The dephased state's exact determination order is larger still, as shown next.
+
+\begin{corollary}[Sharp full-code-space determination]\label{cor:mixed}
+Every density matrix supported on $\mathcal C$ is uniquely determined among all density matrices by marginals of order at most $w_L=2\cdot3^{L-1}$. For every density matrix positive definite on $\mathcal C$ (including $\sigma_L$), this order is necessary.
+\end{corollary}
+\begin{proof}
+First, $C_L$ is an intersecting binary code (meaning that any two nonzero words have overlapping supports; see \cite{cohen,ashikhmin} for the established coding-theoretic notion). At depth one this follows from the three weight-two words. At larger depth each nonzero word has at least two nonzero blocks in the recursion of Lemma~\ref{lem:code}. Two such words therefore have a common nonzero block index, and induction produces an overlapping position within those blocks. Consequently, for every nonzero $g\in C_L$, restriction to $A=\supp(g)$ is injective on $C_L$: any word in its kernel would be disjoint from $g$.
+
+The maximum weight is $w_L$. Indeed every line parallel to the first coordinate contains at most two ones, giving the upper bound. The array $g_s=\mathbf1_{s_1+\cdots+s_L\not\equiv0\pmod3}$ has exactly two ones on each coordinate line, so by Lemma~\ref{lem:code} it belongs to $C_L$ and attains the bound.
+
+Let $\omega$ be supported on $\mathcal C$ and let $\tau$ agree with its marginals through order $w_L$. Since $w_L\ge3$, the parity projectors have zero expectation on $\tau$. Positivity then forces $\tau$ to be supported on $\mathcal C$. For any distinct $c,e\in C_L$, take $A=\supp(c+e)$. Its size is at most $w_L$, and the words coincide outside $A$. Injectivity on $A$ implies that the marginal matrix entry indexed by $(c|_A,e|_A)$ is exactly the individual global matrix entry indexed by $(c,e)$, with no other contributing pair of codewords. Diagonal entries are likewise recovered by restricting to any nonzero word support. Thus all entries of $\tau$ and $\omega$ agree.
+
+For necessity, take a maximum-weight word $g$ and add $\epsilon(\ket0\bra g+\ket g\bra0)$ to $\omega$, where $0$ denotes the all-zero codeword. When $\omega$ is positive definite on $\mathcal C$, any nonzero real $\epsilon$ of absolute value less than its least eigenvalue on $\mathcal C$ preserves positivity and trace one. The perturbation vanishes under every partial trace to a set of size less than $w_L$. Hence no smaller order determines $\omega$.
+\end{proof}
+The coherent-state and dephased-state orders thus obey $3=\geom(L)<2^L=\state(L,\theta)<2\cdot3^{L-1}$ for $L\ge2$. The last inequality concerns determination among all density matrices, not identification of a state promised in advance to be fully dephased.
+
+\section{Same geometry, different spectral price}\label{sec:price}
+Here all tensors are compared at the same labeled placement and the coherent state is canonical ($\theta=0$). No factor-of-two identity is claimed for arbitrary phases. Under the identification $\operatorname{End}(\C^2)\cong\C^2\otimes\overline{\C^2}$, send a matrix unit $\ket b\bra{b'}$ to $\ket b\otimes\overline{\ket{b'}}$. Regroup factors belonging to the same site. Then
+\begin{equation}\label{eq:rho}
+\widehat\rho_L=M_L^{-1}(T_L\bx\overline{T_L}).
+\end{equation}
+The coefficients of $T_L$ in the specified basis are real, so its conjugate is the same coordinate tensor. This does not require a price to be invariant under complex conjugation for arbitrary tensors.
+
+On the other hand, define the local embedding $J:\C^2\to\operatorname{End}(\C^2)$ by $J\ket b=\ket b\bra b$. The map has a linear left inverse given by diagonal extraction. Therefore
+\begin{equation}\label{eq:sigma}
+\widehat\sigma_L=M_L^{-1} J^{\otimes n_L}T_L
+\end{equation}
+is mutually locally restrictable with $T_L$. The scalar factors in \eqref{eq:rho}--\eqref{eq:sigma} have no effect on price, since a nonzero scalar can be inserted or removed by an invertible local map. Local monotonicity in both directions and additivity now give
+\[
+\price(\widehat\sigma_L;x)=\price(T_L;x),\qquad
+\price(\widehat\rho_L;x)=2\price(T_L;x).
+\]
+This proves \eqref{eq:gap} without choosing a particular spectral point. The same argument in fact applies to the uniform superposition on any nonempty finite set of basis strings, with computational-basis dephasing; the distinctive feature here is its conjunction with sharp relational reconstruction and the exact scale law below.
+
+To see that the gap is strict at the recovered geometry, choose a coordinate line $S$ and contract every site outside $S$ with the functional taking both basis vectors to one. By Lemma~\ref{lem:lines}, the resulting tensor on $S$ is a nonzero scalar multiple of $T_1=\sum_{a,b\in\F}\ket{a,b,a+b}$. Applying an invertible binary Fourier transform at each of the three sites sends $T_1$ to a scalar multiple of the binary diagonal $\ket{000}+\ket{111}$: the Fourier transform of the even-parity subspace is supported on its orthogonal complement. The sites on a coordinate line form a unit equilateral triangle under $\Phi$. The explicit unused-site and enlargement rule of \cite[Theorem 1.1(2)]{openai}, together with the shared-label law of \cite[Theorem 5.3]{openai}, implies
+\[
+\price(T_L;\Phi)\ge \price(T_1;\Phi|_S)=\tfrac32>0.
+\]
+Thus the coherent and dephased operator tensors have different prices on precisely the same recovered geometry, not just at a separate benchmark placement.
+
+\section{Exact regrouping and scale law}\label{sec:scale}
+Fix $1\le k\le L$ and split the coordinates as prefix $p\in B^k$ and suffix $q\in B^{L-k}$. A grouped party at $p$ holds the entire suffix block $(c_{p,q})_q$. This operation only regroups tensor factors; it is neither a measurement nor a partial trace. Put $C_0=\F$ (one coordinate), so that the notation includes $k=L$. Let $m=2^{L-k}$ and choose the suffix information set $I=\{0,1\}^{L-k}$ of size $m$ (the singleton empty tuple if $k=L$).
+
+\begin{lemma}[Local decoding of grouped tensors]\label{lem:group}
+Let $T_L^{(k)}$ denote $T_L$ with factors grouped by prefix. Then $T_L^{(k)}$ and $T_k^{\bx m}$ are mutually locally restrictable at the $3^k$ prefix parties.
+\end{lemma}
+\begin{proof}
+Every suffix block of a word of $C_L$ belongs to $C_{L-k}$. The restriction of that block to $I$ determines it uniquely. For each $q\in I$, the column $(c_{p,q})_p$ is a word of $C_k$. Conversely, arbitrary $m$ such columns extend uniquely to a full word of $C_L$. Indeed, $C_L=C_k\otimes C_{L-k}$ and restriction to $I$ is a linear isomorphism $C_{L-k}\to\F^m$; tensoring with the identity gives the claimed bijection.
+
+At each prefix party, map the orthonormal codeword basis vectors $\ket w$ for $w\in C_{L-k}$ to the computational basis $\ket{w|_I}$ of $m$ qubits. This is an isomorphism on the block codeword subspace with a local inverse embedding. Applying it to every block sends $T_L^{(k)}$ exactly to the sum over $m$ independent words of $C_k$, that is $T_k^{\bx m}$ with corresponding prefix sites grouped. Extending the decoding linearly to the full local space and using its inverse embedding establishes mutual restriction.
+\end{proof}
+
+Equations \eqref{eq:rho} and \eqref{eq:sigma} also hold after regrouping: the diagonal embedding now takes an entire local block basis vector to its projector. Lemma~\ref{lem:group} and price additivity give
+\begin{align*}
+\price(\widehat\sigma_L^{(k)};x^{(k)})&=m\price(T_k;x^{(k)}),\\
+\price(\widehat\rho_L^{(k)};x^{(k)})&=2m\price(T_k;x^{(k)}).
+\end{align*}
+In particular the normalized prices per suffix logical bit equal the corresponding depth-$k$ prices, as asserted in Theorem~\ref{thm:main}. The placement $x^{(k)}$ is held fixed in each comparison. A natural quotient placement is obtained by projecting the recovered product embedding onto the prefix planes; this coalesces suffix sites rather than retaining their original distances. There is no claim that the ungrouped price equals the price after coalescence.
+
+At $k=1$, the Fourier equivalence above identifies $T_1$ with a shared binary label. Its mean-width price is half the perimeter of the triangle of the three grouped sites. In the unit equilateral placement this is $3/2$, hence
+\begin{equation}\label{eq:benchmark}
+\boxed{\price(\widehat\sigma_L^{(1)};x^{(1)})=\tfrac32\,2^{L-1},\qquad
+\price(\widehat\rho_L^{(1)};x^{(1)})=3\cdot2^{L-1}.}
+\end{equation}
+These values use the wire-length normalization of \cite{openai}; the ratio itself uses only the algebraic price axioms. This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Opposite-endpoint decoherence transitions}\label{sec:transition}
+For $0\le\lambda\le1$ let $\mathcal D_\lambda$ act on one-qubit matrix units as identity on the diagonal and multiplication by $\lambda$ off the diagonal. It is the quantum channel $\mathcal D_\lambda(A)=\frac{1+\lambda}{2}A+\frac{1-\lambda}{2}ZAZ$. Set
+\[
+\omega_{\theta,\lambda}=\mathcal D_\lambda^{\otimes n_L}(\rho_{L,\theta}).
+\]
+Thus $\lambda=1$ is the original pure state, and $\lambda=0$ is complete dephasing. For any density matrix $\omega$ denote its least determining quantum marginal order among all density matrices by $k_{\rm UDA}(\omega)$; in particular $k_{\rm UDA}(\rho_{L,\theta})=\state(L,\theta)$.
+
+\begin{theorem}[Opposite-endpoint transitions]\label{thm:transition}
+For every $L\ge2$ and every phase function $\theta$, the recovered labeled geometry of $\omega_{\theta,\lambda}$ is constant in $\lambda$, with reconstruction order three. Its determination order is
+\begin{equation}\label{eq:transition}
+k_{\rm UDA}(\omega_{\theta,\lambda})=
+\begin{cases}2^L,&\lambda=1,\\ 2\cdot3^{L-1},&0\le\lambda<1.\end{cases}
+\end{equation}
+For the canonical state ($\theta=0$), at any common placement $x$ and for every compatible spectral price,
+\begin{equation}\label{eq:pricetransition}
+\price(\widehat\omega_{0,\lambda};x)=
+\begin{cases}2\price(T_L;x),&0<\lambda\le1,\\ \price(T_L;x),&\lambda=0.\end{cases}
+\end{equation}
+The price jump is strict at the recovered Euclidean placement. Equation~\eqref{eq:pricetransition} also applies with the grouped $T_L$ and its placement; the marginal-order formula is for the original qubits only.
+\end{theorem}
+\begin{proof}
+The channel fixes all computational-basis diagonal probabilities, hence fixes the geometry. In the code basis the entries of $\omega_{\theta,\lambda}$ are
+\[
+ M_L^{-1}e^{i(\theta(c)-\theta(e))}\lambda^{h(c,e)},\qquad c,e\in C_L,
+\]
+where here $h(c,e)$ denotes Hamming distance between binary codewords (not distance between sites). For $\lambda<1$ the matrix $\bigl(\begin{smallmatrix}1&\lambda\\\lambda&1\end{smallmatrix}\bigr)^{\otimes n_L}$ is positive definite, since its factors have positive eigenvalues $1\pm\lambda$. Its principal submatrix indexed by $C_L$ is positive definite as well. Conjugation by the diagonal phase unitary and multiplication by $M_L^{-1}$ preserve this property. The state is supported on $\mathcal C$, so Corollary~\ref{cor:mixed} gives the second branch of Eq.~\eqref{eq:transition}; the first is Theorem~\ref{thm:main}.
+
+For $\lambda>0$, the single-site map $\mathcal D_\lambda$ is an invertible complex-linear map on $\operatorname{End}(\C^2)$: its inverse fixes the diagonal and multiplies off-diagonals by $1/\lambda$. The operator tensors at $\lambda$ and one are therefore mutually locally restrictable. Grouping preserves this equivalence because the product of these maps inside any grouped party is invertible. At zero the operator tensor is that of $\sigma_L$, and Eq.~\eqref{eq:gap} gives the asserted ratio. Strict positivity was proved in Section~\ref{sec:price}.
+\end{proof}
+The inverse map need not be positive; no physical reversal of decoherence is implied. For arbitrary phases the same invertibility argument proves price constancy on $(0,1]$, but the factor of two at zero is asserted only for the canonical state. The density matrix itself is continuous on $[0,1]$; the discontinuities are in exact informational invariants, not in the physical state or an inferred thermodynamic phase transition. In particular the fidelity with the pure endpoint is at least $\lambda^{w_L}$: average the entrywise overlaps over all codeword pairs and use their distances $\le w_L$. Thus for fixed $L$ the exact determination threshold can jump while the infidelity tends to zero.
+
+\begin{table}[ht]
+\centering\small
+\caption{Three regimes of the dephasing path. Write $P=\price(T_L;x)>0$ at the recovered placement. Price entries are for the canonical phase; determination entries apply to every phase function.}
+\begin{tabular}{@{}lccc@{}}\toprule
+ & $\lambda=1$ & $0<\lambda<1$ & $\lambda=0$\\\midrule
+Geometry order & 3 & 3 & 3\\
+State determination order & $2^L$ & $2\cdot3^{L-1}$ & $2\cdot3^{L-1}$\\
+Spectral price & $2P$ & $2P$ & $P$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Observation versus representation}\label{sec:observation}
+The same uniform code law also separates classical task-specific observation from exact microscopic recovery. For a known labeling, a single unknown codeword can be recovered with exactly $r_L=2^L$ paid original-bit queries in the deterministic exact model. An information set gives the upper bound; a binary decision tree of depth less than $r_L$ has fewer than $M_L$ leaves, proving necessity. Adaptivity does not improve this worst-case bound.
+
+For the uniform codeword random variable $X$, the multivariate Wyner common information is exactly $C_W(X)=r_L$ bits. Indeed every conditional product law in an exact mixture is supported on $C_L$ almost surely, because the unconditional probability of its complement is zero. A product support containing two different words contains a pair differing in one position. This contradicts minimum distance $2^L>1$. Consequently every component is a point mass, $H(X\mid W)=0$, and $I(W;X)=H(X)=r_L$; the choice $W=X$ attains it. Every finite exact product mixture has at least $M_L$ components, attained by the uniform singleton mixture. This is the exact source representation cost, not a lower bound on arbitrary observation algorithms.
+
+For contrast, the tensor-character simulation theorem \cite[Theorem 3 and Corollary 4]{wright} gives deterministic nonadaptive original-coordinate approximation of any known real degree-at-most-$d$ polynomial bounded by one on the full independent sign cube, under the uniform law on this code, with sufficient query count $O_d(L^{d-1}/(\varepsilon^2\delta))$ for error $\varepsilon$ and failure probability $\delta$, at fixed $d$. The result is an imported author-side theorem of the cited revision, not a new simulation theorem here or a claim of its independent certification. Its scope is fixed-degree classical functions on the measured signs (including the specified sign-oracle acceptance polynomials), not arbitrary quantum-state tomography. The robust static representation obstruction in \cite[Theorem 11]{wright} extends the representation contrast under explicit encoding, recovery and distortion hypotheses; those hypotheses are not needed for the exact product-mixture observation above.
+
+The rank-based viewpoint agrees with adaptive spectral restoration \cite{asr}: a paid query to a row in the span of previous rows adds no information about the uniform secret, whereas an independent row supplies one bit. The preceding results use only elementary rank and probability arguments, without importing that paper's influence assumptions or certification status. The quantities measured in this section have different units from marginal order and tensor price. They are presented together because each is an operationally distinct question about the very same source.
+
+\section{Scope and outlook}
+The model separates several levels of description: labeled spatial relations reconstructed from low-order measured correlations, the quantum state uniquely specified by its reduced density matrices, and a family of asymptotic tensor invariants at the reconstructed placement. In terms of the number of qubits $n_L=3^L$, the pure-state determining marginal order is $n_L^{\log_3 2}$: the gap is exponential in depth, not in the number of qubits. Neither marginal order nor spectral price is a count of measurements, a preparation energy, a physical decoherence cost, or an operational entanglement measure.
+
+The reconstructed geometry is an intrinsic graph within a specified model class, equipped with a chosen metric. It is not a claim that arbitrary quantum states determine a canonical spatial geometry. The dephased state is separable but has nontrivial classical correlations; its positive operator-tensor price is therefore consistent with the loss of entanglement. The model does not refute holographic duality or identify the metric of a gravitational bulk. It shows that entanglement is not necessary for this particular reconstruction rule and that spectral prices resolve a distinction invisible to that rule. The resulting task-relative framework compares what can be recovered, observed or transformed under distinct resource models on a common source; it does not equate these costs or assert a universal characterization for arbitrary systems.
+
+Whether a strict price gap persists for operationally motivated invariants with positive or completely positive local maps is open; the present result concerns unrestricted complex-linear tensor maps. Future work may ask which noncommuting observables, stability assumptions, or additional causal structure select a geometry beyond the commuting model. No results about causal release or curvature are required by this paper. The increasing Euclidean dimension $2L$ is not a fixed-dimensional continuum limit. Entanglement-renormalization proposals \cite{swingle} supply motivation, not a theorem identifying this model with a holographic spacetime. A Lorentzian metric, causal dynamics and gravitational field equations remain open and are not needed by the finite results.
+
+\appendix
+\section{Nullity projection as a redundancy flow}\label{app:flow}
+The coordinate-line parity checks used above are zero-sum dependencies in the underlying character family. On that classical source, removing zero-sum subsets preserves the represented character; this gives an exact redundancy elimination mechanism alongside, but logically independent of, the marginal reconstruction theorem. This appendix makes the connection to the tensor-character observable projection \cite{wright} precise. For an indexed binary vector family $(a_i)$, put $\sigma(S)=\sum_{i\in S}a_i$, $u(S)=|S|-\rank\{a_i:i\in S\}$ and let $x_S$ denote the square-free monomial with support $S$. For nonzero rows under a uniform character source, $u(S)$ equals the sum of the one-coordinate entropies minus the joint entropy, in bits.
+
+In the notation of \cite[Eq.~(5), Lemma 5]{wright}, the operator $H_0=A-D$ acts by
+\begin{equation}\label{eq:generator}
+H_0 x_S=(1-2^{u(S)})x_S+\sum_{T\subsetneq S:\,\sigma(T)=\sigma(S)}x_T.
+\end{equation}
+There are exactly $2^{u(S)}-1$ proper retained subsets, and each has smaller nullity. Thus, on the monomial coefficient basis with column-vector convention, $H_0$ is a finite-state continuous-time Markov generator: a nonempty zero-sum subset is deleted at rate one, and every primitive support is absorbing. The frequency is unchanged along each transition. The primitive diagonal eigenvalue of $H_0$ is zero. If instead the triangular operator is normalized as $\widetilde H=I+H_0$, its primitive eigenvalue is one and the generator is $\widetilde H-I$.
+
+Allowing zero and repeated rows, nullity can reach $d$; for nonzero rows the last factor is redundant when $d\ge1$. For degree at most $d$, the projection is $G_d=\prod_{j=1}^d(I+H_0/(2^j-1))$. The factor indexed by $j$ kills the diagonal eigenvalue on nullity $j$ and lowers that layer; applying factors in descending order proves the image statement. It fixes primitive monomials, has image their span, and annihilates the generator on either side: $H_0G_d=G_dH_0=0$ by the image property and commutation. On the invariant kernel of $G_d$ the generator has only strictly negative eigenvalues, by triangularity and the fact that the algebraic multiplicity of zero is the dimension of the primitive span. Hence
+\[
+\lim_{t\to\infty}e^{tH_0}=G_d
+=\lim_{t\to\infty}e^{t(\widetilde H-I)}.
+\]
+This is a flow on formal observable supports, not a channel on density matrices.
+
+Finite-time component factorization is generally false. Two disjoint circuits with independent spans each admit a unit-rate deletion; their union is also a zero-sum subset and can be removed in a single jump. From their union the probability of deleting both by time $t$ is $t+O(t^2)$, whereas the product of the separate absorption probabilities is $(1-e^{-t})^2=O(t^2)$. Only the limiting projection factorizes. To see this, for a support split into matroid connected components, restrict attention to its subsets. Their frequency constraints split by component since the component spans form a direct sum. The two operators $A,D$ of \cite{wright} factorize separately as tensor products of their component operators. Each component projection $P_i$ satisfies $P_i A_i=P_i D_i$ and fixes the primitive supports; consequently $P=\bigotimes_i P_i$ annihilates $H_0=A-D$ and fixes all primitive subsets. Applying $P$ to the semigroup limit shows $P=G_d$ on these subsets. This stationary factorization is not needed for Theorem~\ref{thm:main}.
+
+\section*{Review, priority and reproducibility}
+AI-assisted reviews of versions 2 and 4 reported no mathematical errors in the principal results, including the arbitrary-phase theorem, fidelity certificate, mixed-state threshold, finite-sample guarantee, opposite-endpoint transition theorem and observation/representation comparison. Version 4.1 incorporates editorial corrections only; the theorem statements and proofs are unchanged. Independent human peer review remains outstanding. A dated targeted literature search compared the model with binary Segre geometry, intersecting codes, stabilizer determination, general quantum marginal stability and mixed-state rank/range criteria, and the recently introduced Euclidean spectral-price framework. No equivalent joint result was identified in the retrieved literature. This is a provisional priority assessment, not proof of worldwide priority. The general parent-Hamiltonian energy certificate, tensor-price axioms, code intersection property and statistical concentration tools are established ingredients; the exact simultaneous thresholds and their behavior along the dephasing path are the claims advanced here. A separate priority ledger records the search scope and limitations. The manuscript has not received end-to-end formal certification or independent human peer review. Exact finite checks accompany it as falsification controls, not replacements for proofs. AI-assisted derivation, drafting and review were used; responsibility for the mathematical claims and attributions rests with the author.
+
+\begin{thebibliography}{99}
+\bibitem{swingle} B. Swingle, \emph{Constructing holographic spacetimes using entanglement renormalization}, preprint, 2012. \href{https://arxiv.org/abs/1209.3304}{arXiv:1209.3304}.
+\bibitem{openai} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, preprint, 24 November 2026, especially Theorems 1.1 and 5.3. \href{https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{Online manuscript}; repository key OAI:Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026.
+\bibitem{segre} M. Saniga, H. Havlicek, F. Holweck, M. Planat and P. Pracna, \emph{Veldkamp-space aspects of a sequence of nested binary Segre varieties}, Ann. Inst. Henri Poincar\'e Comb. Phys. Interact. \textbf{2} (2015), 309--333. \href{https://doi.org/10.4171/AIHPD/20}{doi:10.4171/AIHPD/20}.
+\bibitem{wu} X. Wu, Y.-H. Yang, Y.-K. Wang, Q.-Y. Wen, S.-J. Qin and F. Gao, \emph{Determination of stabilizer states}, Phys. Rev. A \textbf{92} (2015), 012305. \href{https://arxiv.org/abs/1503.05421}{arXiv:1503.05421}.
+\bibitem{wright} D. J. Wright, \emph{Nonadaptive classical simulation of tensor-character oracles via nullity spectral projection}, manuscript v3.1, 30 November 2026, supplied manuscript, especially Section 3 and Corollary 12.
+\bibitem{ashikhmin} A. Ashikhmin and A. Barg, \emph{Minimal vectors in linear codes}, IEEE Trans. Inform. Theory \textbf{44} (1998), 2010--2017. \href{https://doi.org/10.1109/18.705584}{doi:10.1109/18.705584}.
+\bibitem{uda} S. Karuvade, P. D. Johnson, F. Ticozzi and L. Viola, \emph{Uniquely determined pure quantum states need not be unique ground states of quasi-local Hamiltonians}, Phys. Rev. A \textbf{99} (2019), 062104. \href{https://arxiv.org/abs/1902.09481}{arXiv:1902.09481}.
+\bibitem{cohen} G. Cohen and A. Lempel, \emph{Linear intersecting codes}, Discrete Math. \textbf{56} (1985), 35--43. \href{https://www.sciencedirect.com/science/article/pii/0012365X85901906}{Publisher record}.
+\bibitem{yu} W. Yu, F. Shi, G. Chiribella and Q. Zhao, \emph{Quantum state determinability from local marginals is universally robust}, preprint, 2026. \href{https://arxiv.org/abs/2604.05508}{arXiv:2604.05508}.
+\bibitem{qiu25} X. Qiu, L. Chen, G. Li and D. Chu, \emph{Mixed states uniquely determined by marginals and additivity}, 2025, version 3, 6 June 2026. \href{https://arxiv.org/abs/2512.20133v3}{arXiv:2512.20133v3}.
+\bibitem{qiu26} X. Qiu, M. Qin, C. Cheng, L. Chen and D. Chu, \emph{Rank and range criteria for mixed-state determination from local marginals}, preprint, 2026. \href{https://arxiv.org/abs/2608.24061}{arXiv:2608.24061}.
+\bibitem{asr} D. J. Wright, \emph{Localized structural information and adaptive spectral restoration}, v4.3, 2026. Research checkpoint and associated proof receipt, \href{https://github.com/d3lefts/d3lefts/pull/1253}{repository record (PR 1253)}; cited for the rank-based observation viewpoint only.
+\bibitem{swinglekim} B. Swingle and I. H. Kim, \emph{Reconstructing quantum states from local data}, Phys. Rev. Lett. \textbf{113} (2014), 260501. \href{https://arxiv.org/abs/1407.2658}{arXiv:1407.2658}.
+\bibitem{vesperini} A. Vesperini and R. Franzosi, \emph{Entanglement, quantum correlators and connectivity in graph states}, 2023 preprint; Adv. Quantum Technol., 2024. \href{https://arxiv.org/abs/2308.07690}{arXiv:2308.07690}.
+\end{thebibliography}
+\end{document}
