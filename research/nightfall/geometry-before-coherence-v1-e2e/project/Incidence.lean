@@ -32,9 +32,9 @@ theorem eval_dot_row (n : ℕ) (w : Word n) (s : Site n) :
     rcases s with ⟨i,s⟩
     fin_cases i
     · change eval n a s = dot n a (row n s)+dot n b (zero n)
-      rw [dot_zero_right,add_zero,ih a s]
+      rw [dot_zero_right,_root_.add_zero,ih a s]
     · change eval n b s = dot n a (zero n)+dot n b (row n s)
-      rw [dot_zero_right,zero_add,ih b s]
+      rw [dot_zero_right,_root_.zero_add,ih b s]
     · change eval n (add n a b) s = dot n a (row n s)+dot n b (row n s)
       rw [eval_add,ih a s,ih b s]
 
