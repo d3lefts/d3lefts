@@ -462,8 +462,7 @@ def spec(u):
 
 def inputs(u, workflow):
     extra = ["docs/lean-compiler-lock.json", "lean-toolchain", ".github/actions/setup-nightfall-lean/action.yml",
-             "scripts/nightfall_source_replay.py", "research/nightfall/formalization/product_space",
-             "research/nightfall/formalization/vendor"] if "modules" in u else []
+             "scripts/nightfall_source_replay.py", "research/nightfall/formalization"] if "modules" in u else []
     return sorted(set([u["directory"], *u.get("inputs", []), workflow, *extra] + ([SCRIPT] if workflow == WORKFLOW else [])))
 
 
@@ -746,8 +745,7 @@ def plan(api, doc, current, current_run):
             # When infrastructure differs, demand actual named endpoint evidence.
             proof_paths = sorted(set([u["directory"], *u.get("inputs", []), "lean-toolchain"] +
                 (["docs/lean-compiler-lock.json", ".github/actions/setup-nightfall-lean/action.yml",
-                  "scripts/nightfall_source_replay.py", "research/nightfall/formalization/product_space",
-             "research/nightfall/formalization/vendor"] if "modules" in u else [])))
+                  "scripts/nightfall_source_replay.py", "research/nightfall/formalization"] if "modules" in u else [])))
             if not exact and not same_inputs(old, current, proof_paths):
                 continue
             try:
