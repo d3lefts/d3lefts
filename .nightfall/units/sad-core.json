@@ -1,0 +1,16 @@
+{
+  "id": "sad-core",
+  "directory": "research/nightfall/secant-annihilator-duality",
+  "modules": [
+    "SADCore",
+    "SADMain"
+  ],
+  "declarations": [
+    "Nightfall.SecantAnnihilator.determines_iff_annihilator_secant",
+    "Nightfall.SecantAnnihilator.determines_iff_factors",
+    "Nightfall.SecantAnnihilator.not_determines_iff_witness",
+    "Nightfall.SecantAnnihilator.DeterminedAt.mono",
+    "Nightfall.SecantAnnihilator.witness_of_not_determinedAt",
+    "Nightfall.SecantAnnihilator.threshold_sharp"
+  ]
+}
