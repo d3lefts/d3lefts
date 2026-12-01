@@ -1,0 +1,31 @@
+# Geometry Before Coherence v1.0 — source checkpoint (2026-11-30)
+
+Exact PDF SHA-256: 8ce4bd5efa243ab3ad8a612eb1df42a77c1d96c1f03041951db558b1d24098ee.
+Status: partial source candidates, unelaborated, not E2E-ready.
+
+The actual recursive binary tensor evaluation code is represented by information
+words Word L and physical sites Site L, with eval on three physical blocks a,b,a+b.
+Candidate proofs implement addition, physical weight recursion, the lower distance
+bound and matching word, and leading-coordinate parity.
+
+Obligation ledger (numbering in v1.0):
+- Theorem 1(i), Lemma 2: general coordinate-line iff triple dependence; uniform
+  linear-image probabilities and unknown-label recovery; two-site impossibility;
+  product Euclidean metric and exact minimal Gram rank 2L. Leading parity only implemented.
+- Theorem 1(ii), Lemma 3: sharp minimum nonzero weight candidate implemented;
+  injective evaluation, all basis weight words and dual line span remain;
+  actual reduced matrices, off-diagonal cancellation, positivity and stabilizer
+  unique determination among all density matrices remain.
+- Theorem 1(iii): local restriction and tensor-product identities on actual
+  complex coefficient tensors, additivity and monotonicity under assumed spectral
+  price, strict positivity using the cited mean-width result. Not implemented.
+- Theorem 1(iv), Lemma 4: suffix-information-set bijection, actual local decoding
+  and tensor regrouping, exact price law and equilateral benchmark. Not implemented.
+- Appendix: transfer the exact Tensor Character projection, establish generator
+  and semigroup convergence on finite degree subspace; do not rerun unrelated TC31.
+
+Existing literature (binary Segre geometry, stabilizer marginal theorem, and
+Euclidean spectral price existence/mean-width) must be explicit hypotheses or
+proved library facts, not untracked axioms. No geometry claim outside model class.
+Next decisive test: pinned runner on actual code and recursive weight, then
+general triple dependence and marginal equality. No replay selector for incomplete work.
