@@ -81,6 +81,22 @@ for some absolute c > 0. The upper half is proved at T = 2 (paper-level) and for
 2. Check that no family with a large primitive fiber is classically easy.
 3. Extend μ beyond row sources to general laws, using the level-wise moment certificates of `UPSTREAM_DIMENSION_CONTROLLED_TRANSFER_20261122.md` as the non-linear analogue of fibers.
 
+## 3a. SA-Q as stated is false (1 Dec 2026)
+
+**Counterexample (pairwise-sum rows).** Let V = F_2^m and R = {e_i} ∪ {e_i + e_j : i < j}.
+* The pair fiber multiplicity is **M(R) = 2m**, verified exactly for m = 3, …, 10 by `check_pair_fibers.py`. For z = e_i + e_j the fibers are (e_i, e_j), (z, 0) and (e_i+e_k, e_k+e_j) for every k ≠ i, j, each in both orders. The primitive quadruple count grows polynomially in m as well.
+* The classical cost is nevertheless **O_T(poly(1/ε, 1/δ)), independent of m**. Each observed bit X_{e_i+e_j} = s_i ⊕ s_j reads two coordinates of the product latent s, and s_i = X_{e_i} costs one query. A T-query acceptance probability f(X) therefore becomes a function of interaction degree ≤ 4T in the independent bits s. The certified product simulator (`ProductSimulation.simulation_degree`, depth O(d⁶ε⁻³δ⁻⁵ᐟ²) with d = 4T) applies, querying only rows e_i.
+
+So any lower bound of the form Q ≥ μ_{2T}(R)^c / poly(T, 1/ε, 1/δ) fails. The Hadamard family R = V∖{0} fails it exponentially: M = 2^m, while querying a basis costs m.
+
+**Diagnosis.** Raw fiber multiplicity also counts collisions caused by *local algebraic relations* among rows. A query-local reparametrization makes those harmless. The upper bound uses fibers correctly; the lower bound must use only collisions that survive every cheap reparametrization.
+
+**Repaired conjecture SA-Q*.** Define the intrinsic fiber multiplicity
+
+> μ*_{2T}(R) = min over exact query-local representations (b, r) onto a latent row family R′ of poly(b, r) · μ_{2bT}(R′),
+
+with the identity representation always allowed. SA-Q* asserts that Q_class is polynomially equivalent to min(rank R, μ*_{2T}(R)). Both counterexamples above are consistent with it: pairwise sums give μ* = O(1); Hadamard gives rank = m. The upper half follows from Proposition R plus the existing fiber bounds. **The lower half is open.** Proving it requires a hardness construction for a binary row source at constant T, and none is currently known in the repository; Forrelation is not a binary row source.
+
 ## 4. Relation to earlier drafts
 
 This supersedes `../observation-unification/` (Conjecture U). U's rules (marginal shadows, representations, restrictions) are special mechanisms for clearing the secant set from the annihilator. SA states the duality directly, and SA-Q replaces U's certificate-completeness conjecture with a single fiber measure.
