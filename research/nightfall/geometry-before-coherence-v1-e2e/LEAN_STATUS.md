@@ -29,3 +29,7 @@ Euclidean spectral price existence/mean-width) must be explicit hypotheses or
 proved library facts, not untracked axioms. No geometry claim outside model class.
 Next decisive test: pinned runner on actual code and recursive weight, then
 general triple dependence and marginal equality. No replay selector for incomplete work.
+
+## State lower-bound continuation
+
+Marginals.lean adds candidates for evaluation injectivity, the exact distance interpretation, and outside-region agreement forcing equality below distance 2^L. The coherent/dephased reduced matrix entries are defined by the finite double sum with the complement-trace Kronecker delta; their equality is proved entrywise for all subsets below distance. This is a source-level formalization of the marginal lower-bound mechanism, not the arbitrary-density-matrix upper bound or a finished kernel receipt. Remaining bridge: identify these entries with actual complex matrix partial trace, exhibit full coherent vs dephased inequality, and prove stabilizer-generator sufficiency.
