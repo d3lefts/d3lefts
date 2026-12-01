@@ -705,15 +705,67 @@
         "ActualSourceSectionBudgetSharp"
       ],
       "source": "research/nightfall/formalization/observability/ActualSourceIntegratedSharp.lean"
+    },
+    "AaronsonAmbainis.Level.Integral": {
+      "sha": "f4b688aae6eace39c0d5b197c133d94ae0b08e92",
+      "imports": [
+        "Mathlib"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Level/Integral.lean"
+    },
+    "AaronsonAmbainis.TwoSided.CauchySchwarz": {
+      "sha": "03003625a47d1579dc9757e9f77271307d0d9134",
+      "imports": [
+        "Mathlib"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/TwoSided/CauchySchwarz.lean"
+    },
+    "ActualSourceQ2128Terminal": {
+      "sha": "be25abf9acaa93fe0a5769b630d09cf948e79da1",
+      "imports": [
+        "ActualSourceQ2364Terminal",
+        "ShiftedOwnerScalarMoments",
+        "ShiftedHilbertManyIncrement",
+        "ShiftedOwnerSourceJensen",
+        "QuadraticActualMomentEndpoint"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceQ2128Terminal.lean"
+    },
+    "ActualSourceIntegratedSections": {
+      "sha": "35da725a8282c17a768b7fe6ca278fb79b225620",
+      "imports": [
+        "ActualSourceDegreeTwoAllDimensions",
+        "ActualSourceANOVA"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceIntegratedSections.lean"
+    },
+    "ActualSourceDegreeTwoSections": {
+      "sha": "81e9a5deac8bd680567b70bc37170e153e3a5aab",
+      "imports": [
+        "ActualSourceANOVA",
+        "ActualSourceSectionBudgetEight"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceDegreeTwoSections.lean"
+    },
+    "ActualSourceSectionBudgetSharp": {
+      "sha": "be893ad1b5845de194945690621636af8aee5761",
+      "imports": [
+        "ActualSourceSectionBudgetEight",
+        "QuadraticSectionSharp"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceSectionBudgetSharp.lean"
     }
   },
   "unresolved": [
-    "AaronsonAmbainis.Level.Integral",
-    "AaronsonAmbainis.TwoSided.CauchySchwarz",
-    "ActualSourceQ2128Terminal",
     "ShiftedC23802Scalar",
-    "ActualSourceIntegratedSections",
-    "ActualSourceDegreeTwoSections",
-    "ActualSourceSectionBudgetSharp"
+    "ActualSourceQ2364Terminal",
+    "ShiftedOwnerScalarMoments",
+    "ShiftedHilbertManyIncrement",
+    "ShiftedOwnerSourceJensen",
+    "QuadraticActualMomentEndpoint",
+    "ActualSourceDegreeTwoAllDimensions",
+    "ActualSourceANOVA",
+    "ActualSourceSectionBudgetEight",
+    "QuadraticSectionSharp"
   ]
 }
