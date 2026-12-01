@@ -1,0 +1,22 @@
+{
+  "unit": {
+    "id": "gbc-v41-initial",
+    "directory": "research/nightfall/geometry-before-coherence",
+    "modules": [
+      "GBCFiniteCore",
+      "GBCModel",
+      "GBCMain"
+    ],
+    "declarations": [
+      "Nightfall.GBC.outsideEq_diffSites_subset",
+      "Nightfall.GBC.marginal_eq_below_distance",
+      "Nightfall.GBC.marginal_entry_of_injective_restriction",
+      "Nightfall.GBC.diffSites_self",
+      "Nightfall.GBC.dephase_diagonal",
+      "Nightfall.GBC.dephase_one",
+      "Nightfall.GBC.dephase_comp",
+      "Nightfall.GBC.dephase_inverse",
+      "Nightfall.GBC.dephase_inverse_right"
+    ]
+  }
+}
