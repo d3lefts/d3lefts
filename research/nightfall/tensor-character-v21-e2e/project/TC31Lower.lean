@@ -260,11 +260,15 @@ theorem full_pure_fiber_lower (k0 k1 : K) (hne : k0≠k1) (d : ℕ)
     have hcard : (splitSupport k0 k1 hne S).card ≤ d := by
       rw [splitSupport_card,(Finset.mem_powersetCard.mp hS).2]
       omega
+    have hm : splitSupport k0 k1 hne S ∈ (univ : Finset (Finset (J → pureFactor K))).filter
+        (fun U => Primitive (pureEval (J:=J) (K:=K)) U ∧ U.card ≤ d ∧
+          (∑ i ∈ U, pureEval (J:=J) (K:=K) i) = pureEval (fun _ : J => e01 k0 k1)) :=
+      Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+        splitSupport_primitive k0 k1 hne S,hcard,
+        splitSupport_frequency k0 k1 hne S⟩
+    rw [Finset.mem_coe]
     unfold primitiveFiber
-    rw [Finset.mem_coe, Finset.mem_filter]
-    exact ⟨Finset.mem_univ _,
-      splitSupport_primitive k0 k1 hne S,hcard,
-      splitSupport_frequency k0 k1 hne S⟩
+    convert hm
   · intro S _ T _ he
     have hh := congrArg (varying (fun a : J → pureFactor K => a)) he
     rwa [splitSupport_varying,splitSupport_varying] at hh
