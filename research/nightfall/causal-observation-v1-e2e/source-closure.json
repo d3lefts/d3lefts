@@ -571,21 +571,106 @@
         "Route1FiniteMaxCoupling"
       ],
       "source": "research/nightfall/formalization/product_space/Route1FiniteJointMass.lean"
+    },
+    "AaronsonAmbainis.DetDefs": {
+      "sha": "d7e25b058e670c702f502024ad9bf7679d4144f2",
+      "imports": [
+        "AaronsonAmbainis.Statements"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/DetDefs.lean"
+    },
+    "AaronsonAmbainis.DetLow.Basic": {
+      "sha": "a05c00c7e6f986d3593a4117eba7936decf8a7cc",
+      "imports": [
+        "AaronsonAmbainis.DetDefs"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/DetLow/Basic.lean"
+    },
+    "AaronsonAmbainis.DetBij.Identity": {
+      "sha": "82d3c58e6b66a2a432f519d5f2a487dfe36cae66",
+      "imports": [
+        "AaronsonAmbainis.DetBij.Basic"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/DetBij/Identity.lean"
+    },
+    "AaronsonAmbainis.Defs": {
+      "sha": "c2b55d07e2d3af9e3a2106458079552df9e33693",
+      "imports": [
+        "Mathlib"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Defs.lean"
+    },
+    "AaronsonAmbainis.Row.Extension": {
+      "sha": "1ef3ae7202b281d146a3cb4e524abce29533cc24",
+      "imports": [
+        "AaronsonAmbainis.Row.Chi"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Row/Extension.lean"
+    },
+    "AaronsonAmbainis.Row.Degree": {
+      "sha": "5f91dd9e417a4fbb025850a401b13748f532dec2",
+      "imports": [
+        "AaronsonAmbainis.Row.Chi"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Row/Degree.lean"
+    },
+    "AaronsonAmbainis.Pack.Gate": {
+      "sha": "4d827f31dbe54d0403c8a525821db26bd58214aa",
+      "imports": [
+        "AaronsonAmbainis.RowDefs"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Pack/Gate.lean"
+    },
+    "AaronsonAmbainis.Pack.Blocks": {
+      "sha": "4df0775243ab0067d690da88752f429014233841",
+      "imports": [
+        "AaronsonAmbainis.RowDefs"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Pack/Blocks.lean"
+    },
+    "HeterogeneousAlphabets": {
+      "sha": "1e365ebb4c718f86807d7b37f2050c4b1011f1ec",
+      "imports": [
+        "ProductInfluence",
+        "EfronSteinDegree"
+      ],
+      "source": "research/nightfall/formalization/product_space/HeterogeneousAlphabets.lean"
+    },
+    "ActualSourceQ223802Terminal": {
+      "sha": "eb9d1422f14f0f742fa79e7424c269ab83b22ba2",
+      "imports": [
+        "ActualSourceQ223802Local",
+        "ActualSourceIntegratedSharp"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceQ223802Terminal.lean"
+    },
+    "ProductSimulation": {
+      "sha": "20bd62a563266bebd59e84440567cf1a9090020e",
+      "imports": [
+        "ProductInfluence"
+      ],
+      "source": "research/nightfall/formalization/product_space/ProductSimulation.lean"
+    },
+    "Route1LatentDegree": {
+      "sha": "b2ca091cba5d8cc2166a518cdb10f0e63d949731",
+      "imports": [
+        "Mathlib"
+      ],
+      "source": "research/nightfall/formalization/product_space/Route1LatentDegree.lean"
+    },
+    "Route1FiniteMaxCoupling": {
+      "sha": "4102b656a4510555339a1adc40747bd2735f00bc",
+      "imports": [
+        "Mathlib"
+      ],
+      "source": "research/nightfall/formalization/product_space/Route1FiniteMaxCoupling.lean"
     }
   },
   "unresolved": [
-    "AaronsonAmbainis.DetDefs",
-    "AaronsonAmbainis.DetLow.Basic",
-    "AaronsonAmbainis.DetBij.Identity",
-    "AaronsonAmbainis.Defs",
-    "AaronsonAmbainis.Row.Extension",
-    "AaronsonAmbainis.Row.Degree",
-    "AaronsonAmbainis.Pack.Gate",
-    "AaronsonAmbainis.Pack.Blocks",
-    "HeterogeneousAlphabets",
-    "ActualSourceQ223802Terminal",
-    "ProductSimulation",
-    "Route1LatentDegree",
-    "Route1FiniteMaxCoupling"
+    "AaronsonAmbainis.DetBij.Basic",
+    "AaronsonAmbainis.Row.Chi",
+    "ProductInfluence",
+    "ActualSourceQ223802Local",
+    "ActualSourceIntegratedSharp"
   ]
 }
