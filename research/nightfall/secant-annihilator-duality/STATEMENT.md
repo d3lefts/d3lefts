@@ -5,7 +5,7 @@
 **NIGHTFALL unifying statement, draft v0.1, 1 December 2026.** Research owner: Devin J. Wright. Drafted with Claude.
 
 **Status:**
-* Theorem SA and its graded form are proved in `project/SADCore.lean`. Kernel status is pending the diagnostics/receipt run recorded below.
+* Theorem SA and its graded form are proved in `project/SADCore.lean`. The kernel receipt passed: run 46591026588 (diagnostics and uncached replay, named axiom audit of six declarations). This covers the abstract duality only, which is classical linear algebra.
 * The instance catalog cites existing NIGHTFALL results, with their own certification status.
 * Conjecture SA-Q is open.
 * The exact abstract duality is classical linear algebra: compare the null-space property in compressed sensing, lifted phase-retrieval injectivity, and quantum tomography under prior information. The claimed contribution is the cross-domain instance catalog and the quantitative law.

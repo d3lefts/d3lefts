@@ -2,7 +2,7 @@
 
 Author: Devin J. Wright  
 Manuscript date: 30 November 2026  
-Status: manuscript source preserved; initial Lean formalization candidates only.
+Status: manuscript source preserved; nine finite-core declarations kernel-replayed (see the receipt note below); manuscript coverage incomplete (46 obligations: 26 missing, 7 typed targets, 5 reuse bridges, 4 candidate sources, 4 pending external dependencies).
 
 ## Canonical manuscript source
 
@@ -39,3 +39,14 @@ No compiler, workflow, certification or receipt generation was run while prepari
 
 Initial source branch: `cert/geometry-before-coherence-v41`  
 PR: https://github.com/d3lefts/d3lefts/pull/1313
+
+
+## Receipt reconciliation (1 December 2026)
+
+The handoff text above predates certification. The canonical runner later replayed the nine selected declarations.
+
+* **Run:** 46573049299, branch `cert/geometry-before-coherence-v41`, head a9cb51a3.
+* **Diagnostics:** success.
+* **Receipt:** success. Uncached source-only kernel replay of GBCFiniteCore, GBCModel and GBCMain, with a named axiom audit showing only propext, Classical.choice and Quot.sound.
+
+This certifies those nine finite-core declarations only. It does not certify the manuscript: the coverage inventory `formalization/GBC_V41_COVERAGE.json` still has 26 missing obligations, including the code-specific geometry, arbitrary-phase UDA, mixed-state UDA and spectral-price results.
