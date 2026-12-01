@@ -129,7 +129,7 @@ theorem threshold_sharp (G : GradedInterface K V) {lift : X → V} {task : X →
     DeterminedAt G lift task (threshold G lift task) ∧
       ∀ k < threshold G lift task,
         ∃ x y, task x ≠ task y ∧ lift x - lift y ∈ G.ann k := by
-  refine ⟨Nat.sInf_mem hex, fun k hk => witness_of_not_determinedAt G ?_⟩
+  refine ⟨Nat.sInf_mem (s := {k | DeterminedAt G lift task k}) hex, fun k hk => witness_of_not_determinedAt G ?_⟩
   exact fun hdet => absurd (Nat.sInf_le hdet) (not_le.mpr hk)
 
 end Nightfall.SecantAnnihilator

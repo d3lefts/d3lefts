@@ -1,0 +1,94 @@
+# Secant–annihilator duality
+
+**NIGHTFALL unifying statement, draft v0.1, 1 December 2026.** Research owner: Devin J. Wright. Drafted with Claude.
+
+**Status:**
+* Theorem SA and its graded form are proved in `project/SADCore.lean`. Kernel status is pending the diagnostics/receipt run recorded below.
+* The instance catalog cites existing NIGHTFALL results, with their own certification status.
+* Conjecture SA-Q is open.
+* The exact abstract duality is classical linear algebra: compare the null-space property in compressed sensing, lifted phase-retrieval injectivity, and quantum tomography under prior information. The claimed contribution is the cross-domain instance catalog and the quantitative law.
+* External prior art is not yet read in full.
+
+## 1. Principle
+
+Every NIGHTFALL result has the same anatomy:
+* a hidden object x;
+* a graded interface of local observations;
+* a task;
+* an exact threshold, with an explicit witness one level below it.
+
+The interface becomes linear after a **lift** x ↦ ℓ(x) ∈ V:
+
+| Domain | Lift |
+|---|---|
+| source law | its mass/moment vector |
+| quantum state | its density matrix |
+| vector x up to sign | xxᵀ |
+| curvature | the Riemann tensor |
+
+Observations at level k are a linear map O_k, with **annihilator** A_k = ker O_k. The task τ has **secant set**
+
+> Sec(τ) = { ℓ(x) − ℓ(y) : τ(x) ≠ τ(y) }.
+
+**Theorem SA (exact duality, Lean).** O_k determines τ if and only if A_k ∩ Sec(τ) = ∅. Equivalently, τ factors through O_k. A point of the intersection is exactly a witness pair: two task-distinct objects with identical observations.
+
+**Theorem SA-G (graded, Lean).** For decreasing annihilators A_0 ⊇ A_1 ⊇ ⋯:
+* determination is inherited upward;
+* the threshold k* = min{ k : A_k ∩ Sec(τ) = ∅ } is attained;
+* every k < k* carries an explicit witness in A_k ∩ Sec(τ).
+
+Lean declarations (namespace `Nightfall.SecantAnnihilator`): `determines_iff_annihilator_secant`, `determines_iff_factors`, `not_determines_iff_witness`, `DeterminedAt.mono`, `witness_of_not_determinedAt`, `threshold_sharp`.
+
+## 2. Instance catalog: NIGHTFALL thresholds as computed intersections
+
+| Instance | Lift / interface / annihilator | Task and secant | Threshold (witness) | Source of the computation |
+|---|---|---|---|---|
+| Low-degree query risk | law ν; order-k marginals; signed measures with vanishing ≤k marginals | risk profile of degree-d targets under depth-q trees (linear in ν) | k* = max(2d, d+q); witness: 2d signs with product +1 | PR #988 Thm 1 + converse; Lean `LocalMomentRisk.exact_squared_risk_transfer` |
+| Binary linear sources | uniform law on a coset of C; marginals; characters of the dual code D = C^⊥ | as above | marginals uniform below the dual distance | `DUAL_DISTANCE_GRAPH_PHASE_RISK_SIMULATION_20261122.md` A1 |
+| Geometry Before Coherence | density matrix on code space; reduced states on ≤k sites; coherences \|x⟩⟨y\| with \|x ⊕ y\| > k | geometry (diagonal) vs full state | geometry at 3 (dual distance); coherent state at 2^L (distance); full rank at 2·3^(L−1) | GBC v4.1; Lean `marginal_eq_below_distance` |
+| Parity camouflage | law; marginals; the top parity character | heat-bath influence vs moments | order n−1 sees nothing | `PARITY_CAMOUFLAGE_20261113.md` |
+| Real phase retrieval (fixed frames) | xxᵀ; readings aᵢᵀXaᵢ; symmetric matrices orthogonal to all aᵢaᵢᵀ | x up to sign; secant = {xxᵀ − yyᵀ}, rank ≤ 2, signature (1,1) | 2n−1 | Phase-retrieval paper (algebraic thresholds Lean-certified) |
+| CSP curvature probes | Riemann tensor (20-dim); probe responses | full Riemann vs trace-free Ricci (null-cone) | 20 probes; 9 null-cone coefficients for trace-free Ricci, where the annihilator contains Weyl directions | CSP paper |
+
+The two GBC thresholds are the cleanest display of the duality. The classical (diagonal) part of the object sees the **dual distance** (3). The coherent part sees the **distance** (2^L). These are the two sides of one code, read off one annihilator.
+
+**Outside the exact linear form:** the *continuity* threshold for adaptive phase retrieval needs equivariant topology on top of SA, so the annihilator must avoid the secant set continuously along histories. The shuffle-forcing paper is not claimed as an instance.
+
+## 3. Quantitative law: secant fiber multiplicity
+
+Exact SA says that the secant meets the annihilator nowhere. The query-cost results measure **how heavily it meets it**. For a binary row source (hidden s uniform, observations a·s for a ∈ R, annihilator = zero-sum subsets of R), a degree-k product of observations is the character of the sum of its rows. The secant–annihilator collisions are therefore the fibers of the sum map. The repo already defines their sizes:
+
+* pair multiplicity M(R) = max_{z≠0} #{(a,b) ∈ D² : a+b = z};
+* primitive multiplicity B(R): quadruples summing to z with no zero-sum subcollection;
+
+where D = R ∪ {0} (`STRUCTURAL_TWO_QUERY_PRIMITIVE_FIBER_CRITERION_20261122.md`).
+
+**Known upper bounds** are all of the form query cost ≤ poly(1/ε, 1/δ) · poly(fiber multiplicity):
+* two-query circuits: O((√B + √M)²/(ε²δ)) (paper-level);
+* tensor rows at every fixed degree: sharp primitive exponent d−1, giving O(L^(d−1)/(ε²δ)) (Lean-certified, *Nullity Spectral Projection* v4.0);
+* sources with no short zero-sum sets: fibers are trivial, so the bound is independent of |R| (Corollary B).
+
+Rank-only invariants of the annihilator, such as generalized Hamming weights, are not the right measure. The tensor annihilator is spanned by weight-3 relations, so rank-only measures are exponential in L while query cost is polynomial. The fibers, which see the annihilator only through the secant, are polynomial.
+
+**Conjecture SA-Q (fiber law).** For binary row sources and T-query acceptance probabilities, the classical query complexity at accuracy (ε, δ) is polynomially equivalent to the primitive 2T-fiber multiplicity μ_{2T}(R) of the secant over the annihilator:
+
+> μ_{2T}(R)^c / poly(T, 1/ε, 1/δ) ≤ Q_class ≤ poly(T, 1/ε, 1/δ, μ_{2T}(R))
+
+for some absolute c > 0. The upper half is proved at T = 2 (paper-level) and for tensor rows at every T (Lean). **The lower half is the open content.**
+
+**Tests:**
+1. Find row families with a large primitive fiber and prove a matching classical lower bound, via Forrelation-type constructions.
+2. Check that no family with a large primitive fiber is classically easy.
+3. Extend μ beyond row sources to general laws, using the level-wise moment certificates of `UPSTREAM_DIMENSION_CONTROLLED_TRANSFER_20261122.md` as the non-linear analogue of fibers.
+
+## 4. Relation to earlier drafts
+
+This supersedes `../observation-unification/` (Conjecture U). U's rules (marginal shadows, representations, restrictions) are special mechanisms for clearing the secant set from the annihilator. SA states the duality directly, and SA-Q replaces U's certificate-completeness conjecture with a single fiber measure.
+
+## 5. Next steps
+
+1. Land the Lean core receipt.
+2. Write adapters proving each catalog row as an instance of `determines_iff_annihilator_secant` from its certified source theorem: #988 and GBC first, then phase retrieval.
+3. Define μ_k in Lean and restate the certified tensor bound as the SA-Q upper half.
+4. Attack the SA-Q lower half on the test families.
+5. Read the external papers before any novelty claim, starting with arXiv:2603.29256.
