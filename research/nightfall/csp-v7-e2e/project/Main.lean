@@ -1,2 +1,2 @@
 import Algebra
-import Curvature
+import CurvatureGeometry
