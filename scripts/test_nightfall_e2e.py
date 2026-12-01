@@ -229,6 +229,36 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(got["obligations"],contract["obligations"])
         self.assertIn("error",e.load_coverage(api,{}))
 
+    def test_registered_inventory_accepts_only_additive_branch_receipts(self):
+        import base64, json
+        doc = {"coverage_id": "example", "manuscript": "Example v1",
+               "manuscript_sha256": "d"*64}
+        old = {"run": 7, "job": 70, "declarations": ["Example.theorem"]}
+        new = {"run": 8, "job": 80, "declarations": ["Example.theorem"]}
+        baseline = dict(doc, schema="nightfall-manuscript-coverage/v1",
+                        review_reference="review", obligations=coverage_for([U])["obligations"],
+                        lean_source_commit="c"*40, archived_receipts=[old])
+        class Fake:
+            def get(self, suffix):
+                if suffix == "/branches/main":
+                    return {"commit": {"sha": "b"*40}}
+                return {"content": base64.b64encode(json.dumps(baseline).encode()).decode()}
+        local = dict(baseline, archived_receipts=[new, new])
+        with patch.object(e.Path, "is_file", return_value=True), \
+             patch.object(e, "git", side_effect=["a"*40, json.dumps(local)]):
+            got = e.load_coverage(Fake(), doc)
+        self.assertEqual(got["baseline_commit"], "b"*40)
+        self.assertEqual(got["receipt_source_commit"], "a"*40)
+        self.assertEqual(got["archived_receipts"], [old, new])
+        self.assertEqual(got["obligations"], baseline["obligations"])
+        for bad in (dict(local, obligations=[]), dict(local, lean_source_commit="f"*40),
+                    dict(local, review_reference="changed"), dict(local, archived_receipts="invalid")):
+            with patch.object(e.Path, "is_file", return_value=True), \
+                 patch.object(e, "git", side_effect=["a"*40, json.dumps(bad)]):
+                got = e.load_coverage(Fake(), doc)
+            self.assertEqual(got["archived_receipts"], [old])
+            self.assertIsNone(got["receipt_source_commit"])
+
     def test_full_closure_only_when_inventory_and_named_evidence_pass(self):
         class Fake:
             repo="owner/repo"
