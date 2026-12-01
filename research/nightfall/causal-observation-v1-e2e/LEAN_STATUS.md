@@ -15,3 +15,7 @@ equivalence between recorded section and original selected target, actual
 capped-policy construction with same histories off abort, and remaining
 diminishing-difference and common-information lower-bound obligations.
 No E2E selector or full-manuscript acceptance claim; no Lean job triggered.
+
+## Exact guarded coefficient
+
+CausalObservationGuardFloor.lean strengthens the actual heavy-coordinate prepass and stage budget to the manuscript's floor coefficient and adds the A=0 endpoint via the actual paid guard tree. These are candidate Lean proof bodies, not new proof assumptions. The mixed degree-profile stage remains outstanding.

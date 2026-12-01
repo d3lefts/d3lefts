@@ -1,3 +1,3 @@
-import CausalObservationDeadline
+import CausalObservationGuardFloor
 import AdaptiveInstrumentWyner
 import PaperIWynerAttainment
