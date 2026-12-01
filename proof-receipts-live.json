@@ -2,17 +2,885 @@
   "schema": "nightfall.proof-receipt-index.v1",
   "policy": "Append-only named CI observations. Not new kernel execution or manuscript-wide certification.",
   "last_scan": {
-    "utc": "2026-11-30T07:04:21.664389+00:00",
+    "utc": "2026-12-01T02:48:51.149165+00:00",
     "days": 2,
-    "explicit_runs": [
-      46358432813
-    ],
-    "jobs_read": 1,
-    "added": 46,
-    "unresolved": 0,
+    "explicit_runs": [],
+    "jobs_read": 2,
+    "added": 118,
+    "unresolved": 1,
     "budget_exhausted": false
   },
   "records": [
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean",
+      "blob": "8c54297d6db8216fa574c1b3a456d9268bb56dd9",
+      "line": 197,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.core_generalized_weight",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Core exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean",
+      "blob": "2560d8fa31342c55b205175b1c9624f9bc79aeb8",
+      "line": 318,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.fixed_mode_hybrid_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Simulation exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean",
+      "blob": "2560d8fa31342c55b205175b1c9624f9bc79aeb8",
+      "line": 351,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.fixed_mode_localized_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Simulation exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean",
+      "blob": "2560d8fa31342c55b205175b1c9624f9bc79aeb8",
+      "line": 258,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.fixed_mode_prefix_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Simulation exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean",
+      "blob": "2560d8fa31342c55b205175b1c9624f9bc79aeb8",
+      "line": 391,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.fixed_mode_profile_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Simulation exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean",
+      "blob": "3cc160dbb59da57f9ef1b7948b65abf917dd5e76",
+      "line": 57,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.functionCoeff_eval",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Composition exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean",
+      "blob": "d0d515b3001d04dadbc6665a16686443e0711a4b",
+      "line": 155,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.gram_reciprocal_weighted",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Quadratic exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Optimization.lean",
+      "blob": "e70e882e1867707a479a5278c75aab731b2a57ab",
+      "line": 122,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.greatest_closure_integer_minimizer",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Optimization exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Optimization.lean",
+      "blob": "e70e882e1867707a479a5278c75aab731b2a57ab",
+      "line": 82,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.greatest_paid_maximizer",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Optimization exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Optimization.lean",
+      "blob": "e70e882e1867707a479a5278c75aab731b2a57ab",
+      "line": 22,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.integer_perturbation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Optimization exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean",
+      "blob": "8c54297d6db8216fa574c1b3a456d9268bb56dd9",
+      "line": 176,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.leastCore_nested",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Core exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Optimization.lean",
+      "blob": "e70e882e1867707a479a5278c75aab731b2a57ab",
+      "line": 45,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.least_core_integer_minimizer",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Optimization exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean",
+      "blob": "8c54297d6db8216fa574c1b3a456d9268bb56dd9",
+      "line": 144,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.least_density_core",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Core exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean",
+      "blob": "3cc160dbb59da57f9ef1b7948b65abf917dd5e76",
+      "line": 297,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.posterior_graft_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Composition exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean",
+      "blob": "8c54297d6db8216fa574c1b3a456d9268bb56dd9",
+      "line": 35,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.projected_rank_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Core exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean",
+      "blob": "3cc160dbb59da57f9ef1b7948b65abf917dd5e76",
+      "line": 95,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.pullback_degree_bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Composition exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean",
+      "blob": "d0d515b3001d04dadbc6665a16686443e0711a4b",
+      "line": 391,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.quadratic_mode_covers_half",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Quadratic exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean",
+      "blob": "d0d515b3001d04dadbc6665a16686443e0711a4b",
+      "line": 77,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.quadratic_reciprocal_row",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Quadratic exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Core.lean",
+      "blob": "8c54297d6db8216fa574c1b3a456d9268bb56dd9",
+      "line": 266,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.rank_profile_envelope",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Core exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV43Optimization.lean",
+      "blob": "e70e882e1867707a479a5278c75aab731b2a57ab",
+      "line": 10,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.repair_strict_rank",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V43Optimization exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean",
+      "blob": "3cc160dbb59da57f9ef1b7948b65abf917dd5e76",
+      "line": 201,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.representation_compile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Composition exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Composition.lean",
+      "blob": "3cc160dbb59da57f9ef1b7948b65abf917dd5e76",
+      "line": 246,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.representation_hybrid_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Composition exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean",
+      "blob": "2560d8fa31342c55b205175b1c9624f9bc79aeb8",
+      "line": 10,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.restoration_from_prefix",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Simulation exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Simulation.lean",
+      "blob": "2560d8fa31342c55b205175b1c9624f9bc79aeb8",
+      "line": 201,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.restoration_prefix_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Simulation exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean",
+      "blob": "d0d515b3001d04dadbc6665a16686443e0711a4b",
+      "line": 366,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.variable_quadratic_density_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Quadratic exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean",
+      "blob": "d0d515b3001d04dadbc6665a16686443e0711a4b",
+      "line": 411,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.variable_quadratic_hybrid_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Quadratic exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean",
+      "blob": "d0d515b3001d04dadbc6665a16686443e0711a4b",
+      "line": 440,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.variable_quadratic_localized_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Quadratic exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean",
+      "blob": "d0d515b3001d04dadbc6665a16686443e0711a4b",
+      "line": 330,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.variable_quadratic_prefix_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Quadratic exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
+    {
+      "run": 46356491376,
+      "job": 141641687944,
+      "attempt": 1,
+      "workflow": "NIGHTFALL ASR v4 new endpoint certification",
+      "run_head": "7b9d0aa2e363d49f940b5a6a39845635e081bed1",
+      "head": "e2e32025f2122a9062dc5abe5c96f56ccf325a35",
+      "path": "research/nightfall/formalization/structural_information/AdaptiveSpectralRestorationV4Quadratic.lean",
+      "blob": "d0d515b3001d04dadbc6665a16686443e0711a4b",
+      "line": 477,
+      "declaration": "Nightfall.AdaptiveSpectralRestoration.variable_quadratic_profile_error",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Audit V4Quadratic exact declarations"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "Original successful named audit and digest-verified compiler/kernel artifact (may reuse certified objects)",
+      "date": "2026-11-30",
+      "artifact": {
+        "id": 15348433474,
+        "sha256": "44aabac31e2de4dc1a9b14cb116a8b58ea2ee454ca98003ee3d54c57e60ba43b",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
+      }
+    },
     {
       "run": 46358432813,
       "job": 141647850903,
@@ -1542,10 +2410,2155 @@
         "toolchain": "leanprover/lean4:v4.36.0-rc2",
         "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520"
       }
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/Route1FiniteEntropyProjection.lean",
+      "blob": "9662b4ee295496f3badb1fec263bfe046c1451ae",
+      "line": 29,
+      "declaration": "Nightfall.Route1FiniteEntropyProjection.entropy_perspective",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/ExponentRisk.lean",
+      "blob": "245fbd4b0b219f5080ada2089835fb1aee3a9dff",
+      "line": 15,
+      "declaration": "Nightfall.TC21.Kbound_poly",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/QuantumEnsemble.lean",
+      "blob": "756b21e27f7e78076b67c2b0e47801c509dd5cf1",
+      "line": 88,
+      "declaration": "Nightfall.TC21.acceptance_simulation_clipped",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/AnchoredCircuit.lean",
+      "blob": "fcdf532cdccfcdfbf651f79df577aa014dbcb7d6",
+      "line": 148,
+      "declaration": "Nightfall.TC21.actual_anchored_circuit_sites",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/AnchoredCover.lean",
+      "blob": "f025522ddcd113327f6c493e1099494cf73e7a5a",
+      "line": 25,
+      "declaration": "Nightfall.TC21.anchored_cover_aux",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/SmallFiber.lean",
+      "blob": "d79ad88b768695ef6999434f6870f2753b8c89c9",
+      "line": 51,
+      "declaration": "Nightfall.TC21.anchored_pair_cover",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/RobustEntropy.lean",
+      "blob": "c7c3d972680909f10f50f008ba31059ab0208894",
+      "line": 111,
+      "declaration": "Nightfall.TC21.channel_information_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/QuantumEnsemble.lean",
+      "blob": "756b21e27f7e78076b67c2b0e47801c509dd5cf1",
+      "line": 23,
+      "declaration": "Nightfall.TC21.convex_coefficients",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/ExponentRisk.lean",
+      "blob": "245fbd4b0b219f5080ada2089835fb1aee3a9dff",
+      "line": 104,
+      "declaration": "Nightfall.TC21.general_query_numerator_poly",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TensorRisk.lean",
+      "blob": "aa40b9024cd5f156cd628eedc50fa97279dc0b00",
+      "line": 64,
+      "declaration": "Nightfall.TC21.keep_bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/RobustEntropy.lean",
+      "blob": "c7c3d972680909f10f50f008ba31059ab0208894",
+      "line": 53,
+      "declaration": "Nightfall.TC21.list_entropy",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/FinalSimulation.lean",
+      "blob": "5f66e59028ee9eaaabe4102ad1051b6fcdc28c30",
+      "line": 97,
+      "declaration": "Nightfall.TC21.nonadaptive_simulation_tilde",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/SmallFiber.lean",
+      "blob": "d79ad88b768695ef6999434f6870f2753b8c89c9",
+      "line": 199,
+      "declaration": "Nightfall.TC21.primitive_fiber_small",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/SmallFiber.lean",
+      "blob": "d79ad88b768695ef6999434f6870f2753b8c89c9",
+      "line": 251,
+      "declaration": "Nightfall.TC21.primitive_fiber_tilde",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/QuantumEnsemble.lean",
+      "blob": "756b21e27f7e78076b67c2b0e47801c509dd5cf1",
+      "line": 54,
+      "declaration": "Nightfall.TC21.quantum_ensemble_degree",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/QuantumTerminal.lean",
+      "blob": "34ee09463318ddf9b7083fbe186bd317e79927bd",
+      "line": 68,
+      "declaration": "Nightfall.TC21.quantum_simulation_of_fiber",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/FinalSimulation.lean",
+      "blob": "5f66e59028ee9eaaabe4102ad1051b6fcdc28c30",
+      "line": 116,
+      "declaration": "Nightfall.TC21.quantum_simulation_tilde",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/QuantumTerminal.lean",
+      "blob": "34ee09463318ddf9b7083fbe186bd317e79927bd",
+      "line": 112,
+      "declaration": "Nightfall.TC21.quantum_zero_constant",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/FinalSimulation.lean",
+      "blob": "5f66e59028ee9eaaabe4102ad1051b6fcdc28c30",
+      "line": 62,
+      "declaration": "Nightfall.TC21.query_numerator_tilde_poly",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/PatternCount.lean",
+      "blob": "e3cabc7e707a52e34fd08921a9dbc7e9b759079f",
+      "line": 123,
+      "declaration": "Nightfall.TC21.refPatterns_card_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/RobustTerminal.lean",
+      "blob": "f9349fe8ca59bbc29074758368fe5a506a92b089",
+      "line": 200,
+      "declaration": "Nightfall.TC21.robust_mixture_information",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/RobustTerminal.lean",
+      "blob": "f9349fe8ca59bbc29074758368fe5a506a92b089",
+      "line": 104,
+      "declaration": "Nightfall.TC21.robust_mixture_lists",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/RobustWyner.lean",
+      "blob": "b6095664dd332a37bf30d89bc3f696d5df6075f9",
+      "line": 66,
+      "declaration": "Nightfall.TC21.robust_representation_obstruction",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/RobustSlices.lean",
+      "blob": "e9961446a6acea154818a947101c37c5f404f8bb",
+      "line": 21,
+      "declaration": "Nightfall.TC21.sliced_mode_bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/AnchoredGeometry.lean",
+      "blob": "ee03f7a6f5653c88b3d16c9cf1aa7e3674a765a2",
+      "line": 130,
+      "declaration": "Nightfall.TC21.tensorOn_rank_gain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/AnchoredGeometry.lean",
+      "blob": "ee03f7a6f5653c88b3d16c9cf1aa7e3674a765a2",
+      "line": 107,
+      "declaration": "Nightfall.TC21.tensorOn_rank_strict",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TensorSeparation.lean",
+      "blob": "68239f8885b684cbb3c9592cf5c1c79efaf2c1c5",
+      "line": 72,
+      "declaration": "Nightfall.TC21.tensor_code_separation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TensorSeparation.lean",
+      "blob": "68239f8885b684cbb3c9592cf5c1c79efaf2c1c5",
+      "line": 131,
+      "declaration": "Nightfall.TC21.tensor_gap_eventually",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TensorSeparation.lean",
+      "blob": "68239f8885b684cbb3c9592cf5c1c79efaf2c1c5",
+      "line": 153,
+      "declaration": "Nightfall.TC21.tensor_gap_polynomial",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TensorShift.lean",
+      "blob": "e6909267ec6a630a28646081b3165ad1f2f07928",
+      "line": 53,
+      "declaration": "Nightfall.TC21.tensor_loss_transfer_of_fiber",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/FinalSimulation.lean",
+      "blob": "5f66e59028ee9eaaabe4102ad1051b6fcdc28c30",
+      "line": 145,
+      "declaration": "Nightfall.TC21.tensor_loss_transfer_tilde",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TensorRisk.lean",
+      "blob": "aa40b9024cd5f156cd628eedc50fa97279dc0b00",
+      "line": 114,
+      "declaration": "Nightfall.TC21.tensor_risk_of_fiber",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TensorShift.lean",
+      "blob": "e6909267ec6a630a28646081b3165ad1f2f07928",
+      "line": 101,
+      "declaration": "Nightfall.TC21.transfer_penalty_poly",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/RobustSlices.lean",
+      "blob": "e9961446a6acea154818a947101c37c5f404f8bb",
+      "line": 177,
+      "declaration": "Nightfall.TC21.valid_light_mode_mass",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Fiber.lean",
+      "blob": "fbe3ac5d05ed61768be0c409247f90fae7f67879",
+      "line": 131,
+      "declaration": "Nightfall.TC31.B31_poly",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Growth.lean",
+      "blob": "569ae2c41d1feb5f7f863638f9ee10e0775878c3",
+      "line": 54,
+      "declaration": "Nightfall.TC31.W31_growth",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Lower.lean",
+      "blob": "5e1a4038ea49e24c7e660e98d722dc36b33fb93b",
+      "line": 346,
+      "declaration": "Nightfall.TC31.actual_full_fiber_lower",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Terminal.lean",
+      "blob": "26aaa2612564179712c724ed0da2f54b0f6dcf57",
+      "line": 21,
+      "declaration": "Nightfall.TC31.actual_general_risk",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Terminal.lean",
+      "blob": "26aaa2612564179712c724ed0da2f54b0f6dcf57",
+      "line": 48,
+      "declaration": "Nightfall.TC31.actual_general_shift",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Kernel.lean",
+      "blob": "e2fcf1e0d8b8ed1c395c8882075a159f512ea28f",
+      "line": 140,
+      "declaration": "Nightfall.TC31.actual_nullity_drop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Kernel.lean",
+      "blob": "e2fcf1e0d8b8ed1c395c8882075a159f512ea28f",
+      "line": 211,
+      "declaration": "Nightfall.TC31.actual_projection_idempotent",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Kernel.lean",
+      "blob": "e2fcf1e0d8b8ed1c395c8882075a159f512ea28f",
+      "line": 203,
+      "declaration": "Nightfall.TC31.actual_projection_primitive",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Quantum.lean",
+      "blob": "5a660b81af0269c806ff0f7a91a20c7f01cc8d38",
+      "line": 14,
+      "declaration": "Nightfall.TC31.actual_quantum_simulation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Simulation.lean",
+      "blob": "c124a77950e22b4fbaa06c643f26b0865a5190fc",
+      "line": 110,
+      "declaration": "Nightfall.TC31.actual_risk_maximum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Simulation.lean",
+      "blob": "c124a77950e22b4fbaa06c643f26b0865a5190fc",
+      "line": 98,
+      "declaration": "Nightfall.TC31.actual_simulation_maximum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Simulation.lean",
+      "blob": "c124a77950e22b4fbaa06c643f26b0865a5190fc",
+      "line": 155,
+      "declaration": "Nightfall.TC31.actual_tensor_simulation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Average.lean",
+      "blob": "a85b8abc744b784f69a62a464219ca5d02381ee1",
+      "line": 27,
+      "declaration": "Nightfall.TC31.average_add_monomial",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Average.lean",
+      "blob": "a85b8abc744b784f69a62a464219ca5d02381ee1",
+      "line": 60,
+      "declaration": "Nightfall.TC31.average_mult_monomial",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Average.lean",
+      "blob": "a85b8abc744b784f69a62a464219ca5d02381ee1",
+      "line": 209,
+      "declaration": "Nightfall.TC31.concrete_projection_norm",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Growth.lean",
+      "blob": "569ae2c41d1feb5f7f863638f9ee10e0775878c3",
+      "line": 88,
+      "declaration": "Nightfall.TC31.degree_zero_constant",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31CoverageBridges.lean",
+      "blob": "77428f3a6d3ca174ee3d5498044824eeac885ccf",
+      "line": 54,
+      "declaration": "Nightfall.TC31.degree_zero_shift_exact",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Asymptotic.lean",
+      "blob": "00a816fa957e4055fb8dc43a58bfa825ac69d700",
+      "line": 29,
+      "declaration": "Nightfall.TC31.fiberMaximum_upper",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Asymptotic.lean",
+      "blob": "00a816fa957e4055fb8dc43a58bfa825ac69d700",
+      "line": 39,
+      "declaration": "Nightfall.TC31.full_fiber_two_sided",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Lower.lean",
+      "blob": "5e1a4038ea49e24c7e660e98d722dc36b33fb93b",
+      "line": 251,
+      "declaration": "Nightfall.TC31.full_pure_fiber_lower",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Risk.lean",
+      "blob": "bd59e3e2a0f5f6307c1da772e8413875113faea5",
+      "line": 20,
+      "declaration": "Nightfall.TC31.general_risk_of_projection",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Chebyshev.lean",
+      "blob": "20e25a532559475808836ed6b10d0d02b5f53b0b",
+      "line": 101,
+      "declaration": "Nightfall.TC31.normProduct_ge_one",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Kernel.lean",
+      "blob": "e2fcf1e0d8b8ed1c395c8882075a159f512ea28f",
+      "line": 121,
+      "declaration": "Nightfall.TC31.nullity_count",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31ProjectionExtras.lean",
+      "blob": "9b57e44f6ba4b67fa1ffe89d385c0520ad8c03ce",
+      "line": 85,
+      "declaration": "Nightfall.TC31.nullity_rank_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Fiber.lean",
+      "blob": "fbe3ac5d05ed61768be0c409247f90fae7f67879",
+      "line": 77,
+      "declaration": "Nightfall.TC31.primitive_fiber_sharp",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31ProjectionExtras.lean",
+      "blob": "9b57e44f6ba4b67fa1ffe89d385c0520ad8c03ce",
+      "line": 174,
+      "declaration": "Nightfall.TC31.projected_monomial_convex",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/NullityProjection.lean",
+      "blob": "4b701286401c91259d3019513362b6ee48db413c",
+      "line": 244,
+      "declaration": "Nightfall.TC31.projection_code",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/NullityProjection.lean",
+      "blob": "4b701286401c91259d3019513362b6ee48db413c",
+      "line": 149,
+      "declaration": "Nightfall.TC31.projection_degree",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/NullityProjection.lean",
+      "blob": "4b701286401c91259d3019513362b6ee48db413c",
+      "line": 138,
+      "declaration": "Nightfall.TC31.projection_descends",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/NullityProjection.lean",
+      "blob": "4b701286401c91259d3019513362b6ee48db413c",
+      "line": 277,
+      "declaration": "Nightfall.TC31.projection_fixed",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Growth.lean",
+      "blob": "569ae2c41d1feb5f7f863638f9ee10e0775878c3",
+      "line": 77,
+      "declaration": "Nightfall.TC31.projection_full_statement",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/NullityProjection.lean",
+      "blob": "4b701286401c91259d3019513362b6ee48db413c",
+      "line": 297,
+      "declaration": "Nightfall.TC31.projection_idempotent",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31CoverageBridges.lean",
+      "blob": "77428f3a6d3ca174ee3d5498044824eeac885ccf",
+      "line": 43,
+      "declaration": "Nightfall.TC31.projection_image_iff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31CoverageBridges.lean",
+      "blob": "77428f3a6d3ca174ee3d5498044824eeac885ccf",
+      "line": 17,
+      "declaration": "Nightfall.TC31.projection_norm_all_bounds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/NullityProjection.lean",
+      "blob": "4b701286401c91259d3019513362b6ee48db413c",
+      "line": 164,
+      "declaration": "Nightfall.TC31.projection_norm_iterate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Quantum.lean",
+      "blob": "5a660b81af0269c806ff0f7a91a20c7f01cc8d38",
+      "line": 59,
+      "declaration": "Nightfall.TC31.quantum_numerator_poly",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Simulation.lean",
+      "blob": "c124a77950e22b4fbaa06c643f26b0865a5190fc",
+      "line": 172,
+      "declaration": "Nightfall.TC31.query_numerator_poly",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Bell.lean",
+      "blob": "c52533cb48cfb4b9fa785d8038f26cfb27f4f4a3",
+      "line": 34,
+      "declaration": "Nightfall.TC31.refPatterns_card_bell",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31SharpFiber.lean",
+      "blob": "4c6908a67824c6826c9f20192a771e7c0417d5cc",
+      "line": 30,
+      "declaration": "Nightfall.TC31.sharp_cover_count",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31ProjectionExtras.lean",
+      "blob": "9b57e44f6ba4b67fa1ffe89d385c0520ad8c03ce",
+      "line": 115,
+      "declaration": "Nightfall.TC31.small_degree_projection_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/NullityProjection.lean",
+      "blob": "4b701286401c91259d3019513362b6ee48db413c",
+      "line": 224,
+      "declaration": "Nightfall.TC31.stage_code",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/NullityProjection.lean",
+      "blob": "4b701286401c91259d3019513362b6ee48db413c",
+      "line": 117,
+      "declaration": "Nightfall.TC31.stage_descends",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Average.lean",
+      "blob": "a85b8abc744b784f69a62a464219ca5d02381ee1",
+      "line": 117,
+      "declaration": "Nightfall.TC31.stage_eval_average",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/NullityProjection.lean",
+      "blob": "4b701286401c91259d3019513362b6ee48db413c",
+      "line": 39,
+      "declaration": "Nightfall.TC31.triangular_diagonal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/NullityProjection.lean",
+      "blob": "4b701286401c91259d3019513362b6ee48db413c",
+      "line": 43,
+      "declaration": "Nightfall.TC31.triangular_off_diagonal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/TC31Chebyshev.lean",
+      "blob": "20e25a532559475808836ed6b10d0d02b5f53b0b",
+      "line": 59,
+      "declaration": "Nightfall.TC31.unit_offcube_bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/RobustGeometry.lean",
+      "blob": "75ba920d1ce339de55c14b3c6510ec9b702cefd1",
+      "line": 19,
+      "declaration": "Nightfall.TensorCharacterV12.RobustGeometry.hd_symm",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/RobustGeometry.lean",
+      "blob": "75ba920d1ce339de55c14b3c6510ec9b702cefd1",
+      "line": 5,
+      "declaration": "Nightfall.TensorCharacterV12.RobustGeometry.hd_triangle",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/RobustGeometry.lean",
+      "blob": "75ba920d1ce339de55c14b3c6510ec9b702cefd1",
+      "line": 63,
+      "declaration": "Nightfall.TensorCharacterV12.RobustGeometry.heavy_incidence_bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/RobustGeometry.lean",
+      "blob": "75ba920d1ce339de55c14b3c6510ec9b702cefd1",
+      "line": 26,
+      "declaration": "Nightfall.TensorCharacterV12.RobustGeometry.local_encoder_distance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/RobustGeometry.lean",
+      "blob": "75ba920d1ce339de55c14b3c6510ec9b702cefd1",
+      "line": 90,
+      "declaration": "Nightfall.TensorCharacterV12.RobustGeometry.rectangle_double_bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/RobustGeometry.lean",
+      "blob": "75ba920d1ce339de55c14b3c6510ec9b702cefd1",
+      "line": 85,
+      "declaration": "Nightfall.TensorCharacterV12.RobustGeometry.rectangle_mem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/RobustGeometry.lean",
+      "blob": "75ba920d1ce339de55c14b3c6510ec9b702cefd1",
+      "line": 139,
+      "declaration": "Nightfall.TensorCharacterV12.RobustGeometry.rectangle_mode_bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/RobustGeometry.lean",
+      "blob": "75ba920d1ce339de55c14b3c6510ec9b702cefd1",
+      "line": 42,
+      "declaration": "Nightfall.TensorCharacterV12.RobustGeometry.robust_light_pair",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
+    },
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "attempt": 1,
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "path": "research/nightfall/tensor-character-v21-e2e/project/ExponentRisk.lean",
+      "blob": "245fbd4b0b219f5080ada2089835fb1aee3a9dff",
+      "line": 158,
+      "declaration": "Nightfall.TensorCharacterV21.actual_threshold_risk",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gate_steps": [
+        "Fresh full replay (no module cache), leanchecker and named axiom audit"
+      ],
+      "kind": "observed-named-ci-report",
+      "source_binding": "exact checkout; unique declaration line",
+      "evidence": "GitHub job log; named standard-axiom output and successful audit",
+      "date": "2026-12-01"
     }
   ],
   "scanned_jobs": [
+    141641687944,
     141647850903
   ],
-  "unresolved": []
+  "unresolved": [
+    {
+      "run": 46558362494,
+      "job": 142339096206,
+      "run_head": "d522800ec416635b5985d0b4dca5c8119e83d96a",
+      "workflow": "NIGHTFALL tensor v3.1 clean kernel receipt",
+      "reason": "Unresolved exact declaration locations: Nightfall.AllOrder.Quantum.amplitude_cube_bound, Nightfall.AllOrder.Quantum.amplitude_cube_identity, Nightfall.AllOrder.Quantum.oracle_contract, Nightfall.AllOrder.Quantum.run_contract, Nightfall.AllOrder.Quantum.run_path_expansion, Nightfall.Route1Polylog.wynerCI_eq_wynerGen, Nightfall.StructuralInformation.PaperVITensorTerminal.code_exact_parameters, Nightfall.StructuralInformation.SubcubeAffineAllLevels.affine_subset_span, Nightfall.StructuralInformation.SubcubeAffineAllLevels.all_levels_affine_quadratic, Nightfall.StructuralInformation.SubcubeAllLevels.all_levels_budget, Nightfall.StructuralInformation.SubcubeAllLevels.all_levels_quadratic, Nightfall.StructuralInformation.SubcubeAllLevels.finrank_E, Nightfall.StructuralInformation.SubcubeAllLevels.source_L3, Nightfall.StructuralInformation.SubcubeAllSpacesL3.hits_step_le, Nightfall.StructuralInformation.SubcubeAllSpacesL3.rank_base0, Nightfall.StructuralInformation.SubcubeAllSpacesL3.slice_ra"
+    }
+  ]
 }
