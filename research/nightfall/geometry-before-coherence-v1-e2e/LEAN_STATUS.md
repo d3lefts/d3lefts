@@ -49,3 +49,7 @@ CodeGenerators.lean constructs every minimum-weight basis word, proves it spans 
 ## Stabilizer upper-bound continuation
 
 DensityUniqueness.lean uses actual complex positive semidefinite matrices. The zero diagonal and saturation-of-permutation-check lemmas are derived from the Mathlib PSD quadratic-form kernel criterion, not assumed. Every forbidden line parity forces the corresponding column to vanish, and every minimum-weight X basis shift identifies columns. Finite code generation and trace normalization yield the canonical rank-one density among arbitrary PSD trace-one matrices. The remaining bridge must derive the Z/X check expectations from actual reduced density matrix equality at the stated marginal order. Source candidates only; no compiler job.
+
+## Actual reduced-density bridge
+
+QuantumMarginals.lean defines the finite matrix partial trace by summing over common complement configurations. A fiber-sum identity relates local expectations to the reduced matrix. It constructs the line-parity test and the support-local X shift test and connects them to the actual code checks. The candidate state_determination_upper derives arbitrary PSD trace-one uniqueness directly from equality of marginals of order 2^L. The candidate state_marginal_lower establishes actual matrix equality after complete dephasing below that order. Still needed to close exact state order: prove the canonical and diagonal matrices are distinct trace-one PSD matrices and explicitly connect their coefficient tensor representation. No compiler job triggered.
