@@ -30,15 +30,15 @@ for row in rows:
     if row["status"] == "candidate_source":
         source = (root / "project" / f'{row["module"]}.lean').read_text()
         name = row["declaration"].split(".")[-1]
-        assert re.search(r"\\btheorem\\s+" + re.escape(name) + r"\\b", source)
+        assert re.search(r"\btheorem\s+" + re.escape(name) + r"\b", source)
 
 sources = list((root / "project").glob("*.lean"))
 for source in sources:
     text = source.read_text()
-    assert not re.search(r"^\\s*(axiom|sorry|admit)\\b", text, re.M)
+    assert not re.search(r"^\s*(axiom|sorry|admit)\b", text, re.M)
 
 counts = Counter(row["status"] for row in rows)
-proof_candidates = sum(len(re.findall(r"^theorem\\s+", f.read_text(), re.M)) for f in sources)
+proof_candidates = sum(len(re.findall(r"^theorem\s+", f.read_text(), re.M)) for f in sources)
 print("Obligations:", len(rows), dict(counts))
 print("Dependency DAG and source-presence checks: PASS")
 print("Lean theorem candidates:", proof_candidates, "(not compiler or kernel validation)")
