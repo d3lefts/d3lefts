@@ -5,6 +5,8 @@ below are actual finite sums, not an abstract marginal oracle. -/
 namespace Nightfall.GBC
 
 abbrev Word (ι : Type*) := ι → ZMod 2
+
+noncomputable instance instFintypeZModTwo : Fintype (ZMod 2) := Fintype.ofFinite (ZMod 2)
 abbrev Op (ι : Type*) := Matrix (Word ι) (Word ι) ℂ
 
 section Marginal
