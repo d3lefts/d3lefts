@@ -176,7 +176,7 @@ The searches were run on 1 Dec 2026. Abstracts and snippets only; full texts not
 
 **Theorem SL.** Let ν = ν_{n,w} be uniform on the weight-w strings in {0,1}^n, with p = w/n and a = min(p, 1−p) > 0. Then for every f ∈ ℱ_d and every ε, δ ∈ (0, 1), some deterministic tree estimates f within ε with failure probability ≤ δ, using at most
 
-> max(q₀, N₀) queries, where q₀ = ⌈48√2 π⁶ d⁶ / (ε³ δ^{5/2})⌉ and N₀ = (q₀ + π²d²/ε)² / (a² δ²).
+> max(q₀, N₀) queries, where q₀ = ⌈384 π⁶ d⁶ / (ε³ δ^{5/2})⌉ and N₀ = (q₀ + π²d²/ε)² / (a² δ²).
 
 This is poly(d, 1/ε, 1/δ, 1/a). So κ_cert(slice) is polynomial, via rule L8 followed by the product leaf. This matches the shape of the Girish–Mittal–Nehoran–Raz overhead (polynomial in 1/a).
 
@@ -184,7 +184,7 @@ This is poly(d, 1/ε, 1/δ, 1/a). So κ_cert(slice) is polynomial, via rule L8 f
 1. **Coupling.** Draw Y ~ μ_p, the product law. If v = |Y| > w, flip a uniformly random (v−w)-subset of Y's ones; if v < w, flip a uniformly random (w−v)-subset of its zeros. Call the result X. By exchangeability, X is uniform on the slice.
 2. **Mismatch bound.** Given Y = y, the per-coordinate mismatch is η_i(y) = |v−w|/v on ones when v > w, and |v−w|/(n−v) on zeros when v < w. Hence max_i η_i(y) ≤ |v−w|/(a n), and E max_i η_i(Y) ≤ E|V − pn|/(a n) ≤ √(p(1−p)/n)/a.
 3. **Reference simulator.** For μ_p, the certified mass-independent product simulator (`ProductSimulation.simulation_degree`) at accuracy ε/2 and failure probability δ/2 has depth q₀.
-4. **Transfer.** Rows of total weight ≤ π²d²/2 exist at every point (`product_row_bound`, Lean). Access-coupling bound (1), with u = ε/2, gives failure probability on the slice of at most δ/2 + (q₀ + π²d²/ε) √(p(1−p)/n)/a. This is ≤ δ once n ≥ N₀/4. For smaller n, query all n coordinates. ∎
+4. **Transfer.** Rows of total weight ≤ π²d²/2 exist at every point (`product_row_bound`, Lean). Access-coupling bound (1), with u = ε/2, gives failure probability on the slice of at most δ/2 + (q₀ + π²d²/ε) √(p(1−p)/n)/a. This is ≤ δ once n ≥ N₀, using 4p(1−p) ≤ 1. For smaller n, query all n coordinates. ∎
 
 **Checks.** `check_slice_coupling.py` verifies exactly, for every n ≤ 12 and 0 < w < n, in rational arithmetic: X is uniform on the slice; the pointwise bound max_i η_i(y) ≤ |v−w|/(a n) holds; and the E max η bound holds.
 

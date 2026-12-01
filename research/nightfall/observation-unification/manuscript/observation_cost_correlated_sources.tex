@@ -1,0 +1,640 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,inner=0.94in,outer=1.41in,top=0.75in,
+  bottom=1.1in,headheight=8pt,headsep=14pt,footskip=18pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{etoolbox}
+\usepackage{url,array}
+\makeatletter
+\patchcmd{\@setauthors}{\MakeUppercase{\authors}}%
+  {\MakeUppercase{\authors}\par\normalfont\small Independent researcher}%
+  {}{\PackageError{publication}{Author formatting patch failed}{}}
+\makeatother
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Obs}{\operatorname{Obs}}
+\newcommand{\kcert}{\kappa_{\mathrm{cert}}}
+\newcommand{\kinfo}{\kappa_{\mathrm{info}}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\F}{\mathbb{F}}
+
+\title[Observation cost under correlated sources]{Certificates and information:\\
+two source-defined measures of\\ classical observation cost under correlated inputs}
+\author{Devin J. Wright}
+\date{December 2026}
+\subjclass[2020]{68Q12; 68Q17; 68Q87; 94A17}
+\keywords{classical simulation of quantum query algorithms, Aaronson--Ambainis,
+correlated input distributions, query complexity, information complexity,
+Simon's problem, Hamming slices}
+
+\begin{document}
+
+\begin{abstract}
+Following the recent proofs of the Aaronson--Ambainis conjecture, bounded low-degree functions,
+and in particular acceptance probabilities of few-query quantum algorithms, can be estimated on most
+inputs by classical algorithms with polynomially many queries when the input is uniform. More generally,
+the same holds when the coordinates are independent. We study the same estimation task when the input
+is drawn from an arbitrary finite, possibly strongly correlated, source~$\nu$. We introduce two
+quantities that depend only on $\nu$, the target class and the error parameters. The first,
+$\kcert$, is the cost of the cheapest \emph{target-blind certificate}: an adaptive restriction tree
+whose leaves invoke sound simulation mechanisms. The second, $\kinfo$, is the largest lower bound
+certified by information-rate, mean-gap and counting arguments. We prove
+\[
+  \kinfo(\nu)\;\le\;\Obs(\nu)\;\le\;\kcert(\nu),
+\]
+where $\Obs$ is the true classical observation cost. Both measures are transcript-adaptive and
+noncircular. We calibrate them on several source families. For Simon's hidden-shift source they agree
+up to a $\sqrt{\log N}$ factor. They agree exactly in order for Bernstein--Vazirani sources. For uniform
+Hamming slices we obtain a polynomial bound by a short coupling argument. For Forrelation they agree
+up to $\sqrt{\log N}$, conditional on a stated conditional-bias estimate. We conjecture a
+\emph{certificate--information duality}: $\kcert$ is polynomially bounded in $\kinfo$ for every
+finite source. If true, this would characterize classical observation cost under arbitrary correlated
+inputs.
+\end{abstract}
+
+\maketitle
+
+\noindent\textbf{AI disclosure.} This manuscript was drafted with substantial assistance from
+an AI system (Claude, Anthropic) under the author's direction. The author is responsible for its
+content. No result proved in this manuscript has been formally verified. Where cited components carry
+Lean certificates, this is stated at the point of use. The coupling in Theorem~\ref{thm:slice} was
+checked exactly in rational arithmetic for all $n\le 12$ (Appendix~\ref{app:check}). No non-author
+review has taken place at the time of writing.
+
+\section{Introduction}
+
+Aaronson and Ambainis asked whether every $T$-query quantum algorithm can be simulated on most
+inputs by a classical algorithm with $\mathrm{poly}(T)$ queries~\cite{AA14}. The influence conjecture
+underlying this was proved in 2026~\cite{Tur26}; see also~\cite{BDST26exp,HMP26}. Distributional
+variants for biased products and Hamming slices are equivalent~\cite{GMNR26}. Parallel quantum
+algorithms admit such simulations with $t^{O(r^2)}$ classical queries~\cite{BDST26par}.
+
+All of these results concern inputs that are uniform, product, or obtained from product inputs by
+symmetric conditioning. Superpolynomial quantum speedups, by contrast, are known only on
+\emph{structured} inputs~\cite{AA14,Sim97,AA15}. This motivates the following question.
+
+\begin{quote}
+\emph{Given an arbitrary finite source $\nu$ on $\prod_i A_i$, how many classical coordinate queries
+are needed to estimate every bounded low-degree function, or every $T$-query acceptance probability,
+under $\nu$? Is there a measure of $\nu$ alone that answers this, up to polynomial factors?}
+\end{quote}
+
+A satisfactory answer must avoid three traps. Global quantities such as Wyner common information can
+exceed the true cost exponentially, for instance on duplicated bits and tensor-code sources. Static
+representations fail on Simon's problem, where the cost $\Theta(\sqrt N)$ arises only after an
+adaptive transcript exposes the hidden shift. Finally, defining the measure as the optimal tree depth
+is circular.
+
+\subsection*{Contributions}
+\begin{enumerate}
+\item \textbf{Two source-defined measures.} The upper measure $\kcert$ (Section~\ref{sec:cert})
+is the cheapest target-blind certificate in an extensible calculus of adaptive restrictions and
+sound leaf mechanisms. The lower measure $\kinfo$ (Section~\ref{sec:info}) is built from an
+information-rate lemma with a typical-history chain rule, a mean-gap lemma and a counting lemma.
+Both depend only on $(\nu,\cG,\varepsilon,\delta)$ for a target class $\cG$, and both may adapt to
+observed transcripts.
+\item \textbf{Sandwich theorem.} $\kinfo\le\Obs\le\kcert$ (Theorems~\ref{thm:sound} and~\ref{thm:infolb}).
+\item \textbf{Calibrations} (Section~\ref{sec:cal}):
+  \begin{itemize}
+  \item Simon's source: $\Omega(\sqrt{N/\log N})\le\Obs\le O(\sqrt N)+\mathrm{poly}$.
+  \item Bernstein--Vazirani sources: $\Theta(k)$.
+  \item Hamming slices: a polynomial bound by a new short coupling proof.
+  \item Forrelation: tight up to $\sqrt{\log N}$, conditional on Hypothesis~\ref{hyp:forr}.
+  \end{itemize}
+\item \textbf{The certificate--information duality conjecture} (Section~\ref{sec:conj}), which would
+characterize classical observation cost under arbitrary finite sources.
+\end{enumerate}
+
+\subsection*{What is not claimed}
+We do not claim the duality conjecture, any new quantum--classical separation, or any runtime bound.
+Lemmas~\ref{lem:rate}--\ref{lem:count} combine standard tools (Pinsker's inequality, the chain rule,
+Hoeffding's inequality, counting). Our claim is their formulation as source-defined lower measures
+matched to an upper calculus. Several leaf mechanisms are due to earlier work, much of it unpublished
+technical notes. Their status is listed in Table~\ref{tab:mech}.
+
+\section{Model}\label{sec:model}
+
+\begin{definition}[Sources, targets, trees]
+A \emph{source} is a probability mass function $\nu$ on $\Omega=\prod_{i\in I}A_i$, with $I$ and
+all $A_i$ finite. A function $f:\Omega\to\mathbb R$ has \emph{interaction degree} at most $d$ if
+$f=\sum_{S}g_S$, where each $g_S$ depends only on the coordinates in $S$ and $|S|\le d$. Let
+$\cF_d$ denote the $[0,1]$-valued functions of interaction degree at most $d$. Let $\cQ_T$ denote the
+acceptance probabilities of $T$-query quantum algorithms with a standard coordinate oracle. Then
+$\cQ_T\subseteq\cF_{2T}$~\cite{BBCMW01}. A \emph{tree} is a deterministic adaptive decision tree that
+queries coordinates and outputs a real number. Its \emph{depth} is the maximum number of queries on
+any input, and its \emph{transcript} $Y$ is the sequence of queried values.
+\end{definition}
+
+\begin{definition}[Observation cost]
+For a class $\cG$ of $[0,1]$-valued targets, $\Obs_\cG(\nu;\varepsilon,\delta)$ is the least $q$ such
+that every $f\in\cG$ has a tree $t$ of depth at most $q$ with
+$\Pr_{x\sim\nu}[|f(x)-t(x)|>\varepsilon]\le\delta$. The tree may depend on $f$. By Yao's principle,
+this distributional deterministic cost equals the randomized cost up to constant factors.
+\end{definition}
+
+\begin{remark}[Error conventions]\label{rem:err}
+Clip outputs to $[0,1]$. Then $\Pr[|f-t|>\varepsilon]\le\delta$ implies
+$\E(f-t)^2\le\varepsilon^2+\delta$, and conversely $\E(f-t)^2\le\tau$ implies
+$\Pr[|f-t|>\varepsilon]\le\tau/\varepsilon^2$. We move between the two forms freely and write
+$\tau=\varepsilon^2+\delta$.
+\end{remark}
+
+\section{The upper measure: target-blind certificates}\label{sec:cert}
+
+\begin{definition}[Leaf mechanism]
+A \emph{leaf mechanism} for $\cG$ is a pair $(\mathcal C,c)$. Here $\mathcal C$ is a predicate on
+quadruples $(\mu,\cG,\varepsilon,\delta)$, with $\mu$ a source, and $c(\mu,\cG,\varepsilon,\delta)\in\mathbb N$.
+The mechanism is \emph{sound} if whenever $\mathcal C$ holds, every $f\in\cG$ has a tree of depth at
+most $c$ with $\Pr_\mu[|f-t|>\varepsilon]\le\delta$.
+\end{definition}
+
+For a source $\mu$, a coordinate $j$ and a symbol $a$ with $\mu(x_j=a)>0$, write $\mu_{j=a}$ for the
+conditional source.
+
+\begin{definition}[Certificates]\label{def:cert}
+Fix a family $\cL$ of sound leaf mechanisms. A \emph{certificate} for $(\mu,\cG,\varepsilon,\delta)$ of
+cost $c$ is one of the following:
+\begin{enumerate}
+\item[(R)] \emph{Restriction.} A coordinate $j$ and failure budgets $\delta_a\ge 0$ with
+  $\sum_a\mu(x_j=a)\,\delta_a\le\delta$, together with a certificate for each
+  $(\mu_{j=a},\cG,\varepsilon,\delta_a)$ with $\mu(x_j=a)>0$. Its cost is $c=1+\max_a c_a$.
+\item[(L)] \emph{Leaf.} A mechanism $(\mathcal C,c')\in\cL$ with $\mathcal C(\mu,\cG,\varepsilon,\delta)$.
+  Its cost is $c=c'(\mu,\cG,\varepsilon,\delta)$.
+\item[(P)] \emph{Representation.} An exact query-local representation of $\mu$, consisting of a
+  latent source $\lambda$ and a map $\Phi$ with $\Phi_*\lambda=\mu$, such that each observed coordinate
+  reads at most $b$ latent coordinates and each latent coordinate is recoverable on
+  $\operatorname{supp}\lambda$ by an observed-coordinate tree of depth at most $r$. It comes with a
+  certificate of cost $c'$ for $(\lambda,\cG^{\Phi},\varepsilon,\delta)$, where
+  $\cG^{\Phi}=\{f\circ\Phi:f\in\cG\}$. Its cost is $c=r c'$.
+\end{enumerate}
+$\kcert^{\cL}(\nu,\cG,\varepsilon,\delta)$ is the least cost of a certificate for
+$(\nu,\cG,\varepsilon,\delta)$.
+\end{definition}
+
+Leaves may invoke the trivial mechanism ``query every coordinate'', so $\kcert<\infty$. A
+certificate never refers to a particular target. The definition is target-blind and does not involve
+optimal tree depths, so $\kcert$ is noncircular. Rule~(R) makes it transcript-adaptive.
+
+\begin{theorem}[Soundness]\label{thm:sound}
+For every family $\cL$ of sound mechanisms, $\Obs_\cG(\nu;\varepsilon,\delta)\le\kcert^{\cL}(\nu,\cG,\varepsilon,\delta)$.
+\end{theorem}
+
+\begin{proof}
+Induct on the certificate. For a leaf, apply soundness of the mechanism.
+
+For (R), fix $f\in\cG$. Query $x_j$, and on answer $a$ run the tree supplied by the child certificate
+for the same $f$. The failure probability is
+$\sum_a\mu(x_j=a)\Pr_{\mu_{j=a}}[\,\cdot\,]\le\sum_a\mu(x_j=a)\delta_a\le\delta$.
+
+For (P), take the latent tree for $f\circ\Phi$ and replace each latent query by its recovery tree.
+Recovery makes $\Phi$ injective on $\operatorname{supp}\lambda$, and the two trees agree on
+$\Phi(\operatorname{supp}\lambda)$. Pushing forward along $\Phi$ preserves the failure probability.
+\end{proof}
+
+\begin{remark}
+If $f\in\cF_d$ then $f\circ\Phi\in\cF_{bd}$. Mechanisms stated for $\cF_d$ therefore apply in (P)
+with degree $bd$.
+\end{remark}
+
+Table~\ref{tab:mech} lists mechanisms from the literature and from the NIGHTFALL program, with their
+status. Theorem~\ref{thm:sound} holds for any sub-family, so $\kcert$ only improves as further
+mechanisms are certified.
+
+\begin{table}[ht]
+\small
+\caption{Leaf mechanisms used in this paper. ``Note'' means a written proof in a public repository
+technical note~\cite{NFrepo} that has not been independently reviewed.}\label{tab:mech}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+\toprule
+Mechanism & Condition and cost & Status\\
+\midrule
+Product & $\mu$ is a product law; depth $\lceil 6\sqrt2\pi^6d^6/(\varepsilon^3\delta^{5/2})\rceil$ for $\cF_d$, independent of masses, alphabets and $n$ & Lean (finite products)~\cite{NFrepo}; builds on~\cite{Tur26}\\
+Wyner & any $\mu$; $\mathrm{poly}(d,1/\varepsilon,1/\delta)\,(1+C_W(\mu))$ & paper~\cite{W1} with Lean core\\
+Marginal shadow & $\mu,\mu'$ agree on all marginals of order $\max(2d,d+q)$; the risks of depth-$q$ trees coincide & note, finite core in Lean\\
+Spectral shadow & $\mu\ll\rho$; risk changes by at most $\tfrac12\|\Pi_{\le K}(d\mu/d\rho-1)\|_{L^2(\rho)}$ & note\\
+Access coupling & coupling of $\mu$ with a reference $\rho$; Theorem~\ref{thm:slice} & note\\
+Binary row fibers & rows with bounded primitive XOR-fiber multiplicity & paper~\cite{W8} (Lean v4.0)\\
+Product mixtures & mixture of $M$ product laws; $\mathrm{polylog}(M)$ overhead & note\\
+Injective labels & random injection vs.\ i.i.d.\ labels; degree-$k$ error $\le\pi^2(k-1)^3/(6A)$ & note, after~\cite{Zha15}\\
+Generic & $\cQ_T$ only; $O(N^{1-1/(2T)})$ queries & \cite{AA15}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The lower measure: information, mean gaps and counting}\label{sec:info}
+
+Let $W$ be a finite random variable jointly distributed with $X\sim\nu$; we call $W$ a \emph{latent}.
+A function $h$ of $W$ with values in $[0,1]$ is \emph{$\eta$-realizable in $\cG$} if some $f\in\cG$
+has $\E(f(X)-h(W))^2\le\eta$. For $j\ge1$, the \emph{hereditary rate} $\rho_j(W)$ is the maximum of
+$I(W;X_i\mid X_A=a)$ over all coordinates $i$ and all partial assignments $a$ of positive mass on
+sets $A$ with $|A|\le j-1$. It depends only on the joint law of $(W,X)$.
+
+\begin{lemma}[Information rate]\label{lem:rate}
+Let $h$ be $\eta$-realizable in $\cG$, and let $f$ be a realizing target. If a tree of depth $q$
+achieves $\E(f-t)^2\le\tau$, then, in nats,
+\[
+\sum_{j=1}^{q}\rho_j(W)\;\ge\;2\Bigl(\Var h(W)-(\sqrt\tau+\sqrt\eta)^2\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+By Minkowski's inequality, $\E(h-t)^2\le(\sqrt\tau+\sqrt\eta)^2$. Since $t$ is a function of the
+transcript $Y$,
+\[
+\E(h-t)^2\ge\E\Var(h\mid Y)=\Var h-\Var\E[h\mid Y].
+\]
+For $h\in[0,1]$ we have $|\E[h\mid Y=y]-\E h|\le\TV(P_{W|Y=y},P_W)$. Pinsker's inequality then gives
+$\Var\E[h\mid Y]\le\tfrac12\E D(P_{W|Y}\|P_W)=\tfrac12 I(W;Y)$. Finally, the chain rule along the
+adaptive transcript gives $I(W;Y)=\sum_{j}\E\,I(W;X_{i_j}\mid Y_{<j})$, and each term is at most
+$\rho_j$.
+\end{proof}
+
+\begin{lemma}[Mean gap]\label{lem:gap}
+Let $W$ be uniform on $\{0,1\}$, and let $f\in\cG$ have mean gap
+$\Delta=\E[f\mid W=1]-\E[f\mid W=0]$. If a tree achieves $\E(f-t)^2\le\tau$, then
+$I(W;Y)\ge\tfrac12(\Delta-2\sqrt{2\tau})^2$ whenever $\Delta>2\sqrt{2\tau}$.
+\end{lemma}
+
+\begin{proof}
+Clip $t$ to $[0,1]$. Since each value of $W$ carries weight $\tfrac12$,
+$\E[(f-t)^2\mid W=w]\le 2\tau$, and so $\E[t\mid W=1]-\E[t\mid W=0]\ge\Delta-2\sqrt{2\tau}$. Because
+$t\in[0,1]$ is a function of $Y$, the left side is at most $\TV(P_{Y|1},P_{Y|0})$. By Pinsker's
+inequality and the concavity of the square root, this is at most
+$\sqrt{D_1/2}+\sqrt{D_0/2}\le\sqrt{D_1+D_0}=\sqrt{2I(W;Y)}$, where $D_w=D(P_{Y|w}\|P_Y)$.
+\end{proof}
+
+\begin{lemma}[Typical-history chain rule]\label{lem:typ}
+For each $j$, let $B_j$ be a set of partial assignments of size $j-1$, defined from $\nu$ alone. Let
+$\beta_j$ be the supremum, over all trees, of the probability that the length-$(j-1)$ transcript lies
+in $B_j$. Let $\rho_j^{B}$ be the hereditary rate restricted to histories outside $B_j$. Then every
+tree of depth $q$ satisfies $I(W;Y)\le\sum_{j\le q}\bigl(\rho^{B}_j+\beta_j\log|W|\bigr)$.
+\end{lemma}
+
+\begin{proof}
+In the chain rule, split each term on the event $Y_{<j}\in B_j$. On histories outside $B_j$ the term
+is at most $\rho_j^B$. On histories in $B_j$ it is at most $H(W\mid Y_{<j}=y)\le\log|W|$, and these
+histories have probability at most $\beta_j$.
+\end{proof}
+
+\begin{lemma}[Counting]\label{lem:count}
+Suppose $X$ is a function of $W$, and $W$ is uniform on a set of size $2^k$. Suppose every Boolean
+function of $W$ is $\eta$-realizable in $\cG$, and $(\sqrt\tau+\sqrt\eta)^2<1/16$. If every
+$f\in\cG$ admits a tree of depth $q$ with $\E(f-t)^2\le\tau$, then
+$\max_i|A_i|^{\,q}\ge 2^k/(8\ln(2|I|))$.
+\end{lemma}
+
+\begin{proof}
+Write $\alpha=\max_i|A_i|$. A depth-$q$ tree with Boolean leaves is determined by at most $\alpha^q$
+node labels and $\alpha^q$ leaf bits, so there are at most $(2|I|)^{\alpha^q}$ of them. For a fixed
+tree and a uniformly random Boolean $h$, Hoeffding's inequality gives error at most $1/4$ with
+probability at most $e^{-2^k/8}$.
+
+If $\alpha^q\ln(2|I|)<2^k/8$, a union bound yields an $h$ that every such tree errs on with
+probability greater than $1/4$. Rounding a real tree that approximates the realizing target gives a
+Boolean tree with error at most $4(\sqrt\tau+\sqrt\eta)^2<1/4$, a contradiction.
+\end{proof}
+
+\begin{definition}[Lower measure]
+$\kinfo(\nu,\cG,\varepsilon,\delta)$ is the largest $q$ such that, with $\tau=\varepsilon^2+\delta$,
+some latent $W$ and realizable $h$ make the conclusion of Lemma~\ref{lem:rate},
+Lemma~\ref{lem:gap} together with Lemma~\ref{lem:typ}, or Lemma~\ref{lem:count} impossible for every
+tree of depth less than $q$.
+\end{definition}
+
+\begin{theorem}\label{thm:infolb}
+$\kinfo(\nu,\cG,\varepsilon,\delta)\le\Obs_\cG(\nu;\varepsilon,\delta)$. Both $\kinfo$ and $\kcert$ are
+determined by $(\nu,\cG,\varepsilon,\delta)$; for $\kcert$ also by the mechanism family.
+\end{theorem}
+
+\begin{proof}
+Each lemma is a necessary condition on any tree achieving the error target (Remark~\ref{rem:err}).
+Realizability quantifies over $\cG$, not over a fixed target, and the rates depend only on the joint
+law of $(W,X)$.
+\end{proof}
+
+\section{Calibrations}\label{sec:cal}
+
+\subsection{Simon's hidden-shift source}
+Let $N=2^n$. Choose $s\in\F_2^n\setminus\{0\}$ uniformly, and label the $N/2$ pairs $\{x,x\oplus s\}$
+injectively from $[N]$. This gives a source $\nu_N$ on $[N]^{\F_2^n}$.
+
+\begin{proposition}[Simon rate]\label{prop:simonrate}
+With $W=s$, for $j-1\le\sqrt N$ and $N\ge 8$,
+\[
+\rho_j(s)\le\frac{(j-1)(\ln N+1)}{N-1-\binom{j-1}{2}}\le\frac{4(j-1)(\ln N+1)}{N}.
+\]
+\end{proposition}
+
+\begin{proof}
+Consider a history of $j-1$ distinct queried addresses. If it contains a collision, $s$ is
+determined, and the rate is $0$. Otherwise, all shifts consistent with the history have equal
+likelihood, so the posterior on $s$ is uniform on a set $S'$ with
+$|S'|\ge N-1-\binom{j-1}{2}$.
+
+Now query a new address $x$. A collision with some earlier query $x_a$ occurs with probability
+$p\le(j-1)/|S'|$, and it determines $s$. Without a collision, the label is uniform among the unused
+labels whatever $s$ is, so it carries no information beyond excluding the shifts $x\oplus x_a$.
+Hence the information gained is
+\[
+I = p\ln|S'|-(1-p)\ln(1-p)\le p(\ln N+1).
+\]
+For the second inequality, $j-1\le\sqrt N$ gives $\binom{j-1}{2}\le N/2$, so the denominator is at
+least $N/2-1\ge N/4$.
+\end{proof}
+
+\begin{theorem}[Simon, two-sided]\label{thm:simon}
+Let $T=n-1+c$, and let $\cG\supseteq\cQ_T$. Suppose $(\sqrt\tau+2^{-c})^2\le 0.04$, where
+$\tau=\varepsilon^2+\delta$, and $N\ge8$. Then
+\[
+\Obs_\cG(\nu_N;\varepsilon,\delta)\ \ge\ \sqrt{N/\bigl(5(\ln N+1)\bigr)}.
+\]
+Conversely, for $\cG=\cF_d$ and $N\ge\max(16,N_0)$ with $N_0=\mathrm{poly}(d,1/\varepsilon,1/\delta)$,
+\[
+\Obs_{\cF_d}(\nu_N;\varepsilon,\delta)\le 2^{\lceil n/2\rceil}+2^{\lfloor n/2\rfloor}+\mathrm{poly}(d,1/\varepsilon,1/\delta).
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bound.} Simon's algorithm with $T=n-1+c$ queries outputs $s$ with probability at least
+$1-2^{-c}$~\cite{Sim97}. Accepting if and only if the first output bit is~$1$ gives $f\in\cQ_T$ with
+$|f-s_1|\le 2^{-c}$ pointwise, so $h(s)=s_1$ is $4^{-c}$-realizable. Moreover,
+$\Var s_1=\tfrac{N/2}{N-1}\cdot\tfrac{N/2-1}{N-1}\ge 0.24$ for $N\ge8$.
+
+If $q\ge\sqrt N$ there is nothing to prove. Otherwise, Lemma~\ref{lem:rate} and
+Proposition~\ref{prop:simonrate} give $2q^2(\ln N+1)/N\ge 2(0.24-0.04)$, and hence
+$q^2\ge N/(5(\ln N+1))$.
+
+\emph{Upper bound.} Use rule (R) on the deterministic difference cover
+$\{(u,0)\}\cup\{(0,v)\}$, of size $2^{\lceil n/2\rceil}+2^{\lfloor n/2\rfloor}-1$. Its pairwise
+differences include every nonzero $s$, so every branch observes a collision and determines $s$.
+
+On each branch, rule (P) with $b=r=1$ represents the table by the labels of the unqueried
+$s$-pairs. Given the transcript, these labels form a uniformly random injection into the unused
+labels. For $N\ge16$ this alphabet has size $A\ge N-2\sqrt N\ge N/2$. A target in $\cF_d$ becomes a
+target in $\cF_d$ on the pair-labels. Apply the product mechanism to i.i.d.\ uniform labels with
+accuracy $\varepsilon_0=\varepsilon\sqrt\delta/2$ and failure probability $\delta_0=\varepsilon^2\delta/8$.
+This gives a tree of depth $q_0=\mathrm{poly}(d,1/\varepsilon,1/\delta)$, and, after clipping,
+$\E_U(f-t)^2\le\varepsilon_0^2+\delta_0=3\varepsilon^2\delta/8$ under i.i.d.\ labels.
+
+The squared error $(f-t)^2$ is a $[0,1]$-valued function of interaction degree at most
+$K=\max(2d,d+q_0)$. The injective-label mechanism therefore changes its mean by at most
+$\pi^2(K-1)^3/(6A)$, which is at most $\varepsilon^2\delta/16$ once $N\ge N_0$. Hence
+$\E_I(f-t)^2\le 7\varepsilon^2\delta/16$, and Markov's inequality gives
+$\Pr[|f-t|>\varepsilon]\le\delta$.
+\end{proof}
+
+\begin{remark}
+The lower bound recovers, up to a $\sqrt{\log N}$ factor, the classical $\Omega(\sqrt N)$ bound
+for Simon's problem~\cite{Sim97}, here as an instance of a general source-defined lemma. The upper
+bound is a paid-recovery composition~\cite{NFrepo}. It also resolves the concern that the acceptance
+probability may depend on unseen labels: after $s$ is known, those labels are near-i.i.d.\ at bounded
+degree.
+\end{remark}
+
+\subsection{Bernstein--Vazirani sources}
+
+\begin{theorem}\label{thm:bv}
+Let $s$ be uniform in $\F_2^k$, and observe $X_a=a\cdot s$ for all $a\in\F_2^k\setminus\{0\}$. Then
+$\Obs_\cG\le k$ for every class $\cG$. Moreover, for $\cG\supseteq\cQ_1$, $\varepsilon<1/2$ and $\delta\le1/4$,
+\[
+\Obs_\cG\ge k-\log_2(k+2)-3.
+\]
+\end{theorem}
+
+\begin{proof}
+For the upper bound, query a basis; this determines $s$.
+
+For the lower bound, one query of Bernstein--Vazirani recovers $s$ exactly~\cite{BV97}, so every
+Boolean $g(s)$ lies in $\cQ_1$. Each query is a linear form in $s$, so a depth-$q$ tree is an affine
+parity tree on $\F_2^k$, and there are at most $2^{(k+2)2^q}$ of them. For a fixed tree and a random
+$g$, Hoeffding's inequality gives error at most $1/4$ with probability at most $e^{-2^k/8}$. A union
+bound applies when $(k+2)2^q\ln 2<2^k/8$, which holds for $q\le k-\log_2(k+2)-3$.
+\end{proof}
+
+\subsection{Hamming slices}
+
+\begin{theorem}\label{thm:slice}
+Let $\nu$ be uniform on the weight-$w$ strings in $\{0,1\}^n$, and set $p=w/n$ and
+$a=\min(p,1-p)>0$. Define
+\[
+q_0=\left\lceil\frac{384\,\pi^6d^6}{\varepsilon^3\delta^{5/2}}\right\rceil,
+\qquad
+N_0=\frac{(q_0+\pi^2d^2/\varepsilon)^2}{a^2\delta^2}.
+\]
+Then $\Obs_{\cF_d}(\nu;\varepsilon,\delta)\le\max(q_0,N_0)$, which is $\mathrm{poly}(d,1/\varepsilon,1/\delta,1/a)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Coupling.} Draw $Y\sim\mu_p$, the $p$-biased product law, and let $v=|Y|$. If $v>w$, flip a
+uniformly random $(v-w)$-subset of the ones of $Y$; if $v<w$, flip a uniformly random $(w-v)$-subset
+of its zeros. Call the result $X$. The law of $X$ is exchangeable and supported on the slice, so it is
+$\nu$.
+
+\emph{Mismatch.} Given $Y=y$, the per-coordinate mismatch probability is
+$\eta_i(y)\le|v-w|/(an)$. Hence $\E\max_i\eta_i(Y)\le\E|V-pn|/(an)\le\sqrt{p(1-p)/n}/a$, where
+$V\sim\mathrm{Bin}(n,p)$.
+
+\emph{Reference tree.} The product mechanism at accuracy $\varepsilon/2$ and failure probability
+$\delta/2$ yields a tree for $\mu_p$ of depth $q_0$.
+
+\emph{Transfer.} Every $f\in\cF_d$ admits, at every point $y$, nonnegative weights $a_i(y)$ with
+$\sum_i a_i(y)\le\pi^2d^2/2$ and $|f(x)-f(y)|\le\sum_{i:x_i\ne y_i}a_i(y)$ (a fractional-certificate
+bound; Lean-certified in~\cite{NFrepo}). The tree's output on $X$ differs from its output on $Y$ only
+if some queried coordinate is flipped, which has probability at most $q_0\E\max_i\eta_i$. The target
+moves by more than $\varepsilon/2$ with probability at most
+$(\pi^2d^2/2)\E\max_i\eta_i/(\varepsilon/2)$. Hence the failure probability under $\nu$ is at most
+\[
+\frac\delta2+\Bigl(q_0+\frac{\pi^2d^2}{\varepsilon}\Bigr)\frac{\sqrt{p(1-p)}}{a\sqrt n}.
+\]
+This is at most $\delta$ when $n\ge N_0$, using $4p(1-p)\le1$. For $n<N_0$, query all $n$
+coordinates.
+\end{proof}
+
+\begin{remark}
+Polynomial simulability on slices also follows from~\cite{GMNR26} combined with the proofs of the
+Aaronson--Ambainis conjecture. The point here is that a two-line coupling, together with a
+mass-independent product simulator, places slices in the certificate calculus. The same recolouring
+coupling applies to multislices.
+\end{remark}
+
+\subsection{Forrelation}
+
+Let $W$ be uniform on $\{0,1\}$. When $W=1$, sample $(F,G)$ from the Gaussian-sign Forrelation law on
+$\{\pm1\}^{2N}$~\cite{AA15}; when $W=0$, sample it uniformly. The one-query Forrelation algorithm
+accepts with probability $(1+\Phi)/2$, and $\E[\Phi\mid W=1]\ge 2/\pi$ while $\E[\Phi\mid W=0]=0$.
+So Lemma~\ref{lem:gap} applies with $\Delta\ge1/\pi$.
+
+\begin{hypothesis}[Conditional bias]\label{hyp:forr}
+There are sets $B_j$ with $\sum_{j\le q}\beta_j=o(1)$ for $q=o(\sqrt N)$ such that, outside $B_j$, a
+newly queried coordinate's conditional law differs between $W=0$ and $W=1$ by bias
+$O(\sqrt{j\log N/N})$. Consequently $\rho^B_j=O(j\log N/N)$.
+\end{hypothesis}
+
+\begin{proposition}\label{prop:forr}
+Under Hypothesis~\ref{hyp:forr}, $\Obs_{\cQ_1}=\Omega(\sqrt{N/\log N})$ for fixed small $\varepsilon$
+and $\delta$, while $\Obs_{\cQ_1}=O(\sqrt N)$ by~\cite{AA15}.
+\end{proposition}
+
+\begin{proof}
+Lemmas~\ref{lem:gap} and~\ref{lem:typ} give $\Omega(1)\le O(q^2\log N/N)+o(1)$.
+\end{proof}
+
+Hypothesis~\ref{hyp:forr} is, as we understand it, the conditional-bias ingredient of the classical
+lower bound for Forrelation~\cite{AA15}. We have not verified it in the stated form, and we list it
+as an assumption.
+
+\subsection{Summary}
+Table~\ref{tab:cal} collects the calibrations.
+
+\begin{table}[ht]
+\small
+\caption{Calibrations of the two measures.}\label{tab:cal}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Source & $\kcert$ & $\kinfo$ & $\Obs$ & Status\\
+\midrule
+Product laws & $\mathrm{poly}$ & $\ge0$ & $\mathrm{poly}$ & proved~\cite{Tur26,NFrepo}\\
+Hamming slices & $\mathrm{poly}(\cdot,1/a)$ & --- & $\mathrm{poly}$ & Thm.~\ref{thm:slice}\\
+Duplicated / parity-type & $\mathrm{poly}$ (P), shadow & --- & $\mathrm{poly}$ & \cite{W1,NFrepo}\\
+Bernstein--Vazirani, dim.\ $k$ & $k$ & $k-O(\log k)$ & $\Theta(k)$ & Thm.~\ref{thm:bv}\\
+Simon, $N=2^n$ & $O(\sqrt N)$ & $\Omega(\sqrt{N/\log N})$ & $\Theta(\sqrt N)$ & Thm.~\ref{thm:simon}\\
+Forrelation & $O(\sqrt N)$ & $\Omega(\sqrt{N/\log N})$ & $\tilde\Theta(\sqrt N)$ & Hyp.~\ref{hyp:forr}\\
+Tensor characters, depth $L$ & $\mathrm{poly}(L)$ & --- & $\le\mathrm{poly}(L)$ & \cite{W8}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The certificate--information duality conjecture}\label{sec:conj}
+
+\begin{conjecture}[Certificate--information duality]\label{conj:ci}
+There exist a family $\cL$ of sound mechanisms, a polynomial $P$ and a constant $c$ such that, for
+every finite source $\nu$, every $d$ and every $\varepsilon,\delta\in(0,1)$,
+\[
+\kcert^{\cL}(\nu,\cF_d,\varepsilon,\delta)\ \le\ P(d,1/\varepsilon,1/\delta)\cdot
+\Bigl(1+\kinfo\bigl(\nu,\cF_d,\varepsilon',\delta'\bigr)\Bigr)^{c},
+\]
+where $\varepsilon'=\varepsilon/P(d,1/\varepsilon,1/\delta)$ and
+$\delta'=\delta/P(d,1/\varepsilon,1/\delta)$. The same is conjectured with $\cQ_T$ in place of
+$\cF_{2T}$.
+\end{conjecture}
+
+By Theorems~\ref{thm:sound} and~\ref{thm:infolb}, the conjecture is equivalent to the statement that
+both measures equal $\Obs$ up to polynomial factors. Two kinds of counterexample are possible:
+\begin{itemize}
+\item an \emph{easy source without a cheap certificate}, which would call for a new mechanism;
+\item a \emph{hard source without an information or counting witness}, which would call for a new
+lower-bound principle.
+\end{itemize}
+Each family in Table~\ref{tab:cal} rules out a specific instance of one kind.
+
+\begin{remark}[Consequences]
+Distributional quantum query complexity has its own characterization~\cite{BDE26}. A proof of the
+$\cQ_T$ version of Conjecture~\ref{conj:ci} would make the classical side of distributional quantum
+advantage computable from source-defined structure. This bears on the ``speedups require
+structure'' question~\cite{AA14} for arbitrary input distributions.
+\end{remark}
+
+\section{Related work}
+
+\emph{Uniform and product inputs.} The Aaronson--Ambainis conjecture~\cite{AA14} was proved
+in~\cite{Tur26}; see also the exposition~\cite{BDST26exp} and the completion-framework
+proof~\cite{HMP26}. Distributional variants for biased products and slices are equivalent~\cite{GMNR26}.
+Parallel algorithms admit simulation on most inputs~\cite{BDST26par}.
+
+\emph{Promises.} The completion framework of~\cite{HKMP26} characterizes, for partial functions in the
+worst case over a promise set, when deterministic and quantum query complexities are polynomially
+related, using promise-aware measures and completions. Conjecture~\ref{conj:ci} is a distributional,
+cost-valued counterpart for arbitrary finite sources. A source's support is a promise, but its weights
+carry additional structure: the hardness in Simon's and Forrelation sources is of information-rate
+type, which certificate-type measures do not capture.
+
+\emph{Correlated sources.} The NIGHTFALL program~\cite{W1,W8,NFrepo} developed several of the
+mechanisms in Table~\ref{tab:mech}. These include Wyner-information simulation, query-local
+representations, marginal and spectral risk transfer, and fiber-multiplicity simulation for binary row
+sources.
+
+\emph{Techniques.} The lower-bound lemmas use Pinsker's inequality, the chain rule and counting. The
+Fourier-$\ell_1$ principle for hardness is classical; see~\cite{Nest16} for a quantum-simulation
+perspective. We claim the formulation of these tools as source-defined measures, not the tools
+themselves.
+
+\section{Open problems}
+\begin{enumerate}
+\item Prove or refute Conjecture~\ref{conj:ci}. A first test is the published Wyner-sharp Forrelation
+  family of~\cite{W1}, on which $\Obs=\Theta(C_W)$. Does Lemma~\ref{lem:gap}, with typical histories,
+  reach $\Omega(C_W)$ there?
+\item Verify Hypothesis~\ref{hyp:forr}, ideally as a special case of a general correlation-decay rate
+  lemma derived from structural properties of $\nu$.
+\item Determine whether the rank-paid simulation of affine-code mixtures~\cite{W6} admits a cheap
+  certificate after restriction to its deletion set.
+\item Stratify the conjecture by the number of adaptive rounds, using~\cite{BDST26par}.
+\end{enumerate}
+
+\appendix
+\section{Exact check of the slice coupling}\label{app:check}
+The script \texttt{check\_slice\_coupling.py}, in the directory\\
+\path{research/nightfall/observation-unification} of~\cite{NFrepo},\\ enumerates all $y\in\{0,1\}^n$ and all flip
+subsets in rational arithmetic, for every $2\le n\le12$ and $0<w<n$. It verifies three facts: the
+coupled $X$ is exactly uniform on the slice; the pointwise bound $\max_i\eta_i(y)\le|v-w|/(an)$
+holds; and $\E\max_i\eta_i(Y)\le\sqrt{p(1-p)/n}/a$.
+
+\begin{thebibliography}{99}
+\bibitem{AA14} S.~Aaronson and A.~Ambainis, \emph{The need for structure in quantum speedups},
+Theory of Computing \textbf{10} (2014), 133--166. arXiv:0911.0996.
+\bibitem{AA15} S.~Aaronson and A.~Ambainis, \emph{Forrelation: a problem that optimally separates
+quantum from classical computing}, STOC 2015. arXiv:1411.5729.
+\bibitem{BBCMW01} R.~Beals, H.~Buhrman, R.~Cleve, M.~Mosca and R.~de~Wolf, \emph{Quantum lower
+bounds by polynomials}, J.~ACM \textbf{48} (2001), 778--797.
+\bibitem{BDE26} S.~Ben-David and M.~H.~Ebtehaj, \emph{Distributional quantum query complexity},
+arXiv:2610.06835 (2026).
+\bibitem{BDST26exp} G.~Blanc, J.~Docter, C.~Strassle and L.-Y.~Tan, \emph{Proof of the
+Aaronson--Ambainis conjecture: an exposition}, arXiv:2611.11626 (2026).
+\bibitem{BDST26par} G.~Blanc, J.~Docter, C.~Strassle and L.-Y.~Tan, \emph{Quantum speedups require
+structure or depth}, arXiv:2608.19158 (2026).
+\bibitem{BV97} E.~Bernstein and U.~Vazirani, \emph{Quantum complexity theory}, SIAM J.\ Comput.\
+\textbf{26} (1997), 1411--1473.
+\bibitem{GMNR26} U.~Girish, S.~Mittal, B.~Nehoran and R.~Raz, \emph{Distributional variants of the
+Aaronson--Ambainis conjecture}, arXiv:2609.35327 (2026).
+\bibitem{HKMP26} T.~Huffstutler, U.~Kapshikar, D.~Miloschewsky and S.~Podder, \emph{From promises to
+totality: a framework for ruling out quantum speedups}, MFCS 2026; arXiv:2603.29256.
+\bibitem{HMP26} T.~Huffstutler, D.~Miloschewsky and S.~Podder, \emph{A short proof of the
+Aaronson--Ambainis conjecture via the completion framework}, arXiv:2611.12795 (2026).
+\bibitem{Nest16} \emph{Fourier 1-norm and quantum speed-up}, arXiv:1612.08070.
+\bibitem{Sim97} D.~R.~Simon, \emph{On the power of quantum computation}, SIAM J.\ Comput.\
+\textbf{26} (1997), 1474--1483.
+\bibitem{Tur26} D.~Turturean, \emph{A proof of the Aaronson--Ambainis conjecture}, arXiv:2611.09773
+(2026).
+\bibitem{Zha15} M.~Zhandry, \emph{A note on the quantum collision and set equality problems},
+Quantum Inf.\ Comput.\ \textbf{15} (2015).
+\bibitem{W1} D.~J.~Wright, \emph{Dimension-free classical simulation under correlated inputs: Wyner
+common-information bounds and query-local representations}, Zenodo (2026),
+doi:10.5281/zenodo.24511398.
+\bibitem{W6} D.~J.~Wright, \emph{Localized structural information and adaptive spectral restoration},
+Zenodo (2026), doi:10.5281/zenodo.24671292.
+\bibitem{W8} D.~J.~Wright, \emph{Nonadaptive classical simulation of tensor-character oracles via
+nullity spectral projection}, Zenodo (2026), doi:10.5281/zenodo.24704392.
+\bibitem{NFrepo} NIGHTFALL research repository, technical notes under
+\path{research/nightfall/}; the notes used here are listed in
+\path{research/nightfall/observation-unification/MEASURE.md}, \S9.
+\url{https://github.com/d3lefts/d3lefts}.
+\end{thebibliography}
+
+\end{document}
