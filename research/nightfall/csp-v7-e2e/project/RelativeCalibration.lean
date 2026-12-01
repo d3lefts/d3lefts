@@ -146,11 +146,23 @@ theorem sharp_error (B : E →ₗ[ℝ] F) (c u : E) (ε : ℝ) (he : 0 ≤ ε)
     have m := abs_le.mp hminus
     linarith [p.1, m.2]
 
+/-- Order-theoretic minimax endpoint: the least attainable uniform error
+over all functions on the observation space, not merely linear estimators. -/
+theorem least_uniform_error (B : E →ₗ[ℝ] F) (c u : E) (ε : ℝ) (he : 0 ≤ ε)
+    (hu : B.adjoint (B u) = c) :
+    IsLeast {R : ℝ | ∃ g : F → ℝ, UniformError B c ε R g} (ε*‖B u‖) := by
+  obtain ⟨hupper, hlower⟩ := sharp_error B c u ε he hu
+  refine ⟨⟨fun y => inner ℝ y (B u), hupper⟩, ?_⟩
+  intro R hR
+  obtain ⟨g, hg⟩ := hR
+  exact hlower g R hg
+
 /-- A nonzero component total gives infinite worst-case error, already at zero noise. -/
 theorem unbounded_error (B : E →ₗ[ℝ] F) (c : E) (ε : ℝ) (he : 0 ≤ ε)
     (hc : ¬ Balanced B c) (g : F → ℝ) (R : ℝ) :
     ∃ a : E, R < |g (B a) - inner ℝ a c| := by
   classical
+  unfold Balanced at hc
   push_neg at hc
   obtain ⟨v, hv, hvc⟩ := hc
   let t : ℝ := (|g 0| + |R| + 1) / inner ℝ v c
@@ -263,8 +275,9 @@ theorem ground_injective (tail head : I → V) (root : V → V)
   rw [ha,hb,sub_self] at hv
   exact sub_eq_zero.mp hv
 
-def ComponentSums (root : V → V) (c : Vec V) : Prop :=
-  ∀ r : V, (∑ v : V, if root v = r then c v else 0) = 0
+def ComponentSums (root : V → V) (c : Vec V) : Prop := by
+  classical
+  exact ∀ r : V, (∑ v : V, if root v = r then c v else 0) = 0
 
 private theorem vec_inner (a c : Vec V) :
     inner ℝ a c = ∑ v : V, a v*c v := by
@@ -326,6 +339,22 @@ theorem relative_area_minimax (tail head : I → V) (root : V → V)
     exact ⟨u, hu, sharp_error _ _ _ ε he hu⟩
   · intro h g R
     exact unbounded_error _ _ ε he (fun hb => h (hc.mpr hb)) g R
+
+/-- Printed pseudoinverse endpoint for any P satisfying the relevant
+Moore–Penrose equations. No pseudoinverse properties are assumed of B itself. -/
+theorem relative_area_minimax_mp (tail head : I → V) (root : V → V)
+    (hid : ∀ v, root (root v) = root v)
+    (hroot : ∀ i, root (head i) = root (tail i))
+    (hpath : ∀ v, Reach tail head (root v) v)
+    (c : Vec V) (ε : ℝ) (he : 0 ≤ ε) (hc : ComponentSums root c)
+    (P : Vec I →ₗ[ℝ] Vec V)
+    (hBPB : ∀ a, incidence tail head (P (incidence tail head a)) = incidence tail head a)
+    (hself : ((incidence tail head).comp P).adjoint = (incidence tail head).comp P) :
+    IsLeast {R : ℝ | ∃ g : Vec I → ℝ, UniformError (incidence tail head) c ε R g}
+      (ε*‖P.adjoint c‖) := by
+  obtain ⟨u, hu, _⟩ := (relative_area_minimax tail head root hid hroot hpath c ε he).2.1 hc
+  rw [pseudoinverse_identification (incidence tail head) P c (u : Vec V) hu hBPB hself]
+  exact least_uniform_error _ _ _ ε he hu
 
 end Graph
 end
