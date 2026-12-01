@@ -261,7 +261,8 @@ theorem full_pure_fiber_lower (k0 k1 : K) (hne : k0≠k1) (d : ℕ)
       rw [splitSupport_card,(Finset.mem_powersetCard.mp hS).2]
       omega
     unfold primitiveFiber
-    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+    rw [Finset.mem_filter]
+    exact ⟨Finset.mem_univ _,
       splitSupport_primitive k0 k1 hne S,hcard,
       splitSupport_frequency k0 k1 hne S⟩
   · intro S _ T _ he
