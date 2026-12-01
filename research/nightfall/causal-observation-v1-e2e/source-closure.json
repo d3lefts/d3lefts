@@ -664,13 +664,56 @@
         "Mathlib"
       ],
       "source": "research/nightfall/formalization/product_space/Route1FiniteMaxCoupling.lean"
+    },
+    "AaronsonAmbainis.DetBij.Basic": {
+      "sha": "363ca819564e27a79cbbc0b30b924425ac7e3ec5",
+      "imports": [
+        "AaronsonAmbainis.DetDefs"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/DetBij/Basic.lean"
+    },
+    "AaronsonAmbainis.Row.Chi": {
+      "sha": "d756eef4e84ef5ca6ed8794bb3c75a6a918f130e",
+      "imports": [
+        "AaronsonAmbainis.RowDefs"
+      ],
+      "source": "research/nightfall/formalization/vendor/aaronson_ambainis/AaronsonAmbainis/Row/Chi.lean"
+    },
+    "ProductInfluence": {
+      "sha": "70f69d8caebfaef40efdf16bab63f223753c190f",
+      "imports": [
+        "ProductSpaceTwoSidedBridge",
+        "ProductRowBound",
+        "AaronsonAmbainis.Level.Integral",
+        "AaronsonAmbainis.TwoSided.CauchySchwarz"
+      ],
+      "source": "research/nightfall/formalization/product_space/ProductInfluence.lean"
+    },
+    "ActualSourceQ223802Local": {
+      "sha": "831f7b3c0555a08eaf65cb0a5899704dc1028df8",
+      "imports": [
+        "ActualSourceQ2128Terminal",
+        "ShiftedC23802Scalar"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceQ223802Local.lean"
+    },
+    "ActualSourceIntegratedSharp": {
+      "sha": "ab93a82535a325851188f0f01c6a98450a41ff5d",
+      "imports": [
+        "ActualSourceIntegratedSections",
+        "ActualSourceDegreeTwoSections",
+        "ActualSourceSectionBudgetSharp"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceIntegratedSharp.lean"
     }
   },
   "unresolved": [
-    "AaronsonAmbainis.DetBij.Basic",
-    "AaronsonAmbainis.Row.Chi",
-    "ProductInfluence",
-    "ActualSourceQ223802Local",
-    "ActualSourceIntegratedSharp"
+    "AaronsonAmbainis.Level.Integral",
+    "AaronsonAmbainis.TwoSided.CauchySchwarz",
+    "ActualSourceQ2128Terminal",
+    "ShiftedC23802Scalar",
+    "ActualSourceIntegratedSections",
+    "ActualSourceDegreeTwoSections",
+    "ActualSourceSectionBudgetSharp"
   ]
 }
