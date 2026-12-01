@@ -832,25 +832,133 @@
         "QuadraticRealizedRangeBudget"
       ],
       "source": "research/nightfall/formalization/observability/QuadraticSectionSharp.lean"
+    },
+    "ShiftedC23802Bernstein": {
+      "sha": "bfdb5236ac512e813d291e4f59dd10344ff08d98",
+      "imports": [
+        "Mathlib"
+      ],
+      "source": "research/nightfall/formalization/observability/ShiftedC23802Bernstein.lean"
+    },
+    "ActualSourceQ2625Cubic": {
+      "sha": "5cee37be225b387ee937db7239025b1c8f5f144f",
+      "imports": [
+        "ActualSourceOwnedFourthClosure",
+        "Q2625GoldenTrade",
+        "Q2625ScalarEnvelope"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceQ2625Cubic.lean"
+    },
+    "ActualSourceQ2CoupledTerminalGate": {
+      "sha": "af4517c080853513c45d1f5ebc2f35081cf27758",
+      "imports": [
+        "ActualSourceOwnedFirstMomentCap",
+        "ActualSourceQ2CoupledScalarClosure",
+        "ActualSourceQ2CompositionGate"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceQ2CoupledTerminalGate.lean"
+    },
+    "ActualSourceQ2SharpAdditiveFinal": {
+      "sha": "947cde7b310232e421b92cc987bbe23299be7c0c",
+      "imports": [
+        "ActualSourceQ2SharpAdditiveSource"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceQ2SharpAdditiveFinal.lean"
+    },
+    "ActualSourceQ2EnergyDualSource": {
+      "sha": "86c52abfab006998897d74c69e25555702c849c7",
+      "imports": [
+        "ActualSourceOwnedFirstMomentCap",
+        "ActualSourceOwnedInfluence",
+        "ActualSourcePairEnergyBridge"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceQ2EnergyDualSource.lean"
+    },
+    "Q2589ScalarSite": {
+      "sha": "9df02e0cdf48179ec35d1c073d7b3c7c2b4e96e0",
+      "imports": [
+        "Q2625GoldenTrade"
+      ],
+      "source": "research/nightfall/formalization/observability/Q2589ScalarSite.lean"
+    },
+    "Q2FlexibleSectionScalar": {
+      "sha": "4a0bdd92f9dd96f7b24a0a150f6b4d8563f6c361",
+      "imports": [
+        "Q2625ScalarEnvelope"
+      ],
+      "source": "research/nightfall/formalization/observability/Q2FlexibleSectionScalar.lean"
+    },
+    "ActualSourceIntegratedFive": {
+      "sha": "5d336f6ac5bc7ea06d1b5f61eb7690c584538755",
+      "imports": [
+        "ActualSourceIntegratedSections",
+        "ActualSourceDegreeTwoSections",
+        "ActualSourceSectionBudgetFive"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceIntegratedFive.lean"
+    },
+    "ShiftedOwnerScalar": {
+      "sha": "84bf1482cf8a1a249b99822e5ef3b62d2189d858",
+      "imports": [
+        "Mathlib"
+      ],
+      "source": "research/nightfall/formalization/observability/ShiftedOwnerScalar.lean"
+    },
+    "ShiftedHilbertTwoIncrement": {
+      "sha": "20ab257715266898c0f237279c065f93a6cb84fe",
+      "imports": [
+        "ShiftedHilbertOddTerm"
+      ],
+      "source": "research/nightfall/formalization/q2_shifted/ShiftedHilbertTwoIncrement.lean"
+    },
+    "ActualSourceOwnedProjectedMomentJensen": {
+      "sha": "98e7b2d29b19b1ab0fe2c75d3815aefb981e2d19",
+      "imports": [
+        "ActualSourceOwnedSectionNorm",
+        "ActualSourceProjectedPairJensen"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualSourceOwnedProjectedMomentJensen.lean"
+    },
+    "HilbertManyIncrementMoment": {
+      "sha": "2f4b957c0358c026b01cc7161e4f85b634393214",
+      "imports": [
+        "HilbertTwoIncrementMoment"
+      ],
+      "source": "research/nightfall/formalization/observability/HilbertManyIncrementMoment.lean"
+    },
+    "QuadraticEndpointInterpolation": {
+      "sha": "610fbfbe1c785d795051b8c27f93cbab719c3457",
+      "imports": [
+        "Mathlib"
+      ],
+      "source": "research/nightfall/formalization/observability/QuadraticEndpointInterpolation.lean"
+    },
+    "ActualProductSoftNoise": {
+      "sha": "113f90fc03e8db5ed716dfa098ddfcbb02d3974b",
+      "imports": [
+        "ActualProductHilbertJensen"
+      ],
+      "source": "research/nightfall/formalization/observability/ActualProductSoftNoise.lean"
     }
   },
   "unresolved": [
-    "ShiftedC23802Bernstein",
-    "ActualSourceQ2625Cubic",
-    "ActualSourceQ2CoupledTerminalGate",
-    "ActualSourceQ2SharpAdditiveFinal",
-    "ActualSourceQ2EnergyDualSource",
-    "Q2589ScalarSite",
-    "Q2FlexibleSectionScalar",
-    "ActualSourceIntegratedFive",
-    "ShiftedOwnerScalar",
-    "ShiftedHilbertTwoIncrement",
-    "ActualSourceOwnedProjectedMomentJensen",
-    "HilbertManyIncrementMoment",
-    "QuadraticEndpointInterpolation",
-    "ActualProductSoftNoise",
     "QuadraticRealizedRangeBudget",
-    "QuadraticBernoulliSharp"
+    "QuadraticBernoulliSharp",
+    "ActualSourceOwnedFourthClosure",
+    "Q2625GoldenTrade",
+    "Q2625ScalarEnvelope",
+    "ActualSourceOwnedFirstMomentCap",
+    "ActualSourceQ2CoupledScalarClosure",
+    "ActualSourceQ2CompositionGate",
+    "ActualSourceQ2SharpAdditiveSource",
+    "ActualSourceOwnedInfluence",
+    "ActualSourcePairEnergyBridge",
+    "ActualSourceSectionBudgetFive",
+    "ShiftedHilbertOddTerm",
+    "ActualSourceOwnedSectionNorm",
+    "ActualSourceProjectedPairJensen",
+    "HilbertTwoIncrementMoment",
+    "ActualProductHilbertJensen"
   ],
   "source_roots": {
     "ActualESGreedyOwnership": "research/nightfall/formalization/observability",
