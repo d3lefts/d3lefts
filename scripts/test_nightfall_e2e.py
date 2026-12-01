@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 import nightfall_e2e as e
-from nightfall_source_replay import dependency_order, repair_marked_proofs
+from nightfall_source_replay import dependency_order, resolve_dependencies, repair_marked_proofs
 
 U = {"id": "wave-1", "directory": "research/nightfall/unit", "declarations": ["Example.theorem"], "inputs": ["lean-toolchain"]}
 D = {"schema": "nightfall-e2e/v1", "manuscript": "example", "units": [U]}
@@ -553,14 +553,68 @@ class ControllerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "Core.lean").write_text("import Mathlib\n")
+            pinned = root / "pinned"
+            pinned.mkdir()
+            (pinned / "Mathlib.olean").touch()
             (root / "Middle.lean").write_text("import Core\n")
             (root / "Terminal.lean").write_text("/- /- nested -/\nimport Ghost\n-/\nimport Middle\n-- import Ghost\n")
             (root / "Ghost.lean").write_text("import Terminal\n")
-            self.assertEqual(dependency_order(root, ["Terminal", "Core"]),
+            self.assertEqual(dependency_order(root, ["Terminal", "Core"], external=[pinned]),
                              ["Core", "Middle", "Terminal"])
             (root / "Core.lean").write_text("import Terminal\n")
             with self.assertRaisesRegex(ValueError, "Cyclic"):
                 dependency_order(root, ["Terminal"])
+
+    def test_shared_resolver_reproduces_vendor_import_failure_and_fix(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            project, shared, vendor, pinned = [root / n for n in ("project", "shared", "vendor", "pinned")]
+            for p in (project, shared, vendor / "AaronsonAmbainis", pinned):
+                p.mkdir(parents=True)
+            (project / "Main.lean").write_text("import ProductSpaceTwoSidedBridge\n")
+            (shared / "ProductSpaceTwoSidedBridge.lean").write_text("import AaronsonAmbainis.DetTheorem\n")
+            (vendor / "AaronsonAmbainis/DetTheorem.lean").write_text("import Mathlib\n")
+            (pinned / "Mathlib.olean").touch()
+            with self.assertRaisesRegex(FileNotFoundError, "Main -> ProductSpaceTwoSidedBridge -> AaronsonAmbainis.DetTheorem"):
+                resolve_dependencies(project, ["Main"], [shared], [pinned])
+            order, sources, objects, edges = resolve_dependencies(project, ["Main"], [shared, vendor], [pinned])
+            self.assertEqual(order, ["AaronsonAmbainis.DetTheorem", "ProductSpaceTwoSidedBridge", "Main"])
+            self.assertEqual(sources["AaronsonAmbainis.DetTheorem"], vendor / "AaronsonAmbainis/DetTheorem.lean")
+            self.assertEqual(objects, {"Mathlib": pinned / "Mathlib.olean"})
+            self.assertEqual(edges["Main"], ["ProductSpaceTwoSidedBridge"])
+
+    def test_shared_resolver_fails_closed_on_conflicts_missing_and_shadow(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            project, a, b, pinned = [root / n for n in ("project", "a", "b", "pinned")]
+            for p in (project, a, b, pinned):
+                p.mkdir()
+            (project / "Main.lean").write_text("import Dep\n")
+            (a / "Dep.lean").write_text("import Missing\n")
+            (b / "Dep.lean").write_text("import Different\n")
+            with self.assertRaisesRegex(ValueError, "Ambiguous Lean import Dep"):
+                resolve_dependencies(project, ["Main"], [a,b], [pinned])
+            with self.assertRaisesRegex(FileNotFoundError, "Main -> Dep -> Missing"):
+                resolve_dependencies(project, ["Main"], [a], [pinned])
+            (pinned / "Missing.olean").touch()
+            self.assertEqual(dependency_order(project, ["Main"], [a], [pinned]), ["Dep","Main"])
+            (project / "Dep.lean").write_text("import Main\n")
+            with self.assertRaisesRegex(ValueError, "Cyclic"):
+                resolve_dependencies(project, ["Main"], [a,b], [pinned])
+            (project / "Dep.lean").write_text("")
+            self.assertEqual(resolve_dependencies(project, ["Main"], [a,b], [pinned])[1]["Dep"], project / "Dep.lean")
+            (pinned / "Dep.olean").touch()
+            with self.assertRaisesRegex(ValueError, "shadows pinned"):
+                resolve_dependencies(project, ["Main"], [a,b], [pinned])
+            with self.assertRaisesRegex(FileNotFoundError, "Missing Lean root"):
+                resolve_dependencies(project, ["Absent"], [a,b], [pinned])
+
+    def test_source_only_receipt_fingerprints_fallback_roots(self):
+        unit = dict(U, modules=["Main"])
+        paths = e.inputs(unit, e.WORKFLOW)
+        self.assertIn("research/nightfall/formalization/product_space", paths)
+        self.assertIn("research/nightfall/formalization/vendor", paths)
+        self.assertNotIn("research/nightfall/formalization/vendor", e.inputs(U, e.WORKFLOW))
 
     def test_direct_manuscript_intake_needs_no_duplicate_manifest(self):
         import json
