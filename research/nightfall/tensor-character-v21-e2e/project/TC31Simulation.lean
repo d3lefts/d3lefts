@@ -65,13 +65,13 @@ theorem markov_finite {X : Type*} [Fintype X] (f : X → ℝ)
       _≤∑ x ∈ B,f x^2 := hsum
       _≤∑ x,f x^2 := hsub
       _≤_ := by linarith only [h,show (Fintype.card X:ℝ)*(ε^2*δ)=(δ*Fintype.card X)*ε^2 by ring]
-  exact (mul_le_mul_right₀ (sq_pos_of_pos hε)).mp he
+  exact le_of_mul_le_mul_right he (sq_pos_of_pos hε)
 
 theorem actual_general_simulation (g : I → P → F2) (d : ℕ) (hd : 1≤d)
     (Kf : ℕ) (hKf : 1≤Kf) (hfib : ∀ z,(primitiveFiber g d z).card≤Kf)
     (c : Coeff I) (hc : Degree c d) (hbd : Bounded c 1)
     (ε δ : ℝ) (hε : 0<ε) (hδ : 0<δ) :
-    ∃ J : Finset I, J.card≤min (Fintype.card I)
+    ∃ J : Finset I, J.card ≤ min (Fintype.card I)
       ⌊(Kf:ℝ)*(2*(d:ℝ)^2*3^(d-1)*W31 d)^2/(ε^2*δ)⌋₊ ∧
       ∃ F : (J → Bool) → ℝ,
         ((univ.filter (fun s : P → F2 =>
@@ -96,7 +96,7 @@ theorem actual_general_simulation (g : I → P → F2) (d : ℕ) (hd : 1≤d)
 theorem actual_simulation_maximum (g : I → P → F2) (d : ℕ) (hd : 1≤d)
     (c : Coeff I) (hc : Degree c d) (hbd : Bounded c 1)
     (ε δ : ℝ) (hε : 0<ε) (hδ : 0<δ) :
-    ∃ J : Finset I, J.card≤min (Fintype.card I)
+    ∃ J : Finset I, J.card ≤ min (Fintype.card I)
       ⌊(fiberMaximum g d:ℝ)*(2*(d:ℝ)^2*3^(d-1)*W31 d)^2/(ε^2*δ)⌋₊ ∧
       ∃ F : (J → Bool) → ℝ,
         ((univ.filter (fun s : P → F2 =>
@@ -108,7 +108,7 @@ theorem actual_simulation_maximum (g : I → P → F2) (d : ℕ) (hd : 1≤d)
 theorem actual_risk_maximum (g : I → P → F2) (d : ℕ) (hd : 1≤d)
     (c : Coeff I) (hc : Degree c d) (hbd : Bounded c 1)
     (r : ℝ) (hr : 0<r) :
-    ∃ J : Finset I, J.card≤min (Fintype.card I)
+    ∃ J : Finset I, J.card ≤ min (Fintype.card I)
       ⌊(fiberMaximum g d:ℝ)*(2*(d:ℝ)^2*3^(d-1)*W31 d)^2/r⌋₊ ∧
       ∃ a : Coeff I, Degree a d ∧ Bounded a (W31 d) ∧
         (∀ x y : I → Bool,(∀ i∈J,x i=y i) → ambientEval x a=ambientEval y a) ∧
@@ -122,7 +122,7 @@ theorem actual_acceptance_clipped (g : I → P → F2) (d : ℕ) (hd : 1≤d)
     (c : Coeff I) (hc : Degree c d)
     (hbd : ∀ x,0≤ambientEval x c ∧ ambientEval x c≤1)
     (ε δ : ℝ) (hε : 0<ε) (hδ : 0<δ) :
-    ∃ J : Finset I, J.card≤min (Fintype.card I)
+    ∃ J : Finset I, J.card ≤ min (Fintype.card I)
       ⌊(Kf:ℝ)*(2*(d:ℝ)^2*3^(d-1)*W31 d)^2/(ε^2*δ)⌋₊ ∧
       ∃ F : (J → Bool) → ℝ,(∀ y,0≤F y ∧ F y≤1) ∧
         ((univ.filter (fun s : P → F2 =>
@@ -156,7 +156,7 @@ theorem actual_tensor_simulation {K : Type*} [Fintype K] [DecidableEq K]
     (hK : 1≤Fintype.card K) (d : ℕ) (hd : 1≤d)
     (c : Coeff I) (hc : Degree c d) (hbd : Bounded c 1)
     (ε δ : ℝ) (hε : 0<ε) (hδ : 0<δ) :
-    ∃ J : Finset I, J.card≤min (Fintype.card I)
+    ∃ J : Finset I, J.card ≤ min (Fintype.card I)
       ⌊(B31 L (Qn K) d:ℝ)*(2*(d:ℝ)^2*3^(d-1)*W31 d)^2/(ε^2*δ)⌋₊ ∧
       ∃ F : (J → Bool) → ℝ,
         ((univ.filter (fun s : Coord K L → F2 =>
