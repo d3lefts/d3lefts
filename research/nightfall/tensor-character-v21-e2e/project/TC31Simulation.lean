@@ -20,21 +20,24 @@ variable {I P : Type*} [Fintype I] [DecidableEq I] [Fintype P] [DecidableEq P]
 def fiberMaximum (g : I → P → F2) (d : ℕ) : ℕ :=
   univ.sup (fun z : P → F2 => (primitiveFiber g d z).card)
 
-theorem fiberMaximum_ge_one (g : I → P → F2) (d : ℕ) :
-    1≤fiberMaximum g d := by
-  classical
-  have h : (∅ : Finset I) ∈ primitiveFiber g d 0 := by
-    apply Finset.mem_filter.mpr
-    refine ⟨Finset.mem_univ _,?_,by simp,by simp⟩
-    intro C hC hn
-    have he : C=∅ := Finset.subset_empty.mp hC
-    exact False.elim (hn.ne_empty he)
-  exact (Finset.card_pos.mpr ⟨∅,h⟩).trans
-    (Finset.le_sup (s := (univ : Finset (P → F2))) (f := fun z => (primitiveFiber g d z).card) (Finset.mem_univ 0))
-
 theorem fiber_le_maximum (g : I → P → F2) (d : ℕ) (z : P → F2) :
-    (primitiveFiber g d z).card≤fiberMaximum g d :=
-  Finset.le_sup (Finset.mem_univ z)
+    (primitiveFiber g d z).card ≤ fiberMaximum g d :=
+  Finset.le_sup (f := fun z => (primitiveFiber g d z).card) (Finset.mem_univ z)
+
+theorem fiberMaximum_ge_one (g : I → P → F2) (d : ℕ) :
+    1 ≤ fiberMaximum g d := by
+  have hm : (∅ : Finset I) ∈ (univ : Finset (Finset I)).filter
+      (fun U => Nightfall.TensorCharacterV12.Wave6.Primitive g U ∧ U.card ≤ d ∧
+        (∑ i ∈ U, g i) = 0) := by
+    apply Finset.mem_filter.mpr
+    refine ⟨Finset.mem_univ _, ?_, by simp, by simp⟩
+    intro C hC hn
+    have he : C = ∅ := Finset.subset_empty.mp hC
+    exact False.elim (hn.ne_empty he)
+  have h : (∅ : Finset I) ∈ primitiveFiber g d 0 := by
+    unfold primitiveFiber
+    convert hm
+  exact Nat.lt_of_lt_of_le (Finset.card_pos.mpr ⟨∅, h⟩) (fiber_le_maximum g d 0)
 
 end FiberMaximum
 
@@ -43,9 +46,9 @@ variable {I P : Type*} [Fintype I] [LinearOrder I] [Fintype P] [DecidableEq P]
 theorem markov_finite {X : Type*} [Fintype X] (f : X → ℝ)
     (ε δ : ℝ) (hε : 0<ε)
     (h : ∑ x,f x^2 ≤ (Fintype.card X:ℝ)*(ε^2*δ)) :
-    ((univ.filter (fun x => ε<|f x|)).card:ℝ)≤δ*Fintype.card X := by
+    ((univ.filter (fun x => ε < |f x|)).card:ℝ)≤δ*Fintype.card X := by
   classical
-  let B := univ.filter (fun x => ε<|f x|)
+  let B := univ.filter (fun x => ε < |f x|)
   have hsum : (B.card:ℝ)*ε^2≤∑ x ∈ B,f x^2 := by
     calc
       _ = ∑ _x ∈ B,ε^2 := by simp
@@ -72,7 +75,7 @@ theorem actual_general_simulation (g : I → P → F2) (d : ℕ) (hd : 1≤d)
       ⌊(Kf:ℝ)*(2*(d:ℝ)^2*3^(d-1)*W31 d)^2/(ε^2*δ)⌋₊ ∧
       ∃ F : (J → Bool) → ℝ,
         ((univ.filter (fun s : P → F2 =>
-          ε<|F (fun i => secretSigns g s i.val)-ambientEval (secretSigns g s) c|)).card:ℝ)
+          ε < |F (fun i => secretSigns g s i.val)-ambientEval (secretSigns g s) c|)).card:ℝ)
           ≤δ*Fintype.card (P → F2) := by
   classical
   obtain ⟨J,hJ,a,ha,hAb,hdep,hR⟩ :=
@@ -97,7 +100,7 @@ theorem actual_simulation_maximum (g : I → P → F2) (d : ℕ) (hd : 1≤d)
       ⌊(fiberMaximum g d:ℝ)*(2*(d:ℝ)^2*3^(d-1)*W31 d)^2/(ε^2*δ)⌋₊ ∧
       ∃ F : (J → Bool) → ℝ,
         ((univ.filter (fun s : P → F2 =>
-          ε<|F (fun i => secretSigns g s i.val)-ambientEval (secretSigns g s) c|)).card:ℝ)
+          ε < |F (fun i => secretSigns g s i.val)-ambientEval (secretSigns g s) c|)).card:ℝ)
           ≤δ*Fintype.card (P → F2) :=
   actual_general_simulation g d hd (fiberMaximum g d) (fiberMaximum_ge_one g d)
     (fiber_le_maximum g d) c hc hbd ε δ hε hδ
@@ -123,7 +126,7 @@ theorem actual_acceptance_clipped (g : I → P → F2) (d : ℕ) (hd : 1≤d)
       ⌊(Kf:ℝ)*(2*(d:ℝ)^2*3^(d-1)*W31 d)^2/(ε^2*δ)⌋₊ ∧
       ∃ F : (J → Bool) → ℝ,(∀ y,0≤F y ∧ F y≤1) ∧
         ((univ.filter (fun s : P → F2 =>
-          ε<|F (fun i => secretSigns g s i.val)-ambientEval (secretSigns g s) c|)).card:ℝ)
+          ε < |F (fun i => secretSigns g s i.val)-ambientEval (secretSigns g s) c|)).card:ℝ)
           ≤δ*Fintype.card (P → F2) := by
   classical
   have hb : Bounded c 1 := fun x => by
@@ -143,7 +146,7 @@ theorem actual_acceptance_clipped (g : I → P → F2) (d : ℕ) (hd : 1≤d)
   rw [← sq_abs (a-clip b),← sq_abs (a-b),abs_sub_comm a (clip b),abs_sub_comm a b] at hsq
   have hab : |clip b-a|≤|b-a| := by
     by_contra! hn
-    have hp : 0<|clip b-a|+|b-a| := by linarith [abs_nonneg (b-a)]
+    have hp : 0 < |clip b-a|+|b-a| := by linarith [abs_nonneg (b-a)]
     nlinarith [mul_pos (sub_pos.mpr hn) hp]
   exact lt_of_lt_of_le hs1 hab
 
@@ -157,7 +160,7 @@ theorem actual_tensor_simulation {K : Type*} [Fintype K] [DecidableEq K]
       ⌊(B31 L (Qn K) d:ℝ)*(2*(d:ℝ)^2*3^(d-1)*W31 d)^2/(ε^2*δ)⌋₊ ∧
       ∃ F : (J → Bool) → ℝ,
         ((univ.filter (fun s : Coord K L → F2 =>
-          ε<|F (fun i => secretSigns (prefixTensor f L) s i.val)-
+          ε < |F (fun i => secretSigns (prefixTensor f L) s i.val)-
             ambientEval (secretSigns (prefixTensor f L) s) c|)).card:ℝ)
           ≤δ*Fintype.card (Coord K L → F2) :=
   actual_general_simulation (prefixTensor f L) d hd (B31 L (Qn K) d)
