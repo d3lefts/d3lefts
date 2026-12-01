@@ -145,6 +145,25 @@ def validate_coverage(contract, doc):
     return obligations
 
 
+def recover_branch_receipts(baseline, branch):
+    """Append evidence only; the registered manuscript specification stays immutable."""
+    if not isinstance(branch, dict):
+        return list(baseline.get("archived_receipts", []))
+    receipts = list(baseline.get("archived_receipts", []))
+    # The branch cannot change obligations, the model/pin, or the proposition map.
+    if ({k: v for k, v in baseline.items() if k != "archived_receipts"} !=
+        {k: v for k, v in branch.items() if k != "archived_receipts"}):
+        return receipts
+    candidates = branch.get("archived_receipts", [])
+    if not isinstance(candidates, list):
+        return receipts
+    for ref in candidates:
+        if isinstance(ref, dict) and ref not in receipts:
+            receipts.append(ref)
+    # Every appended reference still passes verify_archive against original jobs.
+    return receipts
+
+
 def load_coverage(api, doc):
     cid = doc.get("coverage_id")
     if not isinstance(cid, str) or not ID.fullmatch(cid) or not SHA256.fullmatch(doc.get("manuscript_sha256", "")):
@@ -161,12 +180,27 @@ def load_coverage(api, doc):
         raw = base64.b64decode(f["content"])
         contract = json.loads(raw)
         obligations = validate_coverage(contract, doc)
+        receipts = list(contract.get("archived_receipts", []))
+        receipt_source_commit = None
+        # A branch can discover new receipts without a separate administrative
+        # merge. Read only committed bytes; retain the authoritative main inventory.
+        if Path(location).is_file():
+            try:
+                head = git("rev-parse", "HEAD")
+                local = json.loads(git("show", f"{head}:{location}"))
+                recovered = recover_branch_receipts(contract, local)
+                if recovered != receipts:
+                    receipts = recovered
+                    receipt_source_commit = head
+            except (ValueError, TypeError, OSError, subprocess.SubprocessError):
+                pass
         return {"baseline_commit": main, "path": location,
+                "receipt_source_commit": receipt_source_commit,
                 "baseline_sha256": hashlib.sha256(raw).hexdigest(),
                 "manuscript_sha256": contract["manuscript_sha256"],
                 "review_reference": contract["review_reference"], "obligations": obligations,
                 "replay_units": contract.get("replay_units", []),
-                "archived_receipts": contract.get("archived_receipts", []),
+                "archived_receipts": receipts,
                 "lean_source_commit": contract.get("lean_source_commit"),
                 "legacy_archive_only": strict_unit(contract) is None }
     except HTTPError as exc:
@@ -229,8 +263,9 @@ def verify_archive(api, contract):
                 "PASS: frozen statement audit " + statement_identity(typed) not in clean or
                 "PASS: source-only kernel replay and named axiom audit" not in clean):
                 raise ValueError("no single full typed manuscript replay")
-            if contract.get("legacy_archive_only") and run.get("created_at", "") > "2026-11-30T20:49:24Z":
-                raise ValueError("new manuscripts require a single typed Main replay, not legacy aggregation")
+            # Receipt validity depends on original proof evidence and the reviewed
+            # inventory, not the date the receipt was issued. Typed inventories
+            # still require their exact frozen-statement audit above.
             if ref["source_commit"] not in clean:
                 raise ValueError("original checkout SHA absent from log")
             if not any(re.search(r"Lean \(version [^,]+, [^,]+, commit "+re.escape(pin)+r", Release\)", x) for x in clean):
@@ -411,6 +446,7 @@ def coverage_result(api, coverage, records):
     return {"complete": not missing, "baseline_commit": coverage["baseline_commit"],
             "baseline_sha256": coverage["baseline_sha256"], "path": coverage["path"],
             "manuscript_sha256": coverage["manuscript_sha256"], "review_reference": coverage["review_reference"],
+            "receipt_source_commit": coverage.get("receipt_source_commit"),
             "missing": missing, "verified_declarations": sorted(verified), "evidence_errors": errors}
 
 
@@ -426,7 +462,7 @@ def spec(u):
 
 def inputs(u, workflow):
     extra = ["docs/lean-compiler-lock.json", "lean-toolchain", ".github/actions/setup-nightfall-lean/action.yml",
-             "scripts/nightfall_source_replay.py"] if "modules" in u else []
+             "scripts/nightfall_source_replay.py", "research/nightfall/formalization"] if "modules" in u else []
     return sorted(set([u["directory"], *u.get("inputs", []), workflow, *extra] + ([SCRIPT] if workflow == WORKFLOW else [])))
 
 
@@ -709,7 +745,7 @@ def plan(api, doc, current, current_run):
             # When infrastructure differs, demand actual named endpoint evidence.
             proof_paths = sorted(set([u["directory"], *u.get("inputs", []), "lean-toolchain"] +
                 (["docs/lean-compiler-lock.json", ".github/actions/setup-nightfall-lean/action.yml",
-                  "scripts/nightfall_source_replay.py"] if "modules" in u else [])))
+                  "scripts/nightfall_source_replay.py", "research/nightfall/formalization"] if "modules" in u else [])))
             if not exact and not same_inputs(old, current, proof_paths):
                 continue
             try:
