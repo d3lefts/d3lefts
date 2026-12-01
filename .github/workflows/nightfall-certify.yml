@@ -1,6 +1,6 @@
 name: NIGHTFALL manuscript certification
 # One workflow for every manuscript.
-#  1. diagnostics: compiles every module of the unit's single Lean project on the pinned
+#  1. diagnostics: compiles the declared transitive import closure on the pinned
 #     toolchain, continues past failures, reports ALL errors at once (cached between runs).
 #  2. receipt: only if diagnostics is fully green, a fresh uncached kernel replay
 #     (leanchecker + named axiom audit) of the unit's declared endpoints.
@@ -118,6 +118,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Verify pipeline rejects nonzero runner exit (PR smoke only)
+        if: github.event_name == 'pull_request'
+        run: |
+          if bash -e -o pipefail -c 'printf "%s\n" "synthetic failure"; exit 19' | tee /tmp/pipeline-regression.log; then
+            echo "Unexpected acceptance of failing runner"
+            exit 1
+          fi
+          if bash -e -o pipefail -c 'set -euo pipefail; (exit 19) | tee /tmp/inner-pipeline-regression.log; echo false-pass'; then
+            echo "Receipt pipeline masked the failing producer"
+            exit 1
+          fi
       - uses: ./.github/actions/setup-nightfall-lean
       - name: Fresh uncached kernel replay and named axiom audit
         env:
