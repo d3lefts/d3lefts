@@ -1,5 +1,7 @@
 # Secant–annihilator duality
 
+> **Scope note (1 Dec 2026).** This is not the unifying theory. The exact duality restates determinability and does not explain or predict the program's thresholds. The unifying candidate is `../observation-unification/MEASURE.md` (Conjecture CI). This file is kept for its Lean core and the Theorem L note.
+
 **NIGHTFALL unifying statement, draft v0.1, 1 December 2026.** Research owner: Devin J. Wright. Drafted with Claude.
 
 **Status:**
