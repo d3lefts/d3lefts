@@ -43,19 +43,11 @@ jobs:
           sys.path.insert(0, 'scripts')
           from nightfall_e2e import validate
           root = Path.cwd()
-          if os.environ['GITHUB_EVENT_NAME'] == 'pull_request':
-              directory = 'research/nightfall/compiler-smoke'
-              unit = dict(id='certify-smoke', directory=directory, modules=['SmokeTyped'],
-                          declarations=['Nightfall.CompilerSmoke.typed'],
-                          statement_module='SmokeStatements',
-                          statement_sha256=hashlib.sha256((root / directory / 'project/SmokeStatements.lean').read_bytes()).hexdigest(),
-                          statement_types={'Nightfall.CompilerSmoke.typed':'Nightfall.CompilerSmoke.claim'})
-          else:
-              selected = os.environ['REQUESTED_UNIT'] or json.loads(Path('.nightfall/certify.json').read_text())['unit']
-              path = (root / selected).resolve()
-              if not path.is_relative_to(root) or Path(selected).is_absolute():
-                  raise ValueError('unit must be a repository-relative JSON file')
-              unit = json.loads(path.read_text())
+          selected = os.environ['REQUESTED_UNIT'] or json.loads(Path('.nightfall/certify.json').read_text())['unit']
+          path = (root / selected).resolve()
+          if not path.is_relative_to(root) or Path(selected).is_absolute():
+              raise ValueError('unit must be a repository-relative JSON file')
+          unit = json.loads(path.read_text())
           validate({'schema':'nightfall-e2e/v1','manuscript':'source replay','units':[unit]})
           if 'modules' not in unit:
               raise ValueError('one source-only project required')
