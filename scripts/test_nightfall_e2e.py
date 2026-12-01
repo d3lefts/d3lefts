@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 import nightfall_e2e as e
-from nightfall_source_replay import dependency_order, resolve_dependencies, repair_marked_proofs
+from nightfall_source_replay import dependency_order, resolve_dependencies, repository_source_roots, repair_marked_proofs
 
 U = {"id": "wave-1", "directory": "research/nightfall/unit", "declarations": ["Example.theorem"], "inputs": ["lean-toolchain"]}
 D = {"schema": "nightfall-e2e/v1", "manuscript": "example", "units": [U]}
@@ -609,12 +609,35 @@ class ControllerTests(unittest.TestCase):
             with self.assertRaisesRegex(FileNotFoundError, "Missing Lean root"):
                 resolve_dependencies(project, ["Absent"], [a,b], [pinned])
 
+    def test_discover_cross_directory_roots_without_draft_search(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            formal = root / "research/nightfall/formalization"
+            product = formal / "product_space"
+            obs = formal / "observability"
+            vendor = formal / "vendor/package"
+            draft = root / "research/nightfall/unrelated-draft/project"
+            for p in (product, obs, vendor, draft, formal / ".hidden"):
+                p.mkdir(parents=True)
+            (product / "Bridge.lean").write_text("import ActualSourceQ223802Terminal\n")
+            (obs / "ActualSourceQ223802Terminal.lean").write_text("")
+            (draft / "ActualSourceQ223802Terminal.lean").write_text("import Wrong\n")
+            roots = repository_source_roots(root)
+            self.assertEqual(set(roots), {product, obs, vendor})
+            order, sources, _, _ = resolve_dependencies(product, ["Bridge"], roots)
+            self.assertEqual(order, ["ActualSourceQ223802Terminal", "Bridge"])
+            self.assertEqual(sources["ActualSourceQ223802Terminal"], obs / "ActualSourceQ223802Terminal.lean")
+            other = formal / "another_canonical_root"
+            other.mkdir()
+            (other / "ActualSourceQ223802Terminal.lean").write_text("")
+            with self.assertRaisesRegex(ValueError, "Ambiguous Lean import"):
+                resolve_dependencies(product, ["Bridge"], repository_source_roots(root))
+
     def test_source_only_receipt_fingerprints_fallback_roots(self):
         unit = dict(U, modules=["Main"])
         paths = e.inputs(unit, e.WORKFLOW)
-        self.assertIn("research/nightfall/formalization/product_space", paths)
-        self.assertIn("research/nightfall/formalization/vendor", paths)
-        self.assertNotIn("research/nightfall/formalization/vendor", e.inputs(U, e.WORKFLOW))
+        self.assertIn("research/nightfall/formalization", paths)
+        self.assertNotIn("research/nightfall/formalization", e.inputs(U, e.WORKFLOW))
 
     def test_direct_manuscript_intake_needs_no_duplicate_manifest(self):
         import json
