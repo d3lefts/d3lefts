@@ -41,7 +41,12 @@ A **certificate** for (ν, d, τ, n) is a finite tree built from the following r
 | **L0 resolved** | every f ∈ ℱ_d has Var_{ν_h} f ≤ τ_h | 0 | elementary (G3) |
 | **L1 Wyner** | none | ⌈A(d, τ)(1 + C_W(ν_h))⌉ | `route1_wyner_general`, Lean (PR #970) |
 | **L2 exact shadow** | ν′ agrees with ν_h on all marginals of order ≤ max(2d, d+n); then any leaf for ν′ | that leaf's cost n | #988 Thm 1 + Thm 3; finite core Lean (`LocalMomentRisk`) |
-| **L3 approximate shadow** | level-wise moment distortion Γ_k(ν_h, Q) ≤ γ(d, n, τ) against a product Q | product cost | `UPSTREAM_DIMENSION_CONTROLLED_TRANSFER` Thm 3/4, paper |
+| **L3 spectral shadow** | reference Q (any law, not necessarily product) with ν_h ≪ Q; low-degree likelihood-ratio discrepancy Λ_K(ν_h‖Q), K = max(2d, d+q) | Q's cost q, adding risk ≤ Λ_K/2 (constant 1/2 sharp) | `ROUTE1_SPECTRAL_RISK_SIMON_20261122.md` Thm S1, paper; level-wise form: `UPSTREAM_DIMENSION_CONTROLLED_TRANSFER` Thm 3 |
+| **L9 density-dominated mixture** | fixed block partition with κ-query block decoders; ν_P ≤ R·Q, Q an M-component block-product mixture | poly(d, 1/ε, 1/δ)·R·(1 + ln M)·κ | `QUERY_AWARE_DOMINATED_ROUTE1_SIMON_20261121.md` Thm 1 (built on Lean Route 1); singular laws: `2026-11-universal-law-transfer` |
+| **L10 separator** | observed separator S of size s; given S, the residual blocks (size ≤ k) are independent | s + k·min(m, ⌈4C₂B²/η⌉), degree 2 | `2026-11-dependent-observability/SEPARATOR_Q2_STATE_READS_20261113.md` Thm A, paper; matching state-read lower bound in the same note |
+| **L11 spectral gap** | binary law with heat-bath Poincaré gap γ, conditional variance ≥ v, Dobrushin-type response L | product Q2 cost × poly(L, 1/v, 1/γ), degree 2 | `2026-11-dq2/DQ2_GENERAL_SPECTRAL_GAP_V4.md`, paper; scalar steps Lean |
+| **L12 product mixture** | ν_h is a mixture of M product laws | polylog(M)·poly(d, 1/ε, 1/δ) | `mixture_aa/ROUTE1_PROOF_20261119.md` (M-free fooling key lemma), paper |
+| **L13 injective labels** | labels injective rather than iid; degree-k tests | product cost, adding error ≤ π²(k−1)³/(6A) | `ROUTE1_PAID_SIMON_INJECTION_20261122.md` (Zhandry), paper |
 | **L4 block product** | ν_h is a product of independent blocks of size ≤ s | O(s d⁷/τ^{3/2}) | correlation-stable-aa two-scale block theorem, paper over a Lean import |
 | **R1 representation** | ν_h has an exact query-local representation (b, r); recurse on the latent law at degree b·d | r × latent cost | Wyner paper, latent theorem |
 | **L5 fiber** | ν_h is a binary row source with primitive fiber multiplicities (M, B) | O((√B + √M)²/(ε²δ)) at T = 2; O(L^{d−1}/(ε²δ)) for tensor rows | two-query criterion, paper; *Nullity* v4.0, Lean |
@@ -144,6 +149,8 @@ Since κ_info ≤ Obs ≤ κ_cert, the conjecture is equivalent to the claim tha
 | Simon, N = 2^n, d = O(n) | O(√N) + poly(n) (R0 → R1 → L4) | Ω(√(N/log N)) (I) | Θ(√N) | ✓ two-sided up to √log N |
 | Forrelation (50/50 mixture), T = 1 | O(√N) (L6) | Ω(√(N/log N)) (I″ + typical rate, given AA-bias) | Θ̃(√N) | ✓ conditional on the imported AA-bias estimate (§8.2) |
 | Coset mixtures, rank-paid | poly via R0 on S_L then ? | — | upper known | **test** (a) |
+| Sparsified Forrelation (Wyner-sharp family, #1182) | O(C_W) (L1) | target Ω(C_W) via Lemma I″ | Θ(C_W) | **test**: the lower side of CI on a published family |
+| Separator sources (degree 2) | L10 | state-read lower bound (repo) | matching order | ✓ two-sided (repo) |
 
 ## 6. Global priority check: opportunities that strengthen the theory
 
@@ -216,6 +223,47 @@ Abstract-level reading only; no host serving the full text resolves from this se
 * **Relation to CI.** This is the closest prior art: a dichotomy-type characterization of speedups. It is worst-case and promise-based. CI is distributional (a source ν, average-case error), cost-valued rather than a polynomial-equivalence dichotomy, and targets arbitrary correlated sources. A source's support is a promise, but the source's weights carry additional structure. Simon and Forrelation hardness are distributional (information rate), not certificate-type.
 * **Positioning.** CI is the distributional, cost-valued analogue of their promise characterization. "Efficiently identifiable domain" corresponds to rule R0, restriction until the posterior is resolved. Their slice-domain bounds are the worst-case analogue of Theorem SL.
 * **Must still be checked against the full text:** whether they include any distributional variant.
+
+## 9. Repository reconciliation (1 Dec 2026)
+
+This section replaces my own rederivations with the repository's existing results, and maps every relevant completed result to a rule or lemma. Sources: a systematic pass over roughly 240 notes in `research/nightfall/`.
+
+**Superseded by existing repository work.**
+
+| Item in this note | Existing result to use instead |
+|---|---|
+| §2 Simon upper calibration (R1 representation after collision) | `ROUTE1_PAID_SIMON_INJECTION_20261122.md`: paid structure recovery, then injective labels via Zhandry's bound (rule L13). |
+| §1 rule L3 (level-wise shadow) | `ROUTE1_SPECTRAL_RISK_SIMON` Theorem S1: source-defined, additive, sharp 1/2 constant, arbitrary reference Q. |
+| Fixed-degree Simon being cheap (implicit in §5) | `SIMON_FIXED_DEGREE_AFFINE_ORBIT_TRANSFER_20261122.md`: Γ₁ = 0, Γ₂ = 1/(N−1)², Γ₃ exact, Γ₄ = Θ(1/N); Conjecture S (Γ_k ≤ C_k/N) is provisional. |
+| "Recover-then-simulate" pattern (R0 → R1) | `PHASE_BLOCK_ROUTE1_COMPILER_20261122.md`, with exact C_W identities for decoded vs raw coordinates. |
+
+**Upper-side results now included as rules:** L3 (spectral shadow), L9 (density-dominated mixtures), L10 (separators), L11 (spectral gap), L12 (product mixtures), L13 (injective labels), together with those already present: Route 1 (L1), #988 (L2), access coupling (L8), tensor fibers (L5) and the two-scale block theorem (L4).
+
+**Further tools.**
+* `ROUTE1_SHARED_WYNER_BUDGET_20261122.md`: many targets share one latent charge. This is a multi-target extension of κ_cert.
+* `mixture_aa/fiber_uniform_rows/SWITCHING_FOOLING_20261119.md`: E|f(x) − f(x′)| ≤ 4d² max_j q_j for independent coordinate couplings (likely folklore). It is an alternative to the row bound inside L8.
+
+**Lower-side results that bear on κ_info.**
+
+| Result | Role |
+|---|---|
+| `wyner-worst-case-sharpness` (merged #1182, published flagship): a sparsified Forrelation family with optimal depth Θ(C_W) at degree 2 | κ_info must reach C_W on this family. Lemma I″ with W the Forrelation selector is the natural route; **new calibration row**. |
+| `ROUTE1_CONVERSE_EXACT_FORRELATION` Thm A (Route 1 contrapositive) and Thm B (exact Forrelation information) | Lower-bound C_W and static resources, not Obs. They show static measures are large. They complement Lemma I″ but do not replace it. |
+| `latent-mgf` (named Lean theorem `latent_exp_component_lower_bound`) | Mixture-size lower bound; a lower bound on rule L12's cost, not on Obs. |
+| `SEPARATOR_Q2_STATE_READS` matching-order state-read lower bound | A family on which L10 is tight; a ready-made two-sided calibration. |
+| `SIMON_MATCHING_FINNER_SHARP_RESOURCE_20261121.md` | Lower-bounds the static proxy κR(1 + ln M) for Simon. It confirms that static rules cannot calibrate Simon, which is why R0 and the transcript are essential (G2). |
+| `2026-11-conditional-section-duality` | Nonadaptive vs adaptive separations. These are the input to a round-stratified version of CI. |
+| `2026-11-change-local-authority/GREEDY_OBSTRUCTION.md` | Myopic information acquisition has unbounded gaps. A tightness proof for Lemma I's rate therefore cannot use greedy policies; it must use non-myopic R0 trees. |
+
+**Novelty boundary after reconciliation.** In this note, the new items relative to the repository are:
+* the two-measure formulation and Conjecture CI;
+* the soundness composition across all rules;
+* Lemma I / I″ with the typical-history chain rule;
+* Lemma D;
+* Theorem SL (slices via L8 plus the certified product simulator);
+* the calibration ledger.
+
+Everything else is existing NIGHTFALL work, now organized as rules.
 
 ## 7. Next steps
 
