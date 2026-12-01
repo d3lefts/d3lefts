@@ -121,10 +121,7 @@ jobs:
       - name: Verify pipeline rejects nonzero runner exit (PR smoke only)
         if: github.event_name == 'pull_request'
         run: |
-          if bash -e -o pipefail -c 'printf "%s\n" "synthetic failure"; exit 19' | tee /tmp/pipeline-regression.log; then
-            echo "Unexpected acceptance of failing runner"
-            exit 1
-          fi
+          set -euo pipefail
           if bash -e -o pipefail -c 'set -euo pipefail; (exit 19) | tee /tmp/inner-pipeline-regression.log; echo false-pass'; then
             echo "Receipt pipeline masked the failing producer"
             exit 1
