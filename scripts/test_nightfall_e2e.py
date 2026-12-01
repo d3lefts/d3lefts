@@ -310,6 +310,40 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(records,[])
         self.assertTrue(errors)
 
+    def test_reviewed_legacy_receipt_reuse_is_not_date_dependent(self):
+        class Fake:
+            repo = "owner/repo"
+            def get(self, suffix):
+                return {"id": 9, "head_repository": {"full_name": self.repo},
+                        "head_sha": "b"*40, "path": ".github/workflows/old.yml",
+                        "event": "push", "status": "completed",
+                        "created_at": "2026-11-30T22:23:44Z"}
+            def jobs(self, run):
+                return [dict(GOOD, id=123, name="old",
+                             html_url="https://example.invalid/job/123")]
+            def logs(self, job):
+                return ("b"*40 + "\nLean (version 4.36.0-rc2, x86_64, commit " +
+                        "c"*40 + ", Release)\n'Example.theorem' depends on axioms: [propext]")
+        api = Fake()
+        ref = {"run": 9, "job": 123, "name": "old", "step": "Replay",
+               "source_commit": "b"*40, "workflow": ".github/workflows/old.yml",
+               "declarations": ["Example.theorem"]}
+        contract = {"lean_source_commit": "c"*40, "legacy_archive_only": True,
+                    "obligations": [{"declarations": ["Example.theorem"]}],
+                    "archived_receipts": [ref]}
+        records, errors = e.verify_archive(api, contract)
+        self.assertEqual(errors, [])
+        self.assertEqual(records[0]["declarations"], ["Example.theorem"])
+        for bad in (dict(contract, lean_source_commit="d"*40),
+                    dict(contract, obligations=[{"declarations": ["Example.other"]}])):
+            records, errors = e.verify_archive(api, bad)
+            self.assertEqual(records, [])
+            self.assertTrue(errors)
+        with patch.object(api, "logs", return_value=api.logs(123).replace("propext", "sorryAx")):
+            records, errors = e.verify_archive(api, contract)
+            self.assertEqual(records, [])
+            self.assertTrue(errors)
+
     def test_zero_replay_units_valid_for_archive_only(self):
         self.assertEqual(e.validate(dict(D,units=[])),[])
 
