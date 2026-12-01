@@ -1,0 +1,5 @@
+pdf hash matches
+tex hash matches
+Obligations: 46 {'reuse_bridge': 5, 'missing': 26, 'typed_target': 7, 'candidate_source': 4, 'external_dependency_pending': 4}
+DAG and candidate source checks PASS; numbered groups 1–9 registered
+Lean theorem candidates: 9 (uncompiled; no kernel receipt)
