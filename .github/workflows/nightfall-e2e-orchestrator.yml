@@ -1,4 +1,4 @@
-name: NIGHTFALL receipt-first E2E controller
+name: NIGHTFALL historical receipt audit and runner regression
 on:
   pull_request:
     paths:
@@ -8,25 +8,11 @@ on:
       - 'scripts/test_nightfall_e2e.py'
       - 'scripts/nightfall_source_replay.py'
       - 'research/nightfall/compiler-smoke/**'
-  push:
-    branches: ['nightfall/e2e-*']
-    paths:
-      - '.nightfall/e2e.json'
-      - '.nightfall/coverage/**'
-      - 'research/nightfall/**'
-      - 'scripts/**'
-      - 'docs/lean-compiler-lock.json'
-      - 'lean-toolchain'
-      - '.github/**'
   workflow_dispatch:
     inputs:
-      manuscript_id:
-        description: 'Certify a closed manuscript by inventory ID (recover and replay missing proofs)'
-        required: false
-        type: string
       coverage_id:
-        description: 'Optional canonical manuscript ID for zero-compile receipt audit'
-        required: false
+        description: 'Canonical manuscript ID for zero-compile historical receipt audit'
+        required: true
         type: string
 permissions:
   contents: read
@@ -85,8 +71,7 @@ jobs:
           fi
           test ! -e "$RUNNER_TEMP/repair/generated-source"
   certification:
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'workflow_dispatch'
     uses: ./.github/workflows/nightfall-e2e-engine.yml
     with:
       coverage_id: ${{ inputs.coverage_id || '' }}
-      manuscript_id: ${{ inputs.manuscript_id || '' }}
