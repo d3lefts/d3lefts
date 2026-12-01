@@ -1,3 +1,4 @@
+import CausalObservationDiminishing
 import CausalObservationTruncate
 import AdaptiveInstrumentWyner
 import PaperIWynerAttainment

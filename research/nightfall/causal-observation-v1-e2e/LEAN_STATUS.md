@@ -23,3 +23,5 @@ CausalObservationGuardFloor.lean strengthens the actual heavy-coordinate prepass
 ## Actual capped policy
 
 CausalObservationTruncate.lean implements the capped Schedule itself, not just cap arithmetic. The no-read suffix selects targets using its own frozen paid history and reports conditional means. Candidate proofs establish release legality, min(m,n) read bound, exact path coupling off abort, and mean reporting after abort. Remaining: identify actual path measure with posterior weights, show section target matches original on every reached cylinder, and combine report-wise risk with finite-law cap and union estimates.
+
+- Proposition 6.1: added source proof candidates for decreasing-difference envelopes K, 2K, and 4K from full fractional rows on finite common chains. Section/reversal and heterogeneous-alphabet bridges still require review. No compiler or certificate run.
