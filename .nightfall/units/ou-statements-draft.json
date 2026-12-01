@@ -1,0 +1,20 @@
+{
+  "id": "ou-statements-draft",
+  "directory": "research/nightfall/observation-unification",
+  "modules": [
+    "OUStatements",
+    "OUMain"
+  ],
+  "declarations": [
+    "Nightfall.Unification.obs",
+    "Nightfall.Unification.wynerCI",
+    "Nightfall.Unification.shadowCI",
+    "Nightfall.Unification.MarginalLocality",
+    "Nightfall.Unification.ShadowWynerBound",
+    "Nightfall.Unification.RepresentationTransfer",
+    "Nightfall.Unification.RestrictionRule",
+    "Nightfall.Unification.Cert",
+    "Nightfall.Unification.CertSound",
+    "Nightfall.Unification.UnificationConjecture"
+  ]
+}
