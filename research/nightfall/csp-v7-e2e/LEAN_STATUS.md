@@ -36,3 +36,7 @@ Reconstructed the actual 20-probe matrix from the bivector basis and three Loren
 ## Geometry-linked inverse candidates
 
 CurvatureGeometry.lean encodes the actual bivector basis, Bianchi constraint, Lorentz boosts, local direction schedule, null Ricci contraction and fourth-order corner coefficient. The candidate finite theorem matrix_from_geometry connects every literal matrix entry to those definitions; positive_map_formula similarly connects the positive mixing matrix. This removes the literal-matrix-only proof gap at the source level, subject to Lean elaboration and independent statement review. The determinant theorem and geometric/analytic hypotheses remain open.
+
+## Determinant construction
+
+Exact rational products pre*M = L*U verified for both matrices, with pre unit upper triangular, L unit lower triangular, and U upper triangular. Product of U diagonal equals the printed determinant in each case. CurvatureDeterminant.lean contains the actual matrix multiplication and triangular determinant proofs. This avoids factorial determinant evaluation. Candidate source only; no kernel run.
