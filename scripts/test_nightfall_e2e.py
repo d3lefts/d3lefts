@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 import nightfall_e2e as e
-from nightfall_source_replay import dependency_order, repair_marked_proofs
+from nightfall_source_replay import dependency_order, resolve_dependencies, repository_source_roots, repair_marked_proofs
 
 U = {"id": "wave-1", "directory": "research/nightfall/unit", "declarations": ["Example.theorem"], "inputs": ["lean-toolchain"]}
 D = {"schema": "nightfall-e2e/v1", "manuscript": "example", "units": [U]}
@@ -229,6 +229,36 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(got["obligations"],contract["obligations"])
         self.assertIn("error",e.load_coverage(api,{}))
 
+    def test_registered_inventory_accepts_only_additive_branch_receipts(self):
+        import base64, json
+        doc = {"coverage_id": "example", "manuscript": "Example v1",
+               "manuscript_sha256": "d"*64}
+        old = {"run": 7, "job": 70, "declarations": ["Example.theorem"]}
+        new = {"run": 8, "job": 80, "declarations": ["Example.theorem"]}
+        baseline = dict(doc, schema="nightfall-manuscript-coverage/v1",
+                        review_reference="review", obligations=coverage_for([U])["obligations"],
+                        lean_source_commit="c"*40, archived_receipts=[old])
+        class Fake:
+            def get(self, suffix):
+                if suffix == "/branches/main":
+                    return {"commit": {"sha": "b"*40}}
+                return {"content": base64.b64encode(json.dumps(baseline).encode()).decode()}
+        local = dict(baseline, archived_receipts=[new, new])
+        with patch.object(e.Path, "is_file", return_value=True), \
+             patch.object(e, "git", side_effect=["a"*40, json.dumps(local)]):
+            got = e.load_coverage(Fake(), doc)
+        self.assertEqual(got["baseline_commit"], "b"*40)
+        self.assertEqual(got["receipt_source_commit"], "a"*40)
+        self.assertEqual(got["archived_receipts"], [old, new])
+        self.assertEqual(got["obligations"], baseline["obligations"])
+        for bad in (dict(local, obligations=[]), dict(local, lean_source_commit="f"*40),
+                    dict(local, review_reference="changed"), dict(local, archived_receipts="invalid")):
+            with patch.object(e.Path, "is_file", return_value=True), \
+                 patch.object(e, "git", side_effect=["a"*40, json.dumps(bad)]):
+                got = e.load_coverage(Fake(), doc)
+            self.assertEqual(got["archived_receipts"], [old])
+            self.assertIsNone(got["receipt_source_commit"])
+
     def test_full_closure_only_when_inventory_and_named_evidence_pass(self):
         class Fake:
             repo="owner/repo"
@@ -309,6 +339,40 @@ class ControllerTests(unittest.TestCase):
         records,errors=e.verify_archive(api,dict(contract,archived_receipts=[dict(ref,source_commit="d"*40)]))
         self.assertEqual(records,[])
         self.assertTrue(errors)
+
+    def test_reviewed_legacy_receipt_reuse_is_not_date_dependent(self):
+        class Fake:
+            repo = "owner/repo"
+            def get(self, suffix):
+                return {"id": 9, "head_repository": {"full_name": self.repo},
+                        "head_sha": "b"*40, "path": ".github/workflows/old.yml",
+                        "event": "push", "status": "completed",
+                        "created_at": "2026-11-30T22:23:44Z"}
+            def jobs(self, run):
+                return [dict(GOOD, id=123, name="old",
+                             html_url="https://example.invalid/job/123")]
+            def logs(self, job):
+                return ("b"*40 + "\nLean (version 4.36.0-rc2, x86_64, commit " +
+                        "c"*40 + ", Release)\n'Example.theorem' depends on axioms: [propext]")
+        api = Fake()
+        ref = {"run": 9, "job": 123, "name": "old", "step": "Replay",
+               "source_commit": "b"*40, "workflow": ".github/workflows/old.yml",
+               "declarations": ["Example.theorem"]}
+        contract = {"lean_source_commit": "c"*40, "legacy_archive_only": True,
+                    "obligations": [{"declarations": ["Example.theorem"]}],
+                    "archived_receipts": [ref]}
+        records, errors = e.verify_archive(api, contract)
+        self.assertEqual(errors, [])
+        self.assertEqual(records[0]["declarations"], ["Example.theorem"])
+        for bad in (dict(contract, lean_source_commit="d"*40),
+                    dict(contract, obligations=[{"declarations": ["Example.other"]}])):
+            records, errors = e.verify_archive(api, bad)
+            self.assertEqual(records, [])
+            self.assertTrue(errors)
+        with patch.object(api, "logs", return_value=api.logs(123).replace("propext", "sorryAx")):
+            records, errors = e.verify_archive(api, contract)
+            self.assertEqual(records, [])
+            self.assertTrue(errors)
 
     def test_zero_replay_units_valid_for_archive_only(self):
         self.assertEqual(e.validate(dict(D,units=[])),[])
@@ -489,14 +553,91 @@ class ControllerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "Core.lean").write_text("import Mathlib\n")
+            pinned = root / "pinned"
+            pinned.mkdir()
+            (pinned / "Mathlib.olean").touch()
             (root / "Middle.lean").write_text("import Core\n")
             (root / "Terminal.lean").write_text("/- /- nested -/\nimport Ghost\n-/\nimport Middle\n-- import Ghost\n")
             (root / "Ghost.lean").write_text("import Terminal\n")
-            self.assertEqual(dependency_order(root, ["Terminal", "Core"]),
+            self.assertEqual(dependency_order(root, ["Terminal", "Core"], external=[pinned]),
                              ["Core", "Middle", "Terminal"])
             (root / "Core.lean").write_text("import Terminal\n")
             with self.assertRaisesRegex(ValueError, "Cyclic"):
                 dependency_order(root, ["Terminal"])
+
+    def test_shared_resolver_reproduces_vendor_import_failure_and_fix(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            project, shared, vendor, pinned = [root / n for n in ("project", "shared", "vendor", "pinned")]
+            for p in (project, shared, vendor / "AaronsonAmbainis", pinned):
+                p.mkdir(parents=True)
+            (project / "Main.lean").write_text("import ProductSpaceTwoSidedBridge\n")
+            (shared / "ProductSpaceTwoSidedBridge.lean").write_text("import AaronsonAmbainis.DetTheorem\n")
+            (vendor / "AaronsonAmbainis/DetTheorem.lean").write_text("import Mathlib\n")
+            (pinned / "Mathlib.olean").touch()
+            with self.assertRaisesRegex(FileNotFoundError, "Main -> ProductSpaceTwoSidedBridge -> AaronsonAmbainis.DetTheorem"):
+                resolve_dependencies(project, ["Main"], [shared], [pinned])
+            order, sources, objects, edges = resolve_dependencies(project, ["Main"], [shared, vendor], [pinned])
+            self.assertEqual(order, ["AaronsonAmbainis.DetTheorem", "ProductSpaceTwoSidedBridge", "Main"])
+            self.assertEqual(sources["AaronsonAmbainis.DetTheorem"], vendor / "AaronsonAmbainis/DetTheorem.lean")
+            self.assertEqual(objects, {"Mathlib": pinned / "Mathlib.olean"})
+            self.assertEqual(edges["Main"], ["ProductSpaceTwoSidedBridge"])
+
+    def test_shared_resolver_fails_closed_on_conflicts_missing_and_shadow(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            project, a, b, pinned = [root / n for n in ("project", "a", "b", "pinned")]
+            for p in (project, a, b, pinned):
+                p.mkdir()
+            (project / "Main.lean").write_text("import Dep\n")
+            (a / "Dep.lean").write_text("import Missing\n")
+            (b / "Dep.lean").write_text("import Different\n")
+            with self.assertRaisesRegex(ValueError, "Ambiguous Lean import Dep"):
+                resolve_dependencies(project, ["Main"], [a,b], [pinned])
+            with self.assertRaisesRegex(FileNotFoundError, "Main -> Dep -> Missing"):
+                resolve_dependencies(project, ["Main"], [a], [pinned])
+            (pinned / "Missing.olean").touch()
+            self.assertEqual(dependency_order(project, ["Main"], [a], [pinned]), ["Dep","Main"])
+            (project / "Dep.lean").write_text("import Main\n")
+            with self.assertRaisesRegex(ValueError, "Cyclic"):
+                resolve_dependencies(project, ["Main"], [a,b], [pinned])
+            (project / "Dep.lean").write_text("")
+            self.assertEqual(resolve_dependencies(project, ["Main"], [a,b], [pinned])[1]["Dep"], project / "Dep.lean")
+            (pinned / "Dep.olean").touch()
+            with self.assertRaisesRegex(ValueError, "shadows pinned"):
+                resolve_dependencies(project, ["Main"], [a,b], [pinned])
+            with self.assertRaisesRegex(FileNotFoundError, "Missing Lean root"):
+                resolve_dependencies(project, ["Absent"], [a,b], [pinned])
+
+    def test_discover_cross_directory_roots_without_draft_search(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            formal = root / "research/nightfall/formalization"
+            product = formal / "product_space"
+            obs = formal / "observability"
+            vendor = formal / "vendor/package"
+            draft = root / "research/nightfall/unrelated-draft/project"
+            for p in (product, obs, vendor, draft, formal / ".hidden"):
+                p.mkdir(parents=True)
+            (product / "Bridge.lean").write_text("import ActualSourceQ223802Terminal\n")
+            (obs / "ActualSourceQ223802Terminal.lean").write_text("")
+            (draft / "ActualSourceQ223802Terminal.lean").write_text("import Wrong\n")
+            roots = repository_source_roots(root)
+            self.assertEqual(set(roots), {product, obs, vendor})
+            order, sources, _, _ = resolve_dependencies(product, ["Bridge"], roots)
+            self.assertEqual(order, ["ActualSourceQ223802Terminal", "Bridge"])
+            self.assertEqual(sources["ActualSourceQ223802Terminal"], obs / "ActualSourceQ223802Terminal.lean")
+            other = formal / "another_canonical_root"
+            other.mkdir()
+            (other / "ActualSourceQ223802Terminal.lean").write_text("")
+            with self.assertRaisesRegex(ValueError, "Ambiguous Lean import"):
+                resolve_dependencies(product, ["Bridge"], repository_source_roots(root))
+
+    def test_source_only_receipt_fingerprints_fallback_roots(self):
+        unit = dict(U, modules=["Main"])
+        paths = e.inputs(unit, e.WORKFLOW)
+        self.assertIn("research/nightfall/formalization", paths)
+        self.assertNotIn("research/nightfall/formalization", e.inputs(U, e.WORKFLOW))
 
     def test_direct_manuscript_intake_needs_no_duplicate_manifest(self):
         import json

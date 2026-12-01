@@ -45,34 +45,93 @@ def local_imports(source):
         match = re.fullmatch(r"(?:(?:public|private|meta)\s+)*import\s+(.+)", line)
         if not match:
             break
-        names.extend(n for n in match.group(1).split()
-                     if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*", n))
+        for name in match.group(1).split():
+            if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_']*(?:\.[A-Za-z][A-Za-z0-9_']*)*", name):
+                raise ValueError("Unsupported Lean import syntax in " + str(source) + ": " + name)
+            names.append(name)
     return names
 
 
-def dependency_order(project, roots):
-    """Automatically include all local transitive imports; Mathlib stays pinned."""
-    order, done, visiting = [], set(), set()
+def repository_source_roots(root):
+    """Only established canonical roots; never search arbitrary research drafts."""
+    formal = root / "research/nightfall/formalization"
+    vendor = formal / "vendor"
+    # Each immediate formalization directory is a canonical Lean source root.
+    # Vendored packages are one level deeper. Never scan unrelated drafts.
+    if not formal.is_dir():
+        return []
+    first_party = sorted(p for p in formal.iterdir()
+                         if p.is_dir() and p.name != "vendor" and not p.name.startswith("."))
+    packages = sorted(p for p in vendor.iterdir()
+                      if p.is_dir() and not p.name.startswith(".")) if vendor.is_dir() else []
+    return first_party + packages
 
-    def visit(module):
-        if module in done:
-            return
+
+def resolve_dependencies(project, roots, fallback=(), external=()):
+    """Resolve all reachable imports before invoking Lean.
+
+    The manuscript's explicit project is authoritative. Missing imports may use
+    the canonical repository and vendored roots, but conflicting fallback files
+    are rejected. External modules must actually exist in the pinned object
+    search path. The explicit entry modules must be in the manuscript project.
+    """
+    project = project.resolve()
+    fallback = list(dict.fromkeys(p.resolve() for p in fallback
+                                  if p.resolve() != project))
+    external = list(dict.fromkeys(p.resolve() for p in external))
+    order, sources, objects, edges = [], {}, {}, {}
+    visiting = []
+
+    def candidates(base_paths, rel):
+        return list(dict.fromkeys((p / rel).resolve() for p in base_paths
+                                   if (p / rel).is_file()))
+
+    def visit(module, is_root=False):
         if module in visiting:
-            raise ValueError("Cyclic local Lean imports: " + module)
-        source = project.joinpath(*module.split(".")).with_suffix(".lean")
-        if not source.is_file():
-            raise FileNotFoundError("Missing Lean root module: " + str(source))
-        visiting.add(module)
-        for dep in local_imports(source):
-            if project.joinpath(*dep.split(".")).with_suffix(".lean").is_file():
-                visit(dep)
-        visiting.remove(module)
-        done.add(module)
+            raise ValueError("Cyclic local Lean imports: " + " -> ".join(visiting + [module]))
+        if module in sources or module in objects:
+            if is_root and not project.joinpath(*module.split(".")).with_suffix(".lean").is_file():
+                raise FileNotFoundError("Missing Lean root module: " + module)
+            return
+        rel = Path(*module.split(".")).with_suffix(".lean")
+        primary = project / rel
+        if primary.is_file():
+            source = primary.resolve()
+        elif is_root:
+            raise FileNotFoundError("Missing Lean root module: " + str(primary))
+        else:
+            choices = candidates(fallback, rel)
+            if len(choices) > 1:
+                raise ValueError("Ambiguous Lean import " + module + " via " +
+                                 " -> ".join(visiting) + ": " + ", ".join(map(str, choices)))
+            if not choices:
+                objs = candidates(external, rel.with_suffix(".olean"))
+                if not objs:
+                    raise FileNotFoundError("Unresolved Lean import: " + " -> ".join(visiting + [module]))
+                if len(objs) > 1:
+                    raise ValueError("Ambiguous external Lean import " + module + ": " +
+                                     ", ".join(map(str, objs)))
+                objects[module] = objs[0]
+                return
+            source = choices[0]
+        if candidates(external, rel.with_suffix(".olean")):
+            raise ValueError("Repository Lean module shadows pinned external module: " + module)
+        visiting.append(module)
+        deps = local_imports(source)
+        edges[module] = deps
+        for dep in deps:
+            visit(dep)
+        visiting.pop()
+        sources[module] = source
         order.append(module)
 
     for module in roots:
-        visit(module)
-    return order
+        visit(module, is_root=True)
+    return order, sources, objects, edges
+
+
+def dependency_order(project, roots, fallback=(), external=()):
+    return resolve_dependencies(project, roots, fallback, external)[0]
 
 
 # Proof-search helper retained for development only. Certification never calls it.
@@ -117,8 +176,12 @@ def replay(unit, evidence, workspace, root):
         src.mkdir()
         obj.mkdir()
         env = os.environ.copy()
-        env["LEAN_PATH"] = str(obj) + os.pathsep + subprocess.check_output(
+        pinned_path = subprocess.check_output(
             ["lake", "env", "printenv", "LEAN_PATH"], cwd=workspace, text=True).strip()
+        external = [Path(p) for p in pinned_path.split(os.pathsep) if p]
+        external = [p if p.is_absolute() else workspace / p for p in external]
+        external.append(Path(subprocess.check_output(["lean", "--print-prefix"], text=True).strip()) / "lib/lean")
+        env["LEAN_PATH"] = os.pathsep.join(map(str, [obj, *external]))
         env["LEAN_NUM_THREADS"] = "1"
         def run(label, cmd):
             print("=== " + label + " ===", flush=True)
@@ -132,28 +195,40 @@ def replay(unit, evidence, workspace, root):
                     raise RuntimeError(label + " failed; see exact compiler diagnostic")
             return (evidence / (label + ".log")).read_text()
         project = root / unit["directory"] / "project"
-        modules = dependency_order(project, unit["modules"])
+        modules, sources, objects, edges = resolve_dependencies(
+            project, unit["modules"], repository_source_roots(root), external)
+        source_bytes = {m: sources[m].read_bytes() for m in modules}
+        closure = {}
+        for m in modules:
+            # All source inputs must resolve inside this exact repository checkout.
+            location = sources[m].relative_to(root.resolve()).as_posix()
+            data = source_bytes[m]
+            if REPAIR_MARKER.search(data.decode("utf-8")):
+                raise RuntimeError("Unfinished proof in " + m + "; complete and commit the Lean source before certification")
+            closure[m] = {"path": location, "sha256": hashlib.sha256(data).hexdigest(),
+                          "imports": edges[m]}
+        (evidence / "dependency-closure.json").write_text(json.dumps({
+            "modules": closure, "pinned_external_objects": {m: str(p) for m, p in objects.items()}
+        }, indent=2) + "\n")
+        (evidence / "source-sha256.json").write_text(json.dumps(
+            {m: closure[m]["sha256"] for m in modules}, indent=2) + "\n")
+        print("PASS: import preflight; " + str(len(modules)) + " source modules, " +
+              str(len(objects)) + " pinned external imports", flush=True)
         (evidence / "module-order.json").write_text(json.dumps(modules, indent=2) + "\n")
         if "statement_types" in unit:
             sm = unit["statement_module"]
             if sm not in modules:
                 raise ValueError("Main must import the frozen statement module")
-            frozen = project.joinpath(*sm.split(".")).with_suffix(".lean").read_bytes()
+            frozen = source_bytes[sm]
             if hashlib.sha256(frozen).hexdigest() != unit["statement_sha256"]:
                 raise ValueError("frozen statement source hash mismatch; obtain author review before changing it")
-        source_hashes = {}
         for module in modules:
             rel = Path(*module.split("."))
             source = src / rel.with_suffix(".lean")
             target = obj / rel.with_suffix(".olean")
             source.parent.mkdir(parents=True, exist_ok=True)
             target.parent.mkdir(parents=True, exist_ok=True)
-            original = (project / rel.with_suffix(".lean")).read_bytes()
-            if REPAIR_MARKER.search(original.decode("utf-8")):
-                raise RuntimeError("Unfinished proof in " + module + "; complete and commit the Lean source before certification")
-            source.write_bytes(original)
-            source_hashes[module] = hashlib.sha256(original).hexdigest()
-            (evidence / "source-sha256.json").write_text(json.dumps(source_hashes, indent=2) + "\n")
+            source.write_bytes(source_bytes[module])
             run(module + "-compile", ["lean", "-o", str(target), str(source)])
             run(module + "-kernel", ["leanchecker", "-v", module])
         audit = src / "NightfallNamedAudit.lean"

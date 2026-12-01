@@ -17,7 +17,11 @@ for c in claims:
         "analytic_elementary_verified_finite","historically_scoped_lean_with_import",
         "author_analytic_candidate","exact_identity_conditional_algorithm",
         "synthesis_not_mathematical_theorem",
+        "external_author_reported_lean_not_replayed",
     }
+    if c["status"]=="external_author_reported_lean_not_replayed":
+        assert "external" in c["id"] and "not independently replayed" in c["certificate"].lower()
+        assert "not original nightfall" in c["limit"].lower()
     for d in c.get("dependencies",[]):
         assert d in source and d!=c["id"]
 for e in g["transfers"]:
@@ -25,7 +29,7 @@ for e in g["transfers"]:
     assert e["operator"] and e["test"]
     assert e["relation"] in {
         "case_study_not_logical_implication","conditional_source_reuse",
-        "conditional_theorem_import",
+        "conditional_theorem_import","hypothesis_not_logical_implication",
     }
     if e["relation"]=="conditional_theorem_import":
         assert e["from"] in {"product_all_degree","q2"}

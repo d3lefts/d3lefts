@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Development compile of a plain-module Lean source tree on the pinned GitHub runner.
+
+Compiles every local module in dependency order (in parallel where possible),
+continues past failures, and prints every diagnostic. Not a certification:
+certification uses scripts/nightfall_source_replay.py (kernel replay + axiom audit).
+"""
+import os, subprocess, sys, time, json
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from nightfall_source_replay import local_imports, dependency_order
+
+if sys.argv[1] == "--unit":
+    unit = json.loads(sys.argv[2])
+    project = (Path(unit["directory"]) / "project").resolve()
+    roots = dependency_order(project, unit["modules"])
+    workspace = Path("/tmp/mathlib4")
+else:
+    project = Path(sys.argv[1]).resolve()
+    roots = None
+    workspace = Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/mathlib4")
+obj = Path("/tmp/nightfall-dev-obj"); obj.mkdir(parents=True, exist_ok=True)
+mods = {}
+if not project.is_dir():
+    raise ValueError("missing project")
+for f in (sorted(project.rglob("*.lean")) if roots is None else
+          [project.joinpath(*m.split(".")).with_suffix(".lean") for m in roots]):
+    m = ".".join(f.relative_to(project).with_suffix("").parts)
+    mods[m] = f
+if not mods:
+    raise ValueError("empty project")
+deps = {m: [d for d in local_imports(f) if d in mods] for m, f in mods.items()}
+env = os.environ.copy()
+env["LEAN_PATH"] = str(obj) + os.pathsep + subprocess.check_output(
+    ["lake", "env", "printenv", "LEAN_PATH"], cwd=workspace, text=True).strip()
+state = {}
+import hashlib
+key = {}
+def build(m):
+    if any(state.get(d) != "ok" for d in deps[m]):
+        state[m] = "skipped"; return m, "skipped", "", 0
+    out = obj / Path(*m.split(".")).with_suffix(".olean")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    key[m] = hashlib.sha256((mods[m].read_text() + "".join(key[d] for d in sorted(deps[m]))).encode()).hexdigest()
+    stamp = out.with_suffix(".key")
+    if out.exists() and stamp.exists() and stamp.read_text() == key[m]:
+        state[m] = "ok"; return m, "ok", "(cached)", 0
+    t = time.time()
+    try:
+        p = subprocess.run(["lean", "-o", str(out), str(mods[m])], cwd=project, env=env,
+                       text=True, capture_output=True, timeout=3000)
+    except subprocess.TimeoutExpired:
+        state[m] = "fail"
+        stamp.unlink(missing_ok=True)
+        return m, "fail", "Lean compilation timed out", time.time() - t
+    state[m] = "ok" if p.returncode == 0 else "fail"
+    if state[m] == "ok":
+        stamp.write_text(key[m])
+    elif stamp.exists():
+        stamp.unlink()
+    return m, state[m], p.stdout + p.stderr, time.time() - t
+pending = set(mods)
+with ThreadPoolExecutor(max_workers=4) as ex:
+    running = {}
+    while pending or running:
+        for m in sorted(pending):
+            if all(d in state for d in deps[m]) and m not in running:
+                running[m] = ex.submit(build, m)
+        pending -= set(running)
+        done = [m for m, f in running.items() if f.done()]
+        for m in done:
+            _, st, log, dt = running.pop(m).result()
+            print(f"##### {m}: {st} ({dt:.0f}s)", flush=True)
+            if log.strip():
+                print(log, flush=True)
+        if pending and not running:
+            raise RuntimeError("unresolved/cyclic imports: " + ", ".join(sorted(pending)))
+        if not done:
+            time.sleep(0.5)
+print("===== SUMMARY =====")
+for m in sorted(mods):
+    print(f"{state.get(m)} {m}")
+sys.exit(0 if len(state) == len(mods) and all(v == "ok" for v in state.values()) else 1)
