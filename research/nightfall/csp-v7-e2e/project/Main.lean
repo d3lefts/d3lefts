@@ -1,3 +1,6 @@
 import Algebra
+import CurvatureGeometry
+import CurvatureDeterminant
 import RicciOptics
 import RelativeCalibration
+import Statements
