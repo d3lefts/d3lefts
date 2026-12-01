@@ -33,3 +33,7 @@ general triple dependence and marginal equality. No replay selector for incomple
 ## State lower-bound continuation
 
 Marginals.lean adds candidates for evaluation injectivity, the exact distance interpretation, and outside-region agreement forcing equality below distance 2^L. The coherent/dephased reduced matrix entries are defined by the finite double sum with the complement-trace Kronecker delta; their equality is proved entrywise for all subsets below distance. This is a source-level formalization of the marginal lower-bound mechanism, not the arbitrary-density-matrix upper bound or a finished kernel receipt. Remaining bridge: identify these entries with actual complex matrix partial trace, exhibit full coherent vs dephased inequality, and prove stabilizer-generator sufficiency.
+
+## Incidence continuation
+
+Incidence.lean implements the actual recursively tensorized row and its binary dot evaluation, proves candidate row nonzero/injective, and formalizes the exact row-sum iff coordinate-line statement by induction and 27 local cases. This connects the row dependence classification to the actual code, not an abstract graph assumption. Uniform pushforward marginals, relabeling impossibility, and minimal Euclidean dimension remain separate proof units. All new source is pending elaboration.
