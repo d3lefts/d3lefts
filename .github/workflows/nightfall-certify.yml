@@ -1,0 +1,158 @@
+name: NIGHTFALL manuscript certification
+# One workflow for every manuscript.
+#  1. diagnostics: compiles the declared transitive import closure on the pinned
+#     toolchain, continues past failures, reports ALL errors at once (cached between runs).
+#  2. receipt: only if diagnostics is fully green, a fresh uncached kernel replay
+#     (leanchecker + named axiom audit) of the unit's declared endpoints.
+# Select the unit in .nightfall/certify.json, or pass `unit` to workflow_dispatch.
+on:
+  push:
+    branches: ['cert/**']
+  pull_request:
+    paths:
+      - '.github/workflows/nightfall-certify.yml'
+      - 'scripts/nightfall_dev_compile.py'
+  workflow_dispatch:
+    inputs:
+      unit:
+        description: 'Path to the replay unit JSON (or use branch .nightfall/certify.json)'
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: certify-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    outputs:
+      unit: ${{ steps.unit.outputs.unit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: unit
+        name: Resolve and validate one replay unit
+        env:
+          REQUESTED_UNIT: ${{ inputs.unit || '' }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'scripts')
+          from nightfall_e2e import validate
+          root = Path.cwd()
+          if os.environ['GITHUB_EVENT_NAME'] == 'pull_request':
+              directory = 'research/nightfall/compiler-smoke'
+              unit = dict(id='certify-smoke', directory=directory, modules=['SmokeTyped'],
+                          declarations=['Nightfall.CompilerSmoke.typed'],
+                          statement_module='SmokeStatements',
+                          statement_sha256=hashlib.sha256((root / directory / 'project/SmokeStatements.lean').read_bytes()).hexdigest(),
+                          statement_types={'Nightfall.CompilerSmoke.typed':'Nightfall.CompilerSmoke.claim'})
+          else:
+              selected = os.environ['REQUESTED_UNIT'] or json.loads(Path('.nightfall/certify.json').read_text())['unit']
+              path = (root / selected).resolve()
+              if not path.is_relative_to(root) or Path(selected).is_absolute():
+                  raise ValueError('unit must be a repository-relative JSON file')
+              unit = json.loads(path.read_text())
+          validate({'schema':'nightfall-e2e/v1','manuscript':'source replay','units':[unit]})
+          if 'modules' not in unit:
+              raise ValueError('one source-only project required')
+          if len(set(unit['declarations'])) != len(unit['declarations']):
+              raise ValueError('duplicate endpoint')
+          project = (root / unit['directory'] / 'project').resolve()
+          if not project.is_relative_to(root) or not project.is_dir():
+              raise ValueError('missing project within repository')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              print('unit=' + json.dumps(unit, separators=(',', ':')), file=f)
+              print('key=' + hashlib.sha256(unit['directory'].encode()).hexdigest(), file=f)
+          PY
+      - uses: ./.github/actions/setup-nightfall-lean
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: /tmp/nightfall-dev-obj
+          key: certify-obj-${{ steps.unit.outputs.key }}-${{ hashFiles('docs/lean-compiler-lock.json', 'scripts/nightfall_dev_compile.py', 'scripts/nightfall_source_replay.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: certify-obj-${{ steps.unit.outputs.key }}-${{ hashFiles('docs/lean-compiler-lock.json', 'scripts/nightfall_dev_compile.py', 'scripts/nightfall_source_replay.py') }}-
+      - name: Compile the declared import closure (diagnostics, not certification)
+        id: compile
+        continue-on-error: true
+        env:
+          UNIT_JSON: ${{ steps.unit.outputs.unit }}
+        run: |
+          set -euo pipefail
+          python3 scripts/nightfall_dev_compile.py --unit "$UNIT_JSON" 2>&1 | tee /tmp/diagnostics.log
+      - if: ${{ !cancelled() }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: /tmp/nightfall-dev-obj
+          key: certify-obj-${{ steps.unit.outputs.key }}-${{ hashFiles('docs/lean-compiler-lock.json', 'scripts/nightfall_dev_compile.py', 'scripts/nightfall_source_replay.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo '## Module status'
+            echo '```'
+            sed -n '/===== SUMMARY =====/,$p' /tmp/diagnostics.log | grep -v '^ok ' || true
+            echo "ok modules: $(grep -c '^ok ' /tmp/diagnostics.log || true)"
+            echo '```'
+            echo '## Errors'
+            echo '```'
+            grep -E '\.lean:[0-9]+:[0-9]+: error' /tmp/diagnostics.log | head -100 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: diagnostics
+          path: /tmp/diagnostics.log
+          retention-days: 30
+      - name: Fail unless every required module compiled
+        if: steps.compile.outcome != 'success'
+        run: exit 1
+  receipt:
+    needs: diagnostics
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify pipeline rejects nonzero runner exit (PR smoke only)
+        if: github.event_name == 'pull_request'
+        run: |
+          set -euo pipefail
+          if bash -e -o pipefail -c 'set -euo pipefail; (exit 19) | tee /tmp/inner-pipeline-regression.log; echo false-pass'; then
+            echo "Receipt pipeline masked the failing producer"
+            exit 1
+          fi
+      - uses: ./.github/actions/setup-nightfall-lean
+      - name: Fresh uncached kernel replay and named axiom audit
+        env:
+          UNIT_JSON: ${{ needs.diagnostics.outputs.unit }}
+        run: |
+          set -euo pipefail
+          python3 scripts/nightfall_source_replay.py --out "$RUNNER_TEMP/receipt" \
+            --unit "$UNIT_JSON" 2>&1 | tee "$RUNNER_TEMP/receipt.log"
+          grep -Fx 'PASS: source-only kernel replay and named axiom audit' "$RUNNER_TEMP/receipt.log"
+          test "$(cat "$RUNNER_TEMP/receipt/commit.txt")" = "$GITHUB_SHA"
+          test -s "$RUNNER_TEMP/receipt/source-sha256.json"
+          echo "Kernel receipt: PASS for commit $GITHUB_SHA (named endpoints only)" >> "$GITHUB_STEP_SUMMARY"
+      - if: success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kernel-receipt
+          path: |
+            ${{ runner.temp }}/receipt
+            ${{ runner.temp }}/receipt.log
+          if-no-files-found: error
+          retention-days: 90
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: failed-replay-diagnostics
+          path: |
+            ${{ runner.temp }}/receipt
+            ${{ runner.temp }}/receipt.log
+          if-no-files-found: warn
+          retention-days: 30
