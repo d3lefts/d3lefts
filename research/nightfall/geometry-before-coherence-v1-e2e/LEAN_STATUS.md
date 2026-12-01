@@ -45,3 +45,7 @@ Price.lean constructs local linear coefficient maps on finite product bases, exp
 ## Generating checks and information-set decoding
 
 CodeGenerators.lean constructs every minimum-weight basis word, proves it spans the recursive code through actual binary sums, characterizes the code by all coordinate-line parity checks, and implements the explicit information-set encode/decode equivalence with cardinalities. This supplies the two generating-check mechanisms and the suffix local decoding substrate; no claim yet of stabilizer density-matrix uniqueness or full tensor regrouping.
+
+## Stabilizer upper-bound continuation
+
+DensityUniqueness.lean uses actual complex positive semidefinite matrices. The zero diagonal and saturation-of-permutation-check lemmas are derived from the Mathlib PSD quadratic-form kernel criterion, not assumed. Every forbidden line parity forces the corresponding column to vanish, and every minimum-weight X basis shift identifies columns. Finite code generation and trace normalization yield the canonical rank-one density among arbitrary PSD trace-one matrices. The remaining bridge must derive the Z/X check expectations from actual reduced density matrix equality at the stated marginal order. Source candidates only; no compiler job.

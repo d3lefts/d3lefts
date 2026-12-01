@@ -124,7 +124,8 @@ theorem line_checks_characterize_code (n : ℕ) (x : Site n → ZMod 2) :
       obtain ⟨a,ha⟩ := ih left hl
       obtain ⟨b,hb⟩ := ih right hr
       refine ⟨(a,b),?_⟩
-      rintro ⟨i,s⟩
+      funext site
+      rcases site with ⟨i,s⟩
       fin_cases i
       · change eval n a s = x (0,s)
         exact congrFun ha s
@@ -132,7 +133,7 @@ theorem line_checks_characterize_code (n : ℕ) (x : Site n → ZMod 2) :
         exact congrFun hb s
       · change eval n (add n a b) s = x (2,s)
         rw [eval_add,congrFun ha s,congrFun hb s]
-        exact h (0,s) (1,s) (2,s) (Or.inr (by decide))
+        exact h (0,s) (1,s) (2,s) (Or.inr ⟨by decide,by decide,by decide,rfl,rfl⟩)
   · rintro ⟨w,rfl⟩
     exact eval_line_checks n w
 
@@ -161,7 +162,8 @@ theorem info_read_decode (n : ℕ) (f : InfoSite n → ZMod 2) :
   induction n with
   | zero => funext s; cases s; rfl
   | succ n ih =>
-    rintro ⟨i,s⟩
+    funext site
+    rcases site with ⟨i,s⟩
     fin_cases i
     · change infoRead n (infoDecode n (fun s => f (0,s))) s=f (0,s)
       rw [ih]
