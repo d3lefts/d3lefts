@@ -1,6 +1,10 @@
 # Secant–annihilator duality
 
-> **Scope note (1 Dec 2026).** This is not the unifying theory. The exact duality restates determinability and does not explain or predict the program's thresholds. The unifying candidate is `../observation-unification/MEASURE.md` (Conjecture CI). This file is kept for its Lean core and the Theorem L note.
+> **Scope note (revised 2 Dec 2026).** The kernel–secant intersection identity has classical linear-algebra antecedents, and its abstract form is not claimed as new.
+>
+> The contribution is a task-relative duality framework. A task is represented by its admissible secant geometry, an interface by its observation operator and kernel, and recoverability becomes exact geometric separation. The framework applies uniformly across linear observation, phase retrieval, marginal reconstruction and quantum state determination. It comes with a quantitative theory of the cost of separation: recovery thresholds, transcript capacity, fiber multiplicity, and the representation-minimized (intrinsic) fiber correction of §3a.
+>
+> Domain-specific secant identifiability frameworks exist: algebraic phase-retrieval injectivity, tensor decomposition, the null-space property. A priority read must confirm the cross-domain, task-relative and representation-minimized formulation. SA-Q\* (§3a) is a conjecture. Within observation cost, this framework is complementary to CI (`../observation-unification/MEASURE.md`) and is not superseded by it.
 
 **NIGHTFALL unifying statement, draft v0.1, 1 December 2026.** Research owner: Devin J. Wright. Drafted with Claude.
 
