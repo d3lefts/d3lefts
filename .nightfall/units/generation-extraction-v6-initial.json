@@ -218,6 +218,12 @@
     "Nightfall.GEv6.tight_root_checked",
     "Nightfall.GEv6.tight_no_seven",
     "Nightfall.GEv6.locality3_witness_card",
-    "Nightfall.GEv6.locality3_witness_rank"
+    "Nightfall.GEv6.locality3_witness_rank",
+    "Nightfall.GEv6.binary_entropy_sharp",
+    "Nightfall.GEv6.pair_entropy_payment",
+    "Nightfall.GEv6.one_query_fourier_expansion",
+    "Nightfall.GEv6.polynomial_mean",
+    "Nightfall.GEv6.polynomial_variance",
+    "Nightfall.GEv6.one_query_variance_bound"
   ]
 }
