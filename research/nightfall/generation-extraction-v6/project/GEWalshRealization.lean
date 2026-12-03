@@ -6,14 +6,6 @@ on the 16-bit tensor space. The proof uses orbit transport, exact XOR
 convolution, and the transpose action on the binary dot product. -/
 namespace Nightfall.GEv6
 open Finset
-abbrev Mask16 := BitVec 16
-
-def maskXorEquiv (x : Mask16) : Mask16 ≃ Mask16 where
-  toFun := fun y => x ^^^ y
-  invFun := fun y => x ^^^ y
-  left_inv := by intro y; rw [← BitVec.xor_assoc,BitVec.xor_self,BitVec.zero_xor]
-  right_inv := by intro y; rw [← BitVec.xor_assoc,BitVec.xor_self,BitVec.zero_xor]
-
 def maskOrbitEquiv (g : Fin 11) : Mask16 ≃ Mask16 where
   toFun := orbitGenerator g.val
   invFun := orbitGenerator g.val
@@ -41,9 +33,6 @@ theorem maskAdjoint_invariant (f : Mask16 → ℤ) (hf : OrbitInvariantInt f)
 
 /-- A symbolic identity on all 32 input bits. No sampling of input
 masks and no native evaluation axiom is used. -/
-@[simp] theorem maskBit_false : maskBit false = 0 := rfl
-@[simp] theorem maskBit_true : maskBit true = 1 := rfl
-
 theorem maskDot_adjoint (g : Fin 11) (x y : Mask16) :
     maskDot x (orbitGenerator g.val y) = maskDot (maskAdjointEquiv g x) y := by
   fin_cases g <;>

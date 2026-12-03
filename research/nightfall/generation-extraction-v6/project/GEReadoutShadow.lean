@@ -1,4 +1,4 @@
-import GEConcreteShadow
+import GEMaskWalshCore
 
 /-! Actual ordered binary readouts on the order-four mask law. Matching
 all readout distributions of size at most k implies that all nonzero
