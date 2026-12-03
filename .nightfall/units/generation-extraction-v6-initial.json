@@ -1,0 +1,32 @@
+{
+  "id": "generation-extraction-v6-initial",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEMain"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.product_component_common",
+    "Nightfall.GEv6.component_entropy_chain",
+    "Nightfall.GEv6.finite_ledger",
+    "Nightfall.GEv6.loss_decomposition",
+    "Nightfall.GEv6.posterior_centered",
+    "Nightfall.GEv6.posterior_mean_optimal",
+    "Nightfall.GEv6.bernoulli_pearson",
+    "Nightfall.GEv6.pearson_weighted",
+    "Nightfall.GEv6.risk_certificate_sound",
+    "Nightfall.GEv6.matching_risk_policy",
+    "Nightfall.GEv6.relation_mass_bound",
+    "Nightfall.GEv6.log_weak_duality",
+    "Nightfall.GEv6.relation_weak_duality",
+    "Nightfall.GEv6.matching_center_optimal",
+    "Nightfall.GEv6.collision_pairing_bound",
+    "Nightfall.GEv6.collision_cap",
+    "Nightfall.GEv6.collision_ratios",
+    "Nightfall.GEv6.collision_objectives",
+    "Nightfall.GEv6.strict_entropy_gap_arithmetic",
+    "Nightfall.Route1Polylog.route1_wyner_general",
+    "Nightfall.Route1Polylog.info_empty",
+    "Nightfall.Route1Polylog.info_chain",
+    "Nightfall.FiniteMixtureEntropyChain.finite_mixture_entropy_chain"
+  ]
+}

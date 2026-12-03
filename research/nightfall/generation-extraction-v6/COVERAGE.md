@@ -1,0 +1,33 @@
+# Generation and Extraction v6 — source-replay intake
+
+Frozen compiled PDF SHA256: 593242e43cd170bf2189e83c7262e1dcb9984d285edd1a0d2587f8242abe2ddc
+Source-export PDF SHA256: 30ea043156c51b8650622a23c8083153676df840b38455413c83bc55482417c2
+Checker PDF SHA256: 9ff9d65ee1f698c90bfcb8402c96f533f2ccc18e29df8ffa898ccf4b057aa812
+Base main commit: dc69025e9ae512a9524194c2177c3a52cbd9df14
+Compiler: unchanged repository lock v4.36.0-rc2; Mathlib 9d581dfff2e41de989072ea63abf3daf69311520.
+
+Status: initial source implementation, UNCOMPILED; not end-to-end coverage. This unit deliberately lists only implemented endpoints. Do not count helper lemmas as entire manuscript theorems. No new axioms, admitted proofs, or native-decide trust extensions are intended.
+
+| v6 result | Existing dependency or new work | Remaining gate |
+|---|---|---|
+| 3.1 | Route1WynerGeneral.route1_wyner_general (actual namespace Nightfall.Route1Polylog) | fresh receipt |
+| 3.2–3.3 | Route1 and affine Wyner modules | regrouping, independence and exact block cost |
+| 4.1–4.3 | v5 checkpoint gives full paper proofs | harmonic matrix inequality, entropy/coarsening scheduler, BV lower bound |
+| 5.4–5.13 | v5 checkpoint and quadratic converse | all original-coordinate coset mixture and decoded sign endpoints |
+| 6.1–6.4 | cited quantum common randomness results | formal quantum model and cited dependency bridges |
+| 7.1 | GECommon.product_component_common | normalize product components, identify canonical maximal label |
+| 7.2(a,b,d) | existing info_empty, info_chain, route1_wyner_general; finite_ledger | arbitrary-latent chain, adaptive tree ledger, exact hypothesis matching |
+| 7.2(c,e–g) | component_entropy_chain, finite_mixture_entropy_chain | Pinsker bound, conditional cut split, infimum and attainment |
+| 7.3 | v5 checkpoint | slow-leakage depth inequality and all hypothesis bridges |
+| 7.5, 8.1–8.4 | flagship source inventory and TensorCharacter | support graph, compressed center, overlap and Weyl rank |
+| 9.1–9.2 | tensor character / fiber counts | exact rank-ball filtration and depth count |
+| 10.1–10.2 | oracle identification and generation construction | quantum POVM upper bound, phase algorithm, binary KL and classical span |
+| 11.1–11.3 | known code and finite shadow model | support matching, Fourier moments, exact 14-bit result |
+| 11.4–11.6 | GEShadow pairing/cap/arithmetic | derive Walsh orthogonality, nonnegative orbit certificates, Jensen, exact all-mask sign checks and dual proof |
+| 11.7 | independent finite search in supplied review | kernel-check fixed rational certificate and complete subspace exclusion |
+| 12.1 | GERisk posterior optimality, Pearson algebra, actual finite read-tree soundness and matching | derive full Bayes-risk identity from transcript, Bellman existence, gain certificate, randomized policies |
+| 12.2 | GEGeneration relation weak duality and reciprocal matching | joint-law KL representation, compactness, stationarity, marginal and existence |
+
+Open conjectures are not endpoints. The manuscript's stronger structural CI remains open.
+
+Initial unit uses existing workflow nightfall-certify.yml; diagnostics first then clean kernel replay and axiom audit. Branch-specific selector only; no main mutation. No assertion of successful compilation before receipt. Do not promote the unit to whole-manuscript coverage until each missing item has an actual fully quantified proof and named endpoint.
