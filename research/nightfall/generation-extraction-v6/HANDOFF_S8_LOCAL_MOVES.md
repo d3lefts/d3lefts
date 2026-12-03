@@ -78,3 +78,15 @@ Integration: cherry-pick `GEParallelCost.lean`, `GECharacterMarginals.lean`, `GE
 (plus the three from Update 2 if not yet taken); add imports to `GEMain`; append the new names from the s8 unit.
 Still not taken: [3,2,2]^⊗L instance results (A_d = 2^L, P_d = 1, minimum words = rank-one tensors, Δ_d), dim A_k = |C||V_k|,
 intersecting-code simplification B_k = W_k × C*, kernel dimension 4^r − R_k / full-determination corollary.
+
+## Update 4 (2026-12-03 ~01:10 CT) — intersecting codes
+Receipt: run 47051378554, commit 0e4bf67, diagnostics + fresh kernel replay PASS, artifact `kernel-receipt` 15693422503.
+Unit lists 97 endpoints, all on [propext, Classical.choice, Quot.sound].
+
+- `GEIntersecting` (imports GEParallelCost, GEWeylRank), namespace `Nightfall.GEv6.Intersecting`, `IsIntersecting C`:
+  `blockCode_unique` (at most one nonzero block subcode), `pow_sum_finrank_blockCode_le` (2^{Σ_b dim C(b)} ≤ |W_k|, hence
+  2^{P_k} ≤ |W_k|, i.e. Δ_k = A_k − log2|W_k| ≤ A_k − P_k), `exists_coeffs_of_support` (supports of nonzero codewords are
+  information sets), `admissible_iff_wt` (k ≥ d ⇒ B_k = W_k × C*), `finrank_compressedPaulis_intersecting` (R_k = |W_k|·|C*|).
+
+Remaining §8/§D items not yet formalized: [3,2,2]^⊗L instance (d = 2^L, intersecting, minimum words = 3^L rank-one tensors,
+A_d = 2^L, P_d = 1, gap 2^L − 1, Δ_d formula, tensor-rank filtration); dim A_k = |C|·|V_k| for the block algebra.
