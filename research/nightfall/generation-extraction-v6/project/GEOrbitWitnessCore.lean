@@ -125,7 +125,8 @@ theorem bv_rankBall_iff_reach {n : ℕ} (P : Finset (BitVec n)) (k : ℕ) (x : B
   induction k generalizing x with
   | zero => simp [bvRankBall,rankReach]
   | succ k ih =>
-    simp only [bvRankBall,mem_union,mem_image,mem_product,rankReach]
+    simp only [bvRankBall,mem_union,mem_image,rankReach]
+    simp only [Finset.mem_product]
     constructor
     · rintro (h | ⟨⟨y,p⟩,⟨hy,hp⟩,rfl⟩)
       · exact Or.inl ((ih x).mp h)
@@ -159,7 +160,7 @@ set_option maxHeartbeats 0 in
 theorem representative_predecessor_checks :
     (List.range 30).all repPrevCheck = true := by decide
 
-/-- Pilot for kernel-only reflection; the full mask cover is split
+/- Pilot for kernel-only reflection; the full mask cover is split
 into independently reducible block statements in GEOrbitAllChecks. -/
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in

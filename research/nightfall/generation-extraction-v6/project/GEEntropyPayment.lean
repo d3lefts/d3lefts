@@ -47,7 +47,7 @@ theorem binary_entropy_sharp (x : ℝ) (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     have hq : HasDerivAt (fun z : ℝ => 4*L*z*(1-z)) (4*L*(1-2*u)) u := by
       have he := ((hasDerivAt_id u).const_mul (4*L)).mul
         ((hasDerivAt_const u (1:ℝ)).sub (hasDerivAt_id u))
-      convert he using 1 <;> ring
+      convert he using 1 <;> simp [Pi.mul_apply,Pi.sub_apply,id] <;> ring
     exact (Real.hasDerivAt_binEntropy hu0.ne' (by linarith)).sub hq
   have hdder (u : ℝ) (hu0 : 0 < u) (hu1 : u < 1) :
       HasDerivAt d (8*L-1/(u*(1-u))) u := by
@@ -58,7 +58,8 @@ theorem binary_entropy_sharp (x : ℝ) (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
       ((hasDerivAt_id u).const_mul (2:ℝ))).const_mul (4*L)
     convert (h1.sub h2).sub h3 using 1
     · rfl
-    · field_simp [hu0.ne',show 1-u ≠ 0 by linarith]; ring
+    · simp only [Pi.sub_apply,id_eq]
+      field_simp [hu0.ne',show 1-u ≠ 0 by linarith] <;> ring
   have hdc (u : ℝ) (hu0 : 0 < u) (huc : u ≤ c) :
       8*L-1/(u*(1-u)) ≤ 0 := by
     have hu1 : u < 1 := by linarith
@@ -85,7 +86,7 @@ theorem binary_entropy_sharp (x : ℝ) (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     unfold d
     norm_num
   have hdmon : MonotoneOn d (Set.Icc c (1/2)) := by
-    apply monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc _ _)
+    apply monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun u => 8*L-1/(u*(1-u))) (convex_Icc _ _)
     · intro u hu
       exact (hdder u (hc0.trans_le hu.1) (by linarith [hu.2])).continuousAt.continuousWithinAt
     · intro u hu
@@ -95,7 +96,7 @@ theorem binary_entropy_sharp (x : ℝ) (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
       have h' := Set.interior_subset hu
       exact hdh u h'.1 h'.2
   have hganti : AntitoneOn g (Set.Icc c (1/2)) := by
-    apply antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc _ _) hgcont.continuousOn
+    apply antitoneOn_of_hasDerivWithinAt_nonpos (f' := d) (convex_Icc _ _) hgcont.continuousOn
     · intro u hu
       have h' := Set.interior_subset hu
       exact (hgder u (hc0.trans_le h'.1) (by linarith [h'.2])).hasDerivWithinAt
@@ -113,7 +114,7 @@ theorem binary_entropy_sharp (x : ℝ) (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
       exact (hgder u hu.1 (by linarith [hu.2])).differentiableAt.differentiableWithinAt
     · rw [interior_Icc]
       have hanti : AntitoneOn d (Set.Ioo 0 c) := by
-        apply antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ioo _ _)
+        apply antitoneOn_of_hasDerivWithinAt_nonpos (f' := fun u => 8*L-1/(u*(1-u))) (convex_Ioo _ _)
         · intro u hu
           exact (hdder u hu.1 (by linarith [hu.2])).continuousAt.continuousWithinAt
         · intro u hu

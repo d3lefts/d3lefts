@@ -46,7 +46,8 @@ theorem trie_insert_correct (d : ℕ) (t : MaskTrie) (x y : ℕ)
     have hy' : y/2 < 2^d := by rw [Nat.pow_succ] at hy; omega
     have hs (t : MaskTrie) := ih t (x/2) (y/2) hx' hy'
     cases t <;> by_cases hxp : x%2 = 0 <;> by_cases hyp : y%2 = 0 <;>
-      simp [trieInsert,trieMember,hxp,hyp,hs,trie_empty_false] <;> omega
+      simp only [trieInsert,trieMember,hxp,hyp,if_true,if_false] <;>
+      simp only [hs,trie_empty_false,Bool.false_eq_true,or_false,false_or] <;> omega
 
 def trieOfList {n : ℕ} (C : List (BitVec n)) : MaskTrie :=
   C.foldr (fun x t => trieInsert n t x.toNat) .empty
@@ -75,8 +76,9 @@ def nextXorCandidates {n : ℕ} (C : List (BitVec n)) (v : BitVec n) : List (Bit
 theorem mem_nextXorCandidates {n : ℕ} (C : List (BitVec n)) (v x : BitVec n) :
     x ∈ nextXorCandidates C v ↔
       x ∈ C ∧ v.toNat < x.toNat ∧ x.getLsbD v.toNat.log2 = false ∧ (x ^^^ v) ∈ C := by
-  simp [nextXorCandidates,nextXorCandidatesWith,List.mem_filter,Bool.and_eq_true,
-    trieOfList_correct, and_assoc]
+  have ht := trieOfList_correct C (x ^^^ v)
+  simp only [nextXorCandidates,nextXorCandidatesWith,List.mem_filter,Bool.and_eq_true,
+    decide_eq_true_eq,Bool.not_eq_true',ht,and_assoc]
 
 def xorExcludes {n : ℕ} : ℕ → List (BitVec n) → Bool
   | 0, _ => false
@@ -95,7 +97,7 @@ def pivotHalf {n : ℕ} (H : Finset (BitVec n)) (b : ℕ) : Finset (BitVec n) :=
 theorem pivot_half_space {n : ℕ} (H : Finset (BitVec n)) (hH : XorSpace H) (b : ℕ) :
     XorSpace (pivotHalf H b) := by
   refine ⟨?_,?_⟩
-  · simp [pivotHalf,hH.1]
+  · exact Finset.mem_filter.mpr ⟨hH.1, by simp⟩
   · intro x hx y hy
     have hx' := Finset.mem_filter.mp hx
     have hy' := Finset.mem_filter.mp hy
@@ -124,7 +126,7 @@ theorem pivot_half_card {n : ℕ} (H : Finset (BitVec n)) (hH : XorSpace H)
         ⟨hH.2 _ hy'.1 _ hv,by simp [hybit,hb]⟩,?_⟩
       rw [BitVec.xor_assoc,BitVec.xor_self,BitVec.xor_zero]
   have hsum : H₀.card + H₁.card = H.card :=
-    Finset.card_filter_add_card_filter_not H (fun x => x.getLsbD b = false)
+    Finset.card_filter_add_card_filter_not (s := H) (fun x => x.getLsbD b = false)
   change 2*H₀.card = H.card
   omega
 

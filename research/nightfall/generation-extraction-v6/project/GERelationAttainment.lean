@@ -66,8 +66,10 @@ theorem centerProduct_continuous (p : X → ℝ) (hp : ∀ x, 0 < p x) :
   intro x _
   apply continuous_iff_continuousAt.mpr
   intro q
+  have h : ContinuousAt (fun r : Z → ℝ => neighborhoodMass N r x) q :=
+    (neighborhood_continuous N x).continuousAt
   exact (Real.continuousAt_rpow_const (neighborhoodMass N q x) (p x)
-    (Or.inr (hp x).le)).comp (neighborhood_continuous N x).continuousAt
+    (Or.inr (hp x).le)).comp (f := fun r : Z → ℝ => neighborhoodMass N r x) h
 
 theorem centerProduct_pos (p : X → ℝ) (q : Z → ℝ)
     (ha : ∀ x, 0 < neighborhoodMass N q x) :
@@ -100,8 +102,9 @@ theorem positive_center_exists [Nonempty Z] (hN : ∀ x, ∃ z, N x z) :
   obtain ⟨z, hz⟩ := hN x
   have hle : (if N x z then q z else 0) ≤ neighborhoodMass N q x := by
     unfold neighborhoodMass
-    exact Finset.single_le_sum (fun i _ => by
-      by_cases h : N x i <;> simp [h, hq.1 i]) (mem_univ z)
+    have hn (i : Z) : 0 ≤ (if N x i then q i else 0) := by
+      by_cases h : N x i <;> simp [h, hq.1 i]
+    exact Finset.single_le_sum (fun i _ => hn i) (mem_univ z)
   rw [if_pos hz] at hle
   exact (show 0 < q z by dsimp [q]; positivity).trans_le hle
 
@@ -141,7 +144,7 @@ theorem centerTilt_law [DecidableEq Z] (q : Z → ℝ) (hq : CenterLaw q) (z : Z
     unfold centerTilt
     by_cases h : i = z
     · simp only [h, if_true, mul_one]
-      exact add_nonneg (mul_nonneg (sub_nonneg.mpr h1) (hq.1 i)) h0
+      exact add_nonneg (mul_nonneg (sub_nonneg.mpr h1) (hq.1 z)) h0
     · simp only [h, if_false, mul_zero, add_zero]
       exact mul_nonneg (sub_nonneg.mpr h1) (hq.1 i)
   · unfold centerTilt
@@ -163,8 +166,7 @@ theorem neighborhood_tilt [DecidableEq Z] (q : Z → ℝ) (z : Z) (t : ℝ) (x :
     · subst i; by_cases hn : N x z <;> simp [hn]
     · by_cases hn : N x i <;> simp [h, hn]
   rw [he, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
-  simp
-  <;> ring
+  by_cases h : N x z <;> simp [h] <;> ring
 
 /-- First-order condition along each simplex vertex. All neighborhoods
 stay positive for t ≤ 1/2, so the derivative is of the actual objective. -/
@@ -191,10 +193,13 @@ theorem reciprocal_dual_feasible (p : X → ℝ) (hp1 : ∑ x, p x = 1)
     apply Finset.sum_congr rfl
     intro x _
     rw [neighborhood_tilt, one_div, Real.log_inv]
-    rfl
+    change -(p x * Real.log (a x+t*(b x-a x))) =
+      p x * -Real.log (a x+t*(b x-a x))
+    ring
   have hminf : IsMinOn f (Set.Icc (0 : ℝ) (1/2)) 0 := by
     intro t ht
     have hz : (0 : ℝ) ∈ Set.Icc (0 : ℝ) (1/2) := by constructor <;> norm_num
+    change f 0 ≤ f t
     rw [hobj 0 hz, hobj t ht]
     have hzero : centerTilt q z 0 = q := by funext i; simp [centerTilt]
     rw [hzero]
@@ -205,13 +210,16 @@ theorem reciprocal_dual_feasible (p : X → ℝ) (hp1 : ∑ x, p x = 1)
   have hd (x : X) : HasDerivAt (fun t : ℝ => -(p x * Real.log (a x+t*(b x-a x))))
       (-(p x * ((b x-a x)/(a x)))) 0 := by
     have hlin : HasDerivAt (fun t : ℝ => a x+t*(b x-a x)) (b x-a x) 0 := by
-      simpa using (hasDerivAt_const (0 : ℝ) (a x)).add
+      have h := (hasDerivAt_const (0 : ℝ) (a x)).add
         ((hasDerivAt_id (0 : ℝ)).mul_const (b x-a x))
+      convert h using 1 <;> simp [Pi.add_apply,id]
     have hne : a x+(0 : ℝ)*(b x-a x) ≠ 0 := by simpa using (ha x).ne'
     have hh := ((hlin.log hne).const_mul (p x)).neg
-    simpa using hh
+    convert hh using 1 <;> simp [Pi.neg_apply,div_eq_mul_inv,mul_comm]
   have hder : HasDerivAt f (∑ x, -(p x*((b x-a x)/a x))) 0 := by
-    exact HasDerivAt.sum (fun x _ => hd x)
+    convert HasDerivAt.sum (s := (Finset.univ : Finset X)) (fun x _ => hd x) using 1
+    funext t
+    simp [f,Finset.sum_apply]
   have hseg : segment ℝ (0 : ℝ) (1/2) ⊆ Set.Icc (0 : ℝ) (1/2) := by
     rw [segment_eq_Icc (by norm_num : (0:ℝ) ≤ 1/2)]
   have htang : (1/2 : ℝ) ∈ posTangentConeAt (Set.Icc (0 : ℝ) (1/2)) 0 := by

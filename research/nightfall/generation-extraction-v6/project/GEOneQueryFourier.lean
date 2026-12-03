@@ -38,8 +38,9 @@ theorem one_query_fourier_expansion (h₂ : ∀ x : G, x+x=0)
   unfold polynomial harmonicCoeff
   apply Finset.sum_congr rfl
   intro d _
+  change (∑ a, (↑(Real.sqrt (p a*p (a+d))) * K a (a+d) : ℂ).re * sign s d) =
+    (∑ a, (Real.sqrt (p a*p (a+d)) : ℂ)*K a (a+d)).re * sign s d
   rw [Complex.re_sum, Finset.sum_mul]
-  rfl
 
 theorem polynomial_mean (h₂ : ∀ x : G, x+x=0) (c : G → ℝ) :
     (∑ s : AddChar G ℂ, polynomial univ c s)/(Fintype.card G : ℝ) = c 0 := by
@@ -52,8 +53,6 @@ theorem polynomial_mean (h₂ : ∀ x : G, x+x=0) (c : G → ℝ) :
     simpa only [hz,mul_one] using sign_orthog h₂ x 0
   simp_rw [← Finset.mul_sum,h,mul_ite,mul_zero]
   simp
-  have hcard : (Fintype.card G : ℝ) ≠ 0 := by positivity
-  field_simp [hcard]
 
 theorem polynomial_variance (h₂ : ∀ x : G, x+x=0) (c : G → ℝ) :
     (∑ s : AddChar G ℂ, (polynomial univ c s-c 0)^2)/(Fintype.card G : ℝ) =
@@ -64,7 +63,8 @@ theorem polynomial_variance (h₂ : ∀ x : G, x+x=0) (c : G → ℝ) :
     unfold polynomial
     have h := Finset.sum_erase_add (s := (Finset.univ : Finset G))
       (fun d => c d * sign s d) (Finset.mem_univ 0)
-    simp [sign] at h
+    have hz : sign s (0:G) = 1 := by simp [sign]
+    rw [hz, mul_one] at h
     linarith
   simp_rw [he]
   rw [uniform_parseval h₂]

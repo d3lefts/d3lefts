@@ -110,3 +110,6 @@ Run 81 completed fresh uncached kernel replay and axiom audit for all 126 declar
 - `GERelationChannel`: exact feasible channel model, marginal positivity, Gibbs inequality, KL splitting and matching primal/dual attainment of channel information (nats). Source candidate pending replay. This closes the mathematical formulation gap between the center objective and actual mutual-information minimization; zero input atoms are handled by restriction to positive support.
 
 - `GEQuantumAttainment`: normalized Fourier measurement and normalized signed slice state, exact correct-outcome probability m/N, pointwise in the task secret. Source candidate pending replay; actual reversible gate synthesis and arbitrary PSD-effect square-root bridge remain separate.
+
+## Run 90 diagnostics repair
+Run 90 reached the six new independent proof roots. The earlier certified common-information and risk modules still compile. This patch addresses the reported errors in rank-ball membership, trie normalization, vector Parseval, finite relation optimization, binary entropy derivative, and scalar Fourier variance without changing statements. The new source remains unverified until replay. The all-mask pilot and representative checks reported no arithmetic error in run 90. Preserve receipt 81.

@@ -36,11 +36,13 @@ theorem vector_parseval (h₂ : ∀ x : G, x+x=0) (v : G → E) :
     calc
       _ = (inner ℂ (∑ x, (sign s x : ℂ) • v x)
           (∑ x, (sign s x : ℂ) • v x)).re := by
-        rw [inner_self_eq_norm_sq_to_K]; simp
+        rw [inner_self_eq_norm_sq_to_K, Complex.ofReal_re]
       _ = _ := by
         simp only [sum_inner, inner_sum, inner_smul_left, inner_smul_right,
           Complex.conj_ofReal, Complex.re_sum, Complex.mul_re, Complex.ofReal_re,
           Complex.ofReal_im, zero_mul, sub_zero, mul_zero, add_zero]
+        simp only [Finset.mul_sum]
+        rw [Finset.sum_comm]
         apply Finset.sum_congr rfl
         intro x _
         apply Finset.sum_congr rfl
@@ -63,7 +65,7 @@ theorem vector_parseval (h₂ : ∀ x : G, x+x=0) (v : G → E) :
       apply Finset.sum_congr rfl
       intro x _
       rw [Finset.sum_eq_single x]
-      · simp [inner_self_eq_norm_sq_to_K]
+      · simp only [if_pos rfl, inner_self_eq_norm_sq_to_K, Complex.ofReal_re]
       · intro y _ hy; simp [Ne.symm hy]
       · simp
 
@@ -194,7 +196,7 @@ theorem quantum_recovery_upper
     _ ≤ (Fintype.card U : ℝ)*(m : ℝ) := htotal
     _ = (m : ℝ)/(Fintype.card W : ℝ) *
         ((Fintype.card W : ℝ)*(Fintype.card U : ℝ)) := by
-      field_simp [hWpos.ne']; ring
+      field_simp [hWpos.ne'] <;> ring
 
 end Recovery
 
@@ -233,7 +235,7 @@ theorem sign_finite_sum {G J : Type*} [AddCommGroup G] [Fintype J]
   classical
   induction S using Finset.induction_on with
   | empty => simp [sign]
-  | @insert a S ha ih => rw [sum_insert ha, prod_insert ha, ← sign_mul h₂, ih]
+  | @insert a S ha ih => rw [sum_insert ha, prod_insert ha, ← Nightfall.StructuralInformation.T2UniformParseval.sign_mul h₂, ih]
 
 /-- The actual t-query phase-oracle run has precisely the frequency
 support used in quantum_recovery_upper. Query phases are characters of
