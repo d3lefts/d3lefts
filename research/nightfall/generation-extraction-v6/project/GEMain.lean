@@ -1,3 +1,4 @@
+import GEWalshSeedData
 import GELocalMoveCosets
 import GEWalshCollision
 import GEQuantumAttainment

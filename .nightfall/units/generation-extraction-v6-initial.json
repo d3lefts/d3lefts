@@ -259,6 +259,19 @@
     "Nightfall.GEv6.LocalMove.component_card",
     "Nightfall.GEv6.LocalMove.same_label_iff_reach",
     "Nightfall.GEv6.LocalMove.uniform_label_entropy",
-    "Nightfall.GEv6.LocalMove.component_label_entropy"
+    "Nightfall.GEv6.LocalMove.component_label_entropy",
+    "Nightfall.GEv6.maskBit_xor",
+    "Nightfall.GEv6.maskBit_and",
+    "Nightfall.GEv6.maskBit_injective",
+    "Nightfall.GEv6.maskDot_eq_parity",
+    "Nightfall.GEv6.maskDot_xor_left",
+    "Nightfall.GEv6.maskWalshSign_xor",
+    "Nightfall.GEv6.walsh_seed_checked",
+    "Nightfall.GEv6.seed_values_checked",
+    "Nightfall.GEv6.basis_values_checked",
+    "Nightfall.GEv6.basis_seed_members",
+    "Nightfall.GEv6.cert_den_nonzero",
+    "Nightfall.GEv6.cert_pointwise_row",
+    "Nightfall.GEv6.cert_spectral_row"
   ]
 }
