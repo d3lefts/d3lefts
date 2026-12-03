@@ -272,6 +272,24 @@
     "Nightfall.GEv6.basis_seed_members",
     "Nightfall.GEv6.cert_den_nonzero",
     "Nightfall.GEv6.cert_pointwise_row",
-    "Nightfall.GEv6.cert_spectral_row"
+    "Nightfall.GEv6.cert_spectral_row",
+    "Nightfall.GEv6.maskAdjoint_invariant",
+    "Nightfall.GEv6.maskDot_adjoint",
+    "Nightfall.GEv6.maskSign_adjoint",
+    "Nightfall.GEv6.maskWalsh_convolution",
+    "Nightfall.GEv6.maskWalsh_invariant",
+    "Nightfall.GEv6.maskConvolution_invariant",
+    "Nightfall.GEv6.invariant_at_representative",
+    "Nightfall.GEv6.walsh_seed_properties",
+    "Nightfall.GEv6.walsh_seed_exact",
+    "Nightfall.GEv6.orbitIndicator_invariant",
+    "Nightfall.GEv6.seed_compute_eq_walsh",
+    "Nightfall.GEv6.seed_walsh_realized",
+    "Nightfall.GEv6.maskBasis_invariant",
+    "Nightfall.GEv6.maskBasis_compute",
+    "Nightfall.GEv6.maskBasis_realized",
+    "Nightfall.GEv6.maskBasis_walsh_realized",
+    "Nightfall.GEv6.certificate_convolution_representation",
+    "Nightfall.GEv6.all_five_walsh_realized"
   ]
 }
