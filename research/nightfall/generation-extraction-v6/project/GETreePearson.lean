@@ -135,7 +135,7 @@ theorem optimal_tree_pearson (obs : I → X → A) (f : X → ℝ)
     have huχ := tree_gain_pearson obs f n p u hp hu h0 h1
     have hle := hmax u hu
     rw [huχ, htχ] at hle
-    exact (mul_le_mul_left (mul_pos h0 (sub_pos.mpr h1))).mp hle
+    exact (mul_le_mul_left₀ (mul_pos h0 (sub_pos.mpr h1))).mp hle
 
 theorem risk_nonnegative (obs : I → X → A) (f : X → ℝ) :
     ∀ (n : ℕ) (p : X → ℝ) (t : ReadTree I A), (∀ x, 0 ≤ p x) →

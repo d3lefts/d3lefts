@@ -77,3 +77,6 @@ GEOptimize compiled in full: the constructive restriction, disjoint-union assemb
 
 ## Run 75 and adaptive information ledger
 GEInfoChain compiled on the pinned toolchain, including the arbitrary finite observation chain and latent coarsening chain. GEInfoTree adds explicit recursively updated posterior laws for the actual adaptive read-tree extracted and residual latent information, an exact ledger identity, nonnegative generator information by entropy concavity, and the local common/within-component read-information split. The proof tracks the same latent and excludes reoptimization. The new module awaits compiler feedback. The original Pinsker requirement and source/cut bridges are still independent obligations.
+
+## Run 76
+GETreePearson elaboration reported a single local lemma-name error in the positive-factor inequality cancellation of optimal_tree_pearson. All other proofs in that module produced no errors. This commit uses the ordered-field cancellation lemma mul_le_mul_left₀. Fresh compilation is required.
