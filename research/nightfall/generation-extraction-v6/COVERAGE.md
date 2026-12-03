@@ -203,3 +203,10 @@ See `HISTORICAL_PROOF_EQUIVALENCE.md` and machine-readable `.json`. All 42 autho
 ## Clean receipt: exact ambient marginal/Walsh reduction
 
 Focused run [#160](https://github.com/d3lefts/d3lefts/actions/runs/47128870297), source `1b3d1e8dfabcdb47b0a1ecbf3ca2ef088aff2f66`, kernel-receipt artifact `15734009693` (SHA-256 `9d00617cc3e3315c64e4dbc05a442de1a23d0dcf3f6d5117a17b6ffc3bf8b8d7`). Diagnostics and fresh source-only kernel replay passed. All 48 focused names appear in the audited log; no nonstandard axiom was observed. For the actual order-four 81-coordinate code and every locality k ≥ 3, the set and infimum of feasible Wyner objective values equal those of the normalized, nonnegative Walsh-constrained Shannon problem. This focused receipt excludes the orbit classification, concrete collision/entropy bounds, the numeric locality-five optimum and the all-L reduction. Source fixes were integrated without moving the shared workflow selector or replacing the manuscript manifest.
+
+## Clean Fourier-certificate receipts
+
+- [Run #164](https://github.com/d3lefts/d3lefts/actions/runs/47152230290), source `63444eddb56cb5cb43d4f983f71844c6b2578cd6`, artifact `15750615434`: four exact/robust sign Gram and Shannon endpoints (§§11.1–11.2). This is the clique/atom part, not the projected-subspace Parseval part of §11.2.
+- [Run #165](https://github.com/d3lefts/d3lefts/actions/runs/47152563350), source `084a7f6fc5590a4beff4eb21ca02e27a647324d7`, artifact `15751290557`: translated atom majorant and autocorrelation collision/Shannon certificate (§11.4), in nats and without an affine-support assumption.
+
+Both fresh kernel replays and named axiom audits passed (only `propext`, `Classical.choice`, `Quot.sound`). These focused results neither certify the concrete orbit tables nor imply the numeric shadow optima.

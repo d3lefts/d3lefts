@@ -490,6 +490,12 @@
     "Nightfall.GEv6.Intersecting.wt_le_of_supported",
     "Nightfall.GEv6.Intersecting.supported_on_support",
     "Nightfall.GEv6.Intersecting.admissible_iff_wt",
-    "Nightfall.GEv6.Intersecting.finrank_compressedPaulis_intersecting"
+    "Nightfall.GEv6.Intersecting.finrank_compressedPaulis_intersecting",
+    "Nightfall.GEv6.robust_sign_gram_atom",
+    "Nightfall.GEv6.orthogonal_sign_gram_atom",
+    "Nightfall.GEv6.shannon_lower_of_uniform_atom_bound",
+    "Nightfall.GEv6.robust_sign_gram_entropy",
+    "Nightfall.GEv6.walsh_translated_majorant_atom",
+    "Nightfall.GEv6.walsh_autocorrelation_entropy_certificate"
   ]
 }
