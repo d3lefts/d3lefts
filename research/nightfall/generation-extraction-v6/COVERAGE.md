@@ -35,3 +35,6 @@ Initial unit uses existing workflow nightfall-certify.yml; diagnostics first the
 ## Second source checkpoint
 
 GEComponent formalizes finite deterministic entropy coarsening and the fixed-generator information split from actual joint-support and normalization assumptions. The optimized Wyner equality still requires product-mixture restriction/assembly and infimum attainment. GEBellman implements actual finite-policy minimum attainment, stop/read optimal-value inequalities, and the within/between risk identity. The transcript/Pearson and legal-no-repeat bridge, gain certificate, and randomized policy argument are still open formalization gates. All new declarations are uncompiled candidates; the initial workflow is not a receipt for these additions.
+
+## Diagnostic runner reconciliation
+Runs 63 and 64 failed in import preflight (GEMain -> Route1WynerGeneral) before any Lean elaboration. The diagnostic runner now uses the same canonical source resolution as the kernel receipt runner, with staged module paths and absolute pinned external paths. The certification runner and compiler lock are unchanged. This branch-only correction is not a successful receipt.

@@ -5,11 +5,11 @@ Compiles every local module in dependency order (in parallel where possible),
 continues past failures, and prints every diagnostic. Not a certification:
 certification uses scripts/nightfall_source_replay.py (kernel replay + axiom audit).
 """
-import os, subprocess, sys, time, json
+import os, subprocess, sys, time, json, tempfile, shutil
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from nightfall_source_replay import local_imports, dependency_order
+from nightfall_source_replay import local_imports, resolve_dependencies, repository_source_roots
 
 if sys.argv[1] == "--unit":
     unit = json.loads(sys.argv[2])
@@ -26,7 +26,17 @@ if sys.argv[1] == "--unit":
     external.append(Path(subprocess.check_output(
         ["lean", "--print-prefix"], text=True
     ).strip()) / "lib/lean")
-    roots = dependency_order(project, unit["modules"], (), external)
+    # Match the receipt runner's canonical-source import policy. Stage the
+    # resolved files under their module paths so Lean sees one source root.
+    roots, sources, _, _ = resolve_dependencies(
+        project, unit["modules"], repository_source_roots(Path.cwd()), external
+    )
+    staged = tempfile.TemporaryDirectory(prefix="nightfall-dev-src-")
+    project = Path(staged.name)
+    for module in roots:
+        target = project.joinpath(*module.split(".")).with_suffix(".lean")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(sources[module], target)
 else:
     project = Path(sys.argv[1]).resolve()
     roots = None
@@ -43,8 +53,11 @@ if not mods:
     raise ValueError("empty project")
 deps = {m: [d for d in local_imports(f) if d in mods] for m, f in mods.items()}
 env = os.environ.copy()
-env["LEAN_PATH"] = str(obj) + os.pathsep + subprocess.check_output(
-    ["lake", "env", "printenv", "LEAN_PATH"], cwd=workspace, text=True).strip()
+if roots is not None:
+    env["LEAN_PATH"] = os.pathsep.join(map(str, [obj, *external]))
+else:
+    env["LEAN_PATH"] = str(obj) + os.pathsep + subprocess.check_output(
+        ["lake", "env", "printenv", "LEAN_PATH"], cwd=workspace, text=True).strip()
 state = {}
 import hashlib
 key = {}
