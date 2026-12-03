@@ -1,4 +1,5 @@
 import GEConcreteShadowEntropy
+import GEShadowOptima
 import GECompressedCenter
 import GELocalMoveDim
 import GEShadowLinear

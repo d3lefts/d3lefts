@@ -162,7 +162,7 @@ theorem walsh_collision_tight_support (h₂ : ∀ x : G, x+x=0)
     have hn : (Fintype.card G : ℝ)*F 0 ≠ 0 := by positivity
     rw [mul_div_cancel₀ _ hn] at h
     simpa only [walsh_autocorr h₂,a] using h
-  have hsum : (∑ s, b s-a s) = 0 := by
+  have hsum : (∑ s : AddChar G ℂ, (b s - a s)) = 0 := by
     rw [Finset.sum_sub_distrib,hb]
     have hup := Finset.sum_le_sum (fun s (_ : s ∈ (univ : Finset (AddChar G ℂ))) => hab s)
     rw [hb] at hup
@@ -176,7 +176,8 @@ theorem walsh_collision_tight_support (h₂ : ∀ x : G, x+x=0)
   change (if s=z then walshReal F z else 0)-walshReal F s*(walshReal p s)^2 = 0 at hzero
   rw [if_neg hne,zero_sub,neg_eq_zero] at hzero
   have hpz := (mul_eq_zero.mp hzero).resolve_left hn.ne
-  exact (pow_eq_zero hpz)
+  rw [pow_two] at hpz
+  rcases mul_eq_zero.mp hpz with h | h <;> exact h
 end Walsh
 
 section Entropy
@@ -215,7 +216,9 @@ theorem entropy_ge_collision (p : X → ℝ) (hp : ∀ x, 0 ≤ p x)
   change (∑ x, p x*Real.log (p x)) ≤ Real.log c+c/c-1 at hs
   rw [div_self hc.ne'] at hs
   unfold entropy Real.negMulLog
-  rw [← Finset.sum_neg_distrib]
+  simp_rw [neg_mul]
+  rw [Finset.sum_neg_distrib]
+  change -Real.log c ≤ _
   linarith
 
 end Entropy
