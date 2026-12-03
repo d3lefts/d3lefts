@@ -7,7 +7,7 @@ namespace Nightfall.GEv6
 open Finset
 open Nightfall.StructuralInformation.T2UniformParseval
 
-variable {G : Type} [AddCommGroup G] [Fintype G] [DecidableEq G]
+variable {G : Type} [AddCommGroup G] [Fintype G] [DecidableEq G] [Module (ZMod 2) G]
 
 theorem shadow_caratheodory_entropy (h₂ : ∀ x : G, x + x = 0)
     (B : Finset (AddChar G ℂ)) (hB : (1 : AddChar G ℂ) ∈ B) :
