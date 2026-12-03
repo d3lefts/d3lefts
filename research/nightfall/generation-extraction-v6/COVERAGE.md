@@ -44,3 +44,6 @@ GEHarmonic implements the weighted complex Cauchy–Schwarz harmonic-overlap ine
 
 ## Compiler feedback repair
 Run 66 compiled GECommon, GEGeneration, GEShadow and GEHarmonic and the inherited Route 1 sources. It reported four local errors: posterior centering normalization, entropy coarsening unfolding, rational star mass normalization, and pure-mask evaluation recursion depth. The next commit repairs these four sites. GEBellman and GEMain were blocked by imports in run 66; no full-unit kernel receipt exists at that checkpoint.
+
+## Run 67
+GECommon, GEGeneration, GEShadow, GEHarmonic, GERisk, GEComponent and GEOrbitTable all compiled on the pinned toolchain (including the exact finite arithmetic). GEBellman reported two errors: stop-tree depth reduction on a variable budget, and a universe mismatch in zero_mass_atoms. This checkpoint addresses both without changing theorem meaning. Full receipt still pending.

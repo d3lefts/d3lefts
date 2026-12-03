@@ -5,7 +5,7 @@ No abstract assumption of an optimal policy or a target-blind certificate. -/
 namespace Nightfall.GEv6
 open Finset
 section
-variable {X I A : Type} [Fintype X] [Fintype I] [Fintype A] [DecidableEq A]
+variable {X : Type*} {I A : Type} [Fintype X] [Fintype I] [Fintype A] [DecidableEq A]
 
 theorem zero_mass_atoms (p : X → ℝ) (hp : ∀ x, 0 ≤ p x)
     (hz : mass p = 0) : ∀ x, p x = 0 := by
@@ -105,7 +105,7 @@ noncomputable def bestRisk (obs : I → X → A) (f : X → ℝ)
 theorem bellman_stop_bound (obs : I → X → A) (f : X → ℝ)
     (p : X → ℝ) (n : Nat) (hp : ∀ x, 0 ≤ p x) :
     bestRisk obs f p n ≤ loss p f (mean p f) :=
-  (bestTree_spec obs f n p hp).2 (.stop (mean p f)) trivial
+  (bestTree_spec obs f n p hp).2 (.stop (mean p f)) (by cases n <;> trivial)
 
 theorem bellman_read_bound (obs : I → X → A) (f : X → ℝ)
     (p : X → ℝ) (n : Nat) (i : I) (hp : ∀ x, 0 ≤ p x) :
