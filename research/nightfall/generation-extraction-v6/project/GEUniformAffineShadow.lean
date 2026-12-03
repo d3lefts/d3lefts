@@ -1,8 +1,10 @@
 import GEShadowOptima
+import GEOrderFourAmbientOptimum
 
 /-! Exact affine-law interpretation of the rank-ball annihilator model. -/
 namespace Nightfall.GEv6
 open Finset
+open Nightfall.Route1Polylog
 
 noncomputable def uniformXorLaw (U : Finset Mask16) (x : Mask16) : ℝ :=
   if x ∈ U then 1 / (U.card : ℝ) else 0
@@ -180,5 +182,39 @@ theorem locality3_uniform_affine_entropy_equality (a : Mask16) (U : Finset Mask1
   · intro he
     rw [he]
     norm_num
+
+theorem uniform_affine_is_probability (p : Mask16 → ℝ) (hp : IsUniformAffineLaw p) :
+    (∀ x, 0 ≤ p x) ∧ ∑ x, p x = 1 := by
+  obtain ⟨a, U, hU, rfl⟩ := hp
+  rw [uniform_xor_is_annihilator U hU]
+  let H := orthogonalXorSpace U
+  have hH : XorSpace H := orthogonal_xor_space U
+  refine ⟨fun x => annihilator_law_nonnegative H hH (a ^^^ x), ?_⟩
+  unfold xorTranslateLaw
+  calc
+    _ = ∑ x, annihilatorLaw H x := Equiv.sum_comp (maskXorEquiv a) (annihilatorLaw H)
+    _ = 1 := annihilator_law_total H hH
+
+def IsEncodedUniformAffineLaw (p : (OrderFourCoord → Bool) → ℝ) : Prop :=
+  ∃ q : Mask16 → ℝ, IsUniformAffineLaw q ∧ p = orderFourCodePush q
+
+/-- The restricted optimum holds in the original coordinate-marginal
+model and for the actual finite-latent Wyner objective. -/
+theorem locality3_encoded_affine_wyner_optimum :
+    (∃ p : (OrderFourCoord → Bool) → ℝ,
+      IsEncodedUniformAffineLaw p ∧ orderFourAmbientMatch 3 p ∧
+      wynerCI p = 10 * Real.log 2) ∧
+    (∀ p : (OrderFourCoord → Bool) → ℝ,
+      IsEncodedUniformAffineLaw p → orderFourAmbientMatch 3 p →
+      10 * Real.log 2 ≤ wynerCI p) := by
+  obtain ⟨⟨q, hq, hs, he⟩, hlo⟩ := locality3_uniform_affine_entropy_optimum
+  obtain ⟨hq0, hq1⟩ := uniform_affine_is_probability q hq
+  refine ⟨⟨orderFourCodePush q, ⟨q, hq, rfl⟩,
+    orderFour_walsh_implies_encoded_match 3 q hq1 hs,
+    (orderFour_code_push_wyner_eq_entropy q hq0 hq1).trans he⟩, ?_⟩
+  rintro p ⟨m, hm, rfl⟩ hmatch
+  obtain ⟨hm0, hm1⟩ := uniform_affine_is_probability m hm
+  rw [orderFour_code_push_wyner_eq_entropy m hm0 hm1]
+  exact hlo m hm (orderFour_encoded_match_walsh 3 m hmatch)
 
 end Nightfall.GEv6
