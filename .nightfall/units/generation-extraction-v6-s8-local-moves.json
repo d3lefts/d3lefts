@@ -92,6 +92,15 @@
     "Nightfall.GEv6.WeylRank.range_adm",
     "Nightfall.GEv6.WeylRank.span_mul_rangeOf",
     "Nightfall.GEv6.WeylRank.pow_span_eq",
-    "Nightfall.GEv6.WeylRank.finrank_pow_span"
+    "Nightfall.GEv6.WeylRank.finrank_pow_span",
+    "Nightfall.GEv6.Intersecting.supp_of_blockCode",
+    "Nightfall.GEv6.Intersecting.blockCode_unique",
+    "Nightfall.GEv6.Intersecting.blockCode_sub_low",
+    "Nightfall.GEv6.Intersecting.pow_sum_finrank_blockCode_le",
+    "Nightfall.GEv6.Intersecting.exists_coeffs_of_support",
+    "Nightfall.GEv6.Intersecting.wt_le_of_supported",
+    "Nightfall.GEv6.Intersecting.supported_on_support",
+    "Nightfall.GEv6.Intersecting.admissible_iff_wt",
+    "Nightfall.GEv6.Intersecting.finrank_compressedPaulis_intersecting"
   ]
 }
