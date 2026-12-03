@@ -583,6 +583,13 @@
     "Nightfall.GEv6.shadow_full_moments_uniform",
     "Nightfall.GEv6.shadow_uniform_entropy",
     "Nightfall.GEv6.shadow_hyperplane_law",
-    "Nightfall.GEv6.shadow_saturation_iff_full_test"
+    "Nightfall.GEv6.shadow_saturation_iff_full_test",
+    "Nightfall.GEv6.shadow_caratheodory_entropy",
+    "Nightfall.GEv6.TensorAxis.axis_parity_add",
+    "Nightfall.GEv6.TensorAxis.evaluate_axis_parity",
+    "Nightfall.GEv6.TensorAxis.restrict_evaluate",
+    "Nightfall.GEv6.TensorAxis.evaluate_restrict",
+    "Nightfall.GEv6.TensorAxis.axis_parity_iff_evaluation",
+    "Nightfall.GEv6.TensorAxis.evaluation_injective"
   ]
 }
