@@ -2,7 +2,7 @@
   "id": "generation-extraction-v6-s8-local-moves",
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
-    "GELocalMoveCosets"
+    "GES8Main"
   ],
   "declarations": [
     "Nightfall.GEv6.LocalMove.diffCount_eq_wt_sub",
@@ -16,6 +16,22 @@
     "Nightfall.GEv6.LocalMove.component_card",
     "Nightfall.GEv6.LocalMove.same_label_iff_reach",
     "Nightfall.GEv6.LocalMove.uniform_label_entropy",
-    "Nightfall.GEv6.LocalMove.component_label_entropy"
+    "Nightfall.GEv6.LocalMove.component_label_entropy",
+    "Nightfall.GEv6.LocalMove.card_filter_mem_eq_pow",
+    "Nightfall.GEv6.LocalMove.finrank_lowSpan_le",
+    "Nightfall.GEv6.LocalMove.card_codeSet_eq_pow",
+    "Nightfall.GEv6.LocalMove.component_label_entropy_finrank",
+    "Nightfall.GEv6.LocalMove.component_count",
+    "Nightfall.GEv6.LocalMove.component_count_eq_pow_sub",
+    "Nightfall.GEv6.SupportCommon.diffCount_comm",
+    "Nightfall.GEv6.SupportCommon.edge_symm",
+    "Nightfall.GEv6.SupportCommon.reach_mem",
+    "Nightfall.GEv6.SupportCommon.reach_symm",
+    "Nightfall.GEv6.SupportCommon.edge_of_agree",
+    "Nightfall.GEv6.SupportCommon.agree_of_edge",
+    "Nightfall.GEv6.SupportCommon.common_iff_component_invariant",
+    "Nightfall.GEv6.SupportCommon.component_common",
+    "Nightfall.GEv6.SupportCommon.common_factors_through_component",
+    "Nightfall.GEv6.SupportCommon.moves_preserve_component"
   ]
 }
