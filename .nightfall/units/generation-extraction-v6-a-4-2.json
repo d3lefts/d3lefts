@@ -1,0 +1,28 @@
+{
+  "id": "generation-extraction-v6-a-4-2-read-rule",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEOneQueryReadRule"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.OneQuery.push_nonneg",
+    "Nightfall.GEv6.OneQuery.push_total",
+    "Nightfall.GEv6.OneQuery.push_factor",
+    "Nightfall.GEv6.OneQuery.push_entropy_mono",
+    "Nightfall.GEv6.OneQuery.mk_eq_iff_sup_span",
+    "Nightfall.GEv6.OneQuery.step_payment",
+    "Nightfall.GEv6.OneQuery.push_pos_witness",
+    "Nightfall.GEv6.OneQuery.harmonic_pos_left",
+    "Nightfall.GEv6.OneQuery.harmonic_pos_right",
+    "Nightfall.GEv6.OneQuery.overlap_pos_witness",
+    "Nightfall.GEv6.OneQuery.push_entropy_le",
+    "Nightfall.GEv6.OneQuery.readInv_empty",
+    "Nightfall.GEv6.OneQuery.insert_step",
+    "Nightfall.GEv6.OneQuery.budget_step",
+    "Nightfall.GEv6.OneQuery.extend",
+    "Nightfall.GEv6.OneQuery.read_rule_exists",
+    "Nightfall.GEv6.OneQuery.one_query_read_rule",
+    "Nightfall.GEv6.OneQuery.rank_cap_labels",
+    "Nightfall.GEv6.OneQuery.read_rule_variance"
+  ]
+}
