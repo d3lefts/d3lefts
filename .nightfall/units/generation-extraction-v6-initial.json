@@ -578,6 +578,11 @@
     "Nightfall.GEv6.robust_binary_walsh_clique_entropy",
     "Nightfall.GEv6.pullback_binary_character_injective",
     "Nightfall.GEv6.walsh_restriction_is_pullback",
-    "Nightfall.GEv6.robust_binary_walsh_restriction_entropy"
+    "Nightfall.GEv6.robust_binary_walsh_restriction_entropy",
+    "Nightfall.GEv6.shadow_nontrivial_sign_sum_zero",
+    "Nightfall.GEv6.shadow_full_moments_uniform",
+    "Nightfall.GEv6.shadow_uniform_entropy",
+    "Nightfall.GEv6.shadow_hyperplane_law",
+    "Nightfall.GEv6.shadow_saturation_iff_full_test"
   ]
 }

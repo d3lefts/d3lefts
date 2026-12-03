@@ -222,3 +222,7 @@ Both fresh kernel replays and named axiom audits passed (only `propext`, `Classi
 ## Clean binary-character robust entropy receipt
 
 [Run #210](https://github.com/d3lefts/d3lefts/actions/runs/47187739556), source `72b8120a6fe3f29212951c21c10f80ed6349e997`, kernel artifact `15765074016`: all six named endpoints passed fresh replay with only standard axioms. The first bound uses actual nonempty sets of binary characters with tested pair products. The second pulls every nontrivial task character back to the ambient tested set and gives the exact dimension-dependent term for a surjective binary-coordinate restriction. Both use the known-support hidden probability law, not an off-code noisy Wyner premise; the theorem uses nats. The literal subspace-dual restriction equivalence remains a separately trackable adapter.
+
+### Fourier saturation criterion (§11.1, hidden-law model)
+
+[Run #214](https://github.com/d3lefts/d3lefts/actions/runs/47203297324), source `53b3211d01581118402351081aaf6a0e40175294`, [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47203297324/artifacts/15773843878): five endpoints in `GEShadowSaturation` passed source-only kernel replay and the standard-axiom audit. Testing all nontrivial characters forces uniformity. Any omitted nontrivial character admits an explicit half-support law matching every tested moment with entropy lower by one bit. This certifies the hidden-law saturation equivalence, not the entire §11.1 statement or the all-depth ambient-to-hidden reduction.
