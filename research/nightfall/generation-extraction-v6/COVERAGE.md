@@ -83,3 +83,6 @@ GETreePearson elaboration reported a single local lemma-name error in the positi
 
 ## Run 77
 GEWyner compiled completely, including compact finite attainment and wyner_cut_decomposition using the actual inherited Wyner definition. GEGK had two local errors: inference of the finite nonnegative summand in positive label mass, and the contradiction tactic converting negated Nonempty to IsEmpty. Both are repaired in this commit. GETreePearson's separate positive-factor cancellation repair is already on the branch. Await the next actual replay.
+
+## Run 80
+GEGK compiled, including the canonical Wyner/GK split and maximal common label factorization. GEInfoTree failed solely on named section closure; GETreePearson failed on the ordered-field cancellation lemma name. Repairs use an explicit strict inequality contradiction, without changing theorem scope.

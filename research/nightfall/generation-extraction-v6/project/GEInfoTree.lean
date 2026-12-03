@@ -120,5 +120,5 @@ theorem read_component_info_split {K : Type*} [Fintype K] [DecidableEq K]
         ∑ k, sliceMass ct w k *
           generatorInfo (conditionalMass ct w k) (observationRows (obs i) Q) :=
   finite_latent_info_chain ct w (observationRows (obs i) Q) hw
-end
+end Tree
 end Nightfall.GEv6
