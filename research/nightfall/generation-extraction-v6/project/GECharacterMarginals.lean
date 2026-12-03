@@ -50,7 +50,7 @@ def localOpW (S : Finset (Fin n)) (L : Matrix (S → ZMod 2) (S → ZMod 2) ℂ)
   fun u v => if (∀ i, i ∉ S → u i = v i) then L (fun i => u i) (fun i => v i) else 0
 
 /-- Unnormalized expectation `|C| ⟨ψ_ℓ| M |ψ_ℓ⟩` of the (real) character state. -/
-def expect (C : Submodule (ZMod 2) (Word n)) (ℓ : Word n →ₗ[ZMod 2] ZMod 2)
+noncomputable def expect (C : Submodule (ZMod 2) (Word n)) (ℓ : Word n →ₗ[ZMod 2] ZMod 2)
     (M : Matrix (Word n) (Word n) ℂ) : ℂ :=
   ∑ u ∈ codeSet C, ∑ v ∈ codeSet C, sgn (ℓ u) * sgn (ℓ v) * M u v
 
@@ -70,6 +70,11 @@ theorem wt_sub_le {S : Finset (Fin n)} {u v : Word n} (h : ∀ i, i ∉ S → u 
 
 variable {C : Submodule (ZMod 2) (Word n)} {k : ℕ}
 
+open Classical in
+theorem mem_codeSet {u : Word n} : u ∈ codeSet C ↔ u ∈ C := by
+  unfold codeSet
+  simp
+
 /-- Characters agreeing on `V_k` have equal `k`-local expectations. -/
 theorem expect_eq_of_agree {ℓ ℓ' : Word n →ₗ[ZMod 2] ZMod 2}
     (h : ∀ g ∈ lowSpan C k, ℓ g = ℓ' g) {S : Finset (Fin n)} (hS : S.card ≤ k)
@@ -81,8 +86,8 @@ theorem expect_eq_of_agree {ℓ ℓ' : Word n →ₗ[ZMod 2] ZMod 2}
   apply Finset.sum_congr rfl
   intro v hv
   by_cases hc : ∀ i, i ∉ S → u i = v i
-  · have huC : u ∈ C := (Finset.mem_filter.mp hu).2
-    have hvC : v ∈ C := (Finset.mem_filter.mp hv).2
+  · have huC : u ∈ C := mem_codeSet.mp hu
+    have hvC : v ∈ C := mem_codeSet.mp hv
     have hlow : u - v ∈ lowSpan C k := by
       apply Submodule.subset_span
       exact And.intro (C.sub_mem huC hvC) (le_trans (wt_sub_le hc) hS)
@@ -128,9 +133,7 @@ theorem shift_expect {S : Finset (Fin n)} {g : Word n} (hgC : g ∈ C)
       (∑ u ∈ codeSet C, sgn (ℓ u) * sgn (ℓ v) * (if u = v + g then (1 : ℂ) else 0)) =
         sgn (ℓ g) := by
     intro v hv
-    have hvg : v + g ∈ codeSet C := by
-      simp only [codeSet, Finset.mem_filter, Finset.mem_univ, true_and] at hv ⊢
-      exact C.add_mem hv hgC
+    have hvg : v + g ∈ codeSet C := mem_codeSet.mpr (C.add_mem (mem_codeSet.mp hv) hgC)
     simp only [mul_ite, mul_one, mul_zero]
     rw [Finset.sum_ite_eq' (codeSet C) (v + g), if_pos hvg, map_add, sgn_add]
     calc sgn (ℓ v) * sgn (ℓ g) * sgn (ℓ v) = (sgn (ℓ v) * sgn (ℓ v)) * sgn (ℓ g) := by ring
@@ -154,7 +157,7 @@ theorem agree_of_expect_eq {ℓ ℓ' : Word n →ₗ[ZMod 2] ZMod 2}
     have heq := h _ hS (shiftMat _ g)
     rw [shift_expect hgC hsupp, shift_expect hgC hsupp] at heq
     have hcard : ((codeSet C).card : ℂ) ≠ 0 := by
-      have : 0 < (codeSet C).card := Finset.card_pos.mpr ⟨0, by simp [codeSet]⟩
+      have : 0 < (codeSet C).card := Finset.card_pos.mpr ⟨0, mem_codeSet.mpr C.zero_mem⟩
       exact_mod_cast this.ne'
     exact hne (sgn_inj (mul_left_cancel₀ hcard heq))
   intro g hg

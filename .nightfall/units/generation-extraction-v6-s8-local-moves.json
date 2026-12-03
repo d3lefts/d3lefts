@@ -74,6 +74,18 @@
     "Nightfall.GEv6.CharacterMarginals.localOpW_shift",
     "Nightfall.GEv6.CharacterMarginals.shift_expect",
     "Nightfall.GEv6.CharacterMarginals.agree_of_expect_eq",
-    "Nightfall.GEv6.CharacterMarginals.expect_local_eq_iff"
+    "Nightfall.GEv6.CharacterMarginals.expect_local_eq_iff",
+    "Nightfall.GEv6.CharacterMarginals.mem_codeSet",
+    "Nightfall.GEv6.WeylRank.star_sgn",
+    "Nightfall.GEv6.WeylRank.sgn_add_one",
+    "Nightfall.GEv6.WeylRank.sgn_mul",
+    "Nightfall.GEv6.WeylRank.charSum",
+    "Nightfall.GEv6.WeylRank.hs_weyl",
+    "Nightfall.GEv6.WeylRank.weyl_linearIndependent",
+    "Nightfall.GEv6.WeylRank.lamOf_apply",
+    "Nightfall.GEv6.WeylRank.compress_pauli_eq",
+    "Nightfall.GEv6.WeylRank.compress_pauli_zero",
+    "Nightfall.GEv6.WeylRank.span_compressedPaulis_eq",
+    "Nightfall.GEv6.WeylRank.finrank_compressedPaulis"
   ]
 }
