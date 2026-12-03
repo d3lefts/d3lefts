@@ -170,6 +170,26 @@
     "Nightfall.GEv6.representative_predecessor_checks",
     "Nightfall.GEv6.orbit_block_zero",
     "Nightfall.GEv6.orbit_all_blocks",
-    "Nightfall.GEv6.orbit_all_masks"
+    "Nightfall.GEv6.orbit_all_masks",
+    "Nightfall.GEv6.bv_and_xor_distrib",
+    "Nightfall.GEv6.orbitGenerator_xor",
+    "Nightfall.GEv6.orbitGenerator_zero",
+    "Nightfall.GEv6.orbitGenerator_involutive",
+    "Nightfall.GEv6.pure_preservation_checked",
+    "Nightfall.GEv6.orbitGenerator_pure",
+    "Nightfall.GEv6.orbit_index_bound",
+    "Nightfall.GEv6.orbit_rep_le",
+    "Nightfall.GEv6.orbit_root",
+    "Nightfall.GEv6.orbit_parent_facts",
+    "Nightfall.GEv6.orbit_index_invariant",
+    "Nightfall.GEv6.maskRank_invariant",
+    "Nightfall.GEv6.representative_step",
+    "Nightfall.GEv6.representative_predecessor",
+    "Nightfall.GEv6.representative_index",
+    "Nightfall.GEv6.rank_zero_index",
+    "Nightfall.GEv6.maskRank_zero",
+    "Nightfall.GEv6.maskRank_step",
+    "Nightfall.GEv6.maskRank_predecessor",
+    "Nightfall.GEv6.order_four_rank_realization"
   ]
 }
