@@ -82,6 +82,12 @@
     "Nightfall.GEv6.transcript_partition_loss",
     "Nightfall.GEv6.transcript_pearson_identity",
     "Nightfall.GEv6.zero_mean_risk",
-    "Nightfall.GEv6.one_mean_risk"
+    "Nightfall.GEv6.one_mean_risk",
+    "Nightfall.GEv6.conditional_nonneg",
+    "Nightfall.GEv6.finite_generator_of_mixture",
+    "Nightfall.GEv6.generator_cost_split",
+    "Nightfall.GEv6.slice_mass_total",
+    "Nightfall.GEv6.assemble_generators",
+    "Nightfall.GEv6.optimized_component_minimum"
   ]
 }

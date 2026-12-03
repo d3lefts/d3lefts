@@ -71,23 +71,23 @@ def Fits {I A : Type} : Nat → ReadTree I A → Prop
   | 0, .read _ _ => False
   | n+1, .read _ next => ∀ a, Fits n (next a)
 
-def restrictMass {X I A : Type} [DecidableEq A]
+def restrictMass {X : Type*} {I A : Type} [DecidableEq A]
     (obs : I → X → A) (p : X → ℝ) (i : I) (a : A) : X → ℝ :=
   fun x => if obs i x = a then p x else 0
 
-noncomputable def treeLoss {X I A : Type} [Fintype X] [Fintype A] [DecidableEq A]
+noncomputable def treeLoss {X : Type*} {I A : Type} [Fintype X] [Fintype A] [DecidableEq A]
     (obs : I → X → A) (f : X → ℝ) (p : X → ℝ) : ReadTree I A → ℝ
   | .stop a => loss p f a
   | .read i next => ∑ a, treeLoss obs f (restrictMass obs p i a) (next a)
 
 /-- A certificate on unnormalized beliefs and remaining depth. This variant
 allows repeated queries (they provide no new information); it checks every read. -/
-def RiskCertificate {X I A : Type} [Fintype X] [Fintype A] [DecidableEq A]
+def RiskCertificate {X : Type*} {I A : Type} [Fintype X] [Fintype A] [DecidableEq A]
     (obs : I → X → A) (f : X → ℝ) (L : (X → ℝ) → Nat → ℝ) : Prop :=
   (∀ p n a, L p n ≤ loss p f a) ∧
   (∀ p n i, L p (n+1) ≤ ∑ a, L (restrictMass obs p i a) n)
 
-theorem risk_certificate_sound {X I A : Type} [Fintype X] [Fintype A] [DecidableEq A]
+theorem risk_certificate_sound {X : Type*} {I A : Type} [Fintype X] [Fintype A] [DecidableEq A]
     (obs : I → X → A) (f : X → ℝ) (L : (X → ℝ) → Nat → ℝ)
     (hL : RiskCertificate obs f L) :
     ∀ (n : Nat) (p : X → ℝ) (t : ReadTree I A), Fits n t →
@@ -109,7 +109,7 @@ theorem risk_certificate_sound {X I A : Type} [Fintype X] [Fintype A] [Decidable
       exact (hL.2 p n i).trans (Finset.sum_le_sum (fun a _ =>
         ih (restrictMass obs p i a) (next a) (ht a)))
 
-theorem matching_risk_policy {X I A : Type} [Fintype X] [Fintype A] [DecidableEq A]
+theorem matching_risk_policy {X : Type*} {I A : Type} [Fintype X] [Fintype A] [DecidableEq A]
     (obs : I → X → A) (f : X → ℝ) (L : (X → ℝ) → Nat → ℝ)
     (hL : RiskCertificate obs f L) (n : Nat) (p : X → ℝ)
     (t : ReadTree I A) (ht : Fits n t) (he : treeLoss obs f p t = L p n) :

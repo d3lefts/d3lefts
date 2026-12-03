@@ -50,3 +50,6 @@ GECommon, GEGeneration, GEShadow, GEHarmonic, GERisk, GEComponent and GEOrbitTab
 
 ## Adaptive risk extension
 GEAdaptiveRisk adds candidate proofs of the posterior variance split on an actual read, adaptive tree telescoping, sound and matching gain certificates, Bayes estimator improvement, exact finite deterministic-transcript Pearson identity, endpoint zero-risk lemmas and finite randomized-policy lower bound. These use unnormalized masses; the final proof equating the actual read-tree transcript to the finite transcript map and general randomized policies remains a bridge. Compilation pending.
+
+## Optimized component assembly
+Run 68 revealed that the old treeLoss/restrictMass declarations also required the output universe generalization. GERisk now uses the same universe-polymorphic X as the downstream Bellman module. GEOptimize implements exact component restriction, finite-latent reindexing, disjoint-union assembly, and an IsLeast optimized split over an arbitrary permitted family of normalized distributions, given attained component minima and the common-label condition. For the manuscript's unconditional Wyner statement the compact attainment, product-law support condition and identification with the existing Wyner definition remain to be proved. No assumption of the desired optimized equality.
