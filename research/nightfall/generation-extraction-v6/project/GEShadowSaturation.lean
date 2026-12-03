@@ -113,7 +113,7 @@ theorem shadow_hyperplane_law (h₂ : ∀ x : G, x+x=0)
       positivity
   have ht : ∑ x, q x = 1 := by
     change (∑ x, (1+sign s x)/M) = 1
-    rw [Finset.sum_div, Finset.sum_add_distrib, shadow_nontrivial_sign_sum_zero h₂ s hs]
+    rw [← Finset.sum_div, Finset.sum_add_distrib, shadow_nontrivial_sign_sum_zero h₂ s hs]
     simp [M, hm.ne', show (Fintype.card G : ℝ) ≠ 0 from hm.ne']
   have hw (t : AddChar G ℂ) (ht1 : t ≠ 1) (hts : t ≠ s) : walshReal q t = 0 := by
     unfold walshReal
@@ -125,7 +125,7 @@ theorem shadow_hyperplane_law (h₂ : ∀ x : G, x+x=0)
         rw [binary_character_sign_product h₂]
         ring
       _ = _ := by
-        rw [Finset.sum_div, Finset.sum_add_distrib,
+        rw [← Finset.sum_div, Finset.sum_add_distrib,
           shadow_nontrivial_sign_sum_zero h₂ t ht1,
           shadow_nontrivial_sign_sum_zero h₂ (s*t)
             (binary_character_product_ne_one h₂ s t (Ne.symm hts))]
