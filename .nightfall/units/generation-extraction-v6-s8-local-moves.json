@@ -64,6 +64,16 @@
     "Nightfall.GEv6.Parallel.mask_local",
     "Nightfall.GEv6.Parallel.card_translate",
     "Nightfall.GEv6.Parallel.coset_label_entropy",
-    "Nightfall.GEv6.Parallel.parallel_label_entropy"
+    "Nightfall.GEv6.Parallel.parallel_label_entropy",
+    "Nightfall.GEv6.CharacterMarginals.sgn_add",
+    "Nightfall.GEv6.CharacterMarginals.sgn_mul_self",
+    "Nightfall.GEv6.CharacterMarginals.sgn_inj",
+    "Nightfall.GEv6.CharacterMarginals.sgn_pair",
+    "Nightfall.GEv6.CharacterMarginals.wt_sub_le",
+    "Nightfall.GEv6.CharacterMarginals.expect_eq_of_agree",
+    "Nightfall.GEv6.CharacterMarginals.localOpW_shift",
+    "Nightfall.GEv6.CharacterMarginals.shift_expect",
+    "Nightfall.GEv6.CharacterMarginals.agree_of_expect_eq",
+    "Nightfall.GEv6.CharacterMarginals.expect_local_eq_iff"
   ]
 }
