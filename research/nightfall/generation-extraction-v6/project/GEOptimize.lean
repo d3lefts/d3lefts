@@ -130,7 +130,7 @@ theorem assemble_generators
     mul_nonneg (slice_nonneg c nu hnu t.1) ((G t.1).w_nonneg t.2)
   have hw1 : ∑ t, w t = 1 := by
     dsimp [w, T]
-    rw [Fintype.sum_sigma']
+    rw [Fintype.sum_sigma' (fun (k : K) (t : Fin (G k).n) => sliceMass c nu k * (G k).w t)]
     change (∑ k : K, ∑ t : Fin (G k).n, sliceMass c nu k * (G k).w t) = 1
     simp only [← Finset.mul_sum, Generator.w_total, mul_one]
     rw [slice_mass_total, hnu1]
@@ -141,7 +141,8 @@ theorem assemble_generators
     funext x
     unfold mixture
     dsimp [w, Q, T]
-    rw [Fintype.sum_sigma']
+    rw [Fintype.sum_sigma' (fun (k : K) (t : Fin (G k).n) =>
+      (sliceMass c nu k * (G k).w t) * (G k).Q t x)]
     change (∑ k : K, ∑ t : Fin (G k).n,
       (sliceMass c nu k * (G k).w t) * (G k).Q t x) = nu x
     simp only [mul_assoc, ← Finset.mul_sum]
@@ -154,7 +155,8 @@ theorem assemble_generators
     have hsum : (∑ t, w t * entropy (Q t)) =
         ∑ k : K, sliceMass c nu k * (∑ t, (G k).w t * entropy ((G k).Q t)) := by
       dsimp [w, Q, T]
-      rw [Fintype.sum_sigma']
+      rw [Fintype.sum_sigma' (fun (k : K) (t : Fin (G k).n) =>
+        (sliceMass c nu k * (G k).w t) * entropy ((G k).Q t))]
       change (∑ k : K, ∑ t : Fin (G k).n,
         (sliceMass c nu k * (G k).w t) * entropy ((G k).Q t)) = _
       simp only [mul_assoc, Finset.mul_sum]

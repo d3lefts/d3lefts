@@ -62,3 +62,6 @@ Run 70 compiled all eight previously implemented substantive modules, including 
 
 ## Canonical common component
 GEGK implements the positive-support edge-component quotient of the bipartite support graph, extensions of both cut-local maps to the whole input space, agreement on support, realization of every label with positive mass, maximality by factorization of every other deterministic common label, and the canonical Wyner/GK component identity. Entropy monotonicity of factorization and the heterogeneous-alphabet transfer remain to be linked. The entire GEOptimize/GEWyner/GEGK chain is a source candidate until compiler and kernel receipt checks finish.
+
+## Run 72
+GEAdaptiveRisk compiled, including the adaptive telescoping, matching gain certificate, finite randomized bound and deterministic transcript Pearson identity. All earlier modules also compiled. GEOptimize now has only three dependent sigma-sum rewrite elaboration errors, fixed here by supplying the actual dependent summand explicitly. GEWyner and GEGK remain blocked until that module passes.
