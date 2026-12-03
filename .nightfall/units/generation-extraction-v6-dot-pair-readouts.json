@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-dot-pair-readouts",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorPairReadouts"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.evaluate_stitch",
+    "Nightfall.GEv6.TensorAxis.single_site_readout_surjective",
+    "Nightfall.GEv6.TensorAxis.pair_site_readout_surjective"
+  ]
+}
