@@ -247,6 +247,18 @@
     "Nightfall.GEv6.autocorr_pairing_lower",
     "Nightfall.GEv6.walsh_collision_certificate",
     "Nightfall.GEv6.walsh_collision_tight_support",
-    "Nightfall.GEv6.entropy_ge_collision"
+    "Nightfall.GEv6.entropy_ge_collision",
+    "Nightfall.GEv6.LocalMove.diffCount_eq_wt_sub",
+    "Nightfall.GEv6.LocalMove.lowSpan_le",
+    "Nightfall.GEv6.LocalMove.reach_mem",
+    "Nightfall.GEv6.LocalMove.reach_sub_mem",
+    "Nightfall.GEv6.LocalMove.reach_iff",
+    "Nightfall.GEv6.LocalMove.component_eq_coset",
+    "Nightfall.GEv6.LocalMove.component_eq_translate",
+    "Nightfall.GEv6.LocalMove.reach_symm",
+    "Nightfall.GEv6.LocalMove.component_card",
+    "Nightfall.GEv6.LocalMove.same_label_iff_reach",
+    "Nightfall.GEv6.LocalMove.uniform_label_entropy",
+    "Nightfall.GEv6.LocalMove.component_label_entropy"
   ]
 }

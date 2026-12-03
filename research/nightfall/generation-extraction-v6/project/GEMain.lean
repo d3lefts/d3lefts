@@ -1,3 +1,4 @@
+import GELocalMoveCosets
 import GEWalshCollision
 import GEQuantumAttainment
 import GERelationChannel
