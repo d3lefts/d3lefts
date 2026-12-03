@@ -48,10 +48,13 @@ theorem finite_entropy_push_le (f : X → Y) (p : X → ℝ) (hp : ∀ x, 0 ≤ 
   let q := finiteEntropyPush f p
   have hle (x : X) : p x ≤ q (f x) := by
     unfold q finiteEntropyPush
-    have h := Finset.single_le_sum
-      (fun y (_ : y ∈ (Finset.univ : Finset X)) => by
-        by_cases h : f y = f x <;> simp [h, hp y]) (Finset.mem_univ x)
-    simpa only [if_pos rfl] using h
+    have hn (y : X) : 0 ≤ (if f y = f x then p y else 0) := by
+      split
+      · exact hp y
+      · exact le_rfl
+    have h := Finset.single_le_sum (fun y (_ : y ∈ (Finset.univ : Finset X)) => hn y)
+      (Finset.mem_univ x)
+    simpa only [if_pos rfl, if_true] using h
   have hh (x : X) : p x * (- Real.log (q (f x))) ≤ Real.negMulLog (p x) := by
     by_cases h0 : p x = 0
     · simp [h0]
@@ -79,7 +82,7 @@ theorem binary_walsh_character_card (h₂ : ∀ x : G, x+x=0) :
   have h := sign_orthog h₂ (0 : G) 0
   have hz (s : AddChar G ℂ) : sign s (0 : G) = 1 := by simp [sign]
   have hn : (Fintype.card (AddChar G ℂ) : ℝ) = (Fintype.card G : ℝ) := by
-    simpa only [hz, one_mul, if_pos rfl, Finset.sum_const, Finset.card_univ,
+    simpa only [hz, one_mul, if_pos rfl, if_true, Finset.sum_const, Finset.card_univ,
       nsmul_eq_mul, mul_one] using h
   exact_mod_cast hn
 
