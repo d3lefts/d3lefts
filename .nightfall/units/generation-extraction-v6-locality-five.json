@@ -1,0 +1,18 @@
+{
+  "id": "generation-extraction-v6-locality-five",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEOrderFourLocalityFive"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.shadow_atom_le_inv_subspace_card",
+    "Nightfall.GEv6.orderFour_locality5_shadow_entropy_of_subspace",
+    "Nightfall.GEv6.orderFour_locality5_wyner_attainment",
+    "Nightfall.GEv6.orderFour_locality5_wyner_lower_of_subspace",
+    "Nightfall.GEv6.locality5_test_space_mem",
+    "Nightfall.GEv6.locality5_test_space_xor",
+    "Nightfall.GEv6.locality5_test_space_card",
+    "Nightfall.GEv6.locality5_test_space_in_ball",
+    "Nightfall.GEv6.orderFour_locality5_wyner_optimum"
+  ]
+}
