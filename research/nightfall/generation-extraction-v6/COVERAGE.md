@@ -80,3 +80,6 @@ GEInfoChain compiled on the pinned toolchain, including the arbitrary finite obs
 
 ## Run 76
 GETreePearson elaboration reported a single local lemma-name error in the positive-factor inequality cancellation of optimal_tree_pearson. All other proofs in that module produced no errors. This commit uses the ordered-field cancellation lemma mul_le_mul_left₀. Fresh compilation is required.
+
+## Run 77
+GEWyner compiled completely, including compact finite attainment and wyner_cut_decomposition using the actual inherited Wyner definition. GEGK had two local errors: inference of the finite nonnegative summand in positive label mass, and the contradiction tactic converting negated Nonempty to IsEmpty. Both are repaired in this commit. GETreePearson's separate positive-factor cancellation repair is already on the branch. Await the next actual replay.

@@ -120,7 +120,12 @@ theorem gk_label_positive_mass (nu : (ι → α) → ℝ) (hnu : ∀ x, 0 ≤ nu
   have hle : (if sideLabel nu A A x₀ x.val = Quotient.mk (cutSetoid nu A) x
       then nu x.val else 0) ≤ sliceMass (sideLabel nu A A x₀) nu (Quotient.mk (cutSetoid nu A) x) := by
     unfold sliceMass
-    exact Finset.single_le_sum (fun y _ => by split <;> simp_all) (mem_univ x.val)
+    have hn (y : ι → α) : 0 ≤ (if sideLabel nu A A x₀ y =
+        Quotient.mk (cutSetoid nu A) x then nu y else 0) := by
+      by_cases h : sideLabel nu A A x₀ y = Quotient.mk (cutSetoid nu A) x
+      · simp [h, hnu y]
+      · simp [h]
+    exact Finset.single_le_sum (fun y _ => hn y) (mem_univ x.val)
   rw [if_pos he] at hle
   exact x.property.trans_le hle
 
@@ -161,7 +166,7 @@ theorem gk_maximal_common {L : Type} (nu : (ι → α) → ℝ) (A : Finset ι)
 theorem source_positive_atom (nu : (ι → α) → ℝ) (hnu1 : ∑ x, nu x = 1) :
     Nonempty (PosSupport nu) := by
   classical
-  by_contra! h
+  by_contra h
   have hn : ∀ x, nu x ≤ 0 := by
     intro x
     by_contra! hx
