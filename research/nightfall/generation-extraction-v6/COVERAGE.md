@@ -59,3 +59,6 @@ GEWyner adds source candidates for compact convex-hull attainment over any compa
 
 ## Run 70 repair
 Run 70 compiled all eight previously implemented substantive modules, including GEBellman. GEOptimize had dependent rewriting and sigma-sum elaboration errors plus addition-monotonicity orientation; GEAdaptiveRisk had a missing finite coordinate instance and named-section closing errors. This commit addresses those diagnostics without changing mathematical hypotheses. GEWyner awaits its first full elaboration after GEOptimize.
+
+## Canonical common component
+GEGK implements the positive-support edge-component quotient of the bipartite support graph, extensions of both cut-local maps to the whole input space, agreement on support, realization of every label with positive mass, maximality by factorization of every other deterministic common label, and the canonical Wyner/GK component identity. Entropy monotonicity of factorization and the heterogeneous-alphabet transfer remain to be linked. The entire GEOptimize/GEWyner/GEGK chain is a source candidate until compiler and kernel receipt checks finish.
