@@ -421,6 +421,13 @@
     "Nightfall.GEv6.orderFour_basis_bits_surjective",
     "Nightfall.GEv6.orderFour_range_of_all_axis_even",
     "Nightfall.GEv6.orderFour_code_push_of_zero_axis_odd",
-    "Nightfall.GEv6.orderFour_pullback_wyner"
+    "Nightfall.GEv6.orderFour_pullback_wyner",
+    "Nightfall.GEv6.code_push_event",
+    "Nightfall.GEv6.orderFour_axis_odd_reference_zero",
+    "Nightfall.GEv6.orderFour_ambient_match_axis_zero",
+    "Nightfall.GEv6.pure_rows_from_orderFour_coordinates",
+    "Nightfall.GEv6.orderFour_readout_coordinate_map",
+    "Nightfall.GEv6.orderFour_encoded_match_walsh",
+    "Nightfall.GEv6.orderFour_ambient_shadow_reduce"
   ]
 }

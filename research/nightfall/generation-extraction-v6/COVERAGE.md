@@ -176,3 +176,7 @@ GEOrderFourCodePush builds the 81-coordinate evaluation map using the actual pur
 ## Order-four code support from four axes
 
 GEOrderFourCodeSupport reconstructs all 81 coordinates from the 16 basis evaluations by a strictly decreasing ternary-digit recurrence. For any nonnegative ambient law, zero odd parity on the specified triples forces every positive word into the coordinate-code image. The ambient law then equals the pushforward of its pullback, and its Wyner cost equals the pullback entropy. All 108 operative row recurrences were independently verified in integer arithmetic. The Lean declarations are candidates pending diagnostics and receipt. Equating these zero-parity events and the full Walsh shadow to the manuscript's marginal-matching predicate remains separate.
+
+## Ambient marginal-matching law to the finite Walsh problem
+
+GEOrderFourAmbientShadow models the actual finite-coordinate marginal matches as equality of all event masses on each allowed ordered readout. At locality at least 3, the predicate forces every checked local odd parity mass to vanish, hence code support and a unique pullback. All rank-ball moments of the pullback vanish by the exact correspondence of pure row and coordinate lists. The end-to-end lower-bound reduction gives actual Wyner cost as entropy of that pullback. The reverse feasible-set map and infimum/value assembly remain separate; the seven declarations are source candidates pending Lean replay.
