@@ -1,4 +1,6 @@
 import GEConcreteShadowEntropy
+import GECompressedCenter
+import GELocalMoveDim
 import GEShadowLinear
 import GEConcreteShadow
 import GEWalshRealization
