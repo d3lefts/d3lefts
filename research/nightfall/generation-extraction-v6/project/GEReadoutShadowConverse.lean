@@ -67,7 +67,7 @@ theorem shadowSignedMass_cons (p : Mask16 → ℝ) (u r : Mask16) (rs : List Mas
   unfold shadowSignedMass
   rw [Finset.mul_sum, ← Finset.sum_add_distrib]
   apply (eq_div_iff (by norm_num : (2 : ℝ) ≠ 0)).mpr
-  rw [← Finset.sum_mul]
+  rw [Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro x _
   rw [shadowReadout_cons_eq, maskWalshSign_xor, Int.cast_mul]

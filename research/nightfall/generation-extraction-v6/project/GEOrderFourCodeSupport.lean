@@ -46,8 +46,8 @@ theorem orderFour_axis_codeword (x : Mask16) (i : OrderFourCoord) (a : Fin 4)
         orderFourCodeword x (orderFourLower i a 2)) := by
   apply maskBit_injective
   unfold orderFourCodeword
-  rw [maskBit_xor, ← maskDot_eq_parity, ← maskDot_eq_parity, ← maskDot_eq_parity,
-    ← maskDot_xor_left, orderFour_axis_row i a hd]
+  simp only [maskBit_xor, maskDot_eq_parity]
+  rw [← maskDot_xor_left, orderFour_axis_row i a hd]
 
 theorem orderFour_basis_bits_surjective :
     Function.Surjective (fun x : Mask16 => fun i : Fin 16 => x.getLsbD i.val) := by
