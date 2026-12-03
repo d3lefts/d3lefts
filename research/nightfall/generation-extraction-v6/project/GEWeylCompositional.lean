@@ -115,7 +115,8 @@ theorem pow_span_eq (k : ℕ) : ∀ t : ℕ,
 
 /-- **Exact compositional rank:** `dim L_k^t = |t B_k|`. -/
 theorem finrank_pow_span (k t : ℕ) :
-    Module.finrank ℂ ((Submodule.span ℂ (compressedPaulis C k)) ^ t) = (sumset C k t).card := by
+    Module.finrank ℂ ↥((Submodule.span ℂ (compressedPaulis C k)) ^ t :
+      Submodule ℂ (Matrix C C ℂ)) = (sumset C k t).card := by
   rw [pow_span_eq]
   exact (finrank_span_eq_card ((weyl_linearIndependent C).comp
     (Subtype.val : ↥(sumset C k t) → C × Module.Dual (ZMod 2) C) Subtype.val_injective)).trans
