@@ -179,8 +179,7 @@ theorem binary_quotient_entropy_payment (v : G) (hv : v ≠ 0)
       entropy p - entropy (pairQuotientMass v p) := by
   classical
   letI : Fintype (G ⧸ Submodule.span (ZMod 2) ({v} : Set G)) := Fintype.ofFinite _
-  let T : G ≃ G := { toFun := fun x => x+v, invFun := fun x => x-v,
-    left_inv := fun x => (by simp), right_inv := fun x => (by simp) }
+  let T : G ≃ G := Equiv.addRight v
   have hfix (x : G) : T x ≠ x := by
     intro h
     change x+v=x at h

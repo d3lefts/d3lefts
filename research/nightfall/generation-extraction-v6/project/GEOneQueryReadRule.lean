@@ -96,11 +96,7 @@ theorem step_payment (L : Submodule (ZMod 2) V) (v : V) (hv : v ∉ L)
   have hu0 : (Submodule.Quotient.mk v : V ⧸ L) ≠ 0 := by
     rw [Ne, Submodule.Quotient.mk_eq_zero]
     exact hv
-  let T : (V ⧸ L) ≃ (V ⧸ L) :=
-    { toFun := fun x => x + Submodule.Quotient.mk v
-      invFun := fun x => x - Submodule.Quotient.mk v
-      left_inv := fun x => by simp
-      right_inv := fun x => by simp }
+  let T : (V ⧸ L) ≃ (V ⧸ L) := Equiv.addRight (Submodule.Quotient.mk v)
   have hfix : ∀ x, T x ≠ x := by
     intro x h
     apply hu0
