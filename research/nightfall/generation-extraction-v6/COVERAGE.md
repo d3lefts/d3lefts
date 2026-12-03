@@ -184,3 +184,15 @@ GEOrderFourAmbientShadow models the actual finite-coordinate marginal matches as
 ## Reverse ambient feasibility and exact objective values
 
 GEOrderFourAmbientOptimum proves the reverse map using the actual readout mass equality and normalized laws. For k ≥ 3 the set of attainable ambient Wyner costs equals the set of attainable hidden Shannon entropies, and their infima agree. These are source candidates pending pinned replay. Bounds and attainments should be assembled on top of this equality; it alone is not whole-manuscript coverage.
+
+## Historical-equivalence audit: recovered additional certified §8 modules
+Inspected successful clean replay run 47052212756 (commit 64ae8956cce2f869304d6bd4fec1b9c43a556a26, artifact 15694160177, job 144067466567). All 97 declared endpoints in that focused unit are certified on the standard axioms. Existing four modules match exact blobs; the five new modules are copied by blob identity, and 56 distinct previously absent names are appended. No CI selector changes. Covers parallel block-support bound and label entropy, actual local-character expectation iff low-span agreement, direct compressed Pauli rank and compositional sumset rank, intersecting-code generic results. Does NOT yet cover all final §8–9 manuscript clauses: seed entropy attainability, optimization and normalized block information, character-class count, arbitrary Hermitian kernel dimension and all-L tensor-specific identification require explicit bridges. Whole integrated receipt still required.
+- GELocalMoveCosets: `f1903a8d981f548fbefc468b9f24037622b1ffc9`
+- GELocalMoveDim: `e3aab26d0019422b91e79383da38b0c1af721b20`
+- GESupportCommon: `6574623f560d97cd43ac0421f46c84be72a1a15f`
+- GECompressedCenter: `3641aee4c1fa6a3e93e32626ea43451a51f66a47`
+- GEParallelCost: `d196c05f469ca4f770120e2b2aec6c5a174f0f68`
+- GECharacterMarginals: `ba5eacd6fdafcd01d6ff886c18f005fc45fdfe5e`
+- GEWeylRank: `09544a8d65ffdde3c8cf7a04b0d0922f4e55f955`
+- GEWeylCompositional: `0a09c5181bcf7a4aedf3cd113f617a610bab8e16`
+- GEIntersecting: `cdcbb5ab73ba0629767fcce6487094f91ff389da`
