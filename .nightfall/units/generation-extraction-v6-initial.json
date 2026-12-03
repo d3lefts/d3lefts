@@ -496,6 +496,14 @@
     "Nightfall.GEv6.shannon_lower_of_uniform_atom_bound",
     "Nightfall.GEv6.robust_sign_gram_entropy",
     "Nightfall.GEv6.walsh_translated_majorant_atom",
-    "Nightfall.GEv6.walsh_autocorrelation_entropy_certificate"
+    "Nightfall.GEv6.walsh_autocorrelation_entropy_certificate",
+    "Nightfall.GEv6.finite_entropy_push_nonnegative",
+    "Nightfall.GEv6.finite_entropy_push_total",
+    "Nightfall.GEv6.finite_entropy_push_expectation",
+    "Nightfall.GEv6.finite_entropy_push_le",
+    "Nightfall.GEv6.binary_walsh_character_card",
+    "Nightfall.GEv6.robust_walsh_parseval_entropy",
+    "Nightfall.GEv6.walsh_of_finite_entropy_push",
+    "Nightfall.GEv6.robust_projected_walsh_entropy"
   ]
 }

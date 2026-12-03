@@ -210,3 +210,7 @@ Focused run [#160](https://github.com/d3lefts/d3lefts/actions/runs/47128870297),
 - [Run #165](https://github.com/d3lefts/d3lefts/actions/runs/47152563350), source `084a7f6fc5590a4beff4eb21ca02e27a647324d7`, artifact `15751290557`: translated atom majorant and autocorrelation collision/Shannon certificate (§11.4), in nats and without an affine-support assumption.
 
 Both fresh kernel replays and named axiom audits passed (only `propext`, `Classical.choice`, `Quot.sound`). These focused results neither certify the concrete orbit tables nor imply the numeric shadow optima.
+
+## Clean projected-law robust entropy receipt
+
+[Run #168](https://github.com/d3lefts/d3lefts/actions/runs/47165502250) at `52523f445db4ee50393cbd6d60f54459d5cc44f4`, artifact `15755772718`, passed fresh kernel replay and all eight named audits on only the standard axioms. It proves finite entropy monotonicity, moment transport, and the projected binary-law Parseval Shannon bound in nats (§11.2). The theorem works for an arbitrary restriction map with the stated projected-moment hypothesis; explicit rank-ball/dimension instantiation and full manuscript statement sign-off are not claimed here.
