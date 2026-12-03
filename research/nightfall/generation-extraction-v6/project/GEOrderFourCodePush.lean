@@ -1,4 +1,4 @@
-import GEConcreteShadow
+import GEMaskWalshCore
 import GEShadowParityWyner
 
 /-! The concrete order-four codeword map has 81 coordinates indexed by
