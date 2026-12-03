@@ -176,7 +176,7 @@ theorem compress_siteProj (j : ι) (c : A j) :
   · subst hpq
     simp [compress, localOp, siteProj, Matrix.diagonal_apply]
   · have hne : ¬ ((∀ i, i ∉ ({j} : Finset ι) → p.1 i = q.1 i) ∧
-        (fun i : ({j} : Finset ι) => p.1 i) = (fun i => q.1 i)) := by
+        (fun i : ({j} : Finset ι) => p.1 i) = (fun i : ({j} : Finset ι) => q.1 i)) := by
       rintro ⟨hc, hr⟩
       apply hpq
       apply Subtype.ext
@@ -215,7 +215,7 @@ theorem diag_indT_mem (hk : 1 ≤ k) (x : Pt Ω) (T : Finset ι) :
         fun u => indT x T u * (if u.1 j = x.1 j then 1 else 0) := by
       funext u
       dsimp only [indT]
-      rw [Finset.forall_mem_insert]
+      simp only [Finset.forall_mem_insert]
       by_cases h1 : u.1 j = x.1 j <;> by_cases h2 : ∀ i ∈ T, u.1 i = x.1 i
       · rw [if_pos (And.intro h1 h2), if_pos h2, if_pos h1, mul_one]
       · rw [if_neg (show ¬ (u.1 j = x.1 j ∧ ∀ i ∈ T, u.1 i = x.1 i) from fun h => h2 h.2),
@@ -256,7 +256,7 @@ theorem unit_diag_mem (hk : 1 ≤ k) (x : Pt Ω) : unitMat x x ∈ genAlg Ω k :
 /-- The local matrix unit `|x_S⟩⟨y_S|` on the sites `S`. -/
 def pairUnit (S : Finset ι) (x y : ∀ i, A i) :
     Matrix (∀ i : S, A i) (∀ i : S, A i) ℂ :=
-  fun r s => if r = (fun i => x i) ∧ s = (fun i => y i) then 1 else 0
+  fun r s => if r = (fun i : S => x i) ∧ s = (fun i : S => y i) then 1 else 0
 
 theorem unit_edge_mem (hk : 1 ≤ k) {a b : Pt Ω} (hab : Edge (↑Ω : Set (∀ i, A i)) k a.1 b.1) :
     unitMat a b ∈ genAlg Ω k := by
