@@ -156,8 +156,9 @@ theorem compress_pauli_eq (u v : Word n) (hu : u ∈ C) :
     (if p = q + ⟨u, hu⟩ then sgn (lamOf C v q) else 0)
   rw [lamOf_apply]
   by_cases h : p = q + ⟨u, hu⟩
-  · rw [if_pos h, if_pos (congrArg Subtype.val h)]
-  · rw [if_neg h, if_neg (fun h' => h (Subtype.ext h'))]
+  · rw [if_pos h, if_pos (show (p : Word n) = (q : Word n) + u from congrArg Subtype.val h)]
+  · rw [if_neg h, if_neg (show ¬ ((p : Word n) = (q : Word n) + u) from
+      fun h' => h (Subtype.ext h'))]
 
 theorem compress_pauli_zero (u v : Word n) (hu : u ∉ C) :
     compressM C (pauliFull u v) = 0 := by
