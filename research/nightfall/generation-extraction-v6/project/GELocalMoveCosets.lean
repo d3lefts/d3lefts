@@ -80,7 +80,9 @@ def reachSub : Submodule (ZMod 2) (Word n) where
   carrier := {v | Good C k v}
   zero_mem' := good_zero
   add_mem' := fun ha hb => good_add ha hb
-  smul_mem' := fun c hv => good_smul c hv
+  smul_mem' := by
+    intro c v hv
+    exact good_smul c hv
 
 variable {C k}
 
@@ -172,7 +174,7 @@ theorem reach_symm {x y : Word n} (hx : x ∈ C)
 
 open Classical in
 /-- **Equal component sizes.** Every component has exactly `|V_k|` elements. -/
-theorem component_card {x : Word n} (hx : x ∈ C) :
+theorem component_card (x : Word n) :
     (univ.filter (fun y => y - x ∈ lowSpan C k)).card =
       (univ.filter (fun v : Word n => v ∈ lowSpan C k)).card := by
   refine Finset.card_bij (fun y _ => y - x) ?_ ?_ ?_
@@ -186,5 +188,87 @@ theorem component_card {x : Word n} (hx : x ∈ C) :
       simpa [e] using hv
     · show x + v - x = v
       abel
+
+
+/-- **Same component iff same coset label.** -/
+theorem same_label_iff_reach {x y : Word n} (hx : x ∈ C) :
+    (Submodule.Quotient.mk y : Word n ⧸ lowSpan C k) = Submodule.Quotient.mk x ↔
+      Relation.ReflTransGen (Move C k) x y := by
+  rw [Submodule.Quotient.eq, reach_iff hx]
+
+open Real
+
+/-- Entropy (nats) of a deterministic label of a uniform point of a finite set whose
+nonempty label classes all have the same size `m`: it is `log (|S| / m)`. -/
+theorem uniform_label_entropy {α κ : Type*} [DecidableEq κ] (S : Finset α) (f : α → κ)
+    (m : ℕ) (hm : 0 < m) (hS : S.Nonempty)
+    (hfib : ∀ x ∈ S, (S.filter (fun y => f y = f x)).card = m) :
+    ∑ c ∈ S.image f, negMulLog (((S.filter (fun y => f y = c)).card : ℝ) / S.card) =
+      log ((S.card : ℝ) / m) := by
+  have hconst : ∀ c ∈ S.image f, (S.filter (fun y => f y = c)).card = m := by
+    intro c hc
+    obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hc
+    exact hfib x hx
+  have hcount : S.card = (S.image f).card * m := by
+    rw [Finset.card_eq_sum_card_image f S, Finset.sum_congr rfl hconst, Finset.sum_const,
+      smul_eq_mul]
+  have hterm : ∀ c ∈ S.image f,
+      negMulLog (((S.filter (fun y => f y = c)).card : ℝ) / S.card) =
+        negMulLog ((m : ℝ) / S.card) := by
+    intro c hc
+    rw [hconst c hc]
+  rw [Finset.sum_congr rfl hterm, Finset.sum_const, nsmul_eq_mul]
+  have hN : (0 : ℝ) < S.card := by exact_mod_cast hS.card_pos
+  have hm' : (0 : ℝ) < m := by exact_mod_cast hm
+  have hcountR : (S.card : ℝ) = ((S.image f).card : ℝ) * m := by exact_mod_cast hcount
+  have hratio : ((S.image f).card : ℝ) * m / S.card = 1 := by
+    rw [← hcountR]
+    exact div_self hN.ne'
+  simp only [negMulLog]
+  rw [Real.log_div hm'.ne' hN.ne', Real.log_div hN.ne' hm'.ne']
+  have key : ((S.image f).card : ℝ) * (-((m : ℝ) / S.card) * (log m - log S.card)) =
+      -(((S.image f).card : ℝ) * m / S.card) * (log m - log S.card) := by ring
+  rw [key, hratio]
+  ring
+
+open Classical in
+/-- The codewords of `C`, as a finite set of words. -/
+noncomputable def codeSet (C : Submodule (ZMod 2) (Word n)) : Finset (Word n) :=
+  univ.filter (fun y => y ∈ C)
+
+/-- The component label of a codeword: its coset modulo `V_k`. -/
+def label (C : Submodule (ZMod 2) (Word n)) (k : ℕ) (y : Word n) : Word n ⧸ lowSpan C k :=
+  Submodule.Quotient.mk y
+
+open Classical in
+/-- **Entropy of the local-move component label.** For a uniform codeword of `C`, the
+component label `K` (equivalently the coset modulo `V_k`) has entropy
+`H(K) = log (|C| / |V_k|)` nats, i.e. `r - A_k` bits for `|C| = 2^r`, `|V_k| = 2^{A_k}`. -/
+theorem component_label_entropy (C : Submodule (ZMod 2) (Word n)) (k : ℕ) :
+    ∑ c ∈ (codeSet C).image (label C k),
+        negMulLog ((((codeSet C).filter (fun y => label C k y = c)).card : ℝ) /
+          (codeSet C).card) =
+      log (((codeSet C).card : ℝ) /
+        (univ.filter (fun v : Word n => v ∈ lowSpan C k)).card) := by
+  apply uniform_label_entropy
+  · exact Finset.card_pos.mpr ⟨0, by simp⟩
+  · exact ⟨0, by simp [codeSet]⟩
+  · intro x hx
+    have hxC : x ∈ C := (Finset.mem_filter.mp hx).2
+    have hset : (codeSet C).filter (fun y => label C k y = label C k x) =
+        univ.filter (fun y => y - x ∈ lowSpan C k) := by
+      ext y
+      simp only [codeSet, label, Finset.mem_filter, Finset.mem_univ, true_and,
+        Submodule.Quotient.eq]
+      constructor
+      · rintro ⟨_, h⟩
+        exact h
+      · intro h
+        refine ⟨?_, h⟩
+        have e : y = (y - x) + x := by abel
+        rw [e]
+        exact C.add_mem (lowSpan_le C k h) hxC
+    rw [hset]
+    exact component_card x
 
 end Nightfall.GEv6.LocalMove

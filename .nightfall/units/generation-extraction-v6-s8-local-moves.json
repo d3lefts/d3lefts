@@ -13,6 +13,9 @@
     "Nightfall.GEv6.LocalMove.component_eq_coset",
     "Nightfall.GEv6.LocalMove.component_eq_translate",
     "Nightfall.GEv6.LocalMove.reach_symm",
-    "Nightfall.GEv6.LocalMove.component_card"
+    "Nightfall.GEv6.LocalMove.component_card",
+    "Nightfall.GEv6.LocalMove.same_label_iff_reach",
+    "Nightfall.GEv6.LocalMove.uniform_label_entropy",
+    "Nightfall.GEv6.LocalMove.component_label_entropy"
   ]
 }
