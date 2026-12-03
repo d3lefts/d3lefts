@@ -31,3 +31,7 @@ Status: initial source implementation, UNCOMPILED; not end-to-end coverage. This
 Open conjectures are not endpoints. The manuscript's stronger structural CI remains open.
 
 Initial unit uses existing workflow nightfall-certify.yml; diagnostics first then clean kernel replay and axiom audit. Branch-specific selector only; no main mutation. No assertion of successful compilation before receipt. Do not promote the unit to whole-manuscript coverage until each missing item has an actual fully quantified proof and named endpoint.
+
+## Second source checkpoint
+
+GEComponent formalizes finite deterministic entropy coarsening and the fixed-generator information split from actual joint-support and normalization assumptions. The optimized Wyner equality still requires product-mixture restriction/assembly and infimum attainment. GEBellman implements actual finite-policy minimum attainment, stop/read optimal-value inequalities, and the within/between risk identity. The transcript/Pearson and legal-no-repeat bridge, gain certificate, and randomized policy argument are still open formalization gates. All new declarations are uncompiled candidates; the initial workflow is not a receipt for these additions.
