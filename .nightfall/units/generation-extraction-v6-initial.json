@@ -67,6 +67,21 @@
     "Nightfall.GEv6.star_spec_total",
     "Nightfall.GEv6.orbit_table_tight_size",
     "Nightfall.GEv6.pure_mask_count",
-    "Nightfall.GEv6.rank_ball_step_mono"
+    "Nightfall.GEv6.rank_ball_step_mono",
+    "Nightfall.GEv6.sum_child_loss",
+    "Nightfall.GEv6.readGain_nonneg",
+    "Nightfall.GEv6.read_variance_split",
+    "Nightfall.GEv6.bayesTree_fits",
+    "Nightfall.GEv6.bayesTree_improves",
+    "Nightfall.GEv6.adaptive_gain_identity",
+    "Nightfall.GEv6.gain_certificate_sound",
+    "Nightfall.GEv6.bestGain_certificate",
+    "Nightfall.GEv6.optimal_gain_attained",
+    "Nightfall.GEv6.optimal_risk_certificate",
+    "Nightfall.GEv6.randomized_risk_bound",
+    "Nightfall.GEv6.transcript_partition_loss",
+    "Nightfall.GEv6.transcript_pearson_identity",
+    "Nightfall.GEv6.zero_mean_risk",
+    "Nightfall.GEv6.one_mean_risk"
   ]
 }

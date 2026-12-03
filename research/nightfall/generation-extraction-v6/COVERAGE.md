@@ -47,3 +47,6 @@ Run 66 compiled GECommon, GEGeneration, GEShadow and GEHarmonic and the inherite
 
 ## Run 67
 GECommon, GEGeneration, GEShadow, GEHarmonic, GERisk, GEComponent and GEOrbitTable all compiled on the pinned toolchain (including the exact finite arithmetic). GEBellman reported two errors: stop-tree depth reduction on a variable budget, and a universe mismatch in zero_mass_atoms. This checkpoint addresses both without changing theorem meaning. Full receipt still pending.
+
+## Adaptive risk extension
+GEAdaptiveRisk adds candidate proofs of the posterior variance split on an actual read, adaptive tree telescoping, sound and matching gain certificates, Bayes estimator improvement, exact finite deterministic-transcript Pearson identity, endpoint zero-risk lemmas and finite randomized-policy lower bound. These use unnormalized masses; the final proof equating the actual read-tree transcript to the finite transcript map and general randomized policies remains a bridge. Compilation pending.
