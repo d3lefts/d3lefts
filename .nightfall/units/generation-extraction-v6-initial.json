@@ -369,6 +369,16 @@
     "Nightfall.GEv6.annihilator_law_atom",
     "Nightfall.GEv6.annihilator_law_entropy",
     "Nightfall.GEv6.locality3_linear_shadow_entropy",
-    "Nightfall.GEv6.locality4_linear_shadow_entropy"
+    "Nightfall.GEv6.locality4_linear_shadow_entropy",
+    "Nightfall.GEv6.entropy_law_nonnegative",
+    "Nightfall.GEv6.deterministic_entropy_drop",
+    "Nightfall.GEv6.slice_compose",
+    "Nightfall.GEv6.pair_fiber_mass",
+    "Nightfall.GEv6.paired_label_sum",
+    "Nightfall.GEv6.actual_pair_quotient_entropy_payment",
+    "Nightfall.GEv6.binary_add_self_zero",
+    "Nightfall.GEv6.binary_span_one",
+    "Nightfall.GEv6.binary_quotient_fiber",
+    "Nightfall.GEv6.binary_quotient_entropy_payment"
   ]
 }
