@@ -58,6 +58,8 @@ theorem trie_insert_correct (d : ℕ) (t : MaskTrie) (x y : ℕ)
     by_cases hxp : x%2 = 0 <;> by_cases hyp : y%2 = 0
     · have he : y/2 = x/2 ↔ y = x := by omega
       simp only [trieInsert,trieMember,hxp,hyp,if_true,trieLo]
+      change trieMember d (trieInsert d (trieLo t) (x/2)) (y/2) = true ↔
+        y = x ∨ trieMember d (trieLo t) (y/2) = true
       rw [ih (trieLo t) (x/2) (y/2) hx' hy',he]
     · have he : y ≠ x := by omega
       simp only [trieInsert,trieMember,hxp,hyp,if_true,if_false,trieHi,he,false_or]
@@ -65,6 +67,8 @@ theorem trie_insert_correct (d : ℕ) (t : MaskTrie) (x y : ℕ)
       simp only [trieInsert,trieMember,hxp,hyp,if_true,if_false,trieLo,he,false_or]
     · have he : y/2 = x/2 ↔ y = x := by omega
       simp only [trieInsert,trieMember,hxp,hyp,if_false,trieHi]
+      change trieMember d (trieInsert d (trieHi t) (x/2)) (y/2) = true ↔
+        y = x ∨ trieMember d (trieHi t) (y/2) = true
       rw [ih (trieHi t) (x/2) (y/2) hx' hy',he]
 
 def trieOfList {n : ℕ} (C : List (BitVec n)) : MaskTrie :=

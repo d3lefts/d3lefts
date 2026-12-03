@@ -234,7 +234,7 @@ theorem query_coefficient_support (label : A → W × U)
     exact h (Finset.mem_image.mpr ⟨b, mem_univ _, (Finset.mem_filter.mp hb).2⟩)
   simp [queryCoefficient, he]
 
-theorem sign_finite_sum {G J : Type*} [AddCommGroup G] [Fintype J]
+theorem sign_finite_sum {G J : Type*} [AddCommGroup G] [Fintype G] [Fintype J]
     (h₂ : ∀ x : G, x+x=0) (s : AddChar G ℂ) (f : J → G) (S : Finset J) :
     sign s (∑ j ∈ S, f j) = ∏ j ∈ S, sign s (f j) := by
   classical
