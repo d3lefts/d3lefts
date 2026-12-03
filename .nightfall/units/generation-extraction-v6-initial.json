@@ -312,6 +312,10 @@
     "Nightfall.GEv6.primal3_sign_checked",
     "Nightfall.GEv6.primal4_sign_checked",
     "Nightfall.GEv6.order_four_shadow3_collision",
-    "Nightfall.GEv6.order_four_shadow4_collision"
+    "Nightfall.GEv6.order_four_shadow4_collision",
+    "Nightfall.GEv6.order_four_shadow3_entropy_bits",
+    "Nightfall.GEv6.order_four_shadow4_entropy_bits",
+    "Nightfall.GEv6.order_four_shadow3_equality_tight",
+    "Nightfall.GEv6.order_four_shadow3_equality_excludes_large_fourier_space"
   ]
 }

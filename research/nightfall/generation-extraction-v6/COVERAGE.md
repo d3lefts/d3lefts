@@ -137,3 +137,7 @@ GEWalshRealization connects seed lists to entire actual orbit classes using chec
 
 ## Concrete order-four probability-law endpoints
 GEConcreteShadow implements the binary mask sign character orthogonality (including an explicit one-bit sign flip for each nonzero mask), real-cast linkage to the exact integer transform, actual XOR autocorrelation and the locality-three and locality-four collision bounds for arbitrary nonuniform probability laws with the required rank-ball moments. These are the numerical collision endpoints 1/512 and 5/41984, not just checks of their arithmetic. The general Walsh-to-entropy, actual coordinate shadow-to-moment equivalence, equality tight-support transfer and linear-affine annihilator bridge remain to integrate. All new source awaits compiler diagnostics; do not report as kernel-certified.
+
+## Concrete shadow entropy and equality
+
+GEConcreteShadowEntropy links the realized arbitrary-law collision caps to Shannon entropy in bits. It applies the scaled F* certificate on the same concrete binary Walsh transform: at equality every nonzero supported frequency has a tight orbit index. The checked search then rules out an XOR space of 128 or more supported frequencies. The affine-law annihilator identification and coordinate-shadow-to-moment equivalence remain separate. The four endpoints are source candidates until diagnostic compilation and clean replay.

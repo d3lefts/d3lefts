@@ -1,3 +1,4 @@
+import GEConcreteShadowEntropy
 import GEConcreteShadow
 import GEWalshRealization
 import GEWalshSeedData
