@@ -151,3 +151,7 @@ GEShadowOptima proves the size of any finite XOR-space is a power of two by exac
 
 ## Actual quotient entropy payment §4.2
 Focused relation/harmonic run 47046820069 independently inspected: clean source replay and named axiom audit passed for 31 endpoints, artifact 15690154340. New GEQuotientPayment derives entropy monotonicity under deterministic coarsening, composition of pushforwards, the exact two-point fiber sum, and the actual quotient-by-span(v) harmonic entropy debit from the already certified sharp two-atom inequality. It is a source candidate, not yet a receipt; the original-label scheduler and physical compressed effect still require endpoints. The new proof is separated from the expensive orbit modules for a focused replay.
+
+## Coordinate readout to rank-ball moments
+
+GEReadoutShadow models ordered joint row readouts with their actual pushforward masses. It proves the signed parity moment is the Walsh coefficient of the XOR of the read rows, represents every rank-ball mask by a list of pure rows of the allowed length, and concludes that matching uniform joint readouts forces all required nonzero Walsh moments to vanish. The reverse direction and product-mixture/Wyner support reduction are separate; these are five candidates pending pinned diagnostics.

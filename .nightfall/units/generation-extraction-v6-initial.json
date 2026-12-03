@@ -379,6 +379,11 @@
     "Nightfall.GEv6.binary_add_self_zero",
     "Nightfall.GEv6.binary_span_one",
     "Nightfall.GEv6.binary_quotient_fiber",
-    "Nightfall.GEv6.binary_quotient_entropy_payment"
+    "Nightfall.GEv6.binary_quotient_entropy_payment",
+    "Nightfall.GEv6.shadowReadout_sign_eq",
+    "Nightfall.GEv6.shadowRank_represented_by_rows",
+    "Nightfall.GEv6.shadowReadout_moment",
+    "Nightfall.GEv6.orderFourUniform_walsh_zero",
+    "Nightfall.GEv6.readout_match_implies_shadowVanish"
   ]
 }
