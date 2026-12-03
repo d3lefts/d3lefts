@@ -50,7 +50,7 @@ theorem robust_sign_gram_atom {I X : Type*} [DecidableEq I] [Fintype X]
     calc
       _ = (∑ j ∈ S.erase i, z i j) + 1 := by
         rw [← hdiag i, Finset.sum_erase_add _ _ hi]
-      _ ≤ (∑ _j ∈ S.erase i, eta) + 1 := by simpa only [add_comm 1] using add_le_add_right hlt (1 : ℝ)
+      _ ≤ (∑ _j ∈ S.erase i, eta) + 1 := by linarith only [hlt]
       _ = _ := by simp [hcard, add_comm]
   let f (x : X) : ℝ := ∑ i ∈ S, c i a * c i x
   have hfa : f a = m := by simp [f, m, hc2]
