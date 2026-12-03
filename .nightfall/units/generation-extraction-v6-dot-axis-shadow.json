@@ -1,0 +1,16 @@
+{
+  "id": "generation-extraction-v6-dot-axis-shadow",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorAxisShadow"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.on_line_injective",
+    "Nightfall.GEv6.TensorAxis.axis_parity_iff_line_parity",
+    "Nightfall.GEv6.TensorAxis.axis_support_of_zero_line_mass",
+    "Nightfall.GEv6.TensorAxis.axis_parity_no_single_flip",
+    "Nightfall.GEv6.TensorAxis.axis_matching_law_wyner_entropy",
+    "Nightfall.GEv6.TensorAxis.axis_eval_reference_zero_line_mass",
+    "Nightfall.GEv6.TensorAxis.axis_matching_reference_wyner_entropy"
+  ]
+}
