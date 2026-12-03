@@ -1,0 +1,54 @@
+# Generation and Extraction v6 — manuscript proof provenance index
+
+Frozen source-export PDF SHA256: `30ea043156c51b8650622a23c8083153676df840b38455413c83bc55482417c2` (75 pages; manuscript version 6, 2 December 2026). Frozen compiled PDF SHA256: `593242e43cd170bf2189e83c7262e1dcb9984d285edd1a0d2587f8242abe2ddc`.
+
+**Author-side proof coverage: 42/42.** All 42 numbered theorem, lemma, proposition and corollary statements have proof provenance: 41 contain an explicit proof environment and Theorem 3.1 explicitly imports Paper I's named Lean theorem. This is a mechanical proof-presence audit, not an independent proof-validity review. Open conjectures, definitions, remarks and open problems are outside the denominator. The manuscript's original open problems remain open.
+
+**Do not conflate proof presence, Lean-source mapping, compiled matching endpoints, and kernel-certified full statements.** A proof-source lead is not proof-equivalence or a fresh receipt. The table below identifies all proof loci in the frozen source plus existing repository leads and implementation obligations. It is not a claim that every historical Lean theorem has already been located. Full result coverage requires all clauses, hypotheses, constants and model bridges to match, with clean receipt provenance. Do not infer mathematical gaps from missing implementation mapping. Count named results, not helper declarations, for manuscript completeness; maintain receipt-level declaration counts separately.
+
+| Result | Source PDF page | LaTeX label | Author proof | Lean source lead / integration obligation |
+|---|---:|---|---|---|
+| 3.1 | 8 | `thm:wyner` | Imported Paper I | Route1WynerGeneral.route1_wyner_general; run 81 includes inherited endpoint. |
+| 3.2 | 8 | `prop:regroup` | Explicit proof | Route 1 theorem; tagged alphabet, degree preservation and read expansion transfer. |
+| 3.3 | 9 | `cor:blocklocal` | Explicit proof | Route 1; independence/additivity and regrouping transfer. |
+| 4.1 | 11 | `lem:var` | Explicit proof | GEHarmonic, GEOneQueryFourier (certified core); physical centered-effect bridge. |
+| 4.2 | 12 | `thm:onequery` | Explicit proof | GEQuotientPayment, GEHarmonic, GEEntropyPayment; original-label scheduler and conditional effect compression. |
+| 4.3 | 13 | `prop:lognec` | Explicit proof | Historical Paper VII affine-posterior module; bent-function/BV lower bound transfer. |
+| 5.3 | 17 | `lem:sign` | Explicit proof | T2UniformParseval sign_mul; original-label decoding identity. |
+| 5.4 | 17 | `lem:condmean` | Explicit proof | GEOneQueryFourier, historical Paper VII affine-posterior; conditional pinching transfer. |
+| 5.5 | 19 | `lem:greedy` | Explicit proof | GEEntropyPayment, GEInfoTree, GEComponent; posterior minority-entropy greedy step. |
+| 5.6 | 19 | `thm:mix` | Explicit proof | 4.2, 5.3–5.5; two-stage simulation assembly. |
+| 5.7 | 20 | `cor:subspace` | Explicit proof | 5.6; common-subspace coset refinement and entropy budget. |
+| 5.8 | 21 | `cor:symmetry` | Explicit proof | 5.6; invariance implies uniform conditional cosets. |
+| 5.9 | 22 | `lem:indep` | Explicit proof | 4.2; independent read labels and uniform posterior; historical Paper VII affine-posterior. |
+| 5.10 | 23 | `thm:reduction` | Explicit proof | 5.3–5.4, 5.9; compressed pinched effect and sign-law reduction. |
+| 5.11 | 24 | `cor:compose` | Explicit proof | 3.1, 5.10; decoded-sign simulation and error accounting. |
+| 5.12 | 24 | `cor:signinfo` | Explicit proof | 5.6; deterministic coset-sign statistic entropy identity. |
+| 5.13 | 27 | `cor:quadratic` | Explicit proof | 4.2, 5.6, 5.8; cited quadratic converse to polynomial method requires formal dependency/bridge. |
+| 6.1 | 29 | `prop:zeroerror` | Explicit proof | Full-rank spectral floor and positive POVM support; GEGK support graph; physical transfer. |
+| 6.2 | 30 | `prop:mu` | Explicit proof | Full-rank equality case, compactness and maximal-correlation operator identity. |
+| 6.3 | 30 | `prop:vanishing` | Explicit proof | 6.2; cited maximal-correlation tensorization/data processing, entropy/event argument. |
+| 6.4 | 32 | `prop:ghz` | Explicit proof | Historical GHZTwoRayMeasurement and AmbientGHZMeasurement are related source leads; Pauli-weight marginal identity requires matching. |
+| 7.1 | 33 | `lem:coarsen` | Explicit proof | GEWyner.product_generator_cut_common, GEGK; run 81. |
+| 7.2 | 34 | `thm:onepot` | Explicit proof | GEInfoChain, GEInfoTree, GEGK, GEWyner; inherited Route 1; Pinsker/read scope. |
+| 7.3 | 39 | `thm:slowleak` | Explicit proof | 3.1, 7.2; source-defined certificate/observation calculus and slow-leakage transfer. |
+| 7.5 | 42 | `prop:supportcore` | Explicit proof | GEGK, GEWyner, GESupportCommon; coordinate-product path and optimized component decomposition. |
+| 8.1 | 43 | `thm:center` | Explicit proof | GESupportCommon, GECompressedCenter (Section 8 receipt); seed entropy attainment remains separate. |
+| 8.2 | 44 | `prop:blockcore` | Explicit proof | GESupportCommon, GEOptimize, GEInfoTree; variable block-partition product transfer. |
+| 8.3 | 45 | `thm:overlap` | Explicit proof | GELocalMoveCosets, GELocalMoveDim (Section 8 receipt); parallel-generation and character-state transfer. |
+| 8.4 | 46 | `thm:weyl` | Explicit proof | GECompressedCenter; compressed Weyl rank and composition transfer. |
+| 9.1 | 47 | `cor:tensorcomp` | Explicit proof | TensorCharacter source lead, 8.3–8.4; intersecting code geometry and rank filtration. |
+| 9.2 | 48 | `prop:ballcount` | Explicit proof | Manuscript cites pair-XOR classification; locate exact historical count and strengthened depth endpoints. |
+| 10.1 | 49 | `thm:taskcurve` | Explicit proof | GEQuantumRecovery, GEQuantumAttainment, GERelationChannel; PSD/gate bridge and failure tradeoff. |
+| 10.2 | 51 | `prop:classicaltask` | Explicit proof | Historical PaperVIIAffinePosterior.trace_eq_iff_annihilator and untouched_uniform_cardinality; task restriction, attaining read set. |
+| 11.1 | 52 | `thm:shadow` | Explicit proof | GEShadowOptima, GEReadoutShadow, GEWyner; full moment equivalence, Bessel, Caratheodory, saturation. |
+| 11.2 | 53 | `cor:robustshadow` | Explicit proof | GEWalshCollision, T2UniformParseval; robust Gram/entropy proof. |
+| 11.3 | 54 | `prop:14bits` | Explicit proof | GEOrbitRealization, GEShadowOptima; rank-five missing masks and complementary subspace, Wyner transfer. |
+| 11.4 | 55 | `prop:fourierdual` | Explicit proof | GEWalshCollision, GEShadow, GEConcreteShadow; atom majorant and entropy bridge. |
+| 11.5 | 55 | `prop:shadow34` | Explicit proof | GEConcreteShadow, GEWalshRealization, GEShadowOptima, GEReadoutShadow. |
+| 11.6 | 57 | `prop:collisionopt` | Explicit proof | GEWalshRealization, GEOrbitTable; general dual pairing with nonnegative dual and exact coefficient scaling. |
+| 11.7 | 58 | `thm:linear3` | Explicit proof | GEShadowLinear, GEShadowOptima, GETightExclusion, GEReadoutShadow; affine law and equality characterization. |
+| 12.1 | 61 | `thm:bellmanexact` | Explicit proof | GERisk, GEBellman, GEAdaptiveRisk, GETreePearson (run 81); transcript Pearson joint-law/legal-read scope. |
+| 12.2 | 63 | `thm:genrelation` | Explicit proof | GERelationAttainment, GERelationChannel; clean run 47046820069 plus GEGeneration (run 81). |
+
+Historical source lead inspected at immutable commit `9b11f4bceffa8e10fea71b113588a2199de1daee`: `research/nightfall/seven-paper-closure-20261125/PaperVIIAffinePosterior.lean` (blob `9b731bd227b4d06d16281b96b473b6a454c55802`) includes actual adaptive trace/annihilator equivalence, quotient restriction lift, equal fiber counts and path-rank bounds. Its exact historical receipt still needs verification before being counted here. Related GHZ and TensorCharacter source modules are leads, not full statement matches. No theorem statements or proof sources are modified by this index.

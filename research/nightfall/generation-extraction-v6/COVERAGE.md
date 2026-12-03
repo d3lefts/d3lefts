@@ -159,3 +159,6 @@ GEReadoutShadow models ordered joint row readouts with their actual pushforward 
 ## Rank-ball moments and readout masses: converse
 
 GEReadoutShadowConverse expands one binary readout indicator at a time via the two signed masses at frequencies u and r XOR u. The row budget is maintained as a bound on the length of the frequency witness plus the number of unread rows. It concludes equivalence between actual joint readout agreement and rank-ball Walsh constraints for normalized laws. The full product-mixture/Wyner connection remains open. All new statements are candidates pending Lean diagnostics and clean replay.
+
+## Manuscript proof provenance correction
+See `MANUSCRIPT_PROOF_INDEX.md`: 42/42 author-side proof loci identified (41 explicit proofs, one inherited named Lean theorem). Missing Lean integration or historical receipt mapping is not a missing mathematical proof. The index separates proof presence from source equivalence and full kernel certification; it does not promote any new result to certified status.
