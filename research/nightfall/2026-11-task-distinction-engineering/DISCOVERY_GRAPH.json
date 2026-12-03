@@ -236,18 +236,61 @@
       "operational_status": "ingested_no_replay_requested"
     },
     {
+      "id": "overlap_support_center_20261202",
+      "claim": "Finite support local-move components are complement-view common parts and index the matrix blocks of the compressed local observable algebra; binary linear codes admit exact overlap seed and direct Pauli observable-rank formulas.",
+      "source": "research/nightfall/FLAGSHIP_UNIFICATION_20261202.md",
+      "limit": "Author-side finite support result under explicit generation and observation conventions; novelty, non-author review, full manuscript comparisons and independent replay outstanding; no arbitrary-law certificate-information or physical theorem asserted.",
+      "certificate": "Written proof in FLAGSHIP_UNIFICATION_20261202.md; independent review pending.",
+      "status": "author_analytic_candidate"
+    },
+    {
+      "id": "rank_ball_duality_20261202",
+      "claim": "On the binary pure-tensor source, rank-ball cardinalities give the exact seed/output mutual-information curve, optimal quantum full-secret recovery probability, and compositional observable dimension; also bound marginal-shadow common information and characterize its saturation threshold.",
+      "source": "research/nightfall/FLAGSHIP_RANK_BALL_DUALITY_20261202.md",
+      "limit": "Author-side scoped finite uniform model, known oracle classification and rate-distortion antecedents; not general certificate-information duality, seed Shannon entropy equality, runtime bound, gravity result or novelty claim.",
+      "certificate": "Written proof and exact stdlib Python audit through L=4, 1104 integer Walsh probability checks; non-author review pending.",
+      "status": "author_analytic_candidate",
+      "dependencies": [
+        "overlap_support_center_20261202"
+      ]
+    },
+    {
+      "id": "task_relative_rank_ball_duality_20261202",
+      "claim": "For a uniform binary character oracle and fixed linear task W, maximum affine rank-ball intersection governs exact quantum task guessing (known oracle-classification formula), matched generation mutual information, its imperfect-move binary-KL tradeoff, and compositional Weyl sector dimension; matching finite subspace certificates give exact order-four locality-five shadow common information 14 bits.",
+      "source": "research/nightfall/FLAGSHIP_TASK_RELATIVE_DUALITY_20261202.md",
+      "limit": "Author-side proof; constituent oracle-classification, rate-distortion, moment-compression and sphere-counting antecedents. No general CI theorem, physical query implementation, arbitrary nonuniform law, seed-entropy equality, independent review or novelty clearance.",
+      "certificate": "Written derivation and executed exact checker 8321 small task profiles and 16384 lower-subspace points; non-author review pending.",
+      "status": "author_analytic_candidate",
+      "dependencies": [
+        "rank_ball_duality_20261202"
+      ]
+    },
+    {
+      "id": "nonlinear_shadow_frontier_20261202",
+      "claim": "Exact order-four shadow maximum atoms at k=3,4,5 are 123/60160,43/257024,1/16384. Maximum tensor-rank-distance-five code size is four; locality-four unrestricted point mass strictly exceeds all convex mixtures of individually admissible uniform affine shadows.",
+      "source": "research/nightfall/2026-12-02-nonlinear-shadow-frontier/README.md",
+      "certificate": "Exact rational primal/dual integer Walsh certificates plus exhaustive clique exclusion; author-side replay matches archived receipt.",
+      "limit": "Min-entropy separation only, not Shannon-entropy optimum or optimized mixed-representation theorem; external distance-five priority unresolved, non-author review pending.",
+      "status": "author_analytic_candidate",
+      "dependencies": [
+        "task_relative_rank_ball_duality_20261202"
+      ]
+    },
+    {
       "id": "external_hodge_four_plus_two_20261202",
       "domain": "algebraic_geometry_formal_methods",
       "claim": "External four-plus-two residual instance: existential sextic certificate via norm-contact/de Rham nonemptiness, complementary-prime p-curvature rigidity, and unconditional twisted-connection specialization",
       "status": "external_source_reported_lean_checked_not_replayed",
       "source": "research/nightfall/external-methods/hodge-four-plus-two-residual-20261202/README.md",
       "certificate": "Upstream PR #282 description reports Lean 4.36 protected theorem Submission.certificate, axioms [propext, Quot.sound, Classical.choice], 20 shared Cech-De Rham library modules, 57 leanchecker replays, and a 4h21m16s successful proposal check; NIGHTFALL has not replayed it.",
-      "limit": "Existential result only; no explicit witness.json. Upstream PR description says lean-checked-awaiting-owner; current merge/owner-acceptance state was not established at ingestion. No NIGHTFALL theorem transfer or novelty claim.",
+      "limit": "Existential result only; no explicit witness.json. Upstream PR #282 merged 2026-12-02T00:24:50Z, as independently inspected in the GitHub PR metadata. NIGHTFALL has not independently replayed the proof. No NIGHTFALL theorem transfer or novelty claim.",
       "representation": "44-parameter involution-even sextic family and 48-dimensional (32+16) rational-realization symbol frame",
       "mechanism": "Norm-contact/Gysin nonemptiness plus complementary split/inert prime p-curvature dichotomy",
       "operator": "Opposing strict-growth actions at p=1 mod 6 and q=5 mod 6; twisted parameter connection for pole-removal specialization",
       "next_test": "Recover immutable upstream PR head and receipt, replay exact Lean closure, then independently check the 32+16 split/inert incidence action over finite fields.",
-      "operational_status": "ingested_no_replay_requested"
+      "operational_status": "ingested_no_replay_requested",
+      "upstream_head": "b15a589a14c24debf843eb8e6e4b7cc0fb7a95cd",
+      "upstream_merge": "https://github.com/hodge-computer/sextics/commit/c06383ff72df958f427adf51597c4dd57e9a3f17"
     }
   ],
   "transfers": [
@@ -487,5 +530,11 @@
         "run 45760995598"
       ]
     }
+  },
+  "current_flagship_corpus": {
+    "path": "papers/flagship-corpus.json",
+    "version": "2026-12-02-v1",
+    "synthesis": "research/nightfall/FLAGSHIP_UNIFICATION_20261202.md",
+    "scope": "Current research roster only; historical portfolio_certification_checkpoint unchanged."
   }
 }

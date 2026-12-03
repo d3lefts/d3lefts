@@ -378,7 +378,7 @@
       "evidence": "Bounded counterexamples, discrete proofs and partial architecture.",
       "limit": "Privacy, authenticated version changes and complete effect-time enforcement are not yet jointly certified.",
       "next": "Check cryptographic evidence binding and recertification after adversarial authority changes."
-    }
+    },
     {
       "id": "hodge-four-plus-two",
       "field": "formal",
@@ -389,7 +389,7 @@
       "source": "https://github.com/hodge-computer/sextics/pull/282",
       "scope": "External sextic fourfold instance q=1, A=X₀³Y₀³. Upstream PR describes a Lean 4.36 existential proof; NIGHTFALL has not replayed the upstream receipt.",
       "evidence": "PR description reports Submission.certificate, standard axioms, 20 shared algebraic de Rham modules, and 57 leanchecker replays.",
-      "limit": "No explicit witness.json; owner/merge status not established at ingestion; not a NIGHTFALL theorem or novelty claim.",
+      "limit": "No explicit witness.json; upstream merge metadata verified 2026-12-02; no NIGHTFALL replay, theorem or novelty claim.",
       "next": "Recover immutable upstream commit and exact receipt before any independent reproduction."
     },
     {
@@ -589,7 +589,7 @@
       "to": "physical",
       "kind": "comparison",
       "note": "Oracle resource accounting is the key to transferring complexity estimates into physical models."
-    }
+    },
     {
       "from": "hodge-four-plus-two",
       "to": "hodge-norm-contact",

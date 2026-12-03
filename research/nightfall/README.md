@@ -1,5 +1,10 @@
 # NIGHTFALL / PHASESHIFT — public mathematical research archive
 
+## Current flagship corpus — owner directive, 2026-12-02
+
+The canonical research roster is the [13-record flagship corpus](../../papers/flagship-corpus.json) (12 preprints, one doctoral proposal); read the [shared unification checkpoint](FLAGSHIP_UNIFICATION_20261202.md) before selecting new synthesis work. Historical single-flagship choices, the older publication metadata, and I–VII replay receipts are not the current research roster. Preserve their original numbering and evidence scope; do not rerun or promote proofs based on the roster. Generation and Extraction is the developing synthesis, not an additional published record.
+
+
 > **Current active directions (November 14, 2026):** [The Right to Act / source-matched assurance](assurance/README.md) · [semantic-fencing exact cost theorem](assurance/semantic-fencing-v0.3/README.md) · [ControlArena experimental implementation](right-to-act-controlarena/live_iac_fast.py) · [Q2/SCIF original-source Lean formalization](formalization/README.md) · [November 14 merge/certification ledger](assurance/RECONCILIATION_20261114.md). The Tennessee Eastman benchmark is superseded, not a current research directive. This long page is a preserved historical chronology; its 10–13 November "current" subsections are dated snapshots.
 
 
@@ -10,11 +15,6 @@
 **Status:** Public technical working archive, incorporating exact constructions, conditional certificates, reproducible software, and unresolved conjectures. Independent academic review remains outstanding.
 
 The research program uses representation changes, independent verification, proof-carrying artifacts, and a strict distinction between finite results and global theorems. Competition rankings, mathematical validity, and publication priority are tracked separately.
-
-## External research ingestion — 2 December 2026
-
-- **Hodge-computer four-plus-two residual:** [external case-study dossier](external-methods/hodge-four-plus-two-residual-20261202/README.md), [upstream solution](https://github.com/hodge-computer/sextics/blob/main/data/four-plus-two-residual/solution.md), and [PR #282](https://github.com/hodge-computer/sextics/pull/282). Preserves the norm-contact/Gysin nonemptiness engine, complementary-prime p-curvature rigidity, unconditional twisted-connection specialization, and the 20-module algebraic Čech–de Rham/Künneth library. The upstream PR description reports a successful Lean 4.36 proposal check; NIGHTFALL has not independently replayed it. No explicit witness is exported, and no transfer to NIGHTFALL's common-information or observability theorems is claimed.
-
 
 > **11 November 2026 scholarly entrypoint:** For the current mathematical corpus use the [paper shelf](../../papers/README.md), [machine-readable claim catalogue](../catalogue/CLAIMS.json), [dependency map](../catalogue/DEPENDENCIES.md), and [independent referee desk](../referee/README.md). These editorial indexes do **not** revise the primary source statements below, certify complete proofs, or increase the frozen 40-record/11-passport historical collection. The dated narrative that follows retains source-version context.
 
@@ -170,3 +170,7 @@ The public index excludes the Xi/critical-line and prime-frequency programs. Alr
 Human research leadership: **Devin J. Wright**. Mathematical/engineering assistance across project files: GPT-6, ChatGPT Work, Claude and other credited collaborators. External authors' published theorems and foundational methods are credited in the respective manuscripts. Formal external peer-review and source-priority checks are pending.
 
 **Publication note:** Selected source documents have been committed to this GitHub tree. The master reproducibility ZIP is preserved separately; a complete byte-for-byte mirror of every binary artifact should be checked against the original SHA-256 inventory before being declared complete.
+
+## External research reconciliation — 2 December 2026
+
+- [Hodge four-plus-two residual](external-methods/hodge-four-plus-two-residual-20261202/README.md): upstream PR #282 merged; exact existential scope and provenance recorded, not independently replayed. Transfer methods are hypothesis-gated, not NIGHTFALL theorems.
