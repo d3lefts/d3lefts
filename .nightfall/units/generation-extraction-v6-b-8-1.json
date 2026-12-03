@@ -1,0 +1,23 @@
+{
+  "id": "generation-extraction-v6-b-8-1",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEB81Main"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.CompressedCenter.localOp_conjTranspose",
+    "Nightfall.GEv6.CompressedCenter.compress_conjTranspose",
+    "Nightfall.GEv6.CompressedCenter.gens_conjTranspose_closed",
+    "Nightfall.GEv6.CompressedCenter.block_conjTranspose_closed",
+    "Nightfall.GEv6.CompressedCenter.genAlg_conjTranspose_closed",
+    "Nightfall.GEv6.SeedEntropy.seed_entropy_lower",
+    "Nightfall.GEv6.SeedEntropy.component_seed_mixture",
+    "Nightfall.GEv6.SeedEntropy.component_seed_positive",
+    "Nightfall.GEv6.SeedEntropy.component_seed_attains",
+    "Nightfall.GEv6.SeedEntropy.componentFinset_eq_iff",
+    "Nightfall.GEv6.SeedEntropy.componentMap_surjective",
+    "Nightfall.GEv6.SeedEntropy.reach_iff_componentMap",
+    "Nightfall.GEv6.SeedEntropy.local_seed_entropy_lower",
+    "Nightfall.GEv6.SeedEntropy.local_seed_entropy_attains"
+  ]
+}
