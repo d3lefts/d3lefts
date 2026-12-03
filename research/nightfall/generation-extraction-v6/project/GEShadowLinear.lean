@@ -196,7 +196,7 @@ theorem concrete_collision_tight (p F : Mask16 → ℝ)
         realMaskWalsh F 0 := by field_simp [hF0.ne']
     rw [hcancel] at hm
     simpa only [mask_autocorr_walsh,a] using hm
-  have hs : (∑ s, b s-a s) = 0 := by
+  have hs : (∑ s : Mask16, (b s - a s)) = 0 := by
     rw [Finset.sum_sub_distrib,hb]
     have hu := Finset.sum_le_sum (fun s (_ : s ∈ (univ : Finset Mask16)) => hab s)
     rw [hb] at hu
@@ -210,7 +210,8 @@ theorem concrete_collision_tight (p F : Mask16 → ℝ)
   change (if s=0 then realMaskWalsh F 0 else 0)-realMaskWalsh F s*(realMaskWalsh p s)^2 = 0 at he
   rw [if_neg hs0,zero_sub,neg_eq_zero] at he
   have hh := (mul_eq_zero.mp he).resolve_left hn.ne
-  exact pow_eq_zero hh
+  rw [pow_two] at hh
+  rcases mul_eq_zero.mp hh with h | h <;> exact h
 
 /-- The star certificate forces every nonzero frequency of a saturating
 law into exactly the six tight orbit classes. -/
