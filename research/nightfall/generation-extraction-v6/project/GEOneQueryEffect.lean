@@ -126,7 +126,7 @@ noncomputable def compress (M : ι → κ → ℂ) (K : ι → ι → ℂ) (c d 
   (∑ i, ∑ j, star (M i c) * K i j * M j d) +
     ((1 / 2 : ℝ) : ℂ) * ((if c = d then 1 else 0) - ∑ i, star (M i c) * M i d)
 
-theorem sum4_swap (F : ι → ι → κ → κ → ℂ) :
+theorem sum4_swap {β : Type*} [AddCommMonoid β] (F : ι → ι → κ → κ → β) :
     (∑ i, ∑ j, ∑ c, ∑ d, F i j c d) = ∑ c, ∑ d, ∑ i, ∑ j, F i j c d := by
   calc (∑ i, ∑ j, ∑ c, ∑ d, F i j c d) = ∑ i, ∑ c, ∑ j, ∑ d, F i j c d :=
         Finset.sum_congr rfl (fun i _ => Finset.sum_comm)

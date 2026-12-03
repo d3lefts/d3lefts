@@ -3,7 +3,8 @@
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
     "GEOneQueryEffect",
-    "GEOneQueryReadRule"
+    "GEOneQueryReadRule",
+    "GEOneQueryConditional"
   ],
   "declarations": [
     "Nightfall.GEv6.OneQuery.star_mul_self_re",
@@ -37,6 +38,29 @@
     "Nightfall.GEv6.OneQuery.read_rule_exists",
     "Nightfall.GEv6.OneQuery.one_query_read_rule",
     "Nightfall.GEv6.OneQuery.rank_cap_labels",
-    "Nightfall.GEv6.OneQuery.read_rule_variance"
+    "Nightfall.GEv6.OneQuery.read_rule_variance",
+    "Nightfall.GEv6.OneQuery.post_apply",
+    "Nightfall.GEv6.OneQuery.char_ne_zero",
+    "Nightfall.GEv6.OneQuery.char_mul_self",
+    "Nightfall.GEv6.OneQuery.sign_post",
+    "Nightfall.GEv6.OneQuery.post_agree",
+    "Nightfall.GEv6.OneQuery.post_injective",
+    "Nightfall.GEv6.OneQuery.respects",
+    "Nightfall.GEv6.OneQuery.descendFun_mk",
+    "Nightfall.GEv6.OneQuery.post_surj",
+    "Nightfall.GEv6.OneQuery.transcript_iff",
+    "Nightfall.GEv6.OneQuery.posterior_eq_transcript_class",
+    "Nightfall.GEv6.OneQuery.mass_le_push",
+    "Nightfall.GEv6.OneQuery.sqrt_mass",
+    "Nightfall.GEv6.OneQuery.sum_by_class",
+    "Nightfall.GEv6.OneQuery.classMat_contraction",
+    "Nightfall.GEv6.OneQuery.term_real",
+    "Nightfall.GEv6.OneQuery.term_eq",
+    "Nightfall.GEv6.OneQuery.collapse2",
+    "Nightfall.GEv6.OneQuery.conditional_form",
+    "Nightfall.GEv6.OneQuery.accept_center",
+    "Nightfall.GEv6.OneQuery.card_addChar_quot",
+    "Nightfall.GEv6.OneQuery.posterior_variance_le",
+    "Nightfall.GEv6.OneQuery.one_query_simulation"
   ]
 }
