@@ -285,7 +285,7 @@ theorem conditional_form (L : Submodule (ZMod 2) V) (w : V → ℝ) (hw : ∀ x,
     apply Finset.sum_congr rfl; intro i _
     apply Finset.sum_congr rfl; intro j _
     rw [Complex.re_ofReal_mul, Real.sqrt_mul (hw i), sign_post, Submodule.Quotient.mk_add,
-      ← T2UniformParseval.sign_mul (fun y => binary_add_self_zero y) s0 i j]
+      ← Nightfall.StructuralInformation.T2UniformParseval.sign_mul (fun y => binary_add_self_zero y) s0 i j]
     unfold termF
     ring
   have hR : centeredAcceptance (push L w) (center (compress (classMat L w (sign s0)) K)) t =
@@ -372,7 +372,7 @@ theorem posterior_variance_le (w : V → ℝ) (hw : ∀ x, 0 ≤ w x) (hw1 : ∑
   set M := classMat L w (sign s0) with hM
   have hσ : ∀ a, sign s0 a * sign s0 a = 1 := by
     intro a
-    rw [T2UniformParseval.sign_mul (fun y => binary_add_self_zero y), binary_add_self_zero]
+    rw [Nightfall.StructuralInformation.T2UniformParseval.sign_mul (fun y => binary_add_self_zero y), binary_add_self_zero]
     simp [sign]
   have hKc : IsEffect (compress M K) :=
     compress_isEffect hK (classMat_contraction L w hw (sign s0) hσ)
