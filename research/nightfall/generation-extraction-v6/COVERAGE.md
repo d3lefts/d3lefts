@@ -71,3 +71,6 @@ GEInfoChain adds the finite deterministic-output observation chain and determini
 
 ## Actual policy Pearson endpoint
 GETreePearson gives the leaf-recursive posterior variance and Pearson quantities for the real read-tree model, their exact identity for every budget-feasible policy, a matching maximizing tree, and the normalized zero/one prior mean endpoints. The computation includes zero-mass leaves by multiplication by their mass. The remaining interpretation gate is identifying the leaf sum with the ordinary joint-distribution Pearson divergence of the auxiliary Bernoulli; that can be added via finite leaf enumeration. Awaiting compilation.
+
+## Run 74
+GEOptimize compiled in full: the constructive restriction, disjoint-union assembly, and exact optimized minimum are now elaborated. GEWyner failed on projecting finite sums of pairs, unfolding the generator cost, and the unqualified prodMass namespace. This repair uses the same continuous linear projections as the inherited Route1 proof and opens the original Transfer namespace; no new mathematical assumptions.

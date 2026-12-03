@@ -12,6 +12,7 @@ namespace Nightfall.GEv6
 open Finset Real
 open Nightfall.Route1Polylog
 open Nightfall.ProductSpace.Mixture
+open Nightfall.ProductSpace.Transfer
 
 section Attainment
 variable {X : Type} [Fintype X]
@@ -36,19 +37,28 @@ theorem compact_generator_minimum
     isCompact_convexHull_of_isCompact (hS.image hF)
   let fiber : Set E := hull ∩ {z | z.1 = nu}
   have hfiber : IsCompact fiber := hhull.inter_right (isClosed_eq continuous_fst continuous_const)
+  have hpair {T : Type} [Fintype T] (w : T → ℝ) (Q : T → X → ℝ) :
+      (∑ t, w t • F (Q t)) =
+        (mixture w Q, ∑ t, w t * entropy (Q t)) := by
+    apply Prod.ext
+    · calc
+        (∑ t, w t • F (Q t)).1 = ∑ t, (w t • F (Q t)).1 :=
+          map_sum (ContinuousLinearMap.fst ℝ (X → ℝ) ℝ) _ _
+        _ = mixture w Q := by
+          funext x
+          rw [Finset.sum_apply]
+          rfl
+    · calc
+        (∑ t, w t • F (Q t)).2 = ∑ t, (w t • F (Q t)).2 :=
+          map_sum (ContinuousLinearMap.snd ℝ (X → ℝ) ℝ) _ _
+        _ = _ := rfl
   have hpoint (G : Generator (fun p => p ∈ S) nu) :
       (nu, ∑ t, G.w t * entropy (G.Q t)) ∈ fiber := by
     have hmem : (∑ t, G.w t • F (G.Q t)) ∈ hull := by
       exact (convex_convexHull ℝ (F '' S)).sum_mem
         (fun t _ => G.w_nonneg t) G.w_total
         (fun t _ => subset_convexHull ℝ _ ⟨G.Q t, G.Q_allowed t, rfl⟩)
-    have hsum : (∑ t, G.w t • F (G.Q t)) =
-        (nu, ∑ t, G.w t * entropy (G.Q t)) := by
-      apply Prod.ext
-      · funext x
-        simpa [F, smul_eq_mul, Finset.sum_apply, mixture] using congrFun G.output x
-      · simp [F, smul_eq_mul]
-    rw [hsum] at hmem
+    rw [hpair, G.output] at hmem
     exact ⟨hmem, rfl⟩
   have hne : fiber.Nonempty := ⟨_, hpoint G₀⟩
   obtain ⟨best, hb, hmax⟩ :=
@@ -60,14 +70,9 @@ theorem compact_generator_minimum
   choose Q hQ hFQ using hqex
   have hs : (∑ t, w t • F (Q t)) = best := by
     simpa only [hFQ] using hsum
-  have hout : mixture w Q = nu := by
-    funext x
-    have he := congrArg (fun e : E => e.1 x) hs
-    have hb1 : best.1 = nu := hb.2
-    rw [hb1] at he
-    simpa [F, smul_eq_mul, mixture, Finset.sum_apply] using he
-  have hbest : (∑ t, w t * entropy (Q t)) = best.2 := by
-    simpa [F, smul_eq_mul] using congrArg Prod.snd hs
+  rw [hpair] at hs
+  have hout : mixture w Q = nu := (congrArg Prod.fst hs).trans hb.2
+  have hbest : (∑ t, w t * entropy (Q t)) = best.2 := congrArg Prod.snd hs
   obtain ⟨G, hG⟩ := finite_generator_of_mixture (fun p => p ∈ S) nu w Q
     hw0 hw1 (fun t => (hprob (Q t) (hQ t)).1)
     (fun t => (hprob (Q t) (hQ t)).2) hQ hout
@@ -76,7 +81,8 @@ theorem compact_generator_minimum
   have hmaxH := hmax (hpoint H)
   change (∑ t, H.w t * entropy (H.Q t)) ≤ best.2 at hmaxH
   rw [hG]
-  unfold generatorInfo Generator.cost
+  unfold Generator.cost
+  unfold generatorInfo
   rw [hout, H.output, hbest]
   linarith
 
