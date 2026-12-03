@@ -100,7 +100,7 @@ theorem spanMask_avoids (B : List Mask16) (k : ℕ)
   have hr := (order_four_rank_realization k x).mp hb
   exact (not_lt_of_ge hr) (hh.resolve_left h0)
 
-def locality4Basis : List Mask16 := [46637,2998]
+def locality4Basis : List Mask16 := [46701,2998] -- 0xb66d, 0x0bb6
 def locality5Basis : List Mask16 := [27581,48598]
 
 set_option maxRecDepth 100000 in
@@ -176,8 +176,7 @@ theorem locality3_linear_shadow_entropy :
     norm_num
   refine ⟨⟨H,hH,ha,?_⟩,?_⟩
   · rw [annihilator_law_entropy H hH,hc]
-    norm_num at hlog ⊢
-    exact hlog
+    norm_num at hlog ⊢ <;> exact hlog
   · intro K hK hk
     rw [annihilator_law_entropy K hK,← hlog]
     have hpos : 0 < (K.card:ℝ) := by exact_mod_cast Finset.card_pos.mpr ⟨0,hK.1⟩
@@ -197,8 +196,7 @@ theorem locality4_linear_shadow_entropy :
     norm_num
   refine ⟨⟨H,hH,ha,?_⟩,?_⟩
   · rw [annihilator_law_entropy H hH,hc]
-    norm_num at hlog ⊢
-    exact hlog
+    norm_num at hlog ⊢ <;> exact hlog
   · intro K hK hk
     rw [annihilator_law_entropy K hK,← hlog]
     have hpos : 0 < (K.card:ℝ) := by exact_mod_cast Finset.card_pos.mpr ⟨0,hK.1⟩
