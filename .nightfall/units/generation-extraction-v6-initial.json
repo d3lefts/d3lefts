@@ -158,6 +158,18 @@
     "Nightfall.GEv6.sign_finite_sum",
     "Nightfall.GEv6.query_frequency_expansion",
     "Nightfall.GEv6.padded_path_phase",
-    "Nightfall.GEv6.query_ball_has_paths"
+    "Nightfall.GEv6.query_ball_has_paths",
+    "Nightfall.GEv6.rankReach_mono_step",
+    "Nightfall.GEv6.rankReach_mono",
+    "Nightfall.GEv6.rankReach_map",
+    "Nightfall.GEv6.rankReach_map_iff",
+    "Nightfall.GEv6.orbit_parent_transport",
+    "Nightfall.GEv6.rank_certificate_exact",
+    "Nightfall.GEv6.bv_rankBall_iff_reach",
+    "Nightfall.GEv6.representative_step_checks",
+    "Nightfall.GEv6.representative_predecessor_checks",
+    "Nightfall.GEv6.orbit_block_zero",
+    "Nightfall.GEv6.orbit_all_blocks",
+    "Nightfall.GEv6.orbit_all_masks"
   ]
 }
