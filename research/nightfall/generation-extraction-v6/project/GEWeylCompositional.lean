@@ -16,7 +16,7 @@ Algebraic span dimensions only; no circuit or query claim. -/
 
 namespace Nightfall.GEv6.WeylRank
 
-open Finset Pointwise Classical Nightfall.GEv6.CharacterMarginals
+open Finset Pointwise Classical Nightfall.GEv6.LocalMove Nightfall.GEv6.CharacterMarginals
 
 noncomputable section
 
@@ -118,7 +118,7 @@ theorem finrank_pow_span (k t : ℕ) :
     Module.finrank ℂ ((Submodule.span ℂ (compressedPaulis C k)) ^ t) = (sumset C k t).card := by
   rw [pow_span_eq]
   exact (finrank_span_eq_card ((weyl_linearIndependent C).comp
-    (Subtype.val : sumset C k t → C × Module.Dual (ZMod 2) C) Subtype.val_injective)).trans
+    (Subtype.val : ↥(sumset C k t) → C × Module.Dual (ZMod 2) C) Subtype.val_injective)).trans
     (Fintype.card_coe _)
 
 end
