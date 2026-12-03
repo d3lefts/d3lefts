@@ -253,6 +253,17 @@
       "dependencies": [
         "overlap_support_center_20261202"
       ]
+    },
+    {
+      "id": "task_relative_rank_ball_duality_20261202",
+      "claim": "For a uniform binary character oracle and fixed linear task W, maximum affine rank-ball intersection governs exact quantum task guessing (known oracle-classification formula), matched generation mutual information, its imperfect-move binary-KL tradeoff, and compositional Weyl sector dimension; matching finite subspace certificates give exact order-four locality-five shadow common information 14 bits.",
+      "source": "research/nightfall/FLAGSHIP_TASK_RELATIVE_DUALITY_20261202.md",
+      "limit": "Author-side proof; constituent oracle-classification, rate-distortion, moment-compression and sphere-counting antecedents. No general CI theorem, physical query implementation, arbitrary nonuniform law, seed-entropy equality, independent review or novelty clearance.",
+      "certificate": "Written derivation and executed exact checker 8321 small task profiles and 16384 lower-subspace points; non-author review pending.",
+      "status": "author_analytic_candidate",
+      "dependencies": [
+        "rank_ball_duality_20261202"
+      ]
     }
   ],
   "transfers": [

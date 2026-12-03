@@ -1,4 +1,6 @@
-# NIGHTFALL — rank-ball generation, extraction and shadow information (v1.0, 2026-12-02)
+# NIGHTFALL — rank-ball generation, extraction and shadow information (v1.1, 2026-12-02)
+
+**Strengthened by [task-relative duality and exact shadow entropy](FLAGSHIP_TASK_RELATIVE_DUALITY_20261202.md).** The v1.0 ceiling bound is retained below as an intermediate argument; Carathéodory removes it, and the separate Fourier inversion/hyperplane proof of saturation is unchanged.
 
 Owner: Devin J. Wright. Author-side synthesis; separate non-author mathematical review, independent execution, and same-scope priority audit pending. No manuscript or compiler changes. No universal certificate–information duality claim.
 
@@ -51,7 +53,7 @@ For 3<=k<=n the line parity checks are forced almost surely by marginal equality
 
 Let j=floor(k/2). The characters indexed by B_j are orthonormal in L^2(pi): differences lie in B_(2j) subset B_k and vanish when distinct. Apply Bessel to the normalized indicator of an atom of probability p to get b_j p<=1. Consequently H(pi)>=log2 b_j. Conversely choose a random linear map A:V->F2^m for m=ceil(log2 b_k); each nonzero u in B_k lands at zero with probability 2^-m. Union bound is strictly <1, so choose one A with no nonzero B_k element in ker A. The uniform law on im(A*) has all required Fourier moments and entropy rank A<=m. The original uniform law also gives entropy r. Therefore
     log2 b_floor(k/2) <= C_W^(k) <= min(r,ceil(log2 b_k)).
-These are bounds, not an exact entropy optimum formula. For k>=3, C_W^(k)=r iff B_k=V. Sufficiency: all nonzero Fourier moments vanish, so the only admissible law is uniform. Necessity: for u outside B_k, uniform on the hyperplane chi_u=1 satisfies all required moments and has entropy r-1. Hence saturation occurs at max(3,maximum tensor rank). This is a concrete calibration of the December 1 shadow definition; no proof of general CI completeness.
+Improved v1.1 upper bound: the uniform mean of the b_k-1 nonconstant Fourier moment coordinates is zero; Carathéodory expresses it as a convex combination of <=b_k point moment vectors. The resulting admissible distribution has entropy <=log2 b_k. If B_k != V, the hyperplane construction below also bounds entropy by r-1. Thus the ceiling is unnecessary. The sharper clique/subspace certificates and exact C_W^(5)(C_4)=14 are in the linked extension. These are general bounds, not an exact entropy optimum formula. For k>=3, C_W^(k)=r iff B_k=V. Sufficiency: all nonzero Fourier moments vanish, so the only admissible law is uniform. Necessity: for u outside B_k, uniform on the hyperplane chi_u=1 satisfies all required moments and has entropy r-1. Hence saturation occurs at max(3,maximum tensor rank). This is a concrete calibration of the December 1 shadow definition; no proof of general CI completeness.
 
 ## D. Reproducible audit and limits
 
