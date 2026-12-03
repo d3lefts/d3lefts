@@ -1,0 +1,11 @@
+{
+  "id": "generation-extraction-v6-dot-fourier-dual",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEFourierDual"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.walsh_translated_majorant_atom",
+    "Nightfall.GEv6.walsh_autocorrelation_entropy_certificate"
+  ]
+}
