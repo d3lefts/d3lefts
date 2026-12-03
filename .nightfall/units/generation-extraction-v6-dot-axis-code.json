@@ -1,0 +1,15 @@
+{
+  "id": "generation-extraction-v6-dot-axis-code",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorAxisCode"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.axis_parity_add",
+    "Nightfall.GEv6.TensorAxis.evaluate_axis_parity",
+    "Nightfall.GEv6.TensorAxis.restrict_evaluate",
+    "Nightfall.GEv6.TensorAxis.evaluate_restrict",
+    "Nightfall.GEv6.TensorAxis.axis_parity_iff_evaluation",
+    "Nightfall.GEv6.TensorAxis.evaluation_injective"
+  ]
+}
