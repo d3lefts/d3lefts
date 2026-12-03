@@ -1,0 +1,10 @@
+{
+  "id": "generation-extraction-v6-dot-caratheodory",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEShadowCaratheodory"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.shadow_caratheodory_entropy"
+  ]
+}
