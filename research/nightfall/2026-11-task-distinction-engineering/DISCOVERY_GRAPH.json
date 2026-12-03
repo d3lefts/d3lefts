@@ -242,6 +242,17 @@
       "limit": "Author-side finite support result under explicit generation and observation conventions; novelty, non-author review, full manuscript comparisons and independent replay outstanding; no arbitrary-law certificate-information or physical theorem asserted.",
       "certificate": "Written proof in FLAGSHIP_UNIFICATION_20261202.md; independent review pending.",
       "status": "author_analytic_candidate"
+    },
+    {
+      "id": "rank_ball_duality_20261202",
+      "claim": "On the binary pure-tensor source, rank-ball cardinalities give the exact seed/output mutual-information curve, optimal quantum full-secret recovery probability, and compositional observable dimension; also bound marginal-shadow common information and characterize its saturation threshold.",
+      "source": "research/nightfall/FLAGSHIP_RANK_BALL_DUALITY_20261202.md",
+      "limit": "Author-side scoped finite uniform model, known oracle classification and rate-distortion antecedents; not general certificate-information duality, seed Shannon entropy equality, runtime bound, gravity result or novelty claim.",
+      "certificate": "Written proof and exact stdlib Python audit through L=4, 1104 integer Walsh probability checks; non-author review pending.",
+      "status": "author_analytic_candidate",
+      "dependencies": [
+        "overlap_support_center_20261202"
+      ]
     }
   ],
   "transfers": [
