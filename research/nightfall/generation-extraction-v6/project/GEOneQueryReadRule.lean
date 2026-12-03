@@ -14,7 +14,7 @@ effect on `V ⧸ L` (the conditional form of Lemma 4.1). Natural logarithms thro
 namespace Nightfall.GEv6.OneQuery
 open Finset Real Nightfall.GEv6
 
-variable {V : Type*} [AddCommGroup V] [Module (ZMod 2) V] [Fintype V]
+variable {V : Type} [AddCommGroup V] [Module (ZMod 2) V] [Fintype V]
 
 /-- Finite quotient type, classical. -/
 noncomputable def quotFintype (L : Submodule (ZMod 2) V) : Fintype (V ⧸ L) :=

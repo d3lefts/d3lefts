@@ -83,7 +83,7 @@ theorem center_row_energy {K : ι → ι → ℂ} (hK : IsEffect K) (a : ι) :
     ∑ j, ‖center K a j‖ ^ 2 ≤ 1 / 4 := by
   have hreal := effect_diag_im hK a
   have hdiag : ‖center K a a‖ ^ 2 = ((K a a).re - 1 / 2) ^ 2 := by
-    simp only [center, eq_self_iff_true, if_true]
+    simp only [center, if_true]
     rw [Complex.sq_norm, Complex.normSq_apply]
     simp only [Complex.sub_re, Complex.sub_im, Complex.ofReal_re, Complex.ofReal_im, hreal]
     ring
@@ -95,9 +95,9 @@ theorem center_row_energy {K : ι → ι → ℂ} (hK : IsEffect K) (a : ι) :
     have hja : a ≠ j := fun h => (Finset.mem_erase.mp hj).1 h.symm
     simp [center, hja]
   have e1 : ‖center K a a‖ ^ 2 + ∑ j ∈ Finset.univ.erase a, ‖center K a j‖ ^ 2 =
-      ∑ j, ‖center K a j‖ ^ 2 := Finset.add_sum_erase _ _ (Finset.mem_univ a)
+      ∑ j, ‖center K a j‖ ^ 2 := Finset.add_sum_erase Finset.univ (fun j => ‖center K a j‖ ^ 2) (Finset.mem_univ a)
   have e2 : ‖K a a‖ ^ 2 + ∑ j ∈ Finset.univ.erase a, ‖K a j‖ ^ 2 =
-      ∑ j, ‖K a j‖ ^ 2 := Finset.add_sum_erase _ _ (Finset.mem_univ a)
+      ∑ j, ‖K a j‖ ^ 2 := Finset.add_sum_erase Finset.univ (fun j => ‖K a j‖ ^ 2) (Finset.mem_univ a)
   rw [Finset.sum_congr rfl hoff] at e1
   have hrow := effect_row_energy hK a
   have hsq : ((K a a).re - 1 / 2) ^ 2 = (K a a).re ^ 2 - (K a a).re + 1 / 4 := by ring
@@ -202,9 +202,8 @@ theorem qform_compress (M : ι → κ → ℂ) (K : ι → ι → ℂ) (x : κ �
     simp only [qform, compress, ht, Finset.sum_add_distrib, ← Finset.mul_sum,
       Finset.sum_sub_distrib]
   rw [hsplit, qform_conj, qform_delta, qform_gram]
-  simp only [Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
-    Complex.sub_re, Complex.sub_im, Complex.re_sum, Complex.im_sum, zero_mul, sub_zero]
-  simp only [star_mul_self_re]
+  simp only [Complex.add_re, Complex.re_ofReal_mul, Complex.sub_re, Complex.re_sum,
+    star_mul_self_re]
 
 /-- **Compression by a contraction preserves effects.** -/
 theorem compress_isEffect {M : ι → κ → ℂ} {K : ι → ι → ℂ} (hK : IsEffect K)

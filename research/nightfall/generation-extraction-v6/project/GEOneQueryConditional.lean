@@ -14,7 +14,7 @@ contraction `M_{a,c} = [a ∈ c] χ_a(s₀) √(π_a / π̄_c)`. With the read r
 namespace Nightfall.GEv6.OneQuery
 open Finset Nightfall.GEv6 Nightfall.StructuralInformation.T2UniformParseval
 
-variable {V : Type*} [AddCommGroup V] [Module (ZMod 2) V] [Fintype V]
+variable {V : Type} [AddCommGroup V] [Module (ZMod 2) V] [Fintype V]
 
 attribute [local instance] quotFintype
 

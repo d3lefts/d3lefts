@@ -9,7 +9,7 @@ namespace Nightfall.GEv6
 open Finset Real
 
 section Coarsening
-variable {X Y Z : Type*} [Fintype X] [Fintype Y] [Fintype Z]
+variable {X Y Z : Type} [Fintype X] [Fintype Y] [Fintype Z]
   [DecidableEq Y] [DecidableEq Z]
 
 theorem entropy_law_nonnegative (p : X → ℝ) (hp : ∀ x, 0 ≤ p x)
@@ -141,7 +141,8 @@ theorem binary_span_one (v x : G) :
   rw [Submodule.mem_span_singleton]
   constructor
   · rintro ⟨a,ha⟩
-    have h : a=0 ∨ a=1 := by revert a; decide
+    have hall : ∀ b : ZMod 2, b=0 ∨ b=1 := by decide
+    have h : a=0 ∨ a=1 := hall a
     rcases h with rfl|rfl
     · exact Or.inl (by simpa using ha.symm)
     · exact Or.inr (by simpa using ha.symm)
@@ -179,7 +180,7 @@ theorem binary_quotient_entropy_payment (v : G) (hv : v ≠ 0)
   classical
   letI : Fintype (G ⧸ Submodule.span (ZMod 2) ({v} : Set G)) := Fintype.ofFinite _
   let T : G ≃ G := { toFun := fun x => x+v, invFun := fun x => x-v,
-    left_inv := by intro x; simp, right_inv := by intro x; simp }
+    left_inv := fun x => (by simp), right_inv := fun x => (by simp) }
   have hfix (x : G) : T x ≠ x := by
     intro h
     change x+v=x at h
