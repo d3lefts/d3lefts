@@ -1,0 +1,13 @@
+{
+  "id": "generation-extraction-v6-dot-robust-gram",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GERobustSignGram"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.robust_sign_gram_atom",
+    "Nightfall.GEv6.orthogonal_sign_gram_atom",
+    "Nightfall.GEv6.shannon_lower_of_uniform_atom_bound",
+    "Nightfall.GEv6.robust_sign_gram_entropy"
+  ]
+}
