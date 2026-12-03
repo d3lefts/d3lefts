@@ -146,6 +146,18 @@
     "Nightfall.GEv6.reciprocal_dual_feasible",
     "Nightfall.GEv6.reciprocal_channel_total",
     "Nightfall.GEv6.reciprocal_channel_marginal",
-    "Nightfall.GEv6.finite_relation_attainment"
+    "Nightfall.GEv6.finite_relation_attainment",
+    "Nightfall.GEv6.sign_sq_eq_one",
+    "Nightfall.GEv6.sign_abs_eq_one",
+    "Nightfall.GEv6.vector_parseval",
+    "Nightfall.GEv6.signed_sum_energy_bound",
+    "Nightfall.GEv6.task_amplitude_total_energy",
+    "Nightfall.GEv6.task_coefficients_normalized",
+    "Nightfall.GEv6.quantum_recovery_upper",
+    "Nightfall.GEv6.query_coefficient_support",
+    "Nightfall.GEv6.sign_finite_sum",
+    "Nightfall.GEv6.query_frequency_expansion",
+    "Nightfall.GEv6.padded_path_phase",
+    "Nightfall.GEv6.query_ball_has_paths"
   ]
 }

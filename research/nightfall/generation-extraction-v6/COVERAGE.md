@@ -89,3 +89,6 @@ GEGK compiled, including the canonical Wyner/GK split and maximal common label f
 
 ## Finite relation attainment
 GERelationAttainment implements compact continuous weighted geometric-product maximization (avoids the logarithm's zero boundary), positive-neighborhood minimizer, simplex-vertex first variation, reciprocal dual feasibility, and the matching conditional center marginal by complementary slackness. The final joint-law KL representation remains to be linked; this module is source candidate, not compiler receipt.
+
+## Quantum recovery correspondence
+GEQuantumRecovery introduces actual complex Hilbert amplitudes indexed by task and nuisance frequencies, vector-valued character Parseval, all-complete-measurement upper bound by the maximum affine slice, and linkage to the existing arbitrary finite quantum path expansion. Padded word paths are constructed from the query ball. The achievable Fourier measurement, arbitrary PSD-effect square-root bridge, and arbitrary W complement equivalence remain to be integrated. Source candidates await elaboration.
