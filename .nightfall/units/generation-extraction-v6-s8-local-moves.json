@@ -86,6 +86,12 @@
     "Nightfall.GEv6.WeylRank.compress_pauli_eq",
     "Nightfall.GEv6.WeylRank.compress_pauli_zero",
     "Nightfall.GEv6.WeylRank.span_compressedPaulis_eq",
-    "Nightfall.GEv6.WeylRank.finrank_compressedPaulis"
+    "Nightfall.GEv6.WeylRank.finrank_compressedPaulis",
+    "Nightfall.GEv6.WeylRank.weyl_zero",
+    "Nightfall.GEv6.WeylRank.weyl_mul",
+    "Nightfall.GEv6.WeylRank.range_adm",
+    "Nightfall.GEv6.WeylRank.span_mul_rangeOf",
+    "Nightfall.GEv6.WeylRank.pow_span_eq",
+    "Nightfall.GEv6.WeylRank.finrank_pow_span"
   ]
 }
