@@ -51,6 +51,13 @@ theorem push_factor {L M : Submodule (ZMod 2) V} (h : L ≤ M) (w : V → ℝ) :
     exact Submodule.factor_mk h x
   rw [e]
 
+theorem factor_mk' {L M : Submodule (ZMod 2) V} (h : L ≤ M) (x : V) :
+    Submodule.factor h (Submodule.Quotient.mk x : V ⧸ L) = (Submodule.Quotient.mk x : V ⧸ M) :=
+  Submodule.factor_mk h x
+
+theorem module_finite : Module.Finite (ZMod 2) V :=
+  ⟨⟨Finset.univ, by rw [Finset.coe_univ, Submodule.span_univ]⟩⟩
+
 /-- A larger read span is a further coarsening: entropy cannot increase. -/
 theorem push_entropy_mono {L M : Submodule (ZMod 2) V} (h : L ≤ M) (w : V → ℝ)
     (hw : ∀ x, 0 ≤ w x) : entropy (push M w) ≤ entropy (push L w) := by
@@ -109,7 +116,7 @@ theorem step_payment (L : Submodule (ZMod 2) V) (v : V) (hv : v ∉ L)
     intro x y
     obtain ⟨a, rfl⟩ := Submodule.Quotient.mk_surjective L x
     obtain ⟨b, rfl⟩ := Submodule.Quotient.mk_surjective L y
-    rw [Submodule.factor_mk, Submodule.factor_mk]
+    rw [factor_mk' hLM, factor_mk' hLM]
     exact mk_eq_iff_sup_span L v a b
   have h := actual_pair_quotient_entropy_payment (Submodule.factor hLM) T hfix hf
     (push L w) (push_nonneg L w hw)
@@ -196,7 +203,7 @@ theorem insert_step (w : V → ℝ) {S : Finset V} {x : V}
       Submodule.span (ZMod 2) ((insert x S : Finset V) : Set V) ∧
     S.card < (insert x S).card ∧ (insert x S).card ≤ S.card + 1 ∧
     x ∈ Submodule.span (ZMod 2) ((insert x S : Finset V) : Set V) := by
-  haveI : Module.Finite (ZMod 2) V := Module.finite_of_finite (ZMod 2)
+  haveI : Module.Finite (ZMod 2) V := module_finite
   have hxS : x ∉ S := fun h => hx (Submodule.subset_span (Finset.mem_coe.mpr h))
   have hle : Submodule.span (ZMod 2) (S : Set V) ≤
       Submodule.span (ZMod 2) ((insert x S : Finset V) : Set V) :=
@@ -252,32 +259,32 @@ theorem extend (w : V → ℝ) (hw : ∀ x, 0 ≤ w x) (η : ℝ) (hη : 0 < η)
     (hS : ReadInv w η S) (d : V ⧸ Submodule.span (ZMod 2) (S : Set V)) (hd : d ≠ 0)
     (hbig : 4 * η < overlap (push (Submodule.span (ZMod 2) (S : Set V)) w) translateEquiv d) :
     ∃ S' : Finset V, ReadInv w η S' ∧ S.card < S'.card := by
-  set L := Submodule.span (ZMod 2) (S : Set V) with hLdef
+  have h4 : (0 : ℝ) < 4 * η := by linarith
   obtain ⟨a, b, ha, hb, hab⟩ :=
-    overlap_pos_witness L w hw d (lt_trans (by linarith) hbig)
-  have hv : a + b ∉ L := by
+    overlap_pos_witness (Submodule.span (ZMod 2) (S : Set V)) w hw d (lt_trans h4 hbig)
+  have hv : a + b ∉ Submodule.span (ZMod 2) (S : Set V) := by
     intro h
     apply hd
     rw [← hab, Submodule.Quotient.mk_eq_zero]
     exact h
   rw [← hab] at hbig
-  -- the span of any admissible new read set contains `L ⊔ ⟨a+b⟩`
-  have hsup : ∀ M : Submodule (ZMod 2) V, L ≤ M → a ∈ M → b ∈ M →
-      L ⊔ Submodule.span (ZMod 2) ({a + b} : Set V) ≤ M := by
+  -- the span of any admissible new read set contains `Submodule.span (ZMod 2) (S : Set V) ⊔ ⟨a+b⟩`
+  have hsup : ∀ M : Submodule (ZMod 2) V, Submodule.span (ZMod 2) (S : Set V) ≤ M → a ∈ M → b ∈ M →
+      Submodule.span (ZMod 2) (S : Set V) ⊔ Submodule.span (ZMod 2) ({a + b} : Set V) ≤ M := by
     intro M hLM haM hbM
     refine sup_le hLM ?_
     rw [Submodule.span_le, Set.singleton_subset_iff]
     exact M.add_mem haM hbM
-  by_cases haL : a ∈ L
+  by_cases haL : a ∈ Submodule.span (ZMod 2) (S : Set V)
   · -- only `b` is new
-    have hbL : b ∉ L := by
+    have hbL : b ∉ Submodule.span (ZMod 2) (S : Set V) := by
       intro hbL
-      exact hv (L.add_mem haL hbL)
+      exact hv (Submodule.add_mem _ haL hbL)
     obtain ⟨hs1, hr1, hle1, hc1, hc1', hm1⟩ := insert_step w hS.supp hS.rank hbL hb
     refine ⟨insert b S, ⟨hs1, hr1, ?_⟩, hc1⟩
     exact budget_step w hw η hη hS.budget hv hbig
       (hsup _ hle1 (hle1 haL) hm1) (by omega)
-  · by_cases hbL : b ∈ L
+  · by_cases hbL : b ∈ Submodule.span (ZMod 2) (S : Set V)
     · obtain ⟨hs1, hr1, hle1, hc1, hc1', hm1⟩ := insert_step w hS.supp hS.rank haL ha
       refine ⟨insert a S, ⟨hs1, hr1, ?_⟩, hc1⟩
       exact budget_step w hw η hη hS.budget hv hbig
@@ -348,7 +355,7 @@ theorem one_query_read_rule (w : V → ℝ) (hw : ∀ x, 0 ≤ w x) (hw1 : ∑ x
       (S.card : ℝ) ≤ entropy w / (2 * η * Real.log 2) ∧
       ∀ d : V ⧸ Submodule.span (ZMod 2) (S : Set V), d ≠ 0 →
         overlap (push (Submodule.span (ZMod 2) (S : Set V)) w) translateEquiv d ≤ 4 * η := by
-  haveI : Module.Finite (ZMod 2) V := Module.finite_of_finite (ZMod 2)
+  haveI : Module.Finite (ZMod 2) V := module_finite
   obtain ⟨S, hS, hstop⟩ := read_rule_exists w hw η hη
   refine ⟨S, hS.supp, ?_, ?_, hstop⟩
   · refine le_trans hS.rank (Submodule.finrank_mono (Submodule.span_mono ?_))
@@ -366,7 +373,7 @@ theorem rank_cap_labels (w : V → ℝ) (R : Set V)
     (hR : ∀ a, 0 < w a → a ∈ insert (0 : V) R) :
     Module.finrank (ZMod 2) (Submodule.span (ZMod 2) {a : V | 0 < w a}) ≤
       Module.finrank (ZMod 2) (Submodule.span (ZMod 2) R) := by
-  haveI : Module.Finite (ZMod 2) V := Module.finite_of_finite (ZMod 2)
+  haveI : Module.Finite (ZMod 2) V := module_finite
   apply Submodule.finrank_mono
   exact (Submodule.span_mono (fun a ha => hR a ha)).trans (le_of_eq Submodule.span_insert_zero)
 
