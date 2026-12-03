@@ -413,6 +413,14 @@
     "Nightfall.GEv6.orderFour_code_push_total",
     "Nightfall.GEv6.orderFour_code_push_entropy",
     "Nightfall.GEv6.orderFour_code_push_odd_zero",
-    "Nightfall.GEv6.orderFour_code_push_wyner_eq_entropy"
+    "Nightfall.GEv6.orderFour_code_push_wyner_eq_entropy",
+    "Nightfall.GEv6.orderFour_nondouble_is_basis",
+    "Nightfall.GEv6.orderFour_lower_lt",
+    "Nightfall.GEv6.orderFour_axis_row",
+    "Nightfall.GEv6.orderFour_axis_codeword",
+    "Nightfall.GEv6.orderFour_basis_bits_surjective",
+    "Nightfall.GEv6.orderFour_range_of_all_axis_even",
+    "Nightfall.GEv6.orderFour_code_push_of_zero_axis_odd",
+    "Nightfall.GEv6.orderFour_pullback_wyner"
   ]
 }

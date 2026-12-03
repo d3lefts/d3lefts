@@ -172,3 +172,7 @@ The seven GEShadowParityWyner declarations passed pinned diagnostics, fresh sour
 ## Concrete order-four codeword pushforward
 
 GEOrderFourCodePush builds the 81-coordinate evaluation map using the actual pure rows, proves it is injective via its 16 basis coordinates, checks one parity line through each coordinate, and proves entropy preservation and equality to actual Wyner cost for any encoded mask law. The 81 row-XOR and 16 basis identities were independently reproduced by exact integer enumeration. The Lean endpoint is pending replay; this does not yet prove every marginal-matching law is supported on the code.
+
+## Order-four code support from four axes
+
+GEOrderFourCodeSupport reconstructs all 81 coordinates from the 16 basis evaluations by a strictly decreasing ternary-digit recurrence. For any nonnegative ambient law, zero odd parity on the specified triples forces every positive word into the coordinate-code image. The ambient law then equals the pushforward of its pullback, and its Wyner cost equals the pullback entropy. All 108 operative row recurrences were independently verified in integer arithmetic. The Lean declarations are candidates pending diagnostics and receipt. Equating these zero-parity events and the full Walsh shadow to the manuscript's marginal-matching predicate remains separate.
