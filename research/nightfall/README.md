@@ -1,5 +1,10 @@
 # NIGHTFALL / PHASESHIFT — public mathematical research archive
 
+## Current flagship corpus — owner directive, 2026-12-02
+
+The canonical research roster is the [13-record flagship corpus](../../papers/flagship-corpus.json) (12 preprints, one doctoral proposal); read the [shared unification checkpoint](FLAGSHIP_UNIFICATION_20261202.md) before selecting new synthesis work. Historical single-flagship choices, the older publication metadata, and I–VII replay receipts are not the current research roster. Preserve their original numbering and evidence scope; do not rerun or promote proofs based on the roster. Generation and Extraction is the developing synthesis, not an additional published record.
+
+
 > **Current active directions (November 14, 2026):** [The Right to Act / source-matched assurance](assurance/README.md) · [semantic-fencing exact cost theorem](assurance/semantic-fencing-v0.3/README.md) · [ControlArena experimental implementation](right-to-act-controlarena/live_iac_fast.py) · [Q2/SCIF original-source Lean formalization](formalization/README.md) · [November 14 merge/certification ledger](assurance/RECONCILIATION_20261114.md). The Tennessee Eastman benchmark is superseded, not a current research directive. This long page is a preserved historical chronology; its 10–13 November "current" subsections are dated snapshots.
 
 
