@@ -88,6 +88,15 @@
     "Nightfall.GEv6.generator_cost_split",
     "Nightfall.GEv6.slice_mass_total",
     "Nightfall.GEv6.assemble_generators",
-    "Nightfall.GEv6.optimized_component_minimum"
+    "Nightfall.GEv6.optimized_component_minimum",
+    "Nightfall.GEv6.compact_generator_minimum",
+    "Nightfall.GEv6.product_allowed_prob",
+    "Nightfall.GEv6.product_allowed_compact",
+    "Nightfall.GEv6.generator_values_eq_wyner",
+    "Nightfall.GEv6.wyner_generator_exists",
+    "Nightfall.GEv6.wyner_minimum_cost",
+    "Nightfall.GEv6.product_positive_hybrid",
+    "Nightfall.GEv6.product_generator_cut_common",
+    "Nightfall.GEv6.wyner_cut_decomposition"
   ]
 }

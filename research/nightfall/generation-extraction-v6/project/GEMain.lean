@@ -1,3 +1,4 @@
+import GEWyner
 import GEOptimize
 import GEAdaptiveRisk
 import GEHarmonic
