@@ -116,6 +116,14 @@
     "Nightfall.GEv6.child_output_mixture",
     "Nightfall.GEv6.finite_observation_info_chain",
     "Nightfall.GEv6.latent_coarsening_mixture",
-    "Nightfall.GEv6.finite_latent_info_chain"
+    "Nightfall.GEv6.finite_latent_info_chain",
+    "Nightfall.GEv6.leaf_loss_split",
+    "Nightfall.GEv6.tree_between_identity",
+    "Nightfall.GEv6.tree_pearson_scale",
+    "Nightfall.GEv6.actual_tree_pearson_risk",
+    "Nightfall.GEv6.tree_gain_pearson",
+    "Nightfall.GEv6.optimal_tree_pearson",
+    "Nightfall.GEv6.risk_nonnegative",
+    "Nightfall.GEv6.optimal_risk_endpoint_zero"
   ]
 }

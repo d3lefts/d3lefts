@@ -1,3 +1,4 @@
+import GETreePearson
 import GEInfoChain
 import GEGK
 import GEWyner
