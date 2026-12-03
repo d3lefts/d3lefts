@@ -9,8 +9,14 @@ abbrev Mask16 := BitVec 16
 def maskXorEquiv (x : Mask16) : Mask16 ≃ Mask16 where
   toFun := fun y => x ^^^ y
   invFun := fun y => x ^^^ y
-  left_inv := by intro y; rw [← BitVec.xor_assoc,BitVec.xor_self,BitVec.zero_xor]
-  right_inv := by intro y; rw [← BitVec.xor_assoc,BitVec.xor_self,BitVec.zero_xor]
+  left_inv := by
+    intro y
+    change x ^^^ (x ^^^ y) = y
+    rw [← BitVec.xor_assoc, BitVec.xor_self, BitVec.zero_xor]
+  right_inv := by
+    intro y
+    change x ^^^ (x ^^^ y) = y
+    rw [← BitVec.xor_assoc, BitVec.xor_self, BitVec.zero_xor]
 
 def maskBit (b : Bool) : ZMod 2 := if b then 1 else 0
 
