@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-02_v0.8",
+  "version": "2026-12-02_v0.9",
   "owner": "Devin J. Wright / NIGHTFALL",
   "research_status": "portfolio synthesis; no world-original general law certified",
   "claims": [
@@ -291,6 +291,45 @@
       "operational_status": "ingested_no_replay_requested",
       "upstream_head": "b15a589a14c24debf843eb8e6e4b7cc0fb7a95cd",
       "upstream_merge": "https://github.com/hodge-computer/sextics/commit/c06383ff72df958f427adf51597c4dd57e9a3f17"
+    },
+    {
+      "id": "shadow_collision_certificates_20261202",
+      "claim": "Order-four Shannon shadow intervals [9,10] at k=3 and [log2(41984/5),14] at k=4 via Dot rational collision and Claude subspace certificates.",
+      "source": "research/nightfall/2026-12-02-shadow-collision-certificates/README.md",
+      "certificate": "Fresh exact BFS and integer Walsh replay: 45354 excluded frequencies, 60 direct orbit checks and both bases.",
+      "limit": "Unrestricted Shannon optima unresolved, distinct from max-atom #1321, no non-author review/Lean/priority.",
+      "status": "author_analytic_candidate",
+      "dependencies": [
+        "nonlinear_shadow_frontier_20261202",
+        "task_relative_rank_ball_duality_20261202"
+      ]
+    },
+    {
+      "id": "generation_extraction_finite_task_certificates_20261202",
+      "claim": "Locked v5 Wyner–GK potential, harmonic overlap and common-code mixtures, exact fixed-task Pearson/Bellman and finite-relation generation certificates.",
+      "source": "research/nightfall/2026-12-02-generation-extraction-checkpoint/README.md",
+      "certificate": "Source digest plus byte-matched checkers, 11100 partitions, 529 incidence checks, 1104 Walsh checks.",
+      "limit": "Not general target-blind CI, optimized mixed representations or multi-query theorem; no new Lean or priority clearance.",
+      "status": "author_analytic_candidate",
+      "dependencies": [
+        "task_relative_rank_ball_duality_20261202"
+      ]
+    },
+    {
+      "id": "nullity_projection_recovered_20261130",
+      "claim": "Dimension-free primitive-support projection, sharp fixed-degree tensor fiber exponent d-1, fixed-T nonadaptive bound exponent 2T-1 and Hilbert/amplitude applications.",
+      "source": "research/nightfall/2026-11-30-nullity-projection/README.md",
+      "certificate": "Original six source/checker/priority files from #1296 head e85ca27d3c9bd00fd241ada6773571099c44612c.",
+      "limit": "Author proof and original finite tests, no Lean; fixed degree, ambient bound and uniform secret. Historical corrections and attribution mandatory.",
+      "status": "author_analytic_candidate"
+    },
+    {
+      "id": "external_anthropic_isp_20261202",
+      "claim": "External reported invariant-subspace counterexample; cyclic blocks, cancellation, reach/split and summable margins; elementary coefficient-budget inequality.",
+      "source": "research/nightfall/external-methods/anthropic-isp-20261202/README.md",
+      "certificate": "Pinned upstream README and reported Lean comparator, not replayed.",
+      "limit": "External result, no direct NIGHTFALL common-information theorem or novelty.",
+      "status": "external_source_reported_lean_checked_not_replayed"
     }
   ],
   "transfers": [

@@ -100,3 +100,7 @@ See [rank-ball generation–extraction duality and shadow information](FLAGSHIP_
 ## Task-relative extension — December 2 v1.3
 
 [Task-relative generation/extraction, imperfect-move curve and exact shadow certificates](FLAGSHIP_TASK_RELATIVE_DUALITY_20261202.md) generalizes the rank-ball resource identity to linear tasks; includes strengthened shadow bounds, matching order-four entropy certificates, and separate seed-entropy and depth estimates. Author-side, not a general CI or novelty claim.
+
+## Recovered outstanding research — December 2
+
+[Reconciliation ledger](OUTSTANDING_FINDINGS_RECONCILIATION_20261202.md) · [Locked v5 proof digest](2026-12-02-generation-extraction-checkpoint/README.md) · [Exact collision certificates](2026-12-02-shadow-collision-certificates/README.md) · [Recovered nullity projection](2026-11-30-nullity-projection/README.md) ([historical corrections](2026-11-30-nullity-projection/V1_INTEGRATION_20261130.md)) · [Anthropic ISP external intake](external-methods/anthropic-isp-20261202/README.md). Preserve separate proof, review, kernel and novelty gates; locked manuscript unchanged.
