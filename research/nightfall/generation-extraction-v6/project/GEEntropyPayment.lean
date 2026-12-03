@@ -47,7 +47,10 @@ theorem binary_entropy_sharp (x : ℝ) (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     have hq : HasDerivAt (fun z : ℝ => 4*L*z*(1-z)) (4*L*(1-2*u)) u := by
       have he := ((hasDerivAt_id u).const_mul (4*L)).mul
         ((hasDerivAt_const u (1:ℝ)).sub (hasDerivAt_id u))
-      convert he using 1 <;> simp [Pi.mul_apply,Pi.sub_apply,id] <;> ring
+      convert he using 1
+      · funext z
+        simp [Pi.mul_apply,Pi.sub_apply,id] <;> ring
+      · simp [Pi.mul_apply,Pi.sub_apply,id] <;> ring
     exact (Real.hasDerivAt_binEntropy hu0.ne' (by linarith)).sub hq
   have hdder (u : ℝ) (hu0 : 0 < u) (hu1 : u < 1) :
       HasDerivAt d (8*L-1/(u*(1-u))) u := by

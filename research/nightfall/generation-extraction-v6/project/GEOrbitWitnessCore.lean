@@ -125,17 +125,21 @@ theorem bv_rankBall_iff_reach {n : ℕ} (P : Finset (BitVec n)) (k : ℕ) (x : B
   induction k generalizing x with
   | zero => simp [bvRankBall,rankReach]
   | succ k ih =>
-    simp only [bvRankBall,mem_union,mem_image,rankReach]
-    simp only [Finset.mem_product]
+    rw [bvRankBall, Finset.mem_union]
+    change (x ∈ bvRankBall P k ∨ x ∈ ((bvRankBall P k).product P).image
+      (fun p => p.1 ^^^ p.2)) ↔ (rankReach P k x ∨ ∃ p ∈ P, rankReach P k (x ^^^ p))
     constructor
-    · rintro (h | ⟨⟨y,p⟩,⟨hy,hp⟩,rfl⟩)
+    · rintro (h | h)
       · exact Or.inl ((ih x).mp h)
-      · refine Or.inr ⟨p,hp,?_⟩
+      · obtain ⟨⟨y,p⟩,hmem,rfl⟩ := Finset.mem_image.mp h
+        have hm := Finset.mem_product.mp hmem
+        refine Or.inr ⟨p,hm.2,?_⟩
         rw [BitVec.xor_assoc,BitVec.xor_self,BitVec.xor_zero]
-        exact (ih y).mp hy
+        exact (ih y).mp hm.1
     · rintro (h | ⟨p,hp,hx⟩)
       · exact Or.inl ((ih x).mpr h)
-      · refine Or.inr ⟨(x ^^^ p,p),⟨(ih _).mpr hx,hp⟩,?_⟩
+      · apply Or.inr
+        refine Finset.mem_image.mpr ⟨(x ^^^ p,p),Finset.mk_mem_product ((ih _).mpr hx) hp,?_⟩
         rw [BitVec.xor_assoc,BitVec.xor_self,BitVec.xor_zero]
 
 /-- The representative checks are cheap, independent of the all-mask

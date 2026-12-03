@@ -47,7 +47,7 @@ theorem trie_insert_correct (d : ℕ) (t : MaskTrie) (x y : ℕ)
     have hs (t : MaskTrie) := ih t (x/2) (y/2) hx' hy'
     cases t <;> by_cases hxp : x%2 = 0 <;> by_cases hyp : y%2 = 0 <;>
       simp only [trieInsert,trieMember,hxp,hyp,if_true,if_false] <;>
-      simp only [hs,trie_empty_false,Bool.false_eq_true,or_false,false_or] <;> omega
+      (try simp only [hs,trie_empty_false,Bool.false_eq_true,or_false,false_or]) <;> omega
 
 def trieOfList {n : ℕ} (C : List (BitVec n)) : MaskTrie :=
   C.foldr (fun x t => trieInsert n t x.toNat) .empty

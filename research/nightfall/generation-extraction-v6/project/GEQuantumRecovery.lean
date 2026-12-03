@@ -36,7 +36,8 @@ theorem vector_parseval (h₂ : ∀ x : G, x+x=0) (v : G → E) :
     calc
       _ = (inner ℂ (∑ x, (sign s x : ℂ) • v x)
           (∑ x, (sign s x : ℂ) • v x)).re := by
-        rw [inner_self_eq_norm_sq_to_K, Complex.ofReal_re]
+        rw [inner_self_eq_norm_sq_to_K]
+        simp only [← Complex.ofReal_pow, Complex.ofReal_re]
       _ = _ := by
         simp only [sum_inner, inner_sum, inner_smul_left, inner_smul_right,
           Complex.conj_ofReal, Complex.re_sum, Complex.mul_re, Complex.ofReal_re,
@@ -65,7 +66,7 @@ theorem vector_parseval (h₂ : ∀ x : G, x+x=0) (v : G → E) :
       apply Finset.sum_congr rfl
       intro x _
       rw [Finset.sum_eq_single x]
-      · simp only [if_pos rfl, inner_self_eq_norm_sq_to_K, Complex.ofReal_re]
+      · simp only [if_true, inner_self_eq_norm_sq_to_K, ← Complex.ofReal_pow, Complex.ofReal_re]
       · intro y _ hy; simp [Ne.symm hy]
       · simp
 

@@ -212,12 +212,14 @@ theorem reciprocal_dual_feasible (p : X → ℝ) (hp1 : ∑ x, p x = 1)
     have hlin : HasDerivAt (fun t : ℝ => a x+t*(b x-a x)) (b x-a x) 0 := by
       have h := (hasDerivAt_const (0 : ℝ) (a x)).add
         ((hasDerivAt_id (0 : ℝ)).mul_const (b x-a x))
-      convert h using 1 <;> simp [Pi.add_apply,id]
+      convert h using 1
+      · rfl
+      · simp
     have hne : a x+(0 : ℝ)*(b x-a x) ≠ 0 := by simpa using (ha x).ne'
     have hh := ((hlin.log hne).const_mul (p x)).neg
     convert hh using 1 <;> simp [Pi.neg_apply,div_eq_mul_inv,mul_comm]
   have hder : HasDerivAt f (∑ x, -(p x*((b x-a x)/a x))) 0 := by
-    convert HasDerivAt.sum (s := (Finset.univ : Finset X)) (fun x _ => hd x) using 1
+    convert HasDerivAt.sum (u := (Finset.univ : Finset X)) (fun x _ => hd x) using 1
     funext t
     simp [f,Finset.sum_apply]
   have hseg : segment ℝ (0 : ℝ) (1/2) ⊆ Set.Icc (0 : ℝ) (1/2) := by

@@ -113,3 +113,6 @@ Run 81 completed fresh uncached kernel replay and axiom audit for all 126 declar
 
 ## Run 90 diagnostics repair
 Run 90 reached the six new independent proof roots. The earlier certified common-information and risk modules still compile. This patch addresses the reported errors in rank-ball membership, trie normalization, vector Parseval, finite relation optimization, binary entropy derivative, and scalar Fourier variance without changing statements. The new source remains unverified until replay. The all-mask pilot and representative checks reported no arithmetic error in run 90. Preserve receipt 81.
+
+## Run 91
+GEOneQueryFourier passed diagnostics, including the exact Fourier expansion and variance endpoint. The other five roots now have only local elaboration errors; this patch uses explicit Finset membership, optional simplification, cast normalization, derivative function extensionality and the actual finite-sum binder. No theorem statements changed. Dependent modules remain unverified.
