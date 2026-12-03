@@ -19,3 +19,5 @@ Shared integration ref: `cert/generation-extraction-v6`. Coordination started fr
 ## Current dependency routing
 
 Lane A is already editing `GEQuotientPayment.lean`. Lane B's earlier replay encountered failures in the old shared version; keep the quotient fix in Lane A and use it only if an exact imported result requires it. Lane B retains ownership of `GECompressedStar` and `GESeedEntropy`. Lane C has independently certified the projected Parseval bound (run #168); the remaining §11.2 integration is the concrete restriction/moment and dimension instantiation.
+
+Lane A §4.2: focused clean run #206 passed and the audited closure is integrated. Lane A can proceed with §§5.3–5.6 using the shared result. Lane B can take the repaired `GEQuotientPayment` from this shared head; no duplicated edit needed.

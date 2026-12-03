@@ -1,3 +1,4 @@
+import GEOneQueryCorollaries
 import GERobustProjection
 import GERobustSignGram
 import GEFourierDual
