@@ -1,0 +1,444 @@
+{
+  "schema": "nightfall.historical-proof-equivalence/v1",
+  "manuscript": "Generation and Extraction v6",
+  "audit_snapshot": "0d7d0efa1946c591b0691daefa37a44af7aed228",
+  "integrated_checkpoint": "3dab02d7c9cc8c283977b6f3d77265224a00589c",
+  "total": 42,
+  "counts": {
+    "D": 1,
+    "R": 35,
+    "B": 4,
+    "N": 2
+  },
+  "classification": {
+    "D": "direct inherited terminal",
+    "R": "prior matching derivation or compositional antecedent",
+    "B": "earlier proof machinery; full historical equivalence not established",
+    "N": "v6-specific proof"
+  },
+  "scope": "result-level audit of recovered sources, not exhaustive all-branch file inspection or new receipt",
+  "sources": {
+    "R1": {
+      "path": "research/nightfall/formalization/product_space/Route1WynerGeneral.lean",
+      "blob": "4e896cdcf97c62e2640694e077f8b36f54e2105e",
+      "note": "actual route1_wyner_general; earlier PR #970; imported in run 81"
+    },
+    "V5": {
+      "path": "research/nightfall/2026-12-02-generation-extraction-checkpoint/README.md",
+      "blob": "16a0df535dfe763c5f65a7731e8810fc007de634",
+      "note": "locked v5 proof digest, prior author-side proof not whole Lean replay"
+    },
+    "V17": {
+      "note": "Recovered uploaded source-export Generation and Extraction v17.pdf, 35 pages, version dated 2 December 2026. Compared exact numbered propositions; no repository publication or byte identity with v6 assumed."
+    },
+    "V6": {
+      "note": "Frozen source-export Generation and Extraction v6.pdf, 75 pages, SHA256 recorded in MANUSCRIPT_PROOF_INDEX.md. Explicit proofs of 11.6–11.7; no missing written proof."
+    },
+    "FU": {
+      "path": "research/nightfall/FLAGSHIP_UNIFICATION_20261202.md",
+      "blob": "b825295a5c06dfe3b80bebdc6cca81788980090e",
+      "note": "sections A–D"
+    },
+    "FR": {
+      "path": "research/nightfall/FLAGSHIP_RANK_BALL_DUALITY_20261202.md",
+      "blob": "e1f79007e60909ccdabf5e4f9390a1a1a4c23574",
+      "note": "exact count, task and shadow proof; v1.1"
+    },
+    "FT": {
+      "path": "research/nightfall/FLAGSHIP_TASK_RELATIVE_DUALITY_20261202.md",
+      "note": "sections A–E; exact task, failure and shadow proofs"
+    },
+    "PF": {
+      "path": "research/nightfall/structural_information/TENSOR_PAIR_FIBER_CLASSIFICATION_20261122.md",
+      "blob": "99c25c9854c7482b9d28584327c0ee95df188999",
+      "note": "all-L paper proof using Lovitz–Petrov, independent integer checks through L=7, not all-L Lean"
+    },
+    "LP": {
+      "path": "research/nightfall/2026-11-24-latent-projection-simulation/PROOF.md",
+      "blob": "e4c80c7646184f6fbe8f13a33e927328e763cc0e",
+      "note": "stronger staged MSE bound and source-level derivation"
+    },
+    "OU": {
+      "path": "research/nightfall/observation-unification/MEASURE.md",
+      "blob": "2e3ccd63f1e69548106fdfeacc17af75bceddb61",
+      "note": "fixed certificate catalogue; OUStatements.lean is only definitions"
+    },
+    "AW": {
+      "path": "research/nightfall/structural_information/GRAPH_CUT_PHASE_WYNER_IDENTITY_20261122.md",
+      "blob": "025dab321c674e0dd4e9fd6ec992daa05113e909",
+      "note": "uniform affine Wyner identity; historical AffineWynerMixtureDirac supports nonuniform product-component support reduction"
+    },
+    "COL": {
+      "path": "research/nightfall/2026-12-02-shadow-collision-certificates/README.md",
+      "blob": "13e92b820babe2785d78b0fa3b8473fca762ebff",
+      "note": "v5.1 exact primal collision certificate and avoiding witnesses"
+    },
+    "NL": {
+      "path": "research/nightfall/2026-12-02-nonlinear-shadow-frontier/README.md",
+      "blob": "152e1ad5633dea1da3f7f5e530f48b524d2d5ec4",
+      "note": "max atom/min entropy, not exact Shannon optimum or dual autocorrelation optimality"
+    },
+    "BP": {
+      "path": "research/nightfall/price_permission/BELLMAN_POLICY_CERTIFICATE_20261117.md",
+      "blob": "4817466c170eb097057422b0a7ece5f4b0e2377d",
+      "note": "minimax evidence-cost certificate architecture; different from average squared-error"
+    },
+    "GBC": {
+      "path": "research/nightfall/geometry-before-coherence/formalization/GBC_V41_HANDOFF.md",
+      "blob": "22ef33954581736648a3329974a211c3dd76dd7e",
+      "note": "partial source candidate, not completed kernel certificate; related support/marginal lemmas"
+    },
+    "TC": {
+      "ref": "e0cc2012eee0ae395a01552a16492cb651874374",
+      "path": "research/nightfall/tensor-character-v21-e2e/TC31_REPLAY_UNIT.json",
+      "note": "successful clean receipt run 46561570241, artifact 15446194447; exact code parameters and tensor locality, not all GE statements"
+    },
+    "P7": {
+      "ref": "9b11f4bceffa8e10fea71b113588a2199de1daee",
+      "path": "research/nightfall/seven-paper-closure-20261125/PaperVIIAffinePosterior.lean",
+      "blob": "9b731bd227b4d06d16281b96b473b6a454c55802",
+      "note": "run 45762896084 failed; trace_eq_iff_annihilator printed standard axioms, untouched_lift carries sorryAx on failed elaboration; repair/replay required"
+    },
+    "PR953": {
+      "note": "https://github.com/d3lefts/d3lefts/pull/953 — author-side short-sum bent lower-bound mechanism, not a complete Lean receipt"
+    }
+  },
+  "results": [
+    {
+      "result": "3.1",
+      "label": "thm:wyner",
+      "status": "D",
+      "ancestry": "R1",
+      "correspondence": "Exact imported terminal, with nats/bits conversion; actual theorem bounds original decision-tree depth and failure probability.",
+      "lean": "Full existing named terminal in run 81; no mathematical rediscovery."
+    },
+    {
+      "result": "3.2",
+      "label": "prop:regroup",
+      "status": "R",
+      "ancestry": "V17; V5",
+      "correspondence": "Same block-size b, product degree d and Wyner charge; tagged-sum alphabet embedding, block-query expansion.",
+      "lean": "Reuse R1 and degree transport. Formalize tagged alphabet, block law equivalence and original-read expansion; no exact prior whole Lean endpoint located."
+    },
+    {
+      "result": "3.3",
+      "label": "cor:blocklocal",
+      "status": "R",
+      "ancestry": "V17; V5",
+      "correspondence": "Independent block examples; duplicate and DSBS common information, additivity, product block cost zero; v6 clarifies odd/even cut.",
+      "lean": "Reuse 3.2, GK component, finite Wyner additivity; DSBS support and exact entropy units. Prior examples do not prove general block theorem."
+    },
+    {
+      "result": "4.1",
+      "label": "lem:var",
+      "status": "R",
+      "ancestry": "V5",
+      "correspondence": "Harmonic weighted Cauchy–Schwarz, centered effect norm, sharp two-label plus projection; weaker Bhattacharyya predecessor in V17.",
+      "lean": "GEHarmonic and GEOneQueryFourier receipts cover energy and variance under row/norm symmetry hypotheses. Actual physical compression, zero-overlap convention, sharpness and harmonic≤Bhattacharyya remain terminal clauses."
+    },
+    {
+      "result": "4.2",
+      "label": "thm:onequery",
+      "status": "R",
+      "ancestry": "V5",
+      "correspondence": "Exact H₂(pi)/(2 eta), independent label rank cap, every-transcript variance; V17 has weaker H₂(pi)/(4 eta²).",
+      "lean": "GEEntropyPayment certified; GEQuotientPayment candidate. Need actual original-row selection and pushforward scheduler, posterior compressed effect, entropy and rank termination, uniform per-transcript guarantee."
+    },
+    {
+      "result": "4.3",
+      "label": "prop:lognec",
+      "status": "R",
+      "ancestry": "V17; P7; PR953",
+      "correspondence": "Same bent-function/BV lower bound in V17, with beta*=1; uniform pi also gives lambda*=1. Affine posterior trace argument recovered.",
+      "lean": "PaperVIIAffinePosterior failed exact run; reuse trace/annihilator and repair fiber lemmas, then bent Walsh bias and physical BV effect. No full historical certified lower-bound endpoint."
+    },
+    {
+      "result": "5.3",
+      "label": "lem:sign",
+      "status": "R",
+      "ancestry": "V17; V5",
+      "correspondence": "Identical decoding product cancels secret signs on a zero-sum label relation, with transcript and at most two original reads.",
+      "lean": "Reuse certified character multiplication and historical affine trace model. State the actual sign decoder and read-cost terminal."
+    },
+    {
+      "result": "5.4",
+      "label": "lem:condmean",
+      "status": "R",
+      "ancestry": "V17; V5",
+      "correspondence": "Same pinched conditional mean and squared sign-change bound 4 pi(D).",
+      "lean": "Reuse finite Fourier/conditional expectation and physical operator infrastructure; actual quotient posterior and normalized pinched effect transfer needed."
+    },
+    {
+      "result": "5.5",
+      "label": "lem:greedy",
+      "status": "R",
+      "ancestry": "V5",
+      "correspondence": "Fixed-horizon minority-risk monotonicity and 2-sum entropy payment; V17 instead uses expected stopping-step payment.",
+      "lean": "Reuse GEInfoTree and GEEntropyPayment; write actual greedy maximizer, risk monotonicity and exact horizon bound."
+    },
+    {
+      "result": "5.6",
+      "label": "thm:mix",
+      "status": "R",
+      "ancestry": "V5",
+      "correspondence": "Same min(rank,H₂/(2 eta))+4H₂(sign)/eta+2, total MSE 2 eta; V17 constants and powers differ.",
+      "lean": "Assemble 4.2 and 5.3–5.5 using conditional orthogonality, exact original-read budgets and zero entropy case."
+    },
+    {
+      "result": "5.7",
+      "label": "cor:subspace",
+      "status": "R",
+      "ancestry": "V17; V5",
+      "correspondence": "Older coset-refinement derivation, expected dimension-difference entropy; substitute strengthened V5 simulation bound.",
+      "lean": "Reuse 5.6, finite affine fiber count; match refinement law and charge."
+    },
+    {
+      "result": "5.8",
+      "label": "cor:symmetry",
+      "status": "R",
+      "ancestry": "V17; V5",
+      "correspondence": "Uniform conditional coset by translation invariance; combine with V5 strengthened bound.",
+      "lean": "Reuse coset-invariance and 5.6; no new simulation argument needed."
+    },
+    {
+      "result": "5.9",
+      "label": "lem:indep",
+      "status": "R",
+      "ancestry": "V17; V5; P7",
+      "correspondence": "Independent original labels yield uniform transcript independent of piece; V5 selection rule preserves independence.",
+      "lean": "Reuse affine trace and rank infrastructure, prove actual selected label independence and piece law."
+    },
+    {
+      "result": "5.10",
+      "label": "thm:reduction",
+      "status": "R",
+      "ancestry": "V17; V5",
+      "correspondence": "Same sign-law reduction mechanism and two reads per virtual query; use V5 stronger first-stage bound.",
+      "lean": "Reuse 5.3–5.4,5.9; actual sign-oracle embedding, ordered choice of S then law, MSE and cost composition."
+    },
+    {
+      "result": "5.11",
+      "label": "cor:compose",
+      "status": "R",
+      "ancestry": "V17; V5; R1",
+      "correspondence": "Apply Route1 to derived bounded degree-two sign target, using improved first-stage cost.",
+      "lean": "Reuse 3.1 and 5.10, clipping/failure-to-MSE and two-read conversion."
+    },
+    {
+      "result": "5.12",
+      "label": "cor:signinfo",
+      "status": "R",
+      "ancestry": "V5",
+      "correspondence": "Exact charge 4 H₂(decoded signs)/eta +2 from strengthened mixture rule; H₂(sign)=I₂(X;sign).",
+      "lean": "Reuse 5.6 and deterministic coarsening information identity; no additional greedy search."
+    },
+    {
+      "result": "5.13",
+      "label": "cor:quadratic",
+      "status": "B",
+      "ancestry": "V5; V17",
+      "correspondence": "V5 records quadratic converse with universal loss; exact c², common-code cap and all clauses checked in v6, earlier complete matching theorem not located.",
+      "lean": "External quadratic converse as cited in v6 is a real dependency; ordinary polynomial method goes in wrong direction. Need source-equivalent imported theorem or formal proof, plus 5.6/5.8. Earlier product Q2 theorem not a converse."
+    },
+    {
+      "result": "6.1",
+      "label": "prop:zeroerror",
+      "status": "R",
+      "ancestry": "V17",
+      "correspondence": "Identical full-rank all-n local-measurement zero-error claim with spectral-floor proof.",
+      "lean": "Reuse positive PSD support and GK graph. General bipartite tensor power POVM realization still to type."
+    },
+    {
+      "result": "6.2",
+      "label": "prop:mu",
+      "status": "R",
+      "ancestry": "V17",
+      "correspondence": "Identical full-rank maximal correlation <1, compactness and equality case.",
+      "lean": "Need actual normalized operator maximal correlation and equality/compactness proof; two-ray PSD lemma not this theorem."
+    },
+    {
+      "result": "6.3",
+      "label": "prop:vanishing",
+      "status": "R",
+      "ancestry": "V17",
+      "correspondence": "Identical vanishing-error rigidity; entropy threshold/event argument plus Beigi tensorization and data processing.",
+      "lean": "Recover cited Beigi ingredients or formalize explicitly; no identified historical whole Lean terminal."
+    },
+    {
+      "result": "6.4",
+      "label": "prop:ghz",
+      "status": "R",
+      "ancestry": "V17; GBC",
+      "correspondence": "Same Pauli weight<n expectation equality and one-bit classical mixture; prior GHZ two-ray measurement not the required general n statement.",
+      "lean": "Reuse finite partial trace and Pauli support mechanisms. Need tensor-n coherent/dephased comparison and explicit mixture."
+    },
+    {
+      "result": "7.1",
+      "label": "lem:coarsen",
+      "status": "R",
+      "ancestry": "V17; V5",
+      "correspondence": "Common cut label determined by product latent; same conditional-independent indicators proof.",
+      "lean": "GEWyner.product_generator_cut_common and GEGK canonical map in run 81 match finite scope. Existing audited current result."
+    },
+    {
+      "result": "7.2",
+      "label": "thm:onepot",
+      "status": "R",
+      "ancestry": "V17; V5; LP; R1",
+      "correspondence": "Drift, ledger, Pinsker coefficient, generation progress, common decomposition and rigidity; V5 and LP recover revised stronger staged-depth clause.",
+      "lean": "Run 81 GEInfoChain/GEInfoTree/GEGK/GEWyner plus prior R1; Paper VI general MSE terminal is reusable. Historical Route1Entropy.kl_ge_tvd_sq only proves TV²≤KL, not required 2TV²≤KL; preserve sharp Pinsker factor and all clauses. Need fixed-generator/actual history and residual-read scope matching."
+    },
+    {
+      "result": "7.3",
+      "label": "thm:slowleak",
+      "status": "R",
+      "ancestry": "V5; V17; OU",
+      "correspondence": "V5 exact hereditary leakage bound 2 gamma/rho* and coefficient (A+1)(1+P); V17 older rounding expression differs.",
+      "lean": "Reuse 3.1 and 7.2; exact certificate-rule/observation-model adapter. OUStatements is definitions only; MEASURE records general CI open, not a refutation of the slow-leak result."
+    },
+    {
+      "result": "7.5",
+      "label": "prop:supportcore",
+      "status": "B",
+      "ancestry": "V5; FU; AW",
+      "correspondence": "Prior coordinate support-rectangle mechanism, common-component decomposition and cut recursion; exact converse for every product-generating latent requires edge-mixture construction in v6.",
+      "lean": "GEWyner, GEOptimize, GESupportCommon (97 receipt); need arbitrary product-support path and edge mixture, cut triviality, adaptive split. No exact historical whole terminal located."
+    },
+    {
+      "result": "8.1",
+      "label": "thm:center",
+      "status": "R",
+      "ancestry": "FU A",
+      "correspondence": "Same maximal complement common statistic, seed entropy and compressed matrix-block center.",
+      "lean": "97-receipt common_iff_component_invariant, genAlg_eq_block, center_genAlg_iff. Seed entropy attainability and *-closure adapter remain; not a mathematical proof gap."
+    },
+    {
+      "result": "8.2",
+      "label": "prop:blockcore",
+      "status": "B",
+      "ancestry": "FU A–B; V5",
+      "correspondence": "Prior block rectangle and residual potential; variable partition universal-latent converse and optimized split fully stated/proved in v6.",
+      "lean": "Reuse GEOptimize/GEInfoTree, GESupportCommon, GEParallelCost; general permitted block-product mixture, edge decomposition and actual optimized objective."
+    },
+    {
+      "result": "8.3",
+      "label": "thm:overlap",
+      "status": "R",
+      "ancestry": "FU B; AW",
+      "correspondence": "Exact coset label, parallel entropy and phase criterion in FU; fixed-partition DTC follows from same uniform coset fiber entropy. No substitution of H(seed) for I unless justified.",
+      "lean": "97 receipt component_label_entropy_finrank, parallel_support_bound, parallel_label_entropy, expect_local_eq_iff. Need normalized law/optimizer and character-class count; fixed-partition DTC and seed-entropy bridge."
+    },
+    {
+      "result": "8.4",
+      "label": "thm:weyl",
+      "status": "R",
+      "ancestry": "FU C–D",
+      "correspondence": "Exact Weyl admissibility, t-fold sumset rank, block algebra dimension, Hermitian kernel and determination.",
+      "lean": "97 receipt finrank_compressedPaulis and finrank_pow_span are actual main rank identities. Need general compressed-local matrix span vs Pauli span adapter, block dimension, Hermitian real kernel and positivity/determination. Do not call entire result certified yet."
+    },
+    {
+      "result": "9.1",
+      "label": "cor:tensorcomp",
+      "status": "R",
+      "ancestry": "FU D; TC; GBC",
+      "correspondence": "Same min words, intersecting support, A_d, P_d, rank filtration, move length. TC31 code_exact_parameters proves all-L length/cardinality/distance.",
+      "lean": "97 receipt generic intersecting-code result and Weyl rank; actual all-L tensor coefficient/word isomorphism, pure minimum words, spanning, intersection and resource endpoints still to assemble."
+    },
+    {
+      "result": "9.2",
+      "label": "prop:ballcount",
+      "status": "R",
+      "ancestry": "PF; FR B; FT E",
+      "correspondence": "Exact all-L pair-fiber count and strengthened binomial/asymptotic depth argument are both archived.",
+      "lean": "TensorPairFibersLocal proves L=1/2 only; TC locality theorem useful but not full count. Need full four-row circuit classification or Lovitz–Petrov bridge, exact counts and asymptotic entropy estimate."
+    },
+    {
+      "result": "10.1",
+      "label": "thm:taskcurve",
+      "status": "R",
+      "ancestry": "FT A–B; FR",
+      "correspondence": "Exact task slice success and zero/failure generation divergence, all epsilon endpoints, identity sector, same centers-anywhere model.",
+      "lean": "Reuse actual AllOrderQuantumPath, GEQuantumRecovery, GEQuantumAttainment, GERelationChannel; PSD-to-amplitude equivalence, physical query construction, arbitrary W restriction, binary event KL and attaining generator. Known quantum coset theorem cited; no prior whole matched duality receipt."
+    },
+    {
+      "result": "10.2",
+      "label": "prop:classicaltask",
+      "status": "R",
+      "ancestry": "FT A; FR A; P7",
+      "correspondence": "Exact adaptive affine task posterior, maximizing fixed read subset, parity m and ceil(m/2) result.",
+      "lean": "P7 trace equality audited within failed job, remaining fiber bridge needs repair. Need actual arbitrary task restriction counts and quantum parity construction/lower bound."
+    },
+    {
+      "result": "11.1",
+      "label": "thm:shadow",
+      "status": "R",
+      "ancestry": "FR C; FT C; AW; GBC",
+      "correspondence": "Both shadow reductions, clique/Bessel lower, Caratheodory upper, annihilator construction, saturation and k≤2 case archived.",
+      "lean": "Current readout/support/Wyner equivalence modules specialize order four; GEShadowParityWyner 7-endpoint receipt 47055802271. Need general all-L model bridge, Bessel, Caratheodory and saturation; no finite enumeration substitutes for general theorem."
+    },
+    {
+      "result": "11.2",
+      "label": "cor:robustshadow",
+      "status": "R",
+      "ancestry": "FT C",
+      "correspondence": "Same Gram row-sum and subspace Parseval robust entropy estimates, known support only.",
+      "lean": "Reuse character orthogonality and entropy bounds; general atom Gram estimate and task restriction entropy monotonicity. No off-code robustness claim."
+    },
+    {
+      "result": "11.3",
+      "label": "prop:14bits",
+      "status": "R",
+      "ancestry": "FT C; V5",
+      "correspondence": "Exact 24 missing masks, dimension-14 contained subspace and dimension-2 avoiding witness; unrestricted Shannon optimum, not linear only.",
+      "lean": "Current GEOrderFourAmbientOptimum feasibility/objective bridge and focused locality-five source; latest focused run 47109189857 failed. Need exact rank realization and full ambient infimum proof replay."
+    },
+    {
+      "result": "11.4",
+      "label": "prop:fourierdual",
+      "status": "B",
+      "ancestry": "COL; NL",
+      "correspondence": "COL has general autocorrelation and Jensen proof; NL has specialized max-atom primal/dual proof. Full generic translated-majorant statement is in v6; no earlier standalone matching terminal located.",
+      "lean": "GEWalshCollision/GEConcreteShadow and GEShadow algebra; explicit generic Fourier majorant atom result, actual transform pairing and entropy."
+    },
+    {
+      "result": "11.5",
+      "label": "prop:shadow34",
+      "status": "R",
+      "ancestry": "COL",
+      "correspondence": "Exact scales, Walsh signs, collision caps 1/512 and 5/41984, all-law entropy and linear upper witnesses match. Its U(B3)∈{6,7} is superseded by 11.7.",
+      "lean": "Concrete shadow source and exact integer checks exist; need pinned rank/transform/ambient bridge. No count of arithmetic checks as full theorem."
+    },
+    {
+      "result": "11.6",
+      "label": "prop:collisionopt",
+      "status": "N",
+      "ancestry": "V6; COL",
+      "correspondence": "New v6 dual optimality proof; prior COL primal certificate alone does not prove no stronger autocorrelation witness. V6 contains full dual-weight derivation.",
+      "lean": "GEWalshSeedData/GEWalshRealization include exact dual columns; connect to general dual pairing and certify normalization/sign constraints."
+    },
+    {
+      "result": "11.7",
+      "label": "thm:linear3",
+      "status": "N",
+      "ancestry": "V6; COL",
+      "correspondence": "New v6 exact seven-dimensional exclusion plus equality conditions. COL leaves U(B3)=6 or 7; cannot be treated as already proving 6.",
+      "lean": "GEShadowLinear/GEShadowOptima/GETightExclusion candidates; full equality-support/affine translation and exact root search replay, entropy equality/difference-set clauses."
+    },
+    {
+      "result": "12.1",
+      "label": "thm:bellmanexact",
+      "status": "R",
+      "ancestry": "V5; BP",
+      "correspondence": "Exact target-specific Pearson risk, lower-risk/upper-gain tables and attaining policies; BP is distinct minimax predecessor, not equal average-risk theorem.",
+      "lean": "Run 81 GERisk/GEBellman/GEAdaptiveRisk/GETreePearson actual tree risk and max gain. Joint Bernoulli-transcript Pearson representation and legal no-repeat table scope still to reconcile; no claim of source-only structural CI."
+    },
+    {
+      "result": "12.2",
+      "label": "thm:genrelation",
+      "status": "R",
+      "ancestry": "V5",
+      "correspondence": "Exact primal center/dual reciprocal and attained conditional channel, matching marginal for any positive finite input.",
+      "lean": "Focused run 47046820069 (31 endpoints) plus GEGeneration run 81 covers actual channel and reciprocal dual; nats to bits scaling. Existing audited current result."
+    }
+  ]
+}

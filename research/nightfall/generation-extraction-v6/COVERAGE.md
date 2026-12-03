@@ -196,3 +196,6 @@ Inspected successful clean replay run 47052212756 (commit 64ae8956cce2f869304d6b
 - GEWeylRank: `09544a8d65ffdde3c8cf7a04b0d0922f4e55f955`
 - GEWeylCompositional: `0a09c5181bcf7a4aedf3cd113f617a610bab8e16`
 - GEIntersecting: `cdcbb5ab73ba0629767fcce6487094f91ff389da`
+
+## Historical proof-equivalence audit (42 result dispositions)
+See `HISTORICAL_PROOF_EQUIVALENCE.md` and machine-readable `.json`. All 42 author proof loci, historical correspondence and Lean reuse/bridge decisions are explicit. {"D":1,"R":35,"B":4,"N":2} across historical categories D/R/B/N, 40/42 recovered pre-v6 ancestry. Historical proof ancestry is not the whole-manuscript kernel-certification count. Paper VII exact historical affine branch failed and needs repair; TC31 exact prior code parameters passed; §8 additional 56 certified names integrated. No old proof assumed absent solely due to uninspected branches.
