@@ -1,3 +1,4 @@
+import GEConcreteShadow
 import GEWalshRealization
 import GEWalshSeedData
 import GELocalMoveCosets
