@@ -1,0 +1,18 @@
+{
+  "id": "generation-extraction-v6-s8-local-moves",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELocalMoveCosets"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LocalMove.diffCount_eq_wt_sub",
+    "Nightfall.GEv6.LocalMove.lowSpan_le",
+    "Nightfall.GEv6.LocalMove.reach_mem",
+    "Nightfall.GEv6.LocalMove.reach_sub_mem",
+    "Nightfall.GEv6.LocalMove.reach_iff",
+    "Nightfall.GEv6.LocalMove.component_eq_coset",
+    "Nightfall.GEv6.LocalMove.component_eq_translate",
+    "Nightfall.GEv6.LocalMove.reach_symm",
+    "Nightfall.GEv6.LocalMove.component_card"
+  ]
+}
