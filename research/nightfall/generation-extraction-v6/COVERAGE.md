@@ -180,3 +180,7 @@ GEOrderFourCodeSupport reconstructs all 81 coordinates from the 16 basis evaluat
 ## Ambient marginal-matching law to the finite Walsh problem
 
 GEOrderFourAmbientShadow models the actual finite-coordinate marginal matches as equality of all event masses on each allowed ordered readout. At locality at least 3, the predicate forces every checked local odd parity mass to vanish, hence code support and a unique pullback. All rank-ball moments of the pullback vanish by the exact correspondence of pure row and coordinate lists. The end-to-end lower-bound reduction gives actual Wyner cost as entropy of that pullback. The reverse feasible-set map and infimum/value assembly remain separate; the seven declarations are source candidates pending Lean replay.
+
+## Reverse ambient feasibility and exact objective values
+
+GEOrderFourAmbientOptimum proves the reverse map using the actual readout mass equality and normalized laws. For k ≥ 3 the set of attainable ambient Wyner costs equals the set of attainable hidden Shannon entropies, and their infima agree. These are source candidates pending pinned replay. Bounds and attainments should be assembled on top of this equality; it alone is not whole-manuscript coverage.

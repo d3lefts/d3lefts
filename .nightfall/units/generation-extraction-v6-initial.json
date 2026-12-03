@@ -428,6 +428,12 @@
     "Nightfall.GEv6.pure_rows_from_orderFour_coordinates",
     "Nightfall.GEv6.orderFour_readout_coordinate_map",
     "Nightfall.GEv6.orderFour_encoded_match_walsh",
-    "Nightfall.GEv6.orderFour_ambient_shadow_reduce"
+    "Nightfall.GEv6.orderFour_ambient_shadow_reduce",
+    "Nightfall.GEv6.orderFour_rows_are_pure",
+    "Nightfall.GEv6.maskReadout_event_via_masses",
+    "Nightfall.GEv6.orderFour_code_event_as_row_event",
+    "Nightfall.GEv6.orderFour_walsh_implies_encoded_match",
+    "Nightfall.GEv6.orderFour_marginal_wyner_values",
+    "Nightfall.GEv6.orderFour_marginal_wyner_infimum"
   ]
 }
