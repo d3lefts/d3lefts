@@ -312,6 +312,21 @@
     "Nightfall.GEv6.primal3_sign_checked",
     "Nightfall.GEv6.primal4_sign_checked",
     "Nightfall.GEv6.order_four_shadow3_collision",
-    "Nightfall.GEv6.order_four_shadow4_collision"
+    "Nightfall.GEv6.order_four_shadow4_collision",
+    "Nightfall.GEv6.freqIndicator_translate",
+    "Nightfall.GEv6.freq_walsh_zero_of_flip",
+    "Nightfall.GEv6.freq_walsh_card_of_no_flip",
+    "Nightfall.GEv6.annihilator_law_nonnegative",
+    "Nightfall.GEv6.real_mask_walsh_involution",
+    "Nightfall.GEv6.annihilator_law_walsh",
+    "Nightfall.GEv6.annihilator_law_total",
+    "Nightfall.GEv6.annihilator_law_collision",
+    "Nightfall.GEv6.annihilator_law_shadow",
+    "Nightfall.GEv6.star_weight_nonnegative",
+    "Nightfall.GEv6.star_sign_checked",
+    "Nightfall.GEv6.star_strict_checked",
+    "Nightfall.GEv6.concrete_collision_tight",
+    "Nightfall.GEv6.shadow3_saturation_tight",
+    "Nightfall.GEv6.shadow3_no_seven"
   ]
 }

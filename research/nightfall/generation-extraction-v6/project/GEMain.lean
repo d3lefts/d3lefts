@@ -1,3 +1,4 @@
+import GEShadowLinear
 import GEConcreteShadow
 import GEWalshRealization
 import GEWalshSeedData
