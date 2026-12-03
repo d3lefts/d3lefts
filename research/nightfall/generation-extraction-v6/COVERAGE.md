@@ -166,3 +166,9 @@ See `MANUSCRIPT_PROOF_INDEX.md`: 42/42 author-side proof loci identified (41 exp
 ## Three-coordinate parity to the real Wyner objective
 
 GEShadowParityWyner uses actual odd-parity readout masses. A zero checker covering each coordinate rules out support pairs at Hamming distance one. Then every positive-weight product component is supported at a single word by the already proved hybrid-support lemma, so the actual Route 1 Wyner objective equals output entropy. The tensor code support-identification and pushforward of the rank-ball law remain separate. Seven source endpoints entered in the manifest; pinned diagnostics and receipt pending.
+
+The seven GEShadowParityWyner declarations passed pinned diagnostics, fresh source-only kernel replay and the named axiom audit in [focused run #139](https://github.com/d3lefts/d3lefts/actions/runs/47055802271) (artifact 15695419214; standard axioms only). This is not a combined-unit receipt.
+
+## Concrete order-four codeword pushforward
+
+GEOrderFourCodePush builds the 81-coordinate evaluation map using the actual pure rows, proves it is injective via its 16 basis coordinates, checks one parity line through each coordinate, and proves entropy preservation and equality to actual Wyner cost for any encoded mask law. The 81 row-XOR and 16 basis identities were independently reproduced by exact integer enumeration. The Lean endpoint is pending replay; this does not yet prove every marginal-matching law is supported on the code.

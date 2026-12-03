@@ -400,6 +400,19 @@
     "Nightfall.GEv6.wyner_eq_entropy_of_no_single_flip",
     "Nightfall.GEv6.positive_word_even_of_zero_odd_readout",
     "Nightfall.GEv6.zero_odd_readouts_no_single_flip",
-    "Nightfall.GEv6.wyner_eq_entropy_of_zero_odd_readouts"
+    "Nightfall.GEv6.wyner_eq_entropy_of_zero_odd_readouts",
+    "Nightfall.GEv6.orderFour_basis_row",
+    "Nightfall.GEv6.orderFour_codeword_injective",
+    "Nightfall.GEv6.orderFour_line_next_ne",
+    "Nightfall.GEv6.orderFour_line_last_ne",
+    "Nightfall.GEv6.orderFour_line_row_xor",
+    "Nightfall.GEv6.orderFour_codeword_line_even",
+    "Nightfall.GEv6.orderFour_code_push_at",
+    "Nightfall.GEv6.orderFour_code_push_zero",
+    "Nightfall.GEv6.orderFour_code_push_nonnegative",
+    "Nightfall.GEv6.orderFour_code_push_total",
+    "Nightfall.GEv6.orderFour_code_push_entropy",
+    "Nightfall.GEv6.orderFour_code_push_odd_zero",
+    "Nightfall.GEv6.orderFour_code_push_wyner_eq_entropy"
   ]
 }
