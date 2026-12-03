@@ -127,5 +127,41 @@ theorem reach_iff_componentMap (a b : Pt Ω) :
   rw [← componentFinset_eq_iff Ω k a b]
   exact ⟨Subtype.ext,fun h => congrArg Subtype.val h⟩
 
+noncomputable instance componentFintype : Fintype (Component Ω k) :=
+  Fintype.ofFinite _
+
+/-- The actual component label gives a lower bound for every finite seed
+law and support-preserving transition kernel. The seed initializes a
+deterministic point, and reachability is the actual local-move graph. -/
+theorem local_seed_entropy_lower {T : Type*} [Fintype T]
+    (init : T → Pt Ω) (w : T → ℝ) (Q : T → Pt Ω → ℝ)
+    (hw : ∀ t, 0 ≤ w t) (hQ : ∀ t, ∑ x, Q t x = 1)
+    (hs : ∀ t x, w t * Q t x ≠ 0 → Reach Ω k (init t) x) :
+    entropy (sliceMass (componentMap Ω k) (mixture w Q)) / Real.log 2 ≤
+      entropy w / Real.log 2 := by
+  classical
+  apply div_le_div_of_nonneg_right _ (Real.log_nonneg (by norm_num))
+  apply seed_entropy_lower (componentMap Ω k) init w Q hw hQ
+  intro t x h
+  exact ((reach_iff_componentMap Ω k (init t) x).mp (hs t x h)).symm
+
+/-- Exact attainment, measured in bits, with the actual component as
+seed and a deterministic starting point in each component. -/
+theorem local_seed_entropy_attains (p : Pt Ω → ℝ)
+    (hp : ∀ x, 0 < p x) (hp1 : ∑ x, p x = 1) :
+    ∃ init : Component Ω k → Pt Ω,
+      ∃ w : Component Ω k → ℝ, ∃ Q : Component Ω k → Pt Ω → ℝ,
+      (∀ j, 0 ≤ w j) ∧ (∑ j, w j = 1) ∧
+      (∀ j x, 0 ≤ Q j x) ∧ (∀ j, ∑ x, Q j x = 1) ∧
+      mixture w Q = p ∧
+      (∀ j x, w j * Q j x ≠ 0 → Reach Ω k (init j) x) ∧
+      entropy w / Real.log 2 =
+        entropy (sliceMass (componentMap Ω k) p) / Real.log 2 := by
+  classical
+  obtain ⟨init,w,Q,hw,hw1,hQ,hQ1,hmix,hs,hE⟩ :=
+    component_seed_attains (componentMap Ω k) (componentMap_surjective Ω k)
+      (Reach Ω k) (reach_iff_componentMap Ω k) p hp hp1
+  exact ⟨init,w,Q,hw,hw1,hQ,hQ1,hmix,hs,by rw [hE]⟩
+
 end Actual
 end Nightfall.GEv6.SeedEntropy
