@@ -238,6 +238,15 @@
     "Nightfall.GEv6.slice_state_normalized",
     "Nightfall.GEv6.slice_fourier_correct_amplitude",
     "Nightfall.GEv6.slice_fourier_correct_probability",
-    "Nightfall.GEv6.quantum_slice_attainment"
+    "Nightfall.GEv6.quantum_slice_attainment",
+    "Nightfall.GEv6.autocorr_nonnegative",
+    "Nightfall.GEv6.autocorr_at_zero",
+    "Nightfall.GEv6.walsh_autocorr",
+    "Nightfall.GEv6.walsh_at_trivial",
+    "Nightfall.GEv6.walsh_pairing",
+    "Nightfall.GEv6.autocorr_pairing_lower",
+    "Nightfall.GEv6.walsh_collision_certificate",
+    "Nightfall.GEv6.walsh_collision_tight_support",
+    "Nightfall.GEv6.entropy_ge_collision"
   ]
 }

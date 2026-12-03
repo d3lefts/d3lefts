@@ -1,3 +1,4 @@
+import GEWalshCollision
 import GEQuantumAttainment
 import GERelationChannel
 import GEEntropyPayment
