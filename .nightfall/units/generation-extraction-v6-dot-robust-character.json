@@ -1,0 +1,15 @@
+{
+  "id": "generation-extraction-v6-dot-robust-character",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GERobustCharacterShadow"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.binary_character_sign_product",
+    "Nightfall.GEv6.binary_character_product_ne_one",
+    "Nightfall.GEv6.robust_binary_walsh_clique_entropy",
+    "Nightfall.GEv6.pullback_binary_character_injective",
+    "Nightfall.GEv6.walsh_restriction_is_pullback",
+    "Nightfall.GEv6.robust_binary_walsh_restriction_entropy"
+  ]
+}
