@@ -52,3 +52,29 @@ A_k − P_k gap; character-state k-marginal indistinguishability; direct and com
 
 Integration: cherry-pick the three new `project/*.lean` files; add their imports to `GEMain.lean`; append the 29 new names from
 the s8 unit to the main unit. Do not take `.nightfall/certify.json`, the s8 unit file, or `GES8Main.lean`.
+
+## Update 3 (2026-12-03 ~00:35 CT) — parallel cost, character marginals, Weyl ranks, compositional filtration
+Receipt: run 47050425158, commit 0f4dd6e, diagnostics + fresh kernel replay PASS, artifact `kernel-receipt` 15692841465.
+Unit now lists 88 endpoints, all on [propext, Classical.choice, Quot.sound]. Earlier 41 sources unchanged.
+
+- `GEParallelCost` (imports GELocalMoveDim), namespace `Nightfall.GEv6.Parallel`, blocks given by `blk : Fin n → β`:
+  `finrank_parSub` (dim ⊕_b C(b) = Σ_b dim C(b), via `parEquiv`), `sum_finrank_blockCode_le` (blocks of size ≤ k ⇒
+  Σ_b dim C(b) ≤ A_k, so P_k ≤ A_k), `card_le_of_hybrid` + `product_support_hybrid` + `parallel_support_bound` (product-form
+  conditional law supported in a coset of C has ≤ 2^{Σ dim C(b)} support points), `coset_indicator_factorizes`,
+  `coset_label_entropy` (D ≤ C ⇒ H(X mod D) = (dim C − dim D) log 2), `parallel_label_entropy` (I(X;W) = (r − Σ_b dim C(b)) log 2).
+- `GECharacterMarginals` (imports GELocalMoveDim): `expect_local_eq_iff` — character states ψ_ℓ, ψ_ℓ' give identical
+  expectations for every operator supported on ≤ k sites iff ℓ = ℓ' on V_k (unnormalized expectation; common factor |C|^{-1}).
+- `GEWeylRank` (imports GECharacterMarginals): `hs_weyl` (HS orthogonality), `weyl_linearIndependent` (|C|² Weyl operators),
+  `compress_pauli_eq`/`compress_pauli_zero`, `finrank_compressedPaulis` (dim span of compressed ≤k-site Paulis = R_k =
+  #admissible (g,λ); λ ∈ span{ℓ_i : i ∈ S} written with a coefficient vector supported on S).
+- `GEWeylCompositional` (imports GEWeylRank): `weyl_mul`, `pow_span_eq` (L_k^t = span{T_a : a ∈ tB_k}),
+  `finrank_pow_span` (dim L_k^t = |tB_k|).
+
+Runner note (needs owner/ChatGPT decision before any main change): run 47048469765 aborted in
+`scripts/nightfall_dev_compile.py` with a false "unresolved/cyclic imports" when the whole first wave returned instantly from
+cache. Branch-local one-line fix in commit 0b7d8ca (raise only when no pending module is ready). Kernel receipt runner unchanged.
+
+Integration: cherry-pick `GEParallelCost.lean`, `GECharacterMarginals.lean`, `GEWeylRank.lean`, `GEWeylCompositional.lean`
+(plus the three from Update 2 if not yet taken); add imports to `GEMain`; append the new names from the s8 unit.
+Still not taken: [3,2,2]^⊗L instance results (A_d = 2^L, P_d = 1, minimum words = rank-one tensors, Δ_d), dim A_k = |C||V_k|,
+intersecting-code simplification B_k = W_k × C*, kernel dimension 4^r − R_k / full-determination corollary.
