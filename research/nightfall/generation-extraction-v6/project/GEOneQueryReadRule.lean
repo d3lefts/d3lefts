@@ -295,7 +295,7 @@ theorem extend (w : V → ℝ) (hw : ∀ x, 0 ≤ w x) (η : ℝ) (hη : 0 < η)
         intro h
         rw [Finset.coe_insert, Submodule.mem_span_insert] at h
         obtain ⟨c, z, hz, hcz⟩ := h
-        have hc : c = 0 ∨ c = 1 := by revert c; decide
+        have hc : c = 0 ∨ c = 1 := (by decide : ∀ b : ZMod 2, b = 0 ∨ b = 1) c
         rcases hc with rfl | rfl
         · apply haL
           rw [hcz, zero_smul, zero_add]

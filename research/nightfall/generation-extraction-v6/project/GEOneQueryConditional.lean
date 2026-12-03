@@ -123,7 +123,7 @@ def agreeSub (s s0 : AddChar V ℂ) : Submodule (ZMod 2) V where
     rw [AddChar.map_add_eq_mul, AddChar.map_add_eq_mul, hx, hy]
   smul_mem' := by
     intro c x hx
-    have hc : c = 0 ∨ c = 1 := by revert c; decide
+    have hc : c = 0 ∨ c = 1 := (by decide : ∀ b : ZMod 2, b = 0 ∨ b = 1) c
     rcases hc with rfl | rfl
     · simp
     · simpa using hx
