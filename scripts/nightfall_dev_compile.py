@@ -98,7 +98,7 @@ with ThreadPoolExecutor(max_workers=4) as ex:
             print(f"##### {m}: {st} ({dt:.0f}s)", flush=True)
             if log.strip():
                 print(log, flush=True)
-        if pending and not running:
+        if pending and not running and not any(all(d in state for d in deps[m]) for m in pending):
             raise RuntimeError("unresolved/cyclic imports: " + ", ".join(sorted(pending)))
         if not done:
             time.sleep(0.5)
