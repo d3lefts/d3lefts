@@ -74,3 +74,6 @@ GETreePearson gives the leaf-recursive posterior variance and Pearson quantities
 
 ## Run 74
 GEOptimize compiled in full: the constructive restriction, disjoint-union assembly, and exact optimized minimum are now elaborated. GEWyner failed on projecting finite sums of pairs, unfolding the generator cost, and the unqualified prodMass namespace. This repair uses the same continuous linear projections as the inherited Route1 proof and opens the original Transfer namespace; no new mathematical assumptions.
+
+## Run 75 and adaptive information ledger
+GEInfoChain compiled on the pinned toolchain, including the arbitrary finite observation chain and latent coarsening chain. GEInfoTree adds explicit recursively updated posterior laws for the actual adaptive read-tree extracted and residual latent information, an exact ledger identity, nonnegative generator information by entropy concavity, and the local common/within-component read-information split. The proof tracks the same latent and excludes reoptimization. The new module awaits compiler feedback. The original Pinsker requirement and source/cut bridges are still independent obligations.

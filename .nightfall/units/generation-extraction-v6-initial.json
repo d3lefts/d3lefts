@@ -124,6 +124,12 @@
     "Nightfall.GEv6.tree_gain_pearson",
     "Nightfall.GEv6.optimal_tree_pearson",
     "Nightfall.GEv6.risk_nonnegative",
-    "Nightfall.GEv6.optimal_risk_endpoint_zero"
+    "Nightfall.GEv6.optimal_risk_endpoint_zero",
+    "Nightfall.GEv6.generatorInfo_nonnegative",
+    "Nightfall.GEv6.child_weight_nonnegative",
+    "Nightfall.GEv6.child_row_nonnegative",
+    "Nightfall.GEv6.child_common_support",
+    "Nightfall.GEv6.adaptive_information_ledger",
+    "Nightfall.GEv6.read_component_info_split"
   ]
 }
