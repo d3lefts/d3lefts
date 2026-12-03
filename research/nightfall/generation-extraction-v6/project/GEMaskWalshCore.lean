@@ -324,7 +324,7 @@ theorem mask_nonzero_has_sign_flip (x : Mask16) (hx : x ≠ 0) :
     cases hb : x.getLsbD i <;> simp_all
   obtain ⟨i,hi⟩ := h
   refine ⟨BitVec.ofNat 16 (2^i.val),?_⟩
-  simp [maskWalshSign,maskParity_unit,hi]
+  simp only [maskWalshSign, maskParity_unit, hi, if_true]
 
 theorem mask16_card : Fintype.card Mask16 = 65536 := by
   rw [Fintype.card_congr (BitVec.equivFin (m := 16)).toEquiv,Fintype.card_fin]
@@ -346,7 +346,11 @@ noncomputable def realMaskWalsh (p : Mask16 → ℝ) (s : Mask16) : ℝ :=
 
 theorem realMaskWalsh_zero (p : Mask16 → ℝ) :
     realMaskWalsh p 0 = ∑ x, p x := by
-  simp [realMaskWalsh,maskSign_symm,maskSign_zero]
+  unfold realMaskWalsh
+  apply Finset.sum_congr rfl
+  intro x _
+  rw [maskSign_symm x 0, maskSign_zero]
+  norm_num
 
 def shadowVanish (k : ℕ) (p : Mask16 → ℝ) : Prop :=
   ∀ s ∈ bvRankBall pureBV k, s ≠ 0 → realMaskWalsh p s = 0
