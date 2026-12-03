@@ -7,6 +7,7 @@ Only three-coordinate parity events are needed for the support step. -/
 namespace Nightfall.GEv6.TensorAxis
 open Finset
 open Nightfall.ProductSpace.Mixture
+open Nightfall.Route1Polylog
 
 instance sitesFintype : (L : ℕ) → Fintype (Sites L)
   | 0 => inferInstanceAs (Fintype PUnit)
