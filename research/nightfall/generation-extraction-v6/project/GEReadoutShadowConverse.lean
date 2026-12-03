@@ -51,7 +51,11 @@ theorem shadowSignedMass_nil (p : Mask16 → ℝ) (u : Mask16) (w : Fin 0 → Bo
 theorem shadowSignedMass_zero (p : Mask16 → ℝ) (rs : List Mask16)
     (w : Fin rs.length → Bool) :
     shadowSignedMass p 0 rs w = shadowReadoutMass p rs w := by
-  simp [shadowSignedMass, shadowReadoutMass, maskSign_zero]
+  unfold shadowSignedMass shadowReadoutMass
+  apply Finset.sum_congr rfl
+  intro x _
+  rw [maskSign_zero x]
+  norm_num
 
 theorem shadowSignedMass_cons (p : Mask16 → ℝ) (u r : Mask16) (rs : List Mask16)
     (w : Fin (r :: rs).length → Bool) :
@@ -61,7 +65,9 @@ theorem shadowSignedMass_cons (p : Mask16 → ℝ) (u r : Mask16) (rs : List Mas
           shadowSignedMass p (r ^^^ u) rs (fun i => w i.succ)) / 2 := by
   classical
   unfold shadowSignedMass
-  rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_div]
+  rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+  apply (eq_div_iff (by norm_num : (2 : ℝ) ≠ 0)).mpr
+  rw [← Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro x _
   rw [shadowReadout_cons_eq, maskWalshSign_xor, Int.cast_mul]
