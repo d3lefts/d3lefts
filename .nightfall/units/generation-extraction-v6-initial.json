@@ -572,6 +572,12 @@
     "Nightfall.GEv6.OneQuery.negMulLog_le_aux",
     "Nightfall.GEv6.OneQuery.entropy_le_log_card",
     "Nightfall.GEv6.OneQuery.read_cap_label_count",
-    "Nightfall.GEv6.OneQuery.one_query_simulation_full"
+    "Nightfall.GEv6.OneQuery.one_query_simulation_full",
+    "Nightfall.GEv6.binary_character_sign_product",
+    "Nightfall.GEv6.binary_character_product_ne_one",
+    "Nightfall.GEv6.robust_binary_walsh_clique_entropy",
+    "Nightfall.GEv6.pullback_binary_character_injective",
+    "Nightfall.GEv6.walsh_restriction_is_pullback",
+    "Nightfall.GEv6.robust_binary_walsh_restriction_entropy"
   ]
 }

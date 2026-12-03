@@ -1,3 +1,4 @@
+import GERobustCharacterShadow
 import GEOneQueryCorollaries
 import GERobustProjection
 import GERobustSignGram
