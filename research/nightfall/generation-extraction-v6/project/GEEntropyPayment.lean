@@ -93,18 +93,18 @@ theorem binary_entropy_sharp (x : ℝ) (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     · intro u hu
       exact (hdder u (hc0.trans_le hu.1) (by linarith [hu.2])).continuousAt.continuousWithinAt
     · intro u hu
-      have h' := Set.interior_subset hu
+      have h' := interior_subset hu
       exact (hdder u (hc0.trans_le h'.1) (by linarith [h'.2])).hasDerivWithinAt
     · intro u hu
-      have h' := Set.interior_subset hu
+      have h' := interior_subset hu
       exact hdh u h'.1 h'.2
   have hganti : AntitoneOn g (Set.Icc c (1/2)) := by
     apply antitoneOn_of_hasDerivWithinAt_nonpos (f' := d) (convex_Icc _ _) hgcont.continuousOn
     · intro u hu
-      have h' := Set.interior_subset hu
+      have h' := interior_subset hu
       exact (hgder u (hc0.trans_le h'.1) (by linarith [h'.2])).hasDerivWithinAt
     · intro u hu
-      have h' := Set.interior_subset hu
+      have h' := interior_subset hu
       have h := hdmon h' (show (1/2:ℝ) ∈ Set.Icc c (1/2) from ⟨hch,le_rfl⟩) h'.2
       rwa [hdhzero] at h
   have hright (u : ℝ) (hcu : c ≤ u) (huh : u ≤ 1/2) : 0 ≤ g u := by
@@ -121,10 +121,10 @@ theorem binary_entropy_sharp (x : ℝ) (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
         · intro u hu
           exact (hdder u hu.1 (by linarith [hu.2])).continuousAt.continuousWithinAt
         · intro u hu
-          have h' := Set.interior_subset hu
+          have h' := interior_subset hu
           exact (hdder u h'.1 (by linarith [h'.2])).hasDerivWithinAt
         · intro u hu
-          have h' := Set.interior_subset hu
+          have h' := interior_subset hu
           exact hdc u h'.1 h'.2.le
       intro u hu v hv huv
       rw [(hgder u hu.1 (by linarith [hu.2])).deriv,

@@ -12,24 +12,35 @@ inductive MaskTrie where
   | leaf
   | branch (lo hi : MaskTrie)
 
+/-- Empty and leaf nodes have empty children. Separating these projections
+from recursion gives a uniform induction equation for every tree shape. -/
+def trieLo : MaskTrie → MaskTrie
+  | .branch lo _ => lo
+  | _ => .empty
+
+def trieHi : MaskTrie → MaskTrie
+  | .branch _ hi => hi
+  | _ => .empty
+
 def trieMember : ℕ → MaskTrie → ℕ → Bool
   | 0, .leaf, _ => true
   | 0, _, _ => false
-  | d+1, .branch lo hi, x =>
-    if x % 2 = 0 then trieMember d lo (x/2) else trieMember d hi (x/2)
-  | _+1, _, _ => false
+  | d+1, t, x =>
+    if x % 2 = 0 then trieMember d (trieLo t) (x/2)
+    else trieMember d (trieHi t) (x/2)
 
 def trieInsert : ℕ → MaskTrie → ℕ → MaskTrie
   | 0, _, _ => .leaf
-  | d+1, .branch lo hi, x =>
-    if x % 2 = 0 then .branch (trieInsert d lo (x/2)) hi
-      else .branch lo (trieInsert d hi (x/2))
-  | d+1, _, x =>
-    if x % 2 = 0 then .branch (trieInsert d .empty (x/2)) .empty
-      else .branch .empty (trieInsert d .empty (x/2))
+  | d+1, t, x =>
+    if x % 2 = 0 then .branch (trieInsert d (trieLo t) (x/2)) (trieHi t)
+    else .branch (trieLo t) (trieInsert d (trieHi t) (x/2))
 
 theorem trie_empty_false (d x : ℕ) : trieMember d .empty x = false := by
-  cases d <;> rfl
+  induction d generalizing x with
+  | zero => rfl
+  | succ d ih =>
+    simp only [trieMember,trieLo,trieHi]
+    split <;> exact ih _
 
 theorem trie_insert_correct (d : ℕ) (t : MaskTrie) (x y : ℕ)
     (hx : x < 2^d) (hy : y < 2^d) :
@@ -44,10 +55,17 @@ theorem trie_insert_correct (d : ℕ) (t : MaskTrie) (x y : ℕ)
   | succ d ih =>
     have hx' : x/2 < 2^d := by rw [Nat.pow_succ] at hx; omega
     have hy' : y/2 < 2^d := by rw [Nat.pow_succ] at hy; omega
-    have hs (t : MaskTrie) := ih t (x/2) (y/2) hx' hy'
-    cases t <;> by_cases hxp : x%2 = 0 <;> by_cases hyp : y%2 = 0 <;>
-      simp only [trieInsert,trieMember,hxp,hyp,if_true,if_false] <;>
-      (try simp only [hs,trie_empty_false,Bool.false_eq_true,or_false,false_or]) <;> omega
+    by_cases hxp : x%2 = 0 <;> by_cases hyp : y%2 = 0
+    · have he : y/2 = x/2 ↔ y = x := by omega
+      simp only [trieInsert,trieMember,hxp,hyp,if_true,trieLo]
+      rw [ih (trieLo t) (x/2) (y/2) hx' hy',he]
+    · have he : y ≠ x := by omega
+      simp only [trieInsert,trieMember,hxp,hyp,if_true,if_false,trieHi,he,false_or]
+    · have he : y ≠ x := by omega
+      simp only [trieInsert,trieMember,hxp,hyp,if_true,if_false,trieLo,he,false_or]
+    · have he : y/2 = x/2 ↔ y = x := by omega
+      simp only [trieInsert,trieMember,hxp,hyp,if_false,trieHi]
+      rw [ih (trieHi t) (x/2) (y/2) hx' hy',he]
 
 def trieOfList {n : ℕ} (C : List (BitVec n)) : MaskTrie :=
   C.foldr (fun x t => trieInsert n t x.toNat) .empty

@@ -58,10 +58,12 @@ theorem channel_neighborhood_positive (p : X → ℝ) (hp : ∀ x, 0 < p x)
   have hle : (if N x z then channelMarginal p r z else 0) ≤
       neighborhoodMass N (channelMarginal p r) x := by
     unfold neighborhoodMass
-    exact Finset.single_le_sum (fun i _ => by
-      split
-      · exact Finset.sum_nonneg fun j _ => mul_nonneg (hp j).le (hr.1 j i)
-      · exact le_rfl) (mem_univ z)
+    have hnon (i : Z) : 0 ≤ (if N x i then channelMarginal p r i else 0) := by
+      by_cases h : N x i
+      · rw [if_pos h]
+        exact Finset.sum_nonneg fun j _ => mul_nonneg (hp j).le (hr.1 j i)
+      · simp [h]
+    exact Finset.single_le_sum (fun i _ => hnon i) (mem_univ z)
   rw [if_pos hn] at hle
   exact hm.trans_le hle
 
@@ -78,7 +80,7 @@ theorem rowKL_nonnegative (a b : Z → ℝ)
       have hl := Real.log_le_sub_one_of_pos (div_pos hb' ha')
       rw [Real.log_div hb'.ne' ha'.ne'] at hl
       have hm := mul_le_mul_of_nonneg_left hl ha'.le
-      have he : a z*(b z/a z-1) = b z-a z := by field_simp [hz]; ring
+      have he : a z*(b z/a z-1) = b z-a z := by field_simp [hz] <;> ring
       rw [he] at hm
       linarith
   have hh := Finset.sum_le_sum (fun z (_ : z ∈ (univ : Finset Z)) => h z)

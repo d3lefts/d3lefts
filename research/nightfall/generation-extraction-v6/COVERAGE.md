@@ -116,3 +116,6 @@ Run 90 reached the six new independent proof roots. The earlier certified common
 
 ## Run 91
 GEOneQueryFourier passed diagnostics, including the exact Fourier expansion and variance endpoint. The other five roots now have only local elaboration errors; this patch uses explicit Finset membership, optional simplification, cast normalization, derivative function extensionality and the actual finite-sum binder. No theorem statements changed. Dependent modules remain unverified.
+
+## Run 92
+GERelationAttainment and GEOrbitWitnessCore passed diagnostics. All 32 concrete 32-block orbit groups elaborated (1024 blocks covering 65,536 masks); GEOrbitAllChecks failed only in its universal assembly and took 1774 seconds. The repair splits exactly the same 32 statements into eight independent cacheable shards and assembles them via a free-index case split. The relation-channel, quantum norm cast, entropy namespace and trie induction errors are repaired without changing their endpoint statements. The uniform trie recursion uses default empty children and proves membership preservation even for malformed tree shapes; it implements the same insertion and lookup on reachable tries. No native_decide or new axioms. Await replay; the concrete check diagnostic is not a clean receipt.

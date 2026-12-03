@@ -30,6 +30,8 @@ theorem vector_parseval (h₂ : ∀ x : G, x+x=0) (v : G → E) :
     (∑ s : AddChar G ℂ, ‖∑ x, (sign s x : ℂ) • v x‖^2) =
       (Fintype.card G : ℝ) * ∑ x, ‖v x‖^2 := by
   classical
+  have hre (r : ℝ) : ((r : ℂ)^2).re = r^2 := by
+    simp [pow_two, Complex.mul_re]
   have hnorm (s : AddChar G ℂ) :
       ‖∑ x, (sign s x : ℂ) • v x‖^2 =
         ∑ x, ∑ y, (sign s x * sign s y) * (inner ℂ (v x) (v y)).re := by
@@ -37,7 +39,7 @@ theorem vector_parseval (h₂ : ∀ x : G, x+x=0) (v : G → E) :
       _ = (inner ℂ (∑ x, (sign s x : ℂ) • v x)
           (∑ x, (sign s x : ℂ) • v x)).re := by
         rw [inner_self_eq_norm_sq_to_K]
-        simp only [← Complex.ofReal_pow, Complex.ofReal_re]
+        exact (hre _).symm
       _ = _ := by
         simp only [sum_inner, inner_sum, inner_smul_left, inner_smul_right,
           Complex.conj_ofReal, Complex.re_sum, Complex.mul_re, Complex.ofReal_re,
@@ -66,7 +68,9 @@ theorem vector_parseval (h₂ : ∀ x : G, x+x=0) (v : G → E) :
       apply Finset.sum_congr rfl
       intro x _
       rw [Finset.sum_eq_single x]
-      · simp only [if_true, inner_self_eq_norm_sq_to_K, ← Complex.ofReal_pow, Complex.ofReal_re]
+      · simp only [if_true, inner_self_eq_norm_sq_to_K]
+        congr 1
+        exact hre _
       · intro y _ hy; simp [Ne.symm hy]
       · simp
 
