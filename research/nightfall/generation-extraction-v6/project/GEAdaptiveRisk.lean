@@ -6,7 +6,7 @@ division by their probability. At the root p is a probability law. -/
 namespace Nightfall.GEv6
 open Finset
 section
-variable {X : Type*} {I A : Type} [Fintype X] [Fintype A] [DecidableEq A]
+variable {X : Type*} {I A : Type} [Fintype X] [Fintype I] [Fintype A] [DecidableEq A]
 
 noncomputable def varianceMass (p f : X → ℝ) : ℝ :=
   loss p f (mean p f)
@@ -154,7 +154,7 @@ theorem gain_certificate_sound (obs : I → X → A) (f : X → ℝ)
       change ∀ a, Fits n (next a) at ht
       change readGain obs p f i +
         (∑ a, treeGain obs f (restrictMass obs p i a) (next a)) ≤ U p (n+1)
-      exact (add_le_add_left (Finset.sum_le_sum fun a _ =>
+      exact (add_le_add_right (Finset.sum_le_sum fun a _ =>
         ih _ _ (restrict_nonneg obs p i a hp) (ht a)) _).trans (hU.2 p n i hp)
 
 end
@@ -227,7 +227,7 @@ theorem randomized_risk_bound {S : Type*} [Fintype S]
     _ = ∑ s, w s * bestRisk obs f p n := by rw [Finset.sum_mul]
     _ ≤ _ := Finset.sum_le_sum fun s _ =>
       mul_le_mul_of_nonneg_left ((bestTree_spec obs f n p hp).2 (T s) (hT s)) (hw s)
-end
+end Optimal
 
 section Transcript
 variable {X Y : Type*} [Fintype X] [Fintype Y] [DecidableEq Y]

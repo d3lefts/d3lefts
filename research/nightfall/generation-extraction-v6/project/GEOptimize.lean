@@ -84,8 +84,8 @@ noncomputable def restrictGenerator
            Q_total := G.Q_total
            Q_allowed := G.Q_allowed
            output := ?_ }
-  rw [← G.output]
-  exact (conditional_component_mixture c ct G.w G.Q G.Q_total hs k).symm
+  exact (conditional_component_mixture c ct G.w G.Q G.Q_total hs k).symm.trans
+    (congrArg (fun p => conditionalMass c p k) G.output)
 
 theorem generator_cost_split
     (Allowed : (X → ℝ) → Prop) (nu : X → ℝ) (c : X → K)
@@ -100,6 +100,8 @@ theorem generator_cost_split
   have h := fixed_generator_component_split c ct G.w G.Q
     G.w_nonneg G.Q_nonneg G.Q_total hs
   rw [← hlabel] at h
+  change generatorInfo G.w G.Q = entropy (sliceMass c nu) +
+    ∑ k, sliceMass c nu k * generatorInfo (conditionalMass ct G.w k) G.Q
   exact h
 
 /-- Total component mass is total source mass. -/
@@ -127,6 +129,7 @@ theorem assemble_generators
   have hw0 : ∀ t, 0 ≤ w t := fun t =>
     mul_nonneg (slice_nonneg c nu hnu t.1) ((G t.1).w_nonneg t.2)
   have hw1 : ∑ t, w t = 1 := by
+    dsimp [w, T]
     rw [Fintype.sum_sigma']
     change (∑ k : K, ∑ t : Fin (G k).n, sliceMass c nu k * (G k).w t) = 1
     simp only [← Finset.mul_sum, Generator.w_total, mul_one]
@@ -137,6 +140,7 @@ theorem assemble_generators
   have hout : mixture w Q = nu := by
     funext x
     unfold mixture
+    dsimp [w, Q, T]
     rw [Fintype.sum_sigma']
     change (∑ k : K, ∑ t : Fin (G k).n,
       (sliceMass c nu k * (G k).w t) * (G k).Q t x) = nu x
@@ -149,6 +153,7 @@ theorem assemble_generators
     have hE := entropy_coarsening c nu hnu
     have hsum : (∑ t, w t * entropy (Q t)) =
         ∑ k : K, sliceMass c nu k * (∑ t, (G k).w t * entropy ((G k).Q t)) := by
+      dsimp [w, Q, T]
       rw [Fintype.sum_sigma']
       change (∑ k : K, ∑ t : Fin (G k).n,
         (sliceMass c nu k * (G k).w t) * entropy ((G k).Q t)) = _
@@ -180,7 +185,7 @@ theorem optimized_component_minimum
     obtain ⟨H, rfl⟩ := hv
     obtain ⟨ct, hs⟩ := hcommon H
     rw [generator_cost_split Allowed nu c H ct hs hk]
-    apply add_le_add_left
+    apply add_le_add_right
     exact Finset.sum_le_sum fun k _ => mul_le_mul_of_nonneg_left
       (hmin k (restrictGenerator Allowed nu c H ct hs k (hk k))) (hk k).le
 end

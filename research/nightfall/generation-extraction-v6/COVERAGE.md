@@ -56,3 +56,6 @@ Run 68 revealed that the old treeLoss/restrictMass declarations also required th
 
 ## Wyner optimization bridge
 GEWyner adds source candidates for compact convex-hull attainment over any compact allowed-law family, identity of generator values with the original Route 1 wynerSet, positive-support hybrid closure for product laws, the two-cut common-label lemma, and the optimized Wyner cut decomposition for a supplied agreeing pair of cut-local maps with positive-mass labels. No new axiom or assumed minimizing value. Remaining scope bridge: construct the maximal GK support-graph label and show its entropy equals the GK quantity; extend heterogeneous alphabets by the manuscript's tagged embedding. The new declarations await compiler diagnostics, not a verified receipt.
+
+## Run 70 repair
+Run 70 compiled all eight previously implemented substantive modules, including GEBellman. GEOptimize had dependent rewriting and sigma-sum elaboration errors plus addition-monotonicity orientation; GEAdaptiveRisk had a missing finite coordinate instance and named-section closing errors. This commit addresses those diagnostics without changing mathematical hypotheses. GEWyner awaits its first full elaboration after GEOptimize.
