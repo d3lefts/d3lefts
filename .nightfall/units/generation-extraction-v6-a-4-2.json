@@ -2,9 +2,23 @@
   "id": "generation-extraction-v6-a-4-2-read-rule",
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
+    "GEOneQueryEffect",
     "GEOneQueryReadRule"
   ],
   "declarations": [
+    "Nightfall.GEv6.OneQuery.star_mul_self_re",
+    "Nightfall.GEv6.OneQuery.qform_sub",
+    "Nightfall.GEv6.OneQuery.effect_row_energy",
+    "Nightfall.GEv6.OneQuery.effect_diag_im",
+    "Nightfall.GEv6.OneQuery.center_row_energy",
+    "Nightfall.GEv6.OneQuery.center_norm_symm",
+    "Nightfall.GEv6.OneQuery.sum4_swap",
+    "Nightfall.GEv6.OneQuery.qform_conj",
+    "Nightfall.GEv6.OneQuery.qform_gram",
+    "Nightfall.GEv6.OneQuery.qform_delta",
+    "Nightfall.GEv6.OneQuery.qform_compress",
+    "Nightfall.GEv6.OneQuery.compress_isEffect",
+    "Nightfall.GEv6.OneQuery.center_compress",
     "Nightfall.GEv6.OneQuery.push_nonneg",
     "Nightfall.GEv6.OneQuery.push_total",
     "Nightfall.GEv6.OneQuery.push_factor",
