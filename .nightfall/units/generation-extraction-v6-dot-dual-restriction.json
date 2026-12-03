@@ -1,0 +1,13 @@
+{
+  "id": "generation-extraction-v6-dot-dual-restriction",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GERobustTaskRestriction"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.task_evaluation_character_injective",
+    "Nightfall.GEv6.task_evaluation_character_surjective",
+    "Nightfall.GEv6.task_evaluation_character_pullback",
+    "Nightfall.GEv6.robust_task_subspace_entropy"
+  ]
+}
