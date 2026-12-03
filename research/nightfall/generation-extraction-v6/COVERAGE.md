@@ -155,3 +155,7 @@ Focused relation/harmonic run 47046820069 independently inspected: clean source 
 ## Coordinate readout to rank-ball moments
 
 GEReadoutShadow models ordered joint row readouts with their actual pushforward masses. It proves the signed parity moment is the Walsh coefficient of the XOR of the read rows, represents every rank-ball mask by a list of pure rows of the allowed length, and concludes that matching uniform joint readouts forces all required nonzero Walsh moments to vanish. The reverse direction and product-mixture/Wyner support reduction are separate; these are five candidates pending pinned diagnostics.
+
+## Rank-ball moments and readout masses: converse
+
+GEReadoutShadowConverse expands one binary readout indicator at a time via the two signed masses at frequencies u and r XOR u. The row budget is maintained as a bound on the length of the frequency witness plus the number of unread rows. It concludes equivalence between actual joint readout agreement and rank-ball Walsh constraints for normalized laws. The full product-mixture/Wyner connection remains open. All new statements are candidates pending Lean diagnostics and clean replay.

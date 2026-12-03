@@ -384,6 +384,15 @@
     "Nightfall.GEv6.shadowRank_represented_by_rows",
     "Nightfall.GEv6.shadowReadout_moment",
     "Nightfall.GEv6.orderFourUniform_walsh_zero",
-    "Nightfall.GEv6.readout_match_implies_shadowVanish"
+    "Nightfall.GEv6.readout_match_implies_shadowVanish",
+    "Nightfall.GEv6.shadowRank_rows_reach",
+    "Nightfall.GEv6.shadowReadout_cons_eq",
+    "Nightfall.GEv6.shadowSignedMass_nil",
+    "Nightfall.GEv6.shadowSignedMass_zero",
+    "Nightfall.GEv6.shadowSignedMass_cons",
+    "Nightfall.GEv6.shadowSignedMass_match",
+    "Nightfall.GEv6.orderFourUniform_total",
+    "Nightfall.GEv6.shadowVanish_implies_readout_match",
+    "Nightfall.GEv6.readout_match_iff_shadowVanish"
   ]
 }
