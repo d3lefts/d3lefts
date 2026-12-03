@@ -32,6 +32,19 @@
     "Nightfall.GEv6.SupportCommon.common_iff_component_invariant",
     "Nightfall.GEv6.SupportCommon.component_common",
     "Nightfall.GEv6.SupportCommon.common_factors_through_component",
-    "Nightfall.GEv6.SupportCommon.moves_preserve_component"
+    "Nightfall.GEv6.SupportCommon.moves_preserve_component",
+    "Nightfall.GEv6.CompressedCenter.gens_subset_block",
+    "Nightfall.GEv6.CompressedCenter.genAlg_le_block",
+    "Nightfall.GEv6.CompressedCenter.unit_mul_unit",
+    "Nightfall.GEv6.CompressedCenter.matrix_decomp",
+    "Nightfall.GEv6.CompressedCenter.compress_siteProj",
+    "Nightfall.GEv6.CompressedCenter.diag_indT_mem",
+    "Nightfall.GEv6.CompressedCenter.unit_diag_mem",
+    "Nightfall.GEv6.CompressedCenter.unit_edge_mem",
+    "Nightfall.GEv6.CompressedCenter.unit_reach_mem",
+    "Nightfall.GEv6.CompressedCenter.block_le_genAlg",
+    "Nightfall.GEv6.CompressedCenter.genAlg_eq_block",
+    "Nightfall.GEv6.CompressedCenter.commutes_block_iff",
+    "Nightfall.GEv6.CompressedCenter.center_genAlg_iff"
   ]
 }

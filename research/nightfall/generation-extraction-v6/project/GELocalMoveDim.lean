@@ -74,9 +74,11 @@ theorem component_count (C : Submodule (ZMod 2) (Word n)) (k : ℕ) :
         rw [e]
         exact C.add_mem (lowSpan_le C k h) hxC
     rw [hset, component_card x, card_filter_mem_eq_pow]
-  rw [← card_codeSet_eq_pow, Finset.card_eq_sum_card_image (label C k) (codeSet C),
-    Finset.sum_congr rfl hfib, Finset.sum_const, smul_eq_mul]
+  have hsum := Finset.card_eq_sum_card_image (label C k) (codeSet C)
+  rw [Finset.sum_congr rfl hfib, Finset.sum_const, smul_eq_mul, card_codeSet_eq_pow] at hsum
+  exact hsum.symm
 
+open Classical in
 /-- Equivalently `#components = 2^{r - A_k}`. -/
 theorem component_count_eq_pow_sub (C : Submodule (ZMod 2) (Word n)) (k : ℕ) :
     ((codeSet C).image (label C k)).card =
@@ -84,6 +86,6 @@ theorem component_count_eq_pow_sub (C : Submodule (ZMod 2) (Word n)) (k : ℕ) :
   have h := component_count C k
   have hle := finrank_lowSpan_le C k
   rw [← Nat.sub_add_cancel hle, pow_add] at h
-  exact Nat.eq_of_mul_eq_mul_right (pow_pos (by norm_num) _) h
+  exact Nat.eq_of_mul_eq_mul_right (pow_pos (by norm_num : (0 : ℕ) < 2) _) h
 
 end Nightfall.GEv6.LocalMove

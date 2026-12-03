@@ -43,8 +43,10 @@ theorem reach_mem {x y : ∀ i, A i} (hx : x ∈ Ω)
   | tail _ hbc _ => exact hbc.2.1
 
 theorem reach_symm {x y : ∀ i, A i} (h : Relation.ReflTransGen (Edge Ω k) x y) :
-    Relation.ReflTransGen (Edge Ω k) y x :=
-  Relation.ReflTransGen.symmetric (by intro a b hab; exact edge_symm hab) h
+    Relation.ReflTransGen (Edge Ω k) y x := by
+  induction h with
+  | refl => exact Relation.ReflTransGen.refl
+  | tail _ hbc ih => exact Relation.ReflTransGen.head (edge_symm hbc) ih
 
 /-- Two points of `Ω` agreeing off a set `S` with `|S| ≤ k` are joined by one edge. -/
 theorem edge_of_agree {S : Finset ι} (hS : S.card ≤ k) {x y : ∀ i, A i}
