@@ -227,4 +227,17 @@ theorem orderFour_locality5_wyner_optimum :
     orderFour_locality5_wyner_lower_of_subspace locality5TestSpace
       locality5_test_space_xor locality5_test_space_in_ball locality5_test_space_card⟩
 
+/-- The infimum is attained and equals exactly fourteen bits (in nats). -/
+theorem orderFour_locality5_wyner_infimum :
+    sInf {v : ℝ | ∃ p : (OrderFourCoord → Bool) → ℝ,
+      (∀ w, 0 ≤ p w) ∧ (∑ w, p w = 1) ∧ orderFourAmbientMatch 5 p ∧ wynerCI p = v}
+      = 14 * Real.log 2 := by
+  have hmin : IsLeast {v : ℝ | ∃ p : (OrderFourCoord → Bool) → ℝ,
+      (∀ w, 0 ≤ p w) ∧ (∑ w, p w = 1) ∧ orderFourAmbientMatch 5 p ∧ wynerCI p = v}
+      (14 * Real.log 2) := by
+    refine ⟨orderFour_locality5_wyner_optimum.1, ?_⟩
+    rintro v ⟨p, hp, h1, hm, rfl⟩
+    exact orderFour_locality5_wyner_optimum.2 p hp h1 hm
+  exact hmin.csInf_eq
+
 end Nightfall.GEv6
