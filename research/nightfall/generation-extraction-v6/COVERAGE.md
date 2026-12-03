@@ -108,3 +108,5 @@ Run 81 completed fresh uncached kernel replay and axiom audit for all 126 declar
 - Run 87 failed before elaboration: the source resolver could not locate `T2UniformParseval`. Vendored unchanged `T2UniformParseval.lean` and `AllOrderQuantumPath.lean` from `research/nightfall/all-order-tensor-physical-20261125/src/` at commit `55a3ba90e892d9a49141b62b778795a14d2e4029`. This fixes source closure, not proof errors.
 
 - `GERelationChannel`: exact feasible channel model, marginal positivity, Gibbs inequality, KL splitting and matching primal/dual attainment of channel information (nats). Source candidate pending replay. This closes the mathematical formulation gap between the center objective and actual mutual-information minimization; zero input atoms are handled by restriction to positive support.
+
+- `GEQuantumAttainment`: normalized Fourier measurement and normalized signed slice state, exact correct-outcome probability m/N, pointwise in the task secret. Source candidate pending replay; actual reversible gate synthesis and arbitrary PSD-effect square-root bridge remain separate.

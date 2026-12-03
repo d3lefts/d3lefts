@@ -233,6 +233,11 @@
     "Nightfall.GEv6.relation_row_kl_split",
     "Nightfall.GEv6.channel_information_lower",
     "Nightfall.GEv6.reciprocal_information_exact",
-    "Nightfall.GEv6.finite_relation_channel_attainment"
+    "Nightfall.GEv6.finite_relation_channel_attainment",
+    "Nightfall.GEv6.normalized_fourier_measurement",
+    "Nightfall.GEv6.slice_state_normalized",
+    "Nightfall.GEv6.slice_fourier_correct_amplitude",
+    "Nightfall.GEv6.slice_fourier_correct_probability",
+    "Nightfall.GEv6.quantum_slice_attainment"
   ]
 }
