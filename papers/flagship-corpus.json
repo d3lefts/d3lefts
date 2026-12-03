@@ -1,0 +1,154 @@
+{
+  "schema": "nightfall.flagship-corpus.v1",
+  "version": "2026-12-02-v1",
+  "authority": "Owner directive, Zenodo community screen recording 2026-12-02 (13 records), prior repository metadata",
+  "community": "https://zenodo.org/communities/nightfall-research/records",
+  "record_count": 13,
+  "preprint_count": 12,
+  "proposal_count": 1,
+  "records": [
+    {
+      "id": "wyner",
+      "title": "Dimension-Free Classical Simulation Under Correlated Inputs: Wyner Common-Information Bounds and Query-Local Representations",
+      "type": "preprint",
+      "date": "2026-11-24",
+      "url": "https://doi.org/10.5281/zenodo.24511398",
+      "anchor": "papers/zenodo/flagship/manifest.json",
+      "role": "Latent generation and representation-dependent simulation cost",
+      "source_scope": "Anchor only; archived manuscript version and exact theorem coverage require reconciliation."
+    },
+    {
+      "id": "quadratic",
+      "title": "Quadratic Influence Beyond the Boolean Cube: A Bias-Free, Exponent-Two Bound on Product Probability Spaces",
+      "type": "preprint",
+      "date": "2026-11-24",
+      "url": "https://doi.org/10.5281/zenodo.24516569",
+      "anchor": "research/nightfall/publications/q2-product-influence-20261115/README.md",
+      "role": "Quantitative local influence and approximation",
+      "source_scope": "Anchor only; archived manuscript version and exact theorem coverage require reconciliation."
+    },
+    {
+      "id": "real-phase",
+      "title": "Adaptivity, Continuity, and the Exact Limits of Real Phase Retrieval",
+      "type": "preprint",
+      "date": "2026-11-25",
+      "url": null,
+      "anchor": "research/nightfall/continuous-causal-phase-20261122/README.md",
+      "role": "Topological obstruction under causal regularity",
+      "source_scope": "Anchor only; archived manuscript version and exact theorem coverage require reconciliation."
+    },
+    {
+      "id": "finite-phase",
+      "title": "Exact Adaptive Phase Retrieval Over Finite Fields: Rank–Phase Decomposition and Optimal Query Packing",
+      "type": "preprint",
+      "date": "2026-11-25",
+      "url": null,
+      "anchor": "research/nightfall/rank-phase-local-certificate-20261125/README.md",
+      "role": "Rank versus residual phase and packing",
+      "source_scope": "Anchor only; archived manuscript version and exact theorem coverage require reconciliation."
+    },
+    {
+      "id": "fiber",
+      "title": "Beyond Common Information: Classical Simulation of Quantum Queries via Additive Fiber Multiplicity",
+      "type": "preprint",
+      "date": "2026-11-25",
+      "url": null,
+      "anchor": "research/nightfall/paper-v-born-local-certificate-20261125/README.md",
+      "role": "Additive collisions and representation-sensitive query complexity",
+      "source_scope": "Anchor only; archived manuscript version and exact theorem coverage require reconciliation."
+    },
+    {
+      "id": "staged",
+      "title": "Staged Wyner Simulation and Tensor-Code Representation Obstructions",
+      "type": "preprint",
+      "date": "2026-11-25",
+      "url": null,
+      "anchor": "research/nightfall/paper-vi-publication-20261125/README.md",
+      "role": "Tensor obstruction and staged generation",
+      "source_scope": "Anchor only; archived manuscript version and exact theorem coverage require reconciliation."
+    },
+    {
+      "id": "architecture",
+      "title": "An Architecture of Knowing: Fundamental Limits of Observation, Representation, and Adaptive Decisions (display title abbreviated in recording)",
+      "type": "proposal",
+      "date": "2026-11-25",
+      "url": null,
+      "anchor": null,
+      "role": "Program-level organization; not a theorem or preprint",
+      "source_scope": "Anchor only; archived manuscript version and exact theorem coverage require reconciliation."
+    },
+    {
+      "id": "asr",
+      "title": "Localized Structural Information and Adaptive Spectral Restoration",
+      "type": "preprint",
+      "date": "2026-11-30",
+      "url": null,
+      "anchor": "research/nightfall/2026-11-task-distinction-engineering/ADAPTIVE_SPECTRAL_RESTORATION_V4.md",
+      "role": "Dual support rank, paid restoration, influence",
+      "source_scope": "Anchor only; archived manuscript version and exact theorem coverage require reconciliation."
+    },
+    {
+      "id": "shuffle",
+      "title": "Exact Forcing Thresholds for Consecutive Four- and Five-Shuffles in Permutations (subtitle truncated in recording)",
+      "type": "preprint",
+      "date": "2026-12-01",
+      "url": null,
+      "anchor": "research/nightfall/2026-11-four-shuffle/README.md",
+      "role": "Finite obstruction graphs and multiscale forcing",
+      "source_scope": "Anchor only; archived manuscript version and exact theorem coverage require reconciliation."
+    },
+    {
+      "id": "tensor",
+      "title": "Nonadaptive Classical Simulation of Tensor-Character Oracles via Nullity Spectral Projection",
+      "type": "preprint",
+      "date": "2026-12-01",
+      "url": null,
+      "anchor": "research/nightfall/all-order-tensor-physical-20261125/README.md",
+      "role": "Primitive-support projection and spectral redundancy",
+      "source_scope": "Anchor only; archived manuscript version and exact theorem coverage require reconciliation."
+    },
+    {
+      "id": "causal",
+      "title": "Causal Observation under Correlated Inputs: Shared Information, Influence and Feedback",
+      "type": "preprint",
+      "date": "2026-12-01",
+      "url": null,
+      "anchor": "https://github.com/d3lefts/d3lefts/tree/formalize/causal-observation-v1",
+      "role": "History-dependent observation and shared budgets",
+      "source_scope": "Anchor only; archived manuscript version and exact theorem coverage require reconciliation."
+    },
+    {
+      "id": "csp",
+      "title": "Causal Spectral Projection: Spectral Geometry, Equilibrium Dynamics, and Quantum Geometric Fluctuations",
+      "type": "preprint",
+      "date": "2026-12-01",
+      "url": null,
+      "anchor": "research/nightfall/2026-11-26-csp-curvature-observability/README.md",
+      "role": "Incidence nullspaces, spectral curvature probes and physical scope",
+      "source_scope": "Anchor only; archived manuscript version and exact theorem coverage require reconciliation."
+    },
+    {
+      "id": "gbc",
+      "title": "Geometry Before Coherence: Sharp Reconstruction Thresholds, Decoherence Transitions, and Spectral Prices in Tensor-Code States",
+      "type": "preprint",
+      "date": "2026-12-01",
+      "url": null,
+      "anchor": "research/nightfall/geometry-before-coherence/manuscript/Geometry_Before_Coherence_v4.1.tex",
+      "role": "Geometry, phase, mixed-state reconstruction and spectral price",
+      "source_scope": "Anchor only; archived manuscript version and exact theorem coverage require reconciliation."
+    }
+  ],
+  "working_synthesis": {
+    "title": "Generation and Extraction",
+    "status": "Developing synthesis; not counted among the 13 published records",
+    "anchor": "research/nightfall/observation-unification/manuscript/observation_cost_correlated_sources.tex",
+    "scope": "Repository source is an older related draft, not the current manuscript bytes."
+  },
+  "rules": [
+    "This corpus supersedes historical single-flagship selection and seven-paper roster as a current research scope, not their historical claims or receipts.",
+    "Do not infer current publication DOI, version, theorem validity, independent review, Lean or E2E coverage from inclusion. Unknown individual record links remain null.",
+    "Read exact manuscripts and actual model definitions before theorem transfer. Do not treat reference anchors as full manuscript copies.",
+    "Do not reopen completed certification work from old roster. Preserve original numbering within historical receipts."
+  ],
+  "synthesis": "research/nightfall/FLAGSHIP_UNIFICATION_20261202.md"
+}
