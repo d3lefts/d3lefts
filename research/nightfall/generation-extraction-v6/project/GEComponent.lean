@@ -71,7 +71,11 @@ theorem entropy_coarsening (c : X → K) (p : X → ℝ) (hp : ∀ x, 0 ≤ p x)
     intro x _
     simp only [apply_ite negMulLog, negMulLog_zero]
     simp
-  rw [← hsum, ← Finset.sum_add_distrib]
+  rw [← hsum]
+  change (∑ k : K, ∑ x : X, negMulLog (if c x = k then p x else 0)) =
+    (∑ k : K, negMulLog (sliceMass c p k)) +
+      ∑ k : K, sliceMass c p k * entropy (conditionalMass c p k)
+  rw [← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl (fun k _ => hrow k)
 
 /-- The conditional expectations disintegrate any finite weighted sum. -/

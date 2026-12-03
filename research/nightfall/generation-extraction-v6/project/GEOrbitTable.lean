@@ -81,7 +81,8 @@ theorem orbit_table_star_margin :
 def starSpec : List (ℕ × ℚ) :=
   [(1,23/1),(6,2702/121),(24,4618/121),(300,30/121),(384,1252/121),(386,784/121),(406,144/11),(1643,202/121),(1656,1160/121),(1713,52/121),(5737,200/121)]
 
-theorem star_spec_total : (starSpec.map Prod.snd).sum = 127 := by decide
+theorem star_spec_total : (starSpec.map Prod.snd).sum = 127 := by
+  norm_num [starSpec, List.sum_cons]
 
 theorem orbit_table_tight_size :
     ((orbitRows.filter fun r => decide (r.rep ∈ tightOrbits)).map OrbitRow.size).sum =
@@ -103,6 +104,8 @@ def tensorRankBall : ℕ → Finset ℕ
   | k+1 => tensorRankBall k ∪
       ((tensorRankBall k).product pureMasks).image (fun p => p.1 ^^^ p.2)
 
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 10000000 in
 theorem pure_mask_count : pureMasks.card = 81 := by decide
 
 theorem rank_ball_step_mono (k : ℕ) : tensorRankBall k ⊆ tensorRankBall (k+1) := by

@@ -31,7 +31,7 @@ theorem posterior_centered (p f : X → ℝ) (hm : mass p ≠ 0) :
   unfold mean
   simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul]
   change (∑ x, p x * f x) - mass p * ((∑ x, p x * f x) / mass p) = 0
-  field_simp
+  field_simp <;> ring
 
 theorem posterior_mean_optimal (p f : X → ℝ) (a : ℝ)
     (hp : ∀ x, 0 ≤ p x) (hm : mass p ≠ 0) :
