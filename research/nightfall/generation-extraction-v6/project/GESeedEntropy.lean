@@ -1,0 +1,131 @@
+import GEQuotientPayment
+import GECompressedCenter
+
+/-! §8.1 seed entropy. A seed deterministically fixes its initial state.
+Free conditional randomness selects a terminal state in its reachable class.
+The reachability relation models finite paths, not bounded runtime. -/
+namespace Nightfall.GEv6.SeedEntropy
+open Finset Nightfall.GEv6
+
+section Generic
+variable {X K T : Type*} [Fintype X] [Fintype K] [Fintype T] [DecidableEq K]
+
+/-- The component of the initial state determines the component of every
+positive-probability terminal state; thus its entropy is charged to the seed. -/
+theorem seed_entropy_lower (c : X → K) (init : T → X)
+    (w : T → ℝ) (Q : T → X → ℝ)
+    (hw : ∀ t, 0 ≤ w t) (hQ : ∀ t, ∑ x, Q t x = 1)
+    (hs : ∀ t x, w t * Q t x ≠ 0 → c x = c (init t)) :
+    entropy (sliceMass c (mixture w Q)) ≤ entropy w := by
+  rw [common_component_law c (c ∘ init) w Q hQ hs]
+  exact deterministic_entropy_drop (c ∘ init) w hw
+
+/-- Conditional laws on the actual nonempty positive-mass fibers, and
+their mixture reconstructs the target law pointwise. -/
+theorem component_seed_mixture (c : X → K) (p : X → ℝ)
+    (hp : ∀ x, 0 ≤ p x) :
+    mixture (sliceMass c p) (conditionalMass c p) = p := by
+  classical
+  funext x
+  unfold mixture
+  simp_rw [slice_times_conditional c p hp]
+  rw [Finset.sum_eq_single (c x)]
+  · simp
+  · intro k _ hk
+    simp [Ne.symm hk]
+  · simp
+
+/-- Every component mass is positive when each state has positive mass
+and the label map is onto its actual component set. -/
+theorem component_seed_positive (c : X → K) (hc : Function.Surjective c)
+    (p : X → ℝ) (hp : ∀ x, 0 < p x) (k : K) :
+    0 < sliceMass c p k := by
+  classical
+  obtain ⟨x,hx⟩ := hc k
+  have hle : (if c x = k then p x else 0) ≤ sliceMass c p k := by
+    unfold sliceMass
+    exact Finset.single_le_sum (fun y _ => by split <;> simp_all [le_of_lt (hp y)])
+      (mem_univ x)
+  rw [if_pos hx] at hle
+  exact (hp x).trans_le hle
+
+/-- Exact attainment with a deterministic representative per component,
+fresh conditional randomness, and a reachable target. -/
+theorem component_seed_attains (c : X → K) (hc : Function.Surjective c)
+    (R : X → X → Prop) (hR : ∀ x y, R x y ↔ c x = c y)
+    (p : X → ℝ) (hp : ∀ x, 0 < p x) (hp1 : ∑ x, p x = 1) :
+    ∃ init : K → X, ∃ w : K → ℝ, ∃ Q : K → X → ℝ,
+      (∀ k, 0 ≤ w k) ∧ (∑ k, w k = 1) ∧
+      (∀ k x, 0 ≤ Q k x) ∧ (∀ k, ∑ x, Q k x = 1) ∧
+      mixture w Q = p ∧
+      (∀ k x, w k * Q k x ≠ 0 → R (init k) x) ∧
+      entropy w = entropy (sliceMass c p) := by
+  classical
+  let init : K → X := fun k => Classical.choose (hc k)
+  have hi (k : K) : c (init k) = k := Classical.choose_spec (hc k)
+  let w := sliceMass c p
+  let Q := conditionalMass c p
+  have hw (k : K) : 0 < w k := component_seed_positive c hc p hp k
+  have hmix : mixture w Q = p := component_seed_mixture c p (fun x => (hp x).le)
+  have hQ1 (k : K) : ∑ x, Q k x = 1 := conditional_total c p k (hw k).ne'
+  have hw1 : ∑ k, w k = 1 := by
+    have h : (∑ x, mixture w Q x) = ∑ k, w k := by
+      unfold mixture
+      rw [Finset.sum_comm]
+      simp_rw [← Finset.mul_sum,hQ1,mul_one]
+    rw [hmix,hp1] at h
+    exact h.symm
+  refine ⟨init,w,Q,fun k => (hw k).le,hw1,?_,hQ1,hmix,?_,rfl⟩
+  · intro k x
+    unfold Q conditionalMass
+    exact div_nonneg (by split <;> simp_all [le_of_lt (hp x)]) (hw k).le
+  · intro k x h
+    apply (hR _ _).2
+    rw [hi]
+    by_contra hn
+    have hne : c x ≠ k := Ne.symm hn
+    apply h
+    simp [Q,conditionalMass,hne]
+
+end Generic
+
+section Actual
+open Nightfall.GEv6.CompressedCenter Nightfall.GEv6.SupportCommon
+variable {ι : Type*} [Fintype ι] [DecidableEq ι] {A : ι → Type*}
+  [∀ i, Fintype (A i)] [∀ i, DecidableEq (A i)]
+variable (Ω : Finset (∀ i, A i)) (k : ℕ)
+
+noncomputable def componentFinset (a : Pt Ω) : Finset (Pt Ω) := by
+  classical
+  exact univ.filter (fun b => Reach Ω k a b)
+
+theorem componentFinset_eq_iff (a b : Pt Ω) :
+    componentFinset Ω k a = componentFinset Ω k b ↔ Reach Ω k a b := by
+  classical
+  constructor
+  · intro h
+    have hb : b ∈ componentFinset Ω k b := by
+      simp [componentFinset,show Reach Ω k b b from Relation.ReflTransGen.refl]
+    rw [← h] at hb
+    exact (Finset.mem_filter.mp hb).2
+  · intro h
+    ext z
+    simp only [componentFinset,Finset.mem_filter,Finset.mem_univ,true_and]
+    exact ⟨fun hz => (SupportCommon.reach_symm h).trans hz,fun hz => h.trans hz⟩
+
+abbrev Component := Set.range (componentFinset Ω k)
+
+noncomputable def componentMap (a : Pt Ω) : Component Ω k :=
+  ⟨componentFinset Ω k a,⟨a,rfl⟩⟩
+
+theorem componentMap_surjective : Function.Surjective (componentMap Ω k) := by
+  rintro ⟨s,⟨a,ha⟩⟩
+  exact ⟨a,Subtype.ext ha⟩
+
+theorem reach_iff_componentMap (a b : Pt Ω) :
+    Reach Ω k a b ↔ componentMap Ω k a = componentMap Ω k b := by
+  rw [← componentFinset_eq_iff Ω k a b]
+  exact ⟨Subtype.ext,fun h => congrArg Subtype.val h⟩
+
+end Actual
+end Nightfall.GEv6.SeedEntropy
