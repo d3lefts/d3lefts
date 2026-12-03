@@ -393,6 +393,13 @@
     "Nightfall.GEv6.shadowSignedMass_match",
     "Nightfall.GEv6.orderFourUniform_total",
     "Nightfall.GEv6.shadowVanish_implies_readout_match",
-    "Nightfall.GEv6.readout_match_iff_shadowVanish"
+    "Nightfall.GEv6.readout_match_iff_shadowVanish",
+    "Nightfall.GEv6.positive_product_latent_support",
+    "Nightfall.GEv6.product_latent_positive_unique",
+    "Nightfall.GEv6.product_latent_entropy_zero",
+    "Nightfall.GEv6.wyner_eq_entropy_of_no_single_flip",
+    "Nightfall.GEv6.positive_word_even_of_zero_odd_readout",
+    "Nightfall.GEv6.zero_odd_readouts_no_single_flip",
+    "Nightfall.GEv6.wyner_eq_entropy_of_zero_odd_readouts"
   ]
 }
