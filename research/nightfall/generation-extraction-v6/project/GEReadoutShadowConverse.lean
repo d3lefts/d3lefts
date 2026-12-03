@@ -70,7 +70,7 @@ theorem shadowSignedMass_cons (p : Mask16 → ℝ) (u r : Mask16) (rs : List Mas
   rw [Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro x _
-  rw [shadowReadout_cons_eq, maskWalshSign_xor, Int.cast_mul]
+  simp only [shadowReadout_cons_eq, maskWalshSign_xor, Int.cast_mul]
   by_cases ht : shadowReadout rs x = fun i => w i.succ
   · cases hp : maskParity r x <;> cases hw : w 0 <;>
       simp [ht, maskWalshSign, hp, hw] <;> ring
