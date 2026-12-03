@@ -1,3 +1,5 @@
+import GEHarmonic
+import GEOrbitTable
 import GEComponent
 import GEBellman
 import GECommon

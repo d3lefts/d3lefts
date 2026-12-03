@@ -38,3 +38,6 @@ GEComponent formalizes finite deterministic entropy coarsening and the fixed-gen
 
 ## Diagnostic runner reconciliation
 Runs 63 and 64 failed in import preflight (GEMain -> Route1WynerGeneral) before any Lean elaboration. The diagnostic runner now uses the same canonical source resolution as the kernel receipt runner, with staged module paths and absolute pinned external paths. The certification runner and compiler lock are unchanged. This branch-only correction is not a successful receipt.
+
+## Harmonic and shadow source checkpoint
+GEHarmonic implements the weighted complex Cauchy–Schwarz harmonic-overlap inequality, permutation-pair sum, Hermitian row-energy bound, selected-frequency variance-energy bound and abstract entropy-round budget. Quantum state compression, effect row bound, Parseval and quotient entropy scheduler remain needed for full 4.1–4.2. GEOrbitTable provides the exact fixed primal/dual/F* sign and count arithmetic from an independently regenerated integer orbit table, plus the tensor-mask rank-ball definitions. Table realization and exhaustive subspace exclusion remain kernel proof gates; see ORBIT_TABLE.md. These are candidate source declarations, not a receipt.
