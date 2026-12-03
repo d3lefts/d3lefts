@@ -1,3 +1,4 @@
+import GERelationChannel
 import GEEntropyPayment
 import GEOneQueryFourier
 import GETightExclusion

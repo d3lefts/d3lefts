@@ -224,6 +224,15 @@
     "Nightfall.GEv6.one_query_fourier_expansion",
     "Nightfall.GEv6.polynomial_mean",
     "Nightfall.GEv6.polynomial_variance",
-    "Nightfall.GEv6.one_query_variance_bound"
+    "Nightfall.GEv6.one_query_variance_bound",
+    "Nightfall.GEv6.channel_marginal_law",
+    "Nightfall.GEv6.channel_marginal_positive",
+    "Nightfall.GEv6.channel_neighborhood_positive",
+    "Nightfall.GEv6.rowKL_nonnegative",
+    "Nightfall.GEv6.reciprocal_is_channel",
+    "Nightfall.GEv6.relation_row_kl_split",
+    "Nightfall.GEv6.channel_information_lower",
+    "Nightfall.GEv6.reciprocal_information_exact",
+    "Nightfall.GEv6.finite_relation_channel_attainment"
   ]
 }
