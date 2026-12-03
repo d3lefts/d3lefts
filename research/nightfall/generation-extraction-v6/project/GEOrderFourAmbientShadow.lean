@@ -42,14 +42,23 @@ def orderFourAmbientMatch (k : ℕ) (p : (OrderFourCoord → Bool) → ℝ) : Pr
         codeAmbientEvent (orderFourCodePush orderFourUniformLaw)
           (fun w => E (ambientCoordinateReadout is w))
 
+private theorem codeAmbientEvent_oddParity
+    (p : (OrderFourCoord → Bool) → ℝ) (i j l : OrderFourCoord) :
+    codeAmbientEvent p (fun w => ((w i ^^ w j) ^^ w l) = true) =
+      oddParityReadoutMass p i j l := by
+  unfold codeAmbientEvent oddParityReadoutMass
+  apply Finset.sum_congr rfl
+  intro w _
+  by_cases h : ((w i ^^ w j) ^^ w l) = true
+  · simp only [if_pos h]
+  · simp only [if_neg h]
+
 theorem orderFour_axis_odd_reference_zero (i : OrderFourCoord) (a : Fin 4)
     (hd : orderFourDigit i a = 2) :
     oddParityReadoutMass (orderFourCodePush orderFourUniformLaw)
       i (orderFourLower i a 1) (orderFourLower i a 2) = 0 := by
   classical
-  change codeAmbientEvent (orderFourCodePush orderFourUniformLaw)
-    (fun w => ((w i ^^ w (orderFourLower i a 1)) ^^ w (orderFourLower i a 2)) = true) = 0
-  rw [code_push_event]
+  rw [← codeAmbientEvent_oddParity, code_push_event]
   apply Finset.sum_eq_zero
   intro x _
   rw [orderFour_axis_codeword x i a hd]
@@ -62,9 +71,11 @@ theorem orderFour_ambient_match_axis_zero (k : ℕ) (p : (OrderFourCoord → Boo
     oddParityReadoutMass p i (orderFourLower i a 1) (orderFourLower i a 2) = 0 := by
   have he := hmatch [i, orderFourLower i a 1, orderFourLower i a 2] hk
     (fun w => ((w 0 ^^ w 1) ^^ w 2) = true)
-  change oddParityReadoutMass p i (orderFourLower i a 1) (orderFourLower i a 2) =
-    oddParityReadoutMass (orderFourCodePush orderFourUniformLaw)
-      i (orderFourLower i a 1) (orderFourLower i a 2) at he
+  change codeAmbientEvent p
+    (fun w => ((w i ^^ w (orderFourLower i a 1)) ^^ w (orderFourLower i a 2)) = true) =
+    codeAmbientEvent (orderFourCodePush orderFourUniformLaw)
+    (fun w => ((w i ^^ w (orderFourLower i a 1)) ^^ w (orderFourLower i a 2)) = true) at he
+  simp only [codeAmbientEvent_oddParity] at he
   exact he.trans (orderFour_axis_odd_reference_zero i a hd)
 
 theorem pure_rows_from_orderFour_coordinates (rs : List Mask16)
