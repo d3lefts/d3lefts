@@ -264,6 +264,17 @@
       "dependencies": [
         "rank_ball_duality_20261202"
       ]
+    },
+    {
+      "id": "nonlinear_shadow_frontier_20261202",
+      "claim": "Exact order-four shadow maximum atoms at k=3,4,5 are 123/60160,43/257024,1/16384. Maximum tensor-rank-distance-five code size is four; locality-four unrestricted point mass strictly exceeds all convex mixtures of individually admissible uniform affine shadows.",
+      "source": "research/nightfall/2026-12-02-nonlinear-shadow-frontier/README.md",
+      "certificate": "Exact rational primal/dual integer Walsh certificates plus exhaustive clique exclusion; author-side replay matches archived receipt.",
+      "limit": "Min-entropy separation only, not Shannon-entropy optimum or optimized mixed-representation theorem; external distance-five priority unresolved, non-author review pending.",
+      "status": "author_analytic_candidate",
+      "dependencies": [
+        "task_relative_rank_ball_duality_20261202"
+      ]
     }
   ],
   "transfers": [
