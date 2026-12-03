@@ -327,6 +327,10 @@
     "Nightfall.GEv6.star_strict_checked",
     "Nightfall.GEv6.concrete_collision_tight",
     "Nightfall.GEv6.shadow3_saturation_tight",
-    "Nightfall.GEv6.shadow3_no_seven"
+    "Nightfall.GEv6.shadow3_no_seven",
+    "Nightfall.GEv6.order_four_shadow3_entropy_bits",
+    "Nightfall.GEv6.order_four_shadow4_entropy_bits",
+    "Nightfall.GEv6.order_four_shadow3_entropy_equality_collision",
+    "Nightfall.GEv6.order_four_shadow3_entropy_equality_tight"
   ]
 }

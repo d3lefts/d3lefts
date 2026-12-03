@@ -140,3 +140,7 @@ GEConcreteShadow implements the binary mask sign character orthogonality (includ
 
 ## Locality-three linear-shadow closure
 GEShadowLinear connects the actual rank-ball avoidance problem to the actual Walsh collision certificate and the exhaustive tight-set exclusion. For an arbitrary XOR-space H, construct the inverse Walsh law of its indicator, prove nonnegativity by sign-flip cancellation, normalization, exact Walsh indicator, and collision mass |H|/65536. Rank-ball avoidance implies moment vanishing. The arbitrary-law collision bound forces |H|≤128; saturation against the realized star certificate forces all nonzero frequencies into the six tight orbits. The previously implemented exhaustive proof then yields `shadow3_no_seven`: |H|<128. This is an unconditional rank-ball avoidance endpoint modulo its imported proofs, not a bound with an assumed tight support. All new declarations are source candidates awaiting the pinned compiler, and the dimension/cardinality bridge and six-dimensional witness closure remain to be linked.
+
+## Concrete Shannon entropy endpoints
+
+GEConcreteShadowEntropy converts both arbitrary-law collision caps to Shannon bounds in bits. Exact nine-bit Shannon saturation implies collision saturation by strict logarithmic monotonicity, and uses GEShadowLinear to force all nonzero supported frequencies into the six tight orbits. Four named source candidates; no fresh receipt claimed. Coordinate-shadow feasibility is a separate bridge.
