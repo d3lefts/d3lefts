@@ -170,3 +170,7 @@ The public index excludes the Xi/critical-line and prime-frequency programs. Alr
 Human research leadership: **Devin J. Wright**. Mathematical/engineering assistance across project files: GPT-6, ChatGPT Work, Claude and other credited collaborators. External authors' published theorems and foundational methods are credited in the respective manuscripts. Formal external peer-review and source-priority checks are pending.
 
 **Publication note:** Selected source documents have been committed to this GitHub tree. The master reproducibility ZIP is preserved separately; a complete byte-for-byte mirror of every binary artifact should be checked against the original SHA-256 inventory before being declared complete.
+
+## External research reconciliation — 2 December 2026
+
+- [Hodge four-plus-two residual](external-methods/hodge-four-plus-two-residual-20261202/README.md): upstream PR #282 merged; exact existential scope and provenance recorded, not independently replayed. Transfer methods are hypothesis-gated, not NIGHTFALL theorems.

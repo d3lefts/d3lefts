@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-11-30_v0.7",
+  "version": "2026-12-02_v0.8",
   "owner": "Devin J. Wright / NIGHTFALL",
   "research_status": "portfolio synthesis; no world-original general law certified",
   "claims": [
@@ -275,6 +275,22 @@
       "dependencies": [
         "task_relative_rank_ball_duality_20261202"
       ]
+    },
+    {
+      "id": "external_hodge_four_plus_two_20261202",
+      "domain": "algebraic_geometry_formal_methods",
+      "claim": "External four-plus-two residual instance: existential sextic certificate via norm-contact/de Rham nonemptiness, complementary-prime p-curvature rigidity, and unconditional twisted-connection specialization",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/hodge-four-plus-two-residual-20261202/README.md",
+      "certificate": "Upstream PR #282 description reports Lean 4.36 protected theorem Submission.certificate, axioms [propext, Quot.sound, Classical.choice], 20 shared Cech-De Rham library modules, 57 leanchecker replays, and a 4h21m16s successful proposal check; NIGHTFALL has not replayed it.",
+      "limit": "Existential result only; no explicit witness.json. Upstream PR #282 merged 2026-12-02T00:24:50Z, as independently inspected in the GitHub PR metadata. NIGHTFALL has not independently replayed the proof. No NIGHTFALL theorem transfer or novelty claim.",
+      "representation": "44-parameter involution-even sextic family and 48-dimensional (32+16) rational-realization symbol frame",
+      "mechanism": "Norm-contact/Gysin nonemptiness plus complementary split/inert prime p-curvature dichotomy",
+      "operator": "Opposing strict-growth actions at p=1 mod 6 and q=5 mod 6; twisted parameter connection for pole-removal specialization",
+      "next_test": "Recover immutable upstream PR head and receipt, replay exact Lean closure, then independently check the 32+16 split/inert incidence action over finite fields.",
+      "operational_status": "ingested_no_replay_requested",
+      "upstream_head": "b15a589a14c24debf843eb8e6e4b7cc0fb7a95cd",
+      "upstream_merge": "https://github.com/hodge-computer/sextics/commit/c06383ff72df958f427adf51597c4dd57e9a3f17"
     }
   ],
   "transfers": [
@@ -431,6 +447,34 @@
       "operator": "strict_margin_limit_transfer",
       "relation": "case_study_not_logical_implication",
       "test": "Transfer a lower-semicontinuous residual cost rather than discrete feasibility; verify common subsequence and strict slack."
+    },
+    {
+      "from": "external_hodge_four_plus_two_20261202",
+      "to": "thesis",
+      "operator": "complementary_prime_invariant_subspace_rigidity",
+      "relation": "case_study_not_logical_implication",
+      "test": "Only attempt transfer after constructing a NIGHTFALL-specific integral model, stable submodule, compatible good reductions, exact rank preservation, and two opposing strict-growth operators; explicitly test counterexamples."
+    },
+    {
+      "from": "external_hodge_four_plus_two_20261202",
+      "to": "thesis",
+      "operator": "twisted_connection_pole_removal_specialization",
+      "relation": "case_study_not_logical_implication",
+      "test": "Require a parameterized operator identity, cleared polynomial equation, finite denominator vanishing order, commuting connection preserving the regular local subring, and nonzero factorial."
+    },
+    {
+      "from": "external_hodge_four_plus_two_20261202",
+      "to": "thesis",
+      "operator": "finite_cover_support_purity_kunneth",
+      "relation": "case_study_not_logical_implication",
+      "test": "Require a NIGHTFALL-specific scheme/model, finite affine cover, regular-sequence and characteristic hypotheses, supported-cohomology maps, and independently checked Kunneth/pushforward construction."
+    },
+    {
+      "from": "external_hodge_four_plus_two_20261202",
+      "to": "thesis",
+      "operator": "norm_contact_gysin_nonemptiness",
+      "relation": "case_study_not_logical_implication",
+      "test": "Require a full-rank parameter-map seed, smoothness/regularity certificates, explicit nonzero pairing, and a checked extraction from that pairing to the target kernel."
     }
   ],
   "novelty_gates": [
