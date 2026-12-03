@@ -51,12 +51,14 @@ theorem robust_binary_walsh_clique_entropy (h₂ : ∀ x : V, x+x=0)
     (hmom : ∀ s ∈ B, s ≠ 1 → |walshReal p s| ≤ eta) :
     Real.log (S.card : ℝ) - Real.log (1 + ((S.card : ℝ)-1)*eta) ≤ entropy p := by
   classical
-  apply robust_sign_gram_entropy S hS p hp h1 sign _ eta hη
-  · intro s x
+  have hsign (s : AddChar V ℂ) (x : V) : |sign s x| = 1 := by
     rcases binary_character_is_sign h₂ s x with h | h <;> simp [sign, h]
-  · intro s hs t ht hne
+  have hpair (s : AddChar V ℂ) (hs : s ∈ S)
+      (t : AddChar V ℂ) (ht : t ∈ S) (hne : s ≠ t) :
+      |∑ x, p x * (sign s x * sign t x)| ≤ eta := by
     simp_rw [← binary_character_sign_product h₂]
     exact hmom (s*t) (hclique s hs t ht) (binary_character_product_ne_one h₂ s t hne)
+  exact robust_sign_gram_entropy S hS p hp h1 sign hsign eta hη hpair
 end Character
 
 section Restriction
