@@ -1,0 +1,14 @@
+{
+  "id": "generation-extraction-v6-dot-saturation",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEShadowSaturation"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.shadow_nontrivial_sign_sum_zero",
+    "Nightfall.GEv6.shadow_full_moments_uniform",
+    "Nightfall.GEv6.shadow_uniform_entropy",
+    "Nightfall.GEv6.shadow_hyperplane_law",
+    "Nightfall.GEv6.shadow_saturation_iff_full_test"
+  ]
+}
