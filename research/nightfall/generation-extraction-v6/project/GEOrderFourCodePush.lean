@@ -61,8 +61,8 @@ theorem orderFour_codeword_line_even (x : Mask16) (i : OrderFourCoord) :
       orderFourCodeword x (orderFourLineLast i) := by
     apply maskBit_injective
     unfold orderFourCodeword
-    rw [maskBit_xor, ← maskDot_eq_parity, ← maskDot_eq_parity, ← maskDot_eq_parity,
-      ← maskDot_xor_left, orderFour_line_row_xor]
+    simp only [maskBit_xor, maskDot_eq_parity]
+    rw [← maskDot_xor_left, orderFour_line_row_xor]
   rw [h]
   cases orderFourCodeword x (orderFourLineLast i) <;> decide
 
@@ -135,8 +135,7 @@ theorem orderFour_code_push_odd_zero (p : Mask16 → ℝ) (i : OrderFourCoord) :
   next h =>
     apply orderFour_code_push_zero p w
     rintro ⟨x, rfl⟩
-    rw [orderFour_codeword_line_even x i] at h
-    contradiction
+    exact Bool.noConfusion ((orderFour_codeword_line_even x i).symm.trans h)
   next => rfl
 
 /-- The actual finite-latent Wyner cost of an encoded order-four law
