@@ -86,3 +86,6 @@ GEWyner compiled completely, including compact finite attainment and wyner_cut_d
 
 ## Run 80
 GEGK compiled, including the canonical Wyner/GK split and maximal common label factorization. GEInfoTree failed solely on named section closure; GETreePearson failed on the ordered-field cancellation lemma name. Repairs use an explicit strict inequality contradiction, without changing theorem scope.
+
+## Finite relation attainment
+GERelationAttainment implements compact continuous weighted geometric-product maximization (avoids the logarithm's zero boundary), positive-neighborhood minimizer, simplex-vertex first variation, reciprocal dual feasibility, and the matching conditional center marginal by complementary slackness. The final joint-law KL representation remains to be linked; this module is source candidate, not compiler receipt.

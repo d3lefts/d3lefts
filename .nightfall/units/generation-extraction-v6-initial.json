@@ -130,6 +130,22 @@
     "Nightfall.GEv6.child_row_nonnegative",
     "Nightfall.GEv6.child_common_support",
     "Nightfall.GEv6.adaptive_information_ledger",
-    "Nightfall.GEv6.read_component_info_split"
+    "Nightfall.GEv6.read_component_info_split",
+    "Nightfall.GEv6.center_atom_le_one",
+    "Nightfall.GEv6.center_simplex_compact",
+    "Nightfall.GEv6.neighborhood_nonneg",
+    "Nightfall.GEv6.neighborhood_le_one",
+    "Nightfall.GEv6.neighborhood_continuous",
+    "Nightfall.GEv6.centerProduct_continuous",
+    "Nightfall.GEv6.centerProduct_pos",
+    "Nightfall.GEv6.centerObjective_eq_neg_log_product",
+    "Nightfall.GEv6.positive_center_exists",
+    "Nightfall.GEv6.center_attainment",
+    "Nightfall.GEv6.centerTilt_law",
+    "Nightfall.GEv6.neighborhood_tilt",
+    "Nightfall.GEv6.reciprocal_dual_feasible",
+    "Nightfall.GEv6.reciprocal_channel_total",
+    "Nightfall.GEv6.reciprocal_channel_marginal",
+    "Nightfall.GEv6.finite_relation_attainment"
   ]
 }

@@ -1,3 +1,4 @@
+import GERelationAttainment
 import GEInfoTree
 import GETreePearson
 import GEInfoChain
