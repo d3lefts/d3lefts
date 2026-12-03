@@ -45,6 +45,25 @@
     "Nightfall.GEv6.CompressedCenter.block_le_genAlg",
     "Nightfall.GEv6.CompressedCenter.genAlg_eq_block",
     "Nightfall.GEv6.CompressedCenter.commutes_block_iff",
-    "Nightfall.GEv6.CompressedCenter.center_genAlg_iff"
+    "Nightfall.GEv6.CompressedCenter.center_genAlg_iff",
+    "Nightfall.GEv6.Parallel.sum_mask",
+    "Nightfall.GEv6.Parallel.mask_mask_self",
+    "Nightfall.GEv6.Parallel.mask_mask_ne",
+    "Nightfall.GEv6.Parallel.mem_parSub",
+    "Nightfall.GEv6.Parallel.mem_blockCode",
+    "Nightfall.GEv6.Parallel.parSub_le",
+    "Nightfall.GEv6.Parallel.mask_sum_of_supported",
+    "Nightfall.GEv6.Parallel.finrank_parSub",
+    "Nightfall.GEv6.Parallel.parSub_le_lowSpan",
+    "Nightfall.GEv6.Parallel.sum_finrank_blockCode_le",
+    "Nightfall.GEv6.Parallel.sub_mem_parSub_of_hybrid",
+    "Nightfall.GEv6.Parallel.card_le_of_hybrid",
+    "Nightfall.GEv6.Parallel.product_support_hybrid",
+    "Nightfall.GEv6.Parallel.parallel_support_bound",
+    "Nightfall.GEv6.Parallel.coset_indicator_factorizes",
+    "Nightfall.GEv6.Parallel.mask_local",
+    "Nightfall.GEv6.Parallel.card_translate",
+    "Nightfall.GEv6.Parallel.coset_label_entropy",
+    "Nightfall.GEv6.Parallel.parallel_label_entropy"
   ]
 }
