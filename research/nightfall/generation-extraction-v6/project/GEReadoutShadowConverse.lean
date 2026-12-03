@@ -73,7 +73,7 @@ theorem shadowSignedMass_cons (p : Mask16 → ℝ) (u r : Mask16) (rs : List Mas
   simp only [shadowReadout_cons_eq, maskWalshSign_xor, Int.cast_mul]
   by_cases ht : shadowReadout rs x = fun i => w i.succ
   · cases hp : maskParity r x <;> cases hw : w 0 <;>
-      simp [ht, maskWalshSign, hp, hw] <;> ring
+      cases hu : maskParity u x <;> simp [ht, maskWalshSign, hp, hw, hu] <;> ring
   · simp [ht]
 
 /-- Weighted readout masses agree when every Walsh moment expressible
