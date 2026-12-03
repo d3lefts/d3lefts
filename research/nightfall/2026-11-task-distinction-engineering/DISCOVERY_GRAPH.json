@@ -334,6 +334,27 @@
   ],
   "transfers": [
     {
+      "from": "external_anthropic_isp_20261202",
+      "to": "generation_extraction_finite_task_certificates_20261202",
+      "operator": "coefficient_budgeted_algebraic_multiplexing",
+      "relation": "hypothesis_not_logical_implication",
+      "test": "First test m=2,4 Gaussian-rational tags on exact block matrices with an independent polynomial evaluator, zero-power and noncommuting perturbation controls. Require a cost-preserving oracle reduction before any generation/extraction implication."
+    },
+    {
+      "from": "external_anthropic_isp_20261202",
+      "to": "product_all_degree",
+      "operator": "certificate_preserving_summable_refinement",
+      "relation": "hypothesis_not_logical_implication",
+      "test": "Require a target-specific continuity estimate, positive separation margin and summable future error ledger; do not infer unconditional infinite-product observability."
+    },
+    {
+      "from": "external_anthropic_isp_20261202",
+      "to": "thesis",
+      "operator": "separate_representability_separation_paid_access",
+      "relation": "case_study_not_logical_implication",
+      "test": "Use the two-block coefficient-budget obstruction and conditional roots-of-unity selector as negative and positive controls; require an explicit model of paid operations before complexity claims."
+    },
+    {
       "from": "four_shuffle",
       "to": "thesis",
       "operator": "completion_robust_abstraction",
