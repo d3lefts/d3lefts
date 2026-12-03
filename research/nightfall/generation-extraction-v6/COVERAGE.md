@@ -65,3 +65,6 @@ GEGK implements the positive-support edge-component quotient of the bipartite su
 
 ## Run 72
 GEAdaptiveRisk compiled, including the adaptive telescoping, matching gain certificate, finite randomized bound and deterministic transcript Pearson identity. All earlier modules also compiled. GEOptimize now has only three dependent sigma-sum rewrite elaboration errors, fixed here by supplying the actual dependent summand explicitly. GEWyner and GEGK remain blocked until that module passes.
+
+## Arbitrary latent information chain
+GEInfoChain adds the finite deterministic-output observation chain and deterministic-latent coarsening chain, with explicit conditional row and posterior weight construction and zero-mass handling. These give the algebra for per-read latent drift and common/within-component split even without conditional independence. Connecting to actual adaptive transcript histories and proving nonnegative Shannon information/Pinsker lower bounds remain separate proof obligations. Awaiting compilation.

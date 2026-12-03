@@ -109,6 +109,13 @@
     "Nightfall.GEv6.cutPath_common_constant",
     "Nightfall.GEv6.gk_maximal_common",
     "Nightfall.GEv6.source_positive_atom",
-    "Nightfall.GEv6.canonical_wyner_gk_split"
+    "Nightfall.GEv6.canonical_wyner_gk_split",
+    "Nightfall.GEv6.observation_mixture",
+    "Nightfall.GEv6.child_weight_total",
+    "Nightfall.GEv6.child_weight_scale",
+    "Nightfall.GEv6.child_output_mixture",
+    "Nightfall.GEv6.finite_observation_info_chain",
+    "Nightfall.GEv6.latent_coarsening_mixture",
+    "Nightfall.GEv6.finite_latent_info_chain"
   ]
 }

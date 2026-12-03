@@ -1,3 +1,4 @@
+import GEInfoChain
 import GEGK
 import GEWyner
 import GEOptimize
