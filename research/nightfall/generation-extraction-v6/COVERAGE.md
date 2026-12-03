@@ -104,3 +104,5 @@ GEXorExclusionCore provides the proof of completeness for a negative pivot-norma
 
 ## Run 81 and one-query bridges
 Run 81 completed fresh uncached kernel replay and axiom audit for all 126 declared endpoints at commit 499a8288b2495b05c9d3db691a2b8dcd84ba4409; receipt artifact 15685025456. The new GEEntropyPayment proves the sharp binary entropy inequality by a second-derivative sign transition and exact two-mass entropy payment. GEOneQueryFourier proves the actual centered acceptance coefficient regrouping, exact uniform mean and variance, and applies the compiled harmonic bound. These are new source candidates. The physical compression row-energy and original-coordinate quotient scheduler still need full proofs. The corrected independent six-root search node count is 14,606.
+
+- Run 87 failed before elaboration: the source resolver could not locate `T2UniformParseval`. Vendored unchanged `T2UniformParseval.lean` and `AllOrderQuantumPath.lean` from `research/nightfall/all-order-tensor-physical-20261125/src/` at commit `55a3ba90e892d9a49141b62b778795a14d2e4029`. This fixes source closure, not proof errors.
