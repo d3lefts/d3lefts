@@ -96,3 +96,7 @@ Exact author-side check: direct Segre label evaluation and independent recursive
 ## Repository reconciliation — December 2 v1.2
 
 See [rank-ball generation–extraction duality and shadow information](FLAGSHIP_RANK_BALL_DUALITY_20261202.md) for the exact resource curve, inherited pair-fiber specialization, source-scope audit and reproducibility checker. This is an author-side extension, not a promotion of the prior claims.
+
+## Task-relative extension — December 2 v1.3
+
+[Task-relative generation/extraction, imperfect-move curve and exact shadow certificates](FLAGSHIP_TASK_RELATIVE_DUALITY_20261202.md) generalizes the rank-ball resource identity to linear tasks; includes strengthened shadow bounds, matching order-four entropy certificates, and separate seed-entropy and depth estimates. Author-side, not a general CI or novelty claim.
