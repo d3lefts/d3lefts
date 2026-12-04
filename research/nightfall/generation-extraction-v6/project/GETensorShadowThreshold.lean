@@ -4,16 +4,23 @@ import GETensorShadowDimension
 namespace Nightfall.GEv6.TensorAxis
 open Finset
 
-noncomputable def axisMaximumRank (L : ℕ) : ℕ :=
-  Nat.find ⟨2^L, all_tensor_frequencies_in_rank_ball L⟩
+private theorem axis_rank_ball_full_exists (L : ℕ) :
+    ∃ k : ℕ, ∀ f : SecretAt L, InTensorRankBall L k f :=
+  ⟨2^L, all_tensor_frequencies_in_rank_ball L⟩
+
+noncomputable def axisMaximumRank (L : ℕ) : ℕ := by
+  classical
+  exact Nat.find (axis_rank_ball_full_exists L)
 
 theorem axis_rank_ball_full_iff_maximum (L k : ℕ) :
     (∀ f : SecretAt L, InTensorRankBall L k f) ↔ axisMaximumRank L ≤ k := by
+  classical
+  unfold axisMaximumRank
   constructor
   · intro h
-    exact Nat.find_min' ⟨2^L, all_tensor_frequencies_in_rank_ball L⟩ h
+    exact Nat.find_min' (axis_rank_ball_full_exists L) h
   · intro hk f
-    exact tensor_rank_ball_mono hk (Nat.find_spec ⟨2^L, all_tensor_frequencies_in_rank_ball L⟩ f)
+    exact tensor_rank_ball_mono hk (Nat.find_spec (axis_rank_ball_full_exists L) f)
 
 theorem axis_rank_ball_card_lt_of_not_full (L k : ℕ)
     (h : ¬ ∀ f : SecretAt L, InTensorRankBall L k f) :
