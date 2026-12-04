@@ -1,0 +1,22 @@
+{
+  "id": "generation-extraction-v6-quantum-circuit",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEQuantumSliceCircuit"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.SliceCircuit.lookup_involution",
+    "Nightfall.GEv6.SliceCircuit.lookup_preserves_energy",
+    "Nightfall.GEv6.SliceCircuit.phase_preserves_energy",
+    "Nightfall.GEv6.SliceCircuit.lookup_embed",
+    "Nightfall.GEv6.SliceCircuit.lookup_uncompute",
+    "Nightfall.GEv6.SliceCircuit.phase_embed",
+    "Nightfall.GEv6.SliceCircuit.step_compute_uncompute",
+    "Nightfall.GEv6.SliceCircuit.padded_circuit_output",
+    "Nightfall.GEv6.SliceCircuit.embed_energy",
+    "Nightfall.GEv6.SliceCircuit.slice_input_normalized",
+    "Nightfall.GEv6.SliceCircuit.actual_slice_circuit_state",
+    "Nightfall.GEv6.SliceCircuit.actual_slice_fourier_probability",
+    "Nightfall.GEv6.SliceCircuit.actual_slice_paths_attain"
+  ]
+}
