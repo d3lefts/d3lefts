@@ -258,7 +258,7 @@ theorem greedy_progress (hpw : ∀ a, 0 ≤ pw a) (hpw1 : ∑ a, pw a = 1) (ν :
       2 * ∑ t ∈ Finset.range k, layer f pw t ν ≤ Hm ν / Real.log 2 ∧
       layer f pw k ν ≤ Hm ν / Real.log 2 / (2 * k) := by
   have hl : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  have hb := greedy_entropy_budget hpw hpw1 k ν hν
+  have hb := greedy_entropy_budget (f := f) hpw hpw1 k ν hν
   have hsum : 2 * ∑ t ∈ Finset.range k, layer f pw t ν ≤ Hm ν / Real.log 2 := by
     rw [le_div_iff₀ hl]
     linarith
@@ -358,7 +358,7 @@ theorem Hm_sum_le (ν : X → Ω → ℝ) (hν : ∀ x ω, 0 ≤ ν x ω) :
       have h1 : ∑ x, ∑ ω, m x * N ω / M = M := by
         simp only [mul_div_assoc, ← Finset.mul_sum, ← Finset.sum_mul]
         have hMne : M ≠ 0 := hMpos.ne'
-        rw [← Finset.sum_div, hMN, ← hMdef, mul_div_assoc, div_self hMne, mul_one]
+        rw [← Finset.sum_div, hMN, ← hMdef, div_self hMne, mul_one]
       rw [h1]
       show ∑ x, m x - M = 0
       ring
