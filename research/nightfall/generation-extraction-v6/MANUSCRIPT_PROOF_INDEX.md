@@ -11,7 +11,7 @@ Frozen source-export PDF SHA256: `30ea043156c51b8650622a23c8083153676df840b38455
 | 3.1 | 8 | `thm:wyner` | Imported Paper I | Route1WynerGeneral.route1_wyner_general; run 81 includes inherited endpoint. |
 | 3.2 | 8 | `prop:regroup` | Explicit proof | Route 1 theorem; tagged alphabet, degree preservation and read expansion transfer. |
 | 3.3 | 9 | `cor:blocklocal` | Explicit proof | Route 1; independence/additivity and regrouping transfer. |
-| 4.1 | 11 | `lem:var` | Explicit proof | GEHarmonic, GEOneQueryFourier (certified core); physical centered-effect bridge. |
+| 4.1 | 11 | `lem:var` | Explicit proof | Exact match: GEHarmonicSharp, GEOneQueryEffect, GEOneQueryConditional and GEOneQueryFourier. [focused receipt](https://github.com/d3lefts/d3lefts/actions/runs/47279223539/artifacts/15814437133). See COVERAGE for the constant shift, both inequalities, two-label sharpness and comparison. |
 | 4.2 | 12 | `thm:onequery` | Explicit proof | GEQuotientPayment, GEHarmonic, GEEntropyPayment; original-label scheduler and conditional effect compression. |
 | 4.3 | 13 | `prop:lognec` | Explicit proof | Historical Paper VII affine-posterior module; bent-function/BV lower bound transfer. |
 | 5.3 | 17 | `lem:sign` | Explicit proof | Matching [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47266846948). `GEMixSign.lem_sign` and `decoded_self` in namespace `Nightfall.GEv6.Mix`: transcript-only subset selection and exact piece-sign identity. |

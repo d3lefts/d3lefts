@@ -326,3 +326,9 @@ Integrated the exact `GETensorShadowClique` source from [run #554](https://githu
 - #1349 at `dcf747a74759f5ac699ce4921e5da83459c60db5`: [kernel receipt 15815033278](https://github.com/d3lefts/d3lefts/actions/runs/47279513921/artifacts/15815033278).
 
 The aggregate root now imports these exact Lean sources. The manifest adds 70 distinct audit names. These focused passes are not a full-manuscript receipt.
+
+### Exact match for Lemma 4.1
+
+Frozen source-export p. 11, [focused receipt](https://github.com/d3lefts/d3lefts/actions/runs/47279223539/artifacts/15814437133). The Fourier expansion identifies each real coefficient with the real part of the complex sum. Its square is bounded by the squared norm; the overlap denominator is nonnegative, with both ratios zero for zero overlap. Dropping frequency zero from the nonnegative full sum in `effect_ratio_total` gives the stated quarter bound. `accept_center` changes only the constant Fourier coefficient. `one_query_variance_bound`, applied with `center_norm_symm` and `center_row_energy`, gives the second inequality. `overlap_le_bhattacharyya` gives the comparison. On two labels the only nonzero frequency has overlap 4p(1−p) and real coefficient √(p(1−p)); `pairProjection_effect`, `two_label_sharp` and Parseval give equality in both bounds for every 0<p<1. All named ingredients occur in the aggregate audit.
+
+Exact manuscript sign-offs: **13 of 42** (§§3.1–3.3, 4.1–4.2, 5.3–5.5, 7.1, 8.1, 11.2, 11.4, 12.2).
