@@ -101,6 +101,7 @@ import GECompressedCenter
 import GELocalMoveDim
 import GEShadowLinear
 import GEConcreteShadow
+import GEOrderFourCollisionOptimal
 import GEWalshRealization
 import GEWalshSeedData
 import GELocalMoveCosets

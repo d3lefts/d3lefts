@@ -1252,6 +1252,10 @@
     "Nightfall.GEv6.ParityPath.read_span_in_word_ball",
     "Nightfall.GEv6.ParityPath.list_sum_in_read_span",
     "Nightfall.GEv6.ParityPath.word_ball_iff_read_span",
-    "Nightfall.GEv6.ParityPath.shortest_parity_read_span"
+    "Nightfall.GEv6.ParityPath.shortest_parity_read_span",
+    "Nightfall.GEv6.mask_walsh_at_zero",
+    "Nightfall.GEv6.order_four_dual_clipping",
+    "Nightfall.GEv6.manuscript_collision3_certificate_optimal",
+    "Nightfall.GEv6.manuscript_collision4_certificate_optimal"
   ]
 }

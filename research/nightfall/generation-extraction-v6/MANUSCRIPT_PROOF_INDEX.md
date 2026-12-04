@@ -46,7 +46,7 @@ Frozen source-export PDF SHA256: `30ea043156c51b8650622a23c8083153676df840b38455
 | 11.3 | 54 | `prop:14bits` | Explicit proof | GEOrbitRealization, GEShadowOptima; rank-five missing masks and complementary subspace, Wyner transfer. |
 | 11.4 | 55 | `prop:fourierdual` | Explicit proof | GEWalshCollision, GEShadow, GEConcreteShadow; atom majorant and entropy bridge. |
 | 11.5 | 55 | `prop:shadow34` | Explicit proof | GEConcreteShadow, GEWalshRealization, GEShadowOptima, GEReadoutShadow. |
-| 11.6 | 57 | `prop:collisionopt` | Explicit proof | GEWalshRealization, GEOrbitTable; general dual pairing with nonnegative dual and exact coefficient scaling. |
+| 11.6 | 57 | `prop:collisionopt` | Explicit proof | GEOrderFourCollisionOptimal certifies the unrestricted dual lower bounds (run #606); GEWalshRealization, GEOrbitTable and GEConcreteShadow supply the primal witness arithmetic and feasibility. |
 | 11.7 | 58 | `thm:linear3` | Explicit proof | GEShadowLinear, GEShadowOptima, GETightExclusion, GEReadoutShadow; affine law and equality characterization. |
 | 12.1 | 61 | `thm:bellmanexact` | Explicit proof | Exact statement match across GEManuscriptBellman, GEJointPearson, GEBoundedHistoryCertificate and GEInformativePolicy; [focused kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47271677720/artifacts/15811347389). |
 | 12.2 | 63 | `thm:genrelation` | Explicit proof | GERelationAttainment, GERelationChannel; clean run 47046820069 plus GEGeneration (run 81). |
