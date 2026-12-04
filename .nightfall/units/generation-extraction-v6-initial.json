@@ -1061,6 +1061,13 @@
     "Nightfall.GEv6.HermitianWeyl.hermRealSpan_selfAdjoint",
     "Nightfall.GEv6.HermitianWeyl.missing_herm_direction",
     "Nightfall.GEv6.HermitianWeyl.zero_admissible",
-    "Nightfall.GEv6.HermitianWeyl.missing_herm_traceless"
+    "Nightfall.GEv6.HermitianWeyl.missing_herm_traceless",
+    "Nightfall.GEv6.TensorAxis.tensor_rank_ball_zero",
+    "Nightfall.GEv6.TensorAxis.tensor_rank_ball_mono",
+    "Nightfall.GEv6.TensorAxis.tensor_rank_ball_add",
+    "Nightfall.GEv6.TensorAxis.tensor_rank_half_radius_clique",
+    "Nightfall.GEv6.TensorAxis.basis_sites_card",
+    "Nightfall.GEv6.TensorAxis.tensor_basis_row_is_unit",
+    "Nightfall.GEv6.TensorAxis.all_tensor_frequencies_in_rank_ball"
   ]
 }

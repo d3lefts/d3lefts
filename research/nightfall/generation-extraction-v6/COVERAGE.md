@@ -300,3 +300,7 @@ These three matches extend the preceding nine to **12 of 42** (§§3.1–3.3, 4.
 - PR #1334, source `2ee3ffb3c943c74a899cdaadf933697be210e6fd`, [kernel receipt 15813894629](https://github.com/d3lefts/d3lefts/actions/runs/47278928481/artifacts/15813894629).
 
 Added 81 unique audit names. Full-statement equivalence and the shared aggregate receipt are separate gates.
+
+### All-depth rank-ball arithmetic for §11.1
+
+Integrated the exact `GETensorRankArithmetic` blob at the matching import closure. [Fresh source-only receipt](https://github.com/d3lefts/d3lefts/actions/runs/47279205715/artifacts/15815881315) verifies seven endpoints under the standard axioms: monotonicity and addition, the half-radius clique, the coordinate-basis cardinality, and saturation of the frequency set at locality `2^L`. This supplies the algebraic inputs for the lower bound and saturation condition; it is not the whole §11.1 statement. Exact manuscript sign-offs remain 12 of 42.

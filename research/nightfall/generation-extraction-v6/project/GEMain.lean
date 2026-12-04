@@ -1,3 +1,4 @@
+import GETensorRankArithmetic
 import GEIntersectingComposition
 import GETensorMinWords
 import GETensorMinSpan
