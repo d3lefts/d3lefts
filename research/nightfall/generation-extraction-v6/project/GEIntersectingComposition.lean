@@ -37,7 +37,8 @@ theorem sumset_eq_product (k : ℕ) (hC : IsIntersecting C)
       obtain ⟨hb,hc⟩ := Finset.mem_product.mp hbc
       have hb0 : b = (0,0) := by simpa [sumset] using hb
       subst b
-      simp only [zero_add] at he
+      change 0 + c = a at he
+      rw [zero_add] at he
       subst a
       rw [adm_eq_product C k hC hd] at hc
       apply Finset.mem_product.mpr
