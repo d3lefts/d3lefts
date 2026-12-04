@@ -103,17 +103,21 @@ theorem maj_error (pw : ι → ℝ) (ν : (ι → Bool) → ℝ) :
   apply Finset.sum_congr rfl; intro a _
   have hmass : ∀ b : Bool, massIf ev ν a b = ∑ z, (if z a = b then ν z else 0) := by
     intro b; rfl
-  unfold minority maj
+  unfold minority
   by_cases h : massIf ev ν a false ≤ massIf ev ν a true
-  · rw [min_eq_right h, hmass false, Finset.mul_sum]
+  · have hm : maj ν a = true := by
+      show decide (massIf ev ν a false ≤ massIf ev ν a true) = true
+      exact decide_eq_true h
+    rw [hm, min_eq_right h, hmass false, Finset.mul_sum]
     apply Finset.sum_congr rfl; intro z _
-    simp only [decide_eq_true h]
-    cases hz : z a <;> simp
-  · push_neg at h
-    rw [min_eq_left h.le, hmass true, Finset.mul_sum]
+    cases hz : z a <;> simp <;> ring
+  · have hm : maj ν a = false := by
+      show decide (massIf ev ν a false ≤ massIf ev ν a true) = false
+      exact decide_eq_false h
+    rw [not_le] at h
+    rw [hm, min_eq_left h.le, hmass true, Finset.mul_sum]
     apply Finset.sum_congr rfl; intro z _
-    simp only [decide_eq_false (not_le.mpr h)]
-    cases hz : z a <;> simp
+    cases hz : z a <;> simp <;> ring
 
 /-- **Leaf error equals the layer sum.** Following the greedy path to depth `k` and taking
 the leaf majority, the expected `π`-weighted disagreement is `r_k`. -/
@@ -295,7 +299,7 @@ theorem regroup (ℓ : ι → V) (S : Finset ι) (p : W → ℝ) (σ : W → ι 
   simp only [Finset.sum_mul]
   rw [sum4_swap']
   apply Finset.sum_congr rfl; intro w _
-  rw [Finset.mul_div_assoc', Finset.sum_div, Finset.mul_sum]
+  rw [Finset.sum_div, Finset.mul_sum]
   apply Finset.sum_congr rfl; intro s _
   have hc : ∀ x z : ι → Bool, p w / (Fintype.card (AddChar V ℂ) : ℝ) *
       (if Xread ℓ S (σ w) s = x then (if Zdec ℓ S (σ w) = z then 1 else 0) else 0) * F x z =
@@ -454,6 +458,7 @@ theorem thm_mix (ℓ : ι → V) (pw : ι → ℝ) (hpw : ∀ a, 0 ≤ pw a) (hp
     rw [show (fun s => accept (gram pw Kh) (coord ℓ (σ w) s)) = pieceAccept ℓ (σ w) (gram pw Kh)
       from rfl, h]
     unfold blockG clsOf
+    beta_reduce
     apply Finset.sum_congr rfl; intro a _
     apply Finset.sum_congr rfl; intro b _
     rw [kap_Xread ℓ S (σ w) (hσ w) s a, kap_Xread ℓ S (σ w) (hσ w) s b]
@@ -537,25 +542,27 @@ theorem thm_mix (ℓ : ι → V) (pw : ι → ℝ) (hpw : ∀ a, 0 ≤ pw a) (hp
         intro x
         have hge : ∀ y, 0 ≤ Hm (nuX ℓ S p σ y) := fun y => Hm_nonneg (fun z => hnu y z)
         have hle : ∑ y, Hm (nuX ℓ S p σ y) ≤ 0 := by
-          have := hsum
-          simp only at this
+          beta_reduce at hsum
           linarith
         have := (Finset.sum_eq_zero_iff_of_nonneg (fun y _ => hge y)).mp
           (le_antisymm hle (Finset.sum_nonneg (fun y _ => hge y))) x (Finset.mem_univ x)
         exact this
+      have hk0' : k = 0 := hk0
       have hzero : ∀ x, layer ev pw k (nuX ℓ S p σ x) = 0 := by
         intro x
-        rw [hk0]
+        rw [hk0']
         show lossMass ev pw (nuX ℓ S p σ x) = 0
         unfold lossMass
         apply Finset.sum_eq_zero; intro a _
         rw [zero_entropy_resolved (nuX ℓ S p σ x) (fun z => hnu x z) (heach x) a, mul_zero]
       rw [Finset.sum_eq_zero (fun x _ => hzero x), mul_zero]
       exact hη.le
-    · have hg := lem_greedy (f := ev) (pw := pw) hpw hpw1 (fun x z => nuX ℓ S p σ x z)
-        (fun x z => hnu x z) k hk1
+    · have hk1' : 1 ≤ k := hk1
+      have hkB' : 2 * B ≤ (k : ℝ) * η := hkB
+      have hg := lem_greedy (f := ev) (pw := pw) hpw hpw1 (fun x z => nuX ℓ S p σ x z)
+        (fun x z => hnu x z) k hk1'
       have hlk := hg.2.2.2
-      have hkpos : (0 : ℝ) < k := by exact_mod_cast hk1
+      have hkpos : (0 : ℝ) < k := by exact_mod_cast hk1'
       have hb : ∑ x, layer ev pw k (nuX ℓ S p σ x) ≤ B / (2 * k) := hlk
       have : B / (2 * k) * 4 ≤ η := by
         rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
@@ -595,11 +602,7 @@ theorem thm_mix (ℓ : ι → V) (pw : ι → ℝ) (hpw : ∀ a, 0 ≤ pw a) (hp
     have hsum := Finset.sum_le_sum hpair
     rw [Finset.sum_const, smul_eq_mul] at hsum
     have hc := pathCoords_card k (nuX ℓ S p σ (Xread ℓ S (σ w) s)) (Zdec ℓ S (σ w))
-    have : (pathCoords k (nuX ℓ S p σ (Xread ℓ S (σ w) s)) (Zdec ℓ S (σ w))).biUnion
-        (fun a => ({a, repOf ℓ S a} : Finset ι)) |>.card ≤ 2 * k := by
-      calc _ ≤ _ := hb
-        _ ≤ _ := hsum
-        _ ≤ 2 * k := by nlinarith
+    have hbu := le_trans hb hsum
     omega
 
 end Assembly
