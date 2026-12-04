@@ -23,7 +23,12 @@ theorem maskSign_orthogonality (x y : Mask16) :
     rw [if_pos rfl,BitVec.xor_self]
     have hz (s : Mask16) : maskWalshSign s (0 : Mask16) = 1 :=
       (maskSign_symm s 0).trans (maskSign_zero s)
-    simp_rw [hz,Int.cast_one]
+    have hs : (∑ s : Mask16, (maskWalshSign s (0 : Mask16) : ℝ)) =
+        ∑ _s : Mask16, (1 : ℝ) := by
+      apply Finset.sum_congr rfl
+      intro s _
+      rw [hz,Int.cast_one]
+    rw [hs]
     norm_num [mask16_card]
   · have hn : x ^^^ y ≠ 0 := fun hz => h (BitVec.xor_eq_zero_iff.mp hz)
     rw [if_neg h,maskSign_sum _ hn]
@@ -160,9 +165,10 @@ theorem order_four_shadow3_collision (p : Mask16 → ℝ)
     norm_num [walshCertExpected,show orbitIndex (0:Mask16)=0 by decide]
   have hs (s : Mask16) (hn : s ∉ bvRankBall pureBV 3) : realMaskWalsh F s ≤ 0 := by
     rw [show realMaskWalsh F s = _ from real_mask_walsh_int_cast 0 s]
-    have hr : 3 < maskRank s := by
-      by_contra! he
-      exact hn ((order_four_rank_realization 3 s).mpr he)
+    have hnot : ¬ maskRank s ≤ 3 := by
+      rw [order_four_rank_realization 3 s] at hn
+      exact hn
+    have hr : 3 < maskRank s := lt_of_not_ge hnot
     change 3 < orbitRank (orbitIndex s) at hr
     change (walshCertExpected 0 (orbitIndex s) : ℝ) ≤ 0
     exact_mod_cast primal3_sign_checked ⟨orbitIndex s,orbit_index_bound s⟩ hr
@@ -188,9 +194,10 @@ theorem order_four_shadow4_collision (p : Mask16 → ℝ)
     norm_num [walshCertExpected,show orbitIndex (0:Mask16)=0 by decide]
   have hs (s : Mask16) (hn : s ∉ bvRankBall pureBV 4) : realMaskWalsh F s ≤ 0 := by
     rw [show realMaskWalsh F s = _ from real_mask_walsh_int_cast 1 s]
-    have hr : 4 < maskRank s := by
-      by_contra! he
-      exact hn ((order_four_rank_realization 4 s).mpr he)
+    have hnot : ¬ maskRank s ≤ 4 := by
+      rw [order_four_rank_realization 4 s] at hn
+      exact hn
+    have hr : 4 < maskRank s := lt_of_not_ge hnot
     change 4 < orbitRank (orbitIndex s) at hr
     change (walshCertExpected 1 (orbitIndex s) : ℝ) ≤ 0
     exact_mod_cast primal4_sign_checked ⟨orbitIndex s,orbit_index_bound s⟩ hr
