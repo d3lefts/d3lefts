@@ -2,7 +2,8 @@
   "id": "generation-extraction-v6-affine-task",
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
-    "GEAffineTask"
+    "GEAffineTask",
+    "GEAffineTaskCount"
   ],
   "declarations": [
     "Nightfall.PaperVIIAffinePosterior.trace_consistent",
@@ -18,6 +19,11 @@
     "Nightfall.PaperVIIAffinePosterior.leaf_shift",
     "Nightfall.PaperVIIAffinePosterior.task_image_iff",
     "Nightfall.PaperVIIAffinePosterior.task_equal_counts",
-    "Nightfall.PaperVIIAffinePosterior.residual_task_monotone"
+    "Nightfall.PaperVIIAffinePosterior.residual_task_monotone",
+    "Nightfall.PaperVIIAffinePosterior.task_section_direction",
+    "Nightfall.PaperVIIAffinePosterior.task_section_image",
+    "Nightfall.PaperVIIAffinePosterior.task_leaf_cardinality",
+    "Nightfall.PaperVIIAffinePosterior.task_leaf_cardinality_any",
+    "Nightfall.PaperVIIAffinePosterior.uniform_task_probability"
   ]
 }
