@@ -145,7 +145,8 @@ theorem row_entropy_le (k : ℕ) (q : Word n → ℝ) (hq : BlockAllowed k q)
     have hz (z : Word n) : q z=0 := by
       apply le_antisymm _ (hp z)
       by_contra! hh
-      have hn := Finset.card_pos.mpr ⟨z,Finset.mem_filter.mpr ⟨mem_univ _,hh⟩⟩
+      have hn : 0 < (univ.filter (fun z => 0<q z)).card :=
+        Finset.card_pos.mpr ⟨z,Finset.mem_filter.mpr ⟨mem_univ _,hh⟩⟩
       omega
     simp [hz] at ht
   have hlog := Real.log_le_log hpos (show ((univ.filter (fun z => 0<q z)).card:ℝ) ≤
@@ -186,7 +187,19 @@ theorem cosetSet_nonempty (D : Submodule (ZMod 2) (Word n)) (x : Word n) :
 
 theorem cosetSet_card (D : Submodule (ZMod 2) (Word n)) (x : Word n) :
     (cosetSet D x).card=2^Module.finrank (ZMod 2) D := by
-  rw [cosetSet,card_translate,card_filter_mem_eq_pow]
+  unfold cosetSet
+  have he : (univ.filter (fun y : Word n => y-x∈D)).card = (codeSet D).card := by
+    apply Finset.card_bij (fun y _ => y-x)
+    · intro y hy
+      exact mem_filter.mpr ⟨mem_univ _,(mem_filter.mp hy).2⟩
+    · intro y _ z _ h
+      exact sub_left_injective h
+    · intro v hv
+      refine ⟨x+v,?_,?_⟩
+      · have h : x+v-x=v := by abel
+        exact mem_filter.mpr ⟨mem_univ _,by rw [h]; exact (mem_filter.mp hv).2⟩
+      · abel
+  exact he.trans (card_codeSet_eq_pow D)
 
 def cosetRow (blk : Partition (n:=n)) (x : Word n) : Word n → ℝ :=
   unif (cosetSet (parSub C blk) x)
@@ -212,10 +225,9 @@ theorem cosetRow_allowed (k : ℕ) (blk : Partition (n:=n)) (hb : valid k blk)
       · intro b _ hb'
         simp [hb']
       · simp
-    change (if z∈cosetSet D x then 1/N else 0)=∏ b,f b z
     unfold f
     rw [Finset.prod_mul_distrib,hp,← coset_indicator_factorizes C blk x z]
-    by_cases hz : z-x∈D <;> simp [cosetSet,hz]
+    by_cases hz : z-x∈D <;> simp [cosetSet,hz,N,D]
 
 theorem cosetRow_entropy (blk : Partition (n:=n)) (x : Word n) :
     entropy (cosetRow C blk x) = (score C blk:ℝ)*Real.log 2 := by
@@ -235,11 +247,21 @@ theorem coset_mixture (blk : Partition (n:=n)) :
   let N : ℝ := 2^Module.finrank (ZMod 2) D
   have hN : N≠0 := by dsimp [N]; positivity
   funext z
-  unfold mixture uniformCode cosetRow unif
-  simp_rw [cosetSet_card,Nat.cast_pow,Nat.cast_ofNat]
-  change (∑ x, (if x∈codeSet C then 1/((codeSet C).card:ℝ) else 0) *
-    (if z∈cosetSet D x then 1/N else 0)) =
-    if z∈codeSet C then 1/((codeSet C).card:ℝ) else 0
+  unfold mixture
+  have hrow (x : Word n) : cosetRow C blk x =
+      fun y => if y∈cosetSet D x then 1/N else 0 := by
+    funext y
+    by_cases hy : y∈cosetSet D x
+    · unfold cosetRow unif
+      rw [if_pos hy,if_pos hy,cosetSet_card]
+      push_cast
+      rfl
+    · unfold cosetRow unif
+      rw [if_neg hy,if_neg hy]
+  have hw (x : Word n) : uniformCode C x =
+      if x∈codeSet C then 1/((codeSet C).card:ℝ) else 0 := by
+    by_cases hx : x∈codeSet C <;> simp [uniformCode,unif,hx]
+  simp_rw [hrow,hw]
   have he (x : Word n) : z∈cosetSet D x ↔ x∈cosetSet D z := by
     simp only [cosetSet,mem_filter,mem_univ,true_and]
     constructor
