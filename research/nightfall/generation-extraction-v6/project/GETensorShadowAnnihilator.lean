@@ -50,7 +50,7 @@ theorem axis_annihilator_atom (L : ℕ) (H : Submodule (ZMod 2) (SecretAt L))
 
 theorem axis_annihilator_walsh (L : ℕ) (H : Submodule (ZMod 2) (SecretAt L))
     (g : SecretAt L) :
-    walshReal (axisAnnihilatorLaw L H) (axisFrequency L g) = if g ∈ H then 1 else 0 := by
+    walshReal (axisAnnihilatorLaw L H) (axisFrequency L g) = @ite ℝ (g ∈ H) (Classical.propDecidable _) 1 0 := by
   classical
   let N : ℝ := Fintype.card (SecretAt L)
   have hN : N ≠ 0 := by dsimp [N]; positivity
