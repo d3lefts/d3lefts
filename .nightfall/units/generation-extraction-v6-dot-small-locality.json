@@ -1,0 +1,15 @@
+{
+  "id": "generation-extraction-v6-dot-small-locality",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESmallLocalityShadow"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.finite_generator_cost_nonnegative",
+    "Nightfall.GEv6.scalar_wyner_nonnegative",
+    "Nightfall.GEv6.scalar_wyner_zero_of_product",
+    "Nightfall.GEv6.TensorAxis.uniform_ambient_is_product",
+    "Nightfall.GEv6.TensorAxis.uniform_product_matches_short_tensor_marginals",
+    "Nightfall.GEv6.TensorAxis.tensor_short_shadow_wyner_zero"
+  ]
+}
