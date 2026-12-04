@@ -78,6 +78,7 @@ theorem manuscript_shadow3_nine_bit_support_difference (p : Mask16 → ℝ)
     (order_four_shadow3_collision p hp hp1 hv) he
   let F : Mask16 → ℝ := fun x => (maskCertificate 4 x : ℝ)
   have hF (x : Mask16) : 0 ≤ F x := by
+    change (0 : ℝ) ≤ (walshCertWeight 4 (orbitIndex x) : ℝ)
     exact_mod_cast star_nonnegative_checked ⟨orbitIndex x,orbit_index_bound x⟩
   have h0 : F 0 = 1881792 := by
     norm_num [F,maskCertificate,walshCertWeight,show orbitIndex (0:Mask16)=0 by decide]
