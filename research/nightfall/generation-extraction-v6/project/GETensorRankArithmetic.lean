@@ -56,7 +56,11 @@ theorem tensor_basis_row_is_unit (L : ℕ) (y z : BasisSites L) :
         ternaryFactor (Fin.castLE (by decide) i) j * tensorCoefficient L (embed L y) z := rfl
     have hpair : ((j,z) : BasisSites (L+1)) = (i,y) ↔ j=i ∧ z=y := by
       change ((j,z) : Fin 2 × BasisSites L) = (i,y) ↔ j=i ∧ z=y
-      exact Prod.mk.injEq _ _ _ _
+      constructor
+      · intro h
+        exact ⟨congrArg Prod.fst h, congrArg Prod.snd h⟩
+      · rintro ⟨hi,hy⟩
+        exact Prod.ext hi hy
     rw [hleft,h,ih]
     by_cases hj : j = i <;> by_cases hz : z = y <;> simp [hpair,hj,hz]
 
