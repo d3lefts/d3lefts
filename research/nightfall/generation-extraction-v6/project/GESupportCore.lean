@@ -429,8 +429,7 @@ theorem component_cut_trivial (nu : (ι → α) → ℝ) (hnu : ∀ x, 0 ≤ nu 
     (u v : PosSupport (conditionalMass (dLabel nu x₀) nu k)) :
     CutPath (conditionalMass (dLabel nu x₀) nu k) A u v := by
   classical
-  set νk := conditionalMass (dLabel nu x₀) nu k with hνk
-  have lift : ∀ a : PosSupport nu, dLabel nu x₀ a.val = k → 0 < νk a.val :=
+  have lift : ∀ a : PosSupport nu, dLabel nu x₀ a.val = k → 0 < (conditionalMass (dLabel nu x₀) nu k) a.val :=
     fun a ha => (conditional_pos_iff nu x₀ hnu k a.val).mpr ⟨ha, a.property⟩
   have hclass : ∀ a b : PosSupport nu, HamPath nu a b →
       dLabel nu x₀ a.val = dLabel nu x₀ b.val := by
@@ -439,7 +438,7 @@ theorem component_cut_trivial (nu : (ι → α) → ℝ) (hnu : ∀ x, 0 ≤ nu 
     exact Quotient.sound hab
   have transfer : ∀ a b : PosSupport nu, HamPath nu a b →
       ∀ (ha : dLabel nu x₀ a.val = k) (hb : dLabel nu x₀ b.val = k),
-        CutPath νk A ⟨a.val, lift a ha⟩ ⟨b.val, lift b hb⟩ := by
+        CutPath (conditionalMass (dLabel nu x₀) nu k) A ⟨a.val, lift a ha⟩ ⟨b.val, lift b hb⟩ := by
     intro a b hab
     induction hab with
     | refl a =>
