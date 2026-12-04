@@ -70,7 +70,9 @@ noncomputable def taskFiberEquiv (t : Tree K V) (s : Secret K V)
     have h := ((leafDirections t s).map T).sub_mem hz hy
     have h' : z-T s-(y-T s) = z-y := by abel
     rwa [h'] at h
-  obtain ⟨d,hd,hT⟩ := he
+  let d := Classical.choose he
+  have hd := (Classical.choose_spec he).1
+  have hT := (Classical.choose_spec he).2
   refine {
     toFun := fun r => ⟨r.1+d,leaf_shift t s r.1 d r.2.1 hd,?_⟩
     invFun := fun r => ⟨r.1-d,?_,?_⟩
