@@ -231,3 +231,7 @@ Both fresh kernel replays and named axiom audits passed (only `propext`, `Classi
 
 - [Run #216](https://github.com/d3lefts/d3lefts/actions/runs/47214817089), source `ae17f5fef4efa0f4d57818de7e1a07796d698179`, [receipt](https://github.com/d3lefts/d3lefts/actions/runs/47214817089/artifacts/15779922898): the zero-moment matching law can be supported on at most the number of tested frequencies (including zero). Its entropy is at most the logarithm of that number, without rounding.
 - [Run #221](https://github.com/d3lefts/d3lefts/actions/runs/47215249652), source `dca4a395f100ed34624bc37b6c563c3a607d0689`, [receipt](https://github.com/d3lefts/d3lefts/actions/runs/47215249652/artifacts/15777939186): six audited endpoints show line parity characterizes canonical binary-basis evaluation on the nested ternary grid at every depth. The full ambient-to-hidden Wyner comparison and manuscript statement remain open.
+
+### All-depth parity-to-Wyner reduction (§11.1)
+
+[Run #225](https://github.com/d3lefts/d3lefts/actions/runs/47220946859), source `7572161f1782756ce2e871ddf9464cfccb21f303`, [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47220946859/artifacts/15786910676): seven endpoints verify that matching only the reference law’s three-site parity events forces support on the tensor-character code at every positive depth. On that support the actual scalar-coordinate Wyner information equals the entropy of the pulled-back law on the binary basis. The all-depth marginal-to-rank-ball Fourier equivalence and the full bounds remain separate.

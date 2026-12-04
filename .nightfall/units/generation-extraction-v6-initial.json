@@ -590,6 +590,13 @@
     "Nightfall.GEv6.TensorAxis.restrict_evaluate",
     "Nightfall.GEv6.TensorAxis.evaluate_restrict",
     "Nightfall.GEv6.TensorAxis.axis_parity_iff_evaluation",
-    "Nightfall.GEv6.TensorAxis.evaluation_injective"
+    "Nightfall.GEv6.TensorAxis.evaluation_injective",
+    "Nightfall.GEv6.TensorAxis.on_line_injective",
+    "Nightfall.GEv6.TensorAxis.axis_parity_iff_line_parity",
+    "Nightfall.GEv6.TensorAxis.axis_support_of_zero_line_mass",
+    "Nightfall.GEv6.TensorAxis.axis_parity_no_single_flip",
+    "Nightfall.GEv6.TensorAxis.axis_matching_law_wyner_entropy",
+    "Nightfall.GEv6.TensorAxis.axis_eval_reference_zero_line_mass",
+    "Nightfall.GEv6.TensorAxis.axis_matching_reference_wyner_entropy"
   ]
 }

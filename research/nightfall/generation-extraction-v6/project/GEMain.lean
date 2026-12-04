@@ -1,3 +1,4 @@
+import GETensorAxisShadow
 import GETensorAxisCode
 import GEShadowCaratheodory
 import GEShadowSaturation
