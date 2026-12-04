@@ -362,3 +362,7 @@ The certificate hypotheses in `BoundedHistoryLower` and `BoundedHistoryUpper` qu
 ### Exact bit-normalized ambient saturation threshold (§11.1)
 
 [Run #585](https://github.com/d3lefts/d3lefts/actions/runs/47341119376), [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47341119376/artifacts/15844992735): integrated four audited declarations. At locality at least three, the actual ambient infimum in bits equals the full rank exactly when the rank ball is full, equivalently when locality reaches the maximum tensor rank with the locality-three floor. The low-locality case and explicit finite maximizers remain in separate assembly. Sixteen exact sign-offs; no whole §11.1 claim yet.
+
+### Zero cost at locality at most two in the ambient list-marginal model (§11.1)
+
+[Run #590](https://github.com/d3lefts/d3lefts/actions/runs/47353837140), [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47353837140/artifacts/15852547285): the exact blob closes the empty, single, distinct pair and repeated pair readout cases. The independent fair product law is feasible at zero cost, and every feasible Wyner cost is nonnegative. This is the actual ambient objective, with the same definition used for high locality. Final finite-maxima and manuscript assembly are still open.

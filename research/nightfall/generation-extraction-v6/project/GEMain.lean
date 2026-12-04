@@ -1,3 +1,4 @@
+import GETensorShadowShort
 import GETensorShadowThreshold
 import GETensorShadowDimension
 import GETensorShadowAnnihilator
