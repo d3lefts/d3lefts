@@ -4,7 +4,8 @@
   "modules": [
     "GELegalPolicy",
     "GEJointPearson",
-    "GELegalJointOptimum"
+    "GELegalJointOptimum",
+    "GEHistoryCertificates"
   ],
   "declarations": [
     "Nightfall.GEv6.legal_fits_succ",
@@ -28,6 +29,17 @@
     "Nightfall.GEv6.bayes_tree_legal",
     "Nightfall.GEv6.legal_optimal_joint_pearson",
     "Nightfall.GEv6.legal_randomized_optimum",
-    "Nightfall.GEv6.legal_endpoint_zero"
+    "Nightfall.GEv6.legal_endpoint_zero",
+    "Nightfall.GEv6.history_mass_empty",
+    "Nightfall.GEv6.history_mass_nonneg",
+    "Nightfall.GEv6.history_mass_child",
+    "Nightfall.GEv6.history_lower_sound",
+    "Nightfall.GEv6.history_upper_sound",
+    "Nightfall.GEv6.zero_mass_best_risk",
+    "Nightfall.GEv6.exact_history_lower_scale",
+    "Nightfall.GEv6.exact_history_upper_scale",
+    "Nightfall.GEv6.exact_history_lower_certificate",
+    "Nightfall.GEv6.exact_history_upper_certificate",
+    "Nightfall.GEv6.history_tables_attain"
   ]
 }
