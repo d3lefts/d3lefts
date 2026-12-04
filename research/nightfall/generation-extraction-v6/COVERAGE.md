@@ -279,3 +279,7 @@ PR #1346 merged the exact source blobs and named audit entries for §§3.2, 5.3,
 | §12.1 | #1329 at `1b4ffeca9ca71bf4db4d841788c86739d3457419` | [15811347389](https://github.com/d3lefts/d3lefts/actions/runs/47271677720/artifacts/15811347389) |
 
 Whole-manuscript aggregate replay remains outstanding.
+
+### Exact manuscript sign-offs: sign decoding and conditional mean (§§5.3–5.4)
+
+Frozen v6 pp. 17–18 were checked against integrated source blobs `892d20c8258f1d1e5d106c945d1be7237ad9839c` and `c40bcdc4fce4ee8dca9f8b093d5f054bd8cf8e87`. [§5.3 receipt](https://github.com/d3lefts/d3lefts/actions/runs/47266846948/artifacts/15808518866) verifies subset selection from the stage-1 read labels and the exact piece-only decoding identity. [§5.4 receipt](https://github.com/d3lefts/d3lefts/actions/runs/47267808851/artifacts/15809333341) verifies the actual transcript posterior, class-pinched conditional mean, range [0,1], and squared Lipschitz bound `4π(D)`, using the equivalent compressed quadratic-form model. The applied κ is a sign vector, so multiplication by it preserves the disagreement set. Both source-only audits use exclusively the standard axioms. Exact manuscript sign-offs: **9 of 42** (§§3.1, 4.2, 5.3, 5.4, 7.1, 8.1, 11.2, 11.4, 12.2). The other new focused receipts are not counted here before scope review; aggregate replay is outstanding.
