@@ -89,7 +89,7 @@ def localUnit {S : Finset (Fin n)} (a b : S → ZMod 2) :
 theorem reduced_entry_eq_expect (l : Module.Dual (ZMod 2) C) (S : Finset (Fin n))
     (a b : S → ZMod 2) :
     reducedCharacter C l S a b = normalizedExpect C l (localOpW S (localUnit a b)) := by
-  unfold reducedCharacter normalizedExpect expect
+  unfold reducedCharacter normalizedExpect CharacterMarginals.expect
   congr 1
   apply Finset.sum_congr rfl
   intro u _
@@ -107,7 +107,7 @@ theorem local_expect_matrixUnits (l : Module.Dual (ZMod 2) C) (S : Finset (Fin n
     (L : Matrix (S → ZMod 2) (S → ZMod 2) ℂ) :
     normalizedExpect C l (localOpW S L) =
       ∑ a, ∑ b, L a b * reducedCharacter C l S a b := by
-  unfold normalizedExpect reducedCharacter expect
+  unfold normalizedExpect reducedCharacter CharacterMarginals.expect
   simp only [← Finset.sum_div, mul_div_assoc]
   congr 1
   have he (u v : Word n) :
@@ -131,15 +131,31 @@ theorem local_expect_matrixUnits (l : Module.Dual (ZMod 2) C) (S : Finset (Fin n
         simp [hc,Ne.symm ha]
       · simp
     · simp [localOpW,hc]
+  let F (u v : Word n) (a b : S → ZMod 2) : ℂ :=
+    L a b * (if (∀ i, i ∉ S → u i = v i) ∧ (fun i : S => u i) = a ∧
+      (fun i : S => v i) = b
+      then sgn (extendDual C l u) * sgn (extendDual C l v) else 0)
   simp_rw [he]
   simp only [Finset.mul_sum]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro a _
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro b _
-  rw [Finset.sum_comm]
+  change (∑ u ∈ codeSet C, ∑ v ∈ codeSet C, ∑ a, ∑ b, F u v a b) =
+    ∑ a, ∑ b, ∑ u ∈ codeSet C, ∑ v ∈ codeSet C, F u v a b
+  calc
+    _ = ∑ u ∈ codeSet C, ∑ a, ∑ v ∈ codeSet C, ∑ b, F u v a b := by
+      apply Finset.sum_congr rfl
+      intro u _
+      rw [Finset.sum_comm]
+    _ = ∑ a, ∑ u ∈ codeSet C, ∑ v ∈ codeSet C, ∑ b, F u v a b := by
+      rw [Finset.sum_comm]
+    _ = ∑ a, ∑ u ∈ codeSet C, ∑ b, ∑ v ∈ codeSet C, F u v a b := by
+      apply Finset.sum_congr rfl
+      intro a _
+      apply Finset.sum_congr rfl
+      intro u _
+      rw [Finset.sum_comm]
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro a _
+      rw [Finset.sum_comm]
 
 /-- The actual coordinate-reduced states have precisely the certified
 dual restriction fibers, not only an ambient-extension count. -/
