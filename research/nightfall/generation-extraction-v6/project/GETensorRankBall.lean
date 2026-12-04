@@ -125,6 +125,7 @@ theorem tensor_evaluate_is_pairing (L : ℕ) (q : BasisSites L → ZMod 2) (x : 
   induction L with
   | zero =>
     change q x = ∑ y : PUnit, q y * 1
+    change PUnit at x
     simp [Subsingleton.elim x PUnit.unit]
   | succ L ih =>
     change Fin 3 × Sites L at x
