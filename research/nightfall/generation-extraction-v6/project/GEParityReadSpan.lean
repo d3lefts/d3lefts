@@ -41,7 +41,9 @@ theorem binary_coefficient_subset_sum (J : Finset V) (c : V → ZMod 2) :
   intro j _
   have h : c j=0 ∨ c j=1 := by
     generalize c j = b
-    fin_cases b <;> simp
+    fin_cases b
+    · exact Or.inl rfl
+    · exact Or.inr rfl
   rcases h with h | h <;> simp [h]
 
 theorem finset_sum_in_word_ball (R S : Finset V) (hS : S ⊆ R) :
