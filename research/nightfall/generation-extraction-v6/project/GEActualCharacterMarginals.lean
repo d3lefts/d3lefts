@@ -108,7 +108,7 @@ theorem local_expect_matrixUnits (l : Module.Dual (ZMod 2) C) (S : Finset (Fin n
     normalizedExpect C l (localOpW S L) =
       ∑ a, ∑ b, L a b * reducedCharacter C l S a b := by
   unfold normalizedExpect reducedCharacter CharacterMarginals.expect
-  simp only [← Finset.sum_div, mul_div_assoc]
+  simp_rw [← mul_div_assoc, ← Finset.sum_div]
   congr 1
   have he (u v : Word n) :
       sgn (extendDual C l u) * sgn (extendDual C l v) * localOpW S L u v =
