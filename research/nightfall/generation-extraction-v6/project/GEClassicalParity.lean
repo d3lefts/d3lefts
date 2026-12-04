@@ -40,8 +40,9 @@ theorem parity_space_rank (u : V) (hu : u ≠ 0) :
 theorem parity_intersection_zero (u : V) (S : Submodule (ZMod 2) V)
     (hu : u ∉ S) :
     (ParitySpace u ⊓ S : Submodule (ZMod 2) V) = ⊥ := by
-  apply Submodule.eq_bot_iff.mpr
+  apply le_antisymm _ bot_le
   intro x hx
+  change x = 0
   obtain ⟨c,hc⟩ := Submodule.mem_span_singleton.mp hx.1
   have h : c = 0 ∨ c = 1 := by
     fin_cases c
@@ -140,6 +141,7 @@ theorem word_exact_classical_recovery (R : Finset V) (q : ℕ) (u : V)
     rw [fixed_read_trace_labels] at hx
     exact hR x (List.mem_toFinset.mp hx)
   · intro s
+    change ((trace (fixedReadTree l) s).map Prod.snd).sum = s u
     rw [fixed_word_sum_recovers,hs]
 
 theorem randomized_classical_parity_chance_upper
