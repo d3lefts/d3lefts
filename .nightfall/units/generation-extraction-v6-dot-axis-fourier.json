@@ -1,0 +1,15 @@
+{
+  "id": "generation-extraction-v6-dot-axis-fourier",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorAxisFourier"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.finite_entropy_push_compose",
+    "Nightfall.GEv6.TensorAxis.axis_frequency_add",
+    "Nightfall.GEv6.TensorAxis.axis_frequency_zero",
+    "Nightfall.GEv6.TensorAxis.row_product_is_axis_frequency",
+    "Nightfall.GEv6.TensorAxis.tensor_character_readout_is_original",
+    "Nightfall.GEv6.TensorAxis.tensor_axis_marginal_match_iff_rank_ball_moments"
+  ]
+}
