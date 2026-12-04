@@ -8,7 +8,7 @@ import GEOrbitBlocks6
 import GEOrbitBlocks7
 namespace Nightfall.GEv6
 
-/-- Case split on a free index, not a let-bound dependent term. -/
+/- Case split on a free index, not a let-bound dependent term. -/
 set_option maxHeartbeats 0 in
 theorem orbit_block_groups (g l : Fin 32) :
     orbitBlockCheck (32*g.val + l.val) = true := by
