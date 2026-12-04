@@ -1,0 +1,20 @@
+{
+  "id": "generation-extraction-v6-dot-shadow-manuscript",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorShadowManuscript"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.axis_clique_size_mem",
+    "Nightfall.GEv6.TensorAxis.axis_clique_max_attained",
+    "Nightfall.GEv6.TensorAxis.axis_avoiding_dimension_mem",
+    "Nightfall.GEv6.TensorAxis.axis_avoiding_max_attained",
+    "Nightfall.GEv6.TensorAxis.axis_shadow_maxima_bounds",
+    "Nightfall.GEv6.TensorAxis.axis_clique_max_upper",
+    "Nightfall.GEv6.TensorAxis.axis_avoiding_max_upper",
+    "Nightfall.GEv6.TensorAxis.axis_secret_finrank",
+    "Nightfall.GEv6.TensorAxis.manuscript_shadow_entropy_bounds",
+    "Nightfall.GEv6.TensorAxis.manuscript_shadow_complementary_exact",
+    "Nightfall.GEv6.TensorAxis.manuscript_shadow_saturation"
+  ]
+}
