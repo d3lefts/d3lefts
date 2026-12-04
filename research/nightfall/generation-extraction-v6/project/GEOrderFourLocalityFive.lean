@@ -1,5 +1,5 @@
 import GEOrderFourAmbientOptimum
-import GEShadowOptima
+import GEAnnihilatorWitnesses
 import GEWalshSeedData
 
 /-! Section 11 locality-five model transfer. The analytic atom bound below

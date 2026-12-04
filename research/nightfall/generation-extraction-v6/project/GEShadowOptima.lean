@@ -69,54 +69,6 @@ theorem shadow4_card_le_4 (H : Finset Mask16) (hH : XorSpace H)
     _ ≤ 2^2 := by gcongr
     _ = 4 := by decide
 
-theorem spanMask_space (B : List Mask16) : XorSpace (spanMaskList B).toFinset := by
-  induction B with
-  | nil => simp [spanMaskList,XorSpace]
-  | cons b B ih =>
-    let S := (spanMaskList B).toFinset
-    have hmem (x : Mask16) : x ∈ (spanMaskList (b::B)).toFinset ↔
-        x ∈ S ∨ ∃ y ∈ S, y ^^^ b = x := by
-      simp [S,spanMaskList,List.mem_map]
-    refine ⟨(hmem 0).mpr (Or.inl ih.1),?_⟩
-    intro x hx y hy
-    rcases (hmem x).mp hx with hx | ⟨u,hu,rfl⟩
-    · rcases (hmem y).mp hy with hy | ⟨v,hv,rfl⟩
-      · exact (hmem _).mpr (Or.inl (ih.2 x hx y hy))
-      · exact (hmem _).mpr (Or.inr ⟨x ^^^ v,ih.2 x hx v hv,by ac_rfl⟩)
-    · rcases (hmem y).mp hy with hy | ⟨v,hv,rfl⟩
-      · exact (hmem _).mpr (Or.inr ⟨u ^^^ y,ih.2 u hu y hy,by ac_rfl⟩)
-      · have he : (u ^^^ b) ^^^ (v ^^^ b) = u ^^^ v := by
-          calc
-            _ = (u ^^^ v) ^^^ (b ^^^ b) := by ac_rfl
-            _ = _ := by rw [BitVec.xor_self,BitVec.xor_zero]
-        rw [he]
-        exact (hmem _).mpr (Or.inl (ih.2 u hu v hv))
-
-theorem spanMask_avoids (B : List Mask16) (k : ℕ)
-    (h : (spanMaskList B).all (fun x => decide (x = 0 ∨ k < maskRank x)) = true) :
-    avoidsRankBall k (spanMaskList B).toFinset := by
-  intro x hx h0 hb
-  have hh := of_decide_eq_true (List.all_eq_true.mp h x (List.mem_toFinset.mp hx))
-  have hr := (order_four_rank_realization k x).mp hb
-  exact (not_lt_of_ge hr) (hh.resolve_left h0)
-
-def locality4Basis : List Mask16 := [46701,2998] -- 0xb66d, 0x0bb6
-def locality5Basis : List Mask16 := [27581,48598]
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem locality4_witness_checked :
-    (spanMaskList locality4Basis).toFinset.card = 4 ∧
-      (spanMaskList locality4Basis).all (fun x => decide (x = 0 ∨ 4 < maskRank x)) = true := by
-  decide
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem locality5_witness_checked :
-    (spanMaskList locality5Basis).toFinset.card = 4 ∧
-      (spanMaskList locality5Basis).all (fun x => decide (x = 0 ∨ 5 < maskRank x)) = true := by
-  decide
-
 /-- Exact maximum in the actual rank-ball avoidance model. -/
 theorem locality3_avoiding_space_optimum :
     (∃ H : Finset Mask16, XorSpace H ∧ avoidsRankBall 3 H ∧ H.card = 64) ∧
@@ -131,39 +83,6 @@ theorem locality4_avoiding_space_optimum :
   exact ⟨⟨(spanMaskList locality4Basis).toFinset,spanMask_space _,
     spanMask_avoids _ _ locality4_witness_checked.2,locality4_witness_checked.1⟩,
     shadow4_card_le_4⟩
-
-theorem annihilator_law_atom (H : Finset Mask16) (hH : XorSpace H) (x : Mask16) :
-    annihilatorLaw H x = 0 ∨ annihilatorLaw H x = (H.card : ℝ)/65536 := by
-  classical
-  by_cases h : ∃ v ∈ H, maskWalshSign v x = -1
-  · obtain ⟨v,hv,hf⟩ := h
-    left
-    simp [annihilatorLaw,freq_walsh_zero_of_flip H hH x v hv hf]
-  · right
-    have he : ∀ v ∈ H, maskWalshSign v x = 1 := by
-      intro v hv
-      have hn : maskWalshSign v x ≠ -1 := fun he => h ⟨v,hv,he⟩
-      unfold maskWalshSign at hn ⊢
-      by_cases hh : maskParity v x <;> simp_all
-    rw [annihilatorLaw,freq_walsh_card_of_no_flip H x he]
-
-theorem annihilator_law_entropy (H : Finset Mask16) (hH : XorSpace H) :
-    entropy (annihilatorLaw H) = Real.log (65536/(H.card:ℝ)) := by
-  have hpos : 0 < (H.card:ℝ) := by
-    exact_mod_cast Finset.card_pos.mpr ⟨0,hH.1⟩
-  let a : ℝ := (H.card:ℝ)/65536
-  have he (x : Mask16) : Real.negMulLog (annihilatorLaw H x) =
-      -(annihilatorLaw H x)*Real.log a := by
-    rcases annihilator_law_atom H hH x with h | h
-    · simp [h]
-    · rw [h]
-      rfl
-  unfold entropy
-  simp_rw [he]
-  rw [← Finset.sum_mul,Finset.sum_neg_distrib,annihilator_law_total H hH]
-  dsimp [a]
-  rw [Real.log_div hpos.ne' (by norm_num),Real.log_div (by norm_num) hpos.ne']
-  ring
 
 theorem locality3_linear_shadow_entropy :
     (∃ H : Finset Mask16, XorSpace H ∧ avoidsRankBall 3 H ∧
