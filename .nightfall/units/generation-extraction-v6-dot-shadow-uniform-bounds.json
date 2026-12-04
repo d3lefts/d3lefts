@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-dot-shadow-uniform-bounds",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorShadowUniformBounds"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.axis_uniform_value_sets",
+    "Nightfall.GEv6.TensorAxis.axis_uniform_ambient_forces_full_entropy_iff",
+    "Nightfall.GEv6.TensorAxis.axis_uniform_ambient_sparse_upper"
+  ]
+}
