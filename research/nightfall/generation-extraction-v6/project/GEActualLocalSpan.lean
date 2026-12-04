@@ -55,7 +55,7 @@ theorem dot_char_sum (v : W I) :
           apply Finset.sum_congr rfl
           intro y _
           rw [dot_add_right,he,sgn_add_one]
-        _ = _ := Finset.sum_neg_distrib
+        _ = _ := by rw [Finset.sum_neg_distrib]
     linear_combination hsum/2
 
 def pairing (A B : Matrix (W I) (W I) ℂ) : ℂ :=
@@ -78,7 +78,9 @@ theorem pairing_pauli (u v a b : W I) :
       (∑ p : W I,star (locPauli u v p q)*locPauli a b p q) =
         if u=a then sgn (dot (v-b) q) else 0 := by
     rw [Finset.sum_eq_single (q+u)]
-    · simp only [locPauli,if_pos rfl,star_sgn]
+    · change star (if q+u=q+u then sgn (dot v q) else 0) *
+          (if q+u=q+a then sgn (dot b q) else 0) = _
+      rw [if_pos rfl,star_sgn]
       by_cases hua : u=a
       · subst a
         rw [if_pos rfl,if_pos rfl,dot_sub_left,sgn_mul]
@@ -93,7 +95,8 @@ theorem pairing_pauli (u v a b : W I) :
     rw [dot_char_sum]
     by_cases hvb : v=b
     · simp [hua,hvb]
-    · simp [hua,hvb]
+    · have hne : v-b ≠ 0 := sub_ne_zero.mpr hvb
+      simp [hua,hvb,hne]
   · simp [hua]
 
 theorem locPauli_independent :
@@ -116,7 +119,7 @@ theorem locPauli_spans :
     Submodule.span ℂ (Set.range (fun a : W I × W I => locPauli a.1 a.2)) = ⊤ := by
   apply Submodule.eq_top_of_finrank_eq
   rw [finrank_span_eq_card locPauli_independent]
-  simp [Matrix, Fintype.card_prod, pow_two, mul_comm]
+  simp [Matrix, Fintype.card_prod, Module.finrank_pi_fintype]
 
 end Local
 
@@ -159,7 +162,8 @@ theorem local_pauli_lift (S : Finset (Fin n)) (u v : S → ZMod 2) :
     rw [hz,add_zero]
     have hf : univ.filter (fun i => i∈S) = S := by ext i; simp
     rw [hf]
-    rw [← Finset.sum_attach]
+    have hu : (univ : Finset S) = S.attach := by ext i; simp
+    rw [hu,← Finset.sum_attach S]
     apply Finset.sum_congr rfl
     intro i hi
     simp [extendMask,i.property]
@@ -187,8 +191,8 @@ def localCompressLinear (S : Finset (Fin n)) :
   toFun L := compressM C (localOpW S L)
   map_add' L M := by
     ext a b
-    by_cases h : ∀ i, i∉S → (a:Word n) i=(b:Word n) i <;>
-      simp [compressM,localOpW,h,Matrix.add_apply]
+    simp only [compressM,localOpW,Matrix.add_apply]
+    split_ifs <;> simp_all
   map_smul' c L := by
     ext a b
     by_cases h : ∀ i, i∉S → (a:Word n) i=(b:Word n) i <;>
