@@ -1,0 +1,14 @@
+{
+  "id": "generation-extraction-v6-dot-concrete-collision-focus",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEConcreteShadow"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.maskDot_adjoint",
+    "Nightfall.GEv6.walsh_seed_properties",
+    "Nightfall.GEv6.all_five_walsh_realized",
+    "Nightfall.GEv6.order_four_shadow3_collision",
+    "Nightfall.GEv6.order_four_shadow4_collision"
+  ]
+}
