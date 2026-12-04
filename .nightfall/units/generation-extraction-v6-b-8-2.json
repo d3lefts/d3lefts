@@ -7,6 +7,12 @@
   "declarations": [
     "Nightfall.GEv6.BlockProductSupport.blockHybrid_positive",
     "Nightfall.GEv6.BlockProductSupport.blockProduct_reach",
-    "Nightfall.GEv6.BlockProductSupport.common_constant_on_blockProduct"
+    "Nightfall.GEv6.BlockProductSupport.common_constant_on_blockProduct",
+    "Nightfall.GEv6.BlockProductSupport.edgeBlock_size",
+    "Nightfall.GEv6.BlockProductSupport.edgeFactor_nonneg",
+    "Nightfall.GEv6.BlockProductSupport.edgeFactor_local",
+    "Nightfall.GEv6.BlockProductSupport.edgeFactor_product",
+    "Nightfall.GEv6.BlockProductSupport.edgeFactor_total",
+    "Nightfall.GEv6.BlockProductSupport.edge_product_witness"
   ]
 }

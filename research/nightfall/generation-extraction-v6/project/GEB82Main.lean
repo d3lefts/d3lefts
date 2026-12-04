@@ -1,1 +1,1 @@
-import GEBlockProductSupport
+import GEBlockEdgeLaw

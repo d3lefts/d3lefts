@@ -33,7 +33,8 @@ theorem edgeBlock_size (S : Finset ι) (k : ℕ) (hS : S.card ≤ k)
         · simpa [edgeBlock,hs] using he
       _ ≤ k := by simpa using hk
 
-def edgeFactor (S : Finset ι) (x y : ∀ i, A i)
+open Classical in
+noncomputable def edgeFactor (S : Finset ι) (x y : ∀ i, A i)
     (b : Option ι) (z : ∀ i, A i) : ℝ :=
   match b with
   | none => if (∀ i ∈ S, z i = x i) ∨ (∀ i ∈ S, z i = y i) then 1/2 else 0
@@ -42,8 +43,15 @@ def edgeFactor (S : Finset ι) (x y : ∀ i, A i)
 theorem edgeFactor_nonneg (S : Finset ι) (x y : ∀ i, A i) (b : Option ι)
     (z : ∀ i, A i) : 0 ≤ edgeFactor S x y b z := by
   classical
-  cases b <;> simp only [edgeFactor] <;> split <;> norm_num
-  split <;> norm_num
+  cases b with
+  | none =>
+    simp only [edgeFactor]
+    split <;> norm_num
+  | some i =>
+    simp only [edgeFactor]
+    split
+    · norm_num
+    · split <;> norm_num
 
 theorem edgeFactor_local (S : Finset ι) (x y : ∀ i, A i)
     (b : Option ι) (z z' : ∀ i, A i)

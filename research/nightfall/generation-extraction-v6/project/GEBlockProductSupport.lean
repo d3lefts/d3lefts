@@ -54,7 +54,6 @@ theorem blockProduct_reach (Ω : Set (∀ i, A i)) (k : ℕ)
         funext i
         simp [blockHybrid]
       rw [he]
-      exact Relation.ReflTransGen.refl
     | @insert b S hb ih =>
       apply ih.tail
       apply edge_of_agree (S := univ.filter (fun i => blk i = b)) (hsize b)
