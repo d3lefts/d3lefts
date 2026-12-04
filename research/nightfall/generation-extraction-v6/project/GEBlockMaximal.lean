@@ -54,7 +54,9 @@ theorem block_generator_contains_edge (k : ℕ) (hk : 1 ≤ k)
     · change 0 ≤ nu z - lam * edgeLaw x y z
       simpa [edgeLaw,hz] using hnu z
   have hrem1 : ∑ z, rem z = 1 - lam := by
-    simp only [rem,Finset.sum_sub_distrib,← Finset.mul_sum,hnu1,hprob.2,mul_one]
+    simp only [rem,Finset.sum_sub_distrib,← Finset.mul_sum]
+    change (∑ z : (∀ i,A i), nu z) - lam * (∑ z : (∀ i,A i), L z) = 1-lam
+    rw [hnu1,hprob.2,mul_one]
   let w : Option X → ℝ := fun t => match t with
     | none => lam
     | some z => rem z
