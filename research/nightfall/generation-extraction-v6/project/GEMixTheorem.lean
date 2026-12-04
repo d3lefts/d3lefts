@@ -311,10 +311,9 @@ theorem regroup (ℓ : ι → V) (S : Finset ι) (p : W → ℝ) (σ : W → ι 
   rw [Finset.sum_eq_single (Xread ℓ S (σ w) s)]
   · simp only [if_pos (rfl : Xread ℓ S (σ w) s = Xread ℓ S (σ w) s)]
     rw [Finset.sum_eq_single (Zdec ℓ S (σ w))]
-    · rw [if_pos rfl]
-      ring
+    · simp
     · intro z _ hz
-      rw [if_neg (Ne.symm hz)]
+      simp [Ne.symm hz]
     · intro h; exact absurd (Finset.mem_univ _) h
   · intro x _ hx
     simp [Ne.symm hx]
