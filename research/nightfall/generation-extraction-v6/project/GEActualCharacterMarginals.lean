@@ -121,7 +121,7 @@ theorem local_expect_matrixUnits (l : Module.Dual (ZMod 2) C) (S : Finset (Fin n
       rw [Finset.sum_eq_single (fun i : S => u i)]
       · rw [Finset.sum_eq_single (fun i : S => v i)]
         · simp [hc]
-          ring
+          split_ifs <;> first | ring | contradiction
         · intro b _ hb
           simp [hc,Ne.symm hb]
         · simp
