@@ -1,0 +1,13 @@
+{
+  "id": "generation-extraction-v6-dot-robust-corollary",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GERobustTaskCorollary"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.task_evaluation_character_zero",
+    "Nightfall.GEv6.task_evaluation_character_add",
+    "Nightfall.GEv6.robust_task_clique_entropy",
+    "Nightfall.GEv6.robust_known_support_bits"
+  ]
+}
