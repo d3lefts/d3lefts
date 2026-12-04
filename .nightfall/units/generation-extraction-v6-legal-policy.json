@@ -1,0 +1,16 @@
+{
+  "id": "generation-extraction-v6-legal-policy",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELegalPolicy"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.legal_fits_succ",
+    "Nightfall.GEv6.legal_zero_tree_loss",
+    "Nightfall.GEv6.legal_restrict_record",
+    "Nightfall.GEv6.legal_restrict_known",
+    "Nightfall.GEv6.legal_repeat_loss",
+    "Nightfall.GEv6.legal_policy_reduction",
+    "Nightfall.GEv6.legal_optimal_risk"
+  ]
+}
