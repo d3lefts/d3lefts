@@ -2,7 +2,8 @@
   "id": "generation-extraction-v6-7-5-claude",
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
-    "GESupportCore"
+    "GESupportCore",
+    "GESupportCoreHet"
   ],
   "declarations": [
     "Nightfall.GEv6.oneDiff_of_off",
@@ -23,6 +24,32 @@
     "Nightfall.GEv6.conditional_pos_iff",
     "Nightfall.GEv6.component_cut_trivial",
     "Nightfall.GEv6.component_gk_subsingleton",
-    "Nightfall.GEv6.support_core_fixed_split"
+    "Nightfall.GEv6.support_core_fixed_split",
+    "Nightfall.GEv6.Het.prodH_total",
+    "Nightfall.GEv6.Het.productH_prob",
+    "Nightfall.GEv6.Het.productH_compact",
+    "Nightfall.GEv6.Het.pointPH_allowed",
+    "Nightfall.GEv6.Het.prodH_pointPH",
+    "Nightfall.GEv6.Het.generatorH_nonempty",
+    "Nightfall.GEv6.Het.wynerH_generator_exists",
+    "Nightfall.GEv6.Het.wynerH_minimum_cost",
+    "Nightfall.GEv6.Het.wynerH_const_eq_wynerCI",
+    "Nightfall.GEv6.Het.hybridH_empty",
+    "Nightfall.GEv6.Het.hybridH_univ",
+    "Nightfall.GEv6.Het.productH_positive_hybrid",
+    "Nightfall.GEv6.Het.oneDiffH_of_off",
+    "Nightfall.GEv6.Het.oneDiffH_unique",
+    "Nightfall.GEv6.Het.dLabelH_on_support",
+    "Nightfall.GEv6.Het.dLabelH_edge",
+    "Nightfall.GEv6.Het.dLabelH_positive_mass",
+    "Nightfall.GEv6.Het.generatorH_support_positive",
+    "Nightfall.GEv6.Het.productH_generator_determines_dLabelH",
+    "Nightfall.GEv6.Het.pairPH_allowed",
+    "Nightfall.GEv6.Het.prodH_pairPH",
+    "Nightfall.GEv6.Het.dLabelH_maximal",
+    "Nightfall.GEv6.Het.wynerH_support_core_split",
+    "Nightfall.GEv6.Het.conditionalH_pos_iff",
+    "Nightfall.GEv6.Het.componentH_cut_common_trivial",
+    "Nightfall.GEv6.Het.supportH_core_fixed_split"
   ]
 }
