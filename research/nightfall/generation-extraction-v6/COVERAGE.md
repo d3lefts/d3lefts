@@ -350,3 +350,7 @@ The certificate hypotheses in `BoundedHistoryLower` and `BoundedHistoryUpper` qu
 ### All-depth annihilator laws for uniform ambient shadow costs (§11.1)
 
 [Run #558](https://github.com/d3lefts/d3lefts/actions/runs/47314899125), [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47314899125/artifacts/15830982844), integrates six standard-axiom endpoints. The actual tensor-frequency subspace gives a normalized law uniform on its annihilator; its Walsh transform is exactly the indicator of the subspace. If the subspace avoids nonzero tested frequencies, the construction attains the ambient Wyner cost `ln |secret space| - ln |subspace|`. The maximal-dimension, bit-normalized assembly and final comparison to the frozen §11.1 are still open.
+
+### Repaired aggregate orbit realization
+
+[Focused kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47318902435/artifacts/15834897858) covers all 20 named declarations of the repaired GEOrbitRealization, including generator linearity, involutivity and exact rank realization. Integrated the verified blob from `4748cb9e34208c6ef5ba39ede9a770abad32945a` after confirming its shared predecessor had not changed. This resolves the two finite-elimination errors in aggregate run 47325006361. Downstream compilation and its independent receipt still require an aggregate replay.
