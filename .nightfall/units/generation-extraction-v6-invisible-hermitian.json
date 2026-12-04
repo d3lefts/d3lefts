@@ -1,0 +1,13 @@
+{
+  "id": "generation-extraction-v6-invisible-hermitian",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEInvisibleHermitian"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.HermitianWeyl.weyl_index_card",
+    "Nightfall.GEv6.HermitianWeyl.coordinate_pairing",
+    "Nightfall.GEv6.HermitianWeyl.mem_invisible_span_iff",
+    "Nightfall.GEv6.HermitianWeyl.invisible_hermitian_dimension"
+  ]
+}
