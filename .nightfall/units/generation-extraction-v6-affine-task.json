@@ -5,7 +5,8 @@
     "GEAffineTask",
     "GEAffineTaskCount",
     "GEAffineTaskDimension",
-    "GEOriginalReadSets"
+    "GEOriginalReadSets",
+    "GEActualTaskRecovery"
   ],
   "declarations": [
     "Nightfall.PaperVIIAffinePosterior.trace_consistent",
@@ -44,6 +45,15 @@
     "Nightfall.PaperVIIAffinePosterior.intersection_rank_le_best",
     "Nightfall.PaperVIIAffinePosterior.best_intersection_attained",
     "Nightfall.PaperVIIAffinePosterior.adaptive_intersection_bound",
-    "Nightfall.PaperVIIAffinePosterior.fixed_intersection_attains"
+    "Nightfall.PaperVIIAffinePosterior.fixed_intersection_attains",
+    "Nightfall.PaperVIIAffinePosterior.trace_representative_spec",
+    "Nightfall.PaperVIIAffinePosterior.trace_partition_card",
+    "Nightfall.PaperVIIAffinePosterior.guess_partition_card",
+    "Nightfall.PaperVIIAffinePosterior.recovery_bound_from_fibers",
+    "Nightfall.PaperVIIAffinePosterior.recovery_eq_from_fibers",
+    "Nightfall.PaperVIIAffinePosterior.binary_task_guess_bound",
+    "Nightfall.PaperVIIAffinePosterior.reachable_decoder_spec",
+    "Nightfall.PaperVIIAffinePosterior.adaptive_recovery_bound",
+    "Nightfall.PaperVIIAffinePosterior.fixed_recovery_attains"
   ]
 }
