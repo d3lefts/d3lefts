@@ -89,6 +89,7 @@ theorem tensorCode_dim (L : ℕ) :
   rw [Module.finrank_pi_fintype]
   simp only [Module.finrank_self,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one]
   rw [← Nat.card_eq_fintype_card,basisSites_card]
+  norm_num
 
 theorem tensorCode_card (L : ℕ) :
     Fintype.card (tensorCode L)=2^((2:ℕ)^L) := by
