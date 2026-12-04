@@ -1,0 +1,15 @@
+{
+  "id": "generation-extraction-v6-b-8-4",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEB84Main"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.BlockAlgebraDim.block_finrank",
+    "Nightfall.GEv6.BlockAlgebraDim.genAlg_finrank",
+    "Nightfall.GEv6.BlockAlgebraDim.edge_eq_move",
+    "Nightfall.GEv6.BlockAlgebraDim.code_reach_iff",
+    "Nightfall.GEv6.BlockAlgebraDim.code_genAlg_dimension",
+    "Nightfall.GEv6.BlockAlgebraDim.code_genAlg_dimension_pow"
+  ]
+}
