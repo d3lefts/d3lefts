@@ -13,7 +13,8 @@ variable {V : Type*} [AddCommGroup V] [Module (ZMod 2) V] [Fintype V]
 
 local instance dualFinite (U : Type*) [AddCommGroup U] [Module (ZMod 2) U] [Fintype U] :
     Fintype (Module.Dual (ZMod 2) U) :=
-  Fintype.ofFinite (Module.Dual (ZMod 2) U)
+  @Fintype.ofFinite _ (Finite.of_injective (fun f : Module.Dual (ZMod 2) U => (f : U → ZMod 2))
+    DFunLike.coe_injective)
 
 def restrictDual (D : Submodule (ZMod 2) V) :
     Module.Dual (ZMod 2) V →ₗ[ZMod 2] Module.Dual (ZMod 2) D where
@@ -45,8 +46,10 @@ theorem restrictDual_kernel_dimension (D : Submodule (ZMod 2) V) :
     Module.finrank (ZMod 2) (LinearMap.ker (restrictDual D)) =
       Module.finrank (ZMod 2) V - Module.finrank (ZMod 2) D := by
   have h := LinearMap.finrank_range_add_finrank_ker (restrictDual D)
-  rw [LinearMap.range_eq_top.mpr (restrictDual_surjective D), Submodule.finrank_top,
-    dual_dimension, dual_dimension] at h
+  rw [LinearMap.range_eq_top.mpr (restrictDual_surjective D)] at h
+  have htop : Module.finrank (ZMod 2) (⊤ : Submodule (ZMod 2) (Module.Dual (ZMod 2) D)) =
+      Module.finrank (ZMod 2) (Module.Dual (ZMod 2) D) := by simp
+  rw [htop, dual_dimension, dual_dimension] at h
   omega
 
 def fiberEquiv (D : Submodule (ZMod 2) V) (l : Module.Dual (ZMod 2) V) :
@@ -58,9 +61,9 @@ def fiberEquiv (D : Submodule (ZMod 2) V) (l : Module.Dual (ZMod 2) V) :
   right_inv m := by apply Subtype.ext; simp
 
 theorem restriction_fiber_card (D : Submodule (ZMod 2) V) (l : Module.Dual (ZMod 2) V) :
-    Fintype.card {m : Module.Dual (ZMod 2) V // restrictDual D m = restrictDual D l} =
+    Nat.card {m : Module.Dual (ZMod 2) V // restrictDual D m = restrictDual D l} =
       2 ^ (Module.finrank (ZMod 2) V - Module.finrank (ZMod 2) D) := by
-  rw [← Fintype.card_congr (fiberEquiv D l)]
+  rw [← Nat.card_congr (fiberEquiv D l), Nat.card_eq_fintype_card]
   first
   | rw [Module.card_eq_pow_finrank (K := ZMod 2) (V := LinearMap.ker (restrictDual D)), ZMod.card]
   | rw [card_eq_pow_finrank (K := ZMod 2) (V := LinearMap.ker (restrictDual D)), ZMod.card]
@@ -85,13 +88,13 @@ theorem lowInCode_dimension (k : ℕ) :
 /-- Every character-class of the actual code dual has exactly
 2^(r-a_k) elements, without counting duplicate ambient extensions. -/
 theorem character_class_card (k : ℕ) (l : Module.Dual (ZMod 2) C) :
-    Fintype.card {m : Module.Dual (ZMod 2) C //
+    Nat.card {m : Module.Dual (ZMod 2) C //
         restrictDual (lowInCode C k) m = restrictDual (lowInCode C k) l} =
       2 ^ (Module.finrank (ZMod 2) C - Module.finrank (ZMod 2) (lowSpan C k)) := by
   rw [restriction_fiber_card,lowInCode_dimension]
 
 theorem character_class_entropy_bits (k : ℕ) (l : Module.Dual (ZMod 2) C) :
-    Real.log (Fintype.card {m : Module.Dual (ZMod 2) C //
+    Real.log (Nat.card {m : Module.Dual (ZMod 2) C //
         restrictDual (lowInCode C k) m = restrictDual (lowInCode C k) l} : ℝ) / Real.log 2 =
       (Module.finrank (ZMod 2) C : ℝ) - Module.finrank (ZMod 2) (lowSpan C k) := by
   rw [character_class_card]
