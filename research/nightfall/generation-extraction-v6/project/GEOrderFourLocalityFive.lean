@@ -26,7 +26,7 @@ theorem shadow_atom_le_inv_subspace_card (k : ℕ) (q : Mask16 → ℝ)
     rw [BitVec.xor_self]
     apply freq_walsh_card_of_no_flip
     intro v _
-    rw [maskSign_symm v 0, maskSign_zero]
+    exact (maskSign_symm v (0 : Mask16)).trans (maskSign_zero v)
   have hswap :
       (∑ x, q x * F x) =
         ∑ s : Mask16, freqIndicator H s * (maskWalshSign s a : ℝ) * realMaskWalsh q s := by
@@ -50,7 +50,11 @@ theorem shadow_atom_le_inv_subspace_card (k : ℕ) (q : Mask16 → ℝ)
   have hmass : (∑ x, q x * F x) = 1 := by
     rw [hswap, Finset.sum_eq_single (0 : Mask16)]
     · rw [realMaskWalsh_zero, h1, maskSign_zero]
-      simp [freqIndicator, hH.1]
+      have hf : freqIndicator H (0 : Mask16) = 1 := by
+        unfold freqIndicator
+        rw [if_pos hH.1]
+      rw [hf]
+      norm_num
     · intro s _ hs
       by_cases hm : s ∈ H
       · simp [hv s (hball hm) hs]
@@ -177,7 +181,9 @@ theorem locality5_test_space_mem (x : Mask16) :
     obtain ⟨y, _, rfl⟩ := Finset.mem_map.mp hx
     change ((y ++ (0 : BitVec 2)).getLsbD 0 = false) ∧
       ((y ++ (0 : BitVec 2)).getLsbD 1 = false)
-    simp [BitVec.getLsbD_append]
+    constructor
+    · rw [BitVec.getLsbD_append, if_pos (by decide : (0 : ℕ) < 2)] <;> decide
+    · rw [BitVec.getLsbD_append, if_pos (by decide : (1 : ℕ) < 2)] <;> decide
   · rintro ⟨h0, h1⟩
     apply Finset.mem_map.mpr
     refine ⟨BitVec.extractLsb' 2 14 x, Finset.mem_univ _, ?_⟩
@@ -187,7 +193,11 @@ theorem locality5_test_space_mem (x : Mask16) :
     rw [BitVec.getLsbD_append]
     by_cases h : i < 2
     · rw [if_pos h]
-      interval_cases i <;> simp [h0, h1]
+      interval_cases i
+      · change false = x.getLsbD 0
+        exact h0.symm
+      · change false = x.getLsbD 1
+        exact h1.symm
     · rw [if_neg h, BitVec.getLsbD_extractLsb']
       have hh : i - 2 < 14 := by omega
       have he : 2 + (i - 2) = i := by omega
@@ -199,18 +209,22 @@ theorem locality5_test_space_xor : XorSpace locality5TestSpace := by
   obtain ⟨hx0, hx1⟩ := (locality5_test_space_mem x).mp hx
   obtain ⟨hy0, hy1⟩ := (locality5_test_space_mem y).mp hy
   apply (locality5_test_space_mem (x ^^^ y)).mpr
-  simp [BitVec.getLsbD_xor, hx0, hx1, hy0, hy1]
+  constructor
+  · rw [BitVec.getLsbD_xor, hx0, hy0] <;> decide
+  · rw [BitVec.getLsbD_xor, hx1, hy1] <;> decide
 
 theorem locality5_test_space_card : locality5TestSpace.card = 16384 := by
   rw [locality5TestSpace, Finset.card_map, Finset.card_univ,
     Fintype.card_congr (BitVec.equivFin (m := 14)).toEquiv, Fintype.card_fin] <;> decide
 
+set_option maxRecDepth 20000 in
 theorem locality5_test_space_in_ball : locality5TestSpace ⊆ bvRankBall pureBV 5 := by
   intro x hx
   apply (order_four_rank_realization 5 x).mpr
   by_contra! h
   have hm := locality5_rank6_in_seed x h
-  have hk := of_decide_eq_true (List.all_eq_true.mp locality5_rank6_seed_low_bits_checked x hm)
+  have hk : x.getLsbD 0 ≠ false ∨ x.getLsbD 1 ≠ false :=
+    of_decide_eq_true (List.all_eq_true.mp locality5_rank6_seed_low_bits_checked x hm)
   obtain ⟨h0, h1⟩ := (locality5_test_space_mem x).mp hx
   exact hk.elim (fun hn => hn h0) (fun hn => hn h1)
 
