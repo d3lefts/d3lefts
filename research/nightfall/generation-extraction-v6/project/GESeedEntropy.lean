@@ -1,4 +1,4 @@
-import GEQuotientPayment
+import GEComponent
 import GECompressedCenter
 
 /-! §8.1 seed entropy. A seed deterministically fixes its initial state.
@@ -18,7 +18,27 @@ theorem seed_entropy_lower (c : X → K) (init : T → X)
     (hs : ∀ t x, w t * Q t x ≠ 0 → c x = c (init t)) :
     entropy (sliceMass c (mixture w Q)) ≤ entropy w := by
   rw [common_component_law c (c ∘ init) w Q hQ hs]
-  exact deterministic_entropy_drop (c ∘ init) w hw
+  -- The shared quotient helper is restricted to Type 0; use the
+  -- universe-polymorphic coarsening identity directly here.
+  rw [entropy_coarsening (c ∘ init) w hw]
+  apply le_add_of_nonneg_right
+  apply Finset.sum_nonneg
+  intro j _
+  by_cases hj : sliceMass (c ∘ init) w j = 0
+  · rw [hj, zero_mul]
+  · have hmass := slice_nonneg (c ∘ init) w hw j
+    apply mul_nonneg hmass
+    unfold entropy
+    apply Finset.sum_nonneg
+    intro t _
+    have hnon (u : T) : 0 ≤ conditionalMass (c ∘ init) w j u := by
+      unfold conditionalMass
+      apply div_nonneg _ hmass
+      split <;> simp_all
+    apply Real.negMulLog_nonneg (hnon t)
+    have hle := Finset.single_le_sum (fun u (_ : u ∈ (univ : Finset T)) => hnon u)
+      (mem_univ t)
+    rwa [conditional_total (c ∘ init) w j hj] at hle
 
 /-- Conditional laws on the actual nonempty positive-mass fibers, and
 their mixture reconstructs the target law pointwise. -/
@@ -107,7 +127,7 @@ theorem componentFinset_eq_iff (a b : Pt Ω) :
     have hb : b ∈ componentFinset Ω k b := by
       simp [componentFinset,show Reach Ω k b b from Relation.ReflTransGen.refl]
     rw [← h] at hb
-    exact (Finset.mem_filter.mp hb).2
+    simpa only [componentFinset,Finset.mem_filter,Finset.mem_univ,true_and] using hb
   · intro h
     ext z
     simp only [componentFinset,Finset.mem_filter,Finset.mem_univ,true_and]
@@ -127,8 +147,9 @@ theorem reach_iff_componentMap (a b : Pt Ω) :
   rw [← componentFinset_eq_iff Ω k a b]
   exact ⟨Subtype.ext,fun h => congrArg Subtype.val h⟩
 
-noncomputable instance componentFintype : Fintype (Component Ω k) :=
-  Fintype.ofFinite _
+noncomputable instance componentFintype : Fintype (Component Ω k) := by
+  classical
+  exact Fintype.ofFinite _
 
 /-- The actual component label gives a lower bound for every finite seed
 law and support-preserving transition kernel. The seed initializes a

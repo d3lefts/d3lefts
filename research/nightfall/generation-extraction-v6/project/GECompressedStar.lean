@@ -17,8 +17,13 @@ theorem localOp_conjTranspose (S : Finset ι)
   have hiff : (∀ i, i ∉ S → v i = u i) ↔ (∀ i, i ∉ S → u i = v i) :=
     ⟨fun h i hi => (h i hi).symm, fun h i hi => (h i hi).symm⟩
   by_cases h : ∀ i, i ∉ S → u i = v i
-  · simp [localOp, h, hiff.mpr h, Matrix.conjTranspose_apply]
-  · simp [localOp, h, fun hv => h (hiff.mp hv), Matrix.conjTranspose_apply]
+  · have hv : ∀ i, i ∉ S → v i = u i := hiff.mpr h
+    unfold localOp
+    rw [if_pos hv, if_pos h]
+    rfl
+  · have hv : ¬ (∀ i, i ∉ S → v i = u i) := fun hh => h (hiff.mp hh)
+    unfold localOp
+    rw [if_neg hv, if_neg h, star_zero]
 
 theorem compress_conjTranspose (M : Matrix (∀ i, A i) (∀ i, A i) ℂ) :
     (compress Ω M).conjTranspose = compress Ω M.conjTranspose := by
