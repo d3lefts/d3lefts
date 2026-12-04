@@ -117,7 +117,9 @@ theorem classical_rank_le_actual_quantum_slice
   rw [← he]
   apply (task_intersection_in_actual_slice W e hW R J h0 q hJ hc).trans
   unfold actualMaxSlice
-  exact Finset.le_sup (Finset.mem_univ (0 : U))
+  exact Finset.le_sup (f := fun u : U =>
+    (taskSlice (queryBall (fun a : ↥R => e (a : V)) q) u).card)
+    (Finset.mem_univ (0 : U))
 
 theorem classical_recovery_le_slice_ratio
     (W : Submodule (ZMod 2) V) [Fintype W] [DecidableEq W]
