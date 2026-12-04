@@ -1,0 +1,16 @@
+{
+  "id": "generation-extraction-v6-a-5-3",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEMixSign"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Mix.sign_zero",
+    "Nightfall.GEv6.Mix.prod_sign",
+    "Nightfall.GEv6.Mix.sign_self_mul",
+    "Nightfall.GEv6.Mix.sign_decoding",
+    "Nightfall.GEv6.Mix.span_subset_sum",
+    "Nightfall.GEv6.Mix.lem_sign",
+    "Nightfall.GEv6.Mix.decoded_self"
+  ]
+}
