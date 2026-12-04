@@ -1,0 +1,13 @@
+{
+  "id": "generation-extraction-v6-dot-shadow-dimension",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorShadowDimension"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.binary_finrank_log_card",
+    "Nightfall.GEv6.TensorAxis.axis_shadow_bits_upper_of_avoiding_space",
+    "Nightfall.GEv6.TensorAxis.axis_shadow_bits_lower_of_tested_space",
+    "Nightfall.GEv6.TensorAxis.axis_shadow_bits_exact_of_complementary_spaces"
+  ]
+}
