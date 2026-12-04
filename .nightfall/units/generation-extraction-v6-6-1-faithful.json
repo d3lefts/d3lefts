@@ -2,11 +2,16 @@
   "id": "generation-extraction-v6-6-1-faithful",
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
-    "GEFaithfulMeasurement"
+    "GEFaithfulMeasurement",
+    "GEFaithfulTensorCopies"
   ],
   "declarations": [
     "Nightfall.GEv6.FullRank.faithful_trace",
     "Nightfall.GEv6.FullRank.outcome_positive",
-    "Nightfall.GEv6.FullRank.perfect_keys_constant"
+    "Nightfall.GEv6.FullRank.perfect_keys_constant",
+    "Nightfall.GEv6.FullRank.splitSite_injective",
+    "Nightfall.GEv6.FullRank.tensorCopies_posDef",
+    "Nightfall.GEv6.FullRank.normalized_active",
+    "Nightfall.GEv6.FullRank.zero_error_all_copies"
   ]
 }
