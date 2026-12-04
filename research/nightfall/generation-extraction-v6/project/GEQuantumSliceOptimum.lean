@@ -34,7 +34,7 @@ theorem zero_in_query_ball (label : A → W × U) (a0 : A) (h0 : label a0=0) (t 
     (0,0) ∈ queryBall label t := by
   apply Finset.mem_image.mpr
   refine ⟨fun _ => a0,Finset.mem_univ _,?_⟩
-  simp [pathFrequency,h0]
+  simp [pathFrequency,h0] <;> rfl
 
 theorem max_slice_positive (label : A → W × U) (a0 : A) (h0 : label a0=0) (t : ℕ) :
     0 < maxSliceSize label t := by
