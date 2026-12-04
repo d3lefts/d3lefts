@@ -1,0 +1,16 @@
+{
+  "id": "generation-extraction-v6-dot-tight-roots",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETightExclusion"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.tight_root_6",
+    "Nightfall.GEv6.tight_root_9",
+    "Nightfall.GEv6.tight_root_15",
+    "Nightfall.GEv6.tight_root_19",
+    "Nightfall.GEv6.tight_root_21",
+    "Nightfall.GEv6.tight_root_29",
+    "Nightfall.GEv6.tight_no_seven"
+  ]
+}
