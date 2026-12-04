@@ -1188,6 +1188,10 @@
     "Nightfall.GEv6.TensorAxis.axis_annihilator_walsh",
     "Nightfall.GEv6.TensorAxis.axis_annihilator_probability",
     "Nightfall.GEv6.TensorAxis.axis_annihilator_entropy",
-    "Nightfall.GEv6.TensorAxis.axis_annihilator_ambient_feasible"
+    "Nightfall.GEv6.TensorAxis.axis_annihilator_ambient_feasible",
+    "Nightfall.GEv6.TensorAxis.binary_finrank_log_card",
+    "Nightfall.GEv6.TensorAxis.axis_shadow_bits_upper_of_avoiding_space",
+    "Nightfall.GEv6.TensorAxis.axis_shadow_bits_lower_of_tested_space",
+    "Nightfall.GEv6.TensorAxis.axis_shadow_bits_exact_of_complementary_spaces"
   ]
 }

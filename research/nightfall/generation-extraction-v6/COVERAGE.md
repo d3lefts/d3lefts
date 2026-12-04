@@ -354,3 +354,7 @@ The certificate hypotheses in `BoundedHistoryLower` and `BoundedHistoryUpper` qu
 ### Repaired aggregate orbit realization
 
 [Focused kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47318902435/artifacts/15834897858) covers all 20 named declarations of the repaired GEOrbitRealization, including generator linearity, involutivity and exact rank realization. Integrated the verified blob from `4748cb9e34208c6ef5ba39ede9a770abad32945a` after confirming its shared predecessor had not changed. This resolves the two finite-elimination errors in aggregate run 47325006361. Downstream compilation and its independent receipt still require an aggregate replay.
+
+### Bit-normalized subspace upper and complementary exact bounds (§11.1)
+
+[Run #576](https://github.com/d3lefts/d3lefts/actions/runs/47325119264), [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47325119264/artifacts/15837533997): integration of the four audited declarations in `GETensorShadowDimension`. They give the dimension upper bound from an arbitrary avoiding subspace, the lower bound from a tested subspace, and exact equality in bits for complementary dimensions. Maximizer selection, short marginal equivalence in the common model, and final saturation assembly are separate gates. Exact sign-off count stays at 16 of 42.
