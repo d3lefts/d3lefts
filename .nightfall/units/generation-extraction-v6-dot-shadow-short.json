@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-dot-shadow-short",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorShadowShort"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.axis_short_matches_lists",
+    "Nightfall.GEv6.TensorAxis.axis_uniform_ambient_short_zero",
+    "Nightfall.GEv6.TensorAxis.axis_uniform_shadow_bits_short_zero"
+  ]
+}
