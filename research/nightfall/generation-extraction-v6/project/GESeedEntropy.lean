@@ -137,7 +137,7 @@ theorem componentFinset_eq_iff (a b : Pt Ω) :
     simp only [componentFinset,Finset.mem_filter,Finset.mem_univ,true_and]
     exact ⟨fun hz => (SupportCommon.reach_symm h).trans hz,fun hz => h.trans hz⟩
 
-abbrev Component := Set.range (componentFinset Ω k)
+noncomputable abbrev Component := Set.range (componentFinset Ω k)
 
 noncomputable def componentMap (a : Pt Ω) : Component Ω k :=
   ⟨componentFinset Ω k a,⟨a,rfl⟩⟩
