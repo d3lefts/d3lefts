@@ -125,7 +125,7 @@ theorem locPauli_spans :
   | exact (Matrix.finrank_matrix ℂ (W I) (W I)).symm
   | change _ = Module.finrank ℂ (W I → W I → ℂ)
     rw [Module.finrank_pi_fintype]
-    simp only [Module.finrank_pi_fintype,finrank_self,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one]
+    simp only [Module.finrank_pi_fintype,Module.finrank_self,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one]
     ring
 
 end Local

@@ -64,9 +64,7 @@ theorem herm_square (a : Index C) : herm C a * herm C a = 1 := by
   unfold herm
   rw [Matrix.smul_mul,Matrix.mul_smul,weyl_mul,smul_smul,smul_smul,
     code_add_self,dual_add_self,weyl_zero]
-  have h := phase_square C a
-  rw [← mul_assoc] at h
-  simpa [mul_assoc,h]
+  rw [phase_square, one_smul]
 
 theorem herm_zero : herm C (0,0)=1 := by
   simp [herm,phase,weyl_zero]
@@ -97,7 +95,7 @@ theorem hs_herm (a b : Index C) :
     calc
       star (phase C a) * (phase C a * (Fintype.card C:ℂ)) =
           (star (phase C a)*phase C a)*(Fintype.card C:ℂ) := by ring
-      _ = _ := by rw [he,one_mul]
+      _ = _ := by simp [he]
   · have hn : ¬ (a.1=b.1 ∧ a.2=b.2) := fun he => h (Prod.ext he.1 he.2)
     rw [if_neg hn,if_neg h,mul_zero,mul_zero]
 
@@ -113,7 +111,8 @@ theorem hs_hermitian_real (A B : Matrix C C ℂ)
     (hA : A.conjTranspose=A) (hB : B.conjTranspose=B) :
     star (hs C A B)=hs C A B := by
   unfold hs
-  simp only [map_sum,star_mul,star_star]
+  change (starRingEnd ℂ) (∑ p : C, ∑ q : C, star (A p q) * B p q) = _
+  simp only [map_sum, map_mul, Complex.star_def, Complex.conj_conj]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro p _
@@ -123,7 +122,8 @@ theorem hs_hermitian_real (A B : Matrix C C ℂ)
   have hb := congrArg (fun M : Matrix C C ℂ => M p q) hB
   change star (A q p)=A p q at ha
   change star (B q p)=B p q at hb
-  rw [hb,← ha]
+  change A q p * star (B q p) = star (A p q) * B p q
+  rw [hb, ← ha, star_star]
 
 theorem hs_herm_real (a : Index C) (B : Matrix C C ℂ)
     (hB : B.conjTranspose=B) :
@@ -158,7 +158,7 @@ theorem herm_independent_real :
   let L := (hsL C (herm C a)).restrictScalars ℝ
   have h := congrArg L hsum
   rw [map_sum,map_zero] at h
-  simp only [map_smul,LinearMap.restrictScalars_apply,hsL_apply,hs_herm,
+  simp only [map_smul,L,LinearMap.restrictScalars_apply,hsL_apply,hs_herm,
     Complex.real_smul] at h
   rw [Finset.sum_eq_single a] at h
   · rw [if_pos rfl] at h
@@ -187,6 +187,7 @@ theorem hermSpan_eq_rangeOf (S : Finset (Index C)) :
       Set.range (fun a : S => herm C a.val))
     have he : star (phase C a.val) • herm C a.val = weylT C a.val.1 a.val.2 := by
       rw [herm,smul_smul,phase_norm,one_smul]
+    change weylT C a.val.1 a.val.2 ∈ hermSpan C S
     rw [← he]
     exact Submodule.smul_mem _ _ h
 
@@ -210,7 +211,8 @@ theorem hermRealSpan_selfAdjoint (S : Finset (Index C)) (B : Matrix C C ℂ)
     change star ((c:ℂ)*x q p) = (c:ℂ)*x p q
     have he := congrArg (fun M : Matrix C C ℂ => M p q) ih
     change star (x q p)=x p q at he
-    rw [star_mul,Complex.star_def,Complex.conj_ofReal,he]
+    rw [star_mul, he]
+    simp [Complex.star_def, mul_comm]
 
 /-- Exact missing Hermitian direction: every accessible Weyl coefficient
 is zero, while the witness is a nonzero involution. -/
@@ -224,9 +226,8 @@ theorem missing_herm_direction (k : ℕ) (a : Index C) (ha : a ∉ adm C k) :
   have hker : hermSpan C (adm C k) ≤ LinearMap.ker (hsL C (herm C a)) := by
     apply Submodule.span_le.mpr
     rintro _ ⟨b,rfl⟩
-    rw [LinearMap.mem_ker,hsL_apply,hs_herm,if_neg]
-    intro he
-    exact ha (he ▸ b.property)
+    change hs C (herm C a) (herm C b.val) = 0
+    exact (hs_herm C a b.val).trans (if_neg (fun he => ha (he.symm ▸ b.property)))
   exact hker hB
 
 theorem zero_admissible (k : ℕ) : (0,0) ∈ adm C k := by
