@@ -50,6 +50,11 @@ theorem pinskerG_hasDerivAt (a : ℝ) {b : ℝ} (hb0 : 0 < b) (hb1 : b < 1) :
     convert h using 1
     norm_num <;> ring
   have h := ((h1.const_mul a).neg.sub (h2.const_mul (1 - a))).sub (h3.const_mul 2)
+  have hfun : (((-fun y => a * Real.log y) - fun y => (1 - a) * Real.log (1 - y)) -
+      fun y => 2 * (a - y) ^ 2) = pinskerG a := by
+    funext y
+    simp only [Pi.sub_apply, Pi.neg_apply, pinskerG]
+  rw [hfun] at h
   convert h using 1
   field_simp
   ring
@@ -77,7 +82,7 @@ theorem pinskerG_continuousOn (a : ℝ) (S : Set ℝ) (h0 : a = 0 ∨ ∀ b ∈ 
 theorem binary_pinsker {a b : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 < b) (hb1 : b < 1) :
     2 * (a - b) ^ 2 ≤ klBin a b := by
   have hle : pinskerG a a ≤ pinskerG a b := by
-    rcases le_or_lt a b with hab | hba
+    rcases le_or_gt a b with hab | hba
     · have ha1' : a < 1 := lt_of_le_of_lt hab hb1
       have hmono : MonotoneOn (pinskerG a) (Set.Ico a 1) := by
         apply monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ico a 1)
@@ -315,23 +320,23 @@ theorem sum_sliceMass_mul (c : X → Y) (q : X → ℝ) (g : Y → ℝ) :
   · simp
 
 /-- The conditional mean minimises the quadratic loss. Division by a zero mass is harmless. -/
-theorem quad_min (π u : T → ℝ) (hπ : ∀ t, 0 ≤ π t) (e : ℝ) :
-    ∑ t, π t * u t ^ 2 - (∑ t, π t * u t) ^ 2 / ∑ t, π t ≤ ∑ t, π t * (u t - e) ^ 2 := by
-  have hexp : ∑ t, π t * (u t - e) ^ 2 =
-      ∑ t, π t * u t ^ 2 - 2 * e * (∑ t, π t * u t) + e ^ 2 * ∑ t, π t := by
+theorem quad_min (pr u : T → ℝ) (hpr : ∀ t, 0 ≤ pr t) (e : ℝ) :
+    ∑ t, pr t * u t ^ 2 - (∑ t, pr t * u t) ^ 2 / ∑ t, pr t ≤ ∑ t, pr t * (u t - e) ^ 2 := by
+  have hexp : ∑ t, pr t * (u t - e) ^ 2 =
+      ∑ t, pr t * u t ^ 2 - 2 * e * (∑ t, pr t * u t) + e ^ 2 * ∑ t, pr t := by
     rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun t _ => by ring
   rw [hexp]
-  rcases (Finset.sum_nonneg fun t _ => hπ t : 0 ≤ ∑ t, π t).eq_or_lt with hm | hm
-  · have hz : ∀ t, π t = 0 := fun t =>
-      (Finset.sum_eq_zero_iff_of_nonneg (fun t _ => hπ t)).mp hm.symm t (mem_univ t)
+  rcases (Finset.sum_nonneg fun t _ => hpr t : 0 ≤ ∑ t, pr t).eq_or_lt with hm | hm
+  · have hz : ∀ t, pr t = 0 := fun t =>
+      (Finset.sum_eq_zero_iff_of_nonneg (fun t _ => hpr t)).mp hm.symm t (mem_univ t)
     simp [hz]
-  · have hsq : 0 ≤ (e * ∑ t, π t - ∑ t, π t * u t) ^ 2 / ∑ t, π t :=
+  · have hsq : 0 ≤ (e * ∑ t, pr t - ∑ t, pr t * u t) ^ 2 / ∑ t, pr t :=
       div_nonneg (sq_nonneg _) hm.le
-    have hid : (e * ∑ t, π t - ∑ t, π t * u t) ^ 2 / ∑ t, π t =
-        e ^ 2 * ∑ t, π t - 2 * e * (∑ t, π t * u t) +
-          (∑ t, π t * u t) ^ 2 / ∑ t, π t := by
-      have hm0 : ∑ t, π t ≠ 0 := hm.ne'
+    have hid : (e * ∑ t, pr t - ∑ t, pr t * u t) ^ 2 / ∑ t, pr t =
+        e ^ 2 * ∑ t, pr t - 2 * e * (∑ t, pr t * u t) +
+          (∑ t, pr t * u t) ^ 2 / ∑ t, pr t := by
+      have hm0 : ∑ t, pr t ≠ 0 := hm.ne'
       field_simp
       ring
     linarith
@@ -379,20 +384,23 @@ theorem cell_pinsker (w : T → ℝ) (R : T → Y → ℝ) (hw : ∀ t, 0 ≤ w 
   set m := ∑ t, w t * R t y with hm
   set S := ∑ t, w t * R t y * u t with hS
   set ub := ∑ t, w t * u t with hub
-  have hπ : ∀ t, 0 ≤ w t * R t y := fun t => mul_nonneg (hw t) (hR t y)
-  rcases (Finset.sum_nonneg fun t _ => hπ t : 0 ≤ m).eq_or_lt with hm0 | hmpos
+  have hpr : ∀ t, 0 ≤ w t * R t y := fun t => mul_nonneg (hw t) (hR t y)
+  rcases (Finset.sum_nonneg fun t _ => hpr t : 0 ≤ m).eq_or_lt with hm0 | hmpos
   · have hz : ∀ t, w t * R t y = 0 := fun t =>
-      (Finset.sum_eq_zero_iff_of_nonneg (fun t _ => hπ t)).mp hm0.symm t (mem_univ t)
+      (Finset.sum_eq_zero_iff_of_nonneg (fun t _ => hpr t)).mp hm0.symm t (mem_univ t)
     have hS0 : S = 0 := by
       rw [hS]
       exact Finset.sum_eq_zero fun t _ => by rw [hz t, zero_mul]
     have hc0 : cellInfo w R y = 0 := by
       unfold cellInfo
       exact Finset.sum_eq_zero fun t _ => by rw [hz t, zero_mul]
-    rw [hS0, ← hm0, hc0]
+    have hm00 : m = 0 := by
+      rw [hm]
+      exact hm0.symm
+    rw [hS0, hm00, hc0]
     simp
   · let p : T → ℝ := fun t => w t * R t y / m
-    have hp0 : ∀ t, 0 ≤ p t := fun t => div_nonneg (hπ t) hmpos.le
+    have hp0 : ∀ t, 0 ≤ p t := fun t => div_nonneg (hpr t) hmpos.le
     have hp1 : ∑ t, p t = 1 := by
       show ∑ t, w t * R t y / m = 1
       rw [← Finset.sum_div, ← hm]
@@ -410,7 +418,7 @@ theorem cell_pinsker (w : T → ℝ) (R : T → Y → ℝ) (hw : ∀ t, 0 ≤ w 
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun t _ => ?_
       show m * (w t * R t y / m * (Real.log (w t * R t y / m) - Real.log (w t))) = _
-      rcases (hπ t).eq_or_lt with h0 | hpos
+      rcases (hpr t).eq_or_lt with h0 | hpos
       · rw [← h0]
         simp
       · have hm0 : m ≠ 0 := hmpos.ne'
