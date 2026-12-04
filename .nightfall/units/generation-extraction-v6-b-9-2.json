@@ -11,6 +11,9 @@
     "Nightfall.GEv6.RankBallCount.repeatedBall_eq_distinct",
     "Nightfall.GEv6.RankBallCount.smallSubsets_card_le",
     "Nightfall.GEv6.RankBallCount.distinctBall_card_le",
-    "Nightfall.GEv6.RankBallCount.repeatedBall_card_le"
+    "Nightfall.GEv6.RankBallCount.repeatedBall_card_le",
+    "Nightfall.GEv6.RankBallCount.truncated_binomial_tilt",
+    "Nightfall.GEv6.RankBallCount.depth_log_lower",
+    "Nightfall.GEv6.RankBallCount.tensor_depth_finite"
   ]
 }
