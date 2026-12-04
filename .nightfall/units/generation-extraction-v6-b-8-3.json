@@ -22,6 +22,24 @@
     "Nightfall.GEv6.CharacterClassCount.reduced_entry_eq_expect",
     "Nightfall.GEv6.CharacterClassCount.local_expect_matrixUnits",
     "Nightfall.GEv6.CharacterClassCount.reduced_character_eq_iff",
-    "Nightfall.GEv6.CharacterClassCount.reduced_character_class_card"
+    "Nightfall.GEv6.CharacterClassCount.reduced_character_class_card",
+    "Nightfall.GEv6.ParallelOptimum.entropy_support_le",
+    "Nightfall.GEv6.ParallelOptimum.unif_nonneg",
+    "Nightfall.GEv6.ParallelOptimum.unif_total",
+    "Nightfall.GEv6.ParallelOptimum.unif_entropy",
+    "Nightfall.GEv6.ParallelOptimum.score_le_P",
+    "Nightfall.GEv6.ParallelOptimum.singleton_valid",
+    "Nightfall.GEv6.ParallelOptimum.P_attained",
+    "Nightfall.GEv6.ParallelOptimum.P_le_lowSpan",
+    "Nightfall.GEv6.ParallelOptimum.code_nonempty",
+    "Nightfall.GEv6.ParallelOptimum.uniformCode_entropy",
+    "Nightfall.GEv6.ParallelOptimum.row_entropy_le",
+    "Nightfall.GEv6.ParallelOptimum.generator_cost_lower",
+    "Nightfall.GEv6.ParallelOptimum.cosetSet_nonempty",
+    "Nightfall.GEv6.ParallelOptimum.cosetSet_card",
+    "Nightfall.GEv6.ParallelOptimum.cosetRow_allowed",
+    "Nightfall.GEv6.ParallelOptimum.cosetRow_entropy",
+    "Nightfall.GEv6.ParallelOptimum.coset_mixture",
+    "Nightfall.GEv6.ParallelOptimum.parallel_optimum"
   ]
 }
