@@ -1,0 +1,14 @@
+{
+  "id": "generation-extraction-v6-equality-replay",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEWalshEntropyEquality",
+    "GEWalshSpatialEquality"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.collision_entropy_positive_atoms",
+    "Nightfall.GEv6.nine_bit_collision_uniform_support",
+    "Nightfall.GEv6.walsh_collision_spatial_slackness",
+    "Nightfall.GEv6.autocorr_positive_on_support_sum"
+  ]
+}
