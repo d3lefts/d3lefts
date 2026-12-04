@@ -1,0 +1,11 @@
+{
+  "id": "generation-extraction-v6-dot-collision-spatial-equality",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEWalshSpatialEquality"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.walsh_collision_spatial_slackness",
+    "Nightfall.GEv6.autocorr_positive_on_support_sum"
+  ]
+}
