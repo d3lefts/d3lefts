@@ -1,0 +1,14 @@
+{
+  "id": "generation-extraction-v6-dot-tensor-rank-ball",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorRankBall"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.ternary_factor_nonzero",
+    "Nightfall.GEv6.TensorAxis.all_nonzero_binary_factors",
+    "Nightfall.GEv6.TensorAxis.pure_coefficient_iff_original_row",
+    "Nightfall.GEv6.TensorAxis.tensor_rank_ball_iff_short_row_sum",
+    "Nightfall.GEv6.TensorAxis.tensor_evaluate_is_pairing"
+  ]
+}
