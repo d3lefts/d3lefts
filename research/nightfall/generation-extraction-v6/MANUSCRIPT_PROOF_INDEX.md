@@ -25,7 +25,7 @@ Frozen source-export PDF SHA256: `30ea043156c51b8650622a23c8083153676df840b38455
 | 5.11 | 24 | `cor:compose` | Explicit proof | 3.1, 5.10; decoded-sign simulation and error accounting. |
 | 5.12 | 24 | `cor:signinfo` | Explicit proof | 5.6; deterministic coset-sign statistic entropy identity. |
 | 5.13 | 27 | `cor:quadratic` | Explicit proof | 4.2, 5.6, 5.8; cited quadratic converse to polynomial method requires formal dependency/bridge. |
-| 6.1 | 29 | `prop:zeroerror` | Explicit proof | Full-rank spectral floor and positive POVM support; GEGK support graph; physical transfer. |
+| 6.1 | 29 | `prop:zeroerror` | Explicit proof | Exact statement match in GEFaithfulTensorCopies and its imports; [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47316000724/artifacts/15830859320). See COVERAGE for the clause mapping. |
 | 6.2 | 30 | `prop:mu` | Explicit proof | Full-rank equality case, compactness and maximal-correlation operator identity. |
 | 6.3 | 30 | `prop:vanishing` | Explicit proof | 6.2; cited maximal-correlation tensorization/data processing, entropy/event argument. |
 | 6.4 | 32 | `prop:ghz` | Explicit proof | Historical GHZTwoRayMeasurement and AmbientGHZMeasurement are related source leads; Pauli-weight marginal identity requires matching. |

@@ -1177,6 +1177,10 @@
     "Nightfall.GEv6.OneQuery.two_label_sharp",
     "Nightfall.GEv6.FullRank.faithful_trace",
     "Nightfall.GEv6.FullRank.outcome_positive",
-    "Nightfall.GEv6.FullRank.perfect_keys_constant"
+    "Nightfall.GEv6.FullRank.perfect_keys_constant",
+    "Nightfall.GEv6.FullRank.splitSite_injective",
+    "Nightfall.GEv6.FullRank.tensorCopies_posDef",
+    "Nightfall.GEv6.FullRank.normalized_active",
+    "Nightfall.GEv6.FullRank.zero_error_all_copies"
   ]
 }
