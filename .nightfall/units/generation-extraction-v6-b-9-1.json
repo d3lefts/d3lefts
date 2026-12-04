@@ -29,6 +29,20 @@
     "Nightfall.GEv6.IntersectingComposition.adm_eq_product",
     "Nightfall.GEv6.IntersectingComposition.sumset_eq_product",
     "Nightfall.GEv6.IntersectingComposition.composition_rank",
-    "Nightfall.GEv6.IntersectingComposition.blockCode_dim_le_one"
+    "Nightfall.GEv6.IntersectingComposition.blockCode_dim_le_one",
+    "Nightfall.GEv6.TensorAxis.axisWeight_sum",
+    "Nightfall.GEv6.TensorAxis.wt_reindex",
+    "Nightfall.GEv6.TensorAxis.restrictLinear_bijective",
+    "Nightfall.GEv6.TensorAxis.tensorCode_dim",
+    "Nightfall.GEv6.TensorAxis.tensorCode_card",
+    "Nightfall.GEv6.TensorAxis.tensorCode_intersecting",
+    "Nightfall.GEv6.TensorAxis.tensorCode_distance_lower",
+    "Nightfall.GEv6.TensorAxis.tensorCode_minimum_witness",
+    "Nightfall.GEv6.TensorAxis.tensorCode_minimum_iff",
+    "Nightfall.GEv6.TensorAxis.tensorCode_minimum_count",
+    "Nightfall.GEv6.TensorAxis.tensorCode_lowSpan_full",
+    "Nightfall.GEv6.TensorAxis.tensorCode_translation_count",
+    "Nightfall.GEv6.TensorAxis.tensorCode_composition_rank",
+    "Nightfall.GEv6.TensorAxis.tensorCode_direct_rank"
   ]
 }

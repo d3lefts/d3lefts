@@ -1,2 +1,1 @@
-import GETensorMinSpan
-import GEIntersectingComposition
+import GETensorCodeBridge
