@@ -12,8 +12,17 @@ private def binaryComplexSign (x : ZMod 2) : ℂ := if x = 0 then 1 else -1
 
 private theorem binaryComplexSign_add (x y : ZMod 2) :
     binaryComplexSign (x + y) = binaryComplexSign x * binaryComplexSign y := by
-  fin_cases x <;> fin_cases y <;> norm_num [binaryComplexSign] <;>
-    first | rfl | (rw [show (1 : ZMod 2) + 1 = 0 by decide]; simp [binaryComplexSign])
+  have h10 : (1 : ZMod 2) ≠ 0 := by decide
+  have h11 : (1 : ZMod 2) + 1 = 0 := by decide
+  fin_cases x <;> fin_cases y
+  · change binaryComplexSign (0+0) = binaryComplexSign 0 * binaryComplexSign 0
+    simp [binaryComplexSign]
+  · change binaryComplexSign (0+1) = binaryComplexSign 0 * binaryComplexSign 1
+    simp [binaryComplexSign]
+  · change binaryComplexSign (1+0) = binaryComplexSign 1 * binaryComplexSign 0
+    simp [binaryComplexSign]
+  · change binaryComplexSign (1+1) = binaryComplexSign 1 * binaryComplexSign 1
+    simp [binaryComplexSign, h10, h11]
 
 private theorem double_zero_binary_module {A : Type*} [AddCommGroup A] [Module (ZMod 2) A]
     (x : A) : x + x = 0 := by
@@ -40,7 +49,14 @@ theorem task_evaluation_character_injective :
     congrArg (fun s : AddChar (Module.Dual (ZMod 2) V) ℂ => s f) he
   have hsign : Function.Injective binaryComplexSign := by
     intro x y h
-    fin_cases x <;> fin_cases y <;> norm_num [binaryComplexSign] at h ⊢
+    have h10 : (1 : ZMod 2) ≠ 0 := by decide
+    fin_cases x <;> fin_cases y
+    · rfl
+    · change binaryComplexSign 0 = binaryComplexSign 1 at h
+      norm_num [binaryComplexSign, h10] at h
+    · change binaryComplexSign 1 = binaryComplexSign 0 at h
+      norm_num [binaryComplexSign, h10] at h
+    · rfl
   exact hfw (hsign hval)
 
 private noncomputable def binaryCoordinates (A : Type) [AddCommGroup A] [Module (ZMod 2) A]
@@ -102,6 +118,6 @@ theorem robust_task_subspace_entropy [Module.Finite (ZMod 2) V]
   let e := (binaryCoordinates (Module.Dual (ZMod 2) J)).trans
     (Equiv.piCongrLeft (fun _ : Fin (Module.finrank (ZMod 2) J) => ZMod 2) (finCongr hd))
   exact robust_binary_walsh_restriction_entropy double_zero_binary_module _ e
-    J.dualRestrict.toAddMonoidHom (Subspace.dualRestrict_surjective J) p hp h1 B hB η hη hm'
+    J.dualRestrict.toAddMonoidHom (fun y => Subspace.dualRestrict_surjective (W := J) y) p hp h1 B hB η hη hm'
 
 end Nightfall.GEv6
