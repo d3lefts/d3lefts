@@ -1,3 +1,4 @@
+import GETensorShadowThreshold
 import GETensorShadowDimension
 import GETensorShadowAnnihilator
 import GEComponentPosterior

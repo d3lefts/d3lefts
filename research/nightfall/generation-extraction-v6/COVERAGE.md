@@ -358,3 +358,7 @@ The certificate hypotheses in `BoundedHistoryLower` and `BoundedHistoryUpper` qu
 ### Bit-normalized subspace upper and complementary exact bounds (§11.1)
 
 [Run #576](https://github.com/d3lefts/d3lefts/actions/runs/47325119264), [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47325119264/artifacts/15837533997): integration of the four audited declarations in `GETensorShadowDimension`. They give the dimension upper bound from an arbitrary avoiding subspace, the lower bound from a tested subspace, and exact equality in bits for complementary dimensions. Maximizer selection, short marginal equivalence in the common model, and final saturation assembly are separate gates. Exact sign-off count stays at 16 of 42.
+
+### Exact bit-normalized ambient saturation threshold (§11.1)
+
+[Run #585](https://github.com/d3lefts/d3lefts/actions/runs/47341119376), [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47341119376/artifacts/15844992735): integrated four audited declarations. At locality at least three, the actual ambient infimum in bits equals the full rank exactly when the rank ball is full, equivalently when locality reaches the maximum tensor rank with the locality-three floor. The low-locality case and explicit finite maximizers remain in separate assembly. Sixteen exact sign-offs; no whole §11.1 claim yet.

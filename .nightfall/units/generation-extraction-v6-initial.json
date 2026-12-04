@@ -1192,6 +1192,10 @@
     "Nightfall.GEv6.TensorAxis.binary_finrank_log_card",
     "Nightfall.GEv6.TensorAxis.axis_shadow_bits_upper_of_avoiding_space",
     "Nightfall.GEv6.TensorAxis.axis_shadow_bits_lower_of_tested_space",
-    "Nightfall.GEv6.TensorAxis.axis_shadow_bits_exact_of_complementary_spaces"
+    "Nightfall.GEv6.TensorAxis.axis_shadow_bits_exact_of_complementary_spaces",
+    "Nightfall.GEv6.TensorAxis.axis_rank_ball_full_iff_maximum",
+    "Nightfall.GEv6.TensorAxis.axis_rank_ball_card_lt_of_not_full",
+    "Nightfall.GEv6.TensorAxis.axis_shadow_bits_saturates_iff_rank_ball_full",
+    "Nightfall.GEv6.TensorAxis.axis_shadow_bits_saturates_iff_maximum"
   ]
 }
