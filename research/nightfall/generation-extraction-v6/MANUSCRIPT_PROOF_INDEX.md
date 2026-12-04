@@ -42,7 +42,7 @@ Frozen source-export PDF SHA256: `30ea043156c51b8650622a23c8083153676df840b38455
 | 10.1 | 49 | `thm:taskcurve` | Explicit proof | GEQuantumRecovery, GEQuantumAttainment, GERelationChannel; PSD/gate bridge and failure tradeoff. |
 | 10.2 | 51 | `prop:classicaltask` | Explicit proof | Historical PaperVIIAffinePosterior.trace_eq_iff_annihilator and untouched_uniform_cardinality; task restriction, attaining read set. |
 | 11.1 | 52 | `thm:shadow` | Explicit proof | GEShadowOptima, GEReadoutShadow, GEWyner; full moment equivalence, Bessel, Caratheodory, saturation. |
-| 11.2 | 53 | `cor:robustshadow` | Explicit proof | GEWalshCollision, T2UniformParseval; robust Gram/entropy proof. |
+| 11.2 | 53 | `cor:robustshadow` | Explicit proof | Matching clean statement: `Nightfall.GEv6.robust_known_support_bits`; both bit-normalized inequalities, [replay #241](https://github.com/d3lefts/d3lefts/actions/runs/47249259618). |
 | 11.3 | 54 | `prop:14bits` | Explicit proof | GEOrbitRealization, GEShadowOptima; rank-five missing masks and complementary subspace, Wyner transfer. |
 | 11.4 | 55 | `prop:fourierdual` | Explicit proof | GEWalshCollision, GEShadow, GEConcreteShadow; atom majorant and entropy bridge. |
 | 11.5 | 55 | `prop:shadow34` | Explicit proof | GEConcreteShadow, GEWalshRealization, GEShadowOptima, GEReadoutShadow. |

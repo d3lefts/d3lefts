@@ -244,3 +244,7 @@ Both fresh kernel replays and named axiom audits passed (only `propext`, `Classi
 ### General finite marginal–Fourier equivalence (§11.1)
 
 [Run #239](https://github.com/d3lefts/d3lefts/actions/runs/47244960558), source `72505a47a5289c187279c016652847a6a0910339`, [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47244960558/artifacts/15794301379): four named endpoints verify both directions for any binary secret group and family of coordinate characters. All readout distributions on lists of at most (k) coordinates agree exactly when the moments at all products of at most (k) original characters agree. The all-depth identification of these products with the tensor rank ball, and the identification of the encoded readouts with the scalar-coordinate law, are tracked separately.
+
+### Exact manuscript sign-off: robust known-support moments (§11.2)
+
+[Run #241](https://github.com/d3lefts/d3lefts/actions/runs/47249259618), source `582e76f659cb115ffe1edcb152fb771470da66e9`, [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47249259618/artifacts/15798736614): `Nightfall.GEv6.robust_known_support_bits` verifies both exact inequalities and constants in bits, on the known code’s secret space. The clique uses vector sums in the tested set and the subspace term is the actual restriction of the secret. This signs off §11.2, not off-code robustness or the aggregate build. Verified exact manuscript statements: 6 of 42 (§§3.1, 4.2, 7.1, 11.2, 11.4, 12.2).

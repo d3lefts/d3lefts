@@ -608,6 +608,10 @@
     "Nightfall.GEv6.character_readout_bit_sign",
     "Nightfall.GEv6.character_row_product_sign",
     "Nightfall.GEv6.character_signed_readout_match",
-    "Nightfall.GEv6.character_readout_match_iff_moments"
+    "Nightfall.GEv6.character_readout_match_iff_moments",
+    "Nightfall.GEv6.task_evaluation_character_zero",
+    "Nightfall.GEv6.task_evaluation_character_add",
+    "Nightfall.GEv6.robust_task_clique_entropy",
+    "Nightfall.GEv6.robust_known_support_bits"
   ]
 }
