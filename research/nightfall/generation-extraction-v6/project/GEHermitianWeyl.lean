@@ -95,7 +95,7 @@ theorem hs_herm (a b : Index C) :
     calc
       star (phase C a) * (phase C a * (Fintype.card C:ℂ)) =
           (star (phase C a)*phase C a)*(Fintype.card C:ℂ) := by ring
-      _ = _ := by simp [he]
+      _ = _ := by rw [he, one_mul]; simp
   · have hn : ¬ (a.1=b.1 ∧ a.2=b.2) := fun he => h (Prod.ext he.1 he.2)
     rw [if_neg hn,if_neg h,mul_zero,mul_zero]
 
@@ -227,7 +227,8 @@ theorem missing_herm_direction (k : ℕ) (a : Index C) (ha : a ∉ adm C k) :
     apply Submodule.span_le.mpr
     rintro _ ⟨b,rfl⟩
     change hs C (herm C a) (herm C b.val) = 0
-    exact (hs_herm C a b.val).trans (if_neg (fun he => ha (he.symm ▸ b.property)))
+    have hn : a ≠ b.val := fun h => ha (h.symm ▸ b.property)
+    rw [hs_herm, if_neg hn]
   exact hker hB
 
 theorem zero_admissible (k : ℕ) : (0,0) ∈ adm C k := by
