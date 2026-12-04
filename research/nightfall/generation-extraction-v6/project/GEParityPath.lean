@@ -67,11 +67,14 @@ theorem word_ball_exact_padding (R : Finset G) (h0 : 0 ∈ R) (q : ℕ) (u : G) 
     exact ⟨l,hl.le,hR,hs⟩
 
 noncomputable def parityLength (R : Finset G) (u : G)
-    (h : ∃ q, WordBall R q u) : ℕ := Nat.find h
+    (h : ∃ q, WordBall R q u) : ℕ := by
+  classical
+  exact Nat.find h
 
 theorem parity_length_iff (R : Finset G) (u : G)
     (h : ∃ q, WordBall R q u) (q : ℕ) :
     WordBall R q u ↔ parityLength R u h ≤ q := by
+  classical
   constructor
   · exact fun hq => Nat.find_min' h hq
   · intro hq
@@ -188,8 +191,8 @@ theorem padded_paths_exist (R : Finset G) (h0 : 0 ∈ R) (t : ℕ) (u : G)
         obtain ⟨h1,h2,h3⟩ := ih r he
         refine ⟨by simp [h1],by simp [h2],?_⟩
         intro p hp
-        simp only [List.zip,List.mem_cons] at hp
-        rcases hp with hp | hp
+        change p ∈ (a,b) :: l.zip r at hp
+        rcases List.mem_cons.mp hp with hp | hp
         · subst p; simp
         · obtain ⟨ha,hb⟩ := h3 p hp
           exact ⟨List.mem_cons.mpr (Or.inr ha),List.mem_cons.mpr (Or.inr hb)⟩
