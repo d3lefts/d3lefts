@@ -114,9 +114,13 @@ theorem Sp_ge_of_le {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) : 2 * Real.log 2 
     rw [hhalf, negMulLog_zero] at h1
     rw [hhalf] at h2
     have hax : a * s = 2 * x := by rw [ha]; field_simp
+    have key : (a * (1 / 2 * negMulLog s + s / 2 * Real.log 2) + (1 - a) * 0) +
+        (a * (1 / 2 * negMulLog s + s / 2 * Real.log 2) + (1 - a) * negMulLog s) =
+        negMulLog s + a * s * Real.log 2 := by ring
+    have hax2 : a * s * Real.log 2 = 2 * x * Real.log 2 := by rw [hax]
     unfold Sp
     rw [← hs]
-    nlinarith [h1, h2, hax]
+    linarith [h1, h2, key, hax2]
   · have hx0 : x = 0 := by linarith
     have hy0 : y = 0 := by linarith
     subst hx0
@@ -143,6 +147,7 @@ theorem Sp_nonneg {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) : 0 ≤ Sp x y := by
 
 theorem negMulLog_sum_le (s : Finset Ω) (ν : Ω → ℝ) (hν : ∀ ω, 0 ≤ ν ω) :
     negMulLog (∑ ω ∈ s, ν ω) ≤ ∑ ω ∈ s, negMulLog (ν ω) := by
+  classical
   induction s using Finset.induction_on with
   | empty => simp
   | @insert ω s hω ih =>
@@ -238,9 +243,9 @@ theorem greedy_entropy_budget (hpw : ∀ a, 0 ≤ pw a) (hpw1 : ∑ a, pw a = 1)
     rw [hsplit, Hm_split ν a]
     have hT := ih (restrictB f ν a true) (restrict_nonneg hν a true)
     have hF := ih (restrictB f ν a false) (restrict_nonneg hν a false)
-    have hL := lossMass_le_greedy hpw hpw1 ν
+    have hL := lossMass_le_greedy (f := f) hpw hpw1 ν
     rw [← ha] at hL
-    have hS := Sp_ge_min (massIf_nonneg hν a true) (massIf_nonneg hν a false)
+    have hS := Sp_ge_min (massIf_nonneg (f := f) hν a true) (massIf_nonneg (f := f) hν a false)
     have hl : 0 < Real.log 2 := Real.log_pos (by norm_num)
     unfold minority at hL
     nlinarith [hT, hF, hL, hS, hl]
@@ -352,8 +357,8 @@ theorem Hm_sum_le (ν : X → Ω → ℝ) (hν : ∀ x ω, 0 ≤ ν x ω) :
       simp only [Finset.sum_sub_distrib]
       have h1 : ∑ x, ∑ ω, m x * N ω / M = M := by
         simp only [mul_div_assoc, ← Finset.mul_sum, ← Finset.sum_mul]
-        rw [← Finset.sum_div, hMN]
-        field_simp
+        have hMne : M ≠ 0 := hMpos.ne'
+        rw [← Finset.sum_div, hMN, ← hMdef, mul_div_assoc, div_self hMne, mul_one]
       rw [h1]
       show ∑ x, m x - M = 0
       ring
@@ -393,7 +398,8 @@ theorem Hm_sum_le (ν : X → Ω → ℝ) (hν : ∀ x ω, 0 ≤ ν x ω) :
         exact this
       have := (Finset.sum_eq_zero_iff_of_nonneg (fun ω _ => hν x ω)).mp hmx ω (Finset.mem_univ ω)
       exact this
-    simp [Hm, hall]
+    have hN0 : ∀ ω, N ω = 0 := fun ω => by simp [hNdef, hall]
+    simp [Hm, hall, hN0]
 
 end Conditioning
 
