@@ -1265,6 +1265,14 @@
     "Nightfall.GEv6.autocorr_positive_on_support_sum",
     "Nightfall.GEv6.mask_collision_spatial_slackness",
     "Nightfall.GEv6.mask_autocorrelation_positive_on_support_xor",
-    "Nightfall.GEv6.manuscript_shadow3_nine_bit_support_difference"
+    "Nightfall.GEv6.manuscript_shadow3_nine_bit_support_difference",
+    "Nightfall.GEv6.FixedPartition.outsideFiber_coset",
+    "Nightfall.GEv6.FixedPartition.outsideFiber_entropy",
+    "Nightfall.GEv6.FixedPartition.blockConditionalEntropy_eq",
+    "Nightfall.GEv6.FixedPartition.fixed_partition_dtc",
+    "Nightfall.GEv6.FixedPartition.fixed_row_entropy_le",
+    "Nightfall.GEv6.FixedPartition.fixed_generator_lower",
+    "Nightfall.GEv6.FixedPartition.fixed_cosetRow_allowed",
+    "Nightfall.GEv6.FixedPartition.fixed_partition_optimum"
   ]
 }

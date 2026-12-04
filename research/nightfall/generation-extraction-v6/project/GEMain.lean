@@ -1,3 +1,4 @@
+import GEFixedPartitionOptimum
 import GEParityQuantumLower
 import GETensorShadowManuscript
 import GEBlockManuscript

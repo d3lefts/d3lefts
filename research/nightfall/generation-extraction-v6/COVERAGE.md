@@ -398,3 +398,7 @@ The [strict entropy equality replay](https://github.com/d3lefts/d3lefts/actions/
 ### Concrete nine-bit support difference (§11.7)
 
 [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47428823565/artifacts/15893847620): a feasible nine-bit law on order-four masks is uniform on a set of exactly 512 points, and every nonzero XOR of support points has zero weight in the actual rational F* certificate. The Fourier-support clause and affine-subspace exclusion remain separate integrations. Exact manuscript sign-offs remain 20 of 42.
+
+### Theorem 8.3 — overlap identities
+
+For a fixed partition, the infimum over block-product generators equals the block dual total correlation. A uniform codeword conditioned on its outside coordinates is uniform on a coset of the shortened subcode. Uniform parallel coset rows attain the infimum. Eight named endpoints passed the [kernel replay](https://github.com/d3lefts/d3lefts/actions/runs/47399728668/artifacts/15877387925). The varying-partition cost is r − pₖ by parallel_optimum. The coset, seed and common-label results give r − aₖ, as does the logarithm of the actual reduced-character class cardinality. Subtraction gives the overlap gap aₖ − pₖ in bits. Exact manuscript matches: **21 of 42**.
