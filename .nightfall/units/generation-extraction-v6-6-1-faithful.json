@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-6-1-faithful",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEFaithfulMeasurement"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.faithful_trace",
+    "Nightfall.GEv6.FullRank.outcome_positive",
+    "Nightfall.GEv6.FullRank.perfect_keys_constant"
+  ]
+}
