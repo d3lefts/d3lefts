@@ -1,0 +1,11 @@
+{
+  "id": "generation-extraction-v6-dot-collision-entropy-equality",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEWalshEntropyEquality"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.collision_entropy_positive_atoms",
+    "Nightfall.GEv6.nine_bit_collision_uniform_support"
+  ]
+}
