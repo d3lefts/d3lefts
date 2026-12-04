@@ -1,0 +1,15 @@
+{
+  "id": "generation-extraction-v6-dot-shadow-annihilator",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorShadowAnnihilator"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.axis_frequency_pair_symm",
+    "Nightfall.GEv6.TensorAxis.axis_annihilator_atom",
+    "Nightfall.GEv6.TensorAxis.axis_annihilator_walsh",
+    "Nightfall.GEv6.TensorAxis.axis_annihilator_probability",
+    "Nightfall.GEv6.TensorAxis.axis_annihilator_entropy",
+    "Nightfall.GEv6.TensorAxis.axis_annihilator_ambient_feasible"
+  ]
+}
