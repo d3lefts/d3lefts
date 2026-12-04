@@ -394,6 +394,7 @@ theorem cond_mean_decoded (L : Submodule (ZMod 2) V) (ℓ : ι → V) (σ : ι �
           ((∏ j ∈ T a, coord ℓ σ s0 j) * ∏ j ∈ T a, coord ℓ σ s0 j) := by ring
       _ = coord ℓ σ s0 a * coord ℓ σ s0 (rep a) := by rw [hk2, mul_one]
   unfold blockG
+  beta_reduce
   apply Finset.sum_congr rfl; intro a _
   apply Finset.sum_congr rfl; intro b _
   by_cases h : (Submodule.Quotient.mk (ℓ a) : V ⧸ L) = Submodule.Quotient.mk (ℓ b)
