@@ -13,6 +13,13 @@
     "Nightfall.GEv6.BlockProductSupport.edgeFactor_local",
     "Nightfall.GEv6.BlockProductSupport.edgeFactor_product",
     "Nightfall.GEv6.BlockProductSupport.edgeFactor_total",
-    "Nightfall.GEv6.BlockProductSupport.edge_product_witness"
+    "Nightfall.GEv6.BlockProductSupport.edge_product_witness",
+    "Nightfall.GEv6.BlockProductSupport.blockAllowed_prob",
+    "Nightfall.GEv6.BlockProductSupport.blockAllowed_reach",
+    "Nightfall.GEv6.BlockProductSupport.pointLaw_allowed",
+    "Nightfall.GEv6.BlockProductSupport.block_generator_exists",
+    "Nightfall.GEv6.BlockProductSupport.block_generator_common",
+    "Nightfall.GEv6.BlockProductSupport.block_cost_split_of_compact",
+    "Nightfall.GEv6.BlockProductSupport.block_cost_split"
   ]
 }

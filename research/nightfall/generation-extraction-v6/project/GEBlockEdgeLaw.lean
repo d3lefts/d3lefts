@@ -137,10 +137,10 @@ theorem edgeFactor_total (S : Finset ι) (x y : ∀ i, A i)
     by_cases hx : z = x
     · subst z
       norm_num [hne]
-    · by_cases hy : z = y <;> simp [hx,hy]
+    · by_cases hy : z = y <;> simp [hx,hy,Ne.symm hne]
   simp_rw [he]
   rw [Finset.sum_add_distrib]
-  simp
+  norm_num
 
 /-- Every nontrivial local edge is realized by an allowed normalized law
 on a partition with blocks of size at most k. -/

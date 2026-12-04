@@ -1,1 +1,1 @@
-import GEBlockEdgeLaw
+import GEBlockGenerator

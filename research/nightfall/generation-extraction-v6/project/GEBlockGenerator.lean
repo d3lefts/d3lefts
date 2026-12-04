@@ -77,7 +77,7 @@ theorem pointLaw_allowed (k : ℕ) (hk : 1 ≤ k) (x : ∀ i, A i) :
   · intro z
     by_cases hz : z = x
     · subst z
-      simp [pointLaw]
+      rw [pointLaw,if_pos rfl]
       symm
       apply Finset.prod_eq_one
       intro b _
@@ -184,5 +184,75 @@ theorem block_cost_split_of_compact {K : Type} [Fintype K] [DecidableEq K]
   change entropy (sliceMass c nu) + ∑ j, sliceMass c nu j * (G j).cost =
     entropy (sliceMass c nu) + ∑ j, sliceMass c nu j * blockCost k (conditionalMass c nu j)
   simp only [he]
+
+
+/-- The infimum splits without needing compactness or attainment.
+Approximate each conditional infimum, then assemble the finite latents. -/
+theorem block_cost_split {K : Type} [Fintype K] [DecidableEq K]
+    (k : ℕ) (hk : 1 ≤ k)
+    (nu : (∀ i, A i) → ℝ) (hnu : ∀ z, 0 ≤ nu z) (hnu1 : ∑ z, nu z = 1)
+    (c : (∀ i, A i) → K)
+    (hc : ∀ x y, Relation.ReflTransGen (Edge {z | 0 < nu z} k) x y → c x = c y)
+    (hcell : ∀ j, 0 < sliceMass c nu j) :
+    blockCost k nu = entropy (sliceMass c nu) +
+      ∑ j, sliceMass c nu j * blockCost k (conditionalMass c nu j) := by
+  classical
+  let V (p : (∀ i, A i) → ℝ) : Set ℝ :=
+    {v | ∃ G : Generator (BlockAllowed k) p, G.cost = v}
+  have hbelow (p : (∀ i, A i) → ℝ) : BddBelow (V p) := by
+    refine ⟨0,?_⟩
+    rintro v ⟨G,rfl⟩
+    exact generatorInfo_nonnegative G.w G.Q G.w_nonneg G.w_total G.Q_nonneg
+  have hne (p : (∀ i, A i) → ℝ) (hp : ∀ z, 0 ≤ p z)
+      (hp1 : ∑ z, p z = 1) : (V p).Nonempty := by
+    obtain ⟨G⟩ := block_generator_exists k hk p hp hp1
+    exact ⟨G.cost,G,rfl⟩
+  have hcond0 (j : K) : ∀ z, 0 ≤ conditionalMass c nu j z :=
+    conditional_nonneg c nu hnu j
+  have hcond1 (j : K) : ∑ z, conditionalMass c nu j z = 1 :=
+    conditional_total c nu j (hcell j).ne'
+  have hle (p : (∀ i, A i) → ℝ) (G : Generator (BlockAllowed k) p) :
+      blockCost k p ≤ G.cost := csInf_le (hbelow p) ⟨G,rfl⟩
+  have htotal : ∑ j, sliceMass c nu j = 1 :=
+    (slice_mass_total c nu).trans hnu1
+  apply le_antisymm
+  · by_contra! h
+    let rhs := entropy (sliceMass c nu) +
+      ∑ j, sliceMass c nu j * blockCost k (conditionalMass c nu j)
+    let eps := (blockCost k nu - rhs)/2
+    have heps : 0 < eps := by
+      dsimp [eps,rhs]
+      linarith
+    have hex (j : K) : ∃ G : Generator (BlockAllowed k) (conditionalMass c nu j),
+        G.cost < blockCost k (conditionalMass c nu j) + eps := by
+      have ht : sInf (V (conditionalMass c nu j)) <
+          blockCost k (conditionalMass c nu j) + eps := by
+        change blockCost k (conditionalMass c nu j) < _
+        linarith
+      obtain ⟨v,hv,hlt⟩ := exists_lt_of_csInf_lt
+        (hne _ (hcond0 j) (hcond1 j)) ht
+      obtain ⟨G,rfl⟩ := hv
+      exact ⟨G,hlt⟩
+    choose G hG using hex
+    obtain ⟨H,hH⟩ := assemble_generators (BlockAllowed k) nu c hnu hnu1 G
+    have hs : (∑ j, sliceMass c nu j * (G j).cost) ≤
+        ∑ j, sliceMass c nu j * (blockCost k (conditionalMass c nu j) + eps) :=
+      Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (hG j).le (hcell j).le
+    simp only [mul_add,Finset.sum_add_distrib,← Finset.sum_mul,htotal,one_mul] at hs
+    have hh := hle nu H
+    rw [hH] at hh
+    dsimp [eps,rhs] at hs
+    linarith
+  · change _ ≤ sInf (V nu)
+    apply le_csInf (hne nu hnu hnu1)
+    rintro v ⟨G,rfl⟩
+    obtain ⟨ct,hs⟩ := block_generator_common k nu c hc G
+    rw [generator_cost_split (BlockAllowed k) nu c G ct hs hcell]
+    have hh : (∑ j, sliceMass c nu j * blockCost k (conditionalMass c nu j)) ≤
+        ∑ j, sliceMass c nu j *
+          (restrictGenerator (BlockAllowed k) nu c G ct hs j (hcell j)).cost :=
+      Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left
+        (hle _ (restrictGenerator (BlockAllowed k) nu c G ct hs j (hcell j))) (hcell j).le
+    linarith
 
 end Nightfall.GEv6.BlockProductSupport
