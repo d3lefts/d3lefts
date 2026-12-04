@@ -5,7 +5,8 @@
     "GEMixSign",
     "GEMixCondMean",
     "GEMixGreedy",
-    "GEMixStage1"
+    "GEMixStage1",
+    "GEMixTheorem"
   ],
   "declarations": [
     "Nightfall.GEv6.Mix.sign_zero",
@@ -70,6 +71,30 @@
     "Nightfall.GEv6.Mix.gram_self_sum",
     "Nightfall.GEv6.Mix.padding_zero",
     "Nightfall.GEv6.Mix.label_accept",
-    "Nightfall.GEv6.Mix.stage1"
+    "Nightfall.GEv6.Mix.stage1",
+    "Nightfall.GEv6.Mix.sum4_swap'",
+    "Nightfall.GEv6.Mix.zr_mul_self",
+    "Nightfall.GEv6.Mix.zr_decide",
+    "Nightfall.GEv6.Mix.pathCoords_card",
+    "Nightfall.GEv6.Mix.pathMaj_congr",
+    "Nightfall.GEv6.Mix.maj_error",
+    "Nightfall.GEv6.Mix.leaf_error",
+    "Nightfall.GEv6.Mix.repOf_cls",
+    "Nightfall.GEv6.Mix.repOf_const",
+    "Nightfall.GEv6.Mix.class_mem",
+    "Nightfall.GEv6.Mix.decSet_spec",
+    "Nightfall.GEv6.Mix.pm_one_mul",
+    "Nightfall.GEv6.Mix.pm_one_of_sq",
+    "Nightfall.GEv6.Mix.prod_pm_one",
+    "Nightfall.GEv6.Mix.eps_pm",
+    "Nightfall.GEv6.Mix.coord_pm",
+    "Nightfall.GEv6.Mix.decode_from_reads",
+    "Nightfall.GEv6.Mix.kap_Xread",
+    "Nightfall.GEv6.Mix.kap_pm",
+    "Nightfall.GEv6.Mix.Xread_post",
+    "Nightfall.GEv6.Mix.regroup",
+    "Nightfall.GEv6.Mix.orth_decomp",
+    "Nightfall.GEv6.Mix.kOf_spec",
+    "Nightfall.GEv6.Mix.thm_mix"
   ]
 }
