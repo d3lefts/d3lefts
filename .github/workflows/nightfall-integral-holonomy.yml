@@ -1,0 +1,38 @@
+name: NIGHTFALL integral holonomy scoped certificate
+on:
+  push:
+    branches: [cert/integral-holonomy-20261203]
+    paths:
+      - 'research/nightfall/external-methods/nielsen-hopf-20261203/IntegralHolonomy.lean'
+      - '.github/workflows/nightfall-integral-holonomy.yml'
+permissions:
+  contents: read
+concurrency:
+  group: integral-holonomy-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  scoped:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-nightfall-lean
+      - name: Compile exact source, replay and audit axioms
+        run: |
+          set -euo pipefail
+          SRC=research/nightfall/external-methods/nielsen-hopf-20261203/IntegralHolonomy.lean
+          git rev-parse HEAD
+          sha256sum "$SRC"
+          cp "$SRC" /tmp/mathlib4/IntegralHolonomy.lean
+          (cd /tmp/mathlib4 && lake env lean -o .lake/build/lib/lean/IntegralHolonomy.olean IntegralHolonomy.lean)
+          N=Nightfall.IntegralHolonomy
+          python3 scripts/lean_bridge.py "$SRC" --workspace /tmp/mathlib4 --timeout 900 --strict \
+            --allow-axiom Classical.choice --allow-axiom Quot.sound --allow-axiom propext \
+            --decl $N.fiberEquiv --decl $N.fiber_card --decl $N.same_obs_iff \
+            --decl $N.target_fiber --decl $N.rectangle_iff --decl $N.rp2_kernel \
+            --decl $N.rp2_real_no_hidden --decl $N.rp2_binary_hidden --decl $N.sector_selection \
+            --json-out /tmp/integral-holonomy.json
+          python3 research/nightfall/formalization/product_space/check_receipts.py /tmp/integral-holonomy.json
+          cat /tmp/integral-holonomy.json
