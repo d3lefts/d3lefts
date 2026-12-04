@@ -316,3 +316,13 @@ Integrated the exact `GETensorShadowClique` source from [run #554](https://githu
 ### Exhaustive rank-orbit proof replay across all 65,536 masks
 
 [Run #556](https://github.com/d3lefts/d3lefts/actions/runs/47308248846), source `b4130ef6292ec0af11fd7414357e4a2bd34ef849`, [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47308248846/artifacts/15829273509), passed diagnostics and a fresh source-only replay for all 35 named endpoints, including `orbit_all_masks`. All eight shard blobs and the assembly blob are integrated; no changes were made to predicates, statements, compiler pins, or trust requirements. `decide +kernel` performs the original decisions by source-checked kernel proofs without native assertions. The concrete entropy applications and aggregate manuscript replay remain separate milestones. Exact manuscript sign-offs remain 12 of 42.
+
+### Integrated focused receipts for §§4.1, 6.1, 7.2(c), 8.3 and 10.1
+
+- #1331 at `ed5c6b8db72f6106084bdb7c057a9a8d28129edb`: [kernel receipt 15814658810](https://github.com/d3lefts/d3lefts/actions/runs/47278316123/artifacts/15814658810).
+- #1343 at `d970b61a2e74daa679e556dcd97927e06e01813f`: [kernel receipt 15813704838](https://github.com/d3lefts/d3lefts/actions/runs/47279300290/artifacts/15813704838).
+- #1347 at `abd2633a3427f87995f6f99f45868baf434e0f0c`: [kernel receipt 15816362377](https://github.com/d3lefts/d3lefts/actions/runs/47281504310/artifacts/15816362377).
+- #1348 at `b55e5b7f9c038d402a53156f392ef2801cebb300`: [kernel receipt 15814437133](https://github.com/d3lefts/d3lefts/actions/runs/47279223539/artifacts/15814437133).
+- #1349 at `dcf747a74759f5ac699ce4921e5da83459c60db5`: [kernel receipt 15815033278](https://github.com/d3lefts/d3lefts/actions/runs/47279513921/artifacts/15815033278).
+
+The aggregate root now imports these exact Lean sources. The manifest adds 70 distinct audit names. These focused passes are not a full-manuscript receipt.

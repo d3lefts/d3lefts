@@ -1,3 +1,11 @@
+import GECharacterClassCount
+import GEActualCharacterMarginals
+import GEParallelOptimum
+import GEQuantumSliceOptimum
+import GEQuantumSliceCircuit
+import GEExtraction
+import GEHarmonicSharp
+import GEFaithfulMeasurement
 import GETensorShadowClique
 import GETensorShadowUniformBounds
 import GETensorRankArithmetic
