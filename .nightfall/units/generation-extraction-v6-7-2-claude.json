@@ -1,0 +1,17 @@
+{
+  "id": "generation-extraction-v6-7-2-claude",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEExtraction"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Extraction.binary_pinsker",
+    "Nightfall.GEv6.Extraction.gibbs_term",
+    "Nightfall.GEv6.Extraction.log_sum_le",
+    "Nightfall.GEv6.Extraction.pinsker_bounded",
+    "Nightfall.GEv6.Extraction.quad_min",
+    "Nightfall.GEv6.Extraction.generatorInfo_eq_sum_cellInfo",
+    "Nightfall.GEv6.Extraction.cell_pinsker",
+    "Nightfall.GEv6.Extraction.extraction_requirement"
+  ]
+}
