@@ -1,0 +1,10 @@
+{
+  "id": "generation-extraction-v6-7-5-posterior",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEComponentPosterior"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Het.supportH_posterior_split"
+  ]
+}
