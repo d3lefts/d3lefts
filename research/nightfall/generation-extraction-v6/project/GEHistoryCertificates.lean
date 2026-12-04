@@ -70,7 +70,7 @@ def HistoryUpperCertificate (obs : I → X → A) (p f : X → ℝ)
     (U : HistoryTable I A) : Prop :=
   (∀ h n, 0 ≤ mass (historyMass obs p h) * U h n) ∧
   (∀ h n i, h i = none →
-    readGain obs f (historyMass obs p h) i +
+    readGain obs (historyMass obs p h) f i +
       (∑ a, mass (historyMass obs p (recordRead h i a)) * U (recordRead h i a) n) ≤
       mass (historyMass obs p h) * U h (n+1))
 
@@ -125,7 +125,7 @@ theorem history_upper_sound (obs : I → X → A) (p f : X → ℝ)
       change h i = none ∧ ∀ a, LegalReadHistory (recordRead h i a) (next a) at hl
       rw [treeGain]
       apply le_trans _ (hU.2 h n i hl.1)
-      apply add_le_add_left
+      apply add_le_add_right
       apply Finset.sum_le_sum
       intro a _
       rw [← history_mass_child obs p h i a hl.1]
