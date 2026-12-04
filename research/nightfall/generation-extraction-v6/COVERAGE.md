@@ -312,3 +312,7 @@ Integrated the exact `GETensorShadowUniformBounds` blob from [run #551](https://
 ### All-depth ambient clique and half-radius bounds (§11.1)
 
 Integrated the exact `GETensorShadowClique` source from [run #554](https://github.com/d3lefts/d3lefts/actions/runs/47299189106), [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47299189106/artifacts/15825255800). Three audited endpoints give the clique entropy bound for all feasible laws, the half-radius bound for actual ambient costs, and both inequalities on the ambient infimum. The source also proves nonemptiness and the lower-bound side condition for the real infimum. This is not a new whole-statement sign-off. The all-depth annihilator construction and final manuscript assembly are still open.
+
+### Exhaustive rank-orbit proof replay across all 65,536 masks
+
+[Run #556](https://github.com/d3lefts/d3lefts/actions/runs/47308248846), source `b4130ef6292ec0af11fd7414357e4a2bd34ef849`, [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47308248846/artifacts/15829273509), passed diagnostics and a fresh source-only replay for all 35 named endpoints, including `orbit_all_masks`. All eight shard blobs and the assembly blob are integrated; no changes were made to predicates, statements, compiler pins, or trust requirements. `decide +kernel` performs the original decisions by source-checked kernel proofs without native assertions. The concrete entropy applications and aggregate manuscript replay remain separate milestones. Exact manuscript sign-offs remain 12 of 42.
