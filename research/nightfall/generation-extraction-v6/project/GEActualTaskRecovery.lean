@@ -35,6 +35,7 @@ noncomputable def tracePartition (c : X → Y) :
   left_inv _ := rfl
   right_inv := by
     rintro ⟨⟨y,hy⟩,⟨x,hx⟩⟩
+    change c x = y at hx
     subst y
     rfl
 
@@ -45,6 +46,7 @@ noncomputable def guessPartition (c : X → Y) (T : X → Z) (g : Y → Z) :
   left_inv _ := rfl
   right_inv := by
     rintro ⟨⟨y,hy⟩,⟨x,hx,hg⟩⟩
+    change c x = y at hx
     subst y
     rfl
 
@@ -112,7 +114,6 @@ theorem binary_task_guess_bound
   · letI : IsEmpty (TaskFiber t s W.dualRestrict y) :=
       ⟨fun r => hy ((task_image_iff t s W.dualRestrict y).mp ⟨r.1,r.2.1,r.2.2⟩)⟩
     simp
-    positivity
 
 noncomputable def reachableDecoder (t : Tree (ZMod 2) V) (W : Submodule (ZMod 2) V) :
     List (V × ZMod 2) → Secret (ZMod 2) W := by
