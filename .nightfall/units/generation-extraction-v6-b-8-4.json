@@ -10,6 +10,19 @@
     "Nightfall.GEv6.BlockAlgebraDim.edge_eq_move",
     "Nightfall.GEv6.BlockAlgebraDim.code_reach_iff",
     "Nightfall.GEv6.BlockAlgebraDim.code_genAlg_dimension",
-    "Nightfall.GEv6.BlockAlgebraDim.code_genAlg_dimension_pow"
+    "Nightfall.GEv6.BlockAlgebraDim.code_genAlg_dimension_pow",
+    "Nightfall.GEv6.ActualLocalSpan.dot_add_left",
+    "Nightfall.GEv6.ActualLocalSpan.dot_add_right",
+    "Nightfall.GEv6.ActualLocalSpan.dot_sub_left",
+    "Nightfall.GEv6.ActualLocalSpan.dot_char_sum",
+    "Nightfall.GEv6.ActualLocalSpan.pairing_pauli",
+    "Nightfall.GEv6.ActualLocalSpan.locPauli_independent",
+    "Nightfall.GEv6.ActualLocalSpan.locPauli_spans",
+    "Nightfall.GEv6.ActualLocalSpan.extendMask_support",
+    "Nightfall.GEv6.ActualLocalSpan.local_pauli_lift",
+    "Nightfall.GEv6.ActualLocalSpan.extend_restrict_mask",
+    "Nightfall.GEv6.ActualLocalSpan.allLocal_span_eq_pauli",
+    "Nightfall.GEv6.ActualLocalSpan.actual_local_rank",
+    "Nightfall.GEv6.ActualLocalSpan.actual_composition_rank"
   ]
 }

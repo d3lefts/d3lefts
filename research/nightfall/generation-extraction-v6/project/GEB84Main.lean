@@ -1,1 +1,1 @@
-import GEBlockAlgebraDim
+import GEActualLocalSpan
