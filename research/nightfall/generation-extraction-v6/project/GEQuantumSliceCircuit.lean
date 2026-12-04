@@ -37,7 +37,7 @@ noncomputable def energy (v : Register W A) : ℝ :=
 theorem lookup_involution (a0 : A) (b : W → A) (v : Register W A) :
     lookupGate a0 b (lookupGate a0 b v) = v := by
   funext w a
-  simp [lookupGate,Equiv.swap_apply_self,Equiv.swap_apply_def]
+  simp [lookupGate]
 
 theorem lookup_preserves_energy (a0 : A) (b : W → A) (v : Register W A) :
     energy (lookupGate a0 b v) = energy v := by
@@ -118,7 +118,8 @@ theorem padded_circuit_output (label : A → W × U)
     rw [paddedCircuit,ih,step_compute_uncompute]
     congr 1
     funext w
-    rw [Fin.prod_univ_succ, mul_smul]
+    rw [Fin.prod_univ_succ]
+    simp only [mul_smul]
 
 theorem embed_energy (c : W → ℂ) (b : W → A) :
     energy (embed c b) = ∑ w, ‖c w‖^2 := by
