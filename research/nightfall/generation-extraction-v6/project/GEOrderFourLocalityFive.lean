@@ -218,15 +218,17 @@ theorem locality5_test_space_card : locality5TestSpace.card = 16384 := by
     Fintype.card_congr (BitVec.equivFin (m := 14)).toEquiv, Fintype.card_fin] <;> decide
 
 set_option maxRecDepth 20000 in
-theorem locality5_test_space_in_ball : locality5TestSpace ⊆ bvRankBall pureBV 5 := by
-  intro x hx
-  apply (order_four_rank_realization 5 x).mpr
+theorem locality5_test_space_rank_le (x : Mask16) (hx : x ∈ locality5TestSpace) :
+    maskRank x ≤ 5 := by
   by_contra! h
   have hm := locality5_rank6_in_seed x h
   have hk : x.getLsbD 0 ≠ false ∨ x.getLsbD 1 ≠ false :=
     of_decide_eq_true (List.all_eq_true.mp locality5_rank6_seed_low_bits_checked x hm)
   obtain ⟨h0, h1⟩ := (locality5_test_space_mem x).mp hx
   exact hk.elim (fun hn => hn h0) (fun hn => hn h1)
+
+theorem locality5_test_space_in_ball : locality5TestSpace ⊆ bvRankBall pureBV 5 :=
+  fun {x} hx => (order_four_rank_realization 5 x).mpr (locality5_test_space_rank_le x hx)
 
 /-- Full locality-five optimum on the original 81-coordinate marginal
 model, including a witness and a lower bound against arbitrary laws. -/
