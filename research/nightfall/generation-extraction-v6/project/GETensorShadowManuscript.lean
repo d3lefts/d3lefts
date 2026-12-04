@@ -51,7 +51,9 @@ theorem manuscript_shadow_saturation (L k : ℕ) :
   · simpa only [axis_secret_finrank] using
       axis_shadow_bits_saturates_iff_maximum L k hk (uniformFiniteLaw (SecretAt (L+1))) _
         (fun _ => rfl) (uniform_finite_law_total _)
-  · rw [axis_uniform_shadow_bits_short_zero _ _ (by omega)]
+  · have hzero : axisUniformShadowBits (L+1) k = 0 :=
+      axis_uniform_shadow_bits_short_zero (L+1) k (by omega)
+    rw [hzero]
     constructor
     · intro h
       have hp : (0 : ℝ) < ((2^(L+1) : ℕ) : ℝ) := by positivity
