@@ -2,7 +2,8 @@
   "id": "generation-extraction-v6-task-comparison",
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
-    "GETaskComparison"
+    "GETaskComparison",
+    "GEClassicalParity"
   ],
   "declarations": [
     "Nightfall.GEv6.TaskComparison.list_to_padded_frequency",
@@ -12,6 +13,19 @@
     "Nightfall.GEv6.TaskComparison.task_intersection_in_actual_slice",
     "Nightfall.GEv6.TaskComparison.classical_rank_le_actual_quantum_slice",
     "Nightfall.GEv6.TaskComparison.classical_recovery_le_slice_ratio",
-    "Nightfall.GEv6.TaskComparison.random_classical_recovery_le_slice_ratio"
+    "Nightfall.GEv6.TaskComparison.random_classical_recovery_le_slice_ratio",
+    "Nightfall.GEv6.TaskComparison.parity_eval_injective",
+    "Nightfall.GEv6.TaskComparison.parity_space_rank",
+    "Nightfall.GEv6.TaskComparison.parity_intersection_zero",
+    "Nightfall.GEv6.TaskComparison.parity_best_intersection_zero",
+    "Nightfall.GEv6.TaskComparison.lift_parity_correct",
+    "Nightfall.GEv6.TaskComparison.parity_success_le_task_success",
+    "Nightfall.GEv6.TaskComparison.classical_parity_chance_upper",
+    "Nightfall.GEv6.TaskComparison.fixed_word_trace_values",
+    "Nightfall.GEv6.TaskComparison.fixed_word_sum_recovers",
+    "Nightfall.GEv6.TaskComparison.word_exact_classical_recovery",
+    "Nightfall.GEv6.TaskComparison.randomized_classical_parity_chance_upper",
+    "Nightfall.GEv6.TaskComparison.classical_parity_exact_cost",
+    "Nightfall.GEv6.TaskComparison.classical_parity_lower_cost"
   ]
 }
