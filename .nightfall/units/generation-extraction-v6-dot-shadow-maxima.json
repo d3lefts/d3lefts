@@ -1,0 +1,14 @@
+{
+  "id": "generation-extraction-v6-dot-shadow-maxima",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorShadowMaxima"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.axis_clique_size_mem",
+    "Nightfall.GEv6.TensorAxis.axis_clique_max_attained",
+    "Nightfall.GEv6.TensorAxis.axis_avoiding_dimension_mem",
+    "Nightfall.GEv6.TensorAxis.axis_avoiding_max_attained",
+    "Nightfall.GEv6.TensorAxis.axis_shadow_maxima_bounds"
+  ]
+}
