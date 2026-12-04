@@ -1,0 +1,13 @@
+{
+  "id": "generation-extraction-v6-dot-collision-optimal",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEOrderFourCollisionOptimal"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.mask_walsh_at_zero",
+    "Nightfall.GEv6.order_four_dual_clipping",
+    "Nightfall.GEv6.manuscript_collision3_certificate_optimal",
+    "Nightfall.GEv6.manuscript_collision4_certificate_optimal"
+  ]
+}
