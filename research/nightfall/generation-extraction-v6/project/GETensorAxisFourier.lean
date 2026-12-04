@@ -86,8 +86,11 @@ theorem tensor_character_readout_is_original (L : ℕ) (is : List (Sites L)) (q 
   unfold characterReadoutBit sign
   change (if (CharacterMarginals.sgn (pairing L q (tensorCoefficient L is[i]))).re = -1
     then true else false) = (if pairing L q (tensorCoefficient L is[i]) = 0 then false else true)
-  by_cases hz : pairing L q (tensorCoefficient L is[i]) = 0 <;>
-    norm_num [CharacterMarginals.sgn,hz]
+  have e (u : ZMod 2) :
+      (if (CharacterMarginals.sgn u).re = -1 then true else false) =
+        (if u = 0 then false else true) := by
+    by_cases hz : u = 0 <;> norm_num [CharacterMarginals.sgn,hz]
+  exact e (pairing L q (tensorCoefficient L is[i]))
 
 /-- For any two laws on the known all-depth code, every original
 scalar-site marginal of order at most k agrees iff every moment on the
