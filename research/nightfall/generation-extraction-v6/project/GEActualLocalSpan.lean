@@ -119,7 +119,14 @@ theorem locPauli_spans :
     Submodule.span ℂ (Set.range (fun a : W I × W I => locPauli a.1 a.2)) = ⊤ := by
   apply Submodule.eq_top_of_finrank_eq
   rw [finrank_span_eq_card locPauli_independent]
-  simp [Matrix, Fintype.card_prod, Module.finrank_pi_fintype]
+  rw [Fintype.card_prod]
+  first
+  | exact (Module.finrank_matrix ℂ (W I) (W I)).symm
+  | exact (Matrix.finrank_matrix ℂ (W I) (W I)).symm
+  | change _ = Module.finrank ℂ (W I → W I → ℂ)
+    rw [Module.finrank_pi_fintype]
+    simp only [Module.finrank_pi_fintype,finrank_self,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one]
+    ring
 
 end Local
 
