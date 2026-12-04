@@ -1,3 +1,4 @@
+import GETightExclusionData
 import GETightRoot6
 import GETightRoot9
 import GETightRoot15
