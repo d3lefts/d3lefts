@@ -1,3 +1,4 @@
+import GETensorShadowAnnihilator
 import GEComponentPosterior
 import GEFaithfulTensorCopies
 import GECharacterClassCount

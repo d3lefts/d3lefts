@@ -1182,6 +1182,12 @@
     "Nightfall.GEv6.FullRank.tensorCopies_posDef",
     "Nightfall.GEv6.FullRank.normalized_active",
     "Nightfall.GEv6.FullRank.zero_error_all_copies",
-    "Nightfall.GEv6.Het.supportH_posterior_split"
+    "Nightfall.GEv6.Het.supportH_posterior_split",
+    "Nightfall.GEv6.TensorAxis.axis_frequency_pair_symm",
+    "Nightfall.GEv6.TensorAxis.axis_annihilator_atom",
+    "Nightfall.GEv6.TensorAxis.axis_annihilator_walsh",
+    "Nightfall.GEv6.TensorAxis.axis_annihilator_probability",
+    "Nightfall.GEv6.TensorAxis.axis_annihilator_entropy",
+    "Nightfall.GEv6.TensorAxis.axis_annihilator_ambient_feasible"
   ]
 }
