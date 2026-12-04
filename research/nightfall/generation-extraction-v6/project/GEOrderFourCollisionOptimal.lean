@@ -47,7 +47,9 @@ theorem order_four_dual_clipping (k : ℕ) (F D : Mask16 → ℝ) (a z : ℝ)
       simp only [v,if_pos rfl]
       exact le_of_eq (by ring)
     · have he := mul_le_mul_of_nonneg_left (hdhat x hx) (hF x)
-      simpa [v,hx,mul_comm] using he
+      have hv : v x = 0 := by simp only [v, if_neg hx]
+      rw [hv, add_zero, mul_comm (-a) (F x)]
+      exact he
   have hlt := Finset.sum_le_sum (s := (Finset.univ : Finset Mask16)) (fun x _ => hpt x)
   rw [Finset.sum_add_distrib,← Finset.mul_sum,hsum,← mask_walsh_at_zero] at hlt
   rw [hp] at ht
@@ -74,6 +76,7 @@ private theorem nonzero_orbit_index (x : Mask16) (h : x ≠ 0) : orbitIndex x �
   rw [e]
   decide
 
+set_option linter.constructorNameAsVariable false in
 set_option maxRecDepth 10000 in
 theorem manuscript_collision3_certificate_optimal (F : Mask16 → ℝ) (hF : ∀ x, 0 ≤ F x)
     (hF0 : 0 < F 0)
@@ -98,6 +101,7 @@ theorem manuscript_collision3_certificate_optimal (F : Mask16 → ℝ) (hF : ∀
   apply (le_div_iff₀ (by positivity : (0 : ℝ) < 65536 * F 0)).mpr
   linarith only [hp]
 
+set_option linter.constructorNameAsVariable false in
 set_option maxRecDepth 10000 in
 theorem manuscript_collision4_certificate_optimal (F : Mask16 → ℝ) (hF : ∀ x, 0 ≤ F x)
     (hF0 : 0 < F 0)
