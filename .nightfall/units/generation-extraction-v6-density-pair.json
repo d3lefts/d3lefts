@@ -1,0 +1,10 @@
+{
+  "id": "generation-extraction-v6-density-pair",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEMissingDensityPair"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.HermitianWeyl.missing_local_density_pair"
+  ]
+}
