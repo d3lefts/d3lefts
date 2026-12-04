@@ -1,10 +1,11 @@
 {
-  "id": "generation-extraction-v6-a-5-5",
+  "id": "generation-extraction-v6-a-5-6",
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
     "GEMixSign",
     "GEMixCondMean",
-    "GEMixGreedy"
+    "GEMixGreedy",
+    "GEMixStage1"
   ],
   "declarations": [
     "Nightfall.GEv6.Mix.sign_zero",
@@ -56,6 +57,19 @@
     "Nightfall.GEv6.Mix.zero_entropy_resolved",
     "Nightfall.GEv6.Mix.log_term_lb",
     "Nightfall.GEv6.Mix.Hm_sum_le",
-    "Nightfall.GEv6.Mix.lem_greedy"
+    "Nightfall.GEv6.Mix.lem_greedy",
+    "Nightfall.GEv6.Mix.qform_gram_eq",
+    "Nightfall.GEv6.Mix.gram_isPiEffect",
+    "Nightfall.GEv6.Mix.pushV_nonneg",
+    "Nightfall.GEv6.Mix.pushV_total",
+    "Nightfall.GEv6.Mix.mass_le_pushV",
+    "Nightfall.GEv6.Mix.sum_fiber",
+    "Nightfall.GEv6.Mix.groupMat_contraction",
+    "Nightfall.GEv6.Mix.labelEffect_isEffect",
+    "Nightfall.GEv6.Mix.termL_eq",
+    "Nightfall.GEv6.Mix.gram_self_sum",
+    "Nightfall.GEv6.Mix.padding_zero",
+    "Nightfall.GEv6.Mix.label_accept",
+    "Nightfall.GEv6.Mix.stage1"
   ]
 }
