@@ -654,6 +654,11 @@
     "Nightfall.GEv6.scalar_wyner_zero_of_product",
     "Nightfall.GEv6.TensorAxis.uniform_ambient_is_product",
     "Nightfall.GEv6.TensorAxis.uniform_product_matches_short_tensor_marginals",
-    "Nightfall.GEv6.TensorAxis.tensor_short_shadow_wyner_zero"
+    "Nightfall.GEv6.TensorAxis.tensor_short_shadow_wyner_zero",
+    "Nightfall.GEv6.TensorAxis.matching_axis_marginals_give_line_mass",
+    "Nightfall.GEv6.TensorAxis.axis_push_at_codeword",
+    "Nightfall.GEv6.TensorAxis.axis_push_zero_outside",
+    "Nightfall.GEv6.TensorAxis.axis_law_is_push_of_pullback",
+    "Nightfall.GEv6.TensorAxis.axis_matching_wyner_value_set"
   ]
 }
