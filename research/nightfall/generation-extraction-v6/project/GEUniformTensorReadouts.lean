@@ -47,8 +47,9 @@ theorem uniform_finite_law_push_surjective {A B : Type}
           ∑ x, (if f (e x) = z then uniformFiniteLaw A (e x) else 0) := by
         apply Finset.sum_congr rfl
         intro x _
-        rw [htranslate]
-        rfl
+        by_cases h : f x = y
+        · simp [(htranslate x).mpr h, h, uniformFiniteLaw]
+        · simp [show f (e x) ≠ z from fun e' => h ((htranslate x).mp e'), h]
       _ = _ := Equiv.sum_comp e (fun x => if f x = z then uniformFiniteLaw A x else 0)
   funext y
   have ht : (∑ z, finiteEntropyPush f (uniformFiniteLaw A) z) = 1 :=
