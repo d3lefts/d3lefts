@@ -17,7 +17,11 @@ theorem axisWeight_zero (L : ℕ) : axisWeight L 0 = 0 := by
   | succ L ih =>
     change axisWeight L 0 + axisWeight L 0 + axisWeight L 0 = 0
     rw [ih]
-    rfl
+
+@[simp] theorem axisWeight_zero_fun (L : ℕ) :
+    axisWeight L (fun _ : Sites L => (0 : ZMod 2)) = 0 := by
+  change axisWeight L 0 = 0
+  exact axisWeight_zero L
 
 theorem axisWeight_pos (L : ℕ) (w : Sites L → ZMod 2) (h : w ≠ 0) :
     0 < axisWeight L w := by
@@ -39,11 +43,34 @@ theorem axisWeight_pos (L : ℕ) (w : Sites L → ZMod 2) (h : w ≠ 0) :
       exact congrFun (hh i) x
     obtain ⟨i,hi⟩ := hex
     have hp := ih _ hi
-    fin_cases i <;> simp only [axisWeight] <;> omega
+    change 0 < axisWeight L (fun x => w (0,x)) +
+      axisWeight L (fun x => w (1,x)) + axisWeight L (fun x => w (2,x))
+    fin_cases i
+    · change 0 < axisWeight L (fun x => w (0,x)) at hp
+      omega
+    · change 0 < axisWeight L (fun x => w (1,x)) at hp
+      omega
+    · change 0 < axisWeight L (fun x => w (2,x)) at hp
+      omega
 
 theorem binary_triple_nonzero :
     ∀ a b c : ZMod 2, a+b+c=0 → (a≠0 ∨ b≠0 ∨ c≠0) →
-      (a≠0 ∧ b≠0) ∨ (a≠0 ∧ c≠0) ∨ (b≠0 ∧ c≠0) := by decide
+      (a≠0 ∧ b≠0) ∨ (a≠0 ∧ c≠0) ∨ (b≠0 ∧ c≠0) := by
+  intro a b c h hn
+  by_cases ha : a=0
+  · by_cases hb : b=0
+    · have hc : c=0 := by simpa [ha,hb] using h
+      exact (hn.elim (fun h => h ha) (fun h => h.elim (fun h => h hb) (fun h => h hc))).elim
+    · right; right
+      refine ⟨hb,?_⟩
+      intro hc
+      exact hb (by simpa [ha,hc] using h)
+  · by_cases hb : b=0
+    · right; left
+      refine ⟨ha,?_⟩
+      intro hc
+      exact ha (by simpa [hb,hc] using h)
+    · exact Or.inl ⟨ha,hb⟩
 
 theorem two_slices_nonzero (L : ℕ) (w : Sites (L+1) → ZMod 2)
     (hw : AxisParity (L+1) w) (hn : w ≠ 0) :
@@ -139,7 +166,11 @@ theorem axisParity_zero (L : ℕ) : AxisParity L (0 : Sites L → ZMod 2) := by
   induction L with
   | zero => trivial
   | succ L ih =>
-    exact ⟨fun _ => by simp,fun _ => ih⟩
+    refine ⟨fun _ => ?_,fun _ => ?_⟩
+    · change (0:ZMod 2)+0+0=0
+      norm_num
+    · change AxisParity L 0
+      exact ih
 
 theorem pureWord_parity (L : ℕ) (r : Sites L) : AxisParity L (pureWord L r) := by
   induction L with
@@ -156,19 +187,29 @@ theorem pureWord_parity (L : ℕ) (r : Sites L) : AxisParity L (pureWord L r) :=
       fin_cases j <;> simp [hh]
     · intro i
       by_cases h : i=j
-      · simpa [pureWord,h] using axisParity_zero L
-      · simpa [pureWord,h] using ih r
+      · have he : (fun x : Sites L => pureWord (L+1) (j,r) (i,x)) = 0 := by
+          funext x
+          change (if i=j then 0 else pureWord L r x)=0
+          rw [if_pos h]
+        rw [he]
+        exact axisParity_zero L
+      · have he : (fun x : Sites L => pureWord (L+1) (j,r) (i,x)) = pureWord L r := by
+          funext x
+          change (if i=j then 0 else pureWord L r x)=pureWord L r x
+          rw [if_neg h]
+        rw [he]
+        exact ih r
 
 theorem pureWord_weight (L : ℕ) (r : Sites L) : axisWeight L (pureWord L r) = 2^L := by
   induction L with
-  | zero => decide
+  | zero => norm_num [axisWeight,pureWord]
   | succ L ih =>
     obtain ⟨j,r⟩ := r
     change axisWeight L (fun x => if (0:Fin 3)=j then 0 else pureWord L r x) +
       axisWeight L (fun x => if (1:Fin 3)=j then 0 else pureWord L r x) +
       axisWeight L (fun x => if (2:Fin 3)=j then 0 else pureWord L r x) = 2^(L+1)
     rw [pow_succ]
-    fin_cases j <;> simp [axisWeight_zero,ih] <;> omega
+    fin_cases j <;> simp [axisWeight_zero_fun,ih] <;> omega
 
 theorem pureWord_nonzero (L : ℕ) (r : Sites L) : pureWord L r ≠ 0 := by
   intro h
