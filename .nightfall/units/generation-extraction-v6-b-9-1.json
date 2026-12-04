@@ -1,0 +1,24 @@
+{
+  "id": "generation-extraction-v6-b-9-1",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEB91Main"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.axisWeight_zero",
+    "Nightfall.GEv6.TensorAxis.axisWeight_pos",
+    "Nightfall.GEv6.TensorAxis.binary_triple_nonzero",
+    "Nightfall.GEv6.TensorAxis.two_slices_nonzero",
+    "Nightfall.GEv6.TensorAxis.axis_distance_lower",
+    "Nightfall.GEv6.TensorAxis.axis_intersecting",
+    "Nightfall.GEv6.TensorAxis.axisParity_zero",
+    "Nightfall.GEv6.TensorAxis.pureWord_parity",
+    "Nightfall.GEv6.TensorAxis.pureWord_weight",
+    "Nightfall.GEv6.TensorAxis.pureWord_nonzero",
+    "Nightfall.GEv6.TensorAxis.binary_triple_zero_right",
+    "Nightfall.GEv6.TensorAxis.binary_triple_zero_middle",
+    "Nightfall.GEv6.TensorAxis.binary_triple_zero_left",
+    "Nightfall.GEv6.TensorAxis.minimum_word_pure",
+    "Nightfall.GEv6.TensorAxis.minimum_word_iff_pure"
+  ]
+}
