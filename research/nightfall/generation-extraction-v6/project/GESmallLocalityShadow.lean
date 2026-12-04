@@ -87,7 +87,8 @@ theorem uniform_ambient_is_product (L : ℕ) : ProductAllowed (uniformFiniteLaw 
   refine ⟨fun _ => uniformFiniteLaw (ZMod 2),fun _ _ => by unfold uniformFiniteLaw; positivity,
     fun _ => uniform_finite_law_total (ZMod 2),?_⟩
   funext w
-  unfold prodMass uniformFiniteLaw
+  change 1 / (Fintype.card (Word L) : ℝ) =
+    ∏ _i : Sites L, (1 / (Fintype.card (ZMod 2) : ℝ))
   rw [Fintype.card_fun, Finset.prod_const, Finset.card_univ, Nat.cast_pow, one_div_pow]
 
 theorem uniform_product_matches_short_tensor_marginals (L k : ℕ) :
