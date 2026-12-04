@@ -1262,6 +1262,9 @@
     "Nightfall.GEv6.collision_entropy_positive_atoms",
     "Nightfall.GEv6.nine_bit_collision_uniform_support",
     "Nightfall.GEv6.walsh_collision_spatial_slackness",
-    "Nightfall.GEv6.autocorr_positive_on_support_sum"
+    "Nightfall.GEv6.autocorr_positive_on_support_sum",
+    "Nightfall.GEv6.mask_collision_spatial_slackness",
+    "Nightfall.GEv6.mask_autocorrelation_positive_on_support_xor",
+    "Nightfall.GEv6.manuscript_shadow3_nine_bit_support_difference"
   ]
 }

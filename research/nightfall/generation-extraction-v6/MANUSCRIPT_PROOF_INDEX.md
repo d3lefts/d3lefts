@@ -47,7 +47,7 @@ Frozen source-export PDF SHA256: `30ea043156c51b8650622a23c8083153676df840b38455
 | 11.4 | 55 | `prop:fourierdual` | Explicit proof | GEWalshCollision, GEShadow, GEConcreteShadow; atom majorant and entropy bridge. |
 | 11.5 | 55 | `prop:shadow34` | Explicit proof | GEConcreteShadow, GEWalshRealization, GEShadowOptima, GEReadoutShadow. |
 | 11.6 | 57 | `prop:collisionopt` | Explicit proof | Exact sign-off: GEOrderFourCollisionOptimal proves the two attained certificate minima in run #609; underlying Walsh feasibility and no stronger certificate are both certified. |
-| 11.7 | 58 | `thm:linear3` | Explicit proof | GEShadowLinear, GEShadowOptima, GETightExclusion, GEReadoutShadow; affine law and equality characterization. GEWalshEntropyEquality and GEWalshSpatialEquality have focused receipts for the 512-point uniform law and spatial equality, respectively. |
+| 11.7 | 58 | `thm:linear3` | Explicit proof | GEShadowLinear, GEShadowOptima, GETightExclusion, GEReadoutShadow; affine law and equality characterization. GEWalshEntropyEquality and GEWalshSpatialEquality have focused receipts for the 512-point uniform law and spatial equality, respectively. GEOrderFourNineBitSupport instantiates both on the real F* certificate (run #622). |
 | 12.1 | 61 | `thm:bellmanexact` | Explicit proof | Exact statement match across GEManuscriptBellman, GEJointPearson, GEBoundedHistoryCertificate and GEInformativePolicy; [focused kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47271677720/artifacts/15811347389). |
 | 12.2 | 63 | `thm:genrelation` | Explicit proof | GERelationAttainment, GERelationChannel; clean run 47046820069 plus GEGeneration (run 81). |
 

@@ -104,6 +104,7 @@ import GEConcreteShadow
 import GEOrderFourCollisionOptimal
 import GEWalshEntropyEquality
 import GEWalshSpatialEquality
+import GEOrderFourNineBitSupport
 import GEWalshRealization
 import GEWalshSeedData
 import GELocalMoveCosets
