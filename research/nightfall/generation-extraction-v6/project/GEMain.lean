@@ -1,3 +1,4 @@
+import GETensorShadowUniformBounds
 import GETensorRankArithmetic
 import GEIntersectingComposition
 import GETensorMinWords

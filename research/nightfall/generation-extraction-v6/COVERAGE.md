@@ -304,3 +304,7 @@ Added 81 unique audit names. Full-statement equivalence and the shared aggregate
 ### All-depth rank-ball arithmetic for §11.1
 
 Integrated the exact `GETensorRankArithmetic` blob at the matching import closure. [Fresh source-only receipt](https://github.com/d3lefts/d3lefts/actions/runs/47279205715/artifacts/15815881315) verifies seven endpoints under the standard axioms: monotonicity and addition, the half-radius clique, the coordinate-basis cardinality, and saturation of the frequency set at locality `2^L`. This supplies the algebraic inputs for the lower bound and saturation condition; it is not the whole §11.1 statement. Exact manuscript sign-offs remain 12 of 42.
+
+### Uniform ambient shadow saturation and sparse upper bound (§11.1)
+
+Integrated the exact `GETensorShadowUniformBounds` blob from [run #551](https://github.com/d3lefts/d3lefts/actions/runs/47289244627), [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47289244627/artifacts/15820143295). Three endpoints under standard axioms identify the ambient feasible Wyner values with zero-moment entropy values, certify that full entropy is forced exactly when the rank ball is full, and give a feasible ambient cost at most `ln |B|`. The remaining lower and subspace bounds and final §11.1 wrapper are not signed off. Exact manuscript sign-offs remain 12 of 42.
