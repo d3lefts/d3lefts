@@ -338,7 +338,11 @@ theorem branchEntry_eq (c : ℂ) (hc : (Fintype.card J : ℂ) * (c * star c) = 1
   simp only [branchEntry, meterAmp_eq, hsub]
   by_cases h : s + t = y
   · by_cases h' : s' + t' = y
-    · simp [h, h', Finset.sum_const, nsmul_eq_mul, ← mul_assoc, hc]
+    · simp only [h, h', true_and, if_true, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+      calc
+        (Fintype.card J : ℂ) * (c * star c * z) =
+            ((Fintype.card J : ℂ) * (c * star c)) * z := by ring
+        _ = z := by rw [hc, one_mul]
     · have hn : y ≠ s' + t' := Ne.symm h'
       simp [h, h', hn]
   · have hn : y ≠ s + t := Ne.symm h
