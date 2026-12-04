@@ -1,0 +1,16 @@
+{
+  "id": "generation-extraction-v6-b-9-2",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEB92Main"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.RankBallCount.toggle_sum",
+    "Nightfall.GEv6.RankBallCount.list_reduce",
+    "Nightfall.GEv6.RankBallCount.subset_to_list",
+    "Nightfall.GEv6.RankBallCount.repeatedBall_eq_distinct",
+    "Nightfall.GEv6.RankBallCount.smallSubsets_card_le",
+    "Nightfall.GEv6.RankBallCount.distinctBall_card_le",
+    "Nightfall.GEv6.RankBallCount.repeatedBall_card_le"
+  ]
+}
