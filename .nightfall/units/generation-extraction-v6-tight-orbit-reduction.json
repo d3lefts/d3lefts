@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-tight-orbit-reduction",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETightOrbitReduction"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.tight_space_min_rep",
+    "Nightfall.GEv6.locality3_witness_card",
+    "Nightfall.GEv6.locality3_witness_rank"
+  ]
+}
