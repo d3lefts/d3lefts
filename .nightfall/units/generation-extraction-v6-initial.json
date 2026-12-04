@@ -612,6 +612,12 @@
     "Nightfall.GEv6.task_evaluation_character_zero",
     "Nightfall.GEv6.task_evaluation_character_add",
     "Nightfall.GEv6.robust_task_clique_entropy",
-    "Nightfall.GEv6.robust_known_support_bits"
+    "Nightfall.GEv6.robust_known_support_bits",
+    "Nightfall.GEv6.uniform_finite_law_total",
+    "Nightfall.GEv6.uniform_finite_law_push_surjective",
+    "Nightfall.GEv6.TensorAxis.evaluation_add",
+    "Nightfall.GEv6.TensorAxis.evaluation_zero",
+    "Nightfall.GEv6.TensorAxis.uniform_single_readout",
+    "Nightfall.GEv6.TensorAxis.uniform_pair_readout"
   ]
 }

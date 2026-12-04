@@ -248,3 +248,7 @@ Both fresh kernel replays and named axiom audits passed (only `propext`, `Classi
 ### Exact manuscript sign-off: robust known-support moments (§11.2)
 
 [Run #241](https://github.com/d3lefts/d3lefts/actions/runs/47249259618), source `582e76f659cb115ffe1edcb152fb771470da66e9`, [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47249259618/artifacts/15798736614): `Nightfall.GEv6.robust_known_support_bits` verifies both exact inequalities and constants in bits, on the known code’s secret space. The clique uses vector sums in the tested set and the subspace term is the actual restriction of the secret. This signs off §11.2, not off-code robustness or the aggregate build. Verified exact manuscript statements: 6 of 42 (§§3.1, 4.2, 7.1, 11.2, 11.4, 12.2).
+
+### Uniform one- and two-site marginals at every depth (§11.1)
+
+[Run #246](https://github.com/d3lefts/d3lefts/actions/runs/47258924191), source `c32a8919c132e822e97d5d50071708678710de6a`, [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47258924191/artifacts/15807340131): six endpoints verify that the uniform secret gives uniform scalar marginals and uniform joint marginals on every distinct pair, at every tensor depth. This is the probability-law step of the small-locality zero-Wyner claim. The final comparison to the fair product law and its zero Wyner cost are separate.
