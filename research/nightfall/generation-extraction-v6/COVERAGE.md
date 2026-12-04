@@ -293,3 +293,10 @@ For §3.3, `dupFamily_wyner` and `dupFamily_gk` give m·ln 2 for m pairs; `dsbsF
 For §5.5, specialize the exact finite joint mass ν(x,ω) in `Mix.lem_greedy` to transcript x and sign vector ω. The normalized conditional entropy is represented by the sum of unnormalized posterior entropies divided by ln 2. Its four conclusions give monotonicity, the factor-two sum bound, the marginal entropy bound, and the terminal bound for all k≥1. `Mix.zero_entropy_resolved` gives zero minority mass at every coordinate. [Focused receipt](https://github.com/d3lefts/d3lefts/actions/runs/47270046901/artifacts/15810153474).
 
 These three matches extend the preceding nine to **12 of 42** (§§3.1–3.3, 4.2, 5.3–5.5, 7.1, 8.1, 11.2, 11.4, 12.2). §7.5’s heterogeneous fixed-generator identity is integrated; its adaptive per-history drift clause still needs an explicit match. Aggregate certification is separate.
+
+### Source-only replay integrations
+
+- PR #1332, source `a1be2431fe813312f374c949ebc437468b787827`, [kernel receipt 15815060793](https://github.com/d3lefts/d3lefts/actions/runs/47278920708/artifacts/15815060793).
+- PR #1334, source `2ee3ffb3c943c74a899cdaadf933697be210e6fd`, [kernel receipt 15813894629](https://github.com/d3lefts/d3lefts/actions/runs/47278928481/artifacts/15813894629).
+
+Added 81 unique audit names. Full-statement equivalence and the shared aggregate receipt are separate gates.
