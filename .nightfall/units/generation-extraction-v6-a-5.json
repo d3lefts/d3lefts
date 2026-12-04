@@ -1,9 +1,10 @@
 {
-  "id": "generation-extraction-v6-a-5-4",
+  "id": "generation-extraction-v6-a-5-5",
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
     "GEMixSign",
-    "GEMixCondMean"
+    "GEMixCondMean",
+    "GEMixGreedy"
   ],
   "declarations": [
     "Nightfall.GEv6.Mix.sign_zero",
@@ -31,6 +32,30 @@
     "Nightfall.GEv6.Mix.quot_add_eq_zero",
     "Nightfall.GEv6.Mix.cond_mean",
     "Nightfall.GEv6.Mix.piece_posterior",
-    "Nightfall.GEv6.Mix.cond_mean_decoded"
+    "Nightfall.GEv6.Mix.cond_mean_decoded",
+    "Nightfall.GEv6.Mix.greedyCoord_max",
+    "Nightfall.GEv6.Mix.restrict_nonneg",
+    "Nightfall.GEv6.Mix.restrict_split",
+    "Nightfall.GEv6.Mix.negMulLog_split",
+    "Nightfall.GEv6.Mix.total_split",
+    "Nightfall.GEv6.Mix.Hm_split",
+    "Nightfall.GEv6.Mix.Sp_ge_of_le",
+    "Nightfall.GEv6.Mix.Sp_comm",
+    "Nightfall.GEv6.Mix.Sp_ge_min",
+    "Nightfall.GEv6.Mix.Sp_nonneg",
+    "Nightfall.GEv6.Mix.negMulLog_sum_le",
+    "Nightfall.GEv6.Mix.Hm_nonneg",
+    "Nightfall.GEv6.Mix.massIf_nonneg",
+    "Nightfall.GEv6.Mix.massIf_children",
+    "Nightfall.GEv6.Mix.min_add_min_le",
+    "Nightfall.GEv6.Mix.lossMass_children_le",
+    "Nightfall.GEv6.Mix.layer_succ_le",
+    "Nightfall.GEv6.Mix.lossMass_le_greedy",
+    "Nightfall.GEv6.Mix.greedy_entropy_budget",
+    "Nightfall.GEv6.Mix.greedy_progress",
+    "Nightfall.GEv6.Mix.zero_entropy_resolved",
+    "Nightfall.GEv6.Mix.log_term_lb",
+    "Nightfall.GEv6.Mix.Hm_sum_le",
+    "Nightfall.GEv6.Mix.lem_greedy"
   ]
 }
