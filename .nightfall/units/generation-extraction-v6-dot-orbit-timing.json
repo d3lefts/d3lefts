@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-dot-orbit-timing",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEOrbitTimingOrdinary",
+    "GEOrbitTimingKernel"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.orbit_timing_ordinary",
+    "Nightfall.GEv6.orbit_timing_kernel"
+  ]
+}
