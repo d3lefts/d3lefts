@@ -21,6 +21,9 @@ noncomputable local instance (k : ℕ) (nu : (∀ i,A i) → ℝ) : Fintype (Blo
   classical
   exact Fintype.ofFinite _
 
+noncomputable local instance (k : ℕ) (nu : (∀ i,A i) → ℝ) : DecidableEq (BlockD k nu) :=
+  Classical.decEq _
+
 noncomputable def blockDLabel (k : ℕ) (nu : (∀ i,A i) → ℝ) (x₀ : BlockPositive nu)
     (x : ∀ i,A i) : BlockD k nu := by
   classical
