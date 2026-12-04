@@ -1,0 +1,14 @@
+{
+  "id": "generation-extraction-v6-dot-axis-ambient",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorAxisAmbientOptimum"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.matching_axis_marginals_give_line_mass",
+    "Nightfall.GEv6.TensorAxis.axis_push_at_codeword",
+    "Nightfall.GEv6.TensorAxis.axis_push_zero_outside",
+    "Nightfall.GEv6.TensorAxis.axis_law_is_push_of_pullback",
+    "Nightfall.GEv6.TensorAxis.axis_matching_wyner_value_set"
+  ]
+}
