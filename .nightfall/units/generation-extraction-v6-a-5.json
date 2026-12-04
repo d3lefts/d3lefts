@@ -6,7 +6,8 @@
     "GEMixCondMean",
     "GEMixGreedy",
     "GEMixStage1",
-    "GEMixTheorem"
+    "GEMixTheorem",
+    "GEMixCoset"
   ],
   "declarations": [
     "Nightfall.GEv6.Mix.sign_zero",
@@ -97,6 +98,16 @@
     "Nightfall.GEv6.Mix.regroup",
     "Nightfall.GEv6.Mix.orth_decomp",
     "Nightfall.GEv6.Mix.kOf_spec",
-    "Nightfall.GEv6.Mix.thm_mix"
+    "Nightfall.GEv6.Mix.thm_mix",
+    "Nightfall.GEv6.Mix.Xfull_mem_coset",
+    "Nightfall.GEv6.Mix.sign_mulC",
+    "Nightfall.GEv6.Mix.sign_pm",
+    "Nightfall.GEv6.Mix.coord_eq_of_Xfull",
+    "Nightfall.GEv6.Mix.translate_of_common",
+    "Nightfall.GEv6.Mix.coset_sub_of_translate",
+    "Nightfall.GEv6.Mix.coset_eq_of_mem",
+    "Nightfall.GEv6.Mix.Zdec_of_coset",
+    "Nightfall.GEv6.Mix.eps_entropy_le_coset",
+    "Nightfall.GEv6.Mix.budget_le_coset"
   ]
 }
