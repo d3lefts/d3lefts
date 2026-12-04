@@ -8,8 +8,8 @@ namespace Nightfall.PaperVIIAffinePosterior
 variable {K V Y : Type*} [Field K] [AddCommGroup V] [Module K V]
   [AddCommGroup Y] [Module K Y]
 
-def leafDirections (t : Tree K V) (s : Secret K V) : Submodule K (Secret K V) where
-  carrier := {d | pathSpan t s ≤ d.ker}
+def spanDirections (W : Submodule K V) : Submodule K (Secret K V) where
+  carrier := {d | W ≤ d.ker}
   zero_mem' := by
     intro x hx
     simp
@@ -26,6 +26,9 @@ def leafDirections (t : Tree K V) (s : Secret K V) : Submodule K (Secret K V) wh
     apply LinearMap.mem_ker.mpr
     change c • a x = 0
     rw [h, smul_zero]
+
+def leafDirections (t : Tree K V) (s : Secret K V) : Submodule K (Secret K V) :=
+  spanDirections (pathSpan t s)
 
 theorem leaf_direction_iff (t : Tree K V) (s r : Secret K V) :
     trace t r = trace t s ↔ r-s ∈ leafDirections t s :=
@@ -102,10 +105,11 @@ theorem task_equal_counts (t : Tree K V) (s : Secret K V)
 the precise residual task ambiguity. Larger read spans can only reduce it. -/
 theorem residual_task_monotone (T : Secret K V →ₗ[K] Y)
     (W U : Submodule K V) (hWU : W ≤ U) :
-    (U.dualAnnihilator).map T ≤ (W.dualAnnihilator).map T := by
+    (spanDirections U).map T ≤ (spanDirections W).map T := by
   rintro y ⟨d,hd,rfl⟩
   refine ⟨d,?_,rfl⟩
-  intro x hx
-  exact hd x (hWU hx)
+  change W ≤ d.ker
+  change U ≤ d.ker at hd
+  exact hWU.trans hd
 
 end Nightfall.PaperVIIAffinePosterior
