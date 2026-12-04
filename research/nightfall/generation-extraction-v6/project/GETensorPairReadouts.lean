@@ -67,7 +67,8 @@ theorem pair_site_readout_surjective (L : ℕ) (x y : Sites L) (h : x ≠ y) :
     Function.Surjective (fun q : BasisSites L → ZMod 2 => (evaluate L q x, evaluate L q y)) := by
   induction L with
   | zero =>
-    exact (h (Subsingleton.elim x y)).elim
+    change PUnit at x y
+    exact (h (Subsingleton.elim x y : x = y)).elim
   | succ L ih =>
     change Fin 3 × Sites L at x y
     obtain ⟨i,x⟩ := x
