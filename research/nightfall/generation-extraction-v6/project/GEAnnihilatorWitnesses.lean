@@ -118,7 +118,8 @@ theorem annihilator_law_walsh (H : Finset Mask16) (s : Mask16) :
 theorem annihilator_law_total (H : Finset Mask16) (hH : XorSpace H) :
     ∑ x, annihilatorLaw H x = 1 := by
   rw [← realMaskWalsh_zero, annihilator_law_walsh]
-  simp [freqIndicator,hH.1]
+  change (if (0 : Mask16) ∈ H then (1 : ℝ) else 0) = 1
+  rw [if_pos hH.1]
 
 theorem annihilator_law_collision (H : Finset Mask16) :
     ∑ x, (annihilatorLaw H x)^2 = (H.card : ℝ)/65536 := by
