@@ -25,9 +25,13 @@ theorem truncated_binomial_tilt (n t : ℕ) (x : ℝ)
   have h₂ : (∑ j ∈ range (t+1), x^j*(n.choose j : ℝ)) ≤
       ∑ j ∈ range (n+1), x^j*(n.choose j : ℝ) := by
     by_cases ht : t ≤ n
-    · exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset.mpr (by omega))
-        (fun _ _ _ => by positivity)
-    · have hsub : range (n+1) ⊆ range (t+1) := Finset.range_subset.mpr (by omega)
+    · have hsub : range (t+1) ⊆ range (n+1) := by
+        intro j hj
+        exact mem_range.mpr (lt_of_lt_of_le (mem_range.mp hj) (Nat.succ_le_succ ht))
+      exact Finset.sum_le_sum_of_subset_of_nonneg hsub (fun _ _ _ => by positivity)
+    · have hsub : range (n+1) ⊆ range (t+1) := by
+        intro j hj
+        exact mem_range.mpr (lt_of_lt_of_le (mem_range.mp hj) (Nat.succ_le_succ (le_of_lt (lt_of_not_ge ht))))
       apply le_of_eq
       symm
       apply Finset.sum_subset hsub
