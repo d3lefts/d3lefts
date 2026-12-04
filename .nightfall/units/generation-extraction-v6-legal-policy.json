@@ -8,7 +8,8 @@
     "GEHistoryCertificates",
     "GEConditionalCertificates",
     "GEManuscriptBellman",
-    "GEBoundedHistoryCertificate"
+    "GEBoundedHistoryCertificate",
+    "GEInformativePolicy"
   ],
   "declarations": [
     "Nightfall.GEv6.legal_fits_succ",
@@ -73,6 +74,15 @@
     "Nightfall.GEv6.bounded_upper_root_sound",
     "Nightfall.GEv6.history_mass_supported",
     "Nightfall.GEv6.history_continuation_attains",
-    "Nightfall.GEv6.bounded_exact_tables"
+    "Nightfall.GEv6.bounded_exact_tables",
+    "Nightfall.GEv6.deterministic_restrict",
+    "Nightfall.GEv6.deterministic_read_loss",
+    "Nightfall.GEv6.informative_policy_reduction",
+    "Nightfall.GEv6.bounded_lower_all_trees",
+    "Nightfall.GEv6.bounded_upper_all_trees",
+    "Nightfall.GEv6.informative_optimal_bayes",
+    "Nightfall.GEv6.endpoint_variance_zero",
+    "Nightfall.GEv6.tree_between_nonnegative",
+    "Nightfall.GEv6.endpoint_every_bayes_risk_zero"
   ]
 }
