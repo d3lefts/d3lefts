@@ -28,8 +28,8 @@ theorem matching_axis_marginals_give_line_mass (L k : ℕ) (hk : 3 ≤ k)
   classical
   let is : List (Sites L) := [onLine L a 0, onLine L a 1, onLine L a 2]
   let φ : (Fin is.length → Bool) → ℝ := fun x =>
-    if bitToBinary (x ⟨0,by decide⟩) + bitToBinary (x ⟨1,by decide⟩) +
-        bitToBinary (x ⟨2,by decide⟩) ≠ 0 then 1 else 0
+    if bitToBinary (x ⟨0,by change 0 < 3; decide⟩) + bitToBinary (x ⟨1,by change 1 < 3; decide⟩) +
+        bitToBinary (x ⟨2,by change 2 < 3; decide⟩) ≠ 0 then 1 else 0
   have he (r : WordAt L → ℝ) :
       oddLineMass L r a = ∑ x, finiteEntropyPush (ambientAxisReadout L is) r x * φ x := by
     rw [finite_entropy_push_expectation]
@@ -42,6 +42,7 @@ theorem matching_axis_marginals_give_line_mass (L k : ℕ) (hk : 3 ≤ k)
         bitToBinary (if w (onLine L a 2) = 0 then false else true) ≠ 0
         then (1 : ℝ) else 0) = _
       simp only [bit_round_trip, lineParity]
+      by_cases hp : w (onLine L a 0) + w (onLine L a 1) + w (onLine L a 2) = 0 <;> simp [hp]
     rw [hφ]
     by_cases hz : lineParity L a w = 0 <;> simp [hz]
   rw [he p,he q,ha is (show is.length ≤ k from hk)]
