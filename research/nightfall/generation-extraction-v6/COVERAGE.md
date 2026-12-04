@@ -308,3 +308,7 @@ Integrated the exact `GETensorRankArithmetic` blob at the matching import closur
 ### Uniform ambient shadow saturation and sparse upper bound (§11.1)
 
 Integrated the exact `GETensorShadowUniformBounds` blob from [run #551](https://github.com/d3lefts/d3lefts/actions/runs/47289244627), [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47289244627/artifacts/15820143295). Three endpoints under standard axioms identify the ambient feasible Wyner values with zero-moment entropy values, certify that full entropy is forced exactly when the rank ball is full, and give a feasible ambient cost at most `ln |B|`. The remaining lower and subspace bounds and final §11.1 wrapper are not signed off. Exact manuscript sign-offs remain 12 of 42.
+
+### All-depth ambient clique and half-radius bounds (§11.1)
+
+Integrated the exact `GETensorShadowClique` source from [run #554](https://github.com/d3lefts/d3lefts/actions/runs/47299189106), [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47299189106/artifacts/15825255800). Three audited endpoints give the clique entropy bound for all feasible laws, the half-radius bound for actual ambient costs, and both inequalities on the ambient infimum. The source also proves nonemptiness and the lower-bound side condition for the real infimum. This is not a new whole-statement sign-off. The all-depth annihilator construction and final manuscript assembly are still open.

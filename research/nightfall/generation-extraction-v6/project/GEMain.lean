@@ -1,3 +1,4 @@
+import GETensorShadowClique
 import GETensorShadowUniformBounds
 import GETensorRankArithmetic
 import GEIntersectingComposition

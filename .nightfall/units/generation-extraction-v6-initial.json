@@ -1071,6 +1071,9 @@
     "Nightfall.GEv6.TensorAxis.all_tensor_frequencies_in_rank_ball",
     "Nightfall.GEv6.TensorAxis.axis_uniform_value_sets",
     "Nightfall.GEv6.TensorAxis.axis_uniform_ambient_forces_full_entropy_iff",
-    "Nightfall.GEv6.TensorAxis.axis_uniform_ambient_sparse_upper"
+    "Nightfall.GEv6.TensorAxis.axis_uniform_ambient_sparse_upper",
+    "Nightfall.GEv6.TensorAxis.axis_zero_moment_clique_lower",
+    "Nightfall.GEv6.TensorAxis.axis_uniform_ambient_half_radius_lower",
+    "Nightfall.GEv6.TensorAxis.axis_uniform_ambient_infimum_bounds"
   ]
 }
