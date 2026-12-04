@@ -55,7 +55,7 @@ theorem normalized_belief_read_probability (obs : I → X → A)
   rw [Finset.sum_div]
   apply Finset.sum_congr rfl
   intro x _
-  by_cases h : obs i x = a <;> simp [h,normalizedBelief]
+  by_cases h : obs i x = a <;> simp [h,normalizedBelief,mass]
 
 noncomputable def conditionalHistoryProb (obs : I → X → A) (p : X → ℝ)
     (h : I → Option A) (i : I) (a : A) : ℝ :=
