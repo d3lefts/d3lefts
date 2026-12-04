@@ -264,3 +264,18 @@ Four standard-axiom source-only receipts were integrated by blob identity: [#348
 ### Ambient Wyner objective-set equivalence at every positive depth (§11.1)
 
 [Run #492](https://github.com/d3lefts/d3lefts/actions/runs/47273113148), source `82ce32f26722f598876d0cc2227af1d4790b59fe`, [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47273113148/artifacts/15813555451): five endpoints passed a source-only replay with standard axioms only. `axis_matching_wyner_value_set` equates the feasible ambient Wyner-cost values and feasible hidden entropy values for every positive depth and locality at least three, relative to the supplied reference secret law. This includes code support recovery and both directions, so taking infima and converting units preserve equality. The remaining exact entropy bounds and manuscript wrapper are not signed off. Manuscript count stays at 7 of 42.
+
+### Combined focused receipts after PR #1346
+
+PR #1346 merged the exact source blobs and named audit entries for §§3.2, 5.3, 5.4, 5.5 and 7.5. This follow-up integrates the following source closures and adds their declarations to GEMain’s audit. §3.3 builds on the §3.2 and §7.5 sources already integrated. The other rows record certified components pending whole-statement equivalence review.
+
+| Result | Source PR | Focused kernel receipt |
+|---|---|---|
+| §3.3 | #1345 at `5a3d8f62d1b67f28e8e3e9c73add0b37b669327b` | [15813932732](https://github.com/d3lefts/d3lefts/actions/runs/47277014011/artifacts/15813932732) |
+| §8.2 | #1328 at `3074b1f5fbdc61ed34f8d37eaf6768eef229aebd` | [15812100957](https://github.com/d3lefts/d3lefts/actions/runs/47269260698/artifacts/15812100957) |
+| §9.2 | #1335 at `cd94a40ff4cc3b8a73b974d990089ecf355d2e53` | [15810462735](https://github.com/d3lefts/d3lefts/actions/runs/47269776674/artifacts/15810462735) |
+| §5.6 | #1340 at `2093b7bda2d4007552235a981fb49e914a9422d8` | [15812696099](https://github.com/d3lefts/d3lefts/actions/runs/47273246241/artifacts/15812696099) |
+| §10.2 | #1341 at `af3e083a19b3bb7dc943357b272f47154cdd6e2d` | [15811268975](https://github.com/d3lefts/d3lefts/actions/runs/47273007394/artifacts/15811268975) |
+| §12.1 | #1329 at `1b4ffeca9ca71bf4db4d841788c86739d3457419` | [15811347389](https://github.com/d3lefts/d3lefts/actions/runs/47271677720/artifacts/15811347389) |
+
+Whole-manuscript aggregate replay remains outstanding.
