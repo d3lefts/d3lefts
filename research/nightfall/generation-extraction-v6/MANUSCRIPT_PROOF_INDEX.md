@@ -34,13 +34,13 @@ Frozen source-export PDF SHA256: `30ea043156c51b8650622a23c8083153676df840b38455
 | 7.3 | 39 | `thm:slowleak` | Explicit proof | 3.1, 7.2; source-defined certificate/observation calculus and slow-leakage transfer. |
 | 7.5 | 42 | `prop:supportcore` | Explicit proof | Exact statement match in GEComponentPosterior and its imports; [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47315783510/artifacts/15833315499). See COVERAGE for the clause mapping. |
 | 8.1 | 43 | `thm:center` | Explicit proof | Matching clean statement across `GESupportCommon`, `GECompressedCenter`, `GECompressedStar`, and `GESeedEntropy`; [prior replay](https://github.com/d3lefts/d3lefts/actions/runs/47046014044) and [Lane B replay #277](https://github.com/d3lefts/d3lefts/actions/runs/47265618544). |
-| 8.2 | 44 | `prop:blockcore` | Explicit proof | GESupportCommon, GEOptimize, GEInfoTree; variable block-partition product transfer. |
+| 8.2 | 44 | `prop:blockcore` | Explicit proof | GEBlockMaximal, GESupportCommon, GEBlockGenerator, GEBlockConditioning, GECanonicalBlockClass; maximal common reach classes, exact block-cost split and adaptive posterior. |
 | 8.3 | 45 | `thm:overlap` | Explicit proof | GELocalMoveCosets, GELocalMoveDim (Section 8 receipt); parallel-generation and character-state transfer. |
 | 8.4 | 46 | `thm:weyl` | Explicit proof | GECompressedCenter; compressed Weyl rank and composition transfer. |
 | 9.1 | 47 | `cor:tensorcomp` | Explicit proof | TensorCharacter source lead, 8.3–8.4; intersecting code geometry and rank filtration. |
 | 9.2 | 48 | `prop:ballcount` | Explicit proof | Manuscript cites pair-XOR classification; locate exact historical count and strengthened depth endpoints. |
 | 10.1 | 49 | `thm:taskcurve` | Explicit proof | GEQuantumRecovery, GEQuantumAttainment, GERelationChannel; PSD/gate bridge and failure tradeoff. |
-| 10.2 | 51 | `prop:classicaltask` | Explicit proof | Historical PaperVIIAffinePosterior.trace_eq_iff_annihilator and untouched_uniform_cardinality; task restriction, attaining read set. |
+| 10.2 | 51 | `prop:classicaltask` | Explicit proof | Historical PaperVIIAffinePosterior.trace_eq_iff_annihilator and untouched_uniform_cardinality; GEActualTaskRecovery, GEClassicalParity, GEParityPath, GETaskComparison and GEQuantumParityConverse; arbitrary-target transport to the split-coordinate converse under review. |
 | 11.1 | 52 | `thm:shadow` | Explicit proof | GEShadowOptima, GEReadoutShadow, GEWyner; full moment equivalence, Bessel, Caratheodory, saturation. |
 | 11.2 | 53 | `cor:robustshadow` | Explicit proof | Matching clean statement: `Nightfall.GEv6.robust_known_support_bits`; both bit-normalized inequalities, [replay #241](https://github.com/d3lefts/d3lefts/actions/runs/47249259618). |
 | 11.3 | 54 | `prop:14bits` | Explicit proof | GEOrbitRealization, GEShadowOptima; rank-five missing masks and complementary subspace, Wyner transfer. |

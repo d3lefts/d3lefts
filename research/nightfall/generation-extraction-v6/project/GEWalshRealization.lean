@@ -31,12 +31,15 @@ theorem maskAdjoint_invariant (f : Mask16 → ℤ) (hf : OrbitInvariantInt f)
     hf j.val j.isLt z
   fin_cases g <;> simp [maskAdjointEquiv,h]
 
+private theorem maskOrbitEquiv_apply (g : Fin 11) (x : Mask16) :
+    maskOrbitEquiv g x = orbitGenerator g.val x := rfl
+
 /-- A symbolic identity on all 32 input bits. No sampling of input
 masks and no native evaluation axiom is used. -/
 theorem maskDot_adjoint (g : Fin 11) (x y : Mask16) :
     maskDot x (orbitGenerator g.val y) = maskDot (maskAdjointEquiv g x) y := by
   fin_cases g <;>
-    simp [maskAdjointEquiv,maskOrbitEquiv,orbitGenerator,maskDot,
+    simp [maskAdjointEquiv,maskOrbitEquiv_apply,orbitGenerator,maskDot,
       BitVec.getLsbD_ofNat,BitVec.getLsbD_shiftLeft,BitVec.getLsbD_ushiftRight,
       maskBit_xor,maskBit_and] <;> ring
 
@@ -126,11 +129,13 @@ theorem walsh_seed_properties (i : ℕ) (hi : i ∈ walshSeeds) :
   refine ⟨hN,hR,?_,?_⟩
   · intro x hx
     have he := List.all_eq_true.mp hL x hx
-    exact of_decide_eq_true (Bool.and_eq_true.mp he).1
+    simp only [Bool.and_eq_true] at he
+    exact of_decide_eq_true he.1
   · intro x hx g hg
-    have he := (Bool.and_eq_true.mp (List.all_eq_true.mp hL x hx)).2
+    have he := List.all_eq_true.mp hL x hx
+    simp only [Bool.and_eq_true] at he
     exact (trieOfList_correct (walshSeedList i) (orbitGenerator g x)).mp
-      (List.all_eq_true.mp he g (List.mem_range.mpr hg))
+      (List.all_eq_true.mp he.2 g (List.mem_range.mpr hg))
 
 /-- The listed small orbit is neither an underapproximation nor an
 overapproximation. Checked closure and the decreasing parent transport

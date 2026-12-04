@@ -1199,6 +1199,14 @@
     "Nightfall.GEv6.TensorAxis.axis_shadow_bits_saturates_iff_maximum",
     "Nightfall.GEv6.TensorAxis.axis_short_matches_lists",
     "Nightfall.GEv6.TensorAxis.axis_uniform_ambient_short_zero",
-    "Nightfall.GEv6.TensorAxis.axis_uniform_shadow_bits_short_zero"
+    "Nightfall.GEv6.TensorAxis.axis_uniform_shadow_bits_short_zero",
+    "Nightfall.GEv6.BlockProductSupport.activeLabel_invariant",
+    "Nightfall.GEv6.BlockProductSupport.activeLabel_mass",
+    "Nightfall.GEv6.BlockProductSupport.canonical_block_cost",
+    "Nightfall.GEv6.BlockProductSupport.canonical_block_posterior",
+    "Nightfall.GEv6.SliceCircuit.frequency_in_word_ball",
+    "Nightfall.GEv6.SliceCircuit.query_ball_in_word_ball",
+    "Nightfall.GEv6.SliceCircuit.parity_small_slice",
+    "Nightfall.GEv6.SliceCircuit.quantum_parity_below_half_length"
   ]
 }

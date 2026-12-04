@@ -366,3 +366,11 @@ The certificate hypotheses in `BoundedHistoryLower` and `BoundedHistoryUpper` qu
 ### Zero cost at locality at most two in the ambient list-marginal model (§11.1)
 
 [Run #590](https://github.com/d3lefts/d3lefts/actions/runs/47353837140), [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47353837140/artifacts/15852547285): the exact blob closes the empty, single, distinct pair and repeated pair readout cases. The independent fair product law is feasible at zero cost, and every feasible Wyner cost is nonnegative. This is the actual ambient objective, with the same definition used for high locality. Final finite-maxima and manuscript assembly are still open.
+
+### Canonical block label (§8.2) and quantum parity converse (§10.2)
+
+[Block-class receipt](https://github.com/d3lefts/d3lefts/actions/runs/47327690852/artifacts/15839610229). GECanonicalBlockClass uses the positive-mass reachability classes, splits the block-generation cost over their masses, and keeps the class fixed under conditioning on the adaptive transcript. Together with all_block_generators_common_iff and the reachability factorization this completes the source match for §8.2. Exact sign-offs: 17 of 42.
+
+[Parity converse receipt](https://github.com/d3lefts/d3lefts/actions/runs/47327871011/artifacts/15838306161). In split binary coordinates, any normalized circuit below half the shortest parity-word length (rounded up) has average recovery at most one half. The whole §10.2 sign-off awaits verification of the transport to an arbitrary nonzero target and its worst-case interpretation.
+
+The GEWalshRealization source is recovered from dot commit 8cdff575612b4688e9b67bfbdc29373dd678e67d to address the aggregate diagnostic in run 47359143662. Its shared replay is pending.

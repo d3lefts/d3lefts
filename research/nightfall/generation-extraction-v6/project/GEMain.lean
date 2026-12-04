@@ -1,3 +1,5 @@
+import GEQuantumParityConverse
+import GECanonicalBlockClass
 import GETensorShadowShort
 import GETensorShadowThreshold
 import GETensorShadowDimension
