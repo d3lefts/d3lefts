@@ -2,12 +2,17 @@
   "id": "generation-extraction-v6-fixed-partition-dtc",
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
-    "GEFixedPartitionDTC"
+    "GEFixedPartitionDTC",
+    "GEFixedPartitionOptimum"
   ],
   "declarations": [
     "Nightfall.GEv6.FixedPartition.outsideFiber_coset",
     "Nightfall.GEv6.FixedPartition.outsideFiber_entropy",
     "Nightfall.GEv6.FixedPartition.blockConditionalEntropy_eq",
-    "Nightfall.GEv6.FixedPartition.fixed_partition_dtc"
+    "Nightfall.GEv6.FixedPartition.fixed_partition_dtc",
+    "Nightfall.GEv6.FixedPartition.fixed_row_entropy_le",
+    "Nightfall.GEv6.FixedPartition.fixed_generator_lower",
+    "Nightfall.GEv6.FixedPartition.fixed_cosetRow_allowed",
+    "Nightfall.GEv6.FixedPartition.fixed_partition_optimum"
   ]
 }
