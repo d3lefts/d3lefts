@@ -64,8 +64,12 @@ theorem component_seed_positive (c : X → K) (hc : Function.Surjective c)
   obtain ⟨x,hx⟩ := hc k
   have hle : (if c x = k then p x else 0) ≤ sliceMass c p k := by
     unfold sliceMass
-    exact Finset.single_le_sum (fun y _ => by split <;> simp_all [le_of_lt (hp y)])
-      (mem_univ x)
+    have hnon (y : X) : 0 ≤ (if c y = k then p y else 0) := by
+      by_cases hy : c y = k
+      · rw [if_pos hy]
+        exact (hp y).le
+      · rw [if_neg hy]
+    exact Finset.single_le_sum (fun y _ => hnon y) (mem_univ x)
   rw [if_pos hx] at hle
   exact (hp x).trans_le hle
 
@@ -145,7 +149,13 @@ theorem componentMap_surjective : Function.Surjective (componentMap Ω k) := by
 theorem reach_iff_componentMap (a b : Pt Ω) :
     Reach Ω k a b ↔ componentMap Ω k a = componentMap Ω k b := by
   rw [← componentFinset_eq_iff Ω k a b]
-  exact ⟨Subtype.ext,fun h => congrArg Subtype.val h⟩
+  constructor
+  · intro h
+    apply Subtype.ext
+    change componentFinset Ω k a = componentFinset Ω k b
+    exact h
+  · intro h
+    exact congrArg (fun z : Component Ω k => z.val) h
 
 noncomputable instance componentFintype : Fintype (Component Ω k) := by
   classical
