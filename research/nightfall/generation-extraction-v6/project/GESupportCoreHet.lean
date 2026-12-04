@@ -51,7 +51,7 @@ theorem productH_compact : IsCompact {q : Omega A → ℝ | ProductAllowedH q} :
     apply continuous_pi
     intro x
     unfold prodH
-    exact continuous_finset_prod _ (fun j _ => (continuous_apply (x j)).comp (continuous_apply j))
+    exact continuous_finsetProd _ (fun j _ => (continuous_apply (x j)).comp (continuous_apply j))
   have he : {q : Omega A → ℝ | ProductAllowedH q} = (fun P => prodH P) '' S := by
     ext q
     constructor
