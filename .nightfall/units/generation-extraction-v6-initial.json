@@ -604,6 +604,10 @@
     "Nightfall.GEv6.robust_task_subspace_entropy",
     "Nightfall.GEv6.TensorAxis.evaluate_stitch",
     "Nightfall.GEv6.TensorAxis.single_site_readout_surjective",
-    "Nightfall.GEv6.TensorAxis.pair_site_readout_surjective"
+    "Nightfall.GEv6.TensorAxis.pair_site_readout_surjective",
+    "Nightfall.GEv6.character_readout_bit_sign",
+    "Nightfall.GEv6.character_row_product_sign",
+    "Nightfall.GEv6.character_signed_readout_match",
+    "Nightfall.GEv6.character_readout_match_iff_moments"
   ]
 }
