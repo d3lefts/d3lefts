@@ -1,0 +1,13 @@
+{
+  "id": "generation-extraction-v6-parity-converse",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEQuantumParityConverse"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.SliceCircuit.frequency_in_word_ball",
+    "Nightfall.GEv6.SliceCircuit.query_ball_in_word_ball",
+    "Nightfall.GEv6.SliceCircuit.parity_small_slice",
+    "Nightfall.GEv6.SliceCircuit.quantum_parity_below_half_length"
+  ]
+}
