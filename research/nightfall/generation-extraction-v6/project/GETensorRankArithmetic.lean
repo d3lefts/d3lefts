@@ -62,7 +62,14 @@ theorem tensor_basis_row_is_unit (L : ℕ) (y z : BasisSites L) :
       · rintro ⟨hi,hy⟩
         exact Prod.ext hi hy
     rw [hleft,h,ih]
-    by_cases hj : j = i <;> by_cases hz : z = y <;> simp [hpair,hj,hz]
+    by_cases hj : j = i
+    · by_cases hz : z = y
+      · have hp : ((j,z) : BasisSites (L+1)) = (i,y) := hpair.mpr ⟨hj,hz⟩
+        rw [if_pos hj, if_pos hz, if_pos hp, one_mul]
+      · have hp : ((j,z) : BasisSites (L+1)) ≠ (i,y) := fun e => hz (hpair.mp e).2
+        rw [if_pos hj, if_neg hz, if_neg hp, one_mul]
+    · have hp : ((j,z) : BasisSites (L+1)) ≠ (i,y) := fun e => hj (hpair.mp e).1
+      rw [if_neg hj, if_neg hp, zero_mul]
 
 theorem all_tensor_frequencies_in_rank_ball (L : ℕ) (f : BasisSites L → ZMod 2) :
     InTensorRankBall L (2^L) f := by
