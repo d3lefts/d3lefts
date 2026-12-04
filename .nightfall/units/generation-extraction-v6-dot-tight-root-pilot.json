@@ -1,0 +1,10 @@
+{
+  "id": "generation-extraction-v6-dot-tight-root-pilot",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETightRoot29"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.tight_root_29"
+  ]
+}
