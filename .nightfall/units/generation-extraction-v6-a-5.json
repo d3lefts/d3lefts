@@ -47,7 +47,7 @@
     "Nightfall.GEv6.Mix.Hm_nonneg",
     "Nightfall.GEv6.Mix.massIf_nonneg",
     "Nightfall.GEv6.Mix.massIf_children",
-    "Nightfall.GEv6.Mix.min_add_min_le",
+    "Nightfall.GEv6.Mix.min_add_min_le'",
     "Nightfall.GEv6.Mix.lossMass_children_le",
     "Nightfall.GEv6.Mix.layer_succ_le",
     "Nightfall.GEv6.Mix.lossMass_le_greedy",
