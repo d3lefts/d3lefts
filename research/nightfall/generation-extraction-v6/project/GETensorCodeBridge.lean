@@ -40,7 +40,8 @@ theorem wt_reindex (L : ℕ) (w : Sites L → ZMod 2) :
     wt (reindexWord L w)=axisWeight L w := by
   rw [axisWeight_sum]
   unfold wt
-  rw [← Finset.sum_boole]
+  trans ∑ i : Fin (3^L), if reindexWord L w i ≠ 0 then (1:ℕ) else 0
+  · simp [Finset.sum_ite]
   have h := Equiv.sum_comp (siteIndex L).symm
     (fun x : Sites L => if w x=0 then (0:ℕ) else 1)
   convert h using 1
@@ -86,7 +87,7 @@ theorem tensorCode_dim (L : ℕ) :
   rw [← (axisToTensor L).finrank_eq,
     (LinearEquiv.ofBijective (restrictLinear L) (restrictLinear_bijective L)).finrank_eq]
   rw [Module.finrank_pi_fintype]
-  simp only [finrank_self,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one]
+  simp only [Module.finrank_self,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one]
   rw [← Nat.card_eq_fintype_card,basisSites_card]
 
 theorem tensorCode_card (L : ℕ) :
@@ -129,9 +130,7 @@ theorem tensorCode_distance_lower (L : ℕ) (g : Word (3^L))
 theorem tensorCode_minimum_witness (L : ℕ) :
     ∃ g∈tensorCode L, g≠0 ∧ wt g=2^L := by
   obtain ⟨r⟩ : Nonempty (Sites L) := by
-    apply Finite.nonempty_of_card_pos
-    rw [sites_card]
-    positivity
+    exact ⟨(siteIndex L).symm ⟨0, by positivity⟩⟩
   refine ⟨reindexWord L (pureWord L r),⟨_,pureWord_parity L r,rfl⟩,?_,?_⟩
   · intro h
     apply pureWord_nonzero L r
@@ -172,8 +171,7 @@ the entire actual code. -/
 theorem tensorCode_lowSpan_full (L : ℕ) :
     lowSpan (tensorCode L) (2^L)=tensorCode L := by
   apply le_antisymm (lowSpan_le _ _)
-  unfold tensorCode
-  rw [← axisCode_span_pure L,Submodule.map_span]
+  conv_lhs => unfold tensorCode; rw [← axisCode_span_pure L,Submodule.map_span]
   apply Submodule.span_le.mpr
   rintro _ ⟨v,⟨r,rfl⟩,rfl⟩
   apply Submodule.subset_span
@@ -189,7 +187,7 @@ theorem tensorCode_translation_count (L : ℕ) :
   have h0 : (0:C)∈S := by simp [S,translations,wt]
   let T := S.erase 0
   have hT : T.card=3^L := by
-    let e : T ≃ {g : Word (3^L) // g∈tensorCode L ∧ g≠0 ∧ wt g=2^L} where
+    let e : T ≃ {g : Word (3^L) // g∈tensorCode L ∧ g≠0 ∧ wt g=2^L} := {
       toFun g := by
         have hn : g.val≠0 := (mem_erase.mp g.property).1
         have hw : wt g.val.val≤d := (mem_filter.mp (mem_erase.mp g.property).2).2
@@ -198,7 +196,7 @@ theorem tensorCode_translation_count (L : ℕ) :
       invFun g := ⟨⟨g.val,g.property.1⟩,mem_erase.mpr
         ⟨fun h => g.property.2.1 (congrArg Subtype.val h),mem_filter.mpr ⟨mem_univ _,g.property.2.2.le⟩⟩⟩
       left_inv g := by apply Subtype.ext; apply Subtype.ext; rfl
-      right_inv g := by apply Subtype.ext; rfl
+      right_inv g := by apply Subtype.ext; rfl }
     rw [← Fintype.card_coe T,← Nat.card_eq_fintype_card,Nat.card_congr e,tensorCode_minimum_count]
   have hcard := Finset.card_erase_add_one h0
   change T.card+1=S.card at hcard
