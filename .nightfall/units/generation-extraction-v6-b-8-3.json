@@ -1,0 +1,17 @@
+{
+  "id": "generation-extraction-v6-b-8-3",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEB83Main"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.CharacterClassCount.restrictDual_surjective",
+    "Nightfall.GEv6.CharacterClassCount.dual_dimension",
+    "Nightfall.GEv6.CharacterClassCount.restrictDual_kernel_dimension",
+    "Nightfall.GEv6.CharacterClassCount.restriction_fiber_card",
+    "Nightfall.GEv6.CharacterClassCount.lowInCode_dimension",
+    "Nightfall.GEv6.CharacterClassCount.character_class_card",
+    "Nightfall.GEv6.CharacterClassCount.character_class_entropy_bits",
+    "Nightfall.GEv6.CharacterClassCount.normalized_character_orthogonality"
+  ]
+}
