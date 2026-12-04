@@ -1,0 +1,28 @@
+{
+  "id": "generation-extraction-v6-3-2-claude",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESupportCore",
+    "GESupportCoreHet",
+    "GERegroup"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Regroup.pushMass_apply_of_inj",
+    "Nightfall.GEv6.Regroup.sum_pushMass_mul",
+    "Nightfall.GEv6.Regroup.pushMass_total",
+    "Nightfall.GEv6.Regroup.entropy_pushMass",
+    "Nightfall.GEv6.Regroup.pushMass_mixture",
+    "Nightfall.GEv6.Regroup.generatorInfo_pushMass",
+    "Nightfall.GEv6.Regroup.pushMass_prodH",
+    "Nightfall.GEv6.Regroup.pushGen_cost",
+    "Nightfall.GEv6.Regroup.wynerCI_pushMass_le",
+    "Nightfall.GEv6.Regroup.tagB_injective",
+    "Nightfall.GEv6.Regroup.deg_block_regroup",
+    "Nightfall.GEv6.Regroup.readBlockList_eval",
+    "Nightfall.GEv6.Regroup.readBlockList_queries",
+    "Nightfall.GEv6.Regroup.fill_block",
+    "Nightfall.GEv6.Regroup.compileBlocks_eval",
+    "Nightfall.GEv6.Regroup.compileBlocks_queries",
+    "Nightfall.GEv6.Regroup.regrouping"
+  ]
+}
