@@ -28,8 +28,7 @@ theorem maskSign_orthogonality (x y : Mask16) :
       apply Finset.sum_congr rfl
       intro s _
       rw [hz,Int.cast_one]
-    rw [hs]
-    norm_num [mask16_card]
+    exact hs.trans (by norm_num [mask16_card])
   · have hn : x ^^^ y ≠ 0 := fun hz => h (BitVec.xor_eq_zero_iff.mp hz)
     rw [if_neg h,maskSign_sum _ hn]
 
