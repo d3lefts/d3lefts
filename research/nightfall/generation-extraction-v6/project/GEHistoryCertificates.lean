@@ -53,8 +53,9 @@ theorem history_mass_child (obs : I → X → A) (p : X → ℝ)
         exact ha.trans hab
       · exact hh j b (by simpa [recordRead,hji] using hj)
   unfold historyMass restrictMass
-  rw [he]
-  by_cases ha : obs i x = a <;> simp [ha]
+  by_cases ha : obs i x = a <;>
+    by_cases hh : ∀ j b, h j = some b → obs j x = b <;>
+    simp [he,ha,hh]
 
 abbrev HistoryTable (I A : Type) := (I → Option A) → ℕ → ℝ
 
@@ -122,10 +123,11 @@ theorem history_upper_sound (obs : I → X → A) (p f : X → ℝ)
     | read i next =>
       change ∀ a, Fits n (next a) at ht
       change h i = none ∧ ∀ a, LegalReadHistory (recordRead h i a) (next a) at hl
-      change readGain obs f (historyMass obs p h) i +
-        (∑ a, treeGain obs f (restrictMass obs (historyMass obs p h) i a) (next a)) ≤ _
-      apply le_trans (add_le_add_left (Finset.sum_le_sum (fun a _ => ?_)) _)
-        (hU.2 h n i hl.1)
+      rw [treeGain]
+      apply le_trans _ (hU.2 h n i hl.1)
+      apply add_le_add_left
+      apply Finset.sum_le_sum
+      intro a _
       rw [← history_mass_child obs p h i a hl.1]
       exact ih _ _ (ht a) (hl.2 a)
 
@@ -177,7 +179,8 @@ theorem exact_history_lower_certificate (obs : I → X → A) (p f : X → ℝ)
     rw [exact_history_lower_scale obs p f hp]
     exact bellman_stop_bound obs f _ n (history_mass_nonneg obs p hp h)
   · intro h n i hi
-    simp only [exact_history_lower_scale obs p f hp, history_mass_child obs p h i _ hi]
+    simp only [exact_history_lower_scale obs p f hp]
+    simp only [history_mass_child obs p h i _ hi]
     exact bellman_read_bound obs f _ n i (history_mass_nonneg obs p hp h)
 
 theorem exact_history_upper_certificate (obs : I → X → A) (p f : X → ℝ)
@@ -188,7 +191,8 @@ theorem exact_history_upper_certificate (obs : I → X → A) (p f : X → ℝ)
     rw [exact_history_upper_scale obs p f hp]
     exact (bestGain_certificate obs f).1 _ n (history_mass_nonneg obs p hp h)
   · intro h n i hi
-    simp only [exact_history_upper_scale obs p f hp, history_mass_child obs p h i _ hi]
+    simp only [exact_history_upper_scale obs p f hp]
+    simp only [history_mass_child obs p h i _ hi]
     exact (bestGain_certificate obs f).2 _ n i (history_mass_nonneg obs p hp h)
 
 theorem history_tables_attain (obs : I → X → A) (p f : X → ℝ)
