@@ -1,0 +1,17 @@
+{
+  "id": "generation-extraction-v6-task-comparison",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETaskComparison"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TaskComparison.list_to_padded_frequency",
+    "Nightfall.GEv6.TaskComparison.word_ball_padded_frequency",
+    "Nightfall.GEv6.TaskComparison.best_intersection_le_task_dimension",
+    "Nightfall.GEv6.TaskComparison.actual_query_ball_of_word",
+    "Nightfall.GEv6.TaskComparison.task_intersection_in_actual_slice",
+    "Nightfall.GEv6.TaskComparison.classical_rank_le_actual_quantum_slice",
+    "Nightfall.GEv6.TaskComparison.classical_recovery_le_slice_ratio",
+    "Nightfall.GEv6.TaskComparison.random_classical_recovery_le_slice_ratio"
+  ]
+}
