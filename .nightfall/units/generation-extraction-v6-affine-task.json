@@ -4,7 +4,8 @@
   "modules": [
     "GEAffineTask",
     "GEAffineTaskCount",
-    "GEAffineTaskDimension"
+    "GEAffineTaskDimension",
+    "GEOriginalReadSets"
   ],
   "declarations": [
     "Nightfall.PaperVIIAffinePosterior.trace_consistent",
@@ -32,6 +33,17 @@
     "Nightfall.PaperVIIAffinePosterior.actual_task_residual_dimension",
     "Nightfall.PaperVIIAffinePosterior.finite_space_cardinality",
     "Nightfall.PaperVIIAffinePosterior.binary_task_residual_cardinality",
-    "Nightfall.PaperVIIAffinePosterior.binary_task_posterior_probability"
+    "Nightfall.PaperVIIAffinePosterior.binary_task_posterior_probability",
+    "Nightfall.PaperVIIAffinePosterior.path_labels_span",
+    "Nightfall.PaperVIIAffinePosterior.path_labels_card",
+    "Nightfall.PaperVIIAffinePosterior.fixed_read_trace_labels",
+    "Nightfall.PaperVIIAffinePosterior.fixed_read_trace_length",
+    "Nightfall.PaperVIIAffinePosterior.fixed_read_path_labels",
+    "Nightfall.PaperVIIAffinePosterior.fixed_set_budget",
+    "Nightfall.PaperVIIAffinePosterior.feasible_read_set_iff",
+    "Nightfall.PaperVIIAffinePosterior.intersection_rank_le_best",
+    "Nightfall.PaperVIIAffinePosterior.best_intersection_attained",
+    "Nightfall.PaperVIIAffinePosterior.adaptive_intersection_bound",
+    "Nightfall.PaperVIIAffinePosterior.fixed_intersection_attains"
   ]
 }
