@@ -132,7 +132,6 @@ theorem tensor_evaluate_is_pairing (L : ℕ) (q : BasisSites L → ZMod 2) (x : 
       cases y
       simp
     rw [hunit,Finset.sum_singleton,mul_one]
-    exact congrArg q (Subsingleton.elim x PUnit.unit)
   | succ L ih =>
     change Fin 3 × Sites L at x
     obtain ⟨i,x⟩ := x
