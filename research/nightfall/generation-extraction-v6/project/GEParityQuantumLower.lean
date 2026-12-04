@@ -50,9 +50,12 @@ theorem parity_signed_energy_zero (h₂ : ∀ x : G, x+x=0)
     have hn : u ≠ freq i+freq j := by
       intro he
       exact hu ((word_ball_split R t t u).mpr ⟨freq i,freq j,hf i,hf j,he.symm⟩)
-    simp_rw [sign_mul h₂]
-    rw [sign_orthog h₂]
-    simp [hn]
+    calc
+      _ = ∑ s : AddChar G ℂ, sign s u * sign s (freq i+freq j) := by
+        apply Finset.sum_congr rfl
+        intro s _
+        rw [sign_mul h₂ s (freq i) (freq j)]
+      _ = 0 := by rw [sign_orthog h₂]; simp [hn]
   simp_rw [signed_norm_expansion, Finset.mul_sum]
   calc
     _ = ∑ i : J, ∑ j : J,
