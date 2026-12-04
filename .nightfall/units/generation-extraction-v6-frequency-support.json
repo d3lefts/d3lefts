@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-frequency-support",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEOrderFourFrequencySupport"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.concrete_collision_tight",
+    "Nightfall.GEv6.shadow3_saturation_tight",
+    "Nightfall.GEv6.manuscript_nine_bit_frequency_support"
+  ]
+}
