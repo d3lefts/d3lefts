@@ -1,1 +1,1 @@
-import GEBlockGenerator
+import GEBlockMaximal
