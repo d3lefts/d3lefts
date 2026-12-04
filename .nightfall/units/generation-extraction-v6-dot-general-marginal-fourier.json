@@ -1,0 +1,13 @@
+{
+  "id": "generation-extraction-v6-dot-general-marginal-fourier",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEGeneralMarginalFourier"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.character_readout_bit_sign",
+    "Nightfall.GEv6.character_row_product_sign",
+    "Nightfall.GEv6.character_signed_readout_match",
+    "Nightfall.GEv6.character_readout_match_iff_moments"
+  ]
+}
