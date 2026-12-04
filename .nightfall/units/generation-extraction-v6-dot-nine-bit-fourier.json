@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-dot-nine-bit-fourier",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEOrderFourNineBitSupport"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.mask_collision_frequency_slackness",
+    "Nightfall.GEv6.shadow3_saturation_on_six_orbits",
+    "Nightfall.GEv6.manuscript_shadow3_nine_bit_fourier_support"
+  ]
+}
