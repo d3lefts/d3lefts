@@ -1,3 +1,7 @@
+import GETensorRankBall
+import GETensorAxisFourier
+import GETensorHiddenSaturation
+import GESmallLocalityShadow
 import GECompressedStar
 import GESeedEntropy
 import GEUniformTensorReadouts
