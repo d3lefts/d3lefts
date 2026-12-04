@@ -227,6 +227,8 @@ theorem locality5_test_space_rank_le (x : Mask16) (hx : x ∈ locality5TestSpace
   obtain ⟨h0, h1⟩ := (locality5_test_space_mem x).mp hx
   exact hk.elim (fun hn => hn h0) (fun hn => hn h1)
 
+set_option linter.constructorNameAsVariable false in
+set_option maxRecDepth 200000 in
 theorem locality5_test_space_in_ball : locality5TestSpace ⊆ bvRankBall pureBV 5 :=
   fun {x} hx => (order_four_rank_realization 5 x).mpr (locality5_test_space_rank_le x hx)
 
