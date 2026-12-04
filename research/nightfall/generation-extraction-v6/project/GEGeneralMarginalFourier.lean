@@ -52,6 +52,7 @@ theorem character_row_product_sign (h₂ : ∀ x : G, x+x=0)
     (a : I → AddChar G ℂ) (is : List I) (x : G) :
     sign (characterRowProduct a is) x =
       ∏ j : Fin is.length, binaryReadoutSign (characterReadout a is x j) := by
+  classical
   induction is with
   | nil => simp [characterRowProduct, sign]
   | cons i is ih =>
