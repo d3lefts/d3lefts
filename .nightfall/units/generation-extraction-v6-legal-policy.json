@@ -7,7 +7,8 @@
     "GELegalJointOptimum",
     "GEHistoryCertificates",
     "GEConditionalCertificates",
-    "GEManuscriptBellman"
+    "GEManuscriptBellman",
+    "GEBoundedHistoryCertificate"
   ],
   "declarations": [
     "Nightfall.GEv6.legal_fits_succ",
@@ -61,6 +62,17 @@
     "Nightfall.GEv6.normalized_upper_iff_scaled",
     "Nightfall.GEv6.normalized_history_lower_sound",
     "Nightfall.GEv6.normalized_history_upper_sound",
-    "Nightfall.GEv6.manuscript_bellman_interior"
+    "Nightfall.GEv6.manuscript_bellman_interior",
+    "Nightfall.GEv6.bounded_lower_stop_scaled",
+    "Nightfall.GEv6.bounded_lower_read_scaled",
+    "Nightfall.GEv6.bounded_upper_stop_scaled",
+    "Nightfall.GEv6.bounded_upper_read_scaled",
+    "Nightfall.GEv6.bounded_history_lower_sound_mass",
+    "Nightfall.GEv6.bounded_history_upper_sound_mass",
+    "Nightfall.GEv6.bounded_lower_root_sound",
+    "Nightfall.GEv6.bounded_upper_root_sound",
+    "Nightfall.GEv6.history_mass_supported",
+    "Nightfall.GEv6.history_continuation_attains",
+    "Nightfall.GEv6.bounded_exact_tables"
   ]
 }
