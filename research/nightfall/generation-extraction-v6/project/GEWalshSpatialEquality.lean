@@ -34,7 +34,9 @@ theorem walsh_collision_spatial_slackness (h₂ : ∀ x : G, x+x=0)
   have he : (Fintype.card G : ℝ) * (F 0 * autoCorr p 0) = walshReal F z := by
     rw [autocorr_at_zero,heq,← mul_assoc,mul_div_cancel₀ _ hD]
   rw [← he] at hu
-  have hupper := (mul_le_mul_left hM).mp hu
+  have hupper : (∑ x, F x * autoCorr p x) ≤ F 0 * autoCorr p 0 := by
+    by_contra! hh
+    exact (not_lt_of_ge hu) (mul_lt_mul_of_pos_left hh hM)
   let f : G → ℝ := fun x => F x * autoCorr p x
   have hn (x : G) : 0 ≤ f x :=
     mul_nonneg (hF x) (autocorr_nonnegative p hp x)
