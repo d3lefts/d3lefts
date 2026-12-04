@@ -1,1 +1,1 @@
-import GETensorMinWords
+import GETensorMinSpan

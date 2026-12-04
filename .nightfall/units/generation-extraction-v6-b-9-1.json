@@ -19,6 +19,12 @@
     "Nightfall.GEv6.TensorAxis.binary_triple_zero_middle",
     "Nightfall.GEv6.TensorAxis.binary_triple_zero_left",
     "Nightfall.GEv6.TensorAxis.minimum_word_pure",
-    "Nightfall.GEv6.TensorAxis.minimum_word_iff_pure"
+    "Nightfall.GEv6.TensorAxis.minimum_word_iff_pure",
+    "Nightfall.GEv6.TensorAxis.sites_card",
+    "Nightfall.GEv6.TensorAxis.basisSites_card",
+    "Nightfall.GEv6.TensorAxis.pureWord_injective",
+    "Nightfall.GEv6.TensorAxis.liftPure_mem_span",
+    "Nightfall.GEv6.TensorAxis.axisCode_span_pure",
+    "Nightfall.GEv6.TensorAxis.minimum_word_count"
   ]
 }
