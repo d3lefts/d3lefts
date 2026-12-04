@@ -16,8 +16,9 @@ theorem bv_and_xor_distrib {n : ℕ} (x y m : BitVec n) :
 
 theorem orbitGenerator_xor (g : ℕ) (hg : g < 11) (x y : BitVec 16) :
     orbitGenerator g (x ^^^ y) = orbitGenerator g x ^^^ orbitGenerator g y := by
-  let j : Fin 11 := ⟨g,hg⟩
-  change orbitGenerator j.val (x ^^^ y) = orbitGenerator j.val x ^^^ orbitGenerator j.val y
+  suffices ∀ j : Fin 11, orbitGenerator j.val (x ^^^ y) =
+      orbitGenerator j.val x ^^^ orbitGenerator j.val y by exact this ⟨g, hg⟩
+  intro j
   fin_cases j <;> simp only [orbitGenerator, bv_and_xor_distrib,
     BitVec.shiftLeft_xor_distrib, BitVec.ushiftRight_xor_distrib] <;> ac_rfl
 
@@ -30,12 +31,12 @@ proof works on symbolic input bits, not a check of only sample inputs. -/
 theorem orbitGenerator_involutive (g : ℕ) (hg : g < 11) :
     Function.Involutive (orbitGenerator g) := by
   intro x
-  let j : Fin 11 := ⟨g,hg⟩
-  change orbitGenerator j.val (orbitGenerator j.val x) = x
-  apply BitVec.eq_of_getLsbD_eq_iff.mpr
-  intro i hi
-  let k : Fin 16 := ⟨i,hi⟩
-  change (orbitGenerator j.val (orbitGenerator j.val x)).getLsbD k.val = x.getLsbD k.val
+  suffices ∀ (j : Fin 11) (k : Fin 16),
+      (orbitGenerator j.val (orbitGenerator j.val x)).getLsbD k.val = x.getLsbD k.val by
+    apply BitVec.eq_of_getLsbD_eq_iff.mpr
+    intro i hi
+    exact this ⟨g, hg⟩ ⟨i, hi⟩
+  intro j k
   fin_cases j <;> fin_cases k <;>
     simp [orbitGenerator, Bool.xor_assoc]
 
