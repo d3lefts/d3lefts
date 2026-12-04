@@ -1,8 +1,9 @@
 {
-  "id": "generation-extraction-v6-a-5-3",
+  "id": "generation-extraction-v6-a-5-4",
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
-    "GEMixSign"
+    "GEMixSign",
+    "GEMixCondMean"
   ],
   "declarations": [
     "Nightfall.GEv6.Mix.sign_zero",
@@ -11,6 +12,25 @@
     "Nightfall.GEv6.Mix.sign_decoding",
     "Nightfall.GEv6.Mix.span_subset_sum",
     "Nightfall.GEv6.Mix.lem_sign",
-    "Nightfall.GEv6.Mix.decoded_self"
+    "Nightfall.GEv6.Mix.decoded_self",
+    "Nightfall.GEv6.Mix.qform_real",
+    "Nightfall.GEv6.Mix.class_pair",
+    "Nightfall.GEv6.Mix.blockG_eq_sum",
+    "Nightfall.GEv6.Mix.norm_restrictC_sq",
+    "Nightfall.GEv6.Mix.blockG_nonneg",
+    "Nightfall.GEv6.Mix.blockG_le",
+    "Nightfall.GEv6.Mix.blockG_mem_unit",
+    "Nightfall.GEv6.Mix.bil_self",
+    "Nightfall.GEv6.Mix.bil_symm",
+    "Nightfall.GEv6.Mix.bil_polar",
+    "Nightfall.GEv6.Mix.bil_diff",
+    "Nightfall.GEv6.Mix.bil_self_abs",
+    "Nightfall.GEv6.Mix.bil_cross_bound",
+    "Nightfall.GEv6.Mix.blockG_lipschitz",
+    "Nightfall.GEv6.Mix.sign_avg",
+    "Nightfall.GEv6.Mix.quot_add_eq_zero",
+    "Nightfall.GEv6.Mix.cond_mean",
+    "Nightfall.GEv6.Mix.piece_posterior",
+    "Nightfall.GEv6.Mix.cond_mean_decoded"
   ]
 }
