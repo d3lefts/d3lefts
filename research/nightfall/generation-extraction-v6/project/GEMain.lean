@@ -1,3 +1,4 @@
+import GEComponentPosterior
 import GEFaithfulTensorCopies
 import GECharacterClassCount
 import GEActualCharacterMarginals

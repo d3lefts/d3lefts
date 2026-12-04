@@ -32,7 +32,7 @@ Frozen source-export PDF SHA256: `30ea043156c51b8650622a23c8083153676df840b38455
 | 7.1 | 33 | `lem:coarsen` | Explicit proof | GEWyner.product_generator_cut_common, GEGK; run 81. |
 | 7.2 | 34 | `thm:onepot` | Explicit proof | GEInfoChain, GEInfoTree, GEGK, GEWyner; inherited Route 1; Pinsker/read scope. |
 | 7.3 | 39 | `thm:slowleak` | Explicit proof | 3.1, 7.2; source-defined certificate/observation calculus and slow-leakage transfer. |
-| 7.5 | 42 | `prop:supportcore` | Explicit proof | GEGK, GEWyner, GESupportCommon; coordinate-product path and optimized component decomposition. |
+| 7.5 | 42 | `prop:supportcore` | Explicit proof | Exact statement match in GEComponentPosterior and its imports; [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47315783510/artifacts/15833315499). See COVERAGE for the clause mapping. |
 | 8.1 | 43 | `thm:center` | Explicit proof | Matching clean statement across `GESupportCommon`, `GECompressedCenter`, `GECompressedStar`, and `GESeedEntropy`; [prior replay](https://github.com/d3lefts/d3lefts/actions/runs/47046014044) and [Lane B replay #277](https://github.com/d3lefts/d3lefts/actions/runs/47265618544). |
 | 8.2 | 44 | `prop:blockcore` | Explicit proof | GESupportCommon, GEOptimize, GEInfoTree; variable block-partition product transfer. |
 | 8.3 | 45 | `thm:overlap` | Explicit proof | GELocalMoveCosets, GELocalMoveDim (Section 8 receipt); parallel-generation and character-state transfer. |
