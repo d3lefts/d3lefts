@@ -1,0 +1,13 @@
+{
+  "id": "generation-extraction-v6-dot-shadow-threshold",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorShadowThreshold"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.axis_rank_ball_full_iff_maximum",
+    "Nightfall.GEv6.TensorAxis.axis_rank_ball_card_lt_of_not_full",
+    "Nightfall.GEv6.TensorAxis.axis_shadow_bits_saturates_iff_rank_ball_full",
+    "Nightfall.GEv6.TensorAxis.axis_shadow_bits_saturates_iff_maximum"
+  ]
+}
