@@ -26,7 +26,8 @@ theorem task_evaluation_character_add (v w : V) :
     have h10 : (1 : ZMod 2) ≠ 0 := by decide
     have h11 : (1 : ZMod 2)+1=0 := by decide
     fin_cases a <;> fin_cases b
-    · change (if (0 : ZMod 2)+0 = 0 then (1:ℂ) else -1) = _
+    · change (if (0 : ZMod 2)+0 = 0 then (1:ℂ) else -1) =
+        (if (0 : ZMod 2) = 0 then 1 else -1) * (if (0 : ZMod 2) = 0 then 1 else -1)
       simp
     · change (if (0 : ZMod 2)+1 = 0 then (1:ℂ) else -1) =
         (if (0 : ZMod 2) = 0 then 1 else -1) * (if (1 : ZMod 2) = 0 then 1 else -1)
