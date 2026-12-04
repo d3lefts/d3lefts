@@ -44,8 +44,9 @@ theorem tensor_basis_row_is_unit (L : ℕ) (y z : BasisSites L) :
   induction L with
   | zero =>
     change PUnit at y z
-    change (1 : ZMod 2) = if z = y then 1 else 0
-    simp [Subsingleton.elim z y]
+    have h : z = y := Subsingleton.elim z y
+    rw [if_pos h]
+    rfl
   | succ L ih =>
     change Fin 2 × BasisSites L at y z
     obtain ⟨i,y⟩ := y
@@ -53,9 +54,9 @@ theorem tensor_basis_row_is_unit (L : ℕ) (y z : BasisSites L) :
     have h (a b : Fin 2) :
         ternaryFactor (Fin.castLE (by decide) a) b = if b = a then 1 else 0 := by
       fin_cases a <;> fin_cases b <;> decide
-    change ternaryFactor (Fin.castLE (by decide) i) j * tensorCoefficient L (embed L y) z =
-      if (j,z) = (i,y) then 1 else 0
-    rw [h,ih]
+    have hleft : tensorCoefficient (L+1) (embed (L+1) (i,y)) (j,z) =
+        ternaryFactor (Fin.castLE (by decide) i) j * tensorCoefficient L (embed L y) z := rfl
+    rw [hleft,h,ih]
     by_cases hj : j = i <;> by_cases hz : z = y <;> simp [hj,hz]
 
 theorem all_tensor_frequencies_in_rank_ball (L : ℕ) (f : BasisSites L → ZMod 2) :
