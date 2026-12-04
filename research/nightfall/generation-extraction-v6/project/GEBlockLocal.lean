@@ -375,6 +375,7 @@ theorem wynerH_blockProdLaw_ge (ρ : P → (C → α) → ℝ) (hρ0 : ∀ p y, 
     rw [← hm]
     unfold mixture
     refine Finset.sum_congr rfl fun t _ => ?_
+    show G.w t * QB p t y = G.w t * pushMass (pairBlockOf p) (G.Q t) y
     rw [hQt t, pushMass_pairBlockOf _ (fun p' => hQB1 p' t)]
   let GB : ∀ p, Generator (ProductAllowedH (A := fun _ : C => α)) (ρ p) := fun p =>
     { n := G.n, w := G.w, Q := QB p, w_nonneg := G.w_nonneg, w_total := G.w_total,
@@ -682,7 +683,7 @@ theorem mem_oddCut (m : ℕ) (i : Fin m) : (i, false) ∈ oddCut m :=
   Finset.mem_filter.mpr ⟨mem_univ _, rfl⟩
 
 theorem mem_evenCut (m : ℕ) (i : Fin m) : (i, true) ∈ univ \ oddCut m :=
-  Finset.mem_sdiff.mpr ⟨mem_univ _, fun h => absurd (Finset.mem_filter.mp h).2 (by decide)⟩
+  Finset.mem_sdiff.mpr ⟨mem_univ _, fun h => by simp [oddCut] at h⟩
 
 /-- Every cut path inside the duplicated-bit support is trivial. -/
 theorem dupFamily_cutPath_eq {m : ℕ} {u v : PosSupport (dupFamily m)}
@@ -726,8 +727,9 @@ theorem dupFamily_gk (m : ℕ) (x₀ : PosSupport (dupFamily m)) :
   exact congrArg Subtype.val hp
 
 theorem dsbsFamily_pos {m : ℕ} {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1)
-    (x : Fin m × Bool → Bool) : 0 < dsbsFamily m q x :=
-  Finset.prod_pos fun i _ => dsbs_pos hq0 hq1 _
+    (x : Fin m × Bool → Bool) : 0 < dsbsFamily m q x := by
+  unfold dsbsFamily blockProdLaw
+  exact Finset.prod_pos fun i _ => dsbs_pos hq0 hq1 _
 
 /-- **Independent doubly symmetric pairs: `C_W = (n/2) · C_W(DSBS)`.** -/
 theorem dsbsFamily_wyner (m : ℕ) {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
