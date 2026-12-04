@@ -2,7 +2,8 @@
   "id": "generation-extraction-v6-parity-path",
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
-    "GEParityPath"
+    "GEParityPath",
+    "GEParityQuantumLower"
   ],
   "declarations": [
     "Nightfall.GEv6.ParityPath.word_ball_mono",
@@ -18,6 +19,14 @@
     "Nightfall.GEv6.ParityPath.hadamard_prob_total",
     "Nightfall.GEv6.ParityPath.two_path_exact_parity",
     "Nightfall.GEv6.ParityPath.padded_paths_exist",
-    "Nightfall.GEv6.ParityPath.parity_exact_upper"
+    "Nightfall.GEv6.ParityPath.parity_exact_upper",
+    "Nightfall.GEv6.ParityPath.signed_norm_expansion",
+    "Nightfall.GEv6.ParityPath.parity_signed_energy_zero",
+    "Nightfall.GEv6.ParityPath.word_frequency_in_ball",
+    "Nightfall.GEv6.ParityPath.sign_word_frequency",
+    "Nightfall.GEv6.ParityPath.actual_parity_path_expansion",
+    "Nightfall.GEv6.ParityPath.actual_parity_energy_zero",
+    "Nightfall.GEv6.ParityPath.parity_average_chance",
+    "Nightfall.GEv6.ParityPath.parity_lower_budget"
   ]
 }
