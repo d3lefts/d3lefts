@@ -119,6 +119,7 @@ theorem distinctBall_card_le (R : Finset G) (t : ℕ) :
 theorem repeatedBall_card_le (h₂ : ∀ g : G, g+g=0) (R : Finset G) (t : ℕ) :
     Nat.card (repeatedBall R t) ≤ ∑ j ∈ range (t+1), R.card.choose j := by
   rw [repeatedBall_eq_distinct h₂ R t]
+  change Nat.card ↥(distinctBall R t) ≤ _
   rw [Nat.card_eq_fintype_card,Fintype.card_coe]
   exact distinctBall_card_le R t
 
