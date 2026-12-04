@@ -289,6 +289,36 @@ noncomputable def mse (ℓ : ι → V) (pw : ι → ℝ) (Kh : ι → ι → ℂ
   ∑ w, p w * ((∑ s : AddChar V ℂ, (gPiece ℓ pw Kh (σ w) s - T w s) ^ 2) /
     (Fintype.card (AddChar V ℂ) : ℝ))
 
+/-- The `Z`-marginal of the joint mass is the law of the decoded sign vector `ε(W)`. -/
+theorem nuX_marginal (ℓ : ι → V) (S : Finset ι) (p : W → ℝ) (σ : W → ι → ℝ) (z : ι → Bool) :
+    ∑ x, nuX ℓ S p σ x z = ∑ w, p w * (if Zdec ℓ S (σ w) = z then 1 else 0) := by
+  unfold nuX
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl; intro w _
+  rw [Finset.sum_comm]
+  have h : ∀ s : AddChar V ℂ, ∑ x : ι → Bool, p w / (Fintype.card (AddChar V ℂ) : ℝ) *
+      (if Xread ℓ S (σ w) s = x then (if Zdec ℓ S (σ w) = z then 1 else 0) else 0) =
+      p w / (Fintype.card (AddChar V ℂ) : ℝ) * (if Zdec ℓ S (σ w) = z then 1 else 0) := by
+    intro s
+    rw [← Finset.mul_sum, Finset.sum_ite_eq]
+    simp
+  rw [Finset.sum_congr rfl (fun s _ => h s), Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  have hN : (Fintype.card (AddChar V ℂ) : ℝ) ≠ 0 := card_addChar_pos.ne'
+  field_simp
+
+/-- **`B = H₂(ε(W))`.** The stage-2 budget of `thm_mix` is the entropy (nats, before dividing
+by `ln 2`) of the law of the decoded sign vector. -/
+theorem budget_eq_entropy (ℓ : ι → V) (S : Finset ι) (p : W → ℝ) (hp1 : ∑ w, p w = 1)
+    (σ : W → ι → ℝ) :
+    Hm (fun z => ∑ x, nuX ℓ S p σ x z) =
+      entropy (fun z : ι → Bool => ∑ w, p w * (if Zdec ℓ S (σ w) = z then 1 else 0)) := by
+  have ht : ∑ z : ι → Bool, ∑ w, p w * (if Zdec ℓ S (σ w) = z then (1 : ℝ) else 0) = 1 := by
+    rw [Finset.sum_comm]
+    simp [hp1]
+  unfold Hm entropy
+  simp only [nuX_marginal]
+  rw [ht, Real.negMulLog_one, sub_zero]
+
 /-- Regrouping a function of `(x_S, Z)` by the joint mass. -/
 theorem regroup (ℓ : ι → V) (S : Finset ι) (p : W → ℝ) (σ : W → ι → ℝ)
     (F : (ι → Bool) → (ι → Bool) → ℝ) :
