@@ -1,0 +1,19 @@
+THE STRUCTURE OF OBSERVATION — v1.0 — 2026-12-04
+Objective: establish exact transfers between classical generation/induction, quantum instrument simulation, paid adaptive observation, and marginal reconstruction. Feasible set: finite subgroup coset observations, finite-round LOCC, binary linear sources for the causal and local-marginal results; no general efficiency or physical-continuum assertion.
+Baseline: frozen Intrinsic Observation Capacity v7.0, Theorems 2.1, 4.1, 6.1, 7.1–7.5, 8.1, 11.2–11.8. Its PDF/TeX and review package were left unchanged. No publication or repository mutation performed.
+New written proof chain: state-instrument equivalence and conversion-error frontier; complementary capacity conservation; finite subgroup extension; causal ledger; cut and marginal profiles; tensor and restoration-core separation. Classical total/dual total correlation sum, code duality, stabilizer determination, and resource seizing are established ingredients. New result status: author-side; finite falsification passed; independent review, Lean and comprehensive priority clearance outstanding.
+Prior external references checked in this session (bibliographic records/abstracts, not exhaustive citations):
+  Wilde https://doi.org/10.1103/PhysRevA.98.042338
+  Austin https://www.kybernetika.cz/content/2020/3/459
+  Zhou https://doi.org/10.1103/PhysRevLett.101.180505
+  Wu et al. https://arxiv.org/abs/1503.05421 (abstract and relevant preliminaries)
+  Randriambololona https://doi.org/10.1016/j.jpaa.2018.10.006
+Portfolio source anchors checked in the preceding audit / this session (not independently byte-verified Zenodo versions):
+  https://github.com/d3lefts/d3lefts/blob/main/papers/flagship-corpus.json — blob 08d0a79c61fbfbcab30761a9c002e3ec0d015c63 (12 preprints + 1 proposal)
+  https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/FLAGSHIP_UNIFICATION_20261202.md — blob b825295a5c06dfe3b80bebdc6cca81788980090e
+  https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/2026-12-02-generation-extraction-checkpoint/README.md — blob 16a0df535dfe763c5f65a7731e8810fc007de634
+  https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/geometry-before-coherence/manuscript/Geometry_Before_Coherence_v4.1.tex — blob b95c663e0d6ccb72b5a235cdf0d576ce33751834
+  https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/2026-11-task-distinction-engineering/ADAPTIVE_SPECTRAL_RESTORATION_V4.md — inspected source, weighted ASR theorem and density-restoration core.
+  Other 13-record anchors consulted as described by the canonical registry and the preceding corpus review; Causal Observation v1 and Beyond Common Information v2.1 library abstracts available; not complete archival review.
+Audit strategy: integer enumeration of subspaces, partitions and cosets; independent pivot-rank versus explicit span counting; low-weight sign patterns; exact rational character phases; tensor depth-two and depth-three checks. No independent human or non-author AI reviewer has yet verified v1.
+Stop rule: deliver after proof assembly, exact finite checker and PDF layout verification. Next decisive test: independent proof audit of Theorems 3.1, 4.1, 4.3, 5.1; prioritize the general finite subgroup theorem, resource-vs-flag distinction, and causal ledger. Seek counterexamples for arbitrary multipartite grouping, degenerate codes, nonnormal subgroup, nonattainment of LOCC infima. Then dated priority audit before submission.
