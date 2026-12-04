@@ -40,8 +40,8 @@ Frozen source-export PDF SHA256: `30ea043156c51b8650622a23c8083153676df840b38455
 | 9.1 | 47 | `cor:tensorcomp` | Explicit proof | TensorCharacter source lead, 8.3–8.4; intersecting code geometry and rank filtration. |
 | 9.2 | 48 | `prop:ballcount` | Explicit proof | Manuscript cites pair-XOR classification; locate exact historical count and strengthened depth endpoints. |
 | 10.1 | 49 | `thm:taskcurve` | Explicit proof | GEQuantumRecovery, GEQuantumAttainment, GERelationChannel; PSD/gate bridge and failure tradeoff. |
-| 10.2 | 51 | `prop:classicaltask` | Explicit proof | Historical PaperVIIAffinePosterior.trace_eq_iff_annihilator and untouched_uniform_cardinality; GEActualTaskRecovery, GEClassicalParity, GEParityPath, GETaskComparison and GEQuantumParityConverse; arbitrary-target transport to the split-coordinate converse under review. |
-| 11.1 | 52 | `thm:shadow` | Explicit proof | GEShadowOptima, GEReadoutShadow, GEWyner; full moment equivalence, Bessel, Caratheodory, saturation. |
+| 10.2 | 51 | `prop:classicaltask` | Explicit proof | Exact match. GEActualTaskRecovery bounds adaptive recovery and exhibits a fixed attaining set. GETaskComparison and GEQuantumSliceOptimum give equal-budget dominance. GEClassicalParity, GEParityPath and GEParityQuantumLower give classical and quantum parity costs for arbitrary u. |
+| 11.1 | 52 | `thm:shadow` | Explicit proof | Exact match. GETensorShadowManuscript gives the full bit-normalized chain, complementary equality and saturation threshold on the ambient objective. GETensorShadowMaxima proves the finite maxima attain. |
 | 11.2 | 53 | `cor:robustshadow` | Explicit proof | Matching clean statement: `Nightfall.GEv6.robust_known_support_bits`; both bit-normalized inequalities, [replay #241](https://github.com/d3lefts/d3lefts/actions/runs/47249259618). |
 | 11.3 | 54 | `prop:14bits` | Explicit proof | GEOrbitRealization, GEShadowOptima; rank-five missing masks and complementary subspace, Wyner transfer. |
 | 11.4 | 55 | `prop:fourierdual` | Explicit proof | GEWalshCollision, GEShadow, GEConcreteShadow; atom majorant and entropy bridge. |

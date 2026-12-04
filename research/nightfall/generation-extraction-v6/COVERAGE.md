@@ -376,3 +376,11 @@ The certificate hypotheses in `BoundedHistoryLower` and `BoundedHistoryUpper` qu
 The GEWalshRealization source is recovered from dot commit 8cdff575612b4688e9b67bfbdc29373dd678e67d to address the aggregate diagnostic in run 47359143662. Its shared replay is pending.
 
 Dot independently assembled the actual support quotient and complete adaptive drift split for §8.2 in GEBlockManuscript ([five named audits](https://github.com/d3lefts/d3lefts/actions/runs/47368843954/artifacts/15858253058)). This is the same numbered statement already signed. Dot’s [concrete collision receipt](https://github.com/d3lefts/d3lefts/actions/runs/47366649797/artifacts/15858644891) covers maskDot_adjoint, walsh_seed_properties, all_five_walsh_realized and both order-four shadow collision bounds. GEConcreteShadow and GEWalshRealization now match those focused source blobs. Aggregate diagnostics pending.
+
+### Exact statement matches for Proposition 10.2 and Theorem 11.1
+
+On positive tensor depth, manuscript_shadow_entropy_bounds, manuscript_shadow_complementary_exact and manuscript_shadow_saturation give all three clauses of Theorem 11.1. The first inequality uses the floor half-radius ball and the last upper bound is the minimum of the full ball log-cardinality and rank minus the maximum avoiding dimension. Dot’s [receipt](https://github.com/d3lefts/d3lefts/actions/runs/47366654808/artifacts/15858432781) includes the finite extremizers.
+
+For Proposition 10.2, adaptive_recovery_bound and fixed_recovery_attains give the classical optimum. The equal-budget comparison and attaining quantum slice are in GETaskComparison and GEQuantumSliceOptimum. The [historical parity receipt](https://github.com/d3lefts/d3lefts/actions/runs/47271240529/artifacts/15810459117) proves parity_lower_budget for arbitrary task frequency u directly. Any algorithm succeeding with probability strictly above one half on every secret also exceeds one half in the finite uniform average. The two-path circuit recovers the parity for every secret at the ceiling half-length, and GEClassicalParity gives the corresponding shortest-word classical threshold with randomization.
+
+Exact manuscript matches: **19 of 42**. Shared diagnostics and fresh aggregate kernel replay remain separate gates.
