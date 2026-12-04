@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-dot-shadow-clique",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorShadowClique"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.axis_zero_moment_clique_lower",
+    "Nightfall.GEv6.TensorAxis.axis_uniform_ambient_half_radius_lower",
+    "Nightfall.GEv6.TensorAxis.axis_uniform_ambient_infimum_bounds"
+  ]
+}
