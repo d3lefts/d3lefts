@@ -48,7 +48,7 @@ Frozen source-export PDF SHA256: `30ea043156c51b8650622a23c8083153676df840b38455
 | 11.5 | 55 | `prop:shadow34` | Explicit proof | GEConcreteShadow, GEWalshRealization, GEShadowOptima, GEReadoutShadow. |
 | 11.6 | 57 | `prop:collisionopt` | Explicit proof | GEWalshRealization, GEOrbitTable; general dual pairing with nonnegative dual and exact coefficient scaling. |
 | 11.7 | 58 | `thm:linear3` | Explicit proof | GEShadowLinear, GEShadowOptima, GETightExclusion, GEReadoutShadow; affine law and equality characterization. |
-| 12.1 | 61 | `thm:bellmanexact` | Explicit proof | GERisk, GEBellman, GEAdaptiveRisk, GETreePearson (run 81); transcript Pearson joint-law/legal-read scope. |
+| 12.1 | 61 | `thm:bellmanexact` | Explicit proof | Exact statement match across GEManuscriptBellman, GEJointPearson, GEBoundedHistoryCertificate and GEInformativePolicy; [focused kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47271677720/artifacts/15811347389). |
 | 12.2 | 63 | `thm:genrelation` | Explicit proof | GERelationAttainment, GERelationChannel; clean run 47046820069 plus GEGeneration (run 81). |
 
 Historical source lead inspected at immutable commit `9b11f4bceffa8e10fea71b113588a2199de1daee`: `research/nightfall/seven-paper-closure-20261125/PaperVIIAffinePosterior.lean` (blob `9b731bd227b4d06d16281b96b473b6a454c55802`) includes actual adaptive trace/annihilator equivalence, quotient restriction lift, equal fiber counts and path-rank bounds. Its exact historical receipt still needs verification before being counted here. Related GHZ and TensorCharacter source modules are leads, not full statement matches. No theorem statements or proof sources are modified by this index.
