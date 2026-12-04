@@ -15,7 +15,9 @@ theorem axis_short_matches_lists (L k : ℕ) (hk : k ≤ 2) (p q : WordAt L → 
   cases is with
   | nil =>
     funext z
-    have h (w : WordAt L) : ambientAxisReadout L [] w = z := Subsingleton.elim _ _
+    have h (w : WordAt L) : ambientAxisReadout L [] w = z := by
+      funext i
+      exact (Nat.not_lt_zero i.val i.isLt).elim
     simp [finiteEntropyPush,h,hp,hq]
   | cons i tail =>
     cases tail with
