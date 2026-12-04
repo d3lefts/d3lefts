@@ -1,0 +1,20 @@
+{
+  "id": "generation-extraction-v6-dot-concrete-walsh-repair",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEConcreteShadowEntropy",
+    "GEOrderFourLocalityFive"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.maskDot_adjoint",
+    "Nightfall.GEv6.walsh_seed_properties",
+    "Nightfall.GEv6.all_five_walsh_realized",
+    "Nightfall.GEv6.tight_no_seven",
+    "Nightfall.GEv6.order_four_shadow3_entropy_bits",
+    "Nightfall.GEv6.order_four_shadow4_entropy_bits",
+    "Nightfall.GEv6.order_four_shadow3_entropy_equality_collision",
+    "Nightfall.GEv6.order_four_shadow3_entropy_equality_tight",
+    "Nightfall.GEv6.orderFour_locality5_wyner_optimum",
+    "Nightfall.GEv6.orderFour_locality5_wyner_infimum"
+  ]
+}
