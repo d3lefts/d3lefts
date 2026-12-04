@@ -226,7 +226,7 @@ theorem cosetRow_allowed (k : ℕ) (blk : Partition (n:=n)) (hb : valid k blk)
         simp [hb']
       · simp
     unfold f
-    rw [Finset.prod_mul_distrib,hp,← coset_indicator_factorizes C blk x z]
+    rw [Finset.prod_mul_distrib,hp,← coset_indicator_factorizes (C := C) (blk := blk) x z]
     by_cases hz : z-x∈D <;> simp [cosetSet,hz,N,D]
 
 theorem cosetRow_entropy (blk : Partition (n:=n)) (x : Word n) :
