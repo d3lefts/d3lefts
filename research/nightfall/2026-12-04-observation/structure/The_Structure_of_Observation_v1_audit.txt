@@ -1,0 +1,21 @@
+Executed: python check_structure_of_observation_v1.py
+All subspaces n=1..4: 90 ; cut, partition, causal, stabilizer checks: [1224, 1097, 4282, 418]
+Tensor depth 2 additional checks: (512, 0, 0, 10)
+Triple capacity counts: {2: 6, 3: 78} classical: {'primal nonuniform': 6, 'dual nonuniform': 0}
+C density 4/9 low-weight span dimensions [0, 0, 0, 0, 4, 4, 4, 4, 4, 4]
+D density 5/9 low-weight span dimensions [0, 0, 0, 5, 5, 5, 5, 5, 5, 5]
+Tensor depth 3: all 2925 triples, 27 line checks, rank 19, primal minimum 8 verified
+General subgroup audit: Z2 x Z4 x Z2: (27, 81) ; S3 x Z2: (16, 0)
+PASS
+
+Python 3.13.5
+pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)
+Compilation: pdflatex -interaction=nonstopmode -halt-on-error twice; 17 pages; no unresolved citations/references; minor 2.03pt vertical layout and bibliography spacing warnings; visual review of all pages in contact sheets and final page 1.
+
+09a9b8cebda0c7f7cadf3998c3874b515154abfee7b4362d72bad5ed097da82d  The_Structure_of_Observation_v1.pdf
+7c9d38fe8a8176b6796f57e6701a9c5a7ae442dd3120fb2fbbef35b16629e0ab  The_Structure_of_Observation_v1.tex
+78ca24954ea77a9bd95c6f75c9c8a50430e526013a5fea97904a3448c5e815ae  check_structure_of_observation_v1.py
+b8de30f9025d8f40f7c1d8c3187b92b95644a9d350f1e6bed646311084f50d90  The_Structure_of_Observation_v1_source_ledger.txt
+326518f07c44c5dcbb4d6e139f6f1999c091005792cce40d141ea97daf15297a  Observation_Capacity_v7.pdf
+def3dbec04a9d6f89e5318e0dbf0eb2d89fd39e98dbd122b975a632135e70dd5  Observation_Capacity_v7.tex
+fa70248f3d95f1925d1fe8826f32697b76eb2635fe44af157a2c73f7eaa4c7ae  Observation_Capacity_v7_review_package.zip
