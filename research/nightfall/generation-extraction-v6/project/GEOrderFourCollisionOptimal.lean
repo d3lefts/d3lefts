@@ -126,4 +126,69 @@ theorem manuscript_collision4_certificate_optimal (F : Mask16 → ℝ) (hF : ∀
   apply (le_div_iff₀ (by positivity : (0 : ℝ) < 65536 * F 0)).mpr
   linarith only [hp]
 
+
+/-- Feasible objective values for the autocorrelation certificate program.
+This is a set of certificate objectives, not a set of collision probabilities
+of feasible hidden laws. -/
+def collisionCertificateValues (k : ℕ) : Set ℝ :=
+  {r | ∃ F : Mask16 → ℝ, (∀ x, 0 ≤ F x) ∧ 0 < F 0 ∧
+    (∀ s, s ∉ bvRankBall pureBV k → realMaskWalsh F s ≤ 0) ∧
+    realMaskWalsh F 0 / (65536 * F 0) = r}
+
+set_option linter.constructorNameAsVariable false in
+set_option maxRecDepth 10000 in
+theorem manuscript_collision3_certificate_minimum :
+    IsLeast (collisionCertificateValues 3) (1/512 : ℝ) := by
+  constructor
+  · let F : Mask16 → ℝ := fun x => (maskCertificate 0 x : ℝ)
+    have hF (x : Mask16) : 0 ≤ F x := by
+      change (0 : ℝ) ≤ (walshCertWeight 0 (orbitIndex x) : ℝ)
+      exact_mod_cast primal3_weight_nonnegative ⟨orbitIndex x,orbit_index_bound x⟩
+    have h0 : F 0 = 15552 := by
+      norm_num [F,maskCertificate,walshCertWeight,show orbitIndex (0:Mask16)=0 by decide]
+    have hhat : realMaskWalsh F 0 = 1990656 := by
+      rw [show realMaskWalsh F 0 = _ from real_mask_walsh_int_cast 0 0]
+      norm_num [walshCertExpected,show orbitIndex (0:Mask16)=0 by decide]
+    have hs (s : Mask16) (hn : s ∉ bvRankBall pureBV 3) : realMaskWalsh F s ≤ 0 := by
+      rw [show realMaskWalsh F s = _ from real_mask_walsh_int_cast 0 s]
+      rw [order_four_rank_realization 3 s] at hn
+      have hr : 3 < orbitRank (orbitIndex s) := lt_of_not_ge hn
+      change (walshCertExpected 0 (orbitIndex s) : ℝ) ≤ 0
+      exact_mod_cast primal3_sign_checked ⟨orbitIndex s,orbit_index_bound s⟩ hr
+    exact ⟨F, hF, by rw [h0]; norm_num, hs, by rw [h0,hhat]; norm_num⟩
+  · intro r hr
+    change ∃ F : Mask16 → ℝ, (∀ x, 0 ≤ F x) ∧ 0 < F 0 ∧
+      (∀ s, s ∉ bvRankBall pureBV 3 → realMaskWalsh F s ≤ 0) ∧
+      realMaskWalsh F 0 / (65536 * F 0) = r at hr
+    obtain ⟨F, hF, h0, hs, rfl⟩ := hr
+    exact manuscript_collision3_certificate_optimal F hF h0 hs
+
+set_option linter.constructorNameAsVariable false in
+set_option maxRecDepth 10000 in
+theorem manuscript_collision4_certificate_minimum :
+    IsLeast (collisionCertificateValues 4) (5/41984 : ℝ) := by
+  constructor
+  · let F : Mask16 → ℝ := fun x => (maskCertificate 1 x : ℝ)
+    have hF (x : Mask16) : 0 ≤ F x := by
+      change (0 : ℝ) ≤ (walshCertWeight 1 (orbitIndex x) : ℝ)
+      exact_mod_cast primal4_weight_nonnegative ⟨orbitIndex x,orbit_index_bound x⟩
+    have h0 : F 0 = 53136 := by
+      norm_num [F,maskCertificate,walshCertWeight,show orbitIndex (0:Mask16)=0 by decide]
+    have hhat : realMaskWalsh F 0 = 414720 := by
+      rw [show realMaskWalsh F 0 = _ from real_mask_walsh_int_cast 1 0]
+      norm_num [walshCertExpected,show orbitIndex (0:Mask16)=0 by decide]
+    have hs (s : Mask16) (hn : s ∉ bvRankBall pureBV 4) : realMaskWalsh F s ≤ 0 := by
+      rw [show realMaskWalsh F s = _ from real_mask_walsh_int_cast 1 s]
+      rw [order_four_rank_realization 4 s] at hn
+      have hr : 4 < orbitRank (orbitIndex s) := lt_of_not_ge hn
+      change (walshCertExpected 1 (orbitIndex s) : ℝ) ≤ 0
+      exact_mod_cast primal4_sign_checked ⟨orbitIndex s,orbit_index_bound s⟩ hr
+    exact ⟨F, hF, by rw [h0]; norm_num, hs, by rw [h0,hhat]; norm_num⟩
+  · intro r hr
+    change ∃ F : Mask16 → ℝ, (∀ x, 0 ≤ F x) ∧ 0 < F 0 ∧
+      (∀ s, s ∉ bvRankBall pureBV 4 → realMaskWalsh F s ≤ 0) ∧
+      realMaskWalsh F 0 / (65536 * F 0) = r at hr
+    obtain ⟨F, hF, h0, hs, rfl⟩ := hr
+    exact manuscript_collision4_certificate_optimal F hF h0 hs
+
 end Nightfall.GEv6

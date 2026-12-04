@@ -102,6 +102,8 @@ import GELocalMoveDim
 import GEShadowLinear
 import GEConcreteShadow
 import GEOrderFourCollisionOptimal
+import GEWalshEntropyEquality
+import GEWalshSpatialEquality
 import GEWalshRealization
 import GEWalshSeedData
 import GELocalMoveCosets
