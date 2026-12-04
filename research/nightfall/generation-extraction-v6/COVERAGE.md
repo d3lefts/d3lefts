@@ -256,3 +256,26 @@ Both fresh kernel replays and named axiom audits passed (only `propext`, `Classi
 ### Exact manuscript sign-off: support components, seed entropy, and the center (§8.1)
 
 Lane B’s [run #277](https://github.com/d3lefts/d3lefts/actions/runs/47265618544) at `3b39a7fb13ff860df2b977001fbad9f5742c0895` has a fresh [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47265618544/artifacts/15809705175) for all 14 named endpoints with standard axioms only. The audited `GECompressedStar` and `GESeedEntropy` source blobs are integrated with no focused selector changes. Together with the [prior Section 8 receipt](https://github.com/d3lefts/d3lefts/actions/runs/47046014044), this matches all clauses of `thm:center` in frozen v6 pp. 43–44: complement-common maximality and move reachability; the exact minimum seed entropy in bits for deterministic initialization and free conditional sampling along finite paths; and the unital *-algebra and its center in the equivalent component-block matrix model. No runtime bound is claimed. Verified exact manuscript statements: 7 of 42 (§§3.1, 4.2, 7.1, 8.1, 11.2, 11.4, 12.2); aggregate receipt remains open.
+
+### All-depth shadow statement components (§11.1)
+
+Four standard-axiom source-only receipts were integrated by blob identity: [#348](https://github.com/d3lefts/d3lefts/actions/runs/47268002841) (rank-ball identification and coefficient pairing, artifact 15810357294); [#364](https://github.com/d3lefts/d3lefts/actions/runs/47268200688) (actual scalar marginal–Fourier equivalence on known code support, artifact 15811001009); [#363](https://github.com/d3lefts/d3lefts/actions/runs/47268198894) (hidden saturation iff the entire rank ball is tested, artifact 15810836954); and [#350](https://github.com/d3lefts/d3lefts/actions/runs/47268007602) (the fair product law achieves zero Wyner cost for short marginals, artifact 15810064897). These 22 named endpoints are not a new whole-statement sign-off. The ambient optimizer equivalence, final entropy bounds, and aggregate receipt remain open.
+
+### Ambient Wyner objective-set equivalence at every positive depth (§11.1)
+
+[Run #492](https://github.com/d3lefts/d3lefts/actions/runs/47273113148), source `82ce32f26722f598876d0cc2227af1d4790b59fe`, [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47273113148/artifacts/15813555451): five endpoints passed a source-only replay with standard axioms only. `axis_matching_wyner_value_set` equates the feasible ambient Wyner-cost values and feasible hidden entropy values for every positive depth and locality at least three, relative to the supplied reference secret law. This includes code support recovery and both directions, so taking infima and converting units preserve equality. The remaining exact entropy bounds and manuscript wrapper are not signed off. Manuscript count stays at 7 of 42.
+
+### Combined focused receipts after PR #1346
+
+PR #1346 merged the exact source blobs and named audit entries for §§3.2, 5.3, 5.4, 5.5 and 7.5. This follow-up integrates the following source closures and adds their declarations to GEMain’s audit. §3.3 builds on the §3.2 and §7.5 sources already integrated. The other rows record certified components pending whole-statement equivalence review.
+
+| Result | Source PR | Focused kernel receipt |
+|---|---|---|
+| §3.3 | #1345 at `5a3d8f62d1b67f28e8e3e9c73add0b37b669327b` | [15813932732](https://github.com/d3lefts/d3lefts/actions/runs/47277014011/artifacts/15813932732) |
+| §8.2 | #1328 at `3074b1f5fbdc61ed34f8d37eaf6768eef229aebd` | [15812100957](https://github.com/d3lefts/d3lefts/actions/runs/47269260698/artifacts/15812100957) |
+| §9.2 | #1335 at `cd94a40ff4cc3b8a73b974d990089ecf355d2e53` | [15810462735](https://github.com/d3lefts/d3lefts/actions/runs/47269776674/artifacts/15810462735) |
+| §5.6 | #1340 at `2093b7bda2d4007552235a981fb49e914a9422d8` | [15812696099](https://github.com/d3lefts/d3lefts/actions/runs/47273246241/artifacts/15812696099) |
+| §10.2 | #1341 at `af3e083a19b3bb7dc943357b272f47154cdd6e2d` | [15811268975](https://github.com/d3lefts/d3lefts/actions/runs/47273007394/artifacts/15811268975) |
+| §12.1 | #1329 at `1b4ffeca9ca71bf4db4d841788c86739d3457419` | [15811347389](https://github.com/d3lefts/d3lefts/actions/runs/47271677720/artifacts/15811347389) |
+
+Whole-manuscript aggregate replay remains outstanding.
