@@ -1,0 +1,28 @@
+{
+  "id": "generation-extraction-v6-7-5-claude",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESupportCore"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.oneDiff_of_off",
+    "Nightfall.GEv6.oneDiff_unique",
+    "Nightfall.GEv6.dLabel_on_support",
+    "Nightfall.GEv6.dLabel_edge",
+    "Nightfall.GEv6.dLabel_positive_mass",
+    "Nightfall.GEv6.hybrid_empty",
+    "Nightfall.GEv6.hybrid_univ",
+    "Nightfall.GEv6.generator_support_positive",
+    "Nightfall.GEv6.product_generator_determines_dLabel",
+    "Nightfall.GEv6.pointP_allowed",
+    "Nightfall.GEv6.pairP_allowed",
+    "Nightfall.GEv6.prodMass_pointP",
+    "Nightfall.GEv6.prodMass_pairP",
+    "Nightfall.GEv6.dLabel_maximal",
+    "Nightfall.GEv6.wyner_support_core_split",
+    "Nightfall.GEv6.conditional_pos_iff",
+    "Nightfall.GEv6.component_cut_trivial",
+    "Nightfall.GEv6.component_gk_subsingleton",
+    "Nightfall.GEv6.support_core_fixed_split"
+  ]
+}
