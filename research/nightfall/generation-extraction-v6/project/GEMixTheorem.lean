@@ -309,15 +309,15 @@ theorem regroup (ℓ : ι → V) (S : Finset ι) (p : W → ℝ) (σ : W → ι 
     split_ifs <;> ring
   simp only [hc]
   rw [Finset.sum_eq_single (Xread ℓ S (σ w) s)]
-  · rw [if_pos rfl, Finset.sum_eq_single (Zdec ℓ S (σ w))]
+  · simp only [if_pos (rfl : Xread ℓ S (σ w) s = Xread ℓ S (σ w) s)]
+    rw [Finset.sum_eq_single (Zdec ℓ S (σ w))]
     · rw [if_pos rfl]
       ring
     · intro z _ hz
       rw [if_neg (Ne.symm hz)]
     · intro h; exact absurd (Finset.mem_univ _) h
   · intro x _ hx
-    rw [if_neg (Ne.symm hx)]
-    simp
+    simp [Ne.symm hx]
   · intro h; exact absurd (Finset.mem_univ _) h
 
 /-- Orthogonality of the posterior mean: if `h` is constant on posterior classes, then
