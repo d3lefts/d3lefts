@@ -1,0 +1,13 @@
+{
+  "id": "generation-extraction-v6-block-class",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GECanonicalBlockClass"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.BlockProductSupport.activeLabel_invariant",
+    "Nightfall.GEv6.BlockProductSupport.activeLabel_mass",
+    "Nightfall.GEv6.BlockProductSupport.canonical_block_cost",
+    "Nightfall.GEv6.BlockProductSupport.canonical_block_posterior"
+  ]
+}
