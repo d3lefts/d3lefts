@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-b-8-2",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEB82Main"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.BlockProductSupport.blockHybrid_positive",
+    "Nightfall.GEv6.BlockProductSupport.blockProduct_reach",
+    "Nightfall.GEv6.BlockProductSupport.common_constant_on_blockProduct"
+  ]
+}
