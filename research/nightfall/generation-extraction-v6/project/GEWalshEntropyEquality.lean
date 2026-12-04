@@ -50,7 +50,7 @@ theorem collision_entropy_positive_atoms (p : X → ℝ) (hp : ∀ x, 0 ≤ p x)
   rw [hsum] at hle
   exact (not_lt_of_ge hle) hpos
 
-theorem nine_bit_collision_uniform_support {X : Type*} [Fintype X]
+theorem nine_bit_collision_uniform_support {X : Type*} [Fintype X] [DecidableEq X]
     (p : X → ℝ) (hp : ∀ x, 0 ≤ p x) (hp1 : ∑ x, p x = 1)
     (hcol : (∑ x, (p x)^2) ≤ 1/512)
     (hent : entropy p = -Real.log (1/512)) :
@@ -83,6 +83,10 @@ theorem nine_bit_collision_uniform_support {X : Type*} [Fintype X]
     have hs := hp1
     simp_rw [hf] at hs
     rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul] at hs
+    have hfilter : (univ : Finset X).filter (fun a => a ∈ S) = S := by
+      ext a
+      simp
+    rw [hfilter] at hs
     exact hs
   exact ⟨hce, S, by exact_mod_cast (show (S.card : ℝ) = 512 by linarith), hf⟩
 end EntropyEquality
