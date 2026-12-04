@@ -1,0 +1,781 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,geometry,hyperref,xcolor}
+\geometry{margin=1.02in}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,pdftitle={Intrinsic Observation Capacity},pdfauthor={Devin J. Wright}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cgk}{C_{\mathrm{GK}}}
+\newcommand{\cw}{C_{\mathrm W}}
+\newcommand{\ef}{E_{\mathrm F}}
+\newcommand{\capw}{\mathfrak C_{\mathrm W}}
+\newcommand{\cape}{\mathfrak C_{\mathrm F}}
+\newcommand{\cost}{E_{\mathrm{meas}}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\dyad}[1]{\ket{#1}\!\bra{#1}}
+\title{\textbf{Intrinsic Observation Capacity}\\[3pt]\large Information, entanglement, algebraic rigidity, and the limits of quantum localization}
+\author{Devin J. Wright\\\small NIGHTFALL Research}
+\date{4 December 2026 \quad\textbar\quad Review draft v7.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish exact operational correspondences between classical dependence induction, quantum entanglement generation and nondestructive measurement cost. For ordered-product observations of arbitrary finite groups the three optimized quantities equal $\log_2|\im f\cap\im g|$; for every Latin-square observation of order $d$, including non-group squares, they equal $\log_2 d$. The optima hold over arbitrary correlated or entangled inputs and are attained on product inputs. Both classes are exactly interconvertible with a maximally entangled resource of the corresponding Schmidt rank. This yields the exact half-diamond simulation-error frontier $\max(0,1-R/d^n)$ for $n$ uses and a maximally entangled rank-$R$ resource, and rules out a saving from exactly returned finite catalysts. Despite equal intrinsic costs, a Latin-square L\"uders channel is localizable without communication during the quantum operation if and only if the square is isotopic to a group table. For every non-group-isotopic Latin square, the half-diamond distance to every commuting-operator no-communication realization is at least $17/256$, uniformly in square order and resource dimension; for an explicit order-five example the half-diamond error lies between $3(4-\sqrt6)/25$ and $223/500$. These bounds follow from regular incidence graphs and finite positive-semidefinite certificates. A three-link quadrangle witness also bounds associativity-defect densities by operational coherence tests and, using group property testing, controls same-order group-isotopy Hamming distance. We also characterize universal branchwise equality of Wyner and G\'acs--K\"orner common information, mutual information and pure-state entanglement for general efficient selective instruments, and establish an exact nonabelian multiblock variational reduction, a three-block fiber formula and a four-block optimum. The entropy-roof amortization and covariant-noise theorems supply general mechanisms and delimit the equality. For arbitrary finite product-basis partitions, exact commuting localization is equivalent to a subgroup-membership condition in a direct product of free groups, and exact spatial localization is equivalent to finite-index separation. A word-length bound and a convergent semidefinite hierarchy quantify the obstruction. An explicit $6\times6$ partition separates exact commuting from exact spatial localization, while remaining in the closure of finite-dimensional realizations. Both exact localization decision problems are undecidable. These statements concern unflagged surviving data channels, not unrestricted instruments or outcome-only localization.
+\end{abstract}
+\noindent\textbf{Keywords:} Wyner common information; conditional independence; entanglement of formation; finite groups; quantum instruments; LOCC; subgroup separability; commuting operators; undecidability.
+
+\section{Main result and operational definitions}
+Wyner's common information measures the shared latent information needed to generate a prescribed joint law using conditionally independent local sources \cite{wyner}. Conditional common information and examples where conditioning increases it are established \cite{graczyk}. Quantum measurement-induced entanglement and nonlocal measurement costs likewise have extensive antecedents \cite{vidal,measurement}. The question here is whether their \emph{optimal net capacities} and exact implementation costs coincide for a matched observation model.
+
+Let $A,B,H$ be arbitrary finite groups (written multiplicatively), with homomorphisms $f:A\to H$ and $g:B\to H$. Denote $H_A=\im f$, $H_B=\im g$, and $J=H_A\cap H_B$. For classical variables $(X_A,X_B)$, observe $Y=f(X_A)g(X_B)$. For quantum inputs in $\mathbb C^A\otimes\mathbb C^B$, use the selective projective instrument
+\begin{equation}\label{eq:projector}
+ P_y=\sum_{f(a)g(b)=y}\dyad{a,b},\qquad \mathcal M_y(\rho)=P_y\rho P_y.
+\end{equation}
+For $y\notin H_AH_B$, $P_y=0$; precisely the outcomes in $H_AH_B$ are attainable for some input. The output includes both a classical outcome $y$ and the surviving quantum systems. Reproducing the outcome distribution alone is not sufficient to implement this instrument.
+\begin{theorem}[Matched observation capacity]\label{thm:main}
+For the observation and instrument in \eqref{eq:projector}, under the operational definitions below,
+\begin{equation}\label{eq:main}
+\boxed{\capw(f,g)=\cape(f,g)=\cost(f,g)=\log_2 |H_A\cap H_B|.}
+\end{equation}
+The classical supremum is attained by independent uniform input variables. The quantum supremum is attained by a product of uniform local superpositions. The exact measurement cost is attained with a maximally entangled shared meter of Schmidt rank $|J|$ and a protocol with one simultaneous exchange of local classical records. The quantum upper bound remains valid with arbitrary finite local spectator systems; the implementation is correct on inputs entangled with external references. No commutativity or normality is required. The proof is in Sections~\ref{sec:branch}--\ref{sec:converse}.
+\end{theorem}
+\paragraph{Scope of the unification.} The ordered-product theorem is the starting case, not the limit of the theory. Sections~\ref{sec:latin}--\ref{sec:multi} establish the Latin-square extension and localization criterion, finite-error and catalytic resource frontier, general efficient-instrument branchwise classification, and nonabelian multiblock reduction, respectively. Section~\ref{sec:coset} gives the general subgroup classification, spatial compression, quantitative word and moment bounds, and undecidability results for arbitrary product-basis partitions. These results keep the classical--quantum operational equality distinct from communication timing and from accidental equality of numerical capacities.
+
+All entropies are in bits, with $0\log_20=0$; $h_2(t)=-t\log_2t-(1-t)\log_2(1-t)$ denotes binary entropy. For finite block variables $X=(X_1,\dots,X_m)$ and law $p$, define
+\begin{equation}\label{eq:wyner}
+ \cw(p)=\inf_{U:\,p(x\mid u)=\prod_i p_i(x_i\mid u)} I(X;U).
+\end{equation}
+The latent $U$ is finite. Shared generation is measured by mutual information, not $H(U)$. Conditional Wyner cost is $\sum_y p(y)\cw(p_{X\mid Y=y})$, with the optimum allowed to change with $y$. Zero-probability terms are omitted. Define the classical net induction capacity for a fixed channel $M$ by
+\begin{equation}
+ \capw(M)=\sup_p\left\{\sum_y p(y)\cw(p_{X\mid y})-\cw(p)\right\}.
+\end{equation}
+The supremum ranges over all joint laws, not just product priors.
+
+For quantum states, $S(\rho)=-\tr\rho\log_2\rho$. For a normalized pure bipartite state, $E(\psi)=S(\tr_B\dyad{\psi})$. Its convex roof is
+\begin{equation}
+ \ef(\rho)=\inf_{\rho=\sum_i p_i\dyad{\psi_i}}\sum_i p_i E(\psi_i),
+\end{equation}
+where the infimum is over finite pure ensembles. Set $p_y=\tr\mathcal M_y(\rho)$ and $\rho_y=\mathcal M_y(\rho)/p_y$ for $p_y>0$. Define
+\begin{equation}
+ \cape(M)=\sup_\rho\left\{\sum_y p_y\ef(\rho_y)-\ef(\rho)\right\}.
+\end{equation}
+The supremum may include arbitrary finite local spectators, on which the instrument acts as the identity. Entanglement is measured across the two laboratories. The cost $\cost(M)$ is the infimum of $E(\eta)$ over finite pure shared resource states $\ket\eta$ for which a finite-round LOCC protocol, with free local ancillas and classical communication, implements the selective maps $\mathcal M_y$ exactly after auxiliary systems are discarded. The resource is supplied once per implementation; no catalyst or approximate realization is admitted in this definition. A finite mixed shared state implements an instrument exactly if the same selective-map identity holds when it is used in place of the pure resource. The classical outcome is public at the end of an implementation. A protocol implementing the maps on all density matrices implements their extensions to external references by linearity.
+
+\section{General generation dynamics and capacity}\label{sec:roof}
+Let $\mathcal Q$ be a nonempty compact family of laws on a fixed finite alphabet. Its feasible domain is $\conv\mathcal Q$. Define
+\begin{align}
+ F_{\mathcal Q}(p)&=\max\left\{\sum_u w_u H(q_u):\ p=\sum_u w_uq_u,\ q_u\in\mathcal Q\right\},\\
+ G_{\mathcal Q}(p)&=H(p)-F_{\mathcal Q}(p).
+\end{align}
+Weights form a probability vector. The convex hull of the compact graph $\{(q,H(q)):q\in\mathcal Q\}$ is compact in finite-dimensional real space; Carath\'eodory's theorem gives finite mixtures. Thus the maximum exists. $G_{\mathcal Q}$ is the minimum $I(X;U)$ over these ensembles; it is nonnegative and vanishes on $\mathcal Q$. The block-product family gives \eqref{eq:wyner}. If $\mathcal Q$ contains every point mass, all priors are feasible. Families supported within one equivalence class or one allowed move neighborhood give component entropy or mutual-information generation-relation optimization, respectively.
+
+For an observation channel whose positive-probability posterior laws $p_y$ are feasible for the same family, pooling optimal posterior ensembles proves $F_{\mathcal Q}(p)\ge\sum_y p(y)F_{\mathcal Q}(p_y)$. The entropy chain rule yields
+\begin{equation}\label{eq:balance}
+ \E_Y G_{\mathcal Q}(p_Y)-G_{\mathcal Q}(p)=\underbrace{F_{\mathcal Q}(p)-\E_YF_{\mathcal Q}(p_Y)}_{\mathcal L_{\mathcal Q}\ge0}-I(X;Y).
+\end{equation}
+If the output uses different feasible families $\mathcal Q_y$, add the interface-change term $\E_Y[F_{\mathcal Q}(p_Y)-F_{\mathcal Q_y}(p_Y)]$ whenever both quantities exist. The identity does not by itself give an efficient roof evaluation algorithm.
+\begin{theorem}[Restricted-generation amortization collapse]\label{thm:roof}
+Let $\mathcal Q$ be compact as above and for each outcome $y$ let $\mathcal Q_y$ be compact, with every positive-probability output branch of a feasible input in $\conv\mathcal Q_y$. For any finite classical observation channel $M$,
+\begin{equation}\label{eq:roof}
+ \sup_{p\in\conv\mathcal Q}\left[\E_YG_{\mathcal Q_Y}(p_Y)-G_{\mathcal Q}(p)\right]
+ =\sup_{q\in\mathcal Q}\E_{Y\mid q}G_{\mathcal Q_Y}(q_Y).
+\end{equation}
+The same equality holds for compact families of finite-dimensional density states and an arbitrary finite quantum instrument when the roofs use $S$ in place of $H$ (equivalently, minimum Holevo information over allowed ensembles).
+\end{theorem}
+\begin{proof}
+Choose an optimal input ensemble $U$ of $p$, respectively $\rho$. Conditional on outcome $y$, the posterior ensemble has weights $p(u\mid y)$ and states $\rho_{u,y}$ (classical laws may be identified with diagonal states). Refining each $\rho_{u,y}$ with an optimal allowed output ensemble produces a feasible output ensemble with latent $(U,V)$ for that outcome. The entropy-difference chain rule gives
+\begin{equation}
+ G_{\mathcal Q_y}(\rho_y)\le \chi(U:\mathrm{out}\mid y)+\sum_u p(u\mid y)G_{\mathcal Q_y}(\rho_{u,y}).
+\end{equation}
+For the flagged channel $\rho\mapsto\sum_y\dyad{y}\otimes\mathcal M_y(\rho)$, Holevo data processing \cite{lindblad,holevo} gives
+\begin{equation}
+ I(U;Y)+\sum_y p_y\chi(U:\mathrm{out}\mid y)\le\chi(U:\mathrm{in})=G_{\mathcal Q}(\rho).
+\end{equation}
+For a classical observation retaining $X$, this is equality by the Markov chain $U-X-Y$. Multiply by branch probabilities, sum, and use Bayes' rule:
+\begin{equation}\label{eq:strong}
+ \E_Y G_{\mathcal Q_Y}(\rho_Y)-G_{\mathcal Q}(\rho)
+ \le \E_{U,Y}G_{\mathcal Q_Y}(\rho_{U,Y})-I(U;Y)\le\mathfrak C,
+\end{equation}
+where $\mathfrak C$ is the right-hand side of \eqref{eq:roof}. Conversely take any input in $\mathcal Q$, whose initial cost is zero. Compactness and entropy continuity justify finite minimizing ensembles; no maximizing input is required for equality of suprema.
+\end{proof}
+\begin{remark}
+The quantum Holevo roof is not entanglement of formation: product mixed-state components span only separable states and an entangling instrument can leave that domain. Theorem~\ref{thm:main} uses a separate proof for the actual convex roof $\ef$.
+\end{remark}
+\begin{corollary}[Adaptive induction budget]\label{cor:adaptive}
+For a finite adaptive sequence of observations with history-indexed generation families, let $G_t$ be the posterior cost and $\mathfrak C_t$ the capacity of the observation selected at the preceding history. Assume that the output generation family of each step is the input generation family of the next step at that history (otherwise the interface-change term must also be included). Then
+\[\E G_T\le G_0+\E\sum_{t=1}^T\mathfrak C_t.\]
+The bound extends to an almost surely finite stopping time with finite expected accumulated capacity when costs remain uniformly bounded. If $\mathfrak C_t\le c$ at each paid step, attaining expected terminal cost $R>G_0$ requires $\E T\ge(R-G_0)/c$ for $c>0$.
+\end{corollary}
+\begin{proof}Apply \eqref{eq:strong} conditionally and sum expectations. For stopping, use $T\wedge n$, with zero-cost idle steps, then dominated convergence for the bounded costs and monotone convergence for the nonnegative capacities.
+\end{proof}
+
+\section{Classical collision capacity for any number of blocks}
+Let $A_1,\dots,A_m,H$ be finite abelian groups, $h_i:A_i\to H$ homomorphisms, $H_i=\im h_i$, and $Y=\sum_i h_i(X_i)$. Write $T_i=h_i(X_i)$, $T=(T_i)_i$, and
+\begin{equation}\label{eq:L}
+ H_0=\sum_i H_i,\qquad \mathcal K_{\Sigma}=\ker\left(\prod_i H_i\xrightarrow{\ \sum\ }H_0\right).
+\end{equation}
+\begin{lemma}[Product posterior cost]\label{lem:prod}
+For every product input law, $\cw(X\mid Y)=H(T\mid Y)$, with equality separately at each positive-probability outcome.
+\end{lemma}
+\begin{proof}
+Fix $y$ of positive probability. In any positive-weight product component of an ensemble realizing $p_{X\mid y}$, the Cartesian support is contained in the sum fiber: nonnegative mixture weights forbid any such component from placing mass outside the fiber. Varying just block $i$ while holding all other coordinates fixed shows $h_i(X_i)$ is constant on that component. Thus $T$ is determined by the latent $U$ in any feasible decomposition; $I(X;U\mid y)\ge I(T;U\mid y)=H(T\mid y)$. Conversely, under a product prior, conditioning on $T=t$ conditions separately on each block's image, so the blocks remain independent. Since $Y$ is a function of $T$, this gives a feasible latent for the posterior with mutual information exactly $H(T\mid y)$.
+\end{proof}
+\begin{theorem}[Exact additive induction capacity]\label{thm:classical}
+For the above model,
+\begin{equation}\label{eq:capclass}
+ \boxed{\capw(M)=\log_2 |\mathcal K_{\Sigma}|=\sum_i\log_2|H_i|-\log_2|H_0|.}
+\end{equation}
+Uniform independent inputs attain the supremum; every input law, including correlated ones, has expected net increase at most $\log_2|\mathcal K_{\Sigma}|$.
+\end{theorem}
+\begin{proof}
+Every attainable fiber of the sum map on image tuples is a coset of $\mathcal K_{\Sigma}$. Lemma~\ref{lem:prod} bounds posterior cost on a product input by $\log_2|\mathcal K_{\Sigma}|$, since entropy on a finite set is bounded by the log of its size (nonnegativity of relative entropy to uniform). For uniform independent inputs each $T_i$ is uniform by equal homomorphism fiber sizes. Every conditional tuple law given its sum is therefore uniform on an $\mathcal K_{\Sigma}$-coset, attaining the bound. Theorem~\ref{thm:roof} extends the upper bound to arbitrary correlated inputs. Kernel-image counting gives the second formula.
+\end{proof}
+For two blocks in the abelian case, $j\mapsto(j,-j)$ identifies $J=H_A\cap H_B$ with $\mathcal K_{\Sigma}$. The general ordered-product case is proved next.
+\begin{corollary}[Sharp arity and erasure laws]
+If $r\ge1$ blocks have nontrivial images, each of cardinality at most $q$, then $\capw(M)\le(r-1)\log_2 q$. Equality holds for $r$ identical images of size $q$. Independently erasing the observation with probability $1-\lambda$, with erasure flagged, gives capacity $\lambda\log_2|\mathcal K_{\Sigma}|$.
+\end{corollary}
+\begin{proof}
+Given all but one nontrivial image in a sum fiber, the last is determined; thus $|\mathcal K_{\Sigma}|\le q^{r-1}$. Identical images attain it. Flagged independent erasure leaves the prior unchanged and scales the expected net increase by $\lambda$ for every input, hence also its supremum.
+\end{proof}
+
+
+\section{Branchwise classical--quantum unification}\label{sec:branch}
+We first isolate the state-level equality, then apply it to the posterior of the ordered-product observation. For a finite bipartite law $p$, let $K$ label the connected components of its bipartite support graph (edges are the positive-probability pairs; zero-mass vertices are omitted). The maximal deterministic common part is $K$: any function recoverable from either variable is constant on each component, and the label is itself recoverable from either variable. Thus $\cgk(p)=H(K)$ \cite{gk}. Let $\ket{\sqrt p}=\sum_{a,b}\sqrt{p(a,b)}\ket{a,b}$.
+
+\begin{theorem}[Four-way state-level equality]\label{thm:saturation}
+For any finite bipartite law $p$, the following condition is necessary and sufficient for the simultaneous equality
+\begin{equation}\label{eq:four}
+ \boxed{\cw(p)=\cgk(p)=I_p(A;B)=E(\sqrt p):}
+\end{equation}
+$A$ and $B$ are conditionally independent given $K$. In fact each of $\cw(p)=H(K)$, $I_p(A;B)=H(K)$ and $E(\sqrt p)=H(K)$ individually is equivalent to this condition.
+\end{theorem}
+\begin{proof}
+Because $K$ is a function of either variable, $I(A;B)=H(K)+I(A;B\mid K)$. For any product-generating latent $U$, data processing for $A-U-B$ gives $I(A;B)\le I(A;U)\le I(A,B;U)$, hence $\cw\ge I(A;B)\ge H(K)$. If the conditional laws given $K$ are product, $K$ itself is an admissible latent of cost $H(K)$; conversely equality $\cw=H(K)$ forces $I(A;B\mid K)=0$.
+
+For the quantum quantity, different components have disjoint vertex sets on both sides. Writing $p_k=P(K=k)$ and $\ket{\psi_k}=\ket{\sqrt{p(\cdot\mid k)}}$, the coherent vector is $\sum_k\sqrt{p_k}\ket{\psi_k}$. Tracing out Bob removes cross-component terms and produces a direct sum on mutually orthogonal Alice subspaces. Therefore
+\begin{equation}\label{eq:esplit}
+ E(\sqrt p)=H(K)+\sum_k p_k E(\psi_k).
+\end{equation}
+The second term vanishes exactly when each conditional pure state is a product. A square-root probability amplitude matrix has rank one exactly when its law is product (squaring the factorized amplitudes gives the factorized law; the converse is immediate). This proves all the equivalences.
+\end{proof}
+This is the classical saturability/common-part condition, with its coherent encoding; these ideas have close antecedents in the common-information and secret-key literature \cite{chitambar,prabhakaran}. The application below is to a specified measurement, not a claim of priority for saturability.
+
+\begin{theorem}[Branchwise observation equality]\label{thm:branch}
+Let $A,B,H,f,g$ be as in Theorem~\ref{thm:main}. For any product prior $p_Ap_B$, and every outcome $y$ of positive probability, put $T=f(X_A)$ and $p_y=p_{X_A,X_B\mid Y=y}$. Let $\ket{\psi_y}$ be the normalized selective output of \eqref{eq:projector} on the coherent product input $\ket{\sqrt{p_A}}\ket{\sqrt{p_B}}$. Then
+\begin{equation}\label{eq:branch}
+ \boxed{\cw(p_y)=\cgk(p_y)=I_{p_y}(A;B)=E(\psi_y)=H(T\mid Y=y).}
+\end{equation}
+\end{theorem}
+\begin{proof}
+On this branch $T=f(X_A)=y g(X_B)^{-1}$, so $T$ is determined by either block. Conditional on $T=s$, the event $Y=y$ fixes $g(X_B)=s^{-1}y$. Product input implies conditional independence: the positive support on this slice is the full rectangle of positive-mass elements of the two local fibers, with the product of the separately normalized local laws. Distinct positive-mass image labels have disjoint projections on both sides. Consequently these rectangles are precisely the support components, i.e., $T$ is the maximal deterministic common part of $p_y$. The normalized postmeasurement vector is $\ket{\sqrt{p_y}}$, and Theorem~\ref{thm:saturation} applies. Equivalently it has the explicit Schmidt expansion $\sum_s\sqrt{P(T=s\mid y)}\ket{a_s}\ket{b_{s^{-1}y}}$, where each local vector is the normalized square-root prior on the corresponding positive fiber. Zero-probability slices are omitted. This handles noninjective maps and degenerate priors without a full-support assumption.
+\end{proof}
+
+\begin{corollary}[Nonabelian classical capacity]\label{cor:ordered}
+For the ordered-product observation in Theorem~\ref{thm:main}, $\capw(f,g)=\log_2|J|$.
+\end{corollary}
+\begin{proof}
+For an attainable $y=s_0t_0$, its image-pair fiber is exactly
+\begin{equation}\label{eq:orderedfiber}
+ \{(s_0j,j^{-1}t_0):j\in J\}.
+\end{equation}
+Indeed, if $st=s_0t_0$, then $s_0^{-1}s=t_0t^{-1}\in J$, and the converse follows by cancellation. By Theorem~\ref{thm:branch}, product priors induce at most $\log_2|J|$ in each branch. Uniform independent inputs attain this entropy at every attainable outcome, since homomorphisms have equally sized fibers and the ordered-product fiber has $|J|$ elements. Theorem~\ref{thm:roof} gives the same upper bound on the net increase for arbitrary correlated priors.
+\end{proof}
+For an arbitrary prior supported on a given ordered-product fiber, the image label is still a deterministic common part, but further dependence can remain inside its rectangles. Theorem~\ref{thm:saturation} characterizes equality using the \emph{maximal} common part; it does not assert the branch value is always $H(T\mid y)$ for correlated priors. No arbitrary-input amortization statement for $\cgk$ is inferred.
+
+\section{Quantum capacity and exact implementation}
+\subsection{Product-state attainment}\label{sec:attainment}
+Set $d=|J|$. The normalized uniform local vectors on $A$ and $B$ are $\ket{+_A}$ and $\ket{+_B}$. For $s\in H_A$ let $\ket{a_s}$ be the uniform unit vector on $f^{-1}(s)$; define $\ket{b_t}$ analogously. Equal homomorphism fiber sizes give
+\[\ket{+_A}\ket{+_B}=\frac{1}{\sqrt{|H_A||H_B|}}\sum_{s\in H_A,t\in H_B}\ket{a_s}\ket{b_t}.\]
+For $y=s_0t_0$, the ordered-product fiber \eqref{eq:orderedfiber} gives outcome probability $d/(|H_A||H_B|)$ and normalized output
+\begin{equation}\label{eq:schmidt}
+ \ket{\psi_y}=d^{-1/2}\sum_{j\in J}\ket{a_{s_0j}}\ket{b_{j^{-1}t_0}}.
+\end{equation}
+This is a Schmidt decomposition with $d$ equal coefficients, also a special case of Theorem~\ref{thm:branch}. The convex roof agrees with $E$ on pure states, since positive components of a rank-one density matrix belong to its one-dimensional support. The input is a product; hence $\cape(M)\ge\log_2d$.
+
+\subsection{Exact finite-round LOCC realization}\label{sec:protocol}
+\begin{lemma}[Shared-meter implementation]\label{lem:meter}
+The selective maps \eqref{eq:projector} have an exact finite-round LOCC realization using the shared meter
+\[\ket{\Phi_J}=d^{-1/2}\sum_{k\in J}\ket{k}_{A'}\ket{k}_{B'}.\]
+\end{lemma}
+\begin{proof}
+First Alice measures the coarse left coset $f(a)J$ in $H_A$ and Bob the coarse right coset $Jg(b)$ in $H_B$ with diagonal projectors (not individual basis measurements). By \eqref{eq:orderedfiber}, every attainable $y$ fixes a unique coset pair. Thus these readouts preserve all coherence within the desired sector, even for nonnormal $J$.
+
+Using pre-agreed choice functions, choose representatives $a_0\in H_A$, $b_0\in H_B$ for the measured cosets. Write $f(a)=a_0s$, $g(b)=tb_0$, with $s,t\in J$. Alice applies the local controlled left-translation $\ket{a,k}\mapsto\ket{a,sk}$; Bob applies $\ket{b,k}\mapsto\ket{b,t^{-1}k}$. Both are local unitary permutations, extended by the identity on complementary system sectors. Reading their meter registers in the group basis gives $u,v\in J$. Announce $y=a_0uv^{-1}b_0$. For a basis input in the measured coset pair, the amplitude is
+\begin{equation}\label{eq:amp}
+ d^{-1/2}\sum_{k\in J}\mathbf 1_{sk=u}\mathbf 1_{t^{-1}k=v}
+ =d^{-1/2}\mathbf 1_{uv^{-1}=st}.
+\end{equation}
+Indeed $k=s^{-1}u=tv$ is unique precisely when $uv^{-1}=st$; no commuting of factors is used. For each attainable $y$, the coset pair is unique, and exactly $d$ meter pairs satisfy $uv^{-1}=a_0^{-1}yb_0^{-1}$ (choose $v$ freely and solve for $u$). Including the coset projectors, each compatible full transcript has system Kraus operator $d^{-1/2}P_y$. Therefore
+\[\sum_{\mathrm{transcripts}\mapsto y}K\rho K^*=P_y\rho P_y.\]
+Unattainable outcomes have zero map. The identity holds on all matrix entries, including off-diagonal entries within a sector, and extends by tensoring with the identity to arbitrary reference and local spectator systems. The meter entropy is $\log_2 d$. All local quantum steps depend only on local records; one simultaneous exchange of the coset and meter records suffices to announce the public outcome. No shared resource beyond the stated meter is used.
+\end{proof}
+
+\subsection{Converse and mixed-state amortization}\label{sec:converse}
+We recall the standard entanglement-monotonicity argument to clarify the resource accounting. For a pure input $\ket\psi$, a complete local instrument on Alice with fine-grained Kraus outcomes produces pure conditional outputs $\ket{\psi_i}$. The average Bob marginal is unchanged. Concavity of von Neumann entropy implies $\sum_i p_i E(\psi_i)\le E(\psi)$. For a Bob instrument use Alice's marginal and equality of pure-state marginal entropies. Apply this to every pure state in a near-optimal ensemble of a mixed input, take the convex roof of each output, and let the approximation error vanish. This proves strong monotonicity for $\ef$. Coarse graining cannot increase the average by convexity; local discard is a local Kraus instrument followed by coarse graining. Iteration gives strong monotonicity for finite-round LOCC \cite{vidal}.
+
+For any mixed state $\rho$ and pure shared resource $\eta$,
+\begin{equation}\label{eq:add}
+ \ef(\rho\otimes\dyad\eta)=\ef(\rho)+E(\eta).
+\end{equation}
+For the upper bound, tensor each element of a near-optimal pure ensemble of $\rho$ with $\eta$ and use entropy additivity on product reduced states. Conversely, each positive-weight pure component of $\rho\otimes\dyad\eta$ lies in $\supp\rho\otimes\mathrm{span}\{\eta\}$: expectation of the projector onto its orthogonal complement is zero, so every nonnegative component contribution vanishes. The component factors off $\eta$, and the remaining vectors form a pure ensemble of $\rho$. This gives the lower bound.
+
+Apply any exact LOCC implementation with pure resource $\eta$ to the uniform product input of Section~\ref{sec:attainment}. Strong monotonicity gives $\log_2 d\le E(\eta)$. Lemma~\ref{lem:meter} attains it; thus $\cost(M)=\log_2 d$. Finally apply that protocol to arbitrary $\rho$, including any local spectators. Strong monotonicity and \eqref{eq:add} give
+\[\sum_y p_y\ef(\rho_y)\le\ef(\rho\otimes\dyad{\Phi_J})=\ef(\rho)+\log_2 d.\]
+The product witness attains the bound, proving $\cape(M)=\log_2 d$ and completing Theorem~\ref{thm:main}. No additivity for two arbitrary mixed states is asserted.
+
+\begin{corollary}[Exact resource reversibility]\label{cor:reverse}
+One use of the flagged ordered-product instrument and one copy of $\ket{\Phi_J}$ are exactly interconvertible using finite-round LOCC. A finite shared state (pure or mixed) implements the instrument exactly if and only if it can be converted deterministically by LOCC to $\dyad{\Phi_J}$.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:meter} simulates the instrument from the meter. Conversely, apply the instrument to the uniform product witness. Given $y$, the local orthonormal vectors in \eqref{eq:schmidt} can be mapped by local isometries with ancillas to the standard labels $j\in J$ with a fixed auxiliary state, followed by discard; this yields $\ket{\Phi_J}$ in every branch. If an arbitrary resource implements the exact instrument, this procedure converts it deterministically to the meter. The reverse direction composes that conversion with the protocol. This is the exact, single-use form of a resource-seizable realization \cite{wilde,bauml}; we do not claim priority for the resource-seizability concept.
+\end{proof}
+
+\section{Consequences and equality boundaries}
+\subsection{Criterion for non-inducing observations}
+For finite block alphabets and arbitrary likelihoods $\ell_y(x)=P(Y=y\mid X=x)$, the following are equivalent: (i) expected Wyner cost never increases for any prior; (ii) every product prior has product posteriors at positive-probability outcomes; (iii) every nonzero $\ell_y$ factors as $\prod_i\ell_{y,i}(x_i)$ with nonnegative local factors. Indeed (i) implies (ii) by nonnegativity and $\cw=0$ exactly for product laws (attainment and $I=0$). Applying (ii) to the uniform product prior gives (iii). Under (iii), every conditional product component remains product after observation; Theorem~\ref{thm:roof} gives (i). For positive diagonal quantum measurement operators $M_y=\operatorname{diag}\sqrt{\ell_y(x)}$, the same criterion is equivalent to every nonzero outcome preserving pure product states: the uniform product vector witnesses factorization of the amplitudes. For two blocks, (iii) makes the complete instrument a separable operation with product Kraus operators. Strong average monotonicity of bipartite $\ef$ under separable operations follows from the pure-state majorization theorem of Gheorghiu and Griffiths \cite{separable} using the pure-to-ensemble majorization criterion of Jonathan and Plenio \cite{jonathan} (the pure-state result, not the mixed-state extension corrected in the erratum), followed by convex-roof refinement; hence the net $\cape$ is zero. The uniform product witness gives the converse. Product Kraus operators alone do not imply finite-round LOCC. Arbitrary phases invalidate the likelihood-based equivalence; a deterministic controlled phase can entangle with constant likelihood.
+
+\subsection{Balance on uniform subgroups}
+Let $\mathcal S$ be a subgroup of a product of finite abelian block groups, $\mathcal S_i$ the subgroups supported in individual blocks, and $\mathcal P=\bigoplus_i \mathcal S_i$. For uniform $X$ on $\mathcal S$, $\cw(X)=\log_2(|\mathcal S|/|\mathcal P|)$. Any product component supported in $\mathcal S$ has block support size at most $|\mathcal S_i|$ by differences within its rectangle. Uniform $\mathcal P$-cosets attain maximum conditional entropy $\log_2|\mathcal P|$. A homomorphic observation $Y=h(X)$ leaves uniform translates of $\mathcal S'=\mathcal S\cap\ker h$. Put $\mathcal P'=\bigoplus_i(\mathcal S_i\cap\ker h)$ and $L_{\mathcal P}=\ker(\prod_i h(\mathcal S_i)\to h(\mathcal P))$, where the map is addition. Counting gives
+\begin{equation}\label{eq:groupbalance}
+ \cw(X\mid Y)-\cw(X)=\log_2|L_{\mathcal P}|-I(X+\mathcal P;Y).
+\end{equation}
+Specifically, $|\mathcal S|/|\mathcal S'|=|h(\mathcal S)|$, $|\mathcal P|/|\mathcal P'|=|h(\mathcal P)||L_{\mathcal P}|$, and $H(Y\mid X+\mathcal P)=\log_2|h(\mathcal P)|$. Across two blocks the coherent uniform subgroup state has a flat Schmidt spectrum of size $|\mathcal S/\mathcal P|$: each $\mathcal P$-coset is a rectangle and distinct cosets have disjoint projections on each side. Its entanglement entropy equals both Wyner information and the entropy of the G\'acs--K\"orner component label \cite{gk}; in the two-block case the coherent selective homomorphic posteriors are uniform coset superpositions with flat Schmidt spectrum of size $|\mathcal S' /\mathcal P'|$, so their entanglement obeys \eqref{eq:groupbalance} as well. This is a matched source identity, not a general identification between these resources. In particular, observing global parity of $m$ independent fair bits induces $m-1$ bits of multivariate Wyner information but only one ebit across each nontrivial bipartition of the coherent parity state.
+
+\subsection{An equality boundary for matched covariant noisy observations}\label{sec:noise}
+The preceding equality is not a property of every observation. A larger exact class isolates the relevant condition. Let $G=A\times B$ be a direct product of finite groups, choose a unit vector $\ket\psi=\sum_{n\in G}\psi(n)\ket n$, and put $\nu(n)=|\psi(n)|^2$. The classical channel is $Y=XN$ with independent $N\sim\nu$; its specified quantum realization is the instrument with diagonal operators $M_y\ket x=\psi(x^{-1}y)\ket x$. Since $y\mapsto x^{-1}y$ is bijective, these operators form a complete instrument.
+\begin{theorem}[Matched covariant capacity]\label{thm:cov}
+For this observation pair,
+\begin{equation}\label{eq:cov}
+ \capw(M)=\cw(\nu),\qquad \cape(M)=\cost(M)=E(\psi).
+\end{equation}
+In particular, for the positive square-root realization $\psi(n)=\sqrt{\nu(n)}$, if $\nu$ is conditionally independent given its maximal deterministic common part $K$, the three capacities equal $H(K)$. The stronger simultaneous equality including $\cgk(\nu)$ and $I_\nu(A;B)$ holds if and only if this condition holds.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:roof} reduces classical net capacity to product priors. For such a prior $p$, introduce independent uniform $T\in G$, let $U=TX$ and $V=TY=UN$. Then $U$ is uniform product. The noise $N$ is independent of $(T,X)$ and hence of $(T,U)$, so $T-U-V$ is a Markov chain. Conditional on $U=u,V=v$ of positive probability, $T$ has probability $p(t^{-1}u)$; it is normalized by the bijection $t\mapsto t^{-1}u$, and factors across the two labs since $p$ is product. For each fixed $v$, observing $T$ on the prior $p_{U\mid v}$ is therefore a product-likelihood observation. The non-induction criterion above gives $\E\cw(p_{U\mid V,T})\le\E\cw(p_{U\mid V})$. Conditional on $T=t$, local bijections identify $(U,V)$ with $(X,Y)$, so the left side is the expected posterior cost on $p$. For uniform $U$, every $V=v$ is uniform and the posterior $p_{U\mid v}(u)=\nu(u^{-1}v)$ is a local bijective relabeling of $\nu$. Thus $\cw(\nu)$ is the sharp classical capacity, attained by uniform input.
+
+For quantum implementation, supply the meter $\ket\psi$. Locally perform the controlled permutation $\ket{x_i,n_i}\mapsto\ket{x_i,x_i n_i}$ and read the meter registers. The resulting system operator is exactly $M_y$ on every basis element, preserving the full selective map and its reference extension. Conversely, the uniform product witness gives equiprobable outcomes $y$ and normalized state $\sum_x\psi(x^{-1}y)\ket x$. The meter readings require only one simultaneous exchange to announce the public flag. The local permutations $x_i\mapsto x_i^{-1}y_i$ yield $\ket\psi$ in every branch. The strong-monotonicity and pure-resource additivity argument used to prove Theorem~\ref{thm:main} therefore gives the two quantum capacities. The final equality criterion follows from Theorem~\ref{thm:saturation}.
+\end{proof}
+This result does not claim that equality of just the three capacities forces saturability. For arbitrary phases, the likelihood does not determine the quantum resource: on $\mathbb Z_2^2$, amplitudes $\psi(a,b)=(-1)^{ab}/2$ have uniform product squared amplitudes and zero classical capacity, but their coherent meter is maximally entangled and costs one ebit. For positive amplitudes, uniform subgroup noise provides a matched equality even for nonnormal subgroups: a uniform subgroup $K_0\le A\times B$ decomposes into rectangles indexed by the cosets of its private subgroup product $(K_0\cap A)(K_0\cap B)$, where the factors are embedded in the product. Different rectangles have disjoint projections; hence the uniform noise law satisfies Theorem~\ref{thm:saturation}. Coarsening the fine readout $y$ to the left coset $yK_0$ is exact: every fine Kraus operator is $|K_0|^{-1/2}P_{yK_0}$ and all fine labels are conditionally uniform given the coset. This recovers the same matched capacity for the subgroup-coset instrument. These are coherent likelihood instruments, not sharp measurements followed by classical outcome noise.
+
+\section{Operational equality beyond groups}\label{sec:latin}
+The common resource need not arise from a group. Let $L:A\times B\to Y$ be a Latin square of order $d$: all three alphabets have size $d$, and every row and column contains every symbol exactly once. Retain the classical source and observe $L(a,b)$; on the quantum side retain the data and use the selective L\"uders operators $P_y=\sum_{L(a,b)=y}\dyad{a,b}$.
+\begin{theorem}[Latin-square operational unification]\label{thm:latin}
+For every finite Latin square, including those not isotopic to a group table,
+\begin{equation}\label{eq:latin}
+\boxed{\capw(L)=\cape(L)=\cost(L)=\log_2 d.}
+\end{equation}
+One use of the flagged instrument is exactly interconvertible by LOCC with $\ket{\Phi_d}=d^{-1/2}\sum_{j=0}^{d-1}\ket{j,j}$. This holds with arbitrary reference systems, and the capacity upper bounds allow arbitrary correlated or entangled inputs as in Section~1.
+\end{theorem}
+\begin{proof}
+Each fiber is a perfect matching. Thus under any product prior the common part on a positive branch is its matching-edge label, and the four state quantities of Theorem~\ref{thm:saturation} equal its entropy, at most $\log_2 d$. Theorem~\ref{thm:roof} extends the bound to correlated priors. Independent uniform inputs give $d$ equally likely edges per branch. The corresponding quantum product witness has $d$ equal Schmidt coefficients on every branch; local permutations depending on the public symbol extract $\Phi_d$ deterministically. Strong $\ef$ monotonicity therefore lower-bounds the pure-resource cost by $\log_2 d$.
+
+For the converse, label Alice's basis by $\mathbb Z_d$ (this auxiliary cyclic labeling need not have any relation to $L$). Alice and Bob share $\Phi_d$. Alice adds her data label $a$ to her local meter and measures it, obtaining $m$. Conditional on $m$, Bob's meter carries $m-a$, with amplitude $d^{-1/2}$. Alice sends $m$; Bob applies the permutation $k\mapsto m-k$, obtaining a coherent copy of $a$ without reading $a$. Bob computes $L(a,b)$ reversibly from the copy and his data, reads $y$, and measures the copy in the Fourier basis $\ket{\widehat r}=d^{-1/2}\sum_a \omega^{ra}\ket a$, where $\omega=e^{2\pi i/d}$. He sends $r,y$ to Alice. Alice applies the phase $\omega^{ra}$ on her data. The full transcript $(m,r,y)$ now has system Kraus operator $d^{-1}P_y$; summing over the $d^2$ choices of $m,r$ proves the selective-map identity, including off-diagonal entries and arbitrary references. This is the standard coherent-copy/uncomputation mechanism, not an assumption that the Latin square has group translations. Pure-resource additivity and strong monotonicity give the arbitrary-input $\cape$ bound, as in Section~5. Extraction and simulation give the claimed interconvertibility.
+\end{proof}
+The same coherent-copy protocol realizes any efficient diagonal instrument on $d\times e$ alphabets with $\log_2\min(d,e)$ ebits: replace Bob's symbol computation by the local controlled diagonal Kraus amplitude on the copy and his data. In general this is an upper bound, not an equality. The group protocol of Lemma~\ref{lem:meter} is more restrictive in its communication timing than this two-message protocol.
+
+\subsection{Exact localization rigidity}
+Let $\mathcal D_L(\rho)=\sum_yP_y\rho P_y$ denote the unflagged channel. Call it \emph{localizable} here if finite-dimensional shared entanglement and local CPTP maps implement it without interparty communication. For the flagged instrument, later comparison of local classical records is allowed to identify $y$, but no quantum-output correction after communication is allowed. These notions distinguish nondestructive measurements from outcome-only measurement localization \cite{beckman,akibue,pauwels}. Gisin and Del Santo \cite{gisin2024}, Sections 2.1 and 4.4, separate outcome production from the state update and simplify ideality to projective measurements; their local-information erasure discussion should not be applied without qualification to degenerate L\"uders instruments, whose surviving quantum outputs are part of our specification.
+\begin{theorem}[Localization iff group isotopy]\label{thm:local}
+Every $\mathcal D_L$ is no-signalling in both directions. It is localizable in the above finite-dimensional model if and only if there is a group $H$ of order $d$ and bijections $\alpha:A\to H$, $\beta:B\to H$, $\gamma:Y\to H$ with
+\begin{equation}\label{eq:isotope}
+\gamma(L(a,b))=\alpha(a)\beta(b).
+\end{equation}
+The same equivalence holds for the flagged localization model specified above.
+\end{theorem}
+\begin{proof}
+On tracing out Bob, only matrix entries with the same $b$ remain; injectivity of each column makes every surviving entry diagonal in $a$. The marginal is therefore just the computational dephasing of Alice's initial marginal. The argument for Bob uses row injectivity. For sufficiency, relabel the inputs and outcomes by \eqref{eq:isotope} and use Lemma~\ref{lem:meter} with identity maps on $H$. Both local quantum operations, including meter measurements, occur before any communication. Ignoring their records implements $\mathcal D_L$; comparing records gives the selective instrument.
+
+For necessity, purify a finite mixed shared resource by assigning its purifier to Alice and dilate the local CPTP maps to local isometries. Let the shared pure resource have Schmidt rank $r$, with strictly positive Schmidt coefficient matrix $D=\operatorname{diag}(\sqrt{\lambda_1},\ldots,\sqrt{\lambda_r})$. Since $\mathcal D_L$ fixes every computational basis input $\ket{a,b}$ as a pure data output, the local isometry on $\ket a$ and Alice's resource support must have the form $\ket a\otimes V_a$, where $V_a$ is an isometry from the $r$-dimensional support into her environment. Indeed the probability of the orthogonal data complement is a sum of nonnegative squared norms with weights $\lambda_i>0$, all of which vanish. Similarly Bob has isometries $W_b$. The joint output dilation on $\ket{a,b}$ is $\ket{a,b}\ket{e_{ab}}$, with environment coefficient matrix $V_a D W_b^{\mathsf T}$. Comparing the dephasing action on every matrix unit gives
+\[
+\langle e_{a'b'}|e_{ab}\rangle=\mathbf1_{L(a,b)=L(a',b')}.
+\]
+Thus the unit environment vectors are exactly $e_y$ indexed by the symbol, and distinct symbols have orthogonal vectors.
+
+The left reduced density matrix of $e_{ab}$ is $V_aD^2 V_a^*$, independent of $b$. Each row visits all symbols, so this matrix is also independent of $a$ and $y$. Its range is the range of $V_a$ because $D$ is invertible. Hence $V_a=V_{a_0}U_a$ for unitaries $U_a$ with $U_{a_0}=I$. The analogous reasoning yields $W_b=W_{b_0}Z_b$ with $Z_{b_0}=I$. In the fixed environment bases the coefficient matrix is now $E_y=U_a D Z_b^{\mathsf T}$. Form the finite set $S=\{E_yD^{-1}:y\in Y\}$. The reference column and row give respectively
+\[
+ S=\{U_a:a\in A\}=\{D Z_b^{\mathsf T}D^{-1}:b\in B\}.
+\]
+Each set has $d$ distinct elements by orthogonality and the Latin property. The product of any two elements lies in $S$ because $U_a(D Z_b^{\mathsf T}D^{-1})=E_{L(a,b)}D^{-1}$. The set contains $I$ and consists of invertible matrices; finite multiplicative closure implies inverses by taking powers. It is therefore a group, and the three displayed label maps are bijections satisfying \eqref{eq:isotope}. Any flagged localization would localize the unflagged channel by discarding the records, proving necessity for both models.
+\end{proof}
+\begin{corollary}[Equal information cost, unequal localization]\label{cor:latin}
+The cyclic table of order five and the table
+\[
+\begin{pmatrix}0&1&2&3&4\\1&0&3&4&2\\2&3&4&0&1\\3&4&1&2&0\\4&2&0&1&3\end{pmatrix}
+\]
+both have the exact matched cost $\log_2 5$, but only the first is localizable in the finite-dimensional no-communication model.
+\end{corollary}
+\begin{proof}
+The displayed table is Latin. The relative permutation from its first row to its second has cycle type $(2,3)$. Independent row, column and symbol relabelings preserve the multiset of relative-row cycle types (column relabeling cancels and symbol relabeling conjugates). Every group of order five is cyclic and every relative permutation between distinct group rows is a five-cycle. Hence the displayed square cannot be group-isotopic. Apply Theorems~\ref{thm:latin} and \ref{thm:local}.
+\end{proof}
+The result is not a claim of priority for causal nonlocalizable channels, which have been known since \cite{beckman}. The distinction here is the matched resource equality for degenerate projectors together with the group-isotopy criterion.
+
+\subsection{Universal localization and the quadrangle witness}\label{sec:robust}
+We use the commuting-operator model on arbitrary Hilbert spaces: Alice's and Bob's local unitary dilations act on their respective data and local auxiliaries and a shared environment, with the two unitaries commuting as operators on the full space (not merely on the initial vector). This is the commuting-unitary formulation of localizable channels in \cite[Def.~42]{hoban}. All discarded systems and a purifier of the initial state may be included in the environment. Infinite-dimensional tensor-product models are special cases. Equivalently one may use commuting unital $C^*$-algebras $\mathcal A,\mathcal B$ on a shared Hilbert space, a state, and local Heisenberg unital completely positive (UCP) maps from the finite output matrix algebras into the respective input matrix algebras tensored with $\mathcal A,\mathcal B$. The joint output observables are evaluated by multiplying the commuting local images and applying the resource state. To see that this latter model is covered, represent the resource state by a GNS vector. For a local UCP map $T$, factor its positive block Choi matrix $[T(E_{ij})]_{ij}=R^*R$ using its positive square root in the matrix algebra over the local algebra. Then $T(E_{ij})=\sum_s R_{si}^*R_{sj}$, and the column $J=(R_{si})_{i,s}$ is an isometry because $\sum_i T(E_{ii})=I$. Its entries belong to the local algebra (with finite local matrix registers). Write $J:\mathcal H_{\rm in}\to\mathcal H_{\rm aux}$ for the isometry, with $\mathcal H_{\rm aux}$ including the output index and the Kraus register. On the balanced direct sum $\mathcal H_{\rm in}\oplus\mathcal H_{\rm aux}$, the block matrix
+\[
+\begin{pmatrix}0&-J^*\\J&I-JJ^*\end{pmatrix}
+\]
+is unitary (the lower-right identity is on $\mathcal H_{\rm aux}$) and acts as $J$ on the first summand. The output includes the chosen output index $i$ and the remaining local registers can be discarded. Both parties' dilations commute since their entries do, with disjoint local registers. This covers arbitrary states on the commuting algebras and does not assume finite resource dimension, a normal state on a fixed ambient algebra, or tensor-product factorization of the shared environment.
+
+\begin{theorem}[Universal robust localization rigidity]\label{thm:robust}
+Let $L$ be a Latin square not isotopic to a group table. For every no-communication channel $\mathcal N$ in the above commuting-operator model,
+\begin{equation}\label{eq:robust}
+ \boxed{\tfrac12\|\mathcal N-\mathcal D_L\|_\diamond\ge c_0=17/256}.
+\end{equation}
+For the order-five square in Corollary~\ref{cor:latin} the lower bound improves to $3(4-\sqrt6)/25$ (see the full-incidence argument and \eqref{eq:L5spectral} below). Both bounds also hold in the diamond-norm closure of these channels and for flagged implementations producing the surviving data before communication. Group-isotopic squares have zero error already in finite dimension. On each individual failed quadrangle the maximum two-cell error is at least $c_*=(1-r_*)/2=0.0576769114403\ldots$, where $r_*$ is the unique root of $4r^3-2r-1=0$ in $(4/5,1)$. The latter constant is optimal for the isolated three-link spherical-distance estimate. Neither physical lower bound is asserted optimal.
+\end{theorem}
+\begin{proof}
+Write $\epsilon=\frac12\|\mathcal N-\mathcal D_L\|_\diamond$. First apply a local superchannel that fixes $\mathcal D_L$: coherently copy each input basis label onto a zero work register, apply the given channel to the work registers alone, subtract the retained local label from the corresponding work output, and discard the work outputs. Labels may be indexed cyclically for these copying and subtraction operations; no group structure on $L$ is used. On $\ket{i}\!\bra{j}$ the ideal channel on the work registers multiplies by $\mathbf1_{L(i)=L(j)}$ and uncopying returns the work registers to zero, proving the fixed-point property. The resulting channel $\widetilde{\mathcal N}$ has error at most $\epsilon$ by diamond-norm contractivity under pre/postprocessing. It remains in the commuting model.
+
+With the work registers and all auxiliaries now in the environment, let $\xi$ be the initial unit vector (including zero work registers). For input labels $a,b$, the local controlled environment unitaries are $U_a=X_A^{-a}U_AX_A^a$ and $V_b=X_B^{-b}V_BX_B^b$, where $U_A,V_B$ are the dilations of the given channel on the work registers and the $X$'s are cyclic shifts on those registers. The two families commute across parties, including adjoints. The repaired channel fixes all basis data and is exactly a Schur multiplier with unit environment vectors
+\[
+ e_{ab}=U_aV_b\xi,\qquad
+ \widetilde{\mathcal N}(\ket i\!\bra j)=\langle e_j,e_i\rangle\ket i\!\bra j.
+\]
+The two-cell input $(\ket i+\ket j)/\sqrt2$ has output difference supported on its off-diagonal entries, so for distinct cells the half-trace distance is
+\begin{equation}\label{eq:pairtest}
+ q(i,j)=\tfrac12|\langle e_j,e_i\rangle-\mathbf1_{L(i)=L(j)}|\le\epsilon.
+\end{equation}
+Set $q(i,i)=0$. On the realification of the complex Hilbert space use the spherical metric $\theta(v,w)=\arccos\operatorname{Re}\langle v,w\rangle$ on unit vectors. It is invariant under unitaries and satisfies the triangle inequality in any dimension. Thus equal-symbol cells have $\theta\le\arccos(1-2\epsilon)$, and different-symbol cells have $\theta\ge\arccos(2\epsilon)$ for $\epsilon\le1/2$.
+
+Normalize the Latin square by identifying rows and columns with the symbols in a reference column and row, obtaining a loop $*$ with identity $0$. If this loop were associative it would be a group, since the Latin property supplies inverses. Hence there are $a,b,c$ with $a*(b*c)\ne(a*b)*c$. Compare the two rectangles of cells, with their symbols displayed:
+\[
+\begin{array}{c|cc}
+ &b&b*c\\\hline
+0&b&b*c\\a&a*b&a*(b*c)
+\end{array}
+\qquad
+\begin{array}{c|cc}
+ &0&c\\\hline
+b&b&b*c\\a*b&a*b&(a*b)*c
+\end{array}.
+\]
+The three corresponding corners agree but the fourth differs. This is a failed quadrangle condition, the classical group-isotopy criterion \cite[Sec.~2.4]{deneskeedwell}\cite{gowerslong}. In general, take two rectangles with rows $(p,p')$, $(s,s')$ and columns $(q,q')$, $(t,t')$ whose first three symbols agree. Define $A=U_{p'}U_p^*$ and $B=V_{t'}V_t^*$. Because $A,B$ commute, the following three-link path relates the fourth corners:
+\[
+ e_{p'q'}=A e_{pq'}\longrightarrow A e_{st'}=BA e_{st}
+ \longrightarrow BA e_{pq}=B e_{p'q}
+ \longrightarrow B e_{s't}=e_{s't'}.
+\]
+Each link is unitarily equivalent to one of the three equal-symbol comparisons. When the fourth symbols differ, the spherical triangle inequality gives
+\[
+ \arccos(2\epsilon)\le3\arccos(1-2\epsilon).
+\]
+If $\epsilon<c_*$, put $r=1-2\epsilon>r_*>4/5$. Then $3\arccos r<\pi$ and monotonicity of cosine would give $4r^3-3r\le1-r$, contradicting $4r^3-2r-1>0$ (the polynomial is strictly increasing on $[4/5,1]$, and has opposite signs at the endpoints). The constant is the threshold for the angle inequality: coplanar unit vectors separated by successive angles $\arccos r_*$ realize equality in the spherical triangle inequality with endpoint real inner product $1-r_*$. This concerns only the abstract vector estimate, not its realization as a channel.
+
+\paragraph{Regular incidence and semidefinite witnesses.} The individual quadrangle bound can be strengthened uniformly without increasing the resource assumptions. Form a bipartite graph with left vertices ordered distinct row pairs $(a,a')$, right vertices ordered distinct column pairs $(b,b')$, and adjacency
+\[
+ M_{(a,a'),(b,b')}=\mathbf1_{L(a,b)=L(a',b')}.
+\]
+Each vertex has degree $d$: for each choice of the first column (respectively row) the Latin property supplies the unique second column (respectively row), necessarily distinct. In the failed quadrangle above the ordered row pairs and ordered column pairs are distinct-label pairs: if either pair had equal labels, the first three equalities and row/column injectivity would force the fourth equality. Thus $M$ contains a $2\times2$ submatrix with exactly three ones.
+
+In a regular bipartite graph, such a submatrix forces one of the two induced patterns below, up to row and column permutations:
+\[
+ T_P=\begin{pmatrix}1&1&0\\0&1&1\\1&0&0\end{pmatrix},\qquad
+ T_C=\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix}.
+\]
+Indeed choose two left vertices $x_1,x_2$ with a common neighbor $y_1$ and an exclusive neighbor $y_0$ of $x_1$. Equal degrees give an exclusive neighbor $y_2$ of $x_2$. Equal degrees of $y_0,y_1$ then give a left vertex $x_3$ adjacent to $y_0$ but not $y_1$, since $x_2$ is adjacent to $y_1$ but not $y_0$. It is distinct from $x_1,x_2$. The edge $x_3y_2$ determines which pattern occurs.
+
+For each left pair set $A_{aa'}=U_{a'}^*U_a$ and $x_{aa'}=A_{aa'}^*\xi$; for each right pair set $B_{bb'}=V_{b'}^*V_b$ and $y_{bb'}=B_{bb'}\xi$. Commutation and unitarity give, on the realification,
+\[
+ C_{(a,a'),(b,b')}=\operatorname{Re}\langle x_{aa'},y_{bb'}\rangle
+ =\operatorname{Re}\langle e_{a'b'},e_{ab}\rangle,
+ \qquad |C-M|\le 2\epsilon\ \text{entrywise}.
+\]
+All vectors have unit norm. For any selected $k\times k$ submatrix $T$ of $M$, let $G$ be the real Gram matrix of the $k$ left and $k$ right vectors. If $W$ is a real $k\times k$ matrix and $h$ a vector of $2k$ real numbers with
+\[
+ Q=\operatorname{diag}(h)-\begin{pmatrix}0&W\\W^\top&0\end{pmatrix}\succeq0,
+\]
+then $0\le\operatorname{Tr}(QG)=\sum_i h_i-2\langle W,C\rangle$, where $\langle W,C\rangle=\sum_{ij}W_{ij}C_{ij}$. Since $|C_{ij}-T_{ij}|\le2\epsilon$, the following certificate is valid:
+\begin{equation}\label{eq:gramdual}
+ \epsilon\ge\frac{2\langle W,T\rangle-\sum_i h_i}{4\sum_{ij}|W_{ij}|},\qquad W\ne0.
+\end{equation}
+For $T_P$, choose
+\[
+ W=\begin{pmatrix}650&1000&-256\\-167&650&422\\422&-256&145\end{pmatrix},\quad
+ h=(1396,908,313,908,1396,313).
+\]
+The leading principal minors of $Q$ are
+\[
+\begin{gathered}
+1396,\quad1267568,\quad396748784,\\
+2252083388,\quad10879325248,\quad26618300928.
+\end{gathered}
+\]
+All are positive, so Sylvester's criterion proves $Q\succ0$ exactly. Here $\langle W,T_P\rangle=3144$, $\sum h_i=5234$ and $\sum|W_{ij}|=3968$; substitution into \eqref{eq:gramdual} gives $1054/15872=17/256$. For $T_C$, permute columns to obtain the all-ones matrix minus the identity, take $W=2\mathbf1\mathbf1^\top-3I_3$ and $h=(3,3,3,3,3,3)$. Since $W^2=9I_3$, the block matrix $Q$ is positive semidefinite, and \eqref{eq:gramdual} gives $(24-18)/(4\cdot15)=1/10$. The two cases prove \eqref{eq:robust}. For the displayed order-five square, take ordered row pairs $(0,1),(1,2),(2,0)$ and column pairs $(1,3),(2,4),(3,2)$; the resulting submatrix is exactly $\mathbf1\mathbf1^\top-I_3$, giving the intermediate bound $1/10$. These are finite Gram relaxations of the physical model, not claims of attainability. The conclusion is preserved under diamond-norm limits. For flagged data, discarding the flags cannot increase error, and Theorem~\ref{thm:local} supplies the exact finite-dimensional implementation in the group-isotopic case.
+\end{proof}
+
+\paragraph{A full-incidence spectral bound.} The preceding pointwise tests need not use the entire diamond-distance budget. Write $m=d(d-1)$, and let $\sigma$ be the operator norm of the regular $m\times m$ incidence matrix $M$ on the orthogonal complement of the constant vector. For $d\ge2$, every no-communication realization satisfies the additional bound
+\begin{equation}\label{eq:spectralincidence}
+ \epsilon\ge \frac{(d-2)(d-\sigma)}{d^2}.
+\end{equation}
+To prove it, put $t=(d-\sigma)/m$ and $W=M-tJ_m$, with $J_m$ the all-ones matrix. Regularity implies $0\le\sigma\le d$ and $\|W\|=\sigma$ (on constants its eigenvalue is $d-tm=\sigma$, and on their complement it agrees with $M$). By the Gram argument above, using the block matrix with diagonal blocks $\sigma I_m$ and off-diagonal blocks $-W,-W^\top$, we have $\langle W,C\rangle\le m\sigma$.
+
+For the repaired channel let $G$ be its real cell Gram matrix, with entries $\operatorname{Re}\langle e_{a'b'},e_{ab}\rangle$. The ideal Gram matrix is $S$, the indicator of equal symbols. Let $R,C_{\rm col}$ be the indicators of equal rows and columns, respectively, and let $J_{d^2}$ be the all-ones matrix. On the uniform coherent product input, the ideal output is $S/d^2$; the actual output, before taking real parts, is the complex Gram matrix divided by $d^2$ (with the same cell indexing). Its trace distance to the ideal output is at most $\epsilon$. The real symmetric observable
+\[
+ O=S-I-t(J_{d^2}-R-C_{\rm col}+I)
+\]
+has zero coefficients on equal-row or equal-column cell pairs, including the diagonal. On all other ordered cell pairs it has the coefficient $M_{(a,a'),(b,b')}-t$. Consequently $\tr(OG)=\langle W,C\rangle$ and $\tr(OS)=md(1-t)$. The constant, mean-zero row, mean-zero column and mean-zero symbol subspaces are mutually orthogonal by the Latin property. On these and their common orthogonal complement the respective eigenvalues of $O$ are
+\[
+ d-1-t(d-1)^2,\quad -1+t(d-1),\quad -1+t(d-1),\quad d-1-t,\quad -1-t.
+\]
+Each lies in $[-1-t,d-1-t]$: in particular $t\le1/(d-1)\le1$. Shifting and rescaling $O$ therefore gives an effect (an operator between zero and the identity) of spectral range at most one. The trace-distance variational principle gives $\tr(OG)\ge\tr(OS)-d^3\epsilon$. Combining the two inequalities yields
+\[
+ d^3\epsilon\ge md(1-t)-m\sigma=(m-d)(d-\sigma),
+\]
+proving \eqref{eq:spectralincidence}. This bound is zero when the incidence matrix has a second singular value $d$, so it supplements rather than replaces the uniform regular-pattern obstruction.
+
+For the order-five square, enumerate the twenty ordered distinct pairs lexicographically. The characteristic polynomial of $MM^\top$ is exactly
+\[
+ \lambda^8(\lambda-25)(\lambda-9)^3(\lambda-3)^2
+ (\lambda^2-14\lambda+25)^3.
+\]
+The accompanying integer checker reproduces it by Newton identities from the traces of powers. Thus $25$ is simple and $\sigma=\sqrt{7+2\sqrt6}=1+\sqrt6$. Equation~\eqref{eq:spectralincidence} yields
+\begin{equation}\label{eq:L5spectral}
+ \epsilon_{\rm loc}(L_5)\ge\frac{3(4-\sqrt6)}{25}=0.18606123\ldots.
+\end{equation}
+No numerical semidefinite solver or assertion of optimality is needed for this certificate. The argument uses one channel-level test and applies to the same commuting-operator model as the regular-pattern bound.
+
+\paragraph{A finite-dimensional upper witness.} To bound the remaining sharpness gap, let $d\ge2$ and sample independently uniform row and column bijections to $\mathbb Z/d$. Implement the group-isotopic dephasing channel for their sum, discarding the sampling label. This is a finite shared-randomness mixture of exactly localizable channels. Its Schur matrix is
+\[
+ K=I+\frac{J-R-C+I}{d-1},
+\]
+where $J$ is the all-ones matrix on the $d^2$ cells and $R,C$ are the indicators of equal row and equal column. Indeed for distinct rows and columns two independent nonzero uniform differences cancel with probability $1/(d-1)$, and a pair differing in just one coordinate never survives. Let $S$ be the equal-symbol matrix of $L$. The constant subspace and the three mean-zero subspaces of functions of row, column and symbol are mutually orthogonal by the Latin property; the indicators $R,C,S$ act as $d$ times their respective projections including constants. The matrix $S-K$ is zero on constants and the mean-zero row and column subspaces, has eigenvalue $d-1-1/(d-1)$ on the mean-zero symbol subspace (dimension $d-1$), and eigenvalue $-d/(d-1)$ on the remaining $(d-1)(d-2)$ dimensions. Its positive part is a multiple of $S/d-J/d^2$, hence has constant diagonal $(d-2)/d$; the negative part has the same diagonal because $S-K$ has zero diagonal. Each part therefore defines a completely positive Schur multiplier equal to $(d-2)/d$ times a channel (or zero for $d=2$). The diamond norm of their difference is at most $2(d-2)/d$. A uniform coherent input gives exactly this trace norm by the eigenvalues above. Thus this specific simulator has half-diamond error $1-2/d$, yielding
+\[
+ \frac{3(4-\sqrt6)}{25}\le\epsilon_{\rm loc}(L_5)\le3/5,
+\]
+where $\epsilon_{\rm loc}$ is the infimum over commuting-operator no-communication realizations. The upper witness uses only finite resources, while the lower bound also holds in the larger model. No equality of these endpoints or globally sharp physical constant is claimed.
+
+\paragraph{A sharper explicit order-five upper witness.} For $L_5$, enumerate all $120^2$ ordered pairs of bijections $a,b$ of $\{0,1,2,3,4\}$ and form the symbol-equality matrix $K_{a,b}$ of the group isotope $(i,j)\mapsto a(i)+b(j)\bmod 5$. Define its overlap as the integer $\langle S,K_{a,b}\rangle$. Exactly 600 pairs have overlap 79 and exactly 600 have overlap 69. Sample uniformly from these 1,200 pairs using shared randomness and implement their localizable channels. The resulting Schur matrix $K$ is their arithmetic mean; repeated channels are counted with multiplicity. The protocol uses only finite shared resources and no communication.
+
+For the matrix $A=S-K$, an explicit rational $25\times25$ certificate $P$ is supplied in the v6.1 checker, with lexicographic cell indexing and denominator $10^4$. The checker independently enumerates the 1,200 samples, reconstructs $K$ exactly and verifies, by rational symmetric Schur-complement elimination, that
+\[
+ P\succ0,\qquad N=P-A\succ0,\qquad
+ \max_i P_{ii}=\max_i N_{ii}=223/500.
+\]
+The two diagonal lists agree because $A$ has zero diagonal. Positive semidefinite matrices define completely positive Schur multipliers. If their diagonal entries are at most $c$, the corresponding map divided by $c$ is trace-nonincreasing, and can be completed to a channel with an output failure flag. Its diamond norm is at most one. Hence $\|\mathcal D_{L_5}-\mathcal N_K\|_\diamond\le\|\mathcal M_P\|_\diamond+\|\mathcal M_N\|_\diamond\le2(223/500)$. Together with \eqref{eq:L5spectral}, this establishes the certified interval
+\begin{equation}\label{eq:L5interval}
+ \boxed{\frac{3(4-\sqrt6)}{25}\le\epsilon_{\rm loc}(L_5)\le\frac{223}{500}<\frac12.}
+\end{equation}
+The certificate was located by numerical spectral scaling and then fixed as integer data; only its exact positivity and diagonal bounds enter the proof. The upper bound concerns the unflagged data channel; no analogous flagged approximation guarantee is asserted. The interval is not claimed to be sharp, nor is the full Gram relaxation identified with the physical commuting-operator optimum.
+
+
+\subsection{Quantitative algebraic stability under coherence tests}
+The worst-case diamond gap alone is insensitive to the density of algebraic defects. A distribution of operational two-cell tests gives a more informative stability statement. For any chosen normalization of $L$ to a loop, define $q$ by \eqref{eq:pairtest} for the locally repaired channel, and for each triple $(a,b,c)$ let $q_1,q_2,q_3,q_4$ be its four corresponding-corner errors in the two rectangles above. Put $m(a,b,c)=\max_j q_j$ and let $F(a,b,c)=\mathbf1_{(a*b)*c\ne a*(b*c)}$. These definitions include repeated cells. Define the associativity-defect density $\alpha=\E_{a,b,c}F$, the slice-defect density
+\[
+ \beta=\tfrac13\sum_{k=1}^3\E_{x_{-k}}\max_{x_k} F(x_1,x_2,x_3),
+\]
+and the corresponding operational scores
+\[
+ E_{\rm avg}=\E_{a,b,c}\tfrac14\sum_{j=1}^4 q_j,\qquad
+ E_{\rm slice}=\tfrac13\sum_{k=1}^3\E_{x_{-k}}\max_{x_k}m(x_1,x_2,x_3).
+\]
+All expectations are uniform over the indicated labels. The slice score samples two labels and a coordinate direction, then takes the maximum over the remaining label and the four two-cell tests. It is not an average diamond norm.
+
+\begin{theorem}[Operational algebraic stability]\label{thm:stability}
+For every such realization and normalization, write $\epsilon=\tfrac12\|\mathcal N-\mathcal D_L\|_\diamond$ and $C_{\rm av}=16/[3(2-\sqrt3)]=19.90427\ldots$. Then
+\begin{equation}\label{eq:stability}
+ \alpha\le C_{\rm av} E_{\rm avg},\qquad \beta\le E_{\rm slice}/c_*,\qquad
+ E_{\rm avg},E_{\rm slice}\le\epsilon.
+\end{equation}
+Moreover let $\Delta_{\rm grp}$ denote the normalized table Hamming distance from $*$ to the closest group operation on the same label set, and let $\Delta_{\rm iso}(L)$ be the minimum fraction of entries differing from any group-isotopic Latin square of the same order. There exists an absolute constant $C$ such that
+\begin{equation}\label{eq:hammingstability}
+ \Delta_{\rm iso}(L)\le\Delta_{\rm grp}\le C\beta\le (C/c_*)E_{\rm slice}.
+\end{equation}
+In addition the quadrangle version of the average bound holds for any distribution over pairs of rectangles with the first three symbols equal: their probability of fourth-symbol disagreement is at most $C_{\rm av}$ times the expected mean of their four two-cell errors. For the isotopy-invariant uniform quadrangle distribution specified below, the infimum $E_{\rm quad}^*$ of this expected mean over commuting realizations satisfies
+\[
+ \frac{\alpha_{\rm quad}}{C_{\rm av}}\le E_{\rm quad}^*\le\Delta_{\rm iso}(L),
+\]
+where $\alpha_{\rm quad}$ is its fourth-corner disagreement probability.
+\end{theorem}
+\begin{proof}
+On a failed quadrangle let $\theta_1,\theta_2,\theta_3$ be the successive spherical link angles and $s=\sum_{i=1}^3\theta_i$. The link errors satisfy $q_i\ge(1-\cos\theta_i)/2$, and the endpoint angle is at most $s$. If any link is at least $\pi/2$, its error is at least $1/2$, already exceeding $\tfrac32(1-\sqrt3/2)$. Otherwise $1-\cos\theta$ is convex on the link-angle domain $[0,\pi/2]$, giving $\sum_{i=1}^3q_i\ge\tfrac32(1-\cos(s/3))$. If $s\ge\pi/2$ this proves the desired lower bound on the sum. If $0\le s\le\pi/2$, the different-symbol endpoint test gives $q_4\ge\cos(s)/2$. The function $\tfrac32(1-\cos(s/3))+\cos(s)/2$ is nonincreasing there because its derivative is $[\sin(s/3)-\sin(s)]/2\le0$. Thus in all cases
+\[
+ \sum_{j=1}^4 q_j\ge\tfrac32(1-\sqrt3/2)=4/C_{\rm av}.
+\]
+This proves the first and distributional claims. The bound is sharp for the isolated vector-path sum estimate by taking three equal angles $\pi/6$ and orthogonal endpoints; physical attainability is not implied. The spherical estimate in Theorem~\ref{thm:robust}, applied with $m$ in place of $\epsilon$, gives $m\ge c_*$ on each failed quadrangle. Taking slice maxima and expectations proves the second claim. Each $q_j\le\epsilon$ gives the two upper bounds.
+
+For the Hamming conclusion use Goldreich--Tauber's group-testing theorem \cite[Construction~4.1 and Theorem~4.2]{goldtaub}. For a Latin operation its cancellativity tests pass identically. The remaining three tests each sample two variables uniformly and check all values of the third for associativity; with $O(1/\delta)$ samples in each direction they reject with probability greater than $2/3$ if the operation is more than $\delta$-far in normalized Hamming distance from a group on the same set. The union bound makes the rejection probability at most $K\beta/\delta$ for an absolute $K$ (absorbing integer roundings for $0<\delta\le1$). Taking $\delta=C\beta$ for sufficiently large absolute $C$ (depending only on the hidden sampling constant of the cited theorem) contradicts that soundness statement if $\Delta_{\rm grp}>\delta$. The cases $C\beta\ge1$ and $\beta=0$ are immediate. Undoing the normalization maps a group table to a group isotope and preserves entrywise Hamming distance. This proves \eqref{eq:hammingstability}.
+
+For the uniform quadrangle distribution choose independently uniform $p,p',q,q',s$ and solve for $t,t',s'$ by the first three corner equalities. Each of the eight cells is marginally uniform: the four original cells plainly are; conditional on $s$, the symbols $L(p,q)$ and $L(p,q')$ are individually uniform, so $(s,t)$ and $(s,t')$ are uniform. Conditional on $p,q,s$, the column $t$ is fixed and the uniform row $p'$ makes $s'$ uniform. Since $t'$ is determined by $p,q',s$, $s'$ is uniform also conditional on $p,q,q',s$, proving uniformity of $(s',t)$ and $(s',t')$ after averaging. Let $L'$ attain $\Delta_{\rm iso}(L)$ and use its exactly localizable channel $\mathcal D_{L'}$, fixed by the superchannel. A pair-test error is zero unless one of its two cells differs between $L$ and $L'$, and is at most $1/2$ otherwise. The union bound and uniform marginals give an expected error at most $\Delta_{\rm iso}(L)$ for each corner comparison. Taking the infimum and applying the distributional lower bound proves the last claim.
+\end{proof}
+The Hamming step uses a published group-testing theorem, not a new purely algebraic stability theorem or an explicit optimal value of $C$. The ordinary triple-average score controls ordinary associativity defects; no same-order Hamming repair bound from that weaker score alone is asserted. Gowers and Long \cite{gowerslong} discuss weaker average associativity assumptions and comparison to groups of potentially different orders. For the present application the slice formulation is essential to the cited same-order theorem. No claim is made that small Hamming distance forces small worst-case diamond error: the universal gap rules out such a conclusion for arbitrarily sparse non-group defects.
+
+\noindent\textbf{Finite witness.} For the square in Corollary~\ref{cor:latin}, the triple $(1,1,2)$ gives $(1*1)*2=2$ and $1*(1*2)=4$. Exact integer enumeration gives $51/125$ failed associativity triples, slice counts $(16,15,16)$ out of $25$ each, and $1176/3125$ failed quadrangles when a rectangle and the row of its matching upper-left cell are chosen uniformly. Its exact same-order group-isotopy Hamming distance is $8/25$ (exhaustive comparison with cyclic group isotopes, fixing the reference row and column group labels to zero without loss by translations). Consequently $E_{\rm quad}^*$ lies between $\frac{1176}{3125}\frac{3(2-\sqrt3)}{16}=0.01890649\ldots$ and $8/25=0.32$. These finite checks illustrate the scores; they do not certify the infinite-dimensional theorem.
+
+
+\section{Finite-error, repeated and catalytic observation}\label{sec:error}
+The exact interconvertibility in Corollary~\ref{cor:reverse} and Theorem~\ref{thm:latin} yields more than a single-use entropy identity. Write $d$ for the canonical meter rank of either matched observation, and $d_n=d^n$. For $R\ge1$ an integer, let $\epsilon_n^*(R)$ be the infimum of the half-diamond distance between $\mathcal M^{\otimes n}$ (including public flags and data) and its finite-round LOCC simulations from a single $\Phi_R$, without catalysts.
+\begin{theorem}[Exact finite-error frontier]\label{thm:error}
+\begin{equation}\label{eq:error}
+\boxed{\epsilon_n^*(R)=\max\{0,1-R/d^n\}.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Apply any simulator to the product witness for $n$ copies, followed by the fixed local branch-correction and discard channel that extracts $\Phi_{d_n}$ from the ideal output. Trace-distance contractivity bounds the distance from the extracted state to $\Phi_{d_n}$ by the half-diamond simulation error. Every fine pure branch obtained by LOCC from $\Phi_R$ and product inputs has Schmidt rank at most $R$, including after refining local discards. The resulting mixed state has Schmidt number at most $R$ \cite{terhal}. For a normalized pure coefficient matrix $B$ of rank at most $R$, $|\operatorname{Tr}B|\le\sqrt R\|B\|_F$ by the singular-value bound, so $|\langle\Phi_{d_n}|B\rangle|^2\le R/d_n$; convexity extends this to mixtures. The two-outcome test of the $\Phi_{d_n}$ projector lower-bounds trace distance by $1-R/d_n$.
+
+For $R\ge d_n$, deterministic LOCC converts $\Phi_R$ into $\Phi_{d_n}$ by pure-state majorization. For $R<d_n$, Alice samples an $R$-subset $S$ of $\{1,\dots,d_n\}$ uniformly and sends it to Bob (one finite LOCC message); they then locally embed $\Phi_R$ into $R^{-1/2}\sum_{i\in S}\ket{i,i}$, discarding the random label. The average state $\sigma$ has entries $1/d_n$ on the diagonal and $(R-1)/(d_n(d_n-1))$ off the diagonal in the correlated basis $\ket{i,i}$. Its eigenvalue on $\Phi_{d_n}$ is $R/d_n$ and its remaining eigenvalues are nonnegative with sum $1-R/d_n$. Hence $\tfrac12\|\sigma-\dyad{\Phi_{d_n}}\|_1=1-R/d_n$. Substitute this meter into the ideal simulation protocol for $n$ uses. For every input and reference, trace-distance contractivity bounds the output error by this resource distance, giving the matching diamond upper bound. The case $d_n=1$ is immediate.
+\end{proof}
+For $k$ Bell pairs, $R=2^k$. For fixed $0\le\epsilon<1$ the minimum $k$ is $\max\{0,\lceil n\log_2 d+\log_2(1-\epsilon)\rceil\}$. Any rate below $\log_2 d$ drives error exponentially to one; vanishing-error entanglement rate is $\log_2 d$. This is a strong converse in the specified maximally entangled rank-budget model, not a claim for arbitrary pure states constrained only by entropy in an approximate task.
+
+\begin{corollary}[Exact additivity and returned catalysts]
+For $n$ parallel matched observations of either class,
+\[
+\capw^{(n)}=\cape^{(n)}=\cost^{(n)}=n\log_2 d.
+\]
+An exactly returned finite shared catalyst (even mixed) cannot reduce the consumed pure-resource entanglement cost.
+\end{corollary}
+\begin{proof}
+Parallel group products are a single ordered product in the direct-power group; parallel Latin squares form a Latin square on the direct-power alphabets. Apply the respective capacity theorem, allowing correlations between copies within each laboratory. For catalysis, apply the simulator to the product witness and extract the pure $\Phi_{d_n}$. Exact return of the catalyst marginal $\kappa$ implies the joint extracted state is $\dyad{\Phi_{d_n}}\otimes\kappa$, by purity. Strong $\ef$ monotonicity and the pure-factor additivity identity give $\ef(\kappa)+E(\eta)\ge\ef(\kappa)+\log_2 d_n$ for any consumed pure meter $\eta$. If the catalyst is returned in branch-dependent states $\kappa_y$ with $\sum_y p_y\kappa_y=\kappa$, the same conclusion follows by convexity of $\ef$ after averaging (or directly from the returned marginal). The uncatalyzed protocol attains equality.
+\end{proof}
+Approximately returned catalysts, arbitrary entropy-constrained approximate resources and dimension-unbounded embezzlement are not covered.
+
+\section{Structural classification of efficient selective instruments}\label{sec:class}
+For a general, possibly non-diagonal, single-Kraus outcome $K$ on a bipartite input with fixed local bases, define the matched classical basis likelihood $\ell(a,b)=\|K\ket{a,b}\|^2$. The output local dimensions may differ from those of the input. For nonnegative vectors $x,z$, the classical branch has unnormalized mass $x_a^2z_b^2\ell(a,b)$; the quantum branch is $K(x\otimes z)$. Normalizations are immaterial. We ask for universal four-way equality between the three classical posterior quantities and pure output entanglement, requiring a nonzero quantum output whenever classical mass is positive. In the non-diagonal case equality of classical and coherent branch probabilities is not automatic.
+\begin{theorem}[Universal branchwise equality criterion]\label{thm:class}
+For a nonzero efficient outcome $K$, universal branchwise $C_{\mathrm W}=C_{\mathrm{GK}}=I=E$ on the above product inputs holds if and only if:
+\begin{enumerate}
+\item Each connected component of the likelihood support is a full rectangle $A_i\times B_i$, on which $\ell$ has rank one. Distinct components have disjoint projections on both input labs.
+\item On each rectangle, the restriction $K_i=K(\Pi_{A_i}\otimes\Pi_{B_i})$, with $\Pi$ the corresponding basis-subspace projector, sends every complex product vector to a product vector or zero. For nonnegative product inputs of positive classical mass its output is nonzero.
+\item If there are at least two rectangles, the local factor spans of the nonzero product basis-column images of different rectangles are orthogonal on both output labs.
+\item If there are at least two rectangles, for every nonnegative product input supported in rectangle $i$,
+\begin{equation}\label{eq:born}
+\|K_i(x\otimes z)\|^2=\sum_{a,b} x_a^2z_b^2\ell(a,b).
+\end{equation}
+\end{enumerate}
+If matching coherent and classical branch probabilities is required independently of the entropic equality, impose \eqref{eq:born} also for a single rectangle. The theorem applies outcome by outcome to an efficient instrument $\sum_y K_y^*K_y=I$.
+\end{theorem}
+\begin{proof}
+Uniform product input gives $C_{\mathrm{GK}}=I$ for the likelihood posterior. By Theorem~\ref{thm:saturation}, each support component is a product rectangle with rank-one likelihood, giving condition 1. Restrict inputs to a rectangle: the classical quantities vanish, so the normalized quantum output is product. Every two-by-two minor of the output coefficient matrix is a polynomial in the input-vector entries. Vanishing for all strictly positive real product inputs on that rectangle makes each polynomial identically zero, hence the product-preservation property holds over complex inputs as well. Nonvanishing on positive classical mass is part of the stated requirement.
+
+For necessity of 3 and 4, pick nonnegative product inputs in two distinct rectangles with classical masses $U,V>0$ and nonzero product outputs $v=\alpha u\otimes s$, $w=\beta u'\otimes s'$, where local factors are unit vectors and $\alpha,\beta>0$ (phases can be absorbed in factors). Since rectangles have disjoint projections, combining the inputs and scaling one local factor of the second input by $t>0$ produces output $v+tw$; all cross-rectangle columns vanish. The classical component weights are proportional to $U,t^2V$. Put
+\[
+\Delta=(1-|\langle u,u'\rangle|^2)(1-|\langle s,s'\rangle|^2).
+\]
+In the two local spans, the squared determinant of the coefficient matrix gives the product of the two reduced-density eigenvalues of the normalized output:
+\[
+\lambda_1\lambda_2=\frac{t^2\alpha^2\beta^2\Delta}{\|v+tw\|^4}.
+\]
+If $\Delta=0$, the output is product, contradicting positive common-part entropy. Otherwise the smaller eigenvalue divided by $t^2$ tends to $\beta^2\Delta/\alpha^2$ as $t\downarrow0$. For any $c>0$, $h_2(ct^2+o(t^2))/(t^2\log_2(1/t^2))\to c$. Equating output entropy with the entropy of the normalized classical weights therefore gives $\beta^2\Delta/\alpha^2=V/U$. Reversing the roles gives $\alpha^2\Delta/\beta^2=U/V$. Multiplying yields $\Delta=1$, forcing both local overlaps to vanish. Applying this to basis columns proves 3. The same identities imply $\beta^2/\alpha^2=V/U$; choose the second input to be a basis pair, for which $\beta^2=V$ by definition. This proves \eqref{eq:born} for all positive-mass inputs in every rectangle (zero mass gives a zero input on the rectangle). The argument uses no prior assumption of probability matching. If only one rectangle exists, there is no such two-component comparison, and no norm equality is forced by the zero entropies.
+
+For sufficiency, restrict a product input to each surviving rectangle. Its classical conditional laws are product, and the common-part entropy is the entropy of the normalized rectangle masses. Its quantum output is a sum of product images, mutually orthogonal on each lab by 3; 4 identifies their squared Schmidt weights with those same masses. Thus all four quantities coincide. In the single-rectangle case all four are zero. This includes degenerate priors by omitting zero masses.
+\end{proof}
+For an efficient diagonal outcome $K=\operatorname{diag}(A_y)$ the criterion reduces to each connected support block of the complex amplitude matrix $A_y$ having matrix rank one. Equivalently, a uniform product input alone tests universal branchwise equality in this diagonal class: it sees every block and its full Schmidt rank. Restricting rows and columns for degenerate priors preserves the rank-one rectangles. For general efficient outcomes the theorem uses a finite support and polynomial criterion: rank-one likelihood minors, coefficient-wise vanishing of output two-by-two minors, pairwise orthogonality of factor spans, and equality of real norm polynomials when required. In the single-rectangle case without probability matching the nonvanishing condition must still be checked. With matched Born probabilities it is automatic. No theorem about general multi-Kraus mixed outputs is claimed.
+
+\paragraph{Why local isometries alone are insufficient.} A SWAP with one outcome preserves product inputs, has constant likelihood and satisfies the equality, but is not a product of local isometries. A nonzero-entanglement example is a parity projector on active bits followed by SWAP of both laboratories, each also possessing a private bit. The likelihood posterior remains a disjoint union of product rectangles; SWAP preserves entanglement but maps different Bob private basis labels into different Alice output labels even for fixed Alice input, contradicting a local-isometry-times-diagonal representation. Such maps satisfy the criterion above, without implying a low LOCC implementation cost.
+
+\paragraph{Structural versus scalar equality.} Even the three scalar operational capacities may coincide without saturability. For the covariant noise of Theorem~\ref{thm:cov}, take the doubly symmetric binary law $\nu(0,0)=\nu(1,1)=3/8$, $\nu(0,1)=\nu(1,0)=1/8$. Its known Wyner cost is $1+h_2(1/4)-2h_2((1-1/\sqrt2)/2)$ \cite{wyner}. The positive square-root meter has entropy $h_2(1/2+\sqrt3/4)$, strictly below the Wyner cost: $h_2(1/2+\sqrt3/4)<h_2(1/12)<1/2$, whereas $(1-1/\sqrt2)/2<3/20$, $h_2(1/4)>3/4$ and $h_2(3/20)<5/8$ imply $C_{\mathrm W}(\nu)>1/2$. The entropy inequalities follow from integer comparisons $12^{12}<2^6 11^{11}$, $4^4>2^3 3^3$ and $20^{40}<2^{25}3^6 17^{34}$. Reversing the phase of one diagonal amplitude gives two equal Schmidt weights and entropy one. The Wyner cost is strictly below one because the fair binary common-cause construction with independent local flips of rate $(1-1/\sqrt2)/2$ has $H(U\mid A,B)>0$ and hence mutual information strictly below one. By continuity a phase gives $E(\psi)=C_{\mathrm W}(\nu)$, hence operational triple equality by Theorem~\ref{thm:cov}; the support is connected and the law is not product, so the four-way equality fails. This distinction prevents the structural criterion from being misread as a classification of accidental scalar equalities.
+
+\section{Nonabelian multiblock observation capacity}\label{sec:multi}
+For $m\ge2$ finite group image subgroups $H_i$ in a common group, observe the ordered product $Y=T_1\cdots T_m$, where $T_i=h_i(X_i)$. The cancellation proof of Lemma~\ref{lem:prod} still holds for a product prior: fix all images except one, and cancel the fixed prefix and suffix, so the free image must be constant in each product component. Conditional on the whole image tuple the prior factors. Theorem~\ref{thm:roof} therefore gives
+\begin{equation}\label{eq:multi}
+\capw=\max_{T_i\ \mathrm{independent},\ T_i\in H_i}H(T_1,\ldots,T_m\mid Y).
+\end{equation}
+Every image distribution lifts to an input law; compactness gives a maximum. This is at most the logarithm of the largest ordered-product fiber.
+\begin{theorem}[Double-coset reduction and three-block equality]\label{thm:multi}
+Let $m\ge3$, $A=H_1$, $C=H_m$, $T_{\rm mid}=(T_2,\ldots,T_{m-1})$, $W=T_2\cdots T_{m-1}$ and $Z=AWC$ the double-coset label. Then
+\begin{equation}\label{eq:doublecoset}
+\capw=\max_{T_{\rm mid}\ \mathrm{independent}}\left[\sum_{i=2}^{m-1}H(T_i)-H(Z)+\E\log_2|A\cap WCW^{-1}|\right].
+\end{equation}
+For three blocks, writing $B=H_2$ and $F_y=\{(a,b,c):abc=y\}$,
+\[\boxed{\capw=\log_2\max_{y\in ABC}|F_y|.}\]
+\end{theorem}
+\begin{proof}
+Conditional entropy is concave in the joint law, hence separately in each marginal for product priors. Left translation of the first image and right translation of the last relabel both the tuple and output, preserving conditional entropy. Averaging each marginal over these translations gives uniform endpoint marginals without decreasing the objective. Given the middle tuple, the output is uniform on $AWC$: each element of this coset has exactly $d_W=|A\cap WCW^{-1}|$ endpoint preimages. The output determines $Z$, and the conditional output law depends only on $Z$, so $T_{\rm mid}\to Z\to Y$ is a Markov chain and $H(T_{\rm mid}|Y)=H(T_{\rm mid}|Z)$. Given the middle tuple and $Y$, the endpoints are uniform on $d_W$ pairs. The entropy chain rule proves \eqref{eq:doublecoset}.
+
+For three blocks fix $y\in ABC$. The possible middle elements form $B_y=B\cap AyC$; each has $d_y=|A\cap yCy^{-1}|$ endpoint preimages, by conjugating the endpoint intersection through a representative factorization $y=a_0bc_0$. Thus $|F_y|=|B_y|d_y$. Choose a maximizing $y$ and independent uniform variables on $A,B_y,C$. Every output lies in $AyC$, throughout which $B_{y'}=B_y$ and $d_{y'}=d_y$. Every positive posterior is consequently uniform on a fiber of size $|F_y|$. This attains the general upper bound.
+\end{proof}
+\begin{corollary}[Exact four-block separation]\label{cor:four}
+In $S_3$, let $a=(23)$, $b=(12)$ and use the alternating subgroups $\langle a\rangle,\langle b\rangle,\langle a\rangle,\langle b\rangle$. The maximum fiber size is three, but the exact capacity is
+\begin{equation}\label{eq:fouropt}
+\capw=h_2(p_*)+\log_2(1+p_*)=1.46779170466093765\ldots<\log_2 3,
+\end{equation}
+where $p_*\in(1/4,1/2)$ is the unique interior zero there of
+\[
+\mathcal L(p)=(1-p)\ln(1-p)+(2p-1)\ln p-p\ln(1+p)+p\ln2.
+\]
+The maximizing prior uses uniform endpoints and both middle bits independent with probability $p_*=0.40717287909979262\ldots$ of their nonidentity elements.
+\end{corollary}
+\begin{proof}
+With endpoints uniform, the middle word is $b^j a^k$. The double cosets of $\langle a\rangle$ and $\langle b\rangle$ have sizes four and two. The smaller one occurs precisely for $j=k=1$, and its endpoint intersection size is two rather than one. These facts follow by direct multiplication of the six permutations. Thus \eqref{eq:doublecoset} becomes the maximum of
+\[
+f(p,q)=h_2(p)+h_2(q)-h_2(pq)+pq
+\]
+on the unit square. Enumerating the sixteen tuples gives four fibers of size three and two of size two. For fixed $q$, $f_{pp}=(q-1)/(\ln(2)p(1-p)(1-pq))\le0$ in the interior. At $p=1/4$, $\ln(2)f_p=\ln3-q\ln((4-q)/q)+q\ln2\ge\ln3-q\ln(2/q)\ge\ln3-2/e>0$ with endpoint limits. Hence no maximizing coordinate is below $1/4$. On this square $\phi(x)=h_2(e^{-x})$ is strictly concave since, with $p=e^{-x}$,
+\[
+\phi''(x)=\frac{p}{\ln2}\left[\ln\frac{1-p}{p}-\frac1{1-p}\right]<0
+\]
+(the bracket decreases in $p$ and is negative at $p=1/4$). Holding $pq$ fixed, strict concavity in logarithmic coordinates makes the optimum diagonal. Write $g(p)=f(p,p)$. Then $g'=2\mathcal L/\ln2$, and
+\begin{align*}
+\mathcal L'(p)&=\ln\frac{2p^2}{1-p^2}-\frac1{p(1+p)},\\
+\mathcal L''(p)&=\frac2p+\frac{2p}{1-p^2}+\frac{1+2p}{p^2(1+p)^2}>0.
+\end{align*}
+Here $\mathcal L(1/4)>0$, $\mathcal L(1/2)=\tfrac12\ln(2/3)<0$, and $\mathcal L(1^-)=0$. Strict convexity gives a unique zero in $(1/4,1/2)$, with positive sign before and negative sign afterward up to one (use monotonic secant slopes on the first interval and the chord to the endpoint on the second). This proves global optimality without a numerical sign assumption. Direct expansion gives $g(p)-h_2(p)-\log_2(1+p)=p\mathcal L(p)/\ln2$, proving \eqref{eq:fouropt}. The root characterization is exact; the accompanying rational logarithm checker also brackets $p_*$ between $0.40717287909979261$ and $0.40717287909979263$, and the capacity between $1.467791704660937$ and $1.467791704660939$. Strict inequality also follows because attaining $\log_2 3$ would require uniform posteriors on maximum fibers, each of which projects onto both bits in all four positions. Product support would then include all sixteen tuples, including the two smaller fibers, a contradiction.
+\end{proof}
+The variational invariant \eqref{eq:doublecoset} is exact for all finite ordered products; no closed cardinality formula is asserted for four or more blocks, and no equality with a multipartite quantum scalar is claimed.
+
+\section{General algebraic localization of product-basis partitions}\label{sec:coset}
+The preceding Latin-square results are quantitative specializations of a more general group-theoretic classification. Here $A,B$ are arbitrary nonempty finite alphabets, $\pi$ is a partition of $A\times B$, and $c\sim c'$ denotes membership in the same block. Write $S_{cc'}=\mathbf1_{c\sim c'}$ and $\mathcal D_\pi(E_{cc'})=S_{cc'}E_{cc'}$. Throughout this section localization concerns the \emph{unflagged surviving data channel}, not recovery of a public block label. Let $G=F(A)\times F(B)$, with free generators $x_a,y_b$, and set
+\[
+ g_{ab}=(x_a,y_b),\quad K_\pi=\langle g_{c'}^{-1}g_c:c\sim c'\rangle,
+ \quad W_\pi=\{g_{c'}^{-1}g_c:c\not\sim c'\}.
+\]
+Let $k(\pi)$ be the shortest length of a product of same-block generators and inverses that belongs to $W_\pi$, or $\infty$ if none exists. These lengths are in the indicated subgroup generating set, not the ambient free-group length.
+
+\begin{lemma}[Repair and moment representation]\label{lem:generalrepair}
+For any commuting-operator no-communication realization $\mathcal N$, the local repair in the proof of Theorem~\ref{thm:robust} fixes $\mathcal D_\pi$ and produces a Schur channel with matrix $M_{cc'}=\langle e_{c'},e_c\rangle$, where $e_{ab}=U_aV_b\xi$ for mutually commuting across-party unitary families and a unit vector $\xi$. Its half-diamond error is no greater than that of $\mathcal N$. In particular $|M_{cc'}-S_{cc'}|\le 2\epsilon$, where $\epsilon=\frac12\|\mathcal N-\mathcal D_\pi\|_\diamond$. The repair preserves finite-dimensional and spatial tensor-product realizability.
+\end{lemma}
+\begin{proof}
+The copying, local dilation, inverse copying and discard construction in Section~\ref{sec:robust} uses only the Schur form of the ideal channel, not the Latin property. The ideal action on each matrix unit is unchanged by this construction. The local controlled shifts give the unitaries stated there, acting on separate local registers and the shared resource. Contractivity under the wrapping superchannel proves the error bound, and testing $(\ket c+\ket{c'})/\sqrt2$ gives the two-cell estimate. In the spatial model a normal mixed resource can first be purified in Alice's laboratory, so the dilation can be taken with a unit resource vector. Only local finite data registers are required by the repair itself.
+\end{proof}
+
+\begin{theorem}[Exact localization classification]\label{thm:coset}
+The following criteria hold.
+\begin{enumerate}
+\item $\mathcal D_\pi$ is exactly commuting-operator localizable if and only if $K_\pi\cap W_\pi=\varnothing$.
+\item $\mathcal D_\pi$ is exactly finite-dimensional localizable if and only if there is a finite-index subgroup $K'\supseteq K_\pi$ with $K'\cap W_\pi=\varnothing$. Equivalently, $\pi$ is the fibre partition of $(a,b)\mapsto\alpha(a)\beta(b)J\in Q/J$, where $Q$ is finite, $J\le Q$, and the images of $\alpha,\beta$ commute across parties.
+\item Exact localization in a spatial tensor-product model with an arbitrary normal shared state is equivalent to exact finite-dimensional localization.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (1), Lemma~\ref{lem:generalrepair} gives a representation $\varphi:G\to\mathcal U(\mathcal H)$ with $e_c=\varphi(g_c)\xi$. In an exact realization same-block vectors coincide, and different-block vectors are orthogonal. The stabilizer of $\xi$ contains $K_\pi$ and excludes $W_\pi$. Conversely the quasi-regular representation on $\ell^2(G/K_\pi)$ with $\xi=\delta_{K_\pi}$ gives $e_c=\delta_{g_c K_\pi}$. The two free factors commute; their controlled left translations implement the required channel by discarding the environment. Equality of these cosets is precisely the prescribed equivalence relation.
+
+For the finite-index sufficiency in (2), use the same construction on $G/K'$. The finite-dimensional commuting algebras admit a direct-sum tensor decomposition: the algebra generated by Alice's operators acts as $\bigoplus_j M_{r_j}\otimes I_{s_j}$ and Bob's operators lie in its commutant $\bigoplus_j I_{r_j}\otimes M_{s_j}$. Embed this direct sum in $(\bigoplus_j\mathbb C^{r_j})\otimes(\bigoplus_j\mathbb C^{s_j})$ on the matching summands and extend the local operators by their block actions. This implements the same channel using finite shared entanglement. The finite permutation image of $G$ acting on $G/K'$ and the stabilizer of its base coset give $Q,J$; conversely any finite coset model gives a finite-index preimage of $J$ in $G$.
+
+For necessity, the following finite-ring argument also applies to a representation in which different-block vectors are merely unequal. For a finite-dimensional representation $\varphi$ and vector $\xi$, take the subring $R\subset\mathbb C$ generated over $\mathbb Z$ by all entries of generator matrices, their inverses, and the vector coordinates. It is a finitely generated domain. For each $w\in W_\pi$ choose a nonzero coordinate of $\varphi(w)\xi-\xi$; their product $r$ is nonzero (empty product one). The nonzero ring $R[1/r]$ has a maximal ideal with finite residue field: a field finitely generated as a ring over $\mathbb Z$ is finite, by the usual Zariski lemma for finitely generated rings. Thus a homomorphism $R\to\mathbb F$ to a finite field preserves all chosen nonzero coordinates. Reducing matrices and vector gives a finite group action; the inverse matrices still exist. The inverse image of the stabilizer of the reduced vector is finite index, contains $K_\pi$, and excludes $W_\pi$. This is a congruence-separation argument, not a claim that the original unitary representation has finite image.
+
+For (3), start from a purified spatial realization $e_{ab}=(U_a\otimes V_b)\xi$. A same-block difference fixes $\xi$, so each of its local unitary factors preserves the corresponding reduced density operator. Each therefore commutes with the finite-rank spectral projections onto complete positive Schmidt eigenspaces. Truncate $\xi$ to finitely many such eigenspaces on both sides. The normalized truncations converge to $\xi$ and every same-block difference fixes each truncation. For sufficiently large truncation all finitely many cross-block pairs remain unequal. On each side let $E$ denote its truncated Schmidt support, and choose a finite ambient subspace containing $E$ and all $U_a E$ (respectively all $V_b E$). Extend each isometry from $E$ onto its image to a unitary on that finite ambient space. All cell vectors on the truncation are unchanged, hence their equality/inequality pattern is unchanged. The finite-ring step just proved restores exact cross-block orthogonality by passing to a finite coset representation. The converse is immediate.
+\end{proof}
+
+\begin{theorem}[Word-length robustness]\label{thm:wordgap}
+For $k\ge1$ let $\theta_k\in(0,\pi/(k+1))$ be the unique solution of $\cos(k\theta_k)+\cos\theta_k=1$ and $c_k=(1-\cos\theta_k)/2$. Equivalently $T_k(r_k)+r_k=1$ with $r_k=\cos\theta_k$ and $T_k$ the Chebyshev polynomial. Every commuting-operator realization satisfies
+\[
+ \tfrac12\|\mathcal N-\mathcal D_\pi\|_\diamond\ge c_{k(\pi)},\qquad c_\infty=0.
+\]
+The constants decrease in $k$, and $k^2c_k\to\pi^2/16$. In particular $c_1=1/4$, $c_2=(5-\sqrt{17})/8$ and $c_3=c_*$ from Theorem~\ref{thm:robust}.
+\end{theorem}
+\begin{proof}
+On the realification of the environment, the angle $\arccos\operatorname{Re}\langle u,v\rangle$ is a unitary-invariant spherical metric. The two-cell bound implies angle at most $\arccos(1-2\epsilon)$ for each same-block generator acting on $\xi$ (and its inverse). If a cross-block word is a product of $k$ such generators, telescope its successive prefixes. The triangle inequality gives
+\[
+ \arccos(2\epsilon)\le k\arccos(1-2\epsilon)
+\]
+when $\epsilon<1/2$; larger errors are already sufficient. The defining cosine sum decreases strictly from two to zero on $[0,\pi/(k+1)]$, which proves the claimed bound by contradiction if $\epsilon<c_k$. At its root, $k\theta_k<\pi/2$ since $\cos(k\theta_k)=1-\cos\theta_k>0$ and $k\theta_k<\pi$. Thus $\theta_k\to0$ and $k\theta_k\to\pi/2$, giving the limit by $1-\cos\theta\sim\theta^2/2$. Evaluating the $(k+1)$ cosine sum at $\theta_k$ if $(k+1)\theta_k<\pi$ gives a strictly smaller value than one; if $\theta_k\ge\pi/(k+2)$ the next root is smaller directly. This proves monotonicity. The bounds persist under diamond-norm limits.
+\end{proof}
+For $k=1$, ambient free-word equality implies either the two row indices agree in each pair, or the ordered distinct row indices are identical; the same holds for column indices. Thus the only possible single-generator cross-block witness is a row- or column-coherence retained for one fixed value of the other party's input but erased for another. Conversely such a witness is exactly a signalling marginal, since tracing out the other party retains only matrix units with equal indices there. Hence $k=1$ iff the channel signals. For the two-by-two partition retaining just the pair $(0,0),(1,0)$, a local simulator dephases Bob fully and retains Alice's coherence with multiplier $1/2$. The difference is a direct sum over Bob's classical label of signed $1/2$ times the qubit off-diagonal projection. The projection has diamond norm one (it equals half the difference of the identity and Pauli-$Z$ channels). Pinching in Bob's basis is contractive, so its half-diamond error is $1/4$, attaining the bound. For Latin squares a failed quadrangle gives a three-generator witness: using the notation of Section~\ref{sec:robust}, the three same-block differences telescope after separating the commuting free factors. Equivalently the exact same-block identities force the three-link path endpoints to coincide in the quasi-regular representation. More explicitly, with corners as there, the cross difference $(g_{s't'})^{-1}g_{p'q'}$ equals $(g_{s't})^{-1}g_{p'q}\,(g_{pq})^{-1}g_{st}\,(g_{st'})^{-1}g_{pq'}$ with the order of factors fixed by cancellation in each free group. The stronger uniform $17/256$ and instance-dependent bounds of Section~\ref{sec:robust} are retained; the word estimate alone is not globally optimal.
+
+\subsection{From group presentations to measurement partitions}
+\begin{lemma}[Effective partial-partition encoding]\label{lem:encode}
+Given a finite group presentation, one can effectively construct finite alphabets and prescribed cell identifications whose generated subgroup, in normalized free coordinates, is the fibre product $\{(u,v):q(u)=q(v)\}$ of a finite-rank free presentation quotient $q:F\twoheadrightarrow Q$ of the presented group. The construction does not require solving the word problem or computing the full product partition.
+\end{lemma}
+\begin{proof}
+By adding finitely many inverse labels and prefix-product labels, replace each relator with multiplication relations $ab=c$ with $a,b,c$ labels from a common alphabet containing $e$ for the identity. This is a Tietze transformation: introduce each new label with its defining relation, and replace the original relators by equalities of the last prefix to $e$. Normalize cell representatives by left multiplying all $g_c$ by $g_{ee}^{-1}$, which leaves their pairwise differences unchanged. The elements $x_e^{-1}x_a$ for $a\ne e$ freely generate a free factor (a change of free basis); likewise for Bob. Identify these free factors with two copies of $F$ on the nonidentity labels, with Alice's normalized generator $a$ and Bob's normalized generator $b^{-1}$. The cell representatives are now $(a,b^{-1})$ with $e=1$.
+
+Prescribe $(a,e)\sim(e,a)$ for every label, yielding $(a,a)$ and hence the diagonal subgroup. For every multiplication relation $ab=c$ prescribe $(a,b)\sim(c,e)$, yielding $(c^{-1}a,b^{-1})$. Multiplication on the right by $(b,b)$ yields $(c^{-1}ab,1)$. Conjugation by diagonal elements gives the full normal closure $N=\ker q$ in the first factor. The diagonal together with $N\times1$ generates the fibre product; all prescribed differences lie in it. Taking the equivalence closure of the prescribed identifications adds no generators outside it, since differences telescope within equivalence chains. This proves the assertion. The actual product partition $q(a)q(b)=q(c)q(d)$, if available, also generates exactly this fibre product, because all its differences lie in it and it contains all the prescribed pairs.
+\end{proof}
+
+\begin{theorem}[A finite measurement separating exact spatial and commuting localization]\label{thm:bs}
+There is a nonsignalling product-basis partition on $6\times6$ cells, with 21 blocks, whose channel is exactly commuting-operator localizable but not exactly spatial localizable. It belongs to the diamond-norm closure of finite-dimensional localizable channels.
+\end{theorem}
+\begin{proof}
+Use the group $Q=\langle a,t\mid ta^2t^{-1}=a^3\rangle$ and the labels $e,a,t,p=a^2,q=a^3,u=tat^{-1}$. Partition by equality of ordered products in $Q$. In this order the block labels are
+\[
+\begin{pmatrix}
+0&1&2&3&4&5\\1&3&6&4&7&8\\2&9&10&11&12&13\\3&4&14&7&15&16\\4&7&11&15&17&18\\5&19&9&20&18&4
+\end{pmatrix}.
+\]
+The accompanying exact checker verifies all pairwise equalities by Britton reduction for the HNN extension of $\mathbb Z$: cancel adjacent inverse stable letters when their intervening exponent is divisible by two for $ta^{2m}t^{-1}$ or by three for $t^{-1}a^{3m}t$, replacing the exponent by $3m$ or $2m$ respectively. A nonempty reduced stable-letter sequence cannot be trivial by Britton's lemma. In particular $ua\ne au$ (the difference has reduced stable-letter sequence $t,t^{-1},t,t^{-1}$ and intervening exponents $1,1,-1$). Each row and column is injective by cancellation, so the channel is nonsignalling.
+
+Left and right multiplication on $\ell^2(Q)$ commute and send $\delta_e$ to $\delta_{xy}$ for cell $(x,y)$, implementing the channel. To rule out finite localization, observe that the cell equalities include the diagonal relations, $aa=p$, $pa=q$, $tp=qt$ and $ut=ta$. After the normalization in Lemma~\ref{lem:encode}, the last two relations, of form $ab=cd$, give $(c^{-1}ab d^{-1},1)$ by multiplying the difference $(c^{-1}a,db^{-1})$ by $(bd^{-1},bd^{-1})$. These relations present exactly $Q$ after eliminating $p,q,u$. Hence the subgroup of the normalized product is its fibre product. Any finite-index separator restricts to a finite-index subgroup there. Its normal core contains $\ker(q_F)\times\ker(q_F)$, where $q_F:F\to Q$ is the normalized presentation quotient: this kernel is normal and already contained in the fibre product. The induced finite quotient of the normalized product therefore factors through $Q\times Q$.
+
+In every finite quotient of $Q$, if $n$ is the order of the image of $a$, the relation forces $n/\gcd(n,2)=n/\gcd(n,3)$; thus $n$ is coprime to six. The cyclic subgroups generated by $a^2$ and $a^3$ then both equal $\langle a\rangle$. Conjugation by $t$ preserves that subgroup, and $ua=au$ in the finite quotient. Consequently the cross difference for $(u,a),(a,u)$ belongs to the fibre product modulo the normal core of any alleged finite-index separator: its two coordinates become equal after passing to any common finite quotient of $Q$ through which both factor images factor. That common quotient is obtained by intersecting the two finite-index normal kernels. The separator contains the diagonal, so it cannot exclude this cross difference, a contradiction. Theorem~\ref{thm:coset} rules out every exact normal spatial realization as well.
+
+For the closure assertion, $BS(2,3)$ is sofic by the HNN extension theorem over monotileably amenable subgroups \cite{collinsdykema} applied to $\mathbb Z$ and its cyclic subgroups. On any finite set containing the labels, their products and pairwise differences, sofic approximations give permutation matrices $P_x$ with normalized Hilbert--Schmidt multiplicative errors tending to zero and normalized traces of nonidentity elements tending to zero. On the maximally entangled vector of matching dimension use Alice's controlled $P_x$ and Bob's controlled $P_y^{\mathsf T}$. Their cell vector is the normalized vectorization of $P_xP_y$. Gram entries converge to $\mathbf1_{xy=x'y'}$. Since there are only 36 cells, entrywise convergence implies diamond convergence (for example bound each matrix-unit Schur map separately). This is not a separation from approximate spatial realizations.
+\end{proof}
+
+\begin{theorem}[Undecidability of exact localization]\label{thm:undecidable}
+No algorithm decides exact commuting-operator localization from a finite product-basis partition table. Nor does any algorithm decide exact finite-dimensional (equivalently normal spatial) localization. These claims are finite-query reductions, not assertions about a fixed alphabet size or a fixed error promise.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:encode} to a finite presentation, adjoining a label for a word $w$ and its defining multiplication relations. Enumerate all finitely many equivalence relations on the cells extending the prescribed identifications and separating $(w,e)$ from $(e,e)$, where $w$ denotes the new label. This enumeration is effective without knowing the word problem. If the word is nonidentity in $Q$, its actual product partition is one such completion and is commuting localizable by left/right translation. If it is identity, its cross difference lies in the prescribed fibre product and hence in every completion's subgroup. No such completion is commuting localizable by Theorem~\ref{thm:coset}. A decision procedure would thus decide the Novikov--Boone word problem \cite{poonen}.
+
+For finite localization, such a completion exists iff $w$ survives in a finite quotient of $Q$. One direction uses the product partition of that finite quotient. In the other, restrict a finite-index separator to the normalized product, and take its normal core as in Theorem~\ref{thm:bs}; the resulting quotient factors through $Q\times Q$. If $w$ dies in every finite quotient of $Q$, its first-factor image is trivial, contradicting separation. Testing each of the finitely many presentation generators in this manner decides whether $Q$ has any nontrivial finite quotient, contrary to Bridson--Wilton \cite{bridsonwilton}. The spatial equivalence follows from Theorem~\ref{thm:coset}.
+\end{proof}
+\begin{corollary}[No computable uniform witness-length bound]
+There is no computable function of $|A|,|B|$ bounding $k(\pi)$ on all partitions with $k(\pi)<\infty$.
+\end{corollary}
+\begin{proof}
+With such a bound, enumerate subgroup-generator products up to that length and compare reduced free words against the finite cross-block list. This decides the first problem of Theorem~\ref{thm:undecidable}.
+\end{proof}
+
+\subsection{A convergent Gram-certificate hierarchy}\label{sec:hierarchy}
+The finite Latin-square certificates motivate a general moment method. For $h\in G$ let $f(h)=\langle\xi,\varphi(h)\xi\rangle$ with the inner product linear in the second variable. The exact commuting Schur matrices are restrictions of normalized positive-definite functions on $G$ to $g_{c'}^{-1}g_c$ (use the transpose if indexing the Gram matrix by its first argument). Conversely such a function yields a unitary representation by the elementary GNS construction. Complex conjugation and averaging allow real symmetric Schur matrices without increasing error, since the target is real and conjugation of the entire channel preserves diamond norm.
+
+\begin{theorem}[Full-channel convergent semidefinite relaxation]\label{thm:hierarchy}
+Let $B_n$ be the ambient word ball in $G$ containing all cell representatives, for increasing integer radii $n\ge2$. Introduce a real function $f$ on $B_n^{-1}B_n$ with $f(1)=1$ and $[f(u^{-1}v)]_{u,v\in B_n}\succeq0$ symmetric. Use reduced free-word pairs to identify equal arguments. Set $M_{cc'}=f(g_{c'}^{-1}g_c)$ and $D=S-M$. Minimize $t$ subject also to
+\[
+ P\succeq0,\qquad P-D\succeq0,\qquad P_{cc}\le t\quad\text{for all }c.
+\]
+The resulting real SDP values are nondecreasing and converge to the exact commuting-operator localization error $\inf_{\mathcal N}\frac12\|\mathcal N-\mathcal D_\pi\|_\diamond$. Each feasible physical Schur matrix admits the optimal full-channel certificate of this form. The limit is zero exactly in the case of Theorem~\ref{thm:coset}(1).
+\end{theorem}
+\begin{proof}
+For a real symmetric zero-diagonal $D$, the half-diamond norm of its Schur multiplier is
+\[
+ h(D)=\max_{p\in\Delta}\tfrac12\|\operatorname{diag}(\sqrt p)D\operatorname{diag}(\sqrt p)\|_1.
+\]
+Indeed the diamond distance of two channels maximizes output trace distance on a pure state with reference. Write the vector as $\sum_c\ket c\ket{v_c}$ and put $p_c=\|v_c\|^2$. The vectors $\ket c\ket{v_c}/\sqrt{p_c}$ for positive $p_c$ are orthonormal, so the output difference is isometric to the displayed matrix; every $p$ is attained even without a reference. Zero weights are omitted. The same formula holds for any such $D$ here since $S,M$ are correlation matrices.
+
+The minimum $t$ over the displayed constraints for fixed $D$ equals $h(D)$. For sufficiency, split the map into positive Schur maps with matrices $P$ and $P-D$; their diagonal entries coincide, so the triangle bound is $2t$. For necessity, consider the SDP minimizing $t$ with $P\succeq0,P-D\succeq0,P_{cc}\le t$. It has strict feasibility by taking a sufficiently large scalar matrix and larger $t$. Its dual is $\max\operatorname{Tr}(DX)$ over $p\in\Delta$ and $0\preceq X\preceq\operatorname{diag}(p)$, by the Lagrange multipliers of the two matrix inequalities and the diagonal constraints. Write $X=\operatorname{diag}(\sqrt p)Y\operatorname{diag}(\sqrt p)$ with $0\preceq Y\preceq I$ on the positive support of $p$. The maximum over $Y$ is the trace of the positive part, equal to half the trace norm since the diagonal of $D$ is zero. Strong SDP duality therefore gives precisely $h(D)$, including singular $p$. The primal minimum is attained: bounded $t$ bounds the entries of positive $P$ by Cauchy--Schwarz.
+
+The group moment constraints hold for every repaired physical realization; conversely the GNS construction for a global positive-definite function gives a commuting realization by controlled unitaries of its two commuting free factors. The finite SDP feasible sets project into those at smaller radii, and their objectives are bounded above by the physical optimum. All moment entries have magnitude at most one (two-by-two principal minors). Select minimizers and extract a diagonal subsequence on the countable group, and a convergent subsequence for $P,t$. Every finite positivity and equality constraint survives the limit. The limiting function is positive definite because any finite set of group elements eventually lies in the word ball. Its real GNS representation gives the desired Schur channel with error at most the limiting $t$. This proves convergence and attainment in the commuting model. The zero characterization is then Theorem~\ref{thm:coset}. No computable uniform convergence rate is asserted; in particular an effective procedure deciding whether the limit is zero would contradict Theorem~\ref{thm:undecidable}.
+\end{proof}
+This hierarchy is a moment/PSD method, not a claim of a new general noncommutative optimization framework. Its specialization to partition channels makes the exact group relations and the full half-diamond objective explicit. The certificates of Section~\ref{sec:robust} use selected finite Gram constraints and physical constructions instead of solving large moment relaxations. An SDP relaxation alone does not certify a finite-dimensional upper witness; an explicit realization is needed. Neither a sharp global physical rigidity constant nor a separation from the closure of spatial channels is established here.
+
+\section{Priority and scope}
+Antecedents include conditional Wyner information \cite{graczyk}, saturable distributions and coherent encodings \cite{prabhakaran,chitambar}, convex-roof monotonicity \cite{vidal}, group-structured entanglement \cite{hamma}, nonlocal measurement costs \cite{measurement}, amortized channel entanglement \cite{kaur}, dynamical quantum resources \cite{dynamical}, and resource-seizable channels \cite{wilde,bauml}. The contribution is the exact joint identification of independently optimized classical and quantum quantities, and the structural and operational boundaries proved above. Neither conditioning-induced dependence, pure-state common-part criteria, resource-seizability, nor entanglement-generation lower bounds on implementation cost are claimed as new. The Schmidt-number overlap bound used in Theorem~\ref{thm:error} is established \cite{terhal}; our frontier is its exact application with matching simulation and extraction maps. Coherent communication provides the mechanism of the Latin-square simulation \cite{harrow}.
+
+For localization, Beckman--Gottesman--Nielsen--Preskill \cite{beckman}, Theorem 6, established a projective-group obstruction for complete rank-one measurement superoperators in maximally entangled bases. Recent work \cite{pauwels,akibue} studies entanglement-limited measurement localization and ideal rank-one measurements. Theorem~\ref{thm:local} concerns a different, rank-$d$ degenerate computational-basis partition, and uses a related multiplicative-closure mechanism; its claim is exact group-isotopy rigidity for this class, coupled to the classical--quantum capacity equality. We do not claim to settle those authors' rank-one classification problems. The abstract and publication record of \cite{akibue} were checked; its complete text and citation chain were not audited. A targeted search has not located the complete combined statements; global priority and significance remain provisional. Theorem~\ref{thm:robust} uses a Schur-preserving local superchannel, a three-link quadrangle witness and an incidence-graph Gram certificate in the commuting model of Hoban--Sainz \cite{hoban}. The quadrangle condition itself is classical \cite[Sec.~2.4]{deneskeedwell}\cite{gowerslong}; the new step is its quantitative operational realization. The finite Gram inequality is a standard positive-semidefinite duality argument; its use with the regular incidence obstruction and the full-incidence spectral channel witness is the proposed contribution. Theorem~\ref{thm:stability} explicitly imports the same-order group-testing result of Goldreich--Tauber \cite{goldtaub}, rather than claiming a new classical group-stability theorem. A targeted December 4, 2026 search did not establish comprehensive priority clearance for the combined channel results.
+
+The group-theoretic classification in Section~\ref{sec:coset} uses the quasi-regular representation, a finite-ring congruence argument, Tietze transformations, and classical undecidability theorems, rather than claiming novelty for those methods. Its proposed contribution is their application to exact product-basis partition localization, including the spatial compression and explicit separation. The moment hierarchy uses standard GNS and semidefinite duality. The full priority landscape for these extensions has not been cleared. The general efficient-instrument theorem addresses the fixed-basis, single-Kraus, positive-square-root pure-input model, not arbitrary multi-Kraus coarse outcomes. The finite-error formula uses maximally entangled rank budgets, and the catalytic theorem requires exact catalyst return. Theorem~\ref{thm:robust} bounds approximate no-communication localization of Latin-square data channels, not approximate localization of arbitrary measurements or outcome-only POVMs; its constant need not be optimal. Multiblock capacity is classical; a single bipartite entropy is not identified with multivariate Wyner information. No unrestricted certificate--information duality or query-complexity consequence is inferred.
+
+\section{Data, code and proof status}
+The written proofs use entropy concavity and additivity, Holevo data processing, convex-roof monotonicity and the cited group-testing theorem; the specific operational identities and the finite Gram certificates are derived above. The accompanying \texttt{check\_observation\_capacity\_v6.py} is a dependency-free exact arithmetic replay of the Latin-square counts, Gram certificate determinants and the numerical root brackets. It also checks the earlier order-five upper-witness matrix identities and the incidence-pattern extension on small regular bipartite graphs. The dependency-free v6.1 checker verifies the full-incidence characteristic polynomial and the fixed rational positive-definite certificate for the sharper finite-resource upper bound. These finite tests are not proofs of the general entropy or operator statements. Earlier arithmetic replays and source checkpoints are preserved in the accompanying provenance record, rather than presented as new tests. The accompanying \texttt{check\_coset\_localization\_bs23.py} verifies the 36-cell partition by exact Britton reduction. A separate Lean source package is under development; this manuscript is not yet end-to-end kernel certified. Global priority clearance and independent human review remain outstanding.
+
+\paragraph{Disclosure.} Research directed by Devin J. Wright. Manuscript and formalization development are AI-assisted. Two favorable AI reviews of v5, supplied by the research lead, reported no mathematical errors and independently reproduced finite counts; their scope and editorial requests are incorporated here. A subsequent AI review supplied by the research lead checked the uniform incidence certificates, strengthened average estimate, full-incidence lower bound and earlier upper witness in v6.1. The reviewer did not have the rational matrix for the sharper upper witness; its exact checker has been rerun author-side. Claude originated the general subgroup and finite-index classification and word-length robustness framework; the presentation encoding, exact spatial compression, explicit separation, undecidability reductions and moment hierarchy are subsequent author-side developments requiring independent review. This is a review draft, not a claim of journal acceptance or certified worldwide priority.
+
+\begin{thebibliography}{99}
+\bibitem{wyner} A. D. Wyner, The common information of two dependent random variables, \emph{IEEE Trans. Inf. Theory} 21 (1975), 163--179. \href{https://doi.org/10.1109/TIT.1975.1055346}{doi:10.1109/TIT.1975.1055346}.
+\bibitem{graczyk} R. Graczyk, A. Lapidoth, M. Wigger, Conditional and relevant common information, \emph{Information and Inference} 11 (2022). \href{https://doi.org/10.1093/imaiai/iaab021}{doi:10.1093/imaiai/iaab021}.
+\bibitem{gk} P. G\'acs, J. K\"orner, Common information is far less than mutual information, \emph{Problems of Control and Information Theory} 2 (1973), 149--162.
+\bibitem{lindblad} G. Lindblad, Completely positive maps and entropy inequalities, \emph{Commun. Math. Phys.} 40 (1975), 147--151. \href{https://doi.org/10.1007/BF01609396}{doi:10.1007/BF01609396}.
+\bibitem{holevo} A. S. Holevo, Bounds for the quantity of information transmitted by a quantum communication channel, \emph{Problems of Information Transmission} 9 (1973), 177--183.
+\bibitem{vidal} G. Vidal, Entanglement monotones, \emph{J. Mod. Opt.} 47 (2000), 355--376. \href{https://arxiv.org/abs/quant-ph/9807077}{arXiv:quant-ph/9807077}.
+\bibitem{measurement} S. Bandyopadhyay, G. Brassard, S. Kimmel, W. K. Wootters, Entanglement cost of nonlocal measurements, \emph{Phys. Rev. A} 80 (2009), 012313. \href{https://doi.org/10.1103/PhysRevA.80.012313}{doi:10.1103/PhysRevA.80.012313}.
+\bibitem{hamma} A. Hamma, R. Ionicioiu, P. Zanardi, Quantum entanglement in states generated by bilocal group algebras, \emph{Phys. Rev. A} 72 (2005), 012324. \href{https://doi.org/10.1103/PhysRevA.72.012324}{doi:10.1103/PhysRevA.72.012324}.
+\bibitem{dynamical} G. Gour, A. Winter, How to quantify a dynamical quantum resource, \href{https://doi.org/10.1103/PhysRevLett.123.150401}{Phys. Rev. Lett. 123 (2019), 150401}.
+\bibitem{separable} V. Gheorghiu, R. B. Griffiths, Separable operations on pure states, \emph{Phys. Rev. A} 78 (2008), 020304(R). \href{https://doi.org/10.1103/PhysRevA.78.020304}{doi:10.1103/PhysRevA.78.020304}.
+\bibitem{prabhakaran} V. M. Prabhakaran and M. M. Prabhakaran, Assisted common information with an application to secure two-party sampling, \emph{IEEE Trans. Inf. Theory} 60 (2014). \href{https://doi.org/10.1109/TIT.2014.2316011}{doi:10.1109/TIT.2014.2316011}.
+\bibitem{chitambar} E. Chitambar, B. Fortescue, M.-H. Hsieh, The conditional common information in classical and quantum secret key distillation, \emph{IEEE Trans. Inf. Theory} 64 (2018). \href{https://ieeexplore.ieee.org/document/8400569/}{IEEE record 8400569}.
+\bibitem{kaur} E. Kaur, M. M. Wilde, Amortized entanglement of a quantum channel and approximately teleportation-simulable channels, \emph{J. Phys. A: Math. Theor.} (2018). \href{https://arxiv.org/abs/1707.07721}{arXiv:1707.07721}.
+\bibitem{wilde} M. M. Wilde, Entanglement cost and quantum channel simulation, \emph{Phys. Rev. A} 98 (2018), 042338. \href{https://doi.org/10.1103/PhysRevA.98.042338}{doi:10.1103/PhysRevA.98.042338}.
+\bibitem{bauml} S. B\"auml, S. Das, X. Wang, M. M. Wilde, Resource theory of entanglement for bipartite quantum channels (2019), \href{https://arxiv.org/abs/1907.04181}{arXiv:1907.04181}.
+\bibitem{jonathan} D. Jonathan, M. B. Plenio, Minimal conditions for local pure-state entanglement manipulation, \emph{Phys. Rev. Lett.} 83 (1999), 1455--1458. \href{https://doi.org/10.1103/PhysRevLett.83.1455}{doi:10.1103/PhysRevLett.83.1455}; erratum 84 (2000), 4781.
+\bibitem{terhal} B. M. Terhal, P. Horodecki, Schmidt number for density matrices, \emph{Phys. Rev. A} 61 (2000), 040301(R). \href{https://doi.org/10.1103/PhysRevA.61.040301}{doi:10.1103/PhysRevA.61.040301}.
+\bibitem{harrow} A. W. Harrow, Coherent communication of classical messages, \emph{Phys. Rev. Lett.} 92 (2004), 097902. \href{https://doi.org/10.1103/PhysRevLett.92.097902}{doi:10.1103/PhysRevLett.92.097902}.
+\bibitem{beckman} D. Beckman, D. Gottesman, M. A. Nielsen, J. Preskill, Causal and localizable quantum operations, \emph{Phys. Rev. A} 64 (2001), 052309. \href{https://doi.org/10.1103/PhysRevA.64.052309}{doi:10.1103/PhysRevA.64.052309}.
+\bibitem{pauwels} J. Pauwels, A. Pozas-Kerstjens, F. Del Santo, N. Gisin, Classification of joint quantum measurements based on entanglement cost of localization, \emph{Phys. Rev. X} 15 (2025), 021013. \href{https://doi.org/10.1103/PhysRevX.15.021013}{doi:10.1103/PhysRevX.15.021013}.
+\bibitem{akibue} S. Akibue, J. Miyazaki, Localization of joint quantum measurements on $\mathbb C^d\otimes\mathbb C^d$ by entangled resources with Schmidt number at most $d$, \emph{Phys. Rev. A} 113 (2026), 052430. \href{https://arxiv.org/abs/2601.02660}{arXiv:2601.02660}.
+\bibitem{gisin2024} N. Gisin, F. Del Santo, Towards a measurement theory in QFT: ``Impossible'' quantum measurements are possible but not ideal, \emph{Quantum} 8 (2024), 1267. \href{https://doi.org/10.22331/q-2024-02-27-1267}{doi:10.22331/q-2024-02-27-1267}.
+\bibitem{hoban} M. J. Hoban and A. B. Sainz, A channel-based framework for steering, non-locality and beyond, \emph{New J. Phys.} 20 (2018), 053048. \href{https://doi.org/10.1088/1367-2630/aabea8}{doi:10.1088/1367-2630/aabea8}.
+\bibitem{gowerslong} W. T. Gowers and J. Long, Partial associativity and rough approximate groups, \emph{Geom. Funct. Anal.} 30 (2020), 1583--1647. \href{https://doi.org/10.1007/s00039-020-00553-1}{doi:10.1007/s00039-020-00553-1}.
+\bibitem{deneskeedwell} A. D. Keedwell and J. D\'enes, \emph{Latin Squares and Their Applications}, 2nd ed., Elsevier, 2015, Sec.~2.4. ISBN 978-0-444-63555-6.
+\bibitem{goldtaub} O. Goldreich and L. Tauber, On testing group properties, in \emph{Computational Complexity and Local Algorithms}, LNCS 15700 (2025), 431--450. \href{https://doi.org/10.1007/978-3-031-88946-2_23}{doi:10.1007/978-3-031-88946-2\_23}. ECCC TR23-214 (2023); Construction 4.1 and Theorem 4.2 cited from the \href{https://www.wisdom.weizmann.ac.il/~oded/COL3/group.pdf}{December 19, 2024 author manuscript}.
+\bibitem{poonen} B. Poonen, Undecidable problems: a sampler, in \emph{Interpreting G\"odel}, Cambridge University Press (2014), 211--241, Sec.~6.2. \href{https://math.mit.edu/~poonen/papers/sampler.pdf}{Author manuscript}.
+\bibitem{bridsonwilton} M. R. Bridson and H. Wilton, The triviality problem for profinite completions, \emph{Invent. Math.} 202 (2015), 839--874. \href{https://arxiv.org/abs/1401.2273}{arXiv:1401.2273}.
+\bibitem{collinsdykema} B. Collins and K. J. Dykema, Free products of sofic groups with amalgamation over monotileably amenable groups, \emph{M\"unster J. Math.} 4 (2011), 101--118, Cor.~3.6. \href{https://www.uni-muenster.de/FB10/mjm/vol_4/mjm_vol_4_06.pdf}{Journal text}.
+\end{thebibliography}
+\end{document}
