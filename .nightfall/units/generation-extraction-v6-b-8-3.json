@@ -12,6 +12,16 @@
     "Nightfall.GEv6.CharacterClassCount.lowInCode_dimension",
     "Nightfall.GEv6.CharacterClassCount.character_class_card",
     "Nightfall.GEv6.CharacterClassCount.character_class_entropy_bits",
-    "Nightfall.GEv6.CharacterClassCount.normalized_character_orthogonality"
+    "Nightfall.GEv6.CharacterClassCount.normalized_character_orthogonality",
+    "Nightfall.GEv6.CharacterClassCount.code_retraction_exists",
+    "Nightfall.GEv6.CharacterClassCount.codeRetract_apply",
+    "Nightfall.GEv6.CharacterClassCount.extendDual_apply",
+    "Nightfall.GEv6.CharacterClassCount.restrictDual_eq_iff_ambient",
+    "Nightfall.GEv6.CharacterClassCount.codeSet_card_ne_zero",
+    "Nightfall.GEv6.CharacterClassCount.normalized_local_expect_iff",
+    "Nightfall.GEv6.CharacterClassCount.reduced_entry_eq_expect",
+    "Nightfall.GEv6.CharacterClassCount.local_expect_matrixUnits",
+    "Nightfall.GEv6.CharacterClassCount.reduced_character_eq_iff",
+    "Nightfall.GEv6.CharacterClassCount.reduced_character_class_card"
   ]
 }
