@@ -35,7 +35,8 @@ theorem conditional_same_partition
     have hqeq := hloc b z z' h
     by_cases hb : b=blk i
     · have hi : z i=z' i := h i hb.symm
-      simp [q',hb,hi,hqeq]
+      have hqe : q (blk i) z = q (blk i) z' := by simpa only [hb] using hqeq
+      simp [q',hb,hi,hqe]
     · simp [q',hb,hqeq]
   · intro z
     unfold conditionalMass
