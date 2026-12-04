@@ -235,3 +235,8 @@ Both fresh kernel replays and named axiom audits passed (only `propext`, `Classi
 ### All-depth parity-to-Wyner reduction (§11.1)
 
 [Run #225](https://github.com/d3lefts/d3lefts/actions/runs/47220946859), source `7572161f1782756ce2e871ddf9464cfccb21f303`, [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47220946859/artifacts/15786910676): seven endpoints verify that matching only the reference law’s three-site parity events forces support on the tensor-character code at every positive depth. On that support the actual scalar-coordinate Wyner information equals the entropy of the pulled-back law on the binary basis. The all-depth marginal-to-rank-ball Fourier equivalence and the full bounds remain separate.
+
+### Canonical task restriction and short readouts (§§11.1–11.2)
+
+- [Run #228](https://github.com/d3lefts/d3lefts/actions/runs/47234826794), source `c2740bfbd961dccb3652b9998bdd6ea027b5dfa4`, [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47234826794/artifacts/15789260606): evaluation indexes every character of the binary dual and commutes with the actual restriction to a task subspace. The robust subspace entropy inequality now uses that restriction, with the exact dimension-dependent bound. The combined bit-normalized corollary is tracked separately.
+- [Run #229](https://github.com/d3lefts/d3lefts/actions/runs/47234829748), source `049f12eed72e85e59f2df832c7cdafc694f7ab78`, [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47234829748/artifacts/15788981002): at every tensor depth the one-site readout and every distinct two-site readout are surjective. Equal fiber sizes for the uniform source and the zero-Wyner conclusion remain separate.

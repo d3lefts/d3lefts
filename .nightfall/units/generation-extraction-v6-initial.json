@@ -597,6 +597,13 @@
     "Nightfall.GEv6.TensorAxis.axis_parity_no_single_flip",
     "Nightfall.GEv6.TensorAxis.axis_matching_law_wyner_entropy",
     "Nightfall.GEv6.TensorAxis.axis_eval_reference_zero_line_mass",
-    "Nightfall.GEv6.TensorAxis.axis_matching_reference_wyner_entropy"
+    "Nightfall.GEv6.TensorAxis.axis_matching_reference_wyner_entropy",
+    "Nightfall.GEv6.task_evaluation_character_injective",
+    "Nightfall.GEv6.task_evaluation_character_surjective",
+    "Nightfall.GEv6.task_evaluation_character_pullback",
+    "Nightfall.GEv6.robust_task_subspace_entropy",
+    "Nightfall.GEv6.TensorAxis.evaluate_stitch",
+    "Nightfall.GEv6.TensorAxis.single_site_readout_surjective",
+    "Nightfall.GEv6.TensorAxis.pair_site_readout_surjective"
   ]
 }
