@@ -1,3 +1,5 @@
+import GECompressedStar
+import GESeedEntropy
 import GEUniformTensorReadouts
 import GERobustTaskCorollary
 import GEGeneralMarginalFourier
