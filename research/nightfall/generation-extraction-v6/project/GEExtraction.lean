@@ -48,8 +48,7 @@ theorem pinskerG_hasDerivAt (a : ℝ) {b : ℝ} (hb0 : 0 < b) (hb1 : b < 1) :
   have h3 : HasDerivAt (fun y => (a - y) ^ 2) (2 * (a - b) * (-1)) b := by
     have h := ((hasDerivAt_id' b).const_sub a).pow 2
     convert h using 1
-    push_cast
-    ring
+    norm_num <;> ring
   have h := ((h1.const_mul a).neg.sub (h2.const_mul (1 - a))).sub (h3.const_mul 2)
   convert h using 1
   field_simp
@@ -112,6 +111,7 @@ theorem binary_pinsker {a b : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 < b)
         · intro x hx
           rw [interior_Ioc] at hx
           have hx1 : x < 1 := lt_of_lt_of_le hx.2 ha1
+          show (x - a) * (1 - 2 * x) ^ 2 / (x * (1 - x)) ≤ 0
           have hneg : (x - a) * (1 - 2 * x) ^ 2 / (x * (1 - x)) =
               -((a - x) * (1 - 2 * x) ^ 2 / (x * (1 - x))) := by ring
           rw [hneg, neg_nonpos]
@@ -138,7 +138,8 @@ theorem gibbs_term {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hxy : y = 0 → x 
       calc x * (Real.log y - Real.log x) ≤ x * (y / x - 1) :=
             mul_le_mul_of_nonneg_left hl h.le
         _ = y - x := by field_simp
-    nlinarith [key]
+    rw [mul_sub] at key ⊢
+    linarith
 
 variable {T : Type} [Fintype T]
 
@@ -178,10 +179,11 @@ theorem log_sum_le (x y : T → ℝ) (hx : ∀ t, 0 ≤ x t) (hy : ∀ t, 0 ≤ 
       · have hyt : 0 < y t := lt_of_le_of_ne (hy t) (fun h => (ne_of_gt hpos) (hxy t h.symm))
         rw [Real.log_div (mul_pos hyt hX).ne' hY.ne', Real.log_mul hyt.ne' hX.ne']
         ring
+    have hY0 : Y ≠ 0 := hY.ne'
     have hsum : ∑ t, (x t - y t * X / Y) = 0 := by
       rw [Finset.sum_sub_distrib, ← Finset.sum_div, ← Finset.sum_mul, ← hYdef, ← hXdef]
-      field_simp
-      ring
+      have hc : Y * X / Y = X := by field_simp
+      rw [hc, sub_self]
     have hle := Finset.sum_le_sum fun t (_ : t ∈ univ) => hg t
     rw [hsum] at hle
     simp only [hterm, Finset.sum_sub_distrib, ← Finset.sum_mul] at hle
@@ -250,8 +252,7 @@ theorem pinsker_bounded (p q u : T → ℝ) (hp : ∀ t, 0 ≤ p t) (hq : ∀ t,
     rcases (mul_nonneg (hp t) (hv t)).eq_or_lt with h0 | hpos
     · rw [← h0]
       ring
-    · have hpt : 0 < p t := pos_of_mul_pos_left hpos (hv t) |>.elim (fun h => h) (fun h => h)
-      have hvt : 0 < v t := by
+    · have hvt : 0 < v t := by
         rcases (hv t).eq_or_lt with h | h
         · rw [← h, mul_zero] at hpos
           exact absurd hpos (lt_irrefl 0)
@@ -275,11 +276,17 @@ theorem pinsker_bounded (p q u : T → ℝ) (hp : ∀ t, 0 ≤ p t) (hq : ∀ t,
   have L2 := log_sum_le (fun t => p t * (1 - u t)) (fun t => q t * (1 - u t))
     (fun t => mul_nonneg (hp t) (hu1' t)) (fun t => mul_nonneg (hq t) (hu1' t))
     (hcond (fun t => 1 - u t) hu1')
-  simp only [hterm u hu0, hterm (fun t => 1 - u t) hu1'] at L1 L2
+  have hterm1 : ∀ t, p t * u t * (Real.log (p t * u t) - Real.log (q t * u t)) =
+      p t * u t * (Real.log (p t) - Real.log (q t)) := fun t => hterm u hu0 t
+  have hterm2 : ∀ t, p t * (1 - u t) * (Real.log (p t * (1 - u t)) - Real.log (q t * (1 - u t))) =
+      p t * (1 - u t) * (Real.log (p t) - Real.log (q t)) := fun t => hterm _ hu1' t
+  simp only [hterm1] at L1
+  simp only [hterm2] at L2
+  rw [← ha, ← hb] at L1
   have hs1 : ∑ t, p t * (1 - u t) = 1 - a := by
-    simp only [mul_sub, mul_one, Finset.sum_sub_distrib, hp1]
+    simp only [mul_sub, mul_one, Finset.sum_sub_distrib, hp1, ha]
   have hs2 : ∑ t, q t * (1 - u t) = 1 - b := by
-    simp only [mul_sub, mul_one, Finset.sum_sub_distrib, hq1]
+    simp only [mul_sub, mul_one, Finset.sum_sub_distrib, hq1, hb]
   rw [hs1, hs2] at L2
   have hsplit : klDiv p q = ∑ t, p t * u t * (Real.log (p t) - Real.log (q t)) +
       ∑ t, p t * (1 - u t) * (Real.log (p t) - Real.log (q t)) := by
@@ -289,7 +296,7 @@ theorem pinsker_bounded (p q u : T → ℝ) (hp : ∀ t, 0 ≤ p t) (hq : ∀ t,
   have hbin := binary_pinsker ha0 ha1 hbpos hblt
   unfold klBin at hbin
   rw [hsplit]
-  nlinarith [L1, L2, hbin]
+  linarith [L1, L2, hbin]
 
 /-! ### The extraction requirement -/
 
@@ -324,6 +331,7 @@ theorem quad_min (π u : T → ℝ) (hπ : ∀ t, 0 ≤ π t) (e : ℝ) :
     have hid : (e * ∑ t, π t - ∑ t, π t * u t) ^ 2 / ∑ t, π t =
         e ^ 2 * ∑ t, π t - 2 * e * (∑ t, π t * u t) +
           (∑ t, π t * u t) ^ 2 / ∑ t, π t := by
+      have hm0 : ∑ t, π t ≠ 0 := hm.ne'
       field_simp
       ring
     linarith
@@ -348,11 +356,18 @@ theorem generatorInfo_eq_sum_cellInfo (w : T → ℝ) (R : T → Y → ℝ) (hw 
         ring
       · rw [Real.log_mul h.ne' h'.ne']
         ring
+  have h1 : ∑ y, ∑ t, w t * R t y *
+      (Real.log (w t * R t y) - Real.log (∑ s, w s * R s y) - Real.log (w t)) =
+        ∑ t, w t * ∑ y, R t y * Real.log (R t y) -
+          ∑ y, (∑ s, w s * R s y) * Real.log (∑ s, w s * R s y) := by
+    simp only [hterm, Finset.sum_sub_distrib]
+    rw [Finset.sum_comm (f := fun y t => w t * (R t y * Real.log (R t y)))]
+    congr 1
+    · exact Finset.sum_congr rfl fun t _ => (Finset.mul_sum _ _ _).symm
+    · exact Finset.sum_congr rfl fun y _ => (Finset.sum_mul _ _ _).symm
   unfold cellInfo generatorInfo entropy mixture
-  simp only [hterm, Finset.sum_sub_distrib, Real.negMulLog]
-  rw [Finset.sum_comm (f := fun y t => w t * (R t y * Real.log (R t y)))]
-  simp only [← Finset.sum_mul, ← Finset.mul_sum]
-  simp only [neg_mul, Finset.sum_neg_distrib, mul_neg]
+  rw [h1]
+  simp only [Real.negMulLog, neg_mul, Finset.sum_neg_distrib, mul_neg]
   ring
 
 /-- Per cell: `Pr(y) (E[u|y] − E u)² ≤ ½ · Pr(y) KL(P_{Θ|y} ‖ P_Θ)`, written without division. -/
@@ -398,13 +413,15 @@ theorem cell_pinsker (w : T → ℝ) (R : T → Y → ℝ) (hw : ∀ t, 0 ≤ w 
       rcases (hπ t).eq_or_lt with h0 | hpos
       · rw [← h0]
         simp
-      · rw [Real.log_div hpos.ne' hmpos.ne', ← hm]
+      · have hm0 : m ≠ 0 := hmpos.ne'
+        rw [Real.log_div hpos.ne' hm0, ← hm]
         field_simp
     rw [hpu] at hP
     have hmul : m * (2 * (S / m - ub) ^ 2) ≤ m * klDiv p w :=
       mul_le_mul_of_nonneg_left hP hmpos.le
     rw [hkl] at hmul
     have hexp : m * (2 * (S / m - ub) ^ 2) = 2 * (S ^ 2 / m - 2 * ub * S + ub ^ 2 * m) := by
+      have hm0 : m ≠ 0 := hmpos.ne'
       field_simp
       ring
     rw [hexp] at hmul
@@ -424,10 +441,9 @@ theorem extraction_requirement (c : X → Y) (w : T → ℝ) (Q : T → X → �
   set R := observationRows c Q with hRdef
   have hR0 : ∀ t y, 0 ≤ R t y := fun t y =>
     Finset.sum_nonneg fun x _ => by
-      by_cases h : c x = y
-      · simp only [h, if_true]
-        exact hQ0 t x
-      · simp only [h, if_false, le_refl]
+      split_ifs
+      · exact hQ0 t x
+      · exact le_rfl
   have hR1 : ∀ t, ∑ y, R t y = 1 := by
     intro t
     have h := sum_sliceMass_mul c (Q t) (fun _ => 1)
@@ -441,12 +457,15 @@ theorem extraction_requirement (c : X → Y) (w : T → ℝ) (Q : T → X → �
     rw [Finset.sum_comm (f := fun y t => w t * R t y * (u t - est y) ^ 2)]
     refine Finset.sum_congr rfl fun t _ => ?_
     have h := sum_sliceMass_mul c (Q t) (fun y => w t * (u t - est y) ^ 2)
-    rw [hRdef]
-    show _ = ∑ y, w t * sliceMass c (Q t) y * (u t - est y) ^ 2
-    simp only [mul_assoc]
-    simp only [mul_left_comm (w t)] at h ⊢
-    rw [h]
-    exact Finset.sum_congr rfl fun x _ => by ring
+    calc ∑ x, w t * Q t x * (u t - est (c x)) ^ 2
+        = ∑ x, Q t x * (w t * (u t - est (c x)) ^ 2) :=
+          Finset.sum_congr rfl fun x _ => by ring
+      _ = ∑ y, sliceMass c (Q t) y * (w t * (u t - est y) ^ 2) := h.symm
+      _ = ∑ y, w t * R t y * (u t - est y) ^ 2 :=
+          Finset.sum_congr rfl fun y _ => by
+            rw [hRdef]
+            unfold observationRows
+            ring
   -- Quadratic minimisation in every cell.
   have hcell : ∀ y, ∑ t, w t * R t y * u t ^ 2 -
       (∑ t, w t * R t y * u t) ^ 2 / ∑ t, w t * R t y ≤
