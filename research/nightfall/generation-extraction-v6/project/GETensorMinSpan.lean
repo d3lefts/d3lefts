@@ -52,6 +52,7 @@ theorem pureWord_injective (L : ℕ) : Function.Injective (pureWord L) := by
   induction L with
   | zero =>
     intro r s h
+    change PUnit at r s
     exact Subsingleton.elim r s
   | succ L ih =>
     intro r s h
