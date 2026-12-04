@@ -1,0 +1,14 @@
+{
+  "id": "generation-extraction-v6-dot-hidden-saturation",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorHiddenSaturation"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.axis_frequency_injective",
+    "Nightfall.GEv6.TensorAxis.axis_frequency_surjective",
+    "Nightfall.GEv6.TensorAxis.tensor_axis_frequency_mem_tests",
+    "Nightfall.GEv6.TensorAxis.axis_uniform_secret_walsh_zero",
+    "Nightfall.GEv6.TensorAxis.tensor_hidden_saturation_iff_rank_ball_full"
+  ]
+}
