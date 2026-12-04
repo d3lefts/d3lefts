@@ -23,6 +23,10 @@
     "Nightfall.GEv6.BlockProductSupport.block_cost_split",
     "Nightfall.GEv6.BlockProductSupport.edgeLaw_allowed",
     "Nightfall.GEv6.BlockProductSupport.block_generator_contains_edge",
-    "Nightfall.GEv6.BlockProductSupport.all_block_generators_common_iff"
+    "Nightfall.GEv6.BlockProductSupport.all_block_generators_common_iff",
+    "Nightfall.GEv6.BlockProductSupport.conditional_same_partition",
+    "Nightfall.GEv6.BlockProductSupport.blockAllowed_condition",
+    "Nightfall.GEv6.BlockProductSupport.positive_child_blockAllowed",
+    "Nightfall.GEv6.BlockProductSupport.posterior_original_label"
   ]
 }
