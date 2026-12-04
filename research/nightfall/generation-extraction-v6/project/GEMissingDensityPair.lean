@@ -21,8 +21,9 @@ theorem missing_local_density_pair (k : ℕ) (a : Index C) (ha : a ∉ adm C k) 
   have hd : 0 < d := by dsimp [d]; positivity
   have hgram : A.conjTranspose * A = (2 : ℝ) • A := by
     dsimp [A,H]
-    rw [Matrix.conjTranspose_add, Matrix.conjTranspose_one, hself, add_mul, mul_add, hsq]
-    simp [two_smul, add_assoc]
+    rw [Matrix.conjTranspose_add, Matrix.conjTranspose_one, hself]
+    simp only [add_mul, mul_add, one_mul, mul_one, hsq, two_smul]
+    abel
   have hpos := Matrix.posSemidef_conjTranspose_mul_self A
   rw [hgram] at hpos
   have hposA := hpos.smul (show 0 ≤ (2 : ℝ)⁻¹ by norm_num)
