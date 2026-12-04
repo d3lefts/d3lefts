@@ -23,7 +23,7 @@ theorem character_readout_bit_sign (h₂ : ∀ x : G, x+x=0) (s : AddChar G ℂ)
       _ = 0 := by rw [hs, sub_self]
   rcases mul_eq_zero.mp hz with h | h
   · have h' : s x = 1 := sub_eq_zero.mp h
-    simp [characterReadoutBit, binaryReadoutSign, sign, h']
+    norm_num [characterReadoutBit, binaryReadoutSign, sign, h']
   · have h' : s x = -1 := by linear_combination h
     simp [characterReadoutBit, binaryReadoutSign, sign, h']
 
@@ -55,6 +55,8 @@ theorem character_row_product_sign (h₂ : ∀ x : G, x+x=0)
   induction is with
   | nil => simp [characterRowProduct, sign]
   | cons i is ih =>
+    change sign (characterRowProduct a (i::is)) x =
+      ∏ j : Fin (is.length + 1), binaryReadoutSign (characterReadout a (i::is) x j)
     rw [Fin.prod_univ_succ]
     change sign (a i * characterRowProduct a is) x =
       binaryReadoutSign (characterReadoutBit (a i) x) *
