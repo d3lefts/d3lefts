@@ -1,0 +1,13 @@
+{
+  "id": "generation-extraction-v6-4-1-sharp",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEHarmonicSharp"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.OneQuery.overlap_le_bhattacharyya",
+    "Nightfall.GEv6.OneQuery.effect_ratio_total",
+    "Nightfall.GEv6.OneQuery.pairProjection_effect",
+    "Nightfall.GEv6.OneQuery.two_label_sharp"
+  ]
+}
