@@ -40,7 +40,8 @@ theorem activeLabel_mass (ν : Configuration A → ℝ) (k : ℕ) (z₀ : {z // 
   apply lt_of_lt_of_le hx
   calc
     ν x = (if activeLabel ν k z₀ x = j then ν x else 0) := by rw [if_pos hj]
-    _ ≤ _ := Finset.single_le_sum (fun y _ => by split <;> simp_all [hν]) (mem_univ x)
+    _ ≤ _ := Finset.single_le_sum (f := fun y => if activeLabel ν k z₀ y = j then ν y else 0)
+      (fun y _ => by split <;> simp_all [hν]) (mem_univ x)
 
 theorem canonical_block_cost (ν : Configuration A → ℝ) (hν : ∀ z, 0 ≤ ν z)
     (h1 : ∑ z, ν z = 1) (k : ℕ) (hk : 1 ≤ k) (z₀ : {z // 0 < ν z}) :
