@@ -3,7 +3,8 @@
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
     "GELegalPolicy",
-    "GEJointPearson"
+    "GEJointPearson",
+    "GELegalJointOptimum"
   ],
   "declarations": [
     "Nightfall.GEv6.legal_fits_succ",
@@ -23,6 +24,10 @@
     "Nightfall.GEv6.tree_joint_total",
     "Nightfall.GEv6.tree_joint_prior",
     "Nightfall.GEv6.actual_joint_pearson_risk",
-    "Nightfall.GEv6.optimal_joint_pearson"
+    "Nightfall.GEv6.optimal_joint_pearson",
+    "Nightfall.GEv6.bayes_tree_legal",
+    "Nightfall.GEv6.legal_optimal_joint_pearson",
+    "Nightfall.GEv6.legal_randomized_optimum",
+    "Nightfall.GEv6.legal_endpoint_zero"
   ]
 }
