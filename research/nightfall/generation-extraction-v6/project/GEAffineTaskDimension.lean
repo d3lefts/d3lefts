@@ -37,29 +37,29 @@ noncomputable def quotientRestrictionKernelEquiv (U W : Submodule K V) :
   have hmem (x : f.ker) : (x.1 : V) ∈ U := by
     apply (Submodule.Quotient.mk_eq_zero U).mp
     exact LinearMap.mem_ker.mp x.2
-  have hback (x : W ⊓ U) : (⟨x.1,x.2.1⟩ : W) ∈ f.ker := by
+  have hback (x : ↥(W ⊓ U : Submodule K V)) : (⟨x.1,x.2.1⟩ : W) ∈ f.ker := by
     apply LinearMap.mem_ker.mpr
     exact (Submodule.Quotient.mk_eq_zero U).mpr x.2.2
   refine
     { toFun := fun x => ⟨(x.1 : V),x.1.2,hmem x⟩
       invFun := fun x => ⟨⟨x.1,x.2.1⟩,hback x⟩
-      left_inv := ?_
-      right_inv := ?_
-      map_add' := ?_
-      map_smul' := ?_ }
-  · intro x
-    apply Subtype.ext
-    apply Subtype.ext
-    rfl
-  · intro x
-    apply Subtype.ext
-    rfl
-  · intro x y
-    apply Subtype.ext
-    rfl
-  · intro c x
-    apply Subtype.ext
-    rfl
+      left_inv := by
+        intro x
+        apply Subtype.ext
+        apply Subtype.ext
+        rfl
+      right_inv := by
+        intro x
+        apply Subtype.ext
+        rfl
+      map_add' := by
+        intro x y
+        apply Subtype.ext
+        rfl
+      map_smul' := by
+        intro c x
+        apply Subtype.ext
+        rfl }
 
 theorem residual_restriction_dimension [FiniteDimensional K V]
     (U W : Submodule K V) :
