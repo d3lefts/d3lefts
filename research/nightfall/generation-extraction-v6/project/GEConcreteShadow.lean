@@ -20,7 +20,15 @@ theorem maskSign_orthogonality (x y : Mask16) :
   simp_rw [he]
   by_cases h : x=y
   · subst y
-    simp [BitVec.xor_self,maskSign_symm,maskSign_zero,mask16_card]
+    rw [if_pos rfl,BitVec.xor_self]
+    have hz (s : Mask16) : maskWalshSign s (0 : Mask16) = 1 :=
+      (maskSign_symm s 0).trans (maskSign_zero s)
+    have hs : (∑ s : Mask16, (maskWalshSign s (0 : Mask16) : ℝ)) =
+        ∑ _s : Mask16, (1 : ℝ) := by
+      apply Finset.sum_congr rfl
+      intro s _
+      rw [hz,Int.cast_one]
+    exact hs.trans (by norm_num [mask16_card])
   · have hn : x ^^^ y ≠ 0 := fun hz => h (BitVec.xor_eq_zero_iff.mp hz)
     rw [if_neg h,maskSign_sum _ hn]
 
@@ -138,8 +146,9 @@ theorem primal4_sign_checked (i : Fin 30) :
     4 < orbitRank i.val → walshCertExpected 1 i.val ≤ 0 := by
   fin_cases i <;> decide
 
-/-- Actual locality-three collision bound for every feasible (possibly
+/- Actual locality-three collision bound for every feasible (possibly
 nonuniform) hidden law; no linear-shadow assumption. -/
+set_option maxRecDepth 10000 in
 theorem order_four_shadow3_collision (p : Mask16 → ℝ)
     (hp : ∀ x, 0 ≤ p x) (hp1 : ∑ x, p x = 1)
     (hv : shadowVanish 3 p) :
@@ -147,6 +156,7 @@ theorem order_four_shadow3_collision (p : Mask16 → ℝ)
   let F : Mask16 → ℝ := fun x => (maskCertificate 0 x : ℝ)
   have hF : ∀ x, 0 ≤ F x := by
     intro x
+    change (0 : ℝ) ≤ (walshCertWeight 0 (orbitIndex x) : ℝ)
     exact_mod_cast primal3_weight_nonnegative ⟨orbitIndex x,orbit_index_bound x⟩
   have h0 : F 0 = 15552 := by norm_num [F,maskCertificate,walshCertWeight,show orbitIndex (0:Mask16)=0 by decide]
   have hhat : realMaskWalsh F 0 = 1990656 := by
@@ -154,14 +164,20 @@ theorem order_four_shadow3_collision (p : Mask16 → ℝ)
     norm_num [walshCertExpected,show orbitIndex (0:Mask16)=0 by decide]
   have hs (s : Mask16) (hn : s ∉ bvRankBall pureBV 3) : realMaskWalsh F s ≤ 0 := by
     rw [show realMaskWalsh F s = _ from real_mask_walsh_int_cast 0 s]
-    have h := (not_le.mp (fun h => hn ((order_four_rank_realization 3 s).mpr h)))
-    exact_mod_cast primal3_sign_checked ⟨orbitIndex s,orbit_index_bound s⟩ h
+    have hnot : ¬ maskRank s ≤ 3 := by
+      rw [order_four_rank_realization 3 s] at hn
+      exact hn
+    have hr : 3 < maskRank s := lt_of_not_ge hnot
+    change 3 < orbitRank (orbitIndex s) at hr
+    change (walshCertExpected 0 (orbitIndex s) : ℝ) ≤ 0
+    exact_mod_cast primal3_sign_checked ⟨orbitIndex s,orbit_index_bound s⟩ hr
   have h := concrete_mask_collision p F hp hp1 hF (by rw [h0]; norm_num) 3 hv hs
   rw [h0,hhat] at h
   norm_num at h ⊢
   exact h
 
-/-- Actual locality-four collision bound for arbitrary feasible laws. -/
+/- Actual locality-four collision bound for arbitrary feasible laws. -/
+set_option maxRecDepth 10000 in
 theorem order_four_shadow4_collision (p : Mask16 → ℝ)
     (hp : ∀ x, 0 ≤ p x) (hp1 : ∑ x, p x = 1)
     (hv : shadowVanish 4 p) :
@@ -169,6 +185,7 @@ theorem order_four_shadow4_collision (p : Mask16 → ℝ)
   let F : Mask16 → ℝ := fun x => (maskCertificate 1 x : ℝ)
   have hF : ∀ x, 0 ≤ F x := by
     intro x
+    change (0 : ℝ) ≤ (walshCertWeight 1 (orbitIndex x) : ℝ)
     exact_mod_cast primal4_weight_nonnegative ⟨orbitIndex x,orbit_index_bound x⟩
   have h0 : F 0 = 53136 := by norm_num [F,maskCertificate,walshCertWeight,show orbitIndex (0:Mask16)=0 by decide]
   have hhat : realMaskWalsh F 0 = 414720 := by
@@ -176,8 +193,13 @@ theorem order_four_shadow4_collision (p : Mask16 → ℝ)
     norm_num [walshCertExpected,show orbitIndex (0:Mask16)=0 by decide]
   have hs (s : Mask16) (hn : s ∉ bvRankBall pureBV 4) : realMaskWalsh F s ≤ 0 := by
     rw [show realMaskWalsh F s = _ from real_mask_walsh_int_cast 1 s]
-    have h := (not_le.mp (fun h => hn ((order_four_rank_realization 4 s).mpr h)))
-    exact_mod_cast primal4_sign_checked ⟨orbitIndex s,orbit_index_bound s⟩ h
+    have hnot : ¬ maskRank s ≤ 4 := by
+      rw [order_four_rank_realization 4 s] at hn
+      exact hn
+    have hr : 4 < maskRank s := lt_of_not_ge hnot
+    change 4 < orbitRank (orbitIndex s) at hr
+    change (walshCertExpected 1 (orbitIndex s) : ℝ) ≤ 0
+    exact_mod_cast primal4_sign_checked ⟨orbitIndex s,orbit_index_bound s⟩ hr
   have h := concrete_mask_collision p F hp hp1 hF (by rw [h0]; norm_num) 4 hv hs
   rw [h0,hhat] at h
   norm_num at h ⊢

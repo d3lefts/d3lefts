@@ -1,3 +1,4 @@
+import GEBlockManuscript
 import GEQuantumParityConverse
 import GECanonicalBlockClass
 import GETensorShadowShort

@@ -1207,6 +1207,11 @@
     "Nightfall.GEv6.SliceCircuit.frequency_in_word_ball",
     "Nightfall.GEv6.SliceCircuit.query_ball_in_word_ball",
     "Nightfall.GEv6.SliceCircuit.parity_small_slice",
-    "Nightfall.GEv6.SliceCircuit.quantum_parity_below_half_length"
+    "Nightfall.GEv6.SliceCircuit.quantum_parity_below_half_length",
+    "Nightfall.GEv6.BlockProductSupport.block_dLabel_on_support",
+    "Nightfall.GEv6.BlockProductSupport.block_dLabel_reach",
+    "Nightfall.GEv6.BlockProductSupport.block_dLabel_positive_mass",
+    "Nightfall.GEv6.BlockProductSupport.manuscript_block_core",
+    "Nightfall.GEv6.BlockProductSupport.manuscript_block_posterior_drift"
   ]
 }
