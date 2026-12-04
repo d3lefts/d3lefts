@@ -21,6 +21,9 @@ noncomputable instance traceImageFinite (c : X → Y) : Finite (TraceImage c) :=
     rintro ⟨y,x,hx⟩
     exact ⟨x,Subtype.ext hx⟩)
 
+noncomputable instance traceImageFintype (c : X → Y) : Fintype (TraceImage c) :=
+  Fintype.ofFinite _
+
 abbrev TraceFiber (c : X → Y) (y : TraceImage c) := {x : X // c x = y.1}
 abbrev GuessFiber (c : X → Y) (T : X → Z) (g : Y → Z) (y : TraceImage c) :=
   {x : X // c x = y.1 ∧ T x = g y.1}
@@ -49,7 +52,6 @@ theorem trace_partition_card (c : X → Y) :
     Nat.card X = ∑ y : TraceImage c, Nat.card (TraceFiber c y) := by
   classical
   letI : Fintype X := Fintype.ofFinite X
-  letI : Fintype (TraceImage c) := Fintype.ofFinite _
   letI (y : TraceImage c) : Fintype (TraceFiber c y) := Fintype.ofFinite _
   simp only [Nat.card_eq_fintype_card]
   exact (Fintype.card_congr (tracePartition c)).trans Fintype.card_sigma
@@ -59,7 +61,6 @@ theorem guess_partition_card (c : X → Y) (T : X → Z) (g : Y → Z) :
       ∑ y : TraceImage c, Nat.card (GuessFiber c T g y) := by
   classical
   letI : Fintype X := Fintype.ofFinite X
-  letI : Fintype (TraceImage c) := Fintype.ofFinite _
   letI (y : TraceImage c) : Fintype (GuessFiber c T g y) := Fintype.ofFinite _
   simp only [Nat.card_eq_fintype_card]
   exact (Fintype.card_congr (guessPartition c T g)).trans Fintype.card_sigma
@@ -73,7 +74,6 @@ theorem recovery_bound_from_fibers [Nonempty X]
       B * Nat.card (TraceFiber c y)) :
     actualRecovery c T g ≤ B := by
   classical
-  letI : Fintype (TraceImage c) := Fintype.ofFinite _
   have hp : 0 < (Nat.card X : ℝ) := by exact_mod_cast (Nat.card_pos (α := X))
   apply (div_le_iff₀ hp).2
   change (Nat.card {x : X // T x = g (c x)} : ℝ) ≤ B * Nat.card X
@@ -86,7 +86,6 @@ theorem recovery_eq_from_fibers [Nonempty X]
       B * Nat.card (TraceFiber c y)) :
     actualRecovery c T g = B := by
   classical
-  letI : Fintype (TraceImage c) := Fintype.ofFinite _
   have hp : (Nat.card X : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt (Nat.card_pos (α := X)))
   apply (div_eq_iff hp).2
   change (Nat.card {x : X // T x = g (c x)} : ℝ) = B * Nat.card X
