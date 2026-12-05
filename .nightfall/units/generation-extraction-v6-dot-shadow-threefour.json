@@ -1,0 +1,17 @@
+{
+  "id": "generation-extraction-v6-dot-shadow-threefour",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEOrderFourShadowManuscript"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.order_four_shadow3_entropy_bits",
+    "Nightfall.GEv6.order_four_shadow4_entropy_bits",
+    "Nightfall.GEv6.order_four_shadow_bracket_from_hidden",
+    "Nightfall.GEv6.manuscript_order_four_shadow3_bounds",
+    "Nightfall.GEv6.manuscript_order_four_shadow4_bounds",
+    "Nightfall.GEv6.manuscript_order_four_avoiding3_bracket",
+    "Nightfall.GEv6.locality4_avoiding_space_optimum",
+    "Nightfall.GEv6.locality4_linear_shadow_entropy"
+  ]
+}

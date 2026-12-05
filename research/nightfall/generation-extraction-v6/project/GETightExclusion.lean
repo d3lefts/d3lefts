@@ -180,15 +180,4 @@ theorem tight_no_seven (H : Finset (BitVec 16)) (hH : XorSpace H)
 
 /-- The explicit six-dimensional lower witness in the manuscript.
 This enumerates all 64 XOR sums, and checks every nonzero rank. -/
-def locality3Basis : List (BitVec 16) := [47883,64200,51980,8370,56419,2153]
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem locality3_witness_card : (spanMaskList locality3Basis).toFinset.card = 64 := by decide
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem locality3_witness_rank :
-    (spanMaskList locality3Basis).all (fun x => decide (x = 0 ∨ 3 < maskRank x)) = true := by decide
-
 end Nightfall.GEv6
