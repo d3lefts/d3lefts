@@ -1,0 +1,20 @@
+{
+  "id": "generation-extraction-v6-dot-tight-search29",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETightPacked29Search"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.tight_search_29_part0",
+    "Nightfall.GEv6.tight_search_29_part1",
+    "Nightfall.GEv6.tight_search_29_part2",
+    "Nightfall.GEv6.tight_search_29_part3",
+    "Nightfall.GEv6.tight_search_29_part4",
+    "Nightfall.GEv6.tight_search_29_part5",
+    "Nightfall.GEv6.tight_search_29_part6",
+    "Nightfall.GEv6.tight_search_29_part7",
+    "Nightfall.GEv6.tight_search_29_block",
+    "Nightfall.GEv6.tight_search_29_complete",
+    "Nightfall.GEv6.tight_root_29_from_packed"
+  ]
+}
