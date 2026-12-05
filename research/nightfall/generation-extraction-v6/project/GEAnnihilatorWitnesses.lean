@@ -282,7 +282,7 @@ theorem shadow4_card_le_4 (H : Finset Mask16) (hH : XorSpace H)
     have he : 8 ≤ 2^d := by
       calc
         8 = (2:ℕ)^3 := by decide
-        _ ≤ _ := by gcongr
+        _ ≤ _ := by gcongr <;> omega
     omega
   calc
     H.card = 2^d := hd
