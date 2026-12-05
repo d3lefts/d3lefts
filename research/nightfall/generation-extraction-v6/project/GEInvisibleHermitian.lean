@@ -45,7 +45,10 @@ theorem mem_invisible_span_iff (S : Finset (Index C)) (B : Matrix C C ℂ) :
       apply Submodule.span_le.mpr
       rintro _ ⟨i,rfl⟩
       change hs C (herm C a) (herm C i.val) = 0
-      exact (hs_herm C a i.val).trans (if_neg (fun he => (mem_compl.mp i.property) (he ▸ ha)))
+      have hne : a ≠ i.val := by
+        intro he
+        exact (mem_compl.mp i.property) (he ▸ ha)
+      rw [hs_herm, if_neg hne]
     exact hker hB
   · rintro ⟨hB, hv⟩
     let e := hermBasis C
