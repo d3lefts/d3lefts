@@ -1273,6 +1273,7 @@
     "Nightfall.GEv6.FixedPartition.fixed_row_entropy_le",
     "Nightfall.GEv6.FixedPartition.fixed_generator_lower",
     "Nightfall.GEv6.FixedPartition.fixed_cosetRow_allowed",
-    "Nightfall.GEv6.FixedPartition.fixed_partition_optimum"
+    "Nightfall.GEv6.FixedPartition.fixed_partition_optimum",
+    "Nightfall.GEv6.HermitianWeyl.missing_local_density_pair"
   ]
 }
