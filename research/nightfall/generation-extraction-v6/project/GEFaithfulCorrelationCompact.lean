@@ -62,27 +62,37 @@ theorem localRight_injective [Nonempty I] : Function.Injective (localRight (I:=I
   have e := congrArg (fun z : Sq (I × J) => z (i₀,a) (i₀,b)) h
   simpa [localRight, Matrix.kronecker_apply] using e
 
-set_option maxHeartbeats 0 in
+def localEnergy {D : Type*} (ρ : Sq I) (L : Sq D → Sq I) (x : Sq D) : ℝ :=
+  (tracePair ρ (L x) (L x)).re
+
+theorem local_energy_continuous {D : Type*} (ρ : Sq I) (L : Sq D → Sq I)
+    (hL : Continuous L) : Continuous (localEnergy ρ L) := by
+  have hdiag : Continuous (fun x : Sq D => (L x, L x)) := hL.prodMk hL
+  have hpair : Continuous (fun x : Sq D => tracePair ρ (L x) (L x)) :=
+    (continuous_trace_pair (I := I) ρ).comp hdiag
+  exact Complex.continuous_re.comp hpair
+
+theorem local_energy_positive {D : Type*} (ρ : Sq I) (hr : ρ.PosDef)
+    (L : Sq D → Sq I) (hi : Function.Injective L) (hz : L 0 = 0)
+    (x : Sq D) (hx : x ≠ 0) : 0 < localEnergy ρ L x := by
+  have hne : L x ≠ 0 := fun e => hx (hi (e.trans hz.symm))
+  exact faithful_pair_positive hr hne
+
+theorem local_energy_scale {D : Type*} (ρ : Sq I) (L : Sq D → Sq I)
+    (hs : ∀ (r : ℝ) x, L (r • x) = (r : ℂ) • L x)
+    (r : ℝ) (x : Sq D) : localEnergy ρ L (r • x) = r^2 * localEnergy ρ L x := by
+  unfold localEnergy
+  rw [hs r x, trace_pair_smul ρ (L x) (L x) (r : ℂ) (r : ℂ)]
+  simp [Complex.mul_re, pow_two]
+
 theorem faithful_local_energy_compact
     {D : Type*} [Fintype D] [DecidableEq D] (ρ : Sq I) (hr : ρ.PosDef)
     (L : Sq D → Sq I) (hL : Continuous L) (hi : Function.Injective L)
     (hz : L 0 = 0) (hs : ∀ (r : ℝ) x, L (r • x) = (r : ℂ) • L x) :
-    IsCompact {x | (tracePair ρ (L x) (L x)).re = 1} := by
-  let q : (D → D → ℂ) → ℝ := fun x => (tracePair ρ (L x) (L x)).re
-  change IsCompact {x : D → D → ℂ | q x = 1}
-  have hdiag : Continuous (fun x : Sq D => (L x, L x)) := hL.prodMk hL
-  have hpair : Continuous (fun x : Sq D => tracePair ρ (L x) (L x)) :=
-    (continuous_trace_pair (I := I) ρ).comp hdiag
-  have hq : Continuous q := Complex.continuous_re.comp hpair
-  refine quadratic_level_compact (E := D → D → ℂ) q hq ?_ ?_
-  · intro x hx
-    have hne : L x ≠ 0 := fun e => hx (hi (e.trans hz.symm))
-    exact faithful_pair_positive hr hne
-  · intro r x
-    dsimp only [q]
-    rw [hs, trace_pair_smul]
-    simp only [Complex.star_def, map_ofReal, Complex.mul_re, Complex.ofReal_re,
-      Complex.ofReal_im, mul_zero, sub_zero, pow_two]
+    IsCompact {x | (tracePair ρ (L x) (L x)).re = 1} :=
+  @quadratic_level_compact (D → D → ℂ) inferInstance inferInstance inferInstance
+    (localEnergy ρ L) (local_energy_continuous ρ L hL)
+    (local_energy_positive ρ hr L hi hz) (local_energy_scale ρ L hs)
 
 theorem local_left_energy_compact [Nonempty J] (ρ : Sq (I × J)) (hr : ρ.PosDef) :
     IsCompact {x : Sq I | (tracePair ρ (localLeft (J:=J) x) (localLeft (J:=J) x)).re = 1} := by
