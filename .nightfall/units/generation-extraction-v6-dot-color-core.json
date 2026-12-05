@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-dot-color-core",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETightColoringCore"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.xor_color_card",
+    "Nightfall.GEv6.xor_color_checked_card",
+    "Nightfall.GEv6.tight_root_excludes_from_coloring"
+  ]
+}
