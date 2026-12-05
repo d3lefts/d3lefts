@@ -1,14 +1,14 @@
-import GETightPacked6Search
-import GETightPacked9Search
-import GETightPacked15Search
-import GETightPacked19Search
-import GETightPacked21Search
-import GETightPacked29Search
+import GETightColor6
+import GETightColor9
+import GETightColor15
+import GETightColor19
+import GETightColor21
+import GETightColor29
 import GEAnnihilatorWitnesses
 import GEOrbitRealization
 
 /-! The actual tight set and symmetry reduction to six smallest
-representatives. The search is an exhaustive exact negative certificate,
+representatives. The coloring gives an exact finite exclusion certificate,
 not a conjectural solver status. -/
 namespace Nightfall.GEv6
 open Finset
