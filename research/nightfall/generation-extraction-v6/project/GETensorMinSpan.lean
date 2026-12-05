@@ -1,3 +1,4 @@
+import GETensorAxisFintype
 import GETensorMinWords
 import Mathlib
 
@@ -9,28 +10,6 @@ namespace Nightfall.GEv6.TensorAxis
 open Finset
 open Classical
 noncomputable section
-
-def sitesFintype : (L : ℕ) → Fintype (Sites L)
-  | 0 => by
-    change Fintype PUnit
-    infer_instance
-  | L+1 => by
-    change Fintype (Fin 3 × Sites L)
-    letI := sitesFintype L
-    infer_instance
-
-instance (L : ℕ) : Fintype (Sites L) := sitesFintype L
-
-def basisSitesFintype : (L : ℕ) → Fintype (BasisSites L)
-  | 0 => by
-    change Fintype PUnit
-    infer_instance
-  | L+1 => by
-    change Fintype (Fin 2 × BasisSites L)
-    letI := basisSitesFintype L
-    infer_instance
-
-instance (L : ℕ) : Fintype (BasisSites L) := basisSitesFintype L
 
 theorem sites_card (L : ℕ) : Nat.card (Sites L) = 3^L := by
   induction L with

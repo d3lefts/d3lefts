@@ -1,4 +1,4 @@
-import GETensorAxisCode
+import GETensorAxisFintype
 import GEShadowParityWyner
 import GERobustProjection
 
@@ -8,18 +8,6 @@ namespace Nightfall.GEv6.TensorAxis
 open Finset
 open Nightfall.ProductSpace.Mixture
 open Nightfall.Route1Polylog
-
-instance sitesFintype : (L : ℕ) → Fintype (Sites L)
-  | 0 => inferInstanceAs (Fintype PUnit)
-  | L+1 => by
-    letI := sitesFintype L
-    exact inferInstanceAs (Fintype (Fin 3 × Sites L))
-
-instance basisSitesFintype : (L : ℕ) → Fintype (BasisSites L)
-  | 0 => inferInstanceAs (Fintype PUnit)
-  | L+1 => by
-    letI := basisSitesFintype L
-    exact inferInstanceAs (Fintype (Fin 2 × BasisSites L))
 
 noncomputable instance (L : ℕ) : DecidableEq (Sites L) := Classical.decEq _
 noncomputable instance (L : ℕ) : DecidableEq (BasisSites L) := Classical.decEq _
