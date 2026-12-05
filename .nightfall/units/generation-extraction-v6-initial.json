@@ -1350,6 +1350,9 @@
     "Nightfall.GEv6.FullRank.continuous_compact_strict_uniform",
     "Nightfall.GEv6.FullRank.balanced_key_event",
     "Nightfall.GEv6.FullRank.bernoulli_event_variance_floor",
-    "Nightfall.GEv6.FullRank.balanced_event_forces_error"
+    "Nightfall.GEv6.FullRank.balanced_event_forces_error",
+    "Nightfall.GEv6.FullRank.key_entropy_le_log_card",
+    "Nightfall.GEv6.FullRank.entropy_single_key_bound",
+    "Nightfall.GEv6.FullRank.positive_key_rate_mass_gap"
   ]
 }
