@@ -418,3 +418,7 @@ For each missing Weyl index, missing_local_density_pair gives two distinct posit
 ### Nine-bit Fourier support (§11.7)
 
 [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47466335825/artifacts/15910708198) verifies Fourier support at zero and the six tight orbits for any feasible law of nine bits. This complements the already certified uniform 512-point support and difference-set clauses. The exhaustive dimension-seven exclusion and uniform affine-law bridge remain before §11.7 exact sign-off.
+
+### Theorem 8.4 — direct and compositional observable ranks
+
+The actual local span and its t-th power have dimensions |Bₖ| and |tBₖ|, including the zeroth power. The generated block algebra has dimension |C||Vₖ| for k ≥ 1. [Real kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47452272825/artifacts/15901669855) identifies every invisible self-adjoint matrix with the real span of the missing Weyl directions, of dimension |C|² − |Bₖ|. [Physical determination receipt](https://github.com/d3lefts/d3lefts/actions/runs/47452691198/artifacts/15903012227) proves that the actual local expectations distinguish all positive trace-one states exactly at full rank. Exact matches: **24 of 42**.

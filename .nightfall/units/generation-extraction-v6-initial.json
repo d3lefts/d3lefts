@@ -1293,6 +1293,11 @@
     "Nightfall.GEv6.order_four_shadow_bracket_from_hidden",
     "Nightfall.GEv6.manuscript_order_four_shadow3_bounds",
     "Nightfall.GEv6.manuscript_order_four_shadow4_bounds",
-    "Nightfall.GEv6.manuscript_order_four_avoiding3_bracket"
+    "Nightfall.GEv6.manuscript_order_four_avoiding3_bracket",
+    "Nightfall.GEv6.HermitianWeyl.weyl_index_card",
+    "Nightfall.GEv6.HermitianWeyl.coordinate_pairing",
+    "Nightfall.GEv6.HermitianWeyl.mem_invisible_span_iff",
+    "Nightfall.GEv6.HermitianWeyl.invisible_hermitian_dimension",
+    "Nightfall.GEv6.HermitianWeyl.physical_state_determination_iff"
   ]
 }
