@@ -163,6 +163,9 @@ theorem mask_collision_frequency_slackness (p F : Mask16 → ℝ)
   rw [pow_two] at hh
   rcases mul_eq_zero.mp hh with h | h <;> exact h
 
+section NineBitFourier
+attribute [local irreducible] bvRankBall
+
 set_option linter.constructorNameAsVariable false in
 set_option maxRecDepth 10000 in
 /-- The star certificate forces every nonzero frequency of a saturating
@@ -183,19 +186,20 @@ theorem shadow3_saturation_on_six_orbits (p : Mask16 → ℝ)
     norm_num [walshCertExpected,show orbitIndex (0:Mask16)=0 by decide]
   have hs (s : Mask16) (hn : s ∉ bvRankBall pureBV 3) : realMaskWalsh F s ≤ 0 := by
     rw [show realMaskWalsh F s = _ from real_mask_walsh_int_cast 4 s]
-    have hr : 3 < maskRank s := by
-      apply Nat.lt_of_not_ge
-      exact fun h => hn ((order_four_rank_realization 3 s).mpr h)
+    rw [order_four_rank_realization 3 s] at hn
+    have hr : 3 < maskRank s := Nat.lt_of_not_ge hn
     exact_mod_cast star_offball_checked ⟨orbitIndex s,orbit_index_bound s⟩ hr
   have heq : (∑ x, (p x)^2) = realMaskWalsh F 0/(65536*F 0) := by
     rw [he,h0,hhat]
     norm_num
   intro s hs0 hpz
-  have hr : s ∉ bvRankBall pureBV 3 := fun h => hpz (hv s h hs0)
+  have hr : s ∉ bvRankBall pureBV 3 := by
+    intro hm
+    exact hpz (hv s hm hs0)
   by_contra ht
   have hr' : 3 < maskRank s := by
-    apply Nat.lt_of_not_ge
-    exact fun h => hr ((order_four_rank_realization 3 s).mpr h)
+    rw [order_four_rank_realization 3 s] at hr
+    exact Nat.lt_of_not_ge hr
   have hn : realMaskWalsh F s < 0 := by
     rw [show realMaskWalsh F s = _ from real_mask_walsh_int_cast 4 s]
     change 3 < orbitRank (orbitIndex s) at hr'
@@ -222,4 +226,5 @@ theorem manuscript_shadow3_nine_bit_fourier_support (p : Mask16 → ℝ)
     (order_four_shadow3_collision p hp hp1 hv) he).1
   exact shadow3_saturation_on_six_orbits p hp hp1 hv hc
 
+end NineBitFourier
 end Nightfall.GEv6
