@@ -1309,6 +1309,9 @@
     "Nightfall.GEv6.maskUniform_eq_annihilator",
     "Nightfall.GEv6.affine_mask_entropy",
     "Nightfall.GEv6.affine_mask_walsh",
-    "Nightfall.GEv6.affine_mask_feasible_iff"
+    "Nightfall.GEv6.affine_mask_feasible_iff",
+    "Nightfall.GEv6.shadow3_affine_entropy_bits_of_card_bound",
+    "Nightfall.GEv6.shadow3_not_uniform_affine_of_card_bound",
+    "Nightfall.GEv6.manuscript_shadow3_nine_bit_exact"
   ]
 }

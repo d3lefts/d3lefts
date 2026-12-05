@@ -430,3 +430,7 @@ The code-evaluation bijection transports the simulator’s uniform character ave
 ### Focused clauses in Proposition 9.2 and Theorem 11.7
 
 The [depth-limit receipt](https://github.com/d3lefts/d3lefts/actions/runs/47485081662/artifacts/15918506564) proves the eventual normalized-depth lower bound for every threshold strictly below log(2)/log(3/2). The all-depth pair-XOR counts still need an exact Lean match. The [uniform affine-law receipt](https://github.com/d3lefts/d3lefts/actions/runs/47484716677/artifacts/15919175810) proves the affine-mask entropy, Walsh transform and feasibility equivalence. The six-root exclusion still needs a kernel receipt. Both focused source blobs and seven named audits are included here. Exact matches remain 25 of 42.
+
+### Verified final affine and nine-bit implications (§11.7)
+
+[Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47515977374/artifacts/15933630506) combines the exact 512-point support and the spatial and Fourier equality conclusions. It also proves the ten-bit lower bound for any feasible uniform affine law, conditional on the exact avoiding-space cardinality bound of 64. The six-root combined exclusion is not yet certified; exact manuscript matches remain **25 of 42**.
