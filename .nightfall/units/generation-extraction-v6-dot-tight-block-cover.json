@@ -1,0 +1,11 @@
+{
+  "id": "generation-extraction-v6-dot-tight-block-cover",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETightBlockCover"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.tight_root_block_contains",
+    "Nightfall.GEv6.tight_root_excludes_from_cover"
+  ]
+}
