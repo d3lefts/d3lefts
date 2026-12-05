@@ -60,13 +60,13 @@ theorem faithful_local_trace_correlation_lt [Nonempty I] [Nonempty J]
   let B := (1 : Matrix I I ℂ) ⊗ₖ Y
   have hxx : tracePair ρ A A = 1 := by
     simpa only [tracePair,A,Matrix.conjTranspose_kronecker,Matrix.conjTranspose_one,
-      Matrix.mul_kronecker_mul,one_mul] using hX
+      ← Matrix.mul_kronecker_mul,one_mul] using hX
   have hyy : tracePair ρ B B = 1 := by
     simpa only [tracePair,B,Matrix.conjTranspose_kronecker,Matrix.conjTranspose_one,
-      Matrix.mul_kronecker_mul,one_mul] using hY
+      ← Matrix.mul_kronecker_mul,one_mul] using hY
   have hxy : tracePair ρ A B = (ρ * (X.conjTranspose ⊗ₖ Y)).trace := by
     simp only [tracePair,A,B,Matrix.conjTranspose_kronecker,Matrix.conjTranspose_one,
-      Matrix.mul_kronecker_mul,one_mul,mul_one]
+      ← Matrix.mul_kronecker_mul,one_mul,mul_one]
   have hab : A ≠ B := by
     intro he
     obtain ⟨c,hc⟩ := left_tensor_scalar X Y he
