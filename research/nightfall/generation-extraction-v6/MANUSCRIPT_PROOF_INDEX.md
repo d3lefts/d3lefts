@@ -23,7 +23,7 @@ Frozen source-export PDF SHA256: `30ea043156c51b8650622a23c8083153676df840b38455
 | 5.9 | 22 | `lem:indep` | Explicit proof | 4.2; independent read labels and uniform posterior; historical Paper VII affine-posterior. |
 | 5.10 | 23 | `thm:reduction` | Explicit proof | 5.3–5.4, 5.9; compressed pinched effect and sign-law reduction. |
 | 5.11 | 24 | `cor:compose` | Explicit proof | 3.1, 5.10; decoded-sign simulation and error accounting. |
-| 5.12 | 24 | `cor:signinfo` | Explicit proof | 5.6; deterministic coset-sign statistic entropy identity. |
+| 5.12 | 24 | `cor:signinfo` | Explicit proof | Exact match. [Focused kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47504835498/artifacts/15925394847) for the actual sign oracle shows its charged sign entropy equals I(X;ε(W)) and is bounded by I(X;W). The integrated §5.6 simulator supplies the rank/log cap, second-stage constant and MSE. |
 | 5.13 | 27 | `cor:quadratic` | Explicit proof | 4.2, 5.6, 5.8; cited quadratic converse to polynomial method requires formal dependency/bridge. |
 | 6.1 | 29 | `prop:zeroerror` | Explicit proof | Exact statement match in GEFaithfulTensorCopies and its imports; [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47316000724/artifacts/15830859320). See COVERAGE for the clause mapping. |
 | 6.2 | 30 | `prop:mu` | Explicit proof | Full-rank equality case, compactness and maximal-correlation operator identity. |

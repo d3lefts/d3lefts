@@ -1309,6 +1309,11 @@
     "Nightfall.GEv6.maskUniform_eq_annihilator",
     "Nightfall.GEv6.affine_mask_entropy",
     "Nightfall.GEv6.affine_mask_walsh",
-    "Nightfall.GEv6.affine_mask_feasible_iff"
+    "Nightfall.GEv6.affine_mask_feasible_iff",
+    "Nightfall.GEv6.Mix.invariant_coset_restriction",
+    "Nightfall.GEv6.Mix.invariant_uniform_code_average",
+    "Nightfall.GEv6.Mix.fullRow_total",
+    "Nightfall.GEv6.Mix.coset_sign_information",
+    "Nightfall.GEv6.Mix.decoded_budget_eq_information"
   ]
 }
