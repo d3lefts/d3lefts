@@ -17,7 +17,7 @@ Frozen source-export PDF SHA256: `30ea043156c51b8650622a23c8083153676df840b38455
 | 5.3 | 17 | `lem:sign` | Explicit proof | Matching [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47266846948). `GEMixSign.lem_sign` and `decoded_self` in namespace `Nightfall.GEv6.Mix`: transcript-only subset selection and exact piece-sign identity. |
 | 5.4 | 17 | `lem:condmean` | Explicit proof | Matching [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47267808851). `piece_posterior`, `cond_mean_decoded`, `blockG_mem_unit`, `blockG_lipschitz`: exact transcript posterior, class-pinched mean, range and squared bound with constant 4. |
 | 5.5 | 19 | `lem:greedy` | Explicit proof | GEEntropyPayment, GEInfoTree, GEComponent; posterior minority-entropy greedy step. |
-| 5.6 | 19 | `thm:mix` | Explicit proof | 4.2, 5.3–5.5; two-stage simulation assembly. |
+| 5.6 | 19 | `thm:mix` | Explicit proof | Exact match. GEActualCodeMixture, GECodeCosetTransport, GEMixTheorem and GEMixCoset give deterministic simulation on actual translated codewords, the rank and entropy read budgets and the zero-entropy clause. |
 | 5.7 | 20 | `cor:subspace` | Explicit proof | 5.6; common-subspace coset refinement and entropy budget. |
 | 5.8 | 21 | `cor:symmetry` | Explicit proof | 5.6; invariance implies uniform conditional cosets. |
 | 5.9 | 22 | `lem:indep` | Explicit proof | 4.2; independent read labels and uniform posterior; historical Paper VII affine-posterior. |

@@ -422,3 +422,7 @@ For each missing Weyl index, missing_local_density_pair gives two distinct posit
 ### Theorem 8.4 — direct and compositional observable ranks
 
 The actual local span and its t-th power have dimensions |Bₖ| and |tBₖ|, including the zeroth power. The generated block algebra has dimension |C||Vₖ| for k ≥ 1. [Real kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47452272825/artifacts/15901669855) identifies every invisible self-adjoint matrix with the real span of the missing Weyl directions, of dimension |C|² − |Bₖ|. [Physical determination receipt](https://github.com/d3lefts/d3lefts/actions/runs/47452691198/artifacts/15903012227) proves that the actual local expectations distinguish all positive trace-one states exactly at full rank. Exact matches: **24 of 42**.
+
+### Theorem 5.6 — affine mixtures with a common linear part
+
+The code-evaluation bijection transports the simulator’s uniform character average to the actual translated binary codeword law coordinate by coordinate. actual_code_mix bounds the first-stage reads by both dim C and the pushed query-label entropy in bits divided by 2η. The deterministic sign-decoding stage uses at most two further reads per request; its budget is at most 4H₂(ε(W))/η + 2 and vanishes at zero entropy. The existing budget_le_coset endpoint bounds this entropy by H₂(X mod C). The MSE is at most 2η; setting η = τ/2 gives the final-error version. [Focused kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47477679908/artifacts/15915620457). Exact matches: **25 of 42**.

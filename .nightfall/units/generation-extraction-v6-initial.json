@@ -1298,6 +1298,10 @@
     "Nightfall.GEv6.HermitianWeyl.coordinate_pairing",
     "Nightfall.GEv6.HermitianWeyl.mem_invisible_span_iff",
     "Nightfall.GEv6.HermitianWeyl.invisible_hermitian_dimension",
-    "Nightfall.GEv6.HermitianWeyl.physical_state_determination_iff"
+    "Nightfall.GEv6.HermitianWeyl.physical_state_determination_iff",
+    "Nightfall.GEv6.Mix.actual_code_mix",
+    "Nightfall.GEv6.Mix.code_eval_bijective",
+    "Nightfall.GEv6.Mix.translated_code_coordinate",
+    "Nightfall.GEv6.Mix.uniform_code_average"
   ]
 }
