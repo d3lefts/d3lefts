@@ -63,8 +63,8 @@ theorem xor_color_checked_card {n : ℕ} (C : List (BitVec n))
     (hA : ∀ x ∈ A, x ∈ C)
     (hc : ∀ x ∈ A, ∀ y ∈ A, x ≠ y → x ^^^ y ∈ C) :
     A.card ≤ colors.length := by
-  unfold xorColorCheck at hs
-  obtain ⟨hcover,hcol⟩ := Bool.and_eq_true.mp hs
+  simp only [xorColorCheck, Bool.and_eq_true] at hs
+  obtain ⟨hcover,hcol⟩ := hs
   apply xor_color_card C colors A
   · intro x hx
     exact (trieOfList_correct colors.flatten x).mp (List.all_eq_true.mp hcover x (hA x hx))
