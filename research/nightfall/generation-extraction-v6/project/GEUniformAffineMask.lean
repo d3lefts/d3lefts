@@ -38,7 +38,7 @@ theorem maskUniform_walsh (D : Finset Mask16) (hD : XorSpace D) :
     obtain ⟨d,hd,hne⟩ := hn
     have hm : maskWalshSign d s = -1 := by
       unfold maskWalshSign at hne ⊢
-      cases maskParity d s <;> simp_all
+      cases he : maskParity d s <;> simp_all [he]
     rw [freq_walsh_zero_of_flip D hD s d hd hm]
     simp [freqIndicator,hs]
 
@@ -76,7 +76,7 @@ theorem affine_mask_feasible_iff (k : ℕ) (D : Finset Mask16) (hD : XorSpace D)
     have hz := h s hb hne
     rw [affine_mask_walsh D hD, freqIndicator, if_pos hs, mul_one] at hz
     unfold maskWalshSign at hz
-    cases maskParity a s <;> norm_num at hz
+    cases he : maskParity a s <;> norm_num [he] at hz
   · intro h s hb hne
     have hs : s ∉ maskOrthogonal D := fun hm => h s hm hne hb
     simp [affine_mask_walsh D hD, freqIndicator, hs]
