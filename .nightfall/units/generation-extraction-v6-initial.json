@@ -1302,6 +1302,13 @@
     "Nightfall.GEv6.Mix.actual_code_mix",
     "Nightfall.GEv6.Mix.code_eval_bijective",
     "Nightfall.GEv6.Mix.translated_code_coordinate",
-    "Nightfall.GEv6.Mix.uniform_code_average"
+    "Nightfall.GEv6.Mix.uniform_code_average",
+    "Nightfall.GEv6.RankBallCount.tensor_depth_eventually",
+    "Nightfall.GEv6.maskOrthogonal_space",
+    "Nightfall.GEv6.maskUniform_walsh",
+    "Nightfall.GEv6.maskUniform_eq_annihilator",
+    "Nightfall.GEv6.affine_mask_entropy",
+    "Nightfall.GEv6.affine_mask_walsh",
+    "Nightfall.GEv6.affine_mask_feasible_iff"
   ]
 }

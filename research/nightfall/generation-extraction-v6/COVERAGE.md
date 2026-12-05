@@ -426,3 +426,7 @@ The actual local span and its t-th power have dimensions |Bₖ| and |tBₖ|, inc
 ### Theorem 5.6 — affine mixtures with a common linear part
 
 The code-evaluation bijection transports the simulator’s uniform character average to the actual translated binary codeword law coordinate by coordinate. actual_code_mix bounds the first-stage reads by both dim C and the pushed query-label entropy in bits divided by 2η. The deterministic sign-decoding stage uses at most two further reads per request; its budget is at most 4H₂(ε(W))/η + 2 and vanishes at zero entropy. The existing budget_le_coset endpoint bounds this entropy by H₂(X mod C). The MSE is at most 2η; setting η = τ/2 gives the final-error version. [Focused kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47477679908/artifacts/15915620457). Exact matches: **25 of 42**.
+
+### Focused clauses in Proposition 9.2 and Theorem 11.7
+
+The [depth-limit receipt](https://github.com/d3lefts/d3lefts/actions/runs/47485081662/artifacts/15918506564) proves the eventual normalized-depth lower bound for every threshold strictly below log(2)/log(3/2). The all-depth pair-XOR counts still need an exact Lean match. The [uniform affine-law receipt](https://github.com/d3lefts/d3lefts/actions/runs/47484716677/artifacts/15919175810) proves the affine-mask entropy, Walsh transform and feasibility equivalence. The six-root exclusion still needs a kernel receipt. Both focused source blobs and seven named audits are included here. Exact matches remain 25 of 42.
