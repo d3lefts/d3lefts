@@ -430,3 +430,9 @@ The code-evaluation bijection transports the simulator’s uniform character ave
 ### Focused clauses in Proposition 9.2 and Theorem 11.7
 
 The [depth-limit receipt](https://github.com/d3lefts/d3lefts/actions/runs/47485081662/artifacts/15918506564) proves the eventual normalized-depth lower bound for every threshold strictly below log(2)/log(3/2). The all-depth pair-XOR counts still need an exact Lean match. The [uniform affine-law receipt](https://github.com/d3lefts/d3lefts/actions/runs/47484716677/artifacts/15919175810) proves the affine-mask entropy, Walsh transform and feasibility equivalence. The six-root exclusion still needs a kernel receipt. Both focused source blobs and seven named audits are included here. Exact matches remain 25 of 42.
+
+### Corollary 5.12 — coset-sign information
+
+The conditional input rows are pushforwards of the uniform character law. The decoded sign is determined by the observed input on every positive-mass fiber. The coarsened generator information I(X;ε(W)) equals the decoded entropy and is bounded above by I(X;W), including at zero-mass fibers. decoded_budget_eq_information identifies this quantity directly with the stage-two budget numerator. Dividing by log 2 and applying the integrated §5.6 simulator and §4.2 label-count bound gives MSE at most 2η and the stated rank-capped budget plus 4I₂(X;ε(W))/η + 2. [Focused receipt](https://github.com/d3lefts/d3lefts/actions/runs/47504835498/artifacts/15925394847). Exact matches: **26 of 42**.
+
+The [§5.8 invariant-coset receipt](https://github.com/d3lefts/d3lefts/actions/runs/47504312457/artifacts/15926800306) covers restriction to an actual coset and the law obtained by adding an independent uniform codeword. The §5.8 simulator and binary quotient are being matched separately.
