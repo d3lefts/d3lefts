@@ -28,7 +28,7 @@ Frozen source-export PDF SHA256: `30ea043156c51b8650622a23c8083153676df840b38455
 | 6.1 | 29 | `prop:zeroerror` | Explicit proof | Exact statement match in GEFaithfulTensorCopies and its imports; [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47316000724/artifacts/15830859320). See COVERAGE for the clause mapping. |
 | 6.2 | 30 | `prop:mu` | Explicit proof | Full-rank equality case, compactness and maximal-correlation operator identity. |
 | 6.3 | 30 | `prop:vanishing` | Explicit proof | 6.2; cited maximal-correlation tensorization/data processing, entropy/event argument. |
-| 6.4 | 32 | `prop:ghz` | Explicit proof | Historical GHZTwoRayMeasurement and AmbientGHZMeasurement are related source leads; Pauli-weight marginal identity requires matching. |
+| 6.4 | 32 | `prop:ghz` | Explicit proof | Exact match. GEPauliGHZ identifies the ket density, the product branches and equality of the actual matrix traces whenever weight ≤ d < n. [Kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47529805715/artifacts/15936838053). |
 | 7.1 | 33 | `lem:coarsen` | Explicit proof | GEWyner.product_generator_cut_common, GEGK; run 81. |
 | 7.2 | 34 | `thm:onepot` | Explicit proof | GEInfoChain, GEInfoTree, GEGK, GEWyner; inherited Route 1; Pinsker/read scope. |
 | 7.3 | 39 | `thm:slowleak` | Explicit proof | 3.1, 7.2; source-defined certificate/observation calculus and slow-leakage transfer. |

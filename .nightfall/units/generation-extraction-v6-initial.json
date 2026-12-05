@@ -1324,6 +1324,11 @@
     "Nightfall.GEv6.Mix.common_subcode_information",
     "Nightfall.GEv6.Mix.same_coset_iff",
     "Nightfall.GEv6.Mix.invariant_coset_entropy",
-    "Nightfall.GEv6.Mix.common_subcode_coset_entropy"
+    "Nightfall.GEv6.Mix.common_subcode_coset_entropy",
+    "Nightfall.GEv6.PauliGHZ.existence_identity",
+    "Nightfall.GEv6.PauliGHZ.branch_state_product",
+    "Nightfall.GEv6.PauliGHZ.ghz_density_eq_ket_outer",
+    "Nightfall.GEv6.PauliGHZ.ghz_word_offdiag",
+    "Nightfall.GEv6.PauliGHZ.manuscript_ghz_pauli_expectation"
   ]
 }

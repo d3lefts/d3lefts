@@ -1,3 +1,4 @@
+import GEPauliGHZ
 import GECosetSignInformation
 import GEInvariantCoset
 import GECommonSubcode
