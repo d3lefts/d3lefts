@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-sign-information",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GECosetSignInformation"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Mix.fullRow_total",
+    "Nightfall.GEv6.Mix.coset_sign_information",
+    "Nightfall.GEv6.Mix.decoded_budget_eq_information"
+  ]
+}
