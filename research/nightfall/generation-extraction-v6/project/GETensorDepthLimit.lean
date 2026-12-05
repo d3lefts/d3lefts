@@ -23,9 +23,9 @@ theorem tensor_depth_eventually (t : ℕ → ℕ) (b : ℕ → ℝ) (c : ℝ)
   have hf : Tendsto (fun L : ℕ =>
       (log 2 + log c / (2:ℝ)^L - 1/(L:ℝ)) / (log (3/2) + log (L:ℝ)/L))
       atTop (𝓝 (log 2 / log (3/2))) := by
-    simpa using (((tendsto_const_nhds.add hpow).sub hinv).div
+    simpa only [Pi.div_def, Pi.add_def, Pi.sub_def, add_zero, sub_zero] using ((((show Tendsto (fun _ : ℕ => log 2) atTop (𝓝 (log 2)) from tendsto_const_nhds).add hpow).sub hinv).div
       (tendsto_const_nhds.add hlog) (show log (3/2:ℝ) + 0 ≠ 0 by simpa using ha.ne'))
-  filter_upwards [hf.eventually_gt hq, hcover, hcount, eventually_ge_atTop 1] with L hqL hb hcnt hL
+  filter_upwards [hf.eventually (lt_mem_nhds hq), hcover, hcount, eventually_ge_atTop 1] with L hqL hb hcnt hL
   have hL1 : 1 ≤ (L:ℝ) := by exact_mod_cast hL
   have hL0 : 0 < (L:ℝ) := by linarith
   have hP : 0 < (2:ℝ)^L := by positivity
