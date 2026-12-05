@@ -1,0 +1,18 @@
+{
+  "id": "generation-extraction-v6-dot-exact-117",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEOrderFourShadow117"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.tight_no_seven",
+    "Nightfall.GEv6.shadow3_no_seven",
+    "Nightfall.GEv6.locality3_avoiding_space_optimum",
+    "Nightfall.GEv6.locality3_linear_shadow_entropy",
+    "Nightfall.GEv6.manuscript_shadow3_sub_ten_not_uniform_affine",
+    "Nightfall.GEv6.manuscript_shadow3_avoiding_dimension",
+    "Nightfall.GEv6.manuscript_shadow3_dimension_six_witness",
+    "Nightfall.GEv6.manuscript_order_four_shadow3_bounds",
+    "Nightfall.GEv6.manuscript_shadow3_nine_bit_exact"
+  ]
+}
