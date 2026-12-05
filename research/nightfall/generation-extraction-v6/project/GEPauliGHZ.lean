@@ -44,9 +44,11 @@ noncomputable def ghzDensity : Matrix (Config I) (Config I) ℂ :=
     matrixUnit (constantConfig false) (constantConfig true) a b +
     matrixUnit (constantConfig true) (constantConfig false) a b) / 2
 
+noncomputable def ghzAmplitude : ℂ := (Real.sqrt (1/2 : ℝ) : ℂ)
+
 noncomputable def ghzKet (a : Config I) : ℂ :=
   if a = constantConfig false ∨ a = constantConfig true then
-    (Real.sqrt (1/2 : ℝ) : ℂ) else 0
+    ghzAmplitude else 0
 
 theorem existence_identity (p : I → Pauli) (hw : weight p < Fintype.card I) :
     ∃ i, p i = .identity := by
@@ -72,14 +74,16 @@ theorem branch_state_product (z : Bool) (a b : Config I) :
 
 theorem ghz_density_eq_ket_outer (hne : (constantConfig false : Config I) ≠ constantConfig true)
     (a b : Config I) : ghzDensity a b = ghzKet a * star (ghzKet b) := by
-  have hs : (Real.sqrt (1/2 : ℝ) : ℂ) * (Real.sqrt (1/2 : ℝ) : ℂ) = (1/2 : ℂ) := by
+  have hstar : star ghzAmplitude = ghzAmplitude := by simp [ghzAmplitude]
+  have hs : ghzAmplitude * ghzAmplitude = (1/2 : ℂ) := by
+    unfold ghzAmplitude
     rw [← Complex.ofReal_mul, ← pow_two, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 1/2)]
     norm_num
   by_cases ha0 : a = constantConfig false <;> by_cases ha1 : a = constantConfig true <;>
     by_cases hb0 : b = constantConfig false <;> by_cases hb1 : b = constantConfig true
   all_goals try solve | exact False.elim (hne (ha0.symm.trans ha1)) |
     exact False.elim (hne (hb0.symm.trans hb1))
-  all_goals simp [ghzDensity, ghzKet, branchState, matrixUnit, ha0, ha1, hb0, hb1, hs]
+  all_goals simp [ghzDensity, ghzKet, branchState, matrixUnit, ha0, ha1, hb0, hb1, hne, hne.symm, hstar, hs]
 
 theorem ghz_word_offdiag (p : I → Pauli) (hw : weight p < Fintype.card I)
     (a b : Bool) (hab : a ≠ b) :
