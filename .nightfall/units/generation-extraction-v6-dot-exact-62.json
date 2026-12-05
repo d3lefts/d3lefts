@@ -1,0 +1,20 @@
+{
+  "id": "generation-extraction-v6-dot-exact-62",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEFaithfulCorrelationCompact"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.continuous_localLeft",
+    "Nightfall.GEv6.FullRank.continuous_localRight",
+    "Nightfall.GEv6.FullRank.continuous_trace_pair",
+    "Nightfall.GEv6.FullRank.trace_pair_smul",
+    "Nightfall.GEv6.FullRank.trace_pair_real",
+    "Nightfall.GEv6.FullRank.localLeft_injective",
+    "Nightfall.GEv6.FullRank.localRight_injective",
+    "Nightfall.GEv6.FullRank.faithful_local_energy_compact",
+    "Nightfall.GEv6.FullRank.local_left_energy_compact",
+    "Nightfall.GEv6.FullRank.local_right_energy_compact",
+    "Nightfall.GEv6.FullRank.exists_unit_phase"
+  ]
+}
