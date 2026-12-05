@@ -4,6 +4,7 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 
 namespace Nightfall.GEv6.HermitianWeyl
 open Finset Classical
+open scoped ComplexOrder
 open Nightfall.GEv6.LocalMove Nightfall.GEv6.WeylRank Nightfall.GEv6.ActualLocalSpan
 noncomputable section
 variable {n : ℕ} (C : Submodule (ZMod 2) (Word n))
