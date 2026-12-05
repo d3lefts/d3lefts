@@ -68,8 +68,12 @@ def localEnergy {D : Type*} (ρ : Sq I) (L : Sq D → Sq I) (x : Sq D) : ℝ :=
 theorem local_energy_continuous {D : Type*} (ρ : Sq I) (L : Sq D → Sq I)
     (hL : Continuous L) : Continuous (localEnergy ρ L) := by
   have hdiag : Continuous (fun x : Sq D => (L x, L x)) := hL.prodMk hL
-  have hpair : Continuous (fun x : Sq D => tracePair ρ (L x) (L x)) :=
-    (continuous_trace_pair (I := I) ρ).comp hdiag
+  let pair : Sq I × Sq I → ℂ := fun y => tracePair ρ y.1 y.2
+  let diag : Sq D → Sq I × Sq I := fun x => (L x, L x)
+  have hp : Continuous pair := continuous_trace_pair (I := I) ρ
+  have hd : Continuous diag := hdiag
+  have hpair : Continuous (pair ∘ diag) := hp.comp hd
+  change Continuous ((fun z : ℂ => z.re) ∘ (pair ∘ diag))
   exact Complex.continuous_re.comp hpair
 
 theorem local_energy_positive {D : Type*} (ρ : Sq I) (hr : ρ.PosDef)
