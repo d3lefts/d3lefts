@@ -2,10 +2,14 @@
   "id": "generation-extraction-v6-invariant-coset",
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
-    "GEInvariantCoset"
+    "GEInvariantSimulation"
   ],
   "declarations": [
     "Nightfall.GEv6.Mix.invariant_coset_restriction",
-    "Nightfall.GEv6.Mix.invariant_uniform_code_average"
+    "Nightfall.GEv6.Mix.invariant_uniform_code_average",
+    "Nightfall.GEv6.Mix.wordSign_sq",
+    "Nightfall.GEv6.Mix.sign_shift_coordinate",
+    "Nightfall.GEv6.Mix.invariant_simulator_law",
+    "Nightfall.GEv6.Mix.invariant_simulator_budget"
   ]
 }
