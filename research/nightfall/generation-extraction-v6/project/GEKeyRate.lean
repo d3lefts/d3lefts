@@ -4,7 +4,7 @@ import GEVanishingKeyEvent
 namespace Nightfall.GEv6.FullRank
 open Finset Real Nightfall.GEv6 Nightfall.GEv6.ParallelOptimum
 
-variable {K : Type*} [Fintype K] [DecidableEq K]
+variable {K : Type} [Fintype K] [DecidableEq K]
 
 theorem key_entropy_le_log_card (p : K → ℝ)
     (hp : ∀ x, 0 ≤ p x) (ht : ∑ x, p x = 1) :
@@ -27,7 +27,7 @@ theorem entropy_single_key_bound (p : K → ℝ)
     entropy p ≤ Real.log 2 + (1-p a) * Real.log (Fintype.card K : ℝ) := by
   let c : K → Bool := fun x => decide (x = a)
   have htrue : sliceMass c p true = p a := by simp [sliceMass,c]
-  have htot : ∑ b, sliceMass c p b = 1 := slice_mass_total c p ht
+  have htot : ∑ b, sliceMass c p b = 1 := (slice_mass_total c p).trans ht
   have hfalse : sliceMass c p false = 1 - p a := by
     rw [Fintype.sum_bool, htrue] at htot
     linarith
@@ -51,7 +51,7 @@ theorem entropy_single_key_bound (p : K → ℝ)
       apply div_nonneg _ (slice_nonneg c p hp false)
       split <;> simp_all
   rw [entropy_coarsening c p hp, Fintype.sum_bool, hterm, add_zero]
-  exact add_le_add hbit (hfalse ▸ hrest)
+  exact add_le_add hbit (by simpa only [hfalse] using hrest)
 
 theorem positive_key_rate_mass_gap (p : K → ℝ)
     (hp : ∀ x, 0 ≤ p x) (ht : ∑ x, p x = 1) (a : K)
@@ -67,7 +67,6 @@ theorem positive_key_rate_mass_gap (p : K → ℝ)
   have h := (div_le_div_of_nonneg_right (entropy_single_key_bound p hp ht a) hl.le)
   rw [add_div, div_self hl.ne', mul_div_assoc] at h
   have hcap := mul_le_mul_of_nonneg_left hsize h1
-  have hm : (1-p a)*(b*n) ≤ (1-p a)*(b*n) := le_rfl
   apply (div_le_iff₀ (by positivity : 0 < 2*b)).2
   have ht : n*r ≤ n*((1-p a)*(2*b)) := by
     nlinarith only [hrate,h,hcap,hsmall]
