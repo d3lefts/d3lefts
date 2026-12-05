@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-dot-tight-root-fast",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETightRootFast"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.fast_tight_root_candidates_eq",
+    "Nightfall.GEv6.tight_fast_root_29",
+    "Nightfall.GEv6.tight_fast_root_29_transport"
+  ]
+}
