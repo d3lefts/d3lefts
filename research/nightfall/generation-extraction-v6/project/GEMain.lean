@@ -91,6 +91,7 @@ import GEWeylRank
 import GEWeylCompositional
 import GEIntersecting
 import GEOrderFourAmbientOptimum
+import GEOrderFourLocalityFive
 import GEOrderFourAmbientShadow
 import GEOrderFourCodeSupport
 import GEOrderFourCodePush

@@ -43,7 +43,7 @@ Frozen source-export PDF SHA256: `30ea043156c51b8650622a23c8083153676df840b38455
 | 10.2 | 51 | `prop:classicaltask` | Explicit proof | Exact match. GEActualTaskRecovery bounds adaptive recovery and exhibits a fixed attaining set. GETaskComparison and GEQuantumSliceOptimum give equal-budget dominance. GEClassicalParity, GEParityPath and GEParityQuantumLower give classical and quantum parity costs for arbitrary u. |
 | 11.1 | 52 | `thm:shadow` | Explicit proof | Exact match. GETensorShadowManuscript gives the full bit-normalized chain, complementary equality and saturation threshold on the ambient objective. GETensorShadowMaxima proves the finite maxima attain. |
 | 11.2 | 53 | `cor:robustshadow` | Explicit proof | Matching clean statement: `Nightfall.GEv6.robust_known_support_bits`; both bit-normalized inequalities, [replay #241](https://github.com/d3lefts/d3lefts/actions/runs/47249259618). |
-| 11.3 | 54 | `prop:14bits` | Explicit proof | GEOrbitRealization, GEShadowOptima; rank-five missing masks and complementary subspace, Wyner transfer. |
+| 11.3 | 54 | `prop:14bits` | Explicit proof | Exact statement match: GEOrderFourLocalityFive, run #635; actual ambient lower bound and attaining law, using a certified alternative 14-dimensional test space. |
 | 11.4 | 55 | `prop:fourierdual` | Explicit proof | GEWalshCollision, GEShadow, GEConcreteShadow; atom majorant and entropy bridge. |
 | 11.5 | 55 | `prop:shadow34` | Explicit proof | GEConcreteShadow, GEWalshRealization, GEShadowOptima, GEReadoutShadow. |
 | 11.6 | 57 | `prop:collisionopt` | Explicit proof | Exact sign-off: GEOrderFourCollisionOptimal proves the two attained certificate minima in run #609; underlying Walsh feasibility and no stronger certificate are both certified. |

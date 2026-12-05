@@ -406,3 +406,7 @@ For a fixed partition, the infimum over block-product generators equals the bloc
 ### Indistinguishable physical code-space states (§8.4)
 
 For each missing Weyl index, missing_local_density_pair gives two distinct positive semidefinite, trace-one matrices agreeing on every member of the actual local observable span. [Focused kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47444692863/artifacts/15899777754). The real invisible dimension and full equivalence still require final integration. Exact statement count stays at 21 of 42.
+
+### Proposition 11.3 — exact fourteen-bit locality-five optimum
+
+[Fresh kernel replay](https://github.com/d3lefts/d3lefts/actions/runs/47450439001/artifacts/15904193650) matches the statement on frozen source-export page 54 in the actual 81-coordinate marginal model. A feasible annihilator-backed law attains 14 bits; every feasible law, with arbitrary weights and support, costs at least 14 bits. The proof uses an alternative equivalent-size test subspace (the two lowest mask bits vanish) certified to lie inside the rank-five ball, rather than assuming the paper's coordinate presentation of its test subspace. The rank-six seed is closed under the certified orbit moves and misses that test space. The lightweight annihilator module is separated from the unrelated locality-three exhaustive search without changing existing statement names. Exact manuscript sign-offs: **22 of 42**.

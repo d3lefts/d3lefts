@@ -1,4 +1,4 @@
-import GEXorExclusionCore
+import GEAnnihilatorWitnesses
 import GEOrbitRealization
 
 /-! The actual tight set and symmetry reduction to six smallest
@@ -180,10 +180,6 @@ theorem tight_no_seven (H : Finset (BitVec 16)) (hH : XorSpace H)
 
 /-- The explicit six-dimensional lower witness in the manuscript.
 This enumerates all 64 XOR sums, and checks every nonzero rank. -/
-def spanMaskList : List (BitVec 16) → List (BitVec 16)
-  | [] => [0]
-  | b::bs => let s := spanMaskList bs; s ++ s.map (fun x => x ^^^ b)
-
 def locality3Basis : List (BitVec 16) := [47883,64200,51980,8370,56419,2153]
 
 set_option maxRecDepth 100000 in
