@@ -38,7 +38,13 @@ theorem entropy_single_key_bound (p : K → ℝ)
     · simp [htrue,hz]
     · have hpnt : entropy (conditionalMass c p true) = 0 := by
         unfold entropy conditionalMass
-        simp [c,htrue,hz]
+        simp only [c, decide_eq_true_eq, htrue]
+        apply Finset.sum_eq_zero
+        intro x _
+        by_cases h : x = a
+        · subst x
+          simp [hz, Real.negMulLog]
+        · simp [h, Real.negMulLog]
       rw [hpnt,mul_zero]
   have hrest : sliceMass c p false * entropy (conditionalMass c p false) ≤
       sliceMass c p false * Real.log (Fintype.card K : ℝ) := by
@@ -50,7 +56,7 @@ theorem entropy_single_key_bound (p : K → ℝ)
       unfold conditionalMass
       apply div_nonneg _ (slice_nonneg c p hp false)
       split <;> simp_all
-  rw [entropy_coarsening c p hp, Fintype.sum_bool, hterm, add_zero]
+  rw [entropy_coarsening c p hp, Fintype.sum_bool, hterm, zero_add]
   exact add_le_add hbit (by simpa only [hfalse] using hrest)
 
 theorem positive_key_rate_mass_gap (p : K → ℝ)
