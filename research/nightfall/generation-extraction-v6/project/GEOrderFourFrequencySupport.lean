@@ -34,7 +34,7 @@ theorem concrete_collision_tight (p F : Mask16 → ℝ)
     unfold a b
     by_cases hs : s = 0
     · subst s
-      rw [if_pos rfl,realMaskWalsh_zero,hp1,one_pow,mul_one]
+      rw [if_pos rfl,realMaskWalsh_zero p,hp1,one_pow,mul_one]
     · rw [if_neg hs]
       by_cases hr : s ∈ bvRankBall pureBV k
       · simp [hv s hr hs]
@@ -69,9 +69,9 @@ theorem concrete_collision_tight (p F : Mask16 → ℝ)
   rw [pow_two] at hh
   rcases mul_eq_zero.mp hh with h | h <;> exact h
 
+set_option maxRecDepth 10000 in
 /-- The star certificate forces every nonzero frequency of a saturating
 law into exactly the six tight orbit classes. -/
-set_option maxRecDepth 10000 in
 theorem shadow3_saturation_tight (p : Mask16 → ℝ)
     (hp : ∀ x, 0 ≤ p x) (hp1 : ∑ x, p x = 1)
     (hv : shadowVanish 3 p) (he : (∑ x, (p x)^2) = 1/512) :
@@ -79,6 +79,7 @@ theorem shadow3_saturation_tight (p : Mask16 → ℝ)
   let F : Mask16 → ℝ := fun x => (maskCertificate 4 x : ℝ)
   have hF : ∀ x, 0 ≤ F x := by
     intro x
+    change (0 : ℝ) ≤ (walshCertWeight 4 (orbitIndex x) : ℝ)
     exact_mod_cast star_weight_nonnegative ⟨orbitIndex x,orbit_index_bound x⟩
   have h0 : F 0 = 1881792 := by
     norm_num [F,maskCertificate,walshCertWeight,show orbitIndex (0:Mask16)=0 by decide]
@@ -87,9 +88,9 @@ theorem shadow3_saturation_tight (p : Mask16 → ℝ)
     norm_num [walshCertExpected,show orbitIndex (0:Mask16)=0 by decide]
   have hs (s : Mask16) (hn : s ∉ bvRankBall pureBV 3) : realMaskWalsh F s ≤ 0 := by
     rw [show realMaskWalsh F s = _ from real_mask_walsh_int_cast 4 s]
-    have hr : 3 < maskRank s := by
-      apply Nat.lt_of_not_ge
-      exact fun h => hn ((order_four_rank_realization 3 s).mpr h)
+    rw [order_four_rank_realization 3 s] at hn
+    have hr : 3 < orbitRank (orbitIndex s) := lt_of_not_ge hn
+    change (walshCertExpected 4 (orbitIndex s) : ℝ) ≤ 0
     exact_mod_cast star_sign_checked ⟨orbitIndex s,orbit_index_bound s⟩ hr
   have heq : (∑ x, (p x)^2) = realMaskWalsh F 0/(65536*F 0) := by
     rw [he,h0,hhat]
@@ -97,11 +98,10 @@ theorem shadow3_saturation_tight (p : Mask16 → ℝ)
   intro s hs0 hpz
   have hr : s ∉ bvRankBall pureBV 3 := fun h => hpz (hv s h hs0)
   by_contra ht
-  have hr' : 3 < maskRank s := by
-    apply Nat.lt_of_not_ge
-    exact fun h => hr ((order_four_rank_realization 3 s).mpr h)
+  have hr' : 3 < orbitRank (orbitIndex s) := lt_of_not_ge (fun hh => hr ((order_four_rank_realization 3 s).mpr hh))
   have hn : realMaskWalsh F s < 0 := by
     rw [show realMaskWalsh F s = _ from real_mask_walsh_int_cast 4 s]
+    change (walshCertExpected 4 (orbitIndex s) : ℝ) < 0
     exact_mod_cast star_strict_checked ⟨orbitIndex s,orbit_index_bound s⟩ hr' ht
   exact hpz (concrete_collision_tight p F hp hp1 hF (by rw [h0]; norm_num)
     3 hv hs heq s hr hn)
