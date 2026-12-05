@@ -434,3 +434,9 @@ The [depth-limit receipt](https://github.com/d3lefts/d3lefts/actions/runs/474850
 ### Verified final affine and nine-bit implications (§11.7)
 
 [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47515977374/artifacts/15933630506) combines the exact 512-point support and the spatial and Fourier equality conclusions. It also proves the ten-bit lower bound for any feasible uniform affine law, conditional on the exact avoiding-space cardinality bound of 64. The six-root combined exclusion is not yet certified; exact manuscript matches remain **25 of 42**.
+
+### Corollaries 5.7 and 5.12 — actual coset refinements and information charges
+
+The [common-subcode receipt](https://github.com/d3lefts/d3lefts/actions/runs/47505338268/artifacts/15926189738) verifies an actual mixture of translates of the common subcode reproduces the original heterogeneous uniform-affine law. The true quotient entropy equals the original generator information plus the expected dimension excess times log 2. The §5.6 simulator, with the §4.2 label-count bound, gives Corollary 5.7, including the rank cap and the equality refinement.
+
+The [decoded-sign receipt](https://github.com/d3lefts/d3lefts/actions/runs/47504835498/artifacts/15925394847) verifies the entropy charged by the actual simulator equals its sign statistic's mutual information with the input and is bounded by the original generator information, including zero-mass fibers. Substitution into §5.6 and §4.2 gives Corollary 5.12 with the exact constants. The separate [invariant-coset receipt](https://github.com/d3lefts/d3lefts/actions/runs/47504312457/artifacts/15926800306) is also integrated as a §5.8 component. Exact matches: **27 of 42**. The aggregate replay is still open.

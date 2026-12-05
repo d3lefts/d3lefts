@@ -18,12 +18,12 @@ Frozen source-export PDF SHA256: `30ea043156c51b8650622a23c8083153676df840b38455
 | 5.4 | 17 | `lem:condmean` | Explicit proof | Matching [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47267808851). `piece_posterior`, `cond_mean_decoded`, `blockG_mem_unit`, `blockG_lipschitz`: exact transcript posterior, class-pinched mean, range and squared bound with constant 4. |
 | 5.5 | 19 | `lem:greedy` | Explicit proof | GEEntropyPayment, GEInfoTree, GEComponent; posterior minority-entropy greedy step. |
 | 5.6 | 19 | `thm:mix` | Explicit proof | Exact match. GEActualCodeMixture, GECodeCosetTransport, GEMixTheorem and GEMixCoset give deterministic simulation on actual translated codewords, the rank and entropy read budgets and the zero-entropy clause. |
-| 5.7 | 20 | `cor:subspace` | Explicit proof | 5.6; common-subspace coset refinement and entropy budget. |
+| 5.7 | 20 | `cor:subspace` | Explicit proof | Exact match. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47505338268/artifacts/15926189738) verifies a common-subcode mixture reproducing the actual law and the exact quotient entropy correction. Apply the integrated §5.6 theorem to the refined common-code law with the §4.2 label-count cap. |
 | 5.8 | 21 | `cor:symmetry` | Explicit proof | 5.6; invariance implies uniform conditional cosets. |
 | 5.9 | 22 | `lem:indep` | Explicit proof | 4.2; independent read labels and uniform posterior; historical Paper VII affine-posterior. |
 | 5.10 | 23 | `thm:reduction` | Explicit proof | 5.3–5.4, 5.9; compressed pinched effect and sign-law reduction. |
 | 5.11 | 24 | `cor:compose` | Explicit proof | 3.1, 5.10; decoded-sign simulation and error accounting. |
-| 5.12 | 24 | `cor:signinfo` | Explicit proof | 5.6; deterministic coset-sign statistic entropy identity. |
+| 5.12 | 24 | `cor:signinfo` | Explicit proof | Exact match. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47504835498/artifacts/15925394847) identifies the actual sign decoder’s entropy charge with I(X;ε(W)) and bounds it by I(X;W). The same selected signs and the integrated §5.6 simulator and §4.2 label-count cap give the claimed read/MSE bounds. |
 | 5.13 | 27 | `cor:quadratic` | Explicit proof | 4.2, 5.6, 5.8; cited quadratic converse to polynomial method requires formal dependency/bridge. |
 | 6.1 | 29 | `prop:zeroerror` | Explicit proof | Exact statement match in GEFaithfulTensorCopies and its imports; [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47316000724/artifacts/15830859320). See COVERAGE for the clause mapping. |
 | 6.2 | 30 | `prop:mu` | Explicit proof | Full-rank equality case, compactness and maximal-correlation operator identity. |

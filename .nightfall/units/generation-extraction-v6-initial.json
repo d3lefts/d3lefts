@@ -1312,6 +1312,18 @@
     "Nightfall.GEv6.affine_mask_feasible_iff",
     "Nightfall.GEv6.shadow3_affine_entropy_bits_of_card_bound",
     "Nightfall.GEv6.shadow3_not_uniform_affine_of_card_bound",
-    "Nightfall.GEv6.manuscript_shadow3_nine_bit_exact"
+    "Nightfall.GEv6.manuscript_shadow3_nine_bit_exact",
+    "Nightfall.GEv6.Mix.invariant_coset_restriction",
+    "Nightfall.GEv6.Mix.invariant_uniform_code_average",
+    "Nightfall.GEv6.Mix.fullRow_total",
+    "Nightfall.GEv6.Mix.coset_sign_information",
+    "Nightfall.GEv6.Mix.decoded_budget_eq_information",
+    "Nightfall.GEv6.Mix.affineRow_entropy",
+    "Nightfall.GEv6.Mix.common_subcode_invariant",
+    "Nightfall.GEv6.Mix.invariant_coset_mixture",
+    "Nightfall.GEv6.Mix.common_subcode_information",
+    "Nightfall.GEv6.Mix.same_coset_iff",
+    "Nightfall.GEv6.Mix.invariant_coset_entropy",
+    "Nightfall.GEv6.Mix.common_subcode_coset_entropy"
   ]
 }
