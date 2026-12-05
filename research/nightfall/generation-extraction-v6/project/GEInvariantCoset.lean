@@ -30,5 +30,21 @@ theorem invariant_coset_restriction
     field_simp
   · simp [hy]
 
+/-- Sampling a representative from p and then an independent uniform
+codeword gives the same expectation for every test function. -/
+theorem invariant_uniform_code_average
+    (hi : ∀ x (c : C), p (x + c.val) = p x) (f : Word n → ℝ) :
+    (∑ x, p x * ((∑ c : C, f (x + c.val)) / Fintype.card C)) = ∑ x, p x * f x := by
+  classical
+  have hshift (c : C) : (∑ x, p x * f (x + c.val)) = ∑ x, p x * f x := by
+    calc
+      _ = ∑ x, p (x+c.val) * f (x+c.val) := by simp_rw [hi]
+      _ = _ := (Equiv.addRight c.val).sum_comp (fun x => p x * f x)
+  simp_rw [← mul_div_assoc, Finset.mul_sum]
+  rw [← Finset.sum_div, Finset.sum_comm]
+  simp_rw [hshift]
+  have hc : (Fintype.card C : ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
+  simp [nsmul_eq_mul, hc]
+
 end
 end Nightfall.GEv6.Mix

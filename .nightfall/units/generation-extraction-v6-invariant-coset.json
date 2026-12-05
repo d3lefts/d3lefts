@@ -5,6 +5,7 @@
     "GEInvariantCoset"
   ],
   "declarations": [
-    "Nightfall.GEv6.Mix.invariant_coset_restriction"
+    "Nightfall.GEv6.Mix.invariant_coset_restriction",
+    "Nightfall.GEv6.Mix.invariant_uniform_code_average"
   ]
 }
