@@ -1,0 +1,19 @@
+{
+  "id": "generation-extraction-v6-dot-tight-packed29",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETightPacked29"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.tight_packed_29_part0",
+    "Nightfall.GEv6.tight_packed_29_part1",
+    "Nightfall.GEv6.tight_packed_29_part2",
+    "Nightfall.GEv6.tight_packed_29_part3",
+    "Nightfall.GEv6.tight_packed_29_part4",
+    "Nightfall.GEv6.tight_packed_29_part5",
+    "Nightfall.GEv6.tight_packed_29_part6",
+    "Nightfall.GEv6.tight_packed_29_part7",
+    "Nightfall.GEv6.tight_root_29_packed_eq",
+    "Nightfall.GEv6.tight_root_29_packed_cover"
+  ]
+}
