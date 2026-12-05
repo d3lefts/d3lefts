@@ -1,0 +1,99 @@
+import GEFaithfulCorrelationCompact
+
+namespace Nightfall.GEv6.FullRank
+open Matrix
+open scoped Kronecker Matrix.Norms.Elementwise
+noncomputable section
+variable {I J : Type*} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
+variable [Nonempty I] [Nonempty J]
+
+theorem localLeft_norm_trace (ρ : Sq (I × J)) (X : Sq I) :
+    tracePair ρ (localLeft (J:=J) X) (localLeft (J:=J) X) =
+      (ρ * ((X.conjTranspose * X) ⊗ₖ (1 : Sq J))).trace := by
+  simp only [tracePair, localLeft, Matrix.conjTranspose_kronecker, Matrix.conjTranspose_one,
+    ← Matrix.mul_kronecker_mul, one_mul]
+
+theorem localRight_norm_trace (ρ : Sq (I × J)) (Y : Sq J) :
+    tracePair ρ (localRight (I:=I) Y) (localRight (I:=I) Y) =
+      (ρ * ((1 : Sq I) ⊗ₖ (Y.conjTranspose * Y))).trace := by
+  simp only [tracePair, localRight, Matrix.conjTranspose_kronecker, Matrix.conjTranspose_one,
+    ← Matrix.mul_kronecker_mul, one_mul]
+
+theorem local_cross_trace (ρ : Sq (I × J)) (X : Sq I) (Y : Sq J) :
+    tracePair ρ (localLeft (J:=J) X) (localRight (I:=I) Y) =
+      (ρ * (X.conjTranspose ⊗ₖ Y)).trace := by
+  simp only [tracePair, localLeft, localRight, Matrix.conjTranspose_kronecker,
+    Matrix.conjTranspose_one, ← Matrix.mul_kronecker_mul, one_mul, mul_one]
+
+theorem faithful_local_correlation_norm_lt
+    (ρ : Sq (I × J)) (hr : ρ.PosDef) (ht : ρ.trace = 1) (X : Sq I) (Y : Sq J)
+    (hm : (ρ * localLeft (J:=J) X).trace = 0)
+    (hX : (tracePair ρ (localLeft (J:=J) X) (localLeft (J:=J) X)).re = 1)
+    (hY : (tracePair ρ (localRight (I:=I) Y) (localRight (I:=I) Y)).re = 1) :
+    ‖tracePair ρ (localLeft (J:=J) X) (localRight (I:=I) Y)‖ < 1 := by
+  let A := localLeft (J:=J) X
+  let B := localRight (I:=I) Y
+  obtain ⟨c,hc,he⟩ := exists_unit_phase (tracePair ρ A B)
+  have hcy : localRight (I:=I) (c • Y) = c • B := Matrix.kronecker_smul c (1 : Sq I) Y
+  have hrot : tracePair ρ A (c • B) = c * tracePair ρ A B := by
+    simpa using trace_pair_smul ρ A B 1 c
+  have hnX : tracePair ρ A A = 1 := by
+    rw [← trace_pair_real ρ A hr.isHermitian, show (tracePair ρ A A).re = 1 from hX]
+    norm_num
+  have hnY : tracePair ρ B B = 1 := by
+    rw [← trace_pair_real ρ B hr.isHermitian, show (tracePair ρ B B).re = 1 from hY]
+    norm_num
+  have hny : tracePair ρ (localRight (I:=I) (c • Y)) (localRight (I:=I) (c • Y)) = 1 := by
+    rw [hcy, trace_pair_smul, hc, hnY, one_mul]
+  have h := faithful_local_trace_correlation_lt ρ hr ht X (c • Y) hm
+    ((localLeft_norm_trace ρ X).symm.trans hnX)
+    ((localRight_norm_trace ρ (c • Y)).symm.trans hny)
+  rw [← local_cross_trace, hcy, ← show localLeft (J:=J) X = A from rfl, hrot, he] at h
+  simpa using h
+
+/-- A single strict subunit bound applies to the entire actual family
+of centered, variance-normalized local operators. The proof takes its
+maximum on a larger compact feasible set, with only left centered. -/
+theorem manuscript_faithful_maximal_correlation_lt_one
+    (ρ : Sq (I × J)) (hr : ρ.PosDef) (ht : ρ.trace = 1) :
+    ∃ m : ℝ, m < 1 ∧ ∀ (X : Sq I) (Y : Sq J),
+      (ρ * (X ⊗ₖ (1 : Sq J))).trace = 0 →
+      (ρ * ((X.conjTranspose * X) ⊗ₖ (1 : Sq J))).trace = 1 →
+      (ρ * ((1 : Sq I) ⊗ₖ (Y.conjTranspose * Y))).trace = 1 →
+      ‖(ρ * (X.conjTranspose ⊗ₖ Y)).trace‖ ≤ m := by
+  let Sx : Set (Sq I) := {x |
+    (tracePair ρ (localLeft (J:=J) x) (localLeft (J:=J) x)).re = 1}
+  let Sy : Set (Sq J) := {y |
+    (tracePair ρ (localRight (I:=I) y) (localRight (I:=I) y)).re = 1}
+  let P : Set (Sq I) := {x | (ρ * localLeft (J:=J) x).trace = 0}
+  have hP : IsClosed P := by
+    apply isClosed_eq _ continuous_const
+    have h : Continuous (fun x : Sq I => tracePair ρ 1 (localLeft (J:=J) x)) :=
+      (continuous_trace_pair ρ).comp (continuous_const.prodMk continuous_localLeft)
+    simpa [tracePair] using h
+  have hK : IsCompact ((Sx ∩ P) ×ˢ Sy) :=
+    ((local_left_energy_compact ρ hr).inter_right hP).prod (local_right_energy_compact ρ hr)
+  let f := fun p : Sq I × Sq J =>
+    ‖tracePair ρ (localLeft (J:=J) p.1) (localRight (I:=I) p.2)‖
+  have hf : Continuous f :=
+    ((continuous_trace_pair ρ).comp <|
+      (continuous_localLeft.comp continuous_fst).prodMk
+        (continuous_localRight.comp continuous_snd)).norm
+  obtain ⟨m,hm,hbound⟩ := continuous_compact_strict_uniform _ hK f hf (by
+    rintro ⟨x,y⟩ ⟨⟨hx,hx₀⟩,hy⟩
+    exact faithful_local_correlation_norm_lt ρ hr ht x y hx₀ hx hy)
+  refine ⟨m,hm,?_⟩
+  intro x y hx hxx hyy
+  have a : x ∈ Sx := by
+    change (tracePair ρ (localLeft (J:=J) x) (localLeft (J:=J) x)).re = 1
+    rw [localLeft_norm_trace, hxx]
+    norm_num
+  have b : y ∈ Sy := by
+    change (tracePair ρ (localRight (I:=I) y) (localRight (I:=I) y)).re = 1
+    rw [localRight_norm_trace, hyy]
+    norm_num
+  have h := hbound (x,y) ⟨⟨a,hx⟩,b⟩
+  simpa only [f, local_cross_trace] using h
+
+end
+end Nightfall.GEv6.FullRank

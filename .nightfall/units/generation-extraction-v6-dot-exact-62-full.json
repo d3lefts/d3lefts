@@ -1,0 +1,14 @@
+{
+  "id": "generation-extraction-v6-dot-exact-62-full",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEFaithfulCorrelationManuscript"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.localLeft_norm_trace",
+    "Nightfall.GEv6.FullRank.localRight_norm_trace",
+    "Nightfall.GEv6.FullRank.local_cross_trace",
+    "Nightfall.GEv6.FullRank.faithful_local_correlation_norm_lt",
+    "Nightfall.GEv6.FullRank.manuscript_faithful_maximal_correlation_lt_one"
+  ]
+}
