@@ -64,19 +64,30 @@ theorem manuscript_faithful_maximal_correlation_lt_one
   let Sy : Set (Sq J) := {y |
     (tracePair ρ (localRight (I:=I) y) (localRight (I:=I) y)).re = 1}
   let P : Set (Sq I) := {x | (ρ * localLeft (J:=J) x).trace = 0}
+  let left : Sq I → Sq (I × J) := localLeft
+  let right : Sq J → Sq (I × J) := localRight
+  let pair : Sq (I × J) × Sq (I × J) → ℂ := fun z => tracePair ρ z.1 z.2
+  have hleft : Continuous left := continuous_localLeft
+  have hright : Continuous right := continuous_localRight
+  have hpair : Continuous pair := continuous_trace_pair ρ
   have hP : IsClosed P := by
     apply isClosed_eq _ continuous_const
-    have h : Continuous (fun x : Sq I => tracePair ρ 1 (localLeft (J:=J) x)) :=
-      (continuous_trace_pair ρ).comp (continuous_const.prodMk continuous_localLeft)
-    simpa [tracePair] using h
-  have hK : IsCompact ((Sx ∩ P) ×ˢ Sy) :=
-    ((local_left_energy_compact ρ hr).inter_right hP).prod (local_right_energy_compact ρ hr)
-  let f := fun p : Sq I × Sq J =>
-    ‖tracePair ρ (localLeft (J:=J) p.1) (localRight (I:=I) p.2)‖
-  have hf : Continuous f :=
-    ((continuous_trace_pair ρ).comp <|
-      (continuous_localLeft.comp continuous_fst).prodMk
-        (continuous_localRight.comp continuous_snd)).norm
+    let center : Sq I → Sq (I × J) × Sq (I × J) := fun x => (1, left x)
+    have hc : Continuous center := continuous_const.prodMk hleft
+    have h : Continuous (pair ∘ center) := hpair.comp hc
+    simpa only [pair, center, Function.comp_apply, tracePair, Matrix.conjTranspose_one,
+      one_mul, left] using h
+  have hSx : IsCompact Sx := local_left_energy_compact ρ hr
+  have hSy : IsCompact Sy := local_right_energy_compact ρ hr
+  have hK : IsCompact ((Sx ∩ P) ×ˢ Sy) := (hSx.inter_right hP).prod hSy
+  let arg : Sq I × Sq J → Sq (I × J) × Sq (I × J) :=
+    fun z => (left z.1, right z.2)
+  let f : Sq I × Sq J → ℝ :=
+    fun z => ‖tracePair ρ (localLeft (J:=J) z.1) (localRight (I:=I) z.2)‖
+  have harg : Continuous arg := (hleft.comp continuous_fst).prodMk (hright.comp continuous_snd)
+  have hf : Continuous f := by
+    change Continuous (fun z => ‖(pair ∘ arg) z‖)
+    exact (hpair.comp harg).norm
   obtain ⟨m,hm,hbound⟩ := continuous_compact_strict_uniform _ hK f hf (by
     rintro ⟨x,y⟩ ⟨⟨hx,hx₀⟩,hy⟩
     exact faithful_local_correlation_norm_lt ρ hr ht x y hx₀ hx hy)
