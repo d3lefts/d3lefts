@@ -1,6 +1,7 @@
 import GEParallelOptimum
 
 namespace Nightfall.GEv6.Mix
+open Classical
 open Finset Nightfall.GEv6.LocalMove Nightfall.GEv6.ParallelOptimum
 noncomputable section
 
@@ -39,7 +40,7 @@ theorem invariant_uniform_code_average
   have hshift (c : C) : (∑ x, p x * f (x + c.val)) = ∑ x, p x * f x := by
     calc
       _ = ∑ x, p (x+c.val) * f (x+c.val) := by simp_rw [hi]
-      _ = _ := (Equiv.addRight c.val).sum_comp (fun x => p x * f x)
+      _ = _ := Equiv.sum_comp (Equiv.addRight c.val) (fun x => p x * f x)
   simp_rw [← mul_div_assoc, Finset.mul_sum]
   rw [← Finset.sum_div, Finset.sum_comm]
   simp_rw [hshift]
