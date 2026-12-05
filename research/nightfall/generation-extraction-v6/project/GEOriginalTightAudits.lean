@@ -44,10 +44,15 @@ theorem tight_mask_list_nodup : tightMaskList.Nodup := by
   have h := congrArg BitVec.toNat he
   simpa [BitVec.toNat_ofNat,Nat.mod_eq_of_lt hx',Nat.mod_eq_of_lt hy'] using h
 
+private theorem next_nodup {n : ℕ} (C : List (BitVec n)) (v : BitVec n) (hn : C.Nodup) :
+    (nextXorCandidates C v).Nodup := hn.filter _
+
+set_option maxRecDepth 8000 in
 theorem tight_root_bool_of_cover (i : ℕ) (D : List (BitVec 16))
     (hcover : ∀ x ∈ tightRootBlocks i, x ∈ D) (hcheck : xorExcludes 6 D = true) :
     xorExcludes 6 (nextXorCandidates tightMaskList (orbitRepresentative i)) = true :=
-  xor_cover_check _ _ _ (tight_mask_list_nodup.filter _)
+  xor_cover_check 6 (nextXorCandidates tightMaskList (orbitRepresentative i)) D
+    (next_nodup tightMaskList (orbitRepresentative i) tight_mask_list_nodup)
     (fun x hx => hcover x ((tight_root_block_contains i x).mpr hx)) hcheck
 
 end Nightfall.GEv6
