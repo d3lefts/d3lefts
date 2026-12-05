@@ -1,0 +1,10 @@
+{
+  "id": "generation-extraction-v6-depth-limit",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorDepthLimit"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.RankBallCount.tensor_depth_eventually"
+  ]
+}
