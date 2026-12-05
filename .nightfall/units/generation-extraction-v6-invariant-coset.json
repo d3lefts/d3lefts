@@ -1,0 +1,10 @@
+{
+  "id": "generation-extraction-v6-invariant-coset",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEInvariantCoset"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Mix.invariant_coset_restriction"
+  ]
+}
