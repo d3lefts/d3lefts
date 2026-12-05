@@ -69,6 +69,12 @@ theorem concrete_collision_tight (p F : Mask16 → ℝ)
   rw [pow_two] at hh
   rcases mul_eq_zero.mp hh with h | h <;> exact h
 
+private theorem outside_of_nonzero_transform (k : ℕ) (p : Mask16 → ℝ)
+    (hv : shadowVanish k p) (s : Mask16) (hs : s ≠ 0)
+    (hn : realMaskWalsh p s ≠ 0) : s ∉ bvRankBall pureBV k :=
+  fun h => hn (hv s h hs)
+
+set_option linter.constructorNameAsVariable false in
 set_option maxRecDepth 10000 in
 /-- The star certificate forces every nonzero frequency of a saturating
 law into exactly the six tight orbit classes. -/
@@ -96,7 +102,7 @@ theorem shadow3_saturation_tight (p : Mask16 → ℝ)
     rw [he,h0,hhat]
     norm_num
   intro s hs0 hpz
-  have hr : s ∉ bvRankBall pureBV 3 := fun h => hpz (hv s h hs0)
+  have hr : s ∉ bvRankBall pureBV 3 := outside_of_nonzero_transform 3 p hv s hs0 hpz
   by_contra ht
   have hr' : 3 < orbitRank (orbitIndex s) := lt_of_not_ge (fun hh => hr ((order_four_rank_realization 3 s).mpr hh))
   have hn : realMaskWalsh F s < 0 := by
