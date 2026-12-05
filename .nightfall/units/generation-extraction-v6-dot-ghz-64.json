@@ -1,0 +1,14 @@
+{
+  "id": "generation-extraction-v6-dot-ghz-64",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEPauliGHZ"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.PauliGHZ.existence_identity",
+    "Nightfall.GEv6.PauliGHZ.branch_state_product",
+    "Nightfall.GEv6.PauliGHZ.ghz_density_eq_ket_outer",
+    "Nightfall.GEv6.PauliGHZ.ghz_word_offdiag",
+    "Nightfall.GEv6.PauliGHZ.manuscript_ghz_pauli_expectation"
+  ]
+}
