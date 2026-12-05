@@ -43,7 +43,9 @@ theorem invariant_coset_mixture (C : Submodule (ZMod 2) (Word n)) (p : Word n �
     change p (z + (x-z)) = p z at h
     rwa [show z+(x-z)=x by abel] at h
   let N : ℝ := (cosetSet C z).card
-  have hN : N ≠ 0 := by exact_mod_cast (card_pos.mpr (cosetSet_nonempty C z)).ne'
+  have hN : N ≠ 0 := by
+    dsimp [N]
+    exact_mod_cast (card_pos.mpr (cosetSet_nonempty C z)).ne'
   have ht (x : Word n) : p x * affineRow C x z =
       (if x ∈ cosetSet C z then p z / N else 0) := by
     have hc : (cosetSet C x).card = (cosetSet C z).card :=
