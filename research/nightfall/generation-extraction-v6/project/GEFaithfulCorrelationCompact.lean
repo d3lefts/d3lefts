@@ -62,25 +62,27 @@ theorem localRight_injective [Nonempty I] : Function.Injective (localRight (I:=I
   have e := congrArg (fun z : Sq (I × J) => z (i₀,a) (i₀,b)) h
   simpa [localRight, Matrix.kronecker_apply] using e
 
+set_option maxHeartbeats 0 in
 theorem faithful_local_energy_compact
     {D : Type*} [Fintype D] [DecidableEq D] (ρ : Sq I) (hr : ρ.PosDef)
     (L : Sq D → Sq I) (hL : Continuous L) (hi : Function.Injective L)
     (hz : L 0 = 0) (hs : ∀ (r : ℝ) x, L (r • x) = (r : ℂ) • L x) :
     IsCompact {x | (tracePair ρ (L x) (L x)).re = 1} := by
-  let q : Sq D → ℝ := fun x => (tracePair ρ (L x) (L x)).re
-  change IsCompact {x : Sq D | q x = 1}
+  let q : (D → D → ℂ) → ℝ := fun x => (tracePair ρ (L x) (L x)).re
+  change IsCompact {x : D → D → ℂ | q x = 1}
   have hdiag : Continuous (fun x : Sq D => (L x, L x)) := hL.prodMk hL
   have hpair : Continuous (fun x : Sq D => tracePair ρ (L x) (L x)) :=
     (continuous_trace_pair (I := I) ρ).comp hdiag
   have hq : Continuous q := Complex.continuous_re.comp hpair
-  refine quadratic_level_compact (E := Sq D) q hq ?_ ?_
+  refine quadratic_level_compact (E := D → D → ℂ) q hq ?_ ?_
   · intro x hx
     have hne : L x ≠ 0 := fun e => hx (hi (e.trans hz.symm))
     exact faithful_pair_positive hr hne
   · intro r x
     dsimp only [q]
     rw [hs, trace_pair_smul]
-    simp [Complex.mul_re, pow_two]
+    simp only [Complex.star_def, map_ofReal, Complex.mul_re, Complex.ofReal_re,
+      Complex.ofReal_im, mul_zero, sub_zero, pow_two]
 
 theorem local_left_energy_compact [Nonempty J] (ρ : Sq (I × J)) (hr : ρ.PosDef) :
     IsCompact {x : Sq I | (tracePair ρ (localLeft (J:=J) x) (localLeft (J:=J) x)).re = 1} := by
