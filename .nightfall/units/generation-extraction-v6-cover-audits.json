@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-cover-audits",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEOriginalTightAudits"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.xor_cover_check",
+    "Nightfall.GEv6.tight_mask_list_nodup",
+    "Nightfall.GEv6.tight_root_bool_of_cover"
+  ]
+}
