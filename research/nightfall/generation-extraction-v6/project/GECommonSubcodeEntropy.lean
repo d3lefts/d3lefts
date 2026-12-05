@@ -61,9 +61,9 @@ theorem invariant_coset_entropy (C : Submodule (ZMod 2) (Word n)) (p : Word n �
     have hcard : ((g z).card : ℝ) ≠ 0 := by exact_mod_cast (card_pos.mpr (cosetSet_nonempty C z)).ne'
     have hrow : conditionalMass g p (g z) = affineRow C z := by
       funext x
-      change (if cosetSet C x = cosetSet C z then p x else 0) / mass (g z) =
-        (if x ∈ cosetSet C z then 1 / ((g z).card : ℝ) else 0)
-      rw [same_coset_iff]
+      unfold conditionalMass affineRow unif
+      rw [show sliceMass g p (g z) = mass (g z) from rfl]
+      simp only [g, same_coset_iff]
       by_cases hx : x ∈ cosetSet C z
       · rw [if_pos hx,if_pos hx,hc x hx,hm]
         field_simp
