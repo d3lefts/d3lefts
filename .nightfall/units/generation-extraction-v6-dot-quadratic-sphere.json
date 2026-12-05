@@ -1,0 +1,11 @@
+{
+  "id": "generation-extraction-v6-dot-quadratic-sphere",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEQuadraticSphere"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.quadratic_level_compact",
+    "Nightfall.GEv6.FullRank.continuous_compact_strict_uniform"
+  ]
+}
