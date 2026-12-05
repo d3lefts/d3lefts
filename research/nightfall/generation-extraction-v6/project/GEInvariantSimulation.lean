@@ -38,6 +38,7 @@ theorem invariant_simulator_law (C : Submodule (ZMod 2) (Word n)) (p : Word n �
       simp_rw [hx]
     _ = _ := invariant_uniform_code_average C p hi (fun x => f (wordSign x))
 
+set_option maxHeartbeats 1600000 in
 theorem invariant_simulator_budget [Nonempty (Fin n)] (C : Submodule (ZMod 2) (Word n))
     (pw : Fin n → ℝ) (hw : ∀ a, 0 ≤ pw a) (hw1 : ∑ a, pw a = 1)
     (η : ℝ) (hη : 0 < η) :
@@ -72,7 +73,7 @@ theorem invariant_simulator_budget [Nonempty (Fin n)] (C : Submodule (ZMod 2) (W
   have hS := le_min (show (S.card : ℝ) ≤ Module.finrank (ZMod 2) C by exact_mod_cast hr)
     (he.trans (div_le_div_of_nonneg_right (hdrop.trans hl) hden))
   have h2 := div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hb (by norm_num : (0:ℝ) ≤ 4)) hη.le
-  linarith
+  exact (add_le_add hS (hk.trans (add_le_add_right h2 2))).trans_eq (by ring)
 
 end
 end Nightfall.GEv6.Mix
