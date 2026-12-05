@@ -1,0 +1,16 @@
+{
+  "id": "generation-extraction-v6-common-subcode",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GECommonSubcodeEntropy"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Mix.affineRow_entropy",
+    "Nightfall.GEv6.Mix.common_subcode_invariant",
+    "Nightfall.GEv6.Mix.invariant_coset_mixture",
+    "Nightfall.GEv6.Mix.common_subcode_information",
+    "Nightfall.GEv6.Mix.same_coset_iff",
+    "Nightfall.GEv6.Mix.invariant_coset_entropy",
+    "Nightfall.GEv6.Mix.common_subcode_coset_entropy"
+  ]
+}
