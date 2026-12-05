@@ -1,0 +1,14 @@
+{
+  "id": "generation-extraction-v6-dot-tight15-search-14-16",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETightPacked15SearchSmall14",
+    "GETightPacked15SearchSmall15",
+    "GETightPacked15SearchSmall16"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.tight_search_15_small14",
+    "Nightfall.GEv6.tight_search_15_small15",
+    "Nightfall.GEv6.tight_search_15_small16"
+  ]
+}
