@@ -1,0 +1,20 @@
+{
+  "id": "generation-extraction-v6-dot-tight-final",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEShadowOptima"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.tight_no_seven",
+    "Nightfall.GEv6.tight_root_6_from_packed",
+    "Nightfall.GEv6.tight_root_9_from_packed",
+    "Nightfall.GEv6.tight_root_15_from_packed",
+    "Nightfall.GEv6.tight_root_19_from_packed",
+    "Nightfall.GEv6.tight_root_21_from_packed",
+    "Nightfall.GEv6.tight_root_29_from_packed",
+    "Nightfall.GEv6.shadow3_no_seven",
+    "Nightfall.GEv6.shadow3_card_le_64",
+    "Nightfall.GEv6.locality3_avoiding_space_optimum",
+    "Nightfall.GEv6.locality3_linear_shadow_entropy"
+  ]
+}
