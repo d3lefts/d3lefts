@@ -1,0 +1,10 @@
+{
+  "id": "generation-extraction-v6-actual-code-mixture",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEActualCodeMixture"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Mix.actual_code_mix"
+  ]
+}
