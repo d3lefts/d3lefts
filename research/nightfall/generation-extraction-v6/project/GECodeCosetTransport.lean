@@ -13,7 +13,7 @@ def codeEval (x : C) : AddChar (Module.Dual (ZMod 2) C) ℂ where
   map_add_eq_mul' := fun l m => sgn_add (l x) (m x)
 
 theorem code_eval_bijective : Function.Bijective (codeEval C) := by
-  apply Fintype.bijective_iff_injective_and_card.mpr
+  rw [Fintype.bijective_iff_injective_and_card]
   constructor
   · intro x y h
     apply Subtype.ext
