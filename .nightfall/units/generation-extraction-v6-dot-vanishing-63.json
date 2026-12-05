@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-dot-vanishing-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEVanishingKeyEvent"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.balanced_key_event",
+    "Nightfall.GEv6.FullRank.bernoulli_event_variance_floor",
+    "Nightfall.GEv6.FullRank.balanced_event_forces_error"
+  ]
+}
