@@ -66,6 +66,7 @@ theorem invariant_coset_entropy (C : Submodule (ZMod 2) (Word n)) (p : Word n �
       simp only [g, same_coset_iff]
       by_cases hx : x ∈ cosetSet C z
       · rw [if_pos hx,if_pos hx,hc x hx,hm]
+        change p z / (((g z).card : ℝ) * p z) = 1 / ((g z).card : ℝ)
         field_simp
       · simp [hx]
     rw [hrow,affineRow_entropy]
