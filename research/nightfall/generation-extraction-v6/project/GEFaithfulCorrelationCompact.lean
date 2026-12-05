@@ -4,7 +4,8 @@ import Mathlib
 
 namespace Nightfall.GEv6.FullRank
 open Matrix
-open scoped Kronecker Matrix.Norms.Elementwise
+open scoped Kronecker ComplexOrder Matrix.Norms.Elementwise
+set_option maxHeartbeats 1000000
 noncomputable section
 
 variable {I J : Type*} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
@@ -18,7 +19,7 @@ theorem continuous_localLeft : Continuous (localLeft (I:=I) (J:=J)) := by
   intro i
   apply continuous_pi
   intro j
-  simp only [localLeft, Matrix.kronecker_apply]
+  simp only [localLeft, Matrix.kronecker_apply, Matrix.kroneckerMap_apply]
   fun_prop
 
 theorem continuous_localRight : Continuous (localRight (I:=I) (J:=J)) := by
@@ -26,7 +27,7 @@ theorem continuous_localRight : Continuous (localRight (I:=I) (J:=J)) := by
   intro i
   apply continuous_pi
   intro j
-  simp only [localRight, Matrix.kronecker_apply]
+  simp only [localRight, Matrix.kronecker_apply, Matrix.kroneckerMap_apply]
   fun_prop
 
 theorem continuous_trace_pair (ρ : Sq I) :
@@ -37,7 +38,7 @@ theorem continuous_trace_pair (ρ : Sq I) :
 theorem trace_pair_smul (ρ A B : Sq I) (a b : ℂ) :
     tracePair ρ (a • A) (b • B) = (star a * b) * tracePair ρ A B := by
   simp [tracePair, Matrix.conjTranspose_smul, Matrix.smul_mul, Matrix.mul_smul,
-    Matrix.trace_smul, smul_eq_mul, mul_assoc]
+    Matrix.trace_smul, smul_eq_mul, mul_assoc, mul_left_comm]
 
 theorem trace_pair_real (ρ A : Sq I) (hr : ρ.IsHermitian) :
     ((tracePair ρ A A).re : ℂ) = tracePair ρ A A := by
@@ -105,7 +106,12 @@ theorem exists_unit_phase (z : ℂ) :
       rw [Complex.mul_conj, ← Complex.norm_mul_self_eq_normSq]
       simp [m]
     refine ⟨star z / m, ?_, ?_⟩
-    · rw [star_div, star_star, hmstar, div_mul_div_comm, mul_comm z (star z), he]
+    · have hfix : star (star z / m) = z / m := by
+        change (starRingEnd ℂ) (star z / m) = _
+        rw [map_div₀]
+        change star (star z) / star m = _
+        rw [star_star, hmstar]
+      rw [hfix, div_mul_div_comm, mul_comm z (star z), he]
       exact div_self (mul_ne_zero hm hm)
     · rw [div_mul_eq_mul_div, he, mul_div_cancel_right₀ _ hm]
 

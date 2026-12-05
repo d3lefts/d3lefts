@@ -2,7 +2,7 @@ import GEFaithfulCorrelationCompact
 
 namespace Nightfall.GEv6.FullRank
 open Matrix
-open scoped Kronecker Matrix.Norms.Elementwise
+open scoped Kronecker ComplexOrder Matrix.Norms.Elementwise
 noncomputable section
 variable {I J : Type*} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
 variable [Nonempty I] [Nonempty J]
@@ -38,17 +38,15 @@ theorem faithful_local_correlation_norm_lt
   have hrot : tracePair ρ A (c • B) = c * tracePair ρ A B := by
     simpa using trace_pair_smul ρ A B 1 c
   have hnX : tracePair ρ A A = 1 := by
-    rw [← trace_pair_real ρ A hr.isHermitian, show (tracePair ρ A A).re = 1 from hX]
-    norm_num
+    rw [← trace_pair_real ρ A hr.isHermitian, show (tracePair ρ A A).re = 1 from hX] <;> norm_num
   have hnY : tracePair ρ B B = 1 := by
-    rw [← trace_pair_real ρ B hr.isHermitian, show (tracePair ρ B B).re = 1 from hY]
-    norm_num
+    rw [← trace_pair_real ρ B hr.isHermitian, show (tracePair ρ B B).re = 1 from hY] <;> norm_num
   have hny : tracePair ρ (localRight (I:=I) (c • Y)) (localRight (I:=I) (c • Y)) = 1 := by
     rw [hcy, trace_pair_smul, hc, hnY, one_mul]
   have h := faithful_local_trace_correlation_lt ρ hr ht X (c • Y) hm
     ((localLeft_norm_trace ρ X).symm.trans hnX)
     ((localRight_norm_trace ρ (c • Y)).symm.trans hny)
-  rw [← local_cross_trace, hcy, ← show localLeft (J:=J) X = A from rfl, hrot, he] at h
+  rw [← local_cross_trace, hcy, hrot, he] at h
   simpa using h
 
 /-- A single strict subunit bound applies to the entire actual family
@@ -86,12 +84,10 @@ theorem manuscript_faithful_maximal_correlation_lt_one
   intro x y hx hxx hyy
   have a : x ∈ Sx := by
     change (tracePair ρ (localLeft (J:=J) x) (localLeft (J:=J) x)).re = 1
-    rw [localLeft_norm_trace, hxx]
-    norm_num
+    rw [localLeft_norm_trace, hxx] <;> norm_num
   have b : y ∈ Sy := by
     change (tracePair ρ (localRight (I:=I) y) (localRight (I:=I) y)).re = 1
-    rw [localRight_norm_trace, hyy]
-    norm_num
+    rw [localRight_norm_trace, hyy] <;> norm_num
   have h := hbound (x,y) ⟨⟨a,hx⟩,b⟩
   simpa only [f, local_cross_trace] using h
 
