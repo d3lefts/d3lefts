@@ -1,0 +1,14 @@
+{
+  "id": "generation-extraction-v6-dot-faithful-correlation",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEFaithfulCorrelation"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.trace_pair_swap",
+    "Nightfall.GEv6.FullRank.faithful_pair_positive",
+    "Nightfall.GEv6.FullRank.faithful_difference_square",
+    "Nightfall.GEv6.FullRank.left_tensor_scalar",
+    "Nightfall.GEv6.FullRank.faithful_local_trace_correlation_lt"
+  ]
+}
