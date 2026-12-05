@@ -1340,6 +1340,16 @@
     "Nightfall.GEv6.tight_root_excludes_from_coloring",
     "Nightfall.GEv6.manuscript_shadow3_sub_ten_not_uniform_affine",
     "Nightfall.GEv6.manuscript_shadow3_avoiding_dimension",
-    "Nightfall.GEv6.manuscript_shadow3_dimension_six_witness"
+    "Nightfall.GEv6.manuscript_shadow3_dimension_six_witness",
+    "Nightfall.GEv6.FullRank.trace_pair_swap",
+    "Nightfall.GEv6.FullRank.faithful_pair_positive",
+    "Nightfall.GEv6.FullRank.faithful_difference_square",
+    "Nightfall.GEv6.FullRank.left_tensor_scalar",
+    "Nightfall.GEv6.FullRank.faithful_local_trace_correlation_lt",
+    "Nightfall.GEv6.FullRank.quadratic_level_compact",
+    "Nightfall.GEv6.FullRank.continuous_compact_strict_uniform",
+    "Nightfall.GEv6.FullRank.balanced_key_event",
+    "Nightfall.GEv6.FullRank.bernoulli_event_variance_floor",
+    "Nightfall.GEv6.FullRank.balanced_event_forces_error"
   ]
 }
