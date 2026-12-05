@@ -89,6 +89,7 @@ theorem manuscript_shadow3_nine_bit_support_difference (p : Mask16 → ℝ)
     rw [show realMaskWalsh F s = _ from real_mask_walsh_int_cast 4 s]
     rw [order_four_rank_realization 3 s] at hn
     have hr : 3 < orbitRank (orbitIndex s) := lt_of_not_ge hn
+    change 3 < orbitRank (orbitIndex s) at hr
     exact_mod_cast star_offball_checked ⟨orbitIndex s,orbit_index_bound s⟩ hr
   have heq : (∑ x, (p x)^2) = realMaskWalsh F 0/(65536*F 0) := by
     rw [hc,h0,hhat]
@@ -126,7 +127,8 @@ theorem mask_collision_frequency_slackness (p F : Mask16 → ℝ)
     unfold a b
     by_cases hs : s = 0
     · subst s
-      rw [if_pos rfl,realMaskWalsh_zero,hp1,one_pow,mul_one]
+      have hzero : realMaskWalsh p (0 : Mask16) = 1 := (realMaskWalsh_zero p).trans hp1
+      rw [if_pos rfl,hzero,one_pow,mul_one]
     · rw [if_neg hs]
       by_cases hr : s ∈ bvRankBall pureBV k
       · simp [hv s hr hs]
@@ -161,10 +163,10 @@ theorem mask_collision_frequency_slackness (p F : Mask16 → ℝ)
   rw [pow_two] at hh
   rcases mul_eq_zero.mp hh with h | h <;> exact h
 
-/-- The star certificate forces every nonzero frequency of a saturating
-law into exactly the six tight orbit classes. -/
 set_option linter.constructorNameAsVariable false in
 set_option maxRecDepth 10000 in
+/-- The star certificate forces every nonzero frequency of a saturating
+law into exactly the six tight orbit classes. -/
 theorem shadow3_saturation_on_six_orbits (p : Mask16 → ℝ)
     (hp : ∀ x, 0 ≤ p x) (hp1 : ∑ x, p x = 1)
     (hv : shadowVanish 3 p) (he : (∑ x, (p x)^2) = 1/512) :
@@ -196,6 +198,7 @@ theorem shadow3_saturation_on_six_orbits (p : Mask16 → ℝ)
     exact fun h => hr ((order_four_rank_realization 3 s).mpr h)
   have hn : realMaskWalsh F s < 0 := by
     rw [show realMaskWalsh F s = _ from real_mask_walsh_int_cast 4 s]
+    change 3 < orbitRank (orbitIndex s) at hr'
     exact_mod_cast nine_bit_star_strict_checked ⟨orbitIndex s,orbit_index_bound s⟩ hr' ht
   exact hpz (mask_collision_frequency_slackness p F hp hp1 hF (by rw [h0]; norm_num)
     3 hv hs heq s hr hn)
