@@ -1,25 +1,17 @@
+import GETightColor6
+import GETightColor9
+import GETightColor15
+import GETightColor19
+import GETightColor21
+import GETightColor29
 import GEAnnihilatorWitnesses
 import GEOrbitRealization
 
 /-! The actual tight set and symmetry reduction to six smallest
-representatives. The search is an exhaustive exact negative certificate,
+representatives. The coloring gives an exact finite exclusion certificate,
 not a conjectural solver status. -/
 namespace Nightfall.GEv6
 open Finset
-
-def tightIndices : List ℕ := [6,9,15,19,21,29]
-
-def isTightMask (x : BitVec 16) : Prop := orbitIndex x ∈ tightIndices
-instance (x : BitVec 16) : Decidable (isTightMask x) := by unfold isTightMask; infer_instance
-
-def tightMaskList : List (BitVec 16) :=
-  ((List.range 65536).map (BitVec.ofNat 16)).filter (fun x => decide (isTightMask x))
-
-theorem mem_tightMaskList (x : BitVec 16) : x ∈ tightMaskList ↔ isTightMask x := by
-  have hx : x ∈ (List.range 65536).map (BitVec.ofNat 16) := by
-    apply List.mem_map.mpr
-    exact ⟨x.toNat,List.mem_range.mpr x.isLt,by simp⟩
-  simp [tightMaskList,List.mem_filter,hx]
 
 theorem tight_mask_invariant (g : ℕ) (hg : g < 11) (x : BitVec 16) :
     isTightMask (orbitGenerator g x) ↔ isTightMask x := by
@@ -129,55 +121,23 @@ theorem tight_space_min_rep (H : Finset (BitVec 16)) (hH : XorSpace H)
 /- The six root checks are separated so the kernel's computation can be
 measured and retried independently. They use only executable Lean
 definitions and decide, never native_decide. -/
-set_option maxRecDepth 200000 in
-set_option maxHeartbeats 0 in
-theorem tight_root_6 : xorExcludes 6 (nextXorCandidates tightMaskList (orbitRepresentative 6)) = true := by decide
 
-set_option maxRecDepth 200000 in
-set_option maxHeartbeats 0 in
-theorem tight_root_9 : xorExcludes 6 (nextXorCandidates tightMaskList (orbitRepresentative 9)) = true := by decide
-
-set_option maxRecDepth 200000 in
-set_option maxHeartbeats 0 in
-theorem tight_root_15 : xorExcludes 6 (nextXorCandidates tightMaskList (orbitRepresentative 15)) = true := by decide
-
-set_option maxRecDepth 200000 in
-set_option maxHeartbeats 0 in
-theorem tight_root_19 : xorExcludes 6 (nextXorCandidates tightMaskList (orbitRepresentative 19)) = true := by decide
-
-set_option maxRecDepth 200000 in
-set_option maxHeartbeats 0 in
-theorem tight_root_21 : xorExcludes 6 (nextXorCandidates tightMaskList (orbitRepresentative 21)) = true := by decide
-
-set_option maxRecDepth 200000 in
-set_option maxHeartbeats 0 in
-theorem tight_root_29 : xorExcludes 6 (nextXorCandidates tightMaskList (orbitRepresentative 29)) = true := by decide
-
-theorem tight_root_checked (i : ℕ) (hi : i ∈ tightIndices) :
-    xorExcludes 6 (nextXorCandidates tightMaskList (orbitRepresentative i)) = true := by
-  simp [tightIndices] at hi
-  rcases hi with h|h|h|h|h|h <;> subst i
-  · exact tight_root_6
-  · exact tight_root_9
-  · exact tight_root_15
-  · exact tight_root_19
-  · exact tight_root_21
-  · exact tight_root_29
-
-/-- Every XOR-closed set of order at least 128 has a nonzero element
-outside the tight orbit union. This is the exhaustive exclusion
-statement required after complementary slackness in Theorem 11.7. -/
+/-- Every XOR subspace of order at least 128 has a nonzero member
+outside the tight orbit union. All six complete root covers are checked. -/
 theorem tight_no_seven (H : Finset (BitVec 16)) (hH : XorSpace H)
     (hT : ∀ x ∈ H, x ≠ 0 → isTightMask x) : H.card < 128 := by
   by_contra! hcard
   obtain ⟨K,i,hi,hK,hKcard,hKT,hv,hv0,hmin⟩ :=
     tight_space_min_rep H hH (by omega) hT
-  have h := xor_root_excludes 6 tightMaskList (orbitRepresentative i)
-    (tight_root_checked i hi) K hK (fun x hx h0 => (mem_tightMaskList x).mpr (hKT x hx h0))
-    hv hv0 hmin
-  norm_num at h
+  have hl : K.card < 128 := by
+    simp [tightIndices] at hi
+    rcases hi with h|h|h|h|h|h <;> subst i
+    · exact tight_root_6_from_packed K hK hKT hv hv0 hmin
+    · exact tight_root_9_from_packed K hK hKT hv hv0 hmin
+    · exact tight_root_15_from_packed K hK hKT hv hv0 hmin
+    · exact tight_root_19_from_packed K hK hKT hv hv0 hmin
+    · exact tight_root_21_from_packed K hK hKT hv hv0 hmin
+    · exact tight_root_29_from_packed K hK hKT hv hv0 hmin
   omega
 
-/-- The explicit six-dimensional lower witness in the manuscript.
-This enumerates all 64 XOR sums, and checks every nonzero rank. -/
 end Nightfall.GEv6

@@ -15,7 +15,7 @@ theorem shadow3_card_le_64 (H : Finset Mask16) (hH : XorSpace H)
     have he : 128 ≤ 2^d := by
       calc
         128 = (2:ℕ)^7 := by decide
-        _ ≤ _ := by gcongr
+        _ ≤ _ := by gcongr <;> omega
     omega
   calc
     H.card = 2^d := hd

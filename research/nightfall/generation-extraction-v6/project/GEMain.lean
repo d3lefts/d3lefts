@@ -1,3 +1,4 @@
+import GEOrderFourShadow117
 import GEPauliGHZ
 import GECosetSignInformation
 import GEInvariantCoset
