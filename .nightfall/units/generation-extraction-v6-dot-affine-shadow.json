@@ -1,0 +1,16 @@
+{
+  "id": "generation-extraction-v6-dot-affine-shadow",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEShadowAffineLaw"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.mask_annihilator_space",
+    "Nightfall.GEv6.mask_annihilator_card",
+    "Nightfall.GEv6.mask_annihilator_involution",
+    "Nightfall.GEv6.xor_translate_entropy",
+    "Nightfall.GEv6.xor_translate_walsh",
+    "Nightfall.GEv6.uniform_affine_is_translated_annihilator",
+    "Nightfall.GEv6.feasible_affine_implies_avoiding"
+  ]
+}
