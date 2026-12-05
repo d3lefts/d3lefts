@@ -1,0 +1,10 @@
+{
+  "id": "generation-extraction-v6-state-determination",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEPhysicalStateDetermination"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.HermitianWeyl.physical_state_determination_iff"
+  ]
+}
