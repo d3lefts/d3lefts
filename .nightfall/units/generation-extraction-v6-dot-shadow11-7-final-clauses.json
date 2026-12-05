@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-dot-shadow11-7-final-clauses",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEOrderFourShadow117Clauses"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.shadow3_affine_entropy_bits_of_card_bound",
+    "Nightfall.GEv6.shadow3_not_uniform_affine_of_card_bound",
+    "Nightfall.GEv6.manuscript_shadow3_nine_bit_exact"
+  ]
+}
