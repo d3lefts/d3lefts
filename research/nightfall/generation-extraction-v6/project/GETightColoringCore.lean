@@ -73,7 +73,9 @@ theorem xor_color_checked_card {n : ℕ} (C : List (BitVec n))
     have h := List.all_eq_true.mp (List.all_eq_true.mp (List.all_eq_true.mp hcol cls hcls) x hx) y hy
     have ht := (trieOfList_correct C (x ^^^ y)).mpr hmem
     have hf : (x == y) = false := beq_eq_false_iff_ne.mpr hn
-    simp [hf, ht] at h
+    have ht' : trieMember n (trieOfList C) (x.toNat ^^^ y.toNat) = true := by
+      simpa using ht
+    simp [hf, ht'] at h
 
 theorem tight_root_excludes_from_coloring (i : ℕ) (C : List (BitVec 16))
     (colors : List (List (BitVec 16)))
