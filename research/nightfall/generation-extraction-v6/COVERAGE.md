@@ -410,3 +410,11 @@ For each missing Weyl index, missing_local_density_pair gives two distinct posit
 ### Proposition 11.3 — exact fourteen-bit locality-five optimum
 
 [Fresh kernel replay](https://github.com/d3lefts/d3lefts/actions/runs/47450439001/artifacts/15904193650) matches the statement on frozen source-export page 54 in the actual 81-coordinate marginal model. A feasible annihilator-backed law attains 14 bits; every feasible law, with arbitrary weights and support, costs at least 14 bits. The proof uses an alternative equivalent-size test subspace (the two lowest mask bits vanish) certified to lie inside the rank-five ball, rather than assuming the paper's coordinate presentation of its test subspace. The rank-six seed is closed under the certified orbit moves and misses that test space. The lightweight annihilator module is separated from the unrelated locality-three exhaustive search without changing existing statement names. Exact manuscript sign-offs: **22 of 42**.
+
+### Proposition 11.5 — improved order-four shadow brackets
+
+[Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47466338149/artifacts/15911895641) gives the bounds in the actual 81-coordinate ambient model: locality three lies between 9 and 10 bits; locality four lies between log₂(41984/5) and 14 bits. The unrestricted lower bounds apply to arbitrary laws. The certified feasible witnesses and cardinality converses give 64 ≤ max |H| ≤ 128 at locality three and exact max |H| = 4 at locality four, equivalent for binary subspaces to 6 ≤ U(B₃) ≤ 7 and U(B₄) = 2. The locality-four linear optimum is 14 bits. The original remark that the locality-three linear value remains unresolved is superseded within the frozen paper by Theorem 11.7 and is not a mathematical endpoint. Exact manuscript sign-offs: **23 of 42**.
+
+### Nine-bit Fourier support (§11.7)
+
+[Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47466335825/artifacts/15910708198) verifies Fourier support at zero and the six tight orbits for any feasible law of nine bits. This complements the already certified uniform 512-point support and difference-set clauses. The exhaustive dimension-seven exclusion and uniform affine-law bridge remain before §11.7 exact sign-off.

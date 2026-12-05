@@ -1284,6 +1284,15 @@
     "Nightfall.GEv6.locality5_test_space_card",
     "Nightfall.GEv6.locality5_test_space_in_ball",
     "Nightfall.GEv6.orderFour_locality5_wyner_optimum",
-    "Nightfall.GEv6.orderFour_locality5_wyner_infimum"
+    "Nightfall.GEv6.orderFour_locality5_wyner_infimum",
+    "Nightfall.GEv6.mask_collision_frequency_slackness",
+    "Nightfall.GEv6.shadow3_saturation_on_six_orbits",
+    "Nightfall.GEv6.manuscript_shadow3_nine_bit_fourier_support",
+    "Nightfall.GEv6.order_four_shadow3_entropy_bits",
+    "Nightfall.GEv6.order_four_shadow4_entropy_bits",
+    "Nightfall.GEv6.order_four_shadow_bracket_from_hidden",
+    "Nightfall.GEv6.manuscript_order_four_shadow3_bounds",
+    "Nightfall.GEv6.manuscript_order_four_shadow4_bounds",
+    "Nightfall.GEv6.manuscript_order_four_avoiding3_bracket"
   ]
 }

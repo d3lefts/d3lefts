@@ -92,6 +92,7 @@ import GEWeylCompositional
 import GEIntersecting
 import GEOrderFourAmbientOptimum
 import GEOrderFourLocalityFive
+import GEOrderFourShadowManuscript
 import GEOrderFourAmbientShadow
 import GEOrderFourCodeSupport
 import GEOrderFourCodePush
