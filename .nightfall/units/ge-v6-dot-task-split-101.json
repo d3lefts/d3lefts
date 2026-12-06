@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-dot-task-split-101",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETaskAmbientSplit"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.task_subspace_has_additive_split",
+    "Nightfall.GEv6.mapped_query_ball_eq",
+    "Nightfall.GEv6.task_slice_mem_iff_ambient"
+  ]
+}
