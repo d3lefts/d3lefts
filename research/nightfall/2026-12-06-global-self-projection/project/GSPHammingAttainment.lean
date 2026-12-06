@@ -36,13 +36,11 @@ theorem tail_parity_half (j : J) (n : ℕ) (i : Fin n) :
       simp only [Pi.add_apply,Finset.sum_add_distrib,hv]
     unfold f
     rw [he]
-    generalize h : (∑ l,a l i)=u
-    have hu : u=0 ∨ u=1 := by
-      fin_cases u <;> simp
-    rcases hu with h0|h1
-    · subst u
+    have hu : ∀ u : Bit,u=0 ∨ u=1 := by decide
+    rcases hu (∑ l,a l i) with h0|h1
+    · rw [h0]
       norm_num
-    · subst u
+    · rw [h1]
       have hh : (1:Bit)+1=0 := by decide
       simp [hh]
   have hs : (∑ a,f (a+v))=∑ a,f a :=
@@ -62,13 +60,18 @@ theorem prefix_coordinate_error (j : J) (n b : ℕ) (hb : b≤n) (i : Fin n) :
         prefixDecoder n b c (fun j=>prefixEncoder n b hb (a j)) i =
           c i+∑ j,a j i := by
       simp only [prefixDecoder,dif_pos hi,prefixEncoder]
-      rfl
     simp [hi,h]
   · have h (c : Vector n) (a : J→Vector n) :
         prefixDecoder n b c (fun j=>prefixEncoder n b hb (a j)) i ≠
           c i+∑ j,a j i ↔ (∑ j,a j i)≠0 := by
       simp only [prefixDecoder,dif_neg hi,ne_eq]
-      rw [←add_zero (c i),add_right_inj]
+      constructor
+      · intro h hz
+        apply h
+        rw [hz,add_zero]
+      · intro h he
+        apply h
+        exact add_left_cancel (show c i+(∑ j,a j i)=c i+0 by rw [←he,add_zero])
     simp_rw [h,tail_parity_half j n i]
     simp only [hi,if_false,Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
     have hN : (Fintype.card (Vector n):ℝ)≠0 := by positivity
