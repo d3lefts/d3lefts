@@ -27,6 +27,7 @@ theorem covariance_mix_identity (t : ℝ) (x y x' y' z z' : ℂ) :
     ((1-t : ℝ) : ℂ)*(z-star x*y) + (t : ℂ)*(z'-star x'*y') +
       (t : ℂ)*((1-t : ℝ) : ℂ)*star (x-x')*(y-y') := by
   simp only [star_add, star_mul, star_sub, Complex.star_def, Complex.conj_ofReal]
+  push_cast
   ring
 
 /-- Smoothing toward a full-rank state is full rank at every positive
@@ -35,7 +36,7 @@ definiteness of the original input. -/
 theorem state_mix_posDef (ρ σ : Sq (I × J)) (hρ : ρ.PosSemidef) (hσ : σ.PosDef)
     (t : ℝ) (ht : 0 < t) (ht1 : t ≤ 1) : (stateMix ρ σ t).PosDef := by
   change ((1-t : ℝ) • ρ + t • σ).PosDef
-  exact (hρ.smul (sub_nonneg.mpr ht1)).add_posDef (hσ.smul ht)
+  exact (hρ.smul (sub_nonneg.mpr ht1)).posSemidef_add (hσ.smul ht)
 
 theorem state_mix_trace_one (ρ σ : Sq (I × J)) (hρ : ρ.trace = 1) (hσ : σ.trace = 1)
     (t : ℝ) : (stateMix ρ σ t).trace = 1 := by
