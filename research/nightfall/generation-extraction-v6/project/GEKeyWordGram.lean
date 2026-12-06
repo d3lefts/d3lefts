@@ -91,8 +91,10 @@ theorem centered_gram_submatrix_equiv (M : Matrix U V ℂ)
     simp [eq]
   have hg : (M.submatrix e f).conjTranspose = M.conjTranspose.submatrix f e := rfl
   have hd := h.submatrix f
-  simp only [centeredGramBound, Matrix.submatrix_sub, Matrix.submatrix_add, Matrix.submatrix_smul,
-    Matrix.submatrix_one_equiv, hp] at hd
+  change ((constantCoordProjector j : Matrix V V ℂ).submatrix f f +
+    c • ((1 : Matrix V V ℂ).submatrix f f - (constantCoordProjector j).submatrix f f) -
+    (M.conjTranspose * M).submatrix f f).PosSemidef at hd
+  rw [Matrix.submatrix_one_equiv, hp] at hd
   unfold centeredGramBound
   rw [hg, Matrix.submatrix_mul_equiv _ _ f e f]
   exact hd
@@ -115,7 +117,8 @@ theorem operator_words_gram_cap (ρ : Sq (I × J)) (ht : ρ.trace = 1)
       intro i j
       have h : i = j := Subsingleton.elim _ _
       have hi : i = (fun _ => j0) := Subsingleton.elim _ _
-      simp [constantCoordProjector, Matrix.diagonal_apply, Matrix.one_apply, h, hi]
+      have hj : j = (fun _ => j0) := Subsingleton.elim _ _
+      simp [constantCoordProjector, Matrix.diagonal_apply, Matrix.one_apply, h, hi, hj]
     let C := operatorCross (tensorCopies ρ 0) (operatorWords A 0) (operatorWords B 0)
     have hC (i j) : C i j = 1 := by
       simp [C, operatorCross, operatorWords, localLeft, localRight, tracePair,
@@ -129,7 +132,7 @@ theorem operator_words_gram_cap (ρ : Sq (I × J)) (ht : ρ.trace = 1)
     change (centeredGramBound (constantCoordProjector (fun _ : Fin 0 => j0)) c -
       C.conjTranspose * C).PosSemidef
     rw [hp, hCC]
-    simp [centeredGramBound]
+    simpa [centeredGramBound] using (Matrix.PosSemidef.zero : (0 : Sq (Fin 0 → V)).PosSemidef)
   | succ n ih =>
     let e := splitLocalEquiv U n
     let f := splitLocalEquiv V n
