@@ -23,6 +23,8 @@ jobs:
           mkdir -p research/nightfall/formalization/vendor/qiclean-probe
           cp -r /tmp/qiclean/QICLean research/nightfall/formalization/vendor/qiclean-probe/
           cp /tmp/qiclean/LICENSE research/nightfall/formalization/vendor/qiclean-probe/
+          python3 scripts/gsp_qiclean_rc2_port.py research/nightfall/formalization/vendor/qiclean-probe/QICLean
+          git -C /tmp/qiclean status --short
           echo 'Development-only compatibility probe, not a kernel receipt or manuscript coverage audit.'
       - name: Compile reachable QICLean dependency closure using the unchanged NIGHTFALL pin
         run: |
