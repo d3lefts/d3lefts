@@ -1,0 +1,18 @@
+{
+  "id": "gsp-manuscript-quantum-bridge",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPManuscriptQuantumEndpoints"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Manuscript.channel_density_congr",
+    "Nightfall.GSP.Manuscript.common_record_separates",
+    "Nightfall.GSP.Manuscript.strong_common_channel_64",
+    "Nightfall.GSP.Manuscript.weak_common_channel_65",
+    "Nightfall.GSP.Manuscript.classical_basis_map"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
