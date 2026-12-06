@@ -1,0 +1,19 @@
+{
+  "id": "gsp-manuscript-classical-converse",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPManuscriptClassicalEndpoints"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Manuscript.classical_seeded_ledger_44"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ],
+  "statement_module": "GSPManuscriptClassicalStatements",
+  "statement_sha256": "db5a0dcd6f9366e99c0b31eec10ea1c27ef3b348af9355a99e5b598c25690e47",
+  "statement_types": {
+    "Nightfall.GSP.Manuscript.classical_seeded_ledger_44": "Nightfall.GSP.Manuscript.ClassicalSeededLedger44"
+  }
+}
