@@ -99,7 +99,11 @@ theorem actual_kernel_access {X S : Type}
     change sliceMass c (sliceMass z (P s)) true = _ at hc
     unfold sliceMass at hc
     simp only [c,Function.comp_apply,decide_eq_true_eq] at hc
-    rw [Fintype.sum_prod_type] at hc
+    change (∑ v : (Fin r → A) × M, if v.1 i=guess s i v.2 then sliceMass z (P s) v else 0) =
+      ∑ v : X × M, if read v.1 i=guess s i v.2 then P s v else 0 at hc
+    rw [Fintype.sum_prod_type (f := fun v : X × M => if read v.1 i=guess s i v.2 then P s v else 0)] at hc
+    change _ = _
+    
     exact hc
   apply actual_access_common_error weight hw hw1 Q hQ0 hQ1 hU guess ε hq hε
   intro i
