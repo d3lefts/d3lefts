@@ -40,7 +40,7 @@ theorem key_coarsening_positive {D : Type*} [Fintype D] [DecidableEq D]
     (keyCoarsening E S).PosSemidef ∧ (1 - keyCoarsening E S).PosSemidef := by
   classical
   constructor
-  · exact Matrix.posSemidef_sum (fun k _ => hE k)
+  · exact Matrix.posSemidef_sum S (fun k _ => hE k)
   · have hs := Finset.sum_add_sum_compl S E
     rw [hT] at hs
     have he : 1 - keyCoarsening E S = ∑ k ∈ Sᶜ, E k := by
@@ -48,7 +48,7 @@ theorem key_coarsening_positive {D : Type*} [Fintype D] [DecidableEq D]
       rw [← hs]
       abel
     rw [he]
-    exact Matrix.posSemidef_sum (fun k _ => hE k)
+    exact Matrix.posSemidef_sum Sᶜ (fun k _ => hE k)
 
 theorem key_coarsening_eq_indicator {D : Type*} [Fintype D] [DecidableEq D]
     (E : K → Matrix D D ℂ) (S : Finset K) :
