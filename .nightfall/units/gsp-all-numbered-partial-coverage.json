@@ -60,7 +60,7 @@
     "Nightfall.GSP.NoisyHistory.record_law_iff"
   ],
   "statement_module": "GSPFrozenStatements",
-  "statement_sha256": "b97b1bbb662b6a6cdea9c4723d47170ca5f9f0318208620ff07dfe82df3aa460",
+  "statement_sha256": "202ba86d7e0da7c5d0f695c98d101a7f23ea33693069bddf62e06157bf11d611",
   "statement_types": {
     "Nightfall.GSP.Manuscript.random_initialization_35": "Nightfall.GSP.Manuscript.RandomInitialization35",
     "Nightfall.GSP.Manuscript.noisy_closure_63": "Nightfall.GSP.Manuscript.NoisyClosure63",
@@ -84,11 +84,42 @@
     "Nightfall.GSP.Manuscript.scalar_architecture_42": "Nightfall.GSP.Manuscript.ScalarArchitecture42",
     "Nightfall.GSP.Manuscript.universal_scalar_43": "Nightfall.GSP.Manuscript.UniversalScalar43",
     "Nightfall.GSP.Manuscript.star_minima_51": "Nightfall.GSP.Manuscript.StarMinima51",
-    "Nightfall.GSP.Manuscript.cancel_minima_52": "Nightfall.GSP.Manuscript.CancelMinima52"
+    "Nightfall.GSP.Manuscript.cancel_minima_52": "Nightfall.GSP.Manuscript.CancelMinima52",
+    "Nightfall.GSP.Manuscript.autonomous_record_34": "Nightfall.GSP.Manuscript.Frozen_autonomous_record_34",
+    "Nightfall.GSP.Manuscript.controlled_linear_39": "Nightfall.GSP.Manuscript.Frozen_controlled_linear_39",
+    "Nightfall.GSP.Manuscript.nonlinear_memory_73": "Nightfall.GSP.Manuscript.Frozen_nonlinear_memory_73",
+    "Nightfall.GSP.Manuscript.reversible_interfaces_82": "Nightfall.GSP.Manuscript.Frozen_reversible_interfaces_82",
+    "Nightfall.GSP.Manuscript.hamming_converse_55": "Nightfall.GSP.Manuscript.Frozen_hamming_converse_55",
+    "Nightfall.GSP.Manuscript.lifted_cancellation_53": "Nightfall.GSP.Manuscript.Frozen_lifted_cancellation_53",
+    "Nightfall.GSP.Fano.access_error_mem": "Nightfall.GSP.Fano.Frozen_access_error_mem",
+    "Nightfall.GSP.Fano.access_coordinate_fano": "Nightfall.GSP.Fano.Frozen_access_coordinate_fano",
+    "Nightfall.GSP.Fano.actual_access_sum": "Nightfall.GSP.Fano.Frozen_actual_access_sum",
+    "Nightfall.GSP.Fano.actual_access_side": "Nightfall.GSP.Fano.Frozen_actual_access_side",
+    "Nightfall.GSP.Fano.actual_access_common_error": "Nightfall.GSP.Fano.Frozen_actual_access_common_error",
+    "Nightfall.GSP.StarPrediction.success_split": "Nightfall.GSP.StarPrediction.Frozen_success_split",
+    "Nightfall.GSP.StarPrediction.context_bound": "Nightfall.GSP.StarPrediction.Frozen_context_bound",
+    "Nightfall.GSP.StarPrediction.branch_bound": "Nightfall.GSP.StarPrediction.Frozen_branch_bound",
+    "Nightfall.GSP.StarPrediction.randomized_branch_bound": "Nightfall.GSP.StarPrediction.Frozen_randomized_branch_bound",
+    "Nightfall.GSP.StarPrediction.binary_star_budget": "Nightfall.GSP.StarPrediction.Frozen_binary_star_budget",
+    "Nightfall.GSP.StarPrediction.prefix_context_count": "Nightfall.GSP.StarPrediction.Frozen_prefix_context_count",
+    "Nightfall.GSP.StarPrediction.prefix_attainment": "Nightfall.GSP.StarPrediction.Frozen_prefix_attainment",
+    "Nightfall.GSP.StarPrediction.success_relabel": "Nightfall.GSP.StarPrediction.Frozen_success_relabel",
+    "Nightfall.GSP.StarPrediction.binary_prefix_exact": "Nightfall.GSP.StarPrediction.Frozen_binary_prefix_exact",
+    "Nightfall.GSP.NoisyHistory.flat_cancel_bijective": "Nightfall.GSP.NoisyHistory.Frozen_flat_cancel_bijective",
+    "Nightfall.GSP.NoisyHistory.noisy_full_support": "Nightfall.GSP.NoisyHistory.Frozen_noisy_full_support",
+    "Nightfall.GSP.NoisyHistory.noisy_column_total": "Nightfall.GSP.NoisyHistory.Frozen_noisy_column_total",
+    "Nightfall.GSP.NoisyHistory.noisy_uniform_invariant": "Nightfall.GSP.NoisyHistory.Frozen_noisy_uniform_invariant",
+    "Nightfall.GSP.NoisyHistory.central_kernel_push": "Nightfall.GSP.NoisyHistory.Frozen_central_kernel_push",
+    "Nightfall.GSP.NoisyHistory.weak_central_push": "Nightfall.GSP.NoisyHistory.Frozen_weak_central_push",
+    "Nightfall.GSP.NoisyHistory.central_words": "Nightfall.GSP.NoisyHistory.Frozen_central_words",
+    "Nightfall.GSP.NoisyHistory.weak_words": "Nightfall.GSP.NoisyHistory.Frozen_weak_words",
+    "Nightfall.GSP.NoisyHistory.central_surjective": "Nightfall.GSP.NoisyHistory.Frozen_central_surjective",
+    "Nightfall.GSP.NoisyHistory.record_law_iff": "Nightfall.GSP.NoisyHistory.Frozen_record_law_iff"
   },
   "inputs": [
     "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
     "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json",
-    "research/nightfall/2026-12-06-global-self-projection/COVERAGE_PROGRESS.json"
+    "research/nightfall/2026-12-06-global-self-projection/COVERAGE_PROGRESS.json",
+    "research/nightfall/2026-12-06-global-self-projection/project/GSPAdditionalFrozenStatements.lean"
   ]
 }

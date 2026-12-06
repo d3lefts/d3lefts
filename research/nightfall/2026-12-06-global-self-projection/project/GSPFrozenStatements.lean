@@ -1,3 +1,4 @@
+import GSPAdditionalFrozenStatements
 import GSPManuscriptScalarStatements
 import GSPManuscriptExampleStatements
 import GSPManuscriptStatementsB
@@ -65,3 +66,5 @@ end Nightfall.GSP.Manuscript
 -- frozen component GSPManuscriptStatementsC: ddb46a7f786b1fe2273fc24edaf2eabefccc1ae16aaf73f9184a94686cd2eef8
 -- frozen component GSPManuscriptControlledStatements: 385019ca408d912e24ddf8d8cbe971edbe335802bea0b953ed4b4cb7d5671857
 -- frozen component GSPManuscriptStatementsD: ba7b482886ab046b605020fe172f8ea3ed29cf076b5878d1df9ac9842a249e87
+
+-- frozen additional literal propositions: 2b649094475acf287342dd3904b28a0b56f6ab9e6436a1657c27fc95064f448d
