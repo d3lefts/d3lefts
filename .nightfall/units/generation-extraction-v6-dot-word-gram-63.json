@@ -1,0 +1,15 @@
+{
+  "id": "generation-extraction-v6-dot-word-gram-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyWordGram"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.operator_words_unit",
+    "Nightfall.GEv6.FullRank.operator_words_left_gram",
+    "Nightfall.GEv6.FullRank.operator_words_right_gram",
+    "Nightfall.GEv6.FullRank.word_basis_index_card",
+    "Nightfall.GEv6.FullRank.centered_gram_submatrix_equiv",
+    "Nightfall.GEv6.FullRank.operator_words_gram_cap"
+  ]
+}
