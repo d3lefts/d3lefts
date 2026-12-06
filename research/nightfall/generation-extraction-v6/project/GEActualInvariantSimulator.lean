@@ -110,7 +110,7 @@ theorem actual_source_estimate_congr (C : Submodule (ZMod 2) (Word n))
   dsimp only
   rw [← hstage,hmaj]
 
-theorem invariant_source_simulator (C : Submodule (ZMod 2) (Word n))
+theorem invariant_source_simulator_tight (C : Submodule (ZMod 2) (Word n))
     (p : Word n → ℝ) (hp : ∀ x, 0 ≤ p x) (hp1 : ∑ x,p x=1)
     (hi : ∀ x (c : C), p (x+c.val)=p x)
     (pw : Fin n → ℝ) (hpw : ∀ a, 0 ≤ pw a) (hpw1 : ∑ a,pw a=1)
@@ -119,7 +119,7 @@ theorem invariant_source_simulator (C : Submodule (ZMod 2) (Word n))
       (∑ y, p y * (actualAccept pw Kh y - actualSourceEstimate C S pw Kh p k y)^2) ≤ 2*η ∧
       ∀ y : Word n,
         ((actualSourceReadSet C S p k y).card : ℝ) ≤
-          min (Module.finrank (ZMod 2) C : ℝ) (Real.log (n+1) / (2*η*Real.log 2)) +
+          min (Module.finrank (ZMod 2) C : ℝ) (Real.log (n:ℝ) / (2*η*Real.log 2)) +
           4 * (entropy (sliceMass (cosetSet C) p) / Real.log 2) / η + 2 := by
   let l := WeylRank.ell C
   obtain ⟨S,_,hRank,hStage,hSim⟩ := actual_code_mix (W := Word n) C pw hpw hpw1 η hη
@@ -151,7 +151,7 @@ theorem invariant_source_simulator (C : Submodule (ZMod 2) (Word n))
     unfold actualSourceEstimate estimator
     dsimp only
     rw [actual_stage1_eq C S w c,actual_decoded_eq C S w c (hDec w (codeEval C c))]
-  have hEntropy : entropy (pushV l pw) ≤ Real.log (n+1) := by
+  have hEntropy : entropy (pushV l pw) ≤ Real.log (n:ℝ) := by
     have h := entropy_support_le (pushV l pw) (pushV_nonneg l pw hpw)
       ((pushV_total l pw).trans hpw1)
     let P := Finset.univ.filter (fun a => 0 < pushV l pw a)
@@ -173,13 +173,13 @@ theorem invariant_source_simulator (C : Submodule (ZMod 2) (Word n))
           (Finset.card_pos.mpr ⟨a,Finset.mem_filter.mpr ⟨Finset.mem_univ _,ha⟩⟩))
       have ht := (pushV_total l pw).trans hpw1
       simp [hzero] at ht
-    have hLe : P.card ≤ n+1 :=
-      (Finset.card_le_card hP).trans ((Finset.card_image_le.trans_eq (by simp)).trans (Nat.le_succ n))
+    have hLe : P.card ≤ n :=
+      (Finset.card_le_card hP).trans (Finset.card_image_le.trans_eq (by simp))
     have hPos' : (0:ℝ) < P.card := by exact_mod_cast hPos
-    have hLe' : (P.card:ℝ) ≤ (n:ℝ)+1 := by exact_mod_cast hLe
+    have hLe' : (P.card:ℝ) ≤ (n:ℝ) := by exact_mod_cast hLe
     exact h.trans (Real.log_le_log hPos' hLe')
   have hS : (S.card : ℝ) ≤
-      min (Module.finrank (ZMod 2) C : ℝ) (Real.log (n+1) / (2*η*Real.log 2)) :=
+      min (Module.finrank (ZMod 2) C : ℝ) (Real.log (n:ℝ) / (2*η*Real.log 2)) :=
     le_min (by exact_mod_cast hRank)
       (hStage.trans (div_le_div_of_nonneg_right hEntropy (by positivity)))
   refine ⟨S,k,hM.le.trans hMSE,?_⟩
@@ -194,6 +194,28 @@ theorem invariant_source_simulator (C : Submodule (ZMod 2) (Word n))
   have hk' : 2*(k:ℝ) ≤ 4*B/η + 2 := hk
   have hb : B ≤ entropy (sliceMass (cosetSet C) p) / Real.log 2 := hBudget
   linarith [div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hb (by norm_num : (0:ℝ) ≤ 4)) hη.le]
+
+theorem invariant_source_simulator (C : Submodule (ZMod 2) (Word n))
+    (p : Word n → ℝ) (hp : ∀ x, 0 ≤ p x) (hp1 : ∑ x,p x=1)
+    (hi : ∀ x (c : C), p (x+c.val)=p x)
+    (pw : Fin n → ℝ) (hpw : ∀ a, 0 ≤ pw a) (hpw1 : ∑ a,pw a=1)
+    (Kh : Fin n → Fin n → ℂ) (hK : IsEffect Kh) (η : ℝ) (hη : 0 < η) :
+    ∃ (S : Finset (Fin n)) (k : ℕ),
+      (∑ y, p y * (actualAccept pw Kh y - actualSourceEstimate C S pw Kh p k y)^2) ≤ 2*η ∧
+      ∀ y : Word n,
+        ((actualSourceReadSet C S p k y).card : ℝ) ≤
+          min (Module.finrank (ZMod 2) C : ℝ) (Real.log (n+1) / (2*η*Real.log 2)) +
+          4 * (entropy (sliceMass (cosetSet C) p) / Real.log 2) / η + 2 := by
+  obtain ⟨S,k,hE,hRead⟩ := invariant_source_simulator_tight C p hp hp1 hi pw hpw hpw1 Kh hK η hη
+  have hnNat : 0 < n := by
+    simpa only [Fintype.card_fin] using (Fintype.card_pos : 0 < Fintype.card (Fin n))
+  have hn : (0 : ℝ) < n := by exact_mod_cast hnNat
+  have hLog : Real.log (n:ℝ) ≤ Real.log (n+1) :=
+    Real.log_le_log hn (by linarith)
+  have hmin : min (Module.finrank (ZMod 2) C : ℝ) (Real.log (n:ℝ) / (2*η*Real.log 2)) ≤
+      min (Module.finrank (ZMod 2) C : ℝ) (Real.log (n+1) / (2*η*Real.log 2)) :=
+    min_le_min le_rfl (div_le_div_of_nonneg_right hLog (by positivity))
+  exact ⟨S,k,hE,fun y => (hRead y).trans (by linarith)⟩
 
 end
 end Nightfall.GEv6.Mix

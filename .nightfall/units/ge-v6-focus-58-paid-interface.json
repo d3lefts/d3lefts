@@ -1,0 +1,13 @@
+{
+  "id": "ge-v6-focus-58-paid-interface",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEInvariantSimulatorPaid"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Mix.invariant_source_simulator_tight",
+    "Nightfall.GEv6.Mix.paid_invariant_read_count",
+    "Nightfall.GEv6.Mix.paid_invariant_estimate_congr",
+    "Nightfall.GEv6.Mix.invariant_source_simulator_paid"
+  ]
+}
