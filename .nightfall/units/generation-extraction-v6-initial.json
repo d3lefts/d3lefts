@@ -27,7 +27,10 @@
     "GETaskAmbientSplit",
     "GETaskAmbientExact",
     "GETaskLargestAmbient",
-    "GETaskCompleteMeasurement"
+    "GETaskCompleteMeasurement",
+    "GETerminalTranscript",
+    "GEUnreadPosterior",
+    "GETranscriptCommon"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1474,6 +1477,12 @@
     "Nightfall.GEv6.TaskPricing.first_principles_ambient_zero_failure",
     "Nightfall.GEv6.SliceCircuit.padded_circuit_preserves_energy",
     "Nightfall.GEv6.SliceCircuit.full_register_fourier_complete",
-    "Nightfall.GEv6.SliceCircuit.normalized_max_slice_protocol"
+    "Nightfall.GEv6.SliceCircuit.normalized_max_slice_protocol",
+    "Nightfall.GEv6.terminal_transcript_information_identity",
+    "Nightfall.GEv6.adaptive_transcript_extraction_requirement",
+    "Nightfall.GEv6.posterior_unread_information",
+    "Nightfall.GEv6.full_support_gk_constant",
+    "Nightfall.GEv6.common_label_decodes_after_whole_side",
+    "Nightfall.GEv6.recovered_component_entropy_le"
   ]
 }
