@@ -114,11 +114,11 @@ def collisionRowInv (v : Fin 3 → K) (j : Fin 3) : K :=
   if j=0 then v j else v j-v 0
 
 theorem collisionRow_bijective : Function.Bijective (collisionRow (K:=K)) := by
-  have hl : Function.LeftInverse collisionRowInv collisionRow := by
+  have hl : Function.LeftInverse (collisionRowInv (K:=K)) (collisionRow (K:=K)) := by
     intro v
     funext j
     by_cases hj : j=0 <;> simp [collisionRow,collisionRowInv,hj]
-  have hr : Function.RightInverse collisionRowInv collisionRow := by
+  have hr : Function.RightInverse (collisionRowInv (K:=K)) (collisionRow (K:=K)) := by
     intro v
     funext j
     by_cases hj : j=0 <;> simp [collisionRow,collisionRowInv,hj]
