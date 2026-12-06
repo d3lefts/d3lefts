@@ -1,0 +1,22 @@
+{
+  "id": "gsp-interface-minima",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPInterfaceMinima"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Activation.restricted_central_minimum",
+    "Nightfall.GSP.Activation.broken_central_minimum",
+    "Nightfall.GSP.Activation.full_central_minimum",
+    "Nightfall.GSP.Activation.restricted_central_attains",
+    "Nightfall.GSP.Activation.broken_central_attains",
+    "Nightfall.GSP.Activation.restricted_product_minimum",
+    "Nightfall.GSP.Activation.broken_product_minimum",
+    "Nightfall.GSP.Activation.full_product_minimum",
+    "Nightfall.GSP.Activation.restricted_strong_minimum"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
