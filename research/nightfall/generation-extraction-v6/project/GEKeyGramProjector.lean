@@ -20,11 +20,16 @@ theorem constant_projector_kronecker (i0 : U) (j0 : V) :
     constantCoordProjector i0 ⊗ₖ constantCoordProjector j0 =
       constantCoordProjector (i0,j0) := by
   apply Matrix.ext
-  rintro ⟨i,j⟩ ⟨k,l⟩
-  simp only [constantCoordProjector, Matrix.kronecker_apply, Matrix.diagonal_apply, Prod.mk.injEq]
-  by_cases hik : i = k <;> by_cases hjl : j = l <;>
-    by_cases hi : i = i0 <;> by_cases hj : j = j0 <;>
-    simp [hik,hjl,hi,hj]
+  intro x y
+  by_cases hxy : x = y
+  · subst y
+    have hp : x = (i0,j0) ↔ x.1 = i0 ∧ x.2 = j0 := Prod.ext_iff
+    by_cases hi : x.1 = i0 <;> by_cases hj : x.2 = j0 <;>
+      simp [constantCoordProjector, Matrix.kronecker_apply, Matrix.diagonal_apply, hp, hi, hj]
+  · by_cases h1 : x.1 = y.1
+    · have h2 : x.2 ≠ y.2 := fun h2 => hxy (Prod.ext h1 h2)
+      simp [constantCoordProjector, Matrix.kronecker_apply, Matrix.diagonal_apply, hxy, h2]
+    · simp [constantCoordProjector, Matrix.kronecker_apply, Matrix.diagonal_apply, hxy, h1]
 
 /-- When a coefficient at the constant direction vanishes, the cap acts as
 scalar contraction on the entire coefficient vector. -/
