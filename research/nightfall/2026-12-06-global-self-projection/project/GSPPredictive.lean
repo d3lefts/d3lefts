@@ -164,12 +164,12 @@ theorem context_iff_local_label {A : Type}
   constructor
   · intro h g hg
     have hz := (trace_iff_annihilator C M offset _ _).mp (h 0)
-    rw [update_difference] at hz
+    rw [update_difference (K := K)] at hz
     obtain ⟨f,hf,rfl⟩ := Submodule.mem_map.mp hg
     exact hz f hf
   · intro h b
     apply (trace_iff_annihilator C M offset _ _).mpr
-    rw [update_difference]
+    rw [update_difference (K := K)]
     intro f hf
     exact h (restrictMap i f) (Submodule.mem_map.mpr ⟨f,hf,rfl⟩)
 
