@@ -36,7 +36,7 @@ definiteness of the original input. -/
 theorem state_mix_posDef (ρ σ : Sq (I × J)) (hρ : ρ.PosSemidef) (hσ : σ.PosDef)
     (t : ℝ) (ht : 0 < t) (ht1 : t ≤ 1) : (stateMix ρ σ t).PosDef := by
   change ((1-t : ℝ) • ρ + t • σ).PosDef
-  exact (hρ.smul (sub_nonneg.mpr ht1)).posSemidef_add (hσ.smul ht)
+  exact Matrix.PosDef.posSemidef_add (hρ.smul (sub_nonneg.mpr ht1)) (hσ.smul ht)
 
 theorem state_mix_trace_one (ρ σ : Sq (I × J)) (hρ : ρ.trace = 1) (hσ : σ.trace = 1)
     (t : ℝ) : (stateMix ρ σ t).trace = 1 := by
