@@ -338,10 +338,11 @@ theorem full_seed_information_average {R : Type} [Fintype R]
     (1+∑ r,p r*(∑ y,sliceMass (history σ head (π r) τ)
       (uniform (State I)) y*(rankAt σ head (π r) τ y:ℝ)))*Real.log 2 := by
   classical
-  simp_rw [full_information_average σ head]
-  simp only [mul_add,add_mul,mul_one]
-  rw [Finset.sum_add_distrib,←Finset.sum_mul,hp,one_mul]
+  simp_rw [full_information_average σ head, ←mul_assoc]
   rw [←Finset.sum_mul]
+  apply congrArg (fun a : ℝ => a * Real.log 2)
+  simp_rw [mul_add,mul_one]
+  rw [Finset.sum_add_distrib,hp]
 
 /-- Full posterior entropy in field-bit units. -/
 theorem full_posterior_bits (σ : I ≃ I) (head : I)
