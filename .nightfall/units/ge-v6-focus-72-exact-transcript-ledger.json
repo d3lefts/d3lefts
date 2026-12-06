@@ -1,0 +1,13 @@
+{
+  "id": "ge-v6-focus-72-exact-transcript-ledger",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETranscriptExactLedger"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.stopped_transcript_mass",
+    "Nightfall.GEv6.stopped_transcript_information",
+    "Nightfall.GEv6.terminal_source_residual_eq_recursion",
+    "Nightfall.GEv6.exact_literal_paid_read_ledger"
+  ]
+}
