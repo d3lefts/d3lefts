@@ -111,7 +111,7 @@
       "label": "cor:symmetry",
       "source_page": 21,
       "proof_provenance": "Explicit proof",
-      "source_lead": "Partial kernel coverage: [original-coordinate invariant-law simulator](https://github.com/d3lefts/d3lefts/actions/runs/47699140847/artifacts/16008893833) proves the MSE and rank/coset-entropy read bound for its declared register. Open: include the distinct no-query sector at no paid read and retain the exact \\(\\log_2(N+1)\\) cap.",
+      "source_lead": "Partial: [free identity-sector padding](https://github.com/d3lefts/d3lefts/actions/runs/47708401459/artifacts/16012179959) preserves source invariance, code dimension and quotient entropy. Open: exact paid-coordinate receipt and statement review.",
       "state": "open",
       "depends_on": [
         "5.6"
@@ -227,7 +227,7 @@
       "label": "thm:onepot",
       "source_page": 34,
       "proof_provenance": "Explicit proof",
-      "source_lead": "Partial kernel coverage: paid-depth ledger, literal posterior and component split, nested composition, and [dependent actual history fibers](https://github.com/d3lefts/d3lefts/actions/runs/47698981045/artifacts/16007639117). Open: join recursive gain to the literal terminal-history sum, and finish component drift, the DSBS sandwich and remaining clause correspondence.",
+      "source_lead": "Partial: [literal residual across a paid read](https://github.com/d3lefts/d3lefts/actions/runs/47708239455/artifacts/16012600664) composes the posterior and factors the expectation over dependent transcripts. Open: tree induction, component drift, DSBS sandwich and remaining clauses.",
       "state": "open",
       "depends_on": [
         "3.1",

@@ -1,3 +1,5 @@
+import GEInvariantSimulatorIdentity
+import GETranscriptResidualJoin
 import GEEndpoint91Proof
 import GEActualInvariantSimulator
 import GETaskBinaryEndpoint

@@ -41,7 +41,9 @@
     "GETranscriptReadFiber",
     "GETaskBinaryEndpoint",
     "GEActualInvariantSimulator",
-    "GEEndpoint91Proof"
+    "GEEndpoint91Proof",
+    "GETranscriptResidualJoin",
+    "GEInvariantSimulatorIdentity"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1528,6 +1530,17 @@
     "Nightfall.GEv6.Mix.actual_decoded_eq",
     "Nightfall.GEv6.Mix.actual_source_estimate_congr",
     "Nightfall.GEv6.Mix.invariant_source_simulator",
-    "Nightfall.GEv6.TensorAxis.tensor_composition"
+    "Nightfall.GEv6.TensorAxis.tensor_composition",
+    "Nightfall.GEv6.transcript_pair_fiber",
+    "Nightfall.GEv6.transcript_pair_slice",
+    "Nightfall.GEv6.transcript_pair_posterior",
+    "Nightfall.GEv6.terminal_source_residual_read",
+    "Nightfall.GEv6.Mix.identity_code_finrank",
+    "Nightfall.GEv6.Mix.identity_law_eval",
+    "Nightfall.GEv6.Mix.identity_law_zero",
+    "Nightfall.GEv6.Mix.identity_law_invariant",
+    "Nightfall.GEv6.Mix.identity_coset_set",
+    "Nightfall.GEv6.Mix.identity_coset_law",
+    "Nightfall.GEv6.Mix.identity_coset_entropy"
   ]
 }

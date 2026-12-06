@@ -516,3 +516,7 @@ The [§5.8 original-register simulator receipt](https://github.com/d3lefts/d3lef
 ### Recovered exact Lane B §9.1
 
 Audited frozen source-export pp. 47–48 against the typed `tensorCompositionClaim`. Lane B’s [source-only kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47613124298/artifacts/15976399429) on `c40b086b33ab5ef6085a0be66e6b3d36ed77a962` (artifact SHA-256 `6dfaf6c1fc83b453ff170f4b4528a1669caea47342492594b13e85eed64ed62e`) verifies the full conjunction with only the standard axioms. Ported its four exact audited blobs after checking that the diagnostic import closure does not intersect the intervening shared-branch file changes. **33/42 exact sign-offs.** §9.2 is separate and still open. The shared selector is unchanged.
+
+### Checked paid-read residual and free identity padding
+
+Integrated [§7.2 literal residual transport](https://github.com/d3lefts/d3lefts/actions/runs/47708239455/artifacts/16012600664) and [§5.8 identity-sector padding](https://github.com/d3lefts/d3lefts/actions/runs/47708401459/artifacts/16012179959) from their exact replayed blobs. **33/42 exact sign-offs.** Neither full endpoint is claimed here.
