@@ -48,10 +48,12 @@ theorem physical_centered_covariance_of_gram [Nonempty I] [Nonempty J]
   rw [hsy,hb] at hy
   change tracePair ρ (localLeft (J:=J) (1 : Sq I)) (localLeft (J:=J) X) = x i0 at hx
   change tracePair ρ (localRight (I:=I) (1 : Sq J)) (localRight (I:=I) Y) = y j0 at hy
-  have hx0 : x i0 = 0 := by
-    simpa [localLeft, tracePair, jointTrace, Matrix.one_kronecker_one, HX] using hx.symm
-  have hy0 : y j0 = 0 := by
-    simpa [localRight, tracePair, jointTrace, Matrix.one_kronecker_one, HY] using hy.symm
+  have hx' : jointTrace ρ X 1 = x i0 := by
+    simpa [localLeft, tracePair, jointTrace, Matrix.one_kronecker_one] using hx
+  have hy' : jointTrace ρ 1 Y = y j0 := by
+    simpa [localRight, tracePair, jointTrace, Matrix.one_kronecker_one] using hy
+  have hx0 : x i0 = 0 := hx'.symm.trans HX
+  have hy0 : y j0 = 0 := hy'.symm.trans HY
   have hX := trace_coord_synth_energy ρ (faithful_left_linear (I:=I) (J:=J)) A hA x
   have hY := trace_coord_synth_energy ρ (faithful_right_linear (I:=I) (J:=J)) B hB y
   rw [hsx] at hX
