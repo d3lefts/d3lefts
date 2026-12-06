@@ -56,7 +56,7 @@ theorem path_sum_succ {A O : Type} [Fintype A] [Fintype O] (t : ℕ)
     (f : Path A O (t+1) → ℝ) :
     (∑ h,f h)=∑ a : A,∑ o : O,∑ w : Path A O t,f ((a,o),w) := by
   change (∑ h : (A × O) × Path A O t,f h)=_
-  rw [Fintype.sum_prod_type,Fintype.sum_prod_type]
+  erw [Fintype.sum_prod_type,Fintype.sum_prod_type]
 
 theorem path_total {A S O : Type} [Fintype A] [Fintype S] [Fintype O]
     (K : Kernel A S O) (π : Policy A O) (hK : Lawful K) (hπ : Causal π) :
@@ -78,7 +78,7 @@ theorem path_total {A S O : Type} [Fintype A] [Fintype S] [Fintype O]
         rw [Finset.mul_sum]
         apply Finset.sum_congr rfl
         intro o _
-        rw [← Finset.mul_sum,Finset.mul_sum]
+        rw [← Finset.mul_sum]
         congr 1
         rw [Finset.sum_comm]
         apply Finset.sum_congr rfl
@@ -110,7 +110,7 @@ theorem tv_eq_one_sub_overlap {T : Type} [Fintype T] (p q : T → ℝ)
 /-- Pointwise common submass bounds the overlap after marginalizing. -/
 theorem min_sum_lower {T : Type} [Fintype T] (p q r : T → ℝ)
     (hp : ∀ x,r x≤p x) (hq : ∀ x,r x≤q x) :
-    (∑ x,r x)≤min (∑ x,p x) (∑ x,q x) :=
+    (∑ x,r x) ≤ min (∑ x,p x) (∑ x,q x) :=
   le_min (Finset.sum_le_sum fun x _=>hp x) (Finset.sum_le_sum fun x _=>hq x)
 
 theorem min_product_lower {a b c d : ℝ} (ha : 0≤a) (hb : 0≤b)
@@ -187,9 +187,7 @@ theorem path_overlap_lower {A S O : Type} [Fintype A] [Fintype S] [Fintype O]
         apply Finset.sum_congr rfl
         intro a _
         unfold overlap
-        rw [Fintype.sum_prod_type,Finset.sum_comm,Finset.mul_sum]
-        congr 1
-        rw [Finset.sum_mul]
+        rw [Fintype.sum_prod_type,Finset.sum_comm,Finset.sum_mul,Finset.mul_sum]
         apply Finset.sum_congr rfl
         intro o _
         rw [Finset.sum_mul]
