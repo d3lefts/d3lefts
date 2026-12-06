@@ -15,8 +15,8 @@ theorem coordinate_pair_cauchy (x y : U → ℂ) :
   let a : EuclideanSpace ℂ U := WithLp.toLp 2 x
   let b : EuclideanSpace ℂ U := WithLp.toLp 2 y
   have h := norm_inner_le_norm (𝕜:=ℂ) a b
-  rw [norm_eq_sqrt_re_inner (𝕜:=ℂ) a, norm_eq_sqrt_re_inner (𝕜:=ℂ) b,
-    RCLike.re_eq_complex_re, RCLike.re_eq_complex_re] at h
+  rw [norm_eq_sqrt_re_inner (𝕜:=ℂ) a, norm_eq_sqrt_re_inner (𝕜:=ℂ) b] at h
+  simp only [RCLike.re_eq_complex_re] at h
   change ‖y ⬝ᵥ star x‖ ≤ Real.sqrt (x ⬝ᵥ star x).re *
     Real.sqrt (y ⬝ᵥ star y).re at h
   simpa only [dotProduct_comm y (star x), dotProduct_comm x (star x),
@@ -24,7 +24,7 @@ theorem coordinate_pair_cauchy (x y : U → ℂ) :
 
 /-- Transfer a centered matrix Gram cap to arbitrary operators on the
 underlying bipartite density, using a full basis on each side. -/
-theorem physical_centered_covariance_of_gram
+theorem physical_centered_covariance_of_gram [Nonempty I] [Nonempty J]
     (ρ : Sq (I × J)) (A : Module.Basis U ℂ (Sq I)) (B : Module.Basis V ℂ (Sq J))
     (i0 : U) (j0 : V) (ha : A i0 = 1) (hb : B j0 = 1)
     (hA : ∀ i j, tracePair ρ (localLeft (J:=J) (A i)) (localLeft (J:=J) (A j)) =
@@ -46,12 +46,12 @@ theorem physical_centered_covariance_of_gram
   have hy := trace_coord_synth_mean ρ (faithful_right_linear (I:=I) (J:=J)) B hB j0 y
   rw [hsx,ha] at hx
   rw [hsy,hb] at hy
+  change tracePair ρ (localLeft (J:=J) (1 : Sq I)) (localLeft (J:=J) X) = x i0 at hx
+  change tracePair ρ (localRight (I:=I) (1 : Sq J)) (localRight (I:=I) Y) = y j0 at hy
   have hx0 : x i0 = 0 := by
-    simpa [faithful_left_linear, localLeft, tracePair, jointTrace, Matrix.one_kronecker_one, HX]
-      using hx.symm
+    simpa [localLeft, tracePair, jointTrace, Matrix.one_kronecker_one, HX] using hx.symm
   have hy0 : y j0 = 0 := by
-    simpa [faithful_right_linear, localRight, tracePair, jointTrace, Matrix.one_kronecker_one, HY]
-      using hy.symm
+    simpa [localRight, tracePair, jointTrace, Matrix.one_kronecker_one, HY] using hy.symm
   have hX := trace_coord_synth_energy ρ (faithful_left_linear (I:=I) (J:=J)) A hA x
   have hY := trace_coord_synth_energy ρ (faithful_right_linear (I:=I) (J:=J)) B hB y
   rw [hsx] at hX
@@ -64,6 +64,7 @@ theorem physical_centered_covariance_of_gram
   change tracePair ρ (localLeft (J:=J) X) (localRight (I:=I) Y) =
     star x ⬝ᵥ (traceCrossMatrix ρ A B *ᵥ y) at hM
   rw [local_cross_trace] at hM
+  change jointTrace ρ X.conjTranspose Y = _ at hM
   rw [hM,hX,hY]
   let z := traceCrossMatrix ρ A B *ᵥ y
   have hE : coordinateEnergy z ≤ μ^2 * coordinateEnergy y :=
