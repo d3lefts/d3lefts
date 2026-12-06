@@ -21,21 +21,18 @@ theorem local_word_span (C : DualTuple K X)
     localRows C M i=Submodule.span K (restrictMap i '' wordRows C M) := by
   rw [localRows,predictRows,Submodule.map_span]
 
+set_option maxHeartbeats 2000000 in
 /-- The selected experiments give a genuinely uniform independent
 coordinate vector, not only a rank count. Every basis element comes
 from one actual word row and one designated scalar record. -/
-set_option maxHeartbeats 2000000 in
 theorem local_basis_experiments (C : DualTuple K X)
     (M : A→(i j : I)→X j→ₗ[K] X i) (i : I) :
-    ∃ (J : Type) (inst : Fintype J),
-      letI := inst
-      ∃ (b : Module.Basis J K (localRows C M i)),
-      Fintype.card J=Module.finrank K (localRows C M i) ∧
+    ∃ (b : Module.Basis (Fin (Module.finrank K (localRows C M i))) K (localRows C M i)),
       (∀ j,∃ (l : I) (g : X l→ₗ[K] K),g∈C l ∧
         ∃ w : List A, (b j).val=restrictMap i ((g.comp (readBlock l)).comp (wordLinear M w))) ∧
-      (∃ E : X i→ₗ[K] (J→K), (∀ x j,E x j=(b j).val x) ∧
+      (∃ E : X i→ₗ[K] (Fin (Module.finrank K (localRows C M i))→K), (∀ x j,E x j=(b j).val x) ∧
         Function.Surjective E ∧
-        sliceMass E (uniform (X i))=uniform (J→K)) := by
+        sliceMass E (uniform (X i))=uniform (Fin (Module.finrank K (localRows C M i))→K)) := by
   classical
   let P := localRows C M i
   let T := restrictMap i '' wordRows C M
@@ -60,23 +57,24 @@ theorem local_basis_experiments (C : DualTuple K X)
   let J := ((linearIndepOn_empty K (id : P→P)).extend (Set.empty_subset S))
   let b : Module.Basis J K P := Module.Basis.ofSpan hs.ge
   letI : Fintype J := Fintype.ofFinite J
-  refine ⟨J,inferInstance,b,?_,?_,?_⟩
-  · exact (Module.finrank_eq_card_basis b).symm
+  let e : J ≃ Fin (Module.finrank K P) := Fintype.equivOfCardEq (by rw [Fintype.card_fin,Module.finrank_eq_card_basis b])
+  let b' := b.reindex e
+  refine ⟨b',?_,?_⟩
   · intro j
-    have hm : b j∈S := Module.Basis.ofSpan_subset hs.ge ⟨j,rfl⟩
-    change (b j).val ∈ T at hm
+    have hm : b (e.symm j)∈S := Module.Basis.ofSpan_subset hs.ge ⟨e.symm j,rfl⟩
+    change (b (e.symm j)).val ∈ T at hm
     obtain ⟨f,hf,he⟩ := hm
     obtain ⟨l,g,hg,w,rfl⟩ := hf
-    exact ⟨l,g,hg,w,he.symm⟩
+    exact ⟨l,g,hg,w,by simpa [b',Module.Basis.reindex_apply] using he.symm⟩
   · let E : X i→ₗ[K] (J→K) := LinearMap.pi (fun j=>(b j).val)
     have hE : Function.Surjective E := by
       intro v
-      let f : P→ₗ[K] K := b.constr K v
+      let f : P→ₗ[K] K := b'.constr K v
       obtain ⟨x,hx⟩ := rowEvalMap_surjective P f
       refine ⟨x,?_⟩
       funext j
-      have hh := DFunLike.congr_fun hx (b j)
-      exact hh.trans (b.constr_basis K v j)
+      have hh := DFunLike.congr_fun hx (b' j)
+      exact hh.trans (b'.constr_basis K v j)
     exact ⟨E,fun _ _=>rfl,hE,uniform_linear_image E hE⟩
 
 /-- Actual chosen word output separates into the local restricted row
