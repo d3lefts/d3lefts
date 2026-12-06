@@ -29,7 +29,10 @@ theorem binary_kl_mono_success (q : ℝ) (hq : 0 < q) (hq1 : q < 1) :
     have ha0 : 0 < a := hq.trans ha.1
     have ha1 : 0 < 1-a := sub_pos.mpr ha.2
     have hsub : HasDerivAt (fun x : ℝ => 1-x) (-1) a := by
-      simpa using (hasDerivAt_const a (1:ℝ)).sub (hasDerivAt_id a)
+      have h := (hasDerivAt_const a (1:ℝ)).sub (hasDerivAt_id a)
+      convert h using 1
+      · ext x; rfl
+      · norm_num
     have h₁ := Real.hasDerivAt_mul_log ha0.ne'
     have h₂ := (Real.hasDerivAt_mul_log ha1.ne').comp a hsub
     have h₃ := (hasDerivAt_id a).mul_const (Real.log q)
