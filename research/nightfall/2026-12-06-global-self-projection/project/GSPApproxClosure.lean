@@ -152,4 +152,72 @@ theorem local_cardinality {k n : ℕ} {Z : Node k → Type}
   have hh := Fintype.card_le_of_injective (e i) (h i)
   simpa [Reg, Fintype.card_fun, ZMod.card] using hh
 
+
+/-- The full noisy next-state pushforward, with the noise law supplied
+as an event-probability function on binary noise arrays. -/
+def noisyEncodedLaw {k n : ℕ} {Z : Node k → Type}
+    (e : (i : Node k) → Reg n → Z i)
+    (noise : Set (State k n) → ℝ)
+    (s : State k n) (E : Set ((i : Node k) → Z i)) : ℝ :=
+  noise {ξ | encode e (step s + ξ) ∈ E}
+
+/-- Independence is not needed for the converse: the prescribed
+Bernoulli marginal of each output-noise coordinate is enough. -/
+theorem noisyEncodedLaw_marginal {k n : ℕ} {Z : Node k → Type}
+    (e : (i : Node k) → Reg n → Z i)
+    (noise : Set (State k n) → ℝ) (η : ℝ)
+    (hzero : ∀ i j, noise {ξ | ξ i j = 0} = 1-η)
+    (hone : ∀ i j, noise {ξ | ξ i j = 1} = η)
+    (i : Node k) (j : Fin n) (d : Z i → F)
+    (hd : ∀ v, d (e i v) = v j) (s : State k n) :
+    noisyEncodedLaw e noise s {z | d (z i) = 1} =
+      bitProb η (step s i j) := by
+  have he : {ξ : State k n | encode e (step s + ξ) ∈ {z | d (z i) = 1}} =
+      {ξ : State k n | step s i j + ξ i j = 1} := by
+    ext ξ
+    simp [encode,hd]
+  unfold noisyEncodedLaw
+  rw [he]
+  rcases binary_cases (step s i j) with h|h
+  · simp [h,bitProb,hone]
+  · rw [h]
+    have he' : {ξ : State k n | 1 + ξ i j = 1} = {ξ : State k n | ξ i j = 0} := by
+      ext ξ
+      simp
+    rw [he',hzero]
+    simp [bitProb]
+
+/-- Author-side endpoint for the actual noisy state model and the
+event formulation of uniform TV approximation. All encoder alphabets
+must retain at least n bits, and all encoders must be injective. -/
+theorem noisy_cancellation_bound {k n : ℕ} {Z : Node k → Type}
+    [∀ i, Fintype (Z i)] (e : (i : Node k) → Reg n → Z i)
+    (noise : Set (State k n) → ℝ)
+    (q : ((i : Node k) → Z i) → Set ((i : Node k) → Z i) → ℝ)
+    (η ε : ℝ) (hη : η < 1/2) (hε : ε < (1-2*η)/2)
+    (hzero : ∀ i j, noise {ξ | ξ i j = 0} = 1-η)
+    (hone : ∀ i j, noise {ξ | ξ i j = 1} = η)
+    (happrox : ∀ s E, |noisyEncodedLaw e noise s E - q (encode e s) E| ≤ ε)
+    (hc : Function.Injective (e .c)) :
+    (∀ i, Function.Injective (e i)) ∧
+    (∀ i, 2^n ≤ Fintype.card (Z i)) := by
+  have h := cancellation_injective e (noisyEncodedLaw e noise) q η ε hη hε
+    happrox (noisyEncodedLaw_marginal e noise η hzero hone) hc
+  exact ⟨h,local_cardinality e h⟩
+
+/-- Identity encoders and the original noisy kernel give exact
+attainment, independently of whether the noise is correlated. -/
+theorem identity_attainment {k n : ℕ} (noise : Set (State k n) → ℝ)
+    (ε : ℝ) (hε : 0 ≤ ε) :
+    ∃ q : State k n → Set (State k n) → ℝ,
+      (∀ s E, |noisyEncodedLaw (fun _ v => v) noise s E -
+        q (encode (fun _ v => v) s) E| ≤ ε) ∧
+      Fintype.card (Reg n) = 2^n := by
+  refine ⟨noisyEncodedLaw (fun _ v => v) noise, ?_, ?_⟩
+  · intro s E
+    change |noisyEncodedLaw (fun _ v => v) noise s E -
+      noisyEncodedLaw (fun _ v => v) noise s E| ≤ ε
+    simpa using hε
+  · simp [Reg,Fintype.card_fun,ZMod.card]
+
 end Nightfall.GSP.ApproxClosure
