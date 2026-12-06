@@ -1,0 +1,14 @@
+{
+  "id": "gsp-autonomous-endpoint",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPAutonomousEndpoint"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Manuscript.autonomous_record_34"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
