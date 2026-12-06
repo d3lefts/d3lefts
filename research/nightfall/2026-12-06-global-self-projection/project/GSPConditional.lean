@@ -14,11 +14,25 @@ theorem slice_composition (z : T → Z) (f : Z → Y) (p : T → ℝ) :
   classical
   funext y
   unfold sliceMass
-  simp only [ite_sum,Finset.sum_ite_irrel]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro x hx
-  simp [Function.comp_def]
+  calc
+    (∑ k : Z, if f k = y then (∑ x : T, if z x = k then p x else 0) else 0) =
+        ∑ k : Z, ∑ x : T, if f k = y then (if z x = k then p x else 0) else 0 := by
+      apply Finset.sum_congr rfl
+      intro k hk
+      by_cases h : f k = y <;> simp [h]
+    _ = ∑ x : T, ∑ k : Z, if f k = y then (if z x = k then p x else 0) else 0 :=
+      Finset.sum_comm
+    _ = ∑ x : T, if (f ∘ z) x = y then p x else 0 := by
+      apply Finset.sum_congr rfl
+      intro x hx
+      rw [show (∑ k : Z, if f k = y then (if z x = k then p x else 0) else 0) =
+          ∑ k : Z, if k = z x then (if f (z x) = y then p x else 0) else 0 by
+        apply Finset.sum_congr rfl
+        intro k hk
+        by_cases h : k = z x
+        · subst k; simp
+        · simp [h,Ne.symm h]]
+      simp [Function.comp_def]
   
 /-- Conditional label law is the pushforward of the conditional input,
 with an explicit treatment of zero cells. -/
@@ -27,23 +41,32 @@ theorem slice_conditional_composition (z : T → Z) (f : Z → Y) (p : T → ℝ
       conditionalMass f (sliceMass z p) y := by
   classical
   funext k
-  unfold sliceMass conditionalMass
-  rw [← Finset.sum_div]
-  congr 1
-  · by_cases h : f k=y
-    · rw [if_pos h]
+  change (∑ x : T, if z x = k then conditionalMass (f∘z) p y x else 0) =
+    conditionalMass f (sliceMass z p) y k
+  have hd := congrFun (slice_composition z f p) y
+  change (∑ x : T, if z x = k then
+    (if (f∘z) x = y then p x else 0) / sliceMass (f∘z) p y else 0) =
+    (if f k = y then sliceMass z p k else 0) / sliceMass f (sliceMass z p) y
+  rw [hd]
+  calc
+    _ = ∑ x : T, (if z x = k then (if (f∘z) x = y then p x else 0) else 0) /
+        sliceMass (f∘z) p y := by
       apply Finset.sum_congr rfl
       intro x hx
-      by_cases hz : z x=k
-      · simp [hz,Function.comp_def,h]
-      · simp [hz]
-    · rw [if_neg h]
-      apply Finset.sum_eq_zero
-      intro x hx
-      by_cases hz : z x=k
-      · simp [hz,Function.comp_def,h]
-      · simp [hz]
-  · exact congrFun (slice_composition z f p).symm y
+      by_cases hz : z x = k <;> simp [hz]
+    _ = (if f k = y then sliceMass z p k else 0) / sliceMass (f∘z) p y := by
+      rw [← Finset.sum_div]
+      congr 1
+      unfold sliceMass
+      by_cases h : f k = y
+      · rw [if_pos h]
+        apply Finset.sum_congr rfl
+        intro x hx
+        by_cases hz : z x = k <;> simp [hz,Function.comp_def,h]
+      · rw [if_neg h]
+        apply Finset.sum_eq_zero
+        intro x hx
+        by_cases hz : z x = k <;> simp [hz,Function.comp_def,h]
 
 theorem nested_conditional (z : T → Z) (f : Z → Y) (p : T → ℝ)
     (y : Y) (k : Z) (hy : 0<sliceMass (f∘z) p y)
@@ -59,7 +82,8 @@ theorem nested_conditional (z : T → Z) (f : Z → Y) (p : T → ℝ)
     rw [if_pos hf, slice_composition] at hk
     exact (div_pos_iff_of_pos_right hy).mp hk
   funext x
-  unfold conditionalMass
+  change (if z x = k then conditionalMass (f∘z) p y x else 0) /
+    sliceMass z (conditionalMass (f∘z) p y) k = conditionalMass z p k x
   rw [slice_conditional_composition z f p y]
   unfold conditionalMass
   rw [slice_composition]
@@ -171,11 +195,12 @@ theorem entropy_product (p : (i : I) → X i → ℝ)
       rw [Finset.prod_insert hi,Real.negMulLog_mul,ih,Finset.sum_insert hi,
         Finset.erase_insert hi,Finset.mul_sum]
       congr 1
-      apply Finset.sum_congr rfl
-      intro j hj
-      have hji : j≠i := fun h => hi (h ▸ hj)
-      rw [Finset.erase_insert_of_ne hji,Finset.prod_insert (by simp [hi])]
-      ring
+      · ring
+      · apply Finset.sum_congr rfl
+        intro j hj
+        have hji : j≠i := fun h => hi (h ▸ hj)
+        rw [Finset.erase_insert_of_ne hji,Finset.prod_insert (by simp [hi])]
+        ring
   unfold entropy prodMass
   simp_rw [hlog]
   rw [Finset.sum_comm]
@@ -200,7 +225,8 @@ theorem entropy_product (p : (i : I) → X i → ℝ)
     apply Finset.prod_eq_one
     intro j hj
     simp [r,(Finset.mem_erase.mp hj).1,hp1]
-  simp [r,hrest]
+  rw [hrest, mul_one]
+  simp [r]
 
 /-- Exact nonuniform identity on independent local inputs, where z
 are the separate predictive labels and f is the central label.
@@ -225,6 +251,7 @@ theorem independent_label_identity {Z : I → Type} {Y : Type}
     (separate_labels_product p hp z)
   change conditionalWyner (fun x => f (fun i => z i (x i))) (prodMass p) = _ at h
   rw [h,separate_label_law,entropy_product]
+  · rfl
   · intro i k
     exact slice_nonneg (z i) (p i) (hp i) k
   · intro i
