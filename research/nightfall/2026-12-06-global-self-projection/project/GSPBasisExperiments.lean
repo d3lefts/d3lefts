@@ -21,10 +21,63 @@ theorem local_word_span (C : DualTuple K X)
     localRows C M i=Submodule.span K (restrictMap i '' wordRows C M) := by
   rw [localRows,predictRows,Submodule.map_span]
 
-set_option maxHeartbeats 2000000 in
-/-- The selected experiments give a genuinely uniform independent
-coordinate vector, not only a rank count. Every basis element comes
-from one actual word row and one designated scalar record. -/
+section GeneralBasis
+variable {L V : Type} [Field L] [Fintype L] [DecidableEq L]
+  [AddCommGroup V] [Module L V] [FiniteDimensional L V] [Fintype V]
+
+/-- A spanning set of actual experiments contains a basis. Isolate the
+generic linear-algebra instance search from the dependent plant. -/
+theorem actual_span_basis (P : Submodule L (V →ₗ[L] L))
+    (T : Set (V →ₗ[L] L)) (hT : Submodule.span L T=P) :
+    ∃ b : Module.Basis (Fin (Module.finrank L P)) L P,
+      ∀ j,(b j).val∈T := by
+  classical
+  let S : Set P := {f | f.val∈T}
+  have hm : ∀ f∈T,f∈P := fun f hf=>hT ▸ Submodule.subset_span hf
+  have himage : P.subtype '' S=T := by
+    ext f
+    constructor
+    · rintro ⟨g,hg,rfl⟩
+      exact hg
+    · intro hf
+      exact ⟨⟨f,hm f hf⟩,hf,rfl⟩
+  have hs : Submodule.span L S=⊤ := by
+    apply (Submodule.map_injective_of_injective P.injective_subtype)
+    rw [Submodule.map_span,himage,Submodule.map_subtype_top,hT]
+  let J := ((linearIndepOn_empty L (id : P→P)).extend (Set.empty_subset S))
+  let b : Module.Basis J L P := Module.Basis.ofSpan hs.ge
+  letI : Finite J := Finite.of_injective (fun j : J=>((j.val : P).val : V → L))
+    (fun j k h=>Subtype.ext (Subtype.ext (LinearMap.ext (congrFun h))))
+  letI : Fintype J := Fintype.ofFinite J
+  let e : J ≃ Fin (Module.finrank L P) :=
+    Fintype.equivOfCardEq (by rw [Fintype.card_fin,Module.finrank_eq_card_basis b])
+  refine ⟨b.reindex e,?_⟩
+  intro j
+  have hj : b (e.symm j) ∈ S := Module.Basis.ofSpan_subset hs.ge ⟨e.symm j,rfl⟩
+  simpa [Module.Basis.reindex_apply,S] using hj
+
+theorem basis_uniform_eval (P : Submodule L (V →ₗ[L] L))
+    (b : Module.Basis (Fin (Module.finrank L P)) L P) :
+    ∃ E : V →ₗ[L] (Fin (Module.finrank L P)→L),
+      (∀ x j,E x j=(b j).val x) ∧ Function.Surjective E ∧
+      sliceMass E (uniform V)=uniform (Fin (Module.finrank L P)→L) := by
+  classical
+  let E : V →ₗ[L] (Fin (Module.finrank L P)→L) := LinearMap.pi (fun j=>(b j).val)
+  have hE : Function.Surjective E := by
+    intro v
+    let f : P→ₗ[L] L := b.constr L v
+    obtain ⟨x,hx⟩ := rowEvalMap_surjective P f
+    refine ⟨x,?_⟩
+    funext j
+    have hh := DFunLike.congr_fun hx (b j)
+    change (b j).val x=f (b j) at hh
+    exact hh.trans (b.constr_basis L v j)
+  exact ⟨E,fun _ _=>rfl,hE,uniform_linear_image E hE⟩
+
+end GeneralBasis
+
+/-- Each local basis consists of actual word experiments and gives
+a uniform independent coordinate vector. -/
 theorem local_basis_experiments (C : DualTuple K X)
     (M : A→(i j : I)→X j→ₗ[K] X i) (i : I) :
     ∃ (b : Module.Basis (Fin (Module.finrank K (localRows C M i))) K (localRows C M i)),
@@ -34,49 +87,25 @@ theorem local_basis_experiments (C : DualTuple K X)
         Function.Surjective E ∧
         sliceMass E (uniform (X i))=uniform (Fin (Module.finrank K (localRows C M i))→K)) := by
   classical
-  let P := localRows C M i
-  let T := restrictMap i '' wordRows C M
-  let S : Set P := {f | (f : X i→ₗ[K] K)∈T}
-  have hT : ∀ x∈T,x∈P := by
-    intro x hx
-    change x ∈ localRows C M i
-    rw [local_word_span C M i]
-    exact Submodule.subset_span hx
-  have himage : P.subtype '' S=T := by
-    ext x
-    constructor
-    · rintro ⟨f,hf,rfl⟩
-      exact hf
-    · intro hx
-      exact ⟨⟨x,hT x hx⟩,hx,rfl⟩
-  have hs : Submodule.span K S=⊤ := by
-    apply (Submodule.map_injective_of_injective P.injective_subtype)
-    rw [Submodule.map_span,himage,Submodule.map_subtype_top]
-    exact (local_word_span C M i).symm
-  -- Reindexing is unnecessary; use the finite subtype selected by ofSpan.
-  let J := ((linearIndepOn_empty K (id : P→P)).extend (Set.empty_subset S))
-  let b : Module.Basis J K P := Module.Basis.ofSpan hs.ge
-  letI : Fintype J := Fintype.ofFinite J
-  let e : J ≃ Fin (Module.finrank K P) := Fintype.equivOfCardEq (by rw [Fintype.card_fin,Module.finrank_eq_card_basis b])
-  let b' := b.reindex e
-  refine ⟨b',?_,?_⟩
-  · intro j
-    have hm : b (e.symm j)∈S := Module.Basis.ofSpan_subset hs.ge ⟨e.symm j,rfl⟩
-    change (b (e.symm j)).val ∈ T at hm
-    obtain ⟨f,hf,he⟩ := hm
-    obtain ⟨l,g,hg,w,rfl⟩ := hf
-    exact ⟨l,g,hg,w,by simpa [b',Module.Basis.reindex_apply] using he.symm⟩
-  · let E : X i →ₗ[K] (Fin (Module.finrank K P) → K) := LinearMap.pi (fun j => (b' j).val)
-    have hE : Function.Surjective E := by
-      intro v
-      let f : P→ₗ[K] K := b'.constr K v
-      obtain ⟨x,hx⟩ := rowEvalMap_surjective P f
-      refine ⟨x,?_⟩
-      funext j
-      have hh := DFunLike.congr_fun hx (b' j)
-      change (b' j).val x = f (b' j) at hh
-      exact hh.trans (b'.constr_basis K v j)
-    exact ⟨E,fun _ _=>rfl,hE,uniform_linear_image E hE⟩
+  obtain ⟨b,hb⟩ := actual_span_basis (localRows C M i) _ (local_word_span C M i).symm
+  refine ⟨b,?_,basis_uniform_eval _ b⟩
+  intro j
+  obtain ⟨f,hf,he⟩ := hb j
+  obtain ⟨l,g,hg,w,rfl⟩ := hf
+  exact ⟨l,g,hg,w,he.symm⟩
+
+/-- The central basis also consists of individually executable tests. -/
+theorem central_basis_experiments (C : DualTuple K X)
+    (M : A→(i j : I)→X j→ₗ[K] X i) :
+    ∃ b : Module.Basis (Fin (Module.finrank K (predictRows C M))) K (predictRows C M),
+      (∀ j,∃ (l : I) (g : X l→ₗ[K] K),g∈C l ∧
+        ∃ w : List A,(b j).val=(g.comp (readBlock l)).comp (wordLinear M w)) ∧
+      (∃ E : Plant X→ₗ[K] (Fin (Module.finrank K (predictRows C M))→K),
+        (∀ x j,E x j=(b j).val x) ∧ Function.Surjective E ∧
+        sliceMass E (uniform (Plant X))=uniform (Fin (Module.finrank K (predictRows C M))→K)) := by
+  classical
+  obtain ⟨b,hb⟩ := actual_span_basis (predictRows C M) (wordRows C M) rfl
+  exact ⟨b,hb,basis_uniform_eval _ b⟩
 
 /-- Actual chosen word output separates into the local restricted row
 and the known contribution of all other registers, including affine
