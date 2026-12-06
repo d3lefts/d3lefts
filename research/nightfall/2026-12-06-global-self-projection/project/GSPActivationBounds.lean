@@ -12,7 +12,15 @@ def useful {I : Type} [DecidableEq I] (σ : I ≃ I) (head : I)
     (fun j => orbit σ j head)
 
 theorem bit_zero_or_one (u : F) : u = 0 ∨ u = 1 := by
-  fin_cases u <;> decide
+  have hv := ZMod.val_lt u
+  have h : u.val = 0 ∨ u.val = 1 := by omega
+  rcases h with h | h
+  · left
+    apply ZMod.val_injective 2
+    simpa [ZMod.val_zero] using h
+  · right
+    apply ZMod.val_injective 2
+    simpa [ZMod.val_one_eq_one_mod] using h
 
 theorem useful_constraints {I : Type} [DecidableEq I] (σ : I ≃ I) (head : I)
     (m : ℕ → Action) (s z : State I) (τ : ℕ) :
