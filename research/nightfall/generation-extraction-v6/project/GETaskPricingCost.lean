@@ -10,7 +10,9 @@ theorem translated_joint_kl_uniform (r : W → ℝ) (hr : ∀ x, 0 ≤ r x) :
       (fun _ => ((Fintype.card W : ℝ)⁻¹)^2) =
     ∑ x, r x * (Real.log (r x) - Real.log ((Fintype.card W : ℝ)⁻¹)) := by
   let n : ℝ := Fintype.card W
-  have hn : 0 < n := by exact_mod_cast Fintype.card_pos
+  have hn : 0 < n := by
+    change (0 : ℝ) < (Fintype.card W : ℝ)
+    exact_mod_cast (Fintype.card_pos : 0 < Fintype.card W)
   let c : W → ℝ := fun x => r x * (Real.log (r x) - Real.log n⁻¹)
   have he (x z : W) :
       taskTranslationJoint r (x,z) *
@@ -55,9 +57,15 @@ theorem task_noise_kl_exact (S : Finset W) (a : ℝ) (ha : 0 ≤ a) (ha1 : a ≤
   let n : ℝ := Fintype.card W
   let k : ℝ := S.card
   let l : ℝ := (univ \ S).card
-  have hn : 0 < n := by exact_mod_cast Fintype.card_pos
-  have hk : 0 < k := by exact_mod_cast Finset.card_pos.mpr hS
-  have hl : 0 < l := by exact_mod_cast Finset.card_pos.mpr hC
+  have hn : 0 < n := by
+    change (0 : ℝ) < (Fintype.card W : ℝ)
+    exact_mod_cast (Fintype.card_pos : 0 < Fintype.card W)
+  have hk : 0 < k := by
+    change (0 : ℝ) < (S.card : ℝ)
+    exact_mod_cast Finset.card_pos.mpr hS
+  have hl : 0 < l := by
+    dsimp only [l]
+    exact_mod_cast Finset.card_pos.mpr hC
   let R := fun x => taskNoise S a x * (Real.log (taskNoise S a x) - Real.log n⁻¹)
   have h := Finset.sum_sdiff (f:=R) (Finset.subset_univ S)
   have he : (∑ x ∈ S, R x) = k * ((a/k)*(Real.log (a/k)-Real.log n⁻¹)) := by
@@ -79,6 +87,7 @@ theorem task_noise_kl_exact (S : Finset W) (a : ℝ) (ha : 0 ≤ a) (ha1 : a ≤
   rw [← h, he, hf, constant_task_kl_block n k a hn hk ha,
     constant_task_kl_block n l (1-a) hn hl (sub_nonneg.mpr ha1)]
   have hcard : l + k = n := by
+    dsimp only [l,k,n]
     have hz := Finset.card_sdiff_add_card_eq_card (Finset.subset_univ S)
     exact_mod_cast (show (univ \ S).card + S.card = Fintype.card W by simpa using hz)
   have hl' : l/n = 1-k/n := by field_simp; linarith

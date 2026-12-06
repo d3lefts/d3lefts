@@ -48,10 +48,14 @@ theorem maximum_slice_clean_witness (label : A → W × U) (a0 : A)
   let m := maxSliceSize label t
   let p : ℝ := (m : ℝ) / n
   let a := max p (1-e)
-  have hn : 0 < n := by exact_mod_cast Fintype.card_pos
+  have hn : 0 < n := by
+    change (0 : ℝ) < (Fintype.card W : ℝ)
+    exact_mod_cast (Fintype.card_pos : 0 < Fintype.card W)
   have hm : 0 < m := max_slice_positive label a0 h0 t
-  have hp0 : 0 < p := div_pos (by exact_mod_cast hm) hn
-  have hp1 : p ≤ 1 := (div_le_one hn).2 (by exact_mod_cast task_slice_card_le_space label t)
+  have hmR : (0 : ℝ) < (m : ℝ) := by exact_mod_cast hm
+  have hp0 : 0 < p := div_pos hmR hn
+  have hmN : m ≤ Fintype.card W := task_slice_card_le_space label t
+  have hp1 : p ≤ 1 := (div_le_one hn).2 (by exact_mod_cast hmN)
   have ha0 : 0 ≤ a := hp0.le.trans (le_max_left _ _)
   have ha1 : a ≤ 1 := max_le hp1 (by linarith)
   obtain ⟨u,hu⟩ := max_slice_attains label t
@@ -84,6 +88,7 @@ theorem maximum_slice_clean_witness (label : A → W × U) (a0 : A)
   by_cases hone : p = 1
   · have hm' : m = Fintype.card W := by
       have h : (m : ℝ) = n := by linarith [(div_eq_iff hn.ne').mp hone]
+      change (m : ℝ) = (Fintype.card W : ℝ) at h
       exact_mod_cast h
     have hfull : S = univ := Finset.eq_univ_of_card (hs.trans hm')
     have ha : a = 1 := max_eq_left (by rw [hone]; linarith)
@@ -99,6 +104,7 @@ theorem maximum_slice_clean_witness (label : A → W × U) (a0 : A)
       rw [Finset.card_sdiff (Finset.subset_univ S),Finset.card_univ,hs]
       apply Nat.sub_pos_of_lt
       have h : (m : ℝ) < n := (div_lt_one hn).mp (lt_of_le_of_ne hp1 hone)
+      change (m : ℝ) < (Fintype.card W : ℝ) at h
       exact_mod_cast h
     apply finish (taskNoise S a) (task_noise_nonnegative S a ha0 ha1)
       (task_noise_total S a hS hc)
