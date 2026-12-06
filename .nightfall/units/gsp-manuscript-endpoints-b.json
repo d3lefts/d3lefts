@@ -1,0 +1,39 @@
+{
+  "id": "gsp-manuscript-endpoints-b",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPManuscriptEndpointsB"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Manuscript.random_initialization_35",
+    "Nightfall.GSP.Manuscript.noisy_closure_63",
+    "Nightfall.GSP.Manuscript.noisy_closure_attainment_63",
+    "Nightfall.GSP.Manuscript.rectangle_72",
+    "Nightfall.GSP.Manuscript.local_minimum_31",
+    "Nightfall.GSP.Manuscript.three_tier_memory_36",
+    "Nightfall.GSP.Manuscript.information_decomposition_37",
+    "Nightfall.GSP.Manuscript.nonuniform_information_71",
+    "Nightfall.GSP.Manuscript.cyclic_transcript_83",
+    "Nightfall.GSP.Manuscript.single_trajectory_83",
+    "Nightfall.GSP.Manuscript.full_trajectory_84"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ],
+  "statement_module": "GSPManuscriptStatementsB",
+  "statement_sha256": "18dbb97accb510b33f36bcb2511ea8b3aa586ac5863d72768be2656c13aaa823",
+  "statement_types": {
+    "Nightfall.GSP.Manuscript.random_initialization_35": "Nightfall.GSP.Manuscript.RandomInitialization35",
+    "Nightfall.GSP.Manuscript.noisy_closure_63": "Nightfall.GSP.Manuscript.NoisyClosure63",
+    "Nightfall.GSP.Manuscript.noisy_closure_attainment_63": "Nightfall.GSP.Manuscript.NoisyClosureAttainment63",
+    "Nightfall.GSP.Manuscript.rectangle_72": "Nightfall.GSP.Manuscript.Rectangle72",
+    "Nightfall.GSP.Manuscript.local_minimum_31": "Nightfall.GSP.Manuscript.LocalMinimum31",
+    "Nightfall.GSP.Manuscript.three_tier_memory_36": "Nightfall.GSP.Manuscript.ThreeTierMemory36",
+    "Nightfall.GSP.Manuscript.information_decomposition_37": "Nightfall.GSP.Manuscript.InformationDecomposition37",
+    "Nightfall.GSP.Manuscript.nonuniform_information_71": "Nightfall.GSP.Manuscript.NonuniformInformation71",
+    "Nightfall.GSP.Manuscript.cyclic_transcript_83": "Nightfall.GSP.Manuscript.CyclicTranscript83",
+    "Nightfall.GSP.Manuscript.single_trajectory_83": "Nightfall.GSP.Manuscript.SingleTrajectory83",
+    "Nightfall.GSP.Manuscript.full_trajectory_84": "Nightfall.GSP.Manuscript.FullTrajectory84"
+  }
+}
