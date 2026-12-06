@@ -92,8 +92,7 @@ theorem common_on_product_rows {Z : Type} (p : Plant X → ℝ) (z : Plant X →
   have hu : hybrid univ x (a t) = a t := by
     funext j
     simp [hybrid]
-  rw [← hu]
-  exact he univ
+  exact (he univ).trans (congrArg z hu)
 
 noncomputable def point (x : Plant X) : Plant X → ℝ :=
   fun y => if y=x then 1 else 0

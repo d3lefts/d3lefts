@@ -1,4 +1,4 @@
 {
-  "unit": ".nightfall/units/gsp-all-source-diagnostics.json",
-  "mode": "diagnostics"
+  "unit": ".nightfall/units/gsp-all-source-candidate-receipt.json",
+  "mode": "receipt"
 }
