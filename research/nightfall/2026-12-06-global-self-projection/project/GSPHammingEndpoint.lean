@@ -51,12 +51,13 @@ theorem hamming_converse_55 {M S : Type} [Fintype M] [DecidableEq M] [Fintype S]
   have hc := actual_access_side weight hw hw1 p hp hp1 hunif guess
   change (n:ℝ)*Real.log (Fintype.card (ZMod 2))-∑ i,fanoTerm (Fintype.card (ZMod 2)) (E i)≤Real.log (Fintype.card M) at hc
   rw [ZMod.card] at hc
+  norm_num at hc
   have hM : Nonempty M := by
     by_contra! h
-    haveI : IsEmpty M := ⟨fun x=>h ⟨x⟩⟩
+    letI : IsEmpty M := h
     have hs : Nonempty S := by
       by_contra! he
-      haveI : IsEmpty S := ⟨fun x=>he ⟨x⟩⟩
+      letI : IsEmpty S := he
       simp at hw1
     obtain ⟨s⟩ := hs
     have hh := hp1 s
