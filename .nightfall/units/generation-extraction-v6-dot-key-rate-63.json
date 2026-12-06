@@ -2,11 +2,15 @@
   "id": "generation-extraction-v6-dot-key-rate-63",
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
-    "GEKeyRate"
+    "GEKeyRate",
+    "GEKeyEventTable"
   ],
   "declarations": [
     "Nightfall.GEv6.FullRank.key_entropy_le_log_card",
     "Nightfall.GEv6.FullRank.entropy_single_key_bound",
-    "Nightfall.GEv6.FullRank.positive_key_rate_mass_gap"
+    "Nightfall.GEv6.FullRank.positive_key_rate_mass_gap",
+    "Nightfall.GEv6.FullRank.KeyEventTable.marginal_gap_le_mismatch",
+    "Nightfall.GEv6.FullRank.KeyEventTable.covariance_eq_variance_sub_mismatch",
+    "Nightfall.GEv6.FullRank.KeyEventTable.forces_error"
   ]
 }
