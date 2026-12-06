@@ -112,6 +112,6 @@ theorem centered_gram_psd_of_centered_energy (M : Matrix U V ℂ)
     have h := hbound (excludeConstant j0 y) (by simp [excludeConstant])
     linarith
   · rw [RCLike.im_eq_complex_im, Matrix.sub_mulVec, dotProduct_sub, Complex.sub_im,
-      ← RCLike.im_eq_complex_im, ← RCLike.im_eq_complex_im, hc'.2, hg'.2, sub_zero]
+      ← RCLike.im_eq_complex_im, hc'.2, hg'.2, sub_zero]
 end
 end Nightfall.GEv6.FullRank
