@@ -57,7 +57,7 @@ theorem log_sum {A : Type} [Fintype A] (x y : A → ℝ)
       y a*klFun (z a)=x a*Real.log (x a/y a)+y a-x a := by
     calc
       _ = (y a*z a)*Real.log (z a)+y a-y a*z a := by rw [klFun_apply]; ring
-      _ = _ := by rw [hmul]; rfl
+      _ = _ := by rw [hmul]
   have hXY : Y*(X/Y)=X := by field_simp
   have hleft : Y*klFun (X/Y)=X*Real.log (X/Y)+Y-X := by
     calc
