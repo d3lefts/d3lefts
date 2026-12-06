@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-dot-event-limit-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyEventLimit"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.raw_event_cap_iff",
+    "Nightfall.GEv6.FullRank.raw_event_mono_cap",
+    "Nightfall.GEv6.FullRank.limit_raw_event_cap"
+  ]
+}
