@@ -1,0 +1,13 @@
+{
+  "id": "ge-v6-focus-101-physical",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETaskPhysicalExact"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TaskPricing.binary_subspace_card",
+    "Nightfall.GEv6.TaskPricing.full_oracle_circuit_eq",
+    "Nightfall.GEv6.TaskPricing.actual_ambient_task_attainment",
+    "Nightfall.GEv6.TaskPricing.actual_ambient_task_upper"
+  ]
+}
