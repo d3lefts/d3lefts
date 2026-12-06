@@ -1,0 +1,13 @@
+{
+  "id": "generation-extraction-v6-dot-psd-trace-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyPSDTrace"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.born_psd_pair_nonnegative",
+    "Nightfall.GEv6.FullRank.trace_pair_psd_cauchy",
+    "Nightfall.GEv6.FullRank.born_psd_effect_left_variance",
+    "Nightfall.GEv6.FullRank.born_psd_effect_right_variance"
+  ]
+}
