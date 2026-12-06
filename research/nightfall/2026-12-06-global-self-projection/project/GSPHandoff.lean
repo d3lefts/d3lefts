@@ -1,6 +1,4 @@
-import GSPProductKernel
-import GSPFano
-import GSPRectangle
+import GSPRelabel
 import GSPActivationProbability
 import GSPFeedback
 import GSPScalar
