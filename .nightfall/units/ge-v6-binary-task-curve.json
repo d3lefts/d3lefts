@@ -1,0 +1,18 @@
+{
+  "id": "ge-v6-binary-task-curve",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETaskBinaryCurve"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TaskPricing.binary_target_eq_restriction",
+    "Nightfall.GEv6.TaskPricing.binary_recovery_eq_ambient",
+    "Nightfall.GEv6.TaskPricing.binary_task_quantum_upper",
+    "Nightfall.GEv6.TaskPricing.binary_task_normalized_attainment",
+    "Nightfall.GEv6.TaskPricing.binary_task_curve"
+  ],
+  "inputs": [
+    "research/nightfall/generation-extraction-v6/MANUSCRIPT_PROOF_INDEX.md",
+    "research/nightfall/certification/GE_V6_ENDPOINT_INTAKE.json"
+  ]
+}
