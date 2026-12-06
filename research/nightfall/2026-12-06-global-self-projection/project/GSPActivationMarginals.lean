@@ -325,6 +325,54 @@ theorem full_information_average (σ : I ≃ I) (head : I)
   push_cast
   ring
 
+/-- Theorem 8.4 averaged over a finite independent policy seed. The
+uniform plant law is used separately at each seed, so no policy seed
+is treated as additional information about the initial plant. -/
+theorem full_seed_information_average {R : Type} [Fintype R]
+    (σ : I ≃ I) (head : I) (π : R → List F → Action)
+    (τ : ℕ) (p : R → ℝ) (hp : ∑ r,p r=1) :
+    (∑ r,p r*(entropy (uniform (State I)) -
+      ∑ y,sliceMass (history σ head (π r) τ) (uniform (State I)) y *
+        entropy (conditionalMass (history σ head (π r) τ)
+          (uniform (State I)) y))) =
+    (1+∑ r,p r*(∑ y,sliceMass (history σ head (π r) τ)
+      (uniform (State I)) y*(rankAt σ head (π r) τ y:ℝ)))*Real.log 2 := by
+  classical
+  simp_rw [full_information_average σ head]
+  simp only [mul_add,add_mul,mul_one]
+  rw [Finset.sum_add_distrib,←Finset.sum_mul,hp,one_mul]
+  rw [←Finset.sum_mul]
+
+/-- Full posterior entropy in field-bit units. -/
+theorem full_posterior_bits (σ : I ≃ I) (head : I)
+    (π : List F → Action) (τ : ℕ) (z : State I) :
+    entropy (conditionalMass (history σ head π τ) (uniform (State I))
+      (history σ head π τ z)) / Real.log 2 =
+    (Fintype.card I+2-rowMatrixRank σ head (recordedAction σ head π z) τ:ℕ) := by
+  rw [full_posterior_entropy]
+  exact mul_div_cancel_right₀ _ (ne_of_gt (Real.log_pos (by norm_num)))
+
+theorem full_micro_posterior_bits (σ : I ≃ I) (head : I)
+    (π : List F → Action) (τ : ℕ) (z : State I) :
+    entropy (sliceMass State.x (conditionalMass (history σ head π τ)
+      (uniform (State I)) (history σ head π τ z))) / Real.log 2 =
+    (Fintype.card I+
+      Module.finrank F (LinearMap.range (branchDmap σ head
+        (recordedAction σ head π z) τ))-
+      rowMatrixRank σ head (recordedAction σ head π z) τ:ℕ) := by
+  rw [full_micro_posterior_entropy]
+  exact mul_div_cancel_right₀ _ (ne_of_gt (Real.log_pos (by norm_num)))
+
+theorem full_branch_posterior_bits (σ : I ≃ I) (head : I)
+    (π : List F → Action) (τ : ℕ) (z : State I) (x : I→F)
+    (hx : x∈targetSet (history σ head π τ) State.x (history σ head π τ z)) :
+    entropy (conditionalMass (fun s : State I => (history σ head π τ s,s.x))
+      (uniform (State I)) (history σ head π τ z,x)) / Real.log 2 =
+    (2-Module.finrank F (LinearMap.range (branchDmap σ head
+      (recordedAction σ head π z) τ)):ℕ) := by
+  rw [full_branch_posterior_entropy σ head π τ z x hx]
+  exact mul_div_cancel_right₀ _ (ne_of_gt (Real.log_pos (by norm_num)))
+
 end
 
 end Nightfall.GSP.Activation
