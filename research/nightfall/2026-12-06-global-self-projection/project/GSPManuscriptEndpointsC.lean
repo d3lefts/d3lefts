@@ -29,8 +29,9 @@ theorem causal_law_factor {A S O : Type} [Fintype S] [DecidableEq O]
 
 theorem controlled_context_38 : ControlledContext38 := by
   classical
-  intro I _ _ S U O _ _ _ _ K out N hK hnorm hgraph _ _
+  intro I _ _ S U O _ _ _ _ K out N hK hnorm hgraph
   dsimp only
+  intro _ _
   let L := ControlledLaw K out
   let E := LawEq L
   let hE := law_equivalence L
@@ -72,8 +73,9 @@ theorem controlled_context_38 : ControlledContext38 := by
 
 theorem active_completeness_41 : ActiveCompleteness41 := by
   classical
-  intro I _ _ S A O step out _ _
+  intro I _ _ S A O step out
   dsimp only
+  intro _ _
   let E := TraceEq (augmented step) out
   let hE := trace_equivalence (augmented step) out
   let R := ContextEq E
@@ -107,8 +109,9 @@ theorem active_completeness_41 : ActiveCompleteness41 := by
 
 theorem embedded_realization_81 : EmbeddedRealization81 := by
   classical
-  intro I _ _ S U O step out N hgraph _
+  intro I _ _ S U O step out N hgraph
   dsimp only
+  intro _
   let o := fun (x : Plant S) i => out i (x i)
   obtain ⟨r,hr,hw⟩ := contextual_realization step o
   refine ⟨r,hr,?_,hw,?_⟩
