@@ -68,7 +68,7 @@ theorem strong_basis_attainment_64
     StrongBasisAttainment64 C M off := by
   classical
   dsimp only [StrongBasisAttainment64]
-  let e := fun i => rowEvalMap (leastRows C M i)
+  let e := fun i (x : X i) => rowEvalMap (leastRows C M i) x
   let r := fun i z => Classical.choose (rowEvalMap_surjective (leastRows C M i) z)
   have hr : ∀ i z,e i (r i z)=z :=
     fun i z => Classical.choose_spec (rowEvalMap_surjective (leastRows C M i) z)
@@ -93,7 +93,7 @@ theorem weak_basis_attainment_65
     WeakBasisAttainment65 C M off := by
   classical
   dsimp only [WeakBasisAttainment65]
-  let e := fun i => rowEvalMap (localRows C M i)
+  let e := fun i (x : X i) => rowEvalMap (localRows C M i) x
   let r := fun i z => Classical.choose (rowEvalMap_surjective (localRows C M i) z)
   have hr : ∀ i z,e i (r i z)=z :=
     fun i z => Classical.choose_spec (rowEvalMap_surjective (localRows C M i) z)
