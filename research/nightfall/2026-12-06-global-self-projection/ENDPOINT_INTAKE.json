@@ -271,7 +271,31 @@
       "state": "open",
       "depends_on": [
         "8-2"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPActivationCyclic.lean",
+          "GSPActivationBounds.lean",
+          "GSPActivationMicro.lean"
+        ],
+        "candidate_declarations": [
+          "passive_history_card",
+          "passive_micro_uniform",
+          "passive_micro_support_shape",
+          "passive_micro_bits",
+          "usefulAt_history",
+          "passive_information_average",
+          "passive_seed_information_average",
+          "microscopic_optimum",
+          "microscopic_recovery_threshold"
+        ],
+        "source_status": "candidate proof bodies present for these components; no elaboration or reviewed manuscript-equivalence receipt",
+        "remaining": [
+          "audit cyclic-index convention and L≥2 source specialization",
+          "verify finite-seed representation covers the stated policy randomness",
+          "verify explicit recovery schedule and exact entropy/MI interpretation against frozen source"
+        ]
+      }
     },
     {
       "id": "8-4",
@@ -280,7 +304,30 @@
       "state": "open",
       "depends_on": [
         "8-3"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPActivationRank.lean",
+          "GSPActivationProbability.lean",
+          "GSPActivationMarginals.lean"
+        ],
+        "candidate_declarations": [
+          "causal_history_card",
+          "full_posterior_bits",
+          "full_micro_posterior_bits",
+          "full_branch_posterior_bits",
+          "full_information_average",
+          "full_seed_information_average",
+          "full_state_optimum",
+          "full_state_recovery_threshold"
+        ],
+        "source_status": "candidate proof bodies present for these components; no elaboration or reviewed manuscript-equivalence receipt",
+        "remaining": [
+          "audit exact D_h and causal affine-fiber equivalence against source",
+          "verify finite-seed representation and bit-unit interpretation",
+          "verify cyclic recovery construction and all admissible horizons"
+        ]
+      }
     }
   ],
   "additional_coverage_required": [
@@ -290,5 +337,5 @@
     "Section 7 unnumbered conditional coset decomposition and quantum predictive operator system",
     "Section 8.3 one-step total-variation coupling bound and simulation frontier scope"
   ],
-  "status": "Initial author-side inventory; 29 numbered mathematical results, additional unnumbered claims require audit. No receipt credited."
+  "status": "29 numbered results inventoried; open status denotes missing reviewed complete manuscript-equivalent endpoint, not absence of Lean source. Section 8.3 and 8.4 candidate mappings updated. Additional unnumbered claims remain open. No receipt credited."
 }
