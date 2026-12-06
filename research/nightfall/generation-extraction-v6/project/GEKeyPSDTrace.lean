@@ -27,7 +27,10 @@ theorem trace_pair_psd_cauchy (ρ A B : Sq I) (hρ : ρ.PosSemidef) :
   rw [norm_eq_sqrt_re_inner (𝕜:=ℂ) A, norm_eq_sqrt_re_inner (𝕜:=ℂ) B] at h
   have eq (X Y : Sq I) : inner ℂ X Y = tracePair ρ X Y := by
     change (Y * ρ * X.conjTranspose).trace = (ρ * (X.conjTranspose * Y)).trace
-    rw [Matrix.trace_mul_cycle, mul_assoc]
+    calc
+      _ = (ρ * X.conjTranspose * Y).trace :=
+        Matrix.trace_mul_cycle ρ X.conjTranspose Y
+      _ = _ := by rw [mul_assoc]
   rw [eq,eq,eq] at h
   simpa only [RCLike.re_eq_complex_re] using h
 
