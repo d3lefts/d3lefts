@@ -38,7 +38,9 @@
     "GEActualCosetLawAdapter",
     "GETranscriptPosteriorCompose",
     "GETaskPhysicalExact",
-    "GETranscriptReadFiber"
+    "GETranscriptReadFiber",
+    "GETaskBinaryEndpoint",
+    "GEActualInvariantSimulator"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1515,6 +1517,15 @@
     "Nightfall.GEv6.readTranscriptSplitEquiv",
     "Nightfall.GEv6.tree_transcript_read_fiber",
     "Nightfall.GEv6.tree_transcript_read_slice",
-    "Nightfall.GEv6.tree_transcript_child_slice"
+    "Nightfall.GEv6.tree_transcript_child_slice",
+    "Nightfall.GEv6.TaskPricing.binary_restriction_transport",
+    "Nightfall.GEv6.TaskPricing.literal_binary_oracle_step",
+    "Nightfall.GEv6.TaskPricing.binary_task_oracle_optimum_upper",
+    "Nightfall.GEv6.TaskPricing.binary_task_oracle_and_classical_attainment",
+    "Nightfall.GEv6.Mix.actual_code_sign",
+    "Nightfall.GEv6.Mix.actual_stage1_eq",
+    "Nightfall.GEv6.Mix.actual_decoded_eq",
+    "Nightfall.GEv6.Mix.actual_source_estimate_congr",
+    "Nightfall.GEv6.Mix.invariant_source_simulator"
   ]
 }

@@ -6,7 +6,7 @@ Checker PDF SHA256: 9ff9d65ee1f698c90bfcb8402c96f533f2ccc18e29df8ffa898ccf4b057a
 Base main commit: dc69025e9ae512a9524194c2177c3a52cbd9df14
 Compiler: unchanged repository lock v4.36.0-rc2; Mathlib 9d581dfff2e41de989072ea63abf3daf69311520.
 
-Status: 31 of 42 numbered results match certified Lean statements. A historical aggregate checkpoint passed; the complete manuscript and its final aggregate source-only replay remain open. Count manuscript results separately from helper declarations; no additional axioms, admitted proofs, or native-decide trust extensions.
+Status: 32 of 42 numbered results match certified Lean statements. A historical aggregate checkpoint passed; the complete manuscript and its final aggregate source-only replay remain open. Count manuscript results separately from helper declarations; no additional axioms, admitted proofs, or native-decide trust extensions.
 
 | v6 result | Existing dependency or new work | Remaining gate |
 |---|---|---|
@@ -506,3 +506,9 @@ Integrated two exact kernel-checked source blobs: the [actual coset law and entr
 ### Literal ambient-oracle and history-fiber receipts
 
 Integrated three exact blobs. [§10.1 ambient physical oracle](https://github.com/d3lefts/d3lefts/actions/runs/47698983205/artifacts/16008342052) at `a16dffb60f723cf6b6c647e14018eb78ec03aa8c` passed fresh replay and audit of the subspace cardinality, circuit model, exact probability, and general ambient upper bound. [§7.2 dependent history fibers](https://github.com/d3lefts/d3lefts/actions/runs/47698981045/artifacts/16007639117) at `f7ffb56d5d994739d35e8e6b07180747debc52e4` passed replay and audit of the dependent transcript equivalence and conditional slice mass. Both are scoped proofs; **31/42 exact sign-offs**. No frozen source, compiler pin, or shared selector changes.
+
+### Exact §10.1 and scoped §5.8 simulator
+
+The [§10.1 kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47700775494/artifacts/16009727761) at `3ba86f307aab95a4e4fb44058d0cbcbd8e1c96e1` (artifact SHA-256 `eba7cd8e5225271807e5316273db564737d56d50b33220f822326bbaee65677f`) covers uniform binary-linear secrets, their literal phase oracle and restriction to the task subspace, normalized completeness and optimality over coherent protocols, and the exact ambient law price in bits including zero failure. This matches all three displayed conclusions in frozen pp. 49–50. Integrated exact replayed source. **32/42 manuscript sign-offs; final full-manuscript replay remains open.**
+
+The [§5.8 original-register simulator receipt](https://github.com/d3lefts/d3lefts/actions/runs/47699140847/artifacts/16008893833) at `730dc2af1601b668dec227a3482d464ffc752141` verifies MSE, actual observation dependence and the pointwise read bound. This is not full §5.8 sign-off because the no-query sector and exact label cap must be covered together. Frozen manuscript, compiler pin, and shared selector unchanged.

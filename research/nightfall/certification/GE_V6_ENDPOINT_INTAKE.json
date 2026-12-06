@@ -2,7 +2,7 @@
   "schema": "nightfall-endpoint-intake/v1",
   "manuscript": "Generation and Extraction v6",
   "manuscript_sha256": "30ea043156c51b8650622a23c8083153676df840b38455413c83bc55482417c2",
-  "source": "cert/generation-extraction-v6: MANUSCRIPT_PROOF_INDEX.md and COVERAGE.md; 31/42 exact matches and later scoped receipts.",
+  "source": "cert/generation-extraction-v6: MANUSCRIPT_PROOF_INDEX.md and COVERAGE.md; 32/42 exact matches with fresh scoped proof receipts.",
   "note": "Dependency edges are work-planning judgments from the proof index, not formal Lean imports. Reported matches are ledger-derived, not independently recertified. The exact frozen proposition types and terminal map remain to be authored/reviewed.",
   "obligations": [
     {
@@ -111,7 +111,7 @@
       "label": "cor:symmetry",
       "source_page": 21,
       "proof_provenance": "Explicit proof",
-      "source_lead": "Partial scope: the [invariant generator](https://github.com/d3lefts/d3lefts/actions/runs/47680918342/artifacts/16001516780) and [literal word-law budget](https://github.com/d3lefts/d3lefts/actions/runs/47691800052/artifacts/16006350584) passed source-only kernel replay. The latter transports the actual finite coset law and its entropy to the two-stage budget. Open: instantiate and transport the complete original-word simulator, including exact read caps.",
+      "source_lead": "Partial kernel coverage: [original-coordinate invariant-law simulator](https://github.com/d3lefts/d3lefts/actions/runs/47699140847/artifacts/16008893833) proves the MSE and rank/coset-entropy read bound for its declared register. Open: include the distinct no-query sector at no paid read and retain the exact \\(\\log_2(N+1)\\) cap.",
       "state": "open",
       "depends_on": [
         "5.6"
@@ -319,8 +319,8 @@
       "label": "thm:taskcurve",
       "source_page": 49,
       "proof_provenance": "Explicit proof",
-      "source_lead": "Partial kernel coverage: the intrinsic classical curve and [literal ambient phase-oracle circuit, normalized attainment and upper bound](https://github.com/d3lefts/d3lefts/actions/runs/47698983205/artifacts/16008342052). Open: combine the existing binary-linear-secret equivalence and the physical oracle/model into one exact statement.",
-      "state": "open",
+      "source_lead": "Exact match. [Fresh source-only kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47700775494/artifacts/16009727761) jointly verifies the intrinsic ambient-ball price, both information costs in bits, the arbitrary normalized coherent protocol upper bound, and a normalized attaining \\(t\\)-query circuit with complete measurement and literal \\(s|_W\\) outcomes for uniform binary-linear secrets.",
+      "state": "reported-match",
       "depends_on": []
     },
     {
