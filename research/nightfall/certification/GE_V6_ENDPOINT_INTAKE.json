@@ -111,7 +111,7 @@
       "label": "cor:symmetry",
       "source_page": 21,
       "proof_provenance": "Explicit proof",
-      "source_lead": "Partial scope: [focused kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47680918342/artifacts/16001516780) verifies translated-code mixture generation, the uniform conditional cosets and exact entropy charge. Open: literal word-law transport of the read budget and actual simulator correspondence.",
+      "source_lead": "Partial scope: the [invariant generator](https://github.com/d3lefts/d3lefts/actions/runs/47680918342/artifacts/16001516780) and [literal word-law budget](https://github.com/d3lefts/d3lefts/actions/runs/47691800052/artifacts/16006350584) passed source-only kernel replay. The latter transports the actual finite coset law and its entropy to the two-stage budget. Open: instantiate and transport the complete original-word simulator, including exact read caps.",
       "state": "open",
       "depends_on": [
         "5.6"
@@ -227,7 +227,7 @@
       "label": "thm:onepot",
       "source_page": 34,
       "proof_provenance": "Explicit proof",
-      "source_lead": "Partial scope: [literal transcript](https://github.com/d3lefts/d3lefts/actions/runs/47665271507/artifacts/15995180874), [paid-depth sum](https://github.com/d3lefts/d3lefts/actions/runs/47683765007/artifacts/16001819725) and [history component split](https://github.com/d3lefts/d3lefts/actions/runs/47681951372/artifacts/16003041153) passed source-only kernel replay. Open: identify recursive gain with the literal history sum and finish component drift, the DSBS sandwich and remaining clause correspondence.",
+      "source_lead": "Partial scope: [literal transcript](https://github.com/d3lefts/d3lefts/actions/runs/47665271507/artifacts/15995180874), [paid-depth sum](https://github.com/d3lefts/d3lefts/actions/runs/47683765007/artifacts/16001819725), [history component split](https://github.com/d3lefts/d3lefts/actions/runs/47681951372/artifacts/16003041153) and [nested posterior composition](https://github.com/d3lefts/d3lefts/actions/runs/47691804286/artifacts/16004857920) passed source-only kernel replay. Open: dependent terminal-history reindexing, component drift, the DSBS sandwich and remaining clause correspondence.",
       "state": "open",
       "depends_on": [
         "3.1",

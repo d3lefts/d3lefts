@@ -34,7 +34,9 @@
     "GETaskIntrinsicCurve",
     "GETaskBinaryDual",
     "GETranscriptDepthGain",
-    "GETranscriptComponentLedger"
+    "GETranscriptComponentLedger",
+    "GEActualCosetLawAdapter",
+    "GETranscriptPosteriorCompose"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1497,6 +1499,12 @@
     "Nightfall.GEv6.layerwise_adaptive_information_ledger",
     "Nightfall.GEv6.generatorInfo_eq_on_active_rows",
     "Nightfall.GEv6.active_generator_component_split",
-    "Nightfall.GEv6.literal_history_component_split"
+    "Nightfall.GEv6.literal_history_component_split",
+    "Nightfall.GEv6.Mix.actual_code_coset_eq",
+    "Nightfall.GEv6.Mix.actual_code_coset_law",
+    "Nightfall.GEv6.Mix.actual_code_budget_le",
+    "Nightfall.GEv6.nested_slice_eq",
+    "Nightfall.GEv6.nested_conditional_mass_eq",
+    "Nightfall.GEv6.nested_child_weight_eq"
   ]
 }

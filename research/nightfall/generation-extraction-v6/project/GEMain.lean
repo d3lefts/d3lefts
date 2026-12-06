@@ -1,3 +1,5 @@
+import GETranscriptPosteriorCompose
+import GEActualCosetLawAdapter
 import GETranscriptComponentLedger
 import GETranscriptDepthGain
 import GETaskBinaryDual
