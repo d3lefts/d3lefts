@@ -5,7 +5,7 @@ namespace Nightfall.GEv6.FullRank
 open Matrix Filter Finset
 open scoped MatrixOrder ComplexOrder Kronecker Topology
 noncomputable section
-variable {I J K : Type*} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
+variable {I J : Type*} {K : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
 variable [Fintype K] [DecidableEq K]
 
 def rawEventLeft (q : K × K → ℝ) (S : Finset K) : ℝ :=
