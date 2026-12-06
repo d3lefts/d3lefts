@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-72-posterior-compose",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETranscriptPosteriorCompose"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.nested_slice_eq",
+    "Nightfall.GEv6.nested_conditional_mass_eq",
+    "Nightfall.GEv6.nested_child_weight_eq"
+  ]
+}
