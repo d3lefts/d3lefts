@@ -13,7 +13,8 @@ variable {I J : Type*} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
 permutation. Their distinct constructions agree as equivalences. -/
 theorem key_copy_reindex_compatibility (n : ℕ) :
     gramSplitSiteEquiv (I:=I) (J:=J) n = splitSiteEquiv (I:=I) (J:=J) n := by
-  ext x
+  apply Equiv.ext
+  intro x
   rfl
 end
 end Nightfall.GEv6.FullRank
