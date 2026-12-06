@@ -163,7 +163,7 @@ def success : {n : ℕ} → CodeTree A d n → (Fin n → Measurement A d) → F
       (fun j=>avgReal (fun a=>success (f a) (fun k=>E k.succ) j)) i
 
 theorem meanEntropy_nonneg {n : ℕ} (T : CodeTree A d n) :
-    0≤meanEntropy T := by
+    0 ≤ meanEntropy T := by
   induction T with
   | leaf ρ=>exact ent_nonneg ρ
   | branch f ih=>
@@ -281,7 +281,7 @@ theorem root_born_ofEncoding {A : Type} [Fintype A] [Nonempty A] {B : Type}
     born (root (ofEncoding n ρ)) E a=avgReal (fun u=>born (ρ u) E a) := by
   induction n with
   | zero=>
-    haveI : Unique (Fin 0 → A) := ⟨⟨Fin.elim0⟩,fun f=>funext Fin.elim0⟩
+    haveI : Unique (Fin 0 → A) := ⟨⟨Fin.elim0⟩,fun f => funext (fun i => Fin.elim0 i)⟩
     simp [root,ofEncoding,avgReal,Fintype.sum_unique]
   | succ n ih=>
     simp only [ofEncoding,root,born_avgDensity]
