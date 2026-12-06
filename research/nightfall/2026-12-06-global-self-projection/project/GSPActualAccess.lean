@@ -45,7 +45,7 @@ theorem access_error_mem (p : (Fin r → A) × M → ℝ)
     · simp [hm]
     · exact mul_nonneg (hw0 m) (sub_nonneg.mpr
         (mass_le_one (Q m) (hQ0 m) (hQ1 m hm) _))
-  · rw [←hw1]
+  · conv_rhs => rw [←hw1]
     apply Finset.sum_le_sum
     intro m _
     calc
