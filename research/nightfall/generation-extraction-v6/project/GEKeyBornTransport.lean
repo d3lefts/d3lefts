@@ -14,6 +14,8 @@ def HasPhysicalCorrelationCap (ρ : Sq (I × J)) (μ : ℝ) : Prop :=
       Real.sqrt (localEnergy ρ (localLeft (J:=J)) X) *
       Real.sqrt (localEnergy ρ (localRight (I:=I)) Y)
 
+variable [Nonempty I] [Nonempty J]
+
 theorem born_binary_covariance_of_cap (ρ : Sq (I × J)) (hρ : ρ.PosDef)
     (ht : ρ.trace = 1) (μ : ℝ) (hm : 0 ≤ μ) (hcap : HasPhysicalCorrelationCap ρ μ)
     (E : Sq I) (F : Sq J)
@@ -78,6 +80,7 @@ theorem born_key_event_cap (ρ : Sq (I × J)) (hρ : ρ.PosDef) (ht : ρ.trace =
     have he := T.normalized
     unfold KeyEventTable.left
     linarith [T.noYes_nonneg]
+  change T.covariance ≤ μ * Real.sqrt (T.left*(1-T.left) * (T.right*(1-T.right)))
   rw [Real.sqrt_mul (mul_nonneg hp01 (sub_nonneg.mpr hp11))]
   exact hX
 
