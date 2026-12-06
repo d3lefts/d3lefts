@@ -1,0 +1,18 @@
+{
+  "id": "gsp-star-prediction",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPStarPrediction"
+  ],
+  "declarations": [
+    "Nightfall.GSP.StarPrediction.success_split",
+    "Nightfall.GSP.StarPrediction.context_bound",
+    "Nightfall.GSP.StarPrediction.branch_bound",
+    "Nightfall.GSP.StarPrediction.randomized_branch_bound",
+    "Nightfall.GSP.StarPrediction.binary_star_budget"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
