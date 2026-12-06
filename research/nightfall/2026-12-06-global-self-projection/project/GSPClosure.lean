@@ -190,7 +190,7 @@ theorem strong_alphabet_lower {A : Type} {Z : I → Type}
     obtain ⟨x,rfl⟩ := hb y
     exact ⟨e i x,rowEvalMap_fiber V (e i) (encoder_contains_leastRows C M offset e he i)
       _ _ (hr _)⟩
-  letI : Module.Free K (↥V) := Module.Free.of_divisionRing
+  letI : Module.Free K (↥V) := Module.Free.of_divisionRing K (↥V)
   let b := Module.finBasis K (↥V)
   let equiv := b.dualBasis.equivFun
   letI : Fintype (V →ₗ[K] K) := Fintype.ofEquiv _ equiv.symm.toEquiv
