@@ -1,0 +1,13 @@
+{
+  "id": "generation-extraction-v6-dot-gram-assemble-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyGramAssemble"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.coordinate_energy_split",
+    "Nightfall.GEv6.FullRank.cross_mulVec_exclude",
+    "Nightfall.GEv6.FullRank.centered_gram_cap_real_form",
+    "Nightfall.GEv6.FullRank.centered_gram_psd_of_centered_energy"
+  ]
+}
