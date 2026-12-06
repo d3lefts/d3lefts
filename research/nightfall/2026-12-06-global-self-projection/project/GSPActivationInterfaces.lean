@@ -17,7 +17,8 @@ def brokenNext (σ : I ≃ I) (head : I) (w u : F)
   (p.1+p.2.1+w,p.2.1+u*p.2.2 head,
     fun i => p.2.2 (σ i)+if i=head then p.1 else 0)
 
-theorem binary_cancel (x : F) : x+x=0 := by fin_cases x <;> decide
+theorem binary_cancel (x : F) : x+x=0 := by
+  rcases bit_zero_or_one x with h | h <;> rw [h] <;> decide
 
 theorem restricted_commutes (σ : I ≃ I) (head : I) (w : F) (s : State I) :
     restrictedLabel (step σ head (restrictedAction w) s)=
