@@ -1,0 +1,161 @@
+{
+  "schema": "gsp-compiled-numbered-coverage/v1",
+  "manuscript_commit": "08595f778f90b753d4bef561e6f18cec3be40d17",
+  "manuscript_sha256": "f375d2dfe601cdf5b10bcc4bf9d550c044faa933e3107e9f77bb72223802d85c",
+  "denominator": 29,
+  "compiled_numbered_results": 26,
+  "kernel_receipted_numbered_results": 22,
+  "definition": "A numbered result is counted once if at least one substantive typed proposition from its printed claim has compiled in a pinned CI run. This is partial coverage, not exact whole-statement equivalence. No assertion of 26 fully certified theorems. Full manuscript correspondence and consolidated receipt are separate gates.",
+  "scope_notes": {
+    "4.4": "classical random-access finite-code capacity and conditional error; quantum converse and network-basis bridge outstanding",
+    "5.1": "operational alphabet minima; all edge and information clauses need full correspondence audit",
+    "5.2": "operational alphabet minima and invertibility; exact period, information and all edges need full correspondence audit",
+    "6.4": "common-channel lower-bound bridge and classical-label channel; matrix model and graph attainment audit remain",
+    "6.5": "common word-channel lower-bound bridge; complete operational attainment audit remains",
+    "3.9": "controlled linear minima, information and feedback clauses; full local action/edge semantics still need audit",
+    "7.3": "nonlinear trace/local cardinality clauses and weighted arm identity; actual conditional law bridge and asymptotics remain",
+    "8.2": "three trace equivalences, reversible maps and restricted realization; full table of local minima/information terms remain"
+  },
+  "compiled_ids": [
+    "3.1",
+    "3.2",
+    "3.5",
+    "3.6",
+    "3.7",
+    "3.8",
+    "4.1",
+    "4.2",
+    "6.1",
+    "6.3",
+    "6.4",
+    "6.5",
+    "7.1",
+    "7.2",
+    "8.1",
+    "8.3",
+    "8.4",
+    "4.3",
+    "5.1",
+    "5.2",
+    "4.4",
+    "5.4",
+    "3.4",
+    "3.9",
+    "7.3",
+    "8.2"
+  ],
+  "receipted_ids": [
+    "3.1",
+    "3.2",
+    "3.5",
+    "3.6",
+    "3.7",
+    "3.8",
+    "4.1",
+    "4.2",
+    "6.1",
+    "6.3",
+    "6.4",
+    "6.5",
+    "7.1",
+    "7.2",
+    "8.1",
+    "8.3",
+    "8.4",
+    "4.3",
+    "5.1",
+    "5.2",
+    "4.4",
+    "5.4"
+  ],
+  "remaining_without_new_compiled_endpoint": [
+    "5.3",
+    "5.5",
+    "6.2"
+  ],
+  "evidence": [
+    {
+      "commit": "435dede30068f889388bf4bc7931176fe5a20aa2",
+      "run": 47709637741,
+      "numbered": [
+        "3.1",
+        "3.2",
+        "3.5",
+        "3.6",
+        "3.7",
+        "3.8",
+        "4.1",
+        "4.2",
+        "6.1",
+        "6.3",
+        "6.4",
+        "6.5",
+        "7.1",
+        "7.2",
+        "8.1",
+        "8.3",
+        "8.4"
+      ],
+      "diagnostics": "success",
+      "receipt": "success"
+    },
+    {
+      "commit": "d5ebb11dec7e3698d5dbcd2257ba5a769e8502aa",
+      "run": 47709593430,
+      "numbered": [
+        "4.3"
+      ],
+      "diagnostics": "success",
+      "receipt": "success"
+    },
+    {
+      "commit": "5b7a422f4ef030bb688e7cf7db554a43df52af0a",
+      "run": 47710224518,
+      "numbered": [
+        "5.1",
+        "5.2"
+      ],
+      "diagnostics": "success",
+      "receipt": "success"
+    },
+    {
+      "commit": "1cb9ae5f2b2d5b8e6831e38fcf50a87b478a6c82",
+      "run": 47710648836,
+      "numbered": [
+        "4.4"
+      ],
+      "diagnostics": "success",
+      "receipt": "success"
+    },
+    {
+      "commit": "17d7d14cc9698e7b68c40af40db4fa51ea365816",
+      "run": 47711285483,
+      "numbered": [
+        "5.4"
+      ],
+      "diagnostics": "success",
+      "receipt": "success"
+    },
+    {
+      "commit": "293f7a1f03c528d6362d35d544fc59d194c3f57e",
+      "run": 47711457474,
+      "numbered": [
+        "3.4"
+      ],
+      "diagnostics": "success",
+      "receipt": "in_progress"
+    },
+    {
+      "commit": "8df80e6b16ee28065e83fb97e5d97ea5467c933b",
+      "run": 47711566667,
+      "numbered": [
+        "3.9",
+        "7.3",
+        "8.2"
+      ],
+      "diagnostics": "success",
+      "receipt": "in_progress"
+    }
+  ],
+  "status": "25-result partial typed coverage milestone met; full certification not attained"
+}
