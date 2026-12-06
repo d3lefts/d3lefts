@@ -47,9 +47,10 @@ theorem trace_coord_synth_mean (ρ : Sq D) (L : Sq I →ₗ[ℂ] Sq D)
     (hA : ∀ i j, tracePair ρ (L (A i)) (L (A j)) = if i = j then 1 else 0)
     (i0 : U) (x : U → ℂ) :
     tracePair ρ (L (A i0)) (L (traceCoordSynth A x)) = x i0 := by
-  have hs : traceCoordSynth A (Pi.single i0 1) = A i0 := by
-    simp [traceCoordSynth, Pi.single_apply, ite_smul]
-  have hp := trace_coord_synth_pair ρ A A L L (Pi.single i0 1) x
+  let e : U → ℂ := Pi.single i0 1
+  have hs : traceCoordSynth A e = A i0 := by
+    simp [traceCoordSynth, e, Pi.single_apply, ite_smul]
+  have hp := trace_coord_synth_pair ρ A A L L e x
   rw [hs] at hp
   have hm : (fun i j => tracePair ρ (L (A i)) (L (A j)) : Matrix U U ℂ) =
       (1 : Matrix U U ℂ) := by
@@ -58,10 +59,11 @@ theorem trace_coord_synth_mean (ρ : Sq D) (L : Sq I →ₗ[ℂ] Sq D)
     change tracePair ρ (L (A i)) (L (A j)) = (1 : Matrix U U ℂ) i j
     rw [hA, Matrix.one_apply]
   rw [hm, Matrix.one_mulVec] at hp
-  have hsingle : star (Pi.single i0 (1 : ℂ)) = Pi.single i0 1 := by
+  have hsingle : star e = e := by
     funext j
-    by_cases hj : j = i0 <;> simp [Pi.single_apply, hj]
-  simpa [hsingle, single_dotProduct] using hp
+    by_cases hj : j = i0 <;> simp [e, Pi.single_apply, hj]
+  rw [hsingle] at hp
+  simpa [e, single_dotProduct] using hp
 
 def traceCrossMatrix (ρ : Sq (I × J))
     (A : Module.Basis U ℂ (Sq I)) (B : Module.Basis V ℂ (Sq J)) : Matrix U V ℂ :=
@@ -82,7 +84,10 @@ theorem trace_cross_constant_row_column (ρ : Sq (I × J))
   · intro j
     change tracePair ρ (localLeft (J:=J) (A i0)) (localRight (I:=I) (B j)) = _
     rw [hu, hB]
-    by_cases h : j = j0 <;> simp [h, eq_comm]
+    by_cases h : j = j0
+    · subst j
+      simp
+    · simp [h, Ne.symm h]
   · intro i
     change tracePair ρ (localLeft (J:=J) (A i)) (localRight (I:=I) (B j0)) = _
     rw [← hu, hA]
