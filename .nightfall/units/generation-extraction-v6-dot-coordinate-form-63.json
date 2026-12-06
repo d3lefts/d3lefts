@@ -1,0 +1,11 @@
+{
+  "id": "generation-extraction-v6-dot-coordinate-form-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyCoordinateForm"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.trace_pair_coordinate_sum",
+    "Nightfall.GEv6.FullRank.trace_pair_basis_energy"
+  ]
+}
