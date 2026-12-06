@@ -1,0 +1,11 @@
+{
+  "id": "generation-extraction-v6-dot-born-cov-only-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyBornCovariance"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.centered_operator_covariance_le",
+    "Nightfall.GEv6.FullRank.born_binary_covariance_le"
+  ]
+}
