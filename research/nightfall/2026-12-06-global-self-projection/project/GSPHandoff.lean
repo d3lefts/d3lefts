@@ -1,4 +1,4 @@
-import GSPNoisy
+import GSPFano
 import GSPRectangle
 import GSPActivationProbability
 import GSPRefinement
