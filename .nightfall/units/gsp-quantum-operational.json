@@ -1,0 +1,19 @@
+{
+  "id": "gsp-quantum-operational",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPQuantumOperational"
+  ],
+  "declarations": [
+    "Nightfall.GSP.QuantumRAC.quantum_product_access",
+    "Nightfall.GSP.QuantumRAC.quantum_uniform_image_access",
+    "Nightfall.GSP.QuantumRAC.born_pullMeasurement",
+    "Nightfall.GSP.QuantumRAC.localMeasurement_born",
+    "Nightfall.GSP.QuantumRAC.quantum_product_plant_access"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json",
+    "research/nightfall/formalization/vendor/qiclean-36d856e/PORT_PROVENANCE.md"
+  ]
+}
