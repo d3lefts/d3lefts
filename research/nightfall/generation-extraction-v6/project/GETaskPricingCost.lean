@@ -27,7 +27,10 @@ theorem translated_joint_kl_uniform (r : W → ℝ) (hr : ∀ x, 0 ≤ r x) :
   change (∑ z : W × W, taskTranslationJoint r z *
     (Real.log (taskTranslationJoint r z) - Real.log (n⁻¹ ^ 2))) = ∑ x, c x
   rw [Fintype.sum_prod_type]
-  simp_rw [he, ← Finset.sum_div, Equiv.sum_comp (Equiv.addLeft _) c]
+  simp_rw [he, ← Finset.sum_div]
+  have hh (x : W) : (∑ z, c (x + z)) = ∑ z, c z :=
+    Equiv.sum_comp (Equiv.addLeft x) c
+  simp_rw [hh]
   simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   change n*((∑ x, c x)/n) = _
   exact mul_div_cancel₀ _ hn.ne'

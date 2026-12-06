@@ -53,7 +53,10 @@ def taskTranslationJoint (q : W → ℝ) (z : W × W) : ℝ :=
 theorem task_translation_left (q : W → ℝ) (hq : ∑ x, q x = 1) (x : W) :
     ∑ z, taskTranslationJoint q (x,z) = (Fintype.card W : ℝ)⁻¹ := by
   change ∑ z, q (x+z) / (Fintype.card W : ℝ) = _
-  rw [← Finset.sum_div, Equiv.sum_comp (Equiv.addLeft x) q, hq, one_div]
+  rw [← Finset.sum_div]
+  have h : (∑ z, q (x + z)) = ∑ z, q z := by
+    exact Equiv.sum_comp (Equiv.addLeft x) q
+  rw [h, hq, one_div]
 
 theorem task_translation_right (q : W → ℝ) (hq : ∑ x, q x = 1) (z : W) :
     ∑ x, taskTranslationJoint q (x,z) = (Fintype.card W : ℝ)⁻¹ := by
@@ -72,7 +75,10 @@ theorem task_translation_success (q : W → ℝ) (S : Finset W) :
         (taskTranslationJoint q) (x,z) =
       r (x+z) / (Fintype.card W : ℝ) := by
     by_cases h : x+z ∈ S <;> simp [h,r,eventPart,taskTranslationJoint]
-  simp_rw [he, ← Finset.sum_div, Equiv.sum_comp (Equiv.addLeft _) r]
+  simp_rw [he, ← Finset.sum_div]
+  have h (x : W) : (∑ z, r (x + z)) = ∑ z, r z :=
+    Equiv.sum_comp (Equiv.addLeft x) r
+  simp_rw [h]
   simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   rw [mul_div_cancel₀ _ hN, ← Finset.sum_filter]
   simp [r]
