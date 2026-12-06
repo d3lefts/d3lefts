@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-72-layer-ledger",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETranscriptDepthGain"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.depth_gains_eq_recursive_extraction",
+    "Nightfall.GEv6.layerwise_adaptive_information_ledger"
+  ]
+}
