@@ -1,0 +1,11 @@
+{
+  "id": "generation-extraction-v6-dot-site-gram-cap-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeySiteGramCap"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.site_cross_matrix_eq_product",
+    "Nightfall.GEv6.FullRank.site_cross_gram_cap"
+  ]
+}
