@@ -1,0 +1,11 @@
+{
+  "id": "generation-extraction-v6-dot-physical-gram-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyPhysicalGram"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.coordinate_pair_cauchy",
+    "Nightfall.GEv6.FullRank.physical_centered_covariance_of_gram"
+  ]
+}
