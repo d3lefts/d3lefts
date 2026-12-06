@@ -85,6 +85,7 @@ theorem terminal_source_residual_read (obs : I → X → A) (i : I) (next : A �
       sliceMass d (mixture (childWeight (obs i) w Q a) (childRow (obs i) Q a)) h = _
     rw [child_output_mixture (obs i) w Q hQ a]
     exact (by
+      dsimp only [c,k]
       rw [tree_transcript_child_slice obs i next (mixture w Q) a h]
       by_cases hz : sliceMass (obs i) (mixture w Q) a = 0
       · have h0 := paired_slice_eq_zero (obs i) d (mixture w Q)
