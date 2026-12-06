@@ -20,7 +20,9 @@ def step {k n : ℕ} (s : State k n) : State k n
 def bitProb (η : ℝ) (b : F) : ℝ := if b = 0 then η else 1-η
 
 theorem binary_cases (b : F) : b = 0 ∨ b = 1 := by
-  fin_cases b <;> decide
+  fin_cases b
+  · exact Or.inl rfl
+  · exact Or.inr rfl
 
 theorem bitProb_separation (η : ℝ) (hη : η < 1/2)
     (u v : F) (h : u ≠ v) :
@@ -28,11 +30,11 @@ theorem bitProb_separation (η : ℝ) (hη : η < 1/2)
   rcases binary_cases u with hu|hu <;> rcases binary_cases v with hv|hv
   · exact False.elim (h (hu.trans hv.symm))
   · rw [hu,hv]
-    simp only [bitProb, if_pos rfl, one_ne_zero, if_false]
+    simp [bitProb]
     rw [abs_of_nonpos (by linarith)]
     ring
   · rw [hu,hv]
-    simp only [bitProb, if_pos rfl, one_ne_zero, if_false]
+    simp [bitProb]
     rw [abs_of_nonneg (by linarith)]
     ring
   · exact False.elim (h (hu.trans hv.symm))

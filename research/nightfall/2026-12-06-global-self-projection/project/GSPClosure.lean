@@ -149,11 +149,12 @@ theorem rowEvalMap_surjective {Y : Type} [AddCommGroup Y] [Module K Y]
   classical
   intro g
   have he : ∃ h : (Y →ₗ[K] K) →ₗ[K] K,
-      h.comp V.subtype = g := by
-    exact?
+      h.comp V.subtype = g := LinearMap.exists_extend g
   obtain ⟨h,hh⟩ := he
   have hb : ∃ x : Y, ∀ f : Y →ₗ[K] K, f x = h f := by
-    exact?
+    refine ⟨(Module.evalEquiv K Y).symm h, ?_⟩
+    intro f
+    exact Module.apply_evalEquiv_symm_apply K Y f h
   obtain ⟨x,hx⟩ := hb
   refine ⟨x,?_⟩
   ext f
@@ -170,13 +171,16 @@ theorem rowEvalMap_fiber {Y Z : Type} [AddCommGroup Y] [Module K Y]
 /-- Exact per-node dimension lower bound in alphabet form. Field size is
 card K; v is the dimension of the actual least row closure. -/
 theorem strong_alphabet_lower {A : Type} {Z : I → Type}
-    [Fintype K] [∀ i, FiniteDimensional K (X i)] [∀ i, Fintype (Z i)]
+    [Fintype K] [hfd : ∀ i, FiniteDimensional K (X i)] [∀ i, Fintype (Z i)]
     (C : DualTuple K X) (M : A → (i j : I) → X j →ₗ[K] X i)
     (offset : A → Plant X) (e : (i : I) → X i → Z i)
     (he : Encodes C M offset e) (i : I) :
     Fintype.card K ^ Module.finrank K (leastRows C M i) ≤ Fintype.card (Z i) := by
   classical
   let V := leastRows C M i
+  letI : FiniteDimensional K (X i) := hfd i
+  letI : FiniteDimensional K (X i →ₗ[K] K) := inferInstance
+  letI : FiniteDimensional K (↥V) := FiniteDimensional.finiteDimensional_submodule V
   let B := rowEvalMap V
   have hb : Function.Surjective B := rowEvalMap_surjective V
   let r : Z i → X i := fun z => Classical.choose (he.1 i z)
@@ -186,13 +190,13 @@ theorem strong_alphabet_lower {A : Type} {Z : I → Type}
     obtain ⟨x,rfl⟩ := hb y
     exact ⟨e i x,rowEvalMap_fiber V (e i) (encoder_contains_leastRows C M offset e he i)
       _ _ (hr _)⟩
-  letI : Fintype (V →ₗ[K] K) := Fintype.ofFinite _
+  let b := Module.finBasis K V
+  let equiv := b.dualBasis.equivFun
+  letI : Fintype (V →ₗ[K] K) := Fintype.ofEquiv _ equiv.symm.toEquiv
   have hc := Fintype.card_le_of_surjective _ hf
   have hd : Fintype.card (V →ₗ[K] K) =
       Fintype.card K ^ Module.finrank K V := by
-    let b := Module.finBasis K V
-    let equiv := b.dualBasis.equivFun
-    rw [Fintype.card_congr equiv, Fintype.card_fun, Fintype.card_fin]
+    rw [Fintype.card_congr equiv.toEquiv, Fintype.card_fun, Fintype.card_fin]
   rw [hd] at hc
   exact hc
 
@@ -204,8 +208,19 @@ def blockReduced {A : Type}
     (a : A) (i j : I) : (V j →ₗ[K] K) →ₗ[K] (V i →ₗ[K] K) where
   toFun z :=
     { toFun := fun f => z ⟨f.val.comp (M a i j),h a i j f.val f.property⟩
-      map_add' := by intro f g; simp [LinearMap.add_comp]
-      map_smul' := by intro c f; simp [LinearMap.smul_comp] }
+      map_add' := by
+        intro f g
+        rw [← map_add]
+        congr 1
+        apply Subtype.ext
+        simp [LinearMap.add_comp]
+      map_smul' := by
+        intro c f
+        change _ = c • z _
+        rw [← map_smul]
+        congr 1
+        apply Subtype.ext
+        simp [LinearMap.smul_comp] }
   map_add' := by intro z w; ext f; rfl
   map_smul' := by intro c z; ext f; rfl
 
@@ -234,6 +249,8 @@ theorem strong_linear_attainment {A : Type}
     apply Finset.sum_congr rfl
     intro j hj
     rw [← blockReduced_eval M V hV.2 a i j (x j),
-      ← blockReduced_eval M V hV.2 a i j (y j),h j]
+      ← blockReduced_eval M V hV.2 a i j (y j)]
+    have hj' : rowEvalMap (V j) (x j) = rowEvalMap (V j) (y j) := h j
+    rw [hj']
 
 end Nightfall.GSP.Linear
