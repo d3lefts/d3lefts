@@ -1,4 +1,5 @@
 import GSPQuantumRAC
+import GSPEntropyConverse
 
 namespace Nightfall.GSP.QuantumRAC
 open scoped BigOperators Matrix ComplexOrder MatrixOrder Matrix.Norms.L2Operator
