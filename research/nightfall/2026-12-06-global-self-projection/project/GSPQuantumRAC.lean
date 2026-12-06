@@ -37,7 +37,7 @@ theorem log_sum {A : Type} [Fintype A] (x y : A → ℝ)
     calc
       y a/Y*z a=(y a*z a)/Y := by ring
       _=x a/Y := by rw [hmul]
-  have hj := convexOn_klFun.le_map_sum (t := (Finset.univ : Finset A))
+  have hj := convexOn_klFun.map_sum_le (t := (Finset.univ : Finset A))
     (w := w) (p := z)
     (fun a _=>div_nonneg (hy a) hY.le) hw
     (fun a _=>div_nonneg (hx a) (hy a))
@@ -86,12 +86,14 @@ theorem binary_ensemble {A : Type} [Fintype A]
   dsimp only
   let q : ℝ := Fintype.card A
   let S := ∑ i,a i
-  have hq2 : 2≤q := by exact_mod_cast hq
+  have hq2 : 2≤q := by
+    change (2:ℝ)≤(Fintype.card A:ℝ)
+    exact_mod_cast hq
   have hq0 : q≠0 := by linarith
-  have hC : (∑ i,1-b i)=q-1 := by
+  have hC : (∑ i,(1-b i))=q-1 := by
     rw [Finset.sum_sub_distrib,hB]
     simp [q]
-  have hD : (∑ i,1-a i)=q-S := by
+  have hD : (∑ i,(1-a i))=q-S := by
     rw [Finset.sum_sub_distrib]
     simp [q,S]
   have hL := log_sum a b (fun i=>(ha i).1) (fun i=>(hb i).1) h0 (by rw [hB]; norm_num)
@@ -138,7 +140,9 @@ theorem quantum_letter {A : Type} [Fintype A] {d : ℕ}
   classical
   dsimp only
   let q : ℝ := Fintype.card A
-  have hq2 : 2≤q := by exact_mod_cast hq
+  have hq2 : 2≤q := by
+    change (2:ℝ)≤(Fintype.card A:ℝ)
+    exact_mod_cast hq
   have hq0 : 0<q := by linarith
   let a := fun i=>(ρ i*E i).trace.re
   let b := fun i=>(σ*E i).trace.re
@@ -194,8 +198,9 @@ theorem quantum_letter {A : Type} [Fintype A] {d : ℕ}
       q*vonNeumannEntropy σ hσ.isHermitian -
         ∑ i,vonNeumannEntropy (ρ i) (hρ i).isHermitian := by
     simp_rw [quantumRelativeEntropy_eq_neg_entropy_sub_trace_mul_log (hρ _).isHermitian]
-    rw [Finset.sum_sub_distrib,Finset.sum_neg_distrib,hlin,
-      ←vonNeumannEntropy_eq_neg_trace_mul_log σ hσ.isHermitian]
+    rw [Finset.sum_sub_distrib,Finset.sum_neg_distrib,hlin]
+    have hS := vonNeumannEntropy_eq_neg_trace_mul_log hσ.isHermitian
+    rw [hS]
     ring
   rw [hgain] at hsum
   change binaryRelativeEntropy ((∑ i,a i)/q) (1/q)≤_
