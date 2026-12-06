@@ -1,0 +1,22 @@
+{
+  "id": "gsp-instrument-tv",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPInstrumentEndpoints"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Instrument.exact_instrument_claim",
+    "Nightfall.GSP.Instrument.adaptive_tv_claim"
+  ],
+  "statement_module": "GSPInstrumentStatements",
+  "statement_types": {
+    "Nightfall.GSP.Instrument.exact_instrument_claim": "Nightfall.GSP.Instrument.ExactInstrumentClaim",
+    "Nightfall.GSP.Instrument.adaptive_tv_claim": "Nightfall.GSP.Instrument.AdaptiveTVClaim"
+  },
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json",
+    "research/nightfall/2026-12-06-global-self-projection/project/GSPInstrumentStatements.lean"
+  ],
+  "statement_sha256": "408bda15866d2298f1a4b6072de361320123357e61cd09bcb90c10513b5c9661"
+}
