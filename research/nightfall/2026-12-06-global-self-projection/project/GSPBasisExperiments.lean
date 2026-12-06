@@ -30,9 +30,10 @@ normalization of the maximal independent set during basis reindexing. -/
 private theorem span_basis_exists (P : Submodule L (V →ₗ[L] L))
     (S : Set P) (hs : Submodule.span L S = ⊤) :
     ∃ (J : Type) (b : Module.Basis J L P), ∀ j,b j∈S := by
-  refine ⟨_,Module.Basis.ofSpan hs.ge,?_⟩
+  let b := Module.Basis.ofSpan (K := L) (V := ↥P) (s := S) hs.ge
+  refine ⟨_,b,?_⟩
   intro j
-  exact Module.Basis.ofSpan_subset hs.ge ⟨j,rfl⟩
+  exact Module.Basis.ofSpan_subset (K := L) (V := ↥P) (s := S) hs.ge ⟨j,rfl⟩
 
 set_option maxHeartbeats 3000000 in
 /-- A spanning set of actual experiments contains a basis. Isolate the
