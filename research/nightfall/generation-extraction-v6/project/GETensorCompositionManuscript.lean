@@ -296,12 +296,14 @@ theorem withinMoves_iff_translationBall (L t : ℕ) (x y : tensorCode L) :
     constructor
     · rintro ⟨z,hz,hm⟩
       rw [translationBall,mem_image]
-      refine ⟨(z-x,y-z),mem_product.mpr ⟨(ih z).mp hz,?_⟩,by abel⟩
-      apply mem_filter.mpr
-      refine ⟨mem_univ _,?_⟩
-      change wt (y.val-z.val) ≤ 2^L
-      rw [← diffCount_eq_wt_sub]
-      exact hm.2.2
+      refine ⟨(z-x,y-z),mem_product.mpr ⟨(ih z).mp hz,?_⟩,?_⟩
+      · apply mem_filter.mpr
+        refine ⟨mem_univ _,?_⟩
+        change wt (y.val-z.val) ≤ 2^L
+        rw [← diffCount_eq_wt_sub]
+        exact hm.2.2
+      · rw [add_comm]
+        exact sub_add_sub_cancel y z x
     · intro hy
       rw [translationBall,mem_image] at hy
       obtain ⟨⟨a,b⟩,hab,he⟩ := hy
