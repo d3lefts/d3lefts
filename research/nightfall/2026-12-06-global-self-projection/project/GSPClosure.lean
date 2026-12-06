@@ -153,7 +153,9 @@ theorem rowEvalMap_surjective {Y : Type} [AddCommGroup Y] [Module K Y]
     exact?
   obtain ⟨h,hh⟩ := he
   have hb : ∃ x : Y, ∀ f : Y →ₗ[K] K, f x = h f := by
-    exact?
+    refine ⟨(Module.evalEquiv K Y).symm h, ?_⟩
+    intro f
+    exact Module.apply_evalEquiv_symm_apply K Y f h
   obtain ⟨x,hx⟩ := hb
   refine ⟨x,?_⟩
   ext f
@@ -186,12 +188,20 @@ theorem strong_alphabet_lower {A : Type} {Z : I → Type}
     obtain ⟨x,rfl⟩ := hb y
     exact ⟨e i x,rowEvalMap_fiber V (e i) (encoder_contains_leastRows C M offset e he i)
       _ _ (hr _)⟩
-  letI : Fintype (V →ₗ[K] K) := Fintype.ofFinite _
+  letI : FiniteDimensional K (X i) := inferInstance
+  letI : FiniteDimensional K (Module.Dual K (X i)) := inferInstance
+  letI : FiniteDimensional K V := by
+    dsimp [V]
+    infer_instance
+  letI : Module.Free K V := by
+    dsimp [V]
+    infer_instance
+  let b := Module.finBasis K V
+  let equiv := b.dualBasis.equivFun.toEquiv
+  letI : Fintype (V →ₗ[K] K) := Fintype.ofEquiv _ equiv.symm
   have hc := Fintype.card_le_of_surjective _ hf
   have hd : Fintype.card (V →ₗ[K] K) =
       Fintype.card K ^ Module.finrank K V := by
-    let b := Module.finBasis K V
-    let equiv := b.dualBasis.equivFun
     rw [Fintype.card_congr equiv, Fintype.card_fun, Fintype.card_fin]
   rw [hd] at hc
   exact hc
@@ -204,8 +214,19 @@ def blockReduced {A : Type}
     (a : A) (i j : I) : (V j →ₗ[K] K) →ₗ[K] (V i →ₗ[K] K) where
   toFun z :=
     { toFun := fun f => z ⟨f.val.comp (M a i j),h a i j f.val f.property⟩
-      map_add' := by intro f g; simp [LinearMap.add_comp]
-      map_smul' := by intro c f; simp [LinearMap.smul_comp] }
+      map_add' := by
+         intro f g
+         rw [← map_add]
+         congr 1
+         apply Subtype.ext
+         simp [LinearMap.add_comp]
+      map_smul' := by
+         intro c f
+         change _ = c • _
+         rw [← map_smul]
+         congr 1
+         apply Subtype.ext
+         simp [LinearMap.smul_comp] }
   map_add' := by intro z w; ext f; rfl
   map_smul' := by intro c z; ext f; rfl
 
@@ -234,6 +255,7 @@ theorem strong_linear_attainment {A : Type}
     apply Finset.sum_congr rfl
     intro j hj
     rw [← blockReduced_eval M V hV.2 a i j (x j),
-      ← blockReduced_eval M V hV.2 a i j (y j),h j]
+      ← blockReduced_eval M V hV.2 a i j (y j)]
+    exact congrArg (blockReduced M V hV.2 a i j) (h j)
 
 end Nightfall.GSP.Linear
