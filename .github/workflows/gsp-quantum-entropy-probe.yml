@@ -1,0 +1,36 @@
+name: GSP quantum entropy dependency compatibility probe
+on:
+  push:
+    branches: ['probe/gsp-quantum-entropy']
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-nightfall-lean
+      - name: Recover immutable upstream sources (development only)
+        run: |
+          set -euo pipefail
+          git init /tmp/qiclean
+          git -C /tmp/qiclean fetch --depth=1 https://github.com/LionSR/QICLean.git 36d856e816ac258c166efd09b578a605ccdb6648
+          git -C /tmp/qiclean checkout --detach FETCH_HEAD
+          test "$(git -C /tmp/qiclean rev-parse HEAD)" = 36d856e816ac258c166efd09b578a605ccdb6648
+          mkdir -p research/nightfall/formalization/vendor/qiclean-probe
+          cp -r /tmp/qiclean/QICLean research/nightfall/formalization/vendor/qiclean-probe/
+          cp /tmp/qiclean/LICENSE research/nightfall/formalization/vendor/qiclean-probe/
+          echo 'Development-only compatibility probe, not a kernel receipt or manuscript coverage audit.'
+      - name: Compile reachable QICLean dependency closure using the unchanged NIGHTFALL pin
+        run: |
+          set -euo pipefail
+          python3 scripts/nightfall_dev_compile.py --unit '{"id":"gsp-quantum-entropy-probe","directory":"research/nightfall/2026-12-06-global-self-projection","modules":["GSPQuantumEntropyProbe"],"declarations":["binaryRelativeEntropy_le_quantumRelativeEntropy"]}' 2>&1 | tee /tmp/gsp-entropy-probe.log
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: qiclean-compatibility-diagnostics
+          path: /tmp/gsp-entropy-probe.log
+          if-no-files-found: warn
