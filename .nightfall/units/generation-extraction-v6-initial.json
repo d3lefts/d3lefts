@@ -22,7 +22,8 @@
     "GEKeyBornTransport",
     "GEKeyEndpoint63",
     "GEKeyAllCopies",
-    "GEKeyCapacity"
+    "GEKeyCapacity",
+    "GETaskPricingExact"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1457,6 +1458,9 @@
     "Nightfall.GEv6.FullRank.quantum_gk_capacity_zero_of_subunit_maxcorr",
     "Nightfall.GEv6.FullRank.full_rank_quantum_gk_capacity_zero",
     "Nightfall.GEv6.FullRank.psd_no_positive_key_rate_of_subunit_maxcorr",
-    "Nightfall.GEv6.FullRank.all_copy_psd_event_cap"
+    "Nightfall.GEv6.FullRank.all_copy_psd_event_cap",
+    "Nightfall.GEv6.TaskPricing.robust_task_price_exact",
+    "Nightfall.GEv6.TaskPricing.exact_task_price_zero_failure",
+    "Nightfall.GEv6.TaskPricing.maximum_slice_clean_witness"
   ]
 }
