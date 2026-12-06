@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-58-coset-adapter",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEActualCosetLawAdapter"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Mix.actual_code_coset_eq",
+    "Nightfall.GEv6.Mix.actual_code_coset_law",
+    "Nightfall.GEv6.Mix.actual_code_budget_le"
+  ]
+}
