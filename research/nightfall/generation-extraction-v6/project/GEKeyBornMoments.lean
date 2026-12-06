@@ -15,12 +15,18 @@ def jointTrace (ρ : Matrix (I × J) (I × J) ℂ)
 theorem joint_trace_sub_left (ρ : Matrix (I × J) (I × J) ℂ)
     (E G : Matrix I I ℂ) (F : Matrix J J ℂ) :
     jointTrace ρ (E-G) F = jointTrace ρ E F - jointTrace ρ G F := by
-  simp only [jointTrace, Matrix.sub_kronecker, Matrix.mul_sub, Matrix.trace_sub]
+  have h : (E-G) ⊗ₖ F = E ⊗ₖ F - G ⊗ₖ F := by
+    ext i j
+    simp only [Matrix.kronecker_apply, Matrix.kroneckerMap_apply, Matrix.sub_apply, sub_mul]
+  simp only [jointTrace, h, Matrix.mul_sub, Matrix.trace_sub]
 
 theorem joint_trace_sub_right (ρ : Matrix (I × J) (I × J) ℂ)
     (E : Matrix I I ℂ) (F H : Matrix J J ℂ) :
     jointTrace ρ E (F-H) = jointTrace ρ E F - jointTrace ρ E H := by
-  simp only [jointTrace, Matrix.kronecker_sub, Matrix.mul_sub, Matrix.trace_sub]
+  have h : E ⊗ₖ (F-H) = E ⊗ₖ F - E ⊗ₖ H := by
+    ext i j
+    simp only [Matrix.kronecker_apply, Matrix.kroneckerMap_apply, Matrix.sub_apply, mul_sub]
+  simp only [jointTrace, h, Matrix.mul_sub, Matrix.trace_sub]
 
 theorem joint_trace_smul_left (ρ : Matrix (I × J) (I × J) ℂ)
     (a : ℂ) (E : Matrix I I ℂ) (F : Matrix J J ℂ) :
