@@ -1,0 +1,17 @@
+{
+  "id": "gsp-linear-edge-feedback",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPLinearClauseCompletion"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Manuscript.linear_eval_right_inverse",
+    "Nightfall.GSP.Manuscript.weak_affine_is_representative",
+    "Nightfall.GSP.Manuscript.weak_edge_36",
+    "Nightfall.GSP.Manuscript.strong_feedback_39"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
