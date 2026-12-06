@@ -1,0 +1,15 @@
+{
+  "id": "generation-extraction-v6-dot-density-dom-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyDensityDom"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.mixed_unit_density_posDef",
+    "Nightfall.GEv6.FullRank.mixed_unit_density_trace_one",
+    "Nightfall.GEv6.FullRank.mixed_joint_trace_factor",
+    "Nightfall.GEv6.FullRank.mixed_unit_density_dominates",
+    "Nightfall.GEv6.FullRank.density_domination_energy",
+    "Nightfall.GEv6.FullRank.density_mean_sq_le_energy"
+  ]
+}
