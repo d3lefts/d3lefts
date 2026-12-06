@@ -5,7 +5,10 @@
     "GEMain",
     "GEKeyTensorGram",
     "GEKeyTraceBasis",
-    "GEKeyCenteredTensorGram"
+    "GEKeyCenteredTensorGram",
+    "GEKeyProductCoordinates",
+    "GEKeyCoordinateForm",
+    "GEKeyGramTest"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1391,6 +1394,15 @@
     "Nightfall.GEv6.FullRank.faithful_left_coordinates",
     "Nightfall.GEv6.FullRank.faithful_right_coordinates",
     "Nightfall.GEv6.FullRank.centered_gram_bound_product_gap",
-    "Nightfall.GEv6.FullRank.centered_kronecker_gram_bound"
+    "Nightfall.GEv6.FullRank.centered_kronecker_gram_bound",
+    "Nightfall.GEv6.FullRank.tensor_copies_site_cross",
+    "Nightfall.GEv6.FullRank.tensor_copies_site_left_gram",
+    "Nightfall.GEv6.FullRank.tensor_copies_site_right_gram",
+    "Nightfall.GEv6.FullRank.trace_pair_coordinate_sum",
+    "Nightfall.GEv6.FullRank.trace_pair_basis_energy",
+    "Nightfall.GEv6.FullRank.faithful_trace_basis_of_gram",
+    "Nightfall.GEv6.FullRank.coordinate_self_pair_norm",
+    "Nightfall.GEv6.FullRank.cross_mulVec_centered",
+    "Nightfall.GEv6.FullRank.centered_cross_gram_from_covariance"
   ]
 }

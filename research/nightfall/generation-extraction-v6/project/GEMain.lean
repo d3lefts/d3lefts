@@ -168,4 +168,8 @@ import GEKeyTensorGram
 import GEKeyTraceBasis
 import GEKeyCenteredTensorGram
 
+import GEKeyProductCoordinates
+import GEKeyCoordinateForm
+import GEKeyGramTest
+
 /-! Source replay root for the initial v6 modules. Not a whole-paper endpoint. -/
