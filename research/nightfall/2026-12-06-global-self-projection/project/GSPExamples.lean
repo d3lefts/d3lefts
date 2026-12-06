@@ -1,4 +1,4 @@
-import GSPAffineInformation
+import GSPCore
 
 namespace Nightfall.GSP.Examples
 

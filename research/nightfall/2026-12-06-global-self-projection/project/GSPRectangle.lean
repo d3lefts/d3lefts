@@ -26,7 +26,9 @@ theorem pairRow_product (x y : Plant X) (i : I)
     split_ifs <;> norm_num
   · intro j
     by_cases hj : j=i
-    · simp [p,hj,Finset.sum_div,Finset.sum_add_distrib]
+    · simp only [p,hj,ite_true]
+      rw [← Finset.sum_div,Finset.sum_add_distrib]
+      norm_num
     · simp [p,hj]
   · funext t
     unfold prodMass pairRow point
@@ -48,8 +50,8 @@ theorem pairRow_product (x y : Plant X) (i : I)
         · intro h; funext j; by_cases hj : j=i
           · subst j; exact h
           · exact (ht j hj).trans (hoff j hj)
-      rw [hx,hy]
-      simp [p]
+      by_cases hxi : t i = x i <;> by_cases hyi : t i = y i <;>
+        simp [p,hx.mpr,hx,hyi,hxi,hy]
     · push_neg at ht
       obtain ⟨j,hj,hneq⟩ := ht
       have hx : t≠x := fun h => hneq (congrFun h j)
@@ -64,7 +66,9 @@ theorem pairRow_nonneg (x y t : Plant X) : 0≤pairRow x y t := by
 
 theorem pairRow_total (x y : Plant X) : ∑ t,pairRow x y t=1 := by
   classical
-  simp [pairRow,point,Finset.sum_div,Finset.sum_add_distrib]
+  unfold pairRow point
+  rw [← Finset.sum_div,Finset.sum_add_distrib]
+  norm_num
 
 theorem pairRow_entropy (x y : Plant X) (hne : x≠y) :
     entropy (pairRow x y)=Real.log 2 := by
@@ -205,11 +209,12 @@ theorem conditional_rectangle_iff {Y : Type} [Fintype Y] [DecidableEq Y]
   · intro h x y hx hy hxy hmove
     by_contra hne
     have hk : 0<sliceMass f p (f x) := by
-      have hh : p x≤sliceMass f p (f x) := by
+      have hh : p x ≤ sliceMass f p (f x) := by
         unfold sliceMass
-        exact (by simpa using Finset.single_le_sum
-          (f := fun z => if f z=f x then p z else 0)
-          (fun z _ => by split_ifs <;> simp [hp]) (mem_univ x))
+        have hl := Finset.single_le_sum
+          (f := fun z => if f z = f x then p z else 0)
+          (fun z _ => by split_ifs <;> simp [hp]) (mem_univ x)
+        simpa using hl
       exact hx.trans_le hh
     have hx' : 0<conditionalMass f p (f x) x := by
       simpa [conditionalMass] using div_pos hx hk

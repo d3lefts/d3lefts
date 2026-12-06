@@ -1,5 +1,4 @@
 import GSPScalar
-import GSPMinima
 
 namespace Nightfall.GSP.Scalar
 

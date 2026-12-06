@@ -1,10 +1,8 @@
-import GSPConditional
+import GSPPredictive
 
 namespace Nightfall.GSP.Predictive
 
 open Nightfall.GSP.Linear
-open Nightfall.GSP.Information
-open Nightfall.GEv6
 open scoped BigOperators
 
 variable {K I : Type} [Field K] [Fintype I] [DecidableEq I]
@@ -12,7 +10,7 @@ variable {X : I → Type} [∀ i, AddCommGroup (X i)] [∀ i, Module K (X i)]
 
 /-- The total input decomposes as the sum of its local block embeddings. -/
 theorem sum_injectBlock (x : Plant X) :
-    (∑ i,injectBlock i (x i))=x := by
+    (∑ i,injectBlock (K := K) i (x i))=x := by
   classical
   funext j
   rw [Finset.sum_apply,Finset.sum_eq_single j]
@@ -28,13 +26,13 @@ theorem restrict_global_mode {A : Type}
       ∑ i,(restrictMap i f).comp (M a i j) := by
   classical
   ext x
-  change f (globalMode M a (injectBlock j x)) = _
-  rw [←sum_injectBlock (globalMode M a (injectBlock j x)),map_sum]
+  change f (globalMode M a (injectBlock (K := K) j x)) = _
+  rw [←sum_injectBlock (K := K) (globalMode M a (injectBlock (K := K) j x)),map_sum]
   rw [Finset.sum_apply]
   apply Finset.sum_congr rfl
   intro i hi
-  have he : globalMode M a (injectBlock j x) i=M a i j x := by
-    change (∑ l,M a i l (injectBlock j x l))=_
+  have he : globalMode M a (injectBlock (K := K) j x) i=M a i j x := by
+    change (∑ l,M a i l (injectBlock (K := K) j x l))=_
     rw [Finset.sum_eq_single j]
     · simp [injectBlock]
     · intro l hl hne
@@ -64,13 +62,13 @@ theorem localRows_le_strong {A : Type}
     · subst j
       have he : restrictMap i (f.comp (readBlock i))=f := by
         ext x
-        change f (injectBlock i x i)=f x
+        change f (injectBlock (K := K) i x i)=f x
         simp [injectBlock]
       rw [he]
       exact hV.1 i hf
     · have he : restrictMap j (f.comp (readBlock i))=0 := by
         ext x
-        change f (injectBlock j x i)=0
+        change f (injectBlock (K := K) j x i)=0
         simp [injectBlock,Function.update_of_ne (Ne.symm hj)]
       rw [he]
       exact (V j).zero_mem
@@ -122,7 +120,7 @@ theorem local_label_single_move {A : Type}
     (h : rowEvalMap (predictRows C M) x=rowEvalMap (predictRows C M) y)
     (i : I) (hoff : ∀ j,j≠i → x j=y j) :
     ∀ j,rowEvalMap (localRows C M j) (x j)=rowEvalMap (localRows C M j) (y j) := by
-  have he : x-y=injectBlock i (x i-y i) := by
+  have he : x-y=injectBlock (K := K) i (x i-y i) := by
     funext j
     by_cases hj : j=i
     · subst j; simp [injectBlock]
@@ -146,7 +144,7 @@ theorem dual_card {Y : Type} [AddCommGroup Y] [Module K Y]
   classical
   let b := Module.finBasis K Y
   let e := b.dualBasis.equivFun
-  rw [Nat.card_congr e,Nat.card_eq_fintype_card,Fintype.card_fun,Fintype.card_fin]
+  rw [Nat.card_congr e.toEquiv,Nat.card_eq_fintype_card,Fintype.card_fun,Fintype.card_fin]
 
 theorem evaluation_alphabet_minimum {Y Z : Type} [AddCommGroup Y] [Module K Y]
     [FiniteDimensional K Y] [Fintype K] [Fintype Z]
@@ -161,7 +159,7 @@ theorem evaluation_alphabet_minimum {Y Z : Type} [AddCommGroup Y] [Module K Y]
     obtain ⟨x,rfl⟩ := rowEvalMap_surjective V w
     exact ⟨e x,hf _ _ (hr _)⟩
   have hc := Nat.card_le_card_of_surjective _ ht
-  rw [dual_card,Nat.card_eq_fintype_card] at hc
+  rw [dual_card (K := K) (Y := ↥V),Nat.card_eq_fintype_card] at hc
   exact hc
 
 /-- Per-node exact weak alphabet minimum, against arbitrary encoders
@@ -231,8 +229,12 @@ theorem three_tier_cardinalities {A : Type}
     (∀ i,Nat.card (leastRows C M i →ₗ[K] K)=
       Fintype.card K ^ Module.finrank K (leastRows C M i)) ∧
     (∀ i,Module.finrank K (localRows C M i)≤Module.finrank K (leastRows C M i)) := by
-  refine ⟨dual_card,fun i => dual_card,fun i => dual_card,?_⟩
-  intro i
-  exact Submodule.finrank_mono (localRows_le_strong C M i)
+  refine ⟨dual_card (K := K) (Y := ↥(predictRows C M)), ?_, ?_, ?_⟩
+  · intro i
+    exact dual_card (K := K) (Y := ↥(localRows C M i))
+  · intro i
+    exact dual_card (K := K) (Y := ↥(leastRows C M i))
+  · intro i
+    exact Submodule.finrank_mono (localRows_le_strong C M i)
 
 end Nightfall.GSP.Predictive

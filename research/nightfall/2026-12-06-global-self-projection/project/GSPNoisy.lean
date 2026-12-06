@@ -1,5 +1,4 @@
-import GSPConditional
-import GSPExamples
+import GSPInformation
 import GSPActivationBounds
 
 namespace Nightfall.GSP.Noisy

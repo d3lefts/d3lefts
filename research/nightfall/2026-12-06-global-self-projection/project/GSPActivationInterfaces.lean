@@ -1,4 +1,4 @@
-import GSPActivationMicro
+import GSPActivationCyclic
 
 namespace Nightfall.GSP.Activation
 

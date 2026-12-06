@@ -126,15 +126,15 @@ theorem local_record_from_context
   classical
   let x := Function.update b i u
   let y := Function.update b i v
-  let rec := fun x : Plant S => fun j => out j (x j)
-  have h' := congrFun (congrFun (h b) []) (rec x)
-  change (if rec x=rec x then (1:ℝ) else 0)=
-    (if rec y=rec x then 1 else 0) at h'
-  have he : rec y=rec x := by
+  let obsTuple := fun x : Plant S => fun j => out j (x j)
+  have h' := congrFun (congrFun (h b) []) (obsTuple x)
+  change (if obsTuple x=obsTuple x then (1:ℝ) else 0)=
+    (if obsTuple y=obsTuple x then 1 else 0) at h'
+  have he : obsTuple y=obsTuple x := by
     by_contra hn
     simp [hn] at h'
   have hval := congrFun he i
-  simpa [rec,x,y] using hval.symm
+  simpa [obsTuple,x,y] using hval.symm
 
 end Nightfall.GSP.ProductKernel
 

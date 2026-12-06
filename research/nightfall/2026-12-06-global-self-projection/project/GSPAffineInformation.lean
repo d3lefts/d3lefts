@@ -1,4 +1,5 @@
 import GSPMinima
+import GSPConditional
 
 namespace Nightfall.GSP.AffineInformation
 

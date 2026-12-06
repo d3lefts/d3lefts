@@ -1,5 +1,4 @@
 import GSPConditional
-import GSPNoisy
 
 namespace Nightfall.GSP.Fano
 
