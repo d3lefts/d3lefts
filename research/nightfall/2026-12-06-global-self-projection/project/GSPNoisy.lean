@@ -107,7 +107,8 @@ theorem bitMass_total (η : ℝ) (b : F) :
     ∑ y,bitMass η b y=1 := by
   have h : (Finset.univ : Finset F) = {0,1} := by decide
   rw [h]
-  fin_cases b <;> norm_num [bitMass,Finset.sum_insert] <;> ring
+  rcases Nightfall.GSP.Activation.bit_zero_or_one b with hb | hb <;>
+    rw [hb] <;> norm_num [bitMass,Finset.sum_insert] <;> ring
 
 def noisyLaw {n : ℕ} (η : ℝ) (s : Flat J n) : Flat J n → ℝ :=
   prodMass (fun t => bitMass η (cancel s t))
