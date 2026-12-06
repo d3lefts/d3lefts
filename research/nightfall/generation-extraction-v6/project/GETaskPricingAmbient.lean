@@ -28,8 +28,10 @@ theorem embed_center_right (u : U) (P : W × W → ℝ) (z : W × U) :
 
 theorem embed_center_total (u : U) (P : W × W → ℝ) :
     ∑ v, embedCenter u P v = ∑ v, P v := by
-  rw [Fintype.sum_prod_type,Fintype.sum_prod_type]
-  simp_rw [embed_center_left]
+  calc
+    _ = ∑ w, ∑ z, embedCenter u P (w,z) := Fintype.sum_prod_type _
+    _ = ∑ w, ∑ z, P (w,z) := by simp_rw [embed_center_left]
+    _ = _ := (Fintype.sum_prod_type _).symm
 
 theorem embed_center_kl (u : U) (P Q : W × W → ℝ) :
     Nightfall.GEv6.Extraction.klDiv (embedCenter u P) (embedCenter u Q) =
