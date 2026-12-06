@@ -1,4 +1,5 @@
 import GEKeyTensorGram
+import GEFaithfulCorrelationCompact
 import GEFaithfulTensorCopies
 
 namespace Nightfall.GEv6.FullRank
