@@ -2,7 +2,7 @@
   "schema": "nightfall-endpoint-intake/v1",
   "manuscript": "Generation and Extraction v6",
   "manuscript_sha256": "30ea043156c51b8650622a23c8083153676df840b38455413c83bc55482417c2",
-  "source": "cert/generation-extraction-v6: MANUSCRIPT_PROOF_INDEX.md and COVERAGE.md; 32/42 exact matches with fresh scoped proof receipts.",
+  "source": "cert/generation-extraction-v6: MANUSCRIPT_PROOF_INDEX.md and COVERAGE.md; 33/42 exact matches with fresh scoped receipts.",
   "note": "Dependency edges are work-planning judgments from the proof index, not formal Lean imports. Reported matches are ledger-derived, not independently recertified. The exact frozen proposition types and terminal map remain to be authored/reviewed.",
   "obligations": [
     {
@@ -296,8 +296,8 @@
       "label": "cor:tensorcomp",
       "source_page": 47,
       "proof_provenance": "Explicit proof",
-      "source_lead": "TensorCharacter source lead, 8.3–8.4; intersecting code geometry and rank filtration.",
-      "state": "open",
+      "source_lead": "Exact match. [Lane B typed kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47613124298/artifacts/15976399429) covers the minimum-locality span, partition optimum, component entropy, direct and generated dimensions, rank filtration at every positive depth, exact logarithmic gap and move-distance equivalence.",
+      "state": "reported-match",
       "depends_on": [
         "8.3",
         "8.4"

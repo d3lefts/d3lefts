@@ -6,7 +6,7 @@ Checker PDF SHA256: 9ff9d65ee1f698c90bfcb8402c96f533f2ccc18e29df8ffa898ccf4b057a
 Base main commit: dc69025e9ae512a9524194c2177c3a52cbd9df14
 Compiler: unchanged repository lock v4.36.0-rc2; Mathlib 9d581dfff2e41de989072ea63abf3daf69311520.
 
-Status: 32 of 42 numbered results match certified Lean statements. A historical aggregate checkpoint passed; the complete manuscript and its final aggregate source-only replay remain open. Count manuscript results separately from helper declarations; no additional axioms, admitted proofs, or native-decide trust extensions.
+Status: 33 of 42 numbered results match certified Lean statements. A historical aggregate checkpoint passed; the complete manuscript and its final aggregate source-only replay remain open. Count manuscript results separately from helper declarations; no additional axioms, admitted proofs, or native-decide trust extensions.
 
 | v6 result | Existing dependency or new work | Remaining gate |
 |---|---|---|
@@ -512,3 +512,7 @@ Integrated three exact blobs. [§10.1 ambient physical oracle](https://github.co
 The [§10.1 kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47700775494/artifacts/16009727761) at `3ba86f307aab95a4e4fb44058d0cbcbd8e1c96e1` (artifact SHA-256 `eba7cd8e5225271807e5316273db564737d56d50b33220f822326bbaee65677f`) covers uniform binary-linear secrets, their literal phase oracle and restriction to the task subspace, normalized completeness and optimality over coherent protocols, and the exact ambient law price in bits including zero failure. This matches all three displayed conclusions in frozen pp. 49–50. Integrated exact replayed source. **32/42 manuscript sign-offs; final full-manuscript replay remains open.**
 
 The [§5.8 original-register simulator receipt](https://github.com/d3lefts/d3lefts/actions/runs/47699140847/artifacts/16008893833) at `730dc2af1601b668dec227a3482d464ffc752141` verifies MSE, actual observation dependence and the pointwise read bound. This is not full §5.8 sign-off because the no-query sector and exact label cap must be covered together. Frozen manuscript, compiler pin, and shared selector unchanged.
+
+### Recovered exact Lane B §9.1
+
+Audited frozen source-export pp. 47–48 against the typed `tensorCompositionClaim`. Lane B’s [source-only kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47613124298/artifacts/15976399429) on `c40b086b33ab5ef6085a0be66e6b3d36ed77a962` (artifact SHA-256 `6dfaf6c1fc83b453ff170f4b4528a1669caea47342492594b13e85eed64ed62e`) verifies the full conjunction with only the standard axioms. Ported its four exact audited blobs after checking that the diagnostic import closure does not intersect the intervening shared-branch file changes. **33/42 exact sign-offs.** §9.2 is separate and still open. The shared selector is unchanged.
