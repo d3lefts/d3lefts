@@ -1,0 +1,16 @@
+{
+  "id": "gsp-instrument-coupling",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPInstrumentCoupling"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Instrument.instrument_quotient_iff",
+    "Nightfall.GSP.Instrument.instrument_transcript_preservation",
+    "Nightfall.GSP.PathCoupling.transcript_tv_bound"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
