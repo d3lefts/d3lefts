@@ -282,7 +282,9 @@ theorem root_born_ofEncoding {A : Type} [Fintype A] [Nonempty A] {B : Type}
   induction n with
   | zero=>
     haveI : Unique (Fin 0 → A) := ⟨⟨Fin.elim0⟩,fun f => funext (fun i => Fin.elim0 i)⟩
-    simp [root,ofEncoding,avgReal,Fintype.sum_unique]
+    simp [root,ofEncoding,avgReal]
+    congr 2
+    exact Subsingleton.elim _ _
   | succ n ih=>
     simp only [ofEncoding,root,born_avgDensity]
     simp_rw [ih]
