@@ -4,7 +4,8 @@
   "modules": [
     "GEKeyRate",
     "GEKeyEventTable",
-    "GEKeyJointLaw"
+    "GEKeyJointLaw",
+    "GEKeyAsymptotic"
   ],
   "declarations": [
     "Nightfall.GEv6.FullRank.key_entropy_le_log_card",
@@ -17,6 +18,7 @@
     "Nightfall.GEv6.FullRank.eventCell_total",
     "Nightfall.GEv6.FullRank.event_left_eq_sum_key_law",
     "Nightfall.GEv6.FullRank.event_mismatch_le_key_mismatch",
-    "Nightfall.GEv6.FullRank.positive_rate_joint_key_mismatch"
+    "Nightfall.GEv6.FullRank.positive_rate_joint_key_mismatch",
+    "Nightfall.GEv6.FullRank.no_vanishing_error_with_event_cap"
   ]
 }
