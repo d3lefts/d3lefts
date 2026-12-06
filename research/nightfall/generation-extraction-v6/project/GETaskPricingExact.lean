@@ -55,7 +55,9 @@ theorem maximum_slice_clean_witness (label : A → W × U) (a0 : A)
   have hmR : (0 : ℝ) < (m : ℝ) := by exact_mod_cast hm
   have hp0 : 0 < p := div_pos hmR hn
   have hmN : m ≤ Fintype.card W := task_slice_card_le_space label t
-  have hp1 : p ≤ 1 := (div_le_one hn).2 (by exact_mod_cast hmN)
+  have hp1 : p ≤ 1 := (div_le_one hn).2 (by
+    change (m : ℝ) ≤ (Fintype.card W : ℝ)
+    exact_mod_cast hmN)
   have ha0 : 0 ≤ a := hp0.le.trans (le_max_left _ _)
   have ha1 : a ≤ 1 := max_le hp1 (by linarith)
   obtain ⟨u,hu⟩ := max_slice_attains label t
@@ -90,8 +92,9 @@ theorem maximum_slice_clean_witness (label : A → W × U) (a0 : A)
       have h : (m : ℝ) = n := by linarith [(div_eq_iff hn.ne').mp hone]
       change (m : ℝ) = (Fintype.card W : ℝ) at h
       exact_mod_cast h
-    have hfull : S = univ := Finset.eq_univ_of_card (hs.trans hm')
-    have ha : a = 1 := max_eq_left (by rw [hone]; linarith)
+    have hfull : S = univ := Finset.eq_univ_of_card S (hs.trans hm')
+    have hle : 1 - e ≤ p := by linarith [hone]
+    have ha : a = 1 := (max_eq_left hle).trans hone
     let q : W → ℝ := fun _ => n⁻¹
     have hq : ∑ w, q w = 1 := by
       simp only [q,Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
@@ -101,11 +104,12 @@ theorem maximum_slice_clean_witness (label : A → W × U) (a0 : A)
     · simp [q,ha,hone,binaryKL,bernoulliKLSplit]
   · have hc : (univ \ S).Nonempty := by
       apply Finset.card_pos.mp
-      rw [Finset.card_sdiff (Finset.subset_univ S),Finset.card_univ,hs]
-      apply Nat.sub_pos_of_lt
       have h : (m : ℝ) < n := (div_lt_one hn).mp (lt_of_le_of_ne hp1 hone)
       change (m : ℝ) < (Fintype.card W : ℝ) at h
-      exact_mod_cast h
+      have hm' : m < Fintype.card W := by exact_mod_cast h
+      have hsum : (univ \ S).card + S.card = Fintype.card W := by
+        simpa using Finset.card_sdiff_add_card_eq_card (Finset.subset_univ S)
+      omega
     apply finish (taskNoise S a) (task_noise_nonnegative S a ha0 ha1)
       (task_noise_total S a hS hc)
     · rw [task_noise_success_mass S a hS]
