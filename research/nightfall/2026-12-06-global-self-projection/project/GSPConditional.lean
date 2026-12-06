@@ -89,7 +89,8 @@ theorem nested_conditional (z : T → Z) (f : Z → Y) (p : T → ℝ)
   rw [slice_composition]
   by_cases hx : z x=k
   · simp only [hx,if_true,Function.comp_def,hf]
-    field_simp [hy.ne',hpk.ne']
+    have hy' : sliceMass (fun x => f (z x)) p y ≠ 0 := hy.ne'
+    field_simp [hy',hpk.ne']
   · simp [hx]
 
 theorem conditional_label_entropy (z : T → Z) (f : Z → Y) (p : T → ℝ)
@@ -199,7 +200,7 @@ theorem entropy_product (p : (i : I) → X i → ℝ)
       · apply Finset.sum_congr rfl
         intro j hj
         have hji : j≠i := fun h => hi (h ▸ hj)
-        rw [Finset.erase_insert_of_ne hji,Finset.prod_insert (by simp [hi])]
+        rw [Finset.erase_insert_of_ne hji.symm,Finset.prod_insert (by simp [hi])]
         ring
   unfold entropy prodMass
   simp_rw [hlog]
