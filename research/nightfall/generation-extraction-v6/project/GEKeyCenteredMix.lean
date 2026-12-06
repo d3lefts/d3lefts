@@ -36,9 +36,12 @@ theorem trace_pair_center_state (ρ X Y : Sq D) (hh : ρ.IsHermitian) (ht : ρ.t
   have hsR (b : ℂ) (A : Sq D) : tracePair ρ A (b • 1) = b * tracePair ρ A 1 := by
     simpa using hs 1 b A 1
   have h1 : tracePair ρ 1 1 = 1 := by simp [tracePair, ht]
-  simp only [centerAtState, trace_pair_sub_first, trace_pair_sub_second,
-    hsL, hsR, h1, trace_pair_one_left, trace_pair_one_right ρ _ hh]
-  simp [traceMean, ht] <;> ring
+  unfold centerAtState
+  rw [trace_pair_sub_first, trace_pair_sub_second, trace_pair_sub_second,
+    hsR (traceMean ρ Y) X, hsL (traceMean ρ X) Y,
+    hsL (traceMean ρ X) (traceMean ρ Y • 1), hsR (traceMean ρ Y) 1,
+    trace_pair_one_right ρ X hh, trace_pair_one_left ρ Y, h1]
+  ring
 
 theorem adjoint_mul_self_trace_nonnegative (ρ X : Sq D) (hρ : ρ.PosSemidef) :
     0 ≤ (tracePair ρ X X).re :=
