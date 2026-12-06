@@ -1,0 +1,10 @@
+{
+  "id": "generation-extraction-v6-dot-born-event-only-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyBornEvent"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.born_key_event_statistics"
+  ]
+}
