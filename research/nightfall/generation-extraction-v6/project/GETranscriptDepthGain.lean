@@ -36,9 +36,11 @@ theorem depth_gains_eq_recursive_extraction (obs : I → X → A) :
       change ∀ a, Fits n (next a) at h
       rw [Finset.sum_range_succ']
       simp only [gainAtDepth,extractedInfo]
-      simp_rw [Finset.mul_sum, ← ih _ _ _ (h _)]
+      have hn (a : A) := ih (childWeight (obs i) w Q a) (childRow (obs i) Q a)
+        (next a) (h a)
       rw [Finset.sum_comm]
-      ring
+      simp_rw [← Finset.mul_sum, hn]
+      <;> ring
 
 theorem layerwise_adaptive_information_ledger (obs : I → X → A) (n : ℕ)
     (w : T → ℝ) (Q : T → X → ℝ) (r : ReadTree I A)
