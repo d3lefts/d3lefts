@@ -1,0 +1,4 @@
+fixed-action permutation evaluations: 32640; distinct initial states: 8160
+passive/active exact centralized and local minima, passive strong closure: all 8 register lengths (2..9)
+policy/horizon instances: 416; complete trajectory evaluations: 242816; exact transcript fibers: 20138
+PASS
