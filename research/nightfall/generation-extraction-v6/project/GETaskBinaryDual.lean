@@ -4,7 +4,7 @@ namespace Nightfall.GEv6.TaskPricing
 open Nightfall.StructuralInformation.T2UniformParseval
 noncomputable section
 
-variable {V : Type} [AddCommGroup V] [Module (ZMod 2) V]
+variable {V : Type} [AddCommGroup V] [Module (ZMod 2) V] [Fintype V]
 
 def charBinaryBit (s : AddChar V ℂ) (x : V) : ZMod 2 := by
   classical
