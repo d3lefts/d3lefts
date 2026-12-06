@@ -10,7 +10,7 @@ variable {I J : Type*} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
 
 /-- Separating the leading copy from the tail is a bijection, not just an
 injection. This identifies all operator-space dimensions in the recursion. -/
-def splitSiteEquiv (n : ℕ) : Paired I J (n+1) ≃ (I × J) × Paired I J n where
+def gramSplitSiteEquiv (n : ℕ) : Paired I J (n+1) ≃ (I × J) × Paired I J n where
   toFun := splitSite
   invFun p := (Fin.cases p.1.1 p.2.1, Fin.cases p.1.2 p.2.2)
   left_inv p := by
@@ -31,8 +31,8 @@ def localSiteProduct {D : Type*} {n : ℕ}
 theorem local_left_site_product {n : ℕ}
     (A : Sq I) (B : Sq (Fin n → I)) :
     localLeft (J := Fin (n+1) → J) (localSiteProduct A B) =
-      Matrix.reindex ((splitSiteEquiv (I:=I) (J:=J) n).symm)
-        ((splitSiteEquiv (I:=I) (J:=J) n).symm)
+      Matrix.reindex ((gramSplitSiteEquiv (I:=I) (J:=J) n).symm)
+        ((gramSplitSiteEquiv (I:=I) (J:=J) n).symm)
         ((localLeft (J:=J) A) ⊗ₖ (localLeft (J:=Fin n → J) B)) := by
   ext x y
   have h (u v : Fin (n+1) → J) :
@@ -44,7 +44,7 @@ theorem local_left_site_product {n : ℕ}
       funext k
       exact Fin.cases a (fun t => congrFun b t) k
   simp only [localLeft, localSiteProduct, Matrix.reindex_apply, Equiv.symm_symm,
-    splitSiteEquiv, Equiv.coe_fn_mk, splitSite, Matrix.submatrix_apply,
+    gramSplitSiteEquiv, Equiv.coe_fn_mk, splitSite, Matrix.submatrix_apply,
     Matrix.kronecker_apply, Matrix.one_apply]
   change (A (x.1 0) (y.1 0) * B (fun i => x.1 i.succ) (fun i => y.1 i.succ)) *
       ((1 : Sq (Fin (n+1) → J)) x.2 y.2) = _
@@ -61,8 +61,8 @@ theorem local_left_site_product {n : ℕ}
 theorem local_right_site_product {n : ℕ}
     (A : Sq J) (B : Sq (Fin n → J)) :
     localRight (I := Fin (n+1) → I) (localSiteProduct A B) =
-      Matrix.reindex ((splitSiteEquiv (I:=I) (J:=J) n).symm)
-        ((splitSiteEquiv (I:=I) (J:=J) n).symm)
+      Matrix.reindex ((gramSplitSiteEquiv (I:=I) (J:=J) n).symm)
+        ((gramSplitSiteEquiv (I:=I) (J:=J) n).symm)
         ((localRight (I:=I) A) ⊗ₖ (localRight (I:=Fin n → I) B)) := by
   ext x y
   have h (u v : Fin (n+1) → I) :
@@ -74,7 +74,7 @@ theorem local_right_site_product {n : ℕ}
       funext k
       exact Fin.cases a (fun t => congrFun b t) k
   simp only [localRight, localSiteProduct, Matrix.reindex_apply, Equiv.symm_symm,
-    splitSiteEquiv, Equiv.coe_fn_mk, splitSite, Matrix.submatrix_apply,
+    gramSplitSiteEquiv, Equiv.coe_fn_mk, splitSite, Matrix.submatrix_apply,
     Matrix.kronecker_apply, Matrix.one_apply]
   change ((1 : Sq (Fin (n+1) → I)) x.1 y.1) *
       (A (x.2 0) (y.2 0) * B (fun i => x.2 i.succ) (fun i => y.2 i.succ)) = _
@@ -90,8 +90,8 @@ theorem local_right_site_product {n : ℕ}
 
 theorem tensor_copies_succ_reindex (ρ : Sq (I × J)) (n : ℕ) :
     tensorCopies ρ (n+1) =
-      Matrix.reindex ((splitSiteEquiv (I:=I) (J:=J) n).symm)
-        ((splitSiteEquiv (I:=I) (J:=J) n).symm) (ρ ⊗ₖ tensorCopies ρ n) := by
+      Matrix.reindex ((gramSplitSiteEquiv (I:=I) (J:=J) n).symm)
+        ((gramSplitSiteEquiv (I:=I) (J:=J) n).symm) (ρ ⊗ₖ tensorCopies ρ n) := by
   rfl
 
 /-- The actual trace cross-matrix of simple products is the Kronecker

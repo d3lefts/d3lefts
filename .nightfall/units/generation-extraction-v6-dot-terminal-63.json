@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-dot-terminal-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyEndpoint63"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.physical_all_copy_centered_covariance",
+    "Nightfall.GEv6.FullRank.full_rank_positive_rate_key_error_floor",
+    "Nightfall.GEv6.FullRank.full_rank_no_vanishing_key_error"
+  ]
+}
