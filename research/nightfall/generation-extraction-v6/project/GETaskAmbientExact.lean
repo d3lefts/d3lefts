@@ -8,7 +8,7 @@ open Nightfall.GEv6.SliceCircuit
 noncomputable section
 variable {W U V A : Type} [Fintype W] [Fintype U] [Fintype V] [Fintype A]
 variable [DecidableEq W] [DecidableEq U] [DecidableEq V] [DecidableEq A]
-variable [AddCommGroup W] [AddCommGroup U] [AddCommGroup V]
+variable [AddCommGroup W] [AddCommGroup U] [AddCommGroup V] [Module (ZMod 2) V]
 
 def relabelCenter (e : (W × U) ≃+ V) (P : W × (W × U) → ℝ) : W × V → ℝ :=
   fun v => P (v.1,e.symm v.2)
@@ -61,8 +61,10 @@ theorem relabel_center_success (e : (W × U) ≃+ V) (label : A → V) (n : ℕ)
       ext <;> simp
     rw [← hh, ← mapped_query_ball_eq e label n]
     simp
-  simp only [F,eventPart,relabelCenter]
-  rw [h]
+  by_cases he : e (v.1,0) + v.2 ∈ ambientQueryBall label n
+  · simp [F,eventPart,relabelCenter,he,h.mp he]
+  · have hr : v.1 ∉ coveredTargets (fun a => e.symm (label a)) n (e.symm v.2) := fun hx => he (h.mpr hx)
+    simp [F,eventPart,relabelCenter,he,hr]
 
 theorem relabel_center_feasible_iff (e : (W × U) ≃+ V) (label : A → V)
     (n : ℕ) (eps : ℝ) (P : W × (W × U) → ℝ) :

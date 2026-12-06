@@ -2,11 +2,14 @@
   "id": "ge-v6-dot-task-transport-101",
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
-    "GETaskAmbientExact"
+    "GETaskLargestAmbient"
   ],
   "declarations": [
+    "Nightfall.GEv6.task_subspace_has_additive_split",
+    "Nightfall.GEv6.mapped_query_ball_eq",
     "Nightfall.GEv6.TaskPricing.ambient_robust_task_price_exact",
-    "Nightfall.GEv6.TaskPricing.relabel_center_success",
-    "Nightfall.GEv6.TaskPricing.relabel_center_price"
+    "Nightfall.GEv6.TaskPricing.actual_largest_slice_eq",
+    "Nightfall.GEv6.TaskPricing.first_principles_ambient_task_price",
+    "Nightfall.GEv6.TaskPricing.first_principles_ambient_zero_failure"
   ]
 }
