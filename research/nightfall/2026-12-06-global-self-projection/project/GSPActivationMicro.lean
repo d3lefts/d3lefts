@@ -211,6 +211,140 @@ theorem micro_guessing_attained (n τ B : ℕ) (hn : 0<n) (hτ : 1≤τ) :
         simp [history_mass,hz]
     rw [he,←Finset.sum_mul,slice_mass_total,uniform_total,one_mul]
 
+/-- The microscopic prior is uniform: each microscopic vector has
+exactly eight completions by the three binary plant registers. -/
+theorem micro_prior_fiber_card (x : I → F) :
+    fiberCard (State.x : State I → (I → F)) x = 8 := by
+  classical
+  rw [fiberCard_eq_natCard]
+  let e : (F × F × F) ≃ {s : State I // s.x = x} :=
+    { toFun := fun p => ⟨⟨p.1,p.2.1,p.2.2,x⟩,rfl⟩
+      invFun := fun s => (s.val.c,s.val.a,s.val.b)
+      left_inv := by rintro ⟨c,a,b⟩; rfl
+      right_inv := by
+        intro s
+        apply Subtype.ext
+        apply State.ext
+        · rfl
+        · rfl
+        · rfl
+        · exact s.property.symm }
+  rw [←Nat.card_congr e,Nat.card_eq_fintype_card]
+  norm_num [Fintype.card_prod,ZMod.card]
+
+theorem micro_prior_uniform :
+    sliceMass (State.x : State I → (I → F)) (uniform (State I)) =
+      uniform (I → F) := by
+  classical
+  funext x
+  rw [history_mass,micro_prior_fiber_card,state_card,Nat.cast_pow,pow_add]
+  unfold uniform
+  rw [Fintype.card_fun,ZMod.card,Nat.cast_pow]
+  push_cast
+  have hn : (2:ℝ)^Fintype.card I ≠ 0 := by positivity
+  norm_num
+  field_simp [hn]
+
+theorem micro_prior_entropy :
+    entropy (sliceMass (State.x : State I → (I → F)) (uniform (State I))) =
+      (Fintype.card I:ℝ)*Real.log 2 := by
+  rw [micro_prior_uniform,uniform_entropy,Fintype.card_fun,ZMod.card,
+    Nat.cast_pow,Real.log_pow]
+  norm_num
+
+/-- Number of distinct useful activated coordinates as a function of
+the observed history alone, using any feasible history representative. -/
+def usefulAt (σ : I ≃ I) (head : I) (π : List F → Action)
+    (τ : ℕ) (y : Fin (τ+1) → F) : ℕ :=
+  (useful σ head (recordedAction σ head π
+    (representativeGuess (history σ head π τ) y)) τ).card
+
+/-- The count is invariant under the representative chosen inside
+the history fiber: the policy forces identical actions on it. -/
+theorem usefulAt_history (σ : I ≃ I) (head : I)
+    (π : List F → Action) (τ : ℕ) (z : State I) :
+    usefulAt σ head π τ (history σ head π τ z) =
+      (useful σ head (recordedAction σ head π z) τ).card := by
+  classical
+  let h := history σ head π τ
+  have he := representativeGuess_correct h (h z) (fiberCard_pos h z)
+  have ha := (history_eq_iff σ head π τ _ _).mp he
+  unfold usefulAt useful
+  congr 1
+  congr 1
+  apply Finset.filter_congr
+  intro t ht
+  have ht' : t ≤ τ := by
+    have := Finset.mem_range.mp ht
+    omega
+  rw [causal_actions_congr σ head π _ _ τ ha t ht']
+
+/-- Theorem 8.3: actual microscopic mutual information, expressed as
+prior entropy minus the averaged posterior entropy. Logs are natural;
+division by log 2 converts this identity to bits. -/
+theorem passive_information_average (σ : I ≃ I) (head : I)
+    (π : List F → Action) (τ : ℕ) (hτ : 1≤τ)
+    (hg : ∀ s : State I,∀ t<τ,(recordedAction σ head π s t).g=0) :
+    entropy (sliceMass (State.x : State I → (I → F)) (uniform (State I))) -
+      (∑ y,sliceMass (history σ head π τ) (uniform (State I)) y *
+        entropy (sliceMass State.x (conditionalMass (history σ head π τ)
+          (uniform (State I)) y))) =
+    (∑ y,sliceMass (history σ head π τ) (uniform (State I)) y *
+      (usefulAt σ head π τ y:ℝ))*Real.log 2 := by
+  classical
+  let h := history σ head π τ
+  let w := sliceMass h (uniform (State I))
+  let L : ℝ := Fintype.card I
+  let d := usefulAt σ head π τ
+  have hw : ∑ y,w y=1 := (slice_mass_total h _).trans (uniform_total _)
+  have he : ∀ y,w y*entropy (sliceMass State.x
+      (conditionalMass h (uniform (State I)) y)) =
+      w y*(L*Real.log 2)-w y*(d y:ℝ)*Real.log 2 := by
+    intro y
+    by_cases hy : 0<fiberCard h y
+    · let z := representativeGuess h y
+      have hz : h z=y := representativeGuess_correct h y hy
+      have hp := passive_micro_entropy σ head π τ hτ z (hg z)
+      change entropy (sliceMass State.x
+        (conditionalMass h (uniform (State I)) (h z))) = _ at hp
+      rw [hz] at hp
+      have hd : d y=(useful σ head (recordedAction σ head π z) τ).card := rfl
+      have hc := Finset.card_le_univ (useful σ head (recordedAction σ head π z) τ)
+      rw [hp,Nat.cast_sub hc,hd]
+      dsimp [L]
+      ring
+    · have hz : fiberCard h y=0 := by omega
+      have hwz : w y=0 := by simp [w,history_mass,hz]
+      simp [hwz]
+  rw [micro_prior_entropy]
+  change L*Real.log 2 - (∑ y,w y*entropy (sliceMass State.x
+    (conditionalMass h (uniform (State I)) y))) =
+      (∑ y,w y*(d y:ℝ))*Real.log 2
+  simp_rw [he]
+  rw [Finset.sum_sub_distrib,←Finset.sum_mul,hw,one_mul,←Finset.sum_mul]
+  ring
+
+/-- Conditioning on any independent finite policy seed preserves the
+identity by averaging the fixed-policy identities with its mass.
+The plant prior remains the same uniform law for every seed. -/
+theorem passive_seed_information_average {R : Type} [Fintype R]
+    (σ : I ≃ I) (head : I) (π : R → List F → Action)
+    (τ : ℕ) (hτ : 1≤τ) (p : R → ℝ)
+    (hg : ∀ r (s : State I),∀ t<τ,(recordedAction σ head (π r) s t).g=0) :
+    (∑ r,p r*(entropy (sliceMass (State.x : State I → (I → F))
+      (uniform (State I))) -
+      ∑ y,sliceMass (history σ head (π r) τ) (uniform (State I)) y *
+        entropy (sliceMass State.x (conditionalMass (history σ head (π r) τ)
+          (uniform (State I)) y)))) =
+    (∑ r,p r*(∑ y,sliceMass (history σ head (π r) τ) (uniform (State I)) y *
+      (usefulAt σ head (π r) τ y:ℝ)))*Real.log 2 := by
+  classical
+  rw [Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro r hr
+  rw [passive_information_average σ head (π r) τ hτ (hg r)]
+  ring
+
 end
 
 end Nightfall.GSP.Activation
