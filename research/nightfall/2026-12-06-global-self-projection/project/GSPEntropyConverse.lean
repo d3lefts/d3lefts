@@ -28,8 +28,7 @@ theorem relative_entropy_nonnegative (p q : T → ℝ)
       have hratio : p x/q x=(q x/p x)⁻¹ := by field_simp
       rw [hratio,Real.log_inv]
       have he : p x*(q x/p x-1)=q x-p x := by
-        field_simp [hz]
-        ring
+        field_simp [hz] <;> ring
       rw [he] at hmul
       linarith
   have h := Finset.sum_le_sum (fun x (_ : x∈Finset.univ) => hpoint x)
@@ -42,7 +41,7 @@ section Subadditivity
 variable {I : Type} [Fintype I] [DecidableEq I]
 variable {X : I → Type} [∀ i,Fintype (X i)] [∀ i,DecidableEq (X i)]
 
-def marginal (p : Plant X → ℝ) (i : I) : X i → ℝ :=
+noncomputable def marginal (p : Plant X → ℝ) (i : I) : X i → ℝ :=
   sliceMass (fun x : Plant X => x i) p
 
 /-- Entropy subadditivity for arbitrary finite heterogeneous tuples.
@@ -52,7 +51,7 @@ theorem entropy_subadditivity (p : Plant X → ℝ)
     entropy p≤∑ i,entropy (marginal p i) := by
   classical
   let q := prodMass (marginal p)
-  have hm0 : ∀ i a,0≤marginal p i a := fun i => slice_nonneg _ _ hp
+  have hm0 : ∀ i a,0 ≤ marginal p i a := fun i => slice_nonneg _ _ hp
   have hm1 : ∀ i,∑ a,marginal p i a=1 := fun i => (slice_mass_total _ _).trans hp1
   have hq0 : ∀ x,0≤q x := fun x => Finset.prod_nonneg (fun i _ => hm0 i (x i))
   have hq1 : ∑ x,q x=1 := by
@@ -104,13 +103,13 @@ theorem fano_term_entropy (q : ℕ) (hq : 2≤q) (e : ℝ)
   let z : Fin q := ⟨0,by omega⟩
   let n : ℝ := (q-1:ℕ)
   have hn : 0<n := by dsimp [n]; exact_mod_cast (show 0<q-1 by omega)
-  have hsum : (∑ i : Fin q,negMulLog (if i.val=0 then 1-e else e/n)) =
-      negMulLog (1-e)+n*negMulLog (e/n) := by
+  have hsum : (∑ i : Fin q,Real.negMulLog (if i.val=0 then 1-e else e/n)) =
+      Real.negMulLog (1-e)+n*Real.negMulLog (e/n) := by
     rw [←Finset.add_sum_erase Finset.univ (fun i : Fin q =>
-      negMulLog (if i.val=0 then 1-e else e/n)) (Finset.mem_univ z)]
+      Real.negMulLog (if i.val=0 then 1-e else e/n)) (Finset.mem_univ z)]
     have hrest : (∑ i∈(Finset.univ : Finset (Fin q)).erase z,
-      negMulLog (if i.val=0 then 1-e else e/n)) =
-      (∑ _i∈(Finset.univ : Finset (Fin q)).erase z,negMulLog (e/n)) := by
+      Real.negMulLog (if i.val=0 then 1-e else e/n)) =
+      (∑ _i∈(Finset.univ : Finset (Fin q)).erase z,Real.negMulLog (e/n)) := by
       apply Finset.sum_congr rfl
       intro i hi
       have hn' : i.val≠0 := by
@@ -120,7 +119,7 @@ theorem fano_term_entropy (q : ℕ) (hq : 2≤q) (e : ℝ)
     rw [hrest,Finset.sum_const,nsmul_eq_mul]
     simp [z,n]
   unfold fanoTerm binaryEntropy entropy
-  change _=(∑ i : Fin q,negMulLog (if i.val=0 then 1-e else e/n))
+  change _=(∑ i : Fin q,Real.negMulLog (if i.val=0 then 1-e else e/n))
   rw [hsum]
   by_cases hz : e=0
   · simp [hz]
@@ -161,7 +160,7 @@ theorem fano_uniform_error (q : ℕ) (hq : 2≤q) :
   have hn : 0<((q-1:ℕ):ℝ) := by exact_mod_cast (show 0<q-1 by omega)
   rw [fano_term_entropy q hq _ (by
     have h := inv_le_one_of_one_le₀ (show (1:ℝ)≤q by exact_mod_cast (show 1≤q by omega))
-    linarith) (by positivity)]
+    linarith) (sub_le_self _ (inv_nonneg.mpr hq0.le))]
   have he : (fun i : Fin q => if i.val=0 then 1-(1-(q:ℝ)⁻¹)
     else (1-(q:ℝ)⁻¹)/(q-1:ℕ))=uniform (Fin q) := by
     funext i
@@ -169,8 +168,11 @@ theorem fano_uniform_error (q : ℕ) (hq : 2≤q) :
     · simp [hi,uniform]
     · simp [hi,uniform]
       rw [Nat.cast_sub (by omega : 1≤q)]
-      field_simp [hq0.ne',hn.ne']
-      ring
+      have hn' : (q:ℝ)-1 ≠ 0 := by
+        rw [← Nat.cast_one (R := ℝ), ← Nat.cast_sub (by omega : 1≤q)]
+        exact hn.ne'
+      field_simp [hq0.ne',hn'] <;> ring
+  letI : Nonempty (Fin q) := ⟨⟨0,by omega⟩⟩
   rw [he,uniform_entropy]
   simp
 
@@ -180,7 +182,7 @@ theorem fano_monotone_before_uniform (q : ℕ) (hq : 2≤q)
     (a b : ℝ) (ha : 0≤a) (hab : a≤b) (hb : b≤1-(q:ℝ)⁻¹) :
     fanoTerm q a≤fanoTerm q b := by
   let c := 1-(q:ℝ)⁻¹
-  have hc1 : c≤1 := by dsimp [c]; positivity
+  have hc1 : c≤1 := sub_le_self _ (inv_nonneg.mpr (Nat.cast_nonneg q))
   have hc0 : a≤c := hab.trans hb
   by_cases he : a=c
   · have hb' : b=a := by linarith

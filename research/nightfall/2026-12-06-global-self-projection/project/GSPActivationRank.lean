@@ -31,7 +31,13 @@ theorem plantFrom_vector (s : State I) :
 def dot (r : Coords I) : Coords I →ₗ[F] F where
   toFun v := ∑ j,r j*v j
   map_add' := by intro x y; simp [mul_add,Finset.sum_add_distrib]
-  map_smul' := by intro a x; simp [Finset.mul_sum, mul_left_comm]
+  map_smul' := by
+    intro a x
+    change (∑ j, r j * (a * x j)) = a * ∑ j, r j * x j
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
 
 /-- This is D_h itself, not a symbolic rank parameter. -/
 def Dmap (σ : I ≃ I) (head : I) (m : ℕ → Action) (τ : ℕ) :
@@ -145,8 +151,18 @@ noncomputable def branchKernelEquiv (D : Coords I →ₗ[F] (Fin τ → F)) :
     cases j with
     | inl b => rfl
     | inr i => exact (congrFun v.property i).symm
-  map_add' := by intro a b; apply Subtype.ext; apply Subtype.ext; rfl
-  map_smul' := by intro c a; apply Subtype.ext; apply Subtype.ext; rfl
+  map_add' := by
+    intro a b
+    apply Subtype.ext
+    apply Subtype.ext
+    change branchEmbed (a.val+b.val)=branchEmbed a.val+branchEmbed b.val
+    exact map_add _ _ _
+  map_smul' := by
+    intro c a
+    apply Subtype.ext
+    apply Subtype.ext
+    change branchEmbed (c • a.val)=c • branchEmbed a.val
+    exact map_smul _ _ _
 
 theorem coordinate_dim : Module.finrank F (Coords I)=Fintype.card I+2 := by
   rw [Module.finrank_fintype_fun_eq_card,Fintype.card_sum,Fintype.card_bool]
@@ -192,7 +208,7 @@ theorem dot_linear_row (v : Coords I) :
   intro j hj
   ring
 
-def rowMatrixRank (σ : I ≃ I) (head : I) (m : ℕ → Action) (τ : ℕ) : ℕ :=
+noncomputable def rowMatrixRank (σ : I ≃ I) (head : I) (m : ℕ → Action) (τ : ℕ) : ℕ :=
   Module.finrank F (LinearMap.range (Dmap σ head m τ))
 
 /-- Rank upper bound by the explicit charged-generator span. The map
@@ -223,7 +239,7 @@ theorem rank_le_generators (σ : I ≃ I) (head : I) (m : ℕ → Action) (τ : 
   have hr : Module.finrank F (LinearMap.range E)≤G.card := by
     have h := Submodule.finrank_le (LinearMap.range E)
     simpa [Module.finrank_fintype_fun_eq_card] using h
-  unfold rowMatrixRank
+  change Module.finrank F (LinearMap.range (Dmap σ head m τ)) ≤ G.card
   omega
 
 theorem rank_budget (σ : I ≃ I) (head : I) (m : ℕ → Action) (τ B : ℕ)
@@ -245,7 +261,7 @@ theorem field_space_card {V : Type} [AddCommGroup V] [Module F V]
     [FiniteDimensional F V] : Nat.card V=2^Module.finrank F V := by
   classical
   let e := (Module.finBasis F V).equivFun
-  rw [Nat.card_congr e,Nat.card_eq_fintype_card,Fintype.card_fun,ZMod.card,Fintype.card_fin]
+  rw [Nat.card_congr e.toEquiv,Nat.card_eq_fintype_card,Fintype.card_fun,ZMod.card,Fintype.card_fin]
 
 /-- Cardinality of the actual full posterior support, for any causal
 policy and any feasible reference state. Exact rank-nullity gives
@@ -265,9 +281,15 @@ noncomputable def linearFiberEquiv {V W : Type} [AddCommGroup V] [Module F V]
     [AddCommGroup W] [Module F W] (f : V →ₗ[F] W) (z : V) :
     LinearMap.ker f ≃ {x : V // f x=f z} where
   toFun k := ⟨z+k.val,by rw [map_add,k.property,add_zero]⟩
-  invFun x := ⟨x.val-z,by rw [map_sub,x.property,sub_self]⟩
-  left_inv k := by apply Subtype.ext; abel
-  right_inv x := by apply Subtype.ext; abel
+  invFun x := ⟨x.val-z,by change f (x.val-z)=0; rw [map_sub,x.property,sub_self]⟩
+  left_inv k := by
+    apply Subtype.ext
+    change z+k.val-z=k.val
+    abel
+  right_inv x := by
+    apply Subtype.ext
+    change z+(x.val-z)=x.val
+    abel
 
 /-- The two remaining posterior multiplicities in Theorem 8.4.
 Microscopic labels are an affine translate of the image of kernelMicro;

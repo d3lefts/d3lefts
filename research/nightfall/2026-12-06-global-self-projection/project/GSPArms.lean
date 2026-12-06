@@ -54,7 +54,7 @@ theorem law_nonneg (p0 pA pB : ℝ) (h0 : 0≤p0) (hA : 0≤pA) (hB : 0≤pB) :
   split_ifs <;> linarith
 
 theorem law_entropy (p0 pA pB : ℝ) :
-    entropy (law p0 pA pB)=negMulLog p0+negMulLog pA+negMulLog pB := by
+    entropy (law p0 pA pB)=Real.negMulLog p0+Real.negMulLog pA+Real.negMulLog pB := by
   unfold entropy
   rw [sum_four,law_origin,law_a,law_b,law_corner,Real.negMulLog_zero,add_zero]
 
@@ -133,7 +133,7 @@ theorem arm_wyner (p0 pA pB : ℝ) (h0 : 0≤p0) (h0' : p0<1)
           rw [law_corner] at he
           exact (lt_irrefl 0) he
         rw [arm_row_entropy _ (G.Q_allowed t) (G.Q_total t) hz]
-    have hJ := (fano_concave 2).le_map_sum (s := Finset.univ)
+    have hJ := (fano_concave 2).le_map_sum (t := Finset.univ) (p := fun t => G.Q t origin)
       (fun t _ => G.w_nonneg t) G.w_total
       (fun t _ => show G.Q t origin∈Set.Icc (0:ℝ) 1 from
         ⟨G.Q_nonneg t origin,mass_le_one _ (G.Q_nonneg t) (G.Q_total t) origin⟩)
@@ -223,7 +223,7 @@ theorem zero_product_arm_value (s : ℝ) (hs : 0<s) (hs' : s<1) :
     field_simp [hd.ne']
     ring
   calc
-    _ = ((1+s)/2)*(1-p0)*(negMulLog s+negMulLog (1-s)) := by ring
+    _ = ((1+s)/2)*(1-p0)*(Real.negMulLog s+Real.negMulLog (1-s)) := by ring
     _ = _ := by rw [hm]; ring
 
 end Nightfall.GSP.Arms
