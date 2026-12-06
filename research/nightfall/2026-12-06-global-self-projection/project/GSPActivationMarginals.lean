@@ -51,13 +51,13 @@ theorem sum_jointFiber_card (h : S → H) (f : S → T) (y : H) :
   classical
   have he (t : T) : (jointFiberSet h f y t).card=
       ∑ s : S,if h s=y ∧ f s=t then 1 else 0 := by
-    simp [jointFiberSet,Finset.card_filter]
+    rw [jointFiberSet,Finset.card_filter]
   simp_rw [he]
   rw [Finset.sum_comm]
   have he' (s : S) : (∑ t : T,if h s=y ∧ f s=t then (1:ℕ) else 0)=
       if h s=y then 1 else 0 := by by_cases hs : h s=y <;> simp [hs]
   simp_rw [he']
-  simp [fiberCard,fiberSet,Finset.card_filter]
+  rw [fiberCard,fiberSet,Finset.card_filter]
 
 /-- Constant nonzero multiplicity of a projection fiber proves
 uniformity of the projected posterior and its exact support entropy. -/
@@ -104,8 +104,7 @@ theorem entropy_on_uniform_support (S : Finset T) (hS : 0< S.card) :
   unfold Real.negMulLog
   rw [Real.log_inv]
   have hn : (S.card:ℝ)≠0 := by positivity
-  field_simp [hn]
-  ring
+  field_simp [hn] <;> ring
 
 def targetSuccess (h : S → H) (f : S → T) (guess : H → T) : ℝ :=
   ∑ s,uniform S s*(if f s=guess (h s) then 1 else 0)
@@ -125,15 +124,10 @@ theorem target_success_disintegrate (h : S → H) (f : S → T) (guess : H → T
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro s hs
-  by_cases he : f s=guess (h s)
-  · rw [if_pos he,mul_one]
-    simp [he]
-  · rw [if_neg he,mul_zero]
-    apply Finset.sum_eq_zero
-    intro y hy
-    by_cases hy' : h s=y
-    · subst y; simp [he]
-    · simp [hy']
+  rw [Finset.sum_eq_single (h s)]
+  · simp [mul_ite]
+  · intro y hy hne; simp [Ne.symm hne]
+  · simp
 
 end JointFiber
 
@@ -210,12 +204,17 @@ theorem causal_branch_card (σ : I ≃ I) (head : I) (π : List F → Action)
       left_inv := by
         intro s
         apply Subtype.ext
-        exact congrArg Subtype.val (e.left_inv _)
+        let u : {s : State I // ∀ t≤τ,(policyTraj σ head π s t).1.c=
+          (policyTraj σ head π z t).1.c} :=
+          ⟨s.val,(history_eq_iff _ _ _ _ _ _).mp s.property.1⟩
+        change (e.symm (e u)).val=u.val
+        exact congrArg Subtype.val (e.symm_apply_apply u)
       right_inv := by
         intro w
         apply Subtype.ext
         exact e.right_inv w.val }
   rw [Nat.card_congr f,branch_fiber_card]
+  rfl
 
 /-- Theorem 8.4 microscopic marginal is uniform on the actual affine
 projection, with the exact rank exponent L+r_b-r. -/
@@ -298,13 +297,17 @@ theorem full_information_average (σ : I ≃ I) (head : I)
         exact representativeGuess_correct h (h z) (fiberCard_pos h z)
       have hD : Dmap σ head (recordedAction σ head π (representativeGuess h (h z))) τ=
         Dmap σ head (recordedAction σ head π z) τ := by
-        ext v t
-        unfold Dmap Drow
-        congr 1
+        apply LinearMap.ext
+        intro v
+        funext t
+        change dot (Drow σ head (recordedAction σ head π (representativeGuess h (h z))) t.val) v =
+          dot (Drow σ head (recordedAction σ head π z) t.val) v
+        apply congrArg (fun r : Coords I => dot r v)
         funext j
         cases j with
         | inl b => cases b <;> simp [hact _ (by have := t.isLt; omega)]
         | inr i =>
+          simp only [Drow]
           apply Finset.sum_congr rfl
           intro l hl
           rw [hact t.val (by have := t.isLt; omega),hact l (by
