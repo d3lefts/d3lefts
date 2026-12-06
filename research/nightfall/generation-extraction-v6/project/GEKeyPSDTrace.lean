@@ -29,7 +29,7 @@ theorem trace_pair_psd_cauchy (ρ A B : Sq I) (hρ : ρ.PosSemidef) :
     change (Y * ρ * X.conjTranspose).trace = (ρ * (X.conjTranspose * Y)).trace
     calc
       _ = (ρ * X.conjTranspose * Y).trace :=
-        Matrix.trace_mul_cycle ρ X.conjTranspose Y
+        (Matrix.trace_mul_cycle ρ X.conjTranspose Y).symm
       _ = _ := by rw [mul_assoc]
   rw [eq,eq,eq] at h
   simpa only [RCLike.re_eq_complex_re] using h
