@@ -1,4 +1,4 @@
-import GSPAffineInformation
+import GSPExamples
 import GSPRefinement
 import GSPFeedback
 import GSPScalar
