@@ -25,6 +25,13 @@ theorem field_card_gt_one : 1 < Fintype.card K := by
   simp at hc
   omega
 
+/-- Use precisely the same generic dual basis as the proved dual_card
+theorem, outside dependent local instance synthesis. -/
+noncomputable def finiteDualAlphabet {Y : Type} [AddCommGroup Y] [Module K Y]
+    [FiniteDimensional K Y] : Fintype (Y →ₗ[K] K) :=
+  Fintype.ofEquiv (Fin (Module.finrank K Y) → K)
+    (Module.finBasis K Y).dualBasis.equivFun.symm.toEquiv
+
 theorem strong_widths_iff (C : DualTuple K X)
     (M : A → (i j : I) → X j →ₗ[K] X i) (offset : A → Plant X) (b : I → ℕ) :
     StrongWidths C M offset b ↔ ∀ i, Module.finrank K (leastRows C M i) ≤ b i := by
@@ -37,9 +44,7 @@ theorem strong_widths_iff (C : DualTuple K X)
   · intro h
     let Z := fun i => leastRows C M i →ₗ[K] K
     letI : ∀ i,Fintype (Z i) := fun i =>
-      letI : FiniteDimensional K (X i) := inferInstance
-      Fintype.ofEquiv (Fin (Module.finrank K (leastRows C M i)) → K)
-        (Module.finBasis K (↥(leastRows C M i))).dualBasis.equivFun.symm.toEquiv
+      finiteDualAlphabet (K := K) (Y := ↥(leastRows C M i))
     refine ⟨Z,inferInstance,fun i => rowEvalMap (leastRows C M i),
       strong_linear_attainment C M offset,?_⟩
     intro i
