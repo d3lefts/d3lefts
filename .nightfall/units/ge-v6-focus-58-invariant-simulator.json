@@ -1,0 +1,14 @@
+{
+  "id": "ge-v6-focus-58-invariant-simulator",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEActualInvariantSimulator"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Mix.actual_code_sign",
+    "Nightfall.GEv6.Mix.actual_stage1_eq",
+    "Nightfall.GEv6.Mix.actual_decoded_eq",
+    "Nightfall.GEv6.Mix.actual_source_estimate_congr",
+    "Nightfall.GEv6.Mix.invariant_source_simulator"
+  ]
+}
