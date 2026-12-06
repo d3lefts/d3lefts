@@ -33,7 +33,18 @@ theorem entropy_of_injective_support (c : X → Y) (q : X → ℝ)
       intro y _
       simp [Real.negMulLog]
     _ = ∑ x, q x * (-Real.log (sliceMass c q (c x))) :=
-      Extraction.sum_sliceMass_mul c q (fun y => -Real.log (sliceMass c q y))
+      by
+        let F := fun y => -Real.log (sliceMass c q y)
+        change (∑ y, sliceMass c q y * F y) = ∑ x, q x * F (c x)
+        unfold sliceMass
+        simp only [Finset.sum_mul]
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun x _ => ?_
+        rw [Finset.sum_eq_single (c x)]
+        · simp
+        · intro y _ hy
+          rw [if_neg (fun h => hy h.symm), zero_mul]
+        · simp
     _ = entropy q := by
       apply Finset.sum_congr rfl
       intro x _
