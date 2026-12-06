@@ -1,116 +1,63 @@
 # NIGHTFALL / PHASESHIFT
 
-**An open research archive for mathematics, exact computational evidence, and trustworthy AI systems.**
+Independent research in information theory, mathematics, and trustworthy AI systems.
 
-Research directed by **Devin J. Wright** · Human-led, AI-assisted · 2026
+Directed by **Devin J. Wright** · Human-led, AI-assisted
 
-[Research engineering and evaluations](https://d3lefts.github.io/d3lefts/engineering.html) · [Evaluation lab](https://d3lefts.github.io/d3lefts/evals.html) · [DispatchQ-B1 task-design dossier](https://d3lefts.github.io/d3lefts/dispatchq-b1.html) · [Principal mathematical results](https://d3lefts.github.io/d3lefts/mathematical-results.html) · [Research website](https://d3lefts.github.io/d3lefts/) · [Browse research](https://d3lefts.github.io/d3lefts/research.html) · [Independent review](https://d3lefts.github.io/d3lefts/review.html) · [Source and evidence](https://d3lefts.github.io/d3lefts/evidence.html)
+[Research website](https://d3lefts.github.io/d3lefts/) · [Publications](https://zenodo.org/communities/nightfall-research/records) · [Mathematical results](https://d3lefts.github.io/d3lefts/mathematical-results.html) · [Research engineering](https://d3lefts.github.io/d3lefts/engineering.html)
 
 [![Verify research website](https://github.com/d3lefts/d3lefts/actions/workflows/verify-site.yml/badge.svg)](https://github.com/d3lefts/d3lefts/actions/workflows/verify-site.yml)
 
-NIGHTFALL studies mathematical structures and builds reproducible mechanisms for discovering, checking, and explaining results. Every claim should travel with its **statement, assumptions, source, verification method, and limitations**. A computation, a formal proof, an originality assessment, and a competition result are different kinds of evidence.
+## Research
 
-## Published research — Zenodo
+NIGHTFALL investigates how information is generated, represented, observed, and recovered. Its mathematical work spans common information, classical simulation of quantum queries, influence inequalities, adaptive observation, phase retrieval, and tensor-code geometry. Related projects develop exact computational certificates and reliable AI-agent evaluation and authorization.
 
-[**The NIGHTFALL Papers**](https://d3lefts.github.io/d3lefts/publications.html) · [Quadratic Influence Beyond the Boolean Cube (DOI: 10.5281/zenodo.24516569)](https://doi.org/10.5281/zenodo.24516569) · Owner-confirmed preprint, November 24, 2026. Live record and archived bytes not independently verified.
+- [Current flagship corpus](papers/flagship-corpus.json) — canonical research roster.
+- [Research unification](research/nightfall/FLAGSHIP_UNIFICATION_20261202.md) — connections across the manuscripts and the developing Generation and Extraction synthesis.
+- [Paper shelf](papers/README.md) and [publication registry](papers/publications.json) — manuscripts, primary sources, and available publication metadata.
 
-[**Flagship Wyner simulation preprint (DOI: 10.5281/zenodo.24511398)**](https://doi.org/10.5281/zenodo.24511398) · Published November 24, 2026, manuscript v0.7. [NIGHTFALL — Independent Mathematical Research](https://zenodo.org/communities/nightfall-research/records) · [Publication registry](papers/publications.json) · [Archival procedure](papers/zenodo/README.md). Zenodo publication and external human peer review are distinct.
+The flagship roster is not a certification ledger. Consult the evidence for each individual manuscript.
 
-## Scholarly research archive — start here
+## Evidence and reproducibility
 
-For a mathematician or referee, begin with the [**paper shelf**](papers/README.md), then the [**canonical claim catalogue**](research/catalogue/README.md) and its [machine-readable status/dependency registry](research/catalogue/CLAIMS.json). Each paper entry directs you to the **original source**, exact evidence, and specific missing proof gates; it does not copy or promote its theorem.
-
-[Independent referee desk](research/referee/README.md) · [Historical finite evidence and errata](research/archive/README.md) · [Publication/reuse rights](research/REUSE_AND_RIGHTS.md) · [Full research map](research/README.md).
-
-This is a **non-destructive index migration**: the original `research/nightfall/` files, Lean declarations, witness hashes, cited URLs and frozen 40-record/11-passport historical catalogues remain in place. The 15 selected claims in the current catalogue are **not** 15 refereed results or additions to the approved finding list. The [Paper A](papers/exact-recovery/MANUSCRIPT.md), [Paper B](papers/spectral-adaptive-prediction/MANUSCRIPT.md), and [Paper C](papers/specialized-complexity/MANUSCRIPT.md) manuscripts have distinct query models and certification scopes. Their validity, source completeness, independent review and originality remain separately labeled.
-
-## Route 1 / Wyner common-information simulation — scope update, 23 November 2026
-
-The [general-latent Route 1 theorem](https://github.com/d3lefts/d3lefts/pull/970) bounds classical original-coordinate query depth for bounded low-degree acceptance functions on finite correlated input laws by `poly(d, 1/epsilon, 1/delta) * (1 + C_W)`. It is a sufficient simulation theorem, not a classical runtime or full quantum-state simulation result. Quantum acceptance uses the standard polynomial method and requires the matching oracle interface. Credit **David Turturean** ([arXiv:2611.09773](https://arxiv.org/abs/2611.09773)) for the level-integration, third-moment, median/doubling and light-coordinate averaging mechanism; [#317](https://github.com/d3lefts/d3lefts/pull/317) ports it to arbitrary finite product laws, and #970 extends that foundation using latent switching and a conditional-information potential.
-
-**Supporting sharpness proposition, paper level:** the [updated converse and prior-art memo](research/nightfall/structural_information/ROUTE1_CONVERSE_EXACT_FORRELATION_20261121.md#2026-11-23-addendum-worst-case-linear-wyner-dependence-via-hard-law-sparsification) uses Girish–Servedio's query lower bound, Yao/minimax, finite-tree counting and Hoeffding to derive an existential family with fixed-degree, fixed-tolerance classical acceptance-estimation depth Theta(C_W). The user-supplied review of #1182 at head `21aa4e3` identified the entropy limitation and proposed independent-product padding: the revised family has unchanged optimal query depth and C_W, while total entropy and log support size can grow arbitrarily relative to C_W. This establishes worst-case optimal linear dependence on C_W and an unbounded improvement over linear total-entropy bounds on this family, **not** a universal characterization or uniqueness of Wyner's measure. It is a supporting proposition in Route 1, not a separate flagship. External specialist proof review, Lean certification and priority clearance remain open. The [#1150 diagonal transfer](https://github.com/d3lefts/d3lefts/pull/1150) instead demonstrates an unbounded gap between ambient and recoverable-latent **upper bounds**, not an optimal-query lower bound.
-
-Relevant nonuniform-input predecessors include [Girish–Mittal–Nehoran–Raz](https://arxiv.org/abs/2609.35327) (fixed-bias products and slices), [distributional quantum query complexity](https://arxiv.org/abs/2610.06835) (composition and quantum lower bounds), and the older average-case query literature; see the memo for distinctions and references. No change of flagship ranking or originality status is implied by this scope update.
-
-## Active Lean certification environment — 17 November 2026
-
-The active Lean/Mathlib compiler configuration is **Lean 4.36.0-rc2** (exact Mathlib commit `9d581dfff2e41de989072ea63abf3daf69311520`), defined in [the compiler lock](docs/lean-compiler-lock.json), reproduced via the [compiler and certification guide](docs/lean-compiler-settings.md), and checked by the shared [CI installation](.github/actions/setup-nightfall-lean/action.yml). Historical 4.33/4.35 certificate receipts are retained at their original pins, not silently migrated.
-
-Merged [PR #696](https://github.com/d3lefts/d3lefts/pull/696) provides a **103-source selected Q2 Lake build**, four named axiom checks and `lake check` official kernel replay at this exact pin (run [44027853225](https://github.com/d3lefts/d3lefts/actions/runs/44027853225)). Its infinite-product L² limit is **conditional**, not an unconditional infinite-product Q2 theorem; multi-kernel `lake check --paranoid` and independent field-statement review remain separate gates. Current finite unrestricted Q2 coefficient C105.416 has its own original-source certificate. For current verification policy see the [receipt-first CI contract](research/nightfall/CI_CONTRACT.md); the [historical overlay](docs/lean-proof-passport-overlay.json) is archival.
-
-**Expanded shared certificate:** Merged [PR #718](https://github.com/d3lefts/d3lefts/pull/718) subsequently extended the selected Q2 closure to **107 original source modules**; exact [run 44120677824](https://github.com/d3lefts/d3lefts/actions/runs/44120677824) passed `lake build Nightfall`, eight named axiom reports and independent `lake check`. Its infinite-product limit is still conditional. The all-(L^2) source-label extension in #743 has its own pending common-build gate. The merged GF(9) all-length adaptive source certificate (#690) is **not** included in this selected Q2 Lake graph.
-
-## Current research (14 November 2026)
-
-**Start with the active work, not the historical PR queue:**
-
-- **The Right to Act / autonomous assurance:** [assurance research hub](research/nightfall/assurance/README.md) · [exact semantic-fencing theorem and executable audits](research/nightfall/assurance/semantic-fencing-v0.3/README.md) · [real ControlArena IaC Fast benchmark code](research/nightfall/right-to-act-controlarena/live_iac_fast.py). The former Tennessee Eastman plan is a **historical, superseded** benchmark, not the active track. Physical/non-bypass safety remains unproved.
-- **Quadratic influence and observability:** [original-source formalization](research/nightfall/formalization/README.md) · [conditional shifted Q2 107/99 targets](research/nightfall/formalization/q2_shifted/Q2ShiftedConditionalTargets.lean) · [single pinned source certification pipeline](.github/workflows/nightfall-q2-consolidated-lean.yml). The 190/107/99 constants remain **conditional/unclosed**; do not treat passing scalar sublemmas as terminal proofs.
-- **Proof and source custody:** [November 14 PR reconciliation and limits](research/nightfall/assurance/RECONCILIATION_20261114.md) · [research archive and preserved retired workflows](research/archive/README.md) · [live pull-request queue](https://github.com/d3lefts/d3lefts/pulls?q=is%3Apr+is%3Aopen). Earlier dated queue documents are snapshots, not a live status feed.
-
-For new contributors: claim and proof status are determined by exact source, assumptions, and receipts—not by a PR's title, a green generic build, or the date in a folder name.
-
-## Historical research checkpoint — 13 November 2026
-
-The permanent archive and dated finite-evidence catalogues are preserved; recent author-side theorem work has **not** silently upgraded their originality or formalization status. For the full live overlap map, see [active research / integration queue](research/nightfall/ACTIVE_RESEARCH_QUEUE_20261113.md).
-
-- **Quadratic influence (Q2):** an earlier, superseded *analytic* original-law finite-product bound is $\operatorname{Var}(f)^2\le K_2 B^2\max_i I_i(f)$, $K_2=(10+2\sqrt2)^2(1+\sqrt3)^2\approx1228.3563$, in merged [PR #448](https://github.com/d3lefts/d3lefts/pull/448). The fractional/soft ownership route in merged [PR #452](https://github.com/d3lefts/d3lefts/pull/452) is an author-analytic alternative with passing exact tests; independent proof scrutiny and terminal Lean remain open. The matching, Jensen and original-source Lean receipts on `main` have narrower scopes; the statements in this historical paragraph refer to that earlier checkpoint. The later finite-product coefficient is C₂ ≈ 105.41623982; the [current portfolio checkpoint](research/nightfall/2026-11-task-distinction-engineering/DISCOVERY_GRAPH.json) records Paper II replay complete (run 44470008420). Priority and external review remain separate.
-- **Sharp restriction obstruction:** [weighted finite-replica transfer](research/nightfall/2026-11-replica-restriction/README.md) proves on paper a sharp joint variance-retention/maximum-influence tradeoff, with two independent exact-rational checkers and a passing [scoped replay](https://github.com/d3lefts/d3lefts/actions/runs/43515837487). It rules out a particular Boolean-to-categorical proof transfer, **not Q2 itself**. Worldwide historical novelty and external review remain open.
-- **The Convoluted Costs of Knowing:** author-side candidate [oracle-matched task-revelation theorem, merged PR #450](https://github.com/d3lefts/d3lefts/pull/450), [posterior influence bridge, merged PR #449](https://github.com/d3lefts/d3lefts/pull/449), and [editorial dissertation, merged PR #446](https://github.com/d3lefts/d3lefts/pull/446) are distinct research tracks; merging documentation does not confer theorem validity or doctoral acceptance. Keep their models and conditional premises explicit; do not merge the dissertation as a finished doctoral submission.
-
-**Integration discipline:** see the [live open research PRs](https://github.com/d3lefts/d3lefts/pulls?q=is%3Apr+is%3Aopen) for the current count; the dated research queue records the last independently reviewed snapshot. The remaining Q2 source branches overlap modules already merged into `main`. A separate [source custody repair](https://github.com/d3lefts/d3lefts/pull/454) registers exact Lean blobs instead of disabling provenance checks. Never bulk-merge them by PR number. Match exact theorem types, source hashes, compiler pins, and proof dependencies; preserve counterexamples and abandoned routes.
-
-## Start here
-
-| Area | What is available | Where to inspect it |
-| --- | --- | --- |
-| **Product-space influence and fractional certificates** | Certificate Engine v2 candidate and a separate **Lean 4.33.0 kernel-compiled finite-product scalar influence theorem** (PR #317; exponent 5/2, explicit weaker coefficient), alongside earlier **Lean 4.35.0** supporting bridge lemmas with narrower scopes. General measurable/infinite-product and adaptive Hilbert extensions are analytic proof candidates rather than end-to-end Lean results. The unrestricted exponent-two “(2,4)” influence problem remains open. | [Manuscript and checks](research/nightfall/2026-11-certificate-engine/README.md) · [Lean source](research/nightfall/formalization/product_space/) · [Proof-status dossier](https://d3lefts.github.io/d3lefts/product-space-influence.html) |
-| **Cubic leaf-alphabet-free influence (active, restricted)** | Analytic exponent-two bound for cubic interactions with a bounded **top-degree-only** vertex cover; also any number of independent covered blocks, with no leaf count/alphabet/minimum-mass factor. Includes an exact selector sharpness example, a nonadaptive lower bound, and a rank-sensitive Hilbert corollary with a logarithmic overhead. **Not the unrestricted cubic theorem; no external peer review or full Lean receipt.** | [Proof and limits](research/nightfall/2026-11-cubic-leaf-alphabet-free/PROOF_NOTE.md) · [Exact direct-resampling checks](research/nightfall/2026-11-cubic-leaf-alphabet-free/check_leaf_free_exact.py) · [Review PR #335](https://github.com/d3lefts/d3lefts/pull/335) |
-| **Erdős minimum overlap** | Exact finite rational witness and independently replayable arithmetic; mathematical witness identity is distinct from any accepted competition entry. | [Evidence and prior-art status](research/nightfall/projects/erdos/STATUS_AND_PRIOR_ART_20261028.md) |
-| **Sidon and finite-field constructions** | Explicit finite objects, exact checkers, source-dependent theorem candidates, and open proof/novelty audits. | [Curated research index](research/nightfall/README.md) |
-| **Werner-state bounds** | Conditional finite-copy certificate registry and documented source-inequality dependencies. | [Werner atlas](research/nightfall/projects/werner-atlas/README.md) |
-| **AI safety and verification** | SourceBound/authorization research and a publicly available review release; theoretical claims and measured experiments are distinguished. | [Review dossier](research/nightfall/projects/ai-safety-peer-review-2026-10-28/README.md) |
-
-**Historical curated editorial scope (10–11 November 2026; later active status recorded above).** The website includes 40 curated research records, 11 evidence-specific Proof Passports, and five internally approved finite or bounded findings (three in the core index and two in a separately scoped publication note). These are *catalogue and evidence classifications*, **not** a claim that five globally original theorems have received independent peer review. New candidate manuscripts remain outside that approved finding set.
-
-## Read and verify the evidence
-
-- [Current public research library](https://d3lefts.github.io/d3lefts/research.html), [claim-specific limitations](research/nightfall/AUDIT.md), and [publication-scope boundaries](research/nightfall/PUBLICATION_SCOPE.md).
-- [Review protocol](research/nightfall/REVIEW_PROTOCOL.md) explains reproducibility, formalization, attribution, and counterexample reporting.
-- [Public curated evidence release](https://github.com/d3lefts/d3lefts/releases/tag/nightfall-research-2026-10-28) includes the archived checksums and supporting materials. The private historical master archives are **not** public release assets.
-
-### Repository guide
-
-| Path | Purpose |
+| Resource | Purpose |
 | --- | --- |
-| [`docs/`](docs/README.md) | Static research website, accessible interactions, and its development guide |
-| [`papers/`](papers/README.md) | Theorem-first scholarly reading room; one primary-source link per principal mathematical manuscript |
-| [`research/catalogue/`](research/catalogue/README.md) | Selected claim statuses and dependency DAG with automatic editorial validation |
-| [`research/referee/`](research/referee/README.md) | Explicit external proof-review assignments and failure-report format |
-| [`research/archive/`](research/archive/README.md) | Historical finite objects, releases, source custody, errors and adverse experiments |
-| [`research/nightfall/`](research/nightfall/README.md) | **Unmoved original** manuscripts, candidate proofs, certificate packages, research histories, and audits |
-| [`research/nightfall/formalization/`](research/nightfall/formalization/) | Lean proof sources with explicitly scoped theorem statements |
-| [`scripts/`](scripts/) and [`tests/`](tests/) | Exact checkers, CI support, website tests, and adversarial controls |
-| [`.github/workflows/`](.github/workflows/) | Automated checks and reproducibility receipts |
+| [Claim catalogue](research/catalogue/README.md) | Statements, dependencies, evidence and open proof gates |
+| [Lean certification guide](docs/CERTIFY.md) | Canonical manuscript-level verification workflow |
+| [Compiler lock](docs/lean-compiler-lock.json) | Exact Lean and Mathlib versions |
+| [Referee desk](research/referee/README.md) | Independent proof review and counterexample reporting |
+| [Historical archive](research/archive/README.md) | Exact witnesses, receipts, errata and superseded work |
 
-### Reproduce a first check
+New manuscript certification uses the [pinned GitHub Actions workflow](.github/workflows/nightfall-certify.yml): source diagnostics, clean kernel replay, named axiom audits, and separately reviewed manuscript coverage. A candidate proof or green component build is not a full manuscript certificate. Publication, formal verification, independent review, and novelty are distinct.
 
-From the repository root with Python 3 and Node.js:
+## Repository
 
-```bash
-python3 scripts/check_site.py
+| Path | Contents |
+| --- | --- |
+| [`papers/`](papers/) | Manuscripts and publication records |
+| [`research/`](research/README.md) | Research index, original sources and evidence |
+| [`research/nightfall/`](research/nightfall/) | Working research and original proof packages |
+| [`docs/`](docs/README.md) | Research website and verification documentation |
+| [`scripts/`](scripts/) · [`tests/`](tests/) | Exact checkers and regression tests |
+
+Run a documentation and archive smoke check from the repository root:
+
+```sh
 python3 scripts/test_repository_docs.py
 python3 scripts/check_research_archive.py --self-test
 ```
 
-These are documentation/site and **scoped finite-record consistency checks**, not mathematical refereeing. Some browser tests require Chromium and Playwright; specialist research checkers document their own inputs, toolchains, and hashes. For the pinned Lean bridge, see [the formalization directory](research/nightfall/formalization/product_space/) and [contribution guide](CONTRIBUTING.md).
+These checks verify documentation and scoped evidence metadata, not mathematical truth.
 
-## Contribute or report a problem
+## Contributing and citation
 
-Independent replications, attempted counterexamples, missing-source reports, and priority corrections are welcome. Open a [verification report](https://github.com/d3lefts/d3lefts/issues/new/choose), or use [CONTRIBUTING.md](CONTRIBUTING.md) and the repository pull-request template for source-backed changes. Negative results and superseded claims remain part of the record.
+Independent replication, counterexamples, and attribution corrections are welcome. See [Contributing](CONTRIBUTING.md), [repository operating instructions](AGENTS.md), and [citation metadata](CITATION.cff).
 
-This project is **human-directed and substantially AI-assisted**. Specific manuscripts credit earlier authors, imported theorems, AI drafting contributions, and independent reviewers separately. A green CI run or an AI cross-check is not an external peer-review endorsement.
+There is no repository-wide license. Consult the [reuse and rights policy](research/REUSE_AND_RIGHTS.md) before reusing materials.
 
-### Reuse and licensing
+<details>
+<summary>Historical evidence scope</summary>
 
-There is **no repository-wide `LICENSE` file** at this checkpoint. Public visibility alone does not grant a blanket right to reuse source code, figures, manuscripts, or third-party materials. Check individual files and upstream sources, and obtain permission where required. [Citation metadata](CITATION.cff) describes how to credit the archive; it is not a software license.
+The frozen 40 curated records, 11 Proof Passports, and five internally designated finite or bounded findings are historical classifications, not a count of externally refereed theorems. Historical Lean 4.35.0 receipts retain their original source and compiler scope. The [previous README](https://github.com/d3lefts/d3lefts/blob/08595f778f90b753d4bef561e6f18cec3be40d17/README.md) preserves the dated research checkpoints.
+
+</details>
