@@ -1,4 +1,4 @@
-import GSPRelabel
+import GSPArms
 import GSPActivationProbability
 import GSPFeedback
 import GSPScalar
