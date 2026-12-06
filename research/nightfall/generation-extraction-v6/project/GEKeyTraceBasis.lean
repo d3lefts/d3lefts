@@ -77,7 +77,8 @@ theorem faithful_left_coordinates [Nonempty J]
       (∀ i j, tracePair ρ (localLeft (J:=J) (b i)) (localLeft (J:=J) (b j)) =
         if i = j then 1 else 0) := by
   apply faithful_trace_orthonormal_coordinates ρ hρ faithful_left_linear localLeft_injective
-  simp [faithful_left_linear, localLeft, Matrix.one_kronecker_one, tracePair, ht]
+  change tracePair ρ (localLeft (J:=J) 1) (localLeft (J:=J) 1) = 1
+  simp [localLeft, Matrix.one_kronecker_one, tracePair, ht]
 
 theorem faithful_right_coordinates [Nonempty I]
     (ρ : Sq (I × J)) (hρ : ρ.PosDef) (ht : ρ.trace = 1) :
@@ -86,6 +87,7 @@ theorem faithful_right_coordinates [Nonempty I]
       (∀ i j, tracePair ρ (localRight (I:=I) (b i)) (localRight (I:=I) (b j)) =
         if i = j then 1 else 0) := by
   apply faithful_trace_orthonormal_coordinates ρ hρ faithful_right_linear localRight_injective
-  simp [faithful_right_linear, localRight, Matrix.one_kronecker_one, tracePair, ht]
+  change tracePair ρ (localRight (I:=I) 1) (localRight (I:=I) 1) = 1
+  simp [localRight, Matrix.one_kronecker_one, tracePair, ht]
 end
 end Nightfall.GEv6.FullRank
