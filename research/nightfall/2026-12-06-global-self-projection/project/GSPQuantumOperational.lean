@@ -69,6 +69,7 @@ theorem quantum_uniform_image_access {X A : Type} [Fintype X] [Nonempty X]
     intro x _
     by_cases hx : read x=u
     · rw [hx]
+      rfl
     · simp [w,conditionalMass,hx]
   rw [hEq]
   exact herr i
