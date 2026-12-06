@@ -1,4 +1,4 @@
 {
-  "unit": ".nightfall/units/gsp-context-relations.json",
-  "mode": "receipt"
+  "unit": ".nightfall/units/gsp-all-source-diagnostics.json",
+  "mode": "diagnostics"
 }
