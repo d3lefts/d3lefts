@@ -66,7 +66,7 @@ theorem local_basis_experiments (C : DualTuple K X)
     obtain ⟨f,hf,he⟩ := hm
     obtain ⟨l,g,hg,w,rfl⟩ := hf
     exact ⟨l,g,hg,w,by simpa [b',Module.Basis.reindex_apply] using he.symm⟩
-  · let E : X i→ₗ[K] (J→K) := LinearMap.pi (fun j=>(b j).val)
+  · let E : X i →ₗ[K] (Fin (Module.finrank K P) → K) := LinearMap.pi (fun j => (b' j).val)
     have hE : Function.Surjective E := by
       intro v
       let f : P→ₗ[K] K := b'.constr K v
@@ -74,6 +74,7 @@ theorem local_basis_experiments (C : DualTuple K X)
       refine ⟨x,?_⟩
       funext j
       have hh := DFunLike.congr_fun hx (b' j)
+      change (b' j).val x = f (b' j) at hh
       exact hh.trans (b'.constr_basis K v j)
     exact ⟨E,fun _ _=>rfl,hE,uniform_linear_image E hE⟩
 
