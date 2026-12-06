@@ -3,7 +3,7 @@ import GEKeyStateMix
 
 namespace Nightfall.GEv6.FullRank
 open Matrix Filter
-open scoped MatrixOrder ComplexOrder Kronecker
+open scoped MatrixOrder ComplexOrder Kronecker Topology
 noncomputable section
 variable {I J : Type*} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
 
@@ -25,7 +25,7 @@ the one-copy state. No bound uniform in the number of copies is needed. -/
 theorem continuous_tensor_copies_entry
     (n : ℕ) (x y : Paired I J n) :
     Continuous (fun ρ : Sq (I × J) => tensorCopies ρ n x y) := by
-  induction n generalizing x y with
+  induction n with
   | zero => exact continuous_const
   | succ n ih =>
       change Continuous (fun ρ : Sq (I × J) =>
@@ -38,7 +38,7 @@ theorem continuous_tensor_copies_entry
 theorem continuous_tensor_copy_born_moment (n : ℕ)
     (E : Sq (Fin n → I)) (F : Sq (Fin n → J)) :
     Continuous (fun ρ : Sq (I × J) => jointTrace (tensorCopies ρ n) E F) := by
-  unfold jointTrace Matrix.trace Matrix.diag Matrix.mul_apply
+  simp only [jointTrace, Matrix.trace, Matrix.diag, Matrix.mul_apply]
   exact continuous_finset_sum _ (fun x _ =>
     continuous_finset_sum _ (fun y _ =>
       (continuous_tensor_copies_entry n x y).mul continuous_const))
