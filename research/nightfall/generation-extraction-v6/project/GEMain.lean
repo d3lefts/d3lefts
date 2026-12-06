@@ -1,7 +1,9 @@
 import GEFaithfulCorrelation
+import GEFaithfulCorrelationManuscript
 import GEQuadraticSphere
 import GEVanishingKeyEvent
 import GEKeyRate
+import GEKeyEventTable
 import GEOrderFourShadow117
 import GEPauliGHZ
 import GECosetSignInformation
