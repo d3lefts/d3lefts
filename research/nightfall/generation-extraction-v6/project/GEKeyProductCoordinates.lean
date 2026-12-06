@@ -48,8 +48,15 @@ theorem local_left_site_product {n : ℕ}
     Matrix.kronecker_apply, Matrix.one_apply]
   change (A (x.1 0) (y.1 0) * B (fun i => x.1 i.succ) (fun i => y.1 i.succ)) *
       ((1 : Sq (Fin (n+1) → J)) x.2 y.2) = _
-  rw [Matrix.one_apply, h x.2 y.2]
-  split_ifs <;> simp_all <;> ring
+  rw [Matrix.one_apply]
+  by_cases he : x.2 = y.2
+  · obtain ⟨h0, hs⟩ := (h x.2 y.2).mp he
+    simp [he, h0, hs]
+  · by_cases h0 : x.2 0 = y.2 0
+    · have hs : (fun t : Fin n => x.2 t.succ) ≠ (fun t => y.2 t.succ) :=
+        fun hs => he ((h x.2 y.2).mpr ⟨h0,hs⟩)
+      simp [he, h0, hs]
+    · simp [he, h0]
 
 theorem local_right_site_product {n : ℕ}
     (A : Sq J) (B : Sq (Fin n → J)) :
@@ -71,8 +78,15 @@ theorem local_right_site_product {n : ℕ}
     Matrix.kronecker_apply, Matrix.one_apply]
   change ((1 : Sq (Fin (n+1) → I)) x.1 y.1) *
       (A (x.2 0) (y.2 0) * B (fun i => x.2 i.succ) (fun i => y.2 i.succ)) = _
-  rw [Matrix.one_apply, h x.1 y.1]
-  split_ifs <;> simp_all <;> ring
+  rw [Matrix.one_apply]
+  by_cases he : x.1 = y.1
+  · obtain ⟨h0, hs⟩ := (h x.1 y.1).mp he
+    simp [he, h0, hs]
+  · by_cases h0 : x.1 0 = y.1 0
+    · have hs : (fun t : Fin n => x.1 t.succ) ≠ (fun t => y.1 t.succ) :=
+        fun hs => he ((h x.1 y.1).mpr ⟨h0,hs⟩)
+      simp [he, h0, hs]
+    · simp [he, h0]
 
 theorem tensor_copies_succ_reindex (ρ : Sq (I × J)) (n : ℕ) :
     tensorCopies ρ (n+1) =
