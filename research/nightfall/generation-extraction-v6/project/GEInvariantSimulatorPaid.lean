@@ -16,7 +16,7 @@ theorem paid_invariant_read_count (C : Submodule (ZMod 2) (Word n)) (S : Finset 
     (p : Word n → ℝ) (k : ℕ) (y : Word n) :
     (paidInvariantReadSet C S p k y).card ≤
       (actualSourceReadSet (identityCode C) S (identityLaw p) k (includeIdentity y)).card := by
-  rw [← Finset.card_image_of_injective (paidInvariantReadSet C S p k y) Fin.succ_injective]
+  rw [← Finset.card_image_of_injective (paidInvariantReadSet C S p k y) (Fin.succ_injective n)]
   apply Finset.card_le_card
   intro i hi
   obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp hi
