@@ -93,7 +93,10 @@ theorem centered_operator_covariance_le (ρ : Sq (I × J))
       jointTrace ρ X.conjTranspose Y =
           jointTrace ρ (((a : ℂ) • X').conjTranspose) ((b : ℂ) • Y') := by rw [hxa, hyb]
       _ = _ := by
-        simp [Matrix.conjTranspose_smul, joint_trace_smul_left, joint_trace_smul_right, mul_assoc]
+        rw [Matrix.conjTranspose_smul]
+        simp only [Complex.star_def, Complex.conj_ofReal]
+        change jointTrace ρ ((a : ℂ) • X'.conjTranspose) ((b : ℂ) • Y') = _
+        rw [joint_trace_smul_left, joint_trace_smul_right, mul_assoc]
   calc
     ‖jointTrace ρ X.conjTranspose Y‖ =
         a * b * ‖jointTrace ρ X'.conjTranspose Y'‖ := by
