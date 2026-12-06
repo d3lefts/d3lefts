@@ -1,0 +1,3 @@
+# Activation bounds continuation
+
+GSPActivationBounds.lean adds the actual distinct-activated-coordinate set, exact passive support equivalence, an explicit posterior fiber bijection, budget and horizon cardinal bounds, equality for distinct-orbit activation schedules, full-state schedule injectivity, and a spanning family for the exact D_h rows with the intervention-cardinality bound. Candidate proofs are unelaborated. The remaining activation tasks include actual cyclic-index specialization, dimension/rank and uniform probability/entropy integration, all-budget optimality statements, and interface-minimum integration. These are not independent manuscript endpoint receipts. No compiler run, recurring automation, manuscript modification or GE change.
