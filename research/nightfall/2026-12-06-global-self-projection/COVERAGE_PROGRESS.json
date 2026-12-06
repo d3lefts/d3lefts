@@ -1,0 +1,59 @@
+{
+  "schema": "gsp-coverage-progress/v1",
+  "manuscript_sha256": "f375d2dfe601cdf5b10bcc4bf9d550c044faa933e3107e9f77bb72223802d85c",
+  "status": "candidate integration; NOT full manuscript certification",
+  "source_kernel_receipt": {
+    "run": 47699710831,
+    "commit": "ab86b8d5131b593afd7bab925c7909d5e7f7953c",
+    "modules": 41,
+    "declarations": 127
+  },
+  "batches": [
+    {
+      "commit": "3436171a57b1fa8e3c44fcfa95883ff3c9f2c476",
+      "run": 47708381764,
+      "unit": ".nightfall/units/gsp-manuscript-endpoints-b.json",
+      "statement_module": "GSPManuscriptStatementsB",
+      "proof_module": "GSPManuscriptEndpointsB",
+      "scope": "typed candidate propositions",
+      "receipt_status": "passed"
+    },
+    {
+      "commit": "0d58bcc8be81aa3be1e1c83e563a7d3aa9e4bfbf",
+      "run": 47708493866,
+      "unit": ".nightfall/units/gsp-manuscript-endpoints-c.json",
+      "statement_module": "GSPManuscriptStatementsC",
+      "proof_module": "GSPManuscriptEndpointsC",
+      "scope": "typed candidate propositions",
+      "receipt_status": "passed"
+    },
+    {
+      "commit": "c9526e31501f9398076a8352826438296b51e198",
+      "run": 47709447086,
+      "unit": ".nightfall/units/gsp-manuscript-controlled-endpoints.json",
+      "statement_module": "GSPManuscriptControlledStatements",
+      "proof_module": "GSPManuscriptControlledEndpoints",
+      "scope": "typed candidate propositions",
+      "receipt_status": "pending"
+    },
+    {
+      "commit": "3c665f5f53190eb6c17b72ade0b559c3c9124bd7",
+      "run": 47709132666,
+      "unit": ".nightfall/units/gsp-manuscript-endpoints-d.json",
+      "statement_module": "GSPManuscriptStatementsD",
+      "proof_module": "GSPManuscriptEndpointsD",
+      "scope": "typed candidate propositions",
+      "receipt_status": "diagnostic pass; receipt pending"
+    },
+    {
+      "commit": "bcb56597e8544197cd555800becbe26c818888f4",
+      "run": 47709041818,
+      "unit": ".nightfall/units/gsp-manuscript-quantum-bridge.json",
+      "statement_module": "GSPManuscriptQuantumStatements",
+      "proof_module": "GSPManuscriptQuantumEndpoints",
+      "scope": "common-channel bridge; matrix model and full attainment audit pending",
+      "receipt_status": "passed"
+    }
+  ],
+  "unresolved": "No full reviewed inventory. All 29 numbered claims and five extra groups must be audited against their exact printed scope. Quantum random-access §4.4 requires entropy/data processing and code-to-channel bridge. Do not promote individual receipt counts to complete manuscript coverage."
+}

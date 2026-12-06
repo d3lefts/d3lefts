@@ -1,0 +1,56 @@
+{
+  "id": "gsp-integrated-typed-candidates",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "Main"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Manuscript.random_initialization_35",
+    "Nightfall.GSP.Manuscript.noisy_closure_63",
+    "Nightfall.GSP.Manuscript.noisy_closure_attainment_63",
+    "Nightfall.GSP.Manuscript.rectangle_72",
+    "Nightfall.GSP.Manuscript.cyclic_transcript_83",
+    "Nightfall.GSP.Manuscript.single_trajectory_83",
+    "Nightfall.GSP.Manuscript.full_trajectory_84",
+    "Nightfall.GSP.Manuscript.local_minimum_31_claim",
+    "Nightfall.GSP.Manuscript.three_tier_memory_36_claim",
+    "Nightfall.GSP.Manuscript.information_decomposition_37_claim",
+    "Nightfall.GSP.Manuscript.nonuniform_information_71_claim",
+    "Nightfall.GSP.Manuscript.interventional_41",
+    "Nightfall.GSP.Manuscript.scalar_rank_42",
+    "Nightfall.GSP.Manuscript.controlled_context_38",
+    "Nightfall.GSP.Manuscript.embedded_realization_81",
+    "Nightfall.GSP.Manuscript.edge_capacity_32",
+    "Nightfall.GSP.Manuscript.stochastic_minimum_61",
+    "Nightfall.GSP.Manuscript.quantum_strong_64_claim",
+    "Nightfall.GSP.Manuscript.quantum_weak_65_claim"
+  ],
+  "statement_module": "GSPFrozenStatements",
+  "statement_sha256": "a5f3b0cfede7a8786f8a63f7f2b057094d94dcfea3593ec50f48033e7b6086d8",
+  "statement_types": {
+    "Nightfall.GSP.Manuscript.random_initialization_35": "Nightfall.GSP.Manuscript.RandomInitialization35",
+    "Nightfall.GSP.Manuscript.noisy_closure_63": "Nightfall.GSP.Manuscript.NoisyClosure63",
+    "Nightfall.GSP.Manuscript.noisy_closure_attainment_63": "Nightfall.GSP.Manuscript.NoisyClosureAttainment63",
+    "Nightfall.GSP.Manuscript.rectangle_72": "Nightfall.GSP.Manuscript.Rectangle72",
+    "Nightfall.GSP.Manuscript.cyclic_transcript_83": "Nightfall.GSP.Manuscript.CyclicTranscript83",
+    "Nightfall.GSP.Manuscript.single_trajectory_83": "Nightfall.GSP.Manuscript.SingleTrajectory83",
+    "Nightfall.GSP.Manuscript.full_trajectory_84": "Nightfall.GSP.Manuscript.FullTrajectory84",
+    "Nightfall.GSP.Manuscript.local_minimum_31_claim": "Nightfall.GSP.Manuscript.LocalMinimum31Claim",
+    "Nightfall.GSP.Manuscript.three_tier_memory_36_claim": "Nightfall.GSP.Manuscript.ThreeTierMemory36Claim",
+    "Nightfall.GSP.Manuscript.information_decomposition_37_claim": "Nightfall.GSP.Manuscript.InformationDecomposition37Claim",
+    "Nightfall.GSP.Manuscript.nonuniform_information_71_claim": "Nightfall.GSP.Manuscript.NonuniformInformation71Claim",
+    "Nightfall.GSP.Manuscript.interventional_41": "Nightfall.GSP.Manuscript.Interventional41",
+    "Nightfall.GSP.Manuscript.scalar_rank_42": "Nightfall.GSP.Manuscript.ScalarRank42",
+    "Nightfall.GSP.Manuscript.controlled_context_38": "Nightfall.GSP.Manuscript.ControlledContext38",
+    "Nightfall.GSP.Manuscript.embedded_realization_81": "Nightfall.GSP.Manuscript.EmbeddedRealization81",
+    "Nightfall.GSP.Manuscript.edge_capacity_32": "Nightfall.GSP.Manuscript.EdgeCapacity32",
+    "Nightfall.GSP.Manuscript.stochastic_minimum_61": "Nightfall.GSP.Manuscript.StochasticMinimum61",
+    "Nightfall.GSP.Manuscript.quantum_strong_64_claim": "Nightfall.GSP.Manuscript.QuantumStrong64Claim",
+    "Nightfall.GSP.Manuscript.quantum_weak_65_claim": "Nightfall.GSP.Manuscript.QuantumWeak65Claim"
+  },
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json",
+    "research/nightfall/2026-12-06-global-self-projection/COVERAGE_PROGRESS.json"
+  ]
+}

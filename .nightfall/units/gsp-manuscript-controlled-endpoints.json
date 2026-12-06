@@ -1,0 +1,21 @@
+{
+  "id": "gsp-manuscript-controlled-endpoints",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPManuscriptControlledEndpoints"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Manuscript.controlled_context_38",
+    "Nightfall.GSP.Manuscript.embedded_realization_81"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ],
+  "statement_module": "GSPManuscriptControlledStatements",
+  "statement_sha256": "385019ca408d912e24ddf8d8cbe971edbe335802bea0b953ed4b4cb7d5671857",
+  "statement_types": {
+    "Nightfall.GSP.Manuscript.controlled_context_38": "Nightfall.GSP.Manuscript.ControlledContext38",
+    "Nightfall.GSP.Manuscript.embedded_realization_81": "Nightfall.GSP.Manuscript.EmbeddedRealization81"
+  }
+}
