@@ -54,7 +54,7 @@ theorem trace_pair_basis_energy {I : Type*} [Fintype I] [DecidableEq I]
     calc
       L X = L (∑ i, A.repr X i • A i) := congrArg L (A.sum_repr X).symm
       _ = _ := by simp only [map_sum, map_smul]
-  have hm : (fun i j => tracePair ρ (L (A i)) (L (A j)) : Matrix U U ℂ) = 1 := by
+  have hm : (fun i j => tracePair ρ (L (A i)) (L (A j)) : Matrix U U ℂ) = (1 : Matrix U U ℂ) := by
     apply Matrix.ext
     intro i j
     change tracePair ρ (L (A i)) (L (A j)) = (1 : Matrix U U ℂ) i j
