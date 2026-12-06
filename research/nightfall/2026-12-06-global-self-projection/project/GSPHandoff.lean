@@ -1,3 +1,4 @@
+import GSPRectangle
 import GSPActivationProbability
 import GSPExamples
 import GSPRefinement
