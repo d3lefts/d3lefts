@@ -1,0 +1,16 @@
+{
+  "id": "gsp-milestone-endpoints",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPMilestoneEndpoints"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Manuscript.controlled_linear_39",
+    "Nightfall.GSP.Manuscript.nonlinear_memory_73",
+    "Nightfall.GSP.Manuscript.reversible_interfaces_82"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
