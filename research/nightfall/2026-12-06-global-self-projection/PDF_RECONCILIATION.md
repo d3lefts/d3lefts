@@ -1,0 +1,9 @@
+# PDF reconciliation — 2026-12-06
+
+Authoritative source commit 08595f778f90b753d4bef561e6f18cec3be40d17, TeX SHA-256 f375d2dfe601cdf5b10bcc4bf9d550c044faa933e3107e9f77bb72223802d85c.
+
+GitHub Actions rebuild https://github.com/d3lefts/d3lefts/actions/runs/47707619578 succeeded; artifact 16012385677 contains the exact source, rendered PDF, extracted text, toolchain and manifest. The artifact manifest rechecked successfully. PDF SHA-256 42a9a372ad68d5e9858a644e38b09261cde82a0dde116b040b853065842eaf43 (pdfTeX 1.40.25). Independently rebuilt locally twice using pdfTeX 1.40.26, the archive's toolchain version, with SOURCE_DATE_EPOCH equal to the frozen commit timestamp; PDF SHA-256 89e55238c6a7baa3863ebb2d84cee5153cd31351083369ff11caf051e5a38332. All 31 page renders and extracted layout text agree between these two source builds.
+
+Loose upload SHA-256 8a2bdd4c0f3cc14d5e779927e838259ff332f3c95575f2af64e078814f77ab20. Comparing its layout text and all 31 rendered pages against the rebuilt PDF showed exactly four changed pages: 24, 25, 30 and 31. The differences are the revised reference [25] (GE v6 source rendering in place of historical v5 digest), contextual discussion, acknowledgments and consequent page breaks. All other 27 pages pixel-identical at 72 dpi; four changed pages visually inspected at 90 dpi. No mathematical statement or proof content changed. Both versions have 29 bookmarks and 157 links.
+
+The original review ZIP and its recorded PDF hash 8b3a7e5df28638ffffb20ac1985468f56a07de5fb42c76a190a2ebdf27d8fdf0 remain in separate custody; their original bytes were not recovered. Use the newly rebuilt, hash-identified PDF from the authoritative source rather than claiming a byte match to that archive. This resolves the source/content discrepancy, not Lean certification. No publication authorized or performed.
