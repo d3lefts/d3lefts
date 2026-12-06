@@ -1,3 +1,4 @@
+import GSPScalarArchitecture
 import GSPQuantumChannel
 import GSPInitializationLift
 import GSPApproxClosure
