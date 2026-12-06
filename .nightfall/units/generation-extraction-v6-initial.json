@@ -17,7 +17,9 @@
     "GEKeyGramAssemble",
     "GEKeyOneCopyCap",
     "GEKeySiteGramCap",
-    "GEKeyWordGram"
+    "GEKeyWordGram",
+    "GEKeyPhysicalGram",
+    "GEKeyBornTransport"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1441,6 +1443,10 @@
     "Nightfall.GEv6.FullRank.physical_one_copy_centered_gram",
     "Nightfall.GEv6.FullRank.site_cross_gram_cap",
     "Nightfall.GEv6.FullRank.site_cross_matrix_eq_product",
-    "Nightfall.GEv6.FullRank.word_basis_index_card"
+    "Nightfall.GEv6.FullRank.word_basis_index_card",
+    "Nightfall.GEv6.FullRank.coordinate_pair_cauchy",
+    "Nightfall.GEv6.FullRank.physical_centered_covariance_of_gram",
+    "Nightfall.GEv6.FullRank.born_binary_covariance_of_cap",
+    "Nightfall.GEv6.FullRank.born_key_event_cap"
   ]
 }

@@ -183,4 +183,7 @@ import GEKeyOneCopyCap
 import GEKeySiteGramCap
 import GEKeyWordGram
 
+import GEKeyPhysicalGram
+import GEKeyBornTransport
+
 /-! Source replay root for the initial v6 modules. Not a whole-paper endpoint. -/
