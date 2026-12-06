@@ -1,0 +1,13 @@
+{
+  "id": "generation-extraction-v6-dot-covariance-matrix-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyCovarianceMatrix"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.trace_coord_synth_pair",
+    "Nightfall.GEv6.FullRank.trace_coord_synth_mean",
+    "Nightfall.GEv6.FullRank.trace_cross_constant_row_column",
+    "Nightfall.GEv6.FullRank.born_covariance_cross_coordinates"
+  ]
+}
