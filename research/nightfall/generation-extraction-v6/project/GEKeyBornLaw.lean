@@ -55,8 +55,7 @@ theorem born_key_law_nonnegative (ρ : Matrix (I × J) (I × J) ℂ)
   · simp [bornKeyLaw, jointTrace, e]
   by_cases f : F z.2 = 0
   · simp [bornKeyLaw, jointTrace, f]
-  exact (RCLike.re_eq_complex_re ▸ (RCLike.nonneg_iff.mp
-    (outcome_positive hρ (hE z.1) (hF z.2) e f).le).1)
+  exact (RCLike.nonneg_iff.mp (outcome_positive hρ (hE z.1) (hF z.2) e f).le).1
 
 theorem born_key_law_normalized (ρ : Matrix (I × J) (I × J) ℂ)
     (ht : ρ.trace = 1) (E : K → Matrix I I ℂ) (F : K → Matrix J J ℂ)
