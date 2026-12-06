@@ -1,0 +1,10 @@
+{
+  "id": "generation-extraction-v6-dot-uniform-cov-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyUniformCov"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.regularized_covariance_uniform"
+  ]
+}
