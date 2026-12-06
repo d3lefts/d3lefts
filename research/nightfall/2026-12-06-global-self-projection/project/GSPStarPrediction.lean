@@ -267,7 +267,8 @@ theorem success_relabel (e : V ≃+ U) {C : Type} {Z : J → Type}
         e x+∑ i,a i then (1:ℝ) else 0) =
       ∑ c : U, ∑ a : J→U, if pred (ec c) (fun i => ea i (a i)) =
         c+∑ i,a i then 1 else 0 := by
-    exact Equiv.sum_comp e.toEquiv _
+    exact Equiv.sum_comp e.toEquiv (fun c : U => ∑ a : J→U,
+      if pred (ec c) (fun i => ea i (a i)) = c+∑ i,a i then (1:ℝ) else 0)
   rw [houter]
   rw [Fintype.card_congr e.toEquiv,Fintype.card_congr E]
 
