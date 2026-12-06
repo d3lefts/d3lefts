@@ -2,13 +2,15 @@
   "id": "generation-extraction-v6-dot-task-upper-101",
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
-    "GETaskPricingNoise"
+    "GETaskPricingCost"
   ],
   "declarations": [
     "Nightfall.GEv6.TaskPricing.task_noise_total",
     "Nightfall.GEv6.TaskPricing.task_noise_success_mass",
     "Nightfall.GEv6.TaskPricing.task_translation_left",
     "Nightfall.GEv6.TaskPricing.task_translation_right",
-    "Nightfall.GEv6.TaskPricing.task_translation_success"
+    "Nightfall.GEv6.TaskPricing.task_translation_success",
+    "Nightfall.GEv6.TaskPricing.translated_joint_kl_uniform",
+    "Nightfall.GEv6.TaskPricing.task_noise_kl_exact"
   ]
 }
