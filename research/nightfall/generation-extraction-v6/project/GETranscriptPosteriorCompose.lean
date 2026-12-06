@@ -64,7 +64,7 @@ theorem nested_child_weight_eq (c : X → Y) (d : X → Z) (w : T → ℝ) (Q : 
   by_cases hy : sliceMass c (mixture w Q) y = 0
   · have hz := paired_slice_eq_zero c d (mixture w Q)
       (fun x => Finset.sum_nonneg (fun t _ => mul_nonneg (hw t) (hQ t x))) y z hy
-      simp [hy,hz]
+    simp [hy,hz]
   · by_cases ht : sliceMass c (Q t) y = 0
     · simp [ht,paired_slice_eq_zero c d (Q t) (hQ t) y z ht]
     · by_cases hz : sliceMass (jointRead c d) (mixture w Q) (y,z) = 0
