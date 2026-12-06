@@ -242,8 +242,7 @@ theorem micro_prior_uniform :
   rw [Fintype.card_fun,ZMod.card,Nat.cast_pow]
   push_cast
   have hn : (2:ℝ)^Fintype.card I ≠ 0 := by positivity
-  norm_num
-  field_simp [hn]
+  norm_num <;> field_simp [hn]
 
 theorem micro_prior_entropy :
     entropy (sliceMass (State.x : State I → (I → F)) (uniform (State I))) =
@@ -269,15 +268,32 @@ theorem usefulAt_history (σ : I ≃ I) (head : I)
   let h := history σ head π τ
   have he := representativeGuess_correct h (h z) (fiberCard_pos h z)
   have ha := (history_eq_iff σ head π τ _ _).mp he
+  have hf : (Finset.range (τ-1)).filter
+      (fun t => (recordedAction σ head π (representativeGuess h (h z)) t).u=1) =
+      (Finset.range (τ-1)).filter
+        (fun t => (recordedAction σ head π z t).u=1) := by
+    ext t
+    simp only [Finset.mem_filter]
+    constructor
+    · rintro ⟨ht,hu⟩
+      have ht' : t≤τ := by
+        have := Finset.mem_range.mp ht
+        omega
+      exact ⟨ht,by
+        rw [←causal_actions_congr σ head π _ _ τ ha t ht']
+        exact hu⟩
+    · rintro ⟨ht,hu⟩
+      have ht' : t≤τ := by
+        have := Finset.mem_range.mp ht
+        omega
+      exact ⟨ht,by
+        rw [causal_actions_congr σ head π _ _ τ ha t ht']
+        exact hu⟩
   unfold usefulAt useful
-  congr 1
-  congr 1
-  apply Finset.filter_congr
-  intro t ht
-  have ht' : t ≤ τ := by
-    have := Finset.mem_range.mp ht
-    omega
-  rw [causal_actions_congr σ head π _ _ τ ha t ht']
+  change ((Finset.range (τ-1)).filter
+      (fun t => (recordedAction σ head π (representativeGuess h (h z)) t).u=1)).image
+      (fun t => orbit σ t head) |>.card = _
+  rw [hf]
 
 /-- Theorem 8.3: actual microscopic mutual information, expressed as
 prior entropy minus the averaged posterior entropy. Logs are natural;
@@ -344,6 +360,41 @@ theorem passive_seed_information_average {R : Type} [Fintype R]
   intro r hr
   rw [passive_information_average σ head (π r) τ hτ (hg r)]
   ring
+
+/-- The microscopic posterior entropy in bits, with the count expressed
+as a function of the transcript rather than the unknown state. -/
+theorem passive_micro_bits (σ : I ≃ I) (head : I)
+    (π : List F → Action) (τ : ℕ) (hτ : 1≤τ) (z : State I)
+    (hg : ∀ t<τ,(recordedAction σ head π z t).g=0) :
+    entropy (sliceMass State.x (conditionalMass (history σ head π τ)
+      (uniform (State I)) (history σ head π τ z))) / Real.log 2 =
+      (Fintype.card I-usefulAt σ head π τ (history σ head π τ z):ℕ) := by
+  rw [passive_micro_entropy σ head π τ hτ z hg,usefulAt_history]
+  exact mul_div_cancel_right₀ _ (ne_of_gt (Real.log_pos (by norm_num)))
+
+/-- Sharp microscopic guessing optimum, expressed as a joint universal
+upper bound and attained value on the actual cyclic plant. -/
+theorem microscopic_optimum (n τ B : ℕ) (hn : 0<n) (hτ : 1≤τ) :
+    let σ := cycle n hn
+    let head := cycleHead n hn
+    let p := ((2:ℝ)^(n-min B (min n (τ-1))))⁻¹
+    (∀ (π : List F → Action),
+      (∀ s : State (Fin n),∀ t<τ,(recordedAction σ head π s t).g=0) →
+      (∀ s : State (Fin n),(chargedU (recordedAction σ head π s) τ).card≤B) →
+      ∀ guess : (Fin (τ+1)→F) → (Fin n→F),
+        targetSuccess (history σ head π τ) State.x guess≤p) ∧
+    (∃ (π : List F → Action) (guess : (Fin (τ+1)→F) → (Fin n→F)),
+      (∀ s : State (Fin n),∀ t<τ,(recordedAction σ head π s t).g=0) ∧
+      (∀ s : State (Fin n),(chargedU (recordedAction σ head π s) τ).card≤B) ∧
+      targetSuccess (history σ head π τ) State.x guess=p) := by
+  dsimp only
+  constructor
+  · intro π hg hb guess
+    simpa only [Fintype.card_fin] using
+      micro_guessing_converse (cycle n hn) (cycleHead n hn) π τ B hτ hg hb guess
+  · obtain ⟨π,hg,hb,hp⟩ := micro_guessing_attained n τ B hn hτ
+    exact ⟨π,fun y => (representativeGuess (history (cycle n hn)
+      (cycleHead n hn) π τ) y).x,hg,hb,hp⟩
 
 end
 
