@@ -184,7 +184,7 @@ theorem lifted_cancellation_53 {K : Type} [Field K] [Fintype K]
   have hV : Fintype.card V=q^n := by simp [V,q]
   refine ⟨lift_cancel_bijective,lift_cancel_predictive_iff,?_,?_,lift_public_attainment⟩
   · change Fintype.card (V×(H→V))=_
-    rw [Fintype.card_prod,Fintype.card_fun,hV,Fintype.card_fin,←pow_succ',←pow_mul]
+    rw [Fintype.card_prod,hV,Fintype.card_fun,hV,Fintype.card_fin,←pow_succ',←pow_mul]
     congr 1
     have h : d-1+1=d := by omega
     rw [h,Nat.mul_comm]
