@@ -34,6 +34,7 @@ patches = {
         ("simp [trace, mul_apply, single_apply, ite_and, Finset.sum_ite_eq]", "simp [trace, Matrix.mul_apply, Matrix.single_apply, ite_and, Finset.sum_ite_eq]"),
     ],
     "Algebra/PartialTrace.lean": [
+        ("simp [hBA, one_apply]", "simp [hBA, Matrix.one_apply]"),
         ("partialTraceRight_apply, mul_apply, Fintype.sum_prod_type, kroneckerMap_apply,\n    one_apply,", "partialTraceRight_apply, Matrix.mul_apply, Fintype.sum_prod_type, kroneckerMap_apply,\n    Matrix.one_apply,"),
         ("partialTraceLeft_apply, mul_apply, Fintype.sum_prod_type, kroneckerMap_apply,\n    one_apply,", "partialTraceLeft_apply, Matrix.mul_apply, Fintype.sum_prod_type, kroneckerMap_apply,\n    Matrix.one_apply,"),
         ("simp only [mul_apply, Finset.mul_sum]", "simp only [Matrix.mul_apply, Finset.mul_sum]"),
