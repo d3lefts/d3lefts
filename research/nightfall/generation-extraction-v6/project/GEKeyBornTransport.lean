@@ -71,8 +71,13 @@ theorem born_key_event_cap (ρ : Sq (I × J)) (hρ : ρ.PosDef) (ht : ρ.trace =
     T.left T.right hp hq
   change (jointTrace ρ (keyCoarsening E S) (keyCoarsening F S)).re = T.yesYes at hh
   rw [hh] at hX
-  have hp01 := T.left_nonneg
-  have hp11 := T.left_le_one
+  have hpos := born_key_law_nonnegative ρ hρ E F hE hF
+  have hp01 : 0 ≤ T.left := add_nonneg (eventCell_nonneg _ hpos S true true) T.yesNo_nonneg
+  have hno : 0 ≤ T.noNo := eventCell_nonneg _ hpos S false false
+  have hp11 : T.left ≤ 1 := by
+    have he := T.normalized
+    unfold KeyEventTable.left
+    linarith [T.noYes_nonneg]
   rw [Real.sqrt_mul (mul_nonneg hp01 (sub_nonneg.mpr hp11))]
   exact hX
 
