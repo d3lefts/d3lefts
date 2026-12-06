@@ -29,7 +29,7 @@ jobs:
       - name: Compile reachable QICLean dependency closure using the unchanged NIGHTFALL pin
         run: |
           set -euo pipefail
-          python3 scripts/nightfall_dev_compile.py --unit '{"id":"gsp-quantum-entropy-probe","directory":"research/nightfall/2026-12-06-global-self-projection","modules":["GSPQuantumEntropyProbe"],"declarations":["binaryRelativeEntropy_le_quantumRelativeEntropy"]}' 2>&1 | tee /tmp/gsp-entropy-probe.log
+          python3 scripts/nightfall_dev_compile.py --unit '{"id":"gsp-quantum-entropy-probe","directory":"research/nightfall/2026-12-06-global-self-projection","modules":["GSPQuantumEntropyProbe","GSPQuantumRAC"],"declarations":["binaryRelativeEntropy_le_quantumRelativeEntropy","Nightfall.GSP.QuantumRAC.log_sum","Nightfall.GSP.QuantumRAC.binary_ensemble","Nightfall.GSP.QuantumRAC.quantum_letter"]}' 2>&1 | tee /tmp/gsp-entropy-probe.log
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
