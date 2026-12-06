@@ -305,7 +305,7 @@ theorem full_information_average (σ : I ≃ I) (head : I)
         apply congrArg (fun r : Coords I => dot r v)
         funext j
         cases j with
-        | inl b => cases b <;> simp [hact _ (by have := t.isLt; omega)]
+        | inl b => cases b <;> simp [Drow,hact t.val (Nat.le_of_lt t.isLt)]
         | inr i =>
           simp only [Drow]
           apply Finset.sum_congr rfl
