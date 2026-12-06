@@ -1,0 +1,23 @@
+{
+  "id": "gsp-noisy-history",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPNoisyHistory"
+  ],
+  "declarations": [
+    "Nightfall.GSP.NoisyHistory.flat_cancel_bijective",
+    "Nightfall.GSP.NoisyHistory.noisy_full_support",
+    "Nightfall.GSP.NoisyHistory.noisy_column_total",
+    "Nightfall.GSP.NoisyHistory.noisy_uniform_invariant",
+    "Nightfall.GSP.NoisyHistory.central_kernel_push",
+    "Nightfall.GSP.NoisyHistory.weak_central_push",
+    "Nightfall.GSP.NoisyHistory.central_words",
+    "Nightfall.GSP.NoisyHistory.weak_words",
+    "Nightfall.GSP.NoisyHistory.central_surjective",
+    "Nightfall.GSP.NoisyHistory.record_law_iff"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
