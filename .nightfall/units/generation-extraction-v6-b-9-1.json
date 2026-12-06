@@ -1,0 +1,15 @@
+{
+  "id": "generation-extraction-v6-b-9-1",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEEndpoint91Proof"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.tensor_composition"
+  ],
+  "statement_module": "GEEndpoint91Statements",
+  "statement_sha256": "834134ea3c3de798064ddc4ad34c68c1b6d36ec3486f2c130f047ffbd12cdab3",
+  "statement_types": {
+    "Nightfall.GEv6.TensorAxis.tensor_composition": "Nightfall.GEv6.TensorAxis.tensorCompositionClaim"
+  }
+}
