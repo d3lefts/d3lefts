@@ -1,3 +1,5 @@
+import GSPManuscriptScalarStatements
+import GSPManuscriptExampleStatements
 import GSPManuscriptStatementsB
 import GSPManuscriptStatementsC
 import GSPManuscriptControlledStatements

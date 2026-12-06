@@ -1,3 +1,12 @@
+import GSPManuscriptScalarEndpoints
+import GSPManuscriptExampleEndpoints
+import GSPActualAccess
+import GSPStarPrediction
+import GSPAutonomousEndpoint
+import GSPMilestoneEndpoints
+import GSPHammingEndpoint
+import GSPLiftEndpoint
+import GSPNoisyHistory
 import GSPManuscriptEndpointsB
 import GSPManuscriptEndpointsC
 import GSPManuscriptControlledEndpoints
