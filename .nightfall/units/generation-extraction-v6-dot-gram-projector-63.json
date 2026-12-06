@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-dot-gram-projector-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyGramProjector"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.constant_coordinate_projector_compl",
+    "Nightfall.GEv6.FullRank.centered_gram_cap_mulVec",
+    "Nightfall.GEv6.FullRank.centered_energy_of_gram_psd"
+  ]
+}
