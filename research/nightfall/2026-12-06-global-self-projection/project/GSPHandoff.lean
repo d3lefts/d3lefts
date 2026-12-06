@@ -1,4 +1,4 @@
-import GSPMinima
+import GSPAffineInformation
 import GSPRefinement
 import GSPFeedback
 import GSPScalar
