@@ -59,7 +59,6 @@ theorem trace_pair_basis_energy {I : Type*} [Fintype I] [DecidableEq I]
     intro i j
     change tracePair ρ (L (A i)) (L (A j)) = (1 : Matrix U U ℂ) i j
     rw [hA, Matrix.one_apply]
-    by_cases hij : i = j <;> simp [hij]
   rw [hx, trace_pair_coordinate_sum, hm]
   change star (fun i => A.repr X i) ⬝ᵥ
       ((1 : Matrix U U ℂ) *ᵥ (fun i => A.repr X i)) =
