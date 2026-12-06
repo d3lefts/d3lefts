@@ -56,9 +56,10 @@ theorem cycle_orbit_val (n : ℕ) (hn : 0<n) (t : ℕ) :
   | succ t ih =>
     change (orbit (cycle n hn) t (cycle n hn (cycleHead n hn))).val = (t+1)%n
     rw [orbit_comm]
-    change (if h : (orbit (cycle n hn) t (cycleHead n hn)).val+1<n
-      then (orbit (cycle n hn) t (cycleHead n hn)).val+1 else 0) = (t+1)%n
-    rw [ih]
+    have hcycle (i : Fin n) : (cycle n hn i).val =
+        if i.val+1<n then i.val+1 else 0 := by
+      by_cases h : i.val+1<n <;> simp [cycle,h]
+    rw [hcycle, ih]
     have hmod : (t+1)%n = (t%n+1)%n := by
       rw [Nat.add_mod t 1 n, Nat.add_mod (t%n) 1 n, Nat.mod_mod]
     rw [hmod]
@@ -207,7 +208,7 @@ theorem passive_support_card {I : Type} [Fintype I] [DecidableEq I]
   rw [← Nat.card_congr (passiveFiberEquiv z S)]
   let e : {i : I // i∉S} ≃ ↥(Finset.univ \ S) :=
     { toFun := fun i => ⟨i.val,by simp [i.property]⟩
-      invFun := fun i => ⟨i.val,by simpa using i.property⟩
+      invFun := fun i => ⟨i.val,(Finset.mem_sdiff.mp i.property).2⟩
       left_inv := by intro i; rfl
       right_inv := by intro i; rfl }
   have hc : Fintype.card {i : I // i∉S} = Fintype.card I-S.card := by
