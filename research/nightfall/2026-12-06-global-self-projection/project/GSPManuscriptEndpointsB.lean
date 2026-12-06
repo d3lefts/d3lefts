@@ -70,14 +70,14 @@ theorem local_minimum_31 (C : DualTuple K X)
     simp only [networkStep,map_add,map_sum,blockReduced_eval]
   · intro a i j h
     ext z f
-    simp [blockReduced,h]
+    simp [blockReduced,h] <;> exact map_zero z
 
 theorem three_tier_memory_36 (C : DualTuple K X)
     (M : A → (i j : I) → X j →ₗ[K] X i) (offset : A → Plant X) :
     ThreeTierMemory36 C M offset := by
   classical
   dsimp only [ThreeTierMemory36]
-  refine ⟨?_,?_,dual_card (K := K),fun i => dual_card (K := K),
+  refine ⟨?_,?_,dual_card (K := K) (Y := ↥(predictRows C M)),fun i => dual_card (K := K) (Y := ↥(localRows C M i)),
     localRows_le_strong C M,central_attainment C M offset,?_⟩
   · intro Z _ e hs predict h
     exact central_alphabet_minimum C M offset e hs predict h
@@ -170,7 +170,6 @@ theorem single_trajectory_83 : SingleTrajectory83 := by
   dsimp only
   refine ⟨?_,?_,microscopic_optimum n τ B hn hτ,microscopic_recovery_threshold n τ B hn hτ⟩
   · intro π z hg
-    dsimp only
     have hc := passive_history_card (cycle n hn) (cycleHead n hn) π τ hτ z hg
     rw [Fintype.card_fin] at hc
     obtain ⟨hu,hs⟩ := passive_micro_uniform (cycle n hn) (cycleHead n hn) π τ hτ z hg
@@ -195,7 +194,6 @@ theorem full_trajectory_84 : FullTrajectory84 := by
   refine ⟨?_,?_,full_state_optimum n τ B hn hτ,
     full_state_recovery_threshold n τ B hn hτ,?_⟩
   · intro π z
-    dsimp only
     have hc := causal_history_card (cycle n hn) (cycleHead n hn) π τ z
     rw [Fintype.card_fin] at hc
     change _ = 2^(n+2-Module.finrank Activation.F (LinearMap.range
