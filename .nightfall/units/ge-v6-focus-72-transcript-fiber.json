@@ -7,6 +7,7 @@
   "declarations": [
     "Nightfall.GEv6.readTranscriptSplitEquiv",
     "Nightfall.GEv6.tree_transcript_read_fiber",
-    "Nightfall.GEv6.tree_transcript_read_slice"
+    "Nightfall.GEv6.tree_transcript_read_slice",
+    "Nightfall.GEv6.tree_transcript_child_slice"
   ]
 }
