@@ -62,17 +62,21 @@ theorem interventional_41 : Interventional41 := by
   · intro T _ e predict hp
     apply arbitrary_quotient_lower (⟨E,hE⟩ : Setoid (Plant S)) e
     intro x y hxy w
-    rw [←hp x w,←hp y w,hxy]
+    exact (hp x w).symm.trans
+      ((congrArg (fun z => predict z w) hxy).trans (hp y w))
   · intro T _ e predict hp i
     apply arbitrary_quotient_lower (contextSetoid E hE i) (e i)
     intro u v huv b w
-    rw [←hp (Function.update b i u) w,←hp (Function.update b i v) w]
-    congr 1
-    funext j
-    by_cases hj : j=i
-    · subst j
-      simpa using huv
-    · simp [Function.update_of_ne hj]
+    have heq : (fun j => e j (Function.update b i u j)) =
+        (fun j => e j (Function.update b i v j)) := by
+      funext j
+      by_cases hj : j=i
+      · subst j
+        simpa using huv
+      · simp [Function.update_of_ne hj]
+    exact (hp (Function.update b i u) w).symm.trans
+      ((congrArg (fun z => predict z w) heq).trans
+        (hp (Function.update b i v) w))
   · intro T _ e hp i
     apply arbitrary_quotient_lower (contextSetoid E hE i) (e i)
     exact fun u v huv => hmax _ hp i u v huv
