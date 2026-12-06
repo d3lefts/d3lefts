@@ -46,7 +46,7 @@ theorem common_label_decodes_after_whole_side (nu : (I → A) → ℝ) (C S : Fi
       ∀ x, 0 < nu x → d (treeTranscript (fun k z => z k) r x) =
         sideLabel nu C C x0 x := by
   classical
-  let c := treeTranscript (fun k z => z k) r
+  let c := treeTranscript (fun (k : I) (z : I → A) => z k) r
   let d := fun h =>
     if hv : ∃ y : PosSupport nu, c y.val = h then
       sideLabel nu C S x0 (Classical.choose hv).val
@@ -65,7 +65,7 @@ theorem common_label_decodes_after_whole_side (nu : (I → A) → ℝ) (C S : Fi
     (sideLabel_on_support nu C C (Or.inl rfl) x0 ⟨x,hx⟩).symm
 
 section Bound
-variable {X T Y K : Type*} [Fintype X] [Fintype T] [Fintype Y] [Fintype K]
+variable {X T Y K : Type} [Fintype X] [Fintype T] [Fintype Y] [Fintype K]
 variable [DecidableEq Y] [DecidableEq K]
 
 /-- A common component known to the latent and recoverable from the
