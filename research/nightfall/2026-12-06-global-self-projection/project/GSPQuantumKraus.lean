@@ -249,4 +249,125 @@ theorem exact_record_backward {E P Q W A B : Type}
 
 end ExactEvolution
 
+
+section DimensionBridge
+
+open Nightfall.GSP.Linear Nightfall.GSP.Predictive
+
+variable {K I : Type} [Field K] [Fintype K] [Fintype I] [DecidableEq I]
+variable {X H R J P W E : I → Type}
+  [∀ i, AddCommGroup (X i)] [∀ i, Module K (X i)]
+  [∀ i, FiniteDimensional K (X i)]
+  [∀ i, NormedAddCommGroup (H i)] [∀ i, InnerProductSpace ℂ (H i)]
+  [∀ i, FiniteDimensional ℂ (H i)]
+  [∀ i, NormedAddCommGroup (R i)] [∀ i, InnerProductSpace ℂ (R i)]
+  [∀ i, NormedAddCommGroup (J i)] [∀ i, InnerProductSpace ℂ (J i)]
+  [∀ i, Fintype (P i)] [∀ i, Fintype (W i)] [∀ i, Fintype (E i)]
+
+/-- A classical record is a pure basis output in a two-dimensional
+complex Hilbert space; use two fixed orthogonal unit vectors. -/
+abbrev RecordSpace := EuclideanSpace ℂ (Fin 2)
+
+def recordVector (b : Bool) : RecordSpace :=
+  EuclideanSpace.single (if b then 1 else 0) 1
+
+theorem recordVector_orthogonal :
+    OrthogonalSupports
+      (ensembleSupport (fun _ : Unit => recordVector false))
+      (ensembleSupport (fun _ : Unit => recordVector true)) := by
+  apply ensemble_orthogonal_of_generators
+  intro p q
+  simp [recordVector, EuclideanSpace.inner_single_left]
+
+/-- The channel to the classical binary record is a finite
+trace-preserving Kraus family, evaluated on the two complete
+product preparations. No input orthogonality is part of this premise. -/
+def KrausRecordWitness
+    (T : ∀ i, ProductPreparation (H i) (R i) (J i))
+    (v : ∀ i, X i → P i → H i) (i : I) (u w : X i) : Prop :=
+  ∃ (r : W i → R i) (C : KrausFamily (J i) RecordSpace (E i)),
+    (∑ p, ‖r p‖ ^ 2 = 1) ∧
+    SameDensity (outputEnsemble C (productEnsemble (T i) (v i u) r))
+      (fun _ : Unit => recordVector false) ∧
+    SameDensity (outputEnsemble C (productEnsemble (T i) (v i w) r))
+      (fun _ : Unit => recordVector true)
+
+theorem krausRecordWitness_orthogonal
+    (T : ∀ i, ProductPreparation (H i) (R i) (J i))
+    (v : ∀ i, X i → P i → H i) (i : I) (u w : X i)
+    (h : KrausRecordWitness (W := W) (E := E) T v i u w) :
+    OrthogonalSupports (ensembleSupport (v i u)) (ensembleSupport (v i w)) := by
+  obtain ⟨r,C,hr,hu,hw⟩ := h
+  exact exact_record_backward C (T i) _ _ r _ _
+    (normalized_ensemble_nonzero r hr) hu hw recordVector_orthogonal
+
+/-- Quantum record-only lower bound in finite Kraus semantics.
+The same channel for the two fixed-context inputs is required. -/
+theorem weak_quantum_kraus_dimension {A : Type}
+    (C : DualTuple K X) (M : A → (i j : I) → X j →ₗ[K] X i)
+    (offset : A → Plant X)
+    (T : ∀ i, ProductPreparation (H i) (R i) (J i))
+    (v : ∀ i, X i → P i → H i)
+    (hn : ∀ i x, ∑ p, ‖v i x p‖ ^ 2 = 1)
+    (hword : ∀ i u w b acts,
+      record C (run (networkStep M offset) acts (Function.update b i u)) ≠
+      record C (run (networkStep M offset) acts (Function.update b i w)) →
+      KrausRecordWitness (W := W) (E := E) T v i u w)
+    [∀ i, Fintype (localRows C M i →ₗ[K] K)] :
+    ∀ i, Fintype.card K ^ Module.finrank K (localRows C M i) ≤
+      Module.finrank ℂ (H i) := by
+  apply weak_quantum_dimension_core C M offset
+    (fun i x => ensembleSupport (v i x))
+  · intro i x
+    obtain ⟨p,hp⟩ := normalized_ensemble_nonzero (v i x) (hn i x)
+    exact ⟨v i x p, Submodule.subset_span ⟨p,rfl⟩,hp⟩
+  · intro i u w b acts h
+    exact krausRecordWitness_orthogonal T v i u w (hword i u w b acts h)
+
+/-- Strong evolution uses a channel to the actual recipient and its
+complement. The output density equals the prescribed product density
+for each of the two full input preparations. -/
+def KrausEvolutionWitness
+    (T : ∀ i, ProductPreparation (H i) (R i) (J i))
+    (v : ∀ i, X i → P i → H i)
+    (i j : I) (u w : X j) (a b : X i) : Prop :=
+  ∃ (r : W j → R j) (s t : W i → R i)
+    (C : KrausFamily (J j) (J i) (E j)),
+    (∑ p, ‖r p‖ ^ 2 = 1) ∧
+    SameDensity (outputEnsemble C (productEnsemble (T j) (v j u) r))
+      (productEnsemble (T i) (v i a) s) ∧
+    SameDensity (outputEnsemble C (productEnsemble (T j) (v j w) r))
+      (productEnsemble (T i) (v i b) t)
+
+/-- Quantum strong-memory lower bound in finite Kraus semantics.
+Exact state evolution and exact records are the two operational
+premises; the pullback of orthogonality is a derived theorem. -/
+theorem strong_quantum_kraus_dimension {A : Type}
+    (C : DualTuple K X) (M : A → (i j : I) → X j →ₗ[K] X i)
+    (offset : A → Plant X)
+    (T : ∀ i, ProductPreparation (H i) (R i) (J i))
+    (v : ∀ i, X i → P i → H i)
+    (hn : ∀ i x, ∑ p, ‖v i x p‖ ^ 2 = 1)
+    (hrec : ∀ i f, f ∈ C i → ∀ u w, f u ≠ f w →
+      KrausRecordWitness (W := W) (E := E) T v i u w)
+    (hstep : ∀ a i j u w,
+      KrausEvolutionWitness (W := W) (E := E) T v i j u w
+        (M a i j u + offset a i) (M a i j w + offset a i))
+    [∀ i, Fintype (leastRows C M i →ₗ[K] K)] :
+    ∀ i, Fintype.card K ^ Module.finrank K (leastRows C M i) ≤
+      Module.finrank ℂ (H i) := by
+  apply strong_quantum_dimension_core C M offset
+    (fun i x => ensembleSupport (v i x))
+  · intro i x
+    obtain ⟨p,hp⟩ := normalized_ensemble_nonzero (v i x) (hn i x)
+    exact ⟨v i x p, Submodule.subset_span ⟨p,rfl⟩,hp⟩
+  · intro i f hf u w h
+    exact krausRecordWitness_orthogonal T v i u w (hrec i f hf u w h)
+  · intro a i j u w h
+    obtain ⟨r,s,t,L,hr,hu,hw⟩ := hstep a i j u w
+    exact exact_product_evolution_backward L (T j) (T i) _ _ r _ _ s t
+      (normalized_ensemble_nonzero r hr) hu hw h
+
+end DimensionBridge
+
 end Nightfall.GSP.Quantum
