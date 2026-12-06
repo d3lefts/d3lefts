@@ -1,0 +1,21 @@
+{
+  "id": "gsp-manuscript-endpoints-d",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPManuscriptEndpointsD"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Manuscript.scalar_architecture_42",
+    "Nightfall.GSP.Manuscript.universal_scalar_43"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ],
+  "statement_module": "GSPManuscriptStatementsD",
+  "statement_sha256": "a72fa9c545403c76f93c54bf8a5dc0ceb5f848bb430ff366429dda75affdc4f6",
+  "statement_types": {
+    "Nightfall.GSP.Manuscript.scalar_architecture_42": "Nightfall.GSP.Manuscript.ScalarArchitecture42",
+    "Nightfall.GSP.Manuscript.universal_scalar_43": "Nightfall.GSP.Manuscript.UniversalScalar43"
+  }
+}
