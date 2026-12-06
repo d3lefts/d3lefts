@@ -27,7 +27,7 @@ theorem event_masses_add {T : Type*} [Fintype T] (c : T → Bool) (P : T → ℝ
 
 /-- Data processing of relative entropy for the actual binary event,
 including zero-probability atoms through the required absolute continuity. -/
-theorem binary_event_kl_le {T : Type*} [Fintype T]
+theorem binary_event_kl_le {T : Type} [Fintype T]
     (c : T → Bool) (P Q : T → ℝ) (hP : ∀ t, 0 ≤ P t) (hQ : ∀ t, 0 ≤ Q t)
     (hPQ : ∀ t, Q t = 0 → P t = 0) (htP : ∑ t, P t = 1) (htQ : ∑ t, Q t = 1) :
     binaryKL (eventMass c true P) (eventMass c true Q) ≤

@@ -3,7 +3,7 @@ import GETaskPricingMonotone
 namespace Nightfall.GEv6.TaskPricing
 open Finset
 noncomputable section
-variable {X Z : Type*} [Fintype X] [Nonempty X] [Fintype Z] [DecidableEq X]
+variable {X Z : Type} [Fintype X] [Nonempty X] [Fintype Z] [DecidableEq X]
 
 def centerMarginal (P : X × Z → ℝ) (z : Z) : ℝ := ∑ x, P (x,z)
 
