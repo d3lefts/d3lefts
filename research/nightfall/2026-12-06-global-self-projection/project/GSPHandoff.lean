@@ -1,3 +1,4 @@
+import GSPEntropyConverse
 import GSPActivationMicro
 import GSPActivationMarginals
 import GSPScalarArchitecture
