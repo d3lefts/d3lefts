@@ -1,9 +1,8 @@
+import GSPScalar
+import GSPClosure
 import GSPActivationCyclic
-import GSPActivationBounds
-import GSPActivation
 import GSPStochastic
-import GSPLinear
 
 namespace Nightfall.GSP
--- Imported proof candidates require elaboration and statement review.
+-- Source-only proof development, not a certified coverage endpoint.
 end Nightfall.GSP
