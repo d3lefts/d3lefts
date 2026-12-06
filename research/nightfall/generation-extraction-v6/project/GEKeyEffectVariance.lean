@@ -48,7 +48,7 @@ theorem born_effect_left_variance (ρ : Matrix (I × J) (I × J) ℂ)
   change 0 ≤ jointTrace ρ (E - E * E) 1 at gap
   rw [joint_trace_sub_left, hp] at gap
   have hg := (RCLike.nonneg_iff.mp gap).1
-  change 0 ≤ Complex.re _ at hg
+  rw [RCLike.re_eq_complex_re] at hg
   have hx : jointTrace ρ ((E - (p : ℂ) • 1).conjTranspose * (E - (p : ℂ) • 1)) 1
       = jointTrace ρ (E * E) 1 - (p : ℂ) * p := by
     rw [effect_center_adjoint E hE.1 p, centered_effect_square]
@@ -71,7 +71,7 @@ theorem born_effect_right_variance (ρ : Matrix (I × J) (I × J) ℂ)
   change 0 ≤ jointTrace ρ 1 (F - F * F) at gap
   rw [joint_trace_sub_right, hp] at gap
   have hg := (RCLike.nonneg_iff.mp gap).1
-  change 0 ≤ Complex.re _ at hg
+  rw [RCLike.re_eq_complex_re] at hg
   have hx : jointTrace ρ 1 ((F - (p : ℂ) • 1).conjTranspose * (F - (p : ℂ) • 1))
       = jointTrace ρ 1 (F * F) - (p : ℂ) * p := by
     rw [effect_center_adjoint F hF.1 p, centered_effect_square]

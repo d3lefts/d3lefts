@@ -7,7 +7,7 @@ open Matrix
 open scoped ComplexOrder Kronecker
 noncomputable section
 
-variable {I J K : Type*} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
+variable {I J : Type*} {K : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
 variable [Fintype K] [DecidableEq K]
 
 theorem joint_trace_add_left (ρ : Matrix (I × J) (I × J) ℂ)
@@ -55,7 +55,8 @@ theorem born_key_law_nonnegative (ρ : Matrix (I × J) (I × J) ℂ)
   · simp [bornKeyLaw, jointTrace, e]
   by_cases f : F z.2 = 0
   · simp [bornKeyLaw, jointTrace, f]
-  exact (RCLike.nonneg_iff.mp (outcome_positive hρ (hE z.1) (hF z.2) e f).le).1
+  exact (RCLike.re_eq_complex_re ▸ (RCLike.nonneg_iff.mp
+    (outcome_positive hρ (hE z.1) (hF z.2) e f).le).1)
 
 theorem born_key_law_normalized (ρ : Matrix (I × J) (I × J) ℂ)
     (ht : ρ.trace = 1) (E : K → Matrix I I ℂ) (F : K → Matrix J J ℂ)
