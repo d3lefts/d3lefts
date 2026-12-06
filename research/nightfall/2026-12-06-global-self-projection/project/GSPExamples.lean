@@ -339,7 +339,16 @@ theorem nonlinear_two (s : NonlinearState V) :
   · change s.c+s.b • s.a+s.b • s.a=s.c
     have h : s.b • s.a+s.b • s.a=0 := by
       rw [←add_smul]
-      have he : s.b+s.b=0 := by fin_cases s.b <;> decide
+      have he : s.b+s.b=0 := by
+        have hv := ZMod.val_lt s.b
+        have h : s.b.val = 0 ∨ s.b.val = 1 := by omega
+        rcases h with h | h
+        · have hz : s.b = 0 := (ZMod.val_injective 2) (by simpa [ZMod.val_zero] using h)
+          rw [hz]
+          decide
+        · have ho : s.b = 1 := (ZMod.val_injective 2) (by simpa [ZMod.val_one_eq_one_mod] using h)
+          rw [ho]
+          decide
       rw [he,zero_smul]
     rw [add_assoc,h,add_zero]
   · rfl
