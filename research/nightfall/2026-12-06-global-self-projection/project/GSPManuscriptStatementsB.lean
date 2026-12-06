@@ -19,8 +19,8 @@ variable {A : Type}
 with no linearity assumption on competing encoders or their updates. -/
 def StrongWidths (C : DualTuple K X)
     (M : A → (i j : I) → X j →ₗ[K] X i) (offset : A → Plant X) (b : I → ℕ) : Prop :=
-  ∃ (Z : I → Type) (_ : ∀ i, Fintype (Z i)) (e : (i : I) → X i → Z i),
-    Encodes C M offset e ∧ ∀ i, Fintype.card (Z i) ≤ Fintype.card K ^ b i
+  ∃ (Z : I → Type) (inst : ∀ i, Fintype (Z i)) (e : (i : I) → X i → Z i),
+    Encodes C M offset e ∧ ∀ i, @Fintype.card (Z i) (inst i) ≤ Fintype.card K ^ b i
 
 /-- Exact local representation, including the total fixed-width cost
 and the proper-projection criterion (Theorem 3.1). -/
@@ -108,6 +108,46 @@ def NonuniformInformation71 (C : DualTuple K X)
 
 end LinearMemory
 
+def LocalMinimum31Claim : Prop :=
+  ∀ {K I : Type} [Field K] [Fintype K] [Fintype I] [DecidableEq I]
+    {X : I → Type} [∀ i, AddCommGroup (X i)] [∀ i, Module K (X i)]
+    [∀ i, FiniteDimensional K (X i)] [FiniteDimensional K (Plant X)]
+    {A : Type} (C : DualTuple K X)
+    (M : A → (i j : I) → X j →ₗ[K] X i) (offset : A → Plant X),
+    LocalMinimum31 C M offset
+
+def ThreeTierMemory36Claim : Prop :=
+  ∀ {K I : Type} [Field K] [Fintype K] [Fintype I] [DecidableEq I]
+    {X : I → Type} [∀ i, AddCommGroup (X i)] [∀ i, Module K (X i)]
+    [∀ i, FiniteDimensional K (X i)] [FiniteDimensional K (Plant X)]
+    {A : Type} (C : DualTuple K X)
+    (M : A → (i j : I) → X j →ₗ[K] X i) (offset : A → Plant X),
+    ThreeTierMemory36 C M offset
+
+def InformationDecomposition37Claim : Prop :=
+  ∀ {K I : Type} [Field K] [Fintype K] [Fintype I] [DecidableEq I]
+    {X : I → Type} [∀ i, AddCommGroup (X i)] [∀ i, Module K (X i)]
+    [∀ i, FiniteDimensional K (X i)] [FiniteDimensional K (Plant X)]
+    [∀ i,Fintype (X i)] [∀ i,DecidableEq (X i)]
+    {A : Type} (C : DualTuple K X)
+    (M : A → (i j : I) → X j →ₗ[K] X i) (offset : A → Plant X)
+    [Fintype (predictRows C M →ₗ[K] K)] [DecidableEq (predictRows C M →ₗ[K] K)]
+    [∀ i,Fintype (localRows C M i →ₗ[K] K)]
+    [∀ i,DecidableEq (localRows C M i →ₗ[K] K)],
+    InformationDecomposition37 C M offset
+
+def NonuniformInformation71Claim : Prop :=
+  ∀ {K I : Type} [Field K] [Fintype K] [Fintype I] [DecidableEq I]
+    {X : I → Type} [∀ i, AddCommGroup (X i)] [∀ i, Module K (X i)]
+    [∀ i, FiniteDimensional K (X i)] [FiniteDimensional K (Plant X)]
+    [∀ i,Fintype (X i)] [∀ i,DecidableEq (X i)]
+    {A : Type} (C : DualTuple K X)
+    (M : A → (i j : I) → X j →ₗ[K] X i) (offset : A → Plant X)
+    [Fintype (predictRows C M →ₗ[K] K)] [DecidableEq (predictRows C M →ₗ[K] K)]
+    [∀ i,Fintype (localRows C M i →ₗ[K] K)]
+    [∀ i,DecidableEq (localRows C M i →ₗ[K] K)],
+    NonuniformInformation71 C M offset
+
 open Nightfall.GSP.Activation
 
 section Trajectory
@@ -155,7 +195,7 @@ def SingleTrajectory83 : Prop :=
             (uniform (State (Fin n))) y)))) / Real.log 2 =
       ∑ r,p r*(∑ y,sliceMass (history σ head (π r) τ) (uniform (State (Fin n))) y *
         (usefulAt σ head (π r) τ y:ℝ))) ∧
-    (let p := ((2:ℝ)^(n-min B (min n (τ-1))))⁻¹
+    (let p := ((2:ℝ)^(n-min B (min n (τ-1))))⁻¹;
       (∀ (π : List Activation.F → Action),
         (∀ s : State (Fin n),∀ t < τ,(recordedAction σ head π s t).g=0) →
         (∀ s : State (Fin n),(chargedU (recordedAction σ head π s) τ).card ≤ B) →
@@ -200,7 +240,7 @@ def FullTrajectory84 : Prop :=
             (uniform (State (Fin n))) y))) / Real.log 2 =
       1+∑ r,p r*(∑ y,sliceMass (history σ head (π r) τ)
         (uniform (State (Fin n))) y*(rankAt σ head (π r) τ y:ℝ))) ∧
-    (let p := ((2:ℝ)^(n+1-min B (min (n+1) (τ-1))))⁻¹
+    (let p := ((2:ℝ)^(n+1-min B (min (n+1) (τ-1))))⁻¹;
       (∀ (π : List Activation.F → Action),
         (∀ s : State (Fin n),
           (chargedU (recordedAction σ head π s) τ).card+

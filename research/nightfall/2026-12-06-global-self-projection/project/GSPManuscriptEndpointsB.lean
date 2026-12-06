@@ -132,6 +132,22 @@ theorem nonuniform_information_71 (C : DualTuple K X)
 
 end LinearMemory
 
+theorem local_minimum_31_claim : LocalMinimum31Claim := by
+  intro K I _ _ _ _ X _ _ _ _ A C M offset 
+  exact local_minimum_31 C M offset
+
+theorem three_tier_memory_36_claim : ThreeTierMemory36Claim := by
+  intro K I _ _ _ _ X _ _ _ _ A C M offset 
+  exact three_tier_memory_36 C M offset
+
+theorem information_decomposition_37_claim : InformationDecomposition37Claim := by
+  intro K I _ _ _ _ X _ _ _ _ _ _ A C M offset _ _ _ _
+  exact information_decomposition_37 C M offset
+
+theorem nonuniform_information_71_claim : NonuniformInformation71Claim := by
+  intro K I _ _ _ _ X _ _ _ _ _ _ A C M offset _ _ _ _
+  exact nonuniform_information_71 C M offset
+
 open Nightfall.GSP.Activation
 
 theorem cyclic_transcript_83 : CyclicTranscript83 := by
