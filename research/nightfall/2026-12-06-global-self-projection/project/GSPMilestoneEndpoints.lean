@@ -126,6 +126,6 @@ theorem reversible_interfaces_82 (n : ℕ) (hn : 2≤n) :
   · intro p
     exact ⟨⟨p.1,p.2.1,0,p.2.2⟩,by simp [Activation.brokenLabel]⟩
   · decide
-  · simp [Activation.F,pow_add,Nat.mul_comm,Nat.mul_left_comm,Nat.mul_assoc]
+  · simp [Activation.F,pow_add,Nat.mul_comm,Nat.mul_left_comm,Nat.mul_assoc] <;> ring
 
 end Nightfall.GSP.Manuscript
