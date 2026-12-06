@@ -6,6 +6,7 @@
   ],
   "declarations": [
     "Nightfall.GEv6.FullRank.tensor_copies_trace_one",
-    "Nightfall.GEv6.FullRank.key_coarsening_positive"
+    "Nightfall.GEv6.FullRank.key_coarsening_positive",
+    "Nightfall.GEv6.FullRank.key_coarsening_eq_indicator"
   ]
 }

@@ -49,5 +49,17 @@ theorem key_coarsening_positive {D : Type*} [Fintype D] [DecidableEq D]
       abel
     rw [he]
     exact Matrix.posSemidef_sum (fun k _ => hE k)
+
+theorem key_coarsening_eq_indicator {D : Type*} [Fintype D] [DecidableEq D]
+    (E : K → Matrix D D ℂ) (S : Finset K) :
+    keyCoarsening E S = ∑ k, if k ∈ S then E k else 0 := by
+  classical
+  have hs : Finset.univ.filter (fun k => k ∈ S) = S := by
+    ext k
+    simp
+  calc
+    keyCoarsening E S = ∑ k ∈ Finset.univ.filter (fun k => k ∈ S), E k := by
+      rw [keyCoarsening, hs]
+    _ = ∑ k, if k ∈ S then E k else 0 := by rw [Finset.sum_filter]
 end
 end Nightfall.GEv6.FullRank
