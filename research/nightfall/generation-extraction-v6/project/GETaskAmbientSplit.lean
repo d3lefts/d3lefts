@@ -23,7 +23,7 @@ theorem task_subspace_has_additive_split (W : Submodule (ZMod 2) V) :
       ⟨W.sub_mem x.1.property y.1.property,he.symm ▸ U.sub_mem y.2.property x.2.property⟩
     have hb : W ⊓ U = ⊥ := hU.disjoint.eq_bot
     rw [hb] at hz
-    have hz0 : (x.1 : V) - (y.1 : V) = 0 := Submodule.mem_bot.mp hz
+    have hz0 : (x.1 : V) - (y.1 : V) = 0 := by simpa using hz
     have hw : x.1 = y.1 := Subtype.ext (sub_eq_zero.mp hz0)
     have hu : x.2 = y.2 := Subtype.ext (sub_eq_zero.mp (he.symm.trans hz0)).symm
     exact Prod.ext hw hu
