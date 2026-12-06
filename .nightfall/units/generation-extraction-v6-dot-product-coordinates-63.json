@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-dot-product-coordinates-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyProductCoordinates"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.tensor_copies_site_cross",
+    "Nightfall.GEv6.FullRank.tensor_copies_site_left_gram",
+    "Nightfall.GEv6.FullRank.tensor_copies_site_right_gram"
+  ]
+}
