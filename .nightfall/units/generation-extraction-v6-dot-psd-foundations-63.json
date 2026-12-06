@@ -1,0 +1,24 @@
+{
+  "id": "generation-extraction-v6-dot-psd-foundations-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyPSDCovariance",
+    "GEKeyDensityDom",
+    "GEKeyStateMix",
+    "GEKeyUniformCov"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.trace_pair_psd_cauchy",
+    "Nightfall.GEv6.FullRank.born_psd_pair_nonnegative",
+    "Nightfall.GEv6.FullRank.psd_centered_operator_covariance_le",
+    "Nightfall.GEv6.FullRank.mixed_unit_density_posDef",
+    "Nightfall.GEv6.FullRank.mixed_unit_density_trace_one",
+    "Nightfall.GEv6.FullRank.mixed_joint_trace_factor",
+    "Nightfall.GEv6.FullRank.mixed_unit_density_dominates",
+    "Nightfall.GEv6.FullRank.density_mean_sq_le_energy",
+    "Nightfall.GEv6.FullRank.covariance_mix_identity",
+    "Nightfall.GEv6.FullRank.state_mix_posDef",
+    "Nightfall.GEv6.FullRank.state_mix_trace_one",
+    "Nightfall.GEv6.FullRank.regularized_covariance_uniform"
+  ]
+}
