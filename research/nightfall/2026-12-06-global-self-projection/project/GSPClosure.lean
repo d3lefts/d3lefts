@@ -193,7 +193,7 @@ theorem strong_alphabet_lower {A : Type} {Z : I → Type}
   letI : FiniteDimensional K V := by
     dsimp [V]
     infer_instance
-  letI : Module.Free K V := Module.Free.of_basis (Basis.ofVectorSpace K V)
+  letI : Module.Free K V := Module.Free.of_basis (Module.Basis.ofVectorSpace K V)
   let b := Module.finBasis K V
   let equiv := b.dualBasis.equivFun.toEquiv
   letI : Fintype (V →ₗ[K] K) := Fintype.ofEquiv _ equiv.symm
