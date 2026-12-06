@@ -1,0 +1,11 @@
+{
+  "id": "generation-extraction-v6-dot-task-pricing-101",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETaskPricingEvent"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TaskPricing.binary_event_kl_le",
+    "Nightfall.GEv6.TaskPricing.pad_task_slices"
+  ]
+}
