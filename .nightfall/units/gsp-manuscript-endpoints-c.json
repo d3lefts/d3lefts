@@ -14,7 +14,7 @@
     "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
   ],
   "statement_module": "GSPManuscriptStatementsC",
-  "statement_sha256": "3c61093226d1c2f7c0bf16dfe84479149816f6f8c71467c4e7dea449a52e96e2",
+  "statement_sha256": "461ac9ebf0f137c2299cff3a1b137ba8dcd2ef027c59aa49b0cd19db2d6b5744",
   "statement_types": {
     "Nightfall.GSP.Manuscript.controlled_context_38": "Nightfall.GSP.Manuscript.ControlledContext38",
     "Nightfall.GSP.Manuscript.active_completeness_41": "Nightfall.GSP.Manuscript.ActiveCompleteness41",

@@ -18,9 +18,9 @@ def ControlledLaw {I : Type} [Fintype I] [DecidableEq I]
 history (and on a seed supplied as an argument). In a joint transcript,
 this fixes the policy factor independently of the hidden plant state. -/
 def causalWeight {A O : Type} (policy : List (O × A) → O → A → ℝ)
-    (prefix : List (O × A)) : List (O × A) → ℝ
+    (past : List (O × A)) : List (O × A) → ℝ
   | [] => 1
-  | (o,a)::w => policy prefix o a * causalWeight policy (prefix ++ [(o,a)]) w
+  | (o,a)::w => policy past o a * causalWeight policy (past ++ [(o,a)]) w
 
 /-- This is the actual closed-policy transcript recursion, rather than
 an assumption of equality of its output laws. -/
@@ -29,9 +29,9 @@ def causalLaw {A S O : Type} [Fintype S] [DecidableEq O]
     (policy : List (O × A) → O → A → ℝ) :
     List (O × A) → List (O × A) → O → S → ℝ
   | _, [], final, x => if out x=final then 1 else 0
-  | prefix, (o,a)::w, final, x =>
-    if out x=o then policy prefix o a *
-      ∑ y, K a x y * causalLaw K out policy (prefix ++ [(o,a)]) w final y
+  | past, (o,a)::w, final, x =>
+    if out x=o then policy past o a *
+      ∑ y, K a x y * causalLaw K out policy (past ++ [(o,a)]) w final y
     else 0
 
 /-- Controlled contextual alphabets, simultaneous attainment, local

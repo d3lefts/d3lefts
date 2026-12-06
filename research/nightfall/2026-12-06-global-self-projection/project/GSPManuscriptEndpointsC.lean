@@ -9,15 +9,15 @@ noncomputable section
 theorem causal_law_factor {A S O : Type} [Fintype S] [DecidableEq O]
     (K : A → S → S → ℝ) (out : S → O)
     (policy : List (O × A) → O → A → ℝ) :
-    ∀ w prefix final x,
-      causalLaw K out policy prefix w final x =
-        causalWeight policy prefix w * wordLaw K out w final x := by
+    ∀ w past final x,
+      causalLaw K out policy past w final x =
+        causalWeight policy past w * wordLaw K out w final x := by
   intro w
   induction w with
   | nil => intros; simp [causalLaw,causalWeight,wordLaw]
   | cons oa w ih =>
     rcases oa with ⟨o,a⟩
-    intro prefix final x
+    intro past final x
     simp only [causalLaw,causalWeight,wordLaw]
     split_ifs with h
     · simp_rw [ih]
