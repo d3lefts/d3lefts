@@ -1,0 +1,13 @@
+{
+  "id": "ge-v6-focus-72-residual-join",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETranscriptResidualJoin"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.transcript_pair_fiber",
+    "Nightfall.GEv6.transcript_pair_slice",
+    "Nightfall.GEv6.transcript_pair_posterior",
+    "Nightfall.GEv6.terminal_source_residual_read"
+  ]
+}
