@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-dot-general-endpoint-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyGeneralEndpoint"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.all_copy_psd_event_cap",
+    "Nightfall.GEv6.FullRank.born_psd_key_law_nonnegative",
+    "Nightfall.GEv6.FullRank.psd_no_positive_key_rate_of_subunit_maxcorr"
+  ]
+}
