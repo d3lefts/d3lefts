@@ -1,0 +1,21 @@
+{
+  "id": "gsp-manuscript-endpoints-d",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPManuscriptEndpointsD"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Manuscript.edge_capacity_32",
+    "Nightfall.GSP.Manuscript.stochastic_minimum_61"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ],
+  "statement_module": "GSPManuscriptStatementsD",
+  "statement_sha256": "ba7b482886ab046b605020fe172f8ea3ed29cf076b5878d1df9ac9842a249e87",
+  "statement_types": {
+    "Nightfall.GSP.Manuscript.edge_capacity_32": "Nightfall.GSP.Manuscript.EdgeCapacity32",
+    "Nightfall.GSP.Manuscript.stochastic_minimum_61": "Nightfall.GSP.Manuscript.StochasticMinimum61"
+  }
+}
