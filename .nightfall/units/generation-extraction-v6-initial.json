@@ -1361,6 +1361,7 @@
     "Nightfall.GEv6.FullRank.manuscript_faithful_maximal_correlation_lt_one",
     "Nightfall.GEv6.FullRank.KeyEventTable.marginal_gap_le_mismatch",
     "Nightfall.GEv6.FullRank.KeyEventTable.covariance_eq_variance_sub_mismatch",
-    "Nightfall.GEv6.FullRank.KeyEventTable.forces_error"
+    "Nightfall.GEv6.FullRank.KeyEventTable.forces_error",
+    "Nightfall.GEv6.FullRank.full_rank_quantum_maximal_correlation_lt_one"
   ]
 }
