@@ -1,3 +1,4 @@
+import GSPInitializationLift
 import GSPApproxClosure
 import GSPQuantumCore
 import GSPArms
