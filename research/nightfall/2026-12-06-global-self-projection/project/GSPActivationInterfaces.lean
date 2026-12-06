@@ -58,7 +58,9 @@ theorem restricted_trace_iff (σ : I ≃ I) (head : I) (s z : State I) :
     change s.c+s.a+(1-0)*s.b+0=z.c+z.a+(1-0)*z.b+0 at h1
     simp only [sub_zero,one_mul,add_zero] at h1
     rw [h0] at h1
-    exact Prod.ext h0 (add_left_cancel (by simpa only [add_assoc] using h1))
+    apply Prod.ext h0
+    change s.a+s.b=z.a+z.b
+    exact add_left_cancel (by simpa only [add_assoc] using h1)
   · intro h m t
     have hlabel : ∀ t,restrictedLabel (traj σ head (fun j => restrictedAction (m j)) s t)=
       restrictedLabel (traj σ head (fun j => restrictedAction (m j)) z t) := by

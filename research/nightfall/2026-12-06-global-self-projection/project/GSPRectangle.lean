@@ -50,8 +50,7 @@ theorem pairRow_product (x y : Plant X) (i : I)
         · intro h; funext j; by_cases hj : j=i
           · subst j; exact h
           · exact (ht j hj).trans (hoff j hj)
-      by_cases hxi : t i = x i <;> by_cases hyi : t i = y i <;>
-        simp [p,hx.mpr,hx,hyi,hxi,hy]
+      simp only [hx,hy,p,eq_self_iff_true,ite_true]
     · push_neg at ht
       obtain ⟨j,hj,hneq⟩ := ht
       have hx : t≠x := fun h => hneq (congrFun h j)

@@ -8,7 +8,10 @@ variable {K I G B : Type} [Field K] [Fintype G] [DecidableEq G]
 
 def supportPart (group : I → G) (g : G) : Submodule K (I → K) where
   carrier := {v | ∀ i,group i≠g → v i=0}
-  zero_mem' := by intros; rfl
+  zero_mem' := by
+    change ∀ i, group i ≠ g → (0 : I → K) i = 0
+    intro i hi
+    rfl
   add_mem' := by intro x y hx hy i hi; simp [hx i hi,hy i hi]
   smul_mem' := by intro a x hx i hi; simp [hx i hi]
 
@@ -73,7 +76,7 @@ theorem grouped_rank [Fintype I] (group : I → G) (W : Submodule K (I → K))
     (hW : ∀ g v,v∈W → projection group g v∈W) :
     Module.finrank K W=∑ g,Module.finrank K (groupedPart group W g) := by
   have h := (groupedDecomposition group W hW).finrank_eq
-  rw [Module.finrank_pi] at h
+  rw [Module.finrank_pi_fintype] at h
   exact h
 
 theorem scalar_invariance_rank [Fintype I]
@@ -145,7 +148,8 @@ theorem collision_trace_iff (lam : B → K) (s t : CollisionState K) :
     have hs := collision_word_factor lam w s
     have ht := collision_word_factor lam w t
     rw [h,←ht] at hs
-    exact congrArg Prod.fst hs
+    have hh := congrArg (fun p : K × K => p.1) hs
+    exact hh
 
 theorem collision_strong_injective {Z T : Type} (e : K×K → Z) (f : K → T)
     (hrec : ∀ x y,e x=e y → x.1=y.1)

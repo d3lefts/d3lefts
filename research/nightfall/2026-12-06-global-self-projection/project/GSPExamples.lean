@@ -74,8 +74,10 @@ theorem cancelWeak_exact (s : CancelState J V) (t : ℕ) :
   have h := iter_factor cancelWeak cancelLabelStep cancelWeakLabel cancelWeak_commutes
     (s.c,s.a,s.b) t
   have h' := iter_factor cancelStep cancelLabelStep cancelLabel cancelLabel_commutes s t
-  rw [←h'] at h
-  exact congrArg Prod.fst h
+  change cancelWeakLabel (iterStep cancelWeak (s.c,s.a,s.b) t) =
+    iterStep cancelLabelStep (cancelLabel s) t at h
+  have hh := congrArg (fun p : V × V => p.1) (h.trans h'.symm)
+  exact hh
 
 /-- Strong encoders must preserve the actual encoded successor. All
 label maps are arbitrary, with no linearity assumed. -/
@@ -190,12 +192,15 @@ theorem cancelInverse_step (s : CancelState J V) :
 
 theorem cancelStep_inverse (s : CancelState J V) :
     cancelStep (cancelInverse s)=s := by
-  simp only [cancelStep,cancelInverse]
+  let C := s.c-s.a-s.b
+  let X := fun j => s.x j-C
+  change cancelStep ⟨C,s.a-∑ j,X j,s.b+∑ j,X j,X⟩=s
   apply CancelState.ext
-  · abel
-  · abel
-  · abel
-  · funext j; abel
+  · simp [cancelStep,C]; abel
+  · simp [cancelStep]; abel
+  · simp [cancelStep]; abel
+  · funext j
+    simp [cancelStep,X]
 
 theorem cancel_bijective :
     Function.Bijective (cancelStep : CancelState J V → CancelState J V) :=
@@ -306,9 +311,12 @@ theorem correct_inputs_le {U Z : Type} [Fintype U] [Fintype Z]
     apply Subtype.ext
     have hu := (Finset.mem_filter.mp u.property).2
     have hv := (Finset.mem_filter.mp v.property).2
+    change encode u.val = encode v.val at he
     rw [he] at hu
     exact hu.symm.trans hv
-  simpa [good] using Fintype.card_le_of_injective _ hinj
+  change good.card ≤ Fintype.card Z
+  rw [← Fintype.card_coe]
+  exact Fintype.card_le_of_injective _ hinj
 
 theorem correct_probability_le {U Z : Type} [Fintype U] [Fintype Z]
     [DecidableEq U] [Nonempty U] (encode : U → Z) (guess : Z → U) :
@@ -339,7 +347,8 @@ theorem nonlinear_two (s : NonlinearState V) :
   · change s.c+s.b • s.a+s.b • s.a=s.c
     have h : s.b • s.a+s.b • s.a=0 := by
       rw [←add_smul]
-      have he : s.b+s.b=0 := by fin_cases s.b <;> decide
+      have hz (b : ZMod 2) : b+b=0 := by fin_cases b <;> rfl
+      have he : s.b+s.b=0 := hz s.b
       rw [he,zero_smul]
     rw [add_assoc,h,add_zero]
   · rfl

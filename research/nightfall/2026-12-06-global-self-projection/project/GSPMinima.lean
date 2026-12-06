@@ -28,7 +28,7 @@ theorem restrict_global_mode {A : Type}
   ext x
   change f (globalMode M a (injectBlock (K := K) j x)) = _
   rw [←sum_injectBlock (K := K) (globalMode M a (injectBlock (K := K) j x)),map_sum]
-  rw [Finset.sum_apply]
+  rw [LinearMap.sum_apply]
   apply Finset.sum_congr rfl
   intro i hi
   have he : globalMode M a (injectBlock (K := K) j x) i=M a i j x := by

@@ -1,4 +1,4 @@
-import GSPInformation
+import GSPProductKernel
 import GSPActivationBounds
 
 namespace Nightfall.GSP.Noisy
@@ -36,7 +36,7 @@ theorem tv_event (p q : T → ℝ) (E : T → Prop)
   have hab : a+b=0 := by
     unfold a b
     rw [←Finset.sum_add_distrib]
-    have he : (∑ t, (if E t then p t-q t else 0)+(if E t then 0 else p t-q t)) =
+    have he : (∑ t, ((if E t then p t-q t else 0)+(if E t then 0 else p t-q t))) =
         ∑ t,p t-q t := by
       apply Finset.sum_congr rfl
       intro t ht
@@ -90,7 +90,7 @@ variable {J : Type} [Fintype J] [DecidableEq J]
 
 abbrev Flat (J : Type) (n : ℕ) := Node J × Fin n → F
 
-def local {n : ℕ} (s : Flat J n) (i : Node J) : Fin n → F :=
+def localRegister {n : ℕ} (s : Flat J n) (i : Node J) : Fin n → F :=
   fun b => s (i,b)
 
 def cancel {n : ℕ} (s : Flat J n) : Flat J n
@@ -106,7 +106,8 @@ theorem bitMass_total (η : ℝ) (b : F) :
     ∑ y,bitMass η b y=1 := by
   have h : (Finset.univ : Finset F) = {0,1} := by decide
   rw [h]
-  fin_cases b <;> norm_num [bitMass,Finset.sum_insert] <;> ring
+  rcases Nightfall.GSP.Activation.bit_zero_or_one b with hb|hb <;>
+    rw [hb] <;> simp [bitMass,Finset.sum_insert] <;> ring
 
 def noisyLaw {n : ℕ} (η : ℝ) (s : Flat J n) : Flat J n → ℝ :=
   prodMass (fun t => bitMass η (cancel s t))
@@ -122,7 +123,7 @@ theorem noisyLaw_nonneg {n : ℕ} (η : ℝ) (hη : 0≤η) (hη' : η≤1)
   unfold noisyLaw prodMass
   apply Finset.prod_nonneg
   intro t ht
-  unfold bitMass
+  change 0 ≤ (if y t = cancel s t then 1-η else η)
   split_ifs <;> linarith
 
 /-- Exact marginal of the independent output-bit noise. No assumption
@@ -146,21 +147,23 @@ theorem noisy_bit_marginal {n : ℕ} (η : ℝ) (s : Flat J n)
     · rw [if_neg h]
       symm
       exact Finset.prod_eq_zero (Finset.mem_univ t) (by simp [p,h])
-  unfold eventMass
-  simp_rw [hterm]
+  change (∑ y : Flat J n, if y t=b then noisyLaw η s y else 0) = _
+  rw [show (∑ y : Flat J n, if y t=b then noisyLaw η s y else 0) = ∑ y,prodMass p y from
+    Finset.sum_congr rfl (fun y _ => hterm y)]
   rw [prodMass_sum,←Finset.mul_prod_erase Finset.univ (fun u => ∑ a,p u a)
     (Finset.mem_univ t)]
   have hrest : (∏ u∈Finset.univ.erase t,∑ a,p u a)=1 := by
     apply Finset.prod_eq_one
     intro u hu
     simp [p,(Finset.mem_erase.mp hu).1,bitMass_total]
-  simp [p,hrest]
+  rw [hrest,mul_one]
+  simp [p]
 
 variable {n : ℕ} {Z : Node J → Type}
   [∀ i,Fintype (Z i)] [∀ i,DecidableEq (Z i)]
 
 def encode (e : (i : Node J) → (Fin n→F) → Z i) (s : Flat J n) : Plant Z :=
-  fun i => e i (local s i)
+  fun i => e i (localRegister s i)
 
 def FiberBit (e : (i : Node J) → (Fin n→F) → Z i)
     (i : Node J) (k : Fin n) : Prop :=
@@ -188,13 +191,9 @@ theorem encoded_event_bit (e : (i : Node J) → (Fin n→F) → Z i)
   have he : eventMass (sliceMass (encode e) (noisyLaw η s))
       (fun z => decodeBit e i k (z i)=1)=
       eventMass (noisyLaw η s) (fun y => y (i,k)=1) := by
-    unfold eventMass sliceMass
-    simp only [ite_sum]
-    rw [Finset.sum_comm]
-    apply Finset.sum_congr rfl
-    intro y hy
-    simp only [encode,decodeBit_correct e i k h,local]
-    simp
+    have hh := ProductKernel.push_expectation (encode e) (noisyLaw η s)
+      (fun z => if decodeBit e i k (z i)=1 then (1:ℝ) else 0)
+    simpa only [eventMass,mul_ite,mul_one,mul_zero,encode,decodeBit_correct e i k h,localRegister] using hh
   rw [he,noisy_bit_marginal]
 
 /-- Approximation in next encoded-state law is the premise of
@@ -257,11 +256,11 @@ theorem same_encoded_single (e : (i : Node J) → (Fin n→F) → Z i)
   funext j
   by_cases hj : j=i
   · subst j
-    simpa [encode,local,single] using h
-  · simp [encode,local,single,hj]
+    simpa [encode,localRegister,single] using h
+  · simp [encode,localRegister,single,hj]
 
 /-- The complete robust injectivity implication on the actual
-cancellation family. Every local alphabet retains every bit when the
+cancellation family. Every localRegister alphabet retains every bit when the
 one-step total variation threshold is strict. -/
 theorem robust_cancellation_injective
     (e : (i : Node J) → (Fin n→F) → Z i)

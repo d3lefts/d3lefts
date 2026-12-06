@@ -34,11 +34,12 @@ theorem entropy_support_le (p : T → ℝ) (S : Finset T)
     have he : S=∅ := Finset.card_eq_zero.mp (by omega)
     simp [he] at ht
   have hN : 0<(S.card:ℝ) := by exact_mod_cast hn
-  have hc : ConcaveOn ℝ (Set.Ici (0:ℝ)) Real.negMulLog := by exact?
+  have hc : ConcaveOn ℝ (Set.Ici (0:ℝ)) Real.negMulLog := concaveOn_negMulLog
   have hw : ∑ x∈S,((S.card:ℝ)⁻¹)=1 := by
     rw [Finset.sum_const,nsmul_eq_mul,mul_inv_cancel₀ hN.ne']
+  have hm : ∀ x ∈ S, p x ∈ Set.Ici (0:ℝ) := fun x _ => hp x
   have h := hc.le_map_sum (s := S) (w := fun _ => (S.card:ℝ)⁻¹)
-    (p := p) (fun x _ => inv_nonneg.mpr hN.le) hw (fun x _ => hp x)
+    (p := p) (fun x _ => inv_nonneg.mpr hN.le) hw hm
   simp only [smul_eq_mul,←Finset.mul_sum,ht,mul_one] at h
   have hsum : entropy p=∑ x∈S,negMulLog (p x) := by
     unfold entropy
@@ -70,8 +71,9 @@ theorem entropy_mixture_concave {W : Type} [Fintype W]
   rw [Finset.sum_comm]
   apply Finset.sum_le_sum
   intro x hx
-  have hc : ConcaveOn ℝ (Set.Ici (0:ℝ)) Real.negMulLog := by exact?
-  exact hc.le_map_sum (s := Finset.univ) (fun z _ => hw z) hw1 (fun z _ => hp z x)
+  have hc : ConcaveOn ℝ (Set.Ici (0:ℝ)) Real.negMulLog := concaveOn_negMulLog
+  have hm : ∀ z ∈ (Finset.univ : Finset W), p z x ∈ Set.Ici (0:ℝ) := fun z _ => hp z x
+  exact hc.le_map_sum (s := Finset.univ) (fun z _ => hw z) hw1 hm
 
 noncomputable def binaryEntropy (e : ℝ) : ℝ :=
   negMulLog e+negMulLog (1-e)
@@ -120,19 +122,23 @@ theorem fano_one (p : T → ℝ) (hp : ∀ x,0≤p x) (hp1 : ∑ x,p x=1)
       simp
     · have h := entropy_support_le (conditionalMass e p true) (univ.erase a)
         (conditional_nonneg e p hp true) (conditional_total e p true hz)
-        (by intro x hx; have he : x=a := by simpa using hx; subst x; simp [conditionalMass,e])
+        (by
+          intro x hx
+          have he : x=a := by simpa using hx
+          subst x
+          simp [conditionalMass,e])
       have hcard : (univ.erase a).card=Fintype.card T-1 := by simp
       rw [hcard] at h
       rw [←hm1]
       exact mul_le_mul_of_nonneg_left h (slice_nonneg e p hp true)
-  rw [entropy_coarsening e p hp,hE,Fintype.sum_bool,hzero,zero_add]
+  rw [entropy_coarsening e p hp,hE,Fintype.sum_bool,hzero,add_zero]
   unfold fanoTerm
   linarith
 
 /-- Binary entropy concavity, followed by addition of the linear
 q-ary error term. It holds on the entire probability interval. -/
 theorem fano_concave (q : ℕ) : ConcaveOn ℝ (Set.Icc (0:ℝ) 1) (fanoTerm q) := by
-  have hc : ConcaveOn ℝ (Set.Ici (0:ℝ)) Real.negMulLog := by exact?
+  have hc : ConcaveOn ℝ (Set.Ici (0:ℝ)) Real.negMulLog := concaveOn_negMulLog
   constructor
   · exact convex_Icc _ _
   · intro x hx y hy a b ha hb hab
@@ -190,8 +196,9 @@ theorem fano_conditional (p : T×M → ℝ)
     · exact mul_le_mul_of_nonneg_left
         (by simpa [E,hm] using fano_one (Q m) (hQ0 m) (hQ1 m hm) (guess m))
         (hw0 m)
+  have hm : ∀ m ∈ (Finset.univ : Finset M), E m ∈ Set.Icc (0:ℝ) 1 := fun m _ => hE m
   have hJ := (fano_concave (Fintype.card T)).le_map_sum (s := Finset.univ)
-    (fun m _ => hw0 m) hw1 (fun m _ => hE m)
+    (fun m _ => hw0 m) hw1 hm
   have he : ∑ m,w m*E m=∑ m,w m*(1-Q m (guess m)) := by
     apply Finset.sum_congr rfl
     intro m hm
@@ -234,7 +241,7 @@ theorem message_capacity (p : T×M → ℝ)
             · simp [conditionalMass,q,he])
         rw [hh,mul_zero]
     simp_rw [hrow]
-    simp
+    simp [q]
   have h1 := entropy_coarsening Prod.fst p hp
   have h2 := entropy_coarsening Prod.snd p hp
   simp_rw [hproj] at h2
