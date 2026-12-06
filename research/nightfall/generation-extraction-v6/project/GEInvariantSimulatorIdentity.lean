@@ -120,8 +120,9 @@ theorem identity_coset_law (C : Submodule (ZMod 2) (Word n)) (p : Word n → ℝ
     (fun y => if cosetSet (identityCode C) y = K then (1 : ℝ) else 0)
   have h₂ := Extraction.sum_sliceMass_mul (cosetSet C) p
     (fun S => if identityCosetEmbedding S = K then (1 : ℝ) else 0)
+  simp only [identity_coset_set] at h₁
   unfold identityLaw sliceMass at *
-  simpa only [identity_coset_set,mul_ite,mul_one,mul_zero] using h₁.trans h₂.symm
+  simpa only [mul_ite,mul_one,mul_zero] using h₁.trans h₂.symm
 
 theorem identity_coset_entropy (C : Submodule (ZMod 2) (Word n)) (p : Word n → ℝ) :
     entropy (sliceMass (cosetSet (identityCode C)) (identityLaw p)) =
