@@ -1,0 +1,21 @@
+{
+  "id": "gsp-manuscript-example-minima",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPManuscriptExampleEndpoints"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Manuscript.star_minima_51",
+    "Nightfall.GSP.Manuscript.cancel_minima_52"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ],
+  "statement_module": "GSPManuscriptExampleStatements",
+  "statement_sha256": "5818731a3985f6048ffdfd0d793bf32524d89db89a93ad6e77370505a32d0578",
+  "statement_types": {
+    "Nightfall.GSP.Manuscript.star_minima_51": "Nightfall.GSP.Manuscript.StarMinima51",
+    "Nightfall.GSP.Manuscript.cancel_minima_52": "Nightfall.GSP.Manuscript.CancelMinima52"
+  }
+}
