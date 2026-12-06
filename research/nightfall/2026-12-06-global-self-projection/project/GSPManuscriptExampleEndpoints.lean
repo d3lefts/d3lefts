@@ -57,8 +57,8 @@ theorem star_minima_51 : StarMinima51 := by
   have heven : ∀ v : V,Fintype.card J • v=0 := by
     intro v
     obtain ⟨m,hm⟩ := hke
-    change k • v=0
-    rw [hm,add_nsmul]
+    change Fintype.card (Fin k) • v=0
+    rw [Fintype.card_fin,hm,add_nsmul]
     exact hchar _
   have hf : ∀ s : StarState J V,starStep (starStep (starStep (starStep s)))=s :=
     star_four heven hchar
@@ -93,7 +93,7 @@ theorem star_minima_51 : StarMinima51 := by
     have ha' : ∀ j,2^n≤Fintype.card (Z j) := fun j=>hV ▸ Fintype.card_le_of_injective (ea j) (ha j)
     refine ⟨hc',ha',?_⟩
     have hp' := alphabet_product_lower (2^n) ha'
-    change (2^n)^k≤_ at hp'
+    rw [Fintype.card_fin] at hp'
     rw [ht]
     exact Nat.mul_le_mul hc' hp'
   · intro C _ Z _ ec ea h
@@ -101,7 +101,7 @@ theorem star_minima_51 : StarMinima51 := by
     have hc' : 2^n≤Fintype.card C := hV ▸ Fintype.card_le_of_injective ec hc
     have ha' : ∀ j,2^n≤Fintype.card (Z j) := fun j=>hV ▸ Fintype.card_le_of_injective (ea j) (ha j)
     have hp' := alphabet_product_lower (2^n) ha'
-    change (2^n)^k≤_ at hp'
+    rw [Fintype.card_fin] at hp'
     rw [ht]
     exact Nat.mul_le_mul hc' hp'
   · constructor
@@ -114,7 +114,7 @@ theorem star_minima_51 : StarMinima51 := by
       subst t
       exact ⟨rfl,fun _=>rfl⟩
   · change Fintype.card V * Fintype.card (J→V)=_
-    rw [Fintype.card_fun,hV,Fintype.card_fin,ht]
+    rw [hV,Fintype.card_fun,hV,Fintype.card_fin,ht]
 
 theorem cancel_minima_52 : CancelMinima52 := by
   classical
@@ -132,7 +132,7 @@ theorem cancel_minima_52 : CancelMinima52 := by
   have hcard3 : Fintype.card (V×V×V)=q^(3*n) := by
     rw [Fintype.card_prod,Fintype.card_prod,hV,show 3*n=n+(n+n) by omega,pow_add,pow_add]
   have ht : q^((k+3)*n)=q^(3*n)*(q^n)^k := by
-    rw [show (k+3)*n=3*n+n*k by ring,pow_add,pow_mul]
+    rw [show (k+3)*n=3*n+n*k by ring,pow_add,pow_mul q n k]
   refine ⟨cancel_bijective,hs,cancel_predictive_iff,?_,?_,?_,cancelWeak_exact,?_,?_,hcard,hcard3,?_⟩
   · intro T _ e pred hp
     rw [←hcard]
@@ -144,7 +144,7 @@ theorem cancel_minima_52 : CancelMinima52 := by
   · intro s r
     exact (congrArg Prod.fst (iter_factor cancelStep cancelLabelStep cancelLabel
       cancelLabel_commutes s r)).symm
-  · intro C _ A _ B _ Z _ ec ea eb ex pred hp
+  · intro C A B _ _ _ Z _ ec ea eb ex pred hp
     obtain ⟨hc,ha,hb⟩ := cancel_weak_necessary ec ea eb ex pred hp
     have hc' : q^n≤Fintype.card C := hV ▸ Fintype.card_le_of_injective ec hc
     have ha' : q^n≤Fintype.card A := hV ▸ Fintype.card_le_of_injective ea ha
@@ -155,7 +155,7 @@ theorem cancel_minima_52 : CancelMinima52 := by
       rw [show 3*n=n+n+n by omega,pow_add,pow_add]
     rw [hpow,←mul_one (q^n*q^n*q^n)]
     exact Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul hc' ha') hb') (by simpa using hp')
-  · intro C _ A _ B _ Z _ ec ea eb ex h
+  · intro C A B _ _ _ Z _ ec ea eb ex h
     obtain ⟨hc,ha,hb,hx⟩ := cancel_strong_injective ec ea eb ex h
     have hc' : q^n≤Fintype.card C := hV ▸ Fintype.card_le_of_injective ec hc
     have ha' : q^n≤Fintype.card A := hV ▸ Fintype.card_le_of_injective ea ha
@@ -163,7 +163,7 @@ theorem cancel_minima_52 : CancelMinima52 := by
     have hx' : ∀ j,q^n≤Fintype.card (Z j) := fun j=>hV ▸ Fintype.card_le_of_injective (ex j) (hx j)
     refine ⟨hc',ha',hb',hx',?_⟩
     have hp' := alphabet_product_lower (q^n) hx'
-    change (q^n)^k≤_ at hp'
+    rw [Fintype.card_fin] at hp'
     have hpow : q^(3*n)=q^n*q^n*q^n := by
       rw [show 3*n=n+n+n by omega,pow_add,pow_add]
     rw [ht,hpow]
