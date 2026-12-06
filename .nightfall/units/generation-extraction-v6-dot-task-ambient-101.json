@@ -1,0 +1,15 @@
+{
+  "id": "generation-extraction-v6-dot-task-ambient-101",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETaskPricingAmbient"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TaskPricing.embed_center_total",
+    "Nightfall.GEv6.TaskPricing.embed_center_left",
+    "Nightfall.GEv6.TaskPricing.embed_center_kl",
+    "Nightfall.GEv6.TaskPricing.covered_targets_card",
+    "Nightfall.GEv6.TaskPricing.covered_targets_upper",
+    "Nightfall.GEv6.TaskPricing.embed_center_success"
+  ]
+}
