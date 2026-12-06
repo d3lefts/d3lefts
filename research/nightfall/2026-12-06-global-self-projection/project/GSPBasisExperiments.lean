@@ -25,6 +25,7 @@ section GeneralBasis
 variable {L V : Type} [Field L] [Fintype L] [DecidableEq L]
   [AddCommGroup V] [Module L V] [FiniteDimensional L V] [Fintype V]
 
+set_option maxHeartbeats 3000000 in
 /-- A spanning set of actual experiments contains a basis. Isolate the
 generic linear-algebra instance search from the dependent plant. -/
 theorem actual_span_basis (P : Submodule L (V →ₗ[L] L))
@@ -33,7 +34,10 @@ theorem actual_span_basis (P : Submodule L (V →ₗ[L] L))
       ∀ j,(b j).val∈T := by
   classical
   let S : Set P := {f | f.val∈T}
-  have hm : ∀ f∈T,f∈P := fun f hf=>hT ▸ Submodule.subset_span hf
+  have hm : ∀ f∈T,f∈P := by
+    intro f hf
+    rw [←hT]
+    exact Submodule.subset_span hf
   have himage : P.subtype '' S=T := by
     ext f
     constructor
@@ -46,8 +50,7 @@ theorem actual_span_basis (P : Submodule L (V →ₗ[L] L))
     rw [Submodule.map_span,himage,Submodule.map_subtype_top,hT]
   let J := ((linearIndepOn_empty L (id : P→P)).extend (Set.empty_subset S))
   let b : Module.Basis J L P := Module.Basis.ofSpan hs.ge
-  letI : Finite J := Finite.of_injective (fun j : J=>((j.val : P).val : V → L))
-    (fun j k h=>Subtype.ext (Subtype.ext (LinearMap.ext (congrFun h))))
+  letI : Finite J := b.finite_index_of_rank_lt_aleph0 (Module.rank_lt_aleph0 L P)
   letI : Fintype J := Fintype.ofFinite J
   let e : J ≃ Fin (Module.finrank L P) :=
     Fintype.equivOfCardEq (by rw [Fintype.card_fin,Module.finrank_eq_card_basis b])
