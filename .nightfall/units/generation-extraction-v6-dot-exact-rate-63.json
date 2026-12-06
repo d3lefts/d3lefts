@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-dot-exact-rate-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyExactRate"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.alphabet_exp_bound_implies_log_bound",
+    "Nightfall.GEv6.FullRank.normalized_finite_entropy_nonnegative",
+    "Nightfall.GEv6.FullRank.entropy_rate_eventual_of_liminf"
+  ]
+}
