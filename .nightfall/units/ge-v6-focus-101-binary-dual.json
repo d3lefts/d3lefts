@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-101-binary-dual",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETaskBinaryDual"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TaskPricing.binaryDualCharacterEquiv",
+    "Nightfall.GEv6.TaskPricing.binaryDualChar_phase"
+  ]
+}
