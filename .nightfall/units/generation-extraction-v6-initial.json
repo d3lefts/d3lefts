@@ -31,7 +31,10 @@
     "GETerminalTranscript",
     "GEUnreadPosterior",
     "GETranscriptCommon",
-    "GETaskIntrinsicCurve"
+    "GETaskIntrinsicCurve",
+    "GETaskBinaryDual",
+    "GETranscriptDepthGain",
+    "GETranscriptComponentLedger"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1487,6 +1490,13 @@
     "Nightfall.GEv6.recovered_component_entropy_le",
     "Nightfall.GEv6.TaskPricing.intrinsic_task_classical_curve",
     "Nightfall.GEv6.TaskPricing.intrinsic_task_normalized_attainment",
-    "Nightfall.GEv6.TaskPricing.intrinsic_task_quantum_upper"
+    "Nightfall.GEv6.TaskPricing.intrinsic_task_quantum_upper",
+    "Nightfall.GEv6.TaskPricing.binaryDualCharacterEquiv",
+    "Nightfall.GEv6.TaskPricing.binaryDualChar_phase",
+    "Nightfall.GEv6.depth_gains_eq_recursive_extraction",
+    "Nightfall.GEv6.layerwise_adaptive_information_ledger",
+    "Nightfall.GEv6.generatorInfo_eq_on_active_rows",
+    "Nightfall.GEv6.active_generator_component_split",
+    "Nightfall.GEv6.literal_history_component_split"
   ]
 }

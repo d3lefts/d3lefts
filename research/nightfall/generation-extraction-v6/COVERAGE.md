@@ -6,7 +6,7 @@ Checker PDF SHA256: 9ff9d65ee1f698c90bfcb8402c96f533f2ccc18e29df8ffa898ccf4b057a
 Base main commit: dc69025e9ae512a9524194c2177c3a52cbd9df14
 Compiler: unchanged repository lock v4.36.0-rc2; Mathlib 9d581dfff2e41de989072ea63abf3daf69311520.
 
-Status: initial source implementation, UNCOMPILED; not end-to-end coverage. This unit deliberately lists only implemented endpoints. Do not count helper lemmas as entire manuscript theorems. No new axioms, admitted proofs, or native-decide trust extensions are intended.
+Status: 31 of 42 numbered results match certified Lean statements. A historical aggregate checkpoint passed; the complete manuscript and its final aggregate source-only replay remain open. Count manuscript results separately from helper declarations; no additional axioms, admitted proofs, or native-decide trust extensions.
 
 | v6 result | Existing dependency or new work | Remaining gate |
 |---|---|---|
@@ -492,3 +492,9 @@ The [joint key-law receipt](https://github.com/d3lefts/d3lefts/actions/runs/4759
 §7.2 literal transcript milestone: [fresh source-only kernel replay](https://github.com/d3lefts/d3lefts/actions/runs/47665271507/artifacts/15995180874) on `429f00e086d8556f013d284b6cc7cee1d8e52c17` (SHA-256 `92a19c276bdee91130430f3c31e0d12c133c03326b5a0e9fbd49a127caeda54c`, standard axioms only). Exact source blobs integrated. The terminal ledger identifies the actual coordinate/answer history, the residual information on unread coordinates, the MSE extraction inequality, full-support rigidity and zero-error recovery of the common label after one whole side. Per-read sum and remaining clause bridges still open. **31/42 exact sign-offs.**
 
 §10.1 intrinsic-curve checkpoint: [source-only kernel replay](https://github.com/d3lefts/d3lefts/actions/runs/47672644225/artifacts/15998572996) on `21fa72ba27d41fcb2edcdc262e55ed1284fd55ff`, artifact SHA-256 `0a0a00c26cdd9b1e0fe2d5b918cc87fffe010c1673eaf3fae538f6b127e634c9`, standard axioms only. Integrated the exact blob for the unsplit finite binary subspace cost, zero-failure formula, normalized attaining circuit and upper bound. Ambient uniform-secret/oracle equivalence remains a distinct gate. Exact sign-offs remain **31/42**; refreshed proof index and endpoint intake to distinguish these scoped checks from manuscript sign-off.
+
+### Aggregate checkpoint and scoped kernel receipts
+
+The [uncached aggregate checkpoint](https://github.com/d3lefts/d3lefts/actions/runs/47655879655/artifacts/16002023050) on `755d7967097f3479c03fbd2af74ee09d89d8826f` passed source-only replay and named axiom audit for its 21 manifest modules and 1,433 named declarations. Artifact SHA-256: `5fa3332b88dae9e7c272469e835a5743117aa0864ccfe682e0cea6fcdf4728ac`. This is a historical checkpoint, not whole-manuscript certification or a receipt for the later modules.
+
+Integrated the exact replayed blobs for the [binary dual and phase identity](https://github.com/d3lefts/d3lefts/actions/runs/47683770204/artifacts/16002591292) (§10.1), the [recursive paid-depth gain ledger](https://github.com/d3lefts/d3lefts/actions/runs/47683765007/artifacts/16001819725) and the [literal-history common-label split](https://github.com/d3lefts/d3lefts/actions/runs/47681951372/artifacts/16003041153) (§7.2). The dependency and remaining clause correspondence are tracked in the proof index. **31/42 exact sign-offs.** Shared selector and compiler pin unchanged.

@@ -2,7 +2,7 @@
   "schema": "nightfall-endpoint-intake/v1",
   "manuscript": "Generation and Extraction v6",
   "manuscript_sha256": "30ea043156c51b8650622a23c8083153676df840b38455413c83bc55482417c2",
-  "source": "cert/generation-extraction-v6: MANUSCRIPT_PROOF_INDEX.md and COVERAGE.md; 31/42 exact matches, with later partial receipts for §7.2 and §10.1.",
+  "source": "cert/generation-extraction-v6: MANUSCRIPT_PROOF_INDEX.md and COVERAGE.md; 31/42 exact matches and later scoped receipts.",
   "note": "Dependency edges are work-planning judgments from the proof index, not formal Lean imports. Reported matches are ledger-derived, not independently recertified. The exact frozen proposition types and terminal map remain to be authored/reviewed.",
   "obligations": [
     {
@@ -111,7 +111,7 @@
       "label": "cor:symmetry",
       "source_page": 21,
       "proof_provenance": "Explicit proof",
-      "source_lead": "5.6; invariance implies uniform conditional cosets.",
+      "source_lead": "Partial scope: [focused kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47680918342/artifacts/16001516780) verifies translated-code mixture generation, the uniform conditional cosets and exact entropy charge. Open: literal word-law transport of the read budget and actual simulator correspondence.",
       "state": "open",
       "depends_on": [
         "5.6"
@@ -227,7 +227,7 @@
       "label": "thm:onepot",
       "source_page": 34,
       "proof_provenance": "Explicit proof",
-      "source_lead": "Partial scope, kernel verified in [literal-transcript receipt](https://github.com/d3lefts/d3lefts/actions/runs/47665271507/artifacts/15995180874): actual terminal-history accounting, unread posterior, exact MSE requirement, full-support rigidity and whole-side GK recovery. Open: per-read sum identification, component drift/sandwich and remaining (d)–(g) clause correspondence.",
+      "source_lead": "Partial scope: [literal transcript](https://github.com/d3lefts/d3lefts/actions/runs/47665271507/artifacts/15995180874), [paid-depth sum](https://github.com/d3lefts/d3lefts/actions/runs/47683765007/artifacts/16001819725) and [history component split](https://github.com/d3lefts/d3lefts/actions/runs/47681951372/artifacts/16003041153) passed source-only kernel replay. Open: identify recursive gain with the literal history sum and finish component drift, the DSBS sandwich and remaining clause correspondence.",
       "state": "open",
       "depends_on": [
         "3.1",
@@ -319,7 +319,7 @@
       "label": "thm:taskcurve",
       "source_page": 49,
       "proof_provenance": "Explicit proof",
-      "source_lead": "Partial scope, kernel verified in [intrinsic curve receipt](https://github.com/d3lefts/d3lefts/actions/runs/47672644225/artifacts/15998572996): exact ambient-subspace classical pricing and the sharp upper bound plus normalized attaining circuit on split characters. Open: literal uniform ambient secret/oracle and optimum-model correspondence.",
+      "source_lead": "Partial scope: [intrinsic curve](https://github.com/d3lefts/d3lefts/actions/runs/47672644225/artifacts/15998572996) and [binary dual](https://github.com/d3lefts/d3lefts/actions/runs/47683770204/artifacts/16002591292) passed source-only kernel replay. The full ambient normalized oracle circuit and optimum-model correspondence remain open.",
       "state": "open",
       "depends_on": []
     },
