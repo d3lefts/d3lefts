@@ -23,7 +23,11 @@
     "GEKeyEndpoint63",
     "GEKeyAllCopies",
     "GEKeyCapacity",
-    "GETaskPricingExact"
+    "GETaskPricingExact",
+    "GETaskAmbientSplit",
+    "GETaskAmbientExact",
+    "GETaskLargestAmbient",
+    "GETaskCompleteMeasurement"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1461,6 +1465,15 @@
     "Nightfall.GEv6.FullRank.all_copy_psd_event_cap",
     "Nightfall.GEv6.TaskPricing.robust_task_price_exact",
     "Nightfall.GEv6.TaskPricing.exact_task_price_zero_failure",
-    "Nightfall.GEv6.TaskPricing.maximum_slice_clean_witness"
+    "Nightfall.GEv6.TaskPricing.maximum_slice_clean_witness",
+    "Nightfall.GEv6.task_subspace_has_additive_split",
+    "Nightfall.GEv6.mapped_query_ball_eq",
+    "Nightfall.GEv6.TaskPricing.ambient_robust_task_price_exact",
+    "Nightfall.GEv6.TaskPricing.actual_largest_slice_eq",
+    "Nightfall.GEv6.TaskPricing.first_principles_ambient_task_price",
+    "Nightfall.GEv6.TaskPricing.first_principles_ambient_zero_failure",
+    "Nightfall.GEv6.SliceCircuit.padded_circuit_preserves_energy",
+    "Nightfall.GEv6.SliceCircuit.full_register_fourier_complete",
+    "Nightfall.GEv6.SliceCircuit.normalized_max_slice_protocol"
   ]
 }
