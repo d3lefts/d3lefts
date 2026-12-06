@@ -1,0 +1,25 @@
+{
+  "id": "gsp-manuscript-endpoints-a",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPManuscriptEndpointsA"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Manuscript.random_initialization_35",
+    "Nightfall.GSP.Manuscript.noisy_closure_63",
+    "Nightfall.GSP.Manuscript.noisy_closure_attainment_63",
+    "Nightfall.GSP.Manuscript.rectangle_72"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ],
+  "statement_module": "GSPManuscriptStatementsA",
+  "statement_sha256": "7fe8f66c2ab509397058dd284229b420a0ff0c329bf46acacb3ed7499980580f",
+  "statement_types": {
+    "Nightfall.GSP.Manuscript.random_initialization_35": "Nightfall.GSP.Manuscript.RandomInitialization35",
+    "Nightfall.GSP.Manuscript.noisy_closure_63": "Nightfall.GSP.Manuscript.NoisyClosure63",
+    "Nightfall.GSP.Manuscript.noisy_closure_attainment_63": "Nightfall.GSP.Manuscript.NoisyClosureAttainment63",
+    "Nightfall.GSP.Manuscript.rectangle_72": "Nightfall.GSP.Manuscript.Rectangle72"
+  }
+}
