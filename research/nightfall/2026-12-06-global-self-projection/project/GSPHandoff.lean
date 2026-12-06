@@ -1,4 +1,4 @@
-import GSPActivationRank
+import GSPActivationProbability
 import GSPExamples
 import GSPRefinement
 import GSPFeedback
