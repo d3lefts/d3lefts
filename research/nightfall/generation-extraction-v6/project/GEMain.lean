@@ -4,6 +4,7 @@ import GEQuadraticSphere
 import GEVanishingKeyEvent
 import GEKeyRate
 import GEKeyEventTable
+import GEKeyJointLaw
 import GEOrderFourShadow117
 import GEPauliGHZ
 import GECosetSignInformation
