@@ -145,7 +145,7 @@ theorem dual_card {Y : Type} [AddCommGroup Y] [Module K Y]
     Nat.card (Y →ₗ[K] K)=Fintype.card K ^ Module.finrank K Y := by
   classical
   let b := Module.finBasis K Y
-  let e := b.dualBasis.equivFun
+  let e := b.dualBasis.equivFun.toEquiv
   rw [Nat.card_congr e,Nat.card_eq_fintype_card,Fintype.card_fun,Fintype.card_fin]
 
 theorem evaluation_alphabet_minimum {Y Z : Type} [AddCommGroup Y] [Module K Y]
