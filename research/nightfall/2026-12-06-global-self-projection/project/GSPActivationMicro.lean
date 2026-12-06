@@ -84,7 +84,8 @@ theorem passive_micro_uniform (σ : I ≃ I) (head : I)
   refine ⟨?_,he⟩
   intro x
   rw [hu x,he,Nat.cast_pow]
-  norm_num
+  by_cases hx : x∈targetSet (history σ head π τ) State.x (history σ head π τ z) <;>
+    simp [h,hx]
 
 theorem passive_micro_support_shape (σ : I ≃ I) (head : I)
     (π : List F → Action) (τ : ℕ) (hτ : 1≤ τ) (z : State I)
@@ -116,7 +117,7 @@ theorem passive_micro_entropy (σ : I ≃ I) (head : I)
       fun x => if x∈S then (S.card:ℝ)⁻¹ else 0 := by
     funext x
     rw [hu x,hc,Nat.cast_pow]
-    norm_num
+    by_cases hx : x∈S <;> simp [S] at hx <;> simp [S,hx]
   rw [he,entropy_on_uniform_support S hs,hc,Nat.cast_pow,Real.log_pow]
   norm_num
 
@@ -161,7 +162,8 @@ theorem micro_guessing_converse (σ : I ≃ I) (head : I)
           unfold p
           positivity
       · have hz : fiberCard h y=0 := by omega
-        simp [history_mass,hz]
+        have hz' : fiberCard (history σ head π τ) y=0 := hz
+        simp [history_mass,hz,hz']
     _ = p := by rw [←Finset.sum_mul,slice_mass_total,uniform_total,one_mul]
 
 /-- Explicit attainment for every microscopic budget and horizon.
