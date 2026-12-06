@@ -268,7 +268,15 @@ theorem causal_fiber_sufficient {I : Type} [DecidableEq I] (σ : I ≃ I) (head 
 
 /-- Binary row coefficient when g=0: 1+(1-u)=u. -/
 theorem passive_coeff (u : F) : 1+(1-0)*(1-u) = u := by
-  fin_cases u <;> decide
+  have hu := ZMod.val_lt u
+  have h : u.val = 0 ∨ u.val = 1 := by omega
+  rcases h with h | h
+  · have hz : u = 0 := (ZMod.val_injective 2) (by simpa [ZMod.val_zero] using h)
+    rw [hz]
+    decide
+  · have ho : u = 1 := (ZMod.val_injective 2) (by simpa [ZMod.val_one_eq_one_mod] using h)
+    rw [ho]
+    decide
 
 theorem rowEval_passive {I : Type} (σ : I ≃ I) (head : I) (m : ℕ → Action)
     (s z : State I) (t : ℕ) (hg : (m t).g = 0) :
@@ -276,7 +284,13 @@ theorem rowEval_passive {I : Type} (σ : I ≃ I) (head : I) (m : ℕ → Action
       ∑ j ∈ Finset.range t, (m j).u * deltaX s z (orbit σ j head) := by
   unfold rowEval
   rw [hg]
-  simp only [passive_coeff, sub_zero, one_mul]
+  simp only [sub_zero, one_mul] at *
+  congr 1
+  apply Finset.sum_congr rfl
+  intro j hj
+  have h := passive_coeff (m j).u
+  simp only [sub_zero, one_mul] at h
+  rw [h]
 
 /-- For g=0, the exact constraints are the branch sum and one original
 coordinate per useful activation (including repeated orbit visits).
