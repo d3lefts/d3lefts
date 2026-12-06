@@ -86,6 +86,7 @@ theorem noisy_central_minimum {T : Type} [Fintype T]
     have hl : ∀ w final,wordLaw (fun (_ : Unit)=>noisyLaw η) center w final (r p)=
         wordLaw (fun (_ : Unit)=>noisyLaw η) center w final (r q) := by
       intro w final
+      change e (r p)=e (r q) at he
       rw [←hp,←hp,he]
     have h := (record_law_iff η hη (r p) (r q)).mp hl
     simpa only [hr] using h
@@ -111,13 +112,19 @@ theorem noisy_weak_minimum {Z : Node J→Type} [∀ i,Fintype (Z i)]
   constructor
   · intro u v he
     have h := force (single .c u) (single .c v) (same_encoded_single e .c u v he)
-    simpa [central,center,localRegister,single] using congrArg Prod.fst h
+    funext k
+    have hk := congrFun (congrArg Prod.fst h) k
+    simpa [central,center,localRegister,single] using hk
   constructor
   · intro u v he
     have h := force (single .a u) (single .a v) (same_encoded_single e .a u v he)
-    simpa [central,center,localRegister,single] using congrArg Prod.snd h
+    funext k
+    have hk := congrFun (congrArg Prod.snd h) k
+    simpa [central,center,localRegister,single,Pi.add_apply] using hk
   · intro u v he
     have h := force (single .b u) (single .b v) (same_encoded_single e .b u v he)
-    simpa [central,center,localRegister,single] using congrArg Prod.snd h
+    funext k
+    have hk := congrFun (congrArg Prod.snd h) k
+    simpa [central,center,localRegister,single,Pi.add_apply] using hk
 
 end Nightfall.GSP.NoisyHistory
