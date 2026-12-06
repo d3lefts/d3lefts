@@ -33,6 +33,10 @@ patches = {
         ("diag, mul_apply, vecMulVec_apply, Pi.star_apply]", "diag, Matrix.mul_apply, Matrix.vecMulVec_apply, Pi.star_apply]"),
         ("simp [trace, mul_apply, single_apply, ite_and, Finset.sum_ite_eq]", "simp [trace, Matrix.mul_apply, Matrix.single_apply, ite_and, Finset.sum_ite_eq]"),
     ],
+    "Entropy/Relative/EffectRelativeEntropy.lean": [
+        ("simp only [mul_apply, conjTranspose_apply, twoOutcomeIsometry", "simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, twoOutcomeIsometry"),
+        ("simp [mul_apply, conjTranspose_apply, twoOutcomeIsometry", "simp [Matrix.mul_apply, Matrix.conjTranspose_apply, twoOutcomeIsometry"),
+    ],
     "Algebra/PartialTrace.lean": [
         ("simp [hBA, one_apply]", "simp [hBA, Matrix.one_apply]"),
         ("partialTraceRight_apply, mul_apply, Fintype.sum_prod_type, kroneckerMap_apply,\n    one_apply,", "partialTraceRight_apply, Matrix.mul_apply, Fintype.sum_prod_type, kroneckerMap_apply,\n    Matrix.one_apply,"),
