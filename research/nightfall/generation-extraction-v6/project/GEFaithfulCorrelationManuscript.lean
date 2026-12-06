@@ -106,5 +106,36 @@ theorem manuscript_faithful_maximal_correlation_lt_one
   have h := hbound (x,y) ⟨⟨a,hx⟩,b⟩
   simpa only [f, local_cross_trace] using h
 
+/-- Actual observable values in the defining optimization for quantum
+maximal correlation. Both local observables are centered and normalized. -/
+def maximalCorrelationValues (ρ : Sq (I × J)) : Set ℝ :=
+  {u | ∃ (X : Sq I) (Y : Sq J),
+    (ρ * (X ⊗ₖ (1 : Sq J))).trace = 0 ∧
+    (ρ * ((1 : Sq I) ⊗ₖ Y)).trace = 0 ∧
+    (ρ * ((X.conjTranspose * X) ⊗ₖ (1 : Sq J))).trace = 1 ∧
+    (ρ * ((1 : Sq I) ⊗ₖ (Y.conjTranspose * Y))).trace = 1 ∧
+    u = ‖(ρ * (X.conjTranspose ⊗ₖ Y)).trace‖}
+
+/-- The supremum formulation agrees with a nonempty attained maximum;
+including zero gives value zero for a trivial local observable space. -/
+def quantumMaximalCorrelation (ρ : Sq (I × J)) : ℝ :=
+  sSup (insert 0 (maximalCorrelationValues ρ))
+
+/-- Proposition 6.2, with maximal correlation defined by the stated
+centered, normalized local-operator optimization. -/
+theorem full_rank_quantum_maximal_correlation_lt_one
+    (ρ : Sq (I × J)) (hr : ρ.PosDef) (ht : ρ.trace = 1) :
+    quantumMaximalCorrelation ρ < 1 := by
+  obtain ⟨m, hm, hbound⟩ := manuscript_faithful_maximal_correlation_lt_one ρ hr ht
+  have h : quantumMaximalCorrelation ρ ≤ max 0 m := by
+    unfold quantumMaximalCorrelation
+    apply csSup_le ⟨0, by simp⟩
+    intro x hx
+    rcases Set.mem_insert_iff.mp hx with rfl | hx
+    · exact le_max_left _ _
+    · obtain ⟨X,Y,hX,_,hnX,hnY,rfl⟩ := hx
+      exact (hbound X Y hX hnX hnY).trans (le_max_right _ _)
+  exact h.trans_lt (max_lt (by norm_num) hm)
+
 end
 end Nightfall.GEv6.FullRank

@@ -9,6 +9,7 @@
     "Nightfall.GEv6.FullRank.localRight_norm_trace",
     "Nightfall.GEv6.FullRank.local_cross_trace",
     "Nightfall.GEv6.FullRank.faithful_local_correlation_norm_lt",
-    "Nightfall.GEv6.FullRank.manuscript_faithful_maximal_correlation_lt_one"
+    "Nightfall.GEv6.FullRank.manuscript_faithful_maximal_correlation_lt_one",
+    "Nightfall.GEv6.FullRank.full_rank_quantum_maximal_correlation_lt_one"
   ]
 }
