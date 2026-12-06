@@ -1,0 +1,15 @@
+{
+  "id": "generation-extraction-v6-dot-smooth-limit-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeySmoothLimit"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.tensor_copies_psd",
+    "Nightfall.GEv6.FullRank.continuous_state_mix",
+    "Nightfall.GEv6.FullRank.zero_state_mix",
+    "Nightfall.GEv6.FullRank.continuous_tensor_copies_entry",
+    "Nightfall.GEv6.FullRank.continuous_tensor_copy_born_moment",
+    "Nightfall.GEv6.FullRank.smooth_copy_born_moment_tendsto"
+  ]
+}
