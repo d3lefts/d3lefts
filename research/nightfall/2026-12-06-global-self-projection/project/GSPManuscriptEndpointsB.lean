@@ -36,7 +36,10 @@ theorem strong_widths_iff (C : DualTuple K X)
       ((strong_alphabet_lower C M offset e he i).trans (hb i))
   · intro h
     let Z := fun i => leastRows C M i →ₗ[K] K
-    letI : ∀ i,Fintype (Z i) := fun i => Fintype.ofFinite _
+    letI : ∀ i,Fintype (Z i) := fun i =>
+      letI : FiniteDimensional K (X i) := inferInstance
+      Fintype.ofEquiv (Fin (Module.finrank K (leastRows C M i)) → K)
+        (Module.finBasis K (↥(leastRows C M i))).dualBasis.equivFun.symm.toEquiv
     refine ⟨Z,inferInstance,fun i => rowEvalMap (leastRows C M i),
       strong_linear_attainment C M offset,?_⟩
     intro i
