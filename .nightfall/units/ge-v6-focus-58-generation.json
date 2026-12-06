@@ -1,0 +1,15 @@
+{
+  "id": "ge-v6-focus-58-generation",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEEndpoint58Proof"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Endpoint58.invariant_generation"
+  ],
+  "statement_module": "GEEndpoint58Statements",
+  "statement_sha256": "3f19c8c1538f723684f16e6fcf72ae0b601157e1ce7cac13221451ecd165b6a6",
+  "statement_types": {
+    "Nightfall.GEv6.Endpoint58.invariant_generation": "Nightfall.GEv6.Endpoint58.invariantGenerationClaim"
+  }
+}

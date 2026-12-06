@@ -1,7 +1,4 @@
-import GETensorCodeBridge
-import GETensorRankBall
-import GEParallelOptimum
-import GEBlockAlgebraDim
+import GETensorCompositionModel
 
 /-! Corollary 9.1: assemble the actual minimum-locality tensor code
 from the already implemented all-depth geometry and resource identities.
@@ -103,7 +100,8 @@ theorem tensorCode_move_span_dimension (L : ℕ) :
 theorem tensorCode_parallel_cost_bits (L : ℕ) :
     blockCost (2^L) (uniformCode (tensorCode L)) / Real.log 2 = (2:ℝ)^L - 1 := by
   rw [parallel_optimum _ _ (by positivity),tensorCode_dim,tensorCode_parallel_index]
-  rw [mul_div_cancel_right₀ _ (ne_of_gt (Real.log_pos (by norm_num)))]
+  have hlog : Real.log 2 ≠ 0 := ne_of_gt (Real.log_pos (by norm_num))
+  field_simp [hlog]
   push_cast
   ring
 
@@ -123,15 +121,9 @@ theorem tensorCode_generated_algebra_dimension (L : ℕ) :
 
 /-- The two conventions label the same three nonzero factors, but
 zero-slice label 0 corresponds to row 1 and zero-slice label 1 to row 0. -/
-def complementLabel (i : Fin 3) : Fin 3 := if i=0 then 1 else if i=1 then 0 else 2
-
 theorem complementLabel_involutive : Function.Involutive complementLabel := by
   intro i
   fin_cases i <;> decide
-
-def complementSite : (L : ℕ) → Sites L → Sites L
-  | 0, r => r
-  | L+1, (i,r) => (complementLabel i,complementSite L r)
 
 theorem complementSite_involutive (L : ℕ) : Function.Involutive (complementSite L) := by
   induction L with
@@ -163,9 +155,6 @@ theorem restrict_pureWord_eq_coefficient (L : ℕ) (r : Sites L) :
       fin_cases j <;> fin_cases i <;> decide
     rw [← hf]
     split_ifs <;> simp
-
-def codeCoefficientEquiv (L : ℕ) : tensorCode L ≃ₗ[ZMod 2] (BasisSites L → ZMod 2) :=
-  (axisToTensor L).symm.trans (LinearEquiv.ofBijective (restrictLinear L) (restrictLinear_bijective L))
 
 theorem codeCoefficientEquiv_pure (L : ℕ) (r : Sites L)
     (g : tensorCode L) (hg : (g : Word (3^L)) = reindexWord L (pureWord L r)) :
@@ -271,9 +260,6 @@ theorem translationBall_iff_tensorRank (L t : ℕ) (g : tensorCode L) :
         simp only [a,b,LinearEquiv.apply_symm_apply]
         rw [← hs,List.sum_cons,add_comm]
 
-def coefficientRankBall (L t : ℕ) : Finset (BasisSites L → ZMod 2) :=
-  univ.filter (InTensorRankBall L t)
-
 theorem coefficient_rank_ball_card (L t : ℕ) :
     (translationBall (tensorCode L) (2^L) t).card = (coefficientRankBall L t).card := by
   classical
@@ -299,6 +285,65 @@ theorem tensorCode_rank_filtration (L t : ℕ) :
         Submodule ℂ (Matrix (tensorCode L) (tensorCode L) ℂ)) =
       (coefficientRankBall L (t+1)).card * 2^((2:ℕ)^L) := by
   rw [tensorCode_composition_rank,coefficient_rank_ball_card]
+
+/-- A step budget is a sum of actual admissible codeword differences,
+including the permitted zero step. -/
+theorem withinMoves_iff_translationBall (L t : ℕ) (x y : tensorCode L) :
+    TensorWithinMoves L t x y ↔ y-x ∈ translationBall (tensorCode L) (2^L) t := by
+  induction t generalizing y with
+  | zero =>
+    change (x=y) ↔ y-x ∈ translationBall (tensorCode L) (2^L) 0
+    simp [translationBall,sub_eq_zero,eq_comm]
+  | succ t ih =>
+    constructor
+    · rintro ⟨z,hz,hm⟩
+      rw [translationBall,mem_image]
+      refine ⟨(z-x,y-z),mem_product.mpr ⟨(ih z).mp hz,?_⟩,by abel⟩
+      apply mem_filter.mpr
+      refine ⟨mem_univ _,?_⟩
+      change wt (y.val-z.val) ≤ 2^L
+      rw [← diffCount_eq_wt_sub]
+      exact hm.2.2
+    · intro hy
+      rw [translationBall,mem_image] at hy
+      obtain ⟨⟨a,b⟩,hab,he⟩ := hy
+      obtain ⟨ha,hb⟩ := mem_product.mp hab
+      let z := x+a
+      refine ⟨z,(ih z).mpr ?_,?_⟩
+      · have hz : z-x=a := by dsimp [z]; abel
+        rwa [hz]
+      · have hstep : y-z=b := by
+          dsimp [z]
+          calc
+            y-(x+a) = (y-x)-a := by abel
+            _ = b := by rw [← he]; abel
+        refine ⟨z.property,y.property,?_⟩
+        rw [diffCount_eq_wt_sub]
+        change wt ((y-z : tensorCode L) : Word (3^L)) ≤ _
+        rw [hstep]
+        exact (mem_filter.mp hb).2
+
+theorem withinMoves_iff_tensorRank (L t : ℕ) (x y : tensorCode L) :
+    TensorWithinMoves L t x y ↔
+      InTensorRankBall L t (codeCoefficientEquiv L y - codeCoefficientEquiv L x) := by
+  rw [withinMoves_iff_translationBall,translationBall_iff_tensorRank,map_sub]
+
+theorem tensorCode_observable_gap_bits (L : ℕ) :
+    Real.log ((Module.finrank ℂ (Nightfall.GEv6.CompressedCenter.genAlg
+      (codeSet (tensorCode L)) (2^L)) : ℝ) /
+      (Module.finrank ℂ (Submodule.span ℂ (compressedPaulis (tensorCode L) (2^L))) : ℝ)) /
+      Real.log 2 = (2:ℝ)^L - Real.log (1+(3:ℝ)^L)/Real.log 2 := by
+  rw [tensorCode_generated_algebra_dimension,tensorCode_direct_rank]
+  push_cast
+  have hM : 0 < (2:ℝ)^((2:ℕ)^L) := by positivity
+  have hn : 0 < 1+(3:ℝ)^L := by positivity
+  rw [Real.log_div (pow_ne_zero _ hM.ne') (mul_ne_zero hn.ne' hM.ne'),
+      Real.log_mul hn.ne' hM.ne']
+  simp only [Real.log_pow]
+  push_cast
+  have hlog : Real.log 2 ≠ 0 := ne_of_gt (Real.log_pos (by norm_num))
+  field_simp [hlog]
+  ring
 
 end
 end Nightfall.GEv6.TensorAxis

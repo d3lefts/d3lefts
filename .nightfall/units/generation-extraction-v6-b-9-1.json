@@ -2,22 +2,14 @@
   "id": "generation-extraction-v6-b-9-1",
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
-    "GETensorCompositionManuscript"
+    "GEEndpoint91Proof"
   ],
   "declarations": [
-    "Nightfall.GEv6.TensorAxis.tensorCode_parallel_index",
-    "Nightfall.GEv6.TensorAxis.tensorCode_move_span_dimension",
-    "Nightfall.GEv6.TensorAxis.tensorCode_parallel_cost_bits",
-    "Nightfall.GEv6.TensorAxis.tensorCode_component_entropy_bits",
-    "Nightfall.GEv6.TensorAxis.tensorCode_generated_algebra_dimension",
-    "Nightfall.GEv6.TensorAxis.complementLabel_involutive",
-    "Nightfall.GEv6.TensorAxis.complementSite_involutive",
-    "Nightfall.GEv6.TensorAxis.restrict_pureWord_eq_coefficient",
-    "Nightfall.GEv6.TensorAxis.codeCoefficientEquiv_pure",
-    "Nightfall.GEv6.TensorAxis.translation_iff_pure_coefficient",
-    "Nightfall.GEv6.TensorAxis.translationBall_zero_mem",
-    "Nightfall.GEv6.TensorAxis.translationBall_iff_tensorRank",
-    "Nightfall.GEv6.TensorAxis.coefficient_rank_ball_card",
-    "Nightfall.GEv6.TensorAxis.tensorCode_rank_filtration"
-  ]
+    "Nightfall.GEv6.TensorAxis.tensor_composition"
+  ],
+  "statement_module": "GEEndpoint91Statements",
+  "statement_sha256": "834134ea3c3de798064ddc4ad34c68c1b6d36ec3486f2c130f047ffbd12cdab3",
+  "statement_types": {
+    "Nightfall.GEv6.TensorAxis.tensor_composition": "Nightfall.GEv6.TensorAxis.tensorCompositionClaim"
+  }
 }
