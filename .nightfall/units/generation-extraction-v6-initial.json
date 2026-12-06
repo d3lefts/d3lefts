@@ -13,7 +13,11 @@
     "GEKeyBornEvent",
     "GEKeyCovarianceMatrix",
     "GEKeyGramProjector",
-    "GEKeySiteBasis"
+    "GEKeySiteBasis",
+    "GEKeyGramAssemble",
+    "GEKeyOneCopyCap",
+    "GEKeySiteGramCap",
+    "GEKeyWordGram"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1423,6 +1427,20 @@
     "Nightfall.GEv6.FullRank.tensor_copies_right_site_basis",
     "Nightfall.GEv6.FullRank.trace_coord_synth_mean",
     "Nightfall.GEv6.FullRank.trace_coord_synth_pair",
-    "Nightfall.GEv6.FullRank.trace_cross_constant_row_column"
+    "Nightfall.GEv6.FullRank.trace_cross_constant_row_column",
+    "Nightfall.GEv6.FullRank.centered_gram_cap_real_form",
+    "Nightfall.GEv6.FullRank.centered_gram_psd_of_centered_energy",
+    "Nightfall.GEv6.FullRank.centered_gram_submatrix_equiv",
+    "Nightfall.GEv6.FullRank.coordinate_energy_split",
+    "Nightfall.GEv6.FullRank.cross_mulVec_exclude",
+    "Nightfall.GEv6.FullRank.full_rank_quantum_maximal_correlation_nonnegative",
+    "Nightfall.GEv6.FullRank.operator_words_gram_cap",
+    "Nightfall.GEv6.FullRank.operator_words_left_gram",
+    "Nightfall.GEv6.FullRank.operator_words_right_gram",
+    "Nightfall.GEv6.FullRank.operator_words_unit",
+    "Nightfall.GEv6.FullRank.physical_one_copy_centered_gram",
+    "Nightfall.GEv6.FullRank.site_cross_gram_cap",
+    "Nightfall.GEv6.FullRank.site_cross_matrix_eq_product",
+    "Nightfall.GEv6.FullRank.word_basis_index_card"
   ]
 }

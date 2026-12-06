@@ -178,4 +178,9 @@ import GEKeyCovarianceMatrix
 import GEKeyGramProjector
 import GEKeySiteBasis
 
+import GEKeyGramAssemble
+import GEKeyOneCopyCap
+import GEKeySiteGramCap
+import GEKeyWordGram
+
 /-! Source replay root for the initial v6 modules. Not a whole-paper endpoint. -/
