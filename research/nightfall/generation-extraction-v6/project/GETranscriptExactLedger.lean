@@ -8,7 +8,7 @@ variable {X T : Type*} {I A : Type} [Fintype X] [Fintype T] [Fintype A]
   [DecidableEq A] [DecidableEq I]
 
 /-- The only transcript at a stopped node is empty, including off-support inputs. -/
-theorem stopped_transcript_mass (obs : I → X → A) (a : A) (u : X → ℝ)
+theorem stopped_transcript_mass (obs : I → X → A) (a : ℝ) (u : X → ℝ)
     (z : ↥(possibleReadTranscripts (ReadTree.stop (I := I) a))) :
     sliceMass (treeTranscript obs (.stop a)) u z = ∑ x,u x := by
   have h (x : X) : treeTranscript obs (.stop a) x = z := by
@@ -20,7 +20,7 @@ theorem stopped_transcript_mass (obs : I → X → A) (a : A) (u : X → ℝ)
   unfold sliceMass
   simp only [h,if_true]
 
-theorem stopped_transcript_information (obs : I → X → A) (a : A)
+theorem stopped_transcript_information (obs : I → X → A) (a : ℝ)
     (w : T → ℝ) (Q : T → X → ℝ)
     (hm : (∑ t,w t = 1) ∨ (∀ t,w t = 0))
     (hr : ∀ t, w t ≠ 0 → ∑ x,Q t x = 1) :
