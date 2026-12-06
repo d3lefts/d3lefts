@@ -1,0 +1,13 @@
+{
+  "id": "ge-v6-focus-101-binary-endpoint",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETaskBinaryEndpoint"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TaskPricing.binary_restriction_transport",
+    "Nightfall.GEv6.TaskPricing.literal_binary_oracle_step",
+    "Nightfall.GEv6.TaskPricing.binary_task_oracle_optimum_upper",
+    "Nightfall.GEv6.TaskPricing.binary_task_oracle_and_classical_attainment"
+  ]
+}
