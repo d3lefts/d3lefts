@@ -20,7 +20,9 @@
     "GEKeyWordGram",
     "GEKeyPhysicalGram",
     "GEKeyBornTransport",
-    "GEKeyEndpoint63"
+    "GEKeyEndpoint63",
+    "GEKeyAllCopies",
+    "GEKeyCapacity"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1451,6 +1453,10 @@
     "Nightfall.GEv6.FullRank.born_key_event_cap",
     "Nightfall.GEv6.FullRank.physical_all_copy_centered_covariance",
     "Nightfall.GEv6.FullRank.full_rank_positive_rate_key_error_floor",
-    "Nightfall.GEv6.FullRank.full_rank_no_vanishing_key_error"
+    "Nightfall.GEv6.FullRank.full_rank_no_vanishing_key_error",
+    "Nightfall.GEv6.FullRank.quantum_gk_capacity_zero_of_subunit_maxcorr",
+    "Nightfall.GEv6.FullRank.full_rank_quantum_gk_capacity_zero",
+    "Nightfall.GEv6.FullRank.psd_no_positive_key_rate_of_subunit_maxcorr",
+    "Nightfall.GEv6.FullRank.all_copy_psd_event_cap"
   ]
 }
