@@ -290,9 +290,9 @@ theorem usefulAt_history (σ : I ≃ I) (head : I)
         rw [causal_actions_congr σ head π _ _ τ ha t ht']
         exact hu⟩
   unfold usefulAt useful
-  change ((Finset.range (τ-1)).filter
+  change (((Finset.range (τ-1)).filter
       (fun t => (recordedAction σ head π (representativeGuess h (h z)) t).u=1)).image
-      (fun t => orbit σ t head) |>.card = _
+      (fun t => orbit σ t head)).card = _
   rw [hf]
 
 /-- Theorem 8.3: actual microscopic mutual information, expressed as
@@ -395,6 +395,31 @@ theorem microscopic_optimum (n τ B : ℕ) (hn : 0<n) (hτ : 1≤τ) :
   · obtain ⟨π,hg,hb,hp⟩ := micro_guessing_attained n τ B hn hτ
     exact ⟨π,fun y => (representativeGuess (history (cycle n hn)
       (cycleHead n hn) π τ) y).x,hg,hb,hp⟩
+
+/-- Exact microscopic recovery is possible precisely when the budget
+and horizon cover every microscopic coordinate. -/
+theorem microscopic_recovery_threshold (n τ B : ℕ) (hn : 0<n) (hτ : 1≤τ) :
+    let σ := cycle n hn
+    let head := cycleHead n hn
+    (∃ (π : List F → Action) (guess : (Fin (τ+1)→F) → (Fin n→F)),
+      (∀ s : State (Fin n),∀ t<τ,(recordedAction σ head π s t).g=0) ∧
+      (∀ s : State (Fin n),(chargedU (recordedAction σ head π s) τ).card≤B) ∧
+      targetSuccess (history σ head π τ) State.x guess=1) ↔
+      n≤B ∧ n+1≤τ := by
+  dsimp only
+  constructor
+  · rintro ⟨π,guess,hg,hb,hs⟩
+    have hu := (microscopic_optimum n τ B hn hτ).1 π hg hb guess
+    rw [hs] at hu
+    have hp : ((2:ℝ)^(n-min B (min n (τ-1))))⁻¹≤1 := by
+      apply inv_anti₀ (by norm_num)
+      exact one_le_pow₀ (by norm_num)
+    have he := (activation_optimum_eq_one n τ B).mp (le_antisymm hp hu)
+    omega
+  · rintro ⟨hB,hT⟩
+    obtain ⟨π,guess,hg,hb,hs⟩ := (microscopic_optimum n τ B hn hτ).2
+    rw [(activation_optimum_eq_one n τ B).mpr ⟨hB,by omega⟩] at hs
+    exact ⟨π,guess,hg,hb,hs⟩
 
 end
 
