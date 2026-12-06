@@ -1,0 +1,55 @@
+{
+  "id": "gsp-full-source-replay",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPActivationBounds",
+    "GSPActivationCyclic",
+    "GSPActivationInterfaces",
+    "GSPActivationMarginals",
+    "GSPActivationMicro",
+    "GSPActivationProbability",
+    "GSPActivationRank",
+    "GSPAffineInformation",
+    "GSPApproxClosure",
+    "GSPArms",
+    "GSPClosure",
+    "GSPConditional",
+    "GSPContext",
+    "GSPEntropyConverse",
+    "GSPExamples",
+    "GSPFano",
+    "GSPFeedback",
+    "GSPInformation",
+    "GSPInitializationLift",
+    "GSPLinear",
+    "GSPMinima",
+    "GSPNoisy",
+    "GSPPredictive",
+    "GSPProductKernel",
+    "GSPQuantumChannel",
+    "GSPQuantumCore",
+    "GSPQuantumKraus",
+    "GSPQuotient",
+    "GSPRectangle",
+    "GSPRefinement",
+    "GSPRelabel",
+    "GSPScalar",
+    "GSPScalarArchitecture",
+    "GSPStochastic"
+  ],
+  "declarations": [
+    "Nightfall.GSP.context_product",
+    "Nightfall.GSP.activation_relation"
+  ],
+  "statement_module": "GSPStatements",
+  "statement_sha256": "dd29d89fb67687875bc38f8dae371b3eb82109885faa810aa687e49124733830",
+  "statement_types": {
+    "Nightfall.GSP.context_product": "Nightfall.GSP.ContextProductClaim",
+    "Nightfall.GSP.activation_relation": "Nightfall.GSP.ActivationRelationClaim"
+  },
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/FREEZE.json",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json",
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex"
+  ]
+}
