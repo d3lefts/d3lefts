@@ -32,7 +32,10 @@ theorem trace_pair_coordinate_sum (ρ : Sq D) (A : U → Sq D) (B : V → Sq D)
   rw [sumL]
   unfold dotProduct Matrix.mulVec
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [sumR, Finset.mul_sum]
+  rw [sumR]
+  change (∑ j, tracePair ρ (x i • A i) (y j • B j)) =
+    star (x i) * (∑ j, tracePair ρ (A i) (B j) * y j)
+  rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [trace_pair_smul]
   change _ = star (x i) * (tracePair ρ (A i) (B j) * y j)
@@ -52,9 +55,32 @@ theorem trace_pair_basis_energy {I : Type*} [Fintype I] [DecidableEq I]
       L X = L (∑ i, A.repr X i • A i) := congrArg L (A.sum_repr X).symm
       _ = _ := by simp only [map_sum, map_smul]
   have hm : (fun i j => tracePair ρ (L (A i)) (L (A j)) : Matrix U U ℂ) = 1 := by
-    ext i j
-    rw [hA]
-    simp [Matrix.one_apply]
-  rw [hx, trace_pair_coordinate_sum, hm, Matrix.one_mulVec]
+    apply Matrix.ext
+    intro i j
+    change tracePair ρ (L (A i)) (L (A j)) = (1 : Matrix U U ℂ) i j
+    rw [hA, Matrix.one_apply]
+    by_cases hij : i = j <;> simp [hij]
+  rw [hx, trace_pair_coordinate_sum, hm]
+  change star (fun i => A.repr X i) ⬝ᵥ
+      ((1 : Matrix U U ℂ) *ᵥ (fun i => A.repr X i)) =
+    star (fun i => A.repr X i) ⬝ᵥ (fun i => A.repr X i)
+  exact congrArg (fun v : U → ℂ => star (fun i => A.repr X i) ⬝ᵥ v)
+    (Matrix.one_mulVec (fun i => A.repr X i))
+/-- A full-size trace-orthonormal operator family spans the actual
+matrix space. This is the step that prevents a product family from
+silently proving a claim only for product observables. -/
+theorem faithful_trace_basis_of_gram {I : Type*} [Fintype I] [DecidableEq I]
+    [DecidableEq U] [Nonempty U] (ρ : Sq D) (hρ : ρ.PosDef)
+    (L : Sq I →ₗ[ℂ] Sq D) (hL : Function.Injective L) (A : U → Sq I)
+    (hA : ∀ i j, tracePair ρ (L (A i)) (L (A j)) = if i = j then 1 else 0)
+    (hdim : Fintype.card U = Module.finrank ℂ (Sq I)) :
+    ∃ b : Module.Basis U ℂ (Sq I), ∀ i, b i = A i := by
+  letI core : InnerProductSpace.Core ℂ (Sq I) := faithful_trace_core ρ hρ L hL
+  letI : NormedAddCommGroup (Sq I) := core.toNormedAddCommGroup
+  letI : InnerProductSpace ℂ (Sq I) := InnerProductSpace.ofCore
+    (inferInstance : PreInnerProductSpace.Core ℂ (Sq I))
+  have ho : Orthonormal ℂ A := orthonormal_iff_ite.mpr hA
+  exact ⟨basisOfOrthonormalOfCardEqFinrank ho hdim,
+    fun i => congrFun (coe_basisOfOrthonormalOfCardEqFinrank ho hdim) i⟩
 end
 end Nightfall.GEv6.FullRank

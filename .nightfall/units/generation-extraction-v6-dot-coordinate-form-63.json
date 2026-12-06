@@ -6,6 +6,7 @@
   ],
   "declarations": [
     "Nightfall.GEv6.FullRank.trace_pair_coordinate_sum",
-    "Nightfall.GEv6.FullRank.trace_pair_basis_energy"
+    "Nightfall.GEv6.FullRank.trace_pair_basis_energy",
+    "Nightfall.GEv6.FullRank.faithful_trace_basis_of_gram"
   ]
 }
