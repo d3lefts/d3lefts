@@ -2,11 +2,12 @@
   "id": "generation-extraction-v6-dot-task-lower-101",
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
-    "GETaskPricingMonotone"
+    "GETaskPricingLower"
   ],
   "declarations": [
     "Nightfall.GEv6.TaskPricing.binary_kl_mono_success",
     "Nightfall.GEv6.TaskPricing.uniform_independent_event_mass",
-    "Nightfall.GEv6.TaskPricing.padded_event_mass_ge"
+    "Nightfall.GEv6.TaskPricing.padded_event_mass_ge",
+    "Nightfall.GEv6.TaskPricing.calibrated_task_generation_lower"
   ]
 }
