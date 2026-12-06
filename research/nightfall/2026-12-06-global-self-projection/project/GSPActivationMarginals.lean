@@ -32,7 +32,7 @@ theorem targetSet_mem (h : S → H) (f : S → T) (y : H) (t : T) :
   simp
 
 theorem projected_posterior_mass (h : S → H) (f : S → T)
-    (y : H) (hy : 0<fiberCard h y) (t : T) :
+    (y : H) (hy : 0< fiberCard h y) (t : T) :
     sliceMass f (conditionalMass h (uniform S) y) t=
       ((jointFiberSet h f y t).card:ℝ)/fiberCard h y := by
   classical
@@ -62,7 +62,7 @@ theorem sum_jointFiber_card (h : S → H) (f : S → T) (y : H) :
 /-- Constant nonzero multiplicity of a projection fiber proves
 uniformity of the projected posterior and its exact support entropy. -/
 theorem projected_uniform (h : S → H) (f : S → T) (y : H)
-    (hy : 0<fiberCard h y) (m : ℕ) (hm : 0<m)
+    (hy : 0< fiberCard h y) (m : ℕ) (hm : 0< m)
     (hconst : ∀ t∈targetSet h f y,(jointFiberSet h f y t).card=m) :
     (∀ t,sliceMass f (conditionalMass h (uniform S) y) t=
       if t∈targetSet h f y then ((targetSet h f y).card:ℝ)⁻¹ else 0) ∧
@@ -93,7 +93,7 @@ theorem projected_uniform (h : S → H) (f : S → T) (y : H)
     field_simp [hM,hN]
   · rw [hzero t ht,if_neg ht,Nat.cast_zero,zero_div]
 
-theorem entropy_on_uniform_support (S : Finset T) (hS : 0<S.card) :
+theorem entropy_on_uniform_support (S : Finset T) (hS : 0< S.card) :
     entropy (fun t : T => if t∈S then (S.card:ℝ)⁻¹ else 0)=Real.log S.card := by
   classical
   unfold entropy
@@ -234,7 +234,7 @@ theorem full_micro_posterior_entropy (σ : I ≃ I) (head : I)
     (by dsimp [m]; positivity) (causal_branch_card σ head π τ z)).1
   have he : sliceMass State.x (conditionalMass h (uniform (State I)) (h z))=
     fun t => if t∈S then (S.card:ℝ)⁻¹ else 0 := funext hu
-  have hS : 0<S.card := Finset.card_pos.mpr ⟨z.x,
+  have hS : 0< S.card := Finset.card_pos.mpr ⟨z.x,
     (targetSet_mem h State.x (h z) z.x).mpr ⟨z,rfl,rfl⟩⟩
   rw [he,entropy_on_uniform_support S hS]
   change Real.log ((targetSet h State.x (h z)).card:ℝ)=_
@@ -256,7 +256,7 @@ theorem full_branch_posterior_entropy (σ : I ≃ I) (head : I)
       jointFiberSet h State.x (h z) x := by
     ext s
     simp [fiberSet,jointFiberSet,Prod.ext_iff]
-  have hc : 0<fiberCard (fun s : State I => (h s,s.x)) (h z,x) := by
+  have hc : 0< fiberCard (fun s : State I => (h s,s.x)) (h z,x) := by
     obtain ⟨s,hs,hx'⟩ := (targetSet_mem h State.x (h z) x).mp hx
     exact Finset.card_pos.mpr ⟨s,by simp [fiberSet,hs,hx']⟩
   rw [posterior_entropy _ _ hc]
@@ -285,13 +285,13 @@ theorem full_information_average (σ : I ≃ I) (head : I)
   have he : ∀ y,w y*entropy (conditionalMass h (uniform (State I)) y)=
       w y*((Fintype.card I:ℝ)+2-rankAt σ head π τ y)*Real.log 2 := by
     intro y
-    by_cases hy : 0<fiberCard h y
+    by_cases hy : 0< fiberCard h y
     · let z := representativeGuess h y
       have hz : h z=y := representativeGuess_correct h y hy
       rw [←hz]
       have hf := full_posterior_entropy σ head π τ z
       rw [hf]
-      have hact : ∀ t≤τ,recordedAction σ head π (representativeGuess h (h z)) t=
+      have hact : ∀ t≤ τ,recordedAction σ head π (representativeGuess h (h z)) t=
         recordedAction σ head π z t := by
         apply causal_actions_congr σ head π
         apply (history_eq_iff _ _ _ _ _ _).mp

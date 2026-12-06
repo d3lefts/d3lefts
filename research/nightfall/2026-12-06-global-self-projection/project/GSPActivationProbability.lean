@@ -35,7 +35,7 @@ def history (σ : I ≃ I) (head : I) (π : List F → Action) (τ : ℕ)
 theorem history_eq_iff (σ : I ≃ I) (head : I) (π : List F → Action)
     (τ : ℕ) (s z : State I) :
     history σ head π τ s=history σ head π τ z ↔
-      ∀ t≤τ,(policyTraj σ head π s t).1.c=(policyTraj σ head π z t).1.c := by
+      ∀ t≤ τ,(policyTraj σ head π s t).1.c=(policyTraj σ head π z t).1.c := by
   constructor
   · intro h t ht
     exact congrFun h ⟨t,by omega⟩
@@ -53,7 +53,7 @@ def fiberSet (h : S → H) (y : H) : Finset S :=
 
 def fiberCard (h : S → H) (y : H) : ℕ := (fiberSet h y).card
 
-theorem fiberCard_pos (h : S → H) (s : S) : 0<fiberCard h (h s) := by
+theorem fiberCard_pos (h : S → H) (s : S) : 0< fiberCard h (h s) := by
   apply Finset.card_pos.mpr
   exact ⟨s,by simp [fiberSet]⟩
 
@@ -73,7 +73,7 @@ theorem history_mass (h : S → H) (y : H) :
   rw [←Finset.sum_filter,Finset.sum_const,nsmul_eq_mul]
   ring
 
-theorem posterior_uniform (h : S → H) (y : H) (hy : 0<fiberCard h y) (s : S) :
+theorem posterior_uniform (h : S → H) (y : H) (hy : 0< fiberCard h y) (s : S) :
     conditionalMass h (uniform S) y s=
       if h s=y then (fiberCard h y:ℝ)⁻¹ else 0 := by
   unfold conditionalMass
@@ -85,7 +85,7 @@ theorem posterior_uniform (h : S → H) (y : H) (hy : 0<fiberCard h y) (s : S) :
     field_simp [hN,hM]
   · simp [hs]
 
-theorem posterior_entropy (h : S → H) (y : H) (hy : 0<fiberCard h y) :
+theorem posterior_entropy (h : S → H) (y : H) (hy : 0< fiberCard h y) :
     entropy (conditionalMass h (uniform S) y)=Real.log (fiberCard h y) := by
   unfold entropy
   simp_rw [posterior_uniform h y hy]
@@ -95,8 +95,7 @@ theorem posterior_entropy (h : S → H) (y : H) (hy : 0<fiberCard h y) :
   unfold Real.negMulLog
   rw [Real.log_inv]
   have hn : (fiberCard h y:ℝ)≠0 := by positivity
-  field_simp [hn]
-  ring
+  field_simp [hn] <;> ring
 
 /-- Probability of correctly guessing the entire original state from
 one observed history. A uniform posterior gives exactly one correct
@@ -110,13 +109,13 @@ theorem posterior_success_eval (h : S → H) (guess : H → S) (y : H) :
   simp [mul_ite,eq_comm]
 
 theorem posterior_success_le (h : S → H) (guess : H → S) (y : H)
-    (hy : 0<fiberCard h y) :
+    (hy : 0< fiberCard h y) :
     posteriorSuccess h guess y≤(fiberCard h y:ℝ)⁻¹ := by
   rw [posterior_success_eval,posterior_uniform h y hy]
-  split_ifs <;> positivity
+  split_ifs <;> first | exact le_rfl | positivity
 
 theorem posterior_success_eq (h : S → H) (guess : H → S) (y : H)
-    (hy : 0<fiberCard h y) (hg : h (guess y)=y) :
+    (hy : 0< fiberCard h y) (hg : h (guess y)=y) :
     posteriorSuccess h guess y=(fiberCard h y:ℝ)⁻¹ := by
   rw [posterior_success_eval,posterior_uniform h y hy,if_pos hg]
 
@@ -124,7 +123,7 @@ noncomputable def representativeGuess (h : S → H) (y : H) : S :=
   if hy : ∃ s,h s=y then Classical.choose hy else Classical.choice inferInstance
 
 theorem representativeGuess_correct (h : S → H) (y : H)
-    (hy : 0<fiberCard h y) : h (representativeGuess h y)=y := by
+    (hy : 0< fiberCard h y) : h (representativeGuess h y)=y := by
   obtain ⟨s,hs⟩ := Finset.card_pos.mp hy
   have he : ∃ s,h s=y := ⟨s,(Finset.mem_filter.mp hs).2⟩
   simp only [representativeGuess,dif_pos he]
@@ -142,20 +141,23 @@ theorem success_disintegrate (h : S → H) (guess : H → S) :
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro s hs
-  simp [ite_mul]
+  rw [Finset.sum_eq_single (h s)]
+  · simp [ite_mul]
+  · intro y hy hne; simp [Ne.symm hne]
+  · simp
 
 /-- A bound on all feasible posterior inverse sizes is a bound for
 every decoder on the complete experiment. Zero-probability histories
 do not create artificial constraints. -/
 theorem success_le_of_fibers (h : S → H) (guess : H → S) (p : ℝ)
-    (hp : ∀ y,0<fiberCard h y → (fiberCard h y:ℝ)⁻¹≤p) :
-    success h guess≤p := by
+    (hp : ∀ y,0< fiberCard h y → (fiberCard h y:ℝ)⁻¹≤ p) :
+    success h guess≤ p := by
   rw [success_disintegrate]
   calc
     _ ≤ ∑ y,sliceMass h (uniform S) y*p := by
       apply Finset.sum_le_sum
       intro y hy
-      by_cases hpos : 0<fiberCard h y
+      by_cases hpos : 0< fiberCard h y
       · exact mul_le_mul_of_nonneg_left ((posterior_success_le h guess y hpos).trans (hp y hpos))
           (slice_nonneg _ _ (uniform_nonnegative S) _)
       · have hz : fiberCard h y=0 := by omega
@@ -163,14 +165,14 @@ theorem success_le_of_fibers (h : S → H) (guess : H → S) (p : ℝ)
     _ = p := by rw [←Finset.sum_mul,slice_mass_total,uniform_total,one_mul]
 
 theorem success_eq_of_constant_fibers (h : S → H) (p : ℝ)
-    (hp : ∀ y,0<fiberCard h y → (fiberCard h y:ℝ)⁻¹=p) :
+    (hp : ∀ y,0< fiberCard h y → (fiberCard h y:ℝ)⁻¹=p) :
     success h (representativeGuess h)=p := by
   rw [success_disintegrate]
   have he : (∑ y,sliceMass h (uniform S) y*posteriorSuccess h (representativeGuess h) y)=
       ∑ y,sliceMass h (uniform S) y*p := by
     apply Finset.sum_congr rfl
     intro y hy
-    by_cases hpos : 0<fiberCard h y
+    by_cases hpos : 0< fiberCard h y
     · rw [posterior_success_eq h _ y hpos (representativeGuess_correct h y hpos),hp y hpos]
     · have hz : fiberCard h y=0 := by omega
       simp [history_mass,hz]
@@ -184,7 +186,7 @@ theorem causal_history_card (σ : I ≃ I) (head : I)
       2^(Fintype.card I+2-rowMatrixRank σ head (recordedAction σ head π z) τ) := by
   rw [fiberCard_eq_natCard]
   let e : {s : State I // history σ head π τ s=history σ head π τ z} ≃
-      {s : State I // ∀ t≤τ,(policyTraj σ head π s t).1.c=
+      {s : State I // ∀ t≤ τ,(policyTraj σ head π s t).1.c=
         (policyTraj σ head π z t).1.c} :=
     { toFun := fun s => ⟨s.val,(history_eq_iff σ head π τ s.val z).mp s.property⟩
       invFun := fun s => ⟨s.val,(history_eq_iff σ head π τ s.val z).mpr s.property⟩
@@ -205,10 +207,10 @@ on each actual trajectory, even when the policy is adaptive. The
 reciprocal-power expression is the exact natural-exponent version of
 2^(min(B,L+1,τ-1)-(L+1)). -/
 theorem full_guessing_converse (σ : I ≃ I) (head : I)
-    (π : List F → Action) (τ B : ℕ) (hτ : 1≤τ)
+    (π : List F → Action) (τ B : ℕ) (hτ : 1≤ τ)
     (hbudget : ∀ s : State I,
       (chargedU (recordedAction σ head π s) τ).card+
-      (chargedG (recordedAction σ head π s) τ).card≤B)
+      (chargedG (recordedAction σ head π s) τ).card≤ B)
     (guess : (Fin (τ+1) → F) → State I) :
     success (history σ head π τ) guess ≤
       ((2:ℝ)^(Fintype.card I+1-min B (min (Fintype.card I+1) (τ-1))))⁻¹ := by
@@ -249,50 +251,50 @@ theorem wordPolicy_traj (σ : I ≃ I) (head : I)
   funext j
   exact wordPolicy_actions σ head m s j
 
-theorem prefix_charge (k τ : ℕ) (hk : k≤τ) :
+theorem prefix_charge (k τ : ℕ) (hk : k≤ τ) :
     (chargedU (prefixWord k) τ).card=k ∧ (chargedG (prefixWord k) τ).card=0 := by
   have hu : chargedU (prefixWord k) τ=Finset.range k := by
     ext j
-    by_cases hj : j<k
-    · have ht : j<τ := lt_of_lt_of_le hj hk
+    by_cases hj : j< k
+    · have ht : j< τ := lt_of_lt_of_le hj hk
       simp [chargedU,prefixWord,hj,ht]
     · simp [chargedU,prefixWord,hj]
   rw [hu,Finset.card_range]
   simp [chargedG,prefixWord]
 
-theorem recovery_charge (n τ : ℕ) (ht : n+2≤τ) :
+theorem recovery_charge (n τ : ℕ) (ht : n+2≤ τ) :
     (chargedU (recoveryWord n) τ).card=n ∧
       (chargedG (recoveryWord n) τ).card=1 := by
   have hu : chargedU (recoveryWord n) τ=Finset.range n := by
     ext j
-    by_cases hj : j<n
-    · have ht' : j<τ := by omega
+    by_cases hj : j< n
+    · have ht' : j< τ := by omega
       simp [chargedU,recoveryWord,hj,ht']
     · simp [chargedU,recoveryWord,hj]
   have hg : chargedG (recoveryWord n) τ={n+1} := by
     ext j
     by_cases hj : j=n+1
     · subst j
-      simp [chargedG,recoveryWord,show n+1<τ by omega]
-    · simp [chargedG,recoveryWord,hj]
+      simp [chargedG,recoveryWord,show n+1< τ by omega]
+    · simp [chargedG,recoveryWord,hj,show n+1< τ by omega]
   simp [hu,hg]
 
 /-- Attainment for every budget and duration. The two explicit words
 are the actual microscopic-coordinate schedule and the complete
 branch-activation schedule from the frozen manuscript. -/
-theorem full_guessing_attained (n τ B : ℕ) (hn : 0<n) (hτ : 1≤τ) :
+theorem full_guessing_attained (n τ B : ℕ) (hn : 0< n) (hτ : 1≤ τ) :
     ∃ π : List F → Action,
       (∀ s : State (Fin n),
         (chargedU (recordedAction (cycle n hn) (cycleHead n hn) π s) τ).card+
-        (chargedG (recordedAction (cycle n hn) (cycleHead n hn) π s) τ).card≤B) ∧
+        (chargedG (recordedAction (cycle n hn) (cycleHead n hn) π s) τ).card≤ B) ∧
       success (history (cycle n hn) (cycleHead n hn) π τ)
         (representativeGuess (history (cycle n hn) (cycleHead n hn) π τ)) =
         ((2:ℝ)^(n+1-min B (min (n+1) (τ-1))))⁻¹ := by
   let k := min B (min (n+1) (τ-1))
-  have hkB : k≤B := by dsimp [k]; omega
-  have hkT : k≤τ-1 := by dsimp [k]; omega
-  have hkL : k≤n+1 := by dsimp [k]; omega
-  by_cases hk : k≤n
+  have hkB : k≤ B := by dsimp [k]; omega
+  have hkT : k≤ τ-1 := by dsimp [k]; omega
+  have hkL : k≤ n+1 := by dsimp [k]; omega
+  by_cases hk : k≤ n
   · let m := prefixWord k
     let π := wordPolicy m
     refine ⟨π,?_,?_⟩
@@ -308,7 +310,7 @@ theorem full_guessing_attained (n τ B : ℕ) (hn : 0<n) (hτ : 1≤τ) :
       rw [←hz',fiberCard_eq_natCard]
       let e : {s : State (Fin n) // history (cycle n hn) (cycleHead n hn) π τ s=
         history (cycle n hn) (cycleHead n hn) π τ z} ≃
-        {s : State (Fin n) // ∀ t≤τ,(policyTraj (cycle n hn) (cycleHead n hn) π s t).1.c=
+        {s : State (Fin n) // ∀ t≤ τ,(policyTraj (cycle n hn) (cycleHead n hn) π s t).1.c=
           (policyTraj (cycle n hn) (cycleHead n hn) π z t).1.c} :=
         { toFun := fun s => ⟨s.val,(history_eq_iff _ _ _ _ _ _).mp s.property⟩
           invFun := fun s => ⟨s.val,(history_eq_iff _ _ _ _ _ _).mpr s.property⟩
@@ -321,7 +323,7 @@ theorem full_guessing_attained (n τ B : ℕ) (hn : 0<n) (hτ : 1≤τ) :
       congr 2
       omega
   · have hke : k=n+1 := by omega
-    have ht : n+2≤τ := by omega
+    have ht : n+2≤ τ := by omega
     let m := recoveryWord n
     let π := wordPolicy m
     refine ⟨π,?_,?_⟩
@@ -355,20 +357,20 @@ theorem full_guessing_attained (n τ B : ℕ) (hn : 0<n) (hτ : 1≤τ) :
 /-- A single manuscript-level optimum statement for the full-state
 guessing part of Theorem 8.4: upper bound for every admissible policy
 and decoder, with simultaneous attainment of the same bound. -/
-theorem full_state_optimum (n τ B : ℕ) (hn : 0<n) (hτ : 1≤τ) :
+theorem full_state_optimum (n τ B : ℕ) (hn : 0< n) (hτ : 1≤ τ) :
     let σ := cycle n hn
     let head := cycleHead n hn
     let p := ((2:ℝ)^(n+1-min B (min (n+1) (τ-1))))⁻¹
     (∀ (π : List F → Action),
       (∀ s : State (Fin n),
         (chargedU (recordedAction σ head π s) τ).card+
-        (chargedG (recordedAction σ head π s) τ).card≤B) →
+        (chargedG (recordedAction σ head π s) τ).card≤ B) →
       ∀ guess : (Fin (τ+1)→F) → State (Fin n),
-        success (history σ head π τ) guess≤p) ∧
+        success (history σ head π τ) guess≤ p) ∧
     (∃ (π : List F → Action) (guess : (Fin (τ+1)→F) → State (Fin n)),
       (∀ s : State (Fin n),
         (chargedU (recordedAction σ head π s) τ).card+
-        (chargedG (recordedAction σ head π s) τ).card≤B) ∧
+        (chargedG (recordedAction σ head π s) τ).card≤ B) ∧
       success (history σ head π τ) guess=p) := by
   dsimp only
   constructor
@@ -382,11 +384,11 @@ theorem full_state_optimum (n τ B : ℕ) (hn : 0<n) (hτ : 1≤τ) :
 threshold. This lemma also handles the microscopic optimum by setting
 m to the number of initially unresolved bits. -/
 theorem activation_optimum_eq_one (m τ B : ℕ) :
-    ((2:ℝ)^(m-min B (min m (τ-1))))⁻¹=1 ↔ m≤B ∧ m≤τ-1 := by
+    ((2:ℝ)^(m-min B (min m (τ-1))))⁻¹=1 ↔ m≤ B ∧ m≤ τ-1 := by
   constructor
   · intro h
     by_contra hn
-    have hk : 1≤m-min B (min m (τ-1)) := by omega
+    have hk : 1≤ m-min B (min m (τ-1)) := by omega
     have hp : (2:ℝ)^1≤(2:ℝ)^(m-min B (min m (τ-1))) :=
       pow_le_pow_right₀ (by norm_num) hk
     have hq : ((2:ℝ)^(m-min B (min m (τ-1))))⁻¹≤((2:ℝ)^1)⁻¹ :=
@@ -397,23 +399,24 @@ theorem activation_optimum_eq_one (m τ B : ℕ) :
     have hk : m-min B (min m (τ-1))=0 := by omega
     simp [hk]
 
-theorem full_state_recovery_threshold (n τ B : ℕ) (hn : 0<n) (hτ : 1≤τ) :
+theorem full_state_recovery_threshold (n τ B : ℕ) (hn : 0< n) (hτ : 1≤ τ) :
     let σ := cycle n hn
     let head := cycleHead n hn
     (∃ (π : List F → Action) (guess : (Fin (τ+1)→F) → State (Fin n)),
       (∀ s : State (Fin n),
         (chargedU (recordedAction σ head π s) τ).card+
-        (chargedG (recordedAction σ head π s) τ).card≤B) ∧
+        (chargedG (recordedAction σ head π s) τ).card≤ B) ∧
       success (history σ head π τ) guess=1) ↔
-      n+1≤B ∧ n+2≤τ := by
+      n+1≤ B ∧ n+2≤ τ := by
   dsimp only
   constructor
   · rintro ⟨π,guess,hb,hs⟩
     have hu := (full_state_optimum n τ B hn hτ).1 π hb guess
     rw [hs] at hu
     have hp : ((2:ℝ)^(n+1-min B (min (n+1) (τ-1))))⁻¹≤1 := by
-      apply inv_anti₀ (by norm_num)
-      exact one_le_pow₀ (by norm_num)
+      calc
+        _ ≤ (1:ℝ)⁻¹ := inv_anti₀ (by norm_num) (one_le_pow₀ (by norm_num))
+        _ = 1 := inv_one
     have he := (activation_optimum_eq_one (n+1) τ B).mp (le_antisymm hp hu)
     omega
   · rintro ⟨hB,hT⟩

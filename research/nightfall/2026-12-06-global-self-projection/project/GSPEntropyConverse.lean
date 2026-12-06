@@ -74,10 +74,10 @@ theorem entropy_subadditivity (p : Plant X → ℝ)
     by_cases hz : p x=0
     · simp [hz]
     · have hpos : 0<p x := lt_of_le_of_ne (hp x) (Ne.symm hz)
-      rw [Real.log_div hz (hqpos x hpos).ne',mul_sub,Finset.mul_sum]
-      congr 1
-      change Real.log (∏ i,marginal p i (x i))=∑ i,Real.log (marginal p i (x i))
-      exact Real.log_prod (fun i _ => (hmpos x hpos i).ne')
+      have hlog : Real.log (q x)=∑ i,Real.log (marginal p i (x i)) := by
+        change Real.log (∏ i,marginal p i (x i))=∑ i,Real.log (marginal p i (x i))
+        exact Real.log_prod (fun i _ => (hmpos x hpos i).ne')
+      rw [Real.log_div hz (hqpos x hpos).ne',mul_sub,hlog,Finset.mul_sum]
   simp_rw [hterm] at hkl
   rw [Finset.sum_sub_distrib,Finset.sum_comm] at hkl
   have hcross (i : I) :
