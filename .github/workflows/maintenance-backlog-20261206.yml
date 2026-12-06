@@ -1,0 +1,144 @@
+name: One-time repository backlog and branch custody
+on:
+  push:
+    branches: [maintenance/2026-12-06-backlog-and-branch-custody]
+    paths: [.github/workflows/maintenance-backlog-20261206.yml]
+permissions:
+  contents: read
+jobs:
+  classify-backlog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      issues: write
+      contents: read
+    steps:
+      - name: Create useful labels and milestones; classify existing open issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, subprocess, os
+          repo=os.environ["GITHUB_REPOSITORY"]
+          groups={"formalization":[1362,1077,1006,1003,685,674,383,250],"independent-review":[1079,1076,1040,1022,1021,1014,1004,286,247,170,14,1,2,3,4],"reproducibility":[1124,1007,490,6],"engineering":[1172,626,625,624,623,240,30],"repository-maintenance":[1170,484,160,9,8],"research":[1078,1075,1071,1005,589,273,263,262,261,257,251,249,248,189,141,137,130,129,125,119,117,108,96,95,81,76,49,48,47,46,15,13,12],"historical-backlog":[909,60]}
+          labels={
+           "formalization":("5319e7","Exact statements, Lean proofs and manuscript certification"),
+           "independent-review":("0052cc","Independent review, criticism and falsification"),
+           "reproducibility":("0e8a16","Reproduce, recover or preserve source evidence"),
+           "engineering":("1d76db","Research infrastructure, tooling and applications"),
+           "repository-maintenance":("fbca04","Repository governance, documentation and operations"),
+           "research":("006b75","Open mathematical or scientific work"),
+           "historical-backlog":("c5def5","Historical research planning retained for reference")
+          }
+          milestone_for={
+           "formalization":"Formalization and manuscript verification",
+           "independent-review":"Independent review and reproducibility",
+           "reproducibility":"Independent review and reproducibility",
+           "engineering":"Research and engineering backlog",
+           "research":"Research and engineering backlog",
+           "repository-maintenance":"Repository maintenance",
+           "historical-backlog":"Historical backlog reconciliation"
+          }
+          def api(path, method="GET", body=None):
+              cmd=["gh","api","--method",method,"repos/"+repo+"/"+path]
+              if body is not None:
+                  cmd += ["--input","-"]
+              result=subprocess.run(cmd,input=json.dumps(body) if body is not None else None,text=True,stdout=subprocess.PIPE,check=True)
+              return json.loads(result.stdout) if result.stdout.strip() else None
+          existing={x["name"]:x for x in api("labels?per_page=100")}
+          for name,(color,description) in labels.items():
+              if name not in existing:
+                  api("labels","POST",{"name":name,"color":color,"description":description})
+          milestones={x["title"]:x for x in api("milestones?state=all&per_page=100")}
+          for title in sorted(set(milestone_for.values())):
+              if title not in milestones:
+                  milestones[title]=api("milestones","POST",{"title":title,"description":"Administrative work grouping; no deadline or claim of scientific completion."})
+              assert milestones[title]["state"]=="open", "Refusing to assign a closed milestone"
+          open_issues={x["number"]:x for x in api("issues?state=open&per_page=100") if "pull_request" not in x}
+          expected={n:label for label,ns in groups.items() for n in ns}
+          assert len(expected)==74
+          for n,label in expected.items():
+              if n not in open_issues:
+                  print("SKIP no longer open",n)
+                  continue
+              issue=open_issues[n]
+              if label not in {x["name"] for x in issue["labels"]}:
+                  api(f"issues/{n}/labels","POST",{"labels":[label]})
+              if issue["milestone"] is None:
+                  api(f"issues/{n}","PATCH",{"milestone":milestones[milestone_for[label]]["number"]})
+          after={x["number"]:x for x in api("issues?state=open&per_page=100") if "pull_request" not in x}
+          verified=0
+          for n,label in expected.items():
+              if n in after:
+                  assert label in {x["name"] for x in after[n]["labels"]}, n
+                  assert after[n]["milestone"] is not None, n
+                  verified+=1
+          print(json.dumps({"verified_labeled_open_issues":verified,"open_issues":len(after),"taxonomy":list(labels),"milestones":list(sorted(set(milestone_for.values())))},indent=2))
+          PY
+  retire-verified-topic-ref:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+      - name: Retire only the verified merged website-fix branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate='fix/lightray-gold-lime-cleanup-20261029'
+          expected='fcf36e12ac9de8a773262e4bd9f8fb62730ea0aa'
+          encoded=$(python3 -c 'import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1],safe=""))' "$candidate")
+          branch_data=$(gh api "repos/$GH_REPO/branches/$encoded")
+          if ! jq -e --arg expected "$expected" '.protected == false and .commit.sha == $expected' <<<"$branch_data" >/dev/null; then
+            echo 'SKIP: branch protected or tip changed'
+            exit 0
+          fi
+          comparison=$(gh api "repos/$GH_REPO/compare/main...$expected")
+          if ! jq -e --arg expected "$expected" '.ahead_by == 0 and .merge_base_commit.sha == $expected' <<<"$comparison" >/dev/null; then
+            echo 'SKIP: exact tip is not reachable from main'
+            exit 0
+          fi
+          if git grep -F -q -- "$candidate" HEAD; then
+            echo 'SKIP: branch referenced in tracked main files'
+            exit 0
+          else
+            rc=$?
+            test "$rc" -eq 1
+          fi
+          if gh api --paginate "repos/$GH_REPO/pulls?state=open&per_page=100" | jq -se --arg b "$candidate" 'flatten | any(.head.ref == $b or .base.ref == $b or ((.body // "") | contains($b)))'; then
+            echo 'SKIP: active pull request reference'
+            exit 0
+          fi
+          if gh api --paginate "repos/$GH_REPO/issues?state=open&per_page=100" | jq -se --arg b "$candidate" 'flatten | any(((.body // "") | contains($b)))'; then
+            echo 'SKIP: active issue reference'
+            exit 0
+          fi
+          for status in queued in_progress waiting; do
+            result=$(gh api "repos/$GH_REPO/actions/runs?branch=$encoded&status=$status&per_page=1")
+            if ! jq -e '.total_count == 0' <<<"$result" >/dev/null; then
+              echo "SKIP: active run status $status"
+              exit 0
+            fi
+          done
+          gh issue comment 160 --repo "$GH_REPO" --body "Exact branch custody checkpoint (2026-12-06): candidate $candidate at https://github.com/$GH_REPO/commit/$expected is fully reachable from main, unprotected, with no tracked main reference or active PR, open issue-body reference, or active Actions run found. Retiring only this redundant website-fix ref using an exact-tip lease; immutable commit remains reachable."
+          git push --force-with-lease="refs/heads/$candidate:$expected" origin ":refs/heads/$candidate"
+          if git ls-remote --exit-code --heads origin "refs/heads/$candidate" >/dev/null; then
+            echo 'ERROR: branch still exists'
+            exit 1
+          else
+            rc=$?
+            test "$rc" -eq 2
+          fi
+          gh issue comment 160 --repo "$GH_REPO" --body "Verified retired ref: $candidate. Original commit $expected remains reachable from main. No research or proof branches were removed."
+          echo "RETIRED $candidate $expected"
