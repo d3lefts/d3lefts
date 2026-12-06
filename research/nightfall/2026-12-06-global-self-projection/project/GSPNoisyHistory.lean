@@ -238,13 +238,13 @@ theorem record_law_iff (η : ℝ) (hη : η<1/2) (s t : Flat J n) :
         unfold sliceMass eventMass
         apply Finset.sum_congr rfl
         intro y hy
-        by_cases h : y (.c,k)=1 <;> simp [Function.comp_def,center,h]
+        by_cases h : y (.c,k)=1 <;> simp [Function.comp_def,center,localRegister,h]
       have ht : sliceMass ((fun v : V n => v k) ∘ center) (noisyLaw η t) 1 =
           eventMass (noisyLaw η t) (fun y => y (.c,k)=1) := by
         unfold sliceMass eventMass
         apply Finset.sum_congr rfl
         intro y hy
-        by_cases h : y (.c,k)=1 <;> simp [Function.comp_def,center,h]
+        by_cases h : y (.c,k)=1 <;> simp [Function.comp_def,center,localRegister,h]
       have he' := congrFun he 1
       rw [hs,ht,noisy_bit_marginal,noisy_bit_marginal] at he'
       rcases Activation.bit_zero_or_one (cancel s (.c,k)) with h0|h0 <;>
