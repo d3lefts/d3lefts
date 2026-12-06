@@ -55,6 +55,7 @@ theorem ambient_phase_eq_split [Fintype V] (e : (W × U) ≃+ V) (hV : ∀ v : V
     (s : AddChar V ℂ) (v : V) :
     sign s v = sign ((taskCharacterSplit e s).1) (e.symm v).1 *
       sign ((taskCharacterSplit e s).2) (e.symm v).2 := by
+  classical
   change sign s v = sign s (e ((e.symm v).1,0)) * sign s (e (0,(e.symm v).2))
   rw [← Nightfall.StructuralInformation.T2UniformParseval.sign_mul hV,← map_add]
   simpa only [Prod.mk_add_mk,add_zero,zero_add,Prod.eta,e.apply_symm_apply]
