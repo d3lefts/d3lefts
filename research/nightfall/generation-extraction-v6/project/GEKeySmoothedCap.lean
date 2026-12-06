@@ -34,13 +34,12 @@ theorem product_unit_trace_center_cross_zero (X : Sq I) (Y : Sq J) :
     tracePair σ (centerAtState σ (localLeft (J:=J) X))
       (centerAtState σ (localRight (I:=I) Y)) = 0 := by
   dsimp only
-  rw [left_local_center_is_centered, right_local_center_is_centered, local_cross_trace,
-    mixed_joint_trace_factor]
+  rw [left_local_center_is_centered, right_local_center_is_centered, local_cross_trace]
   have h : jointTrace (mixedUnitDensity (I × J)) 1
     (Y - jointTrace (mixedUnitDensity (I × J)) 1 Y • 1) = 0 := by
     simp [joint_trace_sub_right, joint_trace_smul_right, joint_trace_one,
       mixed_unit_density_trace_one]
-  rw [h, mul_zero]
+  exact (mixed_joint_trace_factor _ _).trans (by rw [h,mul_zero])
 
 theorem smoothed_maximal_correlation_le
     (ρ : Sq (I × J)) (hρ : ρ.PosSemidef) (htρ : ρ.trace = 1)
@@ -88,7 +87,7 @@ theorem smoothed_maximal_correlation_le
     rw [hcA, hcB] at h
     dsimp [A,B] at h
     rw [local_cross_trace, localLeft_norm_trace, localRight_norm_trace, hNX, hNY] at h
-    simpa using h
+    simpa [quantumMaximalCorrelation] using h
 
 end
 end Nightfall.GEv6.FullRank
