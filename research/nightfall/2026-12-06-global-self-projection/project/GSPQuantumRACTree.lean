@@ -184,7 +184,7 @@ This is the random-access lower bound; it does not assume a Holevo or
 conditional-entropy capacity inequality. -/
 theorem entropy_ledger (hq : 2≤Fintype.card A) {n : ℕ}
     (T : CodeTree A d n) (E : Fin n→Measurement A d) :
-    (∑ i,Real.log (Fintype.card A)-fanoTerm (Fintype.card A) (1-success T E i))
+    (∑ i,(Real.log (Fintype.card A)-fanoTerm (Fintype.card A) (1-success T E i)))
       ≤ ent (root T)-meanEntropy T := by
   induction T with
   | leaf ρ=>simp [root,meanEntropy]
@@ -195,7 +195,7 @@ theorem entropy_ledger (hq : 2≤Fintype.card A) {n : ℕ}
     let b := fun a=>ent (root (f a))
     let m := fun a=>meanEntropy (f a)
     have hhead := letter_fano hq (fun a=>root (f a)) (E 0)
-    have htail : avgReal (fun a=>∑ i,C-fanoTerm q (1-s a i))≤avgReal b-avgReal m := by
+    have htail : avgReal (fun a=>∑ i,(C-fanoTerm q (1-s a i)))≤avgReal b-avgReal m := by
       rw [←avgReal_sub]
       unfold avgReal
       apply div_le_div_of_nonneg_right _ (by positivity)
@@ -216,7 +216,7 @@ theorem entropy_ledger (hq : 2≤Fintype.card A) {n : ℕ}
       ent (avgDensity (fun a=>root (f a)))-avgReal b at hhead
     rw [Fin.sum_univ_succ]
     change (C-fanoTerm q (1-avgReal (fun a=>born (root (f a)) (E 0) a)))+
-      (∑ i,C-fanoTerm q (1-avgReal (fun a=>s a i)))≤
+      (∑ i,(C-fanoTerm q (1-avgReal (fun a=>s a i))))≤
         ent (avgDensity (fun a=>root (f a)))-avgReal m
     linarith
 
@@ -245,5 +245,81 @@ def ofEncoding : (n : ℕ)→((Fin n→A)→Density d)→CodeTree A d n
   | n+1,ρ=>.branch (fun a=>ofEncoding n (fun u=>ρ (Fin.cons a u)))
 
 end CodeTree
+
+theorem avgReal_cons {A : Type} [Fintype A] [Nonempty A] (n : ℕ)
+    (f : (Fin (n+1)→A)→ℝ) :
+    avgReal f=avgReal (fun a : A=>avgReal (fun u : Fin n→A=>f (Fin.cons a u))) := by
+  classical
+  let e := Fin.consEquiv (fun _ : Fin (n+1)=>A)
+  have hcard : Fintype.card (Fin (n+1)→A)=Fintype.card A*Fintype.card (Fin n→A) := by
+    rw [←Fintype.card_congr e,Fintype.card_prod]
+  have hsum : (∑ u,f u)=∑ a : A,∑ u : Fin n→A,f (Fin.cons a u) := by
+    rw [←Equiv.sum_comp e f,Fintype.sum_prod_type]
+    rfl
+  unfold avgReal
+  rw [hsum,hcard,Nat.cast_mul,←Finset.sum_div,div_div]
+  congr 1
+  ring
+
+theorem born_avgDensity {A B : Type} [Fintype A] [Nonempty A] [Fintype B]
+    {d : ℕ} (ρ : A→Density d) (E : Measurement B d) (a : B) :
+    born (avgDensity ρ) E a=avgReal (fun j=>born (ρ j) E a) := by
+  have hq : 0<(Fintype.card A:ℝ) := by positivity
+  have h := congrArg (fun X : Matrix (Fin d) (Fin d) ℂ=>(X*E.effect a).trace.re)
+    (avgDensity_sum ρ)
+  have h' : (∑ i,born (ρ i) E a)=(Fintype.card A:ℝ)*born (avgDensity ρ) E a := by
+    simpa [born,Finset.sum_mul,Matrix.trace_sum,Complex.re_sum,Matrix.smul_mul,
+      Matrix.trace_smul,smul_eq_mul,Complex.mul_re] using h
+  unfold avgReal
+  rw [h',mul_div_cancel_left₀ _ hq.ne']
+
+namespace CodeTree
+
+theorem root_born_ofEncoding {A : Type} [Fintype A] [Nonempty A] {B : Type}
+    [Fintype B] {d : ℕ} (n : ℕ) (ρ : (Fin n→A)→Density d)
+    (E : Measurement B d) (a : B) :
+    born (root (ofEncoding n ρ)) E a=avgReal (fun u=>born (ρ u) E a) := by
+  induction n with
+  | zero=>
+    haveI : Unique (Fin 0→A) := ⟨⟨Fin.elim0⟩,fun f=>funext Fin.elim0⟩
+    simp [root,ofEncoding,avgReal,Fintype.sum_unique]
+  | succ n ih=>
+    simp only [ofEncoding,root,born_avgDensity]
+    simp_rw [ih]
+    exact (avgReal_cons n (fun u=>born (ρ u) E a)).symm
+
+theorem success_ofEncoding {A : Type} [Fintype A] [Nonempty A] {d : ℕ}
+    (n : ℕ) (ρ : (Fin n→A)→Density d) (E : Fin n→Measurement A d)
+    (i : Fin n) :
+    success (ofEncoding n ρ) E i=avgReal (fun u=>born (ρ u) (E i) (u i)) := by
+  induction n with
+  | zero=>exact Fin.elim0 i
+  | succ n ih=>
+    refine Fin.cases ?_ (fun j=>?_) i
+    · simp only [ofEncoding,success,Fin.cases_zero]
+      simp_rw [root_born_ofEncoding]
+      rw [avgReal_cons n]
+      simp
+    · simp only [ofEncoding,success,Fin.cases_succ]
+      simp_rw [ih]
+      rw [avgReal_cons n]
+      simp
+
+end CodeTree
+
+/-- The literal product-indexed quantum random-access bound. Errors
+are uniform averages of actual Born probabilities for each selected
+coordinate measurement on the same encoding task. -/
+theorem quantum_product_access {A : Type} [Fintype A] [Nonempty A]
+    (hq : 2≤Fintype.card A) {d n : ℕ} (hd : 0<d)
+    (ρ : (Fin n→A)→Density d) (E : Fin n→Measurement A d) (ε : ℝ)
+    (hε : ε≤1-(Fintype.card A:ℝ)⁻¹)
+    (herr : ∀ i,1-avgReal (fun u=>born (ρ u) (E i) (u i))≤ε) :
+    (n:ℝ)*(Real.log (Fintype.card A)-fanoTerm (Fintype.card A) ε)≤Real.log d := by
+  apply CodeTree.quantum_access_bound hq hd (CodeTree.ofEncoding n ρ) E ε hε
+  intro i
+  rw [CodeTree.success_ofEncoding]
+  exact herr i
+
 end
 end Nightfall.GSP.QuantumRAC
