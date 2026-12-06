@@ -46,7 +46,9 @@ theorem local_left_site_product {n : ℕ}
   simp only [localLeft, localSiteProduct, Matrix.reindex_apply, Equiv.symm_symm,
     splitSiteEquiv, Equiv.coe_fn_mk, splitSite, Matrix.submatrix_apply,
     Matrix.kronecker_apply, Matrix.one_apply]
-  rw [h]
+  change (A (x.1 0) (y.1 0) * B (fun i => x.1 i.succ) (fun i => y.1 i.succ)) *
+      ((1 : Sq (Fin (n+1) → J)) x.2 y.2) = _
+  rw [Matrix.one_apply, h x.2 y.2]
   split_ifs <;> simp_all <;> ring
 
 theorem local_right_site_product {n : ℕ}
@@ -67,7 +69,9 @@ theorem local_right_site_product {n : ℕ}
   simp only [localRight, localSiteProduct, Matrix.reindex_apply, Equiv.symm_symm,
     splitSiteEquiv, Equiv.coe_fn_mk, splitSite, Matrix.submatrix_apply,
     Matrix.kronecker_apply, Matrix.one_apply]
-  rw [h]
+  change ((1 : Sq (Fin (n+1) → I)) x.1 y.1) *
+      (A (x.2 0) (y.2 0) * B (fun i => x.2 i.succ) (fun i => y.2 i.succ)) = _
+  rw [Matrix.one_apply, h x.1 y.1]
   split_ifs <;> simp_all <;> ring
 
 theorem tensor_copies_succ_reindex (ρ : Sq (I × J)) (n : ℕ) :
