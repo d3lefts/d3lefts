@@ -1,0 +1,13 @@
+{
+  "id": "generation-extraction-v6-dot-maxcorr-smooth-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeySmoothedCap"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.left_local_center_is_centered",
+    "Nightfall.GEv6.FullRank.right_local_center_is_centered",
+    "Nightfall.GEv6.FullRank.product_unit_trace_center_cross_zero",
+    "Nightfall.GEv6.FullRank.smoothed_maximal_correlation_le"
+  ]
+}
