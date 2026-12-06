@@ -1,0 +1,11 @@
+{
+  "id": "generation-extraction-v6-dot-capacity-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyCapacity"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.quantum_gk_capacity_zero_of_subunit_maxcorr",
+    "Nightfall.GEv6.FullRank.full_rank_quantum_gk_capacity_zero"
+  ]
+}
