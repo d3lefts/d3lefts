@@ -1,0 +1,11 @@
+{
+  "id": "generation-extraction-v6-dot-born-transport-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyBornTransport"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.born_binary_covariance_of_cap",
+    "Nightfall.GEv6.FullRank.born_key_event_cap"
+  ]
+}
