@@ -164,4 +164,8 @@ import GEShadow
 import Route1WynerGeneral
 import FiniteMixtureEntropyChain
 
+import GEKeyTensorGram
+import GEKeyTraceBasis
+import GEKeyCenteredTensorGram
+
 /-! Source replay root for the initial v6 modules. Not a whole-paper endpoint. -/
