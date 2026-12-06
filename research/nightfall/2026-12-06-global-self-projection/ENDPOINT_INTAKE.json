@@ -24,7 +24,27 @@
       "location": "theorem 3.1, line 102, thm:local",
       "title": "Minimum exact local representation",
       "state": "open",
-      "depends_on": []
+      "depends_on": [],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPClosure.lean",
+          "GSPMinima.lean"
+        ],
+        "candidate_declarations": [
+          "encoder_contains_leastRows",
+          "strong_alphabet_lower",
+          "strong_linear_attainment",
+          "dual_card",
+          "evaluation_alphabet_minimum",
+          "three_tier_cardinalities"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Assemble per-node cardinal minimum, total field-symbol minimum and strict-projection iff; audit exact local architecture."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "3-2",
@@ -33,21 +53,81 @@
       "state": "open",
       "depends_on": [
         "3-1"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPPredictive.lean",
+          "GSPLinear.lean",
+          "GSPClosure.lean"
+        ],
+        "candidate_declarations": [
+          "edge_width_range",
+          "range_card_le",
+          "factor_right_inverse",
+          "blockReduced",
+          "blockReduced_eval"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Derive same-message premise from simultaneous no-relay network; prove exact image rank width and simultaneous edge attainment including rank zero."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "3-4",
       "location": "theorem 3.4, line 147, thm:record",
       "title": "Exact local record realization",
       "state": "open",
-      "depends_on": []
+      "depends_on": [],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPQuotient.lean",
+          "GSPProductKernel.lean"
+        ],
+        "candidate_declarations": [
+          "card_context_le",
+          "contextual_realization",
+          "weak_graph",
+          "reduced_joint_push",
+          "reduced_word_law",
+          "weak_product_realization",
+          "reduced_graph",
+          "local_record_from_context"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Assemble simultaneous alphabet optimum, deterministic initialization/record decoding and independent local stochastic realization; check centralized lower bound."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "3-5",
       "location": "proposition 3.5, line 159, prop:randominit",
       "title": "Randomized initialization can reduce memory",
       "state": "open",
-      "depends_on": []
+      "depends_on": [],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPInitializationLift.lean"
+        ],
+        "candidate_declarations": [
+          "original_word_formula",
+          "all_original_laws_distinct",
+          "three_state_necessary",
+          "parameters_injective",
+          "init_normalized"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Check all-word equality of randomized replacement against original and explicit arbitrary-size family; assemble exact three-state minimum."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "3-6",
@@ -57,7 +137,28 @@
       "depends_on": [
         "3-1",
         "3-4"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPPredictive.lean",
+          "GSPMinima.lean"
+        ],
+        "candidate_declarations": [
+          "trace_iff_central_label",
+          "context_iff_local_label",
+          "weak_linear_realization",
+          "edge_width_range",
+          "three_tier_cardinalities",
+          "central_attainment",
+          "weak_alphabet_minimum"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Assemble bit/symbol conversions and weak graph/edge-width upper bound with the specified right inverses; preserve distinction from strong edge lower bound."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "3-7",
@@ -66,7 +167,26 @@
       "state": "open",
       "depends_on": [
         "3-6"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPAffineInformation.lean",
+          "GSPInformation.lean",
+          "GSPMinima.lean"
+        ],
+        "candidate_declarations": [
+          "predictive_uniform_rank_wyner",
+          "hidden_dependence_closure",
+          "wyner_common_label",
+          "three_tier_cardinalities"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Check actual conditional Wyner optimization, field-symbol normalization and identification of memory overhead with the three minima."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "3-8",
@@ -75,7 +195,28 @@
       "state": "open",
       "depends_on": [
         "3-4"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPQuotient.lean",
+          "GSPProductKernel.lean",
+          "GSPStochastic.lean"
+        ],
+        "candidate_declarations": [
+          "card_context_le",
+          "weak_product_realization",
+          "reduced_graph",
+          "reduced_word_law",
+          "contextual_word_law",
+          "policy_weight_transfer"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Integrate stochastic causal policy factorization, independent shared seed and distributed local actions with the minimum realization."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "3-9",
@@ -86,7 +227,30 @@
         "3-1",
         "3-8",
         "3-7"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPClosure.lean",
+          "GSPPredictive.lean",
+          "GSPMinima.lean",
+          "GSPAffineInformation.lean",
+          "GSPFeedback.lean"
+        ],
+        "candidate_declarations": [
+          "strong_linear_attainment",
+          "word_difference",
+          "weak_linear_realization",
+          "three_tier_cardinalities",
+          "hidden_dependence_closure",
+          "embedded_feedback"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Assemble controlled affine minima and information identity with local action restriction and both feedback claims; depends on 3.8."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "4-1",
@@ -95,7 +259,27 @@
       "state": "open",
       "depends_on": [
         "3-8"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPContext.lean",
+          "GSPProductKernel.lean",
+          "GSPQuotient.lean"
+        ],
+        "candidate_declarations": [
+          "activation_relation",
+          "trace_product",
+          "strong_trace",
+          "active_alphabet_product",
+          "card_context_le"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Relational core has prior receipt; integrate exact centralized product and local/strong cardinal minima and unrounded log conversion."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "4-2",
@@ -104,7 +288,27 @@
       "state": "open",
       "depends_on": [
         "3-9"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPScalar.lean",
+          "GSPScalarArchitecture.lean"
+        ],
+        "candidate_declarations": [
+          "projection_mem",
+          "stability_equiv",
+          "exact_intervention_architecture",
+          "signature_count",
+          "grouped_rank",
+          "scalar_invariance_rank"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Check grouped architecture matches manuscript closure and rank/minimum; construct reversible and general scalar alphabets with ceiling-log counts."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "4-3",
@@ -113,7 +317,26 @@
       "state": "open",
       "depends_on": [
         "4-2"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPScalar.lean",
+          "GSPScalarArchitecture.lean"
+        ],
+        "candidate_declarations": [
+          "signature_count",
+          "singleton_alphabet_obstruction",
+          "collision_bijective",
+          "collision_trace_iff",
+          "collision_strong_injective"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Integrate collision counterexample with arbitrary network quantifier and minimal integer ceiling-log counts, including binary reversible impossibility."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "4-4",
@@ -123,7 +346,30 @@
       "depends_on": [
         "3-9",
         "4-2"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPFano.lean",
+          "GSPEntropyConverse.lean",
+          "GSPPredictive.lean"
+        ],
+        "candidate_declarations": [
+          "fano_conditional",
+          "message_capacity",
+          "random_access_arithmetic",
+          "entropy_subadditivity",
+          "fano_monotone_before_uniform",
+          "random_access_bound",
+          "wordRows",
+          "context_iff_local_label"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Derive classical entropy premises from actual basis experiments/product randomized encodings and TV error; missing quantum random-access argument (cq conditional entropy, SSA, Holevo/data processing) and centralized/singleton specializations."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "5-1",
@@ -133,7 +379,27 @@
       "depends_on": [
         "3-6",
         "3-7"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPExamples.lean",
+          "GSPMinima.lean",
+          "GSPAffineInformation.lean"
+        ],
+        "candidate_declarations": [
+          "star_predictive_iff",
+          "star_four",
+          "star_weak_necessary",
+          "three_tier_cardinalities",
+          "hidden_dependence_closure"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Assemble exact star memory and Wyner counts, invariant law, invertibility and every strong edge rank."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "5-2",
@@ -143,7 +409,28 @@
       "depends_on": [
         "3-6",
         "3-7"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPExamples.lean",
+          "GSPAffineInformation.lean"
+        ],
+        "candidate_declarations": [
+          "cancel_predictive_iff",
+          "cancelWeak_exact",
+          "cancel_strong_injective",
+          "cancel_weak_necessary",
+          "cancelN_four",
+          "cancel_bijective",
+          "hidden_dependence_closure"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Assemble exact field-symbol minima, period in characteristic ℓ, uniform invariance, Wyner/closure costs and all strong edge ranks."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "5-3",
@@ -152,7 +439,25 @@
       "state": "open",
       "depends_on": [
         "5-2"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPInitializationLift.lean",
+          "GSPExamples.lean"
+        ],
+        "candidate_declarations": [
+          "lift_bijective",
+          "lift_trace",
+          "cancel_strong_injective",
+          "cancel_weak_necessary"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Specialize lift to d copies with unchanged graph; prove all three minima unchanged and factor-d saving."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "5-4",
@@ -161,7 +466,23 @@
       "state": "open",
       "depends_on": [
         "5-1"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPExamples.lean"
+        ],
+        "candidate_declarations": [
+          "correct_inputs_le",
+          "correct_probability_le",
+          "star_predictive_iff"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Integrate uniform star block-error bound with randomized encoding/decoding and exact common-prefix attainment."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "5-5",
@@ -170,14 +491,51 @@
       "state": "open",
       "depends_on": [
         "5-1"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPFano.lean",
+          "GSPEntropyConverse.lean",
+          "GSPExamples.lean"
+        ],
+        "candidate_declarations": [
+          "fano_conditional",
+          "message_capacity",
+          "random_access_bound",
+          "star_predictive_iff"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Connect per-branch entropy converse to mean normalized Hamming error and construct common-coordinate predictor with exact stated distortion."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "6-1",
       "location": "theorem 6.1, line 390, thm:stochastic",
       "title": "Minimum finite stochastic product quotient",
       "state": "open",
-      "depends_on": []
+      "depends_on": [],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPRefinement.lean"
+        ],
+        "candidate_declarations": [
+          "refinement_stabilizes",
+          "coarsest_stable",
+          "stable_mass_congr",
+          "quotient_card_lower",
+          "push_class_congr"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Assemble stable local quotient with normalized factorized next-state laws and simultaneous minimum; retain full-product/independent-noise hypotheses."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "6-2",
@@ -187,7 +545,28 @@
       "depends_on": [
         "6-1",
         "5-2"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPNoisy.lean",
+          "GSPApproxClosure.lean",
+          "GSPExamples.lean"
+        ],
+        "candidate_declarations": [
+          "noisyLaw_total",
+          "noisy_bit_marginal",
+          "robust_cancellation_injective",
+          "noisy_cancellation_bound",
+          "identity_attainment",
+          "cancel_predictive_iff"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Prove noisy record-law equivalence and exact weak/central cardinalities, uniform invariance and positive one-step transition to every state."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "6-3",
@@ -196,7 +575,24 @@
       "state": "open",
       "depends_on": [
         "6-2"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPApproxClosure.lean"
+        ],
+        "candidate_declarations": [
+          "noisyEncodedLaw_marginal",
+          "noisy_cancellation_bound",
+          "identity_attainment",
+          "local_cardinality"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Check exact full network, noise and uniform-in-input TV semantics; assemble injectivity and total memory statement."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "6-4",
@@ -205,7 +601,26 @@
       "state": "open",
       "depends_on": [
         "3-1"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPQuantumCore.lean",
+          "GSPQuantumChannel.lean",
+          "GSPQuantumKraus.lean"
+        ],
+        "candidate_declarations": [
+          "strong_quantum_dimension_core",
+          "strong_quantum_dilation_dimension",
+          "strong_quantum_kraus_dimension",
+          "krausRecordWitness_orthogonal"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Derive Kraus record/evolution witnesses from a single manuscript operational CPTP realization; prove orthogonal classical-label channel attainment with exact dimension."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "6-5",
@@ -215,7 +630,25 @@
       "depends_on": [
         "3-6",
         "3-9"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPQuantumCore.lean",
+          "GSPQuantumChannel.lean",
+          "GSPQuantumKraus.lean"
+        ],
+        "candidate_declarations": [
+          "weak_quantum_dimension_core",
+          "weak_quantum_dilation_dimension",
+          "weak_quantum_kraus_dimension"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Derive word-dependent witness from common record-producing channel under product initialization; prove simultaneous orthogonal weak realization on graph for uncontrolled and controlled models."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "7-1",
@@ -224,7 +657,26 @@
       "state": "open",
       "depends_on": [
         "3-7"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPAffineInformation.lean",
+          "GSPConditional.lean",
+          "GSPRelabel.lean"
+        ],
+        "candidate_declarations": [
+          "predictive_nonuniform_wyner",
+          "exists_central_factor",
+          "independent_label_identity",
+          "conditional_wyner_label_eq"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Check nonuniform independent input law and exact conditional Wyner/entropy statement, including zero-probability fibers."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "7-2",
@@ -234,7 +686,26 @@
       "depends_on": [
         "3-4",
         "7-1"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPRectangle.lean",
+          "GSPRelabel.lean",
+          "GSPInformation.lean"
+        ],
+        "candidate_declarations": [
+          "rectangle_iff",
+          "conditional_rectangle_iff",
+          "conditional_wyner_label_eq",
+          "rectangle_singleton_sufficient"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Assemble iff for actual contextual labels and conditional law; audit support and strictness hypotheses against source."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "7-3",
@@ -243,7 +714,29 @@
       "state": "open",
       "depends_on": [
         "7-2"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPExamples.lean",
+          "GSPArms.lean",
+          "GSPRelabel.lean"
+        ],
+        "candidate_declarations": [
+          "nonlinear_predictive_iff",
+          "nonlinear_local_necessary",
+          "nonlinear_two",
+          "arm_wyner",
+          "zero_product_arm_value",
+          "wyner_lift_eq",
+          "conditional_wyner_label_eq"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Connect actual nonlinear plant uniform fiber to the three-atom arm law, derive full conditional entropy formula and weighted Wyner value, prove asymptotics and coincident strong/weak minima."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "8-1",
@@ -252,7 +745,26 @@
       "state": "open",
       "depends_on": [
         "3-8"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPFeedback.lean",
+          "GSPQuotient.lean",
+          "GSPMinima.lean"
+        ],
+        "candidate_declarations": [
+          "embedded_feedback",
+          "contextual_realization",
+          "weak_graph",
+          "three_tier_cardinalities"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Integrate finite controllers on original graph with universal minimum plant, joint record/action/controller history, explicit digital implementation and separately charged registers."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "8-2",
@@ -262,7 +774,32 @@
       "depends_on": [
         "3-9",
         "4-2"
-      ]
+      ],
+      "author_side_source_evidence": {
+        "source_modules": [
+          "GSPActivationInterfaces.lean",
+          "GSPActivationCyclic.lean",
+          "GSPMinima.lean",
+          "GSPAffineInformation.lean"
+        ],
+        "candidate_declarations": [
+          "restricted_trace_iff",
+          "broken_trace_iff",
+          "full_trace_iff",
+          "weak_restricted_exact",
+          "restricted_local_necessary",
+          "restricted_strong_micro",
+          "cyclic_full_recovery",
+          "three_tier_cardinalities",
+          "hidden_dependence_closure"
+        ],
+        "source_status": "Existing source candidates mapped; no claim of elaboration or complete statement equivalence.",
+        "remaining": [
+          "Assemble actual three-interface 3×3 minima, exact strong/weak local cardinalities, fixed-action invertibility and conditional Wyner/closure pairs."
+        ]
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "8-3",
@@ -295,7 +832,9 @@
           "verify finite-seed representation covers the stated policy randomness",
           "verify explicit recovery schedule and exact entropy/MI interpretation against frozen source"
         ]
-      }
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     },
     {
       "id": "8-4",
@@ -327,7 +866,9 @@
           "verify finite-seed representation and bit-unit interpretation",
           "verify cyclic recovery construction and all admissible horizons"
         ]
-      }
+      },
+      "formalization_status": "mapped_source_candidates_open_integration_or_statement_audit",
+      "certification_status": "not_credited_at_manuscript_endpoint_level"
     }
   ],
   "additional_coverage_required": [
@@ -337,5 +878,14 @@
     "Section 7 unnumbered conditional coset decomposition and quantum predictive operator system",
     "Section 8.3 one-step total-variation coupling bound and simulation frontier scope"
   ],
-  "status": "29 numbered results inventoried; open status denotes missing reviewed complete manuscript-equivalent endpoint, not absence of Lean source. Section 8.3 and 8.4 candidate mappings updated. Additional unnumbered claims remain open. No receipt credited."
+  "status": "All 29 numbered mathematical results now have existing source-candidate mappings and concrete unresolved integration or correspondence checks. Original open state retained for downstream compatibility. No numbered endpoint credited as complete or certified; two prior relational receipts are supporting lemmas only. Five unnumbered coverage groups remain separately listed.",
+  "source_coverage_snapshot": {
+    "commit": "9a302b08216a0c165672df8d8cfb22e5e751f616",
+    "branch": "formalization/global-self-projection-handoff",
+    "numbered_results": 29,
+    "with_mapped_source_candidates": 29,
+    "complete_manuscript_equivalent_endpoints_confirmed": 0,
+    "numbered_endpoint_receipts_credited": 0,
+    "meaning": "Zero confirmed complete endpoints is an evidence status, not a claim that all proof bodies are missing. Reuse mapped declarations; verify their exact types and transitive imports before adding source. Only implement listed gaps if absent after exact inspection."
+  }
 }
