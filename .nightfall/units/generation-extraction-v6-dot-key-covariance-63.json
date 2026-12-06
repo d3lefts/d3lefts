@@ -2,10 +2,12 @@
   "id": "generation-extraction-v6-dot-key-covariance-63",
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
-    "GEKeyBornCovariance"
+    "GEKeyBornCovariance",
+    "GEKeyBornEvent"
   ],
   "declarations": [
     "Nightfall.GEv6.FullRank.centered_operator_covariance_le",
-    "Nightfall.GEv6.FullRank.born_binary_covariance_le"
+    "Nightfall.GEv6.FullRank.born_binary_covariance_le",
+    "Nightfall.GEv6.FullRank.born_key_event_statistics"
   ]
 }
