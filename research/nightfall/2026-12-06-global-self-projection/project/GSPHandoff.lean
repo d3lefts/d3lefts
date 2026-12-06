@@ -1,3 +1,4 @@
+import GSPActivation
 import GSPStochastic
 import GSPLinear
 
