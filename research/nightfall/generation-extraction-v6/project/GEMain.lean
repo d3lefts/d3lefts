@@ -172,4 +172,10 @@ import GEKeyProductCoordinates
 import GEKeyCoordinateForm
 import GEKeyGramTest
 
+import GEKeyBornCovariance
+import GEKeyBornEvent
+import GEKeyCovarianceMatrix
+import GEKeyGramProjector
+import GEKeySiteBasis
+
 /-! Source replay root for the initial v6 modules. Not a whole-paper endpoint. -/

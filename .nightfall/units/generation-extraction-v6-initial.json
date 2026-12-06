@@ -8,7 +8,12 @@
     "GEKeyCenteredTensorGram",
     "GEKeyProductCoordinates",
     "GEKeyCoordinateForm",
-    "GEKeyGramTest"
+    "GEKeyGramTest",
+    "GEKeyBornCovariance",
+    "GEKeyBornEvent",
+    "GEKeyCovarianceMatrix",
+    "GEKeyGramProjector",
+    "GEKeySiteBasis"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1403,6 +1408,21 @@
     "Nightfall.GEv6.FullRank.faithful_trace_basis_of_gram",
     "Nightfall.GEv6.FullRank.coordinate_self_pair_norm",
     "Nightfall.GEv6.FullRank.cross_mulVec_centered",
-    "Nightfall.GEv6.FullRank.centered_cross_gram_from_covariance"
+    "Nightfall.GEv6.FullRank.centered_cross_gram_from_covariance",
+    "Nightfall.GEv6.FullRank.born_binary_covariance_le",
+    "Nightfall.GEv6.FullRank.born_covariance_cross_coordinates",
+    "Nightfall.GEv6.FullRank.born_key_event_statistics",
+    "Nightfall.GEv6.FullRank.centered_energy_of_gram_psd",
+    "Nightfall.GEv6.FullRank.centered_gram_cap_mulVec",
+    "Nightfall.GEv6.FullRank.centered_operator_covariance_le",
+    "Nightfall.GEv6.FullRank.constant_coordinate_projector_compl",
+    "Nightfall.GEv6.FullRank.constant_projector_kronecker",
+    "Nightfall.GEv6.FullRank.local_site_product_identity",
+    "Nightfall.GEv6.FullRank.product_basis_index_card",
+    "Nightfall.GEv6.FullRank.tensor_copies_left_site_basis",
+    "Nightfall.GEv6.FullRank.tensor_copies_right_site_basis",
+    "Nightfall.GEv6.FullRank.trace_coord_synth_mean",
+    "Nightfall.GEv6.FullRank.trace_coord_synth_pair",
+    "Nightfall.GEv6.FullRank.trace_cross_constant_row_column"
   ]
 }
