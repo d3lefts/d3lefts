@@ -21,8 +21,8 @@ theorem coordinate_energy_split (j0 : V) (y : V → ℂ) :
     · simp [excludeConstant, hj]
   simp only [coordinateEnergy, dotProduct, Pi.star_apply]
   have he : (∑ j, star (y j) * y j) =
-      ∑ j, (if j = j0 then star (y j0) * y j0 else 0) +
-        star (excludeConstant j0 y j) * excludeConstant j0 y j :=
+      ∑ j, ((if j = j0 then star (y j0) * y j0 else 0) +
+        star (excludeConstant j0 y j) * excludeConstant j0 y j) :=
     Finset.sum_congr rfl (fun i _ => h i)
   rw [he, Finset.sum_add_distrib, Complex.add_re]
   simp
