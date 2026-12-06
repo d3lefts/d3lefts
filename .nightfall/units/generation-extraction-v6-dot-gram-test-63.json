@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-dot-gram-test-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyGramTest"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.coordinate_self_pair_norm",
+    "Nightfall.GEv6.FullRank.cross_mulVec_centered",
+    "Nightfall.GEv6.FullRank.centered_cross_gram_from_covariance"
+  ]
+}
