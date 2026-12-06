@@ -1,0 +1,36 @@
+name: GSP upstream quantum entropy portability probe
+on:
+  push:
+    branches: ['research/gsp-qit-port-probe']
+permissions:
+  contents: read
+jobs:
+  pinned-port-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-nightfall-lean
+      - name: Fetch pinned Apache-2.0 Lean-QIT source (no upstream build scripts)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q /tmp/gsp-qit-upstream
+          git -C /tmp/gsp-qit-upstream fetch --depth=1 https://github.com/QuAIR/Lean-QIT.git 8a931d4bda61ba503cfc0728704cfef5dedf2cff
+          test "$(git -C /tmp/gsp-qit-upstream rev-parse FETCH_HEAD)" = "8a931d4bda61ba503cfc0728704cfef5dedf2cff"
+          git -C /tmp/gsp-qit-upstream archive FETCH_HEAD QIT | tar -x -C "research/nightfall/2026-12-06-global-self-projection/project/"
+          git -C /tmp/gsp-qit-upstream show FETCH_HEAD:lean-toolchain
+          git -C /tmp/gsp-qit-upstream show FETCH_HEAD:LICENSE > /tmp/gsp-qit-license.txt
+      - name: Compile only transitive quantum entropy sources on the existing compiler lock
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/nightfall_dev_compile.py --unit "$(cat .nightfall/units/gsp-qit-port-probe.json)" 2>&1 | tee /tmp/gsp-qit-port.log
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: qit-port-diagnostics-not-certification
+          path: /tmp/gsp-qit-port.log
+          if-no-files-found: warn

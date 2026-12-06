@@ -1,0 +1,13 @@
+{
+  "id": "gsp-qit-port-probe",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPQITProbe"
+  ],
+  "declarations": [
+    "QIT.State.condMutualInfoABGivenC_nonneg",
+    "QIT.State.mutualInformation_dataProcessing_local_channels_ge",
+    "QIT.Ensemble.holevo_le_log_card",
+    "QIT.State.vonNeumann_le_log_card"
+  ]
+}

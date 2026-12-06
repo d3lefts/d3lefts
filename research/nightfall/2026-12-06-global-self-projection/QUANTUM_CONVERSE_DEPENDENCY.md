@@ -1,0 +1,9 @@
+# Quantum random-access dependency recovery (GSP §4.4)
+
+Scope: portability test only, not a manuscript endpoint or kernel receipt. The frozen GSP quantum converse needs a finite-dimensional quantum information inequality in addition to the already-developed classical Fano layer.
+
+Upstream: QuAIR Team, Lean-QIT, Apache-2.0, commit `8a931d4bda61ba503cfc0728704cfef5dedf2cff`, tree `112f78e8855c333a3c8aadc5da4197bf2f9724b6`, https://github.com/QuAIR/Lean-QIT/tree/8a931d4bda61ba503cfc0728704cfef5dedf2cff. Upstream pins Lean v4.34.0 and Mathlib `5ed2965256430c3649e86755f9576b54eca72435`. NIGHTFALL retains its existing v4.36.0-rc2 / `9d581dfff2e41de989072ea63abf3daf69311520` lock.
+
+Recovered exact source candidates: QIT.State.condMutualInfoABGivenC_nonneg, QIT.State.mutualInformation_dataProcessing_local_channels_ge, QIT.Ensemble.holevo_le_log_card, QIT.State.vonNeumann_le_log_card. QIT.Classical.Bridge supplies the measurement-channel / Born law correspondence. QIT.Information.CQChannel supplies the product classical-quantum channel law. For the printed converse, a chain of conditional ensembles on successively longer source prefixes gives a telescoping Holevo sum, so the full SSA route may not be needed after the measurement DPI is established. The actual quantum encoding / local readout and finite-field basis-experiment reduction remain to be proved. Do not insert those inequalities as axioms or assumptions of the published endpoint.
+
+Test: fetch only immutable upstream Lean source files, not its toolchain or scripts; resolve and compile the transitive closure of GSPQITProbe using NIGHTFALL's pinned development runner. A green probe is still not certification: source custody, license notices, migration audit, final clean replay and axiom check are required. No compiler or Mathlib pin changes.
