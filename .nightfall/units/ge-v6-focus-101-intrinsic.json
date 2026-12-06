@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-101-intrinsic",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETaskIntrinsicCurve"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TaskPricing.intrinsic_task_classical_curve",
+    "Nightfall.GEv6.TaskPricing.intrinsic_task_normalized_attainment",
+    "Nightfall.GEv6.TaskPricing.intrinsic_task_quantum_upper"
+  ]
+}
