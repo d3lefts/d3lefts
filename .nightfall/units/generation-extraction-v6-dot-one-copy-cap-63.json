@@ -1,0 +1,11 @@
+{
+  "id": "generation-extraction-v6-dot-one-copy-cap-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyOneCopyCap"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.full_rank_quantum_maximal_correlation_nonnegative",
+    "Nightfall.GEv6.FullRank.physical_one_copy_centered_gram"
+  ]
+}
