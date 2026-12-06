@@ -227,7 +227,7 @@
       "label": "thm:onepot",
       "source_page": 34,
       "proof_provenance": "Explicit proof",
-      "source_lead": "Partial scope: [literal transcript](https://github.com/d3lefts/d3lefts/actions/runs/47665271507/artifacts/15995180874), [paid-depth sum](https://github.com/d3lefts/d3lefts/actions/runs/47683765007/artifacts/16001819725), [history component split](https://github.com/d3lefts/d3lefts/actions/runs/47681951372/artifacts/16003041153) and [nested posterior composition](https://github.com/d3lefts/d3lefts/actions/runs/47691804286/artifacts/16004857920) passed source-only kernel replay. Open: dependent terminal-history reindexing, component drift, the DSBS sandwich and remaining clause correspondence.",
+      "source_lead": "Partial kernel coverage: paid-depth ledger, literal posterior and component split, nested composition, and [dependent actual history fibers](https://github.com/d3lefts/d3lefts/actions/runs/47698981045/artifacts/16007639117). Open: join recursive gain to the literal terminal-history sum, and finish component drift, the DSBS sandwich and remaining clause correspondence.",
       "state": "open",
       "depends_on": [
         "3.1",
@@ -319,7 +319,7 @@
       "label": "thm:taskcurve",
       "source_page": 49,
       "proof_provenance": "Explicit proof",
-      "source_lead": "Partial scope: [intrinsic curve](https://github.com/d3lefts/d3lefts/actions/runs/47672644225/artifacts/15998572996) and [binary dual](https://github.com/d3lefts/d3lefts/actions/runs/47683770204/artifacts/16002591292) passed source-only kernel replay. The full ambient normalized oracle circuit and optimum-model correspondence remain open.",
+      "source_lead": "Partial kernel coverage: the intrinsic classical curve and [literal ambient phase-oracle circuit, normalized attainment and upper bound](https://github.com/d3lefts/d3lefts/actions/runs/47698983205/artifacts/16008342052). Open: combine the existing binary-linear-secret equivalence and the physical oracle/model into one exact statement.",
       "state": "open",
       "depends_on": []
     },

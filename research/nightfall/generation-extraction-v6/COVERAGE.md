@@ -502,3 +502,7 @@ Integrated the exact replayed blobs for the [binary dual and phase identity](htt
 ### Literal coset budget and nested posterior transport
 
 Integrated two exact kernel-checked source blobs: the [actual coset law and entropy budget](https://github.com/d3lefts/d3lefts/actions/runs/47691800052/artifacts/16006350584) at `81e6f2ccbd73135077ee8a8914328fe27ab5dada` and [nested slice, row, and latent-weight composition](https://github.com/d3lefts/d3lefts/actions/runs/47691804286/artifacts/16004857920) at `952fbe3c3ea172bd4ac8135b5ae010abbc347b61`, including zero-mass branches. These are scoped components of §§5.8 and 7.2. **31/42 exact manuscript sign-offs.** Compiler pin and selector unchanged.
+
+### Literal ambient-oracle and history-fiber receipts
+
+Integrated three exact blobs. [§10.1 ambient physical oracle](https://github.com/d3lefts/d3lefts/actions/runs/47698983205/artifacts/16008342052) at `a16dffb60f723cf6b6c647e14018eb78ec03aa8c` passed fresh replay and audit of the subspace cardinality, circuit model, exact probability, and general ambient upper bound. [§7.2 dependent history fibers](https://github.com/d3lefts/d3lefts/actions/runs/47698981045/artifacts/16007639117) at `f7ffb56d5d994739d35e8e6b07180747debc52e4` passed replay and audit of the dependent transcript equivalence and conditional slice mass. Both are scoped proofs; **31/42 exact sign-offs**. No frozen source, compiler pin, or shared selector changes.

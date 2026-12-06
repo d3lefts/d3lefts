@@ -1,3 +1,6 @@
+import GETranscriptReadFiber
+import GETaskPhysicalExact
+import GETaskAmbientSecret
 import GETranscriptPosteriorCompose
 import GEActualCosetLawAdapter
 import GETranscriptComponentLedger

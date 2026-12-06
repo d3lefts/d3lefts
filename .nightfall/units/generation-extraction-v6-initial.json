@@ -36,7 +36,9 @@
     "GETranscriptDepthGain",
     "GETranscriptComponentLedger",
     "GEActualCosetLawAdapter",
-    "GETranscriptPosteriorCompose"
+    "GETranscriptPosteriorCompose",
+    "GETaskPhysicalExact",
+    "GETranscriptReadFiber"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1505,6 +1507,14 @@
     "Nightfall.GEv6.Mix.actual_code_budget_le",
     "Nightfall.GEv6.nested_slice_eq",
     "Nightfall.GEv6.nested_conditional_mass_eq",
-    "Nightfall.GEv6.nested_child_weight_eq"
+    "Nightfall.GEv6.nested_child_weight_eq",
+    "Nightfall.GEv6.TaskPricing.binary_subspace_card",
+    "Nightfall.GEv6.TaskPricing.full_oracle_circuit_eq",
+    "Nightfall.GEv6.TaskPricing.actual_ambient_task_attainment",
+    "Nightfall.GEv6.TaskPricing.actual_ambient_task_upper",
+    "Nightfall.GEv6.readTranscriptSplitEquiv",
+    "Nightfall.GEv6.tree_transcript_read_fiber",
+    "Nightfall.GEv6.tree_transcript_read_slice",
+    "Nightfall.GEv6.tree_transcript_child_slice"
   ]
 }
