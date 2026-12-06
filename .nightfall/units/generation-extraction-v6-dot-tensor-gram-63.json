@@ -3,7 +3,8 @@
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
     "GEKeyTensorGram",
-    "GEKeyTraceBasis"
+    "GEKeyTraceBasis",
+    "GEKeyCenteredTensorGram"
   ],
   "declarations": [
     "Nightfall.GEv6.FullRank.trace_pair_kronecker",
@@ -11,6 +12,8 @@
     "Nightfall.GEv6.FullRank.matrix_trace_pair_reindex",
     "Nightfall.GEv6.FullRank.faithful_trace_orthonormal_coordinates",
     "Nightfall.GEv6.FullRank.faithful_left_coordinates",
-    "Nightfall.GEv6.FullRank.faithful_right_coordinates"
+    "Nightfall.GEv6.FullRank.faithful_right_coordinates",
+    "Nightfall.GEv6.FullRank.centered_gram_bound_product_gap",
+    "Nightfall.GEv6.FullRank.centered_kronecker_gram_bound"
   ]
 }
