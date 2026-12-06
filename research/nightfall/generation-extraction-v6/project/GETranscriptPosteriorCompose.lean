@@ -53,7 +53,11 @@ theorem nested_child_weight_eq (c : X → Y) (d : X → Z) (w : T → ℝ) (Q : 
     childWeight d (childWeight c w Q y) (childRow c Q y) z =
       childWeight (jointRead c d) w Q (y,z) := by
   funext t
-  unfold childWeight
+  change (w t * sliceMass c (Q t) y / sliceMass c (mixture w Q) y) *
+    sliceMass d (childRow c Q y t) z /
+      sliceMass d (mixture (childWeight c w Q y) (childRow c Q y)) z =
+    w t * sliceMass (jointRead c d) (Q t) (y,z) /
+      sliceMass (jointRead c d) (mixture w Q) (y,z)
   rw [child_output_mixture c w Q hQ y]
   unfold childRow
   rw [nested_slice_eq,nested_slice_eq]
@@ -61,7 +65,7 @@ theorem nested_child_weight_eq (c : X → Y) (d : X → Z) (w : T → ℝ) (Q : 
   · have hz := paired_slice_eq_zero c d (mixture w Q)
       (fun x => Finset.sum_nonneg (fun t _ => mul_nonneg (hw t) (hQ t x))) y z hy
       simp [hy,hz]
-    · by_cases ht : sliceMass c (Q t) y = 0
+  · by_cases ht : sliceMass c (Q t) y = 0
     · simp [ht,paired_slice_eq_zero c d (Q t) (hQ t) y z ht]
     · by_cases hz : sliceMass (jointRead c d) (mixture w Q) (y,z) = 0
       · simp [hz]
