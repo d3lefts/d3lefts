@@ -57,7 +57,12 @@ theorem tree_transcript_read_slice (obs : I → X → A) (i : I)
     sliceMass (treeTranscript obs (.read i next)) q (readTranscriptJoin i next ⟨a,h⟩) =
       ∑ x, if obs i x = a ∧ readTranscript obs x (next a) = h.val then q x else 0 := by
   unfold sliceMass
-  exact Finset.sum_congr rfl (fun x _ => by rw [tree_transcript_read_fiber])
+  apply Finset.sum_congr rfl
+  intro x _
+  have hf := tree_transcript_read_fiber obs i next x a h
+  by_cases hx : obs i x = a ∧ readTranscript obs x (next a) = h.val
+  · simp only [if_pos hx,if_pos (hf.mpr hx)]
+  · simp only [if_neg hx,if_neg (fun he => hx (hf.mp he))]
 
 /-- Conditioned child transcript probabilities are exact literal joint masses
 divided by the root-answer mass, including zero-mass root answers. -/
@@ -68,7 +73,8 @@ theorem tree_transcript_child_slice (obs : I → X → A) (i : I)
       sliceMass (treeTranscript obs (.read i next)) q
         (readTranscriptJoin i next ⟨a,h⟩) / sliceMass (obs i) q a := by
   rw [tree_transcript_read_slice,Finset.sum_div]
-  unfold sliceMass at 1
+  change (∑ x, if treeTranscript obs (next a) x = h then
+    conditionalMass (obs i) q a x else 0) = _
   apply Finset.sum_congr rfl
   intro x _
   have hf : treeTranscript obs (next a) x = h ↔
