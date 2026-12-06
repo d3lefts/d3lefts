@@ -2,13 +2,14 @@
   "id": "ge-v6-dot-transcript-72",
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
-    "GEUnreadPosterior"
+    "GETranscriptCommon"
   ],
   "declarations": [
     "Nightfall.GEv6.terminal_transcript_information_identity",
-    "Nightfall.GEv6.next_read_nonnegative_drift",
     "Nightfall.GEv6.adaptive_transcript_extraction_requirement",
-    "Nightfall.GEv6.unread_projection_inj_on_history",
-    "Nightfall.GEv6.posterior_unread_information"
+    "Nightfall.GEv6.posterior_unread_information",
+    "Nightfall.GEv6.full_support_gk_constant",
+    "Nightfall.GEv6.common_label_decodes_after_whole_side",
+    "Nightfall.GEv6.recovered_component_entropy_le"
   ]
 }
