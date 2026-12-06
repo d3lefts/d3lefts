@@ -1,0 +1,11 @@
+{
+  "id": "generation-extraction-v6-dot-key-copies-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyBornCopies"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.tensor_copies_trace_one",
+    "Nightfall.GEv6.FullRank.key_coarsening_positive"
+  ]
+}
