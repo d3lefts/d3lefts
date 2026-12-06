@@ -2,7 +2,7 @@
   "schema": "nightfall-endpoint-intake/v1",
   "manuscript": "Generation and Extraction v6",
   "manuscript_sha256": "30ea043156c51b8650622a23c8083153676df840b38455413c83bc55482417c2",
-  "source": "cert/generation-extraction-v6: MANUSCRIPT_PROOF_INDEX.md and COVERAGE.md, 31/42 exact matches through focused run 47646501222; source leads are not fresh receipts",
+  "source": "cert/generation-extraction-v6: MANUSCRIPT_PROOF_INDEX.md and COVERAGE.md; 31/42 exact matches, with later partial receipts for §7.2 and §10.1.",
   "note": "Dependency edges are work-planning judgments from the proof index, not formal Lean imports. Reported matches are ledger-derived, not independently recertified. The exact frozen proposition types and terminal map remain to be authored/reviewed.",
   "obligations": [
     {
@@ -227,7 +227,7 @@
       "label": "thm:onepot",
       "source_page": 34,
       "proof_provenance": "Explicit proof",
-      "source_lead": "GEInfoChain, GEInfoTree, GEGK, GEWyner; inherited Route 1; Pinsker/read scope.",
+      "source_lead": "Partial scope, kernel verified in [literal-transcript receipt](https://github.com/d3lefts/d3lefts/actions/runs/47665271507/artifacts/15995180874): actual terminal-history accounting, unread posterior, exact MSE requirement, full-support rigidity and whole-side GK recovery. Open: per-read sum identification, component drift/sandwich and remaining (d)–(g) clause correspondence.",
       "state": "open",
       "depends_on": [
         "3.1",
@@ -319,7 +319,7 @@
       "label": "thm:taskcurve",
       "source_page": 49,
       "proof_provenance": "Explicit proof",
-      "source_lead": "GEQuantumRecovery, GEQuantumAttainment, GERelationChannel; PSD/gate bridge and failure tradeoff.",
+      "source_lead": "Partial scope, kernel verified in [intrinsic curve receipt](https://github.com/d3lefts/d3lefts/actions/runs/47672644225/artifacts/15998572996): exact ambient-subspace classical pricing and the sharp upper bound plus normalized attaining circuit on split characters. Open: literal uniform ambient secret/oracle and optimum-model correspondence.",
       "state": "open",
       "depends_on": []
     },

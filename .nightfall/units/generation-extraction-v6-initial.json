@@ -30,7 +30,8 @@
     "GETaskCompleteMeasurement",
     "GETerminalTranscript",
     "GEUnreadPosterior",
-    "GETranscriptCommon"
+    "GETranscriptCommon",
+    "GETaskIntrinsicCurve"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1483,6 +1484,9 @@
     "Nightfall.GEv6.posterior_unread_information",
     "Nightfall.GEv6.full_support_gk_constant",
     "Nightfall.GEv6.common_label_decodes_after_whole_side",
-    "Nightfall.GEv6.recovered_component_entropy_le"
+    "Nightfall.GEv6.recovered_component_entropy_le",
+    "Nightfall.GEv6.TaskPricing.intrinsic_task_classical_curve",
+    "Nightfall.GEv6.TaskPricing.intrinsic_task_normalized_attainment",
+    "Nightfall.GEv6.TaskPricing.intrinsic_task_quantum_upper"
   ]
 }
