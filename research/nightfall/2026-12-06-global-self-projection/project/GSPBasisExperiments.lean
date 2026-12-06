@@ -25,6 +25,15 @@ section GeneralBasis
 variable {L V : Type} [Field L] [Fintype L] [DecidableEq L]
   [AddCommGroup V] [Module L V] [FiniteDimensional L V] [Fintype V]
 
+/-- Hide the choice construction behind an existential, avoiding
+normalization of the maximal independent set during basis reindexing. -/
+private theorem span_basis_exists (P : Submodule L (V →ₗ[L] L))
+    (S : Set P) (hs : Submodule.span L S = ⊤) :
+    ∃ (J : Type) (b : Module.Basis J L P), ∀ j,b j∈S := by
+  refine ⟨_,Module.Basis.ofSpan hs.ge,?_⟩
+  intro j
+  exact Module.Basis.ofSpan_subset hs.ge ⟨j,rfl⟩
+
 set_option maxHeartbeats 3000000 in
 /-- A spanning set of actual experiments contains a basis. Isolate the
 generic linear-algebra instance search from the dependent plant. -/
@@ -48,16 +57,14 @@ theorem actual_span_basis (P : Submodule L (V →ₗ[L] L))
   have hs : Submodule.span L S=⊤ := by
     apply (Submodule.map_injective_of_injective P.injective_subtype)
     rw [Submodule.map_span,himage,Submodule.map_subtype_top,hT]
-  let J := ((linearIndepOn_empty L (id : P→P)).extend (Set.empty_subset S))
-  let b : Module.Basis J L P := Module.Basis.ofSpan hs.ge
+  obtain ⟨J,b,hb⟩ := span_basis_exists P S hs
   letI : Finite J := b.finite_index_of_rank_lt_aleph0 (Module.rank_lt_aleph0 L P)
   letI : Fintype J := Fintype.ofFinite J
   let e : J ≃ Fin (Module.finrank L P) :=
     Fintype.equivOfCardEq (by rw [Fintype.card_fin,Module.finrank_eq_card_basis b])
   refine ⟨b.reindex e,?_⟩
   intro j
-  have hj : b (e.symm j) ∈ S := Module.Basis.ofSpan_subset hs.ge ⟨e.symm j,rfl⟩
-  simpa [Module.Basis.reindex_apply,S] using hj
+  simpa [Module.Basis.reindex_apply,S] using hb (e.symm j)
 
 theorem basis_uniform_eval (P : Submodule L (V →ₗ[L] L))
     (b : Module.Basis (Fin (Module.finrank L P)) L P) :
@@ -96,6 +103,41 @@ theorem local_basis_experiments (C : DualTuple K X)
   obtain ⟨f,hf,he⟩ := hb j
   obtain ⟨l,g,hg,w,rfl⟩ := hf
   exact ⟨l,g,hg,w,he.symm⟩
+
+/-- The tests for a local bound can be selected from the same designated
+central basis, not merely from the set of all executable words. -/
+theorem local_basis_from_global (C : DualTuple K X)
+    (M : A→(i j : I)→X j→ₗ[K] X i) (i : I)
+    (b : Module.Basis (Fin (Module.finrank K (predictRows C M))) K (predictRows C M)) :
+    ∃ (E : X i→ₗ[K] (Fin (Module.finrank K (localRows C M i))→K))
+      (pick : Fin (Module.finrank K (localRows C M i)) →
+        Fin (Module.finrank K (predictRows C M))),
+      (∀ x j,E x j=restrictMap i (b (pick j)).val x) ∧
+      sliceMass E (uniform (X i))=uniform (Fin (Module.finrank K (localRows C M i))→K) := by
+  classical
+  let P := predictRows C M
+  have hb : Submodule.span K (Set.range (fun j => (b j).val))=P := by
+    have h := congrArg (Submodule.map P.subtype) b.span_eq
+    rw [Submodule.map_span,Submodule.map_subtype_top] at h
+    rw [←h]
+    congr 1
+    ext f
+    constructor
+    · rintro ⟨j,rfl⟩
+      exact ⟨b j,⟨j,rfl⟩,rfl⟩
+    · rintro ⟨_,⟨j,rfl⟩,rfl⟩
+      exact ⟨j,rfl⟩
+  have hspan : Submodule.span K
+      (restrictMap i '' Set.range (fun j => (b j).val))=localRows C M i := by
+    rw [←Submodule.map_span,hb,localRows]
+  obtain ⟨c,hc⟩ := actual_span_basis (localRows C M i) _ hspan
+  obtain ⟨E,hE,_,hU⟩ := basis_uniform_eval _ c
+  have hex (j : Fin (Module.finrank K (localRows C M i))) :
+      ∃ k,(c j).val=restrictMap i (b k).val := by
+    obtain ⟨_,⟨k,rfl⟩,h⟩ := hc j
+    exact ⟨k,h.symm⟩
+  choose pick hpick using hex
+  exact ⟨E,pick,fun x j=>by rw [hE,hpick],hU⟩
 
 /-- The central basis also consists of individually executable tests. -/
 theorem central_basis_experiments (C : DualTuple K X)
