@@ -48,7 +48,7 @@ theorem tensorCode_parallel_index (L : ℕ) :
       decide
   · obtain ⟨g,hg,hn,hw⟩ := tensorCode_minimum_witness L
     let blk : Partition (n:=3^L) := fun i => if g i = 0 then some i else none
-    have hd : 1 ≤ (2:ℕ)^L := by positivity
+    have hd : 1 ≤ (2:ℕ)^L := (Nat.succ_le_iff.mpr (pow_pos (by decide : 0 < (2:ℕ)) L))
     have hv : valid (2^L) blk := by
       intro b
       cases b with
@@ -99,11 +99,9 @@ theorem tensorCode_move_span_dimension (L : ℕ) :
 
 theorem tensorCode_parallel_cost_bits (L : ℕ) :
     blockCost (2^L) (uniformCode (tensorCode L)) / Real.log 2 = (2:ℝ)^L - 1 := by
-  rw [parallel_optimum _ _ (by positivity),tensorCode_dim,tensorCode_parallel_index]
+  rw [parallel_optimum _ _ (Nat.succ_le_iff.mpr (pow_pos (by decide : 0 < (2:ℕ)) L)),tensorCode_dim,tensorCode_parallel_index]
   have hlog : Real.log 2 ≠ 0 := ne_of_gt (Real.log_pos (by norm_num))
-  field_simp [hlog]
-  push_cast
-  ring
+  field_simp [hlog] <;> push_cast <;> ring
 
 theorem tensorCode_component_entropy_bits (L : ℕ) :
     (∑ c ∈ (codeSet (tensorCode L)).image (label (tensorCode L) (2^L)),
@@ -116,7 +114,7 @@ theorem tensorCode_component_entropy_bits (L : ℕ) :
 theorem tensorCode_generated_algebra_dimension (L : ℕ) :
     Module.finrank ℂ (Nightfall.GEv6.CompressedCenter.genAlg
       (codeSet (tensorCode L)) (2^L)) = (2^((2:ℕ)^L))^2 := by
-  rw [code_genAlg_dimension_pow _ _ (by positivity),tensorCode_lowSpan_full,tensorCode_dim]
+  rw [code_genAlg_dimension_pow _ _ (Nat.succ_le_iff.mpr (pow_pos (by decide : 0 < (2:ℕ)) L)),tensorCode_lowSpan_full,tensorCode_dim]
   rw [pow_add,pow_two]
 
 /-- The two conventions label the same three nonzero factors, but
@@ -342,8 +340,7 @@ theorem tensorCode_observable_gap_bits (L : ℕ) :
   simp only [Real.log_pow]
   push_cast
   have hlog : Real.log 2 ≠ 0 := ne_of_gt (Real.log_pos (by norm_num))
-  field_simp [hlog]
-  ring
+  field_simp [hlog] <;> ring
 
 end
 end Nightfall.GEv6.TensorAxis
