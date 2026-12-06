@@ -1,0 +1,13 @@
+{
+  "id": "generation-extraction-v6-dot-state-mix-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyStateMix"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.joint_trace_state_mix",
+    "Nightfall.GEv6.FullRank.covariance_mix_identity",
+    "Nightfall.GEv6.FullRank.state_mix_posDef",
+    "Nightfall.GEv6.FullRank.state_mix_trace_one"
+  ]
+}
