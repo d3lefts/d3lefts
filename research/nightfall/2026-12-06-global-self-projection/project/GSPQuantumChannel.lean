@@ -162,4 +162,96 @@ theorem distinguish_product_sender {P Q W : Type}
 
 end ProductDistinction
 
+
+section ChannelToDimension
+
+open Nightfall.GSP.Linear Nightfall.GSP.Predictive
+
+variable {K I : Type} [Field K] [Fintype K] [Fintype I] [DecidableEq I]
+variable {X H R J Y N P W : I → Type}
+  [∀ i, AddCommGroup (X i)] [∀ i, Module K (X i)]
+  [∀ i, FiniteDimensional K (X i)]
+  [∀ i, NormedAddCommGroup (H i)] [∀ i, InnerProductSpace ℂ (H i)]
+  [∀ i, FiniteDimensional ℂ (H i)]
+  [∀ i, NormedAddCommGroup (R i)] [∀ i, InnerProductSpace ℂ (R i)]
+  [∀ i, NormedAddCommGroup (J i)] [∀ i, InnerProductSpace ℂ (J i)]
+  [∀ i, NormedAddCommGroup (Y i)] [∀ i, InnerProductSpace ℂ (Y i)]
+  [∀ i, NormedAddCommGroup (N i)] [∀ i, InnerProductSpace ℂ (N i)]
+  [∀ i, Fintype (P i)] [∀ i, Fintype (W i)]
+
+/-- A perfect binary experiment on a product preparation, with
+the same other-register state on the two inputs. The test includes
+the entire channel and final measurement, in dilation form. -/
+def ProductWitness
+    (T : ∀ i, ProductPreparation (H i) (R i) (J i))
+    (v : ∀ i, X i → P i → H i) (i : I) (u w : X i) : Prop :=
+  ∃ (r : W i → R i) (test : BinaryTest (J i) (Y i) (N i)),
+    (∃ j, r j ≠ 0) ∧
+    sectorMass test.no (productEnsemble (T i) (v i u) r) = 0 ∧
+    sectorMass test.yes (productEnsemble (T i) (v i w) r) = 0
+
+theorem productWitness_orthogonal
+    (T : ∀ i, ProductPreparation (H i) (R i) (J i))
+    (v : ∀ i, X i → P i → H i) (i : I) (u w : X i)
+    (h : ProductWitness (W := W) (Y := Y) (N := N) T v i u w) :
+    OrthogonalSupports (ensembleSupport (v i u)) (ensembleSupport (v i w)) := by
+  obtain ⟨r,test,hr,hu,hw⟩ := h
+  exact distinguish_product_sender (T i) test _ _ r hr hu hw
+
+/-- Dimension converse with an explicit perfect experiment on each
+pair of inputs separated by a predictive word. No orthogonality or
+trace-distance premise about the sender is assumed. -/
+theorem weak_quantum_dilation_dimension {A : Type}
+    (C : DualTuple K X) (M : A → (i j : I) → X j →ₗ[K] X i)
+    (offset : A → Plant X)
+    (T : ∀ i, ProductPreparation (H i) (R i) (J i))
+    (v : ∀ i, X i → P i → H i)
+    (hn : ∀ i x, ∃ p, v i x p ≠ 0)
+    (hword : ∀ i u w b acts,
+      record C (run (networkStep M offset) acts (Function.update b i u)) ≠
+      record C (run (networkStep M offset) acts (Function.update b i w)) →
+      ProductWitness (W := W) (Y := Y) (N := N) T v i u w)
+    [∀ i, Fintype (localRows C M i →ₗ[K] K)] :
+    ∀ i, Fintype.card K ^ Module.finrank K (localRows C M i) ≤
+      Module.finrank ℂ (H i) := by
+  apply weak_quantum_dimension_core C M offset
+    (fun i x => ensembleSupport (v i x))
+  · intro i x
+    obtain ⟨p,hp⟩ := hn i x
+    exact ⟨v i x p, Submodule.subset_span ⟨p,rfl⟩,hp⟩
+  · intro i u w b acts h
+    exact productWitness_orthogonal T v i u w (hword i u w b acts h)
+
+/-- Strong converse: perfect discrimination of recipient support
+must give a physical binary experiment on the two joint inputs.
+The same-rest-factor cancellation is proved above rather than
+postulated as the sender orthogonality hypothesis. -/
+theorem strong_quantum_dilation_dimension {A : Type}
+    (C : DualTuple K X) (M : A → (i j : I) → X j →ₗ[K] X i)
+    (offset : A → Plant X)
+    (T : ∀ i, ProductPreparation (H i) (R i) (J i))
+    (v : ∀ i, X i → P i → H i)
+    (hn : ∀ i x, ∃ p, v i x p ≠ 0)
+    (hrec : ∀ i f, f ∈ C i → ∀ u w, f u ≠ f w →
+      ProductWitness (W := W) (Y := Y) (N := N) T v i u w)
+    (hupdate : ∀ a i j u w,
+      OrthogonalSupports
+        (ensembleSupport (v i (M a i j u + offset a i)))
+        (ensembleSupport (v i (M a i j w + offset a i))) →
+      ProductWitness (W := W) (Y := Y) (N := N) T v j u w)
+    [∀ i, Fintype (leastRows C M i →ₗ[K] K)] :
+    ∀ i, Fintype.card K ^ Module.finrank K (leastRows C M i) ≤
+      Module.finrank ℂ (H i) := by
+  apply strong_quantum_dimension_core C M offset
+    (fun i x => ensembleSupport (v i x))
+  · intro i x
+    obtain ⟨p,hp⟩ := hn i x
+    exact ⟨v i x p, Submodule.subset_span ⟨p,rfl⟩,hp⟩
+  · intro i f hf u w h
+    exact productWitness_orthogonal T v i u w (hrec i f hf u w h)
+  · intro a i j u w h
+    exact productWitness_orthogonal T v j u w (hupdate a i j u w h)
+
+end ChannelToDimension
+
 end Nightfall.GSP.Quantum
