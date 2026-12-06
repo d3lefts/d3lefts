@@ -27,7 +27,7 @@ theorem actual_code_fano (p : (Fin d→Q)×M→ℝ)
     fun m => slice_nonneg Prod.fst _ (conditional_nonneg Prod.snd p hp m)
   have hpost1 : ∀ m,w m≠0 → ∑ x,post m x=1 :=
     fun m hm => (slice_mass_total Prod.fst _).trans (conditional_total Prod.snd p m hm)
-  have hm0 : ∀ m i a,0≤marginal (post m) i a :=
+  have hm0 : ∀ m i a,0≤ marginal (post m) i a :=
     fun m i => slice_nonneg _ _ (hpost0 m)
   have hm1 : ∀ m,w m≠0 → ∀ i,∑ a,marginal (post m) i a=1 :=
     fun m hm i => (slice_mass_total _ _).trans (hpost1 m hm)
