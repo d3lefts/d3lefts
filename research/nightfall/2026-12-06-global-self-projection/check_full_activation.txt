@@ -1,0 +1,4 @@
+fixed-action permutation evaluations: 65280; distinct initial states: 8160
+optimal budget/horizon pairs: 620
+policy/horizon instances: 472; trajectory evaluations: 299936; exact posterior fibers: 85937
+PASS
