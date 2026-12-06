@@ -91,7 +91,9 @@ theorem mass_total_lower {Z : Type} [Fintype Z] (K : List Z → Z → ℝ)
     (hrow : ∀ h, c ≤ ∑ z,K h z) (t : ℕ) (h : List Z) :
     c^t ≤ ∑ p, pathMass K t h p := by
   induction t generalizing h with
-  | zero => simp [Path,pathMass]
+  | zero =>
+    change _ ≤ ∑ _p : Unit, (1 : ℝ)
+    simp [pow_zero]
   | succ t ih =>
     change c^(t+1) ≤ ∑ p : Z × Path Z t, K h p.1 * pathMass K t (h++[p.1]) p.2
     rw [Fintype.sum_prod_type]
@@ -106,7 +108,9 @@ theorem mass_total {Z : Type} [Fintype Z] (K : List Z → Z → ℝ)
     (hrow : ∀ h, ∑ z,K h z=1) (t : ℕ) (h : List Z) :
     ∑ p,pathMass K t h p=1 := by
   induction t generalizing h with
-  | zero => simp [Path,pathMass]
+  | zero =>
+    change (∑ _p : Unit, (1 : ℝ)) = 1
+    simp
   | succ t ih =>
     change (∑ p : Z × Path Z t,K h p.1*pathMass K t (h++[p.1]) p.2)=1
     rw [Fintype.sum_prod_type]
@@ -141,7 +145,7 @@ theorem tv_of_common_submass {Z T : Type} [Fintype Z] [Fintype T] [DecidableEq T
     (hcP : ∀ z,c z≤p z) (hcQ : ∀ z,c z≤q z) :
     tv (sliceMass f p) (sliceMass f q) ≤ 1-∑ z,c z := by
   rw [tv_overlap _ _ ((slice_mass_total f p).trans hp) ((slice_mass_total f q).trans hq)]
-  have h (a : T) : sliceMass f c a≤min (sliceMass f p a) (sliceMass f q a) := by
+  have h (a : T) : sliceMass f c a≤ min (sliceMass f p a) (sliceMass f q a) := by
     apply le_min
     · unfold sliceMass; exact Finset.sum_le_sum (fun z _ => by split <;> simp_all)
     · unfold sliceMass; exact Finset.sum_le_sum (fun z _ => by split <;> simp_all)
