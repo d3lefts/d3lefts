@@ -51,7 +51,7 @@ def taskCharacterSplit (e : (W × U) ≃+ V) :
       change yz.1 (e.symm (e (0,u))).1 * yz.2 (e.symm (e (0,u))).2 = yz.2 u
       simp
 
-theorem ambient_phase_eq_split (e : (W × U) ≃+ V) (hV : ∀ v : V,v+v=0)
+theorem ambient_phase_eq_split [Fintype V] (e : (W × U) ≃+ V) (hV : ∀ v : V,v+v=0)
     (s : AddChar V ℂ) (v : V) :
     sign s v = sign ((taskCharacterSplit e s).1) (e.symm v).1 *
       sign ((taskCharacterSplit e s).2) (e.symm v).2 := by
