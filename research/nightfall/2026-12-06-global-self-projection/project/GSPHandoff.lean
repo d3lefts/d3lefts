@@ -1,3 +1,4 @@
+import GSPInformation
 import GSPRefinement
 import GSPPredictive
 import GSPFeedback

@@ -1,0 +1,19 @@
+{
+  "source_commit": "b1b661f2f56238f41a1df3d263e46b4521a8f0f5",
+  "source_path": "research/nightfall/generation-extraction-v6/project/",
+  "modules": [
+    {
+      "path": "research/nightfall/2026-12-06-global-self-projection/project/GECommon.lean",
+      "blob": "18f22ac4750bee8dc487e6f44e5732325b91721a"
+    },
+    {
+      "path": "research/nightfall/2026-12-06-global-self-projection/project/GEComponent.lean",
+      "blob": "0d45d4f4d02805bd8e724425f9ea3ede967ab36a"
+    },
+    {
+      "path": "research/nightfall/2026-12-06-global-self-projection/project/GEOptimize.lean",
+      "blob": "896559ecbb5d4b274bc790c01f4c686cc13630f1"
+    }
+  ],
+  "status": "Exact source reuse; no independent kernel receipt claimed."
+}
