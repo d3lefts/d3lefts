@@ -249,7 +249,7 @@ theorem wyner_common_label {Z : Type} [Fintype Z] [DecidableEq Z]
     rw [hG]
     unfold generatorInfo
     rw [hout,hE,entropy_coarsening z p hp]
-    rfl
+    ring
   unfold wyner
   apply IsLeast.csInf_eq
   constructor

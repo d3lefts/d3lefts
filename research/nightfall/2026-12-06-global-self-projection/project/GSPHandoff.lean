@@ -1,6 +1,5 @@
-import GSPInformation
+import GSPConditional
 import GSPRefinement
-import GSPPredictive
 import GSPFeedback
 import GSPScalar
 import GSPActivationCyclic
