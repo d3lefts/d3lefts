@@ -1,0 +1,14 @@
+{
+  "id": "generation-extraction-v6-dot-task-exact-101",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETaskPricingExact"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TaskPricing.robust_task_price_exact",
+    "Nightfall.GEv6.TaskPricing.exact_task_price_zero_failure",
+    "Nightfall.GEv6.TaskPricing.maximum_slice_clean_witness",
+    "Nightfall.GEv6.SliceCircuit.actual_quantum_recovery_upper",
+    "Nightfall.GEv6.SliceCircuit.max_slice_circuit_attains"
+  ]
+}
