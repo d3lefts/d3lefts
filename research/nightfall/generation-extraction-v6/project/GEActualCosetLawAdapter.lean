@@ -39,7 +39,7 @@ theorem actual_translated_word (C : Submodule (ZMod 2) (Word n))
   rw [translated_code_coordinate C]
   rcases z2_cases_58 (x i) with hx | hx <;>
     rcases z2_cases_58 (c.val i) with hc | hc <;>
-    simp [actualTranslation,sgn,hx,hc,one_add_one_z2]
+    simp [actualTranslation,sgn,hx,hc,one_add_one_z2] <;> norm_num
 
 def actualCosetEmbedding : Finset (Word n) ↪ Finset (Fin n → Bool) :=
   ⟨Finset.map actualBoolWordEmbedding,Finset.map_injective _⟩
