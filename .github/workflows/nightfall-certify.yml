@@ -16,6 +16,9 @@ on:
       - 'docs/lean-compiler-lock.json'
       - 'research/nightfall/**'
       - 'scripts/nightfall_dev_compile.py'
+      - 'scripts/nightfall_dev_cache.py'
+      - 'scripts/nightfall_endpoint_plan.py'
+      - 'scripts/test_nightfall_endpoint_plan.py'
       - 'scripts/nightfall_source_replay.py'
       - 'scripts/nightfall_e2e.py'
   workflow_dispatch:
@@ -23,6 +26,17 @@ on:
       unit:
         description: 'Path to the replay unit JSON (or use branch .nightfall/certify.json)'
         required: false
+      inventory:
+        description: 'Reviewed typed manuscript inventory JSON (instead of unit)'
+        required: false
+      obligations:
+        description: 'Comma-separated obligation IDs; empty means whole inventory'
+        required: false
+      mode:
+        description: 'Diagnostics only or fresh kernel receipt'
+        type: choice
+        options: [receipt, diagnostics]
+        default: receipt
 permissions:
   contents: read
 concurrency:
@@ -34,6 +48,8 @@ jobs:
     timeout-minutes: 150
     outputs:
       unit: ${{ steps.unit.outputs.unit }}
+      mode: ${{ steps.unit.outputs.mode }}
+      scope: ${{ steps.unit.outputs.scope }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -42,36 +58,30 @@ jobs:
         name: Resolve and validate one replay unit
         env:
           REQUESTED_UNIT: ${{ inputs.unit || '' }}
+          REQUESTED_INVENTORY: ${{ inputs.inventory || '' }}
+          REQUESTED_IDS: ${{ inputs.obligations || '' }}
+          REQUESTED_MODE: ${{ inputs.mode || '' }}
         run: |
           python3 - <<'PY'
-          import hashlib, json, os, sys
+          import json, os, sys
           from pathlib import Path
           sys.path.insert(0, 'scripts')
-          from nightfall_e2e import validate
-          root = Path.cwd()
-          selected = os.environ['REQUESTED_UNIT'] or json.loads(Path('.nightfall/certify.json').read_text())['unit']
-          path = (root / selected).resolve()
-          if not path.is_relative_to(root) or Path(selected).is_absolute():
-              raise ValueError('unit must be a repository-relative JSON file')
-          unit = json.loads(path.read_text())
-          validate({'schema':'nightfall-e2e/v1','manuscript':'source replay','units':[unit]})
-          if 'modules' not in unit:
-              raise ValueError('one source-only project required')
-          if len(set(unit['declarations'])) != len(unit['declarations']):
-              raise ValueError('duplicate endpoint')
-          project = (root / unit['directory'] / 'project').resolve()
-          if not project.is_relative_to(root) or not project.is_dir():
-              raise ValueError('missing project within repository')
+          from nightfall_endpoint_plan import select
+          unit, mode, scope = select(Path.cwd(), os.environ['REQUESTED_UNIT'],
+              os.environ['REQUESTED_INVENTORY'], os.environ['REQUESTED_IDS'],
+              os.environ['REQUESTED_MODE'])
           with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
               print('unit=' + json.dumps(unit, separators=(',', ':')), file=f)
-              print('key=' + hashlib.sha256(unit['directory'].encode()).hexdigest(), file=f)
+              print('mode=' + mode, file=f)
+              print('scope=' + scope, file=f)
+          print('Selected ' + scope + '; mode=' + mode)
           PY
       - uses: ./.github/actions/setup-nightfall-lean
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: /tmp/nightfall-dev-obj
-          key: certify-obj-${{ steps.unit.outputs.key }}-${{ hashFiles('docs/lean-compiler-lock.json', 'scripts/nightfall_dev_compile.py', 'scripts/nightfall_source_replay.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: certify-obj-${{ steps.unit.outputs.key }}-${{ hashFiles('docs/lean-compiler-lock.json', 'scripts/nightfall_dev_compile.py', 'scripts/nightfall_source_replay.py') }}-
+          key: certify-cas-v2-${{ hashFiles('docs/lean-compiler-lock.json', 'scripts/nightfall_dev_compile.py', 'scripts/nightfall_dev_cache.py', 'scripts/nightfall_source_replay.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: certify-cas-v2-${{ hashFiles('docs/lean-compiler-lock.json', 'scripts/nightfall_dev_compile.py', 'scripts/nightfall_dev_cache.py', 'scripts/nightfall_source_replay.py') }}-
       - name: Compile the declared import closure (diagnostics, not certification)
         id: compile
         continue-on-error: true
@@ -84,7 +94,7 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: /tmp/nightfall-dev-obj
-          key: certify-obj-${{ steps.unit.outputs.key }}-${{ hashFiles('docs/lean-compiler-lock.json', 'scripts/nightfall_dev_compile.py', 'scripts/nightfall_source_replay.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: certify-cas-v2-${{ hashFiles('docs/lean-compiler-lock.json', 'scripts/nightfall_dev_compile.py', 'scripts/nightfall_dev_cache.py', 'scripts/nightfall_source_replay.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Summary
         if: always()
         run: |
@@ -110,6 +120,7 @@ jobs:
         run: exit 1
   receipt:
     needs: diagnostics
+    if: needs.diagnostics.outputs.mode == 'receipt'
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
@@ -135,7 +146,7 @@ jobs:
           grep -Fx 'PASS: source-only kernel replay and named axiom audit' "$RUNNER_TEMP/receipt.log"
           test "$(cat "$RUNNER_TEMP/receipt/commit.txt")" = "$GITHUB_SHA"
           test -s "$RUNNER_TEMP/receipt/source-sha256.json"
-          echo "Kernel receipt: PASS for commit $GITHUB_SHA (named endpoints only)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Kernel receipt: PASS for commit $GITHUB_SHA (selected named endpoints only; manuscript status requires authoritative coverage audit)" >> "$GITHUB_STEP_SUMMARY"
       - if: success()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:

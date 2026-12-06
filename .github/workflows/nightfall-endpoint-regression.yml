@@ -1,0 +1,62 @@
+name: NIGHTFALL endpoint-first regression
+on:
+  pull_request:
+    paths:
+      - 'scripts/nightfall_endpoint_plan.py'
+      - 'scripts/nightfall_dev_cache.py'
+      - 'scripts/nightfall_dev_compile.py'
+      - 'scripts/test_nightfall_endpoint_plan.py'
+      - '.github/workflows/nightfall-endpoint-regression.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/test_nightfall_endpoint_plan.py
+      - run: python3 scripts/test_nightfall_e2e.py
+      - uses: ./.github/actions/setup-nightfall-lean
+      - name: Focused typed endpoint and diagnostic cache reuse
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' > /tmp/endpoint-smoke.json
+          import hashlib, json, sys
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          from nightfall_endpoint_plan import focused_unit
+          n = "Nightfall.CompilerSmoke.typed"
+          digest = hashlib.sha256(Path("research/nightfall/compiler-smoke/project/SmokeStatements.lean").read_bytes()).hexdigest()
+          contract = {
+            "schema":"nightfall-manuscript-coverage/v1","coverage_id":"smoke",
+            "manuscript":"compiler smoke","manuscript_sha256":"a"*64,"review_reference":"test fixture only",
+            "obligations":[{"id":"typed","location":"fixture","declarations":[n]}],
+            "endpoint_modules":{n:"SmokeTyped"},
+            "replay_units":[{"id":"smoke","directory":"research/nightfall/compiler-smoke","modules":["Main"],
+              "declarations":[n],"statement_module":"SmokeStatements","statement_sha256":digest,
+              "statement_types":{n:"Nightfall.CompilerSmoke.claim"}}]}
+          print(json.dumps(focused_unit(contract, ["typed"])))
+          PY
+          python3 scripts/nightfall_dev_compile.py --unit "$(cat /tmp/endpoint-smoke.json)" | tee /tmp/dev-first.log
+          python3 scripts/nightfall_dev_compile.py --unit "$(cat /tmp/endpoint-smoke.json)" | tee /tmp/dev-second.log
+          grep -F 'diagnostic cache: 3/3 hits' /tmp/dev-second.log
+          grep -F 'PASS: development endpoint check (not a kernel receipt)' /tmp/dev-second.log
+          python3 scripts/nightfall_source_replay.py --unit "$(cat /tmp/endpoint-smoke.json)" --out "$RUNNER_TEMP/focused"
+      - name: Reject typed conditional stand-in before receipt
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' > /tmp/endpoint-bad.json
+          import json
+          u=json.load(open("/tmp/endpoint-smoke.json"))
+          n="Nightfall.CompilerSmoke.conditional"
+          u["declarations"]=[n]
+          u["statement_types"]={n:"Nightfall.CompilerSmoke.claim"}
+          print(json.dumps(u))
+          PY
+          if python3 scripts/nightfall_dev_compile.py --unit "$(cat /tmp/endpoint-bad.json)"; then
+            echo "Conditional stand-in incorrectly accepted"
+            exit 1
+          fi
