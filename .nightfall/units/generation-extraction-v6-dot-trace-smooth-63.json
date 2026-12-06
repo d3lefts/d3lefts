@@ -1,0 +1,12 @@
+{
+  "id": "generation-extraction-v6-dot-trace-smooth-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyTraceSmooth"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.centered_psd_mean_shift_sq",
+    "Nightfall.GEv6.FullRank.state_mix_centered_energy",
+    "Nightfall.GEv6.FullRank.regularized_trace_pair_cap"
+  ]
+}
