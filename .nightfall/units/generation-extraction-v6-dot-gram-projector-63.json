@@ -6,6 +6,7 @@
   ],
   "declarations": [
     "Nightfall.GEv6.FullRank.constant_coordinate_projector_compl",
+    "Nightfall.GEv6.FullRank.constant_projector_kronecker",
     "Nightfall.GEv6.FullRank.centered_gram_cap_mulVec",
     "Nightfall.GEv6.FullRank.centered_energy_of_gram_psd"
   ]

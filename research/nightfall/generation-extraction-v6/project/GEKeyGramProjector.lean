@@ -11,10 +11,20 @@ def constantCoordProjector (j0 : V) : Matrix V V ℂ :=
 
 theorem constant_coordinate_projector_compl (j0 : V) :
     ((1 : Matrix V V ℂ) - constantCoordProjector j0).PosSemidef := by
-  rw [← Matrix.diagonal_one, constantCoordProjector, ← Matrix.diagonal_sub]
+  rw [← Matrix.diagonal_one, constantCoordProjector, Matrix.diagonal_sub]
   apply Matrix.posSemidef_diagonal_iff.mpr
   intro i
   by_cases hi : i = j0 <;> simp [hi]
+
+theorem constant_projector_kronecker (i0 : U) (j0 : V) :
+    constantCoordProjector i0 ⊗ₖ constantCoordProjector j0 =
+      constantCoordProjector (i0,j0) := by
+  apply Matrix.ext
+  rintro ⟨i,j⟩ ⟨k,l⟩
+  simp only [constantCoordProjector, Matrix.kronecker_apply, Matrix.diagonal_apply, Prod.mk.injEq]
+  by_cases hik : i = k <;> by_cases hjl : j = l <;>
+    by_cases hi : i = i0 <;> by_cases hj : j = j0 <;>
+    simp [hik,hjl,hi,hj]
 
 /-- When a coefficient at the constant direction vanishes, the cap acts as
 scalar contraction on the entire coefficient vector. -/
