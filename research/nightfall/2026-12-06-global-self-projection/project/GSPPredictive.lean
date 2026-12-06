@@ -72,7 +72,7 @@ theorem word_difference {A : Type}
 def wordRows {A : Type} (C : DualTuple K X)
     (M : A → (i j : I) → X j →ₗ[K] X i) :
     Set (Plant X →ₗ[K] K) :=
-  {f | ∃ i (g : X i →ₗ[K] K), g∈C i ∧
+  {f | ∃ (i : I) (g : X i →ₗ[K] K), g∈C i ∧
     ∃ w : List A, f=(g.comp (readBlock i)).comp (wordLinear M w)}
 
 noncomputable def predictRows {A : Type} (C : DualTuple K X)
@@ -94,9 +94,9 @@ theorem trace_iff_annihilator {A : Type}
     -- The target is the kernel of evaluation at x-y. It is a subspace.
     let Z : Submodule K (Plant X →ₗ[K] K) :=
       LinearMap.ker
-        { toFun := fun g => g (x-y)
-          map_add' := by intros; rfl
-          map_smul' := by intros; rfl }
+        ({ toFun := fun g => g (x-y)
+           map_add' := by intros; rfl
+           map_smul' := by intros; rfl } : (Plant X →ₗ[K] K) →ₗ[K] K)
     have hs : predictRows C M ≤ Z := by
       apply Submodule.span_le.mpr
       rintro g ⟨i,f,hf,w,rfl⟩
@@ -147,7 +147,7 @@ noncomputable def localRows {A : Type}
   (predictRows C M).map (restrictMap i)
 
 theorem update_difference (b : Plant X) (i : I) (u v : X i) :
-    Function.update b i u-Function.update b i v=injectBlock i (u-v) := by
+    Function.update b i u-Function.update b i v=injectBlock (K := K) i (u-v) := by
   funext j
   by_cases hj : j=i
   · subst j; simp [injectBlock]
