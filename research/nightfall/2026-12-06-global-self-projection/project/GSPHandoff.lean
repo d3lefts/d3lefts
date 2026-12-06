@@ -1,4 +1,4 @@
-import GSPConditional
+import GSPMinima
 import GSPRefinement
 import GSPFeedback
 import GSPScalar
