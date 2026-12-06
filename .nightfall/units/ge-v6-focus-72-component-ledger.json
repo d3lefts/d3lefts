@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-72-component-ledger",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETranscriptComponentLedger"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.generatorInfo_eq_on_active_rows",
+    "Nightfall.GEv6.active_generator_component_split",
+    "Nightfall.GEv6.literal_history_component_split"
+  ]
+}
