@@ -1,0 +1,16 @@
+{
+  "id": "ge-v6-focus-58-identity-pad",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEInvariantSimulatorIdentity"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Mix.identity_code_finrank",
+    "Nightfall.GEv6.Mix.identity_law_eval",
+    "Nightfall.GEv6.Mix.identity_law_zero",
+    "Nightfall.GEv6.Mix.identity_law_invariant",
+    "Nightfall.GEv6.Mix.identity_coset_set",
+    "Nightfall.GEv6.Mix.identity_coset_law",
+    "Nightfall.GEv6.Mix.identity_coset_entropy"
+  ]
+}
