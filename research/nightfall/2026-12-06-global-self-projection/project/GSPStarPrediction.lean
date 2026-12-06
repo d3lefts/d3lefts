@@ -259,7 +259,8 @@ theorem success_relabel (e : V ≃+ U) {C : Type} {Z : J → Type}
         e c + ∑ i,E a i then (1:ℝ) else 0) =
       ∑ a : J→U, if pred (ec (e c)) (fun i => ea i (a i)) =
         e c + ∑ i,a i then 1 else 0 :=
-    Equiv.sum_comp E _
+    Equiv.sum_comp E (fun a : J→U => if pred (ec (e c)) (fun i => ea i (a i)) =
+        e c + ∑ i,a i then (1:ℝ) else 0)
   simp_rw [hInner]
   rw [Equiv.sum_comp e.toEquiv (fun c : U => ∑ a : J→U,
     if pred (ec c) (fun i => ea i (a i))=c+∑ i,a i then (1:ℝ) else 0)]
