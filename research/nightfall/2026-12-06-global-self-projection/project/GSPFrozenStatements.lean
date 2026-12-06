@@ -1,3 +1,5 @@
+import GSPQuantumRACFrozen
+import GSPClauseSupplementStatements
 import GSPAdditionalFrozenStatements
 import GSPManuscriptScalarStatements
 import GSPManuscriptExampleStatements
@@ -68,3 +70,15 @@ end Nightfall.GSP.Manuscript
 -- frozen component GSPManuscriptStatementsD: ba7b482886ab046b605020fe172f8ea3ed29cf076b5878d1df9ac9842a249e87
 
 -- frozen additional literal propositions: 2b649094475acf287342dd3904b28a0b56f6ab9e6436a1657c27fc95064f448d
+
+-- additional printed-clause supplement SHA-256 027d0931234f47f563c75ee662683e1295414f0b4c99f1244e17e1554a21bd73
+-- supplemental source GSPQuantumAttainmentStatements.lean SHA-256 9582050c5a604a54b68c4357061fca027e11ed9643445db96d685343aee7bbd7
+-- supplemental source GSPQuantumAttainment.lean SHA-256 c3714149d52146b30a119bbdb489abf22667869cd79e737f01ed99cc733c5a7a
+-- supplemental source GSPRingExample.lean SHA-256 53e3556c067fe08e0fb70d4bee52af99e989fc81252bbc79be472692734a5b33
+-- supplemental source GSPExactExampleCompletion.lean SHA-256 cdcc5cfc5e6a4774aaf5933c12ae0df703f3e4629ecdad75e7812f45cdd309b2
+-- supplemental source GSPAccessOperational.lean SHA-256 d0f0d63ed9d063c1957cd58975681639b1421611ae03c97643c797caf8c5aa05
+-- supplemental source GSPLinearClauseCompletion.lean SHA-256 783514866b538e46f32098b9069e57d7759f77c56c3252c29c86b649ab4a0984
+-- supplemental source GSPInstrumentStatements.lean SHA-256 408bda15866d2298f1a4b6072de361320123357e61cd09bcb90c10513b5c9661
+-- supplemental source GSPInstrumentEndpoints.lean SHA-256 49e71fe5b80598a44a0e081f2579866ee0f8d926bc32fa2d35736eb178677ac6
+
+-- quantum RAC frozen statement SHA-256 40433a813e859cb92ff6741452a22f8fcb1c21fb8be7233900e2729ea820101e
