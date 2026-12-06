@@ -75,8 +75,12 @@ theorem manuscript_faithful_maximal_correlation_lt_one
     let center : Sq I → Sq (I × J) × Sq (I × J) := fun x => (1, left x)
     have hc : Continuous center := continuous_const.prodMk hleft
     have h : Continuous (pair ∘ center) := hpair.comp hc
-    simpa only [pair, center, Function.comp_apply, tracePair, Matrix.conjTranspose_one,
-      one_mul, left] using h
+    have heq : pair ∘ center = (fun y : Sq I => (ρ * localLeft (J:=J) y).trace) := by
+      funext y
+      change (ρ * ((1 : Sq (I × J)).conjTranspose * left y)).trace =
+        (ρ * localLeft (J:=J) y).trace
+      simp only [Matrix.conjTranspose_one, one_mul, left]
+    exact heq ▸ h
   have hSx : IsCompact Sx := local_left_energy_compact ρ hr
   have hSy : IsCompact Sy := local_right_energy_compact ρ hr
   have hK : IsCompact ((Sx ∩ P) ×ˢ Sy) := (hSx.inter_right hP).prod hSy
