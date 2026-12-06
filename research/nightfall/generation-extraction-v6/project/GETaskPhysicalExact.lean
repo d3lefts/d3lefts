@@ -61,6 +61,8 @@ theorem actual_ambient_task_attainment (e : (W × U) ≃+ V)
   intro s
   have hs := h (taskCharacterSplit e s).1 (taskCharacterSplit e s).2
   rw [← full_oracle_circuit_eq W U e label s a0 (uniformSlice S) n b] at hs
+  have hrestrict : (taskCharacterSplit e s).1 = restrictTaskCharacter e s := rfl
+  rw [hrestrict] at hs
   simpa only [binary_subspace_card W,Nat.cast_pow,Nat.cast_ofNat] using hs
 
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
