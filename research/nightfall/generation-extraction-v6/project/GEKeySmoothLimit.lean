@@ -39,15 +39,16 @@ theorem continuous_tensor_copy_born_moment (n : ℕ)
     (E : Sq (Fin n → I)) (F : Sq (Fin n → J)) :
     Continuous (fun ρ : Sq (I × J) => jointTrace (tensorCopies ρ n) E F) := by
   simp only [jointTrace, Matrix.trace, Matrix.diag, Matrix.mul_apply]
-  exact continuous_finset_sum _ (fun x _ =>
-    continuous_finset_sum _ (fun y _ =>
+  exact continuous_finsetSum _ (fun x _ =>
+    continuous_finsetSum _ (fun y _ =>
       (continuous_tensor_copies_entry n x y).mul continuous_const))
 
 theorem smooth_copy_born_moment_tendsto (ρ σ : Sq (I × J)) (n : ℕ)
     (E : Sq (Fin n → I)) (F : Sq (Fin n → J)) :
     Tendsto (fun t => jointTrace (tensorCopies (stateMix ρ σ t) n) E F)
       (𝓝[Set.Ioi 0] 0) (𝓝 (jointTrace (tensorCopies ρ n) E F)) := by
-  have hc := (continuous_tensor_copy_born_moment n E F).comp (continuous_state_mix ρ σ)
+  have hc : Continuous (fun t => jointTrace (tensorCopies (stateMix ρ σ t) n) E F) :=
+    (continuous_tensor_copy_born_moment n E F).comp (continuous_state_mix ρ σ)
   simpa only [Function.comp_apply, zero_state_mix] using
     (hc.continuousAt (x := (0 : ℝ))).tendsto.mono_left nhdsWithin_le_nhds
 
