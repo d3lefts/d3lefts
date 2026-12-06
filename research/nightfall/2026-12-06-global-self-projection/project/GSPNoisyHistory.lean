@@ -229,16 +229,22 @@ theorem record_law_iff (η : ℝ) (hη : η<1/2) (s t : Flat J n) :
       have he := h [(center s,())] y
       simp only [wordLaw,if_pos rfl,←hc] at he
       unfold sliceMass
-      simpa only [mul_ite,mul_one,mul_zero] using he
+      simpa only [mul_ite,mul_one,mul_zero,if_true] using he
     have hb (k : Fin n) : cancel s (.c,k)=cancel t (.c,k) := by
       have he := congrArg (sliceMass (fun v : V n => v k)) hn
       rw [slice_composition,slice_composition] at he
       have hs : sliceMass ((fun v : V n => v k) ∘ center) (noisyLaw η s) 1 =
           eventMass (noisyLaw η s) (fun y => y (.c,k)=1) := by
-        rfl
+        unfold sliceMass eventMass
+        apply Finset.sum_congr rfl
+        intro y hy
+        by_cases h : y (.c,k)=1 <;> simp [Function.comp_def,center,h]
       have ht : sliceMass ((fun v : V n => v k) ∘ center) (noisyLaw η t) 1 =
           eventMass (noisyLaw η t) (fun y => y (.c,k)=1) := by
-        rfl
+        unfold sliceMass eventMass
+        apply Finset.sum_congr rfl
+        intro y hy
+        by_cases h : y (.c,k)=1 <;> simp [Function.comp_def,center,h]
       have he' := congrFun he 1
       rw [hs,ht,noisy_bit_marginal,noisy_bit_marginal] at he'
       rcases Activation.bit_zero_or_one (cancel s (.c,k)) with h0|h0 <;>
