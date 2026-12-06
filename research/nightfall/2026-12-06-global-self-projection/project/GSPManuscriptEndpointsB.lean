@@ -176,7 +176,8 @@ theorem single_trajectory_83 : SingleTrajectory83 := by
     rw [Fintype.card_fin] at hu hs
     refine ⟨?_,hs,?_,hc,?_⟩
     · intro x
-      rw [hu x,passive_micro_support_shape (cycle n hn) (cycleHead n hn) π τ hτ z hg x]
+      rw [hu x]
+      simp only [passive_micro_support_shape (cycle n hn) (cycleHead n hn) π τ hτ z hg x]
     · intro s
       rw [posterior_uniform _ _ (fiberCard_pos _ z),hc,Nat.cast_pow]
       norm_num
@@ -206,11 +207,11 @@ theorem full_trajectory_84 : FullTrajectory84 := by
       norm_num
     · simpa only [Fintype.card_fin,rowMatrixRank] using
         full_posterior_bits (cycle n hn) (cycleHead n hn) π τ z
-    · simpa only [Fintype.card_fin,rowMatrixRank,branchDmap] using
-        full_micro_posterior_bits (cycle n hn) (cycleHead n hn) π τ z
+    · have h := full_micro_posterior_bits (cycle n hn) (cycleHead n hn) π τ z
+      rw [Fintype.card_fin] at h
+      exact h
     · intro x hx
-      simpa only [branchDmap] using
-        full_branch_posterior_bits (cycle n hn) (cycleHead n hn) π τ z x hx
+      exact full_branch_posterior_bits (cycle n hn) (cycleHead n hn) π τ z x hx
   · intro R _ π p hp hp1
     rw [full_seed_information_average (cycle n hn) (cycleHead n hn) π τ p hp1]
     exact mul_div_cancel_right₀ _ (ne_of_gt (Real.log_pos (by norm_num)))
