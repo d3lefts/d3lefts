@@ -1,4 +1,4 @@
 {
-  "unit": ".nightfall/units/generation-extraction-v6-dot-task-exact-101.json",
-  "mode": "receipt"
+  "unit": ".nightfall/units/ge-v6-dot-task-transport-101.json",
+  "mode": "diagnostics"
 }

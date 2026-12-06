@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-dot-task-transport-101",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETaskAmbientExact"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TaskPricing.ambient_robust_task_price_exact",
+    "Nightfall.GEv6.TaskPricing.relabel_center_success",
+    "Nightfall.GEv6.TaskPricing.relabel_center_price"
+  ]
+}
