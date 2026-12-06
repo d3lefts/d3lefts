@@ -24,7 +24,7 @@ theorem edge_capacity_32 : EdgeCapacity32 := by
   have hcard (i j : I) : Nat.card (LinearMap.range (D i j)) =
       Fintype.card K ^ Module.finrank K (LinearMap.range (D i j)) := by
     letI : FiniteDimensional K (X j) := inferInstance
-    exact finite_vector_card
+    exact finite_vector_card (K := K) (V := ↥(LinearMap.range (D i j)))
   refine ⟨?_,hcard,?_⟩
   · intro Z e he W _ send recv hp i j hji
     let msg := fun x : X j => send () i j (e j x)
@@ -93,7 +93,7 @@ open Nightfall.GSP.Refinement
 
 theorem fiber_mass_from_push {Y Z : Type} [Fintype Y] [Fintype Z] [DecidableEq Z]
     (f : Y → Z) (hs : Function.Surjective f)
-    (T : Set Y) (hT : Saturated (fun x y => f x=f y) T)
+    (T : Set Y) [DecidablePred (· ∈ T)] (hT : Saturated (fun x y => f x=f y) T)
     (p : Y → ℝ) :
     mass p T = ∑ z, if Classical.choose (hs z)∈T then sliceMass f p z else 0 := by
   classical
@@ -107,10 +107,12 @@ theorem fiber_mass_from_push {Y Z : Type} [Fintype Y] [Fintype Z] [DecidableEq Z
       intro y hy
       by_cases h : y∈T <;> simp [h,ht]
     _ = ∑ z,sliceMass f p z*(if r z∈T then 1 else 0) :=
-      (ProductKernel.push_expectation f p _).symm
+      (ProductKernel.push_expectation f p (fun z => if r z∈T then (1:ℝ) else 0)).symm
     _ = _ := by
       apply Finset.sum_congr rfl
       intro z hz
+      change sliceMass f p z * (if r z∈T then 1 else 0) =
+        (if r z∈T then sliceMass f p z else 0)
       split_ifs <;> simp
 
 theorem push_eq_slice {Y Z : Type} [Fintype Y] [DecidableEq Z]
@@ -151,6 +153,8 @@ theorem stochastic_minimum_61 : StochasticMinimum61 := by
     · intro a i z z' hh
       have he := hg a i (ProductKernel.representative r z)
         (ProductKernel.representative r z') (fun j hj => congrArg (r j) (hh j hj))
+      change sliceMass (e i) (K a i (ProductKernel.representative r z)) =
+        sliceMass (e i) (K a i (ProductKernel.representative r z'))
       rw [he]
     · intro a x
       change sliceMass (ProductKernel.encode e) (ProductKernel.joint K a x)=_
@@ -158,6 +162,8 @@ theorem stochastic_minimum_61 : StochasticMinimum61 := by
           prodMass (fun i => sliceMass (e i) (K a i x)) from separate_label_law _ _]
       congr 1
       funext i z
+      change sliceMass (e i) (K a i x) z =
+        sliceMass (e i) (K a i (ProductKernel.representative r (ProductKernel.encode e x))) z
       rw [←push_eq_slice,←push_eq_slice]
       exact push_class_congr K R hR hstable a i x
         (ProductKernel.representative r (ProductKernel.encode e x))
