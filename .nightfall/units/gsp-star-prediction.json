@@ -9,7 +9,11 @@
     "Nightfall.GSP.StarPrediction.context_bound",
     "Nightfall.GSP.StarPrediction.branch_bound",
     "Nightfall.GSP.StarPrediction.randomized_branch_bound",
-    "Nightfall.GSP.StarPrediction.binary_star_budget"
+    "Nightfall.GSP.StarPrediction.binary_star_budget",
+    "Nightfall.GSP.StarPrediction.prefix_context_count",
+    "Nightfall.GSP.StarPrediction.prefix_attainment",
+    "Nightfall.GSP.StarPrediction.success_relabel",
+    "Nightfall.GSP.StarPrediction.binary_prefix_exact"
   ],
   "inputs": [
     "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
