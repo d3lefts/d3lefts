@@ -1370,6 +1370,13 @@
     "Nightfall.GEv6.FullRank.positive_rate_joint_key_mismatch",
     "Nightfall.GEv6.FullRank.no_vanishing_error_with_event_cap",
     "Nightfall.GEv6.FullRank.joint_trace_centered_covariance",
-    "Nightfall.GEv6.FullRank.joint_trace_centered_means"
+    "Nightfall.GEv6.FullRank.joint_trace_centered_means",
+    "Nightfall.GEv6.FullRank.effect_sub_square_psd",
+    "Nightfall.GEv6.FullRank.born_pair_nonnegative",
+    "Nightfall.GEv6.FullRank.born_effect_left_variance",
+    "Nightfall.GEv6.FullRank.born_effect_right_variance",
+    "Nightfall.GEv6.FullRank.born_key_law_nonnegative",
+    "Nightfall.GEv6.FullRank.born_key_law_normalized",
+    "Nightfall.GEv6.FullRank.born_event_cell_eq"
   ]
 }

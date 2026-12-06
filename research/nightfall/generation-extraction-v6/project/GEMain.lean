@@ -7,6 +7,8 @@ import GEKeyEventTable
 import GEKeyJointLaw
 import GEKeyAsymptotic
 import GEKeyBornMoments
+import GEKeyBornLaw
+import GEKeyEffectVariance
 import GEOrderFourShadow117
 import GEPauliGHZ
 import GECosetSignInformation
