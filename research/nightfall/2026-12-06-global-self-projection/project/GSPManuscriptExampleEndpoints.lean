@@ -107,7 +107,10 @@ theorem star_minima_51 : StarMinima51 := by
   · constructor
     · exact fun _ _ h=>h
     · intro s t hc ha
-      have he : s=t := StarState.ext _ _ hc (funext ha)
+      have he : s=t := by
+        apply StarState.ext
+        · exact hc
+        · exact funext ha
       subst t
       exact ⟨rfl,fun _=>rfl⟩
   · change Fintype.card V * Fintype.card (J→V)=_
@@ -168,7 +171,12 @@ theorem cancel_minima_52 : CancelMinima52 := by
   · constructor
     · exact fun _ _ h=>h
     · intro s t hc ha hb hx
-      have he : s=t := CancelState.ext _ _ hc ha hb (funext hx)
+      have he : s=t := by
+        apply CancelState.ext
+        · exact hc
+        · exact ha
+        · exact hb
+        · exact funext hx
       subst t
       exact ⟨rfl,rfl,rfl,fun _=>rfl⟩
   · change Fintype.card (V×V×V)*Fintype.card (J→V)=_
