@@ -26,7 +26,7 @@ theorem random_initialization_35 : RandomInitialization35 := by
   have hw := RandomInitialization.init_normalized prob hp
   refine ⟨?_,RandomInitialization.all_original_laws_distinct p0 prob
     (RandomInitialization.parameters_injective m),ho.1,ho.2,?_,?_,hw.1,hw.2,?_,?_⟩
-  · simp [RandomInitialization.Original]
+  · simp [RandomInitialization.Original] <;> omega
   · intro x y
     unfold RandomInitialization.reducedKernel
     split_ifs <;> norm_num
@@ -68,7 +68,7 @@ theorem register_card (n : ℕ) : Fintype.card (Fin n → Noisy.F) = 2^n := by
 
 theorem noisy_closure_63 : NoisyClosure63 := by
   classical
-  intro k n Z _ _ e d η ε hrecord hη hη' hε hnonneg hQ
+  intro k n Z _ _ e d η ε Q hrecord hη hη' hε hnonneg hQ
   have hc : Function.Injective (e .c) := Function.LeftInverse.injective hrecord
   have h := Noisy.robust_cancellation_injective e η ε Q hη hη' hε hQ hc
   have hcard (i : Noisy.Node (Fin k)) : 2^n ≤ Fintype.card (Z i) := by
