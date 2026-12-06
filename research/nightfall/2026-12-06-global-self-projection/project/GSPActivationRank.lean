@@ -66,7 +66,8 @@ theorem dot_rowEval (σ : I ≃ I) (head : I) (m : ℕ → Action)
     (s z : State I) (t : ℕ) :
     dot (Drow σ head m t) (vector s-vector z)=rowEval σ head m s z t := by
   classical
-  unfold dot rowEval
+  change (∑ j : Sum Bool I, Drow σ head m t j * (vector s-vector z) j) = _
+  unfold rowEval
   rw [Fintype.sum_sum_type]
   simp only [Fintype.sum_bool, Drow, vector, Pi.sub_apply, one_mul]
   have h (j : ℕ) :
@@ -76,8 +77,7 @@ theorem dot_rowEval (σ : I ≃ I) (head : I) (m : ℕ → Action)
     simp [deltaX,Finset.mul_sum,eq_comm, mul_ite,ite_mul]
   simp only [Finset.sum_mul]
   rw [Finset.sum_comm]
-  simp_rw [h]
-  rfl
+  simp_rw [h] <;> ring
 
 theorem kernel_iff_rows (σ : I ≃ I) (head : I) (m : ℕ → Action)
     (τ : ℕ) (s z : State I) :

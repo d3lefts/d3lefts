@@ -58,7 +58,7 @@ theorem entropy_subadditivity (p : Plant X → ℝ)
     change (∑ x,prodMass (marginal p) x)=1
     rw [prodMass_sum]
     simp [hm1]
-  have hmpos (x : Plant X) (hx : 0<p x) (i : I) : 0<marginal p i (x i) := by
+  have hmpos (x : Plant X) (hx : 0<p x) (i : I) : 0 < marginal p i (x i) := by
     apply hx.trans_le
     unfold marginal sliceMass
     have h := Finset.single_le_sum
