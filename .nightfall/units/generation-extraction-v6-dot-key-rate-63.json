@@ -3,7 +3,8 @@
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
     "GEKeyRate",
-    "GEKeyEventTable"
+    "GEKeyEventTable",
+    "GEKeyJointLaw"
   ],
   "declarations": [
     "Nightfall.GEv6.FullRank.key_entropy_le_log_card",
@@ -11,6 +12,11 @@
     "Nightfall.GEv6.FullRank.positive_key_rate_mass_gap",
     "Nightfall.GEv6.FullRank.KeyEventTable.marginal_gap_le_mismatch",
     "Nightfall.GEv6.FullRank.KeyEventTable.covariance_eq_variance_sub_mismatch",
-    "Nightfall.GEv6.FullRank.KeyEventTable.forces_error"
+    "Nightfall.GEv6.FullRank.KeyEventTable.forces_error",
+    "Nightfall.GEv6.FullRank.left_key_law_total",
+    "Nightfall.GEv6.FullRank.eventCell_total",
+    "Nightfall.GEv6.FullRank.event_left_eq_sum_key_law",
+    "Nightfall.GEv6.FullRank.event_mismatch_le_key_mismatch",
+    "Nightfall.GEv6.FullRank.positive_rate_joint_key_mismatch"
   ]
 }
