@@ -1,3 +1,4 @@
+import GSPActivationMicro
 import GSPActivationMarginals
 import GSPScalarArchitecture
 import GSPQuantumChannel
