@@ -9,16 +9,22 @@ noncomputable section
 variable {W U V A : Type} [AddCommGroup W] [AddCommGroup U] [AddCommGroup V]
 
 def restrictTaskCharacter (e : (W × U) ≃+ V) (s : AddChar V ℂ) : AddChar W ℂ :=
-  ⟨fun w => s (e (w,0)),by simp,by
+  ⟨fun w => s (e (w,0)),by
+    change s (e (0 : W × U)) = 1
+    rw [map_zero, AddChar.map_zero_eq_one],by
     intro w w'
-    simpa using (s.map_add_eq_mul (e (w,0)) (e (w',0))).trans'
-      (congrArg s (map_add e (w,0) (w',0)))⟩
+    simpa only [Prod.mk_add_mk,add_zero,zero_add] using
+      (congrArg (fun v => s v) (map_add e (w,0) (w',0))).trans
+        (s.map_add_eq_mul (e (w,0)) (e (w',0)))⟩
 
 def restrictNuisanceCharacter (e : (W × U) ≃+ V) (s : AddChar V ℂ) : AddChar U ℂ :=
-  ⟨fun u => s (e (0,u)),by simp,by
+  ⟨fun u => s (e (0,u)),by
+    change s (e (0 : W × U)) = 1
+    rw [map_zero, AddChar.map_zero_eq_one],by
     intro u u'
-    simpa using (s.map_add_eq_mul (e (0,u)) (e (0,u'))).trans'
-      (congrArg s (map_add e (0,u) (0,u')))⟩
+    simpa only [Prod.mk_add_mk,add_zero,zero_add] using
+      (congrArg (fun v => s v) (map_add e (0,u) (0,u'))).trans
+        (s.map_add_eq_mul (e (0,u)) (e (0,u')))⟩
 
 def joinTaskCharacter (e : (W × U) ≃+ V) (yz : AddChar W ℂ × AddChar U ℂ) :
     AddChar V ℂ :=
@@ -50,7 +56,7 @@ theorem ambient_phase_eq_split (e : (W × U) ≃+ V) (hV : ∀ v : V,v+v=0)
     sign s v = sign ((taskCharacterSplit e s).1) (e.symm v).1 *
       sign ((taskCharacterSplit e s).2) (e.symm v).2 := by
   change sign s v = sign s (e ((e.symm v).1,0)) * sign s (e (0,(e.symm v).2))
-  rw [← sign_mul hV,← map_add]
+  rw [← Nightfall.StructuralInformation.T2UniformParseval.sign_mul hV,← map_add]
   simpa only [Prod.mk_add_mk,add_zero,zero_add,Prod.eta,e.apply_symm_apply]
 
 variable [Fintype W] [Fintype U] [Fintype V] [Fintype A]
