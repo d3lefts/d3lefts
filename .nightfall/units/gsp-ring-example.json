@@ -1,0 +1,26 @@
+{
+  "id": "gsp-ring-example",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPRingExample"
+  ],
+  "declarations": [
+    "Nightfall.GSP.RingExample.local_label_rep",
+    "Nightfall.GSP.RingExample.ring_label_commutes",
+    "Nightfall.GSP.RingExample.ring_run_commutes",
+    "Nightfall.GSP.RingExample.ring_two_records",
+    "Nightfall.GSP.RingExample.ring_trace_iff",
+    "Nightfall.GSP.RingExample.ring_central_lower",
+    "Nightfall.GSP.RingExample.ring_local_lower",
+    "Nightfall.GSP.RingExample.ring_strong_lower",
+    "Nightfall.GSP.RingExample.ring_edge_attainment",
+    "Nightfall.GSP.RingExample.ring_edge_lower",
+    "Nightfall.GSP.RingExample.ring_full_card",
+    "Nightfall.GSP.RingExample.ring_reduced_card",
+    "Nightfall.GSP.RingExample.ring_cardinality_saving"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
