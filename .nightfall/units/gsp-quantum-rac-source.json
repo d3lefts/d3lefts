@@ -1,0 +1,22 @@
+{
+  "id": "gsp-quantum-rac-source",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPQuantumRACTree"
+  ],
+  "declarations": [
+    "binaryRelativeEntropy_le_quantumRelativeEntropy",
+    "Nightfall.GSP.QuantumRAC.log_sum",
+    "Nightfall.GSP.QuantumRAC.binary_ensemble",
+    "Nightfall.GSP.QuantumRAC.quantum_letter",
+    "Nightfall.GSP.QuantumRAC.CodeTree.entropy_ledger",
+    "Nightfall.GSP.QuantumRAC.CodeTree.quantum_access_bound",
+    "Nightfall.GSP.QuantumRAC.quantum_product_access"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json",
+    "research/nightfall/formalization/vendor/qiclean-36d856e/PORT_PROVENANCE.md",
+    "research/nightfall/formalization/vendor/qiclean-36d856e/LICENSE"
+  ]
+}
