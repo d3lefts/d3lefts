@@ -24,10 +24,12 @@ theorem local_word_span (C : DualTuple K X)
 /-- The selected experiments give a genuinely uniform independent
 coordinate vector, not only a rank count. Every basis element comes
 from one actual word row and one designated scalar record. -/
+set_option maxHeartbeats 2000000 in
 theorem local_basis_experiments (C : DualTuple K X)
     (M : A→(i j : I)→X j→ₗ[K] X i) (i : I) :
-    ∃ (J : Type) (_ : Fintype J)
-      (b : Module.Basis J K (localRows C M i)),
+    ∃ (J : Type) (inst : Fintype J),
+      letI := inst
+      ∃ (b : Module.Basis J K (localRows C M i)),
       Fintype.card J=Module.finrank K (localRows C M i) ∧
       (∀ j,∃ (l : I) (g : X l→ₗ[K] K),g∈C l ∧
         ∃ w : List A, (b j).val=restrictMap i ((g.comp (readBlock l)).comp (wordLinear M w))) ∧
@@ -40,6 +42,7 @@ theorem local_basis_experiments (C : DualTuple K X)
   let S : Set P := {f | (f : X i→ₗ[K] K)∈T}
   have hT : ∀ x∈T,x∈P := by
     intro x hx
+    change x ∈ localRows C M i
     rw [local_word_span C M i]
     exact Submodule.subset_span hx
   have himage : P.subtype '' S=T := by
@@ -61,6 +64,7 @@ theorem local_basis_experiments (C : DualTuple K X)
   · exact (Module.finrank_eq_card_basis b).symm
   · intro j
     have hm : b j∈S := Module.Basis.ofSpan_subset hs.ge ⟨j,rfl⟩
+    change (b j).val ∈ T at hm
     obtain ⟨f,hf,he⟩ := hm
     obtain ⟨l,g,hg,w,rfl⟩ := hf
     exact ⟨l,g,hg,w,he.symm⟩
