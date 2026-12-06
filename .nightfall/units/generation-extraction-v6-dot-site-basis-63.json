@@ -1,0 +1,13 @@
+{
+  "id": "generation-extraction-v6-dot-site-basis-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeySiteBasis"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.local_site_product_identity",
+    "Nightfall.GEv6.FullRank.product_basis_index_card",
+    "Nightfall.GEv6.FullRank.tensor_copies_left_site_basis",
+    "Nightfall.GEv6.FullRank.tensor_copies_right_site_basis"
+  ]
+}
