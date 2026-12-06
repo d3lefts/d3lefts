@@ -1377,6 +1377,9 @@
     "Nightfall.GEv6.FullRank.born_effect_right_variance",
     "Nightfall.GEv6.FullRank.born_key_law_nonnegative",
     "Nightfall.GEv6.FullRank.born_key_law_normalized",
-    "Nightfall.GEv6.FullRank.born_event_cell_eq"
+    "Nightfall.GEv6.FullRank.born_event_cell_eq",
+    "Nightfall.GEv6.FullRank.tensor_copies_trace_one",
+    "Nightfall.GEv6.FullRank.key_coarsening_positive",
+    "Nightfall.GEv6.FullRank.key_coarsening_eq_indicator"
   ]
 }
