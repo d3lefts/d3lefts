@@ -1,3 +1,4 @@
+import GSPActivationMarginals
 import GSPScalarArchitecture
 import GSPQuantumChannel
 import GSPInitializationLift
