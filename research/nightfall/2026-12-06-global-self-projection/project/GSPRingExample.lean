@@ -40,7 +40,7 @@ theorem ring_label_commutes (a : I → F) (x : I → Local n) :
     labels (step prev hn a x)=reducedStep prev a (labels x) := by
   funext i
   apply Prod.ext
-  · change (∑ j,(x i).1 j + if j=⟨0,hn⟩ then (x i).2+a i else 0) =
+  · change (∑ j : Fin n, ((x i).1 j + if j=⟨0,hn⟩ then (x i).2+a i else 0)) =
       (∑ j,(x i).1 j)+(x i).2+a i
     rw [Finset.sum_add_distrib]
     simp [add_assoc]
@@ -170,6 +170,7 @@ theorem ring_edge_lower {W : Type} [Fintype W] (i : I) (hne : prev i≠i)
     intro b c he
     have hb := hpair (0,0) (0,b) 0
     have hc := hpair (0,0) (0,c) 0
+    change send (0,b)=send (0,c) at he
     rw [he] at hb
     have hh := congrArg Prod.snd (hb.symm.trans hc)
     simpa using hh
@@ -179,7 +180,7 @@ theorem ring_edge_lower {W : Type} [Fintype W] (i : I) (hne : prev i≠i)
 end Network
 
 section Counts
-variable {I : Type} [Fintype I] (n : ℕ)
+variable {I : Type} [Fintype I] [DecidableEq I] (n : ℕ)
 
 theorem ring_full_card :
     Fintype.card (I → Local n)=2^(Fintype.card I*(n+1)) := by
