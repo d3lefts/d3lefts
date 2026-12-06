@@ -1,0 +1,66 @@
+{
+  "schema": "gsp-certification-checkpoint/v1",
+  "manuscript": {
+    "commit": "08595f778f90b753d4bef561e6f18cec3be40d17",
+    "sha256": "f375d2dfe601cdf5b10bcc4bf9d550c044faa933e3107e9f77bb72223802d85c"
+  },
+  "status": "partial typed manuscript coverage; NOT full manuscript certification",
+  "consolidated": {
+    "commit": "eff7c557fbeddf3d658e8f6c42cca618878e2452",
+    "run": 47713124412,
+    "job": 146284218335,
+    "result": "success",
+    "modules": 67,
+    "named_declarations": 53,
+    "numbered_results_with_partial_typed_coverage": 29,
+    "total_numbered_results": 29,
+    "statement_audit": "62f454aa4cdc474f19767b014f16f834326546545bba34de65759708b2ccab6e",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "scope": "Each named declaration checked against its frozen Lean proposition; not an independent proof of printed-clause equivalence."
+  },
+  "additional_receipt": {
+    "commit": "f75d1fa2de7886e18b1a548fad8ede2e5e6adf90",
+    "run": 47714392800,
+    "job": 146287550350,
+    "result": "success",
+    "scope": "Lifted record minimum and noisy central/weak minimum lower-bound clauses; separate receipt, not yet integrated."
+  },
+  "development": [
+    {
+      "commit": "940aebb4604816ddcca266b5c06c9834b77a545a",
+      "run": 47713302785,
+      "status": "compatibility success, not kernel receipt",
+      "scope": "QICLean binary relative entropy data processing; upstream 36d856e816ac258c166efd09b578a605ccdb6648"
+    },
+    {
+      "commit": "11150e7156c5477d7495bed3c9d7748a92094116",
+      "run": 47714884572,
+      "status": "in progress at checkpoint",
+      "scope": "actual quantum random access entropy ledger and uniform product code; repaired arrow lexer issue"
+    },
+    {
+      "commit": "738564981563b9990f31ce9c775847aed9498140",
+      "run": 47714942454,
+      "status": "in progress at checkpoint",
+      "scope": "basis selection, uniform local linear labels, affine offsets"
+    },
+    {
+      "commit": "14c82bed11177b947592b1b651a9d55410876d07",
+      "run": 47715097144,
+      "status": "in progress at checkpoint",
+      "scope": "actual decoding event and finite normalized classical encoder kernel"
+    }
+  ],
+  "remaining": [
+    "Audit every printed numbered claim against the exact Lean hypotheses, conclusion and operational semantics; no independent reviewer sign-off yet.",
+    "Complete approximate predictive-memory converse 4.4, especially product quantum code to actual plant, finite-seed reduction, TV implications, zero-error and scalar specializations.",
+    "Complete remaining exact graph/edge, period and invariant-law, Hamming attainment, noisy strong minimum and independent local update, conditional information, interface and controller clauses.",
+    "Audit and formalize the five additional unnumbered claim groups in ENDPOINT_INTAKE.json.",
+    "Integrate all completed obligations and replay the authoritative independently reviewed inventory without changing the verifier or adding nonstandard axioms."
+  ],
+  "publication_ready": false
+}
