@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-dot-task-circuit-101",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETaskCompleteMeasurement"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.SliceCircuit.padded_circuit_preserves_energy",
+    "Nightfall.GEv6.SliceCircuit.full_register_fourier_complete",
+    "Nightfall.GEv6.SliceCircuit.normalized_max_slice_protocol"
+  ]
+}
