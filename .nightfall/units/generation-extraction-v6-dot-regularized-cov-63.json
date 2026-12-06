@@ -1,0 +1,11 @@
+{
+  "id": "generation-extraction-v6-dot-regularized-cov-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyRegularizedCov"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.regularized_shift_component",
+    "Nightfall.GEv6.FullRank.covariance_two_component_bound"
+  ]
+}
