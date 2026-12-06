@@ -12,7 +12,9 @@ def useful {I : Type} [DecidableEq I] (σ : I ≃ I) (head : I)
     (fun j => orbit σ j head)
 
 theorem bit_zero_or_one (u : F) : u = 0 ∨ u = 1 := by
-  fin_cases u <;> decide
+  fin_cases u
+  · exact Or.inl rfl
+  · exact Or.inr rfl
 
 theorem useful_constraints {I : Type} [DecidableEq I] (σ : I ≃ I) (head : I)
     (m : ℕ → Action) (s z : State I) (τ : ℕ) :

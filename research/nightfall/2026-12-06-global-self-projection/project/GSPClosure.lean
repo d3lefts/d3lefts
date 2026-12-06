@@ -190,7 +190,8 @@ theorem strong_alphabet_lower {A : Type} {Z : I → Type}
     obtain ⟨x,rfl⟩ := hb y
     exact ⟨e i x,rowEvalMap_fiber V (e i) (encoder_contains_leastRows C M offset e he i)
       _ _ (hr _)⟩
-  let b := Module.finBasis K V
+  letI : Module.Free K (↥V) := Module.Free.of_divisionRing
+  let b := Module.finBasis K (↥V)
   let equiv := b.dualBasis.equivFun
   letI : Fintype (V →ₗ[K] K) := Fintype.ofEquiv _ equiv.symm.toEquiv
   have hc := Fintype.card_le_of_surjective _ hf
@@ -212,15 +213,11 @@ def blockReduced {A : Type}
         intro f g
         rw [← map_add]
         congr 1
-        apply Subtype.ext
-        simp [LinearMap.add_comp]
       map_smul' := by
         intro c f
         change _ = c • z _
         rw [← map_smul]
-        congr 1
-        apply Subtype.ext
-        simp [LinearMap.smul_comp] }
+        congr 1 }
   map_add' := by intro z w; ext f; rfl
   map_smul' := by intro c z; ext f; rfl
 
