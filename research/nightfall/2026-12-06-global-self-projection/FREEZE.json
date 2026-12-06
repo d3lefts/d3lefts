@@ -1,0 +1,14 @@
+{
+  "schema": "nightfall-gsp-freeze/v1",
+  "manuscript": "You Are Living in a Computer Simulation: A Mathematical Theory of Global Self-Projection",
+  "frozen_commit": "08595f778f90b753d4bef561e6f18cec3be40d17",
+  "source_path": "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+  "source_blob": "42dcaeed22286b3172f119664a094fd33ee09da4",
+  "source_sha256": "f375d2dfe601cdf5b10bcc4bf9d550c044faa933e3107e9f77bb72223802d85c",
+  "review_archive_pdf_sha256": "8b3a7e5df28638ffffb20ac1985468f56a07de5fb42c76a190a2ebdf27d8fdf0",
+  "review_archive_zip_sha256": "97d21736878aee597cb99746202e73e708b86d0c1ef8f85674e52cb892d3c406",
+  "pdf_custody": "PDF inside the final ZIP matches FULL_ARCHIVE_SHA256SUMS; binary not yet in Git. Loose PDF differs; not the frozen reference.",
+  "compiler": "leanprover/lean4:v4.36.0-rc2",
+  "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520",
+  "policy": "Do not edit manuscript or proofs to weaken obligations. Certification branch only. No claim of full coverage until typed proposition inventory independently audited and full source-only replay passes."
+}

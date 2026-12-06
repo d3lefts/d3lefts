@@ -1,3 +1,4 @@
 {
-  "unit": ".nightfall/units/gbc-v41-initial.json"
+  "unit": ".nightfall/units/gsp-context-relations.json",
+  "mode": "receipt"
 }
