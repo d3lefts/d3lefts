@@ -80,12 +80,20 @@ theorem common_on_product_rows {Z : Type} (p : Plant X → ℝ) (z : Plant X →
   have he : ∀ S : Finset I,z x=z (hybrid S x (a t)) := by
     intro S
     induction S using Finset.induction_on with
-    | empty => simp [hybrid]
+    | empty =>
+      have hh : hybrid ∅ x (a t) = x := by
+        funext j
+        simp [hybrid]
+      rw [hh]
     | @insert i S hi ih =>
       rw [ih]
       apply hmove _ _ (hs S) (hs (insert i S))
       exact ⟨i,fun j hj => by simp [hybrid,Finset.mem_insert,hj]⟩
-  simpa [hybrid] using he univ
+  have hu : hybrid univ x (a t) = a t := by
+    funext j
+    simp [hybrid]
+  rw [← hu]
+  exact he univ
 
 noncomputable def point (x : Plant X) : Plant X → ℝ :=
   fun y => if y=x then 1 else 0
@@ -93,7 +101,9 @@ noncomputable def point (x : Plant X) : Plant X → ℝ :=
 theorem point_allowed (x : Plant X) : ProductLaw (point x) := by
   classical
   refine ⟨fun i a => if a=x i then 1 else 0,?_,?_,?_⟩
-  · intros; split_ifs <;> norm_num
+  · intro i a
+    change 0 ≤ (if a = x i then (1 : ℝ) else 0)
+    split_ifs <;> norm_num
   · intro i; simp
   · funext y
     by_cases h : y=x
@@ -269,7 +279,9 @@ theorem rectangle_singleton_sufficient (p : Plant X → ℝ)
   have hs : sliceMass (id : Plant X → Plant X) p=p := by
     funext x
     simp [sliceMass]
-  rw [←hs]
+  calc
+    wyner p = entropy (sliceMass (id : Plant X → Plant X) p) := ?_
+    _ = entropy p := congrArg entropy hs
   apply wyner_common_label p hp hp1 id h
   intro k hk
   have he : conditionalMass (id : Plant X → Plant X) p k=point k := by
