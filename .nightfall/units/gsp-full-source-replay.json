@@ -50,6 +50,7 @@
   "inputs": [
     "research/nightfall/2026-12-06-global-self-projection/FREEZE.json",
     "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json",
-    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex"
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "docs/lean-compiler-lock.json"
   ]
 }
