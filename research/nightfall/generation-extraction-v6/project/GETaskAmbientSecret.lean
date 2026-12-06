@@ -60,7 +60,7 @@ theorem ambient_phase_eq_split [Fintype V] (e : (W × U) ≃+ V) (hV : ∀ v : V
   symm
   calc
     _ = sign s (e ((e.symm v).1,0) + e (0,(e.symm v).2)) :=
-      (Nightfall.StructuralInformation.T2UniformParseval.sign_mul hV s _ _).symm
+      (Nightfall.StructuralInformation.T2UniformParseval.sign_mul hV s _ _)
     _ = sign s v := by
       rw [← map_add]
       simpa only [Prod.mk_add_mk,add_zero,zero_add,Prod.eta,e.apply_symm_apply]
