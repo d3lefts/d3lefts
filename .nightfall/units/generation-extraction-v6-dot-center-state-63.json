@@ -1,0 +1,14 @@
+{
+  "id": "generation-extraction-v6-dot-center-state-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyCenteredMix"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.trace_pair_center_state",
+    "Nightfall.GEv6.FullRank.adjoint_mul_self_trace_nonnegative",
+    "Nightfall.GEv6.FullRank.trace_mean_center_other",
+    "Nightfall.GEv6.FullRank.trace_pair_state_mix",
+    "Nightfall.GEv6.FullRank.centered_pair_state_mix"
+  ]
+}
