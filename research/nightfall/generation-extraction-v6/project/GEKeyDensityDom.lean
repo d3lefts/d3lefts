@@ -9,7 +9,7 @@ variable {I J : Type*} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
 variable [Nonempty I] [Nonempty J]
 
 def mixedUnitDensity (I : Type*) [Fintype I] [DecidableEq I] : Sq I :=
-  ((Fintype.card I : ℝ)⁻¹ : ℂ) • 1
+  (((Fintype.card I : ℝ)⁻¹ : ℝ) : ℂ) • 1
 
 theorem mixed_unit_density_posDef : (mixedUnitDensity I).PosDef := by
   change (((Fintype.card I : ℝ)⁻¹) • (1 : Sq I)).PosDef
@@ -67,6 +67,7 @@ theorem density_mean_sq_le_energy (ρ σ : Sq I) (hρ : ρ.PosSemidef)
     (RCLike.nonneg_iff.mp (born_psd_pair_nonnegative hρ
       (Matrix.posSemidef_conjTranspose_mul_self Z))).1
   have hsq := pow_le_pow_left₀ (norm_nonneg _) h 2
+  change ‖(ρ * Z).trace‖ ^ 2 ≤ (Real.sqrt (tracePair ρ Z Z).re) ^ 2 at hsq
   rw [Real.sq_sqrt hpos] at hsq
   exact hsq.trans (density_domination_energy ρ σ D hdom Z)
 
