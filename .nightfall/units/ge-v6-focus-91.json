@@ -1,0 +1,17 @@
+{
+  "id": "ge-v6-focus-91",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEEndpoint91Proof"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Endpoint91.parallel_optimum_one",
+    "Nightfall.GEv6.Endpoint91.rank_ball_identification"
+  ],
+  "statement_module": "GEEndpoint91Statements",
+  "statement_sha256": "105929c7505a6ac96d3fdcdbdcfd2bc757e23e787018879b1cce6701b2c5c236",
+  "statement_types": {
+    "Nightfall.GEv6.Endpoint91.parallel_optimum_one": "Nightfall.GEv6.Endpoint91.parallelClaim",
+    "Nightfall.GEv6.Endpoint91.rank_ball_identification": "Nightfall.GEv6.Endpoint91.rankBallClaim"
+  }
+}
