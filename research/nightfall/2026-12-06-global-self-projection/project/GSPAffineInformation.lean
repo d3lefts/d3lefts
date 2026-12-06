@@ -72,7 +72,8 @@ theorem uniform_linear_image {V W : Type}
     simp
   rw [he] at ht
   have hn : (Fintype.card W : ℝ)≠0 := by positivity
-  change sliceMass B (uniform V) u = 1/(Fintype.card W:ℝ)
+  change sliceMass B (uniform V) u = (Fintype.card W:ℝ)⁻¹
+  rw [← one_div]
   apply (eq_div_iff hn).2
   simpa [mul_comm] using ht
 
@@ -83,7 +84,7 @@ theorem uniform_product {I : Type} [Fintype I] [DecidableEq I]
   change (∏ i, ((Fintype.card (X i):ℝ)⁻¹)) = (Fintype.card (Plant X):ℝ)⁻¹
   rw [Fintype.card_pi]
   push_cast
-  exact Finset.prod_inv_distrib.symm
+  rw [Finset.prod_inv_distrib]
 
 /-- Exact entropy of the uniform image of a genuine dual-row evaluation
 in nats. This converts the alphabet cardinality to field-symbol units. -/

@@ -16,13 +16,11 @@ theorem push_mixture (f : T → U) (w : W → ℝ) (Q : W → T → ℝ) :
   classical
   funext u
   unfold sliceMass mixture
-  simp only [ite_sum,Finset.mul_sum]
+  simp only [Finset.mul_sum]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
-  intro t ht
-  apply Finset.sum_congr rfl
   intro x hx
-  split_ifs <;> ring
+  by_cases h : f x=u <;> simp [h]
 
 /-- Data processing for a deterministic finite label map, with
 arbitrary finite latent cardinality and zero-weight components. -/
@@ -79,8 +77,7 @@ theorem generator_data_processing (f : T → U) (w : W → ℝ) (Q : W → T →
       have hterm (t : W) : sliceMass f p u*(a t*entropy (conditionalMass f (Q t) u)) =
           w t*sliceMass f (Q t) u*entropy (conditionalMass f (Q t) u) := by
         unfold a
-        field_simp [hz]
-        ring
+        field_simp [hz] <;> ring
       simp_rw [hterm] at hj'
       exact hj'
   unfold generatorInfo
@@ -182,7 +179,6 @@ theorem lift_product {z : (i : I) → X i → Z i} (R : RefinementChannel z)
         intro k hk
         rw [R.support i k x (Ne.symm hk),mul_zero]
       rw [Finset.sum_eq_single (z i x)]
-      · rfl
       · intro k hk hne; exact hzero k hne
       · simp
     simp_rw [hterm]
@@ -240,7 +236,6 @@ theorem lift_entropy {z : (i : I) → X i → Z i} (R : RefinementChannel z)
       rw [lift_push]
       by_cases hx : labels z x=k
       · simp only [hx,if_true,lift]
-        rw [hx]
         field_simp [h]
       · rw [if_neg hx,row_support R k x hx,zero_div]
     rw [he]
@@ -251,8 +246,9 @@ theorem lift_cost {W : Type} [Fintype W]
     (hQ : ∀ t k,0≤Q t k) :
     generatorInfo w (fun t => lift R (Q t))=generatorInfo w Q := by
   unfold generatorInfo
-  rw [←lift_mixture,lift_entropy R _ (fun k =>
-    Finset.sum_nonneg (fun t _ => mul_nonneg (hw t) (hQ t k)))]
+  have hm : ∀ k, 0 ≤ mixture w Q k := fun k =>
+    Finset.sum_nonneg (fun t _ => mul_nonneg (hw t) (hQ t k))
+  rw [←lift_mixture,lift_entropy R (mixture w Q) hm]
   simp_rw [lift_entropy R _ (hQ _),mul_add,Finset.sum_add_distrib,Finset.mul_sum]
   have he : (∑ k,mixture w Q k*entropy (row R k))=
       ∑ t,∑ k,w t*(Q t k*entropy (row R k)) := by
@@ -355,6 +351,7 @@ theorem independent_reconstruct
     lift (independentRefinement z hz p hp) (sliceMass (labels z) (prodMass p))=prodMass p := by
   funext x
   unfold lift row
+  change sliceMass (fun x i => z i (x i)) (prodMass p) (labels z x) * _ = _
   rw [separate_label_law]
   unfold prodMass
   rw [←Finset.prod_mul_distrib]

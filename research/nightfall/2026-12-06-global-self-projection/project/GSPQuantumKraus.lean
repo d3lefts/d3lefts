@@ -268,7 +268,7 @@ variable {X H R J P W E : I → Type}
 complex Hilbert space; use two fixed orthogonal unit vectors. -/
 abbrev RecordSpace := EuclideanSpace ℂ (Fin 2)
 
-def recordVector (b : Bool) : RecordSpace :=
+noncomputable def recordVector (b : Bool) : RecordSpace :=
   EuclideanSpace.single (if b then 1 else 0) 1
 
 theorem recordVector_orthogonal :

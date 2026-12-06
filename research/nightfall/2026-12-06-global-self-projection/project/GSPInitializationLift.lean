@@ -35,19 +35,23 @@ theorem original_normalized (p0 : P) (prob : P → ℝ)
     (∀ x,∑ y,originalKernel p0 prob () x y=1) := by
   constructor
   · intro x y
-    cases x <;> cases y <;> simp [originalKernel]
-    split_ifs <;> linarith [(hp _).1,(hp _).2]
+    cases x with
+    | inl p =>
+      cases y with
+      | inl q => simp only [originalKernel]; split_ifs <;> linarith [(hp p).2]
+      | inr q => exact (hp p).1
+    | inr p => cases y <;> simp [originalKernel]
   · intro x
     cases x <;> rw [Fintype.sum_sum_type] <;> simp [originalKernel]
 
 theorem init_normalized (prob : P → ℝ)
     (hp : ∀ p,0≤prob p ∧ prob p≤1) :
-    (∀ x z,0≤init prob x z) ∧ (∀ x,∑ z,init prob x z=1) := by
+    (∀ x z,0 ≤ init prob x z) ∧ (∀ x,∑ z,init prob x z=1) := by
   constructor
   · intro x z
-    cases x <;> simp only [init]
-    · split_ifs <;> linarith [(hp _).1,(hp _).2]
-    · split_ifs <;> norm_num
+    cases x with
+    | inl p => simp only [init]; split_ifs <;> linarith [(hp p).1,(hp p).2]
+    | inr p => simp only [init]; split_ifs <;> norm_num
   · intro x
     cases x <;> simp [init,Fin.sum_univ_succ]
 
@@ -207,7 +211,7 @@ theorem three_state_necessary {Z : Type} [Fintype Z] [DecidableEq Z]
     have hh := he (Sum.inr ()) [] true
     simp [wordLaw,originalOut,h] at hh
 
-def parameters (m : ℕ) (i : Fin (m+3)) : ℝ := (i.val:ℝ)/(m+2)
+noncomputable def parameters (m : ℕ) (i : Fin (m+3)) : ℝ := (i.val:ℝ)/(m+2)
 
 theorem parameters_injective (m : ℕ) : Function.Injective (parameters m) := by
   intro i j h
@@ -251,7 +255,7 @@ theorem lift_left_inverse (A B : (I→V)→(I→V)) (h : Function.LeftInverse B 
   apply Prod.ext
   · exact h s.1
   · funext i j
-    simp [liftInverse,liftStep,h]
+    simp [liftInverse,liftStep,h s.1]
 
 theorem lift_right_inverse (A B : (I→V)→(I→V)) (h : Function.RightInverse B A) :
     Function.RightInverse (liftInverse (J:=J) B) (liftStep (J:=J) A) := by
