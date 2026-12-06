@@ -1,4 +1,4 @@
 {
-  "unit": ".nightfall/units/gsp-actual-random-access.json",
+  "unit": ".nightfall/units/gsp-hamming-endpoint.json",
   "mode": "receipt"
 }
