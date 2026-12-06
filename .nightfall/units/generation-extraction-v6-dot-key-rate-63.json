@@ -7,7 +7,8 @@
     "GEKeyJointLaw",
     "GEKeyAsymptotic",
     "GEKeyBornMoments",
-    "GEKeyEffectVariance"
+    "GEKeyEffectVariance",
+    "GEKeyBornLaw"
   ],
   "declarations": [
     "Nightfall.GEv6.FullRank.key_entropy_le_log_card",
@@ -27,6 +28,9 @@
     "Nightfall.GEv6.FullRank.effect_sub_square_psd",
     "Nightfall.GEv6.FullRank.born_pair_nonnegative",
     "Nightfall.GEv6.FullRank.born_effect_left_variance",
-    "Nightfall.GEv6.FullRank.born_effect_right_variance"
+    "Nightfall.GEv6.FullRank.born_effect_right_variance",
+    "Nightfall.GEv6.FullRank.born_key_law_nonnegative",
+    "Nightfall.GEv6.FullRank.born_key_law_normalized",
+    "Nightfall.GEv6.FullRank.born_event_cell_eq"
   ]
 }
