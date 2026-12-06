@@ -27,11 +27,10 @@ theorem uniform_entropy (T : Type) [Fintype T] [Nonempty T] :
     entropy (uniform T)=Real.log (Fintype.card T) := by
   have hpos : 0<(Fintype.card T : ℝ) := by positivity
   unfold entropy uniform
-  rw [Finset.sum_const,nsmul_eq_mul]
+  rw [Finset.sum_const,nsmul_eq_mul,Finset.card_univ]
   unfold Real.negMulLog
   rw [Real.log_inv]
-  field_simp [hpos.ne']
-  ring
+  field_simp [hpos.ne'] <;> ring
 
 /-- Uniform input to a surjective linear map gives a uniform output.
 The equality of all fibers is proved by a translation, not assumed. -/
@@ -47,8 +46,8 @@ theorem uniform_linear_image {V W : Type}
     let e : V ≃ V :=
       { toFun := fun x => x+d
         invFun := fun x => x-d
-        left_inv := by intro x; abel
-        right_inv := by intro x; abel }
+        left_inv := by intro x; change x+d-d=x; simp
+        right_inv := by intro x; change x-d+d=x; simp }
     unfold sliceMass
     have he : ∀ x : V,B (e x)=v ↔ B x=u := by
       intro x
@@ -73,18 +72,18 @@ theorem uniform_linear_image {V W : Type}
     simp
   rw [he] at ht
   have hn : (Fintype.card W : ℝ)≠0 := by positivity
-  unfold uniform
-  apply (eq_inv_iff_mul_eq_one₀ hn).mpr
+  change sliceMass B (uniform V) u = 1/(Fintype.card W:ℝ)
+  apply (eq_div_iff hn).2
   simpa [mul_comm] using ht
 
 theorem uniform_product {I : Type} [Fintype I] [DecidableEq I]
     {X : I → Type} [∀ i,Fintype (X i)] [∀ i,Nonempty (X i)] :
     prodMass (fun i => uniform (X i))=uniform (Plant X) := by
   funext x
-  unfold prodMass uniform
-  rw [←Finset.prod_inv_distrib,Fintype.card_pi]
+  change (∏ i, ((Fintype.card (X i):ℝ)⁻¹)) = (Fintype.card (Plant X):ℝ)⁻¹
+  rw [Fintype.card_pi]
   push_cast
-  rfl
+  exact Finset.prod_inv_distrib.symm
 
 /-- Exact entropy of the uniform image of a genuine dual-row evaluation
 in nats. This converts the alphabet cardinality to field-symbol units. -/

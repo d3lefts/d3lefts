@@ -47,8 +47,8 @@ theorem orthogonal_label_dimension {Z : Type} [Fintype Z]
   have hi : Pairwise (fun z w => inner ℂ (v z) (v w)=0) := by
     intro z w h
     exact ho z w h (v z) (hv z) (v w) (hv w)
-  have hlin : LinearIndependent ℂ v := by
-    exact?
+  have hlin : LinearIndependent ℂ v :=
+    linearIndependent_of_ne_zero_of_inner_eq_zero hnz hi
   exact hlin.fintype_card_le_finrank
 
 end Support
@@ -95,7 +95,7 @@ theorem strong_separating_rows {A : Type}
     (hrec : ∀ i f,f∈C i → ∀ u v,f u≠f v → sep i u v)
     (hback : ∀ a i j u v,
       sep i (M a i j u+offset a i) (M a i j v+offset a i) → sep j u v) :
-    ∀ i,leastRows C M i≤separatingRows sep i := by
+    ∀ i,leastRows C M i ≤ separatingRows sep i := by
   apply leastRows_le C M
   constructor
   · exact hrec

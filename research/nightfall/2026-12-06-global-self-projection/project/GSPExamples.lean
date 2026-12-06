@@ -197,8 +197,8 @@ theorem cancelStep_inverse (s : CancelState J V) :
   change cancelStep ⟨C,s.a-∑ j,X j,s.b+∑ j,X j,X⟩=s
   apply CancelState.ext
   · simp [cancelStep,C]; abel
-  · simp [cancelStep]; abel
-  · simp [cancelStep]; abel
+  · simp [cancelStep] <;> abel
+  · simp [cancelStep] <;> abel
   · funext j
     simp [cancelStep,X]
 

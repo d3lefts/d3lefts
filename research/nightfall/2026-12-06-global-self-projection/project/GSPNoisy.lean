@@ -16,6 +16,13 @@ noncomputable def eventMass (p : T → ℝ) (E : T → Prop) : ℝ := by
   classical
   exact ∑ t,if E t then p t else 0
 
+theorem eventMass_indicator (p : T → ℝ) (E : T → Prop) [DecidablePred E] :
+    eventMass p E = ∑ t,p t*(if E t then 1 else 0) := by
+  unfold eventMass
+  apply Finset.sum_congr rfl
+  intro t ht
+  by_cases h : E t <;> simp [h]
+
 theorem tv_triangle (p q r : T → ℝ) : tv p r≤tv p q+tv q r := by
   unfold tv
   have h : (∑ t,|p t-r t|)≤∑ t,(|p t-q t|+|q t-r t|) := by
@@ -37,7 +44,7 @@ theorem tv_event (p q : T → ℝ) (E : T → Prop)
     unfold a b
     rw [←Finset.sum_add_distrib]
     have he : (∑ t, ((if E t then p t-q t else 0)+(if E t then 0 else p t-q t))) =
-        ∑ t,p t-q t := by
+        (∑ t,(p t-q t)) := by
       apply Finset.sum_congr rfl
       intro t ht
       split_ifs <;> ring
@@ -147,17 +154,21 @@ theorem noisy_bit_marginal {n : ℕ} (η : ℝ) (s : Flat J n)
     · rw [if_neg h]
       symm
       exact Finset.prod_eq_zero (Finset.mem_univ t) (by simp [p,h])
-  change (∑ y : Flat J n, if y t=b then noisyLaw η s y else 0) = _
-  rw [show (∑ y : Flat J n, if y t=b then noisyLaw η s y else 0) = ∑ y,prodMass p y from
-    Finset.sum_congr rfl (fun y _ => hterm y)]
-  rw [prodMass_sum,←Finset.mul_prod_erase Finset.univ (fun u => ∑ a,p u a)
-    (Finset.mem_univ t)]
-  have hrest : (∏ u∈Finset.univ.erase t,∑ a,p u a)=1 := by
-    apply Finset.prod_eq_one
-    intro u hu
-    simp [p,(Finset.mem_erase.mp hu).1,bitMass_total]
-  rw [hrest,mul_one]
-  simp [p]
+  calc
+    eventMass (noisyLaw η s) (fun y => y t=b) = ∑ y,prodMass p y := by
+      unfold eventMass
+      apply Finset.sum_congr rfl
+      intro y hy
+      by_cases h : y t=b <;> simpa [h] using hterm y
+    _ = _ := by
+      rw [prodMass_sum,←Finset.mul_prod_erase Finset.univ (fun u => ∑ a,p u a)
+        (Finset.mem_univ t)]
+      have hrest : (∏ u∈Finset.univ.erase t,∑ a,p u a)=1 := by
+        apply Finset.prod_eq_one
+        intro u hu
+        simp [p,(Finset.mem_erase.mp hu).1,bitMass_total]
+      rw [hrest,mul_one]
+      simp [p]
 
 variable {n : ℕ} {Z : Node J → Type}
   [∀ i,Fintype (Z i)] [∀ i,DecidableEq (Z i)]
@@ -191,9 +202,12 @@ theorem encoded_event_bit (e : (i : Node J) → (Fin n→F) → Z i)
   have he : eventMass (sliceMass (encode e) (noisyLaw η s))
       (fun z => decodeBit e i k (z i)=1)=
       eventMass (noisyLaw η s) (fun y => y (i,k)=1) := by
-    have hh := ProductKernel.push_expectation (encode e) (noisyLaw η s)
-      (fun z => if decodeBit e i k (z i)=1 then (1:ℝ) else 0)
-    simpa only [eventMass,mul_ite,mul_one,mul_zero,encode,decodeBit_correct e i k h,localRegister] using hh
+    rw [eventMass_indicator,eventMass_indicator,ProductKernel.push_expectation]
+    apply Finset.sum_congr rfl
+    intro y hy
+    have hd : decodeBit e i k ((encode e y) i)=y (i,k) :=
+      decodeBit_correct e i k h (localRegister y i)
+    by_cases hb : y (i,k)=1 <;> simp [hd,hb]
   rw [he,noisy_bit_marginal]
 
 /-- Approximation in next encoded-state law is the premise of
@@ -256,8 +270,15 @@ theorem same_encoded_single (e : (i : Node J) → (Fin n→F) → Z i)
   funext j
   by_cases hj : j=i
   · subst j
-    simpa [encode,localRegister,single] using h
-  · simp [encode,localRegister,single,hj]
+    have hu : localRegister (single i u) i=u := by
+      funext k; change (if i=i then u k else 0)=u k; simp
+    have hv : localRegister (single i v) i=v := by
+      funext k; change (if i=i then v k else 0)=v k; simp
+    simpa only [encode,hu,hv] using h
+  · apply congrArg (e j)
+    funext k
+    change (if j=i then u k else 0)=(if j=i then v k else 0)
+    simp [hj]
 
 /-- The complete robust injectivity implication on the actual
 cancellation family. Every localRegister alphabet retains every bit when the

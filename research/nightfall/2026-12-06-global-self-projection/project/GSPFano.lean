@@ -38,7 +38,7 @@ theorem entropy_support_le (p : T → ℝ) (S : Finset T)
   have hw : ∑ x∈S,((S.card:ℝ)⁻¹)=1 := by
     rw [Finset.sum_const,nsmul_eq_mul,mul_inv_cancel₀ hN.ne']
   have hm : ∀ x ∈ S, p x ∈ Set.Ici (0:ℝ) := fun x _ => hp x
-  have h := hc.le_map_sum (s := S) (w := fun _ => (S.card:ℝ)⁻¹)
+  have h := hc.le_map_sum (t := S) (w := fun _ => (S.card:ℝ)⁻¹)
     (p := p) (fun x _ => inv_nonneg.mpr hN.le) hw hm
   simp only [smul_eq_mul,←Finset.mul_sum,ht,mul_one] at h
   have hsum : entropy p=∑ x∈S,negMulLog (p x) := by
@@ -73,7 +73,7 @@ theorem entropy_mixture_concave {W : Type} [Fintype W]
   intro x hx
   have hc : ConcaveOn ℝ (Set.Ici (0:ℝ)) Real.negMulLog := concaveOn_negMulLog
   have hm : ∀ z ∈ (Finset.univ : Finset W), p z x ∈ Set.Ici (0:ℝ) := fun z _ => hp z x
-  exact hc.le_map_sum (s := Finset.univ) (fun z _ => hw z) hw1 hm
+  exact hc.le_map_sum (t := Finset.univ) (fun z _ => hw z) hw1 hm
 
 noncomputable def binaryEntropy (e : ℝ) : ℝ :=
   negMulLog e+negMulLog (1-e)
@@ -197,7 +197,7 @@ theorem fano_conditional (p : T×M → ℝ)
         (by simpa [E,hm] using fano_one (Q m) (hQ0 m) (hQ1 m hm) (guess m))
         (hw0 m)
   have hm : ∀ m ∈ (Finset.univ : Finset M), E m ∈ Set.Icc (0:ℝ) 1 := fun m _ => hE m
-  have hJ := (fano_concave (Fintype.card T)).le_map_sum (s := Finset.univ)
+  have hJ := (fano_concave (Fintype.card T)).le_map_sum (t := Finset.univ)
     (fun m _ => hw0 m) hw1 hm
   have he : ∑ m,w m*E m=∑ m,w m*(1-Q m (guess m)) := by
     apply Finset.sum_congr rfl
