@@ -29,7 +29,21 @@ patches = {
         ("simp only [reindex_apply, submatrix_apply, Equiv.symm_symm, mul_apply, conjTranspose_apply]",
          "simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Equiv.symm_symm, Matrix.mul_apply, Matrix.conjTranspose_apply]"),
     ],
+    "Algebra/Matrix/MatrixTracePairing.lean": [
+        ("diag, mul_apply, vecMulVec_apply, Pi.star_apply]", "diag, Matrix.mul_apply, Matrix.vecMulVec_apply, Pi.star_apply]"),
+        ("simp [trace, mul_apply, single_apply, ite_and, Finset.sum_ite_eq]", "simp [trace, Matrix.mul_apply, Matrix.single_apply, ite_and, Finset.sum_ite_eq]"),
+    ],
+    "Algebra/PartialTrace.lean": [
+        ("partialTraceRight_apply, mul_apply, Fintype.sum_prod_type, kroneckerMap_apply,\n    one_apply,", "partialTraceRight_apply, Matrix.mul_apply, Fintype.sum_prod_type, kroneckerMap_apply,\n    Matrix.one_apply,"),
+        ("partialTraceLeft_apply, mul_apply, Fintype.sum_prod_type, kroneckerMap_apply,\n    one_apply,", "partialTraceLeft_apply, Matrix.mul_apply, Fintype.sum_prod_type, kroneckerMap_apply,\n    Matrix.one_apply,"),
+        ("simp only [mul_apply, Finset.mul_sum]", "simp only [Matrix.mul_apply, Finset.mul_sum]"),
+    ],
+    "Analysis/Convexity/LiebOperatorIntegral.lean": [
+        ("simp only [add_apply, smul_apply, diagonal_apply_eq, Complex.real_smul]", "simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.diagonal_apply_eq, Complex.real_smul]"),
+        ("simp [add_apply, smul_apply, diagonal_apply_ne _ hij]", "simp [Matrix.add_apply, Matrix.smul_apply, Matrix.diagonal_apply_ne _ hij]"),
+    ],
     "Channel/Twirl/WeylTwirl.lean": [
+        ("Complex.ofReal_sqrt_sq _ (Nat.cast_nonneg d), one_apply, Complex.ofReal_natCast", "Complex.ofReal_sqrt_sq _ (Nat.cast_nonneg d), Matrix.one_apply, Complex.ofReal_natCast"),
         ("rw [Matrix.sum_apply, Matrix.smul_apply, one_apply, smul_eq_mul]",
          "rw [Matrix.sum_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul]"),
         ("simp only [mul_apply, star_apply, weylFourier, of_apply, star_div₀, Complex.star_def,",
