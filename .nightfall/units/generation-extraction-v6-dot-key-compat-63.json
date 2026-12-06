@@ -1,0 +1,13 @@
+{
+  "id": "generation-extraction-v6-dot-key-compat-63",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEKeyImportCompatibility"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.FullRank.key_copy_reindex_compatibility",
+    "Nightfall.GEv6.FullRank.tensor_copies_site_cross",
+    "Nightfall.GEv6.FullRank.tensor_copies_site_left_gram",
+    "Nightfall.GEv6.FullRank.tensor_copies_site_right_gram"
+  ]
+}
