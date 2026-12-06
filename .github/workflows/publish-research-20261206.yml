@@ -1,0 +1,49 @@
+name: Publish December 6 research archive snapshot
+on:
+  push:
+    branches: [release/research-2026-12-06]
+    paths: [.github/workflows/publish-research-20261206.yml]
+permissions:
+  contents: write
+concurrency:
+  group: research-release-20261206
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Publish immutable public-source checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=nightfall-research-2026-12-06
+          source=5388461480b15aa9f5d1a49cfc31e89d8c82cdc5
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite."
+            exit 1
+          fi
+          cat > /tmp/release-notes.md <<'NOTES'
+          A dated public-source checkpoint of NIGHTFALL / PHASESHIFT, directed by Devin J. Wright. This release supplements, rather than replaces, the October curated evidence archives.
+
+          ## Research
+          - [Canonical flagship corpus](https://github.com/d3lefts/d3lefts/blob/5388461480b15aa9f5d1a49cfc31e89d8c82cdc5/papers/flagship-corpus.json): 13-record roster (12 preprints and one proposal), with manuscript-specific evidence and publication status tracked separately.
+          - [Observation research checkpoint](https://github.com/d3lefts/d3lefts/tree/5388461480b15aa9f5d1a49cfc31e89d8c82cdc5/research/nightfall/2026-12-04-observation): Intrinsic Observation Capacity v7 and Structure of Observation v1/v1.1 sources, recorded checks and scope limitations.
+          - [General causal information ledger](https://github.com/d3lefts/d3lefts/tree/5388461480b15aa9f5d1a49cfc31e89d8c82cdc5/research/nightfall/2026-12-05-general-causal-ledger): author-side extension beyond uniform linear codes, with finite numerical controls.
+          - [Global Self-Projection](https://github.com/d3lefts/d3lefts/tree/5388461480b15aa9f5d1a49cfc31e89d8c82cdc5/research/nightfall/2026-12-06-global-self-projection): manuscript source, provenance, replay scripts and recorded outputs.
+
+          ## Reproducibility
+          - [Endpoint-first manuscript certification](https://github.com/d3lefts/d3lefts/blob/5388461480b15aa9f5d1a49cfc31e89d8c82cdc5/docs/manuscript-certification-v2.md): focused diagnostics and content-addressed reuse, with separate uncached final kernel replay and manuscript coverage gates.
+          - [Pinned Lean/Mathlib environment](https://github.com/d3lefts/d3lefts/blob/5388461480b15aa9f5d1a49cfc31e89d8c82cdc5/docs/lean-compiler-lock.json).
+          - [Research entrypoint](https://github.com/d3lefts/d3lefts/blob/5388461480b15aa9f5d1a49cfc31e89d8c82cdc5/README.md).
+
+          ## Evidence boundaries
+          Source checkpoint: `5388461480b15aa9f5d1a49cfc31e89d8c82cdc5`. GitHub's generated source archives contain the public repository at this checkpoint; no new binary evidence package or private archive is attached. This is a repository release, not a new Zenodo manuscript deposit, independent referee endorsement, novelty certification, or claim of complete Lean formalization. The observation and Global Self-Projection manuscripts retain their documented author-side scope. Unmerged Generation and Extraction certification work is not included. Original October release assets and tags remain untouched.
+
+          [Research website](https://d3lefts.github.io/d3lefts/) · [Zenodo community](https://zenodo.org/communities/nightfall-research/records)
+          NOTES
+          gh release create "$tag" --target "$source" --title "NIGHTFALL / PHASESHIFT — Research and Certification Update (6 December 2026)" --notes-file /tmp/release-notes.md --latest
+          gh release view "$tag" --json tagName,url,isDraft,isPrerelease
