@@ -262,8 +262,13 @@ theorem success_relabel (e : V ≃+ U) {C : Type} {Z : J → Type}
     Equiv.sum_comp E (fun a : J→U => if pred (ec (e c)) (fun i => ea i (a i)) =
         e c + ∑ i,a i then (1:ℝ) else 0)
   simp_rw [hInner]
-  rw [Equiv.sum_comp e.toEquiv (fun c : U => ∑ a : J→U,
-    if pred (ec c) (fun i => ea i (a i))=c+∑ i,a i then (1:ℝ) else 0)]
+  have houter :
+      (∑ x : V, ∑ a : J→U, if pred (ec (e x)) (fun i => ea i (a i)) =
+        e x+∑ i,a i then (1:ℝ) else 0) =
+      ∑ c : U, ∑ a : J→U, if pred (ec c) (fun i => ea i (a i)) =
+        c+∑ i,a i then 1 else 0 := by
+    exact Equiv.sum_comp e.toEquiv _
+  rw [houter]
   rw [Fintype.card_congr e.toEquiv,Fintype.card_congr E]
 
 end Relabel
