@@ -154,7 +154,7 @@ theorem wyner_common_split {Z : Type} [Fintype Z] [DecidableEq Z]
       rw [←hl] at hcost
       unfold conditionalWyner
       rw [hcost]
-      apply add_le_add_left
+      apply add_le_add_right
       apply Finset.sum_le_sum
       intro k _
       by_cases hk : 0<sliceMass z p k
@@ -222,7 +222,7 @@ theorem predictive_arbitrary_prior_split (p : Plant X → ℝ)
   apply conditional_wyner_common_split _ hp hp1
   intro x x' hy hx hx' hm
   obtain ⟨i,hi⟩ := hm
-  exact funext (local_label_single_move C M off x x' hy i hi)
+  exact funext (local_label_single_move C M (0 : A → Plant X) x x' hy i hi)
 
 end Linear
 end
