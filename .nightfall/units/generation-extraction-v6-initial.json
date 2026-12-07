@@ -62,7 +62,9 @@
     "GEMixWynerComposition",
     "GEMixMinimalSignCost",
     "GEMixWynerExact",
-    "GEBernsteinVaziraniEstimator"
+    "GEBernsteinVaziraniEstimator",
+    "GESlowLeakIntegerWitness",
+    "GERankBallPairCount"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1628,6 +1630,10 @@
     "Nightfall.GEv6.OneQuery.uniform_bv_entropy_bits",
     "Nightfall.GEv6.OneQuery.actual_bv_bent_leaf_floor",
     "Nightfall.GEv6.OneQuery.posterior_mse_below_any_constant",
-    "Nightfall.GEv6.OneQuery.actual_bv_bent_estimator_floor"
+    "Nightfall.GEv6.OneQuery.actual_bv_bent_estimator_floor",
+    "Nightfall.GEv6.slow_leak_admits_integer_witness",
+    "Nightfall.GEv6.slow_leak_rescaled_witness",
+    "Nightfall.GEv6.slow_leak_certificate_comparison_admitted",
+    "Nightfall.GEv6.RankBallCount.exact_two_step_count_from_pair_strata"
   ]
 }
