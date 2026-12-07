@@ -41,7 +41,7 @@ theorem bounded_pull (t : ℕ) (a : A) (f : Plant X→ₗ[K] K)
       (boundedPredictRows C M (t+1)).comap (pullRow M a) := by
     apply Submodule.span_le.mpr
     rintro g ⟨i,v,hv,w,hw,rfl⟩
-    change ((v.comp (readBlock i)).comp (wordLinear M w)).comp (globalMode M a)∈_
+    change ((v.comp (readBlock i)).comp (wordLinear M w)).comp (globalMode M a)∈boundedPredictRows C M (t+1)
     apply Submodule.subset_span
     refine ⟨i,v,hv,a::w,by simpa using Nat.succ_le_succ hw,?_⟩
     rw [wordLinear,←LinearMap.comp_assoc]
