@@ -19,7 +19,8 @@ theorem uniform_bijection_invariant {T : Type} [Fintype T] [DecidableEq T]
   unfold sliceMass
   have h := Equiv.sum_comp e.symm (fun x : T => if f x=y then uniform T x else 0)
   rw [←h]
-  simp [e,uniform]
+  change (∑ i, if e (e.symm i)=y then uniform T (e.symm i) else 0)=uniform T y
+  simp [uniform]
 
 section Period
 variable {J K : Type} [Fintype J] [Field K]
@@ -50,7 +51,7 @@ def cancelLinearN : Module.End K (Tuple (J:=J) (K:=K) n) where
     · apply Prod.ext
       · simp [Finset.sum_add_distrib]
       · apply Prod.ext
-        · simp [Finset.sum_add_distrib,neg_add]
+        · simp [Finset.sum_add_distrib,neg_add] <;> abel
         · rfl
   map_smul' := by
     intro a x
@@ -85,8 +86,8 @@ theorem cancel_linear_nilpotent :
   -- Extensionality on the tuple is not required; the four-fold
   -- composition is precisely the already established nilpotent map.
   rw [←hx]
-  simp only [pow_succ,pow_zero,Module.End.mul_apply,LinearMap.one_apply,
-    cancel_linear_n_eval,cancelN_four,LinearMap.zero_apply]
+  change cancelLinearN n (cancelLinearN n (cancelLinearN n (cancelLinearN n (packCancel n s)))) = 0
+  simp only [cancel_linear_n_eval,cancelN_four]
   rfl
 
 theorem cancel_iter_linear (s : CancelState J (Reg (K:=K) n)) (t : ℕ) :
@@ -115,7 +116,7 @@ theorem cancellation_characteristic_period_52 (hn : 0<n) (ell : ℕ)
   have hn0 : N^(ell^Nat.clog ell 4)=0 := by
     rw [←Nat.sub_add_cancel hge,pow_add,hn4,mul_zero]
   have hpow : (1+N)^(ell^Nat.clog ell 4)=1 := by
-    rw [add_pow_char_pow_of_commute ell (Commute.one_left N),one_pow,hn0,add_zero]
+    rw [add_pow_char_pow_of_commute ell (Nat.clog ell 4) (Commute.one_left N),one_pow,hn0,add_zero]
   apply (cancelTupleEquiv (J:=J) (K:=K) n).injective
   change packCancel n (iterStep cancelStep s (ell^Nat.clog ell 4))=packCancel n s
   rw [cancel_iter_linear]
