@@ -9,7 +9,7 @@ noncomputable section
 
 /-- The two noncentral blocks of Proposition 7.3. Bool is the binary
 selector; the false/true blocks correspond to a and b respectively. -/
-def Blocks (V : Type) : Bool → Type
+abbrev Blocks (V : Type) : Bool → Type
   | false => V
   | true => Bool
 
@@ -51,7 +51,7 @@ theorem s_lt_one : s V<1 := by
   have h : (1:ℝ)<Fintype.card V := by exact_mod_cast Fintype.one_lt_card
   exact inv_lt_one_of_one_lt₀ h
 
-theorem source_nonneg (x : Plant (Blocks V)) : 0≤source V x := by
+theorem source_nonneg (x : Plant (Blocks V)) : 0 ≤ source V x := by
   exact Finset.prod_nonneg fun i _=>uniform_nonnegative _ _
 
 theorem source_total : ∑ x,source V x=1 := by
@@ -62,7 +62,7 @@ theorem source_total : ∑ x,source V x=1 := by
 theorem source_constant (x : Plant (Blocks V)) : source V x=s V/2 := by
   unfold source prodMass s
   rw [Fintype.prod_bool]
-  simp [uniform,div_eq_mul_inv]
+  simp [uniform,div_eq_mul_inv] <;> ring
 
 theorem tag_surjective (i : Bool) : Function.Surjective (tagLocal (V:=V) i) := by
   cases i with
@@ -103,6 +103,7 @@ theorem tagMass_formula (w : Word) :
   rw [separate_label_law]
   unfold prodMass
   rw [Fintype.prod_bool]
+  change sliceMass (tagLocal (V:=V) false) (uniform V) (w false) * sliceMass (tagLocal (V:=V) true) (uniform Bool) (w true) = _
   rw [local_bit_mass]
   cases h : w false <;>
     simp [h,local_tag_false_mass,local_tag_true_mass] <;> ring
@@ -111,9 +112,7 @@ theorem zeroTag_mass :
     sliceMass zeroTag (tagMass (V:=V)) true=(1+s V)/2 := by
   unfold sliceMass
   rw [sum_four]
-  simp only [tagMass_formula,zeroTag,origin,armA,armB,corner,Bool.not_false,
-    Bool.not_true,Bool.and_false,Bool.false_and,Bool.true_and,if_true,if_false]
-  ring
+  simp [tagMass_formula,zeroTag,origin,armA,armB,corner] <;> ring
 
 theorem actual_zero_mass :
     sliceMass output (source V) 0=(1+s V)/2 := by
@@ -122,8 +121,7 @@ theorem actual_zero_mass :
     unfold sliceMass
     apply Finset.sum_congr rfl
     intro x _
-    rw [zero_output_tag]
-    rfl
+    simp only [Function.comp_apply,zero_output_tag]
   rw [h,←slice_composition]
   exact zeroTag_mass
 
@@ -173,13 +171,13 @@ theorem actual_zero_wyner :
     funext x
     unfold conditionalMass lift
     rw [actual_zero_mass,show sliceMass zeroTag q true=(1+s V)/2 from zeroTag_mass]
-    rw [zero_output_tag]
+    simp only [zero_output_tag]
     change (if zeroTag (labels z x)=true then source V x else 0)/_ = _
     have hpx := congrFun hp x
     change source V x=q (labels z x)*row R (labels z x) x at hpx
     rw [hpx]
     split_ifs <;> ring
-  have hq : ∀ w,0≤q w := slice_nonneg _ _ source_nonneg
+  have hq : ∀ w,0 ≤ q w := slice_nonneg _ _ source_nonneg
   have hmass : sliceMass zeroTag q true≠0 := by
     rw [show sliceMass zeroTag q true=(1+s V)/2 from zeroTag_mass]
     linarith [s_pos (V:=V)]
@@ -202,7 +200,9 @@ theorem nonzero_unique (u : V) (hu : u≠0) (x : Plant (Blocks V)) :
   constructor
   · intro h
     have hb : x true=true := by
-      cases hbit : x true <;> simp [output,hbit,hu.symm] at h ⊢
+      cases hbit : x true with
+      | false => exfalso; exact hu.symm (by simpa [output,hbit] using h)
+      | true => rfl
     have ha : x false=u := by simpa [output,hb] using h
     funext i
     cases i <;> assumption
@@ -218,12 +218,13 @@ theorem nonzero_fiber_point (u : V) (hu : u≠0) :
     simp
   funext x
   unfold conditionalMass point
-  rw [hm,nonzero_unique u hu,source_constant]
+  rw [hm]
+  simp only [nonzero_unique u hu,source_constant]
   by_cases h : x=pair u true <;> simp [h,(s_pos (V:=V)).ne']
 
 theorem point_wyner_zero (x : Plant (Blocks V)) : wyner (point x)=0 := by
   classical
-  have hp : ∀ y,0≤point x y := by intro y; simp [point]; split_ifs <;> norm_num
+  have hp : ∀ y,0 ≤ point x y := by intro y; simp [point]; split_ifs <;> norm_num
   have ht : ∑ y,point x y=1 := by simp [point]
   apply le_antisymm
   · simpa [point_entropy] using wyner_le_entropy (point x) hp ht
@@ -262,8 +263,7 @@ theorem zero_fiber_entropy :
     rw [actual_zero_mass,source_constant]
     split_ifs
     · have h : 1+s V≠0 := by linarith [s_pos (V:=V)]
-      field_simp [h]
-      ring
+      field_simp [h] <;> ring
     · simp
   unfold entropy
   change (∑ x,Real.negMulLog (p x))=_
@@ -287,8 +287,7 @@ theorem nonlinear_pair_conditional_entropy_73 :
     have hlog : Real.log (Fintype.card V)= -Real.log (s V) := by simp [s,Real.log_inv]
     unfold binaryEntropy Real.negMulLog
     rw [he,Real.log_div hs hp,Real.log_div one_ne_zero hp,Real.log_one,hlog]
-    field_simp [hp]
-    ring
+    field_simp [hp] <;> ring
   · intro u _ hu
     rw [nonzero_fiber_point u hu,point_entropy,mul_zero]
   · simp
