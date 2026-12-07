@@ -174,7 +174,8 @@ theorem cancel_wyner_uniform (L : Type) [Field L] [Module L V] :
     · rfl
     · simp [sumRecord,c,S,cancelLabel,cancelPack]
   rw [he] at h
-  simpa [S] using h
+  norm_num [S] at h
+  exact h
 
 end Concrete
 end
