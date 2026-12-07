@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-92-frozen-full",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorFrozenBallCount"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.exact_tensor_two_ball",
+    "Nightfall.GEv6.TensorAxis.actual_tensor_binomial_bound",
+    "Nightfall.GEv6.TensorAxis.exact_frozen_rank_ball_proposition"
+  ]
+}
