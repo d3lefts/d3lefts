@@ -127,5 +127,55 @@ theorem injective_edge_width {S W R : Type} [Fintype S] [Fintype W]
   apply hi
   rw [←h,←h,he]
 
+section Concrete
+variable {J : Type} [Fintype J] [DecidableEq J]
+
+/-- Every register in the original star is one coordinate of the
+product law; the actual central label is exactly the sum-record map. -/
+def starPack (x : Option J→V) : StarState J V :=
+  ⟨x none,fun j=>x (some j)⟩
+
+theorem star_wyner_uniform (j₀ : J) :
+    conditionalWyner (fun x : Option J→V=>starLabel (starPack x))
+      (uniform (Option J→V)) =
+      ((Fintype.card J:ℝ)-1)*Real.log (Fintype.card V) := by
+  classical
+  let S : Finset (Option J) := Finset.univ.map ⟨some,Option.some_injective J⟩
+  have h0 : none∉S := by simp [S]
+  have hS : S.Nonempty := ⟨some j₀,by simp [S]⟩
+  have h := sum_record_wyner (K:=K) (V:=V) none S h0 hS
+  have he : (sumRecord (K:=K) (V:=V) none S : (Option J→V)→V×V)=
+      fun x=>starLabel (starPack x) := by
+    funext x
+    apply Prod.ext
+    · rfl
+    · simp [sumRecord,S,starLabel,starPack,Finset.sum_map]
+  rw [he] at h
+  simpa [S] using h
+
+/-- Three distinguished registers and the k hidden registers, with
+the original cancellation label on the actual full Cartesian domain. -/
+def cancelPack (x : Sum (Fin 3) J→V) : CancelState J V :=
+  ⟨x (.inl 0),x (.inl 1),x (.inl 2),fun j=>x (.inr j)⟩
+
+theorem cancel_wyner_uniform :
+    conditionalWyner (fun x : Sum (Fin 3) J→V=>cancelLabel (cancelPack x))
+      (uniform (Sum (Fin 3) J→V)) = Real.log (Fintype.card V) := by
+  classical
+  let c : Sum (Fin 3) J := .inl 0
+  let S : Finset (Sum (Fin 3) J) := {.inl 1,.inl 2}
+  have h0 : c∉S := by simp [c,S]
+  have hS : S.Nonempty := ⟨.inl 1,by simp [S]⟩
+  have h := sum_record_wyner (K:=K) (V:=V) c S h0 hS
+  have he : (sumRecord (K:=K) (V:=V) c S : (Sum (Fin 3) J→V)→V×V)=
+      fun x=>cancelLabel (cancelPack x) := by
+    funext x
+    apply Prod.ext
+    · rfl
+    · simp [sumRecord,c,S,cancelLabel,cancelPack]
+  rw [he] at h
+  simpa [S] using h
+
+end Concrete
 end
 end Nightfall.GSP.Examples
