@@ -34,11 +34,20 @@ theorem distance_shell_succ_card (L k : ℕ) (i : Fin 3) (x : Sites L) :
     simp only [distanceShell,Finset.mem_filter,Finset.mem_univ,true_and]
     change Fin 3 × Sites L at w
     obtain ⟨j,y⟩ := w
+    have hr : ((j,y) : Fin 3 × Sites L) ∈ A ∪ B ↔
+        (j=i ∧ tensorSiteDistance L x y = k+1) ∨
+        (j≠i ∧ tensorSiteDistance L x y = k) := by
+      simp only [Finset.mem_union,A,B,E,Finset.mem_product,Finset.mem_singleton,
+        Finset.mem_erase,Finset.mem_univ,true_and,and_true,distanceShell,
+        Finset.mem_filter,Prod.fst,Prod.snd]
+    change ((if i=j then 0 else 1) + tensorSiteDistance L x y = k+1) ↔
+      ((j,y) : Fin 3 × Sites L) ∈ A ∪ B
+    rw [hr]
     by_cases hij : i=j
     · subst j
-      simp [A,B,E,distanceShell,tensorSiteDistance]
+      simp
     · have hji : j≠i := fun h => hij h.symm
-      simp [A,B,E,distanceShell,tensorSiteDistance,hij,hji] <;> omega
+      simp [hij,hji] <;> omega
   calc
     _ = (A ∪ B).card := congrArg Finset.card hu
     _ = _ := by rw [Finset.card_union_of_disjoint hd]; simp [A,B,Finset.card_product,he]
