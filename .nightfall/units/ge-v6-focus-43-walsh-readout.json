@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-43-walsh-readout",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEBernsteinVaziraniReadout"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.OneQuery.walsh_rows_orthogonal",
+    "Nightfall.GEv6.OneQuery.walsh_recovers_original_secret",
+    "Nightfall.GEv6.OneQuery.walsh_acceptance_is_exact_bit"
+  ]
+}
