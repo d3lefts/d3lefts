@@ -1,4 +1,4 @@
-# NIGHTFALL / PHASESHIFT
+# NIGHTFALL
 
 Independent research in information theory, mathematics, and trustworthy AI systems.
 
