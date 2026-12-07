@@ -10,3 +10,5 @@ The existing [157-endpoint receipt](https://github.com/d3lefts/d3lefts/actions/r
 - `GSPDependentKraus` at `9dd94358869d0a7d67efc47edd4811293f2a9e14`: [fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47776982334/artifacts/16040269014). §§6.4–6.5 generalized proof to per-mode and per-word finite environments; transport actual CPTP maps still being checked.
 
 - §3.1 `binary_plant_minimum_31` now verifies the literal sum of optimal per-node rounded bit widths, including simultaneous attainment. [Fresh replay](https://github.com/d3lefts/d3lefts/actions/runs/47776244016/artifacts/16041008977); standard axioms only; exact source `27ab0f339cc52f026c0bfb8ff223e084fa5d53ce`.
+
+- Published matched-history TV paragraph at TeX line 655: common-prefix-dependent joint state/record kernels and a causal policy now give the exact `1-(1-ε)^t` bound. [Fresh replay](https://github.com/d3lefts/d3lefts/actions/runs/47777824481/artifacts/16041458397); standard axioms only; exact source `941908cd4863ca9eb957f0f010cfea0d4f115bf6`.
