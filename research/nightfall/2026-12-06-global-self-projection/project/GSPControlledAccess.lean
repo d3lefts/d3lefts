@@ -92,9 +92,11 @@ theorem controlled_classical_local (D : Designated C M) (i : I)
   apply if_congr
   · change E x j=guess s (pick j) l-D.output C M off (pick j)
       (Function.update (context s) i 0) ↔ _
-    rw [eq_sub_iff_add_eq, designated_local_output C M off D i,←hE]
-  · intro _; rfl
-  · intro _; rfl
+    have ho := designated_local_output C M off D i (pick j) x (context s)
+    rw [←hE] at ho
+    rw [eq_sub_iff_add_eq,ho]
+  · rfl
+  · rfl
 
 /-- Centralized classical encoder with the same basis and raw outputs. -/
 theorem controlled_classical_central (D : Designated C M)
@@ -124,9 +126,11 @@ theorem controlled_classical_central (D : Designated C M)
   intro l _
   apply if_congr
   · change E x j=guess s j l-D.output C M off j 0 ↔ _
-    rw [eq_sub_iff_add_eq, designated_central_output C M off D,←hE]
-  · intro _; rfl
-  · intro _; rfl
+    have ho := designated_central_output C M off D j x
+    rw [←hE] at ho
+    rw [eq_sub_iff_add_eq,ho]
+  · rfl
+  · rfl
 
 /-- Product quantum initialization with a genuine history-producing
 CPTP channel and a designated experiment output measurement. No
@@ -161,7 +165,9 @@ theorem controlled_quantum_local (D : Designated C M) (i : I)
   congr 1
   apply Finset.sum_congr rfl
   intro s _
-  rw [designated_local_output C M off D i,←hread]
+  have ho := designated_local_output C M off D i (pick j) x (context s)
+  rw [←hread] at ho
+  rw [ho]
 
 /-- Centralized quantum encoder and arbitrary post-initialization
 history-producing channel and output measurement. -/
