@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-92-crossover",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorPairCrossover"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.remaining_factor",
+    "Nightfall.GEv6.TensorAxis.mixed_head_pair_same_slots",
+    "Nightfall.GEv6.TensorAxis.two_axis_crossover"
+  ]
+}
