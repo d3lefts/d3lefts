@@ -24,7 +24,9 @@ theorem canonical_cylinder_joint (C : X → Prop) (w : T → ℝ) (Q : T → X �
       (childRow (cylinderRead C) Q true) := by
   have hC : (fun x => True ∧ cylinderRead C x = true) = C := by
     funext x
-    exact propext ((true_and _).trans (cylinder_read_true_iff C x))
+    apply propext
+    exact ⟨fun h => (cylinder_read_true_iff C x).1 h.2,
+      fun h => ⟨trivial,(cylinder_read_true_iff C x).2 h⟩⟩
   have h0 := fixed_cylinder_root_mass w Q hw hQ1
   have hj := fixed_cylinder_root_joint w Q hw hQ1
   have hc := cylinder_joint_child (fun (_ : X) => True) w Q w Q hj
