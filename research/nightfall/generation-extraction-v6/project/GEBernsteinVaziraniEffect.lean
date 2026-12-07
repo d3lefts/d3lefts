@@ -56,7 +56,7 @@ theorem accepted_walsh_diagonal_qform (accepts : AddChar V ℂ → Bool)
   apply Finset.sum_congr rfl
   intro t _
   rw [Finset.sum_eq_single t]
-  · cases h : accepts t <;> simp [h,star_mul_self_re]
+  · cases h : accepts t <;> simp [h,Complex.sq_norm,Complex.normSq_apply] <;> ring
   · intro u _ h
     simp [Ne.symm h]
   · simp
