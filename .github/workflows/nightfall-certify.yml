@@ -38,6 +38,11 @@ on:
         type: choice
         options: [receipt, diagnostics]
         default: receipt
+      distribution:
+        description: 'Auto-distribute large projects, or force one/eight runners'
+        type: choice
+        options: [auto, single, distributed]
+        default: auto
 permissions:
   contents: read
 concurrency:
@@ -60,6 +65,8 @@ jobs:
       selection_sha256: ${{ steps.unit.outputs.selection_sha256 }}
       mode: ${{ steps.unit.outputs.mode }}
       scope: ${{ steps.unit.outputs.scope }}
+      lanes: ${{ steps.lanes.outputs.lanes }}
+      matrix: ${{ steps.lanes.outputs.matrix }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -72,6 +79,33 @@ jobs:
           REQUESTED_IDS: ${{ inputs.obligations || '' }}
           REQUESTED_MODE: ${{ inputs.mode || '' }}
         run: python3 scripts/nightfall_endpoint_plan.py --workflow-selection "$RUNNER_TEMP/selection.json"
+      - id: lanes
+        name: Choose bounded runner fanout
+        env:
+          DISTRIBUTION: ${{ inputs.distribution || 'auto' }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          selection = json.loads((Path(os.environ["RUNNER_TEMP"]) / "selection.json").read_bytes())
+          project = Path(selection["unit"]["directory"]) / "project"
+          count = sum(1 for _ in project.rglob("*.lean"))
+          policy = os.environ["DISTRIBUTION"]
+          if policy not in ("auto", "single", "distributed"):
+              raise ValueError("invalid distribution")
+          lanes = 0
+          if selection["mode"] == "receipt":
+              if policy == "distributed":
+                  lanes = 8
+              elif policy == "auto":
+                  # PR exercises artifact transfer on the small typed smoke project.
+                  lanes = 2 if os.environ["EVENT_NAME"] == "pull_request" else (8 if count >= 128 else 0)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print("lanes=" + str(lanes), file=f)
+              print("matrix=" + json.dumps(list(range(lanes or 1))), file=f)
+          print(f"Project files={count}; distributed lanes={lanes}")
+          PY
   diagnostics:
     needs: selection
     if: needs.selection.outputs.mode == 'diagnostics'
@@ -130,9 +164,59 @@ jobs:
       - name: Fail unless every required module compiled
         if: steps.compile.outcome != 'success'
         run: exit 1
-  receipt:
+  shard:
     needs: selection
-    if: needs.selection.outputs.mode == 'receipt'
+    if: needs.selection.outputs.mode == 'receipt' && needs.selection.outputs.lanes != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        lane: ${{ fromJSON(needs.selection.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Recreate and verify the frozen selection
+        env:
+          REQUESTED_UNIT: ${{ inputs.unit || '' }}
+          REQUESTED_INVENTORY: ${{ inputs.inventory || '' }}
+          REQUESTED_IDS: ${{ inputs.obligations || '' }}
+          REQUESTED_MODE: ${{ inputs.mode || '' }}
+          EXPECTED_SELECTION_SHA256: ${{ needs.selection.outputs.selection_sha256 }}
+        run: python3 scripts/nightfall_endpoint_plan.py --workflow-selection "$RUNNER_TEMP/selection.json"
+      - uses: ./.github/actions/setup-nightfall-lean
+      - name: Compile and kernel-check this dependency-closed shard
+        env:
+          LANE: ${{ matrix.lane }}
+          LANES: ${{ needs.selection.outputs.lanes }}
+        run: |
+          set -euo pipefail
+          python3 scripts/nightfall_source_replay.py --out "$RUNNER_TEMP/shard" \
+            --selection-file "$RUNNER_TEMP/selection.json" --shard "$LANE" --lanes "$LANES"
+          test -s "$RUNNER_TEMP/shard/shard.json"
+          test ! -e "$RUNNER_TEMP/shard/receipt.json"
+      - if: success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: nightfall-proof-shard-${{ matrix.lane }}
+          path: |
+            ${{ runner.temp }}/shard/shard.json
+            ${{ runner.temp }}/shard/objects
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: nightfall-failed-shard-${{ matrix.lane }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/shard
+          if-no-files-found: warn
+          retention-days: 14
+  receipt:
+    needs: [selection, shard]
+    if: always() && !cancelled() && needs.selection.result == 'success' && needs.selection.outputs.mode == 'receipt' && (needs.shard.result == 'success' || (needs.shard.result == 'skipped' && needs.selection.outputs.lanes == '0'))
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
@@ -160,16 +244,30 @@ jobs:
           test -n "$EXPECTED_SELECTION_SHA256"
           python3 scripts/nightfall_endpoint_plan.py --workflow-selection "$RUNNER_TEMP/selection.json"
       - uses: ./.github/actions/setup-nightfall-lean
-      - name: Fresh uncached kernel replay and named axiom audit
+      - if: needs.selection.outputs.lanes != '0'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: nightfall-proof-shard-*
+          path: ${{ runner.temp }}/proof-shards
+      - name: Fresh kernel replay and named axiom audit
+        env:
+          LANES: ${{ needs.selection.outputs.lanes }}
         run: |
           set -euo pipefail
+          args=()
+          if [[ "$LANES" != 0 ]]; then
+            args+=(--shard-dir "$RUNNER_TEMP/proof-shards" --lanes "$LANES")
+          fi
           python3 scripts/nightfall_source_replay.py --out "$RUNNER_TEMP/receipt" \
-            --selection-file "$RUNNER_TEMP/selection.json" 2>&1 | tee "$RUNNER_TEMP/receipt.log"
+            --selection-file "$RUNNER_TEMP/selection.json" "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/receipt.log"
           grep -Fx 'PASS: source-only kernel replay and named axiom audit' "$RUNNER_TEMP/receipt.log"
           test "$(cat "$RUNNER_TEMP/receipt/commit.txt")" = "$GITHUB_SHA"
           test -s "$RUNNER_TEMP/receipt/source-sha256.json"
           test -s "$RUNNER_TEMP/receipt/receipt.json"
           test -s "$RUNNER_TEMP/receipt/replay-metrics.json"
+          if [[ "$LANES" != 0 ]]; then
+            python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["mode"]=="distributed-source-rebuild" and r["reused_objects"]>0' "$RUNNER_TEMP/receipt/replay-metrics.json"
+          fi
           echo "Kernel receipt: PASS for commit $GITHUB_SHA (selected named endpoints only; manuscript status requires authoritative coverage audit)" >> "$GITHUB_STEP_SUMMARY"
       - if: success()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
