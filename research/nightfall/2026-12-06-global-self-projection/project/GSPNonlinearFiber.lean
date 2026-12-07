@@ -106,8 +106,11 @@ theorem tagMass_formula (w : Word) :
   rw [Fintype.prod_bool]
   change sliceMass (tagLocal (V:=V) true) (uniform Bool) (w true) * sliceMass (tagLocal (V:=V) false) (uniform V) (w false) = _
   rw [local_bit_mass]
-  cases h : w false <;>
-    simp [h,local_tag_false_mass,local_tag_true_mass] <;> ring
+  cases h : w false
+  · rw [local_tag_false_mass (V:=V)]
+    norm_num <;> ring
+  · rw [local_tag_true_mass (V:=V)]
+    norm_num <;> ring
 
 theorem zeroTag_mass :
     sliceMass zeroTag (tagMass (V:=V)) true=(1+s V)/2 := by
@@ -143,6 +146,7 @@ theorem compressed_zero_fiber :
       simp only [Function.comp_apply,zero_output_tag]
     rw [hmass]
     congr 1
+    simp only [Function.comp_apply]
     by_cases hx : output x=0
     · rw [if_pos hx, if_pos ((zero_output_tag x).mp hx)]
     · rw [if_neg hx, if_neg (fun h=>hx ((zero_output_tag x).mpr h))]
