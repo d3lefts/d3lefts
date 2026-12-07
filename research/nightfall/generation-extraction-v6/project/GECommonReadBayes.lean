@@ -34,7 +34,7 @@ theorem commonReadJoint_fst (ct : T → K) (c : X → Y) (w : T → ℝ)
         if j = k then ∑ y : Y, commonReadJoint ct c w Q (j,y) else 0 := by
     by_cases h : j = k <;> simp [h]
   simp_rw [houter]
-  simp only [Finset.sum_ite_eq', Finset.sum_ite_eq, mem_univ, if_true]
+  simp only [Finset.sum_ite_eq', mem_univ, ite_true]
   change (∑ y, commonReadJoint ct c w Q (k,y)) = _
   unfold commonReadJoint sliceMass
   rw [Finset.sum_comm]
@@ -76,15 +76,15 @@ theorem commonReadJoint_conditional_snd (ct : T → K) (c : X → Y) (w : T → 
           if j = k then commonReadJoint ct c w Q (j,y) /
             sliceMass c (mixture w Q) y else 0 := by
     by_cases h : j = k
-    · simp [h, conditionalMass, commonReadJoint_snd]
+    · simp [h, conditionalMass, commonReadJoint_snd, ← Finset.sum_div]
     · simp [h]
   simp_rw [houter]
-  simp only [Finset.sum_ite_eq', Finset.sum_ite_eq, mem_univ, if_true]
+  simp only [Finset.sum_ite_eq', mem_univ, ite_true]
   unfold commonReadJoint sliceMass childWeight observationRows
   rw [Finset.sum_div]
   apply Finset.sum_congr rfl
   intro t _
-  by_cases h : ct t = k <;> simp [h]
+  by_cases h : ct t = k <;> simp [h, sliceMass]
 
 theorem commonReadJoint_conditional_fst (ct : T → K) (c : X → Y) (w : T → ℝ)
     (Q : T → X → ℝ) (hQ : ∀ t, ∑ x, Q t x = 1) (k : K) :
@@ -111,7 +111,7 @@ theorem commonReadJoint_conditional_fst (ct : T → K) (c : X → Y) (w : T → 
   apply Finset.sum_congr rfl
   intro t _
   by_cases h : ct t = k
-  · simp [h] <;> ring
+  · simp [h, sliceMass] <;> ring
   · simp [h]
 
 /-- The loss of common-label entropy under the actual read is the information
