@@ -125,4 +125,5 @@ theorem coarsened_block_recovers_joint (w : T → ℝ) (PA : T → A → ℝ)
 
 end TwoBlocks
 
+end
 end Nightfall.GEv6
