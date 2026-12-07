@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-510-reduction-mse",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEMixReductionMSE"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Mix.posterior_mean_actual_decoded",
+    "Nightfall.GEv6.Mix.masked_read_mass_total",
+    "Nightfall.GEv6.Mix.actual_decoded_reduction_mse"
+  ]
+}
