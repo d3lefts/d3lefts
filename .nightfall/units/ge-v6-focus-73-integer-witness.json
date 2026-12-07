@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-73-integer-witness",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakIntegerWitness"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.slow_leak_admits_integer_witness",
+    "Nightfall.GEv6.slow_leak_rescaled_witness",
+    "Nightfall.GEv6.slow_leak_certificate_comparison_admitted"
+  ]
+}
