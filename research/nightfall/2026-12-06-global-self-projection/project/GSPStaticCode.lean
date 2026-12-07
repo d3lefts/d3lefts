@@ -14,18 +14,19 @@ def codeMass (C : Submodule F (I→F)) [Fintype C] : (I→F)→ℝ :=
   sliceMass (fun x : C=>x.val) (uniform C)
 
 theorem codeMass_support (C : Submodule F (I→F)) [Fintype C] (x : I→F) :
-    codeMass C x=if hx : x∈C then uniform C ⟨x,hx⟩ else 0 := by
+    (∀ hx : x∈C,codeMass C x=uniform C ⟨x,hx⟩) ∧
+      (x∉C → codeMass C x=0) := by
   classical
   unfold codeMass sliceMass
-  by_cases hx : x∈C
-  · rw [dif_pos hx]
+  constructor
+  · intro hx
     rw [Finset.sum_eq_single (⟨x,hx⟩ : C)]
     · simp
     · intro y _ hy
       have hne : y.val≠x := fun h=>hy (Subtype.ext h)
       simp [hne]
     · simp
-  · rw [dif_neg hx]
+  · intro hx
     apply Finset.sum_eq_zero
     intro y _
     have hne : y.val≠x := fun h=>hx (h ▸ y.property)
@@ -33,12 +34,14 @@ theorem codeMass_support (C : Submodule F (I→F)) [Fintype C] (x : I→F) :
 
 theorem codeMass_positive (C : Submodule F (I→F)) [Fintype C] (x : I→F) :
     0<codeMass C x ↔ x∈C := by
-  rw [codeMass_support]
+  classical
   by_cases hx : x∈C
-  · simp only [dif_pos hx,hx,iff_true]
+  · rw [(codeMass_support C x).1 hx]
+    simp only [hx,iff_true]
     unfold uniform
     positivity
-  · simp [hx]
+  · rw [(codeMass_support C x).2 hx]
+    simp [hx]
 
 theorem codeMass_entropy (C : Submodule F (I→F)) [Fintype C] :
     entropy (codeMass C)=Real.log (Fintype.card C) := by
@@ -50,7 +53,7 @@ theorem codeMass_entropy (C : Submodule F (I→F)) [Fintype C] :
     by_cases hm : sliceMass v (uniform C) x=0
     · simp [hm]
     · have hp : 0<codeMass C x :=
-        lt_of_le_of_ne (slice_nonneg v (uniform C) (uniform_nonnegative C) x) hm.symm
+        lt_of_le_of_ne (slice_nonneg v (uniform C) (uniform_nonnegative C) x) (Ne.symm hm)
       have hx := (codeMass_positive C x).mp hp
       have he := entropy_concentrated (conditionalMass v (uniform C) x) (⟨x,hx⟩ : C)
         (conditional_nonneg v (uniform C) (uniform_nonnegative C) x)
@@ -102,7 +105,7 @@ theorem code_wyner_dimension (C : Submodule F (I→F)) [Fintype C]
     rfl
   rw [hc,Nat.cast_pow,Real.log_pow]
   have hlog : Real.log 2≠0 := (Real.log_pos (by norm_num)).ne'
-  field_simp [hlog]
+  field_simp [hlog] <;> norm_num
 
 /-- Dual support is counted by the coefficients on the actual
 coordinate basis. The dual-distance hypothesis is exactly that every
@@ -154,7 +157,7 @@ theorem short_projection_surjective (C : Submodule F (I→F))
     have hq' : ∀ j,q j≠i := fun j he=>hn (Finset.mem_image.mpr ⟨j,Finset.mem_univ j,he⟩)
     have hz : select q (Pi.single i 1)=0 := by
       funext j
-      change Pi.single i (1:F) (q j)=0
+      change (Pi.single i (1:F) : I→F) (q j)=0
       simp [Pi.single_apply,hq' j]
     exact (Finset.mem_filter.mp hi).2 (by change g (select q (Pi.single i 1))=0; rw [hz,map_zero])
   have hh := (hd f hf hC).trans ((Finset.card_le_card hs).trans (Finset.card_image_le))
@@ -205,7 +208,10 @@ theorem adaptive_short_transcripts (C : Submodule F (I→F)) [Fintype C]
     unfold sliceMass
     apply Finset.sum_congr rfl
     intro x _
-    rw [he]
+    by_cases hx : trace x=a
+    · simp [hx,(he x).mp hx]
+    · have hb : B x≠a := fun h=>hx ((he x).mpr h)
+      simp [hx,hb]
   rw [hmass]
   exact congrFun (short_projection_uniform C d hd (fun j=>q j a) (distinct a) (by simpa using ht)) a
 
