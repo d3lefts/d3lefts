@@ -1,0 +1,12 @@
+{
+  "id": "gsp-v1-biased-xor",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPBiasedXor"
+  ],
+  "declarations": [
+    "Nightfall.GSP.RevisedCoding.xor_mass",
+    "Nightfall.GSP.RevisedCoding.xor_fiber_rigid",
+    "Nightfall.GSP.RevisedCoding.biased_xor_wyner"
+  ]
+}
