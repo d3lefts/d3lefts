@@ -1,0 +1,12 @@
+{
+  "id": "gsp-v1-matched-history",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPMatchedHistoryTV"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Instrument.matched_path_total",
+    "Nightfall.GSP.Instrument.matched_path_overlap",
+    "Nightfall.GSP.Instrument.matched_history_tv"
+  ]
+}
