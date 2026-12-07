@@ -1,0 +1,13 @@
+{
+  "id": "ge-v6-focus-73-cylinder",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GECylinderJoint"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.child_joint_mass",
+    "Nightfall.GEv6.mixture_of_cylinder_joint",
+    "Nightfall.GEv6.cylinder_observation_mass",
+    "Nightfall.GEv6.cylinder_joint_child"
+  ]
+}
