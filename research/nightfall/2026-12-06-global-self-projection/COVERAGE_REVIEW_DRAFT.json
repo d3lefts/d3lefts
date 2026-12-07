@@ -1,0 +1,444 @@
+{
+  "schema": "nightfall-author-side-coverage-draft/v1",
+  "manuscript": "You Are Living in a Computer Simulation: A Mathematical Theory of Global Self-Projection",
+  "source": {
+    "commit": "08595f778f90b753d4bef561e6f18cec3be40d17",
+    "path": "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "sha256": "f375d2dfe601cdf5b10bcc4bf9d550c044faa933e3107e9f77bb72223802d85c"
+  },
+  "formalization_commit": "5c2d73bb310fbe06d940ed734d035b216a12e651",
+  "statement_sha256": "99ff57e259b2719cdfa7b7c697e60f0ee81decd6e43cc906409a9148e0f257aa",
+  "replay_unit": ".nightfall/units/gsp-final-boundary-replay.json",
+  "status": "draft; not an authoritative reviewed coverage inventory; integrated replay pending",
+  "numbered_obligations": [
+    {
+      "id": "3-1",
+      "title": "Minimum exact local representation",
+      "location": "theorem 3.1, line 102, thm:local",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.local_minimum_31_claim"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "3-2",
+      "title": "Exact edge capacities",
+      "location": "corollary 3.2, line 116, cor:comm",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.edge_capacity_32"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "3-4",
+      "title": "Exact local record realization",
+      "location": "theorem 3.4, line 147, thm:record",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.autonomous_record_34"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "3-5",
+      "title": "Randomized initialization can reduce memory",
+      "location": "proposition 3.5, line 159, prop:randominit",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.random_initialization_35"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "3-6",
+      "title": "Linear three-tier minimum",
+      "location": "corollary 3.6, line 167, cor:recordlinear",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.three_tier_memory_36_claim",
+        "Nightfall.GSP.Manuscript.weak_edge_36"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "3-7",
+      "title": "Hidden dependence and dynamical closure",
+      "location": "theorem 3.7, line 181, thm:decomp",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.information_decomposition_37_claim"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "3-8",
+      "title": "Controlled contextual realization",
+      "location": "theorem 3.8, line 198, thm:controlled",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.controlled_context_38"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "3-9",
+      "title": "Controlled linear three-tier minimum",
+      "location": "corollary 3.9, line 205, cor:controlledlinear",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.controlled_linear_39",
+        "Nightfall.GSP.Manuscript.strong_feedback_39"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "4-1",
+      "title": "Interventional completeness for finite deterministic networks",
+      "location": "theorem 4.1, line 225, thm:activegeneral",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.interventional_41"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "4-2",
+      "title": "Exact intervention--architecture duality",
+      "location": "theorem 4.2, line 244, thm:actlinear",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.scalar_rank_42",
+        "Nightfall.GSP.Manuscript.scalar_architecture_42",
+        "Nightfall.GSP.Information.nested_interface_entropy",
+        "Nightfall.GSP.Predictive.bounded_paths_complete",
+        "Nightfall.GSP.Predictive.path_word_length",
+        "Nightfall.GSP.Predictive.path_executable"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "4-3",
+      "title": "Sharp universal scalar-mode count",
+      "location": "corollary 4.3, line 262, cor:scalarcount",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.universal_scalar_43"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "4-4",
+      "title": "Approximate controlled predictive memory converse",
+      "location": "theorem 4.4, line 288, thm:activeapprox",
+      "declarations": [
+        "Nightfall.GSP.Fano.access_error_mem",
+        "Nightfall.GSP.Fano.access_coordinate_fano",
+        "Nightfall.GSP.Fano.actual_access_sum",
+        "Nightfall.GSP.Fano.actual_access_side",
+        "Nightfall.GSP.Fano.actual_access_common_error",
+        "Nightfall.GSP.Fano.access_error_event",
+        "Nightfall.GSP.Fano.actual_kernel_access",
+        "Nightfall.GSP.Fano.transcript_tv_output_error",
+        "Nightfall.GSP.Fano.average_transcript_tv_output_error",
+        "Nightfall.GSP.Fano.random_access_in_bits",
+        "Nightfall.GSP.Fano.fano_at_zero",
+        "Nightfall.GSP.Fano.zero_error_cardinality",
+        "Nightfall.GSP.Predictive.local_basis_experiments",
+        "Nightfall.GSP.Predictive.local_basis_from_global",
+        "Nightfall.GSP.Predictive.central_basis_experiments",
+        "Nightfall.GSP.Predictive.local_experiment_offset",
+        "Nightfall.GSP.Predictive.controlled_classical_local",
+        "Nightfall.GSP.Predictive.controlled_classical_central",
+        "Nightfall.GSP.Predictive.controlled_quantum_local",
+        "Nightfall.GSP.Predictive.controlled_quantum_central",
+        "Nightfall.GSP.Predictive.short_at_dimension",
+        "Nightfall.GSP.Predictive.finite_experiment_basis",
+        "Nightfall.GSP.Predictive.bounded_paths_complete",
+        "Nightfall.GSP.Predictive.path_word_length",
+        "Nightfall.GSP.Predictive.path_executable",
+        "Nightfall.GSP.QuantumRAC.quantum_product_access",
+        "Nightfall.GSP.QuantumRAC.quantum_uniform_image_access",
+        "Nightfall.GSP.QuantumRAC.quantum_product_plant_access",
+        "Nightfall.GSP.QuantumRAC.localMeasurement_born"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "5-1",
+      "title": "Persistent unbounded architecture overhead",
+      "location": "theorem 5.1, line 325, thm:fan",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.star_minima_51",
+        "Nightfall.GSP.Examples.star_wyner_uniform",
+        "Nightfall.GSP.Examples.uniform_invariant_of_bijective",
+        "Nightfall.GSP.Examples.star_exact_edge_width",
+        "Nightfall.GSP.Examples.star_edge_attainment"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "5-2",
+      "title": "Unbounded recurrent closure cost",
+      "location": "theorem 5.2, line 355, thm:cancel",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.cancel_minima_52",
+        "Nightfall.GSP.Examples.cancel_wyner_uniform",
+        "Nightfall.GSP.Examples.uniform_invariant_of_bijective",
+        "Nightfall.GSP.Examples.injective_edge_width",
+        "Nightfall.GSP.Examples.cancellation_characteristic_period_52",
+        "Nightfall.GSP.Examples.cancellation_exact_edge_width",
+        "Nightfall.GSP.Examples.cancellation_edge_attainment"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "5-3",
+      "title": "Proper compression with unbounded homomorphic overhead",
+      "location": "corollary 5.3, line 365, cor:proper",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.lifted_cancellation_53",
+        "Nightfall.GSP.Manuscript.lifted_record_minima_53"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "5-4",
+      "title": "Sharp block-error branch-memory obstruction",
+      "location": "proposition 5.4, line 372, prop:approx",
+      "declarations": [
+        "Nightfall.GSP.StarPrediction.success_split",
+        "Nightfall.GSP.StarPrediction.context_bound",
+        "Nightfall.GSP.StarPrediction.branch_bound",
+        "Nightfall.GSP.StarPrediction.randomized_branch_bound",
+        "Nightfall.GSP.StarPrediction.binary_star_budget",
+        "Nightfall.GSP.StarPrediction.prefix_context_count",
+        "Nightfall.GSP.StarPrediction.prefix_attainment",
+        "Nightfall.GSP.StarPrediction.success_relabel",
+        "Nightfall.GSP.StarPrediction.binary_prefix_exact",
+        "Nightfall.GSP.StarPrediction.hamming_prefix_attainment_55"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "5-5",
+      "title": "Hamming prediction bounds",
+      "location": "proposition 5.5, line 380, prop:hamming",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.hamming_converse_55",
+        "Nightfall.GSP.StarPrediction.hamming_prefix_attainment_55"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "6-1",
+      "title": "Minimum finite stochastic product quotient",
+      "location": "theorem 6.1, line 390, thm:stochastic",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.stochastic_minimum_61"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "6-2",
+      "title": "Noise does not eliminate exact closure",
+      "location": "corollary 6.2, line 397, cor:noise",
+      "declarations": [
+        "Nightfall.GSP.NoisyHistory.flat_cancel_bijective",
+        "Nightfall.GSP.NoisyHistory.noisy_full_support",
+        "Nightfall.GSP.NoisyHistory.noisy_column_total",
+        "Nightfall.GSP.NoisyHistory.noisy_uniform_invariant",
+        "Nightfall.GSP.NoisyHistory.central_kernel_push",
+        "Nightfall.GSP.NoisyHistory.weak_central_push",
+        "Nightfall.GSP.NoisyHistory.central_words",
+        "Nightfall.GSP.NoisyHistory.weak_words",
+        "Nightfall.GSP.NoisyHistory.central_surjective",
+        "Nightfall.GSP.NoisyHistory.record_law_iff",
+        "Nightfall.GSP.NoisyHistory.noisy_central_minimum",
+        "Nightfall.GSP.NoisyHistory.noisy_weak_minimum"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "6-3",
+      "title": "Approximate one-step closure obstruction",
+      "location": "proposition 6.3, line 406, prop:approxclosure",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.noisy_closure_63",
+        "Nightfall.GSP.Manuscript.noisy_closure_attainment_63"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "6-4",
+      "title": "Quantum memory dimension for exact product encoding",
+      "location": "theorem 6.4, line 420, thm:qmem",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.quantum_strong_64_claim",
+        "Nightfall.GSP.Manuscript.strong_basis_attainment_64",
+        "Nightfall.GSP.Manuscript.product_basis_claim"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "6-5",
+      "title": "Quantum memory for exact record reproduction",
+      "location": "corollary 6.5, line 428, cor:qweak",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.quantum_weak_65_claim",
+        "Nightfall.GSP.Manuscript.weak_basis_attainment_65",
+        "Nightfall.GSP.Manuscript.product_basis_claim"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "7-1",
+      "title": "Nonuniform independent-input information identity",
+      "location": "proposition 7.1, line 445, prop:entropy",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.nonuniform_information_71_claim"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "7-2",
+      "title": "Rectangle criterion for the information identity",
+      "location": "theorem 7.2, line 464, thm:rect",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.rectangle_72",
+        "Nightfall.GSP.Information.wyner_common_split",
+        "Nightfall.GSP.Information.conditional_wyner_common_split",
+        "Nightfall.GSP.Information.predictive_arbitrary_prior_split"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "7-3",
+      "title": "Vanishing common information and unbounded nonlinear overhead",
+      "location": "proposition 7.3, line 482, prop:rectgap",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.nonlinear_memory_73",
+        "Nightfall.GSP.NonlinearFiber.compressed_zero_fiber",
+        "Nightfall.GSP.NonlinearFiber.nonlinear_pair_wyner_73",
+        "Nightfall.GSP.NonlinearFiber.nonlinear_pair_conditional_entropy_73",
+        "Nightfall.GSP.FixedCoordinate.wyner_fixed_eq",
+        "Nightfall.GSP.NonlinearFull.nonlinear_full_73",
+        "Nightfall.GSP.NonlinearFull.nonlinear_entropy_limits"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "8-1",
+      "title": "Embedded digital realization",
+      "location": "corollary 8.1, line 507, thm:embeddedsimulation",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.embedded_realization_81"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "8-2",
+      "title": "Reversible cancellation and exact interface-dependent memory",
+      "location": "proposition 8.2, line 536, prop:embeddedworlds",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.reversible_interfaces_82",
+        "Nightfall.GSP.Activation.restricted_central_minimum",
+        "Nightfall.GSP.Activation.broken_central_minimum",
+        "Nightfall.GSP.Activation.full_central_minimum",
+        "Nightfall.GSP.Activation.restricted_central_attains",
+        "Nightfall.GSP.Activation.broken_central_attains",
+        "Nightfall.GSP.Activation.broken_product_minimum",
+        "Nightfall.GSP.Activation.restricted_strong_minimum",
+        "Nightfall.GSP.Activation.restricted_wyner_82",
+        "Nightfall.GSP.Activation.broken_wyner_82",
+        "Nightfall.GSP.Activation.interface_information_82"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "8-3",
+      "title": "Exact single-trajectory information activation",
+      "location": "theorem 8.3, line 569, thm:trajectory",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.cyclic_transcript_83",
+        "Nightfall.GSP.Manuscript.single_trajectory_83",
+        "Nightfall.GSP.Activation.arbitrary_seed_finite_table",
+        "Nightfall.GSP.Activation.finite_table_seed_average"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    },
+    {
+      "id": "8-4",
+      "title": "Sharp full-state activation on one trajectory",
+      "location": "theorem 8.4, line 601, thm:fullactivation",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.full_trajectory_84",
+        "Nightfall.GSP.Activation.arbitrary_seed_finite_table",
+        "Nightfall.GSP.Activation.finite_table_seed_average"
+      ],
+      "status": "author-side mapped; independent manuscript correspondence review outstanding"
+    }
+  ],
+  "unnumbered_obligations": [
+    {
+      "id": "U-2-1",
+      "location": "§2.1 adaptive instrument quotient",
+      "declarations": [
+        "Nightfall.GSP.Instrument.exact_instrument_claim"
+      ],
+      "status": "author-side mapped; review outstanding"
+    },
+    {
+      "id": "U-3-2",
+      "location": "§3.2 centralized minimum and inclusion",
+      "declarations": [
+        "Nightfall.GSP.Manuscript.three_tier_memory_36_claim",
+        "Nightfall.GSP.Manuscript.local_minimum_31_claim"
+      ],
+      "status": "author-side mapped; review outstanding"
+    },
+    {
+      "id": "U-5-1",
+      "location": "§5.1 endogenous feedback ring",
+      "declarations": [
+        "Nightfall.GSP.RingExample.ring_trace_iff",
+        "Nightfall.GSP.RingExample.ring_central_lower",
+        "Nightfall.GSP.RingExample.ring_local_lower",
+        "Nightfall.GSP.RingExample.ring_strong_lower",
+        "Nightfall.GSP.RingExample.ring_edge_lower",
+        "Nightfall.GSP.RingExample.ring_cardinality_saving"
+      ],
+      "status": "author-side mapped; review outstanding"
+    },
+    {
+      "id": "U-7",
+      "location": "§7 conditional coset decomposition and quantum predictive operator span",
+      "declarations": [
+        "Nightfall.GSP.Information.wyner_common_split",
+        "Nightfall.GSP.Information.conditional_wyner_common_split",
+        "Nightfall.GSP.Information.predictive_arbitrary_prior_split",
+        "Nightfall.GSP.QuantumPredictive.actual_word_expectation",
+        "Nightfall.GSP.QuantumPredictive.quantum_predictive_span_iff",
+        "Nightfall.GSP.QuantumPredictive.effects_positive"
+      ],
+      "status": "author-side mapped; review outstanding"
+    },
+    {
+      "id": "U-8-3",
+      "location": "§8.3 transcript TV coupling bound",
+      "declarations": [
+        "Nightfall.GSP.Instrument.adaptive_tv_claim"
+      ],
+      "status": "author-side mapped; review outstanding"
+    }
+  ],
+  "definitions": [
+    {
+      "id": "2-1",
+      "location": "line 86",
+      "title": "Exact product self-projection",
+      "review_status": "check against strong encoder model / three-tier overhead definition"
+    },
+    {
+      "id": "3-3",
+      "location": "line 133",
+      "title": "Homomorphic overhead",
+      "review_status": "check against strong encoder model / three-tier overhead definition"
+    }
+  ],
+  "known_limits": [
+    "No independent reviewer has signed manuscript-to-Lean equivalence.",
+    "Kernel replay covers the exact typed declarations in the selected unit, not natural-language correspondence automatically.",
+    "Review the side-information and singleton specializations of 4.4, lift information cost and ratio of 5.3, graph-specific operational hypotheses, and unnumbered explanatory claims before final promotion."
+  ]
+}
