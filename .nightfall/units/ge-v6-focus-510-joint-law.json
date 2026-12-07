@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-510-joint-law",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEMixDecodedJointLaw"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Mix.read_mask_exact",
+    "Nightfall.GEv6.Mix.masked_read_piece_mass",
+    "Nightfall.GEv6.Mix.actual_decoded_joint_factorization"
+  ]
+}
