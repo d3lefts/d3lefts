@@ -24,18 +24,18 @@ theorem full_sign_readout_admits_cost (law : (ι → Bool) → ℝ) (η : ℝ)
   change (∑ z, law z * (g z - g z)^2) ≤ η
   simp [hη]
 
-def exactSignCost₁ (law : (ι → Bool) → ℝ) (η : ℝ) (hη : 0 ≤ η) : ℕ := by
+def exactSignCost1 (law : (ι → Bool) → ℝ) (η : ℝ) (hη : 0 ≤ η) : ℕ := by
   classical
   exact Nat.find ⟨Fintype.card ι, full_sign_readout_admits_cost law η hη⟩
 
-theorem exactSignCost₁_admissible (law : (ι → Bool) → ℝ) (η : ℝ) (hη : 0 ≤ η) :
-    oneQuerySignRiskAt law η (exactSignCost₁ law η hη) := by
+theorem exactSignCost1_admissible (law : (ι → Bool) → ℝ) (η : ℝ) (hη : 0 ≤ η) :
+    oneQuerySignRiskAt law η (exactSignCost1 law η hη) := by
   classical
   exact Nat.find_spec ⟨Fintype.card ι, full_sign_readout_admits_cost law η hη⟩
 
-theorem exactSignCost₁_minimal (law : (ι → Bool) → ℝ) (η : ℝ) (hη : 0 ≤ η)
+theorem exactSignCost1_minimal (law : (ι → Bool) → ℝ) (η : ℝ) (hη : 0 ≤ η)
     (q : ℕ) (hq : oneQuerySignRiskAt law η q) :
-    exactSignCost₁ law η hη ≤ q := by
+    exactSignCost1 law η hη ≤ q := by
   classical
   exact Nat.find_min' ⟨Fintype.card ι, full_sign_readout_admits_cost law η hη⟩ hq
 
@@ -52,13 +52,13 @@ theorem actual_coset_sign_reduction_minimal (ℓ : ι → V) (pw : ι → ℝ)
       ∀ (Kh : ι → ι → ℂ), IsEffect Kh →
       ∀ (p : W → ℝ), (∀ w, 0 ≤ p w) → ∑ w, p w = 1 →
       ∀ (σ : W → ι → ℝ), (∀ w a, σ w a * σ w a = 1) →
-      ∃ r : ReadTree ι Bool, Fits (S.card + 2 * exactSignCost₁ (decodedSignLaw ℓ S p σ) η' hη') r ∧
+      ∃ r : ReadTree ι Bool, Fits (S.card + 2 * exactSignCost1 (decodedSignLaw ℓ S p σ) η' hη') r ∧
         mse ℓ pw Kh p σ
           (fun w s => evaluateSignTree (fun i => decide (coord ℓ (σ w) s i = 1)) r) ≤ η + η' := by
   obtain ⟨S, hi, hrank, hlog, h⟩ := actual_coset_sign_reduction (W := W) ℓ pw hpw hpw1 R hR η η' hη
   refine ⟨S, hi, hrank, hlog, ?_⟩
   intro Kh hKh p hp hp1 σ hσ
-  exact h Kh hKh p hp hp1 σ hσ _ (exactSignCost₁_admissible _ η' hη')
+  exact h Kh hKh p hp hp1 σ hσ _ (exactSignCost1_admissible _ η' hη')
 
 end
 end Nightfall.GEv6.Mix
