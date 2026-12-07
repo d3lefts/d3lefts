@@ -528,3 +528,7 @@ The [full §5.8 source-only receipt](https://github.com/d3lefts/d3lefts/actions/
 ### §7.2 common-label entropy drift
 
 The [fresh source-only receipt](https://github.com/d3lefts/d3lefts/actions/runs/47742169546/artifacts/16026800878) at `04a189aaa9d51dc76aca374977d15fc276ce6603` checks both conditional-fiber entropy identities and the joint-law entropy drift, including zero-mass fibers. The exact replayed source is included in the aggregate manifest. The posterior adapter and remaining §7.2 clauses are still open; the manuscript count stays **34/42**.
+
+### §7.2 Bayesian readout correspondence
+
+The [fresh source-only receipt](https://github.com/d3lefts/d3lefts/actions/runs/47754561241/artifacts/16030919440) at `0fe2a7367cd477b38e1049c2104e0717f95b478c` verifies that the common-label joint law has exactly the original read law as its output marginal, that its conditional marginals are the actual Bayesian posterior label and coarsened read rows, and that the entropy loss equals read information for normalized generator rows. The exact source was added to the aggregate. The active-row extension, within-component drift and other §7.2 clauses are tracked separately; **34/42 exact sign-offs**.
