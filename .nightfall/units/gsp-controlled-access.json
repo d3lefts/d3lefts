@@ -1,0 +1,20 @@
+{
+  "id": "gsp-controlled-access",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPControlledAccess"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Predictive.designated_exists",
+    "Nightfall.GSP.Predictive.designated_local_output",
+    "Nightfall.GSP.Predictive.designated_central_output",
+    "Nightfall.GSP.Predictive.controlled_classical_local",
+    "Nightfall.GSP.Predictive.controlled_classical_central",
+    "Nightfall.GSP.Predictive.controlled_quantum_local",
+    "Nightfall.GSP.Predictive.controlled_quantum_central"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
