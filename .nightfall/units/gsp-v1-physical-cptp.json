@@ -2,10 +2,11 @@
   "id": "gsp-v1-physical-cptp",
   "directory": "research/nightfall/2026-12-06-global-self-projection",
   "modules": [
-    "GSPPhysicalCPTP"
+    "GSPPhysicalTensor"
   ],
   "declarations": [
     "Nightfall.GSP.Manuscript.MatrixBridge.psd_column_reconstruction",
-    "Nightfall.GSP.Manuscript.MatrixBridge.matrix_cptp_has_kraus"
+    "Nightfall.GSP.Manuscript.MatrixBridge.matrix_cptp_has_kraus",
+    "Nightfall.GSP.Manuscript.MatrixBridge.tensor_ensemble_matrix"
   ]
 }

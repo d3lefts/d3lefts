@@ -2,7 +2,7 @@ import GSPManuscriptQuantumEndpoints
 import QICLean.Channel.KrausMap.KrausCPTP
 
 namespace Nightfall.GSP.Manuscript.MatrixBridge
-open scoped BigOperators InnerProductSpace Matrix
+open scoped BigOperators InnerProductSpace Matrix ComplexOrder MatrixOrder
 open Matrix Nightfall.GSP.Quantum
 
 noncomputable section
@@ -57,10 +57,21 @@ def fromMatrices {E : Type} [Fintype E] (A : E → Matrix V U ℂ)
     congr 1
     apply PiLp.ext
     intro i
-    first | change (∑ e, ((A e)ᴴ * A e) *ᵥ (fun j => y j)) i = y i
-          | simp only [Matrix.toEuclideanLin_apply, PiLp.sum_apply, WithLp.ofLp_toLp]
-    change (∑ e, ((A e)ᴴ * A e) *ᵥ (fun j => y j)) i = y i
-    rw [← Matrix.sum_mulVec, hA, Matrix.one_mulVec]
+    let B := fun e => (A e)ᴴ * A e
+    have haux (s : Finset E) :
+        (∑ e ∈ s, Matrix.toEuclideanLin (B e) y) i =
+          ∑ e ∈ s, (B e *ᵥ (fun j => y j)) i := by
+      classical
+      induction s using Finset.induction_on with
+      | empty => simp
+      | @insert a s ha ih =>
+        rw [Finset.sum_insert ha,Finset.sum_insert ha]
+        change (B a *ᵥ (fun j => y j)) i +
+          (∑ e ∈ s, Matrix.toEuclideanLin (B e) y) i = _
+        rw [ih]
+    rw [haux,← Finset.sum_apply,← Matrix.sum_mulVec]
+    change ((∑ e, (A e)ᴴ * A e) *ᵥ (fun j => y j)) i = y i
+    rw [hA,Matrix.one_mulVec]
 
 theorem matrix_cptp_has_kraus (T : Matrix U U ℂ →ₗ[ℂ] Matrix V V ℂ)
     (hT : IsKrausCPTP T) :
