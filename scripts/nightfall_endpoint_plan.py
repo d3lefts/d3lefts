@@ -3,9 +3,11 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 
 from nightfall_e2e import validate, validate_coverage, strict_unit
+from nightfall_repair_contract import canonical_bytes, snapshot
 
 def focused_unit(contract, ids):
     obligations = validate_coverage(contract, contract)
@@ -72,7 +74,7 @@ def inside(root, name):
         raise ValueError("use a repository-relative path")
     return p
 
-def select(root, requested_unit="", requested_inventory="", requested_ids="", requested_mode=""):
+def select_with_context(root, requested_unit="", requested_inventory="", requested_ids="", requested_mode=""):
     root = root.resolve()
     selector = json.loads((root / ".nightfall/certify.json").read_text())
     if requested_unit and (requested_inventory or requested_ids):
@@ -90,30 +92,66 @@ def select(root, requested_unit="", requested_inventory="", requested_ids="", re
     if ("unit" in selector) == ("inventory" in selector):
         raise ValueError("selector must name exactly one unit or inventory")
     if "inventory" in selector:
-        contract = json.loads(inside(root, selector["inventory"]).read_text())
+        selected = inside(root, selector["inventory"])
+        raw = selected.read_bytes()
+        contract = json.loads(raw)
         ids = selector.get("obligations", [])
         if not isinstance(ids, list) or not all(isinstance(i,str) and i for i in ids):
             raise ValueError("obligations must be a list of nonempty IDs")
         unit = focused_unit(contract, ids)
         scope = "focused" if ids else "full typed inventory"
+        context = {"manuscript_boundary": snapshot(
+            contract, (root / "docs/lean-compiler-lock.json").read_bytes()),
+            "obligations": sorted(ids or [o["id"] for o in contract["obligations"]])}
     else:
-        unit = json.loads(inside(root, selector["unit"]).read_text())
+        selected = inside(root, selector["unit"])
+        raw = selected.read_bytes()
+        unit = json.loads(raw)
         scope = "named endpoints"
+        context = {}
+    context.update(scope=scope, manifest_path=selected.relative_to(root).as_posix(),
+                   manifest_sha256=hashlib.sha256(raw).hexdigest())
     validate({"schema":"nightfall-e2e/v1", "manuscript":"source replay", "units":[unit]})
     if "modules" not in unit or len(set(unit["declarations"])) != len(unit["declarations"]):
         raise ValueError("require source-only unit with unique endpoints")
     project = inside(root, unit["directory"] + "/project")
     if not project.is_dir():
         raise ValueError("missing project")
-    return unit, mode, scope
+    return unit, mode, scope, context
+
+
+def select(root, requested_unit="", requested_inventory="", requested_ids="", requested_mode=""):
+    return select_with_context(root, requested_unit, requested_inventory, requested_ids, requested_mode)[:3]
+
+
+def workflow_selection(outfile):
+    unit, mode, scope, context = select_with_context(
+        Path.cwd(), *(os.environ.get(k, "") for k in
+          ("REQUESTED_UNIT", "REQUESTED_INVENTORY", "REQUESTED_IDS", "REQUESTED_MODE")))
+    payload = canonical_bytes({"unit": unit, "mode": mode, "context": context})
+    outfile.write_bytes(payload)
+    digest = hashlib.sha256(payload).hexdigest()
+    expected = os.environ.get("EXPECTED_SELECTION_SHA256", "")
+    if expected and expected != digest:
+        raise ValueError("receipt selection differs from diagnostic selection")
+    with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+        print("selection_sha256=" + digest, file=f)
+        print("mode=" + mode, file=f)
+        print("scope=" + scope, file=f)
+    print("Selected " + scope + "; mode=" + mode)
+
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--inventory", type=Path)
     p.add_argument("--ids", nargs="*", default=[])
     p.add_argument("--backlog", type=Path)
+    p.add_argument("--workflow-selection", type=Path)
     a = p.parse_args()
-    if bool(a.inventory) == bool(a.backlog):
-        p.error("provide exactly one of --inventory and --backlog")
+    if sum(bool(v) for v in (a.inventory, a.backlog, a.workflow_selection)) != 1:
+        p.error("provide exactly one input mode")
+    if a.workflow_selection:
+        workflow_selection(a.workflow_selection)
+        raise SystemExit(0)
     doc = json.loads((a.inventory or a.backlog).read_text())
     print(json.dumps(focused_unit(doc, a.ids) if a.inventory else backlog(doc), indent=2))

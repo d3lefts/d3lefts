@@ -36,6 +36,8 @@ def path(value):
 def statement_identity(unit):
     """Digest the reviewed proposition map, not only endpoint names."""
     fields = {k: unit[k] for k in ("statement_module", "statement_sha256", "statement_types")}
+    if "statement_sources" in unit:
+        fields["statement_sources"] = unit["statement_sources"]
     return hashlib.sha256(json.dumps(fields, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
@@ -77,6 +79,8 @@ def validate(doc):
             if not all(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*", n) for n in u["declarations"]):
                 raise ValueError("source-only runner requires plain declaration names")
         statement_keys = {"statement_module", "statement_sha256", "statement_types"}
+        if "statement_sources" in u and not statement_keys <= u.keys():
+            raise ValueError("model source lock requires a frozen typed statement")
         if statement_keys & u.keys():
             if not statement_keys <= u.keys() or "modules" not in u:
                 raise ValueError("incomplete frozen statement specification")
@@ -90,6 +94,16 @@ def validate(doc):
                 for n in types.values()
             ):
                 raise ValueError("every endpoint requires its frozen proposition name")
+            if "statement_sources" in u:
+                sources = u["statement_sources"]
+                if not isinstance(sources, dict) or not sources or (
+                    sources.get(u["statement_module"]) != u["statement_sha256"]
+                ) or not all(isinstance(m, str) and re.fullmatch(
+                    r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*", m)
+                    and isinstance(d, str) and SHA256.fullmatch(d)
+                    for m, d in sources.items()
+                ):
+                    raise ValueError("invalid frozen statement source closure lock")
         if u.get("receipt_only") and not u.get("legacy"):
             raise ValueError("receipt-only unit requires legacy references")
         for old in u.get("legacy", []):
