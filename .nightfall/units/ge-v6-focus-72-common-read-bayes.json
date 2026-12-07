@@ -1,0 +1,15 @@
+{
+  "id": "ge-v6-focus-72-common-read-bayes",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GECommonReadBayes"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.commonReadJoint_nonnegative",
+    "Nightfall.GEv6.commonReadJoint_fst",
+    "Nightfall.GEv6.commonReadJoint_snd",
+    "Nightfall.GEv6.commonReadJoint_conditional_snd",
+    "Nightfall.GEv6.commonReadJoint_conditional_fst",
+    "Nightfall.GEv6.actual_common_read_entropy_drift"
+  ]
+}
