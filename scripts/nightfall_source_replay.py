@@ -460,6 +460,21 @@ def trusted_prior_objects(root, destination, run_id):
                                  "artifact_id": artifact["id"], "artifact_digest": artifact["digest"]}
 
 
+def prior_rebuild_modules(unit, statement_sources, prior_commit, current_commit):
+    """Across commits, re-elaborate the actual current statement model.
+
+    Reused terms certify the resulting exact theorem types, not a fresh
+    elaboration of the unchanged proof source. Named-only receipts cannot
+    cross this boundary. Dynamic elaboration inputs are not inferred from
+    source hashes alone.
+    """
+    if prior_commit == current_commit:
+        return set()
+    if "statement_sources" not in unit or not statement_sources or statement_sources != unit["statement_sources"]:
+        raise ValueError("cross-commit proof-object reuse requires a frozen typed statement model")
+    return set(statement_sources)
+
+
 def replay(unit, evidence, workspace, root, selection=None, shard=None, shard_dir=None, lanes=8,
            reuse_run=None, export_dir=None):
     validate({"schema": "nightfall-e2e/v1", "manuscript": "source replay", "units": [unit]})
@@ -556,9 +571,12 @@ def replay(unit, evidence, workspace, root, selection=None, shard=None, shard_di
         plan = shard_plan(modules, edges, lanes) if shard is not None or shard_dir is not None else None
         candidates = []
         prior_provenance = None
+        rebuild_model = set()
         if reuse_run is not None:
             base = tmp / "prior-objects"
             records, prior_provenance = trusted_prior_objects(root, base, reuse_run)
+            rebuild_model = prior_rebuild_modules(unit, statement_sources, prior_provenance["commit"], head)
+            prior_provenance["fresh_statement_model_modules"] = sorted(rebuild_model)
             candidates.append((base, records))
             (evidence / "prior-object-provenance.json").write_bytes(canonical_bytes(prior_provenance) + b"\n")
         if shard_dir is not None:
@@ -595,7 +613,7 @@ def replay(unit, evidence, workspace, root, selection=None, shard=None, shard_di
             target.parent.mkdir(parents=True, exist_ok=True)
             source.write_bytes(source_bytes[module])
             dependencies = {d: identities[d] for d in edges[module] if d in keys}
-            restored = restore_shard_object(target, module, keys[module], dependencies, candidates)
+            restored = module not in rebuild_model and restore_shard_object(target, module, keys[module], dependencies, candidates)
             if not restored:
                 run(module + "-compile", ["lean", "-o", str(target), str(source)])
             else:
