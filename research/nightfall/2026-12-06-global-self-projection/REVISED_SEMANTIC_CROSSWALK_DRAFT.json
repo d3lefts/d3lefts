@@ -482,13 +482,12 @@
       "id": "digital-arithmetic",
       "location": "§8.1 Corollary 8.1 proof, direct reduced field-operation circuit",
       "declarations": [
-        "Nightfall.GSP.Arithmetic.block_affine_bound",
-        "Nightfall.GSP.Arithmetic.weak_update_arithmetic"
+        "Nightfall.GSP.Arithmetic.reduced_budget_81"
       ],
-      "coverage": "new proof in progress; must bind to coordinates and actual reduced update"
+      "coverage": "printed field-operation bound linked to actual minimal weak labels and their record-preserving reduced update; typed replay required"
     }
   ],
-  "statement_model_closure_size": 160,
+  "statement_model_closure_size": 163,
   "status": "not publication approval; no full semantic sign-off",
   "review_targets": [
     "Verify arbitrary product quantum representations induce the exact common-channel and product-preparation premises of the operational endpoints.",

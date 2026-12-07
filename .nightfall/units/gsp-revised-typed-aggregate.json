@@ -160,10 +160,11 @@
     "Nightfall.GSP.RevisedCoding.binary_field_width",
     "Nightfall.GSP.RevisedBridge.predictive_prefix_rate",
     "Nightfall.GSP.RevisedBridge.normalized_tensor_marginal",
-    "Nightfall.GSP.RevisedBridge.seeded_static_transcripts"
+    "Nightfall.GSP.RevisedBridge.seeded_static_transcripts",
+    "Nightfall.GSP.Arithmetic.reduced_budget_81"
   ],
-  "statement_module": "GSPRevisedFrozenStatements",
-  "statement_sha256": "dedf19361cb93ba5e09bf9dc3a0fb4c1d2340e810cf8801d53505ca1f5f24445",
+  "statement_module": "GSPRevisedE2EStatements",
+  "statement_sha256": "866e85927f49b954f3dcfaf187708abd94953bfb8432da2af805afd8c0e5b9fc",
   "statement_types": {
     "Nightfall.GSP.Manuscript.random_initialization_35": "Nightfall.GSP.Manuscript.RandomInitialization35",
     "Nightfall.GSP.Manuscript.noisy_closure_63": "Nightfall.GSP.Manuscript.NoisyClosure63",
@@ -320,7 +321,8 @@
     "Nightfall.GSP.RevisedCoding.binary_field_width": "Nightfall.GSP.RevisedCoding.Frozen_binary_field_width",
     "Nightfall.GSP.RevisedBridge.predictive_prefix_rate": "Nightfall.GSP.RevisedBridge.Frozen_predictive_prefix_rate",
     "Nightfall.GSP.RevisedBridge.normalized_tensor_marginal": "Nightfall.GSP.RevisedBridge.Frozen_normalized_tensor_marginal",
-    "Nightfall.GSP.RevisedBridge.seeded_static_transcripts": "Nightfall.GSP.RevisedBridge.Frozen_seeded_static_transcripts"
+    "Nightfall.GSP.RevisedBridge.seeded_static_transcripts": "Nightfall.GSP.RevisedBridge.Frozen_seeded_static_transcripts",
+    "Nightfall.GSP.Arithmetic.reduced_budget_81": "Nightfall.GSP.Arithmetic.ReducedBudget81"
   },
   "inputs": [
     "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
@@ -534,6 +536,9 @@
     "QICLean.Analysis.Subspace.ViableSubspace": "1a5fdd4427c516a588932ffa935c63ddcdef7a48b2687a6c17f12aa8a35ac2eb",
     "QICLean.Analysis.Resolvent.FunctionalCalculus": "3161411e5861df729af4c311ebbff8294b16ae1ce7e44a02db66a7625d1b4222",
     "QICLean.Analysis.Calculus.LiebScalarIntegral": "88c9fc049e4894036782da1baf1349d4b31d1db5ce5df9a7ddb930a1fd2ee850",
-    "QICLean.Analysis.Order.SuperoperatorResolvent": "dd3d0ce9e066f26b561738392492d8069a2fe1e937e2e2a60773f083166ba7fa"
+    "QICLean.Analysis.Order.SuperoperatorResolvent": "dd3d0ce9e066f26b561738392492d8069a2fe1e937e2e2a60773f083166ba7fa",
+    "GSPArithmeticBudget": "e3521bc558b09c82a8f509f42a80316deea353f0c095cf249f7eeda34b97c339",
+    "GSPArithmeticFrozen": "aea315964950b72db7392823f1c96b440af23d4d18513da51a9ca71fe637b91c",
+    "GSPRevisedE2EStatements": "866e85927f49b954f3dcfaf187708abd94953bfb8432da2af805afd8c0e5b9fc"
   }
 }
