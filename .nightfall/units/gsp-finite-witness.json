@@ -1,0 +1,15 @@
+{
+  "id": "gsp-finite-witness",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPFiniteWitness"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Predictive.short_at_dimension",
+    "Nightfall.GSP.Predictive.finite_experiment_basis"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
