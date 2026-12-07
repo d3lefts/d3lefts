@@ -1,0 +1,15 @@
+{
+  "id": "ge-v6-focus-59-scheduler",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEMixIndependentScheduler"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Mix.character_mean_delta",
+    "Nightfall.GEv6.Mix.uniform_piece_read",
+    "Nightfall.GEv6.Mix.stage1_read_independent",
+    "Nightfall.GEv6.Mix.stage1_with_independent_labels",
+    "Nightfall.GEv6.Mix.independent_labels_have_nonzero_sum",
+    "Nightfall.GEv6.Mix.stage1_actual_transcript_law"
+  ]
+}
