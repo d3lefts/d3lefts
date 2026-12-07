@@ -1,0 +1,13 @@
+{
+  "id": "ge-v6-focus-510-cost1",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEMixMinimalSignCost"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Mix.full_sign_readout_admits_cost",
+    "Nightfall.GEv6.Mix.exactSignCost₁_admissible",
+    "Nightfall.GEv6.Mix.exactSignCost₁_minimal",
+    "Nightfall.GEv6.Mix.actual_coset_sign_reduction_minimal"
+  ]
+}
