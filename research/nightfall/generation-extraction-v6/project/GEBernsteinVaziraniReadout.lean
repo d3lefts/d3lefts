@@ -65,7 +65,9 @@ theorem walsh_acceptance_is_exact_bit (accepts : AddChar V ℂ → Bool) (s : Ad
   have hN : 0 < N := by dsimp [N]; positivity
   have hD : Real.sqrt N ≠ 0 := (Real.sqrt_pos.mpr hN).ne'
   have hv : acceptance bvUniformWeight K s = (qform K (bvPreparedInput s)).re := by
-    unfold acceptance centeredAcceptance
+    change centeredAcceptance bvUniformWeight K s =
+      (qform K (fun a : V => ((sign s a / Real.sqrt (Fintype.card V : ℝ) : ℝ) : ℂ))).re
+    unfold centeredAcceptance
     rw [Mix.qform_real]
     apply Finset.sum_congr rfl; intro a _
     apply Finset.sum_congr rfl; intro b _
