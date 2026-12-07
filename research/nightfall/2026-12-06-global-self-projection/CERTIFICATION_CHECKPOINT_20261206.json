@@ -4,7 +4,7 @@
     "commit": "08595f778f90b753d4bef561e6f18cec3be40d17",
     "sha256": "f375d2dfe601cdf5b10bcc4bf9d550c044faa933e3107e9f77bb72223802d85c"
   },
-  "status": "partial certification; exact manuscript-clause equivalence and independent review not complete",
+  "status": "Repaired signature audit; comprehensive manuscript certification not yet signed off. See latest observations.",
   "integrated": {
     "verified": {
       "commit": "ce8e9efa9042efc476238c388916c16f71d0ecdf",
@@ -142,5 +142,146 @@
       }
     },
     "remaining_gate": "No full frozen manuscript-to-proposition equivalence audit or independent review completed. Outstanding literal scope includes nonlinear full-law and asymptotics, exact concrete edge specializations, operational quantum-model bridge, unnumbered static coding/marginal examples and digital circuit correspondence. Do not infer completeness from endpoint counts. No manuscript edit or publication."
+  },
+  "followup_boundary_repair": {
+    "original_failure": {
+      "run": 47731057162,
+      "reason": "Four frozen signature mismatches: two unused finite dimensionality instance arguments on isolation lemmas; two unused Fintype instances on edge attainment lemmas."
+    },
+    "fix": {
+      "commit": "60e7a7d126e159b99b67ddcfd24113e4d3cf1ade",
+      "run": 47733815970,
+      "propositions": 138,
+      "statement_sha256": "14ebe70d078685d6b7936a6a3bf3919d28c1ab84010fc8fe5777d90fa5a097da",
+      "note": "Removed unused proof-side assumptions; preserved frozen proposition types, integrated prior ledgers and lifted information; diagnostics and frozen statement audit passed."
+    },
+    "comprehensive": {
+      "branch": "cert/gsp-comprehensive-manuscript-replay",
+      "commit": "cb7f959c8bf5df5459cb6deb5c45ce9615c32284",
+      "run": 47735574146,
+      "propositions": 148,
+      "statement_sha256": "9728a4f75a4609d34b85683bfbfbe4f8ec91396d568d46912edae19853489047",
+      "note": "Includes all 138 plus 4 digital, 4 binary linear code and 2 tensor code declarations; corresponding coverage map amended."
+    },
+    "observations": [
+      {
+        "run": 47730496501,
+        "jobs": [
+          {
+            "name": "diagnostics",
+            "status": "completed",
+            "conclusion": "success",
+            "job": 146338522785
+          },
+          {
+            "name": "receipt",
+            "status": "completed",
+            "conclusion": "success",
+            "job": 146340092422
+          }
+        ]
+      },
+      {
+        "run": 47733815970,
+        "jobs": [
+          {
+            "name": "diagnostics",
+            "status": "completed",
+            "conclusion": "success",
+            "job": 146350105666
+          },
+          {
+            "name": "receipt",
+            "status": "in_progress",
+            "conclusion": null,
+            "job": 146350833036
+          }
+        ]
+      },
+      {
+        "run": 47733472073,
+        "jobs": [
+          {
+            "name": "diagnostics",
+            "status": "completed",
+            "conclusion": "success",
+            "job": 146347961592
+          },
+          {
+            "name": "receipt",
+            "status": "completed",
+            "conclusion": "success",
+            "job": 146348613092
+          }
+        ]
+      },
+      {
+        "run": 47734208105,
+        "jobs": [
+          {
+            "name": "diagnostics",
+            "status": "completed",
+            "conclusion": "success",
+            "job": 146350332370
+          },
+          {
+            "name": "receipt",
+            "status": "completed",
+            "conclusion": "success",
+            "job": 146350970921
+          }
+        ]
+      },
+      {
+        "run": 47734920027,
+        "jobs": [
+          {
+            "name": "diagnostics",
+            "status": "completed",
+            "conclusion": "success",
+            "job": 146352603483
+          },
+          {
+            "name": "receipt",
+            "status": "completed",
+            "conclusion": "success",
+            "job": 146353085341
+          }
+        ]
+      },
+      {
+        "run": 47735297164,
+        "jobs": [
+          {
+            "name": "diagnostics",
+            "status": "completed",
+            "conclusion": "success",
+            "job": 146353820593
+          },
+          {
+            "name": "receipt",
+            "status": "in_progress",
+            "conclusion": null,
+            "job": 146354420851
+          }
+        ]
+      },
+      {
+        "run": 47735574146,
+        "jobs": [
+          {
+            "name": "diagnostics",
+            "status": "in_progress",
+            "conclusion": null,
+            "job": 146354699477
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "Independent non-author manuscript correspondence review has not been obtained.",
+      "Remaining scope review: exact quantum operational model correspondence, asymptotic lossless coding interpretation, illustrative complexity counts.",
+      "No manuscript or compiler/verifier pin changes; no publication or main merge."
+    ]
   }
 }
