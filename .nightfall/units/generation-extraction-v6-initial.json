@@ -82,7 +82,11 @@
     "GECylinderJoint",
     "GECylinderRepeatedRead",
     "GECylinderHereditaryCap",
-    "GECylinderNormalization"
+    "GECylinderNormalization",
+    "GETensorRankCountTransport",
+    "GETensorRankImageCount",
+    "GETensorPartitionCard",
+    "GETensorExactTwoBall"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1686,6 +1690,10 @@
     "Nightfall.GEv6.fixed_cylinder_cap_implies_reachable",
     "Nightfall.GEv6.fixed_cylinder_root_mass",
     "Nightfall.GEv6.fixed_cylinder_root_joint",
-    "Nightfall.GEv6.cylinder_normalized_read_info_unique"
+    "Nightfall.GEv6.cylinder_normalized_read_info_unique",
+    "Nightfall.GEv6.TensorAxis.ordered_pairs_by_distance",
+    "Nightfall.GEv6.TensorAxis.rank_two_card_by_images",
+    "Nightfall.GEv6.TensorAxis.two_ball_card_split",
+    "Nightfall.GEv6.TensorAxis.exact_tensor_two_ball"
   ]
 }
