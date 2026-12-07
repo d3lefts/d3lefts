@@ -56,7 +56,7 @@ theorem block_affine_bound : BlockAffineBound := by
   let D := (i : I) × Fin (p i)
   have rows (i : D) := affine_row (a i) (b i) (Finset.univ : Finset D)
   choose c hc he using rows
-  refine ⟨c, he, ?_⟩
+  refine ⟨c, (fun x i => he i x), ?_⟩
   simp only [hc, Finset.card_univ, Finset.sum_const, nsmul_eq_mul]
   rw [Fintype.card_sigma]
   simp only [Fintype.card_fin]

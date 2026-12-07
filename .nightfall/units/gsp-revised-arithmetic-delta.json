@@ -2,9 +2,10 @@
   "id": "gsp-revised-arithmetic-delta",
   "directory": "research/nightfall/2026-12-06-global-self-projection",
   "modules": [
-    "GSPArithmeticBudget"
+    "GSPArithmeticCoordinates"
   ],
   "declarations": [
-    "Nightfall.GSP.Arithmetic.block_affine_bound"
+    "Nightfall.GSP.Arithmetic.block_affine_bound",
+    "Nightfall.GSP.Arithmetic.weak_update_arithmetic"
   ]
 }
