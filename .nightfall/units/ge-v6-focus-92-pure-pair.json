@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-92-pure-pair",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorPairTaxonomy"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.tensor_site_distance_zero",
+    "Nightfall.GEv6.TensorAxis.tensor_coefficient_injective",
+    "Nightfall.GEv6.TensorAxis.tensor_pair_sum_pure_iff_distance_one"
+  ]
+}
