@@ -1,0 +1,10 @@
+{
+  "id": "gsp-v1-binary-plant-minimum",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPBinaryPlantMinimum"
+  ],
+  "declarations": [
+    "Nightfall.GSP.RevisedCoding.binary_plant_minimum_31"
+  ]
+}
