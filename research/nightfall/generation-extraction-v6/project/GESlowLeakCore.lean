@@ -54,9 +54,10 @@ theorem slow_leak_certificate_comparison (A P J γ ρ cert info : ℝ)
   have hm := mul_le_mul_of_nonneg_left hγ hP
   calc
     cert ≤ A * (1+J)+1 := hcert
-    _ ≤ A * (1+P*((1+info)/2))+1 :=
-      add_le_add_right (mul_le_mul_of_nonneg_left
+    _ ≤ A * (1+P*((1+info)/2))+1 := by
+      have hh := add_le_add_right (mul_le_mul_of_nonneg_left
         (add_le_add_left (hj.trans hm) 1) hA) 1
+      convert hh using 1 <;> ring
     _ ≤ (A+1)*(1+P)*(1+info) := by
       have hp := mul_nonneg (mul_nonneg hA hP) (show 0 ≤ 1+info by linarith)
       nlinarith [mul_nonneg hP hinfo, mul_nonneg hA hinfo]
