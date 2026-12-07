@@ -55,7 +55,10 @@ theorem code_zero : ∀ n : ℕ, InCode n (0 : Site n → F) := by
   | succ n ih =>
     change (∀ i : Fin 3, InCode n (fun j => (0 : Site (n+1) → F) (i,j))) ∧
       ∀ j : Site n, ∑ i : Fin 3, (0 : Site (n+1) → F) (i,j) = 0
-    exact ⟨fun _ => ih, fun _ => by simp⟩
+    refine ⟨fun _ => ih, ?_⟩
+    intro j
+    change (∑ _ : Fin 3, (0 : F)) = 0
+    exact Finset.sum_const_zero
 
 theorem normalized_tensor_marginal : Frozen_normalized_tensor_marginal := by
   intro n

@@ -11,13 +11,15 @@ import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 
-from nightfall_source_replay import local_imports, resolve_dependencies, repository_source_roots
+from nightfall_source_replay import local_imports, resolve_dependencies, repository_source_roots, verify_statement_sources
 from nightfall_dev_cache import module_key, restore, store
 
 def main():
-    typed = len(sys.argv) > 1 and sys.argv[1] == "--unit"
+    typed = len(sys.argv) > 1 and sys.argv[1] in ("--unit", "--selection-file")
     root = Path.cwd().resolve()
-    unit = json.loads(sys.argv[2]) if typed else None
+    unit = (json.loads(Path(sys.argv[2]).read_bytes())["unit"]
+            if typed and sys.argv[1] == "--selection-file" else
+            json.loads(sys.argv[2]) if typed else None)
     project = (root / unit["directory"] / "project").resolve() if typed else Path(sys.argv[1]).resolve()
     workspace = Path("/tmp/mathlib4") if typed else Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/mathlib4").resolve()
     pinned_path = subprocess.check_output(["lake", "env", "printenv", "LEAN_PATH"], cwd=workspace, text=True).strip()
@@ -35,6 +37,7 @@ def main():
             raise ValueError("compiler or Mathlib differs from pinned environment")
         pin = hashlib.sha256(lock_bytes + version.encode() + mathlib.encode()).hexdigest()
         modules, sources, _, edges = resolve_dependencies(project, unit["modules"], repository_source_roots(root), external)
+        verify_statement_sources(unit, {m: sources[m].read_bytes() for m in modules}, edges)
     else:
         sources = {".".join(f.relative_to(project).with_suffix("").parts): f for f in sorted(project.rglob("*.lean"))}
         modules = list(sources)
