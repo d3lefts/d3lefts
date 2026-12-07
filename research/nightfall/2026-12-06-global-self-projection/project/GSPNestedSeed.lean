@@ -32,7 +32,8 @@ theorem nested_first {Z : ℕ→Type} (z : ∀ j,T→Z j)
   induction j with
   | zero => rfl
   | succ j ih =>
-    rw [ih,toFirst,←Function.comp_assoc,←h j]
+    rw [ih,toFirst,h j]
+    rfl
 
 /-- Literal nested-interface entropy chain rule, with each adjacent
 increment charged exactly once. No assumption of independent copies. -/
