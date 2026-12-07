@@ -6,7 +6,7 @@
     "path": "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
     "sha256": "f375d2dfe601cdf5b10bcc4bf9d550c044faa933e3107e9f77bb72223802d85c"
   },
-  "statement_sha256": "14ebe70d078685d6b7936a6a3bf3919d28c1ab84010fc8fe5777d90fa5a097da",
+  "statement_sha256": "9728a4f75a4609d34b85683bfbfbe4f8ec91396d568d46912edae19853489047",
   "replay_unit": ".nightfall/units/gsp-unified-boundary-replay.json",
   "status": "author-side clause inventory; fresh integrated replay and independent manuscript correspondence review pending",
   "numbered_obligations": [
@@ -331,7 +331,11 @@
       "title": "Embedded digital realization",
       "location": "corollary 8.1, line 507, thm:embeddedsimulation",
       "declarations": [
-        "Nightfall.GSP.Manuscript.embedded_realization_81"
+        "Nightfall.GSP.Manuscript.embedded_realization_81",
+        "Nightfall.GSP.Digital.finite_truth_table",
+        "Nightfall.GSP.Digital.binary_register_minimum",
+        "Nightfall.GSP.Digital.finite_digital_map",
+        "Nightfall.GSP.Digital.controller_register_cost"
       ],
       "status": "author-side mapped; independent manuscript correspondence review outstanding"
     },
@@ -429,6 +433,19 @@
         "Nightfall.GSP.Instrument.adaptive_tv_claim"
       ],
       "status": "author-side mapped; review outstanding"
+    },
+    {
+      "id": "U-7-code-observations",
+      "location": "§7 binary linear-code and tensor-code observation illustrations",
+      "declarations": [
+        "Nightfall.GSP.StaticCode.code_wyner_dimension",
+        "Nightfall.GSP.StaticCode.short_projection_surjective",
+        "Nightfall.GSP.StaticCode.short_projection_uniform",
+        "Nightfall.GSP.StaticCode.adaptive_short_transcripts",
+        "Nightfall.GSP.TensorMarginal.tensor_distance_lower",
+        "Nightfall.GSP.TensorMarginal.tensor_partial_trace_equal"
+      ],
+      "status": "author-side mapped; fresh integrated receipt and independent review required"
     }
   ],
   "definitions": [
@@ -447,9 +464,9 @@
   ],
   "known_limits": [
     "Independent manuscript correspondence review is not yet signed off. Kernel audit verifies typed propositions, not prose equivalence automatically.",
-    "The three-tier and exact quantum common-channel models, static marginal illustrations and circuit correspondence need final scope review; no claim that those are independently audited.",
+    "The three-tier and exact quantum common-channel models and coding-rate interpretation need final scope review; static code observations and digital realization now have explicit propositions.",
     "No changes to the frozen manuscript, toolchain, or verifier. All prior frozen propositions retained; four boundary signature defects addressed by removing unused proof-side assumptions."
   ],
-  "formalization_parent": "2fe74126a1fc9363c7ddd57bbdbb28ee4b4d1036",
-  "named_propositions": 138
+  "formalization_parent": "60e7a7d126e159b99b67ddcfd24113e4d3cf1ade",
+  "named_propositions": 148
 }

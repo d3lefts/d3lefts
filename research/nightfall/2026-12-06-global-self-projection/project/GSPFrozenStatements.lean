@@ -1,3 +1,4 @@
+import GSPIllustrationFrozen
 import GSPFinalLiftFrozen
 import GSPUnifiedSupplementStatements
 import GSPFinalBoundaryStatements
@@ -106,3 +107,8 @@ end Nightfall.GSP.Manuscript
 
 -- Lift proposition bytes: 2b9c35881cabb0ba999498e666586b7a0f5efee5b50792dbbca88dd5fcd4e7c7
 -- Lift proof bytes: 8edd3a209c2231f4e993cb78f43bca0259aad04d77d53955dd8738fbfd4301e8
+
+-- Illustration and digital implementation propositions: 89d81d2befdcfed21b35ab2949655348459ef99be6e6517ac58700fdb4532cef
+-- GSPDigitalRealization SHA-256: 2e41488c5dc7554163b8f8b87f5336f44741816095ccc8499c45395c04033471
+-- GSPStaticCode SHA-256: b046fa961e6121de0a5e3d25eee7eae060c5f6d4222c35737e5dbffaec2ad7d5
+-- GSPTensorMarginal SHA-256: 0aaeae18556882cf99dd03113c30684dc2c38d4aad9f368281b71bcda46884fe

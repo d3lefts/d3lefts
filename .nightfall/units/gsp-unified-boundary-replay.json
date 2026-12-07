@@ -142,10 +142,20 @@
     "Nightfall.GSP.Information.active_uniform_ledger",
     "Nightfall.GSP.Predictive.controlled_classical_product_initialization",
     "Nightfall.GSP.Manuscript.lifted_wyner_53",
-    "Nightfall.GSP.Manuscript.lifted_symbol_costs"
+    "Nightfall.GSP.Manuscript.lifted_symbol_costs",
+    "Nightfall.GSP.Digital.finite_truth_table",
+    "Nightfall.GSP.Digital.binary_register_minimum",
+    "Nightfall.GSP.Digital.finite_digital_map",
+    "Nightfall.GSP.Digital.controller_register_cost",
+    "Nightfall.GSP.StaticCode.code_wyner_dimension",
+    "Nightfall.GSP.StaticCode.short_projection_surjective",
+    "Nightfall.GSP.StaticCode.short_projection_uniform",
+    "Nightfall.GSP.StaticCode.adaptive_short_transcripts",
+    "Nightfall.GSP.TensorMarginal.tensor_distance_lower",
+    "Nightfall.GSP.TensorMarginal.tensor_partial_trace_equal"
   ],
   "statement_module": "GSPFrozenStatements",
-  "statement_sha256": "14ebe70d078685d6b7936a6a3bf3919d28c1ab84010fc8fe5777d90fa5a097da",
+  "statement_sha256": "9728a4f75a4609d34b85683bfbfbe4f8ec91396d568d46912edae19853489047",
   "statement_types": {
     "Nightfall.GSP.Manuscript.random_initialization_35": "Nightfall.GSP.Manuscript.RandomInitialization35",
     "Nightfall.GSP.Manuscript.noisy_closure_63": "Nightfall.GSP.Manuscript.NoisyClosure63",
@@ -284,7 +294,17 @@
     "Nightfall.GSP.Information.active_uniform_ledger": "Nightfall.GSP.Information.Frozen_active_uniform_ledger",
     "Nightfall.GSP.Predictive.controlled_classical_product_initialization": "Nightfall.GSP.Predictive.Frozen_controlled_classical_product_initialization",
     "Nightfall.GSP.Manuscript.lifted_wyner_53": "Nightfall.GSP.Manuscript.Frozen_lifted_wyner_53",
-    "Nightfall.GSP.Manuscript.lifted_symbol_costs": "Nightfall.GSP.Manuscript.Frozen_lifted_symbol_costs"
+    "Nightfall.GSP.Manuscript.lifted_symbol_costs": "Nightfall.GSP.Manuscript.Frozen_lifted_symbol_costs",
+    "Nightfall.GSP.Digital.finite_truth_table": "Nightfall.GSP.Digital.Frozen_finite_truth_table",
+    "Nightfall.GSP.Digital.binary_register_minimum": "Nightfall.GSP.Digital.Frozen_binary_register_minimum",
+    "Nightfall.GSP.Digital.finite_digital_map": "Nightfall.GSP.Digital.Frozen_finite_digital_map",
+    "Nightfall.GSP.Digital.controller_register_cost": "Nightfall.GSP.Digital.Frozen_controller_register_cost",
+    "Nightfall.GSP.StaticCode.code_wyner_dimension": "Nightfall.GSP.StaticCode.Frozen_code_wyner_dimension",
+    "Nightfall.GSP.StaticCode.short_projection_surjective": "Nightfall.GSP.StaticCode.Frozen_short_projection_surjective",
+    "Nightfall.GSP.StaticCode.short_projection_uniform": "Nightfall.GSP.StaticCode.Frozen_short_projection_uniform",
+    "Nightfall.GSP.StaticCode.adaptive_short_transcripts": "Nightfall.GSP.StaticCode.Frozen_adaptive_short_transcripts",
+    "Nightfall.GSP.TensorMarginal.tensor_distance_lower": "Nightfall.GSP.TensorMarginal.Frozen_tensor_distance_lower",
+    "Nightfall.GSP.TensorMarginal.tensor_partial_trace_equal": "Nightfall.GSP.TensorMarginal.Frozen_tensor_partial_trace_equal"
   },
   "inputs": [
     "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
@@ -322,6 +342,10 @@
     "research/nightfall/2026-12-06-global-self-projection/project/GSPInformationLedger.lean",
     "research/nightfall/2026-12-06-global-self-projection/project/GSPClassicalProductInit.lean",
     "research/nightfall/2026-12-06-global-self-projection/project/GSPFinalLiftFrozen.lean",
-    "research/nightfall/2026-12-06-global-self-projection/project/GSPFinalLiftInformation.lean"
+    "research/nightfall/2026-12-06-global-self-projection/project/GSPFinalLiftInformation.lean",
+    "research/nightfall/2026-12-06-global-self-projection/project/GSPIllustrationFrozen.lean",
+    "research/nightfall/2026-12-06-global-self-projection/project/GSPDigitalRealization.lean",
+    "research/nightfall/2026-12-06-global-self-projection/project/GSPStaticCode.lean",
+    "research/nightfall/2026-12-06-global-self-projection/project/GSPTensorMarginal.lean"
   ]
 }
