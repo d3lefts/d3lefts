@@ -4,7 +4,8 @@ import GSPManuscriptEndpointsB
 
 namespace Nightfall.GSP.RevisedCoding
 open scoped BigOperators
-open Nightfall.GSP.Linear Nightfall.GSP.Manuscript
+open Nightfall.GSP.Linear Nightfall.GSP.Manuscript Nightfall.GSP.Predictive
+open Nightfall.GSP.Information Nightfall.GSP.AffineInformation
 noncomputable section
 
 variable {K I A : Type} [Field K] [Fintype K] [Fintype I] [DecidableEq I]
