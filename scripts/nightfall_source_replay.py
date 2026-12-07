@@ -12,6 +12,7 @@ import tempfile
 from pathlib import Path
 
 from nightfall_e2e import named_evidence, validate, git, statement_identity
+from nightfall_repair_contract import canonical_bytes
 
 
 def local_imports(source):
@@ -151,13 +152,40 @@ def repair_marked_proofs(text):
     return REPAIR_MARKER.subn(replace, text)
 
 
-def replay(unit, evidence, workspace, root):
+def require_committed_bytes(root, head, inputs):
+    """Compare the bytes we will compile to regular blobs at the advertised SHA."""
+    raw = subprocess.check_output(["git", "-C", str(root), "ls-tree", "-rz", head])
+    tree = {}
+    for row in raw.split(b"\0"):
+        if row:
+            meta, path = row.split(b"\t", 1)
+            mode, kind, oid = meta.split()
+            tree[path] = (mode, kind, oid.decode("ascii"))
+    for path, data in sorted(inputs.items()):
+        item = tree.get(path.encode("utf-8"))
+        if not item or item[0] not in (b"100644", b"100755") or item[1] != b"blob":
+            raise ValueError("source replay input is not a committed regular file: " + path)
+        blob = b"blob " + str(len(data)).encode("ascii") + b"\0" + data
+        algo = "sha256" if len(item[2]) == 64 else "sha1"
+        if hashlib.new(algo, blob).hexdigest() != item[2]:
+            raise ValueError("source replay input differs from the committed bytes: " + path)
+
+
+def replay(unit, evidence, workspace, root, selection=None):
     validate({"schema": "nightfall-e2e/v1", "manuscript": "source replay", "units": [unit]})
     if "modules" not in unit:
         raise ValueError("source-only runner requires modules")
+    if selection is not None and evidence.exists() and any(evidence.iterdir()):
+        raise ValueError("canonical replay requires a fresh evidence directory")
     evidence.mkdir(parents=True, exist_ok=True)
-    lock = json.loads((root / "docs/lean-compiler-lock.json").read_text())
+    lock_path = "docs/lean-compiler-lock.json"
+    lock_bytes = (root / lock_path).read_bytes()
+    lock = json.loads(lock_bytes)
     head = git("rev-parse", "HEAD")
+    context = selection["context"] if selection is not None else None
+    if context is not None and (context["scope"] not in ("named endpoints", "focused", "full typed inventory")
+                                or selection["mode"] != "receipt" or selection["unit"] != unit):
+        raise ValueError("invalid canonical receipt selection")
     print(head, flush=True)
     (evidence / "commit.txt").write_text(head + "\n")
     version = subprocess.check_output(["lean", "--version"], text=True)
@@ -199,14 +227,23 @@ def replay(unit, evidence, workspace, root):
             project, unit["modules"], repository_source_roots(root), external)
         source_bytes = {m: sources[m].read_bytes() for m in modules}
         closure = {}
+        committed_inputs = {lock_path: lock_bytes}
         for m in modules:
             # All source inputs must resolve inside this exact repository checkout.
             location = sources[m].relative_to(root.resolve()).as_posix()
             data = source_bytes[m]
+            committed_inputs[location] = data
             if REPAIR_MARKER.search(data.decode("utf-8")):
                 raise RuntimeError("Unfinished proof in " + m + "; complete and commit the Lean source before certification")
             closure[m] = {"path": location, "sha256": hashlib.sha256(data).hexdigest(),
                           "imports": edges[m]}
+        if context is not None:
+            manifest = (root / context["manifest_path"]).read_bytes()
+            if hashlib.sha256(manifest).hexdigest() != context["manifest_sha256"]:
+                raise ValueError("receipt manifest differs from the selected bytes")
+            committed_inputs[context["manifest_path"]] = manifest
+            require_committed_bytes(root, head, committed_inputs)
+            (evidence / "selection.json").write_bytes(canonical_bytes(selection))
         (evidence / "dependency-closure.json").write_text(json.dumps({
             "modules": closure, "pinned_external_objects": {m: str(p) for m, p in objects.items()}
         }, indent=2) + "\n")
@@ -242,13 +279,36 @@ def replay(unit, evidence, workspace, root):
             raise RuntimeError("Missing or nonstandard axiom evidence: " + ", ".join(missing))
         if "statement_types" in unit:
             print("PASS: frozen statement audit " + statement_identity(unit), flush=True)
+        if context is not None:
+            # Only reached after successful kernel checking and the named audit.
+            # This is not an independent semantic sign-off on the PDF.
+            receipt = {
+                "schema": "nightfall-kernel-receipt/v2",
+                "commit": head,
+                "scope": context["scope"],
+                "selection_sha256": hashlib.sha256(canonical_bytes(selection)).hexdigest(),
+                "compiler_lock_sha256": hashlib.sha256(lock_bytes).hexdigest(),
+                "mathlib_commit": lock["mathlib_commit"],
+                "lean_source_commit": lock["lean_source_commit"],
+                "source_closure_sha256": hashlib.sha256(canonical_bytes(closure)).hexdigest(),
+                "declarations": sorted(unit["declarations"]),
+                "statement_identity": statement_identity(unit) if "statement_types" in unit else None,
+                "manuscript_boundary": context.get("manuscript_boundary"),
+                "obligations": context.get("obligations"),
+                "manuscript_semantic_signoff": False,
+            }
+            (evidence / "receipt.json").write_bytes(canonical_bytes(receipt) + b"\n")
         print("PASS: source-only kernel replay and named axiom audit", flush=True)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--unit", required=True, help="JSON unit object")
+    group = p.add_mutually_exclusive_group(required=True)
+    group.add_argument("--unit", help="Legacy or standalone JSON unit object")
+    group.add_argument("--selection-file", type=Path, help="Canonical checkout-bound selection")
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--workspace", default="/tmp/mathlib4", type=Path)
     args = p.parse_args()
-    replay(json.loads(args.unit), args.out.resolve(), args.workspace.resolve(), Path.cwd())
+    selection = json.loads(args.selection_file.read_bytes()) if args.selection_file else None
+    unit = selection["unit"] if selection else json.loads(args.unit)
+    replay(unit, args.out.resolve(), args.workspace.resolve(), Path.cwd(), selection)

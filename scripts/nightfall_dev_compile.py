@@ -15,9 +15,11 @@ from nightfall_source_replay import local_imports, resolve_dependencies, reposit
 from nightfall_dev_cache import module_key, restore, store
 
 def main():
-    typed = len(sys.argv) > 1 and sys.argv[1] == "--unit"
+    typed = len(sys.argv) > 1 and sys.argv[1] in ("--unit", "--selection-file")
     root = Path.cwd().resolve()
-    unit = json.loads(sys.argv[2]) if typed else None
+    unit = (json.loads(Path(sys.argv[2]).read_bytes())["unit"]
+            if typed and sys.argv[1] == "--selection-file" else
+            json.loads(sys.argv[2]) if typed else None)
     project = (root / unit["directory"] / "project").resolve() if typed else Path(sys.argv[1]).resolve()
     workspace = Path("/tmp/mathlib4") if typed else Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/mathlib4").resolve()
     pinned_path = subprocess.check_output(["lake", "env", "printenv", "LEAN_PATH"], cwd=workspace, text=True).strip()
