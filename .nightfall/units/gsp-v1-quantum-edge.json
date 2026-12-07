@@ -1,0 +1,13 @@
+{
+  "id": "gsp-v1-quantum-edge",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPQuantumEdgeReplay"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Manuscript.basis_edge_implementation",
+    "Nightfall.GSP.Manuscript.received_basis_channel",
+    "Nightfall.GSP.Manuscript.measured_basis_copies",
+    "Nightfall.GSP.Manuscript.edge_prefix_replay"
+  ]
+}
