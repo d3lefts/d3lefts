@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-510-pinching",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEMixPinchedEffect"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Mix.pinched_phase_qform",
+    "Nightfall.GEv6.Mix.pinched_phase_is_effect",
+    "Nightfall.GEv6.Mix.pinched_stage_two_acceptance"
+  ]
+}
