@@ -10,7 +10,8 @@
       "location": "theorem 3.1, revised TeX line 102, thm:local",
       "title": "Minimum exact local representation",
       "declarations": [
-        "Nightfall.GSP.Manuscript.local_minimum_31_claim"
+        "Nightfall.GSP.Manuscript.local_minimum_31_claim",
+        "Nightfall.GSP.RevisedCoding.binary_plant_minimum_31"
       ],
       "coverage": "author-side candidate; exact scope review not yet signed"
     },
@@ -267,7 +268,10 @@
       "declarations": [
         "Nightfall.GSP.Manuscript.quantum_strong_64_claim",
         "Nightfall.GSP.Manuscript.strong_basis_attainment_64",
-        "Nightfall.GSP.Manuscript.product_basis_claim"
+        "Nightfall.GSP.Manuscript.product_basis_claim",
+        "Nightfall.GSP.Manuscript.MatrixBridge.canonicalMatrixProductPlant",
+        "Nightfall.GSP.Manuscript.MatrixBridge.physical_strong_64",
+        "Nightfall.GSP.Manuscript.strong_graph_prefix_attainment"
       ],
       "coverage": "author-side candidate; exact scope review not yet signed"
     },
@@ -278,7 +282,10 @@
       "declarations": [
         "Nightfall.GSP.Manuscript.quantum_weak_65_claim",
         "Nightfall.GSP.Manuscript.weak_basis_attainment_65",
-        "Nightfall.GSP.Manuscript.product_basis_claim"
+        "Nightfall.GSP.Manuscript.product_basis_claim",
+        "Nightfall.GSP.Manuscript.MatrixBridge.canonicalMatrixProductPlant",
+        "Nightfall.GSP.Manuscript.MatrixBridge.physical_weak_whole_history",
+        "Nightfall.GSP.Manuscript.weak_graph_prefix_attainment"
       ],
       "coverage": "author-side candidate; exact scope review not yet signed"
     },
@@ -290,7 +297,12 @@
         "Nightfall.GSP.Manuscript.nonuniform_information_71_claim",
         "Nightfall.GSP.Information.independent_nested_labels",
         "Nightfall.GSP.Information.active_information_ledger",
-        "Nightfall.GSP.Information.active_uniform_ledger"
+        "Nightfall.GSP.Information.active_uniform_ledger",
+        "Nightfall.GSP.RevisedCoding.biased_xor_wyner",
+        "Nightfall.GSP.RevisedCoding.biased_xor_wyner_balanced",
+        "Nightfall.GSP.RevisedCoding.biased_xor_wyner_closed_formula_tendsto",
+        "Nightfall.GSP.RevisedCoding.parity_local_encoding_injective",
+        "Nightfall.GSP.RevisedBridge.radix_predictive_prefix_rate"
       ],
       "coverage": "author-side candidate; exact scope review not yet signed"
     },
@@ -330,7 +342,9 @@
         "Nightfall.GSP.Digital.finite_truth_table",
         "Nightfall.GSP.Digital.binary_register_minimum",
         "Nightfall.GSP.Digital.finite_digital_map",
-        "Nightfall.GSP.Digital.controller_register_cost"
+        "Nightfall.GSP.Digital.controller_register_cost",
+        "Nightfall.GSP.Digital.contextual_graph_digital_81",
+        "Nightfall.GSP.Digital.combined_minimum_codes"
       ],
       "coverage": "author-side candidate; exact scope review not yet signed"
     },
@@ -425,7 +439,8 @@
       "id": "U-8-3",
       "location": "§8.3 transcript TV coupling bound",
       "declarations": [
-        "Nightfall.GSP.Instrument.adaptive_tv_claim"
+        "Nightfall.GSP.Instrument.adaptive_tv_claim",
+        "Nightfall.GSP.Instrument.matched_history_tv"
       ],
       "status": "author-side mapped; review outstanding"
     },
@@ -446,7 +461,8 @@
       "id": "revision-1",
       "location": "3.1 rounded binary storage",
       "declarations": [
-        "Nightfall.GSP.RevisedCoding.binary_field_width"
+        "Nightfall.GSP.RevisedCoding.binary_field_width",
+        "Nightfall.GSP.RevisedCoding.binary_plant_minimum_31"
       ],
       "coverage": "revised typed candidate; pending aggregate or exact correspondence gate"
     },
@@ -457,7 +473,9 @@
         "Nightfall.GSP.RevisedCoding.kraft_sufficiency",
         "Nightfall.GSP.RevisedCoding.prefix_source_bound",
         "Nightfall.GSP.RevisedCoding.prefix_minimum",
-        "Nightfall.GSP.RevisedCoding.iid_prefix_rate"
+        "Nightfall.GSP.RevisedCoding.iid_prefix_rate",
+        "Nightfall.GSP.RevisedCoding.radix_prefix_minimum",
+        "Nightfall.GSP.RevisedCoding.radix_iid_prefix_rate"
       ],
       "coverage": "revised typed candidate; pending aggregate or exact correspondence gate"
     },
@@ -465,7 +483,8 @@
       "id": "revision-3",
       "location": "7.1 exact coding-rate limit on actual predictive labels",
       "declarations": [
-        "Nightfall.GSP.RevisedBridge.predictive_prefix_rate"
+        "Nightfall.GSP.RevisedBridge.predictive_prefix_rate",
+        "Nightfall.GSP.RevisedBridge.radix_predictive_prefix_rate"
       ],
       "coverage": "revised typed candidate; pending aggregate or exact correspondence gate"
     },
@@ -488,7 +507,7 @@
     }
   ],
   "statement_model_closure_size": 163,
-  "status": "The independent review's identified gaps are tracked below; no final manuscript or aggregate sign-off yet.",
+  "status": "Independent review gap resolutions are attached as focused receipts. Fresh published-version aggregate replay is the outstanding kernel gate; no publication action is requested.",
   "review_targets": [
     "Verify arbitrary product quantum representations induce the exact common-channel and product-preparation premises of the operational endpoints.",
     "Verify independent finite controller compatibility and simultaneous edge cost versus memory-only predicates.",
@@ -499,45 +518,85 @@
   "review_resolution": [
     {
       "id": "3-1",
-      "gate": "kernel_verified",
-      "endpoints": "GSPRevisedCoding.binary_plant_minimum_31",
-      "receipts": "47776244016/16041008977",
+      "gate": "focused_kernel_verified",
+      "endpoints": [
+        "Nightfall.GSP.RevisedCoding.binary_plant_minimum_31"
+      ],
+      "receipts": [
+        "https://github.com/d3lefts/d3lefts/actions/runs/47776244016/artifacts/16041008977"
+      ],
       "scope": "Worst-case total is simultaneous sum of individually rounded widths; not rounded after pooling."
     },
     {
       "id": "6-4",
-      "gate": "candidate_running",
-      "endpoints": "GSP.Manuscript.MatrixBridge.physical_strong_64; canonicalMatrixProductPlant; strong_graph_prefix_attainment",
-      "receipts": "verify focused receipts",
+      "gate": "focused_kernel_verified",
+      "endpoints": [
+        "Nightfall.GSP.Manuscript.MatrixBridge.canonicalMatrixProductPlant",
+        "Nightfall.GSP.Manuscript.MatrixBridge.physical_strong_64",
+        "Nightfall.GSP.Manuscript.strong_graph_prefix_attainment"
+      ],
+      "receipts": [
+        "https://github.com/d3lefts/d3lefts/actions/runs/47780627909/artifacts/16042532468",
+        "https://github.com/d3lefts/d3lefts/actions/runs/47780477512/artifacts/16041419830"
+      ],
       "scope": "Physical finite product densities, common CPTP updates and graph-local matching minimum for each prefix."
     },
     {
       "id": "6-5",
-      "gate": "candidate_running",
-      "endpoints": "GSP.Manuscript.MatrixBridge.physical_weak_whole_history; weak_graph_prefix_attainment",
-      "receipts": "verify focused receipts",
+      "gate": "focused_kernel_verified",
+      "endpoints": [
+        "Nightfall.GSP.Manuscript.MatrixBridge.canonicalMatrixProductPlant",
+        "Nightfall.GSP.Manuscript.MatrixBridge.physical_weak_whole_history",
+        "Nightfall.GSP.Manuscript.weak_graph_prefix_attainment"
+      ],
+      "receipts": [
+        "https://github.com/d3lefts/d3lefts/actions/runs/47780627909/artifacts/16042532468",
+        "https://github.com/d3lefts/d3lefts/actions/runs/47780338567/artifacts/16042701248",
+        "https://github.com/d3lefts/d3lefts/actions/runs/47780477512/artifacts/16041419830"
+      ],
       "scope": "Complete joint classical history for one fixed control word per channel; exact lower and local minimum attach to the same printed finite-field model."
     },
     {
       "id": "7-1",
-      "gate": "candidate_running",
-      "endpoints": "GSP.RevisedCoding.biased_xor_wyner; GSP.RevisedBridge.radix_predictive_prefix_rate",
-      "receipts": "formula receipt 47776592210/16039968818; additional receipts pending",
+      "gate": "focused_kernel_verified",
+      "endpoints": [
+        "Nightfall.GSP.RevisedCoding.biased_xor_wyner",
+        "Nightfall.GSP.RevisedCoding.biased_xor_wyner_balanced",
+        "Nightfall.GSP.RevisedCoding.biased_xor_wyner_closed_formula_tendsto",
+        "Nightfall.GSP.RevisedCoding.parity_local_encoding_injective",
+        "Nightfall.GSP.RevisedBridge.radix_predictive_prefix_rate"
+      ],
+      "receipts": [
+        "https://github.com/d3lefts/d3lefts/actions/runs/47776592210/artifacts/16039968818",
+        "https://github.com/d3lefts/d3lefts/actions/runs/47780950972/artifacts/16042459805",
+        "https://github.com/d3lefts/d3lefts/actions/runs/47780211402/artifacts/16043096118"
+      ],
       "scope": "Independent arbitrary inputs; prescribed separately decoded source labels, no joint-decoder or lossy coding claim."
     },
     {
       "id": "8-1",
-      "gate": "kernel_verified",
-      "endpoints": "GSP.Digital.contextual_graph_digital_81; combined_minimum_codes; GSP.Arithmetic.reduced_budget_81",
-      "receipts": "47778505261/16041783446; 47777817793/16041842289; original aggregate",
+      "gate": "focused_kernel_verified",
+      "endpoints": [
+        "Nightfall.GSP.Digital.contextual_graph_digital_81",
+        "Nightfall.GSP.Digital.combined_minimum_codes"
+      ],
+      "receipts": [
+        "https://github.com/d3lefts/d3lefts/actions/runs/47778505261/artifacts/16041783446",
+        "https://github.com/d3lefts/d3lefts/actions/runs/47777817793/artifacts/16041842289"
+      ],
       "scope": "Closed circuit commutes at every tick with original feedback, local wires only, minimum plant and retained controller memory accounted separately."
     },
     {
       "id": "U-8-3",
-      "gate": "kernel_verified",
-      "endpoints": "GSP.Instrument.matched_history_tv",
-      "receipts": "47777824481/16041458397",
+      "gate": "focused_kernel_verified",
+      "endpoints": [
+        "Nightfall.GSP.Instrument.matched_history_tv"
+      ],
+      "receipts": [
+        "https://github.com/d3lefts/d3lefts/actions/runs/47777824481/artifacts/16041458397"
+      ],
       "scope": "Matched prefix-dependent joint-state/record kernels; same causal policy and fixed shared seed, with bound uniform in the seed."
     }
-  ]
+  ],
+  "aggregate_manifest": ".nightfall/units/gsp-published-v1-e2e.json"
 }

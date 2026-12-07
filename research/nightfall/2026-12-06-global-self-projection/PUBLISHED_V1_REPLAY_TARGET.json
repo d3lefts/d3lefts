@@ -1,0 +1,329 @@
+{
+  "schema": "nightfall-published-v1-replay-target/v1",
+  "published": {
+    "version": "v1",
+    "record": "https://zenodo.org/records/24917114",
+    "doi": "10.5281/zenodo.24917114",
+    "file": "GSP_Revised.pdf",
+    "sha256": "e41a4facdec316935081c3f0084782a60011f9aa7bf0daadc789c59dc2d990aa",
+    "md5": "549dc4f2c060e847f31328526ed0d6e5",
+    "size_bytes": 521140
+  },
+  "freeze": {
+    "revised_tex_sha256": "041cf04e0be373e70dea1983747cc9928e532da0c3563a46ebf87812a924e589",
+    "review_pdf_sha256": "2107a9815511126d74f278ad9212c6a62d238fed66676c8d4432522a7c7cb019",
+    "pdf_correspondence": {
+      "pages": 33,
+      "layout_text_exact_match": true,
+      "layout_text_sha256": "8cfea8a3f6257ff9ee7bbd96be873f88725b47699c0291e7c79bb131f9d9adb9",
+      "all_rendered_pages_pixel_equal": true,
+      "dpi": 100,
+      "concatenated_rgb_sha256": "f0509b6feaed1cdcab50238876c644d2e206e6c71f7cf6f06f2f316efec2346b"
+    }
+  },
+  "base_manifest": "gsp-revised-typed-aggregate",
+  "manifest": ".nightfall/units/gsp-published-v1-e2e.json",
+  "root": "MainPublishedV1",
+  "named_declarations": 198,
+  "reviewed_obligations": {
+    "numbered": 29,
+    "additional": 11
+  },
+  "focused_receipts": [
+    {
+      "ref": "5c1edb0a3832d16b04c489ba4f65690df91b01da",
+      "id": 47776360354,
+      "sources": [
+        "GSPDigitalJoint"
+      ],
+      "modules": [
+        "GSPDigitalJoint"
+      ],
+      "declarations": [
+        "Nightfall.GSP.Digital.minimumCode_injective",
+        "Nightfall.GSP.Digital.compile_graph_transition",
+        "Nightfall.GSP.Digital.compile_local_io",
+        "Nightfall.GSP.Digital.encoded_feedback_trace"
+      ],
+      "artifact": 16040799000,
+      "digest": "sha256:45bfcabfcb56fd84b4c38bf4148c735fd8186085aa2d0285058341b32fa2165a",
+      "job": 146485513764
+    },
+    {
+      "ref": "38d184a10803ebb42011ef083a06977a38694847",
+      "id": 47776807541,
+      "sources": [
+        "GSPQuantumEdgeReplay"
+      ],
+      "modules": [
+        "GSPQuantumEdgeReplay"
+      ],
+      "declarations": [
+        "Nightfall.GSP.Manuscript.basis_edge_implementation",
+        "Nightfall.GSP.Manuscript.received_basis_channel",
+        "Nightfall.GSP.Manuscript.measured_basis_copies",
+        "Nightfall.GSP.Manuscript.edge_prefix_replay"
+      ],
+      "artifact": 16041401779,
+      "digest": "sha256:1937485a97780629125d6c5f757f361775e1f04102dc840731059211d0df0a3a",
+      "job": 146486561680
+    },
+    {
+      "ref": "d5c1b71dcbaedcea7eaf30c63a8e0a85e9f3d759",
+      "id": 47776592210,
+      "sources": [
+        "GSPBiasedXor"
+      ],
+      "modules": [
+        "GSPBiasedXor"
+      ],
+      "declarations": [
+        "Nightfall.GSP.RevisedCoding.xor_mass",
+        "Nightfall.GSP.RevisedCoding.xor_fiber_rigid",
+        "Nightfall.GSP.RevisedCoding.biased_xor_wyner"
+      ],
+      "artifact": 16039968818,
+      "digest": "sha256:16c26e07d5e786932f25c150c9fd55cdf4c065ac89f34f0d363135dc063e9de2",
+      "job": 146486310541
+    },
+    {
+      "ref": "9dd94358869d0a7d67efc47edd4811293f2a9e14",
+      "id": 47776982334,
+      "sources": [
+        "GSPDependentKraus"
+      ],
+      "modules": [
+        "GSPDependentKraus"
+      ],
+      "declarations": [
+        "Nightfall.GSP.Manuscript.strong_variable_kraus_64",
+        "Nightfall.GSP.Manuscript.weak_variable_kraus_65"
+      ],
+      "artifact": 16040269014,
+      "digest": "sha256:24ccd9b7adfc5b8c1a27b7fd1272abd2cb98f88d99a7ebb7586de0b71577159f",
+      "job": 146487391819
+    },
+    {
+      "ref": "27ab0f339cc52f026c0bfb8ff223e084fa5d53ce",
+      "id": 47776244016,
+      "sources": [
+        "GSPBinaryPlantMinimum",
+        "GSPBinaryPlantStatements"
+      ],
+      "modules": [
+        "GSPBinaryPlantMinimum"
+      ],
+      "declarations": [
+        "Nightfall.GSP.RevisedCoding.binary_plant_minimum_31"
+      ],
+      "artifact": 16041008977,
+      "digest": "sha256:73bb8170c887b090baa676e160b1f1cc8bf4016dd5dd97d4e55e7da8ea015111",
+      "job": 146484897204
+    },
+    {
+      "ref": "941908cd4863ca9eb957f0f010cfea0d4f115bf6",
+      "id": 47777824481,
+      "sources": [
+        "GSPMatchedHistoryTV"
+      ],
+      "modules": [
+        "GSPMatchedHistoryTV"
+      ],
+      "declarations": [
+        "Nightfall.GSP.Instrument.matched_path_total",
+        "Nightfall.GSP.Instrument.matched_path_overlap",
+        "Nightfall.GSP.Instrument.matched_history_tv"
+      ],
+      "artifact": 16041458397,
+      "digest": "sha256:dfe9468480e9f4b54b2104de6dcbca596b33e905f7fd3f7c12486338952c8010",
+      "job": 146489913664
+    },
+    {
+      "ref": "641c201462f2dfa63717174ce6647f0affa96168",
+      "id": 47777817793,
+      "sources": [
+        "GSPDigitalClosedExecution"
+      ],
+      "modules": [
+        "GSPDigitalClosedExecution"
+      ],
+      "declarations": [
+        "Nightfall.GSP.Digital.minimumCode_injective",
+        "Nightfall.GSP.Digital.compile_graph_transition",
+        "Nightfall.GSP.Digital.compile_local_io",
+        "Nightfall.GSP.Digital.encoded_feedback_trace",
+        "Nightfall.GSP.Digital.graph_local_digital_trace",
+        "Nightfall.GSP.Digital.combined_minimum_codes"
+      ],
+      "artifact": 16041842289,
+      "digest": "sha256:39f46dfb4e489eb5716df9abedbe8445be388226f63a62cd2f244314099ca1c2",
+      "job": 146489755982
+    },
+    {
+      "ref": "f814fccf4eda297c935feb9bfb5e7c912c0cd4f2",
+      "id": 47777832055,
+      "sources": [
+        "GSPPhysicalCPTP",
+        "GSPPhysicalTensor"
+      ],
+      "modules": [
+        "GSPPhysicalTensor"
+      ],
+      "declarations": [
+        "Nightfall.GSP.Manuscript.MatrixBridge.psd_column_reconstruction",
+        "Nightfall.GSP.Manuscript.MatrixBridge.matrix_cptp_has_kraus",
+        "Nightfall.GSP.Manuscript.MatrixBridge.tensor_ensemble_matrix"
+      ],
+      "artifact": 16041612974,
+      "digest": "sha256:1df352122c3d08cb7fde53b5a35847a66c76049dc3cf21e21afe3743087064fc",
+      "job": 146490197100
+    },
+    {
+      "ref": "eb2619ab386f4d0c1af822dab6feff86ac2b8b96",
+      "id": 47778505261,
+      "sources": [
+        "GSPContextDigital"
+      ],
+      "modules": [
+        "GSPContextDigital"
+      ],
+      "declarations": [
+        "Nightfall.GSP.Digital.contextual_graph_digital_81"
+      ],
+      "artifact": 16041783446,
+      "digest": "sha256:c31140c248f7c6edfa5562a40366ae348580f551c130cd22e43851a59b3d925c",
+      "job": 146492608316
+    },
+    {
+      "ref": "b9e68f860808f13e9d9d552e4cd099e7f359db95",
+      "id": 47778320376,
+      "sources": [
+        "GSPPhysicalDensityTransport"
+      ],
+      "modules": [
+        "GSPPhysicalDensityTransport"
+      ],
+      "declarations": [
+        "Nightfall.GSP.Manuscript.MatrixBridge.quadratic_ensemble_matrix",
+        "Nightfall.GSP.Manuscript.MatrixBridge.same_density_of_ensemble_matrix",
+        "Nightfall.GSP.Manuscript.MatrixBridge.channel_ensemble_matrix"
+      ],
+      "artifact": 16042057547,
+      "digest": "sha256:e86af9079137ab8ef0e62af6dae5e1de4f071f9ad94779abb549f16493a901e4",
+      "job": 146491576756
+    },
+    {
+      "ref": "a3928f305713f90000691c08677d9fb8d16e4266",
+      "id": 47779671334,
+      "sources": [
+        "GSPRadixSourceCoding"
+      ],
+      "modules": [
+        "GSPRadixSourceCoding"
+      ],
+      "declarations": [
+        "Nightfall.GSP.RevisedCoding.exists_radix_code",
+        "Nightfall.GSP.RevisedCoding.radix_prefix_minimum",
+        "Nightfall.GSP.RevisedCoding.radix_iid_prefix_rate"
+      ],
+      "artifact": 16041822002,
+      "digest": "sha256:7806c4f394762209e975dfd54bb472ac4380d9f8f025a710e0d1035659130f90",
+      "job": 146495904924
+    },
+    {
+      "ref": "fbbd72550652d96cf9e40d9efb54239c56cd7eaa",
+      "id": 47780627909,
+      "sources": [
+        "GSPNormalizedPhysicalInput",
+        "GSPMatrixConverses",
+        "GSPCanonicalProductDensity"
+      ],
+      "modules": [
+        "GSPCanonicalProductDensity"
+      ],
+      "declarations": [
+        "Nightfall.GSP.Manuscript.MatrixBridge.productMatrix_trace",
+        "Nightfall.GSP.Manuscript.MatrixBridge.productMatrix_psd",
+        "Nightfall.GSP.Manuscript.MatrixBridge.canonicalMatrixProductPlant",
+        "Nightfall.GSP.Manuscript.MatrixBridge.physical_strong_64",
+        "Nightfall.GSP.Manuscript.MatrixBridge.physical_weak_65"
+      ],
+      "artifact": 16042532468,
+      "digest": "sha256:e6cf32384eb32a029214ab88521859e3c74fe38663f6a25edc7b24dc99eda68f",
+      "job": 146499148209
+    },
+    {
+      "ref": "1ab6513b52c0eed9fa9ac0c1897679199a6a9635",
+      "id": 47780338567,
+      "sources": [
+        "GSPActualWordHistory"
+      ],
+      "modules": [
+        "GSPActualWordHistory"
+      ],
+      "declarations": [
+        "Nightfall.GSP.Manuscript.MatrixBridge.physical_weak_whole_history"
+      ],
+      "artifact": 16042701248,
+      "digest": "sha256:a19711d35367bc007fa9087123a7da4bc12e14d7712cf95f36b9a75c8a5ef4ab",
+      "job": 146498367998
+    },
+    {
+      "ref": "f97e73d1c4cd21e5354f90c8c2c5dc42d7915b7d",
+      "id": 47780477512,
+      "sources": [
+        "GSPExactGraphPrefix"
+      ],
+      "modules": [
+        "GSPExactGraphPrefix"
+      ],
+      "declarations": [
+        "Nightfall.GSP.Manuscript.strong_graph_prefix_attainment",
+        "Nightfall.GSP.Manuscript.weak_graph_prefix_attainment"
+      ],
+      "artifact": 16041419830,
+      "digest": "sha256:63dc8c154efd9970ed260cafe94bb5c8aeeeffe3a8565359a4d2c7ffc18cc88f",
+      "job": 146498540168
+    },
+    {
+      "ref": "7c3ef6847ef703dc62a637dab611d634c83171cc",
+      "id": 47780211402,
+      "sources": [
+        "GSPRadixPredictive"
+      ],
+      "modules": [
+        "GSPRadixPredictive"
+      ],
+      "declarations": [
+        "Nightfall.GSP.RevisedBridge.radix_predictive_prefix_rate"
+      ],
+      "artifact": 16043096118,
+      "digest": "sha256:0d26e7b2881ce9bd62bcf5cb076bd7c911fb82cca2bfc4eeb07299f8c5132cbb",
+      "job": 146498425865
+    },
+    {
+      "ref": "8792b7e149d32e6eb88b6c247215ffbd6ed6883d",
+      "id": 47780950972,
+      "sources": [
+        "GSPBiasedXorBoundaries"
+      ],
+      "modules": [
+        "GSPBiasedXorBoundaries"
+      ],
+      "declarations": [
+        "Nightfall.GSP.RevisedCoding.biased_xor_wyner_balanced",
+        "Nightfall.GSP.RevisedCoding.biased_xor_wyner_closed_formula_tendsto",
+        "Nightfall.GSP.RevisedCoding.parity_local_encoding_injective"
+      ],
+      "artifact": 16042459805,
+      "digest": "sha256:4e8a2cac7903756a9dcdfbf201a2e44a1fcf539c913defaaf1d9b208a6e50e0a",
+      "job": 146500091327
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "status": "replay requested; verify this exact commit and final receipt before calling certified"
+}
