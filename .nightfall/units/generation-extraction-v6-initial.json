@@ -47,7 +47,8 @@
     "GEInvariantSimulatorPaid",
     "GETranscriptExactLedger",
     "GECommonReadEntropy",
-    "GECommonReadBayes"
+    "GECommonReadBayes",
+    "GEComponentReadDrift"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1562,6 +1563,7 @@
     "Nightfall.GEv6.commonReadJoint_snd",
     "Nightfall.GEv6.commonReadJoint_conditional_snd",
     "Nightfall.GEv6.commonReadJoint_conditional_fst",
-    "Nightfall.GEv6.actual_common_read_entropy_drift"
+    "Nightfall.GEv6.actual_common_read_entropy_drift",
+    "Nightfall.GEv6.actual_within_component_read_drift"
   ]
 }

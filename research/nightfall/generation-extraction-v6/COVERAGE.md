@@ -532,3 +532,7 @@ The [fresh source-only receipt](https://github.com/d3lefts/d3lefts/actions/runs/
 ### §7.2 Bayesian readout correspondence
 
 The [fresh source-only receipt](https://github.com/d3lefts/d3lefts/actions/runs/47754561241/artifacts/16030919440) at `0fe2a7367cd477b38e1049c2104e0717f95b478c` verifies that the common-label joint law has exactly the original read law as its output marginal, that its conditional marginals are the actual Bayesian posterior label and coarsened read rows, and that the entropy loss equals read information for normalized generator rows. The exact source was added to the aggregate. The active-row extension, within-component drift and other §7.2 clauses are tracked separately; **34/42 exact sign-offs**.
+
+### §7.2 actual within-component drift
+
+The [fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47754795802/artifacts/16032701818) at `2fcccc2b6d66ed74d92a625b9a117ac6b2c8bc8c` replays the actual common-label and within-label changes under the same read. It needs normalization only for active latent rows, so zero-weight rows in literal Bayesian histories are allowed. The exact source is integrated; the DSBS sandwich and other §7.2 clauses still need closure. **34/42 exact sign-offs**.
