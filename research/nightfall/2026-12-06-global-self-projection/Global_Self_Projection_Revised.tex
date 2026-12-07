@@ -1,0 +1,706 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.93in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,microtype,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,pdftitle={You Are Living in a Computer Simulation},pdfauthor={Devin J. Wright}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{plain}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{definition}[theorem]{Definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F_2}\newcommand{\rk}{\operatorname{rank}}\newcommand{\TV}{\operatorname{TV}}\newcommand{\Span}{\operatorname{span}}\newcommand{\id}{\operatorname{id}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries You Are Living in a Computer Simulation\par}\vspace{5pt}
+{\Large A Mathematical Theory of Global Self-Projection\par}\vspace{10pt}
+{\large Devin J. Wright}\par
+{\small Independent researcher}\par
+\end{center}
+\begin{abstract}
+How much of a world must be retained to reproduce everything its embedded controllers can observe and influence? For finite-field linear networks we prove the exact memory identity $M_{\rm hom}=M_{\rm central}+C_W(X\mid Y)+\Gamma$ under uniform initialization, in field-symbol units. The conditional Wyner term is the extra cost of distributed record reproduction; $\Gamma$ is the further cost of preserving encoded internal dynamics. A signature-partition theorem identifies precisely which parts of that cost become predictive under local scalar interventions. The general deterministic characterization uses context resets; reversible separating scalars require fields of order greater than two for multiple nodes. In an interacting reversible binary family, a three-bit distributed realization reproduces all restricted-interface histories regardless of microscopic register length $L$. With an expanded interface, $L+1$ charged interventions and $L+2$ transitions are necessary and sufficient to reconstruct the entire plant on one trajectory. We also give a nonlinear criterion for the Wyner identity and error-tolerant classical and product-quantum memory converses for experiments with fresh initialization. All memory costs are persistent state costs at tick boundaries. The theory characterizes operational simulation of finite embedded observers, not the physical substrate of our universe.
+\end{abstract}
+\section{From simulation to self-projection}
+An embedded observer is modeled as a finite controller whose records, decisions and feedback are part of the ongoing joint dynamics. A computer simulation generates exactly the admitted interaction histories, including the consequences of the controller's decisions. Corollary~\ref{thm:embeddedsimulation} makes this precise without an external decision-making oracle. Proposition~\ref{prop:embeddedworlds} constructs reversible interacting worlds of arbitrarily different microscopic size with the same restricted-interface realization, and Theorems~\ref{thm:trajectory} and \ref{thm:fullactivation} quantify their distinguishability and full-state recovery when a controller changes that interface along one trajectory. This is a conditional mathematical claim about operational equivalence, not a claim that our universe is physically implemented by an external computer or that human consciousness is a finite controller.
+
+Bostrom's simulation argument \cite{bostrom}, Section~III, distinguishes reproducing an accessible environment from reproducing its entire microscopic structure and notes that deliberate experiments can increase the required detail. We turn both mechanisms into exact realization problems. Wheeler's participatory account \cite{wheeler}, subsequently explored by Josephson \cite{josephson}, motivates the distinct question of how observation participates in dynamics. Our construction retains the observer's decisions and their consequences, with no need to assume that inaccessible degrees of freedom are nonexistent.
+
+The main finite-field result, in field-symbol units, is
+\[
+ M_{\rm central}=\dim \mathcal W\le M_{\rm record}=\sum_i p_i\le M_{\rm hom}=\sum_i v_i,
+\]
+where $\mathcal W$ is the centralized predictive row space, $p_i$ the rank of its restriction to component $i$, and $v_i$ the rank of the componentwise dynamical closure. For a full uniform input law, with entropy in base $q$,
+\[
+ M_{\rm hom}=M_{\rm central}+C_W(X\mid Y)+\Gamma,\qquad
+ \Gamma=\sum_i(v_i-p_i).
+\]
+Here $Y$ is the centralized predictive label and $C_W$ is conditional Wyner common information. The first overhead is required for local record reproduction; the second is required only when the encoded internal trajectory must also be preserved. The contribution is the joint exact characterization and its realization and obstruction consequences, not the invention of linear observability, lumpability, or common information. No runtime advantage is implied by these persistent-memory identities.
+
+Interventional completeness gives the stronger cost a second, independently specified operational meaning. Under local context operations (and, for linear systems, suitable scalar modes), the enlarged predictive interface has exactly the original strong label $T$. Thus for uniform linear inputs
+\[
+ \boxed{M_{\rm central}^{\rm active}-M_{\rm central}
+       =H_q(T\mid Y)=C_W(X\mid Y)+\Gamma.}
+\]
+Local interventions can activate information that is inaccessible under every passive history. Theorem~\ref{thm:actlinear} identifies the complete interpolation by node-signature partitions, and Theorem~\ref{thm:activeapprox} gives a nonzero-error record-only memory bound, including reversible intervention alphabets. In nonlinear systems Theorem~\ref{thm:rect} identifies an additional rectangle defect rather than extending the linear equality without qualification. These results strengthen the finite operational theory; they do not establish physical ontology or access to arbitrary interventions.
+
+\paragraph{Main contributions.} The following results are the organizing claims of the paper. Classical observability, partition refinement and information inequalities provide their ingredients; the claims concern exact relationships between these objects in the stated architecture, not priority for the ingredients themselves.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{0.26\linewidth}X@{}}\toprule
+Result & Mathematical content \\\midrule
+Theorem~\ref{thm:decomp} & Conditional Wyner information equals the distributed predictive memory overhead for uniform linear inputs.\\
+Theorems~\ref{thm:activegeneral}--\ref{thm:actlinear} & Context resets and scalar signatures characterize the architecture whose closure becomes observable.\\
+Theorem~\ref{thm:rect} & Exact criterion for extending the Wyner identity to nonlinear predictive labels.\\
+Theorems~\ref{thm:trajectory}--\ref{thm:fullactivation} & Sharp single-trajectory posterior and intervention-budget laws, without restarting the plant.\\\bottomrule
+\end{tabularx}
+\end{center}
+Our guiding principle is that \emph{intrinsic operational completeness need not imply extrinsic representational completeness}. Completeness is relative to an interface and history class. Breuer's self-measurement limits \cite{breuer}, Wolpert's inference limits \cite{wolpert}, and work on self-representation \cite{selfrep} motivate this restriction. M\"uller's observer-first account \cite{mueller} and self-simulation proposals \cite{selfsim} are related but make different assumptions. Lim's critique \cite{lim} provides a complementary philosophical perspective.
+
+\section{Operational foundations}
+\subsection{Records, histories, and admissible actions}
+Let $S$ be a finite state space and $K_a(s',y\mid s)$ stochastic instruments with action $a$ and record $y$. An embedded observer is a component whose memory, updates and influence on the system belong to its permitted dynamics. For causal policies $\mathcal A_t$ of budget $t$, write $P_M^\pi$ for the transcript law of model $M$ and define
+\[
+ d_t(M,N)=\sup_{\pi\in\mathcal A_t}\TV(P_M^\pi,P_N^\pi),\qquad M\sim_t N\iff d_t(M,N)=0.
+\]
+The same policy and record interface are used in both models. An exact record-preserving instrument quotient $\Pi:S\to R$ satisfies
+\begin{equation}\label{eq:closure}
+ \sum_{s':\Pi(s')=r'}K_a(s',y\mid s)=\bar K_a(r',y\mid\Pi(s))
+\end{equation}
+for all states, actions, records and reduced next states. This standard lumpability condition \cite{kemeny,bisim} preserves all adaptive transcript laws by induction; it is necessary for preservation of the one-step joint record and reduced-state laws from every initial state. Equality of record histories alone is weaker, as Section~3 establishes. We first specialize to autonomous networks with deterministic records, and subsequently treat controlled transitions and record-driven actions explicitly. Arbitrary interventions into discarded microscopic coordinates are not part of that extension.
+
+\subsection{Notation and units}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{0.26\linewidth}X@{}}\toprule
+Symbol & Meaning \\\midrule
+$S_i,S$ & Local and full plant state spaces.\\
+$A_{ij},C_i$ & Local coupling and record matrices.\\
+$\mathcal W,P_i,V_i$ & Central predictive row space, its local restriction, and local strong closure.\\
+$Y,Z,T$ & Central, local record, and strong local label tuples.\\
+$C_W,\Gamma$ & Conditional Wyner information and additional closure overhead.\\
+$K,K_{\rm priv}$ & Transition kernel in stochastic sections; kernel subspace and private kernel in the affine-fiber proof.\\
+$R_i,R$ & Linear right inverse; independent random seed in prediction experiments.\\
+$L,\tau,B$ & Microscopic length, trajectory duration, and intervention budget in Section~8.\\\bottomrule
+\end{tabularx}
+\end{center}
+Throughout the linear theory, one field symbol has log-cardinality one in base $q$ (equivalently $\log_2 q$ bits before rounding). Binary registers require integer bit widths separately at each node. Entropies in rank identities use base $q$; binary examples and explicit bit-valued bounds use base two. A local alphabet of size $q^r$ occupies $\lceil r\log_2q\rceil$ binary bits or exactly $r$ field symbols. Sums of field ranks are not, in general, sums of rounded binary widths.
+
+\subsection{Architecture is part of the definition}
+A centralized quotient is not yet a self-projection in the stronger sense studied here. Fix a decomposition $S=\prod_i S_i$ and a directed communication graph $G$ specifying the allowed direct transfers per tick. Initial states range over the entire Cartesian product unless explicitly restricted. A representation must retain designated local records $o_i(s_i)$, be initialized by local maps, and evolve by a causal network with no access to discarded states after initialization. The reduced network is a replacement realization of the specified process, not an extra oracle attached to the original one. It need not coexist with a full microscopic copy. If coexistence is required its storage and interface costs must be added separately. In particular, this paper proves architecture-preserving replacement, not spontaneous construction of a self-model within an independently retained microscopic system.
+\begin{definition}[Exact product self-projection]\label{def:gsp}
+For a deterministic autonomous network $s'_i=F_i(s_{N(i)})$, an exact product self-projection consists of surjective local encoders $e_i:S_i\to Z_i$, local decoders $d_i:Z_i\to O_i$, and local updates $\bar F_i$ on encoded incoming states such that
+\[
+ d_i(e_i(s_i))=o_i(s_i),\qquad e_i(F_i(s_{N(i)}))=\bar F_i((e_j(s_j))_{j\in N(i)}).
+\]
+The self-neighborhood is allowed. Memory cost is $\sum_i\lceil\log_2|Z_i|\rceil$ bits, measured at tick boundaries, with fixed-width registers; local scratch may not retain information across ticks, and program descriptions, initialization work, clocks, and messages are separate resources. Any persistent scratch is included in the encoded state. A projection is proper if this cost is strictly smaller than the corresponding full-state cost. Additional bounds on communication and initialization may be imposed. All records and feedback needed to specify the task must be declared before minimization.
+\end{definition}
+This definition has a meaningful failure condition: an exact product projection may require the full original state at every component. Identity is a feasible but not necessarily proper projection. Arbitrary encoders are permitted; linearity is not assumed in the lower bound. This strong (homomorphic) condition preserves component ownership, the tick schedule, specified dependencies, and the encoded trajectory; centralized recoding, extra intermediate time, correlated initialization, access to discarded state, or counterfactual changes in the architecture are different models.
+
+\section{Global self-projection: exact memory and communication}
+\subsection{Finite linear networks}
+Let $S_i=\mathbb F_q^{n_i}$, $o_i(x_i)=C_ix_i$, and $x'_i=\sum_j A_{ij}x_j$, over a finite field $\mathbb F_q$, with $C_i\in\mathbb F_q^{m_i\times n_i}$ and $A_{ij}\in\mathbb F_q^{n_i\times n_j}$. Self-couplings $i=j$ are included. An edge $j\to i$ is allowed whenever $A_{ij}$ is nonzero. In particular an observer record may be a designated local memory register and its contents may affect other updates. Define $V_i^{(0)}=\operatorname{row}(C_i)$ and iterate
+\begin{equation}\label{eq:iter}
+ V_j^{(t+1)}=V_j^{(t)}+\sum_i V_i^{(t)} A_{ij}.
+\end{equation}
+All spaces are subspaces of the local dual. Their dimensions are nondecreasing and bounded by $n_j$, so the iteration stabilizes after at most $\sum_j n_j$ strict rounds. Write $V_i$ for the fixed point and $v_i=\dim V_i$. It is the least tuple containing the observation rows and closed under each individual coupling pullback. It includes every backward path of coupling maps, with sums taken only after the paths are generated.
+\begin{theorem}[Minimum exact local representation]\label{thm:local}
+Over $\mathbb F_q$, the simultaneous minimum local alphabet sizes are $q^{v_i}$, even for nonlinear encoders and updates. Consequently the minimum fixed-width state memory is $\sum_i v_i$ field symbols. A linear construction attains the bound simultaneously at every node. The corresponding binary storage minimum is $\sum_i\lceil v_i\log_2q\rceil$ bits. A proper projection exists exactly when $\sum_i v_i<\sum_i n_i$.
+\end{theorem}
+\begin{proof}
+For any feasible encoders, define $U_i$ as the space of linear functionals constant on each fiber of $e_i$. Record preservation gives $\operatorname{row}(C_i)\subseteq U_i$. If $u\in U_i$ and $e_j(x_j)=e_j(\tilde x_j)$, compare two complete initial states differing only in component $j$. Their encoded inputs agree, hence their next encoded states at $i$ agree. Since $u$ is constant on fibers, $uA_{ij}(x_j-\tilde x_j)=0$. Thus $uA_{ij}\in U_j$. By leastness, $V_i\subseteq U_i$ for each $i$. If $B_i$ has basis rows of $V_i$, each fiber of $e_i$ is contained in a fiber of $B_i$. The full local state space realizes every one of the $q^{v_i}$ values of $B_i x_i$; hence the claimed cardinality lower bound.
+
+For achievability take $z_i=B_i x_i$. Closure gives matrices $D_{ij}$ with $B_iA_{ij}=D_{ij}B_j$, and $C_i=E_iB_i$. Hence
+\[
+ z'_i=\sum_jD_{ij}z_j,\qquad o_i=E_i z_i.
+\]
+This realization uses only the prescribed local inputs and does not query discarded state. It achieves the lower bound and preserves every record history by induction. Local fixed-width encoders need $v_i$ field symbols each. The criterion for strict saving follows.
+\end{proof}
+
+The proof uses componentwise invariant-subspace closure. Hartmanis and Stearns' partition-pair theory of sequential machine decomposition \cite{hartmanis,hs} is a close antecedent: local partitions and their substitution properties control realizability and information flow. Pappas' linear bisimulation \cite{bisim} characterizes linear quotient maps; structured reduction of interconnected systems \cite{sandberg} respects interconnection topology. Distributed-observer design instead reconstructs the state of a retained plant, often with convergence over time; structural partial observability asks what target coordinates can be inferred from structural information \cite{han,structobs}. Compositional verification studies congruences that preserve specified properties under synchronous composition \cite{compverify}. Here the objective is the exact minimum persistent alphabets of a replacement on a fixed ownership graph. The present specialization fixes the original product ownership, allows arbitrary local encoders, and makes the minimum cardinalities and synchronous edge widths explicit. The three-tier characterization below connects this closure mechanism to record realization and common information.
+\begin{corollary}[Exact edge capacities]\label{cor:comm}
+Assume each tick consists of one simultaneous round of deterministic, fixed-width point-to-point messages in field symbols, with each outgoing message depending only on the sender's current encoded state and no relay within a tick. For $j\ne i$, the minimum width in field symbols on edge $j\to i$, simultaneously attainable with the minimum state memory, is
+\[
+ b_{ij}=\rk(B_iA_{ij}).
+\]
+No message is needed if this rank is zero.
+\end{corollary}
+\begin{proof}
+The sender can encode the linear image $D_{ij}z_j$ in $b_{ij}$ field symbols using a basis of its image, and the receiver can sum the contributions. For necessity, hold every other local initial state fixed and vary $x_j$. If two choices send the same message on $j\to i$, the receiver sees the same own state and the same incoming messages from other nodes. Its next encoded state agrees. By Theorem~\ref{thm:local}'s fiber argument, its next $B_i x'_i$ agrees, so the two choices have the same $B_iA_{ij}x_j$. This map has $q^{b_{ij}}$ possible values, which must be distinguished. The necessity argument uses tick zero alone, under the full-product initial-state assumption and the simultaneous no-relay condition. It therefore applies at every restart from such a domain.
+\end{proof}
+
+\subsection{Centralized observation and distributed realization}
+Let $A$ be the full block matrix and $C$ the stacked local observation matrix. The centralized predictive row space is
+\[
+ \mathcal W=\Span\{\operatorname{row}(CA^t):t\ge0\}.
+\]
+Two initial states have identical full record histories exactly when their difference lies in $\mathcal W^\perp$. Thus every centralized exact deterministic predictor needs at least $q^{\dim \mathcal W}$ states; a basis of $\mathcal W$ supplies a matching closed linear quotient since $\mathcal W A\subseteq \mathcal W$. This is classical linear observability. Embed each $V_i$ into the full dual and take their direct sum. It contains $\operatorname{row}(C)$ and is invariant under multiplication by $A$, so $\mathcal W\subseteq\bigoplus_i V_i$.
+\begin{definition}[Homomorphic overhead]
+The homomorphic overhead $\Delta_{\rm hom}=\sum_i v_i-\dim \mathcal W\ge0$ is the extra memory of a strong product quotient relative to centralized prediction. Write $\Delta=\Delta_{\rm hom}$ for brevity. This overhead is measured in field symbols; binary storage requires rounding the width of each register separately.
+\end{definition}
+The centralized space sums paths through the network; the product closure keeps each local contribution separately representable. Path cancellation may remove information from every future record while the requirement of preserving the encoded intermediate trajectory retains it. The next theorem distinguishes these requirements exactly.
+
+\subsection{Local record realization without homomorphic closure}
+The weaker model retains local initialization, synchronous updates and local records on the original directed graph, but does not demand that the replacement states equal the original encoded states after initialization. Messages may carry the full local labels; no additional width cap is imposed. A replacement may use any local update rule (and independent local randomness for a stochastic original), but has no access to the discarded initial state. This distinction is substantive: a product encoder can suffice to predict a history without defining a lumpable partition of the original dynamics.
+
+Let $S=\prod_i S_i$ be a finite autonomous network, $o(s)=(o_i(s_i))_i$ its deterministic joint record, and $K(s'\mid s)=\prod_i K_i(s_i'\mid s_{N(i)})$ its transition kernel. Deterministic updates are included as point-mass kernels. Write $\mathcal L(s)$ for the law of the complete joint record history starting at $s$, including tick zero. Equality of these laws means equality of all finite word probabilities. Define the local contextual equivalence $\equiv_i$ by
+\[
+ u\equiv_i v\quad\Longleftrightarrow\quad
+ \mathcal L(u,s_{-i})=\mathcal L(v,s_{-i})\quad\text{for every }s_{-i}.
+\]
+Let $\mu_i=|S_i/\!\equiv_i|$.
+\begin{theorem}[Exact local record realization]\label{thm:record}
+On the full product domain, $\mu_i$ is the simultaneous minimum local alphabet size for all exact record-only replacement networks on the original graph, with deterministic local initialization, arbitrary local updates and deterministic local record decoding. The stochastic case permits independent local randomness at each tick. No communication cap other than the graph and one simultaneous round of full labels is assumed. In particular, the minimum equals the minimum for local initial encoders followed by arbitrary centralized record generation.
+\end{theorem}
+\begin{proof}
+If two initial values of block $i$ have the same encoded label, fixing all other blocks gives the same complete replacement initial state. Its record law is then identical for the two inputs, so every feasible encoder refines $\equiv_i$. This proves the lower bound even with centralized continuation.
+
+For achievability let $e_i$ be the class map and choose a representative $r_i(z_i)$ of each class. Put $e(s)=(e_i(s_i))_i$ and $r(z)=(r_i(z_i))_i$. Changing one coordinate at a time shows $\mathcal L(s)=\mathcal L(r(e(s)))$. In particular the local record is constant on its class. Initialize by $z=e(s)$. At each tick, node $i$ samples a temporary value $s'_i$ from $K_i(\cdot\mid (r_j(z_j))_{j\in N(i)})$ and stores $e_i(s'_i)$. All temporary values and representatives may be discarded before the next tick; they are not persistent memory. Equivalently the local transition is a precomputed kernel on the incoming class labels, obtained by summing $K_i$ over each output class. It can therefore be specified without reconstructing a microscopic state at runtime. This does not bound the cost of constructing, storing, or sampling that kernel: explicit tables may be exponentially large in the number of incoming label bits, and a direct evaluation can require microscopic working space. The updates are independent given the current labels, and use only original incoming edges.
+
+To prove preservation, induct on the number of recorded ticks. At zero the record agrees. For a longer word from $s$, the original law equals that from $r(e(s))$. Its first transition is exactly the product law sampled by the replacement before re-encoding. Conditional on the sampled $s'$, the induction hypothesis identifies the remaining record law of the replacement initialized by $e(s')$ with that of the original from $s'$. Summing over $s'$ establishes equality for the whole word. Thus the class alphabets attain the lower bound. The proof requires neither equality of the distribution of future encoded microscopic states nor a Markov quotient of trace classes.
+\end{proof}
+This uses trace equivalence, rather than probabilistic bisimulation, as the relevant observational relation; see \cite{doyen,ls}. The contextual product construction uses a finite representative argument to attain the trace-based minimum locally. In contrast to decentralized state estimation \cite{han}, the target is the designated output history rather than full plant recovery. Restricting the initial domain, allowing correlated initialization, or imposing message widths can change the problem. The stochastic trace relation is computable by finite-dimensional linear span methods: with record diagonal selectors $D_y$ and the global transition matrix $K$, close the all-ones column under $D_yK$ for each record $y$. Equal coordinates on this span are exactly equal word probabilities; the span has dimension at most $|S|$. This standard weighted-automata construction (compare \cite{schutzenberger}) is polynomial in the explicit state-space and transition-table sizes; the global state space can grow exponentially with the number of nodes.
+
+\begin{proposition}[Randomized initialization can reduce memory]\label{prop:randominit}
+For finite stochastic networks, the deterministic-initialization hypothesis of Theorem~\ref{thm:record} is essential. Even one component can have arbitrarily many distinct predictive laws while an exact replacement with randomized initialization requires only three states.
+\end{proposition}
+\begin{proof}
+Choose a finite set $P\subseteq[0,1]$ containing $0,1$ and at least one interior point. The original states are $s_p$ for $p\in P$, all with record zero, and an absorbing state $b$ with record one. Set $s_p\to b$ with probability $p$ and $s_p\to s_0$ with probability $1-p$; hence $s_0$ is absorbing. The initial state $s_p$ generates the record word $0,1,1,\ldots$ with probability $p$ and $0,0,0,\ldots$ otherwise. All $|P|+1$ states have distinct predictive laws. The replacement has states $z_0,z_1,z_b$ with records $0,0,1$, respectively, and deterministic transitions $z_0\to z_0$, $z_1\to z_b$, $z_b\to z_b$. Initialize $s_p$ to $z_1$ with probability $p$ and to $z_0$ otherwise; initialize $b$ to $z_b$. This exactly reproduces every record law. Two zero-record states are necessary to produce different conditional future laws, and a one-record state is necessary for $b$, so three states are minimal with deterministic record decoding.
+\end{proof}
+This separates deterministic trace classes from convex realizations of stochastic predictions. The theorem characterizes the former; general minimum randomized realizations constitute a separate optimization problem.
+
+\begin{corollary}[Linear three-tier minimum]\label{cor:recordlinear}
+For the finite-field linear model, the centralized, arbitrary local record, and homomorphic local minima in field-symbol units are respectively
+\[
+ \dim \mathcal W,\qquad \sum_i p_i,\qquad \sum_i v_i,
+\]
+where $P_i=\mathcal W|_{S_i}$ and $p_i=\dim P_i$. The arbitrary local record minimum is attained on the original graph without an extra tick. The construction gives a simultaneous edge-width upper bound of $\rk(Q_iA_{ij}R_j)$ field symbols for $j\ne i$, with $Q_i,R_j$ defined in the proof. Optimizing these widths over arbitrary record-only realizations is a separate problem. The strong-tier edge lower bound does not transfer: the weak update need not produce the original encoded next state, and its right inverses may be chosen differently.
+\end{corollary}
+\begin{proof}
+Two values of block $i$ are contextually equivalent exactly when their difference is annihilated by $P_i$, since full record histories are the linear evaluations in $\mathcal W$. Hence $\mu_i=q^{p_i}$. More explicitly, choose $Q_i$ with basis rows of $P_i$ and a linear right inverse $R_i$, so $Q_iR_i=I_{p_i}$, including the zero-dimensional case. The local replacement stores $z_i=Q_i x_i$ initially and updates $z_i'=\sum_j Q_iA_{ij}R_jz_j$. For any $x$, the representative $(R_iQ_ix_i)_i$ differs from $x$ by an element of $\mathcal W^\perp$; the latter is $A$-invariant. Repeating the replacement therefore preserves all records. The other minima were established above. The construction needs only original incoming labels. The matrices $Q_iA_{ij}R_j$ may be computed offline; online evaluation can accumulate the $p_i$-symbol output directly, without constructing the microscopic representatives. This is a particular linear implementation, not an optimal total-space or runtime result. On edge $j\to i$, send the contribution $Q_iA_{ij}R_jz_j$ using coordinates in a basis of its image; this attains the stated upper bound.
+\end{proof}
+In the linear model we can now distinguish the genuinely necessary distributed record overhead $\Delta_{\rm rec}=\sum_i p_i-\dim \mathcal W$ from the additional homomorphic closure overhead $\Gamma=\sum_i(v_i-p_i)$. Their sum is $\Delta_{\rm hom}$. Without additional constraints, $\Gamma$ cannot be interpreted as an unavoidable cost of local record reproduction.
+
+\subsection{An exact information decomposition of homomorphic overhead}
+Recall the local predictive space $P_i=\mathcal W|_{S_i}$ and its dimension $p_i$. Thus $P_i\subseteq V_i$. Let $Y=BX$ for a basis matrix $B$ of $\mathcal W$, with $X$ uniform on the full state space over $\mathbb F_q$. Write $C_W(X\mid Y)$ for the average over $y$ (with logarithms in base $q$) of $\inf_T I(X;T\mid Y=y)$, where the local blocks are conditionally independent given $T$ in each fiber, extending Wyner's common information \cite{wyner,conditionalwyner}.
+\begin{theorem}[Hidden dependence and dynamical closure]\label{thm:decomp}
+With the three memory minima of Corollary~\ref{cor:recordlinear} and the uniform initial law,
+\begin{equation}\label{eq:decomp}
+ \boxed{\Delta=C_W(X\mid Y)+\sum_i(v_i-p_i),\qquad C_W(X\mid Y)=\sum_i p_i-\dim \mathcal W.}
+\end{equation}
+The information identity assumes the full uniform initial law; the worst-case memory statements do not. The first term is residual distributed dependence under a centralized operational description. The second is the additional memory required by the stronger local dynamical closure condition. Corollary~\ref{cor:recordlinear} gives a decentralized record realization at that cost; the additional term is specific to homomorphic closure.
+\end{theorem}
+\begin{proof}
+The memory minima are given by Corollary~\ref{cor:recordlinear}. Put $K=\ker B$, $K_i=K\cap S_i$ (using the natural block embedding), and $K_{\rm priv}=\bigoplus_i K_i$. Each conditional law is uniform on an affine translate of $K$. For any product mixture realizing that law, every positive-weight product support is contained in the affine fiber. Varying a single coordinate block inside such a rectangle (a Cartesian product of local supports) gives differences in $K_i$. Therefore the coset label modulo $K_{\rm priv}$ is constant on every conditional product component. Its entropy is $\dim K-\dim K_{\rm priv}$, so it lower bounds the Wyner objective by data processing. Conversely, conditioning on that coset label yields the uniform product law on a translate of $K_{\rm priv}$, and attains the bound. Since $K_i=P_i^\perp$, rank-nullity gives $\dim K-\dim K_{\rm priv}=\sum_i p_i-\dim \mathcal W$. Subtracting and adding $\sum_i p_i$ in the definition of $\Delta$ proves the decomposition.
+\end{proof}
+The conditional-support argument is self-contained. Its use here ties a static generative invariant to an exact dynamical realization cost. The identity separates the information required by distributed records from the additional cost of preserving internal dynamics.
+
+For binary fixed-width storage over a nonbinary field, round each local log-cardinality separately. The resulting rounded bit-memory differences need not equal the unrounded entropy differences.
+
+\subsection{Controlled networks and record-driven feedback}\label{sec:controlled}
+Fix a finite product action alphabet $\mathcal U=\prod_i\mathcal U_i$. Node $i$ receives its own action $a_i$ and uses $K_{i,a_i}(s'_i\mid s_{N(i)})$; its next-state noise is independent of other nodes conditional on the state and action tuple. The joint record is still $o(s)$. Require exact reproduction from every initial state for every finite open-loop action word. This includes constant actions and permits local adaptive controllers that select $a_i$ from their own past records, past actions and independent random seeds. Controller memory and action interfaces must be identical and accounted for on both sides. Common policies using the joint record are a mathematical comparison class; their physical implementation is not assumed to be local. The embedded digital realization in Corollary~\ref{thm:embeddedsimulation} uses local controllers with their declared local action inputs. The actions are applied after the current record and before the next transition; no hidden-state-dependent choice of action is presumed.
+
+\begin{theorem}[Controlled contextual realization]\label{thm:controlled}
+Define the contextual relation as in Theorem~\ref{thm:record}, but with equality of record laws required for every finite open-loop action word. The corresponding local class counts are the simultaneous minimum local alphabets for exact controlled record-only reproduction. They are attained on the original graph, with access only to the corresponding local action. The resulting replacement also preserves the joint record and action laws under any common record-driven causal policy, including distributed feedback policies.
+\end{theorem}
+\begin{proof}
+The lower bound follows by fixing the other initial states and an action word witnessing distinct laws. For the upper bound choose a representative of each contextual class. For any fixed action word, replacing initial components one at a time preserves its record law. Use the representative-based local kernel of Theorem~\ref{thm:record} with $K_{i,a_i}$ in place of $K_i$. Induct on word length, first applying the initial action to the representatives and then applying the induction hypothesis to the remaining word from each sampled next state. This proves equality for every fixed word. For a deterministic feedback policy, a given joint record history determines its action word; the probability of that history under the policy equals its probability under that fixed word, by the causal factorization. Integrating over common policy seeds proves the randomized case. Internal controller state may be retained explicitly; if it is separately minimized, it is a different problem.
+\end{proof}
+
+\begin{corollary}[Controlled linear three-tier minimum]\label{cor:controlledlinear}
+Suppose $x'_i=\sum_j A_{ij}^{a_i}x_j+b_i^{a_i}$ over $\mathbb F_q$, with the actions and offsets known at the corresponding receiving node. Write $A^a$ for the stacked matrix. Define $\mathcal W_*$ as the least full row space containing $\operatorname{row}(C)$ and closed under right multiplication by every $A^a$. Define $V_{*,j}$ by closing the local record rows under every individual pullback $V_{*,i}A_{ij}^{a_i}$, and put $P_{*,i}=\mathcal W_*|_{S_i}$. Then the three minima for universal controlled realization, in field-symbol units, are
+\[
+ \dim \mathcal W_*,\qquad \sum_i\dim P_{*,i},\qquad \sum_i\dim V_{*,i}.
+\]
+They hold against nonlinear encoders. The conditional Wyner and closure decomposition of Theorem~\ref{thm:decomp} holds with these spaces under uniform initial states, and the weak and strong realizations preserve record-driven feedback.
+\end{corollary}
+\begin{proof}
+Under a fixed action word, differences of initial states propagate by products of the matrices $A^a$; offsets cancel. Consequently equality of all controlled record histories is exactly annihilation by $\mathcal W_*$. Its basis gives a closed centralized affine realization. Theorem~\ref{thm:controlled} gives the local record minima; choosing right inverses of the local predictive bases yields the same explicit affine update as in Corollary~\ref{cor:recordlinear}, with the offset projected onto the receiving basis. For strong quotients apply the fiber argument of Theorem~\ref{thm:local} separately for every allowed local action; closure under all pullbacks is necessary and sufficient. The spaces contain their respective record rows and $\mathcal W_*\subseteq\bigoplus_i V_{*,i}$ by invariance under all modes. The affine-fiber proof of Theorem~\ref{thm:decomp} depends only on these spaces and the uniform input, so it applies unchanged. Feedback preservation follows from Theorem~\ref{thm:controlled}, or directly by the strong commutation identities.
+\end{proof}
+Universal open-loop equivalence models the ability to select counterfactual experiments, not a requirement that a single fixed controller actually perform every experiment on one trajectory. It is the relevant contract when a replacement must work for every permitted controller. The centralized switched-system observability construction has established realization-theoretic antecedents \cite{petreczky}. The assertion here is the joint characterization of the three local-architecture costs, not a new centralized realization theorem. Universal control is important: a single restricted policy may have a smaller predictive space, and if it depends on discarded microscopic values it need not be implementable on the quotient.
+
+For example, one node has a binary register $x\in\mathbb F_2^n$ and a record bit $m$, and its action selects an index $a$. Set $m'=x_a$ and $x'=x+me_a$. The observer records the selected bit and also changes it using its own memory. If $a$ is held fixed, all three minima are two bits; the first two records give $m,x_a$, and these two bits close. If every action is permitted, the first record and the next record for each possible first action determine $m$ and every $x_a$, so all three controlled minima are $n+1$. This demonstrates that allowing observation to act on the system can change the minimal representation itself, not just the sequence of records.
+
+\section{Interventional completeness: when preservation becomes prediction}\label{sec:activate}
+The preceding overheads were defined for a fixed observational interface. We now show that a precisely specified enlargement of that interface makes the strong realization cost an ordinary predictive cost. The interventions below are operations on existing local registers, not observations of their discarded contents. They must be declared, available and charged in a physical implementation. The point is a comparison between two mathematical interfaces, not a claim that every embedded observer has access to these operations.
+
+\subsection{A nonlinear characterization by local context interventions}
+Take a deterministic finite product network as in Definition~\ref{def:gsp}, or a finite family of deterministic local update modes as in Section~\ref{sec:controlled}. Let $E_i^*$ be the coarsest feasible local equivalence for strong record-preserving closure under all the original modes; it exists by finite refinement: begin with local record classes and repeatedly split sender classes whenever varying that sender in a fixed context changes a recipient class under an original mode. Every feasible tuple refines every iterate; the stable tuple is feasible by changing one input at a time. Theorem~\ref{thm:stochastic} gives the stochastic extension. Put $T_i=S_i/E_i^*$, and $T=(T_i)_i$ for the resulting label of the full state. Augment the admissible mode words with context operations: for each $i$ and each tuple $b_{-i}$ of other local states, hold component $i$ and set every other component to its prescribed constant $b_j$. No operation reads any original hidden value. These operations take ticks; the schedule and chosen constants are known. The record interface is unchanged.
+
+\begin{theorem}[Interventional completeness for finite deterministic networks]\label{thm:activegeneral}
+Assume that for each node every context reset holding that node and setting all other nodes to arbitrary prescribed constants is available. The equality relation on full record histories for all words of the enlarged mode alphabet is exactly equality of $T$. Consequently the minimum centralized predictive alphabet is $\prod_i |T_i|$, and the minimum local record-only alphabets are $|T_i|$. These are the original strong local alphabets, with no assumption of linearity. In log-cardinality units the centralized active minimum equals the original strong local memory. If binary registers are rounded separately, the equality concerns unrounded log-cardinalities rather than the rounded sum.
+\end{theorem}
+\begin{proof}
+Write $s\sim^+t$ if their records agree under all enlarged mode words. This equivalence respects each original transition and each context operation, since any such operation may be prepended to a continuation word. Define a local relation $u\approx_i v$ by $(u,b_{-i})\sim^+(v,b_{-i})$ for every context. Records agree on these classes. If $s\sim^+t$, applying the context operation holding $i$ gives $s_i\approx_i t_i$. Conversely, if all coordinates are locally equivalent, replacing one coordinate at a time gives $s\sim^+t$. Thus $\sim^+$ is a product relation.
+
+If two input tuples agree in every $\approx_i$ class, the corresponding global states are $\sim^+$-equivalent. After any original mode their global next states remain equivalent, hence every next coordinate agrees in its $\approx_i$ class. The tuple of local relations is therefore a feasible strong quotient of the original network. By coarsestness, $\approx_i$ refines $E_i^*$. In the opposite direction the original strong quotient respects every context operation: a held class stays fixed and a reset class is known from its constant. Hence it reproduces all enlarged histories and equality of $T$ implies $\sim^+$. The relations coincide. The alphabet bounds follow from distinct deterministic histories and the contextual characterization of Theorem~\ref{thm:controlled}; the original strong quotient with reset labels attains both bounds.
+\end{proof}
+The general connection between bisimulation and sufficiently rich testing has a foundational antecedent in Larsen and Skou \cite{ls}. Here the concrete addition is the sufficiency of local context operations and their recovery of the original product structure, for deterministic networks. This result converts the strong closure requirement into an enlarged record-only task. It does not say that the same memory was necessary for the original passive records. The general theorem requires the ability to prescribe arbitrary constants to the other components, which may be expensive. In the linear model substantially weaker interventions suffice.
+
+The deterministic assumption cannot simply be removed. For example, in the one-component network of Proposition~\ref{prop:randominit} with $P=\{0,1/2,1\}$, add two zero-record states $u,v$. Let $u$ transition to $s_{1/2}$ and $v$ transition to the equiprobable mixture of $s_0,s_1$. Their entire record laws agree, including under hold or constant-reset commands, but any strong quotient must distinguish $u,v$: the three $s_p$ have distinct predictive laws, and the next-class distributions from $u,v$ differ. In a one-component system context operations hold the component, so they cannot remove this obstruction. An inert additional component gives the same distinction for a product network. Equality of mixtures of predictive laws is weaker than equality of their class distributions.
+
+\subsection{Linear intervention--architecture duality}
+Let $A^a$ be the original finite family of linear transition matrices, with local output rows as in Corollary~\ref{cor:controlledlinear}; the autonomous case uses a single $A$. For a partition $\mathcal G$ of the component indices, group the state into the blocks $S_g=\bigoplus_{i\in g}S_i$. Let $V_g^{\mathcal G}$ be the least tuple of grouped local dual spaces containing the corresponding record rows and closed under all grouped coupling pullbacks. Write $M_{\rm hom}(\mathcal G)=\sum_g\dim V_g^{\mathcal G}$. Here grouping permits joint initialization and within-group computation; it is a different architecture from the original singleton decomposition. For each original component let $E_i$ denote the coordinate projector on the full state. Consider a finite collection of diagonal local scalar modes
+\[
+ D^b=\sum_i\lambda_i^b E_i,\qquad \lambda_i^b\in\mathbb F_q.
+\]
+A mode multiplies each entire local register by its prescribed scalar, without reading it. It may be carried out by simultaneous local operations with a predeclared schedule, in a separate tick from an original transition. Define $\mathcal G_D$ to group exactly the nodes with identical scalar signatures $(\lambda_i^b)_b$. All modes are known; the claim concerns arbitrary words over the original and scalar modes, not an arbitrary mixture of partial original updates within one tick.
+
+\begin{theorem}[Exact intervention--architecture duality]\label{thm:actlinear}
+Let $\mathcal W_D$ be the centralized predictive row space for words in the original linear modes and the scalar modes. Then
+\[
+ \mathcal W_D=\bigoplus_{g\in\mathcal G_D} V_g^{\mathcal G_D},\qquad
+ M_{\rm central}^{D}=M_{\rm hom}(\mathcal G_D).
+\]
+In particular, pairwise distinct node signatures activate the entire original singleton strong closure $\bigoplus_i V_i$. If every original mode is invertible and $q>2$, one can choose all scalar modes invertible: $b=\lceil\log_{q-1}r\rceil$ scalar modes suffice for $r$ nodes. Over any finite field $b=\lceil\log_q r\rceil$ modes suffice if zero scalars are permitted. These are sufficient alphabet sizes for a pair-separating signature; Corollary~\ref{cor:scalarcount} gives their universal optimality. They are not lower bounds on the number of experiments for a particular network.
+\end{theorem}
+\begin{proof}
+The usual predictive word space is the least full row space containing the output rows and invariant under right multiplication by all original and scalar modes. For each signature group $g$ and every other group $h$, choose a mode $b(h)$ on which the signatures differ. The polynomial in commuting scalar matrices
+\[
+ \prod_{h\ne g}\frac{D^{b(h)}-\lambda_h^{b(h)}I}{\lambda_g^{b(h)}-\lambda_h^{b(h)}}
+\]
+is precisely the projector onto $S_g$: it is one on $g$, zero on every other group. The empty product is the identity. Invariance under each scalar matrix implies invariance under their linear combinations and products, so $\mathcal W_D$ contains its separate group projections. Its group row spaces contain the local records and are closed under every individual grouped coupling pullback, by first multiplying by an original mode and then projecting onto the desired source group. Thus they contain $V_g^{\mathcal G_D}$. Conversely the direct sum of these minimal spaces contains the record rows and is invariant under each original mode by closure, and under each scalar mode because that mode is scalar on each group. Minimality gives equality. The rank formula follows from controlled linear observability. Assign distinct words of length $b$ over $\mathbb F_q$ (or $\mathbb F_q^\times$) to the $r$ nodes to obtain the stated constructions. If all modes are invertible, every finite word is a permutation of the full finite state space.
+\end{proof}
+The proof uses standard switched-system observability and elementary polynomial interpolation, not a new general switched-system realization theorem \cite{petreczky,switchedreduce}. Its additional content is the exact identification of a mode alphabet's distinguishability partition with the architecture whose strong memory it activates. All grouped costs are determined by the same row-closure mechanism. For a single signature group no new distinction is added to the original predictive row space; refining the signature partition can only increase the activated space. This interpolates between passive centralized prediction and full local closure without introducing a new record map.
+
+
+\begin{corollary}[Sharp universal scalar-mode count]\label{cor:scalarcount}
+Among scalar-mode families chosen for $r\ge2$ nodes independently of the particular network, with arbitrary finite local register dimensions, a universal guarantee of full singleton activation requires pairwise distinct node signatures. The minimum number of scalar modes for this guarantee is $\lceil\log_q r\rceil$ if zero scalars are allowed and $\lceil\log_{q-1}r\rceil$ if all scalars must be nonzero and $q>2$. Over the binary field, reversible scalar modes cannot give this universal guarantee for two or more nodes. A fixed network can require fewer modes.
+\end{corollary}
+\begin{proof}
+Sufficiency was proved in Theorem~\ref{thm:actlinear}. If two distinct nodes share a signature, put $(c,a)\in\mathbb F_q^2$ at one and $b\in\mathbb F_q$ at the other, recording only $c$. Use the invertible update $c'=c+a+b$, $a'=a$, $b'=b$, with every other node inert and unrecorded. The original centralized predictive space is spanned by the rows of $c$ and $a+b$. This two-dimensional space is invariant under every scalar mode since the three active coordinates have identical scalar signatures. But the singleton closure requires the two independent rows $c,a$ at the first node and $b$ at the second, a total of three. Thus full activation fails even for an invertible original network. Counting the number of possible signatures yields necessity, including the binary nonzero-scalar obstruction. The modes are counted as distinct admissible transition options, not as ticks or experiments.
+\end{proof}
+
+\subsection{Information accounting under interface expansion}
+Use singleton-separating signatures in Theorem~\ref{thm:actlinear}. Let $Y$ be the original centralized predictive label, $Z$ the original tuple of minimum record-only labels, and $T$ the tuple of strong local labels. Each is a deterministic function of the next, $X\mapsto T\mapsto Z\mapsto Y$. The enlarged interface has predictive label $T$. The labels represent equivalence classes under all admissible experiments, not a claim that one physical trajectory can read every counterfactual outcome. Under the uniform input law the exact information gain, in base $q$, is
+\begin{equation}\label{eq:activeledger}
+ \boxed{H(T\mid Y)=C_W(X\mid Y)+\Gamma,\quad
+ H(Z\mid Y)=C_W(X\mid Y),\quad H(T\mid Z)=\Gamma.}
+\end{equation}
+Indeed the labels are surjective linear images, with ranks $\dim \mathcal W,\sum_i p_i,\sum_i v_i$; the chain rule and Theorem~\ref{thm:decomp} prove the claim. Thus the original homomorphic overhead equals the extra predictive information needed for the expanded interface, with the two separate contributions already measured by the three-tier theorem. For independent nonuniform inputs, the same entropy chain rule holds and Proposition~\ref{prop:entropy} identifies the first term, while $H(T\mid Z)=\sum_i H(T_i\mid Z_i)$ replaces the rank difference. This is an entropy statement, not a fixed-width cost equality outside the uniform linear case.
+
+For any nested sequence of permitted scalar-mode alphabets with predictive labels $Y_0,\ldots,Y_m$, refinement gives $H(Y_m\mid Y_0)=\sum_{j=1}^m H(Y_j\mid Y_{j-1})$. Each earlier label is a deterministic function of the next; for uniform inputs each increment is a rank difference. This compares interfaces without charging repeated copies as free observations; it is distinct from a single-trajectory adaptive information ledger. The single-trajectory result in Theorem~\ref{thm:trajectory} instead uses only records actually produced on one run.
+
+\subsection{Finite experimental witnesses and robust record-only memory}\label{sec:robustactive}
+Consider any original or enlarged finite linear mode alphabet, with centralized predictive space $\mathcal W_*$ and local predictive restrictions $P_{*,i}$. Write $w_*=\dim \mathcal W_*$, $p_{*,i}=\dim P_{*,i}$, and $N=\sum_i n_i$. The span of rows of words of length at most $t$ stabilizes by $t=N$: if a round does not increase dimension, all subsequent rounds coincide. Thus $\mathcal W_*$ has a basis consisting of actual experiment rows $c A^{a_t}\cdots A^{a_1}$, with a designated record row $c$ and $t\le N$. Each is measured in a fixed finite open-loop word; affine offsets, if present, are known and can be subtracted. For each $i$, some subset of those experiment rows restricts to a basis of $P_{*,i}$. Unlike a formal row-space basis assembled by arbitrary linear combinations, these tests are individual executable words. The converse below assumes that each test can start afresh from the same initialization task; it does not assert that a single embedded observer on one trajectory can obtain all counterfactual records. Theorem~\ref{thm:trajectory} separately treats a single-trajectory example with no restarts.
+
+For the isolation modes $E_i$ there is also a direct local witness construction. The local strong space $V_j$ is spanned by individual path rows
+\[
+ c_{i_t}A^{a_t}_{i_t i_{t-1}}\cdots A^{a_1}_{i_1 j},\qquad i_0=j,\quad t\le N.
+\]
+Each is read as a designated output by applying $E_j$, then $A^{a_1}$, then $E_{i_1}$, then $A^{a_2}$, and so on, ending at the designated record. The record at length zero needs no transition, and the final projection can be omitted because the designated record is local. Thus a local basis can be witnessed with at most $2N$ transition ticks per test and without contributions from other original blocks. Known affine offsets can be subtracted from the recorded value. The following more general converse does not require isolation.
+
+\begin{theorem}[Approximate controlled predictive memory converse]\label{thm:activeapprox}
+Take independent uniform initial local states in any finite-field controlled linear network. Suppose encoders initialize their memories before a test is selected, and for each chosen basis experiment a decoder, fixed independently of the unknown input, can reproduce its designated output for $\mathcal W_*$ with average symbol-error probability at most $\varepsilon\le1-1/q$. Each test is considered from a fresh initialization of the same encoding task, not from a shared unknown copy after other tests. Permit arbitrary subsequent centralized computation. For classical product encoders with local alphabet sizes $L_i$, even randomized with input-independent shared randomness available to the decoder,
+\[
+ \log_2 L_i\ \ge\ p_{*,i}[\log_2 q-h_2(\varepsilon)-\varepsilon\log_2(q-1)].
+\]
+For product quantum encodings of the classical states, with local Hilbert-space dimensions $d_i$ and no additional input-dependent side information or shared entanglement, the same bound holds with $d_i$ in place of $L_i$. A centralized encoder has the analogous bound with $w_*$ in place of $p_{*,i}$. A transcript TV error bound, uniform over initial inputs and the chosen experiment, implies the stipulated output error by applying it to the event that the designated output differs from its exact value. At zero error these bounds recover the exact predictive minima. Under any singleton-separating scalar interface of Theorem~\ref{thm:actlinear}, $p_{*,i}=v_i$ and $w_*=\sum_i v_i$; in particular for binary states and fixed $\varepsilon<1/2$ the active record-only memory is at least $(1-h_2(\varepsilon))\sum_i v_i$ bits, and over $q>2$ the same $q$-ary bound holds even with reversible scalar modes.
+\end{theorem}
+\begin{proof}
+Fix node $i$ and select experiments whose restricted rows form a basis of $P_{*,i}$. Their local evaluations are independent uniform $q$-ary symbols $U_1,\ldots,U_{p_{*,i}}$. Each full experiment output is $U_l$ plus a known function of the other initial blocks (and a known affine offset if applicable). For a lower bound give the decoder those other blocks, allowing it to subtract that function. In the classical randomized case condition on the shared seed $R$; the other inputs and their encodings carry no information about $U$ given the local encoding and $R$, by product initialization and independence. The decoder can therefore be viewed as a randomized estimator of $U_l$ from $M_i,R$ alone, by independently sampling the other inputs and their encodings and subtracting their contribution. Its average error is unchanged. Fano's inequality and data processing imply
+\[
+ H(U_l\mid M_i,R)\le h_2(\varepsilon)+\varepsilon\log_2(q-1).
+\]
+Conditional entropy subadditivity sums these bounds, and $I(U;M_i\mid R)\le\log_2 L_i$, giving the assertion. For private randomness use its independent local kernels; any input-independent correlated randomness may be included in $R$.
+
+In the quantum case a decoder with access to $Q_i$ alone can independently sample the other inputs, prepare their product encodings, apply the original history-producing channel and subtract their known contribution from the output. This is a measurement on the initial local memory for each experiment, with the original average error. Fano and quantum data processing give the same bound for $H(U_l\mid Q_i)$ in the classical--quantum state. Strong subadditivity yields $H(U\mid Q_i)\le\sum_l H(U_l\mid Q_i)$, while the Holevo bound gives $I(U:Q_i)\le\log_2 d_i$. This is the standard random-access-code argument \cite{nayak}, with the accessible independent symbols supplied by controlled observability. For centralized memory choose the full independent basis word rows themselves. The exact local record and centralized realizations of Corollary~\ref{cor:controlledlinear} attain the zero-error bounds when the modes are locally implemented as specified; no general approximate achievability is claimed.
+\end{proof}
+This is an approximation obstruction for records, not the earlier requirement to approximate encoded intermediate states. In the recurrent cancellation family of Theorem~\ref{thm:cancel}, a singleton-separating interface forces $\Omega((k+3)n)$ binary memory at fixed error below $1/2$, even when the passive exact local record-only task needs only $3n$ bits. In the feedback ring the strong closure is two dimensions per node, so the isolation interface activates no further predictive information. For example, in the cancellation network, start with all registers zero except $x_j$. Apply one original update, which writes $x_j$ and $-x_j$ into $a$ and $b$ while leaving $c$ zero. Scale $a$ by $\lambda\ne1$ while leaving $b$ unchanged, then apply a second original update: the record is $(\lambda-1)x_j$. Over $q>2$ choose $\lambda\ne0,1$, so all three operations are invertible. This explicit experiment makes a distinction visible that cancels from every passive record. The full scalar-mode theorem gives both exact activation and the approximate $q$-ary bound for reversible dynamics. No energy, time or arbitrary entangled-encoding lower bound follows.
+
+\section{Recurrent families: economy and distinct obstructions}
+\subsection{An endogenous feedback ring with exact compression}
+Take $r\ge2$ nodes arranged cyclically. Each contains $x_i\in\F^n$ ($n\ge2$) and a one-bit observer register $m_i$. The local output is $m_i$. Set $\pi_i=\sum_{a=1}^n x_{i,a}$ and let the actual coupled dynamics be
+\[
+ x_i'=x_i+m_i e_1,\qquad m_i'=\pi_i+m_{i-1}.
+\]
+Here $e_1$ is the first coordinate vector and indices are cyclic. This is a parity sufficient statistic with feedback and one incoming neighbor record. The representation $(\pi_i,m_i)$ evolves by
+\[
+ \pi_i'=\pi_i+m_i,\qquad m_i'=\pi_i+m_{i-1}.
+\]
+The local row closure contains the row for $m_i$, pulls back to the parity row, and then closes; its rank is two. The first two full record vectors give every $m_i$ and $\pi_i=m_i'+m_{i-1}$, so the centralized rank is also $2r$. Each local predictive rank is two. All three minima therefore equal $2r$ state bits rather than $r(n+1)$, with one communicated bit per directed ring edge per tick. Initialization needs $n-1$ XORs per parity; each reduced update uses two XORs per node. State-space cardinality ratio is $2^{r(n-1)}$, whereas the bit-memory saving factor is $(n+1)/2$. This is not a runtime or thermodynamic bound.
+
+For a controlled example on the same ring, give each observer a local action $a_i\in\mathbb F_2$ and replace the first update by $x'_i=x_i+(m_i+a_i)e_1$. The quotient evolves as $\pi_i'=\pi_i+m_i+a_i$, $m_i'=\pi_i+m_{i-1}$. The first two records still determine the initial quotient and the row closure stays two-dimensional per node for all action words. Hence all three controlled minima remain $2r$. In particular an observer can change the underlying register using its current record (for example $a_i=m_i$ or $a_i=1+m_i$), and the same compressed representation remains exact. This is endogenous record-driven intervention, not unrestricted microscopic access. For $r=2$, $n=3$, the full system has eight state bits while the quotient has four: $(\pi_1,m_1,\pi_2,m_2)$, with update $(\pi_1+m_1+a_1,\pi_1+m_2,\pi_2+m_2+a_2,\pi_2+m_1)$. Both nodes send exactly one bit per tick in the strong model.
+
+\subsection{Recurrent obstruction to architecture-preserving compression}
+For even $k\ge2$, take $k+1$ registers $c,a_1,\ldots,a_k\in\F^n$, with output $c$ and bidirectional star couplings. The autonomous update is
+\begin{equation}\label{eq:fanout}
+ c'=c+\sum_{j=1}^k a_j,\qquad a_j'=a_j+c\quad(1\le j\le k).
+\end{equation}
+\begin{theorem}[Persistent unbounded architecture overhead]\label{thm:fan}
+The dynamics \eqref{eq:fanout} are invertible, with period dividing four. Every state is recurrent. Centralized predictive memory is exactly $2n$ bits, whereas every exact product self-projection needs $(k+1)n$ bits; the ratio is $(k+1)/2$ and $\Delta=(k-1)n=C_W(X\mid Y)$ under the uniform invariant law. Even a record-only predictor initialized by local encoders, with arbitrary subsequent centralized computation, needs $(k+1)n$ bits. Every non-self star edge requires $n$ bits per tick in the strong synchronous quotient model.
+\end{theorem}
+\begin{proof}
+Let $u=\sum_j a_j$. The pair $(c,u)$ evolves as $(c+u,u)$, because $k$ is even. Its first two records determine it, and the pair ranges freely over $\F^{2n}$. This proves the central minimum. Two updates fix $c,u$ and add $u$ to each branch; four updates give the identity. Thus the full product domain is recurrent and the uniform law invariant. The first two records are $c$ and $c+u$. Holding other blocks fixed, varying any one local register changes at least one of those records injectively. No local encoder can merge two local values, even in the weak record-only model. Identity attains the distributed minimum; all non-self coupling blocks are identities, giving the edge bound. In the notation of Theorem~\ref{thm:decomp}, every $p_i=v_i=n$, so the dynamical closure cost vanishes and the entire overhead is conditional Wyner information.
+\end{proof}
+Unlike a transient fanout, this separation holds on the entire recurrent domain. Other architectures, nonlocal initialization, and restricted correlated domains are not covered.
+
+The static part of this obstruction is a distributed function-computation problem, related to the modulo-two sum problem of K\"orner and Marton \cite{km} and the graph-entropy approach of Orlitsky and Roche \cite{or}, and the broader network function-computation literature \cite{appuswamy}. Here full-product uniform inputs and zero-error fixed-width encoding force injectivity; we do not claim a new coding theorem for correlated sources. The next family isolates a different cost.
+
+\subsection{Recurrent separation of dynamical closure from static dependence}
+For any finite field $\mathbb F_q$ of characteristic $\ell$, let the separate nodes $c,a,b,x_1,\ldots,x_k$ each contain $n\ge1$ field symbols, with $k\ge1$. Only $c$ is recorded. Use the original directed dependencies in
+\begin{equation}\label{eq:cancel}
+\begin{aligned}
+ c'&=c+a+b,&a'&=a+\sum_j x_j,\\
+ b'&=b-\sum_j x_j,&x_j'&=x_j+c.
+\end{aligned}
+\end{equation}
+\begin{center}
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}, reg/.style={draw,rounded corners,minimum width=18mm,minimum height=8mm}, link/.style={->,thick}]
+\node[reg] (x) at (0,1.9) {$x_1,\ldots,x_k$};
+\node[reg] (a) at (-2,0.65) {$a$};\node[reg] (b) at (2,0.65) {$b$};
+\node[reg,fill=blue!6] (c) at (0,-0.7) {$c$ (record)};
+\draw[link] (x) -- node[above left] {$+\sum x_j$} (a);
+\draw[link] (x) -- node[above right] {$-\sum x_j$} (b);
+\draw[link] (a) -- node[below left] {$+$} (c);\draw[link] (b) -- node[below right] {$+$} (c);
+\draw[link,dashed] (c.east) -- (3.6,-0.7) -- node[right] {$+c$} (3.6,1.9) -- (x.east);
+\end{tikzpicture}\par
+{\small Figure 1. Recurrent cancellation network. The two contributions of the hidden registers cancel in $a+b$, while each affects its own recipient. Self-couplings omitted.}
+\end{center}
+\begin{theorem}[Unbounded recurrent closure cost]\label{thm:cancel}
+For \eqref{eq:cancel}, in field-symbol units the central, weak local, and strong local minima are $2n$, $3n$, and $(k+3)n$, respectively. Under the uniform invariant law the conditional Wyner information (base $q$) is $n$, and the dynamical closure cost is $kn$. The entire product domain is recurrent; the period divides $\ell^{\lceil\log_\ell 4\rceil}$. The ratio of strong to weak memory is unbounded at fixed $q,n$. Every non-self edge in the displayed graph requires $n$ field symbols per tick in the strong synchronous model.
+\end{theorem}
+\begin{proof}
+Set $u=a+b$. Then $(c,u)'=(c+u,u)$ and $c,c'$ determine this pair. Both coordinates range freely. Hence $\mathcal W$ is spanned by the rows of $c$ and $a+b$, with block ranks $p_c=p_a=p_b=n$ and $p_{x_j}=0$. The weak minimum follows from Theorem~\ref{thm:decomp}. In the local closure, the rows of $c$ pull back to the full rows of $a$ and $b$ separately. Those of $a$ pull back to every $x_j$ separately. Thus every $V_i$ is the full local dual; Theorem~\ref{thm:local} gives the strong minimum. All non-self coupling maps are $I$ or $-I$, giving the edge bounds. Theorem~\ref{thm:decomp} now gives conditional Wyner information $3n-2n=n$ and closure cost $kn$.
+
+Write the full linear map as $A=I+N$. For any vector $s$, $Ns=(a+b,\sum_jx_j,-\sum_jx_j,c,\ldots,c)$. Applying $N$ twice gives $(0,kc,-kc,u,\ldots,u)$ and three times gives $(0,ku,-ku,0,\ldots,0)$. Thus $N^4=0$. In characteristic $\ell$, $(I+N)^{\ell^r}=I+N^{\ell^r}$, and choosing $r=\lceil\log_\ell 4\rceil$ gives $\ell^r\ge4$, so the stated power is the identity. Uniformity is invariant and the recurrent domain is the entire product, not a correlated attractor. The bounds do not require $k$ to be nonzero in the field.
+\end{proof}
+For fixed $n$ the static dependence is constant while the extra memory imposed by local closure diverges. This is not an improved bound for computing a sum: a weak decoder needs no $x_j$ at all. Rather, separate intermediate updates force preservation of distinctions that cancel from every centralized record. The claim is restricted to the specified local encodings and exact commutation; a different realization allowed to abandon those encoded intermediate states can use the weak representation. Indeed, on the same graph keep $a,b$ frozen, discard all $x_j$, and update $c$ by $c+a+b$. This local record-only realization attains $3n$ exactly; its intermediate states are not the original encoded intermediate states. Thus the extra $kn$ is a cost of strong closure, not of reproducing $c$ alone.
+
+\begin{corollary}[Proper compression with unbounded homomorphic overhead]\label{cor:proper}
+For every $q,n,k$ in Theorem~\ref{thm:cancel} and every integer $d\ge2$, there is an invertible finite linear network on the same nodes and graph, with $dn$ field symbols per node, in which the central, record-only local and homomorphic local minima are still $2n$, $3n$, and $(k+3)n$. Thus homomorphic compression saves a factor $d$ in local symbol memory while its extra cost over record reproduction remains $kn$.
+\end{corollary}
+\begin{proof}
+At each node use $d$ vectors $r_{i,1},\ldots,r_{i,d}\in\mathbb F_q^n$, and set $y_i=\sum_{h=1}^d r_{i,h}$. Use invertible local coordinates $(y_i,h_i)$ where $h_i=(r_{i,2},\ldots,r_{i,d})$. Set $y'=Ay$ with $A$ the cancellation dynamics and set $h_i'=h_i+(y_i,\ldots,y_i)$ locally. Observe $y_c$. This is an invertible block-triangular linear map; every full state is recurrent. In original coordinates every vector contributes to $y_i$ and the private coordinates evolve by local feedback. The surjective maps $r_i\mapsto y_i$ give a strong product quotient with $(k+3)n$ symbols. For the reverse bound, the row-closure proof for the $y$ network lifts along these local surjections: all $y_i$ rows are forced because the induced updates are $A$, and no additional row is forced because their spans are already closed. Hence the strong minimum is exact. All record histories depend only on $y$; varying $y_c,y_a,y_b$ separately forces each of their $n$-symbol projections in any local initialization, and the record-only realization of Theorem~\ref{thm:cancel} attains $3n$. The central pair ranges freely as before. Under uniform full inputs the information and closure terms stay $n$ and $kn$. This is a lifted family, not a claim of a new independent cancellation mechanism.
+\end{proof}
+
+\begin{proposition}[Sharp block-error branch-memory obstruction]\label{prop:approx}
+Under the uniform invariant law of \eqref{eq:fanout}, suppose the local initial encoders have at most $2^{b_j}$ possible values for branch $j$, with integer $b_j\in\{0,\ldots,n\}$. Any decoder (even centralized) predicting the next record has success probability at most $2^{\min_j b_j-n}$. This bound is attainable with the full $n$-bit central register and encoders storing a common $b=\min_j b_j$-bit prefix of each branch. The bound also holds with arbitrary shared or private randomness independent of the initial state, provided no other initial-state information is retained.
+\end{proposition}
+\begin{proof}
+Fix all other original registers, all randomness, and a branch $j$. Its input remains uniform on $2^n$ values. For each of its at most $2^{b_j}$ encoded values, the decoder can be correct on at most one input, since $c'=c+\sum a_j$ is injective in that branch. Average over the conditioning and minimize over $j$. To attain the bound, retain $c$ and the same $b$ coordinates of each branch, compute those coordinates of $c'$, and use a fixed guess for the remaining $n-b$ coordinates of $u$. The guess is correct with probability $2^{b-n}$. The same retained data predict the complete record sequence with exactly that success probability, because the centralized evolution has period two.
+\end{proof}
+Thus failure probability at most $\varepsilon<1/2$ forces every integer-width branch register to retain $n$ bits; the same counting argument applies to the central register when the next record is required. The separation is robust in this distributional prediction model, not a general approximate-bisimulation theorem. No runtime, energy, or quantum simulation bound is inferred.
+
+\begin{proposition}[Hamming prediction bounds]\label{prop:hamming}
+In the uniform binary star, if the decoder predicts the next record with mean normalized Hamming error $D$, then $b_j\ge n[1-h_2(D)]$ for each branch whenever $0\le D\le1/2$. Retaining the same $b=\min_j b_j$ coordinates at all branches and the full center attains $D=(n-b)/(2n)$. The bounds need not coincide for finite $n$.
+\end{proposition}
+\begin{proof}
+Give the decoder all other original registers and independent randomness. Its prediction of the next record translates to a prediction of $a_j$ with exactly the original coordinate errors. For uniform $a_j$, conditioning on this side information leaves entropy $n$. The message carries at most $b_j$ bits; hence the conditional entropy of $a_j$ given message and side information is at least $n-b_j$. Binary Fano coordinatewise, subadditivity, and concavity of $h_2$ bound this entropy above by $n h_2(D)$. The prefix scheme guesses independent fair remaining coordinates. This is a smooth distortion tradeoff rather than the block-success cliff.
+\end{proof}
+
+\section{Stochastic and quantum realizability}
+\subsection{Exact stochastic local closure}
+Consider a finite product state space with deterministic local records $o_i$ and conditionally independent next-state kernels $K_i(s'_i\mid s_{N(i)})$. A strong stochastic projection uses local deterministic encoders and local reduced kernels whose product reproduces the conditional joint law of the next encoded states, for every full initial state. Begin with partitions $\mathcal P_i$ into record fibers. At each step refine each sender's partition by separating any two currently equivalent states $x_j,\tilde x_j$ for which some recipient $i$ and fixed choice of all other inputs give different probability vectors on the current $\mathcal P_i$ classes. This is a finite equivalence refinement (signatures include every recipient and every other-input context).
+\begin{theorem}[Minimum finite stochastic product quotient]\label{thm:stochastic}
+The refinement stabilizes at the coarsest feasible tuple of local partitions. Consequently the number of final classes at each node is its simultaneous minimum encoded alphabet size. This statement assumes full-product initialization and conditionally independent next-state kernels; it does not assert a local realization for arbitrary correlated noise.
+\end{theorem}
+\begin{proof}
+Any feasible partitions refine the initial record partitions. If they refine the current tuple, equal feasible sender labels imply equal recipient distributions on the feasible recipient classes when other inputs are fixed. Aggregating classes implies equality on the current recipient classes. Thus every feasible partition refines the next tuple, by induction. At the fixed point, changing any one input within its class leaves the recipient distribution unchanged; changing inputs one at a time proves that the distribution depends only on the encoded incoming tuple. These distributions define the reduced kernels. Conditional independence gives the required product law. Each strict refinement increases the sum of class counts, bounded by the original state cardinalities. The fixed point is therefore feasible and minimal. Deterministic kernels are the special case of point masses; the linear theorem gives an explicit rank solution there. This is a product-constrained form of partition refinement, with standard antecedents in probabilistic bisimulation and partition algorithms \cite{ls,paige}.
+\end{proof}
+
+\begin{corollary}[Noise does not eliminate exact closure]\label{cor:noise}
+In the binary family \eqref{eq:cancel}, add independent Bernoulli($\eta$) noise to every output bit of every local update, independently at each tick, with $0<\eta<1/2$. For deterministic initial encoders preserving the laws of record histories from each initial state, central and weak local cardinality minima are $2^{2n}$ and $2^{3n}$ (the latter is the product of the local alphabet sizes). The strong stochastic product quotient requires $2^{(k+3)n}$ joint encoded values (the product of the $k+3$ local alphabet sizes). Uniformity is invariant and all full states communicate in one tick.
+\end{corollary}
+\begin{proof}
+The pair $(c,u)$ is still closed: $c'=c+u+\xi_c$, $u'=u+\xi_a+\xi_b$. Its first record is $c$, and the next record distribution identifies $c+u$, since the coordinate noise is not fair. Thus distinct pairs have distinct laws and all pairs occur. A weak local encoder must distinguish every $c,a,b$ by the same fixed-other-block argument. Storing these suffices even on the original graph: retain the $c$ update and replace the $a,b$ updates by independent noise increments, omitting the $x_j$ nodes' memory. For strong encoders the linear closure lower bound persists. If a linear functional $f$ is constant on a recipient's encoded fibers, equality of the next encoded laws implies equality of the expected sign $(-1)^{f(s_i')}$. This expectation is $(-1)^{f(As)_i}(1-2\eta)^{\mathrm{wt}(f)}$. The second factor is nonzero. Varying one sender with identical labels therefore implies equality of $fA_{ij}$ on its fibers. The original row-closure induction applies and forces full local alphabets. Identity attains the bound. Invertibility of $A$ preserves uniformity, and independent noise has positive probability on every bit pattern; every transition is positive.
+\end{proof}
+These are exact law-preserving deterministic state encoders, not a converse against all stochastic hidden-state representations or approximate simulation. In particular, as $\eta\to 1/2$ the signal can become arbitrarily small before the exact cardinality changes.
+
+
+\begin{proposition}[Approximate one-step closure obstruction]\label{prop:approxclosure}
+In the binary cancellation family of Theorem~\ref{thm:cancel}, with independent output-bit noise of parameter $0\le\eta<1/2$, consider deterministic local encoders that retain the records exactly. Suppose a replacement kernel on the encoded state gives, from every microscopic initial state, a next encoded-state law within total variation $\varepsilon$ of the original pushed-forward law. If
+\[
+ \varepsilon<\frac{1-2\eta}{2},
+\]
+then every local encoder is injective. In particular the strong memory minimum remains $(k+3)n$ bits, even if the replacement update itself is allowed to be centralized or to use correlated randomness.
+\end{proposition}
+\begin{proof}
+If two original states have identical full encoded labels, their next encoded-state laws are within $2\varepsilon$ of one another by the triangle inequality. Suppose a particular output coordinate of node $i$ is a function of its encoded label. Its next-bit law must then also be within $2\varepsilon$ for the two inputs. Vary only a single sender $j$ among inputs with the same label. If the relevant noiseless output bit differs, the two noisy Bernoulli laws have distance $1-2\eta$, contradicting the strict bound. Thus every individual pullback of that output coordinate is constant on the sender fibers. All record coordinates of $c$ are initially functions of its label; their pullbacks force each coordinate of $a,b$, and those of $a$ force each coordinate of every $x_j$. This gives injectivity at every node. Identity with the original noisy kernel attains the bound.
+\end{proof}
+This is a uniform approximate one-step encoded-state guarantee with exact records, not merely small average transcript error. It shows that the unbounded closure overhead of the cancellation family persists under a nonzero allowed error in this stronger task. It does not assert that the threshold is sharp or that weak record reproduction requires the same memory.
+
+\subsection{Product quantum memory for classical generative networks}
+The following extends the encoder lower bound, not the full theory of quantum instruments. Keep the deterministic linear network over $\mathbb F_q$ and encode each classical local state as a density matrix $\rho_i(x_i)$ on a finite-dimensional local Hilbert space $H_i$. Assume product initialization, exact local record decoding by measurements, and a fixed completely positive trace-preserving map on the joint memory that produces exactly $\bigotimes_i\rho_i((Ax)_i)$ from $\bigotimes_i\rho_i(x_i)$ for every $x$. We allow even a centralized quantum update in the lower bound; the upper bound is local with the original communication permitted. No pre-shared correlated encoding resource is included.
+\begin{theorem}[Quantum memory dimension for exact product encoding]\label{thm:qmem}
+Every such realization has $\dim H_i\ge q^{v_i}$ for each $i$. Orthogonal encodings of the classical minimum attain these dimensions. Thus replacing local classical memory by nonorthogonal quantum states cannot lower the exact product memory dimension for these classical dynamics under the stated encoded-state evolution condition.
+\end{theorem}
+\begin{proof}
+For the quantum lower bound we use the following support fact. If a common completely positive trace-preserving channel sends two density operators to states with orthogonal supports, their input supports are orthogonal. Indeed, for Kraus operators $K_\alpha$ the isometry $v\mapsto\sum_\alpha K_\alpha v\otimes|\alpha\rangle$ maps the two input supports into orthogonal subspaces when the output supports are orthogonal: each Kraus image of an input support lies in the corresponding output support, since the output is a sum of positive semidefinite contributions. Tensoring with the same normalized nonzero density operator also preserves and reflects support orthogonality.
+
+Define $U_i$ as the linear functionals $f$ for which any two inputs with unequal $f$ values have quantum encodings with orthogonal supports. This is a vector subspace: if $(f+g)(x)\ne(f+g)(y)$ then at least one of $f,g$ differs; scalar multiplication is immediate. A common exact record measurement can be represented as a channel into an orthonormal classical output basis, so $\operatorname{row}(C_i)\subseteq U_i$. Suppose $f\in U_i$ and $fA_{ij}(x_j-\tilde x_j)\ne0$. Initialize the two complete states with all other blocks identical. The next recipient-$i$ states have orthogonal supports. Apply the support fact to the common joint update followed by partial trace onto $H_i$, then remove the identical product factors of the two initial states. This gives orthogonal sender-$j$ supports and proves $fA_{ij}\in U_j$. Consequently $V_j\subseteq U_j$. One representative for each value of $B_jx_j$ gives $q^{v_j}$ pairwise orthogonal nonzero local supports, proving the dimension bound. For attainment, choose an orthonormal basis indexed by the minimum classical labels. Local basis measurements, the original permitted classical edge transfers, and preparation of the updated basis labels implement the classical reduced dynamics as a common channel. This preserves the entire encoded trajectory and attains every local dimension simultaneously. The argument does not cover general entangled initialization, approximate encoded-state evolution, or an underlying quantum plant.
+\end{proof}
+
+
+\begin{corollary}[Quantum memory for exact record reproduction]\label{cor:qweak}
+For the deterministic finite-field linear network, replace the encoded-state evolution requirement of Theorem~\ref{thm:qmem} by exact reproduction of every joint record history from product initial states $\bigotimes_i\rho_i(x_i)$. Allow arbitrary subsequent quantum channels and record measurements, with no additional initial-state information. Then $\dim H_i\ge q^{p_i}$ for every node, with simultaneous equality attainable by the classical record-only realization. The same claim holds for universal controlled reproduction with $p_i$ replaced by $\dim P_{*,i}$.
+\end{corollary}
+\begin{proof}
+Take representatives of distinct local predictive labels and fix all other initial states. For each distinct pair, some fixed finite word distinguishes their deterministic record histories. For a given word, the common history-producing channel has orthogonal classical output states for distinct exact histories. Applying the support fact from Theorem~\ref{thm:qmem}, and using identical normalized product factors for the other initial blocks, gives orthogonal local input supports. The channel is allowed to depend on the selected word but not on the unknown initial state. The resulting $q^{p_i}$ pairwise orthogonal nonzero supports give the dimension lower bound, or $q^{\dim P_{*,i}}$ in the controlled case. Orthogonal basis encodings of the minimum classical record-only realization attain all local dimensions on the original graph. The weak update need not reproduce the original encoded next state.
+\end{proof}
+The exact orthogonality converses alone do not cover approximate record reproduction with nonorthogonal code states or encodings that distribute initial-state information through entangled resources. Theorem~\ref{thm:activeapprox} covers approximate product encodings of classical controlled linear dynamics, not arbitrary quantum dynamics. Those are distinct models; the orthogonality proof does not apply there.
+
+\section{Information, geometry, and operational reality}
+The following extension of the affine-fiber argument separates a support label from residual conditional dependence. In a bipartite support graph the G\'acs--K\"orner \cite{gk} label is a function of either side. Conditional independence given a Wyner generator implies that this label is determined by the generator. The chain rule separates its entropy from remaining generation cost. For a linear fiber and multiple network blocks, the relevant common label is the coset modulo $K_{\rm priv}$ in the proof of Theorem~\ref{thm:decomp}; unlike a general common-information equality, the uniform fiber makes the remaining conditional dependence zero.
+
+More generally, for an arbitrary initial law, let $L$ denote the coset of $K_{\rm priv}$ containing $X$ (with $Y$ already fixed). The same support argument shows $H(L\mid Y,T)=0$ for any generator $T$ making the blocks conditionally independent given $(Y,T)$. Since $L$ is a function of $X$, the chain rule and separate optimization on each positive-probability fiber give
+\[
+ C_W(X\mid Y)=H(L\mid Y)+C_W(X\mid Y,L).
+\]
+The second term is averaged over $(Y,L)$; a label plus fiberwise generator attains the reverse inequality (or approximates the infima). In general neither term is a worst-case memory cost. For example a point-mass prior has zero conditional Wyner information even when the full-domain closure cost is positive. Thus uniformity is essential in the rank identity, not merely a normalization choice.
+
+\begin{proposition}[Nonuniform independent-input information identity]\label{prop:entropy}
+Let $X_i$ be independent, with arbitrary laws on their finite-field blocks; no uniformity or full-support assumption is required for the information identity. Let $Z_i=Q_iX_i$ be the minimum local predictive labels of Corollary~\ref{cor:recordlinear}, let $Z=(Z_i)_i$, and let $Y=BX$ be the centralized predictive label. Then, using the same logarithm base throughout,
+\[
+ C_W(X\mid Y)=H(Z\mid Y)=\sum_i H(Z_i)-H(Y).
+\]
+For full-support input laws these are entropies of the minimal exact labels on the full domain. For independent repetitions, the difference of the limiting expected lengths per repetition of separate zero-error prefix codes for the labels and a centralized zero-error prefix code for $Y$ equals this conditional Wyner information, after conversion to the code alphabet's logarithmic units. These rates are not synchronous worst-case memory widths.
+\end{proposition}
+\begin{proof}
+The fibers of $Z$ are exactly the cosets of $K_{\rm priv}=\bigoplus_i P_i^\perp$, and $Y$ is a function of $Z$. The preceding support argument with $L=Z$ gives $C_W(X\mid Y)=H(Z\mid Y)+C_W(X\mid Z)$. Independence of $X_i$ implies independence conditional on the separate local functions $Z_i$: each positive-probability conditional law factors into the corresponding local conditional laws. Hence $C_W(X\mid Z)=0$. Independence also gives $H(Z)=\sum_i H(Z_i)$, proving the identity.
+
+For the coding interpretation, take binary prefix codes and write $H_2$ for entropy in bits. For any finite-valued random variable $V$ and a block of $m$ independent copies, let $\ell_m^*(V)$ be the minimum expected binary prefix-code length for the positive-probability block values. Kraft's inequality and nonnegativity of relative entropy give $\ell_m^*(V)\ge mH_2(V)$; the lengths $\lceil-\log_2\Pr(V^m=v)\rceil$ satisfy Kraft's inequality and give $\ell_m^*(V)<mH_2(V)+1$. Thus $\ell_m^*(V)/m\to H_2(V)$. Applying this separately to each $Z_i$ and to $Y$ proves
+\[
+ \lim_{m\to\infty}\frac{\sum_i\ell_m^*(Z_i)-\ell_m^*(Y)}{m}
+ =\sum_i H_2(Z_i)-H_2(Y)=C_{W,2}(X\mid Y),
+\]
+where $C_{W,2}$ denotes conditional Wyner information in bits. These codes encode the prescribed labels with separate lossless decoding; the statement makes no optimization claim for distributed codes with arbitrary joint decoding or nonzero error.
+\end{proof}
+For example, two independent Bernoulli($p$) bits with predictive label $Y=X_1+X_2$ over $\mathbb F_2$ have local labels $Z_i=X_i$ on the full domain. The conditional Wyner cost in bits is exactly $2h_2(p)-h_2(2p(1-p))$, although the worst-case distributed overhead remains one bit. The formula changes with $p$ and tends to zero as $p\to0$; it equals one at $p=1/2$. This is the static sum map; the same identity applies to the predictive labels in our dynamical examples. It distinguishes a distribution-sensitive generation invariant from worst-case memory, while explaining precisely when the former measures the difference of label entropies.
+
+A static example illustrates why the accessible representation can be incomplete. Let $C\subseteq\mathbb F_2^n$ be a binary linear code of dimension $d$, minimum distance at least two, and dual distance $d^\perp$ (taken as infinity for the zero dual code), and draw $X$ uniformly from $C$. A product component supported on $C$ cannot contain two distinct words: a nonsingleton product support contains a pair at Hamming distance one. Every product component in a Wyner mixture is therefore a point mass, and the generator must identify $X$. Conversely $X$ itself is a feasible generator, giving $C_W(X)=H_2(X)=d$ bits. For any set of coordinates $J$ with $|J|<d^\perp$, the restriction map $C\to\mathbb F_2^J$ is surjective, since a failure of surjectivity would give a nonzero dual word supported in $J$. Equal-sized fibers make its output uniform. This also gives uniform transcripts for deterministic adaptive distinct-coordinate reads of a fixed length $t<d^\perp$: for any proposed answer word, the causal policy fixes a corresponding list of distinct queried coordinates, and that answer word occurs exactly when their fixed restriction agrees. Its probability is $2^{-t}$. Conditioning on an input-independent policy seed gives the randomized version. This separates restricted observation from distributed generation without asserting indistinguishability under arbitrary interventions.
+
+A tensor-code construction gives a complementary quantum example. Write $C_0=\mathbb F_2$ and define $C_{L+1}=\{(u,v,u+v):u,v\in C_L\}$, the recursive realization of $[3,2,2]^{\otimes(L+1)}$. Every nonzero triple has at least two nonzero blocks. Induction therefore gives minimum distance at least $2^L$ for $C_L$. For $M=|C_L|$, define the normalized coherent state and dephased mixture
+\[
+ |\psi_L\rangle=M^{-1/2}\sum_{c\in C_L}|c\rangle,\qquad
+ \rho_L=M^{-1}\sum_{c\in C_L}|c\rangle\langle c|.
+\]
+If $J$ contains fewer than $2^L$ sites, distinct codewords differ at some site outside $J$. Their off-diagonal matrix unit consequently has zero partial trace over $J^c$. The diagonal terms agree, so
+\[
+ \operatorname{Tr}_{J^c}(|\psi_L\rangle\langle\psi_L|)
+ =\operatorname{Tr}_{J^c}(\rho_L).
+\]
+The two states thus have identical single-copy marginals on every such set of sites. This is an exact indistinguishability statement for the specified marginal interface.
+
+\subsection{The nonlinear information boundary}\label{sec:rect}
+The linear identity is not a universal equality between distributed predictive memory and Wyner information. The precise failure mechanism can be characterized without linearity. For an arbitrary finite product network, let $Y$ label the original centralized predictive law (over all required mode words), and let $Z_i$ be its original local contextual class label from Theorem~\ref{thm:record} or Theorem~\ref{thm:controlled}. Then $Y$ is a function of $Z=(Z_i)_i$. Assume independent initial blocks $X_i$, with arbitrary finite laws. The labels $Z_i$ are independent before conditioning on $Y$.
+
+\begin{theorem}[Rectangle criterion for the information identity]\label{thm:rect}
+Under these assumptions
+\[
+ C_W(X\mid Y)=C_W(Z\mid Y)\le H(Z\mid Y)=\sum_i H(Z_i)-H(Y).
+\]
+Equality holds if and only if, for every positive-probability $y$, every nonempty Cartesian rectangle in the conditional support of $Z\mid Y=y$ consists of a single point. Equivalently, no two distinct supported label tuples with the same $y$ differ in only one coordinate. The criterion applies to the actual positive-probability label support; it does not require full-support original inputs.
+\end{theorem}
+\begin{proof}
+Applying the local maps $X_i\mapsto Z_i$ to any conditional product generator for $X$ preserves conditional independence and cannot increase its information objective. Conversely any generator of $Z$ conditional on $Y$ can be lifted by drawing each $X_i$ from its original local conditional law given $Z_i$, independently of all other variables. Independence of the original inputs and $Y=f(Z)$ ensure this is exactly the original joint law of $(X,Y)$. Its information objective equals that of the generator for $Z$, since the generator is independent of $X$ given $Z,Y$ and $Z$ is a function of $X$. This proves equality of the two Wyner infima. Taking $Z$ itself as generator proves the upper bound, and entropy chain rule plus independence proves the last identity.
+
+If every supported rectangle is a singleton, every positive-weight conditional product component is a point mass, so every feasible generator reveals $Z$ given $Y$; the upper bound is attained as equality. Conversely, a nonsingleton rectangle contains two points differing only in one coordinate. Give a product distribution on that pair positive mixing weight small enough to be dominated by the original conditional law on the two points. Complete the mixture by point masses for the residual law. The new component has positive conditional entropy, strictly decreasing the Wyner objective below $H(Z\mid Y)$. Averaging over the positive-probability $y$ proves strict inequality. This argument also shows the equivalence of the two rectangle conditions.
+\end{proof}
+For a deterministic network let $T$ be the strong local label. Then $Z$ is a function of $T$, and the active interface of Theorem~\ref{thm:activegeneral} has label $T$. Define the nonnegative rectangle defect $R_{\rm rect}=H(Z\mid Y)-C_W(X\mid Y)$. The entropy counterpart of \eqref{eq:activeledger} is the exact identity
+\[
+ H(T\mid Y)=C_W(X\mid Y)+R_{\rm rect}+H(T\mid Z).
+\]
+The rectangle defect is zero for linear predictive labels by the affine-fiber argument. In general it measures the gap between conditional product generation and exact separate label coding. These are entropy costs, not necessarily worst-case memory widths.
+
+\begin{proposition}[Vanishing common information and unbounded nonlinear overhead]\label{prop:rectgap}
+Let $n\ge1$, $c,a\in\mathbb F_2^n$ and $b\in\mathbb F_2$ be separate nodes with update $c'=c+ba$, $a'=a$, $b'=b$, and output $c$. Under independent uniform inputs the map is invertible of period dividing two, the local predictive labels are the full $c,a,b$, and the centralized label is $(c,ba)$. Put $s=2^{-n}$. In bits the exact values are
+\begin{align*}
+ H(Z\mid Y)&=n/2+\frac{1+s}{2}h_2\!\left(\frac{s}{1+s}\right),\\
+ C_W(X\mid Y)&=\tfrac12 h_2(s).
+\end{align*}
+Hence the rectangle defect grows as $n/2+o(1)$ while conditional Wyner information tends to zero. The strong and weak local alphabets coincide, so no dynamical closure overhead is needed for this separation.
+\end{proposition}
+\begin{proof}
+The first two records determine $c,ba$, which determine the entire record sequence. Different $a$ values are distinguished in the context $b=1$, and different $b$ values by choosing $a\ne0$. The center is recorded directly. Thus the local labels are injective and identity is already the minimum strong quotient. Applying the update twice returns every state. The entropy difference is $H(a,b\mid ba)=H(b\mid ba)+H(a\mid b,ba)$. The second term is $n/2$ and the first is $(1+s)h_2(s/(1+s))/2$, since $b=1$ is forced when $ba\ne0$ and has probability $s/(1+s)$ conditional on $ba=0$.
+
+For the Wyner value the center is fixed conditional on $Y$, and any nonzero $ba$ fixes both other inputs. On the fiber $ba=0$, compress $a$ to the indicator $e=\mathbf1_{a\ne0}$. Its conditional law with $b$ has three atoms $(0,0),(1,0),(0,1)$ of probabilities $p_0=s/(1+s)$, $p_A=(1-s)/(1+s)$ and $p_B=s/(1+s)$. The conditional common information of $(a,b)$ equals that of $(e,b)$: data processing gives one inequality, and a generator for $(e,b)$ lifts by independently drawing $a$ from its conditional law given $e$ (uniform on nonzero vectors when $e=1$, fixed otherwise). This lift has the same information objective.
+
+Every product component supported on the three atoms lies on one of the two arms $b=0$ or $e=0$. Its conditional joint entropy is exactly the entropy of its intersection indicator $J=\mathbf1_{(e,b)=(0,0)}$, since there are at most two supported points on an arm. Averaging and entropy concavity bound the conditional entropy of $(e,b)$ given any generator by $h_2(p_0)$. The bound is attained: choose the arms with probabilities $p_A/(1-p_0)$ and $p_B/(1-p_0)$, and on each arm use intersection probability $p_0$ and endpoint probability $1-p_0$. This mixture has exactly the required law, each component is a product, and its conditional entropy is $h_2(p_0)$. Thus the conditional Wyner information on this fiber is
+\[
+ H(p_0,p_A,p_B)-h_2(p_0)=(1-p_0)h_2\!\left(\frac{p_B}{1-p_0}\right).
+\]
+Multiply by $\Pr(ba=0)=(1+s)/2$ to get $h_2(s)/2$. Both entropy corrections tend to zero as $n\to\infty$, proving the claimed separation.
+\end{proof}
+The nonlinear obstruction explains why extending the original linear common-information identity without a support condition would be false. It separates three mechanisms: conditional dependence, contextual distinctions not captured by that dependence, and additional dynamical closure. It is compatible with the component-resolved common-information framework of \emph{Generation and Extraction in Classical Simulation of Quantum Queries} (\cite{ge}, Sections 7--8); it does not replace the general Wyner optimization by a rank formula.
+
+\section{Simulation and single-trajectory activation}
+\subsection{Embedded digital realization}\label{sec:title}
+The key distinction is between simulating an observer from outside and retaining an observer as part of a simulation's causal dynamics. Reproducing a single record sequence is insufficient: decisions must have the appropriate causal consequences, and observers must receive jointly consistent histories. We therefore require equivalence of all admitted action words, not just agreement on a single trajectory.
+
+\begin{corollary}[Embedded digital realization]\label{thm:embeddedsimulation}
+Let $M$ be a finite deterministic controlled network of Section~\ref{sec:controlled}, with local records and full-product initialization. Equip each node with a finite controller register $g_i\in G_i$ and a fixed local deterministic rule
+\[
+ (a_i,g_i')=\phi_i(g_i,o_i(s_i)).
+\]
+The action is used in the next transition of $M$. There is a finite digital replacement on the same graph that retains the controller registers, reproduces the entire joint sequence of records, actions and controller states from every initial state, and uses only the minimum record-only local alphabets of Theorem~\ref{thm:controlled} for the plant part of the state. One and the same reduced plant works for every such finite controller; the minimum refers to universality over open-loop actions, not a separately optimized single controller. In a controlled linear network the plant memory minima are those of Corollary~\ref{cor:controlledlinear}. Controller registers are charged in addition, and no external action selector or retained microscopic copy is needed for the closed computational model.
+\end{corollary}
+\begin{proof}
+Choose the exact controlled local realization of Theorem~\ref{thm:controlled}, initialized by its local contextual labels. Retain $g_i$ and use the identical rule $\phi_i$ at every node. Equality of all fixed-word record histories implies equality of the feedback histories: starting from the same controller registers, matching current records determine matching actions and next controller registers. Induction on prefixes, using the fixed-word equivalence for the action prefix so obtained, gives equality at all times, jointly across nodes. Fix an injective minimum-width binary encoding for each finite nonempty alphabet, using $\lceil\log_2|A|\rceil$ bits for an alphabet $A$. Each output bit of every local transition, record map and controller rule is a Boolean function on valid input encodings. Extend it arbitrarily to unused encodings, and represent it by the disjunction of the conjunctions of literals for the input words on which it equals one. This gives a finite circuit using only constants and NOT, AND and OR, with consistent encodings for shared alphabets. The registers and circuits, together with the original allowed edge transfers, give a digital execution with no oracle calls. For fixed-width binary storage the controller cost is $\sum_i\lceil\log_2|G_i|\rceil$ bits, with any additional persistent execution registers charged separately. For linear plants the direct reduced matrices in Corollary~\ref{cor:recordlinear} give an explicit per-tick arithmetic circuit of size $O(\sum_{ij}p_ip_j+\sum_i p_i)$ field operations for the plant updates for each fixed mode, including accumulation and affine offsets but excluding communication; no microscopic representative is needed online. In general finite plants, truth tables can instead grow exponentially in the incoming label width. No minimum circuit size, transient workspace, or physical execution time is claimed. For the universal plant requirement the lower bound follows by the contextual distinguishability argument of Theorem~\ref{thm:controlled} with the controller removed or fixed to open-loop action selection; the stronger claim of optimality for an arbitrary fixed closed controller is not needed.
+\end{proof}
+
+The corollary gives a precise finite sense in which an observer can be \emph{inside} the computation: its internal register and decisions evolve as part of that computation, and the joint history is generated by local updates, not selected retrospectively. This follows from controlled realization and finite digital implementability.
+
+\subsection{Reversible interacting worlds and single-trajectory activation}
+The following construction distinguishes hidden state that participates in the original updates from an inert register appended to a reduced model. It also distinguishes a controller's ordinary feedback from its permission to interrupt a specific cancellation mechanism.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}, reg/.style={draw,rounded corners,minimum width=17mm,minimum height=8mm}, link/.style={->,thick}]
+\node[reg] (x) at (0,2) {$x\in\mathbb F_2^L$};
+\node[reg] (a) at (-2,0.65) {$a$};\node[reg] (b) at (2,0.65) {$b$};
+\node[reg,fill=blue!6] (c) at (0,-0.7) {$c$ (record)};
+\draw[link] (x) -- node[above left] {$x_1$} (a);
+\draw[link] (x) -- node[above right] {$(1-u)x_1$} (b);
+\draw[link] (a) -- node[below left] {$a$} (c);\draw[link] (b) -- node[below right] {$(1-g)b$} (c);
+\draw[link,dashed] (c.east) -- (3.6,-0.7) -- node[right] {$ce_1$} (3.6,2) -- (x.east);
+\draw[link] (-2,-1.3) -- node[below left] {$w$} (c.south west);
+\end{tikzpicture}\par
+{\small Figure 2. Reversible activation world. The gates $u$ and $g$ alter existing couplings, while $w$ changes the center record. The rotation and local self-couplings are omitted.}
+\end{center}
+\begin{proposition}[Reversible cancellation and exact interface-dependent memory]\label{prop:embeddedworlds}
+For every $L\ge2$, consider four local registers $c,a,b\in\F$ and $x\in\F^L$, with sole plant record $c$. Let $\Sigma$ be the cyclic shift with $\Sigma e_j=e_{j+1}$ (indices modulo $L$). The actions $w,g\in\F$ act at the center, and $u\in\F$ at the $b$ node. The action $g$ selectively suppresses the contribution from the existing $b\to c$ edge; it is not a direct read of a microscopic register. The updates are
+\begin{equation}\label{eq:rotatingcancellation}
+\begin{aligned}
+ c'&=c+a+(1-g)b+w,& a'&=a+x_1,\\
+ b'&=b+(1-u)x_1,& x'&=\Sigma x+ce_1.
+\end{aligned}
+\end{equation}
+All operations are binary; each fixed action triple gives a permutation of the full $2^{L+3}$-state space. For three nested interfaces, always allowing arbitrary $w$, the exact universal plant-memory minima, in bits, are
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Interface & Centralized & Local records & Homomorphic\\\midrule
+Restricted ($u=g=0$) & $2$ & $3$ & $L+3$\\
+Cancellation-breaking ($g=0$) & $L+2$ & $L+3$ & $L+3$\\
+Fully active & $L+3$ & $L+3$ & $L+3$\\\bottomrule
+\end{tabular}
+\end{center}
+The restricted record-only realization uses the same three-bit plant for every $L$; it preserves all feedback histories under the restricted actions. Hidden state changes the actual intermediate registers, receives feedback, and becomes observable under the expanded interface. Under uniform initial states the conditional Wyner and closure overheads are respectively $(1,L)$, $(1,0)$ and $(0,0)$. Thus the cancellation-breaking interface activates the original dynamical closure term in centralized predictive memory, and the fully active interface activates the remaining distributed overhead as well.
+\end{proposition}
+\begin{proof}
+Since $L\ge2$, $x'_2=x_1$. Given the next state and fixed actions, recover $a=a'+x'_2$ and $b=b'+(1-u)x'_2$, then $c=c'+a+(1-g)b+w$ and $x=\Sigma^{-1}(x'+ce_1)$. This gives the inverse and proves recurrence under every fixed action triple (not necessarily under a feedback-dependent choice). Put $v=a+b$. When $g=0$, $c'=c+v+w$ and $v'=v+ux_1$.
+
+For $u=g=0$, $v$ is constant. The first two records determine $(c,v)$ when $w$ is known; this pair suffices for every subsequent action word. The centralized predictive rank is two. Fixing the other initial blocks distinguishes both values of each of $c,a,b$ but no values of $x$. Hence the minimum separate labels are $c,a,b$. On the original graph keep $a,b$ frozen and omit $x$; update $c$ by $c+a+b+w$. The replacement does not preserve the original intermediate values of $a,b$; it preserves their observable consequences. The original $a,b$ each receive $x_1$, while $x$ receives $c$. The individual contributions to $a,b$ are not absent or dynamically inert; they cancel in the output. For the strong quotient the record row of $c$ forces the rows of $a,b$, which force the row of $x_1$. Pullback through $\Sigma$ forces every row of $x$. Theorem~\ref{thm:local}, or the affine extension in Corollary~\ref{cor:controlledlinear}, gives the full $L+3$ bits. The weak realization is identical for all $L$, even under arbitrary common record-driven $w$.
+
+For the cancellation-breaking interface ($g=0$), $(c,v,x)$ is a closed centralized state. With $u_t=1$ and any known $w_t$, the records obey
+\begin{equation}\label{eq:secondrecord}
+ x_1(t)=c(t+2)+c(t)+w_t+w_{t+1}.
+\end{equation}
+The $L$ successive values of $x_1(t)$ for $0\le t<L$, after subtraction of the known feedback terms, give every coordinate of $x(0)$, since $\Sigma$ cycles the coordinates. The first two records also give $c(0),v(0)$. Consequently the centralized predictive rank is $L+2$. The local restrictions distinguish all values of every block, so the weak and strong minima both equal the original $L+3$ bits. The two choices of $a,b$ with fixed sum cannot be distinguished while $g=0$. For the fully active interface, first take $g=0$, $u=1$ for the first $L$ ticks and $u=0$ on tick $L$. By time $L+1$ the initial $c,v,x$ are known. Set $g_{L+1}=1$ and read $c(L+2)$. This determines $a(L+1)=c(L+2)+c(L+1)+w_{L+1}$. The known rotation and feedback give every $x_1(t)$ for $t\le L$, so $a(0)=a(L+1)+\sum_{t=0}^{L}x_1(t)$ and $b(0)=v(0)+a(0)$. Thus the full initial state is recoverable, forcing all three memory minima to be $L+3$. The uniform-law information claims follow from Theorem~\ref{thm:decomp} and Corollary~\ref{cor:controlledlinear}.
+\end{proof}
+
+Here $w,g$ are local actions at $c$ and $u$ a local action at $b$, as required by the controlled network model. A controller at $c$ may also select $u$ from its records if the architecture permits a one-bit command from $c$ to $b$ delivered for the same tick. This command edge is an explicit additional control resource, not a free access to $x$. In either interface local controller states are retained and charged separately by Corollary~\ref{thm:embeddedsimulation}. In particular the fixed recovery schedule requires no record-dependent command feedback. Fixed actions and deterministic controllers are sufficient for the construction; the information statement below allows adaptive actions selected from the actual record and a fixed known initial controller state.
+
+\begin{theorem}[Exact single-trajectory information activation]\label{thm:trajectory}
+In \eqref{eq:rotatingcancellation}, restrict $g_t=0$ throughout and let the full initial plant state be independent and uniform. Consider $\tau\ge1$ transitions and records $c(0),\ldots,c(\tau)$. A deterministic causal policy chooses $w_t,u_t$ using only the past and current record and its known initial controller state. Allow independent policy randomness by conditioning on its seed. For a feasible transcript $h$ of records and actions, define
+\[
+ d(h)=\left|\{t\bmod L:0\le t\le \tau-2,\ u_t(h)=1\}\right|.
+\]
+Then the posterior of $x(0)$ is uniform on a coordinate subcube with exactly $L-d(h)$ free coordinates. The full initial plant-state posterior has $2^{L+1-d(h)}$ equiprobable possibilities. In particular,
+\begin{equation}\label{eq:trajectoryinfo}
+ H(x(0)\mid h)=L-d(h),\qquad
+ I(x(0);\mathsf H_\tau\mid R)=\mathbb E[d(\mathsf H_\tau)],
+\end{equation}
+where $R$ is the independent seed, and $\mathsf H_\tau$ is the transcript. If at most $B$ activation commands $u_t=1$ may be used on any trajectory, the exact optimal success probability for guessing the entire original microscopic register from the transcript is
+\[
+ \boxed{2^{\min\{B,L,\tau-1\}-L}.}
+\]
+In particular, exact recovery requires at least $L$ activation commands and $L+1$ transitions, and both requirements are simultaneously attainable on one uninterrupted trajectory. There are no fresh-copy experiments.
+\end{theorem}
+\begin{proof}
+Given a feasible transcript, the initial $c(0)$ and $v(0)=c(1)+c(0)+w_0$ are fixed. For every $0\le t\le \tau-2$,
+\[
+ c(t+2)+c(t)+w_t+w_{t+1}=u_t x_1(t).
+\]
+The rotation equation gives $x(t)=\Sigma^t x(0)+\sum_{j<t} \Sigma^{t-1-j}c(j)e_1$. All terms in the sum are known from the transcript. Each activation $u_t=1$ therefore fixes exactly one original coordinate, determined by the residue $t\bmod L$; repeats fix the same coordinate. A nonactivation imposes no new condition on $x(0)$. Feasibility ensures consistency of repeated coordinates.
+
+Conversely any initial state with the indicated $c(0),v(0)$ and fixed microscopic coordinates produces the transcript: induct on ticks using the rotation equation and the second-record identity. The policy selects the recorded actions whenever the preceding records agree, so no hidden selection constraint is introduced. Exactly two pairs $(a(0),b(0))$ have the given sum, independently of the remaining $L-d(h)$ microscopic coordinates. Conditioning on a fixed independent policy seed, uniformity of the original input makes the entire fiber uniform. This proves the posterior statements and the mutual-information formula by averaging over transcripts and seeds. Here $H(x(0)\mid h)$ denotes the entropy conditional on that transcript and, for randomized policies, the fixed seed.
+
+The optimal conditional block-success probability is $2^{d(h)-L}$. Since $d(h)\le\min(B,L,\tau-1)$, no policy can exceed the displayed bound. Set $u_t=1$ on the first $\min(B,L,\tau-1)$ ticks and zero elsewhere, and take $w_t=0$. The useful activated residues are then all distinct, giving equality with deterministic guessing of the remaining independent fair coordinates. The last activation must have two subsequent records available; the first $L$ activations produce these by time $L+1$. The proof charges activation commands and transition ticks, not an external oracle or new copies. An observer storing recovered coordinates must also pay for that controller memory; the result is about information in its complete transcript, not free retention of an unbounded history.
+\end{proof}
+
+For a concrete binary instance take $L=2$. The plant has five bits; its restricted centralized and distributed minima are two and three bits. With $w=g=0$ and $u_0=u_1=1$, records through tick three recover both microscopic bits. More precisely, the two consecutive differences in \eqref{eq:secondrecord} give $x_1(0)$ and $x_2(0)$ (the known feedback correction is subtracted where applicable). One additional gate $g_3=1$ gives the two initial branch bits separately using the already known sum, as in the full activation theorem below. Thus three charged interventions and four transitions recover all five bits, on one trajectory.
+
+The branch ambiguity in Theorem~\ref{thm:trajectory} is the one-bit distributed overhead of the restricted interface. It is not a free choice of initial branch values. The following theorem tracks both overheads under the full action alphabet, including the information carried by the initial branch bits.
+
+\begin{theorem}[Sharp full-state activation on one trajectory]\label{thm:fullactivation}
+Use the fully active network \eqref{eq:rotatingcancellation}, a uniform initial plant state, and $\tau\ge1$ transitions. A causal policy chooses $w_t,u_t,g_t$ from the record history, with independent policy randomness conditioned on its seed. For a feasible transcript $h$, let $j(t)$ be the unique coordinate index for which $(\Sigma^t x(0))_1=x_{j(t)}(0)$. Define the $\tau\times(L+2)$ binary matrix $D_h$ by rows
+\[
+ d_t=\left(1,\ 1-g_t,\ \sum_{s<t}\big[1+(1-g_t)(1-u_s)\big]e_{j(s)}^\top\right),\quad 0\le t<\tau.
+\]
+Let $r(h)=\rk D_h$ and $r_b(h)$ be the rank of its first two columns. The posterior of the full plant state $X(0)=(c(0),a(0),b(0),x(0))$ is uniform on an affine space, with
+\begin{align*}
+ H(X(0)\mid h)&=L+2-r(h),\\
+ H(x(0)\mid h)&=L-r(h)+r_b(h),\\
+ H(a(0),b(0)\mid x(0),h)&=2-r_b(h).
+\end{align*}
+In particular $I(X(0);\mathsf H_\tau\mid R)=1+\mathbb E[r(\mathsf H_\tau)]$, where $R$ is the independent seed. Charge each nonzero $u_t$ and $g_t$ one intervention, while $w$ is unrestricted. If the sum of these intervention charges is at most $B$ on every trajectory, the exact optimal full-state guessing probability is
+\[
+ \boxed{P_{\rm guess}^*(L,\tau,B)=2^{\min\{B,L+1,\tau-1\}-(L+1)}.}
+\]
+Hence exact full-state recovery is possible if and only if $B\ge L+1$ and $\tau\ge L+2$. It is achieved by $L$ successive $u$ activations followed by one $g$ intervention, with no restart and no direct microscopic read.
+\end{theorem}
+\begin{proof}
+The transcript fixes $c(0)$. Write $x_1(t)=x_{j(t)}(0)+\kappa_t$, where $\kappa_t$ is computed from the already recorded center feedback by the rotation equation. The branch recursions give
+\[
+ a(t)=a(0)+\sum_{s<t}x_1(s),\qquad
+ b(t)=b(0)+\sum_{s<t}(1-u_s)x_1(s).
+\]
+Substituting these expressions into $c(t+1)+c(t)+w_t=a(t)+(1-g_t)b(t)$ and subtracting the known offsets yields exactly the linear equations with rows $d_t$. Conversely, any initial state satisfying the equations and the recorded $c(0)$ generates the transcript: induction on time gives the same center record, the same policy actions, and the same known offsets. Conditional on a fixed seed and a feasible transcript, the uniform prior is therefore uniform on this affine solution set. Its dimension is $L+2-r$. For each feasible microscopic vector the branch fiber has dimension $2-r_b$; the projection onto the microscopic register consequently has dimension $L-r+r_b$ and is uniform. Averaging the full-state entropy yields the mutual-information identity.
+
+The rank is at most $\tau$ and $L+2$. For ticks with $g_t=0$, the row is $(1,1,\sum_{s<t}u_s e_{j(s)}^\top)$, lying in the span of the single row $(1,1,0)$ and one coordinate row for each nonzero $u_s$. Each tick with $g_t=1$ contributes at most one additional rank. Hence $r(h)\le1+B$, even for adaptive policies. The posterior success of any decoder is at most $2^{r(h)-(L+2)}$. If $k=\min(B,L+1,\tau-1)\le L$, set $g=0$ and use $u_t=1$ on the first $k$ ticks, with all other activations zero. Theorem~\ref{thm:trajectory} gives rank $1+k$ and attains the bound by guessing the unfixed initial bits. If $k=L+1$, use the schedule in Proposition~\ref{prop:embeddedworlds}: $L$ successive $u$ activations, a tick with both gates off, then one $g$ intervention. It recovers both branch bits and all microscopic coordinates and attains rank $L+2$. Extra time may be spent with both gates off. This proves the optimality claim for all budgets and horizons.
+\end{proof}
+
+The restricted two-bit centralized predictive label is $(c,a+b)$. Under uniform inputs its missing information splits exactly into the $L$-bit closure term and the one-bit conditional Wyner term. The two kinds of intervention activate these distinctions in succession, and the full-state activation law attains the corresponding $L+1$-bit increase in predictive memory on one actual trajectory. Neither the microscopic register nor the branch difference is appended as inert state: each contributes to existing internal couplings, whose observable consequences depend on the admitted actions. Controller storage and the action command resource remain separately charged; the entropy law concerns the full transcript.
+
+\subsection{Scope, costs and testability}
+For a specified realization class $\mathfrak C$ and typed cost define
+\[
+ S_{t,\varepsilon}^{\mathfrak C}(M)=\inf_{N\in\mathfrak C:\ d_t(M,N)\le\varepsilon}\operatorname{Cost}(N).
+\]
+The infimum of the empty set is infinity. For matched initial reduced states, suppose that for every matched history and current state, and every admitted action, the two one-step joint laws of the next reduced state and record have TV distance at most $\varepsilon\in[0,1]$. Couple their choices maximally at every matched step (and use the same policy seed). Given agreement so far, the probability of agreement through the next step is at least $1-\varepsilon$. Iteration gives agreement through $t$ steps with probability at least $(1-\varepsilon)^t$; the transcript TV error is therefore at most $1-(1-\varepsilon)^t$. This sufficient condition is stronger than approximate equality of records alone. The state-memory and edge-width results here solve restricted exact problems, while Propositions~\ref{prop:approx} and \ref{prop:hamming} give two distributional prediction bounds. Proposition~\ref{prop:approxclosure} establishes a uniform one-step obstruction in one family. Theorem~\ref{thm:activeapprox} adds an approximate record-only converse for general controlled linear interfaces, but a general approximate local-closure theorem remains open. Distributional next-record prediction alone does not control feedback error across later ticks; the coupling bound requires a uniform conditional joint-state and record guarantee and matched initial reduced states. Memory, runtime, initial encoding work, communication, transient workspace, program storage, and thermodynamic resources must not be identified. The exact minima here concern persistent state at tick boundaries. The linear constructions admit direct reduced updates, whereas general finite stochastic kernels can conceal substantial table or evaluation costs. No claim of universal efficient simulation follows.
+
+An interface-limited computational process may possess a useful functional self-model without inspecting its entire implementation. This illustrates, without implying consciousness or identifying an AI architecture with our model, the distinction between intrinsic operational completeness and extrinsic representational completeness. The three-tier theorem gives a precise finite counterpart: exact local record reproduction and preservation of the encoded internal dynamics have different minimum costs.
+
+An exact observationally equivalent simulator cannot be distinguished through its defining interface; Bostrom's population argument additionally requires an observer measure. Specified realization architectures, by contrast, admit testable resource and consistency constraints. Extending these constraints to continuum symmetries, unbounded observers, thermodynamic costs and general quantum dynamics is a natural next step. The three-tier characterization identifies distributed access to predictive distinctions and preservation of internal processes as different representational costs. Under specified interventions the latter becomes an ordinary record-prediction requirement; the activated memory is not asserted for the passive interface. The nonlinear rectangle criterion further distinguishes conditional generation from contextual label retention. A system can therefore be operationally complete without retaining its full microscopic representation. Global self-projection makes that distinction a quantitative realization problem.
+
+
+The operational answer to Bostrom's compression question is that a replacement need not retain inaccessible distinctions, but must reproduce their consequences under every admitted interaction. The exact activation laws show how new experiments change that requirement. This is a finite operational result, not evidence that our universe is externally simulated or that consciousness is computational. In the general quantum setting, equality of expectations on the Heisenberg span of iterated instrument effects characterizes predictive equivalence, but need not furnish a physical tensor-factor quotient or completely positive reduced dynamics. The product-encoding results of Section~6 do not address entangled encodings or general quantum plants; contextuality and embedded-observer no-go results \cite{abramsky,fr,bong} constrain any broader extension.
+
+\section*{Acknowledgments}
+AI-assisted mathematical development and adversarial checking were used under the author's direction. The companion works \cite{ge,gbc,ioc,structure} provide context; the mathematical arguments of this paper are given here.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{bostrom} N. Bostrom. Are you living in a computer simulation? \emph{Philosophical Quarterly} 53 (2003), 243--255. \url{https://simulation-argument.com/simulation.pdf}.
+\bibitem{wheeler} J. A. Wheeler. Information, physics, quantum: the search for links. Proceedings of the Third International Symposium on Foundations of Quantum Mechanics (1989).
+\bibitem{josephson} B. D. Josephson. How observers create reality (2015). \url{https://arxiv.org/abs/1506.06774}.
+\bibitem{lim} A. Lim. Why we are not living in a computer simulation (2022). \emph{International Journal for the Study of Skepticism}. \href{https://doi.org/10.1163/22105700-bja10037}{doi:10.1163/22105700-bja10037}.
+\bibitem{breuer} T. Breuer. The impossibility of accurate state self-measurements. \emph{Philosophy of Science} 62 (1995), 197--214. \href{https://doi.org/10.1086/289852}{doi:10.1086/289852}.
+\bibitem{wolpert} D. H. Wolpert. Physical limits of inference. \emph{Physica D} 237 (2008), 2574--2581. \url{https://arxiv.org/abs/0708.1362}.
+\bibitem{selfrep} C. Fields, J. F. Glazebrook and M. Levin. Principled limitations on self-representation for generic physical systems. \emph{Entropy} 26 (2024), 194. \href{https://doi.org/10.3390/e26030194}{doi:10.3390/e26030194}.
+\bibitem{mueller} M. P. M\"uller. Law without law: from observer states to physics via algorithmic information theory. \emph{Quantum} 4 (2020), 301. \href{https://doi.org/10.22331/q-2020-07-20-301}{doi:10.22331/q-2020-07-20-301}.
+\bibitem{selfsim} K. Irwin, M. Amaral and D. Chester. The self-simulation hypothesis interpretation of quantum mechanics. \emph{Entropy} 22 (2020), 247. \href{https://doi.org/10.3390/e22020247}{doi:10.3390/e22020247}.
+\bibitem{bisim} G. J. Pappas. Bisimilar linear systems. \emph{Automatica} 39 (2003), 2035--2047. \href{https://doi.org/10.1016/j.automatica.2003.07.003}{doi:10.1016/j.automatica.2003.07.003}.
+\bibitem{hartmanis} J. Hartmanis. Loop-free structure of sequential machines. \emph{Information and Control} 5 (1962), 25--43.
+\bibitem{hs} J. Hartmanis and R. E. Stearns. \emph{Algebraic Structure Theory of Sequential Machines}. Prentice-Hall, 1966.
+\bibitem{sandberg} H. Sandberg and R. M. Murray. Model reduction of interconnected linear systems. \emph{Optimal Control Applications and Methods} 30(3) (2009), 225--245. \href{https://doi.org/10.1002/oca.854}{doi:10.1002/oca.854}.
+\bibitem{han} W. Han, H. L. Trentelman, Z. Wang and Y. Shen. Towards a minimal order distributed observer for linear systems. \emph{Systems \& Control Letters} 114 (2018), 59--65. \href{https://doi.org/10.1016/j.sysconle.2018.02.011}{doi:10.1016/j.sysconle.2018.02.011}.
+\bibitem{ls} K. G. Larsen and A. Skou. Bisimulation through probabilistic testing. \emph{Information and Computation} 94 (1991), 1--28.
+\bibitem{doyen} L. Doyen, T. A. Henzinger and J.-F. Raskin. Equivalence of labeled Markov chains. \emph{International Journal of Foundations of Computer Science} 19 (2008), 549--563. \href{https://doi.org/10.1142/S0129054108005814}{doi:10.1142/S0129054108005814}.
+\bibitem{paige} R. Paige and R. E. Tarjan. Three partition refinement algorithms. \emph{SIAM Journal on Computing} 16 (1987), 973--989. \href{https://doi.org/10.1137/0216062}{doi:10.1137/0216062}.
+\bibitem{wyner} A. D. Wyner. The common information of two dependent random variables. \emph{IEEE Transactions on Information Theory} 21 (1975), 163--179.
+\bibitem{gk} P. G\'acs and J. K\"orner. Common information is far less than mutual information. \emph{Problems of Control and Information Theory} 2 (1973), 149--162.
+\bibitem{km} J. K\"orner and K. Marton. How to encode the modulo-two sum of binary sources. \emph{IEEE Transactions on Information Theory} 25 (1979), 219--221. \href{https://doi.org/10.1109/TIT.1979.1056022}{doi:10.1109/TIT.1979.1056022}.
+\bibitem{or} A. Orlitsky and J. R. Roche. Coding for computing. \emph{IEEE Transactions on Information Theory} 47 (2001), 903--917. \href{https://doi.org/10.1109/18.915643}{doi:10.1109/18.915643}.
+\bibitem{abramsky} S. Abramsky and A. Brandenburger. The sheaf-theoretic structure of non-locality and contextuality. \emph{New Journal of Physics} 13 (2011), 113036. \url{https://arxiv.org/abs/1102.0264}.
+\bibitem{fr} D. Frauchiger and R. Renner. Quantum theory cannot consistently describe the use of itself. \emph{Nature Communications} 9 (2018), 3711.
+\bibitem{bong} K.-W. Bong et al. A strong no-go theorem on the Wigner's friend paradox. \emph{Nature Physics} 16 (2020), 1199--1205.
+\bibitem{ge} D. J. Wright. \emph{Generation and Extraction in Classical Simulation of Quantum Queries}, v6 (2 December 2026), Sections 7--8. Manuscript.
+\bibitem{gbc} D. J. Wright. Geometry Before Coherence, v4.1 (30 November 2026). \href{https://github.com/d3lefts/d3lefts/blob/f2ba5bd68558e7c168e36d1adb5118a3447a3363/research/nightfall/geometry-before-coherence/manuscript/Geometry_Before_Coherence_v4.1.tex}{Manuscript}.
+\bibitem{ioc} D. J. Wright. Intrinsic Observation Capacity, v7 (4 December 2026). \href{https://github.com/d3lefts/d3lefts/blob/f2ba5bd68558e7c168e36d1adb5118a3447a3363/research/nightfall/2026-12-04-observation/intrinsic-capacity/Observation_Capacity_v7.tex}{Manuscript}.
+\bibitem{conditionalwyner} R. Graczyk, A. Lapidoth and M. Wigger. Conditional and Relevant Common Information. \emph{Information and Inference: A Journal of the IMA} 11 (2022), 679--737. \href{https://doi.org/10.1093/imaiai/iaab021}{doi:10.1093/imaiai/iaab021}.
+\bibitem{schutzenberger} M.-P. Sch\"utzenberger. On the definition of a family of automata. \emph{Information and Control} 4 (1961), 245--270.
+\bibitem{petreczky} M. Petreczky. Realization theory for linear and bilinear switched systems: a formal power series approach. Part I: Realization theory of linear switched systems. \emph{ESAIM: COCV} (2011). \href{https://doi.org/10.1051/cocv/2010014}{doi:10.1051/cocv/2010014}.
+\bibitem{kemeny} J. G. Kemeny and J. L. Snell. \emph{Finite Markov Chains}. Van Nostrand, 1960.
+\bibitem{appuswamy} R. Appuswamy, M. Franceschetti, N. Karamchandani and K. Zeger. Network coding for computing: cut-set bounds. \emph{IEEE Transactions on Information Theory} 57 (2011), 1015--1030. \href{https://doi.org/10.1109/TIT.2010.2095070}{doi:10.1109/TIT.2010.2095070}.
+\bibitem{structure} D. J. Wright. The Structure of Observation, v1.1 (4 December 2026). \href{https://github.com/d3lefts/d3lefts/blob/f2ba5bd68558e7c168e36d1adb5118a3447a3363/research/nightfall/2026-12-04-observation/structure/The_Structure_of_Observation_v1_1.tex}{Manuscript}.
+\bibitem{switchedreduce} M. Ba\c{s}tu\u{g}, M. Petreczky, R. Wisniewski and J. Leth. Reachability and observability reduction for linear switched systems with constrained switching. \emph{Automatica} 74 (2016), 162--170. \href{https://doi.org/10.1016/j.automatica.2016.08.002}{doi:10.1016/j.automatica.2016.08.002}.
+\bibitem{structobs} T. Boukhobza, F. Hamelin, S. Martinez-Martinez and D. Sauter. Structural analysis of the partial state and input observability for structured linear systems: application to distributed systems. \emph{European Journal of Control} 15 (2009), 503--516. \href{https://doi.org/10.3166/ejc.15.503-516}{doi:10.3166/ejc.15.503-516}.
+\bibitem{compverify} R. Malik, S. Mohajerani and M. Fabian. A survey on compositional algorithms for verification and synthesis in supervisory control. \emph{Discrete Event Dynamic Systems} 33 (2023), 279--340. \href{https://doi.org/10.1007/s10626-023-00378-8}{doi:10.1007/s10626-023-00378-8}.
+\bibitem{nayak} A. Nayak. Optimal lower bounds for quantum automata and random access codes. Proc. FOCS (1999), 369--376. \url{https://arxiv.org/abs/quant-ph/9904093}.
+\end{thebibliography}
+\end{document}

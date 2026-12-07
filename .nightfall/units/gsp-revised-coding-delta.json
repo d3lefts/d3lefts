@@ -1,0 +1,32 @@
+{
+  "id": "gsp-revised-coding-delta",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPRevisedCodingEndpoints"
+  ],
+  "declarations": [
+    "Nightfall.GSP.RevisedCoding.kraft_sufficiency",
+    "Nightfall.GSP.RevisedCoding.prefix_source_bound",
+    "Nightfall.GSP.RevisedCoding.prefix_minimum",
+    "Nightfall.GSP.RevisedCoding.iid_prefix_rate",
+    "Nightfall.GSP.RevisedCoding.binary_field_width"
+  ],
+  "statement_module": "GSPRevisedCodingStatements",
+  "statement_sha256": "d8ee6ebdacb8141875c12b09444bad7c209c2396aee9da92fcb5802f3355ca2c",
+  "statement_types": {
+    "Nightfall.GSP.RevisedCoding.kraft_sufficiency": "Nightfall.GSP.RevisedCoding.Frozen_kraft_sufficiency",
+    "Nightfall.GSP.RevisedCoding.prefix_source_bound": "Nightfall.GSP.RevisedCoding.Frozen_prefix_source_bound",
+    "Nightfall.GSP.RevisedCoding.prefix_minimum": "Nightfall.GSP.RevisedCoding.Frozen_prefix_minimum",
+    "Nightfall.GSP.RevisedCoding.iid_prefix_rate": "Nightfall.GSP.RevisedCoding.Frozen_iid_prefix_rate",
+    "Nightfall.GSP.RevisedCoding.binary_field_width": "Nightfall.GSP.RevisedCoding.Frozen_binary_field_width"
+  },
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection_Revised.tex",
+    "research/nightfall/2026-12-06-global-self-projection/REVISED_FREEZE.json",
+    "research/nightfall/2026-12-06-global-self-projection/REVISED_CLAUSE_DELTA.json",
+    "research/nightfall/2026-12-06-global-self-projection/project/GSPPrefixKraft.lean",
+    "research/nightfall/2026-12-06-global-self-projection/project/GSPRevisedCodingStatements.lean",
+    "research/nightfall/2026-12-06-global-self-projection/project/GSPRevisedCodingEndpoints.lean",
+    "research/nightfall/2026-12-06-global-self-projection/KRAFT_UPSTREAM_LICENSE.txt"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "nightfall-gsp-revised-freeze/v1",
+  "manuscript": "You Are Living in a Computer Simulation: A Mathematical Theory of Global Self-Projection",
+  "source_path": "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection_Revised.tex",
+  "source_blob": "dee04d3485476522a192d75d6b4bd5d2274759a9",
+  "source_sha256": "041cf04e0be373e70dea1983747cc9928e532da0c3563a46ebf87812a924e589",
+  "previous_source_sha256": "f375d2dfe601cdf5b10bcc4bf9d550c044faa933e3107e9f77bb72223802d85c",
+  "parent_commit": "cb7f959c8bf5df5459cb6deb5c45ce9615c32284",
+  "prior_receipt": 47735574146,
+  "prior_frozen_declarations": 148,
+  "compiler": "leanprover/lean4:v4.36.0-rc2",
+  "mathlib_commit": "9d581dfff2e41de989072ea63abf3daf69311520",
+  "policy": "Previous source and 148 propositions remain unchanged. New source hash pinned. Focused proof candidates require successful kernel receipts before aggregate promotion. No independent correspondence review claimed."
+}

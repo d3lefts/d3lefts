@@ -1,0 +1,91 @@
+{
+  "schema": "nightfall-gsp-revised-clause-delta/v1",
+  "status": "author-side audit and focused candidates; not full certification",
+  "revised_sha256": "041cf04e0be373e70dea1983747cc9928e532da0c3563a46ebf87812a924e589",
+  "old_receipt": {
+    "run": 47735574146,
+    "commit": "cb7f959c8bf5df5459cb6deb5c45ce9615c32284",
+    "propositions": 148
+  },
+  "reused": [
+    {
+      "clause": "3.6 representative right inverse",
+      "names": [
+        "Nightfall.GSP.Manuscript.three_tier_memory_36_claim",
+        "Nightfall.GSP.Manuscript.weak_edge_36"
+      ]
+    },
+    {
+      "clause": "4.2–4.4 nested labels, executable bounded words and isolation",
+      "names": [
+        "Nightfall.GSP.Information.nested_label_ledger",
+        "Nightfall.GSP.Predictive.finite_experiment_basis",
+        "Nightfall.GSP.Predictive.path_executable",
+        "Nightfall.GSP.Isolation.strong_basis_isolation",
+        "Nightfall.GSP.Fano.transcript_tv_output_error"
+      ]
+    },
+    {
+      "clause": "6.4–6.5 common Kraus support and attainment",
+      "names": [
+        "Nightfall.GSP.Manuscript.quantum_strong_64_claim",
+        "Nightfall.GSP.Manuscript.quantum_weak_65_claim",
+        "Nightfall.GSP.Manuscript.strong_basis_attainment_64",
+        "Nightfall.GSP.Manuscript.weak_basis_attainment_65"
+      ]
+    },
+    {
+      "clause": "7 code examples",
+      "names": [
+        "Nightfall.GSP.StaticCode.code_wyner_dimension",
+        "Nightfall.GSP.StaticCode.short_projection_uniform",
+        "Nightfall.GSP.StaticCode.adaptive_short_transcripts",
+        "Nightfall.GSP.TensorMarginal.tensor_distance_lower",
+        "Nightfall.GSP.TensorMarginal.tensor_partial_trace_equal"
+      ]
+    },
+    {
+      "clause": "8.1 finite digital circuits",
+      "names": [
+        "Nightfall.GSP.Digital.finite_digital_map",
+        "Nightfall.GSP.Digital.controller_register_cost"
+      ]
+    },
+    {
+      "clause": "8.3 matched-history TV bound",
+      "names": [
+        "Nightfall.GSP.Instrument.adaptive_tv_claim"
+      ]
+    }
+  ],
+  "new_candidates": [
+    {
+      "clause": "3.1 rounded binary storage",
+      "declarations": [
+        "Nightfall.GSP.RevisedCoding.binary_field_width"
+      ]
+    },
+    {
+      "clause": "7.1 expected prefix-code lengths for positive support and iid rate",
+      "declarations": [
+        "Nightfall.GSP.RevisedCoding.kraft_sufficiency",
+        "Nightfall.GSP.RevisedCoding.prefix_source_bound",
+        "Nightfall.GSP.RevisedCoding.prefix_minimum",
+        "Nightfall.GSP.RevisedCoding.iid_prefix_rate"
+      ]
+    }
+  ],
+  "remaining": [
+    "Link separate and central iid prefix rates explicitly to predictive_nonuniform_wyner; sum limits and identify units.",
+    "Verify full three-tier operational model and actual coherent-state normalization/quantum channel correspondence independently.",
+    "Audit arithmetic-operation-count implementation claim in 8.1.",
+    "Complete all manuscript clauses, including unchanged unnumbered claims; obtain independent semantic review."
+  ],
+  "upstream": {
+    "repository": "https://github.com/elazarg/kraft",
+    "commit": "7533809d9fa74da64d413ee58d0cb881e1573f18",
+    "license": "Apache-2.0; original copyright and notice retained",
+    "scope": "finite constructive Kraft sufficiency only",
+    "compatibility": "unverified on pinned RC2; compilation required"
+  }
+}
