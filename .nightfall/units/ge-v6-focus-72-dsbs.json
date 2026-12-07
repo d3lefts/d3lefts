@@ -1,0 +1,13 @@
+{
+  "id": "ge-v6-focus-72-dsbs",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEDSBSEndpoint"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.dsbs_row_total",
+    "Nightfall.GEv6.dsbs_block_information",
+    "Nightfall.GEv6.dsbs_block_information_positive",
+    "Nightfall.GEv6.dsbs_first_bit_generator"
+  ]
+}
