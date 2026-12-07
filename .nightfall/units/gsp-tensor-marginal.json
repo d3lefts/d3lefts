@@ -1,0 +1,15 @@
+{
+  "id": "gsp-tensor-marginal",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPTensorMarginal"
+  ],
+  "declarations": [
+    "Nightfall.GSP.TensorMarginal.tensor_distance_lower",
+    "Nightfall.GSP.TensorMarginal.tensor_partial_trace_equal"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
