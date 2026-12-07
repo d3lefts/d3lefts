@@ -1,0 +1,14 @@
+{
+  "id": "ge-v6-focus-511-wyner-composition",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEMixWynerComposition"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Mix.compressed_sign_effect_degree",
+    "Nightfall.GEv6.Mix.bounded_clipped_tree_fits",
+    "Nightfall.GEv6.Mix.bounded_clipped_tree_evaluates",
+    "Nightfall.GEv6.Mix.clipped_squared_loss_le",
+    "Nightfall.GEv6.Mix.quadratic_gamma_lower"
+  ]
+}
