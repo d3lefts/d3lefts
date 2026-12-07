@@ -16,7 +16,7 @@ theorem outer_mulvec (v z : EuclideanSpace ℂ U) (i : U) :
     EuclideanSpace.inner_eq_star_dotProduct, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _
-  change v i * star (v j) * z j = v i * (star (v j) * z j)
+  change v i * star (v j) * z j = v i * (z j * star (v j))
   ring
 
 theorem quadratic_ensemble_matrix (v : P → EuclideanSpace ℂ U)
@@ -32,21 +32,20 @@ theorem quadratic_ensemble_matrix (v : P → EuclideanSpace ℂ U)
   simp_rw [outer_mulvec]
   have h : (∑ i, (star (z i) * (v p i * inner ℂ (v p) z)).re) =
       ((inner ℂ z (v p)) * inner ℂ (v p) z).re := by
-    rw [EuclideanSpace.inner_eq_star_dotProduct]
-    unfold dotProduct
-    rw [Finset.sum_mul, Complex.re_sum]
+    have hx : inner ℂ z (v p) = ∑ i, v p i * star (z i) := by
+      simp [EuclideanSpace.inner_eq_star_dotProduct,dotProduct]
+    rw [hx,Finset.sum_mul,Complex.re_sum]
     apply Finset.sum_congr rfl
     intro j _
     congr 1
-    change star (z j) * (v p j * inner ℂ (v p) z) =
-      (star (z j) * v p j) * inner ℂ (v p) z
     ring
   rw [h]
-  rw [← inner_conj_symm (v p) z]
+  have hconj : inner ℂ z (v p) = star (inner ℂ (v p) z) :=
+    (inner_conj_symm z (v p)).symm
+  rw [hconj]
   have hm : (star (inner ℂ (v p) z) * inner ℂ (v p) z).re =
       Complex.normSq (inner ℂ (v p) z) := by
-    rw [← Complex.normSq_eq_conj_mul_self]
-    simp
+    exact congrArg Complex.re (Complex.normSq_eq_conj_mul_self (z := inner ℂ (v p) z)).symm
   rw [hm]
   first | exact (Complex.sq_norm _).symm | exact (Complex.norm_mul_self_eq_normSq _).symm
 
