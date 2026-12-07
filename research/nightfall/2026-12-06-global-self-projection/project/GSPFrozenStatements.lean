@@ -1,3 +1,4 @@
+import GSPCompletionStatements
 import GSPFinalClauseStatements
 import GSPQuantumRACFrozen
 import GSPClauseSupplementStatements
@@ -90,3 +91,5 @@ end Nightfall.GSP.Manuscript
 -- GSPBasisExperiments SHA-256: dd65ad2194724db890443f5533eeb9c3d062cd49c8d3030ea5c409f5e4119bbc
 -- GSPQuantumOperational SHA-256: 959d914b3b5b31f590f4c85d40e3086d0a907f33ddd79f8e83153df94761d619
 -- GSPInterfaceMinima SHA-256: ba3a71623002de517040cbbfa777539146681717f4fa2c203d01b3f10c9bb88a
+
+-- completion statement bytes: 737eafc7f3ebf1d9818c4b1fc683b950d046886be507102ce858dc4767e3067a
