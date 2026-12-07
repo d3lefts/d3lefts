@@ -1,3 +1,4 @@
+import GSPFinalClauseStatements
 import GSPQuantumRACFrozen
 import GSPClauseSupplementStatements
 import GSPAdditionalFrozenStatements
@@ -82,3 +83,10 @@ end Nightfall.GSP.Manuscript
 -- supplemental source GSPInstrumentEndpoints.lean SHA-256 49e71fe5b80598a44a0e081f2579866ee0f8d926bc32fa2d35736eb178677ac6
 
 -- quantum RAC frozen statement SHA-256 40433a813e859cb92ff6741452a22f8fcb1c21fb8be7233900e2729ea820101e
+
+-- Supplemental propositions SHA-256: f7b2bc07113a2abc89d84cc68e98c668e05f27bf4bbbb138ca678389ea5ca983
+-- GSPArbitraryPriorSplit SHA-256: 54476e6af7c3080d1bfd13a39d71bd99ff34d750f1147da41e0a40b16da9f83b
+-- GSPHammingAttainment SHA-256: ce1179ed267b963b32feb00d32ef0ab13e61c0d20dbef96b16d2817f1e9f600c
+-- GSPBasisExperiments SHA-256: dd65ad2194724db890443f5533eeb9c3d062cd49c8d3030ea5c409f5e4119bbc
+-- GSPQuantumOperational SHA-256: 959d914b3b5b31f590f4c85d40e3086d0a907f33ddd79f8e83153df94761d619
+-- GSPInterfaceMinima SHA-256: ba3a71623002de517040cbbfa777539146681717f4fa2c203d01b3f10c9bb88a
