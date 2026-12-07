@@ -41,6 +41,7 @@ theorem dsbs_block_information (p : ℝ) :
     rw [Fin.sum_univ_two, ← Real.binEntropy_two_inv,
       Real.binEntropy_eq_negMulLog_add_negMulLog_one_sub]
     norm_num
+  change entropy dsbsHalf = Real.log 2 at h
   rw [h]
   ring
 
@@ -75,7 +76,7 @@ theorem dsbs_first_bit_generator (p : ℝ) (hp : 0 < p) (hp1 : p < 1/2) :
     unfold dsbsFirstGenerator
     rw [Fintype.sum_prod_type, Fin.sum_univ_two]
     simp only [← Finset.mul_sum, dsbs_row_total, mul_one]
-    fin_cases t <;> simp
+    fin_cases t <;> simp [dsbsRow] <;> ring
   · funext x
     unfold mixture dsbsHalf dsbsFirstGenerator dsbsJoint
     rw [Fin.sum_univ_two]
