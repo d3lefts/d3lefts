@@ -95,4 +95,4 @@ end Nightfall.GSP.Manuscript
 
 -- completion statement bytes: 737eafc7f3ebf1d9818c4b1fc683b950d046886be507102ce858dc4767e3067a
 
--- Final boundary proposition bytes: 41357c54554a6da3243e348aeb351d0d35fb593aca362a033f766ddaa843706a
+-- Final boundary proposition bytes: 8dd8488f1e37413432fe4897bf1c8393eb57a72f8d50c03997d6b2f0ffeab2b9

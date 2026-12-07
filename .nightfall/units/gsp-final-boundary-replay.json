@@ -135,7 +135,7 @@
     "Nightfall.GSP.Examples.cancellation_edge_attainment"
   ],
   "statement_module": "GSPFrozenStatements",
-  "statement_sha256": "8254f87985d68450101216080f15e8f186a438859f86fed62c0597615888c86b",
+  "statement_sha256": "99ff57e259b2719cdfa7b7c697e60f0ee81decd6e43cc906409a9148e0f257aa",
   "statement_types": {
     "Nightfall.GSP.Manuscript.random_initialization_35": "Nightfall.GSP.Manuscript.RandomInitialization35",
     "Nightfall.GSP.Manuscript.noisy_closure_63": "Nightfall.GSP.Manuscript.NoisyClosure63",

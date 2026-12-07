@@ -129,7 +129,15 @@ namespace Nightfall.GSP.NonlinearFull
 open Nightfall.GEv6 Nightfall.GSP.Information Nightfall.GSP.AffineInformation Nightfall.GSP.Fano Nightfall.GSP.FixedCoordinate Filter Topology
 def Frozen_nonlinear_full_73 : Prop :=
   ∀ (n : ℕ) (hn : 1≤n),
-    let V
+    let V := Fin n→ZMod 2
+    let s := ((2:ℝ)⁻¹)^n
+    conditionalWyner (fun x : Plant (FullBlocks V)=>Examples.nonlinearLabel (pack x))
+      (uniform (Plant (FullBlocks V)))/Real.log 2=binaryEntropy s/(2*Real.log 2) ∧
+    ((∑ y,sliceMass (fun x : Plant (FullBlocks V)=>Examples.nonlinearLabel (pack x))
+        (uniform (Plant (FullBlocks V))) y *
+      entropy (conditionalMass (fun x : Plant (FullBlocks V)=>Examples.nonlinearLabel (pack x))
+        (uniform (Plant (FullBlocks V))) y))/Real.log 2) =
+      (n:ℝ)/2+((1+s)/2)*(binaryEntropy (s/(1+s))/Real.log 2)
 
 def Frozen_nonlinear_entropy_limits : Prop :=
   Tendsto (fun n : ℕ=>binaryEntropy (((2:ℝ)⁻¹)^n)/(2*Real.log 2)) atTop (𝓝 0) ∧
