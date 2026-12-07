@@ -72,7 +72,8 @@
     "GELatentProjectionBlockAverage",
     "GETensorPairMixedHead",
     "GETensorFarPairUnique",
-    "GETensorPairCrossover"
+    "GETensorPairCrossover",
+    "GETensorSameHeadFiber"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1659,6 +1660,7 @@
     "Nightfall.GEv6.TensorAxis.tensor_pair_far_unique",
     "Nightfall.GEv6.TensorAxis.remaining_factor",
     "Nightfall.GEv6.TensorAxis.mixed_head_pair_same_slots",
-    "Nightfall.GEv6.TensorAxis.two_axis_crossover"
+    "Nightfall.GEv6.TensorAxis.two_axis_crossover",
+    "Nightfall.GEv6.TensorAxis.pair_same_head_strip"
   ]
 }
