@@ -15,8 +15,8 @@ theorem weighted_two_stage_mse {J : Type} [Fintype J]
   let A := fun j => p j * (u j-f j)^2
   let B := fun j => p j * (f j-g j)^2
   let C := fun j => p j * (u j-f j)*(f j-g j)
-  have hA (j : J) : 0 ≤ A j := by dsimp [A]; positivity
-  have hB (j : J) : 0 ≤ B j := by dsimp [B]; positivity
+  have hA (j : J) : 0 ≤ A j := mul_nonneg (hp j) (sq_nonneg _)
+  have hB (j : J) : 0 ≤ B j := mul_nonneg (hp j) (sq_nonneg _)
   have hC (j : J) : C j^2 ≤ A j * B j := by
     dsimp [A,B,C]
     exact le_of_eq (by ring)
