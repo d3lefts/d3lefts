@@ -78,7 +78,10 @@
     "GETensorRankPairStrata",
     "GETensorDistanceShell",
     "GETensorDistanceTwoFiber",
-    "GETensorTwoBallPartition"
+    "GETensorTwoBallPartition",
+    "GECylinderJoint",
+    "GECylinderRepeatedRead",
+    "GECylinderHereditaryCap"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1676,6 +1679,9 @@
     "Nightfall.GEv6.TensorAxis.rank_two_exact_nonzero",
     "Nightfall.GEv6.TensorAxis.rank_two_exact_nonpure",
     "Nightfall.GEv6.TensorAxis.rank_ball_two_iff_three_strata",
-    "Nightfall.GEv6.TensorAxis.ternary_sites_card"
+    "Nightfall.GEv6.TensorAxis.ternary_sites_card",
+    "Nightfall.GEv6.cylinder_joint_child",
+    "Nightfall.GEv6.fixed_cylinder_read_info_zero",
+    "Nightfall.GEv6.fixed_cylinder_cap_implies_reachable"
   ]
 }
