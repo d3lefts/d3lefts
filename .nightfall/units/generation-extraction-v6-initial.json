@@ -45,7 +45,8 @@
     "GETranscriptResidualJoin",
     "GEInvariantSimulatorIdentity",
     "GEInvariantSimulatorPaid",
-    "GETranscriptExactLedger"
+    "GETranscriptExactLedger",
+    "GECommonReadEntropy"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1551,6 +1552,9 @@
     "Nightfall.GEv6.stopped_transcript_mass",
     "Nightfall.GEv6.stopped_transcript_information",
     "Nightfall.GEv6.terminal_source_residual_eq_recursion",
-    "Nightfall.GEv6.exact_literal_paid_read_ledger"
+    "Nightfall.GEv6.exact_literal_paid_read_ledger",
+    "Nightfall.GEv6.first_fiber_entropy_eq",
+    "Nightfall.GEv6.second_fiber_entropy_eq",
+    "Nightfall.GEv6.joint_read_entropy_drift"
   ]
 }

@@ -524,3 +524,7 @@ Integrated [§7.2 literal residual transport](https://github.com/d3lefts/d3lefts
 ### §5.8 sign-off and §7.2 literal telescope
 
 The [full §5.8 source-only receipt](https://github.com/d3lefts/d3lefts/actions/runs/47716658538/artifacts/16016585730) on `18ced5cff4194cf3314bef02361aa6b1fdc392cc` covers the literal invariant law, mean-square error, original-coordinate observation and the stated read cap including the separate, free identity branch. The tighter support bound charges log₂(N+1) over exactly N paid labels plus identity. The [§7.2 finite ledger receipt](https://github.com/d3lefts/d3lefts/actions/runs/47716803959/artifacts/16016652135) on `1d0c3cea39c4e1c01555e87d755d5a5f337b71bc` identifies actual terminal information with expected gains from paid reads at each depth, including stopped and zero-mass histories. The latter is a clause of §7.2, not a sign-off for the whole theorem. **34/42 exact sign-offs.** Selector and compiler lock preserved.
+
+### §7.2 common-label entropy drift
+
+The [fresh source-only receipt](https://github.com/d3lefts/d3lefts/actions/runs/47742169546/artifacts/16026800878) at `04a189aaa9d51dc76aca374977d15fc276ce6603` checks both conditional-fiber entropy identities and the joint-law entropy drift, including zero-mass fibers. The exact replayed source is included in the aggregate manifest. The posterior adapter and remaining §7.2 clauses are still open; the manuscript count stays **34/42**.
