@@ -21,11 +21,16 @@ theorem ordered_pairs_by_distance (L : ℕ) :
   let d (p : Sites L × Sites L) := tensorSiteDistance L p.1 p.2
   letI : Fintype {p : Sites L × Sites L // 1 ≤ d p} := Fintype.ofFinite _
   letI : Fintype {p : Sites L × Sites L // 2 ≤ d p} := Fintype.ofFinite _
-  have h₀ := card_of_two_strata (fun p => d p = 0) (fun p => 1 ≤ d p)
-    (fun p => by omega) (fun p => by omega)
-  have h₁ := card_of_refined_strata (fun p => 1 ≤ d p) (fun p => d p = 1) (fun p => 2 ≤ d p)
+  have h₀ := @card_of_two_strata (Sites L × Sites L) inferInstance
+    (fun p => d p = 0) (fun p => 1 ≤ d p)
+    (pairStratumFintype L (· = 0)) inferInstance (fun p => by omega) (fun p => by omega)
+  have h₁ := @card_of_refined_strata (Sites L × Sites L) inferInstance
+    (fun p => 1 ≤ d p) (fun p => d p = 1) (fun p => 2 ≤ d p)
+    inferInstance (pairStratumFintype L (· = 1)) inferInstance
     (fun p => by omega) (fun p => by omega) (fun p => by omega) (fun p => by omega)
-  have h₂ := card_of_refined_strata (fun p => 2 ≤ d p) (fun p => d p = 2) (fun p => 3 ≤ d p)
+  have h₂ := @card_of_refined_strata (Sites L × Sites L) inferInstance
+    (fun p => 2 ≤ d p) (fun p => d p = 2) (fun p => 3 ≤ d p)
+    inferInstance (pairStratumFintype L (· = 2)) (pairStratumFintype L (3 ≤ ·))
     (fun p => by omega) (fun p => by omega) (fun p => by omega) (fun p => by omega)
   change Fintype.card (Sites L × Sites L) =
       Fintype.card (PairStratum L (· = 0)) + Fintype.card {p // 1 ≤ d p} at h₀
@@ -40,8 +45,10 @@ theorem rank_two_card_by_images (L : ℕ) :
       Fintype.card (Set.range (stratumVector L (· = 2))) +
       Fintype.card (Set.range (stratumVector L (fun z => 3 ≤ z))) := by
   classical
-  refine card_of_refined_strata (RankTwoExact L)
-    (Set.range (stratumVector L (· = 2))) (Set.range (stratumVector L (fun z => 3 ≤ z))) ?_ ?_ ?_ ?_
+  refine @card_of_refined_strata (Coefficients L) inferInstance (RankTwoExact L)
+    (fun f => f ∈ Set.range (stratumVector L (· = 2)))
+    (fun f => f ∈ Set.range (stratumVector L (fun z => 3 ≤ z)))
+    (rankTwoExactFintype L) (stratumRangeFintype L (· = 2)) (stratumRangeFintype L (3 ≤ ·)) ?_ ?_ ?_ ?_
   · rintro f ⟨⟨⟨x,y⟩,hd⟩,he⟩
     change tensorSiteDistance L x y = 2 at hd
     exact ⟨x,y,by omega,he⟩
@@ -63,7 +70,7 @@ theorem two_ball_card_split (L : ℕ) :
       1 + 3^L + Fintype.card {f : Coefficients L // RankTwoExact L f} := by
   classical
   let zero (f : Coefficients L) := f = 0
-  let pure := Set.range (tensorCoefficient L)
+  let pure (f : Coefficients L) := f ∈ Set.range (tensorCoefficient L)
   let nz (f : Coefficients L) := f ≠ 0 ∧ InTensorRankBall L 2 f
   letI : Fintype {f // zero f} := Fintype.ofFinite _
   letI : Fintype {f // pure f} := Fintype.ofFinite _
@@ -100,8 +107,10 @@ theorem two_ball_card_split (L : ℕ) :
   have hzero : Fintype.card {f // zero f} = 1 :=
     (Fintype.card_congr e₀).trans (by simp)
   have hpure : Fintype.card {f // pure f} = 3^L :=
-    (Fintype.card_congr (Equiv.ofInjective (tensorCoefficient L)
-      (tensor_coefficient_injective L)).symm).trans (ternary_sites_card L)
+    by
+      let e : {f // pure f} ≃ Sites L :=
+        (Equiv.ofInjective (tensorCoefficient L) (tensor_coefficient_injective L)).symm
+      exact (Fintype.card_congr e).trans (ternary_sites_card L)
   omega
 
 /-- Exact cardinalities in the manuscript, using the original binary
@@ -119,7 +128,6 @@ theorem exact_tensor_two_ball (L : ℕ) :
   simp only [pow_zero,Nat.choose_zero_right,Nat.mul_one,pow_one,Nat.choose_one_right] at hp
   have ha := distance_two_image_count L
   rw [pair_shell_count L 2] at ha
-  norm_num at ha
   have hb := far_image_count L
   have hr := rank_two_card_by_images L
   have hball := two_ball_card_split L
