@@ -1,0 +1,13 @@
+{
+  "id": "ge-v6-focus-92-rank-partition",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorTwoBallPartition"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.rank_two_exact_nonzero",
+    "Nightfall.GEv6.TensorAxis.rank_two_exact_nonpure",
+    "Nightfall.GEv6.TensorAxis.rank_ball_two_iff_three_strata",
+    "Nightfall.GEv6.TensorAxis.ternary_sites_card"
+  ]
+}
