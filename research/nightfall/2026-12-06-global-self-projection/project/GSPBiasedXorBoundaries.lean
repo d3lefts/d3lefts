@@ -31,7 +31,8 @@ theorem biased_xor_wyner_closed_formula_tendsto :
     exact (Real.continuous_negMulLog.add
       (Real.continuous_negMulLog.comp (continuous_const.sub continuous_id))).div_const _
   have hp : Continuous (fun p : ℝ => 2*p*(1-p)) := by fun_prop
-  have hh := (continuous_const.mul hc).sub (hc.comp hp)
+  have htwo : Continuous (fun _ : ℝ => (2 : ℝ)) := continuous_const
+  have hh := (htwo.mul hc).sub (hc.comp hp)
   have ht : Filter.Tendsto (fun p : ℝ => 2 * entropyBits (biasMass p) -
         entropyBits (biasMass (2*p*(1-p)))) (nhds 0)
         (nhds (2 * entropyBits (biasMass 0) -
