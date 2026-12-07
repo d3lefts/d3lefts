@@ -19,3 +19,5 @@ The existing [157-endpoint receipt](https://github.com/d3lefts/d3lefts/actions/r
 
 - `GSPContextDigital` at `eb2619ab386f4d0c1af822dab6feff86ac2b8b96`: [fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47778505261/artifacts/16041783446). §8.1 circuit closure for every controller on the original contextual quotient and all histories.
 - `GSPPhysicalDensityTransport` at `b9e68f860808f13e9d9d552e4cd099e7f359db95`: [fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47778320376/artifacts/16042057547). §§6.4–6.5 actual Kraus matrix action and the exact density-to-ensemble quadratic form.
+
+- §7.1 D-ary expected length minimum, exact attainment and iid rate for each finite radix at least two. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47779671334/artifacts/16041822002); source `a3928f305713f90000691c08677d9fb8d16e4266`. The combined predictive rate for the original labels is being replayed separately.
