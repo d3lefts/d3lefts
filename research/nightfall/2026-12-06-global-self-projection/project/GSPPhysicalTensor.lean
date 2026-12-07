@@ -22,9 +22,9 @@ def tensorCoordinates (e : U × V ≃ W) :
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro j _
-    change star (u (e.symm (e (i,j))).1 * r (e.symm (e (i,j))).2) *
-      (v (e.symm (e (i,j))).1 * s (e.symm (e (i,j))).2) =
-      (star (u i) * v i) * (star (r j) * s j)
+    change (v (e.symm (e (i,j))).1 * s (e.symm (e (i,j))).2) *
+      star (u (e.symm (e (i,j))).1 * r (e.symm (e (i,j))).2) =
+      (v i * star (u i)) * (s j * star (r j))
     simp only [Equiv.symm_apply_apply, star_mul]
     ring
 
