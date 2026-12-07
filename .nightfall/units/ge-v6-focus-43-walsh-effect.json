@@ -1,0 +1,13 @@
+{
+  "id": "ge-v6-focus-43-walsh-effect",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEBernsteinVaziraniEffect"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.OneQuery.walsh_transition_isometry",
+    "Nightfall.GEv6.OneQuery.accepted_walsh_diagonal_qform",
+    "Nightfall.GEv6.OneQuery.accepted_walsh_diagonal_effect",
+    "Nightfall.GEv6.OneQuery.walsh_classification_effect"
+  ]
+}
