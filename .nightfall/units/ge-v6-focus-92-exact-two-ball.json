@@ -1,0 +1,13 @@
+{
+  "id": "ge-v6-focus-92-exact-two-ball",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorExactTwoBall"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.ordered_pairs_by_distance",
+    "Nightfall.GEv6.TensorAxis.rank_two_card_by_images",
+    "Nightfall.GEv6.TensorAxis.two_ball_card_split",
+    "Nightfall.GEv6.TensorAxis.exact_tensor_two_ball"
+  ]
+}
