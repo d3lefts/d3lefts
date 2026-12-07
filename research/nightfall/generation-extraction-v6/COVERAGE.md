@@ -573,3 +573,7 @@ Frozen source-export p. 24 was matched to `actual_wyner_coset_composition`: the 
 - §9.2: [source-only kernel replay](https://github.com/d3lefts/d3lefts/actions/runs/47771234582/artifacts/16038154846), source `abf4e4291e217f99face6c6b13fa263b5c09ecd4`. Exact rank-two counting algebra under the stated collision partition. The all-depth tensor pair classification that discharges this partition still needs formalization. This is not a proved all-depth count by itself.
 
 Both scoped batches were integrated by exact source blobs. **37/42 exact manuscript sign-offs.** Shared selector and compiler lock unchanged.
+
+### Exact §4.3 logarithmic necessity
+
+Frozen Proposition 4.3 now has its full actual uniform-law risk bound. The physical Walsh readout produces the bent bit exactly, uniform overlap is one and entropy is D bits. Each reachable adaptive transcript is identified with its uniform quotient-character fiber; the proof sums the conditional squared-error floor 15/64 against the actual fiber cardinalities, for every estimator from an arbitrary parity tree of admissible depth. [Fresh source-only replay](https://github.com/d3lefts/d3lefts/actions/runs/47792168350/artifacts/16048045732) verifies both new endpoints with standard axioms on `facaf300cc6fec451c535da225042d77a0b4a9b5`; receipt SHA-256 `da1e8bcf38e8b02ff98580c224076a3427ab0a54de0db856a42ab78d474326eb`. Blob integrated. **38/42 exact manuscript sign-offs.** Compiler pin and shared selector unchanged; final aggregate replay still pending remaining sections.

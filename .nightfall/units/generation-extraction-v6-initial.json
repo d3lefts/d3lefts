@@ -64,7 +64,8 @@
     "GEMixWynerExact",
     "GEBernsteinVaziraniEstimator",
     "GESlowLeakIntegerWitness",
-    "GERankBallPairCount"
+    "GERankBallPairCount",
+    "GEBernsteinVaziraniGlobal"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1634,6 +1635,8 @@
     "Nightfall.GEv6.slow_leak_admits_integer_witness",
     "Nightfall.GEv6.slow_leak_rescaled_witness",
     "Nightfall.GEv6.slow_leak_certificate_comparison_admitted",
-    "Nightfall.GEv6.RankBallCount.exact_two_step_count_from_pair_strata"
+    "Nightfall.GEv6.RankBallCount.exact_two_step_count_from_pair_strata",
+    "Nightfall.GEv6.OneQuery.bv_trace_fiber_equiv",
+    "Nightfall.GEv6.OneQuery.actual_bv_uniform_estimator_floor"
   ]
 }
