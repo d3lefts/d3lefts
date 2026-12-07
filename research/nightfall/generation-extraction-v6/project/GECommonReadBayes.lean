@@ -19,13 +19,13 @@ theorem commonReadJoint_nonnegative (ct : T → K) (c : X → Y) (w : T → ℝ)
   exact slice_nonneg ct _ (fun t => mul_nonneg (hw t) (slice_nonneg c (Q t) (hQ t) ky.2)) ky.1
 
 theorem commonReadJoint_fst (ct : T → K) (c : X → Y) (w : T → ℝ)
-    (Q : T → X → ℝ) (hQ : ∀ t, ∑ x, Q t x = 1) :
+    (Q : T → X → ℝ) (hQ : ∀ t, w t ≠ 0 → ∑ x, Q t x = 1) :
     sliceMass Prod.fst (commonReadJoint ct c w Q) = sliceMass ct w := by
   classical
-  have total (t : T) : (∑ y, observationRows c Q t y) = 1 := by
+  have total (t : T) (ht : w t ≠ 0) : (∑ y, observationRows c Q t y) = 1 := by
     unfold observationRows sliceMass
     rw [Finset.sum_comm]
-    simpa using hQ t
+    simpa using hQ t ht
   funext k
   unfold sliceMass
   rw [Fintype.sum_prod_type]
@@ -40,9 +40,11 @@ theorem commonReadJoint_fst (ct : T → K) (c : X → Y) (w : T → ℝ)
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro t _
-  by_cases h : ct t = k
-  · simp [h, ← Finset.mul_sum, total]
-  · simp [h]
+  by_cases ht : w t = 0
+  · simp [ht]
+  · by_cases h : ct t = k
+    · simp [h, ← Finset.mul_sum, total t ht]
+    · simp [h]
 
 theorem commonReadJoint_snd (ct : T → K) (c : X → Y) (w : T → ℝ)
     (Q : T → X → ℝ) :
@@ -87,7 +89,7 @@ theorem commonReadJoint_conditional_snd (ct : T → K) (c : X → Y) (w : T → 
   by_cases h : ct t = k <;> simp [h, sliceMass]
 
 theorem commonReadJoint_conditional_fst (ct : T → K) (c : X → Y) (w : T → ℝ)
-    (Q : T → X → ℝ) (hQ : ∀ t, ∑ x, Q t x = 1) (k : K) :
+    (Q : T → X → ℝ) (hQ : ∀ t, w t ≠ 0 → ∑ x, Q t x = 1) (k : K) :
     sliceMass Prod.snd (conditionalMass Prod.fst (commonReadJoint ct c w Q) k) =
       coarsenedRows ct w (observationRows c Q) k := by
   classical
@@ -118,7 +120,7 @@ theorem commonReadJoint_conditional_fst (ct : T → K) (c : X → Y) (w : T → 
 about that label extracted by the read, including zero-probability outcomes. -/
 theorem actual_common_read_entropy_drift (ct : T → K) (c : X → Y) (w : T → ℝ)
     (Q : T → X → ℝ) (hw : ∀ t, 0 ≤ w t) (hQ0 : ∀ t x, 0 ≤ Q t x)
-    (hQ1 : ∀ t, ∑ x, Q t x = 1) :
+    (hQ1 : ∀ t, w t ≠ 0 → ∑ x, Q t x = 1) :
     entropy (sliceMass ct w) -
       (∑ y, sliceMass c (mixture w Q) y *
         entropy (sliceMass ct (childWeight c w Q y))) =

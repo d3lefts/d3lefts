@@ -1,0 +1,13 @@
+{
+  "id": "ge-v6-focus-72-component-read-drift",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEComponentReadDrift"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.commonReadJoint_fst",
+    "Nightfall.GEv6.commonReadJoint_conditional_fst",
+    "Nightfall.GEv6.actual_common_read_entropy_drift",
+    "Nightfall.GEv6.actual_within_component_read_drift"
+  ]
+}
