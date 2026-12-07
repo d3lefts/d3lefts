@@ -1,0 +1,13 @@
+{
+  "id": "ge-v6-focus-43-affine-bent",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEBentAffineLower"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.OneQuery.actual_affine_fourier_mean",
+    "Nightfall.GEv6.OneQuery.actual_affine_fourier_bias",
+    "Nightfall.GEv6.OneQuery.posterior_indicator_variance_formula",
+    "Nightfall.GEv6.OneQuery.bent_indicator_affine_variance"
+  ]
+}
