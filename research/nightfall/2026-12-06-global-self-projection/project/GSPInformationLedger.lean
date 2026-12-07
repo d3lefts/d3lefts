@@ -43,21 +43,21 @@ theorem nested_label_ledger {S : Type} [Fintype S] {Z : ℕ→Type}
     (m : ℕ) :
     labelConditionalEntropy p (label m) (label 0)=
       ∑ j∈Finset.range m,labelConditionalEntropy p (label (j+1)) (label j) := by
-  let rec down : (j : ℕ)→Z j→Z 0
-    | 0 => id
-    | j+1 => down j ∘ f j
-  have hd : ∀ j s,down j (label j s)=label 0 s := by
+  have hd : ∀ j,∃ down : Z j→Z 0,∀ s,down (label j s)=label 0 s := by
     intro j
     induction j with
-    | zero => intro s; rfl
-    | succ j ih => intro s; change down j (f j (label (j+1) s))=_; rw [hf,ih]
+    | zero => exact ⟨id,fun _=>rfl⟩
+    | succ j ih =>
+      obtain ⟨down,hdown⟩ := ih
+      exact ⟨down∘f j,fun s=>by simp only [Function.comp_apply,hf,hdown]⟩
   induction m with
   | zero =>
     rw [label_entropy_difference p hp (label 0) (label 0) id (fun _=>rfl)]
     simp
   | succ m ih =>
     rw [Finset.sum_range_succ,←ih]
-    exact label_entropy_chain p hp (label (m+1)) (label m) (label 0) (f m) (down m) (hf m) (hd m)
+    obtain ⟨down,hdown⟩ := hd m
+    exact label_entropy_chain p hp (label (m+1)) (label m) (label 0) (f m) down (hf m) hdown
 
 section Independent
 variable {I : Type} [Fintype I] [DecidableEq I]
@@ -75,8 +75,11 @@ theorem independent_nested_labels (p : (i : I)→X i→ℝ)
     labelConditionalEntropy (prodMass p) (fun x : Plant X=>fun i=>t i (x i))
         (fun x : Plant X=>fun i=>z i (x i)) =
       ∑ i,labelConditionalEntropy (p i) (t i) (z i) := by
-  rw [label_entropy_difference _ (fun x=>Finset.prod_nonneg fun i _=>hp i (x i))
-    _ _ (fun u : Plant T=>fun i=>f i (u i)) (fun x=>funext (fun i=>hf i (x i)))]
+  have he := label_entropy_difference (prodMass p)
+    (fun x : Plant X=>show 0≤prodMass p x from Finset.prod_nonneg (fun i _=>hp i (x i)))
+    (fun x : Plant X=>fun i=>t i (x i)) (fun x : Plant X=>fun i=>z i (x i))
+    (fun u : Plant T=>fun i=>f i (u i)) (fun x=>funext (fun i=>hf i (x i)))
+  rw [he]
   rw [separate_label_law,separate_label_law]
   rw [entropy_product _ (fun i=>slice_nonneg _ _ (hp i))
       (fun i=>(slice_mass_total _ _).trans (hp1 i)),
@@ -116,6 +119,7 @@ theorem strong_to_weak (i : I) (x : X i) :
 
 /-- Full nonuniform ledger on actual strong, weak, and centralized
 labels for independent microscopic input laws. -/
+include off in
 theorem active_information_ledger (p : (i : I)→X i→ℝ)
     (hp : ∀ i x,0≤p i x) (hp1 : ∀ i,∑ x,p i x=1) :
     let P := prodMass p
@@ -129,12 +133,13 @@ theorem active_information_ledger (p : (i : I)→X i→ℝ)
   classical
   dsimp only
   obtain ⟨g,hg⟩ := exists_central_factor C M off
+  have hg' : ∀ x,g (weakLabel C M x)=centralLabel C M x := hg
   let f := fun z : (i : I)→(leastRows C M i→ₗ[K] K)=>fun i=>strongToWeak C M i (z i)
   have hf : ∀ x,f (strongLabel C M x)=weakLabel C M x := fun x=>funext (fun i=>strong_to_weak C M i (x i))
   have hp' : ∀ x,0≤prodMass p x := fun x=>Finset.prod_nonneg (fun i _=>hp i (x i))
   have h1 : labelConditionalEntropy (prodMass p) (weakLabel C M) (centralLabel C M)=
       conditionalWyner (centralLabel C M) (prodMass p) := by
-    rw [label_entropy_difference _ hp' _ _ g hg]
+    rw [label_entropy_difference (prodMass p) hp' (weakLabel C M) (centralLabel C M) g hg']
     unfold weakLabel centralLabel
     rw [separate_label_law,entropy_product _ (fun i=>slice_nonneg _ _ (hp i))
       (fun i=>(slice_mass_total _ _).trans (hp1 i))]
@@ -142,8 +147,9 @@ theorem active_information_ledger (p : (i : I)→X i→ℝ)
   have h2 := independent_nested_labels p hp hp1
     (fun i=>rowEvalMap (leastRows C M i)) (fun i=>rowEvalMap (localRows C M i))
     (strongToWeak C M) (strong_to_weak C M)
-  exact ⟨h1,h2,(label_entropy_chain _ hp' _ _ _ f g hf hg).trans (by rw [h1])⟩
+  exact ⟨h1,h2,(label_entropy_chain (prodMass p) hp' (strongLabel C M) (weakLabel C M) (centralLabel C M) f g hf hg').trans (by rw [h1])⟩
 
+include off in
 theorem active_uniform_ledger [Fintype K] :
     let P := uniform (Plant X)
     let Γ := (∑ i,((Module.finrank K (leastRows C M i):ℝ)-
@@ -157,8 +163,12 @@ theorem active_uniform_ledger [Fintype K] :
     (fun i=>uniform_nonnegative (X i)) (fun i=>uniform_total (X i))
   rw [uniform_product] at h
   have hΓ := h.2.1
-  simp_rw [label_entropy_difference _ (uniform_nonnegative _) _ _
-    (strongToWeak C M _) (strong_to_weak C M _),uniform_row_entropy,←sub_mul] at hΓ
+  have he (i : I) : labelConditionalEntropy (uniform (X i)) (rowEvalMap (leastRows C M i))
+        (rowEvalMap (localRows C M i)) =
+      ((Module.finrank K (leastRows C M i):ℝ)-Module.finrank K (localRows C M i))*Real.log (Fintype.card K) := by
+    rw [label_entropy_difference _ (uniform_nonnegative _) _ _ (strongToWeak C M i) (strong_to_weak C M i),
+      uniform_row_entropy,uniform_row_entropy,sub_mul]
+  simp_rw [he] at hΓ
   rw [←Finset.sum_mul] at hΓ
   exact ⟨hΓ,h.1,h.2.2.trans (by rw [hΓ])⟩
 
