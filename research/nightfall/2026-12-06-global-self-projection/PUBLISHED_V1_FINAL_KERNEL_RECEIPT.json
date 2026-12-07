@@ -1,0 +1,51 @@
+{
+  "schema": "nightfall-gsp-published-v1-final-kernel-binding/v1",
+  "published": {
+    "version": "v1",
+    "record": "https://zenodo.org/records/24917114",
+    "doi": "10.5281/zenodo.24917114",
+    "file": "GSP_Revised.pdf",
+    "sha256": "e41a4facdec316935081c3f0084782a60011f9aa7bf0daadc789c59dc2d990aa",
+    "md5": "549dc4f2c060e847f31328526ed0d6e5",
+    "size_bytes": 521140
+  },
+  "freeze": {
+    "revised_tex_sha256": "041cf04e0be373e70dea1983747cc9928e532da0c3563a46ebf87812a924e589",
+    "review_pdf_sha256": "2107a9815511126d74f278ad9212c6a62d238fed66676c8d4432522a7c7cb019",
+    "pdf_correspondence": {
+      "pages": 33,
+      "layout_text_exact_match": true,
+      "layout_text_sha256": "8cfea8a3f6257ff9ee7bbd96be873f88725b47699c0291e7c79bb131f9d9adb9",
+      "all_rendered_pages_pixel_equal": true,
+      "dpi": 100,
+      "concatenated_rgb_sha256": "f0509b6feaed1cdcab50238876c644d2e206e6c71f7cf6f06f2f316efec2346b"
+    }
+  },
+  "crosswalk": "research/nightfall/2026-12-06-global-self-projection/PUBLISHED_V1_SEMANTIC_CROSSWALK.json",
+  "reviewed_obligations": {
+    "numbered": 29,
+    "additional": 11
+  },
+  "certification": {
+    "status": "passed",
+    "scope": "Version-bound manuscript obligations in the audited crosswalk",
+    "source_commit": "eb8350279da048a6775bbf2169eda8637ec3193b",
+    "compile_root": "MainPublishedV1",
+    "manifest": ".nightfall/units/gsp-published-v1-e2e.json",
+    "named_declarations": 198,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "missing_named_declarations": 0,
+    "nonstandard_axiom_declarations": 0,
+    "source_only": true,
+    "run": 47782341507,
+    "workflow": "NIGHTFALL manuscript certification",
+    "job": 146506923127,
+    "artifact": 16045020629,
+    "artifact_sha256": "d93313cab95888b0e38269e383668f0aa447ce58078a66b4096f869e671cbdd7",
+    "verified_gate": "PASS: source-only kernel replay and named axiom audit"
+  }
+}
