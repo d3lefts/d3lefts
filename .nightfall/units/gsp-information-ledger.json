@@ -1,0 +1,17 @@
+{
+  "id": "gsp-information-ledger",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPInformationLedger"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Information.nested_label_ledger",
+    "Nightfall.GSP.Information.independent_nested_labels",
+    "Nightfall.GSP.Information.active_information_ledger",
+    "Nightfall.GSP.Information.active_uniform_ledger"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}

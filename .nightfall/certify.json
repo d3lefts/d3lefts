@@ -1,1 +1,4 @@
-{"unit":".nightfall/units/gsp-completion-clause-replay.json","mode":"receipt"}
+{
+  "unit": ".nightfall/units/gsp-information-ledger.json",
+  "mode": "receipt"
+}
