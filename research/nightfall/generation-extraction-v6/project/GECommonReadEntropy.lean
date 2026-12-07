@@ -12,7 +12,7 @@ theorem first_fiber_entropy_eq (q : K × Y → ℝ) (k : K) :
       entropy (sliceMass Prod.snd (conditionalMass Prod.fst q k)) := by
   symm
   apply entropy_of_injective_support
-  intro x y hx hy he
+  intro x hx y hy he
   have hxk : x.1 = k := by
     by_contra h
     exact hx (by simp [conditionalMass,h])
@@ -28,7 +28,7 @@ theorem second_fiber_entropy_eq (q : K × Y → ℝ) (y : Y) :
       entropy (sliceMass Prod.fst (conditionalMass Prod.snd q y)) := by
   symm
   apply entropy_of_injective_support
-  intro x x' hx hx' he
+  intro x hx x' hx' he
   have hxy : x.2 = y := by
     by_contra h
     exact hx (by simp [conditionalMass,h])
