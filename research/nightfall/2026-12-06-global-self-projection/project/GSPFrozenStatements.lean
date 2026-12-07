@@ -1,3 +1,4 @@
+import GSPFinalBoundaryStatements
 import GSPCompletionStatements
 import GSPFinalClauseStatements
 import GSPQuantumRACFrozen
@@ -93,3 +94,5 @@ end Nightfall.GSP.Manuscript
 -- GSPInterfaceMinima SHA-256: ba3a71623002de517040cbbfa777539146681717f4fa2c203d01b3f10c9bb88a
 
 -- completion statement bytes: 737eafc7f3ebf1d9818c4b1fc683b950d046886be507102ce858dc4767e3067a
+
+-- Final boundary proposition bytes: 41357c54554a6da3243e348aeb351d0d35fb593aca362a033f766ddaa843706a
