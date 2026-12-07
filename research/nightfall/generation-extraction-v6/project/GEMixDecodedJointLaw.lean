@@ -5,7 +5,7 @@ open Finset Nightfall.GEv6 Nightfall.GEv6.OneQuery Nightfall.StructuralInformati
 open Classical
 noncomputable section
 variable {V : Type} [AddCommGroup V] [Module (ZMod 2) V] [Fintype V]
-variable {ι W : Type} [Fintype ι] [DecidableEq ι] [Fintype W]
+variable {ι W : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] [Fintype W]
 
 def maskedReadMass (S : Finset ι) (x : ι → Bool) : ℝ :=
   if ∀ j, j ∉ S → x j = false then 1 / (2 : ℝ) ^ S.card else 0
@@ -57,10 +57,12 @@ theorem masked_read_piece_mass (ℓ : ι → V) (S : Finset ι) (σ : W → ι �
   simp_rw [read_mask_exact ℓ S (σ w) (hσ w)]
   unfold maskedReadMass
   by_cases hm : ∀ j, j ∉ S → x j = false
-  · simp only [hm, true_and, if_true, hN]
+  · simp only [and_iff_right hm, if_pos hm, hN]
     rw [stage1_read_independent ℓ S σ hσ hind p w x]
     ring
-  · simp [hm]
+  · have hn (s : AddChar V ℂ) : ¬ ((∀ j, j ∉ S → x j = false) ∧
+        ∀ j ∈ S, coord ℓ (σ w) s j = zr (x j)) := fun h => hm h.1
+    simp only [if_neg hm, if_neg (hn _), Finset.sum_const_zero, zero_mul]
 
 theorem actual_decoded_joint_factorization (ℓ : ι → V) (S : Finset ι) (σ : W → ι → ℝ)
     (hσ : ∀ w a, σ w a * σ w a = 1)

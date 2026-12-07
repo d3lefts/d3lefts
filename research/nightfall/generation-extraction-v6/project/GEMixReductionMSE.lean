@@ -5,7 +5,7 @@ open Finset Nightfall.GEv6 Nightfall.GEv6.OneQuery Nightfall.StructuralInformati
 open Classical
 noncomputable section
 variable {V : Type} [AddCommGroup V] [Module (ZMod 2) V] [Fintype V]
-variable {ι W : Type} [Fintype ι] [DecidableEq ι] [Fintype W]
+variable {ι W : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] [Fintype W]
 
 def decodedAcceptance (ℓ : ι → V) (S : Finset ι) (pw : ι → ℝ) (Kh : ι → ι → ℂ)
     (x z : ι → Bool) : ℝ :=
