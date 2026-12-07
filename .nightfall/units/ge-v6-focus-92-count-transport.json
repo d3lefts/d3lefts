@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-92-count-transport",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorRankCountTransport"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.card_eq_image_card_mul_fiber",
+    "Nightfall.GEv6.TensorAxis.rank_stratum_image_fiber"
+  ]
+}
