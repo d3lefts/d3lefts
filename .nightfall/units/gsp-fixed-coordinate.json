@@ -1,0 +1,16 @@
+{
+  "id": "gsp-fixed-coordinate",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPFixedCoordinate"
+  ],
+  "declarations": [
+    "Nightfall.GSP.FixedCoordinate.wyner_fixed_eq",
+    "Nightfall.GSP.FixedCoordinate.conditional_center_wyner",
+    "Nightfall.GSP.FixedCoordinate.conditional_center_entropy"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
