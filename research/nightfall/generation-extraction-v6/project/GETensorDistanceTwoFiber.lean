@@ -37,8 +37,8 @@ theorem mixed_fiber_card_six (L : ℕ) (i j k : Fin 3) (x y z : Sites L)
     obtain ⟨⟨⟨c,x₂⟩,⟨d,y₂⟩⟩,hv⟩ := v
     have h := congrArg Subtype.val he
     change (a,b) = (c,d) at h
-    have ha := congrArg Prod.fst h
-    have hb := congrArg Prod.snd h
+    have ha : a=c := congrArg Prod.fst h
+    have hb : b=d := congrArg Prod.snd h
     subst c
     subst d
     have hab : a≠b := (heads ⟨((a,x₁),(b,y₁)),hu⟩).property
