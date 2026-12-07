@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-43-bv-endpoint",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEBernsteinVaziraniBent"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.OneQuery.uniform_bv_overlap",
+    "Nightfall.GEv6.OneQuery.uniform_bv_entropy_bits",
+    "Nightfall.GEv6.OneQuery.actual_bv_bent_leaf_floor"
+  ]
+}
