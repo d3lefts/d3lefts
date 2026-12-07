@@ -11,7 +11,7 @@ variable {A : Type} (C : DualTuple K X)
 variable (M : A→(i j : I)→X j→ₗ[K] X i)
 
 def shortRows (t : ℕ) : Set (Plant X→ₗ[K] K) :=
-  {f | ∃ i (g : X i→ₗ[K] K),g∈C i ∧
+  {f | ∃ (i : I) (g : X i→ₗ[K] K),g∈C i ∧
     ∃ w : List A,w.length≤t ∧ f=(g.comp (readBlock i)).comp (wordLinear M w)}
 
 def shortSpace (t : ℕ) : Submodule K (Plant X→ₗ[K] K) :=
@@ -28,20 +28,18 @@ theorem short_monotone : Monotone (shortSpace C M) := by
   rintro f ⟨i,g,hg,w,hw,rfl⟩
   exact ⟨i,g,hg,w,hw.trans h,rfl⟩
 
-theorem short_le_all (t : ℕ) : shortSpace C M t≤predictRows C M := by
+theorem short_le_all (t : ℕ) : shortSpace C M t≤ predictRows C M := by
   apply Submodule.span_mono
   rintro f ⟨i,g,hg,w,_,rfl⟩
   exact ⟨i,g,hg,w,rfl⟩
 
 theorem pull_short (t : ℕ) (a : A) :
-    (shortSpace C M t).map (pullRow M a)≤shortSpace C M (t+1) := by
+    (shortSpace C M t).map (pullRow M a)≤ shortSpace C M (t+1) := by
   rw [shortSpace,Submodule.map_span]
   apply Submodule.span_le.mpr
   rintro _ ⟨f,⟨i,g,hg,w,hw,rfl⟩,rfl⟩
   apply Submodule.subset_span
-  refine ⟨i,g,hg,a::w,by simp; omega,?_⟩
-  ext x
-  rfl
+  exact ⟨i,g,hg,a::w,by simp; omega, rfl⟩
 
 theorem short_stable_all (t : ℕ) (ht : shortSpace C M t=shortSpace C M (t+1)) :
     shortSpace C M t=predictRows C M := by
@@ -90,7 +88,7 @@ microscopic dimension, not merely from arbitrary linear combinations. -/
 theorem finite_experiment_basis [Fintype K] [DecidableEq K]
     [∀ i,Fintype (X i)] [FiniteDimensional K (Plant X)] :
     ∃ b : Module.Basis (Fin (Module.finrank K (predictRows C M))) K (predictRows C M),
-      ∀ j,∃ i (g : X i→ₗ[K] K),g∈C i ∧
+      ∀ j,∃ (i : I) (g : X i→ₗ[K] K),g∈C i ∧
         ∃ w : List A,w.length≤Module.finrank K (Plant X) ∧
           (b j).val=(g.comp (readBlock i)).comp (wordLinear M w) := by
   exact actual_span_basis (predictRows C M) _ (short_at_dimension C M)
