@@ -1,0 +1,16 @@
+{
+  "id": "gsp-bounded-experiments",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPBoundedExperiments"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Predictive.bounded_fixed",
+    "Nightfall.GSP.Predictive.bounded_predictive_complete",
+    "Nightfall.GSP.Predictive.bounded_predictive_sum_complete"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
