@@ -1,0 +1,14 @@
+{
+  "id": "gsp-classical-product-init",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPClassicalProductInit"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Predictive.controlled_classical_product_initialization"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
