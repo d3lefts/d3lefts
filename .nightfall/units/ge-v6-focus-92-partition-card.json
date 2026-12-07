@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-92-partition-card",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorPartitionCard"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.card_of_two_strata",
+    "Nightfall.GEv6.TensorAxis.card_of_refined_strata"
+  ]
+}
