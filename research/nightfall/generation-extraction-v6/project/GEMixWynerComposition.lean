@@ -11,12 +11,17 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
 theorem compressed_sign_effect_degree (pw : ι → ℝ) (M : ι → ι → ℂ) :
     HasProdDegreeLE (fun z : ι → Bool => accept (gram pw M) (fun a => zr (z a))) 2 := by
-  unfold accept
-  simp only [← Fintype.sum_prod_type]
-  apply deg_of_terms _ (fun c : ι × ι => {c.1, c.2})
+  let F (c : ι × ι) (z : ι → Bool) := zr (z c.1) * zr (z c.2) * (gram pw M c.1 c.2).re
+  have hF : (fun z : ι → Bool => accept (gram pw M) (fun a => zr (z a))) =
+      (fun z : ι → Bool => ∑ c : ι × ι, F c z) := by
+    funext z
+    exact (Fintype.sum_prod_type (fun c : ι × ι => F c z)).symm
+  rw [hF]
+  apply deg_of_terms F (fun c : ι × ι => {c.1, c.2})
   · intro c
     exact Or.inl Finset.card_le_two
   · intro c x y hxy
+    dsimp [F]
     rw [hxy c.1 (by simp), hxy c.2 (by simp)]
 
 def clipUnit (x : ℝ) : ℝ := max 0 (min 1 x)
@@ -88,11 +93,16 @@ theorem quadratic_gamma_lower (τ : ℝ) (hτ : 0 < τ) (hτ1 : τ ≤ 1) :
     rw [pow_succ]
     exact mul_le_of_le_one_right (by positivity) hτ1
   have hsq : (gam 2 1 * τ^3)^2 ≤ (gam 2 τ)^2 := by
-    rw [mul_pow, hF 1 (by norm_num), hF τ hτ.le]
-    norm_num only [one_pow, mul_one]
-    rw [← pow_mul, show 3 * 2 = (6 : ℕ) by decide, div_mul_eq_mul_div, mul_comm 3]
-    exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hpow (by norm_num))
-      (by positivity)
+    let C : ℝ := 12500 * (Real.pi ^ 2 * (((2 : ℕ) : ℝ) + 1)^2)^6
+    have hC : 0 ≤ C := by dsimp [C]; positivity
+    calc
+      _ = 3 * τ^6 / C := by
+        rw [mul_pow, hF 1 (by norm_num)]
+        dsimp [C]
+        ring
+      _ ≤ 3 * τ^5 / C := div_le_div_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hpow (by norm_num)) hC
+      _ = _ := (hF τ hτ.le).symm
   exact le_of_not_gt fun h => (not_lt_of_ge hsq) (pow_lt_pow_left₀ h hγ.le two_ne_zero)
 
 end
