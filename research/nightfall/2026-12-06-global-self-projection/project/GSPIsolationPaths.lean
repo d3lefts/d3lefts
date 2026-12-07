@@ -76,6 +76,7 @@ theorem path_stationary (t : ℕ)
   intro i
   exact le_antisymm (boundedPath_le C M t i) (leastRows_le C M _ ha i)
 
+section Stabilization
 variable [∀ i,FiniteDimensional K (X i)]
 
 /-- Each strict round increases the sum of local row-space ranks.
@@ -120,6 +121,8 @@ theorem bounded_paths_complete :
   have hh := hr (N+1) (le_refl _)
   omega
 
+end Stabilization
+
 /-- Each isolation mode is the actual projection to one owned block. -/
 def isolate (i : I) : Plant X→ₗ[K] Plant X :=
   (injectBlock i).comp (readBlock i)
@@ -162,14 +165,12 @@ def pathWord : {i : I}→ CouplingPath C M i→ List (Sum A I)
   | _, .obs _ _ _ => []
   | _, .edge a _ j p => .inr j :: .inl a :: pathWord p
 
-omit [∀ i,FiniteDimensional K (X i)] in
 theorem path_word_length {i : I} (p : CouplingPath C M i) :
     (pathWord p).length=2*pathLength p := by
   induction p with
   | obs => rfl
   | edge a i j p ih => simp [pathWord,pathLength,ih]; omega
 
-omit [∀ i,FiniteDimensional K (X i)] in
 theorem path_executable {i : I} (p : CouplingPath C M i) :
     ∃ (l : I) (g : X l→ₗ[K] K),g∈C l ∧
       (g.comp (readBlock l)).comp (wordLinear (isolatedModes M) (pathWord p))=
