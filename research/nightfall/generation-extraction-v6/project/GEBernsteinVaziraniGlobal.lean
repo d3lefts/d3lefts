@@ -94,7 +94,11 @@ theorem actual_bv_uniform_estimator_floor
     have hcount : ((univ.filter fun r : Secret (ZMod 2) V => trace t r = trace t s).card : ℝ) =
         (Fintype.card (V ⧸ L) : ℝ) := by
       rw [← Fintype.card_subtype,← hcard]
-      simpa [Finset.sum_const,Finset.card_univ,nsmul_eq_mul] using hv
+      change (Fintype.card (AddChar (V ⧸ L) ℂ) : ℝ) = (Fintype.card (V ⧸ L) : ℝ)
+      calc
+        _ = ∑ _ : AddChar (V ⧸ L) ℂ, (1 : ℝ) := by
+          simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one]
+        _ = _ := hv
     have hsum : (∑ r ∈ (univ.filter fun r : Secret (ZMod 2) V => trace t r = trace t s),g r) =
         ∑ r : {r : Secret (ZMod 2) V // trace t r = trace t s},g r := by
       exact Finset.sum_subtype _ (fun x => by simp) g
