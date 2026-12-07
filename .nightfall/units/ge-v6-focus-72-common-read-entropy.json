@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-72-common-read-entropy",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GECommonReadEntropy"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.first_fiber_entropy_eq",
+    "Nightfall.GEv6.second_fiber_entropy_eq",
+    "Nightfall.GEv6.joint_read_entropy_drift"
+  ]
+}
