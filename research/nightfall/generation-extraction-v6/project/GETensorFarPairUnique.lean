@@ -25,7 +25,7 @@ theorem tensor_pair_far_unique (L : ℕ) (x y u v : Sites L)
         omega
       have hp := congrArg (headProbe L i) he
       rw [two_heads_probe,two_heads_probe] at hp
-      simp only [if_pos rfl,zero_add] at hp
+      simp only [if_pos rfl,ite_true,zero_add] at hp
       have hab : a=b := by
         by_contra hab'
         by_cases huv : u=v
@@ -40,7 +40,7 @@ theorem tensor_pair_far_unique (L : ℕ) (x y u v : Sites L)
             hxy (congrArg (fun q : Fin 3 × Sites L => q.2) h)
           have hh := (tensor_pair_sum_pure_iff_distance_one (L+1) (i,x) (i,y) hn').1
             ⟨z,he.trans hz⟩
-          simp only [tensorSiteDistance,if_pos rfl,zero_add] at hh
+          simp only [tensorSiteDistance,if_pos rfl,ite_true,zero_add] at hh
           omega
         · exact (two_heads_probe_nonzero L a b i u v hab' huv) (by rw [two_heads_probe]; exact hp.symm)
       subst b
