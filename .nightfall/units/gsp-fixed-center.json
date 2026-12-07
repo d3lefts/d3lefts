@@ -1,0 +1,16 @@
+{
+  "id": "gsp-fixed-center",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPFixedCenter"
+  ],
+  "declarations": [
+    "Nightfall.GSP.FixedCenter.fixed_center_wyner",
+    "Nightfall.GSP.FixedCenter.independent_center_removed",
+    "Nightfall.GSP.NonlinearFiber.full_nonlinear_information_73"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}

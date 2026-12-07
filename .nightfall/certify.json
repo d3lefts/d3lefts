@@ -1,1 +1,4 @@
-{"unit":".nightfall/units/gsp-nonlinear-quantum-completion.json","mode":"receipt"}
+{
+  "unit": ".nightfall/units/gsp-fixed-center.json",
+  "mode": "receipt"
+}
