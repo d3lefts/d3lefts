@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-reachable",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEReachableReadLeak"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.gainAtDepth_le_reachable_read_leak",
+    "Nightfall.GEv6.actual_reachable_slow_leak_lower"
+  ]
+}
