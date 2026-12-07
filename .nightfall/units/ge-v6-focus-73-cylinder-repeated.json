@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-cylinder-repeated",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GECylinderRepeatedRead"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.cylinder_joint_child",
+    "Nightfall.GEv6.fixed_cylinder_read_info_zero"
+  ]
+}
