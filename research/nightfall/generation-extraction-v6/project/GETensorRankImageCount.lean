@@ -52,7 +52,8 @@ theorem distance_two_image_count (L : ℕ) :
         exact rank_two_exact_nonpure L _ hf z (hz.symm.trans he.symm)
     exact (nonpure_pair_distance_strata L x y u v (by omega) hu he).1 hd)
   have he' : t.val = pairVector L (x,y) := hw.symm
-  exact (Fintype.card_congr e).trans (by
+  let e₀ : {p : Sites L × Sites L // t.val = pairVector L p} ≃ PairFiber L t.val := Equiv.refl _
+  exact (Fintype.card_congr (e.trans e₀)).trans (by
     change Fintype.card (PairFiber L t.val) = 6
     rw [he']
     exact distance_two_fiber_card L x y hd)
@@ -77,7 +78,8 @@ theorem far_image_count (L : ℕ) :
     · subst u; subst v
       simpa only [tensor_site_distance_comm L y x] using hd)
   have he' : t.val = pairVector L (x,y) := hw.symm
-  exact (Fintype.card_congr e).trans (by
+  let e₀ : {p : Sites L × Sites L // t.val = pairVector L p} ≃ PairFiber L t.val := Equiv.refl _
+  exact (Fintype.card_congr (e.trans e₀)).trans (by
     change Fintype.card (PairFiber L t.val) = 2
     rw [he']
     obtain ⟨e'⟩ := far_pair_fiber_equiv_bool L x y hd

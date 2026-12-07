@@ -23,10 +23,10 @@ theorem card_of_two_strata (p q : A → Prop)
         intro a
         cases a with
         | inl a =>
-          dsimp only
+          dsimp only [Sum.elim]
           rw [dif_pos a.property] <;> rfl
         | inr a =>
-          dsimp only
+          dsimp only [Sum.elim]
           rw [dif_neg (fun h => hdis a.val h a.property)] <;> rfl }
   exact (Fintype.card_congr e).trans Fintype.card_sum
 
