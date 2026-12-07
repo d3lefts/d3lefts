@@ -75,8 +75,8 @@ theorem combined_minimum_codes [Fintype I]
     ∀ (bs bg : I → ℕ) (es : (i : I) → S i → Bits (bs i))
       (eg : (i : I) → G i → Bits (bg i)),
       (∀ i,Function.Injective (es i)) → (∀ i,Function.Injective (eg i)) →
-      (∑ i,Nat.clog 2 (Fintype.card (S i)) + Nat.clog 2 (Fintype.card (G i))) ≤
-      (∑ i,bs i + bg i) := by
+      (∑ i, (Nat.clog 2 (Fintype.card (S i)) + Nat.clog 2 (Fintype.card (G i)))) ≤
+      (∑ i, (bs i + bg i)) := by
   refine ⟨⟨fun i => minimumCode (S i),fun i => minimumCode (G i),
     fun i => minimumCode_injective (S i),fun i => minimumCode_injective (G i)⟩,?_⟩
   intro bs bg es eg hs hg
