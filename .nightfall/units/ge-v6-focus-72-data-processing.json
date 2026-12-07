@@ -1,0 +1,13 @@
+{
+  "id": "ge-v6-focus-72-data-processing",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEObservationDataProcessing"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.generatorInfo_observation_le",
+    "Nightfall.GEv6.generatorInfo_latent_coarsening_le",
+    "Nightfall.GEv6.product_generator_read_sandwich",
+    "Nightfall.GEv6.coarsened_block_recovers_joint"
+  ]
+}
