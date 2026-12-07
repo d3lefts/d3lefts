@@ -556,3 +556,7 @@ The [affine posterior Fourier and variance endpoints](https://github.com/d3lefts
 - §7.3: [Fresh kernel replay](https://github.com/d3lefts/d3lefts/actions/runs/47767884028/artifacts/16036914289), source `72fe4e6c5037103e10b929f3bb3a86d4abfa1982`. The actual positive-mass reachable-history cap transports to each paid-depth information term, giving the exact slow-leak lower bound. The certificate-side rule remains.
 
 These scoped receipts do not change the overall count: **36 of 42**.
+
+### Exact minimum for the §5.10 budget
+
+The [fresh replay](https://github.com/d3lefts/d3lefts/actions/runs/47770079981/artifacts/16038012579) of `5334db181dd2ed916eb67816d2a556760eb9040c` proves existence by reading all signs, the literal minimum, and the compiled physical reduction at that minimum. This strengthens the correspondence for the already signed-off §5.10. Overall count stays **36 of 42**.
