@@ -88,7 +88,7 @@ theorem actual_bv_uniform_estimator_floor
         (acceptance bvUniformWeight M (post L (binarySecretCharacter s) u) -
           a (trace t s))^2) / (Fintype.card (V ⧸ L) : ℝ) at h
     simp_rw [← heq] at h
-    rw [Equiv.sum_comp e] at h
+    rw [Equiv.sum_comp e (fun x => g x.1)] at h
     have hcard := Fintype.card_congr e
     have hv := card_addChar_quot L
     have hcount : ((univ.filter fun r : Secret (ZMod 2) V => trace t r = trace t s).card : ℝ) =
