@@ -1,0 +1,14 @@
+{
+  "id": "gsp-v1-product-source",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPCanonicalProductDensity"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Manuscript.MatrixBridge.productMatrix_trace",
+    "Nightfall.GSP.Manuscript.MatrixBridge.productMatrix_psd",
+    "Nightfall.GSP.Manuscript.MatrixBridge.canonicalMatrixProductPlant",
+    "Nightfall.GSP.Manuscript.MatrixBridge.physical_strong_64",
+    "Nightfall.GSP.Manuscript.MatrixBridge.physical_weak_65"
+  ]
+}
