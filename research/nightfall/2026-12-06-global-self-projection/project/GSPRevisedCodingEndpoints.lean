@@ -19,6 +19,7 @@ theorem sum_on_support {V : Type} [Fintype V] (p f : V → ℝ)
   classical
   let s : Finset V := Finset.univ.filter (fun v => 0 < p v)
   have hs : ∀ x : V, x ∈ s ↔ 0 < p x := by simp [s]
+  letI : Fintype {v : V // 0 < p v} := supportFintype p
   change (∑ x : {v : V // 0 < p v}, f x.1) = ∑ x, f x
   rw [← Finset.sum_subtype s hs f]
   exact Finset.sum_subset (Finset.filter_subset _ _) (fun i _ hi => hz i (by simpa [s] using hi))
@@ -150,7 +151,7 @@ theorem prefix_minimum : Frozen_prefix_minimum := by
     unfold B expectedLength
     exact Finset.sum_nonneg (fun v _ => mul_nonneg (hp v.1) (by positivity))
   let L : PositiveSupport p → ℕ := fun v => ⌈B / onSupport p v⌉₊
-  let T := Finset.univ : Finset ((v : PositiveSupport p) → Fin (L v + 1))
+  let T : Finset ((v : PositiveSupport p) → Fin (L v + 1)) := Finset.univ
   let cost : ((v : PositiveSupport p) → Fin (L v + 1)) → ℝ :=
     fun l => ∑ v, onSupport p v * (l v).val
   let S : Finset ℝ := (T.image cost).filter (fun r => r ∈ costSet p)
@@ -193,8 +194,9 @@ theorem iid_prefix_rate : Frozen_iid_prefix_rate := by
     unfold blockMass
     rw [prodMass_sum]
     simp [h1]
-  have hnonneg (m : ℕ) (x : Fin m → V) : 0 ≤ blockMass p m x :=
-    Finset.prod_nonneg (fun _ _ => hp _)
+  have hnonneg (m : ℕ) (x : Fin m → V) : 0 ≤ blockMass p m x := by
+    unfold blockMass prodMass
+    exact Finset.prod_nonneg (fun i _ => hp (x i))
   have hentropy (m : ℕ) : entropyBits (blockMass p m) = (m : ℝ) * entropyBits p := by
     unfold entropyBits blockMass
     rw [entropy_product _ (fun _ => hp) (fun _ => h1)]
@@ -215,9 +217,13 @@ theorem iid_prefix_rate : Frozen_iid_prefix_rate := by
     have h := (hb m).2.le
     rw [add_mul, div_mul_cancel₀ _ hm'.ne']
     simpa [mul_comm] using h
-  exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
-    (by simpa using (tendsto_const_nhds (x := entropyBits p)).add
-      (tendsto_one_div_atTop_nhds_zero_nat (𝕜 := ℝ))) hl hu
+  have h0 : Tendsto (fun _ : ℕ => entropyBits p) atTop (nhds (entropyBits p)) :=
+    tendsto_const_nhds
+  have hinv : Tendsto (fun m : ℕ => (1 : ℝ) / (m : ℝ)) atTop (nhds 0) :=
+    tendsto_one_div_atTop_nhds_zero_nat
+  have hupper : Tendsto (fun m : ℕ => entropyBits p + 1 / (m : ℝ)) atTop (nhds (entropyBits p)) := by
+    simpa only [add_zero] using h0.add hinv
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le' h0 hupper hl hu
 
 theorem binary_field_width : Frozen_binary_field_width := by
   intro S _ q r b hq hc
