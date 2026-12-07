@@ -65,7 +65,10 @@
     "GEBernsteinVaziraniEstimator",
     "GESlowLeakIntegerWitness",
     "GERankBallPairCount",
-    "GEBernsteinVaziraniGlobal"
+    "GEBernsteinVaziraniGlobal",
+    "GESlowLeakObservationCost",
+    "GETensorPairTaxonomy",
+    "GEQuadraticQueryTransfer"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1637,6 +1640,15 @@
     "Nightfall.GEv6.slow_leak_certificate_comparison_admitted",
     "Nightfall.GEv6.RankBallCount.exact_two_step_count_from_pair_strata",
     "Nightfall.GEv6.OneQuery.bv_trace_fiber_equiv",
-    "Nightfall.GEv6.OneQuery.actual_bv_uniform_estimator_floor"
+    "Nightfall.GEv6.OneQuery.actual_bv_uniform_estimator_floor",
+    "Nightfall.GEv6.treeLoss_eq_original_mse",
+    "Nightfall.GEv6.wyner_general_observation_cost",
+    "Nightfall.GEv6.slow_leak_minimum_observation",
+    "Nightfall.GEv6.TensorAxis.tensor_site_distance_zero",
+    "Nightfall.GEv6.TensorAxis.tensor_coefficient_injective",
+    "Nightfall.GEv6.TensorAxis.tensor_pair_sum_pure_iff_distance_one",
+    "Nightfall.GEv6.QuadraticTransfer.map_stops_fits",
+    "Nightfall.GEv6.QuadraticTransfer.clipped_affine_inverse_mse",
+    "Nightfall.GEv6.QuadraticTransfer.quadratic_coset_rescaled_budget"
   ]
 }

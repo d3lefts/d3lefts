@@ -577,3 +577,11 @@ Both scoped batches were integrated by exact source blobs. **37/42 exact manuscr
 ### Exact §4.3 logarithmic necessity
 
 Frozen Proposition 4.3 now has its full actual uniform-law risk bound. The physical Walsh readout produces the bent bit exactly, uniform overlap is one and entropy is D bits. Each reachable adaptive transcript is identified with its uniform quotient-character fiber; the proof sums the conditional squared-error floor 15/64 against the actual fiber cardinalities, for every estimator from an arbitrary parity tree of admissible depth. [Fresh source-only replay](https://github.com/d3lefts/d3lefts/actions/runs/47792168350/artifacts/16048045732) verifies both new endpoints with standard axioms on `facaf300cc6fec451c535da225042d77a0b4a9b5`; receipt SHA-256 `da1e8bcf38e8b02ff98580c224076a3427ab0a54de0db856a42ab78d474326eb`. Blob integrated. **38/42 exact manuscript sign-offs.** Compiler pin and shared selector unchanged; final aggregate replay still pending remaining sections.
+
+### Verified proof components on the remaining sections
+
+- [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47792719205/artifacts/16048228309) at `f48743e34056f34e2353a681f44b84f0db35e1c6`: §7.3 attained universal observation depth and actual tree-risk transfer from the finite-alphabet Wyner simulator; the printed hereditary-cap and certificate correspondence is still open.
+- [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47793877514/artifacts/16049700490) at `b094bb49b1df5a951209d72a9a7e437251ee023d`: §9.2 all-depth row injectivity and pure-pair collapse exactly at distance one; rank-two collision multiplicities remain open.
+- [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47793553690/artifacts/16049466468) at `bc82ee56896a3135cb0731572a05b994146046d4`: §5.13 exact clipped affine inverse, unchanged read depth and coset-budget substitution; this is not the external quadratic realization.
+
+Exact sign-offs stay **38/42**. No changes to compiler pin, selector or frozen manuscript.
