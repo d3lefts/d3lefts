@@ -83,8 +83,10 @@ theorem pathSpan_complete :
   obtain ⟨i,hi⟩ := h
   have hstrict (t : ℕ) (ht : t≤N) : ∃ j,W t j<W (t+1) j := by
     by_contra! hh
-    have hfixed : ∀ j,W t j=W (t+1) j := fun j =>
-      le_antisymm (pathSpan_step C M t j) (le_of_not_gt (hh j))
+    have hfixed : ∀ j,W t j=W (t+1) j := by
+      intro j
+      by_contra hne
+      exact hh j (lt_of_le_of_ne (pathSpan_step C M t j) hne)
     have hf := pathSpan_fixed C M t hfixed i
     apply hi
     apply le_antisymm (pathSpan_le C M N i)
