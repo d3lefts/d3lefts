@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-92-mixed-head",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorPairMixedHead"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.two_heads_probe_nonzero",
+    "Nightfall.GEv6.TensorAxis.tensor_pair_mixed_head_unique"
+  ]
+}
