@@ -1,0 +1,10 @@
+{
+  "id": "gsp-v1-actual-history",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPActualWordHistory"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Manuscript.MatrixBridge.physical_weak_whole_history"
+  ]
+}
