@@ -839,5 +839,14 @@ class DistributedReplayTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "not an eligible"):
                 validate_prior_run(dict(good, **patch), repo, 12)
 
+    def test_cross_commit_reuse_rebuilds_the_current_statement_model(self):
+        from nightfall_source_replay import prior_rebuild_modules
+        model = {"Definitions": "a"*64, "Statements": "b"*64}
+        self.assertEqual(prior_rebuild_modules({"statement_sources": model}, model, "old", "new"), set(model))
+        self.assertEqual(prior_rebuild_modules({}, None, "same", "same"), set())
+        for unit, actual in (({}, None), ({"statement_sources": model}, {"Statements": "b"*64})):
+            with self.assertRaisesRegex(ValueError, "frozen typed statement model"):
+                prior_rebuild_modules(unit, actual, "old", "new")
+
 if __name__ == "__main__":
     unittest.main()
