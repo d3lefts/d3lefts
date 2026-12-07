@@ -3,6 +3,7 @@
 No generated Lake projects, custom runners, or local compiler installation.
 """
 import argparse
+import base64
 import hashlib
 import heapq
 import json
@@ -12,6 +13,7 @@ import shutil
 import subprocess
 import tempfile
 import time
+import zipfile
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 from pathlib import Path
 
@@ -372,7 +374,92 @@ def restore_shard_object(target, module, key, dependencies, candidates):
     return False
 
 
-def replay(unit, evidence, workspace, root, selection=None, shard=None, shard_dir=None, lanes=8):
+REUSE_ENGINE_FILES = (
+    ".github/workflows/nightfall-certify.yml",
+    ".github/actions/setup-nightfall-lean/action.yml",
+    "scripts/nightfall_source_replay.py",
+    "scripts/nightfall_e2e.py",
+    "scripts/nightfall_repair_contract.py",
+    "scripts/nightfall_endpoint_plan.py",
+    "scripts/check_nightfall_compiler_lock.py",
+    "docs/lean-compiler-lock.json",
+    "lean-toolchain",
+)
+
+
+def validate_prior_run(run, repo, run_id):
+    """Never accept PR/fork, failed, or unrelated workflow artifacts."""
+    branch = run.get("head_branch") or ""
+    if (run.get("id") != run_id or run.get("status") != "completed"
+            or run.get("conclusion") != "success"
+            or run.get("event") not in ("push", "workflow_dispatch")
+            or run.get("path") != ".github/workflows/nightfall-certify.yml"
+            or (branch != "main" and not branch.startswith("cert/"))
+            or (run.get("head_repository") or {}).get("full_name") != repo
+            or not re.fullmatch(r"[0-9a-f]{40}", run.get("head_sha") or "")):
+        raise ValueError("prior run is not an eligible successful source certification")
+    return run["head_sha"]
+
+
+def trusted_prior_objects(root, destination, run_id):
+    """Recover an authenticated original-run artifact, not an arbitrary cache.
+
+    Require identical compiler/runner/workflow bytes. The final runner still
+    independently verifies all object dependencies, kernel terms and types.
+    """
+    repo = os.environ["GITHUB_REPOSITORY"]
+    if run_id == int(os.environ["GITHUB_RUN_ID"]):
+        raise ValueError("prior run must be distinct from this run")
+    def api(path):
+        return json.loads(subprocess.check_output(["gh", "api", path]))
+    prefix = "/repos/" + repo
+    run = api(prefix + "/actions/runs/" + str(run_id))
+    commit = validate_prior_run(run, repo, run_id)
+    for path in REUSE_ENGINE_FILES:
+        old = api(prefix + "/contents/" + path + "?ref=" + commit)
+        if old.get("encoding") != "base64" or base64.b64decode(old["content"]) != (root / path).read_bytes():
+            raise ValueError("prior run used different certification engine or compiler lock: " + path)
+    artifacts = api(prefix + "/actions/runs/" + str(run_id) + "/artifacts?name=nightfall-reusable-objects")["artifacts"]
+    artifacts = [a for a in artifacts if a["name"] == "nightfall-reusable-objects" and not a["expired"]]
+    if len(artifacts) != 1:
+        raise ValueError("require exactly one unexpired reusable-object artifact")
+    artifact = artifacts[0]
+    provenance = artifact.get("workflow_run") or {}
+    if (provenance.get("id") != run_id or provenance.get("head_sha") != commit
+            or not re.fullmatch(r"sha256:[0-9a-f]{64}", artifact.get("digest") or "")):
+        raise ValueError("artifact provenance or digest missing")
+    destination.mkdir()
+    archive = destination / "archive.zip"
+    with archive.open("wb") as out:
+        subprocess.run(["gh", "api", prefix + "/actions/artifacts/" + str(artifact["id"]) + "/zip"],
+                       stdout=out, check=True)
+    if file_sha256(archive) != artifact["digest"][7:]:
+        raise ValueError("prior artifact digest mismatch")
+    with zipfile.ZipFile(archive) as z:
+        for member in z.infolist():
+            name = Path(member.filename)
+            if name.is_absolute() or ".." in name.parts or (member.external_attr >> 16) & 0o170000 == 0o120000:
+                raise ValueError("unsafe artifact entry")
+            if name.as_posix() != "objects.json" and (not name.parts or name.parts[0] != "objects"):
+                raise ValueError("unexpected artifact entry")
+            if member.is_dir():
+                continue
+            target = destination / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with z.open(member) as src, target.open("xb") as out:
+                shutil.copyfileobj(src, out)
+    archive.unlink()
+    manifest = json.loads((destination / "objects.json").read_bytes())
+    if manifest.get("run_id") != str(run_id) or manifest.get("commit") != commit:
+        raise ValueError("prior object manifest provenance mismatch")
+    if not isinstance(manifest.get("records"), dict):
+        raise ValueError("missing prior object records")
+    return manifest["records"], {"run_id": run_id, "commit": commit,
+                                 "artifact_id": artifact["id"], "artifact_digest": artifact["digest"]}
+
+
+def replay(unit, evidence, workspace, root, selection=None, shard=None, shard_dir=None, lanes=8,
+           reuse_run=None, export_dir=None):
     validate({"schema": "nightfall-e2e/v1", "manuscript": "source replay", "units": [unit]})
     if "modules" not in unit:
         raise ValueError("source-only runner requires modules")
@@ -456,16 +543,22 @@ def replay(unit, evidence, workspace, root, selection=None, shard=None, shard_di
         statement_sources = verify_statement_sources(unit, source_bytes, edges)
         if statement_sources is not None:
             (evidence / "statement-sources.json").write_bytes(canonical_bytes(statement_sources) + b"\n")
-        if (shard is not None or shard_dir is not None) and context is None:
+        if (shard is not None or shard_dir is not None or reuse_run is not None or export_dir is not None) and context is None:
             raise ValueError("distributed replay requires a canonical selection")
-        if shard is not None and shard_dir is not None:
-            raise ValueError("cannot produce and consume shards simultaneously")
+        if sum(x is not None for x in (shard, shard_dir, reuse_run)) > 1:
+            raise ValueError("cannot mix shard production, same-run assembly and prior-run reuse")
         selection_hash = hashlib.sha256(canonical_bytes(selection)).hexdigest() if selection else None
         run_id = os.environ.get("GITHUB_RUN_ID")
-        if (shard is not None or shard_dir is not None) and not run_id:
+        if (shard is not None or shard_dir is not None or reuse_run is not None or export_dir is not None) and not run_id:
             raise ValueError("distributed replay requires a GitHub run identity")
         plan = shard_plan(modules, edges, lanes) if shard is not None or shard_dir is not None else None
         candidates = []
+        prior_provenance = None
+        if reuse_run is not None:
+            base = tmp / "prior-objects"
+            records, prior_provenance = trusted_prior_objects(root, base, reuse_run)
+            candidates.append((base, records))
+            (evidence / "prior-object-provenance.json").write_bytes(canonical_bytes(prior_provenance) + b"\n")
         if shard_dir is not None:
             for i, planned in enumerate(plan):
                 base = shard_dir / ("nightfall-proof-shard-" + str(i))
@@ -518,7 +611,7 @@ def replay(unit, evidence, workspace, root, selection=None, shard=None, shard_di
                 "kernel_log_sha256": file_sha256(evidence / (module + "-kernel.log")),
                 "compile_seconds": round(compiled - started, 3),
                 "kernel_seconds": round(finished - compiled, 3),
-                "status": "same-run-object-fresh-kernel-pass" if restored else "fresh-compile-and-kernel-pass",
+                "status": ("prior-object-fresh-kernel-pass" if reuse_run is not None else "same-run-object-fresh-kernel-pass") if restored else "fresh-compile-and-kernel-pass",
                 "files": files, "dependencies": dependencies,
             }
             path = checkpoints / (module + ".json")
@@ -540,8 +633,9 @@ def replay(unit, evidence, workspace, root, selection=None, shard=None, shard_di
                    "wall_seconds": round(time.monotonic() - replay_started, 3),
                    "compile_seconds_sum": sum(x["compile_seconds"] for x in completed.values()),
                    "kernel_seconds_sum": sum(x["kernel_seconds"] for x in completed.values()),
-                   "mode": "distributed-source-rebuild" if shard_dir is not None else "cold-source-rebuild",
-                   "reused_objects": sum(x["status"] == "same-run-object-fresh-kernel-pass" for x in completed.values())}
+                   "mode": ("verified-prior-object-kernel-replay" if reuse_run is not None else
+                            "distributed-source-rebuild" if shard_dir is not None else "cold-source-rebuild"),
+                   "reused_objects": sum(x["status"] != "fresh-compile-and-kernel-pass" for x in completed.values())}
         (evidence / "replay-metrics.json").write_bytes(canonical_bytes(metrics) + b"\n")
         print("PASS: all source module compile and kernel checks", flush=True)
         audit = src / "NightfallNamedAudit.lean"
@@ -555,6 +649,13 @@ def replay(unit, evidence, workspace, root, selection=None, shard=None, shard_di
             raise RuntimeError("Missing or nonstandard axiom evidence: " + ", ".join(missing))
         if "statement_types" in unit:
             print("PASS: frozen statement audit " + statement_identity(unit), flush=True)
+        if export_dir is not None:
+            export_dir.mkdir(parents=True, exist_ok=False)
+            shutil.copytree(obj, export_dir / "objects")
+            manifest = {"run_id": run_id, "commit": head, "selection_sha256": selection_hash,
+                        "records": completed, "replay_mode": metrics["mode"],
+                        "prior_provenance": prior_provenance}
+            (export_dir / "objects.json").write_bytes(canonical_bytes(manifest) + b"\n")
         if context is not None:
             # Only reached after successful kernel checking and the named audit.
             # This is not an independent semantic sign-off on the PDF.
@@ -575,7 +676,9 @@ def replay(unit, evidence, workspace, root, selection=None, shard=None, shard_di
                 "obligations": context.get("obligations"),
                 "manuscript_semantic_signoff": False,
                 "replay_mode": metrics["mode"],
-                "same_run_objects": metrics["reused_objects"],
+                "same_run_objects": metrics["reused_objects"] if shard_dir is not None else 0,
+                "prior_run_objects": metrics["reused_objects"] if reuse_run is not None else 0,
+                "prior_object_provenance": prior_provenance,
             }
             (evidence / "receipt.json").write_bytes(canonical_bytes(receipt) + b"\n")
         print("PASS: source-only kernel replay and named axiom audit", flush=True)
@@ -591,8 +694,10 @@ if __name__ == "__main__":
     transport = p.add_mutually_exclusive_group()
     transport.add_argument("--shard", type=int)
     transport.add_argument("--shard-dir", type=Path)
+    transport.add_argument("--reuse-run", type=int)
+    p.add_argument("--export-objects", type=Path)
     p.add_argument("--lanes", type=int, default=8)
     args = p.parse_args()
     selection = json.loads(args.selection_file.read_bytes()) if args.selection_file else None
     unit = selection["unit"] if selection else json.loads(args.unit)
-    replay(unit, args.out.resolve(), args.workspace.resolve(), Path.cwd(), selection, args.shard, args.shard_dir, args.lanes)
+    replay(unit, args.out.resolve(), args.workspace.resolve(), Path.cwd(), selection, args.shard, args.shard_dir, args.lanes, args.reuse_run, args.export_objects)
