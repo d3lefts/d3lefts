@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-43-bv-global-mse",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEBernsteinVaziraniGlobal"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.OneQuery.bv_trace_fiber_equiv",
+    "Nightfall.GEv6.OneQuery.actual_bv_uniform_estimator_floor"
+  ]
+}
