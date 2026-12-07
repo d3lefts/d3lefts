@@ -21,7 +21,7 @@ theorem strong_graph_prefix_attainment
       Fintype.card K ^ Module.finrank K (leastRows C M i)) ∧
     ∃ (recv : (a : A) → (i : I) → EdgeInputs Z (fun j => M a i j ≠ 0) → Z i)
       (obs : (i : I) → Z i → (C i →ₗ[K] K)),
-    ∀ w x t,
+    ∀ (w : List A) (x : Plant X) (t : ℕ),
       let z := run (fun a z i => recv a i (edgeRestrict (fun j => M a i j ≠ 0) z))
         (w.take t) (enc x)
       let y := run (networkStep M off) (w.take t) x
@@ -60,7 +60,7 @@ theorem weak_graph_prefix_attainment
       Fintype.card K ^ Module.finrank K (localRows C M i)) ∧
     ∃ (recv : (a : A) → (i : I) → EdgeInputs Z (fun j => M a i j ≠ 0) → Z i)
       (obs : (i : I) → Z i → (C i →ₗ[K] K)),
-    ∀ w x t,
+    ∀ (w : List A) (x : Plant X) (t : ℕ),
       let z := run (fun a z i => recv a i (edgeRestrict (fun j => M a i j ≠ 0) z))
         (w.take t) (enc x)
       (fun i => obs i (z i)) = record C (run (networkStep M off) (w.take t) x) := by
