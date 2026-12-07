@@ -1,4 +1,5 @@
 {
-  "unit": ".nightfall/units/ge-v6-focus-58-generation.json",
-  "mode": "receipt"
+  "unit": ".nightfall/units/generation-extraction-v6-initial.json",
+  "mode": "receipt",
+  "distribution": "distributed"
 }
