@@ -1,9 +1,8 @@
 name: NIGHTFALL manuscript certification
 # One workflow for every manuscript.
-#  1. diagnostics: compiles the declared transitive import closure on the pinned
-#     toolchain, continues past failures, reports ALL errors at once (cached between runs).
-#  2. receipt: only if diagnostics is fully green, a fresh uncached kernel replay
-#     (leanchecker + named axiom audit) of the unit's declared endpoints.
+# Receipt mode: select once, compile once, independently kernel-check every
+# module, and audit exact typed endpoints. Diagnostics mode is an explicit
+# separate cached development pass; it never supplies a receipt.
 # Select the unit in .nightfall/certify.json, or pass `unit` to workflow_dispatch.
 on:
   push:
@@ -43,7 +42,7 @@ permissions:
   contents: read
 concurrency:
   group: certify-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   regression:
     if: github.event_name == 'pull_request'
@@ -54,9 +53,9 @@ jobs:
           persist-credentials: false
       - name: Test repair and receipt transport contracts
         run: python3 -m unittest discover -s scripts -p 'test_nightfall_repair_contract.py'
-  diagnostics:
+  selection:
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 5
     outputs:
       selection_sha256: ${{ steps.unit.outputs.selection_sha256 }}
       mode: ${{ steps.unit.outputs.mode }}
@@ -72,6 +71,24 @@ jobs:
           REQUESTED_INVENTORY: ${{ inputs.inventory || '' }}
           REQUESTED_IDS: ${{ inputs.obligations || '' }}
           REQUESTED_MODE: ${{ inputs.mode || '' }}
+        run: python3 scripts/nightfall_endpoint_plan.py --workflow-selection "$RUNNER_TEMP/selection.json"
+  diagnostics:
+    needs: selection
+    if: needs.selection.outputs.mode == 'diagnostics'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: unit
+        name: Resolve and validate one replay unit
+        env:
+          REQUESTED_UNIT: ${{ inputs.unit || '' }}
+          REQUESTED_INVENTORY: ${{ inputs.inventory || '' }}
+          REQUESTED_IDS: ${{ inputs.obligations || '' }}
+          REQUESTED_MODE: ${{ inputs.mode || '' }}
+          EXPECTED_SELECTION_SHA256: ${{ needs.selection.outputs.selection_sha256 }}
         run: python3 scripts/nightfall_endpoint_plan.py --workflow-selection "$RUNNER_TEMP/selection.json"
       - uses: ./.github/actions/setup-nightfall-lean
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
@@ -114,10 +131,10 @@ jobs:
         if: steps.compile.outcome != 'success'
         run: exit 1
   receipt:
-    needs: diagnostics
-    if: needs.diagnostics.outputs.mode == 'receipt'
+    needs: selection
+    if: needs.selection.outputs.mode == 'receipt'
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -131,13 +148,13 @@ jobs:
             exit 1
           fi
       - id: unit
-        name: Recreate and verify the diagnostic selection
+        name: Recreate and verify the frozen selection
         env:
           REQUESTED_UNIT: ${{ inputs.unit || '' }}
           REQUESTED_INVENTORY: ${{ inputs.inventory || '' }}
           REQUESTED_IDS: ${{ inputs.obligations || '' }}
           REQUESTED_MODE: ${{ inputs.mode || '' }}
-          EXPECTED_SELECTION_SHA256: ${{ needs.diagnostics.outputs.selection_sha256 }}
+          EXPECTED_SELECTION_SHA256: ${{ needs.selection.outputs.selection_sha256 }}
         run: |
           set -euo pipefail
           test -n "$EXPECTED_SELECTION_SHA256"
@@ -152,6 +169,7 @@ jobs:
           test "$(cat "$RUNNER_TEMP/receipt/commit.txt")" = "$GITHUB_SHA"
           test -s "$RUNNER_TEMP/receipt/source-sha256.json"
           test -s "$RUNNER_TEMP/receipt/receipt.json"
+          test -s "$RUNNER_TEMP/receipt/replay-metrics.json"
           echo "Kernel receipt: PASS for commit $GITHUB_SHA (selected named endpoints only; manuscript status requires authoritative coverage audit)" >> "$GITHUB_STEP_SUMMARY"
       - if: success()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
