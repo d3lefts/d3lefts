@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-59-uniform-reads",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEMixUniformReads"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Mix.character_mean_delta",
+    "Nightfall.GEv6.Mix.uniform_piece_read",
+    "Nightfall.GEv6.Mix.stage1_read_independent"
+  ]
+}
