@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-92-rank-pair-strata",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorRankPairStrata"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.far_pair_fiber_equiv_bool",
+    "Nightfall.GEv6.TensorAxis.nonpure_pair_distance_strata"
+  ]
+}
