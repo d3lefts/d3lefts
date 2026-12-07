@@ -143,7 +143,8 @@ theorem fixed_center_wyner (c : C) (q : Plant X→ℝ) (hq : ∀ x,0≤q x)
         unfold Generator.cost generatorInfo
         change entropy (mixture G.w (fun t=>attach c (G.Q t)))-_ = _
         rw [attach_mixture,attach_entropy]
-        try simp only [attach_entropy]
+        change entropy (mixture G.w G.Q) - (∑ t,G.w t * entropy (attach c (G.Q t))) = _
+        simp only [attach_entropy]
       rw [←he]
       apply csInf_le
       · exact ⟨0,by rintro a ⟨T,rfl⟩; exact generator_nonnegative _ T⟩
