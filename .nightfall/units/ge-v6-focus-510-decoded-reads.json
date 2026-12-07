@@ -1,0 +1,15 @@
+{
+  "id": "ge-v6-focus-510-decoded-reads",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEMixDecodedReadTree"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Mix.compile_decoded_fits",
+    "Nightfall.GEv6.Mix.decoded_branch_actual",
+    "Nightfall.GEv6.Mix.compile_decoded_evaluates",
+    "Nightfall.GEv6.Mix.collect_stage_one_fits",
+    "Nightfall.GEv6.Mix.collect_stage_one_evaluates",
+    "Nightfall.GEv6.Mix.composed_decoded_tree"
+  ]
+}
