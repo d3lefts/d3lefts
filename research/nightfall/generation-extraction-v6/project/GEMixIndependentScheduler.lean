@@ -34,6 +34,7 @@ theorem stage1_with_independent_labels (ℓ : ι → V) (pw : ι → ℝ) (hpw :
     intro a ha
     exact hsupp a ha
   have hent : (SV.card : ℝ) ≤ entropy (pushV ℓ pw) / (2 * η * Real.log 2) := by
+    letI := quotFintype (Submodule.span (ZMod 2) (SV : Set V))
     have hl : 0 < Real.log 2 := Real.log_pos (by norm_num)
     have hH : 0 ≤ entropy (push (Submodule.span (ZMod 2) (SV : Set V)) (pushV ℓ pw)) :=
       entropy_law_nonnegative _ (OneQuery.push_nonneg _ _ hw)
