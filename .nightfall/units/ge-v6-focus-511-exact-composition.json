@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-511-exact-composition",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEMixWynerExact"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Mix.decoded_sign_law_nonnegative",
+    "Nightfall.GEv6.Mix.decoded_sign_law_total",
+    "Nightfall.GEv6.Mix.actual_wyner_coset_composition"
+  ]
+}
