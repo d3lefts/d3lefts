@@ -102,7 +102,9 @@ theorem drop_product (q : Plant (Extended C X)→ℝ) (hq : ProductLaw q) :
   change (∑ a : C, ∑ b : Plant X, if b=y then prodMass p (join a b) else 0)=_
   simp only [he]
   simp
-  rw [←Finset.sum_mul,ht,one_mul]
+  rw [←Finset.sum_mul]
+  have hnone : (∑ a : C,p none a)=1 := ht none
+  rw [hnone,one_mul]
 
 theorem attach_mixture {T : Type} [Fintype T] (c : C) (w : T→ℝ)
     (Q : T→Plant X→ℝ) :
@@ -141,7 +143,7 @@ theorem fixed_center_wyner (c : C) (q : Plant X→ℝ) (hq : ∀ x,0≤q x)
         unfold Generator.cost generatorInfo
         change entropy (mixture G.w (fun t=>attach c (G.Q t)))-_ = _
         rw [attach_mixture,attach_entropy]
-        simp only [attach_entropy]
+        try simp only [attach_entropy]
       rw [←he]
       apply csInf_le
       · exact ⟨0,by rintro a ⟨T,rfl⟩; exact generator_nonnegative _ T⟩
