@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-92-fibers",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorCrossoverFiber"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.crossover_fiber_iff"
+  ]
+}
