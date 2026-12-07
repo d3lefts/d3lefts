@@ -75,7 +75,10 @@
     "GETensorPairCrossover",
     "GETensorSameHeadFiber",
     "GETensorCrossoverFiber",
-    "GETensorRankPairStrata"
+    "GETensorRankPairStrata",
+    "GETensorDistanceShell",
+    "GETensorDistanceTwoFiber",
+    "GETensorTwoBallPartition"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1666,6 +1669,13 @@
     "Nightfall.GEv6.TensorAxis.pair_same_head_strip",
     "Nightfall.GEv6.TensorAxis.crossover_fiber_iff",
     "Nightfall.GEv6.TensorAxis.far_pair_fiber_equiv_bool",
-    "Nightfall.GEv6.TensorAxis.nonpure_pair_distance_strata"
+    "Nightfall.GEv6.TensorAxis.nonpure_pair_distance_strata",
+    "Nightfall.GEv6.TensorAxis.distance_shell_card",
+    "Nightfall.GEv6.TensorAxis.mixed_fiber_card_six",
+    "Nightfall.GEv6.TensorAxis.distance_two_fiber_card",
+    "Nightfall.GEv6.TensorAxis.rank_two_exact_nonzero",
+    "Nightfall.GEv6.TensorAxis.rank_two_exact_nonpure",
+    "Nightfall.GEv6.TensorAxis.rank_ball_two_iff_three_strata",
+    "Nightfall.GEv6.TensorAxis.ternary_sites_card"
   ]
 }
