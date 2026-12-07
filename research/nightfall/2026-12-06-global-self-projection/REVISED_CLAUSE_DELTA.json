@@ -1,6 +1,6 @@
 {
   "schema": "nightfall-gsp-revised-clause-delta/v1",
-  "status": "author-side audit and focused candidates; not full certification",
+  "status": "author-side correspondence candidates; aggregate replay requested; no new receipt yet",
   "revised_sha256": "041cf04e0be373e70dea1983747cc9928e532da0c3563a46ebf87812a924e589",
   "old_receipt": {
     "run": 47735574146,
@@ -73,19 +73,31 @@
         "Nightfall.GSP.RevisedCoding.prefix_minimum",
         "Nightfall.GSP.RevisedCoding.iid_prefix_rate"
       ]
+    },
+    {
+      "clause": "7.1 exact coding-rate limit on actual predictive labels",
+      "declarations": [
+        "Nightfall.GSP.RevisedBridge.predictive_prefix_rate"
+      ]
+    },
+    {
+      "clause": "7 examples: normalized coherent state and independent seeded adaptive reads",
+      "declarations": [
+        "Nightfall.GSP.RevisedBridge.normalized_tensor_marginal",
+        "Nightfall.GSP.RevisedBridge.seeded_static_transcripts"
+      ]
     }
   ],
   "remaining": [
-    "Link separate and central iid prefix rates explicitly to predictive_nonuniform_wyner; sum limits and identify units.",
-    "Verify full three-tier operational model and actual coherent-state normalization/quantum channel correspondence independently.",
+    "Independent semantic audit of all numbered and unnumbered clauses, including actual quantum-channel and three-tier operational correspondence.",
     "Audit arithmetic-operation-count implementation claim in 8.1.",
-    "Complete all manuscript clauses, including unchanged unnumbered claims; obtain independent semantic review."
+    "Resolve any diagnostics and obtain fresh aggregate kernel receipt."
   ],
   "upstream": {
     "repository": "https://github.com/elazarg/kraft",
     "commit": "7533809d9fa74da64d413ee58d0cb881e1573f18",
     "license": "Apache-2.0; original copyright and notice retained",
     "scope": "finite constructive Kraft sufficiency only",
-    "compatibility": "unverified on pinned RC2; compilation required"
+    "compatibility": "Imported finite construction compiled in focused diagnostics; fresh endpoint receipt pending."
   }
 }

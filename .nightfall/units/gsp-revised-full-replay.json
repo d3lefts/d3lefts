@@ -4,7 +4,8 @@
   "modules": [
     "Main",
     "GSPRevisedCodingEndpoints",
-    "GSPRevisedFrozenStatements"
+    "GSPRevisedFrozenStatements",
+    "GSPRevisedBridgeEndpoints"
   ],
   "declarations": [
     "Nightfall.GSP.Manuscript.random_initialization_35",
@@ -159,10 +160,13 @@
     "Nightfall.GSP.RevisedCoding.prefix_source_bound",
     "Nightfall.GSP.RevisedCoding.prefix_minimum",
     "Nightfall.GSP.RevisedCoding.iid_prefix_rate",
-    "Nightfall.GSP.RevisedCoding.binary_field_width"
+    "Nightfall.GSP.RevisedCoding.binary_field_width",
+    "Nightfall.GSP.RevisedBridge.predictive_prefix_rate",
+    "Nightfall.GSP.RevisedBridge.normalized_tensor_marginal",
+    "Nightfall.GSP.RevisedBridge.seeded_static_transcripts"
   ],
   "statement_module": "GSPRevisedFrozenStatements",
-  "statement_sha256": "6ee63443cf68792d624e44a0aebaead97081c5819e345ed02ff6418e71c68647",
+  "statement_sha256": "dedf19361cb93ba5e09bf9dc3a0fb4c1d2340e810cf8801d53505ca1f5f24445",
   "statement_types": {
     "Nightfall.GSP.Manuscript.random_initialization_35": "Nightfall.GSP.Manuscript.RandomInitialization35",
     "Nightfall.GSP.Manuscript.noisy_closure_63": "Nightfall.GSP.Manuscript.NoisyClosure63",
@@ -316,7 +320,10 @@
     "Nightfall.GSP.RevisedCoding.prefix_source_bound": "Nightfall.GSP.RevisedCoding.Frozen_prefix_source_bound",
     "Nightfall.GSP.RevisedCoding.prefix_minimum": "Nightfall.GSP.RevisedCoding.Frozen_prefix_minimum",
     "Nightfall.GSP.RevisedCoding.iid_prefix_rate": "Nightfall.GSP.RevisedCoding.Frozen_iid_prefix_rate",
-    "Nightfall.GSP.RevisedCoding.binary_field_width": "Nightfall.GSP.RevisedCoding.Frozen_binary_field_width"
+    "Nightfall.GSP.RevisedCoding.binary_field_width": "Nightfall.GSP.RevisedCoding.Frozen_binary_field_width",
+    "Nightfall.GSP.RevisedBridge.predictive_prefix_rate": "Nightfall.GSP.RevisedBridge.Frozen_predictive_prefix_rate",
+    "Nightfall.GSP.RevisedBridge.normalized_tensor_marginal": "Nightfall.GSP.RevisedBridge.Frozen_normalized_tensor_marginal",
+    "Nightfall.GSP.RevisedBridge.seeded_static_transcripts": "Nightfall.GSP.RevisedBridge.Frozen_seeded_static_transcripts"
   },
   "inputs": [
     "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
@@ -366,6 +373,8 @@
     "research/nightfall/2026-12-06-global-self-projection/project/GSPRevisedCodingStatements.lean",
     "research/nightfall/2026-12-06-global-self-projection/project/GSPRevisedCodingEndpoints.lean",
     "research/nightfall/2026-12-06-global-self-projection/KRAFT_UPSTREAM_LICENSE.txt",
-    "research/nightfall/2026-12-06-global-self-projection/project/GSPRevisedFrozenStatements.lean"
+    "research/nightfall/2026-12-06-global-self-projection/project/GSPRevisedFrozenStatements.lean",
+    "research/nightfall/2026-12-06-global-self-projection/project/GSPRevisedBridgeStatements.lean",
+    "research/nightfall/2026-12-06-global-self-projection/project/GSPRevisedBridgeEndpoints.lean"
   ]
 }
