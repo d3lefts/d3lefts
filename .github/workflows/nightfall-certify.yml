@@ -14,6 +14,11 @@ on:
       - '.nightfall/**'
       - 'docs/lean-compiler-lock.json'
       - 'research/nightfall/**'
+      - '!research/nightfall/**/*.md'
+      - '!research/nightfall/**/*.pdf'
+      - '!research/nightfall/**/*.tex'
+      - '!research/nightfall/**/*.png'
+      - '!research/nightfall/**/*.jpg'
       - 'scripts/nightfall_dev_compile.py'
       - 'scripts/nightfall_dev_cache.py'
       - 'scripts/nightfall_endpoint_plan.py'
@@ -43,8 +48,13 @@ on:
         type: choice
         options: [auto, single, distributed]
         default: auto
+      reuse_run_id:
+        description: 'Optional successful original run ID; recheck matching objects instead of rerunning tactics'
+        required: false
+        type: string
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: certify-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -84,6 +94,7 @@ jobs:
         env:
           DISTRIBUTION: ${{ inputs.distribution || 'auto' }}
           EVENT_NAME: ${{ github.event_name }}
+          REUSE_RUN: ${{ inputs.reuse_run_id || '' }}
         run: |
           python3 - <<'PY'
           import json, os
@@ -94,8 +105,12 @@ jobs:
           policy = os.environ["DISTRIBUTION"]
           if policy not in ("auto", "single", "distributed"):
               raise ValueError("invalid distribution")
+          reuse = os.environ["REUSE_RUN"]
+          if reuse and (not reuse.isascii() or not reuse.isdecimal() or int(reuse) < 1
+                        or selection["mode"] != "receipt" or policy == "distributed"):
+              raise ValueError("reuse requires a positive original run ID and receipt mode without forced distribution")
           lanes = 0
-          if selection["mode"] == "receipt":
+          if selection["mode"] == "receipt" and not reuse:
               if policy == "distributed":
                   lanes = 8
               elif policy == "auto":
@@ -252,9 +267,14 @@ jobs:
       - name: Fresh kernel replay and named axiom audit
         env:
           LANES: ${{ needs.selection.outputs.lanes }}
+          REUSE_RUN: ${{ inputs.reuse_run_id || '' }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          args=()
+          args=(--export-objects "$RUNNER_TEMP/reusable-objects")
+          if [[ -n "$REUSE_RUN" ]]; then
+            args+=(--reuse-run "$REUSE_RUN")
+          fi
           if [[ "$LANES" != 0 ]]; then
             args+=(--shard-dir "$RUNNER_TEMP/proof-shards" --lanes "$LANES")
           fi
@@ -265,6 +285,10 @@ jobs:
           test -s "$RUNNER_TEMP/receipt/source-sha256.json"
           test -s "$RUNNER_TEMP/receipt/receipt.json"
           test -s "$RUNNER_TEMP/receipt/replay-metrics.json"
+          test -s "$RUNNER_TEMP/reusable-objects/objects.json"
+          if [[ -n "$REUSE_RUN" ]]; then
+            python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["mode"]=="verified-prior-object-kernel-replay"' "$RUNNER_TEMP/receipt/replay-metrics.json"
+          fi
           if [[ "$LANES" != 0 ]]; then
             python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["mode"]=="distributed-source-rebuild" and r["reused_objects"]>0' "$RUNNER_TEMP/receipt/replay-metrics.json"
           fi
@@ -278,6 +302,16 @@ jobs:
             ${{ runner.temp }}/receipt.log
           if-no-files-found: error
           retention-days: 90
+      - if: success() && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: nightfall-reusable-objects
+          path: |
+            ${{ runner.temp }}/reusable-objects/objects.json
+            ${{ runner.temp }}/reusable-objects/objects
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
