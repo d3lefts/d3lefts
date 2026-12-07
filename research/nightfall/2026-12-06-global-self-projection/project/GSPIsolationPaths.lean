@@ -12,15 +12,18 @@ variable (M : A→(i j : I)→X j→ₗ[K] X i)
 
 /-- Individual backwards coupling paths with a genuine terminal record
 row, as opposed to a formal linear combination of experiments. -/
-inductive CouplingPath : I→Type
-  | obs (i : I) (f : X i→ₗ[K] K) (hf : f∈C i) : CouplingPath i
-  | edge (a : A) (i j : I) (p : CouplingPath i) : CouplingPath j
+inductive CouplingPath (C : DualTuple K X)
+    (M : A → (i j : I) → X j→ₗ[K] X i) : I → Type
+  | obs (i : I) (f : X i→ₗ[K] K) (hf : f∈C i) : CouplingPath C M i
+  | edge (a : A) (i j : I) (p : CouplingPath C M i) : CouplingPath C M j
 
-def pathRow : {i : I}→CouplingPath C M i→(X i→ₗ[K] K)
+variable {C M} in
+def pathRow : {i : I}→ CouplingPath C M i→(X i→ₗ[K] K)
   | _, .obs _ f _ => f
   | _, .edge a i j p => (pathRow p).comp (M a i j)
 
-def pathLength : {i : I}→CouplingPath C M i→ℕ
+variable {C M} in
+def pathLength : {i : I}→ CouplingPath C M i→ ℕ
   | _, .obs _ _ _ => 0
   | _, .edge _ _ _ p => pathLength p+1
 
@@ -28,7 +31,7 @@ def boundedPaths (t : ℕ) (i : I) : Submodule K (X i→ₗ[K] K) :=
   Submodule.span K {f | ∃ p : CouplingPath C M i,pathLength p≤t ∧ pathRow p=f}
 
 theorem boundedPath_mono (t u : ℕ) (h : t≤u) (i : I) :
-    boundedPaths C M t i≤boundedPaths C M u i := by
+    boundedPaths C M t i≤ boundedPaths C M u i := by
   apply Submodule.span_mono
   rintro f ⟨p,hp,rfl⟩
   exact ⟨p,hp.trans h,rfl⟩
@@ -39,7 +42,7 @@ theorem path_mem_least {i : I} (p : CouplingPath C M i) :
   | obs i f hf => exact (leastRows_admissible C M).1 i hf
   | edge a i j p ih => exact (leastRows_admissible C M).2 a i j _ ih
 
-theorem boundedPath_le (t : ℕ) (i : I) : boundedPaths C M t i≤leastRows C M i := by
+theorem boundedPath_le (t : ℕ) (i : I) : boundedPaths C M t i≤ leastRows C M i := by
   apply Submodule.span_le.mpr
   rintro f ⟨p,_,rfl⟩
   exact path_mem_least C M p
@@ -135,7 +138,9 @@ def isolatedModes : Sum A I → (i j : I)→X j→ₗ[K] X i
 
 theorem isolatedMode_eval (j : I) :
     globalMode (isolatedModes M) (.inr j)=isolate (K:=K) j := by
-  ext x i
+  apply LinearMap.ext
+  intro x
+  funext i
   change (∑ l,(readBlock i) (isolate j (injectBlock l (x l)))) =
     (readBlock i) (isolate j x)
   rw [←map_sum,←map_sum,sum_inject]
@@ -152,7 +157,8 @@ theorem block_mode_restrict (a : A) (i j : I) :
 
 /-- A path is read by a concrete isolate--update word of length twice
 the path length. A zero-length path needs no tick. -/
-def pathWord : {i : I}→CouplingPath C M i→List (Sum A I)
+variable {C M} in
+def pathWord : {i : I}→ CouplingPath C M i→ List (Sum A I)
   | _, .obs _ _ _ => []
   | _, .edge a _ j p => .inr j :: .inl a :: pathWord p
 
@@ -173,10 +179,13 @@ theorem path_executable {i : I} (p : CouplingPath C M i) :
     refine ⟨l,g,hg,?_⟩
     rw [pathWord,wordLinear,wordLinear,←LinearMap.comp_assoc,←LinearMap.comp_assoc,
       he,isolatedMode_eval]
-    change ((pathRow p).comp (readBlock i)).comp
-      (globalMode M a) |>.comp (isolate j) = _
-    rw [isolate,pathRow,LinearMap.comp_assoc,LinearMap.comp_assoc,
-      ←LinearMap.comp_assoc (readBlock i),block_mode_restrict]
+    change (((pathRow p).comp (readBlock i)).comp
+      (globalMode M a)).comp (isolate j) = _
+    rw [isolate,pathRow]
+    apply LinearMap.ext
+    intro x
+    have h := DFunLike.congr_fun (block_mode_restrict M a i j) (x j)
+    exact congrArg (pathRow p) h
 
 end
 end Nightfall.GSP.Predictive
