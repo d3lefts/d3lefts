@@ -848,5 +848,61 @@ class DistributedReplayTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "frozen typed statement model"):
                 prior_rebuild_modules(unit, actual, "old", "new")
 
+    def test_prior_artifact_authentication_round_trip_and_digest_attack(self):
+        import base64
+        import hashlib
+        import io
+        import json
+        import zipfile
+        from nightfall_source_replay import REUSE_ENGINE_FILES, trusted_prior_objects
+        repo, commit, run_id = "owner/repo", "a"*40, 12
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            root.mkdir()
+            for name in REUSE_ENGINE_FILES:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(name)
+            data = io.BytesIO()
+            record = {"Foo": {"status": "fresh-compile-and-kernel-pass",
+                              "source_key": "key", "dependencies": {},
+                              "files": {"Foo.olean": hashlib.sha256(b"proof").hexdigest()}}}
+            with zipfile.ZipFile(data, "w") as z:
+                z.writestr("objects.json", json.dumps({"run_id": str(run_id), "commit": commit, "records": record}))
+                z.writestr("objects/Foo.olean", b"proof")
+            archive = data.getvalue()
+            artifact = {"id": 99, "name": "nightfall-reusable-objects", "expired": False,
+                        "digest": "sha256:" + hashlib.sha256(archive).hexdigest(),
+                        "workflow_run": {"id": run_id, "head_sha": commit}}
+            run = {"id": run_id, "status": "completed", "conclusion": "success", "event": "workflow_dispatch",
+                   "path": ".github/workflows/nightfall-certify.yml", "head_branch": "main",
+                   "head_repository": {"full_name": repo}, "head_sha": commit}
+            prefix = "/repos/" + repo
+            def get(cmd):
+                path = cmd[-1]
+                if path == prefix + "/actions/runs/" + str(run_id):
+                    value = run
+                elif "/artifacts?" in path:
+                    value = {"artifacts": [artifact]}
+                else:
+                    name = path.split("/contents/", 1)[1].split("?", 1)[0]
+                    value = {"encoding": "base64", "content": base64.b64encode((root / name).read_bytes()).decode()}
+                return json.dumps(value).encode()
+            def download(cmd, stdout, check):
+                self.assertTrue(check)
+                self.assertTrue(cmd[-1].endswith("/artifacts/99/zip"))
+                stdout.write(archive)
+            with patch.dict(os.environ, {"GITHUB_REPOSITORY": repo, "GITHUB_RUN_ID": "13"}), \
+                 patch("nightfall_source_replay.subprocess.check_output", side_effect=get), \
+                 patch("nightfall_source_replay.subprocess.run", side_effect=download):
+                destination = Path(tmp) / "good"
+                records, provenance = trusted_prior_objects(root, destination, run_id)
+                self.assertEqual(records, record)
+                self.assertEqual(provenance["artifact_id"], 99)
+                self.assertEqual((destination / "objects/Foo.olean").read_bytes(), b"proof")
+                artifact["digest"] = "sha256:" + "0"*64
+                with self.assertRaisesRegex(ValueError, "digest mismatch"):
+                    trusted_prior_objects(root, Path(tmp) / "bad", run_id)
+
 if __name__ == "__main__":
     unittest.main()
