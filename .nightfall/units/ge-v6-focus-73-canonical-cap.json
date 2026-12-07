@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-canonical-cap",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GECylinderCanonicalCap"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.canonical_cylinder_joint",
+    "Nightfall.GEv6.canonical_fixed_cylinder_cap_reaches_tree"
+  ]
+}
