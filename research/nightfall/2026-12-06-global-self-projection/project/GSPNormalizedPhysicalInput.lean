@@ -14,7 +14,8 @@ theorem trace_outer (v : EuclideanSpace ℂ U) :
     (outer v).trace = (‖v‖ ^ 2 : ℝ) := by
   calc
     _ = inner ℂ v v := by
-      simp [outer,Matrix.trace,EuclideanSpace.inner_eq_star_dotProduct,dotProduct,mul_comm]
+      rw [EuclideanSpace.inner_eq_star_dotProduct]
+      rfl
     _ = _ := by
       push_cast
       exact inner_self_eq_norm_sq_to_K (𝕜 := ℂ) v
