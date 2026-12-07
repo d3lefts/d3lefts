@@ -33,7 +33,7 @@ theorem mixed_fiber_card_six (L : ℕ) (i j k : Fin 3) (x y z : Sites L)
       rw [he,two_heads_probe,if_pos rfl,if_pos rfl,zero_add]⟩
   have hi : Function.Injective heads := by
     intro u v he
-    obtain ⟨��⟨a,x₁⟩,⟨b,y₁⟩⟩,hu⟩ := u
+    obtain ⟨⟨⟨a,x₁⟩,⟨b,y₁⟩⟩,hu⟩ := u
     obtain ⟨⟨⟨c,x₂⟩,⟨d,y₂⟩⟩,hv⟩ := v
     have h := congrArg Subtype.val he
     change (a,b) = (c,d) at h
