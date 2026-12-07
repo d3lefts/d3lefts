@@ -321,7 +321,7 @@ def replay(unit, evidence, workspace, root, selection=None):
                 p = subprocess.Popen(cmd, cwd=src, env=env, text=True,
                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
                 for line in p.stdout:
-                    print("[" + label + "] " + line, end="", flush=True)
+                    print(line if label == "named-axioms" else "[" + label + "] " + line, end="", flush=True)
                     log.write(line)
                 if p.wait():
                     raise RuntimeError(label + " failed; see exact compiler diagnostic")
