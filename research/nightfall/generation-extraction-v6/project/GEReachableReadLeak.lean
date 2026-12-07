@@ -44,7 +44,10 @@ theorem gainAtDepth_le_reachable_read_leak (obs : I → X → A) (ρ : ℝ) (hρ
             · simp [ht]
             · simp [hQ1 t ht]
           _ = 1 := hw1
-      have htotal := (slice_mass_total (obs i) (mixture w Q)).trans hm
+      have htotal : ∑ a, sliceMass (obs i) (mixture w Q) a = 1 := by
+        unfold sliceMass
+        rw [Finset.sum_comm]
+        simpa using hm
       change (∑ a, sliceMass (obs i) (mixture w Q) a *
         gainAtDepth obs k (childWeight (obs i) w Q a) (childRow (obs i) Q a) (next a)) ≤ ρ
       calc
