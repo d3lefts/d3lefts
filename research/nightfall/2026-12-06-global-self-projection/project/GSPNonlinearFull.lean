@@ -96,17 +96,19 @@ theorem nonlinear_entropy_limits :
     fun_prop
   have hzero : binaryEntropy 0=0 := by simp [binaryEntropy,Real.negMulLog]
   have hE : Tendsto (fun n : ℕ=>binaryEntropy (((2:ℝ)⁻¹)^n)) atTop (𝓝 0) := by
-    simpa only [Function.comp_apply,hzero] using hcont.continuousAt.tendsto.comp hpow
+    simpa only [Function.comp_def,hzero] using hcont.continuousAt.tendsto.comp hpow
   have hW : Tendsto (fun n : ℕ=>binaryEntropy (((2:ℝ)⁻¹)^n)/(2*Real.log 2)) atTop (𝓝 0) := by
     simpa using hE.div_const (2*Real.log 2)
   refine ⟨hW,?_⟩
   have hden : Tendsto (fun n : ℕ=>1+((2:ℝ)⁻¹)^n) atTop (𝓝 1) := by
     simpa using hpow.const_add (1:ℝ)
   have hrat : Tendsto (fun n : ℕ=>((2:ℝ)⁻¹)^n/(1+((2:ℝ)⁻¹)^n)) atTop (𝓝 0) := by
-    simpa using hpow.div hden (by norm_num)
+    have h := hpow.div hden (by norm_num)
+    change Tendsto (fun n : ℕ=>((2:ℝ)⁻¹)^n/(1+((2:ℝ)⁻¹)^n)) atTop (𝓝 ((0:ℝ)/1)) at h
+    simpa only [zero_div] using h
   have hEr : Tendsto (fun n : ℕ=>binaryEntropy (((2:ℝ)⁻¹)^n/(1+((2:ℝ)⁻¹)^n)))
       atTop (𝓝 0) := by
-    simpa only [Function.comp_apply,hzero] using hcont.continuousAt.tendsto.comp hrat
+    simpa only [Function.comp_def,hzero] using hcont.continuousAt.tendsto.comp hrat
   have hC := (hden.div_const 2).mul (hEr.div_const (Real.log 2))
   simpa using hC.sub hW
 
