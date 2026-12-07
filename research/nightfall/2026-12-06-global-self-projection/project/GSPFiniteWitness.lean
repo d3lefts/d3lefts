@@ -49,7 +49,8 @@ theorem short_stable_all (t : ℕ) (ht : shortSpace C M t=shortSpace C M (t+1)) 
   induction w with
   | nil => exact Submodule.subset_span ⟨i,g,hg,[],by simp,rfl⟩
   | cons a w ih =>
-    have hm := Submodule.mem_map.mpr ⟨_,ih,rfl⟩
+    have hm : pullRow M a ((g.comp (readBlock i)).comp (wordLinear M w)) ∈
+        (shortSpace C M t).map (pullRow M a) := Submodule.mem_map.mpr ⟨_,ih,rfl⟩
     have h := pull_short C M t a hm
     rw [←ht] at h
     exact h
