@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-511-polynomial-budget",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEMixWynerBudget"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Mix.wyner_gen_nonneg_actual",
+    "Nightfall.GEv6.Mix.quadratic_wyner_A_bound",
+    "Nightfall.GEv6.Mix.quadratic_wyner_polynomial_budget"
+  ]
+}
