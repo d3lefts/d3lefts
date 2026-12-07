@@ -8,6 +8,7 @@ import heapq
 import json
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -302,7 +303,76 @@ def file_sha256(path):
     return digest.hexdigest()
 
 
-def replay(unit, evidence, workspace, root, selection=None):
+def shard_plan(modules, edges, lanes=8):
+    """Cut the DAG below joins and distribute ancestor-closed proof cones."""
+    if lanes < 1:
+        raise ValueError("lanes must be positive")
+    local = set(modules)
+    deps = {m: set(edges[m]) & local for m in modules}
+    children = {m: set() for m in modules}
+    for m, ds in deps.items():
+        for d in ds:
+            children[d].add(m)
+    frontier = {m for m in modules if not children[m]}
+    expanded = set()
+    while frontier and len(frontier) < lanes * 4:
+        candidates = [m for m in frontier if deps[m] and m not in expanded]
+        if not candidates:
+            break
+        m = min(candidates, key=lambda x: (-len(deps[x]), x))
+        frontier.remove(m)
+        expanded.add(m)
+        frontier.update(deps[m] - expanded)
+    def ancestors(m):
+        seen, stack = set(), [m]
+        while stack:
+            x = stack.pop()
+            if x not in seen:
+                seen.add(x)
+                stack.extend(deps[x])
+        return seen
+    chunks = [set() for _ in range(lanes)]
+    cones = [(m, ancestors(m)) for m in frontier]
+    for m, cone in sorted(cones, key=lambda x: (-len(x[1]), x[0])):
+        i = min(range(lanes), key=lambda i: (len(chunks[i] | cone), len(chunks[i]), i))
+        chunks[i].update(cone)
+    return [[m for m in modules if m in chunk] for chunk in chunks]
+
+
+def object_identity(target):
+    """Hash all object sidecars, not just the main olean."""
+    paths = sorted(p for p in target.parent.glob(target.name + "*")
+                   if p.is_file() and not p.is_symlink())
+    return {p.name: file_sha256(p) for p in paths}
+
+
+def restore_shard_object(target, module, key, dependencies, candidates):
+    """Only same-run artifacts, checked against current source and actual imports.
+
+    A manifest is not proof of provenance on its own. The calling workflow
+    downloads only artifacts from its own trusted checkout/run. The caller
+    must still independently kernel-check every restored module.
+    """
+    for base, records in candidates:
+        record = records.get(module)
+        if not record or record.get("source_key") != key or record.get("dependencies") != dependencies:
+            continue
+        files = record.get("files")
+        if not isinstance(files, dict) or target.name not in files:
+            raise ValueError("incomplete shard object: " + module)
+        rel = Path(*module.split(".")).with_suffix(".olean")
+        origin = base / "objects" / rel
+        if object_identity(origin) != files:
+            raise ValueError("corrupted shard object: " + module)
+        for name in files:
+            if Path(name).name != name or not name.startswith(target.name):
+                raise ValueError("unsafe object filename")
+            shutil.copyfile(origin.parent / name, target.parent / name)
+        return True
+    return False
+
+
+def replay(unit, evidence, workspace, root, selection=None, shard=None, shard_dir=None, lanes=8):
     validate({"schema": "nightfall-e2e/v1", "manuscript": "source replay", "units": [unit]})
     if "modules" not in unit:
         raise ValueError("source-only runner requires modules")
@@ -386,6 +456,30 @@ def replay(unit, evidence, workspace, root, selection=None):
         statement_sources = verify_statement_sources(unit, source_bytes, edges)
         if statement_sources is not None:
             (evidence / "statement-sources.json").write_bytes(canonical_bytes(statement_sources) + b"\n")
+        if (shard is not None or shard_dir is not None) and context is None:
+            raise ValueError("distributed replay requires a canonical selection")
+        if shard is not None and shard_dir is not None:
+            raise ValueError("cannot produce and consume shards simultaneously")
+        selection_hash = hashlib.sha256(canonical_bytes(selection)).hexdigest() if selection else None
+        run_id = os.environ.get("GITHUB_RUN_ID")
+        if (shard is not None or shard_dir is not None) and not run_id:
+            raise ValueError("distributed replay requires a GitHub run identity")
+        plan = shard_plan(modules, edges, lanes) if shard is not None or shard_dir is not None else None
+        candidates = []
+        if shard_dir is not None:
+            for i, planned in enumerate(plan):
+                base = shard_dir / ("nightfall-proof-shard-" + str(i))
+                manifest = json.loads((base / "shard.json").read_bytes())
+                expected = {"run_id": run_id, "commit": head, "selection_sha256": selection_hash,
+                            "lane": i, "lanes": lanes}
+                if any(manifest.get(k) != v for k, v in expected.items()):
+                    raise ValueError("shard provenance mismatch: " + str(i))
+                if set(manifest["records"]) != set(planned):
+                    raise ValueError("shard coverage mismatch: " + str(i))
+                candidates.append((base, manifest["records"]))
+        if shard is not None and not 0 <= shard < lanes:
+            raise ValueError("invalid shard index")
+        selected_modules = plan[shard] if shard is not None else modules
         workers = replay_workers()
         keys = module_fingerprints(modules, closure, hashlib.sha256(lock_bytes).hexdigest())
         checkpoints = evidence / "module-checkpoints"
@@ -394,6 +488,7 @@ def replay(unit, evidence, workspace, root, selection=None):
         print(f"START: {len(modules)} source modules; {workers} dependency-aware workers", flush=True)
         replay_started = time.monotonic()
 
+        identities = {}
         def execute(module):
             started = time.monotonic()
             rel = Path(*module.split("."))
@@ -402,10 +497,19 @@ def replay(unit, evidence, workspace, root, selection=None):
             source.parent.mkdir(parents=True, exist_ok=True)
             target.parent.mkdir(parents=True, exist_ok=True)
             source.write_bytes(source_bytes[module])
-            run(module + "-compile", ["lean", "-o", str(target), str(source)])
+            dependencies = {d: identities[d] for d in edges[module] if d in keys}
+            restored = restore_shard_object(target, module, keys[module], dependencies, candidates)
+            if not restored:
+                run(module + "-compile", ["lean", "-o", str(target), str(source)])
+            else:
+                (evidence / (module + "-compile.log")).write_text("Same-run source-built shard object; fresh kernel check follows.\n")
             compiled = time.monotonic()
             run(module + "-kernel", ["leanchecker", "-v", module])
             finished = time.monotonic()
+            files = object_identity(target)
+            if target.name not in files:
+                raise ValueError("missing module object: " + module)
+            identities[module] = hashlib.sha256(canonical_bytes(files)).hexdigest()
             record = {
                 "schema": "nightfall-module-evidence/v1",
                 "module": module, "source_key": keys[module],
@@ -414,7 +518,8 @@ def replay(unit, evidence, workspace, root, selection=None):
                 "kernel_log_sha256": file_sha256(evidence / (module + "-kernel.log")),
                 "compile_seconds": round(compiled - started, 3),
                 "kernel_seconds": round(finished - compiled, 3),
-                "status": "fresh-compile-and-kernel-pass",
+                "status": "same-run-object-fresh-kernel-pass" if restored else "fresh-compile-and-kernel-pass",
+                "files": files, "dependencies": dependencies,
             }
             path = checkpoints / (module + ".json")
             temp = path.with_suffix(".tmp")
@@ -423,12 +528,20 @@ def replay(unit, evidence, workspace, root, selection=None):
             print(f"PASS: module {module}; {finished-started:.2f}s", flush=True)
             return record
 
-        completed = schedule_modules(modules, edges, execute, workers)
+        completed = schedule_modules(selected_modules, edges, execute, workers)
+        if shard is not None:
+            shutil.copytree(obj, evidence / "objects")
+            manifest = {"run_id": run_id, "commit": head, "selection_sha256": selection_hash,
+                        "lane": shard, "lanes": lanes, "records": completed}
+            (evidence / "shard.json").write_bytes(canonical_bytes(manifest) + b"\n")
+            print("PASS: source-built shard (not a manuscript receipt)", flush=True)
+            return
         metrics = {"workers": workers, "module_count": len(completed),
                    "wall_seconds": round(time.monotonic() - replay_started, 3),
                    "compile_seconds_sum": sum(x["compile_seconds"] for x in completed.values()),
                    "kernel_seconds_sum": sum(x["kernel_seconds"] for x in completed.values()),
-                   "mode": "cold-source-rebuild", "reused_objects": 0}
+                   "mode": "distributed-source-rebuild" if shard_dir is not None else "cold-source-rebuild",
+                   "reused_objects": sum(x["status"] == "same-run-object-fresh-kernel-pass" for x in completed.values())}
         (evidence / "replay-metrics.json").write_bytes(canonical_bytes(metrics) + b"\n")
         print("PASS: all source module compile and kernel checks", flush=True)
         audit = src / "NightfallNamedAudit.lean"
@@ -461,6 +574,8 @@ def replay(unit, evidence, workspace, root, selection=None):
                 "manuscript_boundary": context.get("manuscript_boundary"),
                 "obligations": context.get("obligations"),
                 "manuscript_semantic_signoff": False,
+                "replay_mode": metrics["mode"],
+                "same_run_objects": metrics["reused_objects"],
             }
             (evidence / "receipt.json").write_bytes(canonical_bytes(receipt) + b"\n")
         print("PASS: source-only kernel replay and named axiom audit", flush=True)
@@ -473,7 +588,11 @@ if __name__ == "__main__":
     group.add_argument("--selection-file", type=Path, help="Canonical checkout-bound selection")
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--workspace", default="/tmp/mathlib4", type=Path)
+    transport = p.add_mutually_exclusive_group()
+    transport.add_argument("--shard", type=int)
+    transport.add_argument("--shard-dir", type=Path)
+    p.add_argument("--lanes", type=int, default=8)
     args = p.parse_args()
     selection = json.loads(args.selection_file.read_bytes()) if args.selection_file else None
     unit = selection["unit"] if selection else json.loads(args.unit)
-    replay(unit, args.out.resolve(), args.workspace.resolve(), Path.cwd(), selection)
+    replay(unit, args.out.resolve(), args.workspace.resolve(), Path.cwd(), selection, args.shard, args.shard_dir, args.lanes)
