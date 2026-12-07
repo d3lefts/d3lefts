@@ -23,8 +23,6 @@ theorem distance_two_image_count (L : ℕ) :
       Fintype.card (Set.range (stratumVector L (· = 2))) * 6 := by
   classical
   let f := stratumVector L (· = 2)
-  letI (t : Set.range f) : Fintype {p : PairStratum L (· = 2) // f p = t.val} :=
-    Fintype.ofFinite _
   apply card_eq_image_card_mul_fiber f 6
   intro t
   obtain ⟨w,hw⟩ := t.property
@@ -63,8 +61,6 @@ theorem far_image_count (L : ℕ) :
       Fintype.card (Set.range (stratumVector L (fun k => 3 ≤ k))) * 2 := by
   classical
   let f := stratumVector L (fun k => 3 ≤ k)
-  letI (t : Set.range f) : Fintype {p : PairStratum L (fun k => 3 ≤ k) // f p = t.val} :=
-    Fintype.ofFinite _
   apply card_eq_image_card_mul_fiber f 2
   intro t
   obtain ⟨w,hw⟩ := t.property
@@ -83,7 +79,7 @@ theorem far_image_count (L : ℕ) :
     change Fintype.card (PairFiber L t.val) = 2
     rw [he']
     obtain ⟨e'⟩ := far_pair_fiber_equiv_bool L x y hd
-    exact (Fintype.card_congr e').trans (by decide))
+    exact (Fintype.card_congr e').trans (show Fintype.card Bool = 2 by decide))
 
 theorem pair_shell_count (L k : ℕ) :
     Fintype.card (PairStratum L (· = k)) = 3^L * (2^k * L.choose k) := by
