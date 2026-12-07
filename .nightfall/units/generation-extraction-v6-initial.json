@@ -60,7 +60,9 @@
     "GEBentAdaptiveLower",
     "GEReachableReadLeak",
     "GEMixWynerComposition",
-    "GEMixMinimalSignCost"
+    "GEMixMinimalSignCost",
+    "GEMixWynerExact",
+    "GEBernsteinVaziraniEstimator"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1618,6 +1620,14 @@
     "Nightfall.GEv6.Mix.full_sign_readout_admits_cost",
     "Nightfall.GEv6.Mix.exactSignCost1_admissible",
     "Nightfall.GEv6.Mix.exactSignCost1_minimal",
-    "Nightfall.GEv6.Mix.actual_coset_sign_reduction_minimal"
+    "Nightfall.GEv6.Mix.actual_coset_sign_reduction_minimal",
+    "Nightfall.GEv6.Mix.decoded_sign_law_nonnegative",
+    "Nightfall.GEv6.Mix.decoded_sign_law_total",
+    "Nightfall.GEv6.Mix.actual_wyner_coset_composition",
+    "Nightfall.GEv6.OneQuery.uniform_bv_overlap",
+    "Nightfall.GEv6.OneQuery.uniform_bv_entropy_bits",
+    "Nightfall.GEv6.OneQuery.actual_bv_bent_leaf_floor",
+    "Nightfall.GEv6.OneQuery.posterior_mse_below_any_constant",
+    "Nightfall.GEv6.OneQuery.actual_bv_bent_estimator_floor"
   ]
 }

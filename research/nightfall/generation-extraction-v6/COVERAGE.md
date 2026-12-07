@@ -560,3 +560,9 @@ These scoped receipts do not change the overall count: **36 of 42**.
 ### Exact minimum for the §5.10 budget
 
 The [fresh replay](https://github.com/d3lefts/d3lefts/actions/runs/47770079981/artifacts/16038012579) of `5334db181dd2ed916eb67816d2a556760eb9040c` proves existence by reading all signs, the literal minimum, and the compiled physical reduction at that minimum. This strengthens the correspondence for the already signed-off §5.10. Overall count stays **36 of 42**.
+
+### Exact §5.11 and scoped §4.3 checkpoints
+
+Frozen source-export p. 24 was matched to `actual_wyner_coset_composition`: the same stage-one read set obeys the rank and logarithmic caps; every physical one-query effect is simulated on the actual sign law by the admitted degree-two scheduler with explicit universal polynomial (C(1/η)^{23}); the original paid depth is at most `S.card + 2*q` and actual MSE is at most `2*η`. [Fresh source-only replay](https://github.com/d3lefts/d3lefts/actions/runs/47771324693/artifacts/16038637597), exact source `867f1eb90a93cdfee8c7bd2b42c7bdb11ce5da07`, artifact SHA-256 `38315448cb3d0f89e2cc70c7c20ab458a3828106a0ba75b006ec161d96057a8c`, standard axioms only. **37 of 42 exact manuscript sign-offs.**
+
+§4.3: [Physical Walsh effect, unit overlap, exact entropy and bent-leaf bound](https://github.com/d3lefts/d3lefts/actions/runs/47771121083/artifacts/16038269469), plus [MSE lower bound for any estimator value on an actual leaf](https://github.com/d3lefts/d3lefts/actions/runs/47771437957/artifacts/16038843329). Exact source integrated, standard axioms only. The explicit average over reachable leaves is a separate final gate; this is not another numbered sign-off. Shared CI selector and compiler pin unchanged.
