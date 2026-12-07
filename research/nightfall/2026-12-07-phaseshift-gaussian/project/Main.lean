@@ -3,7 +3,7 @@ import Mathlib
 namespace Nightfall.PhaseshiftGaussian
 
 /-- Growth exponent of the Gaussian transform with variance U/100. -/
-def rate (theta beta gamma t : ℝ) : ℝ :=
+noncomputable def rate (theta beta gamma t : ℝ) : ℝ :=
   beta - theta + ((beta - theta)^2 - (gamma - t)^2) / 200
 
 /-- All unmodulated modes are bounded by the upper envelope at B and d. -/
