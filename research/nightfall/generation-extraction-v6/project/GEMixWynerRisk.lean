@@ -23,7 +23,7 @@ theorem compressed_sign_effect_unit (pw : ι → ℝ) (hpw : ∀ a, 0 ≤ pw a)
     intro a
     dsimp [u]
     rw [Complex.norm_real, Real.norm_eq_abs, sq_abs, sq, zr_mul_self]
-  simpa only [hu,mul_one,hw]
+  simp only [hu,mul_one,hw,le_refl]
 
 /-- The uniform Wyner simulator applies to every physical one-query effect
 on the actual decoded alphabet. Truncation only changes unreachable paths. -/
