@@ -76,6 +76,7 @@ jobs:
       mode: ${{ steps.unit.outputs.mode }}
       scope: ${{ steps.unit.outputs.scope }}
       lanes: ${{ steps.lanes.outputs.lanes }}
+      reuse_run_id: ${{ steps.lanes.outputs.reuse_run_id }}
       matrix: ${{ steps.lanes.outputs.matrix }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -84,7 +85,7 @@ jobs:
       - id: unit
         name: Resolve and validate one replay unit
         env:
-          REQUESTED_UNIT: ${{ inputs.unit || '' }}
+          REQUESTED_UNIT: ${{ github.event_name == 'pull_request' && '.nightfall/units/compiler-typed-smoke.json' || inputs.unit || '' }}
           REQUESTED_INVENTORY: ${{ inputs.inventory || '' }}
           REQUESTED_IDS: ${{ inputs.obligations || '' }}
           REQUESTED_MODE: ${{ inputs.mode || '' }}
@@ -92,7 +93,7 @@ jobs:
       - id: lanes
         name: Choose bounded runner fanout
         env:
-          DISTRIBUTION: ${{ inputs.distribution || 'auto' }}
+          DISTRIBUTION: ${{ inputs.distribution || '' }}
           EVENT_NAME: ${{ github.event_name }}
           REUSE_RUN: ${{ inputs.reuse_run_id || '' }}
         run: |
@@ -102,10 +103,12 @@ jobs:
           selection = json.loads((Path(os.environ["RUNNER_TEMP"]) / "selection.json").read_bytes())
           project = Path(selection["unit"]["directory"]) / "project"
           count = sum(1 for _ in project.rglob("*.lean"))
-          policy = os.environ["DISTRIBUTION"]
+          # Checked-in cert/* selectors can resume without a manual dispatch.
+          selector = json.loads(Path(".nightfall/certify.json").read_text()) if os.environ["EVENT_NAME"] == "push" else {}
+          policy = os.environ["DISTRIBUTION"] or selector.get("distribution", "auto")
           if policy not in ("auto", "single", "distributed"):
               raise ValueError("invalid distribution")
-          reuse = os.environ["REUSE_RUN"]
+          reuse = os.environ["REUSE_RUN"] or str(selector.get("reuse_run_id", ""))
           if reuse and (not reuse.isascii() or not reuse.isdecimal() or int(reuse) < 1
                         or selection["mode"] != "receipt" or policy == "distributed"):
               raise ValueError("reuse requires a positive original run ID and receipt mode without forced distribution")
@@ -118,6 +121,7 @@ jobs:
                   lanes = 2 if os.environ["EVENT_NAME"] == "pull_request" else (8 if count >= 128 else 0)
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               print("lanes=" + str(lanes), file=f)
+              print("reuse_run_id=" + reuse, file=f)
               print("matrix=" + json.dumps(list(range(lanes or 1))), file=f)
           print(f"Project files={count}; distributed lanes={lanes}")
           PY
@@ -133,7 +137,7 @@ jobs:
       - id: unit
         name: Resolve and validate one replay unit
         env:
-          REQUESTED_UNIT: ${{ inputs.unit || '' }}
+          REQUESTED_UNIT: ${{ github.event_name == 'pull_request' && '.nightfall/units/compiler-typed-smoke.json' || inputs.unit || '' }}
           REQUESTED_INVENTORY: ${{ inputs.inventory || '' }}
           REQUESTED_IDS: ${{ inputs.obligations || '' }}
           REQUESTED_MODE: ${{ inputs.mode || '' }}
@@ -195,7 +199,7 @@ jobs:
           persist-credentials: false
       - name: Recreate and verify the frozen selection
         env:
-          REQUESTED_UNIT: ${{ inputs.unit || '' }}
+          REQUESTED_UNIT: ${{ github.event_name == 'pull_request' && '.nightfall/units/compiler-typed-smoke.json' || inputs.unit || '' }}
           REQUESTED_INVENTORY: ${{ inputs.inventory || '' }}
           REQUESTED_IDS: ${{ inputs.obligations || '' }}
           REQUESTED_MODE: ${{ inputs.mode || '' }}
@@ -249,7 +253,7 @@ jobs:
       - id: unit
         name: Recreate and verify the frozen selection
         env:
-          REQUESTED_UNIT: ${{ inputs.unit || '' }}
+          REQUESTED_UNIT: ${{ github.event_name == 'pull_request' && '.nightfall/units/compiler-typed-smoke.json' || inputs.unit || '' }}
           REQUESTED_INVENTORY: ${{ inputs.inventory || '' }}
           REQUESTED_IDS: ${{ inputs.obligations || '' }}
           REQUESTED_MODE: ${{ inputs.mode || '' }}
@@ -267,7 +271,7 @@ jobs:
       - name: Fresh kernel replay and named axiom audit
         env:
           LANES: ${{ needs.selection.outputs.lanes }}
-          REUSE_RUN: ${{ inputs.reuse_run_id || '' }}
+          REUSE_RUN: ${{ needs.selection.outputs.reuse_run_id }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
