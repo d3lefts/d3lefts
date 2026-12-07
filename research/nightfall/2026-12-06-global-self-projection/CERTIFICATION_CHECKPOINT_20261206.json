@@ -1,0 +1,69 @@
+{
+  "schema": "gsp-certification-checkpoint/v1",
+  "manuscript": {
+    "commit": "08595f778f90b753d4bef561e6f18cec3be40d17",
+    "sha256": "f375d2dfe601cdf5b10bcc4bf9d550c044faa933e3107e9f77bb72223802d85c"
+  },
+  "status": "partial certification; exact manuscript-clause equivalence and independent review not complete",
+  "integrated": {
+    "verified": {
+      "commit": "ce8e9efa9042efc476238c388916c16f71d0ecdf",
+      "run": 47717437321,
+      "typed_propositions": 72
+    },
+    "candidate": {
+      "commit": "706e3bf5c84c98f3e4ebea8cbbf5a7752aeb82a7",
+      "run": 47724199015,
+      "typed_propositions": 90,
+      "diagnostics": "passed",
+      "receipt": "in progress at observation"
+    }
+  },
+  "focused": [
+    {
+      "scope": "5.2 characteristic period and uniform invariance",
+      "commit": "bcced3410274aa91ba5c5e6831374b15453b8d64",
+      "run": 47724762410,
+      "receipt": "passed"
+    },
+    {
+      "scope": "4.4 local and central classical/quantum operational converse",
+      "commit": "8d995c70f6085692bb38b1227421a4793f0664ba",
+      "run": 47724966949,
+      "diagnostics": "passed",
+      "receipt": "in progress at observation"
+    },
+    {
+      "scope": "4.4 finite experiment span stabilization",
+      "commit": "cbc277f7f831cfec130c38f94bfcf41f85ecbb5b",
+      "run": 47725287018,
+      "receipt": "pending"
+    },
+    {
+      "scope": "7.3 actual nonlinear pair law and entropy",
+      "commit": "160df921ce48d332a4fb4ede08ea610f812cbdf0",
+      "run": 47725242883,
+      "receipt": "pending"
+    },
+    {
+      "scope": "quantum predictive operator span",
+      "commit": "9ebf67da935886879a3858e1f5018f429b40497a",
+      "run": 47725030429,
+      "receipt": "pending"
+    }
+  ],
+  "remaining": [
+    "Verify 90 typed statement audit and integrate passing focused units with frozen exact types.",
+    "4.4: finite horizon including isolation overhead; TV to actual error; finite seed/physical model and scalar/zero-error clauses.",
+    "5.1–5.3: remaining example-specific Wyner/rank/edge and lift cost equalities.",
+    "7.3: actual zero-fiber replay, independent center restoration, specialization and asymptotic.",
+    "7: static code marginal and lossless asymptotic claims; quantum operational operator-span correspondence.",
+    "8.2: interface information/closure pairs; 8.3–8.4: exact entropy and finite-seed correspondence.",
+    "Audit all numbered claims, definitions and unnumbered groups against frozen TeX; independently review, then replay integrated exact statement inventory."
+  ],
+  "constraints": [
+    "No manuscript, compiler pin, or verifier weakening.",
+    "Focused receipts do not establish full manuscript equivalence.",
+    "No independent review claimed; no publication or main-branch merge."
+  ]
+}
