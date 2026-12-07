@@ -1,0 +1,12 @@
+{
+  "id": "gsp-v1-normalized-physical-input",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPNormalizedPhysicalInput"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Manuscript.MatrixBridge.psd_column_normalized",
+    "Nightfall.GSP.Manuscript.MatrixBridge.physical_output_ensemble",
+    "Nightfall.GSP.Manuscript.MatrixBridge.physical_split_encoding"
+  ]
+}
