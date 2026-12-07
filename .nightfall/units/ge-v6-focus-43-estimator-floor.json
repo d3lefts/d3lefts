@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-43-estimator-floor",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEBernsteinVaziraniEstimator"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.OneQuery.posterior_mse_below_any_constant",
+    "Nightfall.GEv6.OneQuery.actual_bv_bent_estimator_floor"
+  ]
+}
