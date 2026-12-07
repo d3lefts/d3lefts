@@ -69,7 +69,10 @@
     "GESlowLeakObservationCost",
     "GETensorPairTaxonomy",
     "GEQuadraticQueryTransfer",
-    "GELatentProjectionBlockAverage"
+    "GELatentProjectionBlockAverage",
+    "GETensorPairMixedHead",
+    "GETensorFarPairUnique",
+    "GETensorPairCrossover"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1652,6 +1655,10 @@
     "Nightfall.GEv6.QuadraticTransfer.clipped_affine_inverse_mse",
     "Nightfall.GEv6.QuadraticTransfer.quadratic_coset_rescaled_budget",
     "Nightfall.GEv6.LatentProjection.mean_le_rpow_of_moment",
-    "Nightfall.GEv6.LatentProjection.two_potential_block_average"
+    "Nightfall.GEv6.LatentProjection.two_potential_block_average",
+    "Nightfall.GEv6.TensorAxis.tensor_pair_far_unique",
+    "Nightfall.GEv6.TensorAxis.remaining_factor",
+    "Nightfall.GEv6.TensorAxis.mixed_head_pair_same_slots",
+    "Nightfall.GEv6.TensorAxis.two_axis_crossover"
   ]
 }
