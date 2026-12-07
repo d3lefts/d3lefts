@@ -140,10 +140,12 @@
     "Nightfall.GSP.Information.independent_nested_labels",
     "Nightfall.GSP.Information.active_information_ledger",
     "Nightfall.GSP.Information.active_uniform_ledger",
-    "Nightfall.GSP.Predictive.controlled_classical_product_initialization"
+    "Nightfall.GSP.Predictive.controlled_classical_product_initialization",
+    "Nightfall.GSP.Manuscript.lifted_wyner_53",
+    "Nightfall.GSP.Manuscript.lifted_symbol_costs"
   ],
   "statement_module": "GSPFrozenStatements",
-  "statement_sha256": "ba4528e8b97a0cc29a4d13ba4bd9016d5c206d59e38cacec4bf6d4445c8e8159",
+  "statement_sha256": "14ebe70d078685d6b7936a6a3bf3919d28c1ab84010fc8fe5777d90fa5a097da",
   "statement_types": {
     "Nightfall.GSP.Manuscript.random_initialization_35": "Nightfall.GSP.Manuscript.RandomInitialization35",
     "Nightfall.GSP.Manuscript.noisy_closure_63": "Nightfall.GSP.Manuscript.NoisyClosure63",
@@ -280,7 +282,9 @@
     "Nightfall.GSP.Information.independent_nested_labels": "Nightfall.GSP.Information.Frozen_independent_nested_labels",
     "Nightfall.GSP.Information.active_information_ledger": "Nightfall.GSP.Information.Frozen_active_information_ledger",
     "Nightfall.GSP.Information.active_uniform_ledger": "Nightfall.GSP.Information.Frozen_active_uniform_ledger",
-    "Nightfall.GSP.Predictive.controlled_classical_product_initialization": "Nightfall.GSP.Predictive.Frozen_controlled_classical_product_initialization"
+    "Nightfall.GSP.Predictive.controlled_classical_product_initialization": "Nightfall.GSP.Predictive.Frozen_controlled_classical_product_initialization",
+    "Nightfall.GSP.Manuscript.lifted_wyner_53": "Nightfall.GSP.Manuscript.Frozen_lifted_wyner_53",
+    "Nightfall.GSP.Manuscript.lifted_symbol_costs": "Nightfall.GSP.Manuscript.Frozen_lifted_symbol_costs"
   },
   "inputs": [
     "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
@@ -316,6 +320,8 @@
     "research/nightfall/2026-12-06-global-self-projection/project/GSPUnifiedSupplementStatements.lean",
     "research/nightfall/2026-12-06-global-self-projection/project/GSPIsolationWitness.lean",
     "research/nightfall/2026-12-06-global-self-projection/project/GSPInformationLedger.lean",
-    "research/nightfall/2026-12-06-global-self-projection/project/GSPClassicalProductInit.lean"
+    "research/nightfall/2026-12-06-global-self-projection/project/GSPClassicalProductInit.lean",
+    "research/nightfall/2026-12-06-global-self-projection/project/GSPFinalLiftFrozen.lean",
+    "research/nightfall/2026-12-06-global-self-projection/project/GSPFinalLiftInformation.lean"
   ]
 }

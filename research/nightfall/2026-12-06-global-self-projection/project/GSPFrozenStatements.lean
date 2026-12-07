@@ -1,3 +1,4 @@
+import GSPFinalLiftFrozen
 import GSPUnifiedSupplementStatements
 import GSPFinalBoundaryStatements
 import GSPCompletionStatements
@@ -102,3 +103,6 @@ end Nightfall.GSP.Manuscript
 -- GSPIsolationWitness SHA-256: f301d718595a8a791b4397151c480289491d593a5e3b2a78a73ccc928f0e7062
 -- GSPInformationLedger SHA-256: d89f3dbe11d5fe0426f0477531de9ba6b693df02b9922d69f2230d1c1e1c807a
 -- GSPClassicalProductInit SHA-256: f255e860b34454a286c52c6d0f6a1aa6e2fd014fa6d174b1ab5aa3d5741c191e
+
+-- Lift proposition bytes: 2b9c35881cabb0ba999498e666586b7a0f5efee5b50792dbbca88dd5fcd4e7c7
+-- Lift proof bytes: 8edd3a209c2231f4e993cb78f43bca0259aad04d77d53955dd8738fbfd4301e8
