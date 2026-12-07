@@ -593,3 +593,5 @@ Exact sign-offs stay **38/42**. No changes to compiler pin, selector or frozen m
 **§9.2 scoped replay.** Common leading axes preserve the full nonpure pair-decomposition fiber, including equality in the original coefficient representation and its converse. [Fresh receipt](https://github.com/d3lefts/d3lefts/actions/runs/47826349805/artifacts/16062989336). Exact multiplicity and global counts remain open.
 
 **§9.2 scoped replay.** At the first differing head and with a distance-one tail, `crossover_fiber_iff` certifies the exhaustive list of six ordered decompositions. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47843387913/artifacts/16071291904). Common-prefix transport to all-depth cardinalities and the rank-ball cardinal formula are separate remaining steps.
+
+**§9.2 scoped replay.** `GETensorRankPairStrata` proves that the far ordered decomposition fiber is equivalent to Bool and that the exact distance-two and far strata never give the same coefficient vector. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47851889123/artifacts/16076281392). Global counts remain open.
