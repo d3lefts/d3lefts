@@ -26,7 +26,8 @@ theorem slow_leak_rescaled_witness (τ η P v : ℝ)
     v-(Real.sqrt τ+Real.sqrt η)^2 ≤ v-(Real.sqrt (τ/P)+Real.sqrt η)^2 := by
   have hp0 : 0 < P := by linarith
   have hle : τ/P ≤ τ := (div_le_iff₀ hp0).mpr (by nlinarith [mul_nonneg hτ (sub_nonneg.mpr hP)])
-  have hs := add_le_add_right (Real.sqrt_le_sqrt hle) (Real.sqrt η)
+  have hs : Real.sqrt (τ/P) + Real.sqrt η ≤ Real.sqrt τ + Real.sqrt η :=
+    add_le_add (Real.sqrt_le_sqrt hle) le_rfl
   have hpow := pow_le_pow_left₀ (show 0 ≤ Real.sqrt (τ/P)+Real.sqrt η by positivity) hs 2
   linarith
 
