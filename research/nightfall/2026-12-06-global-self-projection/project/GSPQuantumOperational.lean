@@ -59,7 +59,7 @@ theorem quantum_uniform_image_access {X A : Type} [Fintype X] [Nonempty X]
     rw [hread] at h
     unfold avgReal
     rw [div_eq_mul_inv,mul_comm,Finset.mul_sum]
-    unfold uniform at h
+    unfold uniform at h ⊢
     rw [← h]
     apply Finset.sum_congr rfl
     intro u _
@@ -69,6 +69,7 @@ theorem quantum_uniform_image_access {X A : Type} [Fintype X] [Nonempty X]
     intro x _
     by_cases hx : read x=u
     · rw [hx]
+      rfl
     · simp [w,conditionalMass,hx]
   rw [hEq]
   exact herr i
@@ -85,7 +86,7 @@ structure MatrixMeasurement (A H : Type) [Fintype A] [Fintype H] [DecidableEq H]
 a POVM to a POVM, with exactly the same output probabilities. -/
 def pullMeasurement {A H : Type} [Fintype A] [Fintype H] [DecidableEq H]
     {d : ℕ} (T : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix H H ℂ)
-    (hT : Matrix.IsKrausCPTP T) (E : MatrixMeasurement A H) : Measurement A d where
+    (hT : IsKrausCPTP T) (E : MatrixMeasurement A H) : Measurement A d where
   effect := fun a => Matrix.traceAdjointMap T (E.effect a)
   psd := fun a => hT.isKrausCP.traceAdjointMap.map_posSemidef (E.psd a)
   complement := by
@@ -97,7 +98,7 @@ def pullMeasurement {A H : Type} [Fintype A] [Fintype H] [DecidableEq H]
 
 theorem born_pullMeasurement {A H : Type} [Fintype A] [Fintype H] [DecidableEq H]
     {d : ℕ} (T : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix H H ℂ)
-    (hT : Matrix.IsKrausCPTP T) (E : MatrixMeasurement A H)
+    (hT : IsKrausCPTP T) (E : MatrixMeasurement A H)
     (ρ : Density d) (a : A) :
     born ρ (pullMeasurement T hT E) a=(T ρ.mat*E.effect a).trace.re := by
   unfold born pullMeasurement
@@ -110,15 +111,15 @@ def localMeasurement {A B H : Type} [Fintype A] [Fintype B] [DecidableEq B]
     [Fintype H] [DecidableEq H] {d : ℕ}
     (σ : Matrix B B ℂ) (hσ : σ.PosSemidef) (hσ1 : σ.trace=1)
     (T : Matrix (Fin d × B) (Fin d × B) ℂ →ₗ[ℂ] Matrix H H ℂ)
-    (hT : Matrix.IsKrausCPTP T) (E : MatrixMeasurement A H) : Measurement A d :=
+    (hT : IsKrausCPTP T) (E : MatrixMeasurement A H) : Measurement A d :=
   pullMeasurement (T.comp (Matrix.preparationMap σ))
-    (Matrix.isKrausCPTP_comp (Matrix.preparationMap_isKrausCPTP σ hσ hσ1) hT) E
+    (isKrausCPTP_comp (Matrix.preparationMap_isKrausCPTP σ hσ hσ1) hT) E
 
 theorem localMeasurement_born {A B H : Type} [Fintype A] [Fintype B] [DecidableEq B]
     [Fintype H] [DecidableEq H] {d : ℕ}
     (σ : Matrix B B ℂ) (hσ : σ.PosSemidef) (hσ1 : σ.trace=1)
     (T : Matrix (Fin d × B) (Fin d × B) ℂ →ₗ[ℂ] Matrix H H ℂ)
-    (hT : Matrix.IsKrausCPTP T) (E : MatrixMeasurement A H)
+    (hT : IsKrausCPTP T) (E : MatrixMeasurement A H)
     (ρ : Density d) (a : A) :
     born ρ (localMeasurement σ hσ hσ1 T hT E) a=
       (T (Matrix.preparationMap σ ρ.mat)*E.effect a).trace.re := by
@@ -178,7 +179,7 @@ theorem quantum_product_plant_access {X A S B H : Type}
     (ρ : X → Density d) (w : S → ℝ) (hw : ∀ s,0≤w s) (hw1 : ∑ s,w s=1)
     (σ : S → Matrix B B ℂ) (hσ : ∀ s,(σ s).PosSemidef) (hσ1 : ∀ s,(σ s).trace=1)
     (T : Fin r → Matrix (Fin d × B) (Fin d × B) ℂ →ₗ[ℂ] Matrix H H ℂ)
-    (hT : ∀ i,Matrix.IsKrausCPTP (T i))
+    (hT : ∀ i,IsKrausCPTP (T i))
     (E : Fin r → MatrixMeasurement A H) (off : S → Fin r → A)
     (ε : ℝ) (hε : ε≤1-(Fintype.card A:ℝ)⁻¹)
     (herr : ∀ i,1-∑ x,uniform X x*(∑ s,w s*
