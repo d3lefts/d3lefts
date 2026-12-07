@@ -32,7 +32,8 @@ theorem child_joint_mass (c : X → A) (v : T → ℝ) (R : T → X → ℝ)
 
 theorem mixture_of_cylinder_joint (C : X → Prop) (w : T → ℝ) (Q : T → X → ℝ)
     (v : T → ℝ) (R : T → X → ℝ) (h : CylinderJoint C w Q v R) (x : X) :
-    mixture v R x = (if C x then mixture w Q x else 0) / cylinderMass C w Q := by
+    mixture v R x = (@ite ℝ (C x) (Classical.propDecidable _) (mixture w Q x) 0) /
+      cylinderMass C w Q := by
   classical
   change ∀ t x, v t * R t x =
     (if C x then w t * Q t x else 0) / cylinderMass C w Q at h
