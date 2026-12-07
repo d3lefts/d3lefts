@@ -544,3 +544,7 @@ The [fresh §5.9 kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs
 ### §5.10 exact physical coset-sign reduction and scoped §7.2 data processing
 
 The [fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47766685496/artifacts/16036273277) at `60d35a4ab0bd2b43849b505fca42fd3ba501f697` checks both the selected-transcript law and the full reduction with only standard axioms. The second-stage law comes after S is chosen, the compressed effects are physical, and each virtual sign read becomes at most two coordinate reads. The quantified admitted budget q includes the minimum in the printed Cost₁ definition; the original-coordinate MSE bound is η+η′. **36 of 42** exact manuscript sign-offs. The [four §7.2 data-processing endpoints](https://github.com/d3lefts/d3lefts/actions/runs/47767039861/artifacts/16036522974) are also integrated; they do not sign off all of §7.2.
+
+### Scoped §4.3 and §7.3 kernel replays
+
+The [affine posterior Fourier and variance endpoints](https://github.com/d3lefts/d3lefts/actions/runs/47767157548/artifacts/16036938579) at `409a4bebc1fa63e2b2a0194458c7d71aed72fc35` and the [literal slow-leak lower bound and final numerical comparison](https://github.com/d3lefts/d3lefts/actions/runs/47767041623/artifacts/16036322218) at `307d28bd0d0bb5a22ba3a5765a0dbe333bfc9a51` passed fresh kernel replay and are integrated unchanged. Neither is a full numbered sign-off; overall coverage remains **36 of 42**.

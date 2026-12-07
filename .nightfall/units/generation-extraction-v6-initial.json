@@ -54,7 +54,9 @@
     "GEMixDecodedReadTree",
     "GEDSBSEndpoint",
     "GEMixReductionExact",
-    "GEObservationDataProcessing"
+    "GEObservationDataProcessing",
+    "GEBentAffineLower",
+    "GESlowLeakCore"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1591,6 +1593,12 @@
     "Nightfall.GEv6.generatorInfo_observation_le",
     "Nightfall.GEv6.generatorInfo_latent_coarsening_le",
     "Nightfall.GEv6.product_generator_read_sandwich",
-    "Nightfall.GEv6.coarsened_block_recovers_joint"
+    "Nightfall.GEv6.coarsened_block_recovers_joint",
+    "Nightfall.GEv6.OneQuery.actual_affine_fourier_mean",
+    "Nightfall.GEv6.OneQuery.actual_affine_fourier_bias",
+    "Nightfall.GEv6.OneQuery.posterior_indicator_variance_formula",
+    "Nightfall.GEv6.OneQuery.bent_indicator_affine_variance",
+    "Nightfall.GEv6.slow_leak_actual_tree_lower",
+    "Nightfall.GEv6.slow_leak_certificate_comparison"
   ]
 }
