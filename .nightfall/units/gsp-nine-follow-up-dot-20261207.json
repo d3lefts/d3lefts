@@ -1,0 +1,21 @@
+{
+  "id": "gsp-nine-follow-up-dot-20261207",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPNestedSeed",
+    "GSPNonlinearFiber",
+    "GSPQuantumPredictiveSpan",
+    "GSPIsolationWitness"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Information.nested_interface_entropy",
+    "Nightfall.GSP.Activation.finite_table_seed_average",
+    "Nightfall.GSP.NonlinearFiber.nonlinear_pair_wyner_73",
+    "Nightfall.GSP.NonlinearFiber.nonlinear_pair_conditional_entropy_73",
+    "Nightfall.GSP.QuantumPredictive.quantum_predictive_span_iff",
+    "Nightfall.GSP.QuantumPredictive.effects_positive",
+    "Nightfall.GSP.Isolation.pathSpan_complete",
+    "Nightfall.GSP.Isolation.path_witness",
+    "Nightfall.GSP.Isolation.strong_basis_isolation"
+  ]
+}
