@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-72-block-average",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionBlockAverage"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.mean_le_rpow_of_moment",
+    "Nightfall.GEv6.LatentProjection.two_potential_block_average"
+  ]
+}
