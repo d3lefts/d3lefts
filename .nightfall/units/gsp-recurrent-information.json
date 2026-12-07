@@ -1,0 +1,18 @@
+{
+  "id": "gsp-recurrent-information",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPRecurrentInformation"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Examples.sum_record_wyner",
+    "Nightfall.GSP.Examples.star_wyner_uniform",
+    "Nightfall.GSP.Examples.cancel_wyner_uniform",
+    "Nightfall.GSP.Examples.uniform_invariant_of_bijective",
+    "Nightfall.GSP.Examples.injective_edge_width"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
