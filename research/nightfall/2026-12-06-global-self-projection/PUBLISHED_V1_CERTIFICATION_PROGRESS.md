@@ -1,0 +1,10 @@
+# Published v1 certification progress
+
+Target: Zenodo 24917114, exact SHA-256 `e41a4facdec316935081c3f0084782a60011f9aa7bf0daadc789c59dc2d990aa`.
+
+The existing [157-endpoint receipt](https://github.com/d3lefts/d3lefts/actions/runs/47759622795/artifacts/16035181039) is retained. The source-only kernels below were separately checked with only standard axioms. This integration is not a full-manuscript receipt.
+
+- `GSPDigitalJoint` at `5c1edb0a3832d16b04c489ba4f65690df91b01da`: [fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47776360354/artifacts/16040799000). §8.1 shared codes and graph-local subcircuits; closed minimum witness still being assembled.
+- `GSPQuantumEdgeReplay` at `38d184a10803ebb42011ef083a06977a38694847`: [fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47776807541/artifacts/16041401779). §§6.4–6.5 factored graph-local quantum basis operations and prefix trace; bind to the attaining label witnesses.
+- `GSPBiasedXor` at `d5c1b71dcbaedcea7eaf30c63a8e0a85e9f3d759`: [fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47776592210/artifacts/16039968818). §7.1 actual conditional Wyner formula for biased XOR.
+- `GSPDependentKraus` at `9dd94358869d0a7d67efc47edd4811293f2a9e14`: [fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47776982334/artifacts/16040269014). §§6.4–6.5 generalized proof to per-mode and per-word finite environments; transport actual CPTP maps still being checked.
