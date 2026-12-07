@@ -1,0 +1,12 @@
+{
+  "id": "gsp-v1-radix-source-coding",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPRadixSourceCoding"
+  ],
+  "declarations": [
+    "Nightfall.GSP.RevisedCoding.exists_radix_code",
+    "Nightfall.GSP.RevisedCoding.radix_prefix_minimum",
+    "Nightfall.GSP.RevisedCoding.radix_iid_prefix_rate"
+  ]
+}
