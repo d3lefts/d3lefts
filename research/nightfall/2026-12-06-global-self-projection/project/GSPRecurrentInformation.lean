@@ -113,7 +113,7 @@ theorem uniform_invariant_of_bijective {T : Type} [Fintype T] [DecidableEq T]
     change e x=y ↔ x=e.symm y
     exact e.apply_eq_iff_eq_symm_apply
   simp_rw [hy]
-  simp
+  simp [uniform]
 
 /-- An exact simultaneous edge message for an injective dependency
 must distinguish every possible sender value, even with arbitrary
@@ -135,7 +135,7 @@ product law; the actual central label is exactly the sum-record map. -/
 def starPack (x : Option J→V) : StarState J V :=
   ⟨x none,fun j=>x (some j)⟩
 
-theorem star_wyner_uniform (j₀ : J) :
+theorem star_wyner_uniform (L : Type) [Field L] [Module L V] (j₀ : J) :
     conditionalWyner (fun x : Option J→V=>starLabel (starPack x))
       (uniform (Option J→V)) =
       ((Fintype.card J:ℝ)-1)*Real.log (Fintype.card V) := by
@@ -143,8 +143,8 @@ theorem star_wyner_uniform (j₀ : J) :
   let S : Finset (Option J) := Finset.univ.map ⟨some,Option.some_injective J⟩
   have h0 : none∉S := by simp [S]
   have hS : S.Nonempty := ⟨some j₀,by simp [S]⟩
-  have h := sum_record_wyner (K:=K) (V:=V) none S h0 hS
-  have he : (sumRecord (K:=K) (V:=V) none S : (Option J→V)→V×V)=
+  have h := sum_record_wyner (K:=L) (V:=V) none S h0 hS
+  have he : (sumRecord (K:=L) (V:=V) none S : (Option J→V)→V×V)=
       fun x=>starLabel (starPack x) := by
     funext x
     apply Prod.ext
@@ -158,7 +158,7 @@ the original cancellation label on the actual full Cartesian domain. -/
 def cancelPack (x : Sum (Fin 3) J→V) : CancelState J V :=
   ⟨x (.inl 0),x (.inl 1),x (.inl 2),fun j=>x (.inr j)⟩
 
-theorem cancel_wyner_uniform :
+theorem cancel_wyner_uniform (L : Type) [Field L] [Module L V] :
     conditionalWyner (fun x : Sum (Fin 3) J→V=>cancelLabel (cancelPack x))
       (uniform (Sum (Fin 3) J→V)) = Real.log (Fintype.card V) := by
   classical
@@ -166,8 +166,8 @@ theorem cancel_wyner_uniform :
   let S : Finset (Sum (Fin 3) J) := {.inl 1,.inl 2}
   have h0 : c∉S := by simp [c,S]
   have hS : S.Nonempty := ⟨.inl 1,by simp [S]⟩
-  have h := sum_record_wyner (K:=K) (V:=V) c S h0 hS
-  have he : (sumRecord (K:=K) (V:=V) c S : (Sum (Fin 3) J→V)→V×V)=
+  have h := sum_record_wyner (K:=L) (V:=V) c S h0 hS
+  have he : (sumRecord (K:=L) (V:=V) c S : (Sum (Fin 3) J→V)→V×V)=
       fun x=>cancelLabel (cancelPack x) := by
     funext x
     apply Prod.ext
