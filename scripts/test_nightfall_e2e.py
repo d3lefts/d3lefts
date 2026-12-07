@@ -778,5 +778,52 @@ class ParallelReplayTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 replay_workers()
 
+class DistributedReplayTests(unittest.TestCase):
+    def test_critical_path_priority(self):
+        from nightfall_source_replay import critical_path_ranks, schedule_modules
+        edges = {"A": [], "Z": [], "Z1": ["Z"], "Z2": ["Z1"], "Main": ["A", "Z2"]}
+        self.assertGreater(critical_path_ranks(list(edges), edges)["Z"],
+                           critical_path_ranks(list(edges), edges)["A"])
+        order = []
+        schedule_modules(list(edges), edges, order.append, 1)
+        self.assertEqual(order[0], "Z")
+        self.assertEqual(order[-1], "Main")
+
+    def test_partition_is_ancestor_closed_and_distributes_wide_fanout(self):
+        from nightfall_source_replay import shard_plan
+        edges = {"Base": []}
+        edges.update({f"S{i}": ["Base"] for i in range(64)})
+        edges["Main"] = [f"S{i}" for i in range(64)]
+        modules = list(edges)
+        plan = shard_plan(modules, edges, 8)
+        self.assertEqual(plan, shard_plan(modules, edges, 8))
+        self.assertEqual(len(plan), 8)
+        self.assertEqual(set().union(*(set(x) for x in plan)), set(modules) - {"Main"})
+        for lane in plan:
+            self.assertTrue(5 <= len(lane) <= 12)
+            self.assertTrue(all(set(edges[m]) <= set(lane) for m in lane))
+
+    def test_shard_transport_rejects_stale_dependency_and_corruption(self):
+        from nightfall_source_replay import object_identity, restore_shard_object
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / "shard"
+            origin = base / "objects" / "Foo" / "Bar.olean"
+            origin.parent.mkdir(parents=True)
+            origin.write_bytes(b"proof")
+            origin.with_suffix(".olean.private").write_bytes(b"private")
+            dest = Path(tmp) / "target" / "Bar.olean"
+            dest.parent.mkdir()
+            record = {"Foo.Bar": {"source_key": "key", "dependencies": {"Core": "hash"},
+                                  "files": object_identity(origin)}}
+            candidates = [(base, record)]
+            self.assertFalse(restore_shard_object(dest, "Foo.Bar", "stale", {"Core":"hash"}, candidates))
+            self.assertFalse(restore_shard_object(dest, "Foo.Bar", "key", {"Core":"wrong"}, candidates))
+            self.assertFalse(dest.exists())
+            self.assertTrue(restore_shard_object(dest, "Foo.Bar", "key", {"Core":"hash"}, candidates))
+            self.assertEqual(object_identity(dest), record["Foo.Bar"]["files"])
+            origin.write_bytes(b"tampered")
+            with self.assertRaisesRegex(ValueError, "corrupted shard object"):
+                restore_shard_object(dest, "Foo.Bar", "key", {"Core":"hash"}, candidates)
+
 if __name__ == "__main__":
     unittest.main()
