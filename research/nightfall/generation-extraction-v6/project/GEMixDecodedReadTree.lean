@@ -6,7 +6,7 @@ open Finset Nightfall.GEv6 Nightfall.GEv6.OneQuery Nightfall.StructuralInformati
 open Classical
 noncomputable section
 variable {V : Type} [AddCommGroup V] [Module (ZMod 2) V] [Fintype V]
-variable {ι : Type} [Fintype ι] [DecidableEq ι]
+variable {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι]
 
 def evaluateSignTree (x : ι → Bool) : ReadTree ι Bool → ℝ
   | .stop a => a
