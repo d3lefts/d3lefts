@@ -185,8 +185,8 @@ theorem prefix_minimum : Frozen_prefix_minimum := by
   have hopt : optimalLength p = r := hleast.csInf_eq
   rw [hopt]
   refine ⟨hleast, ?_, (hleast.2 ⟨w₀, hw₀, rfl⟩).trans_lt hhi⟩
-  obtain ⟨w, hw, rfl⟩ := hr
-  exact hlo w hw
+  obtain ⟨w, hw, he⟩ := hr
+  exact he ▸ hlo w hw
 
 theorem iid_prefix_rate : Frozen_iid_prefix_rate := by
   intro V _ _ p hp h1
