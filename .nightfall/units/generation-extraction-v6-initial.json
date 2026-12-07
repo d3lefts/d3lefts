@@ -56,7 +56,10 @@
     "GEMixReductionExact",
     "GEObservationDataProcessing",
     "GEBentAffineLower",
-    "GESlowLeakCore"
+    "GESlowLeakCore",
+    "GEBentAdaptiveLower",
+    "GEReachableReadLeak",
+    "GEMixWynerComposition"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1599,6 +1602,17 @@
     "Nightfall.GEv6.OneQuery.posterior_indicator_variance_formula",
     "Nightfall.GEv6.OneQuery.bent_indicator_affine_variance",
     "Nightfall.GEv6.slow_leak_actual_tree_lower",
-    "Nightfall.GEv6.slow_leak_certificate_comparison"
+    "Nightfall.GEv6.slow_leak_certificate_comparison",
+    "Nightfall.GEv6.OneQuery.binary_secret_character_bijective",
+    "Nightfall.GEv6.OneQuery.actual_trace_character_iff",
+    "Nightfall.GEv6.OneQuery.bent_variance_from_paid_rank",
+    "Nightfall.GEv6.OneQuery.bent_actual_adaptive_leaf_variance",
+    "Nightfall.GEv6.gainAtDepth_le_reachable_read_leak",
+    "Nightfall.GEv6.actual_reachable_slow_leak_lower",
+    "Nightfall.GEv6.Mix.compressed_sign_effect_degree",
+    "Nightfall.GEv6.Mix.bounded_clipped_tree_fits",
+    "Nightfall.GEv6.Mix.bounded_clipped_tree_evaluates",
+    "Nightfall.GEv6.Mix.clipped_squared_loss_le",
+    "Nightfall.GEv6.Mix.quadratic_gamma_lower"
   ]
 }

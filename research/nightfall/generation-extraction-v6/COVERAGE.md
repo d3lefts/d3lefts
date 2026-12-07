@@ -548,3 +548,11 @@ The [fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47766
 ### Scoped §4.3 and §7.3 kernel replays
 
 The [affine posterior Fourier and variance endpoints](https://github.com/d3lefts/d3lefts/actions/runs/47767157548/artifacts/16036938579) at `409a4bebc1fa63e2b2a0194458c7d71aed72fc35` and the [literal slow-leak lower bound and final numerical comparison](https://github.com/d3lefts/d3lefts/actions/runs/47767041623/artifacts/16036322218) at `307d28bd0d0bb5a22ba3a5765a0dbe333bfc9a51` passed fresh kernel replay and are integrated unchanged. Neither is a full numbered sign-off; overall coverage remains **36 of 42**.
+
+### Adaptive-path, clipping and leakage receipts
+
+- §4.3: [Fresh kernel replay](https://github.com/d3lefts/d3lefts/actions/runs/47768014056/artifacts/16038115081), source `dd0dcd424c41a13254851c9e173b1b3873938773`. The exact reachable parity transcript is a uniform affine leaf, and its paid path rank gives the printed 15/64 floor for a flat spectrum. Explicit physical Bernstein–Vazirani effect remains.
+- §5.11: [Fresh kernel replay](https://github.com/d3lefts/d3lefts/actions/runs/47767781722/artifacts/16037356713), source `fe1ed9821e7431594b274efbb41a7e8687f0bb79`. The actual sign effects have degree two; bounded clipped tree conversion and a polynomial scheduler-constant bound passed. Final budget and law composition remain.
+- §7.3: [Fresh kernel replay](https://github.com/d3lefts/d3lefts/actions/runs/47767884028/artifacts/16036914289), source `72fe4e6c5037103e10b929f3bb3a86d4abfa1982`. The actual positive-mass reachable-history cap transports to each paid-depth information term, giving the exact slow-leak lower bound. The certificate-side rule remains.
+
+These scoped receipts do not change the overall count: **36 of 42**.
