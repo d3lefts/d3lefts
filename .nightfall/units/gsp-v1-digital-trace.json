@@ -1,0 +1,15 @@
+{
+  "id": "gsp-v1-digital-trace",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPDigitalClosedExecution"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Digital.minimumCode_injective",
+    "Nightfall.GSP.Digital.compile_graph_transition",
+    "Nightfall.GSP.Digital.compile_local_io",
+    "Nightfall.GSP.Digital.encoded_feedback_trace",
+    "Nightfall.GSP.Digital.graph_local_digital_trace",
+    "Nightfall.GSP.Digital.combined_minimum_codes"
+  ]
+}
