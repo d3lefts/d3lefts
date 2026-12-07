@@ -9,7 +9,7 @@ noncomputable section
 
 /-- The four actual local registers, not a refinement of the hidden
 vector into separate owners. -/
-def ActBlocks (n : ℕ) : Option (Fin 3) → Type
+abbrev ActBlocks (n : ℕ) : Option (Fin 3) → Type
   | none => Fin n → F
   | some _ => F
 
@@ -126,7 +126,8 @@ theorem rRow_moves (n : ℕ) (x y : Plant (ActBlocks n))
 theorem bRow_moves (n : ℕ) (x y : Plant (ActBlocks n))
     (h : bRow n x=bRow n y) (hm : ∃ i,∀ j,j≠i→x j=y j) : x=y := by
   have hr : rRow n x=rRow n y := by
-    exact Prod.ext (congrArg Prod.fst h) (congrArg (fun z=>z.2.1) h)
+    exact Prod.ext (congrArg (fun z : F×F×(Fin n→F)=>z.1) h)
+      (congrArg (fun z : F×F×(Fin n→F)=>z.2.1) h)
   have he := rRow_moves n x y hr hm
   funext i
   cases i with
@@ -165,7 +166,9 @@ theorem restricted_wyner_82 (n : ℕ) :
   rw [uniform_linear_image _ (rRow_surj n),uniform_entropy] at h
   have hcard : Fintype.card (F×F)=2^2 := by decide
   rw [hcard,Nat.cast_pow,Real.log_pow] at h
-  simpa [Fintype.sum_option,Fin.sum_univ_three] using h
+  simp [Fintype.sum_option,Fin.sum_univ_three] at h
+  change conditionalWyner (rRow n) (uniform (Plant (ActBlocks n)))=_
+  linarith
 
 theorem broken_wyner_82 (n : ℕ) :
     conditionalWyner (fun x=>brokenLabel (actPack n x))
@@ -187,7 +190,9 @@ theorem broken_wyner_82 (n : ℕ) :
     simp [F,pow_add,Nat.mul_comm,Nat.mul_left_comm,Nat.mul_assoc] <;> ring
   rw [hc,Nat.cast_pow,Real.log_pow] at h
   have h0 : Fintype.card (ActBlocks n none)=2^n := by simp [ActBlocks,F]
-  have hs (i : Fin 3) : Fintype.card (ActBlocks n (some i))=2 := by decide
+  have hs (i : Fin 3) : Fintype.card (ActBlocks n (some i))=2 := by
+    change Fintype.card F=2
+    decide
   rw [Fintype.sum_option,h0,Nat.cast_pow,Real.log_pow] at h
   simp_rw [hs] at h
   simp at h
