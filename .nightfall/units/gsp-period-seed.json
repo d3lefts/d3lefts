@@ -1,0 +1,17 @@
+{
+  "id": "gsp-period-seed",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPRecurrentPeriod",
+    "GSPFinitePolicy"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Examples.cancelNil_four",
+    "Nightfall.GSP.Examples.cancel_period_bound",
+    "Nightfall.GSP.Activation.arbitrary_seed_finite_table"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
