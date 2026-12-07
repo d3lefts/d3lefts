@@ -162,12 +162,14 @@ def pathWord : {i : I}→ CouplingPath C M i→ List (Sum A I)
   | _, .obs _ _ _ => []
   | _, .edge a _ j p => .inr j :: .inl a :: pathWord p
 
+omit [∀ i,FiniteDimensional K (X i)] in
 theorem path_word_length {i : I} (p : CouplingPath C M i) :
     (pathWord p).length=2*pathLength p := by
   induction p with
   | obs => rfl
   | edge a i j p ih => simp [pathWord,pathLength,ih]; omega
 
+omit [∀ i,FiniteDimensional K (X i)] in
 theorem path_executable {i : I} (p : CouplingPath C M i) :
     ∃ (l : I) (g : X l→ₗ[K] K),g∈C l ∧
       (g.comp (readBlock l)).comp (wordLinear (isolatedModes M) (pathWord p))=

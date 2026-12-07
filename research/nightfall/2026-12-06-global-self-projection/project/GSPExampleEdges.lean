@@ -60,10 +60,12 @@ theorem cancellation_exact_edge_width (e : CancelEdge J) {W L : Type} [Fintype W
     cases e <;> simpa [cancel_edge_target] using he
   · exact h
 
+omit [Fintype V] in
 theorem star_edge_attainment (e : Bool×J) :
     ∃ send recv : V→V, ∀ v,recv (send v)=starEdgeTarget e v :=
   ⟨id,starEdgeTarget e,fun _=>rfl⟩
 
+omit [Fintype V] in
 theorem cancellation_edge_attainment (e : CancelEdge J) :
     ∃ send recv : V→V, ∀ v,recv (send v)=cancelEdgeTarget e v :=
   ⟨id,cancelEdgeTarget e,fun _=>rfl⟩
