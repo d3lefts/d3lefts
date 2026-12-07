@@ -1,0 +1,16 @@
+{
+  "id": "gsp-isolation-witness",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPIsolationWitness"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Isolation.pathSpan_complete",
+    "Nightfall.GSP.Isolation.path_witness",
+    "Nightfall.GSP.Isolation.strong_basis_isolation"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
