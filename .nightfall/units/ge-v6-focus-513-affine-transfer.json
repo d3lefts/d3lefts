@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-513-affine-transfer",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEQuadraticQueryTransfer"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.QuadraticTransfer.map_stops_fits",
+    "Nightfall.GEv6.QuadraticTransfer.clipped_affine_inverse_mse",
+    "Nightfall.GEv6.QuadraticTransfer.quadratic_coset_rescaled_budget"
+  ]
+}
