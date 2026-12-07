@@ -37,9 +37,21 @@ theorem distance_shell_succ_card (L k : ℕ) (i : Fin 3) (x : Sites L) :
     have hr : ((j,y) : Fin 3 × Sites L) ∈ A ∪ B ↔
         (j=i ∧ tensorSiteDistance L x y = k+1) ∨
         (j≠i ∧ tensorSiteDistance L x y = k) := by
-      simp only [Finset.mem_union,A,B,E,Finset.mem_product,Finset.mem_singleton,
-        Finset.mem_erase,Finset.mem_univ,true_and,and_true,distanceShell,
-        Finset.mem_filter,Prod.fst,Prod.snd]
+      have hA : ((j,y) : Fin 3 × Sites L) ∈ A ↔
+          j ∈ ({i} : Finset (Fin 3)) ∧ y ∈ distanceShell L x (k+1) :=
+        Finset.mem_product
+      have hB : ((j,y) : Fin 3 × Sites L) ∈ B ↔
+          j ∈ E ∧ y ∈ distanceShell L x k :=
+        Finset.mem_product
+      have hAu : ((j,y) : Fin 3 × Sites L) ∈ A ↔
+          j=i ∧ tensorSiteDistance L x y = k+1 := by
+        exact hA.trans (and_congr Finset.mem_singleton
+          (by simp only [distanceShell,Finset.mem_filter,Finset.mem_univ,true_and]))
+      have hBu : ((j,y) : Fin 3 × Sites L) ∈ B ↔
+          j≠i ∧ tensorSiteDistance L x y = k := by
+        exact hB.trans (and_congr (by simp [E])
+          (by simp only [distanceShell,Finset.mem_filter,Finset.mem_univ,true_and]))
+      exact Finset.mem_union.trans (or_congr hAu hBu)
     change ((if i=j then 0 else 1) + tensorSiteDistance L x y = k+1) ↔
       ((j,y) : Fin 3 × Sites L) ∈ A ∪ B
     rw [hr]
