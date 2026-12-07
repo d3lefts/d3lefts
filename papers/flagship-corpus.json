@@ -92,10 +92,10 @@
       "title": "Exact Forcing Thresholds for Consecutive Four- and Five-Shuffles in Permutations (subtitle truncated in recording)",
       "type": "preprint",
       "date": "2026-12-01",
-      "url": null,
+      "url": "https://zenodo.org/records/24699759",
       "anchor": "research/nightfall/2026-11-four-shuffle/README.md",
       "role": "Finite obstruction graphs and multiscale forcing",
-      "source_scope": "Anchor only; archived manuscript version and exact theorem coverage require reconciliation."
+      "source_scope": "Published v2.4: manuscript-wide mathematical coverage carried forward from the v2.1 Lean archive (104 declarations, 29 obligations); no new v2.4 replay. Coverage: .nightfall/coverage/shuffle-v2-4.json."
     },
     {
       "id": "tensor",
