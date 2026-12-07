@@ -4,7 +4,7 @@ namespace Nightfall.GEv6.Mix
 open Finset Nightfall.GEv6 Nightfall.GEv6.OneQuery
 open Classical
 noncomputable section
-variable {ι : Type} [Fintype ι] [DecidableEq ι]
+variable {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι]
 
 theorem full_sign_readout_admits_cost (law : (ι → Bool) → ℝ) (η : ℝ)
     (hη : 0 ≤ η) : oneQuerySignRiskAt law η (Fintype.card ι) := by
@@ -40,7 +40,7 @@ theorem exactSignCost1_minimal (law : (ι → Bool) → ℝ) (η : ℝ) (hη : 0
   exact Nat.find_min' ⟨Fintype.card ι, full_sign_readout_admits_cost law η hη⟩ hq
 
 variable {V W : Type} [AddCommGroup V] [Module (ZMod 2) V] [Fintype V]
-  [Nonempty ι] [Fintype W]
+  [Fintype W]
 
 theorem actual_coset_sign_reduction_minimal (ℓ : ι → V) (pw : ι → ℝ)
     (hpw : ∀ a, 0 ≤ pw a) (hpw1 : ∑ a, pw a = 1)
