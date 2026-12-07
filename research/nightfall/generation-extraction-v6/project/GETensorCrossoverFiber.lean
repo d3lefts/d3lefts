@@ -68,13 +68,14 @@ theorem crossover_fiber_iff (L : ℕ) (i j k a b : Fin 3) (x y z u v : Sites L)
       exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr rfl))))
   · intro h
     rcases h with h|h|h|h|h|h
-    · rw [h]
-    · rw [h,pair_vector_swap]
-    · rw [h]; exact hk₁
-    · rw [h]
-      exact hk₁.trans (pair_vector_swap (L+1) (k,y) (i,z))
-    · rw [h]; exact hk₂
-    · rw [h]
-      exact hk₂.trans (pair_vector_swap (L+1) (k,x) (j,z))
+    · exact congrArg (pairVector (L+1)) h.symm
+    · exact (pair_vector_swap (L+1) (j,y) (i,x)).trans
+        (congrArg (pairVector (L+1)) h.symm)
+    · exact hk₁.trans (congrArg (pairVector (L+1)) h.symm)
+    · exact (hk₁.trans (pair_vector_swap (L+1) (k,y) (i,z))).trans
+        (congrArg (pairVector (L+1)) h.symm)
+    · exact hk₂.trans (congrArg (pairVector (L+1)) h.symm)
+    · exact (hk₂.trans (pair_vector_swap (L+1) (k,x) (j,z))).trans
+        (congrArg (pairVector (L+1)) h.symm)
 
 end Nightfall.GEv6.TensorAxis
