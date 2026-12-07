@@ -11,7 +11,7 @@ import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 
-from nightfall_source_replay import local_imports, resolve_dependencies, repository_source_roots
+from nightfall_source_replay import local_imports, resolve_dependencies, repository_source_roots, verify_statement_sources
 from nightfall_dev_cache import module_key, restore, store
 
 def main():
@@ -37,6 +37,7 @@ def main():
             raise ValueError("compiler or Mathlib differs from pinned environment")
         pin = hashlib.sha256(lock_bytes + version.encode() + mathlib.encode()).hexdigest()
         modules, sources, _, edges = resolve_dependencies(project, unit["modules"], repository_source_roots(root), external)
+        verify_statement_sources(unit, {m: sources[m].read_bytes() for m in modules}, edges)
     else:
         sources = {".".join(f.relative_to(project).with_suffix("").parts): f for f in sorted(project.rglob("*.lean"))}
         modules = list(sources)

@@ -28,6 +28,7 @@ def snapshot(contract, pin):
         "directory": unit["directory"],
         "statement_module": unit["statement_module"],
         "statement_sha256": unit["statement_sha256"],
+        "statement_sources": unit.get("statement_sources"),
         "claims": {
             o["id"]: {"location": o["location"],
                       "types": {n: types[n] for n in o["declarations"]}}

@@ -10,7 +10,7 @@ from pathlib import Path
 
 from nightfall_endpoint_plan import select, select_with_context
 from nightfall_repair_contract import snapshot, verify_repair
-from nightfall_source_replay import require_committed_bytes
+from nightfall_source_replay import require_committed_bytes, verify_statement_sources
 from test_nightfall_endpoint_plan import contract
 
 
@@ -40,6 +40,20 @@ class RepairAndReceiptTests(unittest.TestCase):
                 verify_repair(snapshot(before, b"pin"), snapshot(after, b"pin"))
         with self.assertRaisesRegex(ValueError, "compiler_lock_sha256"):
             verify_repair(snapshot(before, b"pin"), snapshot(before, b"new pin"))
+
+    def test_imported_model_cannot_drift_under_unchanged_statement(self):
+        unit = contract()["replay_units"][0]
+        bytes_by_module = {"Statements": b"import Model", "Model": b"def model := 1",
+                           "Proof": b"old proof"}
+        edges = {"Statements": ["Model"], "Model": ["Mathlib"], "Proof": ["Statements"]}
+        unit["statement_sha256"] = hashlib.sha256(bytes_by_module["Statements"]).hexdigest()
+        unit["statement_sources"] = verify_statement_sources(unit, bytes_by_module, edges)
+        self.assertEqual(set(unit["statement_sources"]), {"Statements", "Model"})
+        bytes_by_module["Proof"] = b"new proof"
+        verify_statement_sources(unit, bytes_by_module, edges)
+        bytes_by_module["Model"] = b"def model := 2"
+        with self.assertRaisesRegex(ValueError, "imports changed: Model"):
+            verify_statement_sources(unit, bytes_by_module, edges)
 
     def test_source_bytes_at_advertised_commit(self):
         with tempfile.TemporaryDirectory() as d:

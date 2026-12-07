@@ -171,6 +171,32 @@ def require_committed_bytes(root, head, inputs):
             raise ValueError("source replay input differs from the committed bytes: " + path)
 
 
+def verify_statement_sources(unit, sources, edges):
+    """Freeze the definitions imported by the statement, not just its text."""
+    if "statement_types" not in unit:
+        return None
+    module = unit["statement_module"]
+    if module not in sources:
+        raise ValueError("Main must import the frozen statement module")
+    reachable = set()
+    stack = [module]
+    while stack:
+        name = stack.pop()
+        if name in reachable or name not in sources:
+            continue
+        reachable.add(name)
+        stack.extend(edges[name])
+    actual = {name: hashlib.sha256(sources[name]).hexdigest() for name in sorted(reachable)}
+    if actual[module] != unit["statement_sha256"]:
+        raise ValueError("frozen statement source hash mismatch; obtain author review before changing it")
+    if "statement_sources" in unit and actual != unit["statement_sources"]:
+        expected = unit["statement_sources"]
+        changed = sorted(name for name in actual.keys() | expected.keys()
+                         if actual.get(name) != expected.get(name))
+        raise ValueError("frozen statement model imports changed: " + ", ".join(changed))
+    return actual
+
+
 def replay(unit, evidence, workspace, root, selection=None):
     validate({"schema": "nightfall-e2e/v1", "manuscript": "source replay", "units": [unit]})
     if "modules" not in unit:
@@ -252,13 +278,9 @@ def replay(unit, evidence, workspace, root, selection=None):
         print("PASS: import preflight; " + str(len(modules)) + " source modules, " +
               str(len(objects)) + " pinned external imports", flush=True)
         (evidence / "module-order.json").write_text(json.dumps(modules, indent=2) + "\n")
-        if "statement_types" in unit:
-            sm = unit["statement_module"]
-            if sm not in modules:
-                raise ValueError("Main must import the frozen statement module")
-            frozen = source_bytes[sm]
-            if hashlib.sha256(frozen).hexdigest() != unit["statement_sha256"]:
-                raise ValueError("frozen statement source hash mismatch; obtain author review before changing it")
+        statement_sources = verify_statement_sources(unit, source_bytes, edges)
+        if statement_sources is not None:
+            (evidence / "statement-sources.json").write_bytes(canonical_bytes(statement_sources) + b"\n")
         for module in modules:
             rel = Path(*module.split("."))
             source = src / rel.with_suffix(".lean")
@@ -293,6 +315,8 @@ def replay(unit, evidence, workspace, root, selection=None):
                 "source_closure_sha256": hashlib.sha256(canonical_bytes(closure)).hexdigest(),
                 "declarations": sorted(unit["declarations"]),
                 "statement_identity": statement_identity(unit) if "statement_types" in unit else None,
+                "statement_sources": statement_sources,
+                "statement_model_locked": "statement_sources" in unit,
                 "manuscript_boundary": context.get("manuscript_boundary"),
                 "obligations": context.get("obligations"),
                 "manuscript_semantic_signoff": False,
