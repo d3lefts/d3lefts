@@ -48,16 +48,20 @@ theorem tensor_pair_mixed_head_unique (L : ℕ) (i j a b : Fin 3) (x y u v : Sit
     exact hd ((tensor_pair_sum_pure_iff_distance_one L x y hxy).1 ⟨r,hr⟩)
   have ea := hp a (Or.inl rfl)
   have eb := hp b (Or.inr rfl)
-  rcases ea with rfl | rfl <;> rcases eb with rfl | rfl
-  · exact False.elim (hab rfl)
-  · have hx := congrArg (headProbe L j) he
+  rcases ea with ea | ea <;> rcases eb with eb | eb
+  · exact False.elim (hab (ea.trans eb.symm))
+  · subst a
+    subst b
+    have hx := congrArg (headProbe L j) he
     have hy := congrArg (headProbe L i) he
     simp only [two_heads_probe,if_neg hij.symm,if_neg hij,if_pos rfl,add_zero,zero_add] at hx hy
     exact Or.inl ⟨rfl,tensor_coefficient_injective L hx,rfl,tensor_coefficient_injective L hy⟩
-  · have hx := congrArg (headProbe L j) he
+  · subst a
+    subst b
+    have hx := congrArg (headProbe L j) he
     have hy := congrArg (headProbe L i) he
     simp only [two_heads_probe,if_neg hij.symm,if_neg hij,if_pos rfl,add_zero,zero_add] at hx hy
     exact Or.inr ⟨rfl,tensor_coefficient_injective L hx,rfl,tensor_coefficient_injective L hy⟩
-  · exact False.elim (hab rfl)
+  · exact False.elim (hab (ea.trans eb.symm))
 
 end Nightfall.GEv6.TensorAxis
