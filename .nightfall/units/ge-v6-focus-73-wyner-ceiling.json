@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-wyner-ceiling",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakWynerCeiling"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.slow_leak_literal_wyner_depth"
+  ]
+}
