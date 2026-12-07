@@ -6,7 +6,7 @@ Checker PDF SHA256: 9ff9d65ee1f698c90bfcb8402c96f533f2ccc18e29df8ffa898ccf4b057a
 Base main commit: dc69025e9ae512a9524194c2177c3a52cbd9df14
 Compiler: unchanged repository lock v4.36.0-rc2; Mathlib 9d581dfff2e41de989072ea63abf3daf69311520.
 
-Status: 34 of 42 numbered results match certified Lean statements. A historical aggregate checkpoint passed; the complete manuscript and its final aggregate source-only replay remain open. Count manuscript results separately from helper declarations; no additional axioms, admitted proofs, or native-decide trust extensions.
+Status: 35 of 42 numbered results match certified Lean statements. A historical aggregate checkpoint passed; the complete manuscript and its final aggregate source-only replay remain open. Count manuscript results separately from helper declarations; no additional axioms, admitted proofs, or native-decide trust extensions.
 
 | v6 result | Existing dependency or new work | Remaining gate |
 |---|---|---|
@@ -536,3 +536,7 @@ The [fresh source-only receipt](https://github.com/d3lefts/d3lefts/actions/runs/
 ### §7.2 actual within-component drift
 
 The [fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47754795802/artifacts/16032701818) at `2fcccc2b6d66ed74d92a625b9a117ac6b2c8bc8c` replays the actual common-label and within-label changes under the same read. It needs normalization only for active latent rows, so zero-weight rows in literal Bayesian histories are allowed. The exact source is integrated; the DSBS sandwich and other §7.2 clauses still need closure. **34/42 exact sign-offs**.
+
+### §5.9 exact transcript independence and scoped §5.10 and §7.2 results
+
+The [fresh §5.9 kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47766415903/artifacts/16036572459) at `cb835f7abe60fb0cbf8011e523aa80c882658ac9` certifies six endpoints with only standard axioms. The actual paid scheduler returns independent original labels, and the stage-one transcript is uniform given each piece; the joint mass is its uniform mass times the original piece prior. **35 of 42** exact manuscript sign-offs. Also integrated unchanged [physical decoded read-tree source](https://github.com/d3lefts/d3lefts/actions/runs/47766108272/artifacts/16035973502) at `360136cce949f9ead2b5e030054fc52e594c1fc0` and the [DSBS first-bit witness](https://github.com/d3lefts/d3lefts/actions/runs/47766413333/artifacts/16036272442) at `aa69aabf77e6a7bcdf6af886e82f3cdba97d3b57`; these are scoped results, not the full §§5.10 or 7.2.

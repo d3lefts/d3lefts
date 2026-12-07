@@ -48,7 +48,11 @@
     "GETranscriptExactLedger",
     "GECommonReadEntropy",
     "GECommonReadBayes",
-    "GEComponentReadDrift"
+    "GEComponentReadDrift",
+    "GEMixUniformReads",
+    "GEMixIndependentScheduler",
+    "GEMixDecodedReadTree",
+    "GEDSBSEndpoint"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1564,6 +1568,22 @@
     "Nightfall.GEv6.commonReadJoint_conditional_snd",
     "Nightfall.GEv6.commonReadJoint_conditional_fst",
     "Nightfall.GEv6.actual_common_read_entropy_drift",
-    "Nightfall.GEv6.actual_within_component_read_drift"
+    "Nightfall.GEv6.actual_within_component_read_drift",
+    "Nightfall.GEv6.Mix.character_mean_delta",
+    "Nightfall.GEv6.Mix.uniform_piece_read",
+    "Nightfall.GEv6.Mix.stage1_read_independent",
+    "Nightfall.GEv6.Mix.stage1_with_independent_labels",
+    "Nightfall.GEv6.Mix.independent_labels_have_nonzero_sum",
+    "Nightfall.GEv6.Mix.stage1_actual_transcript_law",
+    "Nightfall.GEv6.Mix.compile_decoded_fits",
+    "Nightfall.GEv6.Mix.decoded_branch_actual",
+    "Nightfall.GEv6.Mix.compile_decoded_evaluates",
+    "Nightfall.GEv6.Mix.collect_stage_one_fits",
+    "Nightfall.GEv6.Mix.collect_stage_one_evaluates",
+    "Nightfall.GEv6.Mix.composed_decoded_tree",
+    "Nightfall.GEv6.dsbs_row_total",
+    "Nightfall.GEv6.dsbs_block_information",
+    "Nightfall.GEv6.dsbs_block_information_positive",
+    "Nightfall.GEv6.dsbs_first_bit_generator"
   ]
 }
