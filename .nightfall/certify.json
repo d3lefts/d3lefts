@@ -1,4 +1,4 @@
 {
-  "unit": ".nightfall/units/gsp-v1-physical-cptp.json",
+  "unit": ".nightfall/units/gsp-v1-matrix-density-transport.json",
   "mode": "receipt"
 }

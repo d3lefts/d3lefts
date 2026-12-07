@@ -1,0 +1,12 @@
+{
+  "id": "gsp-v1-matrix-density-transport",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPPhysicalDensityTransport"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Manuscript.MatrixBridge.quadratic_ensemble_matrix",
+    "Nightfall.GSP.Manuscript.MatrixBridge.same_density_of_ensemble_matrix",
+    "Nightfall.GSP.Manuscript.MatrixBridge.channel_ensemble_matrix"
+  ]
+}
