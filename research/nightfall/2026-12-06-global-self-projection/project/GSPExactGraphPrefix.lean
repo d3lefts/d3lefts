@@ -45,7 +45,6 @@ theorem strong_graph_prefix_attainment
       exact ih _
   refine ⟨hd,recv,obs,?_⟩
   intro w x t
-  dsimp only
   rw [heq,hrun]
   refine ⟨rfl,?_⟩
   funext i
@@ -81,7 +80,6 @@ theorem weak_graph_prefix_attainment
     exact hn a i z
   refine ⟨(weak_basis_attainment_65 C M off).1,recv,obs,?_⟩
   intro w x t
-  dsimp only
   rw [heq]
   funext i
   exact (ho i _).trans (congrFun (weak_linear_realization C M off r hr (w.take t) x) i)
