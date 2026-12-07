@@ -141,7 +141,7 @@ theorem quadratic_wyner_polynomial_budget (ν : (ι → Bool) → ℝ)
     rw [add_mul,add_div]
     have hm2 := mul_le_mul_of_nonneg_left hm (show 0 ≤ (2:ℝ) by norm_num)
     rw [mul_one, ← mul_div_assoc] at hm2
-    exact add_le_add_left hm2 _
+    gcongr
 
 end
 end Nightfall.GEv6.Mix
