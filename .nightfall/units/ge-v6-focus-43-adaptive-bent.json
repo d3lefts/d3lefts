@@ -1,0 +1,13 @@
+{
+  "id": "ge-v6-focus-43-adaptive-bent",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEBentAdaptiveLower"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.OneQuery.binary_secret_character_bijective",
+    "Nightfall.GEv6.OneQuery.actual_trace_character_iff",
+    "Nightfall.GEv6.OneQuery.bent_variance_from_paid_rank",
+    "Nightfall.GEv6.OneQuery.bent_actual_adaptive_leaf_variance"
+  ]
+}
