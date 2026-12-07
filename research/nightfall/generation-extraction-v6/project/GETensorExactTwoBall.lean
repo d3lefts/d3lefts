@@ -95,8 +95,8 @@ theorem two_ball_card_split (L : ℕ) :
         (rank_ball_two_iff_three_strata L f).2 (Or.inr (Or.inr h))⟩)
       (fun f h => ((rank_ball_two_iff_three_strata L f).1 h.2).resolve_left h.1)
       (fun f ⟨x,hx⟩ h => rank_two_exact_nonpure L f h x hx)
-  let e₀ : {f // zero f} ≃ PUnit :=
-    { toFun := fun _ => PUnit.unit
+  let e₀ : {f // zero f} ≃ Unit :=
+    { toFun := fun _ => ()
       invFun := fun _ => ⟨0,rfl⟩
       left_inv := by
         rintro ⟨x,h⟩
