@@ -80,13 +80,21 @@ theorem controlled_classical_local (D : Designated C M) (i : I)
     (Function.update (context s) i 0)
   apply actual_kernel_access weight hw hw1 E hU enc he he1 g ε hq hε
   intro j
-  have h := herr (pick j)
-  simp only [designated_local_output C M off D i,←hE] at h
-  have eq (s : S) (x : X i) (l : L) :
-      E x j = g s j l ↔ E x j + D.output C M off (pick j)
-        (Function.update (context s) i 0)=guess s (pick j) l := by
-    exact eq_sub_iff_add_eq
-  simpa only [eq] using h
+  refine le_trans (le_of_eq ?_) (herr (pick j))
+  apply Finset.sum_congr rfl
+  intro s _
+  congr 1
+  congr 1
+  apply Finset.sum_congr rfl
+  intro x _
+  apply Finset.sum_congr rfl
+  intro l _
+  apply if_congr
+  · change E x j=guess s (pick j) l-D.output C M off (pick j)
+      (Function.update (context s) i 0) ↔ _
+    rw [eq_sub_iff_add_eq, designated_local_output C M off D i,←hE]
+  · intro _; rfl
+  · intro _; rfl
 
 /-- Centralized classical encoder with the same basis and raw outputs. -/
 theorem controlled_classical_central (D : Designated C M)
@@ -105,11 +113,20 @@ theorem controlled_classical_central (D : Designated C M)
   let g := fun s j l => guess s j l-D.output C M off j 0
   apply actual_kernel_access weight hw hw1 E hU enc he he1 g ε hq hε
   intro j
-  have h := herr j
-  simp only [designated_central_output C M off D,←hE] at h
-  have eq (s : S) (x : Plant X) (l : L) :
-      E x j=g s j l ↔ E x j+D.output C M off j 0=guess s j l := eq_sub_iff_add_eq
-  simpa only [eq] using h
+  refine le_trans (le_of_eq ?_) (herr j)
+  apply Finset.sum_congr rfl
+  intro s _
+  congr 1
+  congr 1
+  apply Finset.sum_congr rfl
+  intro x _
+  apply Finset.sum_congr rfl
+  intro l _
+  apply if_congr
+  · change E x j=guess s j l-D.output C M off j 0 ↔ _
+    rw [eq_sub_iff_add_eq, designated_central_output C M off D,←hE]
+  · intro _; rfl
+  · intro _; rfl
 
 /-- Product quantum initialization with a genuine history-producing
 CPTP channel and a designated experiment output measurement. No
@@ -137,7 +154,14 @@ theorem controlled_quantum_local (D : Designated C M) (i : I)
     (fun j=>T (pick j)) (fun j=>hT (pick j)) (fun j=>E (pick j))
     (fun s j=>D.output C M off (pick j) (Function.update (context s) i 0)) ε hε
   intro j
-  simpa only [designated_local_output C M off D i,←hread] using herr (pick j)
+  refine le_trans (le_of_eq ?_) (herr (pick j))
+  congr 1
+  apply Finset.sum_congr rfl
+  intro x _
+  congr 1
+  apply Finset.sum_congr rfl
+  intro s _
+  rw [designated_local_output C M off D i,←hread]
 
 /-- Centralized quantum encoder and arbitrary post-initialization
 history-producing channel and output measurement. -/
