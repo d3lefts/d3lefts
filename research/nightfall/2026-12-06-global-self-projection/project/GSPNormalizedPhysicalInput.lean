@@ -12,6 +12,7 @@ variable {U V : Type} [Fintype U] [DecidableEq U] [Fintype V] [DecidableEq V]
 
 theorem trace_outer (v : EuclideanSpace ℂ U) :
     (outer v).trace = (‖v‖ ^ 2 : ℝ) := by
+  push_cast
   rw [← inner_self_eq_norm_sq_to_K (𝕜 := ℂ) v]
   simp [outer,Matrix.trace,EuclideanSpace.inner_eq_star_dotProduct,dotProduct,mul_comm]
 
