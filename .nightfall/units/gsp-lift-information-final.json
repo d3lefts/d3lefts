@@ -1,0 +1,11 @@
+{
+  "id": "gsp-lift-information-final",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPFinalLiftInformation"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Manuscript.lifted_wyner_53",
+    "Nightfall.GSP.Manuscript.lifted_symbol_costs"
+  ]
+}
