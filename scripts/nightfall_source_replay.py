@@ -211,6 +211,30 @@ def replay_workers():
     return min(configured, count)
 
 
+def critical_path_ranks(modules, edges, costs=None):
+    """Longest downstream weighted path, with deterministic cycle detection."""
+    local = set(modules)
+    deps = {m: set(edges[m]) & local for m in modules}
+    children = {m: [] for m in modules}
+    for m, ds in deps.items():
+        for d in ds:
+            children[d].append(m)
+    ready = [m for m in modules if not children[m]]
+    ranks = {}
+    remaining = {m: len(children[m]) for m in modules}
+    while ready:
+        m = ready.pop()
+        cost = (costs or {}).get(m, 1)
+        ranks[m] = cost + max((ranks[c] for c in children[m]), default=0)
+        for d in deps[m]:
+            remaining[d] -= 1
+            if remaining[d] == 0:
+                ready.append(d)
+    if len(ranks) != len(modules):
+        raise ValueError("dependency cycle")
+    return ranks
+
+
 def schedule_modules(modules, edges, execute, workers):
     """Run each module exactly once, only after every local dependency passed.
 
@@ -227,14 +251,17 @@ def schedule_modules(modules, edges, execute, workers):
     for m, deps in pending.items():
         for d in deps:
             children[d].append(m)
-    ready = [m for m in modules if not pending[m]]
+    # Rank by longest downstream chain; prefer critical prerequisites over
+    # equally ready but shorter branches. A cycle is rejected before execution.
+    ranks = critical_path_ranks(modules, edges)
+    ready = [(-ranks[m], m) for m in modules if not pending[m]]
     heapq.heapify(ready)
     active = {}
     results = {}
     with ThreadPoolExecutor(max_workers=workers) as pool:
         while ready or active:
             while ready and len(active) < workers:
-                m = heapq.heappop(ready)
+                _, m = heapq.heappop(ready)
                 active[pool.submit(execute, m)] = m
             done, _ = wait(active, return_when=FIRST_COMPLETED)
             # Inspect all completed tasks for errors before unlocking children.
@@ -244,7 +271,7 @@ def schedule_modules(modules, edges, execute, workers):
                 for child in children[m]:
                     pending[child].remove(m)
                     if not pending[child]:
-                        heapq.heappush(ready, child)
+                        heapq.heappush(ready, (-ranks[child], child))
     if set(results) != local:
         raise ValueError("dependency scheduler did not close all modules (cycle)")
     return results
