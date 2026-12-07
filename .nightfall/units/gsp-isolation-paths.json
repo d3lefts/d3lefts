@@ -1,0 +1,16 @@
+{
+  "id": "gsp-isolation-paths",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPIsolationPaths"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Predictive.bounded_paths_complete",
+    "Nightfall.GSP.Predictive.path_word_length",
+    "Nightfall.GSP.Predictive.path_executable"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
