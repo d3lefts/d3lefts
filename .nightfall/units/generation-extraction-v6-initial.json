@@ -43,7 +43,9 @@
     "GEActualInvariantSimulator",
     "GEEndpoint91Proof",
     "GETranscriptResidualJoin",
-    "GEInvariantSimulatorIdentity"
+    "GEInvariantSimulatorIdentity",
+    "GEInvariantSimulatorPaid",
+    "GETranscriptExactLedger"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1541,6 +1543,14 @@
     "Nightfall.GEv6.Mix.identity_law_invariant",
     "Nightfall.GEv6.Mix.identity_coset_set",
     "Nightfall.GEv6.Mix.identity_coset_law",
-    "Nightfall.GEv6.Mix.identity_coset_entropy"
+    "Nightfall.GEv6.Mix.identity_coset_entropy",
+    "Nightfall.GEv6.Mix.invariant_source_simulator_tight",
+    "Nightfall.GEv6.Mix.paid_invariant_read_count",
+    "Nightfall.GEv6.Mix.paid_invariant_estimate_congr",
+    "Nightfall.GEv6.Mix.invariant_source_simulator_paid",
+    "Nightfall.GEv6.stopped_transcript_mass",
+    "Nightfall.GEv6.stopped_transcript_information",
+    "Nightfall.GEv6.terminal_source_residual_eq_recursion",
+    "Nightfall.GEv6.exact_literal_paid_read_ledger"
   ]
 }

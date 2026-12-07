@@ -2,7 +2,7 @@
   "schema": "nightfall-endpoint-intake/v1",
   "manuscript": "Generation and Extraction v6",
   "manuscript_sha256": "30ea043156c51b8650622a23c8083153676df840b38455413c83bc55482417c2",
-  "source": "cert/generation-extraction-v6: MANUSCRIPT_PROOF_INDEX.md and COVERAGE.md; 33/42 exact matches with fresh scoped receipts.",
+  "source": "cert/generation-extraction-v6: MANUSCRIPT_PROOF_INDEX.md and COVERAGE.md; 34/42 exact matches with fresh scoped proof receipts.",
   "note": "Dependency edges are work-planning judgments from the proof index, not formal Lean imports. Reported matches are ledger-derived, not independently recertified. The exact frozen proposition types and terminal map remain to be authored/reviewed.",
   "obligations": [
     {
@@ -111,8 +111,8 @@
       "label": "cor:symmetry",
       "source_page": 21,
       "proof_provenance": "Explicit proof",
-      "source_lead": "Partial: [free identity-sector padding](https://github.com/d3lefts/d3lefts/actions/runs/47708401459/artifacts/16012179959) preserves source invariance, code dimension and quotient entropy. Open: exact paid-coordinate receipt and statement review.",
-      "state": "open",
+      "source_lead": "Exact match. [Source-only receipt](https://github.com/d3lefts/d3lefts/actions/runs/47716658538/artifacts/16016585730) verifies the invariant-law MSE bound, original-coordinate observation dependence and exact minimum of dimension and log₂(N+1)/(2η), with the identity sector at no paid read and the literal coset entropy charge.",
+      "state": "reported-match",
       "depends_on": [
         "5.6"
       ]
@@ -227,7 +227,7 @@
       "label": "thm:onepot",
       "source_page": 34,
       "proof_provenance": "Explicit proof",
-      "source_lead": "Partial: [literal residual across a paid read](https://github.com/d3lefts/d3lefts/actions/runs/47708239455/artifacts/16012600664) composes the posterior and factors the expectation over dependent transcripts. Open: tree induction, component drift, DSBS sandwich and remaining clauses.",
+      "source_lead": "Partial: [exact literal paid-read ledger](https://github.com/d3lefts/d3lefts/actions/runs/47716803959/artifacts/16016652135) closes the terminal-history telescope over actual read depths, including stopped branches. Remaining: component drift, DSBS sandwich, the cited depth schedule and other clause correspondence.",
       "state": "open",
       "depends_on": [
         "3.1",

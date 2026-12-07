@@ -6,7 +6,7 @@ Checker PDF SHA256: 9ff9d65ee1f698c90bfcb8402c96f533f2ccc18e29df8ffa898ccf4b057a
 Base main commit: dc69025e9ae512a9524194c2177c3a52cbd9df14
 Compiler: unchanged repository lock v4.36.0-rc2; Mathlib 9d581dfff2e41de989072ea63abf3daf69311520.
 
-Status: 33 of 42 numbered results match certified Lean statements. A historical aggregate checkpoint passed; the complete manuscript and its final aggregate source-only replay remain open. Count manuscript results separately from helper declarations; no additional axioms, admitted proofs, or native-decide trust extensions.
+Status: 34 of 42 numbered results match certified Lean statements. A historical aggregate checkpoint passed; the complete manuscript and its final aggregate source-only replay remain open. Count manuscript results separately from helper declarations; no additional axioms, admitted proofs, or native-decide trust extensions.
 
 | v6 result | Existing dependency or new work | Remaining gate |
 |---|---|---|
@@ -520,3 +520,7 @@ Audited frozen source-export pp. 47–48 against the typed `tensorCompositionCla
 ### Checked paid-read residual and free identity padding
 
 Integrated [§7.2 literal residual transport](https://github.com/d3lefts/d3lefts/actions/runs/47708239455/artifacts/16012600664) and [§5.8 identity-sector padding](https://github.com/d3lefts/d3lefts/actions/runs/47708401459/artifacts/16012179959) from their exact replayed blobs. **33/42 exact sign-offs.** Neither full endpoint is claimed here.
+
+### §5.8 sign-off and §7.2 literal telescope
+
+The [full §5.8 source-only receipt](https://github.com/d3lefts/d3lefts/actions/runs/47716658538/artifacts/16016585730) on `18ced5cff4194cf3314bef02361aa6b1fdc392cc` covers the literal invariant law, mean-square error, original-coordinate observation and the stated read cap including the separate, free identity branch. The tighter support bound charges log₂(N+1) over exactly N paid labels plus identity. The [§7.2 finite ledger receipt](https://github.com/d3lefts/d3lefts/actions/runs/47716803959/artifacts/16016652135) on `1d0c3cea39c4e1c01555e87d755d5a5f337b71bc` identifies actual terminal information with expected gains from paid reads at each depth, including stopped and zero-mass histories. The latter is a clause of §7.2, not a sign-off for the whole theorem. **34/42 exact sign-offs.** Selector and compiler lock preserved.
