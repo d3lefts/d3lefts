@@ -23,6 +23,10 @@ def extend (u : U) (x : Plant X) : Plant (Blocks U X)
 
 def drop (y : Plant (Blocks U X)) : Plant X := fun i=>y (some i)
 
+@[simp] theorem drop_extend (u : U) (x : Plant X) : drop (extend u x)=x := by
+  funext i
+  rfl
+
 def extendEquiv : (U×Plant X) ≃ Plant (Blocks U X) where
   toFun t := extend t.1 t.2
   invFun y := (y none,drop y)
@@ -45,8 +49,13 @@ theorem fixed_nonneg (u : U) (p : Plant X→ℝ) (hp : ∀ x,0≤p x) (y : Plant
 theorem fixed_total (u : U) (p : Plant X→ℝ) :
     (∑ y,fixedLaw u p y)=∑ x,p x := by
   rw [sum_extend]
-  simp only [fixedLaw,extend,drop]
-  simp [Finset.sum_ite_irrel]
+  have h (v : U) (x : Plant X) :
+      fixedLaw u p (extend v x) = if v=u then p x else 0 := by
+    change (if v=u then p (drop (extend v x)) else 0)=_
+    rw [drop_extend]
+  simp_rw [h]
+  rw [Finset.sum_comm]
+  simp
 
 theorem fixed_entropy (u : U) (p : Plant X→ℝ) :
     entropy (fixedLaw u p)=entropy p := by
@@ -55,9 +64,10 @@ theorem fixed_entropy (u : U) (p : Plant X→ℝ) :
   have h (v : U) (x : Plant X) :
       Real.negMulLog (fixedLaw u p (extend v x)) =
         if v=u then Real.negMulLog (p x) else 0 := by
-    by_cases hv : v=u <;> simp [fixedLaw,extend,drop,hv]
+    by_cases hv : v=u <;> simp [fixedLaw,extend,drop_extend,hv]
   simp_rw [h]
-  simp [Finset.sum_ite_irrel]
+  rw [Finset.sum_comm]
+  simp
 
 theorem fixed_mixture {W : Type} [Fintype W]
     (u : U) (w : W→ℝ) (Q : W→Plant X→ℝ) :
@@ -92,7 +102,8 @@ theorem drop_mass (p : Plant (Blocks U X)→ℝ) (x : Plant X) :
   rw [sum_extend]
   apply Finset.sum_congr rfl
   intro u _
-  simp [drop,extend]
+  simp only [drop_extend]
+  simp
 
 theorem drop_product (p : Plant (Blocks U X)→ℝ) (hp : ProductLaw p) :
     ProductLaw (sliceMass (drop (U:=U) (X:=X)) p) := by
@@ -101,13 +112,17 @@ theorem drop_product (p : Plant (Blocks U X)→ℝ) (hp : ProductLaw p) :
   funext x
   rw [drop_mass]
   simp only [prodMass,Fintype.prod_option,extend]
-  rw [←Finset.sum_mul,hq1,one_mul]
+  rw [←Finset.sum_mul,hq1 none,one_mul]
 
 theorem drop_fixed (u : U) (p : Plant X→ℝ) :
     sliceMass (drop (U:=U) (X:=X)) (fixedLaw u p)=p := by
   funext x
   rw [drop_mass]
-  simp [fixedLaw,extend,drop]
+  have h (v : U) : fixedLaw u p (extend v x)=if v=u then p x else 0 := by
+    change (if v=u then p (drop (extend v x)) else 0)=_
+    rw [drop_extend]
+  simp_rw [h]
+  simp
 
 /-- Exact optimized information objective is unchanged by adding a
 separate fixed register. Upper bound lifts product generators; lower
@@ -188,10 +203,15 @@ theorem center_label_mass (w : U→ℝ) (p : Plant X→ℝ) (f : Plant X→Y) (u
       if v=u then w u*(if f x=a then p x else 0) else 0 := by
     by_cases hv : v=u
     · subst v
-      by_cases ha : f x=a <;> simp [centerLabel,independentLaw,drop,extend,ha]
-    · simp [centerLabel,independentLaw,drop,extend,hv]
+      by_cases ha : f x=a <;> simp [centerLabel,independentLaw,drop_extend,extend,ha]
+    · simp [centerLabel,independentLaw,drop_extend,extend,hv]
   simp_rw [h]
-  simp [Finset.sum_ite_irrel,←Finset.mul_sum]
+  rw [Finset.sum_comm]
+  have he (x : Plant X) :
+      (∑ v : U,if v=u then w u*(if f x=a then p x else 0) else 0) =
+        w u*(if f x=a then p x else 0) := by simp
+  simp_rw [he]
+  rw [←Finset.mul_sum]
 
 theorem center_conditional (w : U→ℝ) (p : Plant X→ℝ) (f : Plant X→Y) (u : U) (a : Y)
     (hw : w u≠0) (ha : sliceMass f p a≠0) :
@@ -204,7 +224,8 @@ theorem center_conditional (w : U→ℝ) (p : Plant X→ℝ) (f : Plant X→Y) (
   by_cases hu : y none=u
   · rw [if_pos hu]
     by_cases hh : f (drop y)=a
-    · rw [if_pos hh,if_pos (Prod.ext hu hh),hu]
+    · have hpair : (y none,f (drop y))=(u,a) := Prod.ext hu hh
+      simp only [hpair,if_pos rfl,hu,hh]
       field_simp [hw,ha]
     · simp [hu,hh]
   · simp [hu]
