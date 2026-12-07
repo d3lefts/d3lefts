@@ -1,0 +1,12 @@
+{
+  "id": "gsp-v1-matrix-converses",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPMatrixConverses"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Manuscript.MatrixBridge.matrix_product_encoding",
+    "Nightfall.GSP.Manuscript.MatrixBridge.physical_strong_64",
+    "Nightfall.GSP.Manuscript.MatrixBridge.physical_weak_65"
+  ]
+}
