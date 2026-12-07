@@ -1,0 +1,12 @@
+{
+  "id": "gsp-v1-biased-boundaries",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPBiasedXorBoundaries"
+  ],
+  "declarations": [
+    "Nightfall.GSP.RevisedCoding.biased_xor_wyner_balanced",
+    "Nightfall.GSP.RevisedCoding.biased_xor_wyner_closed_formula_tendsto",
+    "Nightfall.GSP.RevisedCoding.parity_local_encoding_injective"
+  ]
+}
