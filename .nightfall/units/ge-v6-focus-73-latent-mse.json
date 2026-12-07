@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-latent-mse",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakLatentApprox"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.weighted_two_stage_mse",
+    "Nightfall.GEv6.actual_slow_leak_latent_approximation"
+  ]
+}
