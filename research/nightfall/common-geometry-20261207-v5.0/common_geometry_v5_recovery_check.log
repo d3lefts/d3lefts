@@ -1,0 +1,14 @@
+Exact tadpole and sign-pair checks: 486 excluded zero denominator: 0
+Exact rational asymptotic divisibility controls: 16
+Exact interpolation moment checks: 135
+Exact two-loop parity and confluence coefficient checks: 90
+Exact limiting unknown-kernel removal checks: 12
+Exact finite-label kernel elimination checks: 24
+Independent symbolic derivative checks: 60
+Finite numerical charged quadrature (m=2, beta=1; not interval-certified):
+t=0.04 max |Hhat-H|=0.105938916 charge A=0.711234946 B=1.61659755 gap=0.905362606
+t=0.02 max |Hhat-H|=0.048008233 charge A=0.707209194 B=1.59936588 gap=0.892156684
+t=0.01 max |Hhat-H|=0.022352589 charge A=0.705424166 B=1.59124469 gap=0.885820525
+t=0.005 max |Hhat-H|=0.0107657625 charge A=0.704558843 B=1.58726805 gap=0.882709211
+t=0.0025 max |Hhat-H|=0.00529849873 charge A=0.704130349 B=1.58529601 gap=0.881165664
+PASS: author-side algebra and finite spectral checks
