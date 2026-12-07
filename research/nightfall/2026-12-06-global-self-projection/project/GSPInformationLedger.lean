@@ -61,7 +61,7 @@ theorem nested_label_ledger {S : Type} [Fintype S] {Z : ℕ→Type}
 
 section Independent
 variable {I : Type} [Fintype I] [DecidableEq I]
-variable {X T Z : I→Type} [∀ i,Fintype (X i)]
+variable {X T Z : I→Type} [∀ i,Fintype (X i)] [∀ i,DecidableEq (X i)]
   [∀ i,Fintype (T i)] [∀ i,DecidableEq (T i)]
   [∀ i,Fintype (Z i)] [∀ i,DecidableEq (Z i)]
 
@@ -119,8 +119,7 @@ theorem strong_to_weak (i : I) (x : X i) :
 
 /-- Full nonuniform ledger on actual strong, weak, and centralized
 labels for independent microscopic input laws. -/
-include off in
-theorem active_information_ledger (p : (i : I)→X i→ℝ)
+theorem active_information_ledger (off : A→Plant X) (p : (i : I)→X i→ℝ)
     (hp : ∀ i x,0≤p i x) (hp1 : ∀ i,∑ x,p i x=1) :
     let P := prodMass p
     labelConditionalEntropy P (weakLabel C M) (centralLabel C M)=
@@ -149,8 +148,7 @@ theorem active_information_ledger (p : (i : I)→X i→ℝ)
     (strongToWeak C M) (strong_to_weak C M)
   exact ⟨h1,h2,(label_entropy_chain (prodMass p) hp' (strongLabel C M) (weakLabel C M) (centralLabel C M) f g hf hg').trans (by rw [h1])⟩
 
-include off in
-theorem active_uniform_ledger [Fintype K] :
+theorem active_uniform_ledger [Fintype K] (off : A→Plant X) :
     let P := uniform (Plant X)
     let Γ := (∑ i,((Module.finrank K (leastRows C M i):ℝ)-
       Module.finrank K (localRows C M i)))*Real.log (Fintype.card K)
