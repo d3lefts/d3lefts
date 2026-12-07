@@ -5,7 +5,7 @@ namespace Nightfall.GEv6.TensorAxis
 open Finset Filter
 open scoped Topology
 
-def tensorBallSize (L k : ℕ) : ℕ :=
+noncomputable def tensorBallSize (L k : ℕ) : ℕ :=
   Nat.card {f : Coefficients L // InTensorRankBall L k f}
 
 theorem actual_tensor_binomial_bound (L k : ℕ) :
