@@ -1,0 +1,17 @@
+{
+  "id": "gsp-example-edges",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPExampleEdges"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Examples.star_exact_edge_width",
+    "Nightfall.GSP.Examples.cancellation_exact_edge_width",
+    "Nightfall.GSP.Examples.star_edge_attainment",
+    "Nightfall.GSP.Examples.cancellation_edge_attainment"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
