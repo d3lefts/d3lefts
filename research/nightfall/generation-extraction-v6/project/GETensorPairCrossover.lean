@@ -15,7 +15,7 @@ theorem mixed_head_pair_same_slots (L : ℕ) (i j : Fin 3) (x y u v : Sites L)
     x=u ∧ y=v := by
   have hx := congrArg (headProbe L j) he
   have hy := congrArg (headProbe L i) he
-  simp only [two_heads_probe,if_neg hij.symm,if_neg hij,if_pos rfl,add_zero,zero_add] at hx hy
+  simp only [two_heads_probe,if_neg hij.symm,if_neg hij,if_pos rfl,ite_true,add_zero,zero_add] at hx hy
   exact ⟨tensor_coefficient_injective L hx,tensor_coefficient_injective L hy⟩
 
 /-- Existence of both other decompositions at a distinct-head, distance-one tail split. -/

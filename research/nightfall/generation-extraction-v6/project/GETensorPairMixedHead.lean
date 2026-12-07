@@ -54,13 +54,13 @@ theorem tensor_pair_mixed_head_unique (L : ℕ) (i j a b : Fin 3) (x y u v : Sit
     subst b
     have hx := congrArg (headProbe L j) he
     have hy := congrArg (headProbe L i) he
-    simp only [two_heads_probe,if_neg hij.symm,if_neg hij,if_pos rfl,add_zero,zero_add] at hx hy
+    simp only [two_heads_probe,if_neg hij.symm,if_neg hij,if_pos rfl,ite_true,add_zero,zero_add] at hx hy
     exact Or.inl ⟨rfl,tensor_coefficient_injective L hx,rfl,tensor_coefficient_injective L hy⟩
   · subst a
     subst b
     have hx := congrArg (headProbe L j) he
     have hy := congrArg (headProbe L i) he
-    simp only [two_heads_probe,if_neg hij.symm,if_neg hij,if_pos rfl,add_zero,zero_add] at hx hy
+    simp only [two_heads_probe,if_neg hij.symm,if_neg hij,if_pos rfl,ite_true,add_zero,zero_add] at hx hy
     exact Or.inr ⟨rfl,tensor_coefficient_injective L hx,rfl,tensor_coefficient_injective L hy⟩
   · exact False.elim (hab (ea.trans eb.symm))
 
