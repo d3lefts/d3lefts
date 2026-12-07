@@ -96,10 +96,10 @@ theorem radix_lower_positive (D : ℕ) (hD : 1 < D) {V : Type} [Fintype V] (p : 
     rw [Real.log_div (hk v).ne' (hp v).ne']
     unfold k Real.negMulLog
     rw [Real.log_pow, Real.log_div (by norm_num : (1 : ℝ) ≠ 0)
-      (by have hd : (1 : ℝ) < D := by exact_mod_cast hD; positivity), Real.log_one]
+      (ne_of_gt (lt_trans (by norm_num : (0 : ℝ) < 1) (by exact_mod_cast hD : (1 : ℝ) < D))), Real.log_one]
     ring
   simp_rw [hterm, Finset.sum_sub_distrib, ← Finset.mul_sum] at hsum
-  unfold entropyRadix Nightfall.GEv6.entropy expectedLength
+  unfold entropyRadix Nightfall.GEv6.entropy expectedRadix
   apply (div_le_iff₀ (Real.log_pos (by exact_mod_cast hD : (1 : ℝ) < D))).mpr
   linarith
 
@@ -119,7 +119,7 @@ theorem radix_upper_positive (D : ℕ) (hD : 1 < D) {V : Type} [Fintype V] (p : 
     apply (Real.logb_le_logb (by exact_mod_cast hD : (1 : ℝ) < D)
       (by positivity : 0 < (1 / D : ℝ) ^ L v) (hp v)).mp
     rw [Real.logb_pow, Real.logb_div (by norm_num : (1 : ℝ) ≠ 0)
-      (by have hd : (1 : ℝ) < D := by exact_mod_cast hD; positivity), Real.logb_one,
+      (ne_of_gt (lt_trans (by norm_num : (0 : ℝ) < 1) (by exact_mod_cast hD : (1 : ℝ) < D))), Real.logb_one,
       Real.logb_self_eq_one (by exact_mod_cast hD : (1 : ℝ) < D)]
     have hh : -Real.logb D (p v) ≤ (L v : ℝ) := Nat.le_ceil _
     linarith
@@ -133,7 +133,7 @@ theorem radix_upper_positive (D : ℕ) (hD : 1 < D) {V : Type} [Fintype V] (p : 
     have hnonneg : 0 ≤ -Real.logb D (p v) :=
       neg_nonneg.mpr (Real.logb_nonpos (by exact_mod_cast hD : (1 : ℝ) < D) (hp v).le (hp1 v))
     exact mul_lt_mul_of_pos_left (Nat.ceil_lt_add_one hnonneg) (hp v)
-  unfold expectedLength
+  unfold expectedRadix
   calc
     _ < ∑ v, p v * (-Real.logb D (p v) + 1) := by
       letI := hn
@@ -175,7 +175,7 @@ theorem radix_prefix_minimum (D : ℕ) (hD : 1 < D) (V : Type) [Fintype V]
   obtain ⟨hlo, w₀, hw₀, hhi⟩ := radix_source_bound D hD V p hp h1
   let B := expectedRadix (onSupport p) w₀
   have hB : 0 ≤ B := by
-    unfold B expectedLength
+    unfold B expectedRadix
     exact Finset.sum_nonneg (fun v _ => mul_nonneg (hp v.1) (by positivity))
   let L : PositiveSupport p → ℕ := fun v => ⌈B / onSupport p v⌉₊
   let T : Finset ((v : PositiveSupport p) → Fin (L v + 1)) := Finset.univ
