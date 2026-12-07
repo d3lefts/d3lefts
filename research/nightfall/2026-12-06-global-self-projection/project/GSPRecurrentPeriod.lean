@@ -48,7 +48,8 @@ theorem cancelNil_four : (cancelNil (K:=K) (J:=J) (V:=V))^4=0 := by
 
 theorem cancelTupleStep (p : CancelTuple J V) :
     cancelTupleEquiv ((1+cancelNil (K:=K)) p)=cancelStep (cancelTupleEquiv p) := by
-  apply CancelState.ext <;> simp [cancelTupleEquiv,cancelNil,cancelStep,add_assoc]
+  apply CancelState.ext <;> simp [cancelTupleEquiv,cancelNil,cancelStep,add_assoc,sub_eq_add_neg]
+  rfl
 
 theorem cancel_pow_iter (m : ℕ) (p : CancelTuple J V) :
     cancelTupleEquiv (((1+cancelNil (K:=K))^m) p)=
