@@ -36,7 +36,9 @@ theorem attach_sum (c : C) (q : Plant X→ℝ) :
     (∑ x,attach c q x)=∑ x,q x := by
   classical
   rw [←Equiv.sum_comp (extEquiv (C:=C) (X:=X)) (attach c q),Fintype.sum_prod_type]
-  simp [extEquiv,attach,join,drop]
+  change (∑ a : C, ∑ b : Plant X, if a=c then q b else 0)=_
+  rw [Finset.sum_comm]
+  simp
 
 theorem attach_entropy (c : C) (q : Plant X→ℝ) :
     entropy (attach c q)=entropy q := by
@@ -44,7 +46,7 @@ theorem attach_entropy (c : C) (q : Plant X→ℝ) :
   unfold entropy
   rw [←Equiv.sum_comp (extEquiv (C:=C) (X:=X))
     (fun x=>Real.negMulLog (attach c q x)),Fintype.sum_prod_type]
-  simp only [extEquiv,Equiv.coe_fn_mk,attach,join,drop]
+  change (∑ a : C, ∑ b : Plant X, Real.negMulLog (if a=c then q b else 0))=_
   simp_rw [apply_ite Real.negMulLog,Real.negMulLog_zero]
   rw [Finset.sum_comm]
   simp
@@ -56,7 +58,7 @@ theorem drop_attach (c : C) (q : Plant X→ℝ) :
   unfold sliceMass
   rw [←Equiv.sum_comp (extEquiv (C:=C) (X:=X))
     (fun x=>if drop x=y then attach c q x else 0),Fintype.sum_prod_type]
-  simp only [extEquiv,Equiv.coe_fn_mk,attach,join,drop]
+  change (∑ a : C, ∑ b : Plant X, if b=y then (if a=c then q b else 0) else 0)=_
   rw [Finset.sum_comm]
   simp
 
@@ -97,7 +99,8 @@ theorem drop_product (q : Plant (Extended C X)→ℝ) (hq : ProductLaw q) :
     unfold prodMass
     rw [Fintype.prod_option]
     rfl
-  simp only [extEquiv,Equiv.coe_fn_mk,he,show ∀ (c : C) (x : Plant X),drop (join c x)=x from fun _ _=>rfl]
+  change (∑ a : C, ∑ b : Plant X, if b=y then prodMass p (join a b) else 0)=_
+  simp only [he]
   simp
   rw [←Finset.sum_mul,ht,one_mul]
 
@@ -138,7 +141,7 @@ theorem fixed_center_wyner (c : C) (q : Plant X→ℝ) (hq : ∀ x,0≤q x)
         unfold Generator.cost generatorInfo
         change entropy (mixture G.w (fun t=>attach c (G.Q t)))-_ = _
         rw [attach_mixture,attach_entropy]
-        simp_rw [attach_entropy]
+        simp only [attach_entropy]
       rw [←he]
       apply csInf_le
       · exact ⟨0,by rintro a ⟨T,rfl⟩; exact generator_nonnegative _ T⟩
@@ -181,7 +184,8 @@ theorem combined_label_mass (p : C→ℝ) (q : Plant X→ℝ) (f : Plant X→Y)
   rw [←Equiv.sum_comp (extEquiv (C:=C) (X:=X))
     (fun x=>if combinedLabel f x=(c,y) then combinedLaw p q x else 0),
     Fintype.sum_prod_type]
-  simp only [extEquiv,Equiv.coe_fn_mk,combinedLabel,combinedLaw,join,drop,Prod.mk.injEq]
+  change (∑ a : C, ∑ b : Plant X, if (a,f b)=(c,y) then p a*q b else 0)=_
+  simp only [Prod.mk.injEq]
   rw [Finset.sum_comm,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro x _
