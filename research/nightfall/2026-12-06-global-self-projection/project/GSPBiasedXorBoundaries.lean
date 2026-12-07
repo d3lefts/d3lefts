@@ -8,7 +8,7 @@ noncomputable section
 theorem bias_entropy_half : entropyBits (biasMass (1/2)) = 1 := by
   unfold entropyBits Nightfall.GEv6.entropy
   rw [Fintype.sum_bool]
-  change (Real.negMulLog (1 - (1/2 : ℝ)) + Real.negMulLog (1/2)) / Real.log 2 = 1
+  change (Real.negMulLog (1/2) + Real.negMulLog (1 - (1/2 : ℝ))) / Real.log 2 = 1
   rw [show 1 - (1/2 : ℝ) = 1/2 by norm_num, Real.negMulLog, Real.log_div (by norm_num) (by norm_num),
     Real.log_one, zero_sub]
   have hp : Real.log (2 : ℝ) ≠ 0 := (Real.log_pos (by norm_num)).ne'
@@ -28,12 +28,15 @@ theorem biased_xor_wyner_closed_formula_tendsto :
   have hc : Continuous (fun p : ℝ => entropyBits (biasMass p)) := by
     unfold entropyBits Nightfall.GEv6.entropy
     simp only [Fintype.sum_bool,biasMass]
-    exact ((Real.continuous_negMulLog.comp (continuous_const.sub continuous_id)).add
-      Real.continuous_negMulLog).div_const _
+    exact (Real.continuous_negMulLog.add
+      (Real.continuous_negMulLog.comp (continuous_const.sub continuous_id))).div_const _
   have hp : Continuous (fun p : ℝ => 2*p*(1-p)) := by fun_prop
   have hh := (continuous_const.mul hc).sub (hc.comp hp)
-  have ht := hh.continuousAt (x := (0 : ℝ))
-  simpa [ContinuousAt,entropyBits,Nightfall.GEv6.entropy,Fintype.sum_bool,biasMass] using ht
+  have ht : Filter.Tendsto (fun p : ℝ => 2 * entropyBits (biasMass p) -
+        entropyBits (biasMass (2*p*(1-p)))) (nhds 0)
+        (nhds (2 * entropyBits (biasMass 0) -
+          entropyBits (biasMass (2*0*(1-0))))) := hh.continuousAt
+  simpa [entropyBits,Nightfall.GEv6.entropy,Fintype.sum_bool,biasMass] using ht
 
 /-- Without any distributional assumption, separate exact local labels
 for XOR must distinguish both Boolean inputs on both nodes. -/
