@@ -23,7 +23,8 @@ theorem pinched_phase_qform (cls : ι → K) (κ : ι → ℝ) (M : ι → ι �
   apply Finset.sum_congr rfl; intro b _
   rw [Finset.sum_eq_single (cls a)]
   · by_cases hab : cls a = cls b
-    · simp [phaseComponent, pinchPhase, hab, hab.symm, star_mul', Complex.conj_ofReal] <;> ring
+    · simp only [phaseComponent, pinchPhase, if_pos rfl, if_pos hab, if_pos hab.symm,
+        star_mul', Complex.conj_ofReal] <;> ring
     · simp [phaseComponent, pinchPhase, hab, Ne.symm hab]
   · intro c _ hca
     simp [phaseComponent, Ne.symm hca]
@@ -35,7 +36,7 @@ theorem pinched_phase_is_effect (cls : ι → K) (κ : ι → ℝ)
   herm := by
     intro a b
     by_cases h : cls a = cls b
-    · simp [pinchPhase, h, h.symm, hM.herm a b, star_mul', Complex.conj_ofReal] <;> ring
+    · simp only [pinchPhase, if_pos h, if_pos h.symm, hM.herm a b, star_mul', Complex.conj_ofReal] <;> ring
     · simp [pinchPhase, h, Ne.symm h]
   nonneg := by
     intro z
