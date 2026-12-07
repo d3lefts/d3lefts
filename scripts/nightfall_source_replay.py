@@ -452,8 +452,10 @@ def trusted_prior_objects(root, destination, run_id):
     manifest = json.loads((destination / "objects.json").read_bytes())
     if manifest.get("run_id") != str(run_id) or manifest.get("commit") != commit:
         raise ValueError("prior object manifest provenance mismatch")
-    if not isinstance(manifest.get("records"), dict):
-        raise ValueError("missing prior object records")
+    if not isinstance(manifest.get("records"), dict) or any(
+            row.get("status") not in ("fresh-compile-and-kernel-pass", "same-run-object-fresh-kernel-pass",
+                                      "prior-object-fresh-kernel-pass") for row in manifest["records"].values()):
+        raise ValueError("missing or unchecked prior object records")
     return manifest["records"], {"run_id": run_id, "commit": commit,
                                  "artifact_id": artifact["id"], "artifact_digest": artifact["digest"]}
 
@@ -567,6 +569,8 @@ def replay(unit, evidence, workspace, root, selection=None, shard=None, shard_di
                             "lane": i, "lanes": lanes}
                 if any(manifest.get(k) != v for k, v in expected.items()):
                     raise ValueError("shard provenance mismatch: " + str(i))
+                if any(row.get("status") != "source-compiled-for-final-kernel" for row in manifest["records"].values()):
+                    raise ValueError("unexpected shard evidence state: " + str(i))
                 if set(manifest["records"]) != set(planned):
                     raise ValueError("shard coverage mismatch: " + str(i))
                 candidates.append((base, manifest["records"]))
@@ -595,9 +599,12 @@ def replay(unit, evidence, workspace, root, selection=None, shard=None, shard_di
             if not restored:
                 run(module + "-compile", ["lean", "-o", str(target), str(source)])
             else:
-                (evidence / (module + "-compile.log")).write_text("Same-run source-built shard object; fresh kernel check follows.\n")
+                (evidence / (module + "-compile.log")).write_text("Verified source-built object transport; fresh kernel check follows.\n")
             compiled = time.monotonic()
-            run(module + "-kernel", ["leanchecker", "-v", module])
+            if shard is None:
+                run(module + "-kernel", ["leanchecker", "-v", module])
+            else:
+                (evidence / (module + "-kernel.log")).write_text("Independent kernel check deferred to final assembly; not a receipt.\n")
             finished = time.monotonic()
             files = object_identity(target)
             if target.name not in files:
@@ -611,7 +618,9 @@ def replay(unit, evidence, workspace, root, selection=None, shard=None, shard_di
                 "kernel_log_sha256": file_sha256(evidence / (module + "-kernel.log")),
                 "compile_seconds": round(compiled - started, 3),
                 "kernel_seconds": round(finished - compiled, 3),
-                "status": ("prior-object-fresh-kernel-pass" if reuse_run is not None else "same-run-object-fresh-kernel-pass") if restored else "fresh-compile-and-kernel-pass",
+                "status": ("source-compiled-for-final-kernel" if shard is not None else
+                           ("prior-object-fresh-kernel-pass" if reuse_run is not None else "same-run-object-fresh-kernel-pass") if restored else
+                           "fresh-compile-and-kernel-pass"),
                 "files": files, "dependencies": dependencies,
             }
             path = checkpoints / (module + ".json")
@@ -623,11 +632,11 @@ def replay(unit, evidence, workspace, root, selection=None, shard=None, shard_di
 
         completed = schedule_modules(selected_modules, edges, execute, workers)
         if shard is not None:
-            shutil.copytree(obj, evidence / "objects")
+            shutil.move(str(obj), str(evidence / "objects"))
             manifest = {"run_id": run_id, "commit": head, "selection_sha256": selection_hash,
                         "lane": shard, "lanes": lanes, "records": completed}
             (evidence / "shard.json").write_bytes(canonical_bytes(manifest) + b"\n")
-            print("PASS: source-built shard (not a manuscript receipt)", flush=True)
+            print("PASS: source-built shard; independent kernel checks pending (not a manuscript receipt)", flush=True)
             return
         metrics = {"workers": workers, "module_count": len(completed),
                    "wall_seconds": round(time.monotonic() - replay_started, 3),
@@ -651,7 +660,7 @@ def replay(unit, evidence, workspace, root, selection=None, shard=None, shard_di
             print("PASS: frozen statement audit " + statement_identity(unit), flush=True)
         if export_dir is not None:
             export_dir.mkdir(parents=True, exist_ok=False)
-            shutil.copytree(obj, export_dir / "objects")
+            shutil.move(str(obj), str(export_dir / "objects"))
             manifest = {"run_id": run_id, "commit": head, "selection_sha256": selection_hash,
                         "records": completed, "replay_mode": metrics["mode"],
                         "prior_provenance": prior_provenance}
