@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-73-literal-observation",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakObservationCost"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.treeLoss_eq_original_mse",
+    "Nightfall.GEv6.wyner_general_observation_cost",
+    "Nightfall.GEv6.slow_leak_minimum_observation"
+  ]
+}
