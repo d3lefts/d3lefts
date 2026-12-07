@@ -825,5 +825,19 @@ class DistributedReplayTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "corrupted shard object"):
                 restore_shard_object(dest, "Foo.Bar", "key", {"Core":"hash"}, candidates)
 
+    def test_prior_run_trust_boundary(self):
+        from nightfall_source_replay import validate_prior_run
+        repo = "owner/repo"
+        good = {"id": 12, "status": "completed", "conclusion": "success",
+                "event": "workflow_dispatch", "path": ".github/workflows/nightfall-certify.yml",
+                "head_branch": "main", "head_repository": {"full_name": repo}, "head_sha": "a"*40}
+        self.assertEqual(validate_prior_run(good, repo, 12), "a"*40)
+        for patch in ({"id": 13}, {"event": "pull_request"}, {"status": "in_progress"},
+                      {"conclusion": "failure"}, {"head_repository": {"full_name": "fork/repo"}},
+                      {"head_branch": "untrusted"}, {"path": ".github/workflows/other.yml"},
+                      {"head_sha": "not-a-commit"}):
+            with self.assertRaisesRegex(ValueError, "not an eligible"):
+                validate_prior_run(dict(good, **patch), repo, 12)
+
 if __name__ == "__main__":
     unittest.main()
