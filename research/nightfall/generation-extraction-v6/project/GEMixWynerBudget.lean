@@ -53,13 +53,15 @@ theorem quadratic_wyner_A_bound (τ s : ℝ) (hτ : 0 < τ) (hτ1 : τ ≤ 1) (h
       _ ≤ _ := mul_le_mul_of_nonneg_left hcg (by norm_num)
   have hg3 : (c * τ^3)^3 ≤ g^3 :=
     pow_le_pow_left₀ (by positivity) hcg 3
-  have hprod : c^3 * τ^11 ≤ g^3 * τ^2 := by
+  have hprod : c^3 * τ^11 ≤ g^3 := by
     calc
       _ = (c * τ^3)^3 * τ^2 := by ring
-      _ ≤ _ := mul_le_mul_of_nonneg_right hg3 (by positivity)
+      _ ≤ (c * τ^3)^3 := mul_le_of_le_one_right (by positivity)
+        (pow_le_one₀ hτ.le hτ1)
+      _ ≤ _ := hg3
   let B : ℝ := (2048 : ℝ)^2 * (16*K)
   have hB : 0 < B := by dsimp [B]; positivity
-  have hden : etaC 2 τ ^ 2 * w0C K 2 τ = g^3 * τ^2 / B := by
+  have hden : etaC 2 τ ^ 2 * w0C K 2 τ = g^3 / B := by
     dsimp [etaC,w0C,B,g]
     norm_num
     ring
@@ -137,7 +139,9 @@ theorem quadratic_wyner_polynomial_budget (ν : (ι → Bool) → ℝ)
       linarith [pow_le_one₀ hη.le hη1 (n := 23)]
     dsimp [L]
     rw [add_mul,add_div]
-    linarith
+    have hm2 := mul_le_mul_of_nonneg_left hm (show 0 ≤ (2:ℝ) by norm_num)
+    rw [mul_one, ← mul_div_assoc] at hm2
+    exact add_le_add_left hm2 _
 
 end
 end Nightfall.GEv6.Mix
