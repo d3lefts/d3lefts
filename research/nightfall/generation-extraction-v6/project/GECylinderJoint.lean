@@ -47,11 +47,10 @@ theorem cylinder_observation_mass (C : X → Prop) (w : T → ℝ) (Q : T → X 
     sliceMass c (mixture v R) a =
       cylinderMass (fun x => C x ∧ c x = a) w Q / cylinderMass C w Q := by
   classical
-  unfold sliceMass cylinderMass
+  unfold sliceMass
   simp_rw [mixture_of_cylinder_joint C w Q v R h]
-  change (∑ x, if c x = a then (if C x then mixture w Q x else 0) /
-      cylinderMass C w Q else 0) =
-    (∑ x, if C x ∧ c x = a then mixture w Q x else 0) / cylinderMass C w Q
+  rw [show cylinderMass (fun x => C x ∧ c x = a) w Q =
+    ∑ x, @ite ℝ (C x ∧ c x = a) (Classical.propDecidable _) (mixture w Q x) 0 from rfl]
   rw [Finset.sum_div]
   apply Finset.sum_congr rfl
   intro x _
