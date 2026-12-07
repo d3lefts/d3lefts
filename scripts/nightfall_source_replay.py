@@ -4,11 +4,14 @@ No generated Lake projects, custom runners, or local compiler installation.
 """
 import argparse
 import hashlib
+import heapq
 import json
 import os
 import re
 import subprocess
 import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 from pathlib import Path
 
 from nightfall_e2e import named_evidence, validate, git, statement_identity
@@ -197,6 +200,81 @@ def verify_statement_sources(unit, sources, edges):
     return actual
 
 
+def replay_workers():
+    """Bound process concurrency by allocated CPUs; one Lean thread per process."""
+    count = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else (os.cpu_count() or 1)
+    # A conservative ceiling protects memory-heavy Lean jobs. CI may explicitly
+    # lower this for heavy proofs, or raise it on a larger runner.
+    configured = int(os.environ.get("NIGHTFALL_REPLAY_WORKERS", min(4, count)))
+    if configured < 1:
+        raise ValueError("NIGHTFALL_REPLAY_WORKERS must be positive")
+    return min(configured, count)
+
+
+def schedule_modules(modules, edges, execute, workers):
+    """Run each module exactly once, only after every local dependency passed.
+
+    A failed compile OR kernel check blocks all its dependents. An unrelated
+    worker already running may finish, but no final audit runs after a failure.
+    """
+    if workers < 1:
+        raise ValueError("workers must be positive")
+    if len(set(modules)) != len(modules):
+        raise ValueError("duplicate module")
+    local = set(modules)
+    pending = {m: set(edges[m]) & local for m in modules}
+    children = {m: [] for m in modules}
+    for m, deps in pending.items():
+        for d in deps:
+            children[d].append(m)
+    ready = [m for m in modules if not pending[m]]
+    heapq.heapify(ready)
+    active = {}
+    results = {}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        while ready or active:
+            while ready and len(active) < workers:
+                m = heapq.heappop(ready)
+                active[pool.submit(execute, m)] = m
+            done, _ = wait(active, return_when=FIRST_COMPLETED)
+            # Inspect all completed tasks for errors before unlocking children.
+            completed = [(active.pop(f), f.result()) for f in done]
+            for m, result in sorted(completed):
+                results[m] = result
+                for child in children[m]:
+                    pending[child].remove(m)
+                    if not pending[child]:
+                        heapq.heappush(ready, child)
+    if set(results) != local:
+        raise ValueError("dependency scheduler did not close all modules (cycle)")
+    return results
+
+
+def module_fingerprints(modules, closure, lock_hash):
+    """Merkle-style source identities, not standalone certification receipts.
+
+    The lock identifies the trusted external environment. No object or receipt
+    from another run is accepted by this function.
+    """
+    keys = {}
+    for m in modules:
+        entry = closure[m]
+        deps = {d: keys[d] for d in entry["imports"] if d in closure}
+        key = {"schema": "nightfall-module-source/v1", "module": m,
+               "source_sha256": entry["sha256"], "compiler_lock_sha256": lock_hash,
+               "imports": entry["imports"], "local_dependencies": deps}
+        keys[m] = hashlib.sha256(canonical_bytes(key)).hexdigest()
+    return keys
+
+
+def file_sha256(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def replay(unit, evidence, workspace, root, selection=None):
     validate({"schema": "nightfall-e2e/v1", "manuscript": "source replay", "units": [unit]})
     if "modules" not in unit:
@@ -243,7 +321,7 @@ def replay(unit, evidence, workspace, root, selection=None):
                 p = subprocess.Popen(cmd, cwd=src, env=env, text=True,
                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
                 for line in p.stdout:
-                    print(line, end="", flush=True)
+                    print(line if label == "named-axioms" else "[" + label + "] " + line, end="", flush=True)
                     log.write(line)
                 if p.wait():
                     raise RuntimeError(label + " failed; see exact compiler diagnostic")
@@ -281,7 +359,16 @@ def replay(unit, evidence, workspace, root, selection=None):
         statement_sources = verify_statement_sources(unit, source_bytes, edges)
         if statement_sources is not None:
             (evidence / "statement-sources.json").write_bytes(canonical_bytes(statement_sources) + b"\n")
-        for module in modules:
+        workers = replay_workers()
+        keys = module_fingerprints(modules, closure, hashlib.sha256(lock_bytes).hexdigest())
+        checkpoints = evidence / "module-checkpoints"
+        checkpoints.mkdir(exist_ok=False)
+        (evidence / "module-source-keys.json").write_bytes(canonical_bytes(keys) + b"\n")
+        print(f"START: {len(modules)} source modules; {workers} dependency-aware workers", flush=True)
+        replay_started = time.monotonic()
+
+        def execute(module):
+            started = time.monotonic()
             rel = Path(*module.split("."))
             source = src / rel.with_suffix(".lean")
             target = obj / rel.with_suffix(".olean")
@@ -289,7 +376,34 @@ def replay(unit, evidence, workspace, root, selection=None):
             target.parent.mkdir(parents=True, exist_ok=True)
             source.write_bytes(source_bytes[module])
             run(module + "-compile", ["lean", "-o", str(target), str(source)])
+            compiled = time.monotonic()
             run(module + "-kernel", ["leanchecker", "-v", module])
+            finished = time.monotonic()
+            record = {
+                "schema": "nightfall-module-evidence/v1",
+                "module": module, "source_key": keys[module],
+                "object_sha256": file_sha256(target),
+                "compile_log_sha256": file_sha256(evidence / (module + "-compile.log")),
+                "kernel_log_sha256": file_sha256(evidence / (module + "-kernel.log")),
+                "compile_seconds": round(compiled - started, 3),
+                "kernel_seconds": round(finished - compiled, 3),
+                "status": "fresh-compile-and-kernel-pass",
+            }
+            path = checkpoints / (module + ".json")
+            temp = path.with_suffix(".tmp")
+            temp.write_bytes(canonical_bytes(record) + b"\n")
+            temp.replace(path)
+            print(f"PASS: module {module}; {finished-started:.2f}s", flush=True)
+            return record
+
+        completed = schedule_modules(modules, edges, execute, workers)
+        metrics = {"workers": workers, "module_count": len(completed),
+                   "wall_seconds": round(time.monotonic() - replay_started, 3),
+                   "compile_seconds_sum": sum(x["compile_seconds"] for x in completed.values()),
+                   "kernel_seconds_sum": sum(x["kernel_seconds"] for x in completed.values()),
+                   "mode": "cold-source-rebuild", "reused_objects": 0}
+        (evidence / "replay-metrics.json").write_bytes(canonical_bytes(metrics) + b"\n")
+        print("PASS: all source module compile and kernel checks", flush=True)
         audit = src / "NightfallNamedAudit.lean"
         checks = "".join("example : " + proposition + " := @" + endpoint + "\n"
                          for endpoint, proposition in unit.get("statement_types", {}).items())

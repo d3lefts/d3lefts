@@ -714,5 +714,69 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(e.validate(dict(D, units=[])), [])
         self.assertEqual(e.validate({"schema":D["schema"],"manuscript":"pointer"}), [])
 
+class ParallelReplayTests(unittest.TestCase):
+    def test_parallel_diamond_and_dependency_barrier(self):
+        from nightfall_source_replay import schedule_modules
+        from threading import Barrier, Lock
+        edges = {"Core": [], "Left": ["Core"], "Right": ["Core"],
+                 "Main": ["Left", "Right", "Mathlib"]}
+        done = set()
+        lock = Lock()
+        barrier = Barrier(2, timeout=5)
+        def execute(m):
+            with lock:
+                self.assertTrue((set(edges[m]) & set(edges)) <= done)
+                self.assertNotIn(m, done)
+            if m in ("Left", "Right"):
+                barrier.wait()  # fails if independent modules execute serially
+            with lock:
+                done.add(m)
+            return m
+        self.assertEqual(schedule_modules(list(edges), edges, execute, 2),
+                         {m: m for m in edges})
+        self.assertEqual(done, set(edges))
+
+    def test_failed_kernel_blocks_terminal_and_fails_closed(self):
+        from nightfall_source_replay import schedule_modules
+        visited = []
+        def execute(m):
+            visited.append(m)
+            if m == "Broken":
+                raise RuntimeError("kernel rejected object")
+        with self.assertRaisesRegex(RuntimeError, "kernel rejected"):
+            schedule_modules(["Broken", "Terminal"],
+                             {"Broken": [], "Terminal": ["Broken"]}, execute, 2)
+        self.assertEqual(visited, ["Broken"])
+
+    def test_cycle_and_duplicate_fail_closed(self):
+        from nightfall_source_replay import schedule_modules
+        with self.assertRaisesRegex(ValueError, "cycle"):
+            schedule_modules(["A", "B"], {"A": ["B"], "B": ["A"]}, lambda m: m, 2)
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            schedule_modules(["A", "A"], {"A": []}, lambda m: m, 2)
+
+    def test_content_identity_invalidates_exact_reverse_cone(self):
+        from nightfall_source_replay import module_fingerprints
+        closure = {"A": {"sha256": "a"*64, "imports": ["Mathlib"]},
+                   "B": {"sha256": "b"*64, "imports": ["A"]},
+                   "C": {"sha256": "c"*64, "imports": []},
+                   "Main": {"sha256": "d"*64, "imports": ["B", "C"]}}
+        order = list(closure)
+        original = module_fingerprints(order, closure, "e"*64)
+        updated = copy.deepcopy(closure)
+        updated["A"]["sha256"] = "f"*64
+        changed = module_fingerprints(order, updated, "e"*64)
+        self.assertEqual({m for m in order if changed[m] != original[m]}, {"A", "B", "Main"})
+        pinned = module_fingerprints(order, closure, "0"*64)
+        self.assertTrue(all(pinned[m] != original[m] for m in order))
+
+    def test_serial_override_and_worker_validation(self):
+        from nightfall_source_replay import replay_workers
+        with patch.dict(os.environ, {"NIGHTFALL_REPLAY_WORKERS": "1"}):
+            self.assertEqual(replay_workers(), 1)
+        with patch.dict(os.environ, {"NIGHTFALL_REPLAY_WORKERS": "0"}):
+            with self.assertRaises(ValueError):
+                replay_workers()
+
 if __name__ == "__main__":
     unittest.main()
