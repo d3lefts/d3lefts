@@ -14,7 +14,7 @@ def matchedPath {A S O : Type} [Fintype S]
 
 theorem matched_path_nonneg {A S O : Type} [Fintype A] [Fintype S] [Fintype O]
     (K : List (A × O) → Kernel A S O) (π : Policy A O) (hK : ∀ p, Lawful (K p)) (hπ : Causal π) :
-    ∀ t past x h,0≤matchedPath K π t past x h := by
+    ∀ t past x h,0 ≤ matchedPath K π t past x h := by
   intro t
   induction t with
   | zero => intros; exact zero_le_one
