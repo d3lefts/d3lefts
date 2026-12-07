@@ -52,7 +52,9 @@
     "GEMixUniformReads",
     "GEMixIndependentScheduler",
     "GEMixDecodedReadTree",
-    "GEDSBSEndpoint"
+    "GEDSBSEndpoint",
+    "GEMixReductionExact",
+    "GEObservationDataProcessing"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1584,6 +1586,11 @@
     "Nightfall.GEv6.dsbs_row_total",
     "Nightfall.GEv6.dsbs_block_information",
     "Nightfall.GEv6.dsbs_block_information_positive",
-    "Nightfall.GEv6.dsbs_first_bit_generator"
+    "Nightfall.GEv6.dsbs_first_bit_generator",
+    "Nightfall.GEv6.Mix.actual_coset_sign_reduction",
+    "Nightfall.GEv6.generatorInfo_observation_le",
+    "Nightfall.GEv6.generatorInfo_latent_coarsening_le",
+    "Nightfall.GEv6.product_generator_read_sandwich",
+    "Nightfall.GEv6.coarsened_block_recovers_joint"
   ]
 }

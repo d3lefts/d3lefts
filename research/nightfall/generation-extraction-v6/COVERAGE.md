@@ -6,7 +6,7 @@ Checker PDF SHA256: 9ff9d65ee1f698c90bfcb8402c96f533f2ccc18e29df8ffa898ccf4b057a
 Base main commit: dc69025e9ae512a9524194c2177c3a52cbd9df14
 Compiler: unchanged repository lock v4.36.0-rc2; Mathlib 9d581dfff2e41de989072ea63abf3daf69311520.
 
-Status: 35 of 42 numbered results match certified Lean statements. A historical aggregate checkpoint passed; the complete manuscript and its final aggregate source-only replay remain open. Count manuscript results separately from helper declarations; no additional axioms, admitted proofs, or native-decide trust extensions.
+Status: 36 of 42 numbered results match certified Lean statements. A historical aggregate checkpoint passed; the complete manuscript and its final aggregate source-only replay remain open. Count manuscript results separately from helper declarations; no additional axioms, admitted proofs, or native-decide trust extensions.
 
 | v6 result | Existing dependency or new work | Remaining gate |
 |---|---|---|
@@ -540,3 +540,7 @@ The [fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47754
 ### §5.9 exact transcript independence and scoped §5.10 and §7.2 results
 
 The [fresh §5.9 kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47766415903/artifacts/16036572459) at `cb835f7abe60fb0cbf8011e523aa80c882658ac9` certifies six endpoints with only standard axioms. The actual paid scheduler returns independent original labels, and the stage-one transcript is uniform given each piece; the joint mass is its uniform mass times the original piece prior. **35 of 42** exact manuscript sign-offs. Also integrated unchanged [physical decoded read-tree source](https://github.com/d3lefts/d3lefts/actions/runs/47766108272/artifacts/16035973502) at `360136cce949f9ead2b5e030054fc52e594c1fc0` and the [DSBS first-bit witness](https://github.com/d3lefts/d3lefts/actions/runs/47766413333/artifacts/16036272442) at `aa69aabf77e6a7bcdf6af886e82f3cdba97d3b57`; these are scoped results, not the full §§5.10 or 7.2.
+
+### §5.10 exact physical coset-sign reduction and scoped §7.2 data processing
+
+The [fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47766685496/artifacts/16036273277) at `60d35a4ab0bd2b43849b505fca42fd3ba501f697` checks both the selected-transcript law and the full reduction with only standard axioms. The second-stage law comes after S is chosen, the compressed effects are physical, and each virtual sign read becomes at most two coordinate reads. The quantified admitted budget q includes the minimum in the printed Cost₁ definition; the original-coordinate MSE bound is η+η′. **36 of 42** exact manuscript sign-offs. The [four §7.2 data-processing endpoints](https://github.com/d3lefts/d3lefts/actions/runs/47767039861/artifacts/16036522974) are also integrated; they do not sign off all of §7.2.
