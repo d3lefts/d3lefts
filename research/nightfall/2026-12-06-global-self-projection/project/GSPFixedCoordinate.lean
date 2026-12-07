@@ -226,7 +226,7 @@ theorem center_conditional (w : U→ℝ) (p : Plant X→ℝ) (f : Plant X→Y) (
     by_cases hh : f (drop y)=a
     · have hpair : (y none,f (drop y))=(u,a) := Prod.ext hu hh
       simp only [hpair,if_pos rfl,hu,hh]
-      field_simp [hw,ha]
+      field_simp [hw,ha] <;> simp
     · simp [hu,hh]
   · simp [hu]
 
