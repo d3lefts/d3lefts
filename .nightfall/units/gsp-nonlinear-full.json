@@ -1,0 +1,15 @@
+{
+  "id": "gsp-nonlinear-full",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPNonlinearFull"
+  ],
+  "declarations": [
+    "Nightfall.GSP.NonlinearFull.nonlinear_full_73",
+    "Nightfall.GSP.NonlinearFull.nonlinear_entropy_limits"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
