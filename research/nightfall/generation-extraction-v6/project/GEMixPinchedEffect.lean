@@ -10,6 +10,9 @@ variable {ι K : Type} [Fintype ι] [DecidableEq ι] [Fintype K] [DecidableEq K]
 def pinchPhase (cls : ι → K) (κ : ι → ℝ) (M : ι → ι → ℂ) (a b : ι) : ℂ :=
   if cls a = cls b then (κ a : ℂ) * M a b * (κ b : ℂ) else 0
 
+private theorem pinching_star_real (r : ℝ) : star (r : ℂ) = (r : ℂ) :=
+  Complex.conj_ofReal _
+
 def phaseComponent (cls : ι → K) (κ : ι → ℝ) (z : ι → ℂ) (c : K) (a : ι) : ℂ :=
   if cls a = c then (κ a : ℂ) * z a else 0
 
@@ -24,7 +27,7 @@ theorem pinched_phase_qform (cls : ι → K) (κ : ι → ℝ) (M : ι → ι �
   rw [Finset.sum_eq_single (cls a)]
   · by_cases hab : cls a = cls b
     · simp only [phaseComponent, pinchPhase, if_pos rfl, if_pos hab, if_pos hab.symm,
-        star_mul', Complex.conj_ofReal] <;> ring
+        if_true, star_mul', pinching_star_real] <;> ring
     · simp [phaseComponent, pinchPhase, hab, Ne.symm hab]
   · intro c _ hca
     simp [phaseComponent, Ne.symm hca]
@@ -36,7 +39,7 @@ theorem pinched_phase_is_effect (cls : ι → K) (κ : ι → ℝ)
   herm := by
     intro a b
     by_cases h : cls a = cls b
-    · simp only [pinchPhase, if_pos h, if_pos h.symm, hM.herm a b, star_mul', Complex.conj_ofReal] <;> ring
+    · simp only [pinchPhase, if_pos h, if_pos h.symm, hM.herm a b, if_true, star_mul', pinching_star_real] <;> ring
     · simp [pinchPhase, h, Ne.symm h]
   nonneg := by
     intro z
