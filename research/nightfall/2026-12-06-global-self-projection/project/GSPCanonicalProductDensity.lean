@@ -16,7 +16,8 @@ theorem productMatrix_trace (p : (i : I) → Matrix (U i) (U i) ℂ) :
     (productMatrix p).trace = ∏ i,(p i).trace := by
   unfold Matrix.trace productMatrix
   change (∑ x : Plant U, ∏ i,p i (x i) (x i)) = ∏ i,∑ a,p i a a
-  rw [← Fintype.piFinset_univ,← Finset.prod_univ_sum]
+  rw [← Fintype.piFinset_univ]
+  exact (Finset.prod_univ_sum (fun i => (Finset.univ : Finset (U i))) (fun i a => p i a a)).symm
 
 theorem productMatrix_psd (p : (i : I) → Matrix (U i) (U i) ℂ)
     (hp : ∀ i,(p i).PosSemidef) : (productMatrix p).PosSemidef := by
@@ -33,7 +34,8 @@ theorem productMatrix_psd (p : (i : I) → Matrix (U i) (U i) ℂ)
       change (∏ i,q i (a i) (z i)) * star (∏ i,q i (b i) (z i)) = _
       rw [star_prod,← Finset.prod_mul_distrib]
     simp_rw [hx]
-    rw [← Fintype.piFinset_univ,← Finset.prod_univ_sum]
+    rw [← Fintype.piFinset_univ, ← Finset.prod_univ_sum (fun i => (Finset.univ : Finset (U i)))
+      (fun i z => q i (a i) z * star (q i (b i) z))]
     change (∏ i,∑ z,q i (a i) z * star (q i (b i) z)) = ∏ i,p i (a i) (b i)
     apply Finset.prod_congr rfl
     intro i _
@@ -77,7 +79,8 @@ def canonicalMatrixProductPlant (p : ∀ i,X i → Matrix (U i) (U i) ℂ)
     have hs : (∏ j ∈ (Finset.univ : Finset I).erase i,p j (x j) (a j) (b j)) =
         ∏ j : {j : I // j ≠ i}, p j.1 (x j.1) (a j.1) (b j.1) :=
       Finset.prod_subtype _ (fun j => by simp) _
-    rw [← hs,Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
+    rw [← hs]
+    exact (Finset.mul_prod_erase Finset.univ (fun j => p j (x j) (a j) (b j)) (Finset.mem_univ i)).symm
 
 end Construct
 end
