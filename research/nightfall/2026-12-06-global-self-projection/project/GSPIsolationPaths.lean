@@ -141,8 +141,8 @@ theorem isolatedMode_eval (j : I) :
   apply LinearMap.ext
   intro x
   funext i
-  change (∑ l,(readBlock i) (isolate j (injectBlock l (x l)))) =
-    (readBlock i) (isolate j x)
+  change (∑ l,(readBlock (K:=K) i) (isolate (K:=K) j (injectBlock (K:=K) l (x l)))) =
+    (readBlock (K:=K) i) (isolate (K:=K) j x)
   rw [←map_sum,←map_sum,sum_inject]
 
 theorem block_mode_restrict (a : A) (i j : I) :
@@ -155,9 +155,9 @@ theorem block_mode_restrict (a : A) (i j : I) :
     simp [Function.update_of_ne hl]
   · simp
 
+variable {C M} in
 /-- A path is read by a concrete isolate--update word of length twice
 the path length. A zero-length path needs no tick. -/
-variable {C M} in
 def pathWord : {i : I}→ CouplingPath C M i→ List (Sum A I)
   | _, .obs _ _ _ => []
   | _, .edge a _ j p => .inr j :: .inl a :: pathWord p
