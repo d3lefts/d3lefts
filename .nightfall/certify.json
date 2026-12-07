@@ -1,1 +1,4 @@
-{"unit":".nightfall/units/gsp-final-boundary-replay.json","mode":"receipt"}
+{
+  "unit": ".nightfall/units/gsp-unified-boundary-replay.json",
+  "mode": "receipt"
+}

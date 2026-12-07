@@ -1,3 +1,4 @@
+import GSPUnifiedSupplementStatements
 import GSPFinalBoundaryStatements
 import GSPCompletionStatements
 import GSPFinalClauseStatements
@@ -96,3 +97,8 @@ end Nightfall.GSP.Manuscript
 -- completion statement bytes: 737eafc7f3ebf1d9818c4b1fc683b950d046886be507102ce858dc4767e3067a
 
 -- Final boundary proposition bytes: 8dd8488f1e37413432fe4897bf1c8393eb57a72f8d50c03997d6b2f0ffeab2b9
+
+-- Unified supplementary proposition bytes: 97a3241aff18316dfbb5fcc26eaa6a616b216fead54daad9c9fe596078c8e1ca
+-- GSPIsolationWitness SHA-256: f301d718595a8a791b4397151c480289491d593a5e3b2a78a73ccc928f0e7062
+-- GSPInformationLedger SHA-256: d89f3dbe11d5fe0426f0477531de9ba6b693df02b9922d69f2230d1c1e1c807a
+-- GSPClassicalProductInit SHA-256: f255e860b34454a286c52c6d0f6a1aa6e2fd014fa6d174b1ab5aa3d5741c191e
