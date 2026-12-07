@@ -1,0 +1,11 @@
+# Response to the final V3.2 referee report — V3.3
+
+Thank you for the detailed hand audit of bridge elimination and the proper-vertex corollary. This revision retains the title, which identifies the broader spectral program rather than claiming a completed physical unification. The abstract leads with the precise maximal-grade proper-vertex result and the introduction states its fixed-charge relationship to the geometric framework.
+
+1. **Placement.** Bridge elimination and the global proper-vertex law now immediately follow the connected counterexample and its interpretation. They are Theorem 7.9 and Corollary 7.10; common-cutoff realization is now Theorem 7.12 and the higher divided-difference criterion is Proposition 7.13. No theorem hypotheses or conclusions were changed.
+2. **Proof clarifications.** The face permutation applies the pairing first; the receiving corner is on the running face, away from the broken boundary; when the source and destination faces coincide, the splice is a remove-and-reinsert in one cyclic word. The bridge-status contraction lemma is proved inline using components after deletion. The single-corner contraction case now explicitly retains at least two singular corners.
+3. **Genus.** The corollary explains why the regular maximum is planar while singular bridge elimination preserves the original genus and does not discard positive-genus candidates.
+4. **Notation.** Face colors are typographically distinguished, the local type-10 weight and extrapolation slope are renamed, and the Euler density is identified by a subscript. Earlier cross-references have been regenerated.
+5. **Reproducibility.** All eight unchanged Python checkers were replayed with successful exit status. The packet contains the exact source, PDF, logs, guide, response and SHA-256 manifest. The bridge-removal checker reports 28,256 exhaustive and 337 seeded face designations and 58,644 successful surgeries across the two counting conventions. No DOI, human-referee acceptance or Lean receipt is asserted.
+
+The separate maximizer-inclusion conjecture of Remark 38, sharpness of the singular upper bound and mixed external singular labels remain outside the claims. This is an editorial revision of V3.2, not an additional mathematical theorem or certification.
