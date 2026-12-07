@@ -65,5 +65,82 @@
     "No manuscript, compiler pin, or verifier weakening.",
     "Focused receipts do not establish full manuscript equivalence.",
     "No independent review claimed; no publication or main-branch merge."
-  ]
+  ],
+  "followup_20261207": {
+    "verified_integrated": {
+      "commit": "e1611c95a123d848fabd88c97b95c5a60afd8c94",
+      "run": 47725873729,
+      "propositions": 107,
+      "source_modules": 140,
+      "frozen_audit": "e160a7a32edb67d9812ae1fcc38e3695eb0d5d942112b8f4181034e27a9becf8"
+    },
+    "verified_supplements": [
+      {
+        "run": 47728789419,
+        "commit": "df7d2f3c2fa63768ca6f136ac0aa47cd0394fcb0",
+        "scope": "actual nonlinear pair-law and quantum predictive operator span",
+        "propositions": 4
+      },
+      {
+        "run": 47729556094,
+        "commit": "daf2e5a6d3baf01e245167b696668b2cf36db74a",
+        "scope": "three-interface information costs",
+        "propositions": 3
+      },
+      {
+        "run": 47729659260,
+        "commit": "d5ae54064785a7472baacbbd82695ddc20f2d14a",
+        "scope": "actual 2N-tick isolation experiments and path closure",
+        "propositions": 3
+      },
+      {
+        "run": 47729729820,
+        "commit": "eac2da29ed5e2db28a8493477845840bf97ca80f",
+        "scope": "nested-label and independent-input information ledger",
+        "propositions": 4
+      },
+      {
+        "run": 47729882532,
+        "commit": "8f4aa99b2b01d125ce5f7a486dfd74b11792e6ac",
+        "scope": "nested interface entropy and arbitrary measurable independent seed",
+        "propositions": 2
+      }
+    ],
+    "consolidated": {
+      "branch": "cert/gsp-consolidated-clause-replay-20261206",
+      "commit": "b796870aa4bfb549d0569e588d5ac7a03f3eda0d",
+      "run": 47730496501,
+      "propositions": 123,
+      "status": "pending fresh integrated diagnostic and kernel receipt",
+      "integration_note": "rename conflicting local entropy definition in GSPInformationLedger; frozen type map regenerated from source headers, not independent manuscript review"
+    },
+    "additional": {
+      "classical_product_initialization": {
+        "commit": "ea6349a00c936e7d45ff4fb4d64461bfe149bb13",
+        "run": 47730548800,
+        "status": "diagnostics pass, receipt pending"
+      },
+      "fixed_center": {
+        "commit": "a87c3ee0951eab955c57b187a9a103ed88e78ac2",
+        "run": 47730723739,
+        "status": "repair pending diagnostics"
+      },
+      "parallel_fixed_coordinate": {
+        "commit": "434c82edfa1b550aada73c445e8d701c1e1c1eae",
+        "run": 47729877934,
+        "status": "receipt passed"
+      },
+      "parallel_nonlinear_full": {
+        "commit": "5d5e82e0d1b4d26bcb5542cfdfacc4c380c5f4a6",
+        "run": 47730745161,
+        "status": "pending"
+      },
+      "parallel_example_edges": {
+        "commit": "140940450f8f18be3a051256e00ce694cef75049",
+        "run": 47730408681,
+        "status": "diagnostics pass, receipt pending"
+      }
+    },
+    "remaining_gate": "No full frozen manuscript-to-proposition equivalence audit or independent review completed. Outstanding literal scope includes nonlinear full-law and asymptotics, exact concrete edge specializations, operational quantum-model bridge, unnumbered static coding/marginal examples and digital circuit correspondence. Do not infer completeness from endpoint counts. No manuscript edit or publication."
+  }
 }
