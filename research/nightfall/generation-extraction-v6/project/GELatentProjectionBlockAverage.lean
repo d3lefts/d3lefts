@@ -13,7 +13,7 @@ theorem mean_le_rpow_of_moment {J : Type} [Fintype J]
     (∑ j,w j*x j) ≤ B ^ (1/p) := by
   have hp0 : 0 < p := lt_of_lt_of_le zero_lt_one hp
   have hx0 : 0 ≤ ∑ j,w j*x j := Finset.sum_nonneg fun j _ => mul_nonneg (hw j) (hx j)
-  have h := (Real.convexOn_rpow hp).map_sum_le (t := (Finset.univ : Finset J))
+  have h := (convexOn_rpow hp).map_sum_le (t := (Finset.univ : Finset J))
     (fun j _ => hw j) hw1 (fun j _ => (hx j : x j ∈ Set.Ici (0:ℝ)))
   have h' : (∑ j,w j*x j)^p ≤ B := by
     have hh : (∑ j,w j*x j)^p ≤ ∑ j,w j * x j ^ p := by
