@@ -1,0 +1,18 @@
+{
+  "id": "gsp-nonlinear-fiber",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPNonlinearFiber"
+  ],
+  "declarations": [
+    "Nightfall.GSP.NonlinearFiber.actual_zero_mass",
+    "Nightfall.GSP.NonlinearFiber.compressed_zero_fiber",
+    "Nightfall.GSP.NonlinearFiber.actual_zero_wyner",
+    "Nightfall.GSP.NonlinearFiber.nonlinear_pair_wyner_73",
+    "Nightfall.GSP.NonlinearFiber.nonlinear_pair_conditional_entropy_73"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
