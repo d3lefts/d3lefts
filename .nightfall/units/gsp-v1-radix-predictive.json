@@ -1,0 +1,10 @@
+{
+  "id": "gsp-v1-radix-predictive",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPRadixPredictive"
+  ],
+  "declarations": [
+    "Nightfall.GSP.RevisedBridge.radix_predictive_prefix_rate"
+  ]
+}
