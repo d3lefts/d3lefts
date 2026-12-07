@@ -202,7 +202,7 @@ jobs:
           EXPECTED_SELECTION_SHA256: ${{ needs.selection.outputs.selection_sha256 }}
         run: python3 scripts/nightfall_endpoint_plan.py --workflow-selection "$RUNNER_TEMP/selection.json"
       - uses: ./.github/actions/setup-nightfall-lean
-      - name: Compile and kernel-check this dependency-closed shard
+      - name: Compile dependency-closed shard for final independent kernel check
         env:
           LANE: ${{ matrix.lane }}
           LANES: ${{ needs.selection.outputs.lanes }}
