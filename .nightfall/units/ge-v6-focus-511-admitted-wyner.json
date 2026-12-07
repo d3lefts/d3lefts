@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-511-admitted-wyner",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEMixWynerRisk"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Mix.compressed_sign_effect_unit",
+    "Nightfall.GEv6.Mix.quadratic_wyner_risk_admitted"
+  ]
+}
