@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-92-head-strip",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorSameHeadFiber"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.pair_same_head_strip"
+  ]
+}
