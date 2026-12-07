@@ -1,0 +1,11 @@
+{
+  "id": "gsp-v1-graph-prefix",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPExactGraphPrefix"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Manuscript.strong_graph_prefix_attainment",
+    "Nightfall.GSP.Manuscript.weak_graph_prefix_attainment"
+  ]
+}
