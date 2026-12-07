@@ -14,12 +14,14 @@ theorem tensor_site_distance_zero (L : ℕ) (x y : Sites L) :
     change PUnit at x y
     cases x
     cases y
-    simp [tensorSiteDistance]
+    exact ⟨fun _ => rfl,fun _ => rfl⟩
   | succ L ih =>
     change Fin 3 × Sites L at x y
     obtain ⟨i,x⟩ := x
     obtain ⟨j,y⟩ := y
-    by_cases h : i=j <;> simp [tensorSiteDistance,h,ih]
+    change ((if i=j then 0 else 1) + tensorSiteDistance L x y = 0) ↔
+      ((i,x) : Fin 3 × Sites L) = (j,y)
+    by_cases h : i=j <;> simp [h,ih,Prod.mk.injEq]
 
 theorem tensor_coefficient_has_one (L : ℕ) (x : Sites L) :
     ∃ b, tensorCoefficient L x b = 1 := by
@@ -52,7 +54,12 @@ theorem head_probe_add (L : ℕ) (k : Fin 3) (a b : BasisSites (L+1) → ZMod 2)
     headProbe L k (a+b) = headProbe L k a + headProbe L k b := by
   funext y
   unfold headProbe
-  split_ifs <;> simp only [Pi.add_apply] <;> ring
+  split_ifs
+  · rfl
+  · rfl
+  · change (a (0,y) + b (0,y)) + (a (1,y) + b (1,y)) =
+      a (0,y) + a (1,y) + (b (0,y) + b (1,y))
+    ring
 
 /-- Probe k annihilates precisely ternary factor k. Every surviving
 one-dimensional factor contributes unit scaling because the field is F₂. -/
@@ -61,17 +68,17 @@ theorem head_probe_coefficient (L : ℕ) (k i : Fin 3) (x : Sites L) :
       if k=i then 0 else tensorCoefficient L x := by
   funext y
   let a := tensorCoefficient L x y
-  have h : (if k=0 then ternaryFactor i 1 * a else if k=1 then ternaryFactor i 0 * a else
-      ternaryFactor i 0 * a+ternaryFactor i 1 * a) = if k=i then 0 else a := by
-    fin_cases k <;> fin_cases i <;> fin_cases a <;> decide
-  simpa only [headProbe,tensorCoefficient,ite_apply,Pi.zero_apply] using h
+  have h : ∀ (k i : Fin 3) (a : ZMod 2),
+      (if k=0 then ternaryFactor i 1 * a else if k=1 then ternaryFactor i 0 * a else
+        ternaryFactor i 0 * a+ternaryFactor i 1 * a) = if k=i then 0 else a := by decide
+  simpa only [headProbe,tensorCoefficient,ite_apply,Pi.zero_apply] using h k i a
 
 theorem tensor_coefficient_injective (L : ℕ) : Function.Injective (tensorCoefficient L) := by
   induction L with
   | zero =>
     intro x y _
     change PUnit at x y
-    exact Subsingleton.elim _ _
+    cases x <;> cases y <;> rfl
   | succ L ih =>
     intro x y he
     change Fin 3 × Sites L at x y
@@ -111,7 +118,7 @@ theorem tensor_pair_sum_pure_iff_distance_one (L : ℕ) (x y : Sites L) (hne : x
   induction L with
   | zero =>
     change PUnit at x y
-    exact False.elim (hne (Subsingleton.elim _ _))
+    exact False.elim (hne (by cases x <;> cases y <;> rfl))
   | succ L ih =>
     change Fin 3 × Sites L at x y
     obtain ⟨i,x⟩ := x
@@ -131,7 +138,7 @@ theorem tensor_pair_sum_pure_iff_distance_one (L : ℕ) (x y : Sites L) (hne : x
           have hp := congrArg (headProbe L i) hz
           rw [head_probe_add,head_probe_coefficient,head_probe_coefficient,head_probe_coefficient,
             if_pos rfl,if_neg hn,zero_add] at hp
-          exact tensor_coefficient_ne_zero L z hp.symm
+          exact tensor_coefficient_ne_zero L z (by simpa using hp.symm)
         subst a
         obtain ⟨k,hk⟩ := exists_ne i
         have hp := congrArg (headProbe L k) hz
