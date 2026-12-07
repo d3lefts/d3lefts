@@ -12,9 +12,12 @@ variable {U V : Type} [Fintype U] [DecidableEq U] [Fintype V] [DecidableEq V]
 
 theorem trace_outer (v : EuclideanSpace ℂ U) :
     (outer v).trace = (‖v‖ ^ 2 : ℝ) := by
-  push_cast
-  rw [← inner_self_eq_norm_sq_to_K (𝕜 := ℂ) v]
-  simp [outer,Matrix.trace,EuclideanSpace.inner_eq_star_dotProduct,dotProduct,mul_comm]
+  calc
+    _ = inner ℂ v v := by
+      simp [outer,Matrix.trace,EuclideanSpace.inner_eq_star_dotProduct,dotProduct,mul_comm]
+    _ = _ := by
+      push_cast
+      exact inner_self_eq_norm_sq_to_K (𝕜 := ℂ) v
 
 theorem psd_column_normalized (D : Matrix U U ℂ) (hD : D.PosSemidef) (htr : D.trace = 1) :
     (∑ j, ‖psdColumn D hD j‖ ^ 2) = 1 := by
