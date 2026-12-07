@@ -45,12 +45,13 @@ theorem actual_affine_fourier_bias (L : Submodule (ZMod 2) V) (c : V → ℝ) (B
 theorem posterior_indicator_variance_formula (L : Submodule (ZMod 2) V)
     (f : AddChar V ℂ → ℝ) (hf : ∀ s, f s = 0 ∨ f s = 1) (s0 : AddChar V ℂ) :
     postVar L f s0 = postMean L f s0 * (1 - postMean L f s0) := by
+  letI := quotFintype L
   let m := postMean L f s0
   let N := (Fintype.card (V ⧸ L) : ℝ)
   have hN : N ≠ 0 := by dsimp [N]; positivity
   have hm : (∑ t : AddChar (V ⧸ L) ℂ, f (post L s0 t)) = N * m := by
-    dsimp [m,N,postMean]
-    field_simp
+    have hn := (div_mul_cancel₀ (∑ t : AddChar (V ⧸ L) ℂ, f (post L s0 t)) hN).symm
+    exact hn.trans (mul_comm _ _)
   have hcount : (∑ _t : AddChar (V ⧸ L) ℂ, (1 : ℝ)) = N := card_addChar_quot L
   have hsq (t : AddChar (V ⧸ L) ℂ) :
       (f (post L s0 t) - m)^2 =
