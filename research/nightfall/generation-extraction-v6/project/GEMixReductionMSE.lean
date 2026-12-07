@@ -80,7 +80,7 @@ theorem actual_decoded_reduction_mse (ℓ : ι → V) (S : Finset ι)
   have h2 : ∑ w, p w * ((∑ s, (μ w s - T w s)^2) / N) ≤ η' := by
     dsimp [μ,T,N,g]
     simp_rw [posterior_mean_actual_decoded ℓ S pw Kh σ hσ]
-    rw [regroup ℓ S p σ]
+    rw [regroup ℓ S p σ (fun x z => (decodedAcceptance ℓ S pw Kh x z - t x z)^2)]
     simp_rw [actual_decoded_joint_factorization ℓ S σ hσ hind p]
     calc
       _ = ∑ x, maskedReadMass S x * (∑ z, decodedSignLaw ℓ S p σ z *
