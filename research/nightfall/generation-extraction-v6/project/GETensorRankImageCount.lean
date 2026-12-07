@@ -51,7 +51,11 @@ theorem distance_two_image_count (L : ℕ) :
     exact (nonpure_pair_distance_strata L x y u v (by omega) hu he).1 hd)
   have he' : t.val = pairVector L (x,y) := hw.symm
   let e₀ : {p : Sites L × Sites L // t.val = pairVector L p} ≃ PairFiber L t.val := Equiv.refl _
-  exact (Fintype.card_congr (e.trans e₀)).trans (by
+  let ee : {w : PairStratum L (· = 2) // f w = t.val} ≃ PairFiber L t.val :=
+    e.trans e₀
+  have hh : Fintype.card {w : PairStratum L (· = 2) // f w = t.val} =
+      Fintype.card (PairFiber L t.val) := Fintype.card_congr ee
+  exact hh.trans (by
     change Fintype.card (PairFiber L t.val) = 6
     rw [he']
     exact distance_two_fiber_card L x y hd)
@@ -75,11 +79,16 @@ theorem far_image_count (L : ℕ) :
       simpa only [tensor_site_distance_comm L y x] using hd)
   have he' : t.val = pairVector L (x,y) := hw.symm
   let e₀ : {p : Sites L × Sites L // t.val = pairVector L p} ≃ PairFiber L t.val := Equiv.refl _
-  exact (Fintype.card_congr (e.trans e₀)).trans (by
+  let ee : {w : PairStratum L (fun k => 3 ≤ k) // f w = t.val} ≃ PairFiber L t.val :=
+    e.trans e₀
+  have hh : Fintype.card {w : PairStratum L (fun k => 3 ≤ k) // f w = t.val} =
+      Fintype.card (PairFiber L t.val) := Fintype.card_congr ee
+  exact hh.trans (by
     change Fintype.card (PairFiber L t.val) = 2
     rw [he']
     obtain ⟨e'⟩ := far_pair_fiber_equiv_bool L x y hd
-    exact (Fintype.card_congr e').trans (show Fintype.card Bool = 2 by decide))
+    let eb : PairFiber L (pairVector L (x,y)) ≃ Bool := e'
+    exact (Fintype.card_congr eb).trans (show Fintype.card Bool = 2 by decide))
 
 theorem pair_shell_count (L k : ℕ) :
     Fintype.card (PairStratum L (· = k)) = 3^L * (2^k * L.choose k) := by
