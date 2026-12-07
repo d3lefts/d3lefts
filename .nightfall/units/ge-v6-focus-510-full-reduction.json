@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-510-full-reduction",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEMixReductionExact"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.Mix.stage1_actual_transcript_law",
+    "Nightfall.GEv6.Mix.actual_coset_sign_reduction"
+  ]
+}
