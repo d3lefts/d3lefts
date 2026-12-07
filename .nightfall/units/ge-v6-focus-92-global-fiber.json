@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-92-global-fiber",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorDistanceTwoFiber"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.mixed_fiber_card_six",
+    "Nightfall.GEv6.TensorAxis.distance_two_fiber_card"
+  ]
+}
