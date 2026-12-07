@@ -778,5 +778,131 @@ class ParallelReplayTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 replay_workers()
 
+class DistributedReplayTests(unittest.TestCase):
+    def test_critical_path_priority(self):
+        from nightfall_source_replay import critical_path_ranks, schedule_modules
+        edges = {"A": [], "Z": [], "Z1": ["Z"], "Z2": ["Z1"], "Main": ["A", "Z2"]}
+        self.assertGreater(critical_path_ranks(list(edges), edges)["Z"],
+                           critical_path_ranks(list(edges), edges)["A"])
+        order = []
+        schedule_modules(list(edges), edges, order.append, 1)
+        self.assertEqual(order[0], "Z")
+        self.assertEqual(order[-1], "Main")
+
+    def test_partition_is_ancestor_closed_and_distributes_wide_fanout(self):
+        from nightfall_source_replay import shard_plan
+        edges = {"Base": []}
+        edges.update({f"S{i}": ["Base"] for i in range(64)})
+        edges["Main"] = [f"S{i}" for i in range(64)]
+        modules = list(edges)
+        plan = shard_plan(modules, edges, 8)
+        self.assertEqual(plan, shard_plan(modules, edges, 8))
+        self.assertEqual(len(plan), 8)
+        self.assertEqual(set().union(*(set(x) for x in plan)), set(modules) - {"Main"})
+        for lane in plan:
+            self.assertTrue(5 <= len(lane) <= 12)
+            self.assertTrue(all(set(edges[m]) <= set(lane) for m in lane))
+
+    def test_shard_transport_rejects_stale_dependency_and_corruption(self):
+        from nightfall_source_replay import object_identity, restore_shard_object
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / "shard"
+            origin = base / "objects" / "Foo" / "Bar.olean"
+            origin.parent.mkdir(parents=True)
+            origin.write_bytes(b"proof")
+            origin.with_suffix(".olean.private").write_bytes(b"private")
+            dest = Path(tmp) / "target" / "Bar.olean"
+            dest.parent.mkdir()
+            record = {"Foo.Bar": {"source_key": "key", "dependencies": {"Core": "hash"},
+                                  "files": object_identity(origin)}}
+            candidates = [(base, record)]
+            self.assertFalse(restore_shard_object(dest, "Foo.Bar", "stale", {"Core":"hash"}, candidates))
+            self.assertFalse(restore_shard_object(dest, "Foo.Bar", "key", {"Core":"wrong"}, candidates))
+            self.assertFalse(dest.exists())
+            self.assertTrue(restore_shard_object(dest, "Foo.Bar", "key", {"Core":"hash"}, candidates))
+            self.assertEqual(object_identity(dest), record["Foo.Bar"]["files"])
+            origin.write_bytes(b"tampered")
+            with self.assertRaisesRegex(ValueError, "corrupted shard object"):
+                restore_shard_object(dest, "Foo.Bar", "key", {"Core":"hash"}, candidates)
+
+    def test_prior_run_trust_boundary(self):
+        from nightfall_source_replay import validate_prior_run
+        repo = "owner/repo"
+        good = {"id": 12, "status": "completed", "conclusion": "success",
+                "event": "workflow_dispatch", "path": ".github/workflows/nightfall-certify.yml",
+                "head_branch": "main", "head_repository": {"full_name": repo}, "head_sha": "a"*40}
+        self.assertEqual(validate_prior_run(good, repo, 12), "a"*40)
+        for patch in ({"id": 13}, {"event": "pull_request"}, {"status": "in_progress"},
+                      {"conclusion": "failure"}, {"head_repository": {"full_name": "fork/repo"}},
+                      {"head_branch": "untrusted"}, {"path": ".github/workflows/other.yml"},
+                      {"head_sha": "not-a-commit"}):
+            with self.assertRaisesRegex(ValueError, "not an eligible"):
+                validate_prior_run(dict(good, **patch), repo, 12)
+
+    def test_cross_commit_reuse_rebuilds_the_current_statement_model(self):
+        from nightfall_source_replay import prior_rebuild_modules
+        model = {"Definitions": "a"*64, "Statements": "b"*64}
+        self.assertEqual(prior_rebuild_modules({"statement_sources": model}, model, "old", "new"), set(model))
+        self.assertEqual(prior_rebuild_modules({}, None, "same", "same"), set())
+        for unit, actual in (({}, None), ({"statement_sources": model}, {"Statements": "b"*64})):
+            with self.assertRaisesRegex(ValueError, "frozen typed statement model"):
+                prior_rebuild_modules(unit, actual, "old", "new")
+
+    def test_prior_artifact_authentication_round_trip_and_digest_attack(self):
+        import base64
+        import hashlib
+        import io
+        import json
+        import zipfile
+        from nightfall_source_replay import REUSE_ENGINE_FILES, trusted_prior_objects
+        repo, commit, run_id = "owner/repo", "a"*40, 12
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            root.mkdir()
+            for name in REUSE_ENGINE_FILES:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(name)
+            data = io.BytesIO()
+            record = {"Foo": {"status": "fresh-compile-and-kernel-pass",
+                              "source_key": "key", "dependencies": {},
+                              "files": {"Foo.olean": hashlib.sha256(b"proof").hexdigest()}}}
+            with zipfile.ZipFile(data, "w") as z:
+                z.writestr("objects.json", json.dumps({"run_id": str(run_id), "commit": commit, "records": record}))
+                z.writestr("objects/Foo.olean", b"proof")
+            archive = data.getvalue()
+            artifact = {"id": 99, "name": "nightfall-reusable-objects", "expired": False,
+                        "digest": "sha256:" + hashlib.sha256(archive).hexdigest(),
+                        "workflow_run": {"id": run_id, "head_sha": commit}}
+            run = {"id": run_id, "status": "completed", "conclusion": "success", "event": "workflow_dispatch",
+                   "path": ".github/workflows/nightfall-certify.yml", "head_branch": "main",
+                   "head_repository": {"full_name": repo}, "head_sha": commit}
+            prefix = "/repos/" + repo
+            def get(cmd):
+                path = cmd[-1]
+                if path == prefix + "/actions/runs/" + str(run_id):
+                    value = run
+                elif "/artifacts?" in path:
+                    value = {"artifacts": [artifact]}
+                else:
+                    name = path.split("/contents/", 1)[1].split("?", 1)[0]
+                    value = {"encoding": "base64", "content": base64.b64encode((root / name).read_bytes()).decode()}
+                return json.dumps(value).encode()
+            def download(cmd, stdout, check):
+                self.assertTrue(check)
+                self.assertTrue(cmd[-1].endswith("/artifacts/99/zip"))
+                stdout.write(archive)
+            with patch.dict(os.environ, {"GITHUB_REPOSITORY": repo, "GITHUB_RUN_ID": "13"}), \
+                 patch("nightfall_source_replay.subprocess.check_output", side_effect=get), \
+                 patch("nightfall_source_replay.subprocess.run", side_effect=download):
+                destination = Path(tmp) / "good"
+                records, provenance = trusted_prior_objects(root, destination, run_id)
+                self.assertEqual(records, record)
+                self.assertEqual(provenance["artifact_id"], 99)
+                self.assertEqual((destination / "objects/Foo.olean").read_bytes(), b"proof")
+                artifact["digest"] = "sha256:" + "0"*64
+                with self.assertRaisesRegex(ValueError, "digest mismatch"):
+                    trusted_prior_objects(root, Path(tmp) / "bad", run_id)
+
 if __name__ == "__main__":
     unittest.main()

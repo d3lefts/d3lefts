@@ -1,9 +1,8 @@
 name: NIGHTFALL manuscript certification
 # One workflow for every manuscript.
-#  1. diagnostics: compiles the declared transitive import closure on the pinned
-#     toolchain, continues past failures, reports ALL errors at once (cached between runs).
-#  2. receipt: only if diagnostics is fully green, a fresh uncached kernel replay
-#     (leanchecker + named axiom audit) of the unit's declared endpoints.
+# Receipt mode: select once, compile once, independently kernel-check every
+# module, and audit exact typed endpoints. Diagnostics mode is an explicit
+# separate cached development pass; it never supplies a receipt.
 # Select the unit in .nightfall/certify.json, or pass `unit` to workflow_dispatch.
 on:
   push:
@@ -15,6 +14,11 @@ on:
       - '.nightfall/**'
       - 'docs/lean-compiler-lock.json'
       - 'research/nightfall/**'
+      - '!research/nightfall/**/*.md'
+      - '!research/nightfall/**/*.pdf'
+      - '!research/nightfall/**/*.tex'
+      - '!research/nightfall/**/*.png'
+      - '!research/nightfall/**/*.jpg'
       - 'scripts/nightfall_dev_compile.py'
       - 'scripts/nightfall_dev_cache.py'
       - 'scripts/nightfall_endpoint_plan.py'
@@ -39,11 +43,21 @@ on:
         type: choice
         options: [receipt, diagnostics]
         default: receipt
+      distribution:
+        description: 'Auto-distribute large projects, or force one/eight runners'
+        type: choice
+        options: [auto, single, distributed]
+        default: auto
+      reuse_run_id:
+        description: 'Optional successful original run ID; recheck matching objects instead of rerunning tactics'
+        required: false
+        type: string
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: certify-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   regression:
     if: github.event_name == 'pull_request'
@@ -54,13 +68,16 @@ jobs:
           persist-credentials: false
       - name: Test repair and receipt transport contracts
         run: python3 -m unittest discover -s scripts -p 'test_nightfall_repair_contract.py'
-  diagnostics:
+  selection:
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 5
     outputs:
       selection_sha256: ${{ steps.unit.outputs.selection_sha256 }}
       mode: ${{ steps.unit.outputs.mode }}
       scope: ${{ steps.unit.outputs.scope }}
+      lanes: ${{ steps.lanes.outputs.lanes }}
+      reuse_run_id: ${{ steps.lanes.outputs.reuse_run_id }}
+      matrix: ${{ steps.lanes.outputs.matrix }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -68,10 +85,63 @@ jobs:
       - id: unit
         name: Resolve and validate one replay unit
         env:
-          REQUESTED_UNIT: ${{ inputs.unit || '' }}
+          REQUESTED_UNIT: ${{ github.event_name == 'pull_request' && '.nightfall/units/compiler-typed-smoke.json' || inputs.unit || '' }}
           REQUESTED_INVENTORY: ${{ inputs.inventory || '' }}
           REQUESTED_IDS: ${{ inputs.obligations || '' }}
           REQUESTED_MODE: ${{ inputs.mode || '' }}
+        run: python3 scripts/nightfall_endpoint_plan.py --workflow-selection "$RUNNER_TEMP/selection.json"
+      - id: lanes
+        name: Choose bounded runner fanout
+        env:
+          DISTRIBUTION: ${{ inputs.distribution || '' }}
+          EVENT_NAME: ${{ github.event_name }}
+          REUSE_RUN: ${{ inputs.reuse_run_id || '' }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          selection = json.loads((Path(os.environ["RUNNER_TEMP"]) / "selection.json").read_bytes())
+          project = Path(selection["unit"]["directory"]) / "project"
+          count = sum(1 for _ in project.rglob("*.lean"))
+          # Checked-in cert/* selectors can resume without a manual dispatch.
+          selector = json.loads(Path(".nightfall/certify.json").read_text()) if os.environ["EVENT_NAME"] == "push" else {}
+          policy = os.environ["DISTRIBUTION"] or selector.get("distribution", "auto")
+          if policy not in ("auto", "single", "distributed"):
+              raise ValueError("invalid distribution")
+          reuse = os.environ["REUSE_RUN"] or str(selector.get("reuse_run_id", ""))
+          if reuse and (not reuse.isascii() or not reuse.isdecimal() or int(reuse) < 1
+                        or selection["mode"] != "receipt" or policy == "distributed"):
+              raise ValueError("reuse requires a positive original run ID and receipt mode without forced distribution")
+          lanes = 0
+          if selection["mode"] == "receipt" and not reuse:
+              if policy == "distributed":
+                  lanes = 8
+              elif policy == "auto":
+                  # PR exercises artifact transfer on the small typed smoke project.
+                  lanes = 2 if os.environ["EVENT_NAME"] == "pull_request" else (8 if count >= 128 else 0)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print("lanes=" + str(lanes), file=f)
+              print("reuse_run_id=" + reuse, file=f)
+              print("matrix=" + json.dumps(list(range(lanes or 1))), file=f)
+          print(f"Project files={count}; distributed lanes={lanes}")
+          PY
+  diagnostics:
+    needs: selection
+    if: needs.selection.outputs.mode == 'diagnostics'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: unit
+        name: Resolve and validate one replay unit
+        env:
+          REQUESTED_UNIT: ${{ github.event_name == 'pull_request' && '.nightfall/units/compiler-typed-smoke.json' || inputs.unit || '' }}
+          REQUESTED_INVENTORY: ${{ inputs.inventory || '' }}
+          REQUESTED_IDS: ${{ inputs.obligations || '' }}
+          REQUESTED_MODE: ${{ inputs.mode || '' }}
+          EXPECTED_SELECTION_SHA256: ${{ needs.selection.outputs.selection_sha256 }}
         run: python3 scripts/nightfall_endpoint_plan.py --workflow-selection "$RUNNER_TEMP/selection.json"
       - uses: ./.github/actions/setup-nightfall-lean
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
@@ -113,11 +183,61 @@ jobs:
       - name: Fail unless every required module compiled
         if: steps.compile.outcome != 'success'
         run: exit 1
-  receipt:
-    needs: diagnostics
-    if: needs.diagnostics.outputs.mode == 'receipt'
+  shard:
+    needs: selection
+    if: needs.selection.outputs.mode == 'receipt' && needs.selection.outputs.lanes != '0'
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        lane: ${{ fromJSON(needs.selection.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Recreate and verify the frozen selection
+        env:
+          REQUESTED_UNIT: ${{ github.event_name == 'pull_request' && '.nightfall/units/compiler-typed-smoke.json' || inputs.unit || '' }}
+          REQUESTED_INVENTORY: ${{ inputs.inventory || '' }}
+          REQUESTED_IDS: ${{ inputs.obligations || '' }}
+          REQUESTED_MODE: ${{ inputs.mode || '' }}
+          EXPECTED_SELECTION_SHA256: ${{ needs.selection.outputs.selection_sha256 }}
+        run: python3 scripts/nightfall_endpoint_plan.py --workflow-selection "$RUNNER_TEMP/selection.json"
+      - uses: ./.github/actions/setup-nightfall-lean
+      - name: Compile dependency-closed shard for final independent kernel check
+        env:
+          LANE: ${{ matrix.lane }}
+          LANES: ${{ needs.selection.outputs.lanes }}
+        run: |
+          set -euo pipefail
+          python3 scripts/nightfall_source_replay.py --out "$RUNNER_TEMP/shard" \
+            --selection-file "$RUNNER_TEMP/selection.json" --shard "$LANE" --lanes "$LANES"
+          test -s "$RUNNER_TEMP/shard/shard.json"
+          test ! -e "$RUNNER_TEMP/shard/receipt.json"
+      - if: success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: nightfall-proof-shard-${{ matrix.lane }}
+          path: |
+            ${{ runner.temp }}/shard/shard.json
+            ${{ runner.temp }}/shard/objects
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: nightfall-failed-shard-${{ matrix.lane }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/shard
+          if-no-files-found: warn
+          retention-days: 14
+  receipt:
+    needs: [selection, shard]
+    if: always() && !cancelled() && needs.selection.result == 'success' && needs.selection.outputs.mode == 'receipt' && (needs.shard.result == 'success' || (needs.shard.result == 'skipped' && needs.selection.outputs.lanes == '0'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -131,27 +251,51 @@ jobs:
             exit 1
           fi
       - id: unit
-        name: Recreate and verify the diagnostic selection
+        name: Recreate and verify the frozen selection
         env:
-          REQUESTED_UNIT: ${{ inputs.unit || '' }}
+          REQUESTED_UNIT: ${{ github.event_name == 'pull_request' && '.nightfall/units/compiler-typed-smoke.json' || inputs.unit || '' }}
           REQUESTED_INVENTORY: ${{ inputs.inventory || '' }}
           REQUESTED_IDS: ${{ inputs.obligations || '' }}
           REQUESTED_MODE: ${{ inputs.mode || '' }}
-          EXPECTED_SELECTION_SHA256: ${{ needs.diagnostics.outputs.selection_sha256 }}
+          EXPECTED_SELECTION_SHA256: ${{ needs.selection.outputs.selection_sha256 }}
         run: |
           set -euo pipefail
           test -n "$EXPECTED_SELECTION_SHA256"
           python3 scripts/nightfall_endpoint_plan.py --workflow-selection "$RUNNER_TEMP/selection.json"
       - uses: ./.github/actions/setup-nightfall-lean
-      - name: Fresh uncached kernel replay and named axiom audit
+      - if: needs.selection.outputs.lanes != '0'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: nightfall-proof-shard-*
+          path: ${{ runner.temp }}/proof-shards
+      - name: Fresh kernel replay and named axiom audit
+        env:
+          LANES: ${{ needs.selection.outputs.lanes }}
+          REUSE_RUN: ${{ needs.selection.outputs.reuse_run_id }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          args=(--export-objects "$RUNNER_TEMP/reusable-objects")
+          if [[ -n "$REUSE_RUN" ]]; then
+            args+=(--reuse-run "$REUSE_RUN")
+          fi
+          if [[ "$LANES" != 0 ]]; then
+            args+=(--shard-dir "$RUNNER_TEMP/proof-shards" --lanes "$LANES")
+          fi
           python3 scripts/nightfall_source_replay.py --out "$RUNNER_TEMP/receipt" \
-            --selection-file "$RUNNER_TEMP/selection.json" 2>&1 | tee "$RUNNER_TEMP/receipt.log"
+            --selection-file "$RUNNER_TEMP/selection.json" "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/receipt.log"
           grep -Fx 'PASS: source-only kernel replay and named axiom audit' "$RUNNER_TEMP/receipt.log"
           test "$(cat "$RUNNER_TEMP/receipt/commit.txt")" = "$GITHUB_SHA"
           test -s "$RUNNER_TEMP/receipt/source-sha256.json"
           test -s "$RUNNER_TEMP/receipt/receipt.json"
+          test -s "$RUNNER_TEMP/receipt/replay-metrics.json"
+          test -s "$RUNNER_TEMP/reusable-objects/objects.json"
+          if [[ -n "$REUSE_RUN" ]]; then
+            python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["mode"]=="verified-prior-object-kernel-replay"' "$RUNNER_TEMP/receipt/replay-metrics.json"
+          fi
+          if [[ "$LANES" != 0 ]]; then
+            python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["mode"]=="distributed-source-rebuild" and r["reused_objects"]>0' "$RUNNER_TEMP/receipt/replay-metrics.json"
+          fi
           echo "Kernel receipt: PASS for commit $GITHUB_SHA (selected named endpoints only; manuscript status requires authoritative coverage audit)" >> "$GITHUB_STEP_SUMMARY"
       - if: success()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -162,6 +306,16 @@ jobs:
             ${{ runner.temp }}/receipt.log
           if-no-files-found: error
           retention-days: 90
+      - if: success() && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: nightfall-reusable-objects
+          path: |
+            ${{ runner.temp }}/reusable-objects/objects.json
+            ${{ runner.temp }}/reusable-objects/objects
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
