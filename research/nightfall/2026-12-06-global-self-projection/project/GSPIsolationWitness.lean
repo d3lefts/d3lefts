@@ -15,7 +15,7 @@ are included in this set. -/
 def pathSet : ℕ → (i : I) → Set (X i→ₗ[K] K)
   | 0,i => C i
   | t+1,j => pathSet t j ∪
-      {f | ∃ a i (g : X i→ₗ[K] K),g∈pathSet t i ∧ f=g.comp (M a i j)}
+      {f | ∃ (a : A) (i : I) (g : X i→ₗ[K] K),g∈pathSet t i ∧ f=g.comp (M a i j)}
 
 def pathSpan (t : ℕ) (i : I) : Submodule K (X i→ₗ[K] K) :=
   Submodule.span K (pathSet C M t i)
@@ -138,7 +138,7 @@ The path's initial projection and next original mode cost two ticks.
 The terminal record costs no extra transition. -/
 theorem path_witness (t : ℕ) (j : I) (f : X j→ₗ[K] K)
     (hf : f∈pathSet C M t j) :
-    ∃ i (g : X i→ₗ[K] K),g∈C i ∧
+    ∃ (i : I) (g : X i→ₗ[K] K),g∈C i ∧
       ∃ w : List (Sum A I),w.length≤2*t ∧
         f.comp (readBlock j)=(g.comp (readBlock i)).comp (word M w) := by
   induction t generalizing j with
@@ -165,7 +165,7 @@ combinations treated as executable experiments. -/
 theorem strong_basis_isolation [Fintype K] [DecidableEq K] [∀ i,Fintype (X i)]
     (j : I) :
     ∃ b : Module.Basis (Fin (Module.finrank K (leastRows C M j))) K (leastRows C M j),
-      ∀ k,∃ i (g : X i→ₗ[K] K),g∈C i ∧
+      ∀ k,∃ (i : I) (g : X i→ₗ[K] K),g∈C i ∧
         ∃ w : List (Sum A I),w.length≤2*(∑ l,Module.finrank K (X l)) ∧
           (b k).val.comp (readBlock j)=(g.comp (readBlock i)).comp (word M w) := by
   obtain ⟨b,hb⟩ := actual_span_basis (leastRows C M j)
