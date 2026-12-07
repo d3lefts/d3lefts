@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-92-image-count",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GETensorRankImageCount"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.TensorAxis.distance_two_image_count",
+    "Nightfall.GEv6.TensorAxis.far_image_count",
+    "Nightfall.GEv6.TensorAxis.pair_shell_count"
+  ]
+}
