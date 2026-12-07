@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-73-cylinder-normalization",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GECylinderNormalization"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.fixed_cylinder_root_mass",
+    "Nightfall.GEv6.fixed_cylinder_root_joint",
+    "Nightfall.GEv6.cylinder_normalized_read_info_unique"
+  ]
+}
