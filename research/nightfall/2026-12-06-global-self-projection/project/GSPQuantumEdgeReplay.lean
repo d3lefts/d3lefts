@@ -76,7 +76,9 @@ theorem edge_prefix_replay (N : A → I → I → Prop)
     funext a x j
     exact hn a j x
   intro t i
-  rw [hh,ho]
+  rw [hh]
+  dsimp only
+  rw [ho i (run next (w.take t) z)]
 
 end Edge
 end
