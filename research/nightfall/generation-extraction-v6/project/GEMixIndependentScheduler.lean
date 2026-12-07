@@ -36,10 +36,12 @@ theorem stage1_with_independent_labels (ℓ : ι → V) (pw : ι → ℝ) (hpw :
   have hent : (SV.card : ℝ) ≤ entropy (pushV ℓ pw) / (2 * η * Real.log 2) := by
     have hl : 0 < Real.log 2 := Real.log_pos (by norm_num)
     have hH : 0 ≤ entropy (push (Submodule.span (ZMod 2) (SV : Set V)) (pushV ℓ pw)) :=
-      entropy_law_nonnegative _ (push_nonneg _ _ hw) (by rw [push_total, hw1])
+      entropy_law_nonnegative _ (OneQuery.push_nonneg _ _ hw)
+        ((OneQuery.push_total (Submodule.span (ZMod 2) (SV : Set V)) (pushV ℓ pw)).trans hw1)
     rw [le_div_iff₀ (by positivity)]
-    have := hInv.budget
-    nlinarith
+    calc
+      _ = 2 * η * Real.log 2 * (SV.card : ℝ) := by ring
+      _ ≤ _ := hInv.budget.trans (sub_le_self _ hH)
   have hLI : LinearIndependent (ZMod 2) (fun v : SV => (v : V)) := by
     apply linearIndependent_iff_card_le_finrank_span.mpr
     have heq : Set.range (fun v : SV => (v : V)) = (SV : Set V) := by
@@ -76,7 +78,7 @@ theorem stage1_with_independent_labels (ℓ : ι → V) (pw : ι → ℝ) (hpw :
   · intro j hj
     obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp hj
     exact (hrep_spec v hv).2
-  · let f : (SV.image rep : Finset ι) → SV := fun j =>
+  · let f : ↥(SV.image rep) → ↥SV := fun j =>
       ⟨ℓ j, by
         obtain ⟨v, hv, he⟩ := Finset.mem_image.mp j.property
         simpa [← he, (hrep_spec v hv).1] using hv⟩
