@@ -11,7 +11,7 @@ noncomputable section
 /-- Private lifted coordinates are local independent refinements of the
 public cancellation registers. The optimized conditional Wyner cost,
 not only the predictive alphabet cardinalities, is unchanged. -/
-theorem lifted_wyner_53 {K : Type} [Field K] [Fintype K]
+theorem lifted_wyner_53 {K : Type} [Field K] [Fintype K] [DecidableEq K]
     (k n d : ℕ) :
     let V := Fin n→K
     let W := LocalLift (Fin (d-1)) V
@@ -32,6 +32,7 @@ theorem lifted_wyner_53 {K : Type} [Field K] [Fintype K]
   let L : W→ₗ[K] V := LinearMap.fst K V (Fin (d-1)→V)
   have hpush : sliceMass (labels z) (uniform (I→W))=uniform (I→V) := by
     rw [←uniform_product]
+    change sliceMass (fun (x : I→W) i=>z i (x i)) (prodMass (fun _ : I=>uniform W))=uniform (I→V)
     rw [separate_label_law]
     have hl : ∀ i,sliceMass (z i) (uniform W)=uniform V := fun i=>
       uniform_linear_image L (hz i)
