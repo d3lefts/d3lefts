@@ -1,0 +1,17 @@
+{
+  "id": "gsp-digital-realization",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPDigitalRealization"
+  ],
+  "declarations": [
+    "Nightfall.GSP.Digital.finite_truth_table",
+    "Nightfall.GSP.Digital.binary_register_minimum",
+    "Nightfall.GSP.Digital.finite_digital_map",
+    "Nightfall.GSP.Digital.controller_register_cost"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
