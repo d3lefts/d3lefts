@@ -44,7 +44,8 @@ theorem code_sub : ∀ n (x y : Site n→F),InCode n x→InCode n y→InCode n (
     constructor
     · exact fun i=>ih _ _ (hx.1 i) (hy.1 i)
     · intro j
-      simp only [Pi.sub_apply,Finset.sum_sub_distrib,hx.2 j,hy.2 j,sub_self]
+      change (∑ i : Fin 3, (x (i,j) - y (i,j))) = 0
+      rw [Finset.sum_sub_distrib, hx.2 j, hy.2 j, sub_self]
 
 def weight (n : ℕ) (x : Site n→F) : ℕ :=
   ∑ i,if x i=0 then 0 else 1
@@ -95,7 +96,7 @@ theorem tensor_distance_lower :
       ih _ (hx.1 l) (fun h=>hlj (congrFun h j))
     have hsum : (2^n:ℕ)+2^n≤∑ k : Fin 3,weight n (fun j=>x (k,j)) := by
       calc
-        _ = ∑ k : Fin 3,(if k=i then 2^n else 0)+(if k=l then 2^n else 0) := by
+        _ = ∑ k : Fin 3, ((if k=i then 2^n else 0)+(if k=l then 2^n else 0)) := by
           rw [Finset.sum_add_distrib]
           simp
         _ ≤ _ := by
