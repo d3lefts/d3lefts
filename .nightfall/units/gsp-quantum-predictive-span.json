@@ -1,0 +1,16 @@
+{
+  "id": "gsp-quantum-predictive-span",
+  "directory": "research/nightfall/2026-12-06-global-self-projection",
+  "modules": [
+    "GSPQuantumPredictiveSpan"
+  ],
+  "declarations": [
+    "Nightfall.GSP.QuantumPredictive.actual_word_expectation",
+    "Nightfall.GSP.QuantumPredictive.quantum_predictive_span_iff",
+    "Nightfall.GSP.QuantumPredictive.effects_positive"
+  ],
+  "inputs": [
+    "research/nightfall/2026-12-06-global-self-projection/Global_Self_Projection.tex",
+    "research/nightfall/2026-12-06-global-self-projection/ENDPOINT_INTAKE.json"
+  ]
+}
