@@ -20,7 +20,7 @@ The local encoder only depends on its own microscopic block and seed.
 The output error is taken under the original joint law. -/
 theorem controlled_classical_product_initialization (D : Designated C M) (i : I)
     {R B O L : Type} [Fintype R] [Fintype B] [Fintype O] [Fintype L] [DecidableEq L]
-    (seed : R→ℝ) (hs : ∀ r,0≤seed r) (hs1 : ∑ r,seed r=1)
+    (seed : R→ℝ) (hs : ∀ r,0 ≤ seed r) (hs1 : ∑ r,seed r=1)
     (other : B→ℝ) (hb : ∀ b,0≤other b) (hb1 : ∑ b,other b=1)
     (context : B→Plant X)
     (otherEnc : R→B→O→ℝ)
