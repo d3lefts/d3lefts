@@ -1,5 +1,6 @@
 import GSPRevisedBridgeStatements
 import GSPRevisedCodingEndpoints
+import Mathlib.Topology.Algebra.Monoid
 
 namespace Nightfall.GSP.RevisedBridge
 open Nightfall.GSP.Linear Nightfall.GSP.Predictive Nightfall.GSP.Information
@@ -41,7 +42,7 @@ theorem predictive_prefix_rate : Frozen_predictive_prefix_rate := by
   have hs : Tendsto
       (fun m : ℕ => ∑ i,optimalLength (blockMass (q i) m) / (m : ℝ))
       atTop (nhds (∑ i,entropyBits (q i))) :=
-    tendsto_finset_sum _ (fun i _ => hlocal i)
+    tendsto_finsetSum _ (fun i _ => hlocal i)
   rw [predictive_nonuniform_wyner C M offset p hp hp1]
   simpa only [sub_div, Finset.sum_div, entropyBits, q, qY] using hs.sub hcentral
 
