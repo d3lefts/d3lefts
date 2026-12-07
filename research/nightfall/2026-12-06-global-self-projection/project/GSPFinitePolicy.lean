@@ -67,7 +67,7 @@ theorem arbitrary_seed_finite_table {R : Type}
     ∃ T : R→PolicyTable τ,
       (∀ r s, history σ head (expandPolicy τ (T r)) τ s =
         history σ head (π r) τ s) ∧
-      (∀ r s t,t<τ→recordedAction σ head (expandPolicy τ (T r)) s t =
+      (∀ r s t,t<τ→ recordedAction σ head (expandPolicy τ (T r)) s t =
         recordedAction σ head (π r) s t) := by
   exact ⟨fun r=>restrictPolicy τ (π r),
     fun r s=>policy_table_history σ head τ (π r) s,
