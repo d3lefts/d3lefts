@@ -585,3 +585,5 @@ Frozen Proposition 4.3 now has its full actual uniform-law risk bound. The physi
 - [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47793553690/artifacts/16049466468) at `bc82ee56896a3135cb0731572a05b994146046d4`: §5.13 exact clipped affine inverse, unchanged read depth and coset-budget substitution; this is not the external quadratic realization.
 
 Exact sign-offs stay **38/42**. No changes to compiler pin, selector or frozen manuscript.
+
+**§7.2(d) scoped replay.** `GELatentProjectionBlockAverage` kernel-checks the finite product-law weighted power-mean bound and the two-potential block average, using the actual weighted histories. [Fresh kernel receipt for both declarations](https://github.com/d3lefts/d3lefts/actions/runs/47807963056/artifacts/16054147616), source `9e7ab11a02fdd6a8e64fccffd874ac854798982d`. This does not yet prove the printed degree-preserving latent-projection dichotomy or its final budget; §7.2 remains open.
