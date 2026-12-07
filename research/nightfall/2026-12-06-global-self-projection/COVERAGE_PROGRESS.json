@@ -1,7 +1,7 @@
 {
   "schema": "gsp-coverage-progress/v1",
   "manuscript_sha256": "f375d2dfe601cdf5b10bcc4bf9d550c044faa933e3107e9f77bb72223802d85c",
-  "status": "candidate integration; NOT full manuscript certification",
+  "status": "Additional certified components integrated; full manuscript certification not yet established",
   "source_kernel_receipt": {
     "run": 47699710831,
     "commit": "ab86b8d5131b593afd7bab925c7909d5e7f7953c",
@@ -55,5 +55,76 @@
       "receipt_status": "passed"
     }
   ],
-  "unresolved": "No full reviewed inventory. All 29 numbered claims and five extra groups must be audited against their exact printed scope. Quantum random-access §4.4 requires entropy/data processing and code-to-channel bridge. Do not promote individual receipt counts to complete manuscript coverage."
+  "unresolved": "Author-side source coverage is not complete manuscript equivalence. Need successful integrated receipt, explicit correspondence of independent product kernels and actual side information in 4.4, isolation path ticks, nested intervention entropy increments, exact edge and lift specializations, 7.3 fixed center and asymptotic limits, 8.2 information-cost specialization, arbitrary seed law pushforward and remaining unnumbered coverage; non-author equivalence review is not recorded. Do not promote candidate endpoint counts to manuscript-complete certification.",
+  "latest": {
+    "candidate_aggregate": {
+      "commit": "e1611c95a123d848fabd88c97b95c5a60afd8c94",
+      "run": 47725873729,
+      "typed_endpoints": 107,
+      "receipt_status": "pending"
+    },
+    "verified_aggregate": {
+      "commit": "ce8e9efa9042efc476238c388916c16f71d0ecdf",
+      "run": 47717437321,
+      "typed_endpoints": 72,
+      "receipt_status": "passed"
+    },
+    "additional_verified": [
+      {
+        "run": 47717366952,
+        "scope": "quantum operational reduction"
+      },
+      {
+        "run": 47717542427,
+        "scope": "actual executable basis and local restriction selection"
+      },
+      {
+        "run": 47716699147,
+        "scope": "interface-dependent minima"
+      },
+      {
+        "run": 47716405050,
+        "scope": "arbitrary prior conditional decomposition"
+      },
+      {
+        "run": 47717494176,
+        "scope": "exact Hamming prefix attainment"
+      },
+      {
+        "run": 47725060640,
+        "scope": "finite experiment basis"
+      },
+      {
+        "run": 47725287018,
+        "scope": "bounded predictive span at sum of local dimensions"
+      },
+      {
+        "run": 47724762410,
+        "scope": "characteristic-dependent recurrence"
+      },
+      {
+        "run": 47725294643,
+        "scope": "uniform recurrent Wyner identities and generic edge-width bound"
+      },
+      {
+        "run": 47725303514,
+        "scope": "arbitrary seed finite-table pointwise reduction"
+      }
+    ],
+    "pending": [
+      {
+        "run": 47724199015,
+        "scope": "90-endpoint typed aggregate"
+      },
+      {
+        "run": 47724966949,
+        "scope": "four composed actual controlled-memory converses"
+      },
+      {
+        "run": 47726053422,
+        "commit": "364cf377bb5046756aa8740ab30ca9c1aab56a8c",
+        "scope": "nonlinear fiber and quantum predictive span repairs"
+      }
+    ]
+  }
 }
