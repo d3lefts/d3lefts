@@ -40,6 +40,7 @@ theorem switched_difference_square_degree
     · by_cases hR : R.card ≤ d
       · apply degree_of_supported (S ∪ R)
         · intro x y hxy
+          change term S t x * term R u x = term S t y * term R u y
           rw [hsupp S t x y (fun i hi => hxy i (Finset.mem_union_left _ hi)),
             hsupp R u x y (fun i hi => hxy i (Finset.mem_union_right _ hi))]
         · exact (Finset.card_union_le S R).trans (by omega)
