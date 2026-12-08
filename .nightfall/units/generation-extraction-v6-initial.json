@@ -95,7 +95,13 @@
     "GESlowLeakWynerGamma",
     "GESlowLeakActualGeneratorBudget",
     "GESlowLeakActualDepthWindow",
-    "GELatentProjectionStagedHalving"
+    "GELatentProjectionStagedHalving",
+    "GESlowLeakCanonicalInfoWitness",
+    "GESlowLeakCatalogueComparison",
+    "GESlowLeakLiteralWynerLeaf",
+    "GESlowLeakWynerPolynomial",
+    "GEQuadraticBilinearBridge",
+    "GELatentProjectionStageBudget"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1716,6 +1722,9 @@
     "Nightfall.GEv6.fixedAssignmentReadInfo_le_max",
     "Nightfall.GEv6.slow_leak_actual_depth_window",
     "Nightfall.GEv6.LatentProjection.two_potential_stage_halving",
-    "Nightfall.GEv6.LatentProjection.staged_dyadic_variance"
+    "Nightfall.GEv6.LatentProjection.staged_dyadic_variance",
+    "Nightfall.GEv6.slow_leak_catalogue_comparison",
+    "Nightfall.GEv6.QuadraticTransfer.quadratic_bilinear_box_bound",
+    "Nightfall.GEv6.LatentProjection.rounded_two_potential_schedule_budget"
   ]
 }
