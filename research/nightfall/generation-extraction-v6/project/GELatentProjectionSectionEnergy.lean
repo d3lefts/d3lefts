@@ -31,7 +31,7 @@ theorem expected_pinfl_section
       funext i
       by_cases hj : i=j
       · subst i
-        simp [Function.update_of_ne h.symm]
+        simp [Function.update_of_ne (show j ≠ k from fun hjk => h hjk.symm)]
       · by_cases hk : i=k
         · subst i
           simp [Function.update_of_ne h]
