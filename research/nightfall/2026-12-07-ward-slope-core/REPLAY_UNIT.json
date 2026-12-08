@@ -1,6 +1,6 @@
 {
   "id": "ward-slope-core",
-  "directory": "research/nightfall/2026-12-07-ward-slope-core/project",
+  "directory": "research/nightfall/2026-12-07-ward-slope-core",
   "modules": [
     "Main"
   ],
