@@ -122,12 +122,26 @@ theorem stage_actual_charges (hd : 0 < d) (s : BayesStage I A T d) :
           localDrop (stageNext P h0 h1 hd) (stageE P) s ∨
         stageRateJ d * (Vs s.weight * stageRisk P s ^ ((3:ℝ))) <
           localDrop (stageNext P h0 h1 hd) (stageJ P) s := by
-      simpa [localDrop,stageNext,he,stageE,stageJ,BayesStage.child,stageRateJ,
-        Real.rpow_natCast,mul_left_comm,div_eq_mul_inv] using hD
-    unfold useStageEnergy
-    split_ifs with he'
-    · exact ⟨by simpa using he',by simpa [zeroJ] using hIJ⟩
-    · exact ⟨by simpa [zeroE] using hIE,(H.resolve_left he').le⟩
+      rcases hD with hE | hJ
+      · left
+        simpa [localDrop,stageNext,he,stageE,BayesStage.child,mul_left_comm] using hE
+      · right
+        have hnum : stageRisk P s ^ ((3:ℝ)) = stageRisk P s ^ (3:ℕ) := by
+          norm_num [Real.rpow_natCast]
+        rw [hnum]
+        have heq : stageRateJ d * (Vs s.weight * stageRisk P s ^ (3:ℕ)) =
+          Vs s.weight * (stageRisk P s^3/(93312*(Real.pi^2*(d:ℝ)^2)*((d:ℝ)^2)^2)) := by
+          unfold stageRateJ
+          rw [div_eq_mul_inv,div_eq_mul_inv]
+          ring
+        rw [heq]
+        simpa only [localDrop,stageNext,he,Option.map_some,stageJ,BayesStage.child] using hJ
+    by_cases hc : stageRateE d * (Vs s.weight * stageRisk P s ^ ((5:ℝ)/2)) ≤
+        localDrop (stageNext P h0 h1 hd) (stageE P) s
+    · exact ⟨by simpa [useStageEnergy,hc] using hc,
+        by simpa [useStageEnergy,hc,zeroJ] using hIJ⟩
+    · exact ⟨by simpa [useStageEnergy,hc,zeroE] using hIE,
+        by simpa [useStageEnergy,hc] using (H.resolve_left hc).le⟩
 
 end
 end Nightfall.GEv6.LatentProjection
