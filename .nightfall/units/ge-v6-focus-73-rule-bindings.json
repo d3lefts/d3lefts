@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-rule-bindings",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakRuleBindings"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.wyner_catalogue_has_sound_least",
+    "Nightfall.GEv6.actual_information_witness_dominates_threshold"
+  ]
+}
