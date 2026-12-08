@@ -47,7 +47,7 @@ theorem diagonal_domination_real_query
     refine (hdom _).trans_eq (Finset.sum_congr rfl ?_)
     intro i _
     rw [div_pow, Real.sq_sqrt (hd i).le]
-    field_simp
+    field_simp [(hd i).ne']
   · calc
       (∑ i,(signedAmplitude d x i)^2) = ∑ i,d i := by
         apply Finset.sum_congr rfl
