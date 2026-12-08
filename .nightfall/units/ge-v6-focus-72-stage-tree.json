@@ -1,0 +1,15 @@
+{
+  "id": "ge-v6-focus-72-stage-tree",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionStageTree"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.stage_drift_exists",
+    "Nightfall.GEv6.LatentProjection.stageChoice_stop",
+    "Nightfall.GEv6.LatentProjection.stageNext_mass",
+    "Nightfall.GEv6.LatentProjection.stageTree_depth",
+    "Nightfall.GEv6.LatentProjection.stageTree_invariance",
+    "Nightfall.GEv6.LatentProjection.stageTree_exact_risk"
+  ]
+}
