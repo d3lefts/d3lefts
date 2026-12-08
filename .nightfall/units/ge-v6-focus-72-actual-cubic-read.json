@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-72-actual-cubic-read",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionActualCubicRead"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.actual_cubic_read_drift"
+  ]
+}
