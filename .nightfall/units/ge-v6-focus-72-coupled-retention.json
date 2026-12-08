@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-72-coupled-retention",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionCoupledRetention"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.switched_difference_square_degree",
+    "Nightfall.GEv6.LatentProjection.coupled_square_retention_bound"
+  ]
+}
