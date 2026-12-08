@@ -630,3 +630,9 @@ The seed-only projection preserves degree and contracts square differences. Exac
 
 - §7.2: the normalized sparse expectation equals evaluation of the interpolation polynomial, and Markov stability holds along any positive normalized path. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48000969341/artifacts/16141901839) (SHA-256 `35fdbfc06bd701368bcfbf4b3a37590cd06f35a103ddcd979b2ec692d38704f7`).
 - §7.3: the literal Wyner L1 least charge and actual canonical Lemma I witness are kernel-checked; other cited catalogue rules remain externally supplied, and the manuscript correspondence is still open. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48000971889/artifacts/16141058498) (SHA-256 `4f614b6a05b960703aca032a86dab7449849ad6b917592bc626d4d1fed803e51`).
+
+### §7.2 switch paths and §7.3 assembled rule comparison (partial)
+
+- §7.2 binds Markov stability to the manuscript product-degree predicate. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48009886479/artifacts/16144429867) (`sha256:90486ee5f2691ccbec4adcf06f692d9807b26226bfb58568f056fe83c28193c1`).
+- §7.2 constructs the positive affine probability path from a retained diagonal. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48009722874/artifacts/16143834484) (`sha256:6079e053121965d8c20c08750ea96ae5409c5f06ae462f61f930af474d69712e`).
+- §7.3 assembles the slow-leak comparison with real L1 and Lemma I rules; other catalogue premises are still external. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48009954124/artifacts/16146491796) (`sha256:ede71d6c54365a0d80ebcf4be413c2adec038d72c2e4f3fc1433b42f2c33c07a`).
