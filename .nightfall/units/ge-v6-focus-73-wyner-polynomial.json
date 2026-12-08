@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-wyner-polynomial",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakWynerGamma"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.slow_leak_literal_wyner_depth",
+    "Nightfall.GEv6.slow_leak_gamma_reciprocal"
+  ]
+}
