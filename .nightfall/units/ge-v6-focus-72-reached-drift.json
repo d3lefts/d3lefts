@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-72-reached-drift",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionReachedDrift"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.reached_bayes_read_drift"
+  ]
+}
