@@ -4,7 +4,7 @@ namespace Nightfall.GEv6.LatentProjection
 open Finset
 noncomputable section
 
-variable {A : Type} [Fintype A]
+variable {A : Type} [Fintype A] [DecidableEq A]
 
 def retainedRow (q : A → ℝ) (D : Finset A) (a : A) : ℝ :=
   if a ∈ D then q a / (∑ z ∈ D, q z) else 0
@@ -23,8 +23,11 @@ theorem retainedRow_law (q : A → ℝ) (D : Finset A) (η : ℝ)
     have hfilter : (univ : Finset A).filter (fun a => a ∈ D) = D := by
       ext a
       simp
-    rw [← Finset.sum_filter, hfilter, ← Finset.sum_div]
-    exact div_self (ne_of_gt hs)
+    calc
+      (∑ a : A, if a ∈ D then q a / (∑ z ∈ D, q z) else 0) =
+          ∑ a ∈ (univ : Finset A).filter (fun a => a ∈ D), q a / (∑ z ∈ D, q z) :=
+        (Finset.sum_filter _ _).symm
+      _ = 1 := by rw [hfilter, ← Finset.sum_div, div_self (ne_of_gt hs)]
   · intro a
     by_cases ha : a ∈ D
     · rw [retainedRow, if_pos ha]
