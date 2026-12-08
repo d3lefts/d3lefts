@@ -662,3 +662,5 @@ The seed-only projection preserves degree and contracts square differences. Exac
 - §7.2: product-law total squared energy is at most degree times variance. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48129390415/artifacts/16200023552) (sha256:2baad40a274be415a988b26bd9f413ced14d19ba6e53d271db245b4d6fe160c4).
 - §7.2: optimal average Bayes risk cannot increase after one original read. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48129536103/artifacts/16199866360) (sha256:f52897308acae3ed9d04741a6198945fedbe5b1fd80eb661113fe8423e6dfe53).
 - §7.2: the drift witness is unread when previously read rows are frozen. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48125976929/artifacts/16199865226) (sha256:750f9b09c58831d424a83759ddde4030c7926fe5f04e2fe084288248f43c8f69).
+
+- §7.2: the actual Bayes-weighted energy obeys the per-stage degree-times-risk budget and loses exactly the energy of the paid read. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48135282192/artifacts/16202378735) (sha256:3bb0345acc16759093d5982eabade6824a39719fc32e7b52a86146d3fc70e031).
