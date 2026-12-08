@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-513-diagonal-padding",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEQuadraticDiagonalPadding"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.QuadraticTransfer.padded_diagonal_sum",
+    "Nightfall.GEv6.QuadraticTransfer.bounded_diagonal_real_query"
+  ]
+}
