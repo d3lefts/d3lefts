@@ -652,3 +652,5 @@ The seed-only projection preserves degree and contracts square differences. Exac
 - §7.2: the rare-coordinate threshold gives a cubic lower bound on information paid by that read, via finite Pinsker. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48066789406/artifacts/16170604352) (`sha256:2e7f720d9a5c39d394a963543a408e3670256cd97b84766f4f3a50c4b1304207`).
 
 - §7.2: the actual maximal-star seed law has a rare original coordinate whenever conditional label scatter accounts for at least half the risk. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48075358503/artifacts/16175348470) (`sha256:5b0ff93fca30eb01c7e0d2daa1909f98d1f53cd7a6190dd290676f86095d6bf7`).
+
+- §7.2: the projected seed influence is bounded by the posterior-weighted energy of the same original coordinate. If the projected variance carries half the risk, the actual energy has the required order. [Transport receipt](https://github.com/d3lefts/d3lefts/actions/runs/48090448816/artifacts/16181138864) and [energy receipt](https://github.com/d3lefts/d3lefts/actions/runs/48090516056/artifacts/16182042396).
