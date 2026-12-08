@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-72-star-switch",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionStarSwitch"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.star_seed_small_switch"
+  ]
+}
