@@ -1,0 +1,17 @@
+{
+  "id": "ward-slope-complex-frame",
+  "directory": "research/nightfall/2026-12-07-ward-slope-core",
+  "modules": [
+    "Main",
+    "Transport",
+    "Frames"
+  ],
+  "declarations": [
+    "Nightfall.WardSlopeCore.uniform_mass",
+    "Nightfall.WardSlopeCore.normalized_chi_raw",
+    "Nightfall.WardSlopeCore.source_chi_from_energy",
+    "Nightfall.WardSlopeCore.target_chi_from_energy",
+    "Nightfall.WardSlopeCore.squared_entry_frame_envelope",
+    "Nightfall.WardSlopeCore.complex_frame_envelope"
+  ]
+}
