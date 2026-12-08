@@ -664,3 +664,5 @@ The seed-only projection preserves degree and contracts square differences. Exac
 - §7.2: the drift witness is unread when previously read rows are frozen. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48125976929/artifacts/16199865226) (sha256:750f9b09c58831d424a83759ddde4030c7926fe5f04e2fe084288248f43c8f69).
 
 - §7.2: the actual Bayes-weighted energy obeys the per-stage degree-times-risk budget and loses exactly the energy of the paid read. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48135282192/artifacts/16202378735) (sha256:3bb0345acc16759093d5982eabade6824a39719fc32e7b52a86146d3fc70e031).
+
+- §7.2: freezing previously read rows leaves the target's conditional risk and every unread resampling charge unchanged. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48149897383/artifacts/16211921008) (sha256:124e36fb6934b2ee386796360a0f66463c6ac1c92ba5fc77926442489c727c95).
