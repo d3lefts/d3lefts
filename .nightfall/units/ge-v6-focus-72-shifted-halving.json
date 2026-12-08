@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-72-shifted-halving",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionShiftedHalving"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.frontier_shifted_time_law",
+    "Nightfall.GEv6.LatentProjection.frontier_shifted_block_drop",
+    "Nightfall.GEv6.LatentProjection.frontier_stage_halving_from_depth"
+  ]
+}
