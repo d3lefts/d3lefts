@@ -42,10 +42,13 @@ theorem weighted_rare_switch_energy
     _ = ∑ i, a i * (∑ θ ∈ univ.filter (fun θ => i ∈ S θ), π θ) := by
       have hf (θ : T) : (univ : Finset I).filter (fun i => i ∈ S θ) = S θ := by
         ext; simp
-      simp only [← hf, Finset.sum_filter, Finset.mul_sum, mul_ite, mul_zero]
+      have he (θ : T) : (∑ i ∈ S θ, a i) = ∑ i, if i ∈ S θ then a i else 0 := by
+        rw [← Finset.sum_filter, hf θ]
+      simp only [he, Finset.sum_filter, Finset.mul_sum]
       rw [Finset.sum_comm]
       exact Finset.sum_congr rfl fun i _ =>
-        Finset.sum_congr rfl fun θ _ => by split <;> simp_all [mul_comm]
+        Finset.sum_congr rfl fun θ _ => by
+          by_cases h : i ∈ S θ <;> simp [h,mul_comm]
     _ ≤ ∑ i, a i*w :=
       Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (hrare i) (ha0 i)
     _ = (∑ i, a i)*w := (Finset.sum_mul ..).symm
