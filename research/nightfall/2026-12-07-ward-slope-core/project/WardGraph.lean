@@ -10,15 +10,15 @@ namespace Nightfall.WardSlopeCore
 -- Telescoping of arbitrary boundary weight products, keeping the common
 -- spectral difference factored. A triple contains the two weights and
 -- the local insertion weight.
-def leftProduct : List (ℝ × ℝ × ℝ) → ℝ
+noncomputable def leftProduct : List (ℝ × ℝ × ℝ) → ℝ
   | [] => 1
   | t::ts => t.1 * leftProduct ts
 
-def rightProduct : List (ℝ × ℝ × ℝ) → ℝ
+noncomputable def rightProduct : List (ℝ × ℝ × ℝ) → ℝ
   | [] => 1
   | t::ts => t.2.1 * rightProduct ts
 
-def insertionSum : List (ℝ × ℝ × ℝ) → ℝ
+noncomputable def insertionSum : List (ℝ × ℝ × ℝ) → ℝ
   | [] => 0
   | t::ts => t.2.2 * rightProduct ts + t.1 * insertionSum ts
 
