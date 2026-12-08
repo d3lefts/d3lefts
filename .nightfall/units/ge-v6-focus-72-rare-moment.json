@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-72-rare-moment",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionRareMoment"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.cubic_information_of_rare_mass"
+  ]
+}
