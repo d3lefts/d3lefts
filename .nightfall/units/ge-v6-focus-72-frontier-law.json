@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-72-frontier-law",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionFrontierLaw"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.frontier_slot_sum",
+    "Nightfall.GEv6.LatentProjection.frontier_mass_eq",
+    "Nightfall.GEv6.LatentProjection.frontier_time_law"
+  ]
+}
