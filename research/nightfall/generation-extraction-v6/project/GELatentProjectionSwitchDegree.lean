@@ -26,35 +26,22 @@ theorem switched_difference_square_degree
     simp only [term, mul_sub, Finset.sum_sub_distrib]
   have hterm (S R : Finset I) (t u : I → A) :
       DegreeLE (fun z => term S t z * term R u z) (2*d) := by
+    have hsupp (K : Finset I) (a' : I → A) : SupportedOn K (term K a') := by
+      intro x y hxy
+      have hm (side : I → B → A) :
+          Nightfall.ProductSpace.RowBound.indMono K a' (fun i => side i (x i)) =
+          Nightfall.ProductSpace.RowBound.indMono K a' (fun i => side i (y i)) := by
+        unfold Nightfall.ProductSpace.RowBound.indMono
+        exact Finset.prod_congr rfl fun i hi => congrArg
+          (fun b => if side i b = a' i then (1:ℝ) else 0) (hxy i hi)
+      unfold term
+      rw [hm left, hm right]
     by_cases hS : S.card ≤ d
     · by_cases hR : R.card ≤ d
       · apply degree_of_supported (S ∪ R)
         · intro x y hxy
-          congr 1
-          · have hs : ∀ i ∈ S, x i = y i := fun i hi => hxy i (Finset.mem_union_left _ hi)
-            have hL : Nightfall.ProductSpace.RowBound.indMono S t (fun i => left i (x i)) =
-                Nightfall.ProductSpace.RowBound.indMono S t (fun i => left i (y i)) := by
-              unfold Nightfall.ProductSpace.RowBound.indMono
-              exact Finset.prod_congr rfl fun i hi => congrArg
-                (fun b => if left i b = t i then (1:ℝ) else 0) (hs i hi)
-            have hR' : Nightfall.ProductSpace.RowBound.indMono S t (fun i => right i (x i)) =
-                Nightfall.ProductSpace.RowBound.indMono S t (fun i => right i (y i)) := by
-              unfold Nightfall.ProductSpace.RowBound.indMono
-              exact Finset.prod_congr rfl fun i hi => congrArg
-                (fun b => if right i b = t i then (1:ℝ) else 0) (hs i hi)
-            simp only [term, hL, hR']
-          · have hs : ∀ i ∈ R, x i = y i := fun i hi => hxy i (Finset.mem_union_right _ hi)
-            have hL : Nightfall.ProductSpace.RowBound.indMono R u (fun i => left i (x i)) =
-                Nightfall.ProductSpace.RowBound.indMono R u (fun i => left i (y i)) := by
-              unfold Nightfall.ProductSpace.RowBound.indMono
-              exact Finset.prod_congr rfl fun i hi => congrArg
-                (fun b => if left i b = u i then (1:ℝ) else 0) (hs i hi)
-            have hR' : Nightfall.ProductSpace.RowBound.indMono R u (fun i => right i (x i)) =
-                Nightfall.ProductSpace.RowBound.indMono R u (fun i => right i (y i)) := by
-              unfold Nightfall.ProductSpace.RowBound.indMono
-              exact Finset.prod_congr rfl fun i hi => congrArg
-                (fun b => if right i b = u i then (1:ℝ) else 0) (hs i hi)
-            simp only [term, hL, hR']
+          rw [hsupp S t x y (fun i hi => hxy i (Finset.mem_union_left _ hi)),
+            hsupp R u x y (fun i hi => hxy i (Finset.mem_union_right _ hi))]
         · exact (Finset.card_union_le S R).trans (by omega)
       · simpa [term,ha0 R (by omega) u] using (degree_zero (ι := I) (α := B) (2*d))
     · simpa [term,ha0 S (by omega) t] using (degree_zero (ι := I) (α := B) (2*d))
