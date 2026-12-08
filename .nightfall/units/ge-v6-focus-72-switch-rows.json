@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-72-switch-rows",
+  "directory": "research/nightfall/generation-extraction-v6/project",
+  "modules": [
+    "GELatentProjectionSwitchRows"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.retainedRow_law",
+    "Nightfall.GEv6.LatentProjection.dominatedRow_affine_law"
+  ]
+}
