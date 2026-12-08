@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-72-independent-switch",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionIndependentSwitch"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.independent_switch_square_bound"
+  ]
+}
