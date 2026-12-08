@@ -44,8 +44,8 @@ theorem label_scatter_le_switch_losses (π : T → ℝ) (μ : Z → ℝ)
       apply mul_le_mul_of_nonneg_left _ (hp θ)
       nlinarith [sq_nonneg (r z - 2*y θ z + g θ z)]
     _ = _ := by
-      simp only [← mul_assoc, mul_comm (π _) 2, mul_assoc, ← Finset.mul_sum,
-        mul_add, Finset.sum_add_distrib]
+      rw [← Finset.sum_add_distrib, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun θ _ => by ring
 
 /-- The pinned Markov constant 8d² still forces a rare coordinate. This
 chooses a smaller switch threshold than the sharper written 4d² bound. -/
