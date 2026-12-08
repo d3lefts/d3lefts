@@ -1,0 +1,22 @@
+{
+  "id": "ward-slope-core",
+  "directory": "research/nightfall/2026-12-07-ward-slope-core/project",
+  "modules": [
+    "Main"
+  ],
+  "declarations": [
+    "Nightfall.WardSlopeCore.source_chi_bound",
+    "Nightfall.WardSlopeCore.finite_filtered_transport",
+    "Nightfall.WardSlopeCore.binary_cost_identity",
+    "Nightfall.WardSlopeCore.binary_cost_lower",
+    "Nightfall.WardSlopeCore.binary_cost_attained",
+    "Nightfall.WardSlopeCore.square_root_affine",
+    "Nightfall.WardSlopeCore.clipping_cost",
+    "Nightfall.WardSlopeCore.regular_grade_bound",
+    "Nightfall.WardSlopeCore.regular_grade_equality",
+    "Nightfall.WardSlopeCore.reciprocal_insertion",
+    "Nightfall.WardSlopeCore.odd_sum_cancel",
+    "Nightfall.WardSlopeCore.connected_witness",
+    "Nightfall.WardSlopeCore.connected_residual"
+  ]
+}
