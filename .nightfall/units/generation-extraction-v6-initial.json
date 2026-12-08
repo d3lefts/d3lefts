@@ -88,7 +88,8 @@
     "GETensorPartitionCard",
     "GETensorExactTwoBall",
     "GECylinderNormalizedCap",
-    "GECylinderCanonicalCap"
+    "GECylinderCanonicalCap",
+    "GETensorFrozenBallCount"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1698,6 +1699,8 @@
     "Nightfall.GEv6.TensorAxis.two_ball_card_split",
     "Nightfall.GEv6.TensorAxis.exact_tensor_two_ball",
     "Nightfall.GEv6.canonical_cylinder_joint",
-    "Nightfall.GEv6.canonical_fixed_cylinder_cap_reaches_tree"
+    "Nightfall.GEv6.canonical_fixed_cylinder_cap_reaches_tree",
+    "Nightfall.GEv6.TensorAxis.actual_tensor_binomial_bound",
+    "Nightfall.GEv6.TensorAxis.exact_frozen_rank_ball_proposition"
   ]
 }
