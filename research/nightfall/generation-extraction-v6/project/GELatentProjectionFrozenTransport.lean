@@ -18,8 +18,6 @@ theorem frozen_rows_pexp_eq
   induction B using Finset.induction_on with
   | empty =>
     congr 1
-    funext i a
-    simp [Qd]
   | @insert i B hi ih =>
     have he : Qd P (insert i B) θ = Function.update (Qd P B θ) i
         (fun a => if a = (aStar : A) then 1 else 0) := by
