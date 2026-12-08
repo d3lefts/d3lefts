@@ -670,3 +670,5 @@ The seed-only projection preserves degree and contracts square differences. Exac
 - §7.2: the frontier telescopes each potential over actual levels, counting stopped histories once per level. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48157951692/artifacts/16213058199) (sha256:83a43dd0eb5c4ac1b50c881162ddc4e4f17fbf3a6efc4c465fe093aaf31ef490). The section remains open.
 
 - §7.2: [reached-state drift](https://github.com/d3lefts/d3lefts/actions/runs/48179086119/artifacts/16226617931) now controls the unnormalized energy/KL after a legal original read. The [finite level-history law](https://github.com/d3lefts/d3lefts/actions/runs/48179592844/artifacts/16226800484) has exact frontier sums and branch-mass conservation. Both passed fresh kernel replay; the section is still open.
+
+- §7.2: [fresh pinned receipt](https://github.com/d3lefts/d3lefts/actions/runs/48184614717/artifacts/16228422412) verifies the one-block variance bound from local charges and a shared normalized time-history law. The cross-stage application and exact manifold of claims are still open.
