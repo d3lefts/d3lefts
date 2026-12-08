@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-513-real-contraction",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEQuadraticRealContraction"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.QuadraticTransfer.normalized_quadratic_eval",
+    "Nightfall.GEv6.QuadraticTransfer.diagonal_domination_real_query"
+  ]
+}
