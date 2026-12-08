@@ -39,7 +39,10 @@ theorem reached_bayes_read_drift
     unfold S Qd
     split_ifs <;> first | norm_num | exact h0 θ i a
   have hh1 (θ : T) (i : I) : ∑ a,S θ i a=1 := by
-    by_cases hi : i ∈ B <;> simp [S,Qd,hi,h1]
+    by_cases hi : i ∈ B
+    · simp [S,Qd,hi]
+    · simp only [S,Qd,if_neg hi]
+      exact h1 θ i
   have hv : 0 < v := div_pos hr hm
   have hv1 : v ≤ 1 := by
     apply (div_le_iff₀ hm).mpr
@@ -49,7 +52,7 @@ theorem reached_bayes_read_drift
         simp only [sub_zero]
         nlinarith [(hb x).1,(hb x).2,mul_nonneg (hb x).1 (sub_nonneg.mpr (hb x).2)])
     rw [Ex_const P h1,one_mul] at hp
-    exact hs.trans hp
+    simpa only [one_mul] using hs.trans hp
   have hvdef : v = ∑ θ,π θ*pexp (S θ) (fun x => (g x-∑ η,π η*pexp (S η) g)^2) := by
     have h := mvar_eq S w hm g
     rw [show mvar S w g = mvar P w g from frozen_rows_mvar_eq P h1 B w g hB] at h
