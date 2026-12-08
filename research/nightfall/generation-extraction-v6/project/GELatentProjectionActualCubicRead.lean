@@ -20,9 +20,10 @@ theorem actual_cubic_read_drift
     v^3/(93312*K*D^2) < ∑ θ,π θ * kl (P θ i) (qmix P π i) := by
   have hV : 0 < Vs π := by unfold Vs; rw [hπ1]; norm_num
   letI : Nonempty T := by
-    by_contra! hn
-    letI : IsEmpty T := ⟨fun t => hn ⟨t⟩⟩
-    simp at hπ1
+    by_cases h : Nonempty T
+    · exact h
+    · letI : IsEmpty T := ⟨fun t => h ⟨t⟩⟩
+      simp at hπ1
   have hKL := kl_sum_ge P hP0 hP1 π hπ hV i
   have h := cubic_information_of_rare_mass π (fun θ => tvd (P θ i) (qmix P π i))
     v K D (2*(∑ θ,π θ*kl (P θ i) (qmix P π i))) hπ hv hK hD hm (by linarith)
