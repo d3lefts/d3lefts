@@ -24,6 +24,7 @@ theorem slow_leak_prefactor_polynomial (d : ℕ) (hd : 1 ≤ d)
   let B := ((512*x^2)^2*(16*K))
   have hx : 0 < x := by
     have h : 0 < d := by omega
+    change (0 : ℝ) < (d : ℝ)
     exact_mod_cast h
   have hK : 0 < K := by dsimp [K]; positivity
   have hC : 0 < C := by dsimp [C]; positivity
@@ -64,7 +65,7 @@ theorem slow_leak_prefactor_polynomial (d : ℕ) (hd : 1 ≤ d)
   rw [div_eq_mul_inv, one_div]
   exact add_le_add_left
     (mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_left (add_le_add hA hsecond) (by norm_num))
+      (mul_le_mul_of_nonneg_left (add_le_add hA hsecond) (show (0:ℝ) ≤ 4 by norm_num))
       (inv_nonneg.mpr hδ.le)) _
 
 end
