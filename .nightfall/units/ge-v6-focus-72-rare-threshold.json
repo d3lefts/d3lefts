@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-72-rare-threshold",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionRareThreshold"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.label_scatter_le_switch_losses",
+    "Nightfall.GEv6.LatentProjection.rare_coordinate_of_label_scatter"
+  ]
+}
