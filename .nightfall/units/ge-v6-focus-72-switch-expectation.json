@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-72-switch-expectation",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionSwitchPath"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.sparse_expectation_eval",
+    "Nightfall.GEv6.LatentProjection.sparse_expectation_small_switch"
+  ]
+}
