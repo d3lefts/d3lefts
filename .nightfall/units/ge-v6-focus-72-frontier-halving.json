@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-72-frontier-halving",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionFrontierHalving"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.frontier_const_mul",
+    "Nightfall.GEv6.LatentProjection.frontier_stage_halving"
+  ]
+}
