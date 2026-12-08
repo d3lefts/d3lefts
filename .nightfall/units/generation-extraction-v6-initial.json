@@ -89,7 +89,8 @@
     "GETensorExactTwoBall",
     "GECylinderNormalizedCap",
     "GECylinderCanonicalCap",
-    "GETensorFrozenBallCount"
+    "GETensorFrozenBallCount",
+    "GESlowLeakFixedAssignmentLower"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1701,6 +1702,7 @@
     "Nightfall.GEv6.canonical_cylinder_joint",
     "Nightfall.GEv6.canonical_fixed_cylinder_cap_reaches_tree",
     "Nightfall.GEv6.TensorAxis.actual_tensor_binomial_bound",
-    "Nightfall.GEv6.TensorAxis.exact_frozen_rank_ball_proposition"
+    "Nightfall.GEv6.TensorAxis.exact_frozen_rank_ball_proposition",
+    "Nightfall.GEv6.slow_leak_minimum_from_fixed_assignments"
   ]
 }
