@@ -31,8 +31,9 @@ def BayesStage.child (s : BayesStage I A T d) (j : I) (a : A) : BayesStage I A T
   nonneg := fun θ => mul_nonneg (s.nonneg θ) (h0 θ j a)
   fixed := by
     intro i hi
-    rcases Finset.mem_insert.mp hi with rfl | hi
-    · exact inv_sect_self s.target j a
+    rcases Finset.mem_insert.mp hi with hij | hi
+    · subst i
+      exact inv_sect_self s.target j a
     · by_cases he : i = j
       · subst i; exact inv_sect_self s.target j a
       · exact inv_sect (s.fixed i hi) j he a
