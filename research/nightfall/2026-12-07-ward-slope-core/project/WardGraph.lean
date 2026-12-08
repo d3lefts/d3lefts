@@ -75,7 +75,7 @@ theorem slide_color_forward (φ : D → D) (a b k : D) (c : D → C)
   intro x
   by_cases hxa : x=a
   · subst x
-    simp only [slideFace, if_pos rfl, moveFaceColor, if_neg hk', if_neg hak]
+    simp [slideFace, moveFaceColor, hk', hak]
     calc
       c (φ k) = c k := hc k
       _ = c a := by rw [← ha]; exact hc a
@@ -171,7 +171,8 @@ theorem rotation_slide_face_formula (ρ ι : D → D) (j e w : D)
       simpa only [hi x] using congrArg ι h
     · intro h
       rw [h,hi z]
-  simp only [Function.comp_apply,slideRotation,slideFace,hiff,hi,hw]
+  simp only [Function.comp_apply,slideRotation,slideFace,hiff,hw]
+  rw [hi j, hi w, hi e, hw]
 
 end Slide
 
