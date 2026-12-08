@@ -36,7 +36,9 @@ theorem slow_leak_gamma_reciprocal (d : ℕ) (τ : ℝ)
     have hx := mul_pos (sub_pos.mpr hh) (add_pos hz hG)
     nlinarith only [hx,hsq]
   rw [div_le_div_iff₀ hG (by positivity)]
-  simpa only [one_mul] using (div_le_iff₀ (show 0 < D^3 by positivity)).1 hlow
+  rw [one_mul, mul_comm ((Real.pi ^ 2 * ((d:ℝ)+1)^2)^3) (gam d τ)]
+  change C * τ^3 ≤ gam d τ * D^3
+  exact (div_le_iff₀ (pow_pos hD 3)).1 hlow
 
 end
 end Nightfall.GEv6
