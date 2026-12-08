@@ -102,7 +102,9 @@
     "GESlowLeakWynerPolynomial",
     "GEQuadraticBilinearBridge",
     "GELatentProjectionStageBudget",
-    "GELatentProjectionPolicyFrontier"
+    "GELatentProjectionPolicyFrontier",
+    "GELatentProjectionReachedDrift",
+    "GELatentProjectionFrontierLaw"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1730,6 +1732,10 @@
     "Nightfall.GEv6.LatentProjection.frontierSum_mono",
     "Nightfall.GEv6.LatentProjection.local_drop_frontier_telescope",
     "Nightfall.GEv6.LatentProjection.frontier_block_drop",
-    "Nightfall.GEv6.LatentProjection.frontier_risk_nonincrease"
+    "Nightfall.GEv6.LatentProjection.frontier_risk_nonincrease",
+    "Nightfall.GEv6.LatentProjection.reached_bayes_read_drift",
+    "Nightfall.GEv6.LatentProjection.frontier_slot_sum",
+    "Nightfall.GEv6.LatentProjection.frontier_mass_eq",
+    "Nightfall.GEv6.LatentProjection.frontier_time_law"
   ]
 }
