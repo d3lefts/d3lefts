@@ -23,8 +23,7 @@ and ensures the rounded depth is positive. -/
 theorem slow_leak_literal_wyner_depth [Nonempty A]
     (p : (I → A) → ℝ) (hp0 : ∀ x, 0 ≤ p x) (hp1 : ∑ x, p x = 1)
     (d : ℕ) (hd : 1 ≤ d) (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
-    (J : ℝ) (hJ : 0 ≤ J) (hCW : wynerGen p ≤ J)
-    (hB : 0 ≤ slowLeakWynerB d (δ^2/8)) :
+    (J : ℝ) (hJ : 0 ≤ J) (hCW : wynerGen p ≤ J) :
     ObservationCostAt p d δ ⌈slowLeakPrefactor d δ * (1+J)⌉₊ := by
   let τ := δ^2/8
   let ε := Real.sqrt (δ/2)
@@ -37,7 +36,10 @@ theorem slow_leak_literal_wyner_depth [Nonempty A]
     unfold slowLeakWynerA
     have hg := gam_pos d τ hτ
     positivity
-  change 0 ≤ slowLeakWynerB d τ at hB
+  have hB : 0 ≤ slowLeakWynerB d τ := by
+    unfold slowLeakWynerB etaC w0C
+    have hg := gam_pos d τ hτ
+    positivity
   have hP : 0 < slowLeakPrefactor d δ := by
     unfold slowLeakPrefactor
     change 0 < 1+4*(slowLeakWynerA d τ + slowLeakWynerB d τ)/δ
