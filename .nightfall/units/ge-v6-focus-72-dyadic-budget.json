@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-72-dyadic-budget",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionDyadicBudget"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.dyadic_energy_succ",
+    "Nightfall.GEv6.LatentProjection.dyadic_information_succ",
+    "Nightfall.GEv6.LatentProjection.dyadic_depth_budget"
+  ]
+}
