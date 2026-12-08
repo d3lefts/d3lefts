@@ -1,0 +1,17 @@
+{
+  "id": "ward-slope-finite-transport",
+  "directory": "research/nightfall/2026-12-07-ward-slope-core",
+  "modules": [
+    "Main",
+    "Transport"
+  ],
+  "declarations": [
+    "Nightfall.WardSlopeCore.finite_centered_deviation",
+    "Nightfall.WardSlopeCore.source_envelope_bound",
+    "Nightfall.WardSlopeCore.target_envelope_bound",
+    "Nightfall.WardSlopeCore.two_sided_finite_envelope",
+    "Nightfall.WardSlopeCore.binary_cost_with_slack",
+    "Nightfall.WardSlopeCore.binary_optimal_mass_in_interval",
+    "Nightfall.WardSlopeCore.bernoulli_chi_identity"
+  ]
+}
