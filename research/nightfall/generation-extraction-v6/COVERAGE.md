@@ -638,3 +638,5 @@ The seed-only projection preserves degree and contracts square differences. Exac
 - §7.3 assembles the slow-leak comparison with real L1 and Lemma I rules; other catalogue premises are still external. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48009954124/artifacts/16146491796) (`sha256:ede71d6c54365a0d80ebcf4be413c2adec038d72c2e4f3fc1433b42f2c33c07a`).
 
 - §7.2: the exact expected loss at a common-label posterior splits into projected seed variance and conditional label scatter, with the complementary half-risk cases. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48021755587/artifacts/16150276778) (`sha256:1ece3b2102f24f4e6589a31d9ad23edaa6486d89598c9d777f367d56d0b195b9`).
+
+- §7.2: the coupled squared difference has degree at most `2d` in the joint switches. Its expected value differs from that of the retained-diagonal law by at most `8 d²η`. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48030044239/artifacts/16153078493) (`sha256:85c34c6a8baead20d613d21a61d90c6baf51e6e5fbd82c889bcea00fa378bef2`).
