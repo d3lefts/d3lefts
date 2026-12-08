@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-actual-mixture",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakActualGeneratorBudget"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.actual_finite_generator_wyner_upper",
+    "Nightfall.GEv6.slow_leak_actual_generator_budget"
+  ]
+}
