@@ -62,17 +62,21 @@ theorem star_seed_projected_influence
           (mul_nonneg (seedMass_nonneg κ hκ.nonneg u) (hκ.nonneg j v))
     _ = ∑ θ,π θ*(∑ u,seedMass κ u*(∑ v,κ j v*D θ (compOf θ u) (v.2 θ))) := by
       simp_rw [Finset.mul_sum]
-      rw [Finset.sum_comm]
-      apply Finset.sum_congr rfl
-      intro θ _
-      rw [Finset.sum_comm]
-      exact Finset.sum_congr rfl fun u _ => by
-        rw [Finset.sum_comm]
-        exact Finset.sum_congr rfl fun v _ => by
-          change prodMass κ u * κ j v * (π θ * _) =
-            π θ * (seedMass κ u * (κ j v * _))
-          change prodMass κ u * κ j v * (π θ * _) =
-            π θ * (prodMass κ u * (κ j v * _))
+      let z (u : I → Seed A T) (v : Seed A T) (θ : T) :=
+        prodMass κ u * κ j v * (π θ * D θ (compOf θ u) (v.2 θ))
+      calc
+        (∑ u,∑ v,∑ θ,z u v θ) = ∑ u,∑ θ,∑ v,z u v θ :=
+          Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+        _ = ∑ θ,∑ u,∑ v,z u v θ := Finset.sum_comm
+        _ = _ := by
+          apply Finset.sum_congr rfl
+          intro θ _
+          apply Finset.sum_congr rfl
+          intro u _
+          apply Finset.sum_congr rfl
+          intro v _
+          change prodMass κ u * κ j v * (π θ * D θ (compOf θ u) (v.2 θ)) =
+            π θ * (prodMass κ u * (κ j v * D θ (compOf θ u) (v.2 θ)))
           ring
     _ = _ := by
       apply Finset.sum_congr rfl
