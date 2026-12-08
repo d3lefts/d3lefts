@@ -27,14 +27,15 @@ theorem wyner_catalogue_has_sound_least [Nonempty A]
     ∃ cert : ℕ, IsLeast {n | WithWynerLeaf p d τ other n} cert ∧
       ObservationCostAt p d τ cert ∧ cert ≤ wynerLeafCharge p d τ := by
   classical
+  have hs {n : ℕ} (hn : WithWynerLeaf p d τ other n) : ObservationCostAt p d τ n := by
+    cases hn with
+    | wyner => exact slow_leak_polynomial_wyner_leaf p hp0 hp1 d hd τ hτ hτ1
+    | imported himp => exact hOther _ himp
   let h : ∃ n, WithWynerLeaf p d τ other n := ⟨_, .wyner⟩
   let c := Nat.find h
   have hc : WithWynerLeaf p d τ other c := Nat.find_spec h
   have hmin (n : ℕ) (hn : WithWynerLeaf p d τ other n) : c ≤ n := Nat.find_min' h hn
-  refine ⟨c,⟨hc,fun _ hn => hmin _ hn⟩,?_,hmin _ .wyner⟩
-  induction hc with
-  | wyner => exact slow_leak_polynomial_wyner_leaf p hp0 hp1 d hd τ hτ hτ1
-  | imported hn => exact hOther _ hn
+  exact ⟨c,⟨hc,fun _ hn => hmin _ hn⟩,hs hc,hmin _ .wyner⟩
 
 variable {T : Type} [Fintype T]
 
