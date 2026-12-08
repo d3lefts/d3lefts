@@ -34,7 +34,11 @@ theorem sparse_expectation_eval (terms : Finset B) (support : B → Finset I)
   intro k _
   simp_rw [mul_assoc]
   rw [← Finset.mul_sum, sum_indMono_mul_prod _ ht]
-  rfl
+  change coeff k * (∏ i ∈ support k, affineRows p q t i (assignment k i)) =
+    (Polynomial.C (coeff k)).eval t * (∏ i ∈ support k, (affineMarginal p q i (assignment k i)).eval t)
+  rw [Polynomial.eval_C]
+  congr 1
+  exact Finset.prod_congr rfl (fun i _ => (affineMarginal_eval p q i (assignment k i) t).symm)
 
 /-- An actual product-expectation path. The parameter t=1 is the rho law;
 t=0 is a diagonal law in the switching application. -/
