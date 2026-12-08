@@ -67,14 +67,15 @@ theorem frontier_stage_halving
     cases h : H u with
     | none => simp [V,slotValue,h]
     | some z => simpa [V,slotValue,h] using hv0 z
+  have hanti : Antitone (fun n => frontierSum next R n s) :=
+    antitone_nat_of_succ_le (fun n => frontier_risk_nonincrease next R hR n s)
   have hfinish : frontierSum next R m s ≤ ∑ u,w u*V u := by
     rw [havg v V (fun u => by cases h : H u <;> simp [V,slotValue,h])]
     apply (le_div_iff₀ hm').mpr
     calc
       _ = ∑ _t ∈ range m, frontierSum next R m s := by simp [mul_comm]
       _ ≤ _ := Finset.sum_le_sum fun t ht =>
-        antitone_nat_of_succ_le (fun n => frontier_risk_nonincrease next R hR n s)
-          (Finset.mem_range.mp ht).le
+        hanti (Finset.mem_range.mp ht).le
   have hcharge (potential phi : S → ℝ) (c cap : ℝ) (hc : 0 < c)
       (hn : ∀ z,0 ≤ potential z) (hs' : potential s ≤ cap)
       (hl : ∀ z,c*(mass z*phi z) ≤ localDrop next potential z) :
