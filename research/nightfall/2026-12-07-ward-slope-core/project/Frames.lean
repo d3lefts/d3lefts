@@ -59,10 +59,9 @@ theorem target_chi_from_energy {I : Type*} [Fintype I] (c : I → ℝ)
     (hbudget : n*(∑ i, (c i)^2) ≤ (1+η)*(n*m)^2) :
     (∑ i, (1/n)*(c i/m-1)^2) ≤ η := by
   have hdiag : (∑ i, (c i)^2) ≤ n*((1+η)*m^2) := by
-    apply (mul_le_mul_left₀ hn).1
-    calc
-      _ ≤ (1+η)*(n*m)^2 := hbudget
-      _ = _ := by ring
+    by_contra! h
+    have hmul := mul_pos hn (sub_pos.mpr h)
+    nlinarith only [hbudget, hmul]
   have havg : (∑ i, (c i)^2)/n ≤ (1+η)*m^2 := by
     apply (div_le_iff₀ hn).2
     nlinarith only [hdiag]
