@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-72-risk-split",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionRiskSplit"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.joint_risk_seed_label_decomposition",
+    "Nightfall.GEv6.LatentProjection.joint_risk_seed_or_label"
+  ]
+}
