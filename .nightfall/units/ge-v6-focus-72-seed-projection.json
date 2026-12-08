@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-72-seed-projection",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionSeedAverage"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.latent_projection_preserves_degree",
+    "Nightfall.GEv6.LatentProjection.latent_projection_seed_pair_contraction"
+  ]
+}
