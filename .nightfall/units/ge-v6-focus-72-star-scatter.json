@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-72-star-scatter",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionStarScatter"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.star_label_scatter_forces_rare_coordinate"
+  ]
+}
