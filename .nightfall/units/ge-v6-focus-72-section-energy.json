@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-72-section-energy",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionSectionEnergy"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.expected_pinfl_section",
+    "Nightfall.GEv6.LatentProjection.bayes_section_energy_drift"
+  ]
+}
