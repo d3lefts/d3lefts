@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-72-actual-staged",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionActualStaged"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.stage_length_legal",
+    "Nightfall.GEv6.LatentProjection.actual_staged_tree_dyadic"
+  ]
+}
