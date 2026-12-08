@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-literal-wyner-leaf",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakLiteralWynerLeaf"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.observation_cost_weaken_73",
+    "Nightfall.GEv6.slow_leak_polynomial_wyner_leaf"
+  ]
+}
