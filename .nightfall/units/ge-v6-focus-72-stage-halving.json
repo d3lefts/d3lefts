@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-72-stage-halving",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionStagedHalving"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.two_potential_stage_halving",
+    "Nightfall.GEv6.LatentProjection.staged_dyadic_variance"
+  ]
+}
