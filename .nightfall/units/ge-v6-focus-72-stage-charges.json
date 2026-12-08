@@ -1,0 +1,13 @@
+{
+  "id": "ge-v6-focus-72-stage-charges",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionStageCharges"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.sqrt_stage_rate",
+    "Nightfall.GEv6.LatentProjection.stageRisk_unnormalize",
+    "Nightfall.GEv6.LatentProjection.stage_risk_drops",
+    "Nightfall.GEv6.LatentProjection.stage_actual_charges"
+  ]
+}
