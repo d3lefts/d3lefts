@@ -28,7 +28,7 @@ theorem star_label_scatter_forces_rare_coordinate
   dsimp only
   let K := Real.pi^2*(d:ℝ)^2
   let η := v/(72*(d:ℝ)^2)
-  let G := fun θ u => g (compOf θ u)
+  let G := fun (θ : T) (u : I → Seed A T) => g (compOf θ u)
   let F := fun u => ∑ θ,π θ * G θ u
   let S : T → Finset I := fun θ => univ.filter (fun i => η < tvd (P θ i) (q i))
   let mid (θ : T) (u : I → Seed A T) (i : I) :=
