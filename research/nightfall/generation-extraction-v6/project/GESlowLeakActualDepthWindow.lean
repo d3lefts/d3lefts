@@ -45,7 +45,11 @@ theorem fixedAssignmentReadInfo_le_max (n : ℕ) (w : T → ℝ) (Q : T → (I �
   apply le_csSup (fixedAssignmentLeakValues_finite n w Q).bddAbove
   unfold fixedAssignmentLeakValues
   apply Set.mem_insert_of_mem
-  exact ⟨(F,i), by simp only [Prod.fst,Prod.snd,if_pos ⟨hF,hi,hm⟩]⟩
+  refine ⟨(F,i), ?_⟩
+  have hvalid : F.card < n ∧ (∀ a, (i,a) ∉ F) ∧
+      0 < cylinderMass (FixedCylinder (fun i (x : I → A) => x i) F) w Q :=
+    ⟨hF,hi,hm⟩
+  exact if_pos hvalid
 
 /-- The actual coordinate-observation minimum lies between the exact
 fixed-cylinder bound and the Wyner budget of the same finite latent. -/
@@ -80,7 +84,7 @@ theorem slow_leak_actual_depth_window [Nonempty A]
     exact Finset.prod_nonneg fun i _ => hP0 θ i (x i)
   have hQ1 : ∀ θ, ∑ x,Q θ x = 1 := fun θ => prodMass_total (P θ) (hP1 θ)
   exact slow_leak_minimum_from_fixed_assignments d Q0 τ η ρ γ w Q hw0 hw1 hQ0 hQ1
-    hbudget (fixedAssignmentLeakMax_nonnegative Q0 w Q) hγ hη hτ
+    hbudget (fixedAssignmentLeakMax_nonnegative Q0 w Q) hγ hη hτ.le
     (fun F i hF hi hm => fixedAssignmentReadInfo_le_max Q0 w Q F i hF hi hm)
     u hu0 hu1 f hunit hfDeg hf hgap
 
