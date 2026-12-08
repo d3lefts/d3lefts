@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-72-staged-wyner",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionStagedWyner"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.stagedDepth_mono_info",
+    "Nightfall.GEv6.LatentProjection.actual_staged_tree_wyner"
+  ]
+}
