@@ -648,3 +648,5 @@ The seed-only projection preserves degree and contracts square differences. Exac
 - The least-squares and squared triangle bounds force a coordinate above the rare-switch cap in the label-scatter branch. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48040376847/artifacts/16158936254) (`sha256:844c89b16b8ad68d1fdf25dd365e587cc868bbf05ac74cb4d574d569846c193e`).
 
 - §5.13: a strictly positive dominating diagonal produces a unit-norm signed input and a symmetric real contraction with the exact quadratic expectation. Existence of a budgeted dominating diagonal remains open. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48047012895/artifacts/16162231739) (`sha256:0a9b300dae07615ff49bd23c29175e3417c0a407ca98dae1745b7e91bbb91c95`).
+
+- §7.2: the rare-coordinate threshold gives a cubic lower bound on information paid by that read, via finite Pinsker. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48066789406/artifacts/16170604352) (`sha256:2e7f720d9a5c39d394a963543a408e3670256cd97b84766f4f3a50c4b1304207`).
