@@ -640,3 +640,9 @@ The seed-only projection preserves degree and contracts square differences. Exac
 - §7.2: the exact expected loss at a common-label posterior splits into projected seed variance and conditional label scatter, with the complementary half-risk cases. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48021755587/artifacts/16150276778) (`sha256:1ece3b2102f24f4e6589a31d9ad23edaa6486d89598c9d777f367d56d0b195b9`).
 
 - §7.2: the coupled squared difference has degree at most `2d` in the joint switches. Its expected value differs from that of the retained-diagonal law by at most `8 d²η`. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48030044239/artifacts/16153078493) (`sha256:85c34c6a8baead20d613d21a61d90c6baf51e6e5fbd82c889bcea00fa378bef2`).
+
+### §7.2 rare-switch bounds (partial)
+
+- The genuine independent switch loss is at most 8d²η. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48040423740/artifacts/16159541044) (`sha256:7f578dec48276c733d1086b548c0a676bf56f4decc2758efc6e256aac64a8e81`).
+- A label-dependent rare mask costs at most its coordinatewise probability times the fractional row budget. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48040379694/artifacts/16157944009) (`sha256:928d702e63e04e61298255f048380a866ce2ea92b712470136898dce2b729729`).
+- The least-squares and squared triangle bounds force a coordinate above the rare-switch cap in the label-scatter branch. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48040376847/artifacts/16158936254) (`sha256:844c89b16b8ad68d1fdf25dd365e587cc868bbf05ac74cb4d574d569846c193e`).
