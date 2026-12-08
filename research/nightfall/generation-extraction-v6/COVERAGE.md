@@ -650,3 +650,5 @@ The seed-only projection preserves degree and contracts square differences. Exac
 - §5.13: a strictly positive dominating diagonal produces a unit-norm signed input and a symmetric real contraction with the exact quadratic expectation. Existence of a budgeted dominating diagonal remains open. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48047012895/artifacts/16162231739) (`sha256:0a9b300dae07615ff49bd23c29175e3417c0a407ca98dae1745b7e91bbb91c95`).
 
 - §7.2: the rare-coordinate threshold gives a cubic lower bound on information paid by that read, via finite Pinsker. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48066789406/artifacts/16170604352) (`sha256:2e7f720d9a5c39d394a963543a408e3670256cd97b84766f4f3a50c4b1304207`).
+
+- §7.2: the actual maximal-star seed law has a rare original coordinate whenever conditional label scatter accounts for at least half the risk. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48075358503/artifacts/16175348470) (`sha256:5b0ff93fca30eb01c7e0d2daa1909f98d1f53cd7a6190dd290676f86095d6bf7`).
