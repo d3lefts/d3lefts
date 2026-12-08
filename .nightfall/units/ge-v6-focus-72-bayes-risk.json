@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-72-bayes-risk",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionBayesRisk"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.mixture_risk_le_constant",
+    "Nightfall.GEv6.LatentProjection.bayes_section_risk_nonincrease"
+  ]
+}
