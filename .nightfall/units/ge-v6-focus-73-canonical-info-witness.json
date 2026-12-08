@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-canonical-info-witness",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakCanonicalInfoWitness"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.fixedAssignmentLeakMax_mono",
+    "Nightfall.GEv6.slow_leak_actual_integer_witness"
+  ]
+}
