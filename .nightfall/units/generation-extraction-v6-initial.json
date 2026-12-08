@@ -94,7 +94,8 @@
     "GESlowLeakWynerCeiling",
     "GESlowLeakWynerGamma",
     "GESlowLeakActualGeneratorBudget",
-    "GESlowLeakActualDepthWindow"
+    "GESlowLeakActualDepthWindow",
+    "GELatentProjectionStagedHalving"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1713,6 +1714,8 @@
     "Nightfall.GEv6.actual_finite_generator_wyner_upper",
     "Nightfall.GEv6.slow_leak_actual_generator_budget",
     "Nightfall.GEv6.fixedAssignmentReadInfo_le_max",
-    "Nightfall.GEv6.slow_leak_actual_depth_window"
+    "Nightfall.GEv6.slow_leak_actual_depth_window",
+    "Nightfall.GEv6.LatentProjection.two_potential_stage_halving",
+    "Nightfall.GEv6.LatentProjection.staged_dyadic_variance"
   ]
 }
