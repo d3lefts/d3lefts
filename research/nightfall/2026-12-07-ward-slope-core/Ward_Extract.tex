@@ -1,0 +1,596 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,inner=0.94in,outer=1.41in,top=0.75in,bottom=1.1in,headheight=8pt,headsep=14pt,footskip=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue,pdftitle={Maximal-Grade Ward Identities and Signed Higher-Loop Cancellation},pdfauthor={Devin J. Wright}]{hyperref}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@setauthors}{\MakeUppercase{\authors}}%
+{\MakeUppercase{\authors}\par\normalfont\small Independent researcher}%
+{}{\PackageError{publication}{Author formatting patch failed}{}}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\usepackage{lmodern}
+\usepackage{tikz}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\vol}{\operatorname{Vol}}
+\newcommand{\dd}{\mathrm{d}}
+\title[Maximal-grade Ward identities]{Maximal-Grade Ward Identities and Signed Higher-Loop Cancellation}
+\author{Devin J. Wright}
+\date{December 7, 2026}
+\subjclass[2020]{58J50, 58J35, 53C27, 83C22, 81T15, 05C10}
+\keywords{Ward identities, ribbon graphs, spectral action, power counting, chiral cancellation}
+\begin{document}
+\begin{abstract}
+For the centered formal spectral-action matrix model we establish a global classification of regular power-counting maximizers, a graded Ward relation for connected graphs with explicit endpoint terms, and a bridge-elimination argument for singular upper grades. The homogeneous proper-vertex Ward law holds on the unrestricted maximal regular grade and the maximal singular upper-bound grade with regular external labels. This addresses the Ward-relation part of Remark 38 of Hekkelman--van Nuland--Reimann under the stated hypotheses. An explicit example refutes the homogeneous amputated connected interpretation. Under complete sign-symmetric regular cutoffs, the nominal leading signed proper coefficients vanish at every loop order at least two. We give the next coefficient, sharp at two loops for one and two external marks, and a higher-valence cancellation hierarchy. Singular actual-growth maximizers and the separate maximizer-inclusion conjecture are not settled here.
+\par\smallskip\textit{AI disclosure.} AI systems assisted with derivation, writing, source comparison and author-side checks. This extraction preserves the original mathematical claims. Full formal verification is not yet established. The author is responsible for the claims.
+\end{abstract}
+\maketitle
+\paragraph{Source boundary.} This working extract retains Section 7 of \emph{A Common Geometry} v5.0 through subsection 7.6, with original theorem numbering for review. The earlier standard spectral-action and Einstein--Maxwell material and the later heat-recovery results are not part of the central Ward claim. In references to the underlying geometry let $(M,g)$ be a closed oriented Riemannian spin four-manifold, $D_q$ its spin Dirac operator twisted by the integral $q$th power of a Hermitian line bundle with curvature $iF$, and $H_q(t)=\Tr(e^{-tD_q^2})\sim\sum_{j\ge0}a_{2j}(q)t^{j-2}$. All heat coefficients are integrated. Put $\mathcal C_q=[a_4(q)+a_4(-q)]/2-a_4(0)$. The standard heat-coefficient formula gives $\mathcal C_q=q^2\int_M |F|^2\,\dd V/(12\pi^2)$, with $|F|^2=\tfrac12F_{\mu\nu}F^{\mu\nu}$.
+\setcounter{section}{6}
+\section{Quantum consistency}
+The one-loop Ward framework of van Nuland and van Suijlekom \cite{OneLoop,Cyclic,VSbook} is the direct antecedent; the unbounded multiple-operator-integral calculus of Hekkelman, McDonald and van Nuland \cite{MOI} supplies a related analytic framework for spectral-action expansions. The external target is Remark 38 of \emph{Power Counting in the Spectral Action Matrix Model} \cite{Ward}. It concerns Ward relations restricted to maximal-order divergence graphs. In the nonsingular spectral regime the power-counting exponent of Theorem 25 has the form
+\[
+\omega(G)=U(G)+\frac{p}{d}\big(E_{\rm fi}(G)-V_{\rm fi}(G)\big),
+\]
+Here $U$ counts unbroken faces (those without external legs); $E_{\rm fi}$ and $V_{\rm fi}$ count internal edges and vertices incident exclusively to unbroken faces. The spectral dimension $d>0$ is defined by $|\lambda_k|\asymp k^{1/d}$, and $p\ge0$ is the decay parameter: $f'$ and each derivative of order $j$ have magnitude comparable to $|x|^{-p-1-j}$ for large $|x|$. The regular theorem of \cite{Ward} requires every divided difference of $h=f'$ on spectral labels to be nonzero; its singular theorem requires only pair divided differences to be nonzero and permits $h(\lambda)=0$. Remark 38 poses two questions: inclusion of singular-bound maximizers among regular maximizers, and preservation of the Ward relation on maximal-divergence graphs in both regimes. The authors conjecture that ``the Ward identity, in the sense of [43], holds in both cases when restricting to the graphs of maximal order of divergence'' (\cite[Remark 38]{Ward}, arXiv:2512.14581v2, reference [43] is \cite{OneLoop}). That reference concerns proper vertices; Remark 32 also includes reducible maximal graphs. We analyze the literal extension to amputated connected coefficients separately from proper vertices. The conjecture is phrased as restriction to graphs; our grade theorem proves that graph-sum reading for proper vertices. The stronger asymptotic-coefficient reading is addressed separately in Section~\ref{subsec:actual-leading}. Analytic hypotheses are needed to interpret grades as graphwise growth rates or upper bounds.
+
+\paragraph{Weights.} Write $h=f'$. For a vertex use $h[\cdots]$, for an internal edge use $P(a,b)=-1/h[a,b]$, and write $Q(a,b)=1/h[a,b]$ for the unsigned Gaussian propagator. Thus $\operatorname{Ampl}^{\rm W}(G)=(-1)^{E(G)}\operatorname{Ampl}(G)$ relative to equation (7) of \cite{Ward}. Ordinary external dressing uses $Q$, not $P$.
+\begin{proposition}[All-loop divergence invariance under boundary insertions]
+\label{prop:boundary-invariance}
+Consider the regular combinatorial exponent above for a connected ribbon graph with an existing broken face. Under the hypotheses of Theorem 25 of \cite{Ward} this is its divergence exponent. The following two local insertions, and their inverses when admissible, preserve its divergence exponent and loop number:
+\begin{enumerate}
+\item Insert an external leg into a vertex corner on that broken face, without changing the internal ribbon graph.
+\item Subdivide an internal edge incident to that broken face by a new vertex and insert an external leg at that vertex on the broken-face side.
+\end{enumerate}
+In the second operation the two new propagators inherit the face incidences of the old propagator. In either case all other face incidences are retained. The operations are restricted to graphs with interaction valences at least three. If the original internal graph is one-particle irreducible (1PI), the insertions preserve that property. Hence every finite sequence of these admissible operations preserves the exponent at arbitrary loop order.
+\end{proposition}
+\begin{proof}
+A marked external leg added within an already broken face does not split that face or change any unbroken face into a broken face. Thus $\Delta U=0$ for both insertions. For the first insertion, the affected vertex already borders a broken face and is therefore not fully internal; no internal edge or vertex count changes. For the second insertion, the old propagator and both replacement propagators border the broken face, so none contributes to $E_{\rm fi}$. The new vertex also borders that face and does not contribute to $V_{\rm fi}$. The fully internal status of every other edge and vertex is unchanged. Consequently, for both moves,
+\[
+(\Delta U,\Delta E_{\rm fi},\Delta V_{\rm fi})=(0,0,0),\qquad \Delta\omega=0.
+\]
+Writing $L=E-V+1$ for the connected internal graph, the first move changes neither $E$ nor $V$, while the second increases each by one. Hence $\Delta L=0$. Subdivision preserves the absence of bridges, and insertion of an external leg changes no internal connectivity. The inverse moves reverse the same count differences, provided both endpoints are admissible. Iteration proves the assertion. 
+\end{proof}
+\begin{theorem}[Weighted all-loop Ward identity in the planar 1PI sector]
+\label{thm:weighted-ward}
+Fix $L\geq1$, $n\geq1$ and a finite cutoff $N$. Let $\mathcal P_{L,n}$ consist of connected, planar, oriented ribbon graphs with $L$ internal loops, all $n$ marked external legs cyclically ordered on a single broken face, internal graph without bridges, and vertex valences at least three. Let $f\in C^\infty(\mathbb R)$ be real-valued, write $h=f'$ and assume $h[\lambda_i,\lambda_j]\ne0$ for $i,j\leq N$. Assign the signed vertex and edge convention of \cite{Cyclic}, namely $h[\cdots]$ and $-1/h[\lambda_i,\lambda_j]$, respectively. Let $A_{L,n}(x;\mathbf z)$ denote the sum of the resulting amplitudes over $\mathcal P_{L,n}$, where $x$ is the eigenvalue labelling the boundary interval from leg $n$ to leg $1$, and $\mathbf z$ denotes the other boundary labels. Then, with $A_{L,n+1}(x,y;\mathbf z)$ defined by splitting that interval into labels $x,y$ in the indicated order,
+\begin{equation}
+\label{eq:weighted-ward}
+ A_{L,n}(x;\mathbf z)-A_{L,n}(y;\mathbf z)
+ =(x-y)A_{L,n+1}(x,y;\mathbf z).
+\end{equation}
+The identity holds at each cutoff, including for external or summed internal eigenvalues at which $h$ itself vanishes, subject to the stated nonzero propagator denominators. Under the nonsingular hypotheses of Theorem 25 of \cite{Ward}, it remains true upon restricting both sides to graphs of maximum divergence exponent within $\mathcal P_{L,n}$ and $\mathcal P_{L,n+1}$, respectively.
+\end{theorem}
+\begin{proof}
+For any list $B$ of fixed arguments and any $c$, the divided-difference recurrence and the reciprocal difference give
+\begin{align*}
+ h[B,x]-h[B,y]&=(x-y)h[B,x,y],\\
+ P(x,c)-P(y,c)&=(x-y)P(x,c)h[x,y,c]P(y,c),
+ \qquad P(a,c)=-1/h[a,c].
+\end{align*}
+The second equality follows by putting the two reciprocals over a common denominator. These are the local vertex and propagator Ward rules of \cite{Cyclic}; neither requires $h(x)\ne0$. Repeated arguments are interpreted by smooth confluent divided differences.
+
+Fix a parent graph and all unbroken-face labels. The marked boundary interval is an ordered walk alternating vertex corners and edge sides. In a planar connected ribbon graph an edge incident twice to the same face is a bridge (by planar duality); hence in this sector each internal edge on the interval occurs only once. A vertex can occur several times; treat each argument slot separately. Change the labels on that interval successively from $y$ to $x$, in boundary order. The difference between consecutive products of factors has just one changed argument, with all other factors held fixed. The two local formulas identify that difference with $(x-y)$ times the signed amplitude integrand of the graph obtained by inserting leg $n+1$ at the corresponding corner or subdividing the corresponding edge. The arguments already changed are on the $x$ side of the new leg; the others are on its $y$ side. Summing these differences telescopes from the all-$y$ assignment to the all-$x$ assignment. The unbroken-face labels are unchanged by insertion, so the equality also holds after their finite sums.
+
+It remains to check coverage, rather than assume it. Every insertion preserves planarity, the single broken face, loop number, cyclic labels and absence of bridges, by Proposition~\ref{prop:boundary-invariance} and its graph-count proof (which does not require spectral hypotheses). Conversely, in any target graph remove the uniquely marked leg $n+1$. If the incident vertex had valence at least four, retain it; if it had valence three, its remaining two incidences must be internal, since otherwise a sole internal edge would be a bridge or the graph would have loop number zero. Suppress the resulting bivalent vertex, joining its two internal edges. These edges are distinct: if they were the two ends of one self-loop the original graph would be a single vertex with no other external leg, impossible as $n+1\geq2$. Suppression preserves connectivity and absence of bridges (a cycle containing either old edge yields a cycle through the merged edge), as well as the embedding, loop number and surviving external order. Thus deletion yields a unique parent and a unique insertion site. No multiplicity is lost: a connected oriented ribbon graph with a marked external leg has trivial automorphism, since an automorphism fixing that dart commutes with the cyclic vertex permutations and edge pairing and hence fixes every dart by connectivity. The number of graphs is finite, since $3V\leq2E+n$ and $E=V+L-1$ bound $V$ and $E$. Summing the parent identities therefore gives \eqref{eq:weighted-ward}, with each target appearing exactly once.
+
+Under the regular power-counting hypotheses, each parent and each inserted graph have the same $\omega$ by Proposition~\ref{prop:boundary-invariance}. Every parent has at least one insertion and every target has the inverse just proved. The sets of attained exponents are therefore identical at the two valences; in particular their maxima agree. The insertion bijection restricts to those maxima. Repeating the finite-cutoff telescoping sum on that restricted set proves the final assertion.
+\end{proof}
+\paragraph{Sign convention and the power-counting amplitude.}
+Equation (7) of \cite{Ward} uses the vertex factor $h[\cdots]$ and the edge factor $Q(a,c)=1/h[a,c]$, without a separate edge sign. Our signed amplitude for a fixed graph is therefore $\operatorname{Ampl}^{\rm W}(G)=(-1)^{E(G)}\operatorname{Ampl}(G)$, with $E$ counting internal edges only. This is a graph-dependent conversion, not an overall sign at fixed loop order: an edge subdivision increments $E$ while a corner insertion does not. In the unsigned convention the local edge rule is
+\[
+ Q(x,c)-Q(y,c)=-(x-y)Q(x,c)h[x,y,c]Q(y,c).
+\]
+Consequently the difference of two unsigned parent amplitudes produces corner contributions with a plus sign and subdivision contributions with a minus sign; equivalently use the signed sum in \eqref{eq:weighted-ward}. For the formal expansion of $\exp(-\hbar^{-2}\Tr(f(D+\hbar V)-f(D)))$, the interaction vertex has an additional minus sign and the Gaussian contraction is $Q$. The resulting signed graph factor is $(-1)^V\operatorname{Ampl}(G)=(-1)^{L-1}\operatorname{Ampl}^{\rm W}(G)$, with common loop-order sign. The same equality holds at fixed $L,n$ after extracting the common power $\hbar^{2L+n-2}$. The cyclic Taylor coefficient $1/m$ in the trace term of valence $m$ cancels the $m$ choices of origin at that cyclic vertex; the expansion factorials cancel vertex orderings, leaving the inverse graph automorphism factor, which is one for the rooted oriented graphs considered here. Equation (7) of \cite{Ward} directly uses these vertex factors and explicitly suppresses the unit symmetry factor for non-vacuum graphs. This identifies our sum with the specified cyclically ordered amputated graph coefficient, not the full correlator of (1), which also includes external contractions and other sectors. In particular, the linear term $\hbar^{-1}\sum_i h(\lambda_i)V_{ii}$ is present in the uncentered formal action; we restrict to the valence-$\ge3$ interaction sector after separating the linear term (equivalently use the centered action with its linear Taylor term subtracted). No identity for the full uncentered correlator or an independently renormalized effective action is inferred. The graphwise absolute growth is unchanged. In particular the upper bounds of \cite{Ward} transfer graphwise, but a cancellation statement for signed sums must not be transferred to an unweighted sum of unsigned amplitudes.
+
+This is an exact diagram-weighted identity for the specified sector, not merely a count of divergence degrees. The proof generalizes the one-loop boundary-insertion argument of \cite{Cyclic} without changing its local algebra. It does not assert that all maximizers among unrestricted connected graphs are in this sector. The singular power-counting maximum is handled in the next theorem; actual asymptotic growth is a separate question. The theorem is self-contained in this sector; the unrestricted connected extension below requires additional endpoint terms.
+
+\paragraph{Worked one-loop example.} At $L=n=1$ the only parent is a trivalent vertex with a self-loop and an external leg. With internal label $k$ and $P(a,k)=-1/h[a,k]$, its amplitude is $\sum_k h[x,x,k]P(x,k)$. At $L=1,n=2$ the two corner insertions are quartic self-loop graphs, and the edge insertion is the two-trivalent-vertex cycle. Their sum is
+\begin{align*}
+\sum_k\big(&h[x,y,y,k]P(y,k)+h[x,y,k]^2P(x,k)P(y,k)\\
+&+h[x,x,y,k]P(x,k)\big).
+\end{align*}
+Multiplication by $x-y$ gives the difference of the parent amplitudes by the three consecutive argument replacements. The two quartic terms correspond to distinct placements of the ordered legs, not an extra symmetry factor.
+
+\paragraph{Singular face counts.} Color each internal face in a subset $S$ singular (fixed at a zero of $h$), each remaining internal face running, and each externally broken face fixed regular. The five counts are: $U^S$, the number of running faces; $E^S_{\rm fi}$, the number of edges with both sides running; $V^S_{\rm fi}$, the number of vertices with every corner running; $E^S_{10}$, the number of edges with one singular and one running side; and $V^S_{10}$, the number of vertices bordering exactly one singular face and otherwise running faces, with at least one running incidence and no fixed regular incidence. This is the face-based reading of Theorem 33 of \cite{Ward} in the regular-external sector (see its proof, equation (33), and Lemma 34). If one instead counts precisely one singular corner at a vertex, all the insertion equalities below remain valid for that convention as well: the affected vertices have a fixed regular corner and are excluded in either reading. The analytic upper-bound interpretation uses the conventions of the source theorem, not a new analytic estimate for repeated singular arguments. 
+\begin{theorem}[Singular power-counting closure for regular external labels]
+\label{thm:singular-closure}
+Use the graph sector $\mathcal P_{L,n}$ of Theorem~\ref{thm:weighted-ward} and the hypotheses of Theorem 33 of \cite{Ward}. Assume every external label in the Ward relation, including $x,y$, has $h=f'$ nonzero. Internal singular labels are allowed. For every parent $G$ and every admissible boundary insertion $G'$, there is a canonical bijection of their unbroken faces, and, for every subset $S$ of those faces designated singular,
+\[
+\begin{split}
+U^S(G')&=U^S(G),\\
+(E^S_{\rm fi},V^S_{\rm fi},E^S_{10},V^S_{10})(G')
+&=(E^S_{\rm fi},V^S_{\rm fi},E^S_{10},V^S_{10})(G).
+\end{split}
+\]
+In particular the singular upper power-counting exponent
+\[
+\widetilde\omega(G)=\max_S\left[U^S+\frac p d(E^S_{\rm fi}-V^S_{\rm fi})+
+\frac{p+1}{d}(E^S_{10}-V^S_{10})\right]
+\]
+is invariant. The maximizer subsets $S$ correspond exactly. The maximum of $\widetilde\omega$ over $\mathcal P_{L,n}$ is independent of $n\geq1$ (when the sector is nonempty), and the exact finite-cutoff weighted identity \eqref{eq:weighted-ward} holds after retaining only graphs attaining this maximum at each valence. It also holds separately for any corresponding class of internal-face label assignments, including the strata attaining the maximal bound.
+\end{theorem}
+\begin{proof}
+Classify all internal faces as running or singular according to $S$, and retain the external boundary as fixed nonsingular. The two boundary moves of Proposition~\ref{prop:boundary-invariance} do not alter the face set or any internal-face classification. Under corner insertion the affected vertex already has a nonsingular fixed external argument, and therefore is neither fully internal nor of type $10$ (one singular face and otherwise running faces); it remains excluded from both classes. No internal edge changes. Under boundary-edge subdivision the old edge, both replacement edges, and the new vertex each meet the fixed nonsingular boundary. Thus all are excluded from both classes, regardless of the type of the opposite face. The classifications of every other edge and vertex are unchanged. This proves the five count identities for every $S$ simultaneously. It also applies to a cutoff stratum with some fixed nonsingular internal labels: keeping such labels fixed throughout does not affect the local argument.
+
+The unique deletion inverse in Theorem~\ref{thm:weighted-ward} identifies the same face subsets and preserves their counts. Therefore the lists of attainable graph exponents at valences $n$ and $n+1$ agree as sets; every parent has an insertion, and every child has a parent. The insertion correspondence restricts to the maximal graph exponent, and it preserves all maximizing subsets of internal singular faces. Apply the finite-cutoff telescoping identity of Theorem~\ref{thm:weighted-ward} with the face assignment held fixed, and then sum only over these matched graphs or matched strata. The inverse and root convention ensure that no multiplicity changes. This proves the restricted weighted identity.
+\end{proof}
+For example, in the planar two-loop graph with two vertices joined by three parallel edges, put the external marks on the outer face. The two inner faces share exactly one edge. If one is designated singular, the other is the sole running face, and both vertices meet the fixed regular outer boundary. The five counts are then $(U^S,E^S_{\rm fi},V^S_{\rm fi},E^S_{10},V^S_{10})=(1,0,0,1,0)$. Its stratum exponent is $1+(p+1)/d$, while the all-running exponent is $2+p/d$. This illustrates the singular enhancement mechanism of \cite{Ward}, not a separate novelty claim.
+
+The singular exponent is an upper bound, as in Theorem 33 and Remark 35 of \cite{Ward}. The global proper-vertex extension is Corollary~\ref{cor:global-proper}.
+
+\subsection{Unrestricted connected graphs: obstruction and exact repair}
+The homogeneous amputated identity in the preceding theorems need not hold outside the 1PI sector, even though local telescoping continues to apply. We now give a classification of regular global maximizers and replace that identity by an exact relation including all connected graphs. All graph sums below are signed, rooted, amputated, and have interaction valences at least three, as above. No planarity or bridge restriction is imposed unless explicitly stated. A broken face is equipped with its cyclic list of external marks. Other broken faces and their lists are held fixed when inserting a mark. Distinct segments of the same face may carry different spectral labels.
+
+\begin{theorem}[Global regular maximizers]\label{thm:global-regular}
+For connected orientable ribbon graphs with $L\geq1$ internal loops, $n\geq1$ external marks, and valences at least three, the global maximum of the regular exponent is
+\[
+M_L=L+\frac{p}{d}(L-1).
+\]
+For $p>0$ the maximizers are exactly the planar graphs with one broken face for which the dual graph induced by the unbroken faces is connected. For $p=0$ they are exactly the planar graphs with one broken face. This classification includes reducible graphs and is independent of $n$.
+\end{theorem}
+\begin{proof}
+Ignore the external half-edges when computing the cellular embedding. Let $g$ be its genus and $b_0\geq1$ the number of broken faces. Euler's identity gives $U=L+1-2g-b_0\le L$. Let $H$ be the subgraph of internal edges and vertices incident to at least one broken face (retaining any isolated such vertices), with $c_H$ components. A boundary walk is connected, so $c_H\le b_0$. If $U>0$, the $b_0$ cellular boundary chains of broken faces are independent in the cycle space of $H$ over $\mathbb F_2$: the boundary of a subset of faces vanishes precisely when it has no dual edge to its complement, and the full cellular dual is connected. A proper subset of all faces therefore cannot have zero boundary. Consequently $E(H)-V(H)+c_H\ge b_0$, hence $E(H)-V(H)\ge0$. Since $E-V=L-1$, this gives $E_{\rm fi}-V_{\rm fi}\le L-1$. If $U=0$, both fully internal counts vanish, and the same bound holds.
+
+For $g=0,b_0=1$ the graph $H$ is connected. Removing the fully internal edges merges precisely the unbroken faces connected by paths of such dual edges; removing any isolated fully internal vertices does not change the complementary regions. Thus $H$ has $1+c_U$ complementary faces, with $c_U$ the number of connected components of the dual induced by the $U=L$ unbroken faces. Its planar Euler identity gives $E(H)-V(H)=c_U-1$ and hence $E_{\rm fi}-V_{\rm fi}=L-c_U$. The asserted bound and equality conditions follow. They are attainable: for $L\ge2$ embed two vertices joined by $L+1$ parallel edges on the sphere; the $L$ interior faces form a connected dual path, and both vertices meet the outer face. Put all $n$ marks on that outer face. For $L=1$ use one vertex with a self-loop and $n$ external marks. The minimum valence condition holds in both cases. This proves the global, rather than sector-restricted, classification.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,scale=.85, every node/.style={font=\small}]
+\foreach \X/\toplabel/\bottomlabel in {0/y/y,3.6/x/y,7.2/x/x}{
+ \draw[thick] (\X,0.19)--++(2,0); \draw[thick] (\X,-.19)--++(2,0);
+ \fill (\X,0) circle(2.2pt); \fill (\X+2,0) circle(2.2pt);
+ \node at (\X+1,.52) {$\toplabel$};\node at (\X+1,-.52) {$\bottomlabel$};
+}
+\draw[->,thick] (2.2,0)--(3.35,0); \draw[->,thick] (5.8,0)--(6.95,0);
+\node at (2.78,.44) {side 1}; \node at (6.37,.44) {side 2};
+\end{tikzpicture}
+\caption{Two encounters with the same internal edge. The two sides of its ribbon are relabelled in sequence. At each step an insertion on the changed side subdivides the edge while keeping the opposite label on both replacement propagators. The surrounding cyclic vertex data are held at their current values.}\label{fig:two-sides}
+\end{figure}
+
+\begin{theorem}[Connected Ward relation with endpoint terms]\label{thm:connected-ward}
+Fix a finite cutoff, $L\geq1$, and a distinguished broken face with $m\ge1$ cyclically ordered external marks. Fix the other broken-face lists and their labels. Write $A(x)$ for the full connected graph sum at these data with label $x$ on the interval from the last to the first mark, and $A^+(x,y)$ for the sum after splitting that interval into $x,y$ by one new mark. Use $h=f'$ smooth and $P(a,b)=-1/h[a,b]$ with every relevant pair denominator nonzero. For $m\ge2$, let $z_-$ label the interval preceding the last mark and $z_+$ the interval following the first mark. For $m=1$ set $z_-=y,z_+=x$ in the following formula. Then
+\begin{align}
+ A(x)-A(y)&=(x-y)\big(A^+(x,y)-T(x,y)\big),\label{eq:connected-ward}\\
+ T(x,y)&=P(z_-,y)h[z_-,x,y]A(y)\nonumber\\
+ &\qquad+P(x,z_+)h[x,y,z_+]A(x).\label{eq:endpoint-term}
+\end{align}
+This holds for every genus, with repeated face incidences and internal bridges, including a sum over all genera or over any compatible prescribed boundary lists. It also holds after retaining only any common grade of the regular exponent, or of the singular upper exponent with all external labels nonsingular, on both sides. In particular it holds at the global maxima, as shown below. No restriction to actual growth-rate maximizers is made in the singular case.
+\end{theorem}
+\begin{proof}
+Traverse the distinguished interval, changing its argument slots successively from $y$ to $x$. The two local divided-difference identities in Theorem~\ref{thm:weighted-ward} telescope for each parent and each fixed internal assignment. An edge with both sides on the same interval now occurs twice, but its two slots are changed separately. At the first occurrence the other side retains its earlier label; at the second occurrence it retains the changed label. When subdividing one side, the unchanged side of both replacement propagators has this same other label. This is exactly the reciprocal-difference rule with the other argument held fixed. For example, for an edge whose two sides both occur on the interval, the pair of slot replacements in their encounter order is $P(y,y)\to P(x,y)\to P(x,x)$. Regardless of intervening replacements of other factors, the two edge differences are exactly
+\begin{align*}
+P(x,y)-P(y,y)&=(x-y)P(x,y)h[x,y,y]P(y,y),\\
+P(x,x)-P(x,y)&=(x-y)P(x,x)h[x,x,y]P(x,y).
+\end{align*}
+In each term the two new propagators inherit the unchanged opposite-side label, as illustrated in Figure~\ref{fig:two-sides}. Other factors in the product have their values at that particular step, so the argument does not treat the two edge occurrences as independent edge weights. If only one side is on the interval, its other label is fixed. Repeated vertex corners are handled by the same single-slot replacement. Neither the telescoping nor the local correspondence requires planarity.
+
+To determine the complement of their image, delete the new external mark from an arbitrary target. If the incident vertex has valence at least four, retain it. If it has valence three and the other two incidences are internal edges, suppress the resulting bivalent vertex. These are the previous corner and edge inverses. The two internal incidences cannot be the ends of an isolated self-loop because at least one old external mark remains on the connected graph. The only new case is a trivalent vertex with one other external leg and one internal edge; the edge is a bridge to a leaf vertex carrying the two external legs. Both external legs must be on the distinguished face and consecutive in its cyclic order, since they are adjacent at a trivalent vertex. Delete the leaf vertex and bridge, retaining the old external leg as a mark at the attachment slot on the rest of the graph. This is the unique inverse of an endpoint expansion: replace the old external leg by a bridge terminating at a trivalent vertex with two adjacent external marks. A trivalent vertex with three external legs and no internal edge would be the entire graph at loop order zero, excluded here. This classification partitions all target maps into three disjoint types, including the two possible endpoint expansions. For $m=1$ both endpoint expansions use the same old leg, but the two rooted cyclic placements are different. For $m>1$ they use the last and first old marks respectively. All moves preserve loop number, genus, number of broken faces and the correspondence of unbroken faces. The fixed old external mark ensures trivial automorphisms and therefore unit multiplicities, by the rooted-map argument in Theorem~\ref{thm:weighted-ward}.
+
+In the expansion at the last mark the new leaf has corner labels $z_-,x,y$; the bridge sides have labels $z_-,y$. Removing it leaves the parent with label $y$ on the distinguished interval. In the expansion at the first mark the leaf labels are $x,y,z_+$, the bridge sides are $x,z_+$, and the parent retains $x$. When only one mark was present on the face, the side of the new bridge is instead the same label on both sides, respectively $y,y$ and $x,x$. Multiplying the corresponding vertex and edge factors yields precisely the two summands in \eqref{eq:endpoint-term}. All other target graphs are covered by the two ordinary insertions, each exactly once. Their sum equals the telescoping difference divided by $x-y$ when $x\ne y$; the identity in multiplication form remains valid at equality. This proves \eqref{eq:connected-ward} without dividing by zero.
+
+For the regular grade, each move changes only vertices or edges touching the distinguished broken face. In endpoint expansion the attachment vertex retains its boundary incidences, and the new bridge and vertex both touch the broken face. Thus $U,E_{\rm fi},V_{\rm fi}$ are unchanged. For each fixed subset $S$ of singular internal faces and nonsingular external labels, all these affected edges and vertices are also excluded from type $10$. The same five-count invariance therefore holds for all three moves, including those on a repeated edge side. All internal label assignments are preserved under the face bijection. This allows the same partition and telescoping in any one grade, including the singular upper-exponent maximum over internal subsets. It also holds separately on corresponding strata. The signs and rooted multiplicity are those of the centered valence-$\ge3$ formal model; no change of the Feynman weights has been made.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,scale=.9,every node/.style={font=\small}]
+% vertex insertion
+\begin{scope}[shift={(0,0)}]
+\draw[thick] (-.55,-.6)--(0,0)--(-.55,.6);\draw[thick] (0,0)--(.65,0);\draw[thick,blue!65!black] (0,0)--(.28,.7);\fill(0,0)circle(2pt);\node at (0,-1){corner};
+\end{scope}
+% edge insertion
+\begin{scope}[shift={(2.8,0)}]
+\draw[thick] (-.8,0)--(.8,0);\fill(-.8,0)circle(2pt);\fill(.8,0)circle(2pt);\fill(0,0)circle(2pt);\draw[thick,blue!65!black] (0,0)--(0,.7);\node at (0,-1){edge subdivision};
+\end{scope}
+% endpoint expansion
+\begin{scope}[shift={(6.0,0)}]
+\draw[thick] (-.65,-.6)--(0,0)--(-.65,.6);\fill(0,0)circle(2pt);\draw[thick] (0,0)--(1,0)--(1.6,-.48);\draw[thick,blue!65!black] (1,0)--(1.6,.48);\fill(1,0)circle(2pt);\node at (.65,-1){endpoint leaf};
+\end{scope}
+\end{tikzpicture}
+\caption{Local insertion types (schematic vertex skeletons). The new mark is highlighted. At an endpoint the new trivalent leaf has the old and new marks and a bridge to the parent. The old mark is respectively the last mark (on the $z_-$ side) or the first mark (on the $z_+$ side) of the distinguished interval; reversing their cyclic placement gives the other endpoint term. The proof uses the cyclic ribbon order, not just the underlying skeleton.}\label{fig:insertions}
+\end{figure}
+
+\begin{corollary}[Global Ward law for externally dressed connected amplitudes]\label{cor:dressed-ward}
+Restore the ordinary Gaussian propagator $Q(a,b)=1/h[a,b]$ at each external leg of the amputated graph sum. Define $\mathcal G(x)=A(x)\prod_e Q(a_e,b_e)$, with the product over all external marks and their adjacent boundary labels, and similarly define $\mathcal G^+(x,y)$ on the new boundary lists. Then
+\begin{equation}\label{eq:dressed-ward}
+\mathcal G(x)-\mathcal G(y)=(h(x)-h(y))\mathcal G^+(x,y).
+\end{equation}
+The identity includes all reducible and irreducible connected graphs in the stated interaction sector, for every genus and compatible boundary list, and holds in each grade of Theorem~\ref{thm:connected-ward}. The common formal Feynman sign $(-1)^{L-1}$ after restoring the usual external $Q$ factors does not alter it. Thus the original linear spectral difference is appropriate for the 1PI Ward vertex, whereas a difference of $f'$ governs the externally dressed connected coefficient.
+\end{corollary}
+\begin{proof}
+The local reciprocal identity gives
+\[
+1+(x-y)P(x,z)h[x,y,z]=\frac{P(x,z)}{P(y,z)},\qquad
+-1+(x-y)P(z,y)h[z,x,y]=-\frac{P(z,y)}{P(z,x)}.
+\]
+For $m\ge2$, move the endpoint terms of \eqref{eq:connected-ward} to the left and multiply by $P(z_-,x)P(y,z_+)$. This yields
+\begin{align*}
+&P(z_-,x)P(x,z_+)A(x)-P(z_-,y)P(y,z_+)A(y)\\
+&\hspace{15mm}=(x-y)P(z_-,x)P(y,z_+)A^+(x,y).
+\end{align*}
+All unchanged external $P$ factors can now be inserted on both sides; the new leg contributes an additional $P(x,y)$ on the right. When $m=1$, substituting $z_-=y,z_+=x$ in the endpoint terms and using the same identities instead gives
+\[
+P(x,x)A(x)-P(y,y)A(y)=(x-y)P(x,y)A^+(x,y).
+\]
+Here the parent has one external propagator and the child has two, both $P(x,y)$, so the result after dressing by all external $P$ factors is again a relation with coefficient $(x-y)/P(x,y)=-(h(x)-h(y))$. Finally replacing every external $P$ by $Q=-P$ multiplies the two sides by relative sign minus because the child has one more external leg. The coefficient becomes $h(x)-h(y)$ as claimed. The identities in multiplication form apply at coincident labels, without any division by $x-y$. External factors are fixed in $N$ and preserve the graph degree. Since the derivation starts with the grade-restricted identity, the same external dressing proves its grade-restricted form. This is a statement about the connected coefficients with the linear Taylor term separated, not about arbitrary uncentered or renormalized amplitudes.
+\end{proof}
+
+\paragraph{Formal change-of-variables check.} The dressed law also has a direct interpretation in the centered matrix model. Let $J$ be a matrix source, let $W(J)$ be the logarithm of the formal Wick generating function, and use the interaction after subtracting the linear Taylor term:
+\[
+S_D(V)=\hbar^{-2}\Tr\big(f(D+\hbar V)-f(D)-\hbar h(D)V\big).
+\]
+For the infinitesimal conjugation of $D+\hbar V$ generated by $a$, one has $\delta V=\hbar^{-1}[a,D]+[a,V]$ and $\delta S_D=-\hbar^{-1}\Tr([h(D),a]V)$. The formal Gaussian integration-by-parts identity (equivalently the infinitesimal unit-Jacobian change of variables) therefore gives
+\begin{align*}
+0={}&\hbar^{-1}\Tr([h(D),a]\nabla_J W)+\Tr([J,a]\nabla_J W)\\
+&+\hbar^{-1}\Tr(J[a,D]),
+\end{align*}
+where $\nabla_J W$ is defined using the trace pairing. This can be read entirely in the formal Wick algebra with invertible pair Hessian; convergence of a matrix integral is not assumed. Differentiation in $J$ gives the connected identities, with the inhomogeneous last term supported at the one-source tree order. In particular, the commutator involving $h(D)$ explains why the connected spectral difference in \eqref{eq:dressed-ward} is $h(x)-h(y)$, not $x-y$. The graph proof above additionally separates compatible boundary lists and proves preservation of the divergent grade, which does not follow merely from this ungraded change-of-variables equation.
+
+\begin{corollary}[Global singular upper-exponent threshold]\label{cor:global-singular}
+For fixed $L\ge1$, $p\ge0$, $d>0$ and regular external labels, the global maximum of the singular combinatorial upper exponent in Theorem 33 of \cite{Ward} over all connected graphs is independent of $n\ge1$. It is attained by some graph with one broken face. In the graph sums of Theorem~\ref{thm:connected-ward}, the same global maximum can thus be used at both valences, even if other boundary lists are present; the corrected identity holds on the global grade (with an empty sum if a prescribed sector has no global maximizer).
+\end{corollary}
+\begin{proof}
+A corner insertion preserves all five counts and therefore cannot lower the maximal exponent as $n$ increases. Conversely, delete an external mark from any graph with $n+1\ge2$ marks. When the distinguished face still has another mark, the deletion cases of Theorem~\ref{thm:connected-ward} preserve the exponent. If the deleted mark was alone on its face, use the same deletion (or bivalent suppression when necessary), but initially treat that face as artificially fixed regular. The graph is still connected and has the same internal loop number; the chosen face persists, now unbroken. There cannot be a trivalent vertex with another external leg on a different broken face: two legs at a trivalent vertex are adjacent and hence on the same face. The face correspondence and all five counts still hold before recoloring. Now designate this newly unbroken face as singular, adding it to the old subset $S$. This leaves the set of running faces and the fully internal counts unchanged. All edges newly counted as type $10$ separate the newly singular face from a running face; all newly counted type-$10$ vertices meet that face and otherwise running faces. Each such vertex has at least two incident edge-side transitions between that face and running faces (read the cyclic list of corners); each new type-$10$ edge has at most two endpoint incidences, including multiplicity at loops. Thus the number of new type-$10$ edges is at least the number of new type-$10$ vertices. No previously counted item is lost, since anything touching the former regular fixed face was excluded. This is the same monotonicity mechanism as the recoloring argument following equation (33) of \cite{Ward}. Therefore the upper exponent for this augmented subset cannot decrease. Taking the maximum proves the reverse inequality between consecutive valences. This argument concerns the combinatorial bound; it does not require a nonzero contribution from every artificial stratum. To attain the global maximum with one broken face, keep one original mark, delete all others by the preceding argument, then insert all removed marks on the remaining broken face. The grade cannot decrease, and the maximum at the restored valence bounds it from above. This proves the assertion.
+\end{proof}
+
+\begin{proposition}[Counterexample to homogeneous amputated connected closure]\label{prop:ward-counterexample}
+For amputated connected coefficients, the homogeneous Ward equation $A(x)-A(y)=(x-y)A^+(x,y)$ is false over all global regular maximizers, even at $L=1$ and $n=1\to2$. It is also false over the singular upper-bound maximizers at those valences when external labels are nonsingular. In the regular example below the discrepancy persists at leading order in the cutoff.
+\end{proposition}
+\begin{proof}
+Take a smooth even function equal to $1/(2x^2)$ for $|x|\ge1$, and the abstract positive spectrum $\lambda_k=k$ for $k\ge1$ (not a four-dimensional Dirac spectrum). All confluent divided differences of $h(x)=-x^{-3}$ on these labels are nonzero: its derivatives alternate strictly in sign on $[1,\infty)$, so the divided-difference mean value formula applies. The hypotheses of Theorem 25 of \cite{Ward} hold with $p=2,d=1$. The unique one-point parent is the tadpole self-loop of the worked example; write
+\[
+ A_N(t)=\sum_{k=1}^{N}h[t,t,k]P(t,k).
+\]
+The two-point planar single-boundary sum has five rooted graphs: the three ordinary insertions and the two leaf expansions of Theorem~\ref{thm:connected-ward}. All five have $U=1$ and $E_{\rm fi}-V_{\rm fi}=0$, so all attain the global maximum $1$. For the singular upper bound, the only nonempty internal singular subset has no running faces and contributes zero, so the same graph maximum is $1$; graphs with more than one broken face have no unbroken face and contribute zero. At $x=1,y=2$, the two missing weights are
+\[
+ T_N=\frac{17}{24}A_N(1)+\frac{11}{3}A_N(2)>0.
+\]
+Indeed the coefficients are $P(1,1)h[1,1,2]$ and $P(2,2)h[1,2,2]$, and every summand in $A_N$ is positive. For example at $N=2$ direct exact evaluation gives
+\[
+ A_2(1)=\frac{31}{7},\quad A_2(2)=\frac{25}{14},\quad
+ A^+(1,2)=\frac{169}{24},\quad T_2=\frac{1627}{168}.
+\]
+Here $A_2(t)$ is the one-point amplitude at cutoff two. The sum $A^+(1,2)=169/24$ includes both leaf expansions: the three ordinary 1PI insertions alone give $-37/14$, to which $1627/168$ is added. The uncorrected residual $A_2(1)-A_2(2)-(1-2)A^+(1,2)$ is $1627/168$.
+For direct replay, the five maps are listed in the following table. The vertex permutation lists cyclic darts; the pairing fixes the two remaining darts, which are the ordered marks. The face permutation is the vertex permutation composed with the pairing. The labels of the two intervals following the ordered marks are $1,2$, and the unbroken label is summed over $\{1,2\}$.
+\begin{center}\small
+\begin{tabular}{@{}lll r@{}}\toprule
+Vertex cycles & Edge pairs & Insertion type & Signed weight\\\midrule
+$(0123)$ & $(01)$ & Corner & $-181/42$\\
+$(0132)$ & $(01)$ & Corner & $-493/168$\\
+$(012)(345)$ & $(01)(23)$ & Endpoint & $275/42$\\
+$(012)(354)$ & $(01)(23)$ & Endpoint & $527/168$\\
+$(025)(143)$ & $(01)(23)$ & Edge & $773/168$\\\midrule
+\multicolumn{3}{l}{Total} & $169/24$\\\bottomrule
+\end{tabular}
+\end{center}
+ Moreover, for fixed $t>0$, the divided-difference recurrence gives $h[t,k]\sim-h(t)/k$, $h[t,t,k]\sim-h'(t)/k$, so $A_N(t)/N\to-h'(t)/h(t)=3/t$ by Ces\`aro averaging. Hence the residual divided by $N$ tends to
+\[
+ \frac{17}{24}\,3+\frac{11}{3}\,\frac32=\frac{61}{8}\ne0.
+\]
+Thus this is not a subleading correction or a singular-denominator artifact. For an example with an actual singular spectral label, one may add $0$ to the spectrum and choose a smooth even extension with $h'(0)\ne0$; $h[0,k]=h(k)/k\ne0$ and the leading discrepancy is unchanged by a finite number of extra fixed summands in this one-loop example. This gives the singular-regime version with regular external labels $x=1,y=2$ and the same upper-grade maximizers.
+\end{proof}
+
+\paragraph{Relation to Remark 38.} Theorem~\ref{thm:global-regular} gives the global regular equality classification, without assuming 1PI. For every compatible cyclic boundary list, Theorem~\ref{thm:connected-ward} and Corollary~\ref{cor:dressed-ward} give exact graded connected identities with the specified weights. Proposition~\ref{prop:ward-counterexample} refutes only the homogeneous \emph{amputated connected} interpretation: the proper-vertex relation cited in Remark 38 and the externally dressed connected law are different statements. Inserting a mark on an existing boundary does not create a new singleton boundary. The separate singular-to-regular inclusion conjecture, singular actual-growth classification and mixed external singular labels remain outside the result.
+
+\subsection{Global proper-vertex closure in both power-counting regimes}
+\begin{theorem}[Bridge elimination without singular-grade loss]\label{thm:bridge-elimination}
+Fix $L\ge1$, $n\ge1$, $p\ge0$ and $d>0$. For any connected orientable ribbon graph of interaction valences at least three with one broken face carrying regular external labels, and any designation of its unbroken faces as running or singular, there exists a bridgeless ribbon graph with the same loop order, external cyclic list, genus and corresponding face designation, whose singular stratum exponent is at least that of the original graph. This holds for either the distinct-face or the single-corner interpretation of the type-$10$ count in Theorem~\ref{thm:singular-closure}. Consequently the unrestricted global singular upper-exponent maximum of Corollary~\ref{cor:global-singular} is attained in a one-boundary 1PI sector.
+\end{theorem}
+\begin{proof}
+Write $\mathsf R,\mathsf S,\mathsf B$ for the running, singular and regular fixed face colors, respectively, and put $a=p/d$, $\beta_{10}=(p+1)/d$. Assign an edge or vertex weight $a$ if fully internal (all its face incidences are $\mathsf R$), weight $\beta_{10}$ if of type $10$, and zero otherwise. The stratum grade is the number of running faces plus the sum of edge weights minus the sum of vertex weights. We give moves that preserve the faces and never decrease this quantity.
+
+A bridge has the same face on both sides, since its removal separates the underlying graph. First contract every bridge of color $\mathsf B$ or $\mathsf S$, joining the cyclic vertex lists at the deleted bridge darts. Contraction preserves the genus, loop number, faces, external cyclic order and minimum interaction valence: the merged vertex has valence at least four. The bridge itself has weight zero, and other edge weights are unchanged. For a $\mathsf B$ bridge both old vertices and the merged vertex have weight zero. For an $\mathsf S$ bridge, a merged vertex of type $10$ in the distinct-face convention must have a running incidence and no other fixed or singular face; thus at least one old vertex was already of type $10$. Neither old nor merged vertex can be fully internal. In the single-corner convention each old endpoint has at least two $\mathsf S$ corners and contraction removes just one from each, so at least two singular corners remain at the merged vertex and it cannot be of type $10$. In either convention the sum of vertex weights cannot increase. No bridge is created by contraction.
+
+If any bridge remains, all remaining bridges have color $\mathsf R$. Delete the bridges temporarily and form the tree of the resulting bridgeless components; the unique broken face belongs to a single component, because it traverses none of the remaining bridges. Root the tree at that component. A terminal component away from the root has no external marks, and its bridge endpoint has at least two other incident darts, all on nonbridge edges. Choose an adjacent dart of one such edge and slide that dart across the bridge to the other endpoint. The following permutation description verifies the face and weight changes even in positive genus or with loops and repeated face incidences.
+
+Let $\rho$ be the rotation permutation and $\iota$ the dart pairing, with face cycles of $\rho\iota$ (composition applies $\iota$ first). Write $j$ for the bridge dart at the terminal endpoint $v$, $k=\iota(j)$ at the other endpoint $u$, $e=\rho(j)$ for the chosen dart, $t=\rho(e)$ and $w=\rho^{-1}(k)$. Replace the three successor relations by
+\[
+ \rho'(w)=e,\qquad \rho'(e)=k,\qquad \rho'(j)=t,
+\]
+leaving all other successors and pairings unchanged. Thus $e$ moves from $v$ to $u$ immediately before $k$. The corner $(w,k)$ lies on the running face of the bridge, not on the broken face; hence the splice does not alter the cyclic external order. In the face cycles the only dart that changes its face is $k$: it is removed from the old $\mathsf R$ face and inserted into the face $T$ of $t$. Indeed the old face arrows into and out of $k$ are replaced by a bypass, while the old arrow from $\iota(e)$ to $t$ is replaced by the two arrows through $k$. When $T$ is the very same running face, the operation removes and reinserts a dart in that same cyclic word without splitting it; otherwise it transfers the dart between two cyclic words. In either case no face is lost and external marks keep their order. The face $T$ lies in the terminal component or is the shared running face, so its color is either $\mathsf R$ or $\mathsf S$. Every edge except the former bridge retains its old weight; that bridge now borders the old running face and $T$.
+
+If $T$ is running, the former bridge still has weight $a$, and neither vertex changes its weight. If $T$ is singular, the edge weight increases by $\beta_{10}-a$. The terminal vertex loses precisely the running dart $e$ (since $e=\rho(j)=\phi(k)$ with $k$ on the old running face); it retains the running corner at $j$ and all other corners. In particular the other side of the slid edge is $\iota(e)$, whose successor in the old face walk is $t$; if it borders a singular face, the corner at $t$ remains singular at the terminal vertex. Neither a distinct singular face nor a singular corner is lost or acquired there, and at least one running corner remains. Thus its weight is unchanged under both conventions. At $u$ one singular corner is added while the running incidence is retained (the relocated dart $e$ replaces the old running incidence at $k$). Its weight can increase by at most $\beta_{10}-a$: an all-running vertex may become type $10$, an old type-$10$ vertex may remain of that type or cease to be counted, and a vertex with a regular fixed corner or too many singular incidences cannot newly become counted. This argument works for both counting conventions. The edge increase therefore pays for the entire possible vertex increase.
+
+If the terminal vertex originally had valence three, it is now bivalent and has no external legs. Suppress it, combining its two incident internal edges. The two sides of these edges correspond to the same two faces, so the eliminated vertex and the eliminated extra edge have equal weight (either $a$ or $\beta_{10}$). Suppression leaves the grade unchanged and restores the valence condition.
+
+The slid edge originally lay on a cycle in the terminal component; its relocation across the bridge gives an alternative route between the two sides of the former bridge, so that bridge is no longer a bridge. Contracting it in the slid graph gives the same underlying graph as contracting it before the slide. We use the elementary graph fact that contracting any non-loop edge preserves the bridge status of every other edge: the connected components after deleting that other edge correspond before and after contraction, since the contracted edge is still present. Applying this fact to the bridge before the slide and to the same edge after the slide, whose contracted graphs agree, proves that no other bridge changes status. Suppressing a bivalent vertex on a cycle also creates no bridge. Each step strictly decreases the number of bridges and preserves the stated data, so iteration terminates with the required graph. Apply this to a one-boundary global maximizer supplied by Corollary~\ref{cor:global-singular} and to its maximizing face designation. The grade cannot exceed the unrestricted maximum, hence equality is attained by the resulting bridgeless graph.
+\end{proof}
+
+\paragraph{Exact slide example.} Use darts $0,\ldots,8$ and pairing $(0\ 1)(2\ 3)(4\ 5)(6\ 7)(8)$, with $8$ the external mark. The old rotation is $(0\ 8\ 1\ 2)(3\ 4\ 5\ 6\ 7)$; choose $j=3,k=2,e=4,t=5,w=1$. Its four face cycles are $(0\ 2\ 4\ 6\ 3)$, $(1\ 8)$, $(5)$ and $(7)$. Color them $\mathsf R,\mathsf B,\mathsf S,\mathsf R$. The only bridge is $(2\ 3)$. After the slide the rotation is $(0\ 8\ 1\ 4\ 2)(3\ 5\ 6\ 7)$, with face cycles $(0\ 4\ 6\ 3)$, $(1\ 8)$, $(2\ 5)$ and $(7)$. Thus just dart $2$ changes its face, from running to singular, and the former bridge now lies on a two-edge cycle. The terminal vertex loses a running corner but keeps the singular corner at $5$ and running corners at $3,6,7$; its type-$10$ weight is unchanged under either convention. The other vertex meets $\mathsf B$ throughout. The grade increases from $2+2a$ to $2+a+\beta_{10}$, with unchanged genus, loop number and external order. This example exercises the singular-adjacent-corner case without bivalent suppression.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.83,every node/.style={font=\small}]
+\begin{scope}
+\coordinate (u) at (0,0);\coordinate (v) at (2,0);
+\draw[thick] (u) .. controls (-1.2,1.2) and (-1.2,-1.2) .. (u);
+\draw[thick,blue!65!black] (u)--(v) node[midway,above]{$2,3$};
+\draw[thick] (v) .. controls (1.15,1.5) and (2.85,1.5) .. (v);
+\draw[thick] (v) .. controls (1.15,-1.5) and (2.85,-1.5) .. (v);
+\draw[thick] (u)--(-.50,.25);\fill (u) circle(2pt);\fill (v) circle(2pt);
+\node at (-.7,-.22){$\mathsf B$};\node at (2,.8){$\mathsf S$};\node at (2,-.8){$\mathsf R$};\node at (.95,-.43){$\mathsf R$};\node at (1,-1.5){before};
+\end{scope}
+\draw[->,thick] (3.2,0)--(4.2,0);
+\begin{scope}[shift={(5.5,0)}]
+\coordinate (u) at (0,0);\coordinate (v) at (2,0);
+\draw[thick] (u) .. controls (-1.2,1.2) and (-1.2,-1.2) .. (u);
+\draw[thick,blue!65!black] (u)--(v);
+\draw[thick] (u) .. controls (.5,1.25) and (1.5,1.25) .. (v);
+\draw[thick] (v) .. controls (1.15,-1.5) and (2.85,-1.5) .. (v);
+\draw[thick] (u)--(-.50,.25);\fill (u) circle(2pt);\fill (v) circle(2pt);
+\node at (-.7,-.22){$\mathsf B$};\node at (1,.43){$\mathsf S$};\node at (2,-.8){$\mathsf R$};\node at (1,-.43){$\mathsf R$};\node at (1,-1.5){after};
+\end{scope}
+\end{tikzpicture}
+\caption{Schematic of the exact rotation-system example. The highlighted former bridge gains a singular side; the loop on the terminal block becomes its parallel cycle edge. The explicit cyclic lists determine the ribbon embedding and the fixed external mark.}\label{fig:bridge-slide}
+\end{figure}
+
+\begin{corollary}[Global maximal-grade proper-vertex Ward law]\label{cor:global-proper}
+In the centered valence-$\ge3$ formal matrix model, restrict the signed amputated sums to 1PI graphs of the unrestricted global maximal regular grade, or of the unrestricted global maximal singular upper-bound grade with regular external labels. For any fixed compatible boundary lists, insertion of one marked leg into an existing cyclic list satisfies
+\[
+ \Gamma_{L,n}(x;\mathbf z)-\Gamma_{L,n}(y;\mathbf z)
+ =(x-y)\Gamma_{L,n+1}(x,y;\mathbf z).
+\]
+The one-boundary maximal sector is nonempty in both regimes for every $L,n\ge1$. In the regular regime the planar one-boundary 1PI maximum is exactly $M_L=L+(p/d)(L-1)$, under the regular power-counting hypotheses. In the singular regime the statement uses the all-genus one-boundary 1PI maximum and the upper exponent, not actual asymptotic growth.
+\end{corollary}
+\begin{proof}
+The parallel-edge and self-loop constructions of Theorem~\ref{thm:global-regular} are bridgeless, so the regular restricted and unrestricted maxima coincide. Theorem~\ref{thm:bridge-elimination} proves the analogous equality of unrestricted and one-boundary 1PI singular upper maxima, without assuming planarity. The regular equality classification forces genus zero (for the positive decay parameter of the regular power-counting hypotheses); the singular bridge elimination preserves genus, so positive-genus candidates are not discarded. The global grades in both regimes are independent of positive external valence. The proof of Theorem~\ref{thm:connected-ward} pairs every ordinary insertion with its unique deletion inverse, preserves all relevant grades, and handles both sides of a repeated edge in arbitrary genus. Corner insertion and edge subdivision preserve bridgelessness in both directions; endpoint expansions always create a bridge. Hence in the bridgeless sector only ordinary insertions occur, their inverse remains bridgeless, and the homogeneous telescoping law survives on the unrestricted maximal grade, with empty sums allowed in a prescribed boundary sector. This gives the proper-vertex form of the Ward assertion in Remark 38 of \cite{Ward} within the stated formal-model and external-label hypotheses, in contrast to the amputated connected counterexample. The first, maximizer-inclusion assertion of that remark is logically separate.
+\end{proof}
+
+
+\paragraph{Why the upper-bound distinction matters.}
+Remark 35 of \cite{Ward} exhibits a vertex with fixed arguments $a,b,c$ satisfying $h[a,b,c]=0$ despite $h(a),h(c)\ne0$. With a running argument $t$ tending to infinity, the recurrence gives
+\[
+ h[a,b,c,t]=\frac{h[b,c,t]-h[a,b,c]}{t-a}
+             =\frac{h[b,c,t]}{t-a}.
+\]
+For decaying $h$, $h[b,c,t]=O(|t|^{-1})$ (also in confluent cases with fixed arguments), hence $h[a,b,c,t]=O(|t|^{-2})$, one power below the generic $O(|t|^{-1})$ estimate. This is precisely the kind of vanishing leading coefficient for which count invariance alone cannot prove sharpness. The example illustrates the limitation of the present theorem; it is not a new counterexample to the conjecture.
+
+\subsection{Relation to generalized Kontsevich graphs}
+Belliard, Charbonnier, Eynard and Garcia-Failde \cite{GKM} give polynomial-potential graph series and all-genus loop equations (Section 3.3.1 of arXiv:2105.08035). At $h=V'$ the common edge factor is $Q=1/h[a,b]$ and the black-vertex factor is $-h[a_1,\ldots,a_m]$. Relative to our amputated signed convention this is $(-1)^{E+V}=(-1)^{L-1}$ for the common internal factors. Their ciliated maps impose their own external decorations and face constraints. This sign identification alone does not identify their generating functions with a specified cyclic matrix coefficient. Moreover their loop equations concern sheets of a polynomial spectral curve and Euler gradings, rather than the $N$-cutoff powers of Theorems 25 and 33 of \cite{Ward}. Even an identification of ungraded generating functions would require a separate compatibility argument for projection onto those powers. Our proof supplies that argument directly through a grade-preserving insertion bijection. We do not establish a full equivalence with their loop equations; that remains a specialist comparison problem. All-order Ward and Schwinger--Dyson methods also have established precedents in noncommutative quartic models \cite{DGMR,GW}. The ungraded identities are not the principal originality claim.
+
+\begin{remark}[Leading-grade transfer criterion]
+For a filtered linear map $T:F_bV\to F_bW$ preserving lower grades, $Tx=0$ implies $\operatorname{gr}_b(T)[x]=0$ by taking the quotient by $F_{<b}$. The graph correspondence, not this elementary quotient identity, proves the compatibility with the maximal-grade projection here.
+\end{remark}
+
+\subsection{A common cutoff for charged geometry and the graph model}
+A heat filter by itself has exponential decay, whereas the power-counting theorems of \cite{Ward} use a precise polynomial decay. The following construction realizes both interfaces with the same function and operator.
+\begin{theorem}[Common-cutoff realization]\label{thm:common-cutoff}
+Fix an integer $r>2$ and a countable collection of charged spin Dirac operators on closed Riemannian spin four-manifolds, including the neutral operator whenever charge contrast is used. Set $f_s(x)=(1+sx^2)^{-r}$ for $s>0$. There is a countable exceptional set $\mathcal B\subset(0,\infty)$ such that, for every $s\notin\mathcal B$, every spectral pair of each operator has $f_s'[a,b]\ne0$, including repeated eigenvalues and zero modes. Each spectrum ordered by absolute value satisfies the Weyl hypothesis with $d=4$, and $f_s'$ is of precise order $-2r-1$. Hence the finite-cutoff identities of Theorems~\ref{thm:weighted-ward} and \ref{thm:connected-ward} apply without assuming higher divided differences nonzero; the singular upper-grade restrictions apply with regular external labels and $p=2r$. The two-sided regular power counting of Theorem 25 of \cite{Ward} requires the stronger all-orders nonvanishing condition, treated below. On the same operators,
+\begin{align*}
+Z_q(s)&=\Tr f_s(D_q)\\
+&=\frac{a_0(q)}{(r-1)(r-2)s^2}+\frac{a_2(q)}{(r-1)s}+a_4(q)+O(s),\\
+\frac{Z_q(s)+Z_{-q}(s)}2-Z_0(s)&=\mathcal C_q+O(s),
+\end{align*}
+where the last equality uses fixed $(M,g)$ and spinor bundle. If every eigenvalue in the collection is algebraic, any positive transcendental $s$ is pair-admissible. For a finite collection the pair-exceptional set is locally finite in $(0,\infty)$.
+\end{theorem}
+\begin{proof}
+For fixed $a,b$ the divided difference of $h_s(x)=-2rsx(1+sx^2)^{-r-1}$ is real analytic in $s>0$, including $a=b$ by differentiation in $x$. Its expansion as $s\downarrow0$ is $-2rs+O(s^2)$, so it is not identically zero and its positive zeros form a discrete, countable set. A countable union over pairs and operators gives $\mathcal B$. For integer $r$ and algebraic labels the divided difference is a rational function of $s$ over the algebraic numbers; its nonzero numerator polynomial has only algebraic roots. This gives the explicit transcendental-scale alternative. The order of $h_s$ and its derivatives follows by differentiating the convergent large-$|x|$ expansion with leading term $-2rs^{-r}x^{-2r-1}$ on the positive half-line (and parity on the negative half-line). Weyl asymptotics give the spectral dimension. The matrix rule therefore has no zero pair denominators for these scales; it still may have zero higher divided differences, so the stronger hypothesis of the regular power-counting theorem is not automatic.
+
+To prove local finiteness, fix a compact interval $[a_0,b_0]\subset(0,\infty)$ of scales. The absolute value of $h_s(t)$ on $t>0$ first increases and then decreases, with its only turning point at $t=(s(2r+1))^{-1/2}$. An equal-value pair of distinct nonzero arguments must have the same sign, and the smaller absolute argument is at most $(a_0(2r+1))^{-1/2}$. In a finite collection of compact Dirac spectra only finitely many such nonzero values occur, and the absolute value of $h_s$ at these has a positive minimum over the compact scale interval. Since $h_s(t)$ tends to zero uniformly in that interval as $|t|\to\infty$, the larger argument is also bounded. A coincident pair is singular only at the turning point (in absolute value), and a pair involving zero cannot be singular unless both arguments are zero, where $h_s'(0)=-2rs\ne0$. Thus only finitely many pairs can contribute zeros on this interval; each has finitely many by analyticity on a neighborhood of the interval. This proves local finiteness for pair denominators, not for all higher divided differences.
+
+For the classical side, the gamma integral gives
+\[
+Z_q(s)=\frac{1}{\Gamma(r)}\int_0^\infty \tau^{r-1}e^{-\tau}H_q(s\tau)\,\dd\tau.
+\]
+The positive trace and integral may be interchanged; $r>2$ makes the trace finite by Weyl asymptotics. Integration of the first three heat terms gives the ratios $\Gamma(r-2)/\Gamma(r)$, $\Gamma(r-1)/\Gamma(r)$ and $1$. To bound the remainder, use the heat expansion with remainder $O(s\tau)$ for $s\tau\le t_0$. For $s\tau>t_0$ the trace is bounded by $H_q(t_0)$ and the exponential tail is smaller than every power of $s$, also for the subtracted heat terms. The remainder is therefore $O(s)$. Charge independence of $a_0,a_2$ yields the stated contrast.
+\end{proof}
+The finite restriction is to eigenspaces of $D_q$, choosing full eigenspaces at the cutoff when covariance under unitary transport is needed. In a spectral eigenbasis its background is precisely the diagonal matrix of \cite{Ward}; the fluctuation variable ranges over Hermitian matrices in that finite space. A bundle gauge transformation carries both the restriction and the fluctuation by unitary conjugation. This is a common formal model for each charge separately; it is not a derivation of the physical path integral over metrics and connections. In particular, projecting charge traces and then taking an inverse Hessian does not commute with forming graph propagators. The theorem asserts the Ward relations at fixed admissible $s$ and arbitrary finite $N$, not estimates uniform in $s$ near exceptional scales or interchange of the classical $s\downarrow0$ and graph $N\to\infty$ limits. The Gaussian expansion is formal: a nonzero pair Hessian is not necessarily positive. The usual heat-coefficient expansion is standard; the contribution of this construction is simultaneous verification of its compatibility with the precise power-counting and pair-invertibility hypotheses, including charged zero modes. We make no claim of priority for rational spectral filters themselves.
+
+\begin{proposition}[Higher divided differences and regular admissibility]\label{prop:higher-cutoff}
+For $h_s=f_s'$ as in Theorem~\ref{thm:common-cutoff} and any nonempty multiset $X=(x_1,\ldots,x_m)$ of real arguments, the analytic function $s\mapsto h_s[X]$ is identically zero if and only if $m$ is odd and $X$ is invariant as a multiset under sign reversal. In particular, on a countable collection of zero-free Dirac spectra, every divided difference is nonzero outside a countable exceptional set, so the full regular power-counting hypothesis holds there. For algebraic zero-free spectra every positive transcendental scale is regular-admissible. A spectrum containing zero necessarily fails this stronger condition (already at $m=1$).
+\end{proposition}
+\begin{proof}
+For sufficiently small $s$ the convergent expansion is
+\[
+h_s(x)=-2r\sum_{j\ge0}(-1)^j\binom{r+j}{j}s^{j+1}x^{2j+1}.
+\]
+For length $m$, the divided difference of $x^k$ is zero if $k<m-1$, and otherwise equals the complete homogeneous symmetric polynomial $H_{k-m+1}(X)$, with $H_0=1$. This follows from the generating function $\sum_{\ell\ge0}H_\ell(X)t^\ell=\prod_i(1-x_it)^{-1}$ and the divided-difference recurrence; confluence follows by continuity. The series can be differentiated finitely many times in $x$ on a bounded neighborhood of the arguments, so repeated arguments cause no difficulty. For even $m$ the first nonzero candidate coefficient is proportional to $H_0$ and cannot vanish. For odd $m$ the coefficients are nonzero multiples of $H_1,H_3,\ldots$. They all vanish exactly when the generating function is even, equivalently when the polynomial $\prod_i(1-x_it)$ is even. Its nonzero roots then occur in opposite pairs with equal multiplicities, equivalent to sign symmetry of the multiset (zeros are unchanged). Odd cardinality and sign symmetry force at least one zero argument. Analytic continuation proves the asserted equivalence. For zero-free spectra no multiset is identically exceptional; countably many multisets give at most countably many excluded scales. For algebraic labels and integer $r$ the confluent divided differences are rational functions of $s$ with algebraic coefficients, so their positive zeros are algebraic. The decay and Weyl conditions were established in the preceding theorem.
+\end{proof}
+
+A consequence for the product example is especially concrete. At rational factor curvatures and integer monopole numbers, the separated squared Dirac eigenvalues are algebraic by the sphere spectrum in Section~8. Thus $s=\pi/j$, $j\in\mathbb N_{\ge1}$, gives an explicit sequence of common pair-admissible scales tending to zero for both branches and all integral charges. At nonzero charge both of these two-flux products have zero modes, so their matrix model realizes only the singular upper-bound regime, not the all-orders regular hypothesis. The zero-free alternative in Theorem 8.2 of the source manuscript (the charged product example) is different. The same family of cutoffs generates the charge contrast that distinguishes the branches and the finite-cutoff weighted graph identities. It does not, by that fact alone, select one branch or constrain the renormalized Weyl coefficient.
+
+
+\subsection{Actual leading coefficients and signed cancellation}
+\label{subsec:actual-leading}
+The two-sided theorem of \cite{Ward} is graphwise. Even if each of a collection of graphs has a nonzero coefficient at its predicted power, their signed sum need not. We now establish a continuum coefficient formula and show that this distinction is substantive in the proper-vertex sector. All statements in this subsection use the signed convention of Theorem~\ref{thm:weighted-ward}.
+
+Fix an invertible twisted spin Dirac operator on a closed spin four-manifold and a regular-admissible rational filter $f_s=(1+sx^2)^{-r}$ with integer $r>2$ as in Proposition~\ref{prop:higher-cutoff}. Write $p=2r$, $c_s=2r s^{-r}$, and take complete absolute-value spectral cutoffs, including both chiral signs, with $N$ the number of retained eigenvalues including multiplicity. At the limiting absolute eigenvalue retain the entire eigenspace and its chiral partner; no truncation inside a degenerate level is used. The Weyl constant $C_D=\vol(M)/(8\pi^2)$ is defined by $\#\{|\lambda|\le t\}\sim C_Dt^4$. Set $T_N=(N/C_D)^{1/4}$. Chirality and Weyl asymptotics imply weak convergence of the empirical measure of $\lambda/T_N$ to the probability measure $\mu$ with density $2|t|^3$ on $[-1,1]$ (and zero elsewhere). In particular $T_N\asymp N^{1/4}$, and the first $N$ labels are bounded in modulus by $(1+o(1))T_N$.
+
+For a list $X$ of $m$ nonzero arguments set $W_m(X)=(-1)^m(\prod X)h[X]$, the weighted divided difference of \cite[Definition 12]{Ward}. Write $\mathcal H_p$ for the complete homogeneous polynomial of degree $p$. For every list $Z$ of nonzero scaled variables,
+\begin{equation}\label{eq:asymp-local}
+ T^p W_m(TZ)\longrightarrow c_s\mathcal H_p(1/Z),\qquad
+ W_{k+m}(X,TZ)\longrightarrow W_k(X)\quad(k\ge1).
+\end{equation}
+These limits hold locally uniformly away from zero, including coincident arguments. In fact $W_m(X)=g_m[1/X]$ with
+\[
+ g_m(z)=-z^{m-2}h(1/z)=\frac{2rs\,z^{m+p-1}}{(z^2+s)^{r+1}}.
+\]
+The reciprocal identity follows by the divided-difference recurrence, or by the barycentric formula and confluence (cf. \cite[Lemma 16]{Ward}). The Taylor coefficient at zero is $c_s z^{m+p-1}$, and the divided difference of this monomial is $c_s\mathcal H_p$. Also $g_{k+m}(z)=z^m g_k(z)$, so inserting $m$ zero arguments in its divided difference yields $g_k[1/X]$. Positivity of $\mathcal H_p$ on any nonzero real list follows from the simplex integral for the divided difference of a monomial: it is a positive constant times the average of the even power $(\sum_j t_j z_j)^p$ over the simplex. It is strictly positive since the linear form is not identically zero. These weighted local formulas include the estimates and limiting mechanisms already developed in \cite[Theorems 19 and 24, Lemma 22]{Ward}; the graph coefficient and cancellation below use them.
+
+\begin{theorem}[Continuum coefficient of every regular graph]\label{thm:continuum-coefficient}
+For a connected graph $G$ as above with fixed nonzero spectral boundary labels $\mathbf x=(x_1,\ldots,x_n)$, let $J=E_{\rm fi}-V_{\rm fi}$, $U$ be its number of unbroken faces, and $\omega=U+pJ/4$. Assign a variable $t_i$ to each unbroken face. At every vertex or edge $a$, define a local factor $\mathcal W_a$ by the following rule, with repeated corners and edge sides counted with multiplicity:
+\[
+ \mathcal W_a=\begin{cases}
+ c_s\mathcal H_p(1/t_{i_1},\ldots,1/t_{i_m}), & a\text{ fully internal},\\
+ W_k(X_a), & a\text{ has the list }X_a\text{ of }k\ge1\text{ fixed slots}.
+ \end{cases}
+\]
+The rational function in the external labels is evaluated on the admissible spectrum. Then
+\begin{equation}\label{eq:continuum-coefficient}
+ \lim_{N\to\infty}\frac{\operatorname{Ampl}^{\rm W}_{N,\mathbf x}(G)}{N^U T_N^{pJ}}
+ =\frac{(-1)^{E+n}}{\prod_i x_i}
+  \int\frac{\prod_v\mathcal W_v}{\prod_e\mathcal W_e}\,\dd\mu^U.
+\end{equation}
+In particular the coefficient at $N^\omega$ exists and equals the right side times $C_D^{-pJ/4}$. It is finite and nonzero graphwise. Every full signed proper-vertex or connected sum at fixed loop order and external cyclic data has a coefficient at $N^{M_L}$, obtained by adding \eqref{eq:continuum-coefficient} over its maximal-grade graphs and multiplying by $C_D^{-p(L-1)/4}$; absent maxima contribute zero. These coefficients obey the corresponding proper-vertex, endpoint-corrected or dressed Ward relations. Their nonvanishing, not merely the presence of a maximal-grade graph, determines whether the full sum has this nominal leading power.
+\end{theorem}
+\begin{proof}
+Counting each spectral occurrence in the vertex and edge products gives precisely the weighted-amplitude conversion of \cite[Lemma 14]{Ward}, with the additional sign $(-1)^E$ for our propagators. Every unbroken-face reciprocal factor cancels and each boundary interval contributes one $x_i^{-1}$; the total sign is $(-1)^{E+n}$. For the integrand of the weighted ratio, apply the uniform two-sided estimate of \cite[Theorem 24]{Ward}: a weight has magnitude comparable to $\min_i|\lambda_i|^{-p}$ on its argument list. A non-fully-internal factor has a fixed nonzero argument, hence uniform upper and lower bounds. For every internal assignment, order the unbroken faces by absolute spectral size. The injection of fully internal vertices into fully internal edges of \cite[Lemma 26]{Ward} matches each vertex to an incident edge bordering its minimal face. The vertex estimate cancels the corresponding denominator estimate, leaving at most $J$ factors bounded by $O(T_N^p)$. In particular the normalized integrand is bounded independently of the assignment and $N$, including assignments close to zero after scaling.
+
+On any compact set with $|t_i|\ge\epsilon>0$, (\ref{eq:asymp-local}) gives uniform convergence of the normalized integrand to the displayed kernel. The denominator of every fully internal limiting weight is nonzero by positivity, and fixed weights are nonzero by regular admissibility. Weak convergence of the product empirical measures gives the integral there; the discarded assignments and the discarded limiting region have mass $O(\epsilon^4)+o(1)$ by the Weyl law. The uniform bound permits $\epsilon\downarrow0$. For $U=0$ the formula is simply the finite product. The limiting integrand is of fixed nonzero sign almost everywhere, because all fully internal weights are positive and all fixed weights are nonzero constants; hence its integral does not vanish. This also shows that no assumption of positive eigenvalues is being made.
+
+The graph sets at fixed $(L,n)$ are finite, and $p>0$. From Theorem~\ref{thm:global-regular}, a nonmaximal graph has exponent at most $M_L-\min(1,p/4)=M_L-1$: both $U$ and $J$ are integers bounded by $L$ and $L-1$, and $p=2r\ge 6$. The source upper bound thus discards all lower grades after normalization. The finite-cutoff Ward identities at the common grade can now be divided by $N^{M_L}$ and passed to the limit. The coefficients in the endpoint terms and the external dressing are independent of $N$. This proves each assertion, including the case of a vanishing signed coefficient. In the singular upper-bound regime the same finite-grade argument makes the lower grades negligible at the maximal upper power, but does not give existence or nonvanishing of a normalized limit there; only identities of any common subsequential limits follow without further analytic input.
+\end{proof}
+
+\begin{theorem}[Higher-loop cancellation and sharp two-loop power]\label{thm:leading-cancellation}
+Under the hypotheses of Theorem~\ref{thm:continuum-coefficient}, let $\Gamma_{L,n,N}(\mathbf x)$ be the full signed sum of bridgeless graphs with a prescribed single broken face and $n\ge1$ marked external legs. For every $L\ge2$ and every fixed admissible list (each entry is a spectral value, including repeats), with the complete chiral cutoffs specified above,
+\begin{equation}\label{eq:improved-power}
+ \Gamma_{L,n,N}(\mathbf x)=O\big(N^{M_L-1/2}\big),\qquad M_L=L+\tfrac p4(L-1).
+\end{equation}
+In fact there is a finite real constant $K_L$, depending on $L,p,s$ and not on the metric or the fixed labels, such that
+\begin{equation}\label{eq:next-coefficient}
+ \lim_{N\to\infty}\frac{\Gamma_{L,n,N}(\mathbf x)}{N^L T_N^{p(L-1)-2}}
+ =\begin{cases}K_L x_1,&n=1,\\ K_L,&n=2,\\0,&n\ge3.\end{cases}
+\end{equation}
+For $L=2$ the constant is explicitly
+\begin{equation}\label{eq:k2}
+ K_2=\frac1{c_s}\int_{[-1,1]^2}\frac{t^{-2}+(tu)^{-1}+u^{-2}}{\mathcal H_p(t^{-1},u^{-1})}\,\dd\mu(t)\dd\mu(u)>0.
+\end{equation}
+Consequently the full one- and two-point proper vertices at two loops have exact growth power $2+(p-2)/4$, strictly below their individual maximal graph power $2+p/4$. At one loop the one-point maximal coefficient at $N$ is $-h'(x)/h(x)\ne0$; the higher-loop cancellation does not apply to that Gaussian-loop exception.
+\end{theorem}
+\begin{proof}
+First consider a maximal regular proper graph with one external leg. Theorem~\ref{thm:global-regular} makes it planar, with one broken face and $E_{\rm fi}-V_{\rm fi}=L-1$. Its boundary subgraph (edges and vertices on the broken face) has equally many edges and vertices, and is connected. No edge occurs twice around that face, since in a plane graph such an edge is a bridge. The closed face walk therefore has even degree at each vertex in the boundary subgraph. Every vertex has positive degree there, so equality of the edge and vertex counts forces degree two everywhere. The boundary is a cycle, allowing a loop or a pair of parallel edges.
+
+Delete the only external mark, retaining its face as artificially fixed at $x$, and suppress the resulting bivalent vertex if necessary. In the latter case its two internal darts cannot be paired to each other: that would be the whole connected graph with $L=1$. Hence for $L\ge2$ the resulting map has only valences at least three and remains bridgeless, planar and at the same grade with the distinguished face fixed. Conversely every boundary corner or edge side of such a vacuum map gives a maximal proper one-point graph by the ordinary insertion moves. The distinguished-face boundary of the vacuum map is again a cycle. Use the finite set $\mathcal V_L$ of these vacuum maps with a distinguished face, up to oriented isomorphism preserving that face. An automorphism fixing an insertion site fixes a dart and hence is trivial by connectivity; the sites split into free orbits. Thus their rooted child contributions are counted exactly by the sum over all sites divided by $a_G=|\operatorname{Aut}(G,\text{distinguished face})|$.
+
+Let $B_{G,N}(x)$ be the unmarked vacuum graph weight with this face fixed and its other $L$ faces summed over spectral labels, without a symmetry factor. Differentiation in $x$ applies the confluent divided-difference rule at a corner and $\partial_xP(x,t)=P(x,t)^2h[x,x,t]$ at an edge. This is precisely corner insertion or subdivision with one external mark, respectively. Holding all running arguments fixed while differentiating, we obtain the exact finite relation
+\begin{equation}\label{eq:vacuum-derivative}
+ \Gamma^{\max}_{L,1,N}(x)=\sum_{G\in\mathcal V_L}\frac{1}{a_G}\frac{\dd}{\dd x}B_{G,N}(x).
+\end{equation}
+This avoids differentiating the spectral counting measure or changing the graph set. The two insertion types have opposite edge signs. At leading order their local weighted ratio is the same up to that sign, as the next calculation shows.
+
+For a vacuum map, every spectral reciprocal factor cancels in the weighted-amplitude conversion (there is no external mark). Let $I_G(\boldsymbol\lambda)$ be the quotient of its fully internal vertex and edge weights. The remaining quotient of weights at boundary vertices and edges is denoted $F_G(x;\mathbf y)$, where $y_i=1/\lambda_i$ for its $L$ running faces. Thus the summand in $B_{G,N}$ is $(-1)^E I_G F_G$. The boundary cycle has exactly one fixed slot at each vertex and each edge, and the numbers of such factors are equal. Equation~\eqref{eq:asymp-local} gives $F_G(x;0)=1$; the nominal leading term of $B_{G,N}$ is independent of $x$. In particular its first derivative has zero nominal leading coefficient. The following estimates justify differentiation and identify the next order.
+
+For each running face $i$, let $d_i(G)$ be its number of corner slots at boundary vertices minus its number of side slots on boundary edges. These are integer counts on the vacuum map, including multiplicity. Write
+\[
+ Q_G(\mathbf y)=\sum_i\frac{d_i(d_i+1)}2 y_i^2+\sum_{i<j}d_i d_j y_i y_j.
+\]
+For a mixed weight with one fixed slot at $x$, put $\xi=1/x$. The reciprocal formula gives
+\[
+ g_m[\xi,y_1,\ldots,y_{m-1}]
+ =\frac{g_m(\xi)}{\prod_j(\xi-y_j)}+O(\|\mathbf y\|^{p+1}).
+\]
+Indeed for distinct arguments subtract the contribution of $\xi$ in the barycentric formula. The remaining sum is the divided difference on the small arguments of $g_m(z)/(z-\xi)$. This function vanishes to order $m+p-1$ at zero, so its derivative of order $m-2$ is $O(\|\mathbf y\|^{p+1})$ on their convex hull. The same estimate holds for confluent arguments and finitely many derivatives in $x$ on a compact neighborhood bounded away from zero. For $m=1$ the formula is exact. Since $g_m(\xi)=\xi^{m-1}W_1(x)$, division of the boundary products yields
+\begin{equation}\label{eq:boundary-taylor}
+ F_G(x;\mathbf y)=\prod_i(1-xy_i)^{-d_i(G)}+O(\|\mathbf y\|^{p+1})
+ =1+x\sum_i d_i y_i+x^2 Q_G(\mathbf y)+O(\|\mathbf y\|^3).
+\end{equation}
+All finitely many external derivatives used below have these uniform Taylor remainders. To see that there is also a uniform bound for arbitrary running label assignments, take a small compact interval about each fixed admissible $x$. Every mixed denominator $W_2(x,\lambda)$ is nonzero at the spectral $x$; as $|\lambda|\to\infty$ it tends locally uniformly to $W_1(x)\ne0$. Only finitely many small labels remain, so shrinking the interval keeps all denominators uniformly bounded away from zero. In reciprocal variables the numerators and their $x$-derivatives are bounded on the compact set of inverse spectral values with zero adjoined. The rational reciprocal formulas have no real poles. These facts establish the required uniform derivative bounds, even when a running label equals the fixed one.
+
+The internal quotient $I_G$ is unchanged under simultaneous reversal of all running signs, because $h$ is odd and $W_m(-X)=W_m(X)$. Complete chiral cutoffs allow pairing each assignment with its negative. After differentiation the linear term in (\ref{eq:boundary-taylor}) cancels exactly in that pairing. The symmetrized derivative is $2xQ_G(\mathbf y)+O(\|\mathbf y\|^3)$ near zero, and is bounded globally by a constant times $\sum_i |\lambda_i|^{-2}$: use the Taylor bound near zero and the uniform derivative bound away from zero in inverse variables. The same statement with the appropriate derivative of $2xQ_G$ holds for all fixed higher $x$-derivatives. The injection estimate used in Theorem~\ref{thm:continuum-coefficient} gives $|I_G|\le C T_N^{p(L-1)}$. Since $|\lambda_k|\asymp k^{1/4}$ and no label is zero,
+\[
+ \frac1N\sum_{k\le N}|\lambda_k|^{-2}=O(T_N^{-2}),
+\]
+which already proves the improved bound for the maximal one-point sum and its external derivatives.
+
+More precisely, after scaling by $N^L T_N^{p(L-1)-2}$, the normalized symmetrized derivative converges away from $t_i=0$ to $2x I_G^\infty(\mathbf t)Q_G(1/\mathbf t)$, with $I_G^\infty$ the fully internal quotient using $c_s\mathcal H_p$ as in Theorem~\ref{thm:continuum-coefficient}. For integrability and convergence near the omitted hyperplanes, the uniform bound is a constant times $\sum_i T_N^2/|\lambda_i|^2$. On the small-label event $|\lambda_j|\le\epsilon T_N$, the normalized single-coordinate second inverse moment for $i=j$ is $O(\epsilon^2)+o(1)$ by Weyl counting and $\sum_{k\le m}k^{-1/2}=O(m^{1/2})$. For $i\ne j$ the product empirical average factors and the event has mass $O(\epsilon^4)+o(1)$. The same integrability holds for $\mu$. This proves, with convergence of every fixed number of external derivatives on the chosen neighborhoods,
+\[
+ K_L=2\sum_{G\in\mathcal V_L}\frac{(-1)^{E(G)}}{a_G}
+  \int I_G^\infty(\mathbf t)Q_G(1/\mathbf t)\,\dd\mu^L.
+\]
+The normalized one-point maximal sum tends to $xK_L$.
+
+For more external legs the exact maximal proper-vertex Ward identity of Corollary~\ref{cor:global-proper} iterates the divided-difference recurrence: the $n$-point maximal sum is the divided difference of length $n$ of the one-point function in (\ref{eq:vacuum-derivative}). This follows by induction for distinct labels and by confluence for repeated labels. In the maximal planar sector all boundary edges have one running side and one fixed side; the local neighborhoods just constructed allow the finite-cutoff identities to be continued smoothly there, so the derivative limits also apply at repeats. For a list of several distinct neighborhoods, the confluent divided difference is a finite linear combination of values and derivatives at those labels (Hermite interpolation). Taking the normalized limit therefore gives the divided differences of the linear function $K_Lx$, exactly (\ref{eq:next-coefficient}). The full proper sum differs by a finite collection of submaximal graphs, each $O(N^{M_L-1})$ by the source theorem and the integer grade gap. These are negligible at $N^{M_L-1/2}$, proving (\ref{eq:improved-power}) and (\ref{eq:next-coefficient}) for the full sum.
+
+For $L=2$ a vacuum parent has $E=V+1$ and $3V\le 2E$, hence $V=1$ or $2$. In the first case it has two self-loops, with planar rotation and one of the two monogons distinguished. The two choices are interchanged by a map isomorphism and the stabilizer of a chosen monogon is trivial. In the second case a bridgeless graph must be the theta graph (three parallel edges); the three possible distinguished digons form one orbit and its face stabilizer has order two. Both have precisely one fully internal edge separating the two running faces and no fully internal vertex, and $d_1=d_2=1$. The signed sum of their reciprocal automorphism weights is $1-1/2=1/2$. Substituting in the formula for $K_L$ gives (\ref{eq:k2}). The quadratic $a^2+ab+b^2$ is positive for nonzero $(a,b)$, and the denominator is strictly positive by the even-polynomial identity. The integral is finite by the preceding uniform-integrability argument, hence strictly positive. Since external labels are nonzero, this gives the exact nonzero coefficient and sharp power for one- and two-point vertices at two loops. For $L=1,n=1$ the single tadpole contributes $\sum_k h[x,x,\lambda_k]P(x,\lambda_k)$. As $|\lambda_k|\to\infty$, this summand tends to $-h'(x)/h(x)$ by (\ref{eq:asymp-local}) or the divided-difference recurrence. Ces\`aro averaging gives the stated nonzero coefficient (pair admissibility includes $h'(x)\ne0$).
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.8,every node/.style={font=\small}]
+\fill (0,0) circle(2.3pt);\draw[thick] (0,0) .. controls (-1.7,1.2) and (-1.7,-1.2) .. (0,0);\draw[thick] (0,0) .. controls (1.7,1.2) and (1.7,-1.2) .. (0,0);
+\node at (-.8,0){$x$};\node at (.8,0){$t_1$};\node at (0,-.9){$t_2$};\node at (0,-1.4){$+1$};
+\begin{scope}[shift={(5,0)}]
+\fill (-1,0) circle(2.3pt);\fill (1,0) circle(2.3pt);\draw[thick] (-1,0) .. controls (-.4,1.2) and (.4,1.2) .. (1,0);\draw[thick] (-1,0)--(1,0);\draw[thick] (-1,0) .. controls (-.4,-1.2) and (.4,-1.2) .. (1,0);
+\node at (0,1.13){$x$};\node at (0,.45){$t_1$};\node at (0,-.45){$t_2$};\node at (0,-1.4){$-1/2$};
+\end{scope}
+\end{tikzpicture}
+\caption{The two loop-order-two vacuum maps with a distinguished fixed face $x$ at the global regular grade. Their signed inverse automorphism weights give $1/2$ in the next coefficient. Differentiating their boundary factors produces all four rooted maximal proper one-point graphs.}\label{fig:vacuum-cores}
+\end{figure}
+
+This answers the distinction between a maximal-graph Ward identity and a Ward identity for the actual leading coefficient in a nontrivial regular realization. The nominal maximal coefficient of the full signed proper sum vanishes at every higher loop; at the next scale it is nonzero for the two-loop one- and two-point vertices. At higher loops $K_L$ may itself vanish, and no sharper universal actual exponent is asserted there. The cancellation depends on the signed Feynman weights, the centered interaction sector, and (for the improved half-power) complete sign-symmetric cutoffs; it is not a contradiction of graphwise two-sided power counting. The grading statement of Remark 38 of \cite{Ward} is logically distinct from these analytic results. We do not infer a singular leading coefficient or full field-theory renormalization from this regular calculation.
+
+
+\subsection{Beyond the first cancellation: valence and parity}
+The cutoff in Theorem~\ref{thm:leading-cancellation} includes every eigenspace at the limiting absolute eigenvalue, with its entire chiral partner. It is not an arbitrary truncation in a degenerate eigenspace. The following uniform-integrability estimate makes the role of this convention and of the dimension explicit.
+\begin{proposition}[Inverse-moment control]\label{prop:inverse-moments}
+For the zero-free four-dimensional spectrum of Section~\ref{subsec:actual-leading}, including multiplicity, and $0\le b<4$, the empirical inverse moment on $|\lambda|\le \epsilon T_N$ satisfies
+\[
+ \limsup_{N\to\infty}\frac1N\sum_{|\lambda_i|\le\epsilon T_N,\ i\le N}
+ (T_N/|\lambda_i|)^b\le C_b\epsilon^{4-b}.
+\]
+On the whole retained set the moment is uniformly bounded. Without assuming sign symmetry,
+\[
+ \frac1N\sum_{i\le N}|\lambda_i|^{-b}=
+ \begin{cases}O(N^{-b/4}),&0<b<4,\\
+ O(N^{-1}\log N),&b=4,\\O(N^{-1}),&b>4.\end{cases}
+\]
+\end{proposition}
+\begin{proof}
+The Weyl law and invertibility give $|\lambda_i|\ge c i^{1/4}$ after ordering by absolute value and absorbing finitely many initial labels in $c>0$. For fixed $\epsilon>0$ there are at most $C\epsilon^4 N+o(N)$ labels in the small region. Sum $i^{-b/4}$ up to that index; the integral comparison gives the first assertion and the three whole-set bounds, including the harmonic endpoint. In the product measure, a term depending on coordinate $i$ has the same marginal moment; on the event $|\lambda_j|\le\epsilon T_N$ for $j\ne i$ the factors separate. Thus the bound $C\sum_i |t_i|^{-2}$ used in Theorem~\ref{thm:leading-cancellation}, with $t_i=\lambda_i/T_N$, is uniformly integrable (not necessarily bounded at zero). This also establishes the omitted-hyperplane limit for that proof.
+\end{proof}
+
+\begin{theorem}[External-valence cancellation hierarchy]\label{thm:valence-hierarchy}
+Use the regular rational filter and fixed admissible external lists of Theorem~\ref{thm:leading-cancellation}. For $L\ge2$ and complete sign-symmetric cutoffs, the full signed proper sums satisfy
+\[
+\begin{array}{c|c}
+ n & \Gamma_{L,n,N}\\ \hline
+ 1,2 & O(N^{M_L-1/2})\\
+ 3,4 & O(N^{M_L-1}\log N)\\
+ n\ge5 & O(N^{M_L-1}).
+\end{array}
+\]
+Without sign symmetry, but still with the absolute-value ordered cutoff (arbitrary ties), the respective bounds for $n=1,2,3,4,\ge5$ are $O(N^{M_L-1/4})$, $O(N^{M_L-1/2})$, $O(N^{M_L-3/4})$, $O(N^{M_L-1}\log N)$, and $O(N^{M_L-1})$.
+\end{theorem}
+\begin{proof}
+The vacuum-derivative identity \eqref{eq:vacuum-derivative} and its iterated divided differences identify each maximal $n$-point sum with the length-$n$ divided difference of $\partial_x F_G$ under the fixed-face vacuum weights. Write the full expansion of \eqref{eq:boundary-taylor} through degree $p$ as
+\[
+ F_G(x;\mathbf y)=\sum_{j=0}^p x^j P_{G,j}(\mathbf y)+O(\|\mathbf y\|^{p+1}),
+ \qquad \prod_i(1-zy_i)^{-d_i(G)}=\sum_{j\ge0}z^jP_{G,j}(\mathbf y).
+\]
+The remainder estimate holds in every fixed finite external derivative norm by the reciprocal proof of \eqref{eq:boundary-taylor}. The polynomial $P_{G,j}$ is homogeneous of degree $j$. A length-$n$ divided difference of the derivative of $x^j$ vanishes for $j<n$. With complete sign symmetry all odd $j$ vanish after pairing, since $I_G$ is invariant under simultaneous reversal. For $n=1,2$ the surviving order is at least two; for $n=3,4$ it is at least four; for $n\ge5$ it is at least five. Without symmetry the corresponding orders are at least $\min(n,5)$. Here $p=2r\ge6$, so all the needed terms are controlled. A divided difference at a fixed list with repeats is a finite linear combination of values and derivatives at its distinct nodes, as in the previous theorem. Outside the small reciprocal neighborhood the same bounds follow from the uniform external derivative estimates there and the positive lower bound on $\|\mathbf y\|$ on its complement. Consequently the normalized contribution of each vacuum map is bounded by a constant times the empirical average of $\sum_i|\lambda_i|^{-b}$ with the indicated order $b$, using the injection bound $|I_G|\le CT_N^{p(L-1)}$. Apply Proposition~\ref{prop:inverse-moments}. Finally the nonmaximal proper graphs have grade at most $M_L-1$, and the number of graphs is finite. This proves the bounds for the full sums. No nonvanishing at the improved order is asserted here.
+\end{proof}
+
+\begin{theorem}[Two-loop maximal-grade coefficient ladder]\label{thm:two-loop-ladder}
+In the sign-symmetric regular setting, let $2\le k\le p$ be even and let $n=k-1$ or $k$. For the maximal proper sector alone,
+\begin{equation}\label{eq:two-loop-ladder}
+ \lim_{N\to\infty}\frac{\Gamma^{\max}_{2,n,N}(\mathbf x)}{N^2 T_N^{p-k}}
+ =\frac{k}{2c_s}\mathcal H_{k-n}(\mathbf x)
+ \int\frac{\mathcal H_k(t^{-1},u^{-1})}{\mathcal H_p(t^{-1},u^{-1})}\,\dd\mu(t)\dd\mu(u).
+\end{equation}
+The integral is strictly positive. At $k=p$ it equals one, giving the exact coefficient $p/(2c_s)$ for $n=p$ and $p(\sum_i x_i)/(2c_s)$ for $n=p-1$. For $k=4$ the full three- and four-point sums are $O(N^{M_2-1})$, without the logarithm in Theorem~\ref{thm:valence-hierarchy}. The maximal coefficient at this order can coexist with lower-grade contributions; it is not automatically the coefficient of the full sum.
+\end{theorem}
+\begin{proof}
+The two vacuum maps in Figure~\ref{fig:vacuum-cores} both have $d_1=d_2=1$ and the same internal quotient $I=1/W_2(\lambda_1,\lambda_2)$, with signed total inverse automorphism weight $1/2$. Hence $P_{G,j}=\mathcal H_j(y_1,y_2)$ for both maps. After the derivative and length-$n$ divided difference, the first surviving even term is $k\mathcal H_{k-n}(\mathbf x)\mathcal H_k(\mathbf y)$. The bound $|I|\le C\min(|\lambda_1|,|\lambda_2|)^p$ follows directly from the uniform two-sided weighted estimate, and the remaining external factor is $O(\min(|\lambda_1|,|\lambda_2|)^{-k})$, including outside the small reciprocal neighborhood as in Theorem~\ref{thm:valence-hierarchy}. Thus division by $T_N^{p-k}$ gives a globally bounded integrand for $k\le p$. Away from either scaled zero the local limit \eqref{eq:asymp-local} gives the displayed quotient. Weyl convergence and the small-region mass bound prove the limit. Positivity follows from the simplex representation for even complete homogeneous polynomials, with nonzero arguments, and the integral is finite by the same bound. For $k=4$, the lower-grade bound for the full sum has the same power as the maximal contribution. The special case $k=2$ recovers \eqref{eq:k2}.
+\end{proof}
+The nominal proper-vertex leading Ward equation at $L\ge2$ is therefore $0=0$ on these spectra. The graph-restricted identity is nontrivial, and its first improved coefficient is nonzero at two loops for one and two legs; the higher-valence ladder distinguishes additional cancellations from the mere projection of a graph identity. We do not identify the ungraded vacuum differentiation rule itself as a new Ward identity.
+
+
+\begin{thebibliography}{99}
+\bibitem{CC} A. H. Chamseddine and A. Connes, \emph{The Spectral Action Principle}, Commun. Math. Phys. 186, 731--750 (1997). \href{https://arxiv.org/abs/hep-th/9606001}{arXiv:hep-th/9606001}.
+\bibitem{Vassilevich} D. V. Vassilevich, \emph{Heat kernel expansion: user's manual}, Phys. Rep. 388, 279--360 (2003). \href{https://arxiv.org/abs/hep-th/0306138}{arXiv:hep-th/0306138}.
+\bibitem{Ward} E.-M. Hekkelman, T. D. H. van Nuland and J. Reimann, \emph{Power Counting in the Spectral Action Matrix Model}, Theorems 25 and 33 and Remark 38, Commun. Math. Phys. 407, 254 (2026). \href{https://doi.org/10.1007/s00220-026-05691-5}{doi:10.1007/s00220-026-05691-5}; \href{https://arxiv.org/abs/2512.14581}{arXiv:2512.14581}.
+\bibitem{OneLoop} T. D. H. van Nuland and W. D. van Suijlekom, \emph{One-loop corrections to the spectral action}, JHEP 05 (2022), 078. \href{https://doi.org/10.1007/JHEP05(2022)078}{doi:10.1007/JHEP05(2022)078}.
+\bibitem{Cyclic} T. D. H. van Nuland and W. D. van Suijlekom, \emph{Cyclic cocycles and one-loop corrections in the spectral action}, preprint (2022), \href{https://arxiv.org/abs/2209.10094}{arXiv:2209.10094}.
+\bibitem{MOI} E.-M. Hekkelman, E. McDonald and T. D. H. van Nuland, \emph{Multiple operator integrals, pseudodifferential calculus, and asymptotic expansions}, preprint (2024), \href{https://arxiv.org/abs/2404.16338}{arXiv:2404.16338}.
+\bibitem{GKM} R. Belliard, S. Charbonnier, B. Eynard and E. Garcia-Failde, \emph{Topological recursion for generalised Kontsevich graphs and $r$-spin intersection numbers}, Selecta Math. (N.S.) 31, 88 (2025). \href{https://doi.org/10.1007/s00029-025-01081-2}{doi:10.1007/s00029-025-01081-2}; \href{https://arxiv.org/abs/2105.08035}{arXiv:2105.08035}.
+\bibitem{DGMR} M. Disertori, R. Gurau, J. Magnen and V. Rivasseau, \emph{Vanishing of beta function of non-commutative $\Phi^4_4$ theory to all orders}, Phys. Lett. B 649, 95--102 (2007). \href{https://arxiv.org/abs/hep-th/0612251}{arXiv:hep-th/0612251}.
+\bibitem{Rainich} G. Y. Rainich, \emph{Electrodynamics in the General Relativity Theory}, Trans. Amer. Math. Soc. 27, 106--136 (1925).
+\bibitem{MW} C. W. Misner and J. A. Wheeler, \emph{Classical physics as geometry}, Ann. Phys. 2, 525--603 (1957).
+\bibitem{Bloch} C. S. Gordon, P. Guerini, T. Kappeler and D. L. Webb, \emph{Inverse spectral results on even dimensional tori}, Ann. Inst. Fourier 58 (2008), 2445--2501. \href{https://doi.org/10.5802/aif.2420}{doi:10.5802/aif.2420}.
+\bibitem{LeBrun} C. LeBrun, \emph{The Einstein--Maxwell equations, K\"ahler metrics, and Hermitian geometry}, J. Geom. Phys. 91 (2015), 163--171. \href{https://arxiv.org/abs/1411.3992}{arXiv:1411.3992}.
+\bibitem{Jante} R. Jante and B. J. Schroers, \emph{Dirac operators on the Taub-NUT space, monopoles and SU(2) representations}, JHEP 01 (2014), 114, Section 2. \href{https://arxiv.org/abs/1312.4879}{arXiv:1312.4879}.
+\bibitem{Gilkey} P. B. Gilkey, \emph{Invariance Theory, the Heat Equation, and the Atiyah--Singer Index Theorem}, second ed., CRC Press, 1995.
+\bibitem{HT} M. Henneaux and C. Teitelboim, \emph{The cosmological constant and general covariance}, Phys. Lett. B 222, 195--199 (1989).
+\bibitem{VSbook} W. D. van Suijlekom, \emph{Noncommutative Geometry and Particle Physics}, 2nd ed., Springer, Cham, 2024. \href{https://doi.org/10.1007/978-3-031-59120-4}{doi:10.1007/978-3-031-59120-4}, Chapter 16.
+\bibitem{GW} H. Grosse and R. Wulkenhaar, \emph{Construction of the $\Phi^4_4$-quantum field theory on noncommutative Moyal space}, 2014, \href{https://arxiv.org/abs/1402.1041}{arXiv:1402.1041}.
+\bibitem{GHP} G. W. Gibbons, S. W. Hawking and M. J. Perry, \emph{Path integrals and the indefiniteness of the gravitational action}, Nucl. Phys. B 138 (1978), 141--150.
+\end{thebibliography}
+\end{document}
