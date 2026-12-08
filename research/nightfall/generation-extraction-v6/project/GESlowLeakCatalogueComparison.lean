@@ -55,7 +55,7 @@ theorem slow_leak_catalogue_comparison [Nonempty A]
     dsimp [A0,slowLeakBudgetPolynomial]
     positivity
   have hc : cert ≤ Q0 := (hcert.2 hWyner).trans
-    (Nat.ceil_mono (mul_le_mul_of_nonneg_left (add_le_add_left hCW 1) hA0))
+    (Nat.ceil_mono (mul_le_mul_of_nonneg_left (add_le_add (show (1:ℝ) ≤ 1 from le_rfl) hCW) hA0))
   have hQ0 : ∀ θ x, 0 ≤ Q θ x := by
     intro θ x
     change 0 ≤ prodMass (P θ) x

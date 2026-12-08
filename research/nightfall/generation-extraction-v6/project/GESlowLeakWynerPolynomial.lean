@@ -63,10 +63,10 @@ theorem slow_leak_prefactor_polynomial (d : ℕ) (hd : 1 ≤ d)
   change 1 + 4*(slowLeakWynerA d τ+slowLeakWynerB d τ)/δ ≤
     1 + 4*((K/2)*H+B*H^3)*(1/δ)
   rw [div_eq_mul_inv, one_div]
-  exact add_le_add_left
+  exact add_le_add (show (1:ℝ) ≤ 1 from le_rfl)
     (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left (add_le_add hA hsecond) (show (0:ℝ) ≤ 4 by norm_num))
-      (inv_nonneg.mpr hδ.le)) _
+      (inv_nonneg.mpr hδ.le))
 
 end
 end Nightfall.GEv6
