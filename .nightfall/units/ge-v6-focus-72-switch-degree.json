@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-72-switch-degree",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionSwitchDegree"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.switched_difference_square_degree"
+  ]
+}
