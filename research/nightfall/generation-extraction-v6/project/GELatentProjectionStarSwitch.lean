@@ -25,8 +25,11 @@ theorem star_seed_small_switch
   have hdiag (i : I) :
       1-η ≤ ∑ v ∈ univ.filter (fun v => left i v = right i v), κ i v := by
     by_cases hi : i ∈ L
-    · simp only [left,right,if_pos hi,eq_self,Finset.filter_true_of_mem, hκ.total]
-      linarith [hη]
+    · have hd : (univ.filter (fun v => left i v = right i v)) = univ := by
+        ext v
+        simp [left,right,hi]
+      rw [hd, hκ.total i]
+      linarith
     · have hm := (hκ.mis i θ).trans (hsmall i hi)
       have hsplit : (∑ v ∈ univ.filter (fun v : Seed A T => v.2 θ ≠ v.1), κ i v) +
           (∑ v ∈ univ.filter (fun v : Seed A T => v.1 = v.2 θ), κ i v) = 1 := by
@@ -41,7 +44,14 @@ theorem star_seed_small_switch
       linarith
   have h := independent_switch_square_bound left right g d hg hb κ η hη hη1
     hκ.nonneg hκ.total hdiag
-  simpa only [left,right,compOf,refOf,productExpectation,seedMass,mul_comm] using h
+  calc
+    _ = productExpectation κ (fun u => (g (fun i => left i (u i)) - g (fun i => right i (u i)))^2) := by
+      unfold productExpectation
+      apply Finset.sum_congr rfl
+      intro u _
+      unfold seedMass
+      rw [mul_comm]
+    _ ≤ _ := h
 
 end
 end Nightfall.GEv6.LatentProjection
