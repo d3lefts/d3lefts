@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-72-policy-frontier",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionPolicyFrontier"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.local_drop_frontier_telescope",
+    "Nightfall.GEv6.LatentProjection.frontier_block_drop",
+    "Nightfall.GEv6.LatentProjection.frontier_risk_nonincrease"
+  ]
+}
