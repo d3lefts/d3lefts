@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-72-degree-energy",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionDegreeEnergy"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.pinfl_eq_actual_source_energy",
+    "Nightfall.GEv6.LatentProjection.actual_product_degree_energy_budget"
+  ]
+}
