@@ -625,3 +625,8 @@ The [fresh source-only kernel replay](https://github.com/d3lefts/d3lefts/actions
 ### §7.2 seed projection (partial)
 
 The seed-only projection preserves degree and contracts square differences. Exact independent-pair bounds passed the [fresh source-only kernel replay and axiom audit](https://github.com/d3lefts/d3lefts/actions/runs/47998317351/artifacts/16140221610), on source commit `a777dd143487fd71ff2376fc7a853c89d5b4c1f8`. This does not sign off §7.2(d); the risk–energy/information dichotomy must still be proved for the actual posterior laws.
+
+### §7.2 switch interpolation and §7.3 rule bindings (partial)
+
+- §7.2: the normalized sparse expectation equals evaluation of the interpolation polynomial, and Markov stability holds along any positive normalized path. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48000969341/artifacts/16141901839) (SHA-256 `35fdbfc06bd701368bcfbf4b3a37590cd06f35a103ddcd979b2ec692d38704f7`).
+- §7.3: the literal Wyner L1 least charge and actual canonical Lemma I witness are kernel-checked; other cited catalogue rules remain externally supplied, and the manuscript correspondence is still open. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48000971889/artifacts/16141058498) (SHA-256 `4f614b6a05b960703aca032a86dab7449849ad6b917592bc626d4d1fed803e51`).
