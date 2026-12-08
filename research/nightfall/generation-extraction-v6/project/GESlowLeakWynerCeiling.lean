@@ -59,7 +59,10 @@ theorem slow_leak_literal_wyner_depth [Nonempty A]
     nlinarith only [mul_nonneg hJ hA,mul_nonneg (show 0 ≤ 1+J by positivity) (show 0 ≤ δ/4 by positivity)]
   have hdiv : (slowLeakWynerA d τ + (J+1)*slowLeakWynerB d τ)/(q:ℝ) ≤ δ/4 :=
     (div_le_iff₀ hq').2 (hsum.trans (mul_le_mul_of_nonneg_right hL (by positivity)))
-  have htail : τ/(δ/2) = δ/4 := by dsimp [τ]; field_simp; ring
+  have htail : τ/(δ/2) = δ/4 := by
+    apply (div_eq_iff (show δ/2 ≠ 0 from ne_of_gt (half_pos hδ))).2
+    dsimp [τ]
+    ring
   rw [hε2,htail]
   have he : (J+1) / (etaC d τ ^ 2 * w0C (Real.pi ^ 2 * (d : ℝ) ^ 2 / 2) d τ) =
     (J+1)*slowLeakWynerB d τ := by rw [slowLeakWynerB,div_eq_mul_inv,one_div]
