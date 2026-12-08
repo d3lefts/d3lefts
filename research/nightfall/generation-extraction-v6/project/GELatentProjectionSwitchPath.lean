@@ -25,8 +25,7 @@ theorem sparse_expectation_eval (terms : Finset B) (support : B → Finset I)
   unfold sparseExpectationPoly interactionPoly productExpectation
   change (Polynomial.evalRingHom t) (∑ k ∈ terms, Polynomial.C (coeff k) *
     ∏ i ∈ support k, affineMarginal p q i (assignment k i)) = _
-  simp only [map_sum, map_prod, map_mul, Polynomial.evalRingHom_apply,
-    Polynomial.eval_C, affineMarginal_eval]
+  simp only [map_sum, map_prod, map_mul]
   symm
   simp_rw [hg, Finset.sum_mul]
   rw [Finset.sum_comm]
@@ -37,8 +36,8 @@ theorem sparse_expectation_eval (terms : Finset B) (support : B → Finset I)
   change coeff k * (∏ i ∈ support k, affineRows p q t i (assignment k i)) =
     (Polynomial.C (coeff k)).eval t * (∏ i ∈ support k, (affineMarginal p q i (assignment k i)).eval t)
   rw [Polynomial.eval_C]
-  congr 1
-  exact Finset.prod_congr rfl (fun i _ => (affineMarginal_eval p q i (assignment k i) t).symm)
+  exact congrArg (fun v : ℝ => coeff k * v)
+    (Finset.prod_congr rfl (fun i _ => (affineMarginal_eval p q i (assignment k i) t).symm))
 
 /-- An actual product-expectation path. The parameter t=1 is the rho law;
 t=0 is a diagonal law in the switching application. -/
