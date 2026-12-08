@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-wyner-prefactor-polynomial",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakWynerPolynomial"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.slow_leak_prefactor_polynomial"
+  ]
+}
