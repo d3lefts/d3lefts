@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-72-frozen-transport",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionFrozenTransport"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.frozen_rows_pexp_eq",
+    "Nightfall.GEv6.LatentProjection.frozen_rows_mvar_eq",
+    "Nightfall.GEv6.LatentProjection.frozen_rows_pinfl_unread_eq"
+  ]
+}
