@@ -43,7 +43,12 @@ theorem frontier_slot_sum (next : S → Option (A → S)) (f : S → ℝ) (n : �
     change (∑ u : Unit ⊕ (A × FrontierSlot A n),
       slotValue f (frontierAt next (n+1) u s)) = _
     rw [Fintype.sum_sum_type, Fintype.sum_prod_type]
-    cases h : next s <;> simp [frontierAt,slotValue,frontierSum,h,ih]
+    cases h : next s with
+    | none => simp [frontierAt,slotValue,frontierSum,h]
+    | some ks =>
+      simp only [frontierAt,h,frontierSum]
+      simp_rw [ih]
+      simp [slotValue]
 
 theorem frontier_mass_eq (next : S → Option (A → S)) (mass : S → ℝ)
     (h : ∀ s kids, next s = some kids → (∑ b,mass (kids b)) = mass s)
@@ -64,7 +69,10 @@ theorem frontier_time_law (next : S → Option (A → S))
       (∑ t ∈ range n, frontierSum next (fun z => mass z*phi z) t s)/(n:ℝ) := by
   rw [← Finset.sum_div, Fintype.sum_sigma]
   simp_rw [frontier_slot_sum]
-  rw [Fin.sum_univ_eq_sum_range]
+  apply congrArg (fun x : ℝ => x / (n:ℝ))
+  first | exact Fin.sum_univ_eq_sum_range (fun t => frontierSum next (fun z => mass z*phi z) t s) n
+        | exact Fin.sum_univ_eq_sum_range _
+        | exact Fin.sum_univ_eq_sum_range _ _
 
 end
 end Nightfall.GEv6.LatentProjection
