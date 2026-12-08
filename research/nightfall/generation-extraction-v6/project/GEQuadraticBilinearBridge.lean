@@ -26,10 +26,10 @@ theorem qbilin_polarization (M : Matrix I I ℝ) (hM : ∀ i j, M i j = M j i) (
       qbilin M (fun i => (x i-y i)/2) (fun i => (x i-y i)/2) =
       (qbilin M x y + qbilin M y x)/2 := by
     unfold qbilin
-    rw [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib, ← Finset.sum_div]
+    rw [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib, Finset.sum_div]
     apply Finset.sum_congr rfl
     intro i _
-    rw [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib, ← Finset.sum_div]
+    rw [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib, Finset.sum_div]
     apply Finset.sum_congr rfl
     intro j _
     ring
