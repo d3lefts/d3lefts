@@ -3,7 +3,7 @@ import Route1Lift
 
 namespace Nightfall.GEv6.LatentProjection
 open Finset Nightfall.Route1Polylog
-open Nightfall.ProductSpace.Influence
+open Nightfall.ProductSpace.Influence Nightfall.ProductSpace.Simulation Nightfall.ProductSpace.Transfer Nightfall.ProductSpace.Mixture
 noncomputable section
 variable {I A T : Type} [Fintype I] [DecidableEq I] [Fintype A] [DecidableEq A]
   [Nonempty A] [Fintype T] [DecidableEq T]
