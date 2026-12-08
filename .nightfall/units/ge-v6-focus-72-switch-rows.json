@@ -1,6 +1,6 @@
 {
   "id": "ge-v6-focus-72-switch-rows",
-  "directory": "research/nightfall/generation-extraction-v6/project",
+  "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
     "GELatentProjectionSwitchRows"
   ],

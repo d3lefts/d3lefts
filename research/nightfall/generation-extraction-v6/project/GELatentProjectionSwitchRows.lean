@@ -29,7 +29,7 @@ theorem retainedRow_law (q : A → ℝ) (D : Finset A) (η : ℝ)
     by_cases ha : a ∈ D
     · rw [retainedRow, if_pos ha]
       refine ⟨div_nonneg (hq a) hs.le, ?_⟩
-      rw [mul_div_assoc]
+      rw [← mul_div_assoc]
       exact (div_le_iff₀ hs).mpr ((mul_le_mul_of_nonneg_right hD (hq a)).trans_eq (mul_comm _ _))
     · simp [retainedRow, ha, hq a]
 
