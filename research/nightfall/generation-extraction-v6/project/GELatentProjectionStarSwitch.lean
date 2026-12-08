@@ -51,6 +51,7 @@ theorem star_seed_small_switch
       intro u _
       unfold seedMass
       rw [mul_comm]
+      rfl
     _ ≤ _ := h
 
 end
