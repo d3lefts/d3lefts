@@ -23,8 +23,10 @@ theorem sparse_expectation_eval (terms : Finset B) (support : B → Finset I)
     (sparseExpectationPoly terms support assignment coeff p q).eval t =
       productExpectation (affineRows p q t) g := by
   unfold sparseExpectationPoly interactionPoly productExpectation
-  simp only [Polynomial.eval_finset_sum, Polynomial.eval_mul, Polynomial.eval_C,
-    Polynomial.eval_prod, affineMarginal_eval]
+  change (Polynomial.evalRingHom t) (∑ k ∈ terms, Polynomial.C (coeff k) *
+    ∏ i ∈ support k, affineMarginal p q i (assignment k i)) = _
+  simp only [map_sum, map_prod, map_mul, Polynomial.evalRingHom_apply,
+    Polynomial.eval_C, affineMarginal_eval]
   symm
   simp_rw [hg, Finset.sum_mul]
   rw [Finset.sum_comm]
