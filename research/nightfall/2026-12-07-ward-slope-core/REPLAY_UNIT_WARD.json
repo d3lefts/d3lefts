@@ -1,0 +1,17 @@
+{
+  "id": "ward-graph-local",
+  "directory": "research/nightfall/2026-12-07-ward-slope-core",
+  "modules": [
+    "Main",
+    "WardGraph"
+  ],
+  "declarations": [
+    "Nightfall.WardSlopeCore.boundary_product_telescope",
+    "Nightfall.WardSlopeCore.graded_boundary_telescope",
+    "Nightfall.WardSlopeCore.slide_color_forward",
+    "Nightfall.WardSlopeCore.slide_color_backward",
+    "Nightfall.WardSlopeCore.slide_color_bijection",
+    "Nightfall.WardSlopeCore.rotation_slide_face_formula",
+    "Nightfall.WardSlopeCore.exact_slide_witness"
+  ]
+}
