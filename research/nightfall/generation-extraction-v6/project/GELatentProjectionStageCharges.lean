@@ -36,11 +36,12 @@ theorem sqrt_stage_rate (v : ℝ) (hv : 0 ≤ v) (d : ℕ) (hd : 0 < d) :
     Real.sqrt_eq_rpow, ← Real.rpow_mul hv]
   norm_num
 
+include h0 in
 theorem stageRisk_nonneg (s : BayesStage I A T d) : 0 ≤ stageRisk P s := by
-  unfold stageRisk mvar Ex pexp Vs
+  unfold stageRisk mvar Ex pexp
   exact div_nonneg (Finset.sum_nonneg fun θ _ => mul_nonneg (s.nonneg θ)
     (Finset.sum_nonneg fun x _ => mul_nonneg
-      (Finset.prod_nonneg fun i _ => h0 θ i (x i)) (sq_nonneg _)))
+      (prodMass_nonneg' (P θ) (h0 θ) x) (sq_nonneg _)))
     (Finset.sum_nonneg fun θ _ => s.nonneg θ)
 
 theorem stageRisk_unnormalize (s : BayesStage I A T d) :
@@ -52,12 +53,15 @@ theorem stageRisk_unnormalize (s : BayesStage I A T d) :
   · unfold stageRisk
     field_simp
 
+include h0 h1 in
 theorem stage_info_nonneg (s : BayesStage I A T d) : 0 ≤ stageJ P s :=
   info_nonneg P h0 h1 _ s.paid s.weight rfl s.nonneg
 
+include h0 in
 theorem stage_posterior_energy_nonneg (s : BayesStage I A T d) : 0 ≤ stageE P s := by
-  unfold stageE posteriorEnergy pinfl
-  positivity
+  unfold stageE posteriorEnergy
+  exact Finset.sum_nonneg fun θ _ => mul_nonneg (s.nonneg θ)
+    (Finset.sum_nonneg fun i _ => pinfl_nonneg (P θ) (h0 θ) s.target i)
 
 theorem stage_risk_drops (hd : 0 < d) (s : BayesStage I A T d) :
     0 ≤ localDrop (stageNext P h0 h1 hd)
@@ -100,8 +104,8 @@ theorem stage_actual_charges (hd : 0 < d) (s : BayesStage I A T d) :
     have hIE : 0 ≤ localDrop (stageNext P h0 h1 hd) (stageE P) s := by
       simp only [localDrop,stageNext,he,Option.map_some,stageE,BayesStage.child]
       rw [posteriorEnergy_read_delta P h1,sub_sub_cancel]
-      unfold pinfl
-      positivity
+      exact Finset.sum_nonneg fun θ _ => mul_nonneg (s.nonneg θ)
+        (pinfl_nonneg (P θ) (h0 θ) s.target j.val)
     have hIJ : 0 ≤ localDrop (stageNext P h0 h1 hd) (stageJ P) s := by
       simp only [localDrop,stageNext,he,Option.map_some,stageJ,BayesStage.child]
       rw [info_chain P h0 h1 s.paid j.val j.property.1 s.weight s.nonneg hm,sub_sub_cancel]
