@@ -37,7 +37,8 @@ theorem reached_bayes_read_drift
     exact div_self hm.ne'
   have hh0 (θ : T) (i : I) (a : A) : 0 ≤ S θ i a := by
     unfold S Qd
-    split_ifs <;> first | norm_num | exact h0 θ i a
+    split_ifs
+    all_goals first | exact h0 θ i a | norm_num
   have hh1 (θ : T) (i : I) : ∑ a,S θ i a=1 := by
     by_cases hi : i ∈ B
     · simp [S,Qd,hi]
