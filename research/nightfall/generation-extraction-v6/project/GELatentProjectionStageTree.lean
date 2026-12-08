@@ -47,6 +47,7 @@ def StageDrift (s : BayesStage I A T d) (j : I) : Prop :=
   Vs s.weight * (v^3/(93312*(Real.pi^2*(d:ℝ)^2)*((d:ℝ)^2)^2)) <
     Info P s.paid s.weight - ∑ b,Info P (insert j s.paid) (upd P s.weight j b)
 
+include h0 h1 in
 theorem stage_drift_exists (hd : 0 < d) (s : BayesStage I A T d)
     (h : 0 < mvar P s.weight s.target) :
     ∃ j, j ∉ s.paid ∧ StageDrift P s j := by
