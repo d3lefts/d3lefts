@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-513-operational",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEQuadraticOperationalCorollary"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.QuadraticTransfer.bounded_quadratic_invariant_read_tree",
+    "Nightfall.GEv6.QuadraticTransfer.bounded_quadratic_realized_one_query"
+  ]
+}

@@ -43,7 +43,7 @@ def finIdentityEquiv (n : ℕ) : Fin (n+1) ≃ Option (Fin n) where
   left_inv := fun i => Fin.cases rfl (fun _ => rfl) i
   right_inv := fun i => by cases i <;> rfl
 
-theorem identity_phase_matches_word {n : ℕ} [Nonempty (Fin n)] (y : Word n) :
+theorem identity_phase_matches_word {n : ℕ} (y : Word n) :
     ∀ j : Fin (n+1), actualTranslation (includeIdentity y) j =
       identityPhaseSign (actualBoolWord y) (finIdentityEquiv n j) := by
   intro j
