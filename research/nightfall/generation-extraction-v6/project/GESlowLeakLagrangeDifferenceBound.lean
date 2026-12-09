@@ -22,8 +22,17 @@ theorem lagrange_difference_bound (s : Finset T) (node : T → ℝ) (i₀ : T)
   have hqi := Lagrange.eq_interpolate (f:=q) hn hqD
   have he : q.eval x = ∑ i∈s, q.eval (node i)*(Lagrange.basis s node i).eval x := by
     have h := congrArg (Polynomial.eval x) hqi
-    simpa only [Lagrange.interpolate_apply,Polynomial.eval_finset_sum,Polynomial.eval_mul,
-      Polynomial.eval_C] using h
+    rw [Lagrange.interpolate_apply] at h
+    calc
+      _ = eval x (∑ i ∈ s, C (eval (node i) q) * Lagrange.basis s node i) := h
+      _ = _ := by
+        change (Polynomial.evalRingHom x) (∑ i ∈ s, C (eval (node i) q) * Lagrange.basis s node i) = _
+        rw [map_sum]
+        apply sum_congr rfl
+        intro i _
+        rw [map_mul]
+        change (C (eval (node i) q)).eval x * (Lagrange.basis s node i).eval x = _
+        rw [Polynomial.eval_C]
   have hz : q.eval (node i₀)=0 := by simp [q,hn0]
   have he' : q.eval x = ∑ i∈s.erase i₀, q.eval (node i)*(Lagrange.basis s node i).eval x := by
     rw [he]
@@ -49,8 +58,9 @@ theorem lagrange_difference_bound (s : Finset T) (node : T → ℝ) (i₀ : T)
     _ ≤ _ := by
       apply sum_le_sum
       intro i hi
-      rw [abs_mul,← one_mul (abs _)]
-      exact mul_le_mul_of_nonneg_right (habs i (mem_of_mem_erase hi)) (abs_nonneg _)
+      rw [abs_mul]
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right
+        (habs i (mem_of_mem_erase hi)) (abs_nonneg ((Lagrange.basis s node i).eval x))
 
 end
 end Nightfall.GEv6.InjectionLaw
