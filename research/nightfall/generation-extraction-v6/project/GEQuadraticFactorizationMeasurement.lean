@@ -53,12 +53,12 @@ theorem realQueryEffect_form (W : Matrix I I ℝ) (v : I → ℝ) (positive : Bo
       simp [Ne.symm h]
     · simp
   cases positive <;> simp only [realQueryEffect,qbilin,Bool.false_eq_true,if_false,if_true]
-  · rw [← Finset.sum_div,← Finset.sum_sub_distrib,← hd]
+  · rw [← hd,← Finset.sum_sub_distrib,Finset.sum_div]
     apply Finset.sum_congr rfl
     intro i _
     rw [Finset.sum_div,← Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun j _ => by ring
-  · rw [← Finset.sum_div,← Finset.sum_add_distrib,← hd]
+  · rw [← hd,← Finset.sum_add_distrib,Finset.sum_div]
     apply Finset.sum_congr rfl
     intro i _
     rw [Finset.sum_div,← Finset.sum_add_distrib]
