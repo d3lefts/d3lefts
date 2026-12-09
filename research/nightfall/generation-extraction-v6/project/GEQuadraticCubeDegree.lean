@@ -30,6 +30,7 @@ theorem cube_quadratic_add {f g : (I → Bool) → ℝ}
   rcases hg with ⟨c,u,R,hh⟩
   refine ⟨b+c,fun i => a i+u i,fun i j => Q i j+R i j,?_⟩
   intro x
+  beta_reduce
   rw [h,hh]
   simp only [qbilin,add_mul,Finset.sum_add_distrib]
   ring
@@ -39,6 +40,7 @@ theorem cube_quadratic_scale {f : (I → Bool) → ℝ} (c : ℝ)
   rcases hf with ⟨b,a,Q,h⟩
   refine ⟨c*b,fun i => c*a i,fun i j => c*Q i j,?_⟩
   intro x
+  beta_reduce
   rw [h]
   simp only [qbilin,mul_add,Finset.mul_sum,mul_assoc]
 
@@ -88,7 +90,8 @@ theorem small_indicator_cube_quadratic
       simp_rw [ite_and,ite_mul,zero_mul,Finset.sum_ite_irrel,Finset.sum_const_zero]
       simp [Finset.sum_ite_eq',Finset.mem_univ]
     rw [ha,hq]
-    simp only [indMono,Finset.prod_insert (by simpa using hij),Finset.prod_singleton,indicator_sign]
+    have hmem : i ∉ ({j} : Finset I) := by simpa using hij
+    simp only [indMono,Finset.prod_insert hmem,Finset.prod_singleton,indicator_sign]
     ring
 
 theorem product_degree_two_has_cube_quadratic
