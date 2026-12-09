@@ -113,7 +113,11 @@
     "GELatentProjectionActualStaged",
     "GELatentProjectionStagedWyner",
     "GELatentProjectionDyadicBudget",
-    "GEQuadraticFactorizationMeasurement"
+    "GEQuadraticFactorizationMeasurement",
+    "GELatentProjectionTolerance",
+    "GELatentProjectionFixedTolerance",
+    "GELatentProjectionSharpSchedule",
+    "GESlowLeakProfileSound"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1772,6 +1776,18 @@
     "Nightfall.GEv6.LatentProjection.dyadic_depth_budget",
     "Nightfall.GEv6.QuadraticTransfer.factorization_average_diagonal",
     "Nightfall.GEv6.QuadraticTransfer.realQueryEffect_form",
-    "Nightfall.GEv6.QuadraticTransfer.real_query_measurement"
+    "Nightfall.GEv6.QuadraticTransfer.real_query_measurement",
+    "Nightfall.GEv6.LatentProjection.dyadic_tolerance_bracket",
+    "Nightfall.GEv6.LatentProjection.dyadic_energy_tolerance",
+    "Nightfall.GEv6.LatentProjection.dyadic_info_tolerance",
+    "Nightfall.GEv6.LatentProjection.original_tree_tolerance",
+    "Nightfall.GEv6.LatentProjection.fixed_decomposition_tolerance",
+    "Nightfall.GEv6.LatentProjection.stage_rates_scale",
+    "Nightfall.GEv6.LatentProjection.dyadic_rounding_overhead",
+    "Nightfall.GEv6.LatentProjection.schedule_constants_positive",
+    "Nightfall.GEv6.LatentProjection.fixed_decomposition_sharp_schedule",
+    "Nightfall.GEv6.paidPrefix_same_gain",
+    "Nightfall.GEv6.canonical_profile_controls_paid_read",
+    "Nightfall.GEv6.canonical_information_witness_sound"
   ]
 }
