@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-grid-raw-ratio",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakGridRawRatio"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.grid_raw_ratio_and_domain"
+  ]
+}
