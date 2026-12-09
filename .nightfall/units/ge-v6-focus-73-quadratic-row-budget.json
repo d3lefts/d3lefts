@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-quadratic-row-budget",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakQuadraticRowBudget"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.HeatBath.matrix_row_l2_sum_le",
+    "Nightfall.GEv6.HeatBath.matrix_row_budget_of_signed_bound"
+  ]
+}
