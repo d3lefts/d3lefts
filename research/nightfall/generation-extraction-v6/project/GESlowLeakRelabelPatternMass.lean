@@ -13,7 +13,7 @@ def labelMatchMass (a z : T → A) : ℝ :=
 /-- For each fixed assignment of actual pre-relabel labels, the entire
 prescribed output pattern is impossible unless collisions match. If they
 match, its probability is the reciprocal number of distinct-label lists. -/
-theorem label_match_mass (a z : T → A) :
+theorem label_match_mass (a z : T → A) [Decidable (SameCollisionPattern a z)] :
     labelMatchMass a z =
       if SameCollisionPattern a z then
         ((Fintype.card A).descFactorial ((univ : Finset T).image a).card:ℝ)⁻¹
