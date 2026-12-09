@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-separator-paste",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakSeparatorRule"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.separator_posterior_observation_rule"
+  ]
+}
