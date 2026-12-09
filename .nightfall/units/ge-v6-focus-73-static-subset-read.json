@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-static-subset-read",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakStaticSubsetRead"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.static_subset_read_policy",
+    "Nightfall.GEv6.static_subset_centered_risk"
+  ]
+}
