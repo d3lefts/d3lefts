@@ -34,6 +34,7 @@ theorem dominated_block_product_observation_cost
   have htrans := dominated_read_tree_observation_cost ν Q (b*d) _ R δ hR0.le hdom hbound
   have hδR : R*δ=τ := by dsimp [δ]; field_simp
   rw [hδR] at htrans
+  simp only [Nat.cast_mul,δ] at htrans
   exact representation_rule_observation_cost p ν enc hν hp b r d _ τ
     degree rec hrecFit hrec htrans
 
