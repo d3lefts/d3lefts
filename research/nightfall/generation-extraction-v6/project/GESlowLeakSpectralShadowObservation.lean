@@ -42,7 +42,7 @@ theorem projected_density_observation_rule (p q D : (I → A) → ℝ) (d n : �
       evalRead (fun i (y : I → A) => y i) x rr ≤ 1 := by
     rw [show rr=QuadraticTransfer.mapStops Mix.clipUnit r from rfl, map_stops_eval_73]
     unfold Mix.clipUnit
-    exact ⟨le_min (by norm_num) (le_max_left _ _),min_le_left _ _⟩
+    exact ⟨le_max_left _ _,max_le (by norm_num) (min_le_left _ _)⟩
   have hRq : treeLoss (fun i x => x i) f q rr ≤ τ := by
     rw [treeLoss_eq_original_mse] at hR ⊢
     simp_rw [show rr=QuadraticTransfer.mapStops Mix.clipUnit r from rfl, map_stops_eval_73]
