@@ -130,6 +130,7 @@ theorem root_gap_static_quadratic_observation
     simp only [zero_add]
     change _ = (∑ i,L i*y x i)+qBilinear D (y x) (y x)/2
     rw [q_bilinear_eq_box (D : Matrix I I ℝ) (y x) (y x)]
+    simp only [L,D,droppedLinear,droppedMatrix]
   let row (i : I) (z : Frozen i) := L i+qInner (D i) (y (fill i z false))
   have ht (i : I) (z : Frozen i) : r (fill i z true)-r (fill i z false)=2*row i z := by
     rw [hr (fill i z true),hr (fill i z false)]
