@@ -1,0 +1,13 @@
+{
+  "id": "ge-v6-focus-513-invariant-simulation",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEQuadraticInvariantSimulation"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.QuadraticTransfer.reindexed_isEffect",
+    "Nightfall.GEv6.QuadraticTransfer.identity_phase_matches_word",
+    "Nightfall.GEv6.QuadraticTransfer.actual_accept_is_qform",
+    "Nightfall.GEv6.QuadraticTransfer.bounded_quadratic_invariant_simulation"
+  ]
+}
