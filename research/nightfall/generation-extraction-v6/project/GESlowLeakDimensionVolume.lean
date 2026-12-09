@@ -51,9 +51,9 @@ theorem quarter_hamming_ball_volume {X : Type} [DecidableEq X] (s : Finset X) :
 /-- Membership presentation avoids a choice of decidability for the filter. -/
 theorem quarter_hamming_ball_volume_of_membership {X : Type} [DecidableEq X]
     (s : Finset X) (B : Finset (Finset X))
-    (hB : ∀ t, t ∈ B ↔ t ⊆ s ∧ 4*t.card ≤ s.card) :
+    (hB : ∀ t : Finset X, t ∈ B ↔ t ⊆ s ∧ (4:ℕ) * Finset.card t ≤ Finset.card s) :
     (B.card:ℝ)^12 ≤ (2:ℝ)^(10*s.card) := by
-  have he : B = s.powerset.filter (fun t : Finset X => 4*t.card≤s.card) := by
+  have he : B = s.powerset.filter (fun t : Finset X => (4:ℕ) * Finset.card t ≤ Finset.card s) := by
     ext t
     rw [hB,mem_filter,mem_powerset]
   rw [he]
