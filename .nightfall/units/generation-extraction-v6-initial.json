@@ -117,7 +117,9 @@
     "GELatentProjectionTolerance",
     "GELatentProjectionFixedTolerance",
     "GELatentProjectionSharpSchedule",
-    "GESlowLeakProfileSound"
+    "GESlowLeakProfileSound",
+    "GESlowLeakRestrictionRule",
+    "GESlowLeakLowerCatalogue"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1788,6 +1790,9 @@
     "Nightfall.GEv6.LatentProjection.fixed_decomposition_sharp_schedule",
     "Nightfall.GEv6.paidPrefix_same_gain",
     "Nightfall.GEv6.canonical_profile_controls_paid_read",
-    "Nightfall.GEv6.canonical_information_witness_sound"
+    "Nightfall.GEv6.canonical_information_witness_sound",
+    "Nightfall.GEv6.restriction_rule_observation_cost",
+    "Nightfall.GEv6.canonical_witness_le_observation_cost",
+    "Nightfall.GEv6.canonical_lower_catalogue_has_greatest"
   ]
 }
