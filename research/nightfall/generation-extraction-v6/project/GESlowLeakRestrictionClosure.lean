@@ -37,7 +37,7 @@ theorem restriction_wyner_certificate_sound (d : ℕ) (hd : 1 ≤ d)
   | restrict p τ j δ q hp hδ _ ih =>
     refine restriction_rule_observation_cost p hp d (univ.sup q) j δ τ hδ ?_
     intro a ha
-    exact observation_cost_weaken_73 _ d _ (q a) (univ.sup q)
+    exact observation_cost_weaken_73 _ d _ (n := q a) (m := univ.sup q)
       (Finset.le_sup (f := q) (mem_univ a)) (ih a ha)
 
 theorem restriction_wyner_certificate_minimum (d : ℕ) (hd : 1 ≤ d)
