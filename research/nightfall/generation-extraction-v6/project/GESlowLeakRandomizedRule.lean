@@ -17,7 +17,7 @@ theorem randomized_acceptance_estimator_to_paid_mse
     (w : S → ℝ) (hw0 : ∀ s,0≤w s) (hw1 : ∑ s,w s=1)
     (T : S → ReadTree I A) (n : ℕ) (hn : ∀ s,Fits n (T s))
     (ε δ : ℝ) (he : 0≤ε)
-    (hs : ∀ x,∑ s,w s*(if ε<|f x-evalRead (fun i y => y i) x (T s)| then 1 else 0)≤δ) :
+    (hs : ∀ x,∑ s,w s*(if ε < abs (f x-evalRead (fun i y => y i) x (T s)) then 1 else 0)≤δ) :
     ∃ t : ReadTree I A,Fits n t ∧ treeLoss (fun i x => x i) f p t≤ε^2+δ := by
   let obs := fun i (x : I → A) => x i
   let U := fun s => QuadraticTransfer.mapStops Mix.clipUnit (T s)
@@ -29,12 +29,12 @@ theorem randomized_acceptance_estimator_to_paid_mse
     | read i next ih => exact ih (x i)
   have hloc (x : I → A) : (∑ s,w s*(f x-evalRead obs x (U s))^2)≤ε^2+δ := by
     calc
-      _ ≤ ∑ s,w s*(ε^2+(if ε<|f x-evalRead obs x (T s)| then 1 else 0)) :=
+      _ ≤ ∑ s,w s*(ε^2+(if ε < abs (f x-evalRead obs x (T s)) then 1 else 0)) :=
         sum_le_sum fun s _ => mul_le_mul_of_nonneg_left (by
           change (f x-evalRead obs x (QuadraticTransfer.mapStops Mix.clipUnit (T s)))^2 ≤ _
           rw [hEval]
           exact Mix.clipped_squared_loss_le _ _ _ (hf x).1 (hf x).2 he) (hw0 s)
-      _ = ε^2+(∑ s,w s*(if ε<|f x-evalRead obs x (T s)| then 1 else 0)) := by
+      _ = ε^2+(∑ s,w s*(if ε < abs (f x-evalRead obs x (T s)) then 1 else 0)) := by
         simp only [mul_add,Finset.sum_add_distrib,← Finset.sum_mul,hw1,one_mul]
       _ ≤ _ := add_le_add le_rfl (hs x)
   have hmean : (∑ s,w s*treeLoss obs f p (U s))≤ε^2+δ := by
