@@ -1,0 +1,48 @@
+import Mathlib
+
+namespace Nightfall.GEv6
+open Finset
+noncomputable section
+
+/-- The Hamming-ball step in Lemma D, with integer powers only. The
+one-quarter ball occupies at most 2^(-N/6) of the Boolean cube. -/
+theorem quarter_hamming_ball_volume {X : Type} [DecidableEq X] (s : Finset X) :
+    (((s.powerset.filter fun t => 4*t.card≤s.card).card : ℝ)^12) ≤ (2:ℝ)^(10*s.card) := by
+  let N := s.card
+  let r := N/4
+  let B := s.powerset.filter fun t => 4*t.card≤N
+  have hsub : B ⊆ s.powerset := fun t ht => (mem_filter.mp ht).1
+  have he :
+      (∑ t ∈ s.powerset,(1/3:ℝ)^t.card) = (4/3:ℝ)^N := by
+    simpa [N,show (1/3:ℝ)+1=4/3 by norm_num] using
+      Finset.sum_pow_mul_eq_add_pow (1/3:ℝ) 1 s
+  have hsmall : (B.card:ℝ)*(1/3:ℝ)^r ≤ (4/3:ℝ)^N := calc
+    _ = ∑ _t ∈ B,(1/3:ℝ)^r := by simp
+    _ ≤ ∑ t ∈ B,(1/3:ℝ)^t.card := by
+      apply sum_le_sum
+      intro t ht
+      have ht' : 4*t.card≤N := (mem_filter.mp ht).2
+      have hr : t.card ≤ r := by dsimp [r]; omega
+      exact pow_le_pow_right_of_le_one (by norm_num) (by norm_num) hr
+    _ ≤ ∑ t ∈ s.powerset,(1/3:ℝ)^t.card :=
+      sum_le_sum_of_subset_of_nonneg hsub (fun t _ _ => by positivity)
+    _ = _ := he
+  have hinv : (1/3:ℝ)^r = ((3:ℝ)⁻¹)^r := by norm_num
+  have hB : (B.card:ℝ) ≤ (4/3:ℝ)^N*3^r := by
+    rw [hinv,inv_pow,← div_eq_mul_inv] at hsmall
+    exact (div_le_iff₀ (by positivity)).mp hsmall
+  have hN : 12*r ≤ 3*N := by dsimp [r]; omega
+  change (B.card:ℝ)^12 ≤ (2:ℝ)^(10*N)
+  calc
+    _ ≤ ((4/3:ℝ)^N*3^r)^12 := pow_le_pow_left₀ (by positivity) hB _
+    _ = ((4/3:ℝ)^12)^N*(3:ℝ)^(r*12) := by
+      rw [mul_pow,← pow_mul,← pow_mul,Nat.mul_comm N 12]
+    _ ≤ ((4/3:ℝ)^12)^N*(3:ℝ)^(3*N) := by
+      apply mul_le_mul_of_nonneg_left _ (by positivity)
+      exact pow_le_pow_right₀ (by norm_num) (by omega)
+    _ = (((4/3:ℝ)^12)*(3:ℝ)^3)^N := by rw [mul_pow,← pow_mul]
+    _ ≤ ((2:ℝ)^10)^N := pow_le_pow_left₀ (by positivity) (by norm_num) _
+    _ = _ := (pow_mul _ _ _).symm
+
+end
+end Nightfall.GEv6

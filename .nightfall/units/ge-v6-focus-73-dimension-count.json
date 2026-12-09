@@ -1,0 +1,13 @@
+{
+  "id": "ge-v6-focus-73-dimension-count",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakDimensionVolume",
+    "GESlowLeakDimensionTrees"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.quarter_hamming_ball_volume",
+    "Nightfall.GEv6.packed_dimension_tree_card",
+    "Nightfall.GEv6.packed_dimension_round_tree"
+  ]
+}
