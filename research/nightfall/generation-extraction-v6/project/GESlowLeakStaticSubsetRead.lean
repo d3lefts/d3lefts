@@ -1,5 +1,4 @@
 import GESlowLeakSeparatorRule
-import GESlowLeakHeatBathSource
 
 namespace Nightfall.GEv6
 open Finset
@@ -40,14 +39,13 @@ theorem static_subset_centered_risk (U : Finset I)
     (hK : ∀ x y, (∀ i ∈ U,x i=y i) → K x=K y) :
     ∃ r : ReadTree I Bool, Fits U.card r ∧
       treeLoss (fun i x => x i) F p r =
-        HeatBath.sourceVariance p (fun x => F x-K x) := by
+        (∑ x,p x*(F x-K x-(∑ z,p z*(F z-K z)))^2) := by
   have hd (x y : I → Bool) (h : ∀ i ∈ U,x i=y i) :
-      K x + HeatBath.sourceMean p (fun z => F z-K z) =
-      K y + HeatBath.sourceMean p (fun z => F z-K z) := by rw [hK x y h]
+      K x + (∑ z,p z*(F z-K z)) =
+      K y + (∑ z,p z*(F z-K z)) := by rw [hK x y h]
   obtain ⟨r,hr,he⟩ := static_subset_read_policy U (fun _ => false) _ hd
   refine ⟨r,hr,?_⟩
   rw [treeLoss_eq_original_mse]
-  unfold HeatBath.sourceVariance
   apply sum_congr rfl
   intro x _
   rw [he x]
