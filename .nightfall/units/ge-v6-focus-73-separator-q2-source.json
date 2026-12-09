@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-separator-q2-source",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakSeparatorQ2Source"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.separator_q2_original_product_premise"
+  ]
+}
