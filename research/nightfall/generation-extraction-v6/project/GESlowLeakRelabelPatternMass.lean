@@ -46,7 +46,7 @@ theorem label_match_mass (a z : T → A) :
       _ = uniformPush (permuteEmbedding e) b := by
         unfold labelMatchMass uniformPush
         congr 1
-        exact sum_congr rfl fun π _ => if_congr (hiff π) (fun _ => rfl) (fun _ => rfl)
+        exact sum_congr rfl fun π _ => if_congr (hiff π) rfl rfl
       _ = _ := by simpa using uniform_relabel_embedding_mass e b
   · rw [if_neg h]
     unfold labelMatchMass
