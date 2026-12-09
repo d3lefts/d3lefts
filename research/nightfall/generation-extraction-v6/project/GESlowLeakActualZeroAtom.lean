@@ -28,13 +28,13 @@ theorem actual_zero_injection_atom (h : Fintype.card I ≤ Fintype.card A)
   have hiff : SameCollisionPattern a z ↔ Function.Injective a := by
     constructor
     · intro hab i j hij
-      exact hz ((hab i j).1 hij)
+      exact hz ((hab i j).2 hij)
     · intro ha i j
-      exact ⟨fun e => congrArg z (ha e),fun e => congrArg a (hz e)⟩
+      exact ⟨fun e => congrArg a (hz e),fun e => congrArg z (ha e)⟩
   by_cases hi : Function.Injective a
   · rw [if_pos hi,if_pos (hiff.mpr hi),Finset.card_image_of_injective _ hi]
     simp
-  · exact if_congr hiff (by contradiction) rfl
+  · rw [if_neg hi,if_neg (fun hp => hi (hiff.mp hp))]
 
 end
 end Nightfall.GEv6.InjectionLaw
