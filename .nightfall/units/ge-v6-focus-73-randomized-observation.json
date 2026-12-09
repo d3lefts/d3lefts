@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-randomized-observation",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakRandomizedRule"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.randomized_acceptance_estimator_to_paid_mse"
+  ]
+}
