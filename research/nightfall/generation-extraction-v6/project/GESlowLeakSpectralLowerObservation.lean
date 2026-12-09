@@ -42,6 +42,7 @@ theorem spectral_lower_observation_rule
   let μ := ∑ x,p x*f' x
   obtain ⟨r,hr,herr⟩ := hObs f hf hd
   have he (x : T) : evalRead (fun i (y : I → Bool) => y i) (W x) r = evalRead obs x r := by
+    clear hr herr
     induction r with
     | stop => rfl
     | read i next ih => exact ih (W x i)
