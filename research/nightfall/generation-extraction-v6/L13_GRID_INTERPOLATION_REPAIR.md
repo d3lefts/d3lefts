@@ -45,6 +45,20 @@ that all relevant denominators are positive and that the complete
 perturbed product α_{D,i}=2R_i/W_i is ≤2. It checks 18,335
 pairs; equality occurs only at (D,i)=(2,1).
 
+## Smaller finite cutoff for the kernel verifier
+
+Use the same estimates but split at i=2D/3. On the lower side,
+a_i≤8/15, so −log(1−u_ij)≤(15/7)u_ij. Summing each side's harmonic bound gives
+log R_i≤(60/7)(1+log D)i²/[D(D+i)]. On the upper side,
+i²/(D+i)≥4D/15 and the same telescoping product gives
+log R_i≤4 log D. For D≥64, both log D≤D/15 and
+(60/7)(1+log D)≤D hold: log 2<7/10 follows from the first five
+terms of exp(7/10), so log 64<21/5<64/15, and the two differences
+are increasing for D≥64. Thus the bounded integer verifier need
+only cover 2≤D≤63 (2,015 coefficient pairs). The prior rational
+checker already covers this interval; the new finite Lean check
+does not replace the analytic proof or change the interpolation rate.
+
 ## Recovering the exact printed constant
 
 For a real polynomial p of degree D≥2, interpolate
