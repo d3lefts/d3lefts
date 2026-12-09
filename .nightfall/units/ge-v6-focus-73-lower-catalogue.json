@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-lower-catalogue",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakLowerCatalogue"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.canonical_witness_le_observation_cost",
+    "Nightfall.GEv6.canonical_lower_catalogue_has_greatest"
+  ]
+}
