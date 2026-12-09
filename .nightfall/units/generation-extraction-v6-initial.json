@@ -111,7 +111,9 @@
     "GELatentProjectionShiftedHalving",
     "GEQuadraticDiagonalPadding",
     "GELatentProjectionActualStaged",
-    "GELatentProjectionStagedWyner"
+    "GELatentProjectionStagedWyner",
+    "GELatentProjectionDyadicBudget",
+    "GEQuadraticFactorizationMeasurement"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1764,6 +1766,12 @@
     "Nightfall.GEv6.LatentProjection.stage_length_legal",
     "Nightfall.GEv6.LatentProjection.actual_staged_tree_dyadic",
     "Nightfall.GEv6.LatentProjection.stagedDepth_mono_info",
-    "Nightfall.GEv6.LatentProjection.actual_staged_tree_wyner"
+    "Nightfall.GEv6.LatentProjection.actual_staged_tree_wyner",
+    "Nightfall.GEv6.LatentProjection.dyadic_energy_succ",
+    "Nightfall.GEv6.LatentProjection.dyadic_information_succ",
+    "Nightfall.GEv6.LatentProjection.dyadic_depth_budget",
+    "Nightfall.GEv6.QuadraticTransfer.factorization_average_diagonal",
+    "Nightfall.GEv6.QuadraticTransfer.realQueryEffect_form",
+    "Nightfall.GEv6.QuadraticTransfer.real_query_measurement"
   ]
 }
