@@ -17,7 +17,7 @@ theorem read_separator_fits (n : ℕ) (pos : Fin n → I)
     (next : (Fin n → A) → ReadTree I A) (q : ℕ) (h : ∀ z,Fits q (next z)) :
     Fits (n+q) (readSeparator n pos next) := by
   induction n with
-  | zero => simpa only [Nat.zero_add] using h (fun i => Fin.elim0 i)
+  | zero => simpa only [Nat.zero_add,readSeparator] using h (fun i => Fin.elim0 i)
   | succ n ih =>
     rw [Nat.succ_add]
     exact fun a => ih _ _ (fun z => h (Fin.cases a z))
@@ -55,7 +55,7 @@ theorem separator_posterior_observation_rule (p : (I → A) → ℝ)
   let obs := fun i (x : I → A) => x i
   have hk (z : Fin s → A) : ∃ t : ReadTree I A, Fits q t ∧
       (∑ x,(if pack x=z then p x else 0)*(f x-evalRead obs x t)^2) ≤ mass z*τ := by
-    by_cases hz : 0<mass z
+    by_cases hz : 0 < mass z
     · obtain ⟨t,ht,hT⟩ := child z hz f hf hd
       refine ⟨t,ht,?_⟩
       rw [treeLoss_eq_original_mse] at hT
