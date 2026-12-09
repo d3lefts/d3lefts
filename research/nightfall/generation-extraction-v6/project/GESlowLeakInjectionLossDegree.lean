@@ -17,7 +17,11 @@ private theorem es_junta_zero (p : I → A → ℝ) (T S : Finset I)
   intro z c
   apply hf
   intro j hj
-  exact Function.update_of_ne (fun e => hiT (e ▸ hj)) c z
+  have hji : j ≠ i := by
+    intro e
+    subst j
+    exact hiT hj
+  exact Function.update_of_ne hji c z
 
 private theorem degree_junta (p : I → A → ℝ) (hp : ∀ i, ∑ a, p i a = 1)
     (T : Finset I) (f : (I → A) → ℝ) (hf : DependsOn T f) (d : ℕ) (hd : T.card ≤ d) :
@@ -52,16 +56,17 @@ private theorem degree_mul (p : I → A → ℝ) (hp : ∀ i, ∑ a, p i a = 1)
         (card_union_le _ _).trans_lt ((Nat.add_le_add hT hU).trans_lt hS)
       rw [es_junta_zero p (T.1 ∪ T.2) S _ _ hs x, mul_zero]
       intro y z hy
+      change esComp p T.1 f y * esComp p T.2 g y = esComp p T.1 f z * esComp p T.2 g z
       rw [esComp_dependsOn p T.1 f y z (fun i hi => hy i (mem_union_left T.2 hi))]
       rw [esComp_dependsOn p T.2 g y z (fun i hi => hy i (mem_union_right T.1 hi))]
     · have hz : (fun y => esComp p T.1 f y*esComp p T.2 g y) = fun _ => 0 := by
         funext y
         rw [esDegree_of_prodDegree p g e hg T.2 (Nat.lt_of_not_ge hU) y, mul_zero]
-      rw [hz, es_junta_zero p ∅ S _ (by intro; rfl) (by simpa using (show 0 < S.card by omega)) x, mul_zero]
+      rw [hz, es_junta_zero p ∅ S _ (by intro x y h; rfl) (by simpa using (show 0 < S.card by omega)) x, mul_zero]
   · have hz : (fun y => esComp p T.1 f y*esComp p T.2 g y) = fun _ => 0 := by
       funext y
       rw [esDegree_of_prodDegree p f d hf T.1 (Nat.lt_of_not_ge hT) y, zero_mul]
-    rw [hz, es_junta_zero p ∅ S _ (by intro; rfl) (by simpa using (show 0 < S.card by omega)) x, mul_zero]
+    rw [hz, es_junta_zero p ∅ S _ (by intro x y h; rfl) (by simpa using (show 0 < S.card by omega)) x, mul_zero]
 
 private def readEvalWith (u : ℝ → ℝ) (x : I → A) : ReadTree I A → ℝ
   | .stop z => u z
@@ -78,7 +83,7 @@ private theorem degree_tree_with (p : I → A → ℝ) (hp : ∀ i, ∑ a, p i a
     HasProdDegreeLE (fun x => readEvalWith u x r) q := by
   induction r generalizing q with
   | stop z =>
-    exact degree_junta p hp ∅ _ (by intro; rfl) q (by simp)
+    exact degree_junta p hp ∅ _ (by intro x y h; rfl) q (by simp)
   | read i next ih =>
     cases q with
     | zero => exact False.elim hr
@@ -87,6 +92,7 @@ private theorem degree_tree_with (p : I → A → ℝ) (hp : ∀ i, ∑ a, p i a
       have hs (a : A) : HasProdDegreeLE (fun x : I → A => if x i = a then (1:ℝ) else 0) 1 :=
         degree_junta p hp {i} _ (by
           intro x y h
+          change (if x i = a then (1:ℝ) else 0) = (if y i = a then 1 else 0)
           rw [h i (mem_singleton_self i)]) 1 (by simp)
       have hsum : (fun x => readEvalWith u x (.read i next)) =
           (fun x => ∑ a : A, (1:ℝ)*((if x i = a then 1 else 0)*readEvalWith u x (next a))) := by
