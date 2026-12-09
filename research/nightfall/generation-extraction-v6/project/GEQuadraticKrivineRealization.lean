@@ -24,16 +24,16 @@ theorem finite_vector_bound_from_krivine (M : Matrix I I ℝ) :
     rw [EuclideanSpace.norm_eq]
     change Real.sqrt (∑ j,‖u i (e.symm j)‖^2) ≤ 1
     simp only [Real.norm_eq_abs,sq_abs]
-    rw [hsum]
+    rw [hsum (fun t => u i t^2)]
     simpa using Real.sqrt_le_sqrt (hu i)
   have hV (i : I) : ‖V i‖ ≤ 1 := by
     rw [EuclideanSpace.norm_eq]
     change Real.sqrt (∑ j,‖v i (e.symm j)‖^2) ≤ 1
     simp only [Real.norm_eq_abs,sq_abs]
-    rw [hsum]
+    rw [hsum (fun t => v i t^2)]
     simpa using Real.sqrt_le_sqrt (hv i)
   have hUV (i j : I) : inner ℝ (U i) (V j) = ∑ t,u i t*v j t := by
-    simp [U,V,PiLp.inner_apply,mul_comm,hsum]
+    simpa [U,V,PiLp.inner_apply,mul_comm] using hsum (fun t => u i t*v j t)
   simpa only [hUV] using PaperLib.Matrix.finite_vector_grothendieck M
     (Fintype.card T) U V hU hV
 
