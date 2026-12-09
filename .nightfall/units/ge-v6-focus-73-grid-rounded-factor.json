@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-grid-rounded-factor",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakGridRoundedFactor"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.reciprocal_node_factor",
+    "Nightfall.GEv6.InjectionLaw.rounded_factor_bound"
+  ]
+}
