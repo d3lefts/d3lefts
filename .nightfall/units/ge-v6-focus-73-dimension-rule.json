@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-dimension-rule",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakDimensionRule"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.dimension_rule_excludes_observation_depth"
+  ]
+}
