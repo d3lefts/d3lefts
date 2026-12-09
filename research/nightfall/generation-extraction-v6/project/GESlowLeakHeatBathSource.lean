@@ -27,7 +27,7 @@ def fill (i : I) (z : Frozen i) (b : Bool) : I → Bool :=
   funext j
   by_cases h : j=i
   · subst j
-    exact (Function.update_self i false _).trans z.property.symm
+    simpa [freeze] using z.property.symm
   · simp [freeze,fill,Function.update_of_ne h]
 
 theorem fill_freeze (i : I) (x : I → Bool) : fill i (freeze i x) (x i) = x := by
@@ -94,7 +94,10 @@ theorem heatbath_spin_score_cross (ν : (I → Bool) → ℝ) (hν : ∀ x,0<ν 
     (ne_of_gt (add_pos (hν _) (hν _)))
   change ν (fill i z true)*(1-conditionalSpin ν i z)+
         ν (fill i z false)*(1+conditionalSpin ν i z) = _ at hh
-  convert hh using 1 <;> ring
+  change _ = (ν (fill i z false)+ν (fill i z true)) *
+      (1-binaryConditionalMean (ν (fill i z false)) (ν (fill i z true))^2)
+  rw [← hh]
+  ring
 
 /-- The native heat-bath influence is computed on original-law pairs. -/
 def nativeInfluence (ν : (I → Bool) → ℝ) (i : I) (f : (I → Bool) → ℝ) : ℝ :=
