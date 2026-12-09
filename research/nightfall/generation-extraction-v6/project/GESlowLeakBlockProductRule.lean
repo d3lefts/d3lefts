@@ -56,9 +56,10 @@ theorem independent_block_observation_rule (blk : I → J)
       simp only [blockEquiv_apply,t',compileBlocks_eval,hF]
       rfl
     rw [he,hmass]
-    simpa [Ex,V,w] using hr
+    simpa [Ex,V,w,pexp] using hr
   refine ⟨generalBoundedClip _ t',general_bounded_clip_fits _ _,?_⟩
   rw [treeLoss_eq_original_mse]
+  change (∑ x,p x*(f x-evalRead (fun i (y : I → A) => y i) x (generalBoundedClip (b*⌊H⌋₊) t'))^2)≤τ
   simp_rw [fun x => general_bounded_clip_eval t' x (b*⌊H⌋₊) (ht' x)]
   have h := QuadraticTransfer.clipped_affine_inverse_mse p f (fun x => t'.eval x)
     1 τ hp hf (by norm_num)
