@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-separator-block-rate",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakSeparatorBlockRate"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.separator_residual_block_rate"
+  ]
+}
