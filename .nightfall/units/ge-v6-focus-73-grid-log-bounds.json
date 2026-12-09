@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-grid-log-bounds",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakGridLogBounds"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.log_ratio_sum",
+    "Nightfall.GEv6.InjectionLaw.rounded_grid_log_cutoff"
+  ]
+}
