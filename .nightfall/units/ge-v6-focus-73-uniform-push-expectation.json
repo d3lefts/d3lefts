@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-uniform-push-expectation",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakUniformPushExpectation"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.uniform_push_expectation",
+    "Nightfall.GEv6.InjectionLaw.key_relabel_expectation"
+  ]
+}
