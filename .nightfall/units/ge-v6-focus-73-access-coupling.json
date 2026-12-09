@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-access-coupling",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakAccessCouplingRule"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.access_coupling_observation_rule"
+  ]
+}
