@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-restriction-closure",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakRestrictionClosure"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.restriction_wyner_certificate_sound",
+    "Nightfall.GEv6.restriction_wyner_certificate_minimum"
+  ]
+}
