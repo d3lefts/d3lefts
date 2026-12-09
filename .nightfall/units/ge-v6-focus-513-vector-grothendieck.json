@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-513-vector-grothendieck",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEImportedFiniteGrothendieck"
+  ],
+  "declarations": [
+    "PaperLib.Matrix.finite_vector_grothendieck",
+    "PaperLib.Matrix.krivineConst_pos",
+    "PaperLib.Matrix.krivineConst_lt_two"
+  ]
+}
