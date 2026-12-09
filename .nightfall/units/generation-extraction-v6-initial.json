@@ -145,7 +145,8 @@
     "GESlowLeakExactShadowRule",
     "GESlowLeakAtomwiseShadow",
     "GESlowLeakLiteralInformationCatalogue",
-    "GESlowLeakComposedCatalogue"
+    "GESlowLeakComposedCatalogue",
+    "GESlowLeakSpectralShadowRule"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1858,6 +1859,7 @@
     "Nightfall.GEv6.exact_shadow_from_cylinder_marginals",
     "Nightfall.GEv6.literal_information_rate_sound",
     "Nightfall.GEv6.literal_information_catalogue_maximum",
-    "Nightfall.GEv6.slow_leak_with_literal_catalogue_rules"
+    "Nightfall.GEv6.slow_leak_with_literal_catalogue_rules",
+    "Nightfall.GEv6.spectral_shadow_tree_risk"
   ]
 }
