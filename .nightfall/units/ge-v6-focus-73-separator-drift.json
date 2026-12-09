@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-separator-drift",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakSeparatorDrift"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.separator_quadratic_average_drift",
+    "Nightfall.GEv6.separator_quadratic_expected_budget"
+  ]
+}
