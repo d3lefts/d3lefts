@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-73-profile-sound",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakProfileSound"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.paidPrefix_same_gain",
+    "Nightfall.GEv6.canonical_profile_controls_paid_read",
+    "Nightfall.GEv6.canonical_information_witness_sound"
+  ]
+}
