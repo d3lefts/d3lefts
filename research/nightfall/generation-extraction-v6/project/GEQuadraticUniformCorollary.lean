@@ -122,10 +122,8 @@ theorem bounded_quadratic_uniform_read_tree {n : ℕ} [Nonempty (Fin n)]
     intro i hi
     have hbits := (Classical.choose_spec hw) i hi
     simp only [b,if_pos hi] at hbits
-    have hcases : ∀ a : ZMod 2, a=0 ∨ a=1 := by decide
-    rcases hcases ((Classical.choose hw).val i) with hl | hl <;>
-      rcases hcases (x.val i) with hr | hr <;>
-      simp_all [actualBoolWord]
+    have hinj : Function.Injective (fun a : ZMod 2 => decide (a = 0)) := by decide
+    exact hinj hbits
   exact ⟨R.card,r,hfit,by simpa only [he] using herr,hcard⟩
 
 end
