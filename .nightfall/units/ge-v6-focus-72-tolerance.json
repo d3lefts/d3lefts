@@ -1,0 +1,13 @@
+{
+  "id": "ge-v6-focus-72-tolerance",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionTolerance"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.dyadic_tolerance_bracket",
+    "Nightfall.GEv6.LatentProjection.dyadic_energy_tolerance",
+    "Nightfall.GEv6.LatentProjection.dyadic_info_tolerance",
+    "Nightfall.GEv6.LatentProjection.original_tree_tolerance"
+  ]
+}
