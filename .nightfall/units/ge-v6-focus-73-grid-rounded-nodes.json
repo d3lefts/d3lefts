@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-73-grid-rounded-nodes",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakGridRoundedNodes"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.grid_rounded_key_pos",
+    "Nightfall.GEv6.InjectionLaw.grid_rounded_gap_lower",
+    "Nightfall.GEv6.InjectionLaw.grid_rounded_key_descends"
+  ]
+}
