@@ -1,6 +1,6 @@
 # §7.3 imported catalogue source audit
 
-The frozen theorem is unchanged. The signed-off comparison proves its inequalities relative to the imported catalogue; end-to-end certification still requires the actual admitted rules, not replacement with a Wyner-only minimum.
+The frozen theorem is unchanged. The kernel-checked conditional comparison proves its inequalities relative to a sound imported catalogue; end-to-end certification still requires the actual admitted rules, not replacement with a Wyner-only minimum.
 
 ## L9: the source does not supply the table's linear density dependence
 
@@ -43,3 +43,5 @@ The [primitive-fiber source](https://github.com/d3lefts/d3lefts/blob/ece3b1e8fcd
 Fix tolerance τ=1/8, degree d=N, and the uniform code law above. The Boolean parity has a globally bounded multilinear extension of degree at most N, so it belongs to the frozen target class. Use the product decomposition indexed by Θ=X (each conditional law is a product of Dirac masses), and let u(Θ)=f(Θ), η=0. The code parity is balanced, so γ=1/8>0: the slow-leakage theorem's hypotheses already hold, regardless of the additional hypothesis used only for its final consequence.
 
 The weights 10/N work uniformly for every Boolean labeling of the code; the bound is a source-only constant. They work equally for a fixed finite quantization of a real-valued target, independent of N and of the target, if applying the multiclass completion at that fixed quantization. Thus in the printed density-free Boolean case the L7 charge is bounded independently of N at fixed risk, while the parity forces actual observation depth greater than floor(N/10). This is an obstruction to using the literal density-free L7 rule for the middle inequality Obs ≤ κ_cert, not to the Wyner upper bound on actual observation or the Lemma I lower bound. Treat a density- and target-restricted replacement as a manuscript revision, not a certification of frozen v6.
+
+The L11 root-gap policy and its target-blind binding are now checked independently of the historical variance–influence citation: [paid policy](https://github.com/d3lefts/d3lefts/actions/runs/48372593518/artifacts/16321942556), [catalogue binding](https://github.com/d3lefts/d3lefts/actions/runs/48373113606/artifacts/16323018662).
