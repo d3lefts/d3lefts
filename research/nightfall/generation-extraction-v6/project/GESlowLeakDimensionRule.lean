@@ -54,11 +54,12 @@ theorem dimension_rule_excludes_observation_depth
     (fun y => dimensionBoolReal (u y)) (fun y => f (W y)) g η τ
     (fun _ => by positivity) hη hτ hηf hg
   obtain ⟨t,ht⟩ := packed_dimension_round_tree obs (Classical.arbitrary I) r k hr
-  have hEval (y : T) : evalRead obs y r = g y := by
-    dsimp [g]
-    induction r with
+  have hEvalAux (y : T) (t : ReadTree I A) :
+      evalRead obs y t = evalRead (fun i (x : I → A) => x i) (W y) t := by
+    induction t with
     | stop => rfl
     | read i next ih => exact ih (W y i)
+  have hEval (y : T) : evalRead obs y r = g y := hEvalAux y r
   let B := disagreePositions (fun y => packedDimensionEval obs y k t) u
   have hB : M < 4*B.card := hu t
   have hM : 0 < M := by
@@ -69,6 +70,7 @@ theorem dimension_rule_excludes_observation_depth
   have hM' : (0:ℝ)<M := by exact_mod_cast hM
   have hround (y : T) (hy : y ∈ B) : (1/4:ℝ) ≤ (dimensionBoolReal (u y)-g y)^2 := by
     have hm := (mem_filter.mp hy).2
+    change packedDimensionEval obs y k t ≠ u y at hm
     rw [ht y,hEval y] at hm
     by_cases hgy : (1/2:ℝ) ≤ g y
     · have hu0 : u y=false := by
