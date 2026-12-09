@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-513-homogeneous-sign",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEQuadraticHomogeneousSign"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.QuadraticTransfer.homogeneous_matrix_symmetric",
+    "Nightfall.GEv6.QuadraticTransfer.homogeneous_matrix_eval",
+    "Nightfall.GEv6.QuadraticTransfer.homogeneous_sign_bound"
+  ]
+}
