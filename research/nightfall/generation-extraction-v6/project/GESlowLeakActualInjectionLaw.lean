@@ -32,7 +32,7 @@ def embedByCard {U V : Type} [Fintype U] [Fintype V] (h : Fintype.card U≤Finty
   let large := Fintype.equivFin V
   small.toEmbedding.trans <|
     ((⟨fun i : Fin (Fintype.card U) => (⟨i.val,lt_of_lt_of_le i.isLt h⟩ : Fin (Fintype.card V)),
-      fun i j e => Fin.ext (congrArg Fin.val e)⟩ : Fin (Fintype.card U) ↪ Fin (Fintype.card V))).trans
+      fun i j e => Fin.ext (congrArg (fun t : Fin (Fintype.card V) => t.val) e)⟩ : Fin (Fintype.card U) ↪ Fin (Fintype.card V))).trans
       large.symm.toEmbedding
 
 abbrev Occupied {r : ℕ} (keys : I → Fin r) := ↥((univ : Finset I).image keys)
