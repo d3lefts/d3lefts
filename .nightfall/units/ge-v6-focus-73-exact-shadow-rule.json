@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-exact-shadow-rule",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakExactShadowRule"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.local_moment_read_tree",
+    "Nightfall.GEv6.exact_shadow_observation_rule"
+  ]
+}
