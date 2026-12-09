@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-rounded-grid-finite-check",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakRoundedGridFiniteCheck"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.rounded_grid_finite_check"
+  ]
+}
