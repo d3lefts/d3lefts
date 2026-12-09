@@ -137,7 +137,8 @@
     "GEImportedGaussianHyperplane",
     "GEQuadraticDiagonalSeparation",
     "GEQuadraticVectorDiagonal",
-    "GEQuadraticCubeBox"
+    "GEQuadraticCubeBox",
+    "GEQuadraticBoundedSignForm"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1832,6 +1833,9 @@
     "PaperLib.Matrix.krivineConst_lt_two",
     "Nightfall.GEv6.QuadraticTransfer.vector_bound_yields_diagonal",
     "Nightfall.GEv6.QuadraticTransfer.zero_diagonal_update_interpolation",
-    "Nightfall.GEv6.QuadraticTransfer.zero_diagonal_cube_bound_extends"
+    "Nightfall.GEv6.QuadraticTransfer.zero_diagonal_cube_bound_extends",
+    "Nightfall.GEv6.QuadraticTransfer.symmetricPart_same_form",
+    "Nightfall.GEv6.QuadraticTransfer.qbilin_offDiagonal",
+    "Nightfall.GEv6.QuadraticTransfer.sign_form_bounded_bilinear_representative"
   ]
 }
