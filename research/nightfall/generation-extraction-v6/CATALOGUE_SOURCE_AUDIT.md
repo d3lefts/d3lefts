@@ -10,7 +10,7 @@ The kernel-checked `GESlowLeakDominatedBlockRule` binds the provable polynomial 
 
 ## L10: separate paid conditioning from the imported quadratic premise
 
-The separator note explicitly treats heterogeneous-product Q2 as an imported premise. `GESlowLeakSeparatorRule` checks the distinct first stage, with a fresh pinned kernel receipt: read a specified finite separator, condition on the paid transcript, paste the actual positive-mass branch policies, and charge separator length plus residual depth. It does not prove the source's quantitative quadratic influence inequality or silently replace its `s+k min(m,ceil(4 C₂ B²/η))` charge by the broader block-product bound.
+The separator note explicitly treats heterogeneous-product Q2 as an imported premise. `GESlowLeakSeparatorRule` checks the distinct first stage, with a fresh pinned kernel receipt: read a specified finite separator, condition on the paid transcript, paste the actual positive-mass branch policies, and charge separator length plus residual depth. That first-stage result alone does not supply the quadratic premise. The subsequent `GESlowLeakSeparatorComposedRate` theorem now checks the complete paid rate on separated labeled coordinates: actual law factorization with positive-mass product block posteriors, degree-two restriction, original-coordinate block decoders, and `s+k min(m,ceil(4 C₂ B²/η))`. The [fresh pinned receipt](https://github.com/d3lefts/d3lefts/actions/runs/48333994444/artifacts/16306466045) checks the named theorem with standard axioms only. The hypothesis is the stated posterior factorization, not a separately asserted factor-graph inference.
 
 ## L6: use the corrected quantum acceptance simulation, not the old proof
 
