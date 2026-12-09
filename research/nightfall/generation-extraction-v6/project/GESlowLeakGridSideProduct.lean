@@ -36,7 +36,7 @@ theorem rounded_grid_side_product (D : ℝ) (hD : 1 ≤ D) (v : ℕ → ℝ) (n 
       simp only [Finset.range_zero,Finset.prod_empty]
       nlinarith
   | succ n =>
-      rw [Finset.prod_range_succ_comm]
+      rw [Finset.prod_range_succ']
       have hp : 0 < (1:ℝ)/D := by positivity
       have h0' : 1/D ≤ 1-v 0 := by linarith
       have hb : (1-v 0)⁻¹ ≤ D := by
@@ -45,19 +45,20 @@ theorem rounded_grid_side_product (D : ℝ) (hD : 1 ≤ D) (v : ℕ → ℝ) (n 
       have hprod :
           ∏ k ∈ Finset.range n, (1-v (k+1))⁻¹ ≤ (n:ℝ)+1 := by
         rw [← consecutive_ratio_product]
-        apply Finset.prod_le_prod
+        apply Finset.prod_le_prod₀
         · intro k hk
           have hx := hv k (Finset.mem_range.mpr (Nat.lt_succ_of_lt (Finset.mem_range.mp hk)))
-          have hpos : (1:ℝ)/((k:ℝ)+2) < 1 := (div_lt_one (by positivity)).2 (by positivity)
+          have hpos : (1:ℝ)/((k:ℝ)+2) < 1 := (div_lt_one (by positivity)).2 (by linarith [Nat.cast_nonneg (α:=ℝ) k])
           exact inv_nonneg.mpr (by linarith)
         · intro k hk
           exact rounded_grid_distant_factor_le k _ (hv k
             (Finset.mem_range.mpr (Nat.lt_succ_of_lt (Finset.mem_range.mp hk))))
       calc
+        _ = (1-v 0)⁻¹ * ∏ k ∈ Finset.range n, (1-v (k+1))⁻¹ := by ac_rfl
         _ ≤ D*((n:ℝ)+1) := mul_le_mul hb hprod
           (Finset.prod_nonneg (fun k hk => by
             have hx := hv k (Finset.mem_range.mpr (Nat.lt_succ_of_lt (Finset.mem_range.mp hk)))
-            have hpos : (1:ℝ)/((k:ℝ)+2) < 1 := (div_lt_one (by positivity)).2 (by positivity)
+            have hpos : (1:ℝ)/((k:ℝ)+2) < 1 := (div_lt_one (by positivity)).2 (by linarith [Nat.cast_nonneg (α:=ℝ) k])
             exact inv_nonneg.mpr (by linarith))) hDp.le
         _ ≤ D^2 := by
           rw [pow_two]
