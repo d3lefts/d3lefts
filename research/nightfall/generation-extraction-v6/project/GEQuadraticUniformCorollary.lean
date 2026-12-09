@@ -2,7 +2,7 @@ import GEQuadraticInvariantSimulation
 import GEQuadraticUniformStage
 
 namespace Nightfall.GEv6.QuadraticTransfer
-open Finset Nightfall.GEv6.OneQuery Nightfall.GEv6.Mix
+open Finset Classical Nightfall.GEv6.OneQuery Nightfall.GEv6.Mix
 open Nightfall.GEv6.LocalMove Nightfall.ProductSpace.RowBound
 noncomputable section
 
@@ -34,8 +34,9 @@ theorem bounded_quadratic_uniform_code {n : ℕ} [Nonempty (Fin n)]
       funext i
       unfold signedAmplitude
       rw [identity_phase_matches_word y]
-      rfl
-    rw [he,reindexed_qform e K,hBorn]
+    rw [he]
+    change (qform (fun i j => K (e i) (e j)) (fun i => (signedAmplitude w (identityPhaseSign (actualBoolWord y)) (e i) : ℂ))).re = _
+    rw [reindexed_qform e K,hBorn]
   obtain ⟨S,G,hS,hRisk,hSame⟩ := uniform_code_one_query_stage (identityCode C) pW hp0 hp1 K' hK' η hη
   let eC := (identityCodeEquiv C).toEquiv
   have hident (x : C) : (eC x).val=includeIdentity x.val := rfl
@@ -74,7 +75,7 @@ theorem bounded_quadratic_uniform_code {n : ℕ} [Nonempty (Fin n)]
       exact (mem_filter.mp hj).2
     have hR : R.card≤S.card := by
       have hh := card_le_card hsub
-      rwa [Finset.card_image_of_injective _ Fin.succ_injective] at hh
+      rwa [Finset.card_image_of_injective _ (Fin.succ_injective n)] at hh
     have hlog : Real.log ((n+1:ℕ):ℝ)/(2*η*Real.log 2) =
         (Real.log (n+1)/Real.log 2)/(2*c^2*τ) := by
       push_cast

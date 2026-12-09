@@ -5,14 +5,20 @@ import GEQuadraticQueryTransfer
 namespace Nightfall.GEv6.QuadraticTransfer
 open Finset Nightfall.GEv6.OneQuery Nightfall.GEv6.Mix
 open Nightfall.GEv6.LocalMove Nightfall.GEv6.ParallelOptimum
-open Nightfall.ProductSpace.RowBound
+open Nightfall.ProductSpace.RowBound Nightfall.GEv6.CharacterMarginals
 noncomputable section
 variable {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
 
 theorem reindexed_qform (e : J ≃ I) (K : I → I → ℂ) (z : I → ℂ) :
     qform (fun i j => K (e i) (e j)) (fun i => z (e i)) = qform K z := by
   unfold qform
-  simp_rw [Equiv.sum_comp e]
+  calc
+    (∑ j, ∑ k, star (z (e j)) * K (e j) (e k) * z (e k)) =
+        ∑ j, ∑ k, star (z (e j)) * K (e j) k * z k := by
+      apply Finset.sum_congr rfl
+      intro j _
+      exact Equiv.sum_comp e (fun k => star (z (e j)) * K (e j) k * z k)
+    _ = _ := Equiv.sum_comp e _
 
 theorem reindexed_isEffect (e : J ≃ I) (K : I → I → ℂ) (hK : IsEffect K) :
     IsEffect (fun i j => K (e i) (e j)) where
@@ -94,8 +100,9 @@ theorem bounded_quadratic_invariant_simulation {n : ℕ} [Nonempty (Fin n)]
       funext i
       unfold signedAmplitude
       rw [identity_phase_matches_word y]
-      rfl
-    rw [hsign,reindexed_qform e K,hBorn]
+    rw [hsign]
+    change (qform (fun i j => K (e i) (e j)) (fun i => (signedAmplitude w (identityPhaseSign (actualBoolWord y)) (e i) : ℂ))).re = _
+    rw [reindexed_qform e K,hBorn]
   obtain ⟨S,k,hrisk,hcount⟩ := invariant_source_simulator_paid C p hp hp1 hi pW hw0 hw1' K' hK' η hη
   let G := fun y => actualSourceEstimate (identityCode C) S pW K' (identityLaw p) k (includeIdentity y)
   let R := paidInvariantReadSet C S p k
@@ -114,11 +121,11 @@ theorem bounded_quadratic_invariant_simulation {n : ℕ} [Nonempty (Fin n)]
     have hlog : Real.log (n+1)/(2*η*Real.log 2) =
         (Real.log (n+1)/Real.log 2)/(c^2*τ) := by
       dsimp [η]
-      field_simp
+      field_simp <;> ring
     have hB : 4*(entropy (sliceMass (cosetSet C) p)/Real.log 2)/η =
         8*(entropy (sliceMass (cosetSet C) p)/Real.log 2)/(c^2*τ) := by
       dsimp [η]
-      field_simp
+      field_simp <;> ring
     simpa only [hlog,hB] using hcount y
 
 end

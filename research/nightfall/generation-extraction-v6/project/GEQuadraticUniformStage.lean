@@ -1,7 +1,7 @@
 import GEInvariantSimulatorPaid
 
 namespace Nightfall.GEv6.Mix
-open Finset Nightfall.GEv6 Nightfall.GEv6.LocalMove Nightfall.GEv6.OneQuery
+open Finset Classical Nightfall.GEv6.CharacterMarginals Nightfall.GEv6 Nightfall.GEv6.LocalMove Nightfall.GEv6.OneQuery
 open Nightfall.GEv6.ParallelOptimum
 noncomputable section
 variable {n : ℕ} [Nonempty (Fin n)]
@@ -55,8 +55,10 @@ theorem uniform_code_one_query_stage (C : Submodule (ZMod 2) (Word n))
           (Finset.card_pos.mpr ⟨a,Finset.mem_filter.mpr ⟨Finset.mem_univ _,ha⟩⟩))
       have ht := (pushV_total l w).trans hw1
       simp [hzero] at ht
-    have hLe : P.card ≤ n :=
-      (Finset.card_le_card hP).trans (Finset.card_image_le.trans_eq (by simp))
+    have hLe : P.card ≤ n := calc
+      P.card ≤ (Finset.univ.image l).card := Finset.card_le_card hP
+      _ ≤ (Finset.univ : Finset (Fin n)).card := Finset.card_image_le
+      _ = n := by rw [Finset.card_univ, Fintype.card_fin]
     have hPos' : (0:ℝ) < P.card := by exact_mod_cast hPos
     have hLe' : (P.card:ℝ) ≤ (n:ℝ) := by exact_mod_cast hLe
     exact h.trans (Real.log_le_log hPos' hLe')
