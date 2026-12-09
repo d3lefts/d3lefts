@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-finite-key-pattern",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakFiniteKeyPattern"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.key_pattern_card"
+  ]
+}
