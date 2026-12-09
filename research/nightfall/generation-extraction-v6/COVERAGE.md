@@ -690,3 +690,5 @@ The seed-only projection preserves degree and contracts square differences. Exac
 
 - §5.13: [the actual complex phase-query effect and its exact Born acceptance](https://github.com/d3lefts/d3lefts/actions/runs/48234552143/artifacts/16251961817) are integrated. The universal analytic existence theorem remains open.
 - §7.3: [the paid R0/L1 certificate-tree closure](https://github.com/d3lefts/d3lefts/actions/runs/48234205239/artifacts/16252429315) is sound for precisely the actual restriction and Wyner rules, with an explicit interface for other cited rules. It does not yet certify the complete printed catalogue.
+
+- §5.13: the [homogeneous sign replay](https://github.com/d3lefts/d3lefts/actions/runs/48239744417/artifacts/16253647612) checks the exact quadratic expansion with the free identity phase and its full-cube bound. This does not certify the external universal factorization theorem.

@@ -124,7 +124,8 @@
     "GEWyner",
     "GEGK",
     "GEQuadraticPhysicalEffect",
-    "GESlowLeakRestrictionClosure"
+    "GESlowLeakRestrictionClosure",
+    "GEQuadraticHomogeneousSign"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1807,6 +1808,9 @@
     "Nightfall.GEv6.QuadraticTransfer.real_query_effect_is_physical",
     "Nightfall.GEv6.QuadraticTransfer.real_query_actual_acceptance",
     "Nightfall.GEv6.restriction_wyner_certificate_sound",
-    "Nightfall.GEv6.restriction_wyner_certificate_minimum"
+    "Nightfall.GEv6.restriction_wyner_certificate_minimum",
+    "Nightfall.GEv6.QuadraticTransfer.homogeneous_matrix_symmetric",
+    "Nightfall.GEv6.QuadraticTransfer.homogeneous_matrix_eval",
+    "Nightfall.GEv6.QuadraticTransfer.homogeneous_sign_bound"
   ]
 }
