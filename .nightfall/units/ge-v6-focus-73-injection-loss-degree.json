@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-injection-loss-degree",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakInjectionLossDegree"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.paid_tree_squared_loss_prod_degree"
+  ]
+}
