@@ -51,7 +51,7 @@ theorem qbilin_offDiagonal (M : Matrix I I ℝ) (x : I → ℝ) :
   intro i _
   have he : (∑ j, (if i=j then M i j*x i*x j else 0)) = M i i*x i^2 := by
     rw [Finset.sum_eq_single i]
-    · simp [pow_two]
+    · simp [pow_two,mul_assoc]
     · intro j _ hj
       simp [Ne.symm hj]
     · simp
