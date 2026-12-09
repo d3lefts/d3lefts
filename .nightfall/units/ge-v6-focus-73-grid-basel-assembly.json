@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-grid-basel-assembly",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakGridBaselAssembly"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.inverse_square_finite_sum_le_basel",
+    "Nightfall.GEv6.InjectionLaw.reciprocal_grid_small_argument"
+  ]
+}
