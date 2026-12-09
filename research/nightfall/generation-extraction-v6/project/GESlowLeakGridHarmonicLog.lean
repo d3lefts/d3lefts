@@ -30,7 +30,7 @@ theorem rounded_grid_harmonic_upper (n : ℕ) (D : ℝ) (hD : 1 ≤ D)
       simp only [Finset.range_zero,Finset.sum_empty]
       linarith [Real.log_nonneg hD]
   | succ n =>
-      rw [Finset.sum_range_succ_comm]
+      rw [Finset.sum_range_succ']
       simp only [Nat.cast_zero,zero_add,div_one,Nat.cast_succ]
       have h := harmonic_shifted_le_log n
       have hp : 0 < (1+(n:ℝ)) := by positivity
