@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-literal-information-catalogue",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakLiteralInformationCatalogue"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.literal_information_rate_sound",
+    "Nightfall.GEv6.literal_information_catalogue_maximum"
+  ]
+}
