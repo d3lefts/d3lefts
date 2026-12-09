@@ -1,5 +1,6 @@
 import GEQuadraticInvariantSimulation
 import GEQuadraticUniformStage
+import GEMixDecodedReadTree
 
 namespace Nightfall.GEv6.QuadraticTransfer
 open Finset Classical Nightfall.GEv6.OneQuery Nightfall.GEv6.Mix
@@ -84,6 +85,45 @@ theorem bounded_quadratic_uniform_code {n : ℕ} [Nonempty (Fin n)]
       ring
     have hh := (show (R.card:ℝ)≤S.card by exact_mod_cast hR).trans hS
     simpa only [identity_code_finrank,hlog] using hh
+
+
+/-- The uniform-code refinement has a fixed paid batch with the sharper
+constant. Off-code transcripts may stop with an arbitrary value. -/
+theorem bounded_quadratic_uniform_read_tree {n : ℕ} [Nonempty (Fin n)]
+    (C : Submodule (ZMod 2) (Word n))
+    (f : (Fin n → Bool) → ℝ) (hd : HasProdDegreeLE f 2)
+    (hb : ∀ x,0 ≤ f x ∧ f x≤1) (τ : ℝ) (hτ : 0 < τ) :
+    ∃ k : ℕ, ∃ r : ReadTree (Fin n) Bool, Fits k r ∧
+      (∑ y : C,(f (actualBoolWord y.val)-evaluateSignTree (actualBoolWord y.val) r)^2)
+        / (Fintype.card C:ℝ) ≤ τ ∧
+      (k:ℝ) ≤ min (Module.finrank (ZMod 2) C : ℝ)
+        ((Real.log (n+1)/Real.log 2)/(2*quadraticConverseScale^2*τ)) := by
+  obtain ⟨R,g,herr,hsame,hcard⟩ := bounded_quadratic_uniform_code C f hd hb τ hτ
+  let out (b : Fin n → Bool) : ℝ :=
+    if h : ∃ y : C, ∀ i∈R, actualBoolWord y.val i = b i then g (Classical.choose h) else 0
+  let r := collectStageOne (fun b => .stop (out b)) R.toList (fun _ => false)
+  have hfit : Fits R.card r := by
+    simpa only [r,Finset.length_toList,add_zero] using collect_stage_one_fits
+      (fun b => .stop (out b)) 0 (fun _ => trivial) R.toList (fun _ => false)
+  have he (x : C) : evaluateSignTree (actualBoolWord x.val) r = g x := by
+    unfold r
+    rw [collect_stage_one_evaluates]
+    simp only [Finset.mem_toList,evaluateSignTree]
+    let b := fun i => if i∈R then actualBoolWord x.val i else false
+    have hw : ∃ y : C, ∀ i∈R, actualBoolWord y.val i = b i := by
+      exact ⟨x,fun i hi => (if_pos hi).symm⟩
+    change out b = g x
+    unfold out
+    rw [dif_pos hw]
+    apply hsame
+    intro i hi
+    have hbits := (Classical.choose_spec hw) i hi
+    simp only [b,if_pos hi] at hbits
+    have hcases : ∀ a : ZMod 2, a=0 ∨ a=1 := by decide
+    rcases hcases ((Classical.choose hw).val i) with hl | hl <;>
+      rcases hcases (x.val i) with hr | hr <;>
+      simp_all [actualBoolWord]
+  exact ⟨R.card,r,hfit,by simpa only [he] using herr,hcard⟩
 
 end
 end Nightfall.GEv6.QuadraticTransfer

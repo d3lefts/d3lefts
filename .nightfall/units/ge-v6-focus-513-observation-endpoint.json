@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-513-observation-endpoint",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEQuadraticObservationEndpoint"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.QuadraticTransfer.bounded_quadratic_invariant_observation_cost",
+    "Nightfall.GEv6.QuadraticTransfer.bounded_quadratic_uniform_observation_cost",
+    "Nightfall.GEv6.QuadraticTransfer.bounded_quadratic_realized_one_query"
+  ]
+}
