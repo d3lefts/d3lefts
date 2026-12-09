@@ -18,16 +18,22 @@ theorem uniform_push_total {X T : Type} [DecidableEq X] [Fintype X] [Fintype T] 
     (f : T → X) : ∑ x,uniformPush f x=1 := by
   unfold uniformPush
   rw [← Finset.sum_div,Finset.sum_comm]
-  simp only [Finset.sum_ite_eq',mem_univ,ite_true,Finset.sum_const,nsmul_eq_mul,mul_one]
-  exact div_self (by exact_mod_cast Fintype.card_ne_zero)
+  have h (t : T) : (∑ x, if f t=x then (1:ℝ) else 0)=1 := by
+    rw [sum_eq_single (f t)]
+    · simp
+    · intro x _ hx
+      simp [Ne.symm hx]
+    · simp
+  simp_rw [h]
+  simp [nsmul_eq_mul,ne_of_gt (Nat.cast_pos.mpr (Fintype.card_pos : 0<Fintype.card T))]
 
 def embedByCard {U V : Type} [Fintype U] [Fintype V] (h : Fintype.card U≤Fintype.card V) : U ↪ V :=
   let small := Fintype.equivFin U
   let large := Fintype.equivFin V
   small.toEmbedding.trans <|
-    (Function.Embedding.ofInjective
-      (fun i : Fin (Fintype.card U) => (⟨i.val,lt_of_lt_of_le i.isLt h⟩ : Fin (Fintype.card V)))
-      (fun i j e => Fin.ext (congrArg Fin.val e))).trans large.symm.toEmbedding
+    ((⟨fun i : Fin (Fintype.card U) => (⟨i.val,lt_of_lt_of_le i.isLt h⟩ : Fin (Fintype.card V)),
+      fun i j e => Fin.ext (congrArg (fun t : Fin (Fintype.card V) => t.val) e)⟩ : Fin (Fintype.card U) ↪ Fin (Fintype.card V))).trans
+      large.symm.toEmbedding
 
 abbrev Occupied {r : ℕ} (keys : I → Fin r) := ↥((univ : Finset I).image keys)
 
@@ -67,7 +73,7 @@ def keyRelabelMass (h : Fintype.card I≤Fintype.card A) (r : ℕ) : (I → A) �
     uniformPush (fun a : (I → Fin r) × Equiv.Perm A => sourcedLabel h a.1 a.2)
 
 theorem injection_mass_total (h : Fintype.card I≤Fintype.card A) :
-    (∀ x,0≤injectionMass h x) ∧ (∑ x,injectionMass h x=1) := by
+    (∀ x,0 ≤ injectionMass h x) ∧ (∑ x,injectionMass h x=1) := by
   classical
   letI : Nonempty (Equiv.Perm A) := ⟨Equiv.refl A⟩
   exact ⟨uniform_push_nonneg _,uniform_push_total _⟩
