@@ -71,6 +71,7 @@ theorem stage_information_frontier_bound (hd : 0 < d) (s : BayesStage I A T d) (
     antitone_nat_of_succ_le fun k => frontier_risk_nonincrease _ _ hloc k s
   exact hanti (Nat.zero_le n)
 
+include h0 h1 in
 theorem actual_staged_tree_dyadic
     (hd : 0 < d) (s : BayesStage I A T d) (hm : Vs s.weight = 1) (N : ℕ) :
     let J0 := stageJ P s
