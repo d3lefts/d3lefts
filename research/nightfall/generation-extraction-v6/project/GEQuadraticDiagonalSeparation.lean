@@ -63,7 +63,13 @@ theorem diagonal_from_signed_graph_separation (M : Matrix I I ℝ) (C : ℝ) (hC
     dsimp [k]
     linarith [hBad e hke]
   have heval (v : ℝ) : l ((0,v) : E) = -k*v := by
-    have hel : ((0,v):E)=v • e := by simp [e]
+    have hel : ((0,v):E)=v • e := by
+      apply Prod.ext
+      · funext i
+        change (0:ℝ) = v*0
+        simp
+      · change v = v*1
+        simp
     rw [hel,map_smul]
     change v*l e = _
     dsimp [k]
@@ -120,9 +126,14 @@ theorem diagonal_from_signed_graph_separation (M : Matrix I I ℝ) (C : ℝ) (hC
   have ha (i : I) : 0 ≤ a i := by
     have hh := hclosed ((-ei i,0):E) (fun j => by
       change C * -(ei i j) ≤ 0
-      exact mul_nonpos_of_nonneg_of_nonpos hC (by simp [ei]))
-    change l (-((ei i,0):E)) ≤ 0 at hh
-    rw [map_neg] at hh
+      exact mul_nonpos_of_nonneg_of_nonpos hC (neg_nonpos.mpr (by
+        dsimp [ei]; split <;> norm_num)))
+    have hN : ((-ei i,0):E) = -((ei i,0):E) := by
+      apply Prod.ext
+      · rfl
+      · change (0:ℝ) = -0
+        simp
+    rw [hN,map_neg] at hh
     exact neg_nonpos.mp hh
   have hsum : ∑ i,a i=k*C := by
     have hplus := hclosed ((fun _ => 1,C):E) (fun _ => by simp)
