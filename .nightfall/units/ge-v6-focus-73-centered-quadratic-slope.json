@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-centered-quadratic-slope",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakCenteredQuadraticSlope"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.HeatBath.q_bilinear_symm",
+    "Nightfall.GEv6.HeatBath.source_quadratic_form_section_slope"
+  ]
+}
