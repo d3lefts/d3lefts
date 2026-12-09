@@ -1,0 +1,13 @@
+{
+  "id": "ge-v6-focus-72-sharp-schedule",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GELatentProjectionSharpSchedule"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.LatentProjection.stage_rates_scale",
+    "Nightfall.GEv6.LatentProjection.dyadic_rounding_overhead",
+    "Nightfall.GEv6.LatentProjection.schedule_constants_positive",
+    "Nightfall.GEv6.LatentProjection.fixed_decomposition_sharp_schedule"
+  ]
+}
