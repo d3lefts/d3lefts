@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-root-gap-quadratic-variance",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakRootGapQuadraticVariance"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.HeatBath.source_linear_second_moment",
+    "Nightfall.GEv6.HeatBath.root_gap_quadratic_variance_of_slopes"
+  ]
+}
