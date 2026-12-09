@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-73-injection-reciprocal",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakInjectionReciprocal"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.injection_atom_natDegree",
+    "Nightfall.GEv6.injection_test_reciprocal_polynomial",
+    "Nightfall.GEv6.injection_expectation_gap_of_grid"
+  ]
+}
