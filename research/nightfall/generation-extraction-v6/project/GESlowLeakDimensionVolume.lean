@@ -48,5 +48,16 @@ theorem quarter_hamming_ball_volume {X : Type} [DecidableEq X] (s : Finset X) :
     _ ≤ ((2:ℝ)^10)^N := pow_le_pow_left₀ (by positivity) (by norm_num) _
     _ = _ := (pow_mul _ _ _).symm
 
+/-- Membership presentation avoids a choice of decidability for the filter. -/
+theorem quarter_hamming_ball_volume_of_membership {X : Type} [DecidableEq X]
+    (s : Finset X) (B : Finset (Finset X))
+    (hB : ∀ t, t ∈ B ↔ t ⊆ s ∧ 4*t.card ≤ s.card) :
+    (B.card:ℝ)^12 ≤ (2:ℝ)^(10*s.card) := by
+  have he : B = s.powerset.filter (fun t : Finset X => 4*t.card≤s.card) := by
+    ext t
+    rw [hB,mem_filter,mem_powerset]
+  rw [he]
+  exact quarter_hamming_ball_volume s
+
 end
 end Nightfall.GEv6

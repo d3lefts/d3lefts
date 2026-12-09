@@ -37,7 +37,10 @@ theorem hard_bool_target_of_card_bound (G : K → X → Bool)
     _ ≤ ∑ _k : K,B.card := sum_le_sum fun k _ => hclose k
     _ = _ := by simp
   have hvol : (B.card:ℝ)^12 ≤ (2:ℝ)^(10*n) := by
-    simpa only [B,n,card_univ] using quarter_hamming_ball_volume (univ : Finset X)
+    simpa only [n,card_univ] using
+      (quarter_hamming_ball_volume_of_membership (univ : Finset X) B (by
+        intro t
+        simp [B,n]))
   have hUc : (U.card:ℝ) ≤ (Fintype.card K:ℝ)*(B.card:ℝ) := by exact_mod_cast hcard
   have hpow : (U.card:ℝ)^12 < (2:ℝ)^(12*n) := calc
     _ ≤ ((Fintype.card K:ℝ)*(B.card:ℝ))^12 := pow_le_pow_left₀ (by positivity) hUc _
