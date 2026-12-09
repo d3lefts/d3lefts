@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-513-cube-box",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEQuadraticCubeBox"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.QuadraticTransfer.zero_diagonal_update_interpolation",
+    "Nightfall.GEv6.QuadraticTransfer.zero_diagonal_cube_bound_extends"
+  ]
+}
