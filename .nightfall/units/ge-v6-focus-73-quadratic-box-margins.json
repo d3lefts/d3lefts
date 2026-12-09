@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-quadratic-box-margins",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakQuadraticBoxMargins"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.HeatBath.static_quadratic_bilinear_box",
+    "Nightfall.GEv6.HeatBath.static_matrix_centering_l1"
+  ]
+}
