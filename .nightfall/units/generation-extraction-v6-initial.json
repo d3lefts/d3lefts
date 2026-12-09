@@ -125,7 +125,14 @@
     "GEGK",
     "GEQuadraticPhysicalEffect",
     "GESlowLeakRestrictionClosure",
-    "GEQuadraticHomogeneousSign"
+    "GEQuadraticHomogeneousSign",
+    "GEQuadraticCubeDegree",
+    "GEImportedGaussianSheppard",
+    "GEImportedUnorientedAngle",
+    "GEImportedBorelOrder",
+    "GEImportedGaussianMultivariate",
+    "GEImportedGaussianReal",
+    "GEImportedArccos"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1811,6 +1818,9 @@
     "Nightfall.GEv6.restriction_wyner_certificate_minimum",
     "Nightfall.GEv6.QuadraticTransfer.homogeneous_matrix_symmetric",
     "Nightfall.GEv6.QuadraticTransfer.homogeneous_matrix_eval",
-    "Nightfall.GEv6.QuadraticTransfer.homogeneous_sign_bound"
+    "Nightfall.GEv6.QuadraticTransfer.homogeneous_sign_bound",
+    "Nightfall.GEv6.QuadraticTransfer.small_indicator_cube_quadratic",
+    "Nightfall.GEv6.QuadraticTransfer.product_degree_two_has_cube_quadratic",
+    "ProbabilityTheory.measureReal_stdGaussian_zero_mem_uIoc_eq_arccos"
   ]
 }
