@@ -11,3 +11,7 @@ The separate candidate `GESlowLeakDominatedBlockRule` binds the provable polynom
 ## L10: separate paid conditioning from the imported quadratic premise
 
 The separator note explicitly treats heterogeneous-product Q2 as an imported premise. `GESlowLeakSeparatorRule` checks the distinct first stage: read a specified finite separator, condition on the paid transcript, paste the actual positive-mass branch policies, and charge separator length plus residual depth. It does not prove the source's quantitative quadratic influence inequality or silently replace its `s+k min(m,ceil(4 C₂ B²/η))` charge by the broader block-product bound.
+
+## L6: use the corrected quantum acceptance simulation, not the old proof
+
+[Aaronson's author correction](https://scottaaronson.blog/?p=5706) identifies an error in the claimed simulation in the 2015 paper. [Bravyi–Gosset–Grier–Schaeffer, Theorem 3 and §3](https://arxiv.org/pdf/2102.06963#page=4), supply the repaired estimate in the narrower quantum acceptance-probability setting. This supports the intended quantum-query leaf, not an assertion about every bounded degree-(2T) polynomial. The source-to-Lean obligation is to instantiate the corrected finite randomized estimator, then use the `GESlowLeakRandomizedRule` candidate to obtain the fixed-source deterministic paid squared-risk policy. Do not cite a compilation of that latter bridge as a kernel check of the repaired external estimator itself.
