@@ -40,8 +40,6 @@ theorem key_relabel_expectation {I A : Type} [Fintype I] [DecidableEq I]
   simp only [keyRelabelMass,if_neg hr.ne']
   rw [uniform_push_expectation,Fintype.sum_prod_type,Fintype.card_prod,Fintype.card_fun,
     Fintype.card_fin,Nat.cast_mul,Nat.cast_pow,← Finset.sum_div]
-  rw [div_div]
-  congr 2
-  ring
+  rw [div_div, mul_comm ((r : ℝ) ^ Fintype.card I) (Fintype.card (Equiv.Perm A) : ℝ)]
 
 end Nightfall.GEv6.InjectionLaw
