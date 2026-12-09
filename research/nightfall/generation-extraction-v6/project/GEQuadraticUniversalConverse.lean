@@ -63,7 +63,8 @@ theorem bounded_quadratic_realized_one_query
     have hsign : (fun i => boolSign (x i))=z :=
       funext fun i => boolSign_realizes_each_sign (z i) (sign_disjunction_of_sq_eq_one _ (hz i))
     have he := hf x
-    rw [hsign] at he
+    have hpt (i : I) : boolSign (x i)=z i := congrFun hsign i
+    simp only [hpt] at he
     rw [hscale,← he,abs_le]
     constructor <;> linarith [(hb x).1,(hb x).2]
   have hM (z : Option I → ℝ) (hz : ∀ i,z i=1 ∨ z i = -1) : |qbilin M z z|≤1 :=
