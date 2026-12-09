@@ -27,7 +27,8 @@ theorem quadratic_static_threshold (g : I → ℝ) (M η : ℝ)
       dsimp [t]
       calc
         M / (η / M) = M * M / η := by field_simp
-        _ = M ^ 2 / η := by rw [pow_two])
+        _ = M ^ 2 / η := by rw [pow_two]
+        _ ≤ _ := le_rfl)
   have hcard : U.card ≤ ⌈M^2/η⌉₊ := by
     exact_mod_cast (hct.trans (Nat.le_ceil (M^2/η)))
   refine ⟨U,hcard,?_⟩
