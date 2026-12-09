@@ -55,7 +55,7 @@ theorem bounded_quadratic_invariant_observation_cost {n : ℕ}
     have hc := quadratic_converse_scale_range.1
     positivity
   have hl : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  have hn : 0 ≤ Real.log (n+1) := Real.log_nonneg (by linarith [Nat.cast_nonneg (R := ℝ) n])
+  have hn : 0 ≤ Real.log (n+1) := Real.log_nonneg (by linarith [Nat.cast_nonneg (α := ℝ) n])
   apply observation_minimum_from_real_budget p actualBoolWord τ (hB := by positivity)
   intro f hb hd
   exact bounded_quadratic_invariant_read_tree C p hp hp1 hi f hd hb τ hτ
@@ -72,7 +72,7 @@ theorem bounded_quadratic_uniform_observation_cost {n : ℕ} [Nonempty (Fin n)]
   dsimp only
   have hc := quadratic_converse_scale_range.1
   have hl : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  have hn : 0 ≤ Real.log (n+1) := Real.log_nonneg (by linarith [Nat.cast_nonneg (R := ℝ) n])
+  have hn : 0 ≤ Real.log (n+1) := Real.log_nonneg (by linarith [Nat.cast_nonneg (α := ℝ) n])
   apply observation_minimum_from_real_budget (fun (_ : C) => 1/(Fintype.card C:ℝ)) _ τ (hB := by positivity)
   intro f hb hd
   obtain ⟨k,r,hr,hRisk,hK⟩ := bounded_quadratic_uniform_read_tree C f hd hb τ hτ
