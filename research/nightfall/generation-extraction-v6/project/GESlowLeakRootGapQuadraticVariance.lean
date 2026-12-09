@@ -16,7 +16,8 @@ theorem source_centered_spin_mean (p : (I → Bool) → ℝ)
     (∑ x,p x*sourceCenteredSpin p x i)=0 := by
   unfold sourceCenteredSpin
   simp_rw [mul_sub]
-  rw [Finset.sum_sub_distrib,← Finset.sum_mul,hp1,one_mul] <;> rfl
+  rw [Finset.sum_sub_distrib,← Finset.sum_mul,hp1,one_mul]
+  simp [sourceMean]
 
 theorem source_linear_mean (p : (I → Bool) → ℝ)
     (hp1 : ∑ x,p x=1) (a : I → ℝ) : sourceMean p (sourceLinear p a)=0 := by
@@ -42,7 +43,7 @@ theorem source_linear_second_moment (p : (I → Bool) → ℝ)
   change sourceVariance p (sourceLinear p a) ≤ _ at hv
   unfold sourceVariance at hv
   rw [source_linear_mean p hp1 a] at hv
-  simpa only [sub_zero] using hv
+  simpa only [sourceMean,sub_zero] using hv
 
 theorem source_affine_second_moment (p : (I → Bool) → ℝ)
     (hp1 : ∑ x,p x=1) (a : I → ℝ) (d : ℝ) :
@@ -65,7 +66,7 @@ theorem root_gap_quadratic_variance_of_slopes (p : (I → Bool) → ℝ)
     (d : I → ℝ) (H : I → I → ℝ) (g : (i : I) → Frozen i → ℝ)
     (hg : ∀ i z, f (fill i z true)-f (fill i z false)=2*g i z)
     (ha : ∀ i x, g i (freeze i x) = d i + sourceLinear p (H i) x) :
-    sourceVariance p f ≤ (∑ i,(d i)^2+(∑ j,(H i j)^2)/γ)/γ := by
+    sourceVariance p f ≤ (∑ i,((d i)^2+(∑ j,(H i j)^2)/γ))/γ := by
   apply (le_div_iff₀ hγ).2
   rw [mul_comm]
   refine (hgap f).trans ?_
