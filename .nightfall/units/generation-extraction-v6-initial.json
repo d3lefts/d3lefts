@@ -138,7 +138,9 @@
     "GEQuadraticDiagonalSeparation",
     "GEQuadraticVectorDiagonal",
     "GEQuadraticCubeBox",
-    "GEQuadraticBoundedSignForm"
+    "GEQuadraticBoundedSignForm",
+    "GEQuadraticKrivineRealization",
+    "GEQuadraticUniversalConverse"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1836,6 +1838,10 @@
     "Nightfall.GEv6.QuadraticTransfer.zero_diagonal_cube_bound_extends",
     "Nightfall.GEv6.QuadraticTransfer.symmetricPart_same_form",
     "Nightfall.GEv6.QuadraticTransfer.qbilin_offDiagonal",
-    "Nightfall.GEv6.QuadraticTransfer.sign_form_bounded_bilinear_representative"
+    "Nightfall.GEv6.QuadraticTransfer.sign_form_bounded_bilinear_representative",
+    "Nightfall.GEv6.QuadraticTransfer.finite_vector_bound_from_krivine",
+    "Nightfall.GEv6.QuadraticTransfer.sign_norm_realization",
+    "Nightfall.GEv6.QuadraticTransfer.quadratic_converse_scale_range",
+    "Nightfall.GEv6.QuadraticTransfer.bounded_quadratic_realized_one_query"
   ]
 }
