@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-dimension-hard-target",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakDimensionHardTarget"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.hard_bool_target_of_card_bound"
+  ]
+}
