@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-actual-injection-comparison",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakActualInjectionComparison"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.actual_injection_iid_test_comparison"
+  ]
+}
