@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-actual-reciprocal-zero",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakActualReciprocalZero"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.actual_injection_reciprocal_zero"
+  ]
+}
