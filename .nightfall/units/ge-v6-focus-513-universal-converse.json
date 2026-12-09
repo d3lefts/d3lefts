@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-513-universal-converse",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEQuadraticUniversalConverse"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.QuadraticTransfer.quadratic_converse_scale_range",
+    "Nightfall.GEv6.QuadraticTransfer.bounded_quadratic_realized_one_query"
+  ]
+}
