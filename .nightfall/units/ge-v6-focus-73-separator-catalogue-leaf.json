@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-separator-catalogue-leaf",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakSeparatorCatalogueLeaf"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.separator_catalogue_leaf_sound",
+    "Nightfall.GEv6.restriction_wyner_with_separator_sound"
+  ]
+}
