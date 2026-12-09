@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-513-cube-degree",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEQuadraticCubeDegree"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.QuadraticTransfer.small_indicator_cube_quadratic",
+    "Nightfall.GEv6.QuadraticTransfer.product_degree_two_has_cube_quadratic"
+  ]
+}
