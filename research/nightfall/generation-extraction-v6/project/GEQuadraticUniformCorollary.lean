@@ -36,7 +36,8 @@ theorem bounded_quadratic_uniform_code {n : ℕ} [Nonempty (Fin n)]
       rw [identity_phase_matches_word y]
     rw [he]
     change (qform (fun i j => K (e i) (e j)) (fun i => (signedAmplitude w (identityPhaseSign (actualBoolWord y)) (e i) : ℂ))).re = _
-    rw [reindexed_qform e K,hBorn]
+    exact (congrArg Complex.re (reindexed_qform e K (fun j =>
+      (signedAmplitude w (identityPhaseSign (actualBoolWord y)) j : ℂ)))).trans (hBorn _)
   obtain ⟨S,G,hS,hRisk,hSame⟩ := uniform_code_one_query_stage (identityCode C) pW hp0 hp1 K' hK' η hη
   let eC := (identityCodeEquiv C).toEquiv
   have hident (x : C) : (eC x).val=includeIdentity x.val := rfl

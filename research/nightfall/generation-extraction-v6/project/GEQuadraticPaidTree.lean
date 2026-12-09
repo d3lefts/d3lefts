@@ -80,6 +80,7 @@ theorem actual_source_estimate_tree (C : Submodule (ZMod 2) (Word n))
     rw [actual_compiled_tree_eval,greedy_estimator_tree_eval]
     rfl
 
+omit [Nonempty (Fin n)] in
 /-- Reduce a read at the free identity phase without paying a coordinate. -/
 def eraseIdentityRead : ReadTree (Fin (n+1)) Bool → ReadTree (Fin n) Bool
   | .stop a => .stop a
@@ -90,16 +91,17 @@ def eraseIdentityRead : ReadTree (Fin (n+1)) Bool → ReadTree (Fin n) Bool
 theorem fits_succ {I A : Type} (r : ReadTree I A) (k : ℕ)
     (h : Fits k r) : Fits (k+1) r := by
   induction r generalizing k with
-  | stop a => trivial
+  | stop a => cases k <;> trivial
   | read i next ih =>
     cases k with
     | zero => exact False.elim h
     | succ k => exact fun b => ih b k (h b)
 
+omit [Nonempty (Fin n)] in
 theorem erase_identity_fits (r : ReadTree (Fin (n+1)) Bool) (k : ℕ)
     (h : Fits k r) : Fits k (eraseIdentityRead r) := by
   induction r generalizing k with
-  | stop a => trivial
+  | stop a => cases k <;> trivial
   | read i next ih =>
     cases k with
     | zero => exact False.elim h
@@ -111,6 +113,7 @@ theorem erase_identity_fits (r : ReadTree (Fin (n+1)) Bool) (k : ℕ)
       · intro h b
         exact ih b k (h b)
 
+omit [Nonempty (Fin n)] in
 theorem erase_identity_eval (r : ReadTree (Fin (n+1)) Bool) (y : Word n) :
     evaluateSignTree (actualBoolWord y) (eraseIdentityRead r) =
       evaluateSignTree (actualBoolWord (includeIdentity y)) r := by

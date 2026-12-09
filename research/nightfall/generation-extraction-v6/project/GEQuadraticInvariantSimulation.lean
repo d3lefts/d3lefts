@@ -18,7 +18,7 @@ theorem reindexed_qform (e : J ≃ I) (K : I → I → ℂ) (z : I → ℂ) :
       apply Finset.sum_congr rfl
       intro j _
       exact Equiv.sum_comp e (fun k => star (z (e j)) * K (e j) k * z k)
-    _ = _ := Equiv.sum_comp e _
+    _ = _ := Equiv.sum_comp e (fun i => ∑ k, star (z i) * K i k * z k)
 
 theorem reindexed_isEffect (e : J ≃ I) (K : I → I → ℂ) (hK : IsEffect K) :
     IsEffect (fun i j => K (e i) (e j)) where
@@ -102,7 +102,8 @@ theorem bounded_quadratic_invariant_simulation {n : ℕ} [Nonempty (Fin n)]
       rw [identity_phase_matches_word y]
     rw [hsign]
     change (qform (fun i j => K (e i) (e j)) (fun i => (signedAmplitude w (identityPhaseSign (actualBoolWord y)) (e i) : ℂ))).re = _
-    rw [reindexed_qform e K,hBorn]
+    exact (congrArg Complex.re (reindexed_qform e K (fun j =>
+      (signedAmplitude w (identityPhaseSign (actualBoolWord y)) j : ℂ)))).trans (hBorn _)
   obtain ⟨S,k,hrisk,hcount⟩ := invariant_source_simulator_paid C p hp hp1 hi pW hw0 hw1' K' hK' η hη
   let G := fun y => actualSourceEstimate (identityCode C) S pW K' (identityLaw p) k (includeIdentity y)
   let R := paidInvariantReadSet C S p k

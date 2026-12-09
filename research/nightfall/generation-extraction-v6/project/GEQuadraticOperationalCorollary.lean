@@ -61,7 +61,8 @@ theorem bounded_quadratic_invariant_read_tree {n : ℕ}
     simp only [heq]
     change (qform (fun i j => K (e i) (e j))
         (fun i => (signedAmplitude w (identityPhaseSign (actualBoolWord y)) (e i) : ℂ))).re = _
-    rw [reindexed_qform e K,hBorn]
+    exact (congrArg Complex.re (reindexed_qform e K (fun j =>
+      (signedAmplitude w (identityPhaseSign (actualBoolWord y)) j : ℂ)))).trans (hBorn _)
   have hp' : ∀ y,0 ≤ identityLaw p y := slice_nonneg includeIdentity p hp
   have hp1' : ∑ y,identityLaw p y=1 := by
     have h := Extraction.sum_sliceMass_mul (includeIdentity (n := n)) p (fun _ => (1 : ℝ))
