@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-73-actual-injection-law",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakActualInjectionLaw"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.sourced_label_eq_iff",
+    "Nightfall.GEv6.InjectionLaw.injection_mass_total",
+    "Nightfall.GEv6.InjectionLaw.key_relabel_mass_total"
+  ]
+}
