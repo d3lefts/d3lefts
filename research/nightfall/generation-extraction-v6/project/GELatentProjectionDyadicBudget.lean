@@ -13,20 +13,20 @@ def dyadicInformation (d : ℕ) (J0 : ℝ) (j : ℕ) : ℝ :=
 
 theorem stage_radius_succ (j : ℕ) : stageRadius (j+1) = stageRadius j/2 := by
   unfold stageRadius
-  rw [pow_succ,div_div]
+  rw [pow_succ,← div_div]
 
 theorem dyadic_energy_succ (d j : ℕ) (hd : 0 < d) :
     dyadicEnergy d (j+1) = dyadicEnergy d j * (2:ℝ)^((3:ℝ)/2) := by
   unfold dyadicEnergy
   rw [stage_radius_succ]
   have h : stageRadius j / 2 / 4 = (stageRadius j / 4)/2 := by ring
+  have hr := stage_radius_positive j
   rw [h, Real.div_rpow (by positivity : 0 ≤ stageRadius j/4) (by norm_num : 0 ≤ (2:ℝ))]
   have hpow : (2:ℝ)^((5:ℝ)/2) = 2*(2:ℝ)^((3:ℝ)/2) := by
     calc
       _ = (2:ℝ)^(1+(3:ℝ)/2) := by norm_num
       _ = _ := by rw [Real.rpow_add (by norm_num : 0 < (2:ℝ)),Real.rpow_one]
   rw [hpow]
-  have hr := stage_radius_positive j
   have hea := stage_energy_rate_positive hd
   have hq : 0 < (stageRadius j/4)^((5:ℝ)/2) := by positivity
   have ht : 0 < (2:ℝ)^((3:ℝ)/2) := by positivity
@@ -62,7 +62,8 @@ theorem dyadic_depth_budget (d N : ℕ) (hd : 0 < d) (J0 : ℝ) (hJ : 0 ≤ J0) 
   have hi (j : ℕ) : dyadicInformation d J0 j = dyadicInformation d J0 0*(8:ℝ)^j := by
     induction j with
     | zero => simp
-    | succ j ih => rw [dyadic_information_succ d j hd J0,ih,pow_succ]
+    | succ j ih => rw [dyadic_information_succ d j hd J0,ih,pow_succ]; ring
+  have hr0 := stage_radius_positive 0
   have hE0 : 0 ≤ dyadicEnergy d 0 := by
     unfold dyadicEnergy
     exact div_nonneg (mul_nonneg (by positivity) (stage_radius_positive 0).le)
