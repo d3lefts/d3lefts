@@ -26,7 +26,6 @@ theorem hyperplaneSide_ne_iff (v : V → F) (r : F) (i j : V) :
   by_cases hi : 0 ≤ ⟪v i, r⟫ <;> by_cases hj : 0 ≤ ⟪v j, r⟫ <;>
     simp [hi, hj, not_lt_of_ge, lt_of_not_ge]
 
-omit [InnerProductSpace ℝ F] in
 variable [MeasurableSpace F] [BorelSpace F]
 
 /-- The hyperplane side `hyperplaneSide v r i` is a measurable function of `r`. -/
