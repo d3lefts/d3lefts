@@ -2,15 +2,15 @@ import Mathlib
 
 namespace Nightfall.GEv6.InjectionLaw
 
-def gridPerturbation (D i j : ℝ) : ℝ := 2*i^2*j^2/(D^3*|i^2-j^2|)
+def gridPerturbation (D i j : ℝ) : ℝ := 2*i^2*j^2/(D^3*|i ^ 2 - j ^ 2|)
 
 theorem grid_perturbation_le_harmonic (D i j : ℝ)
     (hD : 0<D) (hi : 0<i) (hj : 0<j) (hij : i≠j) (hjd : j≤D) :
-    gridPerturbation D i j ≤ (2*i^2/(D*(i+D)))/|i-j| := by
-  have hgap : 0<|i-j| := abs_pos.mpr (sub_ne_zero.mpr hij)
+    gridPerturbation D i j ≤ (2*i^2/(D*(i+D)))/|i - j| := by
+  have hgap : 0<|i - j| := abs_pos.mpr (sub_ne_zero.mpr hij)
   have hs : 0<i+j := add_pos hi hj
   have ht : 0<i+D := add_pos hi hD
-  have hsquare : |i^2-j^2|=|i-j|*(i+j) := by
+  have hsquare : |i ^ 2 - j ^ 2|=|i - j|*(i+j) := by
     rw [show i^2-j^2=(i-j)*(i+j) by ring,abs_mul,abs_of_pos hs]
   have hfac : j^2*(i+D)≤D^2*(i+j) := by
     have h := mul_nonneg (sub_nonneg.mpr hjd)
@@ -18,12 +18,12 @@ theorem grid_perturbation_le_harmonic (D i j : ℝ)
     nlinarith only [h]
   have hbase : j^2/(i+j)≤D^2/(i+D) :=
     (div_le_div_iff₀ hs ht).2 hfac
-  have h := mul_le_mul_of_nonneg_left hbase (show 0≤2*i^2/(D^3*|i-j|) by positivity)
+  have h := mul_le_mul_of_nonneg_left hbase (show 0≤2*i^2/(D^3*|i - j|) by positivity)
   unfold gridPerturbation
   rw [hsquare]
   calc
-    _ = (2*i^2/(D^3*|i-j|))*(j^2/(i+j)) := by field_simp <;> ring
-    _ ≤ (2*i^2/(D^3*|i-j|))*(D^2/(i+D)) := h
+    _ = (2*i^2/(D^3*|i - j|))*(j^2/(i+j)) := by field_simp <;> ring
+    _ ≤ (2*i^2/(D^3*|i - j|))*(D^2/(i+D)) := h
     _ = _ := by field_simp <;> ring
 
 /-- Nearest integer indices still leave at least 1/D of every
