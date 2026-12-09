@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-73-composed-catalogue",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakComposedCatalogue"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.resolved_rule_observation_cost",
+    "Nightfall.GEv6.literal_information_rate_sound",
+    "Nightfall.GEv6.slow_leak_with_literal_catalogue_rules"
+  ]
+}
