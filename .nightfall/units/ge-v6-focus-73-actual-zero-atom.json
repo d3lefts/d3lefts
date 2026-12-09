@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-actual-zero-atom",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakActualZeroAtom"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.actual_zero_injection_atom"
+  ]
+}
