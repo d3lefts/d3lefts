@@ -50,7 +50,7 @@ theorem actual_key_reciprocal_moment (h : Fintype.card I ≤ Fintype.card A)
   have hr' : (r : ℝ) ≠ 0 := by exact_mod_cast hr.ne'
   by_cases hS : S = ∅
   · subst S
-    simp only [injectionAtomPoly,if_pos rfl,Polynomial.eval_one,expectation,indMono,
+    simp only [injectionAtomPoly,if_true,Polynomial.eval_one,expectation,indMono,
       Finset.prod_empty,mul_one]
     exact (key_relabel_mass_total h r).2.symm
   unfold expectation
