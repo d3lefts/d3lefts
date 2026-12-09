@@ -1,4 +1,4 @@
-import Mathlib.LinearAlgebra.Lagrange
+import Mathlib
 
 namespace Nightfall.GEv6.InjectionLaw
 open Finset Polynomial
