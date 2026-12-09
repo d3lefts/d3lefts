@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-lagrange-difference-bound",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakLagrangeDifferenceBound"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.lagrange_difference_bound"
+  ]
+}
