@@ -1,0 +1,13 @@
+{
+  "id": "ge-v6-focus-73-representation-rule",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakRepresentationRule"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.resolved_rule_observation_cost",
+    "Nightfall.GEv6.substituteRecovery_fits",
+    "Nightfall.GEv6.substituteRecovery_eval",
+    "Nightfall.GEv6.representation_rule_observation_cost"
+  ]
+}
