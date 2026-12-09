@@ -59,7 +59,7 @@ theorem permuted_embedding_mass_eq (a b c : T ↪ A) :
   unfold uniformPush
   congr 1
   refine Fintype.sum_equiv (postcomposePermutation τ) _ _ (fun π => ?_)
-  rw [he π]
+  exact if_congr (he π) (fun _ => rfl) (fun _ => rfl)
 
 /-- The image of any fixed ordered distinct inputs under a uniform
 permutation is uniform over all ordered distinct labels. -/
