@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-atomwise-shadow",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakAtomwiseShadow"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.equal_cylinder_marginals_give_local_moments",
+    "Nightfall.GEv6.exact_shadow_from_cylinder_marginals"
+  ]
+}
