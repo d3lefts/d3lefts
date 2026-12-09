@@ -18,7 +18,7 @@ theorem separator_product_variance_le_energy
     (p : I → A → ℝ) (hp0 : ∀ i a, 0 ≤ p i a) (hp1 : ∀ i, ∑ a, p i a = 1)
     (g : (I → A) → ℝ) : pvar p g ≤ Itot p g := by
   classical
-  let E : Finset I → ℝ := fun S => ∑ x : I → A, originalMass p x * (esComp p S g x)^2
+  let E : Finset I → ℝ := fun S => ∑ x : I → A, originalMass p x * (Nightfall.Observability.ActualSourceANOVA.esComp p S g x)^2
   have hE0 : ∀ S, 0 ≤ E S := by
     intro S
     exact Finset.sum_nonneg fun x _ => mul_nonneg
