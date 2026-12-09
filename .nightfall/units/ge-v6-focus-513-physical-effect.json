@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-513-physical-effect",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEQuadraticPhysicalEffect"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.QuadraticTransfer.complexify_qform_re",
+    "Nightfall.GEv6.QuadraticTransfer.real_query_effect_is_physical",
+    "Nightfall.GEv6.QuadraticTransfer.real_query_actual_acceptance"
+  ]
+}
