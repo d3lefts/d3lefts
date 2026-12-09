@@ -132,7 +132,12 @@
     "GEImportedBorelOrder",
     "GEImportedGaussianMultivariate",
     "GEImportedGaussianReal",
-    "GEImportedArccos"
+    "GEImportedArccos",
+    "GEImportedFiniteGrothendieck",
+    "GEImportedGaussianHyperplane",
+    "GEQuadraticDiagonalSeparation",
+    "GEQuadraticVectorDiagonal",
+    "GEQuadraticCubeBox"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1821,6 +1826,12 @@
     "Nightfall.GEv6.QuadraticTransfer.homogeneous_sign_bound",
     "Nightfall.GEv6.QuadraticTransfer.small_indicator_cube_quadratic",
     "Nightfall.GEv6.QuadraticTransfer.product_degree_two_has_cube_quadratic",
-    "ProbabilityTheory.measureReal_stdGaussian_zero_mem_uIoc_eq_arccos"
+    "ProbabilityTheory.measureReal_stdGaussian_zero_mem_uIoc_eq_arccos",
+    "PaperLib.Matrix.finite_vector_grothendieck",
+    "PaperLib.Matrix.krivineConst_pos",
+    "PaperLib.Matrix.krivineConst_lt_two",
+    "Nightfall.GEv6.QuadraticTransfer.vector_bound_yields_diagonal",
+    "Nightfall.GEv6.QuadraticTransfer.zero_diagonal_update_interpolation",
+    "Nightfall.GEv6.QuadraticTransfer.zero_diagonal_cube_bound_extends"
   ]
 }
