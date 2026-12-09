@@ -20,7 +20,7 @@ theorem separator_q2_original_product_premise
       ((10+2*Real.sqrt 2)^2*(1+Real.sqrt 3)^2)*B^2*M := by
   have hES : Nightfall.Observability.ActualSourceANOVA.ESDegreeLE p f 2 :=
     esDegree_of_prodDegree p f 2 hdegree
-  have hcap (i : I) : Nightfall.Observability.ActualSourceVarianceEnergy.sourceInfluence p f i ≤ M := by
+  have hcap (i : I) : Nightfall.Observability.ActualSourceInfluenceEnergy.sourceInfluence p f i ≤ M := by
     rw [← route1_influence_eq_q2_source p hp1 f i]
     exact hI i
   have hq := Nightfall.Observability.ActualSourceQ223802Terminal.actual_source_q2_23802_unconditional
