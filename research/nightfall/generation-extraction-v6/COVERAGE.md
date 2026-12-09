@@ -683,3 +683,10 @@ The seed-only projection preserves degree and contracts square differences. Exac
 - §7.3: the [literal Lemma I profile](https://github.com/d3lefts/d3lefts/actions/runs/48219596597/artifacts/16246038583) now bounds each paid level of the actual tree, including paths that stopped, and certifies soundness of each canonical witness. The full cited rule catalogue remains separate.
 
 - §7.3: [paid restriction](https://github.com/d3lefts/d3lefts/actions/runs/48227091180/artifacts/16249288315) accounts for the actual answer law and allows zero-probability branches to stop. The [canonical lower catalogue receipt](https://github.com/d3lefts/d3lefts/actions/runs/48227200541/artifacts/16249921395) binds Lemma I to actual observation cost and proves existence of the greatest admitted lower bound when the imported entries are sound. This is not the full rule catalogue.
+
+### §7.2 exact manuscript sign-off (40 of 42)
+
+[Fresh section-wide kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48233974307/artifacts/16251483850), source `993f3d24dd9e116be87a1cc42163e06bb1ddf03a`, SHA-256 `f13e6f0c198e9930627e46f44a5383ee2aadc17ea36a784b247be8a7608089cb`, checks all 29 endpoints for clauses (a)–(g) of `thm:onepot`. It covers the general finite-law posterior drift, literal transcript and zero-error endpoints, all-tolerance fixed-decomposition rates, and optimized component formula. §§5.13 and 7.3 remain open; no whole-manuscript receipt yet.
+
+- §5.13: [the actual complex phase-query effect and its exact Born acceptance](https://github.com/d3lefts/d3lefts/actions/runs/48234552143/artifacts/16251961817) are integrated. The universal analytic existence theorem remains open.
+- §7.3: [the paid R0/L1 certificate-tree closure](https://github.com/d3lefts/d3lefts/actions/runs/48234205239/artifacts/16252429315) is sound for precisely the actual restriction and Wyner rules, with an explicit interface for other cited rules. It does not yet certify the complete printed catalogue.

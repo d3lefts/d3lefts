@@ -119,7 +119,12 @@
     "GELatentProjectionSharpSchedule",
     "GESlowLeakProfileSound",
     "GESlowLeakRestrictionRule",
-    "GESlowLeakLowerCatalogue"
+    "GESlowLeakLowerCatalogue",
+    "GEInfoChain",
+    "GEWyner",
+    "GEGK",
+    "GEQuadraticPhysicalEffect",
+    "GESlowLeakRestrictionClosure"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1793,6 +1798,15 @@
     "Nightfall.GEv6.canonical_information_witness_sound",
     "Nightfall.GEv6.restriction_rule_observation_cost",
     "Nightfall.GEv6.canonical_witness_le_observation_cost",
-    "Nightfall.GEv6.canonical_lower_catalogue_has_greatest"
+    "Nightfall.GEv6.canonical_lower_catalogue_has_greatest",
+    "Nightfall.GEv6.next_read_nonnegative_drift",
+    "Nightfall.Route1Polylog.good_exists_wyner",
+    "Nightfall.Route1Polylog.wexpected",
+    "Nightfall.Route1Polylog.route1_wyner_CI",
+    "Nightfall.GEv6.QuadraticTransfer.complexify_qform_re",
+    "Nightfall.GEv6.QuadraticTransfer.real_query_effect_is_physical",
+    "Nightfall.GEv6.QuadraticTransfer.real_query_actual_acceptance",
+    "Nightfall.GEv6.restriction_wyner_certificate_sound",
+    "Nightfall.GEv6.restriction_wyner_certificate_minimum"
   ]
 }
