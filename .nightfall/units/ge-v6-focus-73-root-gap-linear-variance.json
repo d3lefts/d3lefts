@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-root-gap-linear-variance",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakRootGapLinearVariance"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.HeatBath.native_influence_le_section_slope",
+    "Nightfall.GEv6.HeatBath.root_gap_linear_variance"
+  ]
+}
