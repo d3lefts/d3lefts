@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-513-sign-norm-realization",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEQuadraticKrivineRealization"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.QuadraticTransfer.finite_vector_bound_from_krivine",
+    "Nightfall.GEv6.QuadraticTransfer.sign_norm_realization"
+  ]
+}
