@@ -10,7 +10,16 @@ noncomputable section
 theorem dyadic_tolerance_bracket (τ : ℝ) (hτ : 0 < τ) (hτ4 : τ < 1/4) :
     ∃ N, stageRadius (N+1) ≤ τ ∧ τ < stageRadius N := by
   classical
-  obtain ⟨m,hm⟩ := exists_pow_gt (1/(4*τ)) (show (1:ℝ)<2 by norm_num)
+  have hpow (n : ℕ) : (n:ℝ)+1 ≤ (2:ℝ)^n := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [Nat.cast_succ,pow_succ]
+      have hn : (0:ℝ) ≤ n := by positivity
+      linarith
+  obtain ⟨m,hm'⟩ := exists_nat_gt (1/(4*τ))
+  have hm : 1/(4*τ) < (2:ℝ)^m :=
+    hm'.trans_le ((le_add_of_nonneg_right (by norm_num : (0:ℝ)≤1)).trans (hpow m))
   have hex : ∃ n, stageRadius n ≤ τ := by
     refine ⟨m,?_⟩
     unfold stageRadius
@@ -104,7 +113,7 @@ theorem original_tree_tolerance {I A : Type} [Fintype I] [DecidableEq I]
     simpa using ha.le
   refine ⟨N,stagedDepth d J (N+1),t,hN,hN',hq,hr.trans hN,?_⟩
   refine (dyadic_depth_budget d N hd J hJ0).trans ?_
-  exact add_le_add (add_le_add_left (div_le_div_of_nonneg_right
+  exact add_le_add (add_le_add_right (div_le_div_of_nonneg_right
     (dyadic_energy_tolerance d N hd τ hτ hN'.le) hden) _)
     (div_le_div_of_nonneg_right (dyadic_info_tolerance d N hd J τ hJ0 hτ hN'.le) (by norm_num))
 

@@ -49,7 +49,7 @@ theorem fixed_decomposition_tolerance
     refine ⟨N,hN,hN',?_⟩
     refine (dyadic_depth_budget d N hd _ hJ0).trans ?_
     rw [← hJ]
-    exact add_le_add (add_le_add_left (div_le_div_of_nonneg_right
+    exact add_le_add (add_le_add_right (div_le_div_of_nonneg_right
       (dyadic_energy_tolerance d N hd τ hτ hN'.le) hden) _)
       (div_le_div_of_nonneg_right (dyadic_info_tolerance d N hd _ τ hJ0 hτ hN'.le) (by norm_num))
 
