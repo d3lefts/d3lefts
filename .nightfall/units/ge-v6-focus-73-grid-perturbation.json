@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-grid-perturbation",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakGridPerturbation"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.grid_perturbation_le_harmonic",
+    "Nightfall.GEv6.InjectionLaw.grid_perturbation_le_one_sub_inv"
+  ]
+}
