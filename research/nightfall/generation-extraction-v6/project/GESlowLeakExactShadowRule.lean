@@ -56,18 +56,17 @@ theorem local_moment_read_tree (p q : (I → A) → ℝ) (K : ℕ)
         (card_union_le _ _).trans (by simp)
       exact ih (next a) (S ∪ {i}) (G a) (hr a) (by omega) (dependsOn_mul hg hi)
 
-theorem exact_shadow_observation_rule (p q : (I → A) → ℝ) (d n : ℕ) (τ : ℝ)
+/-- Moment agreement transfers the loss of the actual paid tree, including
+signed reference weights and repeated reads. -/
+theorem exact_shadow_tree_mse (p q : (I → A) → ℝ) (d n : ℕ)
     (hm : LocalMomentAgreement p q (max (2*d) (d+n)))
-    (hq : ObservationCostAt q d τ n) :
-    ObservationCostAt p d τ n := by
+    (f : (I → A) → ℝ) (hd : HasProdDegreeLE f d)
+    (r : ReadTree I A) (hr : Fits n r) :
+    (∑ x,p x*(f x-evalRead (fun i y => y i) x r)^2) =
+      ∑ x,q x*(f x-evalRead (fun i y => y i) x r)^2 := by
   classical
-  intro f hb hd
-  obtain ⟨r,hr,herr⟩ := hq f hb hd
-  refine ⟨r,hr,?_⟩
-  rw [treeLoss_eq_original_mse] at herr ⊢
   let t := fun x : I → A => evalRead (fun i x => x i) x r
-  change expectation p (fun x => (f x-t x)^2) ≤ τ
-  change expectation q (fun x => (f x-t x)^2) ≤ τ at herr
+  change expectation p (fun x => (f x-t x)^2) = expectation q (fun x => (f x-t x)^2)
   rcases hd with ⟨a,ha,hf⟩
   let g := fun k : Finset I × (I → A) => fun x => a k.1 k.2 * indMono k.1 k.2 x
   let U := (univ : Finset (Finset I × (I → A)))
@@ -108,7 +107,16 @@ theorem exact_shadow_observation_rule (p q : (I → A) → ℝ) (d n : ℕ) (τ 
     simpa using (local_moment_read_tree p q _ hm r (fun y => y^2) n ∅
       (fun _ => 1) hr (by simp) (fun _ _ _ => rfl))
   rw [expectation_sub_sq, hff,hft,htt,← expectation_sub_sq]
-  exact herr
+
+theorem exact_shadow_observation_rule (p q : (I → A) → ℝ) (d n : ℕ) (τ : ℝ)
+    (hm : LocalMomentAgreement p q (max (2*d) (d+n)))
+    (hq : ObservationCostAt q d τ n) :
+    ObservationCostAt p d τ n := by
+  intro f hb hd
+  obtain ⟨r,hr,herr⟩ := hq f hb hd
+  refine ⟨r,hr,?_⟩
+  rw [treeLoss_eq_original_mse,exact_shadow_tree_mse p q d n hm f hd r hr]
+  simpa only [treeLoss_eq_original_mse] using herr
 
 end
 end Nightfall.GEv6
