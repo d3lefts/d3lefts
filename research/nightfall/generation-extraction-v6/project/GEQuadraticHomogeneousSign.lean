@@ -29,7 +29,7 @@ theorem homogeneous_matrix_eval
   rw [Finset.mul_sum]
   have hlin (i : I) :
       a i/2*x none*x (some i) + a i/2*x (some i)*x none = x none*(a i*x (some i)) := by ring
-  have h := Finset.sum_congr (s := (univ : Finset I)) rfl (fun i _ => hlin i)
+  have h := Finset.sum_congr (s₁ := (univ : Finset I)) rfl (fun i _ => hlin i)
   rw [Finset.sum_add_distrib] at h
   linarith
 
