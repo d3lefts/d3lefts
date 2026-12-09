@@ -72,14 +72,15 @@ theorem dimension_rule_excludes_observation_depth
     have hm := (mem_filter.mp hy).2
     change packedDimensionEval obs y k t ≠ u y at hm
     rw [ht y,hEval y] at hm
+    change decide ((1/2:ℝ) ≤ g y) ≠ u y at hm
     by_cases hgy : (1/2:ℝ) ≤ g y
     · have hu0 : u y=false := by
-        have ht' : true ≠ u y := by simpa [hgy] using hm
+        have ht' : true ≠ u y := by simpa only [hgy, decide_true] using hm
         cases h : u y <;> simp_all
       simp only [dimensionBoolReal,hu0,Bool.false_eq_true,if_false,zero_sub,neg_sq]
       nlinarith [mul_nonneg (sub_nonneg.mpr hgy) (show 0≤g y+1/2 by linarith)]
     · have hu1 : u y=true := by
-        have ht' : false ≠ u y := by simpa [hgy] using hm
+        have ht' : false ≠ u y := by simpa only [hgy, decide_false] using hm
         cases h : u y <;> simp_all
       simp only [dimensionBoolReal,hu1,if_true]
       nlinarith [mul_nonneg (show 0≤1/2-g y by linarith)
