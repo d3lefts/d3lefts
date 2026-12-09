@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-spectral-observation",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakSpectralShadowObservation"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.projected_density_moment_agreement",
+    "Nightfall.GEv6.projected_density_observation_rule"
+  ]
+}
