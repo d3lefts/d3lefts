@@ -44,11 +44,11 @@ private theorem product_schedule_or_full {X : Type} [Fintype X] [DecidableEq X] 
     (p : J → X → ℝ) (hp0 : ∀ j a,0≤p j a) (hp1 : ∀ j,∑ a,p j a=1)
     (f : (J → X) → ℝ) (B η : ℝ) (hB : 0<B) (hη : 0<η)
     (hf : ∀ x,|f x|≤B) (hd : HasProdDegreeLE f 2) :
-    ∃ t : DTree J X, (∀ x,t.queries x≤min (Fintype.card J)
+    ∃ t : DTree J X, (∀ x,t.queries x ≤ min (Fintype.card J)
       ⌈(4*((10+2*Real.sqrt 2)^2*(1+Real.sqrt 3)^2)*B^2)/η⌉₊) ∧
       (∑ x,prodMass p x*(f x-t.eval x)^2)≤η := by
   let q := ⌈(4*((10+2*Real.sqrt 2)^2*(1+Real.sqrt 3)^2)*B^2)/η⌉₊
-  change ∃ t : DTree J X, (∀ x,t.queries x≤min (Fintype.card J) q) ∧
+  change ∃ t : DTree J X, (∀ x,t.queries x ≤ min (Fintype.card J) q) ∧
     (∑ x,prodMass p x*(f x-t.eval x)^2)≤η
   by_cases h : Fintype.card J≤q
   · let E := Fintype.equivFin J
