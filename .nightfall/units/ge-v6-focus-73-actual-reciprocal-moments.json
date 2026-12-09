@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-actual-reciprocal-moments",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakActualReciprocalMoments"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.actual_key_reciprocal_moment"
+  ]
+}
