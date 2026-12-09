@@ -21,29 +21,29 @@ theorem restriction_rule_observation_cost
   let mass := sliceMass (obs i) p
   have hm (a : A) : 0 ≤ mass a := slice_nonneg (obs i) p hp a
   have hex (a : A) : ∃ r : ReadTree I A, Fits k r ∧
-      treeLoss obs f (restrictMass (obs i) p a) r ≤ mass a * δ a := by
+      treeLoss obs f (restrictMass obs p i a) r ≤ mass a * δ a := by
     by_cases hpos : 0 < mass a
     · obtain ⟨r,hr,hl⟩ := hchild a hpos f hf hg
       refine ⟨r,hr,?_⟩
-      have hscale : treeLoss obs f (restrictMass (obs i) p a) r =
+      have hscale : treeLoss obs f (restrictMass obs p i a) r =
         mass a * treeLoss obs f (conditionalMass (obs i) p a) r := by
         rw [treeLoss_eq_original_mse,treeLoss_eq_original_mse,Finset.mul_sum]
         apply Finset.sum_congr rfl
         intro x _
-        change restrictMass (obs i) p a x * (f x-evalRead obs x r)^2 =
+        change restrictMass obs p i a x * (f x-evalRead obs x r)^2 =
           mass a * (conditionalMass (obs i) p a x*(f x-evalRead obs x r)^2)
         unfold conditionalMass
-        change _ = mass a * ((restrictMass (obs i) p a x / mass a) * _)
+        change _ = mass a * ((restrictMass obs p i a x / mass a) * _)
         field_simp [hpos.ne']
         <;> ring
       rw [hscale]
       exact mul_le_mul_of_nonneg_left hl (hm a)
     · have hz : mass a = 0 := le_antisymm (le_of_not_gt hpos) (hm a)
-      have hz' : ∑ x,restrictMass (obs i) p a x = 0 := hz
-      have hr0 (x : I → A) : 0 ≤ restrictMass (obs i) p a x := by
+      have hz' : ∑ x,restrictMass obs p i a x = 0 := hz
+      have hr0 (x : I → A) : 0 ≤ restrictMass obs p i a x := by
         unfold restrictMass
         split <;> simp [hp]
-      have he (x : I → A) : restrictMass (obs i) p a x = 0 :=
+      have he (x : I → A) : restrictMass obs p i a x = 0 :=
         (Finset.sum_eq_zero_iff_of_nonneg (fun x _ => hr0 x)).mp hz' x (mem_univ x)
       refine ⟨.stop 0,?_ ,?_⟩
       · cases k <;> trivial
