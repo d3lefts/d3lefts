@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-73-heatbath-source",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakHeatBathSource"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.HeatBath.heatbath_score_orthogonal",
+    "Nightfall.GEv6.HeatBath.heatbath_spin_score_cross",
+    "Nightfall.GEv6.HeatBath.heatbath_native_influence_of_gradient"
+  ]
+}
