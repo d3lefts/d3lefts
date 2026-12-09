@@ -5,7 +5,7 @@ namespace Nightfall.GEv6
 open Finset Nightfall.Route1AccessCoupling Nightfall.ProductSpace.Transfer
 open Nightfall.ProductSpace.RowBound Nightfall.ProductSpace.Simulation Nightfall.ProductSpace.Influence
 noncomputable section
-variable {I A : Type} [Fintype I] [Fintype A] [DecidableEq I] [DecidableEq A]
+variable {I A : Type} [Fintype I] [Fintype A] [DecidableEq I] [DecidableEq A] [Nonempty A]
 
 /-- L8 admits arbitrary finite correlated noise. The mismatch budget is the
 reference average of a conditional per-coordinate cap, not a uniform cap. -/
@@ -53,7 +53,7 @@ theorem access_coupling_observation_rule (p q : (I → A) → ℝ)
         apply Finset.sum_congr rfl
         intro y _
         ring
-      _ ≤ _ := add_le_add_right htail _)
+      _ ≤ _ := add_le_add htail le_rfl)
   refine ⟨generalBoundedClip n t,general_bounded_clip_fits n t,?_⟩
   rw [treeLoss_eq_original_mse]
   simp_rw [fun x => general_bounded_clip_eval t x n (ht x)]
