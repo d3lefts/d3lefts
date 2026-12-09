@@ -90,7 +90,7 @@ theorem root_gap_static_quadratic_observation
     let x : I → Bool := fun i => decide (z i=1)
     have hx : (fun i => boolSign (x i)) = z := by
       funext i
-      rcases hz i with h|h <;> simp [x,boolSign,h]
+      rcases hz i with h|h <;> norm_num [x,boolSign,h]
     have hh := hf x
     rw [hx] at hh
     change f x=staticBoxQuad c a H z at hh
@@ -126,7 +126,8 @@ theorem root_gap_static_quadratic_observation
     have hh := kept_quadratic_remainder U C A H (y x)
     unfold halfQuadratic
     rw [hh]
-    simp only [sourceQuadraticForm,zero_add,q_bilinear_eq_box,qInner] <;> rfl
+    change _ = (∑ i,L i*y x i)+qBilinear D (y x) (y x)/2
+    rw [q_bilinear_eq_box (D : Matrix I I ℝ) (y x) (y x)]
   let row (i : I) (z : Frozen i) := L i+qInner (D i) (y (fill i z false))
   have ht (i : I) (z : Frozen i) : r (fill i z true)-r (fill i z false)=2*row i z := by
     rw [hr (fill i z true),hr (fill i z false)]
@@ -149,10 +150,10 @@ theorem root_gap_static_quadratic_observation
     have hs : (rowSquareNorm H i)^2=∑ j,(H i j)^2 :=
       Real.sq_sqrt (sum_nonneg fun j _ => sq_nonneg (H i j))
     rw [← hs]
-    have hm := mul_nonneg (abs_nonneg (A i)) (Real.sqrt_nonneg (∑ j,(H i j)^2))
+    have hm : 0 ≤ |A i| * rowSquareNorm H i :=
+      mul_nonneg (abs_nonneg (A i)) (Real.sqrt_nonneg _)
     change (A i)^2+(rowSquareNorm H i)^2 ≤ (|A i|+rowSquareNorm H i)^2
     rw [← sq_abs (A i)]
-    change 0 ≤ |A i|*rowSquareNorm H i at hm
     nlinarith [hm]
   have hR : sourceVariance p r≤η := by
     refine quadratic_static_energy_budget _ (∑ i,(L i)^2) (∑ i,∑ j,(D i j)^2) U1 U2 γ η
