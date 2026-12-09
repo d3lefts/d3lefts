@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-513-diagonal-separation",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEQuadraticDiagonalSeparation"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.QuadraticTransfer.strict_diagonal_violation_open",
+    "Nightfall.GEv6.QuadraticTransfer.strict_diagonal_violation_convex",
+    "Nightfall.GEv6.QuadraticTransfer.diagonal_from_signed_graph_separation"
+  ]
+}
