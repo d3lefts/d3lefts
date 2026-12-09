@@ -35,7 +35,7 @@ theorem fixed_decomposition_tolerance
       simpa [stagedDepth] using hq x
     have hr' : Ex P w (fun x => (f x-t.eval x)^2) ≤ 1/4 := by
       simpa [stageRadius,s] using hr
-    exact ⟨0,t,hq',hr'.trans hτ4,by simp [hτ4]⟩
+    exact ⟨0,t,hq',hr'.trans hτ4,by rw [if_pos hτ4]⟩
   · obtain ⟨N,hN,hN'⟩ := dyadic_tolerance_bracket τ hτ (lt_of_not_ge hτ4)
     obtain ⟨t,hq,hr⟩ := actual_staged_tree_dyadic P h0 h1 hd s hm (N+1)
     have hJ0 : 0 ≤ stageJ P s := stage_info_nonneg P h0 h1 s
