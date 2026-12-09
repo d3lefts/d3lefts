@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-separator-greedy-step",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakSeparatorGreedyStep"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.separator_product_variance_le_energy",
+    "Nightfall.GEv6.separator_quadratic_product_greedy_step"
+  ]
+}
