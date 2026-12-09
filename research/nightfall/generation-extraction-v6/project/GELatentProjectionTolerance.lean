@@ -39,7 +39,9 @@ theorem dyadic_tolerance_bracket (τ : ℝ) (hτ : 0 < τ) (hτ4 : τ < 1/4) :
     change N < n
     omega
   refine ⟨N,?_,lt_of_not_ge (Nat.find_min hex hq)⟩
-  simpa only [← hN, Nat.succ_eq_add_one] using (Nat.find_spec hex)
+  change n = N+1 at hN
+  rw [← hN]
+  exact Nat.find_spec hex
 
 def energyTolerance (d : ℕ) (τ : ℝ) : ℝ :=
   (d:ℝ)*(4:ℝ)^((5:ℝ)/2)/(stageRateE d*τ^((3:ℝ)/2))
