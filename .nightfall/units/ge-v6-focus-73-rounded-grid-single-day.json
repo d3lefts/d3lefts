@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-rounded-grid-single-day",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakRoundedGridSingleDay"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.rounded_grid_last_day"
+  ]
+}
