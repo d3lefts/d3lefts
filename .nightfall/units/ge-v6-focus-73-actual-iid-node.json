@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-actual-iid-node",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakActualIIDNode"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.actual_key_alphabet_size_is_iid"
+  ]
+}
