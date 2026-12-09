@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-513-factorization-measurement",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEQuadraticFactorizationMeasurement"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.QuadraticTransfer.factorization_average_diagonal",
+    "Nightfall.GEv6.QuadraticTransfer.realQueryEffect_form",
+    "Nightfall.GEv6.QuadraticTransfer.real_query_measurement"
+  ]
+}
