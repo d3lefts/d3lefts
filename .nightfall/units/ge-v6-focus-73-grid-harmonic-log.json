@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-73-grid-harmonic-log",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakGridHarmonicLog"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.harmonic_shifted_le_log",
+    "Nightfall.GEv6.InjectionLaw.rounded_grid_harmonic_upper",
+    "Nightfall.GEv6.InjectionLaw.grid_small_log_factor"
+  ]
+}
