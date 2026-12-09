@@ -150,7 +150,10 @@ theorem paid_separator_quadratic_observation
       ring
     _ = ∑ z,w z*(∑ y,q z y*(F z y-(t z).eval y)^2) := by
       rw [Fintype.sum_prod_type]
-      exact sum_congr rfl fun z _ => (Finset.mul_sum _ _ _).symm
+      apply sum_congr rfl
+      intro z _
+      change (∑ y,w z*(q z y*(F z y-(t z).eval y)^2)) = _
+      rw [Finset.mul_sum]
     _ ≤ ∑ z,w z*η := sum_le_sum fun z _ => hT z
     _ = η := by rw [← Finset.sum_mul,hw1,one_mul]
 
