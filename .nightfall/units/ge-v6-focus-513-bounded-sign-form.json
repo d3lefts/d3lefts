@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-513-bounded-sign-form",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEQuadraticBoundedSignForm"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.QuadraticTransfer.symmetricPart_same_form",
+    "Nightfall.GEv6.QuadraticTransfer.qbilin_offDiagonal",
+    "Nightfall.GEv6.QuadraticTransfer.sign_form_bounded_bilinear_representative"
+  ]
+}
