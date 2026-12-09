@@ -6,7 +6,7 @@ Checker PDF SHA256: 9ff9d65ee1f698c90bfcb8402c96f533f2ccc18e29df8ffa898ccf4b057a
 Base main commit: dc69025e9ae512a9524194c2177c3a52cbd9df14
 Compiler: unchanged repository lock v4.36.0-rc2; Mathlib 9d581dfff2e41de989072ea63abf3daf69311520.
 
-Status: 40 of 42 numbered results match certified Lean statements; §§5.13 and 7.3 remain open. A historical aggregate checkpoint passed; the complete manuscript and its final aggregate source-only replay remain open. Count manuscript results separately from helper declarations; no additional axioms, admitted proofs, or native-decide trust extensions.
+Status: 41 of 42 numbered results match certified Lean statements; §7.3 and final aggregate replay remain open. A historical aggregate checkpoint passed; the complete manuscript and its final aggregate source-only replay remain open. Count manuscript results separately from helper declarations; no additional axioms, admitted proofs, or native-decide trust extensions.
 
 | v6 result | Existing dependency or new work | Remaining gate |
 |---|---|---|
@@ -708,3 +708,9 @@ The seed-only projection preserves degree and contracts square differences. Exac
 - §7.3: [Fresh scope-limited receipt](https://github.com/d3lefts/d3lefts/actions/runs/48243446856/artifacts/16255504337) at `2a5641ed53c61856e5645e7660f053517a30bb4e` verifies the canonical all-finite-latent information rule and its composition with R0/L1, including the rescaled tolerance. The remaining rules are explicit inputs; this is not §7.3 sign-off. The duplicated L0 lemma was omitted in integration because the separately audited representation module already defines it.
 
 - §7.3: [Fresh spectral-shadow transfer receipt](https://github.com/d3lefts/d3lefts/actions/runs/48243931145/artifacts/16255519600) at `d53d8d44ad029273b5ac00177102d242ac2bd797` verifies the sharp half-factor on actual bounded squared loss for the cited low-moment projection. The actual clipped observation rule is in its own replay.
+
+### §5.13 exact manuscript sign-off (41 of 42)
+
+[Fresh pinned receipt for the actual least-depth bounds](https://github.com/d3lefts/d3lefts/actions/runs/48246095363/artifacts/16258371669) and [all-dimensions replay](https://github.com/d3lefts/d3lefts/actions/runs/48246732320/artifacts/16258084140) (`ef1b0d3fe701ea0736631cae5798c349ca12577a`, SHA-256 `dfdccadaee00a11a624264d56def3c7ca8486773fc0cd1fe8e04c1f16bf1a7d4`). These check `cor:quadratic` (frozen source-export p. 27): actual bounded quadratic targets, positive universal physical one-query bias, legal original-coordinate read trees, entropy in bits of the actual coset law, the rank cap on the logarithmic contribution, and the sharper uniform-code cost, including dimension zero. A common-code uniform coset mixture is translation-invariant under that code, so the invariant-law endpoint applies with the same coset mass. §7.3 and the final aggregate remain open.
+
+- §7.3: [L3 exact observation-cost transfer](https://github.com/d3lefts/d3lefts/actions/runs/48245550320/artifacts/16256504538) now includes an actual clipped policy. [L12 and the Lemma S variance bound](https://github.com/d3lefts/d3lefts/actions/runs/48245020054/artifacts/16256399786) check the finite-mixture charge and parity-tree spectral inequality. These are rule-level receipts, not complete §7.3 coverage.

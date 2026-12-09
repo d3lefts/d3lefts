@@ -146,7 +146,12 @@
     "GESlowLeakAtomwiseShadow",
     "GESlowLeakLiteralInformationCatalogue",
     "GESlowLeakComposedCatalogue",
-    "GESlowLeakSpectralShadowRule"
+    "GESlowLeakSpectralShadowRule",
+    "GEQuadraticAllDimensions",
+    "GEQuadraticObservationEndpoint",
+    "GESlowLeakSpectralShadowObservation",
+    "GESlowLeakProductCatalogue",
+    "GESlowLeakSpectralLowerRule"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1860,6 +1865,14 @@
     "Nightfall.GEv6.literal_information_rate_sound",
     "Nightfall.GEv6.literal_information_catalogue_maximum",
     "Nightfall.GEv6.slow_leak_with_literal_catalogue_rules",
-    "Nightfall.GEv6.spectral_shadow_tree_risk"
+    "Nightfall.GEv6.spectral_shadow_tree_risk",
+    "Nightfall.GEv6.QuadraticTransfer.bounded_quadratic_invariant_observation_cost",
+    "Nightfall.GEv6.QuadraticTransfer.bounded_quadratic_uniform_observation_all_dimensions",
+    "Nightfall.GEv6.QuadraticTransfer.no_coordinate_observation_cost",
+    "Nightfall.GEv6.projected_density_observation_rule",
+    "Nightfall.GEv6.product_mixture_rule_observation_cost",
+    "Nightfall.GEv6.dominated_read_tree_observation_cost",
+    "Nightfall.GEv6.parity_tree_centered_correlation",
+    "Nightfall.GEv6.parity_tree_spectral_variance_bound"
   ]
 }

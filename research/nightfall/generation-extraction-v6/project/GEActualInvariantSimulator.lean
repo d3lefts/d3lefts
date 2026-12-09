@@ -110,15 +110,14 @@ theorem actual_source_estimate_congr (C : Submodule (ZMod 2) (Word n))
   dsimp only
   rw [← hstage,hmaj]
 
-theorem invariant_source_simulator_tight (C : Submodule (ZMod 2) (Word n))
+theorem invariant_source_simulator_tight_budget (C : Submodule (ZMod 2) (Word n))
     (p : Word n → ℝ) (hp : ∀ x, 0 ≤ p x) (hp1 : ∑ x,p x=1)
     (hi : ∀ x (c : C), p (x+c.val)=p x)
     (pw : Fin n → ℝ) (hpw : ∀ a, 0 ≤ pw a) (hpw1 : ∑ a,pw a=1)
     (Kh : Fin n → Fin n → ℂ) (hK : IsEffect Kh) (η : ℝ) (hη : 0 < η) :
     ∃ (S : Finset (Fin n)) (k : ℕ),
       (∑ y, p y * (actualAccept pw Kh y - actualSourceEstimate C S pw Kh p k y)^2) ≤ 2*η ∧
-      ∀ y : Word n,
-        ((actualSourceReadSet C S p k y).card : ℝ) ≤
+      (S.card : ℝ)+2*(k:ℝ) ≤
           min (Module.finrank (ZMod 2) C : ℝ) (Real.log (n:ℝ) / (2*η*Real.log 2)) +
           4 * (entropy (sliceMass (cosetSet C) p) / Real.log 2) / η + 2 := by
   let l := WeylRank.ell C
@@ -183,17 +182,41 @@ theorem invariant_source_simulator_tight (C : Submodule (ZMod 2) (Word n))
     le_min (by exact_mod_cast hRank)
       (hStage.trans (div_le_div_of_nonneg_right hEntropy (by positivity)))
   refine ⟨S,k,hM.le.trans hMSE,?_⟩
-  intro y
-  have hx := hCount y (codeEval C 0)
-  have hd := actual_decoded_eq C S y (0 : C) (hDec y (codeEval C 0))
-  rw [actual_stage1_eq C S y 0,← hd] at hx
-  simp only [Submodule.coe_zero,add_zero] at hx
-  have hc : (actualSourceReadSet C S p k y).card ≤ S.card + 2*k := hx
-  have hc' : ((actualSourceReadSet C S p k y).card : ℝ) ≤ (S.card:ℝ)+2*(k:ℝ) := by
-    exact_mod_cast hc
   have hk' : 2*(k:ℝ) ≤ 4*B/η + 2 := hk
   have hb : B ≤ entropy (sliceMass (cosetSet C) p) / Real.log 2 := hBudget
   linarith [div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hb (by norm_num : (0:ℝ) ≤ 4)) hη.le]
+
+theorem invariant_source_simulator_tight (C : Submodule (ZMod 2) (Word n))
+    (p : Word n → ℝ) (hp : ∀ x, 0 ≤ p x) (hp1 : ∑ x,p x=1)
+    (hi : ∀ x (c : C), p (x+c.val)=p x)
+    (pw : Fin n → ℝ) (hpw : ∀ a, 0 ≤ pw a) (hpw1 : ∑ a,pw a=1)
+    (Kh : Fin n → Fin n → ℂ) (hK : IsEffect Kh) (η : ℝ) (hη : 0 < η) :
+    ∃ (S : Finset (Fin n)) (k : ℕ),
+      (∑ y, p y * (actualAccept pw Kh y - actualSourceEstimate C S pw Kh p k y)^2) ≤ 2*η ∧
+      ∀ y : Word n,
+        ((actualSourceReadSet C S p k y).card : ℝ) ≤
+          min (Module.finrank (ZMod 2) C : ℝ) (Real.log (n:ℝ) / (2*η*Real.log 2)) +
+          4 * (entropy (sliceMass (cosetSet C) p) / Real.log 2) / η + 2 := by
+  obtain ⟨S,k,hR,hB⟩ := invariant_source_simulator_tight_budget C p hp hp1 hi pw hpw hpw1 Kh hK η hη
+  refine ⟨S,k,hR,?_⟩
+  intro y
+  let l := WeylRank.ell C
+  let Q := pathCoords k (nuX l S p actualTranslation (actualStage1 S y)) (actualDecoded C S y)
+  have hP : ∀ i ∈ Q, ({i,repOf l S i} : Finset (Fin n)).card ≤ 2 := by
+    intro i _
+    exact (card_insert_le _ _).trans (by simp)
+  have hC : (actualSourceReadSet C S p k y).card ≤ S.card+2*k := calc
+    _ ≤ S.card + (Q.biUnion fun i => {i,repOf l S i}).card := card_union_le _ _
+    _ ≤ S.card + ∑ i ∈ Q, ({i,repOf l S i} : Finset (Fin n)).card :=
+      Nat.add_le_add_left (card_biUnion_le) _
+    _ ≤ S.card + ∑ _i ∈ Q, 2 := Nat.add_le_add_left (sum_le_sum hP) _
+    _ ≤ S.card + 2*k := by
+      simp only [sum_const, smul_eq_mul]
+      have hQ : Q.card ≤ k := pathCoords_card _ _ _
+      omega
+  have h' : ((actualSourceReadSet C S p k y).card:ℝ) ≤ S.card + 2*(k:ℝ) := by
+    exact_mod_cast hC
+  exact h'.trans hB
 
 theorem invariant_source_simulator (C : Submodule (ZMod 2) (Word n))
     (p : Word n → ℝ) (hp : ∀ x, 0 ≤ p x) (hp1 : ∑ x,p x=1)
