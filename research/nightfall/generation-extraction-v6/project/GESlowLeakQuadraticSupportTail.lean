@@ -35,7 +35,7 @@ theorem dropped_matrix_energy (U : Finset I) (H : I → I → ℝ)
     intro i _
     by_cases hi : i ∈ U <;> simp [z,hi]
   calc
-    _ ≤ ∑ i,∑ j,z i j+z j i := by
+    _ ≤ ∑ i,∑ j,(z i j+z j i) := by
       apply sum_le_sum
       intro i _
       apply sum_le_sum
