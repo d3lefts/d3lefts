@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-static-quadratic-charge",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakStaticQuadraticCharge"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.HeatBath.quadratic_static_energy_budget",
+    "Nightfall.GEv6.HeatBath.quadratic_static_charge_le_product_scale"
+  ]
+}
