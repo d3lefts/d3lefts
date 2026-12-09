@@ -4,7 +4,7 @@ import GEOneQueryEffect
 namespace Nightfall.GEv6.QuadraticTransfer
 open Finset Nightfall.GEv6.OneQuery
 noncomputable section
-variable {I : Type} [Fintype I] [DecidableEq I]
+variable {I : Type} [Fintype I] [DecidableEq I] [Nonempty I]
 
 def complexifyEffect (K : Matrix I I ℝ) (i j : I) : ℂ := (K i j : ℂ)
 
@@ -32,7 +32,10 @@ theorem real_query_effect_is_physical (W : Matrix I I ℝ)
   herm := by
     intro i j
     simp only [complexifyEffect,Complex.star_def,Complex.conj_ofReal,realQueryEffect,if_true]
-    rw [hs j i,eq_comm (a := j) (b := i)]
+    by_cases hi : i = j
+    · subst j
+      rfl
+    · simp only [if_neg hi,if_neg (Ne.symm hi),hs j i]
   nonneg := by
     intro z
     rw [complexify_qform_re]
