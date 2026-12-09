@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-product-catalogue",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakProductCatalogue"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.product_mixture_rule_observation_cost",
+    "Nightfall.GEv6.dominated_read_tree_observation_cost"
+  ]
+}
