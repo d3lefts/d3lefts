@@ -75,7 +75,7 @@ theorem root_gap_quadratic_variance_of_slopes (p : (I → Bool) → ℝ)
   refine (native_influence_le_section_slope p hp i f (g i) (hg i)).trans ?_
   simp_rw [ha i]
   rw [source_affine_second_moment p hp1 (H i) (d i)]
-  exact add_le_add_left (source_linear_second_moment p hp hp1 γ hγ hgap (H i)) _
+  exact add_le_add (le_refl _) (source_linear_second_moment p hp hp1 γ hγ hgap (H i))
 
 end
 end Nightfall.GEv6.HeatBath
