@@ -6,7 +6,7 @@ Checker PDF SHA256: 9ff9d65ee1f698c90bfcb8402c96f533f2ccc18e29df8ffa898ccf4b057a
 Base main commit: dc69025e9ae512a9524194c2177c3a52cbd9df14
 Compiler: unchanged repository lock v4.36.0-rc2; Mathlib 9d581dfff2e41de989072ea63abf3daf69311520.
 
-Status: 36 of 42 numbered results match certified Lean statements. A historical aggregate checkpoint passed; the complete manuscript and its final aggregate source-only replay remain open. Count manuscript results separately from helper declarations; no additional axioms, admitted proofs, or native-decide trust extensions.
+Status: 40 of 42 numbered results match certified Lean statements; §§5.13 and 7.3 remain open. A historical aggregate checkpoint passed; the complete manuscript and its final aggregate source-only replay remain open. Count manuscript results separately from helper declarations; no additional axioms, admitted proofs, or native-decide trust extensions.
 
 | v6 result | Existing dependency or new work | Remaining gate |
 |---|---|---|
@@ -702,3 +702,5 @@ The seed-only projection preserves degree and contracts square differences. Exac
 - §5.13: [fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/48242200529/artifacts/16255246617) proves the universal degree-two converse via a physical complex phase-query Born effect on all Boolean inputs, with a universal positive bias and an explicit free identity phase. Source 8a60868d0a5a18f466ab6223ca8c1888d8e1f2ab; artifact SHA-256 c511c087385bbd8372109269fdc7e6bbe160fc54f61ed8391c9335b71b2852f1. The operational read-depth corollary is a separate obligation; §5.13 is not yet signed off.
 
 - §7.3: [resolved leaf and query-local representation](https://github.com/d3lefts/d3lefts/actions/runs/48240471607/artifacts/16256072107) at 010778d5804b25de0250a86cc3e517a4701831e2, and [exact shadow risk transfer](https://github.com/d3lefts/d3lefts/actions/runs/48241023001/artifacts/16255901148) at 7e66faff9850ed0667b9566033db6fbe9c7cc9c4, passed fresh pinned replay. Exact shadow here takes local moment agreement as input; the printed atomwise marginal adapter is separate. These are not the full catalogue.
+
+- §7.3: [fresh atomwise-marginal adapter](https://github.com/d3lefts/d3lefts/actions/runs/48241069044/artifacts/16255991316) at 149fc5f553b808ee2c83bf856d43b26ba455be04 proves the exact L2 rule directly from the cited atomwise marginal agreement through order max(2d,d+n). SHA-256 e18ed02c85cb091cb4272988dfed6689e9ecf31bc60511ac06889e898fc52219.

@@ -142,7 +142,8 @@
     "GEQuadraticKrivineRealization",
     "GEQuadraticUniversalConverse",
     "GESlowLeakRepresentationRule",
-    "GESlowLeakExactShadowRule"
+    "GESlowLeakExactShadowRule",
+    "GESlowLeakAtomwiseShadow"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1850,6 +1851,8 @@
     "Nightfall.GEv6.substituteRecovery_eval",
     "Nightfall.GEv6.representation_rule_observation_cost",
     "Nightfall.GEv6.local_moment_read_tree",
-    "Nightfall.GEv6.exact_shadow_observation_rule"
+    "Nightfall.GEv6.exact_shadow_observation_rule",
+    "Nightfall.GEv6.equal_cylinder_marginals_give_local_moments",
+    "Nightfall.GEv6.exact_shadow_from_cylinder_marginals"
   ]
 }
