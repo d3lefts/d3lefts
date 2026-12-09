@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-spectral-lower",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakSpectralLowerRule"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.parity_tree_centered_correlation",
+    "Nightfall.GEv6.parity_tree_spectral_variance_bound"
+  ]
+}
