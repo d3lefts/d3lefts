@@ -151,7 +151,9 @@
     "GEQuadraticObservationEndpoint",
     "GESlowLeakSpectralShadowObservation",
     "GESlowLeakProductCatalogue",
-    "GESlowLeakSpectralLowerRule"
+    "GESlowLeakSpectralLowerRule",
+    "GESlowLeakSpectralLowerObservation",
+    "GESlowLeakAccessCouplingRule"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1873,6 +1875,8 @@
     "Nightfall.GEv6.product_mixture_rule_observation_cost",
     "Nightfall.GEv6.dominated_read_tree_observation_cost",
     "Nightfall.GEv6.parity_tree_centered_correlation",
-    "Nightfall.GEv6.parity_tree_spectral_variance_bound"
+    "Nightfall.GEv6.parity_tree_spectral_variance_bound",
+    "Nightfall.GEv6.spectral_lower_observation_rule",
+    "Nightfall.GEv6.access_coupling_observation_rule"
   ]
 }
