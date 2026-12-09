@@ -7,15 +7,16 @@ noncomputable section
 /-- The Hamming-ball step in Lemma D, with integer powers only. The
 one-quarter ball occupies at most 2^(-N/6) of the Boolean cube. -/
 theorem quarter_hamming_ball_volume {X : Type} [DecidableEq X] (s : Finset X) :
-    (((s.powerset.filter fun t => 4*t.card≤s.card).card : ℝ)^12) ≤ (2:ℝ)^(10*s.card) := by
+    (((s.powerset.filter fun t : Finset X => 4*t.card≤s.card).card : ℝ)^12) ≤ (2:ℝ)^(10*s.card) := by
   let N := s.card
   let r := N/4
-  let B := s.powerset.filter fun t => 4*t.card≤N
+  let B := s.powerset.filter fun t : Finset X => 4*t.card≤N
   have hsub : B ⊆ s.powerset := fun t ht => (mem_filter.mp ht).1
   have he :
       (∑ t ∈ s.powerset,(1/3:ℝ)^t.card) = (4/3:ℝ)^N := by
-    simpa [N,show (1/3:ℝ)+1=4/3 by norm_num] using
-      Finset.sum_pow_mul_eq_add_pow (1/3:ℝ) 1 s
+    have h := Finset.sum_pow_mul_eq_add_pow (1/3:ℝ) 1 s
+    rw [show (1/3:ℝ)+1=4/3 by norm_num] at h
+    simpa only [one_pow,mul_one] using h
   have hsmall : (B.card:ℝ)*(1/3:ℝ)^r ≤ (4/3:ℝ)^N := calc
     _ = ∑ _t ∈ B,(1/3:ℝ)^r := by simp
     _ ≤ ∑ t ∈ B,(1/3:ℝ)^t.card := by
@@ -23,7 +24,9 @@ theorem quarter_hamming_ball_volume {X : Type} [DecidableEq X] (s : Finset X) :
       intro t ht
       have ht' : 4*t.card≤N := (mem_filter.mp ht).2
       have hr : t.card ≤ r := by dsimp [r]; omega
-      exact pow_le_pow_right_of_le_one (by norm_num) (by norm_num) hr
+      have ha : (1/3:ℝ)^(r-t.card) ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
+      rw [show r = t.card + (r-t.card) by omega, pow_add]
+      simpa only [mul_one] using mul_le_mul_of_nonneg_left ha (by positivity : 0 ≤ (1/3:ℝ)^t.card)
     _ ≤ ∑ t ∈ s.powerset,(1/3:ℝ)^t.card :=
       sum_le_sum_of_subset_of_nonneg hsub (fun t _ _ => by positivity)
     _ = _ := he
