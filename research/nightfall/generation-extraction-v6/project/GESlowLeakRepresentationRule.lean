@@ -64,7 +64,11 @@ theorem substituteRecovery_fits (rec : J → RecoveryTree I A B) (r : ℕ)
     (hr : ∀ j,recoveryFits r (rec j)) (t : ReadTree J B) (n : ℕ) (ht : Fits n t) :
     Fits (r*n) (substituteRecovery rec t) := by
   induction t generalizing n with
-  | stop => trivial
+  | stop =>
+    by_cases h : r*n=0
+    · rw [h]; trivial
+    · obtain ⟨k,hk⟩ := Nat.exists_eq_succ_of_ne_zero h
+      rw [hk]; trivial
   | read j next ih =>
     cases n with
     | zero => exact False.elim ht
