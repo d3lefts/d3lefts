@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-separator-composed-rate",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakSeparatorComposedRate"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.product_degree_fix_separator",
+    "Nightfall.GEv6.paid_separator_quadratic_observation"
+  ]
+}
