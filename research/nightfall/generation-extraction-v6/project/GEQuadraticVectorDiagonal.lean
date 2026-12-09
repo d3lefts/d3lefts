@@ -34,12 +34,15 @@ theorem vector_bound_yields_diagonal (M : Matrix I I ℝ) (C : ℝ)
     simpa [hy,Prod.snd_sum,Prod.smul_snd,smul_eq_mul,mul_assoc] using hh
   obtain ⟨i0,_,hi0⟩ := Finset.exists_max_image (univ : Finset I) z.1 univ_nonempty
   let R := z.1 i0
-  have hR : 0 ≤ R := h1 i0 ▸ Finset.sum_nonneg (fun t _ => mul_nonneg (hp t) (sq_nonneg _))
+  have hR : 0 ≤ R := by
+    change 0 ≤ z.1 i0
+    rw [h1]
+    exact Finset.sum_nonneg fun t _ => mul_nonneg (hp t) (sq_nonneg _)
   have hb0 : C*R < z.2 := hb i0
   let L := R+(z.2-C*R)/(2*(C+1))
   have hh : 0 < z.2-C*R := sub_pos.mpr hb0
   have hL : 0 < L := by dsimp [L]; positivity
-  have hRL : R ≤ L := by dsimp [L]; positivity
+  have hRL : R ≤ L := le_add_of_nonneg_right (div_nonneg hh.le (by positivity))
   have hCL : C*L < z.2 := by
     have hpC : 0 < 2*(C+1) := by positivity
     have hratio : C*((z.2-C*R)/(2*(C+1))) < z.2-C*R := by
@@ -81,7 +84,8 @@ theorem vector_bound_yields_diagonal (M : Matrix I I ℝ) (C : ℝ)
     have hp' := Real.sq_sqrt (hp t)
     have hsn := (Real.sqrt_pos.2 hL).ne'
     field_simp [hsn]
-    nlinarith only [hL',hp']
+    rw [hL',hp']
+    ring
   have hV := (abs_le.mp (hv T u v hu hvv)).2
   have hV' := mul_le_mul_of_nonneg_left hV hL.le
   rw [← hval,mul_comm L C] at hV'
