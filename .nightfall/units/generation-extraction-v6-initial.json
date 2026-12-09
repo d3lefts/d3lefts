@@ -105,7 +105,11 @@
     "GELatentProjectionPolicyFrontier",
     "GELatentProjectionReachedDrift",
     "GELatentProjectionFrontierLaw",
-    "GELatentProjectionFrontierHalving"
+    "GELatentProjectionFrontierHalving",
+    "GELatentProjectionStageTree",
+    "GELatentProjectionStageCharges",
+    "GELatentProjectionShiftedHalving",
+    "GEQuadraticDiagonalPadding"
   ],
   "declarations": [
     "Nightfall.GEv6.product_component_common",
@@ -1739,6 +1743,21 @@
     "Nightfall.GEv6.LatentProjection.frontier_mass_eq",
     "Nightfall.GEv6.LatentProjection.frontier_time_law",
     "Nightfall.GEv6.LatentProjection.frontier_const_mul",
-    "Nightfall.GEv6.LatentProjection.frontier_stage_halving"
+    "Nightfall.GEv6.LatentProjection.frontier_stage_halving",
+    "Nightfall.GEv6.LatentProjection.stage_drift_exists",
+    "Nightfall.GEv6.LatentProjection.stageChoice_stop",
+    "Nightfall.GEv6.LatentProjection.stageNext_mass",
+    "Nightfall.GEv6.LatentProjection.stageTree_depth",
+    "Nightfall.GEv6.LatentProjection.stageTree_invariance",
+    "Nightfall.GEv6.LatentProjection.stageTree_exact_risk",
+    "Nightfall.GEv6.LatentProjection.sqrt_stage_rate",
+    "Nightfall.GEv6.LatentProjection.stageRisk_unnormalize",
+    "Nightfall.GEv6.LatentProjection.stage_risk_drops",
+    "Nightfall.GEv6.LatentProjection.stage_actual_charges",
+    "Nightfall.GEv6.LatentProjection.frontier_shifted_time_law",
+    "Nightfall.GEv6.LatentProjection.frontier_shifted_block_drop",
+    "Nightfall.GEv6.LatentProjection.frontier_stage_halving_from_depth",
+    "Nightfall.GEv6.QuadraticTransfer.padded_diagonal_sum",
+    "Nightfall.GEv6.QuadraticTransfer.bounded_diagonal_real_query"
   ]
 }
