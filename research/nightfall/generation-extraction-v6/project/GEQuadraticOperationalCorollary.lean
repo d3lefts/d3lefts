@@ -5,6 +5,7 @@ import GESlowLeakObservationCost
 namespace Nightfall.GEv6.QuadraticTransfer
 open Finset Classical Nightfall.GEv6.OneQuery Nightfall.GEv6.Mix
 open Nightfall.GEv6.LocalMove Nightfall.ProductSpace.RowBound
+open Nightfall.GEv6.ParallelOptimum
 noncomputable section
 
 def mapQuadraticTreeLeaves {I A : Type} (g : ℝ → ℝ) : ReadTree I A → ReadTree I A

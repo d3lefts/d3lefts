@@ -5,6 +5,7 @@ import GEKeyExactRate
 
 namespace Nightfall.GEv6.QuadraticTransfer
 open Finset Classical Nightfall.GEv6.LocalMove Nightfall.GEv6.Mix Nightfall.GEv6.FullRank
+open Nightfall.GEv6.ParallelOptimum
 noncomputable section
 
 theorem sign_tree_evalRead {I : Type} (r : ReadTree I Bool) (x : I → Bool) :

@@ -53,7 +53,7 @@ theorem bounded_quadratic_uniform_code {n : ℕ} [Nonempty (Fin n)]
     have he := Equiv.sum_comp eC (fun z =>
       1/(Fintype.card C:ℝ)*(actualAccept pW K' z.val-G z)^2)
     rw [he,hcard,← Finset.mul_sum]
-    convert hRisk using 1 <;> dsimp [η] <;> ring
+    convert hRisk using 1 <;> (try dsimp [η]) <;> ring
   have hm := clipped_affine_inverse_mse μ (fun x : C => f (actualBoolWord x.val)) G' c τ
     (fun _ => by dsimp [μ]; positivity) (fun x => hb _) hc hErr
   refine ⟨R,est,?_,?_,?_⟩
@@ -66,10 +66,13 @@ theorem bounded_quadratic_uniform_code {n : ℕ} [Nonempty (Fin n)]
       apply hSame
       intro i hi
       rw [hident,hident]
+      revert hi
       refine Fin.cases ?_ (fun j => ?_) i
-      · simp [include_identity_zero]
-      · rw [include_identity_succ,include_identity_succ]
-        exact hx j (mem_filter.mpr ⟨mem_univ _,hi⟩)
+      · intro _
+        simp [include_identity_zero]
+      · intro hj
+        rw [include_identity_succ,include_identity_succ]
+        exact hx j (mem_filter.mpr ⟨mem_univ _,hj⟩)
     simp [est,hh]
   · have hsub : R.image Fin.succ ⊆ S := by
       intro i hi
