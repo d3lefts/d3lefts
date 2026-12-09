@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-grid-side-product",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakGridSideProduct"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.consecutive_ratio_product",
+    "Nightfall.GEv6.InjectionLaw.rounded_grid_side_product"
+  ]
+}
