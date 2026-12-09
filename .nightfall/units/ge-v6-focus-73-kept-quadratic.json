@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-kept-quadratic",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakKeptQuadratic"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.HeatBath.kept_quadratic_supported",
+    "Nightfall.GEv6.HeatBath.kept_quadratic_remainder"
+  ]
+}
