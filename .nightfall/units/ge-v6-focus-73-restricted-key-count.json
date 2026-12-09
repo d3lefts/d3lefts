@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-restricted-key-count",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakRestrictedKeyCount"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.compatible_restricted_key_count"
+  ]
+}
