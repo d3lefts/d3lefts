@@ -7,7 +7,7 @@ noncomputable section
 /-- The Hamming-ball step in Lemma D, with integer powers only. The
 one-quarter ball occupies at most 2^(-N/6) of the Boolean cube. -/
 theorem quarter_hamming_ball_volume {X : Type} [DecidableEq X] (s : Finset X) :
-    (((s.powerset.filter fun t : Finset X => 4*t.card≤s.card).card : ℝ)^12) ≤ (2:ℝ)^(10*s.card) := by
+    ((Finset.card (Finset.filter (fun t : Finset X => (4:ℕ) * Finset.card t ≤ Finset.card s) s.powerset) : ℝ)^12) ≤ (2:ℝ)^(10*s.card) := by
   let N := s.card
   let r := N/4
   let B := s.powerset.filter fun t : Finset X => 4*t.card≤N
