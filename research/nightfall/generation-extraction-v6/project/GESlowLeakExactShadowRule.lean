@@ -50,6 +50,7 @@ theorem local_moment_read_tree (p q : (I → A) → ℝ) (K : ℕ)
       have hi : DependsOn ({i} : Finset I) (fun x : I → A =>
           if x i=a then (1:ℝ) else 0) := by
         intro x y he
+        change (if x i=a then (1:ℝ) else 0) = (if y i=a then 1 else 0)
         rw [he i (by simp)]
       have hcard : (S ∪ {i}).card ≤ S.card+1 :=
         (card_union_le _ _).trans (by simp)
@@ -105,7 +106,7 @@ theorem exact_shadow_observation_rule (p q : (I → A) → ℝ) (d n : ℕ) (τ 
     · simp [hzero k (lt_of_not_ge hk),expectation]
   have htt : expectation p (fun x => (t x)^2) = expectation q (fun x => (t x)^2) := by
     simpa using (local_moment_read_tree p q _ hm r (fun y => y^2) n ∅
-      (fun _ => 1) hr (by simp; omega) (fun _ _ _ => rfl))
+      (fun _ => 1) hr (by simp) (fun _ _ _ => rfl))
   rw [expectation_sub_sq, hff,hft,htt,← expectation_sub_sq]
   exact herr
 
