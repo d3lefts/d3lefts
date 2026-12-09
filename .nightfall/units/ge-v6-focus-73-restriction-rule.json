@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-restriction-rule",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakRestrictionRule"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.restriction_rule_observation_cost"
+  ]
+}
