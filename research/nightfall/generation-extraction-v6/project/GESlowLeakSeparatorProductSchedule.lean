@@ -9,7 +9,7 @@ noncomputable section
 variable {I A : Type} [Fintype I] [DecidableEq I] [Fintype A] [DecidableEq A] [Nonempty A]
 
 /-- Weighted Jensen directly on the actual adaptive-tree frontier. -/
-private theorem separator_frontier_cauchy {T : Type} [Fintype T]
+private theorem separator_frontier_cauchy {T : Type} [Fintype T] [DecidableEq T] [Nonempty T]
     (P : T → I → A → ℝ) (S : Posterior I A T → Prop)
     (pres : ∀ s j b, S s → j ∉ s.read → S (child P s j b))
     (F G H : Posterior I A T → ℝ)
@@ -21,7 +21,9 @@ private theorem separator_frontier_cauchy {T : Type} [Fintype T]
   | leaf => exact hF s hs
   | node j ts ih =>
     obtain ⟨hj,hj'⟩ := ht
-    exact Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul
+    change (∑ b,frontier P F (child P s j b) (ts b))^2 ≤
+      (∑ b,frontier P G (child P s j b) (ts b)) * (∑ b,frontier P H (child P s j b) (ts b))
+    exact Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul (s := (univ : Finset A))
       (fun b _ => frontier_nonneg P S pres G hG _ _ (pres s j b hs hj) (hj' b))
       (fun b _ => frontier_nonneg P S pres H hH _ _ (pres s j b hs hj) (hj' b))
       (fun b _ => ih b _ (pres s j b hs hj) (hj' b))
@@ -73,7 +75,7 @@ theorem separator_quadratic_product_schedule
   have hIt (g : (I → A) → ℝ) : 0 ≤ Itot p g :=
     sum_nonneg fun j _ => pinfl_nonneg p hp0 g j
   have hH (s : Posterior I A Unit) (hs : S s) : 0 ≤ H s := mul_nonneg hs.1 (sq_nonneg _)
-  have hmass (s : Posterior I A Unit) : mass s = s.weight () := by simp [mass,Vs]
+  have hmass (s : Posterior I A Unit) : PaperVI.mass s = s.weight () := by simp [PaperVI.mass,Vs]
   have hrisk (s : Posterior I A Unit) (hs : S s) : risk P s ≤ E s := by
     have he : risk P s = s.weight ()*pvar p s.target := by
       by_cases hw : s.weight ()=0
@@ -122,7 +124,7 @@ theorem separator_quadratic_product_schedule
         e n-(1/C)*frontier P H s₀ (T n) := by
       simp_rw [sub_eq_add_neg, ← neg_mul, frontier_add, frontier_smul, e]
     rw [hsub] at h
-    have hJ := separator_frontier_cauchy P S hpres E mass H
+    have hJ := separator_frontier_cauchy P S hpres E PaperVI.mass H
       (fun s hs => by rw [hmass]; exact hs.1) hH
       (fun s _ => by rw [hmass]; dsimp [E,H]; exact le_of_eq (by ring))
       s₀ (T n) hs₀ (hleg n)
