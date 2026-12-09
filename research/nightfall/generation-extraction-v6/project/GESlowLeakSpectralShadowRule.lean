@@ -14,7 +14,7 @@ theorem spectral_shadow_tree_risk
     (hm : LocalMomentAgreement p (fun x => q x*(1+D x)) (max (2*d) (d+n)))
     (f : (I → A) → ℝ) (hf : ∀ x,0 ≤ f x ∧ f x≤1) (hdeg : HasProdDegreeLE f d)
     (r : ReadTree I A) (hr : Fits n r)
-    (hb : ∀ x,0 ≤ evalRead (fun i x => x i) x r ∧ evalRead (fun i x => x i) x r ≤ 1) :
+    (hb : ∀ x : I → A,0 ≤ evalRead (fun i x => x i) x r ∧ evalRead (fun i x => x i) x r ≤ 1) :
     |treeLoss (fun i x => x i) f p r - treeLoss (fun i x => x i) f q r| ≤
       Real.sqrt (∑ x,q x*(D x)^2)/2 := by
   let g := fun x : I → A => (f x-evalRead (fun i x => x i) x r)^2
