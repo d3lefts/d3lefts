@@ -38,8 +38,10 @@ theorem separator_q2_original_product_premise
   have hal : a ≤ 12 := calc
     a ≤ 5*2 + 11901/6250 := by
       dsimp [a]
-      exact add_le_add_right
-        (mul_le_mul (by linarith) h3' h3 (by norm_num)) _
+      have hL : 2*(1+Real.sqrt 2) ≤ (5:ℝ) := by linarith
+      have ht : (2*(1+Real.sqrt 2))*Real.sqrt 3 ≤ (5:ℝ)*2 :=
+        mul_le_mul hL h3' h3 (by norm_num)
+      linarith only [ht]
     _ ≤ 12 := by norm_num
   have hk : a^2 ≤ (10+2*Real.sqrt 2)^2*(1+Real.sqrt 3)^2 := calc
     a^2 ≤ (12:ℝ)^2 := pow_le_pow_left₀ ha0 hal _
