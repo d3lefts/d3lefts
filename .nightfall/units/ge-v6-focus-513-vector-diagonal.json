@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-513-vector-diagonal",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEQuadraticVectorDiagonal"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.QuadraticTransfer.vector_bound_yields_diagonal"
+  ]
+}
