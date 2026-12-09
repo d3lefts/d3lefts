@@ -126,6 +126,8 @@ theorem root_gap_static_quadratic_observation
     have hh := kept_quadratic_remainder U C A H (y x)
     unfold halfQuadratic
     rw [hh]
+    unfold sourceQuadraticForm
+    simp only [zero_add]
     change _ = (∑ i,L i*y x i)+qBilinear D (y x) (y x)/2
     rw [q_bilinear_eq_box (D : Matrix I I ℝ) (y x) (y x)]
   let row (i : I) (z : Frozen i) := L i+qInner (D i) (y (fill i z false))
