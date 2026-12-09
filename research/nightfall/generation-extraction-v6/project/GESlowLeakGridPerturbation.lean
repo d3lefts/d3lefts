@@ -2,7 +2,7 @@ import Mathlib
 
 namespace Nightfall.GEv6.InjectionLaw
 
-def gridPerturbation (D i j : ℝ) : ℝ := 2*i^2*j^2/(D^3 * |i ^ 2 - j ^ 2|)
+noncomputable def gridPerturbation (D i j : ℝ) : ℝ := 2*i^2*j^2/(D^3 * |i ^ 2 - j ^ 2|)
 
 theorem grid_perturbation_le_harmonic (D i j : ℝ)
     (hD : 0 < D) (hi : 0 < i) (hj : 0 < j) (hij : i ≠ j) (hjd : j ≤ D) :
@@ -10,7 +10,7 @@ theorem grid_perturbation_le_harmonic (D i j : ℝ)
   have hgap : 0 < |i - j| := abs_pos.mpr (sub_ne_zero.mpr hij)
   have hs : 0 < i+j := add_pos hi hj
   have ht : 0 < i+D := add_pos hi hD
-  have hsquare : |i ^ 2 - j ^ 2| = |i - j|*(i+j) := by
+  have hsquare : |i ^ 2 - j ^ 2| = |i - j| * (i+j) := by
     rw [show i^2-j^2 = (i-j)*(i+j) by ring,abs_mul,abs_of_pos hs]
   have hfac : j^2*(i+D) ≤ D^2*(i+j) := by
     have h := mul_nonneg (sub_nonneg.mpr hjd)
@@ -45,7 +45,7 @@ theorem grid_perturbation_le_one_sub_inv (D i j : ℝ)
   have h3 : j^2*(j-1) ≤ D^2*(D-1) :=
     mul_le_mul (pow_le_pow_left₀ hj.le hjd 2) (by linarith) hj1 (sq_nonneg D)
   unfold gridPerturbation
-  rw [abs_of_neg (by linarith : i^2-j^2 < 0)]
+  rw [abs_of_neg (by linarith : i^2-j^2 < 0), show -(i^2-j^2) = j^2-i^2 by ring]
   calc
     _ = (j^2/D^3)*(2*i^2/(j^2-i^2)) := by field_simp <;> ring
     _ ≤ (j^2/D^3)*(j-1) := mul_le_mul_of_nonneg_left h2 (by positivity)
