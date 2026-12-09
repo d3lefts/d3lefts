@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-uniform-relabel",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakUniformRelabel"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.permutation_sends_embedding",
+    "Nightfall.GEv6.InjectionLaw.uniform_relabel_embedding_mass"
+  ]
+}
