@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-513-all-dimensions",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEQuadraticAllDimensions"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.QuadraticTransfer.bounded_quadratic_uniform_observation_all_dimensions",
+    "Nightfall.GEv6.QuadraticTransfer.bounded_quadratic_invariant_observation_cost"
+  ]
+}
