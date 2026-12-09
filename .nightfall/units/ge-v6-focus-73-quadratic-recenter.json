@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-quadratic-recenter",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakQuadraticRecenter"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.HeatBath.degree_two_symmetric_zero_diagonal",
+    "Nightfall.GEv6.HeatBath.half_quadratic_recenter"
+  ]
+}
