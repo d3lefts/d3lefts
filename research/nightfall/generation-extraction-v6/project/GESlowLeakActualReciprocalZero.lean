@@ -13,7 +13,7 @@ theorem actual_injection_reciprocal_zero (h : Fintype.card I ≤ Fintype.card A)
   classical
   by_cases hS : S = ∅
   · subst S
-    simp only [injectionAtomPoly,if_pos rfl,Polynomial.eval_one,expectation,indMono,
+    simp only [injectionAtomPoly,if_true,Polynomial.eval_one,expectation,indMono,
       Finset.prod_empty,mul_one]
     exact (injection_mass_total h).2.symm
   let aS : ↥S → A := fun i => a i.val
