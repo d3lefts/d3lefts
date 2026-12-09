@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-spectral-shadow",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakSpectralShadowRule"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.exact_shadow_tree_mse",
+    "Nightfall.GEv6.spectral_shadow_tree_risk"
+  ]
+}
