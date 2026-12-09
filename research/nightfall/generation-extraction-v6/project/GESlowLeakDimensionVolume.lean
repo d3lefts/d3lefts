@@ -39,7 +39,8 @@ theorem quarter_hamming_ball_volume {X : Type} [DecidableEq X] (s : Finset X) :
   calc
     _ ≤ ((4/3:ℝ)^N*3^r)^12 := pow_le_pow_left₀ (by positivity) hB _
     _ = ((4/3:ℝ)^12)^N*(3:ℝ)^(r*12) := by
-      simp only [mul_pow,pow_mul,Nat.mul_comm N 12]
+      rw [mul_pow, ← pow_mul (4/3:ℝ) N 12, ← pow_mul (4/3:ℝ) 12 N,
+        ← pow_mul (3:ℝ) r 12, Nat.mul_comm N 12]
     _ ≤ ((4/3:ℝ)^12)^N*(3:ℝ)^(3*N) := by
       apply mul_le_mul_of_nonneg_left _ (by positivity)
       exact pow_le_pow_right₀ (by norm_num) (by omega)
