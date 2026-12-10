@@ -1,0 +1,1 @@
+{"id":"ge-v6-focus-73-grid-factorial-coefficient","directory":"research/nightfall/generation-extraction-v6","modules":["GESlowLeakGridFactorialCoefficient"],"declarations":["Nightfall.GEv6.InjectionLaw.grid_factorial_ratio_log","Nightfall.GEv6.InjectionLaw.grid_unperturbed_product_eq","Nightfall.GEv6.InjectionLaw.grid_raw_factor_decompose"]}
