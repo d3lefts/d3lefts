@@ -1,4 +1,4 @@
-import Statements
+import CorrectedProof
 
 namespace BranchMagic
 

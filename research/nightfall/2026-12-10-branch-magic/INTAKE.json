@@ -87,7 +87,7 @@
     },
     {
       "id": "6.6",
-      "status": "false as stated: counterexample submitted separately"
+      "status": "original refuted by successful run 48485969608; corrected general endpoint submitted; pending kernel and independent semantic review"
     },
     {
       "id": "7.1",
@@ -239,6 +239,6 @@
     }
   ],
   "headline_results": "A-M require mapping to the numbered results; examples, definitions and subsidiary statements require review too",
-  "blocker": "Proposition 6.6, page 10, claims error at least delta/M for every delta. K=[0,1], identity readout, M=1, delta=1, constant decoder 1/2 has worst-case error 1/2. Restrict delta to M times half the length of a contained segment, with M>0; alternatively lower bound min(delta/M, segment length/2). Author and reviewer approval required before a corrected frozen statement.",
-  "unit_scope": "Counterexample only; no manuscript endpoints certified. No modification to uploaded manuscript."
+  "blocker": "Proposition 6.6 original false; author authorized repair on 2026-12-10. See CORRECTION.md for revised statement and proof. No corrected PDF yet.",
+  "unit_scope": "Original counterexample and corrected Proposition 6.6 only; no manuscript E2E certification."
 }
