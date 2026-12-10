@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-1-core-representation-degree",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEv61CoreRepresentationDegree"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.core_representation_pullback_degree"
+  ]
+}
