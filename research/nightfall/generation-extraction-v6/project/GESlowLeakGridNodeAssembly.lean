@@ -94,8 +94,13 @@ theorem rounded_grid_interpolate_of_product (d r : ℕ) (hd : 2 ≤ d) (hr : 0 <
       · exact hsmall.trans (grid_node_strict d 1 i hd hl hid).le
     have hcoef (i : ℕ) (hi : i ∈ s.erase 0) :
       (∏ j ∈ (s.erase i).erase 0, gridNode d j / |gridNode d i - gridNode d j|) ≤ 2 := by
-      rw [erase_comm,hs]
-      exact hprod i (hs ▸ hi)
+      have he : (s.erase i).erase 0 = (s.erase 0).erase i := by
+        ext j
+        simp only [Finset.mem_erase]
+        tauto
+      rw [he,hs]
+      rw [hs] at hi
+      exact hprod i hi
     have h := reciprocal_grid_small_argument s (gridNode d) h0 hz hinj p hpD hv' x ((d:ℝ)^3)
       hx.le (by positivity) hpos hmin hkey hcoef
     exact h
@@ -113,7 +118,9 @@ theorem rounded_grid_interpolate_of_product (d r : ℕ) (hd : 2 ≤ d) (hr : 0 <
     have hmin : 2 ≤ x*(d:ℝ)^3 := by
       have hlt := lt_of_not_ge hsmall
       rw [gridNode,if_neg (by decide),← one_div] at hlt
-      have hh := (div_lt_iff₀ hkey0).mp hlt
+      have hh : (1:ℝ) < x*(gridRoundedKey d 1:ℝ) := by
+        apply (div_lt_iff₀ hkey0).mp
+        simpa only [Nat.cast_one] using hlt
       have hmul := mul_le_mul_of_nonneg_left hkey hx.le
       linarith
     have hpi : (1/2:ℝ) ≤ Real.pi^2/6 := by
