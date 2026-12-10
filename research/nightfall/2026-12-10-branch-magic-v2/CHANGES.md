@@ -1,0 +1,36 @@
+# Changes in v2 against the original PDF (SHA-256 d19e0d18…944)
+
+Numbering below is the original's; v2 keeps every theorem number, table number and page count (32).
+
+## Mathematical correction
+
+- **Proposition 6.6.** As stated, the bound δ/M fails for large δ (no error can exceed the size of the segment) and when M = 0. Replaced by: if K contains a segment of length 2ρ₀ > 0 and the repertoire has Euclidean operator norms at most M > 0, every deterministic adaptive protocol with per-reading errors at most δ has worst-case error at least min{δ/M, ρ₀}, hence at least δ/M for δ ≤ Mρ₀; the proof also covers M-Lipschitz readouts. This is the corrected statement recorded on `cert/branch-magic-20261210` (commit e68a380, `research/nightfall/2026-12-10-branch-magic/CORRECTION.md`), with the segment length renamed to avoid a clash with L and L₀. Dependent text: Theorem B now says the linear order is sharp "for small δ". Theorem 6.5 and the asymptotic sharpness claim are unchanged.
+
+## Corrected statements of fact about the verification
+
+- **Theorem 13.4, proof of the lower bound.** "finds no admissible O" now states what the enumeration finds: exactly six sets satisfy condition (i) for every pair, all of size 8, each with Σ m_j = 8 even, so none is admissible. (Recomputed independently by `t_count_check.py`.)
+- **Appendix A, item (iii).** "matched … and none matches" was false: six sets have zero syndrome and are excluded only by the mod-4 total-incidence condition. Rewritten accordingly.
+- **Appendix A.** The original named three scripts, two of which (`sync_check.py`, `t_count_check.py`) existed nowhere in the repository, and said Theorems 12.1/12.3, Example 7.3, Lemma 18.1, Table 5 and Section 15 were not covered, although the 2026-12-09 checker covers them. Rewritten: repository location and DOI placeholder, entry point, all nine scripts with their scope, the numpy/sympy dependency of the sweep replay, and an explicit list of what is not rechecked.
+- **Table 2 caption** now lists exactly which rows the scripts recheck. **Section 15** no longer says the sweep is unchecked (it is replayed exactly); the pair-system trials remain unchecked.
+
+## Abstract
+
+Rewritten from 378 to 249 words (each formula counted as one word) without symbols that are defined only later (emb, Čech cohomology notation, h_D, Q_Cl, d_eff). Same results, same order; the detailed list of index-two certificates, the coset-label remark and the Steane 3^L figures are left to Theorems G, J and M.
+
+## Wording and notation
+
+- Theorem 5.1: "one reading chosen from them" → "one reading chosen according to their values" (the final reading is not one of the k fixed ones).
+- Proposition 4.6(c): UW_k(K_k) = 0 → UW_{2k}(K_k) = 0, the width at the order being compared; the proof notes dim K_k ≤ 2k so (b) applies.
+- Theorem 12.1 and Proposition 16.3: the undefined B_q and B_{x₁x_{m+1}} are replaced by the polarizations written out.
+- cr(D) → cr D throughout (Theorem J, Lemma 8.4); ϵ → ε throughout (Theorem 6.4, Remark 18.3).
+- Theorem 16.1 rephrased so the statement fits the line.
+- §1.6: the stray raised mark after "verification scripts" is now a period.
+
+## Citations
+
+- [46]–[48] (author's Zenodo preprints): each DOI was resolved and the record checked (title, author); version and date added: [46] v1, 25 Nov 2026; [47] v1, 25 Nov 2026; [48] v1, 1 Dec 2026. DOIs and arXiv identifiers are now links.
+- [26], [27], [42] were checked against arXiv and are cited correctly; unchanged.
+
+## Not changed
+
+All other statements, proofs, tables, the acknowledgments and the reference list order.

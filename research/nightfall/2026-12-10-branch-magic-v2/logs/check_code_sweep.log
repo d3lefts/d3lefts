@@ -1,0 +1,6 @@
+# check_code_sweep.py -- Section 15 sweep, Table 4
+# python 3.13.18
+# exit status 0, 7.6 s
+Counts: {'accepted': 2290, 'Clifford equals upper': 1797, 'gap': 107, 'gap closed': 104, 'dual threshold': 386, 'unresolved': 3}
+Unresolved: [(7, 5, [66, 22, 104, 80, 92], 4, 5), (7, 5, [24, 73, 52, 4, 88], 4, 5), (8, 5, [166, 172, 245, 178, 9], 4, 5)]
+PASS: all six recorded counts reproduced
