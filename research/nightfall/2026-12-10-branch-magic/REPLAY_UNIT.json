@@ -1,5 +1,5 @@
 {
-  "id": "branch-magic-extended-replay",
+  "id": "branch-magic-application-reuse",
   "directory": "research/nightfall/2026-12-10-branch-magic",
   "modules": [
     "Main"
@@ -19,10 +19,14 @@
     "BranchMagic.seed_light_cross",
     "BranchMagic.seed_forced_kernels",
     "BranchMagic.seed_alternating",
-    "BranchMagic.seed_coset_coordinate"
+    "BranchMagic.seed_coset_coordinate",
+    "BranchMagic.code_wyner_dimension",
+    "BranchMagic.seed_t_witness",
+    "BranchMagic.steane_access",
+    "BranchMagic.steane_equal_counts"
   ],
-  "statement_module": "ExtendedStatements",
-  "statement_sha256": "11c127cb65f5243ca6e9656bb4f8d1e1301b0dbcca8feeb9537e55ba9c54f174",
+  "statement_module": "ApplicationStatements",
+  "statement_sha256": "4ccced36835c0695cc7a88dac990112b2ac24935a4fec8cf94bfd9d7032788bd",
   "statement_types": {
     "BranchMagic.prop66_counterexample": "BranchMagic.prop66Counterexample",
     "BranchMagic.prop66_corrected": "BranchMagic.prop66Corrected",
@@ -38,12 +42,33 @@
     "BranchMagic.seed_light_cross": "BranchMagic.seedLightCross",
     "BranchMagic.seed_forced_kernels": "BranchMagic.seedForcedKernels",
     "BranchMagic.seed_alternating": "BranchMagic.seedAlternating",
-    "BranchMagic.seed_coset_coordinate": "BranchMagic.seedCosetCoordinate"
+    "BranchMagic.seed_coset_coordinate": "BranchMagic.seedCosetCoordinate",
+    "BranchMagic.code_wyner_dimension": "BranchMagic.codeWynerDimension",
+    "BranchMagic.seed_t_witness": "BranchMagic.seedTWitness",
+    "BranchMagic.steane_access": "BranchMagic.steaneAccess",
+    "BranchMagic.steane_equal_counts": "BranchMagic.steaneEqualCounts"
   },
   "statement_sources": {
     "Statements": "8100121ff1f9057de15b8d3a33b0f09eb175648496a715b6b08db0659accbbbf",
     "CorrectedStatements": "2c4f8d5386b7c2ca8e488fee9025f34eb2cf07e1c782a6b6662a4c6c4e2b549a",
     "CoreStatements": "15d2ad146bfe9279a0a5513d944586352186d6d1bcd0837750fae27f7d2ab569",
-    "ExtendedStatements": "11c127cb65f5243ca6e9656bb4f8d1e1301b0dbcca8feeb9537e55ba9c54f174"
+    "ExtendedStatements": "11c127cb65f5243ca6e9656bb4f8d1e1301b0dbcca8feeb9537e55ba9c54f174",
+    "ApplicationStatements": "4ccced36835c0695cc7a88dac990112b2ac24935a4fec8cf94bfd9d7032788bd",
+    "GECommon": "2a3bbdfacbb9e4f86bb2c3b334efcb4b50e884161272f6f4ffbebf6f88891cee",
+    "GEComponent": "8ee231b91bebc8b050d1788879649e35b14a8cab5b4ccdaab04f11b86b4f4afe",
+    "GEOptimize": "bb18929b2a963f6b3359ad7bf7f3fc4af5aaf15e546b41dc71c4dcd66d8c41a8",
+    "GSPAffineInformation": "ae677ec71a5708e98a86ae413102074c3d3a74b6a7fdb019b01e946ea9045061",
+    "GSPClosure": "19cf00a131467605c20d5cacf2d762737674d5b2c36c9129efdcae6b54688381",
+    "GSPConditional": "84c9822d82db76d8e8740b29c5af96de60615884bfff13bde96563421dbddefc",
+    "GSPContext": "27347c52f0b956222b64d6f9f4238961a82247fdaa32796a6a691a67ddba5aa9",
+    "GSPCore": "9948fb9cf108b9fe8bd97b970ccf087c5a45744f67b03c648287835fb699765e",
+    "GSPFano": "19c7375896eb08e4e21856cbe2243e0d4fb867919246d0bcab4730056da54ee6",
+    "GSPInformation": "d9f616066977d2f25389d59abe1d05d5a54331b7494b578b174b2eb825d4d573",
+    "GSPLinear": "ec6075b776f19e49d152421923b1f55723c86a0b25b55bc6bcdfb292fc0b2b32",
+    "GSPMinima": "3935305f657b89bbac88467cc200698491cc50e7bb61a70eace0f179dc929052",
+    "GSPPredictive": "3af37768edfc47b80df1dd15bb3433ecd381e201baaebd3f7b7bc3d4d7fe955d",
+    "GSPQuotient": "e3a3ab546aebc5bd6f83e18cfd446a2d4b5ffd5010d771927e4e63980e9d9eec",
+    "GSPStatements": "dd29d89fb67687875bc38f8dae371b3eb82109885faa810aa687e49124733830",
+    "GSPStaticCode": "b046fa961e6121de0a5e3d25eee7eae060c5f6d4222c35737e5dbffaec2ad7d5"
   }
 }

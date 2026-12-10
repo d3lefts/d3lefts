@@ -45,7 +45,13 @@ theorem three_rectangles : threeRectangles := by
         phaseRect ζ 0 (w + (v1 + v2)) (v1 + v2) =
           phaseRect ζ 0 (w + v1) v1 := by
     simp only [phaseRect, zero_add, ha, hb, hd1, hd3, add_assoc w v1 v2]
-    simp [mul_assoc, mul_left_comm, mul_comm]
+    have cancel (a b d e f g : G) :
+        (a * b⁻¹ * d⁻¹ * e) * (f * e⁻¹ * a⁻¹ * g) = f * b⁻¹ * d⁻¹ * g := by
+      calc
+        _ = (a * a⁻¹) * (e * e⁻¹) * (f * b⁻¹ * d⁻¹ * g) := by ac_rfl
+        _ = _ := by simp
+    exact cancel (ζ (v1 + v2)) (ζ (w + v1)) (ζ v1)
+      (ζ (w + (v1 + v2))) (ζ 0) (ζ w)
   rw [h2, h3, h1] at hrel
   have hh : c * c = c * 1 := by simpa only [mul_one] using hrel
   exact hc (mul_left_cancel hh)

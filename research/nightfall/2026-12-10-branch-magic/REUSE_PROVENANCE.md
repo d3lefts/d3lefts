@@ -1,0 +1,6 @@
+# Repository reuse and manuscript custody
+
+- Imported the exact v2 manuscript/checker tree from Claude's commit bcf310ece21a3fee222b3f944ac12823cae14ffb, including the original PDF. This is evidence custody, not an independent review or a new version. Lemma 3.3(iii) is still uncorrected in v2.
+- Reused GSPStaticCode.code_wyner_dimension and its complete 16-module source closure from c36cb450a8e985bde0793164540e7e1ca04b47a4. Original named source/kernel/axiom receipt: https://github.com/d3lefts/d3lefts/actions/runs/47734920027, job 146353085341; theorem depends only on propext, Classical.choice, Quot.sound. All 16 source blobs copied byte-for-byte, SHA-256 locks in REPLAY_UNIT.json. The adapter binds the common-information clause of 17.2 to the actual finite product-generator infimum. General-latent equivalence and adaptive reconstruction remain separate review obligations.
+- The T-count witness is translated from v2 checks/t_count_check.py; the lower bound is not formalized. Steane access and count checks translate the finite classical part of checks/check_observation_transport.py; no quantum recoverability is inferred from them.
+- Existing pinned workflow unchanged, exact prior-object replay from 48489117898. Full-manuscript inventory remains unreviewed.

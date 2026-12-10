@@ -187,7 +187,7 @@
     },
     {
       "id": "13.4",
-      "status": "unmapped; no matching named receipt established"
+      "status": "mod-eight witness endpoint submitted; exhaustive lower bound only Python checked"
     },
     {
       "id": "14.1",
@@ -219,11 +219,11 @@
     },
     {
       "id": "17.2",
-      "status": "unmapped; no matching named receipt established"
+      "status": "Wyner identity recovered from GSP successful run 47734920027; exact source closure and typed adapter submitted; reconstruction costs not covered"
     },
     {
       "id": "18.1",
-      "status": "unmapped; no matching named receipt established"
+      "status": "Steane finite classical access and equal multiplicity endpoints submitted; general CSS and quantum channel claims open"
     },
     {
       "id": "18.2",
@@ -240,5 +240,12 @@
   ],
   "headline_results": "A-M require mapping to the numbered results; examples, definitions and subsidiary statements require review too",
   "blocker": "Original PDF contains two identified false statements; Proposition 6.6 repair authorized; Lemma 3.3(iii) proposed erratum. Complete formalization and independent semantic review remain outstanding.",
-  "unit_scope": "15 named scoped endpoints; not a reviewed manuscript inventory; full manuscript remains blocked"
+  "unit_scope": "19 named endpoints selected, scoped source replay only; no full typed inventory",
+  "successor": {
+    "commit": "bcf310ece21a3fee222b3f944ac12823cae14ffb",
+    "path": "research/nightfall/2026-12-10-branch-magic-v2/manuscript/Branch_to_Find_Magic_to_Hide_v2.pdf",
+    "sha256": "91f4cc000f757aaf09ab10f0a0b6d30220d7244f9288062c525237eac9a0101b",
+    "status": "author-directed revision, corrected 6.6; 3.3(iii) unchanged and false; not a reviewed frozen inventory",
+    "digestProvenance": "v2 repository README; exact Git tree imported, digest to verify in final inventory"
+  }
 }

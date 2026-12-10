@@ -1,0 +1,1085 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Branch to Find, Magic to Hide: Exact Prices for Adaptive Retrieval and Local Memory},pdfauthor={Devin J. Wright}}
+
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{mainthm}{\mainthmname}
+\newcommand{\mainthmname}{}
+\newenvironment{main}[1]{\renewcommand{\mainthmname}{#1}\begin{mainthm}}{\end{mainthm}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\emb}{\operatorname{emb}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Hc}{\check H}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\Rc}{\mathcal R}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\cR}{\operatorname{cr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\hD}{h_D}
+\newcommand{\heta}{h_\eta}
+\newcommand{\QCl}{Q_{\mathrm{Cl}}}
+\newcommand{\KCl}{K^*_{\mathrm{Cl}}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\RM}{\mathrm{RM}}
+\newcommand{\CW}{C_{\mathrm W}}
+\newcommand{\deff}{d_{\mathrm{eff}}}
+\newcommand{\wmax}{w_{\max}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\lo}{\one_{\log}}
+\newcommand{\READ}{\texttt{READ}}
+% Set this to the archive DOI once it is assigned, e.g. \href{https://doi.org/10.5281/zenodo.NNNNNNN}{10.5281/zenodo.NNNNNNN}
+\newcommand{\ArchiveDOI}{(to be assigned)}
+
+\title[Branch to find, magic to hide]{Branch to Find, Magic to Hide:\\ Exact Prices for Adaptive Retrieval and Local Memory}
+\author{Devin J. Wright}
+\date{December 2026}
+\subjclass[2020]{Primary 54F45, 68Q25, 81P45, 94B05; Secondary 57N35, 05C10, 41A46, 81P68}
+\keywords{Adaptive observation, embedding dimension, Urysohn width, van Kampen--Flores theorem, Hanani--Tutte theorem, quantum marginal problem, stabilizer states, Clifford hierarchy, T-count, Knill--Laflamme conditions, binary linear codes, covering radius, CSS codes, secret sharing}
+\begin{document}
+\begin{abstract}
+Two observation problems are solved exactly; one instruction decides each.
+
+\emph{Retrieval.} A reader learns a point of a compact metric space $X$ from continuous scalar readings chosen adaptively. If the choice depends continuously on past readings, the reader is no stronger than a fixed questionnaire at any error level; exact recovery costs the least dimension of a Euclidean space containing a copy of $X$. A reader that may branch needs only $\dim X$ or $\dim X+1$, and $\dim X+1$ when the \v Cech cohomology of $X$ with $\Z_2$ coefficients is nonzero in degree $\dim X$. On polyhedra, linear readings ending in one choice from a fixed menu suffice; the bounds are sharp on van Kampen--Flores complexes, and the saving survives bounded adversarial noise.
+
+\emph{Memory.} An equal-amplitude phase state on a binary linear code is read through its $k$-body marginals. We determine the worst stabilizer order on every code and reduce general phases to a quotient code. On a $[22,7,5]$ code every stabilizer state is determined by its $9$-body marginals but some phase state needs $10$; hiding the extra coherence is exactly the off-diagonal half of the Knill--Laflamme condition. The least T-count that hides is $9$, and among CCZ phase polynomials three CCZ gates are needed. Gluing $m$ copies along one shared bit gives $[22m,6m+1,5]$ codes with worst stabilizer and general orders $9m$ and $10m$, so this price grows linearly in length.
+
+\emph{Transport.} One CSS encoding scales classical query risk and quantum marginal distinguishability by the same factor. Finite certificates are rechecked by accompanying scripts.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Knowing a state, reaching it and using it carry different prices. This paper computes these prices exactly in two settings where they separate cleanly, and in each it identifies the single instruction whose presence or absence decides the price. In the classical setting the instruction is a branch in the reader's control flow. In the quantum setting it is a non-Clifford gate in the writer's circuit. The two settings use different mathematics (dimension theory and embedding obstructions on one side, stabilizer codes and phase equations on the other). They are joined by a common bookkeeping (Section~\ref{sec:prices}) and by one encoding theorem that transports both kinds of price at once (Section~\ref{sec:transport}). We do not claim a deeper reduction between them; Section~\ref{sec:discussion} says precisely what is and is not connected.
+
+\subsection{Retrieval: the price of a branch}
+A hidden point $x$ lies in a compact metric space $X$ of covering dimension $k$. A reader learns values $g(x)$ of continuous functions $g\colon X\to\R$, choosing each $g$ after the earlier values, and pays one unit per reading. A \emph{questionnaire} fixes its functions in advance; its least exact length is $F(X)$. A \emph{smooth} reader chooses each function as a continuous function of its past readings; its least length is $C(X)$. A \emph{branching} reader chooses arbitrarily; its least length is $A(X)$. Plainly $A\le C\le F$.
+
+\begin{main}{Theorem A (Smooth readers are questionnaires; Theorem~\ref{thm:collapse}, Proposition~\ref{prop:width})}
+$C(X)=F(X)=\emb(X)$, the least $m$ with $X\hookrightarrow\R^m$. For every $m$ the least worst-case error of smooth readers with $m$ readings equals that of questionnaires, namely $\inf_\Phi\sup_y\rad\Phi^{-1}(y)$ over continuous $\Phi\colon X\to\R^m$. This is a Euclidean-target Urysohn width: it is at least half the Urysohn $m$-width, but unlike that width it can stay bounded away from $0$ for $\dim X\le m<\emb X$.
+\end{main}
+
+\begin{main}{Theorem B (One jump is enough; Theorems~\ref{thm:dimension}, \ref{thm:onejump}, \ref{thm:cohom}, \ref{thm:linearnoise})}
+$k\le A(X)\le k+1$, and $A(X)\ge q+1$ whenever $\Hc^q(X;\Z_2)\ne0$ with $q\ge1$; in particular $A(X)=k+1$ if $\Hc^k(X;\Z_2)\ne0$. The value $k+1$ is attained by $k$ fixed readings and one adaptively chosen reading. On a compact polyhedron all readings can be linear and the last one comes from a fixed menu of $k+1$ linear forms. With such a menu, readings perturbed by at most $\delta$ still give error $L_0\delta$, and for small $\delta$ this linear order is sharp for bounded linear repertoires.
+\end{main}
+
+\begin{main}{Theorem C (Branch once or pay double; Theorems~\ref{thm:factor}, \ref{thm:vkf}, \ref{thm:frontier})}
+For $\dim X=k\ge1$, $A(X)\le C(X)\le 2k+1\le 2A(X)+1$, and $C(X)\le 2A(X)-1$ if $\Hc^k(X;\Z_2)\ne0$. On the van Kampen--Flores complex $K_k=\Delta^{(k)}_{2k+2}$, $A=k+1$, $C=F=2k+1$, every smooth reader with $2k$ readings errs by at least $1/\sqrt{2(k+1)}$, and after $p$ fixed readings, $k\le p\le 2k$, the least final menu has exactly $2k+1-p$ options, attained by linear forms.
+\end{main}
+
+\begin{main}{Theorem D (Planarity decides the price on networks; Theorem~\ref{thm:graphs})}
+For a finite graph $G$ with at least one edge that is not a disjoint union of paths and isolated vertices, $A(G)=2$, while $C(G)=3$ if $G$ is nonplanar and $C(G)=2$ otherwise.
+\end{main}
+
+\begin{main}{Theorem E (Approximation on the ball; Corollary~\ref{cor:ball})}
+On the Euclidean unit ball $B_m$, every smooth reader with $m-1$ readings has worst-case error exactly $1$, the error of reading nothing. Branching readers reach every $\varepsilon>0$ with $\lceil\log_2m\rceil+1$ readings \cite{KNU} and need $\lceil\log_2(m+1)\rceil$ for any error below $1$ \cite{Ull}.
+\end{main}
+
+\subsection{Memory: the price of magic}
+A binary linear code $C\subseteq\F_2^n$ of dimension $r$, with encoding $x\mapsto c(x)$ from $V=\F_2^r$, carries the \emph{phase memories} $\psi_\zeta=2^{-r/2}\sum_{x\in V}\zeta(x)\ket{c(x)}$, $|\zeta|=1$. A reader sees all $k$-body marginals and must single out the memory among all $n$-qubit states. The price $K(\psi)$ is the least such $k$; $K^*(C)$ and $\KCl(C)$ are its worst values over all memories and over stabilizer memories, and $\mu(C)=K^*(C)-\KCl(C)$ is the \emph{magic price}. The invariants $\hD$ (dual generation weight), $\QCl$ (quadratic visibility) and $\heta$ (covering-radius bound) are defined in Section~\ref{sec:codes}.
+
+\begin{main}{Theorem F (Clifford memories; Theorem~\ref{thm:clifford})}
+$\KCl(C)=\max(\hD(C),\QCl(C))$ for every binary linear code.
+\end{main}
+
+\begin{main}{Theorem G (Reduction, windows and certificates; Theorems~\ref{thm:quotient}, \ref{thm:sandwich}, \ref{thm:windows}, \ref{thm:indextwo}, \ref{thm:certificates}, \ref{thm:thirdlevel})}
+$\max(\hD,\QCl)\le K^*\le\max(\hD,\heta)$. Above $\max(\hD,\cR D)$ the competitors of a memory are correlation matrices on an explicit quotient code. Beyond index two, every window with trivial kernel forces the corresponding coherence for every phase. At index two, determination fails exactly when the phase solves a system of four-point equations, which is decided by an integer certificate for general phases, by a binary certificate for Clifford phases, and by a $\Z_8$ odd-set criterion for third-level phases, which also computes their least T-count.
+\end{main}
+
+\begin{main}{Theorem H (The covering-radius bound is not the answer; Theorems~\ref{thm:gap9}, \ref{thm:gapfamily})}
+On a $[9,5,2]$ code, $K^*=\KCl=5<6=\heta$. On the codes $E_t=E\oplus\F_2^t$ obtained from a $[6,4,2]$ code $E$ by adding $t$ free coordinates, $K^*=\KCl=t+3<t+4=\heta$ for all $t\ge1$.
+\end{main}
+
+\begin{main}{Theorem I (Magic hides, and how much; Theorems~\ref{thm:seed}, \ref{thm:ccz}, \ref{thm:tcount})}
+There is a $[22,7,5]$ code $C_{22}$ with $\hD=4$, $\KCl=9$ and $K^*=10$. A cubic memory written with three CCZ gates is $9$-equivalent to its dephasing across a hyperplane. Among CCZ phase polynomials, three CCZ gates are necessary. Among diagonal memories on the third level of the Clifford hierarchy, the least T-count that hides is exactly $9$, below the T-count $14$ of two CCZ gates.
+\end{main}
+
+\begin{main}{Theorem J (Hiding is half of Knill--Laflamme; Proposition~\ref{prop:kl})}
+At index two, a memory hides at order $k$ exactly when its two coset components $\ket a,\ket b$ satisfy $\bra aE\ket b=0$ for every Pauli $E$ of weight at most $k$. The diagonal half $\bra aE\ket a=\bra bE\ket b$ always fails at order $\cR D$; on $C_{22}$ it fails on a single qubit. The coset label is local while the coherence is not.
+\end{main}
+
+\begin{main}{Theorem K (The magic price grows linearly; Theorem~\ref{thm:sync}, Corollary~\ref{cor:sync})}
+For every $m\ge1$ the synchronized code $E_m=C_{22}^{\langle m\rangle}$, made of $m$ copies of $C_{22}$ sharing their coset bit, is a $[22m,6m+1,5]$ code with $\hD=4$, $\KCl=9m$ and $K^*=10m$, the latter over \emph{all} unimodular phases. Every order in $\{9m,\dots,10m\}$ is the exact order of some memory, order $9m+j$ by a memory using at most $3j$ CCZ gates or T-count at most $9j$. So $\mu(E_m)=m=n/22$.
+\end{main}
+
+\subsection{Application and transport}
+\begin{main}{Theorem L (The application decides the price; Theorems~\ref{thm:tasks}, \ref{thm:ladder}, Proposition~\ref{prop:rm})}
+For every classical task, smooth readers are questionnaires at every error level. For every code memory, order $\hD$ confines competitors to the code space, order $\max(\hD,\cR D)$ fixes their diagonal, and order $k\ge\max(\hD,\cR D)$ fixes all coherence inside cosets of a subcode $C_k$: the whole magic price is charged to coherence between cosets. On $\RM(1,m)$, $m\ge3$, the first two rungs cost $4$ and the last costs $2^{m-1}+1$.
+\end{main}
+
+\begin{main}{Theorem M (One encoding transports both profiles; Theorems~\ref{thm:transport}, \ref{thm:encoded})}
+Let $B\subseteq B^\perp=F\subseteq\F_2^{n_0}$ be a CSS pair with $\dim F/B=1$, effective distance $\deff$ and check weight $\wmax$. Under $L$ levels of the induced encoding, for every outer task, source law and loss, $R_L(q)=R_0(\lfloor q/\deff^L\rfloor)$ for adaptive and for fixed readers, and $d_k(J_L\rho J_L^*,J_L\sigma J_L^*)=d_{\lfloor k/\deff^L\rfloor}(\rho,\sigma)$ for all states; if $\wmax<2\deff$, exact determination orders $K\ge2$ scale by $\deff^L$. On the Steane instance ($\deff=3$, $\wmax=4$) the encoded $C_{22}$ family has support, stabilizer and general orders $4\cdot3^L$, $9\cdot3^L$ and $10\cdot3^L$ within the transported class of memories.
+\end{main}
+
+The two amplifications of the seed separation, Theorems K and M, trade different resources: synchronization keeps the support order at $4$ and allows every phase, while the Steane encoding keeps the number of non-Clifford gates fixed but restricts the memory class (Table~\ref{tab:amplify}).
+
+\subsection{What is new}
+The topological inputs to Part I are classical: Hurewicz's theorems on dimension-lowering maps \cite{Hur33,HW41,Eng95}, the Menger--N\"obeling theorem, the Leray spectral sequence \cite{Bre97}, the van Kampen--Flores theorem \cite{vK32,Flo33,Mat03}, the strong Hanani--Tutte theorem \cite{Tut70,PSS07,Sch13} and the Borsuk--Ulam theorem. The contribution is an observation model that separates continuity of the questions from continuity of their selection, and the exact costs it forces. The quantum inputs to Part II are the stabilizer formalism \cite{Got97,DD03}, determination of stabilizer states by marginals \cite{Wu15}, Reed--Muller duality \cite{MS77}, the classification of diagonal third-level gates \cite{CGK17}, the Reed--Muller view of T-count \cite{AM19} and CSS codes \cite{CS96,Ste96}. New are Theorems F--K, the application ladder and the transport law.
+
+\begin{table}[t]
+\caption{Exact reading costs for the full class of continuous readings; $\tau=C-A$ is the price of continuity. The last row concerns approximation with error below $1$.}\label{tab:reading}
+\small
+\begin{tabular}{lccccc}\toprule
+State space $X$ & $\dim X$ & $A(X)$ & $C(X)=F(X)$ & $\tau$ & Source\\\midrule
+cube $[0,1]^k$ & $k$ & $k$ & $k$ & $0$ & Thm.~\ref{thm:dimension}\\
+sphere $S^k$ & $k$ & $k+1$ & $k+1$ & $0$ & Cor.~\ref{cor:manifold}\\
+closed orientable surface & $2$ & $3$ & $3$ & $0$ & Cor.~\ref{cor:manifold}\\
+$\R P^2$, Klein bottle & $2$ & $3$ & $4$ & $1$ & Ex.~\ref{ex:rp2}\\
+planar graph, not a union of paths & $1$ & $2$ & $2$ & $0$ & Thm.~\ref{thm:graphs}\\
+nonplanar graph & $1$ & $2$ & $3$ & $1$ & Thm.~\ref{thm:graphs}\\
+van Kampen--Flores $K_k$ & $k$ & $k+1$ & $2k+1$ & $k$ & Thm.~\ref{thm:vkf}\\
+ball $B_m$, error $<1$ & $m$ & $\Theta(\log m)$ & $m$ & --- & Cor.~\ref{cor:ball}\\\bottomrule
+\end{tabular}
+
+\bigskip
+\caption{Exact orders for phase memories on binary linear codes. $\cR D$ is the covering radius of the dual code. The scripts of Appendix~\ref{app:data} recheck the rows for $C_{22}$, $C_9$, $E_1$, the even-weight, Hamming, simplex and tensor-square codes and $\RM(1,m)$, $m=3,4,5$, and the parameters of $E_2$.}\label{tab:codes}
+\setlength{\tabcolsep}{5pt}\begin{tabular}{lccccccc}\toprule
+Code & $\hD$ & $\cR D$ & $\QCl$ & $\KCl$ & $K^*$ & $\max(\hD,\heta)$ & Source\\\midrule
+repetition $[n,1,n]$, $n\ge2$ & $2$ & $1$ & $n$ & $n$ & $n$ & $n$ & Ex.~\ref{ex:small}\\
+even weight $[3,2,2]$ & $3$ & $1$ & $2$ & $3$ & $3$ & $3$ & Ex.~\ref{ex:small}\\
+Hamming $[7,4,3]$ & $4$ & $3$ & $4$ & $4$ & $4$ & $4$ & Ex.~\ref{ex:small}\\
+simplex $[7,3,4]$ & $3$ & $1$ & $4$ & $4$ & $4$ & $4$ & Ex.~\ref{ex:small}\\
+$[3,2,2]^{\otimes2}=[9,4,4]$ & $3$ & $2$ & $4$ & $4$ & $4$ & $4$ & Ex.~\ref{ex:small}\\
+$\RM(1,m)$, $m\ge3$ & $4$ & $2$ & $2^{m-1}{+}1$ & $2^{m-1}{+}1$ & $2^{m-1}{+}1$ & $2^{m-1}{+}1$ & Prop.~\ref{prop:rm}\\
+$C_9=[9,5,2]$ & $4$ & $3$ & $5$ & $5$ & $5$ & $6$ & Thm.~\ref{thm:gap9}\\
+$E_t=[6{+}t,4{+}t,1]$ & $4$ & $2{+}t$ & $t{+}3$ & $t{+}3$ & $t{+}3$ & $t{+}4$ & Thm.~\ref{thm:gapfamily}\\
+$C_{22}=[22,7,5]$ & $4$ & $3$ & $9$ & $9$ & $10$ & $10$ & Thm.~\ref{thm:seed}\\
+$E_m=C_{22}^{\langle m\rangle}=[22m,6m{+}1,5]$ & $4$ & $\le3m$ & $9m$ & $9m$ & $10m$ & $10m$ & Cor.~\ref{cor:sync}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Related work}
+\emph{Adaptivity in information-based complexity.} For linear problems on convex balanced sets adaptive information gains at most a factor two in error at fixed cardinality \cite{GM80,TWW88,Nov96}. Our gains are in cardinality at zero error on nonconvex spaces. Krieg, Novak and Ullrich \cite{KNU} showed that $\lceil\log_2m\rceil+1$ adaptively chosen continuous functionals recover vectors of $\R^m$ to any accuracy and that the resulting algorithm cannot be continuous; Ullrich \cite{Ull} proved the matching adaptive Borsuk--Ulam theorem; and \cite{KNPU} characterizes adaptive continuous information under deterministic noise by entropy numbers. Theorem A shows that discontinuity of the selection carries the entire benefit; Theorems~\ref{thm:robust}--\ref{thm:linearnoise} work in the bounded-noise model of \cite{KNPU} but for exact menus on polyhedra.
+
+\emph{Widths and topology of algorithms.} Urysohn widths and waists \cite{Gro88,Gut14} measure how small the fibres of maps to $m$-dimensional complexes can be; Proposition~\ref{prop:width} identifies the smooth-reader error with a Euclidean-target variant. Smale \cite{Sma87} and Vassiliev \cite{Vas88} priced the branchings an algorithm needs, Farber \cite{Far03} defined topological complexity in the tradition of the Schwarz genus \cite{Sch66}, and Ben-Or \cite{BenOr83} and Blum--Shub--Smale \cite{BSS89} bounded branching computations by topology. Here topology prices the reading budget of a computation that does \emph{not} branch.
+
+\emph{Parts and wholes of quantum states.} Generic pure states are determined by small marginals \cite{LPW02,LW02,JL05}; $n$-qubit GHZ states are the exceptions for $(n-1)$-body marginals \cite{WL08}; stabilizer states are determined on the supports of a generating set \cite{Wu15}. Boolean phase memories are encoded hypergraph states \cite{RHBM13}; CCZ and T lie on the third level of the Clifford hierarchy \cite{GC99,CGK17} and supply magic \cite{BK05}. Determination by marginals need not make a state a unique ground state \cite{KJTV19}. Quantum error correction asks the full Knill--Laflamme condition \cite{KL97}; Proposition~\ref{prop:kl} isolates its off-diagonal half.
+
+\emph{Secret sharing and composition.} Quantum secret sharing \cite{CGL99}, CSS codes \cite{CS96,Ste96} and the Steane code are classical; composition theorems for query complexity \cite{GLSS23} transfer endpoints, whereas Theorem M transfers whole profiles of two different kinds at once. Synchronization (Section~\ref{sec:sync}) is a fibre product of codes over one bit; what is new is that it adds both worst determination orders exactly despite arbitrary Clifford couplings between the blocks.
+
+\subsection{Organization}
+Section~\ref{sec:prices} fixes the bookkeeping. Part I (Sections~\ref{sec:model}--\ref{sec:graphs}) prices the branch. Part II (Sections~\ref{sec:codes}--\ref{sec:hierarchy}) prices magic; Section~\ref{sec:sync} proves the linear magic price. Part III (Sections~\ref{sec:application}--\ref{sec:consequences}) prices applications and proves the transport law. Section~\ref{sec:discussion} discusses scope and open problems. Appendix~\ref{app:data} lists certificate data and the verification scripts.
+
+\section{Three layers and their prices}\label{sec:prices}
+\begin{definition}[Retrieval problems and prices]
+A \emph{retrieval problem} consists of (i) a set $S$ of states and a subset $M\subseteq S$ of memories; (ii) an \emph{interface}: for each budget $m\in\{0,1,\dots\}$ a family $\mathcal P_m$ of maps $T\colon S\to\mathcal T$, with $\mathcal P_m\subseteq\mathcal P_{m+1}$ up to padding; (iii) an \emph{application}: a relation $\mathcal A\subseteq M\times S$ containing the diagonal pairs. A scheme $T$ \emph{serves} $\mathcal A$ if $T(\psi)=T(\rho)$ implies $(\psi,\rho)\in\mathcal A$ for $\psi\in M$, $\rho\in S$. The \emph{price} $\pi(M,\mathcal P,\mathcal A)$ is the least $m$ such that some scheme in $\mathcal P_m$ serves $\mathcal A$.
+\end{definition}
+
+\begin{definition}[Instruction prices]
+Fix a retrieval problem. (i) If an interface $\mathcal P'$ extends $\mathcal P$ by an extra reading instruction, the price of that instruction is $\pi(M,\mathcal P,\mathcal A)-\pi(M,\mathcal P',\mathcal A)\ge0$. (ii) If a memory class $M'\supseteq M$ is written with an extra write instruction, its price is $\pi(M',\mathcal P,\mathcal A)-\pi(M,\mathcal P,\mathcal A)\ge0$. (iii) If $\mathcal A'\subseteq\mathcal A$ is a finer application, the price of the refinement is $\pi(M,\mathcal P,\mathcal A')-\pi(M,\mathcal P,\mathcal A)\ge0$.
+\end{definition}
+
+The inequalities hold because serving is monotone: a scheme that serves a finer application serves a coarser one, a scheme that serves a larger memory class serves a smaller one, and a larger interface contains every scheme of a smaller one. In Part I the memory class is $M=S=X$ and the interface varies (fixed, continuous or branching control); the branch price $C(X)-A(X)$ lies between $\emb X-\dim X-1$ and $\emb X-\dim X$. In Part II the interface is fixed (all $k$-body marginals, price $k$) and the memory class varies; the magic price is $K^*(C)-\KCl(C)$, which is $1$ on $C_{22}$ and $m$ on $E_m$. Part III varies the application. This framework organizes the results; it is not used to derive them.
+
+\bigskip\noindent\textbf{Part I. Retrieval: the price of a branch}
+
+\section{Reading protocols}\label{sec:model}
+Let $X$ be a compact metric space with more than one point, and give $C(X,\R)$ the supremum norm. A \emph{readout class} is a subset $\Rc\subseteq C(X,\R)$; the \emph{full class} is $C(X,\R)$.
+
+\begin{definition}[Protocols]
+A \emph{protocol} of length $m$ with readouts in $\Rc$ consists of selection maps $s_1,\dots,s_m$ defined with transcripts $T_t\colon X\to\R^t$ as follows: $T_0(x)=()$, $H_{t-1}=T_{t-1}(X)$ is the set of attainable histories, $s_t\colon H_{t-1}\to\Rc$, and $T_t(x)=(T_{t-1}(x),s_t(T_{t-1}(x))(x))$. The protocol is \emph{fixed} if every $s_t$ is constant, \emph{continuous} (or \emph{smooth}) if every $s_t$ is continuous on $H_{t-1}\subseteq\R^{t-1}$, and \emph{branching} in general. It is \emph{exact} if $T_m$ is injective. The least lengths of exact protocols are $F_\Rc(X)$, $C_\Rc(X)$, $A_\Rc(X)$; for the full class we drop the subscript.
+\end{definition}
+
+A protocol whose selections are $s_t=\Phi(\theta_t(\cdot),\cdot)$ for a jointly continuous family $\Phi\colon\Theta\times X\to\R$ and continuous parameter policies $\theta_t$ is continuous, because $X$ is compact; neural policies with continuous activations are an instance. In machine terms (Remark~\ref{rem:jump}) a protocol is a program with free arithmetic and one costly instruction \READ\ $g$: a fixed protocol names its operands in the program text, a continuous one computes them by continuous operations (indirect addressing without comparisons), and a branching one may also compare and jump.
+
+\begin{definition}[Errors]
+Let $X\subseteq(Z,d)$. The worst-case error of a protocol with decoder $D\colon\R^m\to Z$ is $\sup_xd(x,D(T_m(x)))$; its infimum over decoders and protocols of length $m$ in the respective classes is $E^F_\Rc(X,m)$, $E^C_\Rc(X,m)$, $E^A_\Rc(X,m)$. For $S\subseteq Z$, $\rad S=\inf_{z\in Z}\sup_{s\in S}d(z,s)\ge\diam S/2$.
+\end{definition}
+
+Decoders are unrestricted, so every lower bound below holds against unlimited post-processing. We write $\emb X$ for the least $m$ such that $X$ embeds in $\R^m$; $\emb X\le2\dim X+1$ by Menger--N\"obeling \cite[Ch.~V]{HW41}.
+
+\begin{lemma}[Elementary properties]\label{lem:basic}
+(i) $A_\Rc\le C_\Rc\le F_\Rc$. (ii) Full-class costs are monotone under closed subspaces. (iii) If $f$ is the first reading of an exact branching protocol on $X$, then $A(X)\ge1+\sup_yA(f^{-1}(y))$. (iv) $A(X)=1$ if and only if $\emb X=1$.
+\end{lemma}
+\begin{proof}
+(i) is clear. (ii) Restriction $C(X,\R)\to C(Y,\R)$ is continuous. (iii) After the value $y$, the remaining selections restricted to $f^{-1}(y)$ form an exact protocol whose readouts, by Tietze, range over the full class of the fibre; if the fibre is a point its cost is $0$. (iv) A one-reading exact protocol is a continuous injection $X\to\R$, an embedding by compactness.
+\end{proof}
+
+\section{Smooth readers are questionnaires}\label{sec:collapse}
+\begin{lemma}\label{lem:totalmap}
+The transcript of a continuous protocol is a continuous map $X\to\R^m$.
+\end{lemma}
+\begin{proof}
+Evaluation $C(X,\R)\times X\to\R$ is continuous since $|g(x)-g_0(x_0)|\le\|g-g_0\|_\infty+|g_0(x)-g_0(x_0)|$. If $T_{t-1}$ is continuous, so is $x\mapsto s_t(T_{t-1}(x))(x)$; induct.
+\end{proof}
+
+\begin{theorem}[Collapse of smooth adaptivity]\label{thm:collapse}
+Let $\Rc\subseteq C(X,\R)$ be any readout class. (a) $C_\Rc(X)\ge\emb X$, and $C(X)=F(X)=\emb X$. (b) For every $m$ and $X\subseteq(Z,d)$,
+\[E^C_\Rc(X,m)\ \ge\ E^C(X,m)=E^F(X,m)=\inf_{\Phi\in C(X,\R^m)}\ \sup_{y\in\Phi(X)}\ \rad\Phi^{-1}(y).\]
+\end{theorem}
+\begin{proof}
+(a) An exact continuous protocol yields a continuous injection $T_m\colon X\to\R^m$, an embedding; conversely the coordinates of an embedding form an exact questionnaire. (b) The coordinates of $\Phi=T_m$ form a fixed full-class protocol with the same transcript, hence the same error under every decoder; for fixed $\Phi$ the best decoder returns near-Chebyshev centres of fibres.
+\end{proof}
+
+No modulus of continuity is imposed, so arbitrarily steep continuous selection gives nothing.
+
+\begin{corollary}[No sigmoid is steep enough]
+Let $\Phi\colon\Theta\times X\to\R$ be continuous and let $\pi_1,\dots,\pi_m$ be continuous policies, for example neural networks with continuous activations, where $\pi_t$ maps the first $t-1$ readings to a parameter $\theta_t\in\Theta$. The resulting protocol satisfies every lower bound for fixed protocols in Theorem~\ref{thm:collapse}, uniformly over all weights and all slopes of the activations.
+\end{corollary}
+\begin{proof}
+The selections $s_t=\Phi(\pi_t(\cdot),\cdot)$ are continuous into $C(X,\R)$ because $X$ is compact, so the protocol is continuous.
+\end{proof}
+
+\begin{corollary}[Soft attention]\label{cor:attention}
+Let $g_1,\dots,g_N\in C(X,\R)$ be a menu. A \emph{soft-attention} protocol reads $s_t(h)=\sum_jw_{t,j}(h)g_j$ with $w_t$ continuous into the simplex (e.g.\ $w_t=\mathrm{softmax}(\varphi_t/T)$, $T>0$); a \emph{hard-attention} protocol reads $g_{j_t(h)}$ for an arbitrary index rule. Every soft-attention protocol is continuous, so exact recovery needs $\emb X$ readings and $m$ readings err by at least $E^F(X,m)$, uniformly over menus, scores and temperatures. On $K_k$ (Theorem~\ref{thm:vkf}) soft attention with $2k$ readings errs by at least $1/\sqrt{2(k+1)}$, while hard attention over $2k+1$ linear forms is exact with $k+1$ readings.
+\end{corollary}
+\begin{proof}
+$w\mapsto\sum_jw_jg_j$ is affine with finitely many terms, so each $s_t$ is continuous; apply Theorem~\ref{thm:collapse}, Theorem~\ref{thm:vkf}(d) and the protocol of Theorem~\ref{thm:onejump}.
+\end{proof}
+
+\begin{remark}[Scope of the attention reading]
+The corollary concerns attention that selects what to observe when readings are costly and recovery is worst-case, as in active sensing, tool calls or retrieval from an external store; a read returning a vector in $\R^d$ counts as $d$ readings. It says nothing about a layer that blends its whole context, which reads everything, nor about average-case or randomized selection.
+\end{remark}
+
+\begin{proposition}[Smooth error as a Euclidean Urysohn width]\label{prop:width}
+For $X\subseteq(Z,d)$ compact, let $UW_m(X)$ be the infimum, over continuous maps $\pi$ from $X$ to $m$-dimensional polyhedra, of $\sup_p\diam\pi^{-1}(p)$ \cite{Gro88,Gut14}. Then (a) $UW_m(X)\le2E^C(X,m)$; (b) $UW_m(X)=0$ whenever $\dim X\le m$; (c) for $K_k$ and $m=2k$: $UW_{2k}(K_k)=0$ while $E^C(K_k,2k)\ge1/\sqrt{2(k+1)}$. So smooth readers are charged by a Euclidean target, not by dimension: for $\dim X\le m<\emb X$ the polyhedral width vanishes while the Euclidean one can stay bounded below.
+\end{proposition}
+\begin{proof}
+(a) A continuous $\Phi\colon X\to\R^m$ has compact image in a cube, an $m$-dimensional polyhedron, and $\diam\le2\rad$; apply Theorem~\ref{thm:collapse}(b). (b) For every $\varepsilon>0$ a finite open cover of mesh $<\varepsilon$ and order $\le m+1$ has a nerve of dimension $\le m$, and a partition of unity gives a map to it whose fibres lie in single members of the cover \cite[Ch.~V]{HW41}. (c) $\dim K_k=k\le2k$, so (b) applies, and the bound is Theorem~\ref{thm:vkf}(d).
+\end{proof}
+
+\begin{corollary}[Approximation on the ball]\label{cor:ball}
+Let $B_m\subset\R^m$ be the closed Euclidean unit ball, $m\ge2$. (a) Every continuous protocol of length $m-1$ has worst-case error at least $1$, so $E^C(B_m,m-1)=1$, while $m$ fixed linear readings are exact. (b) For every $\varepsilon>0$ some branching protocol with $\lceil\log_2m\rceil+1$ continuous readings has error at most $\varepsilon$ \cite[Thm.~1]{KNU}, and every branching protocol with error below $1$ uses at least $\lceil\log_2(m+1)\rceil$ readings \cite{Ull}.
+\end{corollary}
+\begin{proof}
+(a) By Borsuk--Ulam the continuous transcript restricted to $S^{m-1}$ identifies some $x$ and $-x$, and every decoder output is at distance $\ge1$ from one of them; the constant decoder $0$ has error $1$. (b) \cite{KNU} works in the maximum norm on $\R^m$; rescale the accuracy by $\sqrt m$. \cite{Ull} shows that $n$ adaptive continuous functionals with $2^n\le m$ identify two antipodal points of a sphere.
+\end{proof}
+
+\section{Branching readers: dimension, cohomology and one jump}\label{sec:branch}
+\begin{theorem}[Dimension sandwich]\label{thm:dimension}
+If $\dim X=k<\infty$ then $k\le A(X)\le k+1$, and $k+1$ is attained by $k$ fixed readings followed by one reading chosen according to their values.
+\end{theorem}
+\begin{proof}
+\emph{Lower bound.} By induction on $a$: if $A(Y)\le a$ then $\dim Y\le a$. For the first reading $f$ of an exact protocol, each fibre has $A\le a-1$ by Lemma~\ref{lem:basic}(iii), hence dimension $\le a-1$, and Hurewicz's theorem for the closed map $f$ gives $\dim Y\le\dim f(Y)+\sup_y\dim f^{-1}(y)\le a$ \cite[Ch.~VI]{HW41}, \cite[\S1.12]{Eng95}. \emph{Upper bound.} Hurewicz gives $h\colon X\to\R^k$ with zero-dimensional fibres \cite{Hur33}, \cite[\S1.12]{Eng95}. A zero-dimensional compactum embeds in the Cantor set, hence in $\R$; choose for each attainable $y$ an injection $g_y$ of $h^{-1}(y)$ into $\R$, extended by Tietze. Read $h_1,\dots,h_k$, then $g_{h(x)}$.
+\end{proof}
+
+\begin{theorem}[One jump is enough]\label{thm:onejump}
+Let $K\subset\R^N$ be a compact polyhedron of dimension $k\ge1$. There are a linear $L\colon\R^N\to\R^k$ and linear forms $\ell_1,\dots,\ell_{k+1}$ such that for every $y\in L(K)$ some $\ell_i$ is injective on $K\cap L^{-1}(y)$. Reading the coordinates of $L$ and then $\ell_{i(y)}$, with $i(y)$ the least admissible index, recovers $K$ exactly with $k+1$ linear readings. $L$ and the $\ell_i$ may be chosen generically, one after another.
+\end{theorem}
+\begin{proof}
+Triangulate $K$ by a complex $\Sigma$; relative interiors $\sigma^\circ$ partition $K$. \emph{Finite fibres.} Choose $L$ injective on the direction space of every simplex (a Zariski-open, nonempty condition since $\dim\sigma\le k$), and let $p_\sigma$ invert $L|_\sigma$. Then $K\cap L^{-1}(y)=\{p_\sigma(y):y\in L(\sigma^\circ)\}$ with distinct $\sigma$ giving distinct points. \emph{Collisions.} For $\sigma\ne\tau$ put $R_{\sigma\tau}=L(\sigma^\circ)\cap L(\tau^\circ)$, convex, and $u_{\sigma\tau}=p_\sigma-p_\tau$, affine and nowhere zero on $R_{\sigma\tau}$. A form $\ell$ is injective on the fibre over $y$ unless $y\in Z_\ell=\bigcup_{\sigma\ne\tau}\{y\in R_{\sigma\tau}:\ell(u_{\sigma\tau}(y))=0\}$. \emph{Cutting dimension.} Inductively keep a finite family $\mathcal Q_j$ of convex sets of dimension $\le k-j$ covering $\bigcap_{i\le j}Z_{\ell_i}$, with $\mathcal Q_0=\{R_{\sigma\tau}\}$. For each nonempty $Q\cap R_{\sigma\tau}$, $Q\in\mathcal Q_j$, pick a point $y_Q$ in it and require $\ell_{j+1}(u_{\sigma\tau}(y_Q))\ne0$; this excludes finitely many hyperplanes of forms. Then $\ell_{j+1}\circ u_{\sigma\tau}$ is affine and not identically zero on $Q\cap R_{\sigma\tau}$, so its zero set there has dimension $\le k-j-1$; these zero sets form $\mathcal Q_{j+1}$. After $k+1$ steps $\mathcal Q_{k+1}$ consists of empty sets. The decoder returns the unique point of the fibre with the observed value of $\ell_{i(y)}$.
+\end{proof}
+
+\begin{remark}[A jump table]\label{rem:jump}
+Compiled for the \READ\ machine, the protocol executes \READ\ $L_1,\dots,$ \READ\ $L_k$, computes $i(y)$ by finitely many affine sign tests (each $Z_\ell$ is a finite union of relatively open convex polyhedra), and executes entry $i(y)$ of a table \READ\ $\ell_1,\dots,$ \READ\ $\ell_{k+1}$. A program without comparisons executes at least $\emb K$ reads.
+\end{remark}
+
+\begin{lemma}[General position]\label{lem:genpos}
+If $\dim K=k$ and $N\ge2k+1$, a generic linear $P\colon\R^N\to\R^{2k+1}$ is injective on $K$; so linear questionnaires of length $2k+1$ exist.
+\end{lemma}
+\begin{proof}
+Differences of points of $\sigma$ and $\tau$ lie in the span $W_{\sigma\tau}$ of their direction spaces and $b_\sigma-b_\tau$, of dimension $\le2k+1$; require $P|_{W_{\sigma\tau}}$ injective for all pairs.
+\end{proof}
+
+All cohomology is \v Cech cohomology with $\Z_2$ coefficients.
+
+\begin{lemma}[Fibres carry cohomology]\label{lem:leray}
+Let $f\colon X\to\R$ be continuous and $q\ge2$. If $\Hc^q(X)\ne0$ then some fibre has $\Hc^q(f^{-1}(y))\ne0$ or $\Hc^{q-1}(f^{-1}(y))\ne0$.
+\end{lemma}
+\begin{proof}
+In the Leray spectral sequence $E_2^{p,s}=H^p(Y;R^sf_*\Z_2)\Rightarrow H^{p+s}(X)$ of the proper map $f\colon X\to Y=f(X)$, stalks of $R^sf_*\Z_2$ are $\Hc^s$ of fibres \cite[II.10, IV.4, IV.6]{Bre97}, and $Y\subset\R$ has cohomological dimension $\le1$ \cite[II.16]{Bre97}. So $0\to E_2^{1,q-1}\to H^q(X)\to E_2^{0,q}\to0$ is exact, and vanishing of the stalks in degrees $q-1,q$ forces $H^q(X)=0$.
+\end{proof}
+
+\begin{theorem}[Cohomology forces a reading]\label{thm:cohom}
+If $\Hc^q(X;\Z_2)\ne0$ for some $q\ge1$, then $A(X)\ge q+1$.
+\end{theorem}
+\begin{proof}
+By induction on $a$: $A(Y)\le a$ implies $\Hc^q(Y)=0$ for $q\ge a$. For $a=1$, $Y\subset\R$ and continuity of \v Cech cohomology gives $\Hc^{\ge1}(Y)=0$. For $a\ge2$ and $q\ge a$, Lemma~\ref{lem:leray} gives a fibre $F$ of the first reading with $\Hc^{q'}(F)\ne0$ for some $q'\ge q-1\ge a-1$, while $A(F)\le a-1$.
+\end{proof}
+
+\begin{corollary}\label{cor:manifold}
+If $\dim X=k\ge1$ and $\Hc^k(X;\Z_2)\ne0$ then $A(X)=k+1$. In particular $A(M)=k+1$ for every closed $k$-manifold; $A(S^k)=C(S^k)=k+1$; and $A(\Sigma)=C(\Sigma)=3$ for every closed orientable surface.
+\end{corollary}
+
+\begin{example}\label{ex:rp2}
+For $\R P^2$ and the Klein bottle, $A=3$ and $C=4$: both embed in $\R^4$, and an embedding $M\subset S^3$ of a closed nonorientable surface would give $\tilde H_0(S^3\setminus M;\Z)\cong\Hc^2(M;\Z)\cong\Z_2$ by Alexander duality, which is not free.
+\end{example}
+
+\begin{proposition}[Repertoire bound]\label{prop:repertoire}
+If an exact branching protocol uses readouts only from a finite set $G$, then $|G|\ge\emb X$. In particular $m$ fixed readings plus a final menu of $r$ functions need $m+r\ge\emb X$.
+\end{proposition}
+\begin{proof}
+For $x\ne x'$, at the first step where the transcripts differ the histories agree, so the same $g\in G$ was read and $g(x)\ne g(x')$. Hence the evaluation map of $G$ is injective.
+\end{proof}
+
+Branching shortens the executed program but not the instruction set: the program must still be able to name $\emb X$ operands.
+
+\section{Branch once or pay double}\label{sec:factor}
+\begin{theorem}[Factor-two law]\label{thm:factor}
+If $1\le\dim X=k<\infty$ then $A(X)\le C(X)=F(X)=\emb X\le2k+1\le2A(X)+1$, and $C(X)\le2A(X)-1$ when $\Hc^k(X;\Z_2)\ne0$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:collapse}, Menger--N\"obeling, Theorem~\ref{thm:dimension} and Corollary~\ref{cor:manifold}.
+\end{proof}
+
+\begin{theorem}[Sharpness on van Kampen--Flores complexes]\label{thm:vkf}
+Let $K_k=\Delta^{(k)}_{2k+2}\subset\R^{2k+3}$ be the $k$-skeleton of the simplex on $e_1,\dots,e_{2k+3}$.
+\begin{enumerate}[label=(\alph*)]
+\item $A(K_k)=k+1$, attained by the linear one-jump protocol of Theorem~\ref{thm:onejump}.
+\item $C(K_k)=F(K_k)=\emb K_k=2k+1$, attained by fixed linear readings.
+\item Every exact protocol with a finite repertoire uses at least $2k+1$ distinct questions, and $k$ fixed readings need a final menu of at least $k+1$ options; (a) attains both.
+\item Every continuous protocol of length at most $2k$ has worst-case Euclidean error at least $1/\sqrt{2(k+1)}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) $K_k$ contains the boundary of a $(k+1)$-simplex; $H^k(K_k;\Z_2)$ has rank $\binom{2k+2}{k+1}$; apply Corollary~\ref{cor:manifold} and Theorem~\ref{thm:onejump}. (b) $K_k$ does not embed in $\R^{2k}$ \cite{vK32,Flo33}, \cite[Ch.~5]{Mat03}; Lemma~\ref{lem:genpos}. (c) Proposition~\ref{prop:repertoire}. (d) By the topological van Kampen--Flores theorem \cite[Ch.~5]{Mat03}, \cite{BFZ14} the continuous transcript identifies $p\in\sigma$, $q\in\tau$ for disjoint faces with index sets $I,J$, $|I|,|J|\le k+1$. Disjoint supports and Cauchy--Schwarz give $|p-q|^2=|p|^2+|q|^2\ge1/|I|+1/|J|\ge2/(k+1)$, and every decoder errs by $|p-q|/2$ at one of them.
+\end{proof}
+
+The ratio $(2k+1)/(k+1)$ tends to $2$, and since $C\le2A+1$ always, no finite-dimensional compactum exceeds the factor two by more than an additive constant.
+
+\begin{theorem}[Prefix--menu frontier]\label{thm:frontier}
+Let $K\subset\R^N$ be a finite simplicial complex of dimension $k\ge1$ and $k\le p\le2k$. There are a linear $B\colon\R^N\to\R^p$ and $2k-p+1$ linear forms such that every fibre $K\cap B^{-1}(y)$ has an injective form. On $K_k$, no protocol of $p$ fixed readings and a final menu of at most $2k-p$ arbitrary continuous readouts errs by less than $1/\sqrt{2(k+1)}$. Hence on $K_k$ the least final menu after $p$ fixed readings is exactly $2k+1-p$.
+\end{theorem}
+\begin{proof}
+\emph{Upper bound.} Choose $B$ generic: for simplices $\sigma,\tau$ with affine hulls $u+U$, $v+W$ and $d=\dim(U+W)$, require $\operatorname{rank}B|_{U+W}=\min(d,p)$, and if $d<p$ and $u-v\notin U+W$ require $B$ injective on $\spn(U+W,u-v)$. If $d<p$ no two distinct points of $\sigma,\tau$ share an image. If $d\ge p$ the coincidence set in $\aff\sigma\times\aff\tau$ has dimension $\le\dim\sigma+\dim\tau-p\le2k-p$, and so does its projection to $y$. Since $p\ge k$, fibres are finite and the proof of Theorem~\ref{thm:onejump} applies with strata of dimension $\le2k-p$, so $2k-p+1$ forms suffice. \emph{Lower bound.} If $p+m\le2k$, the joint evaluation of all $p+m$ readouts is a continuous map $K_k\to\R^{2k}$ after padding; it identifies points in disjoint faces, every selector follows the same history at both, and the bound follows as in Theorem~\ref{thm:vkf}(d).
+\end{proof}
+
+At $p=2k$ the menu is a single fixed reading (Lemma~\ref{lem:genpos}); at $p=k$ it is the one-jump menu.
+
+\begin{theorem}[Robust finite menu]\label{thm:robust}
+Let $B\colon X\to\R^p$ and $g_1,\dots,g_m\colon X\to\R$ be continuous with an injective $g_i$ on every fibre of $B$. For every $\varepsilon>0$ there is $\delta>0$ such that the reader using $B$ and one selected $g_i$ recovers every $x$ within $\varepsilon$ when each scalar response is perturbed adversarially by at most $\delta$. The selector may depend on a finite partition of the noisy prefix, and responses may be rounded to a finite alphabet.
+\end{theorem}
+\begin{proof}
+For $y\in B(X)$ and an index $i$ injective on $B^{-1}(y)$, compactness gives a neighbourhood $U_y$ and $\gamma_y>0$ with $|g_i(x)-g_i(x')|>\gamma_y$ whenever $B(x),B(x')\in U_y$ and $d(x,x')\ge\varepsilon$. Cover $B(X)$ by finitely many balls with closures in the $U_y$; take $\delta$ below a Lebesgue number and $2\delta<\min\gamma_y$. Assign to a noisy prefix the index of a ball whose neighbourhood contains every consistent noiseless prefix, and output any point consistent with all responses within $\delta$; a point at distance $\ge\varepsilon$ would differ in $g_i$ by more than $2\delta$. Rounding finer than the slack gives a finite alphabet.
+\end{proof}
+
+\begin{theorem}[Linear noise bound for exact linear menus]\label{thm:linearnoise}
+Let $K\subset\R^N$ be a finite union of simplices, $B$ linear and $g_1,\dots,g_m$ linear forms with an injective option on every fibre of $B$ on $K$. There is $L_0$, depending only on these data, such that a deterministic reader using $B$ and one menu reading recovers every $x\in K$ within Euclidean error $L_0\delta$ under per-reading perturbation $\delta$. For rational data a rational $L_0$ is computable by vertex enumeration.
+\end{theorem}
+\begin{proof}
+Work in the sup norm and multiply by $\sqrt N$. For a noisy prefix $y$ let $F(y)=\{x\in K:\|Bx-y\|_\infty\le\delta\}$ and $M_i(y)=\max\{\|u-v\|_\infty:u,v\in F(y),\ |g_i(u-v)|\le2\delta\}$; these maxima exist by compactness, diagonal pairs being feasible. Select $i$ minimizing $M_i(y)$ and output any consistent point, with error at most $M_i(y)$. On $K^{2m}$ define, for $w=(u_1,v_1,\dots,u_m,v_m)$,
+\[r(w)=\max_i\max\{\|Bu_i-Bu_1\|_\infty,\|Bv_i-Bu_1\|_\infty,|g_i(u_i-v_i)|\},\qquad a(w)=\min_i\|u_i-v_i\|_\infty.\]
+Both are piecewise affine. If $r(w)=0$ all pairs lie in one exact fibre and each collides under its own form, so the injective option forces $a(w)=0$. On a polyhedral subdivision where $r,a$ are affine, let $C$ be the largest $a/r$ over vertices with $r>0$; affine interpolation gives $a\le Cr$ everywhere. Taking attaining pairs for a given $y$ gives $r\le2\delta$ and $a=\min_iM_i(y)$, so the error is at most $2C\delta$; put $L_0=2C\sqrt N$. To implement the reader with finite precision, round every response to a grid of mesh $\delta$ and use the conservative radius $2\delta$; this changes $L_0$ by a constant factor.
+\end{proof}
+
+The argument is a Hoffman-type bound \cite{Hof52} with several candidate collisions. The selector's own cost (computing the $M_i$) is not charged.
+
+\begin{proposition}[The order of the rate is sharp]\label{prop:sharp}
+Suppose $K$ contains a segment of length $2\rho_0>0$ and a finite repertoire of linear forms has Euclidean operator norms at most $M>0$. For every $\delta\ge0$, every deterministic adaptive protocol over this repertoire, of any length, with adversarial per-reading errors at most $\delta$, has worst-case Euclidean error at least $\min\{\delta/M,\rho_0\}$; in particular at least $\delta/M$ when $0\le\delta\le M\rho_0$.
+\end{proposition}
+\begin{proof}
+Put $\rho=\min\{\delta/M,\rho_0\}$ and take two points of the segment at distance $2\rho$. At a common history the selector chooses the same form for both, and their noiseless values differ by at most $2M\rho\le2\delta$, so the midpoint value is an admissible reply at each. Inductively the whole observed history coincides, so the decoder returns one output for both, at distance at least $\rho$ from one of them. The argument applies verbatim to $M$-Lipschitz adaptive readouts.
+\end{proof}
+
+Only the exponent of $\delta$ is sharp; $L_0$ depends on the complex and can be large. Without a norm bound readings could be rescaled.
+
+\section{Planarity decides the price on networks}\label{sec:graphs}
+A finite graph is a compact one-dimensional polyhedron; two edges are \emph{independent} if they share no vertex.
+
+\begin{lemma}[Continuous Hanani--Tutte]\label{lem:ht}
+A finite graph $G$ is planar if and only if some continuous $\phi\colon G\to\R^2$ maps every pair of independent edges to disjoint sets.
+\end{lemma}
+\begin{proof}
+Let $\eta>0$ be the least distance between images of independent edges. Approximate $\phi$ within $\eta/3$ by a piecewise-linear map in general position: distinct vertex images, no edge through a non-incident vertex image, finitely many transversal crossings, independent edges still disjoint. Replace each edge image by a polygonal arc between its endpoints inside it. Independent edges now cross zero times, and the strong Hanani--Tutte theorem \cite{Tut70,PSS07,Sch13} gives planarity.
+\end{proof}
+
+\begin{theorem}[Networks]\label{thm:graphs}
+Let $G$ be a finite graph with at least one edge that is not a disjoint union of paths and isolated vertices.
+\begin{enumerate}[label=(\alph*)]
+\item $A(G)=2$, attained by one fixed linear reading and a choice between two linear readings.
+\item $C(G)=F(G)=2$ if $G$ is planar and $3$ otherwise.
+\item If $G$ is nonplanar and $\delta(G)>0$ is the least distance between independent edges, every continuous two-reading protocol errs by at least $\delta(G)/2$; after one fixed reading no single second reading is exact, whereas a menu of two is.
+\end{enumerate}
+If $G$ is a disjoint union of paths and isolated vertices, $A(G)=C(G)=1$.
+\end{theorem}
+\begin{proof}
+(a) A vertex of degree $\ge3$ or a cycle prevents embedding in $\R$, so $A\ge2$; Theorem~\ref{thm:onejump} with $k=1$. (b) Kuratowski \cite{Kur30}, embeddability of graphs in $\R^3$, and Theorem~\ref{thm:collapse}. (c) Lemmas~\ref{lem:totalmap} and~\ref{lem:ht}.
+\end{proof}
+
+\begin{example}[An explicit one-jump protocol on $K_5$]\label{ex:k5}
+Realize $K_5$ on $e_1,\dots,e_5\in\R^5$, so $\delta(K_5)=1$. Read $s=\sum_iix_i$. On edge $\{i,j\}$, $i<j$, the point with $s=y\in(i,j)$ is $p_{ij}(y)=((j-y)e_i+(y-i)e_j)/(j-i)$. For $w_i=i^2$ the form $\ell_w=\sum w_ix_i$ takes the value $(i+j)y-ij$ there, and for $w_i=i^3$ the value $(i^2+ij+j^2)y-ij(i+j)$. Vertices never collide with edges because $(v-i)(v-j)\ne0$ and $(v-i)(v-j)(v+i+j)\ne0$. The collision sets are
+\[Z_2=\{\tfrac73,\tfrac52,3,\tfrac72,\tfrac{11}3\},\qquad Z_3=\{\tfrac{29}{13},\tfrac{12}5,\tfrac{25}9,\tfrac{24}7,\tfrac{25}7\},\]
+from the independent pairs $(13,25),(13,24),(14,25),(24,35),(14,35)$. Since $Z_2\cap Z_3=\emptyset$, reading $s$, then $\sum i^2x_i$ if $s\notin Z_2$ and $\sum i^3x_i$ otherwise, is exact. Every smooth two-reading protocol errs by at least $1/2$, and by Theorem~\ref{thm:linearnoise} the jump protocol tolerates noise at a linear rate.
+\end{example}
+
+\bigskip\noindent\textbf{Part II. Memory: the price of magic}
+
+\section{Code memories and local readers}\label{sec:codes}
+Throughout, $C\subseteq\F_2^n$ is a binary linear code of dimension $r\ge1$ with a fixed linear bijection $c\colon V=\F_2^r\to C$, $c(x)=(\ell_1(x),\dots,\ell_n(x))$ with coordinate functionals $\ell_j\in V^*$ spanning $V^*$. For $x\in V$, $\supp(x)=\supp c(x)$ and $\wt(x)=|\supp(x)|$ (always the weight of the codeword). The dual code is $D=C^\perp$. For $u\in\F_2^n$ put $\lambda_u=\sum_ju_j\ell_j$, so $u\cdot c(x)=\lambda_u(x)$ and $D=\{u:\lambda_u=0\}$. For $S\subseteq[n]$ let $C(S)=\{x:\supp(x)\subseteq S\}$; $W^\perp\subseteq V^*$ is the annihilator of $W\subseteq V$ and $v^\perp=\{\lambda:\lambda(v)=0\}$.
+
+\begin{definition}[Phase memories and local readers]
+For $\zeta\colon V\to\{|z|=1\}$ the \emph{phase memory} is $\psi_\zeta=2^{-r/2}\sum_x\zeta(x)\ket{c(x)}$. Two $n$-qubit states are \emph{$k$-equivalent} if all their marginals on at most $k$ qubits agree, equivalently if $\tr(\rho P)$ agree for all Pauli $P$ of weight $\le k$. $K(\psi)$ is the least $k$ such that $\psi$ is the only state $k$-equivalent to $\psi$. Put $K^*(C)=\max_\zeta K(\psi_\zeta)$, $\KCl(C)=\max\{K(\psi):\psi\text{ a stabilizer state with support }C\}$, and $\mu(C)=K^*(C)-\KCl(C)$.
+\end{definition}
+
+Competitors are arbitrary density matrices; they need not be pure, lie in the code space or be memories. The quantities do not depend on the encoding $c$.
+
+\begin{lemma}[Compression]\label{lem:compression}
+(a) $X^aZ^u\ket{c(x)}=(-1)^{\lambda_u(x)}\ket{c(x)+a}$. (b) If $a\notin C$, $X^aZ^u$ maps the code space into its orthogonal complement; if $a=c(g)$ it acts on the code space as the twisted translation $T_{g,\lambda_u}\colon\ket{c(x)}\mapsto(-1)^{\lambda_u(x)}\ket{c(x+g)}$. (c) The least weight of a Pauli $X^{c(g)}Z^u$ with $\lambda_u=\lambda$ is the \emph{visibility cost}
+\[s(g,\lambda)=\min\{|S|:\supp(g)\subseteq S,\ \lambda\in\spn\{\ell_j:j\in S\}\},\]
+and $\spn\{\ell_j:j\in S\}=C(S^c)^\perp$.
+\end{lemma}
+\begin{proof}
+(a), (b) are immediate. (c) The support of $X^{c(g)}Z^u$ is $\supp(g)\cup\supp(u)$; conversely $u=\one_{S'}$ realizes $\lambda=\sum_{j\in S'}\ell_j$. And $x$ annihilates $\{\ell_j:j\in S\}$ iff $\supp(x)\subseteq S^c$.
+\end{proof}
+
+For $\rho$ on the code space write $\rho(x,y)=\bra{c(x)}\rho\ket{c(y)}$. Then
+\begin{equation}\label{eq:fourier}
+\tr(\rho T_{g,\lambda})=\sum_x(-1)^{\lambda(x)}\rho(x,x+g),\qquad\tr(\psi_\zeta T_{g,\lambda})=2^{-r}\sum_x(-1)^{\lambda(x)}\zeta(x)\overline{\zeta(x+g)},
+\end{equation}
+and two states on the code space are $k$-equivalent iff they agree on every $T_{g,\lambda}$ with $s(g,\lambda)\le k$.
+
+\begin{definition}[Visibility invariants]
+For $k\ge0$ and $g\in V$: $V_k(g)=\{\lambda:s(g,\lambda)\le k\}$; $\eta(g)=\max_\lambda s(g,\lambda)$; $C_k=\spn\{g\ne0:\eta(g)\le k\}$ and $\heta$ is the least $k$ with $C_k=V$; $D_k=\spn\{u\in D:\wt u\le k\}$ and $\hD$ is the least $k$ with $D_k=D$; $\QCl=\max_{\beta,h}\min\{s(g,\beta(g,\cdot)):h(g)=1\}$ over symmetric bilinear $\beta$ on $V$ and nonzero $h\in V^*$.
+\end{definition}
+
+\begin{lemma}[Covering radius]\label{lem:covering}
+$\eta(g)=\wt(g)+\cR\bigl(D|_{\supp(g)^c}\bigr)$, where $D|_T$ is the projection of $D$ to $T$. In particular $\eta(0)=\cR D\le\eta(g)$ for all $g$.
+\end{lemma}
+\begin{proof}
+With $T=\supp(g)^c$ and $W=\spn\{\ell_j:j\in\supp g\}$, $s(g,\lambda)-\wt(g)$ is the least $|R|$, $R\subseteq T$, with $\lambda-\sum_R\ell_j\in W$. The map $\sigma\colon\F_2^T\to V^*/W$, $u\mapsto\sum_Tu_j\ell_j+W$, is onto, so $\max_\lambda(s-\wt g)=\cR(\ker\sigma)$, and $u\in\ker\sigma$ iff $u$ is the restriction of a dual codeword. Every set witnessing $s(g,\lambda)$ also witnesses $s(0,\lambda)$.
+\end{proof}
+
+The order $\max_g\eta(g)$ at which every twisted translation is visible determines every mixed state on the code space (the $T_{g,\lambda}$ form an orthogonal operator basis). For pure memories much less suffices.
+
+\section{Clifford memories}\label{sec:clifford}
+\begin{definition}
+A \emph{$\Z_4$-quadratic form} is $Q\colon V\to\Z_4$ with $Q(0)=0$ and $Q(x+y)=Q(x)+Q(y)+2\beta(x,y)$ for a symmetric bilinear $\beta$, its \emph{polarization}. A \emph{Clifford memory} has $\zeta=\theta i^Q$, $|\theta|=1$.
+\end{definition}
+
+\begin{lemma}\label{lem:z4}
+(a) Every symmetric $\beta$ is the polarization of $Q(x)=\sum_i\beta_{ii}x_i+2\sum_{i<j}\beta_{ij}x_ix_j$. (b) For $\zeta=\theta i^Q$, $\zeta(x)\overline{\zeta(x+g)}\,\overline{\zeta(x+v)}\zeta(x+g+v)=(-1)^{\beta(g,v)}$. (c) The stabilizer states with support $C$ are exactly the Clifford memories on $C$.
+\end{lemma}
+\begin{proof}
+(a) Lift to $\{0,1\}$: $(x+y)_i=x_i+y_i-2x_iy_i$, and $-2\equiv2\bmod4$. (b) The second difference of $Q$ is $2\beta(g,v)$. (c) By \cite{DD03} such a state is $2^{-r/2}\sum i^{l(x)}(-1)^{q(x)}\ket{c(x)}$ up to phase, and $l+2q$ is $\Z_4$-quadratic; conversely Lemma~\ref{lem:stab} exhibits a stabilizer group.
+\end{proof}
+
+\begin{lemma}[Stabilizers of Clifford memories]\label{lem:stab}
+For a Clifford memory with polarization $\beta$, $X^aZ^u$ fixes $\psi$ up to a scalar iff $a=c(g)$ and $\lambda_u=\beta(g,\cdot)$. With suitable phases these $2^n$ operators form its stabilizer group; the least weight with $X$-part $c(g)$ is $s(g,\beta(g,\cdot))$, and those with $X$-part $0$ are the $Z^u$, $u\in D$.
+\end{lemma}
+\begin{proof}
+$T_{g,\lambda}\psi=i^{Q(g)}(-1)^{\lambda(g)}2^{-r/2}\sum_yi^{Q(y)}(-1)^{\beta(g,y)+\lambda(y)}\ket{c(y)}$, a multiple of $\psi$ iff $\lambda=\beta(g,\cdot)$; there are $|D|=2^{n-r}$ choices of $u$ per $g$.
+\end{proof}
+
+\begin{proposition}[Stabilizer criterion \cite{Wu15}]\label{prop:stabcrit}
+A stabilizer state with group $G$ is determined at order $k$ iff the subgroup $G_k$ generated by elements of weight $\le k$ equals $G$.
+\end{proposition}
+\begin{proof}
+If $G_k=G$, every $k$-equivalent $\rho$ has $P\rho=\rho$ for $P\in G$, so $\rho=\ket S\bra S$. If $G_k\ne G$, the normalized projector onto the joint $+1$ space of $G_k$ has rank $2^n/|G_k|\ge2$ and the same expectations as $\ket S$ on all Paulis of weight $\le k$.
+\end{proof}
+
+\begin{theorem}[Theorem F]\label{thm:clifford}
+$\KCl(C)=\max(\hD,\QCl)$. Precisely: (i) $\psi_1$ is not determined below $\hD$; (ii) if $(\beta,h)$ attains $\QCl$, Clifford memories with polarization $\beta$ are not determined at $\QCl-1$; (iii) every Clifford memory is determined at $\max(\hD,\QCl)$.
+\end{theorem}
+\begin{proof}
+Let $\pi\colon G\to V$ send a stabilizer to the $g$ with $X$-part $c(g)$; $\ker\pi=\{Z^u:u\in D\}$. (i) For $\beta=0$, $X^{c(g)}$ and $Z^u$ are stabilizers of weight at most that of $X^{c(g)}Z^u$, so $G_k\cap\ker\pi=\{Z^u:u\in D_k\}\ne\ker\pi$ for $k<\hD$. (ii) For $k<\QCl$, $\pi(G_k)\subseteq\ker h$. (iii) At $k=\max(\hD,\QCl)$, $\ker\pi\subseteq G_k$; if $\pi(G_k)\ne V$ some $h$ vanishes on it, so $s(g,\beta(g,\cdot))>k\ge\QCl$ whenever $h(g)=1$, contradicting the definition of $\QCl$.
+\end{proof}
+
+\begin{example}[Small codes]\label{ex:small}
+For the repetition code, $\hD=2$ and $s(1,\lambda)=n$ for both characters, so $\KCl=K^*=n$, recovering the GHZ exception \cite{WL08}. The other small rows of Table~\ref{tab:codes} are direct computations; in each, $\max(\hD,\QCl)=\max(\hD,\heta)$, so $K^*=\KCl$ by Theorem~\ref{thm:sandwich}. Generators: $[3,2,2]$; the cyclic Hamming code with generator $1+x+x^3$; its dual simplex code; the tensor square of $[3,2,2]$.
+\end{example}
+
+\section{Every memory: quotient, coset windows, index two, Knill--Laflamme}\label{sec:general}
+\begin{lemma}[Support]\label{lem:support}
+A state $k$-equivalent to a memory is supported on $\spn\{\ket z:z\in D_k^\perp\}$, the code space when $k\ge\hD$.
+\end{lemma}
+\begin{proof}
+$\tr(\rho Z^u)=1$ for $u\in D$ of weight $\le k$, so $Z^u\rho=\rho$.
+\end{proof}
+
+\begin{theorem}[Quotient reduction]\label{thm:quotient}
+Let $k\ge\max(\hD,\cR D)$. The states $k$-equivalent to $\psi_\zeta$ are exactly the $\rho_Z$ on the code space with $\rho_Z(x,y)=2^{-r}\zeta(x)\overline{\zeta(y)}Z([x],[y])$, where $[x]\in V/C_k$ and $Z$ is a correlation matrix on $V/C_k$ (positive semidefinite, unit diagonal) subject to
+\begin{equation}\label{eq:quotient}
+\sum_x(-1)^{\lambda(x)}\zeta(x)\overline{\zeta(x+g)}\bigl(Z([x],[x+g])-1\bigr)=0\qquad(g\notin C_k,\ \lambda\in V_k(g)).
+\end{equation}
+The memory corresponds to the all-ones matrix $J$, so $\psi_\zeta$ is determined at order $k$ iff $J$ is the only feasible $Z$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:support} $\rho$ lives on the code space. All $T_{0,\lambda}$ are visible since $s(0,\lambda)\le\cR D\le k$, so Fourier inversion in \eqref{eq:fourier} gives $\rho(x,x)=2^{-r}$; likewise $\rho(x,x+g)=2^{-r}\zeta(x)\overline{\zeta(x+g)}$ when $\eta(g)\le k$. Writing $\rho(x,y)=\langle w_x,w_y\rangle$ (conjugate-linear in the first slot), equality in Cauchy--Schwarz forces $m_x=\zeta(x)w_x$ to be constant on cosets of $C_k$; set $Z([x],[y])=2^r\langle m_x,m_y\rangle$. The remaining visible constraints are \eqref{eq:quotient}. Conversely a feasible $Z$ gives a state with the same visible expectations: non-codeword $X$-parts vanish on both, and $g\in C_k$ is matched because $Z([x],[x+g])=1$.
+\end{proof}
+
+\begin{theorem}[Sandwich]\label{thm:sandwich}
+$\max(\hD,\QCl)\le K^*(C)\le\max(\hD,\heta)$.
+\end{theorem}
+\begin{proof}
+The lower bound is Theorem~\ref{thm:clifford}. At $k=\max(\hD,\heta)$, $C_k=V$, so $\cR D\le k$ and the quotient is a point.
+\end{proof}
+
+Beyond index two the linear system \eqref{eq:quotient} can still be localized to cosets of window kernels, with no assumption on $|V/C_k|$.
+
+\begin{theorem}[Coset-window annihilation]\label{thm:windows}
+Let $k\ge\max(\hD,\cR D)$, $g\notin C_k$, and $S\supseteq\supp(g)$ a window with $|S|\le k$. For every $x_0\in V$ every feasible $Z$ of Theorem~\ref{thm:quotient} satisfies
+\begin{equation}\label{eq:window}
+\sum_{x\in x_0+C(S^c)}\zeta(x)\overline{\zeta(x+g)}\bigl(Z([x],[x+g])-1\bigr)=0.
+\end{equation}
+In particular:
+\begin{enumerate}[label=(\alph*)]
+\item if $C(S^c)\subseteq C_k$, then $\bigl(Z([x_0],[x_0+g])-1\bigr)\sum_{x\in x_0+C(S^c)}\zeta(x)\overline{\zeta(x+g)}=0$;
+\item \textup{(trivial kernel)} if $C(S^c)=\{0\}$, then $Z([x_0],[x_0+g])=1$ for every $x_0$ and every phase $\zeta$; consequently, if every nonzero coset of $V/C_k$ contains such a $g$, then $K^*(C)\le k$;
+\item \textup{(rank-one kernel)} if $C(S^c)=\{0,v\}\subseteq C_k$, then $Z([x_0],[x_0+g])=1$ unless
+\[\zeta(x_0)\overline{\zeta(x_0+g)}\,\overline{\zeta(x_0+v)}\zeta(x_0+g+v)=-1.\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:compression}(c), $C(S^c)^\perp\subseteq V_k(g)$. Multiplying \eqref{eq:quotient} by $(-1)^{\lambda(x_0)}$ and summing over $\lambda\in C(S^c)^\perp$ gives the factor $\sum_\lambda(-1)^{\lambda(x+x_0)}$, which is $|C(S^c)^\perp|$ if $x+x_0\in C(S^c)$ and $0$ otherwise; this is \eqref{eq:window}. (a) $[x]$ and $[x+g]$ are constant on $x_0+C(S^c)$. (b) The sum in (a) has the single nonzero term $\zeta(x_0)\overline{\zeta(x_0+g)}$; if every nonzero class has a witness, every off-diagonal entry of $Z$ is $1$, so $Z=J$. (c) The factor $\zeta(x_0)\overline{\zeta(x_0+g)}+\zeta(x_0+v)\overline{\zeta(x_0+v+g)}$ vanishes iff the four-point product is $-1$.
+\end{proof}
+
+When $C_k$ has index two the correlation matrices form a disc.
+
+\begin{theorem}[Index two]\label{thm:indextwo}
+Let $k\ge\max(\hD,\cR D)$ and let $H=C_k$ have index two, $H=\ker h$. For $g\notin H$, $\lambda\in V_k(g)$ put $\alpha_{g,\lambda}=2^{-r}\sum_{x\in H}(-1)^{\lambda(x)}\zeta(x)\overline{\zeta(x+g)}$, and $b_{g,\lambda}=\alpha_{g,\lambda}$ if $\lambda(g)=1$, $b_{g,\lambda}=i\alpha_{g,\lambda}$ if $\lambda(g)=0$.
+\begin{enumerate}[label=(\alph*)]
+\item $\psi_\zeta$ is not determined at order $k$ iff all $b_{g,\lambda}$ lie on one real line through $0$ other than the imaginary axis (including the case that all vanish).
+\item $\zeta$ \emph{hides} (conceals) at order $k$ if all $\alpha_{g,\lambda}$ vanish; then $\psi_\zeta$ is $k$-equivalent to its dephasing $P\psi_\zeta P+P'\psi_\zeta P'$ across $H$, and indeed to every $\psi_{\zeta_\theta}$, $\zeta_\theta=\zeta e^{i\theta\one_{V\setminus H}}$.
+\item If $C$ is cross-intersecting at order $k$ (codewords $g,y\notin H$ with $V_k(g)\ne\emptyset$ always share a coordinate), then $\sum b_{g,\lambda}^2=0$, and $\psi_\zeta$ is determined at order $k$ iff $\zeta$ does not hide. Hence $K^*(C)\le k$ iff no phase hides at order $k$. The hypothesis holds whenever, for every $g\notin H$ with $V_k(g)\ne\emptyset$, every codeword supported in $\supp(g)^c$ lies in $H$.
+\item Without that hypothesis, some memory fails at order $k$ iff some memory has all visible full cross expectations $\tr(\psi_\zeta T_{g,\lambda})$, $g\notin H$, equal to $0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Write $Z=\begin{pmatrix}1&z\\\bar z&1\end{pmatrix}$ and $w=z-1$. Substituting $x=y+g$ in the terms of \eqref{eq:quotient} with $x\notin H$ turns each constraint into $w\alpha+(-1)^{\lambda(g)}\bar w\bar\alpha=0$, i.e.\ $\operatorname{Im}(wb_{g,\lambda})=0$; the feasible set is $\{w:|1+w|\le1,\ \operatorname{Im}(wb)=0\ \forall b\}$. (a) Two $\R$-independent $b$'s force $w=0$; if all $b\in\R u$, $|u|=1$, then $w\in\R\bar u$ and $|1+t\bar u|\le1$ for $t$ between $0$ and $-2\operatorname{Re}u$, a nondegenerate interval iff $\operatorname{Re}u\ne0$. (b) All constraints are void, so the whole disc is feasible; $|z|=1$ gives the rotated memories. (c) Put $\Phi(y)=\sum_{\lambda\in V_k(g)}(-1)^{\lambda(y)}$. For $j\in\supp g$, $\lambda\mapsto\lambda+\ell_j$ preserves $V_k(g)$, and flips the sign if $j\in\supp y$; so $\Phi(y)=0$ when supports meet. Since $b^2=-(-1)^{\lambda(g)}\alpha^2$, $\sum_\lambda b_{g,\lambda}^2=-2^{-2r}\sum_{x,x'\in H}f(x)f(x')\Phi(x+x'+g)=0$ with $f(x)=\zeta(x)\overline{\zeta(x+g)}$. If all $b=tu$ then $u^2\sum t^2=0$ forces $t=0$. For the last sentence, a codeword $y\notin H$ disjoint from $\supp g$ would lie in $H$. (d) $\tr(\psi T_{g,\lambda})=\alpha+(-1)^{\lambda(g)}\bar\alpha$; rotating $\zeta$ on $V\setminus H$ by the argument of a nonzero feasible $w$ makes these vanish.
+\end{proof}
+
+\begin{proposition}[Hiding is the off-diagonal Knill--Laflamme condition; Theorem J]\label{prop:kl}
+In the setting of Theorem~\ref{thm:indextwo}, let $\ket a=\sqrt2P\psi_\zeta$ and $\ket b=\sqrt2P'\psi_\zeta$ be the normalized coset components, so $\psi_\zeta=(\ket a+\ket b)/\sqrt2$.
+\begin{enumerate}[label=(\alph*)]
+\item $\zeta$ hides at order $k$ iff $\bra aE\ket b=0$ for every Pauli $E$ of weight at most $k$.
+\item For $u$ with $\lambda_u=h$, $\bra aZ^u\ket a=1=-\bra bZ^u\ket b$, and $u$ can be chosen of weight $s(0,h)\le\cR D\le k$. So $\spn\{\ket a,\ket b\}$ never satisfies the diagonal Knill--Laflamme condition at order $k$.
+\end{enumerate}
+On $C_{22}$ (Theorem~\ref{thm:seed}), $s(0,x_7)=1$: the seventh qubit alone reveals the coset, while no marginal on $9$ qubits sees the coherence of the cubic memory.
+\end{proposition}
+\begin{proof}
+(a) If the $X$-part of $E$ is not a codeword, $E\ket b$ is orthogonal to the code space. If it is $c(g)$ with $g\in H$, $E$ preserves both coset spaces, so $\bra aE\ket b=0$. If $g\notin H$, $E$ acts as a multiple of $T_{g,\lambda}$ with $\lambda\in V_k(g)$, and by the substitution in the proof of Theorem~\ref{thm:indextwo}, $\bra bT_{g,\lambda}\ket a=2\alpha_{g,\lambda}$ and $\bra aT_{g,\lambda}\ket b=2(-1)^{\lambda(g)}\bar\alpha_{g,\lambda}$. Every $\lambda\in V_k(g)$ is realized by some Pauli of weight $\le k$. (b) $Z^u\ket{c(x)}=(-1)^{h(x)}\ket{c(x)}$; Lemma~\ref{lem:covering}.
+\end{proof}
+
+So a hiding memory is a two-dimensional ``code'' whose basis is locally distinguishable but whose relative phase is not: the error-detection condition holds exactly off the diagonal. Concealment is cheap to state and hard to achieve: it is a family of exact cancellations $\bra aE\ket b=0$, one for each visible character.
+
+\section{Concealment and its certificates}\label{sec:certificates}
+\begin{definition}[Forced kernels, pair systems]
+In the setting of Theorem~\ref{thm:indextwo}, $v\in H\setminus\{0\}$ is a \emph{forced kernel} of $g\notin H$ if $v^\perp\subseteq V_k(g)$; this holds if some $S\supseteq\supp g$, $|S|\le k$, has $C(S^c)=\{0,v\}$. The forced kernels \emph{cover} if every visible character of every $g\notin H$ lies in some $v^\perp$. A \emph{pair system} is a finite set $\mathcal P$ of pairs $(g,v)$ with $g,v,g+v\ne0$; $\zeta$ \emph{solves} $\mathcal P$ if
+\begin{equation}\label{eq:pair}
+\zeta(x)\overline{\zeta(x+g)}\,\overline{\zeta(x+v)}\,\zeta(x+g+v)=-1\qquad(x\in V,\ (g,v)\in\mathcal P).
+\end{equation}
+\end{definition}
+
+\begin{lemma}[Forced kernels]\label{lem:forced}
+If $v$ is a forced kernel of $g$, then $\alpha_{g,\lambda}=0$ for all $\lambda\in v^\perp$ iff $\zeta$ solves $\{(g,v)\}$. So a hiding $\zeta$ solves the forced system $\mathcal P_k$, and if the forced kernels cover, $\zeta$ hides iff it solves $\mathcal P_k$.
+\end{lemma}
+\begin{proof}
+With $f(x)=\zeta(x)\overline{\zeta(x+g)}$, $\alpha_{g,\lambda}=2^{-r-1}\sum_{x\in H}(-1)^{\lambda(x)}(f(x)+f(x+v))$ for $\lambda\in v^\perp$, and these characters separate $v$-invariant functions on $H$. So all vanish iff $f(x)+f(x+v)=0$ on $H$, which is \eqref{eq:pair} on $H$; off $H$ the left side of \eqref{eq:pair} at $x$ is the conjugate of its value at $x+g\in H$.
+\end{proof}
+
+\begin{theorem}[Certificates]\label{thm:certificates}
+Let $\mathcal P$ be a pair system on $V=\F_2^r$ and $A_I=\sum_{(g,v)\in I}gv^{\mathsf T}$ for $I\subseteq\mathcal P$.
+\begin{enumerate}[label=(\alph*)]
+\item \textup{General phases.} $\mathcal P$ is solvable iff no integer vector $(y_{p,x})$ has $\sum_{p,x}y_{p,x}(e_x-e_{x+g}-e_{x+v}+e_{x+g+v})=0$ in $\Z^V$ and $\sum y_{p,x}$ odd.
+\item \textup{Three rectangles.} If $(g_i,v_i)\in\mathcal P$, $i=1,2,3$, share $g_i+v_i$ and $v_1+v_2+v_3=0$, then $\mathcal P$ is unsolvable.
+\item \textup{Clifford phases.} $\mathcal P$ has a solution $\theta i^Q$ iff no odd $I$ has $A_I$ alternating; a solution $(-1)^q$ with $q$ quadratic iff no odd $I$ has $A_I$ symmetric.
+\item \textup{Boolean phases of degree $\le d$.} $\mathcal P$ has a solution $(-1)^f$, $\deg f\le d$, iff no odd family of cosets $x_j+\{0,g_j,v_j,g_j+v_j\}$ has indicator sum in $\RM(r-d-1,r)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) With $\zeta=e^{2\pi i\vartheta}$, \eqref{eq:pair} is $M\vartheta=b$ for a homomorphism $M$ of tori with integer rows and $b\equiv\frac12$. The image is closed, so by Pontryagin duality $b$ lies in it iff every integer $y$ with $y^{\mathsf T}M=0$ has $\sum y$ even. (b) With $w=g_i+v_i$ and $\Pi_{(g,v)}(x)$ the left side of \eqref{eq:pair}, the identities $v_3+g_2=g_1$, $v_3+v_2=v_1$, $v_3+w=g_3$ show that $\Pi_{(g_2,v_2)}(v_3)\,\Pi_{(g_3,v_3)}(0)\,\overline{\Pi_{(g_1,v_1)}(0)}=1$ for every unimodular $\zeta$, while a solution would give $-1$. (c) By Lemma~\ref{lem:z4}(b) the condition is $\beta(g,v)=1$ on $\mathcal P$, an $\F_2$-linear system in the entries of $\beta$; the functional $\beta\mapsto\sum_I\beta(g,v)=\sum_{a,b}\beta_{ab}(A_I)_{ab}$ vanishes on symmetric $\beta$ iff $A_I$ is alternating, and on alternating $\beta$ iff $A_I$ is symmetric. (d) A linear system for $f\in\RM(d,r)$, whose dual is $\RM(r-d-1,r)$ \cite[Ch.~13]{MS77}.
+\end{proof}
+
+\subsection{Third-level phases and T-count}
+For $y\in V^*$ let $[y]\colon V\to\{0,1\}\subset\Z$ be $x\mapsto y(x)$. A \emph{third-level phase} is $\zeta_c=\omega^{p_c}$ with $\omega=e^{i\pi/4}$ and $p_c=\sum_{y\ne0}c_y[y]$, $c\in\Z_8^{V^*\setminus0}$. Up to a global phase these are exactly the diagonal unitaries on the third level of the Clifford hierarchy \cite{CGK17}; all $c_y$ even gives exactly the Clifford phases $\theta i^Q$, since $\sum e_y[y]$ is $\Z_4$-quadratic and $2x_ix_j=[x_i]+[x_j]-[x_i+x_j]$. The \emph{T-count} $\tau(\zeta)$ is the least number of odd coefficients over all $c$ with $\zeta_c=\zeta$ up to a global phase; it is the T-count of CNOT+T phase-polynomial circuits for $\zeta$ \cite{AM19}. A CCZ phase $(-1)^{abc}$ has $\tau=7$.
+
+\begin{lemma}\label{lem:seconddiff}
+$[y](x)-[y](x+g)-[y](x+v)+[y](x+g+v)=y(g)\,y(v)\,(4[y](x)-2)$.
+\end{lemma}
+\begin{proof}
+If $y(g)=0$ or $y(v)=0$ the terms cancel in pairs. If $y(g)=y(v)=1$ and $a=[y](x)$, the sum is $a-2(1-a)+a$.
+\end{proof}
+
+\begin{theorem}[Third-level criterion]\label{thm:thirdlevel}
+Let $\mathcal P$ be a pair system and $Y(g,v)=\{y\in V^*:y(g)=y(v)=1\}$. Write $c_y\equiv o_y+2e_y\pmod4$ with $o_y,e_y\in\{0,1\}$ and $O=\{y:o_y=1\}$. Then $\zeta_c$ solves $\mathcal P$ iff for every $(g,v)\in\mathcal P$:
+\begin{enumerate}[label=(\roman*)]
+\item $|O\cap Y(g,v)|$ is even and $\sum_{y\in O\cap Y(g,v)}y=0$ in $V^*$;
+\item $\sum_{y\in Y(g,v)}e_y\equiv1+\frac12|O\cap Y(g,v)|\pmod2$.
+\end{enumerate}
+Consequently a solution with odd set $O$ exists iff (i) holds and $\sum_{(g,v)\in I}\bigl(1+\frac12|O\cap Y(g,v)|\bigr)$ is even for every $I\subseteq\mathcal P$ with $A_I$ alternating. The least T-count of a third-level solution is the least $|O|$ satisfying these conditions. For $O=\emptyset$ this is the Clifford criterion of Theorem~\ref{thm:certificates}(c).
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:seconddiff} the left side of \eqref{eq:pair} is $\omega^\Delta$ with $\Delta=\sum_{y\in Y}c_y(4[y]-2)$, so we need $\Delta\equiv4\pmod8$ for all $x$, i.e.\ $\sum_{y\in Y}c_y(2[y]-1)\equiv2\pmod4$. Reducing mod $2$ gives $|O\cap Y|$ even, say $2m$. Then mod $4$ the sum is $2\sum_{y\in O\cap Y}[y]-2m-2\sum_Ye_y$, so we need $\sum_{O\cap Y}[y]-m-\sum_Ye_y\equiv1\pmod2$ for all $x$. The first term is the linear function $x\mapsto(\sum_{O\cap Y}y)(x)\bmod2$, which must be constant, hence $\sum_{O\cap Y}y=0$, leaving (ii). Condition (ii) is an $\F_2$-linear system in $e$ with coefficient vectors $\one_{Y(g,v)}$; a combination over $I$ vanishes iff $y\mapsto\sum_Iy(g)y(v)=y^{\mathsf T}A_Iy$ vanishes identically, i.e.\ iff $A_I$ is alternating.
+\end{proof}
+
+\begin{corollary}[Deciding index two]\label{cor:decide}
+Under the hypothesis of Theorem~\ref{thm:indextwo}(c), if the forced system $\mathcal P_k$ is unsolvable then $K^*(C)\le k$; if the forced kernels cover and $\mathcal P_k$ is solvable then $K^*(C)\ge k+1$. Solvability is decided by a Hermite normal form of the lattice spanned by the vectors $(e_x-e_{x+g}-e_{x+v}+e_{x+g+v},1)$: a solution exists iff its intersection with $\{0\}\times\Z$ lies in $2\Z$.
+\end{corollary}
+
+\begin{remark}
+If a visible window has $C(S^c)$ two-dimensional and inside $H$, its vanishing coherences say that four unit numbers sum to zero on each coset of $C(S^c)$ in $H$, which happens iff they split into two antipodal pairs. Enumerating pairings reduces concealment to finitely many parity problems, so it is decidable whenever all visible kernels in $H$ have dimension $\le2$; kernels of dimension zero make it impossible (Theorem~\ref{thm:windows}(b)).
+\end{remark}
+
+\section{The covering-radius bound is not the answer}\label{sec:gaps}
+\begin{theorem}[A strict gap at length nine]\label{thm:gap9}
+Let $C_9$ be generated by $R_1=001100101$, $R_2=010101110$, $R_3=100011101$, $R_4=000100001$, $R_5=101101001$. Then $C_9$ is a $[9,5,2]$ code with $\hD=4$, $\cR D=3$, $\heta=6$ and $K^*=\KCl=\QCl=5$.
+\end{theorem}
+\begin{proof}
+Finite computations: the invariants; $C_5=H=\{x_2=0\}$ has index two; every two codewords with $x_2=1$ share a coordinate. \emph{Upper bound.} $g_1=R_1+R_2$, $g_2=R_1+R_2+R_4$, $g_3=R_2+R_3+R_5$ have weight $5$, $x_2=1$, and the only nonzero codewords off their supports are $v_1=000110000$, $v_2=000010001$, $v_3=000100001\in H$, forced kernels at order $5$. Since $g_i+v_i=011111011$ and $v_1+v_2+v_3=0$, Theorem~\ref{thm:certificates}(b), Lemma~\ref{lem:forced} and Theorem~\ref{thm:indextwo}(c) give $K^*\le5$. \emph{Lower bound.} For $q=x_1x_2$, whose Clifford phase $(-1)^q=i^{2q}$ has polarization $\beta_q(x,y)=x_1y_2+x_2y_1$, and $h=x_2$, every $g$ with $x_2=1$ has $s(g,\beta_q(g,\cdot))\ge5$; explicitly $\psi_{(-1)^q}$ and $\psi_{(-1)^{q+x_2}}$ have the same $4$-body marginals.
+\end{proof}
+
+\begin{lemma}[Suspension]\label{lem:suspension}
+Let $C'=C\oplus\F_2$ with encoder $(x,y)\mapsto(c(x),y)$; primes denote its invariants.
+\begin{enumerate}[label=(\alph*)]
+\item $D'=D\times\{0\}$, $h_D'=\hD$, $\cR D'=\cR D+1$.
+\item $s'((g,b),(\lambda,\mu))=s(g,\lambda)+[b=1\text{ or }\mu=1]$.
+\item $\eta'(g,b)=\eta(g)+1$; if $k\ge\cR D$ then $C'_{k+1}=C_k\times\F_2$; $h_\eta'=\heta+1$.
+\item If $k\ge\max(\hD,\cR D)$, $C_k$ has index two and $K^*(C)\le k$, then $K^*(C')\le k+1$.
+\item If $\min_{h(g)=1}s(g,\beta(g,\cdot))>k$ and $\min_{h(g)=1}s(g,\beta^+(g,\cdot))>k$ for $\beta^+=\beta+h\otimes h$, then $\hat\beta((x,y),(x',y'))=\beta(x,x')+yh(x')+y'h(x)$ and $\hat\beta^+$ satisfy the same with $k+1$ on $C'$ (with $\hat h(x,y)=h(x)$); in particular $\QCl(C')\ge k+2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a)--(c) are direct from the definitions. (d) For $g\notin H$, $\lambda\in V_k(g)$, both $((g,0),(\lambda,\mu))$ are visible at order $k+1$ and $\alpha'_{(g,0),(\lambda,\mu)}=\frac12(\alpha^{(0)}_{g,\lambda}+(-1)^\mu\alpha^{(1)}_{g,\lambda})$ in terms of the two slices of $\zeta'$, and the same for the $b$'s. If all $b'$ lay on one line $L$ other than the imaginary axis, so would every $b^{(0)}=b'_{\mu=0}+b'_{\mu=1}$, contradicting $K^*(C)\le k$ via Theorem~\ref{thm:indextwo}(a). (e) $\hat\beta((g,b),\cdot)=(\beta(g,\cdot)+bh,1)$ has cost $s(g,\beta(g,\cdot)+bh)+1$, and $\beta(g,\cdot)+h=\beta^+(g,\cdot)$ when $h(g)=1$.
+\end{proof}
+
+\begin{theorem}[An infinite family of strict gaps]\label{thm:gapfamily}
+Let $E\subseteq\F_2^6$ be generated by $000011$, $000101$, $011000$, $101001$, and $E_t=E\oplus\F_2^t$. For $t\ge1$, $\hD(E_t)=4$, $K^*=\KCl=\QCl=t+3$ and $\heta=t+4$.
+\end{theorem}
+\begin{proof}
+For $t=1$ (rows $R_1,\dots,R_4$ padded, $R_5=0000001$): $\hD=4$, $\heta=5$, $C_4=H=\{x_4=0\}$ has index two, the code is cross-intersecting, and the pairs $(R_4,R_1+R_2)$, $(R_1+R_4,R_2)$, $(R_2+R_4,R_1)$ are forced at order $4$, share $g+v=1011110$ and have $\sum v=0$; so $K^*(E_1)\le4=\hD$. For the lower bound, $\beta=x_1(y_3+y_5)+y_1(x_3+x_5)$ and $\beta^+=\beta+x_1y_1$ satisfy $\min_{x_1(g)=1}s\ge4$ for both. Induction with Lemma~\ref{lem:suspension} gives the rest.
+\end{proof}
+
+\begin{table}[t]
+\caption{The seven light codewords outside $H$ in $C_{22}$ and their forced kernels. Each $g_i$ has weight $9$ and the codewords off $\supp g_i$ are exactly $0$ and $v_i$. As integers with $x_1$ the least significant bit, $(g_i,v_i)=(65,1),(68,3),(72,32),(81,60),(93,27),(98,46),(126,43)$.}\label{tab:pairs}
+\small
+\begin{tabular}{clclc}\toprule
+$i$ & rows of $g_i$ & $g_i$ & rows of $v_i$ & $v_i$\\\midrule
+1 & 1,7 & \texttt{0000001110001001110110} & 1 & \texttt{0000000001110110001001}\\
+2 & 3,7 & \texttt{1000011111000010010100} & 1,2 & \texttt{0011100000011000101010}\\
+3 & 4,7 & \texttt{0110001111101100000000} & 6 & \texttt{0001110000000000011111}\\
+4 & 1,5,7 & \texttt{0110001110000110010001} & 3,4,5,6 & \texttt{1001100000100001101100}\\
+5 & 1,3,4,5,7 & \texttt{1000011110101000000101} & 1,2,4,5 & \texttt{0011100000000100110010}\\
+6 & 2,6,7 & \texttt{0010011110010001000011} & 2,3,4,6 & \texttt{1100000001000000101000}\\
+7 & 2,3,4,5,6,7 & \texttt{1010001110110000110000} & 1,2,4,6 & \texttt{0100010000001011001010}\\\bottomrule
+\end{tabular}
+\end{table}
+
+The gap $K^*-\hD=t-1$ is unbounded while the covering-radius bound overshoots by exactly one, and the worst memory is always Clifford. The family is one example suspended; it shows the gap persists, not that it grows.
+
+\section{Magic hides}\label{sec:magic}
+\begin{theorem}[Theorem I, first part]\label{thm:seed}
+Let $C_{22}\subseteq\F_2^{22}$ be generated by
+\begin{align*}
+R_1&=0000000001110110001001, & R_5&=0110000000001111100111,\\
+R_2&=0011100001101110100011, & R_6&=0001110000000000011111,\\
+R_3&=1000010000111101101011, & R_7&=0000001111111111111111,\\
+R_4&=0110000000010011111111.
+\end{align*}
+Then $C_{22}$ is a $[22,7,5]$ code with $\hD=4$, $\cR D=3$, $\heta=10$, $\KCl=\QCl=9$ and $K^*=10$. The memory $\psi_f$ with
+\[f=x_2x_6(x_4+x_7)+x_2(x_1+x_4)(x_1+x_5)+x_3x_6(x_1+x_5+x_6)+x_1x_7+x_3x_6+x_6x_7\]
+is $9$-equivalent to its dephasing across $H=\{x_7=0\}$.
+\end{theorem}
+\begin{proof}
+\emph{Visible structure.} The weight distribution is
+\[5^2\,6^1\,7^5\,8^{12}\,9^{16}\,10^{17}\,11^{23}\,12^{19}\,13^7\,14^{10}\,15^8\,16^4\,17^3.\]
+The dual (dimension $15$) is spanned by its words of weight $\le4$ but not $\le3$. The subcodes $C_k$ have $1,1,4,16,64,64,128$ elements for $k=4,\dots,10$, so $C_8=C_9=H$ and $\heta=10$. The codewords outside $H$ of weight $\le9$ are exactly the $g_i$ of Table~\ref{tab:pairs}, and $V_9(g_i)=v_i^\perp$ while $V_9(g)=\emptyset$ for every other $g\notin H$. So the forced kernels cover, $C_{22}$ is cross-intersecting at order $9$, and by Lemma~\ref{lem:forced} a phase hides at order $9$ iff it solves $\mathcal P=\{(g_i,v_i)\}_{i=1}^7$.
+
+\emph{Clifford memories.} In message coordinates $A=\sum_ig_iv_i^{\mathsf T}$ is alternating:
+\[A=\begin{pmatrix}
+0&1&1&0&0&1&0\\
+1&0&1&0&0&0&0\\
+1&1&0&0&1&1&0\\
+0&0&0&0&1&0&0\\
+0&0&1&1&0&0&0\\
+1&0&1&0&0&0&0\\
+0&0&0&0&0&0&0
+\end{pmatrix},\]
+and $7$ is odd, so no symmetric $\beta$ has $\beta(g_i,v_i)=1$ for all $i$. For any $\beta$, choose $i$ with $\beta(g_i,v_i)=0$; then $\beta(g_i,\cdot)\in V_9(g_i)$. If $h\ne x_7$, $h$ does not vanish on $H=C_9$, which is spanned by $g$ with $\eta(g)\le9$. Hence $\QCl\le9$, and $\beta=0$, $h=x_7$ give $\QCl\ge9$. Theorem~\ref{thm:clifford} gives $\KCl=9$.
+
+\emph{The cubic memory.} Each second derivative $f(x)+f(x+g_i)+f(x+v_i)+f(x+g_i+v_i)$ is identically $1$, so $(-1)^f$ solves $\mathcal P$ and hides; Theorems~\ref{thm:indextwo}(b) and~\ref{thm:sandwich} give $K^*=10$. Independently, all $3{,}584=7\cdot2^9$ Pauli operators of weight $\le9$ with $X$-part outside $H$ have expectation exactly $0$ on $\psi_f$.
+\end{proof}
+
+\begin{remark}[What an order-8 reader sees]
+No Pauli of weight $\le8$ has $X$-part outside $H$. By Theorem~\ref{thm:quotient}, the states $8$-equivalent to any memory on $C_{22}$ are exactly the $\rho_Z$ with $Z=\begin{pmatrix}1&z\\\bar z&1\end{pmatrix}$, $|z|\le1$: an order-$8$ reader knows everything except one complex number, the coherence between the cosets of $H$. Every Clifford memory surrenders $z$ at order $9$; $\psi_f$ keeps the whole disc of competitors at order $9$, and by Proposition~\ref{prop:kl} its coset label is visible on qubit $7$ throughout.
+\end{remark}
+
+\subsection{How much magic}
+The memory $\psi_f$ is written as follows. Prepare $\ket+^{\otimes7}$ on a message register. For each cubic term $a(x)b(x)c(x)$ of $f$, apply a CCZ gate to three qubits that a CNOT circuit has loaded with $a(x),b(x),c(x)$, and undo the CNOT circuit. Apply CZ gates for $x_1x_7$, $x_3x_6$, $x_6x_7$, and encode $x\mapsto c(x)$ with CNOT gates and fresh qubits. Every gate except the three CCZ gates is Clifford.
+
+\begin{theorem}[Three CCZ gates among CCZ phase polynomials]\label{thm:ccz}
+Call $\zeta=\theta i^Q(-1)^{f_3}$, $f_3=\sum_{j=1}^ma_jb_jc_j$ with $a_j,b_j,c_j\in V^*$, a \emph{CCZ phase polynomial} of CCZ-count $m$. On $C_{22}$ every one of CCZ-count $\le2$ is determined at order $9$, while $\psi_f$ has CCZ-count $3$. The cubic classes modulo degree $2$ of hiding CCZ phase polynomials form an affine space of $64$ elements, none a sum of fewer than three products of linear forms.
+\end{theorem}
+\begin{proof}
+The four-point product along $(g_i,v_i)$ is $(-1)^{\beta(g_i,v_i)+\Delta_if_3(x)}$ with $\deg\Delta_if_3\le1$, so $\zeta$ solves $\mathcal P$ iff each $\Delta_if_3$ is a constant $\kappa_i$ and $\beta(g_i,v_i)=1+\kappa_i$. The seven functionals $\beta\mapsto\beta(g_i,v_i)$ have rank $6$ with the all-ones relation, so a $\beta$ exists iff $\sum\kappa_i=1$. Let $\sigma(f_3)$ record the linear parts of the $\Delta_if_3$ and $\sum\kappa_i$; $\sigma$ is linear and vanishes on quadratics, and hiding is possible iff $\sigma(f_3)$ equals the target $(0,\dots,0;1)$. One term $abc$: if all linear parts vanish, the vectors $(a,b,c)(g_i)$ and $(a,b,c)(v_i)$ are equal or one is $0$, and then $\kappa_i=0$; so $\sum\kappa_i=0$. Two terms: the $11{,}811$ classes of single products (one per $3$-dimensional subspace of $V^*$) have $10{,}969$ distinct values of $\sigma$, and no translate of one by the target is another. The kernel of $\sigma$ on the $35$-dimensional space of cubic classes has dimension $6$ (rank $29$).
+\end{proof}
+
+\begin{theorem}[The T-count price; Theorem I, second part]\label{thm:tcount}
+On $C_{22}$, every third-level memory of T-count at most $8$ is determined at order $9$, and some third-level memory of T-count $9$ is not. An explicit one is $\zeta_c$ with $c_y=1$ for
+\[y\in O=\{3,17,27,31,32,39,49,85,88\},\qquad c_y=2\text{ for }y\in\{119,122\},\qquad c_y=0\text{ otherwise},\]
+where $y\in V^*$ is written as the integer $\sum_iy(e_i)2^{i-1}$.
+\end{theorem}
+\begin{proof}
+By the proof of Theorem~\ref{thm:seed}, a memory is determined at order $9$ unless it solves $\mathcal P$; apply Theorem~\ref{thm:thirdlevel} with $Y_i=Y(g_i,v_i)$, $|Y_i|=32$. Since the only $I$ with $A_I$ alternating is all of $\mathcal P$, a third-level solution with odd set $O$ exists iff each $O\cap Y_i$ is even with zero sum and $\sum_im_i$ is odd, $m_i=\frac12|O\cap Y_i|$. \emph{Upper bound.} For $O$ above, $(m_i)=(3,0,0,0,0,3,3)$, every $O\cap Y_i$ has zero sum, and $e=\one_{\{119,122\}}$ solves (ii). Directly: $p_c$ has every second difference along every $(g_i,v_i)$ equal to $4\bmod8$, and all $448$ visible cross coherences of $\zeta_c$ vanish. \emph{Lower bound.} Some $m_i$ is odd. $m_i=1$ is impossible, since two distinct parities do not sum to zero; so $|O\cap Y_i|\ge6$ and $|O|\ge6$. If $|O|\le8$, then $|O\cap Y_i|=6$ exactly for that $i$, and $O=S\sqcup E$ with $S$ a zero-sum $6$-subset of $Y_i$ and $|E|\le2$, $E\cap Y_i=\emptyset$. For each $j$, (i) requires that $E$ reproduce the parity and sum of $S\cap Y_j$. Enumerating all $194{,}432$ zero-sum $6$-subsets $S$ (over the seven $i$) and looking up the required signature among all $E$ of size $\le2$ finds exactly six sets $O$ that satisfy (i) for every $j$, all of size $8$; each has $\sum_jm_j=8$, which is even, so none is admissible.
+\end{proof}
+
+\begin{remark}[What the two counts say]
+A CCZ costs T-count $7$, so two CCZ gates (T-count up to $14$) never hide, while nine T gates do; and $\psi_f$ itself is written with three CCZ gates (T-count at most $21$). The necessity in Theorem~\ref{thm:ccz} is therefore a statement about the CCZ gate set, not about magic as measured by T-count. Both minima are certified exactly. Neither bounds circuits that apply Hadamard gates between non-Clifford gates.
+\end{remark}
+
+\section{Synchronization: a linear magic price}\label{sec:sync}
+The seed $C_{22}$ has magic price $1$. To amplify it for the \emph{full} class of phase memories, we glue $m$ copies of a code along one binary character. The new difficulty is that a Clifford memory on the glued code may couple the copies arbitrarily, so the Clifford upper bound cannot be proved block by block. A parity lemma handles all such couplings at once.
+
+\begin{lemma}[Odd-choice synchronization]\label{lem:oddchoice}
+Let $h\in V^*$ be nonzero, $H=\ker h$, and let $(g_a,v_a)_{a\in I}$ be a list of odd length with $h(g_a)=1$, $v_a\in H$, and $A=\sum_{a\in I}g_av_a^{\mathsf T}$ alternating. For every $m\ge1$ and every symmetric bilinear form $B$ on $V^m$, the number of tuples $(a_1,\dots,a_m)\in I^m$ with
+\begin{equation}\label{eq:choice}
+B\bigl((g_{a_1},\dots,g_{a_m}),e_iv_{a_i}\bigr)=0\qquad(1\le i\le m)
+\end{equation}
+is odd; here $e_iv$ is $v$ placed in block $i$. In particular a simultaneous choice always exists.
+\end{lemma}
+\begin{proof}
+All sums are in $\F_2$. Since $A$ is symmetric, $h(g_a)=1$ and $h(v_a)=0$,
+\[\textstyle\sum_av_a=A^{\mathsf T}h=Ah=\sum_ag_a\,h(v_a)=0.\]
+Write $B_{ji}(u,v)=B(e_ju,e_iv)$, so $B_{ij}(v,u)=B_{ji}(u,v)$ and the matrix of $B_{ij}$ is the transpose of that of $B_{ji}$. The parity of the number of solutions is
+\begin{equation}\label{eq:expand}
+\sum_{a_1,\dots,a_m}\prod_{i=1}^m\Bigl(L_i(a_i)+\sum_{j\ne i}B_{ji}(g_{a_j},v_{a_i})\Bigr),\qquad L_i(a)=1+B_{ii}(g_a,v_a).
+\end{equation}
+Expand the product. A term chooses, for each $i$, either the local factor $L_i$ or a cross factor $B_{ji}$, which we record as a directed edge $i\to j$; call $i$ \emph{local} in the first case. In the cross factor $B_{ji}(g_{a_j},v_{a_i})$, the index $a_i$ enters through $v_{a_i}$ and $a_j$ through $g_{a_j}$.
+
+\emph{Indegrees.} If a non-local vertex $i$ has no incoming edge, $a_i$ occurs in the term only through $v_{a_i}$, linearly, and summing over $a_i$ gives a factor $\sum_av_a=0$. So in every surviving term each non-local vertex has indegree $\ge1$. Non-local vertices have outdegree exactly $1$ and local ones outdegree $0$, so the number of edges equals the number of non-local vertices; hence every non-local vertex has indegree exactly $1$ and no edge enters a local vertex. The edges therefore form disjoint directed cycles of length $\ge2$ on the non-local vertices, and the local vertices are isolated.
+
+\emph{Local vertices.} An isolated local vertex contributes $\sum_aL_i(a)=|I|+\sum_{u,v}(B_{ii})_{uv}A_{uv}=1$, because $|I|$ is odd and a symmetric matrix pairs to zero with an alternating one.
+
+\emph{Cycles.} Summing over the indices on a cycle $i_1\to i_2\to\dots\to i_\ell\to i_1$ replaces each vertex by $\sum_ag_av_a^{\mathsf T}=A$, and the cycle contributes $\tr(M_\ell AM_{\ell-1}A\cdots M_1A)$, where $M_t$ is the matrix of $B_{i_{t+1}i_t}$. Reversing the cycle replaces each $M_t$ by $M_t^{\mathsf T}$ and reverses the order; since $A$ is symmetric this is the trace of the transpose, so a cycle and its reversal contribute equally. For $\ell\ge3$ a cycle and its reversal are different edge sets; reversing the cycle of length $\ge3$ that contains the least such vertex is a fixed-point-free involution on the terms containing a cycle of length $\ge3$, so these terms cancel in pairs. A $2$-cycle contributes $\tr(M^{\mathsf T}AMA)=\sum_{u,v}S_{uv}A_{uv}$ with $S=M^{\mathsf T}AM$ symmetric, which is $0$.
+
+Only the term with every vertex local survives, and its value is $1$.
+\end{proof}
+
+For a code $C$ with message space $V$ and a nonzero $h\in V^*$, define the \emph{synchronized} message space and code
+\begin{equation}\label{eq:sync}
+W_m=\{(x_1,\dots,x_m)\in V^m:h(x_1)=\dots=h(x_m)\},\qquad C^{\langle m\rangle}=c^{\oplus m}(W_m),
+\end{equation}
+with $H_m=H^m\subset W_m$ and $h_m(x)=h(x_1)$. This is a fibre product of $m$ copies of $C$ over one bit; it has length $mn$ and rank $m(r-1)+1$. The memories on $C^{\langle m\rangle}$ are \emph{all} unimodular phase patterns on $W_m$, including those that couple different blocks. For $\zeta$ a phase on $V$ we write $\alpha_{g,\lambda}(\zeta)=2^{-r}\sum_{x\in H}(-1)^{\lambda(x)}\zeta(x)\overline{\zeta(x+g)}$ for the half-coset coherence, as in Theorem~\ref{thm:indextwo}.
+
+\begin{theorem}[Synchronized amplification]\label{thm:sync}
+Suppose that $C$, $h$ and an integer $a\ge2$ satisfy:
+\begin{enumerate}[label=(\roman*)]
+\item every $g\notin H$ has $\wt(g)\ge a$; $H$ is spanned by $g\in H$ with $\eta(g)\le a-1$; and $\hD,\cR D\le a-1$;
+\item there is a list as in Lemma~\ref{lem:oddchoice} with $\wt(g_b)=a$, $V_a(g_b)=v_b^\perp$ and $\eta(g_b)=a+1$ for each $b$;
+\item $\zeta$ is a phase pattern on $V$ with $\alpha_{g,\lambda}(\zeta)=0$ for every $g\notin H$ and every $\lambda$ with $s(g,\lambda)\le a$.
+\end{enumerate}
+Then for every $m\ge1$,
+\begin{equation}\label{eq:syncorders}
+\KCl(C^{\langle m\rangle})=am,\qquad K^*(C^{\langle m\rangle})=(a+1)m,
+\end{equation}
+every stabilizer memory on $C^{\langle m\rangle}$ has order exactly $am$, and for $0\le j\le m$ the memory with phase $\xi_j(x)=\zeta(x_1)\cdots\zeta(x_j)$ on $W_m$ has order exactly $am+j$. Competitors are arbitrary density matrices throughout.
+\end{theorem}
+\begin{proof}
+Primes denote invariants of $C^{\langle m\rangle}$. The restriction $(V^*)^m\to W_m^*$ is onto, so every character of $W_m$ is $\lambda=\sum_i\lambda_i\circ\pi_i$ for local characters $\lambda_i$; realizing each $\lambda_i$ on its block and taking the union of supports gives
+\begin{equation}\label{eq:subadd}
+s'(g,\lambda)\le\sum_is(g_i,\lambda_i),\qquad\eta'(g)\le\sum_i\eta(g_i).
+\end{equation}
+
+\emph{Visible structure.} A dual word $u=(u_1,\dots,u_m)$ of $C^{\langle m\rangle}$ has $\lambda_{u_i}|_H=0$ in each block, so $\lambda_{u_i}=t_ih$ with $\sum_it_i=0$. Hence the dual is generated by the embedded copies of $D$ and the checks $e_1\tilde h+e_i\tilde h$, where $\tilde h$ is a physical representative of $h$ of weight $s(0,h)\le\cR D$; so $h_D'\le\hD$ for $m=1$ and $h_D'\le\max(\hD,2\cR D)\le2(a-1)$ for $m\ge2$. By \eqref{eq:subadd}, $\cR D'=\eta'(0)\le m\cR D\le m(a-1)$. Embedding the spanning set of (i) into single blocks, $H_m$ is spanned by shifts with $\eta'\le(a-1)+(m-1)(a-1)=m(a-1)$. Every $g\in W_m\setminus H_m$ has all $m$ blocks outside $H$, so $\wt(g)\ge am$. In particular $h_D',\cR D'\le am-1$.
+
+\emph{General upper bound.} The tuple $(g_b,\dots,g_b)$ lies in $W_m\setminus H_m$ and has $\eta'\le(a+1)m$ by (ii) and \eqref{eq:subadd}; with $H_m$ it spans $W_m$. So $h_\eta'\le(a+1)m$ and $K^*(C^{\langle m\rangle})\le(a+1)m$ by Theorem~\ref{thm:sandwich}.
+
+\emph{Clifford upper bound.} Let $\beta$ be the polarization of a stabilizer memory on $W_m$, and extend it to a symmetric form $B$ on $V^m$. By Lemma~\ref{lem:oddchoice} choose $g=(g_{a_1},\dots,g_{a_m})$ satisfying \eqref{eq:choice}, and put $\lambda_i=B(g,e_i\cdot)\in V^*$. Then $\sum_i\lambda_i\circ\pi_i$ restricts to $\beta(g,\cdot)$ on $W_m$, and $\lambda_i(v_{a_i})=0$, so $\lambda_i\in V_a(g_{a_i})$ by (ii). By \eqref{eq:subadd}, $s'(g,\beta(g,\cdot))\le am$. The spanning shifts of $H_m$ have full visibility cost $\le m(a-1)<am$. So the projections of the stabilizers of weight $\le am$ span $W_m$, the dual checks of weight $\le am$ generate the kernel of that projection, and Proposition~\ref{prop:stabcrit} shows that every stabilizer memory is determined at order $am$. No assumption on how $\beta$ couples the blocks is needed.
+
+\emph{Lower bounds.} Since every cross shift has weight $\ge am$, no Pauli of weight $<am$ has $X$-part in $W_m\setminus H_m$, so every memory is $(am-1)$-equivalent to its dephasing across $H_m$. Hence every memory has order $\ge am$, and with the Clifford upper bound every stabilizer memory has order exactly $am$, proving $\KCl=am$. Now fix $0\le j\le m$ and compare $\psi_{\xi_j}$ with its dephasing. Paulis whose $X$-part is not a codeword vanish on both states, and those with $X$-part in $H_m$ are unchanged by dephasing. Let $P$ have $X$-part $c'(g)$ with $g\notin H_m$ and support $S$ with $|S|<am+j$, so $P$ acts as $T_{g,\lambda}$ with $\lambda=\sum_i\lambda_i\circ\pi_i$ and $s(g_i,\lambda_i)\le|S_i|$, where $S_i$ is the part of $S$ in block $i$. Conditioning on the common bit $h_m(x)=t$, the expectation \eqref{eq:fourier} factors as
+\[\tr(\psi_{\xi_j}T_{g,\lambda})=2^{-r'}\sum_{t\in\F_2}\prod_{i=1}^m\sum_{h(x_i)=t}(-1)^{\lambda_i(x_i)}\xi^{(i)}(x_i)\overline{\xi^{(i)}(x_i+g_i)},\]
+with $\xi^{(i)}=\zeta$ for $i\le j$ and $\xi^{(i)}=1$ otherwise. Each $|S_i|\ge\wt(g_i)\ge a$, and $\sum_i|S_i|<am+j$, so some block $i\le j$ has $|S_i|=a$, hence $s(g_i,\lambda_i)\le a$. Its inner sum over $H$ is $2^r\alpha_{g_i,\lambda_i}(\zeta)=0$ by (iii), and its inner sum over $V\setminus H$ is, after $x\mapsto x+g_i$, $(-1)^{\lambda_i(g_i)}2^r\overline{\alpha_{g_i,\lambda_i}(\zeta)}=0$. So both products vanish, and $\psi_{\xi_j}$ is $(am+j-1)$-equivalent to its dephasing: $K(\psi_{\xi_j})\ge am+j$. For $j=m$ this matches the general upper bound and proves \eqref{eq:syncorders}.
+
+\emph{Intermediate upper bounds.} By Theorem~\ref{thm:sandwich} and the lower bound for $j=m$, $(a+1)m\le\max(h_D',h_\eta')$, so $h_\eta'=(a+1)m$. Let $j<m$ and $k=am+j$. Since $H_m\subseteq C'_k\ne W_m$ (as $k<h_\eta'$), $C'_k=H_m$ has index two, and $k\ge\max(h_D',\cR D')$, so Theorem~\ref{thm:indextwo} applies. Take $g=(g_b,\dots,g_b)$. For $i\le j$ choose $\lambda_i$ with $\sum_{x\in H}(-1)^{\lambda_i(x)}\zeta(x)\overline{\zeta(x+g_b)}\ne0$, which exists because the characters of $H$ span all functions on $H$; its cost is $\le\eta(g_b)=a+1$. For $i>j$ take $\lambda_i=0$, of cost $a$, whose inner sum is $|H|$. Then $\lambda=\sum\lambda_i\circ\pi_i$ is visible at order $k$, and its half-coset coherence $\alpha_{g,\lambda}$ is a product of nonzero factors. Since $\wt(g_b)=a$, $V_a(g_b)=v_b^\perp$ is the span of the coordinate functionals on $\supp g_b$, and $h\in v_b^\perp$; so $\lambda+h_m$ is visible on the same support. It has the same half-coset coherence, because $h_m$ vanishes on $H_m$, but $(\lambda+h_m)(g)=\lambda(g)+1$. The two numbers $b_{g,\lambda}$, $b_{g,\lambda+h_m}$ of Theorem~\ref{thm:indextwo} are therefore $\alpha$ and $i\alpha$ in some order, with $\alpha\ne0$; they are $\R$-linearly independent, so $\psi_{\xi_j}$ is determined at order $am+j$.
+\end{proof}
+
+\begin{corollary}[Theorem K: a linear unrestricted magic price]\label{cor:sync}
+Let $E_m=C_{22}^{\langle m\rangle}$ be the synchronization of $C_{22}$ over $h=x_7$. For every $m\ge1$, $E_m$ is a $[22m,6m+1,5]$ code with
+\begin{equation}\label{eq:em}
+\begin{aligned}
+&\hD(E_m)=4,\qquad\cR D(E_m)\le3m,\qquad\KCl(E_m)=\QCl(E_m)=9m,\\
+&K^*(E_m)=\heta(E_m)=10m,\qquad\mu(E_m)=m.
+\end{aligned}
+\end{equation}
+The set of exact orders of phase memories on $E_m$ is $\{9m,9m+1,\dots,10m\}$; order $9m+j$ is attained by a CCZ phase polynomial of CCZ-count at most $3j$ and by a third-level memory of T-count at most $9j$.
+\end{corollary}
+\begin{proof}
+Hypotheses of Theorem~\ref{thm:sync} with $a=9$: by the proof of Theorem~\ref{thm:seed}, every $g\notin H$ has weight $\ge9$, $C_8=H$, $\hD=4$ and $\cR D=3$, giving (i). The seven pairs of Table~\ref{tab:pairs} have $h(g_i)=1$, $v_i\in H$, alternating $A$, $\wt(g_i)=9$ and $V_9(g_i)=v_i^\perp$; and $\eta(g_i)=10$ because $C_9=H$ and $\heta=10$. This gives (ii). Both $(-1)^f$ (Theorem~\ref{thm:seed}) and $\zeta_c$ (Theorem~\ref{thm:tcount}) solve $\mathcal P$, so by Lemma~\ref{lem:forced} their half-coset coherences vanish on every $\lambda\in V_9(g_i)=v_i^\perp$, while $V_9(g)=\emptyset$ for every other $g\notin H$; this gives (iii).
+
+The rank is $6m+1$ by \eqref{eq:sync}. A codeword with common bit $1$ has weight $\ge9m$; one with common bit $0$ is a sum of blocks from $H$, and a weight-$5$ word of $C_{22}$ (which lies in $H$) placed in one block has weight $5$. So the distance is $5$. Since $h=x_7$ is the seventh coordinate functional of $C_{22}$, the synchronization checks have weight $2$ and $\hD(E_m)\le4$. Conversely, fix a block $i$ and the weight-one representative $e$ of $h$. A dual word $u$ of $E_m$ restricts on each block to a word with character $t_kh$, $\sum_kt_k=0$, and $u\mapsto u_i+t_ie$ is a linear map from the dual of $E_m$ onto $D$. If $\wt(u)\le3$ and $t_i=1$, some other block is nonzero, so $\wt(u_i)\le2$ and $\wt(u_i+e)\le3$; if $t_i=0$ the claim is immediate. As $D$ is not generated in weight $3$, neither is the dual of $E_m$; so $\hD(E_m)=4$. The bound on $\cR D$ is \eqref{eq:subadd}. Theorem~\ref{thm:sync} gives $\KCl=9m$, $K^*=10m$ and every intermediate order, and $\QCl=9m$ by Theorem~\ref{thm:clifford} since $\hD=4$; the proof of Theorem~\ref{thm:sync} gives $\heta=10m$.
+
+For the gate counts, $\xi_j$ built from $(-1)^f$ is $(-1)^{\sum_{i\le j}f(x_i)}$, whose cubic part is a sum of at most $3j$ products of linear forms on $W_m$; lower-degree terms are Clifford. Built from $\zeta_c$, $\xi_j=\omega^{\sum_{i\le j}p_c(x_i)}$ is a third-level phase on $W_m$ whose coefficients, after restricting the $9j$ odd-coefficient forms $y\circ\pi_i$ to $W_m$ and collecting equal restrictions, have at most $9j$ odd entries. Both are upper bounds, not minima, for $j\ge2$.
+\end{proof}
+
+So the magic price of a binary linear code can be linear in its length: $\mu(E_m)=n/22$, and the ratio of worst general to worst stabilizer order is exactly $10/9$. Table~\ref{tab:amplify} compares this with the encoded family of Section~\ref{sec:consequences}.
+
+\begin{remark}[Why a parity lemma]
+For block-diagonal polarizations the Clifford bound of Theorem~\ref{thm:sync} follows block by block from Theorem~\ref{thm:seed}. A general stabilizer memory on $W_m$ has a polarization with arbitrary cross-block entries, and the visible character $\beta(g,\cdot)$ of a cross shift then mixes the blocks. Lemma~\ref{lem:oddchoice} shows that some choice of light cross shift is cheap for every such polarization, by showing that the number of cheap choices is odd.
+\end{remark}
+
+\section{The phase hierarchy: evidence and conjectures}\label{sec:hierarchy}
+The experiments in this section are exploratory. The code sweep is replayed exactly by \texttt{check\_code\_sweep.py} (Appendix~\ref{app:data}); the random pair-system trials are not rechecked, but their seeds are recorded so that they can be reproduced.
+
+\emph{An exact sweep.} We sampled binary linear codes with $n$ uniform in $\{5,\dots,10\}$, $r$ uniform in $\{3,\dots,\min(5,n-2)\}$ and generator rows uniform, rejecting rank-deficient draws (Python \texttt{random}, seed $5$, $2{,}500$ draws). For each of the resulting $2{,}290$ codes we computed $\hD$, $\heta$ and $\QCl$ exactly, hence $\KCl$ by Theorem~\ref{thm:clifford}. In $386$ codes $\max(\hD,\heta)=\hD$, and in $1{,}797$ others $\KCl=\max(\hD,\heta)$; in all of these $K^*=\KCl$ by Theorem~\ref{thm:sandwich}. For each of the remaining $107$ codes we descended from $k=\max(\hD,\heta)-1$, applying Corollary~\ref{cor:decide} (with an exact Hermite normal form over $\Z$) whenever $C_k$ has index two and the code is cross-intersecting at order $k$. This decided $104$ codes, in every one of which $K^*=\KCl<\max(\hD,\heta)$. The three undecided codes (Table~\ref{tab:undecided}) each have $\KCl=4$ and $K^*\in\{4,5\}$. So the covering-radius bound is strict for at least $104$ of the $2{,}290$ codes, while no magic price appeared.
+
+\begin{table}[h]
+\caption{The undecided codes of the sweep. Rows are integers whose bit $j-1$ is coordinate $j$.}\label{tab:undecided}
+\small
+\begin{tabular}{cclcl}\toprule
+$n$ & $r$ & generator rows & $\KCl$ & reason\\\midrule
+7 & 5 & 66, 22, 104, 80, 92 & 4 & $C_4$ not of index two\\
+7 & 5 & 24, 73, 52, 4, 88 & 4 & $C_4$ not of index two\\
+8 & 5 & 166, 172, 245, 178, 9 & 4 & forced system solvable, kernels do not cover at $k=4$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Pair systems.} Theorem~\ref{thm:certificates} applies to any pair system. Among random systems of $3,5,7,9$ or $11$ pairs, on $\F_2^5$ (seed $1$) $2{,}923$ of $3{,}000$ have a phase solution and $2{,}453$ a Boolean solution, every one of these with a solution of degree $\le3$, while $470$ have a phase solution but no Boolean one; on $\F_2^6$ (seed $2$) $1{,}498$ of $1{,}500$ have a phase solution and $1{,}473$ a Boolean solution, again all of degree $\le3$. Systems on $\F_2^6$ grown one random pair at a time (seed $7$) lost Clifford and general solvability at the same step in all $300$ trials. The system of Table~\ref{tab:pairs} was found by searching for a code realizing a prescribed non-Clifford pair system. So positive magic price is rare in small random codes, yet by Corollary~\ref{cor:sync} it can be linear in length.
+
+\begin{conjecture}[Cubic sufficiency]
+If a pair system has a Boolean solution $(-1)^f$, it has one with $\deg f\le3$.
+\end{conjecture}
+
+\begin{question}
+Does every pair system with a phase solution have a third-level solution? Theorem~\ref{thm:thirdlevel} turns this into an odd-set problem. What is the least length of a code with positive magic price? What is the least T-count of a hiding memory on a code, as a function of the code?
+\end{question}
+
+\bigskip\noindent\textbf{Part III. Application: which price is charged}
+
+\section{The application decides the price}\label{sec:application}
+\subsection{Tasks for classical readers}
+A protocol \emph{computes} a task $\tau\colon X\to Y$ if equal transcripts imply equal values; let $F_\tau,C_\tau,A_\tau$ be the least lengths and $E^F_\tau,E^C_\tau$ the least errors when $Y$ is metric.
+
+\begin{theorem}\label{thm:tasks}
+$C_\tau(X)=F_\tau(X)$, and this is the least $m$ such that $\tau$ is constant on the fibres of some continuous $\Phi\colon X\to\R^m$; moreover $E^C_\tau(X,m)=E^F_\tau(X,m)$ for every $m$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:totalmap}: the coordinates of a continuous transcript form a fixed protocol with the same fibres.
+\end{proof}
+
+On $B_m$ the branch price is $0$ for the identity task and $m-\Theta(\log m)$ for approximation within error below $1$ (Corollary~\ref{cor:ball}).
+
+\subsection{Applications for code memories}
+\begin{theorem}[The application ladder]\label{thm:ladder}
+Let $\psi_\zeta$ be a phase memory on $C$.
+\begin{enumerate}[label=(\alph*)]
+\item \textup{Containment and diagonal.} Every $k$-equivalent state lies on $\spn\{\ket z:z\in D_k^\perp\}$, the code space for $k\ge\hD$; if also $k\ge\cR D$ its diagonal is uniform on $C$. For each $k<\hD$, $\psi_1$ is $k$-equivalent to a state off the code space.
+\item \textup{Coherence inside cosets.} For $k\ge\max(\hD,\cR D)$ and $P_a$ the projection onto a coset $a+C_k$, every $k$-equivalent $\rho$ has $P_a\rho P_a=P_a\psi_\zeta P_a$.
+\item \textup{Coherence between cosets.} With $k$ as in (b), $\psi_\zeta$ is determined at order $k$ iff the correlation matrix of Theorem~\ref{thm:quotient} is forced to be $J$.
+\end{enumerate}
+Hence the pinched state $\sum_aP_a\psi_\zeta P_a$ for the cosets of $C_j$ costs at most $\max(\hD,\cR D,j)$ for every memory, and any excess of $K^*$ over that is charged to coherence between cosets.
+\end{theorem}
+\begin{proof}
+(a) Lemma~\ref{lem:support} and Fourier inversion. For the last claim let $C'=D_k^\perp\supsetneq C$ and $\rho$ the uniform mixture of the coset states $\ket{a+C}$, $a+C\subseteq C'$. A Pauli $X^bZ^u$ with $b\notin C$ vanishes on both; for $b\in C$ the mixture gives $[u\in D_k]$ and $\psi_1$ gives $[u\in D]$, which differ only for $u\in D\setminus D_k$, of weight $>k$. (b) $Z([x],[y])=1$ on a common coset. (c) Theorem~\ref{thm:quotient}.
+\end{proof}
+
+On $C_{22}$, competitors are confined to the code space and their diagonal is fixed at order $4=\max(\hD,\cR D)$; coherence inside the two cosets of $H$ is fixed at order $8$; and coherence between them is fixed at order $9$ for Clifford memories and $10$ for $\psi_f$. On $E_m$ the outer rungs are $4$ and $10m$. On the first-order Reed--Muller codes the middle rung is empty:
+
+\begin{proposition}[Reed--Muller codes]\label{prop:rm}
+Let $m\ge3$ and index the coordinates of $\RM(1,m)$ by $p\in\F_2^m$, with message $x=(a,b)$ encoding $p\mapsto a\cdot p+b$. Then $\hD=4$, $\cR D=2$, $\heta=2^{m-1}+1$ and $C_k=0$ for $k\le2^{m-1}$; $K^*=\KCl=\QCl=2^{m-1}+1$, and $\psi_{(-1)^{x_1x_{m+1}}}$, $\psi_{(-1)^{x_1x_{m+1}+x_1}}$ have the same $2^{m-1}$-body marginals although they are orthogonal; at order $4$ every competitor lies in the code space with uniform diagonal; and $\psi_1$ is determined exactly at order $2^{m-1}$.
+\end{proposition}
+\begin{proof}
+The dual is $\RM(m-2,m)$, the extended Hamming code, of covering radius $2$, spanned by weight-$4$ words \cite[Ch.~13]{MS77}. For $a\ne0$, $\supp(g)^c$ is an affine hyperplane on which the dual restricts to the even-weight code, of covering radius $1$, so $\eta(g)=2^{m-1}+1$; the all-ones word has $\eta=2^m$. For $h=x_1$ and the polarization $\beta(x,y)=x_1y_{m+1}+x_{m+1}y_1$ of the Clifford phase $(-1)^{x_1x_{m+1}}$: if $h(g)=1$ the codewords off $\supp g$ are $0$ and $g+\one$, so $s(g,\lambda)=2^{m-1}$ only if $\lambda(g+\one)=0$, but $\beta(g,g+\one)=g_1=1$. Theorems~\ref{thm:clifford} and~\ref{thm:sandwich} close the sandwich. For $\psi_1$ use Proposition~\ref{prop:stabcrit}.
+\end{proof}
+
+This is the same kind of separation proved for tensor codes in \cite{W-Tensor}.
+
+\section{Extraction and generation on a common support}\label{sec:extraction}
+Now the interface is coordinate reads of the uniform source $c(x)$, $x$ uniform on $V$. The least number of reads that determines a character $\lambda(x)$ is $s(0,\lambda)$, so the worst character costs $\cR D$ reads (Lemma~\ref{lem:covering}).
+
+\begin{lemma}[Signed-coset gain]
+Let a transcript fix $x$ on a span $W\subseteq V^*$, and let $f=\sum_\lambda b_\lambda(-1)^{\lambda(x)}$. On the posterior fibre, $f=\sum_{[a]\in V^*/W}B_{[a]}(-1)^{a(x)}$ with $B_{[a]}=\sum_{w\in W}b_{a+w}(-1)^{w(x)}$, its posterior variance is $\sum_{[a]\ne[0]}|B_{[a]}|^2$, and reading a further $a\notin W$ lowers the expected posterior variance by exactly $|B_{[a]}|^2$.
+\end{lemma}
+\begin{proof}
+On the fibre each $w\in W$ is constant, which gives the first formula; distinct classes restrict to distinct characters of the fibre, which gives the variance by Parseval. Reading $a$ merges the classes $[a']$ and $[a'+a]$ into one coefficient $B_{[a']}\pm B_{[a'+a]}$ with equally likely signs, whose expected squared modulus is $|B_{[a']}|^2+|B_{[a'+a]}|^2$; only the term $|B_{[a]}|^2$ becomes known.
+\end{proof}
+
+So the rank of the source does not by itself price the extraction of a task. Write $\CW(X)=\inf_UI(X;U)$ for Wyner common information over $U$ making the coordinates conditionally independent \cite{Wyn75}.
+
+\begin{proposition}[Generation on a uniform linear support]\label{prop:wyner}
+If $C$ has no codeword of weight one, the uniform law on $C$ has $\CW=r$ bits; exact reconstruction costs $r$ reads, and the best success probability with $q$ reads is $2^{\min(q,r)-r}$.
+\end{proposition}
+\begin{proof}
+A product distribution supported in $C$ is a point mass: two distinct words in a product set yield two words at distance one. So $X$ is a function of $U$ and $I(X;U)\ge H(X)=r$. After $q$ reads the posterior is uniform on an affine fibre of at least $2^{r-\min(q,r)}$ points.
+\end{proof}
+
+\section{One encoding transports both observation profiles}\label{sec:transport}
+Let $B\subseteq\F_2^{n_0}$ be self-orthogonal, $B\subseteq B^\perp=F$, with $\dim(F/B)=1$, and fix $\lo\in F\setminus B$. Let $\deff=\min\{\wt(a):a\in F\setminus B\}$, let $\wmax$ be the least, over generating sets of $B$, of the largest generator weight, and let $h_B$ be the least $w$ such that $B$ is spanned by its words of weight $\le w$. Encode a bit $b$ as the uniformly random word $u+b\lo$, $u\in B$, and a qubit by the CSS isometry \cite{CS96,Ste96}
+\[J\ket b=|B|^{-1/2}\sum_{u\in B}\ket{u+b\lo},\]
+whose stabilizer is generated by $X^u,Z^u$ for a generating set of $B$. For the Steane instance, coordinates are indexed by $p\in\F_2^3\setminus0$, $B=\{(a\cdot p)_p:a\in\F_2^3\}$ is the simplex code (nonzero weights $4$), $F=B\oplus\langle\one\rangle$ is the Hamming code, $F\setminus B$ consists of words of weights $3$ and $7$, and $\deff=3$, $\wmax=h_B=4$ \cite{Ste96}.
+
+\begin{lemma}[A shared all-or-nothing access structure]\label{lem:access}
+Call $S\subseteq[n_0]$ \emph{authorized} if it contains the support of some $a\in F\setminus B$. (a) Classical shares on $S$ determine the bit if $S$ is authorized and have the same law for both bits otherwise. (b) The channel $\rho\mapsto\tr_{S^c}J\rho J^*$ has a channel left inverse if $S$ is authorized and is constant otherwise, also on inputs entangled with a reference. The least authorized size is $\deff$; for the Steane instance it is $3$, and $64$ of the $128$ subsets are authorized.
+\end{lemma}
+\begin{proof}
+(a) The projected cosets $B|_S$ and $B|_S+\lo|_S$ coincide or are disjoint, and are disjoint iff some functional supported in $S$ annihilates $B$ but not $\lo$, that is, iff $S$ supports a word of $F\setminus B$, whose parity then recovers $b$. (b) A Pauli supported in $S$ preserves the code only if its $X$- and $Z$-parts lie in $F$, and then acts as the logical Pauli of their classes in $F/B$. If $S$ is unauthorized all such classes are trivial, every supported Pauli acts on the code as a scalar, and the reduced state on $S$ together with any reference does not depend on the logical input. If $S\supseteq\supp a$, $a\in F\setminus B$, then $X^a,Z^a$ are anticommuting logical operators supported in $S$, identifying $S$ with a logical qubit times a multiplicity space; discarding the latter recovers the input.
+\end{proof}
+
+For an outer classical source on $n$ bits, a task, a loss and a budget $q$, let $R(q)$ be the least risk with at most $q$ coordinate reads, separately for adaptive and fixed readers, with policy randomness allowed, averaged over that randomness and the encoding randomness, for a source law or in the worst case over inputs. For states on $n$ sites let $d_k(\rho,\sigma)=\max_{|S|\le k}\frac12\|\rho_S-\sigma_S\|_1$ and $F_k(\rho)=\{\sigma:d_k(\rho,\sigma)=0\}$.
+
+\begin{theorem}[Theorem M, transport]\label{thm:transport}
+Encode each outer coordinate by $L$ levels of the CSS encoding; write $J_L$ for the quantum isometry and $d_L=\deff^L$.
+\begin{enumerate}[label=(\alph*)]
+\item $R_{\mathrm{enc}}(q)=R_{\mathrm{outer}}(\lfloor q/d_L\rfloor)$ for every source law, task, loss and budget, for adaptive and for fixed readers.
+\item $d_k(J_L\rho J_L^*,J_L\sigma J_L^*)=d_{\lfloor k/d_L\rfloor}(\rho,\sigma)$ for all outer states and all $k$ (orders above $n$ read as $n$).
+\item If the stabilizer checks of weight at most $b_L$ force a state into the image of $J_L$, then $F_k(J_L\rho J_L^*)=J_LF_{\lfloor k/d_L\rfloor}(\rho)J_L^*$ for $k\ge b_L$, and $d_LK(\rho)\le K(J_L\rho J_L^*)\le\max(b_L,d_LK(\rho))$.
+\end{enumerate}
+One may take $b_L=\wmax\deff^{L-1}$. Hence if $\wmax<2\deff$, $K(J_L\rho J_L^*)=\deff^LK(\rho)$ whenever $K(\rho)\ge2$; for the Steane instance $b_L=4\cdot3^{L-1}$ and $K(J_L\rho J_L^*)=3^LK(\rho)$.
+\end{theorem}
+\begin{proof}
+A leaf set authorizes a depth-$L$ block iff the children it authorizes form an authorized set of the parent; classically unauthorized children have input-independent laws and authorized ones determine their bits, and quantumly the corresponding channels are constant or reversible. By induction the least authorized leaf set has size $d_L$, so a region $S$ authorizes at most $\lfloor|S|/d_L\rfloor$ blocks. (a) An outer reader simulates an encoded one by sampling replies of unauthorized blocks itself (their conditional laws do not depend on the outer bit) and reading the outer bit when a block first becomes authorized; this reproduces the encoded transcript law exactly, conditionally on each input and seed, and uses at most $\lfloor q/d_L\rfloor$ outer reads, and a fixed encoded list gives a fixed outer list. Conversely each outer read is simulated by a least authorized set. No independence of the outer bits is used. (b) The marginal channel on $S$ factors through the outer marginal on the authorized blocks and is reversible there; trace distance is contractive both ways; equality is attained by least authorized sets in the blocks of an optimal outer region. Entanglement between blocks is allowed. (c) Check expectations force the code space by positivity, and every state there is $J_L\tau J_L^*$ for a unique $\tau$; then (b) gives $F_k$. The lower bound encodes an outer competitor at order $K(\rho)-1$. At depth $L$ the children's checks have weight $\le\wmax\deff^{L-2}$ and the parent's checks, lifted through logical representatives of weight $\deff^{L-1}$, have weight $\le\wmax\deff^{L-1}$; if $\wmax<2\deff$ this is $<2\deff^L\le d_LK(\rho)$.
+\end{proof}
+
+\begin{remark}[Approximate marginals]
+Part (b) is an identity of trace distances, so it transports approximate indistinguishability as well. If a competitor $\sigma$ has order-$k$ marginals within $\varepsilon$ of an encoded target, $k\ge b_L$, then each of $M$ independent checks defining the code space is violated with probability $\le\varepsilon$, so $\tr((I-P)\sigma)\le M\varepsilon$ for the code projector $P$, and the normalized projection of $\sigma$ is within $\sqrt{M\varepsilon}$ in trace distance. This does not give a uniform modulus for unique determination on growing families.
+\end{remark}
+
+\section{Three prices on one encoded family}\label{sec:consequences}
+For an outer code $C$ of length $n$ and rank $r$, let $C^{[L]}$ be the support of the uniform shares after $L$ levels of the Steane encoding. Then $C^{[1]}=\{(u_i+c_i\one)_{i=1}^n:u_i\in B,\ c\in C\}$, and by induction
+\begin{equation}\label{eq:encsize}
+N_L=7^Ln,\qquad r_L=r+\tfrac{n(7^L-1)}2.
+\end{equation}
+For $L\ge1$ every block lies in a Hamming code of distance $3$, so $C^{[L]}$ has no word of weight one and $\CW=r_L$ bits by Proposition~\ref{prop:wyner}. Exact reconstruction of the outer codeword costs $r\cdot3^L$ reads by Theorem~\ref{thm:transport}(a); reconstruction of all shares costs $r_L$ reads; a single nonconstant outer coordinate costs $3^L$.
+
+\begin{proposition}[Support order under encoding]\label{prop:encsupport}
+For a CSS pair as in Section~\ref{sec:transport} and nonzero $C$ with nonzero dual, $\hD(C^{[1]})=\max(h_B,\deff\hD(C))$. For the Steane instance, $\hD(C^{[L]})=4\cdot3^L$ when $\hD(C)=4$.
+\end{proposition}
+\begin{proof}
+A check of $C^{[1]}$ splits into blocks $a_i$; annihilating the masks forces $a_i\in F$, and the parities $a_i\cdot\lo$ form an outer dual word $w$. Checks with $w=0$ form $B^n$, generated in weight $h_B$, and a check with parity vector $w$ has weight $\ge\deff\wt(w)$, attained with weight-$\deff$ words of $F\setminus B$.
+\end{proof}
+
+Take the outer code $C_{22}$. Let $M_L$ be the images under $J_L$ of its phase memories and $S_L\subseteq M_L$ the images of its stabilizer memories (exactly the stabilizer states in $M_L$, since $J_L$ is a Clifford encoder). These are phase memories on $C_{22}^{[L]}$ whose phases are constant on mask fibres.
+
+\begin{theorem}[The encoded family]\label{thm:encoded}
+For every $L\ge0$: $N_L=22\cdot7^L$; $\CW(C_{22}^{[L]})=11\cdot7^L-4$ bits; the support order is $4\cdot3^L$; $\max_{S_L}K=9\cdot3^L$; $\max_{M_L}K=10\cdot3^L$; and at order $8\cdot3^L$ the coherence inside the two transported cosets is determined for every memory of $M_L$. Within $M_L$ the gap between general and stabilizer orders is $3^L$; it is reached with three CCZ gates or nine T gates on the outer register, and not with two CCZ gates or eight T gates in the respective phase-polynomial classes.
+\end{theorem}
+\begin{proof}
+Equation~\eqref{eq:encsize} with $n=22$, $r=7$; Proposition~\ref{prop:encsupport}; Theorem~\ref{thm:transport}(c) with $K\ge2$ for the relevant memories (and $K(J_L\psi J_L^*)\le\max(4\cdot3^{L-1},3^L)<9\cdot3^L$ otherwise); Theorems~\ref{thm:seed}, \ref{thm:ccz}, \ref{thm:tcount}, since decoding is Clifford.
+\end{proof}
+
+\begin{table}[t]
+\caption{The encoded $C_{22}$ family (Steane instance). Orders count qubits; the gap is that of the transported class $M_L$.}\label{tab:encoded}
+\small
+\begin{tabular}{rrrrrrr}\toprule
+$L$ & length & $\CW$ (bits) & support & stabilizer & general & gap\\\midrule
+0 & 22 & 7 & 4 & 9 & 10 & 1\\
+1 & 154 & 73 & 12 & 27 & 30 & 3\\
+2 & 1{,}078 & 535 & 36 & 81 & 90 & 9\\
+3 & 7{,}546 & 3{,}769 & 108 & 243 & 270 & 27\\
+4 & 52{,}822 & 26{,}407 & 324 & 729 & 810 & 81\\\bottomrule
+\end{tabular}
+
+\bigskip
+\caption{Two ways to amplify the seed separation of $C_{22}$.}\label{tab:amplify}
+\begin{tabular}{lll}\toprule
+ & Steane encoding (Thm.~\ref{thm:encoded}) & Synchronization (Cor.~\ref{cor:sync})\\\midrule
+Length & $22\cdot7^L$ & $22m$\\
+Support rank $=\CW$ (bits) & $11\cdot7^L-4$ & $6m+1$\\
+Support order & $4\cdot3^L$ & $4$\\
+Worst stabilizer order & $9\cdot3^L$ & $9m$\\
+Worst general order & $10\cdot3^L$ & $10m$\\
+Gap & $3^L$ (transported class) & $m$ (all phases)\\
+Witness CCZ / T-count & $3$ / $9$ & $\le3m$ / $\le9m$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Scope]
+For $L\ge1$, $M_L$ is a proper subclass of the phase memories on $C_{22}^{[L]}$: phases varying on mask fibres violate the inner checks. The magic price $\mu(C_{22}^{[L]})$ of Section~\ref{sec:codes} is not computed here, and the scaling of the gap is a corollary of Theorem~\ref{thm:transport}, not evidence on the unrestricted price of these supports. The unrestricted magic price is instead amplified by synchronization (Corollary~\ref{cor:sync}). Mere repetition of coordinates would not give the $3^L$ scaling, since a repeated coordinate still reveals a character on one site.
+\end{remark}
+
+The two amplifications trade different resources: the Steane encoding keeps the number of non-Clifford gates fixed and transports whole observation profiles, while synchronization keeps the support order fixed and permits every phase pattern. Neither subsumes the other. On $E_m$, support confinement costs $4$ marginal orders while full determination ranges from $9m$ to $10m$; generation of the uniform support costs $6m+1$ bits of common information, reconstruction costs $6m+1$ coordinate reads, and the shared bit costs one read, since it is a physical coordinate.
+
+\section{Discussion and open problems}\label{sec:discussion}
+\subsection{What connects the two parts}
+In both parts the missing instruction is detected by a mod-two certificate: van Kampen--Flores and Hanani--Tutte obstructions are mod-two intersection numbers, and the Clifford obstruction is an odd set of pairs with alternating matrix sum. Theorem~\ref{thm:thirdlevel} adds a mod-four layer: the third-level obstruction is an odd-set condition with a parity of half-counts. Lemma~\ref{lem:oddchoice} is a composition rule for the Clifford obstruction: an odd alternating certificate on one block forces an odd number of cheap choices on any number of coupled blocks. This is an analogy; we know no theorem relating the topological and algebraic certificates. The proved quantitative links are Theorem~\ref{thm:transport}, which concerns the coordinate-read interface, and Theorem~\ref{thm:sync}, which adds both worst determination orders exactly under synchronization; the continuous-reading results of Part I use neither.
+
+\subsection{Restricted readout classes}
+For a restricted class, smooth protocols still cost at least $\emb X$, but fixed protocols may cost more. In real phase retrieval with squared linear readings, continuous selection costs as much as fixed frames, $2n-1$, while unrestricted adaptivity costs $n+1$ \cite{W-Phase}. Over finite fields every selection is continuous and adaptive gains are purely algebraic \cite{W-FF}.
+
+\subsection{Open problems}
+\begin{enumerate}[label=(\arabic*)]
+\item Does $C\le2A-1$ hold for every compact metric space with $A\ge2$? Equivalently, is there a $k$-dimensional compactum, $k\ge2$, with $A=k$ and $\emb=2k+1$? Cones over van Kampen--Flores complexes are natural test cases.
+\item Characterize compact polyhedra with $A(K)=\dim K$; for graphs these are the disjoint unions of paths.
+\item Determine the least menu $\nu(K)$ after $\dim K$ fixed readings; $\max\{1,\emb K-\dim K\}\le\nu(K)\le\dim K+1$. Is $\nu$ a Schwarz-genus-type invariant of the fibration of collision sets?
+\item Quantify the Euclidean width $E^C(X,m)$ for $\emb X-m$ large, and compare it with the polyhedral Urysohn width and with the branching profile of \cite{KNU,Ull}.
+\item Give a formula for $K^*(C)$ beyond index two and decide its complexity; Theorem~\ref{thm:quotient} reduces it to semidefinite feasibility and Theorem~\ref{thm:windows} localizes it to window cosets.
+\item Prove or refute cubic sufficiency; decide whether every solvable pair system has a third-level solution; find the least length of a code with $\mu>0$.
+\item Determine the optimal normalized gap $\limsup_{n\to\infty}\max_{C\subseteq\F_2^n}\mu(C)/n$; Corollary~\ref{cor:sync} gives the lower bound $1/22$. Is $K^*/\KCl$ bounded?
+\item Determine the least CCZ count and the least T-count needed to reach order $10m$ on $E_m$, beyond the upper bounds $3m$ and $9m$ and the seed minima $3$ and $9$. Can an unrestricted linear gap be achieved with a bounded number of non-Clifford gates?
+\item Is the least hiding T-count, unlike the CCZ count, determined by a weight-enumerator-type invariant of the code? On $C_{22}$ the optimal odd set meets exactly three of the seven sets $Y_i$, each in six parities.
+\item Let a local reader choose which $k$-body marginals to read adaptively. Does branching help it, as it helps the classical readers of Part I?
+\item Extend exact transport to ramp access structures, where one scalar factor can fail. Does the unrestricted magic price of the Steane-concatenated supports $C_{22}^{[L]}$ also grow?
+\end{enumerate}
+
+\appendix
+\section{Certificate data and verification}\label{app:data}
+\emph{Conventions.} Codes are given by generator rows written as $0/1$ strings over coordinates $1,\dots,n$ from left to right; $c(x)=\sum_ix_iR_i$. Messages and functionals are written as integers with $x_1$ (resp.\ $y(e_1)$) the least significant bit. For $E_m$ the message bits are the six free bits $x_1,\dots,x_6$ of each block followed by the common bit $x_7$.
+
+\emph{Where the scripts are.} The verification material is in the directory \path{research/nightfall/2026-12-10-branch-magic-v2/} of the repository \url{https://github.com/d3lefts/d3lefts}, with the scripts in its subdirectory \texttt{checks} and their outputs in \texttt{logs}; an archived copy will carry the DOI \ArchiveDOI. The entry point \texttt{verify\_all.py} runs every check below in turn, and \texttt{verify\_all.py --sweep} adds the sweep replay. Apart from that replay, which needs \texttt{numpy} and \texttt{sympy}, the scripts use only the Python standard library and exact integer, rational and $\F_2$ arithmetic, recompute their certificates from the data printed here, and share no code with the searches that found the examples. Each finishes within seconds on a laptop.
+
+\emph{What they check.}
+\begin{enumerate}[label=(\roman*)]
+\item \texttt{seed\_check.py}, for Theorems~\ref{thm:seed} and~\ref{thm:ccz}: the weight distribution and minimum distance of $C_{22}$, the dual ranks that give $\hD=4$, $\cR D=3$, $|C_4|,\dots,|C_{10}|$, the light codewords outside $H$ and the codewords off their supports, the alternating matrix $A$, the rank $6$ of the seven functionals $\beta\mapsto\beta(g_i,v_i)$, the seven second-derivative identities of $f$ and the $3{,}584$ Pauli expectations of $\psi_f$; and the $11{,}811$ classes of single cubic products, their $10{,}969$ signatures, the absence of one- and two-term hiding classes, and the rank $29$ of $\sigma$;
+\item \texttt{sync\_check.py}, for Theorem~\ref{thm:sync}: the seed hypotheses for $C_{22}$ (rank and minimum distance, $\cR D=3$, the coordinate representative of $h=x_7$, so that $s(0,x_7)=1$, $C_8=C_9=H$, $\eta(g_i)=10$ and $V_9(g_i)=v_i^\perp$, the alternating tensor, $\hD=4$, and the vanishing of the half-coset sums of $\psi_f$ on both cosets for all $448$ visible characters); the parameters of $E_2$ (length $44$, rank $13$, minimum distance $5$, dual generated in weight $4$ but not $3$, and weight at least $18$ for every codeword with common bit $1$); and a direct count of the $7^m$ simultaneous choices of Lemma~\ref{lem:oddchoice} for $275$ random symmetric forms on $V^m$, $1\le m\le5$ (seed $20261209$), every count being odd;
+\item \texttt{t\_count\_check.py}, for Theorem~\ref{thm:tcount}: the T-count-$9$ witness, both through the conditions of Theorem~\ref{thm:thirdlevel} and directly through the $\Z_8$ four-point equations, the fact that only $I=\mathcal P$ has $A_I$ alternating, and the exhaustive lower bound. The latter is a syndrome match: each parity $y$ is encoded, for each $Y_j$ containing it, by an eight-bit field holding a membership bit and the vector $y$, so that a set has zero syndrome exactly when all its intersections with the $Y_j$ have even size and zero sum, that is, exactly when it satisfies condition (i) of Theorem~\ref{thm:thirdlevel} for every pair. The remaining condition is on the total incidence: $\sum_j|O\cap Y_j|=2\sum_jm_j\equiv2\pmod4$. For each of the seven $Y_i$ the $27{,}776$ zero-sum six-subsets are matched against all sets of size at most two outside $Y_i$; this covers all $194{,}432$ six-subsets. Exactly six sets have zero syndrome, all of size $8$, each found from both of its two indices $i$ with $m_i=3$. Each has $\sum_jm_j=8$, so its total incidence is $16\equiv0\pmod4$ and it is excluded;
+\item \texttt{check\_table2\_rows.py}, for Table~\ref{tab:codes}: $\hD$, $\cR D$, $\heta$ and $\QCl$ of the repetition codes of length $3$ and $4$, the even-weight, Hamming, simplex and tensor-square codes, $\RM(1,3)$, $C_9$ and $E_1$, by exhaustive enumeration of symmetric forms;
+\item \texttt{check\_small\_codes.py}: an independent implementation for the even-weight, Hamming, simplex and tensor-square rows, and for $\RM(1,m)$, $m=3,4,5$, the values $\hD=4$, $\heta=2^{m-1}+1$ and the quadratic witness of Proposition~\ref{prop:rm};
+\item \texttt{check\_distinction\_strict\_gaps.py}, for Theorem~\ref{thm:gap9} and the case $t=1$ of Theorem~\ref{thm:gapfamily}: dual generation, the index-two subcode, cross-intersection, a window of size $k$ for each forced pair, the three-rectangle data, and the quadratic witnesses of the lower bounds;
+\item \texttt{check\_topology\_frontier.py}, for Example~\ref{ex:k5}: all edge pairs and vertex comparisons in exact rational arithmetic;
+\item \texttt{check\_observation\_transport.py}, for Lemma~\ref{lem:access} and Table~\ref{tab:encoded}: the classical and quantum access structures on all $128$ subsets, the latter through the $512$ reduced matrix units, the least logical weights, and the arithmetic of Table~\ref{tab:encoded} for $L\le5$;
+\item \texttt{check\_code\_sweep.py}, for Section~\ref{sec:hierarchy}: the sweep replayed from seed $5$, reproducing all six counts and the three undecided codes of Table~\ref{tab:undecided}.
+\end{enumerate}
+Not rechecked are the analytic statements of Part~I, the families $E_t$ for $t\ge2$ and $E_m$ for $m\ge3$, which rest on Lemma~\ref{lem:suspension} and Theorem~\ref{thm:sync}, the inductive steps of Theorem~\ref{thm:transport}, and the random pair-system trials of Section~\ref{sec:hierarchy}. The random tests of Lemma~\ref{lem:oddchoice} are regression checks; the universal statement rests on the cycle cancellation in \eqref{eq:expand}. The T-count-$9$ odd set was first found by an exact integer program (HiGHS); the scripts do not need it.
+
+\section*{Acknowledgments}
+The research was directed by Devin J. Wright with mathematical assistance from AI systems (Claude and ChatGPT). The synchronization lemma, the amplification theorem and the intermediate-order construction of Section~\ref{sec:sync} were developed with ChatGPT. The finite certificates listed in Appendix~\ref{app:data} are rechecked by the accompanying scripts.
+
+\begin{thebibliography}{50}
+\bibitem{AM19} M.~Amy and M.~Mosca, T-count optimization and Reed--Muller codes, \emph{IEEE Trans. Inform. Theory} 65 (2019), 4771--4784.
+\bibitem{BenOr83} M.~Ben-Or, Lower bounds for algebraic computation trees, in \emph{Proc. 15th ACM STOC}, 1983, 80--86.
+\bibitem{BFZ14} P.~V.~M. Blagojevi\'c, F.~Frick and G.~M. Ziegler, Tverberg plus constraints, \emph{Bull. Lond. Math. Soc.} 46 (2014), 953--967.
+\bibitem{BSS89} L.~Blum, M.~Shub and S.~Smale, On a theory of computation and complexity over the real numbers, \emph{Bull. Amer. Math. Soc.} 21 (1989), 1--46.
+\bibitem{BK05} S.~Bravyi and A.~Kitaev, Universal quantum computation with ideal Clifford gates and noisy ancillas, \emph{Phys. Rev. A} 71 (2005), 022316.
+\bibitem{Bre97} G.~E. Bredon, \emph{Sheaf Theory}, 2nd ed., GTM 170, Springer, 1997.
+\bibitem{CS96} A.~R. Calderbank and P.~W. Shor, Good quantum error-correcting codes exist, \emph{Phys. Rev. A} 54 (1996), 1098--1105.
+\bibitem{CGL99} R.~Cleve, D.~Gottesman and H.-K. Lo, How to share a quantum secret, \emph{Phys. Rev. Lett.} 83 (1999), 648--651.
+\bibitem{CGK17} S.~X. Cui, D.~Gottesman and A.~Krishna, Diagonal gates in the Clifford hierarchy, \emph{Phys. Rev. A} 95 (2017), 012329.
+\bibitem{DD03} J.~Dehaene and B.~De Moor, Clifford group, stabilizer states, and linear and quadratic operations over GF(2), \emph{Phys. Rev. A} 68 (2003), 042318.
+\bibitem{Eng95} R.~Engelking, \emph{Theory of Dimensions, Finite and Infinite}, Heldermann, 1995.
+\bibitem{Far03} M.~Farber, Topological complexity of motion planning, \emph{Discrete Comput. Geom.} 29 (2003), 211--221.
+\bibitem{Flo33} A.~Flores, \"Uber $n$-dimensionale Komplexe, die im $R_{2n+1}$ absolut selbstverschlungen sind, \emph{Ergeb. Math. Kolloq.} 6 (1933/34), 4--7.
+\bibitem{GM80} S.~Gal and C.~A. Micchelli, Optimal sequential and non-sequential procedures for evaluating a functional, \emph{Appl. Anal.} 10 (1980), 105--120.
+\bibitem{GLSS23} D.~Gavinsky, T.~Lee, M.~Santha and S.~Sanyal, Optimal composition theorem for randomized query complexity, \emph{Theory Comput.} 19 (2023), art.~9.
+\bibitem{Got97} D.~Gottesman, \emph{Stabilizer Codes and Quantum Error Correction}, Ph.D. thesis, Caltech, 1997, \href{https://arxiv.org/abs/quant-ph/9705052}{arXiv:quant-ph/9705052}.
+\bibitem{GC99} D.~Gottesman and I.~L. Chuang, Demonstrating the viability of universal quantum computation using teleportation and single-qubit operations, \emph{Nature} 402 (1999), 390--393.
+\bibitem{Gro88} M.~Gromov, Width and related invariants of Riemannian manifolds, \emph{Ast\'erisque} 163--164 (1988), 93--109.
+\bibitem{Gut14} L.~Guth, The waist inequality in Gromov's work, in \emph{The Abel Prize 2008--2012}, Springer, 2014, 181--195.
+\bibitem{Hof52} A.~J. Hoffman, On approximate solutions of systems of linear inequalities, \emph{J. Res. Nat. Bur. Standards} 49 (1952), 263--265.
+\bibitem{Hur33} W.~Hurewicz, \"Uber Abbildungen von endlichdimensionalen R\"aumen auf Teilmengen Cartesischer R\"aume, \emph{Sitzungsber. Preuss. Akad. Wiss.} (1933), 754--768.
+\bibitem{HW41} W.~Hurewicz and H.~Wallman, \emph{Dimension Theory}, Princeton University Press, 1941.
+\bibitem{JL05} N.~S. Jones and N.~Linden, Parts of quantum states, \emph{Phys. Rev. A} 71 (2005), 012324.
+\bibitem{KJTV19} S.~Karuvade, P.~D. Johnson, F.~Ticozzi and L.~Viola, Uniquely determined pure quantum states need not be unique ground states of quasi-local Hamiltonians, \emph{Phys. Rev. A} 99 (2019), 062104.
+\bibitem{KL97} E.~Knill and R.~Laflamme, Theory of quantum error-correcting codes, \emph{Phys. Rev. A} 55 (1997), 900--911.
+\bibitem{KNU} D.~Krieg, E.~Novak and M.~Ullrich, How many continuous measurements are needed to learn a vector?, preprint (2024), \href{https://arxiv.org/abs/2412.06468}{arXiv:2412.06468}.
+\bibitem{KNPU} D.~Krieg, E.~Novak, L.~Plaskota and M.~Ullrich, Noisy nonlinear information and entropy numbers, preprint (2025), \href{https://arxiv.org/abs/2510.23213}{arXiv:2510.23213}.
+\bibitem{Kur30} K.~Kuratowski, Sur le probl\`eme des courbes gauches en topologie, \emph{Fund. Math.} 15 (1930), 271--283.
+\bibitem{LPW02} N.~Linden, S.~Popescu and W.~K. Wootters, Almost every pure state of three qubits is completely determined by its two-particle reduced density matrices, \emph{Phys. Rev. Lett.} 89 (2002), 207901.
+\bibitem{LW02} N.~Linden and W.~K. Wootters, The parts determine the whole in a generic pure quantum state, \emph{Phys. Rev. Lett.} 89 (2002), 277906.
+\bibitem{MS77} F.~J. MacWilliams and N.~J.~A. Sloane, \emph{The Theory of Error-Correcting Codes}, North-Holland, 1977.
+\bibitem{Mat03} J.~Matou\v{s}ek, \emph{Using the Borsuk--Ulam Theorem}, Springer, 2003.
+\bibitem{Nov96} E.~Novak, On the power of adaption, \emph{J. Complexity} 12 (1996), 199--237.
+\bibitem{PSS07} M.~J. Pelsmajer, M.~Schaefer and D.~\v{S}tefankovi\v{c}, Removing even crossings, \emph{J. Combin. Theory Ser. B} 97 (2007), 489--500.
+\bibitem{RHBM13} M.~Rossi, M.~Huber, D.~Bru\ss\ and C.~Macchiavello, Quantum hypergraph states, \emph{New J. Phys.} 15 (2013), 113022.
+\bibitem{Sch13} M.~Schaefer, Hanani--Tutte and related results, in \emph{Geometry---Intuitive, Discrete, and Convex}, Bolyai Soc. Math. Stud. 24, Springer, 2013, 259--299.
+\bibitem{Sch66} A.~S. Schwarz, The genus of a fiber space, \emph{Amer. Math. Soc. Transl. (2)} 55 (1966), 49--140.
+\bibitem{Sma87} S.~Smale, On the topology of algorithms, I, \emph{J. Complexity} 3 (1987), 81--89.
+\bibitem{Ste96} A.~M. Steane, Error correcting codes in quantum theory, \emph{Phys. Rev. Lett.} 77 (1996), 793--797.
+\bibitem{TWW88} J.~F. Traub, G.~W. Wasilkowski and H.~Wo\'zniakowski, \emph{Information-Based Complexity}, Academic Press, 1988.
+\bibitem{Tut70} W.~T. Tutte, Toward a theory of crossing numbers, \emph{J. Combin. Theory} 8 (1970), 45--53.
+\bibitem{Ull} M.~Ullrich, A Borsuk--Ulam theorem for adaptive continuous measurements, preprint (2026), \href{https://arxiv.org/abs/2610.33781}{arXiv:2610.33781}.
+\bibitem{vK32} E.~R. van Kampen, Komplexe in euklidischen R\"aumen, \emph{Abh. Math. Sem. Univ. Hamburg} 9 (1932), 72--78.
+\bibitem{Vas88} V.~A. Vassiliev, Topological complexity of algorithms for approximating the roots of polynomials, \emph{Soviet Math. Dokl.} 37 (1988), 145--148.
+\bibitem{WL08} S.~N. Walck and D.~W. Lyons, Only $n$-qubit Greenberger--Horne--Zeilinger states are undetermined by their reduced density matrices, \emph{Phys. Rev. Lett.} 100 (2008), 050501.
+\bibitem{W-Phase} D.~J. Wright, Adaptivity, continuity, and the exact limits of real phase retrieval, preprint, Zenodo, v1, 25 November 2026, \href{https://doi.org/10.5281/zenodo.24518260}{doi:10.5281/zenodo.24518260}.
+\bibitem{W-FF} D.~J. Wright, Exact adaptive phase retrieval over finite fields: rank--phase decomposition and optimal query packing, preprint, Zenodo, v1, 25 November 2026, \href{https://doi.org/10.5281/zenodo.24521007}{doi:10.5281/zenodo.24521007}.
+\bibitem{W-Tensor} D.~J. Wright, Geometry before coherence: sharp reconstruction thresholds, decoherence transitions, and spectral prices in tensor-code states, preprint, Zenodo, v1, 1 December 2026, \href{https://doi.org/10.5281/zenodo.24706943}{doi:10.5281/zenodo.24706943}.
+\bibitem{Wu15} X.~Wu, Y.-H. Yang, Y.-K. Wang, Q.-Y. Wen, S.-J. Qin and F.~Gao, Determination of stabilizer states, preprint (2015), \href{https://arxiv.org/abs/1503.05421}{arXiv:1503.05421}.
+\bibitem{Wyn75} A.~D. Wyner, The common information of two dependent random variables, \emph{IEEE Trans. Inform. Theory} 21 (1975), 163--179.
+\end{thebibliography}
+\end{document}

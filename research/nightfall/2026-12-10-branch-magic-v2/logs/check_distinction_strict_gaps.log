@@ -1,0 +1,5 @@
+# check_distinction_strict_gaps.py -- Theorem 12.1, Theorem 12.3 at t = 1
+# python 3.13.18
+# exit status 0, 0.0 s
+9 5 dual rank 3 4 quotient rank 4 h_eta 6 PASS
+7 5 dual rank 1 2 quotient rank 4 h_eta 5 PASS
