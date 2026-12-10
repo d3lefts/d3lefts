@@ -1,0 +1,18 @@
+{
+  "id": "branch-magic-prop66-counterexample",
+  "directory": "research/nightfall/2026-12-10-branch-magic",
+  "modules": [
+    "Main"
+  ],
+  "declarations": [
+    "BranchMagic.prop66_counterexample"
+  ],
+  "statement_module": "Statements",
+  "statement_sha256": "8100121ff1f9057de15b8d3a33b0f09eb175648496a715b6b08db0659accbbbf",
+  "statement_types": {
+    "BranchMagic.prop66_counterexample": "BranchMagic.prop66Counterexample"
+  },
+  "statement_sources": {
+    "Statements": "8100121ff1f9057de15b8d3a33b0f09eb175648496a715b6b08db0659accbbbf"
+  }
+}

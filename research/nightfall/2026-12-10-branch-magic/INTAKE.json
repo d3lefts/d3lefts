@@ -1,0 +1,244 @@
+{
+  "status": "blocked; author-side intake only; not reviewed; not a manuscript inventory or certification",
+  "pdf": {
+    "title": "Branch to Find, Magic to Hide: Exact Prices for Adaptive Retrieval and Local Memory",
+    "sha256": "d19e0d1890e602c97e826ba4473f876a61d4aa3c1a0f518223476a943b462944",
+    "pages": 32
+  },
+  "base_commit": "1579c209e568e784eaf96a8aa195cf0e1644238e",
+  "prior_source": "research/nightfall/2026-12-09-branch-magic/manuscript/Branch_to_Find_Magic_to_Hide_Complete.tex",
+  "prior_source_relation": "different subtitle, Theorems A-L rather than A-M; does not include synchronized amplification; no receipt equivalence claimed",
+  "numbered_results": [
+    {
+      "id": "3.3",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "4.1",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "4.2",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "4.3",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "4.4",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "4.6",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "4.7",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "5.1",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "5.2",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "5.4",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "5.5",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "5.6",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "5.7",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "5.9",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "6.1",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "6.2",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "6.3",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "6.4",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "6.5",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "6.6",
+      "status": "false as stated: counterexample submitted separately"
+    },
+    {
+      "id": "7.1",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "7.2",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "8.2",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "8.4",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "9.2",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "9.3",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "9.4",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "9.5",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "10.1",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "10.2",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "10.3",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "10.4",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "10.5",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "10.6",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "11.2",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "11.3",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "11.4",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "11.5",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "11.6",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "12.1",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "12.2",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "12.3",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "13.1",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "13.3",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "13.4",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "14.1",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "14.2",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "14.3",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "16.1",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "16.2",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "16.3",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "17.1",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "17.2",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "18.1",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "18.2",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "19.1",
+      "status": "unmapped; no matching named receipt established"
+    },
+    {
+      "id": "19.2",
+      "status": "unmapped; no matching named receipt established"
+    }
+  ],
+  "headline_results": "A-M require mapping to the numbered results; examples, definitions and subsidiary statements require review too",
+  "blocker": "Proposition 6.6, page 10, claims error at least delta/M for every delta. K=[0,1], identity readout, M=1, delta=1, constant decoder 1/2 has worst-case error 1/2. Restrict delta to M times half the length of a contained segment, with M>0; alternatively lower bound min(delta/M, segment length/2). Author and reviewer approval required before a corrected frozen statement.",
+  "unit_scope": "Counterexample only; no manuscript endpoints certified. No modification to uploaded manuscript."
+}
