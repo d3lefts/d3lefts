@@ -27,10 +27,12 @@ theorem grid_node_strict (d i j : ℕ) (hd : 2 ≤ d) (hij : i < j) (hjd : j ≤
   have hjk := grid_rounded_key_pos (d:ℝ) (j:ℝ) (by exact_mod_cast hd)
     (by exact_mod_cast hj) (by exact_mod_cast hjd)
   rw [gridNode,gridNode,if_neg hi,if_neg hj.ne']
-  exact inv_lt_inv₀ (by exact_mod_cast grid_rounded_key_pos (d:ℝ) (i:ℝ)
-    (by exact_mod_cast hd) (by exact_mod_cast Nat.pos_of_ne_zero hi)
-    (by exact_mod_cast hij.le.trans hjd))
-    (by exact_mod_cast hjk) |>.mpr (by exact_mod_cast hik)
+  have hiK := grid_rounded_key_pos (d:ℝ) (i:ℝ)
+    (by exact_mod_cast hd) (by exact_mod_cast (Nat.pos_of_ne_zero hi))
+    (by exact_mod_cast (hij.le.trans hjd))
+  have hiR : 0 < (gridRoundedKey d i:ℝ) := by exact_mod_cast hiK
+  have hjR : 0 < (gridRoundedKey d j:ℝ) := by exact_mod_cast hjk
+  exact (inv_lt_inv₀ hiR hjR).2 (by exact_mod_cast hik)
 
 theorem rounded_grid_interpolate_of_product (d r : ℕ) (hd : 2 ≤ d) (hr : 0 < r)
     (p : Polynomial ℝ) (hp : p.natDegree ≤ d)
@@ -65,6 +67,11 @@ theorem rounded_grid_interpolate_of_product (d r : ℕ) (hd : 2 ≤ d) (hr : 0 <
     · exact False.elim ((grid_node_strict d i j hd h (Finset.mem_Icc.mp hj).2).ne he)
     · exact h
     · exact False.elim ((grid_node_strict d j i hd h (Finset.mem_Icc.mp hi).2).ne he.symm)
+  have hrR : (r:ℝ) ≠ 0 := by exact_mod_cast hr.ne'
+  have e : x*(d:ℝ)^3*(Real.pi^2/6) = Real.pi^2*(d:ℝ)^3/(6*(r:ℝ)) := by
+    dsimp [x]
+    field_simp [hrR] <;> ring
+  rw [← e]
   by_cases hsmall : x ≤ gridNode d 1
   · have hpos (i : ℕ) (hi : i∈s.erase 0) : 0 < gridNode d i := by
       rw [hs] at hi
@@ -72,10 +79,10 @@ theorem rounded_grid_interpolate_of_product (d r : ℕ) (hd : 2 ≤ d) (hr : 0 <
     have hkey (i : ℕ) (hi : i ∈ s.erase 0) : 2/gridNode d i ≤ (d:ℝ)^3/(i:ℝ)^2 := by
       rw [hs] at hi
       obtain ⟨hi1,hid⟩ := Finset.mem_Icc.mp hi
-      have hpi : 0 < (i:ℝ) := by exact_mod_cast (show 0<i by omega)
+      have hpi : 0 < (i:ℝ) := by exact_mod_cast (show 0 < i by omega)
       have hraw : 0 ≤ gridRawKey d i := by unfold gridRawKey; positivity
       have hfloor : (gridRoundedKey d i:ℝ) ≤ gridRawKey d i := Nat.floor_le hraw
-      rw [gridNode,if_neg (by omega),div_inv_eq_mul]
+      rw [gridNode,if_neg (show i ≠ 0 by omega),div_inv_eq_mul]
       unfold gridRawKey at hfloor
       have hh := mul_le_mul_of_nonneg_left hfloor (show 0 ≤ (2:ℝ) by norm_num)
       convert hh using 1 <;> ring
@@ -91,7 +98,7 @@ theorem rounded_grid_interpolate_of_product (d r : ℕ) (hd : 2 ≤ d) (hr : 0 <
       exact hprod i (hs ▸ hi)
     have h := reciprocal_grid_small_argument s (gridNode d) h0 hz hinj p hpD hv' x ((d:ℝ)^3)
       hx.le (by positivity) hpos hmin hkey hcoef
-    convert h using 1 <;> dsimp [x] <;> ring
+    exact h
   · have hbound : |p.eval x-p.eval 0| ≤ 1 := by
       have hpX := hv r hr
       rw [abs_le]
@@ -113,6 +120,6 @@ theorem rounded_grid_interpolate_of_product (d r : ℕ) (hd : 2 ≤ d) (hr : 0 <
       nlinarith [Real.pi_gt_three, sq_nonneg (Real.pi-3)]
     have hh := mul_le_mul hmin hpi (by norm_num : 0≤(1/2:ℝ)) (by positivity : 0≤x*(d:ℝ)^3)
     apply hbound.trans
-    convert hh using 1 <;> dsimp [x] <;> ring
+    linarith
 
 end Nightfall.GEv6.InjectionLaw
