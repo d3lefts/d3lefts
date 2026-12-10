@@ -1,4 +1,5 @@
 import CorrectedProof
+import CoreProof
 
 namespace BranchMagic
 

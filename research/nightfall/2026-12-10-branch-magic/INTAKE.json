@@ -11,7 +11,7 @@
   "numbered_results": [
     {
       "id": "3.3",
-      "status": "unmapped; no matching named receipt established"
+      "status": "(iii) as stated false: new counterexample and corrected fibre restriction submitted; (i),(ii),(iv) not covered"
     },
     {
       "id": "4.1",
@@ -63,7 +63,7 @@
     },
     {
       "id": "5.9",
-      "status": "unmapped; no matching named receipt established"
+      "status": "repertoire-to-continuous-injection endpoint submitted; compact embedding equivalence not separately certified"
     },
     {
       "id": "6.1",
@@ -87,7 +87,7 @@
     },
     {
       "id": "6.6",
-      "status": "original refuted by successful run 48485969608; corrected general endpoint submitted; pending kernel and independent semantic review"
+      "status": "corrected general endpoint passed run 48486532182; PDF erratum not frozen or independently reviewed"
     },
     {
       "id": "7.1",
@@ -155,7 +155,7 @@
     },
     {
       "id": "11.4",
-      "status": "unmapped; no matching named receipt established"
+      "status": "full parity difference endpoint submitted"
     },
     {
       "id": "11.5",
@@ -179,7 +179,7 @@
     },
     {
       "id": "13.1",
-      "status": "unmapped; no matching named receipt established"
+      "status": "finite cubic phase witness endpoint submitted only; all code and UDA claims remain open"
     },
     {
       "id": "13.3",
@@ -239,6 +239,6 @@
     }
   ],
   "headline_results": "A-M require mapping to the numbered results; examples, definitions and subsidiary statements require review too",
-  "blocker": "Proposition 6.6 original false; author authorized repair on 2026-12-10. See CORRECTION.md for revised statement and proof. No corrected PDF yet.",
-  "unit_scope": "Original counterexample and corrected Proposition 6.6 only; no manuscript E2E certification."
+  "blocker": "Corrected 6.6 passed kernel. Lemma 3.3(iii) must quantify an optimal protocol or use the given protocol's length. The paper has no reviewed frozen typed full-manuscript inventory and many proofs remain untranslated.",
+  "unit_scope": "Scoped source replay, not manuscript-wide. Independent semantic review and frozen corrected PDF absent."
 }
