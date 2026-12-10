@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-grid-side-reindex",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakGridSideReindex"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.grid_product_sides",
+    "Nightfall.GEv6.InjectionLaw.grid_sum_sides"
+  ]
+}
