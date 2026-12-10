@@ -8,15 +8,15 @@ theorem grid_perturbation_symm (D i j : ℝ) :
   rw [abs_sub_comm (i^2) (j^2)]
   ring
 
-theorem indexed_grid_perturbation_bounds (d i j : ℕ) (hi : 1≤i) (hj : 1≤j)
-    (hid : i≤d) (hjd : j≤d) (hne : i≠j) :
+theorem indexed_grid_perturbation_bounds (d i j : ℕ) (hi : 1 ≤ i) (hj : 1 ≤ j)
+    (hid : i ≤ d) (hjd : j ≤ d) (hne : i ≠ j) :
     0 ≤ gridPerturbation d i j ∧ gridPerturbation d i j ≤ 1 - 1 / (d : ℝ) ∧
     gridPerturbation d i j ≤ 1 / abs ((i : ℝ) - (j : ℝ)) := by
   have hiR : 0 < (i:ℝ) := by exact_mod_cast (show 0 < i by omega)
   have hjR : 0 < (j:ℝ) := by exact_mod_cast (show 0 < j by omega)
   have hdR : 0 < (d:ℝ) := by exact_mod_cast (show 0 < d by omega)
-  have hiD : (i:ℝ)≤(d:ℝ) := by exact_mod_cast hid
-  have hjD : (j:ℝ)≤(d:ℝ) := by exact_mod_cast hjd
+  have hiD : (i:ℝ) ≤ (d:ℝ) := by exact_mod_cast hid
+  have hjD : (j:ℝ) ≤ (d:ℝ) := by exact_mod_cast hjd
   have hneR : (i:ℝ) ≠ (j:ℝ) := by exact_mod_cast hne
   have hraw : 0 ≤ gridPerturbation d i j := by unfold gridPerturbation; positivity
   have hb : gridPerturbation d i j ≤ 1 - 1 / (d : ℝ) := by
