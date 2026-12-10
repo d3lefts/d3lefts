@@ -8,7 +8,7 @@ variable {I A J B : Type}
   [Fintype J] [DecidableEq J] [Fintype B] [DecidableEq B]
 
 private theorem core_junta_component_zero (p : J → B → ℝ) (T S : Finset J)
-    (f : (J → B) → ℝ) (hf : DependsOn T f) (h : T.card < S.card)
+    (f : (J → B) → ℝ) (hf : _root_.DependsOn f (↑T : Set J)) (h : T.card < S.card)
     (x : J → B) : esComp p S f x = 0 := by
   obtain ⟨i, hi, hiT⟩ : ∃ i ∈ S, i ∉ T := by
     by_contra hh
@@ -31,7 +31,7 @@ theorem core_representation_pullback_degree
     (p : J → B → ℝ) (hp : ∀ j, ∑ a,p j a=1)
     (enc : (J → B) → I → A) (L : I → Finset J)
     (b d : ℕ) (hl : ∀ i, (L i).card ≤ b)
-    (henc : ∀ i, DependsOn (L i) (fun y => enc y i))
+    (henc : ∀ i, _root_.DependsOn (fun y : J → B => enc y i) (↑(L i) : Set J))
     (f : (I → A) → ℝ) (hf : HasProdDegreeLE f d) :
     HasProdDegreeLE (f ∘ enc) (b*d) := by
   classical
@@ -58,7 +58,7 @@ theorem core_representation_pullback_degree
         _ ≤ _ := by
           rw [Nat.mul_comm b d]
           exact Nat.mul_le_mul_right b (Nat.le_of_not_gt hz)
-    have hdep : DependsOn T (fun y => indMono z.1 z.2 (enc y)) := by
+    have hdep : _root_.DependsOn (fun y : J → B => indMono z.1 z.2 (enc y)) (↑T : Set J) := by
       intro y y' hh
       unfold indMono
       apply Finset.prod_congr rfl
