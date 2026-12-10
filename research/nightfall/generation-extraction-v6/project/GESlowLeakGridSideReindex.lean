@@ -54,6 +54,7 @@ theorem grid_product_sides {M : Type} [CommMonoid M] (d i : ℕ) (hi : 1 ≤ i) 
   rw [Finset.prod_image (grid_left_inj i)]
   rw [Finset.prod_image (show Set.InjOn (fun k : ℕ => i+(k+1)) (range (d-i) : Set ℕ) by
     intro a _ b _ e
+    change i+(a+1)=i+(b+1) at e
     omega)]
 
 theorem grid_sum_sides {M : Type} [AddCommMonoid M] (d i : ℕ) (hi : 1 ≤ i) (hid : i ≤ d)
@@ -64,6 +65,7 @@ theorem grid_sum_sides {M : Type} [AddCommMonoid M] (d i : ℕ) (hi : 1 ≤ i) (
   rw [Finset.sum_image (grid_left_inj i)]
   rw [Finset.sum_image (show Set.InjOn (fun k : ℕ => i+(k+1)) (range (d-i) : Set ℕ) by
     intro a _ b _ e
+    change i+(a+1)=i+(b+1) at e
     omega)]
 
 end Nightfall.GEv6.InjectionLaw
