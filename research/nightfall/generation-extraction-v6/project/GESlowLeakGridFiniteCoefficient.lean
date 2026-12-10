@@ -11,6 +11,7 @@ theorem rounded_grid_list_nodup (d i : ℕ) : (roundedGridOtherNodes d i).Nodup 
   unfold roundedGridOtherNodes
   exact (List.nodup_range.map (show Function.Injective (fun x : ℕ => x+1) by
     intro x y h
+    change x+1=y+1 at h
     omega)).filter _
 
 theorem rounded_grid_list_toFinset (d i : ℕ) :
@@ -27,9 +28,10 @@ theorem rounded_grid_list_toFinset (d i : ℕ) :
 theorem nat_square_distance_cast (i j : ℕ) :
     ((max (i*i) (j*j)-min (i*i) (j*j) : ℕ) : ℝ) = |(i:ℝ)^2-(j:ℝ)^2| := by
   rcases le_total (i*i) (j*j) with h | h
-  · rw [max_eq_right h,min_eq_left h,Nat.cast_sub h,Nat.cast_mul,Nat.cast_mul,
-      abs_of_nonpos (by exact_mod_cast sub_nonpos.mpr
-        (show (i:ℝ)*(i:ℝ) ≤ (j:ℝ)*(j:ℝ) by exact_mod_cast h))]
+  · have hr : (i:ℝ)*(i:ℝ) ≤ (j:ℝ)*(j:ℝ) := by exact_mod_cast h
+    have hn : (i:ℝ)^2-(j:ℝ)^2 ≤ 0 := by nlinarith
+    rw [max_eq_right h,min_eq_left h,Nat.cast_sub h,Nat.cast_mul,Nat.cast_mul,
+      abs_of_nonpos hn]
     ring
   · rw [max_eq_left h,min_eq_right h,Nat.cast_sub h,Nat.cast_mul,Nat.cast_mul,
       abs_of_nonneg (sub_nonneg.mpr (by simpa only [pow_two] using
@@ -64,8 +66,10 @@ theorem grid_finite_coefficient_bound (d i : ℕ) (hd : 2 ≤ d) (hd' : d < 64)
     have hgap : 0 < |gridRawKey d i - gridRawKey d j| - 1 := by
       have hq : 0 < (roundedGridTermDen d i j:ℝ) := by exact_mod_cast hDen0
       have heq := grid_absolute_raw_gap (d:ℝ) (i:ℝ) (j:ℝ) hdR hiR hjR
-      rw [heq,← div_sub_one (by positivity : (2*(i:ℝ)^2*(j:ℝ)^2) ≠ 0)]
-      apply div_pos ?_ (by positivity)
+      rw [heq]
+      have hDenP : 0 < 2*(i:ℝ)^2*(j:ℝ)^2 := by positivity
+      apply sub_pos.mpr
+      apply (lt_div_iff₀ hDenP).2
       rw [hDen] at hq
       nlinarith
     unfold gridRawFactor
