@@ -21,7 +21,8 @@ theorem smooth_transcript : smoothTranscript := by
     intro i
     refine Fin.cases ?_ (fun j => ?_) i
     · simpa only [hstep, Fin.cons_zero] using hr
-    · simpa only [hstep, Fin.cons_succ] using (continuous_apply j).comp ih
+    · have hj : Continuous (fun x : X => T n x j) := (continuous_apply j).comp ih
+      simpa only [hstep, Fin.cons_succ] using hj
 
 theorem smooth_questionnaire : smoothQuestionnaire := by
   intro X inst instC T select h n
@@ -44,7 +45,7 @@ theorem three_rectangles : threeRectangles := by
         phaseRect ζ 0 (w + (v1 + v2)) (v1 + v2) =
           phaseRect ζ 0 (w + v1) v1 := by
     simp only [phaseRect, zero_add, ha, hb, hd1, hd3, add_assoc w v1 v2]
-    group
+    simp [mul_assoc, mul_left_comm, mul_comm]
   rw [h2, h3, h1] at hrel
   have hh : c * c = c * 1 := by simpa only [mul_one] using hrel
   exact hc (mul_left_cancel hh)
