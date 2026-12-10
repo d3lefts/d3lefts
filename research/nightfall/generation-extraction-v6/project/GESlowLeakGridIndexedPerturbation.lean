@@ -10,8 +10,8 @@ theorem grid_perturbation_symm (D i j : ℝ) :
 
 theorem indexed_grid_perturbation_bounds (d i j : ℕ) (hi : 1≤i) (hj : 1≤j)
     (hid : i≤d) (hjd : j≤d) (hne : i≠j) :
-    0 ≤ gridPerturbation d i j ∧ gridPerturbation d i j ≤ 1-1/(d:ℝ) ∧
-    gridPerturbation d i j ≤ 1 / |(i : ℝ) - (j : ℝ)| := by
+    0 ≤ gridPerturbation d i j ∧ gridPerturbation d i j ≤ 1 - 1 / (d : ℝ) ∧
+    gridPerturbation d i j ≤ 1 / abs ((i : ℝ) - (j : ℝ)) := by
   have hiR : 0 < (i:ℝ) := by exact_mod_cast (show 0 < i by omega)
   have hjR : 0 < (j:ℝ) := by exact_mod_cast (show 0 < j by omega)
   have hdR : 0 < (d:ℝ) := by exact_mod_cast (show 0 < d by omega)
@@ -19,7 +19,7 @@ theorem indexed_grid_perturbation_bounds (d i j : ℕ) (hi : 1≤i) (hj : 1≤j)
   have hjD : (j:ℝ)≤(d:ℝ) := by exact_mod_cast hjd
   have hneR : (i:ℝ) ≠ (j:ℝ) := by exact_mod_cast hne
   have hraw : 0 ≤ gridPerturbation d i j := by unfold gridPerturbation; positivity
-  have hb : gridPerturbation d i j ≤ 1-1/(d:ℝ) := by
+  have hb : gridPerturbation d i j ≤ 1 - 1 / (d : ℝ) := by
     rcases lt_or_gt_of_ne hne with h | h
     · exact grid_perturbation_le_one_sub_inv _ _ _ hiR
         (by exact_mod_cast (Nat.succ_le_of_lt h)) hjD
