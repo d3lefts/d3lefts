@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-1-core-certificate",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEv61CoreCertificate"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.core_certificate_minimum"
+  ]
+}
