@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-grid-indexed-perturbation",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakGridIndexedPerturbation"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.indexed_grid_perturbation_bounds"
+  ]
+}
