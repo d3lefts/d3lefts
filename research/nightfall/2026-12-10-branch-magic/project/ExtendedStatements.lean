@@ -7,7 +7,7 @@ continuous functions are isometrically equivalent to continuous functions
 with the supremum norm. Newest-first Fin histories are used. -/
 def SmoothLaw (X : Type) [TopologicalSpace X]
     (T : (n : ℕ) → X → Fin n → ℝ)
-    (select : (n : ℕ) → Set.range (T n) → (X →ᵇ ℝ)) : Prop :=
+    (select : (n : ℕ) → Set.range (T n) → BoundedContinuousFunction X ℝ) : Prop :=
   (∀ n, Continuous (select n)) ∧
   (∀ n x, T (n + 1) x =
     Fin.cons ((select n ⟨T n x, ⟨x, rfl⟩⟩) x) (T n x))
@@ -16,7 +16,7 @@ def SmoothLaw (X : Type) [TopologicalSpace X]
 def smoothTranscript : Prop :=
   ∀ (X : Type) [TopologicalSpace X] [CompactSpace X]
     (T : (n : ℕ) → X → Fin n → ℝ)
-    (select : (n : ℕ) → Set.range (T n) → (X →ᵇ ℝ)),
+    (select : (n : ℕ) → Set.range (T n) → BoundedContinuousFunction X ℝ),
     SmoothLaw X T select → ∀ n, Continuous (T n)
 
 /-- Transcript-equivalence core of Theorems 4.2 and 16.1: all smooth policies
@@ -25,7 +25,7 @@ Thus every task and decoder has identical outcomes pointwise. -/
 def smoothQuestionnaire : Prop :=
   ∀ (X : Type) [TopologicalSpace X] [CompactSpace X]
     (T : (n : ℕ) → X → Fin n → ℝ)
-    (select : (n : ℕ) → Set.range (T n) → (X →ᵇ ℝ)),
+    (select : (n : ℕ) → Set.range (T n) → BoundedContinuousFunction X ℝ),
     SmoothLaw X T select → ∀ n,
     ∃ g : Fin n → C(X, ℝ), ∀ x : X, (fun i => g i x) = T n x
 
