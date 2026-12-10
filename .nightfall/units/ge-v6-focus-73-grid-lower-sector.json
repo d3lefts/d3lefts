@@ -1,0 +1,11 @@
+{
+  "id": "ge-v6-focus-73-grid-lower-sector",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakGridLowerSector"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.grid_small_sector_parameter",
+    "Nightfall.GEv6.InjectionLaw.grid_lower_sector_log"
+  ]
+}
