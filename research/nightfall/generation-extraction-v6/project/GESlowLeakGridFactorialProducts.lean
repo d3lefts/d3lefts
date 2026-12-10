@@ -39,7 +39,14 @@ theorem grid_factorial_ratio_product (d i : ℕ) (hi : i≤d) :
       (((d-i).factorial:ℝ)*((d+i).factorial:ℝ))/(d.factorial:ℝ)^2 := by
   simp_rw [div_eq_mul_inv]
   rw [Finset.prod_mul_distrib]
-  simp only [← Finset.prod_inv_distrib]
+  have aux (n : ℕ) : (∏ k ∈ range n, ((d:ℝ)-(k:ℝ))⁻¹) =
+      (∏ k ∈ range n, ((d:ℝ)-(k:ℝ)))⁻¹ := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+        rw [Finset.prod_range_succ,Finset.prod_range_succ,ih,mul_inv_rev]
+        ring
+  rw [aux]
   have h1 := grid_rising_factorial_product d i
   have h2 := grid_falling_factorial_product d i hi
   have hD : (d.factorial:ℝ) ≠ 0 := by exact_mod_cast (Nat.factorial_ne_zero d)
