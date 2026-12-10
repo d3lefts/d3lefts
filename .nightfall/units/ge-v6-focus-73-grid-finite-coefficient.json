@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-grid-finite-coefficient",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakGridFiniteCoefficient"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.grid_finite_coefficient_bound"
+  ]
+}
