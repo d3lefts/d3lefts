@@ -1,0 +1,1 @@
+{"id":"ge-v6-focus-73-grid-actual-perturbation-product","directory":"research/nightfall/generation-extraction-v6","modules":["GESlowLeakGridActualPerturbationProduct"],"declarations":["Nightfall.GEv6.InjectionLaw.actual_grid_perturbation_product","Nightfall.GEv6.InjectionLaw.actual_grid_perturbation_log"]}
