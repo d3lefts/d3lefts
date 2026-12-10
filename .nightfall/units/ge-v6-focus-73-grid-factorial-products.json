@@ -1,0 +1,12 @@
+{
+  "id": "ge-v6-focus-73-grid-factorial-products",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakGridFactorialProducts"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.grid_rising_factorial_product",
+    "Nightfall.GEv6.InjectionLaw.grid_falling_factorial_product",
+    "Nightfall.GEv6.InjectionLaw.grid_factorial_ratio_product"
+  ]
+}
