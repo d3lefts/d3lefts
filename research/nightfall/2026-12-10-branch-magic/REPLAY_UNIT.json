@@ -1,5 +1,5 @@
 {
-  "id": "branch-magic-core-replay",
+  "id": "branch-magic-extended-replay",
   "directory": "research/nightfall/2026-12-10-branch-magic",
   "modules": [
     "Main"
@@ -11,10 +11,18 @@
     "BranchMagic.lemma33_counterexample",
     "BranchMagic.repertoire_bound",
     "BranchMagic.parity_difference",
-    "BranchMagic.seed_cubic_witness"
+    "BranchMagic.seed_cubic_witness",
+    "BranchMagic.smooth_transcript",
+    "BranchMagic.smooth_questionnaire",
+    "BranchMagic.three_rectangles",
+    "BranchMagic.seed_distance",
+    "BranchMagic.seed_light_cross",
+    "BranchMagic.seed_forced_kernels",
+    "BranchMagic.seed_alternating",
+    "BranchMagic.seed_coset_coordinate"
   ],
-  "statement_module": "CoreStatements",
-  "statement_sha256": "15d2ad146bfe9279a0a5513d944586352186d6d1bcd0837750fae27f7d2ab569",
+  "statement_module": "ExtendedStatements",
+  "statement_sha256": "b57e7541adcacc0c5c941dc5b47aa890f7604ce0654897263f14db6187864a2a",
   "statement_types": {
     "BranchMagic.prop66_counterexample": "BranchMagic.prop66Counterexample",
     "BranchMagic.prop66_corrected": "BranchMagic.prop66Corrected",
@@ -22,11 +30,20 @@
     "BranchMagic.lemma33_counterexample": "BranchMagic.lemma33Counterexample",
     "BranchMagic.repertoire_bound": "BranchMagic.repertoireBound",
     "BranchMagic.parity_difference": "BranchMagic.parityDifference",
-    "BranchMagic.seed_cubic_witness": "BranchMagic.seedCubicWitness"
+    "BranchMagic.seed_cubic_witness": "BranchMagic.seedCubicWitness",
+    "BranchMagic.smooth_transcript": "BranchMagic.smoothTranscript",
+    "BranchMagic.smooth_questionnaire": "BranchMagic.smoothQuestionnaire",
+    "BranchMagic.three_rectangles": "BranchMagic.threeRectangles",
+    "BranchMagic.seed_distance": "BranchMagic.seedDistance",
+    "BranchMagic.seed_light_cross": "BranchMagic.seedLightCross",
+    "BranchMagic.seed_forced_kernels": "BranchMagic.seedForcedKernels",
+    "BranchMagic.seed_alternating": "BranchMagic.seedAlternating",
+    "BranchMagic.seed_coset_coordinate": "BranchMagic.seedCosetCoordinate"
   },
   "statement_sources": {
     "Statements": "8100121ff1f9057de15b8d3a33b0f09eb175648496a715b6b08db0659accbbbf",
     "CorrectedStatements": "2c4f8d5386b7c2ca8e488fee9025f34eb2cf07e1c782a6b6662a4c6c4e2b549a",
-    "CoreStatements": "15d2ad146bfe9279a0a5513d944586352186d6d1bcd0837750fae27f7d2ab569"
+    "CoreStatements": "15d2ad146bfe9279a0a5513d944586352186d6d1bcd0837750fae27f7d2ab569",
+    "ExtendedStatements": "b57e7541adcacc0c5c941dc5b47aa890f7604ce0654897263f14db6187864a2a"
   }
 }

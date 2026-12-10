@@ -11,15 +11,15 @@
   "numbered_results": [
     {
       "id": "3.3",
-      "status": "(iii) as stated false: new counterexample and corrected fibre restriction submitted; (i),(ii),(iv) not covered"
+      "status": "(iii) original counterexample and corrected injective suffix passed run 48489117898; other clauses not covered; continuity specialization not a separate endpoint"
     },
     {
       "id": "4.1",
-      "status": "unmapped; no matching named receipt established"
+      "status": "smooth transcript continuity with attainable histories submitted"
     },
     {
       "id": "4.2",
-      "status": "unmapped; no matching named receipt established"
+      "status": "pointwise fixed-questionnaire simulation submitted; embedding/minimax width equivalence not fully covered"
     },
     {
       "id": "4.3",
@@ -63,7 +63,7 @@
     },
     {
       "id": "5.9",
-      "status": "repertoire-to-continuous-injection endpoint submitted; compact embedding equivalence not separately certified"
+      "status": "repertoire-to-continuous-injection endpoint passed run 48489117898; embedding equivalence not separate endpoint"
     },
     {
       "id": "6.1",
@@ -87,7 +87,7 @@
     },
     {
       "id": "6.6",
-      "status": "corrected general endpoint passed run 48486532182; PDF erratum not frozen or independently reviewed"
+      "status": "general corrected endpoint passed 48486532182 and 48489117898; corrected PDF absent"
     },
     {
       "id": "7.1",
@@ -151,11 +151,11 @@
     },
     {
       "id": "11.3",
-      "status": "unmapped; no matching named receipt established"
+      "status": "(b) group-valued three-rectangle impossibility submitted; (a),(c),(d) open"
     },
     {
       "id": "11.4",
-      "status": "full parity difference endpoint submitted"
+      "status": "parity difference passed run 48489117898"
     },
     {
       "id": "11.5",
@@ -179,7 +179,7 @@
     },
     {
       "id": "13.1",
-      "status": "finite cubic phase witness endpoint submitted only; all code and UDA claims remain open"
+      "status": "896 cubic phase identities passed run 48489117898; finite distance, light shifts, forced kernels and alternating seed moment submitted; visibility, dual generation, exact UDA endpoints remain open"
     },
     {
       "id": "13.3",
@@ -203,7 +203,7 @@
     },
     {
       "id": "16.1",
-      "status": "unmapped; no matching named receipt established"
+      "status": "pointwise fixed-questionnaire simulation submitted; infima not separate endpoints"
     },
     {
       "id": "16.2",
@@ -239,6 +239,6 @@
     }
   ],
   "headline_results": "A-M require mapping to the numbered results; examples, definitions and subsidiary statements require review too",
-  "blocker": "Corrected 6.6 passed kernel. Lemma 3.3(iii) must quantify an optimal protocol or use the given protocol's length. The paper has no reviewed frozen typed full-manuscript inventory and many proofs remain untranslated.",
-  "unit_scope": "Scoped source replay, not manuscript-wide. Independent semantic review and frozen corrected PDF absent."
+  "blocker": "Original PDF contains two identified false statements; Proposition 6.6 repair authorized; Lemma 3.3(iii) proposed erratum. Complete formalization and independent semantic review remain outstanding.",
+  "unit_scope": "15 named scoped endpoints; not a reviewed manuscript inventory; full manuscript remains blocked"
 }
