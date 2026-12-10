@@ -57,7 +57,9 @@ theorem grid_lower_sector_log (D i : ℝ) (hD : 64 ≤ D) (hi : 0 < i) (his : i 
       have hc := (rounded_grid_log_cutoff D hD).2
       unfold a
       have hf : ((15/7:ℝ)*(2*i^2/(D*(D+i))))*(2*(1+Real.log D)) =
-          ((60/7:ℝ)*(1+Real.log D)/D)*(i^2/(D+i)) := by ring
+          ((60/7:ℝ)*(1+Real.log D)/D)*(i^2/(D+i)) := by
+        field_simp [hDp.ne', show (D+i) ≠ 0 by positivity]
+        <;> ring
       rw [hf]
       have hlo : ((60/7:ℝ)*(1+Real.log D))/D ≤ 1 :=
         (div_le_iff₀ hDp).mpr (by simpa using hc)
