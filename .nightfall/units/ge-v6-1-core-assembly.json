@@ -1,0 +1,16 @@
+{
+  "id": "ge-v6-1-core-assembly",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GEv61SlowLeakCore"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.core_representation_pullback_degree",
+    "Nightfall.GEv6.core_degree_zero_cost",
+    "Nightfall.GEv6.core_certificate_sound",
+    "Nightfall.GEv6.core_certificate_minimum",
+    "Nightfall.GEv6.literal_information_rate_sound",
+    "Nightfall.GEv6.literal_information_catalogue_maximum",
+    "Nightfall.GEv6.slow_leak_core_v61"
+  ]
+}
