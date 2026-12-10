@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-grid-finite-real",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakGridFiniteReal"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.rounded_grid_finite_real_product"
+  ]
+}
