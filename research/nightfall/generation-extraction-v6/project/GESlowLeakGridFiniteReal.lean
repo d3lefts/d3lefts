@@ -30,6 +30,9 @@ theorem rounded_grid_checked_natural (d i : ℕ) (hd : 2 ≤ d) (hd' : d < 64)
   change roundedGridFiniteCheck (d-2+2) (i-1+1) = true at h
   rwa [show d-2+2=d by omega,show i-1+1=i by omega] at h
 
+private theorem split_bool_and {x y : Bool} (h : (x && y) = true) : x = true ∧ y = true := by
+  cases x <;> cases y <;> simp_all
+
 theorem rounded_grid_finite_real_product (d i : ℕ) (hd : 2 ≤ d) (hd' : d < 64)
     (hi : 1 ≤ i) (hi' : i ≤ d) :
     (∀ j ∈ roundedGridOtherNodes d i, 0 < roundedGridTermDen d i j) ∧
@@ -41,8 +44,8 @@ theorem rounded_grid_finite_real_product (d i : ℕ) (hd : 2 ≤ d) (hd' : d < 6
   have h := rounded_grid_checked_natural d i hd hd' hi hi'
   change (L.all (fun j => decide (0 < g j)) &&
     decide ((L.map f).prod ≤ 2*(L.map g).prod)) = true at h
-  have hp := (Bool.and_eq_true.mp h).1
-  have hb := of_decide_eq_true ((Bool.and_eq_true.mp h).2)
+  have hp := (split_bool_and h).1
+  have hb := of_decide_eq_true ((split_bool_and h).2)
   have hpos (j : ℕ) (hj : j ∈ L) : 0 < g j :=
     of_decide_eq_true ((List.all_eq_true.mp hp) j hj)
   refine ⟨hpos,?_⟩
