@@ -19,8 +19,10 @@ theorem fibre_restriction : fibreRestriction := by
   intro X read n y hex x z h
   apply Subtype.ext
   apply hex
+  change transcript (tailPolicy read y) n x.val = transcript (tailPolicy read y) n z.val at h
   rw [transcript_split read y x.val x.property n,
-    transcript_split read y z.val z.property n, h]
+    transcript_split read y z.val z.property n]
+  exact congrArg (fun l : List ℝ => l ++ [y]) h
 
 theorem lemma33_counterexample : lemma33Counterexample := by
   refine ⟨?_, ?_, ?_, ?_⟩
