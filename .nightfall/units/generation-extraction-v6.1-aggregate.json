@@ -1,5 +1,5 @@
 {
-  "id": "generation-extraction-v6.1-aggregate",
+  "id": "generation-extraction-v6-1-aggregate",
   "directory": "research/nightfall/generation-extraction-v6",
   "modules": [
     "GEMain",
