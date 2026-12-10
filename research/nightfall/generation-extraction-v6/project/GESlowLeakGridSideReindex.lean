@@ -32,7 +32,7 @@ theorem grid_sides_disjoint (d i : ℕ) : Disjoint (gridLeft i) (gridRight d i) 
   have hb := (grid_right_mem d i j).mp h2
   omega
 
-theorem grid_sides_union (d i : ℕ) (hi : 1≤i) (hid : i≤d) :
+theorem grid_sides_union (d i : ℕ) (hi : 1 ≤ i) (hid : i ≤ d) :
     gridLeft i ∪ gridRight d i = (Icc 1 d).erase i := by
   ext j
   simp only [mem_union,grid_left_mem,grid_right_mem,mem_erase,mem_Icc]
@@ -43,9 +43,10 @@ theorem grid_left_inj (i : ℕ) :
   intro a ha b hb e
   have ha' := Finset.mem_range.mp ha
   have hb' := Finset.mem_range.mp hb
+  change i-(a+1)=i-(b+1) at e
   omega
 
-theorem grid_product_sides {M : Type} [CommMonoid M] (d i : ℕ) (hi : 1≤i) (hid : i≤d)
+theorem grid_product_sides {M : Type} [CommMonoid M] (d i : ℕ) (hi : 1 ≤ i) (hid : i ≤ d)
     (f : ℕ → M) :
     (∏ j ∈ (Icc 1 d).erase i, f j) =
       (∏ k ∈ range (i-1), f (i-(k+1))) * (∏ k ∈ range (d-i), f (i+(k+1))) := by
@@ -55,7 +56,7 @@ theorem grid_product_sides {M : Type} [CommMonoid M] (d i : ℕ) (hi : 1≤i) (h
     intro a _ b _ e
     omega)]
 
-theorem grid_sum_sides {M : Type} [AddCommMonoid M] (d i : ℕ) (hi : 1≤i) (hid : i≤d)
+theorem grid_sum_sides {M : Type} [AddCommMonoid M] (d i : ℕ) (hi : 1 ≤ i) (hid : i ≤ d)
     (f : ℕ → M) :
     (∑ j ∈ (Icc 1 d).erase i, f j) =
       (∑ k ∈ range (i-1), f (i-(k+1))) + (∑ k ∈ range (d-i), f (i+(k+1))) := by
