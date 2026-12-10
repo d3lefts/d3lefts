@@ -7,6 +7,7 @@ import GESlowLeakGridFactorialProducts
 
 namespace Nightfall.GEv6.InjectionLaw
 open Finset
+set_option maxHeartbeats 1000000
 
 private theorem sideBound (D : ℝ) (hD : 1 ≤ D) (v : ℕ → ℝ) (n : ℕ)
     (hn : (n : ℝ) ≤ D) (hhead : 0 < n → v 0 ≤ 1 - 1/D)
@@ -51,8 +52,8 @@ theorem actual_grid_perturbation_product (d i : ℕ) (hi : 1 ≤ i) (hid : i ≤
     obtain ⟨hj0,hjd⟩ := Finset.mem_Icc.mp hj
     exact inv_pos.mpr (hgap j hj0 hjd hne.symm)
   refine ⟨hpos,?_⟩
-  let vL := fun k : ℕ => gridPerturbation d i (i-(k+1))
-  let vR := fun k : ℕ => gridPerturbation d i (i+(k+1))
+  let vL := fun k : ℕ => gridPerturbation (d:ℝ) (i:ℝ) ((i-(k+1):ℕ):ℝ)
+  let vR := fun k : ℕ => gridPerturbation (d:ℝ) (i:ℝ) ((i+(k+1):ℕ):ℝ)
   have hL (k : ℕ) (hk : k < i-1) :=
     indexed_grid_perturbation_bounds d i (i-(k+1)) hi
       (by omega) hid (by omega) (by omega)
@@ -63,19 +64,21 @@ theorem actual_grid_perturbation_product (d i : ℕ) (hi : 1 ≤ i) (hid : i ≤
     (by exact_mod_cast (show i-1 ≤ d by omega))
     (fun h => (hL 0 h).2.1) (fun k h => by
       have hu := (hL (k+1) h).2.2
-      rw [grid_left_distance i (k+1) h,Nat.cast_add,Nat.cast_one] at hu
-      simpa [vL,add_assoc] using hu)
+      have he : ((k+1:ℕ):ℝ)+1 = (k:ℝ)+2 := by push_cast; ring
+      rw [grid_left_distance i (k+1) h,he] at hu
+      exact hu)
   have hbR := sideBound (d:ℝ) hdR vR (d-i)
     (by exact_mod_cast (show d-i ≤ d by omega))
     (fun h => (hR 0 h).2.1) (fun k h => by
       have hu := (hR (k+1) h).2.2
-      rw [grid_right_distance i (k+1),Nat.cast_add,Nat.cast_one] at hu
-      simpa [vR,add_assoc] using hu)
+      have he : ((k+1:ℕ):ℝ)+1 = (k:ℝ)+2 := by push_cast; ring
+      rw [grid_right_distance i (k+1),he] at hu
+      exact hu)
   have hRn : 0 ≤ ∏ k ∈ range (d-i), (1-vR k)⁻¹ := by
     apply Finset.prod_nonneg
     intro k hk
     have hh := Finset.mem_range.mp hk
-    exact inv_nonneg.mpr (hgap _ (by omega) (by omega) (by omega)).le
+    exact inv_nonneg.mpr (hgap (i+(k+1)) (by omega) (by omega) (by omega)).le
   unfold gridPerturbationProduct
   rw [grid_product_sides d i hi hid]
   calc
