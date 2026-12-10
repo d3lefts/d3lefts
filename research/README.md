@@ -6,6 +6,7 @@ Start with the [paper shelf](../papers/README.md) for the research corpus and th
 | --- | --- |
 | [Current flagship corpus](../papers/flagship-corpus.json) | Canonical roster and primary source anchors |
 | [Research unification](nightfall/FLAGSHIP_UNIFICATION_20261202.md) | Shared mechanisms and developing synthesis |
+| [December 9 findings reconciliation](nightfall/LATEST_FINDINGS_20261209.md) | Latest source custody, finite replay, corrected theorem and open evidence gates |
 | [Claim catalogue](catalogue/CLAIMS.json) · [dependency map](catalogue/DEPENDENCIES.md) | Exact statements, evidence, conditions and open gates |
 | [Formal mathematics](nightfall/formalization/README.md) | Original Lean sources and scoped receipts |
 | [Manuscript certification](../docs/CERTIFY.md) | Pinned, source-only verification |
