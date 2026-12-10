@@ -58,9 +58,6 @@ theorem grid_factorial_ratio_product (d i : ℕ) (hi : i≤d) :
   field_simp [hD,hdi,hp]
   calc
     _ = ((∏ k ∈ range i, ((d:ℝ)+(k:ℝ)+1))*(d.factorial:ℝ)) * (d.factorial:ℝ) := by ring
-    _ = (∏ k ∈ range i, ((d:ℝ)-(k:ℝ))) *
-        (((d-i).factorial:ℝ)*((d+i).factorial:ℝ)) := by
-      rw [h1,← h2]
-      ring
+    _ = _ := by rw [h1,← h2]; ring
 
 end Nightfall.GEv6.InjectionLaw
