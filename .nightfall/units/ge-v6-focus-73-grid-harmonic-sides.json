@@ -1,0 +1,10 @@
+{
+  "id": "ge-v6-focus-73-grid-harmonic-sides",
+  "directory": "research/nightfall/generation-extraction-v6",
+  "modules": [
+    "GESlowLeakGridHarmonicSides"
+  ],
+  "declarations": [
+    "Nightfall.GEv6.InjectionLaw.actual_grid_harmonic_sum"
+  ]
+}
