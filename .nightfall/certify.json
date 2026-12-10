@@ -1,1 +1,4 @@
-{"unit":".nightfall/units/ge-v6-1-core-representation-degree.json","mode":"receipt"}
+{
+  "unit": ".nightfall/units/ge-v6-1-core-assembly.json",
+  "mode": "receipt"
+}
