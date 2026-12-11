@@ -159,7 +159,7 @@
     },
     {
       "id": "11.5",
-      "status": "unmapped; no matching named receipt established"
+      "status": "general pairwise mod-eight exponent criterion submitted; odd-set system solvability, T-count minimum and character sum adapter still open"
     },
     {
       "id": "11.6",
@@ -207,7 +207,7 @@
     },
     {
       "id": "16.2",
-      "status": "unmapped; no matching named receipt established"
+      "status": "task-recovery interpretation clarified in v2.2 source; full quantum determination proof still open"
     },
     {
       "id": "16.3",
@@ -231,7 +231,7 @@
     },
     {
       "id": "19.1",
-      "status": "unmapped; no matching named receipt established"
+      "status": "complete author-side support-order lower-bound argument added to v2.2 source; general linear normalization endpoint submitted; physical code adapter and outer parity span proof not yet formalized"
     },
     {
       "id": "19.2",
@@ -240,7 +240,7 @@
   ],
   "headline_results": "A-M require mapping to the numbered results; examples, definitions and subsidiary statements require review too",
   "blocker": "v2.1 corrects known source defects; corrected PDF build, full exact endpoint formalization, and independent semantic inventory review remain outstanding",
-  "unit_scope": "25 named scoped endpoints; only 19 previously certified; no full typed inventory",
+  "unit_scope": "27 named scoped endpoints; no full typed inventory",
   "successor": {
     "commit": "bcf310ece21a3fee222b3f944ac12823cae14ffb",
     "path": "research/nightfall/2026-12-10-branch-magic-v2/manuscript/Branch_to_Find_Magic_to_Hide_v2.pdf",
@@ -256,8 +256,8 @@
     "reusable_objects_artifact": 16374947192
   },
   "revised_source": {
-    "path": "research/nightfall/2026-12-10-branch-magic/manuscript/Branch_to_Find_Magic_to_Hide_v2.1.tex",
-    "sha256": "2b8cb6a574e6c4f1738305f7f7a9555bf264f597a873ce980adaef4ac2d651ae",
-    "status": "author-directed v2.1 source correction; no compiled PDF or independent review"
+    "path": "research/nightfall/2026-12-10-branch-magic/manuscript/Branch_to_Find_Magic_to_Hide_v2.2.tex",
+    "sha256": "e7746a36d579902339e34a661624345e3b9864c7b1bb58f6af1d7f1d72e82e40",
+    "status": "v2.2 author-side source correction and proof expansion; no rebuilt PDF or independent review"
   }
 }

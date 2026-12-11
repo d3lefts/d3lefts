@@ -1,5 +1,5 @@
 import CorrectedProof
-import ClosureProof
+import SupportPhaseProof
 
 namespace BranchMagic
 
