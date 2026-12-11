@@ -1,5 +1,4 @@
 import TaskStatements
-import SupportPhaseProof
 
 namespace BranchMagic
 

@@ -1,5 +1,4 @@
 import ClosureStatements
-import ApplicationProof
 
 namespace BranchMagic
 
@@ -77,7 +76,7 @@ theorem binary_recovery_bound : binaryRecoveryBound := by
   apply le_min
   · have hc := Fintype.card_le_of_injective _ hinj
     rw [Fintype.card_coe, Fintype.card_fun, Fintype.card_bool] at hc
-    exact hc
+    simpa only [Fintype.card_fin] using hc
   · exact Finset.card_le_univ _
 
 set_option maxRecDepth 100000 in

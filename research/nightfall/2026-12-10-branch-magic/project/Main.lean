@@ -1,4 +1,7 @@
 import CorrectedProof
+import ApplicationProof
+import ClosureProof
+import SupportPhaseProof
 import TaskProof
 
 namespace BranchMagic
