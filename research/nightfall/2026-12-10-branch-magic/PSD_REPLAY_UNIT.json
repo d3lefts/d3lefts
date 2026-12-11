@@ -1,0 +1,30 @@
+{
+  "id": "branch-magic-psd-quotient",
+  "directory": "research/nightfall/2026-12-10-branch-magic",
+  "modules": [
+    "PSDProof"
+  ],
+  "declarations": [
+    "BranchMagic.quotient_fourier",
+    "BranchMagic.forced_pair_fourier",
+    "BranchMagic.centered_parseval",
+    "BranchMagic.psd_zero_diagonal",
+    "BranchMagic.psd_quotient",
+    "BranchMagic.psd_fourier_quotient"
+  ],
+  "statement_module": "PSDStatements",
+  "statement_sha256": "9c3e4b698276ef6398c3ba8ddefde5879250b59a43496462614bfbf5df359bb0",
+  "statement_types": {
+    "BranchMagic.quotient_fourier": "BranchMagic.quotientFourier",
+    "BranchMagic.forced_pair_fourier": "BranchMagic.forcedPairFourier",
+    "BranchMagic.centered_parseval": "BranchMagic.centeredParseval",
+    "BranchMagic.psd_zero_diagonal": "BranchMagic.psdZeroDiagonal",
+    "BranchMagic.psd_quotient": "BranchMagic.psdQuotient",
+    "BranchMagic.psd_fourier_quotient": "BranchMagic.psdFourierQuotient"
+  },
+  "statement_sources": {
+    "FourierStatements": "317c9e8287284a7e5e4676ccd02123a9ed2c9c7653e6929918fe87902eaa6c74",
+    "T2UniformParseval": "7795c479fa415fd0870250bdf1d832d35c009a3706c2e48655115df0cd348e90",
+    "PSDStatements": "9c3e4b698276ef6398c3ba8ddefde5879250b59a43496462614bfbf5df359bb0"
+  }
+}
