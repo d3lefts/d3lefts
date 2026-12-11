@@ -240,7 +240,7 @@
   ],
   "headline_results": "A-M require mapping to the numbered results; examples, definitions and subsidiary statements require review too",
   "blocker": "v2.1 corrects known source defects; corrected PDF build, full exact endpoint formalization, and independent semantic inventory review remain outstanding",
-  "unit_scope": "43 selected named endpoints; 30 distinct scoped endpoints passed; exact manuscript equivalence incomplete",
+  "unit_scope": "43 distinct endpoints with successful scoped receipts; integrated replay of all 43 pending; no complete manuscript equivalence",
   "successor": {
     "commit": "bcf310ece21a3fee222b3f944ac12823cae14ffb",
     "path": "research/nightfall/2026-12-10-branch-magic-v2/manuscript/Branch_to_Find_Magic_to_Hide_v2.pdf",
@@ -249,11 +249,21 @@
     "digestProvenance": "verified SHA-256 directly from GitHub PDF bytes"
   },
   "latest_success": {
-    "run_id": 48491209404,
-    "commit": "229ddecaa4feaacafa8488568fc728d8781cf2b4",
-    "scope": "19 named typed endpoints, not 19 full numbered manuscript results",
-    "kernel_receipt_artifact": 16375022046,
-    "reusable_objects_artifact": 16374947192
+    "run_id": 48715232966,
+    "commit": "109b364785875a4faceeddd6aad10fc6d779d8e0",
+    "scope": "38 selected named endpoints",
+    "artifacts": [
+      {
+        "id": 16487876813,
+        "name": "nightfall-reusable-objects",
+        "digest": "sha256:0349898976e4c69ee627aaac4e9a40cb2d62277759719f1eadf4fcf9c3145580"
+      },
+      {
+        "id": 16487342917,
+        "name": "kernel-receipt",
+        "digest": "sha256:27a65f0a1b2fc8732721525a3d55eda442cfe0786965a3377f90dffea8dfe99a"
+      }
+    ]
   },
   "revised_source": {
     "path": "research/nightfall/2026-12-10-branch-magic/manuscript/Branch_to_Find_Magic_to_Hide_v2.3.tex",

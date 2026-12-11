@@ -18,7 +18,7 @@
   },
   "pending": {
     "endpoint_count": 43,
-    "status": "prepared integrated source; waiting for preceding aggregate replay"
+    "status": "integrated replay pending"
   },
   "entries": [
     {
@@ -392,13 +392,13 @@
         {
           "declaration": "BranchMagic.fibre_restriction",
           "statement_type": "BranchMagic.fibreRestriction",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         },
         {
           "declaration": "BranchMagic.lemma33_counterexample",
           "statement_type": "BranchMagic.lemma33Counterexample",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         }
       ],
@@ -420,7 +420,7 @@
         {
           "declaration": "BranchMagic.smooth_transcript",
           "statement_type": "BranchMagic.smoothTranscript",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         }
       ],
@@ -442,31 +442,31 @@
         {
           "declaration": "BranchMagic.smooth_transcript",
           "statement_type": "BranchMagic.smoothTranscript",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         },
         {
           "declaration": "BranchMagic.smooth_questionnaire",
           "statement_type": "BranchMagic.smoothQuestionnaire",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         },
         {
           "declaration": "BranchMagic.finite_smooth_exact",
           "statement_type": "finiteSmoothExact",
-          "status": "new proof source; kernel pending",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; no semantic review"
         },
         {
           "declaration": "BranchMagic.smooth_task_loss",
           "statement_type": "smoothTaskLoss",
-          "status": "new proof source; kernel pending",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; no semantic review"
         },
         {
           "declaration": "BranchMagic.fibre_loss_bounds",
           "statement_type": "fibreLossBounds",
-          "status": "new proof source; kernel pending",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; no semantic review"
         }
       ],
@@ -490,7 +490,7 @@
         {
           "declaration": "BranchMagic.smooth_transcript",
           "statement_type": "BranchMagic.smoothTranscript",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         }
       ],
@@ -514,7 +514,7 @@
         {
           "declaration": "BranchMagic.smooth_transcript",
           "statement_type": "BranchMagic.smoothTranscript",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         }
       ],
@@ -698,7 +698,7 @@
         {
           "declaration": "BranchMagic.repertoire_bound",
           "statement_type": "BranchMagic.repertoireBound",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         }
       ],
@@ -810,13 +810,13 @@
         {
           "declaration": "BranchMagic.prop66_corrected",
           "statement_type": "BranchMagic.prop66Corrected",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         },
         {
           "declaration": "BranchMagic.prop66_counterexample",
           "statement_type": "BranchMagic.prop66Counterexample",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         }
       ],
@@ -1122,13 +1122,13 @@
         {
           "declaration": "BranchMagic.index_two_disk",
           "statement_type": "BranchMagic.indexTwoDisk",
-          "status": "submitted in expanded run 48711493187",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         },
         {
           "declaration": "BranchMagic.index_two_moment",
           "statement_type": "BranchMagic.indexTwoMoment",
-          "status": "submitted in expanded run 48711493187",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         }
       ],
@@ -1206,7 +1206,7 @@
         {
           "declaration": "BranchMagic.three_rectangles",
           "statement_type": "BranchMagic.threeRectangles",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         }
       ],
@@ -1228,7 +1228,7 @@
         {
           "declaration": "BranchMagic.parity_difference",
           "statement_type": "BranchMagic.parityDifference",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         }
       ],
@@ -1252,7 +1252,7 @@
         {
           "declaration": "BranchMagic.third_level_pair_criterion",
           "statement_type": "BranchMagic.thirdLevelPairCriterion",
-          "status": "submitted in expanded run 48711493187",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         }
       ],
@@ -1352,37 +1352,37 @@
         {
           "declaration": "BranchMagic.seed_distance",
           "statement_type": "BranchMagic.seedDistance",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         },
         {
           "declaration": "BranchMagic.seed_light_cross",
           "statement_type": "BranchMagic.seedLightCross",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         },
         {
           "declaration": "BranchMagic.seed_forced_kernels",
           "statement_type": "BranchMagic.seedForcedKernels",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         },
         {
           "declaration": "BranchMagic.seed_alternating",
           "statement_type": "BranchMagic.seedAlternating",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         },
         {
           "declaration": "BranchMagic.seed_coset_coordinate",
           "statement_type": "BranchMagic.seedCosetCoordinate",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         },
         {
           "declaration": "BranchMagic.seed_cubic_witness",
           "statement_type": "BranchMagic.seedCubicWitness",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         },
         {
@@ -1454,13 +1454,13 @@
         {
           "declaration": "BranchMagic.seed_t_witness",
           "statement_type": "BranchMagic.seedTWitness",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         },
         {
           "declaration": "BranchMagic.seed_unique_alternating",
           "statement_type": "BranchMagic.seedUniqueAlternating",
-          "status": "submitted in expanded run 48711493187",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         }
       ],
@@ -1593,25 +1593,25 @@
         {
           "declaration": "BranchMagic.smooth_questionnaire",
           "statement_type": "BranchMagic.smoothQuestionnaire",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         },
         {
           "declaration": "BranchMagic.finite_smooth_exact",
           "statement_type": "finiteSmoothExact",
-          "status": "new proof source; kernel pending",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; no semantic review"
         },
         {
           "declaration": "BranchMagic.smooth_task_loss",
           "statement_type": "smoothTaskLoss",
-          "status": "new proof source; kernel pending",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; no semantic review"
         },
         {
           "declaration": "BranchMagic.smooth_task_exact",
           "statement_type": "smoothTaskExact",
-          "status": "new proof source; kernel pending",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; no semantic review"
         }
       ],
@@ -1665,7 +1665,7 @@
         {
           "declaration": "BranchMagic.signed_merge",
           "statement_type": "signedMerge",
-          "status": "new proof source; kernel pending",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; no semantic review"
         },
         {
@@ -1693,13 +1693,13 @@
         {
           "declaration": "BranchMagic.code_wyner_dimension",
           "statement_type": "BranchMagic.codeWynerDimension",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         },
         {
           "declaration": "BranchMagic.binary_recovery_bound",
           "statement_type": "BranchMagic.binaryRecoveryBound",
-          "status": "submitted in expanded run 48711493187",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         }
       ],
@@ -1721,25 +1721,25 @@
         {
           "declaration": "BranchMagic.steane_access",
           "statement_type": "BranchMagic.steaneAccess",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         },
         {
           "declaration": "BranchMagic.steane_equal_counts",
           "statement_type": "BranchMagic.steaneEqualCounts",
-          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         },
         {
           "declaration": "BranchMagic.steane_complement_access",
           "statement_type": "BranchMagic.steaneComplementAccess",
-          "status": "submitted in expanded run 48711493187",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         },
         {
           "declaration": "BranchMagic.steane_off_diagonal",
           "statement_type": "BranchMagic.steaneOffDiagonal",
-          "status": "submitted in expanded run 48711493187",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         }
       ],
@@ -1792,7 +1792,7 @@
         {
           "declaration": "BranchMagic.css_support_lower",
           "statement_type": "BranchMagic.cssSupportLower",
-          "status": "submitted in expanded run 48711493187",
+          "status": "kernel passed in integrated 38-endpoint receipt 48715232966 (component scope)",
           "scope": "component only; not a manuscript-equivalence review"
         }
       ],
@@ -1834,16 +1834,8 @@
   ],
   "scoped_successes": [
     {
-      "run": 48491209404,
-      "endpoints": 19
-    },
-    {
-      "run": 48713182558,
-      "endpoints": 3
-    },
-    {
-      "run": 48713078019,
-      "endpoints": 3
+      "run": 48715232966,
+      "endpoints": 38
     },
     {
       "run": 48714922921,
