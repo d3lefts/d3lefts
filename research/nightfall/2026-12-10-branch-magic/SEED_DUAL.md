@@ -1,0 +1,3 @@
+# Seed dual generation
+
+Direct binary matrix certificate for the upper bound h_D≤4 (Theorem 13.1). Fifteen explicit checks have weight at most 4 and syndrome zero. Each physical basis vector has a decomposition into these checks plus the syndrome correction from a seven-column inverse. The finite matrix identity yields a proof for every arbitrary vector in the syndrome kernel. Candidate matrices constructed using exact XOR elimination. Lower-bound separator 448 has odd pairing with check 32835, but the exhaustive low-weight-three support adapter is not yet submitted. No rank or generation hypothesis is assumed by the new endpoints; kernel pending.
