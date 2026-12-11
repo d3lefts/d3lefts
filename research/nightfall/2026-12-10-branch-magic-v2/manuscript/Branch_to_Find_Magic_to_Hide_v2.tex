@@ -52,7 +52,7 @@
 
 \title[Branch to find, magic to hide]{Branch to Find, Magic to Hide:\\ Exact Prices for Adaptive Retrieval and Local Memory}
 \author{Devin J. Wright}
-\date{December 2026}
+\date{December 2026 (v2.1)}
 \subjclass[2020]{Primary 54F45, 68Q25, 81P45, 94B05; Secondary 57N35, 05C10, 41A46, 81P68}
 \keywords{Adaptive observation, embedding dimension, Urysohn width, van Kampen--Flores theorem, Hanani--Tutte theorem, quantum marginal problem, stabilizer states, Clifford hierarchy, T-count, Knill--Laflamme conditions, binary linear codes, covering radius, CSS codes, secret sharing}
 \begin{document}
@@ -101,7 +101,7 @@ $\KCl(C)=\max(\hD(C),\QCl(C))$ for every binary linear code.
 \end{main}
 
 \begin{main}{Theorem G (Reduction, windows and certificates; Theorems~\ref{thm:quotient}, \ref{thm:sandwich}, \ref{thm:windows}, \ref{thm:indextwo}, \ref{thm:certificates}, \ref{thm:thirdlevel})}
-$\max(\hD,\QCl)\le K^*\le\max(\hD,\heta)$. Above $\max(\hD,\cR D)$ the competitors of a memory are correlation matrices on an explicit quotient code. Beyond index two, every window with trivial kernel forces the corresponding coherence for every phase. At index two, determination fails exactly when the phase solves a system of four-point equations, which is decided by an integer certificate for general phases, by a binary certificate for Clifford phases, and by a $\Z_8$ odd-set criterion for third-level phases, which also computes their least T-count.
+$\max(\hD,\QCl)\le K^*\le\max(\hD,\heta)$. Above $\max(\hD,\cR D)$ the competitors of a memory are correlation matrices on an explicit quotient code. Beyond index two, every window with trivial kernel forces the corresponding coherence for every phase. At index two, determination is decided by a disc criterion on the visible half-coset coherences; if moreover the code is cross-intersecting and the forced rank-one kernels cover every visible character, determination fails exactly when the phase solves a system of four-point equations, which is decided by an integer certificate for general phases, by a binary certificate for Clifford phases, and by a $\Z_8$ odd-set criterion for third-level phases, which also computes their least T-count.
 \end{main}
 
 \begin{main}{Theorem H (The covering-radius bound is not the answer; Theorems~\ref{thm:gap9}, \ref{thm:gapfamily})}
@@ -927,7 +927,7 @@ A leaf set authorizes a depth-$L$ block iff the children it authorizes form an a
 \end{proof}
 
 \begin{remark}[Approximate marginals]
-Part (b) is an identity of trace distances, so it transports approximate indistinguishability as well. If a competitor $\sigma$ has order-$k$ marginals within $\varepsilon$ of an encoded target, $k\ge b_L$, then each of $M$ independent checks defining the code space is violated with probability $\le\varepsilon$, so $\tr((I-P)\sigma)\le M\varepsilon$ for the code projector $P$, and the normalized projection of $\sigma$ is within $\sqrt{M\varepsilon}$ in trace distance. This does not give a uniform modulus for unique determination on growing families.
+Part (b) is an identity of trace distances, so it transports approximate indistinguishability as well. If a competitor $\sigma$ has order-$k$ marginals within $\varepsilon$ of an encoded target, $k\ge b_L$, then each of $M$ independent checks defining the code space is violated with probability $\le\varepsilon$, so $\tr((I-P)\sigma)\le M\varepsilon$ for the code projector $P$, and the normalized projection of $\sigma$ is within $\sqrt{M\varepsilon}$ in trace distance. This does not give a uniform modulus for unique determination on growing families. For a single uniquely determined state, Yu, Shi, Chiribella and Zhao \cite{YSCZ26} prove that marginal errors always propagate to the global state with a power-law bound, with exponent at least $\frac12$ for stabilizer states; the projection bound above is of the same square-root type.
 \end{remark}
 
 \section{Three prices on one encoded family}\label{sec:consequences}
@@ -994,7 +994,7 @@ For a restricted class, smooth protocols still cost at least $\emb X$, but fixed
 
 \subsection{Open problems}
 \begin{enumerate}[label=(\arabic*)]
-\item Does $C\le2A-1$ hold for every compact metric space with $A\ge2$? Equivalently, is there a $k$-dimensional compactum, $k\ge2$, with $A=k$ and $\emb=2k+1$? Cones over van Kampen--Flores complexes are natural test cases.
+\item Does $C\le2A-1$ hold for every compact metric space with $A\ge2$? Since $C\le2k+1$ and $A\in\{k,k+1\}$ for $k=\dim X$, a counterexample must have $A=k\ge2$ and $\emb\in\{2k,2k+1\}$: is there a $k$-dimensional compactum, $k\ge2$, with $A=k$ and $\emb\ge2k$? Cones over van Kampen--Flores complexes are natural test cases.
 \item Characterize compact polyhedra with $A(K)=\dim K$; for graphs these are the disjoint unions of paths.
 \item Determine the least menu $\nu(K)$ after $\dim K$ fixed readings; $\max\{1,\emb K-\dim K\}\le\nu(K)\le\dim K+1$. Is $\nu$ a Schwarz-genus-type invariant of the fibration of collision sets?
 \item Quantify the Euclidean width $E^C(X,m)$ for $\emb X-m$ large, and compare it with the polyhedral Urysohn width and with the branching profile of \cite{KNU,Ull}.
@@ -1011,7 +1011,7 @@ For a restricted class, smooth protocols still cost at least $\emb X$, but fixed
 \section{Certificate data and verification}\label{app:data}
 \emph{Conventions.} Codes are given by generator rows written as $0/1$ strings over coordinates $1,\dots,n$ from left to right; $c(x)=\sum_ix_iR_i$. Messages and functionals are written as integers with $x_1$ (resp.\ $y(e_1)$) the least significant bit. For $E_m$ the message bits are the six free bits $x_1,\dots,x_6$ of each block followed by the common bit $x_7$.
 
-\emph{Where the scripts are.} The verification material is in the directory \path{research/nightfall/2026-12-10-branch-magic-v2/} of the repository \url{https://github.com/d3lefts/d3lefts}, with the scripts in its subdirectory \texttt{checks} and their outputs in \texttt{logs}; an archived copy will carry the DOI \ArchiveDOI. The entry point \texttt{verify\_all.py} runs every check below in turn, and \texttt{verify\_all.py --sweep} adds the sweep replay. Apart from that replay, which needs \texttt{numpy} and \texttt{sympy}, the scripts use only the Python standard library and exact integer, rational and $\F_2$ arithmetic, recompute their certificates from the data printed here, and share no code with the searches that found the examples. Each finishes within seconds on a laptop.
+\emph{Where the scripts are.} The verification material is in the directory \path{research/nightfall/2026-12-10-branch-magic-v2/} of the repository \url{https://github.com/d3lefts/d3lefts} at commit \texttt{bcf310e} (immutable link: \href{https://github.com/d3lefts/d3lefts/tree/bcf310ece21a3fee222b3f944ac12823cae14ffb/research/nightfall/2026-12-10-branch-magic-v2}{\path{github.com/d3lefts/d3lefts/tree/bcf310ece21a}}), with the scripts in its subdirectory \texttt{checks} and their outputs in \texttt{logs}; an archived copy will carry the DOI \ArchiveDOI. The entry point \texttt{verify\_all.py} runs every check below in turn, and \texttt{verify\_all.py --sweep} adds the sweep replay. Apart from that replay, which needs \texttt{numpy} and \texttt{sympy}, the scripts use only the Python standard library and exact integer, rational and $\F_2$ arithmetic, recompute their certificates from the data printed here, and share no code with the searches that found the examples. Each finishes within seconds on a laptop.
 
 \emph{What they check.}
 \begin{enumerate}[label=(\roman*)]
@@ -1081,5 +1081,6 @@ The research was directed by Devin J. Wright with mathematical assistance from A
 \bibitem{W-Tensor} D.~J. Wright, Geometry before coherence: sharp reconstruction thresholds, decoherence transitions, and spectral prices in tensor-code states, preprint, Zenodo, v1, 1 December 2026, \href{https://doi.org/10.5281/zenodo.24706943}{doi:10.5281/zenodo.24706943}.
 \bibitem{Wu15} X.~Wu, Y.-H. Yang, Y.-K. Wang, Q.-Y. Wen, S.-J. Qin and F.~Gao, Determination of stabilizer states, preprint (2015), \href{https://arxiv.org/abs/1503.05421}{arXiv:1503.05421}.
 \bibitem{Wyn75} A.~D. Wyner, The common information of two dependent random variables, \emph{IEEE Trans. Inform. Theory} 21 (1975), 163--179.
+\bibitem{YSCZ26} W.~Yu, F.~Shi, G.~Chiribella and Q.~Zhao, Quantum state determinability from local marginals is universally robust, preprint (2026), \href{https://arxiv.org/abs/2604.05508}{arXiv:2604.05508}.
 \end{thebibliography}
 \end{document}

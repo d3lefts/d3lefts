@@ -1,3 +1,15 @@
+# Changes in v2.1 against v2 (2026-12-10, after external review)
+
+Triaged from a ChatGPT referee report; each point was checked before it was applied.
+
+- **Theorem G (introduction).** v2 said index-two determination fails exactly when the phase solves the four-point system. That needs the hypotheses of Theorem 10.5(c) and Lemma 11.2 (cross-intersection, forced rank-one kernels covering every visible character). Counterexample, recomputed: C = F_2^2 ⊕ Rep_3 at k = 3 has h_D = 2, cr D = 3, C_3 of index two, a single cross shift whose window kernel is two-dimensional, no forced kernels, and the constant memory has b = i/2 and 1/2, so it is determined. Theorem G now states the disc criterion in general and the four-point reduction under those hypotheses. Sections 10–11 already carried the hypotheses; unchanged.
+- **Open problem 20.3(1).** The "equivalent" question omitted the case emb = 2k. Since C ≤ 2k+1 and A ∈ {k, k+1}, a counterexample needs A = k ≥ 2 and emb ∈ {2k, 2k+1}; restated.
+- **Appendix A.** The directory link 404s until this branch is merged; the appendix now also gives the immutable commit link (bcf310e, where the scripts are byte-identical to this version). The DOI placeholder stays until the archive exists.
+- **Remark 18.3** now cites Yu–Shi–Chiribella–Zhao, arXiv:2604.05508 (power-law robustness of unique determination; exponent ≥ 1/2 for stabilizer states). New reference [51].
+- Date line reads "December 2026 (v2.1)".
+
+Not adopted: the report's numerical scores and its claim of an independent checker (not reproducible from the report; its stated results agree with `verify_all.py`).
+
 # Changes in v2 against the original PDF (SHA-256 d19e0d18…944)
 
 Numbering below is the original's; v2 keeps every theorem number, table number and page count (32).
