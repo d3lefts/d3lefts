@@ -1,5 +1,5 @@
 import CorrectedProof
-import ApplicationProof
+import ClosureProof
 
 namespace BranchMagic
 

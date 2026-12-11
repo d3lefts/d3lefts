@@ -11,15 +11,15 @@
   "numbered_results": [
     {
       "id": "3.3",
-      "status": "(iii) original counterexample and corrected injective suffix passed run 48489117898; other clauses not covered; continuity specialization not a separate endpoint"
+      "status": "corrected (iii) source in v2.1; injective suffix and original counterexample certified 48491209404; continuity specialization and other clauses remain"
     },
     {
       "id": "4.1",
-      "status": "smooth transcript continuity with attainable histories submitted"
+      "status": "attainable-history smooth transcript continuity kernel certified 48491209404; semantic inventory review pending"
     },
     {
       "id": "4.2",
-      "status": "pointwise fixed-questionnaire simulation submitted; embedding/minimax width equivalence not fully covered"
+      "status": "pointwise fixed questionnaire simulation certified 48491209404; embedding and minimax width equivalence still open"
     },
     {
       "id": "4.3",
@@ -63,7 +63,7 @@
     },
     {
       "id": "5.9",
-      "status": "repertoire-to-continuous-injection endpoint passed run 48489117898; embedding equivalence not separate endpoint"
+      "status": "repertoire continuous injection kernel certified 48491209404; compact embedding equivalence not separate endpoint"
     },
     {
       "id": "6.1",
@@ -87,7 +87,7 @@
     },
     {
       "id": "6.6",
-      "status": "general corrected endpoint passed 48486532182 and 48489117898; corrected PDF absent"
+      "status": "corrected Lipschitz adaptive lower bound certified 48491209404; v2 and v2.1 source incorporate it"
     },
     {
       "id": "7.1",
@@ -139,7 +139,7 @@
     },
     {
       "id": "10.5",
-      "status": "unmapped; no matching named receipt established"
+      "status": "real-coordinate disk feasibility criterion (a) and line-plus-zero-square-sum implication (c) submitted; quantum model reduction not covered"
     },
     {
       "id": "10.6",
@@ -151,11 +151,11 @@
     },
     {
       "id": "11.3",
-      "status": "(b) group-valued three-rectangle impossibility submitted; (a),(c),(d) open"
+      "status": "three-rectangle group obstruction (b) kernel certified 48491209404; remaining clauses open"
     },
     {
       "id": "11.4",
-      "status": "parity difference passed run 48489117898"
+      "status": "parity difference certified 48491209404"
     },
     {
       "id": "11.5",
@@ -179,7 +179,7 @@
     },
     {
       "id": "13.1",
-      "status": "896 cubic phase identities passed run 48489117898; finite distance, light shifts, forced kernels and alternating seed moment submitted; visibility, dual generation, exact UDA endpoints remain open"
+      "status": "finite cubic witness, distance, light cross words, forced kernels, alternating seed and coset coordinate certified 48491209404; visibility, dual generation and exact UDA open"
     },
     {
       "id": "13.3",
@@ -187,7 +187,7 @@
     },
     {
       "id": "13.4",
-      "status": "mod-eight witness endpoint submitted; exhaustive lower bound only Python checked"
+      "status": "nine-odd-coefficient mod-eight witness certified 48491209404; unique alternating subset submitted; exhaustive lower bound not formally proved"
     },
     {
       "id": "14.1",
@@ -203,7 +203,7 @@
     },
     {
       "id": "16.1",
-      "status": "pointwise fixed-questionnaire simulation submitted; infima not separate endpoints"
+      "status": "pointwise fixed questionnaire simulation kernel certified 48491209404; infimum equivalence open"
     },
     {
       "id": "16.2",
@@ -219,15 +219,15 @@
     },
     {
       "id": "17.2",
-      "status": "Wyner identity recovered from GSP successful run 47734920027; exact source closure and typed adapter submitted; reconstruction costs not covered"
+      "status": "exact finite product-generator Wyner identity adapter certified 48491209404; binary transcript counting converse submitted; attainment and arbitrary-latent equivalence open"
     },
     {
       "id": "18.1",
-      "status": "Steane finite classical access and equal multiplicity endpoints submitted; general CSS and quantum channel claims open"
+      "status": "Steane finite classical access and exact multiplicities certified 48491209404; complement and off-diagonal count endpoints submitted; general CSS and quantum recovery open"
     },
     {
       "id": "18.2",
-      "status": "unmapped; no matching named receipt established"
+      "status": "depth-zero and depth-one scope corrected in v2.1 source; universal transport remains unformalized"
     },
     {
       "id": "19.1",
@@ -239,13 +239,25 @@
     }
   ],
   "headline_results": "A-M require mapping to the numbered results; examples, definitions and subsidiary statements require review too",
-  "blocker": "Original PDF contains two identified false statements; Proposition 6.6 repair authorized; Lemma 3.3(iii) proposed erratum. Complete formalization and independent semantic review remain outstanding.",
-  "unit_scope": "19 named endpoints selected, scoped source replay only; no full typed inventory",
+  "blocker": "v2.1 corrects known source defects; corrected PDF build, full exact endpoint formalization, and independent semantic inventory review remain outstanding",
+  "unit_scope": "25 named scoped endpoints; only 19 previously certified; no full typed inventory",
   "successor": {
     "commit": "bcf310ece21a3fee222b3f944ac12823cae14ffb",
     "path": "research/nightfall/2026-12-10-branch-magic-v2/manuscript/Branch_to_Find_Magic_to_Hide_v2.pdf",
     "sha256": "91f4cc000f757aaf09ab10f0a0b6d30220d7244f9288062c525237eac9a0101b",
     "status": "author-directed revision, corrected 6.6; 3.3(iii) unchanged and false; not a reviewed frozen inventory",
-    "digestProvenance": "v2 repository README; exact Git tree imported, digest to verify in final inventory"
+    "digestProvenance": "verified SHA-256 directly from GitHub PDF bytes"
+  },
+  "latest_success": {
+    "run_id": 48491209404,
+    "commit": "229ddecaa4feaacafa8488568fc728d8781cf2b4",
+    "scope": "19 named typed endpoints, not 19 full numbered manuscript results",
+    "kernel_receipt_artifact": 16375022046,
+    "reusable_objects_artifact": 16374947192
+  },
+  "revised_source": {
+    "path": "research/nightfall/2026-12-10-branch-magic/manuscript/Branch_to_Find_Magic_to_Hide_v2.1.tex",
+    "sha256": "2b8cb6a574e6c4f1738305f7f7a9555bf264f597a873ce980adaef4ac2d651ae",
+    "status": "author-directed v2.1 source correction; no compiled PDF or independent review"
   }
 }

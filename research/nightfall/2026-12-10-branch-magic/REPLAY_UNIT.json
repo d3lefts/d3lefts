@@ -1,5 +1,5 @@
 {
-  "id": "branch-magic-application-reuse",
+  "id": "branch-magic-closure-replay",
   "directory": "research/nightfall/2026-12-10-branch-magic",
   "modules": [
     "Main"
@@ -23,10 +23,16 @@
     "BranchMagic.code_wyner_dimension",
     "BranchMagic.seed_t_witness",
     "BranchMagic.steane_access",
-    "BranchMagic.steane_equal_counts"
+    "BranchMagic.steane_equal_counts",
+    "BranchMagic.index_two_disk",
+    "BranchMagic.index_two_moment",
+    "BranchMagic.binary_recovery_bound",
+    "BranchMagic.steane_complement_access",
+    "BranchMagic.steane_off_diagonal",
+    "BranchMagic.seed_unique_alternating"
   ],
-  "statement_module": "ApplicationStatements",
-  "statement_sha256": "4ccced36835c0695cc7a88dac990112b2ac24935a4fec8cf94bfd9d7032788bd",
+  "statement_module": "ClosureStatements",
+  "statement_sha256": "f2004c773bc4c7d887fb8f43ffbddc9b1fd995c055198e12ffb7acbaf3ce4741",
   "statement_types": {
     "BranchMagic.prop66_counterexample": "BranchMagic.prop66Counterexample",
     "BranchMagic.prop66_corrected": "BranchMagic.prop66Corrected",
@@ -46,7 +52,13 @@
     "BranchMagic.code_wyner_dimension": "BranchMagic.codeWynerDimension",
     "BranchMagic.seed_t_witness": "BranchMagic.seedTWitness",
     "BranchMagic.steane_access": "BranchMagic.steaneAccess",
-    "BranchMagic.steane_equal_counts": "BranchMagic.steaneEqualCounts"
+    "BranchMagic.steane_equal_counts": "BranchMagic.steaneEqualCounts",
+    "BranchMagic.index_two_disk": "BranchMagic.indexTwoDisk",
+    "BranchMagic.index_two_moment": "BranchMagic.indexTwoMoment",
+    "BranchMagic.binary_recovery_bound": "BranchMagic.binaryRecoveryBound",
+    "BranchMagic.steane_complement_access": "BranchMagic.steaneComplementAccess",
+    "BranchMagic.steane_off_diagonal": "BranchMagic.steaneOffDiagonal",
+    "BranchMagic.seed_unique_alternating": "BranchMagic.seedUniqueAlternating"
   },
   "statement_sources": {
     "Statements": "8100121ff1f9057de15b8d3a33b0f09eb175648496a715b6b08db0659accbbbf",
@@ -69,6 +81,7 @@
     "GSPPredictive": "3af37768edfc47b80df1dd15bb3433ecd381e201baaebd3f7b7bc3d4d7fe955d",
     "GSPQuotient": "e3a3ab546aebc5bd6f83e18cfd446a2d4b5ffd5010d771927e4e63980e9d9eec",
     "GSPStatements": "dd29d89fb67687875bc38f8dae371b3eb82109885faa810aa687e49124733830",
-    "GSPStaticCode": "b046fa961e6121de0a5e3d25eee7eae060c5f6d4222c35737e5dbffaec2ad7d5"
+    "GSPStaticCode": "b046fa961e6121de0a5e3d25eee7eae060c5f6d4222c35737e5dbffaec2ad7d5",
+    "ClosureStatements": "f2004c773bc4c7d887fb8f43ffbddc9b1fd995c055198e12ffb7acbaf3ce4741"
   }
 }
