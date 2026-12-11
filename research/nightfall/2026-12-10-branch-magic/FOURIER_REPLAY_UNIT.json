@@ -1,0 +1,23 @@
+{
+  "id": "branch-magic-fourier-recovery",
+  "directory": "research/nightfall/2026-12-10-branch-magic",
+  "modules": [
+    "FourierProof"
+  ],
+  "declarations": [
+    "BranchMagic.quotient_fourier",
+    "BranchMagic.forced_pair_fourier",
+    "BranchMagic.centered_parseval"
+  ],
+  "statement_module": "FourierStatements",
+  "statement_sha256": "317c9e8287284a7e5e4676ccd02123a9ed2c9c7653e6929918fe87902eaa6c74",
+  "statement_types": {
+    "BranchMagic.quotient_fourier": "BranchMagic.quotientFourier",
+    "BranchMagic.forced_pair_fourier": "BranchMagic.forcedPairFourier",
+    "BranchMagic.centered_parseval": "BranchMagic.centeredParseval"
+  },
+  "statement_sources": {
+    "FourierStatements": "317c9e8287284a7e5e4676ccd02123a9ed2c9c7653e6929918fe87902eaa6c74",
+    "T2UniformParseval": "7795c479fa415fd0870250bdf1d832d35c009a3706c2e48655115df0cd348e90"
+  }
+}
