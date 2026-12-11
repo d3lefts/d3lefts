@@ -44,8 +44,8 @@
     "BranchMagic.seed_radius_lower",
     "BranchMagic.seed_visible_span"
   ],
-  "statement_module": "TaskStatements",
-  "statement_sha256": "e57eabf81cd67615476d2e52af893faed9f0bf70dc32f8f52b577f9ad31bf810",
+  "statement_module": "IntegratedStatements",
+  "statement_sha256": "27159dcce1b21798ebda0d9cb7251fc5acb5db33b3a3846d4649f462a6c1050c",
   "statement_types": {
     "BranchMagic.prop66_counterexample": "BranchMagic.prop66Counterexample",
     "BranchMagic.prop66_corrected": "BranchMagic.prop66Corrected",
@@ -113,6 +113,7 @@
     "TaskStatements": "e57eabf81cd67615476d2e52af893faed9f0bf70dc32f8f52b577f9ad31bf810",
     "FourierStatements": "317c9e8287284a7e5e4676ccd02123a9ed2c9c7653e6929918fe87902eaa6c74",
     "T2UniformParseval": "7795c479fa415fd0870250bdf1d832d35c009a3706c2e48655115df0cd348e90",
-    "SeedVisibilityStatements": "63ad755b9c4ea3b8edd49d356ccd4bec0659c5784ce95887d4e8b2691b497db6"
+    "SeedVisibilityStatements": "63ad755b9c4ea3b8edd49d356ccd4bec0659c5784ce95887d4e8b2691b497db6",
+    "IntegratedStatements": "27159dcce1b21798ebda0d9cb7251fc5acb5db33b3a3846d4649f462a6c1050c"
   }
 }

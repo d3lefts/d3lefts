@@ -261,9 +261,9 @@
     "status": "v2.3 source; headline scope and one-point boundary fixed; no rebuilt PDF or independent review"
   },
   "last_failed": {
-    "run_id": 48713171661,
-    "error": "SupportPhaseProof.lean:140 Pi.single dependent type inference",
-    "repair": "annotated single-coordinate map as I → F"
+    "run_id": 48714098466,
+    "error": "frozen statement model imports changed: FourierStatements, SeedVisibilityStatements, T2UniformParseval",
+    "repair": "new integrated statement root imports all three statement families and locks its SHA-256; no changes to prior propositions or source hashes"
   },
   "coverage_draft": {
     "path": "research/nightfall/2026-12-10-branch-magic/COVERAGE_DRAFT.json",

@@ -1,3 +1,4 @@
+import IntegratedStatements
 import CorrectedProof
 import ApplicationProof
 import ClosureProof

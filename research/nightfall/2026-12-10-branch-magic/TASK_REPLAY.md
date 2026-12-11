@@ -5,3 +5,5 @@
 Run 48712409224 passed every prior module plus all three new statement modules, then failed at ClosureProof line 80: missing Fintype.card_fin. Repaired explicitly. Removed unused proof imports in ClosureProof, SupportPhaseProof and TaskProof, and made Main import each proof module independently so the scheduler can execute parallel branches. No frozen statement or compiler pin changed.
 
 48713171661: ClosureProof kernel passed; SupportPhaseProof error at line 140 fixed with explicit Pi.single function type. TaskProof was not reached. Both independent lanes passed full scoped receipts: 48713182558 and 48713078019. Integrated their exact source blobs and statement hashes into Main. All 38 endpoints selected; no full typed inventory.
+
+48714098466 stopped before compilation at exact statement-source closure check. New IntegratedStatements root imports TaskStatements, FourierStatements, SeedVisibilityStatements, with exact root digest 27159dcce1b21798ebda0d9cb7251fc5acb5db33b3a3846d4649f462a6c1050c. Existing statement bytes and frozen types unchanged. This is a correct configuration repair, not bypassing the validator.
