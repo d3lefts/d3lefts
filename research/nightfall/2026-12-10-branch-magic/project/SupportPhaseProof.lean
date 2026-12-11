@@ -137,7 +137,7 @@ theorem css_support_lower : cssSupportLower := by
     have hm := hsub ha
     change N (Pi.single i b) ∈ B at hm
     have hn : N (Pi.single i b) = b := by
-      change (Pi.single i b) i - p ((Pi.single i b) i) • l = b
+      change ((Pi.single i b : I → F) i) - p ((Pi.single i b : I → F) i) • l = b
       simp [hb0]
     rwa [hn] at hm
 

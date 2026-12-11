@@ -1,5 +1,5 @@
 {
-  "id": "branch-magic-task-replay",
+  "id": "branch-magic-integrated-replay",
   "directory": "research/nightfall/2026-12-10-branch-magic",
   "modules": [
     "Main"
@@ -36,7 +36,13 @@
     "BranchMagic.smooth_task_loss",
     "BranchMagic.smooth_task_exact",
     "BranchMagic.fibre_loss_bounds",
-    "BranchMagic.signed_merge"
+    "BranchMagic.signed_merge",
+    "BranchMagic.quotient_fourier",
+    "BranchMagic.forced_pair_fourier",
+    "BranchMagic.centered_parseval",
+    "BranchMagic.seed_visibility_upper",
+    "BranchMagic.seed_radius_lower",
+    "BranchMagic.seed_visible_span"
   ],
   "statement_module": "TaskStatements",
   "statement_sha256": "e57eabf81cd67615476d2e52af893faed9f0bf70dc32f8f52b577f9ad31bf810",
@@ -72,7 +78,13 @@
     "BranchMagic.smooth_task_loss": "BranchMagic.smoothTaskLoss",
     "BranchMagic.smooth_task_exact": "BranchMagic.smoothTaskExact",
     "BranchMagic.fibre_loss_bounds": "BranchMagic.fibreLossBounds",
-    "BranchMagic.signed_merge": "BranchMagic.signedMerge"
+    "BranchMagic.signed_merge": "BranchMagic.signedMerge",
+    "BranchMagic.quotient_fourier": "BranchMagic.quotientFourier",
+    "BranchMagic.forced_pair_fourier": "BranchMagic.forcedPairFourier",
+    "BranchMagic.centered_parseval": "BranchMagic.centeredParseval",
+    "BranchMagic.seed_visibility_upper": "BranchMagic.seedVisibilityUpper",
+    "BranchMagic.seed_radius_lower": "BranchMagic.seedRadiusLower",
+    "BranchMagic.seed_visible_span": "BranchMagic.seedVisibleSpan"
   },
   "statement_sources": {
     "Statements": "8100121ff1f9057de15b8d3a33b0f09eb175648496a715b6b08db0659accbbbf",
@@ -98,6 +110,9 @@
     "GSPStaticCode": "b046fa961e6121de0a5e3d25eee7eae060c5f6d4222c35737e5dbffaec2ad7d5",
     "ClosureStatements": "f851f5805633fddc5ffebc8495c604c61ea08708a3d24daaffdbe7624134556b",
     "SupportPhaseStatements": "f1585729c97f1b9506163cdcc0aeb6e539282ced1b21ae1c325779de6b841685",
-    "TaskStatements": "e57eabf81cd67615476d2e52af893faed9f0bf70dc32f8f52b577f9ad31bf810"
+    "TaskStatements": "e57eabf81cd67615476d2e52af893faed9f0bf70dc32f8f52b577f9ad31bf810",
+    "FourierStatements": "317c9e8287284a7e5e4676ccd02123a9ed2c9c7653e6929918fe87902eaa6c74",
+    "T2UniformParseval": "7795c479fa415fd0870250bdf1d832d35c009a3706c2e48655115df0cd348e90",
+    "SeedVisibilityStatements": "63ad755b9c4ea3b8edd49d356ccd4bec0659c5784ce95887d4e8b2691b497db6"
   }
 }

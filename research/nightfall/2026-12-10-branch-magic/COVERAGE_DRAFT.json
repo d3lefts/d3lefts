@@ -17,8 +17,8 @@
     "endpoint_count": 19
   },
   "pending": {
-    "endpoint_count": 32,
-    "status": "new replay to be triggered"
+    "endpoint_count": 38,
+    "status": "integrated replay pending"
   },
   "entries": [
     {
@@ -1063,8 +1063,15 @@
       "references": [
         "thm:quotient"
       ],
-      "endpoints": [],
-      "status": "unreviewed; unmapped; no matching named receipt established"
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.quotient_fourier",
+          "statement_type": "BranchMagic.quotientFourier",
+          "status": "kernel passed 48713182558",
+          "scope": "component; physical and semantic adapters pending"
+        }
+      ],
+      "status": "unreviewed; unmapped; no matching named receipt established; quotient_fourier kernel passed 48713182558"
     },
     {
       "id": "10.5",
@@ -1140,8 +1147,15 @@
       "label": "lem:forced",
       "statement_tex": "\\begin{lemma}[Forced kernels]\\label{lem:forced}\nIf $v$ is a forced kernel of $g$, then $\\alpha_{g,\\lambda}=0$ for all $\\lambda\\in v^\\perp$ iff $\\zeta$ solves $\\{(g,v)\\}$. So a hiding $\\zeta$ solves the forced system $\\mathcal P_k$, and if the forced kernels cover, $\\zeta$ hides iff it solves $\\mathcal P_k$.\n\\end{lemma}",
       "references": [],
-      "endpoints": [],
-      "status": "unreviewed; unmapped; no matching named receipt established"
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.forced_pair_fourier",
+          "statement_type": "BranchMagic.forcedPairFourier",
+          "status": "kernel passed 48713182558",
+          "scope": "component; physical and semantic adapters pending"
+        }
+      ],
+      "status": "unreviewed; unmapped; no matching named receipt established; forced_pair_fourier kernel passed 48713182558"
     },
     {
       "id": "11.3",
@@ -1337,9 +1351,27 @@
           "statement_type": "BranchMagic.seedCubicWitness",
           "status": "kernel-checked in prior scoped receipt 48491209404",
           "scope": "component only; not a manuscript-equivalence review"
+        },
+        {
+          "declaration": "BranchMagic.seed_visibility_upper",
+          "statement_type": "BranchMagic.seedVisibilityUpper",
+          "status": "kernel passed 48713078019",
+          "scope": "component; physical and semantic adapters pending"
+        },
+        {
+          "declaration": "BranchMagic.seed_radius_lower",
+          "statement_type": "BranchMagic.seedRadiusLower",
+          "status": "kernel passed 48713078019",
+          "scope": "component; physical and semantic adapters pending"
+        },
+        {
+          "declaration": "BranchMagic.seed_visible_span",
+          "statement_type": "BranchMagic.seedVisibleSpan",
+          "status": "kernel passed 48713078019",
+          "scope": "component; physical and semantic adapters pending"
         }
       ],
-      "status": "unreviewed; finite cubic witness, distance, light cross words, forced kernels, alternating seed and coset coordinate certified 48491209404; visibility, dual generation and exact UDA open"
+      "status": "unreviewed; finite cubic witness, distance, light cross words, forced kernels, alternating seed and coset coordinate certified 48491209404; visibility, dual generation and exact UDA open; seed_visibility_upper, seed_radius_lower, seed_visible_span kernel passed 48713078019"
     },
     {
       "id": "13.2",
@@ -1602,9 +1634,15 @@
           "statement_type": "signedMerge",
           "status": "new proof source; kernel pending",
           "scope": "component only; no semantic review"
+        },
+        {
+          "declaration": "BranchMagic.centered_parseval",
+          "statement_type": "BranchMagic.centeredParseval",
+          "status": "kernel passed 48713182558",
+          "scope": "component; physical and semantic adapters pending"
         }
       ],
-      "status": "unreviewed; complex signed merge identity submitted; Fourier quotient and posterior variance proof not covered"
+      "status": "unreviewed; complex signed merge identity submitted; Fourier quotient and posterior variance proof not covered; centered_parseval kernel passed 48713182558"
     },
     {
       "id": "17.2",
@@ -1759,6 +1797,20 @@
         "cor:sync"
       ],
       "status": "separate example/remark claims require scope audit"
+    }
+  ],
+  "scoped_successes": [
+    {
+      "run": 48491209404,
+      "endpoints": 19
+    },
+    {
+      "run": 48713182558,
+      "endpoints": 3
+    },
+    {
+      "run": 48713078019,
+      "endpoints": 3
     }
   ]
 }

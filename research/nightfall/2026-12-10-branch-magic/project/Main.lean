@@ -3,6 +3,8 @@ import ApplicationProof
 import ClosureProof
 import SupportPhaseProof
 import TaskProof
+import FourierProof
+import SeedVisibilityProof
 
 namespace BranchMagic
 

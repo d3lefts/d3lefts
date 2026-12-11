@@ -135,7 +135,7 @@
     },
     {
       "id": "10.4",
-      "status": "unmapped; no matching named receipt established"
+      "status": "unmapped; no matching named receipt established; quotient_fourier kernel passed 48713182558"
     },
     {
       "id": "10.5",
@@ -147,7 +147,7 @@
     },
     {
       "id": "11.2",
-      "status": "unmapped; no matching named receipt established"
+      "status": "unmapped; no matching named receipt established; forced_pair_fourier kernel passed 48713182558"
     },
     {
       "id": "11.3",
@@ -179,7 +179,7 @@
     },
     {
       "id": "13.1",
-      "status": "finite cubic witness, distance, light cross words, forced kernels, alternating seed and coset coordinate certified 48491209404; visibility, dual generation and exact UDA open"
+      "status": "finite cubic witness, distance, light cross words, forced kernels, alternating seed and coset coordinate certified 48491209404; visibility, dual generation and exact UDA open; seed_visibility_upper, seed_radius_lower, seed_visible_span kernel passed 48713078019"
     },
     {
       "id": "13.3",
@@ -215,7 +215,7 @@
     },
     {
       "id": "17.1",
-      "status": "complex signed merge identity submitted; Fourier quotient and posterior variance proof not covered"
+      "status": "complex signed merge identity submitted; Fourier quotient and posterior variance proof not covered; centered_parseval kernel passed 48713182558"
     },
     {
       "id": "17.2",
@@ -240,7 +240,7 @@
   ],
   "headline_results": "A-M require mapping to the numbered results; examples, definitions and subsidiary statements require review too",
   "blocker": "v2.1 corrects known source defects; corrected PDF build, full exact endpoint formalization, and independent semantic inventory review remain outstanding",
-  "unit_scope": "32 named scoped endpoints, 19 passed earlier; no complete typed inventory",
+  "unit_scope": "38 named endpoints; 25 named endpoints have complete scoped receipts (19 original plus six new); ClosureProof kernel passed in failed aggregate; not 38 complete manuscript results",
   "successor": {
     "commit": "bcf310ece21a3fee222b3f944ac12823cae14ffb",
     "path": "research/nightfall/2026-12-10-branch-magic-v2/manuscript/Branch_to_Find_Magic_to_Hide_v2.pdf",
@@ -261,9 +261,9 @@
     "status": "v2.3 source; headline scope and one-point boundary fixed; no rebuilt PDF or independent review"
   },
   "last_failed": {
-    "run_id": 48711493187,
-    "error": "ClosureProof.lean:12 negation conversion; :79 subtype card simplification",
-    "repair": "explicit contradiction conversion and Fintype.card_coe rewrite"
+    "run_id": 48713171661,
+    "error": "SupportPhaseProof.lean:140 Pi.single dependent type inference",
+    "repair": "annotated single-coordinate map as I → F"
   },
   "coverage_draft": {
     "path": "research/nightfall/2026-12-10-branch-magic/COVERAGE_DRAFT.json",
