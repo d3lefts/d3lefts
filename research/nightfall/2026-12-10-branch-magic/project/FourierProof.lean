@@ -24,7 +24,12 @@ private theorem complex_char_orthog {Q : Type} [AddCommGroup Q]
       apply Finset.sum_congr rfl
       intro s _
       rw [s.map_add_eq_mul]
-    _ = _ := by rw [AddChar.sum_apply_eq_ite,hz]
+    _ = _ := by
+      rw [AddChar.sum_apply_eq_ite]
+      by_cases hab : a = b
+      · simp only [if_pos hab, if_pos (hz.mpr hab)]
+      · have hh : a+b ≠ 0 := fun h => hab (hz.mp h)
+        simp only [if_neg hh, if_neg hab]
 
 theorem quotient_fourier : quotientFourier := by
   classical
