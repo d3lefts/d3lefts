@@ -56,14 +56,15 @@ theorem sync_vanishing : syncVanishing := by
     have hi : ∀ i ∈ M, a+1 ≤ cost i := by
       intro i hi
       have hne : cost i ≠ a := fun h => hn ⟨i,hi,h⟩
+      have hle := hc i
       omega
-    have hsum : (∑ i, a + (if i ∈ M then 1 else 0)) ≤ ∑ i, cost i := by
+    have hsum : (∑ i, (a + (if i ∈ M then 1 else 0))) ≤ ∑ i, cost i := by
       apply Finset.sum_le_sum
       intro i _
       by_cases h : i ∈ M
       · simp [h,hi i h]
       · simp [h,hc i]
-    have hcard : (∑ i : I, a + (if i ∈ M then 1 else 0)) =
+    have hcard : (∑ i : I, (a + (if i ∈ M then 1 else 0))) =
         a * Fintype.card I + M.card := by
       rw [Finset.sum_add_distrib]
       have he : (Finset.univ.filter (fun i : I => i ∈ M))=M := by ext i; simp
