@@ -1,0 +1,3 @@
+# Physical Pauli and synchronized lower-bound adapters
+
+Base: successful PSD and Fourier receipt 48714922921. Three new endpoints: actual partial-trace matrix equality iff full local Fourier-Pauli expectation equality; compressed code-supported Pauli sum; synchronized product-domain lower-bound cancellation with exact finite-sum factorization and budget pigeonhole. The remaining physical coordinate restriction and support-cost identifications, symmetric-form odd-choice synchronization, and quantum transport remain separate. No full manuscript equivalence claim. Statement scope includes arbitrary complex matrix competitors; no purity restriction.

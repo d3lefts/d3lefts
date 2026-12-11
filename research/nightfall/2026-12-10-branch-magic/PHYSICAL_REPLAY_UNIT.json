@@ -1,0 +1,37 @@
+{
+  "id": "branch-magic-physical-pauli-sync",
+  "directory": "research/nightfall/2026-12-10-branch-magic",
+  "modules": [
+    "PhysicalProof"
+  ],
+  "declarations": [
+    "BranchMagic.quotient_fourier",
+    "BranchMagic.forced_pair_fourier",
+    "BranchMagic.centered_parseval",
+    "BranchMagic.psd_zero_diagonal",
+    "BranchMagic.psd_quotient",
+    "BranchMagic.psd_fourier_quotient",
+    "BranchMagic.physical_pauli_complete",
+    "BranchMagic.compressed_pauli",
+    "BranchMagic.sync_vanishing"
+  ],
+  "statement_module": "PhysicalStatements",
+  "statement_sha256": "51580a8bbe5d9453bf76ca4750f03a0411f5a81d397df531b31387b08471735e",
+  "statement_types": {
+    "BranchMagic.quotient_fourier": "BranchMagic.quotientFourier",
+    "BranchMagic.forced_pair_fourier": "BranchMagic.forcedPairFourier",
+    "BranchMagic.centered_parseval": "BranchMagic.centeredParseval",
+    "BranchMagic.psd_zero_diagonal": "BranchMagic.psdZeroDiagonal",
+    "BranchMagic.psd_quotient": "BranchMagic.psdQuotient",
+    "BranchMagic.psd_fourier_quotient": "BranchMagic.psdFourierQuotient",
+    "BranchMagic.physical_pauli_complete": "BranchMagic.physicalPauliComplete",
+    "BranchMagic.compressed_pauli": "BranchMagic.compressedPauli",
+    "BranchMagic.sync_vanishing": "BranchMagic.syncVanishing"
+  },
+  "statement_sources": {
+    "FourierStatements": "317c9e8287284a7e5e4676ccd02123a9ed2c9c7653e6929918fe87902eaa6c74",
+    "T2UniformParseval": "7795c479fa415fd0870250bdf1d832d35c009a3706c2e48655115df0cd348e90",
+    "PSDStatements": "8eafbdb746cc55e8203a79baa205d1207c120872c108c43e176217c312522aeb",
+    "PhysicalStatements": "51580a8bbe5d9453bf76ca4750f03a0411f5a81d397df531b31387b08471735e"
+  }
+}
