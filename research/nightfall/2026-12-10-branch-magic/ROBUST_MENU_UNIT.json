@@ -1,0 +1,20 @@
+{
+  "id": "branch-magic-robust-menu",
+  "directory": "research/nightfall/2026-12-10-branch-magic",
+  "modules": [
+    "RobustMenuProof"
+  ],
+  "declarations": [
+    "BranchMagic.robust_menu_separation",
+    "BranchMagic.robust_menu_decoder"
+  ],
+  "statement_module": "RobustMenuStatements",
+  "statement_sha256": "5deac1879a5db3c49097d708fd4103d6fbabf34891d5060c6c6413cda359cd3f",
+  "statement_sources": {
+    "RobustMenuStatements": "5deac1879a5db3c49097d708fd4103d6fbabf34891d5060c6c6413cda359cd3f"
+  },
+  "statement_types": {
+    "BranchMagic.robust_menu_separation": "BranchMagic.robustMenuSeparation",
+    "BranchMagic.robust_menu_decoder": "BranchMagic.robustMenuDecoder"
+  }
+}
