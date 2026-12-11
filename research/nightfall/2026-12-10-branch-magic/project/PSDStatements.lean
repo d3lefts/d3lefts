@@ -21,9 +21,9 @@ def psdQuotient : Prop :=
     (S : Set V) (q : V → Q) (A : Matrix V V ℂ),
     Function.Surjective q →
     (∀ x y, q x = q y ↔ y-x ∈ AddSubgroup.closure S) →
-    (A.PosSemidef ∧ (∀ x, A x x = 1) ∧ (∀ g ∈ S, ∀ x, A x (x+g)=1)) ↔
+    ((A.PosSemidef ∧ (∀ x, A x x = 1) ∧ (∀ g ∈ S, ∀ x, A x (x+g)=1)) ↔
     ∃ Z : Matrix Q Q ℂ, Z.PosSemidef ∧ (∀ a, Z a a = 1) ∧
-      ∀ x y, A x y = Z (q x) (q y)
+      ∀ x y, A x y = Z (q x) (q y))
 
 /-- Fourier-to-PSD quotient reduction in phase-normalized coordinates.
 The nonvanishing phase factors w are arbitrary. For each fully visible
@@ -40,11 +40,11 @@ def psdFourierQuotient : Prop :=
     (∀ x y, q x = q y ↔ y-x ∈ AddSubgroup.closure S) →
     (∀ g x, w g x ≠ 0) →
     (∀ g ∈ S, ∀ s, visible g s) →
-    (A.PosSemidef ∧ (∀ x, A x x=1) ∧
+    ((A.PosSemidef ∧ (∀ x, A x x=1) ∧
       (∀ g s, visible g s → (∑ x, s x * (w g x * (A x (x+g)-1)))=0)) ↔
     ∃ Z : Matrix Q Q ℂ, Z.PosSemidef ∧ (∀ a, Z a a=1) ∧
       (∀ x y, A x y=Z (q x) (q y)) ∧
       (∀ g s, g ∉ AddSubgroup.closure S → visible g s →
-        (∑ x, s x * (w g x * (Z (q x) (q (x+g))-1)))=0)
+        (∑ x, s x * (w g x * (Z (q x) (q (x+g))-1)))=0))
 
 end BranchMagic

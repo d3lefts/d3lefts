@@ -13,7 +13,7 @@
     "BranchMagic.psd_fourier_quotient"
   ],
   "statement_module": "PSDStatements",
-  "statement_sha256": "9c3e4b698276ef6398c3ba8ddefde5879250b59a43496462614bfbf5df359bb0",
+  "statement_sha256": "8eafbdb746cc55e8203a79baa205d1207c120872c108c43e176217c312522aeb",
   "statement_types": {
     "BranchMagic.quotient_fourier": "BranchMagic.quotientFourier",
     "BranchMagic.forced_pair_fourier": "BranchMagic.forcedPairFourier",
@@ -25,6 +25,6 @@
   "statement_sources": {
     "FourierStatements": "317c9e8287284a7e5e4676ccd02123a9ed2c9c7653e6929918fe87902eaa6c74",
     "T2UniformParseval": "7795c479fa415fd0870250bdf1d832d35c009a3706c2e48655115df0cd348e90",
-    "PSDStatements": "9c3e4b698276ef6398c3ba8ddefde5879250b59a43496462614bfbf5df359bb0"
+    "PSDStatements": "8eafbdb746cc55e8203a79baa205d1207c120872c108c43e176217c312522aeb"
   }
 }

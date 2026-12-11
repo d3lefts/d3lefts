@@ -32,7 +32,7 @@ private theorem unit_columns {V : Type} [Fintype V] [DecidableEq V]
     rw [star_sub,star_basis,star_basis,Matrix.mulVec_sub,
       Matrix.mulVec_single_one,Matrix.mulVec_single_one,
       sub_dotProduct,dotProduct_sub,dotProduct_sub]
-    simp only [single_one_dotProduct,Matrix.col,hd,hxy,hyx]
+    simp only [single_one_dotProduct,Matrix.col,Matrix.transpose_apply,hd,hxy,hyx]
     ring
   have hv := hA.dotProduct_mulVec_zero_iff.mp hquad
   dsimp only [u] at hv
@@ -56,7 +56,7 @@ private theorem generated_columns {V : Type} [AddCommGroup V]
         rw [add_assoc,neg_add_cancel,add_zero] at he
         exact he.symm }
   have hle : AddSubgroup.closure S ≤ H := by
-    apply AddSubgroup.closure_le.mpr
+    apply (AddSubgroup.closure_le H).mpr
     intro g hg x
     exact (unit_columns hA hd (hs g hg x)).symm
   intro g hg
@@ -107,6 +107,7 @@ theorem psd_fourier_quotient : psdFourierQuotient := by
         ext z
         simp
       rw [hsingle,Finset.sum_singleton] at hz
+      change w g x * (A x (x+g)-1) = 0 at hz
       exact sub_eq_zero.mp ((mul_eq_zero.mp hz).resolve_left (hw g x))
     obtain ⟨Z,hZ,hdiag,he⟩ := (psd_quotient V Q S q A hq hf).mp ⟨hA,hd,hs⟩
     refine ⟨Z,hZ,hdiag,he,?_⟩
