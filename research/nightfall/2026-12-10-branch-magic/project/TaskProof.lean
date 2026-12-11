@@ -52,8 +52,8 @@ theorem smooth_task_loss : smoothTaskLoss := by
   intro X Y inst instC n loss
   have he : SmoothLossBounds n loss = FixedLossBounds n loss := by
     ext e
-    change (∃ T decode, FiniteSmooth X n T ∧ ∀ x, loss x (decode (T x)) ≤ e) ↔
-      (∃ T decode, Continuous T ∧ ∀ x, loss x (decode (T x)) ≤ e)
+    change (∃ (T : X → Fin n → ℝ) (decode : (Fin n → ℝ) → Y), FiniteSmooth X n T ∧ ∀ x, loss x (decode (T x)) ≤ e) ↔
+      (∃ (T : X → Fin n → ℝ) (decode : (Fin n → ℝ) → Y), Continuous T ∧ ∀ x, loss x (decode (T x)) ≤ e)
     constructor
     · rintro ⟨T,d,h,hb⟩
       exact ⟨T,d,finite_smooth_continuous h,hb⟩

@@ -261,9 +261,9 @@
     "status": "v2.3 source; headline scope and one-point boundary fixed; no rebuilt PDF or independent review"
   },
   "last_failed": {
-    "run_id": 48714098466,
-    "error": "frozen statement model imports changed: FourierStatements, SeedVisibilityStatements, T2UniformParseval",
-    "repair": "new integrated statement root imports all three statement families and locks its SHA-256; no changes to prior propositions or source hashes"
+    "run_id": 48714538104,
+    "error": "TaskProof.lean 55–56 missing explicit decoder type; all other non-Main modules passed, including SupportPhaseProof and ClosureProof",
+    "repair": "typed both existential binders in proof change tactic, no statement changes"
   },
   "coverage_draft": {
     "path": "research/nightfall/2026-12-10-branch-magic/COVERAGE_DRAFT.json",

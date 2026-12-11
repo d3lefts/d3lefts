@@ -7,3 +7,5 @@ Run 48712409224 passed every prior module plus all three new statement modules, 
 48713171661: ClosureProof kernel passed; SupportPhaseProof error at line 140 fixed with explicit Pi.single function type. TaskProof was not reached. Both independent lanes passed full scoped receipts: 48713182558 and 48713078019. Integrated their exact source blobs and statement hashes into Main. All 38 endpoints selected; no full typed inventory.
 
 48714098466 stopped before compilation at exact statement-source closure check. New IntegratedStatements root imports TaskStatements, FourierStatements, SeedVisibilityStatements, with exact root digest 27159dcce1b21798ebda0d9cb7251fc5acb5db33b3a3846d4649f462a6c1050c. Existing statement bytes and frozen types unchanged. This is a correct configuration repair, not bypassing the validator.
+
+48714538104: integrated frozen root passed. ClosureProof and SupportPhaseProof now passed kernel; all other independent source modules passed. TaskProof failed only on untyped existential decoder in change. Supplied explicit transcript and decoder types. No statement change.
