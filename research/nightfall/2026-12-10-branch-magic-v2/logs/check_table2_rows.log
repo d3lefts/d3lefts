@@ -1,0 +1,13 @@
+# check_table2_rows.py -- Table 2 finite rows
+# python 3.13.18
+# exit status 0, 0.5 s
+repetition [3,1,3]     hD=2 crD=1 h_eta=3 QCl=3  K*_Cl=max(hD,QCl)=3  max(hD,h_eta)=3  PASS
+repetition [4,1,4]     hD=2 crD=1 h_eta=4 QCl=4  K*_Cl=max(hD,QCl)=4  max(hD,h_eta)=4  PASS
+even weight [3,2,2]    hD=3 crD=1 h_eta=2 QCl=2  K*_Cl=max(hD,QCl)=3  max(hD,h_eta)=3  PASS
+Hamming [7,4,3]        hD=4 crD=3 h_eta=4 QCl=4  K*_Cl=max(hD,QCl)=4  max(hD,h_eta)=4  PASS
+simplex [7,3,4]        hD=3 crD=1 h_eta=4 QCl=4  K*_Cl=max(hD,QCl)=4  max(hD,h_eta)=4  PASS
+[3,2,2]^2 = [9,4,4]    hD=3 crD=2 h_eta=4 QCl=4  K*_Cl=max(hD,QCl)=4  max(hD,h_eta)=4  PASS
+RM(1,3)                hD=4 crD=2 h_eta=5 QCl=5  K*_Cl=max(hD,QCl)=5  max(hD,h_eta)=5  PASS
+C_9 = [9,5,2]          hD=4 crD=3 h_eta=6 QCl=5  K*_Cl=max(hD,QCl)=5  max(hD,h_eta)=6  PASS
+E_1 = [7,5,1]          hD=4 crD=3 h_eta=5 QCl=4  K*_Cl=max(hD,QCl)=4  max(hD,h_eta)=5  PASS
+Table 2 finite rows: PASS
