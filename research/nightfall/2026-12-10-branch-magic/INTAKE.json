@@ -256,14 +256,21 @@
     "reusable_objects_artifact": 16374947192
   },
   "revised_source": {
-    "path": "research/nightfall/2026-12-10-branch-magic/manuscript/Branch_to_Find_Magic_to_Hide_v2.2.tex",
-    "sha256": "e7746a36d579902339e34a661624345e3b9864c7b1bb58f6af1d7f1d72e82e40",
-    "status": "v2.2 author-side source correction and proof expansion; no rebuilt PDF or independent review"
+    "path": "research/nightfall/2026-12-10-branch-magic/manuscript/Branch_to_Find_Magic_to_Hide_v2.3.tex",
+    "sha256": "bd03a7fa6aa18b7a852d232f07b85c37e6b94eb5848009475e6a1a9a294e342b",
+    "status": "v2.3 source; headline scope and one-point boundary fixed; no rebuilt PDF or independent review"
   },
   "last_failed": {
     "run_id": 48710506657,
     "commit": "db0d168c42a40076bfb784e383dbb16b8569df0e",
     "error": "ClosureStatements.lean:21:23 unknown identifier i (sum binder scope)",
     "repair": "explicitly parenthesized summand; no intended proposition change"
+  },
+  "coverage_draft": {
+    "path": "research/nightfall/2026-12-10-branch-magic/COVERAGE_DRAFT.json",
+    "source_sha256": "bd03a7fa6aa18b7a852d232f07b85c37e6b94eb5848009475e6a1a9a294e342b",
+    "numbered_results": 57,
+    "headline_results": 13,
+    "status": "author-side exact source map, not canonical inventory"
   }
 }

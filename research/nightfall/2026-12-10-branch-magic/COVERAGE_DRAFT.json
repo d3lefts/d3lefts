@@ -1,0 +1,1721 @@
+{
+  "schema": "nightfall-author-side-source-map/draft-v1",
+  "warning": "NOT canonical full typed inventory. This source map is author-side, unreviewed, incomplete. No corrected PDF built. No selection is authorized by this file. Headline references and component endpoints do not establish statement equivalence.",
+  "source": {
+    "path": "research/nightfall/2026-12-10-branch-magic/manuscript/Branch_to_Find_Magic_to_Hide_v2.3.tex",
+    "sha256": "bd03a7fa6aa18b7a852d232f07b85c37e6b94eb5848009475e6a1a9a294e342b",
+    "previous_source_commit": "6b57b5cf626567da29e360debd61e1b9c9addaea"
+  },
+  "counts": {
+    "numbered_results": 57,
+    "headlines": 13,
+    "examples": 3,
+    "other": 18
+  },
+  "last_success": {
+    "run": 48491209404,
+    "endpoint_count": 19
+  },
+  "pending": {
+    "run": 48711493187,
+    "endpoint_count": 27
+  },
+  "entries": [
+    {
+      "id": "A",
+      "kind": "main",
+      "heading": "\\begin{main}{Theorem A (Smooth readers are questionnaires; Theorem~\\ref{thm:collapse}, Proposition~\\ref{prop:width})}",
+      "source_lines": [
+        76,
+        78
+      ],
+      "statement_sha256": "177dff1c9f4e3a2c5df45abbb3577166a0e21ab7af4d685b1d6841f1ebf801e6",
+      "label": null,
+      "statement_tex": "\\begin{main}{Theorem A (Smooth readers are questionnaires; Theorem~\\ref{thm:collapse}, Proposition~\\ref{prop:width})}\n$C(X)=F(X)=\\emb(X)$, the least $m$ with $X\\hookrightarrow\\R^m$. For every $m$ the least worst-case error of smooth readers with $m$ readings equals that of questionnaires, namely $\\inf_\\Phi\\sup_y\\rad\\Phi^{-1}(y)$ over continuous $\\Phi\\colon X\\to\\R^m$. This is a Euclidean-target Urysohn width: it is at least half the Urysohn $m$-width, but unlike that width it can stay bounded away from $0$ for $\\dim X\\le m<\\emb X$.\n\\end{main}",
+      "references": [
+        "thm:collapse",
+        "prop:width"
+      ],
+      "dependencies": [
+        "4.1",
+        "4.2",
+        "4.6"
+      ],
+      "status": "unreviewed headline dependency map; no full semantic proof coverage"
+    },
+    {
+      "id": "B",
+      "kind": "main",
+      "heading": "\\begin{main}{Theorem B (One jump is enough; Theorems~\\ref{thm:dimension}, \\ref{thm:onejump}, \\ref{thm:cohom}, \\ref{thm:linearnoise})}",
+      "source_lines": [
+        80,
+        82
+      ],
+      "statement_sha256": "85ea277388fa660a3a3265b8c4ef8ecb2af2480f90f3861635f42188295b733d",
+      "label": null,
+      "statement_tex": "\\begin{main}{Theorem B (One jump is enough; Theorems~\\ref{thm:dimension}, \\ref{thm:onejump}, \\ref{thm:cohom}, \\ref{thm:linearnoise})}\n$k\\le A(X)\\le k+1$, and $A(X)\\ge q+1$ whenever $\\Hc^q(X;\\Z_2)\\ne0$ with $q\\ge1$; in particular $A(X)=k+1$ if $\\Hc^k(X;\\Z_2)\\ne0$. The upper bound $k+1$ is achieved by $k$ fixed readings and one adaptively chosen reading. On a compact polyhedron all readings can be linear and the last one comes from a fixed menu of $k+1$ linear forms. With such a menu, readings perturbed by at most $\\delta$ still give error $L_0\\delta$, and on sets containing a nondegenerate segment, for small $\\delta$ this linear order is sharp for bounded linear repertoires.\n\\end{main}",
+      "references": [
+        "thm:dimension",
+        "thm:onejump",
+        "thm:cohom",
+        "thm:linearnoise"
+      ],
+      "dependencies": [
+        "5.1",
+        "5.2",
+        "5.5",
+        "5.6",
+        "5.7",
+        "6.4",
+        "6.5",
+        "6.6"
+      ],
+      "status": "unreviewed headline dependency map; no full semantic proof coverage"
+    },
+    {
+      "id": "C",
+      "kind": "main",
+      "heading": "\\begin{main}{Theorem C (Branch once or pay double; Theorems~\\ref{thm:factor}, \\ref{thm:vkf}, \\ref{thm:frontier})}",
+      "source_lines": [
+        84,
+        86
+      ],
+      "statement_sha256": "2e0f49fa27766ac9c7b7b94cd1ff85e6a75507fc6d16cde2df75a088b5d6fba7",
+      "label": null,
+      "statement_tex": "\\begin{main}{Theorem C (Branch once or pay double; Theorems~\\ref{thm:factor}, \\ref{thm:vkf}, \\ref{thm:frontier})}\nFor $\\dim X=k\\ge1$, $A(X)\\le C(X)\\le 2k+1\\le 2A(X)+1$, and $C(X)\\le 2A(X)-1$ if $\\Hc^k(X;\\Z_2)\\ne0$. On the van Kampen--Flores complex $K_k=\\Delta^{(k)}_{2k+2}$, $A=k+1$, $C=F=2k+1$, every smooth reader with $2k$ readings errs by at least $1/\\sqrt{2(k+1)}$, and after $p$ fixed readings, $k\\le p\\le 2k$, the least final menu has exactly $2k+1-p$ options, attained by linear forms.\n\\end{main}",
+      "references": [
+        "thm:factor",
+        "thm:vkf",
+        "thm:frontier"
+      ],
+      "dependencies": [
+        "6.1",
+        "6.2",
+        "6.3"
+      ],
+      "status": "unreviewed headline dependency map; no full semantic proof coverage"
+    },
+    {
+      "id": "D",
+      "kind": "main",
+      "heading": "\\begin{main}{Theorem D (Planarity decides the price on networks; Theorem~\\ref{thm:graphs})}",
+      "source_lines": [
+        88,
+        90
+      ],
+      "statement_sha256": "4df3126202c7d680b02e52235c3d588fcaf9271dfd5db2c7d6d88ef4132c8bd5",
+      "label": null,
+      "statement_tex": "\\begin{main}{Theorem D (Planarity decides the price on networks; Theorem~\\ref{thm:graphs})}\nFor a finite graph $G$ with at least one edge that is not a disjoint union of paths and isolated vertices, $A(G)=2$, while $C(G)=3$ if $G$ is nonplanar and $C(G)=2$ otherwise.\n\\end{main}",
+      "references": [
+        "thm:graphs"
+      ],
+      "dependencies": [
+        "7.1",
+        "7.2"
+      ],
+      "status": "unreviewed headline dependency map; no full semantic proof coverage"
+    },
+    {
+      "id": "E",
+      "kind": "main",
+      "heading": "\\begin{main}{Theorem E (Approximation on the ball; Corollary~\\ref{cor:ball})}",
+      "source_lines": [
+        92,
+        94
+      ],
+      "statement_sha256": "f18bbbf00abf853c042ab9f9494e922e510277856fb418cbf7102047124931cd",
+      "label": null,
+      "statement_tex": "\\begin{main}{Theorem E (Approximation on the ball; Corollary~\\ref{cor:ball})}\nOn the Euclidean unit ball $B_m$, $m\\ge2$, every smooth reader with $m-1$ readings has worst-case error at least $1$; the optimal error is exactly $1$, the error of the constant-zero decoder. Branching readers reach every $\\varepsilon>0$ with $\\lceil\\log_2m\\rceil+1$ readings \\cite{KNU} and need $\\lceil\\log_2(m+1)\\rceil$ for any error below $1$ \\cite{Ull}.\n\\end{main}",
+      "references": [
+        "cor:ball"
+      ],
+      "dependencies": [
+        "4.7"
+      ],
+      "status": "unreviewed headline dependency map; no full semantic proof coverage"
+    },
+    {
+      "id": "F",
+      "kind": "main",
+      "heading": "\\begin{main}{Theorem F (Clifford memories; Theorem~\\ref{thm:clifford})}",
+      "source_lines": [
+        99,
+        101
+      ],
+      "statement_sha256": "196f9a381684a9bea9d6c1b79c12d2b81211f1799dac336a7ae45dbeb9108ad0",
+      "label": null,
+      "statement_tex": "\\begin{main}{Theorem F (Clifford memories; Theorem~\\ref{thm:clifford})}\n$\\KCl(C)=\\max(\\hD(C),\\QCl(C))$ for every positive-rank binary linear code.\n\\end{main}",
+      "references": [
+        "thm:clifford"
+      ],
+      "dependencies": [
+        "9.2",
+        "9.3",
+        "9.4",
+        "9.5"
+      ],
+      "status": "unreviewed headline dependency map; no full semantic proof coverage"
+    },
+    {
+      "id": "G",
+      "kind": "main",
+      "heading": "\\begin{main}{Theorem G (Reduction, windows and certificates; Theorems~\\ref{thm:quotient}, \\ref{thm:sandwich}, \\ref{thm:windows}, \\ref{thm:indextwo}, \\ref{thm:certificates}, \\ref{thm:thirdlevel})}",
+      "source_lines": [
+        103,
+        105
+      ],
+      "statement_sha256": "5570eda53b8db139aa92ec666282031bea3db59724c07a74954b785a72e0a4a3",
+      "label": null,
+      "statement_tex": "\\begin{main}{Theorem G (Reduction, windows and certificates; Theorems~\\ref{thm:quotient}, \\ref{thm:sandwich}, \\ref{thm:windows}, \\ref{thm:indextwo}, \\ref{thm:certificates}, \\ref{thm:thirdlevel})}\n$\\max(\\hD,\\QCl)\\le K^*\\le\\max(\\hD,\\heta)$. Above $\\max(\\hD,\\cR D)$ the competitors of a memory are correlation matrices on an explicit quotient code. Beyond index two, every window with trivial kernel forces the corresponding coherence for every phase. At index two the feasible correlation matrices lie in a disc, with determination decided by real-line constraints. Under cross-intersection and coverage by forced rank-one kernels, determination fails exactly when the phase solves the corresponding system of four-point equations. Solvability of that system is decided by an integer certificate for general phases, a binary certificate for Clifford phases, and a $\\Z_8$ odd-set criterion for third-level phases, which also computes their least T-count.\n\\end{main}",
+      "references": [
+        "thm:quotient",
+        "thm:sandwich",
+        "thm:windows",
+        "thm:indextwo",
+        "thm:certificates",
+        "thm:thirdlevel"
+      ],
+      "dependencies": [
+        "10.1",
+        "10.2",
+        "10.3",
+        "10.4",
+        "10.5",
+        "11.2",
+        "11.3",
+        "11.5",
+        "11.6"
+      ],
+      "status": "unreviewed headline dependency map; no full semantic proof coverage"
+    },
+    {
+      "id": "H",
+      "kind": "main",
+      "heading": "\\begin{main}{Theorem H (The covering-radius bound is not the answer; Theorems~\\ref{thm:gap9}, \\ref{thm:gapfamily})}",
+      "source_lines": [
+        107,
+        109
+      ],
+      "statement_sha256": "d20fcdd3aadf5f560f713532bcf677af0e6230e7ff1a05d01f9b2752b289afcb",
+      "label": null,
+      "statement_tex": "\\begin{main}{Theorem H (The covering-radius bound is not the answer; Theorems~\\ref{thm:gap9}, \\ref{thm:gapfamily})}\nOn a $[9,5,2]$ code, $K^*=\\KCl=5<6=\\heta$. On the codes $E_t=E\\oplus\\F_2^t$ obtained from a $[6,4,2]$ code $E$ by adding $t$ free coordinates, $K^*=\\KCl=t+3<t+4=\\heta$ for all $t\\ge1$.\n\\end{main}",
+      "references": [
+        "thm:gap9",
+        "thm:gapfamily"
+      ],
+      "dependencies": [
+        "12.1",
+        "12.2",
+        "12.3"
+      ],
+      "status": "unreviewed headline dependency map; no full semantic proof coverage"
+    },
+    {
+      "id": "I",
+      "kind": "main",
+      "heading": "\\begin{main}{Theorem I (Magic hides, and how much; Theorems~\\ref{thm:seed}, \\ref{thm:ccz}, \\ref{thm:tcount})}",
+      "source_lines": [
+        111,
+        113
+      ],
+      "statement_sha256": "220eb7a3230c771c21e27669a08137aa725b6879975f19b19f53621446e2fb74",
+      "label": null,
+      "statement_tex": "\\begin{main}{Theorem I (Magic hides, and how much; Theorems~\\ref{thm:seed}, \\ref{thm:ccz}, \\ref{thm:tcount})}\nThere is a $[22,7,5]$ code $C_{22}$ with $\\hD=4$, $\\KCl=9$ and $K^*=10$. A cubic memory written with three CCZ gates is $9$-equivalent to its dephasing across a hyperplane. Among CCZ phase polynomials, three CCZ gates are necessary. Among diagonal memories on the third level of the Clifford hierarchy, the least T-count that hides is exactly $9$, below the T-count $14$ of two CCZ gates.\n\\end{main}",
+      "references": [
+        "thm:seed",
+        "thm:ccz",
+        "thm:tcount"
+      ],
+      "dependencies": [
+        "13.1",
+        "13.3",
+        "13.4"
+      ],
+      "status": "unreviewed headline dependency map; no full semantic proof coverage"
+    },
+    {
+      "id": "J",
+      "kind": "main",
+      "heading": "\\begin{main}{Theorem J (Hiding is half of Knill--Laflamme; Proposition~\\ref{prop:kl})}",
+      "source_lines": [
+        115,
+        117
+      ],
+      "statement_sha256": "fc3cc7bd16df8f3e5a5cd2687181b687b2f61932da0477d24e89a2506b7e3edf",
+      "label": null,
+      "statement_tex": "\\begin{main}{Theorem J (Hiding is half of Knill--Laflamme; Proposition~\\ref{prop:kl})}\nAt index two, a memory hides at order $k$ exactly when its two coset components $\\ket a,\\ket b$ satisfy $\\bra aE\\ket b=0$ for every Pauli $E$ of weight at most $k$. The diagonal half $\\bra aE\\ket a=\\bra bE\\ket b$ always fails at order $\\cR D$; on $C_{22}$ it fails on a single qubit. The coset label is local while the coherence is not.\n\\end{main}",
+      "references": [
+        "prop:kl"
+      ],
+      "dependencies": [
+        "10.6"
+      ],
+      "status": "unreviewed headline dependency map; no full semantic proof coverage"
+    },
+    {
+      "id": "K",
+      "kind": "main",
+      "heading": "\\begin{main}{Theorem K (The magic price grows linearly; Theorem~\\ref{thm:sync}, Corollary~\\ref{cor:sync})}",
+      "source_lines": [
+        119,
+        121
+      ],
+      "statement_sha256": "69f3e66bb33d4e529173c9da96e7be36eabcaa7b210faf451af602c146c1edfc",
+      "label": null,
+      "statement_tex": "\\begin{main}{Theorem K (The magic price grows linearly; Theorem~\\ref{thm:sync}, Corollary~\\ref{cor:sync})}\nFor every $m\\ge1$ the synchronized code $E_m=C_{22}^{\\langle m\\rangle}$, made of $m$ copies of $C_{22}$ sharing their coset bit, is a $[22m,6m+1,5]$ code with $\\hD=4$, $\\KCl=9m$ and $K^*=10m$, the latter over \\emph{all} unimodular phases. Every order in $\\{9m,\\dots,10m\\}$ is the exact order of some memory, order $9m+j$ by a memory using at most $3j$ CCZ gates or T-count at most $9j$. So $\\mu(E_m)=m=n/22$.\n\\end{main}",
+      "references": [
+        "thm:sync",
+        "cor:sync"
+      ],
+      "dependencies": [
+        "14.1",
+        "14.2",
+        "14.3"
+      ],
+      "status": "unreviewed headline dependency map; no full semantic proof coverage"
+    },
+    {
+      "id": "L",
+      "kind": "main",
+      "heading": "\\begin{main}{Theorem L (The application decides the price; Theorems~\\ref{thm:tasks}, \\ref{thm:ladder}, Proposition~\\ref{prop:rm})}",
+      "source_lines": [
+        124,
+        126
+      ],
+      "statement_sha256": "5b23833bc50c47e78e7b895d0e85d9df40e1aea9a465133602caf612c7643f91",
+      "label": null,
+      "statement_tex": "\\begin{main}{Theorem L (The application decides the price; Theorems~\\ref{thm:tasks}, \\ref{thm:ladder}, Proposition~\\ref{prop:rm})}\nFor every classical task, smooth readers are questionnaires at every error level. For every code memory, order $\\hD$ confines competitors to the code space, order $\\max(\\hD,\\cR D)$ fixes their diagonal, and order $k\\ge\\max(\\hD,\\cR D)$ fixes all coherence inside cosets of a subcode $C_k$: the whole magic price is charged to coherence between cosets. On $\\RM(1,m)$, $m\\ge3$, the first two rungs cost $4$ and the last costs $2^{m-1}+1$.\n\\end{main}",
+      "references": [
+        "thm:tasks",
+        "thm:ladder",
+        "prop:rm"
+      ],
+      "dependencies": [
+        "16.1",
+        "16.2",
+        "16.3"
+      ],
+      "status": "unreviewed headline dependency map; no full semantic proof coverage"
+    },
+    {
+      "id": "M",
+      "kind": "main",
+      "heading": "\\begin{main}{Theorem M (One encoding transports both profiles; Theorems~\\ref{thm:transport}, \\ref{thm:encoded})}",
+      "source_lines": [
+        128,
+        130
+      ],
+      "statement_sha256": "d3c2b2a32fd0cbfb06fc4ae1297055f8cd360a33ecb6c22d3dc1094a4f55f218",
+      "label": null,
+      "statement_tex": "\\begin{main}{Theorem M (One encoding transports both profiles; Theorems~\\ref{thm:transport}, \\ref{thm:encoded})}\nLet $B\\subseteq B^\\perp=F\\subseteq\\F_2^{n_0}$ be a CSS pair with $\\dim F/B=1$, effective distance $\\deff$ and check weight $\\wmax$. Under $L$ levels of the induced encoding, for every outer task, source law and loss, $R_L(q)=R_0(\\lfloor q/\\deff^L\\rfloor)$ for adaptive and for fixed readers, and $d_k(J_L\\rho J_L^*,J_L\\sigma J_L^*)=d_{\\lfloor k/\\deff^L\\rfloor}(\\rho,\\sigma)$ for all states; if $\\wmax<2\\deff$, exact determination orders $K\\ge2$ scale by $\\deff^L$. On the Steane instance ($\\deff=3$, $\\wmax=4$) the encoded $C_{22}$ family has support, stabilizer and general orders $4\\cdot3^L$, $9\\cdot3^L$ and $10\\cdot3^L$ within the transported class of memories.\n\\end{main}",
+      "references": [
+        "thm:transport",
+        "thm:encoded"
+      ],
+      "dependencies": [
+        "18.1",
+        "18.2",
+        "19.1",
+        "19.2"
+      ],
+      "status": "unreviewed headline dependency map; no full semantic proof coverage"
+    },
+    {
+      "id": "2.1",
+      "kind": "definition",
+      "heading": "Retrieval problems and prices",
+      "source_lines": [
+        182,
+        184
+      ],
+      "statement_sha256": "8a532a70c0a0cf5edf8ac24e7e0d092c28e9da083ae513c4e61c22666794605a",
+      "label": null,
+      "statement_tex": "\\begin{definition}[Retrieval problems and prices]\nA \\emph{retrieval problem} consists of (i) a set $S$ of states and a subset $M\\subseteq S$ of memories; (ii) an \\emph{interface}: for each budget $m\\in\\{0,1,\\dots\\}$ a family $\\mathcal P_m$ of maps $T\\colon S\\to\\mathcal T$, with $\\mathcal P_m\\subseteq\\mathcal P_{m+1}$ up to padding; (iii) an \\emph{application}: a relation $\\mathcal A\\subseteq M\\times S$ containing the diagonal pairs. A scheme $T$ \\emph{serves} $\\mathcal A$ if $T(\\psi)=T(\\rho)$ implies $(\\psi,\\rho)\\in\\mathcal A$ for $\\psi\\in M$, $\\rho\\in S$. The \\emph{price} $\\pi(M,\\mathcal P,\\mathcal A)$ is the least $m$ such that some scheme in $\\mathcal P_m$ serves $\\mathcal A$.\n\\end{definition}",
+      "references": [],
+      "status": "model translation audit required"
+    },
+    {
+      "id": "2.2",
+      "kind": "definition",
+      "heading": "Instruction prices",
+      "source_lines": [
+        186,
+        188
+      ],
+      "statement_sha256": "b6488a374fda8708ecc2fd9b0307686b96d5a600a9600884bf225d731310d020",
+      "label": null,
+      "statement_tex": "\\begin{definition}[Instruction prices]\nFix a retrieval problem. (i) If an interface $\\mathcal P'$ extends $\\mathcal P$ by an extra reading instruction, the price of that instruction is $\\pi(M,\\mathcal P,\\mathcal A)-\\pi(M,\\mathcal P',\\mathcal A)\\ge0$. (ii) If a memory class $M'\\supseteq M$ is written with an extra write instruction, its price is $\\pi(M',\\mathcal P,\\mathcal A)-\\pi(M,\\mathcal P,\\mathcal A)\\ge0$. (iii) If $\\mathcal A'\\subseteq\\mathcal A$ is a finer application, the price of the refinement is $\\pi(M,\\mathcal P,\\mathcal A')-\\pi(M,\\mathcal P,\\mathcal A)\\ge0$.\n\\end{definition}",
+      "references": [],
+      "status": "model translation audit required"
+    },
+    {
+      "id": "3.1",
+      "kind": "definition",
+      "heading": "Protocols",
+      "source_lines": [
+        197,
+        199
+      ],
+      "statement_sha256": "f7797c8be2998522f3f499cedfe36609bce9aa20b627beeb705dc877993aaed8",
+      "label": null,
+      "statement_tex": "\\begin{definition}[Protocols]\nA \\emph{protocol} of length $m$ with readouts in $\\Rc$ consists of selection maps $s_1,\\dots,s_m$ defined with transcripts $T_t\\colon X\\to\\R^t$ as follows: $T_0(x)=()$, $H_{t-1}=T_{t-1}(X)$ is the set of attainable histories, $s_t\\colon H_{t-1}\\to\\Rc$, and $T_t(x)=(T_{t-1}(x),s_t(T_{t-1}(x))(x))$. The protocol is \\emph{fixed} if every $s_t$ is constant, \\emph{continuous} (or \\emph{smooth}) if every $s_t$ is continuous on $H_{t-1}\\subseteq\\R^{t-1}$, and \\emph{branching} in general. It is \\emph{exact} if $T_m$ is injective. The least lengths of exact protocols are $F_\\Rc(X)$, $C_\\Rc(X)$, $A_\\Rc(X)$; for the full class we drop the subscript.\n\\end{definition}",
+      "references": [],
+      "status": "model translation audit required"
+    },
+    {
+      "id": "3.2",
+      "kind": "definition",
+      "heading": "Errors",
+      "source_lines": [
+        203,
+        205
+      ],
+      "statement_sha256": "a50aeb4461238fa7917b6f5d9262fe57a4de5bc1604710d9560f34016daddd14",
+      "label": null,
+      "statement_tex": "\\begin{definition}[Errors]\nLet $X\\subseteq(Z,d)$. The worst-case error of a protocol with decoder $D\\colon\\R^m\\to Z$ is $\\sup_xd(x,D(T_m(x)))$; its infimum over decoders and protocols of length $m$ in the respective classes is $E^F_\\Rc(X,m)$, $E^C_\\Rc(X,m)$, $E^A_\\Rc(X,m)$. For $S\\subseteq Z$, $\\rad S=\\inf_{z\\in Z}\\sup_{s\\in S}d(z,s)\\ge\\diam S/2$.\n\\end{definition}",
+      "references": [],
+      "status": "model translation audit required"
+    },
+    {
+      "id": "3.3",
+      "kind": "lemma",
+      "heading": "Elementary properties",
+      "source_lines": [
+        209,
+        211
+      ],
+      "statement_sha256": "974c19e802aa5c13bdb436194dfc993819360954bca050fd1a8de2408c79cb31",
+      "label": "lem:basic",
+      "statement_tex": "\\begin{lemma}[Elementary properties]\\label{lem:basic}\n(i) $A_\\Rc\\le C_\\Rc\\le F_\\Rc$. (ii) Full-class costs are monotone under closed subspaces. (iii) If $f$ is the first reading of an exact branching protocol of length $a$ on $X$, then $a\\ge1+\\sup_{y\\in f(X)}A(f^{-1}(y))$. In particular the bound holds with $a=A(X)$ for an optimal protocol. (iv) $A(X)=1$ if and only if $\\emb X=1$.\n\\end{lemma}",
+      "references": [],
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.fibre_restriction",
+          "statement_type": "BranchMagic.fibreRestriction",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        },
+        {
+          "declaration": "BranchMagic.lemma33_counterexample",
+          "statement_type": "BranchMagic.lemma33Counterexample",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        }
+      ],
+      "status": "unreviewed; corrected (iii) source in v2.1; injective suffix and original counterexample certified 48491209404; continuity specialization and other clauses remain"
+    },
+    {
+      "id": "4.1",
+      "kind": "lemma",
+      "heading": "",
+      "source_lines": [
+        217,
+        219
+      ],
+      "statement_sha256": "30a586c10c842da3a2d492da852c47503da2cdc3798a09f856eec83791ae4b1a",
+      "label": "lem:totalmap",
+      "statement_tex": "\\begin{lemma}\\label{lem:totalmap}\nThe transcript of a continuous protocol is a continuous map $X\\to\\R^m$.\n\\end{lemma}",
+      "references": [],
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.smooth_transcript",
+          "statement_type": "BranchMagic.smoothTranscript",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        }
+      ],
+      "status": "unreviewed; attainable-history smooth transcript continuity kernel certified 48491209404; semantic inventory review pending"
+    },
+    {
+      "id": "4.2",
+      "kind": "theorem",
+      "heading": "Collapse of smooth adaptivity",
+      "source_lines": [
+        224,
+        227
+      ],
+      "statement_sha256": "1725c2f3273fdff79519fc60864f07663a92a60077575eff26f7ce6a073ddca3",
+      "label": "thm:collapse",
+      "statement_tex": "\\begin{theorem}[Collapse of smooth adaptivity]\\label{thm:collapse}\nLet $\\Rc\\subseteq C(X,\\R)$ be any readout class. (a) $C_\\Rc(X)\\ge\\emb X$, and $C(X)=F(X)=\\emb X$. (b) For every $m$ and $X\\subseteq(Z,d)$,\n\\[E^C_\\Rc(X,m)\\ \\ge\\ E^C(X,m)=E^F(X,m)=\\inf_{\\Phi\\in C(X,\\R^m)}\\ \\sup_{y\\in\\Phi(X)}\\ \\rad\\Phi^{-1}(y).\\]\n\\end{theorem}",
+      "references": [],
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.smooth_transcript",
+          "statement_type": "BranchMagic.smoothTranscript",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        },
+        {
+          "declaration": "BranchMagic.smooth_questionnaire",
+          "statement_type": "BranchMagic.smoothQuestionnaire",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        }
+      ],
+      "status": "unreviewed; pointwise fixed questionnaire simulation certified 48491209404; embedding and minimax width equivalence still open"
+    },
+    {
+      "id": "4.3",
+      "kind": "corollary",
+      "heading": "No sigmoid is steep enough",
+      "source_lines": [
+        234,
+        236
+      ],
+      "statement_sha256": "ed6cbfc128e1d8d0393b97adb17de79e76603b4df111fdea033b7d64a8a418de",
+      "label": null,
+      "statement_tex": "\\begin{corollary}[No sigmoid is steep enough]\nLet $\\Phi\\colon\\Theta\\times X\\to\\R$ be continuous and let $\\pi_1,\\dots,\\pi_m$ be continuous policies, for example neural networks with continuous activations, where $\\pi_t$ maps the first $t-1$ readings to a parameter $\\theta_t\\in\\Theta$. The resulting protocol satisfies every lower bound for fixed protocols in Theorem~\\ref{thm:collapse}, uniformly over all weights and all slopes of the activations.\n\\end{corollary}",
+      "references": [
+        "thm:collapse"
+      ],
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.smooth_transcript",
+          "statement_type": "BranchMagic.smoothTranscript",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        }
+      ],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "4.4",
+      "kind": "corollary",
+      "heading": "Soft attention",
+      "source_lines": [
+        241,
+        243
+      ],
+      "statement_sha256": "2012c396535805534b4bd931281db50f5f2f57cbdedf413422a4114ae1894567",
+      "label": "cor:attention",
+      "statement_tex": "\\begin{corollary}[Soft attention]\\label{cor:attention}\nLet $g_1,\\dots,g_N\\in C(X,\\R)$ be a menu. A \\emph{soft-attention} protocol reads $s_t(h)=\\sum_jw_{t,j}(h)g_j$ with $w_t$ continuous into the simplex (e.g.\\ $w_t=\\mathrm{softmax}(\\varphi_t/T)$, $T>0$); a \\emph{hard-attention} protocol reads $g_{j_t(h)}$ for an arbitrary index rule. Every soft-attention protocol is continuous, so exact recovery needs $\\emb X$ readings and $m$ readings err by at least $E^F(X,m)$, uniformly over menus, scores and temperatures. On $K_k$ (Theorem~\\ref{thm:vkf}) soft attention with $2k$ readings errs by at least $1/\\sqrt{2(k+1)}$, while hard attention over $2k+1$ linear forms is exact with $k+1$ readings.\n\\end{corollary}",
+      "references": [
+        "thm:vkf"
+      ],
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.smooth_transcript",
+          "statement_type": "BranchMagic.smoothTranscript",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        }
+      ],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "4.5",
+      "kind": "remark",
+      "heading": "Scope of the attention reading",
+      "source_lines": [
+        248,
+        250
+      ],
+      "statement_sha256": "550da5aa4088cd8dccd5f0d41a6e5270af7be0e454a89ecdc5eacfd2fd34ce19",
+      "label": null,
+      "statement_tex": "\\begin{remark}[Scope of the attention reading]\nThe corollary concerns attention that selects what to observe when readings are costly and recovery is worst-case, as in active sensing, tool calls or retrieval from an external store; a read returning a vector in $\\R^d$ counts as $d$ readings. It says nothing about a layer that blends its whole context, which reads everything, nor about average-case or randomized selection.\n\\end{remark}",
+      "references": [],
+      "status": "separate example/remark claims require scope audit"
+    },
+    {
+      "id": "4.6",
+      "kind": "proposition",
+      "heading": "Smooth error as a Euclidean Urysohn width",
+      "source_lines": [
+        252,
+        254
+      ],
+      "statement_sha256": "6c19af9cbf5e933b09d836fd2d313e9865b2a2ab6e705f822936a4d4ecae99a2",
+      "label": "prop:width",
+      "statement_tex": "\\begin{proposition}[Smooth error as a Euclidean Urysohn width]\\label{prop:width}\nFor $X\\subseteq(Z,d)$ compact, let $UW_m(X)$ be the infimum, over continuous maps $\\pi$ from $X$ to $m$-dimensional polyhedra, of $\\sup_p\\diam\\pi^{-1}(p)$ \\cite{Gro88,Gut14}. Then (a) $UW_m(X)\\le2E^C(X,m)$; (b) $UW_m(X)=0$ whenever $\\dim X\\le m$; (c) for $K_k$ and $m=2k$: $UW_{2k}(K_k)=0$ while $E^C(K_k,2k)\\ge1/\\sqrt{2(k+1)}$. So smooth readers are charged by a Euclidean target, not by dimension: for $\\dim X\\le m<\\emb X$ the polyhedral width vanishes while the Euclidean one can stay bounded below.\n\\end{proposition}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "4.7",
+      "kind": "corollary",
+      "heading": "Approximation on the ball",
+      "source_lines": [
+        259,
+        261
+      ],
+      "statement_sha256": "6fd03999d538d730da973606b1f7497175d8f07adc1ed1940520c3283a56daa2",
+      "label": "cor:ball",
+      "statement_tex": "\\begin{corollary}[Approximation on the ball]\\label{cor:ball}\nLet $B_m\\subset\\R^m$ be the closed Euclidean unit ball, $m\\ge2$. (a) Every continuous protocol of length $m-1$ has worst-case error at least $1$, so $E^C(B_m,m-1)=1$, while $m$ fixed linear readings are exact. (b) For every $\\varepsilon>0$ some branching protocol with $\\lceil\\log_2m\\rceil+1$ continuous readings has error at most $\\varepsilon$ \\cite[Thm.~1]{KNU}, and every branching protocol with error below $1$ uses at least $\\lceil\\log_2(m+1)\\rceil$ readings \\cite{Ull}.\n\\end{corollary}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "5.1",
+      "kind": "theorem",
+      "heading": "Dimension sandwich",
+      "source_lines": [
+        267,
+        269
+      ],
+      "statement_sha256": "1342331597d92e5590990baf42497c93eda6d5dcef18390f95e8e69208f5175f",
+      "label": "thm:dimension",
+      "statement_tex": "\\begin{theorem}[Dimension sandwich]\\label{thm:dimension}\nIf $\\dim X=k<\\infty$ then $k\\le A(X)\\le k+1$, and the upper bound $k+1$ is achieved by $k$ fixed readings followed by one reading chosen according to their values.\n\\end{theorem}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "5.2",
+      "kind": "theorem",
+      "heading": "One jump is enough",
+      "source_lines": [
+        274,
+        276
+      ],
+      "statement_sha256": "e6b2f64b2f17f5bd72ae98817d32c3cdf4fdabee1efa4567241156f27e73b8f5",
+      "label": "thm:onejump",
+      "statement_tex": "\\begin{theorem}[One jump is enough]\\label{thm:onejump}\nLet $K\\subset\\R^N$ be a compact polyhedron of dimension $k\\ge1$. There are a linear $L\\colon\\R^N\\to\\R^k$ and linear forms $\\ell_1,\\dots,\\ell_{k+1}$ such that for every $y\\in L(K)$ some $\\ell_i$ is injective on $K\\cap L^{-1}(y)$. Reading the coordinates of $L$ and then $\\ell_{i(y)}$, with $i(y)$ the least admissible index, recovers $K$ exactly with $k+1$ linear readings. $L$ and the $\\ell_i$ may be chosen generically, one after another.\n\\end{theorem}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "5.3",
+      "kind": "remark",
+      "heading": "A jump table",
+      "source_lines": [
+        281,
+        283
+      ],
+      "statement_sha256": "3e06d2ee3daa1d461b91a861a7f6e00da6ac7a49d9b925a9a6634a2922359f77",
+      "label": "rem:jump",
+      "statement_tex": "\\begin{remark}[A jump table]\\label{rem:jump}\nCompiled for the \\READ\\ machine, the protocol executes \\READ\\ $L_1,\\dots,$ \\READ\\ $L_k$, computes $i(y)$ by finitely many affine sign tests (each $Z_\\ell$ is a finite union of relatively open convex polyhedra), and executes entry $i(y)$ of a table \\READ\\ $\\ell_1,\\dots,$ \\READ\\ $\\ell_{k+1}$. A program without comparisons executes at least $\\emb K$ reads.\n\\end{remark}",
+      "references": [],
+      "status": "separate example/remark claims require scope audit"
+    },
+    {
+      "id": "5.4",
+      "kind": "lemma",
+      "heading": "General position",
+      "source_lines": [
+        285,
+        287
+      ],
+      "statement_sha256": "52f1d0e6ad7f4d8325a0b822819b259a942aa90a8fc83a8492858f3ee434a5f9",
+      "label": "lem:genpos",
+      "statement_tex": "\\begin{lemma}[General position]\\label{lem:genpos}\nIf $\\dim K=k$ and $N\\ge2k+1$, a generic linear $P\\colon\\R^N\\to\\R^{2k+1}$ is injective on $K$; so linear questionnaires of length $2k+1$ exist.\n\\end{lemma}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "5.5",
+      "kind": "lemma",
+      "heading": "Fibres carry cohomology",
+      "source_lines": [
+        294,
+        296
+      ],
+      "statement_sha256": "b15a3e4d1cf7b0a67b27140f9527a1daee40cae40dac8e58266432e9ed581b45",
+      "label": "lem:leray",
+      "statement_tex": "\\begin{lemma}[Fibres carry cohomology]\\label{lem:leray}\nLet $f\\colon X\\to\\R$ be continuous and $q\\ge2$. If $\\Hc^q(X)\\ne0$ then some fibre has $\\Hc^q(f^{-1}(y))\\ne0$ or $\\Hc^{q-1}(f^{-1}(y))\\ne0$.\n\\end{lemma}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "5.6",
+      "kind": "theorem",
+      "heading": "Cohomology forces a reading",
+      "source_lines": [
+        301,
+        303
+      ],
+      "statement_sha256": "dd4d8ec4fa41c8cae29872be4fcbe25c0333dc1a0ffcab81c2524fdd840353cc",
+      "label": "thm:cohom",
+      "statement_tex": "\\begin{theorem}[Cohomology forces a reading]\\label{thm:cohom}\nIf $\\Hc^q(X;\\Z_2)\\ne0$ for some $q\\ge1$, then $A(X)\\ge q+1$.\n\\end{theorem}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "5.7",
+      "kind": "corollary",
+      "heading": "",
+      "source_lines": [
+        308,
+        310
+      ],
+      "statement_sha256": "ff9164699d4197ac3ab5ab8153c901c6aa16dd36e78cbb769ef34768d65e9bce",
+      "label": "cor:manifold",
+      "statement_tex": "\\begin{corollary}\\label{cor:manifold}\nIf $\\dim X=k\\ge1$ and $\\Hc^k(X;\\Z_2)\\ne0$ then $A(X)=k+1$. In particular $A(M)=k+1$ for every closed $k$-manifold; $A(S^k)=C(S^k)=k+1$; and $A(\\Sigma)=C(\\Sigma)=3$ for every closed orientable surface.\n\\end{corollary}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "5.8",
+      "kind": "example",
+      "heading": "",
+      "source_lines": [
+        312,
+        314
+      ],
+      "statement_sha256": "6290f548af89385dddc541fe1942435ed2e028c36a1318d10cc96eecc4a7062e",
+      "label": "ex:rp2",
+      "statement_tex": "\\begin{example}\\label{ex:rp2}\nFor $\\R P^2$ and the Klein bottle, $A=3$ and $C=4$: both embed in $\\R^4$, and an embedding $M\\subset S^3$ of a closed nonorientable surface would give $\\tilde H_0(S^3\\setminus M;\\Z)\\cong\\Hc^2(M;\\Z)\\cong\\Z_2$ by Alexander duality, which is not free.\n\\end{example}",
+      "references": [],
+      "status": "separate example/remark claims require scope audit"
+    },
+    {
+      "id": "5.9",
+      "kind": "proposition",
+      "heading": "Repertoire bound",
+      "source_lines": [
+        316,
+        318
+      ],
+      "statement_sha256": "4351e8d60c9d657fdd2ae39e8e02ce0e64cd1ebc4c84a9ceda50a5460ec37334",
+      "label": "prop:repertoire",
+      "statement_tex": "\\begin{proposition}[Repertoire bound]\\label{prop:repertoire}\nIf an exact branching protocol uses readouts only from a finite set $G$, then $|G|\\ge\\emb X$. In particular $m$ fixed readings plus a final menu of $r$ functions need $m+r\\ge\\emb X$.\n\\end{proposition}",
+      "references": [],
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.repertoire_bound",
+          "statement_type": "BranchMagic.repertoireBound",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        }
+      ],
+      "status": "unreviewed; repertoire continuous injection kernel certified 48491209404; compact embedding equivalence not separate endpoint"
+    },
+    {
+      "id": "6.1",
+      "kind": "theorem",
+      "heading": "Factor-two law",
+      "source_lines": [
+        326,
+        328
+      ],
+      "statement_sha256": "db2b5f669abc629d3f38063ea6cb5ab5e2617f60510fc8ba552f40a1a1949a75",
+      "label": "thm:factor",
+      "statement_tex": "\\begin{theorem}[Factor-two law]\\label{thm:factor}\nIf $1\\le\\dim X=k<\\infty$ then $A(X)\\le C(X)=F(X)=\\emb X\\le2k+1\\le2A(X)+1$, and $C(X)\\le2A(X)-1$ when $\\Hc^k(X;\\Z_2)\\ne0$.\n\\end{theorem}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "6.2",
+      "kind": "theorem",
+      "heading": "Sharpness on van Kampen--Flores complexes",
+      "source_lines": [
+        333,
+        341
+      ],
+      "statement_sha256": "5c63817160220005649dc6e28371bd64583d501c9000d939d6958bd20714dbe1",
+      "label": "thm:vkf",
+      "statement_tex": "\\begin{theorem}[Sharpness on van Kampen--Flores complexes]\\label{thm:vkf}\nLet $K_k=\\Delta^{(k)}_{2k+2}\\subset\\R^{2k+3}$ be the $k$-skeleton of the simplex on $e_1,\\dots,e_{2k+3}$.\n\\begin{enumerate}[label=(\\alph*)]\n\\item $A(K_k)=k+1$, attained by the linear one-jump protocol of Theorem~\\ref{thm:onejump}.\n\\item $C(K_k)=F(K_k)=\\emb K_k=2k+1$, attained by fixed linear readings.\n\\item Every exact protocol with a finite repertoire uses at least $2k+1$ distinct questions, and $k$ fixed readings need a final menu of at least $k+1$ options; (a) attains both.\n\\item Every continuous protocol of length at most $2k$ has worst-case Euclidean error at least $1/\\sqrt{2(k+1)}$.\n\\end{enumerate}\n\\end{theorem}",
+      "references": [
+        "thm:onejump"
+      ],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "6.3",
+      "kind": "theorem",
+      "heading": "Prefix--menu frontier",
+      "source_lines": [
+        348,
+        350
+      ],
+      "statement_sha256": "06c3a648c6ae09b09a52bfeae968cc8f734db5fe23c66a8725812d5d41b7f05e",
+      "label": "thm:frontier",
+      "statement_tex": "\\begin{theorem}[Prefix--menu frontier]\\label{thm:frontier}\nLet $K\\subset\\R^N$ be a finite simplicial complex of dimension $k\\ge1$ and $k\\le p\\le2k$. There are a linear $B\\colon\\R^N\\to\\R^p$ and $2k-p+1$ linear forms such that every fibre $K\\cap B^{-1}(y)$ has an injective form. On $K_k$, no protocol of $p$ fixed readings and a final menu of at most $2k-p$ arbitrary continuous readouts errs by less than $1/\\sqrt{2(k+1)}$. Hence on $K_k$ the least final menu after $p$ fixed readings is exactly $2k+1-p$.\n\\end{theorem}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "6.4",
+      "kind": "theorem",
+      "heading": "Robust finite menu",
+      "source_lines": [
+        357,
+        359
+      ],
+      "statement_sha256": "ebb953cdb5cf5276606cf82236ffbfb5d0f8ca9008d3ed37ef19f8ec220e06bb",
+      "label": "thm:robust",
+      "statement_tex": "\\begin{theorem}[Robust finite menu]\\label{thm:robust}\nLet $B\\colon X\\to\\R^p$ and $g_1,\\dots,g_m\\colon X\\to\\R$ be continuous with an injective $g_i$ on every fibre of $B$. For every $\\varepsilon>0$ there is $\\delta>0$ such that the reader using $B$ and one selected $g_i$ recovers every $x$ within $\\varepsilon$ when each scalar response is perturbed adversarially by at most $\\delta$. The selector may depend on a finite partition of the noisy prefix, and responses may be rounded to a finite alphabet.\n\\end{theorem}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "6.5",
+      "kind": "theorem",
+      "heading": "Linear noise bound for exact linear menus",
+      "source_lines": [
+        364,
+        366
+      ],
+      "statement_sha256": "2e4a56f43f705cdde7c71b1678976affae6987f1e43e8f828306ae4deb53ae4d",
+      "label": "thm:linearnoise",
+      "statement_tex": "\\begin{theorem}[Linear noise bound for exact linear menus]\\label{thm:linearnoise}\nLet $K\\subset\\R^N$ be a finite union of simplices, $B$ linear and $g_1,\\dots,g_m$ linear forms with an injective option on every fibre of $B$ on $K$. There is $L_0$, depending only on these data, such that a deterministic reader using $B$ and one menu reading recovers every $x\\in K$ within Euclidean error $L_0\\delta$ under per-reading perturbation $\\delta$. For rational data a rational $L_0$ is computable by vertex enumeration.\n\\end{theorem}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "6.6",
+      "kind": "proposition",
+      "heading": "The order of the rate is sharp",
+      "source_lines": [
+        375,
+        377
+      ],
+      "statement_sha256": "e760ab907a69574c81b2400359bcc33a956826550ac37bbdc130837b49f7f9a5",
+      "label": "prop:sharp",
+      "statement_tex": "\\begin{proposition}[The order of the rate is sharp]\\label{prop:sharp}\nSuppose $K$ contains a segment of length $2\\rho_0>0$ and a finite repertoire of linear forms has Euclidean operator norms at most $M>0$. For every $\\delta\\ge0$, every deterministic adaptive protocol over this repertoire, of any length, with adversarial per-reading errors at most $\\delta$, has worst-case Euclidean error at least $\\min\\{\\delta/M,\\rho_0\\}$; in particular at least $\\delta/M$ when $0\\le\\delta\\le M\\rho_0$.\n\\end{proposition}",
+      "references": [],
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.prop66_corrected",
+          "statement_type": "BranchMagic.prop66Corrected",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        },
+        {
+          "declaration": "BranchMagic.prop66_counterexample",
+          "statement_type": "BranchMagic.prop66Counterexample",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        }
+      ],
+      "status": "unreviewed; corrected Lipschitz adaptive lower bound certified 48491209404; v2 and v2.1 source incorporate it"
+    },
+    {
+      "id": "7.1",
+      "kind": "lemma",
+      "heading": "Continuous Hanani--Tutte",
+      "source_lines": [
+        387,
+        389
+      ],
+      "statement_sha256": "2dc1fe20054f89a68d8ba8a58013afca81969d36da7cb401e39c680b128ef22b",
+      "label": "lem:ht",
+      "statement_tex": "\\begin{lemma}[Continuous Hanani--Tutte]\\label{lem:ht}\nA finite graph $G$ is planar if and only if some continuous $\\phi\\colon G\\to\\R^2$ maps every pair of independent edges to disjoint sets.\n\\end{lemma}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "7.2",
+      "kind": "theorem",
+      "heading": "Networks",
+      "source_lines": [
+        394,
+        402
+      ],
+      "statement_sha256": "9d0f8ad923999606dba6dc8d1bac8614dc2184918b04dd908d3c14277c35c056",
+      "label": "thm:graphs",
+      "statement_tex": "\\begin{theorem}[Networks]\\label{thm:graphs}\nLet $G$ be a finite graph with at least one edge that is not a disjoint union of paths and isolated vertices.\n\\begin{enumerate}[label=(\\alph*)]\n\\item $A(G)=2$, attained by one fixed linear reading and a choice between two linear readings.\n\\item $C(G)=F(G)=2$ if $G$ is planar and $3$ otherwise.\n\\item If $G$ is nonplanar and $\\delta(G)>0$ is the least distance between independent edges, every continuous two-reading protocol errs by at least $\\delta(G)/2$; after one fixed reading no single second reading is exact, whereas a menu of two is.\n\\end{enumerate}\nIf $G$ is a disjoint union of paths and isolated vertices with at least two points, $A(G)=C(G)=1$; a one-point graph has $A(G)=C(G)=0$.\n\\end{theorem}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "7.3",
+      "kind": "example",
+      "heading": "An explicit one-jump protocol on $K_5$",
+      "source_lines": [
+        407,
+        411
+      ],
+      "statement_sha256": "4ee9d41666fd7c8743463572680bd3bcc68f212f3b5d3653d69ce67d2e07263e",
+      "label": "ex:k5",
+      "statement_tex": "\\begin{example}[An explicit one-jump protocol on $K_5$]\\label{ex:k5}\nRealize $K_5$ on $e_1,\\dots,e_5\\in\\R^5$, so $\\delta(K_5)=1$. Read $s=\\sum_iix_i$. On edge $\\{i,j\\}$, $i<j$, the point with $s=y\\in(i,j)$ is $p_{ij}(y)=((j-y)e_i+(y-i)e_j)/(j-i)$. For $w_i=i^2$ the form $\\ell_w=\\sum w_ix_i$ takes the value $(i+j)y-ij$ there, and for $w_i=i^3$ the value $(i^2+ij+j^2)y-ij(i+j)$. Vertices never collide with edges because $(v-i)(v-j)\\ne0$ and $(v-i)(v-j)(v+i+j)\\ne0$. The collision sets are\n\\[Z_2=\\{\\tfrac73,\\tfrac52,3,\\tfrac72,\\tfrac{11}3\\},\\qquad Z_3=\\{\\tfrac{29}{13},\\tfrac{12}5,\\tfrac{25}9,\\tfrac{24}7,\\tfrac{25}7\\},\\]\nfrom the independent pairs $(13,25),(13,24),(14,25),(24,35),(14,35)$. Since $Z_2\\cap Z_3=\\emptyset$, reading $s$, then $\\sum i^2x_i$ if $s\\notin Z_2$ and $\\sum i^3x_i$ otherwise, is exact. Every smooth two-reading protocol errs by at least $1/2$, and by Theorem~\\ref{thm:linearnoise} the jump protocol tolerates noise at a linear rate.\n\\end{example}",
+      "references": [
+        "thm:linearnoise"
+      ],
+      "status": "separate example/remark claims require scope audit"
+    },
+    {
+      "id": "8.1",
+      "kind": "definition",
+      "heading": "Phase memories and local readers",
+      "source_lines": [
+        418,
+        420
+      ],
+      "statement_sha256": "489eac2aafb741a7b9d1beded4c008ae978d166f526563e8459f35693649f9d5",
+      "label": null,
+      "statement_tex": "\\begin{definition}[Phase memories and local readers]\nFor $\\zeta\\colon V\\to\\{|z|=1\\}$ the \\emph{phase memory} is $\\psi_\\zeta=2^{-r/2}\\sum_x\\zeta(x)\\ket{c(x)}$. Two $n$-qubit states are \\emph{$k$-equivalent} if all their marginals on at most $k$ qubits agree, equivalently if $\\tr(\\rho P)$ agree for all Pauli $P$ of weight $\\le k$. $K(\\psi)$ is the least $k$ such that $\\psi$ is the only state $k$-equivalent to $\\psi$. Put $K^*(C)=\\max_\\zeta K(\\psi_\\zeta)$, $\\KCl(C)=\\max\\{K(\\psi):\\psi\\text{ a stabilizer state with support }C\\}$, and $\\mu(C)=K^*(C)-\\KCl(C)$.\n\\end{definition}",
+      "references": [],
+      "status": "model translation audit required"
+    },
+    {
+      "id": "8.2",
+      "kind": "lemma",
+      "heading": "Compression",
+      "source_lines": [
+        424,
+        428
+      ],
+      "statement_sha256": "d95258a934074f4476bcfca922cd7e1bbe325f4c73547a44c66772b985db1aa3",
+      "label": "lem:compression",
+      "statement_tex": "\\begin{lemma}[Compression]\\label{lem:compression}\n(a) $X^aZ^u\\ket{c(x)}=(-1)^{\\lambda_u(x)}\\ket{c(x)+a}$. (b) If $a\\notin C$, $X^aZ^u$ maps the code space into its orthogonal complement; if $a=c(g)$ it acts on the code space as the twisted translation $T_{g,\\lambda_u}\\colon\\ket{c(x)}\\mapsto(-1)^{\\lambda_u(x)}\\ket{c(x+g)}$. (c) The least weight of a Pauli $X^{c(g)}Z^u$ with $\\lambda_u=\\lambda$ is the \\emph{visibility cost}\n\\[s(g,\\lambda)=\\min\\{|S|:\\supp(g)\\subseteq S,\\ \\lambda\\in\\spn\\{\\ell_j:j\\in S\\}\\},\\]\nand $\\spn\\{\\ell_j:j\\in S\\}=C(S^c)^\\perp$.\n\\end{lemma}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "8.3",
+      "kind": "definition",
+      "heading": "Visibility invariants",
+      "source_lines": [
+        439,
+        441
+      ],
+      "statement_sha256": "f8df49fef1374739649a21f497e913baa53473f7188e41536bc3243a7eabc708",
+      "label": null,
+      "statement_tex": "\\begin{definition}[Visibility invariants]\nFor $k\\ge0$ and $g\\in V$: $V_k(g)=\\{\\lambda:s(g,\\lambda)\\le k\\}$; $\\eta(g)=\\max_\\lambda s(g,\\lambda)$; $C_k=\\spn\\{g\\ne0:\\eta(g)\\le k\\}$ and $\\heta$ is the least $k$ with $C_k=V$; $D_k=\\spn\\{u\\in D:\\wt u\\le k\\}$ and $\\hD$ is the least $k$ with $D_k=D$; $\\QCl=\\max_{\\beta,h}\\min\\{s(g,\\beta(g,\\cdot)):h(g)=1\\}$ over symmetric bilinear $\\beta$ on $V$ and nonzero $h\\in V^*$.\n\\end{definition}",
+      "references": [],
+      "status": "model translation audit required"
+    },
+    {
+      "id": "8.4",
+      "kind": "lemma",
+      "heading": "Covering radius",
+      "source_lines": [
+        443,
+        445
+      ],
+      "statement_sha256": "dba86673689687fcd232bea3950793c80aae9121703f309cf23567eb450b2384",
+      "label": "lem:covering",
+      "statement_tex": "\\begin{lemma}[Covering radius]\\label{lem:covering}\n$\\eta(g)=\\wt(g)+\\cR\\bigl(D|_{\\supp(g)^c}\\bigr)$, where $D|_T$ is the projection of $D$ to $T$. In particular $\\eta(0)=\\cR D\\le\\eta(g)$ for all $g$.\n\\end{lemma}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "9.1",
+      "kind": "definition",
+      "heading": "",
+      "source_lines": [
+        453,
+        455
+      ],
+      "statement_sha256": "c0721e58b9be8bc451509647b376419d0991f0268d2d3920aa9362fdd4f880a0",
+      "label": null,
+      "statement_tex": "\\begin{definition}\nA \\emph{$\\Z_4$-quadratic form} is $Q\\colon V\\to\\Z_4$ with $Q(0)=0$ and $Q(x+y)=Q(x)+Q(y)+2\\beta(x,y)$ for a symmetric bilinear $\\beta$, its \\emph{polarization}. A \\emph{Clifford memory} has $\\zeta=\\theta i^Q$, $|\\theta|=1$.\n\\end{definition}",
+      "references": [],
+      "status": "model translation audit required"
+    },
+    {
+      "id": "9.2",
+      "kind": "lemma",
+      "heading": "",
+      "source_lines": [
+        457,
+        459
+      ],
+      "statement_sha256": "f363d766d6b7287ab0da2d98c82a87602ce8121d301a0cf075e37268e62161dd",
+      "label": "lem:z4",
+      "statement_tex": "\\begin{lemma}\\label{lem:z4}\n(a) Every symmetric $\\beta$ is the polarization of $Q(x)=\\sum_i\\beta_{ii}x_i+2\\sum_{i<j}\\beta_{ij}x_ix_j$. (b) For $\\zeta=\\theta i^Q$, $\\zeta(x)\\overline{\\zeta(x+g)}\\,\\overline{\\zeta(x+v)}\\zeta(x+g+v)=(-1)^{\\beta(g,v)}$. (c) The stabilizer states with support $C$ are exactly the Clifford memories on $C$.\n\\end{lemma}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "9.3",
+      "kind": "lemma",
+      "heading": "Stabilizers of Clifford memories",
+      "source_lines": [
+        464,
+        466
+      ],
+      "statement_sha256": "7053738dcdd7da3889141a8adae311f7ce00d77b0284a091f08887bf5f337093",
+      "label": "lem:stab",
+      "statement_tex": "\\begin{lemma}[Stabilizers of Clifford memories]\\label{lem:stab}\nFor a Clifford memory with polarization $\\beta$, $X^aZ^u$ fixes $\\psi$ up to a scalar iff $a=c(g)$ and $\\lambda_u=\\beta(g,\\cdot)$. With suitable phases these $2^n$ operators form its stabilizer group; the least weight with $X$-part $c(g)$ is $s(g,\\beta(g,\\cdot))$, and those with $X$-part $0$ are the $Z^u$, $u\\in D$.\n\\end{lemma}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "9.4",
+      "kind": "proposition",
+      "heading": "Stabilizer criterion \\cite{Wu15}",
+      "source_lines": [
+        471,
+        473
+      ],
+      "statement_sha256": "2c31ae9c8f575b07301b5de652f88cca6db1b3c187758390a229effeb251e31e",
+      "label": "prop:stabcrit",
+      "statement_tex": "\\begin{proposition}[Stabilizer criterion \\cite{Wu15}]\\label{prop:stabcrit}\nA stabilizer state with group $G$ is determined at order $k$ iff the subgroup $G_k$ generated by elements of weight $\\le k$ equals $G$.\n\\end{proposition}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "9.5",
+      "kind": "theorem",
+      "heading": "Theorem F",
+      "source_lines": [
+        478,
+        480
+      ],
+      "statement_sha256": "6d5682967d3bb65af608aa914407d998d08d4b6dc76ec06b69fe58ab90068572",
+      "label": "thm:clifford",
+      "statement_tex": "\\begin{theorem}[Theorem F]\\label{thm:clifford}\n$\\KCl(C)=\\max(\\hD,\\QCl)$. Precisely: (i) $\\psi_1$ is not determined below $\\hD$; (ii) if $(\\beta,h)$ attains $\\QCl$, Clifford memories with polarization $\\beta$ are not determined at $\\QCl-1$; (iii) every Clifford memory is determined at $\\max(\\hD,\\QCl)$.\n\\end{theorem}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "9.6",
+      "kind": "example",
+      "heading": "Small codes",
+      "source_lines": [
+        485,
+        487
+      ],
+      "statement_sha256": "b36107bd7642afc6f2cad8d12a3f258337279317d5178ec7dbf97ee91acae1bf",
+      "label": "ex:small",
+      "statement_tex": "\\begin{example}[Small codes]\\label{ex:small}\nFor the repetition code of length $n\\ge2$, $\\hD=2$ and $s(1,\\lambda)=n$ for both characters, so $\\KCl=K^*=n$, recovering the GHZ exception \\cite{WL08}. The other small rows of Table~\\ref{tab:codes} are direct computations; in each, $\\max(\\hD,\\QCl)=\\max(\\hD,\\heta)$, so $K^*=\\KCl$ by Theorem~\\ref{thm:sandwich}. Generators: $[3,2,2]$; the cyclic Hamming code with generator $1+x+x^3$; its dual simplex code; the tensor square of $[3,2,2]$.\n\\end{example}",
+      "references": [
+        "tab:codes",
+        "thm:sandwich"
+      ],
+      "status": "separate example/remark claims require scope audit"
+    },
+    {
+      "id": "10.1",
+      "kind": "lemma",
+      "heading": "Support",
+      "source_lines": [
+        490,
+        492
+      ],
+      "statement_sha256": "8c3cd1821ae5dd3ee28090a77a216e8176cfa196cb98301a650c1f8fb913f596",
+      "label": "lem:support",
+      "statement_tex": "\\begin{lemma}[Support]\\label{lem:support}\nA state $k$-equivalent to a memory is supported on $\\spn\\{\\ket z:z\\in D_k^\\perp\\}$, the code space when $k\\ge\\hD$.\n\\end{lemma}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "10.2",
+      "kind": "theorem",
+      "heading": "Quotient reduction",
+      "source_lines": [
+        497,
+        503
+      ],
+      "statement_sha256": "8f370c060a4ce0b9b08bba00ee1aa99a468685c611ff96c2a3ab9aec5408e78f",
+      "label": "thm:quotient",
+      "statement_tex": "\\begin{theorem}[Quotient reduction]\\label{thm:quotient}\nLet $k\\ge\\max(\\hD,\\cR D)$. The states $k$-equivalent to $\\psi_\\zeta$ are exactly the $\\rho_Z$ on the code space with $\\rho_Z(x,y)=2^{-r}\\zeta(x)\\overline{\\zeta(y)}Z([x],[y])$, where $[x]\\in V/C_k$ and $Z$ is a correlation matrix on $V/C_k$ (positive semidefinite, unit diagonal) subject to\n\\begin{equation}\\label{eq:quotient}\n\\sum_x(-1)^{\\lambda(x)}\\zeta(x)\\overline{\\zeta(x+g)}\\bigl(Z([x],[x+g])-1\\bigr)=0\\qquad(g\\notin C_k,\\ \\lambda\\in V_k(g)).\n\\end{equation}\nThe memory corresponds to the all-ones matrix $J$, so $\\psi_\\zeta$ is determined at order $k$ iff $J$ is the only feasible $Z$.\n\\end{theorem}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "10.3",
+      "kind": "theorem",
+      "heading": "Sandwich",
+      "source_lines": [
+        508,
+        510
+      ],
+      "statement_sha256": "c2c99d3a8467d0891fe2160831cda85d84111d9e1a915c3807b6a30fa5e3c115",
+      "label": "thm:sandwich",
+      "statement_tex": "\\begin{theorem}[Sandwich]\\label{thm:sandwich}\n$\\max(\\hD,\\QCl)\\le K^*(C)\\le\\max(\\hD,\\heta)$.\n\\end{theorem}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "10.4",
+      "kind": "theorem",
+      "heading": "Coset-window annihilation",
+      "source_lines": [
+        517,
+        529
+      ],
+      "statement_sha256": "ba85d4d4a8066ad5956c9f66ff07701675537ce6e70d272c473dbd3b7744ce70",
+      "label": "thm:windows",
+      "statement_tex": "\\begin{theorem}[Coset-window annihilation]\\label{thm:windows}\nLet $k\\ge\\max(\\hD,\\cR D)$, $g\\notin C_k$, and $S\\supseteq\\supp(g)$ a window with $|S|\\le k$. For every $x_0\\in V$ every feasible $Z$ of Theorem~\\ref{thm:quotient} satisfies\n\\begin{equation}\\label{eq:window}\n\\sum_{x\\in x_0+C(S^c)}\\zeta(x)\\overline{\\zeta(x+g)}\\bigl(Z([x],[x+g])-1\\bigr)=0.\n\\end{equation}\nIn particular:\n\\begin{enumerate}[label=(\\alph*)]\n\\item if $C(S^c)\\subseteq C_k$, then $\\bigl(Z([x_0],[x_0+g])-1\\bigr)\\sum_{x\\in x_0+C(S^c)}\\zeta(x)\\overline{\\zeta(x+g)}=0$;\n\\item \\textup{(trivial kernel)} if $C(S^c)=\\{0\\}$, then $Z([x_0],[x_0+g])=1$ for every $x_0$ and every phase $\\zeta$; consequently, if every nonzero coset of $V/C_k$ contains such a $g$, then $K^*(C)\\le k$;\n\\item \\textup{(rank-one kernel)} if $C(S^c)=\\{0,v\\}\\subseteq C_k$, then $Z([x_0],[x_0+g])=1$ unless\n\\[\\zeta(x_0)\\overline{\\zeta(x_0+g)}\\,\\overline{\\zeta(x_0+v)}\\zeta(x_0+g+v)=-1.\\]\n\\end{enumerate}\n\\end{theorem}",
+      "references": [
+        "thm:quotient"
+      ],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "10.5",
+      "kind": "theorem",
+      "heading": "Index two",
+      "source_lines": [
+        536,
+        544
+      ],
+      "statement_sha256": "e8811966f392c45f40cd703826ef6b48235b0af11751f099c3a763b9dd099ae6",
+      "label": "thm:indextwo",
+      "statement_tex": "\\begin{theorem}[Index two]\\label{thm:indextwo}\nLet $k\\ge\\max(\\hD,\\cR D)$ and let $H=C_k$ have index two, $H=\\ker h$. For $g\\notin H$, $\\lambda\\in V_k(g)$ put $\\alpha_{g,\\lambda}=2^{-r}\\sum_{x\\in H}(-1)^{\\lambda(x)}\\zeta(x)\\overline{\\zeta(x+g)}$, and $b_{g,\\lambda}=\\alpha_{g,\\lambda}$ if $\\lambda(g)=1$, $b_{g,\\lambda}=i\\alpha_{g,\\lambda}$ if $\\lambda(g)=0$.\n\\begin{enumerate}[label=(\\alph*)]\n\\item $\\psi_\\zeta$ is not determined at order $k$ iff all $b_{g,\\lambda}$ lie on one real line through $0$ other than the imaginary axis (including the case that all vanish).\n\\item $\\zeta$ \\emph{hides} (conceals) at order $k$ if all $\\alpha_{g,\\lambda}$ vanish; then $\\psi_\\zeta$ is $k$-equivalent to its dephasing $P\\psi_\\zeta P+P'\\psi_\\zeta P'$ across $H$, and indeed to every $\\psi_{\\zeta_\\theta}$, $\\zeta_\\theta=\\zeta e^{i\\theta\\one_{V\\setminus H}}$.\n\\item If $C$ is cross-intersecting at order $k$ (codewords $g,y\\notin H$ with $V_k(g)\\ne\\emptyset$ always share a coordinate), then $\\sum b_{g,\\lambda}^2=0$, and $\\psi_\\zeta$ is determined at order $k$ iff $\\zeta$ does not hide. Hence $K^*(C)\\le k$ iff no phase hides at order $k$. The hypothesis holds whenever, for every $g\\notin H$ with $V_k(g)\\ne\\emptyset$, every codeword supported in $\\supp(g)^c$ lies in $H$.\n\\item Without that hypothesis, some memory fails at order $k$ iff some memory has all visible full cross expectations $\\tr(\\psi_\\zeta T_{g,\\lambda})$, $g\\notin H$, equal to $0$.\n\\end{enumerate}\n\\end{theorem}",
+      "references": [],
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.index_two_disk",
+          "statement_type": "BranchMagic.indexTwoDisk",
+          "status": "submitted in expanded run 48711493187",
+          "scope": "component only; not a manuscript-equivalence review"
+        },
+        {
+          "declaration": "BranchMagic.index_two_moment",
+          "statement_type": "BranchMagic.indexTwoMoment",
+          "status": "submitted in expanded run 48711493187",
+          "scope": "component only; not a manuscript-equivalence review"
+        }
+      ],
+      "status": "unreviewed; real-coordinate disk feasibility criterion (a) and line-plus-zero-square-sum implication (c) submitted; quantum model reduction not covered"
+    },
+    {
+      "id": "10.6",
+      "kind": "proposition",
+      "heading": "Hiding is the off-diagonal Knill--Laflamme condition; Theorem J",
+      "source_lines": [
+        549,
+        556
+      ],
+      "statement_sha256": "09eb81e65f5a6a55b09e6503002fe5ff21c7c351508163fd3555ffc48af93c25",
+      "label": "prop:kl",
+      "statement_tex": "\\begin{proposition}[Hiding is the off-diagonal Knill--Laflamme condition; Theorem J]\\label{prop:kl}\nIn the setting of Theorem~\\ref{thm:indextwo}, let $\\ket a=\\sqrt2P\\psi_\\zeta$ and $\\ket b=\\sqrt2P'\\psi_\\zeta$ be the normalized coset components, so $\\psi_\\zeta=(\\ket a+\\ket b)/\\sqrt2$.\n\\begin{enumerate}[label=(\\alph*)]\n\\item $\\zeta$ hides at order $k$ iff $\\bra aE\\ket b=0$ for every Pauli $E$ of weight at most $k$.\n\\item For $u$ with $\\lambda_u=h$, $\\bra aZ^u\\ket a=1=-\\bra bZ^u\\ket b$, and $u$ can be chosen of weight $s(0,h)\\le\\cR D\\le k$. So $\\spn\\{\\ket a,\\ket b\\}$ never satisfies the diagonal Knill--Laflamme condition at order $k$.\n\\end{enumerate}\nOn $C_{22}$ (Theorem~\\ref{thm:seed}), $s(0,x_7)=1$: the seventh qubit alone reveals the coset, while no marginal on $9$ qubits sees the coherence of the cubic memory.\n\\end{proposition}",
+      "references": [
+        "thm:indextwo",
+        "thm:seed"
+      ],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "11.1",
+      "kind": "definition",
+      "heading": "Forced kernels, pair systems",
+      "source_lines": [
+        564,
+        569
+      ],
+      "statement_sha256": "bc75df010b4981fed4f7ea1c7854989b1a1117c98ad2209e5ef4a3a4107bfe4c",
+      "label": "eq:pair",
+      "statement_tex": "\\begin{definition}[Forced kernels, pair systems]\nIn the setting of Theorem~\\ref{thm:indextwo}, $v\\in H\\setminus\\{0\\}$ is a \\emph{forced kernel} of $g\\notin H$ if $v^\\perp\\subseteq V_k(g)$; this holds if some $S\\supseteq\\supp g$, $|S|\\le k$, has $C(S^c)=\\{0,v\\}$. The forced kernels \\emph{cover} if every visible character of every $g\\notin H$ lies in some $v^\\perp$. A \\emph{pair system} is a finite set $\\mathcal P$ of pairs $(g,v)$ with $g,v,g+v\\ne0$; $\\zeta$ \\emph{solves} $\\mathcal P$ if\n\\begin{equation}\\label{eq:pair}\n\\zeta(x)\\overline{\\zeta(x+g)}\\,\\overline{\\zeta(x+v)}\\,\\zeta(x+g+v)=-1\\qquad(x\\in V,\\ (g,v)\\in\\mathcal P).\n\\end{equation}\n\\end{definition}",
+      "references": [
+        "thm:indextwo"
+      ],
+      "status": "model translation audit required"
+    },
+    {
+      "id": "11.2",
+      "kind": "lemma",
+      "heading": "Forced kernels",
+      "source_lines": [
+        571,
+        573
+      ],
+      "statement_sha256": "6001739d5f32e7d635762ccc29b9e015cbb84512acb60177f053f4f0c9d371d0",
+      "label": "lem:forced",
+      "statement_tex": "\\begin{lemma}[Forced kernels]\\label{lem:forced}\nIf $v$ is a forced kernel of $g$, then $\\alpha_{g,\\lambda}=0$ for all $\\lambda\\in v^\\perp$ iff $\\zeta$ solves $\\{(g,v)\\}$. So a hiding $\\zeta$ solves the forced system $\\mathcal P_k$, and if the forced kernels cover, $\\zeta$ hides iff it solves $\\mathcal P_k$.\n\\end{lemma}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "11.3",
+      "kind": "theorem",
+      "heading": "Certificates",
+      "source_lines": [
+        578,
+        586
+      ],
+      "statement_sha256": "fe21ea6d5dff1ed3bdc5d244facd964ad5192daeed69c819d0db3b0ffded40be",
+      "label": "thm:certificates",
+      "statement_tex": "\\begin{theorem}[Certificates]\\label{thm:certificates}\nLet $\\mathcal P$ be a pair system on $V=\\F_2^r$ and $A_I=\\sum_{(g,v)\\in I}gv^{\\mathsf T}$ for $I\\subseteq\\mathcal P$.\n\\begin{enumerate}[label=(\\alph*)]\n\\item \\textup{General phases.} $\\mathcal P$ is solvable iff no integer vector $(y_{p,x})$ has $\\sum_{p,x}y_{p,x}(e_x-e_{x+g}-e_{x+v}+e_{x+g+v})=0$ in $\\Z^V$ and $\\sum y_{p,x}$ odd.\n\\item \\textup{Three rectangles.} If $(g_i,v_i)\\in\\mathcal P$, $i=1,2,3$, share $g_i+v_i$ and $v_1+v_2+v_3=0$, then $\\mathcal P$ is unsolvable.\n\\item \\textup{Clifford phases.} $\\mathcal P$ has a solution $\\theta i^Q$ iff no odd $I$ has $A_I$ alternating; a solution $(-1)^q$ with $q$ quadratic iff no odd $I$ has $A_I$ symmetric.\n\\item \\textup{Boolean phases of degree $\\le d$.} $\\mathcal P$ has a solution $(-1)^f$, $\\deg f\\le d$, iff no odd family of cosets $x_j+\\{0,g_j,v_j,g_j+v_j\\}$ has indicator sum in $\\RM(r-d-1,r)$.\n\\end{enumerate}\n\\end{theorem}",
+      "references": [],
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.three_rectangles",
+          "statement_type": "BranchMagic.threeRectangles",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        }
+      ],
+      "status": "unreviewed; three-rectangle group obstruction (b) kernel certified 48491209404; remaining clauses open"
+    },
+    {
+      "id": "11.4",
+      "kind": "lemma",
+      "heading": "",
+      "source_lines": [
+        594,
+        596
+      ],
+      "statement_sha256": "451287c476bbeb347a2f4d80e5ea21232417ec8b1d65ff7f757d610f7989951a",
+      "label": "lem:seconddiff",
+      "statement_tex": "\\begin{lemma}\\label{lem:seconddiff}\n$[y](x)-[y](x+g)-[y](x+v)+[y](x+g+v)=y(g)\\,y(v)\\,(4[y](x)-2)$.\n\\end{lemma}",
+      "references": [],
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.parity_difference",
+          "statement_type": "BranchMagic.parityDifference",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        }
+      ],
+      "status": "unreviewed; parity difference certified 48491209404"
+    },
+    {
+      "id": "11.5",
+      "kind": "theorem",
+      "heading": "Third-level criterion",
+      "source_lines": [
+        601,
+        608
+      ],
+      "statement_sha256": "d40fea22962834bb98b80bcf207425c21b98eee58c4864df212bf091ec91714e",
+      "label": "thm:thirdlevel",
+      "statement_tex": "\\begin{theorem}[Third-level criterion]\\label{thm:thirdlevel}\nLet $\\mathcal P$ be a pair system and $Y(g,v)=\\{y\\in V^*:y(g)=y(v)=1\\}$. Write $c_y\\equiv o_y+2e_y\\pmod4$ with $o_y,e_y\\in\\{0,1\\}$ and $O=\\{y:o_y=1\\}$. Then $\\zeta_c$ solves $\\mathcal P$ iff for every $(g,v)\\in\\mathcal P$:\n\\begin{enumerate}[label=(\\roman*)]\n\\item $|O\\cap Y(g,v)|$ is even and $\\sum_{y\\in O\\cap Y(g,v)}y=0$ in $V^*$;\n\\item $\\sum_{y\\in Y(g,v)}e_y\\equiv1+\\frac12|O\\cap Y(g,v)|\\pmod2$.\n\\end{enumerate}\nConsequently a solution with odd set $O$ exists iff (i) holds and $\\sum_{(g,v)\\in I}\\bigl(1+\\frac12|O\\cap Y(g,v)|\\bigr)$ is even for every $I\\subseteq\\mathcal P$ with $A_I$ alternating. The least T-count of a third-level solution is the least $|O|$ satisfying these conditions. For $O=\\emptyset$ this is the Clifford criterion of Theorem~\\ref{thm:certificates}(c).\n\\end{theorem}",
+      "references": [
+        "thm:certificates"
+      ],
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.third_level_pair_criterion",
+          "statement_type": "BranchMagic.thirdLevelPairCriterion",
+          "status": "submitted in expanded run 48711493187",
+          "scope": "component only; not a manuscript-equivalence review"
+        }
+      ],
+      "status": "unreviewed; general pairwise mod-eight exponent criterion submitted; odd-set system solvability, T-count minimum and character sum adapter still open"
+    },
+    {
+      "id": "11.6",
+      "kind": "corollary",
+      "heading": "Deciding index two",
+      "source_lines": [
+        613,
+        615
+      ],
+      "statement_sha256": "ba4d3f97ecb9a25e772bff7a754d7b98222b53b6717a3bd45fc09703aace5800",
+      "label": "cor:decide",
+      "statement_tex": "\\begin{corollary}[Deciding index two]\\label{cor:decide}\nUnder the hypothesis of Theorem~\\ref{thm:indextwo}(c), if the forced system $\\mathcal P_k$ is unsolvable then $K^*(C)\\le k$; if the forced kernels cover and $\\mathcal P_k$ is solvable then $K^*(C)\\ge k+1$. Solvability is decided by a Hermite normal form of the lattice spanned by the vectors $(e_x-e_{x+g}-e_{x+v}+e_{x+g+v},1)$: a solution exists iff its intersection with $\\{0\\}\\times\\Z$ lies in $2\\Z$.\n\\end{corollary}",
+      "references": [
+        "thm:indextwo"
+      ],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "11.7",
+      "kind": "remark",
+      "heading": "",
+      "source_lines": [
+        617,
+        619
+      ],
+      "statement_sha256": "1ada521f908a7cf5896de676a6d72aa66c482654bf8700fda11d15ca75b97968",
+      "label": null,
+      "statement_tex": "\\begin{remark}\nIf a visible window has $C(S^c)$ two-dimensional and inside $H$, its vanishing coherences say that four unit numbers sum to zero on each coset of $C(S^c)$ in $H$, which happens iff they split into two antipodal pairs. Enumerating pairings reduces concealment to finitely many parity problems, so it is decidable whenever all visible kernels in $H$ have dimension $\\le2$; kernels of dimension zero make it impossible (Theorem~\\ref{thm:windows}(b)).\n\\end{remark}",
+      "references": [
+        "thm:windows"
+      ],
+      "status": "separate example/remark claims require scope audit"
+    },
+    {
+      "id": "12.1",
+      "kind": "theorem",
+      "heading": "A strict gap at length nine",
+      "source_lines": [
+        622,
+        624
+      ],
+      "statement_sha256": "a91ab156f360da1814aa46635c3ca9f2cc9f9eacae7a53ac49cc8117b99a9a9a",
+      "label": "thm:gap9",
+      "statement_tex": "\\begin{theorem}[A strict gap at length nine]\\label{thm:gap9}\nLet $C_9$ be generated by $R_1=001100101$, $R_2=010101110$, $R_3=100011101$, $R_4=000100001$, $R_5=101101001$. Then $C_9$ is a $[9,5,2]$ code with $\\hD=4$, $\\cR D=3$, $\\heta=6$ and $K^*=\\KCl=\\QCl=5$.\n\\end{theorem}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "12.2",
+      "kind": "lemma",
+      "heading": "Suspension",
+      "source_lines": [
+        629,
+        638
+      ],
+      "statement_sha256": "01051609b3a74e532ec1ad8e89ec162b849743691fa94bb52b7cfedf175c7691",
+      "label": "lem:suspension",
+      "statement_tex": "\\begin{lemma}[Suspension]\\label{lem:suspension}\nLet $C'=C\\oplus\\F_2$ with encoder $(x,y)\\mapsto(c(x),y)$; primes denote its invariants.\n\\begin{enumerate}[label=(\\alph*)]\n\\item $D'=D\\times\\{0\\}$, $h_D'=\\hD$, $\\cR D'=\\cR D+1$.\n\\item $s'((g,b),(\\lambda,\\mu))=s(g,\\lambda)+[b=1\\text{ or }\\mu=1]$.\n\\item $\\eta'(g,b)=\\eta(g)+1$; if $k\\ge\\cR D$ then $C'_{k+1}=C_k\\times\\F_2$; $h_\\eta'=\\heta+1$.\n\\item If $k\\ge\\max(\\hD,\\cR D)$, $C_k$ has index two and $K^*(C)\\le k$, then $K^*(C')\\le k+1$.\n\\item If $\\min_{h(g)=1}s(g,\\beta(g,\\cdot))>k$ and $\\min_{h(g)=1}s(g,\\beta^+(g,\\cdot))>k$ for $\\beta^+=\\beta+h\\otimes h$, then $\\hat\\beta((x,y),(x',y'))=\\beta(x,x')+yh(x')+y'h(x)$ and $\\hat\\beta^+$ satisfy the same with $k+1$ on $C'$ (with $\\hat h(x,y)=h(x)$); in particular $\\QCl(C')\\ge k+2$.\n\\end{enumerate}\n\\end{lemma}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "12.3",
+      "kind": "theorem",
+      "heading": "An infinite family of strict gaps",
+      "source_lines": [
+        643,
+        645
+      ],
+      "statement_sha256": "450f91c5ae0307e8c83d14bc65973d179287b3a7039fed77bdff206275476ab6",
+      "label": "thm:gapfamily",
+      "statement_tex": "\\begin{theorem}[An infinite family of strict gaps]\\label{thm:gapfamily}\nLet $E\\subseteq\\F_2^6$ be generated by $000011$, $000101$, $011000$, $101001$, and $E_t=E\\oplus\\F_2^t$. For $t\\ge1$, $\\hD(E_t)=4$, $K^*=\\KCl=\\QCl=t+3$ and $\\heta=t+4$.\n\\end{theorem}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "13.1",
+      "kind": "theorem",
+      "heading": "Theorem I, first part",
+      "source_lines": [
+        668,
+        679
+      ],
+      "statement_sha256": "f61cc5b8549070abcbc5a79c91ed97efc7cdd897abec77c02efffe9e96540a0b",
+      "label": "thm:seed",
+      "statement_tex": "\\begin{theorem}[Theorem I, first part]\\label{thm:seed}\nLet $C_{22}\\subseteq\\F_2^{22}$ be generated by\n\\begin{align*}\nR_1&=0000000001110110001001, & R_5&=0110000000001111100111,\\\\\nR_2&=0011100001101110100011, & R_6&=0001110000000000011111,\\\\\nR_3&=1000010000111101101011, & R_7&=0000001111111111111111,\\\\\nR_4&=0110000000010011111111.\n\\end{align*}\nThen $C_{22}$ is a $[22,7,5]$ code with $\\hD=4$, $\\cR D=3$, $\\heta=10$, $\\KCl=\\QCl=9$ and $K^*=10$. The memory $\\psi_f$ with\n\\[f=x_2x_6(x_4+x_7)+x_2(x_1+x_4)(x_1+x_5)+x_3x_6(x_1+x_5+x_6)+x_1x_7+x_3x_6+x_6x_7\\]\nis $9$-equivalent to its dephasing across $H=\\{x_7=0\\}$.\n\\end{theorem}",
+      "references": [],
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.seed_distance",
+          "statement_type": "BranchMagic.seedDistance",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        },
+        {
+          "declaration": "BranchMagic.seed_light_cross",
+          "statement_type": "BranchMagic.seedLightCross",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        },
+        {
+          "declaration": "BranchMagic.seed_forced_kernels",
+          "statement_type": "BranchMagic.seedForcedKernels",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        },
+        {
+          "declaration": "BranchMagic.seed_alternating",
+          "statement_type": "BranchMagic.seedAlternating",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        },
+        {
+          "declaration": "BranchMagic.seed_coset_coordinate",
+          "statement_type": "BranchMagic.seedCosetCoordinate",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        },
+        {
+          "declaration": "BranchMagic.seed_cubic_witness",
+          "statement_type": "BranchMagic.seedCubicWitness",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        }
+      ],
+      "status": "unreviewed; finite cubic witness, distance, light cross words, forced kernels, alternating seed and coset coordinate certified 48491209404; visibility, dual generation and exact UDA open"
+    },
+    {
+      "id": "13.2",
+      "kind": "remark",
+      "heading": "What an order-8 reader sees",
+      "source_lines": [
+        700,
+        702
+      ],
+      "statement_sha256": "b81fd838c7616550c06a0299eea6003ed635db26a2b33f8ff62ecdd6df6b383e",
+      "label": null,
+      "statement_tex": "\\begin{remark}[What an order-8 reader sees]\nNo Pauli of weight $\\le8$ has $X$-part outside $H$. By Theorem~\\ref{thm:quotient}, the states $8$-equivalent to any memory on $C_{22}$ are exactly the $\\rho_Z$ with $Z=\\begin{pmatrix}1&z\\\\\\bar z&1\\end{pmatrix}$, $|z|\\le1$: an order-$8$ reader knows everything except one complex number, the coherence between the cosets of $H$. Every Clifford memory surrenders $z$ at order $9$; $\\psi_f$ keeps the whole disc of competitors at order $9$, and by Proposition~\\ref{prop:kl} its coset label is visible on qubit $7$ throughout.\n\\end{remark}",
+      "references": [
+        "thm:quotient",
+        "prop:kl"
+      ],
+      "status": "separate example/remark claims require scope audit"
+    },
+    {
+      "id": "13.3",
+      "kind": "theorem",
+      "heading": "Three CCZ gates among CCZ phase polynomials",
+      "source_lines": [
+        707,
+        709
+      ],
+      "statement_sha256": "e3d196257ea1360bec5f256d90de81e9951acd1bfe2f2513e4cbb5c597d331c3",
+      "label": "thm:ccz",
+      "statement_tex": "\\begin{theorem}[Three CCZ gates among CCZ phase polynomials]\\label{thm:ccz}\nCall $\\zeta=\\theta i^Q(-1)^{f_3}$, $f_3=\\sum_{j=1}^ma_jb_jc_j$ with $a_j,b_j,c_j\\in V^*$, a \\emph{CCZ phase polynomial} of CCZ-count $m$. On $C_{22}$ every one of CCZ-count $\\le2$ is determined at order $9$, while $\\psi_f$ has CCZ-count $3$. The cubic classes modulo degree $2$ of hiding CCZ phase polynomials form an affine space of $64$ elements, none a sum of fewer than three products of linear forms.\n\\end{theorem}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "13.4",
+      "kind": "theorem",
+      "heading": "The T-count price; Theorem I, second part",
+      "source_lines": [
+        714,
+        718
+      ],
+      "statement_sha256": "977d1169cd0c69731b31830d9ad3bf744c93ef16cc86b9a7c0264038ced9f7b9",
+      "label": "thm:tcount",
+      "statement_tex": "\\begin{theorem}[The T-count price; Theorem I, second part]\\label{thm:tcount}\nOn $C_{22}$, every third-level memory of T-count at most $8$ is determined at order $9$, and some third-level memory of T-count $9$ is not. An explicit one is $\\zeta_c$ with $c_y=1$ for\n\\[y\\in O=\\{3,17,27,31,32,39,49,85,88\\},\\qquad c_y=2\\text{ for }y\\in\\{119,122\\},\\qquad c_y=0\\text{ otherwise},\\]\nwhere $y\\in V^*$ is written as the integer $\\sum_iy(e_i)2^{i-1}$.\n\\end{theorem}",
+      "references": [],
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.seed_t_witness",
+          "statement_type": "BranchMagic.seedTWitness",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        },
+        {
+          "declaration": "BranchMagic.seed_unique_alternating",
+          "statement_type": "BranchMagic.seedUniqueAlternating",
+          "status": "submitted in expanded run 48711493187",
+          "scope": "component only; not a manuscript-equivalence review"
+        }
+      ],
+      "status": "unreviewed; nine-odd-coefficient mod-eight witness certified 48491209404; unique alternating subset submitted; exhaustive lower bound not formally proved"
+    },
+    {
+      "id": "13.5",
+      "kind": "remark",
+      "heading": "What the two counts say",
+      "source_lines": [
+        723,
+        725
+      ],
+      "statement_sha256": "4a33f7f0e6a361251dc1462adee05cb48ac811ca914d9561d1144421a4e95ac7",
+      "label": null,
+      "statement_tex": "\\begin{remark}[What the two counts say]\nA CCZ costs T-count $7$, so two CCZ gates (T-count up to $14$) never hide, while nine T gates do; and $\\psi_f$ itself is written with three CCZ gates (T-count at most $21$). The necessity in Theorem~\\ref{thm:ccz} is therefore a statement about the CCZ gate set, not about magic as measured by T-count. Both minima are certified exactly. Neither bounds circuits that apply Hadamard gates between non-Clifford gates.\n\\end{remark}",
+      "references": [
+        "thm:ccz"
+      ],
+      "status": "separate example/remark claims require scope audit"
+    },
+    {
+      "id": "14.1",
+      "kind": "lemma",
+      "heading": "Odd-choice synchronization",
+      "source_lines": [
+        730,
+        736
+      ],
+      "statement_sha256": "81449b04c30582a1087a3661a233fa7836d9bd042916863bba225f400197abc3",
+      "label": "lem:oddchoice",
+      "statement_tex": "\\begin{lemma}[Odd-choice synchronization]\\label{lem:oddchoice}\nLet $h\\in V^*$ be nonzero, $H=\\ker h$, and let $(g_a,v_a)_{a\\in I}$ be a list of odd length with $h(g_a)=1$, $v_a\\in H$, and $A=\\sum_{a\\in I}g_av_a^{\\mathsf T}$ alternating. For every $m\\ge1$ and every symmetric bilinear form $B$ on $V^m$, the number of tuples $(a_1,\\dots,a_m)\\in I^m$ with\n\\begin{equation}\\label{eq:choice}\nB\\bigl((g_{a_1},\\dots,g_{a_m}),e_iv_{a_i}\\bigr)=0\\qquad(1\\le i\\le m)\n\\end{equation}\nis odd; here $e_iv$ is $v$ placed in block $i$. In particular a simultaneous choice always exists.\n\\end{lemma}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "14.2",
+      "kind": "theorem",
+      "heading": "Synchronized amplification",
+      "source_lines": [
+        761,
+        773
+      ],
+      "statement_sha256": "2baac159b4be174313546af852bc3949c00d19e139ab34c34bf1f00f2582e929",
+      "label": "thm:sync",
+      "statement_tex": "\\begin{theorem}[Synchronized amplification]\\label{thm:sync}\nSuppose that $C$, $h$ and an integer $a\\ge2$ satisfy:\n\\begin{enumerate}[label=(\\roman*)]\n\\item every $g\\notin H$ has $\\wt(g)\\ge a$; $H$ is spanned by $g\\in H$ with $\\eta(g)\\le a-1$; and $\\hD,\\cR D\\le a-1$;\n\\item there is a list as in Lemma~\\ref{lem:oddchoice} with $\\wt(g_b)=a$, $V_a(g_b)=v_b^\\perp$ and $\\eta(g_b)=a+1$ for each $b$;\n\\item $\\zeta$ is a phase pattern on $V$ with $\\alpha_{g,\\lambda}(\\zeta)=0$ for every $g\\notin H$ and every $\\lambda$ with $s(g,\\lambda)\\le a$.\n\\end{enumerate}\nThen for every $m\\ge1$,\n\\begin{equation}\\label{eq:syncorders}\n\\KCl(C^{\\langle m\\rangle})=am,\\qquad K^*(C^{\\langle m\\rangle})=(a+1)m,\n\\end{equation}\nevery stabilizer memory on $C^{\\langle m\\rangle}$ has order exactly $am$, and for $0\\le j\\le m$ the memory with phase $\\xi_j(x)=\\zeta(x_1)\\cdots\\zeta(x_j)$ on $W_m$ has order exactly $am+j$. Competitors are arbitrary density matrices throughout.\n\\end{theorem}",
+      "references": [
+        "lem:oddchoice"
+      ],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "14.3",
+      "kind": "corollary",
+      "heading": "Theorem K: a linear unrestricted magic price",
+      "source_lines": [
+        793,
+        802
+      ],
+      "statement_sha256": "a2f025e88e65009c229e40092d38ce470921a890388932969ae52dc3aeed20f5",
+      "label": "cor:sync",
+      "statement_tex": "\\begin{corollary}[Theorem K: a linear unrestricted magic price]\\label{cor:sync}\nLet $E_m=C_{22}^{\\langle m\\rangle}$ be the synchronization of $C_{22}$ over $h=x_7$. For every $m\\ge1$, $E_m$ is a $[22m,6m+1,5]$ code with\n\\begin{equation}\\label{eq:em}\n\\begin{aligned}\n&\\hD(E_m)=4,\\qquad\\cR D(E_m)\\le3m,\\qquad\\KCl(E_m)=\\QCl(E_m)=9m,\\\\\n&K^*(E_m)=\\heta(E_m)=10m,\\qquad\\mu(E_m)=m.\n\\end{aligned}\n\\end{equation}\nThe set of exact orders of phase memories on $E_m$ is $\\{9m,9m+1,\\dots,10m\\}$; order $9m+j$ is attained by a CCZ phase polynomial of CCZ-count at most $3j$ and by a third-level memory of T-count at most $9j$.\n\\end{corollary}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "14.4",
+      "kind": "remark",
+      "heading": "Why a parity lemma",
+      "source_lines": [
+        813,
+        815
+      ],
+      "statement_sha256": "86e57fdfcd9dfd1269c6f4b25e5096cd3a66afb83396a7fc755161b7872de068",
+      "label": null,
+      "statement_tex": "\\begin{remark}[Why a parity lemma]\nFor block-diagonal polarizations the Clifford bound of Theorem~\\ref{thm:sync} follows block by block from Theorem~\\ref{thm:seed}. A general stabilizer memory on $W_m$ has a polarization with arbitrary cross-block entries, and the visible character $\\beta(g,\\cdot)$ of a cross shift then mixes the blocks. Lemma~\\ref{lem:oddchoice} shows that some choice of light cross shift is cheap for every such polarization, by showing that the number of cheap choices is odd.\n\\end{remark}",
+      "references": [
+        "thm:sync",
+        "thm:seed",
+        "lem:oddchoice"
+      ],
+      "status": "separate example/remark claims require scope audit"
+    },
+    {
+      "id": "15.1",
+      "kind": "conjecture",
+      "heading": "Cubic sufficiency",
+      "source_lines": [
+        835,
+        837
+      ],
+      "statement_sha256": "1fe21b8b45c9999b4554916044477c66a789205d71c1e6d8cf14baaa5201fa67",
+      "label": null,
+      "statement_tex": "\\begin{conjecture}[Cubic sufficiency]\nIf a pair system has a Boolean solution $(-1)^f$, it has one with $\\deg f\\le3$.\n\\end{conjecture}",
+      "references": [],
+      "status": "explicitly unproved; not a theorem endpoint"
+    },
+    {
+      "id": "15.2",
+      "kind": "question",
+      "heading": "",
+      "source_lines": [
+        839,
+        841
+      ],
+      "statement_sha256": "b95593ba384f1fe1d8498290ce8d437c27a3961dcbf00a822f9c29bb9718e1ee",
+      "label": null,
+      "statement_tex": "\\begin{question}\nDoes every pair system with a phase solution have a third-level solution? Theorem~\\ref{thm:thirdlevel} turns this into an odd-set problem. What is the least length of a code with positive magic price? What is the least T-count of a hiding memory on a code, as a function of the code?\n\\end{question}",
+      "references": [
+        "thm:thirdlevel"
+      ],
+      "status": "explicitly unproved; not a theorem endpoint"
+    },
+    {
+      "id": "16.1",
+      "kind": "theorem",
+      "heading": "",
+      "source_lines": [
+        849,
+        851
+      ],
+      "statement_sha256": "6f52d772e504791300f68f52a29133c42e54ce7205de57520455975c22f81776",
+      "label": "thm:tasks",
+      "statement_tex": "\\begin{theorem}\\label{thm:tasks}\n$C_\\tau(X)=F_\\tau(X)$, and this is the least $m$ such that $\\tau$ is constant on the fibres of some continuous $\\Phi\\colon X\\to\\R^m$; moreover $E^C_\\tau(X,m)=E^F_\\tau(X,m)$ for every $m$.\n\\end{theorem}",
+      "references": [],
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.smooth_questionnaire",
+          "statement_type": "BranchMagic.smoothQuestionnaire",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        }
+      ],
+      "status": "unreviewed; pointwise fixed questionnaire simulation kernel certified 48491209404; infimum equivalence open"
+    },
+    {
+      "id": "16.2",
+      "kind": "theorem",
+      "heading": "The application ladder",
+      "source_lines": [
+        859,
+        867
+      ],
+      "statement_sha256": "8fcd8a8dee9e5671081a54cd1e572b1f0ca15949df00042b513b610105799f43",
+      "label": "thm:ladder",
+      "statement_tex": "\\begin{theorem}[The application ladder]\\label{thm:ladder}\nLet $\\psi_\\zeta$ be a phase memory on $C$.\n\\begin{enumerate}[label=(\\alph*)]\n\\item \\textup{Containment and diagonal.} Every $k$-equivalent state lies on $\\spn\\{\\ket z:z\\in D_k^\\perp\\}$, the code space for $k\\ge\\hD$; if also $k\\ge\\cR D$ its diagonal is uniform on $C$. For each $k<\\hD$, $\\psi_1$ is $k$-equivalent to a state off the code space.\n\\item \\textup{Coherence inside cosets.} For $k\\ge\\max(\\hD,\\cR D)$ and $P_a$ the projection onto a coset $a+C_k$, every $k$-equivalent $\\rho$ has $P_a\\rho P_a=P_a\\psi_\\zeta P_a$.\n\\item \\textup{Coherence between cosets.} With $k$ as in (b), $\\psi_\\zeta$ is determined at order $k$ iff the correlation matrix of Theorem~\\ref{thm:quotient} is forced to be $J$.\n\\end{enumerate}\nHence the task of recovering the pinched state $\\sum_aP_a\\psi_\\zeta P_a$ from the memory's marginal data, for the cosets of $C_j$, costs at most $\\max(\\hD,\\cR D,j)$ for every memory. This is a task-recovery statement, not a claim of unique determination of the pinched mixed state among arbitrary density matrices. Any excess of $K^*$ over that is charged to coherence between cosets.\n\\end{theorem}",
+      "references": [
+        "thm:quotient"
+      ],
+      "endpoints": [],
+      "status": "unreviewed; task-recovery interpretation clarified in v2.2 source; full quantum determination proof still open"
+    },
+    {
+      "id": "16.3",
+      "kind": "proposition",
+      "heading": "Reed--Muller codes",
+      "source_lines": [
+        874,
+        876
+      ],
+      "statement_sha256": "1b6c8ba7dc55380a40b637334736b24ae8ee7841de660d4b1c228a53928d8381",
+      "label": "prop:rm",
+      "statement_tex": "\\begin{proposition}[Reed--Muller codes]\\label{prop:rm}\nLet $m\\ge3$ and index the coordinates of $\\RM(1,m)$ by $p\\in\\F_2^m$, with message $x=(a,b)$ encoding $p\\mapsto a\\cdot p+b$. Then $\\hD=4$, $\\cR D=2$, $\\heta=2^{m-1}+1$ and $C_k=0$ for $k\\le2^{m-1}$; $K^*=\\KCl=\\QCl=2^{m-1}+1$, and $\\psi_{(-1)^{x_1x_{m+1}}}$, $\\psi_{(-1)^{x_1x_{m+1}+x_1}}$ have the same $2^{m-1}$-body marginals although they are orthogonal; at order $4$ every competitor lies in the code space with uniform diagonal; and $\\psi_1$ is determined exactly at order $2^{m-1}$.\n\\end{proposition}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "17.1",
+      "kind": "lemma",
+      "heading": "Signed-coset gain",
+      "source_lines": [
+        886,
+        888
+      ],
+      "statement_sha256": "28242dc6a722e84f3577d56a58b13c5c572a7a4f74f75ef30374718cf9081c70",
+      "label": null,
+      "statement_tex": "\\begin{lemma}[Signed-coset gain]\nLet a transcript fix $x$ on a span $W\\subseteq V^*$, and let $f=\\sum_\\lambda b_\\lambda(-1)^{\\lambda(x)}$. On the posterior fibre, $f=\\sum_{[a]\\in V^*/W}B_{[a]}(-1)^{a(x)}$ with $B_{[a]}=\\sum_{w\\in W}b_{a+w}(-1)^{w(x)}$, its posterior variance is $\\sum_{[a]\\ne[0]}|B_{[a]}|^2$, and reading a further $a\\notin W$ lowers the expected posterior variance by exactly $|B_{[a]}|^2$.\n\\end{lemma}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "17.2",
+      "kind": "proposition",
+      "heading": "Generation on a uniform linear support",
+      "source_lines": [
+        895,
+        897
+      ],
+      "statement_sha256": "68883fd45c2f5eb575fd097dafc42ce623f85d2edadc949e9c1e98c3b475aa6a",
+      "label": "prop:wyner",
+      "statement_tex": "\\begin{proposition}[Generation on a uniform linear support]\\label{prop:wyner}\nIf $C$ has no codeword of weight one, the uniform law on $C$ has $\\CW=r$ bits; exact reconstruction costs $r$ reads, and the best success probability with $q$ reads is $2^{\\min(q,r)-r}$.\n\\end{proposition}",
+      "references": [],
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.code_wyner_dimension",
+          "statement_type": "BranchMagic.codeWynerDimension",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        },
+        {
+          "declaration": "BranchMagic.binary_recovery_bound",
+          "statement_type": "BranchMagic.binaryRecoveryBound",
+          "status": "submitted in expanded run 48711493187",
+          "scope": "component only; not a manuscript-equivalence review"
+        }
+      ],
+      "status": "unreviewed; exact finite product-generator Wyner identity adapter certified 48491209404; binary transcript counting converse submitted; attainment and arbitrary-latent equivalence open"
+    },
+    {
+      "id": "18.1",
+      "kind": "lemma",
+      "heading": "A shared all-or-nothing access structure",
+      "source_lines": [
+        907,
+        909
+      ],
+      "statement_sha256": "95a1acd2da0d5595f2b4dba99df3f45703d55d1191c011d04e1244ccb42c08fc",
+      "label": "lem:access",
+      "statement_tex": "\\begin{lemma}[A shared all-or-nothing access structure]\\label{lem:access}\nCall $S\\subseteq[n_0]$ \\emph{authorized} if it contains the support of some $a\\in F\\setminus B$. (a) Classical shares on $S$ determine the bit if $S$ is authorized and have the same law for both bits otherwise. (b) The channel $\\rho\\mapsto\\tr_{S^c}J\\rho J^*$ has a channel left inverse if $S$ is authorized and is constant otherwise, also on inputs entangled with a reference. The least authorized size is $\\deff$; for the Steane instance it is $3$, and $64$ of the $128$ subsets are authorized.\n\\end{lemma}",
+      "references": [],
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.steane_access",
+          "statement_type": "BranchMagic.steaneAccess",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        },
+        {
+          "declaration": "BranchMagic.steane_equal_counts",
+          "statement_type": "BranchMagic.steaneEqualCounts",
+          "status": "kernel-checked in prior scoped receipt 48491209404",
+          "scope": "component only; not a manuscript-equivalence review"
+        },
+        {
+          "declaration": "BranchMagic.steane_complement_access",
+          "statement_type": "BranchMagic.steaneComplementAccess",
+          "status": "submitted in expanded run 48711493187",
+          "scope": "component only; not a manuscript-equivalence review"
+        },
+        {
+          "declaration": "BranchMagic.steane_off_diagonal",
+          "statement_type": "BranchMagic.steaneOffDiagonal",
+          "status": "submitted in expanded run 48711493187",
+          "scope": "component only; not a manuscript-equivalence review"
+        }
+      ],
+      "status": "unreviewed; Steane finite classical access and exact multiplicities certified 48491209404; complement and off-diagonal count endpoints submitted; general CSS and quantum recovery open"
+    },
+    {
+      "id": "18.2",
+      "kind": "theorem",
+      "heading": "Theorem M, transport",
+      "source_lines": [
+        916,
+        924
+      ],
+      "statement_sha256": "80701a7d0b3027fb1cd457cfbe1b460b59cb3d7b08c60d2b2880313553f46779",
+      "label": "thm:transport",
+      "statement_tex": "\\begin{theorem}[Theorem M, transport]\\label{thm:transport}\nEncode each outer coordinate by $L$ levels of the CSS encoding; write $J_L$ for the quantum isometry and $d_L=\\deff^L$.\n\\begin{enumerate}[label=(\\alph*)]\n\\item $R_{\\mathrm{enc}}(q)=R_{\\mathrm{outer}}(\\lfloor q/d_L\\rfloor)$ for every source law, task, loss and budget, for adaptive and for fixed readers.\n\\item $d_k(J_L\\rho J_L^*,J_L\\sigma J_L^*)=d_{\\lfloor k/d_L\\rfloor}(\\rho,\\sigma)$ for all outer states and all $k$ (orders above $n$ read as $n$).\n\\item If the stabilizer checks of weight at most $b_L$ force a state into the image of $J_L$, then $F_k(J_L\\rho J_L^*)=J_LF_{\\lfloor k/d_L\\rfloor}(\\rho)J_L^*$ for $k\\ge b_L$, and $d_LK(\\rho)\\le K(J_L\\rho J_L^*)\\le\\max(b_L,d_LK(\\rho))$.\n\\end{enumerate}\nFor $L\\ge1$ one may take $b_L=\\wmax\\deff^{L-1}$; at $L=0$ the encoding is the identity and one may take $b_0=0$. Hence if $\\wmax<2\\deff$, $K(J_L\\rho J_L^*)=\\deff^LK(\\rho)$ whenever $K(\\rho)\\ge2$; for the Steane instance $b_L=4\\cdot3^{L-1}$ for $L\\ge1$, and $K(J_L\\rho J_L^*)=3^LK(\\rho)$ for $K(\\rho)\\ge2$.\n\\end{theorem}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; depth-zero and depth-one scope corrected in v2.1 source; universal transport remains unformalized"
+    },
+    {
+      "id": "18.3",
+      "kind": "remark",
+      "heading": "Approximate marginals",
+      "source_lines": [
+        929,
+        931
+      ],
+      "statement_sha256": "346d7dac9d81744a617d1336fca25487c1c1d34e14edeec7fb6e16cd1e4cc89e",
+      "label": null,
+      "statement_tex": "\\begin{remark}[Approximate marginals]\nPart (b) is an identity of trace distances, so it transports approximate indistinguishability as well. If a competitor $\\sigma$ has order-$k$ marginals within $\\varepsilon$ of an encoded target, $k\\ge b_L$, then each of $M$ independent checks defining the code space is violated with probability $\\le\\varepsilon$, so $\\tr((I-P)\\sigma)\\le M\\varepsilon$ for the code projector $P$, and, provided $M\\varepsilon<1$, the normalized projection of $\\sigma$ is well-defined and within $\\sqrt{M\\varepsilon}$ in trace distance. If $M\\varepsilon\\ge1$, the distance bound is vacuous and one may choose any state supported on the code space instead. This does not give a uniform modulus for unique determination on growing families.\n\\end{remark}",
+      "references": [],
+      "status": "separate example/remark claims require scope audit"
+    },
+    {
+      "id": "19.1",
+      "kind": "proposition",
+      "heading": "Support order under encoding",
+      "source_lines": [
+        940,
+        942
+      ],
+      "statement_sha256": "2967b24cb60710a0929721e7c0ef019a539024c833c3c4bfd0e3faa601103925",
+      "label": "prop:encsupport",
+      "statement_tex": "\\begin{proposition}[Support order under encoding]\\label{prop:encsupport}\nFor a CSS pair as in Section~\\ref{sec:transport} and nonzero $C$ with nonzero dual, $\\hD(C^{[1]})=\\max(h_B,\\deff\\hD(C))$. For the Steane instance, $\\hD(C^{[L]})=4\\cdot3^L$ when $\\hD(C)=4$.\n\\end{proposition}",
+      "references": [
+        "sec:transport"
+      ],
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.css_support_lower",
+          "statement_type": "BranchMagic.cssSupportLower",
+          "status": "submitted in expanded run 48711493187",
+          "scope": "component only; not a manuscript-equivalence review"
+        }
+      ],
+      "status": "unreviewed; complete author-side support-order lower-bound argument added to v2.2 source; general linear normalization endpoint submitted; physical code adapter and outer parity span proof not yet formalized"
+    },
+    {
+      "id": "19.2",
+      "kind": "theorem",
+      "heading": "The encoded family",
+      "source_lines": [
+        949,
+        951
+      ],
+      "statement_sha256": "1dd64e3eb8c32638e9cc4fee9d7afdf134b4debed07048c31054db116be4062a",
+      "label": "thm:encoded",
+      "statement_tex": "\\begin{theorem}[The encoded family]\\label{thm:encoded}\nFor every $L\\ge0$: $N_L=22\\cdot7^L$; $\\CW(C_{22}^{[L]})=11\\cdot7^L-4$ bits; the support order is $4\\cdot3^L$; $\\max_{S_L}K=9\\cdot3^L$; $\\max_{M_L}K=10\\cdot3^L$; and at order $8\\cdot3^L$ the coherence inside the two transported cosets is determined for every memory of $M_L$. Within $M_L$ the gap between general and stabilizer orders is $3^L$; it is reached with three CCZ gates or nine T gates on the outer register, and not with two CCZ gates or eight T gates in the respective phase-polynomial classes.\n\\end{theorem}",
+      "references": [],
+      "endpoints": [],
+      "status": "unreviewed; unmapped; no matching named receipt established"
+    },
+    {
+      "id": "19.3",
+      "kind": "remark",
+      "heading": "Scope",
+      "source_lines": [
+        982,
+        984
+      ],
+      "statement_sha256": "09f73d2b5b2fe74508c14c4dde3f77652c981bcf546618404b47d4884142029e",
+      "label": null,
+      "statement_tex": "\\begin{remark}[Scope]\nFor $L\\ge1$, $M_L$ is a proper subclass of the phase memories on $C_{22}^{[L]}$: phases varying on mask fibres violate the inner checks. The magic price $\\mu(C_{22}^{[L]})$ of Section~\\ref{sec:codes} is not computed here, and the scaling of the gap is a corollary of Theorem~\\ref{thm:transport}, not evidence on the unrestricted price of these supports. The unrestricted magic price is instead amplified by synchronization (Corollary~\\ref{cor:sync}). Mere repetition of coordinates would not give the $3^L$ scaling, since a repeated coordinate still reveals a character on one site.\n\\end{remark}",
+      "references": [
+        "sec:codes",
+        "thm:transport",
+        "cor:sync"
+      ],
+      "status": "separate example/remark claims require scope audit"
+    }
+  ]
+}
