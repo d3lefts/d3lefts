@@ -1,5 +1,5 @@
 {
-  "id": "branch-magic-integrated-replay",
+  "id": "branch-magic-integrated-psd-robust-replay",
   "directory": "research/nightfall/2026-12-10-branch-magic",
   "modules": [
     "Main"
@@ -42,10 +42,15 @@
     "BranchMagic.centered_parseval",
     "BranchMagic.seed_visibility_upper",
     "BranchMagic.seed_radius_lower",
-    "BranchMagic.seed_visible_span"
+    "BranchMagic.seed_visible_span",
+    "BranchMagic.psd_zero_diagonal",
+    "BranchMagic.psd_quotient",
+    "BranchMagic.psd_fourier_quotient",
+    "BranchMagic.robust_menu_separation",
+    "BranchMagic.robust_menu_decoder"
   ],
   "statement_module": "IntegratedStatements",
-  "statement_sha256": "27159dcce1b21798ebda0d9cb7251fc5acb5db33b3a3846d4649f462a6c1050c",
+  "statement_sha256": "12f39eb8ab8fabb76899c3f2442a71be62d7f6889607eb3e8f3a74e73fcdde3a",
   "statement_types": {
     "BranchMagic.prop66_counterexample": "BranchMagic.prop66Counterexample",
     "BranchMagic.prop66_corrected": "BranchMagic.prop66Corrected",
@@ -84,7 +89,12 @@
     "BranchMagic.centered_parseval": "BranchMagic.centeredParseval",
     "BranchMagic.seed_visibility_upper": "BranchMagic.seedVisibilityUpper",
     "BranchMagic.seed_radius_lower": "BranchMagic.seedRadiusLower",
-    "BranchMagic.seed_visible_span": "BranchMagic.seedVisibleSpan"
+    "BranchMagic.seed_visible_span": "BranchMagic.seedVisibleSpan",
+    "BranchMagic.psd_zero_diagonal": "BranchMagic.psdZeroDiagonal",
+    "BranchMagic.psd_quotient": "BranchMagic.psdQuotient",
+    "BranchMagic.psd_fourier_quotient": "BranchMagic.psdFourierQuotient",
+    "BranchMagic.robust_menu_separation": "BranchMagic.robustMenuSeparation",
+    "BranchMagic.robust_menu_decoder": "BranchMagic.robustMenuDecoder"
   },
   "statement_sources": {
     "Statements": "8100121ff1f9057de15b8d3a33b0f09eb175648496a715b6b08db0659accbbbf",
@@ -114,6 +124,8 @@
     "FourierStatements": "317c9e8287284a7e5e4676ccd02123a9ed2c9c7653e6929918fe87902eaa6c74",
     "T2UniformParseval": "7795c479fa415fd0870250bdf1d832d35c009a3706c2e48655115df0cd348e90",
     "SeedVisibilityStatements": "63ad755b9c4ea3b8edd49d356ccd4bec0659c5784ce95887d4e8b2691b497db6",
-    "IntegratedStatements": "27159dcce1b21798ebda0d9cb7251fc5acb5db33b3a3846d4649f462a6c1050c"
+    "IntegratedStatements": "12f39eb8ab8fabb76899c3f2442a71be62d7f6889607eb3e8f3a74e73fcdde3a",
+    "PSDStatements": "8eafbdb746cc55e8203a79baa205d1207c120872c108c43e176217c312522aeb",
+    "RobustMenuStatements": "5deac1879a5db3c49097d708fd4103d6fbabf34891d5060c6c6413cda359cd3f"
   }
 }

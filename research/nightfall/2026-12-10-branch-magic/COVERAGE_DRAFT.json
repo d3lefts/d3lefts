@@ -17,8 +17,8 @@
     "endpoint_count": 19
   },
   "pending": {
-    "endpoint_count": 38,
-    "status": "integrated replay pending"
+    "endpoint_count": 43,
+    "status": "prepared integrated source; waiting for preceding aggregate replay"
   },
   "entries": [
     {
@@ -763,8 +763,21 @@
       "label": "thm:robust",
       "statement_tex": "\\begin{theorem}[Robust finite menu]\\label{thm:robust}\nLet $B\\colon X\\to\\R^p$ and $g_1,\\dots,g_m\\colon X\\to\\R$ be continuous with an injective $g_i$ on every fibre of $B$. For every $\\varepsilon>0$ there is $\\delta>0$ such that the reader using $B$ and one selected $g_i$ recovers every $x$ within $\\varepsilon$ when each scalar response is perturbed adversarially by at most $\\delta$. The selector may depend on a finite partition of the noisy prefix, and responses may be rounded to a finite alphabet.\n\\end{theorem}",
       "references": [],
-      "endpoints": [],
-      "status": "unreviewed; unmapped; no matching named receipt established"
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.robust_menu_separation",
+          "statement_type": "BranchMagic.robustMenuSeparation",
+          "status": "kernel passed 48715185986",
+          "scope": "component; semantic review pending"
+        },
+        {
+          "declaration": "BranchMagic.robust_menu_decoder",
+          "statement_type": "BranchMagic.robustMenuDecoder",
+          "status": "kernel passed 48715185986",
+          "scope": "component; semantic review pending"
+        }
+      ],
+      "status": "unreviewed; unmapped; no matching named receipt established; robust_menu_separation, robust_menu_decoder kernel passed 48715185986"
     },
     {
       "id": "6.5",
@@ -1016,8 +1029,15 @@
       "label": "lem:support",
       "statement_tex": "\\begin{lemma}[Support]\\label{lem:support}\nA state $k$-equivalent to a memory is supported on $\\spn\\{\\ket z:z\\in D_k^\\perp\\}$, the code space when $k\\ge\\hD$.\n\\end{lemma}",
       "references": [],
-      "endpoints": [],
-      "status": "unreviewed; unmapped; no matching named receipt established"
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.psd_zero_diagonal",
+          "statement_type": "BranchMagic.psdZeroDiagonal",
+          "status": "kernel passed 48714922921",
+          "scope": "component; semantic review pending"
+        }
+      ],
+      "status": "unreviewed; unmapped; no matching named receipt established; psd_zero_diagonal kernel passed 48714922921"
     },
     {
       "id": "10.2",
@@ -1031,8 +1051,21 @@
       "label": "thm:quotient",
       "statement_tex": "\\begin{theorem}[Quotient reduction]\\label{thm:quotient}\nLet $k\\ge\\max(\\hD,\\cR D)$. The states $k$-equivalent to $\\psi_\\zeta$ are exactly the $\\rho_Z$ on the code space with $\\rho_Z(x,y)=2^{-r}\\zeta(x)\\overline{\\zeta(y)}Z([x],[y])$, where $[x]\\in V/C_k$ and $Z$ is a correlation matrix on $V/C_k$ (positive semidefinite, unit diagonal) subject to\n\\begin{equation}\\label{eq:quotient}\n\\sum_x(-1)^{\\lambda(x)}\\zeta(x)\\overline{\\zeta(x+g)}\\bigl(Z([x],[x+g])-1\\bigr)=0\\qquad(g\\notin C_k,\\ \\lambda\\in V_k(g)).\n\\end{equation}\nThe memory corresponds to the all-ones matrix $J$, so $\\psi_\\zeta$ is determined at order $k$ iff $J$ is the only feasible $Z$.\n\\end{theorem}",
       "references": [],
-      "endpoints": [],
-      "status": "unreviewed; unmapped; no matching named receipt established"
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.psd_quotient",
+          "statement_type": "BranchMagic.psdQuotient",
+          "status": "kernel passed 48714922921",
+          "scope": "component; semantic review pending"
+        },
+        {
+          "declaration": "BranchMagic.psd_fourier_quotient",
+          "statement_type": "BranchMagic.psdFourierQuotient",
+          "status": "kernel passed 48714922921",
+          "scope": "component; semantic review pending"
+        }
+      ],
+      "status": "unreviewed; unmapped; no matching named receipt established; psd_quotient, psd_fourier_quotient kernel passed 48714922921"
     },
     {
       "id": "10.3",
@@ -1811,6 +1844,14 @@
     {
       "run": 48713078019,
       "endpoints": 3
+    },
+    {
+      "run": 48714922921,
+      "endpoints": 3
+    },
+    {
+      "run": 48715185986,
+      "endpoints": 2
     }
   ]
 }

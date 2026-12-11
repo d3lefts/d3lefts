@@ -79,7 +79,7 @@
     },
     {
       "id": "6.4",
-      "status": "unmapped; no matching named receipt established"
+      "status": "unmapped; no matching named receipt established; robust_menu_separation, robust_menu_decoder kernel passed 48715185986"
     },
     {
       "id": "6.5",
@@ -123,11 +123,11 @@
     },
     {
       "id": "10.1",
-      "status": "unmapped; no matching named receipt established"
+      "status": "unmapped; no matching named receipt established; psd_zero_diagonal kernel passed 48714922921"
     },
     {
       "id": "10.2",
-      "status": "unmapped; no matching named receipt established"
+      "status": "unmapped; no matching named receipt established; psd_quotient, psd_fourier_quotient kernel passed 48714922921"
     },
     {
       "id": "10.3",
@@ -240,7 +240,7 @@
   ],
   "headline_results": "A-M require mapping to the numbered results; examples, definitions and subsidiary statements require review too",
   "blocker": "v2.1 corrects known source defects; corrected PDF build, full exact endpoint formalization, and independent semantic inventory review remain outstanding",
-  "unit_scope": "38 named endpoints; 25 named endpoints have complete scoped receipts (19 original plus six new); ClosureProof kernel passed in failed aggregate; not 38 complete manuscript results",
+  "unit_scope": "43 selected named endpoints; 30 distinct scoped endpoints passed; exact manuscript equivalence incomplete",
   "successor": {
     "commit": "bcf310ece21a3fee222b3f944ac12823cae14ffb",
     "path": "research/nightfall/2026-12-10-branch-magic-v2/manuscript/Branch_to_Find_Magic_to_Hide_v2.pdf",

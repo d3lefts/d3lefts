@@ -1,4 +1,6 @@
 import IntegratedStatements
+import PSDProof
+import RobustMenuProof
 import CorrectedProof
 import ApplicationProof
 import ClosureProof
