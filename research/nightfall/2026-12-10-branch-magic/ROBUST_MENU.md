@@ -1,3 +1,4 @@
 # Robust finite menu
 
 New direct compactness proof of the uniform robust menu separation and decoder in Theorem 6.4, via the compact space of simultaneous bad pairs. The sum residual is positive on the closed set of pairs at least epsilon apart; its minimum gives delta uniformly in the noisy prefix. This avoids needing an explicit Lebesgue number or continuous selector. The finite partition and finite response rounding claims remain separate obligations; the prefix metric needs the Euclidean sup-norm specialization for coordinate perturbations. No theorem is claimed certified until the canonical replay passes. No new axioms or compiler changes.
+Run 48714798721: statement passed; proof failed on unavailable continuous_finset_sum and inferred single_le_sum summand. Replaced with explicit finite-set induction and typed summand. Frozen statements unchanged.

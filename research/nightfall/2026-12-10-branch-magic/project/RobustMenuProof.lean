@@ -21,15 +21,26 @@ theorem robust_menu_separation : robustMenuSeparation := by
     intro i
     exact isClosed_le continuous_const (by fun_prop)
   have hr : Continuous r := by
-    dsimp only [r]
-    apply continuous_finset_sum
-    intro i _
-    have h1 : Continuous (fun w : W => B (w i).1) := hB.comp (by fun_prop)
-    have h2 : Continuous (fun w : W => B (w i).2) := hB.comp (by fun_prop)
-    have h0 : Continuous (fun w : W => B (w i0).1) := hB.comp (by fun_prop)
-    have h3 : Continuous (fun w : W => g i (w i).1) := (hg i).comp (by fun_prop)
-    have h4 : Continuous (fun w : W => g i (w i).2) := (hg i).comp (by fun_prop)
-    exact ((h1.dist h0).add (h2.dist h0)).add (h3.dist h4)
+    have hterm (i : I) : Continuous (fun w : W =>
+      dist (B (w i).1) (B (w i0).1) +
+      dist (B (w i).2) (B (w i0).1) +
+      dist (g i (w i).1) (g i (w i).2)) := by
+      have h1 : Continuous (fun w : W => B (w i).1) := hB.comp (by fun_prop)
+      have h2 : Continuous (fun w : W => B (w i).2) := hB.comp (by fun_prop)
+      have h0 : Continuous (fun w : W => B (w i0).1) := hB.comp (by fun_prop)
+      have h3 : Continuous (fun w : W => g i (w i).1) := (hg i).comp (by fun_prop)
+      have h4 : Continuous (fun w : W => g i (w i).2) := (hg i).comp (by fun_prop)
+      exact ((h1.dist h0).add (h2.dist h0)).add (h3.dist h4)
+    let f : I → W → ℝ := fun i w =>
+      dist (B (w i).1) (B (w i0).1) + dist (B (w i).2) (B (w i0).1) +
+      dist (g i (w i).1) (g i (w i).2)
+    have hs (s : Finset I) : Continuous (fun w : W => ∑ i ∈ s, f i w) := by
+      induction s using Finset.induction_on with
+      | empty => simpa only [Finset.sum_empty] using (continuous_const : Continuous (fun _ : W => (0 : ℝ)))
+      | @insert i s hi ih =>
+        simp only [Finset.sum_insert hi]
+        exact (hterm i).add ih
+    exact hs Finset.univ
   have hpos : ∀ w ∈ K, 0 < r w := by
     intro w hw
     have hnon : 0 ≤ r w := by
@@ -44,7 +55,13 @@ theorem robust_menu_separation : robustMenuSeparation := by
       have hi : dist (B (w i).1) (B (w i0).1) +
           dist (B (w i).2) (B (w i0).1) +
           dist (g i (w i).1) (g i (w i).2) ≤ r w :=
-        Finset.single_le_sum (fun j _ => by positivity) (Finset.mem_univ i)
+        by
+          dsimp only [r]
+          apply Finset.single_le_sum (f := fun j : I =>
+            dist (B (w j).1) (B (w i0).1) + dist (B (w j).2) (B (w i0).1) +
+              dist (g j (w j).1) (g j (w j).2)) _ (Finset.mem_univ i)
+          intro j _
+          positivity
       rw [hz] at hi
       have ha := dist_nonneg (x := B (w i).1) (y := B (w i0).1)
       have hb := dist_nonneg (x := B (w i).2) (y := B (w i0).1)
