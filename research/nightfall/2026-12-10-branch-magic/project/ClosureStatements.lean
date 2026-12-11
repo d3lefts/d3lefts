@@ -18,7 +18,7 @@ real and half-imaginary parts of the complex-square sum. -/
 def indexTwoMoment : Prop :=
   ∀ (I : Type) [Fintype I] (a b : I → ℝ) (t : ℝ),
     (∀ i, b i = t * a i) →
-    (∑ i, (a i)^2 - (b i)^2) = 0 →
+    (∑ i, ((a i)^2 - (b i)^2)) = 0 →
     (∑ i, a i * b i) = 0 →
     ∀ i, a i = 0 ∧ b i = 0
 

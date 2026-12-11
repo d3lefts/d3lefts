@@ -16,7 +16,7 @@ private theorem mod8_criterion {J V : Type} [AddMonoid V]
   have hform (x : V) :
       (∑ j ∈ Y, (o j + 2*e j + 4*u j) * (4*bitInt (y j x)-2)) =
         4*T x - 2*O - 4*E +
-          8*(∑ j ∈ Y, e j*bitInt (y j x) + 2*u j*bitInt (y j x) - u j) := by
+          8*(∑ j ∈ Y, (e j*bitInt (y j x) + 2*u j*bitInt (y j x) - u j)) := by
     dsimp [O, E, T]
     simp only [Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl

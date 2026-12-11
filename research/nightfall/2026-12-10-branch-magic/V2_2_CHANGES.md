@@ -7,3 +7,5 @@ Base: v2.1 source from db0d168c42a40076bfb784e383dbb16b8569df0e, digest 2b8cb6a5
 - Remark 18.3: normalized projection only when M epsilon < 1; otherwise any code-space state satisfies the vacuous distance bound.
 - Example 9.6: explicitly length n >= 2 for the dual generation weight 2.
 - Added typed endpoints for Theorem 11.5's pairwise third-level modular arithmetic and Proposition 19.1's linear normalization mechanism. The first handles the full exponent with inactive terms, not just a single phase witness. The second uses an actual linear map and proves generation, not only an inequality assuming generation. Both remain pending replay and semantic mapping.
+
+- Failed 25-endpoint replay 48710506657 stopped on ClosureStatements.lean:21:23 unknown identifier i. Parenthesized the finite-sum summand, and preemptively parenthesized the phase expansion summand and supplied the additive-monoid instance on phaseExponent. No intended statement change; new source hashes recorded. All 25 earlier source modules through ApplicationProof replayed successfully. Prior successful 19-endpoint receipt preserved.

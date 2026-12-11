@@ -4,7 +4,7 @@ namespace BranchMagic
 
 /-- A phase polynomial on all characters, with integer lifts of
 coefficients modulo four: c = o + 2e + 4u. -/
-def phaseExponent {J V : Type} [Fintype J]
+def phaseExponent {J V : Type} [Fintype J] [AddMonoid V]
     (y : J → V →+ ZMod 2) (o e u : J → ℤ) (x : V) : ℤ :=
   ∑ j, (o j + 2*e j + 4*u j) * bitInt (y j x)
 

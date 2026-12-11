@@ -259,5 +259,11 @@
     "path": "research/nightfall/2026-12-10-branch-magic/manuscript/Branch_to_Find_Magic_to_Hide_v2.2.tex",
     "sha256": "e7746a36d579902339e34a661624345e3b9864c7b1bb58f6af1d7f1d72e82e40",
     "status": "v2.2 author-side source correction and proof expansion; no rebuilt PDF or independent review"
+  },
+  "last_failed": {
+    "run_id": 48710506657,
+    "commit": "db0d168c42a40076bfb784e383dbb16b8569df0e",
+    "error": "ClosureStatements.lean:21:23 unknown identifier i (sum binder scope)",
+    "repair": "explicitly parenthesized summand; no intended proposition change"
   }
 }
