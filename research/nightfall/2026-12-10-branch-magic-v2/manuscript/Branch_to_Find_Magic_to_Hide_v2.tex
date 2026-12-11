@@ -207,10 +207,10 @@ Let $X\subseteq(Z,d)$. The worst-case error of a protocol with decoder $D\colon\
 Decoders are unrestricted, so every lower bound below holds against unlimited post-processing. We write $\emb X$ for the least $m$ such that $X$ embeds in $\R^m$; $\emb X\le2\dim X+1$ by Menger--N\"obeling \cite[Ch.~V]{HW41}.
 
 \begin{lemma}[Elementary properties]\label{lem:basic}
-(i) $A_\Rc\le C_\Rc\le F_\Rc$. (ii) Full-class costs are monotone under closed subspaces. (iii) If $f$ is the first reading of an exact branching protocol on $X$, then $A(X)\ge1+\sup_yA(f^{-1}(y))$. (iv) $A(X)=1$ if and only if $\emb X=1$.
+(i) $A_\Rc\le C_\Rc\le F_\Rc$. (ii) Full-class costs are monotone under closed subspaces. (iii) If an exact branching protocol on $X$ has length $m$ and first reading $f$, then $m\ge1+\sup_yA(f^{-1}(y))$; in particular $A(X)\ge1+\sup_yA(f^{-1}(y))$ when $f$ is the first reading of a shortest exact protocol. (iv) $A(X)=1$ if and only if $\emb X=1$.
 \end{lemma}
 \begin{proof}
-(i) is clear. (ii) Restriction $C(X,\R)\to C(Y,\R)$ is continuous. (iii) After the value $y$, the remaining selections restricted to $f^{-1}(y)$ form an exact protocol whose readouts, by Tietze, range over the full class of the fibre; if the fibre is a point its cost is $0$. (iv) A one-reading exact protocol is a continuous injection $X\to\R$, an embedding by compactness.
+(i) is clear. (ii) Restriction $C(X,\R)\to C(Y,\R)$ is continuous. (iii) After the value $y$, the remaining $m-1$ selections restricted to $f^{-1}(y)$ form an exact protocol of length $m-1$ on the fibre, with readouts in its full class; so $A(f^{-1}(y))\le m-1$. If the fibre is a point its cost is $0$. (iv) A one-reading exact protocol is a continuous injection $X\to\R$, an embedding by compactness.
 \end{proof}
 
 \section{Smooth readers are questionnaires}\label{sec:collapse}
@@ -268,7 +268,7 @@ Let $B_m\subset\R^m$ be the closed Euclidean unit ball, $m\ge2$. (a) Every conti
 If $\dim X=k<\infty$ then $k\le A(X)\le k+1$, and $k+1$ is attained by $k$ fixed readings followed by one reading chosen according to their values.
 \end{theorem}
 \begin{proof}
-\emph{Lower bound.} By induction on $a$: if $A(Y)\le a$ then $\dim Y\le a$. For the first reading $f$ of an exact protocol, each fibre has $A\le a-1$ by Lemma~\ref{lem:basic}(iii), hence dimension $\le a-1$, and Hurewicz's theorem for the closed map $f$ gives $\dim Y\le\dim f(Y)+\sup_y\dim f^{-1}(y)\le a$ \cite[Ch.~VI]{HW41}, \cite[\S1.12]{Eng95}. \emph{Upper bound.} Hurewicz gives $h\colon X\to\R^k$ with zero-dimensional fibres \cite{Hur33}, \cite[\S1.12]{Eng95}. A zero-dimensional compactum embeds in the Cantor set, hence in $\R$; choose for each attainable $y$ an injection $g_y$ of $h^{-1}(y)$ into $\R$, extended by Tietze. Read $h_1,\dots,h_k$, then $g_{h(x)}$.
+\emph{Lower bound.} By induction on $a$: if $A(Y)\le a$ then $\dim Y\le a$. For the first reading $f$ of an exact protocol of length at most $a$, each fibre has $A\le a-1$ by Lemma~\ref{lem:basic}(iii), hence dimension $\le a-1$, and Hurewicz's theorem for the closed map $f$ gives $\dim Y\le\dim f(Y)+\sup_y\dim f^{-1}(y)\le a$ \cite[Ch.~VI]{HW41}, \cite[\S1.12]{Eng95}. \emph{Upper bound.} Hurewicz gives $h\colon X\to\R^k$ with zero-dimensional fibres \cite{Hur33}, \cite[\S1.12]{Eng95}. A zero-dimensional compactum embeds in the Cantor set, hence in $\R$; choose for each attainable $y$ an injection $g_y$ of $h^{-1}(y)$ into $\R$, extended by Tietze. Read $h_1,\dots,h_k$, then $g_{h(x)}$.
 \end{proof}
 
 \begin{theorem}[One jump is enough]\label{thm:onejump}
@@ -302,7 +302,7 @@ In the Leray spectral sequence $E_2^{p,s}=H^p(Y;R^sf_*\Z_2)\Rightarrow H^{p+s}(X
 If $\Hc^q(X;\Z_2)\ne0$ for some $q\ge1$, then $A(X)\ge q+1$.
 \end{theorem}
 \begin{proof}
-By induction on $a$: $A(Y)\le a$ implies $\Hc^q(Y)=0$ for $q\ge a$. For $a=1$, $Y\subset\R$ and continuity of \v Cech cohomology gives $\Hc^{\ge1}(Y)=0$. For $a\ge2$ and $q\ge a$, Lemma~\ref{lem:leray} gives a fibre $F$ of the first reading with $\Hc^{q'}(F)\ne0$ for some $q'\ge q-1\ge a-1$, while $A(F)\le a-1$.
+By induction on $a$: $A(Y)\le a$ implies $\Hc^q(Y)=0$ for $q\ge a$. For $a=1$, $Y\subset\R$ and continuity of \v Cech cohomology gives $\Hc^{\ge1}(Y)=0$. For $a\ge2$ and $q\ge a$, Lemma~\ref{lem:leray}, applied to the first reading of an exact protocol of length at most $a$, gives a fibre $F$ with $\Hc^{q'}(F)\ne0$ for some $q'\ge q-1\ge a-1$, while $A(F)\le a-1$.
 \end{proof}
 
 \begin{corollary}\label{cor:manifold}
@@ -920,10 +920,10 @@ Encode each outer coordinate by $L$ levels of the CSS encoding; write $J_L$ for 
 \item $d_k(J_L\rho J_L^*,J_L\sigma J_L^*)=d_{\lfloor k/d_L\rfloor}(\rho,\sigma)$ for all outer states and all $k$ (orders above $n$ read as $n$).
 \item If the stabilizer checks of weight at most $b_L$ force a state into the image of $J_L$, then $F_k(J_L\rho J_L^*)=J_LF_{\lfloor k/d_L\rfloor}(\rho)J_L^*$ for $k\ge b_L$, and $d_LK(\rho)\le K(J_L\rho J_L^*)\le\max(b_L,d_LK(\rho))$.
 \end{enumerate}
-One may take $b_L=\wmax\deff^{L-1}$. Hence if $\wmax<2\deff$, $K(J_L\rho J_L^*)=\deff^LK(\rho)$ whenever $K(\rho)\ge2$; for the Steane instance $b_L=4\cdot3^{L-1}$ and $K(J_L\rho J_L^*)=3^LK(\rho)$.
+For $L\ge1$ one may take $b_L=\wmax\deff^{L-1}$; for $L=0$, $J_0$ is the identity and (c) holds with $b_0=0$. Hence, if $\wmax<2\deff$, then $K(J_L\rho J_L^*)=\deff^LK(\rho)$ for every $L\ge0$ whenever $K(\rho)\ge2$. For the Steane instance $b_L=4\cdot3^{L-1}$ ($L\ge1$) and $K(J_L\rho J_L^*)=3^LK(\rho)$ for every $L\ge0$ whenever $K(\rho)\ge2$.
 \end{theorem}
 \begin{proof}
-A leaf set authorizes a depth-$L$ block iff the children it authorizes form an authorized set of the parent; classically unauthorized children have input-independent laws and authorized ones determine their bits, and quantumly the corresponding channels are constant or reversible. By induction the least authorized leaf set has size $d_L$, so a region $S$ authorizes at most $\lfloor|S|/d_L\rfloor$ blocks. (a) An outer reader simulates an encoded one by sampling replies of unauthorized blocks itself (their conditional laws do not depend on the outer bit) and reading the outer bit when a block first becomes authorized; this reproduces the encoded transcript law exactly, conditionally on each input and seed, and uses at most $\lfloor q/d_L\rfloor$ outer reads, and a fixed encoded list gives a fixed outer list. Conversely each outer read is simulated by a least authorized set. No independence of the outer bits is used. (b) The marginal channel on $S$ factors through the outer marginal on the authorized blocks and is reversible there; trace distance is contractive both ways; equality is attained by least authorized sets in the blocks of an optimal outer region. Entanglement between blocks is allowed. (c) Check expectations force the code space by positivity, and every state there is $J_L\tau J_L^*$ for a unique $\tau$; then (b) gives $F_k$. The lower bound encodes an outer competitor at order $K(\rho)-1$. At depth $L$ the children's checks have weight $\le\wmax\deff^{L-2}$ and the parent's checks, lifted through logical representatives of weight $\deff^{L-1}$, have weight $\le\wmax\deff^{L-1}$; if $\wmax<2\deff$ this is $<2\deff^L\le d_LK(\rho)$.
+A leaf set authorizes a depth-$L$ block iff the children it authorizes form an authorized set of the parent; classically unauthorized children have input-independent laws and authorized ones determine their bits, and quantumly the corresponding channels are constant or reversible. By induction the least authorized leaf set has size $d_L$, so a region $S$ authorizes at most $\lfloor|S|/d_L\rfloor$ blocks. (a) An outer reader simulates an encoded one by sampling replies of unauthorized blocks itself (their conditional laws do not depend on the outer bit) and reading the outer bit when a block first becomes authorized; this reproduces the encoded transcript law exactly, conditionally on each input and seed, and uses at most $\lfloor q/d_L\rfloor$ outer reads, and a fixed encoded list gives a fixed outer list. Conversely each outer read is simulated by a least authorized set. No independence of the outer bits is used. (b) The marginal channel on $S$ factors through the outer marginal on the authorized blocks and is reversible there; trace distance is contractive both ways; equality is attained by least authorized sets in the blocks of an optimal outer region. Entanglement between blocks is allowed. (c) Check expectations force the code space by positivity, and every state there is $J_L\tau J_L^*$ for a unique $\tau$; then (b) gives $F_k$. The lower bound encodes an outer competitor at order $K(\rho)-1$. For $b_L$ induct on $L\ge1$. At $L=1$ the checks are the generators of $B$, of weight $\le\wmax$. At $L\ge2$ the checks of the $n_0$ children of depth $L-1$ have weight $\le b_{L-1}=\wmax\deff^{L-2}$, and the parent's checks, lifted through logical representatives of weight $\deff^{L-1}$, have weight $\le\wmax\deff^{L-1}$. If $\wmax<2\deff$, then $b_L<2\deff^L\le d_LK(\rho)$ whenever $K(\rho)\ge2$, so the upper bound in (c) equals the lower one.
 \end{proof}
 
 \begin{remark}[Approximate marginals]
@@ -938,11 +938,21 @@ N_L=7^Ln,\qquad r_L=r+\tfrac{n(7^L-1)}2.
 For $L\ge1$ every block lies in a Hamming code of distance $3$, so $C^{[L]}$ has no word of weight one and $\CW=r_L$ bits by Proposition~\ref{prop:wyner}. Exact reconstruction of the outer codeword costs $r\cdot3^L$ reads by Theorem~\ref{thm:transport}(a); reconstruction of all shares costs $r_L$ reads; a single nonconstant outer coordinate costs $3^L$.
 
 \begin{proposition}[Support order under encoding]\label{prop:encsupport}
-For a CSS pair as in Section~\ref{sec:transport} and nonzero $C$ with nonzero dual, $\hD(C^{[1]})=\max(h_B,\deff\hD(C))$. For the Steane instance, $\hD(C^{[L]})=4\cdot3^L$ when $\hD(C)=4$.
+For a CSS pair as in Section~\ref{sec:transport} and nonzero $C$ with nonzero dual,
+\[\deff\,\hD(C)\ \le\ \hD(C^{[1]})\ \le\ \max\bigl(h_B,\deff\,\hD(C)\bigr);\]
+in particular $\hD(C^{[1]})=\deff\,\hD(C)$ whenever $\deff\,\hD(C)\ge h_B$. For the Steane instance, $\hD(C^{[L]})=4\cdot3^L$ for every $L\ge0$ when $\hD(C)=4$.
 \end{proposition}
 \begin{proof}
-A check of $C^{[1]}$ splits into blocks $a_i$; annihilating the masks forces $a_i\in F$, and the parities $a_i\cdot\lo$ form an outer dual word $w$. Checks with $w=0$ form $B^n$, generated in weight $h_B$, and a check with parity vector $w$ has weight $\ge\deff\wt(w)$, attained with weight-$\deff$ words of $F\setminus B$.
+\emph{The checks.} First, $\lo\cdot\lo=1$: otherwise $\lo$ would be orthogonal to $B$ and to itself, hence to $F$, so $\lo\in F^\perp=B$. Therefore $F\cap\lo^\perp=B$, every word of $F\setminus B$ has inner product $1$ with $\lo$, and $\deff\ge1$. A word $a=(a_1,\dots,a_n)$ is a check of $C^{[1]}$ iff it is orthogonal to $B$ in every block and to every encoded codeword $(c_i\lo)_i$, that is, iff every $a_i\in F$ and the parity vector $\pi(a)=(a_i\cdot\lo)_i$ lies in the outer dual $D$. The map $\pi$ is linear with kernel $B^n$.
+
+\emph{Upper bound.} Fix $f\in F\setminus B$ of weight $\deff$. For $w\in D$ let $\hat w$ have block $f$ where $w_i=1$ and $0$ elsewhere; it is a check with $\pi(\hat w)=w$ and weight $\deff\wt(w)$. In particular $\pi$ is onto $D$. If $a$ is any check and $\pi(a)=\sum_tw_t$ with $\wt(w_t)\le\hD(C)$, then $a-\sum_t\hat w_t\in B^n$, which is spanned by words of weight $\le h_B$ supported in single blocks. So the checks are spanned by checks of weight $\le\max(h_B,\deff\hD(C))$.
+
+\emph{Lower bound.} A check $a$ has $a_i\in F\setminus B$, hence $\wt(a_i)\ge\deff$, wherever $\pi(a)_i=1$, so $\wt(a)\ge\deff\wt(\pi(a))$. If the checks of weight $\le k$ spanned all checks, their images, which have weight $\le k/\deff$, would span $\pi(\text{checks})=D$, and $\hD(C)\le k/\deff$. Hence $\hD(C^{[1]})\ge\deff\hD(C)$.
+
+\emph{Steane instance.} $C^{[L]}$ is $C^{[L-1]}$ encoded once more, and $C^{[L-1]}$ is nonzero with nonzero dual. With $\deff=3$ and $h_B=4$, induction gives $\hD(C^{[L]})=3\cdot4\cdot3^{L-1}$, since $3\cdot4\cdot3^{L-1}\ge4$.
 \end{proof}
+
+Whether the lower bound $\hD(C^{[1]})\ge h_B$ also holds in general is not settled here; it is not used.
 
 Take the outer code $C_{22}$. Let $M_L$ be the images under $J_L$ of its phase memories and $S_L\subseteq M_L$ the images of its stabilizer memories (exactly the stabilizer states in $M_L$, since $J_L$ is a Clifford encoder). These are phase memories on $C_{22}^{[L]}$ whose phases are constant on mask fibres.
 
@@ -950,7 +960,7 @@ Take the outer code $C_{22}$. Let $M_L$ be the images under $J_L$ of its phase m
 For every $L\ge0$: $N_L=22\cdot7^L$; $\CW(C_{22}^{[L]})=11\cdot7^L-4$ bits; the support order is $4\cdot3^L$; $\max_{S_L}K=9\cdot3^L$; $\max_{M_L}K=10\cdot3^L$; and at order $8\cdot3^L$ the coherence inside the two transported cosets is determined for every memory of $M_L$. Within $M_L$ the gap between general and stabilizer orders is $3^L$; it is reached with three CCZ gates or nine T gates on the outer register, and not with two CCZ gates or eight T gates in the respective phase-polynomial classes.
 \end{theorem}
 \begin{proof}
-Equation~\eqref{eq:encsize} with $n=22$, $r=7$; Proposition~\ref{prop:encsupport}; Theorem~\ref{thm:transport}(c) with $K\ge2$ for the relevant memories (and $K(J_L\psi J_L^*)\le\max(4\cdot3^{L-1},3^L)<9\cdot3^L$ otherwise); Theorems~\ref{thm:seed}, \ref{thm:ccz}, \ref{thm:tcount}, since decoding is Clifford.
+Equation~\eqref{eq:encsize} with $n=22$, $r=7$; Proposition~\ref{prop:encsupport}; Theorem~\ref{thm:transport}(c), which applies because every memory on $C_{22}$ has $K\ge9\ge2$ (no Pauli of weight $\le8$ has $X$-part outside $H$); Theorems~\ref{thm:seed}, \ref{thm:ccz}, \ref{thm:tcount}, since decoding is Clifford.
 \end{proof}
 
 \begin{table}[t]
@@ -1011,7 +1021,7 @@ For a restricted class, smooth protocols still cost at least $\emb X$, but fixed
 \section{Certificate data and verification}\label{app:data}
 \emph{Conventions.} Codes are given by generator rows written as $0/1$ strings over coordinates $1,\dots,n$ from left to right; $c(x)=\sum_ix_iR_i$. Messages and functionals are written as integers with $x_1$ (resp.\ $y(e_1)$) the least significant bit. For $E_m$ the message bits are the six free bits $x_1,\dots,x_6$ of each block followed by the common bit $x_7$.
 
-\emph{Where the scripts are.} The verification material is in the directory \path{research/nightfall/2026-12-10-branch-magic-v2/} of the repository \url{https://github.com/d3lefts/d3lefts} at commit \texttt{bcf310e} (immutable link: \href{https://github.com/d3lefts/d3lefts/tree/bcf310ece21a3fee222b3f944ac12823cae14ffb/research/nightfall/2026-12-10-branch-magic-v2}{\path{github.com/d3lefts/d3lefts/tree/bcf310ece21a}}), with the scripts in its subdirectory \texttt{checks} and their outputs in \texttt{logs}; an archived copy will carry the DOI \ArchiveDOI. The entry point \texttt{verify\_all.py} runs every check below in turn, and \texttt{verify\_all.py --sweep} adds the sweep replay. Apart from that replay, which needs \texttt{numpy} and \texttt{sympy}, the scripts use only the Python standard library and exact integer, rational and $\F_2$ arithmetic, recompute their certificates from the data printed here, and share no code with the searches that found the examples. Each finishes within seconds on a laptop.
+\emph{Where the scripts are.} The verification material is in the directory \path{research/nightfall/2026-12-10-branch-magic-v2/} of the repository \url{https://github.com/d3lefts/d3lefts} at commit \texttt{bcf310e} (immutable link: \href{https://github.com/d3lefts/d3lefts/tree/bcf310ece21a3fee222b3f944ac12823cae14ffb/research/nightfall/2026-12-10-branch-magic-v2}{\path{github.com/d3lefts/d3lefts/tree/bcf310ece21a}}), with the scripts in its subdirectory \texttt{checks} and their outputs in \texttt{logs}; the same files, with a SHA-256 manifest, form the certificate bundle \texttt{branch-magic-v2.1-certificates.zip} that accompanies this paper, and its archived copy will carry the DOI \ArchiveDOI. The entry point \texttt{verify\_all.py} runs every check below in turn, and \texttt{verify\_all.py --sweep} adds the sweep replay. Apart from that replay, which needs \texttt{numpy} and \texttt{sympy}, the scripts use only the Python standard library and exact integer, rational and $\F_2$ arithmetic, recompute their certificates from the data printed here, and share no code with the searches that found the examples. Each finishes within seconds on a laptop.
 
 \emph{What they check.}
 \begin{enumerate}[label=(\roman*)]

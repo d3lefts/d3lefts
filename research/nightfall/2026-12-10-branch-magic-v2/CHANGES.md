@@ -1,3 +1,13 @@
+# Further corrections in v2.1 (second review round, 2026-12-10)
+
+Each point was checked before it was applied.
+
+- **Lemma 3.3(iii)** was false as stated: an exact protocol may start with a redundant (e.g. constant) reading, and then the inequality reads A ≥ 1 + A. Now stated for the protocol's own length m (m ≥ 1 + sup A(fibre)), and for A(X) only when the protocol is shortest. Theorems 5.1 and 5.6 now apply it to a protocol of length at most a; their conclusions are unchanged.
+- **Proposition 19.1.** The proof did not establish the lower bound h_D(C^[1]) ≥ h_B: the block-projection argument fails whenever the light words of F already generate B (the Steane pair is such a case: B needs weight 4, F is generated in weight 3). The proposition now states d_eff·h_D(C) ≤ h_D(C^[1]) ≤ max(h_B, d_eff·h_D(C)), proves both bounds in full (including lo·lo = 1 and the description of the checks), and keeps equality when d_eff·h_D(C) ≥ h_B, which covers the Steane case h_D(C^[L]) = 4·3^L used later. A random search over 388 CSS pairs and outer codes found no counterexample to the unproved general lower bound; the paper says it is open and unused.
+- **Theorem 18.2.** The Steane formula now carries "whenever K(ρ) ≥ 2"; b_L = w_max·d_eff^(L−1) is stated for L ≥ 1 with b_0 = 0 (J_0 is the identity); the proof inducts on L from L = 1. Theorem 19.2's proof now notes every memory on C_22 has K ≥ 9, replacing a parenthetical that used b_L at L = 0.
+- **Certificate bundle.** `make_bundle.py` builds `branch-magic-v2.1-certificates.zip` (scripts, logs, manuscript, manifest) reproducibly; Appendix A names it. The DOI placeholder stays until the archive is deposited.
+- The manuscript is now 33 pages.
+
 # Changes in v2.1 against v2 (2026-12-10, after external review)
 
 Triaged from a ChatGPT referee report; each point was checked before it was applied.
