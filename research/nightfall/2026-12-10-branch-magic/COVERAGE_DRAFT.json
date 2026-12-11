@@ -17,8 +17,8 @@
     "endpoint_count": 19
   },
   "pending": {
-    "run": 48711493187,
-    "endpoint_count": 27
+    "endpoint_count": 32,
+    "status": "new replay to be triggered"
   },
   "entries": [
     {
@@ -450,9 +450,27 @@
           "statement_type": "BranchMagic.smoothQuestionnaire",
           "status": "kernel-checked in prior scoped receipt 48491209404",
           "scope": "component only; not a manuscript-equivalence review"
+        },
+        {
+          "declaration": "BranchMagic.finite_smooth_exact",
+          "statement_type": "finiteSmoothExact",
+          "status": "new proof source; kernel pending",
+          "scope": "component only; no semantic review"
+        },
+        {
+          "declaration": "BranchMagic.smooth_task_loss",
+          "statement_type": "smoothTaskLoss",
+          "status": "new proof source; kernel pending",
+          "scope": "component only; no semantic review"
+        },
+        {
+          "declaration": "BranchMagic.fibre_loss_bounds",
+          "statement_type": "fibreLossBounds",
+          "status": "new proof source; kernel pending",
+          "scope": "component only; no semantic review"
         }
       ],
-      "status": "unreviewed; pointwise fixed questionnaire simulation certified 48491209404; embedding and minimax width equivalence still open"
+      "status": "unreviewed; finite smooth transcript iff continuous map, uniform loss thresholds, fibre loss bound endpoints submitted; compact embedding and exact radius infimum formula still need adapters"
     },
     {
       "id": "4.3",
@@ -1512,9 +1530,27 @@
           "statement_type": "BranchMagic.smoothQuestionnaire",
           "status": "kernel-checked in prior scoped receipt 48491209404",
           "scope": "component only; not a manuscript-equivalence review"
+        },
+        {
+          "declaration": "BranchMagic.finite_smooth_exact",
+          "statement_type": "finiteSmoothExact",
+          "status": "new proof source; kernel pending",
+          "scope": "component only; no semantic review"
+        },
+        {
+          "declaration": "BranchMagic.smooth_task_loss",
+          "statement_type": "smoothTaskLoss",
+          "status": "new proof source; kernel pending",
+          "scope": "component only; no semantic review"
+        },
+        {
+          "declaration": "BranchMagic.smooth_task_exact",
+          "statement_type": "smoothTaskExact",
+          "status": "new proof source; kernel pending",
+          "scope": "component only; no semantic review"
         }
       ],
-      "status": "unreviewed; pointwise fixed questionnaire simulation kernel certified 48491209404; infimum equivalence open"
+      "status": "unreviewed; exact task recovery iff fibre constancy and equality of loss-bound sets/infima submitted; semantic model and least reading count review pending"
     },
     {
       "id": "16.2",
@@ -1560,8 +1596,15 @@
       "label": null,
       "statement_tex": "\\begin{lemma}[Signed-coset gain]\nLet a transcript fix $x$ on a span $W\\subseteq V^*$, and let $f=\\sum_\\lambda b_\\lambda(-1)^{\\lambda(x)}$. On the posterior fibre, $f=\\sum_{[a]\\in V^*/W}B_{[a]}(-1)^{a(x)}$ with $B_{[a]}=\\sum_{w\\in W}b_{a+w}(-1)^{w(x)}$, its posterior variance is $\\sum_{[a]\\ne[0]}|B_{[a]}|^2$, and reading a further $a\\notin W$ lowers the expected posterior variance by exactly $|B_{[a]}|^2$.\n\\end{lemma}",
       "references": [],
-      "endpoints": [],
-      "status": "unreviewed; unmapped; no matching named receipt established"
+      "endpoints": [
+        {
+          "declaration": "BranchMagic.signed_merge",
+          "statement_type": "signedMerge",
+          "status": "new proof source; kernel pending",
+          "scope": "component only; no semantic review"
+        }
+      ],
+      "status": "unreviewed; complex signed merge identity submitted; Fourier quotient and posterior variance proof not covered"
     },
     {
       "id": "17.2",

@@ -1,5 +1,5 @@
 {
-  "id": "branch-magic-support-phase-replay",
+  "id": "branch-magic-task-replay",
   "directory": "research/nightfall/2026-12-10-branch-magic",
   "modules": [
     "Main"
@@ -31,10 +31,15 @@
     "BranchMagic.steane_off_diagonal",
     "BranchMagic.seed_unique_alternating",
     "BranchMagic.third_level_pair_criterion",
-    "BranchMagic.css_support_lower"
+    "BranchMagic.css_support_lower",
+    "BranchMagic.finite_smooth_exact",
+    "BranchMagic.smooth_task_loss",
+    "BranchMagic.smooth_task_exact",
+    "BranchMagic.fibre_loss_bounds",
+    "BranchMagic.signed_merge"
   ],
-  "statement_module": "SupportPhaseStatements",
-  "statement_sha256": "f1585729c97f1b9506163cdcc0aeb6e539282ced1b21ae1c325779de6b841685",
+  "statement_module": "TaskStatements",
+  "statement_sha256": "e57eabf81cd67615476d2e52af893faed9f0bf70dc32f8f52b577f9ad31bf810",
   "statement_types": {
     "BranchMagic.prop66_counterexample": "BranchMagic.prop66Counterexample",
     "BranchMagic.prop66_corrected": "BranchMagic.prop66Corrected",
@@ -62,7 +67,12 @@
     "BranchMagic.steane_off_diagonal": "BranchMagic.steaneOffDiagonal",
     "BranchMagic.seed_unique_alternating": "BranchMagic.seedUniqueAlternating",
     "BranchMagic.third_level_pair_criterion": "BranchMagic.thirdLevelPairCriterion",
-    "BranchMagic.css_support_lower": "BranchMagic.cssSupportLower"
+    "BranchMagic.css_support_lower": "BranchMagic.cssSupportLower",
+    "BranchMagic.finite_smooth_exact": "BranchMagic.finiteSmoothExact",
+    "BranchMagic.smooth_task_loss": "BranchMagic.smoothTaskLoss",
+    "BranchMagic.smooth_task_exact": "BranchMagic.smoothTaskExact",
+    "BranchMagic.fibre_loss_bounds": "BranchMagic.fibreLossBounds",
+    "BranchMagic.signed_merge": "BranchMagic.signedMerge"
   },
   "statement_sources": {
     "Statements": "8100121ff1f9057de15b8d3a33b0f09eb175648496a715b6b08db0659accbbbf",
@@ -87,6 +97,7 @@
     "GSPStatements": "dd29d89fb67687875bc38f8dae371b3eb82109885faa810aa687e49124733830",
     "GSPStaticCode": "b046fa961e6121de0a5e3d25eee7eae060c5f6d4222c35737e5dbffaec2ad7d5",
     "ClosureStatements": "f851f5805633fddc5ffebc8495c604c61ea08708a3d24daaffdbe7624134556b",
-    "SupportPhaseStatements": "f1585729c97f1b9506163cdcc0aeb6e539282ced1b21ae1c325779de6b841685"
+    "SupportPhaseStatements": "f1585729c97f1b9506163cdcc0aeb6e539282ced1b21ae1c325779de6b841685",
+    "TaskStatements": "e57eabf81cd67615476d2e52af893faed9f0bf70dc32f8f52b577f9ad31bf810"
   }
 }

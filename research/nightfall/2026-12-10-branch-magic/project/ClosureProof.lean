@@ -9,7 +9,7 @@ theorem index_two_disk : indexTwoDisk := by
   · rintro ⟨x, y, hn, hd, hl⟩
     have hx : x ≠ 0 := by
       intro hx0
-      have hy : y ≠ 0 := hn.resolve_left hx0
+      have hy : y ≠ 0 := hn.resolve_left (fun h => h hx0)
       have hp : 0 < y^2 := sq_pos_of_ne_zero hy
       rw [hx0] at hd
       nlinarith
@@ -76,7 +76,8 @@ theorem binary_recovery_bound : binaryRecoveryBound := by
     exact hx.symm.trans ((congrArg decode h).trans hy)
   apply le_min
   · have hc := Fintype.card_le_of_injective _ hinj
-    simpa [A, Fintype.card_fun] using hc
+    rw [Fintype.card_coe, Fintype.card_fun, Fintype.card_bool] at hc
+    exact hc
   · exact Finset.card_le_univ _
 
 set_option maxRecDepth 100000 in

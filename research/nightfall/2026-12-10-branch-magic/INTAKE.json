@@ -19,7 +19,7 @@
     },
     {
       "id": "4.2",
-      "status": "pointwise fixed questionnaire simulation certified 48491209404; embedding and minimax width equivalence still open"
+      "status": "finite smooth transcript iff continuous map, uniform loss thresholds, fibre loss bound endpoints submitted; compact embedding and exact radius infimum formula still need adapters"
     },
     {
       "id": "4.3",
@@ -203,7 +203,7 @@
     },
     {
       "id": "16.1",
-      "status": "pointwise fixed questionnaire simulation kernel certified 48491209404; infimum equivalence open"
+      "status": "exact task recovery iff fibre constancy and equality of loss-bound sets/infima submitted; semantic model and least reading count review pending"
     },
     {
       "id": "16.2",
@@ -215,7 +215,7 @@
     },
     {
       "id": "17.1",
-      "status": "unmapped; no matching named receipt established"
+      "status": "complex signed merge identity submitted; Fourier quotient and posterior variance proof not covered"
     },
     {
       "id": "17.2",
@@ -240,7 +240,7 @@
   ],
   "headline_results": "A-M require mapping to the numbered results; examples, definitions and subsidiary statements require review too",
   "blocker": "v2.1 corrects known source defects; corrected PDF build, full exact endpoint formalization, and independent semantic inventory review remain outstanding",
-  "unit_scope": "27 named scoped endpoints; no full typed inventory",
+  "unit_scope": "32 named scoped endpoints, 19 passed earlier; no complete typed inventory",
   "successor": {
     "commit": "bcf310ece21a3fee222b3f944ac12823cae14ffb",
     "path": "research/nightfall/2026-12-10-branch-magic-v2/manuscript/Branch_to_Find_Magic_to_Hide_v2.pdf",
@@ -261,10 +261,9 @@
     "status": "v2.3 source; headline scope and one-point boundary fixed; no rebuilt PDF or independent review"
   },
   "last_failed": {
-    "run_id": 48710506657,
-    "commit": "db0d168c42a40076bfb784e383dbb16b8569df0e",
-    "error": "ClosureStatements.lean:21:23 unknown identifier i (sum binder scope)",
-    "repair": "explicitly parenthesized summand; no intended proposition change"
+    "run_id": 48711493187,
+    "error": "ClosureProof.lean:12 negation conversion; :79 subtype card simplification",
+    "repair": "explicit contradiction conversion and Fintype.card_coe rewrite"
   },
   "coverage_draft": {
     "path": "research/nightfall/2026-12-10-branch-magic/COVERAGE_DRAFT.json",
