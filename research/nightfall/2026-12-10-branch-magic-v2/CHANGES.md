@@ -1,6 +1,11 @@
-# Further corrections in v2.1 (second review round, 2026-12-10)
+# Changes in v2.2 against v2.1 (2026-12-10, second and third review rounds)
 
-Each point was checked before it was applied.
+Each point was checked before it was applied. A preview of the second-round PDF circulated with the v2.1 label; v2.2 is the first labelled release of these changes.
+
+- **Theorem 10.5(d), proof.** The rotation must be by −arg w, i.e. ζ ↦ ζ·w̄/|w| on V∖H: with ζ_θ = ζe^{iθ1_{V∖H}}, α picks up e^{−iθ}, so θ = −arg w makes every b real. The statement is unchanged.
+- **Theorem 6.5, proof.** L₀ = 2C√N is not rational in general although the theorem promises a rational L₀; now L₀ = 2C⌈√N⌉.
+- **Abstract.** The T-count 9 is again qualified as "among diagonal third-level memories" (the qualifier was lost in the v2 rewrite), matching Theorem I and Remark 13.5. Still 250 words.
+- **Version labels.** Date line "December 2026 (v2.2)"; bundle `branch-magic-v2.2-certificates.zip`.
 
 - **Lemma 3.3(iii)** was false as stated: an exact protocol may start with a redundant (e.g. constant) reading, and then the inequality reads A ≥ 1 + A. Now stated for the protocol's own length m (m ≥ 1 + sup A(fibre)), and for A(X) only when the protocol is shortest. Theorems 5.1 and 5.6 now apply it to a protocol of length at most a; their conclusions are unchanged.
 - **Proposition 19.1.** The proof did not establish the lower bound h_D(C^[1]) ≥ h_B: the block-projection argument fails whenever the light words of F already generate B (the Steane pair is such a case: B needs weight 4, F is generated in weight 3). The proposition now states d_eff·h_D(C) ≤ h_D(C^[1]) ≤ max(h_B, d_eff·h_D(C)), proves both bounds in full (including lo·lo = 1 and the description of the checks), and keeps equality when d_eff·h_D(C) ≥ h_B, which covers the Steane case h_D(C^[L]) = 4·3^L used later. A random search over 388 CSS pairs and outer codes found no counterexample to the unproved general lower bound; the paper says it is open and unused.

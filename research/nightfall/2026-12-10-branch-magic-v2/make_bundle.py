@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Build the certificate bundle named in Appendix A, reproducibly.
 
-    python3 make_bundle.py            # writes branch-magic-v2.1-certificates.zip and MANIFEST.sha256
+    python3 make_bundle.py            # writes branch-magic-v2.2-certificates.zip and MANIFEST.sha256
 
-The zip holds verify_all.py, checks/, logs/, the v2.1 manuscript source and PDF,
+The zip holds verify_all.py, checks/, logs/, the v2.2 manuscript source and PDF,
 README.md, CHANGES.md and MANIFEST.sha256. Entries are sorted and carry a fixed
 timestamp, so the same inputs give a byte-identical zip.
 """
@@ -12,7 +12,7 @@ import os
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-NAME = 'branch-magic-v2.1-certificates'
+NAME = 'branch-magic-v2.2-certificates'
 FILES = (['verify_all.py', 'README.md', 'CHANGES.md',
           'manuscript/Branch_to_Find_Magic_to_Hide_v2.tex',
           'manuscript/Branch_to_Find_Magic_to_Hide_v2.pdf']
