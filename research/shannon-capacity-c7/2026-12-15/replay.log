@@ -1,0 +1,224 @@
+./ATTRIBUTION.md: OK
+./LICENSE.md: OK
+./README.md: OK
+./certificate.json: OK
+./check_patch.py: OK
+./parent.json: OK
+./receipts/cpp.json: OK
+./receipts/python.json: OK
+./replay.sh: OK
+./upstream/data/bpz_seed.json: OK
+./upstream/data/claim.json: OK
+./upstream/data/exchanges.txt: OK
+./upstream/data/rectangles.json.gz: OK
+./upstream/data/rules.json: OK
+./upstream/data/side_codes.json.gz: OK
+./upstream/licenses/APACHE-2.0.txt: OK
+./upstream/licenses/CC-BY-4.0.txt: OK
+./upstream/licenses/Inan-NOTICE.txt: OK
+./upstream/licenses/LVfa-MIT.txt: OK
+./upstream/licenses/MIT.txt: OK
+./upstream/licenses/Sparks-MIT.txt: OK
+./verifiers/__pycache__/verify_c7_exact.cpython-312.pyc: OK
+./verifiers/run_negative_controls.py: OK
+./verifiers/verify_c7_exact.cpp: OK
+./verifiers/verify_c7_exact.py: OK
+PASS: exactly two appended side rectangles, factor library unchanged
+PASS: strict exact comparison with Kawane's cardinality, and 30-place root enclosure
+{
+  "verifier": "verify_c7_exact.cpp (Standalone C++17, zero external dependencies)",
+  "status": "PASS",
+  "elapsed_seconds": 0.380,
+  "certificate_sha256": "6a977dac0206c024a023eb9daad5ec603d4c8f676f530e49df9e43ea6f99541c",
+  "upstream_pins_verified": 6,
+  "rule_checks": 1887,
+  "ten_exchange_fiber_checks": 432297,
+  "num_factors": 324,
+  "factor_point_pairs": 2175375,
+  "total_side_rows": 21651,
+  "total_added_rows": 1236,
+  "side_pairs": 123122637,
+  "terminal_rectangles": 22001,
+  "terminal_pairs": 242011000,
+  "tail_checks": 379320,
+  "M": "139378758016266542232440236712932350120548233110087784564087850525724522430116509422373470712748437344506388503475398417292677650334901286371393406628401287006887539399447253186146709282767146676071677098462072046419768144932272322014240177679826057412510662374996873238024570164573433174875019014461243316428635153532092695735025823501096800318087334129472577",
+  "root": "3.258840747759352572653472940016",
+  "dominates_SparksC7X0022026": true,
+  "strict_30_place_root_enclosure": true
+}
+{
+  "verifier": "verify_c7_exact.py (Python stdlib, zero external dependencies)",
+  "status": "PASS",
+  "elapsed_seconds": 2.35,
+  "certificate_sha256": "6a977dac0206c024a023eb9daad5ec603d4c8f676f530e49df9e43ea6f99541c",
+  "upstream_pins_verified": 6,
+  "foundation": {
+    "rule_checks": 1887,
+    "ten_exchange_fiber_checks": 432297,
+    "ten_side": [
+      134753,
+      27512
+    ]
+  },
+  "side_books": {
+    "num_factors": 324,
+    "base_factors": 8,
+    "extra_factors": 316,
+    "factor_point_pairs": 2175375,
+    "total_side_rows": 21651,
+    "total_added_rows": 1236,
+    "side_pairs": 123122637,
+    "books": {
+      "3": {
+        "rows": 22,
+        "orig_rows": 21,
+        "added_rows": 1,
+        "pairs": 231,
+        "J": "49496015",
+        "Q": "12847295"
+      },
+      "4": {
+        "rows": 59,
+        "orig_rows": 59,
+        "added_rows": 0,
+        "pairs": 1711,
+        "J": "18185380033",
+        "Q": "5420679480"
+      },
+      "5": {
+        "rows": 177,
+        "orig_rows": 166,
+        "added_rows": 11,
+        "pairs": 15576,
+        "J": "6682859200815",
+        "Q": "2170364042183"
+      },
+      "6": {
+        "rows": 535,
+        "orig_rows": 493,
+        "added_rows": 42,
+        "pairs": 142845,
+        "J": "2456189457170401",
+        "Q": "842190296147016"
+      },
+      "7": {
+        "rows": 1511,
+        "orig_rows": 1383,
+        "added_rows": 128,
+        "pairs": 1140805,
+        "J": "902811994581531327",
+        "Q": "320093499704026007"
+      },
+      "8": {
+        "rows": 4358,
+        "orig_rows": 4104,
+        "added_rows": 254,
+        "pairs": 9493903,
+        "J": "331856021464040867777",
+        "Q": "119961732262728977688"
+      },
+      "9": {
+        "rows": 14989,
+        "orig_rows": 14189,
+        "added_rows": 800,
+        "pairs": 112327566,
+        "J": "121990576930227200695279",
+        "Q": "44485467297586959440997"
+      }
+    }
+  },
+  "outer": {
+    "dimension": 700,
+    "M": "139378758016266542232440236712932350120548233110087784564087850525724522430116509422373470712748437344506388503475398417292677650334901286371393406628401287006887539399447253186146709282767146676071677098462072046419768144932272322014240177679826057412510662374996873238024570164573433174875019014461243316428635153532092695735025823501096800318087334129472577",
+    "M_digits": 360,
+    "root": "3.258840747759352572653472940016",
+    "nodes_dedup": 264,
+    "representations": 49,
+    "tokens": 87,
+    "parents": 2401,
+    "rectangles": 22001,
+    "all_terminal_pairs": 242011000,
+    "prefix_separated_pairs": 241631680,
+    "tail_checks": 379320,
+    "unresolved_parent_pairs": 4571,
+    "dominates_prior_700d": {
+      "LVfa2026": true,
+      "SparksC72026": true,
+      "LaV2026": true,
+      "Feng2026e": true,
+      "SparksC7X0022026": true
+    },
+    "delta_M_vs_SparksC7X0022026": "33362897528198689579589511450721024707588816231366245187229825080110772907574005226648813515652173658230737832108840408960486927265448207959266759028730972197606524393621784064135266711655783126920108635142376854410368170849801334580557939539711309843242037707604086984682518449980634932443796285593435322122364911587805044725360880947381855474394711040"
+  }
+}
+{
+  "status": "PASS",
+  "baseline_positive_both_pass": true,
+  "controls_total": 7,
+  "controls_rejected_by_both": 7,
+  "controls": [
+    {
+      "id": "NC1_factor_adjacency",
+      "description": "Append C_7^5-adjacent vertex to extra factor 0",
+      "python_exit_code": 1,
+      "cpp_exit_code": 1,
+      "python_error": "\"error\": \"VERIFICATION FAILED: adjacent 5D vertices 38 and 37\"",
+      "cpp_error": "\"error\": \"VERIFICATION FAILED: 5D independence violation\"",
+      "rejected_by_both": true
+    },
+    {
+      "id": "NC2_duplicate_side_row",
+      "description": "Duplicate row 0 over row 1 in book k=3",
+      "python_exit_code": 1,
+      "cpp_exit_code": 1,
+      "python_error": "\"error\": \"VERIFICATION FAILED: duplicate row in book k=3: (0, 0, 0)\"",
+      "cpp_error": "\"error\": \"VERIFICATION FAILED: duplicate row at k=3\"",
+      "rejected_by_both": true
+    },
+    {
+      "id": "NC3_unseparated_side_pair",
+      "description": "Append distinct unseparated row colliding with row 0 in book k=4",
+      "python_exit_code": 1,
+      "cpp_exit_code": 1,
+      "python_error": "\"error\": \"VERIFICATION FAILED: unseparated side-row pair in book k=4 involving row 0\"",
+      "cpp_error": "\"error\": \"VERIFICATION FAILED: unseparated side-row pair at k=4\"",
+      "rejected_by_both": true
+    },
+    {
+      "id": "NC4_inflated_side_count",
+      "description": "Increment claimed sideCounts['9'][0] by +1",
+      "python_exit_code": 1,
+      "cpp_exit_code": 1,
+      "python_error": "\"error\": \"VERIFICATION FAILED: sideCounts mismatch at k=9: computed (121990576930227200695279, 44485467297586959440997) vs claimed (121990576930227200695280, 44485467297586959440997)\"",
+      "cpp_error": "\"error\": \"VERIFICATION FAILED: sideCounts mismatch at k=9\"",
+      "rejected_by_both": true
+    },
+    {
+      "id": "NC5_inflated_M",
+      "description": "Increment claimed outer cardinality M by +1",
+      "python_exit_code": 1,
+      "cpp_exit_code": 1,
+      "python_error": "\"error\": \"VERIFICATION FAILED: outer mass M mismatch\"",
+      "cpp_error": "\"error\": \"VERIFICATION FAILED: outer M mismatch\"",
+      "rejected_by_both": true
+    },
+    {
+      "id": "NC6_optimistic_root",
+      "description": "Increment 30th decimal digit of root by +1 (violates q^700 < M*10^21000)",
+      "python_exit_code": 1,
+      "cpp_exit_code": 1,
+      "python_error": "\"error\": \"VERIFICATION FAILED: strict 30-decimal root enclosure failed\"",
+      "cpp_error": "\"error\": \"VERIFICATION FAILED: strict 30-decimal root enclosure failed\"",
+      "rejected_by_both": true
+    },
+    {
+      "id": "NC7_tampered_upstream_pin",
+      "description": "Append 1 trailing space to upstream rules.json",
+      "python_exit_code": 1,
+      "cpp_exit_code": 1,
+      "python_error": "\"error\": \"VERIFICATION FAILED: upstream SHA-256 mismatch on rules.json: 98f2e0613d2656c928f402043b8e1f043a401bdf450ae0f93249d5589c2320e9 != 074adea9b28907e5a14cb40a1f7f34509e6c0a99d103ad915cd8c6044e479e80\"",
+      "cpp_error": "\"error\": \"VERIFICATION FAILED: upstream SHA-256 mismatch on rules.json: 98f2e0613d2656c928f402043b8e1f043a401bdf450ae0f93249d5589c2320e9\"",
+      "rejected_by_both": true
+    }
+  ]
+}
