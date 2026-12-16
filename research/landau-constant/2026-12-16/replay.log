@@ -1,0 +1,4 @@
+primary {'nodes': 2434, '2pt': 13, '3pt': 93, '4pt': 1114, 'prune': 0, 'pairs_checked': 19717367, 'pairs_skipped_j0': 19341912, 'unique_ic_rows': 1224, 'lemma1': {'chi_lt_1': True, 'F_xstar_gt_Qmin': True, 'T0_ok': True, 'T1_ok': True, 'T2_ok': True}}
+primary negative radius control rejected
+secondary {'nodes': 2434, '2pt': 13, '3pt': 93, '4pt': 1114, 'prune': 0, 'pairs_checked': 19717367, 'pairs_skipped_j0': 19341912, 'unique_ic_rows': 1224}
+secondary negative radius control rejected
