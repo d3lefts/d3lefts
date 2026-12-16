@@ -1,0 +1,32 @@
+SHA256SUMS.txt: OK
+certificate_38a.json: OK
+verify/verify.py: OK
+src/strip_bc_exact.cpp: OK
+src/kernel_a_stream.cpp: OK
+i_w [0.8447631, 0.0522695, 0.0248321, 0.0147803, 0.0100143, 0.007349, 0.0056904, 0.0045795, 0.0037945, 0.0032169, 0.002778, 0.0024358, 0.0021632, 0.0019422, 0.0017603, 0.0016086, 0.0014806, 0.0013716, 0.0012779]
+Retargeted K 1
+Retargeted K 2
+Retargeted K 3
+Retargeted K 4
+Retargeted K 5
+Retargeted K 6
+Retargeted K 7
+Retargeted K 8
+Retargeted K 9
+Retargeted K 10
+Retargeted K 1
+Retargeted K 2
+Retargeted K 3
+Retargeted K 4
+Retargeted K 5
+Retargeted K 6
+Retargeted K 7
+Retargeted K 8
+Retargeted K 9
+Retargeted K 10
+m_plain 71165930792032997 m_init 346621268032952 payoff 613984638504395 f 64828132639443304 r 943 min_slack 2008971482752
+k 30 scaled floor 998783903505412
+k 60 scaled floor 999875292372001
+k 100 scaled floor 1000080230414351
+Directed power transport and rational renewal passed; normalized mass >= 1000134815120795 / 10^15
+Negative control: stage 1 rejected.
