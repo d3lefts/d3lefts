@@ -1,0 +1,24 @@
+./README.md: OK
+./check_patch.py: OK
+./refined.json.gz: OK
+./replay.sh: OK
+./secant.py: OK
+./upstream/LICENSE: OK
+./upstream/LICENSES/DU-LICENSE.txt: OK
+./upstream/LICENSES/ERIKSSON-LICENSE.txt: OK
+./upstream/LICENSES/PINHO-LICENSE.txt: OK
+./upstream/LICENSES/UPSTREAM-CREDITS.md: OK
+./upstream/README.md: OK
+./upstream/cert_100a.json.gz: OK
+./upstream/verify.py: OK
+PASS: probes, probe maxima and congruence transfers unchanged
+PASS: upper bound 546537737493/1000000000000 gain over previous posted decimal 2903507/1000000000000
+  [PASS] 1_congruence_transfers: 329 transfer tables (182834 nonzero integer entries), all Q(sqrt(33)) distance matrices & multiplicities exact
+  [PASS] 2_auxiliary_inequalities: 5 active auxiliary inequalities verified exhaustively (zero floats)
+  [PASS] 3_exact_probe_maxima: X36: OK (tris=48, true_max=17313269594 <= claimed_B=17313269594, witness_score=17313269594) [11.24s]; D36: OK (tris=46, true_max=17254337496 <= claimed_B=17254337496, witness_score=17254337496) [2.90s]; D19_refl33: OK (tris=38, true_max=15912240642 <= claimed_B=15912240642, witness_score=15912240642) [0.43s]
+  [PASS] 4_exact_aggregation: K=98797532476, G=-6434563698, B=50479847732, active_radii=81
+  [PASS] 7_exact_clearing: u=546537737493/1000000000000, a=G-A=1017>0, b=K+A=92362967761>0, B=50479847732>0, exact_margin=17297941707823349774833 > 0, beats_live_0.547646912173=True
+PASS: secant replay covers [0,2048] in 8728 intervals (depth 13); worst lower bound [-6434564646.76270725052566983634836550826372 +/- 3.26e-33]
+PASS: analytic tail lower bound [-6274326866.10916181369642709798364224096849 +/- 1.75e-33] > -6434564715
+spectral floor rejected at t=0
+PASS: exact geometry, combinatorial maxima, spectral floor, and rational clearing
