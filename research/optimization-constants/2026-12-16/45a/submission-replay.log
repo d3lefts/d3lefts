@@ -1,0 +1,27 @@
+./LICENSE: OK
+./README.md: OK
+./certs/c45-51-profile/atoms_rest400_17.txt.gz: OK
+./certs/c45-51-profile/kappa.txt: OK
+./certs/c45-51-profile/result.json: OK
+./certs/c45-51-profile/vec_400.txt: OK
+./check_units.py: OK
+./event.py: OK
+./expected.txt: OK
+./gap.cpp: OK
+./independent.py: OK
+./prep_gap.py: OK
+./replay.sh: OK
+./result.py: OK
+./test_mod8.py: OK
+p8= [0, 0, 0, 8190, 0, 8190, 0, 8190] p4= [0, 8190, 0, 16380] multiplier= 1/48321
+mod4= 39671/79414 mod8= 39665/79414 gain= 3/39707
+PASS: 288 exact comparisons; all mod-8 laws coarsen to mod-4 laws.
+All 400 vector projections match literal residue unions exactly.
+base event 4/15 law sizes [7, 32, 40, 5, 4] 157 B pairs 1654 profile bins 25772
+calibration 1152917106568724469 1152917106568724470 4003596590632557 4003596590632558
+z_bins=1058195 y_bins=263682 y_mass=1
+Independent base law agrees on every nonzero-contrast bin: 25134
+Independent integer tent sum agrees: 2627532777420929093066102374194135266231189172885149
+Certified correction >= 6.7936409598087612771726654095779365617E-7
+Upper bound <= 0.48926096436500951686485549325297547533 < 0.489260965
+Exact upper: 1892283133870270725135668420700931974485806825668456769891/3867635621260287006281878309770592802157792859610865991680
