@@ -1,0 +1,13 @@
+0. The exact two-dimensional convolution (decimal Kronecker products) against direct summation, 20 random signed arrays with entries up to 10^60: identical
+remesh6.json: T = 3431803713/5000000000, C = 3431803713/5000000000, 107 knots, grid N = 147456, degree P = 12
+  hypotheses: a = Re gamma in [0.08935853739, 0.08935853739] > 0; max |psi_j - psi_0| = 0.889253 < pi/3; sup |d| on (0,1/2] <= 0.590436; kappa = max(T, that) <= 0.6863607426 < 1
+  separate C++ trial: 3 s
+  trial rho~: floating-point collocation, 5.1 s; delta~ of degree Q = 10, |delta - delta~| <= 2.33e-19
+  residual: two exact 2-D convolutions in 83.4 s, cell bounds in 28.7 s; max |R/t| <= 4.412e-7 at cell 1, delta-error term 4.94e-15
+  adaptive majorant: 1726 blocks, first 192 singleton cells; EN <= 2.0708670413429922916099256938197475461303065974532E-11, ED <= 1.0956885550573397550020006031090964048730332866078E-11
+  p~(1) = 0.1095301576003798 + -0.1519149740029734 i (series tails 5.74e-25), |p~(1)| in [0.1872832473829096, 0.1872832473829096]   (58.1 s)
+  denominator: far-field convolution 61.0 s, cells 157.1 s (108 with kinks treated exactly); largest error in A 2.11e-12; jump terms elsewhere exact to first order, remainder 1.30e-21 in total
+  int_0^(1/2) |p~| dt/(1-t) in [0.2728641599327070, 0.2728641599717171]
+  F <= (|p~(1)| + EN) / (Den~ - ED) = 0.1872832474036183 / 0.2728641599217501 = 0.6863607424929898
+  F >= 0.6863607421879548 (diagnostic lower bound); enclosure width 3.05e-10
+  claim C = 3431803713/5000000000: C - F_upper = 1.070e-10  ->  PASS   (448 s)
