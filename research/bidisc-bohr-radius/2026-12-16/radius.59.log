@@ -1,0 +1,19 @@
+PASS: K=12 (N=91), r=7471/24671 = 0.302825179360382...
+  B     = 0.999998006554733...
+  tail  = 0.000001892850882...
+  slack = 0.000000100594384... (> 0 EXACT)
+  Main (91x91) EXACT SPD: PASS (min diag-dom margin >= 0.9999999993) [0.04s]
+  All 88/88 Cube blocks (182x182) EXACT SPD: PASS (min margin >= 0.9999980601) [10.16s]
+  Total pure-stdlib zero-float verification time: 11.09s
+New Main exact determinant: positive; positive definite by rank-one downdate
+Transport slack: -5.41554982123257194823069154726E-12
+Traceback (most recent call last):
+  File "verify_transport.py", line 127, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "verify_transport.py", line 124, in main
+    check(slack>0,'REJECTED: larger claimed radius fails transport budget')
+  File "verify_transport.py", line 27, in check
+    if not condition: raise ValueError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: REJECTED: larger claimed radius fails transport budget
