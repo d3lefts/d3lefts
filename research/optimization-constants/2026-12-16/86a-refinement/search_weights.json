@@ -1,0 +1,21 @@
+{
+  "note": "These are numerical trial components, not individually certified witnesses. Only the assembled certificate is claimed.",
+  "weighted_components": [
+    [
+      "sonny_original.json",
+      "782219548605/17592186044416"
+    ],
+    [
+      "search_components/fine240_5e-07.json",
+      "10127099889863/17592186044416"
+    ],
+    [
+      "search_components/candidate150_5e-07.json",
+      "3959827437305/17592186044416"
+    ],
+    [
+      "search_components/candidate255_4e-07.json",
+      "2723039168643/17592186044416"
+    ]
+  ]
+}

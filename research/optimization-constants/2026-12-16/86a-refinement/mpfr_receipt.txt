@@ -1,0 +1,23 @@
+Layer A (exact GMP rational + mod-p irreducibility): PASS in 0.03s
+  Knots=5420, Aux polys=27, sum b*deg/m = 0.9018378634 < 1
+  Exact bound T/m = 24157895715742246089401463330329606712859013343360486320291/13380447119118400426570013888100169886806614255136162185216
+                  = 1.8054625156153929
+Layer B (256-bit MPFR certified roots + aux log-integrals): PASS in 20.15s
+  min_j int log|Q_j| dmu >= 4.941413e-08 > 0 (at j=0)
+  [Layer C] block 20/233 (cells 1043..1122, leaves=6600, max_depth=9, min_lb=1.916e-10, 16.8s)
+  [Layer C] block 40/233 (cells 2071..2076, leaves=12588, max_depth=11, min_lb=1.916e-10, 30.8s)
+  [Layer C] block 60/233 (cells 2637..2669, leaves=16554, max_depth=11, min_lb=1.916e-10, 42.7s)
+  [Layer C] block 80/233 (cells 3170..3186, leaves=20208, max_depth=11, min_lb=1.916e-10, 51.3s)
+  [Layer C] block 100/233 (cells 3597..3631, leaves=23403, max_depth=11, min_lb=1.916e-10, 59.0s)
+  [Layer C] block 120/233 (cells 3984..3995, leaves=25895, max_depth=11, min_lb=1.541e-10, 65.4s)
+  [Layer C] block 140/233 (cells 4335..4360, leaves=28325, max_depth=11, min_lb=1.541e-10, 71.3s)
+  [Layer C] block 160/233 (cells 4694..4710, leaves=30615, max_depth=11, min_lb=1.541e-10, 76.7s)
+  [Layer C] block 180/233 (cells 4984..4991, leaves=32098, max_depth=11, min_lb=1.541e-10, 80.6s)
+  [Layer C] block 200/233 (cells 5192..5197, leaves=33105, max_depth=11, min_lb=1.541e-10, 83.7s)
+  [Layer C] block 220/233 (cells 5371..5374, leaves=34219, max_depth=11, min_lb=1.541e-10, 86.8s)
+  [Layer C] block 233/233 (cells 5418..5418, leaves=34855, max_depth=12, min_lb=1.541e-10, 96.0s)
+Layer C (256-bit MPFR support positivity): PASS in 95.97s
+  cells=5419, blocks=233, leaves=34855, max_depth=12
+  min certified f(x) >= 1.541221e-10 > 0 (near x=2.43018770)
+VERDICT: VALID (total 116.14s)
+BEAT CHECK: PASS (2.169441e-06 strictly below target)
