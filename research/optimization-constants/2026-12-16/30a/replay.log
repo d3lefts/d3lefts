@@ -1,0 +1,10 @@
+PASS 30a upper: s=6 L=16 m=7 states=65536 prefix_checks=24772608 inner=131072 outer=65536
+K=2347761859/1000000000 M=59106542127/10000000000 U=1292543/100000; exact bound in [12925425959101/1000000000000, 6462712979551/500000000000] = [12.925425959101, 12.925425959102]
+CONTROL U_below_exact (12.92542): rejected (AssertionError)
+CONTROL K_lowered_2e-9: rejected (AssertionError: ('outer', 0))
+CONTROL M_below_m0: rejected (AssertionError)
+CONTROL g1_base_equals_1: rejected (AssertionError)
+CONTROL E_entry_halved: rejected (AssertionError: ('outer', 1234))
+CONTROL v1_entry_lowered_1pct: rejected (AssertionError: ('inner1', 777))
+CONTROL g0_entry_lowered_1pct: rejected (AssertionError: ('inner0', 135))
+PASS: predecessor-pair fixed points with overflow guards, both inner sums, outer inequalities, domino and strict power bracket
