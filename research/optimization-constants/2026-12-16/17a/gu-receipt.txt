@@ -1,0 +1,4 @@
+Gu exact off-diagonal replay: 26 intervals; O verified
+Refined O: 1053829089439/1000000000000 324627662019/1000000000000
+Gu diagonal replay: 457 rows, 78153 weight steps, exponent 1230936335241469/1000000000000000
+PASS: C_17a < 3.424434455 with the inherited analytic lemmas.
