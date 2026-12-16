@@ -1,0 +1,44 @@
+README.md: OK
+close_10a.py: OK
+controls.py: OK
+ehead_2403.py: OK
+engine_run_2403.log: OK
+engine_run_2403_mpfr1024_rejected.log: OK
+gu_verify.patch: OK
+head_2403.json: OK
+laurent_sha256.txt: OK
+mkinputs.py: OK
+rat_params.txt: OK
+recompute_head.sh: OK
+replay.sh: OK
+verify_gu_patched.py: OK
+== Gu's verify.py, unchanged (replays 1.77966856)
+sum of cancellations >= 915747155221/5000000000000000000
+W(R) - W(D) > 169 / 10^9
+W(R) - W((1-p)D + pL) > 6 / 10^9
+W(R) > 0.8826341959
+K_G(real) < 1.77966856
+== Gu's verify.py with the NIGHTFALL patch (gu_verify.patch)
+sum of cancellations >= 915747155221/5000000000000000000
+W(R) - W(D) > 169 / 10^9
+W(R) - W((1-p)D + pL) > 6 / 10^9
+W(R) > 0.88263520853
+K_G(real) < 1.77966652
+== Exact closure
+head_lo(N=2403) = 0.8826353645786887  sum_{3..2403}|c_k| <= 3.290590246767696e-05
+gamma(D) >= 0.8826350394786887 >= G_NEW = 441317519739/500000000000
+W(R) > 88263520853/100000000000   K_G(real) < pi/(2 W_LOWER) < 1.7796665163754417
+PASS: K_G(real) < 44491663/25000000 = 1.77966652
+== Negative controls
+REJECTED NC1 coefficient c_2001 moved by -1e-6 (beyond Du's range) -> FAIL: gamma(D) >= G_NEW
+REJECTED NC2 coefficient c_11 moved by +1e-9 (inside Du's range) -> FAIL: overlap with Du at k=11
+REJECTED NC3 tail bound understated (3245e-10) -> FAIL: tail cutoff
+REJECTED NC4 claim tightened to 1.77966651 -> FAIL: K_G(real) < CLAIM
+REJECTED NC5 frozen gamma bound G_NEW raised by 1e-12 -> FAIL: gamma(D) >= G_NEW
+controls rejected for the intended reason: 5 / 5
+== Du's FLINT head-error routine at N=2403, F=1792
+E_head(N=2403, F=1792) <= 4.874721086501876e-16 < ceiling 1e-15
+{'phase_upper': 7.62286094900233e-17, 'alias_l2_upper': 7.893176269511367e-17, 'freq_l2_upper': 7.774752008284627e-21, 'inner_l2_upper': 1.932140869174908e-61}
+== Negative control: ceiling 4e-16 must be rejected
+ValueError: Analytic E_head exceeds ceiling: 4.874721e-16 >= 4.000000e-16
+ALL CHECKS PASSED: K_G(real) < 1.77966652
