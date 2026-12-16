@@ -1,0 +1,3 @@
+Bernstein cover: 10 panels, max depth 9 , switch residual exceeds 1.47e-10
+Independent Sturm variations: 7 7
+PASS: Spencer discrepancy constant <= 2.7776191 for every positive dimension.

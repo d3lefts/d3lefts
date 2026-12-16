@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "replay.py", line 135, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "replay.py", line 110, in main
+    ck(c*c*gamma>v*T*T,'target width fails exact square comparison')
+  File "replay.py", line 15, in ck
+    if not test: raise ArithmeticError(reason)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ArithmeticError: target width fails exact square comparison
