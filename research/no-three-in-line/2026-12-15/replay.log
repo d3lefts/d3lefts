@@ -1,0 +1,22 @@
+./README.md: OK
+./check_refinement.py: OK
+./kawane-source.zip: OK
+./replay.sh: OK
+./waves.json: OK
+PASS C_98a EXACT ZERO-FLOAT VERIFICATION
+EXACT_FRACTION  = 1849818409062653201/1179648000000000000
+DECIMAL_FLOOR12 = 1.568110494878
+GAIN_OVER_GU    = +0.0001046412
+GAIN_MULTIPLIER = 24.6550x
+HOSTILE_CONTROLS= 12/12
+LIVE_FAST_TAIL  = False
+JSON_SHA256     = 3358e0c45a5d60e61c8e250ed88681f013917017d45dae6f12b5d48de8474b7e
+CANONICAL_SHA256= 5a896adf6a0a3d097618503b09dc5a8fe9cf13b6ceb5fa14801c4352cd826a57
+PASS: two exact Bernstein implementations, 24 and 48 subintervals
+Author-style minima: 0.000259 0.000242
+Independent minima: 0.000293 0.000286
+Mean height: 298210957/336000000
+Exact final mass: 12948729704808197407/8257536000000000000
+Strict lower bound: 1.5681105967698
+Gain above Kawane's exact mass: 6730957/66060288000000
+PASS: height-cap mutation rejected
