@@ -1,0 +1,4 @@
+PASS Fourier count, incumbent and candidate
+PASS literal clique counts, rounded upper bound, and wrong-weight control
+Exact candidate: 74914549705283230600451866438529054135/1657108492662805434606443703473304860884992
+PASS: no cut weight in this fixed family reaches the next lower 15-place decimal
