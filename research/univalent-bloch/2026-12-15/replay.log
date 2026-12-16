@@ -1,0 +1,16 @@
+./README.md: OK
+./candidate.json: OK
+./cap_fast.py: OK
+./fast_cover.py: OK
+./gupta/LICENSE: OK
+./gupta/original_candidate.json: OK
+./gupta/verifier/LICENSE-phicert: OK
+./gupta/verifier/my_check.py: OK
+./replay.sh: OK
+PASS: unchanged Gupta domain (all five arcs and R)
+PASS: exact arc disjointness for 10 pairs
+PASS: J enclosure [-0.0048035267410 +/- 2.97e-14] variation bounds [[3.1e-13 +/- 3.68e-15], [7.8e-13 +/- 6.68e-15], [3.4e-13 +/- 5.58e-15], [1.3e-13 +/- 5.49e-15], [9e-14 +/- 1.07e-15]]
+PASS: conformal radius is at least 1.523767720079429522857832871282125243583838170025046565569937229156494140625
+PASS: ratio is at most 0.6562680038843931841424340626380820248875203049010451650246977806091308593750 < 65626800389/100000000000
+PASS: Arb inradius cover {"boxes": 2721, "sector": 31, "circle": 96, "point": 1315, "slit": 599, "depth": 40, "rigorously_evaluated_arc_points": 1499}
+PASS: both radius inequalities for 57c < 0.65626800389
