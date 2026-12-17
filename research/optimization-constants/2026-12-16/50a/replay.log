@@ -1,0 +1,6 @@
+PASS: (3I+T_12+T_13+T_23)^2 = 6(3I+T_12+T_13+T_23) in exact Pauli arithmetic.
+PASS C50a >= 194491/312500 at (Fraction(40814503, 50000000), 36458076, 54259307, 65370205, Fraction(9219, 125000)) cells (17660, 15, 1)
+PASS invalid frame and unsupported large-angle controls rejected.
+PASS Arb AM–GM region 1 leaves 17660
+PASS Arb AM–GM region 2 leaves 15
+PASS Arb AM–GM region 3 leaves 1
