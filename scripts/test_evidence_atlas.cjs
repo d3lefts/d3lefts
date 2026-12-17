@@ -32,3 +32,35 @@ for(const f of ["index.html","publications.html","proof-receipts.html","recent-r
  assert(fs.readFileSync(path.join(dir,f),"utf8").includes('href="evidence-atlas.html"'));
 }
 console.log("PASS: fresh claim ingestion, receipt deduplication, proof-scope separation, safe export, four discovery links");
+
+// Exercise the actual worker transport, including size/digest enforcement.
+(async()=>{
+ const vm=require("node:vm"),{createHash,webcrypto}=require("node:crypto");
+ const row={declaration:"Nightfall.worker", run:100,job:101,blob:"1".repeat(40),head:"2".repeat(40),path:"research/test.lean",line:1};
+ const bytes=JSON.stringify([row]),digest=createHash("sha256").update(bytes).digest("hex");
+ const shard="proof-receipt-batches/records-"+digest+".json";
+ const manifest=JSON.stringify({schema:"nightfall.proof-receipt-shards.v1",summary:{count:1,unique:1,unresolved:0,rows:[row]},
+  last_scan:{utc:"2026-12-17T00:00:00Z"},shards:{records:[{path:shard,sha256:digest,bytes:Buffer.byteLength(bytes),count:1}],unresolved:[]}});
+ const legacy=JSON.stringify({schema:"nightfall.proof-receipt-index.v1",records:[row],unresolved:[]});
+ async function worker(full,{tampered=false,legacyMode=false}={}){
+  const seen=[];let result;
+  const sandbox={NFEvidence:N,importScripts(){},Response,TextDecoder,Uint8Array,AbortSignal,crypto:webcrypto,
+   self:{postMessage(message){result=message;}},
+   fetch:async url=>{
+    seen.push(url);
+    if(url.endsWith("proof-receipts-manifest.json"))return legacyMode?new Response(null,{status:404}):new Response(manifest);
+    if(url.endsWith(shard))return new Response(tampered?bytes.replace("worker","wronger"):bytes);
+    if(url.endsWith("proof-receipts-live.json")&&legacyMode)return new Response(legacy);
+    return new Response(null,{status:404});
+   }};
+  vm.runInNewContext(fs.readFileSync(path.join(dir,"evidence-atlas-worker.js"),"utf8"),sandbox);
+  await sandbox.self.onmessage({data:{full}});
+  return {result,seen};
+ }
+ let x=await worker(false);
+ assert.equal(x.result.data.unique,1);assert.equal(x.seen.length,1,"compact view does not request batches");
+ x=await worker(true);assert.equal(x.result.data.records[0].declaration,row.declaration);assert.equal(x.seen.length,2);
+ assert.equal((await worker(true,{tampered:true})).result.ok,false);
+ x=await worker(false,{legacyMode:true});assert.equal(x.result.data.count,1);assert.equal(x.seen.length,2);
+ console.log("PASS: compact manifest, verified full-shard read, rejected mutation, and legacy fallback");
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,7 +1,6 @@
 "use strict";
 document.addEventListener("DOMContentLoaded",async()=>{
   const $=id=>document.getElementById(id),repo="https://github.com/d3lefts/d3lefts";
-  const liveURL="https://raw.githubusercontent.com/d3lefts/d3lefts/proof-receipt-data/proof-receipts-live.json";
   const node=(tag,text,klass)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(klass)el.className=klass;return el;};
   const link=(label,url)=>{const a=node("a",label);a.href=url;return a;};
   const sha=s=>typeof s==="string"&&/^[a-f0-9]{40}$/.test(s);
@@ -9,14 +8,40 @@ document.addEventListener("DOMContentLoaded",async()=>{
   const source=(path,head,line)=>repo+"/blob/"+head+"/"+path.split("/").map(encodeURIComponent).join("/")+(number(line)?"#L"+line:"");
   const safePath=p=>typeof p==="string"&&!p.split("/").includes("..")&&!p.startsWith("/");
   async function get(url,schema){const r=await fetch(url,{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();if(d.schema!==schema)throw Error("Unexpected schema");return d;}
-  const [historical,live]=await Promise.allSettled([get("proof-passport-v3.json","nightfall.generated-proof-passports.v3"),get(liveURL,"nightfall.proof-receipt-index.v1")]);
+  function fetchIndex(full){
+    return new Promise((resolve,reject)=>{
+      const worker=new Worker("evidence-atlas-worker.js");
+      const finish=(cb,value)=>{clearTimeout(timer);worker.terminate();cb(value);};
+      const timer=setTimeout(()=>finish(reject,Error("Receipt index timed out")),full?100000:53000);
+      worker.onmessage=e=>e.data?.ok?finish(resolve,e.data.data):finish(reject,Error("Receipt feed unavailable"));
+      worker.onerror=()=>finish(reject,Error("Receipt feed unavailable"));
+      worker.postMessage({full});
+    });
+  }
+  const [historical,live]=await Promise.allSettled([get("proof-passport-v3.json","nightfall.generated-proof-passports.v3"),fetchIndex(false)]);
   const h=historical.status==="fulfilled"?historical.value:null,l=live.status==="fulfilled"?live.value:null;
   const legacy=(h?.records||[]).map(r=>({...r,layer:"legacy",label:r.title||r.original_id||r.id}));
-  const current=(l?.records||[]).map(r=>({...r,layer:"live",label:r.declaration,state:r.kind}));
-  const leads=(l?.unresolved||[]).map(r=>({...r,layer:"unresolved",label:r.workflow,state:"Unresolved — not a named receipt"}));
-  $("receipt-status").textContent=(l?"Live feed accessible. ":"Live feed unavailable; showing the frozen archive only. ")+(h?"Historical archive accessible.":"Historical archive unavailable.");
-  $("receipt-summary").textContent=current.length+" live named observations · "+legacy.length+" historical references · "+leads.length+" unresolved leads"+(l?.last_scan?.utc?" · Last scan "+l.last_scan.utc:" · No automated scan recorded yet");
-  const rows=[...current.reverse(),...legacy,...leads];
+  let rows=[];
+  function setRows(records,unresolved=[]){
+    rows=[...records].sort((a,b)=>b.run-a.run||b.job-a.job).map(r=>({...r,layer:"live",label:r.declaration,state:r.kind})).concat(legacy,
+      unresolved.map(r=>({...r,layer:"unresolved",label:r.workflow,state:"Unresolved — not a named receipt"})));
+  }
+  setRows(l?.rows||[]);
+  $("receipt-status").textContent=l?"Showing recent named receipts. Load the full index to search every published batch and unresolved lead.":"Live feed unavailable; showing the frozen archive only.";
+  $("receipt-summary").textContent=(l?.count||0)+" published named observations · "+legacy.length+" historical references · "+(l?.unresolved||0)+" unresolved leads"+(l?.scan?.utc?" · Last published scan "+l.scan.utc:"")+(l?.scan?.budget_exhausted?" · Scan partial (job budget reached)":"");
+  $("receipt-load-full").addEventListener("click",async()=>{
+    $("receipt-load-full").disabled=true;
+    $("receipt-status").textContent="Loading and checking the full receipt index…";
+    try{
+      const data=await fetchIndex(true);
+      setRows(data.records,data.unresolved);
+      $("receipt-status").textContent="Full published index loaded. Named receipts, historical references and unresolved leads retain their original scopes.";
+      limit=30;render();$("receipt-load-full").hidden=true;
+    }catch{
+      $("receipt-status").textContent="Full index unavailable or above the browser limit. Recent receipts and the archive remain available.";
+      $("receipt-load-full").disabled=false;
+    }
+  });
   let limit=30;
   function render(){
     const q=$("receipt-search").value.toLowerCase().trim(),mode=$("receipt-mode").value;

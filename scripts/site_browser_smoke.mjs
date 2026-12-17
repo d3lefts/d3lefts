@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import {createServer} from "node:http";
 import {readFile} from "node:fs/promises";
 import {join,normalize,resolve,sep} from "node:path";
@@ -61,8 +62,13 @@ try{
    const headers={"access-control-allow-origin":"*"};
    let version=0;
    const entry=(i)=>({run:800010+i,job:900001,declaration:"Nightfall.AtlasFixture.endpoint"+i,blob:String(2+i).repeat(40),head:"1".repeat(40),path:"research/nightfall/Fixture.lean",line:4,kind:"observed-named-ci-report",axioms:[]});
+   const chunkBody=JSON.stringify([entry(0),entry(1)]);
+   const digest=createHash("sha256").update(chunkBody).digest("hex");
+   const chunkPath="proof-receipt-batches/records-"+digest+".json";
    const routes=[
+    ["https://raw.githubusercontent.com/**/"+chunkPath,r=>r.fulfill({headers,contentType:"application/json",body:chunkBody})],
     ["**/git/ref/heads/proof-receipt-data",r=>r.fulfill({headers,json:{object:{sha:String(2+version).repeat(40)}}})],
+    ["https://raw.githubusercontent.com/**/proof-receipts-manifest.json",r=>r.fulfill({headers,json:{schema:"nightfall.proof-receipt-shards.v1",summary:{count:version?2:1,unique:version?2:1,unresolved:0,rows:version?[entry(0),entry(1)]:[entry(0)]},shards:{records:[{path:chunkPath,sha256:digest,count:2,bytes:Buffer.byteLength(chunkBody)}],unresolved:[]},last_scan:{utc:"2026-12-18T01:00:00Z",budget_exhausted:true}}})],
     ["https://raw.githubusercontent.com/**/proof-receipts-live.json",r=>r.fulfill({headers,json:{schema:"nightfall.proof-receipt-index.v1",records:version?[entry(0),entry(1)]:[entry(0),entry(0)],last_scan:{utc:"2026-12-18T01:00:00Z",budget_exhausted:true},unresolved:[{}]}})],
     ["https://raw.githubusercontent.com/**/CLAIMS.json",r=>r.fulfill({headers,json:{schema_version:"1.0",claims:[{id:"NF-ATLAS-LIVE",title:"New catalogue claim",validity:"analytic"}]}})],
     ["**/recent-research.json",r=>r.fulfill({headers,json:{schema:"nightfall.recent-research-passports.v1",claims:[{id:"journal-"+version,title:"Live journal discovery "+version,tier:"analytic"}]}})]
@@ -87,6 +93,12 @@ try{
    const [csv]=await Promise.all([page.waitForEvent("download"),page.getByRole("button",{name:"Export filtered CSV"}).click()]);
    assert.equal(csv.suggestedFilename(),"nightfall-evidence-reviews.csv");
    assert.ok((await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=3,"Evidence Atlas fits "+width+"px");
+   await page.goto(origin+"proof-receipts.html",{waitUntil:"load"});
+   await page.getByText("Showing recent named receipts.",{exact:false}).waitFor();
+   await page.getByRole("button",{name:"Load full receipt index"}).click();
+   await page.getByText("Full published index loaded.",{exact:false}).waitFor();
+   await page.locator("#receipt-search").fill("endpoint1");
+   await page.getByRole("heading",{name:"Nightfall.AtlasFixture.endpoint1"}).waitFor();
    for(const [url,handler] of routes)await ctx.unroute(url,handler);
   }
   // The Theory Atlas is a real browser integration, not merely a JSON join.
