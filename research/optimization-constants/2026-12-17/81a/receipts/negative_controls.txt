@@ -1,0 +1,10 @@
+refused: python3 -I lemma/lemma81.py 256 1000000 1000000 185/1000 175/1000
+}
+refused: env LEMMA_NC=c1 python3 lemma/lemma81_check.py 64 10000 10000 1 1
+AssertionError: c != c1*c2
+refused: python3 -I check/upper_iv.py 479/2000 567/1000 9/40 179/1000 19/100 12000 6000 2076090/1000000
+FAIL: upper bound not below 2076090/1000000
+refused: python3 -I check/upper_iv.py 24/100 57/100 25/100 91/100 91/100 12000 6000 2076091/1000000
+FAIL: upper bound not below 2076091/1000000
+refused: python3 -I check/upper_iv.py 23/100 567/1000 9/40 179/1000 19/100 12000 6000 2076091/1000000
+FAIL: z0 >= zmin1

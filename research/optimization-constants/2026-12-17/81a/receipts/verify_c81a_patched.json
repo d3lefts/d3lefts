@@ -1,0 +1,37 @@
+{
+  "constant": "C_81a",
+  "elapsed_ms": 36,
+  "negative_controls": {
+    "NC1_overtight_target": "REFUSED: Upper bound 2.0760905432 failed target 2.0760900000",
+    "NC2_Hm_negativity": "REFUSED: H_m >= 0 condition (a - 1/2 + rho_min > 0) violated",
+    "NC3_t_too_large": "REFUSED: 1/t >= 4 check for Section 2 tail error failed",
+    "NC4_z0_below_lemma_range": "REFUSED: z0 >= ZMIN1 required for Lemma (1') at z",
+    "NC5_gu_params_above_target": "REFUSED: Upper bound 2.0762041027 failed target 2.0760910000",
+    "NC6_corrupt_B0_above_target": "REFUSED: Upper bound 2.0762886659 failed target 2.0760910000",
+    "NC7_gu_lemma_constant": "REFUSED: Upper bound 2.0762963712 failed target 2.0760910000"
+  },
+  "negative_controls_refused": 7,
+  "parameters": {
+    "B0": "9/40",
+    "a": "567/1000",
+    "kappa1(z>=12000)": "179/1000",
+    "kappa2(z>=6000)": "19/100",
+    "t": "479/2000"
+  },
+  "python_version": "3.13.18",
+  "result": {
+    "B_rem": "1.8415888497",
+    "U": "44.82712600",
+    "bound_certified": "C_81a < 2.076091",
+    "c": "714063/500000",
+    "eps": "0.00074384",
+    "first_A": "0.000130665231",
+    "pole": "0.2294471949",
+    "second_B": "0.000000383491",
+    "upper_bound_10d": "2.0760905432",
+    "zeros": "0.0050544986"
+  },
+  "runtime_arch": "x86_64",
+  "runtime_os": "Linux",
+  "status": "CERTIFIED_PASS"
+}

@@ -1,0 +1,11 @@
+PASS: K=14 (N=120), r=5202498353/17179869184 = 0.302825260034296...
+  B     = 0.999999784681776...
+  tail  = 0.000000186071435...
+  slack = 0.000000029246788... (> 0 EXACT)
+  Main (120x120) EXACT SPD: PASS (min diag-dom margin >= 0.9999999999) [0.14s]
+  All 117/117 Cube blocks (240x240) EXACT SPD: PASS (min margin >= 0.9999986296) [419.82s]
+  Total pure-stdlib zero-float verification time: 422.81s
+
+real	7m9.587s
+user	7m5.158s
+sys	0m2.223s

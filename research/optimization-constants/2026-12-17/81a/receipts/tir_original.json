@@ -1,0 +1,34 @@
+{
+  "constant": "C_81a",
+  "elapsed_ms": 33,
+  "negative_controls": {
+    "NC1_overtight_target": "REFUSED: Upper bound 2.0762963712 failed target 2.0762900000",
+    "NC2_Hm_negativity": "REFUSED: H_m >= 0 condition (a - 1/2 + rho_min > 0) violated",
+    "NC3_t_too_large": "REFUSED: 1/t >= 4 check for Section 2 tail error failed",
+    "NC4_z0_below_6440": "REFUSED: z0 >= 6440 required for Eq (1)",
+    "NC5_gu_params_above_target": "REFUSED: Upper bound 2.0763988276 failed target 2.0762990000",
+    "NC6_corrupt_B0_above_target": "REFUSED: Upper bound 2.0764934508 failed target 2.0762990000"
+  },
+  "negative_controls_refused": 6,
+  "parameters": {
+    "B0": "1/4",
+    "a": "57/100",
+    "t": "6/25"
+  },
+  "python_version": "3.13.18",
+  "result": {
+    "B_rem": "1.8415888497",
+    "U": "44.83259800",
+    "bound_certified": "C_81a < 2.076299",
+    "c": "716799/500000",
+    "eps": "0.00371427",
+    "first_A": "0.000128722106",
+    "pole": "0.2296101631",
+    "second_B": "0.000000395909",
+    "upper_bound_10d": "2.0762963712",
+    "zeros": "0.0050973584"
+  },
+  "runtime_arch": "x86_64",
+  "runtime_os": "Linux",
+  "status": "CERTIFIED_PASS"
+}

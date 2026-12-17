@@ -1,0 +1,39 @@
+./PR_SUMMARY.md: OK
+./README.md: OK
+./certificate/k14_5202498353-17179869184.json.xz: OK
+./replay.sh: OK
+./solver/LICENSE: OK
+./solver/k10_4192-13843from9.json.xz: OK
+./solver/run14.sh: OK
+./solver/solve.py: OK
+./solver/warmstart.py: OK
+./tools/ext59.py: OK
+./tools/kawfmt.py: OK
+./tools/negctl59.py: OK
+./tools/polish59.py: OK
+./verifiers/kawane/LICENSE: OK
+./verifiers/kawane/verify_c59a_k12.py: OK
+./verifiers/kirschenman/LICENSE: OK
+./verifiers/kirschenman/verify_stdlib.py: OK
+== 1. Kirschenman's exact verifier (unmodified, MIT): interval LDL on 2 main + 234 cube LMIs
+PASS K=14 r=5202498353/17179869184 cubes=234 mains=2 B=70368729025991/70368744177664 tail<=1860714357/10000000000000000 slack>=314034994881598457/10737418240000000000000000 elapsed=379.812s
+== 2. Kawane's zero-float verifier (unmodified, Apache-2.0) on the same certificate in its format
+wrote certificate/k14_kawane_format.json.gz
+PASS: K=14 (N=120), r=5202498353/17179869184 = 0.302825260034296...
+  B     = 0.999999784681776...
+  tail  = 0.000000186071435...
+  slack = 0.000000029246788... (> 0 EXACT)
+  Main (120x120) EXACT SPD: PASS (min diag-dom margin >= 0.9999999999) [0.15s]
+  All 117/117 Cube blocks (240x240) EXACT SPD: PASS (min margin >= 0.9999986296) [104.80s]
+  Total pure-stdlib zero-float verification time: 107.84s
+== 3. Negative controls: five tampered copies must each be rejected by verifier 1
+REJECTED: radius +2e-8: ValueError: LDL pivot 177 not certified positive
+REJECTED: radius 0.302825280: ValueError: LDL pivot 177 not certified positive
+REJECTED: B - 1e-7: ValueError: LDL pivot 102 not certified positive
+REJECTED: one cube Z entry +2^-18: ValueError: LDL pivot 130 not certified positive
+REJECTED: one Z0 diagonal +2^-8: ValueError: LDL pivot 105 not certified positive
+ALL NEGATIVE CONTROLS REJECTED
+
+real	17m51.172s
+user	65m9.147s
+sys	0m11.801s

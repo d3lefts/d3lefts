@@ -1,0 +1,10 @@
+--- a/src/solver_s2red.cpp
++++ b/src/solver_s2red.cpp
+@@ -31,6 +31,7 @@
+ #include <thread>
+ #include <unistd.h>
+ #include <utility>
++#include <mutex>
+ #include <vector>
+ 
+ using namespace std;

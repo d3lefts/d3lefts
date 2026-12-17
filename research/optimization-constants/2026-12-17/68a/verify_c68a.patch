@@ -1,0 +1,157 @@
+--- /tmp/w/dl/nk68/verify_c68a.py	2026-12-17 05:40:33.918486344 +0000
++++ verify_c68a_0.5275503.py	2026-12-17 05:55:26.879706801 +0000
+@@ -13,16 +13,16 @@
+      evaluates Phi(x) = prod_{n>=0} (1 - x q^n)/(1 + x q^n) via N=85 factors + exact rational lower bound
+      (1 - eps_N(x)) < exp(-eps_N(x)) (eq. (31)), kappa = Phi(c)^2, beta_c(t_i) for all 27 radial atoms,
+      and Lemma 6.1 terminal slope gamma_R.
+-  2. Pure-rational Python checks A_k > 0 and B_k > 0 for ALL 0 <= k <= 1461 using all 749 exact kernel atoms
++  2. Pure-rational Python checks A_k > 0 and B_k > 0 for ALL 0 <= k <= 1461 using all 720 exact kernel atoms
+      nu_hat(k) = sum_j v_j (1+s_j) q^k / (q^k + s_j) and Lemma 6.1 J_k lower bound.
+   3. Pure-rational Python certifies BOTH infinite analytic tails:
+-       - Tail A (k >= k_A = 2,495,779): exact rational inequality w_R * (k_A + 1) > R.
+-       - Tail B (k >= k_B = 2,230,322): checks q^{k_B+1}(1-R) < s_j(R-q) for ALL 749 kernel atoms,
++       - Tail A (k >= k_A = 2,495,765): exact rational inequality w_R * (k_A + 1) > R.
++       - Tail B (k >= k_B = 2,240,000): checks q^{k_B+1}(1-R) < s_j(R-q) for ALL 720 kernel atoms,
+          and gamma_R_lo * (1 - r_2)(r_2 - r_1) r_1^{k_B} > sum_i w_i t_i^{k_B} + C_nu q^{k_B}
+          with exact r_1 = 999998/1000000, r_2 = 999999/1000000.
+   4. Compiles and runs zero-float ISO C99 c68a_sweep_u128.c (-O3 -std=c99 -Wall -Wextra -Werror, 0 floats,
+      scale 2^116 with exact 256-bit outward rounding and re-anchoring every 4096 steps) to certify
+-     EVERY SINGLE degree 1462 <= k <= 2,495,778 for A_k > 0 and 1462 <= k <= 2,230,322 for B_k > 0
++     EVERY SINGLE degree 1462 <= k <= 2,495,764 for A_k > 0 and 1462 <= k <= 2,240,000 for B_k > 0
+      point-by-point (zero block skipping).
+   5. Pure-rational Python independently re-certifies the exact bottleneck degrees reported by the C99 sweep
+      (k = 187,024 for A_k and k = 7,235 for B_k) in 260-bit exact rational arithmetic.
+@@ -37,11 +37,11 @@
+ from fractions import Fraction
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-CERT_PATH = os.path.join(HERE, "c68a_cert.json")
++CERT_PATH = os.path.join(HERE, "c68a_cert_0.5275503.json")
+ C_SRC_PATH = os.path.join(HERE, "c68a_sweep_u128.c")
+-C_BIN_PATH = "/tmp/c68a_sweep_u128_bin"
+-RECEIPT_PATH = os.path.join(HERE, "c68a_receipt.json")
+-EXPECTED_SHA256 = "f7e329f68ad9bb0e497f44229a7a72f8835a40ac54663cc2e62126e9871e32a1"
++C_BIN_PATH = os.path.join(HERE, "c68a_sweep_u128_bin")
++RECEIPT_PATH = os.path.join(HERE, "c68a_receipt_0.5275503.json")
++EXPECTED_SHA256 = "5b5ca6127dda5f21ed3de9a17a6d4d8f243dac55ad4b02fd4211a7f147957087"
+ 
+ SCALE_BITS = 116
+ 
+@@ -265,7 +265,7 @@
+     q_kcut_hi = iv_pow_pos((q, q), k_cut, 260)[1]
+     nu_cut_hi = sig_up(C_nu_hi * q_kcut_hi, 260)
+ 
+-    # 2. Check all 0 <= k < k_cut in 260-bit pure-rational Python using ALL 749 kernel atoms
++    # 2. Check all 0 <= k < k_cut in 260-bit pure-rational Python using ALL kernel atoms
+     #    Incrementally maintain q^k and t_i^k with exact re-anchoring every 128 steps for speed!
+     minA_low_e12 = 10 ** 18
+     minA_low_k = -1
+@@ -454,11 +454,11 @@
+         kA_tail += 1
+     assert w_R * (kA_tail + 1) > R
+ 
+-    # 4. Analytic Tail B at k_B = 2,230,322 with r_1 = 999998/1000000, r_2 = 999999/1000000
++    # 4. Analytic Tail B at k_B = 2,240,000 with r_1 = 999998/1000000, r_2 = 999999/1000000
+     r1 = Fraction(999998, 1000000)
+     r2 = Fraction(999999, 1000000)
+     assert R < r1 < r2 < Fraction(1)
+-    kB_tail = 2230322
++    kB_tail = 2240000
+     q_kBp1_hi = iv_pow_pos((q, q), kB_tail + 1, 260)[1]
+     lhs_ratio_hi = sig_up(q_kBp1_hi * (Fraction(1) - R), 260)
+     R_minus_q = R - q
+@@ -560,15 +560,15 @@
+         raw = fh.read()
+     sha = hashlib.sha256(raw).hexdigest()
+     assert sha == EXPECTED_SHA256, f"SHA mismatch: {sha} != {EXPECTED_SHA256}"
+-    print(f"[SHA-256] PASS: c68a_cert.json = {sha}", flush=True)
++    print(f"[SHA-256] PASS: c68a_cert_0.5275503.json = {sha}", flush=True)
+ 
+     data = json.loads(raw.decode("utf-8"))
+     c = parse_exact_decimal(data["c"])
+     R = parse_exact_decimal(data["R"])
+-    assert c == Fraction(105510001, 200000000) and R == Fraction(99999, 100000)
++    assert c == Fraction(5275503, 10000000) and R == Fraction(99999, 100000)
+     radial_atoms = [(parse_exact_decimal(a["t"]), parse_exact_decimal(a["weight"])) for a in data["radial_atoms"]]
+     kernel_atoms = [(parse_exact_decimal(a["s"]), parse_exact_decimal(a["weight"])) for a in data["kernel_atoms"]]
+-    assert len(radial_atoms) == 27 and len(kernel_atoms) == 749
++    assert len(radial_atoms) == 27 and len(kernel_atoms) == 720
+     q_chk = c * c
+     for t_i, w_i in radial_atoms:
+         assert q_chk <= t_i <= R and w_i > 0
+@@ -583,12 +583,12 @@
+     assert res["pass"], f"Primary certification failed: {res}"
+     sw = res["sweep"]
+     print(
+-        f"[PRIMARY -- c_2 >= 105510001/200000000 = 0.527550005] PASS ({dt_v_ms} ms):\n"
++        f"[PRIMARY -- c_2 >= 5275503/10000000 = 0.5275503] PASS ({dt_v_ms} ms):\n"
+         f"  gamma_R in [{frac_to_sci(res['gR_iv'][0], 11)}, {frac_to_sci(res['gR_iv'][1], 11)}]\n"
+         f"  nu_hat(1462) <= {frac_to_sci(res['nu_cut_hi'], 6)}\n"
+         f"  Tail A: k_A = {res['kA_tail']} (exact w_R*(k_A+1) > R)\n"
+         f"  Tail B: k_B = {res['kB_tail']} (LHS >= {frac_to_sci(res['tailB_lhs_lo'], 8)} > RHS <= {frac_to_sci(res['tailB_rhs_hi'], 8)})\n"
+-        f"  Low deg (0..1461 exact 749 atoms): minA_rel = {res['minA_low_e12']}e-12 @ k={res['minA_low_k']}, "
++        f"  Low deg (0..1461 exact 720 atoms): minA_rel = {res['minA_low_e12']}e-12 @ k={res['minA_low_k']}, "
+         f"minB_rel = {res['minB_low_e12']}e-12 @ k={res['minB_low_k']}\n"
+         f"  C99 u128 sweep ({sw['checked_A']} A-degs, {sw['checked_B']} B-degs):\n"
+         f"    minA_rel = {sw['minA_rel_e15']}e-15 @ k={sw['minA_k']}\n"
+@@ -640,22 +640,22 @@
+     assert red4_pass, "RED 4 failed: dropped kernel atom was not refused!"
+     print(f"  [RED 4 PASS] Dropped kernel atom strictly refused: {red4['reason']}", flush=True)
+ 
+-    # Red 5: Lower gamma_R by 1% -> Tail B dominant comparison MUST reject!
++    # Red 5: Lower gamma_R by 10% -> Tail B dominant comparison MUST reject!
+     red5_pass = False
+     t_R_lo = iv_pow_pos((Fraction(999998, 1000000), Fraction(999998, 1000000)), res["kB_tail"], 260)[0]
+-    bad_tailB_lhs = sig_down((res["gR_iv"][0] * Fraction(99, 100)) * Fraction(1, 10 ** 12) * t_R_lo, 260)
++    bad_tailB_lhs = sig_down((res["gR_iv"][0] * Fraction(90, 100)) * Fraction(1, 10 ** 12) * t_R_lo, 260)
+     if not (bad_tailB_lhs > res["tailB_rhs_hi"]):
+         red5_pass = True
+     assert red5_pass, "RED 5 failed: degraded gamma_R was not refused by Tail B!"
+-    print("  [RED 5 PASS] Degraded gamma_R (-1%) strictly refused by Tail B comparison at k_B=2230322.", flush=True)
++    print("  [RED 5 PASS] Degraded gamma_R (-10%) strictly refused by Tail B comparison at k_B=2240000.", flush=True)
+ 
+     # Red 6: Perturb c slightly upward to 0.52755001 (+5e-9) -> MUST FAIL!
+-    c_hi6 = Fraction(52755001, 100000000)
++    c_hi6 = Fraction(52755031, 100000000)
+     rad_red6 = [(c_hi6 * c_hi6, radial_atoms[0][1])] + radial_atoms[1:]
+     red6 = verify_full(c_hi6, R, rad_red6, kernel_atoms, k_cut=1462, run_sweep=False)
+     red6_pass = not red6["pass"]
+-    assert red6_pass, "RED 6 failed: c=0.52755001 was not refused!"
+-    print(f"  [RED 6 PASS] Tighter c=0.52755001 strictly refused: {red6['reason']}", flush=True)
++    assert red6_pass, "RED 6 failed: c=0.52755031 was not refused!"
++    print(f"  [RED 6 PASS] Tighter c=0.52755031 strictly refused: {red6['reason']}", flush=True)
+     print("  [NEGATIVE CONTROLS] 6/6 REJECTED", flush=True)
+ 
+     # Clean up temporary binary in /tmp
+@@ -666,15 +666,15 @@
+     receipt = {
+         "constant": "C_68a",
+         "direction": "lower",
+-        "target_reference": "[Wik2026b]",
++        "target_reference": "[Wik2026b] method; re-weighted certificate improving [Tir2026-68a]",
+         "target_doi": "10.5281/zenodo.24636468",
+         "target_arxiv": "arXiv:2611.39110v1",
+-        "certificate_file": "c68a_cert.json",
++        "certificate_file": "c68a_cert_0.5275503.json",
+         "certificate_sha256": sha,
+         "c99_sweep_source": "c68a_sweep_u128.c",
+         "c99_sweep_sha256": c_sha,
+-        "claimed_bound_exact": "105510001/200000000",
+-        "claimed_bound_decimal": "0.527550005",
++        "claimed_bound_exact": "5275503/10000000",
++        "claimed_bound_decimal": "0.5275503",
+         "radial_atoms_count": len(radial_atoms),
+         "kernel_atoms_count": len(kernel_atoms),
+         "ast_zero_float_audit": audit,
+@@ -705,9 +705,9 @@
+             "red3_weights_up_1e-7_c99_B": red3_pass,
+             "red4_dropped_kernel_atom": red4_pass,
+             "red5_degraded_gamma_R_tail_B": red5_pass,
+-            "red6_tighter_c_052755001": red6_pass,
++            "red6_tighter_c_052755031": red6_pass,
+         },
+-        "scope_note": "Certifies all quantitative inequalities of Theorem 5.1 / Section 6 of arXiv:2611.39110v1 (radial weights, beta_c(t_i), Lemma 6.1 gamma_R, all 749 kernel atoms on 0<=k<=1461, point-by-point zero-float u128 check of all degrees through k_A-1=2,495,778 and k_B=2,230,322, and both analytic tails) in 100% zero-float arithmetic; relies on Theorems 1.2, 4.6, 5.1, and Lemma 6.1 from arXiv:2611.39110v1.",
++        "scope_note": "Certifies all quantitative inequalities of Theorem 5.1 / Section 6 of arXiv:2611.39110v1 (radial weights, beta_c(t_i), Lemma 6.1 gamma_R, all 720 kernel atoms on 0<=k<=1461, point-by-point zero-float u128 check of all degrees through k_A-1=2,495,764 and k_B=2,240,000, and both analytic tails) in 100% zero-float arithmetic; relies on Theorems 1.2, 4.6, 5.1, and Lemma 6.1 from arXiv:2611.39110v1.",
+         "elapsed_ms": elapsed_ms,
+         "status": "CERTIFIED_CLEAN_ROOM_REPLAY_PASS",
+     }

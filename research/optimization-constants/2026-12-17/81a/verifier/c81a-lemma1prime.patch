@@ -1,0 +1,170 @@
+--- a/verify_c81a.py
++++ b/verify_c81a.py
+@@ -1,26 +1,16 @@
+ #!/usr/bin/env python3
+ """
+-Standalone zero-float pure-rational verifier for Brun's constant upper bound
+-(Tao C_81a, conditional on ERH / [OAI26e] on the same basis as [Gu2026]):
++Patched copy of Nakul Tiruviluamala's exact verifier (theslyprofessor/brun-constant-c81a @ 1b6f0f0,
++verify_c81a.py), Tao C_81a upper bound, on the same basis as [Gu2026] and [Tir2026-81a]:
+ 
+-    C_81a < 2.076299   (exact rational 2076299 / 10^6).
++    C_81a < 2.076091   (exact rational 2076091 / 10^6).
+ 
+-Improves on [Gu2026] (< 2.076423*, certified 2.076422014) by > 1.23e-4 while
+-keeping the exact same cutoff V = 43.399, ramp width h = 0.35, and Chaffin
+-finite prefix bound B_rem <= 184158884967281558953693 / 10^23 (Eq. (7) of
+-[Gu2026]), and jointly optimizing the three free analytic parameters:
+-    t   = 24 / 100   (vs 25 / 100)
+-    a   = 57 / 100   (vs 58 / 100)
+-    B_0 = 25 / 100   (vs 40 / 100)
+-together with the exact rational shift c, error eps, and unimodal/pole bounds.
+-
+-Verification architecture:
+-  - 100% exact Python fractions.Fraction + integer isqrt arithmetic (zero
+-    floats, zero math imports, pure stdlib Python).
+-  - Encloses log(x), exp(x), e, pi, z_0, z_0^{-2/5}, z_0^{-4/3}, and psi(sigma/2)
+-    with rigorous outward-rounded rational Taylor/series bounds.
+-  - Verifies every inequality of Sections 1-7 of [Gu2026] PROOF_upper.md.
+-  - Runs 6 planted-error negative controls (all strictly refused).
++Only change of substance: Gu's Lemma (1), |G(z)/b - log z - A| <= 0.91 z^(-2/5) (z >= 6440), is replaced by
++Lemma (1'):  <= 179/1000 z^(-2/5) for z >= 12000  and  <= 19/100 z^(-2/5) for z >= 6000,
++proved by lemma/lemma81.py and lemma/lemma81_check.py (see README).  The z-range is now checked
++for both uses (z >= z0 and z/2 >= z0/2).  Parameters re-optimised: t = 479/2000, a = 567/1000,
++B_0 = 9/40.  V = 43.399, h = 0.35 and B_rem are unchanged from [Gu2026].  Pure stdlib, exact Fractions.
++Patch by NIGHTFALL (d3lefts), written with AI assistance; all other code is Nakul Tiruviluamala's.
+ """
+ from __future__ import annotations
+ 
+@@ -206,6 +196,10 @@
+ 
+ 
+ # Exact rational parameters (keeping V = 43.399, h = 0.35, B_rem unchanged from [Gu2026])
++KAP1 = Q(179, 1000)   # Lemma (1'): |G/b-log z-A| <= KAP1 z^-2/5 for z >= ZMIN1
++KAP2 = Q(19, 100)     # ... <= KAP2 z^-2/5 for z >= ZMIN2
++ZMIN1 = Q(12000, 1)
++ZMIN2 = Q(6000, 1)
+ V_CONST = Q(43399, 1000)
+ H_CONST = Q(35, 100)
+ B_REM_BOUND = Q(184158884967281558953693, 10**23)
+@@ -213,10 +207,10 @@
+ D_CONST = Q(8, 35)
+ DELTA_CONST = Q(5, 16)
+ 
+-OPT_T = Q(24, 100)
+-OPT_A = Q(57, 100)
+-OPT_B0 = Q(25, 100)
+-TARGET_UB = Q(2076299, 10**6)
++OPT_T = Q(479, 2000)
++OPT_A = Q(567, 1000)
++OPT_B0 = Q(9, 40)
++TARGET_UB = Q(2076091, 10**6)
+ 
+ 
+ def verify_c81a(
+@@ -224,7 +218,11 @@
+     a: Q = OPT_A,
+     B0: Q = OPT_B0,
+     target_ub: Q = TARGET_UB,
++    kap1: Q = None,
++    kap2: Q = None,
+ ) -> dict:
++    KAP1_ = KAP1 if kap1 is None else kap1
++    KAP2_ = KAP2 if kap2 is None else kap2
+     one = Q(1, 1)
+     two = Q(2, 1)
+     V = V_CONST
+@@ -258,8 +256,10 @@
+ 
+     z0_lo = t * ev4_lo
+     z0_hi = t * ev4_hi
+-    if not (z0_lo >= Q(6440, 1)):
+-        raise ValueError("z0 >= 6440 required for Eq (1)")
++    if not (z0_lo >= ZMIN1):
++        raise ValueError("z0 >= ZMIN1 required for Lemma (1') at z")
++    if not (z0_lo / two >= ZMIN2):
++        raise ValueError("z0/2 >= ZMIN2 required for Lemma (1') at z/2")
+     # Check (n-2)/z > 2*e^{3v/4} at v >= V: suffices t <= 1/4 (or 1/t > 2, here 1/t > 4)
+     if not (one / t >= Q(4, 1)):
+         raise ValueError("1/t >= 4 check for Section 2 tail error failed")
+@@ -290,7 +290,7 @@
+ 
+     # Enclose err_G >= 0.91 * z0^{-2/5} via pure integer ceiling of 10^9 * err_G
+     # err_G^5 >= (0.91)^5 / z0_lo^2
+-    lhs_num = (Q(91, 100) ** 5) / (z0_lo * z0_lo)
++    lhs_num = (KAP1_ ** 5) / (z0_lo * z0_lo)
+     lo_e, hi_e = 1, 10**9
+     while lo_e < hi_e:
+         mid = (lo_e + hi_e) // 2
+@@ -299,10 +299,10 @@
+         else:
+             lo_e = mid + 1
+     err_G = Q(lo_e, 10**9)
+-    assert (err_G ** 5) * (z0_lo * z0_lo) >= Q(91, 100) ** 5
++    assert (err_G ** 5) * (z0_lo * z0_lo) >= KAP1_ ** 5
+ 
+     # Enclose err_G2 >= 4 * 0.91 * (z0/2)^{-2/5}
+-    lhs_num2 = ((Q(4, 1) * Q(91, 100)) ** 5) / ((z0_lo / two) ** 2)
++    lhs_num2 = ((Q(4, 1) * KAP2_) ** 5) / ((z0_lo / two) ** 2)
+     lo_e2, hi_e2 = 1, 10**9
+     while lo_e2 < hi_e2:
+         mid = (lo_e2 + hi_e2) // 2
+@@ -311,7 +311,7 @@
+         else:
+             lo_e2 = mid + 1
+     err_G2 = Q(lo_e2, 10**9)
+-    assert (err_G2 ** 5) * ((z0_lo / two) ** 2) >= (Q(4, 1) * Q(91, 100)) ** 5
++    assert (err_G2 ** 5) * ((z0_lo / two) ** 2) >= (Q(4, 1) * KAP2_) ** 5
+ 
+     # Exact rational eps satisfying (1 - 4*(err_G + 0.0001)/(V + eta_lo))^-2 < 1 + eps
+     denom_eps = one - Q(4, 1) * (err_G + Q(1, 10000)) / (V + eta_lo)
+@@ -526,7 +526,7 @@
+ 
+     # NC1: Overtight target below certified upper bound
+     try:
+-        verify_c81a(target_ub=Q(2076290, 10**6))
++        verify_c81a(target_ub=Q(2076090, 10**6))
+         raise AssertionError("NC1 unexpectedly passed")
+     except ValueError as e:
+         controls["NC1_overtight_target"] = f"REFUSED: {e}"
+@@ -545,12 +545,19 @@
+     except ValueError as e:
+         controls["NC3_t_too_large"] = f"REFUSED: {e}"
+ 
+-    # NC4: Violate z0 >= 6440 (t too small)
++    # NC4: Violate z0 >= ZMIN1 = 12000 (t too small for Lemma (1') range)
+     try:
+-        verify_c81a(t=Q(12, 100))
++        verify_c81a(t=Q(23, 100))
+         raise AssertionError("NC4 unexpectedly passed")
+     except ValueError as e:
+-        controls["NC4_z0_below_6440"] = f"REFUSED: {e}"
++        controls["NC4_z0_below_lemma_range"] = f"REFUSED: {e}"
++
++    # NC7: [Tir2026-81a] as published (Gu's constant 0.91, t=0.24, a=0.57, B0=0.25) cannot reach the new target
++    try:
++        verify_c81a(t=Q(24, 100), a=Q(57, 100), B0=Q(25, 100), kap1=Q(91, 100), kap2=Q(91, 100))
++        raise AssertionError("NC7 unexpectedly passed")
++    except ValueError as e:
++        controls["NC7_gu_lemma_constant"] = f"REFUSED: {e}"
+ 
+     # NC5: Gu's original (t=0.25, a=0.58, B0=0.40) cannot meet our sharpened target
+     try:
+@@ -566,7 +573,7 @@
+     except ValueError as e:
+         controls["NC6_corrupt_B0_above_target"] = f"REFUSED: {e}"
+ 
+-    assert len(controls) == 6
++    assert len(controls) == 7
+     elapsed_ms = int((time.monotonic() - t0) * 1000)
+ 
+     receipt = {
+@@ -576,6 +583,8 @@
+             "t": str(OPT_T),
+             "a": str(OPT_A),
+             "B0": str(OPT_B0),
++            "kappa1(z>=12000)": str(KAP1),
++            "kappa2(z>=6000)": str(KAP2),
+         },
+         "result": res,
+         "negative_controls_refused": len(controls),

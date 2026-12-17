@@ -1,0 +1,17 @@
+✔ [4160/4185] Built C49a.Defs (1.6s)
+✔ [4162/4185] Built C49a.Gluing (2.3s)
+✔ [4164/4185] Built C49a.Trie15 (1.7s)
+✔ [4166/4185] Built C49a.Automaton (1.8s)
+✔ [4168/4185] Built C49a.Data (7.3s)
+✔ [4170/4185] Built C49a.CheckBase (1.0s)
+✔ [4172/4185] Built C49a.Check1 (16s)
+✔ [4174/4185] Built C49a.Check0 (18s)
+✔ [4180/4185] Built C49a.Check3 (18s)
+✖ [4184/4185] Building C49a.Proof (4.6s)
+trace: (lake invocation, paths removed)
+error: C49a/Proof.lean:174:2: Tactic `decide` proved that the proposition
+  bound_num ^ 15 * Q_den < P_num * bound_den ^ 15
+is false
+Some required targets logged failures:
+- C49a.Proof
+error: build failed

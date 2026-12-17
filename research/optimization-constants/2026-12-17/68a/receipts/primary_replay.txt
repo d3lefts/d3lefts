@@ -1,0 +1,25 @@
+[AST AUDIT] PASS: {'float_literals': 0, 'banned_calls': 0, 'banned_imports': 0, 'clean': True}
+[C99 BUILD] PASS: cc -O3 -std=c99 -Wall -Wextra -Werror (sha=2dc02b2c4085fa8b...)
+[SHA-256] PASS: c68a_cert_0.5275503.json = 5b5ca6127dda5f21ed3de9a17a6d4d8f243dac55ad4b02fd4211a7f147957087
+[PRIMARY -- c_2 >= 5275503/10000000 = 0.5275503] PASS (8111 ms):
+  gamma_R in [+8.7522188654e-3, +8.7522188654e-3]
+  nu_hat(1462) <= +2.87891e-39
+  Tail A: k_A = 2495765 (exact w_R*(k_A+1) > R)
+  Tail B: k_B = 2240000 (LHS >= +9.9192068e-17 > RHS <= +9.1558158e-17)
+  Low deg (0..1461 exact 720 atoms): minA_rel = 3247e-12 @ k=407, minB_rel = 3998e-12 @ k=726
+  C99 u128 sweep (2494303 A-degs, 2238539 B-degs):
+    minA_rel = 3739492e-15 @ k=898907
+    minB_rel = 4128741e-15 @ k=38365
+  [PYTHON 260-BIT SPOT CHECK @ minA_k=898907] PASS: A_k/tau_k >= +3.7394929e-9, B_k/tau_k >= +7.8038514e-5
+  [PYTHON 260-BIT SPOT CHECK @ minB_k=38365] PASS: A_k/tau_k >= +3.3067780e-7, B_k/tau_k >= +4.1287418e-9
+
+=== MANDATORY RED NEGATIVE CONTROLS ===
+  [RED 1 PASS] Larger c=0.52756 strictly refused: B_1 <= 0 in exact low-degree check
+  [RED 2 PASS] Radial weights *(1-1e-7) strictly rejected by C99 sweep at A_1768 <= 0.
+  [RED 3 PASS] Radial weights *(1+1e-7) strictly rejected by C99 sweep at B_1494 <= 0.
+  [RED 4 PASS] Dropped kernel atom strictly refused: A_0 <= 0 in exact low-degree check
+  [RED 5 PASS] Degraded gamma_R (-10%) strictly refused by Tail B comparison at k_B=2240000.
+  [RED 6 PASS] Tighter c=0.52755031 strictly refused: B_1 <= 0 in exact low-degree check
+  [NEGATIVE CONTROLS] 6/6 REJECTED
+
+ALL CHECKS PASSED in 10418 ms! Receipt saved to /tmp/w/k68/pkg/c68a_receipt_0.5275503.json

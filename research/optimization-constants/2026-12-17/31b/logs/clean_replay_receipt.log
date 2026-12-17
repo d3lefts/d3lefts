@@ -1,0 +1,34 @@
+PREDICTIONS.md: OK
+certs/s2r_3_3_cert.json: OK
+certs/s2r_3_3_witness.u32: OK
+certs/s2r_5_5_cert.json: OK
+certs/s2r_5_5_witness.u32: OK
+certs/s2r_6_6_cert.json: OK
+certs/s2r_7_7_cert.json: OK
+src/solver_s2red.cpp: OK
+verify.py: OK
+verify/verifier_exact.cpp: OK
+b301b4994d0286dd05ed1bf75008d9fe22c94e0b2c750011d7b9a7ab9b77dd85  certs/s2r_7_7_witness.u32
+[AST-CHECK] verify.py ast.Assert count = 0
+[SHA256] PREDICTIONS.md verified (0a308320c188b46c...)
+[PY-EXACT] S**^red_(3,3): N=1312, E=8032, S_4 orbits=100% invariant (24*1312 checks), exact Fraction violations=0, C_31b <= 0.698470352330
+[PY-AUDIT] S**^red_(7,7) raw covering audit: 500 pairs, 6921 LCS matches, 0 rejections
+[NEG-CONTROLS] All 8 planted negative controls (NC1..NC8) rejected non-zero.
+  PASS S**^{red}_(3,3): N=1312 E=8032 start_id=1311 V_in=[70503754,1073741824] z=37/250 lam<=2228773715/10000000000 (lam_lo>=2228773681/10000000000) violations=0 (0.04s, rss=0.02 GB)
+[RATIONAL] S**^{red}_{3,3} (z=37/250, lam<=2228773715/10000000000): C_31b <= 0.698470352330 (exact interval [0.698470352329309, 0.698470352329310], spectral limit >= 0.698470345231)
+  PASS S**^{red}_(5,5): N=855159 E=5503418 start_id=855158 V_in=[20503243,1073741824] z=3/20 lam<=2245371788/10000000000 (lam_lo>=2245371682/10000000000) violations=0 (1.34s, rss=0.02 GB)
+[RATIONAL] S**^{red}_{5,5} (z=3/20, lam<=2245371788/10000000000): C_31b <= 0.683967119755 (exact interval [0.683967119754156, 0.683967119754157], spectral limit >= 0.683967098137)
+  PASS S**^{red}_(6,6): N=23066689 E=149858123 start_id=23066688 V_in=[11395682,1073741824] z=39/250 lam<=2499650631/10000000000 (lam_lo>=2499650379/10000000000) violations=0 (38.76s, rss=0.23 GB)
+[RATIONAL] S**^{red}_{6,6} (z=39/250, lam<=2499650631/10000000000): C_31b <= 0.680313480929 (exact interval [0.680313480928871, 0.680313480928872], spectral limit >= 0.680313431460)
+  [AUDIT] pairs=100000 total_lcs_matches=2393101 rejections=0 inv_failures=0
+  PASS S**^{red}_(7,7): N=626120518 E=4086761889 start_id=626120517 V_in=[5177424,1073741824] z=1617/10000 lam<=2762742772/10000000000 (lam_lo>=2762742203/10000000000) violations=0 (1319.02s, rss=4.81 GB)
+[RATIONAL] S**^{red}_{7,7} (z=1617/10000, lam<=2762742772/10000000000): C_31b <= 0.677442958697 (exact interval [0.677442958696998, 0.677442958696999], spectral limit >= 0.677442850233)
+[RECORD VERIFIED] C_31b <= 0.677442958697 strictly beats [Kir2026] (0.678861544257) by >= 0.001418585560
+ALL VERIFICATION CHECKS PASSED.
+enclosure of 2log(4z)/log(lam): [0.677442958696998984470959309949 +/- 2.04e-31]
+PASS: 2log(4z)/log(lam) < 677442958697/1000000000000
+NC rejected: 7 7 1617 10000 2762742202 10000000000 /tmp/clean/31b-upper-0.677442958697/work/certs/s2r_7_7_witness.u32
+NC rejected: 7 7 1617 10000 2762742772 10000000000 /tmp/tmp.UALcaaOhOE/t.u32
+NC rejected: -I /tmp/clean/31b-upper-0.677442958697/tools/logbound_arb.py 1617 10000 2762742772 10000000000 677442958696
+ALL NEGATIVE CONTROLS REJECTED
+REPLAY COMPLETE
