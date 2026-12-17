@@ -2,11 +2,13 @@
   "schema": "nightfall.proof-receipt-index.v1",
   "policy": "Append-only named CI observations. Not new kernel execution or manuscript-wide certification.",
   "last_scan": {
-    "utc": "2026-12-08T02:25:32.850016+00:00",
+    "utc": "2026-12-17T22:40:20.419050+00:00",
     "days": 2,
-    "explicit_runs": [],
-    "jobs_read": 41,
-    "added": 2247,
+    "explicit_runs": [
+      46358432813
+    ],
+    "jobs_read": 0,
+    "added": 0,
     "unresolved": 156,
     "budget_exhausted": false
   },
