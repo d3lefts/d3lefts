@@ -32,6 +32,7 @@ CHECKER = re.compile(r"^(\S+\.json)\s+(\S+)\s+ACCEPT_STANDARD_AXIOMS\s+(\[[^\n]*
 GATE = re.compile(r"(?:audit.*(?:axiom|declaration|theorem|signature)|(?:axiom|declaration|theorem|signature).*audit|named.*(?:check|kernel|replay)|kernel.*(?:check|replay)|leanchecker|exact theorem type)", re.I)
 DATA_BRANCH = "proof-receipt-data"
 DATA_FILE = "proof-receipts-live.json"
+INDEX_MAX_BYTES = 64_000_000
 ROOT = Path(__file__).resolve().parents[1]
 
 def require(v, message):
@@ -168,9 +169,11 @@ class API:
         self.headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json",
                       "X-GitHub-Api-Version":"2022-11-28","User-Agent":"nightfall-proof-receipts"}
         self.opener=urllib.request.build_opener(NoRedirect())
-    def request(self,route,params=None,body=None,binary=False,raw_bytes=False):
+    def request(self,route,params=None,body=None,binary=False,raw_bytes=False,
+                media_type=None,response_limit=None):
         url=self.root+route+("?" + urllib.parse.urlencode(params) if params else "")
         headers=dict(self.headers)
+        if media_type is not None:headers["Accept"]=media_type
         if body is not None:headers["Content-Type"]="application/json"
         req=urllib.request.Request(url,headers=headers,data=json.dumps(body).encode() if body is not None else None,
                                    method="PUT" if body is not None else "GET")
@@ -182,9 +185,10 @@ class API:
             require(urllib.parse.urlsplit(url).scheme=="https","non-HTTPS log redirect")
             # Do not forward the GitHub token to signed artifact/log hosts.
             response=urllib.request.urlopen(url,timeout=45)
+        limit=response_limit if response_limit is not None else (20_000_000 if binary else 40_000_000)
         with response:
-            raw=response.read(20_000_001 if binary else 40_000_001)
-        require(len(raw)<=(20_000_000 if binary else 40_000_000),"oversized response")
+            raw=response.read(limit+1)
+        require(len(raw)<=limit,"oversized response")
         return raw if raw_bytes else raw.decode(errors="replace") if binary else json.loads(raw)
     def pages(self,route,params,field):
         for page in range(1,11):
@@ -323,6 +327,32 @@ def ingest(api,data,runs,max_jobs,retry_unresolved=False):
     validate(data)
     return counts
 
+def read_index(api):
+    entry=api.request("/contents/"+DATA_FILE,{"ref":DATA_BRANCH})
+    sha=entry.get("sha","")
+    size=entry.get("size")
+    require(entry.get("type")=="file" and isinstance(sha,str) and SHA.fullmatch(sha),
+            "invalid receipt index identity")
+    require(type(size) is int and 0<size<=INDEX_MAX_BYTES,"invalid receipt index size")
+    # Use the immutable blob ID rather than rereading a branch that can move.
+    # Raw media avoids the base64 response growing by a third.
+    raw=api.request("/git/blobs/"+sha,raw_bytes=True,
+                    media_type="application/vnd.github.raw+json",response_limit=size)
+    require(len(raw)==size,"receipt index size mismatch")
+    digest=hashlib.sha1(f"blob {size}\0".encode("ascii"))
+    digest.update(raw)
+    require(digest.hexdigest()==sha,"receipt index blob mismatch")
+    data=json.loads(raw)
+    require(isinstance(data,dict),"invalid receipt index document")
+    validate(data)
+    return data,sha
+
+def write_index(api,encoded,old_sha):
+    require(len(encoded)<=INDEX_MAX_BYTES,"updated receipt index exceeds the read cap")
+    # Compare-and-swap on one dedicated data file. Never mutate main.
+    api.request("/contents/"+DATA_FILE,body={"message":"Update verified named Lean receipt index",
+                "content":base64.b64encode(encoded).decode(),"sha":old_sha,"branch":DATA_BRANCH})
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--days",type=int,default=2)
@@ -334,15 +364,7 @@ def main():
     require(1<=a.days<=30 and 1<=a.max_jobs<=500,"unsafe scan bounds")
     repo=os.environ["GITHUB_REPOSITORY"]; require(repo=="d3lefts/d3lefts","wrong repository")
     api=API(repo,os.environ["GH_TOKEN"])
-    entry=api.request("/contents/"+DATA_FILE,{"ref":DATA_BRANCH})
-    if entry.get("encoding")!="base64":
-        blob=api.request("/git/blobs/"+entry["sha"])
-        require(blob.get("encoding")=="base64","missing data blob")
-        entry_content=blob["content"]
-    else:entry_content=entry["content"]
-    data=json.loads(base64.b64decode(entry_content))
-    require(data is not None,"missing data branch seed")
-    validate(data)
+    data, index_sha=read_index(api)
     now=dt.datetime.now(dt.timezone.utc)
     def runs():
         if a.run:
@@ -356,9 +378,7 @@ def main():
     encoded=(json.dumps(data,ensure_ascii=False,indent=2)+"\n").encode()
     if a.output:a.output.write_bytes(encoded)
     if a.write:
-        # Compare-and-swap on one dedicated data file. Never mutate main.
-        api.request("/contents/"+DATA_FILE,body={"message":"Update verified named Lean receipt index",
-                    "content":base64.b64encode(encoded).decode(),"sha":entry["sha"],"branch":DATA_BRANCH})
+        write_index(api,encoded,index_sha)
     print(json.dumps(stats,indent=2))
     if stats["budget_exhausted"]:raise SystemExit("Scan budget exhausted; earlier verified rows retained; run again")
 
