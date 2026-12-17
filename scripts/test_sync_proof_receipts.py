@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-import base64
 import copy
-import hashlib
-import io
 import json
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 import sync_proof_receipts as m
 
@@ -22,41 +22,67 @@ class Fake:
     def request(self,*args,**kw):return self.log
 
 class Test(unittest.TestCase):
-    def test_read_index_uses_raw_pinned_blob_and_write_preserves_cas(self):
-        raw=json.dumps(fresh()).encode()
-        sha=hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()
-        api=m.API("d3lefts/d3lefts","test-token")
-        entry={"type":"file","sha":sha,"size":len(raw),"encoding":"none"}
-        with patch.object(api.opener,"open",side_effect=[
-            io.BytesIO(json.dumps(entry).encode()),io.BytesIO(raw),io.BytesIO(b"{}")]) as req:
-            data,old_sha=m.read_index(api)
-            self.assertEqual(data,fresh())
-            self.assertEqual(old_sha,sha)
-            m.write_index(api,raw,old_sha)
-        meta,blob,write=[c.args[0] for c in req.call_args_list]
-        self.assertTrue(meta.full_url.endswith("/contents/"+m.DATA_FILE+"?ref="+m.DATA_BRANCH))
-        self.assertTrue(blob.full_url.endswith("/git/blobs/"+sha))
-        self.assertEqual(blob.get_header("Accept"),"application/vnd.github.raw+json")
-        self.assertEqual(write.get_method(),"PUT")
-        body=json.loads(write.data)
-        self.assertEqual((body["branch"],body["sha"]),(m.DATA_BRANCH,sha))
-        self.assertEqual(base64.b64decode(body["content"]),raw)
+    def make_seed(self,directory,payload):
+        remote=Path(directory)/"remote.git"
+        staged=Path(directory)/"seed"
+        subprocess.run(["git","init","--bare","--quiet",str(remote)],check=True)
+        subprocess.run(["git","init","--quiet","-b",m.DATA_BRANCH,str(staged)],check=True)
+        (staged/m.DATA_FILE).write_bytes(m.json_bytes(payload))
+        def git(*args):return subprocess.run(["git","-C",str(staged),"-c","user.name=Test","-c","user.email=test@example.com",*args],check=True,stdout=subprocess.PIPE).stdout
+        git("add",m.DATA_FILE)
+        git("commit","-qm","seed")
+        git("push","--quiet",str(remote),m.DATA_BRANCH)
+        return remote
 
-    def test_index_rejects_corrupt_truncated_and_oversized_blobs(self):
-        raw=json.dumps(fresh()).encode()
-        sha=hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()
-        entry={"type":"file","sha":sha,"size":len(raw)}
-        api=m.API("d3lefts/d3lefts","test-token")
-        for returned,msg in [(b" "*len(raw),"blob mismatch"),(raw[:-1],"size mismatch"),
-                             (raw+b"x","oversized response")]:
-            with self.subTest(msg=msg),patch.object(api.opener,"open",side_effect=[
-                io.BytesIO(json.dumps(entry).encode()),io.BytesIO(returned)]):
-                with self.assertRaisesRegex(ValueError,msg):m.read_index(api)
-        with patch.object(m,"INDEX_MAX_BYTES",len(raw)-1),patch.object(
-            api.opener,"open",return_value=io.BytesIO(json.dumps(entry).encode())) as req:
-            with self.assertRaisesRegex(ValueError,"invalid receipt index size"):m.read_index(api)
-            with self.assertRaisesRegex(ValueError,"updated receipt index exceeds"):m.write_index(api,raw,sha)
-            self.assertEqual(req.call_count,1)
+    def test_migration_append_digest_state_and_concurrent_push(self):
+        with patch.object(m,"ensure_commit"),patch.object(m,"locate",return_value={"Nightfall.Demo.ok":("research/demo.lean",B,3)}):
+            data=fresh();m.ingest(Fake(),data,[RUN],10)
+        data["last_scan"]={"utc":"2026-12-17T00:00:00+00:00"}
+        data["policy"]="preserve me"; data["unresolved"]=[{"job":777,"reason":"old state"}]
+        with tempfile.TemporaryDirectory() as directory:
+            remote=self.make_seed(directory,data)
+            def open_store():
+                root=tempfile.TemporaryDirectory(dir=directory)
+                self.addCleanup(root.cleanup)
+                return m.DataStore(root.name,str(remote))
+            first=open_store()
+            self.assertIsNone(first.prior)
+            self.assertEqual(first.load(),data)
+            first_head=first.publish(data)
+            x=open_store(); y=open_store()
+            self.assertEqual(x.head,first_head)
+            self.assertEqual(x.load(),data);y.load()
+            old_batch=x.prior["shards"]["records"][0]
+            new=copy.deepcopy(data);new["records"].append({**data["records"][0],"run":33,"job":44})
+            new["scanned_jobs"].append(44); new["unresolved"]=[]
+            second=x.publish(new)
+            with self.assertRaises(subprocess.CalledProcessError):y.publish(data)
+            reloaded=open_store()
+            self.assertEqual(reloaded.head,second);self.assertEqual(reloaded.load(),new)
+            self.assertEqual(reloaded.prior["shards"]["records"][0],old_batch)
+            self.assertFalse(reloaded.g("ls-tree",second,"--",x.prior["shards"]["unresolved"][0]["path"]))
+            historical=reloaded.read(m.DATA_FILE,m.INDEX_MAX_BYTES)
+            self.assertEqual(json.loads(historical),data)
+            changed=copy.deepcopy(new)
+            changed["records"][0]["workflow"]="invalid rewrite"
+            with self.assertRaisesRegex(ValueError,"rewrite"):reloaded.publish(changed)
+            tampered=bytearray(reloaded.read(old_batch["path"],m.CHUNK_LIMIT));tampered[-2]^=1
+            actual_read=reloaded.read
+            def read_mutation(path,cap):return bytes(tampered) if path==old_batch["path"] else actual_read(path,cap)
+            with patch.object(reloaded,"read",side_effect=read_mutation):
+                with self.assertRaisesRegex(ValueError,"digest mismatch"):reloaded.load()
+
+    def test_bounded_chunks_and_invalid_paths(self):
+        with patch.object(m,"CHUNK_LIMIT",16):
+            groups=list(m.chunks("records",["abcd","efgh","ijkl"]))
+            self.assertEqual([n for _,n in groups],[2,1])
+            self.assertTrue(all(len(raw)<=16 for raw,_ in groups))
+            self.assertEqual([x for raw,_ in groups for x in json.loads(raw)],["abcd","efgh","ijkl"])
+            with self.assertRaisesRegex(ValueError,"row exceeds"):list(m.chunks("records",["x"*25]))
+        raw,n=next(m.chunks("scanned_jobs",[1,2]))
+        ref=m.chunk_descriptor("scanned_jobs",raw,n)
+        self.assertRegex(ref["path"],r"^proof-receipt-state/scanned_jobs-[0-9a-f]{64}\.json$")
+        with self.assertRaisesRegex(ValueError,"path mismatch"):m.validate_descriptor("scanned_jobs",{**ref,"path":"../elsewhere"})
 
     def test_output(self):
         self.assertEqual(m.reports(LOG),{"Nightfall.Demo.ok":["Classical.choice","propext"]})
