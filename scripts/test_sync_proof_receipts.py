@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
+import base64
 import copy
+import hashlib
+import io
+import json
 import unittest
 from unittest.mock import patch
 import sync_proof_receipts as m
@@ -18,6 +22,42 @@ class Fake:
     def request(self,*args,**kw):return self.log
 
 class Test(unittest.TestCase):
+    def test_read_index_uses_raw_pinned_blob_and_write_preserves_cas(self):
+        raw=json.dumps(fresh()).encode()
+        sha=hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()
+        api=m.API("d3lefts/d3lefts","test-token")
+        entry={"type":"file","sha":sha,"size":len(raw),"encoding":"none"}
+        with patch.object(api.opener,"open",side_effect=[
+            io.BytesIO(json.dumps(entry).encode()),io.BytesIO(raw),io.BytesIO(b"{}")]) as req:
+            data,old_sha=m.read_index(api)
+            self.assertEqual(data,fresh())
+            self.assertEqual(old_sha,sha)
+            m.write_index(api,raw,old_sha)
+        meta,blob,write=[c.args[0] for c in req.call_args_list]
+        self.assertTrue(meta.full_url.endswith("/contents/"+m.DATA_FILE+"?ref="+m.DATA_BRANCH))
+        self.assertTrue(blob.full_url.endswith("/git/blobs/"+sha))
+        self.assertEqual(blob.get_header("Accept"),"application/vnd.github.raw+json")
+        self.assertEqual(write.get_method(),"PUT")
+        body=json.loads(write.data)
+        self.assertEqual((body["branch"],body["sha"]),(m.DATA_BRANCH,sha))
+        self.assertEqual(base64.b64decode(body["content"]),raw)
+
+    def test_index_rejects_corrupt_truncated_and_oversized_blobs(self):
+        raw=json.dumps(fresh()).encode()
+        sha=hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()
+        entry={"type":"file","sha":sha,"size":len(raw)}
+        api=m.API("d3lefts/d3lefts","test-token")
+        for returned,msg in [(b" "*len(raw),"blob mismatch"),(raw[:-1],"size mismatch"),
+                             (raw+b"x","oversized response")]:
+            with self.subTest(msg=msg),patch.object(api.opener,"open",side_effect=[
+                io.BytesIO(json.dumps(entry).encode()),io.BytesIO(returned)]):
+                with self.assertRaisesRegex(ValueError,msg):m.read_index(api)
+        with patch.object(m,"INDEX_MAX_BYTES",len(raw)-1),patch.object(
+            api.opener,"open",return_value=io.BytesIO(json.dumps(entry).encode())) as req:
+            with self.assertRaisesRegex(ValueError,"invalid receipt index size"):m.read_index(api)
+            with self.assertRaisesRegex(ValueError,"updated receipt index exceeds"):m.write_index(api,raw,sha)
+            self.assertEqual(req.call_count,1)
+
     def test_output(self):
         self.assertEqual(m.reports(LOG),{"Nightfall.Demo.ok":["Classical.choice","propext"]})
         self.assertEqual(m.checkout(LOG),H)
