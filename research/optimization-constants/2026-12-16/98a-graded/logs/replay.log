@@ -1,0 +1,327 @@
+== inputs
+./NOTE.md: OK
+./PR_SUMMARY.md: OK
+./README.md: OK
+./checkA.py: OK
+./checkB.py: OK
+./control_double_117.json: OK
+./control_raise_118.json: OK
+./control_swap_last_two.json: OK
+./enclose.py: OK
+./loads.py: OK
+./opt/README.md: OK
+./opt/hdir.c: OK
+./opt/opt2.py: OK
+./patch.json: OK
+./replay.sh: OK
+./v96_c98a_record.dat: OK
+== checker A (full)
+Exterior: inherited angular maximum 8422049967282687/2560000000000000 scaled coefficient < 1-1e-8
+Line loads: tail 1.59002516071752  base max 9599039/4800000  through cell (90,90) 2902273/1920000  excess max 137323/50000  bound A = 1.9998012515205146
+  0  subcell (23,17)  excess   1817/1e5  boxes  16  bound 0.9999755157  PASS
+  1  subcell (17,23)  excess   1754/1e5  boxes  16  bound 0.9999754649  PASS
+  2  subcell (22,17)  excess   1883/1e5  boxes  16  bound 0.9999344677  PASS
+  3  subcell (17,22)  excess   1858/1e5  boxes  16  bound 0.9999343893  PASS
+  4  subcell (25,18)  excess   3187/1e5  boxes  16  bound 0.9998126615  PASS
+  5  subcell (18,25)  excess   3194/1e5  boxes  16  bound 0.9998127626  PASS
+  6  subcell (18,20)  excess   1711/1e5  boxes  16  bound 0.9997810951  PASS
+  7  subcell (20,18)  excess   1730/1e5  boxes  16  bound 0.9997816266  PASS
+  8  subcell (22,29)  excess   3748/1e5  boxes  16  bound 0.9997325776  PASS
+  9  subcell (29,22)  excess   3754/1e5  boxes  16  bound 0.9997327923  PASS
+ 10  subcell (24,30)  excess   4043/1e5  boxes  16  bound 0.9997369799  PASS
+ 11  subcell (30,24)  excess   4053/1e5  boxes  16  bound 0.9997372421  PASS
+ 12  subcell (19,19)  excess   1958/1e5  boxes  16  bound 0.9997075639  PASS
+ 13  subcell (21,18)  excess   2646/1e5  boxes  16  bound 0.9996098238  PASS
+ 14  subcell (18,21)  excess   2652/1e5  boxes  16  bound 0.9996101408  PASS
+ 15  subcell (24,18)  excess   4334/1e5  boxes  16  bound 0.9996073764  PASS
+ 16  subcell (18,24)  excess   4372/1e5  boxes  16  bound 0.9996076366  PASS
+ 17  subcell (26,19)  excess   5102/1e5  boxes  16  bound 0.9995916589  PASS
+ 18  subcell (19,26)  excess   5113/1e5  boxes  16  bound 0.9995919629  PASS
+ 19  subcell (31,28)  excess   3882/1e5  boxes  16  bound 0.9999451751  PASS
+ 20  subcell (28,31)  excess   3914/1e5  boxes  16  bound 0.9999456912  PASS
+ 21  subcell (18,22)  excess   4622/1e5  boxes  16  bound 0.9995155029  PASS
+ 22  subcell (22,18)  excess   4596/1e5  boxes  16  bound 0.9995158898  PASS
+ 23  subcell (21,28)  excess   6080/1e5  boxes  16  bound 0.9994928906  PASS
+ 24  subcell (28,21)  excess   6112/1e5  boxes  16  bound 0.9994933205  PASS
+ 25  subcell (23,18)  excess   6831/1e5  boxes  16  bound 0.9995191867  PASS
+ 26  subcell (18,23)  excess   6928/1e5  boxes  16  bound 0.9995198046  PASS
+ 27  subcell (27,20)  excess   7604/1e5  boxes  16  bound 0.9994924996  PASS
+ 28  subcell (20,27)  excess   7665/1e5  boxes  16  bound 0.9994930512  PASS
+ 29  subcell (19,20)  excess   4019/1e5  boxes  16  bound 0.9994821141  PASS
+ 30  subcell (20,19)  excess   4088/1e5  boxes  16  bound 0.9994869434  PASS
+ 31  subcell (25,19)  excess   8671/1e5  boxes  16  bound 0.9993366677  PASS
+ 32  subcell (19,25)  excess   8698/1e5  boxes  16  bound 0.9993374953  PASS
+ 33  subcell (19,21)  excess   5992/1e5  boxes  16  bound 0.9992927154  PASS
+ 34  subcell (21,19)  excess   5941/1e5  boxes  16  bound 0.9992937835  PASS
+ 35  subcell (20,20)  excess   5985/1e5  boxes  16  bound 0.9992176269  PASS
+ 36  subcell (22,19)  excess   7181/1e5  boxes  16  bound 0.9991561962  PASS
+ 37  subcell (19,22)  excess   7221/1e5  boxes  16  bound 0.9991576238  PASS
+ 38  subcell (19,24)  excess   9718/1e5  boxes  16  bound 0.9991840843  PASS
+ 39  subcell (24,19)  excess   9747/1e5  boxes  16  bound 0.9991843610  PASS
+ 40  subcell (23,29)  excess  11444/1e5  boxes  16  bound 0.9991467214  PASS
+ 41  subcell (29,23)  excess  11509/1e5  boxes  16  bound 0.9991476510  PASS
+ 42  subcell (25,30)  excess  11322/1e5  boxes  16  bound 0.9991141975  PASS
+ 43  subcell (30,25)  excess  11270/1e5  boxes  16  bound 0.9991149774  PASS
+ 44  subcell (26,20)  excess  12248/1e5  boxes  16  bound 0.9991468252  PASS
+ 45  subcell (20,26)  excess  12360/1e5  boxes  16  bound 0.9991482464  PASS
+ 46  subcell (23,19)  excess  11955/1e5  boxes  16  bound 0.9991536224  PASS
+ 47  subcell (19,23)  excess  12063/1e5  boxes  16  bound 0.9991554615  PASS
+ 48  subcell (20,21)  excess   7970/1e5  boxes  16  bound 0.9990249787  PASS
+ 49  subcell (21,20)  excess   8215/1e5  boxes  16  bound 0.9990352252  PASS
+ 50  subcell (21,27)  excess  14632/1e5  boxes  16  bound 0.9990264080  PASS
+ 51  subcell (27,21)  excess  14586/1e5  boxes  16  bound 0.9990267968  PASS
+ 52  subcell (22,28)  excess  18279/1e5  boxes  16  bound 0.9990396508  PASS
+ 53  subcell (28,22)  excess  18432/1e5  boxes  16  bound 0.9990410294  PASS
+ 54  subcell (29,31)  excess   7923/1e5  boxes  16  bound 0.9993268265  PASS
+ 55  subcell (31,29)  excess   8004/1e5  boxes  16  bound 0.9993280586  PASS
+ 56  subcell (25,20)  excess  15767/1e5  boxes  16  bound 0.9989800934  PASS
+ 57  subcell (20,25)  excess  15852/1e5  boxes  16  bound 0.9989820669  PASS
+ 58  subcell (20,22)  excess  10974/1e5  boxes  16  bound 0.9989096106  PASS
+ 59  subcell (22,20)  excess  11090/1e5  boxes  16  bound 0.9989124655  PASS
+ 60  subcell (21,21)  excess  10527/1e5  boxes  16  bound 0.9988266179  PASS
+ 61  subcell (20,23)  excess  13649/1e5  boxes  16  bound 0.9988314618  PASS
+ 62  subcell (23,20)  excess  13792/1e5  boxes  16  bound 0.9988337028  PASS
+ 63  subcell (20,24)  excess  20648/1e5  boxes  16  bound 0.9988857847  PASS
+ 64  subcell (24,20)  excess  20967/1e5  boxes  16  bound 0.9988878407  PASS
+ 65  subcell (21,26)  excess  20292/1e5  boxes  16  bound 0.9987971565  PASS
+ 66  subcell (26,21)  excess  20249/1e5  boxes  16  bound 0.9987982441  PASS
+ 67  subcell (24,29)  excess  25358/1e5  boxes  16  bound 0.9987105471  PASS
+ 68  subcell (29,24)  excess  25484/1e5  boxes  16  bound 0.9987129388  PASS
+ 69  subcell (21,22)  excess  12839/1e5  boxes  16  bound 0.9986774818  PASS
+ 70  subcell (22,21)  excess  13846/1e5  boxes  16  bound 0.9986982245  PASS
+ 71  subcell (30,26)  excess  23941/1e5  boxes  16  bound 0.9986335506  PASS
+ 72  subcell (26,30)  excess  24527/1e5  boxes  16  bound 0.9986370176  PASS
+ 73  subcell (22,27)  excess  24631/1e5  boxes  16  bound 0.9987131959  PASS
+ 74  subcell (27,22)  excess  24491/1e5  boxes  16  bound 0.9987152468  PASS
+ 75  subcell (23,28)  excess  33442/1e5  boxes  16  bound 0.9987277444  PASS
+ 76  subcell (28,23)  excess  34220/1e5  boxes  16  bound 0.9987322471  PASS
+ 77  subcell (25,21)  excess  25718/1e5  boxes  16  bound 0.9987515032  PASS
+ 78  subcell (21,25)  excess  26102/1e5  boxes  16  bound 0.9987537225  PASS
+ 79  subcell (21,23)  excess  19968/1e5  boxes  16  bound 0.9986759391  PASS
+ 80  subcell (23,21)  excess  20791/1e5  boxes  16  bound 0.9986860442  PASS
+ 81  subcell (31,30)  excess  12417/1e5  boxes  16  bound 0.9988498910  PASS
+ 82  subcell (30,31)  excess  12910/1e5  boxes  16  bound 0.9988541698  PASS
+ 83  subcell (24,21)  excess  35357/1e5  boxes  16  bound 0.9987401680  PASS
+ 84  subcell (21,24)  excess  36537/1e5  boxes  16  bound 0.9987503454  PASS
+ 85  subcell (22,22)  excess  21165/1e5  boxes  16  bound 0.9986399316  PASS
+ 86  subcell (22,26)  excess  31331/1e5  boxes  16  bound 0.9986270366  PASS
+ 87  subcell (26,22)  excess  31286/1e5  boxes  16  bound 0.9986287177  PASS
+ 88  subcell (22,23)  excess  19748/1e5  boxes  16  bound 0.9984774948  PASS
+ 89  subcell (23,22)  excess  23031/1e5  boxes  16  bound 0.9985195374  PASS
+ 90  subcell (25,29)  excess  51184/1e5  boxes  16  bound 0.9984630092  PASS
+ 91  subcell (29,25)  excess  50192/1e5  boxes  16  bound 0.9984657824  PASS
+ 92  subcell (25,22)  excess  31289/1e5  boxes  16  bound 0.9985988376  PASS
+ 93  subcell (22,25)  excess  32427/1e5  boxes  16  bound 0.9986061671  PASS
+ 94  subcell (24,22)  excess  43188/1e5  boxes  16  bound 0.9986230577  PASS
+ 95  subcell (22,24)  excess  46279/1e5  boxes  16  bound 0.9986498271  PASS
+ 96  subcell (23,27)  excess  68356/1e5  boxes  16  bound 0.9987140263  PASS
+ 97  subcell (27,23)  excess  67913/1e5  boxes  16  bound 0.9987167785  PASS
+ 98  subcell (27,30)  excess  41566/1e5  boxes  16  bound 0.9984389228  PASS
+ 99  subcell (30,27)  excess  43881/1e5  boxes  16  bound 0.9984459239  PASS
+100  subcell (31,31)  excess  95531/1e5  boxes  16  bound 0.9991586698  PASS
+101  subcell (24,28)  excess 143515/1e5  boxes  16  bound 0.9991055777  PASS
+102  subcell (28,24)  excess 150886/1e5  boxes  16  bound 0.9991616882  PASS
+103  subcell (23,23)  excess  40563/1e5  boxes  16  bound 0.9987850483  PASS
+104  subcell (23,26)  excess  51983/1e5  boxes  16  bound 0.9989470086  PASS
+105  subcell (26,23)  excess  52180/1e5  boxes  16  bound 0.9989543046  PASS
+106  subcell (24,23)  excess  40414/1e5  boxes  16  bound 0.9987958541  PASS
+107  subcell (23,24)  excess  50024/1e5  boxes  16  bound 0.9988871400  PASS
+108  subcell (25,23)  excess  81395/1e5  boxes  16  bound 0.9990445280  PASS
+109  subcell (23,25)  excess  89313/1e5  boxes  16  bound 0.9991272928  PASS
+110  subcell (29,26)  excess  84988/1e5  boxes  16  bound 0.9987620587  PASS
+111  subcell (26,29)  excess  93693/1e5  boxes  16  bound 0.9987853375  PASS
+112  subcell (24,27)  excess  94252/1e5  boxes  16  bound 0.9995271593  PASS
+113  subcell (27,24)  excess  92290/1e5  boxes  16  bound 0.9995479885  PASS
+114  subcell (24,24)  excess  45828/1e5  boxes  16  bound 0.9991037206  PASS
+115  subcell (28,30)  excess  28592/1e5  boxes  16  bound 0.9985305393  PASS
+116  subcell (30,28)  excess  29346/1e5  boxes  16  bound 0.9985326689  PASS
+117  subcell (25,28)  excess 202175/1e5  boxes  16  bound 0.9999974237  PASS
+118  subcell (28,25)  excess 202560/1e5  boxes  28  bound 0.9999984267  PASS
+119  subcell (25,24)  excess  34433/1e5  boxes  16  bound 0.9992333503  PASS
+120  subcell (24,25)  excess  49017/1e5  boxes  16  bound 0.9993391382  PASS
+121  subcell (24,26)  excess 143084/1e5  boxes  16  bound 0.9999764972  PASS
+122  subcell (26,24)  excess 124067/1e5  boxes  16  bound 0.9998557723  PASS
+123  subcell (27,25)  excess  24720/1e5  boxes  16  bound 0.9999880667  PASS
+124  subcell (25,27)  excess  32717/1e5  boxes  20  bound 0.9999860030  PASS
+125  subcell (25,25)  excess  41525/1e5  boxes  16  bound 0.9993572741  PASS
+126  subcell (29,27)  excess  69482/1e5  boxes  16  bound 0.9991311044  PASS
+127  subcell (27,29)  excess  69712/1e5  boxes  16  bound 0.9991682525  PASS
+128  subcell (30,29)  excess  31275/1e5  boxes  16  bound 0.9985832643  PASS
+129  subcell (29,30)  excess  35390/1e5  boxes  16  bound 0.9986020877  PASS
+130  subcell (26,28)  excess  71645/1e5  boxes  20  bound 0.9999872682  PASS
+131  subcell (28,26)  excess  76383/1e5  boxes  20  bound 0.9999766156  PASS
+132  subcell (25,26)  excess 103627/1e5  boxes  16  bound 0.9999710461  PASS
+133  subcell (26,25)  excess 106560/1e5  boxes  16  bound 0.9998806283  PASS
+134  subcell (26,26)  excess  46740/1e5  boxes  16  bound 0.9994696201  PASS
+135  subcell (26,27)  excess  77674/1e5  boxes  16  bound 0.9996958032  PASS
+136  subcell (27,26)  excess  86412/1e5  boxes  16  bound 0.9997712202  PASS
+137  subcell (30,30)  excess 274646/1e5  boxes  16  bound 0.9999034938  PASS
+138  subcell (28,29)  excess  33587/1e5  boxes  16  bound 0.9994204113  PASS
+139  subcell (29,28)  excess  43291/1e5  boxes  16  bound 0.9994308587  PASS
+140  subcell (28,27)  excess  68443/1e5  boxes  16  bound 0.9998894938  PASS
+141  subcell (27,28)  excess  74495/1e5  boxes  16  bound 0.9999079627  PASS
+142  subcell (27,27)  excess  85474/1e5  boxes  16  bound 0.9998497863  PASS
+143  subcell (29,29)  excess 113158/1e5  boxes  20  bound 0.9999819395  PASS
+144  subcell (28,28)  excess 108240/1e5  boxes  64  bound 0.9999977565  PASS
+Patch: 145 subcells, 2396 boxes, worst bound 0.9999984267 < 1-1e-8
+MASS 115613761369791803/73728000000000000 = 1.568111997745657
+gain over 1849819204062653201/1179648000000000000 [Pre2026c]: 108650446183/131072000000000000 = 8.289371199264527e-07
+== checker B (full)
+B   0  boxes  16  bound 0.9999755157  PASS
+B   1  boxes  16  bound 0.9999754649  PASS
+B   2  boxes  16  bound 0.9999344677  PASS
+B   3  boxes  16  bound 0.9999343893  PASS
+B   4  boxes  16  bound 0.9998126615  PASS
+B   5  boxes  16  bound 0.9998127626  PASS
+B   6  boxes  16  bound 0.9997810951  PASS
+B   7  boxes  16  bound 0.9997816266  PASS
+B   8  boxes  16  bound 0.9997325776  PASS
+B   9  boxes  16  bound 0.9997327923  PASS
+B  10  boxes  16  bound 0.9997369799  PASS
+B  11  boxes  16  bound 0.9997372421  PASS
+B  12  boxes  16  bound 0.9997075639  PASS
+B  13  boxes  16  bound 0.9996098238  PASS
+B  14  boxes  16  bound 0.9996101408  PASS
+B  15  boxes  16  bound 0.9996073764  PASS
+B  16  boxes  16  bound 0.9996076366  PASS
+B  17  boxes  16  bound 0.9995916589  PASS
+B  18  boxes  16  bound 0.9995919629  PASS
+B  19  boxes  16  bound 0.9999451751  PASS
+B  20  boxes  16  bound 0.9999456912  PASS
+B  21  boxes  16  bound 0.9995155029  PASS
+B  22  boxes  16  bound 0.9995158898  PASS
+B  23  boxes  16  bound 0.9994928906  PASS
+B  24  boxes  16  bound 0.9994933205  PASS
+B  25  boxes  16  bound 0.9995191867  PASS
+B  26  boxes  16  bound 0.9995198046  PASS
+B  27  boxes  16  bound 0.9994924996  PASS
+B  28  boxes  16  bound 0.9994930512  PASS
+B  29  boxes  16  bound 0.9994821141  PASS
+B  30  boxes  16  bound 0.9994869434  PASS
+B  31  boxes  16  bound 0.9993366677  PASS
+B  32  boxes  16  bound 0.9993374953  PASS
+B  33  boxes  16  bound 0.9992927154  PASS
+B  34  boxes  16  bound 0.9992937835  PASS
+B  35  boxes  16  bound 0.9992176269  PASS
+B  36  boxes  16  bound 0.9991561962  PASS
+B  37  boxes  16  bound 0.9991576238  PASS
+B  38  boxes  16  bound 0.9991840843  PASS
+B  39  boxes  16  bound 0.9991843610  PASS
+B  40  boxes  16  bound 0.9991467214  PASS
+B  41  boxes  16  bound 0.9991476510  PASS
+B  42  boxes  16  bound 0.9991141975  PASS
+B  43  boxes  16  bound 0.9991149774  PASS
+B  44  boxes  16  bound 0.9991468252  PASS
+B  45  boxes  16  bound 0.9991482464  PASS
+B  46  boxes  16  bound 0.9991536224  PASS
+B  47  boxes  16  bound 0.9991554615  PASS
+B  48  boxes  16  bound 0.9990249787  PASS
+B  49  boxes  16  bound 0.9990352252  PASS
+B  50  boxes  16  bound 0.9990264080  PASS
+B  51  boxes  16  bound 0.9990267968  PASS
+B  52  boxes  16  bound 0.9990396508  PASS
+B  53  boxes  16  bound 0.9990410294  PASS
+B  54  boxes  16  bound 0.9993268265  PASS
+B  55  boxes  16  bound 0.9993280586  PASS
+B  56  boxes  16  bound 0.9989800934  PASS
+B  57  boxes  16  bound 0.9989820669  PASS
+B  58  boxes  16  bound 0.9989096106  PASS
+B  59  boxes  16  bound 0.9989124655  PASS
+B  60  boxes  16  bound 0.9988266179  PASS
+B  61  boxes  16  bound 0.9988314618  PASS
+B  62  boxes  16  bound 0.9988337028  PASS
+B  63  boxes  16  bound 0.9988857847  PASS
+B  64  boxes  16  bound 0.9988878407  PASS
+B  65  boxes  16  bound 0.9987971565  PASS
+B  66  boxes  16  bound 0.9987982441  PASS
+B  67  boxes  16  bound 0.9987105471  PASS
+B  68  boxes  16  bound 0.9987129388  PASS
+B  69  boxes  16  bound 0.9986774818  PASS
+B  70  boxes  16  bound 0.9986982245  PASS
+B  71  boxes  16  bound 0.9986335506  PASS
+B  72  boxes  16  bound 0.9986370176  PASS
+B  73  boxes  16  bound 0.9987131959  PASS
+B  74  boxes  16  bound 0.9987152468  PASS
+B  75  boxes  16  bound 0.9987277444  PASS
+B  76  boxes  16  bound 0.9987322471  PASS
+B  77  boxes  16  bound 0.9987515032  PASS
+B  78  boxes  16  bound 0.9987537225  PASS
+B  79  boxes  16  bound 0.9986759391  PASS
+B  80  boxes  16  bound 0.9986860442  PASS
+B  81  boxes  16  bound 0.9988498910  PASS
+B  82  boxes  16  bound 0.9988541698  PASS
+B  83  boxes  16  bound 0.9987401680  PASS
+B  84  boxes  16  bound 0.9987503454  PASS
+B  85  boxes  16  bound 0.9986399316  PASS
+B  86  boxes  16  bound 0.9986270366  PASS
+B  87  boxes  16  bound 0.9986287177  PASS
+B  88  boxes  16  bound 0.9984774948  PASS
+B  89  boxes  16  bound 0.9985195374  PASS
+B  90  boxes  16  bound 0.9984630092  PASS
+B  91  boxes  16  bound 0.9984657824  PASS
+B  92  boxes  16  bound 0.9985988376  PASS
+B  93  boxes  16  bound 0.9986061671  PASS
+B  94  boxes  16  bound 0.9986230577  PASS
+B  95  boxes  16  bound 0.9986498271  PASS
+B  96  boxes  16  bound 0.9987140263  PASS
+B  97  boxes  16  bound 0.9987167785  PASS
+B  98  boxes  16  bound 0.9984389228  PASS
+B  99  boxes  16  bound 0.9984459239  PASS
+B 100  boxes  16  bound 0.9991586698  PASS
+B 101  boxes  16  bound 0.9991055777  PASS
+B 102  boxes  16  bound 0.9991616882  PASS
+B 103  boxes  16  bound 0.9987850483  PASS
+B 104  boxes  16  bound 0.9989470086  PASS
+B 105  boxes  16  bound 0.9989543046  PASS
+B 106  boxes  16  bound 0.9987958541  PASS
+B 107  boxes  16  bound 0.9988871400  PASS
+B 108  boxes  16  bound 0.9990445280  PASS
+B 109  boxes  16  bound 0.9991272928  PASS
+B 110  boxes  16  bound 0.9987620587  PASS
+B 111  boxes  16  bound 0.9987853375  PASS
+B 112  boxes  16  bound 0.9995271593  PASS
+B 113  boxes  16  bound 0.9995479885  PASS
+B 114  boxes  16  bound 0.9991037206  PASS
+B 115  boxes  16  bound 0.9985305393  PASS
+B 116  boxes  16  bound 0.9985326689  PASS
+B 117  boxes  16  bound 0.9999974237  PASS
+B 118  boxes  28  bound 0.9999984267  PASS
+B 119  boxes  16  bound 0.9992333503  PASS
+B 120  boxes  16  bound 0.9993391382  PASS
+B 121  boxes  16  bound 0.9999764972  PASS
+B 122  boxes  16  bound 0.9998557723  PASS
+B 123  boxes  16  bound 0.9999880667  PASS
+B 124  boxes  20  bound 0.9999860030  PASS
+B 125  boxes  16  bound 0.9993572741  PASS
+B 126  boxes  16  bound 0.9991311044  PASS
+B 127  boxes  16  bound 0.9991682525  PASS
+B 128  boxes  16  bound 0.9985832643  PASS
+B 129  boxes  16  bound 0.9986020877  PASS
+B 130  boxes  20  bound 0.9999872682  PASS
+B 131  boxes  20  bound 0.9999766156  PASS
+B 132  boxes  16  bound 0.9999710461  PASS
+B 133  boxes  16  bound 0.9998806283  PASS
+B 134  boxes  16  bound 0.9994696201  PASS
+B 135  boxes  16  bound 0.9996958032  PASS
+B 136  boxes  16  bound 0.9997712202  PASS
+B 137  boxes  16  bound 0.9999034938  PASS
+B 138  boxes  16  bound 0.9994204113  PASS
+B 139  boxes  16  bound 0.9994308587  PASS
+B 140  boxes  16  bound 0.9998894938  PASS
+B 141  boxes  16  bound 0.9999079627  PASS
+B 142  boxes  16  bound 0.9998497863  PASS
+B 143  boxes  20  bound 0.9999819395  PASS
+B 144  boxes  64  bound 0.9999977565  PASS
+Checker B: 145 subcells, 2396 boxes, worst 0.9999984267 < 1-1e-8
+MASS 115613761369791803/73728000000000000
+== negative controls (each must FAIL)
+rejected as expected: env ONLY=118 python3 -I -B checkA.py v96_c98a_record.dat control_raise_118.json 1 -> ValueError: subcell 118: box (Fraction(46541, 2), Fraction(23271, 1), Fraction(23244, 1), Fraction(46489, 2)) bound 1.0000066649 not below 1-1e-8
+rejected as expected: env ONLY=117 python3 -I -B checkA.py v96_c98a_record.dat control_double_117.json 1 -> ValueError: subcell 117: box (Fraction(46495, 2), Fraction(23248, 1), Fraction(46543, 2), Fraction(23272, 1)) bound 1.0005016776 not below 1-1e-8
+rejected as expected: env ONLY=144 python3 -I -B checkA.py v96_c98a_record.dat control_swap_last_two.json 1 -> ValueError: subcell 144: box (Fraction(46559, 2), Fraction(23280, 1), Fraction(46559, 2), Fraction(23280, 1)) bound 1.0000870050 not below 1-1e-8
+rejected as expected: env ONLY=118 python3 -I -B checkB.py v96_c98a_record.dat control_raise_118.json 1 -> FAIL: subcell 118: box (93082, 93084, 92976, 92978) bound 1.0000066649209436
+rejected as expected: env ONLY=117 python3 -I -B checkB.py v96_c98a_record.dat control_double_117.json 1 -> FAIL: subcell 117: box (92990, 92992, 93086, 93088) bound 1.0005016775642992
+rejected as expected: env ONLY=144 python3 -I -B checkB.py v96_c98a_record.dat control_swap_last_two.json 1 -> FAIL: subcell 144: box (93118, 93120, 93118, 93120) bound 1.0000870049782244
+rejected as expected: env ONLY=0 python3 -I -B checkA.py TAMPERED_TABLE patch.json 1 -> ValueError: table hash
+rejected as expected: env ONLY=0 python3 -I -B checkB.py TAMPERED_TABLE patch.json 1 -> FAIL: table digest
+== all checks passed and all controls rejected
+exit 0 after 2868 s
