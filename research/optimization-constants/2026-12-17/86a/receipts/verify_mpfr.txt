@@ -1,0 +1,11 @@
+Layer A (exact GMP rational + mod-p irreducibility): PASS in 0.04s
+  Knots=5420, Aux polys=27, sum b*deg/m = 0.9018514519 < 1
+  Exact bound T/m = 762288471190493457847571192915/422212465065984065788144779264
+                  = 1.8054617858602580
+Layer B (256-bit MPFR certified roots + aux log-integrals): PASS in 17.36s
+  min_j int log|Q_j| dmu >= 1.000010e-09 > 0 (at j=1)
+Layer C (256-bit MPFR support positivity): PASS in 148.26s
+  cells=5419, blocks=233, leaves=72668, max_depth=13
+  min certified f(x) >= 2.254319e-12 > 0 (near x=4.05931273)
+VERDICT: VALID (total 165.66s)
+BEAT CHECK: PASS (7.297551e-07 strictly below target)

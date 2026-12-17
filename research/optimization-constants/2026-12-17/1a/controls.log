@@ -1,0 +1,5 @@
+control [mass +10^12 at a peak cell]: bound 1.502664614281185695, rejected, values differ from the record
+control [one unit at a peak cell]: bound 1.502664613332933996, rejected, values differ from the record
+control [flip one polish coefficient]: witness hash differs, rejected
+control [claim one unit lower in the 18th decimal]: rejected, exact value exceeds it
+all controls rejected

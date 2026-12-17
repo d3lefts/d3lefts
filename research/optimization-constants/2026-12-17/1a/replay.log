@@ -1,0 +1,15 @@
+stage 1 (affine, NW2026-1a) rebuilt, sha256 ok
+stage 2 (affine, NW2026-1a) rebuilt, sha256 ok
+stage 3 (affine, NW2026-1a) rebuilt, sha256 ok
+stage 4 (affine, NW2026-1a) rebuilt, sha256 ok
+  stage 4 exact bound 50760535562229399247893582285037676806144/33780349328675905325007335513737584369001 (GMP and NTT agree)
+stage 5 (affine, TirC1a2026b (#981) stage 5) rebuilt, sha256 ok
+stage 6 (affine, TirC1a2026b (#981) stage 6) rebuilt, sha256 ok
+  stage 6 exact bound 50760535562227597612794955707808320823296/33780349328675905325007335513737584369001 (GMP and NTT agree)
+stage 7 (poly, new: cubic split) rebuilt, sha256 ok
+stage 8 (polish, new: polish round 1) rebuilt, sha256 ok
+stage 9 (polish, new: polish round 2) rebuilt, sha256 ok
+FINAL N=33554432 S=47051344014854066605752 M=49570835509987423779223685817910293774 peak=34202335 ties=1
+C_1a <= 1.502664613332934035 (rounded up); exact 17326262805240190958907751860067034734788608/11530359237521581226838243521375608032288987
+below #981 by 4.086786268310469e-14 ; GMP and NTT agree on all 2N-1 knots
+kept last two witnesses in /tmp/clean/keep
