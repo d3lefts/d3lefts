@@ -56,6 +56,39 @@ try{
     assert.fail(file+" horizontal overflow "+overflow+"px at "+width+"; culprits="+JSON.stringify(culprits));
    }
   }
+  if(width===390||width===1440){
+   const ctx=page.context();
+   const headers={"access-control-allow-origin":"*"};
+   let version=0;
+   const entry=(i)=>({run:800010+i,job:900001,declaration:"Nightfall.AtlasFixture.endpoint"+i,blob:String(2+i).repeat(40),head:"1".repeat(40),path:"research/nightfall/Fixture.lean",line:4,kind:"observed-named-ci-report",axioms:[]});
+   const routes=[
+    ["**/git/ref/heads/proof-receipt-data",r=>r.fulfill({headers,json:{object:{sha:String(2+version).repeat(40)}}})],
+    ["https://raw.githubusercontent.com/**/proof-receipts-live.json",r=>r.fulfill({headers,json:{schema:"nightfall.proof-receipt-index.v1",records:version?[entry(0),entry(1)]:[entry(0),entry(0)],last_scan:{utc:"2026-12-18T01:00:00Z",budget_exhausted:true},unresolved:[{}]}})],
+    ["https://raw.githubusercontent.com/**/CLAIMS.json",r=>r.fulfill({headers,json:{schema_version:"1.0",claims:[{id:"NF-ATLAS-LIVE",title:"New catalogue claim",validity:"analytic"}]}})],
+    ["**/recent-research.json",r=>r.fulfill({headers,json:{schema:"nightfall.recent-research-passports.v1",claims:[{id:"journal-"+version,title:"Live journal discovery "+version,tier:"analytic"}]}})]
+   ];
+   for(const [url,handler] of routes)await ctx.route(url,handler);
+   await page.goto(origin+"evidence-atlas.html",{waitUntil:"load"});
+   await page.getByText("Published Lean receipt feed",{exact:false}).waitFor();
+   assert.equal(await page.locator("#ea-endpoint-total").innerText(),"1");
+   await page.locator("#ea-search").fill("New catalogue claim");
+   await page.getByRole("heading",{name:"New catalogue claim"}).waitFor();
+   version=1;
+   await page.getByRole("button",{name:"Check for updates"}).click();
+   await page.locator("#ea-search").fill("Live journal discovery 1");
+   await page.getByRole("heading",{name:"Live journal discovery 1"}).waitFor();
+   await page.getByRole("button",{name:"Recent Lean receipts"}).click();
+   await page.locator("#ea-search").fill("endpoint1");
+   await page.getByRole("heading",{name:"Nightfall.AtlasFixture.endpoint1"}).waitFor();
+   assert.equal(await page.locator("#ea-endpoint-total").innerText(),"2");
+   await page.getByRole("button",{name:"Outside reviews"}).click();
+   await page.locator("#ea-search").fill("C-74");
+   await page.getByRole("heading",{name:"Sidon · all 28 progression constraints essential"}).waitFor();
+   const [csv]=await Promise.all([page.waitForEvent("download"),page.getByRole("button",{name:"Export filtered CSV"}).click()]);
+   assert.equal(csv.suggestedFilename(),"nightfall-evidence-reviews.csv");
+   assert.ok((await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=3,"Evidence Atlas fits "+width+"px");
+   for(const [url,handler] of routes)await ctx.unroute(url,handler);
+  }
   // The Theory Atlas is a real browser integration, not merely a JSON join.
   await page.goto(origin+"theory.html",{waitUntil:"load"});
   await page.locator('#theory-registry-status[data-complete="true"]').waitFor({timeout:10000});
