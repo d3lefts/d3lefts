@@ -104,3 +104,7 @@ See [rank-ball generation–extraction duality and shadow information](FLAGSHIP_
 ## Recovered outstanding research — December 2
 
 [Reconciliation ledger](OUTSTANDING_FINDINGS_RECONCILIATION_20261202.md) · [Locked v5 proof digest](2026-12-02-generation-extraction-checkpoint/README.md) · [Exact collision certificates](2026-12-02-shadow-collision-certificates/README.md) · [Recovered nullity projection](2026-11-30-nullity-projection/README.md) ([historical corrections](2026-11-30-nullity-projection/V1_INTEGRATION_20261130.md)) · [Anthropic ISP external intake](external-methods/anthropic-isp-20261202/README.md). Preserve separate proof, review, kernel and novelty gates; locked manuscript unchanged.
+
+## Optimization methods across problems — December 17
+
+[Optimization methods that transfer across problems](OPTIMIZATION_METHODS_20261217.md) records how the Tao work separates witness, certificate and model bottlenecks, with worked examples and a failed move from 42a, 13a and 1b. It is a methods synthesis, not a bound ledger or a Lean receipt.
