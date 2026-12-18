@@ -114,3 +114,25 @@ Regenerate after the existing publication and scholarly generators:
 Refresh the optimization snapshot intentionally from a clean, freshly fetched
 upstream checkout using `--upstream PATH --date YYYY-MM-DD`; inspect the diff before
 publication. No automatic promotion of archived witnesses is performed.
+
+### Discovery pathways (v2.1 staging)
+
+The existing [Mechanism Atlas](atlas.html#pathways) now has a searchable, native
+disclosure-based method library, transfer map and discovery passport view.
+The original Constellation and Mechanism Atlas graphs remain unchanged.
+`scripts/generate_mechanism_paths.cjs` projects the historical registry's
+five methods and twenty typed edges, and groups every Theory Atlas edge into
+seven explicitly indexed reading routes. Each theory endpoint links back to
+its existing inspector and exact-source evidence crosswalk, rather than
+copying or reassigning certificates. Two dated research notes index source
+mechanisms and finite checkers separately from graph edges. The eleven
+historical passports retain all four evidence dimensions and open obligations.
+The journal now also displays the historical registry's original evidence,
+correction and negative-result events, with links to their canonical passports.
+
+Rebuild in order: `node scripts/generate_mechanism_paths.cjs`, then
+`python3 scripts/generate_discovery_v2.py`. Both have a `--check` mode;
+`node --test tests/nightfall-mechanism-paths.test.cjs` audits the projections.
+A new theory edge requires explicit editorial grouping, not an automatic
+transfer claim. No mathematical assertion, proof receipt, original evidence
+registry or publication metadata is changed. The interface is AI-assisted.

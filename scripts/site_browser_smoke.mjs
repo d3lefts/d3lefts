@@ -6,7 +6,7 @@ import {join,normalize,resolve,sep} from "node:path";
 import {chromium} from "playwright-core";
 
 const root=resolve("docs");
-const pages=["index.html","living-paper.html","erdos-paper.html","join.html","constellation.html","review.html","evidence.html","agenda.html","research.html","exact-research.html","desk.html","frontier.html","portfolio.html","product-space-influence.html","theory.html","optimization-frontier.html","discovery-journal.html"];
+const pages=["index.html","living-paper.html","erdos-paper.html","join.html","constellation.html","review.html","evidence.html","agenda.html","research.html","exact-research.html","desk.html","frontier.html","portfolio.html","product-space-influence.html","theory.html","optimization-frontier.html","discovery-journal.html","atlas.html"];
 const types={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".svg":"image/svg+xml"};
 const server=createServer(async (req,res)=>{
  try{
@@ -71,6 +71,23 @@ try{
     assert.equal(await count.innerText(),n+" of "+n+" entries");
     assert.equal(await page.locator("[data-discovery-item]:visible").count(),n);
     assert.equal(await page.locator(".nf-journey-rail,.nf-process-thread").count(),0,"No redundant navigation on discovery views");
+   }
+   if(file==="atlas.html"){
+    const cards=page.locator("[data-path-card]"), total=await cards.count();
+    assert.equal(total,14,"Five historic mechanisms, seven theory pathways, two source notes");
+    assert.equal(await page.locator(".mp-passport").count(),11);
+    await page.locator("#mp-search").fill("rigidity");
+    assert.ok(await page.locator("[data-path-card]:visible").count()>0);
+    await page.locator("#mp-relation").selectOption("note");
+    assert.equal(await page.locator("[data-path-card]:visible").count(),2);
+    await page.locator("#mp-search").fill("no-such-mathematical-pathway-xyz");
+    assert.equal(await page.locator("[data-path-card]:visible").count(),0);
+    await page.locator("#mp-reset").click();
+    assert.equal(await page.locator("[data-path-card]:visible").count(),total);
+    await page.locator("#path-finite-limit summary").click();
+    assert.equal(await page.locator("#path-finite-limit").getAttribute("open"),"");
+    assert.ok(await page.locator("#path-finite-limit a[href='theory.html?node=q2-l2#theory-inspector']").first().isVisible());
+    await page.locator("#path-finite-limit summary").click();
    }
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
    if(overflow>3){

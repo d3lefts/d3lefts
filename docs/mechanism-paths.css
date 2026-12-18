@@ -1,0 +1,40 @@
+/* Native disclosure and existing theme tokens; no new palette or animations. */
+.mp-section{padding:clamp(36px,6vw,76px) 0;border-bottom:1px solid var(--line);min-width:0}
+.mp-heading{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,4vw,54px);align-items:end}
+.mp-heading h2{font:400 clamp(43px,6vw,78px)/1.02 var(--serif);letter-spacing:-.035em;margin:10px 0 18px}
+.mp-heading p,.mp-group p,.mp-detail p{line-height:1.65}
+.mp-heading aside{border-left:1px solid var(--line);padding:14px 0 14px 22px}
+.mp-heading aside strong{font:400 26px/1.2 var(--serif)}
+.mp-meta{font:500 .78rem/1.5 var(--mono);color:var(--muted);overflow-wrap:anywhere;margin:0 0 6px}
+.mp-jumps,.mp-links{display:flex;flex-wrap:wrap;gap:8px 18px}
+.mp-jumps{margin:24px 0;padding:15px 0;border-block:1px solid var(--line)}
+.mp-section a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.mp-controls{display:flex;align-items:end;gap:14px;flex-wrap:wrap;padding:16px 0 24px;border-bottom:1px solid var(--line)}
+.mp-controls>div{flex:1 1 210px;min-width:0}.mp-controls label{display:block;font-size:.9rem;margin-bottom:6px}
+.mp-controls input,.mp-controls select,.mp-controls button{min-height:44px;max-width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:4px;background:transparent;color:inherit;font:inherit}
+.mp-controls input,.mp-controls select{width:100%}.mp-controls select option{background:var(--paper);color:var(--ink)}
+.mp-controls button{cursor:pointer}.mp-controls p{flex:1 0 100%;margin:0;color:var(--muted)}
+.mp-group{padding-top:32px;scroll-margin-top:105px}.mp-group>h3{font:400 clamp(27px,4vw,40px)/1.12 var(--serif);margin:0 0 12px}.mp-group>p{max-width:85ch}
+.mp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px;align-items:start}
+.mp-card,.mp-passport{border:1px solid var(--line);min-width:0;scroll-margin-top:110px}
+.mp-card[open]{grid-column:1/-1}.mp-card summary,.mp-passport summary{cursor:pointer;padding:18px 20px;line-height:1.5;overflow-wrap:anywhere}
+.mp-card summary strong,.mp-passport summary strong{display:block;font:400 23px/1.2 var(--serif);margin:7px 0}
+.mp-card summary span:not(.mp-meta),.mp-passport summary span{display:block;margin-top:5px;font-size:.95rem}
+.mp-body,.mp-detail{padding:0 20px 20px}.mp-edge{padding:20px 0;border-top:1px solid var(--line);min-width:0}
+.mp-edge h4,.mp-detail h4{font-size:1.05rem;line-height:1.45;margin:10px 0;overflow-wrap:anywhere}
+.mp-tag{display:inline-block;border:1px solid currentColor;border-radius:3px;font:600 .75rem/1.5 var(--mono);padding:3px 7px}
+.mp-tag[data-kind="open"],.mp-tag[data-kind="open-premise"],.mp-tag[data-kind="analogy"],.mp-tag[data-kind="comparison"]{border-style:dashed}
+.mp-endpoints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.mp-endpoints>div{border:1px solid var(--line);padding:15px;min-width:0;overflow-wrap:anywhere}
+.mp-endpoints p{margin:8px 0}
+.mp-passports{display:grid;gap:8px;margin:20px 0}.mp-detail dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mp-detail dl>div{border-top:1px solid var(--line);padding:12px 0;min-width:0}.mp-detail dt{font:600 .8rem/1.5 var(--mono);text-transform:capitalize}.mp-detail dd{margin:8px 0;line-height:1.6;overflow-wrap:anywhere}
+.mp-section :is(a,summary,button,input,select):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.mp-section [hidden]{display:none!important}
+@media(max-width:760px){.mp-heading,.mp-grid,.mp-endpoints,.mp-detail dl{grid-template-columns:minmax(0,1fr)}.mp-heading aside{border-left:0;border-top:1px solid var(--line);padding:16px 0}.mp-card summary,.mp-passport summary{padding:14px}.mp-body,.mp-detail{padding:0 14px 14px}}
+/* The legacy atlas had fixed burgundy and sage text on both dark palettes.
+   Keep the original type and hierarchy, but inherit the active theme colors. */
+.mechanism-atlas-page .rs-intro>div>p,.mechanism-atlas-page .rs-head p{color:var(--muted)}
+.mechanism-atlas-page .rs-intro h1 em,.mechanism-atlas-page .rs-section h2 em,.mechanism-atlas-page .rs-kicker{color:var(--muted)}
+.mechanism-atlas-page .rs-coverage :is(p,strong,a){color:var(--ink)}
+.mp-section{scroll-margin-top:100px}
