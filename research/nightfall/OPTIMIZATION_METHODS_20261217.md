@@ -19,6 +19,19 @@ For an upper certificate assembled from finitely many requirements, write the ch
 
 The transferable step isn't the optimizer or the arithmetic backend. It is the sequence **locate the binding condition → change the smallest justified part → recheck the complete statement**. An active shift in a convolution and an active leaf in a geometric cover play the same *search* role. Their verification obligations are different.
 
+## Retrospective case studies: 18a and 88b
+
+These are two completed attacks selected after they produced gains, not runs from the preregistered pilot or a comparison with witness search. No equal-budget control was run. They show that a certificate-first approach **can** improve a bound in two different settings, not how often it works or whether it beats alternatives.
+
+| Case and exact baseline | What stayed fixed | Intervention and check |
+| --- | --- | --- |
+| [18a: PFR covering exponent, #1100](https://github.com/teorth/optimizationproblems/pull/1100) | The admissible KL row semantics, cyclic envelope and trial, and the 300-row support from the last incumbent contraction. | **Reuse the support, not the coefficients.** Solve for new rational multipliers at each admissible lower cap. Recheck positivity and equality in all 352 coordinates, including those omitted from the square solve. Each step may use only a cap justified by an already checked step. The full 557-identity chain passed; cleared-denominator integer accumulation separately checked the 50 appended steps. |
+| [88b: bounded prime gaps, #1098](https://github.com/teorth/optimizationproblems/pull/1098) | The sieve architecture, analytic inputs, and basic shape of the five-prime loss region. | **Integrate the envelope instead of its worst value.** For a convex integrand on a simplex, the affine interpolant of the vertex values is a pointwise upper bound, whose integral is volume times the mean, not the maximum, of those values. This already tightened the loss at the incumbent parameter. A second change moved the admissible sieve parameter closer to its strict cutoff; replay checked the threshold inequalities again and compared the result to the exact incumbent. A separate rational subdivision checked the loss and the final comparison, not the inherited sieve argument. |
+
+The common move was to keep the reduction and replace only the estimate that was costing slack. The practical change for future work: **record a fixed-input check before retuning any mathematical parameter**. If a draft certificate is a positive linear combination, try re-solving on its existing support before expanding the row menu. If a worst-case bound is standing in for an integral, check whether a certified average will do. Neither shortcut substitutes for rechecking the full result at the new parameters.
+
+Both packages are author-side exact replays, without new Lean coverage or outside review. The links above identify the public baselines; they do not point to the team's new results.
+
 ## Default experiment and what to retain
 
 1. **Freeze the baseline.** Record the exact endpoint and direction, the feasible class, the source revision and the replay command. Compare against the exact endpoint, not an easy-to-beat rounding of it.
@@ -35,4 +48,4 @@ To test the method rather than just collect successes, pick unfamiliar rows befo
 - [Tao’s repository](https://github.com/teorth/optimizationproblems) for public bound history and review status.
 - The automated receipt index records scoped Lean evidence. It does not infer these methods, rank results by significance, or turn numerical replay into a formal proof.
 
-The sources report the checks summarized here; this note did not rerun their proof packages. AI assistance: OpenAI ChatGPT helped draft and cross-check the synthesis against the linked records.
+The earlier case studies summarize checks reported in their linked sources. For the retrospective cases, the team's replay packages were run before preparing the case summaries. AI assistance: OpenAI ChatGPT helped draft and cross-check the synthesis against the linked records.
