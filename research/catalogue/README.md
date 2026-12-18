@@ -57,6 +57,10 @@ physical assurance or an unproved imported premise.
 - [Independent referee desk](../referee/README.md): decisive mathematical review briefs and how to submit a reproducible objection.
 - [Historical preservation guide](../archive/README.md): source custody, superseded claims and release access.
 
+## External research (not catalogue claim promotion)
+
+[December 18 Laver reflection intake](../nightfall/external-ingestions/2026-12-18_LAVER_REFLECTION.md) records the exact upstream PA statements, source-pinned integration job and standard-axiom audit, along with an independent-statement-versus-extension distinction. It is externally attributed evidence, not a new entry in `CLAIMS.json`, an independently replayed NIGHTFALL certificate or a proof of the associated manuscript in full. The [method transfer](../nightfall/external-methods/laver-reflection-20261218/README.md) is separately scoped.
+
 ## Status meanings (independent dimensions)
 
 | Axis | What it establishes | What it does *not* establish |
