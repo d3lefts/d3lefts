@@ -6,7 +6,7 @@ import {join,normalize,resolve,sep} from "node:path";
 import {chromium} from "playwright-core";
 
 const root=resolve("docs");
-const pages=["index.html","living-paper.html","erdos-paper.html","join.html","constellation.html","review.html","evidence.html","agenda.html","research.html","exact-research.html","desk.html","frontier.html","portfolio.html","product-space-influence.html","theory.html"];
+const pages=["index.html","living-paper.html","erdos-paper.html","join.html","constellation.html","review.html","evidence.html","agenda.html","research.html","exact-research.html","desk.html","frontier.html","portfolio.html","product-space-influence.html","theory.html","optimization-frontier.html","discovery-journal.html","atlas.html"];
 const types={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".svg":"image/svg+xml"};
 const server=createServer(async (req,res)=>{
  try{
@@ -50,6 +50,44 @@ try{
     await page.keyboard.press("Escape");
     assert.equal(await nav.isVisible(),false,file+" Escape closes menu");
     assert.equal(await menu.getAttribute("aria-expanded"),"false",file+" Escape state");
+   }
+   if(file==="theory.html"){
+    const nodes=page.locator(".theory-node");
+    assert.equal(await nodes.count(),29,"Theory atlas retains all original and extension nodes");
+    const boxes=await nodes.evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {id:e.dataset.node,x:r.x,y:r.y,w:r.width,h:r.height}}));
+    for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){
+     const a=boxes[i],b=boxes[j];
+     assert.ok(!(a.x<b.x+b.w-1&&b.x<a.x+a.w-1&&a.y<b.y+b.h-1&&b.y<a.y+a.h-1),a.id+" overlaps "+b.id+" at "+width);
+    }
+   }
+   if(file==="optimization-frontier.html"||file==="discovery-journal.html"){
+    const count=page.locator("#dv-count"), q=page.locator("#dv-search");
+    const n=await page.locator("[data-discovery-item]").count();
+    assert.ok(n>0,file+" static entries");
+    assert.equal(await count.innerText(),n+" of "+n+" entries");
+    await q.fill("definitely-no-matching-discovery-xyz");
+    assert.equal(await count.innerText(),"0 of "+n+" entries");
+    await page.getByRole("button",{name:"Clear",exact:true}).click();
+    assert.equal(await count.innerText(),n+" of "+n+" entries");
+    assert.equal(await page.locator("[data-discovery-item]:visible").count(),n);
+    assert.equal(await page.locator(".nf-journey-rail,.nf-process-thread").count(),0,"No redundant navigation on discovery views");
+   }
+   if(file==="atlas.html"){
+    const cards=page.locator("[data-path-card]"), total=await cards.count();
+    assert.equal(total,14,"Five historic mechanisms, seven theory pathways, two source notes");
+    assert.equal(await page.locator(".mp-passport").count(),11);
+    await page.locator("#mp-search").fill("rigidity");
+    assert.ok(await page.locator("[data-path-card]:visible").count()>0);
+    await page.locator("#mp-relation").selectOption("note");
+    assert.equal(await page.locator("[data-path-card]:visible").count(),2);
+    await page.locator("#mp-search").fill("no-such-mathematical-pathway-xyz");
+    assert.equal(await page.locator("[data-path-card]:visible").count(),0);
+    await page.locator("#mp-reset").click();
+    assert.equal(await page.locator("[data-path-card]:visible").count(),total);
+    await page.locator("#path-finite-limit summary").click();
+    assert.equal(await page.locator("#path-finite-limit").getAttribute("open"),"");
+    assert.ok(await page.locator("#path-finite-limit a[href='theory.html?node=q2-l2#theory-inspector']").first().isVisible());
+    await page.locator("#path-finite-limit summary").click();
    }
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
    if(overflow>3){
