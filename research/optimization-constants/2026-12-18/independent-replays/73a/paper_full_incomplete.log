@@ -1,0 +1,63 @@
+Running check.py
+Appendix A (fixed basis, up to equivalence): [(424, 11), (2340, 22), (3976, 10), (2080, 9)]
+Verified the cube identification.
+Path case: 4896 matrices. Minimum leading principal minors: [221544, 44831529600, 5428714928665600, 15293550835041024000]
+Directions in order of the theorem [37, 37, 28, 21]
+Octahedron, sites before permutation [(0, 0, 0), (0, 0, 2), (-1, 1, 1), (1, 1, 1)]
+Corner test 1024 of 4096 sectors, 29 orbits [(8, 2), (24, 12), (48, 15)]
+Four sets and certificate counts checked. No upper bound for the four sets is assumed.
+Small checks passed. The three width calculations are separate.
+Running example.py
+- point (0, 0, 1)
++- normal (0, -2, 1) (0, 0, -1) 171/128
+++- width (1, 0, 1) -635/1207 971686/476569 1475446317/575218783
++++ normal (0, -2, 1) (0, 0, -1) 181/128
+All four conclusions in the worked subdivision agree.
+Running verify.py -j 3
+Integer checkers ready
+Geometry P5_bipyramid_1_1 products 1187 tree vertices 1313157
+Geometry P5_bipyramid_1_2 products 444 tree vertices 76474
+Geometry P5_bipyramid_1_3 products 1 tree vertices 3879
+Geometry P5_bipyramid_1_4 products 1 tree vertices 433
+Geometry P5_bipyramid_2_3 products 1 tree vertices 7233
+Geometry P5_bipyramid_2_5 products 1 tree vertices 9
+Geometry P5_bipyramid_3_4 products 1 tree vertices 17
+Geometry P5_bipyramid_3_5 products 0 tree vertices 0
+Geometry P5_bipyramid_3_7 products 0 tree vertices 0
+Geometry P5_bipyramid_5_8 products 0 tree vertices 0
+Geometry P6_00 products 0 tree vertices 0
+Geometry P6_01 products 0 tree vertices 0
+Geometry P6_02 products 0 tree vertices 0
+Geometry P6_03 products 0 tree vertices 0
+Geometry P6_04 products 0 tree vertices 0
+Geometry P6_05 products 0 tree vertices 0
+Geometry P6_06 products 0 tree vertices 0
+Geometry P6_07 products 1 tree vertices 7
+Geometry P6_08 products 1 tree vertices 7
+Geometry P6_09 products 1 tree vertices 9
+Geometry P6_10 products 1 tree vertices 17
+Geometry P6_11 products 1 tree vertices 449
+Geometry P6_12 products 1 tree vertices 2005
+Geometry P6_13 products 1 tree vertices 25103
+Geometry P6_14 products 1 tree vertices 30525
+Geometry P6_15 products 49 tree vertices 5713
+Geometry P6_16 products 26 tree vertices 3674
+Geometry P6_17 products 172 tree vertices 413518
+Geometry P6_18 products 181 tree vertices 427085
+Geometry P6_19 products 286 tree vertices 5110968
+Geometry P7_00 products 0 tree vertices 0
+Geometry P7_01 products 0 tree vertices 0
+Geometry P7_02 products 0 tree vertices 0
+Geometry P7_03 products 1 tree vertices 9
+Geometry P7_04 products 1 tree vertices 5
+Geometry P7_05 products 1 tree vertices 229
+Geometry P7_06 products 16 tree vertices 47920
+Geometry P7_07 products 11 tree vertices 8835
+Geometry P7_08 products 27 tree vertices 1372257
+Geometry P8_00 products 0 tree vertices 0
+Geometry P8_01 products 0 tree vertices 0
+Geometry P8_02 products 0 tree vertices 0
+Geometry P8_03 products 1 tree vertices 1
+Geometry P8_04 products 1 tree vertices 59
+Geometry P8_05 products 1 tree vertices 111919
+Geometry P8_06 products 1 tree vertices 7313

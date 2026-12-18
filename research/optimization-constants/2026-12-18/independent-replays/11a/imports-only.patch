@@ -1,0 +1,37 @@
+diff --git a/lean/sharp/Poincare11b/FcBounds.lean b/lean/sharp/Poincare11b/FcBounds.lean
+index f52da34..8f6a43e 100644
+--- a/lean/sharp/Poincare11b/FcBounds.lean
++++ b/lean/sharp/Poincare11b/FcBounds.lean
+@@ -3,7 +3,12 @@ Elementary facts about `f_c` and `F_θ`: conjugation, the bounds `|f_c| ≤ 1`,
+ the telescoping bound for products, continuity, and an integrability helper on `(0,1)`.
+ -/
+ import Poincare11b.Statements
+-import Mathlib
++import Mathlib.Tactic
++import Mathlib.Analysis.Calculus.ParametricIntegral
++import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
++import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
++import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
++import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+ 
+ namespace Poincare11b
+ 
+diff --git a/lean/sharp/Poincare11b/ZSeries.lean b/lean/sharp/Poincare11b/ZSeries.lean
+index d43f3ce..41ee3de 100644
+--- a/lean/sharp/Poincare11b/ZSeries.lean
++++ b/lean/sharp/Poincare11b/ZSeries.lean
+@@ -1,7 +1,13 @@
+ /-
+ Sequences on ℤ: Fourier series `∑ a_k e^{2πikq}`, discrete convolution, and the product formula.
+ -/
+-import Mathlib
++import Mathlib.Tactic
++import Mathlib.Analysis.PSeries
++import Mathlib.Analysis.Fourier.AddCircle
++import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
++import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
++import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
++import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+ 
+ namespace Poincare11b
+ 

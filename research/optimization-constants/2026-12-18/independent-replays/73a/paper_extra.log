@@ -1,0 +1,8 @@
+Partitions with 0, 1 and 4 stars: 6 16 2
+- point (0, 0, 1)
++- normal (0, -2, 1) (0, 0, -1) 171/128
+++- width (1, 0, 1) -635/1207 971686/476569 1475446317/575218783
++++ normal (0, -2, 1) (0, 0, -1) 181/128
+All four conclusions in the worked subdivision agree.
+direct polynomials & Berkowitz determinant 4896 1576 [221544, 44831529600, 5428714928665600, 15293550835041024000]
+Additional symbolic cross-checks passed.

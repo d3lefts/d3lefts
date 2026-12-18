@@ -1,0 +1,34 @@
+3acfd50db9c0bde9f3f80f08f254236f07416782
+c55e6e786f49471c72fbddbec5415808896aec1e
+Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+⚠ [3660/3707] Replayed Poincare11a.Bound
+warning: Poincare11a/Bound.lean:31:0: automatically included section variable(s) unused in theorem `Poincare11a.mom_dl_0`:
+  hc
+  hcm
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hc hcm in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Poincare11a/Bound.lean:33:0: automatically included section variable(s) unused in theorem `Poincare11a.mom_dl_1`:
+  hcm
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hcm in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [3818/3827] Built Poincare11b.FcBounds (4.5s)
+✔ [3819/3827] Built Poincare11b.PFA1 (6.0s)
+✔ [3820/3827] Built Poincare11b.TheoremB (10s)
+✔ [3821/3827] Built Poincare11b.PFA2 (5.4s)
+✔ [3822/3827] Built Poincare11b.LB1 (4.9s)
+✔ [3823/3827] Built Poincare11b.PFA3 (6.3s)
+✔ [3824/3827] Built Poincare11b.Main (3.5s)
+✔ [3825/3827] Built Poincare11b.LB2 (5.6s)
+✔ [3826/3827] Built Poincare11b.LB3 (6.2s)
+Build completed successfully (3827 jobs).
+'Poincare11b.poincare_L1_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare11b.K_le_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare11b.J_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare11b.C11a_le_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare11b.one_le_C11a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare11b.sqrt_le_C11a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare11b.C11a_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

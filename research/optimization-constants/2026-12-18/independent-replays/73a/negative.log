@@ -1,0 +1,2 @@
+D14P rejected both truncated and trailing-byte controls
+D14P PASS (727, 137, Counter({0: 5824, 1: 1017, 2: 76}))

@@ -1,0 +1,5 @@
+Literal-coordinate match: all 52 paper cases. Native: 20 overlapping rows + 5 tetrahedral rows.
+T11: independently recomputed 970299-point scan; 424 survivors in exact Lean order
+SQ: independently recomputed 970299-point scan; 97 survivors in exact Lean order
+Bi11: independently recomputed 970299-point scan; 36 survivors in exact Lean order
+Bi12: independently recomputed 970299-point scan; 24 survivors in exact Lean order
