@@ -51,6 +51,15 @@ try{
     assert.equal(await nav.isVisible(),false,file+" Escape closes menu");
     assert.equal(await menu.getAttribute("aria-expanded"),"false",file+" Escape state");
    }
+   if(file==="theory.html"){
+    const nodes=page.locator(".theory-node");
+    assert.equal(await nodes.count(),29,"Theory atlas retains all original and extension nodes");
+    const boxes=await nodes.evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {id:e.dataset.node,x:r.x,y:r.y,w:r.width,h:r.height}}));
+    for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){
+     const a=boxes[i],b=boxes[j];
+     assert.ok(!(a.x<b.x+b.w-1&&b.x<a.x+a.w-1&&a.y<b.y+b.h-1&&b.y<a.y+a.h-1),a.id+" overlaps "+b.id+" at "+width);
+    }
+   }
    if(file==="optimization-frontier.html"||file==="discovery-journal.html"){
     const count=page.locator("#dv-count"), q=page.locator("#dv-search");
     const n=await page.locator("[data-discovery-item]").count();

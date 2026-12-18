@@ -77,7 +77,7 @@ body.theory-page{
 .theory-graph-caption{display:flex;justify-content:space-between;gap:16px;color:#acb4b4;padding:8px 5px 17px}
 .theory-stage-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:11px 0;color:#c3b193;border-bottom:1px solid #3c484a;border-top:1px solid #3c484a;text-align:center}
 .theory-canvas{position:relative;margin-top:8px;isolation:isolate}
-.theory-nodes{display:grid;position:relative;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,minmax(122px,auto));gap:10px}
+.theory-nodes{display:grid;position:relative;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(122px,auto);gap:10px}
 .theory-connectors{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
 .theory-node{position:relative;z-index:1;text-align:left;background:#182326;border:1px solid #455154;border-top:2px solid var(--lane-color,#bcb3a1);color:#f3f0e8;padding:13px 12px;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:110px;transition:border-color .17s,background .17s,opacity .17s}
 .theory-node:hover,.theory-node[aria-pressed=true]{border-color:#eed1a9;background:#253236}
@@ -196,7 +196,7 @@ body.theory-page{
  .theory-graph-caption{flex-direction:column;gap:5px}
  .theory-stage-grid{display:none}
  .theory-connectors{display:none}
- .theory-nodes{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+ .theory-nodes{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
  .theory-node{grid-column:auto!important;grid-row:auto!important;min-height:126px}
  .theory-node-title{font-size:13px}
  .theory-node-corridor{font-size:8px}
