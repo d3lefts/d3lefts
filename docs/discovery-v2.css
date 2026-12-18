@@ -1,0 +1,30 @@
+/* Use the established NIGHTFALL typography and light/dusk tokens. */
+.dv-main{min-width:0}
+.dv-hero{padding:clamp(48px,8vw,110px) 0 clamp(32px,5vw,64px);border-bottom:1px solid var(--line)}
+.dv-hero h1{font:400 clamp(42px,7.5vw,98px)/1.03 var(--serif);letter-spacing:-.035em;margin:16px 0 24px;max-width:14ch}
+.dv-lead{font-size:clamp(17px,2vw,22px);line-height:1.6;max-width:69ch}
+.dv-meta{font:500 .82rem/1.6 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.dv-main a:not(.button){text-decoration:underline;text-underline-offset:4px}
+.dv-scope{border-bottom:1px solid var(--line);padding:28px 0;max-width:90ch}
+.dv-scope h2,.dv-tail h2{font:400 clamp(25px,3vw,35px)/1.15 var(--serif);margin:0 0 12px}
+.dv-scope p,.dv-tail p{line-height:1.65}
+.dv-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid var(--line)}
+.dv-filter[hidden],.dv-record[hidden],.dv-journal-entry[hidden]{display:none!important}
+.dv-filter label{font-weight:600}
+.dv-filter input,.dv-filter button{border:1px solid var(--line);border-radius:4px;background:transparent;color:inherit;font:inherit;padding:10px 14px;min-height:44px}
+.dv-filter input{flex:1 1 240px;min-width:0}
+.dv-filter button{cursor:pointer}
+.dv-filter p{flex:1 0 100%;margin:0;color:var(--muted)}
+.dv-filter :is(input,button):focus-visible,.dv-main a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.dv-record{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,.42fr);gap:22px;align-items:center;border-bottom:1px solid var(--line);padding:24px 0}
+.dv-record h2,.dv-journal-entry h2{font:400 clamp(22px,2.5vw,32px)/1.18 var(--serif);margin:4px 0 12px;overflow-wrap:anywhere}
+.dv-record-title,.dv-current{min-width:0}
+.dv-bounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0}
+.dv-bounds dt{font:500 .82rem/1.5 var(--mono);color:var(--muted);margin-bottom:6px}
+.dv-bounds dd{font:500 .95rem/1.6 var(--mono);margin:0;overflow-wrap:anywhere}
+.dv-record a,.dv-journal-entry a{font-size:.92rem}
+.dv-journal-entry{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:30px;padding:26px 0;border-bottom:1px solid var(--line)}
+.dv-journal-entry time{font:500 .88rem/1.5 var(--mono);color:var(--muted);padding-top:5px}
+.dv-journal-entry p:not(.dv-meta){max-width:82ch;line-height:1.65}
+.dv-tail{padding:50px 0 72px}
+@media(max-width:800px){.dv-record{grid-template-columns:minmax(0,1fr);gap:16px}.dv-journal-entry{grid-template-columns:1fr;gap:6px}.dv-record-title h2{margin-top:3px}.dv-hero h1{max-width:100%}}

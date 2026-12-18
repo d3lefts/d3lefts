@@ -91,3 +91,26 @@ This folder contains a website and local instruments, not a stand-alone software
 ## Published papers
 
 [The NIGHTFALL Papers](publications.html) is shared by both home experiences. Edit the approved metadata in [papers/publications.json](../papers/publications.json), then run `node scripts/generate_publications.cjs` at the repository root. The generator writes static publication pages, homepage selected-publication blocks and sitemap entries. CI checks that generation is reproducible with `--check`. Publication is not a peer-review or proof certification gate. Never register a draft as published or claim exact archived PDF correspondence without checking the bytes.
+
+## Discovery navigation (v2 staging)
+
+The two home experiences retain their existing palettes, theme routes, and scholarly
+sections. New cross-links lead to the existing Theory Atlas, Constellation and
+Evidence Atlas rather than creating replacement evidence registries.
+
+- `optimization-frontier.html` is a dated selection of upstream constant pages with
+  an NW2026 reference. Its frozen `optimization-snapshot.json` records the exact
+  upstream commit and the table's lower/upper strings, including asterisks.
+  It is not a leaderboard of NIGHTFALL-held records and does not assign either
+  endpoint to NIGHTFALL. Follow the pinned source and current upstream row.
+- `discovery-journal.html` is generated from the existing RSS feed plus explicitly
+  dated archive milestones with their original evidence scope.
+- Both views support search with a static no-JavaScript fallback. Neither changes
+  proof status, prior-art clearance, or authorship. This staging iteration's web
+  drafting and implementation are AI-assisted.
+
+Regenerate after the existing publication and scholarly generators:
+`python3 scripts/generate_discovery_v2.py`. Check with `--check`.
+Refresh the optimization snapshot intentionally from a clean, freshly fetched
+upstream checkout using `--upstream PATH --date YYYY-MM-DD`; inspect the diff before
+publication. No automatic promotion of archived witnesses is performed.

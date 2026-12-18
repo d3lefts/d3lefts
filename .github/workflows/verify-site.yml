@@ -51,6 +51,7 @@ jobs:
         run: |
           node scripts/generate_publications.cjs --check
           node scripts/generate_scholarly_assets.cjs --check
+          python3 scripts/generate_discovery_v2.py --check
           node scripts/test_scholarly_discovery.cjs
           python3 -c "import xml.etree.ElementTree as E; E.parse('docs/research-feed.xml')"
           python3 scripts/check_site.py

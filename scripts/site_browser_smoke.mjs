@@ -6,7 +6,7 @@ import {join,normalize,resolve,sep} from "node:path";
 import {chromium} from "playwright-core";
 
 const root=resolve("docs");
-const pages=["index.html","living-paper.html","erdos-paper.html","join.html","constellation.html","review.html","evidence.html","agenda.html","research.html","exact-research.html","desk.html","frontier.html","portfolio.html","product-space-influence.html","theory.html"];
+const pages=["index.html","living-paper.html","erdos-paper.html","join.html","constellation.html","review.html","evidence.html","agenda.html","research.html","exact-research.html","desk.html","frontier.html","portfolio.html","product-space-influence.html","theory.html","optimization-frontier.html","discovery-journal.html"];
 const types={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".svg":"image/svg+xml"};
 const server=createServer(async (req,res)=>{
  try{
@@ -50,6 +50,18 @@ try{
     await page.keyboard.press("Escape");
     assert.equal(await nav.isVisible(),false,file+" Escape closes menu");
     assert.equal(await menu.getAttribute("aria-expanded"),"false",file+" Escape state");
+   }
+   if(file==="optimization-frontier.html"||file==="discovery-journal.html"){
+    const count=page.locator("#dv-count"), q=page.locator("#dv-search");
+    const n=await page.locator("[data-discovery-item]").count();
+    assert.ok(n>0,file+" static entries");
+    assert.equal(await count.innerText(),n+" of "+n+" entries");
+    await q.fill("definitely-no-matching-discovery-xyz");
+    assert.equal(await count.innerText(),"0 of "+n+" entries");
+    await page.getByRole("button",{name:"Clear",exact:true}).click();
+    assert.equal(await count.innerText(),n+" of "+n+" entries");
+    assert.equal(await page.locator("[data-discovery-item]:visible").count(),n);
+    assert.equal(await page.locator(".nf-journey-rail,.nf-process-thread").count(),0,"No redundant navigation on discovery views");
    }
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
    if(overflow>3){
