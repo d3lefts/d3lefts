@@ -19,7 +19,7 @@ for f in FiniteClassification ArithmeticHeightBridge UniformCapture AffineCaptur
   TraceEnumeration CauchyTrace TraceGramInverse PrimeWitness DiagonalWitness \
   DiagonalSearch IntegerMatrixTransport UnitTorusTransport TraceRealization \
   CertifiedRealization SupportAssembly PolynomialSignatureBridge EffectiveThreshold \
-  PowerBasisDiscriminant SplitCosets PolynomialInput AffineCosets; do
+  PowerBasisDiscriminant SplitCosets PolynomialInput AffineCosets CosetConsequences; do
   echo "Checking $f"
   if ! lean -o "$f.olean" "$f.lean" 2>&1 | tee "$f.audit.log"; then
     status=1
@@ -36,6 +36,7 @@ targets = {
     'SplitCosets': ['binomial_split_coset_classification'],
     'PolynomialInput': ['eval_systemTerms','computedRootTable_eq_rootTable','affine_system_computed_roots_capture'],
     'AffineCosets': ['affine_polynomial_split_coset_capture'],
+    'CosetConsequences': ['affine_polynomial_all_inputs', 'affine_polynomial_finite_alphabet', 'affine_polynomial_unpowered_periodic'],
 }
 allowed = {'propext','Classical.choice','Quot.sound'}
 for f,names in targets.items():
