@@ -1,0 +1,6 @@
+Signature counts: m=4, q'=1,2,4: [52, 116, 352]
+rational collision pattern parity 1 bad coefficients tested 7
+rational collision pattern parity 0 bad coefficients tested 87
+rational collision pattern parity 1 bad coefficients tested 7
+SNF/exclusion finite controls: 255
+PASS (finite controls only)

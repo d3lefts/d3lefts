@@ -1,0 +1,60 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a (pinned official dependency cache permitted)
+Checking ShiftedSeries
+'Nightfall.PrimeZeta.norm_shift_sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftedTail
+'Nightfall.PrimeZeta.analyticAt_shiftRemainder_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.PrimeZeta.shiftedPrimeSeries_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LocalResidue
+'Nightfall.PrimeZeta.scaled_logDeriv_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LogDerivTail
+LogDerivTail.lean:31:53: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'Nightfall.PrimeZeta.norm_logDeriv_riemannZeta_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.PrimeZeta.analyticOnNhd_mobiusLogDeriv_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ActualResidue
+'Nightfall.PrimeZeta.mobiusLogDerivSeries_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimeDerivative
+'Nightfall.PrimeZeta.hasSum_primeSeries_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimePowerExpansion
+'Nightfall.PrimeZeta.hasSum_primePowerTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MobiusCancellation
+MobiusCancellation.lean:45:19: warning: This simp argument is unused:
+  ArithmeticFunction.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hn, hne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Nightfall.PrimeZeta.tsum_mobius_exponent_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SourceIdentity
+'Nightfall.PrimeZeta.deriv_primeSeries_eq_mobiusLogDerivSeries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking ShiftedResidue
+'Nightfall.PrimeZeta.shiftedPrimeSeries_residue_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.PrimeZeta.continuedNormalizedDerivative_eq_initial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.PrimeZeta.normalizedDerivative_removable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ResidueClassification
+'Nightfall.PrimeZeta.local_residue_singleton_of_RH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.PrimeZeta.normalizedDerivative_removable_iff_not_squarefree_of_RH' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking LocalLogModel
+'Nightfall.PrimeZeta.shiftedPrimeSeries_slit_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.PrimeZeta.has_holomorphic_primitive_iff_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftedLocalLift
+'Nightfall.PrimeZeta.shiftedPrimeSeries_local_lift_iff_residue_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.PrimeZeta.shiftedPrimeSeries_local_lift_iff_not_squarefree_of_RH' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking FinalLocal
+'Nightfall.PrimeZeta.shiftedPrimeSeries_first_strip_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mutated.lean:97:45: error: Application type mismatch: The argument
+PASS: fresh downstream build; changed residue rejected.

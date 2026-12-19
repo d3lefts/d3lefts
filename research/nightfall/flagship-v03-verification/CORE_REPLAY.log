@@ -1,0 +1,18 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+FiniteClassification.lean:44:0: warning: automatically included section variable(s) unused in theorem `Nightfall.FiniteClassification.grouped_periodic`:
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.FiniteClassification.grouping_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.zero_iff_grouped_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.grouped_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.zero_test_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.injective_iff_of_collision_equiv' does not depend on any axioms
+'Nightfall.FiniteClassification.signature_eq_iff_tasks' depends on axioms: [propext]
+'Nightfall.FiniteClassification.exists_iff_finite_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.injective_iff_finite_no_collision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: new core fresh build; false witness mutation rejected
