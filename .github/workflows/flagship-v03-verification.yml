@@ -12,6 +12,8 @@ env:
   SRC: research/nightfall/flagship-v03-verification
 jobs:
   replay-437:
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.37.0
     name: Fresh 4.37 local analytic and finite core replay
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -40,6 +42,8 @@ jobs:
           name: fresh-437-logs
           path: '*.log'
   external-436:
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.36.0
     name: Actual external RH and power-sum composition
     runs-on: ubuntu-latest
     timeout-minutes: 330
