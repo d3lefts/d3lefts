@@ -12,3 +12,6 @@ AI-assisted NIGHTFALL work (Devin Wright and team). Not a publication or a claim
 - Realization via SNF, full support construction, precise manuscript semantics and independent mathematical review remain separate obligations. No sorry, replacement axiom, or stub may be used to close a gate.
 
 The workflow runs on a dedicated verification branch only; no merge to main.
+
+## Later local checkpoint: both toolchains verified
+All 14 unmodified Dot modules and the 8 finite-structural core declarations also compile under Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (PORT436.log). The compiler mismatch is resolved. MathlibHeightCore.lean contains 3 further verified declarations giving the relative log-height grouping inequality. ArithmeticHeightBridge_v2.lean is a candidate using that checked result; the absolute-normalization/import application remains to be checked against the actual external source. The remote workflow was corrected to set ELAN_TOOLCHAIN explicitly. The long external composition job runs at preceding commit 20a7b6865591cedeee6e4d5dcb9e388242dafe18 and may report candidate errors; this checkpoint doesn't alter its job inputs. Local external build was stopped in favor of the dedicated remote job. 
