@@ -26,7 +26,7 @@ theorem unitLaurent_monomialDifference (α : R → I → ℕ) (left right : J �
   rw [← Finset.prod_div_distrib]
   apply Finset.prod_congr rfl
   intro i _
-  simp only [zpow_sub, zpow_natCast]
+  simp only [zpow_sub, zpow_natCast, div_eq_mul_inv]
 
 /-- Within-block phase equalities, between-block exclusions (one per
 possible torsion phase), and coordinate-inequality exclusions have the same

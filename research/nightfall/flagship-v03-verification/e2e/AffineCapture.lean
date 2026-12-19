@@ -32,19 +32,21 @@ theorem activeTerms_power (v : I → K) (n : ℕ) (hn : 0 < n) :
     activeTerms (fun i => v i ^ n) = activeTerms v := by
   ext i
   by_cases h : v i = 0
-  · simp [activeTerms, h, zero_pow hn.ne']
-  · simp [activeTerms, h, pow_ne_zero n h]
+  · simp [activeTerms, h, hn.ne']
+  · simp [activeTerms, h, hn.ne']
 
 theorem sum_activeTerms (a v : I → K) (n : ℕ) (hn : 0 < n) :
     (∑ i : I, a i * v i ^ n) =
       ∑ i : activeTerms v, a i * v i ^ n := by
   classical
-  rw [Finset.sum_coe_sort]
-  symm
-  apply Finset.sum_subset (Finset.subset_univ _)
-  intro i _ hi
-  have hz : v i = 0 := by simpa [activeTerms] using hi
-  simp [hz, zero_pow hn.ne']
+  calc
+    _ = ∑ i ∈ activeTerms v, a i * v i ^ n := by
+      symm
+      apply Finset.sum_subset (Finset.subset_univ _)
+      intro i _ hi
+      have hz : v i = 0 := by simpa [activeTerms] using hi
+      simp [hz, hn.ne']
+    _ = _ := (Finset.sum_coe_sort (activeTerms v) (fun i : I => a i * v i ^ n)).symm
 
 /-- Piecewise binomial locus with one finite list on each surviving
     monomial support. The index of the list depends only on the zeros
