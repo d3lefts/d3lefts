@@ -12,6 +12,7 @@ Start with the [paper shelf](../papers/README.md) for the research corpus and th
 | [Claim catalogue](catalogue/CLAIMS.json) · [dependency map](catalogue/DEPENDENCIES.md) | Exact statements, evidence, conditions and open gates |
 | [External mathematics — Laver tables and arithmetic reflection](nightfall/external-ingestions/2026-12-18_LAVER_REFLECTION.md) | Source-pinned upstream PA derivations, observed integration receipt and separate review limits |
 | [External methods — uniform certificate demands](nightfall/external-methods/laver-reflection-20261218/README.md) | Proof-strength-relative totality, finite calibration and candidate transfer |
+| [External representation engineering — one apparent glyph](nightfall/external-ingestions/2026-12-18_BADAPPLE_REPRESENTATION.md) | Static source inventory, representation fibers, observation and preview assurance |
 | [Formal mathematics](nightfall/formalization/README.md) | Original Lean sources and scoped receipts |
 | [Manuscript certification](../docs/CERTIFY.md) | Pinned, source-only verification |
 | [Research engineering](nightfall/assurance/README.md) | Agent authorization and assurance |

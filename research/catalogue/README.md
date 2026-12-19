@@ -61,6 +61,8 @@ physical assurance or an unproved imported premise.
 
 [December 18 Laver reflection intake](../nightfall/external-ingestions/2026-12-18_LAVER_REFLECTION.md) records the exact upstream PA statements, source-pinned integration job and standard-axiom audit, along with an independent-statement-versus-extension distinction. It is externally attributed evidence, not a new entry in `CLAIMS.json`, an independently replayed NIGHTFALL certificate or a proof of the associated manuscript in full. The [method transfer](../nightfall/external-methods/laver-reflection-20261218/README.md) is separately scoped.
 
+[December 18 representation-fiber intake](../nightfall/external-ingestions/2026-12-18_BADAPPLE_REPRESENTATION.md) documents external engineering, static source evidence, and a [synthetic observation calibration](../nightfall/external-methods/representation-fibers-20261218/README.md). No executable upstream payload is imported; this does not change the canonical original claim registry.
+
 ## Status meanings (independent dimensions)
 
 | Axis | What it establishes | What it does *not* establish |
