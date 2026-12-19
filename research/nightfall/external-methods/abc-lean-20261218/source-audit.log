@@ -1,0 +1,2 @@
+PASS source interface audit: {'status': 'SOURCE_INTERFACE_ONLY_NOT_LEAN_REPLAY', 'propositions': 287, 'sanity_propositions': 46, 'proof_type_bindings': 287, 'challenge_entries': 287, 'comparator_targets': 287, 'axiom_guards': 292, 'axiom_only_extras': 5}
+Tamper control (newline appended to Check.lean): rejected by Git blob hash.

@@ -1,0 +1,1744 @@
+{
+  "source_commit": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+  "status": "SOURCE_INTERFACE_ONLY_NOT_LEAN_REPLAY",
+  "pinned_blobs": {
+    "Statements.lean": "37e5490fa1d03cb4e847a11989592d14be463f4f",
+    "Check.lean": "a474332172e7d9569af90a8246e2896fb52a911a",
+    "Challenge.lean": "b9672b0a6209bda6a3016c66d2a08a4f1c7f3d28",
+    "comparator.json": "90dd53807d25668cdae8c1bdb80446c345defdd0",
+    "lakefile.toml": "db347f73470a965adf96eab55ded27cd5f15825c",
+    "lake-manifest.json": "b372bcf69cf304c1fd5ce44861b017f91729ce34",
+    "lean-toolchain": "00f848359b1cdaf7c12cd6b7acc5b4364752e154"
+  },
+  "propositions": 287,
+  "sanity_propositions": 46,
+  "proof_type_bindings": 287,
+  "challenge_entries": 287,
+  "comparator_targets": 287,
+  "axiom_guards": 292,
+  "axiom_only_extras": 5,
+  "theorems": [
+    {
+      "name": "abc",
+      "module": "src/Theorems/Abc.lean",
+      "statement_line": 68,
+      "check_declaration": "Statements.abc.proof"
+    },
+    {
+      "name": "abc_explicit",
+      "module": "src/Theorems/Abc.lean",
+      "statement_line": 76,
+      "check_declaration": "Statements.abc_explicit.proof"
+    },
+    {
+      "name": "abc_finite",
+      "module": "src/Theorems/Abc.lean",
+      "statement_line": 83,
+      "check_declaration": "Statements.abc_finite.proof"
+    },
+    {
+      "name": "abc_int",
+      "module": "src/Theorems/Abc.lean",
+      "statement_line": 90,
+      "check_declaration": "Statements.abc_int.proof"
+    },
+    {
+      "name": "abc_numberField",
+      "module": "src/Theorems/AbcNumberField.lean",
+      "statement_line": 112,
+      "check_declaration": "Statements.abc_numberField.proof"
+    },
+    {
+      "name": "abc_numberField_of_finrank_le",
+      "module": "src/Theorems/AbcNumberField.lean",
+      "statement_line": 123,
+      "check_declaration": "Statements.abc_numberField_of_finrank_le.proof"
+    },
+    {
+      "name": "abc_numberField_explicit",
+      "module": "src/Theorems/AbcNumberField.lean",
+      "statement_line": 136,
+      "check_declaration": "Statements.abc_numberField_explicit.proof"
+    },
+    {
+      "name": "abc_numberField_relative",
+      "module": "src/Theorems/AbcNumberField.lean",
+      "statement_line": 148,
+      "check_declaration": "Statements.abc_numberField_relative.proof"
+    },
+    {
+      "name": "abc_numberField_all_degrees",
+      "module": "src/Theorems/AbcNumberField.lean",
+      "statement_line": 160,
+      "check_declaration": "Statements.abc_numberField_all_degrees.proof"
+    },
+    {
+      "name": "abc_numberField_all_degrees_two",
+      "module": "src/Theorems/AbcNumberField.lean",
+      "statement_line": 171,
+      "check_declaration": "Statements.abc_numberField_all_degrees_two.proof"
+    },
+    {
+      "name": "unit_equation_finite",
+      "module": "src/Theorems/AbcNumberField.lean",
+      "statement_line": 179,
+      "check_declaration": "Statements.unit_equation_finite.proof"
+    },
+    {
+      "name": "abc_many_terms",
+      "module": "src/Theorems/AbcManyTerms.lean",
+      "statement_line": 200,
+      "check_declaration": "Statements.abc_many_terms.proof"
+    },
+    {
+      "name": "abc_many_terms_numberField",
+      "module": "src/Theorems/AbcManyTerms.lean",
+      "statement_line": 210,
+      "check_declaration": "Statements.abc_many_terms_numberField.proof"
+    },
+    {
+      "name": "abc_many_terms_explicit",
+      "module": "src/Theorems/AbcManyTerms.lean",
+      "statement_line": 226,
+      "check_declaration": "Statements.abc_many_terms_explicit.proof"
+    },
+    {
+      "name": "eventually_fermatLastTheoremFor",
+      "module": "src/Theorems/Fermat.lean",
+      "statement_line": 247,
+      "check_declaration": "Statements.eventually_fermatLastTheoremFor.proof"
+    },
+    {
+      "name": "fermatLastTheoremFor_of_lt",
+      "module": "src/Theorems/Fermat.lean",
+      "statement_line": 253,
+      "check_declaration": "Statements.fermatLastTheoremFor_of_lt.proof"
+    },
+    {
+      "name": "fermat_catalan",
+      "module": "src/Theorems/Fermat.lean",
+      "statement_line": 261,
+      "check_declaration": "Statements.fermat_catalan.proof"
+    },
+    {
+      "name": "generalized_fermat",
+      "module": "src/Theorems/Fermat.lean",
+      "statement_line": 271,
+      "check_declaration": "Statements.generalized_fermat.proof"
+    },
+    {
+      "name": "beal_finite",
+      "module": "src/Theorems/Fermat.lean",
+      "statement_line": 281,
+      "check_declaration": "Statements.beal_finite.proof"
+    },
+    {
+      "name": "pillai",
+      "module": "src/Theorems/PerfectPowers.lean",
+      "statement_line": 297,
+      "check_declaration": "Statements.pillai.proof"
+    },
+    {
+      "name": "pillai_perfect_powers",
+      "module": "src/Theorems/PerfectPowers.lean",
+      "statement_line": 306,
+      "check_declaration": "Statements.pillai_perfect_powers.proof"
+    },
+    {
+      "name": "hall",
+      "module": "src/Theorems/PerfectPowers.lean",
+      "statement_line": 314,
+      "check_declaration": "Statements.hall.proof"
+    },
+    {
+      "name": "mordell_equation_finite",
+      "module": "src/Theorems/PerfectPowers.lean",
+      "statement_line": 321,
+      "check_declaration": "Statements.mordell_equation_finite.proof"
+    },
+    {
+      "name": "mahler_waring",
+      "module": "src/Theorems/PerfectPowers.lean",
+      "statement_line": 330,
+      "check_declaration": "Statements.mahler_waring.proof"
+    },
+    {
+      "name": "infinite_non_wieferich",
+      "module": "src/Theorems/PrimeFactors.lean",
+      "statement_line": 346,
+      "check_declaration": "Statements.infinite_non_wieferich.proof"
+    },
+    {
+      "name": "powerful_triples_finite",
+      "module": "src/Theorems/PrimeFactors.lean",
+      "statement_line": 353,
+      "check_declaration": "Statements.powerful_triples_finite.proof"
+    },
+    {
+      "name": "erdos_woods",
+      "module": "src/Theorems/PrimeFactors.lean",
+      "statement_line": 359,
+      "check_declaration": "Statements.erdos_woods.proof"
+    },
+    {
+      "name": "erdos_woods_finite",
+      "module": "src/Theorems/PrimeFactors.lean",
+      "statement_line": 365,
+      "check_declaration": "Statements.erdos_woods_finite.proof"
+    },
+    {
+      "name": "brocard_finite",
+      "module": "src/Theorems/PrimeFactors.lean",
+      "statement_line": 372,
+      "check_declaration": "Statements.brocard_finite.proof"
+    },
+    {
+      "name": "fermat_surface_finite",
+      "module": "src/Theorems/FourTerm.lean",
+      "statement_line": 389,
+      "check_declaration": "Statements.fermat_surface_finite.proof"
+    },
+    {
+      "name": "fermat_surface_effective",
+      "module": "src/Theorems/FourTerm.lean",
+      "statement_line": 400,
+      "check_declaration": "Statements.fermat_surface_effective.proof"
+    },
+    {
+      "name": "four_term_height_le",
+      "module": "src/Theorems/FourTerm.lean",
+      "statement_line": 417,
+      "check_declaration": "Statements.four_term_height_le.proof"
+    },
+    {
+      "name": "erdos_szemeredi",
+      "module": "src/Theorems/SumProduct.lean",
+      "statement_line": 438,
+      "check_declaration": "Statements.erdos_szemeredi.proof"
+    },
+    {
+      "name": "erdos_szemeredi_iterated",
+      "module": "src/Theorems/SumProduct.lean",
+      "statement_line": 446,
+      "check_declaration": "Statements.erdos_szemeredi_iterated.proof"
+    },
+    {
+      "name": "erdos_szemeredi_explicit",
+      "module": "src/Theorems/SumProduct.lean",
+      "statement_line": 456,
+      "check_declaration": "Statements.erdos_szemeredi_explicit.proof"
+    },
+    {
+      "name": "erdos_szemeredi_three_sets",
+      "module": "src/Theorems/SumProduct.lean",
+      "statement_line": 468,
+      "check_declaration": "Statements.erdos_szemeredi_three_sets.proof"
+    },
+    {
+      "name": "szpiro",
+      "module": "src/Theorems/Szpiro.lean",
+      "statement_line": 491,
+      "check_declaration": "Statements.szpiro.proof"
+    },
+    {
+      "name": "szpiro_explicit",
+      "module": "src/Theorems/Szpiro.lean",
+      "statement_line": 501,
+      "check_declaration": "Statements.szpiro_explicit.proof"
+    },
+    {
+      "name": "szpiro_semistable",
+      "module": "src/Theorems/Szpiro.lean",
+      "statement_line": 510,
+      "check_declaration": "Statements.szpiro_semistable.proof"
+    },
+    {
+      "name": "szpiro_faltingsHeight",
+      "module": "src/Theorems/Szpiro.lean",
+      "statement_line": 518,
+      "check_declaration": "Statements.szpiro_faltingsHeight.proof"
+    },
+    {
+      "name": "szpiro_faltingsHeight_explicit",
+      "module": "src/Theorems/Szpiro.lean",
+      "statement_line": 526,
+      "check_declaration": "Statements.szpiro_faltingsHeight_explicit.proof"
+    },
+    {
+      "name": "szpiro_tamagawaProduct",
+      "module": "src/Theorems/Szpiro.lean",
+      "statement_line": 535,
+      "check_declaration": "Statements.szpiro_tamagawaProduct.proof"
+    },
+    {
+      "name": "szpiro_tamagawaProduct_explicit",
+      "module": "src/Theorems/Szpiro.lean",
+      "statement_line": 544,
+      "check_declaration": "Statements.szpiro_tamagawaProduct_explicit.proof"
+    },
+    {
+      "name": "exists_globallyMinimal",
+      "module": "src/Theorems/Szpiro.lean",
+      "statement_line": 552,
+      "check_declaration": "Statements.exists_globallyMinimal.proof"
+    },
+    {
+      "name": "szpiro_numberField",
+      "module": "src/Theorems/Szpiro.lean",
+      "statement_line": 560,
+      "check_declaration": "Statements.szpiro_numberField.proof"
+    },
+    {
+      "name": "szpiro_numberField_explicit",
+      "module": "src/Theorems/Szpiro.lean",
+      "statement_line": 572,
+      "check_declaration": "Statements.szpiro_numberField_explicit.proof"
+    },
+    {
+      "name": "szpiro_height_j",
+      "module": "src/Theorems/Szpiro.lean",
+      "statement_line": 581,
+      "check_declaration": "Statements.szpiro_height_j.proof"
+    },
+    {
+      "name": "riemannHypothesis",
+      "module": "src/Theorems/Riemann.lean",
+      "statement_line": 600,
+      "check_declaration": "Statements.riemannHypothesis.proof"
+    },
+    {
+      "name": "generalizedRiemannHypothesis",
+      "module": "src/Theorems/Riemann.lean",
+      "statement_line": 606,
+      "check_declaration": "Statements.generalizedRiemannHypothesis.proof"
+    },
+    {
+      "name": "extendedRiemannHypothesis",
+      "module": "src/Theorems/Riemann.lean",
+      "statement_line": 614,
+      "check_declaration": "Statements.extendedRiemannHypothesis.proof"
+    },
+    {
+      "name": "extendedRiemannHypothesis_entire",
+      "module": "src/Theorems/Riemann.lean",
+      "statement_line": 627,
+      "check_declaration": "Statements.extendedRiemannHypothesis_entire.proof"
+    },
+    {
+      "name": "exists_continuation_dedekindZeta",
+      "module": "src/Theorems/Riemann.lean",
+      "statement_line": 634,
+      "check_declaration": "Statements.exists_continuation_dedekindZeta.proof"
+    },
+    {
+      "name": "artin_holomorphy",
+      "module": "src/Theorems/Artin.lean",
+      "statement_line": 653,
+      "check_declaration": "Statements.artin_holomorphy.proof"
+    },
+    {
+      "name": "artin_holomorphy_riemannHypothesis",
+      "module": "src/Theorems/Artin.lean",
+      "statement_line": 667,
+      "check_declaration": "Statements.artin_holomorphy_riemannHypothesis.proof"
+    },
+    {
+      "name": "exists_isArtinEulerFactor",
+      "module": "src/Theorems/Artin.lean",
+      "statement_line": 678,
+      "check_declaration": "Statements.exists_isArtinEulerFactor.proof"
+    },
+    {
+      "name": "dedekind_conjecture",
+      "module": "src/Theorems/Artin.lean",
+      "statement_line": 687,
+      "check_declaration": "Statements.dedekind_conjecture.proof"
+    },
+    {
+      "name": "brauer_conjecture",
+      "module": "src/Theorems/Artin.lean",
+      "statement_line": 698,
+      "check_declaration": "Statements.brauer_conjecture.proof"
+    },
+    {
+      "name": "classGroup_torsion_le",
+      "module": "src/Theorems/NumberFields.lean",
+      "statement_line": 718,
+      "check_declaration": "Statements.classGroup_torsion_le.proof"
+    },
+    {
+      "name": "classGroup_torsion_le_explicit",
+      "module": "src/Theorems/NumberFields.lean",
+      "statement_line": 725,
+      "check_declaration": "Statements.classGroup_torsion_le_explicit.proof"
+    },
+    {
+      "name": "card_numberFields_discr_le",
+      "module": "src/Theorems/NumberFields.lean",
+      "statement_line": 733,
+      "check_declaration": "Statements.card_numberFields_discr_le.proof"
+    },
+    {
+      "name": "card_numberFields_discr_le_explicit",
+      "module": "src/Theorems/NumberFields.lean",
+      "statement_line": 739,
+      "check_declaration": "Statements.card_numberFields_discr_le_explicit.proof"
+    },
+    {
+      "name": "malle_upper_bound",
+      "module": "src/Theorems/NumberFields.lean",
+      "statement_line": 751,
+      "check_declaration": "Statements.malle_upper_bound.proof"
+    },
+    {
+      "name": "malle_upper_bound_explicit",
+      "module": "src/Theorems/NumberFields.lean",
+      "statement_line": 758,
+      "check_declaration": "Statements.malle_upper_bound_explicit.proof"
+    },
+    {
+      "name": "card_numberFields_discr_eq",
+      "module": "src/Theorems/NumberFields.lean",
+      "statement_line": 766,
+      "check_declaration": "Statements.card_numberFields_discr_eq.proof"
+    },
+    {
+      "name": "card_numberFields_discr_eq_explicit",
+      "module": "src/Theorems/NumberFields.lean",
+      "statement_line": 772,
+      "check_declaration": "Statements.card_numberFields_discr_eq_explicit.proof"
+    },
+    {
+      "name": "card_numberFields_unramified_outside",
+      "module": "src/Theorems/NumberFields.lean",
+      "statement_line": 780,
+      "check_declaration": "Statements.card_numberFields_unramified_outside.proof"
+    },
+    {
+      "name": "card_numberFields_unramified_outside_explicit",
+      "module": "src/Theorems/NumberFields.lean",
+      "statement_line": 787,
+      "check_declaration": "Statements.card_numberFields_unramified_outside_explicit.proof"
+    },
+    {
+      "name": "roth",
+      "module": "src/Theorems/Roth.lean",
+      "statement_line": 805,
+      "check_declaration": "Statements.roth.proof"
+    },
+    {
+      "name": "roth_lower_bound",
+      "module": "src/Theorems/Roth.lean",
+      "statement_line": 812,
+      "check_declaration": "Statements.roth_lower_bound.proof"
+    },
+    {
+      "name": "not_liouvilleWith_of_isAlgebraic",
+      "module": "src/Theorems/Roth.lean",
+      "statement_line": 819,
+      "check_declaration": "Statements.not_liouvilleWith_of_isAlgebraic.proof"
+    },
+    {
+      "name": "roth_effective",
+      "module": "src/Theorems/Roth.lean",
+      "statement_line": 830,
+      "check_declaration": "Statements.roth_effective.proof"
+    },
+    {
+      "name": "ridout",
+      "module": "src/Theorems/Roth.lean",
+      "statement_line": 845,
+      "check_declaration": "Statements.ridout.proof"
+    },
+    {
+      "name": "ridout_effective",
+      "module": "src/Theorems/Roth.lean",
+      "statement_line": 856,
+      "check_declaration": "Statements.ridout_effective.proof"
+    },
+    {
+      "name": "thue",
+      "module": "src/Theorems/Thue.lean",
+      "statement_line": 880,
+      "check_declaration": "Statements.thue.proof"
+    },
+    {
+      "name": "schmidt_subspace",
+      "module": "src/Theorems/Subspace.lean",
+      "statement_line": 899,
+      "check_declaration": "Statements.schmidt_subspace.proof"
+    },
+    {
+      "name": "schmidt_subspace_numberField",
+      "module": "src/Theorems/Subspace.lean",
+      "statement_line": 913,
+      "check_declaration": "Statements.schmidt_subspace_numberField.proof"
+    },
+    {
+      "name": "schmidt_subspace_effective",
+      "module": "src/Theorems/Subspace.lean",
+      "statement_line": 936,
+      "check_declaration": "Statements.schmidt_subspace_effective.proof"
+    },
+    {
+      "name": "skolem_decidable",
+      "module": "src/Theorems/Skolem.lean",
+      "statement_line": 971,
+      "check_declaration": "Statements.skolem_decidable.proof"
+    },
+    {
+      "name": "skolem_explicit",
+      "module": "src/Theorems/Skolem.lean",
+      "statement_line": 979,
+      "check_declaration": "Statements.skolem_explicit.proof"
+    },
+    {
+      "name": "skolem_mahler_lech",
+      "module": "src/Theorems/Skolem.lean",
+      "statement_line": 990,
+      "check_declaration": "Statements.skolem_mahler_lech.proof"
+    },
+    {
+      "name": "skolem_mahler_lech_explicit",
+      "module": "src/Theorems/Skolem.lean",
+      "statement_line": 997,
+      "check_declaration": "Statements.skolem_mahler_lech_explicit.proof"
+    },
+    {
+      "name": "skolem_mahler_lech_computable",
+      "module": "src/Theorems/Skolem.lean",
+      "statement_line": 1008,
+      "check_declaration": "Statements.skolem_mahler_lech_computable.proof"
+    },
+    {
+      "name": "positivity_decidable_of_separable",
+      "module": "src/Theorems/Positivity.lean",
+      "statement_line": 1027,
+      "check_declaration": "Statements.positivity_decidable_of_separable.proof"
+    },
+    {
+      "name": "positivity_explicit_of_separable",
+      "module": "src/Theorems/Positivity.lean",
+      "statement_line": 1036,
+      "check_declaration": "Statements.positivity_explicit_of_separable.proof"
+    },
+    {
+      "name": "ultimate_positivity_decidable_of_separable",
+      "module": "src/Theorems/Positivity.lean",
+      "statement_line": 1047,
+      "check_declaration": "Statements.ultimate_positivity_decidable_of_separable.proof"
+    },
+    {
+      "name": "ultimate_positivity_explicit_of_separable",
+      "module": "src/Theorems/Positivity.lean",
+      "statement_line": 1057,
+      "check_declaration": "Statements.ultimate_positivity_explicit_of_separable.proof"
+    },
+    {
+      "name": "positivity_decidable_of_order_le_five",
+      "module": "src/Theorems/Positivity.lean",
+      "statement_line": 1067,
+      "check_declaration": "Statements.positivity_decidable_of_order_le_five.proof"
+    },
+    {
+      "name": "positivity_decidable_of_hasTameClasses",
+      "module": "src/Theorems/Positivity.lean",
+      "statement_line": 1079,
+      "check_declaration": "Statements.positivity_decidable_of_hasTameClasses.proof"
+    },
+    {
+      "name": "positivity_explicit_of_hasTameClasses",
+      "module": "src/Theorems/Positivity.lean",
+      "statement_line": 1090,
+      "check_declaration": "Statements.positivity_explicit_of_hasTameClasses.proof"
+    },
+    {
+      "name": "positivity_decidable_of_simple_dominant",
+      "module": "src/Theorems/Positivity.lean",
+      "statement_line": 1102,
+      "check_declaration": "Statements.positivity_decidable_of_simple_dominant.proof"
+    },
+    {
+      "name": "sign_eq_sign_dominantPart",
+      "module": "src/Theorems/Positivity.lean",
+      "statement_line": 1115,
+      "check_declaration": "Statements.sign_eq_sign_dominantPart.proof"
+    },
+    {
+      "name": "sign_dichotomy_of_isTameClass",
+      "module": "src/Theorems/Positivity.lean",
+      "statement_line": 1129,
+      "check_declaration": "Statements.sign_dichotomy_of_isTameClass.proof"
+    },
+    {
+      "name": "exists_classForm",
+      "module": "src/Theorems/Positivity.lean",
+      "statement_line": 1142,
+      "check_declaration": "Statements.exists_classForm.proof"
+    },
+    {
+      "name": "classForm_isNondegenerate",
+      "module": "src/Theorems/Positivity.lean",
+      "statement_line": 1149,
+      "check_declaration": "Statements.classForm_isNondegenerate.proof"
+    },
+    {
+      "name": "classForm_sum_natDegree_le",
+      "module": "src/Theorems/Positivity.lean",
+      "statement_line": 1157,
+      "check_declaration": "Statements.classForm_sum_natDegree_le.proof"
+    },
+    {
+      "name": "classForm_dominantDegree_eq_zero",
+      "module": "src/Theorems/Positivity.lean",
+      "statement_line": 1164,
+      "check_declaration": "Statements.classForm_dominantDegree_eq_zero.proof"
+    },
+    {
+      "name": "isTameClass_of_dominantDegree_eq_zero",
+      "module": "src/Theorems/Positivity.lean",
+      "statement_line": 1172,
+      "check_declaration": "Statements.isTameClass_of_dominantDegree_eq_zero.proof"
+    },
+    {
+      "name": "fueter_polya_conjecture",
+      "module": "src/Theorems/PolynomialMaps.lean",
+      "statement_line": 1190,
+      "check_declaration": "Statements.fueter_polya_conjecture.proof"
+    },
+    {
+      "name": "bijOn_cantor_pairing",
+      "module": "src/Theorems/PolynomialMaps.lean",
+      "statement_line": 1199,
+      "check_declaration": "Statements.bijOn_cantor_pairing.proof"
+    },
+    {
+      "name": "totalDegree_eq_two_of_bijOn_sector",
+      "module": "src/Theorems/PolynomialMaps.lean",
+      "statement_line": 1207,
+      "check_declaration": "Statements.totalDegree_eq_two_of_bijOn_sector.proof"
+    },
+    {
+      "name": "not_irrational_of_bijOn_sector",
+      "module": "src/Theorems/PolynomialMaps.lean",
+      "statement_line": 1219,
+      "check_declaration": "Statements.not_irrational_of_bijOn_sector.proof"
+    },
+    {
+      "name": "range_eval_int_ne_range_nat",
+      "module": "src/Theorems/PolynomialMaps.lean",
+      "statement_line": 1226,
+      "check_declaration": "Statements.range_eval_int_ne_range_nat.proof"
+    },
+    {
+      "name": "encard_range_eval_int_le_of_bddBelow",
+      "module": "src/Theorems/PolynomialMaps.lean",
+      "statement_line": 1234,
+      "check_declaration": "Statements.encard_range_eval_int_le_of_bddBelow.proof"
+    },
+    {
+      "name": "not_bijOn_eval_int",
+      "module": "src/Theorems/PolynomialMaps.lean",
+      "statement_line": 1242,
+      "check_declaration": "Statements.not_bijOn_eval_int.proof"
+    },
+    {
+      "name": "not_bijective_eval_rat",
+      "module": "src/Theorems/PolynomialMaps.lean",
+      "statement_line": 1249,
+      "check_declaration": "Statements.not_bijective_eval_rat.proof"
+    },
+    {
+      "name": "exists_injective_eval_rat",
+      "module": "src/Theorems/PolynomialMaps.lean",
+      "statement_line": 1255,
+      "check_declaration": "Statements.exists_injective_eval_rat.proof"
+    },
+    {
+      "name": "injective_pow_add_three_mul_pow",
+      "module": "src/Theorems/PolynomialMaps.lean",
+      "statement_line": 1261,
+      "check_declaration": "Statements.injective_pow_add_three_mul_pow.proof"
+    },
+    {
+      "name": "mordell",
+      "module": "src/Theorems/Mordell.lean",
+      "statement_line": 1277,
+      "check_declaration": "Statements.mordell.proof"
+    },
+    {
+      "name": "mordell_uniform",
+      "module": "src/Theorems/Mordell.lean",
+      "statement_line": 1285,
+      "check_declaration": "Statements.mordell_uniform.proof"
+    },
+    {
+      "name": "mordell_uniform_explicit",
+      "module": "src/Theorems/Mordell.lean",
+      "statement_line": 1292,
+      "check_declaration": "Statements.mordell_uniform_explicit.proof"
+    },
+    {
+      "name": "mordell_uniform_strong",
+      "module": "src/Theorems/Mordell.lean",
+      "statement_line": 1302,
+      "check_declaration": "Statements.mordell_uniform_strong.proof"
+    },
+    {
+      "name": "mordell_uniform_strong_effective",
+      "module": "src/Theorems/Mordell.lean",
+      "statement_line": 1312,
+      "check_declaration": "Statements.mordell_uniform_strong_effective.proof"
+    },
+    {
+      "name": "mordell_affine_plane_curve",
+      "module": "src/Theorems/Mordell.lean",
+      "statement_line": 1325,
+      "check_declaration": "Statements.mordell_affine_plane_curve.proof"
+    },
+    {
+      "name": "mordell_effective",
+      "module": "src/Theorems/Mordell.lean",
+      "statement_line": 1340,
+      "check_declaration": "Statements.mordell_effective.proof"
+    },
+    {
+      "name": "mordell_plane_curve",
+      "module": "src/Theorems/Mordell.lean",
+      "statement_line": 1354,
+      "check_declaration": "Statements.mordell_plane_curve.proof"
+    },
+    {
+      "name": "mordell_plane_curve_effective",
+      "module": "src/Theorems/Mordell.lean",
+      "statement_line": 1366,
+      "check_declaration": "Statements.mordell_plane_curve_effective.proof"
+    },
+    {
+      "name": "mordell_superelliptic",
+      "module": "src/Theorems/Mordell.lean",
+      "statement_line": 1381,
+      "check_declaration": "Statements.mordell_superelliptic.proof"
+    },
+    {
+      "name": "mordell_superelliptic_effective",
+      "module": "src/Theorems/Mordell.lean",
+      "statement_line": 1391,
+      "check_declaration": "Statements.mordell_superelliptic_effective.proof"
+    },
+    {
+      "name": "mordell_hyperelliptic",
+      "module": "src/Theorems/Mordell.lean",
+      "statement_line": 1404,
+      "check_declaration": "Statements.mordell_hyperelliptic.proof"
+    },
+    {
+      "name": "fermat_curve_finite",
+      "module": "src/Theorems/Mordell.lean",
+      "statement_line": 1412,
+      "check_declaration": "Statements.fermat_curve_finite.proof"
+    },
+    {
+      "name": "sharp_mordell",
+      "module": "src/Theorems/SharpMordell.lean",
+      "statement_line": 1439,
+      "check_declaration": "Statements.sharp_mordell.proof"
+    },
+    {
+      "name": "sharp_mordell_families",
+      "module": "src/Theorems/SharpMordell.lean",
+      "statement_line": 1450,
+      "check_declaration": "Statements.sharp_mordell_families.proof"
+    },
+    {
+      "name": "sharp_mordell_explicit_family",
+      "module": "src/Theorems/SharpMordell.lean",
+      "statement_line": 1458,
+      "check_declaration": "Statements.sharp_mordell_explicit_family.proof"
+    },
+    {
+      "name": "sharp_mordell_explicit",
+      "module": "src/Theorems/SharpMordell.lean",
+      "statement_line": 1468,
+      "check_declaration": "Statements.sharp_mordell_explicit.proof"
+    },
+    {
+      "name": "sharp_mordell_discs",
+      "module": "src/Theorems/SharpMordell.lean",
+      "statement_line": 1479,
+      "check_declaration": "Statements.sharp_mordell_discs.proof"
+    },
+    {
+      "name": "sharp_mordell_pluricanonical",
+      "module": "src/Theorems/SharpMordell.lean",
+      "statement_line": 1496,
+      "check_declaration": "Statements.sharp_mordell_pluricanonical.proof"
+    },
+    {
+      "name": "discHeight_sub_weilHeight_bounded",
+      "module": "src/Theorems/SharpMordell.lean",
+      "statement_line": 1517,
+      "check_declaration": "Statements.discHeight_sub_weilHeight_bounded.proof"
+    },
+    {
+      "name": "isGLB_discHeight",
+      "module": "src/Theorems/SharpMordell.lean",
+      "statement_line": 1523,
+      "check_declaration": "Statements.isGLB_discHeight.proof"
+    },
+    {
+      "name": "exists_coordinate_and_expansion",
+      "module": "src/Theorems/SharpMordell.lean",
+      "statement_line": 1530,
+      "check_declaration": "Statements.exists_coordinate_and_expansion.proof"
+    },
+    {
+      "name": "exists_rational_points_above_divisor",
+      "module": "src/Theorems/SharpMordell.lean",
+      "statement_line": 1537,
+      "check_declaration": "Statements.exists_rational_points_above_divisor.proof"
+    },
+    {
+      "name": "finite_bad_primes",
+      "module": "src/Theorems/SharpMordell.lean",
+      "statement_line": 1546,
+      "check_declaration": "Statements.finite_bad_primes.proof"
+    },
+    {
+      "name": "isGoodAt_iff_hasGoodReduction",
+      "module": "src/Theorems/SharpMordell.lean",
+      "statement_line": 1552,
+      "check_declaration": "Statements.isGoodAt_iff_hasGoodReduction.proof"
+    },
+    {
+      "name": "siegel",
+      "module": "src/Theorems/Siegel.lean",
+      "statement_line": 1576,
+      "check_declaration": "Statements.siegel.proof"
+    },
+    {
+      "name": "siegel_effective",
+      "module": "src/Theorems/Siegel.lean",
+      "statement_line": 1592,
+      "check_declaration": "Statements.siegel_effective.proof"
+    },
+    {
+      "name": "siegel_hyperelliptic",
+      "module": "src/Theorems/Siegel.lean",
+      "statement_line": 1609,
+      "check_declaration": "Statements.siegel_hyperelliptic.proof"
+    },
+    {
+      "name": "siegel_elliptic",
+      "module": "src/Theorems/Siegel.lean",
+      "statement_line": 1618,
+      "check_declaration": "Statements.siegel_elliptic.proof"
+    },
+    {
+      "name": "siegel_elliptic_int",
+      "module": "src/Theorems/Siegel.lean",
+      "statement_line": 1625,
+      "check_declaration": "Statements.siegel_elliptic_int.proof"
+    },
+    {
+      "name": "shafarevich",
+      "module": "src/Theorems/Shafarevich.lean",
+      "statement_line": 1643,
+      "check_declaration": "Statements.shafarevich.proof"
+    },
+    {
+      "name": "shafarevich_effective",
+      "module": "src/Theorems/Shafarevich.lean",
+      "statement_line": 1656,
+      "check_declaration": "Statements.shafarevich_effective.proof"
+    },
+    {
+      "name": "shafarevich_elliptic",
+      "module": "src/Theorems/Shafarevich.lean",
+      "statement_line": 1669,
+      "check_declaration": "Statements.shafarevich_elliptic.proof"
+    },
+    {
+      "name": "bogomolov_miyaoka_yau",
+      "module": "src/Theorems/BogomolovMiyaokaYau.lean",
+      "statement_line": 1697,
+      "check_declaration": "Statements.bogomolov_miyaoka_yau.proof"
+    },
+    {
+      "name": "canonical_class_inequality",
+      "module": "src/Theorems/BogomolovMiyaokaYau.lean",
+      "statement_line": 1714,
+      "check_declaration": "Statements.canonical_class_inequality.proof"
+    },
+    {
+      "name": "bogomolov_miyaoka_yau_explicit",
+      "module": "src/Theorems/BogomolovMiyaokaYau.lean",
+      "statement_line": 1731,
+      "check_declaration": "Statements.bogomolov_miyaoka_yau_explicit.proof"
+    },
+    {
+      "name": "szpiro_higher_genus",
+      "module": "src/Theorems/BogomolovMiyaokaYau.lean",
+      "statement_line": 1746,
+      "check_declaration": "Statements.szpiro_higher_genus.proof"
+    },
+    {
+      "name": "szpiro_higher_genus_explicit",
+      "module": "src/Theorems/BogomolovMiyaokaYau.lean",
+      "statement_line": 1760,
+      "check_declaration": "Statements.szpiro_higher_genus_explicit.proof"
+    },
+    {
+      "name": "vojta",
+      "module": "src/Theorems/Vojta.lean",
+      "statement_line": 1786,
+      "check_declaration": "Statements.vojta.proof"
+    },
+    {
+      "name": "vojta_truncated",
+      "module": "src/Theorems/Vojta.lean",
+      "statement_line": 1801,
+      "check_declaration": "Statements.vojta_truncated.proof"
+    },
+    {
+      "name": "vojta_all_degrees",
+      "module": "src/Theorems/Vojta.lean",
+      "statement_line": 1817,
+      "check_declaration": "Statements.vojta_all_degrees.proof"
+    },
+    {
+      "name": "vojta_explicit",
+      "module": "src/Theorems/Vojta.lean",
+      "statement_line": 1843,
+      "check_declaration": "Statements.vojta_explicit.proof"
+    },
+    {
+      "name": "bombieri_lang",
+      "module": "src/Theorems/BombieriLang.lean",
+      "statement_line": 1877,
+      "check_declaration": "Statements.bombieri_lang.proof"
+    },
+    {
+      "name": "bombieri_lang_strong",
+      "module": "src/Theorems/BombieriLang.lean",
+      "statement_line": 1889,
+      "check_declaration": "Statements.bombieri_lang_strong.proof"
+    },
+    {
+      "name": "bombieri_lang_effective",
+      "module": "src/Theorems/BombieriLang.lean",
+      "statement_line": 1905,
+      "check_declaration": "Statements.bombieri_lang_effective.proof"
+    },
+    {
+      "name": "bombieri_lang_explicit",
+      "module": "src/Theorems/BombieriLang.lean",
+      "statement_line": 1920,
+      "check_declaration": "Statements.bombieri_lang_explicit.proof"
+    },
+    {
+      "name": "exists_chart_size",
+      "module": "src/Theorems/BombieriLang.lean",
+      "statement_line": 1935,
+      "check_declaration": "Statements.exists_chart_size.proof"
+    },
+    {
+      "name": "bombieri_lang_uniform",
+      "module": "src/Theorems/UniformBombieriLang.lean",
+      "statement_line": 1959,
+      "check_declaration": "Statements.bombieri_lang_uniform.proof"
+    },
+    {
+      "name": "bombieri_lang_uniform_explicit",
+      "module": "src/Theorems/UniformBombieriLang.lean",
+      "statement_line": 1971,
+      "check_declaration": "Statements.bombieri_lang_uniform_explicit.proof"
+    },
+    {
+      "name": "bombieri_lang_uniform_cover",
+      "module": "src/Theorems/UniformBombieriLang.lean",
+      "statement_line": 1984,
+      "check_declaration": "Statements.bombieri_lang_uniform_cover.proof"
+    },
+    {
+      "name": "bombieri_lang_uniform_count",
+      "module": "src/Theorems/UniformBombieriLang.lean",
+      "statement_line": 2000,
+      "check_declaration": "Statements.bombieri_lang_uniform_count.proof"
+    },
+    {
+      "name": "lang_vojta",
+      "module": "src/Theorems/LangVojta.lean",
+      "statement_line": 2025,
+      "check_declaration": "Statements.lang_vojta.proof"
+    },
+    {
+      "name": "lang_vojta_strong",
+      "module": "src/Theorems/LangVojta.lean",
+      "statement_line": 2045,
+      "check_declaration": "Statements.lang_vojta_strong.proof"
+    },
+    {
+      "name": "lang_vojta_effective",
+      "module": "src/Theorems/LangVojta.lean",
+      "statement_line": 2068,
+      "check_declaration": "Statements.lang_vojta_effective.proof"
+    },
+    {
+      "name": "lang_vojta_special_set",
+      "module": "src/Theorems/LangVojta.lean",
+      "statement_line": 2089,
+      "check_declaration": "Statements.lang_vojta_special_set.proof"
+    },
+    {
+      "name": "lang_special_set",
+      "module": "src/Theorems/LangVojta.lean",
+      "statement_line": 2109,
+      "check_declaration": "Statements.lang_special_set.proof"
+    },
+    {
+      "name": "kobayashi_lang",
+      "module": "src/Theorems/LangVojta.lean",
+      "statement_line": 2126,
+      "check_declaration": "Statements.kobayashi_lang.proof"
+    },
+    {
+      "name": "kobayashi_lang_logarithmic",
+      "module": "src/Theorems/LangVojta.lean",
+      "statement_line": 2138,
+      "check_declaration": "Statements.kobayashi_lang_logarithmic.proof"
+    },
+    {
+      "name": "lang_hyperbolic",
+      "module": "src/Theorems/LangVojta.lean",
+      "statement_line": 2153,
+      "check_declaration": "Statements.lang_hyperbolic.proof"
+    },
+    {
+      "name": "lang_hyperbolic_effective",
+      "module": "src/Theorems/LangVojta.lean",
+      "statement_line": 2164,
+      "check_declaration": "Statements.lang_hyperbolic_effective.proof"
+    },
+    {
+      "name": "lang_vojta_hyperbolic_effective",
+      "module": "src/Theorems/LangVojta.lean",
+      "statement_line": 2178,
+      "check_declaration": "Statements.lang_vojta_hyperbolic_effective.proof"
+    },
+    {
+      "name": "lang_hyperbolic_computable",
+      "module": "src/Theorems/LangVojta.lean",
+      "statement_line": 2201,
+      "check_declaration": "Statements.lang_hyperbolic_computable.proof"
+    },
+    {
+      "name": "shafarevich_hypersurfaces",
+      "module": "src/Theorems/ShafarevichVarieties.lean",
+      "statement_line": 2227,
+      "check_declaration": "Statements.shafarevich_hypersurfaces.proof"
+    },
+    {
+      "name": "shafarevich_hypersurfaces_count",
+      "module": "src/Theorems/ShafarevichVarieties.lean",
+      "statement_line": 2236,
+      "check_declaration": "Statements.shafarevich_hypersurfaces_count.proof"
+    },
+    {
+      "name": "shafarevich_hypersurfaces_effective",
+      "module": "src/Theorems/ShafarevichVarieties.lean",
+      "statement_line": 2249,
+      "check_declaration": "Statements.shafarevich_hypersurfaces_effective.proof"
+    },
+    {
+      "name": "shafarevich_generalType",
+      "module": "src/Theorems/ShafarevichVarieties.lean",
+      "statement_line": 2263,
+      "check_declaration": "Statements.shafarevich_generalType.proof"
+    },
+    {
+      "name": "shafarevich_generalType_count",
+      "module": "src/Theorems/ShafarevichVarieties.lean",
+      "statement_line": 2272,
+      "check_declaration": "Statements.shafarevich_generalType_count.proof"
+    },
+    {
+      "name": "shafarevich_generalType_effective",
+      "module": "src/Theorems/ShafarevichVarieties.lean",
+      "statement_line": 2287,
+      "check_declaration": "Statements.shafarevich_generalType_effective.proof"
+    },
+    {
+      "name": "shafarevich_canonicallyPolarised",
+      "module": "src/Theorems/ShafarevichVarieties.lean",
+      "statement_line": 2307,
+      "check_declaration": "Statements.shafarevich_canonicallyPolarised.proof"
+    },
+    {
+      "name": "shafarevich_canonicallyPolarised_count",
+      "module": "src/Theorems/ShafarevichVarieties.lean",
+      "statement_line": 2317,
+      "check_declaration": "Statements.shafarevich_canonicallyPolarised_count.proof"
+    },
+    {
+      "name": "shafarevich_minimalSurfaces",
+      "module": "src/Theorems/ShafarevichVarieties.lean",
+      "statement_line": 2330,
+      "check_declaration": "Statements.shafarevich_minimalSurfaces.proof"
+    },
+    {
+      "name": "shafarevich_minimalSurfaces_count",
+      "module": "src/Theorems/ShafarevichVarieties.lean",
+      "statement_line": 2339,
+      "check_declaration": "Statements.shafarevich_minimalSurfaces_count.proof"
+    },
+    {
+      "name": "faltings",
+      "module": "src/Theorems/Faltings.lean",
+      "statement_line": 2365,
+      "check_declaration": "Statements.faltings.proof"
+    },
+    {
+      "name": "faltings_finite",
+      "module": "src/Theorems/Faltings.lean",
+      "statement_line": 2374,
+      "check_declaration": "Statements.faltings_finite.proof"
+    },
+    {
+      "name": "mordell_lang",
+      "module": "src/Theorems/Faltings.lean",
+      "statement_line": 2387,
+      "check_declaration": "Statements.mordell_lang.proof"
+    },
+    {
+      "name": "faltings_effective",
+      "module": "src/Theorems/Faltings.lean",
+      "statement_line": 2403,
+      "check_declaration": "Statements.faltings_effective.proof"
+    },
+    {
+      "name": "faltings_effective_degree",
+      "module": "src/Theorems/Faltings.lean",
+      "statement_line": 2420,
+      "check_declaration": "Statements.faltings_effective_degree.proof"
+    },
+    {
+      "name": "exists_closedEmbedding",
+      "module": "src/Theorems/Faltings.lean",
+      "statement_line": 2438,
+      "check_declaration": "Statements.exists_closedEmbedding.proof"
+    },
+    {
+      "name": "exists_equations_and_subtraction_laws",
+      "module": "src/Theorems/Faltings.lean",
+      "statement_line": 2445,
+      "check_declaration": "Statements.exists_equations_and_subtraction_laws.proof"
+    },
+    {
+      "name": "exists_hasCoordinates_of_rational",
+      "module": "src/Theorems/Faltings.lean",
+      "statement_line": 2455,
+      "check_declaration": "Statements.exists_hasCoordinates_of_rational.proof"
+    },
+    {
+      "name": "exists_groupWithLogForms_abelianVariety",
+      "module": "src/Theorems/Faltings.lean",
+      "statement_line": 2466,
+      "check_declaration": "Statements.exists_groupWithLogForms_abelianVariety.proof"
+    },
+    {
+      "name": "faltings_logForms",
+      "module": "src/Theorems/GroupsWithLogForms.lean",
+      "statement_line": 2492,
+      "check_declaration": "Statements.faltings_logForms.proof"
+    },
+    {
+      "name": "faltings_logForms_effective",
+      "module": "src/Theorems/GroupsWithLogForms.lean",
+      "statement_line": 2513,
+      "check_declaration": "Statements.faltings_logForms_effective.proof"
+    },
+    {
+      "name": "faltings_logForms_cosets",
+      "module": "src/Theorems/GroupsWithLogForms.lean",
+      "statement_line": 2537,
+      "check_declaration": "Statements.faltings_logForms_cosets.proof"
+    },
+    {
+      "name": "exists_groupWithLogForms_multiplicative",
+      "module": "src/Theorems/GroupsWithLogForms.lean",
+      "statement_line": 2561,
+      "check_declaration": "Statements.exists_groupWithLogForms_multiplicative.proof"
+    },
+    {
+      "name": "torsion_conjecture",
+      "module": "src/Theorems/Torsion.lean",
+      "statement_line": 2581,
+      "check_declaration": "Statements.torsion_conjecture.proof"
+    },
+    {
+      "name": "torsion_conjecture_explicit",
+      "module": "src/Theorems/Torsion.lean",
+      "statement_line": 2591,
+      "check_declaration": "Statements.torsion_conjecture_explicit.proof"
+    },
+    {
+      "name": "torsion_conjecture_cm",
+      "module": "src/Theorems/Torsion.lean",
+      "statement_line": 2601,
+      "check_declaration": "Statements.torsion_conjecture_cm.proof"
+    },
+    {
+      "name": "mem_cmNumbers_of_isOfFinOrder",
+      "module": "src/Theorems/Torsion.lean",
+      "statement_line": 2608,
+      "check_declaration": "Statements.mem_cmNumbers_of_isOfFinOrder.proof"
+    },
+    {
+      "name": "mem_cmNumbers_of_isTotallyReal_or_isCMField",
+      "module": "src/Theorems/Torsion.lean",
+      "statement_line": 2614,
+      "check_declaration": "Statements.mem_cmNumbers_of_isTotallyReal_or_isCMField.proof"
+    },
+    {
+      "name": "serre_uniformity",
+      "module": "src/Theorems/SerreUniformity.lean",
+      "statement_line": 2634,
+      "check_declaration": "Statements.serre_uniformity.proof"
+    },
+    {
+      "name": "serre_uniformity_explicit",
+      "module": "src/Theorems/SerreUniformity.lean",
+      "statement_line": 2645,
+      "check_declaration": "Statements.serre_uniformity_explicit.proof"
+    },
+    {
+      "name": "serre_uniformity_rat",
+      "module": "src/Theorems/SerreUniformity.lean",
+      "statement_line": 2657,
+      "check_declaration": "Statements.serre_uniformity_rat.proof"
+    },
+    {
+      "name": "height_conjecture",
+      "module": "src/Theorems/FaltingsHeight.lean",
+      "statement_line": 2681,
+      "check_declaration": "Statements.height_conjecture.proof"
+    },
+    {
+      "name": "height_conjecture_semistable",
+      "module": "src/Theorems/FaltingsHeight.lean",
+      "statement_line": 2691,
+      "check_declaration": "Statements.height_conjecture_semistable.proof"
+    },
+    {
+      "name": "height_conjecture_explicit",
+      "module": "src/Theorems/FaltingsHeight.lean",
+      "statement_line": 2704,
+      "check_declaration": "Statements.height_conjecture_explicit.proof"
+    },
+    {
+      "name": "height_conjecture_sharp",
+      "module": "src/Theorems/FaltingsHeight.lean",
+      "statement_line": 2717,
+      "check_declaration": "Statements.height_conjecture_sharp.proof"
+    },
+    {
+      "name": "finite_setOf_not_hasGoodReductionAt",
+      "module": "src/Theorems/FaltingsHeight.lean",
+      "statement_line": 2726,
+      "check_declaration": "Statements.finite_setOf_not_hasGoodReductionAt.proof"
+    },
+    {
+      "name": "exists_regular_topForm",
+      "module": "src/Theorems/FaltingsHeight.lean",
+      "statement_line": 2733,
+      "check_declaration": "Statements.exists_regular_topForm.proof"
+    },
+    {
+      "name": "exists_isFunctionFieldOver",
+      "module": "src/Theorems/FaltingsHeight.lean",
+      "statement_line": 2741,
+      "check_declaration": "Statements.exists_isFunctionFieldOver.proof"
+    },
+    {
+      "name": "faltingsHeightOver_eq_arakelovDegree",
+      "module": "src/Theorems/FaltingsHeight.lean",
+      "statement_line": 2750,
+      "check_declaration": "Statements.faltingsHeightOver_eq_arakelovDegree.proof"
+    },
+    {
+      "name": "faltingsHeightOver_eq_of_isNeron",
+      "module": "src/Theorems/FaltingsHeight.lean",
+      "statement_line": 2764,
+      "check_declaration": "Statements.faltingsHeightOver_eq_of_isNeron.proof"
+    },
+    {
+      "name": "faltingsHeightOver_comp_le",
+      "module": "src/Theorems/FaltingsHeight.lean",
+      "statement_line": 2776,
+      "check_declaration": "Statements.faltingsHeightOver_comp_le.proof"
+    },
+    {
+      "name": "isGLB_stableFaltingsHeight",
+      "module": "src/Theorems/FaltingsHeight.lean",
+      "statement_line": 2783,
+      "check_declaration": "Statements.isGLB_stableFaltingsHeight.proof"
+    },
+    {
+      "name": "faltingsHeightOver_eq_stableFaltingsHeight",
+      "module": "src/Theorems/FaltingsHeight.lean",
+      "statement_line": 2793,
+      "check_declaration": "Statements.faltingsHeightOver_eq_stableFaltingsHeight.proof"
+    },
+    {
+      "name": "stableFaltingsHeight_eq_arakelovDegree",
+      "module": "src/Theorems/FaltingsHeight.lean",
+      "statement_line": 2806,
+      "check_declaration": "Statements.stableFaltingsHeight_eq_arakelovDegree.proof"
+    },
+    {
+      "name": "lang_silverman",
+      "module": "src/Theorems/LangSilverman.lean",
+      "statement_line": 2834,
+      "check_declaration": "Statements.lang_silverman.proof"
+    },
+    {
+      "name": "lang_silverman_explicit",
+      "module": "src/Theorems/LangSilverman.lean",
+      "statement_line": 2846,
+      "check_declaration": "Statements.lang_silverman_explicit.proof"
+    },
+    {
+      "name": "lang_silverman_bad_primes",
+      "module": "src/Theorems/LangSilverman.lean",
+      "statement_line": 2857,
+      "check_declaration": "Statements.lang_silverman_bad_primes.proof"
+    },
+    {
+      "name": "lang_silverman_regulator",
+      "module": "src/Theorems/LangSilverman.lean",
+      "statement_line": 2870,
+      "check_declaration": "Statements.lang_silverman_regulator.proof"
+    },
+    {
+      "name": "canonical_height_gap",
+      "module": "src/Theorems/LangSilverman.lean",
+      "statement_line": 2882,
+      "check_declaration": "Statements.canonical_height_gap.proof"
+    },
+    {
+      "name": "canonical_height_gap_explicit",
+      "module": "src/Theorems/LangSilverman.lean",
+      "statement_line": 2891,
+      "check_declaration": "Statements.canonical_height_gap_explicit.proof"
+    },
+    {
+      "name": "canonical_height_count",
+      "module": "src/Theorems/LangSilverman.lean",
+      "statement_line": 2900,
+      "check_declaration": "Statements.canonical_height_count.proof"
+    },
+    {
+      "name": "tendsto_canonicalHeight",
+      "module": "src/Theorems/LangSilverman.lean",
+      "statement_line": 2908,
+      "check_declaration": "Statements.tendsto_canonicalHeight.proof"
+    },
+    {
+      "name": "canonicalHeight_parallelogram",
+      "module": "src/Theorems/LangSilverman.lean",
+      "statement_line": 2914,
+      "check_declaration": "Statements.canonicalHeight_parallelogram.proof"
+    },
+    {
+      "name": "zilber_pink",
+      "module": "src/Theorems/ZilberPink.lean",
+      "statement_line": 2935,
+      "check_declaration": "Statements.zilber_pink.proof"
+    },
+    {
+      "name": "zilber_pink_atypical",
+      "module": "src/Theorems/ZilberPink.lean",
+      "statement_line": 2945,
+      "check_declaration": "Statements.zilber_pink_atypical.proof"
+    },
+    {
+      "name": "zilber_pink_not_dense",
+      "module": "src/Theorems/ZilberPink.lean",
+      "statement_line": 2956,
+      "check_declaration": "Statements.zilber_pink_not_dense.proof"
+    },
+    {
+      "name": "andre_oort",
+      "module": "src/Theorems/ZilberPink.lean",
+      "statement_line": 2968,
+      "check_declaration": "Statements.andre_oort.proof"
+    },
+    {
+      "name": "andre_oort_maximal",
+      "module": "src/Theorems/ZilberPink.lean",
+      "statement_line": 2978,
+      "check_declaration": "Statements.andre_oort_maximal.proof"
+    },
+    {
+      "name": "zilber_pink_effective",
+      "module": "src/Theorems/ZilberPink.lean",
+      "statement_line": 2989,
+      "check_declaration": "Statements.zilber_pink_effective.proof"
+    },
+    {
+      "name": "shimura_exists_model",
+      "module": "src/Theorems/ZilberPink.lean",
+      "statement_line": 3004,
+      "check_declaration": "Statements.shimura_exists_model.proof"
+    },
+    {
+      "name": "zilber_pink_heights",
+      "module": "src/Theorems/ZilberPink.lean",
+      "statement_line": 3017,
+      "check_declaration": "Statements.zilber_pink_heights.proof"
+    },
+    {
+      "name": "zilber_pink_polynomial",
+      "module": "src/Theorems/ZilberPink.lean",
+      "statement_line": 3037,
+      "check_declaration": "Statements.zilber_pink_polynomial.proof"
+    },
+    {
+      "name": "zilber_pink_mixed",
+      "module": "src/Theorems/ZilberPink.lean",
+      "statement_line": 3057,
+      "check_declaration": "Statements.zilber_pink_mixed.proof"
+    },
+    {
+      "name": "zilber_pink_mixed_atypical",
+      "module": "src/Theorems/ZilberPink.lean",
+      "statement_line": 3065,
+      "check_declaration": "Statements.zilber_pink_mixed_atypical.proof"
+    },
+    {
+      "name": "zilber_pink_mixed_not_dense",
+      "module": "src/Theorems/ZilberPink.lean",
+      "statement_line": 3076,
+      "check_declaration": "Statements.zilber_pink_mixed_not_dense.proof"
+    },
+    {
+      "name": "andre_oort_mixed",
+      "module": "src/Theorems/ZilberPink.lean",
+      "statement_line": 3088,
+      "check_declaration": "Statements.andre_oort_mixed.proof"
+    },
+    {
+      "name": "andre_oort_mixed_maximal",
+      "module": "src/Theorems/ZilberPink.lean",
+      "statement_line": 3098,
+      "check_declaration": "Statements.andre_oort_mixed_maximal.proof"
+    },
+    {
+      "name": "zilber_pink_mixed_effective",
+      "module": "src/Theorems/ZilberPink.lean",
+      "statement_line": 3109,
+      "check_declaration": "Statements.zilber_pink_mixed_effective.proof"
+    },
+    {
+      "name": "zilber_pink_mixed_heights",
+      "module": "src/Theorems/ZilberPink.lean",
+      "statement_line": 3128,
+      "check_declaration": "Statements.zilber_pink_mixed_heights.proof"
+    },
+    {
+      "name": "shimura_subvarieties",
+      "module": "src/Theorems/ZilberPink.lean",
+      "statement_line": 3144,
+      "check_declaration": "Statements.shimura_subvarieties.proof"
+    },
+    {
+      "name": "shimura_congruence_subgroup",
+      "module": "src/Theorems/ZilberPink.lean",
+      "statement_line": 3155,
+      "check_declaration": "Statements.shimura_congruence_subgroup.proof"
+    },
+    {
+      "name": "mixed_shimura_subvarieties",
+      "module": "src/Theorems/ZilberPink.lean",
+      "statement_line": 3164,
+      "check_declaration": "Statements.mixed_shimura_subvarieties.proof"
+    },
+    {
+      "name": "exists_smoothCurve_isPlaneModel",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3187,
+      "check_declaration": "Statements.exists_smoothCurve_isPlaneModel.proof"
+    },
+    {
+      "name": "exists_iso_of_isPlaneModel",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3194,
+      "check_declaration": "Statements.exists_iso_of_isPlaneModel.proof"
+    },
+    {
+      "name": "exists_isPlaneModel_superelliptic",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3204,
+      "check_declaration": "Statements.exists_isPlaneModel_superelliptic.proof"
+    },
+    {
+      "name": "exists_isGoodOutside",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3213,
+      "check_declaration": "Statements.exists_isGoodOutside.proof"
+    },
+    {
+      "name": "riemannRoch_genus",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3223,
+      "check_declaration": "Statements.riemannRoch_genus.proof"
+    },
+    {
+      "name": "exists_isBaseChange",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3232,
+      "check_declaration": "Statements.exists_isBaseChange.proof"
+    },
+    {
+      "name": "genus_eq_of_isBaseChange",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3238,
+      "check_declaration": "Statements.genus_eq_of_isBaseChange.proof"
+    },
+    {
+      "name": "isModel_iff_fibres",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3248,
+      "check_declaration": "Statements.isModel_iff_fibres.proof"
+    },
+    {
+      "name": "exists_isModel_localRing",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3260,
+      "check_declaration": "Statements.exists_isModel_localRing.proof"
+    },
+    {
+      "name": "isThick_spec",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3271,
+      "check_declaration": "Statements.isThick_spec.proof"
+    },
+    {
+      "name": "existsUnique_generator",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3284,
+      "check_declaration": "Statements.existsUnique_generator.proof"
+    },
+    {
+      "name": "mass_pos_and_lt_top",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3293,
+      "check_declaration": "Statements.mass_pos_and_lt_top.proof"
+    },
+    {
+      "name": "integral_eq_mul_mass",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3302,
+      "check_declaration": "Statements.integral_eq_mul_mass.proof"
+    },
+    {
+      "name": "mem_globalSections_iff_local",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3310,
+      "check_declaration": "Statements.mem_globalSections_iff_local.proof"
+    },
+    {
+      "name": "span_globalSections",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3320,
+      "check_declaration": "Statements.span_globalSections.proof"
+    },
+    {
+      "name": "finrank_globalSections",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3329,
+      "check_declaration": "Statements.finrank_globalSections.proof"
+    },
+    {
+      "name": "hodgeDegree_spec",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3340,
+      "check_declaration": "Statements.hodgeDegree_spec.proof"
+    },
+    {
+      "name": "reductionWeight_le",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3353,
+      "check_declaration": "Statements.reductionWeight_le.proof"
+    },
+    {
+      "name": "exists_isStable",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3366,
+      "check_declaration": "Statements.exists_isStable.proof"
+    },
+    {
+      "name": "exists_isWeilFunction",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3372,
+      "check_declaration": "Statements.exists_isWeilFunction.proof"
+    },
+    {
+      "name": "finite_setOf_weilFunction_ne_zero",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3383,
+      "check_declaration": "Statements.finite_setOf_weilFunction_ne_zero.proof"
+    },
+    {
+      "name": "proximity_add_truncatedCount_le_height",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3392,
+      "check_declaration": "Statements.proximity_add_truncatedCount_le_height.proof"
+    },
+    {
+      "name": "exists_abs_height_sub_height_le",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3401,
+      "check_declaration": "Statements.exists_abs_height_sub_height_le.proof"
+    },
+    {
+      "name": "exists_presentation",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3411,
+      "check_declaration": "Statements.exists_presentation.proof"
+    },
+    {
+      "name": "isClosed_exceptional_and_ne_univ",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3418,
+      "check_declaration": "Statements.isClosed_exceptional_and_ne_univ.proof"
+    },
+    {
+      "name": "exists_hasModulus",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3426,
+      "check_declaration": "Statements.exists_hasModulus.proof"
+    },
+    {
+      "name": "neg_le_height_big",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3437,
+      "check_declaration": "Statements.neg_le_height_big.proof"
+    },
+    {
+      "name": "exists_projectiveLine_vojta_terms",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3454,
+      "check_declaration": "Statements.exists_projectiveLine_vojta_terms.proof"
+    },
+    {
+      "name": "isLogGeneralType_empty_iff_isGeneralType",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3473,
+      "check_declaration": "Statements.isLogGeneralType_empty_iff_isGeneralType.proof"
+    },
+    {
+      "name": "not_isBrodyHyperbolic_projectiveLine",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3479,
+      "check_declaration": "Statements.not_isBrodyHyperbolic_projectiveLine.proof"
+    },
+    {
+      "name": "isHyperbolicModulo_of_isBrodyHyperbolic",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3485,
+      "check_declaration": "Statements.isHyperbolicModulo_of_isBrodyHyperbolic.proof"
+    },
+    {
+      "name": "eventually_algebraicPolySizeLE",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3495,
+      "check_declaration": "Statements.eventually_algebraicPolySizeLE.proof"
+    },
+    {
+      "name": "exists_eventually_isGenericPointOfSize",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3504,
+      "check_declaration": "Statements.exists_eventually_isGenericPointOfSize.proof"
+    },
+    {
+      "name": "isLogGeneralType_projectiveLine_three_points",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3514,
+      "check_declaration": "Statements.isLogGeneralType_projectiveLine_three_points.proof"
+    },
+    {
+      "name": "exists_fermatCurve_isGeneralType",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3523,
+      "check_declaration": "Statements.exists_fermatCurve_isGeneralType.proof"
+    },
+    {
+      "name": "not_isGeneralType_projectiveSpace",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3532,
+      "check_declaration": "Statements.not_isGeneralType_projectiveSpace.proof"
+    },
+    {
+      "name": "dominatesGeneralType_cone",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3541,
+      "check_declaration": "Statements.dominatesGeneralType_cone.proof"
+    },
+    {
+      "name": "special_orbit_iff_exists_commutative",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3551,
+      "check_declaration": "Statements.special_orbit_iff_exists_commutative.proof"
+    },
+    {
+      "name": "exists_siegel_datum",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3566,
+      "check_declaration": "Statements.exists_siegel_datum.proof"
+    },
+    {
+      "name": "exists_modularCurve_datum",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3587,
+      "check_declaration": "Statements.exists_modularCurve_datum.proof"
+    },
+    {
+      "name": "exists_mixedShimura_torus",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3604,
+      "check_declaration": "Statements.exists_mixedShimura_torus.proof"
+    },
+    {
+      "name": "exists_mixedShimura_ellipticFamily",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3624,
+      "check_declaration": "Statements.exists_mixedShimura_ellipticFamily.proof"
+    },
+    {
+      "name": "fermatHypersurface_hasGoodReduction",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3639,
+      "check_declaration": "Statements.fermatHypersurface_hasGoodReduction.proof"
+    },
+    {
+      "name": "projectiveSpace_isSmoothVariety",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3648,
+      "check_declaration": "Statements.projectiveSpace_isSmoothVariety.proof"
+    },
+    {
+      "name": "exists_isGenericZero",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3656,
+      "check_declaration": "Statements.exists_isGenericZero.proof"
+    },
+    {
+      "name": "isOfGeneralType_of_isCanonicallyPolarised",
+      "module": "src/Theorems/Sanity.lean",
+      "statement_line": 3665,
+      "check_declaration": "Statements.isOfGeneralType_of_isCanonicallyPolarised.proof"
+    }
+  ]
+}

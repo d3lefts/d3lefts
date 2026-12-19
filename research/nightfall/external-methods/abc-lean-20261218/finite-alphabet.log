@@ -1,0 +1,5 @@
+Q nonzero differences 4 exceptional coefficients 7
+Q finite weighted maps injective for arities 1..6, weights 3^j; 729 at arity 6
+Q(i) nonzero differences 12 exceptional coefficients 21
+Q(i) finite weighted maps injective for arities 1..6, weights 3^j; 15625 at arity 6
+PASS finite arithmetic only; no verification of asymptotic noncancellation.
