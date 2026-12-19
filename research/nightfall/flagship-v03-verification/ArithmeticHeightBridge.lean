@@ -40,7 +40,13 @@ theorem grouped_height_bound (c : I → B) (a η : I → K) (q n : ℕ)
     intro j i
     by_cases h : c i = j
     · right
-      simp [M, h, ← pow_mul, Nat.mul_comm n q, pow_mul, hη]
+      change (if c i = j then η i ^ n else 0) ^ q = 1
+      rw [if_pos h]
+      calc
+        (η i ^ n) ^ q = η i ^ (n * q) := (pow_mul _ _ _).symm
+        _ = η i ^ (q * n) := by rw [Nat.mul_comm n q]
+        _ = (η i ^ q) ^ n := pow_mul _ _ _
+        _ = 1 := by rw [hη i, one_pow]
     · left
       simp [M, h]
   have hzero := torsion_matrix_height_zero M q hq hM
