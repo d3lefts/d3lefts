@@ -253,7 +253,9 @@ theorem uniform_polynomial_capture (T : Finset K) (a : J → I → K)
     (x : D → Kˣ) (n : ℕ) (hn : 2 ^ τ (t + 14) * A ≤ n) :
     (∀ j, ∑ i : I, a j i * monomialValue α (fun d => x d ^ n) i = 0) ↔
       binomialLocus T a (monomialValue α (fun d => x d ^ n)) := by
-  simp only [monomialValue_power]
+  have he : monomialValue α (fun d => x d ^ n) =
+      (fun i => monomialValue α x i ^ n) := funext (monomialValue_power α x n)
+  rw [he]
   exact uniform_binomial_capture T a _ (NumberField.Units.torsionOrder_pos K) hT
     numberField_torsion_power τ t A degree_le discr_le card_le height_le
     (monomialValue α x) (monomialValue_ne_zero α x) n hn

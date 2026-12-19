@@ -1,0 +1,60 @@
+name: Flagship uniform capture Lean 4.36
+on:
+  push:
+    branches: ['verification/flagship-v03-20261219']
+    paths:
+      - 'research/nightfall/flagship-v03-verification/UniformCapture.lean'
+      - 'research/nightfall/flagship-v03-verification/replay_capture.sh'
+      - '.github/workflows/flagship-uniform-capture.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  ELAN_TOOLCHAIN: leanprover/lean4:v4.36.0
+  SRC: research/nightfall/flagship-v03-verification
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned compiler and source
+        run: |
+          set -euxo pipefail
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.36.0
+          git clone https://github.com/lsernau/abc-lean.git "$RUNNER_TEMP/abc-lean"
+          git -C "$RUNNER_TEMP/abc-lean" checkout 6b1a33c1a32933e35fb9584b09ac00f74f4eea16
+          cd "$RUNNER_TEMP/abc-lean"
+          lake exe cache get Mathlib
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+      - name: Restore pinned external arithmetic oleans
+        uses: actions/cache/restore@v4
+        id: arithmetic-cache
+        with:
+          path: ${{ runner.temp }}/abc-lean/.lake/build
+          key: abc-lean-6b1a33c-lean436-arithmetic-v1
+      - name: Build only the arithmetic dependency closure
+        run: |
+          set -euxo pipefail
+          cd "$RUNNER_TEMP/abc-lean"
+          lake build New.Corollaries.PowerSum.LowerBound New.WittVanishing.Range Lib.Height.Combination
+      - name: Save pinned arithmetic oleans for subsequent proof iterations
+        if: steps.arithmetic-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/abc-lean/.lake/build
+          key: abc-lean-6b1a33c-lean436-arithmetic-v1
+        continue-on-error: true
+      - name: Check uniform capture and periodicity
+        run: |
+          set -o pipefail
+          bash "$SRC/replay_capture.sh" "$RUNNER_TEMP/abc-lean" 2>&1 | tee capture.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: uniform-capture-audit
+          path: capture.log
