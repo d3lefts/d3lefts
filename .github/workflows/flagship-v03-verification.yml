@@ -30,18 +30,20 @@ jobs:
           git clone --depth 1 --branch v4.37.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib"
           cd "$RUNNER_TEMP/mathlib"
           test "$(git rev-parse HEAD)" = b19a33db3379b26e9dd8e640ee93c4f0548fca0a
-          lake exe cache get $(cat "$GITHUB_WORKSPACE/$SRC/dot/lean/CACHE_TARGETS.txt") Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Group.Basic
+          lake exe cache get $(cat "$GITHUB_WORKSPACE/$SRC/dot/lean/CACHE_TARGETS.txt") $(cat "$GITHUB_WORKSPACE/$SRC/arithmetic-v05/lean/CACHE_TARGETS.txt") Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Group.Basic
       - name: Fresh replay
         run: |
           set -euxo pipefail
           bash "$SRC/dot/lean/replay.sh" "$RUNNER_TEMP/mathlib" | tee analytic.log
           bash "$SRC/replay_core.sh" "$RUNNER_TEMP/mathlib" | tee core.log
+          bash "$SRC/arithmetic-v05/lean/replay.sh" "$RUNNER_TEMP/mathlib" | tee arithmetic-v05.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: fresh-437-logs
           path: '*.log'
   external-436:
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[arithmetic-only]') }}
     env:
       ELAN_TOOLCHAIN: leanprover/lean4:v4.36.0
     name: Actual external RH and power-sum composition
