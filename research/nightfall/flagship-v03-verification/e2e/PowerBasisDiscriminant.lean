@@ -27,7 +27,7 @@ theorem abs_discr_le_powerBasis (pb : PowerBasis ℚ K)
   have hdisc : Algebra.discr ℚ pb.basis = M.det^2 * (discr K : ℚ) := by
     rw [← b.toMatrix_map_vecMul pb.basis, Algebra.discr_of_matrix_vecMul]
     congr 1
-    rw [show (b : Fin pb.dim → K) = b₀ ∘ e.symm from rfl,
+    rw [show (b : Fin pb.dim → K) = b₀ ∘ e.symm from Basis.coe_reindex b₀ e,
       Algebra.discr_reindex, ← NumberField.coe_discr]
   have hd0 : d ≠ 0 := by
     intro hz
@@ -36,6 +36,7 @@ theorem abs_discr_le_powerBasis (pb : PowerBasis ℚ K)
     exact hn (by rw [hdisc, ← hd, zero_pow (by decide : (2:ℕ) ≠ 0),zero_mul])
   have hd1 : (1 : ℚ) ≤ |M.det| := by
     rw [← hd]
+    change (1 : ℚ) ≤ |(d : ℚ)|
     exact_mod_cast (Int.one_le_abs hd0)
   rw [hdisc, abs_mul, abs_pow]
   exact le_mul_of_one_le_left (abs_nonneg _) (one_le_pow₀ hd1)
@@ -67,12 +68,12 @@ theorem powerBasis_discr_majorant (pb : PowerBasis ℚ K) (B : ℕ)
     simp_rw [norm_prod, norm_pow]
     calc
       _ ≤ ∏ i : Fin pb.dim, ∏ _j ∈ Finset.Ioi i, (2 * (B : ℝ))^2 := by
-        apply Finset.prod_le_prod (fun _ _ => by positivity)
+        apply Finset.prod_le_prod₀ (fun _ _ => by positivity)
         intro i _
-        exact Finset.prod_le_prod (fun _ _ => by positivity) (fun j _ => by
+        exact Finset.prod_le_prod₀ (fun _ _ => by positivity) (fun j _ => by
           gcongr; exact hdiff i j)
       _ ≤ ∏ _i : Fin pb.dim, ((2 * (B : ℝ))^2)^pb.dim := by
-        apply Finset.prod_le_prod (fun _ _ => by positivity)
+        apply Finset.prod_le_prod₀ (fun _ _ => by positivity)
         intro i _
         rw [Finset.prod_const]
         exact pow_le_pow_right₀ hbase (by simpa using (Finset.card_le_univ (Finset.Ioi i)))
@@ -87,8 +88,8 @@ theorem computed_discr_bound (pb : PowerBasis ℚ K) (c : Fin pb.dim → ℤ)
     Real.log |(discr K : ℝ)| ≤ (discMajorant pb.dim (cauchyB c) : ℝ) := by
   have hg := Nightfall.FiniteClassification.generator_integral_from_monic_relation c pb.gen hc
   have hroot (σ : K →ₐ[ℚ] ℂ) : ‖σ pb.gen‖ ≤ (cauchyB c : ℝ) := by
-    apply Nightfall.FiniteClassification.monic_relation_norm_le pb.dim_pos c _ _
-      (by exact_mod_cast cauchyB_pos c) (cauchyB_dominates pb.dim_pos c)
+    refine Nightfall.FiniteClassification.monic_relation_norm_le pb.dim_pos c (σ pb.gen) ?_
+      (cauchyB c : ℝ) (by exact_mod_cast cauchyB_pos c) (cauchyB_dominates pb.dim_pos c)
     simpa only [map_add,map_sum,map_mul,map_pow,map_zero,map_intCast] using congrArg σ hc
   have hd := abs_discr_le_powerBasis pb hg
   have hd' : |(discr K : ℝ)| ≤ |(Algebra.discr ℚ pb.basis : ℝ)| := by exact_mod_cast hd

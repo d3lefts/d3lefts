@@ -42,8 +42,10 @@ def torsionSubmodule (q : ℕ) : Submodule ℤ (Additive Kˣ) where
     rw [nsmul_add, ha, hb, add_zero]
   smul_mem' := by
     intro n a ha
+    change q • a = 0 at ha
     change q • (n • a) = 0
-    rw [smul_comm q n a, ha, smul_zero]
+    rw [← natCast_zsmul] at ha ⊢
+    rw [smul_comm, ha, smul_zero]
 
 /-- The actual number-field torsion exponent annihilates any element
     annihilated by a nonzero integer. This is the saturation step. -/
