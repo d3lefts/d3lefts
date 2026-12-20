@@ -8,11 +8,17 @@ namespace Nightfall.Flagship
 variable {K D J : Type} [Field K] [NumberField K] [DecidableEq K]
   [Fintype D] [DecidableEq D] [Fintype J]
 
+private theorem point_nsmul_apply (n : ℕ) (f : TorusCharacterPoint D K) (v : D → ℤ) :
+    (n • f) v = n • f v := rfl
+
 theorem torusPoint_pow (x : D → Kˣ) (n : ℕ) :
     torusPoint (fun i => x i ^ n) = n • torusPoint x := by
   apply (Pi.basisFun ℤ D).ext
   intro i
-  simp only [torusPoint, Basis.constr_basis, LinearMap.nsmul_apply]
+  change (Pi.basisFun ℤ D).constr ℤ (fun j => Additive.ofMul (x j ^ n))
+      ((Pi.basisFun ℤ D) i) =
+    n • (Pi.basisFun ℤ D).constr ℤ (fun j => Additive.ofMul (x j)) ((Pi.basisFun ℤ D) i)
+  rw [Basis.constr_basis, Basis.constr_basis]
   rfl
 
 theorem nsmul_mod_torsion (a : Additive Kˣ) (q n : ℕ) (ha : q • a = 0) :
@@ -20,7 +26,10 @@ theorem nsmul_mod_torsion (a : Additive Kˣ) (q n : ℕ) (ha : q • a = 0) :
   calc
     n • a = (n % q + q * (n / q)) • a := by rw [Nat.mod_add_div]
     _ = (n % q) • a := by
-      rw [add_nsmul,Nat.mul_comm q,mul_nsmul,ha,nsmul_zero,add_zero]
+      rw [add_nsmul]
+      have hzero : (q * (n / q)) • a = 0 := by
+        rw [mul_nsmul, ha, nsmul_zero]
+      rw [hzero, add_zero]
 
 theorem splitCoset_power_feasible (C : SplitCoset D K) (n : ℕ) (hn : 0 < n)
     (hC : ∀ i, NumberField.Units.torsionOrder K • C.phase i = 0) :
@@ -35,17 +44,18 @@ theorem splitCoset_power_feasible (C : SplitCoset D K) (n : ℕ) (hn : 0 < n)
     have hz (i : D) : NumberField.Units.torsionOrder K • z i = 0 := by
       by_cases hi : i ∈ C.fixed
       · have hh : NumberField.Units.torsionOrder K • (n • p (C.basis i)) = 0 := by
-          rw [← LinearMap.nsmul_apply,hp i hi,hC]
+          rw [← point_nsmul_apply,hp i hi,hC]
         have hmul : ((NumberField.Units.torsionOrder K * n : ℕ) : ℤ) • p (C.basis i) = 0 := by
-          simpa [mul_nsmul] using hh
+          rw [natCast_zsmul, Nat.mul_comm, mul_nsmul]
+          exact hh
         have hm : ((NumberField.Units.torsionOrder K * n : ℕ) : ℤ) ≠ 0 := by
           exact_mod_cast (Nat.mul_ne_zero (NumberField.Units.torsionOrder_pos K).ne' hn.ne')
         simpa [z,hi] using numberField_torsion_saturation _ _ hm hmul
       · simp [z,hi]
     refine ⟨p',?_,?_⟩
     · intro i hi
-      rw [LinearMap.nsmul_apply,Basis.constr_basis]
-      simpa [z,hi,LinearMap.nsmul_apply] using hp i hi
+      rw [point_nsmul_apply,Basis.constr_basis]
+      simpa [z,hi,point_nsmul_apply] using hp i hi
     · intro v
       have hle : ⊤ ≤ (torsionSubmodule (K := K) (NumberField.Units.torsionOrder K)).comap p' := by
         rw [← C.basis.span_eq]
@@ -94,17 +104,20 @@ theorem splitCoset_unpowered_periodic (C : SplitCoset D K)
       (h : C.Holds (a • p)) : C.Holds (b • p) := by
     intro i hi
     have hna : q • (a • p (C.basis i)) = 0 := by
-      rw [← LinearMap.nsmul_apply,h i hi]
+      rw [← point_nsmul_apply,h i hi]
       exact hC i
     have hmul : ((q * a : ℕ) : ℤ) • p (C.basis i) = 0 := by
-      simpa [mul_nsmul] using hna
+      rw [natCast_zsmul, Nat.mul_comm, mul_nsmul]
+      exact hna
     have hz : ((q * a : ℕ) : ℤ) ≠ 0 := by
       exact_mod_cast (Nat.mul_ne_zero (NumberField.Units.torsionOrder_pos K).ne' ha.ne')
     have ht := numberField_torsion_saturation _ _ hz hmul
-    rw [LinearMap.nsmul_apply,nsmul_mod_torsion _ q _ ht,← hab,
-        ← nsmul_mod_torsion _ q _ ht,← LinearMap.nsmul_apply]
+    rw [point_nsmul_apply,nsmul_mod_torsion _ q _ ht,← hab,
+        ← nsmul_mod_torsion _ q _ ht,← point_nsmul_apply]
     exact h i hi
   exact ⟨transfer n m hn hmod,transfer m n hm hmod.symm⟩
+
+
 
 /-- The original high-power polynomial system on a given support has
     a witness exactly when one exists on the finite torsion alphabet. -/

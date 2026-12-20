@@ -37,7 +37,7 @@ theorem companionQ_eq (pb : PowerBasis ℚ K) (c : Fin pb.dim → ℤ)
     rw [Finset.sum_eq_single i]
     · simp
     · intro l _ hl
-      simp [hl.symm]
+      simp [hl, hl.symm]
     · simp
   · rename_i hk
     have hj : j.val + 1 < pb.dim := by omega
