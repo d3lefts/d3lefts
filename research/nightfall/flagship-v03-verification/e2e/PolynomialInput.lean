@@ -30,22 +30,25 @@ theorem eval_systemTerms (P : J → MvPolynomial D K) (j : J) (x : D → K) :
     unfold Finsupp.prod
     apply Finset.prod_subset (Finset.subset_univ _)
     intro d _ hd
-    rw [Finsupp.notMem_support_iff.mp hd,pow_zero]
+    simp [Finsupp.notMem_support_iff.mp hd]
   have he : MvPolynomial.eval x (P j) = ∑ i ∈ (P j).support, f i := by
     conv_lhs => rw [(P j).as_sum]
     simp only [map_sum,MvPolynomial.eval_monomial]
     apply Finset.sum_congr rfl
     intro i _
     rw [hf]
-    rfl
   have hs : (P j).support ⊆ systemTerms P := by
     intro i hi
     exact Finset.mem_biUnion.mpr ⟨j,Finset.mem_univ _,hi⟩
-  rw [he,Finset.sum_coe_sort]
-  apply Finset.sum_subset hs
-  intro i _ hi
-  change (P j).coeff i * _ = 0
-  rw [MvPolynomial.notMem_support_iff.mp hi,zero_mul]
+  rw [he]
+  calc
+    _ = ∑ i ∈ systemTerms P, f i := by
+      apply Finset.sum_subset hs
+      intro i _ hi
+      change (P j).coeff i * _ = 0
+      rw [MvPolynomial.notMem_support_iff.mp hi,zero_mul]
+    _ = ∑ i : systemTerms P, f i := (Finset.sum_coe_sort (systemTerms P) f).symm
+    _ = _ := rfl
 
 /-- Exact rational power-basis coefficients form the input representation.
     All quantities in this threshold are natural-number arithmetic. -/
@@ -101,8 +104,8 @@ theorem computedRootTable_eq_rootTable (pb : PowerBasis ℚ K) (c : Fin pb.dim �
   classical
   have hI := Nightfall.FiniteClassification.generator_integral_from_monic_relation c pb.gen hc
   have hnorm (σ : K →ₐ[ℚ] ℂ) : ‖σ pb.gen‖ ≤ (cauchyB c : ℝ) := by
-    apply Nightfall.FiniteClassification.monic_relation_norm_le pb.dim_pos c _ _
-      (by exact_mod_cast cauchyB_pos c) (cauchyB_dominates pb.dim_pos c)
+    refine Nightfall.FiniteClassification.monic_relation_norm_le pb.dim_pos c (σ pb.gen) ?_
+      (cauchyB c : ℝ) (by exact_mod_cast cauchyB_pos c) (cauchyB_dominates pb.dim_pos c)
     simpa only [map_add,map_sum,map_mul,map_pow,map_zero,map_intCast] using congrArg σ hc
   ext z
   unfold computedRootTable
