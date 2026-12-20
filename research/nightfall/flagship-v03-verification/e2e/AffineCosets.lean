@@ -121,7 +121,10 @@ theorem affine_active_support (α : I → D → ℕ) (S : Finset D) (u : S → K
   unfold affineMonomial
   rw [monomial_on_assembled_support]
   split_ifs with h
-  · simp [h,Finset.prod_ne_zero_iff,Units.ne_zero]
+  · constructor
+    · exact fun _ => h
+    · intro _
+      exact Finset.prod_ne_zero_iff.mpr (fun j _ => pow_ne_zero _ (Units.ne_zero _))
   · simp [h]
 
 theorem affine_support_binomial_cosets

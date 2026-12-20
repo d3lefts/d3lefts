@@ -21,7 +21,9 @@ for f in FiniteClassification ArithmeticHeightBridge UniformCapture AffineCaptur
   CertifiedRealization SupportAssembly PolynomialSignatureBridge EffectiveThreshold \
   PowerBasisDiscriminant SplitCosets PolynomialInput AffineCosets CosetConsequences \
   PowerCollisionDichotomy FrozenCollisionEndpoint \
-  PoweredDensity PoweredCosets SplitCosetClosure FrozenClosureEndpoint; do
+  PoweredDensity PoweredCosets SplitCosetClosure FrozenClosureEndpoint \
+  IntegerDiagonalExistence IntegerDiagonalSearch ExactCosetAssembly ComputableCosetCatalogue \
+  PresentedRootTable PresentedGram PresentedBinomial RetainedLabelCatalogue ExecutableCatalogue ExecutableSupport; do
   echo "Checking $f"
   if ! lean -o "$f.olean" "$f.lean" 2>&1 | tee "$f.audit.log"; then
     status=1
@@ -40,6 +42,8 @@ targets = {
     'AffineCosets': ['affine_polynomial_split_coset_capture'],
     'PowerCollisionDichotomy': ['numberField_polynomial_collision_dichotomy'],
     'SplitCosetClosure': ['SplitCoset.supported_powered_affineClosure', 'affineClosure_finite_family'],
+    'ExecutableCatalogue': ['mem_presentationRoots','executableTorusCatalogue_exact','binomialLocus_reindex'],
+    'ExecutableSupport': ['executableSupportedCatalogue_exact'],
     'FrozenClosureEndpoint': ['presented_affine_poweredClosure'],
     'FrozenCollisionEndpoint': ['polynomial_injectivity_dichotomy'],
     'CosetConsequences': ['affine_polynomial_all_inputs', 'affine_polynomial_finite_alphabet', 'affine_polynomial_unpowered_periodic'],
