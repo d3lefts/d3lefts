@@ -2,7 +2,7 @@ import FrozenCollisionEndpoint
 import SplitCosetClosure
 
 open scoped NumberField BigOperators
-open Nightfall.PoweredClosure
+open Nightfall.PoweredClosure Nightfall.FiniteClassification
 
 namespace Nightfall.Flagship
 
@@ -54,7 +54,7 @@ theorem presented_affine_poweredClosure
       let S := coordinateSupport x
       let u := supportedUnits x
       have hxu : assembleSupport S u = x := assemble_supportedUnits x
-      obtain ⟨k,hk,hs⟩ := (hcapture S u n hn).mp (by simpa only [hxu] using hx)
+      obtain ⟨k,hk,hs⟩ := (hcapture S u n hn).mp (by rw [hxu]; exact hx)
       exact ⟨⟨S,k,hk⟩,u,hs,(supported_powers_assemble S u n hpos).symm.trans
         (congrArg (fun y : D → K => fun i => y i ^ n) hxu)⟩
     · rintro ⟨⟨S,k,hk⟩,u,hu,hz⟩

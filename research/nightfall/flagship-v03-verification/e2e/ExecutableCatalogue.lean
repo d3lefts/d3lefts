@@ -1,6 +1,6 @@
 import RetainedLabelCatalogue
 import UniformCapture
-import WorkPowerCollisionDichotomy
+import PowerCollisionDichotomy
 import Mathlib.Data.Finset.Sort
 
 open scoped BigOperators NumberField
