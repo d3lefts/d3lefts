@@ -177,8 +177,8 @@ theorem affine_polynomial_all_inputs
     ∃ C : (S : Finset D) → Finset (SplitCoset S K),
       (∀ S k, k ∈ C S → ∀ i, NumberField.Units.torsionOrder K • k.phase i = 0) ∧
       ∀ (x : D → K) n, polynomialThreshold pb.dim c P r ≤ n →
-        (∀ j, MvPolynomial.eval (fun d => x d ^ n) (P j) = 0) ↔
-        ∃ k ∈ C (coordinateSupport x), k.Holds (torusPoint (fun i => supportedUnits x i ^ n)) := by
+        ((∀ j, MvPolynomial.eval (fun d => x d ^ n) (P j) = 0) ↔
+        ∃ k ∈ C (coordinateSupport x), k.Holds (torusPoint (fun i => supportedUnits x i ^ n))) := by
   obtain ⟨C,hphase,hC⟩ := affine_polynomial_split_coset_capture pb c hc P r hr
   refine ⟨C,hphase,?_⟩
   intro x n hn

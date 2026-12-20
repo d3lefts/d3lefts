@@ -162,9 +162,9 @@ theorem affine_polynomial_split_coset_capture
     (hr : ∀ j i, systemCoefficient P j i = ∑ d : Fin pb.dim, (r j i d : K) * pb.gen^d.val) :
     ∃ C : (S : Finset D) → Finset (SplitCoset S K),
       (∀ S k, k ∈ C S → ∀ i, NumberField.Units.torsionOrder K • k.phase i = 0) ∧
-      (∀ S (u : S → Kˣ) n, polynomialThreshold pb.dim c P r ≤ n →
-        (∀ j, MvPolynomial.eval (fun d => assembleSupport S u d ^ n) (P j) = 0) ↔
-          ∃ k ∈ C S, k.Holds (torusPoint (fun i => u i ^ n))) := by
+      (∀ (S : Finset D) (u : S → Kˣ) (n : ℕ), polynomialThreshold pb.dim c P r ≤ n →
+        ((∀ j, MvPolynomial.eval (fun d => assembleSupport S u d ^ n) (P j) = 0) ↔
+          ∃ k ∈ C S, k.Holds (torusPoint (fun i => u i ^ n)))) := by
   classical
   let T := computedRootTable pb c
   have hT (z : K) : z ∈ T ↔ z ^ NumberField.Units.torsionOrder K = 1 := by
