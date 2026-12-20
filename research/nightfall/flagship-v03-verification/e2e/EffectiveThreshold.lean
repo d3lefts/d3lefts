@@ -55,8 +55,8 @@ theorem integral_embedding_height_le (z : K) (hz : IsIntegral ℤ z)
       intro σ _
       simp only [Place.abs_infinite, InfinitePlace.apply]
       rw [posLog_apply]
-      exact max_le (le_trans (Real.log_le_self (norm_nonneg _)) (hB σ))
-        (Nat.cast_nonneg _)
+      exact max_le (Nat.cast_nonneg B)
+        ((Real.log_le_self (norm_nonneg (σ z))).trans (hB σ))
     have hsum : (∑ _ : K →+* ℂ, (B : ℝ)) =
         (finrank ℚ K : ℝ) * B := by
       simp [Embeddings.card]
@@ -66,7 +66,7 @@ theorem integral_embedding_height_le (z : K) (hz : IsIntegral ℤ z)
     exact (div_le_iff₀ hd).mpr (by simpa [mul_comm] using hs)
   · intro v
     have hv := Place.abs_finite_le_one_of_isIntegral v hz
-    rw [posLog_apply, max_eq_right (Real.log_nonpos ((Place.finite v).abs.nonneg z) hv), zero_mul]
+    rw [posLog_apply, max_eq_left (Real.log_nonpos ((Place.finite v).abs.nonneg z) hv), zero_mul]
 
 theorem powerBasis_generator_height_le (pb : PowerBasis ℚ K)
     (c : Fin pb.dim → ℤ)
@@ -75,8 +75,8 @@ theorem powerBasis_generator_height_le (pb : PowerBasis ℚ K)
   apply integral_embedding_height_le
   · exact Nightfall.FiniteClassification.generator_integral_from_monic_relation c pb.gen hc
   · intro σ
-    apply Nightfall.FiniteClassification.monic_relation_norm_le pb.dim_pos c _ _
-      (by exact_mod_cast cauchyB_pos c) (cauchyB_dominates pb.dim_pos c)
+    refine Nightfall.FiniteClassification.monic_relation_norm_le pb.dim_pos c (σ pb.gen) ?_
+      (cauchyB c : ℝ) (by exact_mod_cast cauchyB_pos c) (cauchyB_dominates pb.dim_pos c)
     have h := congrArg σ hc
     simpa only [map_add,map_sum,map_mul,map_pow,map_zero,map_intCast] using h
 
@@ -93,7 +93,7 @@ theorem height_sum_majorant {L : Type} (s : Finset L) (z : L → K) (H : L → �
     rw [Finset.sum_insert ha, Finset.sum_insert ha, Nat.cast_add]
     have hlog : Real.log 2 ≤ 2 := Real.log_le_self (by norm_num)
     have hsum := NumberField.absLogHeight₁_add_le (z a) (∑ i ∈ s, z i)
-    push_cast
+    push_cast at hi ⊢
     linarith
 
 /-- Pure integer coefficient height bound for a rational power-basis row. -/
@@ -112,7 +112,7 @@ theorem coordinateHeight_sound {d : ℕ} (B : ℕ) (θ : K)
       (max (r i).num.natAbs (r i).den : ℕ) := Real.log_le_self (by positivity)
   have hi : (i.val : ℝ) * absLogHeight₁ θ ≤ (i.val : ℝ) * B :=
     mul_le_mul_of_nonneg_left hθ (Nat.cast_nonneg _)
-  push_cast
+  push_cast at hr ⊢
   linarith
 
 section Bound
@@ -155,12 +155,14 @@ theorem effectiveThreshold_height_bounds (a : J → I → K) (H : J → I → �
       _ ≤ ∑ i : S, absLogHeight₁ (a j i) := NumberField.affineAbsLogHeight_le_sum _
       _ ≤ ∑ i : S, (H j i : ℝ) := Finset.sum_le_sum (fun i _ => hH j i)
       _ ≤ ∑ i : I, (H j i : ℝ) := by
-        rw [Finset.sum_coe_sort]
-        exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (by positivity)
+        calc
+          _ = ∑ i ∈ S, (H j i : ℝ) := Finset.sum_coe_sort S (fun i : I => (H j i : ℝ))
+          _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ S)
+            (fun i _ _ => Nat.cast_nonneg (H j i))
       _ ≤ ∑ j' : J, ∑ i : I, (H j' i : ℝ) :=
         Finset.single_le_sum (fun j' _ => Finset.sum_nonneg (fun i _ => Nat.cast_nonneg _))
           (Finset.mem_univ j)
-      _ = _ := by push_cast
+      _ = _ := by simp only [Nat.cast_sum]
   have hlog : Real.log S.card ≤ (Fintype.card I : ℝ) :=
     (Real.log_le_self (Nat.cast_nonneg _)).trans (by exact_mod_cast hs)
   have hpow : (GrowthScale.slowest (t+5) : ℝ)^k ≤
@@ -176,7 +178,11 @@ theorem effectiveThreshold_height_bounds (a : J → I → K) (H : J → I → �
     _ ≤ (GrowthScale.slowest (t+5) : ℝ)^Fintype.card I *
       (1 + ((Fintype.card I : ℝ) + (∑ j' : J, ∑ i : I, H j' i : ℕ))) := by
         exact mul_le_mul hpow (by linarith) hnon (by positivity)
-    _ ≤ _ := by unfold thresholdA; push_cast; nlinarith [Nat.cast_nonneg (R := ℝ) discBound]
+    _ ≤ _ := by
+      unfold thresholdA
+      push_cast
+      simp only [add_assoc]
+      linarith [show (0 : ℝ) ≤ (discBound : ℝ) from Nat.cast_nonneg discBound]
 
 /-- Actual affine-system capture with a computed natural threshold. Its
     numerical coefficient majorants are certified by coordinateHeight_sound,
