@@ -23,7 +23,8 @@ for f in FiniteClassification ArithmeticHeightBridge UniformCapture AffineCaptur
   PowerCollisionDichotomy FrozenCollisionEndpoint \
   PoweredDensity PoweredCosets SplitCosetClosure FrozenClosureEndpoint \
   IntegerDiagonalExistence IntegerDiagonalSearch ExactCosetAssembly ComputableCosetCatalogue \
-  PresentedRootTable PresentedGram PresentedBinomial RetainedLabelCatalogue ExecutableCatalogue ExecutableSupport; do
+  PresentedRootTable PresentedGram PresentedBinomial RetainedLabelCatalogue ExecutableCatalogue ExecutableSupport \
+  ClosedBinomialLocus ExecutableAffineEndpoint; do
   echo "Checking $f"
   if ! lean -o "$f.olean" "$f.lean" 2>&1 | tee "$f.audit.log"; then
     status=1
@@ -43,6 +44,8 @@ targets = {
     'PowerCollisionDichotomy': ['numberField_polynomial_collision_dichotomy'],
     'SplitCosetClosure': ['SplitCoset.supported_powered_affineClosure', 'affineClosure_finite_family'],
     'ExecutableCatalogue': ['mem_presentationRoots','executableTorusCatalogue_exact','binomialLocus_reindex'],
+    'ClosedBinomialLocus': ['rational_split_chart_subset'],
+    'ExecutableAffineEndpoint': ['executable_affine_all_inputs', 'executable_arbitrary_affine'],
     'ExecutableSupport': ['executableSupportedCatalogue_exact'],
     'FrozenClosureEndpoint': ['presented_affine_poweredClosure'],
     'FrozenCollisionEndpoint': ['polynomial_injectivity_dichotomy'],
