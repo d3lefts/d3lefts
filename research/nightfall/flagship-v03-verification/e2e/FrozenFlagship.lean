@@ -46,10 +46,10 @@ theorem frozen_flagship {d : ℕ}
             z ∈ affineClosure {b : Fin d → K |
               admissible q (n.gcd q) k.fixedPhase ∧
               ∃ u : S → Kˣ, affinePad S (param k.paramPhase k.paramExponent u) = b}}) ∧
-      (0 < d → ((∀ n, 0 < n → ∃ x y, x ≠ y ∧
+      (0 < d → ((∀ n, 0 < n → ∃ x y : Fin d → K, x ≠ y ∧
         F (fun i => x i ^ n) = F (fun i => y i ^ n)) ∨
         (∀ n, 0 < n → Nc ≤ n →
-          (Function.Injective (fun x => F (fun i => x i ^ n)) ↔ n.Coprime q)))) := by
+          (Function.Injective (fun x : Fin d → K => F (fun i => x i ^ n)) ↔ n.Coprime q)))) := by
   obtain ⟨m,r,α,hP,hx⟩ := executable_arbitrary_affine pb c hc P
   refine ⟨m,r,α,?_⟩
   dsimp only
