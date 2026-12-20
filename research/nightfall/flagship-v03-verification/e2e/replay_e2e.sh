@@ -25,7 +25,8 @@ for f in FiniteClassification ArithmeticHeightBridge UniformCapture AffineCaptur
   IntegerDiagonalExistence IntegerDiagonalSearch ExactCosetAssembly ComputableCosetCatalogue \
   PresentedRootTable PresentedGram PresentedBinomial RetainedLabelCatalogue ExecutableCatalogue ExecutableSupport \
   ClosedBinomialLocus ExecutableAffineEndpoint \
-  ExecutableTorsionOrder CatalogueSoundness SplitChartMembership GeometricCoverageEndpoint; do
+  ExecutableTorsionOrder CatalogueSoundness SplitChartMembership GeometricCoverageEndpoint \
+  FrozenFlagship; do
   echo "Checking $f"
   if ! lean -o "$f.olean" "$f.lean" 2>&1 | tee "$f.audit.log"; then
     status=1
@@ -49,6 +50,7 @@ targets = {
     'ExecutableTorsionOrder': ['presentationRoots_card'],
     'CatalogueSoundness': ['executable_supported_phase_ne_zero'],
     'SplitChartMembership': ['holds_iff_chart'],
+    'FrozenFlagship': ['frozen_flagship'],
     'GeometricCoverageEndpoint': ['executable_catalogue_exact_torsion_locus'],
     'ExecutableAffineEndpoint': ['executable_affine_all_inputs', 'executable_arbitrary_affine'],
     'ExecutableSupport': ['executableSupportedCatalogue_exact'],
