@@ -13,6 +13,7 @@ Start with the [paper shelf](../papers/README.md) for the research corpus and th
 | [External mathematics — Laver tables and arithmetic reflection](nightfall/external-ingestions/2026-12-18_LAVER_REFLECTION.md) | Source-pinned upstream PA derivations, observed integration receipt and separate review limits |
 | [External methods — uniform certificate demands](nightfall/external-methods/laver-reflection-20261218/README.md) | Proof-strength-relative totality, finite calibration and candidate transfer |
 | [External representation engineering — one apparent glyph](nightfall/external-ingestions/2026-12-18_BADAPPLE_REPRESENTATION.md) | Static source inventory, representation fibers, observation and preview assurance |
+| [OpenAI Math family 386 — arithmetic geometry](nightfall/external-ingestions/2026-12-19_OPENAI_MATH_386.md) | Six Comparator targets, local-global closure mechanisms, explicit formal-scope boundaries |
 | [Formal mathematics](nightfall/formalization/README.md) | Original Lean sources and scoped receipts |
 | [Manuscript certification](../docs/CERTIFY.md) | Pinned, source-only verification |
 | [Research engineering](nightfall/assurance/README.md) | Agent authorization and assurance |

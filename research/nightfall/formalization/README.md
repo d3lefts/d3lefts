@@ -6,6 +6,10 @@ This is an **interface to the official Lean 4 compiler and kernel**, not a new i
 
 [The Laver reflection intake](../external-ingestions/2026-12-18_LAVER_REFLECTION.md) records an upstream Lean 4.34.1 PA formalization with a separately compiled challenge, definition-sensitive comparison, complete tracked-module import and axiom audit, and separately specified extension formulas. The [method note](../external-methods/laver-reflection-20261218/README.md) distinguishes theory-relative provable totality from numerical computation and certification. This is an observed upstream integration receipt, not fresh independent kernel replay or NIGHTFALL manuscript certification; retain the original source and toolchain without modifying our compiler lock.
 
+## External arithmetic-geometry endpoint reference (2026-12-19)
+
+[OpenAI Math family 386](../external-ingestions/2026-12-19_OPENAI_MATH_386.md) separates six configured Comparator targets from broader prose claims. The source register records exact modules, declaration names, compiler pins and scope. It does not supply a NIGHTFALL kernel receipt, close any flagship proof obligation or authorize a compiler change.
+
 ## Unified root Lake package and source-preserving certification
 
 Merged [PR #696](https://github.com/d3lefts/d3lefts/pull/696) introduces a single root Lake package for a **selected 103-source Q2 import closure**. At Lean 4.36.0-rc2, [strict run 44027853225](https://github.com/d3lefts/d3lefts/actions/runs/44027853225) passed `lake build Nightfall`, four named `#print axioms` audits, and `lake check` independent Lean kernel replay. This does not include every file in the research archive, is not a `lake check --paranoid` certificate, and does not close the unconditional infinite-product theorem. Its imported L² limit still has explicit finite-information premises.
