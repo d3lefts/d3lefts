@@ -1,5 +1,6 @@
 import FrozenFlagship
 import Nightfall.SymbolicRows
+import Nightfall.SignedCatalogue
 import Mathlib.Data.Nat.GCD.Basic
 
 open scoped BigOperators NumberField
@@ -103,6 +104,32 @@ theorem efsc_parameter_extraction
         omega
       exact (h (N*q+1) (by omega) hN).mpr (progression_coprime N q)
 
+/-- For the real-embedded number-field sector, the finite catalogue's
+    admissibility tests are all rational; its coefficient equations
+    remain exactly in the original number field. -/
+theorem efsc_parameter_extraction_real
+    (emb : K →+* ℝ)
+    (pb : PowerBasis ℚ K) (c : Fin pb.dim → ℤ)
+    (hc : pb.gen ^ pb.dim + ∑ i : Fin pb.dim, (c i : K) * pb.gen ^ i.val = 0)
+    (P : J → MvPolynomial D (MvPolynomial A K)) (z : A → K) :
+    (∀ n : ℕ, 0 < n → ¬ Function.Injective
+      (fun x : D → K => fun j => MvPolynomial.eval
+        (fun d => x d ^ n) (specialize P z j))) ↔
+    ∃ L : PhaseTemplate (collisionSlots P) signedRoots,
+      labelAdmissible (fun (i : collisionSlots P) d => i.val d) signedRoots L ∧
+      rationalLabelZero (fun j (i : collisionSlots P) =>
+        MvPolynomial.eval z ((collisionPolynomial P j).coeff i.val)) signedRoots L := by
+  classical
+  let q := NumberField.Units.torsionOrder K
+  have hq : 0 < q := NumberField.Units.torsionOrder_pos K
+  have hneg : (-1 : K)^q=1 := numberField_torsion_annihilates (-1 : K)
+    (isOfFinOrder_iff_pow_eq_one.mpr ⟨2,by decide,by norm_num⟩)
+  let e := signedRootEquiv emb q hq hneg (rootTable K) mem_rootTable
+  exact (efsc_parameter_extraction pb c hc P z).trans
+    (parameterBad_rational_catalogue emb P (rootTable K) e
+      (signedRootEquiv_value emb q hq hneg (rootTable K) mem_rootTable) z)
+
 #print axioms efsc_parameter_extraction
+#print axioms efsc_parameter_extraction_real
 
 end Nightfall.Recoverability

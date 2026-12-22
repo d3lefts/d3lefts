@@ -31,3 +31,12 @@ and singleton/pair regions are exactly characterized; and the optimal
 budget allocation removes the smallest factors. These are the numerical
 parts of the physical results and do not assume or prove that an arbitrary
 local quantum region attains the factors in the profile.
+
+The fifth core revision closes the exact asymmetric and above-split
+sign-table existence lemmas. It uses the intermediate value theorem
+directly at the upper boundary rather than an angle-subsequence argument.
+It also supplies a rational signed-root catalogue transport through every
+real embedding. The arithmetic integration now audits both the general
+parameter extraction and its rational-admissibility real-embedded
+specialization. The physical support geometry and CPTP optimality are
+still separate proof obligations.

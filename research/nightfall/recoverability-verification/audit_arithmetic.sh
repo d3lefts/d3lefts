@@ -32,7 +32,8 @@ python3 - <<'PY'
 import re
 from pathlib import Path
 s=Path('new-endpoint.log').read_text()
-m=re.search(r"'Nightfall.Recoverability.efsc_parameter_extraction' depends on axioms: \[([^]]*)\]",s,re.S)
-assert m and {x.strip() for x in m[1].split(',')} <= {'propext','Classical.choice','Quot.sound'}
-print('PASS arithmetic endpoint axiom audit')
+for name in ['efsc_parameter_extraction','efsc_parameter_extraction_real']:
+    m=re.search(r"'Nightfall.Recoverability."+name+r"' depends on axioms: \[([^\]]*)\]",s,re.S)
+    assert m and {x.strip() for x in m[1].split(',')} <= {'propext','Classical.choice','Quot.sound'}, name
+    print('PASS arithmetic endpoint axiom audit:',name)
 PY
