@@ -14,3 +14,11 @@ computed row-reduction basis certificate is still a distinct implementation
 obligation. A commit marked [core-only] audits the expanded core without
 starting a duplicate external arithmetic build; the original full run
 continues independently on its immutable earlier commit.
+
+The third core revision checks the normalized two-half Gram reduction,
+including propagation along recovered-edge paths, the unit-disc constraint,
+an explicit Gram realization of every point of the disc, and the exact
+disc-or-point fiber for labelled coherence observations. Positivity confinement
+of arbitrary competing density matrices and Pauli/Walsh reconstruction of
+the Gram entries remain explicit hypotheses/obligations. It also extends
+signed template admissibility to every field that embeds into the reals.

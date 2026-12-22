@@ -17,3 +17,6 @@ import Nightfall.Endpoint
 import Nightfall.SignalTransfer
 import Nightfall.Hyperbola
 import Nightfall.Admissibility
+
+import Nightfall.CoherenceDisc
+import Nightfall.RealEmbedding

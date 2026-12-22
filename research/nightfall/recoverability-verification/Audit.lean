@@ -114,3 +114,13 @@ open Nightfall.Recoverability
 #print axioms Nightfall.Recoverability.interpretedLabel_map
 #print axioms Nightfall.Recoverability.real_label_rational_witness
 #print axioms Nightfall.Recoverability.checkLaurentDirection_iff
+#print axioms Nightfall.Recoverability.coherenceRecord_injective_of_visible
+#print axioms Nightfall.Recoverability.coherenceRecord_constant_of_invisible
+#print axioms Nightfall.Recoverability.coherenceDisc_fiber
+#print axioms Nightfall.Recoverability.unit_gram_rows_equal
+#print axioms Nightfall.Recoverability.gram_rows_along_path
+#print axioms Nightfall.Recoverability.gram_rows_two_halves
+#print axioms Nightfall.Recoverability.unit_gram_inner_le
+#print axioms Nightfall.Recoverability.unit_gram_disc_realization
+#print axioms Nightfall.Recoverability.gram_two_half_coherence
+#print axioms Nightfall.Recoverability.embedded_label_rational_iff
