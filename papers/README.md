@@ -28,6 +28,7 @@ The corpus does not establish individual PDF byte identity, independent human pe
 
 | Manuscript / checkpoint | Evidence status |
 | --- | --- |
+| [December 22 developing manuscript reconciliation](../research/nightfall/2026-12-22-reconciliation/FINDINGS.md) | Recoverability, logical recovery, EFSC, optimization/certification and historical lineages; scoped evidence, not extra published records |
 | [Generation and Extraction](https://github.com/d3lefts/d3lefts/tree/cert/generation-extraction-v6) | Developing synthesis; focused receipts, incomplete manuscript E2E |
 | [Intrinsic Observation Capacity v7 and Structure of Observation v1/v1.1](../research/nightfall/2026-12-04-observation/README.md) | Archived source and finite checks; no new kernel or priority clearance asserted |
 | [General causal information ledger](../research/nightfall/2026-12-05-general-causal-ledger/README.md) | Author-side candidate, finite numerical controls |

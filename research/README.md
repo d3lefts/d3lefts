@@ -6,6 +6,7 @@ Start with the [paper shelf](../papers/README.md) for the research corpus and th
 | --- | --- |
 | [Current flagship corpus](../papers/flagship-corpus.json) | Canonical roster and primary source anchors |
 | [Research unification](nightfall/FLAGSHIP_UNIFICATION_20261202.md) | Shared mechanisms and developing synthesis |
+| [December 1–22 completeness reconciliation](nightfall/2026-12-22-reconciliation/README.md) | Source/status inventory, manuscripts, external intakes, public submissions, formal receipts, graph and unresolved evidence |
 | [December 15–16 discovery reconciliation](nightfall/LATEST_FINDINGS_20261216.md) | Current optimization submissions, pinned replay evidence, arithmetic and manuscript gates, workflow corrections and transfer graph |
 | [December 14 discovery reconciliation](nightfall/LATEST_FINDINGS_20261214.md) | Arithmetic corpus transfer, provisional injectivity classification, exact overlap witness and open proof gates |
 | [December 9 findings reconciliation](nightfall/LATEST_FINDINGS_20261209.md) | Latest source custody, finite replay, corrected theorem and open evidence gates |

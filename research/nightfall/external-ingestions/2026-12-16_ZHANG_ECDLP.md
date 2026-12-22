@@ -1,0 +1,8 @@
+# External intake — Kaiyi Zhang, Elliptic Curve Discrete Logarithms in L[1/2] Time
+
+[Hexagon 2612.02490v1](https://hexagonmath.org/2612.02490v1), record Dec 15 / manuscript Dec 16, CC BY 4.0 per intake. Kaiyi Zhang (Tsinghua); acknowledge upstream authors and original Lean repository. Two distinct claims:
+
+- Theorem 1.1: reported deterministic single-tape bit-time L_q[1/2,c] for some existential c>0 over explicitly presented finite fields, without an order/factorization/membership promise. [Release](https://github.com/kzoacn/math/releases/tag/ec-dlog-lean-v1) at [da1a0f64cfafdffb6dc58934c458d2684a0ea0b2](https://github.com/kzoacn/math/commit/da1a0f64cfafdffb6dc58934c458d2684a0ea0b2) verified as a Git commit. Source reports Lean 4.30.0-rc2, 508 main/522 extended modules, Nanoda and con-leche export checks. These are author-reported verification, not fresh NIGHTFALL kernel runs.
+- Theorem 1.2: explicit sqrt(12) constant in a different algorithm; [release](https://github.com/kzoacn/math/releases/tag/ec-dlog-sqrt12-v1) at [90fe9f2b74a83b6138af0063688356711ea81b78](https://github.com/kzoacn/math/commit/90fe9f2b74a83b6138af0063688356711ea81b78). Source describes conditional Lean checks, finite tests and written proof. Do not associate the full existence proof's receipt with the explicit constant.
+
+See [Wu follow-up](2026-12-20_WU_ECDLP.md) and [Hanhimäki](2026-12-22_HANHIMAKI_GAUSSIAN_PERIOD.md) for distinct assumptions and representations. No claim that cryptographic systems are practically broken; no endpoint equivalence or independent proof review established. Ingested as references and independently verifiable proof obligations; no original source redistribution or new license grant.
