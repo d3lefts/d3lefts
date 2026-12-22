@@ -364,6 +364,11 @@
       "commit": "4ea82b718719a884e2545eb29418ab32b86a1f1e",
       "index": "research/nightfall/external-methods/winrust-20261222/manifest.json",
       "scope": "970-blob source inventory, 62 targeted reads, signature and model tests, source-qualified lifecycle theory; no Windows runtime."
+    },
+    {
+      "source": "NIGHTFALL flagship symbolic edit-power extension",
+      "index": "research/nightfall/recoverability-symbolic-edit-20261222/README.md",
+      "scope": "Standalone mathematical extension; symbolic upper bound, finite-locus exact theorem, singular redundancy order transition, exact checker; no proof promotion."
     }
   ]
 }

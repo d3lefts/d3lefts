@@ -1,4 +1,4 @@
-# Lifecycle recoverability: exact shared rollback metadata cost
+# Auxiliary lifecycle case study: exact shared rollback metadata cost
 
 **Status:** elementary author-side proof with independent finite model checks; prior art explicitly identified; not a novel general coding theorem or Lean certificate. Date 2026-12-22. NIGHTFALL research extension motivated by HuhDept/WinRust (pinned in companion intake), not attributed to or claimed by its authors.
 
@@ -27,3 +27,5 @@ With independently retained component journals, overlapping writes invalidate na
 ## Verification and next decisive test
 
 The companion checker exhausts all maps on four states to three observations against brute-force encoder existence; compares graph edges against actual decoder consistency for all two-request binary observation/target functions on three states; and tests first-write retention across 19,683 overwrite histories. The separation proof is constructive, not inferred from samples. Next: characterize which conflict graphs are realizable by restricted lifecycle operations (coordinate erasure, partial failure, transaction dependencies) and whether their structure permits polynomial-time optimal metadata encoding, as opposed to generic graph coloring. In the fixed coordinate-erasure case with arbitrary admissible state subset, observations share structure yet union graph may not be a single partition; a cheap next experiment is classify union graphs for small binary edit supports. Stop at this exact finite theorem and reusable checker; no revision of frozen flagship or formal promotion without owner review.
+
+Owner scope clarification: WinRust is a separate research-engineering intake, not the basis of the primary flagship extension. See the [standalone symbolic edit-power extension](../../recoverability-symbolic-edit-20261222/README.md).

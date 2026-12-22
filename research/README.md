@@ -6,6 +6,7 @@ Start with the [paper shelf](../papers/README.md) for the research corpus and th
 | --- | --- |
 | [Current flagship corpus](../papers/flagship-corpus.json) | Canonical roster and primary source anchors |
 | [Research unification](nightfall/FLAGSHIP_UNIFICATION_20261202.md) | Shared mechanisms and developing synthesis |
+| [Flagship extension — symbolic edit powers](nightfall/recoverability-symbolic-edit-20261222/README.md) | Radical and finite locus bounds, exact singular redundancy transition |
 | [WinRust and lifecycle recoverability](nightfall/external-methods/winrust-20261222/README.md) | Pinned source audit, mod signature, rollback metadata theorem and independent exact tests |
 | [Arithmetic Tensor Geometry — recovered intake](nightfall/external-methods/arithmetic-tensor-geometry-20261222/README.md) | Four hashed originals, theorem dependencies, exact checks and conditional transfer audit |
 | [Anthropic crypto-notes — complete source intake](nightfall/external-ingestions/2026-12-22_ANTHROPIC_CRYPTO_NOTES.md) | 223 pinned note directories, formal-scope triage, independent finite tests and mathematical transfers |

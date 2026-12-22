@@ -51,3 +51,7 @@ Full original manuscript and archive byte custody, nested member/rights inspecti
 ## Supplemental lifecycle recovery extension
 
 [WinRust source audit](../external-methods/winrust-20261222/README.md) and [shared rollback metadata theorem](../external-methods/winrust-20261222/FLAGSHIP_EXTENSION.md): exact characteristic-graph certificate cost, unbounded shared-vs-individual gap, and fixed-coordinate first-write storage. Classical coding prior art attributed; abstract model and source signature checked, not Windows recovery verified.
+
+## Standalone flagship extension — symbolic edit powers
+
+[Proof and exact singular witness](../recoverability-symbolic-edit-20261222/README.md): extend hypersurface bounds to radical ideals using Zariski–Nagata; exact ordinary powers for finite loci at minimal evaluation length; singular three-axis example with radius-one arc order falling from 4 to 3 under extra redundancy. This is the direct mathematical flagship extension, distinct from auxiliary WinRust case study.

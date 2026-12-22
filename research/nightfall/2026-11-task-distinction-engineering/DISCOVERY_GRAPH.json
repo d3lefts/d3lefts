@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-22_v1.3",
+  "version": "2026-12-22_v1.4",
   "owner": "Devin J. Wright / NIGHTFALL",
   "research_status": "portfolio synthesis; no world-original general law certified",
   "claims": [
@@ -735,7 +735,7 @@
       "status": "analytic_elementary_verified_finite",
       "source": "research/nightfall/external-methods/winrust-20261222/FLAGSHIP_EXTENSION.md",
       "certificate": "Elementary proof and independent exhaustive decoder consistency, fiber capacity and 64 graph realization cases.",
-      "limit": "Classical zero-error coding characterization (Witsenhausen); lifecycle specialization only, no priority or independent human proof certification; arbitrary graph realization is abstract."
+      "limit": "Classical zero-error coding characterization (Witsenhausen); lifecycle specialization only, no priority or independent human proof certification; arbitrary graph realization is abstract. Separate engineering case study, not the flagship's primary mathematical extension."
     },
     {
       "id": "lifecycle_first_write",
@@ -745,6 +745,33 @@
       "source": "research/nightfall/external-methods/winrust-20261222/FLAGSHIP_EXTENSION.md",
       "certificate": "Fiber argument and 19,683 histories; overlapping write negative control.",
       "limit": "Known write set, successful restore and unchanged untouched coordinates; not proof of OS safety or raw journal byte optimality."
+    },
+    {
+      "id": "recoverability_symbolic_edit",
+      "domain": "algebraic_recoverability",
+      "claim": "For real radical failure ideal I, restricted edit ideal J_r is contained in symbolic I^(r); if P>=rp then I^r subset J_r; equality when symbolic and ordinary powers coincide.",
+      "status": "author_analytic_candidate",
+      "source": "research/nightfall/recoverability-symbolic-edit-20261222/README.md",
+      "certificate": "Analytical proof via Taylor derivatives and disjoint interpolation; Zariski–Nagata theorem explicitly attributed.",
+      "limit": "Independent proof review and priority pending; symbolic and ordinary powers can differ at singularities."
+    },
+    {
+      "id": "recoverability_finite_locus",
+      "domain": "algebraic_recoverability",
+      "claim": "For finite real failure loci the optimal evaluation length P=p+m-1 gives J_r=I^r for all 1<=r<=m.",
+      "status": "author_analytic_candidate",
+      "source": "research/nightfall/recoverability-symbolic-edit-20261222/README.md",
+      "certificate": "Squarefree interpolation basis and localization proof; 2169 exact basis-pair checks.",
+      "limit": "Finite point set; no claim for arbitrary positive-dimensional singular loci or priority clearance."
+    },
+    {
+      "id": "recoverability_singular_redundancy",
+      "domain": "algebraic_recoverability",
+      "claim": "Three coordinate axes with diagonal arc have alpha=2, radius-one order 4 at P=4 and 3 at P>=5; singular symbolic-power effect.",
+      "status": "analytic_elementary_verified_finite",
+      "source": "research/nightfall/recoverability-symbolic-edit-20261222/README.md",
+      "certificate": "27 direct plane substitutions; exact 20x20 constraint minor determinant 27993600; explicit quartic/cubic witnesses.",
+      "limit": "Specific evaluation nodes 0,...,P-1 and specific arc; no general singular classification, novelty or Lean receipt."
     }
   ],
   "transfers": [
@@ -1180,6 +1207,27 @@
       "to": "change_stable_safety_transversal",
       "operator": "dependency-aware restore",
       "test": "Separate evidence coverage from actual successful reversal.",
+      "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "recoverability_dec22",
+      "to": "recoverability_symbolic_edit",
+      "operator": "symbolic power obstruction",
+      "test": "Compare exact edit ideals with differential powers, extending hypersurface argument.",
+      "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "recoverability_symbolic_edit",
+      "to": "recoverability_finite_locus",
+      "operator": "finite interpolation basis",
+      "test": "Use distinct evaluation products and local separation.",
+      "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "recoverability_symbolic_edit",
+      "to": "recoverability_singular_redundancy",
+      "operator": "redundancy transition",
+      "test": "Verify exact cubic witness, determinant obstruction, compare ordinary and symbolic powers.",
       "relation": "case_study_not_logical_implication"
     }
   ],
