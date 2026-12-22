@@ -1,0 +1,1 @@
+{"boundary_cases": 6, "cut_cases": 228, "derivative_cases": 768, "four_term_negative_control": true, "lattice_cases": 1680, "primitive_triples": 1594, "scope": "finite checks only", "stronger_rank_bound_cases": 2205}

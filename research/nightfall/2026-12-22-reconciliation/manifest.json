@@ -304,8 +304,8 @@
   "unresolved": [
     {
       "source": "Arithmetic Tensor Geometry I & II",
-      "status": "both primary pages inaccessible on Dec 21 and Dec 22, exact content and license not established",
-      "next": "obtain originals; validate extension against source"
+      "status": "All 4 originals recovered and byte-hashed; 320 lexical result records; rights, full logical proof audit and downstream Witt-jet validation remain open.",
+      "next": "Review imported compression/master inequality and exceptional-prime interface; no originals in public Git."
     },
     {
       "source": "Library archive and manuscript versions",
@@ -350,6 +350,14 @@
       "index": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/manifest.json",
       "note_directories": 223,
       "scope": "Recursive source inventory, documentation and selected exact finite checks; not full proof replay."
+    },
+    {
+      "source": "Arithmetic Tensor Geometry I & II",
+      "index": "research/nightfall/external-methods/arithmetic-tensor-geometry-20261222/README.md",
+      "source_files": 4,
+      "pdf_pages": 781,
+      "theorem_environment_records": 320,
+      "scope": "Full byte recovery, lexical dependency inventory, selected proof inspection and independent finite tests; full proof review pending."
     }
   ]
 }

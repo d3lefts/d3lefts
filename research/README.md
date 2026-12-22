@@ -6,6 +6,7 @@ Start with the [paper shelf](../papers/README.md) for the research corpus and th
 | --- | --- |
 | [Current flagship corpus](../papers/flagship-corpus.json) | Canonical roster and primary source anchors |
 | [Research unification](nightfall/FLAGSHIP_UNIFICATION_20261202.md) | Shared mechanisms and developing synthesis |
+| [Arithmetic Tensor Geometry — recovered intake](nightfall/external-methods/arithmetic-tensor-geometry-20261222/README.md) | Four hashed originals, theorem dependencies, exact checks and conditional transfer audit |
 | [Anthropic crypto-notes — complete source intake](nightfall/external-ingestions/2026-12-22_ANTHROPIC_CRYPTO_NOTES.md) | 223 pinned note directories, formal-scope triage, independent finite tests and mathematical transfers |
 | [December 1–22 completeness reconciliation](nightfall/2026-12-22-reconciliation/README.md) | Source/status inventory, manuscripts, external intakes, public submissions, formal receipts, graph and unresolved evidence |
 | [December 15–16 discovery reconciliation](nightfall/LATEST_FINDINGS_20261216.md) | Current optimization submissions, pinned replay evidence, arithmetic and manuscript gates, workflow corrections and transfer graph |

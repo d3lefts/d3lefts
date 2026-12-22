@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-22_v1.1",
+  "version": "2026-12-22_v1.2",
   "owner": "Devin J. Wright / NIGHTFALL",
   "research_status": "portfolio synthesis; no world-original general law certified",
   "claims": [
@@ -460,15 +460,15 @@
     {
       "id": "external_atg_dec21",
       "domain": "december_2026_reconciliation",
-      "claim": "Two requested Arithmetic Tensor Geometry pages remain inaccessible; proposed extension is unverified.",
-      "status": "external_source_inaccessible",
-      "source": "research/nightfall/external-ingestions/2026-12-21_ARITHMETIC_TENSOR_GEOMETRY.md",
-      "certificate": "Prior intake archive metadata and repeat unsuccessful web retrieval.",
-      "limit": "External content, terms and license unknown; no inferred theorem.",
-      "representation": "filtered tensor framework (candidate only)",
-      "mechanism": "rank/slope comparison",
-      "operator": "recover primary source before testing",
-      "next_test": "Obtain originals, then map precise hypothesis and exact valuation checks.",
+      "claim": "Both Arithmetic Tensor Geometry volumes recovered as PDF and TeX from owner-supplied Drive; principal source claims indexed.",
+      "status": "external_source_reported_not_replayed",
+      "source": "research/nightfall/external-methods/arithmetic-tensor-geometry-20261222/README.md",
+      "certificate": "Four original SHA-256 hashes, 320 lexical theorem records, 781 text-bearing PDF pages; selective proof inspection.",
+      "limit": "Dec 21 original pages inaccessible; source copies now recovered; rights unknown, no full proof or TeX build replay.",
+      "representation": "tensor restriction and arithmetic comparison",
+      "mechanism": "cut-rank / modular spectral cost",
+      "operator": "source recovery and exact rank stress tests",
+      "next_test": "Specialist review of compression and Beal exceptional-prime interface",
       "operational_status": "reconciled_source_or_report_not_promoted"
     },
     {
@@ -666,6 +666,58 @@
       "operator": "source-qualified theorem and certificate transfer",
       "next_test": "Check exact model and named assumptions before adopting certificates.",
       "operational_status": "ingested_selected_finite_checks_only"
+    },
+    {
+      "id": "external_atg_cut_rank",
+      "domain": "arithmetic_tensor_geometry",
+      "claim": "Hypergraph cut rank product and two-error rank obstruction; finite direct replay.",
+      "status": "external_source_reported_not_replayed",
+      "source": "research/nightfall/external-methods/arithmetic-tensor-geometry-20261222/README.md",
+      "certificate": "Exact finite checker: 228 cuts and 2205 stronger sufficient rank tests.",
+      "limit": "Full relative Frobenius theorem not independently proved; no decoder guarantee.",
+      "representation": "flattening rank",
+      "mechanism": "cut crossing and denominator cost",
+      "operator": "precision and dependency audit",
+      "next_test": "See source-qualified intake and exact checker"
+    },
+    {
+      "id": "external_atg_plane",
+      "domain": "arithmetic_tensor_geometry",
+      "claim": "Modular plane existence and planar hypergraph two-error bound reported in volumes I–II.",
+      "status": "external_source_reported_not_replayed",
+      "source": "research/nightfall/external-methods/arithmetic-tensor-geometry-20261222/README.md",
+      "certificate": "Direct TeX dependencies and pinned upstream bibliography; no proof replay.",
+      "limit": "Compression, controller and boundary comparison remain specialist proof gates.",
+      "representation": "spectral cost",
+      "mechanism": "square exclusion versus rank loss",
+      "operator": "precision and dependency audit",
+      "next_test": "See source-qualified intake and exact checker"
+    },
+    {
+      "id": "atg_lattice_precision",
+      "domain": "arithmetic_tensor_geometry",
+      "claim": "Entrywise small error on dyadic grid vanishes for b<q; rank is at least mod-2 target rank. Rank collapse at b=q.",
+      "status": "analytic_elementary_verified_finite",
+      "source": "research/nightfall/external-methods/arithmetic-tensor-geometry-20261222/README.md",
+      "certificate": "Elementary integer-lattice argument; 1680 cases, six rank collapse witnesses.",
+      "limit": "Not a general Frobenius, decoder, or novel priority claim; sharp boundary already in source examples.",
+      "representation": "integer matrices",
+      "mechanism": "precision separation",
+      "operator": "precision and dependency audit",
+      "next_test": "See source-qualified intake and exact checker"
+    },
+    {
+      "id": "atg_efsc_three_term",
+      "domain": "arithmetic_tensor_geometry",
+      "claim": "Conditional rational three-term power-sum capture with n>=200(1+bit_length(P)) under specified source jet and height inequalities.",
+      "status": "author_analytic_candidate",
+      "source": "research/nightfall/external-methods/arithmetic-tensor-geometry-20261222/README.md",
+      "certificate": "Recovered Dec 21 ZIP; exact slack, 768 degree/derivative tests and 1594 primitive triples.",
+      "limit": "Witt polynomial rule, local test uniformity and upstream comparisons need independent audit; no general K or arity extension.",
+      "representation": "primitive rational triple",
+      "mechanism": "finite exceptional-prime budget",
+      "operator": "precision and dependency audit",
+      "next_test": "See source-qualified intake and exact checker"
     }
   ],
   "transfers": [
@@ -933,7 +985,7 @@
       "to": "arithmetic_spectral_dec",
       "operator": "filtered_rank_capacity",
       "relation": "hypothesis_not_logical_implication",
-      "test": "Recover pages; reject any assumed attribution."
+      "test": "Source recovered, compare exact filtered valuation conditions; no logical implication."
     },
     {
       "from": "external_qr_dec20",
@@ -1039,6 +1091,41 @@
       "operator": "Traceable definition-to-specification-to-implementation refinement.",
       "relation": "case_study_not_logical_implication",
       "test": "Check exact model and named assumptions before adopting certificates."
+    },
+    {
+      "from": "external_atg_cut_rank",
+      "to": "atg_lattice_precision",
+      "operator": "exact lattice precision",
+      "test": "Compare entrywise threshold b<q against b=q source obstruction.",
+      "relation": "hypothesis_not_logical_implication"
+    },
+    {
+      "from": "atg_lattice_precision",
+      "to": "recoverability_dec22",
+      "operator": "rank survival under two-channel noise",
+      "test": "Map integer observation to exact rank; equal rank does not identify trace norm or decoder.",
+      "relation": "hypothesis_not_logical_implication"
+    },
+    {
+      "from": "external_atg_plane",
+      "to": "recoverability_dec22",
+      "operator": "spectral cost obstruction",
+      "test": "Prove observation/decoder interface maps monotonically into tensor preorder.",
+      "relation": "hypothesis_not_logical_implication"
+    },
+    {
+      "from": "atg_efsc_three_term",
+      "to": "efsc_dec20",
+      "operator": "exceptional-prime budget",
+      "test": "Audit imported Witt rule and gain, then per collision equation Q-only capture.",
+      "relation": "hypothesis_not_logical_implication"
+    },
+    {
+      "from": "external_atg_plane",
+      "to": "atg_efsc_three_term",
+      "operator": "conditional arithmetic dependency",
+      "test": "Trace through adelic and Beal height inequalities; no automatic theorem import.",
+      "relation": "hypothesis_not_logical_implication"
     }
   ],
   "novelty_gates": [

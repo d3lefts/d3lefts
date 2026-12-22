@@ -43,3 +43,7 @@ This is a research-custody abstract, not a publication or a new proof. Devin J. 
 ## Outstanding evidence
 
 Full original manuscript and archive byte custody, nested member/rights inspection, exact revision-to-receipt mapping, specialist proof review and novelty assessment remain separate tasks. No private holder identifiers, raw unpublished source bundles, unknown-origin payloads, private correspondence or nonresearch files are reproduced here. Existing public sources and receipts remain authoritative.
+
+## Supplemental recovery — Arithmetic Tensor Geometry
+
+[Four-file recovered intake](../external-methods/arithmetic-tensor-geometry-20261222/README.md): both volumes and original TeX hashed, 320 environments indexed; exact cut-rank, lattice and prior EFSC arithmetic tests. Modularity and downstream Witt-jet arguments remain source-reported/conditional. No private originals redistributed.
