@@ -358,6 +358,12 @@
       "pdf_pages": 781,
       "theorem_environment_records": 320,
       "scope": "Full byte recovery, lexical dependency inventory, selected proof inspection and independent finite tests; full proof review pending."
+    },
+    {
+      "source": "HuhDept/WinRust",
+      "commit": "4ea82b718719a884e2545eb29418ab32b86a1f1e",
+      "index": "research/nightfall/external-methods/winrust-20261222/manifest.json",
+      "scope": "970-blob source inventory, 62 targeted reads, signature and model tests, source-qualified lifecycle theory; no Windows runtime."
     }
   ]
 }

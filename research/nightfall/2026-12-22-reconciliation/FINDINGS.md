@@ -47,3 +47,7 @@ Full original manuscript and archive byte custody, nested member/rights inspecti
 ## Supplemental recovery — Arithmetic Tensor Geometry
 
 [Four-file recovered intake](../external-methods/arithmetic-tensor-geometry-20261222/README.md): both volumes and original TeX hashed, 320 environments indexed; exact cut-rank, lattice and prior EFSC arithmetic tests. Modularity and downstream Witt-jet arguments remain source-reported/conditional. No private originals redistributed.
+
+## Supplemental lifecycle recovery extension
+
+[WinRust source audit](../external-methods/winrust-20261222/README.md) and [shared rollback metadata theorem](../external-methods/winrust-20261222/FLAGSHIP_EXTENSION.md): exact characteristic-graph certificate cost, unbounded shared-vs-individual gap, and fixed-coordinate first-write storage. Classical coding prior art attributed; abstract model and source signature checked, not Windows recovery verified.

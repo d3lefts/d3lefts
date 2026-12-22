@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-22_v1.2",
+  "version": "2026-12-22_v1.3",
   "owner": "Devin J. Wright / NIGHTFALL",
   "research_status": "portfolio synthesis; no world-original general law certified",
   "claims": [
@@ -718,6 +718,33 @@
       "mechanism": "finite exceptional-prime budget",
       "operator": "precision and dependency audit",
       "next_test": "See source-qualified intake and exact checker"
+    },
+    {
+      "id": "external_winrust_lifecycle",
+      "domain": "lifecycle_assurance",
+      "claim": "WinRust uses resumable journal snapshots, first-write restoration journals and signed release manifests; rollback is scoped, not universal.",
+      "status": "external_source_reported_not_replayed",
+      "source": "research/nightfall/external-methods/winrust-20261222/README.md",
+      "certificate": "Pinned 970-blob tree, 62 retrieved source/docs, independent verification of signed mod list and two payload hashes; separate portable model receipts.",
+      "limit": "No privileged installer or Windows runtime, no performance reproduction or full Rust/security audit; purge explicitly irreversible."
+    },
+    {
+      "id": "lifecycle_shared_metadata",
+      "domain": "lifecycle_assurance",
+      "claim": "Finite request-independent recovery metadata alphabet equals chromatic number of union observation-target conflict graph; all individual requests can need one bit while shared certificate needs ceil(log2 n).",
+      "status": "analytic_elementary_verified_finite",
+      "source": "research/nightfall/external-methods/winrust-20261222/FLAGSHIP_EXTENSION.md",
+      "certificate": "Elementary proof and independent exhaustive decoder consistency, fiber capacity and 64 graph realization cases.",
+      "limit": "Classical zero-error coding characterization (Witsenhausen); lifecycle specialization only, no priority or independent human proof certification; arbitrary graph realization is abstract."
+    },
+    {
+      "id": "lifecycle_first_write",
+      "domain": "lifecycle_assurance",
+      "claim": "For a fixed write set and constant overwrites on finite product state, first-write original value journal achieves maximum-fiber metadata capacity; overlapping selective undo can fail.",
+      "status": "analytic_elementary_verified_finite",
+      "source": "research/nightfall/external-methods/winrust-20261222/FLAGSHIP_EXTENSION.md",
+      "certificate": "Fiber argument and 19,683 histories; overlapping write negative control.",
+      "limit": "Known write set, successful restore and unchanged untouched coordinates; not proof of OS safety or raw journal byte optimality."
     }
   ],
   "transfers": [
@@ -1126,6 +1153,34 @@
       "operator": "conditional arithmetic dependency",
       "test": "Trace through adelic and Beal height inequalities; no automatic theorem import.",
       "relation": "hypothesis_not_logical_implication"
+    },
+    {
+      "from": "external_winrust_lifecycle",
+      "to": "lifecycle_first_write",
+      "operator": "first-write old-state representation",
+      "test": "Check abstract product overwrites and overlap negative control.",
+      "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "lifecycle_first_write",
+      "to": "lifecycle_shared_metadata",
+      "operator": "shared certificate vs per-request journal",
+      "test": "Construct conflict union, measure chromatic capacity.",
+      "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "lifecycle_shared_metadata",
+      "to": "recoverability_dec22",
+      "operator": "recoverability under request uncertainty",
+      "test": "Classify finite admissible failure observations; no quantum implication.",
+      "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "lifecycle_first_write",
+      "to": "change_stable_safety_transversal",
+      "operator": "dependency-aware restore",
+      "test": "Separate evidence coverage from actual successful reversal.",
+      "relation": "case_study_not_logical_implication"
     }
   ],
   "novelty_gates": [
