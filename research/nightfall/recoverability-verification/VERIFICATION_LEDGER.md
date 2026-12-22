@@ -15,6 +15,7 @@ the latest revision.
 | `c1ef2b62c6134414b1718f42578d741c1a66741a` | 51129547229; 51129826143 | 130 core audits including exact product/split regions; independent cached full CI replay of this exact commit and general arithmetic extraction |
 | `f7cc57a882b61e59581ae2ead52bb562cd62489d` | 51131813054 | 146 core audits plus complete EFSC replay and real-embedded signed arithmetic extraction |
 | `a95e355285ac6eb6655621c585468ae71a3328f3` | 51132870240 | 153 core audits, 800 Lean reconstruction certificate checks and full EFSC replay |
+| `2af1107f1aa897d2018b8e928890120e94089715` | 51135299838 | 176 core audits, 800 kernel certificate checks and all catalogue controls (core-only) |
 
 In each listed core run, the negative-control proof was rejected. Only
 the standard logical axioms `propext`, `Classical.choice`, `Quot.sound`
@@ -26,7 +27,8 @@ were permitted.
 |---|---|---|
 | 1, 9–13 | General EFSC parameter extraction (pinned prior arithmetic proof); real-embedded signed root transport; rational witness on every feasible support; finite sign/direction decision; finite kernel certificate soundness/completeness; certified enumeration of all signed labels and all supports; three-valued checked decision; explicit univariate grid/noninjectivity example and higher-dimensional torus obstruction | Concrete executable number-field representation and automatic end-to-end preprocessing; verify latest checked arithmetic endpoint via current full CI |
 | 3–5 | Hyperbola nonclosed locus; interpolation and algebraic edit lifts; retention and Singleton bound; two-chain separation | Real radical implementation; physical encoder realizing both chains |
-| 6–8, 44–51 | Comparability/order transport; exact polynomial threshold scan, nonconstant-output lower bound and affine parabola obstruction; finite evaluation restrictions | General affine-query local cohomology bounds, Ferrers composition, analytic monodromy and physical simultaneous attainment |
+| 44 (static width) | Exact finite noncoverage, component refinement, accepting-leaf label, matching rank lower/upper bounds on width and exact padded-clause width characterization | Local cohomological dimension and adaptive lower bound |
+| 6–8, 45–51 | Comparability/order transport; exact polynomial threshold scan, nonconstant-output lower bound and affine parabola obstruction; finite evaluation restrictions | General affine-query local cohomology bounds, Ferrers composition, analytic monodromy and physical simultaneous attainment |
 | 17–19 | Cross and discarded matrices; diagonal trace duality; normalized unit Gram rows, connectivity reduction, exact coherence disc parametrization and disc-or-point fiber | Arbitrary CPTP decoder optimality; reduction of arbitrary competing density matrices via positivity, code checks and Pauli/Walsh reconstruction |
 | 27, 29, 35–36 | Sorted products exactly characterize the normalized log-concave numerical profiles; sharp powered pair region; optimal budget suffix; exact independent and singleton/pair numerical triple regions | Tensor trace-norm factorization and proof of local support optima |
 | 32, 37 | Full complex sign-table existence lemmas including endpoints, strict coupled numerical witness, above-split boundary argument without a subsequence | Physical mixed conditional norm bound, optimality over all site allocations |

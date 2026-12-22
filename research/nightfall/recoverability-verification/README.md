@@ -66,3 +66,11 @@ It also proves the full numerical extremum of Corollary 34 by Young's
 inequality rather than differentiating; the maximum and its limit of
 one half are verified. The physical attainment assumptions remain
 separate from these numerical statements.
+
+The ninth core revision closes the static width component of Theorem 44
+for nonempty irredundant affine arrangements over infinite fields.
+Finite noncoverage gives the component-refinement and accepting-leaf
+lemmas; rank-nullity and range coordinates give the matching lower and
+upper bounds. Zero padding makes the width-m model exact, and the lower
+bound allows any finite number of competing clauses. The general local
+cohomology lower bound on adaptive charge is still not formalized.

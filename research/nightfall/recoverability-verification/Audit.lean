@@ -177,3 +177,12 @@ open Nightfall.Recoverability
 #print axioms Nightfall.Recoverability.uniObs_not_injective
 #print axioms Nightfall.Recoverability.fidelity_gap_maximum
 #print axioms Nightfall.Recoverability.fidelity_gap_limit
+#print axioms Nightfall.Recoverability.finite_affine_noncoverage
+#print axioms Nightfall.Recoverability.affine_finite_clause_cover
+#print axioms Nightfall.Recoverability.affine_accepting_leaf_label
+#print axioms Nightfall.Recoverability.affine_equality_fiber_closed
+#print axioms Nightfall.Recoverability.affine_component_recovered
+#print axioms Nightfall.Recoverability.affine_clause_rank_lower
+#print axioms Nightfall.Recoverability.affine_arrangement_width_lower
+#print axioms Nightfall.Recoverability.affine_clause_rank_upper
+#print axioms Nightfall.Recoverability.affine_arrangement_width_iff
