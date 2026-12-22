@@ -369,6 +369,11 @@
       "source": "NIGHTFALL flagship symbolic edit-power extension",
       "index": "research/nightfall/recoverability-symbolic-edit-20261222/README.md",
       "scope": "Standalone mathematical extension; symbolic upper bound, finite-locus exact theorem, singular redundancy order transition, exact checker; no proof promotion."
+    },
+    {
+      "source": "NIGHTFALL Structural Transition Theory",
+      "index": "research/nightfall/structural-transition-theory-20261222/README.md",
+      "scope": "Standalone author-side universal symbolic saturation, effective Taylor elimination, exact five-node cutoff for three axes, arithmetic valuation and conditional quantum transfer; separate finite checker and hashes; no Lean or novelty promotion."
     }
   ]
 }

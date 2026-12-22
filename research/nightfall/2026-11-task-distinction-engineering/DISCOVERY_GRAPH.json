@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-22_v1.4",
+  "version": "2026-12-22_v1.5",
   "owner": "Devin J. Wright / NIGHTFALL",
   "research_status": "portfolio synthesis; no world-original general law certified",
   "claims": [
@@ -772,6 +772,69 @@
       "source": "research/nightfall/recoverability-symbolic-edit-20261222/README.md",
       "certificate": "27 direct plane substitutions; exact 20x20 constraint minor determinant 27993600; explicit quartic/cubic witnesses.",
       "limit": "Specific evaluation nodes 0,...,P-1 and specific arc; no general singular classification, novelty or Lean receipt."
+    },
+    {
+      "id": "st_symbolic_saturation",
+      "domain": "structural_transition_theory",
+      "claim": "For fixed edit radius r, J_(r,P) stabilizes at I^(r) with degree-preserving lifts at P>=p deg(h); all generators lift by P>=pD.",
+      "status": "author_analytic_candidate",
+      "source": "research/nightfall/structural-transition-theory-20261222/README.md",
+      "certificate": "Theorem 1 proof by homogenization and disjoint interpolation blocks; check_exact.py matches exact monomial and finite-difference polarization and all symbolic corrupt-block cases.",
+      "limit": "Characteristic zero, real vanishing ideal, disjoint invertible blocks; author-side proof not nonauthor-reviewed, no priority clearance or kernel replay.",
+      "dependencies": [
+        "recoverability_symbolic_edit"
+      ]
+    },
+    {
+      "id": "st_effective_cutoff",
+      "domain": "structural_transition_theory",
+      "claim": "Truncated Taylor elimination computes I^(r) and a finite saturation bound; coordinate-subspace limits are described by symbolic exponent inequalities.",
+      "status": "author_analytic_candidate",
+      "source": "research/nightfall/structural-transition-theory-20261222/README.md",
+      "certificate": "Theorem 2, Groebner elimination at three axes and 14944 exact finite monomial cases.",
+      "limit": "Computable exact coefficient model; no complexity bound, monomial descriptions classical; independent proof review open.",
+      "dependencies": [
+        "st_symbolic_saturation"
+      ]
+    },
+    {
+      "id": "st_three_axes_cutoff",
+      "domain": "structural_transition_theory",
+      "claim": "For nodes 0,1,... and three axes at r=2, exact symbolic saturation first occurs at P=5.",
+      "status": "analytic_elementary_verified_finite",
+      "source": "research/nightfall/structural-transition-theory-20261222/README.md",
+      "certificate": "Exact rational matrices, P=4 cubic rank 20; four stored polynomial witnesses at P=5 verified by plane and restriction substitutions.",
+      "limit": "Specified node sequence; arbitrary-node sharp cutoff and independent human review open.",
+      "dependencies": [
+        "st_symbolic_saturation",
+        "recoverability_singular_redundancy"
+      ]
+    },
+    {
+      "id": "st_arithmetic_precision",
+      "domain": "arithmetic_transfer",
+      "claim": "For integral polarization and disjoint block inverses, valuation of certificate is at least sum of r smallest block deviation valuations.",
+      "status": "author_analytic_candidate",
+      "source": "research/nightfall/structural-transition-theory-20261222/README.md",
+      "certificate": "Multilinear expansion theorem; 154 exact prime-19 tests, 114 equalities.",
+      "limit": "DVR integrality, d! unit, low-order jets vanish exactly; no ATG Witt-jet theorem, mixed characteristic symbolic-power assertion or decoder.",
+      "dependencies": [
+        "st_symbolic_saturation"
+      ]
+    },
+    {
+      "id": "st_quantum_transition",
+      "domain": "quantum_transfer",
+      "claim": "Under frozen phase-family realization hypotheses, fixed finite deficit visibility orders stabilize at symbolic arc orders after enough evaluation nodes.",
+      "status": "author_analytic_candidate",
+      "source": "research/nightfall/structural-transition-theory-20261222/README.md",
+      "certificate": "Conditional deduction from source Theorems 6.1 and 7.1 and Theorem 1; three-axis exact comparison.",
+      "limit": "No new phase encoder proof or quantum capacity/decoder theorem; independent review open.",
+      "dependencies": [
+        "st_symbolic_saturation",
+        "recoverability_dec22",
+        "st_three_axes_cutoff"
+      ]
     }
   ],
   "transfers": [
@@ -1229,6 +1292,48 @@
       "operator": "redundancy transition",
       "test": "Verify exact cubic witness, determinant obstruction, compare ordinary and symbolic powers.",
       "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "recoverability_symbolic_edit",
+      "to": "st_symbolic_saturation",
+      "operator": "disjoint block polarization",
+      "test": "Verify exact diagonal identity and order-r cancellation; no need for ordinary powers to equal symbolic powers.",
+      "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "st_symbolic_saturation",
+      "to": "st_effective_cutoff",
+      "operator": "truncated Taylor elimination",
+      "test": "Compute generators and degree cutoff; reproduce monomial inequalities.",
+      "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "st_symbolic_saturation",
+      "to": "st_three_axes_cutoff",
+      "operator": "full restriction image",
+      "test": "Verify P=4 rank obstruction and P=5 complete ideal generator lifts.",
+      "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "st_symbolic_saturation",
+      "to": "st_arithmetic_precision",
+      "operator": "weighted valuation",
+      "test": "Check exact 19-adic precision bound and equality cases.",
+      "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "atg_lattice_precision",
+      "to": "st_arithmetic_precision",
+      "operator": "local precision comparison",
+      "test": "Compare unit denominators and local valuation hypotheses; no direct theorem implication.",
+      "relation": "hypothesis_not_logical_implication"
+    },
+    {
+      "from": "st_symbolic_saturation",
+      "to": "st_quantum_transition",
+      "operator": "symbolic arc-order transfer",
+      "test": "Use frozen source phase encoder only under its explicit hypotheses.",
+      "relation": "conditional_source_reuse"
     }
   ],
   "novelty_gates": [

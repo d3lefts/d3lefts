@@ -55,3 +55,7 @@ Full original manuscript and archive byte custody, nested member/rights inspecti
 ## Standalone flagship extension — symbolic edit powers
 
 [Proof and exact singular witness](../recoverability-symbolic-edit-20261222/README.md): extend hypersurface bounds to radical ideals using Zariski–Nagata; exact ordinary powers for finite loci at minimal evaluation length; singular three-axis example with radius-one arc order falling from 4 to 3 under extra redundancy. This is the direct mathematical flagship extension, distinct from auxiliary WinRust case study.
+
+## Structural Transition Theory — symbolic saturation (standalone checkpoint)
+
+See [proofs and exact replay](../structural-transition-theory-20261222/README.md). At fixed radius the limiting edit ideal is the symbolic power: polarization of degree-d elements compiles degree-preserving lifts from d disjoint interpolation blocks. Truncated Taylor elimination yields a finite effective cutoff. For three axes and consecutive nodes at radius one, the entire second symbolic ideal first appears at five nodes (four-node cubic obstruction; four explicit polynomial lifts). Arithmetic valuation transfer is conditional on local integrality; quantum transfer invokes the frozen phase realization theorem only under its hypotheses. Classical polarization, symbolic powers and monomial algebra credited. Author-side analytical proof + exact finite checks, no independent human/Lean/priority clearance. Frozen manuscript unchanged.
