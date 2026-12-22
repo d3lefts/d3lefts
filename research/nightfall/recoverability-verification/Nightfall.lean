@@ -16,3 +16,4 @@ import Nightfall.SymbolicRows
 import Nightfall.Endpoint
 import Nightfall.SignalTransfer
 import Nightfall.Hyperbola
+import Nightfall.Admissibility

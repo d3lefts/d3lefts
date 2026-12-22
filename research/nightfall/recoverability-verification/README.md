@@ -5,3 +5,12 @@ a new arithmetic integration attempt. It does not claim formalization of the
 entire manuscript or independent human review. No manuscript or private
 research notes are included. CI success of the core and the arithmetic
 endpoint are reported separately.
+
+The second core revision adds the signed Laurent admissibility layer:
+real-to-rational non-diagonal witness transfer including zero support,
+integer kernel spanning lists, and a finite Boolean direction test whose
+completeness follows from the supplied rational span certificate. The
+computed row-reduction basis certificate is still a distinct implementation
+obligation. A commit marked [core-only] audits the expanded core without
+starting a duplicate external arithmetic build; the original full run
+continues independently on its immutable earlier commit.

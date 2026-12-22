@@ -31,3 +31,6 @@ cat negative.log
 grep -F '⊢ False' negative.log
 echo 'PASS: negative control rejected'
 python3 check_admissibility.py
+
+lake env lean DirectionExamples.lean
+echo "PASS: three executable Lean direction controls"

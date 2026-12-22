@@ -55,24 +55,27 @@ jobs:
           cd "$SRC"
           bash audit_ci.sh 2>&1 | tee core-ci.log
       - name: Restore pinned external arithmetic oleans
+        if: ${{ !contains(github.event.head_commit.message, '[core-only]') }}
         uses: actions/cache/restore@v4
         id: arithmetic-cache
         with:
           path: ${{ runner.temp }}/abc-lean/.lake/build
           key: abc-lean-6b1a33c-lean436-arithmetic-v1
       - name: Build pinned external arithmetic dependency closure
+        if: ${{ !contains(github.event.head_commit.message, '[core-only]') }}
         run: |
           set -euxo pipefail
           cd "$RUNNER_TEMP/abc-lean"
           lake build New.Corollaries.PowerSum.LowerBound New.WittVanishing.Range Lib.Height.Combination
       - name: Save arithmetic cache
-        if: steps.arithmetic-cache.outputs.cache-hit != 'true'
+        if: ${{ !contains(github.event.head_commit.message, '[core-only]') && steps.arithmetic-cache.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/abc-lean/.lake/build
           key: abc-lean-6b1a33c-lean436-arithmetic-v1
         continue-on-error: true
       - name: Replay EFSC and check new arithmetic endpoint
+        if: ${{ !contains(github.event.head_commit.message, '[core-only]') }}
         run: |
           set -o pipefail
           bash "$SRC/audit_arithmetic.sh" "$RUNNER_TEMP/abc-lean" "$EFSC" 2>&1 | tee arithmetic-ci.log
