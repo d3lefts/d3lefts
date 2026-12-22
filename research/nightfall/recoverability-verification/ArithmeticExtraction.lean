@@ -1,6 +1,6 @@
 import FrozenFlagship
 import Nightfall.SymbolicRows
-import Nightfall.SignedCatalogue
+import Nightfall.VerifiedCatalogue
 import Mathlib.Data.Nat.GCD.Basic
 
 open scoped BigOperators NumberField
@@ -129,7 +129,29 @@ theorem efsc_parameter_extraction_real
     (parameterBad_rational_catalogue emb P (rootTable K) e
       (signedRootEquiv_value emb q hq hneg (rootTable K) mem_rootTable) z)
 
+/-- End-to-end verified Boolean endpoint for persistent noninjectivity
+    of a polynomial family over a real-embedded number field. Invalid
+    certificate data return none; both accepted Boolean outcomes are exact. -/
+theorem efsc_parameter_extraction_checked
+    (emb : K →+* ℝ)
+    (pb : PowerBasis ℚ K) (c : Fin pb.dim → ℤ)
+    (hc : pb.gen ^ pb.dim + ∑ i : Fin pb.dim, (c i : K) * pb.gen ^ i.val = 0)
+    (P : J → MvPolynomial D (MvPolynomial A K)) (z : A → K)
+    (data : (L : PhaseTemplate (collisionSlots P) signedRoots) → SupportKernelData (D := D) L)
+    (v : Bool)
+    (hv : verifiedCatalogue (fun (i : collisionSlots P) d => i.val d)
+      (fun j (i : collisionSlots P) => MvPolynomial.eval z ((collisionPolynomial P j).coeff i.val))
+      data = some v) :
+    v = true ↔
+    ∀ n : ℕ, 0 < n → ¬ Function.Injective
+      (fun x : D → K => fun j => MvPolynomial.eval
+        (fun d => x d ^ n) (specialize P z j)) := by
+  classical
+  exact (verifiedCatalogue_correct _ _ data v hv).trans
+    (efsc_parameter_extraction_real emb pb c hc P z).symm
+
 #print axioms efsc_parameter_extraction
 #print axioms efsc_parameter_extraction_real
+#print axioms efsc_parameter_extraction_checked
 
 end Nightfall.Recoverability

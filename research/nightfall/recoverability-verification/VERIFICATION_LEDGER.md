@@ -13,6 +13,7 @@ the latest revision.
 | `3afaa6c164261d359bed4528e18e32728b58508a` | 51127068515 | 113 core audits including signed Laurent real-to-rational witnesses |
 | `013f8dd92c05f5604ad9910052743410b26f3e77` | 51128151103 | 123 core audits including normalized two-half Gram reduction |
 | `c1ef2b62c6134414b1718f42578d741c1a66741a` | 51129547229; 51129826143 | 130 core audits including exact product/split regions; independent cached full CI replay of this exact commit and general arithmetic extraction |
+| `f7cc57a882b61e59581ae2ead52bb562cd62489d` | 51131813054 | 146 core audits plus complete EFSC replay and real-embedded signed arithmetic extraction |
 
 In each listed core run, the negative-control proof was rejected. Only
 the standard logical axioms `propext`, `Classical.choice`, `Quot.sound`
@@ -22,7 +23,7 @@ were permitted.
 
 | Manuscript result(s) | Exact Lean scope | Remaining obligation |
 |---|---|---|
-| 1, 9–13 | General EFSC parameter extraction (pinned prior arithmetic proof); real-embedded signed root transport; rational witness on every feasible support; finite sign/direction decision; finite kernel certificate soundness/completeness | End-to-end executable enumeration of all coefficient-dependent polynomial templates; exact statements of particular examples; verify latest signed arithmetic endpoint via current full CI |
+| 1, 9–13 | General EFSC parameter extraction (pinned prior arithmetic proof); real-embedded signed root transport; rational witness on every feasible support; finite sign/direction decision; finite kernel certificate soundness/completeness; certified enumeration of all signed labels and all supports; three-valued checked decision | Concrete executable number-field representation and automatic end-to-end preprocessing; exact statements of particular examples; verify latest checked arithmetic endpoint via current full CI |
 | 3–5 | Hyperbola nonclosed locus; interpolation and algebraic edit lifts; retention and Singleton bound; two-chain separation | Real radical implementation; physical encoder realizing both chains |
 | 6–8, 44–51 | Comparability/order transport; exact polynomial threshold scan, nonconstant-output lower bound and affine parabola obstruction; finite evaluation restrictions | General affine-query local cohomology bounds, Ferrers composition, analytic monodromy and physical simultaneous attainment |
 | 17–19 | Cross and discarded matrices; diagonal trace duality; normalized unit Gram rows, connectivity reduction, exact coherence disc parametrization and disc-or-point fiber | Arbitrary CPTP decoder optimality; reduction of arbitrary competing density matrices via positivity, code checks and Pauli/Walsh reconstruction |
@@ -43,6 +44,8 @@ were permitted.
 - `bash audit_arithmetic.sh "$ABC" "$EFSC"` checks both external dependency
   revisions and rebuilds the 45-module EFSC chain before the arithmetic
   extraction theorem audit.
+
+- `lake env lean CatalogueExamples.lean` tests accepted positive, accepted negative, and invalid certificate outcomes.
 
 A valid finite matrix certificate proves kernel coverage, not just that
 the listed vectors lie in the kernel. The untrusted RREF generator may

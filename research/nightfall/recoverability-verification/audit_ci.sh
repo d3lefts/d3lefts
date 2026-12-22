@@ -36,3 +36,6 @@ echo "PASS: 800 generated Lean reconstruction certificates and one negative cont
 
 lake env lean DirectionExamples.lean
 echo "PASS: three executable Lean direction controls"
+
+lake env lean CatalogueExamples.lean
+echo "PASS: three executable catalogue controls (yes/no/invalid)"

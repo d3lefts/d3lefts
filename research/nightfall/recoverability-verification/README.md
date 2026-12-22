@@ -49,3 +49,12 @@ list are kernel-checked. The exact Python RREF generator supplies C,D;
 CI evaluates the Lean Boolean certificate on all 800 generated systems
 and a deliberately incomplete list. This verifies emitted certificates,
 not a line-by-line formalization of the Python row-reduction code.
+
+The seventh core revision composes all support checks with finite signed
+label enumeration. A fully checked catalogue returns `some true` or
+`some false`, both semantically exact; invalid or incomplete matrix
+certificates return `none`. Existence of complete certificate data is
+proved for every instance. The arithmetic checked endpoint composes this
+result with EFSC for real-embedded number fields. The certificate-producing
+preprocessing and execution over a concrete effective representation of
+a general number field remain distinct from this correctness theorem.

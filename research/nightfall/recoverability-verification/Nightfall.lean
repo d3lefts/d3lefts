@@ -24,3 +24,4 @@ import Nightfall.ProductProfiles
 import Nightfall.CouplingTables
 import Nightfall.SignedCatalogue
 import Nightfall.KernelCertificate
+import Nightfall.VerifiedCatalogue
