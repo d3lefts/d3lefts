@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-22_v1.0",
+  "version": "2026-12-22_v1.1",
   "owner": "Devin J. Wright / NIGHTFALL",
   "research_status": "portfolio synthesis; no world-original general law certified",
   "claims": [
@@ -526,6 +526,146 @@
       "operator": "filtered comparison and discrete jet LP",
       "next_test": "Review actual source theorem and rank-capacity certificates.",
       "operational_status": "reconciled_source_or_report_not_promoted"
+    },
+    {
+      "id": "external_anthropic_aa_140",
+      "domain": "external_mathematics_and_assurance",
+      "claim": "Reported bounded Boolean-cube influence and T^5 quantum-query simulation.",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/README.md",
+      "certificate": "Pinned upstream note and formalization documentation; source-reported verification, not replayed. Selected independent finite checks have their own receipt.",
+      "limit": "Uniform Boolean input, acceptance estimation not search/time; no correlated-input result follows.",
+      "representation": "Weighted certificates, determinant distance-boundary counting and heavy-coordinate reads.",
+      "mechanism": "Weighted certificates, determinant distance-boundary counting and heavy-coordinate reads.",
+      "operator": "source-qualified theorem and certificate transfer",
+      "next_test": "Check exact product-space statement and compare Turturean and current NIGHTFALL receipts.",
+      "operational_status": "ingested_selected_finite_checks_only"
+    },
+    {
+      "id": "external_anthropic_fourier_208",
+      "domain": "external_mathematics_and_assurance",
+      "claim": "Reported noisy Walsh l1 bound for Boolean-valued degree d polynomials at retention 1/(11d²).",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/README.md",
+      "certificate": "Pinned upstream note and formalization documentation; source-reported verification, not replayed. Selected independent finite checks have their own receipt.",
+      "limit": "Finite quadratic checks only; general proof not replayed, 1/d scaling unresolved.",
+      "representation": "Stability conditions control cancellation; declared noise operator.",
+      "mechanism": "Stability conditions control cancellation; declared noise operator.",
+      "operator": "source-qualified theorem and certificate transfer",
+      "next_test": "Compare the exact noise norm and charged original-coordinate observations.",
+      "operational_status": "ingested_selected_finite_checks_only"
+    },
+    {
+      "id": "external_anthropic_rank_211",
+      "domain": "external_mathematics_and_assurance",
+      "claim": "Reported linear comparison of analytic and partition ranks for multilinear forms over finite fields.",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/README.md",
+      "certificate": "Pinned upstream note and formalization documentation; source-reported verification, not replayed. Selected independent finite checks have their own receipt.",
+      "limit": "Finite bilinear checks only; no higher-order proof replay or equality with task rank.",
+      "representation": "Iterated rank peeling and determinant-root bounds.",
+      "mechanism": "Iterated rank peeling and determinant-root bounds.",
+      "operator": "source-qualified theorem and certificate transfer",
+      "next_test": "Test rank notions and certificate conversion in a fixed tensor model.",
+      "operational_status": "ingested_selected_finite_checks_only"
+    },
+    {
+      "id": "external_anthropic_bases_213",
+      "domain": "external_mathematics_and_assurance",
+      "claim": "Reported additive basis theorem for prime-power residue rings.",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/README.md",
+      "certificate": "Pinned upstream note and formalization documentation; source-reported verification, not replayed. Selected independent finite checks have their own receipt.",
+      "limit": "Finite prime-field check only; no efficient subset solver, no substitution of extension fields for residue rings.",
+      "representation": "Group-algebra differences, periods and layered quotient reuse.",
+      "mechanism": "Group-algebra differences, periods and layered quotient reuse.",
+      "operator": "source-qualified theorem and certificate transfer",
+      "next_test": "Audit support/period invariance and actual residue-ring hypotheses.",
+      "operational_status": "ingested_selected_finite_checks_only"
+    },
+    {
+      "id": "external_anthropic_cover_218",
+      "domain": "external_mathematics_and_assurance",
+      "claim": "Reported sharp essential cube hyperplane-cover size ceil(n/2)+1 over characteristic zero, using note 214.",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/README.md",
+      "certificate": "Pinned upstream note and formalization documentation; source-reported verification, not replayed. Selected independent finite checks have their own receipt.",
+      "limit": "Pairing construction checked through n=14; lower bound not replayed, characteristic essential.",
+      "representation": "Permanent noncancellation and crowded-subsystem enlargement.",
+      "mechanism": "Permanent noncancellation and crowded-subsystem enlargement.",
+      "operator": "source-qualified theorem and certificate transfer",
+      "next_test": "Compare irredundant support and observation-cost models without assuming equivalence.",
+      "operational_status": "ingested_selected_finite_checks_only"
+    },
+    {
+      "id": "external_anthropic_entropy_220",
+      "domain": "external_mathematics_and_assurance",
+      "claim": "Reported 28-system quantum entropy inequality penalizing failure of spare-copy agreement.",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/README.md",
+      "certificate": "Pinned upstream note and formalization documentation; source-reported verification, not replayed. Selected independent finite checks have their own receipt.",
+      "limit": "Pseudo-entropy cone witness checked, quantum-valid inequality not replayed; distinct stronger prior announcement.",
+      "representation": "Gluing to conjugate state and approximate-copy penalty.",
+      "mechanism": "Gluing to conjugate state and approximate-copy penalty.",
+      "operator": "source-qualified theorem and certificate transfer",
+      "next_test": "Check actual density-state hypotheses and exact recovery interface.",
+      "operational_status": "ingested_selected_finite_checks_only"
+    },
+    {
+      "id": "external_anthropic_sharing_118_122",
+      "domain": "external_mathematics_and_assurance",
+      "claim": "Reported secret-sharing entropy, low-degree dealer and private-protocol compression bounds.",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/README.md",
+      "certificate": "Pinned upstream note and formalization documentation; source-reported verification, not replayed. Selected independent finite checks have their own receipt.",
+      "limit": "No proof replay or universal equivalence of privacy and recovery.",
+      "representation": "Entropy accounting and representation-specific resource restrictions.",
+      "mechanism": "Entropy accounting and representation-specific resource restrictions.",
+      "operator": "source-qualified theorem and certificate transfer",
+      "next_test": "Specify access structure, secret size, privacy/correctness and allowed operations.",
+      "operational_status": "ingested_selected_finite_checks_only"
+    },
+    {
+      "id": "external_anthropic_codes_203_206",
+      "domain": "external_mathematics_and_assurance",
+      "claim": "Reported Tanner, local testing and local correction/decoding bounds.",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/README.md",
+      "certificate": "Pinned upstream note and formalization documentation; source-reported verification, not replayed. Selected independent finite checks have their own receipt.",
+      "limit": "No proof replay; distinguish correction, detection, determination and alphabet.",
+      "representation": "Twisted local representation and locality-degree constraints.",
+      "mechanism": "Twisted local representation and locality-degree constraints.",
+      "operator": "source-qualified theorem and certificate transfer",
+      "next_test": "Map code locality and error model to the precise task.",
+      "operational_status": "ingested_selected_finite_checks_only"
+    },
+    {
+      "id": "external_anthropic_proof_complexity",
+      "domain": "external_mathematics_and_assurance",
+      "claim": "Reported SDP, rank-method, Frege, LS and cutting-plane separations.",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/README.md",
+      "certificate": "Pinned upstream note and formalization documentation; source-reported verification, not replayed. Selected independent finite checks have their own receipt.",
+      "limit": "No new proof or universal lower bound.",
+      "representation": "Model-relative certificate size, coefficient magnitude and rank.",
+      "mechanism": "Model-relative certificate size, coefficient magnitude and rank.",
+      "operator": "source-qualified theorem and certificate transfer",
+      "next_test": "Compare permitted proof rules, symbols, lines, coefficients and exact verifier semantics.",
+      "operational_status": "ingested_selected_finite_checks_only"
+    },
+    {
+      "id": "external_anthropic_assurance_14_15_222",
+      "domain": "external_mathematics_and_assurance",
+      "claim": "Source reports standards clauses, processor semantics and VCVio game correspondence.",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/README.md",
+      "certificate": "Pinned upstream note and formalization documentation; source-reported verification, not replayed. Selected independent finite checks have their own receipt.",
+      "limit": "No source-specific kernel replay; no real hardware timing or security assurance inferred.",
+      "representation": "Traceable definition-to-specification-to-implementation refinement.",
+      "mechanism": "Traceable definition-to-specification-to-implementation refinement.",
+      "operator": "source-qualified theorem and certificate transfer",
+      "next_test": "Check exact model and named assumptions before adopting certificates.",
+      "operational_status": "ingested_selected_finite_checks_only"
     }
   ],
   "transfers": [
@@ -829,6 +969,76 @@
       "operator": "arithmetic_capacity_to_effective_classification",
       "relation": "hypothesis_not_logical_implication",
       "test": "Check independent hypotheses; no removal of arithmetic assumptions."
+    },
+    {
+      "from": "external_anthropic_aa_140",
+      "to": "product_all_degree",
+      "operator": "Weighted certificates, determinant distance-boundary counting and heavy-coordinate reads.",
+      "relation": "case_study_not_logical_implication",
+      "test": "Check exact product-space statement and compare Turturean and current NIGHTFALL receipts."
+    },
+    {
+      "from": "external_anthropic_fourier_208",
+      "to": "q2",
+      "operator": "Stability conditions control cancellation; declared noise operator.",
+      "relation": "case_study_not_logical_implication",
+      "test": "Compare the exact noise norm and charged original-coordinate observations."
+    },
+    {
+      "from": "external_anthropic_rank_211",
+      "to": "rank_ball_duality_20261202",
+      "operator": "Iterated rank peeling and determinant-root bounds.",
+      "relation": "case_study_not_logical_implication",
+      "test": "Test rank notions and certificate conversion in a fixed tensor model."
+    },
+    {
+      "from": "external_anthropic_bases_213",
+      "to": "efsc_dec20",
+      "operator": "Group-algebra differences, periods and layered quotient reuse.",
+      "relation": "case_study_not_logical_implication",
+      "test": "Audit support/period invariance and actual residue-ring hypotheses."
+    },
+    {
+      "from": "external_anthropic_cover_218",
+      "to": "certification_dec21",
+      "operator": "Permanent noncancellation and crowded-subsystem enlargement.",
+      "relation": "case_study_not_logical_implication",
+      "test": "Compare irredundant support and observation-cost models without assuming equivalence."
+    },
+    {
+      "from": "external_anthropic_entropy_220",
+      "to": "logical_recovery_dec22",
+      "operator": "Gluing to conjugate state and approximate-copy penalty.",
+      "relation": "case_study_not_logical_implication",
+      "test": "Check actual density-state hypotheses and exact recovery interface."
+    },
+    {
+      "from": "external_anthropic_sharing_118_122",
+      "to": "recoverability_dec22",
+      "operator": "Entropy accounting and representation-specific resource restrictions.",
+      "relation": "case_study_not_logical_implication",
+      "test": "Specify access structure, secret size, privacy/correctness and allowed operations."
+    },
+    {
+      "from": "external_anthropic_codes_203_206",
+      "to": "logical_recovery_dec22",
+      "operator": "Twisted local representation and locality-degree constraints.",
+      "relation": "case_study_not_logical_implication",
+      "test": "Map code locality and error model to the precise task."
+    },
+    {
+      "from": "external_anthropic_proof_complexity",
+      "to": "certification_dec21",
+      "operator": "Model-relative certificate size, coefficient magnitude and rank.",
+      "relation": "case_study_not_logical_implication",
+      "test": "Compare permitted proof rules, symbols, lines, coefficients and exact verifier semantics."
+    },
+    {
+      "from": "external_anthropic_assurance_14_15_222",
+      "to": "change_stable_safety_transversal",
+      "operator": "Traceable definition-to-specification-to-implementation refinement.",
+      "relation": "case_study_not_logical_implication",
+      "test": "Check exact model and named assumptions before adopting certificates."
     }
   ],
   "novelty_gates": [
