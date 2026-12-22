@@ -170,3 +170,10 @@ open Nightfall.Recoverability
 #print axioms Nightfall.Recoverability.checkCatalogueCertificates_iff
 #print axioms Nightfall.Recoverability.verifiedCatalogue_correct
 #print axioms Nightfall.Recoverability.exists_verified_catalogue
+#print axioms Nightfall.Recoverability.gridObs_injOn
+#print axioms Nightfall.Recoverability.gridObs_torus
+#print axioms Nightfall.Recoverability.gridObs_persistent
+#print axioms Nightfall.Recoverability.uniObs_ternary
+#print axioms Nightfall.Recoverability.uniObs_not_injective
+#print axioms Nightfall.Recoverability.fidelity_gap_maximum
+#print axioms Nightfall.Recoverability.fidelity_gap_limit

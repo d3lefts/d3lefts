@@ -58,3 +58,11 @@ proved for every instance. The arithmetic checked endpoint composes this
 result with EFSC for real-embedded number fields. The certificate-producing
 preprocessing and execution over a concrete effective representation of
 a general number field remain distinct from this correctness theorem.
+
+The eighth core revision adds the exact higher-dimensional counterexample
+(Proposition 13), including the explicit torsion-grid injection and
+persistent collision, as well as the univariate asymptotic example.
+It also proves the full numerical extremum of Corollary 34 by Young's
+inequality rather than differentiating; the maximum and its limit of
+one half are verified. The physical attainment assumptions remain
+separate from these numerical statements.
