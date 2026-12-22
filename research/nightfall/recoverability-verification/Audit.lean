@@ -124,3 +124,10 @@ open Nightfall.Recoverability
 #print axioms Nightfall.Recoverability.unit_gram_disc_realization
 #print axioms Nightfall.Recoverability.gram_two_half_coherence
 #print axioms Nightfall.Recoverability.embedded_label_rational_iff
+#print axioms Nightfall.Recoverability.sorted_product_profile_iff
+#print axioms Nightfall.Recoverability.split_three_profile_iff
+#print axioms Nightfall.Recoverability.product_profile_envelope
+#print axioms Nightfall.Recoverability.product_profile_pair_realization
+#print axioms Nightfall.Recoverability.product_profile_pair_iff
+#print axioms Nightfall.Recoverability.product_three_profile_iff
+#print axioms Nightfall.Recoverability.sorted_suffix_max

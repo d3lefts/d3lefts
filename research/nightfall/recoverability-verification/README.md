@@ -22,3 +22,12 @@ disc-or-point fiber for labelled coherence observations. Positivity confinement
 of arbitrary competing density matrices and Pauli/Walsh reconstruction of
 the Gram entries remain explicit hypotheses/obligations. It also extends
 signed template admissibility to every field that embeds into the reals.
+
+The fourth core revision checks the exact numerical product-profile calculus:
+arbitrary finite sorted-product curves are equivalent to normalized
+nondecreasing log-concave curves; the sharp two-order powered envelope
+has a constructive converse including zero endpoints; the three-factor
+and singleton/pair regions are exactly characterized; and the optimal
+budget allocation removes the smallest factors. These are the numerical
+parts of the physical results and do not assume or prove that an arbitrary
+local quantum region attains the factors in the profile.

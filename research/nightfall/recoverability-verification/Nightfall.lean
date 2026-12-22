@@ -20,3 +20,4 @@ import Nightfall.Admissibility
 
 import Nightfall.CoherenceDisc
 import Nightfall.RealEmbedding
+import Nightfall.ProductProfiles
