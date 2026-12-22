@@ -147,3 +147,10 @@ open Nightfall.Recoverability
 #print axioms Nightfall.Recoverability.parameterBad_rational_catalogue
 #print axioms Nightfall.Recoverability.real_embedded_root_sign
 #print axioms Nightfall.Recoverability.signedRootEquiv_value
+#print axioms Nightfall.Recoverability.linear_kernel_split
+#print axioms Nightfall.Recoverability.kernel_certificate_sound
+#print axioms Nightfall.Recoverability.checkKernelCertificate_iff
+#print axioms Nightfall.Recoverability.checked_direction_search_iff
+#print axioms Nightfall.Recoverability.linear_on_pi_basis
+#print axioms Nightfall.Recoverability.kernel_certificate_complete
+#print axioms Nightfall.Recoverability.exists_checked_kernel_certificate

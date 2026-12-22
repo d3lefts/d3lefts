@@ -40,3 +40,12 @@ real embedding. The arithmetic integration now audits both the general
 parameter extraction and its rational-admissibility real-embedded
 specialization. The physical support geometry and CPTP optimality are
 still separate proof obligations.
+
+The sixth core revision replaces the unverifiable span premise in the
+Laurent direction decision with a finite rational matrix certificate.
+For A with kernel generators B, the certificate checks A B=0 and
+B C+D A=Id. Soundness and existence for every genuine integer spanning
+list are kernel-checked. The exact Python RREF generator supplies C,D;
+CI evaluates the Lean Boolean certificate on all 800 generated systems
+and a deliberately incomplete list. This verifies emitted certificates,
+not a line-by-line formalization of the Python row-reduction code.

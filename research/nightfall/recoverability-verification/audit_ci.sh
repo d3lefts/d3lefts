@@ -30,7 +30,9 @@ fi
 cat negative.log
 grep -F '⊢ False' negative.log
 echo 'PASS: negative control rejected'
-python3 check_admissibility.py
+python3 check_admissibility.py --emit-lean KernelExamples.lean
+lake env lean KernelExamples.lean
+echo "PASS: 800 generated Lean reconstruction certificates and one negative control"
 
 lake env lean DirectionExamples.lean
 echo "PASS: three executable Lean direction controls"
