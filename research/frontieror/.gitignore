@@ -1,0 +1,10 @@
+# This is a public repository. Keep all live competition materials local.
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.local/
+*.zip
+*.tar
+*.tar.gz
