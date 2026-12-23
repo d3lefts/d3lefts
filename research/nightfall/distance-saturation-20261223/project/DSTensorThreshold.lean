@@ -70,8 +70,7 @@ theorem weight_eq_weight2 (v : ι₁ × ι₂ → K) :
     Nightfall.DistanceSaturation.weight v =
       Nightfall.DistanceSaturation.weight2 (toMatrix v) := by
   simp only [Nightfall.DistanceSaturation.weight, Nightfall.DistanceSaturation.weight2, toMatrix,
-    Finset.card_filter]
-  exact Fintype.sum_prod_type _
+    Finset.card_filter, Fintype.sum_prod_type]
 
 /-- Rows of a tensor codeword are codewords of the second code. -/
 theorem row_codeword (L₁ : ι₁ → κ₁ → K) (L₂ : ι₂ → κ₂ → K) (x : κ₁ × κ₂ → K) (a : ι₁) :
