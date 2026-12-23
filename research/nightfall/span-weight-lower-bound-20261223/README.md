@@ -38,6 +38,12 @@ unchanged copies from draft PR 1384 (a replay unit is one project directory).
 `distance` and `spanLower` together give Theorem DS(a) again. No hypothesis is assumed
 from the literature.
 
+Checked by the pinned certification workflow in receipt mode, run
+[51403897346](https://github.com/d3lefts/d3lefts/actions/runs/51403897346), commit
+`53199d85`: all modules compiled and kernel-checked, the five endpoints matched their
+frozen propositions, and each depends only on `propext`, `Classical.choice` and
+`Quot.sound`.
+
 **Not covered:** the worst-phase formula max(σ, h_D) for intersecting codes, the tensor
 laws, and any link from σ to edit certificates.
 
