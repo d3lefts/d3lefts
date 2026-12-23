@@ -17,7 +17,8 @@ def consE {L : ℕ} (ι : Fin (L + 1) → Type) :
     rfl
   right_inv f := Fin.cons_self_tail f
 
-theorem piCode_succ {L : ℕ} {ι : Fin (L + 1) → Type} (C : ∀ i, Code (ι i)) :
+theorem piCode_succ {L : ℕ} {ι : Fin (L + 1) → Type} [∀ i, Fintype (ι i)]
+    [∀ i, DecidableEq (ι i)] (C : ∀ i, Code (ι i)) :
     piCode C = reCode (consE ι) (tensorCode (C 0) (piCode fun i : Fin L => C i.succ)) := by
   apply le_antisymm
   · refine Submodule.span_le.mpr ?_
