@@ -50,10 +50,12 @@ theorem wt_eq_sum (x : Word ι) : wt x = ∑ i, if x i ≠ 0 then 1 else 0 := by
 theorem wt_rows (w : Word (ι × κ)) : wt w = ∑ i, wt (row w i) := by
   simp only [wt_eq_sum, row]
   rw [Fintype.sum_prod_type]
+  rfl
 
 theorem wt_cols (w : Word (ι × κ)) : wt w = ∑ j, wt (col w j) := by
   simp only [wt_eq_sum, col]
   rw [Fintype.sum_prod_type_right]
+  rfl
 
 theorem wt_prodWord (u : Word ι) (v : Word κ) : wt (prodWord u v) = wt u * wt v := by
   have h : diffSites (prodWord u v) 0 = diffSites u 0 ×ˢ diffSites v 0 := by
@@ -134,7 +136,7 @@ theorem minWord_factor {C₁ : Code ι} {C₂ : Code κ} (h1 : C₁ ≠ ⊥) (h2
     have hsub : diffSites (row w i) 0 ⊆
         Finset.univ.filter (fun j => wt (col w j) ≠ 0) := by
       intro j' hj'
-      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hcol i j' ((mem_supp _ _).mp hj')⟩
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hcol i j' ((mem_supp (row w i) j').mp hj')⟩
     have hcard : (Finset.univ.filter (fun j => wt (col w j) ≠ 0)).card ≤
         (diffSites (row w i) 0).card := by
       rw [hS]
@@ -143,7 +145,7 @@ theorem minWord_factor {C₁ : Code ι} {C₂ : Code κ} (h1 : C₁ ≠ ⊥) (h2
     have hj' : j ∈ diffSites (row w i) 0 := by
       rw [heq]
       exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hj⟩
-    exact (mem_supp _ _).mp hj'
+    exact (mem_supp (row w i) j).mp hj'
   obtain ⟨⟨i₀, j₀⟩, h0⟩ := Function.ne_iff.mp hw0
   have hi0 := hrow i₀ j₀ h0
   have hj0 := hcol i₀ j₀ h0

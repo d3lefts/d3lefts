@@ -1,6 +1,6 @@
 import GBCModel
 
-/-! # Theorem DS, parts (a) and (c): definitions and frozen propositions
+/-! # Theorem DS: definitions and frozen propositions
 
 Source: `../THEOREM.md`. States, marginals and UDA are the definitions of the
 Geometry Before Coherence model (`GBCFiniteCore`, `GBCModel`, copied unchanged). Every
@@ -71,6 +71,21 @@ def dualCode (C : Code ι) : Code ι where
 noncomputable def dualOrder (C : Code ι) : ℕ :=
   sInf {w | Submodule.span (ZMod 2) {v | v ∈ dualCode C ∧ wt v ≤ w} = dualCode C}
 
+/-- A Clifford phase in the sense of *Branch to Find, Magic to Hide*: a unit scalar
+times `i^Q` with `Q` a `ZMod 4`-valued quadratic form on the code. -/
+def IsCliffordPhase (C : Code ι) (ζ : Word ι → ℂ) : Prop :=
+  ∃ θ : ℂ, ‖θ‖ = 1 ∧ ∃ (Q : C → ZMod 4) (β : C →ₗ[ZMod 2] C →ₗ[ZMod 2] ZMod 2),
+    Q 0 = 0 ∧ (∀ x y, Q (x + y) = Q x + Q y + 2 * ((β x y).val : ZMod 4)) ∧
+    ∀ x : C, ζ x = θ * Complex.I ^ (Q x).val
+
+/-- `K_s(C)`: the worst determination order over all phases. -/
+noncomputable def worstOrder (C : Code ι) : ℕ :=
+  sSup {k | ∃ ζ : Word ι → ℂ, (∀ c ∈ C, ‖ζ c‖ = 1) ∧ detOrder (phaseMemory C ζ) = k}
+
+/-- `K_Cl(C)`: the worst determination order over Clifford phases. -/
+noncomputable def cliffordOrder (C : Code ι) : ℕ :=
+  sSup {k | ∃ ζ : Word ι → ℂ, IsCliffordPhase C ζ ∧ detOrder (phaseMemory C ζ) = k}
+
 end Defs
 
 /-- DS(a). The middle clause says that the determination order is attained, so the
@@ -102,8 +117,28 @@ def claimTensorDualOrder : Prop :=
     (C₁ : Code ι) (C₂ : Code κ),
       dualOrder (tensorCode C₁ C₂) ≤ max (dualOrder C₁) (dualOrder C₂)
 
-/-- DS(c), the three displayed bullets. The "Hence" sentence of the source also uses
-DS(b) and is not part of this proposition. -/
+/-- The constant phase needs order at least `max(h_D, d)`, for every nonzero code. -/
+def claimUniformLower : Prop :=
+  ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (C : Code ι), C ≠ ⊥ →
+    max (dualOrder C) (minDist C) ≤ detOrder (phaseMemory C (fun _ => 1))
+
+/-- DS(b). -/
+def claimDSb : Prop :=
+  ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (C : Code ι), DistanceSaturated C →
+    cliffordOrder C = max (dualOrder C) (minDist C) ∧
+    worstOrder C = max (dualOrder C) (minDist C) ∧
+    ∀ ζ : Word ι → ℂ, (∀ c ∈ C, ‖ζ c‖ = 1) →
+      UDA (max (dualOrder C) (minDist C)) (phaseMemory C ζ)
+
+/-- The "Hence" sentence of DS(c), for two factors. -/
+def claimTensorOrder : Prop :=
+  ∀ (ι κ : Type) [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+    (C₁ : Code ι) (C₂ : Code κ), DistanceSaturated C₁ → DistanceSaturated C₂ →
+      max (dualOrder C₁) (dualOrder C₂) ≤ minDist C₁ * minDist C₂ →
+      worstOrder (tensorCode C₁ C₂) = minDist C₁ * minDist C₂ ∧
+      cliffordOrder (tensorCode C₁ C₂) = minDist C₁ * minDist C₂
+
+/-- DS(c), the three displayed bullets. -/
 def claimDSc : Prop :=
   ∀ (ι κ : Type) [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     (C₁ : Code ι) (C₂ : Code κ), DistanceSaturated C₁ → DistanceSaturated C₂ →
