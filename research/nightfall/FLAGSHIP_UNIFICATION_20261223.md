@@ -78,7 +78,7 @@ The natural next case is a linear subspace W ⊆ K^k of parameters with a linear
 
 So a tensor law for parameter sets beyond points needs a new invariant of non-reduced type first. No such law is claimed.
 
-Replay (in `tensor/`): `python3 -I scripts/subspace_threshold.py "$(cat CL2_generator.json)" '[]' 5` (C_2: thresholds through 4, fails at 5; output `out_CL2_point.txt`); `python3 -I scripts/search_subspace.py 1 25` (`out_search1.jsonl`); `python3 -I scripts/packing.py 7 30` (`out_packing7.jsonl`).
+Replay (in `research/nightfall/flagship-unification-v2-20261223/tensor/`): `python3 -I scripts/subspace_threshold.py "$(cat CL2_generator.json)" '[]' 5` (C_2: thresholds through 4, fails at 5; output `out_CL2_point.txt`); `python3 -I scripts/search_subspace.py 1 25` (`out_search1.jsonl`); `python3 -I scripts/packing.py 7 30` (`out_packing7.jsonl`).
 
 
 ## Portfolio transfers — updated
@@ -99,7 +99,7 @@ Fit of each record to the certificate layer, closest first: Geometry Before Cohe
 
 ## Certification ledger
 
-Lean package: `NIGHTFALL_flagship_unification_lean_2026-12-23.zip`, SHA-256 `c6aa2a0de3430160da75292c94bd4e3d242f59737210185b45dec90677765497`. It contains the published Calculus package unchanged and four new modules. `bash verify_flagship.sh`: 36 declarations on the standard axioms only, 8 negative controls rejected; `bash verify_calculus.sh`: 300 and 23, unchanged. Both pass in a clean replay from the ZIP. No classical result is assumed by the new modules.
+Lean package: `NIGHTFALL_flagship_unification_lean_2026-12-23.zip`, SHA-256 `c6aa2a0de3430160da75292c94bd4e3d242f59737210185b45dec90677765497`. It is on branch `claude/flagship-unification-v2-20261223` (commit f84b66c0), under `research/nightfall/flagship-unification-v2-20261223/lean/`. It contains the published Calculus package unchanged and four new modules. `bash verify_flagship.sh`: 36 declarations on the standard axioms only, 8 negative controls rejected; `bash verify_calculus.sh`: 300 and 23, unchanged. Both pass in a clean replay from the ZIP. No classical result is assumed by the new modules.
 
 | Claim | Status | Lean |
 |---|---|---|
