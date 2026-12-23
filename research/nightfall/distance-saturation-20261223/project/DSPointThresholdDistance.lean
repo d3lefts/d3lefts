@@ -65,7 +65,7 @@ theorem maxIdeal_le_span_of_noCommonZero (L : Fin n → Fin k → K) (U : Finset
       simp only [f, LinearMap.coe_mk, AddHom.coe_mk, Pi.single_apply, mul_ite, mul_one,
         mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true] at this
       rw [← this]
-      by_cases h : j' = j <;> simp [h, eq_comm]
+      exact if_congr eq_comm rfl rfl
     calc (X j : MvPolynomial (Fin k) K)
         = ∑ j', C (if j' = j then (1 : K) else 0) * X j' := by
           simp [Finset.sum_ite_eq']
@@ -95,7 +95,7 @@ theorem point_threshold (L : Fin n → Fin k → K) (d : ℕ)
       simp only [Finset.mem_sdiff, Finset.mem_univ, true_and]
       exact fun hiU => hi (hx i hiU)
     have h1 := Finset.card_le_card hsub
-    rw [Finset.card_sdiff (Finset.subset_univ U), Finset.card_univ] at h1
+    rw [Finset.card_univ_diff, Fintype.card_fin] at h1
     unfold weightAt at hw
     simp only [Fintype.card_fin, Finset.card_univ] at hcard
     omega
