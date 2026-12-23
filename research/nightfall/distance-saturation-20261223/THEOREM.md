@@ -117,3 +117,16 @@ The final equality follows from (b), with max(h_D, ∏dᵢ) = ∏dᵢ. ∎
   1. Lean for DS(a) and DS(c). Both are finite linear algebra; (c) needs only the product-code weight argument.
   2. Re-verify the "new prediction" rows with Branch's checker (simplex [15,4,8]; the two products above).
   3. Test whether hypothesis 2 can be weakened to "minimum-weight supports cover all dual characters", which would bring Hamming within reach.
+
+## Lean status (23 December 2026)
+
+Receipt run **51398548225** (`nightfall-certify`, pinned Lean 4.36.0-rc2 and Mathlib 9d581dff; unit `.nightfall/units/ds-product-code.json`). All four modules compiled and were replayed in the kernel without cache. The named axiom audit shows only propext, Classical.choice and Quot.sound for each of the 16 declarations.
+
+* **`DSProductCode`**: `weight2_ge`, `tensor_infoSet` and `minWeight_rankOne`, with helpers. These cover the product-distance part, the minimum-words-are-products part and the information-set part of DS(c).
+* **`DSPointThreshold`** and **`DSPointThresholdDistance`**: umbrella §F1 in full, as `point_threshold`. Over any field with decidable equality: if every nonzero point has at least d nonvanishing coordinate forms, then the ideal of r-fold products of distinct forms equals 𝔪^r for every r ≤ d. If some nonzero point has exactly d, equality fails for every r > d.
+
+**Not yet in Lean:**
+* DS(a) as a UDA statement (the Flagship Lean thread is working on it);
+* DS(b);
+* the dual-generation bound on h_D (the Flagship thread);
+* §F2 multiplicativity of P_* as a statement about tensor-code forms. It follows from `point_threshold` together with the product distance, but the identification of the tensor code's forms with the matrix model is still to be written.
