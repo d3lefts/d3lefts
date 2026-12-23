@@ -38,9 +38,27 @@ All names are in `Nightfall.DistanceSaturation`. Propositions are in
   FLAGSHIP_UNIFICATION v2 Lean package: for r-fold product ideals over any field, and
   for J_r over infinite fields only. It does not hold for J_r over F₂.
 
+## Any number of factors, and the powers of [3,2,2]
+
+Checked by the same workflow, unit `REPLAY_UNIT_POWER.json`, run
+[51402501829](https://github.com/d3lefts/d3lefts/actions/runs/51402501829), commit
+`628e595b89b6356bf106b456712f32e55a8e4b70`: same three axioms, no `sorry`. The eight
+endpoints above were replayed on the same commit in run
+[51402525820](https://github.com/d3lefts/d3lefts/actions/runs/51402525820).
+Propositions are in `project/DSPowerStatements.lean`.
+
+| Statement | Endpoint | Proposition |
+|---|---|---|
+| DS(c) for L factors: saturation, d = ∏ dᵢ, h_D at most any common bound on the h_{Dᵢ} | `piSaturated` | `claimPiSaturated` |
+| "Hence" sentence for L factors: K_s = K_Cl = ∏ dᵢ when every h_{Dᵢ} ≤ ∏ dᵢ | `piOrder` | `claimPiOrder` |
+| [3,2,2] is saturated, d = 2, h_D = 3, and **K_s = K_Cl = 3 (the case L = 1)** | `evenCode_facts` | `claimEvenCode` |
+| The GBC code is the L-fold product of [3,2,2] | `gbcCode` | `claimGBCCode` |
+| **L ≥ 2: every phase state on the GBC code is determined at order 2^L and at no lower order** | `gbcPureOrder` | `GBC.claimPureUDA`, the proposition already stated in `GBCModel.lean` |
+
+This covers the pure-state order only. It does not certify the GBC manuscript.
+
 ## Not covered
 
-* The L-fold form of the "Hence" sentence, as one statement. It follows by iterating `dsC`.
-* The code table in "Consequences": saturation of [3,2,2], repetition and simplex codes,
-  and the strict-gap rows. So the GBC order 2^L (L ≥ 2) is not yet derived in Lean.
+* Saturation of the repetition and simplex codes, and the strict-gap rows of the table.
 * Whether distance saturation is necessary for the formula. This is open.
+* The mixed-state and dephasing claims of GBC (`claimMixedUDA`, `claimDephasingUDA`).
