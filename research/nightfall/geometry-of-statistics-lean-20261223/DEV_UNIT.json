@@ -2,10 +2,12 @@
  "id": "gs-dev",
  "directory": "research/nightfall/geometry-of-statistics-lean-20261223",
  "modules": [
-  "GSCertify"
+  "GSConcatMain"
  ],
  "declarations": [
-  "Nightfall.GeometryOfStatistics.certify",
-  "Nightfall.GeometryOfStatistics.threshold"
+  "Nightfall.GeometryOfStatistics.concatDistance",
+  "Nightfall.GeometryOfStatistics.concatSpan",
+  "Nightfall.GeometryOfStatistics.concatDual",
+  "Nightfall.GeometryOfStatistics.separation"
  ]
 }
