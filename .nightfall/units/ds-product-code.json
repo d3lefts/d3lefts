@@ -4,6 +4,7 @@
   "modules": [
     "DSProductCode",
     "DSPointThreshold",
+    "DSPointThresholdDistance",
     "DSMain"
   ],
   "declarations": [
@@ -19,6 +20,9 @@
     "Nightfall.DistanceSaturation.PointThreshold.form_mul_mem",
     "Nightfall.DistanceSaturation.PointThreshold.pow_le_prodIdeal",
     "Nightfall.DistanceSaturation.PointThreshold.prodIdeal_eq_pow",
-    "Nightfall.DistanceSaturation.PointThreshold.prodIdeal_ne_pow_of_lowWeight"
+    "Nightfall.DistanceSaturation.PointThreshold.prodIdeal_ne_pow_of_lowWeight",
+    "Nightfall.DistanceSaturation.PointThreshold.eval_form",
+    "Nightfall.DistanceSaturation.PointThreshold.maxIdeal_le_span_of_noCommonZero",
+    "Nightfall.DistanceSaturation.PointThreshold.point_threshold"
   ]
 }

@@ -22,7 +22,7 @@ namespace Nightfall.DistanceSaturation.PointThreshold
 
 open MvPolynomial Finset
 
-variable {K : Type*} [Field K] {k n : ℕ}
+variable {K : Type*} [Field K] [DecidableEq K] {k n : ℕ}
 
 /-- The `i`-th coordinate form of the code with generator data `L`. -/
 noncomputable def form (L : Fin n → Fin k → K) (i : Fin n) : MvPolynomial (Fin k) K :=
@@ -88,10 +88,9 @@ theorem pow_le_prodIdeal (L : Fin n → Fin k → K) :
       (maxIdeal : Ideal (MvPolynomial (Fin k) K)) ^ r ≤ prodIdeal L T r
   | 0, T, _ => by
       have h1 : (1 : MvPolynomial (Fin k) K) ∈ prodIdeal L T 0 := by
-        have := Ideal.subset_span (α := MvPolynomial (Fin k) K)
-          (s := (fun S : Finset (Fin n) => ∏ i ∈ S, form L i) '' {S | S ⊆ T ∧ S.card = 0})
-          ⟨∅, ⟨Finset.empty_subset _, Finset.card_empty⟩, rfl⟩
-        simpa using this
+        unfold prodIdeal
+        apply Ideal.subset_span
+        exact ⟨∅, ⟨Finset.empty_subset _, Finset.card_empty⟩, by simp⟩
       rw [pow_zero, Ideal.one_eq_top, Ideal.eq_top_of_isUnit_mem _ h1 isUnit_one]
   | r + 1, T, hT => by
       have hTspan := hT T (subset_refl T) (by omega)
@@ -145,11 +144,11 @@ theorem prodIdeal_ne_pow_of_lowWeight (L : Fin n → Fin k → K) (r : ℕ) (x :
     by_contra hall
     push_neg at hall
     have hsub : S ⊆ univ.filter fun i => eval x (form L i) ≠ 0 := fun a ha => by
-      simp [hall a ha]
+      simpa using hall a ha
     have := Finset.card_le_card hsub
     omega
   have h0 := hker hmem
   rw [RingHom.mem_ker, map_pow, eval_X] at h0
-  exact hxj (pow_eq_zero_iff_of_pos (by omega) |>.mp h0)
+  exact hxj ((pow_eq_zero_iff (by omega : r ≠ 0)).mp h0)
 
 end Nightfall.DistanceSaturation.PointThreshold

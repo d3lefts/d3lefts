@@ -15,7 +15,7 @@ namespace Nightfall.DistanceSaturation.PointThreshold
 
 open MvPolynomial Finset
 
-variable {K : Type*} [Field K] {k n : ℕ}
+variable {K : Type*} [Field K] [DecidableEq K] {k n : ℕ}
 
 /-- Number of forms not vanishing at `x`: the weight of the codeword of `x`. -/
 noncomputable def weightAt (L : Fin n → Fin k → K) (x : Fin k → K) : ℕ :=
