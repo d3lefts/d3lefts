@@ -5,6 +5,7 @@
     "DSProductCode",
     "DSPointThreshold",
     "DSPointThresholdDistance",
+    "DSTensorThreshold",
     "DSMain"
   ],
   "declarations": [
@@ -23,6 +24,18 @@
     "Nightfall.DistanceSaturation.PointThreshold.prodIdeal_ne_pow_of_lowWeight",
     "Nightfall.DistanceSaturation.PointThreshold.eval_form",
     "Nightfall.DistanceSaturation.PointThreshold.maxIdeal_le_span_of_noCommonZero",
-    "Nightfall.DistanceSaturation.PointThreshold.point_threshold"
+    "Nightfall.DistanceSaturation.PointThreshold.point_threshold",
+    "Nightfall.DistanceSaturation.PointThreshold.codeword_zero",
+    "Nightfall.DistanceSaturation.PointThreshold.weightAt_eq",
+    "Nightfall.DistanceSaturation.PointThreshold.minWeight_codeSet",
+    "Nightfall.DistanceSaturation.PointThreshold.eq_zero_of_codeword_eq_zero",
+    "Nightfall.DistanceSaturation.PointThreshold.weight_eq_weight2",
+    "Nightfall.DistanceSaturation.PointThreshold.row_codeword",
+    "Nightfall.DistanceSaturation.PointThreshold.col_codeword",
+    "Nightfall.DistanceSaturation.PointThreshold.tensor_distance",
+    "Nightfall.DistanceSaturation.PointThreshold.codeword_prodPoint",
+    "Nightfall.DistanceSaturation.PointThreshold.weightAt_prodPoint",
+    "Nightfall.DistanceSaturation.PointThreshold.prodPoint_ne_zero",
+    "Nightfall.DistanceSaturation.PointThreshold.tensor_point_threshold"
   ]
 }
