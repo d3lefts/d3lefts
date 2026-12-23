@@ -43,6 +43,8 @@ theorem form_one (u v : Word κ → ℂ) : form (1 : Op κ) u v = ∑ x, star (u
   · intro h
     exact absurd (Finset.mem_univ x) h
 
+theorem star_real (r : ℝ) : star (r : ℂ) = (r : ℂ) := Complex.conj_ofReal r
+
 theorem star_mul_self_re (z : ℂ) : (star z * z).re = Complex.normSq z := by
   rw [Complex.star_def, ← Complex.normSq_eq_conj_mul_self, Complex.ofReal_re]
 
@@ -141,8 +143,8 @@ theorem psd_decomp {M : Op κ} (hM : psd M) :
   have h1 : ((Real.sqrt (h.eigenvalues k) : ℝ) : ℂ) * ((Real.sqrt (h.eigenvalues k) : ℝ) : ℂ) =
       (h.eigenvalues k : ℂ) := by
     rw [← Complex.ofReal_mul, Real.mul_self_sqrt (hnn k)]
-  rw [star_mul', Complex.star_def ((Real.sqrt (h.eigenvalues k) : ℝ) : ℂ),
-    Complex.conj_ofReal, ← h1]
+  simp only [star_mul', star_real]
+  rw [← h1]
   ring
 
 theorem expect_decomp (M : Op κ) {N : Op κ} {α : Type*} [Fintype α] {w : α → Word κ → ℂ}
