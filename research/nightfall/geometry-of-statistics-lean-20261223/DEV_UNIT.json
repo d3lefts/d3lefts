@@ -2,11 +2,10 @@
  "id": "gs-dev",
  "directory": "research/nightfall/geometry-of-statistics-lean-20261223",
  "modules": [
-  "GSPure",
-  "GSShift"
+  "GSGap"
  ],
  "declarations": [
-  "Nightfall.GeometryOfStatistics.traceDistance",
-  "Nightfall.GeometryOfStatistics.twisted_mulVec"
+  "Nightfall.GeometryOfStatistics.localSymmetries",
+  "Nightfall.GeometryOfStatistics.parentGap"
  ]
 }

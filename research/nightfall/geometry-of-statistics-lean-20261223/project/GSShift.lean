@@ -110,26 +110,32 @@ theorem effect_shift (g : Word κ) {Δ : Word κ → ℂ} (hΔ : ∀ x, star (Δ
   rw [e]
   exact h2
 
+/-- A diagonal operator. -/
+def diagOp (d : Word κ → ℂ) : Op κ := fun x y => if x = y then d x else 0
+
+theorem diagOp_same (d : Word κ → ℂ) (x : Word κ) : diagOp d x x = d x := if_pos rfl
+
+theorem diagOp_ne (d : Word κ → ℂ) {x y : Word κ} (h : x ≠ y) : diagOp d x y = 0 := if_neg h
+
 theorem form_diag (d : Word κ → ℂ) (φ : Word κ → ℂ) :
-    form (fun x y => if x = y then d x else 0 : Op κ) φ φ =
-      ∑ x, d x * (star (φ x) * φ x) := by
+    form (diagOp d) φ φ = ∑ x, d x * (star (φ x) * φ x) := by
   unfold form
   refine Finset.sum_congr rfl fun x _ => ?_
   rw [Finset.sum_eq_single x]
-  · rw [if_pos rfl]
+  · rw [diagOp_same]
     ring
   · intro y _ hy
-    rw [if_neg (Ne.symm hy), mul_zero, zero_mul]
+    rw [diagOp_ne d (Ne.symm hy), mul_zero, zero_mul]
   · intro h
     exact absurd (Finset.mem_univ _) h
 
 theorem psd_diag {d : Word κ → ℝ} (hd : ∀ x, 0 ≤ d x) :
-    psd (fun x y => if x = y then (d x : ℂ) else 0 : Op κ) := by
+    psd (diagOp fun x => ((d x : ℝ) : ℂ)) := by
   refine psd_iff.mpr ⟨fun x y => ?_, fun φ => ?_⟩
   · by_cases h : x = y
     · subst h
-      simp
-    · simp [h, Ne.symm h]
+      rw [diagOp_same, star_real]
+    · rw [diagOp_ne _ h, diagOp_ne _ (Ne.symm h), star_zero]
   · rw [form_diag, Complex.re_sum]
     refine Finset.sum_nonneg fun x _ => ?_
     rw [Complex.re_ofReal_mul, star_mul_self_re]
@@ -139,33 +145,32 @@ theorem signChar_eq (v x : Word κ) : signChar v x = ((chr v x : ℝ) : ℂ) := 
   unfold signChar chr sgn
   split_ifs <;> simp
 
-theorem checkTerm_eq (v : Word κ) : checkTerm v =
-    fun x y => if x = y then (((1 - chr v x) / 2 : ℝ) : ℂ) else 0 := by
+theorem checkTerm_eq (v : Word κ) :
+    checkTerm v = diagOp fun x => (((1 - chr v x) / 2 : ℝ) : ℂ) := by
   ext x y
   simp only [checkTerm, checkOp, Matrix.smul_apply, Matrix.sub_apply, smul_eq_mul]
   by_cases h : x = y
   · subst h
-    rw [Matrix.one_apply_eq, if_pos rfl, if_pos rfl, signChar_eq]
+    rw [Matrix.one_apply_eq, if_pos rfl, diagOp_same, signChar_eq]
     push_cast
     ring
-  · rw [Matrix.one_apply_ne h, if_neg h, if_neg h]
+  · rw [Matrix.one_apply_ne h, if_neg h, diagOp_ne _ h]
     ring
 
 theorem effect_check (v : Word κ) : Effect (checkTerm v) := by
   constructor
   · rw [checkTerm_eq]
     exact psd_diag fun x => by linarith [chr_le_one v x]
-  · have e : (1 : Op κ) - checkTerm v =
-        fun x y => if x = y then (((1 + chr v x) / 2 : ℝ) : ℂ) else 0 := by
+  · have e : (1 : Op κ) - checkTerm v = diagOp fun x => (((1 + chr v x) / 2 : ℝ) : ℂ) := by
       rw [checkTerm_eq]
       ext x y
       rw [Matrix.sub_apply]
       by_cases h : x = y
       · subst h
-        rw [Matrix.one_apply_eq, if_pos rfl, if_pos rfl]
+        rw [Matrix.one_apply_eq, diagOp_same, diagOp_same]
         push_cast
         ring
-      · rw [Matrix.one_apply_ne h, if_neg h, if_neg h, sub_zero]
+      · rw [Matrix.one_apply_ne h, diagOp_ne _ h, diagOp_ne _ h, sub_zero]
     rw [e]
     exact psd_diag fun x => by linarith [(abs_le.mp (abs_chr v x).le).1]
 
@@ -257,15 +262,15 @@ theorem checkTerm_lift (v : Word ι) :
   · rw [lift_pos _ h]
     by_cases hxy : x = y
     · subst hxy
-      rw [if_pos rfl, if_pos rfl]
-      congr 4
+      rw [diagOp_same, diagOp_same]
+      congr 3
       unfold chr
       congr 1
       rw [← Finset.sum_subset (Finset.subset_univ (diffSites v 0))
         (fun i _ hi => by rw [off_supp i hi, zero_mul])]
       exact (Finset.sum_coe_sort (diffSites v 0) (fun i => v i * x i)).symm
-    · rw [if_neg hxy, if_neg fun h1 => hxy (eq_of_restrict h h1)]
-  · rw [lift_neg _ h, if_neg]
+    · rw [diagOp_ne _ hxy, diagOp_ne _ fun h1 => hxy (eq_of_restrict h h1)]
+  · rw [lift_neg _ h, diagOp_ne]
     rintro rfl
     exact h fun _ _ => rfl
 

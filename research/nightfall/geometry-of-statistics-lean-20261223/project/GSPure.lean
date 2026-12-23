@@ -86,13 +86,13 @@ theorem effect_vector {E : Op κ} (hE : Effect E) {a : Word κ → ℂ}
     have h := psd_add hE.1 hE.2
     rwa [add_sub_cancel] at h
   set s := form (1 : Op κ) a w with hs
-  let b : Word κ → ℂ := w + (-s) • a
+  obtain ⟨b, hb⟩ : ∃ b : Word κ → ℂ, b = w + (-s) • a := ⟨_, rfl⟩
   have hw : w = s • a + b := by
     funext x
-    simp only [b, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [hb, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     ring
   have hab : form (1 : Op κ) a b = 0 := by
-    simp only [b, form_add_right, form_smul_right, ha, ← hs]
+    simp only [hb, form_add_right, form_smul_right, ha, ← hs]
     ring
   have hba : form (1 : Op κ) b a = 0 := by
     rw [← form_star hone, hab, star_zero]
@@ -196,21 +196,21 @@ theorem traceDist_pure {N : Op κ} (hN : density N) {a : Word κ → ℂ}
 
 theorem traceDistance : claimTraceDistance := by
   intro ι _ _ M N hM hN h
-  let λ' := h.eigenvalues
+  let ev := h.eigenvalues
   let b : Word ι → Word ι → ℂ := fun k x => (h.eigenvectorBasis k) x
-  have hent : ∀ x y, (M - N) x y = ∑ k, (λ' k : ℂ) * (b k x * star (b k y)) :=
+  have hent : ∀ x y, (M - N) x y = ∑ k, (ev k : ℂ) * (b k x * star (b k y)) :=
     spectral_entries h
   have horth : ∀ k l, form (1 : Op ι) (b k) (b l) = if k = l then 1 else 0 := by
     intro k l
     rw [form_one]
     exact eigen_orthonormal h k l
-  have hexp : ∀ E : Op ι, (expect E (M - N)).re = ∑ k, λ' k * (form E (b k) (b k)).re := by
+  have hexp : ∀ E : Op ι, (expect E (M - N)).re = ∑ k, ev k * (form E (b k) (b k)).re := by
     intro E
-    have h1 : expect E (M - N) = ∑ k, (λ' k : ℂ) * form E (b k) (b k) := by
+    have h1 : expect E (M - N) = ∑ k, (ev k : ℂ) * form E (b k) (b k) := by
       unfold expect form
       simp only [hent, Finset.mul_sum]
-      have h1 : ∀ x, ∑ y, ∑ k, E x y * ((λ' k : ℂ) * (b k y * star (b k x))) =
-          ∑ k, ∑ y, (λ' k : ℂ) * (star (b k x) * E x y * b k y) := by
+      have h1 : ∀ x, ∑ y, ∑ k, E x y * ((ev k : ℂ) * (b k y * star (b k x))) =
+          ∑ k, ∑ y, (ev k : ℂ) * (star (b k x) * E x y * b k y) := by
         intro x
         rw [Finset.sum_comm]
         exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun y _ => by ring
@@ -218,21 +218,21 @@ theorem traceDistance : claimTraceDistance := by
       exact Finset.sum_comm
     rw [h1, Complex.re_sum]
     exact Finset.sum_congr rfl fun k _ => Complex.re_ofReal_mul _ _
-  have hzero : ∑ k, λ' k = 0 := by
+  have hzero : ∑ k, ev k = 0 := by
     have h1 := hexp 1
     simp only [horth, if_true, Complex.one_re, mul_one] at h1
     rw [← h1, expect_sub_right, expect_one, expect_one, hM.2, hN.2, sub_self, Complex.zero_re]
-  have hhalf : (∑ k, |λ' k|) / 2 = ∑ k, max (λ' k) 0 := by
-    have h1 : ∀ k, max (λ' k) 0 = (|λ' k| + λ' k) / 2 := by
+  have hhalf : (∑ k, |ev k|) / 2 = ∑ k, max (ev k) 0 := by
+    have h1 : ∀ k, max (ev k) 0 = (|ev k| + ev k) / 2 := by
       intro k
-      rcases le_total 0 (λ' k) with h0 | h0
+      rcases le_total 0 (ev k) with h0 | h0
       · rw [max_eq_left h0, abs_of_nonneg h0]
         ring
       · rw [max_eq_right h0, abs_of_nonpos h0]
         ring
     simp only [h1]
     rw [← Finset.sum_div, Finset.sum_add_distrib, hzero, add_zero]
-  show traceDist M N = (∑ k, |λ' k|) / 2
+  show traceDist M N = (∑ k, |ev k|) / 2
   rw [hhalf]
   refine le_antisymm (traceDist_le fun E hE => ?_) ?_
   · rw [hexp]
@@ -242,13 +242,13 @@ theorem traceDistance : claimTraceDistance := by
       have h2 : 0 ≤ (form (1 - E) (b k) (b k)).re := hE.2.2 _
       rw [form_sub_op, horth, if_pos rfl, Complex.sub_re, Complex.one_re] at h2
       linarith
-    rcases le_total 0 (λ' k) with h2 | h2
+    rcases le_total 0 (ev k) with h2 | h2
     · rw [max_eq_left h2]
       nlinarith
     · rw [max_eq_right h2]
       nlinarith
   · -- the projector onto the positive part
-    let c : Word ι → ℂ := fun k => if 0 ≤ λ' k then 1 else 0
+    let c : Word ι → ℂ := fun k => if 0 ≤ ev k then 1 else 0
     let E : Op ι := ∑ k, c k • pureOp (b k)
     have hres : (1 : Op ι) = ∑ k, pureOp (b k) := by
       have h1 := Unitary.coe_mul_star_self h.eigenvectorUnitary
@@ -266,7 +266,7 @@ theorem traceDistance : claimTraceDistance := by
         exact psd_pure _
     have hE : Effect E := by
       refine ⟨hsm c fun k => ?_, ?_⟩
-      · by_cases h0 : 0 ≤ λ' k
+      · by_cases h0 : 0 ≤ ev k
         · exact Or.inr (if_pos h0)
         · exact Or.inl (if_neg h0)
       · have h1 : 1 - E = ∑ k, (1 - c k) • pureOp (b k) := by
@@ -274,7 +274,7 @@ theorem traceDistance : claimTraceDistance := by
           rw [← hres]
         rw [h1]
         refine hsm (fun k => 1 - c k) fun k => ?_
-        by_cases h0 : 0 ≤ λ' k
+        by_cases h0 : 0 ≤ ev k
         · left
           simp only [c, if_pos h0, sub_self]
         · right
@@ -297,7 +297,7 @@ theorem traceDistance : claimTraceDistance := by
       simp only [E, form_sum_op, form_smul_op, h2, mul_ite, mul_one, mul_zero,
         Finset.sum_ite_eq', Finset.mem_univ, if_true]
     rw [h1]
-    rcases le_total 0 (λ' k) with h2 | h2
+    rcases le_total 0 (ev k) with h2 | h2
     · simp only [c, if_pos h2, Complex.one_re, mul_one, max_eq_left h2]
     · rcases h2.eq_or_lt with h3 | h3
       · simp [h3]
