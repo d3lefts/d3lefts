@@ -1,6 +1,6 @@
-# FLAGSHIP_UNIFICATION v2.0 (23 Dec 2026)
+# FLAGSHIP_UNIFICATION v2.1 (23 Dec 2026)
 
-- `FLAGSHIP_UNIFICATION_20261223.md` — the note, for `research/nightfall/` in d3lefts (not pushed).
+- `FLAGSHIP_UNIFICATION_20261223.md` — the note (v2.1: nested with The Calculus of Structure, RCPP and The Geometry of Statistics; a draft: it cites the two unpublished companions; dev approved adding it to d3lefts as a draft (23 Dec 20:09 UTC)). v2.0 text kept as `snapshots/FLAGSHIP_UNIFICATION_20261223_v2.0.md`.
 - `FLAGSHIP_UNIFICATION_20261202_v1.3_source.md` — the v1.3 text it builds on (d3lefts commit 1b93b39).
 - `tensor/` — scripts and outputs for Sections F and G; checksums in `tensor/SHA256SUMS`.
 - `tensor/rank_histogram.py` — tensor-rank histograms and C_L weights for L ≤ 4 (Section D), output in `tensor/out_rank_histogram.txt`.

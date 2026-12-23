@@ -1,6 +1,18 @@
-# NIGHTFALL flagship unification — 2026-12-23 v2.0
+# NIGHTFALL flagship unification — 2026-12-23 v2.1 (draft)
 
-Author: Devin J. Wright. Supersedes the 2 December note (v1–v1.3, `research/nightfall/FLAGSHIP_UNIFICATION_20261202.md`), whose sections A–D are carried over unchanged below. AI assistance: drafted with Claude (Anthropic); the Lean kernel is the checker for every result marked Lean.
+Author: Devin J. Wright. Supersedes the 2 December note (v1–v1.3, `research/nightfall/FLAGSHIP_UNIFICATION_20261202.md`), whose sections A–D are carried over unchanged below. Devin J. Wright conceived and directed the research, coordinated the AI systems used, and reviewed all of the work. Claude and ChatGPT assisted with the mathematics, drafting and verification scripts. The Lean kernel is the checker for every result marked Lean.
+
+## What changed from v2.0
+
+1. The note is now the map of a four-part programme. *The Calculus of Structure* (published), *Real Conditions, Possibilities, and Probabilities* (RCPP, in preparation) and *The Geometry of Statistics* (GoS, in preparation) each own a part, and this note owns the code-state invariants of Sections A–D and the bridges between the parts (new section "The programme and its companions").
+2. Section G is no longer open for linear parameter subspaces: RCPP's defect decomposition explains every recorded failure.
+3. F3 is now an instance of a criterion: GoS's certificate–measurement correspondence says exactly when the certificate threshold equals the determination order. F3 holds for L ≥ 2 only, since at L = 1 the threshold is 2 and the order is 3.
+4. F4 is answered for the seven-share encoding: the point certificate threshold stays 4 for every L (GoS).
+5. New bridge F5: Sections C and D give the full code-space determination order of C_L, 2·3^(L−1), from Lean statements.
+6. Corrections from the Flagship review of v2.0: layer 5 and F1–F3 are read over an infinite field K ⊇ F_2 (the threshold statement fails over F_2 itself); `cL_point_threshold` assumes an infinite field; two records missing from the repository's registry are added to the portfolio.
+7. The Lean package, its counts and every Lean statement are unchanged.
+
+Status of the companion citations: RCPP is cited from its core draft revision 2 and GoS from working draft v0.5, both dated 23 December 2026. Both are unpublished, so their theorem numbers may change; this version is a draft until they are released.
 
 ## What changed from v1.3
 
@@ -12,7 +24,26 @@ Author: Devin J. Wright. Supersedes the 2 December note (v1–v1.3, `research/ni
 
 ## Authority and scope
 
-Corpus: the 15 records of the [Zenodo community](https://zenodo.org/communities/nightfall-research/records) dated 24 November to 11 December 2026, as listed in `papers/publications.json`, `papers/flagship-corpus.json` and the manuscripts' bibliographies, plus *The Calculus of Structure* (23 December 2026). The live community page was not read for this version, so a record added after 11 December that the repository does not cite may be missing. Preserve historical identifiers, receipts, manuscript versions and the distinction between validity, novelty, publication and independent review. No published file is changed by this note.
+Corpus: the 15 records of the [Zenodo community](https://zenodo.org/communities/nightfall-research/records) dated 24 November to 11 December 2026, the two records added in the portfolio below, as listed in `papers/publications.json`, `papers/flagship-corpus.json` and the manuscripts' bibliographies, plus *The Calculus of Structure* (23 December 2026). The live community page was not read for this version, so a record added after 11 December that the repository does not cite may be missing. Preserve historical identifiers, receipts, manuscript versions and the distinction between validity, novelty, publication and independent review. No published file is changed by this note.
+
+## The programme and its companions
+
+Four documents share one representation of a system by its conditions C (sites, edits, budgets, admissible operations), possibilities P (feasible states and parameter sets) and probabilities M (laws and states observed through moments and marginals). Each owns one part, and each result has one home. The others cite it and do not restate it.
+
+| Document | Owns | Layers | Main objects | Status |
+|---|---|---|---|---|
+| *The Calculus of Structure* (published, doi:10.5281/zenodo.25568388) | the certificate filtration of edit systems | (C, P), layer 5 | J_r(A), composition, saturation, transversal and staircase laws | every new result in Lean (Section E) |
+| RCPP (in preparation) | passage from certificates to probabilities on linear codes | (C, P, M) | restriction defect, the moment space O_r, parity law for positive realization, coset blindness, certified series under products | Lean for the defect criterion (one inclusion as a hypothesis), the product law, coset blindness and positive separation; the rest written with exact checkers |
+| GoS (in preparation) | what marginals determine | (C, P, M) | determination orders K(ψ_ζ), the spanning weights σ and h_D, parent Hamiltonian and stability, classical order, composition, four-part defect table | Lean for the code-side statements and the quantum determination orders; the rest written with exact checkers |
+| This note | the code-state invariants and the bridges | layers 1–4, with 5 | components and centre (A), overlap identities (B), observable rank R_k (C), compositional filtration and tensor rank (D), bridges F, negative findings G | Lean for A–D and F (ledger) |
+
+How the parts fit:
+
+- **One integer per question.** For a binary linear code C, the minimum distance d is the certificate threshold (F1; the point case of RCPP's decomposition), the spanning weight σ is the order at which every phase state becomes determined (GoS), and the maximum weight is the order at which every code-space state is determined (F5). Always d ≤ σ ≤ max weight. For C_L these are 2^L, 2^L and 2·3^(L−1).
+- **Section C here and GoS answer different determination questions.** C treats all code-space mixed states with the support known: determination holds exactly when every Weyl label has cost at most k. GoS treats one pure phase state among all density matrices, where the support is part of what must be determined.
+- **Section B's V_k and RCPP's quotient.** The components of Section A are the cosets of V_k (`linear_component_iff`). RCPP's coset blindness says marginals on fewer than d_rel(W) qubits do not see coherence across W-cosets, the subspace version of the equal-marginals statement in Section B.
+- **Section D and GoS Part 4.** The compositional filtration counts sums of low-weight words (`filtration_rank`). GoS identifies the rank ball of the generation–extraction duality with the syndrome image of a Hamming ball, and the classical determination order with its saturation point. For C_L the two meet in the tensor-rank filtration of Section D.
+- **Defects.** GoS's defect table separates four ways certificate thresholds and determination orders can differ: nonreduced (RCPP), spanning (σ − d), support (h_D − σ) and intersection. Section G's subspace failures are the nonreduced row.
 
 ## Unified representation (five layers)
 
@@ -24,11 +55,11 @@ A problem is (source law, feasible states, task, permitted observations/transiti
 4. a **resource filtration** specifying actual cost;
 5. a **certificate filtration** specifying which polynomial certificates of membership survive a budget of coordinate edits.
 
-Layer 5 is defined as follows. An edit system is a set A ⊆ K^p with a polynomial encoding Φ: K^p → K^P whose pullback is surjective. For r ≥ 1 let Z_r(A) be the set of points of K^P reached from Φ(A) by changing at most r−1 coordinates, and put
+Layer 5 is defined as follows. Let K be an infinite field. An edit system is a set A ⊆ K^p with a polynomial encoding Φ: K^p → K^P whose pullback is surjective. For r ≥ 1 let Z_r(A) be the set of points of K^P reached from Φ(A) by changing at most r−1 coordinates, and put
 
     J_r(A) = Φ^* I(Z_r(A)) ⊆ K[a_1, …, a_p].
 
-The chain J_1(A) ⊇ J_2(A) ⊇ ⋯ is the obstruction filtration. Its limit as the code grows is the differential power of I(A), the symbolic power in characteristic zero. For a binary linear code C and A = {0}, J_r is the ideal generated by products of r distinct coordinate forms; this is the point where layer 5 meets Sections B–D, whose objects are built from the same codes.
+The chain J_1(A) ⊇ J_2(A) ⊇ ⋯ is the obstruction filtration. Its limit as the code grows is the differential power of I(A), the symbolic power in characteristic zero. A binary code is read over an infinite field K ⊇ F_2 through Φ ⊗ K. This leaves the coordinate forms, the minimum distance and every relative distance d_rel(W) unchanged (RCPP, extension of scalars). Over F_2 itself the vanishing ideals change (y² + y vanishes on F_2), so the statements below fail there for r ≥ 2. For a binary linear code C and A = {0}, J_r is then the ideal generated by products of r distinct coordinate forms; this is the point where layer 5 meets Sections B–D, whose objects are built from the same codes.
 
 
 ### E. Certificate layer: The Calculus of Structure (Lean)
@@ -53,11 +84,11 @@ How layer 5 sits beside layers 1–4: Section A's components and Section B's spa
 
 ### F. Bridges between the certificate layer and Sections B and D
 
-**F1 (point threshold = minimum distance).** Let C ⊆ K^n be a linear code of dimension k with coordinate forms ℓ_1, …, ℓ_n on K^k and minimum distance d, and let I_r be the ideal generated by products of r distinct ℓ_i (so I_r = J_r({0}) by Prop 2.6). Then I_r = m^r if and only if r ≤ d.
+**F1 (point threshold = minimum distance).** Let C ⊆ K^n be a linear code of dimension k with coordinate forms ℓ_1, …, ℓ_n on K^k and minimum distance d, and let I_r be the ideal generated by products of r distinct ℓ_i (so I_r = J_r({0}) by Prop 2.6 when K is infinite; for a binary code take K ⊇ F_2 infinite). Then I_r = m^r if and only if r ≤ d.
 
 *Proof.* (≤ d, known: Tohăneanu and the references in the monograph's Section 2.) A codeword of weight w vanishes on n−w coordinates, so r ≤ d means that every n−r+1 of the forms span (K^k)^*. Induct on r; r = 1 holds because all n forms span. For r ≥ 2 and each i, the other n−1 forms have the same property for r−1 (each of their (n−1)−(r−1)+1 = n−r+1-subsets spans), so their (r−1)-fold products span all forms of degree r−1. Multiplying by ℓ_i gives ℓ_i·Sym^{r−1} ⊆ I_r for every i, and since the ℓ_i span, Sym^r ⊆ I_r. (> d) Take x with ℓ(x) a codeword of weight d. Every product of d+1 distinct forms vanishes at x, while a linear form λ with λ(x) ≠ 0 gives λ^{d+1}(x) ≠ 0. So λ^{d+1} ∈ m^{d+1} \ I_{d+1}. ∎
 
-The proof is elementary and uses no characteristic assumption. Lean: `foldIdeal_eq_pow_iff` (any field) and, through `obstruction_point`, `obstruction_point_threshold` (infinite fields).
+The proof is elementary, and the equivalence I_r = m^r ⟺ r ≤ d holds over every field. Its reading as a statement about J_r needs K infinite. Lean: `foldIdeal_eq_pow_iff` (any field) and, through `obstruction_point`, `obstruction_point_threshold` (infinite fields).
 
 **F2 (tensor threshold law for points).** For linear codes C_1, C_2 with distances d_1, d_2, the tensor code C_1 ⊗ C_2 has distance d_1 d_2 (classical; MacWilliams–Sloane, Ch. 18). By F1 the saturation threshold of a point is multiplicative:
 
@@ -65,11 +96,15 @@ The proof is elementary and uses no characteristic assumption. Lean: `foldIdeal_
 
 This is a consequence of known facts, not a new theorem; what it adds is the reading in layer 5. Lean: `tensor_minDist` (the product-code distance, proved, not assumed) and `tensor_point_threshold`.
 
-**F3 (Geometry Before Coherence).** For C_L = [3,2,2]^⊗L, Section D shows d = 2^L. By F2 the certificate filtration of a point saturates exactly through r = 2^L: J_r = m^r for r ≤ 2^L and J_{2^L+1} ≠ m^{2^L+1}. Lean: `cL_minDist`, `cL_point_threshold`, over every field and every L. *Geometry Before Coherence* (doi:10.5281/zenodo.24706943) proves that every equal-amplitude coherent state on C_L is determined among all density matrices by marginals of order 2^L and no lower. So the edit threshold of layer 5 and the quantum determination order agree on C_L. A theorem identifying the two orders for other codes is **not** claimed; Section C already shows that full mixed-state determination is governed by max cost(g, λ), a different invariant.
+**F3 (Geometry Before Coherence).** For C_L = [3,2,2]^⊗L, Section D shows d = 2^L. By F2 the certificate filtration of a point saturates exactly through r = 2^L over an infinite field K ⊇ F_2: J_r = m^r for r ≤ 2^L and J_{2^L+1} ≠ m^{2^L+1}. Lean: `cL_minDist` (over every field) and `cL_point_threshold` (over infinite fields). *Geometry Before Coherence* (doi:10.5281/zenodo.24706943) proves, for L ≥ 2, that every equal-amplitude coherent state on C_L is determined among all density matrices by marginals of order 2^L and no lower. So for L ≥ 2 the edit threshold of layer 5 and the quantum determination order agree on C_L. At L = 1 they differ: the threshold is 2, while every phase state on [3,2,2] needs order 3 (Branch to Find, table of phase-memory orders; GoS, exact law).
 
-**F4 (Branch to Find, Magic to Hide).** Its iterated seven-share encoding (doi:10.5281/zenodo.25079019) transports risk profiles and marginal orders by 3^L, the factor d_L of the iterated encoding in its proof. The certificate-layer analogue for concatenation is open here: the distance of a concatenated code is at least the product, so F1 gives P_* ≥ d_out·d_in, but neither equality nor a profile-level transport law for J_• is proved.
+GoS explains when this happens. On a binary reached code (intersecting codes are reached) whose nonzero coordinates do not carry [3,2,2], every phase state is determined exactly at the certificate threshold if and only if σ = d, that is, if and only if C is spanned by its minimum-weight words (GoS, certificate–measurement correspondence; written deduction from its exact law and Tohăneanu's theorem). For C_L both hypotheses are Lean statements here: `cL_intersecting` and `cL_minSpan`. So F3 for L ≥ 2 is an instance of that criterion, and [3,2,2] is its one exception. Section C governs a different question, the determination of all code-space mixed states, which F5 settles for C_L.
 
-### G. What failed (tensor law beyond points)
+**F4 (Branch to Find, Magic to Hide).** Its iterated seven-share encoding (doi:10.5281/zenodo.25079019) transports risk profiles and marginal orders by 3^L. It is a coset concatenation (inner code the simplex code [7,3,4], coset representative the all-ones word), whose minimum distance is min(d(R), δ·d(A)) with δ the weight of the coset. It is not the product of the two distances. For this encoding the point certificate threshold stays 4 at every level L, while σ and h_D grow by 3^L and every phase state needs order at least 3^L·σ(A) (GoS, coset concatenation; written proof, checked on 3,000 random cases). So the certificate layer does not transport by 3^L here: concatenation separates the certificate threshold from the determination order, while tensor products multiply both. A profile-level transport law for J_• under concatenation is still open.
+
+**F5 (full code-space determination of C_L).** Sections C and D determine the order at which local marginals fix every code-space state of C_L, with the support known. For an intersecting code with a nonzero word of weight ≤ k, the locality ball is W_k × C* (`ball_eq_of_intersecting`). So every Weyl label has cost ≤ k exactly when every codeword has weight ≤ k, that is, when k is at least the maximum weight. The maximum weight of C_L is 2·3^(L−1), and it is attained (`cL_weight_le`, `cL_weight_attained`). Hence every code-space state is determined by its k-body marginals for k ≥ 2·3^(L−1) (`determined_of_ball_eq_univ`). For k < 2·3^(L−1), every state ρ ≥ δ·1 has a different state with the same k-local expectations (`indistinguishable_of_not_mem_ball`). Each step is a Lean statement; their combination is written here. This is the full-code-space order 2·3^(L−1) of *Geometry Before Coherence*, whose proof also certifies the support among all density matrices. That support step is not part of Section C.
+
+### G. What failed (tensor law beyond points), and what explains it
 
 The natural next case is a linear subspace W ⊆ K^k of parameters with a linear code; a tensor law for such W would extend F2. Exact computations over Q (Singular, random integer codes with k ∈ {2,3}, n ≤ 6) show that the saturation threshold of W has no simple formula of the two expected kinds:
 
@@ -78,15 +113,20 @@ The natural next case is a linear subspace W ⊆ K^k of parameters with a linear
 
 So a tensor law for parameter sets beyond points needs a new invariant of non-reduced type first. No such law is claimed.
 
+**The invariant (RCPP).** For a linear parameter subspace W and any linear code over an infinite field, J_r(W) = I(W)^r fails in exactly two ways. Above the relative distance (r > d_rel) the failure comes from collisions. At or below it, the failure is a nonreduced defect, which in characteristic 0 is dual to a space O_r of degree-r moment tensors. Hence τ(W) = max{r ≤ d_rel(W) : O_r = 0} (RCPP, defect decomposition). The d_rel mismatches above are nonreduced defects: in the example, within two edits no point outside Φ(W) is reached, yet O_3 ≠ 0. RCPP's primal and dual checkers agree with Singular in 191 of 191 code–order pairs on 55 codes, and the gap d_rel − τ is unbounded. Status at the source: the collision part is in Lean; the degree-r criterion is in Lean with the inclusion J_r ⊆ I(W)^r as a hypothesis; the dual form is written. RCPP also proves that the certified series is multiplicative under block products, the subspace analogue of F2 for block encodings. A tensor law for nonreduced defects under tensor products of codes remains open (GoS defect table), and nonlinear parameter sets are not covered.
+
 Replay (in `tensor/`): `python3 -I scripts/subspace_threshold.py "$(cat CL2_generator.json)" '[]' 5` (C_2: thresholds through 4, fails at 5; output `out_CL2_point.txt`); `python3 -I scripts/search_subspace.py 1 25` (`out_search1.jsonl`); `python3 -I scripts/packing.py 7 30` (`out_packing7.jsonl`).
 
 
 ## Portfolio transfers — updated
 
-The v1 list of thirteen records stands, with two additions:
+The v1 list of thirteen records stands, with these additions:
 
 - **Branch to Find, Magic to Hide v2.2** (11 December 2026, doi:10.5281/zenodo.25079019) — continuous selection versus questionnaires; exact stabilizer and phase orders of code states; 3^L transport (F4).
 - **The Calculus of Structure** (23 December 2026, doi:10.5281/zenodo.25568388) — the certificate layer (E).
+- **You Are Living in a Computer Simulation: A Mathematical Theory of Global Self-Projection** (7 December 2026, doi:10.5281/zenodo.24917114, as cited in the bibliography of Branch to Find) — missing from the repository's registry used for v2.0.
+- **Effective Finite Structural Classification** (DOI to be confirmed; the Flagship review gives zenodo.25438789, which is not in the repository's registry) — missing from the registry used for v2.0.
+- **Real Conditions, Possibilities, and Probabilities** and **The Geometry of Statistics** (in preparation) — the companions described above.
 
 Fit of each record to the certificate layer, closest first: Geometry Before Coherence (F3), Branch to Find (F4), Nonadaptive Classical Simulation of Tensor-Character Oracles (tensor codes; needs a tensor law beyond points, G), Staged Wyner Simulation and Tensor-Code Representation Obstructions (same route), Exact Adaptive Phase Retrieval over Finite Fields (finite fields, where Thms 5.1 and 6.9 of E need infinite ones), Beyond Common Information (additive collision loci, not coordinate edits). No bridge to edit ideals is proposed for the other nine.
 
@@ -105,10 +145,12 @@ Lean package: `NIGHTFALL_flagship_unification_lean_2026-12-23_v2.zip`, SHA-256 `
 | E (the Calculus) | Lean | see Section E |
 | F1 | Lean | `foldIdeal_eq_pow_iff`, `obstruction_point_threshold` |
 | F2 and the product-code distance | Lean | `tensor_minDist`, `tensor_point_threshold` |
-| F3 (distance and threshold of C_L) | Lean | `cL_minDist`, `cL_point_threshold` |
-| F3 (equality with the coherent determination order of *Geometry Before Coherence*) | comparison with the published statement | — |
-| F4 | open | — |
-| G | exact Singular computations; negative findings | — |
+| F3 (distance of C_L, any field; threshold of C_L, infinite fields) | Lean | `cL_minDist`, `cL_point_threshold` |
+| F3 (equality with the coherent determination order for L ≥ 2) | comparison with the published statement of *Geometry Before Coherence*; the general criterion is GoS's written deduction, and its code-side hypotheses for C_L are Lean | `cL_intersecting`, `cL_minSpan` |
+| F4 (seven-share encoding: certificate threshold stays 4) | written proof with checker, in GoS | — |
+| F5 (code-space determination of C_L at 2·3^(L−1)) | each step Lean; the combination written | `ball_eq_of_intersecting`, `cL_weight_le`, `cL_weight_attained`, `determined_of_ball_eq_univ`, `indistinguishable_of_not_mem_ball` |
+| G (negative findings) | exact Singular computations | — |
+| G (explanation for linear subspaces) | in RCPP: collision part Lean, degree-r criterion Lean with one inclusion as hypothesis, dual form written; 191/191 checker agreement | — |
 | A: common functions of complement views = functions of components | Lean | `common_part_iff` |
 | A: generated algebra = direct sum of full matrix algebras of components (k ≥ 1) | Lean | `adjoin_compressed_eq_blockDiag` |
 | A: center = functions of the component label | Lean | `mem_center_blockDiag_iff` |
@@ -132,13 +174,14 @@ Lean package: `NIGHTFALL_flagship_unification_lean_2026-12-23_v2.zip`, SHA-256 `
 | D: move budget = tensor rank; counting bounds; slicing bound 2^(L−1) | Lean | `cL_movePath_iff`, `card_rankLE_le`, `complete_generation_bound`, `fraction_rankLE_le`, `rankLE_slice` |
 | D: tensor-rank histograms for L ≤ 4 | finite computation, reproduced by `tensor/rank_histogram.py` (matches the v1.3 table) | — |
 
-The note is certified at the manuscript level for the rows marked Lean. The rows not in Lean are named above. No part has an independent human referee.
+The note is certified at the manuscript level for the rows marked Lean. The rows not in Lean are named above. Rows resting on RCPP or GoS cite their 23 December drafts and keep the status those drafts give.
 
 ## Next steps
 
 1. Lean for the remaining steps: the passage from the counting form of B to Shannon quantities, and the Hermitian real-dimension remark of C.
-2. Find the invariant governing the threshold of a linear subspace (G) before attempting a tensor law for general parameter sets.
-3. Concatenation law for J_• (F4).
+2. Section G is answered for linear parameter subspaces (RCPP). Open: nonlinear parameter sets, and the behaviour of nonreduced defects under tensor products of codes.
+3. F4 is answered for the seven-share encoding (GoS). Open: a profile-level transport law for J_• under concatenation.
+4. A single Lean theorem for F5 joining `ball_eq_of_intersecting`, `cL_weight_attained` and the determination statements, and a support certificate so that it covers all density matrices.
 
 ---
 
