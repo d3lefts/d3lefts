@@ -1,0 +1,14 @@
+{
+  "id": "ds-product-code",
+  "directory": "research/nightfall/distance-saturation-20261223",
+  "modules": ["DSProductCode", "DSMain"],
+  "declarations": [
+    "Nightfall.DistanceSaturation.weight2_eq_sum_cols",
+    "Nightfall.DistanceSaturation.card_nonzero_rows_ge",
+    "Nightfall.DistanceSaturation.sum_nonzero_rows_ge",
+    "Nightfall.DistanceSaturation.weight2_ge",
+    "Nightfall.DistanceSaturation.tensor_infoSet",
+    "Nightfall.DistanceSaturation.zmod2_eq_one_of_ne_zero",
+    "Nightfall.DistanceSaturation.minWeight_rankOne"
+  ]
+}
