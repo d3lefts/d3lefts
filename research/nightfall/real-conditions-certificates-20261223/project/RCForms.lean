@@ -1,0 +1,420 @@
+import RCTensor
+
+/-! # Forms attached to functionals on tensors, and the edit arrangement -/
+
+open scoped TensorProduct
+open MvPolynomial Nightfall.Composition
+
+namespace Nightfall.RealCond
+
+section Forms
+
+variable {K : Type} [Field K] {σ : Type} [Fintype σ] [DecidableEq σ]
+variable {V : Type} [AddCommGroup V] [Module K V]
+
+theorem vec_expand (a : σ → K) : a = ∑ k, a k • (Pi.single k (1 : K) : σ → K) := by
+  funext i
+  simp [Finset.sum_apply, Pi.single_apply]
+
+theorem eval_linForm (lam : (σ → K) →ₗ[K] K) (a : σ → K) : eval a (linForm lam) = lam a := by
+  conv_rhs => rw [vec_expand a, map_sum]
+  simp only [linForm, map_sum, map_mul, eval_C, eval_X, map_smul, smul_eq_mul]
+  exact Finset.sum_congr rfl fun k _ => mul_comm _ _
+
+theorem linForm_homogeneous (lam : (σ → K) →ₗ[K] K) : (linForm lam).IsHomogeneous 1 :=
+  IsHomogeneous.sum _ _ _ fun _ _ => isHomogeneous_C_mul_X _ _
+
+/-- The form `a ↦ g((T a)^{⊗r})` of a functional `g` on `V^{⊗r}`. -/
+noncomputable def formOf (r : ℕ) (T : (σ → K) →ₗ[K] V) (g : Module.Dual K (⨂[K] _ : Fin r, V)) :
+    MvPolynomial σ K :=
+  ∑ j : Fin r → σ, C (g (PiTensorProduct.tprod K fun i => T (Pi.single (j i) 1))) *
+    ∏ i, X (j i)
+
+theorem eval_formOf (r : ℕ) (T : (σ → K) →ₗ[K] V) (g : Module.Dual K (⨂[K] _ : Fin r, V))
+    (a : σ → K) : eval a (formOf r T g) = g (tpow K r (T a)) := by
+  have h : tpow K r (T a) = ∑ j : Fin r → σ, (∏ i, a (j i)) •
+      PiTensorProduct.tprod K fun i => T (Pi.single (j i) 1) := by
+    have hT : T a = ∑ k, a k • T (Pi.single k 1) := by
+      conv_lhs => rw [vec_expand a, map_sum]
+      exact Finset.sum_congr rfl fun k _ => map_smul _ _ _
+    unfold tpow
+    rw [hT, MultilinearMap.map_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    exact MultilinearMap.map_smul_univ _ (fun i => a (j i)) fun i => T (Pi.single (j i) 1)
+  rw [h, map_sum, formOf, map_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [map_smul, smul_eq_mul, map_mul, eval_C, map_prod, mul_comm]
+  simp only [eval_X]
+
+theorem formOf_homogeneous (r : ℕ) (T : (σ → K) →ₗ[K] V)
+    (g : Module.Dual K (⨂[K] _ : Fin r, V)) : (formOf r T g).IsHomogeneous r := by
+  refine IsHomogeneous.sum _ _ _ fun j _ => ?_
+  have h := IsHomogeneous.prod (Finset.univ : Finset (Fin r))
+    (fun i => (X (j i) : MvPolynomial σ K)) (fun _ => 1) fun i _ => isHomogeneous_X K (j i)
+  have h2 := (isHomogeneous_C σ
+    (g (PiTensorProduct.tprod K fun i => T (Pi.single (j i) 1)))).mul h
+  simpa using h2
+
+/-- `formOf` as a linear map. -/
+noncomputable def formMap (r : ℕ) (T : (σ → K) →ₗ[K] V) :
+    Module.Dual K (⨂[K] _ : Fin r, V) →ₗ[K] MvPolynomial σ K where
+  toFun := formOf r T
+  map_add' g h := by
+    simp only [formOf, LinearMap.add_apply, map_add, add_mul, Finset.sum_add_distrib]
+  map_smul' c g := by
+    simp only [formOf, LinearMap.smul_apply, smul_eq_mul, map_mul, RingHom.id_apply,
+      smul_eq_C_mul, Finset.mul_sum, mul_assoc]
+
+/-- The functional `⊗ μ_i`. -/
+noncomputable def prodFunctional (r : ℕ) (m : Fin r → V →ₗ[K] K) :
+    Module.Dual K (⨂[K] _ : Fin r, V) :=
+  PiTensorProduct.lift ((MultilinearMap.mkPiAlgebra K (Fin r) K).compLinearMap m)
+
+theorem prodFunctional_tprod (r : ℕ) (m : Fin r → V →ₗ[K] K) (y : Fin r → V) :
+    prodFunctional r m (PiTensorProduct.tprod K y) = ∏ i, m i (y i) := by
+  unfold prodFunctional
+  rw [PiTensorProduct.lift.tprod]
+  simp
+
+theorem prodFunctional_tpow (r : ℕ) (m : V →ₗ[K] K) (y : V) :
+    prodFunctional r (fun _ => m) (tpow K r y) = m y ^ r := by
+  unfold tpow
+  rw [prodFunctional_tprod]
+  simp
+
+variable [Infinite K]
+
+theorem formOf_prodFunctional (r : ℕ) (T : (σ → K) →ₗ[K] V) (m : Fin r → V →ₗ[K] K) :
+    formOf r T (prodFunctional r m) = ∏ i, linForm ((m i).comp T) := by
+  apply MvPolynomial.funext
+  intro a
+  rw [eval_formOf, map_prod]
+  unfold tpow
+  rw [prodFunctional_tprod]
+  exact Finset.prod_congr rfl fun i _ => (eval_linForm _ a).symm
+
+theorem formOf_eq_zero_iff (r : ℕ) (T : (σ → K) →ₗ[K] V)
+    (g : Module.Dual K (⨂[K] _ : Fin r, V)) :
+    formOf r T g = 0 ↔ ∀ t ∈ moments r (LinearMap.range T : Set V), g t = 0 := by
+  constructor
+  · intro h t ht
+    have hle : moments r (LinearMap.range T : Set V) ≤ LinearMap.ker g := by
+      refine Submodule.span_le.mpr ?_
+      rintro _ ⟨_, ⟨a, rfl⟩, rfl⟩
+      rw [SetLike.mem_coe, LinearMap.mem_ker, ← eval_formOf, h, map_zero]
+    exact hle ht
+  · intro h
+    apply MvPolynomial.funext
+    intro a
+    rw [eval_formOf, map_zero]
+    exact h _ (Submodule.subset_span ⟨T a, ⟨a, rfl⟩, rfl⟩)
+
+/-- A linear polynomial is the form of a functional. -/
+theorem exists_linForm {p : MvPolynomial σ K} (hp : p.IsHomogeneous 1) :
+    ∃ lam : (σ → K) →ₗ[K] K, p = linForm lam := by
+  refine ⟨∑ k, p.coeff (Finsupp.single k 1) • LinearMap.proj k, ?_⟩
+  apply MvPolynomial.funext
+  intro a
+  rw [eval_linForm]
+  conv_lhs => rw [RCPP.eq_linear_of_isHomogeneous_one hp]
+  simp [LinearMap.sum_apply]
+
+/-- `I(W)` is generated by the linear forms vanishing on `W`. -/
+theorem idealOf_eq_span [DecidableEq K] (W : Submodule K (σ → K)) :
+    idealOf W = Ideal.span {p | ∃ lam : (σ → K) →ₗ[K] K, (∀ w ∈ W, lam w = 0) ∧
+      p = linForm lam} := by
+  have hW : RCPP.IsSubspaceSet (W : Set (σ → K)) :=
+    ⟨W.zero_mem, fun a ha b hb => W.add_mem ha hb, fun y hy t => W.smul_mem t hy⟩
+  unfold idealOf
+  rw [RCPP.vanishingIdeal_subspace_eq_span_linear hW]
+  congr 1
+  ext p
+  constructor
+  · rintro ⟨hp, hh⟩
+    obtain ⟨lam, rfl⟩ := exists_linForm hh
+    refine ⟨lam, fun w hw => ?_, rfl⟩
+    rw [← eval_linForm]
+    exact (Recoverability.mem_vanishingIdeal _ _).mp hp w hw
+  · rintro ⟨lam, hlam, rfl⟩
+    refine ⟨(Recoverability.mem_vanishingIdeal _ _).mpr fun w hw => ?_, linForm_homogeneous lam⟩
+    rw [eval_linForm]
+    exact hlam w hw
+
+theorem mem_idealOf (W : Submodule K (σ → K)) (f : MvPolynomial σ K) :
+    f ∈ idealOf W ↔ ∀ w ∈ W, eval w f = 0 :=
+  Recoverability.mem_vanishingIdeal _ _
+
+/-- Products of `r` linear forms vanishing on `W`. -/
+def linProducts (W : Submodule K (σ → K)) (r : ℕ) : Set (MvPolynomial σ K) :=
+  {p | ∃ lam : Fin r → (σ → K) →ₗ[K] K, (∀ i, ∀ w ∈ W, lam i w = 0) ∧
+    p = ∏ i, linForm (lam i)}
+
+theorem homogeneousComponent_mul_linear (n : ℕ) (P : MvPolynomial σ K) {l : MvPolynomial σ K}
+    (hl : l.IsHomogeneous 1) :
+    homogeneousComponent (n + 1) (P * l) = homogeneousComponent n P * l := by
+  classical
+  conv_lhs => rw [← sum_homogeneousComponent P, Finset.sum_mul, map_sum]
+  have hh : ∀ m, (homogeneousComponent m P * l).IsHomogeneous (m + 1) := fun m =>
+    (homogeneousComponent_isHomogeneous m P).mul hl
+  rw [Finset.sum_eq_single n]
+  · rw [homogeneousComponent_of_mem (hh n), if_pos rfl]
+  · intro m _ hmn
+    rw [homogeneousComponent_of_mem (hh m), if_neg]
+    omega
+  · intro hn
+    have hlt : P.totalDegree < n := by simpa [Finset.mem_range, Nat.lt_succ_iff] using hn
+    rw [homogeneousComponent_eq_zero n P hlt, zero_mul, map_zero]
+
+/-- The degree-`r` part of an element of `I(W)^r` is a linear combination of products of `r`
+linear forms vanishing on `W`. -/
+theorem component_mem_span_products [DecidableEq K] (W : Submodule K (σ → K)) (r : ℕ) :
+    ∀ f ∈ idealOf W ^ r, homogeneousComponent r f ∈ Submodule.span K (linProducts W r) := by
+  induction r with
+  | zero =>
+    intro f _
+    rw [homogeneousComponent_zero, ← mul_one (C (coeff 0 f)), ← smul_eq_C_mul]
+    refine Submodule.smul_mem _ _ (Submodule.subset_span ⟨fun i => i.elim0, fun i => i.elim0, ?_⟩)
+    simp
+  | succ r ih =>
+    intro f hf
+    rw [pow_succ] at hf
+    refine Submodule.mul_induction_on hf ?_ ?_
+    · intro m hm n hn
+      rw [idealOf_eq_span W] at hn
+      induction hn using Submodule.span_induction generalizing m with
+      | mem p hp =>
+        obtain ⟨lam, hlam, rfl⟩ := hp
+        rw [homogeneousComponent_mul_linear r m (linForm_homogeneous lam)]
+        have hm' := ih m hm
+        induction hm' using Submodule.span_induction with
+        | mem q hq =>
+          obtain ⟨mu, hmu, rfl⟩ := hq
+          refine Submodule.subset_span ⟨Fin.snoc mu lam, ?_, ?_⟩
+          · intro i
+            refine Fin.lastCases ?_ (fun i => ?_) i
+            · simpa using hlam
+            · simpa using hmu i
+          · rw [Fin.prod_univ_castSucc]
+            simp
+        | zero =>
+          rw [zero_mul]
+          exact Submodule.zero_mem _
+        | add a b _ _ ha hb =>
+          rw [add_mul]
+          exact Submodule.add_mem _ ha hb
+        | smul c a _ ha =>
+          rw [smul_mul_assoc]
+          exact Submodule.smul_mem _ c ha
+      | zero =>
+        rw [mul_zero, map_zero]
+        exact Submodule.zero_mem _
+      | add a b _ _ ha hb =>
+        rw [mul_add, map_add]
+        exact Submodule.add_mem _ (ha m hm) (hb m hm)
+      | smul c a _ ha =>
+        rw [smul_eq_mul, ← mul_assoc]
+        exact ha (m * c) (Ideal.mul_mem_right _ _ hm)
+    · intro a b ha hb
+      rw [map_add]
+      exact Submodule.add_mem _ ha hb
+
+/-- Every degree-`r` element of `I(ker T)^r` is the form of a functional. -/
+theorem exists_formOf [DecidableEq K] (T : (σ → K) →ₗ[K] V) (r : ℕ) {f : MvPolynomial σ K}
+    (hf : f ∈ idealOf (LinearMap.ker T) ^ r) (hh : f.IsHomogeneous r) :
+    ∃ g : Module.Dual K (⨂[K] _ : Fin r, V), formOf r T g = f := by
+  have h := component_mem_span_products _ r f hf
+  rw [RCPP.homogeneousComponent_eq_self hh] at h
+  have hle : Submodule.span K (linProducts (LinearMap.ker T) r) ≤ LinearMap.range (formMap r T) := by
+    refine Submodule.span_le.mpr ?_
+    rintro _ ⟨lam, hlam, rfl⟩
+    have hfac : ∀ i, ∃ m : V →ₗ[K] K, m.comp T = lam i := by
+      intro i
+      have h1 : lam i ∈ (LinearMap.ker T).dualAnnihilator :=
+        (Submodule.mem_dualAnnihilator _).mpr (hlam i)
+      rw [← LinearMap.range_dualMap_eq_dualAnnihilator_ker] at h1
+      obtain ⟨m, hm⟩ := h1
+      exact ⟨m, hm⟩
+    choose m hm using hfac
+    refine ⟨prodFunctional r m, ?_⟩
+    show formOf r T _ = _
+    rw [formOf_prodFunctional]
+    exact Finset.prod_congr rfl fun i _ => by rw [hm i]
+  obtain ⟨g, hg⟩ := hle h
+  exact ⟨g, hg⟩
+
+/-- Forms of functionals on `V^{⊗r}` lie in `I(ker T)^r`. -/
+theorem formOf_mem [DecidableEq K] [FiniteDimensional K V] (T : (σ → K) →ₗ[K] V) (r : ℕ)
+    (g : Module.Dual K (⨂[K] _ : Fin r, V)) : formOf r T g ∈ idealOf (LinearMap.ker T) ^ r := by
+  let b := Module.finBasis K V
+  have hform : formOf r T g = ∑ j : Fin r → Fin (Module.finrank K V),
+      C (g (PiTensorProduct.tprod K fun i => b (j i))) *
+        ∏ i, linForm ((b.coord (j i)).comp T) := by
+    apply MvPolynomial.funext
+    intro a
+    have hT : T a = ∑ k, b.coord k (T a) • b k := (b.sum_repr (T a)).symm
+    have h : tpow K r (T a) = ∑ j : Fin r → Fin (Module.finrank K V),
+        (∏ i, b.coord (j i) (T a)) • PiTensorProduct.tprod K fun i => b (j i) := by
+      unfold tpow
+      conv_lhs => rw [hT]
+      rw [MultilinearMap.map_sum]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      exact MultilinearMap.map_smul_univ _ (fun i => b.coord (j i) (T a)) fun i => b (j i)
+    rw [eval_formOf, h, map_sum, map_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [map_smul, smul_eq_mul, map_mul, eval_C, map_prod, mul_comm]
+    simp only [eval_linForm, LinearMap.comp_apply]
+  rw [hform]
+  refine Submodule.sum_mem _ fun j _ => Ideal.mul_mem_left _ _ ?_
+  have h := Ideal.prod_mem_prod (s := (Finset.univ : Finset (Fin r)))
+    (I := fun _ => idealOf (LinearMap.ker T))
+    (x := fun i => linForm ((b.coord (j i)).comp T)) fun i _ => by
+      rw [mem_idealOf]
+      intro w hw
+      rw [eval_linForm, LinearMap.comp_apply, LinearMap.mem_ker.mp hw, map_zero]
+  simpa using h
+
+end Forms
+
+section Edit
+
+variable {K : Type} [Field K] [DecidableEq K] {σ ι : Type} [Fintype σ] [DecidableEq σ]
+  [Fintype ι] [DecidableEq ι]
+
+theorem encode_coordForm (Φ : (σ → K) →ₗ[K] (ι → K)) (a : σ → K) :
+    encode (coordForm Φ) a = Φ a := by
+  funext i
+  exact eval_linForm _ a
+
+theorem encode_image (Φ : (σ → K) →ₗ[K] (ι → K)) (W : Submodule K (σ → K)) :
+    encode (coordForm Φ) '' (W : Set (σ → K)) = (wordSpace Φ W : Set (ι → K)) := by
+  ext z
+  constructor
+  · rintro ⟨a, ha, rfl⟩
+    exact ⟨a, ha, (encode_coordForm Φ a).symm⟩
+  · rintro ⟨a, ha, rfl⟩
+    exact ⟨a, ha, encode_coordForm Φ a⟩
+
+theorem mem_editSet {U : Submodule K (ι → K)} {r : ℕ} {z : ι → K} :
+    z ∈ editSet U r ↔ ∃ S : Finset ι, S.card < r ∧ z ∈ U ⊔ siteSpace K S := by
+  unfold editSet
+  simp only [Set.mem_iUnion, SetLike.mem_coe, Subtype.exists, exists_prop]
+
+theorem weight_le_iff {z : ι → K} {s : ℕ} :
+    weight z ≤ s ↔ ∃ S : Finset ι, S.card ≤ s ∧ z ∈ siteSpace K S := by
+  classical
+  constructor
+  · intro h
+    refine ⟨Finset.univ.filter fun i => z i ≠ 0, ?_, fun i hi => ?_⟩
+    · unfold weight at h
+      convert h
+    · by_contra hne
+      exact hi (Finset.mem_filter.mpr ⟨Finset.mem_univ i, hne⟩)
+  · rintro ⟨S, hS, hz⟩
+    refine le_trans ?_ hS
+    unfold weight
+    refine Finset.card_le_card fun i hi => ?_
+    by_contra hiS
+    exact (Finset.mem_filter.mp hi).2 (hz i hiS)
+
+theorem hamming_eq_weight (z y : ι → K) : hamming z y = weight (z - y) := by
+  rw [← RCPP.card_nonzero_sub_le_hamming]
+  unfold weight
+  congr
+
+/-- The edit chain of the published package is the subspace arrangement `Z_r`. -/
+theorem editChain_eq (U : Submodule K (ι → K)) (r : ℕ) :
+    editChain (U : Set (ι → K)) r = editSet U r := by
+  ext z
+  rw [mem_editSet]
+  cases r with
+  | zero => simp [editChain]
+  | succ s =>
+    constructor
+    · rintro ⟨y, hy, hd⟩
+      rw [hamming_eq_weight, weight_le_iff] at hd
+      obtain ⟨S, hS, hz⟩ := hd
+      refine ⟨S, Nat.lt_succ_of_le hS, ?_⟩
+      have := Submodule.add_mem_sup hy hz
+      rwa [add_sub_cancel] at this
+    · rintro ⟨S, hS, hz⟩
+      obtain ⟨y, hy, e, he, rfl⟩ := Submodule.mem_sup.mp hz
+      refine ⟨y, hy, ?_⟩
+      rw [hamming_eq_weight, weight_le_iff]
+      exact ⟨S, Nat.le_of_lt_succ hS, by rwa [add_sub_cancel_left]⟩
+
+theorem certIdeal_eq (Φ : (σ → K) →ₗ[K] (ι → K)) (W : Submodule K (σ → K)) (r : ℕ) :
+    certIdeal Φ W r = Ideal.map (aeval (coordForm Φ))
+      (Recoverability.vanishingIdeal (editSet (wordSpace Φ W) r)) := by
+  unfold certIdeal obstruction
+  rw [encode_image, editChain_eq]
+
+theorem eval_aeval_coordForm (Φ : (σ → K) →ₗ[K] (ι → K)) (F : MvPolynomial ι K) (a : σ → K) :
+    eval a (aeval (coordForm Φ) F) = eval (Φ a) F := by
+  rw [← Calculus.eval_encode, encode_coordForm]
+
+theorem coordForm_homogeneous (Φ : (σ → K) →ₗ[K] (ι → K)) (i : ι) :
+    (coordForm Φ i).IsHomogeneous 1 :=
+  linForm_homogeneous _
+
+/-- The pullback of an injective code is surjective. -/
+theorem aeval_coordForm_surjective [Infinite K] {Φ : (σ → K) →ₗ[K] (ι → K)}
+    (hΦ : Function.Injective Φ) :
+    Function.Surjective (aeval (R := K) (coordForm Φ)) := by
+  obtain ⟨Ψ, hΨ⟩ := Φ.exists_leftInverse_of_injective (LinearMap.ker_eq_bot.mpr hΦ)
+  intro f
+  refine ⟨aeval (coordForm Ψ) f, ?_⟩
+  apply MvPolynomial.funext
+  intro a
+  rw [eval_aeval_coordForm, eval_aeval_coordForm]
+  have : Ψ (Φ a) = a := congrArg (fun T : (σ → K) →ₗ[K] (σ → K) => T a) hΨ
+  rw [this]
+
+theorem ker_redMap {Φ : (σ → K) →ₗ[K] (ι → K)} (hΦ : Function.Injective Φ)
+    (W : Submodule K (σ → K)) : LinearMap.ker (redMap Φ W) = W := by
+  unfold redMap
+  rw [LinearMap.ker_comp, Submodule.ker_mkQ, Submodule.comap_map_eq_of_injective hΦ]
+
+theorem isSubspaceSet (W : Submodule K (σ → K)) : RCPP.IsSubspaceSet (W : Set (σ → K)) :=
+  ⟨W.zero_mem, fun _ ha _ hb => W.add_mem ha hb, fun _ hy t => W.smul_mem t hy⟩
+
+theorem certIdeal_le_pow [Infinite K] (Φ : (σ → K) →ₗ[K] (ι → K))
+    (W : Submodule K (σ → K)) (r : ℕ) : certIdeal Φ W r ≤ idealOf W ^ r :=
+  RCPP.obstruction_le_pow_vanishingIdeal _ (coordForm_homogeneous Φ) (isSubspaceSet W) r
+
+theorem idealOf_pow_gen [Infinite K] (W : Submodule K (σ → K)) (r : ℕ) :
+    idealOf W ^ r = Ideal.span {f | f ∈ idealOf W ^ r ∧ f.IsHomogeneous r} := by
+  have h := RCPP.span_linear_pow_gen (L := {p : MvPolynomial σ K |
+    ∃ lam : (σ → K) →ₗ[K] K, (∀ w ∈ W, lam w = 0) ∧ p = linForm lam})
+    (by rintro _ ⟨lam, _, rfl⟩; exact linForm_homogeneous lam) r
+  rwa [← idealOf_eq_span W] at h
+
+/-- The local span of the site vectors is the image of `K^S`. -/
+theorem localSpan_siteVec (Φ : (σ → K) →ₗ[K] (ι → K)) (W : Submodule K (σ → K))
+    (S : Finset ι) :
+    localSpan (K := K) (siteVec Φ W) S = (siteSpace K S).map (wordSpace Φ W).mkQ := by
+  refine le_antisymm (Submodule.span_le.mpr ?_) ?_
+  · rintro _ ⟨i, hi, rfl⟩
+    refine ⟨Pi.single i 1, fun j hj => ?_, rfl⟩
+    exact Pi.single_eq_of_ne (fun h => hj (by rw [h]; exact hi)) _
+  · rintro _ ⟨z, hz, rfl⟩
+    rw [vec_expand z, map_sum]
+    refine Submodule.sum_mem _ fun i _ => ?_
+    rw [map_smul]
+    by_cases hi : i ∈ S
+    · exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, hi, rfl⟩)
+    · rw [hz i hi, zero_smul]
+      exact Submodule.zero_mem _
+
+/-- `Z'_r` is the image of `Z_r`, and `Z_r` is its full preimage. -/
+theorem mem_localSet_iff (Φ : (σ → K) →ₗ[K] (ι → K)) (W : Submodule K (σ → K)) (r : ℕ)
+    (z : ι → K) :
+    (wordSpace Φ W).mkQ z ∈ localSet K (siteVec Φ W) r ↔ z ∈ editSet (wordSpace Φ W) r := by
+  rw [mem_editSet]
+  unfold localSet
+  simp only [Set.mem_iUnion, SetLike.mem_coe, Subtype.exists, exists_prop, localSpan_siteVec]
+  refine exists_congr fun S => and_congr_right fun _ => ?_
+  rw [← Submodule.mem_comap, Submodule.comap_map_mkQ]
+
+end Edit
+
+end Nightfall.RealCond
