@@ -13,7 +13,7 @@ Directed by **Devin J. Wright** · Human-led, AI-assisted
 NIGHTFALL investigates how information is generated, represented, observed, and recovered. Its mathematical work spans common information, classical simulation of quantum queries, influence inequalities, adaptive observation, phase retrieval, and tensor-code geometry. Related projects develop exact computational certificates and reliable AI-agent evaluation and authorization.
 
 - [Current flagship corpus](papers/flagship-corpus.json) — canonical research roster.
-- [Research unification](research/nightfall/FLAGSHIP_UNIFICATION_20261202.md) — connections across the manuscripts and the developing Generation and Extraction synthesis.
+- [Research unification](research/nightfall/FLAGSHIP_UNIFICATION_20261223.md) — connections across the manuscripts and the developing Generation and Extraction synthesis.
 - [Paper shelf](papers/README.md) and [publication registry](papers/publications.json) — manuscripts, primary sources, and available publication metadata.
 
 The flagship roster is not a certification ledger. Consult the evidence for each individual manuscript.
