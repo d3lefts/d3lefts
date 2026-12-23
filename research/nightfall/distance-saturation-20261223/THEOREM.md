@@ -113,7 +113,7 @@ The final equality follows from (b), with max(h_D, ∏dᵢ) = ∏dᵢ. ∎
   * the distance-saturation criterion;
   * the exact formula max(h_D, d) on that class;
   * tensor closure;
-  * the identification with the edit-certificate threshold.
+  * the comparison of that order with the edit-certificate threshold. That the threshold of a point equals d is known (Tohăneanu 2010; credited in umbrella §F1).
 
   A priority read was made on 23 December 2026; its result is in the Status section above. Of Branch's own references it covered WYWWQG15, and WL08 through its abstract and main statement only. LPW02, LW02 and JL05, complete forward citations, and some older coding-theory sources were not checked.
 * **Next:**
