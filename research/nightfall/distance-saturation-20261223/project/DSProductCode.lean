@@ -42,33 +42,33 @@ def InfoSet {ι : Type*} (C : Set (ι → α)) (S : Set ι) : Prop :=
 variable {m n : Type*} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
 
 /-- Column `j` of a matrix. -/
-def col (w : m → n → α) (j : n) : m → α := fun i => w i j
+def matCol (w : m → n → α) (j : n) : m → α := fun i => w i j
 
 /-- Number of nonzero entries of a matrix, counted row by row. -/
 def weight2 (w : m → n → α) : ℕ := ∑ i, weight (w i)
 
 /-- Counting by columns gives the same number. -/
-theorem weight2_eq_sum_cols (w : m → n → α) : weight2 w = ∑ j, weight (col w j) := by
-  unfold weight2 weight col
+theorem weight2_eq_sum_cols (w : m → n → α) : weight2 w = ∑ j, weight (matCol w j) := by
+  unfold weight2 weight matCol
   simp only [Finset.card_filter]
   exact Finset.sum_comm
 
 /-- The rows of a nonzero matrix with columns in `C₁` include at least `d₁` nonzero ones. -/
 theorem card_nonzero_rows_ge (C₁ : Set (m → α)) (d₁ : ℕ) (h₁ : MinWeightGE C₁ d₁)
-    (w : m → n → α) (hcol : ∀ j, col w j ∈ C₁) (hw : w ≠ 0) :
+    (w : m → n → α) (hcol : ∀ j, matCol w j ∈ C₁) (hw : w ≠ 0) :
     d₁ ≤ (univ.filter fun i => w i ≠ 0).card := by
   obtain ⟨i₀, j₀, hij⟩ : ∃ i j, w i j ≠ 0 := by
     by_contra h
     push_neg at h
     exact hw (funext fun i => funext fun j => h i j)
-  have hcol₀ : col w j₀ ≠ 0 := fun h => hij (by simpa [col] using congrFun h i₀)
+  have hcol₀ : matCol w j₀ ≠ 0 := fun h => hij (by simpa [matCol] using congrFun h i₀)
   refine (h₁ _ (hcol j₀) hcol₀).trans ?_
   unfold weight
   apply Finset.card_le_card
   intro i hi
   simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi ⊢
   intro h₀
-  exact hi (by simp [col, h₀])
+  exact hi (by simp [matCol, h₀])
 
 /-- The nonzero rows of a matrix with rows in `C₂` each carry weight at least `d₂`. -/
 theorem sum_nonzero_rows_ge (C₂ : Set (n → α)) (d₂ : ℕ) (h₂ : MinWeightGE C₂ d₂)
@@ -86,7 +86,7 @@ theorem sum_nonzero_rows_ge (C₂ : Set (n → α)) (d₂ : ℕ) (h₂ : MinWeig
 at least `d₁ * d₂`. -/
 theorem weight2_ge (C₁ : Set (m → α)) (C₂ : Set (n → α)) (d₁ d₂ : ℕ)
     (h₁ : MinWeightGE C₁ d₁) (h₂ : MinWeightGE C₂ d₂)
-    (w : m → n → α) (hrow : ∀ i, w i ∈ C₂) (hcol : ∀ j, col w j ∈ C₁) (hw : w ≠ 0) :
+    (w : m → n → α) (hrow : ∀ i, w i ∈ C₂) (hcol : ∀ j, matCol w j ∈ C₁) (hw : w ≠ 0) :
     d₁ * d₂ ≤ weight2 w := by
   have hR := card_nonzero_rows_ge C₁ d₁ h₁ w hcol hw
   have hS := sum_nonzero_rows_ge C₂ d₂ h₂ w hrow
@@ -100,12 +100,12 @@ theorem weight2_ge (C₁ : Set (m → α)) (C₂ : Set (n → α)) (d₁ d₂ : 
 rows in `C₂` and columns in `C₁` that vanishes on `A × B` is zero. -/
 theorem tensor_infoSet (C₁ : Set (m → α)) (C₂ : Set (n → α)) (A : Set m) (B : Set n)
     (h₁ : InfoSet C₁ A) (h₂ : InfoSet C₂ B)
-    (w : m → n → α) (hrow : ∀ i, w i ∈ C₂) (hcol : ∀ j, col w j ∈ C₁)
+    (w : m → n → α) (hrow : ∀ i, w i ∈ C₂) (hcol : ∀ j, matCol w j ∈ C₁)
     (hzero : ∀ i ∈ A, ∀ j ∈ B, w i j = 0) : w = 0 := by
   have hA : ∀ i ∈ A, w i = 0 := fun i hi => h₂ _ (hrow i) (fun j hj => hzero i hi j hj)
   funext i j
-  have hc : col w j = 0 := h₁ _ (hcol j) (fun i' hi' => by simp [col, hA i' hi'])
-  simpa [col] using congrFun hc i
+  have hc : matCol w j = 0 := h₁ _ (hcol j) (fun i' hi' => by simp [matCol, hA i' hi'])
+  simpa [matCol] using congrFun hc i
 
 /-! ## Minimum-weight words of binary product codes are rank-one -/
 
@@ -117,16 +117,16 @@ columns in `C₁` and weight exactly `d₁ * d₂` is the indicator of `A × B` 
 `|B| = d₂`. -/
 theorem minWeight_rankOne (C₁ : Set (m → ZMod 2)) (C₂ : Set (n → ZMod 2)) (d₁ d₂ : ℕ)
     (h₁ : MinWeightGE C₁ d₁) (h₂ : MinWeightGE C₂ d₂)
-    (w : m → n → ZMod 2) (hrow : ∀ i, w i ∈ C₂) (hcol : ∀ j, col w j ∈ C₁) (hw : w ≠ 0)
+    (w : m → n → ZMod 2) (hrow : ∀ i, w i ∈ C₂) (hcol : ∀ j, matCol w j ∈ C₁) (hw : w ≠ 0)
     (heq : weight2 w = d₁ * d₂) :
     ∃ (A : Finset m) (B : Finset n), A.card = d₁ ∧ B.card = d₂ ∧
       ∀ i j, w i j = if i ∈ A ∧ j ∈ B then 1 else 0 := by
   set A : Finset m := univ.filter fun i => w i ≠ 0 with hA
-  set B : Finset n := univ.filter fun j => col w j ≠ 0 with hB
-  -- the transpose has rows `col w j` and columns `w i`
+  set B : Finset n := univ.filter fun j => matCol w j ≠ 0 with hB
+  -- the transpose has rows `matCol w j` and columns `w i`
   set wt : n → m → ZMod 2 := fun j i => w i j with hwt
-  have hwt_row : ∀ j, wt j = col w j := fun j => rfl
-  have hwt_col : ∀ i, col wt i = w i := fun i => rfl
+  have hwt_row : ∀ j, wt j = matCol w j := fun j => rfl
+  have hwt_col : ∀ i, matCol wt i = w i := fun i => rfl
   have hwt0 : wt ≠ 0 := by
     intro h; apply hw; funext i j; exact congrFun (congrFun h j) i
   have hwt_weight : weight2 wt = weight2 w := by
@@ -185,7 +185,7 @@ theorem minWeight_rankOne (C₁ : Set (m → ZMod 2)) (C₂ : Set (n → ZMod 2)
     · intro j hj
       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj
       simp only [hB, Finset.mem_filter, Finset.mem_univ, true_and]
-      intro h0; exact hj (by simpa [col] using congrFun h0 i)
+      intro h0; exact hj (by simpa [matCol] using congrFun h0 i)
     · rw [hBcard]; exact (hrowA i hi).ge
   refine ⟨A, B, hAcard, hBcard, fun i j => ?_⟩
   by_cases hi : i ∈ A

@@ -129,9 +129,8 @@ Receipt run **51404400800** (`nightfall-certify`, pinned Lean 4.36.0-rc2 and Mat
   * `tensor_distance`: distance at least d₁d₂, via `weight2_ge` and injectivity of the factor codes;
   * `weightAt_prodPoint`: weights multiply on product points, so the bound is attained.
 
-**Not yet in Lean:**
-* DS(a) as a UDA statement (the Flagship Lean thread is working on it);
-* DS(b);
-* the dual-generation bound on h_D (the Flagship thread);
-* the link from `minWeight_rankOne` (the matrix model over ZMod 2) to the injectivity of π_R ⊗ π_S, which is the last step of DS(c);
-* §F2 beyond points (umbrella §G: no tensor law is claimed there).
+**Scope.** `point_threshold` concerns the r-fold product ideals of the coordinate forms, over any field. It says nothing about the edit ideals J_r. `LEAN_COVERAGE.md` notes that the identification with J_r holds only over infinite fields and fails over F₂.
+
+**Covered by the Flagship Lean thread** (`LEAN_COVERAGE.md`, merged in PR #1384): DS(a), DS(b) (by a direct proof), DS(c) including the dual order, the L-factor versions, and the GBC pure-state order 2^L for L ≥ 2. The product-code lemmas above overlap with that thread's `tensorDistance` and `tensorMinWords`. They are kept because the §F2 module is built on them. The column map was renamed `matCol` to avoid a clash with that thread's `col` in the shared namespace.
+
+**Not in Lean:** §F2 beyond points (umbrella §G claims no tensor law there), and the items listed under "Not covered" in `LEAN_COVERAGE.md`.

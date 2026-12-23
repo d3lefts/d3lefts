@@ -91,10 +91,10 @@ theorem row_codeword (L₁ : ι₁ → κ₁ → K) (L₂ : ι₂ → κ₂ → 
 
 /-- Columns of a tensor codeword are codewords of the first code. -/
 theorem col_codeword (L₁ : ι₁ → κ₁ → K) (L₂ : ι₂ → κ₂ → K) (x : κ₁ × κ₂ → K) (b : ι₂) :
-    Nightfall.DistanceSaturation.col (toMatrix (codeword (tensorGen L₁ L₂) x)) b =
+    Nightfall.DistanceSaturation.matCol (toMatrix (codeword (tensorGen L₁ L₂) x)) b =
       codeword L₁ (fun j₁ => ∑ j₂, L₂ b j₂ * x (j₁, j₂)) := by
   funext a
-  simp only [Nightfall.DistanceSaturation.col, toMatrix, codeword]
+  simp only [Nightfall.DistanceSaturation.matCol, toMatrix, codeword]
   rw [Fintype.sum_prod_type]
   simp only [tensorGen]
   refine Finset.sum_congr rfl (fun j₁ _ => ?_)
