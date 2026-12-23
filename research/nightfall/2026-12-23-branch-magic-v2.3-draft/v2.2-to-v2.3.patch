@@ -1,5 +1,5 @@
 --- v2.2
-+++ v2.3-draft
++++ v2.3
 @@ -47,12 +47,10 @@
  \newcommand{\one}{\mathbf 1}
  \newcommand{\lo}{\one_{\log}}
@@ -10,7 +10,7 @@
  \title[Branch to find, magic to hide]{Branch to Find, Magic to Hide:\\ Exact Prices for Adaptive Retrieval and Local Memory}
  \author{Devin J. Wright}
 -\date{December 2026 (v2.2)}
-+\date{December 2026 (v2.3 draft)}
++\date{December 2026 (v2.3)}
  \subjclass[2020]{Primary 54F45, 68Q25, 81P45, 94B05; Secondary 57N35, 05C10, 41A46, 81P68}
  \keywords{Adaptive observation, embedding dimension, Urysohn width, van Kampen--Flores theorem, Hanani--Tutte theorem, quantum marginal problem, stabilizer states, Clifford hierarchy, T-count, Knill--Laflamme conditions, binary linear codes, covering radius, CSS codes, secret sharing}
  \begin{document}
@@ -127,7 +127,7 @@
  \emph{Conventions.} Codes are given by generator rows written as $0/1$ strings over coordinates $1,\dots,n$ from left to right; $c(x)=\sum_ix_iR_i$. Messages and functionals are written as integers with $x_1$ (resp.\ $y(e_1)$) the least significant bit. For $E_m$ the message bits are the six free bits $x_1,\dots,x_6$ of each block followed by the common bit $x_7$.
  
 -\emph{Where the scripts are.} The verification material is in the directory \path{research/nightfall/2026-12-10-branch-magic-v2/} of the repository \url{https://github.com/d3lefts/d3lefts} at commit \texttt{bcf310e} (immutable link: \href{https://github.com/d3lefts/d3lefts/tree/bcf310ece21a3fee222b3f944ac12823cae14ffb/research/nightfall/2026-12-10-branch-magic-v2}{\path{github.com/d3lefts/d3lefts/tree/bcf310ece21a}}), with the scripts in its subdirectory \texttt{checks} and their outputs in \texttt{logs}; the same files, with a SHA-256 manifest, form the certificate bundle \texttt{branch-magic-v2.2-certificates.zip} that accompanies this paper, and its archived copy will carry the DOI \ArchiveDOI. The entry point \texttt{verify\_all.py} runs every check below in turn, and \texttt{verify\_all.py --sweep} adds the sweep replay. Apart from that replay, which needs \texttt{numpy} and \texttt{sympy}, the scripts use only the Python standard library and exact integer, rational and $\F_2$ arithmetic, recompute their certificates from the data printed here, and share no code with the searches that found the examples. Each finishes within seconds on a laptop.
-+\emph{Where the scripts are.} The verification material is in the directory \path{research/nightfall/2026-12-10-branch-magic-v2/} of the repository \url{https://github.com/d3lefts/d3lefts} at commit \texttt{bcf310e} (immutable link: \href{https://github.com/d3lefts/d3lefts/tree/bcf310ece21a3fee222b3f944ac12823cae14ffb/research/nightfall/2026-12-10-branch-magic-v2}{\path{github.com/d3lefts/d3lefts/tree/bcf310ece21a}}), with the scripts in its subdirectory \texttt{checks} and their outputs in \texttt{logs}; the same files, with a SHA-256 manifest, form the certificate bundle \texttt{branch-magic-v2.2-certificates.zip}, which the script \texttt{make\_bundle.py}, added to that directory after this commit, builds reproducibly; the checking scripts and logs have not changed since this commit. The entry point \texttt{verify\_all.py} runs every check below in turn, and \texttt{verify\_all.py --sweep} adds the sweep replay. Apart from that replay, which needs \texttt{numpy} and \texttt{sympy}, the scripts use only the Python standard library and exact integer, rational and $\F_2$ arithmetic, recompute their certificates from the data printed here, and share no code with the searches that found the examples. Each finishes within seconds on a laptop.
++\emph{Where the scripts are.} The verification material is in the directory \path{research/nightfall/2026-12-10-branch-magic-v2/} of the repository \url{https://github.com/d3lefts/d3lefts} at commit \texttt{bcf310e} (immutable link: \href{https://github.com/d3lefts/d3lefts/tree/bcf310ece21a3fee222b3f944ac12823cae14ffb/research/nightfall/2026-12-10-branch-magic-v2}{\path{github.com/d3lefts/d3lefts/tree/bcf310ece21a}}), with the scripts in its subdirectory \texttt{checks} and their outputs in \texttt{logs}; the same files, with a SHA-256 manifest, form the certificate bundle \texttt{branch-magic-v2.2-certificates.zip}, which the script \texttt{make\_bundle.py}, added to that directory after this commit, builds reproducibly; the checking scripts and logs have not changed since this commit. The entry point \texttt{verify\_all.py} runs every check below in turn, and \texttt{verify\_all.py --sweep} adds the sweep replay. Apart from that replay, which needs \texttt{numpy} and \texttt{sympy}, the scripts use only the Python standard library and exact integer, rational and $\F_2$ arithmetic, and recompute their certificates from the data printed here. Each finishes within seconds on a laptop.
  
  \emph{What they check.}
  \begin{enumerate}[label=(\roman*)]
