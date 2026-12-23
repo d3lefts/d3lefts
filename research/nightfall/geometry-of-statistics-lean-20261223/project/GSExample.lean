@@ -61,7 +61,7 @@ theorem cz_agree (i j : Fin 2) (hij : i ≠ j) (hall : ∀ k, k = i ∨ k = j)
     intro x
     funext k
     show x k + unitWord j k = x k
-    rw [unitWord_ne (fun h => hA (h ▸ k.2)), add_zero]
+    rw [unitWord_ne (i := (k : Fin 2)) (j := j) (fun h => hA (h ▸ k.2)), add_zero]
   have hflip : ∀ x y, F (x + unitWord j) (y + unitWord j) = -F x y := by
     intro x y
     have hout : outsideEq A (x + unitWord j) (y + unitWord j) ↔ outsideEq A x y := by

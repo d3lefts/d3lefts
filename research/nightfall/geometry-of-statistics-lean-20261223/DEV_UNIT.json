@@ -1,0 +1,13 @@
+{
+ "id": "gs-dev",
+ "directory": "research/nightfall/geometry-of-statistics-lean-20261223",
+ "modules": [
+  "GSExactMain",
+  "GSExample",
+  "GSDuality",
+  "GSClassicalStatements"
+ ],
+ "declarations": [
+  "Nightfall.GeometryOfStatistics.exactLaw"
+ ]
+}

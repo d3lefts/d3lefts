@@ -275,7 +275,12 @@ theorem exists_pattern_of_carries {C : Code ι} (hR : Reached C) (hc : Carries32
       conv_lhs => rw [← hspan]
       exact Submodule.span_mono fun x hx => Set.mem_singleton_iff.mpr (hall x hx)
     have h1 := Submodule.finrank_mono hle
-    have h2 := finrank_span_singleton_le (K := ZMod 2) g
+    have hg0 : g ≠ 0 := by
+      rintro rfl
+      obtain ⟨c, hc, hc0, _⟩ := exists_minWord hC
+      obtain ⟨i, hi, _⟩ := hg.2.2 c hc hc0
+      exact hi rfl
+    have h2 := finrank_span_singleton (K := ZMod 2) hg0
     omega
   obtain ⟨c₀, hc₀, hc₀0, _⟩ := exists_minWord hC
   have hn : ∀ x, x ∈ S → x ≠ 0 := by
