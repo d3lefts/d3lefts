@@ -133,8 +133,11 @@ theorem prodIdeal_ne_pow_of_lowWeight (L : Fin n → Fin k → K) (r : ℕ) (x :
     prodIdeal L univ r ≠ (maxIdeal : Ideal (MvPolynomial (Fin k) K)) ^ r := by
   intro h
   have hmem : (X j : MvPolynomial (Fin k) K) ^ r ∈ prodIdeal L univ r := by
+    have hXj : (X j : MvPolynomial (Fin k) K) ∈ (maxIdeal : Ideal (MvPolynomial (Fin k) K)) := by
+      unfold maxIdeal
+      exact Ideal.subset_span ⟨j, rfl⟩
     rw [h]
-    exact Ideal.pow_mem_pow (Ideal.subset_span ⟨j, rfl⟩) r
+    exact Ideal.pow_mem_pow hXj r
   have hker : prodIdeal L univ r ≤ RingHom.ker (eval x) := by
     unfold prodIdeal
     rw [Ideal.span_le]
