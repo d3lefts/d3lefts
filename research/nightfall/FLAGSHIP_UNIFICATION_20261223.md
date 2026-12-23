@@ -78,7 +78,7 @@ The natural next case is a linear subspace W ⊆ K^k of parameters with a linear
 
 So a tensor law for parameter sets beyond points needs a new invariant of non-reduced type first. No such law is claimed.
 
-Replay (in `tensor/`): `python3 -I scripts/subspace_threshold.py "$(cat CL2_generator.json)" '[]' 5` (C_2: thresholds through 4, fails at 5; output `out_CL2_point.txt`); `python3 -I scripts/search_subspace.py 1 25` (`out_search1.jsonl`); `python3 -I scripts/packing.py 7 30` (`out_packing7.jsonl`).
+Replay (in `research/nightfall/flagship-unification-v2-20261223/tensor/`): `python3 -I scripts/subspace_threshold.py "$(cat CL2_generator.json)" '[]' 5` (C_2: thresholds through 4, fails at 5; output `out_CL2_point.txt`); `python3 -I scripts/search_subspace.py 1 25` (`out_search1.jsonl`); `python3 -I scripts/packing.py 7 30` (`out_packing7.jsonl`).
 
 
 ## Portfolio transfers — updated
@@ -99,7 +99,7 @@ Fit of each record to the certificate layer, closest first: Geometry Before Cohe
 
 ## Certification ledger
 
-Lean package: `NIGHTFALL_flagship_unification_lean_2026-12-23_v2.zip`, SHA-256 `c4d2d6e80a9d8c00b73528e12e27b55f906eaf859e610e1d04414ca1164e56ab`. It contains the published Calculus package unchanged and eleven new modules (crosswalk in its `README_FLAGSHIP.md`). `bash verify_flagship.sh`: 253 declarations on the standard axioms only (propext, Classical.choice, Quot.sound), 16 negative controls rejected; `bash verify_calculus.sh`: 300 and 23, unchanged. Both pass in a clean replay from the ZIP. No classical result is assumed by the new modules. Conventions: equal S-marginals are taken in dual form (equal expectations of every operator on S); Shannon entropy is defined in the package as the sum of −p log p, since Mathlib has none; the C_L statements of D are over 𝔽₂.
+Lean package: `NIGHTFALL_flagship_unification_lean_2026-12-23_v2.zip`, SHA-256 `c4d2d6e80a9d8c00b73528e12e27b55f906eaf859e610e1d04414ca1164e56ab`. It is on branch `claude/flagship-unification-v2-20261223` (commit 0513ea0e), under `research/nightfall/flagship-unification-v2-20261223/lean/`. It contains the published Calculus package unchanged and eleven new modules (crosswalk in its `README_FLAGSHIP.md`). `bash verify_flagship.sh`: 253 declarations on the standard axioms only (propext, Classical.choice, Quot.sound), 16 negative controls rejected; `bash verify_calculus.sh`: 300 and 23, unchanged. Both pass in a clean replay from the ZIP. No classical result is assumed by the new modules. Conventions: equal S-marginals are taken in dual form (equal expectations of every operator on S); Shannon entropy is defined in the package as the sum of −p log p, since Mathlib has none; the C_L statements of D are over 𝔽₂.
 
 | Claim | Status | Lean |
 |---|---|---|
