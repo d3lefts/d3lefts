@@ -24,7 +24,7 @@ v2.2 is already published: Zenodo, 11 December 2026, [10.5281/zenodo.25079019](h
 | Theorem 16.2 | pinched state "costs" | states the recovery task, not unique determination |
 | Remark 18.3 | normalized projection always used | only for M*eps < 1 |
 | Proposition 19.1 | two bounds; lower bound h_B "not settled" | equality h_D(C^[1]) = max(h_B, d_eff h_D(C)), proved |
-| Sections 1.5, 1.6 | "New are ...", "what is new" | heading "Inputs and contributions"; "From these the paper proves ..."; "the contribution here is". No claim of being new |
+| Sections 1.4, 1.5 | "New are ...", "what is new" | heading "Inputs and contributions"; "From these the paper proves ..."; "the contribution here is". No claim of being new |
 | Example 9.6 | repetition code | length n >= 2 |
 | Table 2 caption | lists RM(1,4), RM(1,5) as fully rechecked | lists what the scripts check |
 | Appendix A | bundle DOI placeholder | how to build the bundle; no DOI |
