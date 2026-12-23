@@ -273,7 +273,7 @@ theorem exists_far_law {C : Code ι} (hC : Even (Module.finrank (ZMod 2) C)) :
   have hcoef : ∀ u, (fourier p u - fourier (uniformLaw C) u) ^ 2 ≤ N⁻¹ / 4 := by
     intro u
     by_cases hu : u ∈ dualCode C
-    · rw [fourier_dual hoff hu, hp.2, fourier_uniform_dual hu, sub_self]
+    · rw [fourier_dual hoff hu, hp.2, fourier_uniform_dual hu, sub_self, zero_pow two_ne_zero]
       positivity
     · have h0 := fourier_uniform_off hu
       have h1 : fourier p u = (∑ x, uniformLaw C x * (f x * chr u x)) / 2 +

@@ -47,7 +47,7 @@ theorem finrank_simplexSum (m r : ℕ) :
   simp
 
 /-- The syndrome of `v` in block `j`. -/
-def synd (v : Word (Fin m × SimplexSite r)) (j : Fin m) : Word (Fin r) :=
+noncomputable def synd (v : Word (Fin m × SimplexSite r)) (j : Fin m) : Word (Fin r) :=
   fun i => ∑ u : SimplexSite r, v (j, u) * u.1 i
 
 theorem synd_add (v w : Word (Fin m × SimplexSite r)) (j : Fin m) :
@@ -71,7 +71,7 @@ theorem mem_dual_simplex {v : Word (Fin m × SimplexSite r)} :
     have h1 : ∑ p, v p * simplexMap m r (fun j' => if j' = j then unitWord i else 0) p = 0 :=
       h _ ⟨_, rfl⟩
     rw [key, Finset.sum_eq_single j] at h1
-    · simp only [if_true] at h1
+    · simp only [ite_true] at h1
       rw [dot_comm, sum_unitWord] at h1
       exact h1
     · intro j' _ hj
