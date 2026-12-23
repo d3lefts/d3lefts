@@ -1,10 +1,12 @@
-# Branch to Find, Magic to Hide: v2.3, final-read candidate (2026-12-23)
+# Branch to Find, Magic to Hide: v2.3 (2026-12-23)
 
-Unpublished proposal, drafted with Claude for Devin J. Wright. No outside human review. v2.2 and its files are not changed.
+**Published:** Zenodo, 23 December 2026, [10.5281/zenodo.25578564](https://doi.org/10.5281/zenodo.25578564), as a new version of v2.2. The published PDF is byte-identical to `Branch_to_Find_Magic_to_Hide_v2.3.pdf` here (MD5 `196e3cb254d8d70c166b756341b75a78`). The record holds the PDF only; `make_bundle.py` in `../2026-12-10-branch-magic-v2/` builds the certificate bundle. The folder keeps its `-draft` name so that existing links work.
+
+By Devin J. Wright; revision prepared with Claude. No outside human review. v2.2 and its files are not changed.
 
 ## Status of v2.2
 
-v2.2 is already published: Zenodo, 11 December 2026, [10.5281/zenodo.25079019](https://doi.org/10.5281/zenodo.25079019). The published PDF is byte-identical to the PDF in PR 1373 (MD5 `d062e69f877375994427a2090604ad0f`), and the PR's TeX source rebuilds to the same extracted text. The record holds the PDF only, not the certificate bundle.
+v2.2 was published on Zenodo, 11 December 2026, [10.5281/zenodo.25079019](https://doi.org/10.5281/zenodo.25079019). The published PDF is byte-identical to the PDF in PR 1373 (MD5 `d062e69f877375994427a2090604ad0f`), and the PR's TeX source rebuilds to the same extracted text. The record holds the PDF only, not the certificate bundle.
 
 ## Review of v2.2
 
