@@ -11,7 +11,7 @@ Author: Devin J. Wright. Supersedes the 2 December note (v1–v1.3, `research/ni
 
 ## Authority and scope
 
-Corpus: the 15 records of the [Zenodo community](https://zenodo.org/communities/nightfall-research/records) dated 24 November to 11 December 2026, as listed in `papers/publications.json`, `papers/flagship-corpus.json` and the manuscripts' bibliographies, plus *The Calculus of Structure* (23 December 2026). The live community page was not read for this version, so a record added after 11 December that the repository does not cite may be missing. Preserve historical identifiers, receipts, manuscript versions and the distinction between validity, novelty, publication and independent review. No published file is changed by this note.
+Corpus: the 15 records of the [Zenodo community](https://zenodo.org/communities/nightfall-research/records) dated 24 November to 11 December 2026, as listed in `papers/publications.json`, `papers/flagship-corpus.json` and the manuscripts' bibliographies, plus *The Calculus of Structure* (23 December 2026). The live community page, read on 23 December 2026, lists 17 records: these 16 and *Effective Finite Structural Classification: Torsion Cosets, High Powers and Polynomial Injectivity over Number Fields* (20 December 2026, doi:10.5281/zenodo.25438789), which this version does not cover. Preserve historical identifiers, receipts, manuscript versions and the distinction between validity, novelty, publication and independent review. No published file is changed by this note.
 
 ## Unified representation (five layers)
 
@@ -82,8 +82,9 @@ Replay (in `tensor/`): `python3 -I scripts/subspace_threshold.py "$(cat CL2_gene
 
 ## Portfolio transfers — updated
 
-The v1 list of thirteen records stands, with two additions:
+The v1 list of thirteen records stands, with three additions:
 
+- **You Are Living in a Computer Simulation: A Mathematical Theory of Global Self-Projection** (7 December 2026, doi:10.5281/zenodo.24917114) — decomposition of representation cost into centralized predictive memory, conditional Wyner common information and dynamical closure overhead. No bridge to the certificate layer is proposed.
 - **Branch to Find, Magic to Hide v2.2** (11 December 2026, doi:10.5281/zenodo.25079019) — continuous selection versus questionnaires; exact stabilizer and phase orders of code states; 3^L transport (F4).
 - **The Calculus of Structure** (23 December 2026, doi:10.5281/zenodo.25568388) — the certificate layer (E).
 
