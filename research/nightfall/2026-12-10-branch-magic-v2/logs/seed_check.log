@@ -1,0 +1,12 @@
+# seed_check.py -- Theorems 13.1 and 13.3
+# python 3.13.18
+# exit status 0, 0.5 s
+code rank, weights 7 Counter({11: 23, 12: 19, 10: 17, 9: 16, 8: 12, 14: 10, 15: 8, 13: 7, 7: 5, 16: 4, 17: 3, 5: 2, 0: 1, 6: 1})
+dual generation 3 9
+dual generation 4 15
+fully visible ranks [(4, 0), (5, 0), (6, 2), (7, 4), (8, 6), (9, 6), (10, 7)]
+pairs [(65, 1), (68, 3), (72, 32), (81, 60), (93, 27), (98, 46), (126, 43)]
+symmetric constraint rank, xor 6 0
+derivatives and logical Pauli expectations verified
+sigma rank and nullity 29 6
+3-subspaces, distinct signatures, target single/pair 11811 10969 False False

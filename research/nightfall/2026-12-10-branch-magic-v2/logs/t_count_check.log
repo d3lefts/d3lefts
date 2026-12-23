@@ -1,0 +1,13 @@
+# t_count_check.py -- Theorem 13.4
+# python 3.13.18
+# exit status 0, 2.2 s
+witness: |O| = 9, (m_i) = [3, 0, 0, 0, 0, 3, 3] , conditions (i) and (ii) of Theorem 11.5: PASS
+witness: all second differences = 4 mod 8; all 448 visible cross coherences vanish: PASS
+only I = P has A_I alternating: PASS
+  zero syndrome, excluded: (1, 21, 25, 29, 37, 53, 66, 90) m = [3, 3, 0, 0, 2, 0, 0] total incidence 16 = 0 mod 4
+  zero syndrome, excluded: (6, 13, 21, 23, 29, 37, 38, 55) m = [3, 3, 0, 0, 2, 0, 0] total incidence 16 = 0 mod 4
+  zero syndrome, excluded: (8, 16, 52, 70, 75, 83, 95, 110) m = [0, 0, 0, 3, 2, 0, 3] total incidence 16 = 0 mod 4
+  zero syndrome, excluded: (28, 52, 70, 76, 93, 95, 108, 125) m = [0, 0, 0, 3, 2, 0, 3] total incidence 16 = 0 mod 4
+  zero syndrome, excluded: (40, 44, 48, 102, 103, 107, 115, 118) m = [0, 0, 3, 0, 2, 3, 0] total incidence 16 = 0 mod 4
+  zero syndrome, excluded: (44, 60, 69, 84, 101, 102, 103, 116) m = [0, 0, 3, 0, 2, 3, 0] total incidence 16 = 0 mod 4
+lower bound: 194,432 zero-sum six-subsets (27,776 per Y_i); exactly 6 zero-syndrome sets, all of size 8, all excluded by the mod-4 condition; no hiding memory of T-count <= 8: PASS

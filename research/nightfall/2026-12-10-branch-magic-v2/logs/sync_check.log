@@ -1,0 +1,6 @@
+# sync_check.py -- Theorem 14.2 and Corollary 14.3 (E_2), Lemma 14.1
+# python 3.13.18
+# exit status 0, 1.5 s
+seed hypotheses for a = 9: rank 7, d = 5, cr D = 3, s(0,x7) = 1, C8 = C9 = H, eta(g_i) = 10, V9(g_i) = v_i^perp, A alternating, hD = 4; half-coset sums of psi_f vanish on both cosets for all 448 visible characters: PASS
+E_2: [44, 13, 5], dual generated in weight 4 but not 3, common-bit-1 words of weight >= 18: PASS
+Lemma 14.1: 275 random symmetric forms, m = 1..5, every count odd (min 1, max 567): PASS

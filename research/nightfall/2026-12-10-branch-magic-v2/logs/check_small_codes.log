@@ -1,0 +1,10 @@
+# check_small_codes.py -- Table 2 (independent), Proposition 16.3 for m = 3, 4, 5
+# python 3.13.18
+# exit status 0, 0.1 s
+even hD QCl hEta 3 2 2 PASS
+Hamming hD QCl hEta 4 4 4 PASS
+simplex hD QCl hEta 3 4 4 PASS
+tensor-square hD QCl hEta 3 4 4 PASS
+RM(1,3) hD 4 hEta 5 quadratic witness 5 PASS
+RM(1,4) hD 4 hEta 9 quadratic witness 9 PASS
+RM(1,5) hD 4 hEta 17 quadratic witness 17 PASS
