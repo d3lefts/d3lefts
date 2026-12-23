@@ -118,7 +118,7 @@ theorem dualOrder_le_left {C₁ : Code ι} {C₂ : Code κ} (h2 : C₂ ≠ ⊥) 
       ⟨colComb_dual hM.1 hc, (wt_colComb_le c M).trans hM.2⟩
   rw [dualOrder_spec] at hle
   intro v hv
-  have h : colComb c (colEmb j v) ∈ _ := hle (colEmb_dual (C₂ := C₂) j hv)
+  have h := Submodule.mem_comap.mp (hle (colEmb_dual (C₂ := C₂) j hv))
   have e : colComb c (colEmb j v) = v := by
     funext i
     rw [colComb_apply]
@@ -137,7 +137,7 @@ theorem dualOrder_le_right {C₁ : Code ι} {C₂ : Code κ} (h1 : C₁ ≠ ⊥)
       ⟨rowComb_dual hM.1 hc, (wt_rowComb_le c M).trans hM.2⟩
   rw [dualOrder_spec] at hle
   intro v hv
-  have h : rowComb c (rowEmb i v) ∈ _ := hle (rowEmb_dual (C₁ := C₁) i hv)
+  have h := Submodule.mem_comap.mp (hle (rowEmb_dual (C₁ := C₁) i hv))
   have e : rowComb c (rowEmb i v) = v := by
     funext j
     rw [rowComb_apply]
@@ -157,7 +157,7 @@ theorem spanWeight_tensor_le (C₁ : Code ι) (C₂ : Code κ) :
         (low (tensorCode C₁ C₂) (spanWeight C₁ * spanWeight C₂)).comap
           ((prodL (ι := ι) (κ := κ)).flip v') :=
       Submodule.span_le.mpr fun a ha => mem_low (prodWord_mem ha.1 hv')
-        (by rw [wt_prodWord]; exact Nat.mul_le_mul ha.2 hw')
+        ((wt_prodWord a v').le.trans (Nat.mul_le_mul ha.2 hw'))
     rw [low_spanWeight] at hle
     exact hle hu'
   have hle : low C₂ (spanWeight C₂) ≤
