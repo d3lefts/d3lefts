@@ -7,7 +7,7 @@ Author: Devin J. Wright. Supersedes the 2 December note (v1–v1.3, `research/ni
 1. A fifth layer, the **certificate filtration** of an edit system, is added under the four layers of v1. Its theory is *The Calculus of Structure* (Zenodo, 23 December 2026, doi:10.5281/zenodo.25568388), every new result of which is proved in Lean (Section E).
 2. Section F gives the first bridges (in Lean) between the certificate layer and Sections B and D: the saturation threshold of a point under a linear code is the minimum distance, it multiplies under tensor products of codes, and for C_L = [3,2,2]^⊗L it equals 2^L, the coherent determination order of *Geometry Before Coherence*.
 3. Section G records what failed: for a linear subspace of parameters the threshold is neither the relative distance nor a packing number, so no general tensor law is claimed.
-4. Sections A, B and F are now partly or wholly in Lean (Certification ledger).
+4. Sections A–D and F are now in Lean, apart from the steps listed in the Certification ledger.
 5. The corpus is updated to the 15 community records of 24 November to 11 December plus the Calculus.
 
 ## Authority and scope
@@ -98,7 +98,7 @@ Fit of each record to the certificate layer, closest first: Geometry Before Cohe
 
 ## Certification ledger
 
-Lean package: `NIGHTFALL_flagship_unification_lean_2026-12-23.zip`, SHA-256 `c6aa2a0de3430160da75292c94bd4e3d242f59737210185b45dec90677765497`. It contains the published Calculus package unchanged and four new modules. `bash verify_flagship.sh`: 36 declarations on the standard axioms only, 8 negative controls rejected; `bash verify_calculus.sh`: 300 and 23, unchanged. Both pass in a clean replay from the ZIP. No classical result is assumed by the new modules.
+Lean package: `NIGHTFALL_flagship_unification_lean_2026-12-23_v2.zip`, SHA-256 `c4d2d6e80a9d8c00b73528e12e27b55f906eaf859e610e1d04414ca1164e56ab`. It contains the published Calculus package unchanged and eleven new modules (crosswalk in its `README_FLAGSHIP.md`). `bash verify_flagship.sh`: 253 declarations on the standard axioms only (propext, Classical.choice, Quot.sound), 16 negative controls rejected; `bash verify_calculus.sh`: 300 and 23, unchanged. Both pass in a clean replay from the ZIP. No classical result is assumed by the new modules. Conventions: equal S-marginals are taken in dual form (equal expectations of every operator on S); Shannon entropy is defined in the package as the sum of −p log p, since Mathlib has none; the C_L statements of D are over 𝔽₂.
 
 | Claim | Status | Lean |
 |---|---|---|
@@ -109,19 +109,34 @@ Lean package: `NIGHTFALL_flagship_unification_lean_2026-12-23.zip`, SHA-256 `c6a
 | F3 (equality with the coherent determination order of *Geometry Before Coherence*) | comparison with the published statement | — |
 | F4 | open | — |
 | G | exact Singular computations; negative findings | — |
-| A: common deterministic functions of complement views = functions of components | Lean | `common_part_iff` |
+| A: common functions of complement views = functions of components | Lean | `common_part_iff` |
 | A: generated algebra = direct sum of full matrix algebras of components (k ≥ 1) | Lean | `adjoin_compressed_eq_blockDiag` |
-| A: center = functions of K; seed-entropy bound and attainability; phase twists give equal k-marginals | not in Lean | — |
+| A: center = functions of the component label | Lean | `mem_center_blockDiag_iff` |
+| A: component-wise phase twists keep every k-local expectation; marginals are not complete (Bell pair) | Lean | `twist_expect_eq`, `bell_same_marginals`, `bell_ne` |
+| A: seed entropy ≥ entropy of the component label | Lean | `seed_entropy_ge`, `entropy_map_le` |
 | B: components are cosets of V_k; number of components q^(r−A_k) | Lean | `linear_component_iff`, `card_components` |
-| B: parallel-generation identity I(X;W) = r−P_k; character-state marginal criterion; C_L overlap gap 2^L−1 | not in Lean | — |
-| C: Weyl basis, R_k, mixed-state determination | not in Lean | — |
-| D: dim A_k = \|C\|\|V_k\|, compositional filtration \|tB_k\|, C_L minimum words and tensor-rank budget | not in Lean | — |
+| B: parallel generation: support of a block-independent law in one coset of ⊕C(B), size ≤ 2^(ΣdimC(B)); cosets attain it; fibres x + C(B) | Lean (counting form) | `card_rect_le`, `blockSum_coset_hybrid`, `card_blockSum`, `card_fiber`, `entropy_le_log_card` |
+| B: the same as entropies, I(X;W) = r − P_k and the dual total correlation | counting form in Lean; the passage to Shannon quantities (uniform law, chain rule, minimum over W) is not | — |
+| B: character states: equal k-marginals iff characters agree on V_k; orthogonality | Lean | `charState_same_marginals_iff`, `agree_low_iff_agree_lowSpan`, `charState_orthogonal` |
+| B: C_L intersecting, minimum words span, A_d = 2^L, P_d = 1, gap 2^L − 1 | Lean | `cL_intersecting`, `cL_minSpan`, `cL_finrank`, `cL_packing`, `cL_packing_attained` |
+| C: Weyl product, Hilbert–Schmidt orthogonality, linear independence | Lean | `weyl_mul`, `trace_weyl`, `weyl_linearIndependent` |
+| C: span of compressed k-local operators = span of Weyl operators of cost ≤ k; R_k = #B_k | Lean | `span_compressed_eq`, `observable_rank` |
+| C: determination iff every cost ≤ k; otherwise every state ρ ≥ δ·1 has an indistinguishable perturbation | Lean | `determined_of_ball_eq_univ`, `indistinguishable_of_not_mem_ball`, `maximally_mixed_indistinguishable` |
+| C: real dimension of the Hermitian part and kernel dimension 4^r − R_k | not in Lean (rank–nullity from the rows above) | — |
+| C: support-rank identity dim C(S) = r − \|S^c\| + dim C^⊥(S^c) | classical shortening–puncturing duality, not in Lean | — |
+| D: dim A_k = \|C\|\|V_k\| | Lean | `dim_blockAlgebra` |
+| D: dim L_k^(t) = \|tB_k\| | Lean | `filtration_rank`, `filtration_mono` |
+| D: intersecting codes: B_k = W_k × C*, R_k = \|C\|\|W_k\|, dim L_k^(t) = \|C\|\|tW_k\|, Δ_k ≤ A_k − P_k | Lean | `ball_eq_of_intersecting`, `rank_intersecting`, `filtration_rank_intersecting`, `compositional_gap_le` |
+| D: C_L minimum words = 3^L nonzero rank-one tensors; maximum weight 2·3^(L−1) | Lean | `cL_minWord_iff`, `card_minWords`, `cL_weight_le`, `cL_weight_attained` |
+| D: C_L dim A_d = M², R_d = M(1+3^L), dim L_d^(t) = M·#{rank ≤ t} | Lean | `cL_dims`, `cL_filtration_rank` |
+| D: move budget = tensor rank; counting bounds; slicing bound 2^(L−1) | Lean | `cL_movePath_iff`, `card_rankLE_le`, `complete_generation_bound`, `fraction_rankLE_le`, `rankLE_slice` |
+| D: tensor-rank histograms for L ≤ 4 | finite computation, reproduced by `tensor/rank_histogram.py` (matches the v1.3 table) | — |
 
-The note is certified at the manuscript level only for the rows marked Lean. The other rows are written proofs with finite checkers, as in v1.3. No part has an independent human referee.
+The note is certified at the manuscript level for the rows marked Lean. The rows not in Lean are named above. No part has an independent human referee.
 
 ## Next steps
 
-1. Lean for the rows still marked "not in Lean": the Weyl basis and R_k (C), dim A_k and the compositional filtration (D), and the entropy and marginal statements of A and B, which need Shannon entropy and partial traces.
+1. Lean for the remaining steps: the passage from the counting form of B to Shannon quantities, and the Hermitian real-dimension remark of C.
 2. Find the invariant governing the threshold of a linear subspace (G) before attempting a tensor law for general parameter sets.
 3. Concatenation law for J_• (F4).
 
