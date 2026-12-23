@@ -2,10 +2,10 @@
  "id": "gs-dev",
  "directory": "research/nightfall/geometry-of-statistics-lean-20261223",
  "modules": [
-  "GSGap"
+  "GSCertify"
  ],
  "declarations": [
-  "Nightfall.GeometryOfStatistics.localSymmetries",
-  "Nightfall.GeometryOfStatistics.parentGap"
+  "Nightfall.GeometryOfStatistics.certify",
+  "Nightfall.GeometryOfStatistics.threshold"
  ]
 }

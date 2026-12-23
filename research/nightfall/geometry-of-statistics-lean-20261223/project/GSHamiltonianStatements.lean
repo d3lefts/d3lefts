@@ -155,6 +155,42 @@ def claimThreshold : Prop :=
         marginalAgreement 2 (phaseMemory C ζ) (pureOp a) ∧
         localDist 2 (pureOp a) (phaseMemory C ζ) = 0)
 
+/-- The mean of the `L` outcomes. -/
+noncomputable def sampleMean {Ω : Type*} {L : ℕ} (X : Fin L → Ω → ℝ) (ω : Ω) : ℝ :=
+  (∑ l, X l ω) / L
+
+/-- The energy estimate `∑ (1 - z_j)/2 + ∑ (1 - u_i)` from the sample means. -/
+noncomputable def energyEstimate {Ω : Type*} {L m r : ℕ} (Z : Fin m → Fin L → Ω → ℝ)
+    (U : Fin r → Fin L → Ω → ℝ) (ω : Ω) : ℝ :=
+  ∑ j, (1 - sampleMean (Z j) ω) / 2 + ∑ i, (1 - sampleMean (U i) ω)
+
+/-- Corollary 12.3. The outcomes are any `[-1,1]`-valued random variables with the means
+of the quantum observables, independent over the copies of each observable. -/
+def claimCertify : Prop :=
+  ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (C : Code ι), C ≠ ⊥ → Reached C →
+    ∀ ζ : Word ι → ℂ, (∀ c ∈ C, ‖ζ c‖ = 1) → ∀ (m r : ℕ) (P : ParentData C m r),
+      (∀ j, psd (1 - checkOp (P.v j)) ∧ psd (1 + checkOp (P.v j)) ∧ ∃ A : Finset ι,
+        A.card ≤ max (dualOrder C) (spanWeight C) ∧ ActsOn A (checkOp (P.v j))) ∧
+      (∀ i, psd (1 - rePart (twistedShift C ζ (P.g i))) ∧
+        psd (1 + rePart (twistedShift C ζ (P.g i))) ∧ ∃ A : Finset ι,
+        A.card ≤ max (dualOrder C) (spanWeight C) ∧
+          ActsOn A (rePart (twistedShift C ζ (P.g i)))) ∧
+      ∀ N : Op ι, density N →
+      ∀ (Ω : Type) [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+        [MeasureTheory.IsProbabilityMeasure μ] (L : ℕ)
+        (Z : Fin m → Fin L → Ω → ℝ) (U : Fin r → Fin L → Ω → ℝ),
+        (∀ j l, AEMeasurable (Z j l) μ ∧ (∀ᵐ ω ∂μ, Z j l ω ∈ Set.Icc (-1 : ℝ) 1) ∧
+          ∫ ω, Z j l ω ∂μ = (expect (checkOp (P.v j)) N).re) →
+        (∀ i l, AEMeasurable (U i l) μ ∧ (∀ᵐ ω ∂μ, U i l ω ∈ Set.Icc (-1 : ℝ) 1) ∧
+          ∫ ω, U i l ω ∂μ = (expect (rePart (twistedShift C ζ (P.g i))) N).re) →
+        (∀ j, ProbabilityTheory.iIndepFun (Z j) μ) →
+        (∀ i, ProbabilityTheory.iIndepFun (U i) μ) →
+        (∀ η δ : ℝ, 0 < η → 0 < δ → δ < 1 →
+          2 * Real.log (2 * Fintype.card ι / δ) / η ^ 2 ≤ L →
+          1 - δ ≤ μ.real {ω | 1 - energyEstimate Z U ω -
+            ((Fintype.card ι : ℝ) + r) / 2 * η ≤ fidelity C ζ N}) ∧
+        (N = phaseMemory C ζ → 0 < L → ∀ᵐ ω ∂μ, energyEstimate Z U ω = 0)
+
 /-- Proposition 12.4. -/
 def claimRecovery : Prop :=
   ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (C : Code ι) (ζ : Word ι → ℂ),

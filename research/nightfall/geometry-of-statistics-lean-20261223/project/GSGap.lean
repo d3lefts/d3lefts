@@ -89,7 +89,9 @@ theorem poincare {C : Code ι} {r : ℕ} {g : Fin r → Word ι}
       ring
     have e2 : (Fintype.card (Word ι) : ℝ) * ∑ i, ∑ x, (h (x + g i) - h x) ^ 2 =
         ∑ u : Word ι, ∑ i, 2 * (1 - chr u (g i)) * fourier h u ^ 2 := by
-      rw [Finset.sum_comm, Finset.mul_sum]
+      have h1 : ∑ u : Word ι, ∑ i, 2 * (1 - chr u (g i)) * fourier h u ^ 2 =
+          ∑ i, ∑ u : Word ι, 2 * (1 - chr u (g i)) * fourier h u ^ 2 := Finset.sum_comm
+      rw [h1, Finset.mul_sum]
       exact Finset.sum_congr rfl fun i _ => (shift_energy h (g i)).symm
     rw [e1, e2]
     refine Finset.sum_le_sum fun u _ => ?_
@@ -97,7 +99,8 @@ theorem poincare {C : Code ι} {r : ℕ} {g : Fin r → Word ι}
       mul_nonneg (by linarith [chr_le_one u (g i)]) (sq_nonneg _)
     by_cases hu : u ∈ dualCode C
     · rw [fourier_dual hh hu, fourier_uniform_dual hu]
-      refine le_trans (le_of_eq ?_) (Finset.sum_nonneg hnn)
+      refine le_trans (le_of_eq ?_) (Finset.sum_nonneg fun i _ =>
+        mul_nonneg (by linarith [chr_le_one u (g i)]) (sq_nonneg _))
       ring
     · obtain ⟨i, hi⟩ : ∃ i, ∑ j, u j * g i j ≠ 0 := by
         by_contra hall
@@ -457,7 +460,7 @@ end Gap
 theorem localSymmetries : claimLocalSymmetries := by
   intro ι _ _ C ζ hζ g hg hm
   have hu := shift_unitary (g := g) (shiftPhase_unit hζ hg)
-  refine ⟨fun c hc y => ?_, Matrix.mul_eq_one_comm.mp hu, hu, ⟨_, twistedShift_lift C ζ g⟩,
+  refine ⟨fun c hc y => ?_, mul_eq_one_comm.mp hu, hu, ⟨_, twistedShift_lift C ζ g⟩,
     twisted_mulVec hζ hg hm, fun v hv => ⟨check_mulVec ζ hv, check_comm ζ hg hv⟩,
     fun x hx y _ => ?_⟩
   · unfold twistedShift phShift
