@@ -1,7 +1,11 @@
 {
   "id": "ds-product-code",
   "directory": "research/nightfall/distance-saturation-20261223",
-  "modules": ["DSProductCode", "DSMain"],
+  "modules": [
+    "DSProductCode",
+    "DSPointThreshold",
+    "DSMain"
+  ],
   "declarations": [
     "Nightfall.DistanceSaturation.weight2_eq_sum_cols",
     "Nightfall.DistanceSaturation.card_nonzero_rows_ge",
@@ -9,6 +13,12 @@
     "Nightfall.DistanceSaturation.weight2_ge",
     "Nightfall.DistanceSaturation.tensor_infoSet",
     "Nightfall.DistanceSaturation.zmod2_eq_one_of_ne_zero",
-    "Nightfall.DistanceSaturation.minWeight_rankOne"
+    "Nightfall.DistanceSaturation.minWeight_rankOne",
+    "Nightfall.DistanceSaturation.PointThreshold.form_mem_maxIdeal",
+    "Nightfall.DistanceSaturation.PointThreshold.prodIdeal_le_pow",
+    "Nightfall.DistanceSaturation.PointThreshold.form_mul_mem",
+    "Nightfall.DistanceSaturation.PointThreshold.pow_le_prodIdeal",
+    "Nightfall.DistanceSaturation.PointThreshold.prodIdeal_eq_pow",
+    "Nightfall.DistanceSaturation.PointThreshold.prodIdeal_ne_pow_of_lowWeight"
   ]
 }
