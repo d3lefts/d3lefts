@@ -1,0 +1,2 @@
+example {'n': 17, 'dim': 4, 'd': 7, 'min_words': 4, 'spans': True, 'min_words_meet_all': True, 'disjoint_pairs': 3}
+control {'n': 7, 'dim': 3, 'd': 4, 'min_words': 7, 'spans': True, 'min_words_meet_all': True, 'disjoint_pairs': 0}
