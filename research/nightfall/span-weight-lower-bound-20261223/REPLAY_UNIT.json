@@ -1,0 +1,29 @@
+{
+  "id": "span-weight-lower-bound",
+  "directory": "research/nightfall/span-weight-lower-bound-20261223",
+  "modules": [
+    "Main"
+  ],
+  "declarations": [
+    "Nightfall.SpanWeight.spanLower",
+    "Nightfall.SpanWeight.phaseTwin",
+    "Nightfall.SpanWeight.hyperplane",
+    "Nightfall.SpanWeight.subcode",
+    "Nightfall.SpanWeight.distance"
+  ],
+  "statement_module": "SWStatements",
+  "statement_sha256": "aeda81db4dcb0cbbee9ae99fccf278c8dc04185846e7fd650cfe1cdc0c7cde41",
+  "statement_types": {
+    "Nightfall.SpanWeight.spanLower": "Nightfall.SpanWeight.claimSpanLower",
+    "Nightfall.SpanWeight.phaseTwin": "Nightfall.SpanWeight.claimPhaseTwin",
+    "Nightfall.SpanWeight.hyperplane": "Nightfall.SpanWeight.claimHyperplane",
+    "Nightfall.SpanWeight.subcode": "Nightfall.SpanWeight.claimSubcode",
+    "Nightfall.SpanWeight.distance": "Nightfall.SpanWeight.claimDistance"
+  },
+  "statement_sources": {
+    "SWStatements": "aeda81db4dcb0cbbee9ae99fccf278c8dc04185846e7fd650cfe1cdc0c7cde41",
+    "DSStatements": "9aadd9dbd7eb604e5a1634f932c78d48fc81e4d2b97ba618faa2bace55653e53",
+    "GBCModel": "de07dee30c16b1c74f59742f6aa572efdc1c4e11013861a16f6033a457094cac",
+    "GBCFiniteCore": "9c55739657e6f1b14ef29417f6c014fd675d5ec820a3ac3a9f28f5d90af422f2"
+  }
+}
