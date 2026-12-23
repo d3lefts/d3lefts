@@ -1,7 +1,8 @@
 # Spanning weight and determination orders of code states
 
-23 December 2026. Author: Devin J. Wright. AI assistance: statements, proofs and checks
-drafted with Claude (Anthropic). No outside human review.
+23 December 2026. Author: Devin J. Wright, who conceived and directed the research, coordinated
+the AI systems and reviewed the work. Claude (Anthropic) assisted by drafting the
+statements, proofs and checks.
 
 Lean proofs for *The Geometry of Statistics*. For a binary linear code C, σ is the least w
 such that codewords of weight at most w span C, h_D is the same number for the dual code,
@@ -50,12 +51,15 @@ These test statements, not proofs.
   exact marginal matrices for 891 of them. The false claim that the bound fails at σ − 1
   is rejected on every code.
 - `check_17_4_7.py`: a [17,4,7] code that is distance-saturated but not intersecting. So
-  neither class contains the other's theorem, and the common hypothesis is needed.
+  the intersecting-code theorem alone does not cover it; the common hypothesis does.
 
 ## Prior work
 
 - For stabilizer phases, including the uniform phase, the order formula follows from known
   work: Zhou, arXiv:0803.2747, and Wu et al., arXiv:1503.05421.
+- The worst-phase upper bound specializes the author's own Theorem 10.3 in *Branch to Find,
+  Magic to Hide* v2.2 (doi:10.5281/zenodo.25079019), a written proof for every code: under
+  the hypothesis used here its invariant h_η equals σ.
 - The lower bound by σ and the tensor laws are elementary. No priority is claimed.
 - The formula for arbitrary phases was not found in a search dated 23 December 2026. That
   search was not exhaustive. Its proof is short, and the general principle that a state
