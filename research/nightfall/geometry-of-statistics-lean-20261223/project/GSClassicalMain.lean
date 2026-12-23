@@ -23,7 +23,7 @@ theorem law_supported {C : Code ι} {k : ℕ} (hk : dualOrder C ≤ k) {q : Word
     show 1 - fourier q u = 0
     rw [← h1, sub_self]
   have h3 := (Finset.sum_eq_zero_iff_of_nonneg (fun y _ =>
-    mul_nonneg (hq.1 y) (sub_nonneg.mpr (sgn_le_one _)))).mp h2 x (Finset.mem_univ x)
+    mul_nonneg (hq.1 y) (sub_nonneg.mpr (chr_le_one u y)))).mp h2 x (Finset.mem_univ x)
   have h4 : chr u x = -1 := sgn_ne hne
   rw [h4] at h3
   linarith
@@ -188,13 +188,15 @@ theorem stability {C : Code ι} {k : ℕ} (hk : probOrder C ≤ k) {p : Word ι 
     have h1 := fourier_close hT ((hvS j).2.trans hkD)
     rw [fourier_uniform_dual (hvS j).1] at h1
     have h2 : ∑ x, p x * ((1 - chr (v j) x) / 2) = (1 - fourier p (v j)) / 2 := by
-      unfold fourier
-      rw [← hp.2, ← Finset.sum_sub_distrib, Finset.sum_div]
+      have e : 1 - fourier p (v j) = ∑ x, (p x - p x * chr (v j) x) := by
+        rw [Finset.sum_sub_distrib, hp.2]
+        rfl
+      rw [e, Finset.sum_div]
       exact Finset.sum_congr rfl fun x _ => by ring
     rw [h2]
     linarith [(abs_le.mp h1).1]
   have hnn : ∀ j x, 0 ≤ p x * ((1 - chr (v j) x) / 2) := fun j x =>
-    mul_nonneg (hp.1 x) (by have := sgn_le_one (∑ i, v j i * x i); unfold chr; linarith)
+    mul_nonneg (hp.1 x) (by have := chr_le_one (v j) x; linarith)
   have hδ : δ ≤ ((Fintype.card ι : ℝ) - r) * T := by
     have h1 : δ ≤ ∑ x, ∑ j, p x * ((1 - chr (v j) x) / 2) := by
       refine Finset.sum_le_sum fun x _ => ?_
@@ -299,7 +301,7 @@ theorem stability {C : Code ι} {k : ℕ} (hk : probOrder C ≤ k) {p : Word ι 
       simp only [sq_abs]
       exact (Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
         fun x _ _ => sq_nonneg _).trans hsq
-    exact abs_le_of_sq_le_sq h2 (mul_nonneg hR0 (by linarith)) |>.2
+    exact (le_abs_self _).trans (abs_le_of_sq_le_sq h2 (mul_nonneg hR0 (by linarith)))
   have hfinal : ∑ x, |p x - uniformLaw C x| ≤ δ + ∑ x, |h x| + δ := by
     have h1 : ∀ x, |p x - uniformLaw C x| ≤
         (if x ∈ C then 0 else p x) + |h x| + δ * uniformLaw C x := by

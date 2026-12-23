@@ -54,6 +54,8 @@ theorem chr_mul_self (u x : Word ι) : chr u x * chr u x = 1 := by
 
 theorem abs_chr (u x : Word ι) : |chr u x| = 1 := abs_sgn _
 
+theorem chr_le_one (u x : Word ι) : chr u x ≤ 1 := sgn_le_one _
+
 /-- A sum that changes sign under a translation vanishes. -/
 theorem sum_eq_zero_of_flip (f : Word ι → ℝ) (c : Word ι) (h : ∀ x, f (x + c) = -f x) :
     ∑ x, f x = 0 := by
