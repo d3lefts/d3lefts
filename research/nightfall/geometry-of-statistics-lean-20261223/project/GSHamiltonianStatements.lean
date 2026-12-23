@@ -144,7 +144,8 @@ def claimThreshold : Prop :=
         expect (phaseMemory C ζ) (phaseMemory C ζ') = 0 ∧
         marginalAgreement k (phaseMemory C ζ) (phaseMemory C ζ') ∧
         localDist k (phaseMemory C ζ') (phaseMemory C ζ) = 0) ∧
-      (∀ k, (if Carries322 C then 3 else spanWeight C) ≤ k → ∀ N : Op ι, density N →
+      (∀ k, (¬ Carries322 C → spanWeight C ≤ k) → (Carries322 C → 3 ≤ k) →
+        ∀ N : Op ι, density N →
         localDist k N (phaseMemory C ζ) ≤ traceDist N (phaseMemory C ζ) ∧
         traceDist N (phaseMemory C ζ) ≤ Real.sqrt
           (((Fintype.card ι : ℝ) + Module.finrank (ZMod 2) C) *
