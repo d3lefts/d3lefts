@@ -120,7 +120,7 @@ The final equality follows from (b), with max(h_D, ∏dᵢ) = ∏dᵢ. ∎
 
 ## Lean status (23 December 2026)
 
-Receipt run **51404400800** (`nightfall-certify`, pinned Lean 4.36.0-rc2 and Mathlib 9d581dff; unit `.nightfall/units/ds-product-code.json`). All five modules compiled and were replayed in the kernel without cache. The named axiom audit shows only propext, Classical.choice and Quot.sound for each of the 28 declarations. Index types are arbitrary finite types with decidable equality, and the field is arbitrary with decidable equality.
+Receipt run **51405226332** (after the rename; first passed in 51404400800) (`nightfall-certify`, pinned Lean 4.36.0-rc2 and Mathlib 9d581dff; unit `.nightfall/units/ds-product-code.json`). All five modules compiled and were replayed in the kernel without cache. The named axiom audit shows only propext, Classical.choice and Quot.sound for each of the 28 declarations. Index types are arbitrary finite types with decidable equality, and the field is arbitrary with decidable equality.
 
 * **`DSProductCode`**: `weight2_ge`, `tensor_infoSet` and `minWeight_rankOne`, with helpers. These cover the product-distance part, the minimum-words-are-products part and the information-set part of DS(c).
 * **`DSPointThreshold`** and **`DSPointThresholdDistance`**: umbrella §F1 in full, as `point_threshold`. If every nonzero point has at least d nonvanishing coordinate forms, then the ideal of r-fold products of distinct forms equals 𝔪^r for every r ≤ d. If some nonzero point has exactly d, equality fails for every r > d.
