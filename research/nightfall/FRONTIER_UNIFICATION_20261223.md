@@ -1,5 +1,11 @@
 # Frontier unification of NIGHTFALL's strongest findings
 
+> **Superseded in part (23 Dec 2026).** The owner's umbrella `FLAGSHIP_UNIFICATION_20261223.md` (v2.0) is authoritative.
+> * **F2:** its algebraic half is already a Lean theorem. Arc orders of composites combine min-plus (`minplus_law`, *Calculus of Structure* Thm 4.12). Only the bridge from that law to *Branch*'s glued orders remains open.
+> * **F1:** the point-threshold part is umbrella §F1–F2.
+> * **The §F3 identification beyond C_L** is addressed in `distance-saturation-20261223/THEOREM.md`.
+
+
 **23 December 2026.** Drafted by Claude for the research owner.
 
 **Status:** research proposals only. Nothing below is proved here. Each frontier names the results it unifies (with their own status), a precise conjectural statement, and a first decisive test that uses data already in the repository.
