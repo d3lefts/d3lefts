@@ -1,10 +1,12 @@
 # Coverage of the frozen manuscript (22 December 2026) by the Lean package
 
-> **Revised 23 December 2026.** Ten rows were corrected or clarified after a check of each
+> **Revised 23 December 2026.** Rows were corrected after a check of each
 > entry against this package's own Lean source (the files inside
 > `NIGHTFALL_recoverability_lean_frozen_20261222.zip`, unchanged). The previous
 > table is kept as `COVERAGE_20261222.md`; the copy inside the ZIP is that
-> previous version. See "Corrections of 23 December" at the end.
+> previous version. See "Corrections of 23 December" at the end. A second pass
+> the same day added new Lean, shipped as
+> `NIGHTFALL_recoverability_lean_20261223.zip`; see "Additions of 23 December".
 >
 > **Which PDF.** The README hash `217400182df4…` is a 44-page build of
 > 22 December 2026, 21:14 UTC (`A_Structural_Theory_of_Recoverability_2.pdf`).
@@ -92,7 +94,8 @@ Declaration names are in namespace `Nightfall.Recoverability`.
 
 | Result | Status | Lean declarations | Remaining obligation / reason |
 |---|---|---|---|
-| Lemma 4.1, Lemma 4.2, Prop 4.3, Thm 4.4, Ex 4.5, Cor 4.6, Prop 4.7 | Not formalized (only supporting scalar lemmas are bundled) | `PhaseTable`, `Phase` scalar lemmas | The ledger lists "supporting scalar phase, matrix and profile lemmas" only. The profile constructions on binary supports are written. Ex 4.5 is checked numerically by the bundled `checks/profiles.py`, which is not Lean. |
+| Lemma 4.1 (equal mixtures) | **New (23 Dec)** | `mass_mixture`, `equal_mixture` | — (any finite set of points; `mass_mixture` is the unnormalised form on total mass `N`, by induction on `N`) |
+| Lemma 4.2, Prop 4.3, Thm 4.4, Ex 4.5, Cor 4.6, Prop 4.7 | Not formalized (only supporting scalar lemmas are bundled) | `PhaseTable`, `Phase` scalar lemmas | The ledger lists "supporting scalar phase, matrix and profile lemmas" only. The profile constructions on binary supports are written. Ex 4.5 is checked numerically by the bundled `checks/profiles.py`, which is not Lean. |
 
 ## Section 5
 
@@ -131,16 +134,19 @@ Declaration names are in namespace `Nightfall.Recoverability`.
 | Thm 8.1, Cor 8.2 | Not formalized | — | `powerOrder_transfer` and `zeroGerm_transfer` are general facts about functions comparable near zero. They prove no part of either statement (corrected 23 Dec). |
 | Thm 8.3 (width and adaptive obstruction) | Bundled (full) | `affine_arrangement_width_iff`, `affine_clause_rank_lower`, `affine_clause_rank_upper`, `Support.affine_cd`, `Support.polynomial_cd`, `affine_adaptive_bound`, `polynomial_adaptive_bound` | Both inequalities and the closed-field polynomial version. `cd` is defined from an explicit injective resolution of the polynomial ring (`Support.RingResolution`, `Support.cd`), so Lean needs no Čech comparison; the paper's Čech description is cited. The modules `Support`, `LocalBound`, `RingResolution`, `WidthBound`, `Adaptive`, `Descent` are in this package's bundled Lean but not on d3lefts commit `a08bdc7e`, which has only the static width part. |
 | Lemma 8.4, Thm 8.5, Thm 8.6, Cor 8.7 | Not formalized | — | The cohomology computations for the incidence families are written. |
-| Prop 8.8 | Not formalized | — | `zero_charge_rightmost` and `nonconstant_output_charge` give at least one vanishing answer on some input, not `m` vanishing answers on the zero input (corrected 23 Dec). |
+| Prop 8.8 | **New (23 Dec)** | `exact_minimizer_charge` (with `EqualityTree.vanishing`, `run_eq_of_path`, `singleRow`) | — (model: `M ≥ 2` rows in `K^m` over an infinite field, affine tests, the existing `EqualityTree` charge counting vanishing answers, output an index of a minimum-support row) |
 
 ## Section 9 (conditional on (PS))
 
 | Result | Status | Lean declarations | Remaining obligation / reason |
 |---|---|---|---|
 | Hyp 9.1, 9.2 | Hypotheses | — | Kept as hypotheses. The bundled arithmetic interface states the external power-sum input explicitly. Nothing here discharges it. |
-| Thm 9.3, Thm 9.4, Thm 9.8, Cor 9.9 | Partial (bundled; external chain not rebuilt here) | `ArithmeticExtraction.lean` (needs `lsernau/abc-lean@6b1a33c`), `verifiedCatalogue_correct`, `kernel_certificate_sound`, `kernel_certificate_complete`, `real_label_rational_witness` | The core catalogue and certificate lemmas were rebuilt. The 45-module arithmetic extraction was **not** rebuilt in this session. It needs the external `abc-lean` closure; see `audit_arithmetic.sh`. |
-| Lemma 9.5 | Partial (bundled) | `laurent_sign_and_kernel`, `rational_laurent_witness` | Only the case of real coordinates with right sides `±1`: signed equations split into sign equations and integer kernel rows, with an exact rational witness. The diagonal-basis decomposition into rational torsion cosets over a general number field is not in this package. It is stated in d3lefts commit `b74ed293`, folder `research/nightfall/flagship-v03-verification/e2e` (`binomial_split_coset_classification`, `presentedBinomialCatalogue_exact`), which is outside this package, so this row is unchanged here. |
-| Cor 9.6 (univariate test) | Not formalized in this package | `uniObs_ternary`, `uniObs_not_injective` (the example after the corollary only) | The rebuilt lemmas prove no part of the corollary itself; only the remark's example `t² + 3t` is in Lean. The external EFSC chain was not rebuilt (corrected 23 Dec). |
+| Thm 9.3, Cor 9.9; Thm 9.4 and Thm 9.8 except the clauses below | Partial (bundled; external chain not rebuilt here) | `ArithmeticExtraction.lean` (needs `lsernau/abc-lean@6b1a33c`), `verifiedCatalogue_correct`, `kernel_certificate_sound`, `kernel_certificate_complete`, `real_label_rational_witness` | The core catalogue and certificate lemmas were rebuilt. The 45-module arithmetic extraction was **not** rebuilt in this session. It needs the external `abc-lean` closure; see `audit_arithmetic.sh`. |
+| Thm 9.4, last clause (a collision at every positive exponent when `C ⊄ Δ`) | **New (23 Dec)**, unconditional | `coset_collision_all_exponents`, `exists_uniform_offdiag`, `TorsionCoset` | — (any function `F`, any field of characteristic zero; the witness is explicit in the proof, and no program is extracted) |
+| Thm 9.4, first equivalence | **New (23 Dec)**, from the named hypothesis `HighPowerRigidity` | `injectivity_dichotomy`, `not_injective_of_coset` | `HighPowerRigidity F w` is the (PS) part of Theorem 9.4: if every torsion coset of `{F X = F Y}` is diagonal, then above some `N`, `F ∘ [n]` is injective exactly for `n` coprime to `w`. The direction "some exponent injective ⇒ all cosets diagonal" needs no hypothesis. |
+| Thm 9.8, last two clauses | **New (23 Dec)**; parity from `HighPowerRigidity F_z 2` | `template_collision`, `block_grouping`, `real_parity`, `real_root_of_unity` | The parity clause takes `w = 2` in the hypothesis; `real_root_of_unity` shows the only real roots of unity are `±1`. The computability of `N(z)` is not formalized. |
+| Lemma 9.5 | **Lean (rebuilt 23 Dec)** | `binomial_split_coset_classification`, `presentedBinomialCatalogue_exact` (folder `efsc_b74ed293/`, from d3lefts commit `b74ed293`); bundled `laurent_sign_and_kernel`, `rational_laurent_witness` for the real `±1` case | Rebuilt here against the same pins with standard axioms only. The first gives the finite union of torsion cosets (Smith form, torsion phases); the second gives an executable catalogue from the field presentation, exact on unit points. "Retained cosets lie in the algebraic zero locus" is proved for the `k`-points of each piece, not separately over the algebraic closure. |
+| Cor 9.6 (univariate test) | **New (23 Dec)**, from `HighPowerRigidity` | `univariate_test`, `univ_cosets_diagonal`, `laurent_exponent_eq` | "Otherwise no positive exponent works" is unconditional. The equivalence and "all sufficiently large coprime exponents work" use the named hypothesis for this map. |
 | Prop 9.7 (unconditional) | Bundled | `gridObs_torus`, `gridObs_injOn`, `uniObs_not_injective` | — |
 
 ## Section 10
@@ -148,6 +154,20 @@ Declaration names are in namespace `Nightfall.Recoverability`.
 | Result | Status | Lean declarations | Remaining obligation / reason |
 |---|---|---|---|
 | Prop 10.1, Cor 10.2 | Partial (bundled) | `polynomialEndpoint`, `scaled_group_zero` | Analytic monodromy is written. |
+
+## Additions of 23 December (second pass)
+
+New Lean modules: `Nightfall/EqualMixture.lean` (Lemma 4.1),
+`Nightfall/ExactMinimizer.lean` (Prop 8.8), `Nightfall/CosetCollision.lean`
+(Theorem 9.4, last clause), `Nightfall/Univariate.lean` (Theorem 9.4's first
+equivalence from `HighPowerRigidity`, Corollary 9.6, Theorem 9.8's last two
+clauses), and `efsc_b74ed293/` (the two EFSC theorems for Lemma 9.5, rebuilt
+by `audit_efsc.sh`). `audit_ci.sh` now audits 337 names (321 earlier, 16 new),
+all with only `propext`, `Classical.choice` and `Quot.sound`, and rejects five
+new negative controls (`NegativeDec1`–`NegativeDec5`).
+
+The only hypothesis added is `HighPowerRigidity`, the (PS) part of
+Theorem 9.4, stated as a definition and passed as an explicit argument.
 
 ## Corrections of 23 December
 
