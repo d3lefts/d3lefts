@@ -138,7 +138,7 @@
  
  \section*{Acknowledgments}
 -The research was directed by Devin J. Wright with mathematical assistance from AI systems (Claude and ChatGPT). The synchronization lemma, the amplification theorem and the intermediate-order construction of Section~\ref{sec:sync} were developed with ChatGPT. The finite certificates listed in Appendix~\ref{app:data} are rechecked by the accompanying scripts.
-+The research was directed by Devin J. Wright with mathematical assistance from AI systems (Claude and ChatGPT). The synchronization lemma, the amplification theorem and the intermediate-order construction of Section~\ref{sec:sync} were developed with ChatGPT. Claude also rebuilt the \TeX\ source from the author's PDF, drafted the revisions from version~2 on, and wrote verification scripts; ChatGPT supplied a critical reading of version~2. The finite certificates listed in Appendix~\ref{app:data} are rechecked by those scripts. The paper has not had independent human review.
++Devin J. Wright conceived and directed the research, coordinated the AI systems used, and reviewed all of the work. Claude and ChatGPT assisted with the mathematics, drafting and verification scripts.
  
  \begin{thebibliography}{50}
  \bibitem{AM19} M.~Amy and M.~Mosca, T-count optimization and Reed--Muller codes, \emph{IEEE Trans. Inform. Theory} 65 (2019), 4771--4784.

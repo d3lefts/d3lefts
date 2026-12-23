@@ -29,12 +29,8 @@ v2.2 is already published: Zenodo, 11 December 2026, [10.5281/zenodo.25079019](h
 | Table 2 caption | lists RM(1,4), RM(1,5) as fully rechecked | lists what the scripts check |
 | Appendix A | bundle DOI placeholder | how to build the bundle; no DOI |
 | Appendix A | scripts "share no code with the searches" | removed: the repository does not show it |
-| Acknowledgments | "mathematical assistance" | also source reconstruction, drafting, scripts, critical reading; no independent human review |
+| Acknowledgments | "directed by" the author; ChatGPT credited for Section 14 | short statement of the author's role (conceived, directed, coordinated, reviewed) and of AI assistance |
 
 The Theorem B and E, Theorem 16.2, Remark 18.3 and Example 9.6 points, and the h_B argument, come from the v2.3 source on `cert/branch-magic-20261210` (82abc04f). That source was not used whole: it lacks v2.2's repairs to Theorems 6.5 and 10.5(d) and open problem 1.
 
 Proposition 19.1 is checked by its written proof and by `check_prop_19_1.py` (600 random cases, 316 with h_B the larger term, no violation). It is not in Lean.
-
-## For the author to confirm
-
-- The disclosure wording in the Acknowledgments.
