@@ -236,7 +236,7 @@ theorem certThreshold {ι : Type} [Fintype ι] [DecidableEq ι] {C : Code ι} (h
     unfold Nightfall.Flagship.wt
     refine congrArg Finset.card ?_
     ext i
-    rw [mem_supp, Finset.mem_filter]
+    rw [mem_supp, @Finset.mem_filter _ _ (_) _ _]
     simp
   have hiff : ∀ a, (∀ x : Fin r → ZMod 2, x ≠ 0 →
       a ≤ Nightfall.Flagship.wt G Finset.univ x) ↔ a ≤ minDist C := by

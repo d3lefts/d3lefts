@@ -1,4 +1,5 @@
 import GSReached
+import GSClassicalStatements
 
 /-! Linear duality for binary codes: double dual, patterns on a set of sites, dimensions. -/
 

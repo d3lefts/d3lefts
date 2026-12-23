@@ -4,8 +4,7 @@
  "modules": [
   "GSExactMain",
   "GSExample",
-  "GSDuality",
-  "GSClassicalStatements"
+  "GSClassicalMain"
  ],
  "declarations": [
   "Nightfall.GeometryOfStatistics.exactLaw"
