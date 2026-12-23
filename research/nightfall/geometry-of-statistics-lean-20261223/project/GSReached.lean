@@ -441,7 +441,7 @@ theorem dual_or_explicit {C : Code ι} (hC : C ≠ ⊥) (hR : Reached C) :
           (fun k _ h => by rw [unitWord_ne (Ne.symm h), mul_zero]), unitWord_self, mul_one,
           unitWord_ne (j := j₀) (fun h => hj₀ (h ▸ hm)), mul_zero, add_zero]
       · rw [Finset.sum_eq_zero
-          (fun k hk => by rw [unitWord_ne (fun h => hm (h ▸ hk)), mul_zero]), zero_add]
+          (fun k hk => by rw [unitWord_ne (i := m) (j := k) (fun h => hm (h ▸ hk)), mul_zero]), zero_add]
         by_cases hmj : m = j₀
         · rw [hmj, unitWord_self, mul_one]
         · rw [unitWord_ne hmj, mul_zero, hidle c hc m hm hmj]

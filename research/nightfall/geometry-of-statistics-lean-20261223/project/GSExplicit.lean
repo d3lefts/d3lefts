@@ -201,7 +201,8 @@ theorem dualOrder_eq (h : Pattern C a b e) : dualOrder C = 3 := by
           unitWord_ne hm.1, unitWord_ne hm.2.1, unitWord_ne hm.2.2]
         simp
       · rw [Finset.sum_eq_zero (fun k hk => by
-          rw [unitWord_ne (fun hmk => hm (hmk ▸ (Finset.mem_filter.mp hk).2)), mul_zero]),
+          rw [unitWord_ne (i := m) (j := k) (fun hmk => hm (hmk ▸ (Finset.mem_filter.mp hk).2)),
+            mul_zero]),
           add_zero]
         by_cases ha : m = a
         · rw [ha, unitWord_self, unitWord_ne h.ab, unitWord_ne h.ae]

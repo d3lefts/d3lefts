@@ -42,7 +42,9 @@ theorem shiftTrace_marginal (A : Finset ι) (g : Word ι) (hg : ∀ i, i ∉ A �
 theorem constAmplitude_shift {C : Code ι} {g : Word ι} (hg : g ∈ C) (x : Word ι) :
     phaseAmplitude C (fun _ => 1) (x + g) = phaseAmplitude C (fun _ => 1) x := by
   have h : x + g ∈ C ↔ x ∈ C := C.add_mem_iff_left hg
-  simp only [phaseAmplitude, h]
+  by_cases hx : x ∈ C
+  · simp only [phaseAmplitude, if_pos hx, if_pos (h.mpr hx)]
+  · simp only [phaseAmplitude, if_neg hx, if_neg (fun h' => hx (h.mp h'))]
 
 /-- A state with shift expectation one is invariant under the shift. -/
 theorem shift_invariant {N : Op ι} (hN : density N) {g : Word ι}
@@ -88,7 +90,8 @@ theorem uda_constant (C : Code ι) :
       exact hi ((mem_supp g i).mpr h)
     have hA := hag (diffSites g 0) (hw.trans (le_max_right _ _))
     rw [← shiftTrace_marginal (diffSites g 0) g hoff N, ← hA,
-      shiftTrace_marginal (diffSites g 0) g hoff, ← hρ.2]
+      shiftTrace_marginal (diffSites g 0) g hoff]
+    refine Eq.trans ?_ hρ.2
     refine Finset.sum_congr rfl fun x _ => ?_
     show phaseAmplitude C (fun _ => 1) x * star (phaseAmplitude C (fun _ => 1) (x + g)) = _
     rw [constAmplitude_shift hg]
@@ -129,7 +132,8 @@ theorem uda_constant (C : Code ι) :
       (∀ x ∈ C, ∀ y ∈ C, M x y = M 0 0) → (∑ x : Word ι, M x x) = 1 →
       M 0 0 * ∑ x : Word ι, (if x ∈ C then 1 else 0 : ℂ) = 1 := by
     intro M hM hf ht
-    rw [← ht, Finset.mul_sum]
+    refine Eq.trans ?_ ht
+    rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun x _ => ?_
     by_cases hx : x ∈ C
     · rw [if_pos hx, mul_one, hf x hx x hx]
