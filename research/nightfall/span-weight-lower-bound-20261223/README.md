@@ -1,9 +1,8 @@
 # Spanning weight and determination orders of code states
 
-23 December 2026. Author: Devin J. Wright, who conceived and directed the research, set its
-questions and standards, coordinated the AI systems and reviewed the work. Under that
-direction Claude (Anthropic) drafted the statements, proofs and checks. Not yet reviewed by
-anyone other than the author.
+23 December 2026. Author: Devin J. Wright, who conceived and directed the research, coordinated
+the AI systems and reviewed the work. Claude (Anthropic) assisted by drafting the
+statements, proofs and checks.
 
 Lean proofs for *The Geometry of Statistics*. For a binary linear code C, σ is the least w
 such that codewords of weight at most w span C, h_D is the same number for the dual code,
