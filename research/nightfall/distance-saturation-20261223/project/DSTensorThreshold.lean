@@ -72,7 +72,9 @@ theorem weight_eq_weight2 (v : ι₁ × ι₂ → K) :
   simp only [Nightfall.DistanceSaturation.weight, Nightfall.DistanceSaturation.weight2, toMatrix]
   rw [Finset.card_filter, Fintype.sum_prod_type]
   refine Finset.sum_congr rfl (fun i _ => ?_)
-  convert (Finset.card_filter (fun j => v (i, j) ≠ 0) univ).symm
+  convert (Finset.card_filter (fun j => v (i, j) ≠ 0) univ).symm using 2
+  ext j
+  simp
 
 /-- Rows of a tensor codeword are codewords of the second code. -/
 theorem row_codeword (L₁ : ι₁ → κ₁ → K) (L₂ : ι₂ → κ₂ → K) (x : κ₁ × κ₂ → K) (a : ι₁) :
