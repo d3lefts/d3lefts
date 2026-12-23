@@ -1,0 +1,9 @@
+[project]
+name = "nightfall-frontieror-lab"
+version = "0.1.0"
+description = "Local evidence and packaging utilities for NIGHTFALL FrontierOR"
+requires-python = ">=3.12,<3.15"
+dependencies = []
+
+[tool.uv]
+package = false

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "operators": [],
+  "edges": [],
+  "operator_record_fields": [
+    "id", "problem", "representation", "mechanism", "family", "scope", "cost",
+    "prediction", "alternatives", "discriminating_outcomes", "budget", "checker",
+    "candidate_hash", "wins", "failures", "limitations", "transfer_hypothesis",
+    "falsification_test", "evidence_status"
+  ]
+}

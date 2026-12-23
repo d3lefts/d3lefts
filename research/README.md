@@ -5,6 +5,7 @@ Start with the [paper shelf](../papers/README.md) for the research corpus and th
 | Collection | Purpose |
 | --- | --- |
 | [Current flagship corpus](../papers/flagship-corpus.json) | Canonical roster and primary source anchors |
+| [FrontierOR competition laboratory](frontieror/README.md) | Reusable agent-workflow infrastructure, scoring, checker diagnostics and safe local packaging |
 | [Research unification](nightfall/FLAGSHIP_UNIFICATION_20261202.md) | Shared mechanisms and developing synthesis |
 | [Structural Transition Theory — symbolic saturation](nightfall/structural-transition-theory-20261222/README.md) | Effective symbolic-ideal classification, degree-preserving compiler, sharp five-node saturation and arithmetic/quantum transfers |
 | [Flagship extension — symbolic edit powers](nightfall/recoverability-symbolic-edit-20261222/README.md) | Radical and finite locus bounds, exact singular redundancy transition |
