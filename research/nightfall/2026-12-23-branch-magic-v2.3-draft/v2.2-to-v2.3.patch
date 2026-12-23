@@ -32,12 +32,14 @@
  \end{main}
  
  \subsection{Memory: the price of magic}
-@@ -132,7 +130,7 @@
+@@ -131,8 +129,8 @@
+ 
  The two amplifications of the seed separation, Theorems K and M, trade different resources: synchronization keeps the support order at $4$ and allows every phase, while the Steane encoding keeps the number of non-Clifford gates fixed but restricts the memory class (Table~\ref{tab:amplify}).
  
- \subsection{What is new}
+-\subsection{What is new}
 -The topological inputs to Part I are classical: Hurewicz's theorems on dimension-lowering maps \cite{Hur33,HW41,Eng95}, the Menger--N\"obeling theorem, the Leray spectral sequence \cite{Bre97}, the van Kampen--Flores theorem \cite{vK32,Flo33,Mat03}, the strong Hanani--Tutte theorem \cite{Tut70,PSS07,Sch13} and the Borsuk--Ulam theorem. The contribution is an observation model that separates continuity of the questions from continuity of their selection, and the exact costs it forces. The quantum inputs to Part II are the stabilizer formalism \cite{Got97,DD03}, determination of stabilizer states by marginals \cite{Wu15}, Reed--Muller duality \cite{MS77}, the classification of diagonal third-level gates \cite{CGK17}, the Reed--Muller view of T-count \cite{AM19} and CSS codes \cite{CS96,Ste96}. New are Theorems F--K, the application ladder and the transport law.
-+The topological inputs to Part I are classical: Hurewicz's theorems on dimension-lowering maps \cite{Hur33,HW41,Eng95}, the Menger--N\"obeling theorem, the Leray spectral sequence \cite{Bre97}, the van Kampen--Flores theorem \cite{vK32,Flo33,Mat03}, the strong Hanani--Tutte theorem \cite{Tut70,PSS07,Sch13} and the Borsuk--Ulam theorem. The contribution is an observation model that separates continuity of the questions from continuity of their selection, and the exact costs it forces. The quantum inputs to Part II are the stabilizer formalism \cite{Got97,DD03}, determination of stabilizer states by marginals \cite{Wu15}, Reed--Muller duality \cite{MS77}, the classification of diagonal third-level gates \cite{CGK17}, the Reed--Muller view of T-count \cite{AM19} and CSS codes \cite{CS96,Ste96}. The contributions claimed here are Theorems F--K, the application ladder and the transport law; no systematic priority search has been carried out.
++\subsection{Inputs and contributions}
++The topological inputs to Part I are classical: Hurewicz's theorems on dimension-lowering maps \cite{Hur33,HW41,Eng95}, the Menger--N\"obeling theorem, the Leray spectral sequence \cite{Bre97}, the van Kampen--Flores theorem \cite{vK32,Flo33,Mat03}, the strong Hanani--Tutte theorem \cite{Tut70,PSS07,Sch13} and the Borsuk--Ulam theorem. The contribution is an observation model that separates continuity of the questions from continuity of their selection, and the exact costs it forces. The quantum inputs to Part II are the stabilizer formalism \cite{Got97,DD03}, determination of stabilizer states by marginals \cite{Wu15}, Reed--Muller duality \cite{MS77}, the classification of diagonal third-level gates \cite{CGK17}, the Reed--Muller view of T-count \cite{AM19} and CSS codes \cite{CS96,Ste96}. From these the paper proves Theorems F--K, the application ladder and the transport law.
  
  \begin{table}[t]
  \caption{Exact reading costs for the full class of continuous readings; $\tau=C-A$ is the price of continuity. The last row concerns approximation with error below $1$.}\label{tab:reading}
