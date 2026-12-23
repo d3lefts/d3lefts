@@ -98,6 +98,7 @@ theorem point_threshold (L : Fin n → Fin k → K) (d : ℕ)
     rw [Finset.card_univ_diff, Fintype.card_fin] at h1
     unfold weightAt at hw
     simp only [Fintype.card_fin, Finset.card_univ] at hcard
+    have hUc : U.card ≤ n := by simpa using Finset.card_le_univ U
     omega
   · rintro ⟨x, hx, hxw⟩ r hr
     obtain ⟨j, hj⟩ : ∃ j, x j ≠ 0 := by
