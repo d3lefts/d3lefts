@@ -1,0 +1,40 @@
+{
+  "id": "geometry-of-statistics-exact-law",
+  "directory": "research/nightfall/geometry-of-statistics-lean-20261223",
+  "modules": [
+    "GSExactMain",
+    "GSExample"
+  ],
+  "declarations": [
+    "Nightfall.GeometryOfStatistics.dualNeverBinds",
+    "Nightfall.GeometryOfStatistics.constantPhase",
+    "Nightfall.GeometryOfStatistics.rigidity",
+    "Nightfall.GeometryOfStatistics.exactLaw",
+    "Nightfall.GeometryOfStatistics.criterionReached",
+    "Nightfall.GeometryOfStatistics.certificates",
+    "Nightfall.GeometryOfStatistics.tensorReached",
+    "Nightfall.GeometryOfStatistics.hypothesisNeeded"
+  ],
+  "statement_module": "GSExactStatements",
+  "statement_sha256": "209707b89fe76873bed7268407d224414a1b8ce4f39d7699860c569d0520ce1e",
+  "statement_types": {
+    "Nightfall.GeometryOfStatistics.dualNeverBinds": "Nightfall.GeometryOfStatistics.claimDualNeverBinds",
+    "Nightfall.GeometryOfStatistics.constantPhase": "Nightfall.GeometryOfStatistics.claimConstantPhase",
+    "Nightfall.GeometryOfStatistics.rigidity": "Nightfall.GeometryOfStatistics.claimRigidity",
+    "Nightfall.GeometryOfStatistics.exactLaw": "Nightfall.GeometryOfStatistics.claimExactLaw",
+    "Nightfall.GeometryOfStatistics.criterionReached": "Nightfall.GeometryOfStatistics.claimCriterionReached",
+    "Nightfall.GeometryOfStatistics.certificates": "Nightfall.GeometryOfStatistics.claimCertificates",
+    "Nightfall.GeometryOfStatistics.tensorReached": "Nightfall.GeometryOfStatistics.claimTensorReached",
+    "Nightfall.GeometryOfStatistics.hypothesisNeeded": "Nightfall.GeometryOfStatistics.claimHypothesisNeeded"
+  },
+  "statement_sources": {
+    "DSStatements": "9aadd9dbd7eb604e5a1634f932c78d48fc81e4d2b97ba618faa2bace55653e53",
+    "GBCFiniteCore": "9c55739657e6f1b14ef29417f6c014fd675d5ec820a3ac3a9f28f5d90af422f2",
+    "GBCModel": "de07dee30c16b1c74f59742f6aa572efdc1c4e11013861a16f6033a457094cac",
+    "GSExactStatements": "209707b89fe76873bed7268407d224414a1b8ce4f39d7699860c569d0520ce1e",
+    "GSFoldIdeal": "e104268e42b05bc68d61512df7582f9d22cb6d39d995d39097e77f0e87fd4214",
+    "SWOrderStatements": "f8a7f8d4b9885033534d3bc868b4731c788a9fd602e7bb9678bb3e1c9c95ccc7",
+    "SWStatements": "aeda81db4dcb0cbbee9ae99fccf278c8dc04185846e7fd650cfe1cdc0c7cde41",
+    "SWTensorStatements": "715c45c24bfe6e6b99658ff10fd4fe7fc1127cb69d56c203d03267a587010111"
+  }
+}
