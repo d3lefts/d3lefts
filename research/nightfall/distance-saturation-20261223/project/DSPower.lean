@@ -33,8 +33,9 @@ theorem piCode_succ {L : ℕ} {ι : Fin (L + 1) → Type} (C : ∀ i, Code (ι i
     rw [e]
     exact prodWord_mem (hu 0) (Submodule.subset_span ⟨_, fun i => hu i.succ, rfl⟩)
   · intro y hy
-    have h : y ∈ Submodule.span (ZMod 2) (piCode C : Set (Word (∀ i, ι i))) := by
-      refine span_push (consE ι) ?_ hy
+    have hgen : ∀ x ∈ {w : Word (ι 0 × ∀ i : Fin L, ι i.succ) | ∃ u ∈ C 0,
+        ∃ v ∈ piCode (fun i : Fin L => C i.succ), prodWord u v = w},
+        (fun k => x ((consE ι).symm k)) ∈ (piCode C : Set (Word (∀ i, ι i))) := by
       rintro _ ⟨u, hu, v, hv, rfl⟩
       let T : Word (∀ i : Fin L, ι i.succ) →ₗ[ZMod 2] Word (∀ i, ι i) :=
         (LinearMap.funLeft (ZMod 2) (ZMod 2) (consE ι).symm).comp (prodL u)
@@ -53,6 +54,8 @@ theorem piCode_succ {L : ℕ} {ι : Fin (L + 1) → Type} (C : ∀ i, Code (ι i
         rw [Fin.prod_univ_succ]
         rfl
       exact hle hv
+    have h : y ∈ Submodule.span (ZMod 2) (piCode C : Set (Word (∀ i, ι i))) :=
+      span_push (consE ι) hgen hy
     rwa [Submodule.span_eq] at h
 
 section Zero
