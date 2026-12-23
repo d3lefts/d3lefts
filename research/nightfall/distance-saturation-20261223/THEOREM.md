@@ -120,13 +120,18 @@ The final equality follows from (b), with max(h_D, ∏dᵢ) = ∏dᵢ. ∎
 
 ## Lean status (23 December 2026)
 
-Receipt run **51398548225** (`nightfall-certify`, pinned Lean 4.36.0-rc2 and Mathlib 9d581dff; unit `.nightfall/units/ds-product-code.json`). All four modules compiled and were replayed in the kernel without cache. The named axiom audit shows only propext, Classical.choice and Quot.sound for each of the 16 declarations.
+Receipt run **51404400800** (`nightfall-certify`, pinned Lean 4.36.0-rc2 and Mathlib 9d581dff; unit `.nightfall/units/ds-product-code.json`). All five modules compiled and were replayed in the kernel without cache. The named axiom audit shows only propext, Classical.choice and Quot.sound for each of the 28 declarations. Index types are arbitrary finite types with decidable equality, and the field is arbitrary with decidable equality.
 
 * **`DSProductCode`**: `weight2_ge`, `tensor_infoSet` and `minWeight_rankOne`, with helpers. These cover the product-distance part, the minimum-words-are-products part and the information-set part of DS(c).
-* **`DSPointThreshold`** and **`DSPointThresholdDistance`**: umbrella §F1 in full, as `point_threshold`. Over any field with decidable equality: if every nonzero point has at least d nonvanishing coordinate forms, then the ideal of r-fold products of distinct forms equals 𝔪^r for every r ≤ d. If some nonzero point has exactly d, equality fails for every r > d.
+* **`DSPointThreshold`** and **`DSPointThresholdDistance`**: umbrella §F1 in full, as `point_threshold`. If every nonzero point has at least d nonvanishing coordinate forms, then the ideal of r-fold products of distinct forms equals 𝔪^r for every r ≤ d. If some nonzero point has exactly d, equality fails for every r > d.
+* **`DSTensorThreshold`**: umbrella §F2 for points, as `tensor_point_threshold`. The tensor code has generator `tensorGen L₁ L₂ (i₁,i₂) (j₁,j₂) = L₁ i₁ j₁ · L₂ i₂ j₂`. If the factors have minimum distance exactly d₁ and d₂, its point threshold is exactly d₁·d₂, with saturation for r ≤ d₁d₂ and failure for r > d₁d₂. The ingredients are:
+  * `row_codeword` and `col_codeword`: the rows and columns of a tensor codeword are codewords of the factors;
+  * `tensor_distance`: distance at least d₁d₂, via `weight2_ge` and injectivity of the factor codes;
+  * `weightAt_prodPoint`: weights multiply on product points, so the bound is attained.
 
 **Not yet in Lean:**
 * DS(a) as a UDA statement (the Flagship Lean thread is working on it);
 * DS(b);
 * the dual-generation bound on h_D (the Flagship thread);
-* §F2 multiplicativity of P_* as a statement about tensor-code forms. It follows from `point_threshold` together with the product distance, but the identification of the tensor code's forms with the matrix model is still to be written.
+* the link from `minWeight_rankOne` (the matrix model over ZMod 2) to the injectivity of π_R ⊗ π_S, which is the last step of DS(c);
+* §F2 beyond points (umbrella §G: no tensor law is claimed there).
