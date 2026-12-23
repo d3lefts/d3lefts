@@ -273,7 +273,10 @@ theorem not_uda_below_dualOrder (C : Code ι) {k : ℕ} (hk : k < dualOrder C) :
         intro i hi
         have hw : (fun j => if j = i then 1 else 0 : Word ι) ∈ W := by
           intro j hj
-          exact if_neg fun h => hi (h ▸ hj)
+          have hji : j ≠ i := by
+            rintro rfl
+            exact hi hj
+          exact if_neg hji
         have h := hu _ (Submodule.mem_sup_right hw)
         simpa using h
       have hsub : diffSites u 0 ⊆ A := by
