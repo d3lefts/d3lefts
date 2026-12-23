@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-11-30_v0.7",
+  "version": "2026-12-22_v1.5",
   "owner": "Devin J. Wright / NIGHTFALL",
   "research_status": "portfolio synthesis; no world-original general law certified",
   "claims": [
@@ -234,9 +234,631 @@
       "operator": "Affine contact-frame normalization and bounded residual repair",
       "next_test": "Only on concrete target: compare strict LP homothet coverage of a 4D polytope residual against tree sufficient condition; reject naive dense tree partitions.",
       "operational_status": "ingested_no_replay_requested"
+    },
+    {
+      "id": "overlap_support_center_20261202",
+      "claim": "Finite support local-move components are complement-view common parts and index the matrix blocks of the compressed local observable algebra; binary linear codes admit exact overlap seed and direct Pauli observable-rank formulas.",
+      "source": "research/nightfall/FLAGSHIP_UNIFICATION_20261202.md",
+      "limit": "Author-side finite support result under explicit generation and observation conventions; novelty, non-author review, full manuscript comparisons and independent replay outstanding; no arbitrary-law certificate-information or physical theorem asserted.",
+      "certificate": "Written proof in FLAGSHIP_UNIFICATION_20261202.md; independent review pending.",
+      "status": "author_analytic_candidate"
+    },
+    {
+      "id": "rank_ball_duality_20261202",
+      "claim": "On the binary pure-tensor source, rank-ball cardinalities give the exact seed/output mutual-information curve, optimal quantum full-secret recovery probability, and compositional observable dimension; also bound marginal-shadow common information and characterize its saturation threshold.",
+      "source": "research/nightfall/FLAGSHIP_RANK_BALL_DUALITY_20261202.md",
+      "limit": "Author-side scoped finite uniform model, known oracle classification and rate-distortion antecedents; not general certificate-information duality, seed Shannon entropy equality, runtime bound, gravity result or novelty claim.",
+      "certificate": "Written proof and exact stdlib Python audit through L=4, 1104 integer Walsh probability checks; non-author review pending.",
+      "status": "author_analytic_candidate",
+      "dependencies": [
+        "overlap_support_center_20261202"
+      ]
+    },
+    {
+      "id": "task_relative_rank_ball_duality_20261202",
+      "claim": "For a uniform binary character oracle and fixed linear task W, maximum affine rank-ball intersection governs exact quantum task guessing (known oracle-classification formula), matched generation mutual information, its imperfect-move binary-KL tradeoff, and compositional Weyl sector dimension; matching finite subspace certificates give exact order-four locality-five shadow common information 14 bits.",
+      "source": "research/nightfall/FLAGSHIP_TASK_RELATIVE_DUALITY_20261202.md",
+      "limit": "Author-side proof; constituent oracle-classification, rate-distortion, moment-compression and sphere-counting antecedents. No general CI theorem, physical query implementation, arbitrary nonuniform law, seed-entropy equality, independent review or novelty clearance.",
+      "certificate": "Written derivation and executed exact checker 8321 small task profiles and 16384 lower-subspace points; non-author review pending.",
+      "status": "author_analytic_candidate",
+      "dependencies": [
+        "rank_ball_duality_20261202"
+      ]
+    },
+    {
+      "id": "nonlinear_shadow_frontier_20261202",
+      "claim": "Exact order-four shadow maximum atoms at k=3,4,5 are 123/60160,43/257024,1/16384. Maximum tensor-rank-distance-five code size is four; locality-four unrestricted point mass strictly exceeds all convex mixtures of individually admissible uniform affine shadows.",
+      "source": "research/nightfall/2026-12-02-nonlinear-shadow-frontier/README.md",
+      "certificate": "Exact rational primal/dual integer Walsh certificates plus exhaustive clique exclusion; author-side replay matches archived receipt.",
+      "limit": "Min-entropy separation only, not Shannon-entropy optimum or optimized mixed-representation theorem; external distance-five priority unresolved, non-author review pending.",
+      "status": "author_analytic_candidate",
+      "dependencies": [
+        "task_relative_rank_ball_duality_20261202"
+      ]
+    },
+    {
+      "id": "external_hodge_four_plus_two_20261202",
+      "domain": "algebraic_geometry_formal_methods",
+      "claim": "External four-plus-two residual instance: existential sextic certificate via norm-contact/de Rham nonemptiness, complementary-prime p-curvature rigidity, and unconditional twisted-connection specialization",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/hodge-four-plus-two-residual-20261202/README.md",
+      "certificate": "Upstream PR #282 description reports Lean 4.36 protected theorem Submission.certificate, axioms [propext, Quot.sound, Classical.choice], 20 shared Cech-De Rham library modules, 57 leanchecker replays, and a 4h21m16s successful proposal check; NIGHTFALL has not replayed it.",
+      "limit": "Existential result only; no explicit witness.json. Upstream PR #282 merged 2026-12-02T00:24:50Z, as independently inspected in the GitHub PR metadata. NIGHTFALL has not independently replayed the proof. No NIGHTFALL theorem transfer or novelty claim.",
+      "representation": "44-parameter involution-even sextic family and 48-dimensional (32+16) rational-realization symbol frame",
+      "mechanism": "Norm-contact/Gysin nonemptiness plus complementary split/inert prime p-curvature dichotomy",
+      "operator": "Opposing strict-growth actions at p=1 mod 6 and q=5 mod 6; twisted parameter connection for pole-removal specialization",
+      "next_test": "Recover immutable upstream PR head and receipt, replay exact Lean closure, then independently check the 32+16 split/inert incidence action over finite fields.",
+      "operational_status": "ingested_no_replay_requested",
+      "upstream_head": "b15a589a14c24debf843eb8e6e4b7cc0fb7a95cd",
+      "upstream_merge": "https://github.com/hodge-computer/sextics/commit/c06383ff72df958f427adf51597c4dd57e9a3f17"
+    },
+    {
+      "id": "shadow_collision_certificates_20261202",
+      "claim": "Order-four Shannon shadow intervals [9,10] at k=3 and [log2(41984/5),14] at k=4 via Dot rational collision and Claude subspace certificates.",
+      "source": "research/nightfall/2026-12-02-shadow-collision-certificates/README.md",
+      "certificate": "Fresh exact BFS and integer Walsh replay: 45354 excluded frequencies, 60 direct orbit checks and both bases.",
+      "limit": "Unrestricted Shannon optima unresolved, distinct from max-atom #1321, no non-author review/Lean/priority.",
+      "status": "author_analytic_candidate",
+      "dependencies": [
+        "nonlinear_shadow_frontier_20261202",
+        "task_relative_rank_ball_duality_20261202"
+      ]
+    },
+    {
+      "id": "generation_extraction_finite_task_certificates_20261202",
+      "claim": "Locked v5 Wyner–GK potential, harmonic overlap and common-code mixtures, exact fixed-task Pearson/Bellman and finite-relation generation certificates.",
+      "source": "research/nightfall/2026-12-02-generation-extraction-checkpoint/README.md",
+      "certificate": "Source digest plus byte-matched checkers, 11100 partitions, 529 incidence checks, 1104 Walsh checks.",
+      "limit": "Not general target-blind CI, optimized mixed representations or multi-query theorem; no new Lean or priority clearance.",
+      "status": "author_analytic_candidate",
+      "dependencies": [
+        "task_relative_rank_ball_duality_20261202"
+      ]
+    },
+    {
+      "id": "nullity_projection_recovered_20261130",
+      "claim": "Dimension-free primitive-support projection, sharp fixed-degree tensor fiber exponent d-1, fixed-T nonadaptive bound exponent 2T-1 and Hilbert/amplitude applications.",
+      "source": "research/nightfall/2026-11-30-nullity-projection/README.md",
+      "certificate": "Original six source/checker/priority files from #1296 head e85ca27d3c9bd00fd241ada6773571099c44612c.",
+      "limit": "Author proof and original finite tests, no Lean; fixed degree, ambient bound and uniform secret. Historical corrections and attribution mandatory.",
+      "status": "author_analytic_candidate"
+    },
+    {
+      "id": "external_anthropic_isp_20261202",
+      "claim": "External reported invariant-subspace counterexample; cyclic blocks, cancellation, reach/split and summable margins; elementary coefficient-budget inequality.",
+      "source": "research/nightfall/external-methods/anthropic-isp-20261202/README.md",
+      "certificate": "Pinned upstream README and reported Lean comparator, not replayed.",
+      "limit": "External result, no direct NIGHTFALL common-information theorem or novelty.",
+      "status": "external_source_reported_lean_checked_not_replayed"
+    },
+    {
+      "id": "recoverability_dec22",
+      "domain": "december_2026_reconciliation",
+      "claim": "Unified observation collision, algebraic failure and profile recovery framework; classified realizability and observation costs under specified interfaces.",
+      "status": "author_analytic_candidate",
+      "source": "research/nightfall/2026-12-22-reconciliation/FINDINGS.md",
+      "certificate": "Selected primary manuscript pages and scoped off-main Lean receipts; full manuscript not checked.",
+      "limit": "Full physical, analytic and arithmetic enumeration gates; novelty and independent review pending.",
+      "representation": "collision/obstruction strata",
+      "mechanism": "finite structural classification and algebraic lifts",
+      "operator": "exact recovery or counterexample in a specified observation interface",
+      "next_test": "Map complete manuscript to source-exact proof receipts.",
+      "operational_status": "reconciled_source_or_report_not_promoted"
+    },
+    {
+      "id": "efsc_dec20",
+      "domain": "december_2026_reconciliation",
+      "claim": "Eventual polynomial collision catalogue by rational torsion cosets; uniform cutoff and injective-exponent dichotomy in number field model.",
+      "status": "author_analytic_candidate",
+      "source": "research/nightfall/2026-12-22-reconciliation/FINDINGS.md",
+      "certificate": "Manuscript and separate scoped arithmetic integration recorded in formal ledger.",
+      "limit": "Check finite-alphabet solvability vs off-diagonal, actual powered sets vs closures, full coefficient-template enumeration.",
+      "representation": "support stratification and Laurent monomials",
+      "mechanism": "torsion-coset invariance",
+      "operator": "finite rational span and signed direction witness",
+      "next_test": "Check each extracted template against exact rational support and dependencies.",
+      "operational_status": "reconciled_source_or_report_not_promoted"
+    },
+    {
+      "id": "logical_recovery_dec22",
+      "domain": "december_2026_reconciliation",
+      "claim": "Separation of logical determination, recovery and visibility; monotone fixed-support profile, coupled versus product region claims.",
+      "status": "author_analytic_candidate",
+      "source": "research/nightfall/2026-12-22-reconciliation/FINDINGS.md",
+      "certificate": "Author-side manuscripts and reported finite checks, numerical component Lean receipts in separate ledger.",
+      "limit": "Physical CPTP and arbitrary density-matrix reduction, all allocations, exact assumptions, review pending.",
+      "representation": "binary support codes and Gram/coherence disc",
+      "mechanism": "phase concealment and product/coupled factorization",
+      "operator": "nested-support and sign-table construction",
+      "next_test": "Verify diamond recovery bound for all competitors and support allocations.",
+      "operational_status": "reconciled_source_or_report_not_promoted"
+    },
+    {
+      "id": "certification_dec21",
+      "domain": "december_2026_reconciliation",
+      "claim": "Exact tolerance costs and Ferrers compositions; topological/homological gaps between supplied, adaptive and witness certification.",
+      "status": "author_analytic_candidate",
+      "source": "research/nightfall/2026-12-22-reconciliation/FINDINGS.md",
+      "certificate": "Retrieved manuscript excerpts and earlier finite author-side check reports.",
+      "limit": "No general polynomial lower bound from affine result; exact characteristic/interface and proof mapping needed.",
+      "representation": "finite arrangements and block selection",
+      "mechanism": "evaluation restriction and cohomological obstruction",
+      "operator": "charge models, Ferrers decomposition",
+      "next_test": "Check full exact certificate and scope against independent enumeration.",
+      "operational_status": "reconciled_source_or_report_not_promoted"
+    },
+    {
+      "id": "optimization_contact_dec20",
+      "domain": "december_2026_reconciliation",
+      "claim": "Curvature-contact inertia and finite-window convolution recovery in a fixed optimization model.",
+      "status": "author_analytic_candidate",
+      "source": "research/nightfall/2026-12-22-reconciliation/FINDINGS.md",
+      "certificate": "Author analytic revision and previous exact finite tests, not universal proof review.",
+      "limit": "Recovery expressiveness is not computational complexity; no new peak bound solely from full-output transfer.",
+      "representation": "active contact Hessians, grid bin masses",
+      "mechanism": "inertia and moving-average recovery",
+      "operator": "finite-to-continuum constructive map",
+      "next_test": "Verify exact proof, strongest prior references and finite/continuous error accounting.",
+      "operational_status": "reconciled_source_or_report_not_promoted"
+    },
+    {
+      "id": "external_hanhimaki_dec22",
+      "domain": "december_2026_reconciliation",
+      "claim": "Gaussian-period cyclic correlations, parity-sensitive matrix identities and exact finite collision-energy correction.",
+      "status": "external_finite_replay_reported",
+      "source": "research/nightfall/external-ingestions/2026-12-22_HANHIMAKI_GAUSSIAN_PERIOD.md",
+      "certificate": "External source pinned, prior finite replay reported; no new full-scale replay.",
+      "limit": "External work, specialized target group and scoped identities; no universal algorithm or verified full-scale result.",
+      "representation": "multiplicative cosets and character sums",
+      "mechanism": "quotient collision energies",
+      "operator": "exact finite-field tests of parity and collisions",
+      "next_test": "Recompute corrected energy on independently generated small examples.",
+      "operational_status": "reconciled_source_or_report_not_promoted"
+    },
+    {
+      "id": "external_poveda_dec22",
+      "domain": "december_2026_reconciliation",
+      "claim": "Manuscript claims Tower Sealing under large-cardinal assumptions and consequences for Ultimate-L.",
+      "status": "external_source_reported_not_replayed",
+      "source": "research/nightfall/external-ingestions/2026-12-22_POVEDA_ULTIMATE_L.md",
+      "certificate": "Primary PDF previously read, independent proof not replayed.",
+      "limit": "External conjecture claim, no proof or transfer into NIGHTFALL established.",
+      "representation": "rank fragments and embeddings",
+      "mechanism": "fragment reconstruction and factor-map transfer",
+      "operator": "exact dependency audit",
+      "next_test": "Trace all large-cardinal hypotheses before any transfer.",
+      "operational_status": "reconciled_source_or_report_not_promoted"
+    },
+    {
+      "id": "external_zhang_dec16",
+      "domain": "december_2026_reconciliation",
+      "claim": "Distinct existential-constant and explicit-constant subexponential ECDLP claims.",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-ingestions/2026-12-16_ZHANG_ECDLP.md",
+      "certificate": "Pinned source commits; upstream machine checking reported for existential theorem; explicit endpoint separate.",
+      "limit": "External claims, no independent replay or practical security inference.",
+      "representation": "algebraic representation",
+      "mechanism": "exact endpoint vs complexity proof separation",
+      "operator": "source and declaration matching",
+      "next_test": "Check exact claims and dependency closures separately.",
+      "operational_status": "reconciled_source_or_report_not_promoted"
+    },
+    {
+      "id": "external_wu_dec20",
+      "domain": "december_2026_reconciliation",
+      "claim": "Source claims rank compression of elliptic-curve observables under specified algebraic hypotheses.",
+      "status": "external_source_reported_not_replayed",
+      "source": "research/nightfall/external-ingestions/2026-12-20_WU_ECDLP.md",
+      "certificate": "Source landing page and prior manuscript analysis; no independent proof replay.",
+      "limit": "External draft, no universal or practical claim confirmed.",
+      "representation": "nodal curve and theta representation",
+      "mechanism": "rank factorization",
+      "operator": "explicit algebraic certificate",
+      "next_test": "Check exact rank identity, hypotheses and proof obligations.",
+      "operational_status": "reconciled_source_or_report_not_promoted"
+    },
+    {
+      "id": "external_atg_dec21",
+      "domain": "december_2026_reconciliation",
+      "claim": "Both Arithmetic Tensor Geometry volumes recovered as PDF and TeX from owner-supplied Drive; principal source claims indexed.",
+      "status": "external_source_reported_not_replayed",
+      "source": "research/nightfall/external-methods/arithmetic-tensor-geometry-20261222/README.md",
+      "certificate": "Four original SHA-256 hashes, 320 lexical theorem records, 781 text-bearing PDF pages; selective proof inspection.",
+      "limit": "Dec 21 original pages inaccessible; source copies now recovered; rights unknown, no full proof or TeX build replay.",
+      "representation": "tensor restriction and arithmetic comparison",
+      "mechanism": "cut-rank / modular spectral cost",
+      "operator": "source recovery and exact rank stress tests",
+      "next_test": "Specialist review of compression and Beal exceptional-prime interface",
+      "operational_status": "reconciled_source_or_report_not_promoted"
+    },
+    {
+      "id": "external_qr_dec20",
+      "domain": "december_2026_reconciliation",
+      "claim": "Tensor fragment data-format intake; prior checksum/layout observation, provenance unknown.",
+      "status": "external_source_reported_not_replayed",
+      "source": "research/nightfall/external-ingestions/2026-12-20_QR_TENSOR.md",
+      "certificate": "Historical metadata report only; private archive retained.",
+      "limit": "No model identity, theorem, license or permission to redistribute inferred.",
+      "representation": "packed tensor layout",
+      "mechanism": "loss-aware representation",
+      "operator": "exact reconstruction with declared format",
+      "next_test": "Establish origin and rights, then validate semantics independently.",
+      "operational_status": "reconciled_source_or_report_not_promoted"
+    },
+    {
+      "id": "transfer_dec17",
+      "domain": "december_2026_reconciliation",
+      "claim": "Five source-pinned proof transfer candidates: full convolution, CP locality, noisy Fourier, parity quotient and Mondrian cover lifting.",
+      "status": "author_analytic_candidate",
+      "source": "research/nightfall/2026-12-22-reconciliation/TRANSFER_LEDGER.md",
+      "certificate": "Recovered transfer ledger; reported finite checks/negative controls, external proofs not independently replayed.",
+      "limit": "Conditional dependencies, author-side claims, no record or world-priority inference.",
+      "representation": "priced reductions and quotient observations",
+      "mechanism": "exact certificate transfer with model scope",
+      "operator": "forward/reverse reduction or constructive lift",
+      "next_test": "Audit each external theorem and reduction under matching interface.",
+      "operational_status": "reconciled_source_or_report_not_promoted"
+    },
+    {
+      "id": "pilot_dec18",
+      "domain": "december_2026_reconciliation",
+      "claim": "Registered certificate-refinement vs witness-search pilot screened 0/3 eligible rows; neither arm executed.",
+      "status": "synthesis_not_mathematical_theorem",
+      "source": "research/nightfall/2026-12-22-reconciliation/FINDINGS.md",
+      "certificate": "Recovered pilot document and protocol checksum.",
+      "limit": "No inference on hypothesis and no new mathematical result.",
+      "representation": "exact open-gap screening",
+      "mechanism": "separate witness and checker obligations",
+      "operator": "preregister eligible comparisons",
+      "next_test": "Find reproducible incumbents and counterbalance interventions.",
+      "operational_status": "reconciled_source_or_report_not_promoted"
+    },
+    {
+      "id": "arithmetic_spectral_dec",
+      "domain": "december_2026_reconciliation",
+      "claim": "Filtered slope transport, semistabilization spread, saturation and discrete jet-capacity candidates.",
+      "status": "author_analytic_candidate",
+      "source": "research/nightfall/2026-12-22-reconciliation/FINDINGS.md",
+      "certificate": "Retrieved primary manuscript excerpt; earlier exact finite checks reported.",
+      "limit": "No global arithmetic realization or unconditional RH.",
+      "representation": "slope operator and support matroid",
+      "mechanism": "rank and valuation envelope",
+      "operator": "filtered comparison and discrete jet LP",
+      "next_test": "Review actual source theorem and rank-capacity certificates.",
+      "operational_status": "reconciled_source_or_report_not_promoted"
+    },
+    {
+      "id": "external_anthropic_aa_140",
+      "domain": "external_mathematics_and_assurance",
+      "claim": "Reported bounded Boolean-cube influence and T^5 quantum-query simulation.",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/README.md",
+      "certificate": "Pinned upstream note and formalization documentation; source-reported verification, not replayed. Selected independent finite checks have their own receipt.",
+      "limit": "Uniform Boolean input, acceptance estimation not search/time; no correlated-input result follows.",
+      "representation": "Weighted certificates, determinant distance-boundary counting and heavy-coordinate reads.",
+      "mechanism": "Weighted certificates, determinant distance-boundary counting and heavy-coordinate reads.",
+      "operator": "source-qualified theorem and certificate transfer",
+      "next_test": "Check exact product-space statement and compare Turturean and current NIGHTFALL receipts.",
+      "operational_status": "ingested_selected_finite_checks_only"
+    },
+    {
+      "id": "external_anthropic_fourier_208",
+      "domain": "external_mathematics_and_assurance",
+      "claim": "Reported noisy Walsh l1 bound for Boolean-valued degree d polynomials at retention 1/(11d²).",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/README.md",
+      "certificate": "Pinned upstream note and formalization documentation; source-reported verification, not replayed. Selected independent finite checks have their own receipt.",
+      "limit": "Finite quadratic checks only; general proof not replayed, 1/d scaling unresolved.",
+      "representation": "Stability conditions control cancellation; declared noise operator.",
+      "mechanism": "Stability conditions control cancellation; declared noise operator.",
+      "operator": "source-qualified theorem and certificate transfer",
+      "next_test": "Compare the exact noise norm and charged original-coordinate observations.",
+      "operational_status": "ingested_selected_finite_checks_only"
+    },
+    {
+      "id": "external_anthropic_rank_211",
+      "domain": "external_mathematics_and_assurance",
+      "claim": "Reported linear comparison of analytic and partition ranks for multilinear forms over finite fields.",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/README.md",
+      "certificate": "Pinned upstream note and formalization documentation; source-reported verification, not replayed. Selected independent finite checks have their own receipt.",
+      "limit": "Finite bilinear checks only; no higher-order proof replay or equality with task rank.",
+      "representation": "Iterated rank peeling and determinant-root bounds.",
+      "mechanism": "Iterated rank peeling and determinant-root bounds.",
+      "operator": "source-qualified theorem and certificate transfer",
+      "next_test": "Test rank notions and certificate conversion in a fixed tensor model.",
+      "operational_status": "ingested_selected_finite_checks_only"
+    },
+    {
+      "id": "external_anthropic_bases_213",
+      "domain": "external_mathematics_and_assurance",
+      "claim": "Reported additive basis theorem for prime-power residue rings.",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/README.md",
+      "certificate": "Pinned upstream note and formalization documentation; source-reported verification, not replayed. Selected independent finite checks have their own receipt.",
+      "limit": "Finite prime-field check only; no efficient subset solver, no substitution of extension fields for residue rings.",
+      "representation": "Group-algebra differences, periods and layered quotient reuse.",
+      "mechanism": "Group-algebra differences, periods and layered quotient reuse.",
+      "operator": "source-qualified theorem and certificate transfer",
+      "next_test": "Audit support/period invariance and actual residue-ring hypotheses.",
+      "operational_status": "ingested_selected_finite_checks_only"
+    },
+    {
+      "id": "external_anthropic_cover_218",
+      "domain": "external_mathematics_and_assurance",
+      "claim": "Reported sharp essential cube hyperplane-cover size ceil(n/2)+1 over characteristic zero, using note 214.",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/README.md",
+      "certificate": "Pinned upstream note and formalization documentation; source-reported verification, not replayed. Selected independent finite checks have their own receipt.",
+      "limit": "Pairing construction checked through n=14; lower bound not replayed, characteristic essential.",
+      "representation": "Permanent noncancellation and crowded-subsystem enlargement.",
+      "mechanism": "Permanent noncancellation and crowded-subsystem enlargement.",
+      "operator": "source-qualified theorem and certificate transfer",
+      "next_test": "Compare irredundant support and observation-cost models without assuming equivalence.",
+      "operational_status": "ingested_selected_finite_checks_only"
+    },
+    {
+      "id": "external_anthropic_entropy_220",
+      "domain": "external_mathematics_and_assurance",
+      "claim": "Reported 28-system quantum entropy inequality penalizing failure of spare-copy agreement.",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/README.md",
+      "certificate": "Pinned upstream note and formalization documentation; source-reported verification, not replayed. Selected independent finite checks have their own receipt.",
+      "limit": "Pseudo-entropy cone witness checked, quantum-valid inequality not replayed; distinct stronger prior announcement.",
+      "representation": "Gluing to conjugate state and approximate-copy penalty.",
+      "mechanism": "Gluing to conjugate state and approximate-copy penalty.",
+      "operator": "source-qualified theorem and certificate transfer",
+      "next_test": "Check actual density-state hypotheses and exact recovery interface.",
+      "operational_status": "ingested_selected_finite_checks_only"
+    },
+    {
+      "id": "external_anthropic_sharing_118_122",
+      "domain": "external_mathematics_and_assurance",
+      "claim": "Reported secret-sharing entropy, low-degree dealer and private-protocol compression bounds.",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/README.md",
+      "certificate": "Pinned upstream note and formalization documentation; source-reported verification, not replayed. Selected independent finite checks have their own receipt.",
+      "limit": "No proof replay or universal equivalence of privacy and recovery.",
+      "representation": "Entropy accounting and representation-specific resource restrictions.",
+      "mechanism": "Entropy accounting and representation-specific resource restrictions.",
+      "operator": "source-qualified theorem and certificate transfer",
+      "next_test": "Specify access structure, secret size, privacy/correctness and allowed operations.",
+      "operational_status": "ingested_selected_finite_checks_only"
+    },
+    {
+      "id": "external_anthropic_codes_203_206",
+      "domain": "external_mathematics_and_assurance",
+      "claim": "Reported Tanner, local testing and local correction/decoding bounds.",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/README.md",
+      "certificate": "Pinned upstream note and formalization documentation; source-reported verification, not replayed. Selected independent finite checks have their own receipt.",
+      "limit": "No proof replay; distinguish correction, detection, determination and alphabet.",
+      "representation": "Twisted local representation and locality-degree constraints.",
+      "mechanism": "Twisted local representation and locality-degree constraints.",
+      "operator": "source-qualified theorem and certificate transfer",
+      "next_test": "Map code locality and error model to the precise task.",
+      "operational_status": "ingested_selected_finite_checks_only"
+    },
+    {
+      "id": "external_anthropic_proof_complexity",
+      "domain": "external_mathematics_and_assurance",
+      "claim": "Reported SDP, rank-method, Frege, LS and cutting-plane separations.",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/README.md",
+      "certificate": "Pinned upstream note and formalization documentation; source-reported verification, not replayed. Selected independent finite checks have their own receipt.",
+      "limit": "No new proof or universal lower bound.",
+      "representation": "Model-relative certificate size, coefficient magnitude and rank.",
+      "mechanism": "Model-relative certificate size, coefficient magnitude and rank.",
+      "operator": "source-qualified theorem and certificate transfer",
+      "next_test": "Compare permitted proof rules, symbols, lines, coefficients and exact verifier semantics.",
+      "operational_status": "ingested_selected_finite_checks_only"
+    },
+    {
+      "id": "external_anthropic_assurance_14_15_222",
+      "domain": "external_mathematics_and_assurance",
+      "claim": "Source reports standards clauses, processor semantics and VCVio game correspondence.",
+      "status": "external_source_reported_lean_checked_not_replayed",
+      "source": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/README.md",
+      "certificate": "Pinned upstream note and formalization documentation; source-reported verification, not replayed. Selected independent finite checks have their own receipt.",
+      "limit": "No source-specific kernel replay; no real hardware timing or security assurance inferred.",
+      "representation": "Traceable definition-to-specification-to-implementation refinement.",
+      "mechanism": "Traceable definition-to-specification-to-implementation refinement.",
+      "operator": "source-qualified theorem and certificate transfer",
+      "next_test": "Check exact model and named assumptions before adopting certificates.",
+      "operational_status": "ingested_selected_finite_checks_only"
+    },
+    {
+      "id": "external_atg_cut_rank",
+      "domain": "arithmetic_tensor_geometry",
+      "claim": "Hypergraph cut rank product and two-error rank obstruction; finite direct replay.",
+      "status": "external_source_reported_not_replayed",
+      "source": "research/nightfall/external-methods/arithmetic-tensor-geometry-20261222/README.md",
+      "certificate": "Exact finite checker: 228 cuts and 2205 stronger sufficient rank tests.",
+      "limit": "Full relative Frobenius theorem not independently proved; no decoder guarantee.",
+      "representation": "flattening rank",
+      "mechanism": "cut crossing and denominator cost",
+      "operator": "precision and dependency audit",
+      "next_test": "See source-qualified intake and exact checker"
+    },
+    {
+      "id": "external_atg_plane",
+      "domain": "arithmetic_tensor_geometry",
+      "claim": "Modular plane existence and planar hypergraph two-error bound reported in volumes I–II.",
+      "status": "external_source_reported_not_replayed",
+      "source": "research/nightfall/external-methods/arithmetic-tensor-geometry-20261222/README.md",
+      "certificate": "Direct TeX dependencies and pinned upstream bibliography; no proof replay.",
+      "limit": "Compression, controller and boundary comparison remain specialist proof gates.",
+      "representation": "spectral cost",
+      "mechanism": "square exclusion versus rank loss",
+      "operator": "precision and dependency audit",
+      "next_test": "See source-qualified intake and exact checker"
+    },
+    {
+      "id": "atg_lattice_precision",
+      "domain": "arithmetic_tensor_geometry",
+      "claim": "Entrywise small error on dyadic grid vanishes for b<q; rank is at least mod-2 target rank. Rank collapse at b=q.",
+      "status": "analytic_elementary_verified_finite",
+      "source": "research/nightfall/external-methods/arithmetic-tensor-geometry-20261222/README.md",
+      "certificate": "Elementary integer-lattice argument; 1680 cases, six rank collapse witnesses.",
+      "limit": "Not a general Frobenius, decoder, or novel priority claim; sharp boundary already in source examples.",
+      "representation": "integer matrices",
+      "mechanism": "precision separation",
+      "operator": "precision and dependency audit",
+      "next_test": "See source-qualified intake and exact checker"
+    },
+    {
+      "id": "atg_efsc_three_term",
+      "domain": "arithmetic_tensor_geometry",
+      "claim": "Conditional rational three-term power-sum capture with n>=200(1+bit_length(P)) under specified source jet and height inequalities.",
+      "status": "author_analytic_candidate",
+      "source": "research/nightfall/external-methods/arithmetic-tensor-geometry-20261222/README.md",
+      "certificate": "Recovered Dec 21 ZIP; exact slack, 768 degree/derivative tests and 1594 primitive triples.",
+      "limit": "Witt polynomial rule, local test uniformity and upstream comparisons need independent audit; no general K or arity extension.",
+      "representation": "primitive rational triple",
+      "mechanism": "finite exceptional-prime budget",
+      "operator": "precision and dependency audit",
+      "next_test": "See source-qualified intake and exact checker"
+    },
+    {
+      "id": "external_winrust_lifecycle",
+      "domain": "lifecycle_assurance",
+      "claim": "WinRust uses resumable journal snapshots, first-write restoration journals and signed release manifests; rollback is scoped, not universal.",
+      "status": "external_source_reported_not_replayed",
+      "source": "research/nightfall/external-methods/winrust-20261222/README.md",
+      "certificate": "Pinned 970-blob tree, 62 retrieved source/docs, independent verification of signed mod list and two payload hashes; separate portable model receipts.",
+      "limit": "No privileged installer or Windows runtime, no performance reproduction or full Rust/security audit; purge explicitly irreversible."
+    },
+    {
+      "id": "lifecycle_shared_metadata",
+      "domain": "lifecycle_assurance",
+      "claim": "Finite request-independent recovery metadata alphabet equals chromatic number of union observation-target conflict graph; all individual requests can need one bit while shared certificate needs ceil(log2 n).",
+      "status": "analytic_elementary_verified_finite",
+      "source": "research/nightfall/external-methods/winrust-20261222/FLAGSHIP_EXTENSION.md",
+      "certificate": "Elementary proof and independent exhaustive decoder consistency, fiber capacity and 64 graph realization cases.",
+      "limit": "Classical zero-error coding characterization (Witsenhausen); lifecycle specialization only, no priority or independent human proof certification; arbitrary graph realization is abstract. Separate engineering case study, not the flagship's primary mathematical extension."
+    },
+    {
+      "id": "lifecycle_first_write",
+      "domain": "lifecycle_assurance",
+      "claim": "For a fixed write set and constant overwrites on finite product state, first-write original value journal achieves maximum-fiber metadata capacity; overlapping selective undo can fail.",
+      "status": "analytic_elementary_verified_finite",
+      "source": "research/nightfall/external-methods/winrust-20261222/FLAGSHIP_EXTENSION.md",
+      "certificate": "Fiber argument and 19,683 histories; overlapping write negative control.",
+      "limit": "Known write set, successful restore and unchanged untouched coordinates; not proof of OS safety or raw journal byte optimality."
+    },
+    {
+      "id": "recoverability_symbolic_edit",
+      "domain": "algebraic_recoverability",
+      "claim": "For real radical failure ideal I, restricted edit ideal J_r is contained in symbolic I^(r); if P>=rp then I^r subset J_r; equality when symbolic and ordinary powers coincide.",
+      "status": "author_analytic_candidate",
+      "source": "research/nightfall/recoverability-symbolic-edit-20261222/README.md",
+      "certificate": "Analytical proof via Taylor derivatives and disjoint interpolation; Zariski–Nagata theorem explicitly attributed.",
+      "limit": "Independent proof review and priority pending; symbolic and ordinary powers can differ at singularities."
+    },
+    {
+      "id": "recoverability_finite_locus",
+      "domain": "algebraic_recoverability",
+      "claim": "For finite real failure loci the optimal evaluation length P=p+m-1 gives J_r=I^r for all 1<=r<=m.",
+      "status": "author_analytic_candidate",
+      "source": "research/nightfall/recoverability-symbolic-edit-20261222/README.md",
+      "certificate": "Squarefree interpolation basis and localization proof; 2169 exact basis-pair checks.",
+      "limit": "Finite point set; no claim for arbitrary positive-dimensional singular loci or priority clearance."
+    },
+    {
+      "id": "recoverability_singular_redundancy",
+      "domain": "algebraic_recoverability",
+      "claim": "Three coordinate axes with diagonal arc have alpha=2, radius-one order 4 at P=4 and 3 at P>=5; singular symbolic-power effect.",
+      "status": "analytic_elementary_verified_finite",
+      "source": "research/nightfall/recoverability-symbolic-edit-20261222/README.md",
+      "certificate": "27 direct plane substitutions; exact 20x20 constraint minor determinant 27993600; explicit quartic/cubic witnesses.",
+      "limit": "Specific evaluation nodes 0,...,P-1 and specific arc; no general singular classification, novelty or Lean receipt."
+    },
+    {
+      "id": "st_symbolic_saturation",
+      "domain": "structural_transition_theory",
+      "claim": "For fixed edit radius r, J_(r,P) stabilizes at I^(r) with degree-preserving lifts at P>=p deg(h); all generators lift by P>=pD.",
+      "status": "author_analytic_candidate",
+      "source": "research/nightfall/structural-transition-theory-20261222/README.md",
+      "certificate": "Theorem 1 proof by homogenization and disjoint interpolation blocks; check_exact.py matches exact monomial and finite-difference polarization and all symbolic corrupt-block cases.",
+      "limit": "Characteristic zero, real vanishing ideal, disjoint invertible blocks; author-side proof not nonauthor-reviewed, no priority clearance or kernel replay.",
+      "dependencies": [
+        "recoverability_symbolic_edit"
+      ]
+    },
+    {
+      "id": "st_effective_cutoff",
+      "domain": "structural_transition_theory",
+      "claim": "Truncated Taylor elimination computes I^(r) and a finite saturation bound; coordinate-subspace limits are described by symbolic exponent inequalities.",
+      "status": "author_analytic_candidate",
+      "source": "research/nightfall/structural-transition-theory-20261222/README.md",
+      "certificate": "Theorem 2, Groebner elimination at three axes and 14944 exact finite monomial cases.",
+      "limit": "Computable exact coefficient model; no complexity bound, monomial descriptions classical; independent proof review open.",
+      "dependencies": [
+        "st_symbolic_saturation"
+      ]
+    },
+    {
+      "id": "st_three_axes_cutoff",
+      "domain": "structural_transition_theory",
+      "claim": "For nodes 0,1,... and three axes at r=2, exact symbolic saturation first occurs at P=5.",
+      "status": "analytic_elementary_verified_finite",
+      "source": "research/nightfall/structural-transition-theory-20261222/README.md",
+      "certificate": "Exact rational matrices, P=4 cubic rank 20; four stored polynomial witnesses at P=5 verified by plane and restriction substitutions.",
+      "limit": "Specified node sequence; arbitrary-node sharp cutoff and independent human review open.",
+      "dependencies": [
+        "st_symbolic_saturation",
+        "recoverability_singular_redundancy"
+      ]
+    },
+    {
+      "id": "st_arithmetic_precision",
+      "domain": "arithmetic_transfer",
+      "claim": "For integral polarization and disjoint block inverses, valuation of certificate is at least sum of r smallest block deviation valuations.",
+      "status": "author_analytic_candidate",
+      "source": "research/nightfall/structural-transition-theory-20261222/README.md",
+      "certificate": "Multilinear expansion theorem; 154 exact prime-19 tests, 114 equalities.",
+      "limit": "DVR integrality, d! unit, low-order jets vanish exactly; no ATG Witt-jet theorem, mixed characteristic symbolic-power assertion or decoder.",
+      "dependencies": [
+        "st_symbolic_saturation"
+      ]
+    },
+    {
+      "id": "st_quantum_transition",
+      "domain": "quantum_transfer",
+      "claim": "Under frozen phase-family realization hypotheses, fixed finite deficit visibility orders stabilize at symbolic arc orders after enough evaluation nodes.",
+      "status": "author_analytic_candidate",
+      "source": "research/nightfall/structural-transition-theory-20261222/README.md",
+      "certificate": "Conditional deduction from source Theorems 6.1 and 7.1 and Theorem 1; three-axis exact comparison.",
+      "limit": "No new phase encoder proof or quantum capacity/decoder theorem; independent review open.",
+      "dependencies": [
+        "st_symbolic_saturation",
+        "recoverability_dec22",
+        "st_three_axes_cutoff"
+      ]
     }
   ],
   "transfers": [
+    {
+      "from": "external_anthropic_isp_20261202",
+      "to": "generation_extraction_finite_task_certificates_20261202",
+      "operator": "coefficient_budgeted_algebraic_multiplexing",
+      "relation": "hypothesis_not_logical_implication",
+      "test": "First test m=2,4 Gaussian-rational tags on exact block matrices with an independent polynomial evaluator, zero-power and noncommuting perturbation controls. Require a cost-preserving oracle reduction before any generation/extraction implication."
+    },
+    {
+      "from": "external_anthropic_isp_20261202",
+      "to": "product_all_degree",
+      "operator": "certificate_preserving_summable_refinement",
+      "relation": "hypothesis_not_logical_implication",
+      "test": "Require a target-specific continuity estimate, positive separation margin and summable future error ledger; do not infer unconditional infinite-product observability."
+    },
+    {
+      "from": "external_anthropic_isp_20261202",
+      "to": "thesis",
+      "operator": "separate_representability_separation_paid_access",
+      "relation": "case_study_not_logical_implication",
+      "test": "Use the two-block coefficient-budget obstruction and conditional roots-of-unity selector as negative and positive controls; require an explicit model of paid operations before complexity claims."
+    },
     {
       "from": "four_shuffle",
       "to": "thesis",
@@ -390,6 +1012,328 @@
       "operator": "strict_margin_limit_transfer",
       "relation": "case_study_not_logical_implication",
       "test": "Transfer a lower-semicontinuous residual cost rather than discrete feasibility; verify common subsequence and strict slack."
+    },
+    {
+      "from": "external_hodge_four_plus_two_20261202",
+      "to": "thesis",
+      "operator": "complementary_prime_invariant_subspace_rigidity",
+      "relation": "case_study_not_logical_implication",
+      "test": "Only attempt transfer after constructing a NIGHTFALL-specific integral model, stable submodule, compatible good reductions, exact rank preservation, and two opposing strict-growth operators; explicitly test counterexamples."
+    },
+    {
+      "from": "external_hodge_four_plus_two_20261202",
+      "to": "thesis",
+      "operator": "twisted_connection_pole_removal_specialization",
+      "relation": "case_study_not_logical_implication",
+      "test": "Require a parameterized operator identity, cleared polynomial equation, finite denominator vanishing order, commuting connection preserving the regular local subring, and nonzero factorial."
+    },
+    {
+      "from": "external_hodge_four_plus_two_20261202",
+      "to": "thesis",
+      "operator": "finite_cover_support_purity_kunneth",
+      "relation": "case_study_not_logical_implication",
+      "test": "Require a NIGHTFALL-specific scheme/model, finite affine cover, regular-sequence and characteristic hypotheses, supported-cohomology maps, and independently checked Kunneth/pushforward construction."
+    },
+    {
+      "from": "external_hodge_four_plus_two_20261202",
+      "to": "thesis",
+      "operator": "norm_contact_gysin_nonemptiness",
+      "relation": "case_study_not_logical_implication",
+      "test": "Require a full-rank parameter-map seed, smoothness/regularity certificates, explicit nonzero pairing, and a checked extraction from that pairing to the target kernel."
+    },
+    {
+      "from": "efsc_dec20",
+      "to": "recoverability_dec22",
+      "operator": "rational_torsion_coset_extraction",
+      "relation": "conditional_source_reuse",
+      "test": "Require exact source-mapped parameter-family templates and rational lift."
+    },
+    {
+      "from": "logical_recovery_dec22",
+      "to": "recoverability_dec22",
+      "operator": "coherence_disc_and_algebraic_phase",
+      "relation": "conditional_source_reuse",
+      "test": "Check physical decoder and arbitrary competing-state constraints."
+    },
+    {
+      "from": "certification_dec21",
+      "to": "recoverability_dec22",
+      "operator": "observation_equivalence_and_costs",
+      "relation": "hypothesis_not_logical_implication",
+      "test": "Preserve affine versus polynomial interfaces and exact width."
+    },
+    {
+      "from": "optimization_contact_dec20",
+      "to": "erdos",
+      "operator": "moving_average_recovery_and_contact_structure",
+      "relation": "conditional_source_reuse",
+      "test": "Validate finite witness to continuum lift and separate peak from full output."
+    },
+    {
+      "from": "external_hanhimaki_dec22",
+      "to": "recoverability_dec22",
+      "operator": "finite_character_correlation_quotient",
+      "relation": "case_study_not_logical_implication",
+      "test": "Exact parity-sensitive collision control; do not identify cryptographic and quantum query models."
+    },
+    {
+      "from": "external_poveda_dec22",
+      "to": "recoverability_dec22",
+      "operator": "fragment_reconstruction",
+      "relation": "case_study_not_logical_implication",
+      "test": "Specify precise abstract factor map; no proof imported."
+    },
+    {
+      "from": "external_zhang_dec16",
+      "to": "external_wu_dec20",
+      "operator": "distinct_elliptic_curve_algorithm_claims",
+      "relation": "case_study_not_logical_implication",
+      "test": "Audit constants and formal endpoint separately."
+    },
+    {
+      "from": "external_wu_dec20",
+      "to": "recoverability_dec22",
+      "operator": "observable_rank_compression",
+      "relation": "case_study_not_logical_implication",
+      "test": "Verify exact representation equivalence and rank under source hypotheses."
+    },
+    {
+      "from": "external_atg_dec21",
+      "to": "arithmetic_spectral_dec",
+      "operator": "filtered_rank_capacity",
+      "relation": "hypothesis_not_logical_implication",
+      "test": "Source recovered, compare exact filtered valuation conditions; no logical implication."
+    },
+    {
+      "from": "external_qr_dec20",
+      "to": "recoverability_dec22",
+      "operator": "representation_semantics",
+      "relation": "case_study_not_logical_implication",
+      "test": "Establish origin and rights; compare semantic recovery not serialization."
+    },
+    {
+      "from": "transfer_dec17",
+      "to": "certification_dec21",
+      "operator": "rank_locality_and_cover_certificate",
+      "relation": "conditional_source_reuse",
+      "test": "Audit imported theorem and compare admissible certificates."
+    },
+    {
+      "from": "transfer_dec17",
+      "to": "optimization_contact_dec20",
+      "operator": "full_output_not_peak",
+      "relation": "conditional_source_reuse",
+      "test": "Find or rule out peak-only reduction."
+    },
+    {
+      "from": "pilot_dec18",
+      "to": "erdos",
+      "operator": "preregistered_certificate_refinement",
+      "relation": "hypothesis_not_logical_implication",
+      "test": "Only test on a genuinely open, separately replayable endpoint."
+    },
+    {
+      "from": "arithmetic_spectral_dec",
+      "to": "efsc_dec20",
+      "operator": "arithmetic_capacity_to_effective_classification",
+      "relation": "hypothesis_not_logical_implication",
+      "test": "Check independent hypotheses; no removal of arithmetic assumptions."
+    },
+    {
+      "from": "external_anthropic_aa_140",
+      "to": "product_all_degree",
+      "operator": "Weighted certificates, determinant distance-boundary counting and heavy-coordinate reads.",
+      "relation": "case_study_not_logical_implication",
+      "test": "Check exact product-space statement and compare Turturean and current NIGHTFALL receipts."
+    },
+    {
+      "from": "external_anthropic_fourier_208",
+      "to": "q2",
+      "operator": "Stability conditions control cancellation; declared noise operator.",
+      "relation": "case_study_not_logical_implication",
+      "test": "Compare the exact noise norm and charged original-coordinate observations."
+    },
+    {
+      "from": "external_anthropic_rank_211",
+      "to": "rank_ball_duality_20261202",
+      "operator": "Iterated rank peeling and determinant-root bounds.",
+      "relation": "case_study_not_logical_implication",
+      "test": "Test rank notions and certificate conversion in a fixed tensor model."
+    },
+    {
+      "from": "external_anthropic_bases_213",
+      "to": "efsc_dec20",
+      "operator": "Group-algebra differences, periods and layered quotient reuse.",
+      "relation": "case_study_not_logical_implication",
+      "test": "Audit support/period invariance and actual residue-ring hypotheses."
+    },
+    {
+      "from": "external_anthropic_cover_218",
+      "to": "certification_dec21",
+      "operator": "Permanent noncancellation and crowded-subsystem enlargement.",
+      "relation": "case_study_not_logical_implication",
+      "test": "Compare irredundant support and observation-cost models without assuming equivalence."
+    },
+    {
+      "from": "external_anthropic_entropy_220",
+      "to": "logical_recovery_dec22",
+      "operator": "Gluing to conjugate state and approximate-copy penalty.",
+      "relation": "case_study_not_logical_implication",
+      "test": "Check actual density-state hypotheses and exact recovery interface."
+    },
+    {
+      "from": "external_anthropic_sharing_118_122",
+      "to": "recoverability_dec22",
+      "operator": "Entropy accounting and representation-specific resource restrictions.",
+      "relation": "case_study_not_logical_implication",
+      "test": "Specify access structure, secret size, privacy/correctness and allowed operations."
+    },
+    {
+      "from": "external_anthropic_codes_203_206",
+      "to": "logical_recovery_dec22",
+      "operator": "Twisted local representation and locality-degree constraints.",
+      "relation": "case_study_not_logical_implication",
+      "test": "Map code locality and error model to the precise task."
+    },
+    {
+      "from": "external_anthropic_proof_complexity",
+      "to": "certification_dec21",
+      "operator": "Model-relative certificate size, coefficient magnitude and rank.",
+      "relation": "case_study_not_logical_implication",
+      "test": "Compare permitted proof rules, symbols, lines, coefficients and exact verifier semantics."
+    },
+    {
+      "from": "external_anthropic_assurance_14_15_222",
+      "to": "change_stable_safety_transversal",
+      "operator": "Traceable definition-to-specification-to-implementation refinement.",
+      "relation": "case_study_not_logical_implication",
+      "test": "Check exact model and named assumptions before adopting certificates."
+    },
+    {
+      "from": "external_atg_cut_rank",
+      "to": "atg_lattice_precision",
+      "operator": "exact lattice precision",
+      "test": "Compare entrywise threshold b<q against b=q source obstruction.",
+      "relation": "hypothesis_not_logical_implication"
+    },
+    {
+      "from": "atg_lattice_precision",
+      "to": "recoverability_dec22",
+      "operator": "rank survival under two-channel noise",
+      "test": "Map integer observation to exact rank; equal rank does not identify trace norm or decoder.",
+      "relation": "hypothesis_not_logical_implication"
+    },
+    {
+      "from": "external_atg_plane",
+      "to": "recoverability_dec22",
+      "operator": "spectral cost obstruction",
+      "test": "Prove observation/decoder interface maps monotonically into tensor preorder.",
+      "relation": "hypothesis_not_logical_implication"
+    },
+    {
+      "from": "atg_efsc_three_term",
+      "to": "efsc_dec20",
+      "operator": "exceptional-prime budget",
+      "test": "Audit imported Witt rule and gain, then per collision equation Q-only capture.",
+      "relation": "hypothesis_not_logical_implication"
+    },
+    {
+      "from": "external_atg_plane",
+      "to": "atg_efsc_three_term",
+      "operator": "conditional arithmetic dependency",
+      "test": "Trace through adelic and Beal height inequalities; no automatic theorem import.",
+      "relation": "hypothesis_not_logical_implication"
+    },
+    {
+      "from": "external_winrust_lifecycle",
+      "to": "lifecycle_first_write",
+      "operator": "first-write old-state representation",
+      "test": "Check abstract product overwrites and overlap negative control.",
+      "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "lifecycle_first_write",
+      "to": "lifecycle_shared_metadata",
+      "operator": "shared certificate vs per-request journal",
+      "test": "Construct conflict union, measure chromatic capacity.",
+      "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "lifecycle_shared_metadata",
+      "to": "recoverability_dec22",
+      "operator": "recoverability under request uncertainty",
+      "test": "Classify finite admissible failure observations; no quantum implication.",
+      "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "lifecycle_first_write",
+      "to": "change_stable_safety_transversal",
+      "operator": "dependency-aware restore",
+      "test": "Separate evidence coverage from actual successful reversal.",
+      "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "recoverability_dec22",
+      "to": "recoverability_symbolic_edit",
+      "operator": "symbolic power obstruction",
+      "test": "Compare exact edit ideals with differential powers, extending hypersurface argument.",
+      "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "recoverability_symbolic_edit",
+      "to": "recoverability_finite_locus",
+      "operator": "finite interpolation basis",
+      "test": "Use distinct evaluation products and local separation.",
+      "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "recoverability_symbolic_edit",
+      "to": "recoverability_singular_redundancy",
+      "operator": "redundancy transition",
+      "test": "Verify exact cubic witness, determinant obstruction, compare ordinary and symbolic powers.",
+      "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "recoverability_symbolic_edit",
+      "to": "st_symbolic_saturation",
+      "operator": "disjoint block polarization",
+      "test": "Verify exact diagonal identity and order-r cancellation; no need for ordinary powers to equal symbolic powers.",
+      "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "st_symbolic_saturation",
+      "to": "st_effective_cutoff",
+      "operator": "truncated Taylor elimination",
+      "test": "Compute generators and degree cutoff; reproduce monomial inequalities.",
+      "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "st_symbolic_saturation",
+      "to": "st_three_axes_cutoff",
+      "operator": "full restriction image",
+      "test": "Verify P=4 rank obstruction and P=5 complete ideal generator lifts.",
+      "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "st_symbolic_saturation",
+      "to": "st_arithmetic_precision",
+      "operator": "weighted valuation",
+      "test": "Check exact 19-adic precision bound and equality cases.",
+      "relation": "case_study_not_logical_implication"
+    },
+    {
+      "from": "atg_lattice_precision",
+      "to": "st_arithmetic_precision",
+      "operator": "local precision comparison",
+      "test": "Compare unit denominators and local valuation hypotheses; no direct theorem implication.",
+      "relation": "hypothesis_not_logical_implication"
+    },
+    {
+      "from": "st_symbolic_saturation",
+      "to": "st_quantum_transition",
+      "operator": "symbolic arc-order transfer",
+      "test": "Use frozen source phase encoder only under its explicit hypotheses.",
+      "relation": "conditional_source_reuse"
     }
   ],
   "novelty_gates": [
@@ -445,5 +1389,12 @@
         "run 45760995598"
       ]
     }
-  }
+  },
+  "current_flagship_corpus": {
+    "path": "papers/flagship-corpus.json",
+    "version": "2026-12-02-v1",
+    "synthesis": "research/nightfall/FLAGSHIP_UNIFICATION_20261202.md",
+    "scope": "Current research roster only; historical portfolio_certification_checkpoint unchanged."
+  },
+  "december_reconciliation": "research/nightfall/2026-12-22-reconciliation/manifest.json"
 }

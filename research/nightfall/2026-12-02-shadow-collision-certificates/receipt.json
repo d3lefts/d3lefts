@@ -1,0 +1,61 @@
+{
+  "rank_balls": [
+    1,
+    82,
+    2350,
+    24094,
+    61624,
+    65512,
+    65536
+  ],
+  "orbits": 30,
+  "results": [
+    {
+      "k": 3,
+      "scale": 15552,
+      "excluded": 41442,
+      "max_outside_scaled": 0,
+      "walsh_zero": 128,
+      "collision_cap": [
+        1,
+        512
+      ],
+      "lower_bits": 9,
+      "upper_bits": 10,
+      "avoiding_nonzero_rank_histogram": [
+        0,
+        0,
+        0,
+        0,
+        51,
+        12,
+        0
+      ],
+      "direct_walsh_checks": 30
+    },
+    {
+      "k": 4,
+      "scale": 1296,
+      "excluded": 3912,
+      "max_outside_scaled": 0,
+      "walsh_zero": 320,
+      "collision_cap": [
+        5,
+        41984
+      ],
+      "lower_bits": 13.035623909730722,
+      "upper_bits": 14,
+      "avoiding_nonzero_rank_histogram": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1
+      ],
+      "direct_walsh_checks": 30
+    }
+  ],
+  "status": "PASS"
+}

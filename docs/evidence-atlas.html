@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NIGHTFALL’s living evidence atlas: research claims, named Lean receipts, and independent reviews with their exact scope.">
+  <link rel="canonical" href="https://d3lefts.github.io/d3lefts/evidence-atlas.html">
+  <title>Evidence Atlas · NIGHTFALL</title><link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css"><link rel="stylesheet" href="ethereal-theme.css">
+  <link rel="stylesheet" href="two-skies.css"><link rel="stylesheet" href="publications.css">
+  <link rel="stylesheet" href="evidence-atlas.css">
+  <script src="site.js" defer></script><script defer src="ethereal-theme.js"></script>
+  <script defer src="evidence-atlas-core.js"></script><script defer src="evidence-atlas.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to evidence</a><div class="topline"></div>
+<header class="header"><div class="wrap header-inner">
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true">N∕F</span><span class="brand-copy">NIGHTFALL <span>SCIENTIFIC VERIFICATION</span></span></a>
+  <button class="menu-toggle" id="menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">MENU +</button>
+  <nav class="nav" id="site-nav" aria-label="Primary navigation"><a href="index.html">Research</a><a href="publications.html">Publications</a><a href="proof-receipts.html">Proof receipts</a><a href="evidence-atlas.html" aria-current="page">Evidence atlas</a></nav>
+</div></header>
+<main class="wrap ea-main" id="main">
+  <section class="ea-hero" aria-labelledby="ea-title">
+    <div class="ea-hero-copy"><p class="nf-pub-kicker">NIGHTFALL / SCIENTIFIC RECORD</p>
+    <h1 id="ea-title">Evidence <em>atlas.</em></h1>
+    <p>Follow a result from its mathematical statement to the exact source, kernel run, or outside review that supports it.</p>
+    <div class="nf-pub-links"><a href="proof-receipts.html">Full receipt index ↗</a><a href="atlas.html#path-passports">Discovery passports ↗</a><a href="constellation.html">Constellation ↗</a><a href="theory.html">Theory atlas ↗</a><a href="discovery-journal.html">Discovery journal ↗</a><a href="review.html">Independent review ↗</a></div></div>
+    <dl class="ea-metrics" aria-label="Inventory summary">
+      <div><dd id="ea-result-total">—</dd><dt>Result entries</dt></div>
+      <div><dd id="ea-endpoint-total">—</dd><dt>Unique source-blob / declaration pairs</dt></div>
+      <div><dd id="ea-review-total">—</dd><dt>Reviewed Cairn claims documented</dt></div>
+    </dl>
+  </section>
+  <section class="ea-feed" aria-label="Source freshness">
+    <div><p class="nf-pub-kicker">SOURCE FRESHNESS</p><p id="ea-result-state">Loading public result records…</p><p id="ea-lean-state">Loading named receipt index…</p></div>
+    <button id="ea-refresh" class="ea-button" type="button">Check for updates</button>
+  </section>
+  <section aria-label="Browse the evidence" class="ea-browse">
+    <div class="ea-views" role="group" aria-label="Evidence view">
+      <button class="ea-button" type="button" data-view="results" aria-pressed="true">Research results</button>
+      <button class="ea-button" type="button" data-view="receipts" aria-pressed="false">Recent Lean receipts</button>
+      <button class="ea-button" type="button" data-view="reviews" aria-pressed="false">Outside reviews</button>
+    </div>
+    <p id="ea-evidence-key">Research results distinguish kernel evidence, manuscript correspondence, outside review and scope. Use the separate views to inspect exact receipts or external reviews; neither a receipt nor a graph edge establishes novelty.</p>
+    <div class="ea-toolbar">
+      <div><label for="ea-search">Search this view</label><input id="ea-search" type="search" autocomplete="off" placeholder="Try Shuffle, GSP, or C-74"></div>
+      <div><label for="ea-filter">Filter by evidence</label><select id="ea-filter"></select></div>
+      <button id="ea-export" class="ea-button" type="button" disabled>Export filtered CSV</button>
+    </div>
+    <p id="ea-count" class="nf-pub-meta" role="status" aria-live="polite"></p>
+    <div id="ea-results" class="ea-results"></div>
+    <button id="ea-more" class="ea-button" type="button" hidden>Show more</button>
+  </section>
+  <aside class="ea-note" aria-labelledby="ea-scope"><h2 id="ea-scope">Read the scope, not just the label.</h2>
+    <p>Lean checks named propositions at a particular source revision. Manuscript coverage also requires matching those propositions to a specific manuscript. An outside exact replay, a human referee report, and a platform score are different kinds of evidence.</p>
+    <p>New public entries appear after the <a href="recent-research.json">research register</a> or <a href="https://github.com/d3lefts/d3lefts/blob/main/research/catalogue/CLAIMS.json">claim catalogue</a> is updated, or after named Lean evidence is published to the receipt index. The atlas refreshes those sources without treating a new entry as a new proof. An incomplete scan or unavailable feed is labeled, not hidden.</p>
+  </aside>
+  <noscript><p>Enable JavaScript to filter the atlas, or open the <a href="evidence-atlas-data.json">frozen snapshot</a>, <a href="recent-research.json">research register</a>, and <a href="https://github.com/d3lefts/d3lefts/tree/proof-receipt-data">published receipt data</a>.</p></noscript>
+</main>
+</body>
+</html>

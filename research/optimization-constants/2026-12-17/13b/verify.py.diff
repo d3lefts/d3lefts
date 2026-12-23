@@ -1,0 +1,96 @@
+--- upstream/gu/verify.py
++++ verify.py
+@@ -307,7 +307,7 @@
+     return meet(N(b), L(c))
+ 
+ 
+-a, b0, c0 = iv("19/150"), iv("13/400"), iv("1287/10000")
++a, b0, c0 = iv("1262525626187626/10000000000000000"), iv("338598786618164/10000000000000000"), iv("1267253818731593/10000000000000000")
+ d0 = D(c0)
+ R, U = X(b0, c0), X(-b0, d0)
+ Q, G, I0 = L(a), L(D(a)), X(a, a)
+@@ -335,9 +335,9 @@
+     yl = sub(z, L(D(Cfun(x))))
+     print("curve derivatives", d[0].value(), d[1].value(), "curvature numerator", cross)
+     print("curve branches", dot(yn, j).value(), dot(yl, k).value())
+-    between(d[0].value(), "-0.027", "-0.012")
+-    between(d[1].value(), "-0.015", "-0.005")
+-    pos(cross-iv("0.00000049"), dot(yn, j).value()-iv("0.35"),
++    between(d[0].value(), "-0.0093", "-0.0067")
++    between(d[1].value(), "-0.0047", "-0.0032")
++    pos(cross-iv("0.00000061"), dot(yn, j).value()-iv("0.35"),
+         dot(yl, k).value()-iv("0.03"))
+     return det(z, d).mean()
+ 
+@@ -420,14 +420,14 @@
+         dot(sub(Te, Zs), sub(Ue, Te))-iv("0.00024"))
+     h = sub(R0, Zs)
+     wedge = dot(h, J(f))*dot(mul(-1, p), f) - dot(h, f)*dot(mul(-1, p), J(f))
+-    pos(h[1], dot(h, f), wedge-iv("0.128"))
++    pos(h[1], dot(h, f), wedge-iv("0.126"))
+     print("separation inequality for the lower left chord", wedge)
+ 
+ 
+ def verify_top():
+     # Formula (3) and the parameter ranges of the support points.
+-    between(D(a), "0.14112", "0.14113")
+-    between(d0, "0.13916", "0.13917")
++    between(D(a), "0.14152", "0.14153")
++    between(d0, "0.14106", "0.14107")
+     pos(a, b0, c0-a, d0-c0, D(a)-d0, r/3-D(a), r+2*a-r/3)
+     # From I to V both coordinates decrease strictly. The derivatives on the
+     # curve are checked in verify_curve.
+@@ -446,10 +446,10 @@
+         dot(sub(U, L(d0)), k), dot(sub(U, N(-b0)), j))
+     # The derivative of β along RT towards T is smallest at R; along RU towards U it is largest at U.
+     # The derivative of χ along RU towards U is smallest at R; along RT it vanishes at T by tangency.
+-    pos(dot(sub(R, N(b0)), sub(T, R))-iv("0.013"),
++    pos(dot(sub(R, N(b0)), sub(T, R))-iv("0.0064"),
+         dot(sub(R, L(c0)), sub(U, R))-iv("0.0002"),
+         dot(sub(U, N(-b0)), sub(R, U))-iv("0.018"))
+-    between(Bfun(T), "0.0919", "0.0920")
++    between(Bfun(T), "0.0604", "0.0605")
+     pos(Bfun(T)-b0, a-Bfun(T))
+     for point in (I0, T, R, U):
+         pos(1-sq(dot(v, point)+half), 1-sq(dot(w, point)+half))
+@@ -479,7 +479,7 @@
+ 
+ 
+ def verify_dual():
+-    turn = half_angle(iv("27/500"))
++    turn = half_angle(iv("67238848628481/1000000000000000"))
+     n0, n1, n2 = (rot(turn, z) for z in (u, v, w))
+     pos(turn[1], turn[0]-r)
+     A, H0 = sub(L(c0), R), sub(L(c0), M(d0))
+@@ -496,11 +496,11 @@
+              -lam*(1+dot(A, R))-mu*(1+dot(H0, M(d0))))
+     print("multipliers", lam, mu, "end increments", dx, dy, "deviation lower bound", bound)
+     print("ray coefficients", rx, ry)
+-    between(lam, "0.6653", "0.6654")
+-    between(mu, "0.3834", "0.3835")
+-    pos(dx-iv("0.0001349"), dy-iv("0.0002300"), bound-iv("0.00001871"))
+-    between(rx, "0.345575332618", "0.345575332619")
+-    between(ry, "1.992247515312", "1.992247515313")
++    between(lam, "0.6195", "0.6196")
++    between(mu, "0.4314", "0.4315")
++    pos(dx-iv("0.0002659"), dy-iv("0.00000000000049"), bound-iv("0.0000000000005"))
++    between(rx, "0.321956233859", "0.321956233860")
++    between(ry, "2.266058180456", "2.266058180457")
+ 
+ 
+ def arc_excess(x, y, center):
+@@ -525,10 +525,10 @@
+     area = polygon+circles+curved
+     print("polygon", polygon, "arcs", circles, "curve", curved)
+     print("area of the cover", area)
+-    between(polygon, "0.84376095360124491", "0.84376095360124492")
+-    between(circles, "0.00031694164364815", "0.00031694164364816")
+-    between(curved, "0.00000829244167301", "0.00000829244167327")
+-    between(area, "0.84408618768656608", "0.84408618768656634")
++    between(polygon, "0.84375151432600979", "0.84375151432600980")
++    between(circles, "0.00033104447855705", "0.00033104447855706")
++    between(curved, "0.00000059449483916", "0.00000059449483917")
++    between(area, "0.84408315329940602", "0.844083153299407")
+     return area
+ 
+ 

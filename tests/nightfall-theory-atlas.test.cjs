@@ -29,11 +29,20 @@ test("all six disciplines have a complete four-stage structure", () => {
   const stages = new Set(data.stages.map(s => s.id));
   assert.equal(fields.size, data.fields.length);
   assert.equal(stages.size, data.stages.length);
-  assert.equal(data.nodes.length, fields.size * stages.size);
+  const extensionIds = new Set(["hodge-four-plus-two","hodge-norm-contact","hodge-cech-derham","hodge-pcurvature","hodge-specialization"]);
+  const core = data.nodes.filter(n => !extensionIds.has(n.id));
+  const extension = data.nodes.filter(n => extensionIds.has(n.id));
+  assert.equal(core.length, fields.size * stages.size);
+  assert.equal(extension.length, extensionIds.size);
+  for (const n of extension) {
+    assert.ok(fields.has(n.field) && stages.has(n.stage));
+    assert.equal(n.field, "formal");
+  }
+  assert.match(html, /29 entries and 29 typed relationships/);
   assert.equal(new Set(data.nodes.map(n => n.id)).size, data.nodes.length);
   for (const field of data.fields) {
     for (const stage of data.stages) {
-      assert.equal(data.nodes.filter(n => n.field === field.id && n.stage === stage.id).length, 1,
+      assert.equal(core.filter(n => n.field === field.id && n.stage === stage.id).length, 1,
         field.id + " / " + stage.id + " must have one curated entry");
     }
   }
@@ -53,9 +62,9 @@ test("every entry exposes evidence, a concrete limit and a safe source link", ()
   }
 });
 
-test("all 24 relationships have real endpoints and explicit epistemic types", () => {
+test("all 29 relationships have real endpoints and explicit epistemic types", () => {
   const nodes = new Set(data.nodes.map(n => n.id));
-  assert.equal(data.edges.length, 24);
+  assert.equal(data.edges.length, 29);
   const relationships = new Set();
   for (const edge of data.edges) {
     assert.ok(nodes.has(edge.from), "missing source " + edge.from);

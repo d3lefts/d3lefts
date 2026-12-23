@@ -1,0 +1,3 @@
+# Repository custody
+
+This commit archives the corrected manuscript TeX, checker source, recorded receipts, toolchain, reviewer response and source index. The full review ZIP is held separately by the research owner; the original main PDF and three companion PDF bytes could not be transferred through the text-only repository handoff. `SHA256SUMS` verifies repository text files; `FULL_ARCHIVE_SHA256SUMS` records the expected complete review archive. References to included PDFs in the source and README describe the review archive, not this Git tree. Compile the main TeX locally to obtain a readable main PDF. The exact source bytes and recorded outputs are preserved; no new formal certification or publication is implied.

@@ -1,0 +1,572 @@
+{
+  "schema": "nightfall-shuffle-editorial-receipt-audit/v1",
+  "date_utc": "2026-12-07",
+  "audit_method": "Readback of original GitHub Actions run metadata, exact jobs and proof step conclusions, and axiom logs; not a GitHub workflow dispatch or new Lean compilation.",
+  "status": "manuscript-wide-coverage-carried-forward",
+  "manuscript": "Exact Forcing Thresholds for Consecutive Four- and Five-Shuffles in Permutations — v2.4",
+  "manuscript_sha256": "23022990ce672adb7561c1b4870dd95c9547264824f14aed6ba778bffb0199e8",
+  "coverage_id": "shuffle-v2-4",
+  "original_coverage_id": "shuffle-v2-1",
+  "original_manuscript_sha256": "3afe900a0ea0308486f4b3cec5460aa0097607ab1e609df3f37910da073558dd",
+  "original_inventory_blob": "0415bd08b1e0a580f22b78ce604f61899c2112b9",
+  "publication": {
+    "record_url": "https://zenodo.org/records/24699759",
+    "doi": "10.5281/zenodo.24699759",
+    "filename": "Exact_Shuffle_Thresholds_v2_4.pdf",
+    "sha256": "23022990ce672adb7561c1b4870dd95c9547264824f14aed6ba778bffb0199e8",
+    "zenodo_content_md5": "34c4cec487c424b59ca61017ef394052"
+  },
+  "statement_correspondence": "Published v2.4 reproducibility section reports no mathematical statement or proof change; owner approved reuse on this basis. No independent diff asserted.",
+  "original_runs": [
+    46359011272,
+    46359809017,
+    46367892709,
+    46370600807,
+    46376339414,
+    46368255326,
+    46367396799,
+    46370038285,
+    46376436134,
+    46369702057,
+    46378521030,
+    46380200501,
+    46380640690,
+    46380288805
+  ],
+  "checked_jobs": 29,
+  "obligations": 29,
+  "new_compilations": 0,
+  "verified_declarations": [
+    "Nightfall.Shuffle.Graph.certified_counts",
+    "Nightfall.Shuffle.Graph.cutTable_sound",
+    "Nightfall.Shuffle.Graph.cuts_dec_exists",
+    "Nightfall.Shuffle.Graph.cuts_inc_exists",
+    "Nightfall.Shuffle.Graph.decodeRev_nodup",
+    "Nightfall.Shuffle.Graph.decodeRev_rankRev",
+    "Nightfall.Shuffle.Graph.deletionCodes_correct",
+    "Nightfall.Shuffle.Graph.deletion_standardize",
+    "Nightfall.Shuffle.Graph.exactMatch_correct",
+    "Nightfall.Shuffle.Graph.graph_counts_4",
+    "Nightfall.Shuffle.Graph.graph_counts_5",
+    "Nightfall.Shuffle.Graph.polynomial_sound",
+    "Nightfall.Shuffle.Graph.rankRev_bound",
+    "Nightfall.Shuffle.Graph.rankRev_decode",
+    "Nightfall.Shuffle.Graph.stats_join",
+    "Nightfall.Shuffle.M2_exact",
+    "Nightfall.Shuffle.M2_lower",
+    "Nightfall.Shuffle.M2_upper",
+    "Nightfall.Shuffle.M3_exact",
+    "Nightfall.Shuffle.M3_lower",
+    "Nightfall.Shuffle.M3_upper",
+    "Nightfall.Shuffle.M4_exact",
+    "Nightfall.Shuffle.M4_lower",
+    "Nightfall.Shuffle.M4_upper",
+    "Nightfall.Shuffle.M5_exact",
+    "Nightfall.Shuffle.M5_lower",
+    "Nightfall.Shuffle.M5_upper",
+    "Nightfall.Shuffle.N2_le_pair_baseline",
+    "Nightfall.Shuffle.N2_lower",
+    "Nightfall.Shuffle.N3_le_pair_baseline",
+    "Nightfall.Shuffle.N3_lower",
+    "Nightfall.Shuffle.N4_bounded",
+    "Nightfall.Shuffle.N4_exact",
+    "Nightfall.Shuffle.N4_le_pair_baseline",
+    "Nightfall.Shuffle.N4_lower",
+    "Nightfall.Shuffle.N5_bounded",
+    "Nightfall.Shuffle.N5_exact",
+    "Nightfall.Shuffle.N5_le_pair_baseline",
+    "Nightfall.Shuffle.N5_lower",
+    "Nightfall.Shuffle.certificate_sound",
+    "Nightfall.Shuffle.checkProfiles_sound",
+    "Nightfall.Shuffle.checked_encloses",
+    "Nightfall.Shuffle.clauseRel_sound",
+    "Nightfall.Shuffle.closure_sound",
+    "Nightfall.Shuffle.common_signature",
+    "Nightfall.Shuffle.covered_roots_force",
+    "Nightfall.Shuffle.distantPairs_bound",
+    "Nightfall.Shuffle.exact_from_adjacent",
+    "Nightfall.Shuffle.exact_long_refinement_equivalence",
+    "Nightfall.Shuffle.exceptional_two_orbits",
+    "Nightfall.Shuffle.farOffsets_length",
+    "Nightfall.Shuffle.finite_refinement_complete",
+    "Nightfall.Shuffle.forced_rel_partition",
+    "Nightfall.Shuffle.forces_monotone",
+    "Nightfall.Shuffle.geometryCheck_sound",
+    "Nightfall.Shuffle.global_classification_4",
+    "Nightfall.Shuffle.global_classification_5",
+    "Nightfall.Shuffle.incomparable_add_acyclic",
+    "Nightfall.Shuffle.long_refinement_complete",
+    "Nightfall.Shuffle.long_tree_sound",
+    "Nightfall.Shuffle.long_window_refinement",
+    "Nightfall.Shuffle.noForcedTriple",
+    "Nightfall.Shuffle.noPair_of_windows",
+    "Nightfall.Shuffle.noShuffle_of_windows",
+    "Nightfall.Shuffle.noTriple20238",
+    "Nightfall.Shuffle.noTriple39895",
+    "Nightfall.Shuffle.noTriple39896",
+    "Nightfall.Shuffle.noTriple46863",
+    "Nightfall.Shuffle.noTriple60618",
+    "Nightfall.Shuffle.noTriple67585",
+    "Nightfall.Shuffle.noTriple67586",
+    "Nightfall.Shuffle.noTriple87243",
+    "Nightfall.Shuffle.pair_clause_sound",
+    "Nightfall.Shuffle.pair_exact_from_adjacent",
+    "Nightfall.Shuffle.pair_forces_monotone",
+    "Nightfall.Shuffle.pair_forces_unrestricted",
+    "Nightfall.Shuffle.partition_isum",
+    "Nightfall.Shuffle.paths_sound",
+    "Nightfall.Shuffle.proof_tree_sound",
+    "Nightfall.Shuffle.quad20238",
+    "Nightfall.Shuffle.quad39895",
+    "Nightfall.Shuffle.quad39896",
+    "Nightfall.Shuffle.quad46863",
+    "Nightfall.Shuffle.quad60618",
+    "Nightfall.Shuffle.quad67585",
+    "Nightfall.Shuffle.quad67586",
+    "Nightfall.Shuffle.quad87243",
+    "Nightfall.Shuffle.quadruple_from_paths",
+    "Nightfall.Shuffle.rank_insertion",
+    "Nightfall.Shuffle.rawCheck_order_sound",
+    "Nightfall.Shuffle.rawCheck_sound",
+    "Nightfall.Shuffle.realizable_iff_acyclic",
+    "Nightfall.Shuffle.realized_acyclic",
+    "Nightfall.Shuffle.refinement_sound",
+    "Nightfall.Shuffle.relation_dual_sound",
+    "Nightfall.Shuffle.rup_sound",
+    "Nightfall.Shuffle.shuffle_clause_sound",
+    "Nightfall.Shuffle.split_realization",
+    "Nightfall.Shuffle.total_realization_forces_pattern",
+    "Nightfall.Shuffle.transitive_certificate_sound",
+    "Nightfall.Shuffle.triangle_clause_sound",
+    "Nightfall.Shuffle.window_dual_sound",
+    "Nightfall.Shuffle.window_gluing",
+    "Nightfall.Shuffle.window_refinement_bound"
+  ],
+  "missing": [],
+  "receipt_errors": [],
+  "receipt_checks": [
+    {
+      "run": 46359011272,
+      "job": 141649660452,
+      "workflow": ".github/workflows/shuffle-v2-lean.yml",
+      "source_commit": "de9367ae4c06a04a7d22c39e483e89ace9639c61",
+      "step": "Kernel check new geometry declarations",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.closure_sound",
+        "Nightfall.Shuffle.realized_acyclic",
+        "Nightfall.Shuffle.rank_insertion",
+        "Nightfall.Shuffle.certificate_sound",
+        "Nightfall.Shuffle.transitive_certificate_sound",
+        "Nightfall.Shuffle.covered_roots_force",
+        "Nightfall.Shuffle.split_realization",
+        "Nightfall.Shuffle.refinement_sound",
+        "Nightfall.Shuffle.realizable_iff_acyclic",
+        "Nightfall.Shuffle.total_realization_forces_pattern",
+        "Nightfall.Shuffle.proof_tree_sound",
+        "Nightfall.Shuffle.finite_refinement_complete",
+        "Nightfall.Shuffle.forces_monotone",
+        "Nightfall.Shuffle.exact_from_adjacent"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46359011272/job/141649660452"
+    },
+    {
+      "run": 46359809017,
+      "job": 141652196806,
+      "workflow": ".github/workflows/shuffle-v2-lean.yml",
+      "source_commit": "3a04c9666de99ed45cd9b986898f3ecca9f41271",
+      "step": "Kernel check new Boolean certificate declarations",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.geometryCheck_sound",
+        "Nightfall.Shuffle.rawCheck_sound",
+        "Nightfall.Shuffle.rup_sound",
+        "Nightfall.Shuffle.clauseRel_sound",
+        "Nightfall.Shuffle.shuffle_clause_sound",
+        "Nightfall.Shuffle.triangle_clause_sound"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46359809017/job/141652196806"
+    },
+    {
+      "run": 46367892709,
+      "job": 141677743206,
+      "workflow": ".github/workflows/shuffle-window-lemmas.yml",
+      "source_commit": "96fd941bcf6575d25244ef362b850ab4eaee802e",
+      "step": "Check new window and bound lemmas",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.window_gluing",
+        "Nightfall.Shuffle.farOffsets_length",
+        "Nightfall.Shuffle.distantPairs_bound",
+        "Nightfall.Shuffle.window_refinement_bound"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46367892709/job/141677743206"
+    },
+    {
+      "run": 46370600807,
+      "job": 141686269002,
+      "workflow": ".github/workflows/shuffle-final-bridges.yml",
+      "source_commit": "6fb9b22f09f767869bc9ae5904642bcde192849e",
+      "step": "Check final new theorem and actual exact N4 declaration",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.incomparable_add_acyclic",
+        "Nightfall.Shuffle.long_tree_sound",
+        "Nightfall.Shuffle.long_refinement_complete",
+        "Nightfall.Shuffle.long_window_refinement",
+        "Nightfall.Shuffle.exact_long_refinement_equivalence",
+        "Nightfall.Shuffle.N4_exact"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46370600807/job/141686269002"
+    },
+    {
+      "run": 46376339414,
+      "job": 141705910481,
+      "workflow": ".github/workflows/shuffle-n5-lower-split.yml",
+      "source_commit": "d02b28103b9c239b22eed24dd19fe02b01e462e3",
+      "step": "Import verified objects and assemble exact N5",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.N5_lower",
+        "Nightfall.Shuffle.N5_exact"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46376339414/job/141705910481"
+    },
+    {
+      "run": 46368255326,
+      "job": 141678876053,
+      "workflow": ".github/workflows/shuffle-pair-baselines.yml",
+      "source_commit": "37d9543b9a5537773177355232437f5d7fac0b66",
+      "step": "Exact pair-only theorem and small-case upper bridge",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.M2_lower",
+        "Nightfall.Shuffle.M2_upper",
+        "Nightfall.Shuffle.M2_exact",
+        "Nightfall.Shuffle.N2_le_pair_baseline",
+        "Nightfall.Shuffle.partition_isum",
+        "Nightfall.Shuffle.checkProfiles_sound",
+        "Nightfall.Shuffle.common_signature",
+        "Nightfall.Shuffle.window_dual_sound",
+        "Nightfall.Shuffle.noShuffle_of_windows",
+        "Nightfall.Shuffle.rawCheck_order_sound",
+        "Nightfall.Shuffle.pair_forces_monotone",
+        "Nightfall.Shuffle.pair_exact_from_adjacent",
+        "Nightfall.Shuffle.pair_forces_unrestricted",
+        "Nightfall.Shuffle.pair_clause_sound",
+        "Nightfall.Shuffle.noPair_of_windows"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46368255326/job/141678876053"
+    },
+    {
+      "run": 46368255326,
+      "job": 141678875734,
+      "workflow": ".github/workflows/shuffle-pair-baselines.yml",
+      "source_commit": "37d9543b9a5537773177355232437f5d7fac0b66",
+      "step": "Exact pair-only theorem and small-case upper bridge",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.M3_lower",
+        "Nightfall.Shuffle.M3_upper",
+        "Nightfall.Shuffle.M3_exact",
+        "Nightfall.Shuffle.N3_le_pair_baseline"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46368255326/job/141678875734"
+    },
+    {
+      "run": 46368255326,
+      "job": 141678876070,
+      "workflow": ".github/workflows/shuffle-pair-baselines.yml",
+      "source_commit": "37d9543b9a5537773177355232437f5d7fac0b66",
+      "step": "Exact pair-only theorem and small-case upper bridge",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.M4_lower",
+        "Nightfall.Shuffle.M4_upper",
+        "Nightfall.Shuffle.M4_exact",
+        "Nightfall.Shuffle.N4_le_pair_baseline"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46368255326/job/141678876070"
+    },
+    {
+      "run": 46368255326,
+      "job": 141678876068,
+      "workflow": ".github/workflows/shuffle-pair-baselines.yml",
+      "source_commit": "37d9543b9a5537773177355232437f5d7fac0b66",
+      "step": "Exact pair-only theorem and small-case upper bridge",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.M5_lower",
+        "Nightfall.Shuffle.M5_upper",
+        "Nightfall.Shuffle.M5_exact",
+        "Nightfall.Shuffle.N5_le_pair_baseline"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46368255326/job/141678876068"
+    },
+    {
+      "run": 46367396799,
+      "job": 141676161963,
+      "workflow": ".github/workflows/shuffle-lower-witnesses.yml",
+      "source_commit": "9453c20bd7413e0ae51bcc1c982ad8a9da2b0905",
+      "step": "Verify concrete windows and terminal lower theorem",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.N2_lower"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46367396799/job/141676161963"
+    },
+    {
+      "run": 46367396799,
+      "job": 141676161858,
+      "workflow": ".github/workflows/shuffle-lower-witnesses.yml",
+      "source_commit": "9453c20bd7413e0ae51bcc1c982ad8a9da2b0905",
+      "step": "Verify concrete windows and terminal lower theorem",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.N3_lower"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46367396799/job/141676161858"
+    },
+    {
+      "run": 46367396799,
+      "job": 141676161603,
+      "workflow": ".github/workflows/shuffle-lower-witnesses.yml",
+      "source_commit": "9453c20bd7413e0ae51bcc1c982ad8a9da2b0905",
+      "step": "Verify concrete windows and terminal lower theorem",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.N4_lower"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46367396799/job/141676161603"
+    },
+    {
+      "run": 46370038285,
+      "job": 141684506148,
+      "workflow": ".github/workflows/shuffle-bounded-orders.yml",
+      "source_commit": "86e86abb00aa1f63e4bb02ab4f9ba9ce22c1d80e",
+      "step": "Materialize dependencies and check new bounded-order declarations",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.N4_bounded"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46370038285/job/141684506148"
+    },
+    {
+      "run": 46370038285,
+      "job": 141684505845,
+      "workflow": ".github/workflows/shuffle-bounded-orders.yml",
+      "source_commit": "86e86abb00aa1f63e4bb02ab4f9ba9ce22c1d80e",
+      "step": "Materialize dependencies and check new bounded-order declarations",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.N5_bounded"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46370038285/job/141684505845"
+    },
+    {
+      "run": 46376436134,
+      "job": 141704942326,
+      "workflow": ".github/workflows/shuffle-classification-terminal-recovery.yml",
+      "source_commit": "e88b99fd0e09319ba16794b5e190d5df9d31cb81",
+      "step": "Fix only terminal tactic and verify theorem",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.global_classification_4"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46376436134/job/141704942326"
+    },
+    {
+      "run": 46376436134,
+      "job": 141704943712,
+      "workflow": ".github/workflows/shuffle-classification-terminal-recovery.yml",
+      "source_commit": "e88b99fd0e09319ba16794b5e190d5df9d31cb81",
+      "step": "Fix only terminal tactic and verify theorem",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.global_classification_5"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46376436134/job/141704943712"
+    },
+    {
+      "run": 46369702057,
+      "job": 141683438315,
+      "workflow": ".github/workflows/shuffle-exceptions-lean.yml",
+      "source_commit": "7ecc6a0f60bda57a5c544c800214a59fc625f231",
+      "step": "Generate and kernel-check exact record certificates",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.quad20238",
+        "Nightfall.Shuffle.noTriple20238"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46369702057/job/141683438315"
+    },
+    {
+      "run": 46369702057,
+      "job": 141683438356,
+      "workflow": ".github/workflows/shuffle-exceptions-lean.yml",
+      "source_commit": "7ecc6a0f60bda57a5c544c800214a59fc625f231",
+      "step": "Generate and kernel-check exact record certificates",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.quad39895",
+        "Nightfall.Shuffle.noTriple39895"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46369702057/job/141683438356"
+    },
+    {
+      "run": 46369702057,
+      "job": 141683438347,
+      "workflow": ".github/workflows/shuffle-exceptions-lean.yml",
+      "source_commit": "7ecc6a0f60bda57a5c544c800214a59fc625f231",
+      "step": "Generate and kernel-check exact record certificates",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.quad39896",
+        "Nightfall.Shuffle.noTriple39896"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46369702057/job/141683438347"
+    },
+    {
+      "run": 46369702057,
+      "job": 141683438191,
+      "workflow": ".github/workflows/shuffle-exceptions-lean.yml",
+      "source_commit": "7ecc6a0f60bda57a5c544c800214a59fc625f231",
+      "step": "Generate and kernel-check exact record certificates",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.quad46863",
+        "Nightfall.Shuffle.noTriple46863"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46369702057/job/141683438191"
+    },
+    {
+      "run": 46369702057,
+      "job": 141683438309,
+      "workflow": ".github/workflows/shuffle-exceptions-lean.yml",
+      "source_commit": "7ecc6a0f60bda57a5c544c800214a59fc625f231",
+      "step": "Generate and kernel-check exact record certificates",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.quad60618",
+        "Nightfall.Shuffle.noTriple60618"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46369702057/job/141683438309"
+    },
+    {
+      "run": 46369702057,
+      "job": 141683437908,
+      "workflow": ".github/workflows/shuffle-exceptions-lean.yml",
+      "source_commit": "7ecc6a0f60bda57a5c544c800214a59fc625f231",
+      "step": "Generate and kernel-check exact record certificates",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.quad67585",
+        "Nightfall.Shuffle.noTriple67585"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46369702057/job/141683437908"
+    },
+    {
+      "run": 46369702057,
+      "job": 141683438254,
+      "workflow": ".github/workflows/shuffle-exceptions-lean.yml",
+      "source_commit": "7ecc6a0f60bda57a5c544c800214a59fc625f231",
+      "step": "Generate and kernel-check exact record certificates",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.quad67586",
+        "Nightfall.Shuffle.noTriple67586"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46369702057/job/141683438254"
+    },
+    {
+      "run": 46369702057,
+      "job": 141683438283,
+      "workflow": ".github/workflows/shuffle-exceptions-lean.yml",
+      "source_commit": "7ecc6a0f60bda57a5c544c800214a59fc625f231",
+      "step": "Generate and kernel-check exact record certificates",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.quad87243",
+        "Nightfall.Shuffle.noTriple87243"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46369702057/job/141683438283"
+    },
+    {
+      "run": 46369702057,
+      "job": 141683438276,
+      "workflow": ".github/workflows/shuffle-exceptions-lean.yml",
+      "source_commit": "7ecc6a0f60bda57a5c544c800214a59fc625f231",
+      "step": "Generate and kernel-check exact record certificates",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.checked_encloses",
+        "Nightfall.Shuffle.forced_rel_partition",
+        "Nightfall.Shuffle.relation_dual_sound",
+        "Nightfall.Shuffle.noForcedTriple",
+        "Nightfall.Shuffle.paths_sound",
+        "Nightfall.Shuffle.quadruple_from_paths",
+        "Nightfall.Shuffle.exceptional_two_orbits"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46369702057/job/141683438276"
+    },
+    {
+      "run": 46378521030,
+      "job": 141711732780,
+      "workflow": ".github/workflows/shuffle-graph-count-core.yml",
+      "source_commit": "b9cc0a9d3d335949bda3f51a30f6f1dfcea8e1bf",
+      "step": "Import checked dependencies and check new graph-count lemmas",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.Graph.rankRev_bound",
+        "Nightfall.Shuffle.Graph.rankRev_decode",
+        "Nightfall.Shuffle.Graph.deletionCodes_correct",
+        "Nightfall.Shuffle.Graph.cutTable_sound",
+        "Nightfall.Shuffle.Graph.polynomial_sound",
+        "Nightfall.Shuffle.Graph.stats_join",
+        "Nightfall.Shuffle.Graph.certified_counts"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46378521030/job/141711732780"
+    },
+    {
+      "run": 46380200501,
+      "job": 141717201794,
+      "workflow": ".github/workflows/shuffle-graph-count-recovery.yml",
+      "source_commit": "e806e19ae557aeb938c9b31e7f9310b10a55dd4d",
+      "step": "Reuse all completed modules and check only missing modules",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.Graph.graph_counts_4"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46380200501/job/141717201794"
+    },
+    {
+      "run": 46380640690,
+      "job": 141718814497,
+      "workflow": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "source_commit": "9dd309bdf1181a58aa596687a24cc83825086469",
+      "step": "Replay",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.Graph.graph_counts_5"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46380640690/job/141718814497"
+    },
+    {
+      "run": 46380288805,
+      "job": 141717486786,
+      "workflow": ".github/workflows/shuffle-graph-semantics.yml",
+      "source_commit": "c14d1c6c251e72d45062048e4d094804fb5cee82",
+      "step": "Import verified graph core and check semantic bridge",
+      "passed": true,
+      "declarations": [
+        "Nightfall.Shuffle.Graph.decodeRev_rankRev",
+        "Nightfall.Shuffle.Graph.decodeRev_nodup",
+        "Nightfall.Shuffle.Graph.deletion_standardize",
+        "Nightfall.Shuffle.Graph.cuts_inc_exists",
+        "Nightfall.Shuffle.Graph.cuts_dec_exists",
+        "Nightfall.Shuffle.Graph.exactMatch_correct"
+      ],
+      "job_url": "https://github.com/d3lefts/d3lefts/actions/runs/46380288805/job/141717486786"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "compiler-typed-smoke",
+  "directory": "research/nightfall/compiler-smoke",
+  "modules": [
+    "SmokeTyped"
+  ],
+  "declarations": [
+    "Nightfall.CompilerSmoke.typed"
+  ],
+  "statement_module": "SmokeStatements",
+  "statement_sha256": "d70bda3873848617d739d622c203cf074a2935328316994083fc5f6b07886b1a",
+  "statement_types": {
+    "Nightfall.CompilerSmoke.typed": "Nightfall.CompilerSmoke.claim"
+  },
+  "statement_sources": {
+    "SmokeStatements": "d70bda3873848617d739d622c203cf074a2935328316994083fc5f6b07886b1a",
+    "SmokeCore": "5d16efad8db31b91fd6fb3ca9ae415a9599bc0e8f9b9252be5c4b71e0c093399"
+  }
+}

@@ -378,6 +378,71 @@
       "evidence": "Bounded counterexamples, discrete proofs and partial architecture.",
       "limit": "Privacy, authenticated version changes and complete effect-time enforcement are not yet jointly certified.",
       "next": "Check cryptographic evidence binding and recertification after adversarial authority changes."
+    },
+    {
+      "id": "hodge-four-plus-two",
+      "field": "formal",
+      "stage": "foundation",
+      "title": "Hodge four-plus-two · external existential solve",
+      "status": "method",
+      "sourceLabel": "hodge-computer · PR #282",
+      "source": "https://github.com/hodge-computer/sextics/pull/282",
+      "scope": "External sextic fourfold instance q=1, A=X₀³Y₀³. Upstream PR describes a Lean 4.36 existential proof; NIGHTFALL has not replayed the upstream receipt.",
+      "evidence": "PR description reports Submission.certificate, standard axioms, 20 shared algebraic de Rham modules, and 57 leanchecker replays.",
+      "limit": "No explicit witness.json; upstream merge metadata verified 2026-12-02; no NIGHTFALL replay, theorem or novelty claim.",
+      "next": "Recover immutable upstream commit and exact receipt before any independent reproduction."
+    },
+    {
+      "id": "hodge-norm-contact",
+      "field": "formal",
+      "stage": "construction",
+      "title": "Norm-contact curve · Gysin nonemptiness",
+      "status": "method",
+      "sourceLabel": "External solution · FptNormContact*",
+      "source": "https://github.com/hodge-computer/sextics/blob/main/data/four-plus-two-residual/solution.md",
+      "scope": "A 45-parameter map to a 44-parameter involution-even sextic family, an exact full-rank seed, and a generic genus-four norm-contact curve.",
+      "evidence": "Upstream proof describes exact seed, smoothness/regularity certificates, a global one-form, Gysin class and nonzero cup/residue pairing.",
+      "limit": "The geometric construction and its dependencies have not been independently replayed by NIGHTFALL.",
+      "next": "Reconstruct the seed and residue pairing with exact arithmetic."
+    },
+    {
+      "id": "hodge-cech-derham",
+      "field": "formal",
+      "stage": "construction",
+      "title": "Finite-cover algebraic Čech–de Rham & Künneth",
+      "status": "method",
+      "sourceLabel": "External reusable Lean library · 20 modules",
+      "source": "https://github.com/hodge-computer/sextics/tree/main/formal/lean/HodgeComputer/Constructions/CechDeRham",
+      "scope": "Finite-cover cohomology, supports, Mayer–Vietoris, regular-sequence purity, product purity, scheme-level Künneth and dual-functional extraction.",
+      "evidence": "Upstream PR reports 20 modules compiled with zero warnings; no NIGHTFALL replay yet.",
+      "limit": "Transfer requires matching scheme, cover, characteristic, regular-sequence and supported-cohomology hypotheses.",
+      "next": "Audit theorem statements and dependencies before considering any port."
+    },
+    {
+      "id": "hodge-pcurvature",
+      "field": "formal",
+      "stage": "transfer",
+      "title": "Complementary-prime p-curvature rigidity",
+      "status": "method",
+      "sourceLabel": "External method · credited to fqlx",
+      "source": "https://github.com/hodge-computer/sextics/blob/main/data/four-plus-two-residual/solution.md",
+      "scope": "Opposing strict-growth actions on a 32+16 symbol frame at split p≡1 mod 6 and inert q≡5 mod 6 force a stable subspace to be zero or full.",
+      "evidence": "The solution gives the Fermat specialization, differential-minor stability, finite incidence maps and opposite-prime dichotomy.",
+      "limit": "This does not imply a Wyner/Körner or NIGHTFALL theorem; an analogous stable representation and both strict-growth actions must be proved afresh.",
+      "next": "Build an independent exact finite-field checker for the 32+16 edge-action dichotomy."
+    },
+    {
+      "id": "hodge-specialization",
+      "field": "formal",
+      "stage": "transfer",
+      "title": "Twisted-connection pole-removal specialization",
+      "status": "method",
+      "sourceLabel": "External solution · FptSpecialization",
+      "source": "https://github.com/hodge-computer/sextics/blob/main/data/four-plus-two-residual/solution.md",
+      "scope": "A generic rational primitive is specialized to a target even when its cleared denominator vanishes identically there, by differentiating along a parameter line with a commuting twisted connection.",
+      "evidence": "The solution states the regular-at-zero and commutation identities and applies the m-th connection iterate to remove an order-m parameter zero.",
+      "limit": "Requires a suitable family, operator-commuting connection, controlled denominator order and regular local subring.",
+      "next": "Test the mechanism on a small symbolic toy operator before any domain transfer."
     }
   ],
   "edges": [
@@ -524,6 +589,36 @@
       "to": "physical",
       "kind": "comparison",
       "note": "Oracle resource accounting is the key to transferring complexity estimates into physical models."
+    },
+    {
+      "from": "hodge-four-plus-two",
+      "to": "hodge-norm-contact",
+      "kind": "context",
+      "note": "The external instance obtains generic-kernel nonemptiness from the norm-contact curve and its Gysin/residue pairing."
+    },
+    {
+      "from": "hodge-norm-contact",
+      "to": "hodge-cech-derham",
+      "kind": "method",
+      "note": "The curve construction uses finite-cover supported algebraic de Rham cohomology, purity, cup products and Künneth extraction."
+    },
+    {
+      "from": "hodge-cech-derham",
+      "to": "hodge-pcurvature",
+      "kind": "method",
+      "note": "The cohomological construction supplies a nonzero vector in the generic kernel; complementary-prime p-curvature then forces the kernel to be full."
+    },
+    {
+      "from": "hodge-pcurvature",
+      "to": "hodge-specialization",
+      "kind": "method",
+      "note": "After the target symbol is placed in the generic kernel, the twisted-connection pole-removal argument specializes the rational primitive to the exact target."
+    },
+    {
+      "from": "hodge-specialization",
+      "to": "closure",
+      "kind": "open",
+      "note": "This is an external proof architecture only. NIGHTFALL must recover the exact upstream commit and independently replay the protected theorem before treating its receipt as reproduced evidence."
     }
   ]
 };});

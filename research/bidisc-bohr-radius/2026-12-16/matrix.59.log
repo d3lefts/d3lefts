@@ -1,0 +1,17 @@
+PASS: K=12 (N=91), r=7471/24671 = 0.302825179360382...
+  B     = 0.999998006554733...
+  tail  = 0.000001892850882...
+  slack = 0.000000100594384... (> 0 EXACT)
+  Main (91x91) EXACT SPD: PASS (min diag-dom margin >= 0.9999999993) [0.04s]
+  All 88/88 Cube blocks (182x182) EXACT SPD: PASS (min margin >= 0.9999980601) [10.42s]
+  Total pure-stdlib zero-float verification time: 11.66s
+Traceback (most recent call last):
+  File "verify_transport.py", line 127, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "verify_transport.py", line 115, in main
+    check(det_main(c,target_B,v.flint)>0,'REJECTED: new Main determinant is not positive')
+  File "verify_transport.py", line 27, in check
+    if not condition: raise ValueError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: REJECTED: new Main determinant is not positive

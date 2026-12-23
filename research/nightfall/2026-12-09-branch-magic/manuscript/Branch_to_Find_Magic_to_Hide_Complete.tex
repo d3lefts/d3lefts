@@ -1,0 +1,1094 @@
+\documentclass[11pt]{amsart}
+\pdfminorversion=4
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,array,microtype,needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Branch to Find, Magic to Hide: Exact Instruction Prices for Memory, Retrieval and Application},pdfauthor={Devin J. Wright}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{mainA}{Theorem A (Smooth readers are questionnaires)}
+\newtheorem*{mainB}{Theorem B (One jump is enough)}
+\newtheorem*{mainC}{Theorem C (Branch once or pay double)}
+\newtheorem*{mainD}{Theorem D (Planarity decides the price on networks)}
+\newtheorem*{mainE}{Theorem E (Continuity is exponentially expensive for approximation)}
+\newtheorem*{mainF}{Theorem F (Clifford memories are read at an exact order)}
+\newtheorem*{mainG}{Theorem G (Every memory reduces to a quotient)}
+\newtheorem*{mainH}{Theorem H (The covering-radius bound is not the answer)}
+\newtheorem*{mainI}{Theorem I (Magic hides)}
+\newtheorem*{mainJ}{Theorem J (The application decides which price is paid)}
+\newtheorem*{mainK}{Theorem K (One encoding transports both observation profiles)}
+\newtheorem*{mainL}{Theorem L (A fixed write instruction has an unbounded encoded price)}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\emb}{\operatorname{emb}}
+\newcommand{\Fix}{\mathsf F}
+\newcommand{\Cont}{\mathsf C}
+\newcommand{\Adap}{\mathsf A}
+\newcommand{\Err}{\mathsf E}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Hc}{\check H}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\KF}{\Delta^{(k)}_{2k+2}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\cov}{\operatorname{cr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\hD}{h_D}
+\newcommand{\heta}{h_\eta}
+\newcommand{\QCl}{Q_{\mathrm{Cl}}}
+\newcommand{\Ks}{K^*}
+\newcommand{\KCl}{K^*_{\mathrm{Cl}}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Cn}{\mathcal C}
+\newcommand{\RM}{\mathrm{RM}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\CW}{C_{\mathrm W}}
+\newcommand{\CR}{\operatorname{cr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\parthead}[1]{\Needspace{6\baselineskip}\bigskip\begin{center}\large\bfseries #1\end{center}\medskip\nopagebreak[4]}
+\title[Branch to find, magic to hide]{Branch to Find, Magic to Hide:\\ Exact Instruction Prices for Memory, Retrieval and Application}
+\author{Devin J. Wright}
+\address{Independent researcher}
+\date{December 2026}
+\subjclass[2020]{Primary 54F45, 68Q25, 81P45, 94B05; Secondary 57N35, 05C10, 41A46, 68T07}
+\keywords{Adaptive observation, branching, quantum marginals, stabilizer states, binary linear codes, secret sharing, covering radius, common information}
+\setlength{\parskip}{2.5pt plus 1pt minus 0.5pt}
+\setlist[enumerate]{itemsep=3pt,topsep=5pt,parsep=1pt,leftmargin=2em}
+\setlist[itemize]{itemsep=3pt,topsep=5pt,parsep=1pt,leftmargin=2em}
+\begin{document}
+\begin{abstract}
+Knowing a state, reaching it and using it carry different prices. We compute these prices for two observation interfaces and exhibit an encoding that transports the classical and quantum observation costs exactly. For continuous scalar readings of a compact metric space $X$, continuous selection has the same power as fixed questionnaires at every error level: exact recovery costs $\emb(X)$ readings. A reader that can branch pays $\dim X$ or $\dim X+1$. On a polyhedron one final linear reading suffices after $p$ fixed readings, with a menu of $2\dim X-p+1$ forms for $\dim X\le p\le2\dim X$, sharply on van Kampen--Flores complexes. The advantage survives bounded adversarial noise, with a sharp linear error rate for a fixed bounded repertoire. In the quantum setting a memory is an equal-amplitude phase state on a binary linear code. We compute the worst stabilizer determination order exactly, reduce arbitrary phases to quotient correlation matrices, and characterize index-two obstructions by integer and binary certificates. A $[22,7,5]$ code has stabilizer order nine and general phase order ten; three CCZ instructions are necessary and sufficient for concealment in the phase-polynomial write model. An iterated seven-share encoding transports the entire coordinate-query risk and quantum marginal trace-distance profiles by the same factor $3^L$. On the encoded phase family the magic price is therefore $3^L$, while the uniform physical support has Wyner common information $11\cdot7^L-4$ bits. The application determines which of these exact prices is paid: reconstructing a source, extracting a task, and recovering its coherence are distinct requirements, even on a common physical support.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Knowing something, being able to get at it and being able to use it are different things, and each has a price. A memory may admit a compact description while a reader needs many legal observations to retrieve it. Conversely, observations may reveal precisely what an application needs while leaving most of the physical memory unresolved. This paper prices these distinctions, first separately and then under a single encoding that transports the full observation profiles.
+
+In the classical setting a hidden point $x$ lies in a compact metric space $X$. A reader pays one unit for the value $g(x)$ of a continuous function $g:X\to\R$ and chooses each reading after seeing the earlier ones. In the quantum setting a memory is a phase state on a binary code; the reader sees local marginals and must distinguish the memory from arbitrary density matrices. The branch is the decisive read instruction in the first setting; a non-Clifford gate is the decisive write instruction in the second. Part III asks what survives when we change the application or encode the memory again. The transport law in Theorem K then supplies the quantitative bridge between the coordinate-reading and marginal interfaces.
+
+\subsection{Retrieval: the price of a branch}
+A questionnaire fixes its functions in advance; its least length is $\Fix(X)$. A smooth reader chooses each function continuously from its past readings; its least length is $\Cont(X)$. A branching reader chooses arbitrarily; its least length is $\Adap(X)$. Put $k=\dim X$ and let $\emb(X)$ be its Euclidean embedding dimension.
+\begin{mainA}[Theorem~\ref{thm:collapse}, Corollaries~\ref{cor:sigmoid} and~\ref{cor:attention}]
+$\Cont(X)=\Fix(X)=\emb(X)$ for the full continuous-readout class. At every budget the optimal worst-case error is the same for smooth readers and fixed questionnaires. Soft attention selecting paid scalar readings therefore pays the embedding obstruction at every positive temperature.
+\end{mainA}
+\begin{mainB}[Theorems~\ref{thm:dimension}, \ref{thm:onejump}, \ref{thm:cohom} and~\ref{thm:linear-noise}]
+$k\le\Adap(X)\le k+1$, with equality at the upper end whenever $\Hc^k(X;\Z_2)\ne0$ and $k\ge1$. Nonzero degree-$q$ cohomology, $q\ge1$, forces $\Adap(X)\ge q+1$. On finite geometric polyhedra, $k$ fixed linear readings and one final choice among $k+1$ forms suffice. For a fixed exact linear menu the same number of noisy readings gives error at most $L_0\delta$ when the response errors are bounded by $\delta$, for a finite geometric constant $L_0$. On a polyhedron containing a segment, the linear rate is sharp for bounded linear repertoires.
+\end{mainB}
+\begin{mainC}[Theorems~\ref{thm:factor-two}, \ref{thm:vkf} and~\ref{thm:frontier}]
+For $k\ge1$, $\Adap\le\Cont\le2k+1\le2\Adap+1$, with $\Cont\le2\Adap-1$ if $\Hc^k(X;\Z_2)\ne0$. On $K_k=\KF$, the adaptive and continuous costs are $k+1$ and $2k+1$. Every smooth reader with at most $2k$ readings has error at least $1/\sqrt{2(k+1)}$. After any prefix of $p$ fixed readings, $k\le p\le2k$, the optimal final menu on $K_k$ has exactly $2k+1-p$ options; the same lower bound holds for error below that constant. Linear repertoires attain each point of this frontier and remains usable with sufficiently fine finite precision.
+\end{mainC}
+\begin{mainD}[Theorem~\ref{thm:graphs}]
+For a finite graph with at least one edge that is not a disjoint union of paths and isolated vertices, $\Adap=2$, whereas $\Cont=\Fix=2$ for planar graphs and $3$ for nonplanar graphs.
+\end{mainD}
+\begin{mainE}[Corollary~\ref{cor:ball}]
+On the Euclidean unit ball $B^m$, smooth readers with $m-1$ readings have optimal error $1$. Branching readers attain arbitrary positive error with $\lceil\log_2 m\rceil+1$ readings~\cite{KNU24} and need at least $\lceil\log_2(m+1)\rceil$ to attain error below $1$~\cite{Ull26}.
+\end{mainE}
+The branch shortens the executed program, not necessarily the repertoire of available questions. Its benefit persists even when readings must be made with bounded precision.
+
+\subsection{Memory: the price of magic}
+Let $C\le\F^n$ be a binary linear code of dimension $r\ge1$ with encoder $c:V=\F^r\to C$ and coordinate functionals $\ell_j$. Its phase memories are
+\[
+ \psi_\zeta=2^{-r/2}\sum_{x\in V}\zeta(x)\ket{c(x)},\qquad |\zeta(x)|=1.
+\]
+Write $K(\psi)$ for the least order of marginals determining $\psi$ among all density matrices, and $\Ks,\KCl$ for its maximum over all phase memories and stabilizer memories, respectively. A logical Pauli with translation $g$ and character $\lambda$ has visibility cost
+\[
+ s(g,\lambda)=\min\{|S|:\supp c(g)\subseteq S,\ \lambda\in\spn\{\ell_j:j\in S\}\}.
+\]
+Let $\hD$ be the least weight generating $D=C^\perp$, $\QCl=\max_{\beta,h\ne0}\min_{h(g)=1}s(g,\beta(g,\cdot))$ over symmetric bilinear $\beta$, and let $\heta$ be the least order at which translations with $\eta(g)=\wt c(g)+\cov(D|_{\supp c(g)^c})$ at most that order span $V$.
+\begin{mainF}[Theorem~\ref{thm:clifford}]
+For every binary linear code of positive dimension, $\KCl(C)=\max(\hD,\QCl)$.
+\end{mainF}
+\begin{mainG}[Theorems~\ref{thm:quotient}, \ref{thm:index2}, \ref{thm:sandwich} and~\ref{thm:certificates}]
+$\max(\hD,\QCl)\le\Ks\le\max(\hD,\heta)$. At orders $k\ge\max(\hD,\cov(D))$, all compatible density matrices are parametrized by correlation matrices on the cosets of an explicit subcode $C_k$. At index two a disc criterion decides fixed-phase determination; for the worst phase, failure is equivalent to the existence of a phase indistinguishable from its own two-coset dephasing. Under cross intersection and coverage by forced kernels, concealment is exactly a system of four-point equations. General phase solutions are obstructed by odd integer relations, and Clifford solutions by odd alternating-matrix certificates.
+\end{mainG}
+\begin{mainH}[Theorems~\ref{thm:nine} and~\ref{thm:family}]
+On a $[9,5,2]$ code, $\Ks=\KCl=5<6=\heta$. On an infinite family $\Cn_t$ of lengths $6+t$, $t\ge1$, one has $\hD=4$ and $\Ks=\KCl=t+3<t+4=\heta$. Three-rectangle certificates decide both upper bounds.
+\end{mainH}
+\begin{mainI}[Theorems~\ref{thm:magic} and~\ref{thm:threegates}]
+There is a $[22,7,5]$ code $\Cn_{22}$ with $\hD=4$, $\KCl=9$ and $\Ks=\heta=10$. Its cubic witness is $\psi_{(-1)^f}$, where
+\begin{align*}
+ f={}&x_2x_6(x_4+x_7)+x_2(x_1+x_4)(x_1+x_5)\\
+ &+x_3x_6(x_1+x_5+x_6)+x_1x_7+x_3x_6+x_6x_7.
+\end{align*}
+It has the same nine-body marginals as its dephasing across $x_7=0$. Three CCZ gates are necessary and sufficient for such concealment within the phase-polynomial write model.
+\end{mainI}
+The obstruction is not just a missing character: simultaneous phase cancellation is possible with a cubic write instruction when it is impossible for every Clifford write instruction.
+
+\subsection{Application and encoding: which price is charged}
+\begin{mainJ}[Theorems~\ref{thm:taskcollapse}, \ref{thm:ladder} and Proposition~\ref{prop:rm}]
+Smooth readers and questionnaires have equal cost for every task and every error level in the full readout class. On a code, order $\hD$ forces support containment, while order $k\ge\max(\hD,\cov(D))$ fixes the coherence within every coset of $C_k$. On $\RM(1,m)$, $m\ge3$, the worst support-containment order is four, but $\Ks=\KCl=2^{m-1}+1$. The magic price is charged to the inter-coset coherence, not to support containment or the already determined within-coset blocks.
+\end{mainJ}
+The preceding theorems distinguish prices on fixed interfaces. We next ask how these prices transform when a memory is encoded in a larger register. A seven-share classical channel and the seven-qubit CSS isometry have the same all-or-nothing access structure. Iterating them gives the following identities for whole observation profiles, not just their endpoints.
+\begin{mainK}[Theorem~\ref{thm:transport}]
+At depth $L$, for any outer coordinate task, source law and loss, and any pair of outer density matrices,
+\begin{gather*}
+ R_L(q)=R_0(\lfloor q/3^L\rfloor),\\
+ d_k(J_L\rho J_L^*,J_L\sigma J_L^*)=d_{\lfloor k/3^L\rfloor}(\rho,\sigma).
+\end{gather*}
+Here $R_L$ is the optimal coordinate-read risk at a worst-case cap $q$, separately for fixed and adaptive policies, and $d_k$ is the maximum trace distance of marginals of at most $k$ sites. Low-weight stabilizer checks force unrestricted competitors into the encoded space, and $K(J_L\rho J_L^*)=3^L K(\rho)$ for every outer target with $K(\rho)\ge2$.
+\end{mainK}
+\begin{mainL}[Theorem~\ref{thm:amplification}]
+For the encoded phase family of $\Cn_{22}$ at depth $L$, the exact prices are
+\begin{align*}
+ \text{physical support length}&=22\cdot7^L,\\
+ \text{Wyner generation information}&=11\cdot7^L-4\quad\text{bits},\\
+ \text{outer classical recovery}&=7\cdot3^L\quad\text{reads},\\
+ \text{worst stabilizer order}&=9\cdot3^L,\\
+ \text{worst general phase order}&=10\cdot3^L.
+\end{align*}
+The magic price grows as $3^L$ with the same three logical CCZ gates. The phase class here consists of the encodings of outer phase memories (phases constant on mask fibers). The unrestricted phase class on the larger binary support is a different problem.
+\end{mainL}
+Thus a write instruction whose omission costs one marginal order on the seed costs arbitrarily many orders under a fixed encoding rule. The same rule scales the cost of reading an outer classical task while increasing the entropy needed to generate the physical support at a faster rate. The continuous-reading topology and the coordinate-reading transport remain distinct interfaces; the shared access structure relates the coordinate and marginal profiles exactly.
+
+\subsection{Three orders of the same three letters}
+Write M, R and A for memory, retrieval and application. Their three orderings, MRA, RAM and ARM, provide a mnemonic for three computational questions.
+
+\emph{MRA: matter requiring attention.} Store first, then decide where to look. Soft attention over a finite menu selects paid readouts continuously and is subject to Theorem A. Hard attention permits a branch; Theorems B and C specify its exact repertoire, execution cost and noise tolerance. This is a statement about selecting observations, not about attention over inputs that are already available.
+
+\emph{RAM: random access.} Retrieval comes first. In the real-register read model, continuous addressing pays the embedding dimension, whereas a reader allowed to jump pays at most the covering dimension plus one. In the finite coordinate model, Theorem K gives an exact law for the cost of fetching an encoded bit or evaluating an encoded task.
+
+\emph{ARM: application and the reduced instruction set.} The application decides which distinctions matter. Linear reads and a single multiway jump suffice for the polyhedral reader; Clifford gates and three CCZ instructions suffice for the concealing memory. Theorem J identifies the support and coherence applications that do not pay the magic price. Theorem L shows how the same finite write instruction can have an increasing observation price under recursive encoding.
+
+These are precise read and write models: neither the arithmetic cost of choosing a real-valued read nor the runtime of an ordinary digital machine is identified with the number of paid observations. The tables below summarize the endpoint prices. The main proofs subsequently compute the tradeoffs and show how they compose.
+
+\begin{table}[t]
+\centering\small
+\caption{Exact full-class reading costs. The final row concerns error below one, not exact recovery.}\label{tab:examples}
+\begin{tabular}{lccccl}\toprule
+Space&$\dim X$&$\Adap$&$\Cont=\Fix$&$\Cont-\Adap$&Source\\\midrule
+$[0,1]^k$&$k$&$k$&$k$&0\\
+$S^k$&$k$&$k+1$&$k+1$&0\\
+Closed orientable surface&2&3&3&0&\ref{cor:topclass}\\
+$\R P^2$, Klein bottle&2&3&4&1&\ref{ex:surfaces}\\
+Planar graph, not a union of paths&1&2&2&0&\ref{thm:graphs}\\
+Nonplanar graph&1&2&3&1&\ref{thm:graphs}\\
+Van Kampen--Flores $K_k$&$k$&$k+1$&$2k+1$&$k$&\ref{thm:vkf}\\
+Ball $B^m$, error $<1$&$m$&$\Theta(\log m)$&$m$&---&\ref{cor:ball}\\\bottomrule\end{tabular}
+\end{table}
+\begin{table}[t]\centering\small
+\caption{Exact orders for phase memories. The final column is the general covering-radius upper bound.}\label{tab:codes}
+\begin{tabular}{lccccc}\toprule
+Code&$\hD$&$\QCl$&$\KCl$&$\Ks$&$\max(\hD,\heta)$\\\midrule
+Repetition $[n,1,n]$, $n\ge2$&2&$n$&$n$&$n$&$n$\\
+Even weight $[3,2,2]$&3&2&3&3&3\\
+Hamming $[7,4,3]$&4&4&4&4&4\\
+Simplex $[7,3,4]$&3&4&4&4&4\\
+$[3,2,2]^{\otimes2}$&3&4&4&4&4\\
+$\RM(1,m)$, $m\ge3$&4&$2^{m-1}+1$&$2^{m-1}+1$&$2^{m-1}+1$&$2^{m-1}+1$\\
+$\Cn_9$&4&5&5&5&6\\
+$\Cn_t$, $t\ge1$&4&$t+3$&$t+3$&$t+3$&$t+4$\\
+$\Cn_{22}$&4&9&9&10&10\\\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Related work and scope}
+For linear problems on convex balanced sets, adaptation can reduce worst-case radius at fixed cardinality by at most a factor of two \cite{GM80,TWW88,Nov96}. Our exact cardinality separation uses topology rather than convex symmetry. Krieg, Novak and Ullrich \cite{KNU24} establish logarithmic adaptive approximation in Euclidean space; Ullrich \cite{Ull26} gives an adaptive Borsuk--Ulam lower bound. In contrast, the smooth-selection model here rules out any such advantage over unrestricted fixed continuous readouts. Smale \cite{Sma87}, Vassiliev \cite{Vas88}, Farber \cite{Far03}, and Schwarz \cite{Sch66} study topological obstructions to algorithms or continuous rules. The topological inputs here are classical dimension theory, Leray cohomology, van Kampen--Flores and Hanani--Tutte \cite{Hur33,HW41,Eng95,Bre97,vK32,Flo33,Mat03,BFZ14,Tut70,PSS07,Sch13}. Our contribution is the exact observation model, the finite-menu construction, its optimal tradeoff and robust realization. Soft attention \cite{BCB15,VSP17,GWD14} is relevant when it selects paid readouts; hard attention \cite{XBK15} allows discrete control. A vector-valued response is charged by its scalar coordinates. The model does not bound ordinary attention over a fully observed input, nor the arithmetic work of selection in a real-register model \cite{CR73,BSS89,BO83,PD80}.
+
+The quantum ingredients are stabilizer theory \cite{Got97,DD03}, stabilizer-state determination \cite{WYWWQG15}, quantum marginal reconstruction \cite{LPW02,LW02,JL05,WL08}, and Reed--Muller duality \cite{MS77}. Boolean phases are encoded hypergraph states \cite{RHBM13}; CCZ is a third-level Clifford-hierarchy gate \cite{GC99,BK05}. Visibility costs and observable rank appeared in \cite{W-NF}. The new results include the exact worst stabilizer invariant, quotient reduction, strict examples and gate certificate, as well as the transport and amplification. Secret sharing and the seven-qubit CSS code are established constructions \cite{cleve,steane}; our transport statement identifies precisely the two risk and distance profiles preserved by the same access structure. Randomized query composition \cite{composition} provides related cost-transfer methodology.
+
+The broader program separates query-local structure from source common information \cite{W-Wyner,W-Staged,W-Causal,W-Fiber,W-ASR,W-Tensor}; it gives bias-free influence estimates \cite{W-Q2}, exact adaptive phase retrieval in real and finite-field models \cite{W-Phase,W-FF}, and distinct geometry, coherence and mixed-state thresholds \cite{W-GBC}. Dynamical realizations add a separate constraint \cite{W-GSP}. The observation framework \cite{W-AoK} also includes sharp combinatorial forcing and curvature reconstruction \cite{W-Shuffle,W-CSP}. The present paper gives an explicit quantitative bridge between coordinate and marginal observation. The topological results address a different, continuous readout interface.
+
+\subsection{Organization}
+Section~\ref{sec:framework} fixes the three layers. Part I (Sections~\ref{sec:model}--\ref{sec:graphs}) proves the branch prices and their robust menu frontier. Part II (Sections~\ref{sec:codes}--\ref{sec:hierarchy}) develops the quotient and phase certificates, culminating in the three-CCZ witness. Part III (Sections~\ref{sec:application}--\ref{sec:consequences}) prices applications, establishes the common transport law and derives its scaled examples. Section~\ref{sec:discussion} situates the results and records open problems. Appendix~\ref{app:data} gives the exact certificate algorithms and their runnable companion.
+
+\section{States, observations and applications}\label{sec:framework}
+\begin{definition}[Retrieval problem]\label{def:retrieval}
+A state set $\mathcal S$ contains a target memory class $\mathcal M$. A reading interface is a nested family $\mathcal P_m$ of transcript maps $T:\mathcal S\to\mathcal T$ at budget $m$, nested up to padding. An application is a relation $\mathcal A\subseteq\mathcal M\times\mathcal S$ containing the diagonal. A scheme serves it if $T(\psi)=T(\rho)$ implies $(\psi,\rho)\in\mathcal A$ for every target and competitor. Its price $\pi(\mathcal M,\mathcal P,\mathcal A)$ is the least serving budget, or infinity. Exact retrieval uses the diagonal relation.
+\end{definition}
+\begin{definition}[Instruction prices]\label{def:instructionprice}
+For finite prices, a reader extension $\mathcal P\subseteq\mathcal P'$ has price $\pi(\mathcal M,\mathcal P,\mathcal A)-\pi(\mathcal M,\mathcal P',\mathcal A)$. A memory-class extension $\mathcal M\subseteq\mathcal M'$ has price $\pi(\mathcal M',\mathcal P,\mathcal A)-\pi(\mathcal M,\mathcal P,\mathcal A)$. An application refinement $\mathcal A'\subseteq\mathcal A$ has price $\pi(\mathcal M,\mathcal P,\mathcal A')-\pi(\mathcal M,\mathcal P,\mathcal A)$. Each is nonnegative by inclusion of feasible schemes.
+\end{definition}
+\begin{table}[h]\centering\small
+\caption{The two observation interfaces and the common transport operation.}
+\begin{tabular}{p{.19\linewidth}p{.35\linewidth}p{.35\linewidth}}\toprule
+&Classical&Quantum\\\midrule
+Target&point or task on a source&code-supported phase memory\\
+Read budget&scalar readings; coordinate reads for transport&marginal support size\\
+Restriction&continuous versus branching selection&stabilizer versus arbitrary phase class\\
+Application&exact retrieval or loss&support containment, block coherence, UDA\\
+Transport&uniform share channel&CSS encoding isometry\\\bottomrule\end{tabular}
+\end{table}
+For coordinate tasks with a specified source law, or worst-case outer inputs, let $R(q)$ denote the infimum risk at worst-case read cap $q$, averaging over policy and encoding randomness. Fixed readers choose their lists before receiving responses; adaptive readers choose from paid history. For quantum states define
+\[
+d_k(\rho,\sigma)=\max_{S\subseteq[n],\ |S|\le k}\tfrac12\|\rho_S-\sigma_S\|_1,
+\quad \mathcal F_k(\rho)=\{\sigma:d_k(\rho,\sigma)=0\}.
+\]
+Unique determination among all density matrices (UDA) means that $\mathcal F_k(\rho)=\{\rho\}$. The determination order $K(\rho)$ is the least $k$ with $\mathcal F_k(\rho)=\{\rho\}$. We count ideal exact marginal support size, not the number of experiments or state copies. Support containment is distinct from knowing diagonal probabilities. A task is determined if it is constant over the feasible set. These conventions will matter both for the quotient and the transport theorem.
+
+\parthead{Part I. Retrieval: the price of a branch}
+\section{Reading protocols}\label{sec:model}
+Let $X$ be compact metric. Give $C(X,\R)$ the supremum norm. A readout class $\Rcal$ is a subset of this space with the subspace topology; the full class is the whole space.
+\begin{definition}[Protocols]\label{def:protocol}
+A protocol of length $m$ is specified by selection maps $s_t:H_{t-1}\to\Rcal$, where $H_{t-1}=T_{t-1}(X)$, $T_0(x)=()$, and
+\[T_t(x)=(T_{t-1}(x),s_t(T_{t-1}(x))(x)).\]
+It is fixed if each selector is constant, continuous (smooth) if each selector is continuous on attainable histories, and branching if no restriction is imposed. It is exact when $T_m$ is injective.
+\end{definition}
+Write $\Fix_\Rcal,\Cont_\Rcal,\Adap_\Rcal$ for the least exact lengths (infinity if none exists); omit the subscript for the full class. A parametrized family $\Phi:\Theta\times X\to\R$ continuous jointly, together with continuous policies $\theta_t:H_{t-1}\to\Theta$, gives continuous selectors $s_t=\Phi(\theta_t(\cdot),\cdot)$ by compactness of $X$.
+\begin{remark}[Real-register reads]\label{rem:ram}
+A protocol pays one unit for $\mathtt{READ}\ g$, loading the real value $g(x)$. Arithmetic is free. A fixed protocol names operands beforehand; a continuous protocol computes operands continuously from past values; a branching protocol may compare and jump. The cost is the count of reads, not the storage or computation needed by the control program.
+\end{remark}
+\begin{definition}[Errors]
+Let $X\subseteq(Z,d)$. For a decoder $D:\R^m\to Z$, write its error as
+\[\sup_{x\in X} d(x,D(T_m(x))).\] Its infimum over protocols and decoders in the respective classes is $\Err^\Fix_\Rcal(X,m)$, $\Err^\Cont_\Rcal(X,m)$ or $\Err^\Adap_\Rcal(X,m)$. Write $\rad(S)=\inf_{z\in Z}\sup_{s\in S}d(z,s)$; it is at least $\diam(S)/2$.
+\end{definition}
+For a single transcript map $\Phi$, the infimum decoder error is $\sup_{y\in\Phi(X)}\rad(\Phi^{-1}(y))$; no attainment is assumed. Decoders are unrestricted. The Euclidean embedding dimension $\emb(X)$ is at most $2k+1$ for finite covering dimension $k$ by Menger--N\"obeling \cite{HW41}.
+\begin{lemma}[Elementary properties]\label{lem:basic}
+\begin{enumerate}[label=(\roman*)]
+\item $\Adap_\Rcal\le\Cont_\Rcal\le\Fix_\Rcal$.
+\item Restricting to a closed subset cannot increase the full-class costs.
+\item For a first read $f$ of an optimal exact branching protocol,
+\[\Adap(X)\ge 1+\sup_{y\in f(X)}\Adap(f^{-1}(y)).\] In the full class the minimum of this right hand side over $f$ equals $\Adap(X)$ for a nonpoint space with finite cost.
+\item For a nonpoint space, $\Adap(X)=1$ iff $\emb(X)=1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The inclusions of protocol classes give (i). Restriction of readouts to a closed subset is continuous for the supremum norm, so (ii) follows. After a first answer $y$, all subsequent reads are on $F_y=f^{-1}(y)$ with one fewer paid response. Conversely every continuous read on $F_y$ extends by Tietze to $X$; choose an optimal continuation on each fiber, with padding if needed, proving (iii). One exact read is a continuous injection into the line, an embedding by compactness, proving (iv).
+\end{proof}
+\section{Smooth readers are questionnaires}\label{sec:collapse}
+\begin{lemma}\label{lem:totalmap}
+The transcript of a continuous protocol is continuous from $X$ to $\R^m$.
+\end{lemma}
+\begin{proof}
+Evaluation is jointly continuous: $|g(x)-g_0(x_0)|\le\|g-g_0\|_\infty+|g_0(x)-g_0(x_0)|$. Induct on the transcript length using continuity of $s_t\circ T_{t-1}$ on attainable histories.
+\end{proof}
+\begin{theorem}[Collapse of smooth adaptivity]\label{thm:collapse}
+For any readout class, $\Cont_\Rcal(X)\ge\emb(X)$. For the full class $\Cont(X)=\Fix(X)=\emb(X)$. Moreover for every $m$ and metric ambient space $Z$,
+\[
+\Err^\Cont_\Rcal(X,m)\ge\Err^\Cont(X,m)=\Err^\Fix(X,m)=\inf_{\Phi\in C(X,\R^m)}\sup_{y\in\Phi(X)}\rad(\Phi^{-1}(y)).
+\]
+\end{theorem}
+\begin{proof}
+An injective continuous transcript is an embedding by compactness. Conversely the coordinate functions of an embedding form a fixed protocol. For the error assertion, the coordinates of every continuous transcript are legal fixed full-class readings and give exactly the same fibers and decoder losses. Fixed protocols are continuous, giving the reverse inequality. On each fiber choose an approximate Chebyshev center, with arbitrarily small uniform slack; the radius expression follows.
+\end{proof}
+\begin{corollary}[Continuous policies]\label{cor:sigmoid}
+If a jointly continuous family of readouts is selected by continuous policies on earlier histories, all the lower bounds of Theorem~\ref{thm:collapse} apply, uniformly in policy parameters. In particular steep continuous activations cannot remove the embedding obstruction.
+\end{corollary}
+\begin{proof}The parametrization observation after Definition~\ref{def:protocol} and Lemma~\ref{lem:totalmap} give the claim.\end{proof}
+\begin{corollary}[Soft and hard attention]\label{cor:attention}
+Given continuous readouts $g_1,\ldots,g_N$, a soft-attention selection $s_t(h)=\sum_jw_{t,j}(h)g_j$ with continuous simplex-valued weights is continuous. Its exact cost is at least $\emb(X)$ and its error at budget $m$ is at least $\Err^\Fix(X,m)$, uniformly in positive temperatures for softmax of continuous scores. On $K_k$ every such protocol with $2k$ reads errs by at least $1/\sqrt{2(k+1)}$; hard attention over $2k+1$ linear forms is exact in $k+1$ reads.
+\end{corollary}
+\begin{proof}
+The affine blend map from the simplex into $C(X,\R)$ is continuous. Apply Theorem~\ref{thm:collapse} and the lower bound of Theorem~\ref{thm:vkf}. Its upper construction chooses fixed indices for the prefix and a single discrete index for the last read, so is a hard-attention protocol.
+\end{proof}
+The bounds concern attention selecting paid observations; a layer already blending the entire observed input is a different interface.
+\begin{corollary}[Exponential price for approximation]\label{cor:ball}
+On the Euclidean closed unit ball $B^m$, $m\ge2$, $\Err^\Cont(B^m,m-1)=1$ while $m$ fixed linear readings are exact. Branching readers attain any positive error with $\lceil\log_2m\rceil+1$ continuous readings \cite{KNU24}; error below one requires at least $\lceil\log_2(m+1)\rceil$ \cite{Ull26}.
+\end{corollary}
+\begin{proof}
+Restrict the continuous transcript to $S^{m-1}$. Borsuk--Ulam yields antipodal points with the same transcript, so any decoder has error at least one; the zero decoder attains it. The cited branching approximation theorem is in sup norm on $\R^m$; rescale its tolerance by $\sqrt m$ to obtain Euclidean error. The stated adaptive Borsuk--Ulam bound supplies the lower estimate. Exact recovery costs $m$ for all classes by Theorem~\ref{thm:dimension} and the coordinate upper bound.
+\end{proof}
+\section{Branching readers: dimension, cohomology and one jump}\label{sec:branch}
+\subsection{Dimension bounds}
+\begin{theorem}[Dimension sandwich]\label{thm:dimension}
+For a compact metric space of finite dimension $k$, $k\le\Adap(X)\le k+1$. The upper bound is achieved by $k$ fixed readings and a single adaptively selected reading.
+\end{theorem}
+\begin{proof}
+\emph{Lower bound.} Induct on $a$ to prove that $\Adap(Y)\le a$ implies $\dim Y\le a$. At $a=0$ the space is a point. Otherwise the fibers of the first read admit protocols of length $a-1$ by Lemma~\ref{lem:basic}. The read is a closed map onto a compact subset of the line; Hurewicz's dimension inequality gives $\dim Y\le\dim f(Y)+\sup_y\dim f^{-1}(y)\le1+a-1$. This proves the lower bound.
+
+\emph{Upper bound.} By Hurewicz's dimension-lowering theorem \cite{Hur33,Eng95,HW41}, some continuous $h:X\to\R^k$ has zero-dimensional fibers. Each compact zero-dimensional fiber embeds into the line, and its embedding extends to $X$ by Tietze. Read the $k$ components of $h$, then the extension associated with the observed fiber.
+\end{proof}
+\begin{theorem}[One jump is enough]\label{thm:onejump}
+For a compact finite geometric simplicial complex $K\subset\R^N$ of dimension $k\ge1$, there exist a linear map $L:\R^N\to\R^k$ and $k+1$ linear forms $\ell_i$ such that for every $y\in L(K)$ some $\ell_i$ is injective on $K\cap L^{-1}(y)$. They may be chosen generically, successively. Reading $L$ and one such $\ell_i$ determines $x$ exactly.
+\end{theorem}
+\begin{proof}
+Let $\Sigma$ be the simplices, whose relative interiors partition $K$.
+
+\emph{Step 1: finite fibers.} For each simplex, injectivity of $L$ on its direction space is a nonempty Zariski-open condition, since its dimension is at most $k$. Impose all these conditions. The inverse on $L(\sigma)$ is affine, denoted $p_\sigma$. Hence
+\[K\cap L^{-1}(y)=\{p_\sigma(y):y\in L(\sigma^\circ),\ \sigma\in\Sigma\}.\]
+\emph{Step 2: collision sets.} For distinct simplices let $R_{\sigma\tau}=L(\sigma^\circ)\cap L(\tau^\circ)$, a convex set, and $u_{\sigma\tau}=p_\sigma-p_\tau$, a nonvanishing affine difference there. The collision set of a form is
+\[Z_\ell=\bigcup_{\sigma\ne\tau}\{y\in R_{\sigma\tau}:\ell(u_{\sigma\tau}(y))=0\}.\]
+\emph{Step 3: cutting dimension.} Choose forms inductively so the intersection of the first $j$ collision sets is covered by finitely many convex sets $\mathcal Q_j$ of dimension at most $k-j$, starting with $\mathcal Q_0=\{R_{\sigma\tau}\}$. For each nonempty $Q\cap R_{\sigma\tau}$ choose a point $y_0$ in it and require the next form not to annihilate $u_{\sigma\tau}(y_0)$. This excludes finitely many proper hyperplanes. Each new zero set is convex with dimension at most one less than that of the intersection on which it is imposed; these zero sets cover the new common collision set. After $k+1$ choices the intersection is empty. The final form can therefore be selected to separate the observed fiber, and the last answer identifies the unique point.
+\end{proof}
+\begin{remark}[Jump table]\label{rem:jumptable}
+The selector is computed by finitely many affine sign tests because the collision sets are finite unions of relatively open polyhedra. The program reads the prefix, selects the least valid index, and executes one final read. This counts only read instructions.
+\end{remark}
+\begin{lemma}[General position]\label{lem:genpos}
+A generic linear map from a $k$-dimensional geometric finite complex in $\R^N$ to $\R^{2k+1}$ is injective.
+\end{lemma}
+\begin{proof}
+For each pair of simplices the differences lie in the span of their direction spaces and one difference of barycenters, of dimension at most $2k+1$. Require injectivity on these finitely many spans, each a nonempty Zariski-open condition. No nonzero pair difference then lies in the kernel.
+\end{proof}
+\subsection{Cohomology forces an extra read}
+All cohomology below is \v{C}ech cohomology with $\Z_2$ coefficients, agreeing with sheaf cohomology on these compact spaces.
+\begin{lemma}[Fibers carry cohomology]\label{lem:leray}
+If $X$ is compact metric, $f:X\to\R$ continuous, $q\ge2$, and $\Hc^q(X)\ne0$, some fiber has nonzero cohomology in degree $q$ or $q-1$.
+\end{lemma}
+\begin{proof}
+Put $Y=f(X)$. The proper-map Leray spectral sequence is
+\[E_2^{p,r}=H^p(Y;R^rf_*\Z_2)\Longrightarrow H^{p+r}(X).\]
+Proper base change identifies the stalks of the direct images with the cohomology of the fibers \cite[Chs.~II, IV]{Bre97}. The cohomological dimension of the compact subset $Y\subset\R$ is at most one, so only columns zero and one remain. In degree $q$ the resulting filtration has an exact sequence $0\to E_2^{1,q-1}\to H^q(X)\to E_2^{0,q}\to0$. If both specified fiber cohomologies vanish everywhere, the two sheaves vanish and both terms are zero, a contradiction.
+\end{proof}
+\begin{theorem}[Cohomological obstruction]\label{thm:cohom}
+If $\Hc^q(X;\Z_2)\ne0$ for $q\ge1$, then $\Adap(X)\ge q+1$.
+\end{theorem}
+\begin{proof}
+Induct on $a\ge1$: $\Adap(Y)\le a$ implies vanishing in every degree $q\ge a$. At $a=1$ a nonpoint $Y$ embeds in the line; compact subsets of the line are decreasing intersections of finite unions of closed intervals, and continuity of \v{C}ech cohomology gives the vanishing. At $a\ge2$ all first-read fibers have cost at most $a-1$. Nonvanishing in degree $q\ge a$ would, by Lemma~\ref{lem:leray}, force nonvanishing on a fiber in degree at least $a-1$, contradicting induction.
+\end{proof}
+\begin{corollary}\label{cor:topclass}
+For $\dim X=k\ge1$ with $\Hc^k(X;\Z_2)\ne0$, $\Adap(X)=k+1$. This applies to every nonempty closed $k$-manifold. For $S^k$, $\Adap=\Cont=k+1$; for closed orientable surfaces $\Adap=\Cont=3$.
+\end{corollary}
+\begin{proof}Combine the last theorem with Theorem~\ref{thm:dimension}, mod-two top cohomology of a closed manifold, and the classical embeddings of spheres and orientable surfaces.\end{proof}
+\begin{example}\label{ex:surfaces}
+For the projective plane and Klein bottle, $\Adap=3$ and $\Cont=4$. Both embed in $\R^4$. A closed connected nonorientable surface embedded in $S^3$ would give by Alexander duality $\widetilde H_0(S^3\setminus M;\Z)\cong\Hc^2(M;\Z)\cong\Z_2$, impossible because the left group is free abelian.
+\end{example}
+\subsection{Repertoire and menu}
+\begin{proposition}[Repertoire bound]\label{prop:repertoire}
+Any finite repertoire $\mathcal G$ supporting an exact branching protocol has $|\mathcal G|\ge\emb(X)$. Thus $p$ fixed reads and one read from a menu of $m$ forms require $p+m\ge\emb(X)$.
+\end{proposition}
+\begin{proof}
+Two distinct points have different transcripts. At the first difference the histories agree, so the chosen form is the same and separates the points. The map of all repertoire evaluations is therefore a continuous injection, hence an embedding.
+\end{proof}
+\section{Sharpness, menu frontiers and precision}\label{sec:factor}
+\begin{theorem}[Factor-two law]\label{thm:factor-two}
+For $1\le\dim X=k<\infty$,
+\[\Adap(X)\le\Cont(X)=\Fix(X)=\emb(X)\le2k+1\le2\Adap(X)+1.\]
+If $\Hc^k(X;\Z_2)\ne0$, then $\Cont(X)\le2\Adap(X)-1$.
+\end{theorem}
+\begin{proof}Combine Theorems~\ref{thm:collapse}, \ref{thm:dimension}, \ref{thm:cohom} and the Menger--N\"obeling embedding bound.\end{proof}
+\begin{theorem}[Sharpness on van Kampen--Flores complexes]\label{thm:vkf}
+For $K_k=\KF\subset\R^{2k+3}$ with vertices the standard basis, $k\ge1$:
+\begin{enumerate}[label=(\alph*)]
+\item $\Adap(K_k)=k+1$, attained by $k$ fixed linear reads and a final menu of $k+1$ forms.
+\item $\Cont(K_k)=\Fix(K_k)=\emb(K_k)=2k+1$, attained by fixed linear reads.
+\item Every finite exact repertoire needs at least $2k+1$ forms, and a final menu after $k$ fixed reads needs at least $k+1$ options.
+\item Every continuous protocol of at most $2k$ reads has Euclidean error at least $1/\sqrt{2(k+1)}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The complex contains the boundary sphere of a $(k+1)$-simplex, with adaptive cost $k+1$ by Corollary~\ref{cor:topclass}; restriction and Theorem~\ref{thm:onejump} prove (a). Its top cohomology has rank $\binom{2k+2}{k+1}$ (equivalently from the simplicial chain complex). Van Kampen--Flores precludes embedding in $\R^{2k}$ \cite{vK32,Flo33,Mat03}; Lemma~\ref{lem:genpos} and Theorem~\ref{thm:collapse} give (b), and Proposition~\ref{prop:repertoire} gives (c).
+
+(d) Pad the continuous transcript to a map into $\R^{2k}$. The topological van Kampen--Flores theorem \cite{BFZ14,Mat03} gives $x,x'$ in disjoint faces with equal transcripts. Their barycentric coordinates have disjoint supports of cardinality at most $k+1$, so $\|x-x'\|^2=\|x\|^2+\|x'\|^2\ge2/(k+1)$. Any common decoder output has error at least half their distance.
+\end{proof}
+The ratio $(2k+1)/(k+1)$ tends to two. The obstruction bounds error, not merely exact recoverability. The following refinement identifies the optimal menu for every larger allowed prefix.
+
+\subsection{A sharp prefix--menu frontier}
+The one-jump theorem is the endpoint of a family of tradeoffs. We determine the number of available last instructions when more fixed readings are permitted. The statement concerns the finite repertoire and executed query length separately; it does not charge selector computation.
+\begin{theorem}[Prefix--menu tradeoff]\label{thm:frontier}
+Let $K\subset\mathbb R^N$ be a finite geometric simplicial complex of dimension $k\geq1$. For every integer $p$ with $k\leq p\leq2k$, there exist $p$ fixed linear readings $B: \mathbb R^N\to\mathbb R^p$ and a menu of $2k-p+1$ linear forms such that some form in the menu is injective on every attainable fibre of $B$. Thus at most $p+1$ readings are executed, from a repertoire of at most $2k+1$ forms. On the standard van Kampen--Flores complex $K_k$, the menu size $2k-p+1$ is necessary even if all readouts are arbitrary continuous functions, and is also necessary for any deterministic protocol using $p$ fixed readouts and one menu read that achieves worst-case error strictly below $1/\sqrt{2(k+1)}$. In particular the tradeoff is sharp at every integer prefix, not only at $p=k$.
+\end{theorem}
+\begin{proof}
+Choose $B$ generically so it is injective on each simplex direction space. For each pair of simplices $\sigma,\tau$ of dimensions $a,b\leq k$, write their affine hulls as $u+U,v+W$ and let $d=\dim(U+W)$. Require $B$ to have rank $\min(d,p)$ on $U+W$. If $d<p$ and $u-v\notin U+W$, additionally require it to be injective on $\operatorname{span}(U+W,u-v)$. All these finitely many rank conditions can be imposed simultaneously by nonempty Zariski-open conditions; they are meaningful also when $p>N$ (the corresponding rank is at most $N$).
+
+Consider pairs $(x,x')\in\sigma\times\tau$ with $x\ne x'$ and $Bx=Bx'$. If $d<p$, the affine difference either belongs to $U+W$, in which case injectivity forces $x=x'$, or never belongs to it, in which case the additional rank condition precludes equality. If $d\geq p$, the affine equation $B(x-x')=0$ on the product affine hull has rank $p$. Its solution set has dimension at most $a+b-p\leq2k-p$. The projection of this set onto the common history $y=Bx=Bx'$ also has dimension at most $2k-p$. Partition into relative interiors of simplices as in the proof of Theorem~\ref{thm:onejump}. Since each restriction of $B$ is injective, the unequal pairs are described by finitely many affine inverse branch differences $u_{\sigma\tau}(y)$ on convex polyhedral strata, each of dimension at most $2k-p$ and with nonvanishing difference. (One may split along the finitely many linear conditions defining equal points.)
+
+For each such stratum, a generic linear form $\ell$ makes $\ell(u_{\sigma\tau}(y))$ nonidentically zero on its affine hull: evaluate at one point and exclude the corresponding hyperplane in the space of forms. Intersecting with the collision condition cuts dimension by at least one. Induct on the chosen menu forms, simultaneously imposing this condition on every stratum arising from an intersection of the previous collision sets and an original pair stratum. After $2k-p+1$ steps the common collision set is empty. Thus every history has a separating option.
+
+For the lower bound, if the combined repertoire has at most $2k$ functions, its full evaluation map is continuous into $\mathbb R^{2k}$ after padding. The van Kampen--Flores theorem supplies points in disjoint faces with identical evaluations. No deterministic selector of questions from this repertoire distinguishes them, since their answers agree to every candidate. Their Euclidean distance is at least $\sqrt{2/(k+1)}$. This gives the claimed error floor as well as the exact lower bound. A repertoire of $p$ prefix functions and $m$ final options must therefore have $p+m\geq2k+1$. The proof also applies to randomized selectors if the error is required to hold for every policy seed, not to a general average-risk randomized contract.
+\end{proof}
+
+\begin{corollary}[Complete optimal menu on the extremal complexes]
+On $K_k$, among protocols with $p$ fixed readings and a single final menu selection, for $k\leq p\leq2k$ the minimum menu size is $2k+1-p$. The exact minimum executed budget of any reader remains $k+1$, and the continuous/fixed budget remains $2k+1$. The menu frontier also holds for any sufficiently small fixed positive error, even with bounded adversarial reading noise, by the next theorem.
+\end{corollary}
+The frontier trades unconditional reads for menu size: the executed budget is $p+1$, while the repertoire has $p+m$ entries.
+
+\subsection{A finite-precision transfer of the one-jump theorem}
+The exact one-jump theorem allows comparisons of perfect real readings. Its benefit would be weaker if it required infinite precision even for a fixed approximation task. The following compactness result gives a robust implementation without adding a read.
+\begin{theorem}[Robust finite menu]\label{thm:robust-menu}
+Let $X$ be compact metric, $B:X\to\mathbb R^k$ continuous and $g_1,\ldots,g_m:X\to\mathbb R$ continuous. Assume that for each $y\in B(X)$ at least one $g_i$ is injective on $B^{-1}(y)$. For each $\epsilon>0$ there is $\delta>0$ such that a reader using $k$ fixed readings and one selected reading achieves error less than $\epsilon$ despite adversarial errors of absolute value at most $\delta$ in every scalar response. The selector uses a finite partition of the noisy first history, and the bounded readouts may be quantized with a finite alphabet. In particular the one-jump linear protocol on $K_k$ has the same read count at any fixed positive error tolerance, with sufficiently fine finite precision.
+\end{theorem}
+\begin{proof}
+Fix $y$ and an index injective on its fiber. Compactness implies the existence of a neighborhood $U_y$ and $\gamma_y>0$ such that any $x,x'$ with $B(x),B(x')\in U_y$ and $d(x,x')\geq\epsilon$ satisfy $|g_i(x)-g_i(x')|>\gamma_y$. Otherwise a convergent sequence of such pairs with $B(x),B(x')\to y$ and difference in $g_i$ tending to zero contradicts injectivity. This also holds when the fiber contains no such separated pair, by compactness. Choose a finite subcover of $B(X)$ by smaller balls whose closures lie in these neighborhoods. Choose $\delta>0$ small enough that any noisy history arising within $\delta$ (in sup norm) of the image is assigned an index from this cover whose original neighborhood contains every feasible noiseless history; this follows from the Lebesgue number lemma, or by taking a finite grid refinement of the compact image neighborhood. Require also $2\delta<\min\gamma_y$ for the finite cover. After the last reading take any state consistent with the noisy history and the chosen reading to error $\delta$. Such a state exists; if it were separated from the true state by $\epsilon$, their last readings would differ by more than $\gamma_y>2\delta$. This contradicts consistency. Compactness bounds all readout ranges, and rounding to a finite grid of mesh smaller than the allowed error implements the result. For general compact spaces the modulus is determined by the menu.
+\end{proof}
+The finite partition makes a fixed-tolerance branch implementable with finitely many response symbols. The theorem charges reads; the size and computation of the partition are separate costs.
+
+
+\subsection{Linear robustness and a finite certificate}
+\begin{theorem}[Linear noise bound for exact menus]\label{thm:linear-noise}
+Let $K$ be a compact finite union of simplices in $\mathbb R^N$, let $B:K\to\mathbb R^p$ be linear, and let $g_1,\ldots,g_m$ be linear forms. Assume every exact fibre of $B$ has an injective menu option. There is a finite constant $L$ depending only on the geometric data and forms such that for every $\delta>0$ a deterministic reader using those $p$ prefix readings and one menu reading recovers $x\in K$ within Euclidean error $L\delta$ when each reading is perturbed by at most $\delta$. For rational simplices and readouts, a rational valid constant can be obtained by finite polyhedral vertex computations. The selector may use a finite grid of noisy histories (at a further constant-factor loss in the bound).
+\end{theorem}
+\begin{proof}
+Use the sup norm first; the Euclidean bound follows by multiplying by $\sqrt N$. For a feasible noisy prefix $y$, let $F(y)=\{x\in K:\|Bx-y\|_\infty\leq\delta\}$. Define
+\[
+ M_i(y)=\max\{\|u-v\|_\infty:u,v\in F(y),\ |g_i(u)-g_i(v)|\leq2\delta\}.
+\]
+These maxima exist by compactness, with the diagonal pairs feasible. Select an index minimizing $M_i(y)$. The last noisy reading determines a nonempty feasible subset of $F(y)$; any of its points has error at most $M_i(y)$. It remains to bound $\min_i M_i(y)$ uniformly.
+
+For each $i$ choose an attaining pair $(u_i,v_i)$ and set $w=(u_1,v_1,\ldots,u_m,v_m)$. On the finite product of simplices containing $w$ put
+\begin{align*}
+ r(w)&=\max_{1\le i\le m}\big\{\|Bu_i-Bu_1\|_\infty,\ \|Bv_i-Bu_1\|_\infty,\ |g_i(u_i-v_i)|\big\},\\
+ a(w)&=\min_i\|u_i-v_i\|_\infty.
+\end{align*}
+Both functions are nonnegative continuous piecewise affine, and $r(w)\leq2\delta$. If $r(w)=0$ all the pairs have the same prefix and each pair collides under its assigned form. The assumed menu property forces at least one pair to coincide, so $a(w)=0$. Subdivide each product polytope by the finitely many comparisons of affine pieces until $r$ and $a$ are affine on each cell. At each cell vertex $v$ with $r(v)>0$ form $a(v)/r(v)$, and take the maximum $C$ over this finite list (zero if empty). At zero-residual vertices $a(v)=0$. Since both functions are affine on each cell, convex interpolation of its vertices yields $a(w)\leq C r(w)$ everywhere. In particular $\min_i M_i(y)=a(w)\leq2C\delta$. Take $L\geq2\sqrt N C$. Rational input data allow exact rational vertex calculations and a rational upper bound on $2\sqrt N C$. To implement with finite precision, round each prefix component to a grid of mesh at most $\delta$, use the conservative error radius $2\delta$, and round the last response similarly. Boundedness of the readouts and noise gives a finite grid for each $\delta$. This proves the assertion with the advertised constant-factor adjustment.
+\end{proof}
+The piecewise-affine error-bound argument is related to classical Hoffman error bounds \cite{hoffman}; it is included to specify the exact certificate for a common noisy history and multiple candidate collisions. The constant depends on the chosen complex and readouts.
+
+\begin{proposition}[Noise order is sharp for bounded linear repertoires]
+Suppose $K$ contains a segment of positive length and a finite repertoire of linear forms has Euclidean operator norms at most $M>0$. For all sufficiently small $\delta>0$, any deterministic protocol using this repertoire under per-reading adversarial error $\delta$ has worst-case error at least $\delta/M$, irrespective of its number of reads. Indeed, take two points on the segment at distance $2\delta/M$; every possible readout differs by at most $2\delta$, so an adversary can return their common midpoint at every step. They follow the same history and any decoder incurs error at least half their separation. Thus the linear rate of Theorem~\ref{thm:linear-noise} is the correct order for a fixed bounded repertoire. Without a norm bound one could rescale the measurements, so the noise rate is not a scale-free information lower bound.
+\end{proposition}
+
+
+\section{Planarity decides the price on networks}\label{sec:graphs}
+A finite graph is regarded as a compact one-dimensional polyhedron. Independent edges share no vertex.
+\begin{lemma}[Continuous Hanani--Tutte]\label{lem:ht}
+A finite graph $G$ is planar if and only if there is a continuous map $\phi:G\to\R^2$ taking every pair of independent edges to disjoint sets.
+\end{lemma}
+\begin{proof}
+A planar embedding has this property. Conversely, if there are independent edge pairs, compactness gives a positive minimum distance $\eta$ between their image sets. Approximate $\phi$ uniformly by a piecewise-linear map to error less than $\eta/3$, and perturb subdivision vertices to general position within that tolerance. In the absence of independent edge pairs the separation constraint is vacuous and any sufficiently general position approximation works. The resulting drawing has distinct vertices, no vertex in the interior of an edge to which it is not incident, and only finitely many crossings; independent edge images remain disjoint. Replace self-intersecting edge paths by polygonal arcs contained in their images. After small general position adjustments preserving independent disjointness, the drawing has zero (hence even) crossings between every pair of independent edges. Strong Hanani--Tutte \cite{Tut70,PSS07,Sch13} gives planarity.
+\end{proof}
+\begin{theorem}[Networks]\label{thm:graphs}
+Let $G$ have an edge and not be a disjoint union of paths and isolated vertices. Then $\Adap(G)=2$, attained by one fixed linear reading followed by a choice of two linear readings in a geometric realization. If $G$ is planar, $\Cont(G)=\Fix(G)=2$; otherwise $\Cont(G)=\Fix(G)=3$. In a metric realization of a nonplanar graph let $\delta(G)>0$ be the least distance between independent edges. Every continuous two-read protocol has error at least $\delta(G)/2$, and the final menu after one fixed read needs two options. If $G$ is a union of paths and isolated vertices with at least one edge, $\Adap(G)=\Cont(G)=1$.
+\end{theorem}
+\begin{proof}
+A vertex of degree at least three or a cycle prevents embedding in the line. Lemma~\ref{lem:basic} and Theorem~\ref{thm:onejump} give exact branching cost two. A graph embeds in the plane precisely when planar (equivalently it contains no subdivision of $K_5$ or $K_{3,3}$ \cite{Kur30}); it always embeds in three-space. Apply Theorem~\ref{thm:collapse}. By Lemma~\ref{lem:ht}, any continuous two-coordinate transcript of a nonplanar graph takes equal values at points on independent edges, at distance at least $\delta(G)$. A common decoder incurs at least half that distance. A one-option menu after one fixed read would embed the graph into the plane. Theorem~\ref{thm:onejump} gives two options. A union of finitely many paths and isolated vertices embeds in the line, and an arc rules out zero reads.
+\end{proof}
+
+\begin{example}[Explicit two-option reader on $K_5$]
+Here and only here we use $K_5$ in graph notation (the complete graph on five vertices). Take the standard simplex vertices $e_1,\ldots,e_5$ and prefix $s(x)=\sum_{j=1}^5 jx_j$. On the edge $ij$, the point with $s=y\in(i,j)$ is $((j-y)e_i+(y-i)e_j)/(j-i)$. The forms $g_2=\sum j^2x_j$ and $g_3=\sum j^3x_j$ restrict on that branch to $(i+j)y-ij$ and $(i^2+ij+j^2)y-ij(i+j)$ respectively. No vertex collides with an interior branch at its integer prefix, by the factorization $(y-i)(y-j)$ (and an additional factor $y+i+j$ for $g_3$). For two distinct interior branches, intersect their affine restrictions and retain the solution only if it lies in both open intervals. The two collision sets are
+\[
+ Z_2=\{7/3,5/2,3,7/2,11/3\},\qquad
+ Z_3=\{29/13,12/5,25/9,24/7,25/7\}.
+\]
+They are disjoint. Read $g_2$ outside $Z_2$ and $g_3$ on $Z_2$. The collision sets follow by testing all 45 pairs of edges and vertex/interior collisions. Theorems~\ref{thm:graphs} and \ref{thm:frontier} show why this finite repertoire is minimal; Theorem~\ref{thm:linear-noise} proves a linear noisy-reading bound without requiring an exact equality test for $y\in Z_2$. The minimum distance between independent edges in this realization is one, so the continuous two-reading error is at least $1/2$.
+\end{example}
+
+
+\parthead{Part II. Memory: the price of magic}
+\section{Code memories and local readers}\label{sec:codes}
+Throughout this part $C\subseteq\F^n$ is a binary linear code of dimension $r\ge1$, with encoder $c:V=\F^r\to C$, $c(x)=(\ell_j(x))_{j=1}^n$. The coordinate functionals $\ell_j$ span $V^*$. Write $\supp(g)=\supp c(g)$ and $\wt(g)=|\supp(g)|$ for logical $g$, and use ordinary physical supports for vectors of length $n$. Let $D=C^\perp$, $\lambda_u=\sum_j u_j\ell_j$, and $C(S)=\{g\in V:\supp(g)\subseteq S\}$. The annihilator of a logical subspace $W$ is denoted $W^\perp$.
+\begin{definition}[Phase memories and local readers]\label{def:memory}
+For $\zeta:V\to U(1)$, define the normalized vector
+\[\ket{\psi_\zeta}=2^{-r/2}\sum_x\zeta(x)\ket{c(x)}.\]
+Also denote its projector by $\psi_\zeta$. States are $k$-equivalent when all their marginals on sets of at most $k$ qubits agree, equivalently all Pauli expectations of weight at most $k$ agree. The order $K(\psi)$ is the least $k$ uniquely determining the memory among all density matrices. Set
+\[\Ks(C)=\max_\zeta K(\psi_\zeta),\quad\KCl(C)=\max_{\psi\text{ stabilizer with computational support }C}K(\psi).\]
+The magic price is $\mu(C)=\Ks(C)-\KCl(C)$. Competitors need not be code-supported or pure.
+\end{definition}
+\begin{lemma}[Compression]\label{lem:compression}
+For $a,u\in\F^n$, $X^aZ^u\ket{c(x)}=(-1)^{\lambda_u(x)}\ket{c(x)+a}$. If $a\notin C$ the code space maps into its orthogonal complement. If $a=c(g)$, the compressed operator is $T_{g,\lambda_u}\ket{c(x)}=(-1)^{\lambda_u(x)}\ket{c(x+g)}$. Its minimum physical Pauli support, over representatives of the same logical operator, is
+\[s(g,\lambda)=\min\{|S|:\supp(g)\subseteq S,\ \lambda\in\spn\{\ell_j:j\in S\}\}.\]
+Moreover $\spn\{\ell_j:j\in S\}=C(S^c)^\perp$. The logical operators realizable in $S$ are precisely $T_{g,\lambda}$ with $g\in C(S)$ and $\lambda\in C(S^c)^\perp$.
+\end{lemma}
+\begin{proof}
+The Pauli action gives the first two assertions immediately by linearity of the code. Its support is the union of the supports of $a$ and $u$. Thus a representative in $S$ requires the displayed two conditions, which are sufficient by taking $u$ to be a subset of $S$ summing to $\lambda$. A message annihilating all the labels on $S$ has physical support in $S^c$, proving the annihilator equality.
+\end{proof}
+For code-supported $\rho$ use $\rho(x,y)=\bra{c(x)}\rho\ket{c(y)}$. Then
+\begin{equation}\label{eq:trT}
+\tr(\rho T_{g,\lambda})=\sum_x(-1)^{\lambda(x)}\rho(x,x+g),\qquad
+\tr(\psi_\zeta T_{g,\lambda})=2^{-r}\sum_x(-1)^{\lambda(x)}\zeta(x)\overline{\zeta(x+g)}.
+\end{equation}
+Code-supported states are $k$-equivalent exactly when these expectations agree for all pairs of cost at most $k$.
+\begin{definition}[Visibility invariants]\label{def:invariants}
+Set
+\begin{align*}
+V_k(g)&=\{\lambda:s(g,\lambda)\le k\}, &\eta(g)&=\max_\lambda s(g,\lambda),\\
+C_k&=\spn\{g\ne0:\eta(g)\le k\}, &\heta&=\min\{k:C_k=V\},\\
+D_k&=\spn\{u\in D:\wt(u)\le k\}, &\hD&=\min\{k:D_k=D\}.
+\end{align*}
+The quadratic visibility invariant is $\QCl=\max_{\beta,h\ne0}\min_{h(g)=1}s(g,\beta(g,\cdot))$, over symmetric bilinear forms $\beta:V\times V\to\F$ and nonzero $h\in V^*$.
+\end{definition}
+\begin{lemma}[Covering radius]\label{lem:covering}
+For every $g$, $\eta(g)=\wt(g)+\cov(D|_{\supp(g)^c})$, where $|_T$ denotes puncturing. In particular $\eta(0)=\cov(D)\le\eta(g)$.
+\end{lemma}
+\begin{proof}
+Put $T=\supp(g)^c$ and $W=\spn\{\ell_j:j\in\supp(g)\}$. The additional cost above $\wt(g)$ is the minimum weight of $u\in\F^T$ mapped to $\lambda+W$ under $\sigma:u\mapsto\sum_{j\in T}u_j\ell_j+W$. This map is onto. Its kernel consists of exactly those words extendible to dual words by adding entries on $\supp(g)$, so equals $D|_T$. Maximizing the minimum coset weights gives the covering radius. Every support witnessing $s(g,\lambda)$ also witnesses $s(0,\lambda)$, giving the last inequality.
+\end{proof}
+The Weyl basis $\{T_{g,\lambda}\}$ spans all operators on the code space. Hence the threshold to determine every code-supported mixed state is $\max_g\eta(g)$: all basis elements are then observable; if one is missing, a nonzero Hermitian part of an omitted element orthogonal to the observed span can be added with sufficiently small coefficient to the maximally mixed state. Pure memories may require much less.
+\section{Clifford memories}\label{sec:clifford}
+\begin{definition}\label{def:z4}
+A $\Z_4$-quadratic form is $Q:V\to\Z_4$ with $Q(0)=0$ and $Q(x+y)=Q(x)+Q(y)+2\beta(x,y)$ for symmetric bilinear $\beta$. Here $2:\F\to\Z_4$ is the injective homomorphism. A Clifford memory has $\zeta=\theta i^Q$, $|\theta|=1$.
+\end{definition}
+\begin{lemma}\label{lem:z4}
+Every symmetric $\beta$ occurs as polarization of $Q(x)=\sum_i\beta_{ii}x_i+2\sum_{i<j}\beta_{ij}x_ix_j$ over $\Z_4$. Its four-point product is $\zeta(x)\overline{\zeta(x+g)}\overline{\zeta(x+v)}\zeta(x+g+v)=(-1)^{\beta(g,v)}$. Stabilizer states with computational support $C$ are exactly these Clifford memories.
+\end{lemma}
+\begin{proof}
+Lift coordinates to $\{0,1\}$. The identity $(x+y)_i=x_i+y_i-2x_iy_i$ gives the diagonal contribution $-2\beta_{ii}x_iy_i\equiv2\beta_{ii}x_iy_i\pmod4$. The quadratic terms give $2\sum_{i<j}\beta_{ij}(x_iy_j+x_jy_i)$. Expanding the defining identity twice yields the stated second difference of $Q$. The standard stabilizer normal form \cite{DD03} gives phases $i^{l(x)}(-1)^{q(x)}$ on a linear support, where $l$ is binary linear and $q$ binary quadratic. Lifting $l$ to $\{0,1\}$, $l+2q$ polarizes to $l\otimes l+B_q$ (constant global phases may be removed). The converse follows from Lemma~\ref{lem:stabilizers}.
+\end{proof}
+\begin{lemma}[Stabilizers of Clifford memories]\label{lem:stabilizers}
+A Pauli $X^aZ^u$ maps a Clifford memory of polarization $\beta$ to a multiple of itself iff $a=c(g)$ and $\lambda_u=\beta(g,\cdot)$. With the fixing phases they form a stabilizer group of size $2^n$. The least weight with translation $g$ is $s(g,\beta(g,\cdot))$, and the kernel of translation consists of $Z^u$ for $u\in D$.
+\end{lemma}
+\begin{proof}
+The cases $a\notin C$ are orthogonal by Lemma~\ref{lem:compression}. Otherwise
+\[T_{g,\lambda}\psi=i^{Q(g)}(-1)^{\lambda(g)}2^{-r/2}\sum_y i^{Q(y)}(-1)^{\beta(g,y)+\lambda(y)}\ket{c(y)}.\]
+This is proportional to $\psi$ precisely when the final character is trivial. There are $2^{n-r}$ representatives for each $g$ because $u\mapsto\lambda_u$ is onto with kernel $D$. With fixing phases these $2^n$ operators form the full stabilizer group. The support and kernel claims now follow from compression.
+\end{proof}
+\begin{proposition}[Stabilizer criterion]\label{prop:stabcrit}
+A stabilizer state with group $\mathcal G$ is determined at order $k$ iff the subgroup $\mathcal G_k$ generated by stabilizers of weight at most $k$ is $\mathcal G$.
+\end{proposition}
+\begin{proof}
+Every such low-weight stabilizer $P$ has expectation one, so positivity forces any compatible density matrix into its $+1$ space. If the subgroup is full, the common space is one-dimensional. Conversely if proper, its normalized projector $2^{-n}\sum_{P\in\mathcal G_k}P$ has rank $2^n/|\mathcal G_k|>1$. By Pauli orthogonality its expectations agree with the target for all weight-at-most-$k$ Paulis: any such stabilizer already belongs to $\mathcal G_k$, and a Pauli not in $\pm\mathcal G$ has zero expectation on both states. This gives a mixed competitor. The sufficiency is also established in \cite{WYWWQG15}.
+\end{proof}
+\begin{theorem}[Exact worst Clifford order]\label{thm:clifford}
+$\KCl(C)=\max(\hD,\QCl)$. The canonical phase fails below $\hD$, a polarization attaining $\QCl$ fails below $\QCl$, and every Clifford memory is determined at their maximum.
+\end{theorem}
+\begin{proof}
+Projection of $\mathcal G$ onto its translation $g$ is a group homomorphism with kernel the pure $Z$ checks $D$.
+
+\emph{Dual lower bound.} For the canonical phase ($\beta=0$), the low-weight stabilizers split into pure $X$ and $Z$ factors each of no greater weight. Their subgroup intersects the kernel in exactly $D_k$; when $k<\hD$ it is proper.
+
+\emph{Quadratic lower bound.} If $(\beta,h)$ attains $\QCl$ and $k<\QCl$, all low-weight stabilizers have $h(g)=0$. Their translation subgroup is proper, so Proposition~\ref{prop:stabcrit} proves the second lower bound.
+
+\emph{Upper bound.} At $k=\max(\hD,\QCl)$ the low-weight $Z$ checks generate the entire kernel. If the translation subgroup were proper, some nonzero $h$ would vanish on it; all translations with $h(g)=1$ would have cost strictly greater than $k$, contradicting the definition of $\QCl$. Thus the subgroup surjects and contains the kernel, so equals $\mathcal G$.
+\end{proof}
+\begin{example}[Small codes]\label{ex:codes}
+For the repetition code $[n,1,n]$ the even-weight dual is generated by weight two, and $s(1,\lambda)=n$ for both characters, giving $\QCl=\heta=n$. Thus $\Ks=\KCl=n$ by Theorem~\ref{thm:sandwich}. For the even-weight $[3,2,2]$, cyclic Hamming $[7,4,3]$ (generator polynomial $1+x+x^3$), its dual simplex code, and $[3,2,2]^{\otimes2}$, enumerating $s$ and symmetric forms gives the values in Table~\ref{tab:codes}; the bounds coincide. Appendix~\ref{app:data} describes the exact enumeration.
+\end{example}
+\section{Every memory: the quotient of the observed code}\label{sec:general}
+\begin{lemma}[Support containment]\label{lem:support}
+A state $k$-equivalent to a phase memory is supported on the span of $\ket z$ for $z\in D_k^\perp$. If $k\ge\hD$ this is the code space.
+\end{lemma}
+\begin{proof}
+Every $Z^u$ for $u\in D$ of weight at most $k$ has expectation one; equality forces the competitor into its $+1$ eigenspace. Intersecting gives exactly the claimed space.
+\end{proof}
+
+\begin{theorem}[Quotient correlation]\label{thm:quotient}
+At $k\geq\max(h_D,\CR(D))$, every density matrix with the same $k$-marginals as $\psi_\zeta$ has the form
+\[
+ \rho_{x,y}=2^{-r}\zeta(x)\overline{\zeta(y)}Z_{[x],[y]},
+\]
+where $[x]\in V/C_k$, $Z\succeq0$ and $Z_{aa}=1$. The additional constraints are precisely
+\[
+ \sum_x(-1)^{\lambda(x)}\zeta(x)\overline{\zeta(x+g)}(Z_{[x],[x+g]}-1)=0
+ \quad(g\notin C_k,\lambda\in V_k(g)).
+\]
+UDA is equivalent to $Z=\mathbf1\mathbf1^*$ being the sole feasible correlation matrix.
+\end{theorem}
+\begin{proof}
+Every low-weight $Z$-check has expectation one on the target, hence also on a competitor. Positivity forces support in the code space when these checks generate $D$.
+
+\emph{Diagonal entries.} All diagonal characters are visible when $k\geq\CR(D)$, so Fourier inversion fixes the diagonal probabilities.
+
+\emph{Within-coset entries.} For each $g$ with $\eta(g)\leq k$, Fourier inversion also fixes every matrix entry along translation $g$. Write $\rho(x,y)=\langle w_x,w_y\rangle$ with the first argument conjugate-linear. Each $w_x$ has squared norm $2^{-r}$. Equality in Cauchy--Schwarz on the fixed entries gives $w_{x+g}=\zeta(x)\overline{\zeta(x+g)}w_x$ for every fully observable $g$. Thus $m_x=2^{r/2}\zeta(x)w_x$ is a unit vector constant on each coset of $C_k$. Its Gram matrix is exactly $Z$.
+
+\emph{Converse.} Every positive semidefinite unit-diagonal matrix satisfying the constraints gives a positive competitor of trace one; the remaining compressed Pauli expectations agree automatically.
+\end{proof}
+
+
+\begin{theorem}[Index-two test, with and without cross intersection]\label{thm:index2}
+Let $k\geq\max(\hD,\cov(D))$ and suppose $H=C_k$ has index two. For each visible cross pair $g\notin H$, $\lambda\in V_k(g)$, put
+\begin{align*}
+ \alpha_{g,\lambda}&=2^{-r}\sum_{x\in H}(-1)^{\lambda(x)}\zeta(x)\overline{\zeta(x+g)},\\
+ b_{g,\lambda}&=\begin{cases}\alpha_{g,\lambda}&\lambda(g)=1,\\ i\alpha_{g,\lambda}&\lambda(g)=0.\end{cases}
+\end{align*}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item The given phase fails UDA if and only if all the $b_{g,\lambda}$ lie in a single real line through zero other than the imaginary axis (including the all-zero case).
+\item A phase \emph{conceals} if every half-coset cross-coherence $\alpha_{g,\lambda}$ vanishes. Such a phase fails UDA, since its dephasing across the two cosets has identical marginals.
+\item Call the code cross-intersecting at order $k$ if $\supp c(g)\cap\supp c(y)\ne\emptyset$ whenever $g,y\notin H$ and $V_k(g)\ne\emptyset$. Such $g$ are called active cross translations. Under this hypothesis $\sum_{g,\lambda}b_{g,\lambda}^2=0$, and failure of UDA for the given phase is equivalent to concealment.
+\item Without cross intersection, some phase fails UDA if and only if some possibly different phase has all cross \emph{full} sums zero, in which case dephasing is a competitor.
+\item A sufficient condition for cross intersection is that every codeword disjoint from the support of an active cross translation belongs to $H$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{(a) The disc criterion.} Write the off-diagonal quotient entry as $z$, $|z|\leq1$, and $w=z-1$. Substituting $x\mapsto x+g$ in the complementary coset gives the constraint $w\alpha+(-1)^{\lambda(g)}\overline{w\alpha}=0$, equivalently $\operatorname{Im}(wb)=0$. If the $b$ span two real directions then $w=0$. If they span $\mathbb R u$ with $|u|=1$, then $w=t\bar u$ for real $t$, and $|1+w|\leq1$ permits a nonzero $t$ exactly when $\operatorname{Re}u\ne0$. If all vanish the entire disc is allowed.
+
+\emph{(b) Concealment.} When all half sums vanish, the constraints hold for every $z$ in the disc, in particular $z=0$. This is the dephasing competitor.
+
+\emph{(c) The Fourier identity.} Put $f_g(x)=\zeta(x)\overline{\zeta(x+g)}$ and $\Phi_g(y)=\sum_{\lambda\in V_k(g)}(-1)^{\lambda(y)}$. For every $j\in\supp c(g)$ the map $\lambda\mapsto\lambda+\ell_j$ permutes $V_k(g)$. If $j$ also lies in $\supp c(y)$, pairing by this permutation gives $\Phi_g(y)=0$. Therefore
+\[
+ \sum_{\lambda\in V_k(g)}b_{g,\lambda}^2
+ =-2^{-2r}\sum_{x,x'\in H} f_g(x) f_g(x')\Phi_g(x+x'+g)=0.
+\]
+The argument uses $x+x'+g\notin H$. Summing over active $g$, a collinear family $b_j=u t_j$ with real $t_j$ must satisfy $u^2\sum_j t_j^2=0$, hence all vanish. This gives the fixed-phase criterion.
+
+\emph{(d) The existential strengthening.} Take any failing phase and nonzero $w=t e^{i\alpha}$ in the feasible disc displacement. Multiplying every amplitude on the second coset by $e^{-i\alpha}$ multiplies $\alpha_{g,\lambda}$ by $e^{i\alpha}$. The full expectation after rotation is therefore zero by the constraint $w\alpha+(-1)^{\lambda(g)}\overline{w\alpha}=0$. All cross full sums vanish, so dephasing the rotated target leaves all visible expectations unchanged. Conversely vanishing full sums makes dephasing a competitor. This last argument is valid even when visible windows mix the two orientations. A rotated phase need not have all its half-coset sums zero.
+
+\emph{(e) The sufficient condition.} A word outside $H$ disjoint from an active cross translation would contradict the assumed containment of all words supported on its complement.
+\end{proof}
+
+
+\begin{theorem}[Sandwich]\label{thm:sandwich}
+For every binary linear code of positive dimension,
+\[\max(\hD,\QCl)\le\Ks(C)\le\max(\hD,\heta).\]
+\end{theorem}
+\begin{proof}
+The lower bound is Theorem~\ref{thm:clifford}. For $k=\max(\hD,\heta)$ the fully observable subgroup is $C_k=V\ne0$, hence $k\ge\eta(0)=\cov(D)$ by Lemma~\ref{lem:covering}. Theorem~\ref{thm:quotient} has a one-point quotient, whose only correlation matrix is $(1)$. This proves the upper bound.
+\end{proof}
+\section{Concealment and its certificates}\label{sec:certificates}
+The fixed-phase criterion and the existential test differ: at index two, full cross expectations may vanish even if the half-coset sums do not. Under cross intersection the two tests coincide. In that regime four-point equations give a concrete certificate.
+\begin{definition}[Forced kernels and pair systems]\label{def:pairs}
+Assume $H=C_k$ has index two as in Theorem~\ref{thm:index2}. A vector $v\in H\setminus\{0\}$ is a forced kernel of $g\notin H$ if $v^\perp\subseteq V_k(g)$. This holds if a window $S$ of size at most $k$ containing $\supp(g)$ has $C(S^c)=\{0,v\}$. Forced kernels cover if every visible character of every cross translation belongs to at least one such $v^\perp$. A pair system $P$ on $V$ is a finite set of pairs $(g,v)$ with $g,v,g+v\ne0$. A phase solves $P$ if
+\begin{equation}\label{eq:fourpoint}
+\zeta(x)\overline{\zeta(x+g)}\overline{\zeta(x+v)}\zeta(x+g+v)=-1\quad(x\in V,\ (g,v)\in P).
+\end{equation}
+\end{definition}
+\begin{lemma}[Forced kernels]\label{lem:forced}
+For a forced kernel $v$ of $g$, all $\alpha_{g,\lambda}$ with $\lambda\in v^\perp$ vanish iff $\zeta$ solves $(g,v)$. Thus a phase with all half-coset cross sums zero solves the system $P_k$ of forced pairs, and if the kernels cover the converse holds.
+\end{lemma}
+\begin{proof}
+Write $f(x)=\zeta(x)\overline{\zeta(x+g)}$. Since $v\in H$, pairing $x$ with $x+v$ in the definition of $\alpha$ gives $2^{-r-1}\sum_{x\in H}(-1)^{\lambda(x)}(f(x)+f(x+v))$. The restrictions to $H$ of $v^\perp$ are exactly all characters of $H/\langle v\rangle$. Fourier inversion shows that these sums vanish iff $f(x)+f(x+v)=0$ on $H$, equivalent to the four-point equation there since $|f|=1$. On the other coset its four-point product is the conjugate of that at $x+g\in H$, so the equation holds everywhere. The coverage condition gives the last assertion.
+\end{proof}
+\begin{theorem}[Certificates]\label{thm:certificates}
+Let $P$ be a pair system on $V=\F^r$.
+\begin{enumerate}[label=(\alph*)]
+\item General phases exist iff no integer relation among the rows $e_x-e_{x+g}-e_{x+v}+e_{x+g+v}$, for $(g,v)\in P$ and $x\in V$, has odd coefficient sum.
+\item If $P$ contains three pairs with $g_i+v_i=w$ independent of $i$ and $v_1+v_2+v_3=0$, it has no solution.
+\item Clifford phases exist iff a symmetric bilinear $\beta$ satisfies $\beta(g,v)=1$ for every pair. Equivalently there is no odd subset $I\subseteq P$ with $\sum_I gv^{\mathsf T}$ alternating (symmetric with zero diagonal). Binary quadratic phases exist iff there is no odd subset with that sum symmetric.
+\item Boolean phases of degree at most $d$ exist iff no odd family of rectangles $x+\{0,g,v,g+v\}$ from $P$ has indicator sum in $\RM(r-d-1,r)$ over $\F$. Use the convention that negative-order Reed--Muller codes are zero.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Write $\zeta=\exp(2\pi i\vartheta)$, with $\vartheta\in(\R/\Z)^V$. The four-point equations are $M\vartheta=\tfrac12\one$ on a torus, where $M$ has the displayed integer rows. Its image is a closed subgroup. By Pontryagin duality (equivalently Smith normal form), the right side belongs to it iff every annihilating integer character $y$, that is $M^{\mathsf T}y=0$, pairs to zero with the right side in $\R/\Z$. This is precisely even coefficient sum.
+
+(b) Denote the four-point product by $\Pi_{g,v}(x)$. Since $v_3+g_2=g_1$, $v_3+v_2=v_1$ and $v_3+w=g_3$, we obtain
+\begin{align*}
+&\Pi_{g_2,v_2}(v_3)\,\Pi_{g_3,v_3}(0)\,\overline{\Pi_{g_1,v_1}(0)}\\
+&=(\zeta(v_3)\overline{\zeta(g_1)}\overline{\zeta(v_1)}\zeta(g_3))\\
+&\quad\cdot(\zeta(0)\overline{\zeta(g_3)}\overline{\zeta(v_3)}\zeta(w))\\
+&\quad\cdot(\overline{\zeta(0)}\zeta(g_1)\zeta(v_1)\overline{\zeta(w)})=1.
+\end{align*}
+A solution would make this product $-1$.
+
+(c) Lemma~\ref{lem:z4} identifies the Clifford equations with $\beta(g,v)=1$ over $\F$ and realizes every symmetric form. Binary linear inconsistency is an odd dependency among the left-hand functionals. For a subset $I$, their sum is $\beta\mapsto\sum_{a,b}\beta_{ab}A_{ab}$ where $A=\sum_I gv^{\mathsf T}$. It vanishes on all symmetric forms iff $A$ has zero diagonal and symmetric off-diagonal entries. For Boolean quadratics the polarizations are exactly alternating forms; vanishing on these forms requires precisely symmetry of $A$.
+
+(d) For $\zeta=(-1)^f$, each equation is $\sum_{z\in x+\{0,g,v,g+v\}}f(z)=1$. Degree-$d$ polynomials are precisely $\RM(d,r)$. A system of such linear functionals is inconsistent iff an odd sum vanishes on this space. Reed--Muller duality $\RM(d,r)^\perp=\RM(r-d-1,r)$ \cite[Ch.~13]{MS77} proves the characterization.
+\end{proof}
+An integer obstruction reduces modulo two to an odd family whose indicator sum is zero; it obstructs every Boolean degree. An alternating-matrix certificate excludes all Clifford phases, including real quadratic phases. The three-rectangle certificate uses coefficients $1,1,-1$.
+\begin{corollary}[Deciding cross-intersecting index two]\label{cor:decide}
+In the cross-intersecting setting of Theorem~\ref{thm:index2}, if the forced system has no solution then $\Ks(C)\le k$. If the kernels cover and it has a solution then $\Ks(C)\ge k+1$. A Hermite normal form computation decides the pair system: form the lattice generated by $(e_x-e_{x+g}-e_{x+v}+e_{x+g+v},1)$; a solution exists iff its intersection with $\{0\}\times\Z$ lies in $\{0\}\times2\Z$.
+\end{corollary}
+\begin{proof}
+The cross-intersecting fixed-phase criterion equates failure with vanishing half sums. Lemma~\ref{lem:forced} transfers this to the pair system, and Theorem~\ref{thm:certificates}(a) gives the lattice test. The intersection records exactly the coefficient sums of all integer row relations.
+\end{proof}
+\begin{remark}[Four-term cancellation]
+When an isolated cross-coset window has shortening dimension two and its shortened kernel lies in $H$, the Fourier constraint on each four-point fiber is a sum of four unit complex numbers. Such a sum vanishes iff the summands split into two antipodal pairs: if $z_1+z_2=0$ this is immediate; otherwise the unordered pair of unit vectors with prescribed nonzero sum is unique, as seen by intersecting the two unit circles, so $\{z_3,z_4\}=\{-z_1,-z_2\}$. Enumerate the three possible pairings for each fiber and impose the associated integer phase-difference equations. The same torus parity criterion then decides each pairing system. If all visible cross windows have kernels in $H$ of dimension at most two, the finite enumeration decides existence of a concealing phase (the index-two quotient hypotheses still apply). For dimension zero a visible nonzero individual entry cannot conceal. This does not reduce the phases to Clifford form.
+\end{remark}
+\section{The covering-radius bound is not the answer}\label{sec:gaps}
+\begin{theorem}[Strict gap at length nine]\label{thm:nine}
+The code $\Cn_9$ generated by
+\[001100101,\quad010101110,\quad100011101,\quad000100001,\quad101101001\]
+is a $[9,5,2]$ code with $\hD=4$, $\heta=6$ and $\Ks=\KCl=\QCl=5$.
+\end{theorem}
+\begin{proof}
+The finite visibility calculations give $C_5=H=\ker x_2$, $C_6=V$, $\cov(D)\le5$, and $\hD=4$; all cross words intersect. The cross translations of weight five
+\[g_1=011001011,\quad g_2=011101010,\quad g_3=011011010\]
+have complementary shortened spaces $\{0,v_i\}$ with
+\[v_1=000110000,\quad v_2=000010001,\quad v_3=000100001\]
+in $H$. Here the translations are $R_1+R_2$, $R_1+R_2+R_4$, $R_2+R_3+R_5$ respectively. Each $v_i$ is forced by its support window. The common sum $g_i+v_i=011111011$ and $v_1+v_2+v_3=0$ give the three-rectangle obstruction, proving $\Ks\le5$. The polarization of $q=x_1x_2$ and $h=x_2$ satisfy $s(g,B_q(g,\cdot))\ge5$ whenever $h(g)=1$, as checked by the finite cost table. Theorem~\ref{thm:clifford} gives the matching bound. In particular the phases $(-1)^q$ and $(-1)^{q+x_2}$ agree at order four: by Lemma~\ref{lem:stabilizers} their differing nonzero expectations require a cross translation of cost at least five.
+\end{proof}
+\begin{lemma}[Suspension]\label{lem:suspension}
+Let $C'=C\oplus\F$ with a new free coordinate $y$, and use primes for its invariants.
+\begin{enumerate}[label=(\alph*)]
+\item $D'=D\times\{0\}$, $\hD'=\hD$, $\cov(D')=\cov(D)+1$.
+\item $s'((g,b),(\lambda,\mu))=s(g,\lambda)+[b\ne0\text{ or }\mu\ne0]$.
+\item $\eta'(g,b)=\eta(g)+1$. For $k\ge\cov(D)$, $C'_{k+1}=C_k\times\F$, and $\heta'=\heta+1$.
+\item If $k\ge\max(\hD,\cov(D))$, $C_k$ has index two, and $\Ks(C)\le k$, then $\Ks(C')\le k+1$.
+\item If $\beta$ and $\beta^+=\beta+h\otimes h$ both have $s(g,\beta(g,\cdot))>k$ (respectively with $\beta^+$) on $h(g)=1$, define $\widehat h(g,b)=h(g)$ and
+\[\widehat\beta((g,b),(x,y))=\beta(g,x)+b h(x)+y h(g).\]
+Both $\widehat\beta$ and $\widehat\beta+\widehat h\otimes\widehat h$ satisfy the corresponding inequality with $k+1$, so $\QCl(C')\ge k+2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The new coordinate label is independent of all old labels, so the dual appends a zero and its covering radius gains one. (b) The new coordinate must occur in the physical support exactly when its translation or character component is nonzero. (c) Maximizing over characters adds one; the new free generator is available at order $k+1$ iff $k\ge\eta(0)$, and all old generators then have the shifted cost. Below that diagonal threshold no nonzero generator is available. This also proves the assertion for $\heta'$.
+
+(d) The new quotient is $V'/ (H\times\F)$ of index two. For a phase $\zeta'$ let $\zeta^{(y)}$ be its two slices. For every old cross pair $(g,\lambda)$ visible at order $k$, both $((g,0),(\lambda,0))$ and $((g,0),(\lambda,1))$ are visible at order $k+1$, and their half-coset sums are $\tfrac12(\alpha^{(0)}_{g,\lambda}+(-1)^\mu\alpha^{(1)}_{g,\lambda})$. The factors used to form $b$ from $\alpha$ are unchanged since $(\lambda,\mu)(g,0)=\lambda(g)$. If the new phase failed, all its $b$ would lie on one real line other than the imaginary axis; so would the sums giving the $b$ of slice zero. The index-two criterion would force that slice to fail at order $k$, a contradiction.
+
+(e) For $h(g)=1$, the new character is $(\beta(g,\cdot)+b h,1)$ and its cost is $s(g,\beta(g,\cdot)+b h)+1$. The old character is either that of $\beta$ or that of $\beta^+$, both of cost greater than $k$. Replacing $\beta$ by $\beta^+$ exchanges the two cases and gives the same bound.
+\end{proof}
+\begin{theorem}[Infinite family of strict gaps]\label{thm:family}
+Let $E$ be the $[6,4,2]$ code with rows
+\[000011,\quad000101,\quad011000,\quad101001.\]
+Set $\Cn_t=E\oplus\F^t$ for $t\ge1$. Then
+\[\begin{gathered}\hD(\Cn_t)=4,\qquad\heta(\Cn_t)=t+4,\\\Ks(\Cn_t)=\KCl(\Cn_t)=\QCl(\Cn_t)=t+3.\end{gathered}\]
+\end{theorem}
+\begin{proof}
+At $t=1$, finite enumeration gives $\hD=4$, $C_4=\ker x_4$, $\heta=5$, and cross intersection. With the free coordinate last the forced pairs are
+\begin{align*}
+(R_4,R_1+R_2)&=(1010010,0001100),\\
+(R_1+R_4,R_2)&=(1010100,0001010),\\
+(R_2+R_4,R_1)&=(1011000,0000110).
+\end{align*}
+The witnessing windows are respectively $\{1,3,6,7\}$, $\{1,3,5,7\}$, $\{1,3,4,7\}$; their complementary shortened spaces are the indicated lines. Each sum is $1011110$, and the second entries sum to zero. Thus the three-rectangle obstruction proves $\Ks\le4$. For $q=x_1(x_3+x_5)$ its polarization $\beta$ and $\beta^+=\beta+x_1\otimes x_1$ both have visibility cost at least four whenever $x_1(g)=1$, by the finite cost calculation. Lemma~\ref{lem:suspension}(a),(c),(d),(e) now gives the upper and lower bounds inductively, and the sandwich makes them equal. Cross intersection and the forced pairs also persist by augmenting every witnessing window with all added free coordinates.
+\end{proof}
+The covering-radius upper bound overshoots by one, while the excess of the worst coherence order over the dual generation threshold grows as $t-1$. Compatibility of partially visible translations, rather than complete visibility of each, is the operative constraint.
+
+\section{Magic hides}\label{sec:magic}
+\begin{theorem}[Non-Clifford separation]\label{thm:magic}
+Let $\Cn_{22}\subset\F^{22}$ be generated by
+\[
+\begin{array}{ll}
+R_1=0000000001110110001001,&R_5=0110000000001111100111,\\
+R_2=0011100001101110100011,&R_6=0001110000000000011111,\\
+R_3=1000010000111101101011,&R_7=0000001111111111111111,\\
+R_4=0110000000010011111111.&
+\end{array}
+\]
+It is a $[22,7,5]$ code with $\hD=4$, $\heta=10$, $\KCl=\QCl=9$, and $\Ks=10$. The memory $\psi_{(-1)^f}$ for
+\begin{align*}
+f={}&x_2x_6(x_4+x_7)+x_2(x_1+x_4)(x_1+x_5)\\
+&+x_3x_6(x_1+x_5+x_6)+x_1x_7+x_3x_6+x_6x_7
+\end{align*}
+is $9$-equivalent to its dephasing across $H=\ker x_7$. Thus $\mu(\Cn_{22})=1$.
+\end{theorem}
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{All cross translations of weight at most nine and their forced kernels in $\Cn_{22}$. Row indices specify logical masks.}\label{tab:pairs}
+\begin{tabular}{clclc}\toprule
+$i$&Rows of $g_i$&$g_i$&Rows of $v_i$&$v_i$\\\midrule
+1&$1,7$&\texttt{0000001110001001110110}&$1$&\texttt{0000000001110110001001}\\
+2&$3,7$&\texttt{1000011111000010010100}&$1,2$&\texttt{0011100000011000101010}\\
+3&$4,7$&\texttt{0110001111101100000000}&$6$&\texttt{0001110000000000011111}\\
+4&$1,5,7$&\texttt{0110001110000110010001}&$3,4,5,6$&\texttt{1001100000100001101100}\\
+5&$1,3,4,5,7$&\texttt{1000011110101000000101}&$1,2,4,5$&\texttt{0011100000000100110010}\\
+6&$2,6,7$&\texttt{0010011110010001000011}&$2,3,4,6$&\texttt{1100000001000000101000}\\
+7&$2,3,4,5,6,7$&\texttt{1010001110110000110000}&$1,2,4,6$&\texttt{0100010000001011001010}\\\bottomrule\end{tabular}
+\end{table}
+\begin{proof}
+\emph{Step 1: visible structure.} The weight distribution, listing nonzero weights with multiplicities as exponents, is $5^2 6^1 7^5 8^{12} 9^{16} 10^{17} 11^{23} 12^{19} 13^7 14^{10} 15^8 16^4 17^3$. Dual generation ranks at orders three and four are nine and fifteen; hence $\hD=4$. The subcodes $C_k$ have $1,1,4,16,64,64,128$ elements at $k=4,\ldots,10$. In particular $C_8=C_9=H$, $\heta=10$, and $\cov(D)\le8$. These are finite binary calculations detailed in Appendix~\ref{app:data}. Table~\ref{tab:pairs} lists exactly the cross words of weight at most nine, all of weight nine. Each has complementary shortened code $\{0,v_i\}$ with $v_i\in H$. Every Pauli with its translation and weight at most nine must be supported precisely on its support. Thus $V_9(g_i)=v_i^\perp$, no other cross words are active, and forced kernels cover. Cross intersection follows because every word disjoint from such a $g_i$ lies in $H$. By Lemma~\ref{lem:forced} and Theorem~\ref{thm:index2}, failure of UDA at order nine is precisely solution of these seven four-point equations.
+
+\emph{Step 2: Clifford determination.} In message coordinates,
+\[
+A=\sum_{i=1}^7g_iv_i^{\mathsf T}=\begin{pmatrix}
+0&1&1&0&0&1&0\\1&0&1&0&0&0&0\\1&1&0&0&1&1&0\\0&0&0&0&1&0&0\\0&0&1&1&0&0&0\\1&0&1&0&0&0&0\\0&0&0&0&0&0&0
+\end{pmatrix}.
+\]
+It is alternating. Because the number of pairs is odd, Theorem~\ref{thm:certificates}(c) excludes a symmetric form $\beta$ taking value one on all pairs. Some $\beta(g_i,v_i)=0$, so $s(g_i,\beta(g_i,\cdot))\le9$. This bounds the inner minimum in $\QCl$ for $h=x_7$. If $h\ne x_7$ then $h$ is nonzero on $H=C_9$, so a generator of that subspace with $\eta(g)\le9$ has $h(g)=1$ and $s(g,\beta(g,\cdot))\le9$. Thus $\QCl\le9$. The choice $\beta=0,h=x_7$ attains nine because every cross word weighs at least nine. By Theorem~\ref{thm:clifford}, $\KCl=9$.
+
+\emph{Step 3: cubic concealment.} Direct binary evaluation gives $f(x)+f(x+g_i)+f(x+v_i)+f(x+g_i+v_i)=1$ for each of the seven pairs and all 128 messages. Hence $(-1)^f$ solves the pair system and dephasing gives a distinct competitor. Independently, the visible full cross Pauli expectations vanish: each sum over $x$ cancels in pairs $x,x+v_i$. Every other observable is unchanged under the dephasing. There are $7\cdot2^9=3584$ physical Pauli labels of weight at most nine with cross translation (ignoring scalar phases), and this argument covers all of them. So $\Ks\ge10$; the sandwich gives $\Ks\le10$.
+\end{proof}
+\begin{remark}[What an order-eight reader sees]\label{rem:disc}
+No cross word has weight at most eight. The fully observable subgroup is $H$, so every memory at order eight has precisely the quotient disc of competitors $Z=\bigl(\begin{smallmatrix}1&z\\\bar z&1\end{smallmatrix}\bigr)$ with $|z|\le1$. Clifford memories surrender that last coherence at nine, whereas the cubic memory retains the whole disc until ten.
+\end{remark}
+\subsection{How much magic}
+Prepare $\ket+^{\otimes7}$, apply a CCZ for each of the three displayed products of linear forms after loading those forms by CNOTs, undo the CNOTs, apply the remaining CZ terms, then encode with Clifford gates. The three cubic products have independent factors, so this preparation uses three CCZ gates.
+\begin{definition}[Phase-polynomial preparation]\label{def:ccz}
+A phase-polynomial memory of CCZ-count at most $m$ has phase $\theta i^Q(-1)^{f_3}$, where $Q$ is $\Z_4$-quadratic and $f_3=\sum_{j=1}^m a_jb_jc_j$ for linear forms $a_j,b_j,c_j\in V^*$. This is the diagonal Clifford and CNOT-conjugated CCZ model followed by the encoder.
+\end{definition}
+\begin{theorem}[Three gates]\label{thm:threegates}
+Every phase-polynomial memory on $\Cn_{22}$ with at most two CCZ terms is determined at order nine, while the phase of Theorem~\ref{thm:magic} needs three terms to conceal. The cubic classes modulo degree two admitting concealment form an affine space of 64 elements, none expressible with fewer than three products of linear forms.
+\end{theorem}
+\begin{proof}
+By Step 1 of Theorem~\ref{thm:magic}, concealment requires solving the seven pairs. The four-point product of a phase-polynomial memory is $(-1)^{\beta(g_i,v_i)+\Delta_i f_3(x)}$, where $\Delta_i=\Delta_{g_i}\Delta_{v_i}$. Each $\Delta_i f_3$ has degree at most one. Thus it must have zero linear part and constant $\kappa_i=1+\beta(g_i,v_i)$. The seven symmetric-form functionals have rank six by exact elimination and their only nonzero dependency is their sum. Consequently the constants admit a choice of $\beta$ exactly when $\sum_i\kappa_i=1$. Define the linear signature $\sigma(f_3)$ consisting of the seven derivative linear parts and the parity of their constants. Quadratic and lower-degree terms have zero signature because the derivatives are constant and the sum evaluates their polar form on the alternating matrix $A$. It is therefore well-defined on the 35-dimensional space of cubic classes. Concealment is exactly the signature with zero linear parts and final bit one.
+
+For a single product $abc$ with independent factors, the linear part of its derivative along $(g,v)$ is
+\begin{align*}
+&(a(g)b(v)+a(v)b(g))c\\
+&\quad +(a(g)c(v)+a(v)c(g))b+(b(g)c(v)+b(v)c(g))a.
+\end{align*}
+If zero, the two triples of evaluations are dependent in $\F^3$, hence equal or one is zero. In either case the constant $abc(g+v)+abc(g)+abc(v)$ is zero. A single product cannot have the target signature. Dependent factors contribute only terms of degree at most two.
+
+Each nonzero decomposable cubic class is indexed by a three-dimensional subspace of $V^*$: changing a basis multiplies its top exterior product by its determinant, one over $\F$. There are $\prod_{i=0}^2(2^7-2^i)/(2^3-2^i)=11{,}811$ such subspaces. Enumerate their reduced row-echelon bases, compute the signature of each product, and form a set of signatures. There are 10,969 distinct values; none equals the target and none has its translate by the target in this set. Thus no sum of two products has the desired signature. The signature map has rank 29, so its target preimage is an affine space of dimension $35-29=6$. The displayed $f$ is a preimage with three terms. Appendix~\ref{app:data} specifies the finite certificate calculation.
+\end{proof}
+The Boolean phase states are encoded hypergraph states \cite{RHBM13}; CCZ belongs to the third level of the Clifford hierarchy \cite{GC99}. The exact count is for the stated phase-polynomial model, not for unrestricted non-Clifford circuits with interspersed Hadamards or $T$ gates.
+\section{The phase hierarchy: evidence and conjectures}\label{sec:hierarchy}
+\subsection{An exact sweep}
+In the code experiment, $n$ was uniform in $\{5,\ldots,10\}$, $r$ uniform in $\{3,\ldots,\min(5,n-2)\}$, with each generator row drawn uniformly from the nonzero $n$-bit vectors. Rank-deficient matrices were rejected (Python random seed 5, 2500 draws). For the 2290 accepted codes, $\hD$ and $\heta$ were computed exactly, and $\QCl$ was evaluated where necessary to decide the sandwich. On 386 codes the upper bound is $\hD$; on another 1797, $\KCl$ equals the general upper bound. Thus the bounds coincide for 2183 codes. For the remaining 107, descend from $k=\max(\hD,\heta)-1$ and apply Corollary~\ref{cor:decide} at cross-intersecting index-two stages. This gave exact decisions on 104 of the 107: all satisfied $\Ks=\KCl<\max(\hD,\heta)$. Three remained undecided by that test. Appendix~\ref{app:data} specifies the sampler and records all three unresolved instances. The exact replay reproduces these six counts; the construction in Theorem~\ref{thm:magic} shows why the agreement on the decided random instances cannot be a universal theorem.
+\subsection{Pair systems}
+In the recorded exploratory experiment, for random pair systems of 3, 5, 7, 9 or 11 pairs on $\F^5$, 2923 of 3000 sampled systems admitted complex phases, 2453 admitted Boolean phases, and every Boolean-solvable sample admitted degree at most three. Thus 470 had complex but no Boolean solution. On $\F^6$, of 1500 sampled systems 1498 admitted complex phases and 1473 admitted Boolean phases; all the latter admitted degree at most three. These counts use seeds 1 and 2 respectively. The bounded-degree and torus tests are those of Theorem~\ref{thm:certificates}.
+\begin{conjecture}[Cubic sufficiency]\label{conj:cubic}
+If a pair system admits a Boolean phase solution, it admits one of degree at most three. Equivalently, if no odd family of its affine rectangles has indicator sum zero, then no odd family has indicator sum in $\RM(r-4,r)$.
+\end{conjecture}
+In a separate experiment (seed 7), 300 systems on $\F^6$ were grown by adding random pairs until Clifford solutions ceased to exist. The first system without a Clifford solution in each trial had no complex phase solution either. The seven-pair example was found instead by searching for a code that realizes a prescribed non-Clifford pair system. The preceding experimental results are evidence for a search strategy, not proofs of the conjecture.
+\begin{question}\label{q:level3}
+Does every pair system with a complex phase solution admit a phase $\exp(i\pi P/4)$ with $P$ a $\Z_8$-polynomial of degree-one, two and three monomials with coefficients divisible by 1, 2 and 4 respectively? What is the least length of a binary linear code of positive magic price? Is that price bounded for the full unrestricted equal-amplitude phase class?
+\end{question}
+
+\parthead{Part III. Applications and transport of distinctions}
+\section{The application decides which price is paid}\label{sec:application}
+\subsection{Classical tasks}
+For $\tau:X\to Y$, a protocol serves the task if equality of transcripts implies equality of task values. Define $\Fix_\tau,\Cont_\tau,\Adap_\tau$ as the corresponding least exact lengths and, when $Y$ is metric, define errors by replacing $x$ in the loss with $\tau(x)$.
+\begin{theorem}[Smooth task retrieval]\label{thm:taskcollapse}
+For the full continuous readout class,
+\[\Cont_\tau(X)=\Fix_\tau(X)=\min\{m:\exists\Phi\in C(X,\R^m),\ \tau\text{ constant on every fiber of }\Phi\}.\]
+The least smooth and fixed worst-case task errors agree at every budget.
+\end{theorem}
+\begin{proof}By Lemma~\ref{lem:totalmap}, the coordinates of the smooth transcript are fixed legal readings that preserve every task fiber and every decoder error. Fixed protocols are smooth. The exact characterization is precisely the fiber condition.\end{proof}
+On $B^m$ exact recovery costs $m$ in all classes, but recovery to any fixed error below one costs $m$ for smooth readers and only $\Theta(\log m)$ for branching readers (Corollary~\ref{cor:ball}). Thus the refinement from approximate to exact retrieval is free in one class but costs $m-\Theta(\log m)$ in the other.
+\subsection{The quantum application ladder}
+\begin{theorem}[Application ladder]\label{thm:ladder}
+For any phase memory on $C$:
+\begin{enumerate}[label=(\alph*)]
+\item Every compatible state at order $k$ is supported on the span of $\ket z$ with $z\in D_k^\perp$. At $k\ge\hD$ this forces containment in the code space. For every $k<\hD$, the canonical phase admits a competitor not supported there.
+\item If $k\ge\max(\hD,\cov(D))$, every compatible state agrees with the target on each diagonal block indexed by a coset of $C_k$; every observable commuting with the coset projectors therefore has the same expectation.
+\item Full determination is equivalent to uniqueness of the all-ones quotient correlation matrix. The pinched state on cosets of any $C_j$ is determined at order at most $\max(\hD,\cov(D),j)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part (a)'s upper statement is Lemma~\ref{lem:support}. For the lower bound, $C'=D_k^\perp$ strictly contains $C$. Average the canonical coherent coset states $\ket{a+C}=|C|^{-1/2}\sum_{c\in C}\ket{a+c}$ uniformly over cosets of $C$ in $C'$. Any Pauli with translation outside $C$ has zero expectation for both target and mixture. With translation in $C$, the expectation on a coset is $(-1)^{u\cdot a}[u\in D]$ and averaging gives $[u\in D_k]$, whereas the canonical target gives $[u\in D]$. The only possible differences have $u\in D\setminus D_k$ and weight greater than $k$. The mixture has support extending outside the original code. For (b), $Z([x],[y])=1$ whenever $[x]=[y]$ in Theorem~\ref{thm:quotient}, giving precisely the target's block matrices. For (c), the quotient theorem gives the equivalence; if $j\le k$, the inclusion $C_j\subseteq C_k$ implies that each smaller diagonal block is also determined.
+\end{proof}
+For $\Cn_{22}$, support containment is guaranteed at order four, within-coset coherence at order eight, and inter-coset coherence at nine for stabilizer memories or ten in the worst general phase case. Knowing the support constraint at order four alone need not fix all diagonal probabilities. The next family exhibits an exponentially large distinction between containment and full determination.
+\begin{proposition}[Reed--Muller codes]\label{prop:rm}
+For $\RM(1,m)$, $m\ge3$, index coordinates by $p\in\F^m$ and encode $x=(a,b)$ as $p\mapsto a\cdot p+b$. Then
+\begin{enumerate}[label=(\alph*)]
+\item $\hD=4$, $\heta=2^{m-1}+1$ and $C_k=0$ for $k\le2^{m-1}$.
+\item $\Ks=\KCl=\QCl=2^{m-1}+1$. The quadratic phase $(-1)^{x_1x_{m+1}}$ and its linear twist by $x_1$ have identical marginals through order $2^{m-1}$.
+\item The worst-phase support-containment order is four; the canonical phase order is $2^{m-1}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The dual $\RM(m-2,m)$ is generated by its weight-four words, the indicators of affine two-flats \cite[Ch.~13]{MS77}. A minimum nonzero word $g=(a,b)$ with $a\ne0$ has support an affine hyperplane. Its complementary shortening is the line spanned by $g+\one$ (where $\one$ encodes the constant function one), since an affine function vanishing on a hyperplane is zero or its defining function. Equivalently the punctured dual on the complement is the even-weight code, of covering radius one. Thus $\eta(g)=2^{m-1}+1$; for the all-ones word it is $2^m$. The minimum words span the code, proving (a). For the quadratic $q=x_1x_{m+1}$ and $h=x_1$, the polarization obeys $\beta(g,g+\one)=g_1=1$ on $h(g)=1$. The character $\beta(g,\cdot)$ is then outside the span of the labels on the support of $g$, whose annihilator is $\langle g+\one\rangle$. So $s(g,\beta(g,\cdot))\ge2^{m-1}+1$. The exact Clifford invariant and sandwich give (b); the two phases differ only on stabilizer expectations with $h(g)=1$. For (c) apply the ladder; the canonical pure $X$ stabilizers of minimum weight generate the translation group and weight-four pure $Z$ stabilizers generate the dual. Below the minimum translation weight the low-weight stabilizers cannot generate that group, giving the canonical lower bound.
+\end{proof}
+The two phase witnesses in (b) are orthogonal by character orthogonality. The extra coordinate is a worst-phase penalty, not a penalty for every phase. The tensor-code separation in \cite{W-GBC} likewise distinguishes local geometric relations from full coherent information.
+
+\section{Algebraic extraction and generation}
+\label{sec:generation}
+Use the code and visibility notation of Section~\ref{sec:codes}. We distinguish the uniform source law from an arbitrary phase memory with that support. A paid coordinate read gives one evaluation of $\ell_j$. For a character $\lambda\in V^*$ its exact noiseless read cost is the minimum number of legal labels summing to $\lambda$. Indeed, on a deterministic path the posterior is an affine fiber of the queried labels. If $\lambda$ is outside their span it takes both values on that fiber. The upper bound reads a minimum representation. This also gives the worst-case lower for zero-error randomized readers on the finite domain.
+
+This number is precisely $s(0,\lambda)$ of Lemma~\ref{lem:compression}. The maximum over characters is the covering radius of the dual code, since representing $\lambda$ is a coset-leader problem. These are the existing rank-ball extraction identities, with a precise query interpretation.
+
+Under the uniform source, if a transcript fixes the secret on a span $W\subseteq V^*$, the posterior is uniform on its affine annihilator fiber. For a real task $f=\sum_\lambda b_\lambda(-1)^{\lambda(x)}$, querying $a\notin W$ reduces posterior variance in conditional expectation by exactly
+\[
+ \left|\sum_{w\in W} b_{a+w}(-1)^{w(x)}\right|^2.
+\]
+The known signs come from paid history. This is the signed-coset gain law of \cite{W-AoK}; the summand is the newly exposed conditional Fourier coefficient and the new sign is fair. Under a fixed span $W$, explained variance is $\sum_{\lambda\in W\setminus\{0\}}|b_\lambda|^2$. Thus source rank alone does not compute a task's extraction cost. Additive-fiber multiplicity and nullity projection bound scalar-estimation cost from a different statistic: the independent short supports representing each frequency. These quantitative bounds are not lower bounds on actual optimal depth \cite{W-Fiber,W-Tensor,W-Staged}.
+
+For a finite coordinate source $X=(X_1,\ldots,X_n)$, write $\CW(X)=\inf_U I(X;U)$, where the infimum is over exact mixtures in which the coordinates are conditionally independent given $U$. Entropy is in bits unless otherwise stated.
+\begin{proposition}[Generation on a uniform linear support]
+If $C$ has no word of weight one, its uniform coordinate law has multivariate Wyner common information $r$ bits. The noiseless classical exact reconstruction depth is $r$ for that law. More generally the maximal success probability of any reader of depth $q$ guessing the entire codeword is $2^{\min(q,r)-r}$.
+\end{proposition}
+\begin{proof}
+A product distribution supported inside $C$ cannot have two distinct words in its support: a nonsingleton rectangle contains a weight-one difference. In every exact conditional-product mixture, almost every component must therefore be a point mass, implying the generator reveals the source. Taking the source itself attains $H(C)=r$. For coordinate recovery a feasible leaf of rank $j\leq\min(q,r)$ has $2^{r-j}$ equiprobable states. A basis of legal labels attains the best possible leaf size at each budget.
+\end{proof}
+This identity differs from the cost of a particular task. For example a specified nonconstant coordinate costs one read irrespective of $r$. The transport theorem below will give an explicit nontrivial way to vary those costs at different rates while keeping the outer task fixed.
+
+
+\section{The exact observation-transport theorem}\label{sec:transport}
+We now specify one encoding which permits a genuine joint law. Let the seven coordinates be indexed by the nonzero vectors $p\in\F^3$ and put
+\[
+ B=\{(a\cdot p)_{p\ne0}:a\in\F^3\},\qquad F=B^\perp=B\oplus\langle\mathbf1\rangle.
+\]
+The simplex subspace $B$ has dimension three, all nonzero words have weight four, and $B\subseteq B^\perp$. The latter follows since two independent nonzero forms are simultaneously one on two points; self-pairing has even weight. The all-ones vector belongs to $B^\perp\setminus B$. Consequently $F$ has dimension four, and $F\setminus B$ consists of the complements of simplex words, of weights three and seven.
+
+Encode a classical bit $b$ as a uniformly random $u+b\mathbf1$ for $u\in B$. Encode a qubit by the isometry
+\[
+ J|b\rangle=2^{-3/2}\sum_{u\in B}|u+b\mathbf1\rangle.
+\]
+The image is the seven-qubit Steane CSS code. Its six commuting check generators can be taken as $X^u,Z^u$ for a basis of $B$, with weight four. All logical Pauli types have representatives of weight three supported on the same triple: choose any $a\in F\setminus B$ of weight three and use $X^a,Z^a$ and their product with its Hermitian phase. They anticommute because $a$ has odd weight. The statements are basis independent.
+\begin{lemma}[Shared access structure]\label{lem:access}
+For a set $S$ of physical coordinates, call $S$ authorized if it contains the support of some $a\in F\setminus B$. Then:
+\begin{enumerate}
+\item The classical observations of $S$ determine the bit if authorized, and have identical conditional laws for the two bits otherwise.
+\item The quantum reduced channel $\mathcal N_S:\rho\mapsto\Tr_{S^c}J\rho J^*$ has a channel left inverse if authorized, and is a constant-state channel otherwise (also on inputs entangled with any reference).
+\end{enumerate}
+The minimum authorized size is three.
+\end{lemma}
+\begin{proof}
+The classical law is uniform on the projected affine coset $B|_S+b\mathbf1|_S$. Its two possible supports either coincide or are disjoint. They are disjoint exactly when a linear functional supported in $S$ annihilates $B$ but not $\mathbf1$, namely an odd word of $F$. The same parity recovers $b$.
+
+For the quantum claim, a Pauli $X^a Z^b$ compresses to zero on the code unless $a,b\in F$. This follows by anticommutation with a check; otherwise the compressed Pauli is the logical type specified by the two cosets in $F/B$. If $S$ is unauthorized, any such $a,b$ supported in $S$ belong to $B$, so every compressed Pauli is scalar or zero. Pauli expansion implies a constant-state channel; the assertion with a reference follows by linearity on a matrix basis. If authorized, the operators $X^a,Z^a$ supported in $S$ are anticommuting Hermitian involutions which preserve the code and compress to logical $X,Z$. There is a unitary identification of the subsystem $S$ with a logical qubit tensor a multiplicity space under which these involutions are $X\otimes I$ and $Z\otimes I$: diagonalize $Z^a$ and pair its two eigenspaces by $X^a$. Discarding the multiplicity space recovers the logical density matrix, since the three logical Pauli expectations agree. This is a channel left inverse. The minimum size is three by the weight distribution of $F\setminus B$.
+\end{proof}
+The lemma is the substantive structural input. It uses perfect, not ramp, access. Different CSS codes need not have this property; a general code can reveal only a proper subset of logical Pauli directions. The following statement holds more generally for any bit/qubit encoding with the two all-or-nothing properties in Lemma~\ref{lem:access} and common minimum authorized cardinality $d$.
+
+\begin{theorem}[Classical and quantum resource transport]\label{thm:transport}
+Apply the encoding independently to $n$ outer coordinates. Let $L\geq0$ be the number of recursive levels and $d_L=d^L$ (for the above code, $d=3$). The classical encoding randomness is independent between all blocks conditional on their input bits; the quantum encoding is the tensor product isometry $J_L$ on the outer register. Then:
+\begin{enumerate}
+\item For every outer source law, task, loss and integer budget $q$, the encoded and outer optimal classical risk profiles satisfy
+\begin{equation}\label{eq:class-risk}
+ R_{\rm encoded}(q)=R_{\rm outer}(\lfloor q/d_L\rfloor).
+\end{equation}
+This holds for randomized adaptive readers and, separately, randomized fixed readers, with a worst-case cap on the number of paid coordinate reads. It holds for averaged risk or worst-case over the outer input of the risk averaged over the share randomness and policy seed.
+\item For every pair of outer density matrices,
+\begin{equation}\label{eq:quant-dist}
+ d_k(J_L\rho J_L^*,J_L\sigma J_L^*)=d_{\lfloor k/d_L\rfloor}(\rho,\sigma),
+\end{equation}
+where orders beyond $n$ are capped at $n$ on the right. This equality is in trace distance, not just in the zero-distance equivalence relation.
+\item Suppose the encoded subspace can be forced by checks of weight at most $b_L$, in the sense that equality of their expectations to those of an encoded state forces the competitor to lie in that subspace. Then, for $k\geq b_L$,
+\begin{equation}\label{eq:fiber}
+ \mathcal F_k(J_L\rho J_L^*)=J_L\mathcal F_{\lfloor k/d_L\rfloor}(\rho)J_L^*.
+\end{equation}
+For nontrivial targets with $K(\rho)\geq1$,
+\begin{equation}\label{eq:uda}
+ d_L K(\rho)\leq K(J_L\rho J_L^*)\leq\max(b_L,d_L K(\rho)).
+\end{equation}
+Take $b_0=0$. For the seven-share code, $b_L=4\cdot3^{L-1}$ is an available check bound when $L\geq1$; hence $K(J_L\rho J_L^*)=3^L K(\rho)$ whenever $K(\rho)\geq2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Access under recursion.} A subset of the leaves in a block authorizes its bit precisely when the authorized children constitute an authorized parent set. On the classical side the unauthorized children have conditional laws independent of their parent bits, and each authorized child determines its bit and can be generated from it; this proves the recursive criterion by independence. On the quantum side each unauthorized child's channel is constant, while each authorized child's channel is reversible on its input. Thus the joint channel factors through the parent subsystem on the authorized children and is reversible to it, so the parent access rule applies. Induction shows the smallest authorized leaf set has size $d^L$. A set of that size is obtained by recursively choosing minimum authorized sets. For outer blocks, let $A(S)$ be the set of authorized blocks of a physical region $S$. Then $|A(S)|\leq\lfloor |S|/d_L\rfloor$.
+
+\emph{Classical upper simulation.} Each outer read can be implemented by reading a fixed minimum authorized subset, and then recovering that bit. Any policy with depth $\lfloor q/d_L\rfloor$ is thus a legal encoded policy with cap $q$ and identical loss distribution for every outer input.
+
+\emph{Classical lower simulation.} Simulate any encoded policy with an outer oracle, without seeing the outer bits in advance. Maintain the exact conditional distribution of the share block given its sampled prefix. While its queried subset remains unauthorized, this conditional law is the same for either logical bit; sample the next reply using independent randomness without an outer read. At the first query that makes the set authorized, read its outer bit and sample the reply conditional on that bit and the already sampled shares. Subsequent replies use the same conditional sampling. Such conditioning is always defined on feasible histories: prior unauthorized replies have identical law for both bits. Conditional on a fixed outer input and policy seed, induction on the transcript gives exactly the original response law. Each block read by the simulator costs at least $d_L$ distinct physical reads in the original policy, so the simulator has worst-case depth at most $\lfloor q/d_L\rfloor$. This argument does not assume the outer bits are independent; it conditions on each outer input. If the original policy uses a fixed randomized list, its set of authorized blocks is fixed given that list; the simulator queries exactly those outer bits nonadaptively and samples the replies. This proves (\ref{eq:class-risk}) for both classes. No efficient implementation of the conditional sampling is required by the query model.
+
+\emph{Quantum transport.} For a physical set $S$, its marginal channel on the outer input factors through $\rho_{A(S)}$: tensor the constant channels of the unauthorized blocks and the marginal channels of authorized blocks. The same argument with the blockwise left inverses decodes $\rho_{A(S)}$ from the output. Trace distance is contractive under channels in both directions, so
+\[
+ \tfrac12\|(J_L\rho J_L^*)_S-(J_L\sigma J_L^*)_S\|_1=\tfrac12\|\rho_{A(S)}-\sigma_{A(S)}\|_1.
+\]
+This identity holds for entangled outer states; it does not assume block independence of $\rho$. Maximizing gives the upper bound in (\ref{eq:quant-dist}); choose minimum authorized sets in each block of an outer maximizing region for equality. The recursion uses physical subsets, not a count of Pauli terms or of experiments.
+
+\emph{Unrestricted competitors.} Equality of the check expectations forces support in the common code subspace by positivity. Every state there is the image under $J_L$ of a unique density matrix on the outer register. Equation (\ref{eq:quant-dist}) now proves (\ref{eq:fiber}). For the lower bound in (\ref{eq:uda}), take any outer competitor at order $K(\rho)-1$ and encode it; it remains distinct and is equivalent through order $d_L K(\rho)-1$. The upper bound follows from (\ref{eq:fiber}). At depth one the six check generators have weight four. At depth $L$, inner checks have the previous bound on each child and the six parent checks are lifted using logical Pauli representatives of weight $3^{L-1}$. Their weights are $4\cdot3^{L-1}$, and together with the child checks they specify the entire concatenated subspace. Thus the stated $b_L$ suffices. Since $4\cdot3^{L-1}<2\cdot3^L$, the bounds agree for $K\geq2$.
+\end{proof}
+\begin{remark}[Robustness against leakage]
+Equation (\ref{eq:quant-dist}) is exact for any two encoded states, including noisy observations expressed as marginal trace distances. For a general competitor $\sigma$ whose marginals differ by at most $\varepsilon$ at order $k\geq b_L$, choose $M$ independent stabilizer checks defining the encoded subspace with projector $P$. Each has violation probability at most $\varepsilon$, because its negative-eigenspace projector is an effect supported on at most $k$ qubits and the encoded target has zero violation. Commutativity and a union bound give $\Tr((I-P)\sigma)\leq M\varepsilon$. If $M\varepsilon<1$, the normalized projected state $\sigma'=P\sigma P/\Tr(P\sigma)$ obeys $\frac12\|\sigma-\sigma'\|_1\leq\sqrt{M\varepsilon}$, by purifying and projecting a purification. Thus its logical marginal distance from the target is at most $\varepsilon+\sqrt{M\varepsilon}$ at the scaled order. The dependence on the number of checks is explicit. This does not furnish a uniform inverse modulus of UDA on an exponentially growing family, and no noise-tolerant physical read complexity is claimed.
+\end{remark}
+
+
+\section{Exact consequences: three different costs on one family}\label{sec:consequences}
+Let the outer support be a binary linear code $C$ of length $n$, rank $r$, and let $C^{[L]}$ denote the computational-basis support after $L$ share-encoding levels. This notation is not the tensor power of a classical code. At one level the support is the linear set of vectors $(u_i+c_i\mathbf1)_{i=1}^n$, with $u_i\in B$ and $c\in C$. The map from $(c,(u_i))$ is injective, so the dimension increases by $3n$. Every word in the support is produced with equal probability by independent share randomness given the uniform outer code. Repeating gives
+\begin{equation}\label{eq:entropy}
+ N_L=n7^L,\qquad r_L=r+\frac{n(7^L-1)}2.
+\end{equation}
+For $L\geq1$, no weight-one word lies in the support, because every bottom block lies in $F$ whose distance is three. Hence its uniform law has $\CW=r_L$ bits for $L\ge1$; the same formula holds at $L=0$ if $C$ has no unit word. Exact reconstruction of the \emph{outer} codeword costs $r3^L$ by Theorem~\ref{thm:transport}. More precisely its optimal block success curve is
+\[
+ 2^{\min(r,\lfloor q/3^L\rfloor)-r}.
+\]
+In contrast reconstruction of the entire encoded word, including masks, requires $r_L$ reads. For a single nonconstant outer coordinate, exact zero-error extraction costs $3^L$. The latter two tasks have different target maps on the same physical support. This yields a quantitative generation--extraction separation, including the complete risk curve, not merely different sufficient upper bounds.
+
+\begin{proposition}[Support-check order under the same encoding]\label{prop:hd}
+For one seven-share encoding of a nonzero outer code, if the outer dual is nonzero, the dual generation order of $C^{[1]}$ is $\max(4,3h_D(C))$. If the outer dual is zero, it is four. In particular for $h_D(C)=4$, $h_D(C^{[L]})=4\cdot3^L$.
+\end{proposition}
+\begin{proof}
+A physical check vector decomposes into blocks $a_i$. Annihilating the independent mask words requires $a_i\in F$. Its parity vector $b_i=a_i\cdot\mathbf1$ must belong to the outer dual. The kernel of the parity projection is the product $B^n$, generated by weight-four checks. A lift of an outer dual vector of weight $w$ needs weight at least $3w$, attainable by choosing a fixed minimum odd word of $F$ in each active block. Thus generating the image requires order at least $3h_D(C)$ and this plus the weight-four kernel checks suffices. For the lower bound four when $h_D(C)\leq1$, in each block the only checks of weight below four that can touch it have weight three and are odd lifts of single-site outer checks. If a single-site outer check is allowed, its weight-three lifts may already generate that block's even kernel. When at least one site does not have a single-site check, weight below four cannot generate its nonzero $B$ kernel. For the nonzero outer codes considered here, some site is nonconstant, and the order is indeed at least four. For zero outer dual the kernel argument is immediate. Iteration at $h_D=4$ gives the stated formula.
+\end{proof}
+For nonzero outer codes, this is the worst-phase support-containment order by Theorem~\ref{thm:ladder}(a): the canonical state witnesses necessity. Diagonal probabilities are a separate application and may require the dual covering radius.
+
+\subsection{Unbounded encoded magic gap}
+Use the outer code $C_{22}=\Cn_{22}$ of Theorem~\ref{thm:magic}, with $h_D=4$, $\KCl=9$ and $K^*=10$. Let $\mathcal M_L$ be the images under $J_L$ of its equal-amplitude phase memories. These are equal-amplitude phase memories on $C_{22}^{[L]}$, with phase constant on the mask fibers. Let $\mathcal S_L$ be the images of its Clifford phase memories. Since the isometry is Clifford (append stabilizer ancillas and apply a Clifford encoder), $\mathcal S_L$ consists precisely of the stabilizer states within $\mathcal M_L$: decoding a stabilizer output gives a stabilizer input. The comparison class is fixed throughout; arbitrary mixed physical competitors are allowed.
+\begin{theorem}[Amplification of non-Clifford concealment]\label{thm:amplification}
+For every $L\geq0$,
+\[
+\begin{aligned}
+ N_L&=22\cdot7^L, &\CW(C_{22}^{[L]})&=11\cdot7^L-4\ \text{bits},\\
+ \max_{\psi\in\mathcal S_L}K(\psi)&=9\cdot3^L,&
+ \max_{\psi\in\mathcal M_L}K(\psi)&=10\cdot3^L. 
+\end{aligned}
+\]
+The support-containment threshold is $4\cdot3^L$. At order $8\cdot3^L$ the within-coset pinched state of the outer hyperplane, transported to the encoded subspace, is determined for every encoded memory. The worst-order difference is exactly $3^L$. Within the phase-polynomial write model followed by the fixed Clifford encoder, three CCZ instructions are necessary and sufficient for concealment beyond the stabilizer threshold.
+\end{theorem}
+\begin{proof}
+Equation (\ref{eq:entropy}) gives the entropy. The seed values and Proposition~\ref{prop:hd} give support order. For the determination maxima, apply (\ref{eq:uda}) to every target and the seed extremizers. Even if a nonmaximizing target has outer order one, its bound is no larger than $b_L<9\cdot3^L$, so it does not affect the maxima. The pinched-state assertion follows from (\ref{eq:fiber}) and the exact quotient at outer order eight. In particular the cubic seed and its dephasing are indistinguishable through order $10\cdot3^L-1$; at the next order the seed is UDA against every physical competitor. The three-gate sufficiency uses the same outer preparation and only Clifford encoders afterwards. The necessity within the specified write model follows by decoding the outer preparation: any outer phase-polynomial circuit with at most two CCZ terms is UDA at order nine by Theorem~\ref{thm:threegates}, hence its encoded version is UDA at order $9\cdot3^L$. The circuit class here is the outer phase-polynomial preparation followed by the fixed Clifford encoder.
+\end{proof}
+\begin{table}[ht]\centering\small
+\caption{Exact predictions for the encoded subclass. All orders count physical qubits in a marginal, not measurements or gates.}\label{tab:values}
+\begin{tabular}{rrrrrrr}\toprule
+$L$& length & generation bits & support & Clifford & general & gap\\\midrule
+0&22&7&4&9&10&1\\
+1&154&73&12&27&30&3\\
+2&1078&535&36&81&90&9\\
+3&7546&3769&108&243&270&27\\
+4&52822&26407&324&729&810&81\\\bottomrule\end{tabular}
+\end{table}
+The gap grows as $(N_L/22)^{\log_7 3}$, even though the relative ratio of the two maxima stays $10/9$. A one-order strict example therefore generates a whole power-law family, with a fixed logical phase preparation. Repetition of physical coordinates alone would not give this scaling: a phase-character read can still be acquired on a single repeated coordinate. The shared secret-sharing access structure raises the cost of both $X$ and $Z$ logical directions, which is the needed mechanism.
+
+\paragraph{Scope of the amplification.} The family $\mathcal M_L$ comprises precisely the phase memories whose phases are constant on mask fibers; for $L\ge1$ this is a proper subclass. General phases on $C_{22}^{[L]}$ can violate the inner $X$ checks, so the unrestricted magic price on that support is a separate open problem. 
+
+
+\subsection{An adaptive task on the same encoded interface}
+Theorem~\ref{thm:transport} operates on entire risk profiles. As an example, take the addressed tensor source of \cite{W-AoK}, with $L_0$ address bits selecting one of $m=2^{L_0}$ independent data basis bits. Its legal labels are nonzero address characters and nonzero pure tensor data characters, with the two sets disjoint. The fixed-depth adaptive Bayes classification risk, for $q\geq1$, is $\frac12[1-\min(1,2^{q-1}/m)]$; at $q=0$ it is $1/2$. The fixed-query failure is at least $(1-q/m)_+/2$ even if the address is revealed for decoding. These results hold on the original legal label interface. Treat each original label value as an outer coordinate and apply the share encoding independently. At physical depth $Q$, the adaptive profile is exactly the same expression with $q=\lfloor Q/3^L\rfloor$, and the fixed lower bound uses the same substitution. Thus the actual adaptive/fixed separation survives encoding with the same risk and the same resource factor for both. At fixed error below $1/4$, adaptive depth is $(L_0+1)3^L$ and fixed depth is $\Omega(2^{L_0}3^L)$. The original source's rank is $L_0+m$; its enlarged uniform support rank is given by (\ref{eq:entropy}) with the original number of legal labels. This is not a claim about arbitrary continuous readouts of the finite set, which would be a different interface.
+
+
+
+\section{Discussion}\label{sec:discussion}
+The two instruction prices have different origins. Continuity of the decision rule forces an embedding of the observed state space, whereas a missing non-Clifford write instruction limits the phase cancellation patterns a code memory can realize. Their precise obstructions are topological and algebraic, respectively. A parity obstruction in one setting is not by itself a mathematical reduction to the other. The common quantitative link established here is the share transport, which preserves whole profiles of coordinate-query tasks and marginal observation on the same support, with exact costs for the encoded phase family. It is independent of the topological obstruction; the prefix--menu result and its finite-precision form apply to continuous scalar readouts without using that encoding.
+
+For restricted readout classes the continuous transcript may not belong to the fixed legal class, so the full-class collapse need not extend. Real quadratic phase retrieval gives the exact $2n-1$ versus $n+1$ thresholds under its stated continuity and adaptivity assumptions \cite{W-Phase}; finite-field phase retrieval instead gives an algebraic rank--phase decomposition \cite{W-FF}. In generation and simulation the source distribution matters, and additive-fiber structure can replace a common-information expenditure by task-local spectral bounds \cite{W-Wyner,W-Fiber,W-ASR,W-Tensor,W-Staged,W-Causal}. These are separate resource statements rather than a common unit of work. The same distinction between task-sufficient and architecture-preserving information appears in \cite{W-GSP}; Appendix~\ref{app:architecture} records the rank decomposition for comparison. Unique determination by marginals need not imply the existence of a unique local-Hamiltonian ground state \cite{uda}.
+\subsection{Open problems}
+\begin{enumerate}[label=(\arabic*)]
+\item Does $\Cont\le2\Adap-1$ hold for every compact metric space with $\Adap\ge2$? Cones over van Kampen--Flores complexes are natural tests. Characterize polyhedra with $\Adap=\dim X$.
+\item Determine optimal prefix--menu frontiers for general polyhedra beyond the bounds of Theorem~\ref{thm:frontier} and Proposition~\ref{prop:repertoire}. Are they related to Schwarz genus? Determine optimal noise conditioning constants and the cost of implementing the selector.
+\item Determine the smooth error profile far below embedding dimension, and compare with branching approximation.
+\item Find an effective formula for $\Ks(C)$ beyond index two, including its complexity. The quotient theorem reduces the fixed-phase problem to correlation matrix feasibility.
+\item Prove or refute Conjecture~\ref{conj:cubic}, decide Question~\ref{q:level3}, and determine whether the unrestricted magic price of binary linear supports can be unbounded. The encoded-subclass amplification does not resolve the unrestricted problem.
+\item Determine the cost when a local reader can adaptively choose which marginals to read and pays for their number rather than their maximum support size.
+\item Extend exact transport to ramp access structures, where a physical region discloses only a proper logical subspace of characters or Pauli directions. In this regime scalar budget multiplication can fail and a weighted visibility profile may be needed.
+\end{enumerate}
+\appendix
+\section{Certificate data and verification}\label{app:data}
+\subsection*{Executable certificates}
+The accompanying \texttt{verify\_all.py} runs the exact finite certificates for the principal code constructions, the small-code and Reed--Muller examples, the explicit $K_5$ protocol and the seven-share access structure. From the source bundle run \texttt{python verify\_all.py}; the checks use integer, binary and rational arithmetic. The full code sweep can also be replayed with \texttt{python verify\_all.py --sweep} (requires NumPy and SymPy for exact integer array operations and Hermite normal forms). The smaller pair-system experiments are recorded separately below. The finite checks certify the enumerated examples and base cases; the general results follow from the analytical proofs in the text.
+
+\subsection*{Visibility and dual generation}
+All binary calculations use the printed row order, with $x_1$ the least significant message bit. Logical word $g$ is encoded by the XOR of rows selected by $g$. For each $g$, initialize a cost array over all $2^r$ characters to infinity except zero. For each coordinate label $a$, update simultaneously by $d_{\rm new}(z)=\min(d(z),d(z+a)+w)$, with $w=0$ on $\supp(g)$ and $1$ elsewhere. Add $\wt(g)$ to the resulting array. The recurrence enumerates inclusion and exclusion of each coordinate and gives the exact $s(g,\lambda)$ by Lemma~\ref{lem:compression}. To compute dual generation ranks, enumerate the coordinate subsets of size at most $k$ whose labels sum to zero and row-reduce their physical incidence vectors. To compute $\QCl$, enumerate symmetric forms and take the least threshold at which the translations of cost at most $k$ span the message space; maximize this threshold over forms. This equals the hyperplane formulation in Definition~\ref{def:invariants}. The small codes of Table~\ref{tab:codes} are specified in Example~\ref{ex:codes}. The finite certificates for $\Cn_9$, $\Cn_1$ and $\Cn_{22}$ use the printed generators; the suspension theorem extends the base case to every $t$.
+
+\subsection*{Phase and gate certificates}
+For the seven-pair seed, the logical pairs in integer form are
+\[(65,1),(68,3),(72,32),(81,60),(93,27),(98,46),(126,43).\]
+Evaluate the displayed phase at every message and verify the 896 mixed derivative equalities. For the CCZ certificate use the cubic monomial basis of size 35; for each monomial or product of three forms, calculate the seven second derivatives at zero and the seven coordinate basis vectors. The constant at zero and the differences at those basis vectors give the full affine derivatives. Form the signature of Theorem~\ref{thm:threegates} by appending the parity of constants to the seven linear parts. Row reduction gives rank 29. Enumerate the reduced row-echelon bases with three pivots among seven columns, with independent free entries strictly to the right of each row's pivot and outside the pivot columns. The resulting 11811 bases give the complete set of three-dimensional subspaces. Test the target signature against this set and its target translate. These are deterministic finite tests, not numerical minimizations. The direct cross Pauli calculation can be compressed to 448 logical expectations ($7\cdot64$ characters), each repeated eight times by physical representatives on the specified support, giving all 3584 physical labels.
+
+\subsection*{Observation and transport certificates}
+For the transport certificate enumerate the 128 subsets of the seven coordinates of the simplex/Hamming pair. Check the two projected classical distributions, and check the reduced matrix units of the quantum encoder on each subset. The Pauli compression characterization in Lemma~\ref{lem:access} and the trace-distance channel proof supply the unrestricted analytical statement. For the explicit $K_5$ protocol, intersect all pairs of affine branch functions in their open overlapping intervals and check vertex collisions separately using exact rational arithmetic.
+
+\subsection*{Exploratory experiments}
+The code sweep of Section~\ref{sec:hierarchy} uses a single Python \texttt{Random(5)} instance. Draw $n$ uniformly from $5,\ldots,10$, then $r$ from $3,\ldots,\min(5,n-2)$, and then $r$ row integers from $1,\ldots,2^n-1$, using inclusive \texttt{randint} throughout. The exact replay uses the visibility recurrence, enumerates symmetric forms whenever the dual threshold alone does not close the sandwich, and uses Hermite normal forms for integer pair-system decisions. It reproduces all six counts. The three unresolved matrices, expressed as integer generator rows with their lengths $n$, are
+\begin{center}
+\begin{tabular}{cclc}\toprule
+$n$&$r$&Generator rows (decimal)&Interval for $\Ks$\\\midrule
+7&5&66, 22, 104, 80, 92&$[4,5]$\\
+7&5&24, 73, 52, 4, 88&$[4,5]$\\
+8&5&166, 172, 245, 178, 9&$[4,5]$\\\bottomrule
+\end{tabular}
+\end{center}
+The pair-system trials used seeds 1, 2 and 7 as specified in that section. Those counts are the recorded exploratory experiments; the companion reproduces the exact tests for the principal pair systems but does not replay those random trials. The seed code was found by an integer program selecting column multiplicities so as to realize seven light cross translations and their specified kernels; the proofs require only the final finite certificate, not the optimization program.
+\section{Related rank decompositions in dynamical realization}\label{app:architecture}
+Global Self-Projection \cite{W-GSP} solves a different representation optimization under fixed component ownership and synchronous local dynamics. For a binary linear network with output rows $C_0$, block dynamics $A$, let $W=\operatorname{span}\{\operatorname{row}(C_0 A^t):t\geq0\}$. Put $p_i=\dim(W|_i)$ and let $V_i$ be the least local row spaces containing the local records and closed under every individual coupling pullback; write $v_i=\dim V_i$. The exact memory minima in field-symbol units are
+\[
+ M_{\rm central}=\dim W,\qquad M_{\rm record}=\sum_i p_i,\qquad M_{\rm hom}=\sum_i v_i.
+\]
+The central quotient keeps exactly the predictive row evaluations. The local record encoder must distinguish all contextual variations detectable by $W|_i$; its realization follows by local right inverses and projection. The homomorphic encoder must be constant only on fibers preserving each separate recipient row, so backward closure forces $V_i$; these rows supply the matching local realization. Under independent uniform full-domain initialization, with $Y$ the central label,
+\[
+ M_{\rm hom}-M_{\rm central}=\CW(X\mid Y)+\sum_i(v_i-p_i),
+ \qquad \CW(X\mid Y)=\sum_i p_i-\dim W.
+\]
+Indeed each fiber of $Y$ is an affine space $K+u$, where $K=\ker W$. Every supported product component lies in a coset of the direct sum of the local subspaces $K\cap S_i$. The uniform conditional law is a product within such cosets, giving the exact common-information identity by rank-nullity. The final term is forced by preserving individual paths even when they cancel from every record. For nonlinear predictive labels a nonsingleton rectangle in a conditional label fiber permits a product mixture with positive residual entropy; the equality can fail. The full rectangle criterion is in \cite[Thm. 7.2]{W-GSP}. The intervention signature theorem in that manuscript recovers the grouped closure by polynomial interpolation of block projectors, and exact one-trajectory recovery is a separate budgeted problem.
+
+\section*{Acknowledgments}
+The research was directed by Devin J. Wright with mathematical assistance from Claude and ChatGPT. The topology and phase-obstruction results, the refinement from a 29-coordinate to a 22-coordinate cubic witness, the gate certificate, and the resource-transport and robustness results were developed through collaborative work.
+
+\begin{thebibliography}{99}
+\bibitem{BCB15} D.~Bahdanau, K.~Cho and Y.~Bengio, Neural machine translation by jointly learning to align and translate, ICLR (2015), arXiv:1409.0473.
+\bibitem{BFZ14} P.~V.~M. Blagojevi\'c, F.~Frick and G.~M. Ziegler, Tverberg plus constraints, \emph{Bull. Lond. Math. Soc.} \textbf{46} (2014), 953--967.
+\bibitem{BK05} S.~Bravyi and A.~Kitaev, Universal quantum computation with ideal Clifford gates and noisy ancillas, \emph{Phys. Rev. A} \textbf{71} (2005), 022316.
+\bibitem{BO83} M.~Ben-Or, Lower bounds for algebraic computation trees, STOC (1983), 80--86.
+\bibitem{Bre97} G.~E. Bredon, \emph{Sheaf Theory}, 2nd ed., GTM 170, Springer, 1997.
+\bibitem{BSS89} L.~Blum, M.~Shub and S.~Smale, On a theory of computation and complexity over the real numbers: NP-completeness, recursive functions and universal machines, \emph{Bull. Amer. Math. Soc.} \textbf{21} (1989), 1--46.
+\bibitem{cleve} R.~Cleve, D.~Gottesman and H.-K.~Lo, How to share a quantum secret, \emph{Phys. Rev. Lett.} \textbf{83} (1999), 648--651.
+\bibitem{CR73} S.~A. Cook and R.~A. Reckhow, Time bounded random access machines, \emph{J. Comput. System Sci.} \textbf{7} (1973), 354--375.
+\bibitem{DD03} J.~Dehaene and B.~De Moor, Clifford group, stabilizer states, and linear and quadratic operations over GF(2), \emph{Phys. Rev. A} \textbf{68} (2003), 042318.
+\bibitem{Eng95} R.~Engelking, \emph{Theory of Dimensions, Finite and Infinite}, Heldermann, 1995.
+\bibitem{Far03} M.~Farber, Topological complexity of motion planning, \emph{Discrete Comput. Geom.} \textbf{29} (2003), 211--221.
+\bibitem{Flo33} A.~Flores, \"Uber $n$-dimensionale Komplexe, die im $R_{2n+1}$ absolut selbstverschlungen sind, \emph{Ergeb. Math. Kolloq.} \textbf{6} (1933/34), 4--7.
+\bibitem{GC99} D.~Gottesman and I.~L. Chuang, Demonstrating the viability of universal quantum computation using teleportation and single-qubit operations, \emph{Nature} \textbf{402} (1999), 390--393.
+\bibitem{GM80} S.~Gal and C.~A. Micchelli, Optimal sequential and non-sequential procedures for evaluating a functional, \emph{Appl. Anal.} \textbf{10} (1980), 105--120.
+\bibitem{composition} D.~Gavinsky, T.~Lee, M.~Santha and S.~Sanyal, Optimal composition theorem for randomized query complexity, \emph{Theory of Computing} \textbf{19}, article 9 (2023), 1--35.
+\bibitem{Got97} D.~Gottesman, \emph{Stabilizer Codes and Quantum Error Correction}, Ph.D. thesis, Caltech, 1997, arXiv:quant-ph/9705052.
+\bibitem{Gro88} M.~Gromov, Width and related invariants of Riemannian manifolds, \emph{Ast\'erisque} \textbf{163--164} (1988), 93--109.
+\bibitem{Gut14} L.~Guth, The waist inequality in Gromov's work, in \emph{The Abel Prize 2008--2012}, Springer, 2014, 181--195.
+\bibitem{GWD14} A.~Graves, G.~Wayne and I.~Danihelka, Neural Turing machines, arXiv:1410.5401 (2014).
+\bibitem{hoffman} A.~J. Hoffman, On approximate solutions of systems of linear inequalities, \emph{J. Res. Nat. Bur. Standards} \textbf{49} (1952), 263--265.
+\bibitem{Hur33} W.~Hurewicz, \"Uber Abbildungen von endlichdimensionalen R\"aumen auf Teilmengen Cartesischer R\"aume, \emph{Sitzungsber. Preuss. Akad. Wiss. Phys.-Math. Kl.} (1933), 754--768.
+\bibitem{HW41} W.~Hurewicz and H.~Wallman, \emph{Dimension Theory}, Princeton University Press, 1941.
+\bibitem{JL05} N.~S. Jones and N.~Linden, Parts of quantum states, \emph{Phys. Rev. A} \textbf{71} (2005), 012324.
+\bibitem{uda} S.~Karuvade, P.~D. Johnson, F.~Ticozzi and L.~Viola, Uniquely determined pure quantum states need not be unique ground states of quasi-local Hamiltonians, \emph{Phys. Rev. A} \textbf{99} (2019), 062104.
+\bibitem{KNU24} D.~Krieg, E.~Novak and M.~Ullrich, How many continuous measurements are needed to learn a vector?, arXiv:2412.06468 (2024).
+\bibitem{Kur30} K.~Kuratowski, Sur le probl\`eme des courbes gauches en topologie, \emph{Fund. Math.} \textbf{15} (1930), 271--283.
+\bibitem{LPW02} N.~Linden, S.~Popescu and W.~K. Wootters, Almost every pure state of three qubits is completely determined by its two-particle reduced density matrices, \emph{Phys. Rev. Lett.} \textbf{89} (2002), 207901.
+\bibitem{LW02} N.~Linden and W.~K. Wootters, The parts determine the whole in a generic pure quantum state, \emph{Phys. Rev. Lett.} \textbf{89} (2002), 277906.
+\bibitem{Mat03} J.~Matou\v{s}ek, \emph{Using the Borsuk--Ulam Theorem}, Springer, 2003.
+\bibitem{MS77} F.~J. MacWilliams and N.~J.~A. Sloane, \emph{The Theory of Error-Correcting Codes}, North-Holland, 1977.
+\bibitem{Nov96} E.~Novak, On the power of adaption, \emph{J. Complexity} \textbf{12} (1996), 199--237.
+\bibitem{PD80} D.~A. Patterson and D.~R. Ditzel, The case for the reduced instruction set computer, \emph{ACM SIGARCH Comput. Archit. News} \textbf{8}(6) (1980), 25--33.
+\bibitem{PSS07} M.~J. Pelsmajer, M.~Schaefer and D.~\v{S}tefankovi\'c, Removing even crossings, \emph{J. Combin. Theory Ser. B} \textbf{97} (2007), 489--500.
+\bibitem{RHBM13} M.~Rossi, M.~Huber, D.~Bru\ss{} and C.~Macchiavello, Quantum hypergraph states, \emph{New J. Phys.} \textbf{15} (2013), 113022.
+\bibitem{Sch13} M.~Schaefer, Hanani--Tutte and related results, in \emph{Geometry---Intuitive, Discrete, and Convex}, Bolyai Soc. Math. Stud. 24, Springer, 2013, 259--299.
+\bibitem{Sch66} A.~S. Schwarz, The genus of a fiber space, \emph{Amer. Math. Soc. Transl. (2)} \textbf{55} (1966), 49--140.
+\bibitem{Sma87} S.~Smale, On the topology of algorithms, I, \emph{J. Complexity} \textbf{3} (1987), 81--89.
+\bibitem{steane} A.~M. Steane, Error correcting codes in quantum theory, \emph{Phys. Rev. Lett.} \textbf{77} (1996), 793--797.
+\bibitem{TWW88} J.~F. Traub, G.~W. Wasilkowski and H.~Wo\'zniakowski, \emph{Information-Based Complexity}, Academic Press, 1988.
+\bibitem{Tut70} W.~T. Tutte, Toward a theory of crossing numbers, \emph{J. Combin. Theory} \textbf{8} (1970), 45--53.
+\bibitem{Ull26} M.~Ullrich, A Borsuk--Ulam theorem for adaptive continuous measurements, arXiv:2610.33781 (2026).
+\bibitem{vK32} E.~R. van Kampen, Komplexe in euklidischen R\"aumen, \emph{Abh. Math. Sem. Univ. Hamburg} \textbf{9} (1932), 72--78.
+\bibitem{Vas88} V.~A. Vassiliev, Topological complexity of algorithms for approximating the roots of polynomials, \emph{Soviet Math. Dokl.} \textbf{37} (1988), 145--148.
+\bibitem{VSP17} A.~Vaswani, N.~Shazeer, N.~Parmar, J.~Uszkoreit, L.~Jones, A.~N. Gomez, \L.~Kaiser and I.~Polosukhin, Attention is all you need, NeurIPS 30 (2017).
+\bibitem{WL08} S.~N. Walck and D.~W. Lyons, Only $n$-qubit Greenberger--Horne--Zeilinger states are undetermined by their reduced density matrices, \emph{Phys. Rev. Lett.} \textbf{100} (2008), 050501; The parts determine the whole except for $n$-qubit Greenberger--Horne--Zeilinger states, \emph{Phys. Rev. A} \textbf{79} (2009), 032326.
+\bibitem{WYWWQG15} X.~Wu, Y.-H. Yang, Y.-K. Wang, Q.-Y. Wen, S.-J. Qin and F.~Gao, Determination of stabilizer states, arXiv:1503.05421 (2015).
+\bibitem{XBK15} K.~Xu, J.~Ba, R.~Kiros, K.~Cho, A.~Courville, R.~Salakhutdinov, R.~Zemel and Y.~Bengio, Show, attend and tell: neural image caption generation with visual attention, ICML, PMLR \textbf{37} (2015), 2048--2057.
+\bibitem{W-Wyner} D.~J. Wright, Dimension-free classical simulation under correlated inputs: Wyner common-information bounds and query-local representations, Zenodo (2026), doi:10.5281/zenodo.24511398.
+\bibitem{W-Q2} D.~J. Wright, Quadratic influence beyond the Boolean cube: a bias-free, exponent-two bound on product probability spaces, Zenodo (2026), doi:10.5281/zenodo.24516569.
+\bibitem{W-Phase} D.~J. Wright, Adaptivity, continuity, and the exact limits of real phase retrieval, Zenodo (2026), doi:10.5281/zenodo.24518260.
+\bibitem{W-FF} D.~J. Wright, Exact adaptive phase retrieval over finite fields: rank--phase decomposition and optimal query packing, Zenodo (2026), doi:10.5281/zenodo.24521007.
+\bibitem{W-Fiber} D.~J. Wright, Beyond common information: classical simulation of quantum queries via additive fiber multiplicity, Zenodo (2026), doi:10.5281/zenodo.24521630.
+\bibitem{W-Staged} D.~J. Wright, Staged Wyner simulation and tensor-code representation obstructions, Zenodo (2026), doi:10.5281/zenodo.24522932.
+\bibitem{W-AoK} D.~J. Wright, An architecture of knowing: fundamental limits of observation, representation, and adaptive decision-making in complex systems, Zenodo (2026), doi:10.5281/zenodo.24536165.
+\bibitem{W-ASR} D.~J. Wright, Localized structural information and adaptive spectral restoration, Zenodo (2026), doi:10.5281/zenodo.24671292.
+\bibitem{W-Shuffle} D.~J. Wright, Exact forcing thresholds for consecutive four- and five-shuffles in permutations: multiscale certificates via comparison posets, Zenodo (2026), doi:10.5281/zenodo.24699759.
+\bibitem{W-Tensor} D.~J. Wright, Nonadaptive classical simulation of tensor-character oracles via nullity spectral projection, Zenodo (2026), doi:10.5281/zenodo.24704392.
+\bibitem{W-GBC} D.~J. Wright, Geometry before coherence: sharp reconstruction thresholds, decoherence transitions, and spectral prices in tensor-code states, Zenodo (2026), doi:10.5281/zenodo.24706943.
+\bibitem{W-CSP} D.~J. Wright, Causal spectral projection: spectral geometry, equilibrium dynamics, and quantum geometric fluctuations, Zenodo (2026), doi:10.5281/zenodo.24707136.
+\bibitem{W-Causal} D.~J. Wright, Causal observation under correlated inputs: shared information, influence and feedback, Zenodo (2026), doi:10.5281/zenodo.24707248.
+\bibitem{W-GSP} D.~J. Wright, You are living in a computer simulation: a mathematical theory of global self-projection, Zenodo (2026), doi:10.5281/zenodo.24917114.
+\bibitem{W-NF} D.~J. Wright, NIGHTFALL flagship unification: observable spans, overlap identities and the local observable-rank hierarchy, research notes (2 December 2026), GitHub repository \texttt{d3lefts/d3lefts}.
+\end{thebibliography}
+\end{document}

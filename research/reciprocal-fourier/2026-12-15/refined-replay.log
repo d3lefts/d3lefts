@@ -1,0 +1,32 @@
+CertData.lean: OK
+verify_c97_tail_arb.py: OK
+unchanged witness gives C97a > 0.85105111803828 by exact rational comparison once all shards pass
+Refinement data and exact reciprocal verified.
+n = 1532  T = 24.0  A = 4  K = 14  B = 11750175504191/10000000000000 = 1.175017550419100
+range check p_j in [1-A,1]: OK;  tail check sum|a_k| = 31.047862 <= 3 T min(1,A-1): OK;  V = 485.291742  J0 = 4.288739  J1 = 6.20932e+08
+(1) tail x >= 150: bound [1.03071174428554 +/- 1.67e-15]  OK
+(2) cells 0..943 of 3772 covering [0, 150] (radius 0.0198864, degree 30, remainder <= [6.5928317e-20 +/- 2.38e-28]): max upper bound [1.175017550419098334883 +/- 7.90e-23], splits 1605  OK
+    rigorous lower bound for ess sup|h| from the points evaluated: [1.175017550419068741389 +/- 4.75e-22]
+    (si-series precision raised 1 times, max working precision 512 bits)
+PART 0/4 RESULT: PASS   (5s)
+n = 1532  T = 24.0  A = 4  K = 14  B = 11750175504191/10000000000000 = 1.175017550419100
+range check p_j in [1-A,1]: OK;  tail check sum|a_k| = 31.047862 <= 3 T min(1,A-1): OK;  V = 485.291742  J0 = 4.288739  J1 = 6.20932e+08
+(1) tail x >= 150: bound [1.03071174428554 +/- 1.67e-15]  OK
+(2) cells 943..1886 of 3772 covering [0, 150] (radius 0.0198864, degree 30, remainder <= [6.5928317e-20 +/- 2.38e-28]): max upper bound [0.7964645131097985663952 +/- 1.77e-23], splits 0  OK
+    rigorous lower bound for ess sup|h| from the points evaluated: [0.3990948588131434652331 +/- 7.72e-24]
+    (si-series precision raised 0 times, max working precision 256 bits)
+PART 1/4 RESULT: PASS   (5s)
+n = 1532  T = 24.0  A = 4  K = 14  B = 11750175504191/10000000000000 = 1.175017550419100
+range check p_j in [1-A,1]: OK;  tail check sum|a_k| = 31.047862 <= 3 T min(1,A-1): OK;  V = 485.291742  J0 = 4.288739  J1 = 6.20932e+08
+(1) tail x >= 150: bound [1.03071174428554 +/- 1.67e-15]  OK
+(2) cells 1886..2829 of 3772 covering [0, 150] (radius 0.0198864, degree 30, remainder <= [6.5928317e-20 +/- 2.38e-28]): max upper bound [0.2144550484770559629107 +/- 1.82e-23], splits 0  OK
+    rigorous lower bound for ess sup|h| from the points evaluated: [0.1712185707301653113947 +/- 2.78e-23]
+    (si-series precision raised 0 times, max working precision 256 bits)
+PART 2/4 RESULT: PASS   (5s)
+n = 1532  T = 24.0  A = 4  K = 14  B = 11750175504191/10000000000000 = 1.175017550419100
+range check p_j in [1-A,1]: OK;  tail check sum|a_k| = 31.047862 <= 3 T min(1,A-1): OK;  V = 485.291742  J0 = 4.288739  J1 = 6.20932e+08
+(1) tail x >= 150: bound [1.03071174428554 +/- 1.67e-15]  OK
+(2) cells 2829..3772 of 3772 covering [0, 150] (radius 0.0198864, degree 30, remainder <= [6.5928317e-20 +/- 2.38e-28]): max upper bound [0.1367947601942976137293 +/- 3.94e-23], splits 0  OK
+    rigorous lower bound for ess sup|h| from the points evaluated: [0.1009198733818600787171 +/- 4.09e-23]
+    (si-series precision raised 0 times, max working precision 256 bits)
+PART 3/4 RESULT: PASS   (5s)

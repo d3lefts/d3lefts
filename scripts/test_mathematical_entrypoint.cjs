@@ -20,3 +20,6 @@ assert.ok(moon.includes("Archived research")&&!moon.includes("Archived breakthro
 assert.ok(fs.readFileSync("docs/sitemap.xml","utf8").includes("mathematical-results.html"));
 assert.ok(p.includes("conditional")&&p.includes("not a single-query variance decrement"),"Conditional rank proof or analytic review gate missing");
 console.log("PASS: source-bound current theorem page, rank/model separation and review gates");
+
+// The atlas is linked from the mathematical evidence entry points.
+require("./test_evidence_atlas.cjs");

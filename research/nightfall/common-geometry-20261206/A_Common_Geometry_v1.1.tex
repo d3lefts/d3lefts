@@ -1,0 +1,333 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,inner=0.94in,outer=1.41in,top=0.75in,bottom=1.1in,headheight=8pt,headsep=14pt,footskip=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@setauthors}{\MakeUppercase{\authors}}%
+{\MakeUppercase{\authors}\par\normalfont\small Independent researcher}%
+{}{\PackageError{publication}{Author formatting patch failed}{}}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\usepackage{lmodern}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\vol}{\operatorname{Vol}}
+\newcommand{\dd}{\mathrm{d}}
+\title[A Common Geometry]{A Common Geometry:\\ Toward a Unified Spectral Theory of Gravitation and Electromagnetism}
+\author{Devin J. Wright}
+\date{December 6, 2026; version 1.1}
+\subjclass[2020]{58J50, 58J35, 53C27, 83C22, 81T15}
+\keywords{Spectral geometry, twisted Dirac operators, Einstein--Maxwell equations, heat trace, holonomy, inverse problems, Ward identities}
+\begin{document}
+\begin{abstract}
+We develop a common spectral representation of gravitational geometry and electromagnetic holonomy through the charged spin Dirac operator. Local curvature and gauge transport are encoded in its connection; on a marked flat four-torus, winding-resolved heat data reconstruct the metric and flat holonomy exactly. On closed Riemannian spin four-manifolds, a charge contrast cancels the purely gravitational fourth heat coefficient and isolates the Maxwell action. Combined with the neutral second heat coefficient, this yields the Euclidean Einstein--Maxwell variational functional at fixed volume. Explicit multiscale projections separate heat coefficients, and an exact all-loop weighted Ward identity holds in the planar single-boundary 1PI graph sector, including finite-cutoff singular labels with invertible propagators, and restricts to both regular and singular power-counting maxima within that sector for nonsingular external labels. A fixed-volume $S^2\times S^2$ example exhibits two Einstein--Maxwell branches with identical volume and flux but different cosmological constants. Charge-resolved data reconstruct the unordered curvatures and separate the branches by an exact gap of $3/4$; a Weyl-squared counterterm reverses their action ordering at coefficient $1/96$. These results distinguish geometric reconstruction, dynamical recovery, quantum consistency and physical selection. The framework does not assume that a spectral representation alone determines renormalized couplings or establishes a Lorentzian quantum theory.
+\par\smallskip\textit{AI disclosure.} AI systems assisted in derivation, writing, source comparison and author-side checks. Independent referee review and manuscript-level formal verification are outstanding. The author is responsible for the claims.
+\end{abstract}
+\maketitle
+
+\section{Foundations}
+The aim is to identify the geometric information, dynamical equations and quantum consistency conditions that can be expressed through a common operator. The approach takes spectral geometry as a representation of both gravitational and electromagnetic observables, rather than assuming their equality as physical interactions. The spectral action of Chamseddine and Connes already supplies a foundational link between Dirac spectra, gravity and gauge actions \cite{CC}. The present program emphasizes operational reconstruction, charge-resolved separation, stable coefficient extraction and selection under renormalization.
+
+Let $(M,g)$ be a closed oriented Riemannian spin four-manifold, $S$ its complex rank-four spinor bundle, and $L$ a Hermitian line bundle with unitary connection of curvature $iF$. For integral $q$, use the tensor power $L^q$ (negative powers denote duals); $D_q$ acts on $S\otimes L^q$. More general charges require compatible flux quantization. We use $|F|^2=\tfrac12 F_{\mu\nu}F^{\mu\nu}$ and the full tensor norm for curvature. Set
+\[
+H_q(t)=\Tr(e^{-tD_q^2})\sim \sum_{j\ge0} a_{2j}(q)t^{j-2},\qquad t\downarrow0.
+\]
+All heat coefficients are integrated over $M$; boundaries and nonminimal couplings are excluded. The closest established frameworks include the spectral action \cite{CC}, heat-kernel invariants \cite{Vassilevich}, marked Bloch inverse problems \cite{Bloch}, and Riemannian Einstein--Maxwell geometry \cite{LeBrun}. We do not claim priority for the constituent Dirac, heat-kernel or variational identities. The contribution under examination is their joint use with specified observation interfaces, charge contrast and a renormalized selection test. The local Lorentzian reconstruction program is distinct from the elliptic Euclidean analysis here. A Wick rotation or a real-time reconstruction theorem is not presumed.
+
+\section{Unified geometry}
+The common geometric object is the connection
+\[
+\nabla^{(q)}=\nabla^S\otimes 1+1\otimes\nabla^{L^q},\quad
+\Omega^{(q)}_{\mu\nu}=\Omega^S_{\mu\nu}+iqF_{\mu\nu}I,
+\]
+where $\Omega^S_{\mu\nu}=\tfrac14R_{\mu\nu ab}c^ac^b$ in compatible Clifford conventions. The curvature separates into its traceless spin part and its central electromagnetic part. Under a unitary gauge change the charged Dirac operator transforms by conjugation; a spin-preserving isometry likewise transports the operator unitarily. Its heat trace is invariant under these transformations.
+\begin{proposition}[Local algebraic separation]
+For $q\ne0$, knowledge of $\Omega^{(q)}$ in an identified spin frame determines $F$ and the Riemann tensor at that point.
+\end{proposition}
+\begin{proof}
+The spin representation of the Lie algebra of $\mathrm{Spin}(4)$ on the full Dirac spinor is faithful and traceless. Thus $\Tr_S\Omega^{(q)}_{\mu\nu}=4iqF_{\mu\nu}$. Subtract the central term and invert the faithful spin representation on its image to recover $R_{\mu\nu ab}$. An identified frame fixes the component convention; without it the result is covariant under frame changes.
+\end{proof}
+This separation concerns access to matrix-valued curvature, not the ordinary unmarked spectrum. For operational access one may use sufficiently small based loops: their parallel transport differs from the identity by curvature times oriented area to leading order. Charge reversal and neutral transport allow the central phase to be separated from spin transport. The same connection therefore hosts both classes of geometric measurements without identifying their coupling constants.
+
+\section{Local reconstruction}
+The gravitational part of the construction connects to the NIGHTFALL Causal Spectral Projection (CSP) program \cite{CSP}, which proposes reconstruction of the twenty independent four-dimensional Riemann components from twenty angular curvature probes in three timelike frames. A local rank condition is essential: if the map from the algebraic curvature space to the measured coefficients has full column rank, the curvature is uniquely reconstructed; for a linear map $A$, noise $\delta y$ induces a least-squares error bounded by $\|A^+\|\|\delta y\|$. This statement does not by itself certify the physical realization of the probes.
+
+For the electromagnetic sector, six independent oriented area components suffice to recover a two-form directly through small-loop phase measurements in four dimensions. In Lorentzian non-null electrovacuum, the Rainich program \cite{Rainich,MW} supplies a stronger conditional route: the tracefree Ricci tensor determines the Maxwell stress, and hence the electromagnetic two-form up to duality rotation (with the field normalization fixed). Signed phase observations can resolve the residual duality ambiguity when their responses on a reference two-form and its Hodge dual are linearly independent. The inversion fails if those responses are dependent, or if the assumed electrovacuum conditions fail. No extension to null fields or operational Lorentzian dynamics is inferred from the Euclidean heat calculation.
+
+\subsection{Relative observations and their exact obstruction}
+The CSP curvature checkpoint \cite{CSP} supplies a precise observation model: signed transition frequencies (in calibrated units) are differences of labelled spectral values. The broader observation framework \cite{NF} distinguishes directly accessible data from the algebra generated by them. The following finite statement records the relevant transfer, rather than identifying a quantum measurement with an arbitrary matrix operation.
+\begin{proposition}[Relative spectral identifiability]
+Let $a\in\mathbb R^N$ be a vector of labelled spectral values and $B$ the oriented incidence matrix of the graph of accessible signed transitions. From $y=Ba$, a linear target $c^Ta$ is identifiable for all $a$ exactly when $c$ sums to zero on each connected component. If $\|e\|_2\le\varepsilon$ and the data are $Ba+e$, the minimax absolute error for such a target is $\varepsilon\|(B^\dagger)^Tc\|_2$.
+\end{proposition}
+\begin{proof}
+The kernel of $B$ consists of componentwise constants. Identifiability is equivalent to $c\perp\ker B$. The minimum-norm estimator vector is $w=(B^\dagger)^Tc$ with $B^Tw=c$; its error is at most $\varepsilon\|w\|_2$. For $w\ne0$, choose $e=\varepsilon w/\|w\|_2$ in $\operatorname{im} B$ and $a_\pm=\pm B^\dagger e$. The two targets differ by $2\varepsilon\|w\|_2$ and both can give the zero observation by opposite errors. The zero target is trivial.
+\end{proof}
+For curvature, in a normalized Lorentzian frame let $k=(1,n)$ with $|n|=1$ and $J$ the screen Jacobi matrix satisfying $J''=-TJ$, $J(0)=0$, $J'(0)=I$. Then $\det J/r^2=1-r^2\Ric(k,k)/6+O(r^3)$. Writing $\Ric(k,k)=a+2b\cdot n+n^TCn$ with $C$ tracefree, normalized spherical averages recover $a=\langle\Ric(k,k)\rangle$, $b_i=\frac32\langle n_i\Ric(k,k)\rangle$, and $C_{ij}=\frac{15}{2}\langle(n_i n_j-\delta_{ij}/3)\Ric(k,k)\rangle$. The identities follow from the second and fourth isotropic moments on $S^2$. Thus nine independent linear moments determine the Ricci tensor modulo the metric; no number of such null contractions determines its metric-proportional component. An independent trace or scale observation is needed. To transfer this geometric statement to spectral area measurements requires a signed, calibrated readout with absolute area error $o(r^4)$ in a controlled classical limit, as specified in \cite{CSP}. This is not an established physical measurement protocol.
+
+\section{Global reconstruction}
+An unmarked scalar heat trace does not generally determine the geometry or its line holonomy. A stronger, marked observable can do so on a flat torus.
+\begin{theorem}[Winding-resolved reconstruction]
+Let $M=\mathbb R^4/\mathbb Z^4$ have constant positive-definite metric matrix $G$ in a specified lattice basis and a flat line connection of holonomy $e^{i\theta_j}$ around the basis cycles. Assume the periodic spin structure, or divide out its known winding signs. For spin rank $r=4$ and $V=\sqrt{\det G}$, the marked heat contribution of winding $m\in\mathbb Z^4$ is, with a consistent orientation convention,
+\[
+K_m(t)=\frac{rV}{(4\pi t)^2}\exp\!\left(-\frac{m^T Gm}{4t}\right)e^{im^T\theta}.
+\]
+The contributions for $m=0$, the four basis vectors and the six distinct pairwise sums determine $G$ and $\theta$ modulo $2\pi$.
+\end{theorem}
+\begin{proof}
+The Euclidean heat kernel on the cover is Gaussian in the metric distance. Periodization over the lattice, with each term weighted by its line and spin holonomy, yields the stated winding expansion. Define $Q(m)=-4t\log|K_m/K_0|$. Then $Q(e_i)=G_{ii}$ and $G_{ij}=(Q(e_i+e_j)-Q(e_i)-Q(e_j))/2$. The phase of $K_{e_i}/K_0$ recovers $\theta_i$ modulo $2\pi$. The lattice marking and access to individual contributions are part of the data.
+\end{proof}
+\begin{corollary}[Access through calibrated twists]
+At a fixed $t>0$, let $H(t,\phi)$ be the heat trace after imposing an additional known flat twist $\phi\in(\mathbb R/2\pi\mathbb Z)^4$. Then
+\[
+K_m(t)=\frac{1}{(2\pi)^4}\int_{[0,2\pi]^4} H(t,\phi)e^{-im^T\phi}\,\dd\phi.
+\]
+Consequently the marked reconstruction can be implemented mathematically by the labelled family of twisted spectra at one heat time.
+\end{corollary}
+\begin{proof}
+The expansion in the preceding theorem replaces $\theta$ by $\theta+\phi$. Absolute uniform convergence follows from positive definiteness of $G$ and Gaussian decay in $m$. Fourier orthogonality yields the formula. A uniform absolute trace error $\delta$ bounds the absolute coefficient error by $\delta$ for every $m$. A finite grid has aliasing and is not asserted to yield exact coefficients.
+\end{proof}
+The twist family is a Bloch-type observable \cite{Bloch}; it is not access to individual winding terms from a single unmarked spectrum. Without an oriented marking even the sign of flat holonomy can be ambiguous. For stability, if each complex ratio is perturbed by relative error at most $\epsilon<1$, its recovered squared length changes by at most $4t[-\log(1-\epsilon)]$. The phase error modulo $2\pi$ is at most $\arcsin\epsilon$. Polarization then bounds each off-diagonal error by three halves of the individual squared-length error bound. Small heat time makes long-winding amplitudes exponentially small; an absolute-noise model is therefore materially different.
+
+\section{Spectral dynamics}
+\begin{theorem}[Charge contrast]
+Under the hypotheses of Section 1,
+\[
+\mathcal C_q=\frac{a_4(q)+a_4(-q)}2-a_4(0)
+=\frac{q^2}{12\pi^2}\int_M |F|^2\dd V.
+\]
+Moreover $a_2(0)=-(48\pi^2)^{-1}\int_M R\dd V$.
+\end{theorem}
+\begin{proof}
+Write $D_q^2=-(g^{\mu\nu}\nabla_\mu\nabla_\nu+E_q)$ in Laplace-type notation (including the standard connection correction). The Lichnerowicz formula gives $E_0=-R I/4$ and a charge-linear Clifford curvature term $E_q-E_0$. In an orthonormal frame, its squared trace is $4q^2|F|^2$, while the squared connection-curvature trace changes by $-8q^2|F|^2$. Terms linear in charge have zero spin trace (including the cross term with $\Omega^S$); equivalently they vanish under the contrast. Thus already $a_4(q)-a_4(0)=\mathcal C_q$, and the symmetric contrast is a convenient projection, not a new heat-kernel invariant independent of the standard formula. The integrated fourth heat coefficient \cite{Vassilevich} contains $180E^2+30\Omega_{\mu\nu}\Omega^{\mu\nu}$ with overall factor $(4\pi)^{-2}/360$. The surviving coefficient is $(720-240)/(360\cdot16\pi^2)=1/(12\pi^2)$. The neutral second coefficient follows from $\Tr(E_0+R I/6)=-R/3$. Total derivatives integrate to zero.
+\end{proof}
+\begin{corollary}[Einstein--Maxwell functional]
+For $q\ne0$, the functional
+\[
+\mathcal S_{\mathrm{EM}}=\frac{24\pi^2}{\kappa}a_2(0)
++\frac{6\pi^2}{q^2}\mathcal C_q
+=\int_M\left(-\frac{R}{2\kappa}+\frac{|F|^2}{2}\right)\dd V
+\]
+has stationary points precisely at Euclidean Einstein--Maxwell solutions with some constant volume multiplier, on the space of smooth metrics of the prescribed total volume and smooth unitary connections on the fixed line bundle.
+\end{corollary}
+\begin{proof}
+Varying the connection by an arbitrary global one-form gives $\dd^* F=0$; $\dd F=0$ holds by definition. Metric variation with a volume multiplier gives $\Ric-\frac12 Rg+\Lambda g=\kappa T_F$, where $T_{\mu\nu}=F_{\mu\rho}F_\nu{}^\rho-\frac14 g_{\mu\nu}F_{\rho\sigma}F^{\rho\sigma}$. In dimension four this stress is tracefree, so $R=4\Lambda$ and $\Ric=\Lambda g+\kappa T_F$. The volume multiplier is constant and not fixed by this derivation.
+\end{proof}
+The coefficient combination is a specified spectral functional. It is not claimed that every bare spectral cutoff yields just this functional, nor that quantum corrections vanish.
+
+\section{Stable projection}
+A positive heat kernel is useful for forward spectral evolution. If a continuous positive normalized scalar filter satisfies $f(x+y)=f(x)f(y)$ for nonnegative $x,y$ and decays, then $f(x)=e^{-cx}$, $c>0$: take logarithms and apply continuity of the additive Cauchy equation. This conditional characterization is not a uniqueness result among arbitrary spectral actions.
+\begin{proposition}[Three-scale fourth-coefficient extraction]
+Define $P_4 H(t)=[H(t)-6H(2t)+8H(4t)]/3$. For the four-dimensional heat expansion, $P_4 H(t)=a_4+7a_6t+O(t^2)$.
+\end{proposition}
+\begin{proof}
+Substitution cancels $t^{-2}$ and $t^{-1}$ because $1-6/4+8/16=0$ and $1-6/2+8/4=0$. The constant weight sum is three, and the linear coefficient is $(1-12+32)/3=7$. This gives the claimed coefficient.
+\end{proof}
+If the remainder after the constant term satisfies $|r(s)|\le B s$ for $s\le4t$, the extraction error is bounded by $15Bt$ by the triangle inequality. Independent absolute trace errors bounded by $\delta$ contribute at most $5\delta$. The charge contrast can also be applied before time projection; since the leading two heat coefficients are charge independent, $[H_q(t)+H_{-q}(t)]/2-H_0(t)=\mathcal C_q+O(t)$. A practical measurement must balance truncation against numerical and experimental conditioning.
+
+\begin{proposition}[Charge-first extrapolation]
+Let $C(t)=[H_q(t)+H_{-q}(t)]/2-H_0(t)$. If $C(t)=\mathcal C_q+bt+r(t)$ with $|r(t)|\le Mt^2$ for $0<t\le2t_0$, then $2C(t)-C(2t)$ estimates $\mathcal C_q$ with bias at most $6Mt^2$ for $t\le t_0$. If each raw heat trace has absolute error at most $\delta$, the additional worst-case error is at most $6\delta$.
+\end{proposition}
+\begin{proof}
+The linear terms cancel, leaving $2r(t)-r(2t)$. Each contrast has error at most $2\delta$; the absolute extrapolation weights sum to three.
+\end{proof}
+This provides a different error budget from projecting three large raw heat traces before taking their contrast. The remainder constant must be established for the specific family; no uniform physical measurement bound is assumed.
+
+An additive constant in the Lagrangian density contributes a multiple of total volume, which is constant on the constrained metric space. This removes that term from the constrained variation, but does not establish the observed cosmological constant or cancel curvature-dependent radiative corrections.
+
+\section{Quantum consistency}
+The one-loop Ward framework of van Nuland and van Suijlekom \cite{OneLoop,Cyclic} is the direct antecedent; the unbounded multiple-operator-integral calculus of Hekkelman, McDonald and van Nuland \cite{MOI} supplies a related analytic framework for spectral-action expansions. The external target is Remark 38 of \emph{Power Counting in the Spectral Action Matrix Model} \cite{Ward}. It concerns Ward relations restricted to maximal-order divergence graphs. In the nonsingular spectral regime the power-counting exponent of Theorem 25 has the form
+\[
+\omega(G)=U(G)+\frac{p}{d}\big(E_{\rm fi}(G)-V_{\rm fi}(G)\big),
+\]
+with graph statistics and spectral parameters in the source's conventions. The NIGHTFALL handoff reports preservation of this exponent under the graph transformations considered, tested on 6,677 transformations and 686 algebraic identities. These are reported checks, not a replayed certificate in this version. Remark 38 also contains a distinct maximal-graph inclusion conjecture comparing the singular and nonsingular regimes. Neither conjecture is identified with the abstract filtration statement below. The reported graph-check inputs have not been independently replayed.
+\begin{proposition}[All-loop divergence invariance under boundary insertions]
+\label{prop:boundary-invariance}
+Assume the nonsingular hypotheses of Theorem 25 in \cite{Ward}, and consider a connected ribbon graph with an existing broken face. The following two local insertions, and their inverses when admissible, preserve its divergence exponent and loop number:
+\begin{enumerate}
+\item Insert an external leg into a vertex corner on that broken face, without changing the internal ribbon graph.
+\item Subdivide an internal edge incident to that broken face by a new vertex and insert an external leg at that vertex on the broken-face side.
+\end{enumerate}
+In the second operation the two new propagators inherit the face incidences of the old propagator. In either case all other face incidences are retained. The operations are restricted to graphs and external labels meeting the hypotheses of Theorem 25, including the vertex-valence condition. If the original internal graph is one-particle irreducible (1PI), the insertions preserve that property. Hence every finite sequence of these admissible operations preserves the exponent at arbitrary loop order.
+\end{proposition}
+\begin{proof}
+A marked external leg added within an already broken face does not split that face or change any unbroken face into a broken face. Thus $\Delta U=0$ for both insertions. For the first insertion, the affected vertex already borders a broken face and is therefore not fully internal; no internal edge or vertex count changes. For the second insertion, the old propagator and both replacement propagators border the broken face, so none contributes to $E_{\rm fi}$. The new vertex also borders that face and does not contribute to $V_{\rm fi}$. The fully internal status of every other edge and vertex is unchanged. Consequently, for both moves,
+\[
+(\Delta U,\Delta E_{\rm fi},\Delta V_{\rm fi})=(0,0,0),\qquad \Delta\omega=0.
+\]
+Writing $L=E-V+1$ for the connected internal graph, the first move changes neither $E$ nor $V$, while the second increases each by one. Hence $\Delta L=0$. Subdivision preserves the absence of bridges, and insertion of an external leg changes no internal connectivity. The inverse moves reverse the same count differences, provided both endpoints are admissible. Iteration proves the assertion. 
+\end{proof}
+\begin{theorem}[Weighted all-loop Ward identity in the planar 1PI sector]
+\label{thm:weighted-ward}
+Fix $L\geq1$, $n\geq1$ and a finite cutoff $N$. Let $\mathcal P_{L,n}$ consist of connected, planar, oriented ribbon graphs with $L$ internal loops, all $n$ marked external legs cyclically ordered on a single broken face, internal graph without bridges, and vertex valences at least three. Write $h=f'$ and assume $h[\lambda_i,\lambda_j]\ne0$ for $i,j\leq N$. Assign the signed vertex and edge convention of \cite{Cyclic}, namely $h[\cdots]$ and $-1/h[\lambda_i,\lambda_j]$, respectively. Let $A_{L,n}(x;\mathbf z)$ denote the sum of the resulting amplitudes over $\mathcal P_{L,n}$, where $x$ is the eigenvalue labelling the boundary interval from leg $n$ to leg $1$, and $\mathbf z$ denotes the other boundary labels. Then, with $A_{L,n+1}(x,y;\mathbf z)$ defined by splitting that interval into labels $x,y$ in the indicated order,
+\begin{equation}
+\label{eq:weighted-ward}
+ A_{L,n}(x;\mathbf z)-A_{L,n}(y;\mathbf z)
+ =(x-y)A_{L,n+1}(x,y;\mathbf z).
+\end{equation}
+The identity holds at each cutoff, including for external or summed internal eigenvalues at which $h$ itself vanishes, subject to the stated nonzero propagator denominators. Under the nonsingular hypotheses of Theorem 25 of \cite{Ward}, it remains true upon restricting both sides to graphs of maximum divergence exponent within $\mathcal P_{L,n}$ and $\mathcal P_{L,n+1}$, respectively.
+\end{theorem}
+\begin{proof}
+For any list $B$ of fixed arguments and any $c$, the divided-difference recurrence and the reciprocal difference give
+\begin{align*}
+ h[B,x]-h[B,y]&=(x-y)h[B,x,y],\\
+ P(x,c)-P(y,c)&=(x-y)P(x,c)h[x,y,c]P(y,c),
+ \qquad P(a,c)=-1/h[a,c].
+\end{align*}
+The second equality follows by putting the two reciprocals over a common denominator. These are the local vertex and propagator Ward rules of \cite{Cyclic}; neither requires $h(x)\ne0$. Repeated arguments are interpreted by smooth confluent divided differences.
+
+Fix a parent graph and all unbroken-face labels. The marked boundary interval is an ordered walk alternating vertex corners and edge sides. In a planar connected ribbon graph an edge incident twice to the same face is a bridge (by planar duality); hence in this sector each internal edge on the interval occurs only once. A vertex can occur several times; treat each argument slot separately. Change the labels on that interval successively from $y$ to $x$, in boundary order. The difference between consecutive products of factors has just one changed argument, with all other factors held fixed. The two local formulas identify that difference with $(x-y)$ times the signed amplitude integrand of the graph obtained by inserting leg $n+1$ at the corresponding corner or subdividing the corresponding edge. The arguments already changed are on the $x$ side of the new leg; the others are on its $y$ side. Summing these differences telescopes from the all-$y$ assignment to the all-$x$ assignment. The unbroken-face labels are unchanged by insertion, so the equality also holds after their finite sums.
+
+It remains to check coverage, rather than assume it. Every insertion preserves planarity, the single broken face, loop number, cyclic labels and absence of bridges, by Proposition~\ref{prop:boundary-invariance} and its graph-count proof (which does not require spectral hypotheses). Conversely, in any target graph remove the uniquely marked leg $n+1$. If the incident vertex had valence at least four, retain it; if it had valence three, its remaining two incidences must be internal, since otherwise a sole internal edge would be a bridge or the graph would have loop number zero. Suppress the resulting bivalent vertex, joining its two internal edges. These edges are distinct: if they were the two ends of one self-loop the original graph would be a single vertex with no other external leg, impossible as $n+1\geq2$. Suppression preserves connectivity and absence of bridges (a cycle containing either old edge yields a cycle through the merged edge), as well as the embedding, loop number and surviving external order. Thus deletion yields a unique parent and a unique insertion site. No multiplicity is lost: a connected oriented ribbon graph with a marked external leg has trivial automorphism, since an automorphism fixing that dart commutes with the cyclic vertex permutations and edge pairing and hence fixes every dart by connectivity. The number of graphs is finite, since $3V\leq2E+n$ and $E=V+L-1$ bound $V$ and $E$. Summing the parent identities therefore gives \eqref{eq:weighted-ward}, with each target appearing exactly once.
+
+Under the regular power-counting hypotheses, each parent and each inserted graph have the same $\omega$ by Proposition~\ref{prop:boundary-invariance}. Every parent has at least one insertion and every target has the inverse just proved. The sets of attained exponents are therefore identical at the two valences; in particular their maxima agree. The insertion bijection restricts to those maxima. Repeating the finite-cutoff telescoping sum on that restricted set proves the final assertion.
+\end{proof}
+\paragraph{Sign convention and the power-counting amplitude.}
+Equation (7) of \cite{Ward} uses the vertex factor $h[\cdots]$ and the edge factor $Q(a,c)=1/h[a,c]$, without a separate edge sign. Our signed amplitude for a fixed graph is therefore $\operatorname{Ampl}^{\rm W}(G)=(-1)^{E(G)}\operatorname{Ampl}(G)$, with $E$ counting internal edges only. This is a graph-dependent conversion, not an overall sign at fixed loop order: an edge subdivision increments $E$ while a corner insertion does not. In the unsigned convention the local edge rule is
+\[
+ Q(x,c)-Q(y,c)=-(x-y)Q(x,c)h[x,y,c]Q(y,c).
+\]
+Consequently the difference of two unsigned parent amplitudes produces corner contributions with a plus sign and subdivision contributions with a minus sign; equivalently use the signed sum in \eqref{eq:weighted-ward}. The graphwise absolute growth is unchanged. In particular the upper bounds of \cite{Ward} transfer graphwise, but a cancellation statement for signed sums must not be transferred to an unweighted sum of unsigned amplitudes.
+
+This is an exact diagram-weighted identity for the specified sector, not merely a count of divergence degrees. The proof generalizes the one-loop boundary-insertion argument of \cite{Cyclic} without changing its local algebra. It does not assert that all maximizers among unrestricted connected graphs are in this sector. The singular power-counting maximum is handled in the next theorem; actual asymptotic growth and unrestricted graph classes are separate questions. The earlier handoffs report a reducible-graph obstruction and 125 local checks (61 singular); a later checkpoint reports 11,885 graph checks (1,325 maximal cases, loops 1--7). The original check inputs and complete prior proof artifact were not retrieved, so these counts are historical reports rather than newly replayed evidence. The proof above is a fresh reconstruction in the stated scope.
+
+\begin{theorem}[Singular power-counting closure for regular external labels]
+\label{thm:singular-closure}
+Use the graph sector $\mathcal P_{L,n}$ of Theorem~\ref{thm:weighted-ward} and the hypotheses of Theorem 33 of \cite{Ward}. Assume every external label in the Ward relation, including $x,y$, has $h=f'$ nonzero. Internal singular labels are allowed. For every parent $G$ and every admissible boundary insertion $G'$, there is a canonical bijection of their unbroken faces, and, for every subset $S$ of those faces designated singular,
+\[
+\begin{split}
+U^S(G')&=U^S(G),\\
+(E^S_{\rm fi},V^S_{\rm fi},E^S_{10},V^S_{10})(G')
+&=(E^S_{\rm fi},V^S_{\rm fi},E^S_{10},V^S_{10})(G).
+\end{split}
+\]
+In particular the singular upper power-counting exponent
+\[
+\widetilde\omega(G)=\max_S\left[U^S+\frac p d(E^S_{\rm fi}-V^S_{\rm fi})+
+\frac{p+1}{d}(E^S_{10}-V^S_{10})\right]
+\]
+is invariant. The maximizer subsets $S$ correspond exactly. The maximum of $\widetilde\omega$ over $\mathcal P_{L,n}$ is independent of $n\geq1$ (when the sector is nonempty), and the exact finite-cutoff weighted identity \eqref{eq:weighted-ward} holds after retaining only graphs attaining this maximum at each valence. It also holds separately for any corresponding class of internal-face label assignments, including the strata attaining the maximal bound.
+\end{theorem}
+\begin{proof}
+Classify all internal faces as running or singular according to $S$, and retain the external boundary as fixed nonsingular. The two boundary moves of Proposition~\ref{prop:boundary-invariance} do not alter the face set or any internal-face classification. Under corner insertion the affected vertex already has a nonsingular fixed external argument, and therefore is neither fully internal nor of type $10$ (one singular face and otherwise running faces); it remains excluded from both classes. No internal edge changes. Under boundary-edge subdivision the old edge, both replacement edges, and the new vertex each meet the fixed nonsingular boundary. Thus all are excluded from both classes, regardless of the type of the opposite face. The classifications of every other edge and vertex are unchanged. This proves the five count identities for every $S$ simultaneously. It also applies to a cutoff stratum with some fixed nonsingular internal labels: keeping such labels fixed throughout does not affect the local argument.
+
+The unique deletion inverse in Theorem~\ref{thm:weighted-ward} identifies the same face subsets and preserves their counts. Therefore the lists of attainable graph exponents at valences $n$ and $n+1$ agree as sets; every parent has an insertion, and every child has a parent. The insertion correspondence restricts to the maximal graph exponent, and it preserves all maximizing subsets of internal singular faces. Apply the finite-cutoff telescoping identity of Theorem~\ref{thm:weighted-ward} with the face assignment held fixed, and then sum only over these matched graphs or matched strata. The inverse and root convention ensure that no multiplicity changes. This proves the restricted weighted identity.
+\end{proof}
+Theorem~\ref{thm:singular-closure} addresses maximizers of the combinatorial upper bound in Theorem 33 of \cite{Ward}, not necessarily maximizers of the actual amplitude growth rate. Remark 35 there shows that the bound need not be attained when divided differences vanish. A separate lower-bound or cancellation analysis is required to identify actual maximizers in such cases. Nor does the theorem classify maximizers over all connected graphs (which can include reducible graphs), establish the separate maximal-graph inclusion conjecture of Remark 38, or cover the Ward relation with mixed singular and nonsingular external labels. The local count proof is not applicable to those mixed external assignments: fixed singular external arguments can change type-$10$ contributions. These distinctions are essential.
+
+\subsection{Comparison with the two conjectures of Remark 38}
+The first conjecture compares maximal graphs for the singular and nonsingular power-counting settings at fixed external valence and loop order: the former are conjectured to be contained in the latter. The second asks for the Ward identity on maximal-divergence graphs in both settings. Theorems~\ref{thm:weighted-ward} and \ref{thm:singular-closure} establish the second assertion for the stated planar, single-boundary 1PI class, using its own maximum and, in the singular setting, regular external labels and maximizers of the upper exponent. They do not prove the first inclusion, identify all unrestricted maximal graphs, or replace the singular upper estimate by an asymptotic equivalence. Closure under insertion at consecutive external valences is a different statement from containment of one maximizing set in another at a fixed valence.
+
+\paragraph{Why the upper-bound distinction matters.}
+Remark 35 of \cite{Ward} exhibits a vertex with fixed arguments $a,b,c$ satisfying $h[a,b,c]=0$ despite $h(a),h(c)\ne0$. With a running argument $t$ tending to infinity, the recurrence gives
+\[
+ h[a,b,c,t]=\frac{h[b,c,t]-h[a,b,c]}{t-a}
+             =\frac{h[b,c,t]}{t-a}.
+\]
+For decaying $h$, $h[b,c,t]=O(|t|^{-1})$ (also in confluent cases with fixed arguments), hence $h[a,b,c,t]=O(|t|^{-2})$, one power below the generic $O(|t|^{-1})$ estimate. This is precisely the kind of vanishing leading coefficient for which count invariance alone cannot prove sharpness. The example illustrates the limitation of the present theorem; it is not a new counterexample to the conjecture.
+
+\subsection{Relation to generalized Kontsevich graphs}
+Belliard, Charbonnier, Eynard and Garcia-Failde \cite{GKM} develop all-genus weighted graph generating series for polynomial potentials, including multi-ciliated maps (Definition 2.9) and a linear and quadratic loop-equation system (Lemmas 3.23--3.24) leading to topological recursion. At $h=V'$ their propagator in Definition 2.13 is $1/h[a,b]$ and their black-vertex weight in Definition 2.15 is $-h[a_1,\ldots,a_m]$. For the common internal graph factors, their convention and ours thus differ by $(-1)^{E+V}=(-1)^{L-1}$ at fixed connected internal loop order $L=E-V+1$; external insertions and decorations require their own identification. Their multi-ciliated definition imposes distinct incident faces at a white vertex. It does not by itself identify their full generating series with our bridge-free, single-boundary sums. Their degree grades maps by Euler data, not by the spectral cutoff exponent of \cite{Ward}. The shared local divided differences, ribbon graph enumeration and loop relations are prior art, not novelty claims here. The result isolated for comparison is preservation of the regular and singular cutoff power-counting strata under the signed Ward insertion correspondence in the specified sector. Neither the polynomial graph correspondence alone nor the cited recursion establishes this restriction for the decaying spectral functions considered in \cite{Ward}. This comparison does not exclude an equivalent reformulation elsewhere; independent specialist priority review is invited.
+
+An independent representation for author-side controls uses permutations of labeled darts to encode cyclic vertices and paired internal edges; faces are cycles of their product. Exhaustive enumeration for one or two marked external legs and at most three internal edges, with planarity, connectivity, absence of bridges and minimum valence three enforced, yielded 1,750 labeled parent maps. For every internal-face subset the five counts were compared before and after each boundary move. All 40,768 corner and 22,092 edge insertion/stratum comparisons passed, including 52,246 with a nonempty singular subset. These are exact finite controls of the count mechanism, not an independent proof review or an amplitude lower-bound test. The accompanying Python checker reproduces the counts.
+
+\begin{proposition}[Leading-grade transfer criterion]
+Let $V$ and $W$ be filtered vector spaces of weighted graph combinations with increasing filtrations $F_bV,F_bW$ (divergence degree at most $b$). Suppose a linear Ward map $T:V\to W$ satisfies $T(F_bV)\subseteq F_bW$. If $x\in F_bV$ obeys the full weighted relation $T x=0$, then its top-degree class $[x]\in F_bV/F_{<b}V$ obeys $\operatorname{gr}_b(T)[x]=0$.
+\end{proposition}
+\begin{proof}
+The filtration hypothesis makes the map on the quotient well-defined since lower-degree terms map into lower degree. Applying the quotient map to $Tx=0$ gives the result.
+\end{proof}
+The statement also applies to a graded relation $Tx=y$ by projecting both sides; shifts of degree require correspondingly shifted filtrations. To apply it to a physical amplitude one must identify the complete diagram weights, propagators, signs, external indices, multiplicities, and the common degree at which both sides are projected. Preservation of graph exponents alone does not supply this identification. Any proposed restricted diagram sector needs a closure argument under all required Ward operations; singular modes require a separate filtration or cancellation analysis. This formulation identifies the exact algebraic bridge from graph invariance to leading-divergence symmetry without substituting a purely combinatorial identity for the weighted amplitude relation.
+
+\section{Physical selection}
+\subsection{Fixed-volume electrovacuum}
+Let $M=S^2\times S^2$ with positive factor curvatures $u,v$, and let $\omega_1,\omega_2$ be the area forms of the unit round spheres. Put $F=p(\omega_1+\omega_2)$ and $P=uv$, $s=u+v$. Here $p$ is the flux parameter, unrelated to the exponent in Section 7. The product metric is $g=u^{-1}g_{S^2}\oplus v^{-1}g_{S^2}$, the volume form is $\omega_1\wedge\omega_2/P$, and $F$ is harmonic. The two Einstein equations are
+\[
+u=\Lambda+\tfrac{\kappa p^2}{2}(u^2-v^2),\qquad
+v=\Lambda-\tfrac{\kappa p^2}{2}(u^2-v^2).
+\]
+Consequently $2\Lambda=s$ and $(u-v)(1-\kappa p^2s)=0$.
+\begin{theorem}[Volume and flux obstruction; charge reconstruction]
+Fix $P>0$, $p\ne0$, and an admissible nonzero charge $q$. For Einstein--Maxwell solutions in this family,
+\[
+\mathcal C_q=\frac{4q^2p^2}{3P}(s^2-2P),\qquad
+\Lambda=\frac12\sqrt{2P+\frac{3P\mathcal C_q}{4q^2p^2}}.
+\]
+Thus volume and charge contrast determine the unordered pair $\{u,v\}$ and $\Lambda$. Volume and flux alone need not do so.
+\end{theorem}
+\begin{proof}
+$|F|^2=p^2(u^2+v^2)$ and $\vol(M)=16\pi^2/P$. Apply Theorem 5.1 and $u^2+v^2=s^2-2P$. Since $s>0$, recover it by the positive root. The curvatures are the two roots of $X^2-sX+P=0$. For the obstruction choose $p=1/2$, $\kappa=4/5$ and $P=4$. Both $(2,2)$ and $(1,4)$ satisfy the equations, but have different $\Lambda$. The normalized flux $\int_{S^2}F/(2\pi)=2p=1$ on each factor is the same in both cases.
+\end{proof}
+\begin{center}
+\begin{tabular}{lcc}\toprule
+Observable & $(2,2)$ & $(1,4)$\\\midrule
+Volume & $4\pi^2$ & $4\pi^2$\\
+$\Lambda$ & $2$ & $5/2$\\
+$R$ & $8$ & $10$\\
+$|\Ric-\frac14Rg|$ & $0$ & $3$\\
+$|F|^2$ & $2$ & $17/4$\\
+$|W|^2$ & $64/3$ & $100/3$\\
+$a_4(0)$ & $-1/45$ & $-31/180$\\
+$\mathcal C_1$ & $2/3$ & $17/12$\\\bottomrule
+\end{tabular}
+\end{center}
+The neutral fourth coefficient follows from the integrated spin formula $(4\pi)^{-2}(5R^2-8|\Ric|^2-7|\mathrm{Riem}|^2)/360$. For these homogeneous products, $R=2s$, $|\Ric|^2=2(u^2+v^2)$ and $|\mathrm{Riem}|^2=4(u^2+v^2)$. The gauge-specific gap is exactly $\Delta\mathcal C_1=3/4$. The neutral second coefficient also distinguishes the geometries; charge contrast supplies the additional separation of the gauge contribution.
+
+\subsection{Spectral cross-check and stability}
+A different derivation uses the known twisted two-sphere spin Dirac spectrum \cite{Jante}. For integer monopole number $n=|2pq|$, the dimensionless squared eigenvalues are $k(k+n)$ for $k\ge1$ with multiplicities $2(2k+n)$; the zero eigenvalue has multiplicity $n$. At curvature $u$ write $x=ut$. The heat trace is
+\[
+h_n(x)=n+2\sum_{k=1}^\infty(2k+n)e^{-x k(k+n)}.
+\]
+For $f_x(z)=(2z+n)e^{-xz(z+n)}$, Euler--Maclaurin gives $\int_0^\infty f_x=1/x$, $f_x(0)=n$, $f'_x(0)=2-n^2x$ and $f^{(3)}_x(0)=-12x+O(x^2)$. Thus
+\[
+h_n(x)=2/x-1/3+(n^2/6-1/30)x+O(x^2).
+\]
+For justification of the remainder, apply Euler--Maclaurin through the derivative of order five: that boundary term is $O(x^2)$, and the integral of the absolute sixth derivative is $O(x^2)$ by the change of variables $y=\sqrt{x}(z+n/2)$ with $n$ fixed. The product spin operator squares to the sum of the two commuting factor squares, so its heat trace is $h_n(ut)h_n(vt)$. Subtracting the neutral constant term gives $n^2(u/v+v/u)/3$, which agrees with the charge formula. The neutral constant term is $1/9-(u/v+v/u)/15$, also verifying the table. This cross-check includes the zero modes, but is not an independent referee assessment.
+
+At fixed $P,p,q$, let $K=4q^2p^2/(3P)>0$. The full product family satisfies $\mathcal C_q=2KP+K(u-v)^2$. Thus the contrast detects shape even at fixed volume. For a perturbed contrast within the feasible range, the error in the recovered anisotropy $|u-v|$ is at most $\sqrt{|\delta\mathcal C_q|/K}$ by the square-root inequality; this exponent is sharp at the symmetric boundary. In contrast, $s=\sqrt{2P+\mathcal C_q/K}$ is Lipschitz on the feasible range with constant $1/(4K\sqrt P)$. For the two original branches, a contrast error strictly less than $3/8$ suffices for nearest-value classification. This separates the stable scalar reconstruction from the ill-conditioned symmetry-breaking coordinate.
+
+\subsection{Renormalized branch selection}
+Consider the specified corrected density on this fixed-volume family,
+\[
+A_\alpha(s)=-\frac{s}{\kappa}+\frac{p^2}{2}(s^2-2P)+\frac{4\alpha}{3}s^2,\qquad s\ge2\sqrt P.
+\]
+Indeed $|W|^2=4s^2/3$ follows by the four-dimensional curvature decomposition. When $p^2+8\alpha/3>0$, strict convexity gives
+\[
+s_*=\max\left\{2\sqrt P,\frac1{\kappa(p^2+8\alpha/3)}\right\}.
+\]
+If that quadratic coefficient is nonpositive and $\kappa>0$, this unbounded product family has no finite global minimizer of the corrected density. This is a statement about the family, not full metric-space stability.
+\begin{proposition}[Exact ordering transition]
+For the two original branches above, $A_\alpha(5)-A_\alpha(4)=-1/8+12\alpha$. Their ordering reverses at $\alpha=1/96$.
+\end{proposition}
+\begin{proof}
+The difference is $-1/\kappa+(p^2/2)(25-16)+(4\alpha/3)(25-16)=-5/4+9/8+12\alpha$. The zero is $1/96$.
+\end{proof}
+The comparison concerns the original solutions, not the minimizers of the corrected functional. In fact, the continuous minimizer reaches the symmetric boundary $s=4$ at $\alpha=3/128$, which is distinct from the discrete ordering transition. Both transitions are exact within this one-parameter corrected action. More generally, adding $\beta R^2+\gamma|\Ric|^2+\eta|\mathrm{Riem}|^2$ contributes a multiple $(4\beta+2\gamma+4\eta)s^2$ plus a constant at fixed $P$. Hence within this family only the combination $\alpha_{\rm eff}=\alpha+3\beta+\tfrac32\gamma+3\eta$ enters the ordering and minimizer formulas. The Euler density $|\mathrm{Riem}|^2-4|\Ric|^2+R^2=8P$ and the flux term $F\wedge F$ are constant in this comparison. These identities show why the family cannot identify the individual curvature-squared couplings even with exact spectral data. No universal coupling-selection mechanism follows from the example. In particular, Maxwell and Weyl-squared terms both occur at fourth heat order, so time cutoffs alone cannot generally separate their contributions; charge contrast can isolate the Maxwell coefficient, but cannot determine the independent gravitational counterterm.
+
+\subsection*{Conclusion and next verification targets}
+A charged spin geometry provides an explicit representation for gravitational curvature and electromagnetic transport. Marked winding observables provide global reconstruction in a flat model; heat coefficient contrasts recover a specified Einstein--Maxwell functional; the product example demonstrates why physical selection needs information beyond volume and flux, and why observational distinguishability is insufficient for renormalization-independent ordering. The boundary-insertion proposition proves nonsingular divergence preservation for its specified local moves. The weighted Ward theorem establishes exact all-loop closure in the planar single-boundary 1PI sector and its nonsingular maximal-divergence restriction. The singular-closure theorem extends the restricted weighted identity to maximizers of the singular upper power-counting exponent for nonsingular external labels. The immediate extensions are unrestricted graph classification, mixed external singular labels, and actual growth in cases of non-sharp upper bounds. Broader inverse spectral reconstruction, Lorentzian physical realization and selection of renormalized couplings remain distinct mathematical and physical targets.
+
+\paragraph{Reproducibility and scope.} Version 1.1 provides author-side derivations of the stated propositions and theorems. The accompanying reviewer bundle contains the source, two Python standard-library checkers, their execution logs, a verification guide and SHA-256 hashes. The weighted checker passes 343 exact reciprocal identities (127 with a zero of its test function) and 1,000 seeded telescoping controls; the singular checker passes 62,860 insertion/stratum comparisons on small labeled maps. The total of 64,203 counts these distinct checks once, not the singular subsets again. The algebraic test polynomial is not an example satisfying the spectral decay assumptions. The controls do not independently verify the all-loop proof, graph coverage, or amplitude asymptotics. It incorporates the previously reported research results as handoffs, without an independent replay or end-to-end Lean certification. A targeted literature search on 6 December 2026 checked spectral action, twisted heat and Bloch spectra, monopole spin spectra, Einstein--Maxwell geometry and the Ward conjecture; it does not establish global priority. No assertion of priority, physical completion, or full closure of Remark 38 is made here. The monopole-spectrum derivation above supplies a second author-side check. Independent checks should reproduce both derivations, audit the new graph-sector closure and weights, and test the selector against additional allowed counterterms.
+\begin{thebibliography}{99}
+\bibitem{CC} A. H. Chamseddine and A. Connes, \emph{The Spectral Action Principle}, Commun. Math. Phys. 186, 731--750 (1997). \href{https://arxiv.org/abs/hep-th/9606001}{arXiv:hep-th/9606001}.
+\bibitem{Vassilevich} D. V. Vassilevich, \emph{Heat kernel expansion: user's manual}, Phys. Rep. 388, 279--360 (2003). \href{https://arxiv.org/abs/hep-th/0306138}{arXiv:hep-th/0306138}.
+\bibitem{Ward} E.-M. Hekkelman, T. D. H. van Nuland and J. Reimann, \emph{Power Counting in the Spectral Action Matrix Model}, Theorems 25 and 33 and Remark 38, Commun. Math. Phys. 407, 254 (2026). \href{https://doi.org/10.1007/s00220-026-05691-5}{doi:10.1007/s00220-026-05691-5}; \href{https://arxiv.org/abs/2512.14581}{arXiv:2512.14581}.
+\bibitem{OneLoop} T. D. H. van Nuland and W. D. van Suijlekom, \emph{One-loop corrections to the spectral action}, JHEP 05 (2022), 078. \href{https://doi.org/10.1007/JHEP05(2022)078}{doi:10.1007/JHEP05(2022)078}.
+\bibitem{Cyclic} T. D. H. van Nuland and W. D. van Suijlekom, \emph{Cyclic cocycles and one-loop corrections in the spectral action}, preprint (2022), \href{https://arxiv.org/abs/2209.10094}{arXiv:2209.10094}.
+\bibitem{MOI} E.-M. Hekkelman, E. McDonald and T. D. H. van Nuland, \emph{Multiple operator integrals, pseudodifferential calculus, and asymptotic expansions}, preprint (2024), \href{https://arxiv.org/abs/2404.16338}{arXiv:2404.16338}.
+\bibitem{GKM} R. Belliard, S. Charbonnier, B. Eynard and E. Garcia-Failde, \emph{Topological recursion for generalised Kontsevich graphs and $r$-spin intersection numbers}, Selecta Math. (N.S.) 31, 88 (2025). \href{https://doi.org/10.1007/s00029-025-01081-2}{doi:10.1007/s00029-025-01081-2}; \href{https://arxiv.org/abs/2105.08035}{arXiv:2105.08035}.
+\bibitem{CSP} D. J. Wright, \emph{Causal Spectral Projection}, curvature-observability checkpoint 0.2 (26 November 2026), repository source; \href{https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/2026-11-26-csp-curvature-observability/README.md}{curvature-observability research record (supplied link)}.
+\bibitem{Rainich} G. Y. Rainich, \emph{Electrodynamics in the General Relativity Theory}, Trans. Amer. Math. Soc. 27, 106--136 (1925).
+\bibitem{MW} C. W. Misner and J. A. Wheeler, \emph{Classical physics as geometry}, Ann. Phys. 2, 525--603 (1957).
+\bibitem{Asym} D. J. Wright, \emph{Transformation in A/symmetry: A Grand Conjecture for Unified Problems}, internal research manuscript (title as supplied in prior discussion).
+\bibitem{Bloch} C. S. Gordon, P. Guerini, T. Kappeler and D. L. Webb, \emph{Inverse spectral results on even dimensional tori}, Ann. Inst. Fourier 58 (2008), 2445--2501. \href{https://doi.org/10.5802/aif.2420}{doi:10.5802/aif.2420}.
+\bibitem{LeBrun} C. LeBrun, \emph{The Einstein--Maxwell equations, K\"ahler metrics, and Hermitian geometry}, J. Geom. Phys. 91 (2015), 163--171. \href{https://arxiv.org/abs/1411.3992}{arXiv:1411.3992}.
+\bibitem{Jante} R. Jante and B. J. Schroers, \emph{Dirac operators on the Taub-NUT space, monopoles and SU(2) representations}, JHEP 01 (2014), 114, Section 2. \href{https://arxiv.org/abs/1312.4879}{arXiv:1312.4879}.
+\bibitem{NF} D. J. Wright, \emph{NIGHTFALL flagship unification}, repository checkpoint (2 December 2026), \href{https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/FLAGSHIP_UNIFICATION_20261202.md}{source}; blob b825295a5c06dfe3b80bebdc6cca81788980090e.
+\end{thebibliography}
+\end{document}

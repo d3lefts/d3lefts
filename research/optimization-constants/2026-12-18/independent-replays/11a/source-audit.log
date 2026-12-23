@@ -1,0 +1,5 @@
+lean/sharp/Axioms.lean byte-identical SHA256 8ae069131279bcae0de0f8b8135cf8fcf266d1851dabc7030df674b13201ab87
+lean/sharp/Poincare11a/Defs.lean byte-identical SHA256 97e4741958fb77cd590ef7313011dd060fcc65991cfd6d5debaa9004e0574023
+lean/sharp/Poincare11b/LB3.lean byte-identical SHA256 4a9b3271c51bf0839568264a9bfbd1edeb0d0990e4f2cee2aa144f64ecc07be4
+lean/sharp/Poincare11b/Main.lean byte-identical SHA256 0c844bb2d9984bf845bbb6f3b99a7d86948bd43b11403b8184a77e0e927bab1f
+35 author Lean files checked; exactly two import-only edits.

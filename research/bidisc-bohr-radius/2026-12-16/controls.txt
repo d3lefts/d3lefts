@@ -1,0 +1,2 @@
+Lower budget 0.99999800468: negative determinant (REJECTED)
+Larger radius 0.302825198407: transport budget exceeds one (REJECTED)

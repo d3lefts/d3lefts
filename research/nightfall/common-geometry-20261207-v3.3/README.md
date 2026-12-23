@@ -1,0 +1,3 @@
+# A Common Geometry — V3.3
+
+Editorial revision of V3.2; theorem statements and title retained. All eight existing Python checkers freshly replayed; logs, TeX, referee response and guide archived here. The complete review ZIP with the PDF is saved separately in the owner's file library. SHA256SUMS.txt identifies the complete packet, including the PDF; for the repository subset omit the PDF line when checking, or compile the TeX (build metadata can affect PDF hashes). This archive is not a publication or DOI, and no Lean kernel certification is claimed. The separate maximizer-inclusion conjecture, singular upper-bound sharpness, and mixed external singular labels remain outside scope.

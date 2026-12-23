@@ -1,0 +1,1 @@
+PASS: 165 direct arbitrary-partition network comparisons; 4 fanout ranks; 1344 feedback-ring states.

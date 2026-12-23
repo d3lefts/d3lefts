@@ -1,0 +1,13 @@
+{
+  "id": "phaseshift-gaussian-core",
+  "directory": "research/nightfall/2026-12-07-phaseshift-gaussian",
+  "modules": [
+    "Main"
+  ],
+  "declarations": [
+    "Nightfall.PhaseshiftGaussian.unmodulated_bound",
+    "Nightfall.PhaseshiftGaussian.resonant_gap",
+    "Nightfall.PhaseshiftGaussian.resonant_positive",
+    "Nightfall.PhaseshiftGaussian.gaussian_window_tail"
+  ]
+}

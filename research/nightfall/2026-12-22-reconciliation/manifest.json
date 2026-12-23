@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "scope": {
+    "period_start": "2026-12-01",
+    "period_end": "2026-12-22",
+    "calendar": "UTC discovery timestamps; December 22 audit",
+    "repository": "d3lefts/d3lefts",
+    "baseline_commit": "5490ece595cf64b488f4c17ceeacadb7947acc92",
+    "baseline_tree": "8b0d18249b3a5d021e7df7ba0c4ee72bc7408409",
+    "scope_statement": "Inventory and source/status reconciliation, not exhaustive proof review or permission to publish all private drafts."
+  },
+  "inventory": {
+    "repository_tree_entries": 4534,
+    "repository_blobs": 4037,
+    "repository_directories": 497,
+    "tree_listing_truncated": false,
+    "library_items_metadata": 1160,
+    "library_pages": 6,
+    "library_extension_counts": {
+      "png": 76,
+      "zip": 509,
+      "md": 61,
+      "pdf": 275,
+      "jpeg": 13,
+      "mp4": 4,
+      "tex": 72,
+      "py": 84,
+      "patch": 4,
+      "xlsx": 2,
+      "docx": 4,
+      "jpg": 1,
+      "gz": 3,
+      "txt": 26,
+      "sha256sums(5)": 1,
+      "sha256sums(4)": 1,
+      "html": 2,
+      "json": 5,
+      "sha256sums(3)": 1,
+      "sha256sums(2)": 1,
+      "sha256sums(1)": 1,
+      "log": 8,
+      "hex": 1,
+      "sha256": 1,
+      "tsv": 1,
+      "lean": 3
+    },
+    "research_filename_candidates": 932,
+    "other_or_ambiguous_metadata": 228,
+    "selected_documents_text_read": 32,
+    "basename_size_match_candidates": 36,
+    "duplicate_candidate_groups": 180,
+    "duplicate_policy": "Name-size matches are leads only, never content/hash equality or grounds to delete. All originals retained; off-main sources referenced by immutable commit where known."
+  },
+  "verification_legend": {
+    "repository_present": "Observed path or exact public GitHub metadata, not proof verification",
+    "manuscript_claim": "Selected source text retrieved, no full review",
+    "prior_report": "Earlier conversation or ledger assertion, not freshly reproduced",
+    "historical_scoped_kernel": "Source-pinned previous successful run and its declared scope, not full revised manuscript",
+    "external_source_inaccessible": "Source retrieval failed; no claim inferred",
+    "pending": "Open obligation; no automatic promotion"
+  },
+  "prior_reconciliations": [
+    "research/nightfall/FLAGSHIP_UNIFICATION_20261202.md",
+    "research/nightfall/LATEST_FINDINGS_20261209.md",
+    "research/nightfall/LATEST_FINDINGS_20261214.md",
+    "research/nightfall/LATEST_FINDINGS_20261216.md",
+    "research/nightfall/formalization/CERTIFICATE_INDEX.md",
+    "papers/flagship-corpus.json"
+  ],
+  "baseline_dated_directories": [
+    {
+      "path": "research/archive/workflows/2026-12-06",
+      "tree_sha": "b687aff72764084ab0be653d6d97af43265e0c00",
+      "blob_count": 2
+    },
+    {
+      "path": "research/bidisc-bohr-radius/2026-12-16",
+      "tree_sha": "3c1583e72d08e8e8be5e7651b96a251852f2cd34",
+      "blob_count": 13
+    },
+    {
+      "path": "research/erdos-minimum-overlap/2026-12-14",
+      "tree_sha": "8852729efdfbe0d361899b2321e668415026fbdb",
+      "blob_count": 10
+    },
+    {
+      "path": "research/lebesgue-universal-cover/2026-12-16",
+      "tree_sha": "6a46acb2efe4932316625c3ac537602498bd45e6",
+      "blob_count": 11
+    },
+    {
+      "path": "research/nightfall/2026-12-02-generation-extraction-checkpoint",
+      "tree_sha": "a76e9b7d93c8dde27deccac412e31802bd33569b",
+      "blob_count": 4
+    },
+    {
+      "path": "research/nightfall/2026-12-02-nonlinear-shadow-frontier",
+      "tree_sha": "c20b6f9c2d88854cf81e80c060aba5f1386601e0",
+      "blob_count": 3
+    },
+    {
+      "path": "research/nightfall/2026-12-02-shadow-collision-certificates",
+      "tree_sha": "258e4fbafbab24ce7a0b3d400ab17f8d7746f525",
+      "blob_count": 3
+    },
+    {
+      "path": "research/nightfall/2026-12-04-observation",
+      "tree_sha": "102e4380d2db29f28e84ea88a1e5499eee92de63",
+      "blob_count": 14
+    },
+    {
+      "path": "research/nightfall/2026-12-05-general-causal-ledger",
+      "tree_sha": "06061dd5a6d3c710b2fc8d66ea5b1b53804d4d66",
+      "blob_count": 2
+    },
+    {
+      "path": "research/nightfall/2026-12-06-global-self-projection",
+      "tree_sha": "3486d26bbd02e72bd7823dd1b9e1bb58de1a19b9",
+      "blob_count": 28
+    },
+    {
+      "path": "research/nightfall/2026-12-07-phaseshift-gaussian",
+      "tree_sha": "78d8bbec35ebccd924c22c763dd82416f66db45d",
+      "blob_count": 3
+    },
+    {
+      "path": "research/nightfall/2026-12-09-branch-magic",
+      "tree_sha": "6a4304e17d0daff41dc2cd247b7df9ef8865ec5d",
+      "blob_count": 2
+    },
+    {
+      "path": "research/nightfall/2026-12-09-generation-extraction-v6.1",
+      "tree_sha": "aa4a0a5b092b3160f18f05a40610fa9f31b080a6",
+      "blob_count": 3
+    },
+    {
+      "path": "research/nightfall/common-geometry-20261206",
+      "tree_sha": "aa0a32ba4a1c4f05250f4c3076597d98b1b343c0",
+      "blob_count": 8
+    },
+    {
+      "path": "research/nightfall/common-geometry-20261207-v3.3",
+      "tree_sha": "aec9733b4b6218c178fa61b96045b1c4625a185a",
+      "blob_count": 21
+    },
+    {
+      "path": "research/nightfall/common-geometry-20261207-v5.0",
+      "tree_sha": "5ba9dd5636172bfa7f63783f503f8fceb3c02dd0",
+      "blob_count": 27
+    },
+    {
+      "path": "research/nightfall/external-methods/abc-lean-20261218",
+      "tree_sha": "a624f1ad9d0b67ad5d02a6623d3958567b5373bb",
+      "blob_count": 7
+    },
+    {
+      "path": "research/nightfall/external-methods/anthropic-isp-20261202",
+      "tree_sha": "837e745ec19a1eb3936539b411d0907592c04a99",
+      "blob_count": 1
+    },
+    {
+      "path": "research/nightfall/external-methods/arithmetic-local-global-20261219",
+      "tree_sha": "5b29ab3f48229d5a2cc8ef6ee8999464b4b73850",
+      "blob_count": 2
+    },
+    {
+      "path": "research/nightfall/external-methods/hodge-four-plus-two-residual-20261202",
+      "tree_sha": "c33a97cb90a26f26c6180013b00968b91c302f33",
+      "blob_count": 1
+    },
+    {
+      "path": "research/nightfall/external-methods/laver-reflection-20261218",
+      "tree_sha": "c8b0b108a403254dc54b3b858c5c255c55187488",
+      "blob_count": 3
+    },
+    {
+      "path": "research/nightfall/external-methods/nielsen-hopf-20261203",
+      "tree_sha": "960e0776cffcdcfe7938267b8d1ec010c792215e",
+      "blob_count": 1
+    },
+    {
+      "path": "research/nightfall/external-methods/polynomial-arithmetic-observation-20261208",
+      "tree_sha": "44b2055c4b3a429022b35e3ab32183d0b7ab266c",
+      "blob_count": 1
+    },
+    {
+      "path": "research/nightfall/external-methods/representation-fibers-20261218",
+      "tree_sha": "20aa43f2b1e741cc54129ab57c9247ec27183911",
+      "blob_count": 3
+    },
+    {
+      "path": "research/optimization-constants/2026-12-16",
+      "tree_sha": "37b3b24841f0a663ed4522b91a2941204c52891e",
+      "blob_count": 168
+    },
+    {
+      "path": "research/optimization-constants/2026-12-17",
+      "tree_sha": "9784ca278f70a72d4635950cb7ec27776e22df76",
+      "blob_count": 78
+    },
+    {
+      "path": "research/optimization-constants/2026-12-18",
+      "tree_sha": "e13f3727574842f34d0dfef587a0b02acf608fd0",
+      "blob_count": 37
+    },
+    {
+      "path": "research/reciprocal-fourier/2026-12-15",
+      "tree_sha": "0d90e04540c5656a8b4eddc2a83b83534b772336",
+      "blob_count": 4
+    },
+    {
+      "path": "research/sign-uncertainty/2026-12-15",
+      "tree_sha": "a520c76f907074e21ca235b2c472eb55c4c4eac0",
+      "blob_count": 6
+    },
+    {
+      "path": "research/spencer-discrepancy/2026-12-16",
+      "tree_sha": "f6f6641b31a4bd964cd867f0378c293ec2fe2495",
+      "blob_count": 9
+    }
+  ],
+  "baseline_external_note_paths": [
+    "research/nightfall/external-ingestions/2026-12-10_DEDUCTIVE_REASONING_DEPTH.md",
+    "research/nightfall/external-ingestions/2026-12-12_MIRA_MATH_RELEASE.md",
+    "research/nightfall/external-ingestions/2026-12-12_OPENAI_MATH_RELEASE.md",
+    "research/nightfall/external-ingestions/2026-12-18_ABC_LEAN.md",
+    "research/nightfall/external-ingestions/2026-12-18_BADAPPLE_REPRESENTATION.md",
+    "research/nightfall/external-ingestions/2026-12-18_LAVER_REFLECTION.md",
+    "research/nightfall/external-ingestions/2026-12-19_OPENAI_MATH_386.md",
+    "research/nightfall/external-methods/2026-12-08_CONTROLLED_PARALLEL_DISCOVERY.md",
+    "research/nightfall/external-methods/abc-lean-20261218/README.md",
+    "research/nightfall/external-methods/anthropic-isp-20261202/README.md",
+    "research/nightfall/external-methods/arithmetic-local-global-20261219/README.md",
+    "research/nightfall/external-methods/hodge-four-plus-two-residual-20261202/README.md",
+    "research/nightfall/external-methods/laver-reflection-20261218/README.md",
+    "research/nightfall/external-methods/nielsen-hopf-20261203/README.md",
+    "research/nightfall/external-methods/polynomial-arithmetic-observation-20261208/README.md",
+    "research/nightfall/external-methods/representation-fibers-20261218/README.md"
+  ],
+  "new_external_note_paths": [
+    "research/nightfall/external-ingestions/2026-12-22_HANHIMAKI_GAUSSIAN_PERIOD.md",
+    "research/nightfall/external-ingestions/2026-12-22_POVEDA_ULTIMATE_L.md",
+    "research/nightfall/external-ingestions/2026-12-16_ZHANG_ECDLP.md",
+    "research/nightfall/external-ingestions/2026-12-20_WU_ECDLP.md",
+    "research/nightfall/external-ingestions/2026-12-21_ARITHMETIC_TENSOR_GEOMETRY.md",
+    "research/nightfall/external-ingestions/2026-12-20_QR_TENSOR.md",
+    "research/nightfall/external-ingestions/2026-12-22_ANTHROPIC_CRYPTO_NOTES.md"
+  ],
+  "other_external_corpus_pins": [
+    {
+      "author": "Davis and contributors",
+      "url": "https://github.com/1337isnot1337/solved-conjectures/tree/66011b0f6f3f049f730395861fbfef963a824fca",
+      "status": "prior_source_ledger"
+    },
+    {
+      "author": "Mira-Cult and contributors",
+      "url": "https://github.com/Mira-Cult/math/tree/85b63806bb4c38a7615f8bb7b33cc95835236d92",
+      "status": "prior_source_ledger"
+    },
+    {
+      "author": "OpenAI Math and cited authors",
+      "url": "https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676",
+      "status": "prior_source_ledger"
+    },
+    {
+      "author": "Alpöge, anonymous collaborator and Claude; audit by Andrew Sutherland",
+      "url": "https://github.com/Deicyde/alpoge-dec14/tree/0cb509cce46cf3c52b5514417d83a031936988ce",
+      "audit_url": "https://math.mit.edu/~drew/alpoge-anon-claude/",
+      "status": "prior_source_ledger_and_reported_external_audit"
+    },
+    {
+      "author": "skyho0526",
+      "url": "https://github.com/skyho0526/perfect-mondrian-partition/tree/17e4caa35884f07043b6e4f767c47334f754e091",
+      "status": "prior_report_exact_finite_replay"
+    },
+    {
+      "author": "Davis, Ivanisvili, Tao and contributors",
+      "url": "https://github.com/teorth/optimizationproblems/tree/965c866653906f1a4bf5373ff30e21528bca0b3c",
+      "status": "historical_benchmark_pin"
+    },
+    {
+      "author": "Gautam Botrel",
+      "url": "https://github.com/gbotrel/orbit-batch/tree/562b78547e9fba1089b89488098611b78d52f656",
+      "status": "resolved_commit_comparator_not_replayed"
+    },
+    {
+      "author": "Fajas Descamps, Koller, Sergo, Duranthon, Zdeborová",
+      "url": "https://arxiv.org/abs/2612.12049v1",
+      "status": "primary_landing_page_confirmed_existing_intake"
+    },
+    {
+      "author": "Left to Solve",
+      "url": "https://lefttosolve.com/about",
+      "status": "discovery_index_not_theorem"
+    }
+  ],
+  "links": {
+    "findings": "research/nightfall/2026-12-22-reconciliation/FINDINGS.md",
+    "formal_records": "research/nightfall/2026-12-22-reconciliation/FORMAL_RECORDS.md",
+    "transfers": "research/nightfall/2026-12-22-reconciliation/TRANSFER_LEDGER.md",
+    "tao_submissions": "research/nightfall/2026-12-22-reconciliation/tao-submissions.json",
+    "discovery_graph": "research/nightfall/2026-11-task-distinction-engineering/DISCOVERY_GRAPH.json"
+  },
+  "unresolved": [
+    {
+      "source": "Arithmetic Tensor Geometry I & II",
+      "status": "All 4 originals recovered and byte-hashed; 320 lexical result records; rights, full logical proof audit and downstream Witt-jet validation remain open.",
+      "next": "Review imported compression/master inequality and exceptional-prime interface; no originals in public Git."
+    },
+    {
+      "source": "Library archive and manuscript versions",
+      "status": "all 1160 metadata entries retrieved, selected text read; substantively classify ambiguous names, inspect and hash nested archives, verify duplicate bytes; private holders not moved to public Git",
+      "next": "match by hash and exact theorem mapping; source/rights review"
+    },
+    {
+      "source": "Complete conversation corpus",
+      "status": "targeted prior-context search retrieved reports, not complete raw transcript export",
+      "next": "recover additional missing conversations or original checkpoint files"
+    },
+    {
+      "source": "Recoverability / EFSC and other revised flagship full proofs",
+      "status": "historical scoped runs and branch metadata recovered; latest runs in progress at fetch, no all-claims E2E",
+      "next": "exact manuscript to declaration and CI log audit"
+    },
+    {
+      "source": "QR tensor fragment",
+      "status": "origin/model/rights unknown; private source retained",
+      "next": "establish provenance and explicit rights before scientific use or redistribution"
+    },
+    {
+      "source": "Poveda PDF",
+      "status": "source previously read; stable version/license not established; proof unreviewed",
+      "next": "immutable version and specialist dependency audit"
+    },
+    {
+      "source": "Tao submissions",
+      "status": "126 authenticated account records; referenced evidence archives/hashes not all dereferenced, coauthor submissions and too-new or unfiled candidates not assured",
+      "next": "compare current upstream frontier and replay missing artifacts separately"
+    },
+    {
+      "source": "Full completeness",
+      "status": "not proven; this manifest is explicit evidence coverage and gap inventory",
+      "next": "close unresolved items, do not infer complete byte-level recovery"
+    }
+  ],
+  "supplemental_intakes": [
+    {
+      "source": "Anthropic crypto-notes",
+      "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+      "index": "research/nightfall/external-methods/anthropic-crypto-notes-20261222/manifest.json",
+      "note_directories": 223,
+      "scope": "Recursive source inventory, documentation and selected exact finite checks; not full proof replay."
+    },
+    {
+      "source": "Arithmetic Tensor Geometry I & II",
+      "index": "research/nightfall/external-methods/arithmetic-tensor-geometry-20261222/README.md",
+      "source_files": 4,
+      "pdf_pages": 781,
+      "theorem_environment_records": 320,
+      "scope": "Full byte recovery, lexical dependency inventory, selected proof inspection and independent finite tests; full proof review pending."
+    },
+    {
+      "source": "HuhDept/WinRust",
+      "commit": "4ea82b718719a884e2545eb29418ab32b86a1f1e",
+      "index": "research/nightfall/external-methods/winrust-20261222/manifest.json",
+      "scope": "970-blob source inventory, 62 targeted reads, signature and model tests, source-qualified lifecycle theory; no Windows runtime."
+    },
+    {
+      "source": "NIGHTFALL flagship symbolic edit-power extension",
+      "index": "research/nightfall/recoverability-symbolic-edit-20261222/README.md",
+      "scope": "Standalone mathematical extension; symbolic upper bound, finite-locus exact theorem, singular redundancy order transition, exact checker; no proof promotion."
+    },
+    {
+      "source": "NIGHTFALL Structural Transition Theory",
+      "index": "research/nightfall/structural-transition-theory-20261222/README.md",
+      "scope": "Standalone author-side universal symbolic saturation, effective Taylor elimination, exact five-node cutoff for three axes, arithmetic valuation and conditional quantum transfer; separate finite checker and hashes; no Lean or novelty promotion."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+211 bilinear specialization matrices: 593
+218 cube vertices / constructive essentiality: 32766
+213 normalized four-base pools / two-base counterexamples: (2600, 4)
+220 basic entropy inequalities / Zhang-Yeung slack: (8192, -1)
+208 quadratic Boolean functions: 2048
+PASS: exact finite tests only; general proofs and Lean not replayed

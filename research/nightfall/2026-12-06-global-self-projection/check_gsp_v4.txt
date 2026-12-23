@@ -1,0 +1,3 @@
+PASS exact trace basis / arbitrary local partitions / original-replacement equivalence: 140
+PASS non-lumpable trace-equivalence counterexample and replacement
+PASS proper lifted recurrent networks: 3 (binary, 4/5/6 nodes)

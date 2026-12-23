@@ -1,0 +1,3 @@
+c7 20 bottleneck 77 n77 excess 20 uniform bound 62/19
+c7 19 bottleneck 143 n77 excess 19 uniform bound 463/142
+PASS: new uniform bound 463/142; all 239 cases agree.

@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import {createServer} from "node:http";
 import {readFile} from "node:fs/promises";
 import {join,normalize,resolve,sep} from "node:path";
 import {chromium} from "playwright-core";
 
 const root=resolve("docs");
-const pages=["index.html","living-paper.html","erdos-paper.html","join.html","constellation.html","review.html","evidence.html","agenda.html","research.html","exact-research.html","desk.html","frontier.html","portfolio.html","product-space-influence.html","theory.html"];
+const pages=["index.html","living-paper.html","erdos-paper.html","join.html","constellation.html","review.html","evidence.html","agenda.html","research.html","exact-research.html","desk.html","frontier.html","portfolio.html","product-space-influence.html","theory.html","optimization-frontier.html","discovery-journal.html","atlas.html"];
 const types={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".svg":"image/svg+xml"};
 const server=createServer(async (req,res)=>{
  try{
@@ -50,11 +51,93 @@ try{
     assert.equal(await nav.isVisible(),false,file+" Escape closes menu");
     assert.equal(await menu.getAttribute("aria-expanded"),"false",file+" Escape state");
    }
+   if(file==="theory.html"){
+    const nodes=page.locator(".theory-node");
+    assert.equal(await nodes.count(),29,"Theory atlas retains all original and extension nodes");
+    const boxes=await nodes.evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {id:e.dataset.node,x:r.x,y:r.y,w:r.width,h:r.height}}));
+    for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){
+     const a=boxes[i],b=boxes[j];
+     assert.ok(!(a.x<b.x+b.w-1&&b.x<a.x+a.w-1&&a.y<b.y+b.h-1&&b.y<a.y+a.h-1),a.id+" overlaps "+b.id+" at "+width);
+    }
+   }
+   if(file==="optimization-frontier.html"||file==="discovery-journal.html"){
+    const count=page.locator("#dv-count"), q=page.locator("#dv-search");
+    const n=await page.locator("[data-discovery-item]").count();
+    assert.ok(n>0,file+" static entries");
+    assert.equal(await count.innerText(),n+" of "+n+" entries");
+    await q.fill("definitely-no-matching-discovery-xyz");
+    assert.equal(await count.innerText(),"0 of "+n+" entries");
+    await page.getByRole("button",{name:"Clear",exact:true}).click();
+    assert.equal(await count.innerText(),n+" of "+n+" entries");
+    assert.equal(await page.locator("[data-discovery-item]:visible").count(),n);
+    assert.equal(await page.locator(".nf-journey-rail,.nf-process-thread").count(),0,"No redundant navigation on discovery views");
+   }
+   if(file==="atlas.html"){
+    const cards=page.locator("[data-path-card]"), total=await cards.count();
+    assert.equal(total,14,"Five historic mechanisms, seven theory pathways, two source notes");
+    assert.equal(await page.locator(".mp-passport").count(),11);
+    await page.locator("#mp-search").fill("rigidity");
+    assert.ok(await page.locator("[data-path-card]:visible").count()>0);
+    await page.locator("#mp-relation").selectOption("note");
+    assert.equal(await page.locator("[data-path-card]:visible").count(),2);
+    await page.locator("#mp-search").fill("no-such-mathematical-pathway-xyz");
+    assert.equal(await page.locator("[data-path-card]:visible").count(),0);
+    await page.locator("#mp-reset").click();
+    assert.equal(await page.locator("[data-path-card]:visible").count(),total);
+    await page.locator("#path-finite-limit summary").click();
+    assert.equal(await page.locator("#path-finite-limit").getAttribute("open"),"");
+    assert.ok(await page.locator("#path-finite-limit a[href='theory.html?node=q2-l2#theory-inspector']").first().isVisible());
+    await page.locator("#path-finite-limit summary").click();
+   }
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
    if(overflow>3){
     const culprits=await page.evaluate(()=>[...document.body.querySelectorAll("*")].map(el=>({el,rect:el.getBoundingClientRect()})).filter(x=>x.rect.right>innerWidth+3&&x.rect.width>0).slice(0,8).map(x=>({tag:x.el.tagName,class:x.el.className?.baseVal??x.el.className,scrollWidth:x.el.scrollWidth,right:Math.round(x.rect.right)})));
     assert.fail(file+" horizontal overflow "+overflow+"px at "+width+"; culprits="+JSON.stringify(culprits));
    }
+  }
+  if(width===390||width===1440){
+   const ctx=page.context();
+   const headers={"access-control-allow-origin":"*"};
+   let version=0;
+   const entry=(i)=>({run:800010+i,job:900001,declaration:"Nightfall.AtlasFixture.endpoint"+i,blob:String(2+i).repeat(40),head:"1".repeat(40),path:"research/nightfall/Fixture.lean",line:4,kind:"observed-named-ci-report",axioms:[]});
+   const chunkBody=JSON.stringify([entry(0),entry(1)]);
+   const digest=createHash("sha256").update(chunkBody).digest("hex");
+   const chunkPath="proof-receipt-batches/records-"+digest+".json";
+   const routes=[
+    ["https://raw.githubusercontent.com/**/"+chunkPath,r=>r.fulfill({headers,contentType:"application/json",body:chunkBody})],
+    ["**/git/ref/heads/proof-receipt-data",r=>r.fulfill({headers,json:{object:{sha:String(2+version).repeat(40)}}})],
+    ["https://raw.githubusercontent.com/**/proof-receipts-manifest.json",r=>r.fulfill({headers,json:{schema:"nightfall.proof-receipt-shards.v1",summary:{count:version?2:1,unique:version?2:1,unresolved:0,rows:version?[entry(0),entry(1)]:[entry(0)]},shards:{records:[{path:chunkPath,sha256:digest,count:2,bytes:Buffer.byteLength(chunkBody)}],unresolved:[]},last_scan:{utc:"2026-12-18T01:00:00Z",budget_exhausted:true}}})],
+    ["https://raw.githubusercontent.com/**/proof-receipts-live.json",r=>r.fulfill({headers,json:{schema:"nightfall.proof-receipt-index.v1",records:version?[entry(0),entry(1)]:[entry(0),entry(0)],last_scan:{utc:"2026-12-18T01:00:00Z",budget_exhausted:true},unresolved:[{}]}})],
+    ["https://raw.githubusercontent.com/**/CLAIMS.json",r=>r.fulfill({headers,json:{schema_version:"1.0",claims:[{id:"NF-ATLAS-LIVE",title:"New catalogue claim",validity:"analytic"}]}})],
+    ["**/recent-research.json",r=>r.fulfill({headers,json:{schema:"nightfall.recent-research-passports.v1",claims:[{id:"journal-"+version,title:"Live journal discovery "+version,tier:"analytic"}]}})]
+   ];
+   for(const [url,handler] of routes)await ctx.route(url,handler);
+   await page.goto(origin+"evidence-atlas.html",{waitUntil:"load"});
+   await page.getByText("Published Lean receipt feed",{exact:false}).waitFor();
+   assert.equal(await page.locator("#ea-endpoint-total").innerText(),"1");
+   await page.locator("#ea-search").fill("New catalogue claim");
+   await page.getByRole("heading",{name:"New catalogue claim"}).waitFor();
+   version=1;
+   await page.getByRole("button",{name:"Check for updates"}).click();
+   await page.locator("#ea-search").fill("Live journal discovery 1");
+   await page.getByRole("heading",{name:"Live journal discovery 1"}).waitFor();
+   await page.getByRole("button",{name:"Recent Lean receipts"}).click();
+   await page.locator("#ea-search").fill("endpoint1");
+   await page.getByRole("heading",{name:"Nightfall.AtlasFixture.endpoint1"}).waitFor();
+   assert.equal(await page.locator("#ea-endpoint-total").innerText(),"2");
+   await page.getByRole("button",{name:"Outside reviews"}).click();
+   await page.locator("#ea-search").fill("C-74");
+   await page.getByRole("heading",{name:"Sidon · all 28 progression constraints essential"}).waitFor();
+   const [csv]=await Promise.all([page.waitForEvent("download"),page.getByRole("button",{name:"Export filtered CSV"}).click()]);
+   assert.equal(csv.suggestedFilename(),"nightfall-evidence-reviews.csv");
+   assert.ok((await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=3,"Evidence Atlas fits "+width+"px");
+   await page.goto(origin+"proof-receipts.html",{waitUntil:"load"});
+   await page.getByText("Showing recent named receipts.",{exact:false}).waitFor();
+   await page.getByRole("button",{name:"Load full receipt index"}).click();
+   await page.getByText("Full published index loaded.",{exact:false}).waitFor();
+   await page.locator("#receipt-search").fill("endpoint1");
+   await page.getByRole("heading",{name:"Nightfall.AtlasFixture.endpoint1"}).waitFor();
+   for(const [url,handler] of routes)await ctx.unroute(url,handler);
   }
   // The Theory Atlas is a real browser integration, not merely a JSON join.
   await page.goto(origin+"theory.html",{waitUntil:"load"});

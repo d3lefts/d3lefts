@@ -1,0 +1,11 @@
+PASS: K=12 (N=91), r=7471/24671 = 0.302825179360382...
+  B     = 0.999998006554733...
+  tail  = 0.000001892850882...
+  slack = 0.000000100594384... (> 0 EXACT)
+  Main (91x91) EXACT SPD: PASS (min diag-dom margin >= 0.9999999993) [0.04s]
+  All 88/88 Cube blocks (182x182) EXACT SPD: PASS (min margin >= 0.9999980601) [10.15s]
+  Total pure-stdlib zero-float verification time: 11.11s
+Independent FLINT determinant: exact match
+New Main exact determinant: positive; positive definite by rank-one downdate
+Transport slack: 5.34274232641077306883809513609E-12
+PASS exact lower bound: 60565039681/200000000000

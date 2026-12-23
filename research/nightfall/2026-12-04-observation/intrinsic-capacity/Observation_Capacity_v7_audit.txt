@@ -1,0 +1,37 @@
+IOC v7.0 | 2026-12-04 | author-side consolidation
+Build: pdflatex -interaction=nonstopmode -halt-on-error Observation_Capacity_v7.tex (twice); success.
+Pages:           34
+
+Exact replays (all passed):
+associativity failures 51 / 125
+bad slice counts (16, 15, 16) of 25
+quadrangle failures 1176 / 3125
+minimum group-isotopy Hamming distance 8/25 witness ((0, 1, 2, 3, 4), (0, 1, 2, 3, 4), (0, 1, 2, 3, 4))
+c* rational bracket 576769114403/10000000000000 1153538228807/20000000000000
+V6 path certificate minors: [Fraction(1396, 1), Fraction(1267568, 1), Fraction(396748784, 1), Fraction(2252083388, 1), Fraction(10879325248, 1), Fraction(26618300928, 1)] bound: 17/256
+V6 cycle certificate bound: 1/10 explicit L5 witness verified
+regular 4x4 binary matrices: 140 non-biclique: 96 all pattern extensions passed
+L5 finite-dimensional simulator error: 3/5
+p* in (0.40717287909979261, 0.40717287909979263)
+capacity in (1.467791704660937, 1.467791704660939)
+all exact V6 checks passed
+L5 exact spectral lower bound = 3(4-sqrt(6))/25
+L5 finite localizable upper bound = 223/500
+All v6.1 exact checks passed
+0 1 2 3 4 5
+1 3 6 4 7 8
+2 9 10 11 12 13
+3 4 14 7 15 16
+4 7 11 15 17 18
+5 19 9 20 18 4
+PASS: 1296 ordered cell comparisons, 21 blocks, all row/column injectivity and presentation constraints.
+Cross-block word (u a)(a u)^-1: Britton-reduced form ([1, -1, 1, -1], [0, 1, 1, -1, -1])
+
+SHA-256:
+6ee40b5861da6b18b8e49fa1b20cc87e6ddc0a754e036033cf1694c0f754feda  Observation_Capacity_v7.pdf
+def3dbec04a9d6f89e5318e0dbf0eb2d89fd39e98dbd122b975a632135e70dd5  Observation_Capacity_v7.tex
+4cd11a81e72101c022da14e22bd5776d1c132e35f39e9a51b8234a4621869bc9  check_observation_capacity_v6.py
+546b295fba97bcc5b138749106e9c2fbdda026bb103a645fb7f3356f32f77b68  check_observation_capacity_v6_1.py
+243e658540b20f29f7257f0cd223e7a1cf71dda439a8f2f5b746593307d0fced  check_coset_localization_bs23.py
+
+Scope: new Section 11 written proofs not independently reviewed or Lean-certified; SDP convergence theorem not a numerical solve; targeted references only. No repository modification.

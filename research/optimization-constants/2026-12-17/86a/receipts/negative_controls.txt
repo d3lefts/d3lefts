@@ -1,0 +1,10 @@
+-- neg1_bound
+rejected exact: exact part: FAILED; bound T/m = 762288471190493457847571192915/422212465065984065788144779264 = 1.805461785860258; sum b deg / m = 0.9018514519; 5419 support cells; 27 weighted auxiliaries
+-- neg2_weight
+integrals: 27 auxiliaries, all certified > 0; smallest 1.0000099433e-09 (auxiliary 1)
+positivity: 5419 support cells, 83311 intervals, 1891 failed; smallest certified lower bound 1.0639e-08 (cell 1038 at 0.2602500916)
+NOT CERTIFIED
+-- neg3_density
+integrals: 27 auxiliaries, FAILED; smallest -1.2981653893e-05 (auxiliary 2)
+positivity: 5419 support cells, 115497 intervals, 2719 failed; smallest certified lower bound 1.0757e-08 (cell 1792 at 0.5731247067)
+NOT CERTIFIED

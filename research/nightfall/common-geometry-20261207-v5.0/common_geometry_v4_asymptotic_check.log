@@ -1,0 +1,6 @@
+L=2 rooted maximal proper one-point maps by E: {2: 1, 3: 2, 4: 1}
+Exact leading summands checked: 40 all five symmetrized sums zero
+Vacuum labelled counts: {2: 8, 3: 24} symmetry-weighted counts: {2: Fraction(1, 1), 3: Fraction(1, 2)}
+Second-order exact target: 4961250/37969 relative errors: [0.016518944623738145, 0.004095704219554394, 0.0010218178565159365, 0.0002553229929204917]
+Rational-filter r=3,s=1 second-order target: 826875/37969 relative errors: [0.023727681166545403, 0.0058722572482416075, 0.001464372035271386, 0.0003658628091644926]
+Regular electrovacuum pair: exact Einstein equations, common volume/flux, charge gap 95/108, two common external squared labels.

@@ -1,0 +1,1 @@
+PASS randomized initialization: 4 exact rational families, all initial states and binary record words through length six.

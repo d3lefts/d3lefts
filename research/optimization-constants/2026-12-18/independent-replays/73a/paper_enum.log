@@ -1,0 +1,8 @@
+Appendix A (fixed basis, up to equivalence): [(424, 11), (2340, 22), (3976, 10), (2080, 9)]
+Verified the cube identification.
+Path case: 4896 matrices. Minimum leading principal minors: [221544, 44831529600, 5428714928665600, 15293550835041024000]
+Directions in order of the theorem [37, 37, 28, 21]
+Octahedron, sites before permutation [(0, 0, 0), (0, 0, 2), (-1, 1, 1), (1, 1, 1)]
+Corner test 1024 of 4096 sectors, 29 orbits [(8, 2), (24, 12), (48, 15)]
+Four sets and certificate counts checked. No upper bound for the four sets is assumed.
+Small checks passed. The three width calculations are separate.

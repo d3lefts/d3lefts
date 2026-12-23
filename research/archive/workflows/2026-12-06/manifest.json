@@ -1,0 +1,1854 @@
+{
+  "schema": "nightfall.workflow-custody.v1",
+  "source_commit": "5388461480b15aa9f5d1a49cfc31e89d8c82cdc5",
+  "scope": "Workflow definitions on main, not proof receipts or proof status",
+  "before_count": 458,
+  "retired": [
+    {
+      "original_path": ".github/workflows/nightfall-jensen-receipt-archive.yml",
+      "archive_path": "research/archive/workflows/2026-12-06/nightfall-jensen-receipt-archive.yml",
+      "blob": "9ebd9faf8ef2361ec6c9a5ce0f013cb08126530c",
+      "reason": "One-shot artifact archival complete; raw receipt and register present on main.",
+      "receipt_paths": [
+        "docs/nightfall-jensen-receipts-20261118/mixture-receipt.json",
+        "docs/nightfall-jensen-receipts-20261118/register.json"
+      ],
+      "source_run": 44456342019
+    }
+  ],
+  "retained_count": 457,
+  "definitions": [
+    {
+      "path": ".github/workflows/agentdojo-offline-analysis.yml",
+      "blob": "0dcf8873bb57193e1117a54e8e3ccee2fb5da70f"
+    },
+    {
+      "path": ".github/workflows/audit-external-c1d.yml",
+      "blob": "38f28fcfb2ef15b9c222f2111d018ce3f2541dd5"
+    },
+    {
+      "path": ".github/workflows/audit-live-pages.yml",
+      "blob": "43cdccb6fc3a09ae460de1ed87682038cb760ec6"
+    },
+    {
+      "path": ".github/workflows/axiom-tile-sumset-threshold.yml",
+      "blob": "94f36b6e13b964a1745915f5a6c0b2c898eb427d"
+    },
+    {
+      "path": ".github/workflows/cgshop-2027-250.yml",
+      "blob": "83a314581985b5da0dd377432e246f55b53648c2"
+    },
+    {
+      "path": ".github/workflows/change-stable-safety-audit.yml",
+      "blob": "f248a656464e5b3035ce07870381e18d46cc2388"
+    },
+    {
+      "path": ".github/workflows/change-stable-safety-proof-audit.yml",
+      "blob": "031657b761f35e06a50355e4b852c1ae40e18e8a"
+    },
+    {
+      "path": ".github/workflows/commonwealth-app-ci.yml",
+      "blob": "72528468825a6aba5ce16732b9924c66483a7a3f"
+    },
+    {
+      "path": ".github/workflows/commonwealth-assurance-finite.yml",
+      "blob": "a1b9048e9487d50b802291e7efb549fe1bed2b04"
+    },
+    {
+      "path": ".github/workflows/commonwealth-assurance-lean.yml",
+      "blob": "c6ddcc3e9c10e3336f3ce8866a47d91df5b3dcb2"
+    },
+    {
+      "path": ".github/workflows/commonwealth-browser.yml",
+      "blob": "d54f866aa6d54eebfba3f8d73e9a3aa7a93d063a"
+    },
+    {
+      "path": ".github/workflows/commonwealth-comprehensive-browser.yml",
+      "blob": "758916bf1ef32e93de81510ed778172259407e97"
+    },
+    {
+      "path": ".github/workflows/commonwealth-historical-ci.yml",
+      "blob": "5161167ae7422dc996797f8935de45ca6647071c"
+    },
+    {
+      "path": ".github/workflows/commonwealth-intelligence-lab.yml",
+      "blob": "27c73deeeae5efd19c72c4c54704f1658f431a38"
+    },
+    {
+      "path": ".github/workflows/commonwealth-legal-kernel.yml",
+      "blob": "3cc438de8d30018716b329cadca8b9d7cdcc13d3"
+    },
+    {
+      "path": ".github/workflows/commonwealth-server-refinement-lean.yml",
+      "blob": "cea93b034ad7811faf1d8b0b3bf272e4fdaf8812"
+    },
+    {
+      "path": ".github/workflows/commonwealth-standalone-release.yml",
+      "blob": "b7d416b2d1b7c0dd884ab5f027a511f18136866d"
+    },
+    {
+      "path": ".github/workflows/commonwealth-website.yml",
+      "blob": "48e41bb08daf80c495fdd665227e98e44d01670a"
+    },
+    {
+      "path": ".github/workflows/commonwealth-workflow-check.yml",
+      "blob": "91de4fbfea150c1132a34d252aaf37cfbb2636bb"
+    },
+    {
+      "path": ".github/workflows/four-shuffle-independent-priority.yml",
+      "blob": "d6e6180dedce81addf945e99199c6bbfb025c349"
+    },
+    {
+      "path": ".github/workflows/frontier-dispatch.yml",
+      "blob": "7f16ec1fe281227042c5c1d8ab63a928b084e720"
+    },
+    {
+      "path": ".github/workflows/judgment-provenance.yml",
+      "blob": "ea21949b8de289d2c3d4e3af9db01c0a42fa7e2c"
+    },
+    {
+      "path": ".github/workflows/lean-char3-sanity.yml",
+      "blob": "e44c38871f65e4decb2980dc9b5c967cdf168a5e"
+    },
+    {
+      "path": ".github/workflows/nightfall-aa-product-terminal.yml",
+      "blob": "79baa278dc54b37ff8048252d962dae213a955c9"
+    },
+    {
+      "path": ".github/workflows/nightfall-abstract-latent-wyner-lean.yml",
+      "blob": "53ecb61cc352524ffb8f18cf490ff474e91e3c2f"
+    },
+    {
+      "path": ".github/workflows/nightfall-active-passports.yml",
+      "blob": "23ecf18b874c6c3db319ae8cbcffda55cc432e73"
+    },
+    {
+      "path": ".github/workflows/nightfall-active-toolchain-pin-audit.yml",
+      "blob": "12e8cc49809ffab4b60a8171b0ab50acc38f649d"
+    },
+    {
+      "path": ".github/workflows/nightfall-actual-posterior-influence.yml",
+      "blob": "eb806df759099d42b4d29d08a6c676b831db24d3"
+    },
+    {
+      "path": ".github/workflows/nightfall-adaptive-omission-agents.yml",
+      "blob": "6ea4c81bb4ff87a53951c56bb85e20becbbaf5c9"
+    },
+    {
+      "path": ".github/workflows/nightfall-adaptive-spectral-restoration.yml",
+      "blob": "9514d2c57d5e48768b1b524ec9387d2d88812a7e"
+    },
+    {
+      "path": ".github/workflows/nightfall-admission-capacity-lean.yml",
+      "blob": "369b8488d0c563615230ac718ad681f25963518a"
+    },
+    {
+      "path": ".github/workflows/nightfall-affine-wyner-fiber-count-lean.yml",
+      "blob": "462d0ebcece6769653d8f6b213e153c32e597c8e"
+    },
+    {
+      "path": ".github/workflows/nightfall-affine-wyner-fibers-lean.yml",
+      "blob": "249097665f5be6cdda3e12d6b9fefa1b873283dc"
+    },
+    {
+      "path": ".github/workflows/nightfall-affine-wyner-mixture-dirac-lean.yml",
+      "blob": "81b1274e60bb68257cb78b594cf926a60f16a7f7"
+    },
+    {
+      "path": ".github/workflows/nightfall-affine-wyner-support-lean.yml",
+      "blob": "1e13d42830865ed5eadc527cb5c336aba29e0414"
+    },
+    {
+      "path": ".github/workflows/nightfall-agent-contract-ab.yml",
+      "blob": "27178f9c5792b71e1d02d48edca182443773d2a1"
+    },
+    {
+      "path": ".github/workflows/nightfall-all-degree-efronstein.yml",
+      "blob": "43f87e82c15bedbe265e827d575f50dc2623cce9"
+    },
+    {
+      "path": ".github/workflows/nightfall-all-degree-finite-residual-bridge.yml",
+      "blob": "2d5de8a950f10069cbb838e91a17094327ad6825"
+    },
+    {
+      "path": ".github/workflows/nightfall-all-degree-indicators.yml",
+      "blob": "34e54002d5b73cd4235e27fd261737a1cf26f76c"
+    },
+    {
+      "path": ".github/workflows/nightfall-all-degree-label-transfer.yml",
+      "blob": "0c39309f580f415065b7a515ba8fc38d9469e021"
+    },
+    {
+      "path": ".github/workflows/nightfall-anchor-multipartite-exact.yml",
+      "blob": "7d38f9f26e2caaefd4e2a7ea1e5eb0d8c7fed341"
+    },
+    {
+      "path": ".github/workflows/nightfall-anchored-range-lean.yml",
+      "blob": "89c488461baecbb84556f68ab068ebb2936dc2ae"
+    },
+    {
+      "path": ".github/workflows/nightfall-anova-positive-support.yml",
+      "blob": "16d47542e195ddd4052db1df842d57d893bb50b5"
+    },
+    {
+      "path": ".github/workflows/nightfall-approx-mixture-tv-lean.yml",
+      "blob": "d7366f0e733f2ef72201dc7888cbc90c6de7fc20"
+    },
+    {
+      "path": ".github/workflows/nightfall-approx-separator-exact.yml",
+      "blob": "18b50f714c867ebdcb38933e72ae136ec5d027a0"
+    },
+    {
+      "path": ".github/workflows/nightfall-arbitrary-agent-safety-lean.yml",
+      "blob": "675776b1163ff9a6330a2f41c457bf30407c9886"
+    },
+    {
+      "path": ".github/workflows/nightfall-artifactgraph-public.yml",
+      "blob": "f32b1068d5901d7c349fff5a09cd4bcc4d46880d"
+    },
+    {
+      "path": ".github/workflows/nightfall-atlas-sard-boundary-axioms.yml",
+      "blob": "d2fc97b6ea5c0aaf98236cb1187e4a6c27f22166"
+    },
+    {
+      "path": ".github/workflows/nightfall-attached-manuscript-lean.yml",
+      "blob": "ce7d5685dbfa26f8ce1084d5bb6a52f7f48faedd"
+    },
+    {
+      "path": ".github/workflows/nightfall-authority-horizon-lean.yml",
+      "blob": "fe5d5e1c45d0a8c7217aa2fd9a42d1045f55e611"
+    },
+    {
+      "path": ".github/workflows/nightfall-authorityepoch-c3.yml",
+      "blob": "3a3d8fe46452576be97482abe8c472f46dd3cc8a"
+    },
+    {
+      "path": ".github/workflows/nightfall-balanced-cubic-9bit-exact.yml",
+      "blob": "d95c9e2c6b0ba3c885f0cd3314b9e8b0ba9cf581"
+    },
+    {
+      "path": ".github/workflows/nightfall-bellman-policy-passport-lean.yml",
+      "blob": "71bf680d22448ed0a75708e81c3642438f586bfe"
+    },
+    {
+      "path": ".github/workflows/nightfall-biasfree-rounding-exact.yml",
+      "blob": "8df689bda5582c3055cc851debc1edd91fbf20a6"
+    },
+    {
+      "path": ".github/workflows/nightfall-binary-grothendieck-lean.yml",
+      "blob": "92958f7bb0786a8b409425355902bcc77dba6cc7"
+    },
+    {
+      "path": ".github/workflows/nightfall-bu-compatible-atlas.yml",
+      "blob": "c2c83afe676e9c464c3d91c5b9780a91fd081fd5"
+    },
+    {
+      "path": ".github/workflows/nightfall-c1b-exact-replay.yml",
+      "blob": "388ed59e47a49c8b1e41c26356579f841f0bf02b"
+    },
+    {
+      "path": ".github/workflows/nightfall-causal-feedback-exact.yml",
+      "blob": "bfc8d23c5a304ca61c502b4d4f8a384219edb318"
+    },
+    {
+      "path": ".github/workflows/nightfall-causal-observability-exact.yml",
+      "blob": "a16da1646c8aa804cc620ae24eb668af8ab4147b"
+    },
+    {
+      "path": ".github/workflows/nightfall-certcustody-d4.yml",
+      "blob": "62107a9f2ff7e5204f716e1354a9c42d7796d190"
+    },
+    {
+      "path": ".github/workflows/nightfall-certificate-directed-controlarena.yml",
+      "blob": "c7f9f17abffe08cc06a15c76d2688287913991d5"
+    },
+    {
+      "path": ".github/workflows/nightfall-certify.yml",
+      "blob": "0f8736bfa528ff53fec73add0c7888a4abaf7909"
+    },
+    {
+      "path": ".github/workflows/nightfall-change-invariant-authority.yml",
+      "blob": "b726162f2840d506d45e6652afcf8c17dabce019"
+    },
+    {
+      "path": ".github/workflows/nightfall-change-local-authority-audit.yml",
+      "blob": "81ca1db87a071d156629a60ac724c2cd1a4b704c"
+    },
+    {
+      "path": ".github/workflows/nightfall-coherent-block-oracle-pullback.yml",
+      "blob": "b394ea12ac86afa80950e06eab4cfacbb8b8215c"
+    },
+    {
+      "path": ".github/workflows/nightfall-compiler-lock.yml",
+      "blob": "86808b523f39d0ff6d3fd627805f133835c0759c"
+    },
+    {
+      "path": ".github/workflows/nightfall-component-identification.yml",
+      "blob": "91c2d36f9d00ba892e4aa9b3240817f7cf91ac79"
+    },
+    {
+      "path": ".github/workflows/nightfall-conditional-section-duality.yml",
+      "blob": "657619ae7fecb7ee4434bd4c239fdf702c6fa09a"
+    },
+    {
+      "path": ".github/workflows/nightfall-conditional-section-selector-lean.yml",
+      "blob": "a36eec8e525e6b48961ee8db2c28ab0fd274534d"
+    },
+    {
+      "path": ".github/workflows/nightfall-conditional-seed-kernel.yml",
+      "blob": "a8203e1ef6b82f318f71eb1a38c1d4ae45422719"
+    },
+    {
+      "path": ".github/workflows/nightfall-continuous-causal-phase-sanity.yml",
+      "blob": "8fcdf852f96fd8f528d936d7ad773a43c1fe6233"
+    },
+    {
+      "path": ".github/workflows/nightfall-continuous-phase-obstruction.yml",
+      "blob": "896fc4f39e55614d1069e093a32221799ae51ea5"
+    },
+    {
+      "path": ".github/workflows/nightfall-controlarena-permission-cost.yml",
+      "blob": "71e5b6685fb15b6944efcf7e6d8b208a97c8b15d"
+    },
+    {
+      "path": ".github/workflows/nightfall-controlarena-valid-source-edits.yml",
+      "blob": "616e5c2a495dd7e4dcf86c53028daa1692abcba5"
+    },
+    {
+      "path": ".github/workflows/nightfall-correlation-influence.yml",
+      "blob": "1725b8f4c61e72096f8ad6d160afdac3e423830b"
+    },
+    {
+      "path": ".github/workflows/nightfall-countable-support-lean.yml",
+      "blob": "c1accac5af0acbc30b75888a7a49eb10d10da7d1"
+    },
+    {
+      "path": ".github/workflows/nightfall-crossfrontier-lean.yml",
+      "blob": "220d0c14f558872443debfc78ef02382472e6a38"
+    },
+    {
+      "path": ".github/workflows/nightfall-cubic-contraction.yml",
+      "blob": "69913a685dc3fe23bc582ef9b21f88edb96e230e"
+    },
+    {
+      "path": ".github/workflows/nightfall-cubic-hidden-gems.yml",
+      "blob": "d0e91c84e42d16a95458489628b485eee0a82720"
+    },
+    {
+      "path": ".github/workflows/nightfall-cubic-leaf-free.yml",
+      "blob": "e5011c03f4e299c7459c6cf55bd2b209a2fe00ca"
+    },
+    {
+      "path": ".github/workflows/nightfall-cubic-replica-exact.yml",
+      "blob": "ef1653d5dccd069bef81144f914112927e75aa32"
+    },
+    {
+      "path": ".github/workflows/nightfall-cubic-routing-exact.yml",
+      "blob": "89fc91a051e510063ac123cc938eb09232947880"
+    },
+    {
+      "path": ".github/workflows/nightfall-cubic-shared-core.yml",
+      "blob": "dc8fbd93f472a03f295645c7c9d97d418f7a260b"
+    },
+    {
+      "path": ".github/workflows/nightfall-cubic-terminal-lean.yml",
+      "blob": "a307a1e6c15fd04953782afd586ca408df70b500"
+    },
+    {
+      "path": ".github/workflows/nightfall-dependent-noisy-recertification.yml",
+      "blob": "3eacab02df94a767583bf1a2b0a67968ae0a37bc"
+    },
+    {
+      "path": ".github/workflows/nightfall-dependent-q2-exact.yml",
+      "blob": "497d07e0d1bc856c05fa4dc586dff5eaf2386b19"
+    },
+    {
+      "path": ".github/workflows/nightfall-diagonal-mixture-rank-lean.yml",
+      "blob": "2b8c9e4e59c2360fc0184aca1a4775406d690754"
+    },
+    {
+      "path": ".github/workflows/nightfall-dispatchq-public.yml",
+      "blob": "a9e17abe3a36aa22d335b1c600cea4c9a4500b09"
+    },
+    {
+      "path": ".github/workflows/nightfall-dissertation-v2-certificate-accounting.yml",
+      "blob": "7bc982593a25b2ae023a16f524e93207220fc5c5"
+    },
+    {
+      "path": ".github/workflows/nightfall-diverse-permission-attacks.yml",
+      "blob": "a6eea510c6282a26e0c350e1eaf7a0c7073705a4"
+    },
+    {
+      "path": ".github/workflows/nightfall-dq2-exact.yml",
+      "blob": "4fb2f93cb69351584c3d020678b68819603358f6"
+    },
+    {
+      "path": ".github/workflows/nightfall-dq2-lean-score.yml",
+      "blob": "97c1483bfe641102dafbd89ccf0802cb3c7b4284"
+    },
+    {
+      "path": ".github/workflows/nightfall-dq2-loopy-exact.yml",
+      "blob": "b2988b2b8a5b62cd09d8d2e97f4477d6e2c26717"
+    },
+    {
+      "path": ".github/workflows/nightfall-dq2-signed-exact.yml",
+      "blob": "99d57a81f2aeaf2d2449d182f100b23346697a96"
+    },
+    {
+      "path": ".github/workflows/nightfall-dual-distance-phase-risk-exact.yml",
+      "blob": "1102986ad17e7c8dcff06a92802810cc33ac95b0"
+    },
+    {
+      "path": ".github/workflows/nightfall-dynamic-permission-lean.yml",
+      "blob": "aef0ad20b71b2cd4a6e181cc72f86f86d89037e7"
+    },
+    {
+      "path": ".github/workflows/nightfall-e2e-engine.yml",
+      "blob": "91ff12cec5e258fcb4d79d864e06d68d5c32a603"
+    },
+    {
+      "path": ".github/workflows/nightfall-e2e-orchestrator.yml",
+      "blob": "d456ddd5fd8d1215468f328961b9deac9e837e09"
+    },
+    {
+      "path": ".github/workflows/nightfall-effect-time-information-budget.yml",
+      "blob": "65d7498e4a61c4bfbdf25cc89ee3b33f7d2834c0"
+    },
+    {
+      "path": ".github/workflows/nightfall-endpoint-regression.yml",
+      "blob": "fce0bda6e86b413e0032230bfef0f65e38b46a47"
+    },
+    {
+      "path": ".github/workflows/nightfall-eval-run-evidence.yml",
+      "blob": "c3897d2c9ace99aa1103826123d228c5048eb1ac"
+    },
+    {
+      "path": ".github/workflows/nightfall-evidence-cut.yml",
+      "blob": "3f06cd621fcd893519254878017f8e74bc247cac"
+    },
+    {
+      "path": ".github/workflows/nightfall-executable-review-calibration.yml",
+      "blob": "5c2864246c86dbb85963bea2b7f48a8f2684dcbd"
+    },
+    {
+      "path": ".github/workflows/nightfall-external-comparator.yml",
+      "blob": "a97549da52d663968f5ab52ce225287f5f11d0ba"
+    },
+    {
+      "path": ".github/workflows/nightfall-external-model-pilot.yml",
+      "blob": "afa17aa6f9f5bc953eb6914c2e6a43c0b22890b2"
+    },
+    {
+      "path": ".github/workflows/nightfall-f9-actual-adaptive-terminal.yml",
+      "blob": "1e9381fe5604e146ba102b756e5dd06a9c4139bb"
+    },
+    {
+      "path": ".github/workflows/nightfall-f9-all-support-normal-form.yml",
+      "blob": "13d5245fe2a9cfcbf4ec11fcb27f90ea08e984db"
+    },
+    {
+      "path": ".github/workflows/nightfall-f9-calibrated-row.yml",
+      "blob": "958db107b9cdd2d7a5ab3a4d1fb4cae215062607"
+    },
+    {
+      "path": ".github/workflows/nightfall-f9-oracle-bridge.yml",
+      "blob": "e79f87a30dcd09a1ae9d61adfbf03f8cf80884d4"
+    },
+    {
+      "path": ".github/workflows/nightfall-f9-physical-square-block.yml",
+      "blob": "41339b8c7a2d0c37e46bad011b88aad603c16a82"
+    },
+    {
+      "path": ".github/workflows/nightfall-fair-cubic-rainbow-exact.yml",
+      "blob": "b1741bd96ec254cc03e56e0554c735b0bc70caea"
+    },
+    {
+      "path": ".github/workflows/nightfall-fair-cubic-rainbow-lean.yml",
+      "blob": "e35c1dec7bda7b22200538c8d5125d4d9e7730da"
+    },
+    {
+      "path": ".github/workflows/nightfall-fair-sign-quadratic.yml",
+      "blob": "e3e509b0e975746b5d35319986bb1965f2b6b0a1"
+    },
+    {
+      "path": ".github/workflows/nightfall-finite-level-row-audit.yml",
+      "blob": "be3d9cefe1a54661d29c4e9423c221339662cdf4"
+    },
+    {
+      "path": ".github/workflows/nightfall-finite-mixture-entropy-chain-lean.yml",
+      "blob": "11b4592e05e9fe8aeb63f450189711e3277dd1f9"
+    },
+    {
+      "path": ".github/workflows/nightfall-five-closures.yml",
+      "blob": "77f60892be4ed464907bf2d6223a8aac93aacf6b"
+    },
+    {
+      "path": ".github/workflows/nightfall-five-pillars-cores-lean.yml",
+      "blob": "2f3e4645bd0eddb3cbd33faa709fc58ab5821ab7"
+    },
+    {
+      "path": ".github/workflows/nightfall-forrelation-companion-release.yml",
+      "blob": "15cf345e151d44b77614a943fc57b1e61b90d4c6"
+    },
+    {
+      "path": ".github/workflows/nightfall-forrelation-companion-working-paper.yml",
+      "blob": "a953abcb900e38b7b2109d92c44f4df6e7018ac3"
+    },
+    {
+      "path": ".github/workflows/nightfall-forrelation-mixture-info-check.yml",
+      "blob": "5f1e16ec9358a6ecb2b4b928f1cafac869af50f2"
+    },
+    {
+      "path": ".github/workflows/nightfall-four-shuffle.yml",
+      "blob": "776628edcc548cd8e76a1d9702d86a90663f451b"
+    },
+    {
+      "path": ".github/workflows/nightfall-frangible-wheel-exact.yml",
+      "blob": "0a771cd494e672f8ed45bdcfb8cafb8fb51a8662"
+    },
+    {
+      "path": ".github/workflows/nightfall-frontier-contract.yml",
+      "blob": "b3a08a88d5cffdbdbdff3c76a30f7987132a20d8"
+    },
+    {
+      "path": ".github/workflows/nightfall-frozen-research-replay.yml",
+      "blob": "405f8e4ad0c64f81ef09abc83fe3fd35f70201e4"
+    },
+    {
+      "path": ".github/workflows/nightfall-full-row-coupling.yml",
+      "blob": "df5d11eafe282e1c5bb35a5c95257cb15b817797"
+    },
+    {
+      "path": ".github/workflows/nightfall-fur-degree-two-exact.yml",
+      "blob": "4a2867dfb5cc018b88b1acefea138cd2dca9af9b"
+    },
+    {
+      "path": ".github/workflows/nightfall-fur-q2-coupling-audit.yml",
+      "blob": "30546e9ae3b7c086a5b5703335618f1f268345f6"
+    },
+    {
+      "path": ".github/workflows/nightfall-fur-q2-exact.yml",
+      "blob": "5b8646f2c844acdd3d54eb05a8f15ac4b5ccaec7"
+    },
+    {
+      "path": ".github/workflows/nightfall-fur2-anchored-lean-v436.yml",
+      "blob": "ac909deea72b2b0dc8ae72096cbe00647f5462d6"
+    },
+    {
+      "path": ".github/workflows/nightfall-fur2-lean-transport-audit.yml",
+      "blob": "098ca01e4694f75d76b27094975b8a9c49789a32"
+    },
+    {
+      "path": ".github/workflows/nightfall-graph-phase-wyner.yml",
+      "blob": "56fde6766d06f7fad5e3de6f38d36b2c0de57af9"
+    },
+    {
+      "path": ".github/workflows/nightfall-gsi-farkas-certificate-lean.yml",
+      "blob": "8aaac7d63fdd173fbfd643089b82adeb33b9e82c"
+    },
+    {
+      "path": ".github/workflows/nightfall-heterogeneous-graph-overlap.yml",
+      "blob": "4cf8e24a8cb8e927c85cbfb0868104573ede15e9"
+    },
+    {
+      "path": ".github/workflows/nightfall-homogeneous-cubic-v8.yml",
+      "blob": "977dde4a16112b57dd9283267af293322d40a3de"
+    },
+    {
+      "path": ".github/workflows/nightfall-infinite-field-signed-step.yml",
+      "blob": "2c53d40c7e3550e418a04beddb87b632c6472f39"
+    },
+    {
+      "path": ".github/workflows/nightfall-infinitepi-q2-density.yml",
+      "blob": "af56b005f06bc095f6344cfb7c9650211ce4beef"
+    },
+    {
+      "path": ".github/workflows/nightfall-infinitepi-q2-finite-cell-density.yml",
+      "blob": "9d2c736c5465ded27781169d6a9b733f97bc24d0"
+    },
+    {
+      "path": ".github/workflows/nightfall-infinitepi-q2-finite-degree-bridge.yml",
+      "blob": "6df59c152d99c0d8f7a86edbca2031da025d4a9e"
+    },
+    {
+      "path": ".github/workflows/nightfall-infinitepi-q2-influence-stability.yml",
+      "blob": "6c1d0ebce5734f9cc430856e6b4c5609cdf815d6"
+    },
+    {
+      "path": ".github/workflows/nightfall-infinitepi-q2-limit.yml",
+      "blob": "16013de137292f050ec1b6a1621b1388cd66662e"
+    },
+    {
+      "path": ".github/workflows/nightfall-infinitepi-q2-positive-support-repair.yml",
+      "blob": "1ba912d535fd806ddf9c70729e68fbd0d5612da0"
+    },
+    {
+      "path": ".github/workflows/nightfall-infinitepi-q2-zero-cell-invariance.yml",
+      "blob": "af68bbc26a558313ac9971e57accdf1ca39f9ece"
+    },
+    {
+      "path": ".github/workflows/nightfall-infinitepi-variance-terminal.yml",
+      "blob": "b13d5440363dd2b3d043cb7c32b1fc7aa5617e77"
+    },
+    {
+      "path": ".github/workflows/nightfall-integrated-component-lean.yml",
+      "blob": "b9f4551dd7857df3a966f26e50e1abdd7a415742"
+    },
+    {
+      "path": ".github/workflows/nightfall-integrated-lake.yml",
+      "blob": "959c8f63f038872ccd72b3c554044f3967e02a95"
+    },
+    {
+      "path": ".github/workflows/nightfall-jensen-receipt-archive.yml",
+      "blob": "9ebd9faf8ef2361ec6c9a5ce0f013cb08126530c"
+    },
+    {
+      "path": ".github/workflows/nightfall-joint-information-phase-diagram.yml",
+      "blob": "1d813795e9748638f7e4f6da4ba2337c4c510134"
+    },
+    {
+      "path": ".github/workflows/nightfall-joint-permission-lean.yml",
+      "blob": "f00774437bc133f817057e40dbc07a0d45c8f0f8"
+    },
+    {
+      "path": ".github/workflows/nightfall-joint-permission-price.yml",
+      "blob": "0f2479aad759c03b8734a6a3dc8c0d292603b61d"
+    },
+    {
+      "path": ".github/workflows/nightfall-kaczmarz-passport.yml",
+      "blob": "966ec6e010435cc898dfd6ea06df897ce083261c"
+    },
+    {
+      "path": ".github/workflows/nightfall-latent-component-identification.yml",
+      "blob": "936d5624b9533e205f5d797982844458ef1d87f8"
+    },
+    {
+      "path": ".github/workflows/nightfall-leaf-spectral-audit.yml",
+      "blob": "798559c9685172d07f64e5f809b96eae98be8706"
+    },
+    {
+      "path": ".github/workflows/nightfall-lean-436-compatibility-replay.yml",
+      "blob": "3652fd6a12172ff988a3bace0e36393e3ce79642"
+    },
+    {
+      "path": ".github/workflows/nightfall-lean-bridge-v2.yml",
+      "blob": "1cfeb84d3993c003ffbbd853d022f9c7812fc998"
+    },
+    {
+      "path": ".github/workflows/nightfall-lifecycle-optimal-authority-lean.yml",
+      "blob": "8abf519b8676a718bcff874d3da7bcf1f26633d3"
+    },
+    {
+      "path": ".github/workflows/nightfall-local-moment-risk-lean.yml",
+      "blob": "cf0cf52abbdfd7db62ada0f2329740db5072f8fe"
+    },
+    {
+      "path": ".github/workflows/nightfall-localized-weight-removal.yml",
+      "blob": "b7374844473bf3ce4b3b72815a98234aecaf979f"
+    },
+    {
+      "path": ".github/workflows/nightfall-manuscript-receipts.yml",
+      "blob": "de65056743099bcf5f123e2e4f9269c878b20651"
+    },
+    {
+      "path": ".github/workflows/nightfall-manuscript-v7.yml",
+      "blob": "f1a508c31ccaefe5e735114c991f0a1bae089e18"
+    },
+    {
+      "path": ".github/workflows/nightfall-manuscript-v8.yml",
+      "blob": "34a59a7ac718362273047f7a109683be3bde5e14"
+    },
+    {
+      "path": ".github/workflows/nightfall-marginfree-certificate.yml",
+      "blob": "48f349fe8c3b2c019feb3d26879b750115fd98eb"
+    },
+    {
+      "path": ".github/workflows/nightfall-markov-analytic.yml",
+      "blob": "6955d92e77eea5770328df80046a17e441f535e8"
+    },
+    {
+      "path": ".github/workflows/nightfall-mass-weight-removal.yml",
+      "blob": "35216698f2d19f5f22b89ac4b166adf08f9f34f6"
+    },
+    {
+      "path": ".github/workflows/nightfall-matching-global-lean.yml",
+      "blob": "febc482c9668f807122cbe9339dbb468b412b6b1"
+    },
+    {
+      "path": ".github/workflows/nightfall-measurable-hilbert-transfer.yml",
+      "blob": "3f69527de585ae7b785d43dbf2134a2de97dec2d"
+    },
+    {
+      "path": ".github/workflows/nightfall-mira-author-v23.yml",
+      "blob": "c425c3386b6dd3b6449662d7469c6e962cbe542b"
+    },
+    {
+      "path": ".github/workflows/nightfall-mira-latin-gate.yml",
+      "blob": "f0df1089aaf3acdd89c41cf11060159b5219754e"
+    },
+    {
+      "path": ".github/workflows/nightfall-mira-theorem-audit.yml",
+      "blob": "3094ba25fa89b86752bc29f3625403901c8dbff9"
+    },
+    {
+      "path": ".github/workflows/nightfall-mixed-character-obstruction.yml",
+      "blob": "34032b0a7dcabebcc01b43f77add7f407bfbf730"
+    },
+    {
+      "path": ".github/workflows/nightfall-model-generated-iac.yml",
+      "blob": "71a810c9a80af6d3e728fe248798fb2283c2d827"
+    },
+    {
+      "path": ".github/workflows/nightfall-msse-readiness.yml",
+      "blob": "7d18c05d3fa2deaa0b1f09de24662e101f0f1a5f"
+    },
+    {
+      "path": ".github/workflows/nightfall-multiscale-projection-transfer.yml",
+      "blob": "d2c6f82998aaebe92990697517bde3ec0b0b11d8"
+    },
+    {
+      "path": ".github/workflows/nightfall-multitask-permission-cost.yml",
+      "blob": "dbc3cee718a19712bfe69aecde9a091563776497"
+    },
+    {
+      "path": ".github/workflows/nightfall-native-multitask.yml",
+      "blob": "e5fe11bbe3d54cbd336c8bcd9a820eb7933cc2c9"
+    },
+    {
+      "path": ".github/workflows/nightfall-nov12-influence-overlap-cost.yml",
+      "blob": "074b1158b0a71b616fb1472181999d4444d43dcf"
+    },
+    {
+      "path": ".github/workflows/nightfall-nushell-agent-pilot.yml",
+      "blob": "94f3e742bccdf41c91e2fb48114441ebe21cad4d"
+    },
+    {
+      "path": ".github/workflows/nightfall-operational-quantum-anova.yml",
+      "blob": "705d523656e06862d2426737bac209e32040a4c2"
+    },
+    {
+      "path": ".github/workflows/nightfall-optimal-recertification.yml",
+      "blob": "b1bae92d34fbc5dcb268d6fb7f1dbee4116dfa0e"
+    },
+    {
+      "path": ".github/workflows/nightfall-oracle-matched-task-revelation.yml",
+      "blob": "ca15df2e85d314f1c16612932ea21e1a277117e0"
+    },
+    {
+      "path": ".github/workflows/nightfall-paired-controlarena-replay.yml",
+      "blob": "582c1863ac039da97e35b43e5352bb34ccad819d"
+    },
+    {
+      "path": ".github/workflows/nightfall-paired-valid-attack.yml",
+      "blob": "58f2677a6265540b6f20d28641f68b5f00284d8d"
+    },
+    {
+      "path": ".github/workflows/nightfall-paley5591-geometry.yml",
+      "blob": "4adbf83326b1175f98646de3d41a38388b859b5b"
+    },
+    {
+      "path": ".github/workflows/nightfall-paper-iii-kernel-entry.yml",
+      "blob": "63320ff2cb8295976e539f95d6d7d5fa76f686d0"
+    },
+    {
+      "path": ".github/workflows/nightfall-paper-iii-kernel.yml",
+      "blob": "17f13c70bb00b374ac24e07bf9ea2e4eb7d5dd2f"
+    },
+    {
+      "path": ".github/workflows/nightfall-paper-iii-release-eligibility.yml",
+      "blob": "f09361ecc3e37b57679da32819c2262ad5b02f35"
+    },
+    {
+      "path": ".github/workflows/nightfall-paper-v-kernel.yml",
+      "blob": "d757c466f053199a5e651452dc92252e2aef5347"
+    },
+    {
+      "path": ".github/workflows/nightfall-paper-vi-staged-mse.yml",
+      "blob": "89b78fbcaf088398a2a09f878e70337c9f3d51cb"
+    },
+    {
+      "path": ".github/workflows/nightfall-paper-vi-tensor-terminal.yml",
+      "blob": "cae2d40028ba8252db1b49a140de2af88f205aaf"
+    },
+    {
+      "path": ".github/workflows/nightfall-permission-adaptive-kl-lean.yml",
+      "blob": "e0f11044730ece5e3984b63b77373c63c0b614dc"
+    },
+    {
+      "path": ".github/workflows/nightfall-permission-finite-lean.yml",
+      "blob": "4fa696406c6d8a88a05fd620a438da483a776261"
+    },
+    {
+      "path": ".github/workflows/nightfall-permission-frontend.yml",
+      "blob": "39d9b493492d8234c0b4e56a41e1f5729a65acaa"
+    },
+    {
+      "path": ".github/workflows/nightfall-permission-monitor-cost-v01.yml",
+      "blob": "3b395684280f305b6e049efec9e087ef66c9b4f0"
+    },
+    {
+      "path": ".github/workflows/nightfall-phase-block-grouping-lean.yml",
+      "blob": "bda0737cf73961cd208e57cced702bff3a9e18df"
+    },
+    {
+      "path": ".github/workflows/nightfall-phase-block-quantum-degree-lean.yml",
+      "blob": "62125aafcbfeadedc9f447b9a1752c5706510ed0"
+    },
+    {
+      "path": ".github/workflows/nightfall-phase-block-route1-exact.yml",
+      "blob": "4d215636ab7dda386c53bb91d3a29729ef6d669f"
+    },
+    {
+      "path": ".github/workflows/nightfall-phase-block-route1-lean.yml",
+      "blob": "4f91288c8f0c2f904e6a488801c8c2ee33995433"
+    },
+    {
+      "path": ".github/workflows/nightfall-phase-block-route1-terminal-lean.yml",
+      "blob": "e56bd6635ddea4d064f36efd4f78e1ff6ae0e3e3"
+    },
+    {
+      "path": ".github/workflows/nightfall-phase-block-tree-compiler-lean.yml",
+      "blob": "7c9157f8f760ae78534db89be10dc40f16dfd104"
+    },
+    {
+      "path": ".github/workflows/nightfall-phase-conditional-terminal.yml",
+      "blob": "9369e815beaa17b05e5d289e6def69c53229a988"
+    },
+    {
+      "path": ".github/workflows/nightfall-phase-genuine-prefix.yml",
+      "blob": "2165ca38651c22c8e70bdec113186b8b7d97c3e0"
+    },
+    {
+      "path": ".github/workflows/nightfall-phase-noise-all-n.yml",
+      "blob": "78fea9370f5dceecaf36e1609269e60e812a43f3"
+    },
+    {
+      "path": ".github/workflows/nightfall-phase-noise-law.yml",
+      "blob": "f5dbcb81b6fddece1fed234a2564f8f24b182d9e"
+    },
+    {
+      "path": ".github/workflows/nightfall-phase-route1-decoder.yml",
+      "blob": "7393a2da6e0df4837c536c527008336f11a5e197"
+    },
+    {
+      "path": ".github/workflows/nightfall-pointwise-sensitivity.yml",
+      "blob": "f1ccaf183a14e4e1367e7bf9f043cb2eb0c5e5e8"
+    },
+    {
+      "path": ".github/workflows/nightfall-poly-d-dyadic-proxy.yml",
+      "blob": "e11ba7a26bfd56e7a9687b1d1d5438b39c84365b"
+    },
+    {
+      "path": ".github/workflows/nightfall-posterior-actionable-exact.yml",
+      "blob": "2a0b6e5673b49d2058466007850b7b306724730e"
+    },
+    {
+      "path": ".github/workflows/nightfall-pr1000-causal-induction.yml",
+      "blob": "5869bfdb29873aae3feb6790f9c10066fdaa47cc"
+    },
+    {
+      "path": ".github/workflows/nightfall-pr1000-product-causal-composition.yml",
+      "blob": "9a0aeab466c1742f8bb6ab46680f2592a9a60894"
+    },
+    {
+      "path": ".github/workflows/nightfall-pr1001-noisy-collision.yml",
+      "blob": "fcbd1aac1c0030f07eb04025979718c1efce5039"
+    },
+    {
+      "path": ".github/workflows/nightfall-price-of-admission.yml",
+      "blob": "ca05aa6aeb8ca5cd92727d51a2d39ae5e57a3dcf"
+    },
+    {
+      "path": ".github/workflows/nightfall-price-permission-capacity.yml",
+      "blob": "3871f19d0b42c48f8f0c5d7c99687e988257ebbe"
+    },
+    {
+      "path": ".github/workflows/nightfall-price-permission-primal-dual-lean.yml",
+      "blob": "8e48035ce5b4333c56c35215c95616df0bc5f023"
+    },
+    {
+      "path": ".github/workflows/nightfall-prime-zeta-paper-theorem-promotion.yml",
+      "blob": "5586cfa8cf278a2c4fea0d8c53068853f972ad0a"
+    },
+    {
+      "path": ".github/workflows/nightfall-prime-zeta-rh-scale-lean.yml",
+      "blob": "cfa5d5743531f65687ea1f7e1e58b062c048c2b6"
+    },
+    {
+      "path": ".github/workflows/nightfall-product-bu-actual-orbit.yml",
+      "blob": "a2a75b286cd352dcf537835a295261a1cbcaed71"
+    },
+    {
+      "path": ".github/workflows/nightfall-product-bu-atlas-levelset.yml",
+      "blob": "79faf91cf69d0cc5cee08b288dc48ad40b918ca5"
+    },
+    {
+      "path": ".github/workflows/nightfall-product-bu-compact-zero-fiber.yml",
+      "blob": "3314413e399bb73586e8105b368741e91a636dc1"
+    },
+    {
+      "path": ".github/workflows/nightfall-product-bu-component-orbit.yml",
+      "blob": "69abbfa89344e755d0abfc98f9d45e5be20f0dcc"
+    },
+    {
+      "path": ".github/workflows/nightfall-product-bu-concrete-homotopy.yml",
+      "blob": "3182b72131ea70937f3215606b2e7cddea4b8038"
+    },
+    {
+      "path": ".github/workflows/nightfall-product-bu-endpoint-rank.yml",
+      "blob": "b3adeaf1924b3bff355fc91968688e8e8f1d55dd"
+    },
+    {
+      "path": ".github/workflows/nightfall-product-bu-fiber-free-action.yml",
+      "blob": "e6d079d356b29c7b5eb13e5f2b1efb405b89f3de"
+    },
+    {
+      "path": ".github/workflows/nightfall-product-bu-interval-stabilizer.yml",
+      "blob": "388cc12276b361ef09476e9f944bcc32ab7a8daa"
+    },
+    {
+      "path": ".github/workflows/nightfall-product-bu-orbit.yml",
+      "blob": "d8a9d4640a32d334a6fbc307dbeed2658ca8bb0d"
+    },
+    {
+      "path": ".github/workflows/nightfall-product-bu-parity-reference.yml",
+      "blob": "51a8287b8434ffd803e77d9d3b46dd8f5904fd01"
+    },
+    {
+      "path": ".github/workflows/nightfall-product-bu-reference-face.yml",
+      "blob": "84ea071ca24aee8a0f52c9ea86d586d1584c52f0"
+    },
+    {
+      "path": ".github/workflows/nightfall-product-bu-regular-parameter.yml",
+      "blob": "aa5dc5b00423f5846f810d1d7e7d32fadc8bf2d8"
+    },
+    {
+      "path": ".github/workflows/nightfall-product-bu-smooth-inverse.yml",
+      "blob": "6db10941820827d53c1201d0b36c9fc3eb9709e2"
+    },
+    {
+      "path": ".github/workflows/nightfall-product-bu-sphere-compactness.yml",
+      "blob": "843345fab606e41a83b536cfdb7cb614db8d81ae"
+    },
+    {
+      "path": ".github/workflows/nightfall-product-bu-sphere-extension.yml",
+      "blob": "d9ecb64c3c0ca7c68a030db98ca1486313676dc1"
+    },
+    {
+      "path": ".github/workflows/nightfall-product-bu-time-ift.yml",
+      "blob": "e49a0cdb2bffeb91edeabb3b8308153450984faf"
+    },
+    {
+      "path": ".github/workflows/nightfall-product-space-lean.yml",
+      "blob": "909ffde440d388924246940a5f185084f154c2d3"
+    },
+    {
+      "path": ".github/workflows/nightfall-product-space-mathlib.yml",
+      "blob": "60ef43defd51b77bf28730dc27dac0a8c67837bd"
+    },
+    {
+      "path": ".github/workflows/nightfall-product-space-overlap.yml",
+      "blob": "0326342690264d9202432e0098deaa1d4c8a3843"
+    },
+    {
+      "path": ".github/workflows/nightfall-product-sphere-obstruction.yml",
+      "blob": "98460c1fbb086acd9b870e92a4594e6cf21f025f"
+    },
+    {
+      "path": ".github/workflows/nightfall-proof-cache-mechanics.yml",
+      "blob": "61187de46138c0b46f70b0fa904ef560e497b1ee"
+    },
+    {
+      "path": ".github/workflows/nightfall-proof-receipt-index.yml",
+      "blob": "0046d317328ff6191520569b2be4f294a351ba17"
+    },
+    {
+      "path": ".github/workflows/nightfall-psd-spectral-half-lean.yml",
+      "blob": "54298ef2a70cd52399ba7d98ec819e279f07ca34"
+    },
+    {
+      "path": ".github/workflows/nightfall-psi-source-noise-exact.yml",
+      "blob": "c3aaf73c9dfb85e615f86f7741636a94b6548f07"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-105-direct-lean.yml",
+      "blob": "5aa75b1a1b3aca024116e3a3a596f586a2f374f2"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-105-scalar-lean.yml",
+      "blob": "18cc906fc939743e93f04b9c09933dce004a018a"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-105416-supported-terminal.yml",
+      "blob": "01bba6e017aaf97ec9ccf00502b6217549db7f05"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-107-direct-lean.yml",
+      "blob": "2f603f3fe8a1534bd16226d95c8b82a8892cedd2"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-23802-direct-lean.yml",
+      "blob": "a0d6608cb0d8b545745939db18c4a193a16224ff"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-23802-scalar-lean.yml",
+      "blob": "756ecfb57ef13db4ba0b19fd73f4c1b1c6b00e6a"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-529-scalar-obstruction.yml",
+      "blob": "48e4b5fb1d7c5e3000c3000a4222c02677cc3809"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-96six-direct-lean.yml",
+      "blob": "2897361adf33c77d4895c378eabbe5e276bbd81e"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-99-conditional-audit.yml",
+      "blob": "7b34714f41a1e92d1e44082bab28bcc0d8833fc2"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-active-finite-label-condexp.yml",
+      "blob": "48e97fdaac49827736beb3e50953951bd205b2be"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-adjoint-transfer.yml",
+      "blob": "d9dafe94617b33a0c1bf8ff4bc5b5f3dff6245e3"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-all-l2-label-intertwining.yml",
+      "blob": "f758e35ce0113ca2c6ba045b1b766e06b48bd852"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-bernstein-all-n-lower-lean.yml",
+      "blob": "30490ffb6528751c7af8ce816db41b437672829a"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-bounded-label-intertwining.yml",
+      "blob": "10746df9c78db2cd55deec8f739e3f7864051a52"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-c96-exact-audit.yml",
+      "blob": "a852f6ce10d4a027f0ab901286f18477cd87d641"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-cell-l2-projection.yml",
+      "blob": "d3eea5e7b07f3da30498d22b32b43009bd9577f8"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-cell-span-common-projection.yml",
+      "blob": "effbf94560d9277d8eacd5740644a3d99aae1639"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-conditional-source-test.yml",
+      "blob": "86fc6dd86ec206ac40c82d02305a52da923186fb"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-consolidated-lean.yml",
+      "blob": "209a9544ba21d0f9dc3a5504b8664086876379ba"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-decoupling-scope-audit.yml",
+      "blob": "1f362eeb9d50ee8c155aaae1aee128e859f8b0aa"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-dense-label-limit.yml",
+      "blob": "c3199130609acb76654ca9ee156ee0fd3169b14f"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-dense-original-label-projection.yml",
+      "blob": "40292b0b1429d4a5ae5deff706983d32b9e678ed"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-eventual-epsilon-limit.yml",
+      "blob": "55441a9567f30ebc9c982b6b791a496a39dc1310"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-exact-label-influence.yml",
+      "blob": "36953ee1ca9896e587256e2bb7d40b28555c75ec"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-finite-bit-labels.yml",
+      "blob": "50fca6f43686ac4feb311227a632216eb2bebbf0"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-finite-boolean-test-factor.yml",
+      "blob": "a1b0a40ec513dd71fb7d8eb16debcb5eeda588ba"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-finite-cell-analytic.yml",
+      "blob": "a0b3074bf56b103b21dd4817953132ff45bcd72c"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-finite-cell-support.yml",
+      "blob": "d0683c0fd604a50bbaf634c85b65d776a20d4235"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-finite-label-doob-dynkin.yml",
+      "blob": "b56009863ce56dc0266de901917df8422a9a0fb6"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-finite-native-to-dense-limit.yml",
+      "blob": "b8495abf1458cc90d0bdc3e9642a398429e7bc31"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-finite-rank-conditional.yml",
+      "blob": "d7e23d0ae0697a11a3e5f21eebb71649f89fe74b"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-finite-tests-to-labels.yml",
+      "blob": "b136c9fc058c9eac5cdcebaa7acebd0483a4110e"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-first-chaos-base-lean.yml",
+      "blob": "63d1aa06c298dc7e1c177daf7b3540d6e45f1334"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-five-cover-lean.yml",
+      "blob": "b48c85a39bbc40c6d335ca74df135800438a896a"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-four-floor-algebra.yml",
+      "blob": "4a14f25f1f3a962a7d7f10c0d2e78cbce95273e1"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-frozen-label-measurable.yml",
+      "blob": "ef6ebbc3be709ec9107c6c781be27b0a5051debb"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-genuine-label-isometry.yml",
+      "blob": "c11f0172cd07fb3ff4a46e03faa9c0c66bae61ea"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-heterogeneous-common-alphabet.yml",
+      "blob": "8485895f585a99a967f5e85bd736694029e7c041"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-hilbert-tensor.yml",
+      "blob": "15d2dac5c77e9d2ced25076c58228199ff906e21"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-inactive-finite-label.yml",
+      "blob": "296e296e1aef37819d13668873e0ee3f8c33de41"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-inactive-source-sigma.yml",
+      "blob": "e8a16f222eb106baa2995b904ba653ac231c03d4"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-l2-essential-bound.yml",
+      "blob": "8fafaf9b224f55b4195d4b4d4d4e7f5000031ebb"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-label-atom-mass.yml",
+      "blob": "67532cbed0b7caa478efa858f413f7f5c1119540"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-native-heterogeneous-terminal.yml",
+      "blob": "5ec8ffdcc399f3daa8ad25116345d0d26dcb81c9"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-native-l2-supported-degree.yml",
+      "blob": "c1793be70d8255eb3c31a1b328e57588c23127b2"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-native-supported-table.yml",
+      "blob": "a92bee1812bd7c11d39f30693e6d60c5d2385a9b"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-one-step-c5.yml",
+      "blob": "bf3d6b4098ff8bfe3a4f6fd075a0a0e68e4b0422"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-oracle-observer.yml",
+      "blob": "04d0982a2d71b7f83afd524c6854e0400e0ac093"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-original-heatbath.yml",
+      "blob": "b506bbd0f0aa2013edaeb4c99923e4890ac079ad"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-original-independence.yml",
+      "blob": "f0b70aaec4193428e179929bc522a74ba2ff0652"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-original-label-atom-bound.yml",
+      "blob": "2d85d5fac6c3b5978f5cfec50e253f27cf852808"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-original-label-residual-transfer.yml",
+      "blob": "761909c13991bcaf755a0f741ad5472257d6d570"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-original-label-transport.yml",
+      "blob": "3c616d5045dedddb6ee1f64b9b55c70aec1b8463"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-positive-atom-bound.yml",
+      "blob": "531d51f1571722031e1952e7ee17d95810299bd2"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-positive-atom-extraction.yml",
+      "blob": "e532f4f11d5df9cca9c1c627e3ed2656ba7772e5"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-positive-atom-l2-zero.yml",
+      "blob": "1f935c0917d188b5385e5beadec9989fa406e2a9"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-range-projection-transfer.yml",
+      "blob": "ed014ae7a9194cf568ac9a114975d13e0845ef51"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-shifted-hilbert-odd.yml",
+      "blob": "156bb0e325e45a1433fd0d2644c28d18c49aacdd"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-shifted-scalar.yml",
+      "blob": "b3f8e856009c31c15b9dbc02d245c4ba43e4881b"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-shifted-source-jensen.yml",
+      "blob": "1cc1e660ad6b4c74b756b0a025290f2324c024cb"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-soft-ownership-audit.yml",
+      "blob": "986adcbe9a3924680f62bb1126f5679eec01c960"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-source-bounded-condexp.yml",
+      "blob": "499131b2fdcca2357e6f1e1b4a130b292df4821b"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-source-heatbath-selfadjoint.yml",
+      "blob": "9efc77e2fe70fa187b6c8e0b59de1095a6995a79"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-source-label-l2-intertwining.yml",
+      "blob": "9b3c1e5d7acfc3556f03311bd65f51d2b5350f53"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-source-label-lp-equality.yml",
+      "blob": "430ef3db1d5c56012948daff7ac7a176273c9fc3"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-source-label-mean-preservation.yml",
+      "blob": "2704860c55524e1c9d5d0aaba970a066dbdaac9e"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-source-label-variance.yml",
+      "blob": "01c0b028bbb94dd769dab4a5f529a7b67127b3d6"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-tagged-source-transport.yml",
+      "blob": "654f49621aa78ab26367ea8820c677b013c58449"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-triple-residual-degree.yml",
+      "blob": "b1bdaf2503080039d02254c91cae850879f21509"
+    },
+    {
+      "path": ".github/workflows/nightfall-q2-uniform-influence.yml",
+      "blob": "b8ceecafb4feccd12f5ece7fbeb9274a01062b74"
+    },
+    {
+      "path": ".github/workflows/nightfall-q3-anchor-energy-lean.yml",
+      "blob": "1fd1ef20d9ceb506023172255eef2fb00cbd26b0"
+    },
+    {
+      "path": ".github/workflows/nightfall-q3-anchored-exact.yml",
+      "blob": "3f6bfc4338d34ffdd6e1c275b95963eec9185c61"
+    },
+    {
+      "path": ".github/workflows/nightfall-q3-controller-dispersion.yml",
+      "blob": "0ac28cf1ef02f89325b9d64e5c257fb744c04b08"
+    },
+    {
+      "path": ".github/workflows/nightfall-q3-efronstein-reuse.yml",
+      "blob": "24d880ad3381e6f668da56adc057702751410cd1"
+    },
+    {
+      "path": ".github/workflows/nightfall-q3-energy-transport-audit.yml",
+      "blob": "21d88dd100d2bfd6ed21dcfae377f9645909bf7f"
+    },
+    {
+      "path": ".github/workflows/nightfall-q3-scalar-to-hilbert-lean.yml",
+      "blob": "74d8018144c396d150eab1826d4cda8b88c0b7ba"
+    },
+    {
+      "path": ".github/workflows/nightfall-q3-source-projection-lean.yml",
+      "blob": "df6552cf683aa891b6542d6895e0efc6db0840c7"
+    },
+    {
+      "path": ".github/workflows/nightfall-quadratic-analytic-closure.yml",
+      "blob": "fec29983e2f332e04be2bc39d8157ad852cd4309"
+    },
+    {
+      "path": ".github/workflows/nightfall-quadratic-analytic-proof-replay.yml",
+      "blob": "da2691266b5cefc3d849eee66be55913ba6c4437"
+    },
+    {
+      "path": ".github/workflows/nightfall-quadratic-backdoor-audit.yml",
+      "blob": "0b60281cad9b3df4ed274fc181f42d4db58fd6dd"
+    },
+    {
+      "path": ".github/workflows/nightfall-quadratic-discovery-lean.yml",
+      "blob": "e90ec187c8bbebd38108a41a880f118c65225df4"
+    },
+    {
+      "path": ".github/workflows/nightfall-quadratic-e2e-development.yml",
+      "blob": "38335395e0a2e769cd5b43ce23a07c02b7131b43"
+    },
+    {
+      "path": ".github/workflows/nightfall-quadratic-law-free-analytic-audit.yml",
+      "blob": "f253b6e4a7e12b3c18e33b4cb18dcfa51319a0a8"
+    },
+    {
+      "path": ".github/workflows/nightfall-quadratic-posterior-energy.yml",
+      "blob": "251c9a2491f4fa882fd90c8828340e529e1dd1db"
+    },
+    {
+      "path": ".github/workflows/nightfall-quadratic-range-bridge-lean.yml",
+      "blob": "d93ee34d18d9e610cd0db7ed9987b2a71d11977d"
+    },
+    {
+      "path": ".github/workflows/nightfall-quadratic-switching-lean.yml",
+      "blob": "d104e836819d141d1c3cdef0f5d17f2e8097093e"
+    },
+    {
+      "path": ".github/workflows/nightfall-quantum-born-terminal.yml",
+      "blob": "4d99aa8847997748f8316396c63f4ca2c2ee06c4"
+    },
+    {
+      "path": ".github/workflows/nightfall-quantum-circuit-mixture-terminal.yml",
+      "blob": "2e9db4b98812f49a0e3479e145c66cb7e245f35a"
+    },
+    {
+      "path": ".github/workflows/nightfall-quantum-hybrid-jensen.yml",
+      "blob": "428b92a82f107dcbd7e97ffb4e7caba83f37ba93"
+    },
+    {
+      "path": ".github/workflows/nightfall-quantum-hybrid-telescope.yml",
+      "blob": "3e8696455e7a525b95ad2271e162a2ce92231459"
+    },
+    {
+      "path": ".github/workflows/nightfall-quantum-mixture-simulation.yml",
+      "blob": "d8119b50651bd1c2d0c7f25c28792588a5a567d4"
+    },
+    {
+      "path": ".github/workflows/nightfall-quantum-operator-reduction.yml",
+      "blob": "081ae4cee3359f22e18a8fe66d6363187aa354bb"
+    },
+    {
+      "path": ".github/workflows/nightfall-quantum-physical-lean.yml",
+      "blob": "6ee96ccb26585d15931bd53f115fff1fb1d90056"
+    },
+    {
+      "path": ".github/workflows/nightfall-quantum-physical-numerator.yml",
+      "blob": "d88c30ee6a511712fc7177c6dc6d10923a47f599"
+    },
+    {
+      "path": ".github/workflows/nightfall-quantum-sharp-sld.yml",
+      "blob": "0d0cb512d70cd623cc6eacb8e499e1d39703f0b7"
+    },
+    {
+      "path": ".github/workflows/nightfall-quartic-antipodal.yml",
+      "blob": "b4f2fc50c3bd771ce68c5a33e76e9f2b9d2906c7"
+    },
+    {
+      "path": ".github/workflows/nightfall-rank-optimal-quadratic.yml",
+      "blob": "edddf6f965cb75b8133eaddcc7bfd61f1a701495"
+    },
+    {
+      "path": ".github/workflows/nightfall-real-row-bridge-no-go.yml",
+      "blob": "7a97e2b23dd80c5a0a8cf6d02830ff41ff0efae6"
+    },
+    {
+      "path": ".github/workflows/nightfall-reconcile-stale-queued.yml",
+      "blob": "59f77b31d053cd242ef77e839e291cb9915b792d"
+    },
+    {
+      "path": ".github/workflows/nightfall-recovery-exact-anova.yml",
+      "blob": "2d173a4080c618dc42afc5a133cbe2c86b68ffa5"
+    },
+    {
+      "path": ".github/workflows/nightfall-recovery-switch-core-lean.yml",
+      "blob": "c07e359b1d57589dc92d3e87ebbc936bfee7c22a"
+    },
+    {
+      "path": ".github/workflows/nightfall-replica-frontier-exact.yml",
+      "blob": "67f4050a0b9c2e0d59070b146fd298e022f29c1f"
+    },
+    {
+      "path": ".github/workflows/nightfall-rigidity-certificate-exact.yml",
+      "blob": "4687d24cc90ef60032a743de703dc6a36dc23b81"
+    },
+    {
+      "path": ".github/workflows/nightfall-robust-observation-hull-lean.yml",
+      "blob": "91547d8d202b96623fa245d48f350facad404d76"
+    },
+    {
+      "path": ".github/workflows/nightfall-route1-access-coupling.yml",
+      "blob": "2a499855a4ef2676b32783d92d94b8ae9715b0c0"
+    },
+    {
+      "path": ".github/workflows/nightfall-route1-converse-information.yml",
+      "blob": "00636e94ecb2dac2df39637e7d0eed7e23f7cde7"
+    },
+    {
+      "path": ".github/workflows/nightfall-route1-independent-review.yml",
+      "blob": "dce025f49b3296789ee2717a87d820d76e0f56be"
+    },
+    {
+      "path": ".github/workflows/nightfall-route1-latent-degree-lean.yml",
+      "blob": "c2673ee4e438572c3b15923ced2ca3c03a0f2784"
+    },
+    {
+      "path": ".github/workflows/nightfall-route1-maximal-kernel-lean-v436.yml",
+      "blob": "a83042a7f3983b45e8925fb63faec3c81560a615"
+    },
+    {
+      "path": ".github/workflows/nightfall-route1-moment-conservation.yml",
+      "blob": "5f31ad759fa9b66f8f70a5fcca411e38854e3f97"
+    },
+    {
+      "path": ".github/workflows/nightfall-route1-polylog-lean.yml",
+      "blob": "ee09225c88a42ef47f548a6add6f5b9392ba6eee"
+    },
+    {
+      "path": ".github/workflows/nightfall-route1-query-local-wyner-check.yml",
+      "blob": "1b0c9fdcf9892ac22529051f06dc0dd200afb740"
+    },
+    {
+      "path": ".github/workflows/nightfall-route1-reciprocal-atom.yml",
+      "blob": "3c4a4ad2ceaaf0737c8342bfb8e494feb19f5dad"
+    },
+    {
+      "path": ".github/workflows/nightfall-route1-shared-drift.yml",
+      "blob": "9b8cc5e8f9c44e4d78752a2b23de15dacc9bddf7"
+    },
+    {
+      "path": ".github/workflows/nightfall-route1-source-degree-bridge-lean.yml",
+      "blob": "81928ff50ba86358e311357813e1950a07ebbdd7"
+    },
+    {
+      "path": ".github/workflows/nightfall-route1-spectral-simon.yml",
+      "blob": "5380c76f0bdf14ac9b6507002e9f3ee0167bc77c"
+    },
+    {
+      "path": ".github/workflows/nightfall-route1-star-coupling-exact.yml",
+      "blob": "bb9a042a35dc2d0095f3d9b3a159bf2cd3ca2710"
+    },
+    {
+      "path": ".github/workflows/nightfall-route1-star-coupling-review.yml",
+      "blob": "b210cd88a01005f24034b1828aa7b99808c6ae41"
+    },
+    {
+      "path": ".github/workflows/nightfall-route1-star-lean.yml",
+      "blob": "0eb9ef6a4eda630bd85cd0747e7fab2ccd7d76a5"
+    },
+    {
+      "path": ".github/workflows/nightfall-route1-tail-envelopes.yml",
+      "blob": "57d6d69bbecf5d4f292605c3675ac3127928abae"
+    },
+    {
+      "path": ".github/workflows/nightfall-route1-wyner-converse-lean.yml",
+      "blob": "714ab331c130efd4270fab2a6f4f6acafb05ba89"
+    },
+    {
+      "path": ".github/workflows/nightfall-row-direct-sum-rigidity.yml",
+      "blob": "cd74cb8fe271b45e193da0a5b65b1d3dde83f84e"
+    },
+    {
+      "path": ".github/workflows/nightfall-scif-all-degree-risk-terminal.yml",
+      "blob": "39ab3cc7f3651b09d6bf4958d18af34c69a98f51"
+    },
+    {
+      "path": ".github/workflows/nightfall-scif-complete-original-source.yml",
+      "blob": "cb0cc16321300e2c54a34206eb59dd231f8656fa"
+    },
+    {
+      "path": ".github/workflows/nightfall-scif-degree-invariance-lean.yml",
+      "blob": "d39700b8a0b1e7fa1dab3d26f9b11e75de8f9168"
+    },
+    {
+      "path": ".github/workflows/nightfall-scif-full-source-terminal-lean.yml",
+      "blob": "311d3980463d2d80bd2bae181ac6eb2b5196543e"
+    },
+    {
+      "path": ".github/workflows/nightfall-scif-singleton-lean.yml",
+      "blob": "4eb911132e8acc7fe2a8ba9645ccbd427875d8f1"
+    },
+    {
+      "path": ".github/workflows/nightfall-scif-source-degree-lean.yml",
+      "blob": "c33a407ab4814bf2f777feed86ec8f2b12bfeafa"
+    },
+    {
+      "path": ".github/workflows/nightfall-scif-v436.yml",
+      "blob": "ac33faed27d5d66a66fad1c495385b55c37a5dc6"
+    },
+    {
+      "path": ".github/workflows/nightfall-selector-overlap-lean.yml",
+      "blob": "b91a80083dae889fc9e8bfb75d30924047b2fa59"
+    },
+    {
+      "path": ".github/workflows/nightfall-semantic-fencing-audit.yml",
+      "blob": "f2cc48acb9060e580381852e56b1c17580b06d94"
+    },
+    {
+      "path": ".github/workflows/nightfall-semantic-fencing-lean.yml",
+      "blob": "e123a5c5fc335b819dd9a3287172474667a9246f"
+    },
+    {
+      "path": ".github/workflows/nightfall-shared-import-preflight.yml",
+      "blob": "5bb887e928874d78663f33c9ab430591b163d862"
+    },
+    {
+      "path": ".github/workflows/nightfall-shifted-hilbert-independent-lean.yml",
+      "blob": "250457ea5eddc64f5377ac2cd7fb8dd946c806ca"
+    },
+    {
+      "path": ".github/workflows/nightfall-sign-moment-log-lean.yml",
+      "blob": "feb7afab5ff6a7b903248c7e4ae8814a4ac2050a"
+    },
+    {
+      "path": ".github/workflows/nightfall-simon-affine-orbit-checks.yml",
+      "blob": "16d2b0de9989d4b910f78a1243ba745752492764"
+    },
+    {
+      "path": ".github/workflows/nightfall-simon-k6-structural.yml",
+      "blob": "7c3e21a43d311f00c8fb86317609986d887ad04a"
+    },
+    {
+      "path": ".github/workflows/nightfall-sld-scalar-kernel.yml",
+      "blob": "8859ca828e2c928057f5a4ca9acef7b68d2b8112"
+    },
+    {
+      "path": ".github/workflows/nightfall-sld-transfer-sharpness.yml",
+      "blob": "8d3dfb46d4ece9dcf601f35b72cf0a800fcf5f0a"
+    },
+    {
+      "path": ".github/workflows/nightfall-small-doubling-frame-exact.yml",
+      "blob": "005014ca6b555f60aa45e080fc8885153d49f540"
+    },
+    {
+      "path": ".github/workflows/nightfall-smoothing-kernel.yml",
+      "blob": "2cb89544e21b314b9ececbed041949d78a7bfb9e"
+    },
+    {
+      "path": ".github/workflows/nightfall-source-baseline-refinement.yml",
+      "blob": "697acd813fb5a1ad3cb2ad73c78ea4f5ff4c7570"
+    },
+    {
+      "path": ".github/workflows/nightfall-spectral-lean-core.yml",
+      "blob": "1c8af4d947e9adf3fedba029f475a038de18ff20"
+    },
+    {
+      "path": ".github/workflows/nightfall-spectral-observability.yml",
+      "blob": "a3b169bb1324bd3eb5b7d1c5cbbe8a18ca4499fd"
+    },
+    {
+      "path": ".github/workflows/nightfall-strong-mixture-union.yml",
+      "blob": "6bc9e8dc934e871e8ddd01f0f44f1f7e69cfbcf0"
+    },
+    {
+      "path": ".github/workflows/nightfall-strong-product-transfer-exact.yml",
+      "blob": "6d4859de449a7270374ca031576b4da2a3693fd9"
+    },
+    {
+      "path": ".github/workflows/nightfall-strong-seed-kernel.yml",
+      "blob": "ba6a2beb901cc2d616fdbcfd467fcd99718c34df"
+    },
+    {
+      "path": ".github/workflows/nightfall-subcube-allspaces-lean.yml",
+      "blob": "e244ec5c32331071e9582c639fbb50f87cf1312b"
+    },
+    {
+      "path": ".github/workflows/nightfall-subcube-secant-lean.yml",
+      "blob": "df20069e83577b1e59da4704df30d000d5817c8d"
+    },
+    {
+      "path": ".github/workflows/nightfall-subcube-sharp-lean.yml",
+      "blob": "60d8c06e2438baa2432f20d7ec9db672cdf92fb4"
+    },
+    {
+      "path": ".github/workflows/nightfall-swansea-v5-union-convolution.yml",
+      "blob": "0b17eef21885932bd9b5e66c6f368de2dcea21e9"
+    },
+    {
+      "path": ".github/workflows/nightfall-swe-alternate-public-receipt.yml",
+      "blob": "c94eb5ff3e0c0011457a626c741a63fabb8da895"
+    },
+    {
+      "path": ".github/workflows/nightfall-symmetric-full-row-exact.yml",
+      "blob": "75ebdbad0b145982f02b1efe04f3364dcb1f243c"
+    },
+    {
+      "path": ".github/workflows/nightfall-synthesis-tensor-distance-lean.yml",
+      "blob": "fe26c329955d2b168220f17969d12a1e0ad9c67c"
+    },
+    {
+      "path": ".github/workflows/nightfall-synthesis-wyner-terminals.yml",
+      "blob": "362cd98364089099b2c736f90d2cc79d6bd1ef03"
+    },
+    {
+      "path": ".github/workflows/nightfall-t2-low-trace.yml",
+      "blob": "ac32b462518ec1b5cf41d02c717eb19dabf5202d"
+    },
+    {
+      "path": ".github/workflows/nightfall-t2-priorart-rank-baseline.yml",
+      "blob": "fce392a1bedf203a00e79ff09e33fa208f5bdc35"
+    },
+    {
+      "path": ".github/workflows/nightfall-t2-rankfree-independent.yml",
+      "blob": "21d89929e107036a4c15b1749c42936ce38ca23e"
+    },
+    {
+      "path": ".github/workflows/nightfall-t2-repeat-mobius-lean.yml",
+      "blob": "f6ff94b0051bf8566fc2cfdfc56ff94455fc414b"
+    },
+    {
+      "path": ".github/workflows/nightfall-tensor-allq-rigidity-exact.yml",
+      "blob": "0d279fdbfefe12ae47ae31886f7705454d8fc733"
+    },
+    {
+      "path": ".github/workflows/nightfall-tensor-circuit-budget-lean.yml",
+      "blob": "923f1fd93c4f31529fa0989d7ddc082119727fc6"
+    },
+    {
+      "path": ".github/workflows/nightfall-tensor-circuit-partition-lean.yml",
+      "blob": "b1c40bbce1682d5e870d57b9d4b426ab6d2946de"
+    },
+    {
+      "path": ".github/workflows/nightfall-tensor-cubic-free-sites-lean.yml",
+      "blob": "ba202c7df82a3f9103e89b699c1cae2889310628"
+    },
+    {
+      "path": ".github/workflows/nightfall-tensor-fixed-rank2-local.yml",
+      "blob": "a8992c6735bf61bf3d100728d29691d546caec80"
+    },
+    {
+      "path": ".github/workflows/nightfall-tensor-minimal-zero-lean.yml",
+      "blob": "c93ed038dd40bf830c189030c9c7733b52de58fa"
+    },
+    {
+      "path": ".github/workflows/nightfall-tensor-pair-spectrum-local.yml",
+      "blob": "0a64b81093729f2025ebb86d4dd101183c82115b"
+    },
+    {
+      "path": ".github/workflows/nightfall-tensor-q3-rank-three-lean.yml",
+      "blob": "a6da88333ff2c931631522fc2747ca83cf64d47b"
+    },
+    {
+      "path": ".github/workflows/nightfall-tensor-sixsite-check.yml",
+      "blob": "967556b396d3c9af1bb4855533b1dc2f6e7b8902"
+    },
+    {
+      "path": ".github/workflows/nightfall-tensor-sixsite-lean.yml",
+      "blob": "bc4e1e04c97e2621dbed6c931d7b9496ac6a9e83"
+    },
+    {
+      "path": ".github/workflows/nightfall-tensor-symmetric-xor-lean.yml",
+      "blob": "647d126be8a7eeb617400341b674a7335cecd26d"
+    },
+    {
+      "path": ".github/workflows/nightfall-tensor-t2-adversarial.yml",
+      "blob": "18601d61057485b456b85c68ac072b02833d426b"
+    },
+    {
+      "path": ".github/workflows/nightfall-tensor-t2-cancellation-lean.yml",
+      "blob": "a7b22644e827acb37aa1dae69ffc6ad3ac6cb858"
+    },
+    {
+      "path": ".github/workflows/nightfall-tensor-t2-dephasing.yml",
+      "blob": "fd222e6b92dcd29287d8e986f32e4bb32fb0bd59"
+    },
+    {
+      "path": ".github/workflows/nightfall-theory-atlas.yml",
+      "blob": "26f122a222bae492631a71255defaa48fc72ce49"
+    },
+    {
+      "path": ".github/workflows/nightfall-trust-boundary-docker.yml",
+      "blob": "4c020419932da73cfa43c7f57c94168cc2c32a8c"
+    },
+    {
+      "path": ".github/workflows/nightfall-trust-boundary.yml",
+      "blob": "46141bc8e788ed9079ba276890cc71c745f791dc"
+    },
+    {
+      "path": ".github/workflows/nightfall-ue2-component-cover.yml",
+      "blob": "a23472c07d1fb2a9d6f2e819866cdc7e4f989fb4"
+    },
+    {
+      "path": ".github/workflows/nightfall-ue2-rational-falsifier.yml",
+      "blob": "535de4a3d9802f5d9d776593c089b4f5783bdd92"
+    },
+    {
+      "path": ".github/workflows/nightfall-ue2-structural-audit.yml",
+      "blob": "01eaa217fcd42f5ac46106eab1b1992b5d96e0bd"
+    },
+    {
+      "path": ".github/workflows/nightfall-universal-budget-kernel.yml",
+      "blob": "2c7da0b205348be6645dfbefa1fc0e2bbaed340e"
+    },
+    {
+      "path": ".github/workflows/nightfall-universal-chain-audit.yml",
+      "blob": "d83e6f5607bdbf6a9ea8d2940770034034f59384"
+    },
+    {
+      "path": ".github/workflows/nightfall-universal-e2-sharpness.yml",
+      "blob": "108710d6642cedbfa42937c81361d9ecd2f5e8b6"
+    },
+    {
+      "path": ".github/workflows/nightfall-universal-frontier-lean.yml",
+      "blob": "9655e270a25c1670d4ac949c99b8c961623e9ff9"
+    },
+    {
+      "path": ".github/workflows/nightfall-universal-rademacher-orthogonality.yml",
+      "blob": "8edc6cfb92eba445d6ff6ce31695d00e9ad6a9d8"
+    },
+    {
+      "path": ".github/workflows/nightfall-universal-spectral-kernel.yml",
+      "blob": "b6e1ce64ff52920cc8eaacfb7912b243c55374b5"
+    },
+    {
+      "path": ".github/workflows/nightfall-universal-spectral-observability.yml",
+      "blob": "7f5cdb22f4daac0c6d4d83df4504836106337ff0"
+    },
+    {
+      "path": ".github/workflows/nightfall-upstream-dimension-transfer.yml",
+      "blob": "0fdacd8a7aff9406bd65f8f30c2d456f4df37cf7"
+    },
+    {
+      "path": ".github/workflows/nightfall-v7-diagonal-coherence.yml",
+      "blob": "5bb59f4ef77fc0f0f9be9f7e83d03453c8fbebb3"
+    },
+    {
+      "path": ".github/workflows/nightfall-v7-posterior-budget.yml",
+      "blob": "9a2d30bcf208211ad20967c1c5ba5f7d6e2c8405"
+    },
+    {
+      "path": ".github/workflows/nightfall-weighted-greedy-cover-lean.yml",
+      "blob": "6a863cb10785c00767613785015efd97d77bf715"
+    },
+    {
+      "path": ".github/workflows/nightfall-weighted-greedy-lean.yml",
+      "blob": "d15faf4dff986529d637b3d9a3f1b9e5617e9837"
+    },
+    {
+      "path": ".github/workflows/nightfall-witness-packing-lean.yml",
+      "blob": "9c654b52d7779851d8fe54e13d0dc65e16a5a839"
+    },
+    {
+      "path": ".github/workflows/nightfall-witness-rank-exact.yml",
+      "blob": "66e378a98cf91464f2d8cc6ffa8dfe93d89fe110"
+    },
+    {
+      "path": ".github/workflows/nightfall-wyner-locality-lean.yml",
+      "blob": "2280299a7ddbc378f9be5d0f22042746101c3e28"
+    },
+    {
+      "path": ".github/workflows/observatory-gate-c-preflight.yml",
+      "blob": "51e7cfecd54d6baed0d60a3183a286cce41bf0ab"
+    },
+    {
+      "path": ".github/workflows/profile-loading.yml",
+      "blob": "b183999ed589bd6a1877266a706622637064f5cd"
+    },
+    {
+      "path": ".github/workflows/protected-sidon-audit.yml",
+      "blob": "d39b4d8b1ac46c009418def8a0557fa34d15fe92"
+    },
+    {
+      "path": ".github/workflows/publish-paper-c.yml",
+      "blob": "f5c82807538d458585ed820e1dbaf424e1205d2a"
+    },
+    {
+      "path": ".github/workflows/recoverable-innovation-proof-audit.yml",
+      "blob": "c7164dd521b22ecc6742a354dfdce8092fceafe8"
+    },
+    {
+      "path": ".github/workflows/referee.yml",
+      "blob": "14f4e57011f130fd940b2058225abe39cad142c3"
+    },
+    {
+      "path": ".github/workflows/research-system.yml",
+      "blob": "6470a261caa3546cdeea012af99ce974ec0d24ed"
+    },
+    {
+      "path": ".github/workflows/right-to-act-controlarena-promotion.yml",
+      "blob": "13b5a8afd948ba8d387894f9490f4d7166bc468a"
+    },
+    {
+      "path": ".github/workflows/right-to-act-controlarena-python.yml",
+      "blob": "858021ccdaac957b2954a49317f70cebbc360a91"
+    },
+    {
+      "path": ".github/workflows/right-to-act-hybrid-cut.yml",
+      "blob": "d81ed32dbc1c3e97eb3251442b447bfb61dfaad2"
+    },
+    {
+      "path": ".github/workflows/ryev-bridge-v0.yml",
+      "blob": "2185102cf5d64237b6274756f88ee3169200446a"
+    },
+    {
+      "path": ".github/workflows/sidon-edge-essentiality.yml",
+      "blob": "c526c45f3b718c8361438e2b8e27c95a33620b17"
+    },
+    {
+      "path": ".github/workflows/task-distinction-lifecycle-audit.yml",
+      "blob": "34beb074a469e38983090916b51f2edaec5abc82"
+    },
+    {
+      "path": ".github/workflows/task-relevant-quotient-audit.yml",
+      "blob": "2043347352f04b8a044ac31d2410b7fdb8e2c8a6"
+    },
+    {
+      "path": ".github/workflows/unwritten-semester-course.yml",
+      "blob": "51c86a50aa1e5f5957fa216790fd6719437eacdd"
+    },
+    {
+      "path": ".github/workflows/ux-visitor-journey.yml",
+      "blob": "7ea4495b40b8e67ee80b4dc0741ce617b9b431df"
+    },
+    {
+      "path": ".github/workflows/verify-adaptive-fixed-separation.yml",
+      "blob": "5666278de0d875aea94f42f699e2d69e46bdbef1"
+    },
+    {
+      "path": ".github/workflows/verify-fragment-salvage.yml",
+      "blob": "25f3d2f72d3e04b536ae6082ee3fbf3fd7f2ee95"
+    },
+    {
+      "path": ".github/workflows/verify-frozen-release.yml",
+      "blob": "5c6f97c35bacc680752ef647903c0e89facc531f"
+    },
+    {
+      "path": ".github/workflows/verify-homepage-rhythm.yml",
+      "blob": "aef4a0ef2b6e1f0e834e54feb805694ea4163a05"
+    },
+    {
+      "path": ".github/workflows/verify-rh-pr267-review.yml",
+      "blob": "ed175003cce7362383e122ae1459635d79427a70"
+    },
+    {
+      "path": ".github/workflows/verify-scholarly-archive.yml",
+      "blob": "41637f311ab3f7b65ce57280c56d1d9f1fb034c9"
+    },
+    {
+      "path": ".github/workflows/verify-site.yml",
+      "blob": "55cf440104796258df640fec91b9d2c52f8195c4"
+    },
+    {
+      "path": ".github/workflows/vesper-batch-sidon-audit.yml",
+      "blob": "e57e25398deb7b8fc69afb15d3fb33de103e5eb2"
+    },
+    {
+      "path": ".github/workflows/vesper-pas-audit.yml",
+      "blob": "1bf0872c703d5a70e832d39092cbfedfd5d8c7fb"
+    },
+    {
+      "path": ".github/workflows/vesper-sidon-transfer.yml",
+      "blob": "cb4eb63e5b6cef28dad82d62ef3700eac8b66579"
+    }
+  ]
+}

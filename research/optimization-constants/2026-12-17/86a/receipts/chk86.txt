@@ -1,0 +1,4 @@
+exact part: OK; bound T/m = 762288471190493457847571192915/422212465065984065788144779264 = 1.805461785860258; sum b deg / m = 0.9018514519; 5419 support cells; 27 weighted auxiliaries
+integrals: 27 auxiliaries, all certified > 0; smallest 1.0000099433e-09 (auxiliary 1)
+positivity: 5419 support cells, 354313 intervals, 0 failed; smallest certified lower bound 5.9016e-14 (cell 166 at 0.0832500458)
+VALID

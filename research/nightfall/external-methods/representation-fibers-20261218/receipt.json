@@ -1,0 +1,48 @@
+{
+  "schema": "nightfall.external-method-calibration.v1",
+  "date": "2026-12-18",
+  "upstream": {
+    "repo": "https://github.com/kevinlinxc/badapple-in-an-emoji",
+    "commit": "ce3bfd54d2a029d079b31ea0d68ad722300fddeb",
+    "blob": "ce8de900f74326cba178ffd33714702d3fab20c3",
+    "blob_size_reported": 4899147,
+    "static_observation": {
+      "counts": {
+        "basic": 144513,
+        "supplement": 1116393,
+        "other": 30,
+        "codepoints": 1260936,
+        "utf8bytes": 4899146
+      },
+      "utf16_units": 2377330,
+      "leadingWrapper": true,
+      "trailingWrapper": false,
+      "selectorBytes": 4899111,
+      "expectedBlobBytes": 4899147,
+      "radixCapacity": {
+        "B": 123,
+        "exponent": 15,
+        "capacity": "22313961097670283270314823109107",
+        "required": "20282409603651670423947251286016",
+        "slack": "2031551494018612846367571823091"
+      },
+      "ratio": 1.1538461538461537
+    },
+    "line_range_omitted_final_line_end": true,
+    "execution": false,
+    "media_extracted": false,
+    "independent_hash": false
+  },
+  "synthetic": {
+    "command": "node research/nightfall/external-methods/representation-fibers-20261218/check_fibers.cjs",
+    "runtime": "Node v24.24.0",
+    "script_sha256": "08a6a288339608c79adb11084adc159f45c37c9b3661f43daec82f63c0a5a8b1",
+    "states": 324,
+    "unordered_pairs": 52326,
+    "observation_collisions": 12960,
+    "hidden_task_disagreements": 8748,
+    "visible_task_disagreements": 0,
+    "exit_code": 0,
+    "independent_review": false
+  }
+}

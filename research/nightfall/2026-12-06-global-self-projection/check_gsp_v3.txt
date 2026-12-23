@@ -1,0 +1,4 @@
+PASS recurrent scalar states: 7572 ; weak fiber tests: 51
+PASS exact stochastic cancellation partition comparisons: 12
+PASS random exact stochastic arbitrary-partition comparisons: 160
+PASS exact Hamming prefix error cases: 14

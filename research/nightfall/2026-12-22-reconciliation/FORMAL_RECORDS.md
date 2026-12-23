@@ -1,0 +1,27 @@
+# Formal verification and review custody — December 22
+
+Preserve the [existing consolidated certificate index](../formalization/CERTIFICATE_INDEX.md), [compiler bridge](../formalization/README.md), canonical lock and immutable earlier receipts. This audit did not install Lean, change any toolchain, dispatch a new compiler workflow or claim E2E completion.
+
+## Recoverability: live off-main recovery
+Branch: [verification/recoverability-author-20261222](https://github.com/d3lefts/d3lefts/tree/verification/recoverability-author-20261222). Exact inspected tip: [a95e355285ac6eb6655621c585468ae71a3328f3](https://github.com/d3lefts/d3lefts/tree/a95e355285ac6eb6655621c585468ae71a3328f3/research/nightfall/recoverability-verification). [Original ledger](https://github.com/d3lefts/d3lefts/blob/a95e355285ac6eb6655621c585468ae71a3328f3/research/nightfall/recoverability-verification/VERIFICATION_LEDGER.md). Scope: 26 Nightfall component modules plus top-level integration/audit sources and supporting checkers are preserved on the branch; source references, not copies, are used.
+
+| Exact source commit | GitHub Actions run | Observed status Dec 22 | Ledger scope |
+|---|---|---|---|
+| 98ab15a7fe6f4e3ef4d2f6da4b6ecf000fcf0c97 | [51124757244](https://github.com/d3lefts/d3lefts/actions/runs/51124757244) | completed success | 95 core named audits, 45 EFSC dependency modules, general arithmetic extraction |
+| 3afaa6c164261d359bed4528e18e32728b58508a | [51127068515](https://github.com/d3lefts/d3lefts/actions/runs/51127068515) | completed success | 113 core audits incl. signed Laurent witness transport |
+| 013f8dd92c05f5604ad9910052743410b26f3e77 | [51128151103](https://github.com/d3lefts/d3lefts/actions/runs/51128151103) | completed success | 123 core audits incl. two-half Gram reduction |
+| c1ef2b62c6134414b1718f42578d741c1a66741a | [51129547229](https://github.com/d3lefts/d3lefts/actions/runs/51129547229) | completed success | 130 core audits incl. exact numerical product/split regions |
+| f7cc57a882b61e59581ae2ead52bb562cd62489d | [51131813054](https://github.com/d3lefts/d3lefts/actions/runs/51131813054) | in progress | newer revision, no result inferred |
+| a95e355285ac6eb6655621c585468ae71a3328f3 | [51132870240](https://github.com/d3lefts/d3lefts/actions/runs/51132870240) | in progress | latest rational kernel certificate soundness/completeness source; 800 generated systems, negative control proposed by source |
+
+The upstream ledger separately mentions cached replay 51129826143; that particular receipt was not returned by the branch run listing and is preserved as ledger-reported only. Historical successful CI metadata was observed, not a new kernel execution or independent source/log/axiom replay. The ledger reports rejection of a false proof and permits only standard foundations. The certificate criterion AB=0, BC+DA=I verifies completeness of a rational kernel spanning list rather than merely membership. General coefficient-template enumeration, arbitrary density matrix confinement/Pauli reconstruction, CPTP decoder optimality, support geometry, general affine local-cohomology bounds, physical simultaneous attainment and complete paper-to-declaration mapping remain open. Don't conflate numerical factor profiles with physical local-region attainability.
+
+## Other source/certificate records
+- EFSC author-side and frozen flagship archives, exact pattern audit, revised PDFs, and Dec 17 Lean Proof Inventory / External Reviews spreadsheets were located in Library. Metadata and manuscript excerpts are not successful source-exact named receipts. Preserve distinct toolchain versions and historical component counts. The observed recoverability branch ledger is the stronger current evidence for its own imported 45-module arithmetic chain.
+- Generation/Extraction v6.1 aggregate run and changed theorem: consult [Dec 9 reconciliation](../LATEST_FINDINGS_20261209.md); no promotion of in-progress or diagnostic runs.
+- Existing [Dec 16 reconciliation](../LATEST_FINDINGS_20261216.md) and [Dec 14 reconciliation](../LATEST_FINDINGS_20261214.md) preserve finite optimization source pins, original review, arithmetic inputs and open gates. Dec 17–18 separate exact checkers and independent replays of rows 11a, 21c, 73a remain in their original [public directory](../../optimization-constants/2026-12-18/independent-replays).
+- Prior-context search recovered notification reports of December proof-receipt-index ingestion failures and manuscript-certification receipt/diagnostic failures, even where test or selection jobs succeeded. They are infrastructure or incomplete-certificate states, not successful mathematical receipts. Reconcile the precise workflow/run IDs against the source identity before promotion.
+- Author AI-assisted referee reports on optimization/certification, logical recovery and arithmetic revisions gave favorable revision recommendations, with scope/exposition/reproducibility corrections. These are not a journal decision or independent specialist review; human author review is separately documented on public submissions where stated.
+
+## Next test
+For each manuscript freeze exact PDF/TeX hash and obligation map; match declaration/source hashes and toolchain to immutable successful named audits. Reuse only reviewed equivalent receipts; run missing implementations under the repository's authorized pinned runner after the manuscript coverage map is complete. No inference from a green metadata build.

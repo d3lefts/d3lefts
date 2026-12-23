@@ -1,0 +1,5 @@
+k 3 max density 31488/235 max atom 123/60160 primal denominator 4230 dual denominator 76140
+k 4 max density 2752/251 max atom 43/257024 primal denominator 36144 dual denominator 20331
+k 5 max density 4 max atom 1/16384 primal denominator 8 dual denominator 27
+rank-distance-five optimum cardinality=4; edges 490560 triangles 1678112 four-cliques=0
+PASS

@@ -1,0 +1,23 @@
+./README.md: OK
+./bridge.py: OK
+./bridge_mp.py: OK
+./derive_base.py: OK
+./logs/base_arb.txt: OK
+./logs/base_mpfr.txt: OK
+./logs/bridge_arb.txt: OK
+./logs/bridge_mpmath.txt: OK
+./replay.sh: OK
+./upstream/LICENSE: OK
+./upstream/LICENSES/APACHE-2.0-BCK2026.txt: OK
+./upstream/LICENSES/APACHE-2.0-Tom2026.txt: OK
+./upstream/LICENSES/CC-BY-NC-SA-4.0-Du2026.txt: OK
+./upstream/LICENSES/MIT-Kaw2026.txt: OK
+./upstream/README.md: OK
+./upstream/cert_93a.json: OK
+./upstream/verify.py: OK
+./upstream/verify_mpfr.c: OK
+PASS: base coefficients unchanged; retarget certificate hash matches
+[C99-MPFR-256] PASS in 326.38s | g(0)=-3.558098e-04 (<0) | M_tail=+1.064e-07 (>0 on [210, inf)) | blocks=319, jets=5092, poly_leaves=9101, max_pdepth=9, min_lb=+1.846e-10
+[C99-MPFR-256] RESULT: PASS => UNCONDITIONAL C_93a = A_+(1)^2 <= 7405118809/24414062500 = 0.303313666416640
+PASS: origin upper [-0.0000014201377385893748768383280592094205044660330245515191923564965237953365071585247, -0.0000014201377385893748768383280592094205044660330245515191923564965237953365071585247]; least bridge lower bound [0.0000016000721581217502835372256479438096685899718922956448718426881498425817211429002, 0.0000016000721581217502835372256479438096685899718922956448718426881498425817211429002]
+RESULT: C_93 <= 30330496479969/100000000000000

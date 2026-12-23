@@ -1,0 +1,143 @@
+{
+  "schema": "nightfall.external-source-interface.v1",
+  "as_of": "2026-12-19",
+  "repository": "https://github.com/openai/math",
+  "commit": "82134501e62799757b9ca899d24403885c3dd1bf",
+  "source_guide": "lean/docs/386.md",
+  "guide_blob": "792c6b8ecbea9370680397bf39df8e12e2d0145b",
+  "catalogue_blob": "c683e2d4fe87963b4cfcb282ff6b1ab49d3290ac",
+  "lean": "4.34.1",
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "upstream_review_status": "unchecked",
+  "actions_runs_returned_at_commit": 0,
+  "compiler_replay_performed": false,
+  "axiom_audit_performed": false,
+  "semantic_review_performed": false,
+  "method": "Static lookup of exact config declaration names in YAML with matching solution path/module and presence of terminal names in challenge and solution sources; not a type or proof check.",
+  "targets": [
+    {
+      "config": "BSD",
+      "theorem": "WeierstrassCurve.Affine.Rat.weakBSD",
+      "solution_file": "OAI/NumberTheory/BSD/WeakBSD.lean",
+      "solution_blob": "b721dd449544af9721b6bc31a0a862203723887d",
+      "challenge_blob": "c3ea383b41d990a4c104ffecf493d81a6cd90494",
+      "config_blob": "4cd80d86e09143bf9c226a3ecd0c3e698abeb920",
+      "solution_module_matches": true,
+      "allowlist": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "nanoda": false,
+      "challenge_terminal_present": true,
+      "solution_terminal_present": true
+    },
+    {
+      "config": "ShaFiniteness",
+      "theorem": "WeierstrassCurve.Affine.Rat.finite_tateShafarevich",
+      "solution_file": "OAI/NumberTheory/ShaFiniteness/Comparator.lean",
+      "solution_blob": "7100c2df71393da82b221937c250c4dbae227728",
+      "challenge_blob": "12361027ec693664001a893b952fc208df2d2119",
+      "config_blob": "37b9f88fdfe9a33083eefe9a97c01eab90464c4e",
+      "solution_module_matches": true,
+      "allowlist": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "nanoda": false,
+      "challenge_terminal_present": true,
+      "solution_terminal_present": true
+    },
+    {
+      "config": "ShaAV",
+      "theorem": "SAV.AbVar.finite_tateShafarevich",
+      "solution_file": "OAI/NumberTheory/ShaAV/Comparator.lean",
+      "solution_blob": "d9d27c98ab018769d2eb6937a9e7a1516ac2d697",
+      "challenge_blob": "9369aab5b5bbc0374426fed8aff1fe38d0282397",
+      "config_blob": "932fb09780ca65294c05bb4940b570b427092557",
+      "solution_module_matches": true,
+      "allowlist": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "nanoda": false,
+      "challenge_terminal_present": true,
+      "solution_terminal_present": true
+    },
+    {
+      "config": "FunctionFieldBSD",
+      "theorem": "OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer",
+      "solution_file": "OAI/AlgebraicGeometry/FunctionFieldBSD/Comparator.lean",
+      "solution_blob": "99bca544d24f1ba1f7f9a7c7d0df03d582359ec3",
+      "challenge_blob": "b3cf1396014dd51c946300400ae702e8f3e908cb",
+      "config_blob": "7ab037b8341ffe91951ed95541dc127ccf0847ce",
+      "solution_module_matches": true,
+      "allowlist": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "nanoda": false,
+      "challenge_terminal_present": true,
+      "solution_terminal_present": true
+    },
+    {
+      "config": "TateDivisorsSurface",
+      "theorem": "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface",
+      "solution_file": "OAI/AlgebraicGeometry/FunctionFieldBSD/Comparator.lean",
+      "solution_blob": "99bca544d24f1ba1f7f9a7c7d0df03d582359ec3",
+      "challenge_blob": "78ffe4debb8397f52036f4671278553fb877c1bc",
+      "config_blob": "35771f6ad6e5fa3fe089a8eec0bedca08db66fc5",
+      "solution_module_matches": true,
+      "allowlist": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "nanoda": false,
+      "challenge_terminal_present": true,
+      "solution_terminal_present": true
+    },
+    {
+      "config": "TateDivisorsSurface",
+      "theorem": "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral",
+      "solution_file": "OAI/AlgebraicGeometry/FunctionFieldBSD/Comparator.lean",
+      "solution_blob": "99bca544d24f1ba1f7f9a7c7d0df03d582359ec3",
+      "challenge_blob": "78ffe4debb8397f52036f4671278553fb877c1bc",
+      "config_blob": "35771f6ad6e5fa3fe089a8eec0bedca08db66fc5",
+      "solution_module_matches": true,
+      "allowlist": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "nanoda": false,
+      "challenge_terminal_present": true,
+      "solution_terminal_present": true
+    }
+  ],
+  "papers": [
+    {
+      "path": "preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026",
+      "readme_blob": "c535a269981a92ce61ed38d47a3a8a433acd8539",
+      "intro_tex_blob": "c50b8621861f5092a883d128f2f4329b4634424b"
+    },
+    {
+      "path": "preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026",
+      "readme_blob": "5ffef9cb9321324848dee65f81c8cab136ca7b2b",
+      "intro_tex_blob": "efc0a901a80cc7407003dea9a2452b8f2a235c1e"
+    },
+    {
+      "path": "preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026",
+      "readme_blob": "ae48bbc49bb66ba0e64fd49871a9b8609bd9bcff",
+      "intro_tex_blob": "80d90a4ce326973965276a98743d476cf6586230"
+    },
+    {
+      "path": "preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026",
+      "readme_blob": "997edf652b862834255d93732ccac7aa67de3d66",
+      "intro_tex_blob": "077f645dee0bd30d4a59567d0c3cab1c3140b970"
+    }
+  ]
+}

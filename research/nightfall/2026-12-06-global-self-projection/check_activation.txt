@@ -1,0 +1,4 @@
+nonlinear deterministic context intervention: 1408 exhaustive-partition comparisons; 308 strict activation cases
+linear scalar signatures: 264 full-state trace comparisons (68 entirely reversible); 721 actual basis experiment words, 53328 forward evaluations
+nonlinear rectangle criterion: 510 Boolean fibers, 392 nonsingleton-rectangle fibers; 40 exact rational gate mixtures
+random-access entropy inequality: 6833 small classical encoders (numerical entropy check only)

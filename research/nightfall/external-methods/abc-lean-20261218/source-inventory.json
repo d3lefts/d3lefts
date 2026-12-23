@@ -1,0 +1,177 @@
+{
+  "source": "https://github.com/lsernau/abc-lean",
+  "commit": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+  "tree": "74c3e5ada41a4be1c05e280805acc3d035d51db6",
+  "author_date": "2026-12-18T20:35:51Z",
+  "tree_truncated": false,
+  "tracked_files": 2525,
+  "lean_files": 2515,
+  "lean_source_bytes": 33289220,
+  "lean_paths_by_layer": {
+    "Definitions": 46,
+    "Lib": 1560,
+    "New": 840,
+    "Theorems": 65,
+    "other": 4
+  },
+  "key_source_blobs": [
+    {
+      "path": "ATTRIBUTION.md",
+      "sha": "93691a2165855d10b49b918e6464b41d844b8b20",
+      "size": 93389
+    },
+    {
+      "path": "Challenge.lean",
+      "sha": "b9672b0a6209bda6a3016c66d2a08a4f1c7f3d28",
+      "size": 28090
+    },
+    {
+      "path": "Check.lean",
+      "sha": "a474332172e7d9569af90a8246e2896fb52a911a",
+      "size": 97678
+    },
+    {
+      "path": "NOTICE",
+      "sha": "5b5ec00a6e378189f0b3a9cb4333e611368c838c",
+      "size": 1388
+    },
+    {
+      "path": "README.md",
+      "sha": "52b0edbc70527fdd34e9507f28696d06c2845801",
+      "size": 10697
+    },
+    {
+      "path": "Statements.lean",
+      "sha": "37e5490fa1d03cb4e847a11989592d14be463f4f",
+      "size": 225728
+    },
+    {
+      "path": "comparator.json",
+      "sha": "90dd53807d25668cdae8c1bdb80446c345defdd0",
+      "size": 14148
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha": "b372bcf69cf304c1fd5ce44861b017f91729ce34",
+      "size": 3194
+    },
+    {
+      "path": "lakefile.toml",
+      "sha": "db347f73470a965adf96eab55ded27cd5f15825c",
+      "size": 1155
+    },
+    {
+      "path": "lean-toolchain",
+      "sha": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+      "size": 25
+    },
+    {
+      "path": "src/New/Corollaries/FourTerm/Main.lean",
+      "sha": "5d28d85167a168e1682e1eec8390674cf3e01188",
+      "size": 24632
+    },
+    {
+      "path": "src/New/Corollaries/PowerSum/InjectivePolynomial.lean",
+      "sha": "894a454c080dee6ab3e0b899cfb186f3105ac901",
+      "size": 5707
+    },
+    {
+      "path": "src/New/Corollaries/PowerSum/LowerBound.lean",
+      "sha": "0140aa8724ca0b55715c64ee92081958674abfa7",
+      "size": 23947
+    },
+    {
+      "path": "src/New/Lift/FullNorm/Main.lean",
+      "sha": "4905284f979479daa791f36ccc79f4a1121e0afc",
+      "size": 31457
+    },
+    {
+      "path": "src/New/ModP/SpectralMeasure/Main.lean",
+      "sha": "c07c4e82beddc816e365632fd2e15393d3662891",
+      "size": 9019
+    },
+    {
+      "path": "src/New/Model/Adelic/Main.lean",
+      "sha": "3fa51d91a70f6031f9899b9ad20d094fca2ccb76",
+      "size": 7038
+    },
+    {
+      "path": "src/New/Model/Gaussian/Main.lean",
+      "sha": "022a08bbd2d702de5033b4f5660cab322a13ba58",
+      "size": 11353
+    },
+    {
+      "path": "src/New/Model/Geodesic/Main.lean",
+      "sha": "aa062e99337535bca98fbf61dfd436cc6723c86c",
+      "size": 9763
+    },
+    {
+      "path": "src/New/Seed/Main.lean",
+      "sha": "8022616a73f5cf2a9b8df1010061312ce08728ed",
+      "size": 8172
+    },
+    {
+      "path": "src/New/WittVanishing/Main.lean",
+      "sha": "e19487b936329faa356306781265f42539f3faaa",
+      "size": 19622
+    },
+    {
+      "path": "src/New/WittVanishing/Range.lean",
+      "sha": "266d2e21d9f6e869fae03554906e0093c29e5841",
+      "size": 20659
+    },
+    {
+      "path": "src/New/Zeta/CastelnuovoSeveri.lean",
+      "sha": "d715a4e527846c935b31a8eec0752024905ec5a8",
+      "size": 12106
+    },
+    {
+      "path": "src/Theorems/AbcNumberField.lean",
+      "sha": "812177d76a5fefb7c706bb8ab843f35cba18652e",
+      "size": 8374
+    },
+    {
+      "path": "src/Theorems/FourTerm.lean",
+      "sha": "128eb40d010270ae8a9889dbafa090195f25744b",
+      "size": 5427
+    },
+    {
+      "path": "src/Theorems/PolynomialMaps.lean",
+      "sha": "070b5984f0a1bba4e3f7752a710ce831b649e786",
+      "size": 8839
+    },
+    {
+      "path": "src/Theorems/Skolem.lean",
+      "sha": "600e56ecf63eaf5ea2e5f9c1fcf71275b348299d",
+      "size": 5713
+    },
+    {
+      "path": "src/Theorems/SumProduct.lean",
+      "sha": "8cc87bdb93b16328cfb77bf8f607fee9f2a7bca6",
+      "size": 3890
+    }
+  ],
+  "reported_verification": "Source describes build and comparator. No CI runs or release assets returned. Source interface audited, no independent Lean replay.",
+  "audit": {
+    "statementCount": 287,
+    "proofTypeBindings": 287,
+    "challenge": 287,
+    "comparator": 287,
+    "assertedAxiomGuards": 292,
+    "orderIdentical": true,
+    "setsMatch": true,
+    "literalOwnNameBinding": true,
+    "challengeOwnNameBinding": true,
+    "allProofAxiomGuardNamesPresent": true,
+    "standardAxiomExpectationCount": 292,
+    "comparatorOther": {
+      "challenge_module": "Challenge",
+      "solution_module": "Check",
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    }
+  }
+}

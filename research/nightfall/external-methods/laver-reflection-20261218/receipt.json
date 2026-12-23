@@ -1,0 +1,99 @@
+{
+  "schema": "nightfall.external-method-calibration.v1",
+  "date": "2026-12-18",
+  "source": {
+    "repository": "https://github.com/Rogerhu12/laver-reflection",
+    "verified_commit": "b9118afb742abba25c895ef5695bf84f450e1b66",
+    "observed_main": "90b46bfe40481994ea73a3d79de9dd3b9ff8423b",
+    "run": 49555749669,
+    "job": 152581713163,
+    "toolchain": "Lean 4.34.1",
+    "run_conclusion": "success",
+    "artifact": {
+      "id": 16887112470,
+      "sha256_reported": "aa6a7f56057f224ba5e18a8abe72c268a9835e7fcdc813c8a92e23bd1acb9f27",
+      "bytes_downloaded": false
+    },
+    "audit": {
+      "modules": 4575,
+      "safe_declarations": 109293,
+      "theorems": 75606,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "scope": "upstream cached build, complete tracked-module audit, original export comparator and separately type-checked extension; no independent kernel replay"
+  },
+  "calibration": {
+    "status": "internal-exact-finite",
+    "command": "node research/nightfall/external-methods/laver-reflection-20261218/check_finite_tables.cjs",
+    "runtime": "Node v24.24.0",
+    "script_sha256": "89dc139aed188fece2eec8a50e995f35bcd8bf175cad2fff9558da04614123da",
+    "input": "classical Laver tables with labels 1..2^s; levels 1..8",
+    "result": [
+      {
+        "s": 1,
+        "N": 2,
+        "p": 1,
+        "ld_checks": 8,
+        "projection_checks": 0
+      },
+      {
+        "s": 2,
+        "N": 4,
+        "p": 2,
+        "ld_checks": 64,
+        "projection_checks": 16
+      },
+      {
+        "s": 3,
+        "N": 8,
+        "p": 4,
+        "ld_checks": 512,
+        "projection_checks": 64
+      },
+      {
+        "s": 4,
+        "N": 16,
+        "p": 4,
+        "ld_checks": 4096,
+        "projection_checks": 256
+      },
+      {
+        "s": 5,
+        "N": 32,
+        "p": 8,
+        "ld_checks": 32768,
+        "projection_checks": 1024
+      },
+      {
+        "s": 6,
+        "N": 64,
+        "p": 8,
+        "ld_checks": 262144,
+        "projection_checks": 4096
+      },
+      {
+        "s": 7,
+        "N": 128,
+        "p": 8,
+        "ld_checks": 2097152,
+        "projection_checks": 16384
+      },
+      {
+        "s": 8,
+        "N": 256,
+        "p": 8,
+        "ld_checks": 16777216,
+        "projection_checks": 65536
+      }
+    ],
+    "total_left_distributivity_triples": 19173960,
+    "total_projection_pairs": 87376,
+    "exit_code": 0,
+    "independent_review": false,
+    "scope": "finite table identities and periods only; no LT or reflection proof"
+  }
+}

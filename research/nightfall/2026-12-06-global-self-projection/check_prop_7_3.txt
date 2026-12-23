@@ -1,0 +1,1 @@
+PASS Proposition 7.3: 12 dimensions, 16380 enumerated (a,b) states, exact formal logarithm identities and attaining mixtures.

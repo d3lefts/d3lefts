@@ -1,0 +1,6 @@
+rooted planar single-boundary one-loop maps 1 1
+rooted planar single-boundary one-loop maps 2 5
+rooted planar single-boundary one-loop maps 3 25
+counterexample N=2 x=1 y=2: A1(x), A1(y), A2(x,y), endpoint correction: 31/7 25/14 169/24 1627/168
+uncorrected residual: 1627/168
+exact corrected and externally dressed full-map parameter cases: 128

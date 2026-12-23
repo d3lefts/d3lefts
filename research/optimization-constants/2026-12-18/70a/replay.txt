@@ -1,0 +1,9 @@
+PROOF.md: OK
+README.md: OK
+verify.py: OK
+check_alt.py: OK
+PASS: exact discriminant -151/127500
+PASS: C70 < 1.93; both tightened-endpoint controls rejected
+PASS: 36 exact beta-moment controls
+PASS: 1.743 arithmetic, conditional on external L_sym <= 0.2982
+PASS: independent square-completion and binomial exponential endpoint

@@ -18,10 +18,19 @@ for c in claims:
         "author_analytic_candidate","exact_identity_conditional_algorithm",
         "synthesis_not_mathematical_theorem",
         "external_author_reported_lean_not_replayed",
+        "external_source_reported_lean_checked_not_replayed",
+        "external_source_reported_not_replayed",
+        "external_finite_replay_reported",
+        "external_source_inaccessible",
     }
     if c["status"]=="external_author_reported_lean_not_replayed":
         assert "external" in c["id"] and "not independently replayed" in c["certificate"].lower()
         assert "not original nightfall" in c["limit"].lower()
+    if c["status"] in {"external_source_reported_lean_checked_not_replayed",
+                        "external_source_reported_not_replayed",
+                        "external_finite_replay_reported", "external_source_inaccessible"}:
+        assert c["id"].startswith("external_")
+        assert c["certificate"] and c["limit"]
     for d in c.get("dependencies",[]):
         assert d in source and d!=c["id"]
 for e in g["transfers"]:

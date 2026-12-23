@@ -1,0 +1,5 @@
+Old ratios enclosure ceiling: 1.404897968291042383063249076419274
+New ratio, integer dyadic ceiling: 1.404897927534000146941269425367162
+New ratio, exact rational ceiling: 1.404897927534000146939730513861103
+Best possible fixed-envelope ratio is at least: 1.404897927533025940145891157503046
+PASS: C_10b <= 1.404897927535 (using the pinned branch theorems).

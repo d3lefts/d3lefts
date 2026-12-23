@@ -1,0 +1,460 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,lmodern,array,xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\W}{\mathsf W}
+\newcommand{\TC}{\operatorname{TC}}
+\newcommand{\DTC}{\operatorname{DTC}}
+\newcommand{\LOCC}{\mathrm{LOCC}}
+\newcommand{\cw}{C_{\mathrm W}}
+\newcommand{\cgk}{C_{\mathrm{GK}}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Span}{span}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[The Structure of Observation]{The Structure of Observation: Information, Entanglement, and the Limits of Knowing}
+\author{Devin J. Wright}
+\address{NIGHTFALL Research}
+\date{4 December 2026. Research manuscript v1.0}
+\keywords{Common information, multipartite entanglement, resource reversibility, code duality, adaptive observation, quantum marginal problem, localization}
+\begin{document}
+\begin{abstract}
+We give a common operational framework for generation, observation, reconstruction and physical localization, with exact results for finite subgroup observations and, in particular, binary linear codes and their duals. For every partition of the coordinates into laboratories, a flagged nondestructive code-coset measurement is exactly interconvertible under local operations and classical communication with its coherent code state. For any finite direct product of groups, the corresponding uniform subgroup state gives the same reversibility. For abelian groups the annihilator supplies a Fourier-dual observation. The two dual-code instruments are equivalent as complete quantum resources, including their optimal simulation error from every finite shared state. Nevertheless their classical net Wyner induction capacities can differ exponentially. Their sum is exactly the sum of the single-laboratory cut entropies, and the two capacities are the dual total correlation and total correlation of the uniform primal code law. A causal version identifies the decrements of these capacities under paid original-coordinate observations with information extracted about a fixed optimal generation latent and information shared with the other laboratories. A basis-resolved cut identity relates quantum capacity, classical marginal entropy, local code constraints and code recovery. The primal and dual low-weight spans give the exact maximum entropy compatible with local marginals of the coherent code state and its Pauli orbit. For a tensor-code family, the same quantum resource class has exponentially different classical recovery and induction costs, opposite spectral restoration cores, and identical operational geometry although only one computational basis exposes that geometry at third order. We place these results alongside the subgroup classification, robustness and undecidability of exact quantum localization established in our companion manuscript. The synthesis distinguishes complete resource equivalence, algebraic realizability, direct observation and task-relative recovery; it does not identify them with a universal scalar. All new claims have written proofs; independent review and formal certification of this manuscript remain outstanding.
+\end{abstract}
+\maketitle
+
+\section{Observation as a collection of distinct resource problems}
+An observation can create dependence without creating new data, reduce uncertainty without recovering a state, or require a physical resource to preserve coherence while reporting its outcome. The cost of one of these tasks does not automatically determine the cost of another. The research program developed in \cite{wynerpaper,q2paper,realphase,finitephase,fiberpaper,stagedpaper,architecture,asrpaper,tensorpaper,causalpaper,csp,gbc,ge,ioc} supplies exact examples of these distinctions. We ask when the different problems have the same mathematical representation, when their costs coincide, and which invariants separate them.
+
+The main object here is a linear code equipped with a specified decomposition into laboratories. Rather than choosing a scalar measure of multipartite entanglement, we retain the entire shared resource state and its operational equivalence class. This gives a natural extension of the bipartite equalities of \emph{Intrinsic Observation Capacity} (IOC) \cite{ioc}. The central new synthesis is a duality: the same quantum resource implements two complementary classical observation laws, and their different generation costs satisfy an exact conservation identity. Its causal and geometric consequences connect to \emph{Generation and Extraction}, \emph{Geometry Before Coherence}, and the dual-rank methods of \emph{Localized Structural Information and Adaptive Spectral Restoration} (ASR).
+
+\subsection{Interfaces and conventions}
+All classical alphabets are finite and all entropies are in bits. Quantum data registers are finite dimensional. Local operations and classical communication (LOCC) allow local ancillas, arbitrary finite classical communication, shared randomness and discard, but no free shared entanglement. An instrument has a public classical flag and a surviving quantum output. Its unflagged data channel discards the flag. Exact channel simulation is equality of all selective maps, including their extensions to external references. Approximation is measured by half the diamond norm. State conversion error is half the trace norm. Infima and suprema over finite-round LOCC need not be attained.
+
+A source is a law on a product alphabet with a specified set of laboratories. A generation cost refers to conditional independence given a latent variable. A recovery cost refers to original-coordinate queries, with unrestricted internal computation and the source promise known. A reconstruction order refers to the largest allowed number of sites in a directly observed marginal. These are different resource models. In particular, a public flag is not a free outcome-only oracle, and the ability to simulate scalar quantum acceptance probabilities is not the ability to simulate quantum states or instruments.
+
+\subsection{Results and dependencies}
+The following table distinguishes new results of this manuscript from dependencies and illustrations. The first two rows are its main operational statements.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.42\linewidth}p{.51\linewidth}@{}}
+\toprule
+Statement & Role in this manuscript\\ \midrule
+Theorems \ref{thm:resource}, \ref{thm:conservation} & Multipartite state--instrument equivalence; paired classical capacity identity and error frontier.\\
+Theorem \ref{thm:groups} & Finite subgroup resources, including nonnormal subgroups, and abelian complement.\\
+Theorem \ref{thm:causal} & Exact causal decrements for both complementary capacity invariants.\\
+Theorems \ref{thm:cuts}, \ref{thm:marginals} & Basis-resolved cut and low-weight identities; connect capacities to classical and quantum reconstruction.\\
+Theorem \ref{thm:tensor}, Corollary \ref{cor:asr} & Exact resource-equivalent separations in a tensor-code family.\\
+Section \ref{sec:localization} & Imported IOC classification and rigidity; preserves distinct resource models.\\
+Section \ref{sec:scope} & Cross-paper implications and explicitly open questions.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The standard ingredients include Wyner information \cite{wyner}, total and dual total correlation \cite{austin}, stabilizer marginal formulas \cite{zhou,wudetermination}, resource-seizable channels \cite{wilde}, and code duality and slope filtrations \cite{hn}. We give self-contained proofs of the new combined operational statements rather than claiming novelty for those individual tools.
+
+\section{Generation, extraction, and observation-induced dependence}
+\label{sec:classical}
+For a law $p$ on $X=(X_1,\ldots,X_m)$ define the multivariate Wyner cost
+\[
+ \cw(p)=\min_{U:\,p(x\mid u)=\prod_i p_i(x_i\mid u)} I(U;X).
+\]
+The finite latent may have arbitrary cardinality. The minimum exists: the compact graph of product-law entropy has a compact convex hull in finite dimension, and Carath\'eodory's theorem supplies a finite ensemble attaining maximum conditional entropy. For a classical channel $Y$ that retains $X$, define its net induction capacity
+\begin{equation}\label{eq:cap}
+ \W(Y)=\sup_p\left\{\E_Y\cw(p_{X\mid Y})-\cw(p)\right\}.
+\end{equation}
+The supremum includes correlated input laws. This is a generation-information cost, not the Shannon entropy of the physical meter or a general communication cost.
+
+\begin{lemma}[Classical amortization]\label{lem:amort}
+The supremum in \eqref{eq:cap} equals the supremum of $\E_Y\cw(p_{X\mid Y})$ over product priors.
+\end{lemma}
+\begin{proof}
+Take an optimal product-generating latent $U$ for $p$. For each outcome, refine the posterior $U$-ensemble by optimal product-generating ensembles for $p_{X\mid U,Y}$. The resulting latent $(U,V)$ gives
+\[
+ \E_Y\cw(p_{X\mid Y})\le I(U;X\mid Y)+\E_{U,Y}\cw(p_{X\mid U,Y}).
+\]
+Since $U-X-Y$ is Markov, $I(U;X\mid Y)-I(U;X)=-I(U;Y)\le0$. Each prior conditioned on $U$ is product, so the expression in \eqref{eq:cap} cannot exceed the product-prior supremum. The reverse inequality follows from $\cw(p)=0$ for a product prior. This is the classical specialization of IOC, Theorem 2.1 \cite{ioc}.
+\end{proof}
+
+\subsection{The common component and residual dependence}
+For a bipartite law, form its positive support graph on the two local alphabets, and let $K$ label connected components. It is the maximal deterministic common part: any function recoverable from either side is constant on connected components and $K$ is itself recoverable on both sides. Thus $\cgk(p)=H(K)$ \cite{gk}. Denote $p_k=p(\cdot\mid K=k)$ and $w_k=\Pr(K=k)>0$, and put $\ket{\sqrt p}=\sum_{a,b}\sqrt{p(a,b)}\ket{a,b}$.
+
+\begin{proposition}[Component-resolved equality and gap]\label{prop:split}
+For every finite bipartite law,
+\begin{align*}
+ \cw(p)&=H(K)+\sum_k w_k\cw(p_k),\\
+ I_p(A;B)&=H(K)+\sum_k w_k I_{p_k}(A;B),\\
+ E(\sqrt p)&=H(K)+\sum_k w_k E(\sqrt{p_k}).
+\end{align*}
+Consequently $\cw(p)-E(\sqrt p)=\sum_k w_k[\cw(p_k)-E(\sqrt{p_k})]$. Each of the three quantities equals $H(K)$ if and only if every $p_k$ is product; hence their simultaneous equality with $\cgk$ is equivalent to conditional independence given $K$.
+\end{proposition}
+\begin{proof}
+Each positive-weight product component in any feasible ensemble has rectangular support inside the positive support of $p$. Such a rectangle belongs to a single connected component; thus $K$ is determined by $U$. It is also determined by $X$, so $I(U;X)=H(K)+I(U;X\mid K)$. Restricting to components and conversely combining their optimal ensembles gives the first formula. The second is the chain rule for a common deterministic part. For the third, the reduced density operator of the coherent vector is block diagonal on Alice's component subspaces, with blocks $w_k\rho_{A,k}$. Entropy of an orthogonal direct sum gives the formula. Within a component $\cw\ge I\ge0$ by conditional-independence data processing, and $I=0$ iff product. The reduced entropy vanishes exactly when the positive amplitude matrix is rank one, equivalently its squared entries form a product law. This also proves the equality conditions. The Wyner split is recorded in the Generation and Extraction proof checkpoint \cite{ge}; the entanglement and mutual-information splits appear in IOC \cite{ioc}.
+\end{proof}
+
+For a fixed optimal root latent and a deterministic adaptive read transcript $h$, let $J(h)=I(U;X_{\rm unread}\mid h)$. A new coordinate read decreases $J$ in conditional expectation by its conditional mutual information with $U$, by the chain rule. Independent optimization of a new latent after each read is a different operation. In Section \ref{sec:causal} we identify a family in which the optimal latent does have a concrete, persistent form and both complementary capacity invariants have exact drift laws.
+
+\section{Linear observations as complete quantum resources}
+Let $E=[n]$ index binary coordinates, and let $\mathcal P=(B_1,\ldots,B_m)$ be a partition of $E$ into nonempty laboratories. For a code $C\le\F^E$ write $r=\dim C$, $D=C^\perp$, and define
+\[
+ C[S]=\{c\in C:\supp(c)\subseteq S\},\qquad r_C(S)=\dim C[S].
+\]
+Codes on a subset are identified with their zero extensions when convenient. Denote the local subcode sum by $P=\bigoplus_i C[B_i]$. The classical observation is $Y_C(x)=x+C$. The flagged quantum instrument $\Mcal_C$ has selective maps
+\[
+ \rho\longmapsto P_y\rho P_y,\qquad P_y=\sum_{x\in y}\ket{x}\bra{x},\quad y\in\F^E/C.
+\]
+Write $\Dcal_C$ for the channel after discarding its flag. The coherent code state is
+\[
+ \ket C=2^{-r/2}\sum_{c\in C}\ket c,\qquad \omega_C=\ket C\bra C.
+\]
+
+\begin{theorem}[Complete multipartite observation resource]\label{thm:resource}
+For every code and every laboratory partition:
+\begin{enumerate}
+\item One copy of $\omega_C$ and one use of $\Mcal_C$ are exactly interconvertible by finite-round LOCC. Thus any finite shared state $\rho$ implements $\Mcal_C$ exactly iff it converts deterministically to $\omega_C$ by such LOCC.
+\item If $\eps_C(\rho)$ denotes the infimum half-diamond simulation error of $\Mcal_C$ from $\rho$, then
+\begin{equation}\label{eq:frontier}
+ \eps_C(\rho)=\inf_{\Lambda\in\LOCC}\tfrac12\|\Lambda(\rho)-\omega_C\|_1
+ =1-\sup_{\Lambda\in\LOCC}\bra C\Lambda(\rho)\ket C.
+\end{equation}
+\item The flagged instruments for $C$ and $D$ are exactly interconvertible with each other. For every finite shared state and partition, $\eps_C(\rho)=\eps_D(\rho)$.
+\item The unflagged channel $\Dcal_C$ needs only shared randomness and local operations, with no communication or shared entanglement. In particular, it is not assigned the resource cost of the flagged instrument.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Supply the resource $\ket C$. Each laboratory performs local controlled binary addition from its data to its resource register and measures the latter in the computational basis. The full meter result $z\in\F^E$ gives a data Kraus operator $2^{-r/2}P_{z+C}$, since the only resource word contributing to a basis input $x$ is $z+x$. Comparing local outcomes recovers $y=z+C$. Summing over the $2^r$ transcripts for each $y$ gives its exact selective map, on every matrix entry and hence also with references. Conversely, input $\ket+^{\otimes n}$, a product across all laboratories. On outcome $y$ the normalized state is the uniform coherent coset vector. A fixed representative of $y$ supplies a product bit translation to $\ket C$. The extraction is deterministic after the public flag. These two protocols prove part 1.
+
+For part 2, feed any state $\Lambda(\rho)$ into the exact simulator. Contractivity of trace distance for the common processing map, including arbitrary reference systems, gives the upper bound by state conversion error. In the other direction, feed the product witness into an arbitrary simulator and apply the fixed extraction operation. Its ideal output is $\omega_C$, so the extracted state's distance is at most the simulator's half-diamond error. This proves equality of the first two infima, without assuming attainment.
+
+The operators $X^cZ^d$ for $c\in C$, $d\in D$ form an abelian stabilizer group of size $2^n$, where $X^c,Z^d$ are tensor products of single-qubit Pauli matrices. They all fix $\ket C$. Their average conjugation is a free random local unitary channel. The joint stabilizer eigenbasis is one dimensional in each of its $2^n$ distinct eigenspaces. Twirling any converted state therefore makes $\ket C$ an eigenvector with eigenvalue $p=\bra C\Lambda(\rho)\ket C$; the twirled state's distance to $\omega_C$ is exactly $1-p$. Conversely, testing the projector $\omega_C$ lower-bounds the distance of any state by $1-p$. This proves the last equality of \eqref{eq:frontier}.
+
+The character orthogonality identity gives $H^{\otimes n}\ket C=\ket D$, where $H$ is the one-qubit Hadamard matrix. It is a product unitary for any laboratory grouping. Composing exact extraction, this unitary, and exact simulation proves part 3, or equivalently apply \eqref{eq:frontier} with the local unitary appended to a conversion. Finally, on a matrix unit $\ket x\bra{x'}$,
+\[
+ \frac1{|D|}\sum_{d\in D} Z^d\ket x\bra{x'}Z^d
+ =\mathbf1_{x+x'\in C}\ket x\bra{x'}.
+\]
+This is precisely $\Dcal_C$ and each term is local. Part 4 follows.
+\end{proof}
+
+This equivalence is at the level of full instruments, not merely entanglement entropy or marginal statistics. In particular any state monotone invariant under reversible LOCC has the same value for the two canonical resource states. For parallel repetitions the same argument uses the direct sum of codes on distinct copies. The theorem is an explicit instance of the resource-seizing mechanism \cite{wilde}, here giving exact finite-error equality for arbitrary finite mixed resources and any number of laboratories. It does not supply an efficient algorithm for general LOCC optimization.
+
+\begin{corollary}[Cut cost and bipartite rank frontier]\label{cor:cutcost}
+Across the bipartition $S\mid S^c$ the coherent resource has flat Schmidt rank $2^{\kappa_C(S)}$, where
+\begin{equation}\label{eq:kappa}
+ \kappa_C(S)=r-r_C(S)-r_C(S^c).
+\end{equation}
+The exact bipartite pure-resource entanglement cost of $\Mcal_C$ is $\kappa_C(S)$ ebits; this is also its maximal net entanglement-of-formation increase, even with local spectators. If the supplied meter is maximally entangled of rank $R$, its optimal half-diamond error is $\max(0,1-R/2^{\kappa_C(S)})$.
+\end{corollary}
+\begin{proof}
+Decompose $C$ into cosets of $C[S]\oplus C[S^c]$. Each such coset is a product rectangle with uniform coherent product vector. Two different cosets have disjoint projections on both sides: equality of one projection modulo its local subcode would allow subtracting a local word to put the difference in the opposite local subcode. The vectors therefore form orthonormal Schmidt families, with equal coefficients. The pure-resource cost follows by deterministic extraction, entanglement monotonicity and simulation. For the net increase, entanglement of formation is strongly monotone under LOCC and additive when tensoring an arbitrary mixed input with a pure shared resource (IOC Eq.~(22)); the simulator therefore upper-bounds the gain by $\kappa_C(S)$ and the product witness attains it. For the error formula, the Schmidt-number overlap bound with a maximally entangled rank-$N$ target is $\min(1,R/N)$, since for a unit Frobenius-norm coefficient matrix of rank at most $R$ its overlap amplitude is at most $\sqrt{R/N}$ by the singular-value inequality. Mixtures preserve the bound. If $R<N$, embed a rank-$R$ meter into the first $R$ target Schmidt positions, then isotropically twirl using random conjugate local unitaries (or use a uniformly sampled $R$-subset as in IOC). This yields overlap $R/N$ and trace distance $1-R/N$; for $R\ge N$, pure-state majorization converts exactly. Apply Theorem \ref{thm:resource}. The rank frontier is also a specialization of IOC, Theorem 8.1.
+\end{proof}
+
+\section{Complementary capacity conservation}
+\label{sec:conservation}
+Write $\W(C;\mathcal P)$ for \eqref{eq:cap} for the coset channel $Y_C$ with the prescribed laboratories. For a law on these laboratories, define
+\[
+ \TC(X)=\sum_i H(X_{B_i})-H(X),\qquad
+ \DTC(X)=H(X)-\sum_i H(X_{B_i}\mid X_{B_i^c}).
+\]
+These are distinct established dependence measures; they coincide with mutual information for two laboratories.
+
+\begin{theorem}[Complementary observation-capacity identity]\label{thm:conservation}
+Let $X$ be uniform on $C$ and $X'$ uniform on $D$. For every laboratory partition,
+\begin{align}
+ \W(C;\mathcal P)&=\cw(X)=r-\sum_i r_C(B_i)=\DTC(X),\label{eq:Wc}\\
+ \W(D;\mathcal P)&=\cw(X')=n-r-\sum_i r_D(B_i)=\TC(X),\label{eq:Wd}\\
+ \W(C;\mathcal P)+\W(D;\mathcal P)&=\sum_i\kappa_C(B_i).
+ \label{eq:conserve}
+\end{align}
+Uniform independent input bits attain both induction capacities, and the upper bounds include all correlated priors. The right side of \eqref{eq:conserve} is the sum of the one-laboratory von Neumann entropies of $\omega_C$ (equivalently $\omega_D$). In general the two summands on the left are unequal, even though the instruments are exactly quantum-resource equivalent. Thus no single LOCC-invariant scalar of the canonical resource can equal the multivariate Wyner induction capacity on every code-coset observation.
+\end{theorem}
+\begin{proof}
+Fix an attainable coset $y=x_0+C$. Every product component of a posterior supported there must be contained in a coset of $P=\bigoplus_i C[B_i]$. Indeed, changing just one laboratory value in a rectangle gives a difference in $C[B_i]$; compare all entries to a fixed rectangle member. Thus the label $K=x+P$ is determined by every feasible latent. If the prior is product across laboratories, conditioning on $K$ fixes a product of local cosets, so the conditional posterior is product. The posterior Wyner cost is exactly $H(K\mid Y_C=y)$, at most $\log_2|C/P|$. For the uniform product prior all quotient labels are equiprobable at each outcome; equality holds. Lemma \ref{lem:amort} extends the bound to correlated priors. The same rectangle argument shows $\cw(X)=H(K)=r-\sum_i r_C(B_i)$ for uniform $X$ on $C$. (This is a joint latent quotient; for more than two laboratories it need not be a deterministic common part of all single laboratories.) Given the other coordinates, the uniform conditional law of $X_{B_i}$ is a translate of $C[B_i]$; its entropy is $r_C(B_i)$. This proves \eqref{eq:Wc}.
+
+Projection of $C$ to $S$ has orthogonal complement $D[S]$ on $S$. Hence
+\begin{equation}\label{eq:projection}
+ H(X_S)=\dim\operatorname{pr}_S C=|S|-r_D(S)=r-r_C(S^c).
+\end{equation}
+Apply the first formula to $D$ and sum \eqref{eq:projection} over the laboratory blocks to get \eqref{eq:Wd}. Finally \eqref{eq:kappa} gives $\kappa_C(B_i)=|B_i|-r_C(B_i)-r_D(B_i)$, so summation gives \eqref{eq:conserve}. The von Neumann entropy identification is Corollary \ref{cor:cutcost}. The last assertion follows from Theorem \ref{thm:resource} and any example with unequal capacities, such as the three-coordinate even-parity code and its repetition dual with singleton laboratories (capacities two and one).
+\end{proof}
+
+The identity distinguishes the two-party situation, in which $\W(C)=\W(D)=\kappa_C(S)$, from the multipartite situation, in which their sum rather than their individual values is the cut-entropy invariant. It gives operational meanings to both total correlation and dual total correlation in this matched family. Their algebraic sum identity is classical; the claim here identifies each term with a separately optimized observation-induced cost and places both under one exact quantum resource equivalence.
+
+\begin{corollary}[Graph example]\label{cor:graph}
+Let $G$ be a connected loopless graph with $v$ vertices, $e$ edges and $b$ bridges. Let $C$ be its binary cut space, and $D$ its cycle space, with one laboratory per edge. Then
+\[
+ \W(C)=v-1-b,\qquad \W(D)=e-v+1,\qquad \W(C)+\W(D)=e-b.
+\]
+Both flagged instruments require the same complete quantum resource class, and both unflagged channels are local mixtures of product unitaries.
+\end{corollary}
+\begin{proof}
+The cut space has dimension $v-1$. A singleton edge indicator is a cut exactly when the edge is a bridge; the cycle space has dimension $e-v+1$ and contains no singleton edge indicators because there are no loops. Apply Theorems \ref{thm:resource} and \ref{thm:conservation}.
+\end{proof}
+
+\subsection{From codes to general finite subgroup observations}
+The state--instrument result is not restricted to a binary linear space. The following extension identifies the exact scope of the subgroup argument, including nonnormal subgroups. In the nonabelian setting it does not assert a Fourier-dual subgroup formula.
+\begin{theorem}[Finite subgroup resource and abelian complement]\label{thm:groups}
+Let $G=\prod_i G_i$ be any finite direct product of finite groups, $J\le G$, and $J_i=J\cap G_i$ with the factor embedded in $G$. Observe the left coset $xJ$ and use its flagged computational-basis L\"uders instrument. Then the instrument and the uniform subgroup state $\ket J=|J|^{-1/2}\sum_{j\in J}\ket j$ are exactly interconvertible by LOCC across the factors. The optimal simulation error from any finite shared state equals the infimal trace-distance conversion error to $\ket J\bra J$. The classical net induction capacity is
+\[
+ \W(J)=\log_2|J|-\sum_i\log_2|J_i|=\DTC(U_J),
+\]
+where $U_J$ is uniform on $J$. For a cut into two groups of factors, the resource entropy is the corresponding bipartite Wyner capacity.
+
+If $G$ is abelian, let $\widehat G=\prod_i\widehat G_i$ be its character group and $J^\perp$ the annihilator of $J$. The two instruments on $G$ and $\widehat G$ are exactly quantum-resource equivalent, and the fidelity expression in \eqref{eq:frontier} also holds for their arbitrary finite resource simulation errors. Moreover,
+\[
+ \W(J^\perp)=\TC(U_J),\qquad
+ \W(J)+\W(J^\perp)=\sum_i S(\Tr_{i^c}\ket J\bra J).
+\]
+Their unflagged data channels are local random-unitary channels with shared randomness only.
+\end{theorem}
+\begin{proof}
+Supply $\ket J$ and locally multiply the meter coordinate on the left by the data coordinate. Measuring the meter yields $z\in G$ and the amplitude $|J|^{-1/2}\mathbf1_{x^{-1}z\in J}$. This is exactly $|J|^{-1/2}P_{zJ}$; every left coset has $|J|$ such records. For the reverse protocol the product of uniform local superpositions produces the coherent left coset state, translated to $\ket J$ by a public representative inverse. The trace-distance error equality follows from the same simulation and extraction contractivity proof as Theorem \ref{thm:resource}.
+
+Put $P_J=\prod_i J_i\le J$. A product rectangle in a coset of $J$ is contained in a left coset of $P_J$: relative to a rectangle member $x$, each single-factor change has difference $x^{-1}x'$ in $J_i$. Every such $P_J$ coset is itself a product rectangle. For product priors the posterior Wyner cost is exactly the entropy of this finer coset label, and independent uniform inputs maximize it at $\log_2|J/P_J|$, with the notation denoting a coset count (not a normal quotient assumption). Classical amortization extends the bound to correlated priors. The uniform conditional law of a factor given all the other factors is uniform on a translate of $J_i$, giving the DTC identity. Across two grouped factors the finer cosets have disjoint local projections, by the same group cancellation argument: if two local components agree modulo the local subgroup, multiply the difference by the inverse of that local subgroup element to place the difference in the other factor. Their coherent product vectors thus form a flat Schmidt decomposition and the entropy is the two-factor capacity.
+
+For abelian $G$, the product Fourier transform sends $\ket J$ to $\ket{J^\perp}$ by character orthogonality. On $\mathbb C[G]$, translations by $j\in J$ and character phases by $\chi\in J^\perp$ commute and fix $\ket J$. Their joint fixed space is one dimensional: phase constraints restrict the support to $J$ by double annihilation, and translations enforce constant coefficients there. Averaging conjugations by this finite commuting group is free shared randomness over product unitaries. It eliminates the off-diagonal blocks between $\ket J$ and its orthogonal complement while preserving its overlap, so the trace-distance-to-overlap equality follows as in \eqref{eq:frontier}. The unflagged data channel is the average of the phase conjugations by the characters in $J^\perp$.
+
+Finally $|J^\perp|=|G|/|J|$ and $|J^\perp\cap\widehat G_i|=|G_i|/|\operatorname{pr}_iJ|$. Substitution in the induction formula gives $\W(J^\perp)=\sum_i\log_2|\operatorname{pr}_iJ|-\log_2|J|=\TC(U_J)$. For any uniform subgroup law, $I(X_i;X_{i^c})=H(X_i)-H(X_i\mid X_{i^c})$ is the corresponding bipartite capacity by the same subgroup counting formula. Summing these mutual informations gives $\TC+\DTC$, and by the flat Schmidt decomposition these are exactly the individual cut entropies.
+\end{proof}
+This theorem separates the group-product structure needed for resource reversibility from the abelian structure needed for the particular complementary-resource identity. It extends the subgroup-coset construction in IOC to arbitrary finite numbers of factors. For a general nonabelian subgroup we leave the existence of a useful complementary classical observation and an exact fidelity-only reduction open.
+
+\section{A causal ledger for complementary observation costs}
+\label{sec:causal}
+Let the uniform source $X\in C$ be revealed by a deterministic adaptive policy reading original coordinates. Let $h$ be any attainable transcript (including the chosen coordinates), $A(h)$ its read set, $R=E\setminus A(h)$, and
+\[
+ C_h=\operatorname{pr}_R C[R],\qquad D_h=C_h^\perp=\operatorname{pr}_R D.
+\]
+Here $C[R]$ is the subcode zero on the observed coordinates. The conditional law of unread $X$ is a translate of the uniform law on $C_h$, independent of the actual observed values up to translation for a fixed read set. Restrict $\mathcal P$ to $R$, deleting empty blocks, and write $W_h=\W(C_h)$, $V_h=\W(D_h)$ with this restriction. The conditional distribution on the complete source is the uniform affine slice: a deterministic decision tree selects its path by the already revealed values, so it introduces no additional constraints.
+
+\begin{theorem}[Paired causal information ledger]\label{thm:causal}
+Keep the root latent $K=X+P$, with $P=\bigoplus_i C[B_i]$. For every attainable history,
+\begin{equation}\label{eq:latent}
+ W_h=H(K\mid h),\qquad V_h=\TC(X_{B_1\cap R},\ldots,X_{B_m\cap R}\mid h).
+\end{equation}
+If the next paid read is $Z=X_j$, with $j\in B_i\cap R$, its conditional expected decrements are
+\begin{align}
+ W_h-\E[W_{hZ}\mid h]&= I(K;Z\mid h),\label{eq:drop1}\\
+ V_h-\E[V_{hZ}\mid h]&=\sum_{\ell\ne i} I(X_{B_\ell\cap R};Z\mid h).\label{eq:drop2}
+\end{align}
+In fact the child values are independent of the bit outcome for a fixed history and selected coordinate. Each first decrement is zero or one bit, and each second decrement is a nonnegative integer. The sum of the two decrements is the decrease of the sum of the one-laboratory entanglement entropies when the corresponding coherent affine code state is measured locally in the computational basis at $j$. These identities telescope for every finite adaptive policy, including early stopping.
+\end{theorem}
+\begin{proof}
+The fixed latent labels the cosets of $P$ in $C$. On an affine slice its attainable labels form a translate of the image of $C[R]$ in $C/P$. The kernel is $C[R]\cap P=\bigoplus_i C[R\cap B_i]$. Thus the conditional entropy of $K$ is the dimension of the quotient by this kernel, precisely $W_h$ by Theorem \ref{thm:conservation}. The second assertion of \eqref{eq:latent} is \eqref{eq:Wd} applied to the conditional affine source; translations preserve all the entropies. Puncturing dualizes shortening by elementary orthogonality, so $D_h$ has the stated representation.
+
+The conditional entropy chain rule gives \eqref{eq:drop1}. For \eqref{eq:drop2}, treat empty blocks as constants. In the block containing $Z$, $H(X_{B_i\cap R}\mid h)=H(Z\mid h)+H(X_{(B_i\cap R)\setminus\{j\}}\mid h,Z)$. For the total entropy of unread $X$, the same $H(Z\mid h)$ term appears and cancels in total correlation. The entropy reductions of the other blocks are their mutual informations with $Z$, proving the equality. Every entropy in these conditional affine laws is an integer projection rank. The first decrement is at most $H(Z\mid h)\le1$; the second is the sum of nonnegative mutual informations. Each child code depends only on the coordinate set, so the child capacities are equal across attainable bit outcomes.
+
+On the corresponding coherent affine state, projectively measuring $j$ produces the coherent state of the residual affine slice, with the same outcome probabilities. Removing the observed qubit only removes a known product factor, and local translations remove the affine shift. Theorem \ref{thm:conservation} identifies the sum $W+V$ at each node with the sum of the one-laboratory cut entropies. This proves the last interpretation. Telescoping finite expected differences gives the adaptive identities; a stopped history can be padded by zero-decrement steps.
+\end{proof}
+
+A read can consume one bit of the optimal generation latent while removing correlations with multiple other laboratories. These are two different expenditures. The theorem does not assign the same cost to querying a dual-source bit in its own computational basis; the quantum transformation $H^{\otimes n}$ exchanges computational and Fourier bases. Measuring $X_j$ in the primal coherent state corresponds instead to the conjugate-basis measurement on the dual coherent state, with identical outcome laws and locally equivalent conditional states. This is a paired resource ledger under an explicitly matched interface.
+
+The formula has the same fixed-latent structure as the potential in \emph{Generation and Extraction} \cite{ge}. In the uniform affine setting the optimal root latent is explicit, and the complementary capacity admits an independent causal expression. In contrast, the general bounded-polynomial simulation and feedback guarantees of \cite{wynerpaper,causalpaper} require influence and error arguments; no arbitrary certificate--information duality is implied by this identity.
+
+\section{Cut capacity, basis-resolved information and reconstruction}
+\label{sec:cuts}
+With $X$ and $X'$ uniform on $C$ and $D$ respectively, for each subset $S$ use $H_Z(S)=H(X_S)$ for the computational-basis marginal of $\ket C$, and $H_X(S)$ for the distribution measured in the local Hadamard basis, equivalently the computational-basis marginal of $\ket D$. These notation subscripts name bases, not the source variable.
+
+\begin{theorem}[Basis-resolved cut capacity]\label{thm:cuts}
+For all $S\subseteq E$,
+\begin{align}
+ \kappa_C(S)&=\kappa_D(S)=I(X_S;X_{S^c})=I(X'_S;X'_{S^c}),\label{eq:cut1}\\
+ |S|-\kappa_C(S)&=r_C(S)+r_D(S),\label{eq:cut2}\\
+ H_Z(S)+H_X(S)&=|S|+\kappa_C(S).\label{eq:cut3}
+\end{align}
+Consequently the cut-capacity profile and either one of the two basis entropy profiles determine both shortened-code rank profiles. For a labeled binary linear code, either full basis entropy profile alone determines its code (up to the specified choice of basis). The cut-capacity profile alone is invariant under code duality and need not determine the code or its dimension.
+\end{theorem}
+\begin{proof}
+The mutual information formula follows from the uniform projection entropy identities \eqref{eq:projection} and $H(X)=r$. Substituting the dual projection relation gives \eqref{eq:cut2}, symmetric in $C,D$; \eqref{eq:cut3} follows by adding $H_Z(S)=|S|-r_D(S)$ and $H_X(S)=|S|-r_C(S)$. The rank profiles follow by subtraction. Minimal nonempty supports of a binary subspace are determined by which subsets have positive shortened rank but no proper subset does. Each minimal support has a unique binary vector, and those vectors span the subspace: subtract a nonzero minimal-support word inside the support of any nonzero word, and induct on weight. Thus $r_D$ determines $D$ and its orthogonal complement; $r_C$ likewise determines $C$. Duality invariance and nonidentification follow from Theorem \ref{thm:resource}, for example the three-bit even-parity and repetition codes.
+\end{proof}
+
+The rank deficit in \eqref{eq:cut2} is also the dimension of the stabilizer subgroup supported on $S$. The classical data identify one part of that deficit; quantum cut entropy records their sum. This is the relation between entanglement and binary matroid connectivity, but the left side here is also the optimal implementation cost of a specific nondestructive instrument, by Corollary \ref{cor:cutcost}. No generic metric or spacetime structure is inferred without a model promise.
+
+\subsection{Paid recovery and residual phase information}
+For a uniformly distributed codeword the optimal worst-case number of original bit queries for exact recovery is $r$. A binary decision tree with depth $q$ has at most $2^q$ leaves, so $q\ge r$; querying an information set of $r$ coordinates attains it. For a prescribed read set $A$, the number of possible words is $2^{r_C(A^c)}$ at every feasible transcript, and no computational processing reduces that residual uncertainty without more observations. The same statements apply to the dual with $n-r$. These identities underlie the rank stage of our finite-field phase retrieval work \cite{finitephase}, but do not solve the residual nonlinear phase packing problem or the real continuous-feedback problem \cite{realphase}.
+
+Define the low-weight span and its dimension by
+\[
+ V_k(C)=\Span\{c\in C:|\supp(c)|\le k\},\quad a_k(C)=\dim V_k(C),
+\]
+and similarly for $D$. For the coherent code state, the operators $X^c$ and $Z^d$ distinguish phase and support-shift information. The exact result below relates both to the local observation interface.
+
+\begin{theorem}[Complementary marginal information]\label{thm:marginals}
+Let $0\le k\le n$, and consider all reduced density matrices of order at most $k$ of $\omega_C$. Then:
+\begin{enumerate}
+\item The maximum von Neumann entropy of any density operator with these same marginals is
+\begin{equation}\label{eq:maxentropy}
+ M_k(C)=n-a_k(C)-a_k(D).
+\end{equation}
+The maximum is achieved by the normalized projector onto the simultaneous $+1$ eigenspace of $X^c$ for $c\in V_k(C)$ and $Z^d$ for $d\in V_k(D)$.
+\item The Pauli orbit of $\ket C$ consists, up to phase, of $2^n$ orthogonal pure states indexed by $x\bmod C$ and $z\bmod D$, with representative $X^xZ^z\ket C$. The $k$-marginals separate that orbit into classes of exactly $2^{M_k(C)}$ states. The class label contains $a_k(C)$ independent phase bits and $a_k(D)$ independent shift bits.
+\item The least $k$ for which $\omega_C$ is uniquely determined among all density operators equals the least $k$ for which $V_k(C)=C$ and $V_k(D)=D$. For any independent low-weight stabilizer generators $g_1,\ldots,g_s$ with $s=a_k(C)+a_k(D)$, the observable
+\[
+ H_k=\sum_{j=1}^s (I-g_j)/2
+\]
+has ground-space projector $\Pi_k$ equal to the projector in part 1. If $s>0$, its gap above the ground space is at least one; for every competing state $\rho$, $1-\Tr(\Pi_k\rho)\le\Tr(H_k\rho)$. At the determination order $\Pi_k=\omega_C$, this is a fidelity-overlap certificate.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The full stabilizer group is $\{X^cZ^d:c\in C,d\in D\}$. Its elements are Hermitian commuting involutions because $c\cdot d=0$ mod two. A stabilizer supported on at most $k$ sites has $c,d$ each of weight at most $k$; conversely every such individual $X^c$ or $Z^d$ is a low-weight stabilizer. The subgroup generated by the supported stabilizers therefore has rank $s=a_k(C)+a_k(D)$; the two pure Pauli types are independent. The joint projector is $\Pi_k=2^{-s}\sum_{g\in G_k}g$, with trace $2^{n-s}$, by Pauli orthogonality. Every state with the same $k$-marginals has expectation one on the measured generators; positivity forces support in this joint eigenspace. Its entropy is at most $n-s$.
+
+The normalized projector $\Pi_k/2^{n-s}$ has exactly the same expectations as $\omega_C$ for every Pauli observable of weight at most $k$: such a Pauli is, up to scalar phase, either a low-weight stabilizer (hence in $G_k$) or not in the full stabilizer. In the latter case both expectations are zero by Pauli orthogonality. Since these Paulis span the local operator spaces, the marginals match. This proves part 1.
+
+The orbit labels change the eigenvalues of $X^c$ by $(-1)^{c\cdot z}$ and of $Z^d$ by $(-1)^{d\cdot x}$. The full characters range over independent characters on $C$ and $D$; distinct characters yield orthogonal eigenvectors. Restricting the two characters to $V_k(C)$ and $V_k(D)$ gives exactly the marginal equivalence: all low-weight Pauli expectations are determined by those restrictions, and they can be read from their generator expectations. The number of extensions is $2^{r-a_k(C)}2^{n-r-a_k(D)}$. Part 2 follows. If $s=n$, positivity forces the one-dimensional ground space; if $s<n$, part 2 supplies another pure orbit state with the same marginals. Independent commuting projector terms in $H_k$ have nonnegative integer eigenvalues, zero exactly in the joint space, so $I-\Pi_k\preceq H_k$. This proves part 3, also for empty generators with the trivial inequality.
+\end{proof}
+
+This is the CSS-code specialization of standard stabilizer marginal and irreducible correlation methods \cite{zhou,wudetermination}. Its role in this manuscript is to connect the same resource that simulates a nondestructive observation to two separate, complementary low-weight information deficits. It does not replace the arbitrary-codeword-phase theorem or the full-code-space mixed-state threshold in \emph{Geometry Before Coherence}; those involve larger state classes \cite{gbc}.
+
+There is a classical counterpart to the phase part. On support $C$, connect two codewords if they differ on at most $k$ sites. Its connected components are the cosets of $V_k(C)$. The maximal variable determined by every complement view $X_{S^c}$ for $|S|\le k$ is the component label, with entropy $r-a_k(C)$ under the uniform law. A function determined by every complement is constant on every edge; conversely the label is constant on every such view fiber. This is also the minimum entropy of an initial seed for exact generation with support-preserving moves of size at most $k$, assuming a deterministic initial state given the seed, unrestricted internal computation and free fresh randomness for moves within a component. A seed must determine the component; choosing a representative, sampling a word conditional on its component, and following a path attains the bound. These are the component and local generation identities of \cite{ge}. Together with Theorem \ref{thm:marginals}, the total hidden Pauli information is the sum of two such complementary component entropies. No equality with general query depth follows.
+
+\section{One resource class, exponentially separated classical tasks}
+\label{sec:tensor}
+Let $C_1=\{(a,b,a+b):a,b\in\F\}$ and $C_L=C_1^{\otimes L}$ with coordinates indexed by $\{0,1,2\}^L$. Put $D_L=C_L^\perp$, $L\ge2$. Length and dimension are $n=3^L$ and $r=2^L$. Each coordinate represents evaluation at a nonzero pure tensor in $(\F^2)^{\otimes L}$. A coordinate line varies one factor and fixes the others. The Hamming graph joins pairs in a common line. The following proposition records the elementary facts from the tensor-code and geometry manuscripts needed for the proof.
+
+\begin{lemma}[Tensor-code structure]\label{lem:tensor}
+The minimum weight of $C_L$ is $2^L$ and its minimum-weight words span it. Its dual has minimum weight three and is spanned by the line indicators. The only weight-three dual words are line indicators. Both codes have transitive coordinate automorphism groups.
+\end{lemma}
+\begin{proof}
+Use the recursion $C_L=\{(a,b,a+b):a,b\in C_{L-1}\}$. Each nonzero word has at least two nonzero slices; induction gives the minimum-weight lower bound, attained by pure tensors of weight-two local words. Tensor products of a local weight-two basis span. Coordinate line parity checks vanish, and their common kernel is determined by the entries on $\{0,1\}^L$ by replacing each coordinate equal to 2 by the sum of its two alternatives; thus their kernel has dimension at most $2^L$ and equals $C_L$. The indicators span $D_L$.
+
+The evaluation labels are distinct and nonzero, excluding dual words of weight one and two. Three distinct nonzero pure tensors sum to zero only if their differing factors lie in one position: write the first two as $u=\bigotimes u_i$, $v=\bigotimes v_i$. If they differ in at least two positions, choose one such position as the first factor of a flattening. The two vectors there are independent over $\F$, and the remaining tensor factors are distinct nonzero and therefore independent. The sum then has flattening rank two and cannot be a pure tensor. If they differ in exactly one position, their sum is the third line label. Finally independent permutations of the three local symbols preserve the local parity code and act transitively on tensor positions; they also preserve its dual.
+\end{proof}
+
+\begin{theorem}[Resource-equivalent complementary observations]\label{thm:tensor}
+For $C_L,D_L$ with singleton laboratories, the following hold simultaneously.
+\begin{enumerate}
+\item Their flagged measurements are exactly interconvertible by LOCC, and their optimal simulation errors coincide for every finite shared resource state. Their unflagged channels both need only shared randomness.
+\item Their multivariate Wyner induction capacities and exact original-bit recovery depths are respectively
+\[
+ 2^L,\qquad 3^L-2^L,
+\]
+so the ratio of the second to the first is $(3/2)^L-1$. The sum of the induction capacities is $3^L$.
+\item Their cut-capacity profiles agree. Every singleton has capacity one; every pair has capacity two. A triple has capacity two precisely on a coordinate line, and otherwise three. Consequently the exact order of cut-capacity data needed to recover the unknown labeled Hamming geometry under the tensor-family promise is three. The primal computational-basis three-site data reveal the same lines, but every dual computational-basis three-site marginal is uniform.
+\item For each member, the hidden Pauli information in Theorem \ref{thm:marginals} is
+\begin{equation}\label{eq:hidden}
+ M_k=\begin{cases}3^L,&0\le k<3,\\2^L,&3\le k<2^L,\\0,&2^L\le k\le 3^L.\end{cases}
+\end{equation}
+The two sources exchange the phase and shift contributions, while their total and the determination order remain the same.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part 1 is Theorem \ref{thm:resource}. Neither code contains a singleton word by Lemma \ref{lem:tensor}, so both Wyner capacities equal their dimensions by Theorem \ref{thm:conservation}. Exact recovery depth equals dimension by the counting and information-set argument above. For part 3, no primal word is supported on three or fewer sites, and the dual shortened rank on such a set is one exactly for line triples and otherwise zero (a triple has at most one nonzero word because the dual minimum is three). Equation \eqref{eq:cut2} gives the capacities. At orders one and two they are the same for every relabeling; there exist relabelings changing the edge set since $L\ge2$ and the graph is neither complete nor empty. Triple line detection recovers every graph edge, proving the exact order. The basis entropy formula \eqref{eq:projection} gives the distinct three-site classical behavior. For part 4, $a_k(D_L)=0$ before weight three and $n-r$ thereafter; $a_k(C_L)=0$ before weight $2^L$ and $r$ thereafter. Apply \eqref{eq:maxentropy} and exchange the two spaces for the dual.
+\end{proof}
+
+The geometry is recovered from the optimal quantum resource cost of individual cuts, not from an assumed embedding. The root of the Hamming distance has minimal Euclidean embedding dimension $2L$ as established in \cite{gbc}. This geometry agrees for the two quantum-equivalent observations, yet their computational-basis correlation signatures differ. In particular quantum resource equivalence does not determine classical recovery, generation, or basis-specific geometry data. The arbitrary-phase reconstruction and mixed-state determination thresholds from \cite{gbc} are not re-proved here; their model is not just the Pauli orbit of a fixed stabilizer vector.
+
+\subsection{An exact restoration-core separation}
+For a code $V$, define its support-rank density $\rho(V)=\max_{\varnothing\ne S\subseteq E}r_V(S)/|S|$. ASR uses the \emph{dual} code of the classical source for this quantity. For threshold $1/t$, $t>0$, define the restoration core $S_t(V)$ as the inclusion-least maximizer of $t r_V(S)-|S|$, including the empty set. Its interpretation as the unique inclusion-least deletion set reducing residual dual-rank density to $1/t$ is Theorem 2 of \cite{asrpaper}, where residual duals are obtained by puncturing. We use only the explicit rank objective here.
+
+\begin{lemma}[Transitive rank profiles]\label{lem:transitive}
+For a coordinate-transitive code $V\le\F^E$, $n>0$,
+\[
+ \rho(V)=\dim V/n,\quad
+ S_t(V)=\begin{cases}\varnothing,& t\dim V\le n,\\ E,& t\dim V>n.\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Shortened rank is supermodular because $V[S]\cap V[T]=V[S\cap T]$ and $V[S]+V[T]\subseteq V[S\cup T]$. Thus for any $s\ge0$, the maximizers of $r_V(S)-s|S|$ are closed under union and intersection. At $s=\rho(V)$, the maximum is zero and attained on a nonempty set. All automorphic translates are maximizers, and their union is $E$ by transitivity. Hence $r_V(E)-s n=0$. For the core objective at $t>0$, the least maximizer exists and is automorphism-invariant; transitivity makes it empty or all of $E$. When $t\dim V\le n$, the density bound makes every objective value nonpositive, so the empty set is the least maximizer. Otherwise the full set has positive objective; the empty set is not a maximizer and the least maximizer is full.
+\end{proof}
+
+\begin{corollary}[Complementary restoration cores]\label{cor:asr}
+For uniform sources $C_L$ and $D_L$, the dual-rank densities are respectively $1-(2/3)^L$ and $(2/3)^L$. For every $L\ge3$ and threshold $1/3$, their canonical restoration cores are respectively the entire $3^L$-site set and the empty set. Yet both sources' flagged coset observations have the identical quantum resource class and all cut capacities coincide.
+\end{corollary}
+\begin{proof}
+Apply Lemmas \ref{lem:tensor} and \ref{lem:transitive} to the two dual codes with $t=3$. For $L\ge3$, $(2/3)^L<1/3$ and $1-(2/3)^L>1/3$. The resource and cut assertions follow from Theorems \ref{thm:resource} and \ref{thm:cuts}.
+\end{proof}
+
+This has a precise algorithmic consequence under the existing ASR hypotheses. For the dual source (whose dual is $C_L$) at $L\ge3$, the weighted quadratic mode with rank multiplier $5/2$ satisfies $1-(5/2)\rho(C_L)>0$, uniformly bounded below. Combining the quadratic influence inequality \cite{q2paper} with ASR Theorem 1 gives a deterministic original-bit tree of depth bounded by a constant times the inverse MSE tolerance, independent of $L$, for each globally bounded degree-at-most-two ambient polynomial; the known code and polynomial may enter the policy, and the bound holds also over mixtures of its affine cosets. For the primal source that particular global density premise fails. This is a separation of sufficient algorithmic regimes, not a lower bound for all algorithms on $C_L$. Indeed the additive-fiber and tensor-character results \cite{fiberpaper,tensorpaper} provide alternative scalar-estimation algorithms on the primal tensor-character law. The staged Wyner work \cite{stagedpaper} demonstrates a distinct obstruction to cheap query-local latent representations. These facts explain why a single scalar capacity is not enough to choose an observation algorithm.
+
+\section{Algebraic realizability is a separate invariant}
+\label{sec:localization}
+We now place the linear theory in the wider context of finite product-basis partitions. This section records results of the frozen companion \emph{Intrinsic Observation Capacity} v7 \cite{ioc}, not new theorems of this manuscript. They concern bipartite \emph{unflagged} surviving-data channels. The exact group-theoretic criteria and proofs remain in that reference.
+
+For a partition $\pi$ of $A\times B$, let $\Dcal_\pi(E_{cc'})=\mathbf1_{c\sim c'}E_{cc'}$, with $\sim$ membership in the same block. In the group $G=F(A)\times F(B)$ with free generators $x_a,y_b$, set $g_{ab}=(x_a,y_b)$,
+\[
+ K_\pi=\langle g_{c'}^{-1}g_c:c\sim c'\rangle,
+ \qquad W_\pi=\{g_{c'}^{-1}g_c:c\not\sim c'\}.
+\]
+IOC's exact localization theorem states that $\Dcal_\pi$ is exactly commuting-operator localizable iff $K_\pi\cap W_\pi=\varnothing$. Exact finite-dimensional localization is equivalent to the existence of a finite-index subgroup containing $K_\pi$ and excluding $W_\pi$; this is also equivalent to exact normal spatial localization. Sufficiency of the commuting criterion uses the quasi-regular action on $\ell^2(G/K_\pi)$; necessity uses the repaired Gram representation $e_c=\varphi(g_c)\xi$. In the finite model, reducing the finitely generated coefficient ring modulo a finite residue field separates the finitely many cross-block words. This is a classification of physical realization, not a formula for classical query cost.
+
+If $k(\pi)$ is the shortest product of within-block subgroup generators (and inverses) equal to a cross-block word, then every commuting realization has half-diamond error at least $c_k=(1-\cos\theta_k)/2$, where $\cos(k\theta_k)+\cos\theta_k=1$ on $(0,\pi/(k+1))$ and $c_k\sim\pi^2/(16k^2)$. The obstruction uses a unitary-invariant spherical triangle estimate. The general moment SDP hierarchy converges monotonically to the exact commuting localization error. These convergence statements do not decide zero error: both exact commuting and exact spatial localization are undecidable as finite-table decision problems, by the presentation-encoding and finite-quotient reductions of IOC Section 11. The same section constructs a nonsignalling six-by-six partition from $BS(2,3)$ that is exactly commuting localizable and lies in the diamond closure of finite spatial realizations but has no exact normal spatial realization. It is not a separation from the spatial closure.
+
+For a Latin square of order $d$, the classical net induction capacity, maximal net bipartite entanglement of formation increase, and exact flagged pure-meter cost all equal $\log_2 d$ by IOC Theorem 7.1. The unflagged channel is exactly localizable iff the Latin square is group-isotopic. For any non-group-isotopic square the commuting localization error is at least $17/256$. The explicit order-five square of IOC Corollary 7.3 has the stronger two-sided certificate
+\[
+ \frac{3(4-\sqrt6)}{25}\le \eps_{\rm loc}\le\frac{223}{500}.
+\]
+The lower bound uses an incidence-spectrum obstruction; the upper bound is from a finite random mixture of group-isotope channels with rational positive-semidefinite certificate. These are imported finite and analytic results, not claims of optimality. They demonstrate that equality of selected resource costs does not imply equality of no-communication realizability. The present manuscript's complementary-code construction adds a different separation: even exact equivalence as complete quantum instruments does not fix multivariate classical induction or classical recovery cost. For linear coset instruments, in contrast to the general partition obstruction, the unflagged channel is explicitly localizable with shared randomness (Theorem \ref{thm:resource}). Thus the flag specification is essential in both theories.
+
+\section{Scope, cross-paper transfers and open questions}\label{sec:scope}
+The program's common mathematical object is a source, its representation, an observation interface and an output task. Different quotient, span and resource structures describe different parts of that object. The new exact links above hold because the linear code provides a single representation in which the generation latent, coherent state, dual constraints and paid coordinate restrictions can be computed without relaxation. The wider portfolio does not collapse to that representation; the following distinctions prevent a synthesis from becoming an unsupported universal claim.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.35\linewidth}p{.58\linewidth}@{}}
+\toprule
+Earlier work & Transfer and boundary\\ \midrule
+Wyner simulation; quadratic influence \cite{wynerpaper,q2paper} & Capacity is a possible source budget, not the query complexity. Influence enters the ASR application under its full-cube boundedness premise.\\
+Real and finite-field phase retrieval \cite{realphase,finitephase} & Rank calibration and quotient ambiguity motivate the distinction between observation and recovery. No new continuous-feedback or phase-packing theorem.\\
+Additive fiber multiplicity; staged simulation; tensor-character oracles \cite{fiberpaper,stagedpaper,tensorpaper} & Structure-dependent scalar acceptance estimation provides alternatives to global Wyner budgets and restoration-density hypotheses; not quantum channel simulation.\\
+Causal observation and Generation and Extraction \cite{causalpaper,ge} & The fixed-latent chain rule becomes the exact paired ledger of Theorem \ref{thm:causal} for uniform affine sources. General correlated-input and feedback bounds retain their original hypotheses.\\
+Geometry Before Coherence; ASR \cite{gbc,asrpaper} & New resource-equivalent basis and core separations (Theorem \ref{thm:tensor}, Corollary \ref{cor:asr}); arbitrary phases and mixed-state reconstruction retain distinct thresholds.\\
+Causal Spectral Projection \cite{csp} & Observable nullspaces and incidence structure motivate the algebraic representation; no gravity or continuum correspondence is inferred from binary codes.\\
+Shuffle forcing \cite{shuffle} & Exact finite obstruction enumeration is a transferable proof method, not a theorem transfer.\\
+Architecture of Knowing \cite{architecture} & Program-level organization; a proposal rather than an established theorem.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Questions raised by the synthesis}
+\begin{enumerate}
+\item \emph{Beyond uniform linear sources.} Characterize instruments and source families for which complementary classical induction costs sum to a quantum resource invariant. The finite abelian proof relies on coset rectangular support, a Fourier-dual subgroup and a flat cut spectrum. Nonuniform or nonlinear partitions need not admit these features.
+\item \emph{Resource conversions and task order.} Which additional observation data, beyond quantum resource equivalence and the cut profile, determine an efficient scalar estimation strategy? The primal--dual example rules out treating either quantum invariant as sufficient. Basis-resolved rank data determine a binary code but do not in themselves provide an efficient optimal query algorithm.
+\item \emph{Nonlinear localization and computation.} The IOC obstruction length is not computably bounded on all nonlocalizable tables as a function of table size. Sharp physical error constants, quantitative refinements of its finite moment hierarchy, and extensions to entangled-basis measurements remain open in that framework. Exact spatial separation does not imply a separation from its closure.
+\item \emph{Beyond stabilizer reconstruction.} The entropy and phase decomposition of Theorem \ref{thm:marginals} uses an abelian Pauli stabilizer. Extending the paired local generation and residual marginal information theorem to non-stabilizer states, or to arbitrary amplitudes on a general support, requires a new argument. The larger-state-class results in \cite{gbc} illustrate why no automatic generalization is justified.
+\end{enumerate}
+
+\section{Evidence, attribution and limitations}
+The new proofs above are author-side mathematics. The accompanying standalone checker \texttt{check\_structure\_of\_observation\_v1.py} enumerates all 90 binary linear subspaces in lengths 1--4, all 1,224 cut cases, 1,097 code/partition cases, 4,282 causal-update cases and 418 code/weight-order cases. It tests the direct meter coefficient identity and the Fourier multiplier by integer counts, and separately checks ranks by binary pivot elimination. For the depth-two tensor family it checks all 512 cuts, all 84 triples (six line triples), and both exact density and low-weight rank profiles. At depth three it checks all 2,925 triples, the 27 line checks spanning the rank-19 dual, and the primal minimum weight and span. These finite checks are falsification controls, not proofs of the general statements. The general subgroup checks additionally enumerate all 27 subgroups of $\mathbb Z_2\times\mathbb Z_4\times\mathbb Z_2$ (81 cut-count identities), and all 16 subgroups of $S_3\times\mathbb Z_2$, including nonnormal examples. No independent non-author replay or new Lean kernel certificate is claimed.
+
+The companion IOC v7 source and its review package are preserved unchanged. Its finite certificates, including the full-channel rational matrix for the order-five upper bound, remain there; they are not re-certified by this manuscript's checker. The proof-checkpoint and portfolio anchors used here are listed in the accompanying source ledger. The canonical portfolio registry identifies twelve preprints and one proposal, not thirteen independently reverified archival manuscript versions. The precise archived bytes and publication metadata of every prior record were not recovered. The cited source anchors are identified accordingly. A targeted search checked the antecedents on stabilizer determination, irreducible correlations, code slope duality and channel simulation; it is not comprehensive novelty clearance. In particular, the stabilizer marginal statements, code rank identities, and state-seizing mechanism have established antecedents. The proposed contribution is their exact joint operational connection to complementary induction capacities, the causal ledger, and the resource-equivalent classical separations.
+
+\paragraph{Acknowledgments and disclosure.} Research directed by Devin J. Wright. Mathematical exploration, computation, proof development and drafting are AI-assisted. Claude originated the general subgroup and finite-index localization framework and its word-length robustness in the IOC collaboration, and supplied componentwise decomposition and verification suggestions. The frozen IOC review and its proof-status qualifications are retained. This new manuscript subsumes results only by explicit reference or proof; it does not revise or replace any prior work. Responsibility for all statements and citations rests with the author.
+
+\begin{thebibliography}{99}
+\bibitem{wyner} A. D. Wyner, The common information of two dependent random variables, \emph{IEEE Trans. Inform. Theory} 21 (1975), 163--179.
+\bibitem{gk} P. G\'acs, J. K\"orner, Common information is far less than mutual information, \emph{Problems of Control and Information Theory} 2 (1973), 149--162.
+\bibitem{austin} T. Austin, Multi-variate correlation and mixtures of product measures, \emph{Kybernetika} 56 (2020), 459--499. \href{https://dmlcz-proxy.ics.muni.cz/handle/10338.dmlcz/148310}{Journal record}.
+\bibitem{wilde} M. M. Wilde, Entanglement cost and quantum channel simulation, \emph{Phys. Rev. A} 98 (2018), 042338. \href{https://doi.org/10.1103/PhysRevA.98.042338}{doi:10.1103/PhysRevA.98.042338}.
+\bibitem{zhou} D. L. Zhou, Irreducible multiparty correlations in quantum states without maximal rank, \emph{Phys. Rev. Lett.} 101 (2008), 180505. \href{https://doi.org/10.1103/PhysRevLett.101.180505}{doi:10.1103/PhysRevLett.101.180505}.
+\bibitem{wudetermination} X. Wu, Y.-H. Yang, Y.-K. Wang, Q.-Y. Wen, S.-J. Qin, F. Gao, Determination of stabilizer states, 2015 preprint, \href{https://arxiv.org/abs/1503.05421}{arXiv:1503.05421}.
+\bibitem{hn} H. Randriambololona, Harder--Narasimhan theory for linear codes (with an appendix on Riemann--Roch theory), \emph{J. Pure Appl. Algebra}, \href{https://doi.org/10.1016/j.jpaa.2018.10.006}{doi:10.1016/j.jpaa.2018.10.006}.
+\bibitem{wynerpaper} D. J. Wright, Dimension-Free Classical Simulation Under Correlated Inputs: Wyner Common-Information Bounds and Query-Local Representations (2026). \href{https://doi.org/10.5281/zenodo.24511398}{doi:10.5281/zenodo.24511398}.
+\bibitem{q2paper} D. J. Wright, Quadratic Influence Beyond the Boolean Cube: A Bias-Free, Exponent-Two Bound on Product Probability Spaces (2026). \href{https://doi.org/10.5281/zenodo.24516569}{doi:10.5281/zenodo.24516569}.
+\bibitem{realphase} D. J. Wright, Adaptivity, Continuity, and the Exact Limits of Real Phase Retrieval (2026). Source anchor in NIGHTFALL corpus registry \cite{registry}.
+\bibitem{finitephase} D. J. Wright, Exact Adaptive Phase Retrieval Over Finite Fields: Rank--Phase Decomposition and Optimal Query Packing (2026). Source anchor in \cite{registry}.
+\bibitem{fiberpaper} D. J. Wright, Beyond Common Information: Classical Simulation of Quantum Queries via Additive Fiber Multiplicity (2026). Available v2.1 manuscript; source anchor in \cite{registry}.
+\bibitem{stagedpaper} D. J. Wright, Staged Wyner Simulation and Tensor-Code Representation Obstructions (2026). Source anchor in \cite{registry}.
+\bibitem{architecture} D. J. Wright, An Architecture of Knowing: Fundamental Limits of Observation, Representation, and Adaptive Decisions (2026), research prospectus; \cite{registry}.
+\bibitem{asrpaper} D. J. Wright, Localized Structural Information and Adaptive Spectral Restoration, v4.1 source (2026). \href{https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/2026-11-task-distinction-engineering/ADAPTIVE_SPECTRAL_RESTORATION_V4.md}{Repository manuscript}.
+\bibitem{shuffle} D. J. Wright, Exact Forcing Thresholds for Consecutive Four- and Five-Shuffles in Permutations (2026). Source anchor in \cite{registry}.
+\bibitem{tensorpaper} D. J. Wright, Nonadaptive Classical Simulation of Tensor-Character Oracles via Nullity Spectral Projection (2026). Source anchor in \cite{registry}.
+\bibitem{causalpaper} D. J. Wright, Causal Observation under Correlated Inputs: Shared Information, Influence and Feedback, available v1 manuscript (2026); \cite{registry}.
+\bibitem{csp} D. J. Wright, Causal Spectral Projection: Spectral Geometry, Equilibrium Dynamics, and Quantum Geometric Fluctuations (2026). Source anchor in \cite{registry}.
+\bibitem{gbc} D. J. Wright, Geometry Before Coherence: Sharp Reconstruction Thresholds, Decoherence Transitions, and Spectral Prices in Tensor-Code States, v4.1 source (2026). \href{https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/geometry-before-coherence/manuscript/Geometry_Before_Coherence_v4.1.tex}{Repository manuscript}.
+\bibitem{ge} D. J. Wright, Generation and Extraction, v5 proof checkpoint (2 December 2026). \href{https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/2026-12-02-generation-extraction-checkpoint/README.md}{Checkpoint}; \href{https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/FLAGSHIP_UNIFICATION_20261202.md}{Flagship unification ledger}.
+\bibitem{ioc} D. J. Wright, Intrinsic Observation Capacity: Information, Entanglement, Algebraic Rigidity, and the Limits of Quantum Localization, frozen review draft v7.0 (4 December 2026). Companion manuscript and exact checkers, supplied review package.
+\bibitem{registry} NIGHTFALL, \href{https://github.com/d3lefts/d3lefts/blob/main/papers/flagship-corpus.json}{Canonical 13-record corpus}, 2 December 2026, registry blob \texttt{08d0a79c61fbfbcab3076}\allowbreak\texttt{1a9c002e3ec0d015c63}; source anchors, not independently verified archived versions.
+\end{thebibliography}
+\end{document}

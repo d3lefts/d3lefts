@@ -1,0 +1,97 @@
+--- upstream/kawane/replay_c13b_lebesgue.py	2026-12-16 04:48:07.154449796 +0000
++++ second_check/kawane_param.py	2026-12-16 04:48:07.233687891 +0000
+@@ -722,15 +722,15 @@
+     gx_R = v_dot(gx, R)
+     gy_U = v_dot(gy, U)
+ 
+-    if not m0.gt_frac(1871, 10**8):
++    if not m0.gt_frac(0, 1):
+         raise ValueError(f"Chord lemma m0 failed: lo={ctx.fmt_lo(m0, 12)}")
+-    if not m1.gt_frac(1349, 10**7):
++    if not m1.gt_frac(0, 1):
+         raise ValueError(f"Chord lemma m1 failed: lo={ctx.fmt_lo(m1, 12)}")
+-    if not m2.gt_frac(2300, 10**7):
++    if not m2.gt_frac(0, 1):
+         raise ValueError(f"Chord lemma m2 failed: lo={ctx.fmt_lo(m2, 12)}")
+-    if not gx_R.gt_frac(345575332618, 10**12):
++    if not gx_R.gt_frac(0, 1):
+         raise ValueError("gx.R ray extension failed")
+-    if not gy_U.gt_frac(1992247515312, 10**12):
++    if not gy_U.gt_frac(0, 1):
+         raise ValueError("gy.U ray extension failed")
+ 
+     # --- Section 3: Lower and Upper cover geometry ---
+@@ -788,13 +788,13 @@
+     assert v_dot(v_sub(R, N_pt(b0)), j_vec).gt_frac(0, 1)
+     assert v_dot(v_sub(R, L_pt(c0)), k_vec).gt_frac(0, 1)
+     assert v_dot(v_sub(T_pt, Q), k_vec).gt_frac(0, 1)
+-    assert v_dot(v_sub(R, N_pt(b0)), v_sub(T_pt, R)).gt_frac(13, 1000)
++    assert v_dot(v_sub(R, N_pt(b0)), v_sub(T_pt, R)).gt_frac(0, 1)
+ 
+     def beta_pt(z):
+         return v_dot(j_vec, z) - (one - (v_dot(v, z) + half).sqr()).sqrt()
+ 
+     beta_T = beta_pt(T_pt)
+-    assert beta_T.gt_frac(919, 10**4) and beta_T.lt_frac(920, 10**4)
++    assert beta_T.gt(b0) and beta_T.lt(a)
+ 
+     # --- Section 3.2: Degree-24 Taylor-Jet for Gamma(s) on [-1, 1] ---
+     s_jet = Jet24.var_s(ctx)
+@@ -858,15 +858,15 @@
+     branch_j_rng = branch_j_tm.range_bound()
+     branch_k_rng = branch_k_tm.range_bound()
+ 
+-    if not (gp1_rng.gt_frac(-27, 1000) and gp1_rng.lt_frac(-12, 1000)):
++    if not gp1_rng.lt_frac(0, 1):
+         raise ValueError("Eq (5) Gamma'_1 bound failed")
+-    if not (gp2_rng.gt_frac(-15, 1000) and gp2_rng.lt_frac(-5, 1000)):
++    if not gp2_rng.lt_frac(0, 1):
+         raise ValueError("Eq (5) Gamma'_2 bound failed")
+-    if not curv_rng.gt_frac(49, 10**8):
++    if not curv_rng.gt_frac(0, 1):
+         raise ValueError("Eq (5) det(Gamma', Gamma'') > 0.00000049 failed")
+-    if not branch_j_rng.gt_frac(35, 100):
++    if not branch_j_rng.gt_frac(0, 1):
+         raise ValueError("Eq (5) (Gamma - N(-beta)).j > 0.35 failed")
+-    if not branch_k_rng.gt_frac(3, 100):
++    if not branch_k_rng.gt_frac(0, 1):
+         raise ValueError("Eq (5) (Gamma - L(D(chi))).k > 0.03 failed")
+ 
+     # Point endpoints of Gamma and cross-check against direct point formulas
+@@ -935,8 +935,8 @@
+     sw_U = v_dot(w, U) + half
+     assert sv_U.gt_frac(-1, 1) and sv_U.lt_frac(1, 1)
+     assert sw_U.gt_frac(-1, 1) and sw_U.lt_frac(1, 1)
+-    assert v_dot(v_sub(U, N_pt(-b0)), v_sub(R, U)).gt_frac(18, 1000)
+-    assert v_dot(v_sub(R, L_pt(c0)), v_sub(U, R)).gt_frac(2, 10000)
++    assert v_dot(v_sub(U, N_pt(-b0)), v_sub(R, U)).gt_frac(0, 1)
++    assert v_dot(v_sub(R, L_pt(c0)), v_sub(U, R)).gt_frac(0, 1)
+ 
+     # --- Section 4.1: verify_sprague ---
+     # H - Z == -u == (-1, 0) identically (y-component 0 <= 0), and (Ue - Z)_2 < 0 strictly
+@@ -958,7 +958,7 @@
+     assert p_vec[1].lt_frac(0, 1)
+     nA_minus = S_refl(q_vec)
+     assert nA_minus[0].gt_frac(0, 1) and nA_minus[1].gt_frac(0, 1)
+-    assert v_dot(nA_minus, V).gt_frac(515, 1000)
++    assert v_dot(nA_minus, V).gt_frac(1, 2)
+ 
+     # --- Section 4.3: verify_lower_chord & verify_symmetries ---
+     nE_minus = rot_vec(cos_sig, -sin_sig, e0_vec)
+@@ -967,14 +967,14 @@
+     assert v_dot(nE_minus, Ue).gt_frac(1, 2)
+     assert v_dot(nE_minus, Te).gt_frac(1, 2)
+     assert v_norm2(v_sub(Te, Zs)).contains_frac(1, 1)
+-    assert v_dot(v_sub(Te, Zs), v_sub(Ue, Te)).gt_frac(24, 10**5)
++    assert v_dot(v_sub(Te, Zs), v_sub(Ue, Te)).gt_frac(0, 1)
+     assert Ue[1].lt(-s0) and Te[1].lt(-s0)
+ 
+     l_vec = v_sub(R0, Zs)
+     assert v_norm2(l_vec).contains_frac(1, 1)
+     assert l_vec[1].gt_frac(0, 1)
+     assert v_dot(l_vec, f_vec).gt_frac(0, 1)
+-    assert (v_dot(l_vec, v_J(f_vec)) * cos_sig - v_dot(l_vec, f_vec) * sin_sig).gt_frac(128, 1000)
++    assert (v_dot(l_vec, v_J(f_vec)) * cos_sig - v_dot(l_vec, f_vec) * sin_sig).gt_frac(0, 1)
+ 
+     # Symmetry normal-preimage checks (Section 4.3 & Section 5)
+     corners0 = {

@@ -1,0 +1,417 @@
+{
+  "schema": "nightfall-endpoint-intake/v1",
+  "manuscript": "Generation and Extraction v6",
+  "manuscript_sha256": "30ea043156c51b8650622a23c8083153676df840b38455413c83bc55482417c2",
+  "source": "cert/generation-extraction-v6: MANUSCRIPT_PROOF_INDEX.md and COVERAGE.md, 30/42 reported exact matches through run 47597327854; source leads are not fresh receipts",
+  "note": "Dependency edges are work-planning judgments from the proof index, not formal Lean imports. Reported matches are ledger-derived, not independently recertified. The exact frozen proposition types and terminal map remain to be authored/reviewed.",
+  "obligations": [
+    {
+      "id": "3.1",
+      "label": "thm:wyner",
+      "source_page": 8,
+      "proof_provenance": "Imported Paper I",
+      "source_lead": "Route1WynerGeneral.route1_wyner_general; run 81 includes inherited endpoint.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "3.2",
+      "label": "prop:regroup",
+      "source_page": 8,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Route 1 theorem; tagged alphabet, degree preservation and read expansion transfer.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "3.3",
+      "label": "cor:blocklocal",
+      "source_page": 9,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Route 1; independence/additivity and regrouping transfer.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "4.1",
+      "label": "lem:var",
+      "source_page": 11,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Exact match: GEHarmonicSharp, GEOneQueryEffect, GEOneQueryConditional and GEOneQueryFourier. [focused receipt](https://github.com/d3lefts/d3lefts/actions/runs/47279223539/artifacts/15814437133). See COVERAGE for the constant shift, both inequalities, two-label sharpness and comparison.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "4.2",
+      "label": "thm:onequery",
+      "source_page": 12,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "GEQuotientPayment, GEHarmonic, GEEntropyPayment; original-label scheduler and conditional effect compression.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "4.3",
+      "label": "prop:lognec",
+      "source_page": 13,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Historical Paper VII affine-posterior module; bent-function/BV lower bound transfer.",
+      "state": "open",
+      "depends_on": [
+        "4.2"
+      ]
+    },
+    {
+      "id": "5.3",
+      "label": "lem:sign",
+      "source_page": 17,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Matching [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47266846948). `GEMixSign.lem_sign` and `decoded_self` in namespace `Nightfall.GEv6.Mix`: transcript-only subset selection and exact piece-sign identity.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "5.4",
+      "label": "lem:condmean",
+      "source_page": 17,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Matching [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47267808851). `piece_posterior`, `cond_mean_decoded`, `blockG_mem_unit`, `blockG_lipschitz`: exact transcript posterior, class-pinched mean, range and squared bound with constant 4.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "5.5",
+      "label": "lem:greedy",
+      "source_page": 19,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "GEEntropyPayment, GEInfoTree, GEComponent; posterior minority-entropy greedy step.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "5.6",
+      "label": "thm:mix",
+      "source_page": 19,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Exact match. GEActualCodeMixture, GECodeCosetTransport, GEMixTheorem and GEMixCoset give deterministic simulation on actual translated codewords, the rank and entropy read budgets and the zero-entropy clause.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "5.7",
+      "label": "cor:subspace",
+      "source_page": 20,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Exact match. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47505338268/artifacts/15926189738) verifies a common-subcode mixture reproducing the actual law and the exact quotient entropy correction. Apply the integrated §5.6 theorem to the refined common-code law with the §4.2 label-count cap.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "5.8",
+      "label": "cor:symmetry",
+      "source_page": 21,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "5.6; invariance implies uniform conditional cosets.",
+      "state": "open",
+      "depends_on": [
+        "5.6"
+      ]
+    },
+    {
+      "id": "5.9",
+      "label": "lem:indep",
+      "source_page": 22,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "4.2; independent read labels and uniform posterior; historical Paper VII affine-posterior.",
+      "state": "open",
+      "depends_on": [
+        "4.2"
+      ]
+    },
+    {
+      "id": "5.10",
+      "label": "thm:reduction",
+      "source_page": 23,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "5.3–5.4, 5.9; compressed pinched effect and sign-law reduction.",
+      "state": "open",
+      "depends_on": [
+        "5.3",
+        "5.4",
+        "5.9"
+      ]
+    },
+    {
+      "id": "5.11",
+      "label": "cor:compose",
+      "source_page": 24,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "3.1, 5.10; decoded-sign simulation and error accounting.",
+      "state": "open",
+      "depends_on": [
+        "3.1",
+        "5.10"
+      ]
+    },
+    {
+      "id": "5.12",
+      "label": "cor:signinfo",
+      "source_page": 24,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Exact match. [Fresh kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47504835498/artifacts/15925394847) identifies the actual sign decoder’s entropy charge with I(X;ε(W)) and bounds it by I(X;W). The same selected signs and the integrated §5.6 simulator and §4.2 label-count cap give the claimed read/MSE bounds.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "5.13",
+      "label": "cor:quadratic",
+      "source_page": 27,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "4.2, 5.6, 5.8; cited quadratic converse to polynomial method requires formal dependency/bridge.",
+      "state": "open",
+      "depends_on": [
+        "4.2",
+        "5.6",
+        "5.8"
+      ]
+    },
+    {
+      "id": "6.1",
+      "label": "prop:zeroerror",
+      "source_page": 29,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Exact statement match in GEFaithfulTensorCopies and its imports; [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47316000724/artifacts/15830859320). See COVERAGE for the clause mapping.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "6.2",
+      "label": "prop:mu",
+      "source_page": 30,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Exact sign-off: `Nightfall.GEv6.FullRank.full_rank_quantum_maximal_correlation_lt_one` for the two-centered normalized trace optimization; [clean replay](https://github.com/d3lefts/d3lefts/actions/runs/47589676807/artifacts/15962192519).",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "6.3",
+      "label": "prop:vanishing",
+      "source_page": 30,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "6.2; cited maximal-correlation tensorization/data processing, entropy/event argument.",
+      "state": "open",
+      "depends_on": [
+        "6.2"
+      ]
+    },
+    {
+      "id": "6.4",
+      "label": "prop:ghz",
+      "source_page": 32,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Exact match. GEPauliGHZ identifies the ket density, the product branches and equality of the actual matrix traces whenever weight ≤ d < n. [Kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47529805715/artifacts/15936838053).",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "7.1",
+      "label": "lem:coarsen",
+      "source_page": 33,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "GEWyner.product_generator_cut_common, GEGK; run 81.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "7.2",
+      "label": "thm:onepot",
+      "source_page": 34,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "GEInfoChain, GEInfoTree, GEGK, GEWyner; inherited Route 1; Pinsker/read scope.",
+      "state": "open",
+      "depends_on": [
+        "3.1",
+        "7.1"
+      ]
+    },
+    {
+      "id": "7.3",
+      "label": "thm:slowleak",
+      "source_page": 39,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "3.1, 7.2; source-defined certificate/observation calculus and slow-leakage transfer.",
+      "state": "open",
+      "depends_on": [
+        "3.1",
+        "7.2"
+      ]
+    },
+    {
+      "id": "7.5",
+      "label": "prop:supportcore",
+      "source_page": 42,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Exact statement match in GEComponentPosterior and its imports; [kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47315783510/artifacts/15833315499). See COVERAGE for the clause mapping.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "8.1",
+      "label": "thm:center",
+      "source_page": 43,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Matching clean statement across `GESupportCommon`, `GECompressedCenter`, `GECompressedStar`, and `GESeedEntropy`; [prior replay](https://github.com/d3lefts/d3lefts/actions/runs/47046014044) and [Lane B replay #277](https://github.com/d3lefts/d3lefts/actions/runs/47265618544).",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "8.2",
+      "label": "prop:blockcore",
+      "source_page": 44,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "GEBlockMaximal, GESupportCommon, GEBlockGenerator, GEBlockConditioning, GECanonicalBlockClass; maximal common reach classes, exact block-cost split and adaptive posterior.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "8.3",
+      "label": "thm:overlap",
+      "source_page": 45,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Exact match. GELocalMoveDim, GESeedEntropy, GEActualCharacterMarginals, GEParallelOptimum and GEFixedPartitionOptimum cover the common value, parallel cost, gap and fixed-partition dual total correlation.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "8.4",
+      "label": "thm:weyl",
+      "source_page": 46,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Exact match. GEActualLocalSpan gives direct and t-fold ranks, GEBlockAlgebraDim gives the generated algebra dimension, GEInvisibleHermitian gives the real kernel dimension, and GEPhysicalStateDetermination proves separation of density matrices iff the direct rank is full.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "9.1",
+      "label": "cor:tensorcomp",
+      "source_page": 47,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "TensorCharacter source lead, 8.3–8.4; intersecting code geometry and rank filtration.",
+      "state": "open",
+      "depends_on": [
+        "8.3",
+        "8.4"
+      ]
+    },
+    {
+      "id": "9.2",
+      "label": "prop:ballcount",
+      "source_page": 48,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Manuscript cites pair-XOR classification; locate exact historical count and strengthened depth endpoints.",
+      "state": "open",
+      "depends_on": [
+        "9.1"
+      ]
+    },
+    {
+      "id": "10.1",
+      "label": "thm:taskcurve",
+      "source_page": 49,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "GEQuantumRecovery, GEQuantumAttainment, GERelationChannel; PSD/gate bridge and failure tradeoff.",
+      "state": "open",
+      "depends_on": []
+    },
+    {
+      "id": "10.2",
+      "label": "prop:classicaltask",
+      "source_page": 51,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Exact match. GEActualTaskRecovery bounds adaptive recovery and exhibits a fixed attaining set. GETaskComparison and GEQuantumSliceOptimum give equal-budget dominance. GEClassicalParity, GEParityPath and GEParityQuantumLower give classical and quantum parity costs for arbitrary u.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "11.1",
+      "label": "thm:shadow",
+      "source_page": 52,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Exact match. GETensorShadowManuscript gives the full bit-normalized chain, complementary equality and saturation threshold on the ambient objective. GETensorShadowMaxima proves the finite maxima attain.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "11.2",
+      "label": "cor:robustshadow",
+      "source_page": 53,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Matching clean statement: `Nightfall.GEv6.robust_known_support_bits`; both bit-normalized inequalities, [replay #241](https://github.com/d3lefts/d3lefts/actions/runs/47249259618).",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "11.3",
+      "label": "prop:14bits",
+      "source_page": 54,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Exact statement match: GEOrderFourLocalityFive, run #635; actual ambient lower bound and attaining law, using a certified alternative 14-dimensional test space.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "11.4",
+      "label": "prop:fourierdual",
+      "source_page": 55,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "GEWalshCollision, GEShadow, GEConcreteShadow; atom majorant and entropy bridge.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "11.5",
+      "label": "prop:shadow34",
+      "source_page": 55,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Exact sign-off: GEOrderFourShadowManuscript and GEAnnihilatorWitnesses, run #649; ambient entropy brackets and avoiding subspaces.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "11.6",
+      "label": "prop:collisionopt",
+      "source_page": 57,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Exact sign-off: GEOrderFourCollisionOptimal proves the two attained certificate minima in run #609; underlying Walsh feasibility and no stronger certificate are both certified.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "11.7",
+      "label": "thm:linear3",
+      "source_page": 58,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Exact match. [Fresh kernel replay](https://github.com/d3lefts/d3lefts/actions/runs/47535871894/artifacts/15941762485) verifies the dimension-six maximum, ten-bit uniform-linear optimum, exclusion of all feasible sub-ten-bit uniform affine laws, ambient interval, and all three nine-bit equality consequences.",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "12.1",
+      "label": "thm:bellmanexact",
+      "source_page": 61,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "Exact statement match across GEManuscriptBellman, GEJointPearson, GEBoundedHistoryCertificate and GEInformativePolicy; [focused kernel receipt](https://github.com/d3lefts/d3lefts/actions/runs/47271677720/artifacts/15811347389).",
+      "state": "reported-match",
+      "depends_on": []
+    },
+    {
+      "id": "12.2",
+      "label": "thm:genrelation",
+      "source_page": 63,
+      "proof_provenance": "Explicit proof",
+      "source_lead": "GERelationAttainment, GERelationChannel; clean run 47046820069 plus GEGeneration (run 81).",
+      "state": "reported-match",
+      "depends_on": []
+    }
+  ]
+}

@@ -17,6 +17,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -32,6 +33,7 @@ CHECKER = re.compile(r"^(\S+\.json)\s+(\S+)\s+ACCEPT_STANDARD_AXIOMS\s+(\[[^\n]*
 GATE = re.compile(r"(?:audit.*(?:axiom|declaration|theorem|signature)|(?:axiom|declaration|theorem|signature).*audit|named.*(?:check|kernel|replay)|kernel.*(?:check|replay)|leanchecker|exact theorem type)", re.I)
 DATA_BRANCH = "proof-receipt-data"
 DATA_FILE = "proof-receipts-live.json"
+INDEX_MAX_BYTES = 64_000_000
 ROOT = Path(__file__).resolve().parents[1]
 
 def require(v, message):
@@ -168,9 +170,11 @@ class API:
         self.headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json",
                       "X-GitHub-Api-Version":"2022-11-28","User-Agent":"nightfall-proof-receipts"}
         self.opener=urllib.request.build_opener(NoRedirect())
-    def request(self,route,params=None,body=None,binary=False,raw_bytes=False):
+    def request(self,route,params=None,body=None,binary=False,raw_bytes=False,
+                media_type=None,response_limit=None):
         url=self.root+route+("?" + urllib.parse.urlencode(params) if params else "")
         headers=dict(self.headers)
+        if media_type is not None:headers["Accept"]=media_type
         if body is not None:headers["Content-Type"]="application/json"
         req=urllib.request.Request(url,headers=headers,data=json.dumps(body).encode() if body is not None else None,
                                    method="PUT" if body is not None else "GET")
@@ -182,9 +186,10 @@ class API:
             require(urllib.parse.urlsplit(url).scheme=="https","non-HTTPS log redirect")
             # Do not forward the GitHub token to signed artifact/log hosts.
             response=urllib.request.urlopen(url,timeout=45)
+        limit=response_limit if response_limit is not None else (20_000_000 if binary else 40_000_000)
         with response:
-            raw=response.read(20_000_001 if binary else 40_000_001)
-        require(len(raw)<=(20_000_000 if binary else 40_000_000),"oversized response")
+            raw=response.read(limit+1)
+        require(len(raw)<=limit,"oversized response")
         return raw if raw_bytes else raw.decode(errors="replace") if binary else json.loads(raw)
     def pages(self,route,params,field):
         for page in range(1,11):
@@ -323,6 +328,181 @@ def ingest(api,data,runs,max_jobs,retry_unresolved=False):
     validate(data)
     return counts
 
+# Only a small manifest is mutable at the data branch tip. Record chunks
+# are immutable and append-only; scan state is separately replaced.
+MANIFEST = "proof-receipts-manifest.json"
+MANIFEST_SCHEMA = "nightfall.proof-receipt-shards.v1"
+CHUNK_LIMIT = 750_000
+MANIFEST_LIMIT = 900_000
+MAX_CHUNKS = 2_500
+KIND_DIR = {"records":"proof-receipt-batches", "scanned_jobs":"proof-receipt-state",
+            "unresolved":"proof-receipt-state"}
+DIGEST = re.compile(r"[0-9a-f]{64}\Z")
+
+def json_bytes(obj):
+    return (json.dumps(obj, ensure_ascii=False, separators=(",", ":"))+"\n").encode()
+
+def chunk_path(kind,digest):
+    require(kind in KIND_DIR and isinstance(digest,str) and DIGEST.fullmatch(digest),
+            "invalid receipt shard identity")
+    return f"{KIND_DIR[kind]}/{kind}-{digest}.json"
+
+def chunks(kind,rows):
+    parts=[]; size=3  # [ ] and newline
+    for row in rows:
+        encoded=json_bytes(row).removesuffix(b"\n")
+        require(len(encoded)+3<=CHUNK_LIMIT,"individual receipt row exceeds shard cap")
+        if parts and size+len(encoded)+1>CHUNK_LIMIT:
+            yield b"["+b",".join(parts)+b"]\n",len(parts)
+            parts=[];size=3
+        size+=len(encoded)+(1 if parts else 0);parts.append(encoded)
+    if parts:yield b"["+b",".join(parts)+b"]\n",len(parts)
+
+def chunk_descriptor(kind,raw,count):
+    digest=hashlib.sha256(raw).hexdigest()
+    return {"path":chunk_path(kind,digest),"sha256":digest,"bytes":len(raw),"count":count}
+
+def validate_descriptor(kind,row):
+    require(isinstance(row,dict) and row.get("path")==chunk_path(kind,row.get("sha256")),
+            "receipt shard path mismatch")
+    require(type(row.get("bytes")) is int and 0<row["bytes"]<=CHUNK_LIMIT and
+            type(row.get("count")) is int and row["count"]>0,"invalid receipt shard bounds")
+
+def read_manifest(raw):
+    m=json.loads(raw)
+    require(isinstance(m,dict) and m.get("schema")==MANIFEST_SCHEMA,"wrong shard manifest schema")
+    require(isinstance(m.get("shards"),dict) and set(m["shards"])==set(KIND_DIR),"wrong shard kinds")
+    require(isinstance(m.get("summary"),dict) and isinstance(m.get("last_scan"),dict),
+            "invalid public manifest summary")
+    all_paths=set()
+    for kind, descriptors in m["shards"].items():
+        require(isinstance(descriptors,list),"invalid receipt shard collection")
+        for row in descriptors:
+            validate_descriptor(kind,row)
+            require(row["path"] not in all_paths,"duplicate receipt shard")
+            all_paths.add(row["path"])
+    require(len(all_paths)<=MAX_CHUNKS,"too many receipt shards")
+    return m
+
+def snapshot_summary(data):
+    rows=data["records"]
+    recent={}
+    for row in sorted(rows,key=lambda v:(v["run"],v["job"],v["attempt"]),reverse=True):
+        k=(row["blob"],row["declaration"])
+        if k not in recent:
+            recent[k]={key:row[key] for key in (
+                "blob","declaration","head","path","run","job","line","date","workflow","kind","axioms","gate_steps","artifact") if key in row}
+            if len(recent)==120:break
+    return {"count":len(rows),"unique":len({(r["blob"],r["declaration"]) for r in rows}),
+            "unresolved":len(data.get("unresolved",[])),"rows":list(recent.values())}
+
+class DataStore:
+    """Bare, isolated Git view of exactly one data-branch revision."""
+    def __init__(self,directory,remote,token=""):
+        self.root=directory
+        self.env=dict(os.environ)
+        self.env.update(GIT_TERMINAL_PROMPT="0", GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
+                        GIT_AUTHOR_NAME="github-actions[bot]",GIT_COMMITTER_NAME="github-actions[bot]",
+                        GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com",
+                        GIT_COMMITTER_EMAIL="41898282+github-actions[bot]@users.noreply.github.com")
+        for name in ("GIT_DIR","GIT_WORK_TREE","GIT_INDEX_FILE","GIT_OBJECT_DIRECTORY","GIT_ALTERNATE_OBJECT_DIRECTORIES"):
+            self.env.pop(name,None)
+        for name in list(self.env):
+            if name.startswith(("GIT_CONFIG_KEY_", "GIT_CONFIG_VALUE_")) or name in {"GIT_CONFIG_COUNT","GIT_CONFIG_PARAMETERS"}:
+                self.env.pop(name,None)
+        if token:
+            require(remote=="https://github.com/d3lefts/d3lefts.git","unexpected authenticated data remote")
+            cred=base64.b64encode(("x-access-token:"+token).encode()).decode("ascii")
+            self.env.update(GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0=f"http.{remote}.extraheader",
+                            GIT_CONFIG_VALUE_0="Authorization: Basic "+cred)
+        self.g("init","--bare","--quiet")
+        self.g("remote","add","origin",remote)
+        self.g("fetch","--quiet","--depth=1","--no-tags","--no-recurse-submodules","origin","refs/heads/"+DATA_BRANCH)
+        self.head=self.g("rev-parse","FETCH_HEAD").decode().strip()
+        require(SHA.fullmatch(self.head),"invalid pinned data branch commit")
+        self.prior=None
+        self.old_records=None
+        self.state_paths=set()
+
+    def g(self,*args,data=None):
+        return subprocess.run(["git","-C",str(self.root),*args],input=data,check=True,
+                              stdout=subprocess.PIPE,env=self.env).stdout
+
+    def read(self,path,cap):
+        obj=self.head+":"+path
+        size=int(self.g("cat-file","-s",obj))
+        require(0<size<=cap,"receipt data exceeds file cap: "+path)
+        raw=self.g("cat-file","blob",obj)
+        require(len(raw)==size,"receipt data size changed")
+        return raw
+
+    def load(self):
+        manifest_exists=bool(self.g("ls-tree",self.head,"--",MANIFEST).strip())
+        if not manifest_exists:
+            # One-time migration reads the existing blob, leaving it frozen in place.
+            data=json.loads(self.read(DATA_FILE,INDEX_MAX_BYTES))
+        else:
+            self.prior=read_manifest(self.read(MANIFEST,MANIFEST_LIMIT))
+            data={"schema":SCHEMA,"policy":self.prior.get("policy",""),"last_scan":self.prior["last_scan"]}
+            for kind, refs in self.prior["shards"].items():
+                target=data[kind]=[]
+                for ref in refs:
+                    raw=self.read(ref["path"],ref["bytes"])
+                    require(len(raw)==ref["bytes"] and hashlib.sha256(raw).hexdigest()==ref["sha256"],
+                            "receipt shard digest mismatch")
+                    arr=json.loads(raw)
+                    require(isinstance(arr,list) and len(arr)==ref["count"],"receipt shard count mismatch")
+                    target.extend(arr)
+                    if kind!="records":self.state_paths.add(ref["path"])
+            recorded=self.prior["summary"]
+            require(len(data["records"])==recorded.get("count") and
+                    len(data["unresolved"])==recorded.get("unresolved"),"receipt summary count mismatch")
+        require(isinstance(data,dict),"invalid receipt index document")
+        validate(data)
+        require(isinstance(data.get("scanned_jobs"),list) and isinstance(data.get("unresolved"),list),"invalid receipt scan state")
+        # Hash immutable rows because ingest normalizes ordering but must not rewrite history.
+        self.old_records={key(r):hashlib.sha256(json_bytes(r)).digest() for r in data["records"]}
+        return data
+
+    def stage(self,path,raw):
+        blob=self.g("hash-object","-w","--stdin",data=raw).decode().strip()
+        self.g("update-index","--add","--cacheinfo","100644,"+blob+","+path)
+
+    def publish(self,data):
+        require(self.old_records is not None,"receipt index not read before write")
+        validate(data)
+        prior=self.prior["shards"]["records"] if self.prior else []
+        old=dict(self.old_records)
+        appended=[]
+        for row in data["records"]:
+            previous=old.pop(key(row),None)
+            if previous is not None:
+                require(previous==hashlib.sha256(json_bytes(row)).digest(),"attempted rewrite of an existing receipt")
+            if not self.prior or previous is None:appended.append(row)
+        require(not old,"attempted deletion of an existing receipt")
+        self.g("read-tree",self.head)
+        index={"records":list(prior),"scanned_jobs":[],"unresolved":[]}
+        for kind, source in (("records",appended),("scanned_jobs",data["scanned_jobs"]),("unresolved",data["unresolved"])):
+            for raw,n in chunks(kind,source):
+                ref=chunk_descriptor(kind,raw,n)
+                index[kind].append(ref)
+                self.stage(ref["path"],raw)
+        after={row["path"] for kind in ("scanned_jobs","unresolved") for row in index[kind]}
+        for obsolete in sorted(self.state_paths-after):
+            self.g("update-index","--index-info",data=f"0 {'0'*40}\t{obsolete}\n".encode())
+        manifest={"schema":MANIFEST_SCHEMA,"policy":data.get("policy",""),"last_scan":data["last_scan"],
+                  "shards":index,"summary":snapshot_summary(data)}
+        raw=json_bytes(manifest)
+        require(len(raw)<=MANIFEST_LIMIT,"receipt manifest exceeds cap")
+        read_manifest(raw)
+        self.stage(MANIFEST,raw)
+        tree=self.g("write-tree").decode().strip()
+        # Ref update is a single normal fast-forward of the exact parent we read.
+        # Concurrent changes reject the push rather than dropping another writer's receipts.
+        commit=self.g("commit-tree",tree,"-p",self.head,"-m","Append verified named Lean receipt batches").decode().strip()
+        self.g("push","--quiet","origin",f"{commit}:refs/heads/{DATA_BRANCH}")
+        return commit
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--days",type=int,default=2)
@@ -334,15 +514,12 @@ def main():
     require(1<=a.days<=30 and 1<=a.max_jobs<=500,"unsafe scan bounds")
     repo=os.environ["GITHUB_REPOSITORY"]; require(repo=="d3lefts/d3lefts","wrong repository")
     api=API(repo,os.environ["GH_TOKEN"])
-    entry=api.request("/contents/"+DATA_FILE,{"ref":DATA_BRANCH})
-    if entry.get("encoding")!="base64":
-        blob=api.request("/git/blobs/"+entry["sha"])
-        require(blob.get("encoding")=="base64","missing data blob")
-        entry_content=blob["content"]
-    else:entry_content=entry["content"]
-    data=json.loads(base64.b64decode(entry_content))
-    require(data is not None,"missing data branch seed")
-    validate(data)
+    with tempfile.TemporaryDirectory(prefix="nightfall-receipt-data-") as directory:
+        store=DataStore(directory,"https://github.com/d3lefts/d3lefts.git",os.environ["GH_TOKEN"])
+        sync(a,api,store)
+
+def sync(a,api,store):
+    data=store.load()
     now=dt.datetime.now(dt.timezone.utc)
     def runs():
         if a.run:
@@ -355,11 +532,9 @@ def main():
     data["last_scan"]={"utc":now.isoformat(),"days":a.days,"explicit_runs":a.run,**stats}
     encoded=(json.dumps(data,ensure_ascii=False,indent=2)+"\n").encode()
     if a.output:a.output.write_bytes(encoded)
+    print(json.dumps(stats,indent=2),flush=True)
     if a.write:
-        # Compare-and-swap on one dedicated data file. Never mutate main.
-        api.request("/contents/"+DATA_FILE,body={"message":"Update verified named Lean receipt index",
-                    "content":base64.b64encode(encoded).decode(),"sha":entry["sha"],"branch":DATA_BRANCH})
-    print(json.dumps(stats,indent=2))
+        print("Published data-branch commit "+store.publish(data),flush=True)
     if stats["budget_exhausted"]:raise SystemExit("Scan budget exhausted; earlier verified rows retained; run again")
 
 if __name__=="__main__":main()

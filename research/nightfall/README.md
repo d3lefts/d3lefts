@@ -1,5 +1,12 @@
 # NIGHTFALL / PHASESHIFT — public mathematical research archive
 
+[December 1–22 research reconciliation](2026-12-22-reconciliation/README.md) — recovered findings, formal records, external intakes and completeness gaps.
+
+## Current flagship corpus — owner directive, 2026-12-02
+
+The canonical research roster is the [13-record flagship corpus](../../papers/flagship-corpus.json) (12 preprints, one doctoral proposal); read the [shared unification checkpoint](FLAGSHIP_UNIFICATION_20261202.md) before selecting new synthesis work. Historical single-flagship choices, the older publication metadata, and I–VII replay receipts are not the current research roster. Preserve their original numbering and evidence scope; do not rerun or promote proofs based on the roster. Generation and Extraction is the developing synthesis, not an additional published record.
+
+
 > **Current active directions (November 14, 2026):** [The Right to Act / source-matched assurance](assurance/README.md) · [semantic-fencing exact cost theorem](assurance/semantic-fencing-v0.3/README.md) · [ControlArena experimental implementation](right-to-act-controlarena/live_iac_fast.py) · [Q2/SCIF original-source Lean formalization](formalization/README.md) · [November 14 merge/certification ledger](assurance/RECONCILIATION_20261114.md). The Tennessee Eastman benchmark is superseded, not a current research directive. This long page is a preserved historical chronology; its 10–13 November "current" subsections are dated snapshots.
 
 
@@ -165,3 +172,11 @@ The public index excludes the Xi/critical-line and prime-frequency programs. Alr
 Human research leadership: **Devin J. Wright**. Mathematical/engineering assistance across project files: GPT-6, ChatGPT Work, Claude and other credited collaborators. External authors' published theorems and foundational methods are credited in the respective manuscripts. Formal external peer-review and source-priority checks are pending.
 
 **Publication note:** Selected source documents have been committed to this GitHub tree. The master reproducibility ZIP is preserved separately; a complete byte-for-byte mirror of every binary artifact should be checked against the original SHA-256 inventory before being declared complete.
+
+## External research reconciliation — 2 December 2026
+
+- [Hodge four-plus-two residual](external-methods/hodge-four-plus-two-residual-20261202/README.md): upstream PR #282 merged; exact existential scope and provenance recorded, not independently replayed. Transfer methods are hypothesis-gated, not NIGHTFALL theorems.
+
+## Recovered outstanding research — December 2
+
+[Reconciliation ledger](OUTSTANDING_FINDINGS_RECONCILIATION_20261202.md) · [Locked v5 proof digest](2026-12-02-generation-extraction-checkpoint/README.md) · [Exact collision certificates](2026-12-02-shadow-collision-certificates/README.md) · [Recovered nullity projection](2026-11-30-nullity-projection/README.md) ([historical corrections](2026-11-30-nullity-projection/V1_INTEGRATION_20261130.md)) · [Anthropic ISP external intake](external-methods/anthropic-isp-20261202/README.md). Preserve separate proof, review, kernel and novelty gates; locked manuscript unchanged.

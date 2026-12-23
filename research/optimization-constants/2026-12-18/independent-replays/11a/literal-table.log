@@ -1,0 +1,9 @@
+../../../TaoStatement.lean:14:31: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mean, Poincare11a.avg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Tao11aAudit.literal_table_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare11b.C11a_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

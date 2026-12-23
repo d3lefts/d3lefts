@@ -1,0 +1,19 @@
+# Manuscript certification v2 — endpoint first, reuse first
+
+Pinned compiler unchanged: Lean 4.36.0-rc2 at b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Mathlib 9d581dfff2e41de989072ea63abf3daf69311520. The existing fresh source runner and allowed-axiom audit are unchanged.
+
+## Development and final gates
+
+1. Freeze an independently reviewed manuscript inventory in .nightfall/coverage (existing schema), with exact manuscript SHA, numbered obligations, a separate frozen proposition module and the complete Main replay unit. Declare propositions before proofs; no sorry, new axioms or assumed conclusion. Review every model, hypothesis, quantifier and constant. A helper is never a whole theorem.
+2. Put reusable definitions and general lemmas in established research/nightfall/formalization roots. Use explicit adapters for existing models, not duplicate variants. Keep manuscript endpoint proofs and Main in the manuscript project. Register endpoint_modules in the coverage inventory: each endpoint declaration maps to the smallest source module that imports/defines it; the canonical frozen proposition module must be a root in the project. Do not map all endpoints to Main.
+3. Generate a focus unit: python3 scripts/nightfall_endpoint_plan.py --inventory .nightfall/coverage/ID.json --ids RESULT_ID ... . Use workflow_dispatch inventory + comma-separated obligations or set .nightfall/certify.json to {"inventory":"...","obligations":["..."],"mode":"diagnostics"}. Empty IDs select the exact full typed Main. Legacy unit selectors still work. Diagnostics-only deliberately does not emit a receipt. Switch to receipt mode for completed endpoints. Named focused receipts are evidence for the selected endpoints only.
+4. Development compiles only the selected transitive closure, caches by compiler/Mathlib pin + module name + source hash + transitive dependency keys, restores into a fresh per-run object root, and checks the selected endpoint types before launching the clean replay. Cache object bytes are hashed and diagnostics cannot count as certification. Cross-project cache reuse is possible when runner/cache scope permits; cache hit rate and compiled time are reported. No reuse of diagnostic objects for final replay.
+5. Full certification remains the original fresh uncached source-only Main replay and named axiom + frozen statement audit, with the authoritative manuscript coverage check. Do not aggregate helper names or partial receipt counts into a manuscript certificate. The full inventory and reviewed statement identity cannot be changed to hide gaps.
+
+## Current GE pilot
+
+Run python3 scripts/nightfall_endpoint_plan.py --backlog research/nightfall/certification/GE_V6_ENDPOINT_INTAKE.json to see the twelve outstanding IDs and ready dependency clusters. The intake is a dated transcription of the shared coverage ledger (30/42), not a new certification claim. It preserves all 42 source locations and labels. GE currently uses an untyped aggregate GEMain selector; typed proposition declarations and a complete terminal map are still needed. Start with actual endpoints for the twelve gaps, reuse the existing integrated source and review rather than invent statement equivalence. Do not modify the active GE branch until coordinated.
+
+## Regression and rollout
+
+The endpoint regression workflow uses the existing pinned setup action, tests planning and invalidation, runs cold/warm focused diagnostics and a fresh typed kernel replay, then verifies a conditional stand-in fails before receipt. Do not merge if the regression fails. Benchmark wall time, cache hits, exact newly covered statements and inherited proofs; no speedup is claimed before measurements. Adopt on active GE by merging reviewed infrastructure changes and supplying exact typed coverage, then intake other frozen manuscripts with the same process. No pin change, mathematical statement change, or weakening of final replay is authorized by this change.

@@ -8,6 +8,10 @@
 
 **Scope:** conditional mathematics and finite reproducibility, not a claim of globally novel priority, Lean certification, authenticated physical system safety, or distributed transactional atomicity. Research directed by Devin J. Wright; AI-assisted proofs and tests.
 
+## External reference: preview and effect identity (2026-12-18)
+
+[Representation fibers and semantic previews](../external-methods/representation-fibers-20261218/README.md) records a source-pinned example of a large underlying representation appearing as one glyph, an exact synthetic model of task sufficiency and a proposed benign-input audit. Preserve source bytes as inert evidence, require exact structured action binding, and do not substitute visual approval for effect-bound identity. No deployment assurance, new formal theorem, or execution of external hidden content is claimed.
+
 ## Open certification gates
 
 1. Formalize the semantic hypergraph and joint minimax definitions in the repository's pinned Lean environment.

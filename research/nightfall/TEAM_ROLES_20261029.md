@@ -1,5 +1,10 @@
 # NIGHTFALL / PHASESHIFT — Team strengths and operating roles
 
+## Current flagship corpus — owner directive, 2026-12-02
+
+The canonical research roster is the [13-record flagship corpus](../../papers/flagship-corpus.json) (12 preprints, one doctoral proposal); read the [shared unification checkpoint](FLAGSHIP_UNIFICATION_20261202.md) before selecting new synthesis work. Historical single-flagship choices, the older publication metadata, and I–VII replay receipts are not the current research roster. Preserve their original numbering and evidence scope; do not rerun or promote proofs based on the roster. Generation and Extraction is the developing synthesis, not an additional published record.
+
+
 
 ## Mandatory receipt-first certification checkpoint (2026-11-25)
 

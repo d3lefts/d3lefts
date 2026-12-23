@@ -1,0 +1,4 @@
+Controlled linear networks: 160 exact comparisons with all nonlinear local partitions
+Approximate noisy cancellation: 66 noninjective partition/noise cases
+Controlled feedback ring: 1024 exact transition checks
+Action-dependent observation: 1280 fixed-action history checks

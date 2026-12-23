@@ -1,0 +1,1 @@
+PASS: 2280 recurrent states; 300 fiber/closure comparisons; 225 nonlinear approximate partition pairs; 3 sharpness cases.

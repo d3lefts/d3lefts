@@ -1,0 +1,131 @@
+--- upstream/gu/PROOF.md
++++ PROOF.md
+@@ -1,17 +1,17 @@
+ # An upper bound for Lebesgue's universal covering constant (Tao 13b)
+ 
+-14 December 2026
++17 December 2026 (parameter retune of Gu's 14 December 2026 construction; see the note at the end)
+ 
+ **Theorem.** There is a compact convex planar set $\Omega$ such that every planar set of diameter at most $1$ has a congruent copy contained in $\Omega$, and
+ 
+ $$
+-0.84408618768656608<|\Omega|<0.84408618768656634.
++0.84408315329940602<|\Omega|<0.844083153299407.
+ $$
+ 
+ Hence entry 13b of [Tao's table of constants](https://teorth.github.io/optimizationproblems/constants/13b.html) satisfies
+ 
+ $$
+-\boxed{C_{13b}<0.84408618768656634}.
++\boxed{C_{13b}<0.844083153299407}.
+ $$
+ 
+ Translations, rotations and reflections are allowed.
+@@ -54,7 +54,7 @@
+ Thus $S$ is the reflection in the axis of $v$. Take the regular hexagon $\mathcal H=\{x: |x\cdot m|\le1/2,\ m=u,v,w\}$, and set
+ 
+ $$
+-\ell=\pi/3,\quad \delta=2\arctan(27/500),\quad
++\ell=\pi/3,\quad \delta=2\arctan(67238848628481/10^{15}),\quad
+ g_K(t)=h_K(t)-h_K(t+\ell)+h_K(t+2\ell)-1/2 .
+ $$
+ 
+@@ -95,11 +95,11 @@
+ Fix
+ 
+ $$
+-a=19/150,\quad b_0=13/400,\quad c_0=1287/10000,\quad d_0=D(c_0),
++a=1262525626187626/10^{16},\quad b_0=338598786618164/10^{16},\quad c_0=1267253818731593/10^{16},\quad d_0=D(c_0),
+ \qquad R=X(b_0,c_0),\quad U=X(-b_0,d_0).
+ $$
+ 
+-Then $a<c_0<d_0<D(a)<r/3$, with $0.13916<d_0<0.13917$ and $0.14112<D(a)<0.14113$. The expression (3) is strictly increasing in each variable on $[a,r/3]^2$. For $a\le c\le D(a)$, the positive root $d=D(c)$ of $|L(c)-M(d)|=1$ is strictly decreasing, from $D(a)$ to $a$. This follows at once from the symmetry and monotonicity of (3).
++Then $a<c_0<d_0<D(a)<r/3$, with $0.14106<d_0<0.14107$ and $0.14152<D(a)<0.14153$. The expression (3) is strictly increasing in each variable on $[a,r/3]^2$. For $a\le c\le D(a)$, the positive root $d=D(c)$ of $|L(c)-M(d)|=1$ is strictly decreasing, from $D(a)$ to $a$. This follows at once from the symmetry and monotonicity of (3).
+ 
+ **Chord lemma.** If $K$ satisfies (2), then $K$ and $SK$ do not both meet the closed segment $RU$.
+ 
+@@ -111,7 +111,7 @@
+ \mu=\frac{\det(A_0,-n_2)}{\det(A_0,H_0)} .
+ $$
+ 
+-Both $A_0$ and $H_0$ are unit vectors, $-n_2=\lambda A_0+\mu H_0$, $0.6653<\lambda<0.6654$, $0.3834<\mu<0.3835$, and $(H_0)_2<0$. For a point of $K$, project its difference with $x$ onto $A_0$ and its difference with $M(d)$ onto $H_0$. The diameter constraint gives
++Both $A_0$ and $H_0$ are unit vectors, $-n_2=\lambda A_0+\mu H_0$, $0.6195<\lambda<0.6196$, $0.4314<\mu<0.4315$, and $(H_0)_2<0$. For a point of $K$, project its difference with $x$ onto $A_0$ and its difference with $M(d)$ onto $H_0$. The diameter constraint gives
+ 
+ $$
+ h_K(-n_2)\le\lambda(1+A_0\cdot x)+\mu(1+H_0\cdot M(d)).
+@@ -150,9 +150,9 @@
+ ```math
+ \begin{aligned}
+ m_0&=SU\cdot n_0-N(b_0)\cdot n_1-\tfrac12
+--\lambda(1+A_0\cdot R)-\mu(1+H_0\cdot M(d_0))>0.00001871,\\
+-m_1&=-\lambda A_0\cdot(U-R)>0.0001349,\\
+-m_2&=(Sn_0+\sin\delta\,G_b-\mu(H_0)_2G_c)\cdot(R-U)>0.0002300 .
++-\lambda(1+A_0\cdot R)-\mu(1+H_0\cdot M(d_0))>0.0000000000005,\\
++m_1&=-\lambda A_0\cdot(U-R)>0.0002659,\\
++m_2&=(Sn_0+\sin\delta\,G_b-\mu(H_0)_2G_c)\cdot(R-U)>0.00000000000049 .
+ \end{aligned}
+ ```
+ 
+@@ -164,7 +164,7 @@
+ g_x=-\lambda A_0,\qquad g_y=Sn_0+\sin\delta\,G_b-\mu(H_0)_2G_c.
+ ```
+ 
+-The affine lower bound above is $m_0+g_x\cdot(x-R)+g_y\cdot(y-U)$, and it holds for all $x\in K$ and $y\in SK$. Since $g_x\cdot R>0.345575332618$ and $g_y\cdot U>1.992247515312$, and $m_1,m_2>0$, every point of the chord has positive inner product with $g_x$ and with $g_y$. Multiplying the two points of the chord by any factors at least $1$ therefore does not decrease the lower bound.
++The affine lower bound above is $m_0+g_x\cdot(x-R)+g_y\cdot(y-U)$, and it holds for all $x\in K$ and $y\in SK$. Since $g_x\cdot R>0.321956233859$ and $g_y\cdot U>2.266058180456$, and $m_1,m_2>0$, every point of the chord has positive inner product with $g_x$ and with $g_y$. Multiplying the two points of the chord by any factors at least $1$ therefore does not decrease the lower bound.
+ 
+ ## 3. The cover
+ 
+@@ -247,7 +247,7 @@
+ \frac{z-L(t')}{(z-L(t'))\cdot k}.
+ $$
+ 
+-At $R$ both $(R-N(b_0))\cdot j$ and $(R-L(c_0))\cdot k$ are positive, so $\beta(R)=b_0$ and $\chi(R)=c_0$. At $T$ we have $(T-Q)\cdot k>0$, so $\chi(T)=a$. By tangency, the derivative of $\chi$ along $RT$ vanishes at $T$. Moreover $(R-N(b_0))\cdot(T-R)>0.013$. Hence, from $R$ to $T$, $\beta$ increases strictly to $\beta(T)\in(0.0919,0.0920)$ and $\chi$ does not increase and ends at $a$. This proves $\Gamma(-1)=U$ and $|V-G|=1$.
++At $R$ both $(R-N(b_0))\cdot j$ and $(R-L(c_0))\cdot k$ are positive, so $\beta(R)=b_0$ and $\chi(R)=c_0$. At $T$ we have $(T-Q)\cdot k>0$, so $\chi(T)=a$. By tangency, the derivative of $\chi$ along $RT$ vanishes at $T$. Moreover $(R-N(b_0))\cdot(T-R)>0.0064$. Hence, from $R$ to $T$, $\beta$ increases strictly to $\beta(T)\in(0.0604,0.0605)$ and $\chi$ does not increase and ends at $a$. This proves $\Gamma(-1)=U$ and $|V-G|=1$.
+ 
+ ### 3.2 Convexity
+ 
+@@ -255,8 +255,8 @@
+ 
+ $$
+ \begin{gathered}
+--0.027<\Gamma'_1<-0.012,\qquad -0.015<\Gamma'_2<-0.005,\qquad
+-\det(\Gamma',\Gamma'')>0.00000049,\\
++-0.0093<\Gamma'_1<-0.0067,\qquad -0.0047<\Gamma'_2<-0.0032,\qquad
++\det(\Gamma',\Gamma'')>0.00000061,\\
+ (\Gamma-N(-\beta(z_s)))\cdot j>0.35,\qquad
+ (\Gamma-L(D(\chi(z_s))))\cdot k>0.03.
+ \end{gathered} \tag{5}
+@@ -373,7 +373,7 @@
+ Let $l=R_0-Z_s$. Then $|l|=1$, $l_2>0$, $l\cdot f>0$ and
+ 
+ $$
+-(l\cdot Jf)\cos\sigma-(l\cdot f)\sin\sigma>0.128 .
++(l\cdot Jf)\cos\sigma-(l\cdot f)\sin\sigma>0.126 .
+ $$
+ 
+ Let $p'\in K$ satisfy $n_F^+\cdot p'\ge1/2$, and write $p'-R_0=\alpha f+\gamma Jf$. Since $n_F^+=f\cos\sigma+Jf\sin\sigma$, we have $\alpha\cos\sigma+\gamma\sin\sigma\ge0$. If $\gamma\ge0$, then $l\cdot(p'-R_0)\ge0$, and so
+@@ -459,16 +459,20 @@
+ 
+ $$
+ \begin{aligned}
+-0.84376095360124491 &< P<0.84376095360124492,\\
+-0.00031694164364815 &< P_c<0.00031694164364816,\\
+-0.00000829244167301 &< P_g<0.00000829244167327 .
++0.84375151432600979 &< P<0.84375151432600980,\\
++0.00033104447855705 &< P_c<0.00033104447855706,\\
++0.00000059449483916 &< P_g<0.00000059449483917 .
+ \end{aligned}
+ $$
+ 
+ Adding the enclosures at the internal precision gives
+ 
+ $$
+-0.84408618768656608< P+P_c+P_g<0.84408618768656634 .
++0.84408315329940602< P+P_c+P_g<0.844083153299407 .
+ $$
+ 
+ This proves the theorem.
++
++## Note on this version
++
++This file is Alex Gu's `PROOF.md` (FireflySentinel/optimization-constants-llm-experiment @ `c9a9682`, SHA-256 `c015ffcd32ad5a9f87cb185afed95e2c0ad8a2817298b6a79b05330145acb4fd`, MIT licence) with only the four free parameters $a$, $b_0$, $c_0$, $\tan(\delta/2)$ and the displayed numerical constants that depend on them replaced (see `PROOF.md.diff`). The argument is unchanged. Every displayed constant is used in the argument only through the strict inequality it states, and each new inequality is checked by `verify.py` (Gu's checker with the same constants changed). The retune and its certification were done with AI assistance.

@@ -79,6 +79,17 @@
   function renderNodes(visible) {
     map.replaceChildren();
     const chosenNode = nodeById.get(chosen);
+    // A corridor may contain multiple nodes in one stage. Reserve a separate
+    // row for every node within that cell, so newer entries never overlap.
+    const occupied = new Map();
+    let nextRow = 1;
+    const fieldStarts = new Map();
+    for (const field of data.fields) {
+      fieldStarts.set(field.id, nextRow);
+      const span = Math.max(1, ...data.stages.map(stage =>
+        visible.filter(n => n.field === field.id && n.stage === stage.id).length));
+      nextRow += span;
+    }
     visible.forEach(n => {
       const f = fieldById.get(n.field);
       const button = create("button", "theory-node");
@@ -87,7 +98,10 @@
       button.dataset.status = n.status;
       button.style.setProperty("--lane-color", f.accent);
       button.style.gridColumn = String(stageIndex.get(n.stage) + 1);
-      button.style.gridRow = String(fieldIndex.get(n.field) + 1);
+      const cell = n.field + "/" + n.stage;
+      const offset = occupied.get(cell) || 0;
+      occupied.set(cell, offset + 1);
+      button.style.gridRow = String(fieldStarts.get(n.field) + offset);
       button.setAttribute("aria-pressed", String(chosen === n.id));
       button.setAttribute("aria-label", n.title + ", " + statusNames[n.status] + ", " + f.title);
       if (chosenNode && chosen !== n.id &&

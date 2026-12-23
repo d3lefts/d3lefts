@@ -196,5 +196,10 @@
       "status": "Draft in owner-supplied Zenodo screenshot dated 2026-11-28; excluded from published index",
       "reported_reserved_doi": "10.5281/zenodo.24522932"
     }
-  ]
+  ],
+  "current_flagship_corpus": {
+    "path": "papers/flagship-corpus.json",
+    "date": "2026-12-02",
+    "scope": "13-record owner-confirmed corpus; existing records below are a partial individual publication-metadata index, not the full current roster."
+  }
 }

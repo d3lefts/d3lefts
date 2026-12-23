@@ -1,0 +1,9 @@
+python3 -I check_general_duality.py
+{'source_task_cases': 300, 'partition_checks': 11100, 'generation_primal_dual_certificates': 529, 'status': 'PASS'}
+python3 -I check_v5.py
+L 1 ball sizes [1, 4]
+L 2 ball sizes [1, 10, 16]
+L 3 ball sizes [1, 28, 190, 256]
+L 4 ball sizes [1, 82, 2350, 24094, 61624, 65512, 65536]
+Walsh checks 1104 shadow certificates 16384 24 PASS
+Author-side execution; no new Lean or non-author review.
