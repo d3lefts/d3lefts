@@ -1,0 +1,34 @@
+{
+  "id": "distance-saturation",
+  "directory": "research/nightfall/distance-saturation-20261223",
+  "modules": [
+    "Main"
+  ],
+  "declarations": [
+    "Nightfall.DistanceSaturation.dsB",
+    "Nightfall.DistanceSaturation.uniformLower",
+    "Nightfall.DistanceSaturation.tensorOrder",
+    "Nightfall.DistanceSaturation.dsA",
+    "Nightfall.DistanceSaturation.dsC",
+    "Nightfall.DistanceSaturation.tensorDistance",
+    "Nightfall.DistanceSaturation.tensorMinWords",
+    "Nightfall.DistanceSaturation.tensorDualOrder"
+  ],
+  "statement_module": "DSStatements",
+  "statement_sha256": "9aadd9dbd7eb604e5a1634f932c78d48fc81e4d2b97ba618faa2bace55653e53",
+  "statement_types": {
+    "Nightfall.DistanceSaturation.dsB": "Nightfall.DistanceSaturation.claimDSb",
+    "Nightfall.DistanceSaturation.uniformLower": "Nightfall.DistanceSaturation.claimUniformLower",
+    "Nightfall.DistanceSaturation.tensorOrder": "Nightfall.DistanceSaturation.claimTensorOrder",
+    "Nightfall.DistanceSaturation.dsA": "Nightfall.DistanceSaturation.claimDSa",
+    "Nightfall.DistanceSaturation.dsC": "Nightfall.DistanceSaturation.claimDSc",
+    "Nightfall.DistanceSaturation.tensorDistance": "Nightfall.DistanceSaturation.claimTensorDistance",
+    "Nightfall.DistanceSaturation.tensorMinWords": "Nightfall.DistanceSaturation.claimTensorMinWords",
+    "Nightfall.DistanceSaturation.tensorDualOrder": "Nightfall.DistanceSaturation.claimTensorDualOrder"
+  },
+  "statement_sources": {
+    "DSStatements": "9aadd9dbd7eb604e5a1634f932c78d48fc81e4d2b97ba618faa2bace55653e53",
+    "GBCModel": "de07dee30c16b1c74f59742f6aa572efdc1c4e11013861a16f6033a457094cac",
+    "GBCFiniteCore": "9c55739657e6f1b14ef29417f6c014fd675d5ec820a3ac3a9f28f5d90af422f2"
+  }
+}

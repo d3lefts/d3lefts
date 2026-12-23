@@ -1,0 +1,29 @@
+{
+  "id": "distance-saturation-power",
+  "directory": "research/nightfall/distance-saturation-20261223",
+  "modules": [
+    "PowerMain"
+  ],
+  "declarations": [
+    "Nightfall.DistanceSaturation.piSaturated",
+    "Nightfall.DistanceSaturation.piOrder",
+    "Nightfall.DistanceSaturation.evenCode_facts",
+    "Nightfall.DistanceSaturation.gbcCode",
+    "Nightfall.DistanceSaturation.gbcPureOrder"
+  ],
+  "statement_module": "DSPowerStatements",
+  "statement_sha256": "0f63d842dc86879197d46f25244e72b08280cfa3a9abe0f1f64d79be7fc4fdd5",
+  "statement_types": {
+    "Nightfall.DistanceSaturation.piSaturated": "Nightfall.DistanceSaturation.claimPiSaturated",
+    "Nightfall.DistanceSaturation.piOrder": "Nightfall.DistanceSaturation.claimPiOrder",
+    "Nightfall.DistanceSaturation.evenCode_facts": "Nightfall.DistanceSaturation.claimEvenCode",
+    "Nightfall.DistanceSaturation.gbcCode": "Nightfall.DistanceSaturation.claimGBCCode",
+    "Nightfall.DistanceSaturation.gbcPureOrder": "Nightfall.DistanceSaturation.claimGBCPureOrder"
+  },
+  "statement_sources": {
+    "DSPowerStatements": "0f63d842dc86879197d46f25244e72b08280cfa3a9abe0f1f64d79be7fc4fdd5",
+    "DSStatements": "9aadd9dbd7eb604e5a1634f932c78d48fc81e4d2b97ba618faa2bace55653e53",
+    "GBCModel": "de07dee30c16b1c74f59742f6aa572efdc1c4e11013861a16f6033a457094cac",
+    "GBCFiniteCore": "9c55739657e6f1b14ef29417f6c014fd675d5ec820a3ac3a9f28f5d90af422f2"
+  }
+}
