@@ -1,0 +1,10 @@
+{
+ "id": "gs-dev",
+ "directory": "research/nightfall/geometry-of-statistics-lean-20261223",
+ "modules": [
+  "GSOps"
+ ],
+ "declarations": [
+  "Nightfall.GeometryOfStatistics.localDist_zero"
+ ]
+}
