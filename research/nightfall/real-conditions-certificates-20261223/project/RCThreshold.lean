@@ -157,11 +157,29 @@ noncomputable def dirDeriv {τ : Type} (w : τ → K) :
 theorem dirDeriv_X {τ : Type} (w : τ → K) (i : τ) : dirDeriv w (X i) = C (w i) :=
   mkDerivation_X K _ i
 
-theorem dirDeriv_eq (w : ι → K) : dirDeriv w = ∑ i, (C (w i) : MvPolynomial ι K) • pderiv (R := K) i := by
-  classical
-  refine derivation_ext fun j => ?_
-  rw [dirDeriv_X, Derivation.coe_sum, Finset.sum_apply]
-  simp [Derivation.smul_apply, pderiv_X, Pi.single_apply]
+theorem dirDeriv_apply (w : ι → K) (F : MvPolynomial ι K) :
+    dirDeriv w F = ∑ i, C (w i) * pderiv i F := by
+  induction F using MvPolynomial.induction_on with
+  | C c =>
+    rw [← algebraMap_eq, Derivation.map_algebraMap]
+    refine (Finset.sum_eq_zero fun i _ => ?_).symm
+    rw [Derivation.map_algebraMap, mul_zero]
+  | add P Q hP hQ => simp only [map_add, hP, hQ, mul_add, Finset.sum_add_distrib]
+  | mul_X P k hP =>
+    have h : ∑ i, C (w i) * pderiv i (P * X k) =
+        P * (∑ i, C (w i) * pderiv i (X k)) + X k * ∑ i, C (w i) * pderiv i P := by
+      rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul]
+      ring
+    have h2 : ∑ i, C (w i) * pderiv i (X k : MvPolynomial ι K) = C (w k) := by
+      rw [Finset.sum_eq_single k]
+      · rw [pderiv_X_self, mul_one]
+      · intro i _ hi
+        rw [pderiv_X_of_ne (Ne.symm hi), mul_zero]
+      · intro hk
+        exact absurd (Finset.mem_univ k) hk
+    rw [h, h2, ← hP, Derivation.leibniz, dirDeriv_X, smul_eq_mul, smul_eq_mul]
 
 /-- The restriction of `F` to the line through `z` in the direction of the site `i`. -/
 noncomputable def lineRestrict (z : ι → K) (i : ι) : MvPolynomial ι K →ₐ[K] Polynomial K :=
@@ -254,9 +272,8 @@ theorem dirDeriv_mem_certIdeal {Φ : (σ → K) →ₗ[K] (ι → K)} (hΦ : Fun
     (Ideal.mem_map_iff_of_surjective _ (aeval_coordForm_surjective hΦ)).mp hf
   rw [dirDeriv_aeval]
   refine Ideal.mem_map_of_mem _ ?_
-  rw [dirDeriv_eq, Derivation.coe_sum, Finset.sum_apply]
+  rw [dirDeriv_apply]
   refine Ideal.sum_mem _ fun i _ => ?_
-  rw [Derivation.smul_apply, smul_eq_mul]
   exact Ideal.mul_mem_left _ _ (pderiv_mem _ r i hF)
 
 theorem linForm_sum {T : Type} (s : Finset T) (lam : T → (σ → K) →ₗ[K] K) :
