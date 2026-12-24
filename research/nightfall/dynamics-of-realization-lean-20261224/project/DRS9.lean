@@ -85,7 +85,7 @@ def jointWt {n : ℕ} (a b : Wd n) : ℕ := (Finset.univ.filter fun i => a i ≠
 rule for the matrix units `|x⟩⟨y|`. -/
 noncomputable def codeMarg {n : ℕ} (C : Submodule (ZMod 2) (Wd n)) (S : Finset (Fin n))
     (X : Matrix C C ℂ) : Matrix (S → ZMod 2) (S → ZMod 2) ℂ :=
-  by classical exact fun u v => ∑ x : C, ∑ y : C,
+  by classical exact Matrix.of fun u v => ∑ x : C, ∑ y : C,
     if (∀ i : S, x.1 i = u i) ∧ (∀ i : S, y.1 i = v i) ∧ ∀ i ∉ S, x.1 i = y.1 i then X x y else 0
 
 /-- The subsets of at most `k` sites. -/
@@ -98,15 +98,17 @@ noncomputable def Mk {n : ℕ} (C : Submodule (ZMod 2) (Wd n)) (k : ℕ) :
   map_add' X Y := by
     classical
     funext S u v
-    simp only [codeMarg, Pi.add_apply, Matrix.add_apply, ← Finset.sum_add_distrib]
+    show codeMarg C S.1 (X + Y) u v = codeMarg C S.1 X u v + codeMarg C S.1 Y u v
+    simp only [codeMarg, Matrix.of_apply, Matrix.add_apply, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
-    split_ifs <;> simp
+    split_ifs <;> first | rfl | simp
   map_smul' c X := by
     classical
     funext S u v
-    simp only [codeMarg, Pi.smul_apply, Matrix.smul_apply, Finset.smul_sum, RingHom.id_apply]
+    show codeMarg C S.1 (c • X) u v = c • codeMarg C S.1 X u v
+    simp only [codeMarg, Matrix.of_apply, Matrix.smul_apply, Finset.smul_sum]
     refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
-    split_ifs <;> simp
+    split_ifs <;> first | rfl | simp
 
 /-- The cosets `C/U`. -/
 abbrev Cosets {n : ℕ} (C U : Submodule (ZMod 2) (Wd n)) : Type := C ⧸ U.submoduleOf C
@@ -114,18 +116,18 @@ abbrev Cosets {n : ℕ} (C U : Submodule (ZMod 2) (Wd n)) : Type := C ⧸ U.subm
 /-- `P_γ X P_γ`. -/
 noncomputable def pinch {n : ℕ} (C U : Submodule (ZMod 2) (Wd n)) (γ : Cosets C U) :
     Matrix C C ℂ →ₗ[ℂ] Matrix C C ℂ where
-  toFun X := by classical exact fun x y =>
+  toFun X := by classical exact Matrix.of fun x y =>
     if Submodule.Quotient.mk x = γ ∧ Submodule.Quotient.mk y = γ then X x y else 0
   map_add' X Y := by
     classical
-    funext x y
-    simp only [Matrix.add_apply]
-    split_ifs <;> simp
+    ext x y
+    simp only [Matrix.of_apply, Matrix.add_apply]
+    split_ifs <;> first | rfl | simp
   map_smul' c X := by
     classical
-    funext x y
-    simp only [Matrix.smul_apply, RingHom.id_apply]
-    split_ifs <;> simp
+    ext x y
+    simp only [Matrix.of_apply, Matrix.smul_apply, RingHom.id_apply]
+    split_ifs <;> first | rfl | simp
 
 /-- `M_{k,U}`: the marginals after projecting on each coset, with the coset recorded. -/
 noncomputable def MkU {n : ℕ} (C U : Submodule (ZMod 2) (Wd n)) (k : ℕ) :
@@ -146,7 +148,7 @@ noncomputable def cRank {E F : Type} [AddCommGroup E] [Module ℂ E] [AddCommGro
     (M : E →ₗ[ℂ] F) : ℕ := Module.finrank ℂ (LinearMap.range M)
 
 /-- Real rank of the restriction of a linear map to the Hermitian operators. -/
-noncomputable def hRank {D F : Type} [Fintype D] [AddCommGroup F] [Module ℂ F]
+noncomputable def hRank {D F : Type} [AddCommGroup F] [Module ℂ F]
     (M : Matrix D D ℂ →ₗ[ℂ] F) : ℕ :=
   letI : Module ℝ F := Module.complexToReal F
   Module.finrank ℝ ((selfAdjoint.submodule ℝ (Matrix D D ℂ)).map (M.restrictScalars ℝ))
