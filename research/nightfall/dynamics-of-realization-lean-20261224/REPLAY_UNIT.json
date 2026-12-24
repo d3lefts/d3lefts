@@ -3,13 +3,17 @@
   "directory": "research/nightfall/dynamics-of-realization-lean-20261224",
   "modules": [
     "DRP61",
-    "DRP12"
+    "DRP12",
+    "CMP13"
   ],
   "declarations": [
     "Nightfall.Realization.proof_6_1",
     "Nightfall.Realization.proof_5_6",
     "Nightfall.Realization.proof_6_4",
     "Nightfall.Realization.proof_6_5",
-    "Nightfall.Realization.proof_8_8"
+    "Nightfall.Realization.proof_8_8",
+    "Nightfall.Realization.proof_12_2",
+    "Nightfall.Realization.proof_13_1",
+    "Nightfall.Realization.proof_13_2"
   ]
 }

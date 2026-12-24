@@ -187,7 +187,8 @@ theorem Model.rate_mul {t : ℝ} (ht : t ∈ Icc 0 M.T) {c d : 𝒞} (hcd : c �
   split_ifs with h
   · exact div_mul_cancel₀ _ h.ne'
   · have h0 : bornW M.R (M.ψ t) d = 0 := le_antisymm (not_lt.1 h) (bornW_nonneg _ _ _)
-    rw [(M.traffic t ht).2.2.2 c d (Or.inr h0), zero_mul]
+    have h4 : M.F c d t = 0 := (M.traffic t ht).2.2.2 c d (Or.inr h0)
+    rw [h4, zero_mul]
 
 theorem Model.born_forward : IsForward M.T M.q M.p := by
   intro c
