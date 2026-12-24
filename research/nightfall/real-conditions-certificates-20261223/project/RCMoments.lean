@@ -49,7 +49,7 @@ theorem codeQuot_inter_localSet (Φ : (σ → K) →ₗ[K] (ι → K)) (W : Subm
   · rintro rfl
     refine ⟨Submodule.zero_mem _, ?_⟩
     have h := (mem_localSet_iff Φ W r 0).mpr
-      (mem_editSet.mpr ⟨∅, by simpa using hr, Submodule.zero_mem _⟩)
+      (mem_editSet.mpr ⟨∅, by rw [Finset.card_empty]; omega, Submodule.zero_mem _⟩)
     rwa [map_zero] at h
 
 theorem moments_inter_eq_bot (Φ : (σ → K) →ₗ[K] (ι → K)) (W : Submodule K (σ → K)) {r : ℕ}
@@ -219,7 +219,7 @@ theorem localSet_smul {K V : Type} [Field K] [AddCommGroup V] [Module K V] {ι :
 
 theorem zero_mem_localSet {K V : Type} [Field K] [AddCommGroup V] [Module K V] {ι : Type}
     (v : ι → V) {r : ℕ} (hr : 1 ≤ r) : (0 : V) ∈ localSet K v r :=
-  Set.mem_iUnion.mpr ⟨⟨∅, by simpa using hr⟩, Submodule.zero_mem _⟩
+  Set.mem_iUnion.mpr ⟨⟨∅, by rw [Finset.card_empty]; omega⟩, Submodule.zero_mem _⟩
 
 /-- **Corollary 4.3(a).** At odd order every element of `O_r` is the common `r`-th moment of a
 probability law on `D` and one on `Z'_r`. -/

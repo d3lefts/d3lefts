@@ -416,7 +416,7 @@ theorem gap_syndrome (δ : Fin q → K) (a : Option (Pairs q) → K) :
 
 theorem gap_ne_zero {δ : Fin q → K} (hq : 1 ≤ q) (hδ : Generic δ) : δ ≠ 0 := by
   rintro rfl
-  exact hδ ∅ (by simpa using hq) (Submodule.zero_mem _)
+  exact hδ ∅ (by rw [Finset.card_empty]; omega) (Submodule.zero_mem _)
 
 theorem gapCode_injective {δ : Fin q → K} (hq : 1 ≤ q) (hδ : Generic δ) :
     Function.Injective (gapCode δ) := by

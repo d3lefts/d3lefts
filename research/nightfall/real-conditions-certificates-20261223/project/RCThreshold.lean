@@ -42,7 +42,7 @@ theorem mem_of_mem_editSet {Φ : (σ → K) →ₗ[K] (ι → K)} {W : Submodule
 
 theorem mem_editSet_of_mem {Φ : (σ → K) →ₗ[K] (ι → K)} {W : Submodule K (σ → K)} {r : ℕ}
     (hr : 1 ≤ r) {x : σ → K} (hx : x ∈ W) : Φ x ∈ editSet (wordSpace Φ W) r :=
-  mem_editSet.mpr ⟨∅, by simpa using hr, Submodule.mem_sup_left ⟨x, hx, rfl⟩⟩
+  mem_editSet.mpr ⟨∅, by rw [Finset.card_empty]; omega, Submodule.mem_sup_left ⟨x, hx, rfl⟩⟩
 
 theorem mem_editSet_of_weight {Φ : (σ → K) →ₗ[K] (ι → K)} {W : Submodule K (σ → K)} {r : ℕ}
     {x : σ → K} (hx : weight (Φ x) < r) : Φ x ∈ editSet (wordSpace Φ W) r := by
@@ -143,7 +143,7 @@ theorem certIdeal_ne_of_collision (Φ : (σ → K) →ₗ[K] (ι → K)) {W : Su
     exact (Recoverability.mem_vanishingIdeal _ _).mp hF _ hz
   have h2 := hle h1
   rw [RingHom.mem_ker, map_pow, eval_linForm] at h2
-  exact hne (pow_eq_zero_iff_of_pos (by omega) |>.mp h2)
+  exact hne ((pow_eq_zero_iff (by omega)).mp h2)
 
 end Restriction
 
@@ -157,7 +157,7 @@ noncomputable def dirDeriv {τ : Type} (w : τ → K) :
 theorem dirDeriv_X {τ : Type} (w : τ → K) (i : τ) : dirDeriv w (X i) = C (w i) :=
   mkDerivation_X K _ i
 
-theorem dirDeriv_eq (w : ι → K) : dirDeriv w = ∑ i, C (w i) • pderiv (R := K) i := by
+theorem dirDeriv_eq (w : ι → K) : dirDeriv w = ∑ i, (C (w i) : MvPolynomial ι K) • pderiv (R := K) i := by
   classical
   refine derivation_ext fun j => ?_
   rw [dirDeriv_X, Derivation.coe_sum, Finset.sum_apply]
@@ -192,7 +192,7 @@ theorem derivative_lineRestrict (z : ι → K) (i : ι) (F : MvPolynomial ι K) 
     · subst h
       simp [lineRestrict]
       ring
-    · simp [lineRestrict, h, pderiv_X, Pi.single_apply, Ne.symm h]
+    · simp [lineRestrict, h, pderiv_X, Pi.single_apply]
       ring
 
 variable [Infinite K]
