@@ -3,9 +3,10 @@
  "directory": "research/nightfall/real-conditions-certificates-20261223",
  "modules": [
   "RCGentle",
-  "RCProbe"
+  "RCTor",
+  "RCExtra"
  ],
  "declarations": [
-  "x"
+  "Nightfall.RealCond.gentle"
  ]
 }

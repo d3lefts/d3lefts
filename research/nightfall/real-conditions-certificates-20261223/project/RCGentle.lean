@@ -5,6 +5,8 @@ import Mathlib
 
 open Matrix ComplexOrder
 
+set_option linter.unusedSectionVars false
+
 namespace Nightfall.RealCond
 
 variable {n : Type} [Fintype n] [DecidableEq n]
@@ -39,7 +41,9 @@ theorem sum_eigenvalues_eq_zero {A : Matrix n n ℂ} (hA : A.IsHermitian) (h0 : 
     ∑ i, hA.eigenvalues i = 0 := by
   have h := hA.trace_eq_sum_eigenvalues
   rw [h0] at h
-  exact_mod_cast h.symm
+  refine Complex.ofReal_eq_zero.mp ?_
+  rw [Complex.ofReal_sum]
+  exact h.symm
 
 /-- Every effect separates two states by at most the trace distance. -/
 theorem trace_effect_le {A : Matrix n n ℂ} (hA : A.IsHermitian) (h0 : A.trace = 0)
@@ -113,6 +117,26 @@ theorem exists_projector {A : Matrix n n ℂ} (hA : A.IsHermitian) (h0 : A.trace
       ring
     · rw [abs_of_nonpos (not_lt.mp h), Complex.zero_re]
       ring
+
+theorem exists_gram {A : Matrix n n ℂ} (hA : A.PosSemidef) : ∃ B : Matrix n n ℂ, A = Bᴴ * B := by
+  obtain ⟨U, _, _, hU⟩ := exists_eig hA.isHermitian
+  let q : n → ℂ := fun i => ((√(hA.isHermitian.eigenvalues i) : ℝ) : ℂ)
+  have hq : (diagonal q)ᴴ = diagonal q := by
+    rw [Matrix.diagonal_conjTranspose]
+    congr 1
+    funext i
+    exact Complex.conj_ofReal _
+  have hqq : diagonal q * diagonal q =
+      diagonal (fun i => (hA.isHermitian.eigenvalues i : ℂ)) := by
+    rw [Matrix.diagonal_mul_diagonal]
+    congr 1
+    funext i
+    show ((√(hA.isHermitian.eigenvalues i) : ℝ) : ℂ) * ((√(hA.isHermitian.eigenvalues i) : ℝ) : ℂ)
+      = _
+    rw [← Complex.ofReal_mul, Real.mul_self_sqrt (hA.eigenvalues_nonneg i)]
+  refine ⟨diagonal q * Uᴴ, hU.trans ?_⟩
+  rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose, hq, ← hqq]
+  simp only [Matrix.mul_assoc]
 
 theorem projector_psd {E : Matrix n n ℂ} (h1 : Eᴴ = E) (h2 : E * E = E) : E.PosSemidef := by
   have h := Matrix.posSemidef_conjTranspose_mul_self E
@@ -194,8 +218,7 @@ theorem gentle_scalar {a c t : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1) (hc : 0 ≤ c
 theorem traceDist_eq {A B : Matrix n n ℂ} (h : (A - B).IsHermitian) :
     traceDist A B = (∑ i, |h.eigenvalues i|) / 2 := by
   unfold traceDist
-  rw [dif_pos h]
-  congr!
+  rw [dite_eq_left h]
 
 section Main
 
@@ -237,7 +260,8 @@ theorem gentle (hPh : Pᴴ = P) (hP : P * P = P) (hS : IsDensity S) (ht : 0 < (P
   obtain ⟨E, hEh, hEE, hE⟩ := exists_projector hherm h0
   rw [← hE]
   obtain ⟨hFh, hFF⟩ := projector_compl hEh hEE
-  obtain ⟨B, hB⟩ : ∃ B : Matrix n n ℂ, S = Bᴴ * B := Matrix.posSemidef_iff_eq_conjTranspose_mul_self.mp hpsd
+  obtain ⟨B, hB⟩ : ∃ B : Matrix n n ℂ, S = Bᴴ * B :=
+    exists_gram hpsd
   -- the vectors `G Bᴴ` and `G P Bᴴ` for a projector `G`
   have g1 : ∀ G : Matrix n n ℂ, Gᴴ = G → G * G = G →
       ((G * Bᴴ)ᴴ * (G * Bᴴ)).trace = (G * S).trace := by
