@@ -54,9 +54,8 @@ theorem ac_integral {g g' : ℝ → ℝ} {T : ℝ} (hT : 0 ≤ T)
     exact e 0 T le_rfl hT le_rfl
   · intro s t hs hst ht
     rw [← intervalIntegral.integral_congr_ae (e s t hs hst ht)]
-    refine (hg.mono ?_ ?_).integral_deriv_eq_sub
-    · rw [uIcc_of_le hT]; exact ⟨hs, hst.trans ht⟩
-    · rw [uIcc_of_le hT]; exact ⟨hs.trans hst, ht⟩
+    refine (hg.mono ?_).integral_deriv_eq_sub
+    rw [uIcc_of_le hT, uIcc_of_le hst]; exact Icc_subset_Icc hs ht
 
 /-- An indefinite integral is absolutely continuous with the integrand as a.e. derivative. -/
 theorem ac_of_integral {g g' : ℝ → ℝ} {T : ℝ} (hT : 0 ≤ T)
@@ -79,14 +78,14 @@ theorem ac_of_integral {g g' : ℝ → ℝ} {T : ℝ} (hT : 0 ≤ T)
 
 /-- One-sided derivatives at every time when the integrand is continuous on the closed
 interval. -/
-theorem hasDerivWithin_of_integral {g g' : ℝ → ℝ} {T : ℝ} (hT : 0 ≤ T)
-    (hc : ContinuousOn g' (Icc 0 T)) (h : ∀ t ∈ Icc 0 T, g t = g 0 + ∫ r in (0:ℝ)..t, g' r)
-    {t : ℝ} (ht : t ∈ Icc 0 T) : HasDerivWithinAt g (g' t) (Icc 0 T) t := by
-  let G : ℝ → ℝ := IccExtend hT ((Icc 0 T).restrict g')
+theorem hasDerivWithin_of_integral {g g' : ℝ → ℝ} {a T : ℝ} (hT : a ≤ T)
+    (hc : ContinuousOn g' (Icc a T)) (h : ∀ t ∈ Icc a T, g t = g a + ∫ r in a..t, g' r)
+    {t : ℝ} (ht : t ∈ Icc a T) : HasDerivWithinAt g (g' t) (Icc a T) t := by
+  let G : ℝ → ℝ := IccExtend hT ((Icc a T).restrict g')
   have hG : Continuous G := (continuousOn_iff_continuous_restrict.1 hc).Icc_extend'
-  have hGe : ∀ x ∈ Icc 0 T, G x = g' x := fun x hx => IccExtend_of_mem hT _ hx
-  have h1 : HasDerivAt (fun x => g 0 + ∫ r in (0:ℝ)..x, G r) (G t) t :=
-    ((hG.integral_hasStrictDerivAt 0 t).hasDerivAt).const_add (g 0)
+  have hGe : ∀ x ∈ Icc a T, G x = g' x := fun x hx => IccExtend_of_mem hT _ hx
+  have h1 : HasDerivAt (fun x => g a + ∫ r in a..x, G r) (G t) t :=
+    ((hG.integral_hasStrictDerivAt a t).hasDerivAt).const_add (g a)
   rw [hGe t ht] at h1
   refine h1.hasDerivWithinAt.congr_of_mem ?_ ht
   intro x hx

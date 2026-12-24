@@ -294,15 +294,13 @@ theorem JumpProcess.proportional_future (h : JumpProcess T q μ X) (hT : 0 ≤ T
       MeasurableSet[past X t] A' → ∀ l : ℝ, (∀ c, pm μ X A c t = l * pm μ X A' c t) →
       μ.real (A ∩ {ω | ∀ r ∈ I, X r ω ∈ B r}) = l * μ.real (A' ∩ {ω | ∀ r ∈ I, X r ω ∈ B r}) := by
   classical
-  induction I using Finset.induction_on_min with
-  | h0 =>
-    intro t _ _ A A' hA hA' l hl
+  refine Finset.induction_on_min I ?_ ?_
+  · intro t _ _ A A' hA hA' l hl
     have e : {ω | ∀ r ∈ (∅ : Finset ℝ), X r ω ∈ B r} = univ := by ext; simp
     rw [e, inter_univ, inter_univ, ← h.sum_pm_univ (h.past_le t _ hA) t,
       ← h.sum_pm_univ (h.past_le t _ hA') t, Finset.mul_sum]
     exact Finset.sum_congr rfl fun c _ => hl c
-  | step a s has ih =>
-    intro t ht hI A A' hA hA' l hl
+  · intro a s has ih t ht hI A A' hA hA' l hl
     have ha : a ∈ Icc t T := hI a (Finset.mem_insert_self _ _)
     have ha0 : a ∈ Icc 0 T := ⟨ht.1.trans ha.1, ha.2⟩
     have hp := h.proportional hT hu ht hA hA' l hl a ha

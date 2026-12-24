@@ -86,9 +86,12 @@ theorem kraus_id_scalar [Nonempty l] (L : ι → Matrix l l ℂ)
       have e1 : v s * star (v t) = ((Fintype.card l : ℝ) : ℂ)⁻¹ := by
         simp only [hv, Complex.star_def, Complex.conj_ofReal, hq]
       rw [e1] at h2
-      rw [← h2, Finset.sum_mul]
+      refine Eq.trans ?_ h2
+      rw [Finset.sum_mul]
       refine Finset.sum_congr rfl fun i _ => ?_
-      rw [star_mul', Complex.star_def, Complex.star_def, Complex.conj_ofReal, h2, ← hq]
+      have e2 : star (((√(Fintype.card l : ℝ))⁻¹ : ℝ) : ℂ) = (((√(Fintype.card l : ℝ))⁻¹ : ℝ) : ℂ) :=
+        Complex.conj_ofReal _
+      rw [star_mul', e2, ← hq]
       ring
     exact mul_right_cancel₀ (inv_ne_zero hNc) (h4.trans (one_mul _).symm)
   obtain ⟨s₀⟩ := ‹Nonempty l›
@@ -233,7 +236,7 @@ theorem knill_laflamme [Nonempty l] (N : κ → Matrix p l ℂ) (hN : Complete N
       · rw [Matrix.mul_assoc, hRh]
         simp only [R, Matrix.smul_mul, hFF, if_true, Matrix.mul_smul, Matrix.mul_one, smul_smul]
         rw [← hgg]
-        have : (g j)⁻¹ * ((g j)⁻¹ * (g j * g j)) = 1 := by field_simp
+        have : (g j)⁻¹ * (g j * g j) * (g j)⁻¹ = 1 := by field_simp
         rw [this, one_smul]
       · intro k _ hk
         rw [Matrix.mul_assoc]
@@ -244,19 +247,21 @@ theorem knill_laflamme [Nonempty l] (N : κ → Matrix p l ℂ) (hN : Complete N
             rw [← Matrix.mul_sum]
         _ = ∑ k, (R k)ᴴ * R k := by
             refine Finset.sum_congr rfl fun k _ => ?_
-            rw [← Matrix.mul_assoc, hRh, Matrix.mul_smul, hPF]
+            rw [hRh, Matrix.smul_mul, Matrix.mul_smul, ← Matrix.mul_assoc, hPF]
     have hPN : ∀ a, (1 - P) * N a = 0 := by
       intro a
       rw [Matrix.sub_mul, Matrix.one_mul, hNF, Matrix.mul_sum]
       simp only [Matrix.mul_smul, hPF, sub_self]
-    let T : p → Matrix l p ℂ := fun s => Matrix.single s₀ s 1 * (1 - P)
+    let T : p → Matrix l p ℂ := fun s => Matrix.single s₀ s (1 : ℂ) * (1 - P)
     have hT : ∑ s, (T s)ᴴ * T s = 1 - P := by
-      have e : ∀ s, (T s)ᴴ * T s = (1 - P) * Matrix.single s s 1 * (1 - P) := by
+      have e : ∀ s, (T s)ᴴ * T s = (1 - P) * Matrix.single s s (1 : ℂ) * (1 - P) := by
         intro s
         simp only [T, Matrix.conjTranspose_mul, Matrix.conjTranspose_single, star_one,
           Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hPh]
-        rw [Matrix.mul_assoc, ← Matrix.mul_assoc (Matrix.single s s₀ 1),
-          Matrix.single_mul_single_same, mul_one, Matrix.mul_assoc]
+        have key : Matrix.single s s₀ (1 : ℂ) * Matrix.single s₀ s (1 : ℂ) = Matrix.single s s 1 := by
+          rw [Matrix.single_mul_single_same, mul_one]
+        rw [← key]
+        simp only [Matrix.mul_assoc]
       simp only [e]
       rw [← Matrix.sum_mul, ← Matrix.mul_sum]
       have h1' : ∑ s : p, Matrix.single s s (1 : ℂ) = 1 := by

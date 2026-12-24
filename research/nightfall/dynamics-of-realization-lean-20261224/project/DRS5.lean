@@ -101,7 +101,7 @@ structure JumpProcess [MeasurableSpace Ω] (T : ℝ) (q : 𝒞 → 𝒞 → ℝ 
     (fun z : ℝ × Ω => q c d z.1 * if X z.1 z.2 = d then 1 else 0)
     ((volume.restrict (Ioc 0 T)).prod μ)
   mart : ∀ (f : 𝒞 → ℝ) (s t : ℝ), 0 ≤ s → s ≤ t → t ≤ T → ∀ A, MeasurableSet[past X s] A →
-    ∫ ω in A, (f (X t ω) - f (X s ω)) ∂μ = ∫ ω in A, ∫ r in s..t, gen q r f (X r ω) ∂μ
+    ∫ ω in A, (f (X t ω) - f (X s ω)) ∂μ = ∫ ω in A, (∫ r in s..t, gen q r f (X r ω)) ∂μ
 
 end Process
 
