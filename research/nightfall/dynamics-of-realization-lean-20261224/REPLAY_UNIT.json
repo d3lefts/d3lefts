@@ -2,16 +2,12 @@
   "id": "dynamics-of-realization-lean",
   "directory": "research/nightfall/dynamics-of-realization-lean-20261224",
   "modules": [
-    "DRP94",
-    "DRP104",
     "DRP5",
-    "DRS6"
+    "DRP6"
   ],
   "declarations": [
-    "Nightfall.Realization.proof_9_4",
-    "Nightfall.Realization.proof_9_6",
-    "Nightfall.Realization.proof_9_5",
-    "Nightfall.Realization.proof_10_4",
-    "Nightfall.Realization.proof_5_5"
+    "Nightfall.Realization.proof_5_5",
+    "Nightfall.Realization.proof_6_2",
+    "Nightfall.Realization.proof_6_3"
   ]
 }

@@ -3,7 +3,7 @@ import DRS5
 /-! # Section 6: stable records and leakage bounds (definitions and statements) -/
 
 open MeasureTheory Set Filter
-open scoped Matrix Kronecker
+open scoped Matrix Kronecker ComplexOrder
 
 namespace Nightfall.Realization
 
@@ -47,7 +47,9 @@ noncomputable def recP (Q : ∀ j, E → Matrix (A j) (A j) ℂ) (e : Fin n → 
 pointer, trace out the register. -/
 noncomputable def instr {j : Fin n} (z : A j) (U : Matrix (S × A j) (S × A j) ℂ)
     (Q : Matrix (A j) (A j) ℂ) (σ : Matrix S S ℂ) : Matrix S S ℂ :=
-  fun s s' => ∑ x, (onReg Q * U * (σ ⊗ₖ Matrix.single z z 1) * Uᴴ * onReg Q) (s, x) (s', x)
+  fun s s' => ∑ x, ((onReg Q : Matrix (S × A j) (S × A j) ℂ) * U *
+    (σ ⊗ₖ Matrix.single z z (1 : ℂ) : Matrix (S × A j) (S × A j) ℂ) * Uᴴ *
+      (onReg Q : Matrix (S × A j) (S × A j) ℂ)) (s, x) (s', x)
 
 /-- The chronological composition of the stages `k, …, k + m - 1` along the word `e`. -/
 noncomputable def compose (z : ∀ j, A j)
@@ -87,10 +89,10 @@ structure StableProtocol [MeasurableSpace Ω] where
   stage_μ : ∀ j, (stage j).μ = μ
   /-- the record word carried by a configuration label of stage `j`: only entries `≤ j` matter -/
   lab : ∀ j, 𝒞 j → Fin n → E
-  commute : ∀ j e t v, (stage j).Ham t (recP Q e j v) = recP Q e j ((stage j).Ham t v)
-  acts : ∀ j e, recP Q e j ((stage j).ψ (stage j).T) =
+  commute : ∀ (j : Fin n) e t v, (stage j).Ham t (recP Q e j v) = recP Q e j ((stage j).Ham t v)
+  acts : ∀ (j : Fin n) e, recP Q e j ((stage j).ψ (stage j).T) =
     ext j (U j e) (recP Q e j ((stage j).ψ 0))
-  refines : ∀ j c v, recP Q (lab j c) (j + 1) ((stage j).R.P c v) = (stage j).R.P c v
+  refines : ∀ (j : Fin n) c v, recP Q (lab j c) (j + 1) ((stage j).R.P c v) = (stage j).R.P c v
   start : ∀ h : 0 < n, (stage ⟨0, h⟩).ψ 0 = WithLp.toLp 2 fun i =>
     if i.2.2 = z then Ψ (i.1, i.2.1) else 0
   next : ∀ j (h : j + 1 < n), (stage ⟨j + 1, h⟩).ψ 0 =
@@ -98,6 +100,8 @@ structure StableProtocol [MeasurableSpace Ω] where
   handover : ∀ j (h : j + 1 < n), ∀ᵐ ω ∂μ, ∀ i : Fin n, i.1 ≤ j →
     lab ⟨j + 1, h⟩ ((stage ⟨j + 1, h⟩).X 0 ω) i =
       lab ⟨j, by omega⟩ ((stage ⟨j, by omega⟩).X (stage ⟨j, by omega⟩).T ω) i
+
+attribute [instance] StableProtocol.fin StableProtocol.dec
 
 variable [MeasurableSpace Ω]
 

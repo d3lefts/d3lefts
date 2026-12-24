@@ -87,7 +87,7 @@ theorem gen_ind (q : 𝒞 → 𝒞 → ℝ → ℝ) (r : ℝ) (c x : 𝒞) :
     refine Finset.sum_congr rfl fun d hd => ?_
     show q d x r * ((if d = x then 1 else 0) - if x = x then 1 else 0) = _
     have hd' : d ≠ x := Finset.ne_of_mem_erase hd
-    rw [if_neg hd', if_neg hd'.symm, if_pos rfl, if_pos rfl]; ring
+    rw [if_neg hd', if_neg hd'.symm, if_pos rfl]; ring
   · rw [Finset.sum_eq_single c, Finset.sum_eq_single x]
     · simp [h]
     · intro d _ hd; simp [Ne.symm hd, h]
@@ -116,8 +116,8 @@ theorem JumpProcess.slice (h : JumpProcess T q μ X) {A : Set Ω} (hA : Measurab
   refine (int_fsum _ fun d _ => ((hi d).const_mul (q c d r)).sub
     ((hi c).const_mul (q d c r))).2.trans ?_
   refine Finset.sum_congr rfl fun d _ => ?_
-  rw [integral_sub ((hi d).const_mul _) ((hi c).const_mul _), integral_const_mul,
-    integral_const_mul, hv, hv]
+  refine (integral_sub ((hi d).const_mul (q c d r)) ((hi c).const_mul (q d c r))).trans ?_
+  rw [integral_const_mul, integral_const_mul, hv, hv]
 
 /-- **Master identity.** On an event of the realized past at `s`, the weights satisfy the forward
 equation from time `s` on. -/
