@@ -137,8 +137,10 @@ theorem symPow_eq_moments {r : ℕ} (hr : (r.factorial : K) ≠ 0) (L : Submodul
     | smul_tprod c y =>
       rw [map_smul, map_smul, PiTensorProduct.map_tprod, symSum_tprod]
       refine Submodule.smul_mem _ _ (Submodule.sum_mem _ fun S _ => ?_)
-      refine zsmul_mem (Submodule.subset_span ⟨_, ?_, rfl⟩) _
-      exact Submodule.sum_mem _ fun i _ => (y i).2
+      have hp : tpow K r (∑ i ∈ S, L.subtype (y i)) ∈ moments r (L : Set V) :=
+        Submodule.subset_span ⟨∑ i ∈ S, L.subtype (y i),
+          Submodule.sum_mem _ fun i _ => (y i).2, rfl⟩
+      exact zsmul_mem hp _
     | add a b ha hb =>
       rw [map_add, map_add]
       exact Submodule.add_mem _ ha hb
