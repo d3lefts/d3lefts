@@ -110,8 +110,7 @@ theorem cyc_inflow (b : ℝ) (ν : Fin 3 → ℝ → ℝ) (t : ℝ) :
     rw [Finset.sum_ite, Finset.sum_const_zero, zero_add]
     refine Finset.sum_congr ?_ fun _ _ => rfl
     ext d; simp
-  refine ⟨?_, ?_, ?_⟩ <;> rw [h, Fin.sum_univ_three] <;> simp [cycRate]
-  · ring
+  refine ⟨?_, ?_, ?_⟩ <;> rw [h, Fin.sum_univ_three] <;> simp [cycRate] <;> ring
 
 theorem cyc_not_markov {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
     {T b : ℝ} {X : ℝ → Ω → Fin 3} (hT : 0 < T) (hb : 0 < b) (h : JumpProcess T (cycRate b) μ X)
@@ -231,7 +230,8 @@ theorem proof_5_5 : claim_5_5 := by
       ∑ d ∈ Finset.univ.filter fun d => π d = a, M.μ.real (E ∩ {ω | M.X t ω = d}) := by
     intro E hE
     have := M.jump.sum_pm hE t {d | π d = a}
-    simpa only [mem_setOf_eq] using this
+    refine this.trans (Finset.sum_congr ?_ fun _ _ => rfl)
+    ext d; simp
   have hb : ∀ d, M.μ.real {ω | M.X t ω = d} = bornW M.R (M.ψ t) d := M.born ht
   have hA : M.μ.real {ω | π (M.X t ω) = a} = qA := by
     have := hset univ MeasurableSet.univ
