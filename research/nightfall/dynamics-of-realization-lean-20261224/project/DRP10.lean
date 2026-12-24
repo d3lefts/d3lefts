@@ -313,7 +313,7 @@ theorem ortho_dist {v w : n → ℂ} (h : OrthoPair v w) :
   obtain ⟨h1, h2, h3⟩ := h
   have h4 : star w ⬝ᵥ v = 0 := by
     have := congrArg star h3
-    rwa [star_zero, Matrix.star_dotProduct, star_star, dotProduct_comm] at this
+    rwa [star_zero, Matrix.star_dotProduct, star_star] at this
   unfold tDist
   rw [ketbra_diff]
   let S : Matrix n n ℂ := Matrix.vecMulVec v (star w) + Matrix.vecMulVec w (star v)
@@ -327,10 +327,8 @@ theorem ortho_dist {v w : n → ℂ} (h : OrthoPair v w) :
     set β := star w ⬝ᵥ x with hβ
     have hα' : star x ⬝ᵥ v = star α := by
       rw [hα, Matrix.star_dotProduct, dotProduct_comm]
-      simp [dotProduct_comm]
     have hβ' : star x ⬝ᵥ w = star β := by
       rw [hβ, Matrix.star_dotProduct, dotProduct_comm]
-      simp [dotProduct_comm]
     have e1 : ((nrm (S *ᵥ x) ^ 2 : ℝ) : ℂ) = star β * β + star α * α := by
       rw [← dot_self, hS]
       simp only [star_add, star_smul, add_dotProduct, dotProduct_add, smul_dotProduct,
@@ -370,7 +368,7 @@ theorem proof_10_3 : claim_10_3 := by
     (krausMap R (flagOut K (ketbra (phaseKet 1 v w)))) (ketbra (phaseKet (-1) v w))
   have h4 := tDist_triangle (krausMap R (flagOut K (ketbra (phaseKet 1 v w))))
     (krausMap R (flagOut K (ketbra (phaseKet (-1) v w)))) (ketbra (phaseKet (-1) v w))
-  rw [tDist_symm (ketbra (phaseKet 1 v w))] at h3
+  rw [tDist_symm (ketbra (phaseKet 1 v w)) (krausMap R _)] at h3
   have h5 := le_max_left
     (tDist (krausMap R (flagOut K (ketbra (phaseKet 1 v w)))) (ketbra (phaseKet 1 v w)))
     (tDist (krausMap R (flagOut K (ketbra (phaseKet (-1) v w)))) (ketbra (phaseKet (-1) v w)))
@@ -390,7 +388,7 @@ theorem proof_10_5 : claim_10_5 := by
     intro k a
     simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.kroneckerMap_apply,
       Fintype.sum_prod_type, Matrix.one_apply, X, Matrix.of_apply]
-    simp
+    simp [apply_ite (starRingEnd ℂ), Finset.sum_ite_eq]
   have h2 : trA (krausMap (fun a => K a ⊗ₖ (1 : Matrix B B ℂ)) ρ) b b' =
       ((1 : Matrix A' A' ℂ) * krausMap K X).trace := by
     rw [Matrix.one_mul]

@@ -90,7 +90,8 @@ theorem codeMarg_pinch (X : Matrix C C ℂ) (γ : Cosets C U) (S : Finset (Fin n
         (Submodule.Quotient.mk (cw hUC (γ, v)) : Cosets C U) = γ from
           ⟨cw_mk hUC (γ, u), cw_mk hUC (γ, v)⟩)]
       have c1 : ∀ (w : U) (i : Fin n), (cw hUC (γ, w)).1 i = γ.out.1 i + w.1 i := fun _ _ => rfl
-      simp only [c1, ez, ec, piece, Matrix.of_apply]
+      simp only [c1, ec, piece, Matrix.of_apply]
+      simp only [ez]
     · intro y hy
       rw [if_neg (show ¬ ((Submodule.Quotient.mk (cw hUC (γ, u)) : Cosets C U) = γ ∧
         (Submodule.Quotient.mk y : Cosets C U) = γ) from fun h => hy h.2), ite_self]
@@ -387,6 +388,7 @@ theorem nChar_zero (V : Submodule (ZMod 2) (Wd n)) :
 
 theorem fsum_zero (V W : Submodule (ZMod 2) (Wd n)) :
     ∑ᶠ b ∈ (V : Set (Wd n)), nChar W 0 b = 1 := by
+  classical
   rw [finsum_eq_single _ 0 fun b hb => by rw [(nChar_zero W).2 b hb]; exact finsum_zero,
     finsum_eq_if, if_pos (show (0 : Wd n) ∈ (V : Set (Wd n)) from V.zero_mem), (nChar_zero W).1]
 

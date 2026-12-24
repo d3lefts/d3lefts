@@ -2,6 +2,7 @@
   "id": "dynamics-of-realization-lean",
   "directory": "research/nightfall/dynamics-of-realization-lean-20261224",
   "modules": [
+    "DRProbe",
     "DRP3",
     "DRP4",
     "DRP7",
@@ -9,7 +10,9 @@
     "DRP9",
     "DRP94",
     "DRP10",
-    "DRP104"
+    "DRP104",
+    "DRAC",
+    "DRProc"
   ],
   "declarations": [
     "Nightfall.Realization.proof_3_1",
