@@ -1,12 +1,52 @@
 {
- "id": "real-conditions-r4",
- "directory": "research/nightfall/real-conditions-certificates-20261223",
- "modules": [
-  "RCGentle",
-  "RCTor",
-  "RCExtra"
- ],
- "declarations": [
-  "Nightfall.RealCond.gentle"
- ]
+  "id": "real-conditions-certificates-r4",
+  "directory": "research/nightfall/real-conditions-certificates-20261223",
+  "modules": [
+    "RCR4Main"
+  ],
+  "declarations": [
+    "Nightfall.RealCond.gentleSeparation",
+    "Nightfall.RealCond.defectTor",
+    "Nightfall.RealCond.pointMass",
+    "Nightfall.RealCond.obstructionDimension"
+  ],
+  "statement_module": "RCR4Statements",
+  "statement_sha256": "ab792cdde0a790b775669e80d216164ce4905f576ebb286496479acdf013d905",
+  "statement_types": {
+    "Nightfall.RealCond.gentleSeparation": "Nightfall.RealCond.claimGentle",
+    "Nightfall.RealCond.defectTor": "Nightfall.RealCond.claimTor",
+    "Nightfall.RealCond.pointMass": "Nightfall.RealCond.claimPointMass",
+    "Nightfall.RealCond.obstructionDimension": "Nightfall.RealCond.claimObstructionDimension"
+  },
+  "statement_sources": {
+    "RCR4Statements": "ab792cdde0a790b775669e80d216164ce4905f576ebb286496479acdf013d905",
+    "RCModels": "6de14a5c7b920b76268f189b61bba9480620b5cc31d6dab3406aa8e578f10e21",
+    "RCDefs": "fd99d073598bc73444e8a8827278bbd15364d131629d538eca42ce1005521e16",
+    "Nightfall.RCPP.LinearPowers": "cdb226dd9ea69bca5f4fe0684950097875ec34f6c6e0b89eff367338876100f5",
+    "Nightfall.RCPP.TopDegree": "78e8fa2f40f1a2f660ab4e73f83379c6771378dc31ce8242a395c3ec57fe9469",
+    "Nightfall.RCPP.HomogeneousObstruction": "6676743f4dfe20072101d71d1db60074bb86cc294f317bfd9cb0ca190a994684",
+    "RCCompat": "c2e52bca8fab6f2c74405bff6ecc0f2baedbc3be29d576c477499a8647cb35b6",
+    "Nightfall.RCPP.InitialFormsDim": "e0c854fb43ff2bce7e7a73b5edecc7fd16a95a10d6d2992e785ccba76a6480cc",
+    "Nightfall.RCPP.InitialForms": "b35926c95176cdd6ff5266363a318f531ec977f704afbc343f9ee5c61b91c8b8",
+    "Nightfall.DiffPow": "694603a30cc6ab9944809a06a676fa29dde33c0b886a74157ff60a40c6180558",
+    "Nightfall.CompSat": "da3234c5df2bae9a11053027e3e80cbbc864a268a3279c41ec9d5ddaefd5e9d8",
+    "Nightfall.Composition": "77dc5c45ade4b9c2f617a83680547c5ef6429cae9574f291ae2d8c058431fc8b",
+    "Nightfall.Ideals": "0d82f62c030a0f231ab59bb9b20201d5b746ad3e52c1b6e26ef91ee5c2923d62",
+    "Nightfall.AlgebraicLift": "49f4fce0ad7652e0ccf7a667eea2a512475b5c8543ee255127619246d7a36280",
+    "Nightfall.Evaluation": "940807eefac48b2bb95c5e2cbd8bec2f5e69c7aef516c4181d06f1f6498d8da8",
+    "Nightfall.EditLift": "fe075f6f8ea14314c63f454b71aa52ace5818f9c7f59602e514eeb75ff41dcb3",
+    "Nightfall.Multiplicity": "60dabca12c543bb39297746673560d36ce4c1c5570b11c8826679257e54fc0cd",
+    "Nightfall.Deficit": "e1a7054c01cf4f1891d78d5c6cdf107e1b13d573f32de88eaa5abda113d4748c",
+    "Nightfall.Neighborhood": "a0ac69ebfed994286787cd26bd8c3d62508ee94d649efec6e348fd86d36d739d",
+    "Nightfall.Graded": "68394764b59860fb7490ebb8d2c88112f72e646e0e3a6a59dd146336351fc066",
+    "Nightfall.GradedAbstract": "2d80945a9e4f61c7e0b3289fe73f0f35bc1964b55568c744b04117b32cae867e",
+    "Nightfall.RCPP.InvariantCertificates": "9cb32f0e2a7f682fd8b392a393af40f80a3b3815805147ad1ec86739eaf55cb6",
+    "Nightfall.RCPP.Collision": "d83255ccd01f9bf7555242deaf45ee19e9eb515719f39d91f47f45db82ce28a6",
+    "Nightfall.BlockPacking": "d19189283265678cc73d712a5aaf9931781f1ea390f8d454c5e6c3bb303b4f79",
+    "Nightfall.Transverse": "21657ed31b588bf67a32d9319b69cba594cbd988216fcd36f07d5ad07a4dae62",
+    "Nightfall.Saturation": "4cf2862d3f4ddf6d4fd28fb1e24e31249681569e06a9d709366a123b4af3bfd7",
+    "RCGentleDefs": "a82510ef28b8679bc673891899f8db2c226726ed6ecbdc8a0a0f19cb37f16a23",
+    "RCTorDefs": "f5a33aad3824dcb28c228c2339071d4574a2f3eed7aa8a097a5ec148c71cc4d2",
+    "Nightfall.RCPP.Realization": "d85ca097d53797941c88d8bf1095017f4caeb1488d33a5e4bbad34e5c3d09d32"
+  }
 }

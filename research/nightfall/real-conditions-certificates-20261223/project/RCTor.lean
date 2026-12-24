@@ -54,6 +54,23 @@ theorem ker_congr {A B A' B' : Type} [AddCommGroup A] [Module R A] [AddCommGroup
     apply e₂.injective
     rw [h, e₁.apply_symm_apply, hy, map_zero]
 
+theorem quotient_equiv_ker {A B C : Type} [AddCommGroup A] [Module R A] [AddCommGroup B]
+    [Module R B] [AddCommGroup C] [Module R C] (θ : A →ₗ[R] B) (G : B →ₗ[R] C)
+    {K L : Submodule R A} (hs : ∀ t, ∃ a, θ a = t) (hK : ∀ a, θ a = 0 ↔ a ∈ K)
+    (hL : ∀ a, G (θ a) = 0 ↔ a ∈ L) :
+    Nonempty ((↥L ⧸ K.submoduleOf L) ≃ₗ[R] LinearMap.ker G) := by
+  let φ : L →ₗ[R] LinearMap.ker G :=
+    LinearMap.codRestrict _ (θ.comp L.subtype) fun a => (hL a.1).mpr a.2
+  have hsurj : Function.Surjective φ := by
+    rintro ⟨t, ht⟩
+    obtain ⟨a, rfl⟩ := hs t
+    exact ⟨⟨a, (hL a).mp ht⟩, rfl⟩
+  have hker : K.submoduleOf L = LinearMap.ker φ := by
+    ext a
+    rw [LinearMap.mem_ker, ← Subtype.coe_inj]
+    exact (hK a.1).symm
+  exact ⟨(Submodule.quotEquivOfEq _ _ hker).trans (φ.quotKerEquivOfSurjective hsurj)⟩
+
 end Linear
 
 section LongExact
@@ -103,6 +120,7 @@ theorem homologyZeroIso_naturality {X Y : ModuleCat.{0} R} (f : X ⟶ Y) {N : Mo
       ← Category.assoc, ProjectiveResolution.pOpcycles_comp_fromLeftDerivedZero']
     exact (((MonoidalCategory.tensoringLeft (ModuleCat.{0} R)).map f).naturality (P.π.f 0)).symm
   show _ ≫ (_ ≫ _) = (_ ≫ _) ≫ _
+  simp only [asIso_hom]
   rw [← Category.assoc, HomologicalComplex.homologyι_naturality, Category.assoc, Category.assoc]
   exact congrArg _ h
 
@@ -187,9 +205,9 @@ theorem mk_tmul_one_eq_zero_iff (H K : Ideal R) (r : R) :
 
 theorem exists_mk_tmul_one (H K : Ideal R) (t : (R ⧸ K) ⊗[R] (R ⧸ H)) :
     ∃ r : R, (Ideal.Quotient.mk K r) ⊗ₜ[R] (1 : R ⧸ H) = t := by
-  induction t with
-  | zero => exact ⟨0, by rw [map_zero, TensorProduct.zero_tmul]⟩
-  | tmul x y =>
+  refine TensorProduct.induction_on t ?_ ?_ ?_
+  · exact ⟨0, by rw [map_zero, TensorProduct.zero_tmul]⟩
+  · intro x y
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
     obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective y
     refine ⟨b * a, ?_⟩
@@ -200,9 +218,7 @@ theorem exists_mk_tmul_one (H K : Ideal R) (t : (R ⧸ K) ⊗[R] (R ⧸ H)) :
       rw [Algebra.smul_def, mul_one]
       rfl
     rw [h1, TensorProduct.smul_tmul, h2]
-  | add x y hx hy =>
-    obtain ⟨a, rfl⟩ := hx
-    obtain ⟨b, rfl⟩ := hy
+  · rintro x y ⟨a, rfl⟩ ⟨b, rfl⟩
     exact ⟨a + b, by rw [map_add, TensorProduct.add_tmul]⟩
 
 /-- `R/(I ∩ J) → R/I ⊕ R/J`. -/
@@ -285,23 +301,9 @@ theorem diag_tmul_eq_zero_iff (H I J : Ideal R) (r : R) :
 theorem defect_equiv_ker (H I J : Ideal R) :
     Nonempty ((↥((I ⊔ H) ⊓ (J ⊔ H)) ⧸ ((I ⊓ J) ⊔ H).submoduleOf ((I ⊔ H) ⊓ (J ⊔ H))) ≃ₗ[R]
       LinearMap.ker (LinearMap.rTensor (R ⧸ H) (idealDiag I J))) := by
-  let θ : R →ₗ[R] (R ⧸ (I ⊓ J)) ⊗[R] (R ⧸ H) :=
-    ((TensorProduct.mk R (R ⧸ (I ⊓ J)) (R ⧸ H)).flip 1).comp
-      (Ideal.Quotient.mkₐ R (I ⊓ J)).toLinearMap
-  have hθ : ∀ r, θ r = (Ideal.Quotient.mk (I ⊓ J) r) ⊗ₜ[R] (1 : R ⧸ H) := fun _ => rfl
-  let L : Submodule R R := (I ⊔ H) ⊓ (J ⊔ H)
-  let φ : L →ₗ[R] LinearMap.ker (LinearMap.rTensor (R ⧸ H) (idealDiag I J)) :=
-    LinearMap.codRestrict _ (θ.comp L.subtype) fun r =>
-      (diag_tmul_eq_zero_iff H I J r.1).mpr r.2
-  have hsurj : Function.Surjective φ := by
-    rintro ⟨t, ht⟩
-    obtain ⟨r, rfl⟩ := exists_mk_tmul_one H (I ⊓ J) t
-    exact ⟨⟨r, (diag_tmul_eq_zero_iff H I J r).mp ht⟩, rfl⟩
-  have hker : ((I ⊓ J) ⊔ H).submoduleOf L = LinearMap.ker φ := by
-    ext r
-    rw [LinearMap.mem_ker, ← Subtype.coe_inj]
-    exact (mk_tmul_one_eq_zero_iff H (I ⊓ J) r.1).symm
-  exact ⟨(Submodule.quotEquivOfEq _ _ hker).trans (φ.quotKerEquivOfSurjective hsurj)⟩
+  exact quotient_equiv_ker (((TensorProduct.mk R (R ⧸ (I ⊓ J)) (R ⧸ H)).flip 1).comp
+    (Ideal.Quotient.mkₐ R (I ⊓ J)).toLinearMap) _ (exists_mk_tmul_one H (I ⊓ J))
+    (mk_tmul_one_eq_zero_iff H (I ⊓ J)) (diag_tmul_eq_zero_iff H I J)
 
 /-- **6.5.** -/
 theorem defect_equiv_tor_coker (H I J : Ideal R) :
