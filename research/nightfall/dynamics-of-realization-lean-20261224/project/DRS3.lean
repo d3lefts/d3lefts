@@ -99,7 +99,7 @@ def claim_3_2 : Prop :=
 def claim_3_3 : Prop :=
   ∀ (S : Type) (T : HistTree S),
     {h | T.Node h}.Finite ∧
-    (∀ h, h <+: h) ∧ (∀ h h' : List S, h <+: h' → h' <+: h → h = h') ∧
+    (∀ h : List S, h <+: h) ∧ (∀ h h' : List S, h <+: h' → h' <+: h → h = h') ∧
     (∀ h h' h'' : List S, h <+: h' → h' <+: h'' → h <+: h'') ∧
     (∀ h : List S, [] <+: h) ∧
     (∀ (h : List S) (e : S), h <+: h ++ [e] ∧ h ≠ h ++ [e]) ∧

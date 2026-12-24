@@ -1,4 +1,5 @@
 import DRS4
+import DRLib
 
 /-! # Section 4: proofs -/
 
@@ -41,7 +42,7 @@ theorem proof_4_1 : claim_4_1 := by
       | cons e w ih => intro x hx; exact ih _ (h1 e ⟨x, hx, rfl⟩)
     exact h2 (this w x hx)
   · let T' : E → (V ⧸ predKer T O) →ₗ[ℝ] (V ⧸ predKer T O) := fun e =>
-      (predKer T O).mapQ (predKer T O) (T e) fun x hx => predKer_step T O e hx
+      (predKer T O).mapQ (predKer T O) (T e) fun _ hx => predKer_step T O e hx
     let O' : (V ⧸ predKer T O) →ₗ[ℝ] W := (predKer T O).liftQ O (predKer_le T O)
     have hT : ∀ e x, T' e ((predKer T O).mkQ x) = (predKer T O).mkQ (T e x) := fun _ _ => rfl
     have hw : ∀ w x, wordMap T' w ((predKer T O).mkQ x) = (predKer T O).mkQ (wordMap T w x) := by
@@ -64,31 +65,6 @@ theorem proof_4_1 : claim_4_1 := by
       rw [LinearMap.mem_ker] at this ⊢
       simp [this]
 
-/-- The cone over a compact base is closed. -/
-theorem isClosed_cone_of_base {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
-    [ContinuousSMul ℝ E] [T2Space E] (u : E → ℝ) (hu : Continuous u)
-    (hlin : ∀ (a : ℝ) x, u (a • x) = a * u x) (B : Set E) (hB : IsCompact B)
-    (h1 : ∀ b ∈ B, u b = 1) : IsClosed {y | ∃ a : ℝ, 0 ≤ a ∧ ∃ b ∈ B, y = a • b} := by
-  have hcpt : ∀ R : ℝ, IsClosed ((fun p : ℝ × E => p.1 • p.2) '' (Set.Icc 0 R ×ˢ B)) := fun R =>
-    ((isCompact_Icc.prod hB).image continuous_smul).isClosed
-  rw [← closure_subset_iff_isClosed]
-  intro y hy
-  have hopen : IsOpen {z | u z < u y + 1} := isOpen_lt hu continuous_const
-  have h2 : y ∈ closure ({y | ∃ a : ℝ, 0 ≤ a ∧ ∃ b ∈ B, y = a • b} ∩ {z | u z < u y + 1}) := by
-    rw [mem_closure_iff] at hy ⊢
-    intro o ho hyo
-    obtain ⟨z, hz, hzC⟩ := hy (o ∩ {z | u z < u y + 1}) (ho.inter hopen) ⟨hyo, by simp⟩
-    exact ⟨z, hz.1, hzC, hz.2⟩
-  have h3 : ({y | ∃ a : ℝ, 0 ≤ a ∧ ∃ b ∈ B, y = a • b} ∩ {z | u z < u y + 1}) ⊆
-      (fun p : ℝ × E => p.1 • p.2) '' (Set.Icc 0 (u y + 1) ×ˢ B) := by
-    rintro _ ⟨⟨a, ha, b, hb, rfl⟩, hz⟩
-    refine ⟨(a, b), ⟨⟨ha, ?_⟩, hb⟩, rfl⟩
-    have : u (a • b) < u y + 1 := hz
-    rw [hlin, h1 b hb, mul_one] at this
-    exact this.le
-  obtain ⟨⟨a, b⟩, ⟨ha, hb⟩, rfl⟩ := closure_minimal h3 (hcpt _) h2
-  exact ⟨a, ha.1, b, hb, rfl⟩
-
 theorem proof_4_2 : claim_4_2 := by
   intro V _ _ _ C u₀ N hCc hCp hB hbase hN hCN
   have : IsClosed (N : Set V) := N.closed_of_finiteDimensional
@@ -104,7 +80,7 @@ theorem proof_4_2 : claim_4_2 := by
       obtain ⟨a, ha, b, hb, hb1, rfl⟩ := hbase x hx
       exact ⟨a, ha, _, ⟨b, ⟨hb, hb1⟩, rfl⟩, map_smul _ _ _⟩
     · rintro ⟨a, ha, _, ⟨b, ⟨hb, _⟩, rfl⟩, rfl⟩
-      exact ⟨a • b, C.smul_mem (⟨a, ha⟩ : {c : ℝ // 0 ≤ c}) hb, map_smul _ _ _⟩
+      exact ⟨a • b, C.smul_mem ha hb, map_smul _ _ _⟩
   have hbaseeq : {y | y ∈ N.mkQ '' (C : Set V) ∧ u' y = 1} = N.mkQ '' {x | x ∈ C ∧ u₀ x = 1} := by
     ext y
     constructor
@@ -119,8 +95,8 @@ theorem proof_4_2 : claim_4_2 := by
     rintro _ ⟨x, ⟨_, h1⟩, rfl⟩
     exact h1
   · rintro _ _ ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩ a b ha hb
-    exact ⟨a • x + b • y, C.add_mem (C.smul_mem (⟨a, ha⟩ : {c : ℝ // 0 ≤ c}) hx)
-      (C.smul_mem (⟨b, hb⟩ : {c : ℝ // 0 ≤ c}) hy), by simp⟩
+    exact ⟨a • x + b • y, C.add_mem (C.smul_mem ha hx)
+      (C.smul_mem hb hy), by simp⟩
   · rintro _ ⟨x, hx, rfl⟩ ⟨x', hx', h⟩
     have hs : x + x' ∈ N := by
       rw [← Submodule.Quotient.mk_eq_zero]
@@ -146,7 +122,7 @@ theorem proof_4_3 : claim_4_3 := by
         rw [LinearMap.mem_ker, LinearMap.prod_apply]
         have h0 : K₀.mkQ x = 0 := (Submodule.Quotient.mk_eq_zero _).2 hx.1
         have h1 : K₁.mkQ x = 0 := (Submodule.Quotient.mk_eq_zero _).2 hx.2
-        simp [Pi.prod, h0, h1])
+        simp [h0, h1])
     let β : (V ⧸ K₀) × (V ⧸ K₁) →ₗ[ℝ] (V ⧸ (K₀ ⊔ K₁)) :=
       (Submodule.factor (le_sup_left : K₀ ≤ K₀ ⊔ K₁)).coprod
         (Submodule.factor (le_sup_right : K₁ ≤ K₀ ⊔ K₁))
@@ -194,6 +170,8 @@ theorem proof_4_3 : claim_4_3 := by
     have e1 := LinearMap.finrank_range_add_finrank_ker O₁
     have e01 := LinearMap.finrank_range_add_finrank_ker (O₀.prod O₁)
     rw [hker] at e01
+    change _ + Module.finrank ℝ K₀ = _ at e0
+    change _ + Module.finrank ℝ K₁ = _ at e1
     have q0 := Submodule.finrank_quotient_add_finrank ((K₀ ⊓ K₁).submoduleOf K₀)
     have q1 := Submodule.finrank_quotient_add_finrank ((K₀ ⊓ K₁).submoduleOf K₁)
     rw [(Submodule.submoduleOfEquivOfLe (inf_le_left : K₀ ⊓ K₁ ≤ K₀)).finrank_eq] at q0
