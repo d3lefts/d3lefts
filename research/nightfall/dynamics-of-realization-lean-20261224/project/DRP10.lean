@@ -2,7 +2,7 @@ import DRTrace
 
 /-! # Section 10: proofs -/
 
-open scoped Matrix Kronecker
+open scoped Matrix Kronecker ComplexOrder
 
 namespace Nightfall.Realization
 
@@ -384,7 +384,7 @@ theorem linExt_swap {l₁ l₂ : List E} {a b : E} (h : IsLinExt (l₁ ++ a :: b
     · exact p5 x hx y (Or.inr (Or.inr hy))
 
 theorem linExt_independent {X : Type} (F : List E → X)
-    (hF : ∀ l₁ a b l₂, IsLinExt (l₁ ++ a :: b :: l₂) → ¬ a ≤ b → ¬ b ≤ a →
+    (hF : ∀ (l₁ : List E) (a b : E) (l₂ : List E), IsLinExt (l₁ ++ a :: b :: l₂) → ¬ a ≤ b → ¬ b ≤ a →
       F (l₁ ++ a :: b :: l₂) = F (l₁ ++ b :: a :: l₂)) :
     ∀ (l' l p : List E), l.Perm l' → IsLinExt (p ++ l) → IsLinExt (p ++ l') →
       F (p ++ l) = F (p ++ l') := by

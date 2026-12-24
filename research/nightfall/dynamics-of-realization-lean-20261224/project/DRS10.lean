@@ -3,7 +3,7 @@ import Mathlib
 /-! # Section 10: coherence, complementarity, reversibility, causal order
 (definitions and statements) -/
 
-open scoped Matrix Kronecker
+open scoped Matrix Kronecker ComplexOrder
 
 namespace Nightfall.Realization
 
@@ -127,7 +127,7 @@ def IsLinExt {E : Type} [PartialOrder E] (l : List E) : Prop :=
 composite unnormalized instrument. -/
 def claim_10_6 : Prop :=
   ∀ (E Cond Inst : Type) [PartialOrder E] (cond : List E → Cond) (inst : List E → Inst),
-    (∀ l₁ a b l₂, IsLinExt (l₁ ++ a :: b :: l₂) → ¬ a ≤ b → ¬ b ≤ a →
+    (∀ (l₁ : List E) (a b : E) (l₂ : List E), IsLinExt (l₁ ++ a :: b :: l₂) → ¬ a ≤ b → ¬ b ≤ a →
       cond (l₁ ++ a :: b :: l₂) = cond (l₁ ++ b :: a :: l₂) ∧
       inst (l₁ ++ a :: b :: l₂) = inst (l₁ ++ b :: a :: l₂)) →
     ∀ l l' : List E, IsLinExt l → IsLinExt l' → cond l = cond l' ∧ inst l = inst l'

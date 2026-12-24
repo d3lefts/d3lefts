@@ -2,7 +2,7 @@ import DRS10
 
 /-! # The trace norm by duality, and contractivity under Kraus maps -/
 
-open scoped Matrix Kronecker
+open scoped Matrix Kronecker ComplexOrder
 
 namespace Nightfall.Realization
 
