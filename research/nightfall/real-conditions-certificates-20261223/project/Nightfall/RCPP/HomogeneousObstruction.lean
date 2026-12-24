@@ -1,3 +1,4 @@
+import RCCompat
 import Nightfall.RCPP.InitialFormsDim
 import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 import Mathlib.Algebra.Polynomial.Roots
