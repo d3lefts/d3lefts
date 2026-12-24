@@ -217,7 +217,7 @@ theorem tau_ext_le {Φ : (σ → ZMod 2) →ₗ[ZMod 2] (ι → ZMod 2)}
     tau (extCode K Φ) (extSpace K W) ≤ dRel Φ W ∧
       (tau (extCode K Φ) (extSpace K W) = dRel Φ W ↔ ∀ s ≤ dRel Φ W,
         certIdeal (extCode K Φ) (extSpace K W) s = idealOf (extSpace K W) ^ s) := by
-  have hW' : extSpace K W ≠ ⊤ := extSpace_ne_top hW
+  have hW' : extSpace K W ≠ ⊤ := extSpace_ne_top (K := K) hW
   have h1 := tau_le_dRel (extCode K Φ) hW'
   have h2 := tau_eq_dRel_iff (extCode K Φ) hW'
   rw [dRel_ext] at h1 h2
@@ -247,7 +247,7 @@ theorem threshold_point {Φ : (σ → ZMod 2) →ₗ[ZMod 2] (ι → ZMod 2)} (h
   constructor
   · have hne : (⊥ : Submodule K (σ → K)) ≠ ⊤ := by
       rw [← hbot]
-      exact extSpace_ne_top h0
+      exact extSpace_ne_top (K := K) h0
     rw [← dRel_ext (K := K) Φ ⊥, hbot]
     exact tau_bot _ hne
   · rw [dRel_eq_relDist hΦ, Submodule.map_bot]

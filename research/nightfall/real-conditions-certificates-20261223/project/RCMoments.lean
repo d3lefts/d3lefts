@@ -63,21 +63,19 @@ theorem moments_inter_eq_bot (Φ : (σ → K) →ₗ[K] (ι → K)) (W : Submodu
 `(L(D) ∩ L(Z'_r)) / L(D ∩ Z'_r)` is `O_r`. -/
 theorem linear_obstruction [CharZero K] (Φ : (σ → K) →ₗ[K] (ι → K)) (W : Submodule K (σ → K))
     {r : ℕ} (hr : 1 ≤ r) (hd : r ≤ dRel Φ W) :
-    ∃ e : (↥(moments (K := K) r (codeQuot Φ W : Set (QuotSpace Φ W)) ⊓
-          moments r (localSet K (siteVec Φ W) r)) ⧸
-        (moments (K := K) r ((codeQuot Φ W : Set (QuotSpace Φ W)) ∩
-          localSet K (siteVec Φ W) r)).submoduleOf _) ≃ₗ[K] codeDefect Φ W r,
-      ∀ t, (e (Submodule.Quotient.mk t) : ⨂[K] _ : Fin r, QuotSpace Φ W) = t := by
+    ∃ e : (↥(commonMoments Φ W r) ⧸ (moments (K := K) r
+        ((codeQuot Φ W : Set (QuotSpace Φ W)) ∩ localSet K (siteVec Φ W) r)).submoduleOf
+          (commonMoments Φ W r)) ≃ₗ[K] codeDefect Φ W r,
+      ∀ t : commonMoments Φ W r,
+        (e (Submodule.Quotient.mk t) : ⨂[K] _ : Fin r, QuotSpace Φ W) = t := by
+  have : Infinite K := CharZero.infinite K
   have hbot : (moments (K := K) r ((codeQuot Φ W : Set (QuotSpace Φ W)) ∩
-      localSet K (siteVec Φ W) r)).submoduleOf
-      (moments (K := K) r (codeQuot Φ W : Set (QuotSpace Φ W)) ⊓
-        moments r (localSet K (siteVec Φ W) r)) = ⊥ := by
+      localSet K (siteVec Φ W) r)).submoduleOf (commonMoments Φ W r) = ⊥ := by
     rw [moments_inter_eq_bot Φ W hr hd]
     rw [Submodule.eq_bot_iff]
     intro x hx
     exact Subtype.ext hx
-  have heq : moments (K := K) r (codeQuot Φ W : Set (QuotSpace Φ W)) ⊓
-      moments r (localSet K (siteVec Φ W) r) = codeDefect Φ W r :=
+  have heq : commonMoments Φ W r = codeDefect Φ W r :=
     (codeDefect_eq Φ W (Nat.cast_ne_zero.mpr r.factorial_ne_zero)).symm
   exact ⟨(Submodule.quotEquivOfEqBot _ hbot).trans (LinearEquiv.ofEq _ _ heq), fun t => rfl⟩
 
@@ -132,7 +130,7 @@ theorem odd_isLawMoment {r : ℕ} (hr : Odd r) {Y : Set V} (h0 : (0 : V) ∈ Y)
 
 /-- **Proposition 5.2, odd order.** On a symmetric set the positive cone is the linear span. -/
 theorem posMoments_odd {r : ℕ} (hr : Odd r) {Z : Set V} (hZ : ∀ z ∈ Z, -z ∈ Z) :
-    posMoments r Z = (moments r Z : Set (⨂[ℝ] _ : Fin r, V)) := by
+    posMoments r Z = (moments (K := ℝ) r Z : Set (⨂[ℝ] _ : Fin r, V)) := by
   ext t
   constructor
   · rintro ⟨κ, _, b, z, _, hz, rfl⟩
@@ -157,7 +155,7 @@ theorem posMoments_mono (r : ℕ) {Y Z : Set V} (h : Y ⊆ Z) : posMoments r Y �
   exact ⟨κ, i, b, z, hb, fun l => h (hz l), rfl⟩
 
 theorem posMoments_subset (r : ℕ) (Y : Set V) :
-    posMoments r Y ⊆ (moments r Y : Set (⨂[ℝ] _ : Fin r, V)) := by
+    posMoments r Y ⊆ (moments (K := ℝ) r Y : Set (⨂[ℝ] _ : Fin r, V)) := by
   rintro t ⟨κ, _, b, z, _, hz, rfl⟩
   exact Submodule.sum_mem _ fun l _ => Submodule.smul_mem _ _
     (Submodule.subset_span ⟨z l, hz l, rfl⟩)
@@ -165,7 +163,7 @@ theorem posMoments_subset (r : ℕ) (Y : Set V) :
 /-- **Proposition 5.2, even order** (Theorem 4.2 for tensors): signed moments on a subspace `D`
 that are positive moments on `Z` are positive moments on `D ∩ Z`. -/
 theorem moments_inter_posMoments {m : ℕ} (hm : 1 ≤ m) (D : Submodule ℝ V) (Z : Set V) :
-    (moments (2 * m) (D : Set V) : Set (⨂[ℝ] _ : Fin (2 * m), V)) ∩ posMoments (2 * m) Z =
+    (moments (K := ℝ) (2 * m) (D : Set V) : Set (⨂[ℝ] _ : Fin (2 * m), V)) ∩ posMoments (2 * m) Z =
       posMoments (2 * m) ((D : Set V) ∩ Z) := by
   classical
   apply Set.Subset.antisymm
@@ -246,12 +244,19 @@ variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDime
 theorem pow_sum_le {κ : Type} [Fintype κ] (s : κ → ℝ) (hs : ∀ k, 0 ≤ s k) (n : ℕ) :
     (∑ k, s k) ^ (n + 1) ≤ (Fintype.card κ : ℝ) ^ n * ∑ k, s k ^ (n + 1) := by
   rcases Nat.eq_zero_or_pos (Fintype.card κ) with h | h
-  · haveI := Fintype.card_eq_zero_iff.mp h
+  · have := Fintype.card_eq_zero_iff.mp h
     simp
-  · have h1 := pow_sum_div_card_le_sum_pow (s := (Finset.univ : Finset κ)) (f := s)
-      (fun k _ => hs k) n
-    rw [Finset.card_univ, div_le_iff₀ (by positivity)] at h1
-    linarith [mul_comm ((Fintype.card κ : ℝ) ^ n) (∑ k, s k ^ (n + 1))]
+  · have hc : (0 : ℝ) < Fintype.card κ := by exact_mod_cast h
+    have h1 := Real.pow_arith_mean_le_arith_mean_pow (Finset.univ : Finset κ)
+      (fun _ => (Fintype.card κ : ℝ)⁻¹) s (fun _ _ => by positivity)
+      (by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_inv_cancel₀ hc.ne'])
+      (fun k _ => hs k) (n + 1)
+    rw [← Finset.mul_sum, ← Finset.mul_sum, mul_pow] at h1
+    have h2 := mul_le_mul_of_nonneg_left h1 (pow_nonneg hc.le (n + 1))
+    rw [← mul_assoc, ← mul_pow, mul_inv_cancel₀ hc.ne', one_pow, one_mul] at h2
+    refine h2.trans (le_of_eq ?_)
+    rw [pow_succ]
+    field_simp
 
 /-- The distance to `D` in terms of an orthonormal basis of `D^⊥`. -/
 theorem infDist_sq_le {κ : Type} [Fintype κ] (D : Submodule ℝ V) (ψ : OrthonormalBasis κ ℝ Dᗮ)

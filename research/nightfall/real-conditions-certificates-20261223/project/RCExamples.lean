@@ -1,8 +1,5 @@
 import RCThreshold
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.GroupTheory.CosetCover
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Abel
+import Mathlib
 
 /-! # Second-order defects: the [[4,2,2]] code and an unbounded gap -/
 
@@ -245,19 +242,19 @@ theorem evenCode_dRel : dRel (evenCode K) (evenSpace K) = 2 := by
     · have a1 := e1 (by decide)
       have a2 := e2 (by decide)
       have a3 := e3 (by decide)
-      exact ⟨by linear_combination a1 - a2, by linear_combination a2 - a3⟩
+      exact ⟨(by linear_combination a1 - a2), (by linear_combination a2 - a3)⟩
     · have a0 := e0 (by decide)
       have a2 := e2 (by decide)
       have a3 := e3 (by decide)
-      exact ⟨by linear_combination a0 - a3, by linear_combination a2 - a3⟩
+      exact ⟨(by linear_combination a0 - a3), (by linear_combination a2 - a3)⟩
     · have a0 := e0 (by decide)
       have a1 := e1 (by decide)
       have a3 := e3 (by decide)
-      exact ⟨by linear_combination a0 - a3, by linear_combination a1 - a0⟩
+      exact ⟨(by linear_combination a0 - a3), (by linear_combination a1 - a0)⟩
     · have a0 := e0 (by decide)
       have a1 := e1 (by decide)
       have a2 := e2 (by decide)
-      exact ⟨by linear_combination a1 - a2, by linear_combination a1 - a0⟩
+      exact ⟨(by linear_combination a1 - a2), (by linear_combination a1 - a0)⟩
 
 theorem even_identity {V : Type} [AddCommGroup V] [Module K V] (a b c : V) :
     tpow K 2 ((a + b) + (b + c)) - tpow K 2 (a + b) - tpow K 2 (b + c) =
@@ -309,8 +306,9 @@ theorem evenCode_common : commonMoments (evenCode K) (evenSpace K) 2 ≠ ⊥ := 
     tpow K 2 (redMap Φ W ![0, 0, 1]) with ht
   have hD : ∀ x, tpow K 2 (redMap Φ W x) ∈ moments 2 (codeQuot Φ W : Set (QuotSpace Φ W)) :=
     fun x => Submodule.subset_span ⟨_, ⟨x, rfl⟩, rfl⟩
-  have h1 : t ∈ moments 2 (codeQuot Φ W : Set (QuotSpace Φ W)) :=
-    Submodule.sub_mem _ (Submodule.sub_mem _ (hD _) (hD _)) (hD _)
+  have h1 : t ∈ moments 2 (codeQuot Φ W : Set (QuotSpace Φ W)) := by
+    rw [ht]
+    exact Submodule.sub_mem _ (Submodule.sub_mem _ (hD _) (hD _)) (hD _)
   have hS := siteVec_sq_mem Φ W
   have h2 : t ∈ moments 2 (localSet K (siteVec Φ W) 2) := by
     rw [hid]
@@ -559,7 +557,8 @@ theorem exists_generic (K : Type) [Field K] [Infinite K] (q : ℕ) : ∃ δ : Fi
   classical
   let T : Finset (Submodule K (Fin q → K)) :=
     (Finset.univ.filter fun S : Finset (Fin q ⊕ Pairs q) => S.card < q).image
-      fun S => Submodule.span K (gapVec K q '' (S : Set _))
+      fun S : Finset (Fin q ⊕ Pairs q) =>
+        Submodule.span K (gapVec K q '' (S : Set (Fin q ⊕ Pairs q)))
   have hT : (⊤ : Submodule K (Fin q → K)) ∉ T := by
     intro h
     obtain ⟨S, hS, htop⟩ := Finset.mem_image.mp h
