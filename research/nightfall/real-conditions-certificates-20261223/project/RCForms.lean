@@ -94,7 +94,7 @@ theorem formOf_prodFunctional (r : ℕ) (T : (σ → K) →ₗ[K] V) (m : Fin r 
   rw [eval_formOf, map_prod]
   unfold tpow
   rw [prodFunctional_tprod]
-  exact Finset.prod_congr rfl fun i _ => (eval_linForm _ a).symm
+  exact Finset.prod_congr rfl fun i _ => (eval_linForm ((m i).comp T) a).symm
 
 theorem formOf_eq_zero_iff (r : ℕ) (T : (σ → K) →ₗ[K] V)
     (g : Module.Dual K (⨂[K] _ : Fin r, V)) :
@@ -175,7 +175,9 @@ theorem component_mem_span_products [DecidableEq K] (W : Submodule K (σ → K))
   induction r with
   | zero =>
     intro f _
-    rw [homogeneousComponent_zero, ← mul_one (C (coeff 0 f)), ← smul_eq_C_mul]
+    have h0 : homogeneousComponent 0 f = f.coeff 0 • (1 : MvPolynomial σ K) := by
+      rw [homogeneousComponent_zero, smul_eq_C_mul, mul_one]
+    rw [h0]
     refine Submodule.smul_mem _ _ (Submodule.subset_span ⟨fun i => i.elim0, fun i => i.elim0, ?_⟩)
     simp
   | succ r ih =>
@@ -189,6 +191,7 @@ theorem component_mem_span_products [DecidableEq K] (W : Submodule K (σ → K))
         obtain ⟨lam, hlam, rfl⟩ := hp
         rw [homogeneousComponent_mul_linear r m (linForm_homogeneous lam)]
         have hm' := ih m hm
+        generalize homogeneousComponent r m = P at hm' ⊢
         induction hm' using Submodule.span_induction with
         | mem q hq =>
           obtain ⟨mu, hmu, rfl⟩ := hq
@@ -226,7 +229,7 @@ theorem exists_formOf [DecidableEq K] (T : (σ → K) →ₗ[K] V) (r : ℕ) {f 
     (hf : f ∈ idealOf (LinearMap.ker T) ^ r) (hh : f.IsHomogeneous r) :
     ∃ g : Module.Dual K (⨂[K] _ : Fin r, V), formOf r T g = f := by
   have h := component_mem_span_products _ r f hf
-  rw [RCPP.homogeneousComponent_eq_self hh] at h
+  rw [homogeneousComponent_eq_self hh] at h
   have hle : Submodule.span K (linProducts (LinearMap.ker T) r) ≤ LinearMap.range (formMap r T) := by
     refine Submodule.span_le.mpr ?_
     rintro _ ⟨lam, hlam, rfl⟩
@@ -317,7 +320,8 @@ theorem weight_le_iff {z : ι → K} {s : ℕ} :
     unfold weight
     refine Finset.card_le_card fun i hi => ?_
     by_contra hiS
-    exact (Finset.mem_filter.mp hi).2 (hz i hiS)
+    have hi' : z i ≠ 0 := by simpa using hi
+    exact hi' (hz i hiS)
 
 theorem hamming_eq_weight (z y : ι → K) : hamming z y = weight (z - y) := by
   rw [← RCPP.card_nonzero_sub_le_hamming]

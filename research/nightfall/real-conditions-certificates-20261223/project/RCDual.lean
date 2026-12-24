@@ -56,7 +56,7 @@ theorem exists_word_form {Φ : (σ → K) →ₗ[K] (ι → K)} (hΦ : Function.
   refine ⟨homogeneousComponent r G, homogeneousComponent_isHomogeneous r G, ?_, ?_⟩
   · have h := RCPP.homogeneousComponent_aeval_linear (coordForm Φ) (coordForm_homogeneous Φ) G r
     rw [← h]
-    exact (RCPP.homogeneousComponent_eq_self hh).symm
+    exact (homogeneousComponent_eq_self hh).symm
   · rw [← editChain_eq] at hG ⊢
     have hcone : RCPP.IsCone (wordSpace Φ W : Set (ι → K)) := fun y hy t =>
       (wordSpace Φ W).smul_mem t hy

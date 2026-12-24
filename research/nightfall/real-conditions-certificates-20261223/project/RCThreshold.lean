@@ -331,7 +331,7 @@ theorem saturated_of_succ {Φ : (σ → K) →ₗ[K] (ι → K)} (hΦ : Function
   rw [idealOf_pow_gen W r, Ideal.span_le]
   rintro f ⟨hf, hh⟩
   have hprod := component_mem_span_products W r f hf
-  rw [RCPP.homogeneousComponent_eq_self hh] at hprod
+  rw [homogeneousComponent_eq_self hh] at hprod
   have hle : Submodule.span K (linProducts W r) ≤ (certIdeal Φ W r).restrictScalars K := by
     refine Submodule.span_le.mpr ?_
     rintro _ ⟨lam, hlam, rfl⟩
