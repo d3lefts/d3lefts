@@ -146,7 +146,7 @@ theorem proof_5_1 : claim_5_1 := by
     · refine contOn_fsum _ fun d _ => ?_
       unfold curr
       refine continuousOn_const.mul (Complex.continuous_im.comp_continuousOn ?_)
-      refine hψ.inner ℂ ((R.P c).continuous.comp_continuousOn (hc.clm_apply
+      refine ContinuousOn.inner ℂ hψ ((R.P c).continuous.comp_continuousOn (hc.clm_apply
         ((R.P d).continuous.comp_continuousOn hψ)))
     · intro s hs
       rw [(ac_integral h.time.le (quad_ac h.ac (R.P c)) (h.born_deriv (R := R) c)).2 0 s le_rfl
@@ -173,8 +173,9 @@ theorem Model.rate_mul {t : ℝ} (ht : t ∈ Icc 0 M.T) {c d : 𝒞} (hcd : c �
     obtain ⟨h1, h2⟩ := (M.traffic t ht).2.2 c d hcd
     rw [curr_zero _ _ _ h0] at h1
     have h3 : M.F d c t = M.F c d t := by linarith
-    rw [h3] at h2
-    have h4 : M.F c d t = 0 := by simpa using h2
+    have h2' : M.F c d t * M.F d c t = 0 := h2
+    rw [h3] at h2'
+    have h4 : M.F c d t = 0 := by simpa using h2'
     rw [h4, zero_mul]
 
 theorem Model.born_forward : IsForward M.T M.q M.p := by

@@ -21,13 +21,18 @@ variable {m B ν₀}
 theorem bdd_intervalIntegrable {f : ℝ → ℝ} (hf : Measurable f) (h : ∀ t, 0 ≤ f t ∧ f t ≤ B)
     (a b : ℝ) : IntervalIntegrable f volume a b := by
   refine (intervalIntegrable_const (c := B)).mono_fun' hf.aestronglyMeasurable ?_
-  exact Eventually.of_forall fun t => by rw [Real.norm_of_nonneg (h t).1]; exact (h t).2
+  exact Eventually.of_forall fun t => by
+    show ‖f t‖ ≤ B
+    rw [Real.norm_of_nonneg (h t).1]; exact (h t).2
 
 theorem dy_cont (hm : ∀ c d, Measurable (m c d) ∧ ∀ t, 0 ≤ m c d t ∧ m c d t ≤ B) :
     ∀ k c, Continuous (dy m ν₀ k c)
   | 0, _ => continuous_const
   | k + 1, c => by
     refine intervalIntegral.continuous_primitive (fun a b => ?_) 0
+    have e : (fun x => ∑ d, m c d x * dy m ν₀ k d x) = ∑ d, fun x => m c d x * dy m ν₀ k d x := by
+      ext x; simp only [Finset.sum_apply]
+    rw [e]
     exact IntervalIntegrable.sum _ fun d _ =>
       (bdd_intervalIntegrable (hm c d).1 (hm c d).2 a b).mul_continuousOn
         (dy_cont hm k d).continuousOn
@@ -155,9 +160,10 @@ theorem forward_sum (hT : 0 ≤ T) {ν : 𝒞 → ℝ → ℝ} (h : IsForward T 
   have hsub : ∀ c, IntervalIntegrable (inflow q ν c) volume 0 t := fun c =>
     (h1 c).1.mono_set (by rw [uIcc_of_le ht.1, uIcc_of_le hT]; exact Icc_subset_Icc le_rfl ht.2)
   have h2 : ∑ c, ∫ r in (0:ℝ)..t, inflow q ν c r = 0 := by
-    rw [← intervalIntegral.integral_finset_sum fun c _ => hsub c]
+    simp only [intervalIntegral.integral_of_le ht.1]
+    rw [← (int_fsum Finset.univ fun c _ => (hsub c).1).2]
     have : ∀ r, ∑ c, inflow q ν c r = 0 := fun r => sum_flow fun c d => q c d r * ν d r
-    simp only [this, intervalIntegral.integral_zero]
+    simp only [this, integral_zero]
   have h3 : ∀ c, ∫ r in (0:ℝ)..t, inflow q ν c r = ν c t - ν c 0 := fun c =>
     (h1 c).2 0 t le_rfl ht.1 ht.2
   simp only [h3, Finset.sum_sub_distrib] at h2
@@ -241,11 +247,12 @@ theorem forward_exists (hT : 0 < T)
       simp only [m, add_mul, Finset.sum_add_distrib, ite_mul, zero_mul, Finset.sum_ite_eq,
         Finset.mem_univ, if_true]
       congr 1
-      rw [← Finset.sum_erase _ (show q' c c t * w c t = 0 by rw [hq0, zero_mul])]
+      rw [← Finset.sum_erase (f := fun d => q' c d t * w d t) Finset.univ
+        (show q' c c t * w c t = 0 by rw [hq0, zero_mul])]
       exact Finset.sum_congr rfl fun d hd => by rw [hqe c d (Finset.ne_of_mem_erase hd).symm]
     have e2 : ex c t = ∑ d ∈ Finset.univ.erase c, q d c t := by
       simp only [ex]
-      rw [← Finset.sum_erase _ (hq0 c)]
+      rw [← Finset.sum_erase (f := fun d => q' d c t) Finset.univ (hq0 c)]
       exact Finset.sum_congr rfl fun d hd => hqe d c (Finset.ne_of_mem_erase hd)
     rw [e1, e2]
     unfold inflow
