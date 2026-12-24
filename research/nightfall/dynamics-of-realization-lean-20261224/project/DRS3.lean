@@ -47,6 +47,8 @@ def HistTree.Branch {S : Type} (T : HistTree S) : Type :=
 
 instance {S : Type} (T : HistTree S) : MeasurableSpace T.Branch := ⊤
 
+instance {S : Type} (T : HistTree S) : DiscreteMeasurableSpace T.Branch := ⟨fun _ => trivial⟩
+
 /-- The cylinder `[v]`. -/
 def HistTree.cyl {S : Type} (T : HistTree S) (v : List S) : Set T.Branch := {ω | v <+: ω.1}
 

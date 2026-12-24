@@ -76,7 +76,7 @@ theorem pointed_of_bound {C : Set (List (A × E) → ℝ)} (h : ∀ x ∈ C, ∀
   have h1 := (h x hx v).1
   have h2 := (h _ hx' v).1
   simp only [Pi.neg_apply] at h2
-  exact le_antisymm (by linarith) h1
+  exact le_antisymm (show x v ≤ (0 : ℝ) by linarith) h1
 
 theorem Weights.pointed (M : Weights A E) :
     IsPointedCone (M.C : Set (List (A × E) → ℝ)) :=
@@ -277,7 +277,7 @@ theorem proof_7_2 : claim_7_2 := by
       rintro _ ⟨h, _, rfl⟩
       exact ⟨M.row h, ⟨h, rfl⟩, by simp only [M.row_nil]; rw [M.nrow_eq]⟩
     have hcomp : IsCompact (baseOf (M.C : Set (List (A × E) → ℝ))) := by
-      rw [M.base_eq]; exact hK.isCompact_convexHull
+      rw [M.base_eq]; first | exact hK.isCompact_convexHull ℝ | exact hK.isCompact_convexHull (𝕜 := ℝ)
     have heq : (M.C : Set (List (A × E) → ℝ)) = {y | ∃ a : ℝ, 0 ≤ a ∧
         ∃ b ∈ baseOf (M.C : Set (List (A × E) → ℝ)), y = a • b} := by
       ext x
@@ -305,8 +305,8 @@ theorem proof_7_2 : claim_7_2 := by
     rw [M.nrow_eq, map_smul, shift_row, M.row_zero (by rw [h1]; exact lt_irrefl _), smul_zero]
   · intro a x hx
     have hcl : IsClosed {x : List (A × E) → ℝ | ∑ e, shift (a, e) x [] = x []} :=
-      isClosed_eq (continuous_finset_sum _ fun e _ =>
-        (continuous_apply []).comp (shift_continuous (a, e))) (continuous_apply [])
+      isClosed_eq (by simp only [shift, LinearMap.coe_mk, AddHom.coe_mk]; fun_prop)
+        (continuous_apply [])
     exact closure_minimal (fun x hx => shift_sum_C M a hx) hcl hx
   · intro W _ _ S v₀ u hu R
     let Ψ : W →ₗ[ℝ] (List (A × E) → ℝ) := LinearMap.pi fun v => u.comp (wordMap S v)
@@ -328,8 +328,8 @@ theorem proof_7_2 : claim_7_2 := by
       obtain ⟨x, hx, rfl⟩ := hy
       exact ⟨⟨x, hx⟩, rfl⟩
     refine ⟨LinearMap.rank_le_of_surjective Φ hsurj, fun hr => ?_⟩
-    have hfin : FiniteDimensional ℝ R := by
-      rw [← Module.rank_lt_aleph0_iff, hr]; exact Module.rank_lt_aleph0 ℝ M.V
+    have hfin : FiniteDimensional ℝ R := 
+      Module.rank_lt_aleph0_iff.1 (by rw [hr]; exact Module.rank_lt_aleph0 ℝ M.V)
     have hinj : Function.Injective Φ :=
       (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
         (by rw [Module.finrank, Module.finrank, hr])).2 hsurj
@@ -354,7 +354,6 @@ theorem lik_append (q : ℝ) (h v : List (Unit × Bool)) : lik q (h ++ v) = lik 
 theorem lik_pos {q : ℝ} (h0 : 0 < q) (h1 : q < 1) (v : List (Unit × Bool)) : 0 < lik q v := by
   refine List.prod_pos fun x hx => ?_
   obtain ⟨s, _, rfl⟩ := List.mem_map.1 hx
-  dsimp only
   split_ifs <;> linarith
 
 /-- The mixture of two coins. -/
@@ -514,7 +513,8 @@ theorem proof_7_3 : claim_7_3 := by
     have := coinMix.C_bound hx v
     rwa [hx1] at this
   · intro h
-    exact h0 (closure_minimal (fun x hx => hx.1) h hcl)
+    exact h0 (closure_minimal
+      (fun x (hx : x ∈ baseOf (coinMix.C : Set (List (Unit × Bool) → ℝ))) => hx.1) h hcl)
   · intro h
     exact h0 (h.isClosed.closure_eq ▸ hcl).1
   · intro h
@@ -696,11 +696,28 @@ noncomputable def halfWeights : Weights Unit Bool where
 
 theorem half_word (c : ℝ) : ∀ (h : List (Unit × Bool)) (x : ℝ),
     wordMap (fun s => (halfModel c).T (Sum.inl s)) h x = (1 / 2 : ℝ) ^ h.length * x
-  | [], x => by simp [wordMap]
+  | [], x => by
+    show x = (1 / 2 : ℝ) ^ 0 * x
+    rw [pow_zero, one_mul]
   | s :: h, x => by
     have := half_word c h ((1 / 2 : ℝ) * x)
     show wordMap (fun s => (halfModel c).T (Sum.inl s)) h ((1 / 2 : ℝ) * x) = _
-    rw [this, List.length_cons, pow_succ]; ring
+    rw [this]
+    show (1 / 2 : ℝ) ^ h.length * ((1 / 2 : ℝ) * x) = (1 / 2 : ℝ) ^ (h.length + 1) * x
+    ring
+
+theorem half_fin : FiniteDimensional ℝ halfWeights.V := by
+  have hle : halfWeights.V ≤ Submodule.span ℝ {halfWeights.row []} := by
+    refine Submodule.span_le.2 ?_
+    rintro _ ⟨h, rfl⟩
+    rw [SetLike.mem_coe, Submodule.mem_span_singleton]
+    refine ⟨(1 / 2) ^ h.length, ?_⟩
+    funext v
+    simp only [Weights.row, halfWeights, Pi.smul_apply, smul_eq_mul, List.nil_append,
+      List.length_append, pow_add]
+  have : FiniteDimensional ℝ (Submodule.span ℝ {halfWeights.row []}) :=
+    FiniteDimensional.span_singleton ℝ _
+  exact Submodule.finiteDimensional_of_le hle
 
 theorem proof_7_6 : claim_7_6 := by
   refine ⟨fun A E _ _ M₁ M₂ _ _ => (proof_7_5 A E M₁ M₂).symm, halfModel 1, halfModel 0,
@@ -713,15 +730,8 @@ theorem proof_7_6 : claim_7_6 := by
     have := half_word 0 h 1
     rw [mul_one] at this
     exact this.symm
-  all_goals try
-    have hle : halfWeights.V ≤ Submodule.span ℝ {halfWeights.row []} := by
-      refine Submodule.span_le.2 ?_
-      rintro _ ⟨h, rfl⟩
-      rw [SetLike.mem_coe, Submodule.mem_span_singleton]
-      refine ⟨(1 / 2) ^ h.length, ?_⟩
-      funext v
-      simp [Weights.row, halfWeights, pow_add]
-    exact Submodule.finiteDimensional_of_le hle
+  · exact half_fin
+  · exact half_fin
   rintro ⟨Φ, h0, _, h2⟩
   have h3 : Φ ((1 : ℝ) • (1 : ℝ)) = (0 : ℝ) • Φ (1 : ℝ) := h2 (Sum.inr ()) (1 : ℝ)
   have h4 : Φ (1 : ℝ) = (1 : ℝ) := h0

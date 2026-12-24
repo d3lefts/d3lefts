@@ -4,7 +4,9 @@
   "modules": [
     "DRP3",
     "DRP4",
-    "DRP7"
+    "DRP7",
+    "DRP8",
+    "DRProbe"
   ],
   "declarations": [
     "Nightfall.Realization.proof_3_1",
@@ -19,6 +21,9 @@
     "Nightfall.Realization.proof_7_3",
     "Nightfall.Realization.proof_7_4",
     "Nightfall.Realization.proof_7_5",
-    "Nightfall.Realization.proof_7_6"
+    "Nightfall.Realization.proof_7_6",
+    "Nightfall.Realization.proof_5_2",
+    "Nightfall.Realization.proof_8_1",
+    "Nightfall.Realization.proof_8_2"
   ]
 }

@@ -145,9 +145,14 @@ theorem HistKernel.cp_nonneg {T : HistTree S} (K : HistKernel T) : ∀ (u h : Li
     have hn := T.node_snoc_iff.1 (T.node_prefix _ _ h3)
     exact mul_nonneg (K.nonneg h hn.1 hn.2.1 e hn.2.2) (ih _ h3)
 
+/-- The complete branch with a given word. -/
+def HistTree.mkB (T : HistTree S) (v : List S) (h : T.Node v) (hl : v.length = T.N) : T.Branch :=
+  ⟨v, h, hl⟩
+
 theorem HistTree.finite_branch (T : HistTree S) : Finite T.Branch := by
   have h : (T.Omega [] T.N).Finite := by
     rw [← T.coe_contF T.node_nil (by simp)]; exact Finset.finite_toSet _
+  have := h.to_subtype
   refine Finite.of_injective (β := T.Omega [] T.N)
     (fun ω => ⟨ω.1, (T.mem_Omega T.node_nil).2 ⟨ω.2.2, by simpa using ω.2.1⟩⟩) ?_
   intro a b hab
@@ -163,7 +168,7 @@ theorem HistKernel.law_singleton {T : HistTree S} (K : HistKernel T) (ω : T.Bra
   have := T.finite_branch
   have := Fintype.ofFinite T.Branch
   classical
-  rw [HistKernel.law, Measure.sum_apply _ trivial, tsum_eq_single ω]
+  rw [HistKernel.law, Measure.sum_apply _ (MeasurableSet.of_discrete), tsum_eq_single ω]
   · simp
   · intro b hb
     simp [hb]
@@ -188,14 +193,19 @@ theorem HistKernel.law_apply {T : HistTree S} (K : HistKernel T) {v : List S} (h
     have : ({ω | v <+: ω.1 ∧ P ω.1} : Set T.Branch) =
         ((Finset.univ.filter fun ω : T.Branch => v <+: ω.1 ∧ P ω.1 : Finset T.Branch) :
           Set T.Branch) := by ext; simp
-    rw [this, ← Finset.sum_measure_singleton]
+    rw [this, ← sum_measure_singleton]
     exact Finset.sum_congr rfl fun ω _ => K.law_singleton ω
   rw [h1, ← ENNReal.ofReal_sum_of_nonneg]
   · congr 1
+    have hc : ∀ u ∈ (T.contF (T.N - v.length) v).filter fun u => P (v ++ u),
+        u.length = T.N - v.length ∧ T.Node (v ++ u) := by
+      intro u hu
+      rw [Finset.mem_filter, T.mem_contF _ _ _ hv (by omega), T.mem_Omega hv] at hu
+      exact hu.1
     refine Finset.sum_bij' (fun ω _ => ω.1.drop v.length)
-      (fun u hu => ⟨v ++ u, ?_⟩) ?_ ?_ ?_ ?_ ?_
-    · rw [Finset.mem_filter, T.mem_contF _ _ _ hv (by omega), T.mem_Omega hv] at hu
-      exact ⟨hu.1.2, by simp [hu.1.1]; omega⟩
+      (fun u hu => T.mkB (v ++ u) (hc u hu).2 (by
+        have := (hc u hu).1
+        simp only [List.length_append, this]; omega)) ?_ ?_ ?_ ?_ ?_
     · intro ω hω
       obtain ⟨⟨u, hu⟩, hP⟩ := (Finset.mem_filter.1 hω).2
       rw [Finset.mem_filter, T.mem_contF _ _ _ hv (by omega), T.mem_Omega hv, ← hu]
@@ -206,16 +216,16 @@ theorem HistKernel.law_apply {T : HistTree S} (K : HistKernel T) {v : List S} (h
       have := h2.2
       simp at this; omega
     · intro u hu
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-      exact ⟨List.prefix_append _ _, (Finset.mem_filter.1 hu).2⟩
+      exact Finset.mem_filter.2 ⟨Finset.mem_univ _, List.prefix_append _ _, (Finset.mem_filter.1 hu).2⟩
     · intro ω hω
       obtain ⟨⟨u, hu⟩, hP⟩ := (Finset.mem_filter.1 hω).2
       apply Subtype.ext
-      simp [← hu]
-    · intro u hu; simp
+      show v ++ ω.1.drop v.length = ω.1
+      rw [← hu, List.drop_left]
+    · intro u hu; exact List.drop_left
     · intro ω hω
       obtain ⟨⟨u, hu⟩, hP⟩ := (Finset.mem_filter.1 hω).2
-      rw [← K.w_append, ← hu]; simp
+      rw [← K.w_append, ← hu, List.drop_left]
   · intro ω _
     exact K.cp_nonneg _ _ (by simpa using ω.2.1)
 
@@ -241,7 +251,7 @@ theorem HistKernel.cond_formula {T : HistTree S} (K : HistKernel T) {v : List S}
     (hw : 0 < K.w v) (hv : T.Node v) (B : Set T.Branch) {x : ℝ}
     (hB : K.law (T.cyl v ∩ B) = ENNReal.ofReal (K.w v * x)) :
     K.law[|T.cyl v] B = ENNReal.ofReal x := by
-  rw [cond_apply trivial, hB, K.law_cyl hv, ENNReal.ofReal_mul hw.le, ← mul_assoc,
+  rw [cond_apply MeasurableSet.of_discrete, hB, K.law_cyl hv, ENNReal.ofReal_mul hw.le, ← mul_assoc,
     ENNReal.inv_mul_cancel, one_mul]
   · simpa using hw
   · exact ENNReal.ofReal_ne_top
@@ -269,7 +279,7 @@ theorem proof_3_1 : claim_3_1 := by
     rw [← h1, hμ _ ω.2.1, K.law_cyl ω.2.1]
   · intro h hh hw
     refine ⟨?_, ⟨?_, ?_, ?_⟩, ?_⟩
-    · rw [cond_apply trivial]; simp
+    · rw [cond_apply MeasurableSet.of_discrete]; simp
     · intro u hu
       have hu := (T.mem_Omega hh).1 hu
       have hl := T.node_length hh
@@ -294,7 +304,7 @@ theorem proof_3_2 : claim_3_2 := by
   · simp [valuation]
   · simp [valuation]
   · intro S h h' e f hef hf
-    refine ⟨?_, by simpa [valuation, occurred] using hf⟩
+    refine ⟨?_, by simp only [valuation]; exact decide_eq_true hf⟩
     simp only [valuation, occurred, Set.mem_setOf_eq, decide_eq_false_iff_not]
     intro he
     have := List.prefix_of_prefix_length_le he hf (by simp)
@@ -465,7 +475,7 @@ theorem ex_law (P : List Bool → Prop) [DecidablePred P] :
     · simp only [Finset.coe_map, Set.mem_image, Finset.mem_coe, Finset.mem_filter]
       rintro ⟨p, hp, rfl⟩
       exact hp.2
-  rw [hset, ← Finset.sum_measure_singleton, ENNReal.toReal_sum (fun _ _ => measure_ne_top _ _),
+  rw [hset, ← sum_measure_singleton, ENNReal.toReal_sum (fun _ _ => measure_ne_top _ _),
     Finset.sum_map, Finset.sum_filter, Fintype.sum_prod_type]
   simp only [Function.Embedding.coeFn_mk, exKernel.law_singleton, b, ex_w3, Fintype.sum_bool]
   simp only [reduceIte, Bool.true_eq_false, Bool.false_eq_true]
@@ -488,32 +498,49 @@ theorem proof_3_4 : claim_3_4 := by
           ⨆ k ≤ 2, MeasurableSpace.comap (fun ω => exCoarse (exTree.H k ω)) ⊤ :=
         le_iSup₂_of_le 1 (by norm_num) le_rfl
       exact h1 _ ⟨{1}, trivial, rfl⟩
-    have e1 := ex_law fun l => exCoarse (l.take 1) = 1 ∧ exCoarse (l.take 2) = 3
-    have e2 := ex_law fun l => (exCoarse (l.take 1) = 1 ∧ exCoarse (l.take 2) = 3) ∧
-      exCoarse (l.take 3) = 4
-    have e3 := ex_law fun l => exCoarse (l.take 2) = 3
-    have e4 := ex_law fun l => exCoarse (l.take 2) = 3 ∧ exCoarse (l.take 3) = 4
-    simp [exCoarse] at e1 e2 e3 e4
+    have e1 : (exKernel.law {ω | exCoarse (ω.1.take 1) = 1 ∧ exCoarse (ω.1.take 2) = 3}).toReal =
+        1 / 2 := by
+      rw [ex_law fun l => exCoarse (l.take 1) = 1 ∧ exCoarse (l.take 2) = 3]
+      norm_num [exCoarse]
+    have e2 : (exKernel.law {ω | (exCoarse (ω.1.take 1) = 1 ∧ exCoarse (ω.1.take 2) = 3) ∧
+        exCoarse (ω.1.take 3) = 4}).toReal = 1 / 8 := by
+      rw [ex_law fun l => (exCoarse (l.take 1) = 1 ∧ exCoarse (l.take 2) = 3) ∧
+        exCoarse (l.take 3) = 4]
+      norm_num [exCoarse]
+    have e3 : (exKernel.law {ω | exCoarse (ω.1.take 2) = 3}).toReal = 1 := by
+      rw [ex_law fun l => exCoarse (l.take 2) = 3]
+      norm_num [exCoarse]
+    have e4 : (exKernel.law {ω | exCoarse (ω.1.take 2) = 3 ∧ exCoarse (ω.1.take 3) = 4}).toReal =
+        1 / 2 := by
+      rw [ex_law fun l => exCoarse (l.take 2) = 3 ∧ exCoarse (l.take 3) = 4]
+      norm_num [exCoarse]
     have key := H 2 (by simp [exTree]) _ hA 3 4 ?_
     · have := congrArg ENNReal.toReal key
-      rw [cond_toReal _ trivial, cond_toReal _ trivial] at this
-      simp only [← Set.setOf_and, HistTree.H] at this
-      norm_num at this
-      norm_num [e1, e2, e3, e4] at this
+      rw [cond_toReal _ MeasurableSet.of_discrete, cond_toReal _ MeasurableSet.of_discrete] at this
+      have h2 : (1 / 8 : ℝ) / (1 / 2) = (1 / 2) / 1 :=
+        (congrArg₂ (· / ·) e2 e1).symm.trans (this.trans (congrArg₂ (· / ·) e4 e3))
+      norm_num at h2
     · intro h0
-      have := congrArg ENNReal.toReal h0
-      simp only [← Set.setOf_and, HistTree.H] at this
-      norm_num [e1] at this
+      have h1 := (congrArg ENNReal.toReal h0).symm.trans e1
+      norm_num at h1
   · refine ⟨[true, false], [false, false], ex_node2 _, ex_node2 _, by simp, rfl, by simp [exTree],
       rfl, by rw [ex_w2]; norm_num, by rw [ex_w2]; norm_num, 4, fun h => ?_⟩
     have := congrArg ENNReal.toReal h
-    rw [cond_toReal _ trivial, cond_toReal _ trivial] at this
-    simp only [← Set.setOf_and, HistTree.H] at this
-    have e1 := ex_law fun l => l.take 2 = [true, false]
-    have e2 := ex_law fun l => l.take 2 = [true, false] ∧ exCoarse (l.take 3) = 4
-    have e3 := ex_law fun l => l.take 2 = [false, false]
-    have e4 := ex_law fun l => l.take 2 = [false, false] ∧ exCoarse (l.take 3) = 4
-    simp [exCoarse] at e1 e2 e3 e4
-    norm_num [e1, e2, e3, e4] at this
+    rw [cond_toReal _ MeasurableSet.of_discrete, cond_toReal _ MeasurableSet.of_discrete] at this
+    have e1 : ∀ i, (exKernel.law {ω | ω.1.take 2 = [i, false]}).toReal = 1 / 2 := by
+      intro i
+      rw [ex_law fun l => l.take 2 = [i, false]]
+      cases i <;> norm_num
+    have e2 : (exKernel.law {ω | ω.1.take 2 = [true, false] ∧
+        exCoarse (ω.1.take 3) = 4}).toReal = 1 / 8 := by
+      rw [ex_law fun l => l.take 2 = [true, false] ∧ exCoarse (l.take 3) = 4]
+      norm_num [exCoarse]
+    have e3 : (exKernel.law {ω | ω.1.take 2 = [false, false] ∧
+        exCoarse (ω.1.take 3) = 4}).toReal = 3 / 8 := by
+      rw [ex_law fun l => l.take 2 = [false, false] ∧ exCoarse (l.take 3) = 4]
+      norm_num [exCoarse]
+    have h2 : (1 / 8 : ℝ) / (1 / 2) = (3 / 8) / (1 / 2) :=
+      (congrArg₂ (· / ·) e2 (e1 true)).symm.trans (this.trans (congrArg₂ (· / ·) e3 (e1 false)))
+    norm_num at h2
 
 end Nightfall.Realization
