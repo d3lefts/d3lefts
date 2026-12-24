@@ -26,6 +26,25 @@ theorem prob_zero_le {X : Ω → ℝ} (hm : AEMeasurable X μ)
   show (1 : ℝ) ≤ 1 - X ω
   rw [h2, sub_zero]
 
+theorem integral_sum_of {α : Type*} (s : Finset α) (f : α → Ω → ℝ)
+    (h : ∀ a, Integrable (f a) μ) : Integrable (fun ω => ∑ a ∈ s, f a ω) μ ∧
+      ∫ ω, ∑ a ∈ s, f a ω ∂μ = ∑ a ∈ s, ∫ ω, f a ω ∂μ := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih =>
+    simp only [Finset.sum_insert ha]
+    exact ⟨(h a).add ih.1, by rw [integral_add (h a) ih.1, ih.2]⟩
+
+theorem prod_le_pow_of {α : Type*} (s : Finset α) (f : α → ℝ) {q : ℝ} (h0 : ∀ a, 0 ≤ f a)
+    (h : ∀ a, f a ≤ q) : 0 ≤ ∏ a ∈ s, f a ∧ ∏ a ∈ s, f a ≤ q ^ s.card := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih =>
+    rw [Finset.prod_insert ha, Finset.card_insert_of_notMem ha, pow_succ']
+    exact ⟨mul_nonneg (h0 a) ih.1, mul_le_mul (h a) ih.2 ih.1 ((h0 a).trans (h a))⟩
+
 /-- The mean of an outcome is the sum of its means over the picks. -/
 theorem mean_of_picks {α : Type*} [Fintype α] {X : Ω → ℝ} {J : Ω → α} (hi : Integrable X μ)
     (hJ : ∀ a, MeasurableSet {ω | J ω = a}) :
@@ -42,7 +61,7 @@ theorem mean_of_picks {α : Type*} [Fintype α] {X : Ω → ℝ} {J : Ω → α}
   calc ∫ ω, X ω ∂μ = ∫ ω, ∑ a, Set.indicator {ω | J ω = a} X ω ∂μ :=
         integral_congr_ae (Filter.Eventually.of_forall h1)
     _ = ∑ a, ∫ ω, Set.indicator {ω | J ω = a} X ω ∂μ :=
-        integral_finset_sum _ fun a _ => hi.indicator (hJ a)
+        (integral_sum_of _ _ fun a => hi.indicator (hJ a)).2
     _ = _ := Finset.sum_congr rfl fun a _ => integral_indicator (hJ a)
 
 /-- All `L` independent outcomes vanish with probability at most `(1 - q)^L`. -/
@@ -55,9 +74,9 @@ theorem all_zero_le {L : ℕ} {X : Fin L → Ω → ℝ} (hind : iIndepFun X μ)
     ext ω
     simp
   rw [h2, measureReal_def, h1, ENNReal.toReal_prod]
-  refine (Finset.prod_le_prod (fun l _ => ENNReal.toReal_nonneg) fun l _ => h l).trans
+  refine (prod_le_pow_of _ _ (fun l => ENNReal.toReal_nonneg) fun l => h l).2.trans
     (le_of_eq ?_)
-  rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  rw [Finset.card_univ, Fintype.card_fin]
 
 end Outcomes
 
