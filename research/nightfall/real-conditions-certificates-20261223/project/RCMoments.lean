@@ -28,6 +28,19 @@ theorem tpow_zero_vec {r : ℕ} (hr : 1 ≤ r) : tpow K r (0 : V) = 0 := by
   have h := tpow_smul r (0 : K) (0 : V)
   rwa [zero_smul, zero_pow (by omega), zero_smul] at h
 
+/-- `P / J ≅ O` by the identity on representatives, for subspaces `J, P, O` of one space. -/
+def QuotientIs (P J O : Submodule K V) : Prop :=
+  ∃ e : (↥P ⧸ J.submoduleOf P) ≃ₗ[K] O, ∀ t : P, (e (Submodule.Quotient.mk t) : V) = t
+
+theorem quotientIs_of_eq {P J O : Submodule K V} (hJ : J = ⊥) (hO : P = O) :
+    QuotientIs P J O := by
+  subst hO
+  have h : J.submoduleOf P = ⊥ := by
+    rw [hJ, Submodule.eq_bot_iff]
+    intro x hx
+    exact Subtype.ext hx
+  exact ⟨Submodule.quotEquivOfEqBot _ h, fun t => rfl⟩
+
 end General
 
 section Obstruction
@@ -63,21 +76,13 @@ theorem moments_inter_eq_bot (Φ : (σ → K) →ₗ[K] (ι → K)) (W : Submodu
 `(L(D) ∩ L(Z'_r)) / L(D ∩ Z'_r)` is `O_r`. -/
 theorem linear_obstruction [CharZero K] (Φ : (σ → K) →ₗ[K] (ι → K)) (W : Submodule K (σ → K))
     {r : ℕ} (hr : 1 ≤ r) (hd : r ≤ dRel Φ W) :
-    ∃ e : (↥(commonMoments Φ W r) ⧸ (moments (K := K) r
-        ((codeQuot Φ W : Set (QuotSpace Φ W)) ∩ localSet K (siteVec Φ W) r)).submoduleOf
-          (commonMoments Φ W r)) ≃ₗ[K] codeDefect Φ W r,
-      ∀ t : commonMoments Φ W r,
-        (e (Submodule.Quotient.mk t) : ⨂[K] _ : Fin r, QuotSpace Φ W) = t := by
+    @QuotientIs K _ (⨂[K] _ : Fin r, QuotSpace Φ W) _ _ (commonMoments Φ W r)
+      (moments (K := K) r
+        ((codeQuot Φ W : Set (QuotSpace Φ W)) ∩ localSet K (siteVec Φ W) r))
+      (codeDefect Φ W r) := by
   have : Infinite K := CharZero.infinite K
-  have hbot : (moments (K := K) r ((codeQuot Φ W : Set (QuotSpace Φ W)) ∩
-      localSet K (siteVec Φ W) r)).submoduleOf (commonMoments Φ W r) = ⊥ := by
-    rw [moments_inter_eq_bot Φ W hr hd]
-    rw [Submodule.eq_bot_iff]
-    intro x hx
-    exact Subtype.ext hx
-  have heq : commonMoments Φ W r = codeDefect Φ W r :=
+  exact quotientIs_of_eq (moments_inter_eq_bot Φ W hr hd)
     (codeDefect_eq Φ W (Nat.cast_ne_zero.mpr r.factorial_ne_zero)).symm
-  exact ⟨(Submodule.quotEquivOfEqBot _ hbot).trans (LinearEquiv.ofEq _ _ heq), fun t => rfl⟩
 
 end Obstruction
 

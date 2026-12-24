@@ -256,6 +256,16 @@ theorem evenCode_dRel : dRel (evenCode K) (evenSpace K) = 2 := by
       have a2 := e2 (by decide)
       exact ⟨(by linear_combination a1 - a2), (by linear_combination a1 - a0)⟩
 
+omit [DecidableEq K] in
+theorem sub_sub_mem {E : Type} [AddCommGroup E] [Module K E] {P : Submodule K E} {a b c : E}
+    (ha : a ∈ P) (hb : b ∈ P) (hc : c ∈ P) : a - b - c ∈ P :=
+  P.sub_mem (P.sub_mem ha hb) hc
+
+omit [DecidableEq K] in
+theorem sub_add_sub_mem {E : Type} [AddCommGroup E] [Module K E] {P : Submodule K E}
+    {a b c d : E} (ha : a ∈ P) (hb : b ∈ P) (hc : c ∈ P) (hd : d ∈ P) : a - b + c - d ∈ P :=
+  P.sub_mem (P.add_mem (P.sub_mem ha hb) hc) hd
+
 theorem even_identity {V : Type} [AddCommGroup V] [Module K V] (a b c : V) :
     tpow K 2 ((a + b) + (b + c)) - tpow K 2 (a + b) - tpow K 2 (b + c) =
       tpow K 2 (-(a + b + c)) - tpow K 2 a + tpow K 2 b - tpow K 2 c := by
@@ -308,11 +318,11 @@ theorem evenCode_common : commonMoments (evenCode K) (evenSpace K) 2 ≠ ⊥ := 
     fun x => Submodule.subset_span ⟨_, ⟨x, rfl⟩, rfl⟩
   have h1 : t ∈ moments 2 (codeQuot Φ W : Set (QuotSpace Φ W)) := by
     rw [ht]
-    exact Submodule.sub_mem _ (Submodule.sub_mem _ (hD _) (hD _)) (hD _)
+    exact @sub_sub_mem K _ (⨂[K] _ : Fin 2, QuotSpace Φ W) _ _ _ _ _ _ (hD _) (hD _) (hD _)
   have hS := siteVec_sq_mem Φ W
   have h2 : t ∈ moments 2 (localSet K (siteVec Φ W) 2) := by
     rw [hid]
-    exact Submodule.sub_mem _ (Submodule.add_mem _ (Submodule.sub_mem _ (hS 3) (hS 0)) (hS 1))
+    exact @sub_add_sub_mem K _ (⨂[K] _ : Fin 2, QuotSpace Φ W) _ _ _ _ _ _ _ (hS 3) (hS 0) (hS 1)
       (hS 2)
   intro hbot
   have h0 : t = 0 := by

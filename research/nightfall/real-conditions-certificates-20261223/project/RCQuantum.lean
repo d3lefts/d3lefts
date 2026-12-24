@@ -236,7 +236,7 @@ theorem threshold_chain {Φ : (σ → ZMod 2) →ₗ[ZMod 2] (ι → ZMod 2)} (h
 /-- **Theorem 4.7, the point.** At `W = 0` the threshold is the minimum distance. -/
 theorem threshold_point {Φ : (σ → ZMod 2) →ₗ[ZMod 2] (ι → ZMod 2)} (hΦ : Function.Injective Φ)
     (h0 : (⊥ : Submodule (ZMod 2) (σ → ZMod 2)) ≠ ⊤) :
-    tau (extCode K Φ) (extSpace K ⊥) = dRel Φ ⊥ ∧ dRel Φ ⊥ = minDist (binCode Φ) := by
+    tau (extCode K Φ) (extSpace K (⊥ : Submodule (ZMod 2) (σ → ZMod 2))) = dRel Φ ⊥ ∧ dRel Φ ⊥ = minDist (binCode Φ) := by
   have hbot : extSpace K (⊥ : Submodule (ZMod 2) (σ → ZMod 2)) = ⊥ := by
     unfold extSpace
     refine Submodule.span_eq_bot.mpr ?_
