@@ -1,0 +1,10 @@
+{
+  "id": "dynamics-of-realization-lean",
+  "directory": "research/nightfall/dynamics-of-realization-lean-20261224",
+  "modules": [
+    "DRProbe"
+  ],
+  "declarations": [
+    "hasAll"
+  ]
+}
