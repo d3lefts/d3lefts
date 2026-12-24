@@ -215,7 +215,8 @@ theorem proof_6_2 : claim_6_2 := by
     rw [ContinuousLinearMap.adjoint_inner_right, hb, map_smul, map_smul, inner_smul_right,
       ← hQi (U t (b i)), ← hQs, inner_self_eq_norm_sq_to_K, hQi]
     norm_cast
-    rw [← Complex.ofReal_mul, Complex.ofReal_re]
+    exact (by rw [← Complex.ofReal_mul, Complex.ofReal_re] :
+      (((lam i : ℝ) : ℂ) * ((‖Q (U t (b i))‖ ^ 2 : ℝ) : ℂ)).re = lam i * ‖Q (U t (b i))‖ ^ 2)
   rw [htrace]
   refine (Finset.sum_le_sum fun i _ => hterm i).trans ?_
   rw [← Finset.sum_mul, hsum, one_mul]

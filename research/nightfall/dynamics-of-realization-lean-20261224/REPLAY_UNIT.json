@@ -3,17 +3,31 @@
   "directory": "research/nightfall/dynamics-of-realization-lean-20261224",
   "modules": [
     "DRP61",
-    "DRP12",
-    "CMP13"
+    "CMP6",
+    "CMP13",
+    "CMP3",
+    "CMP5"
   ],
   "declarations": [
     "Nightfall.Realization.proof_6_1",
-    "Nightfall.Realization.proof_5_6",
-    "Nightfall.Realization.proof_6_4",
-    "Nightfall.Realization.proof_6_5",
-    "Nightfall.Realization.proof_8_8",
-    "Nightfall.Realization.proof_12_2",
-    "Nightfall.Realization.proof_13_1",
-    "Nightfall.Realization.proof_13_2"
+    "Nightfall.Monograph.proof_6_1",
+    "Nightfall.Monograph.proof_8_1",
+    "Nightfall.Monograph.proof_8_2",
+    "Nightfall.Monograph.proof_10_2",
+    "Nightfall.Monograph.proof_11_4",
+    "Nightfall.Monograph.proof_12_2",
+    "Nightfall.Monograph.proof_13_1",
+    "Nightfall.Monograph.proof_13_2",
+    "Nightfall.Monograph.proof_3_relations",
+    "Nightfall.Monograph.proof_3_1",
+    "Nightfall.Monograph.proof_3_2",
+    "Nightfall.Monograph.proof_3_3",
+    "Nightfall.Monograph.proof_3_4",
+    "Nightfall.Monograph.proof_3_certificate",
+    "Nightfall.Monograph.proof_5_ledger",
+    "Nightfall.Monograph.proof_5_1_2",
+    "Nightfall.Monograph.proof_5_3",
+    "Nightfall.Monograph.proof_5_examples",
+    "Nightfall.Monograph.proof_5_4"
   ]
 }

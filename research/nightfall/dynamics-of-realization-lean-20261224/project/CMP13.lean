@@ -42,7 +42,7 @@ theorem proof_12_2 : claim_12_2 := by
   · intro A _ _ a₀
     unfold shannon
     refine Finset.sum_eq_zero fun a _ => ?_
-    split_ifs <;> simp
+    by_cases h : a = a₀ <;> simp [h]
 
 theorem proof_13_1 : claim_13_1 := by
   intro R E B E' B' E'' B'' Y _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ D D' D'' s s' s'' TE TB UE UB hs hs' hs''
@@ -168,10 +168,10 @@ theorem pos_sub_neg (j : E) : j ⊔ 0 - (-j) ⊔ 0 = j := by
   rw [zero_sub] at h2
   rw [sup_comm j 0, ← h2]; abel
 
-theorem pos_inf_neg (j : E) : j ⊔ 0 ⊓ ((-j) ⊔ 0) = 0 := by
+theorem pos_inf_neg (j : E) : (j ⊔ 0) ⊓ ((-j) ⊔ 0) = 0 := by
   have h1 := sub_inf_self (j ⊔ 0) ((-j) ⊔ 0)
   rw [pos_sub_neg] at h1
-  have h2 : j ⊔ 0 ⊓ ((-j) ⊔ 0) = j ⊔ 0 - (j ⊔ 0 - j ⊔ 0 ⊓ ((-j) ⊔ 0)) := by abel
+  have h2 : (j ⊔ 0) ⊓ ((-j) ⊔ 0) = j ⊔ 0 - (j ⊔ 0 - (j ⊔ 0) ⊓ ((-j) ⊔ 0)) := by abel
   rw [h2, ← h1, sub_self]
 
 variable (τ : Reversal E)
