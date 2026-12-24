@@ -130,8 +130,8 @@ theorem ConfigMorphism.map_defect (T : ConfigMorphism Φ W Φ' W') (r : ℕ) :
     exact ⟨powMap_moments r _ T.map_code ht'.1, powMap_moments r _ (T.map_localSet r) ht'.2⟩
   · exact powMap_injOn r T.toMap _ T.injOn t ht'.1
 
-theorem finrank_le_of_injOn {F E E' : Type} [Field F] [AddCommGroup E] [Module F E] [AddCommGroup E']
-    [Module F E'] [Module.Finite F E'] (f : E →ₗ[F] E') (P : Submodule F E) (P' : Submodule F E')
+theorem finrank_le_of_injOn {F E E' : Type} [Field F] [AddCommGroup E] [Module F E]
+    [AddCommGroup E'] [Module F E'] [Module.Finite F E'] (f : E →ₗ[F] E') (P : Submodule F E) (P' : Submodule F E')
     (h : ∀ t ∈ P, f t ∈ P' ∧ (f t = 0 → t = 0)) :
     Module.finrank F P ≤ Module.finrank F P' := by
   let g : P →ₗ[F] P' := f.restrict fun t ht => (h t ht).1
@@ -142,8 +142,9 @@ theorem finrank_le_of_injOn {F E E' : Type} [Field F] [AddCommGroup E] [Module F
 
 theorem ConfigMorphism.finrank_defect_le (T : ConfigMorphism Φ W Φ' W') (r : ℕ) :
     Module.finrank K (codeDefect Φ W r) ≤ Module.finrank K (codeDefect Φ' W' r) :=
-  @finrank_le_of_injOn K _ (⨂[K] _ : Fin r, QuotSpace Φ W) (⨂[K] _ : Fin r, QuotSpace Φ' W')
-    _ _ _ _ inferInstance (powMap r T.toMap) _ _ (T.map_defect r)
+  @finrank_le_of_injOn K (⨂[K] _ : Fin r, QuotSpace Φ W) (⨂[K] _ : Fin r, QuotSpace Φ' W')
+    _ _ _ _ _ inferInstance (powMap r T.toMap) (codeDefect Φ W r) (codeDefect Φ' W' r)
+    (T.map_defect r)
 
 /-- The certificate threshold does not increase. -/
 theorem ConfigMorphism.tau_le (T : ConfigMorphism Φ W Φ' W') (hΦ : Function.Injective Φ)
