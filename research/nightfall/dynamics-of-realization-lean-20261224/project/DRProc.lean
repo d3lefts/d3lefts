@@ -85,6 +85,7 @@ theorem gen_ind (q : 𝒞 → 𝒞 → ℝ → ℝ) (r : ℝ) (c x : 𝒞) :
   by_cases h : x = c
   · subst h
     refine Finset.sum_congr rfl fun d hd => ?_
+    show q d x r * ((if d = x then 1 else 0) - if x = x then 1 else 0) = _
     have hd' : d ≠ x := Finset.ne_of_mem_erase hd
     rw [if_neg hd', if_neg hd'.symm, if_pos rfl, if_pos rfl]; ring
   · rw [Finset.sum_eq_single c, Finset.sum_eq_single x]
@@ -97,7 +98,7 @@ theorem gen_ind (q : 𝒞 → 𝒞 → ℝ → ℝ) (r : ℝ) (c x : 𝒞) :
 theorem JumpProcess.gInd_int (h : JumpProcess T q μ X) (c : 𝒞) :
     Integrable (gInd q X c) ((volume.restrict (Ioc 0 T)).prod μ) := by
   unfold gInd
-  refine integrable_finset_sum _ fun d hd => ?_
+  refine (int_fsum _ fun d hd => ?_).1
   have hd' : d ≠ c := Finset.ne_of_mem_erase hd
   exact (h.activity c d hd'.symm).sub (h.activity d c hd')
 
@@ -106,19 +107,17 @@ theorem JumpProcess.slice (h : JumpProcess T q μ X) {A : Set Ω} (hA : Measurab
   have hi : ∀ d, Integrable (fun ω => if X r ω = d then (1 : ℝ) else 0) (μ.restrict A) := by
     intro d
     have := (integrable_const (1 : ℝ) (μ := μ.restrict A)).indicator (h.meas r d)
-    exact this
+    rwa [← ind_eq] at this
   have hv : ∀ d, ∫ ω in A, (if X r ω = d then (1 : ℝ) else 0) ∂μ = pm μ X A d r := by
     intro d
-    have e : (fun ω => if X r ω = d then (1 : ℝ) else 0) =
-        {ω | X r ω = d}.indicator fun _ => 1 := rfl
-    rw [e, integral_indicator (h.meas r d), setIntegral_const, smul_eq_mul, mul_one,
+    rw [ind_eq (X r) d, integral_indicator (h.meas r d), setIntegral_const, smul_eq_mul, mul_one,
       measureReal_restrict_apply (h.meas r d), pm, inter_comm]
   unfold gInd inflow
-  rw [integral_finset_sum]
-  · refine Finset.sum_congr rfl fun d _ => ?_
-    rw [integral_sub ((hi d).const_mul _) ((hi c).const_mul _), integral_const_mul,
-      integral_const_mul, hv, hv]
-  · intro d _; exact ((hi d).const_mul _).sub ((hi c).const_mul _)
+  refine (int_fsum _ fun d _ => ((hi d).const_mul (q c d r)).sub
+    ((hi c).const_mul (q d c r))).2.trans ?_
+  refine Finset.sum_congr rfl fun d _ => ?_
+  rw [integral_sub ((hi d).const_mul _) ((hi c).const_mul _), integral_const_mul,
+    integral_const_mul, hv, hv]
 
 /-- **Master identity.** On an event of the realized past at `s`, the weights satisfy the forward
 equation from time `s` on. -/
@@ -142,12 +141,10 @@ theorem JumpProcess.master (h : JumpProcess T q μ X) {s t : ℝ} (hs : 0 ≤ s)
       have hi : ∀ r, Integrable (fun ω => if X r ω = c then (1 : ℝ) else 0) (μ.restrict A) := by
         intro r
         have := (integrable_const (1 : ℝ) (μ := μ.restrict A)).indicator (h.meas r c)
-        exact this
+        rwa [← ind_eq] at this
       have hv : ∀ r, ∫ ω in A, (if X r ω = c then (1 : ℝ) else 0) ∂μ = pm μ X A c r := by
         intro r
-        have e : (fun ω => if X r ω = c then (1 : ℝ) else 0) =
-            {ω | X r ω = c}.indicator fun _ => 1 := rfl
-        rw [e, integral_indicator (h.meas r c), setIntegral_const, smul_eq_mul, mul_one,
+        rw [ind_eq (X r) c, integral_indicator (h.meas r c), setIntegral_const, smul_eq_mul, mul_one,
           measureReal_restrict_apply (h.meas r c), pm, inter_comm]
       rw [integral_sub (hi t) (hi s), hv, hv]
     rw [← hL]

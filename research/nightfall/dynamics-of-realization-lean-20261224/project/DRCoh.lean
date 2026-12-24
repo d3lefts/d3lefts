@@ -143,7 +143,7 @@ theorem proof_5_1 : claim_5_1 := by
       rwa [uIcc_of_le h.time.le] at this
     refine hasDerivWithin_of_integral (a := 0) h.time.le
       (g' := fun t => ∑ d ∈ Finset.univ.erase c, curr ħ R (Ham t) (ψ t) c d) ?_ ?_ ht
-    · refine continuousOn_finset_sum _ fun d _ => ?_
+    · refine contOn_fsum _ fun d _ => ?_
       unfold curr
       refine continuousOn_const.mul (Complex.continuous_im.comp_continuousOn ?_)
       refine hψ.inner ℂ ((R.P c).continuous.comp_continuousOn (hc.clm_apply

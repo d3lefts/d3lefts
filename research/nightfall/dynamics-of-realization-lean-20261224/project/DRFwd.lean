@@ -292,7 +292,7 @@ theorem unique_bdd {s : ℝ}
     exact h1.congr fun x hx => ((hδ c x hx).2).symm
   let D : ℝ := Fintype.card 𝒞
   let u : ℝ → ℝ := fun r => ∑ c, |δ c r|
-  have huc : ContinuousOn u (Icc s T) := continuousOn_finset_sum _ fun c _ => (hc c).abs
+  have huc : ContinuousOn u (Icc s T) := contOn_fsum _ fun c _ => (hc c).abs
   have hle : ∀ c r, |δ c r| ≤ u r := fun c r =>
     Finset.single_le_sum (f := fun c => |δ c r|) (fun d _ => abs_nonneg _) (Finset.mem_univ c)
   have hun : ∀ r, 0 ≤ u r := fun r => Finset.sum_nonneg fun c _ => abs_nonneg _

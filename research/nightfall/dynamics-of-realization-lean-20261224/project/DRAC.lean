@@ -129,4 +129,33 @@ theorem gronwall_zero {u : ℝ → ℝ} {s T K : ℝ} (hc : ContinuousOn u (Icc 
   rw [← hVe t ht, h1, mul_zero] at h2
   exact le_antisymm h2 (h0 t ht)
 
+/-! ### Finite sums -/
+
+theorem int_fsum {ι α : Type} [MeasurableSpace α] {μ : Measure α} (s : Finset ι) {f : ι → α → ℝ}
+    (h : ∀ i ∈ s, Integrable (f i) μ) : Integrable (fun x => ∑ i ∈ s, f i x) μ ∧
+      ∫ x, ∑ i ∈ s, f i x ∂μ = ∑ i ∈ s, ∫ x, f i x ∂μ := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih =>
+    have h1 := ih fun i hi => h i (Finset.mem_insert_of_mem hi)
+    have h2 := h a (Finset.mem_insert_self _ _)
+    simp only [Finset.sum_insert ha]
+    exact ⟨h2.add h1.1, by rw [integral_add h2 h1.1, h1.2]⟩
+
+theorem contOn_fsum {ι α : Type} [TopologicalSpace α] (s : Finset ι) {f : ι → α → ℝ} {U : Set α}
+    (h : ∀ i ∈ s, ContinuousOn (f i) U) : ContinuousOn (fun x => ∑ i ∈ s, f i x) U := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa using continuousOn_const
+  | insert a s ha ih =>
+    simp only [Finset.sum_insert ha]
+    exact (h a (Finset.mem_insert_self _ _)).add
+      (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
+
+theorem ind_eq {α β : Type} [DecidableEq β] (g : α → β) (d : β) :
+    (fun ω => if g ω = d then (1 : ℝ) else 0) = {ω | g ω = d}.indicator fun _ => 1 := by
+  funext ω
+  by_cases h : g ω = d <;> simp [h]
+
 end Nightfall.Realization
