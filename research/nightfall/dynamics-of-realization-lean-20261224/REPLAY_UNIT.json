@@ -6,7 +6,8 @@
     "CMP6",
     "CMP13",
     "CMP3",
-    "CMP5"
+    "CMP5",
+    "CMLaw"
   ],
   "declarations": [
     "Nightfall.Realization.proof_6_1",
@@ -28,6 +29,11 @@
     "Nightfall.Monograph.proof_5_1_2",
     "Nightfall.Monograph.proof_5_3",
     "Nightfall.Monograph.proof_5_examples",
-    "Nightfall.Monograph.proof_5_4"
+    "Nightfall.Monograph.proof_5_4",
+    "Nightfall.Monograph.proof_8_4",
+    "Nightfall.Monograph.proof_8_5",
+    "Nightfall.Monograph.proof_10_4",
+    "Nightfall.Monograph.proof_8_lump",
+    "Nightfall.Monograph.proof_8_3"
   ]
 }

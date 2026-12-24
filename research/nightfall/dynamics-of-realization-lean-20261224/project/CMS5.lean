@@ -86,6 +86,7 @@ noncomputable def currOf {D : Type} (ħ : ℝ) (H : Matrix D D ℂ) : Herm D →
     show 2 / ħ * (H x y * (r • X.1 y x)).im = r * (2 / ħ * (H x y * X.1 y x).im)
     rw [mul_smul_comm, Complex.smul_im, smul_eq_mul]; ring
 
+open Classical in
 /-- **Theorem 5.4.** The dimension at full order is stated through ordered pairs, which count each
 crossing edge twice. -/
 def claim_5_4 : Prop :=

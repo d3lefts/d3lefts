@@ -28,6 +28,12 @@ noncomputable def creat (T : V →ₗ[K] W) (P Q : Submodule K V) : ℤ :=
   Module.finrank K ↥(LinearMap.ker T ⊓ (P ⊔ Q)) -
     Module.finrank K ↥((LinearMap.ker T ⊓ P) ⊔ (LinearMap.ker T ⊓ Q))
 
+/-- `S / D`, for subspaces `D` and `S`. -/
+abbrev QuotBy (D S : Submodule K V) : Type := ↥S ⧸ D.submoduleOf S
+
+/-- The class of an element of `S` in `S / D`. -/
+def qmk (D S : Submodule K V) (x : V) (h : x ∈ S) : QuotBy D S := Submodule.Quotient.mk ⟨x, h⟩
+
 /-- `N_φ(A)`: the linear relations among the features of `A`. -/
 noncomputable def relOn {X : Type} (φ : X → V) (A : Set X) : Submodule K (X →₀ K) :=
   LinearMap.ker (Finsupp.linearCombination K φ) ⊓ Finsupp.supported K K A
@@ -40,11 +46,10 @@ def claim_3_relations : Prop :=
     let P := Submodule.span K (φ '' A)
     let Q := Submodule.span K (φ '' B)
     let R := Submodule.span K (φ '' (A ∩ B))
-    ∃ e : Ob P Q R ≃ₗ[K] (↥(relOn (K := K) φ (A ∪ B)) ⧸
-        (relOn (K := K) φ A ⊔ relOn φ B).submoduleOf (relOn φ (A ∪ B))),
+    ∃ e : Ob P Q R ≃ₗ[K] QuotBy (relOn (K := K) φ A ⊔ relOn φ B) (relOn φ (A ∪ B)),
       ∀ a ∈ Finsupp.supported K K A, ∀ b ∈ Finsupp.supported K K B,
         ∀ (h : Finsupp.linearCombination K φ a ∈ P ⊓ Q) (h' : a - b ∈ relOn (K := K) φ (A ∪ B)),
-          e (Submodule.Quotient.mk ⟨_, h⟩) = Submodule.Quotient.mk ⟨a - b, h'⟩
+          e (Submodule.Quotient.mk ⟨_, h⟩) = qmk _ _ (a - b) h'
 
 /-- **Theorem 3.1**, for any subspaces `R ≤ P ⊓ Q`. The first clause says that spans of features
 are carried to spans of the transformed features. -/

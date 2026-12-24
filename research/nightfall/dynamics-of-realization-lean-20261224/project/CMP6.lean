@@ -320,7 +320,7 @@ theorem sector_persist {𝒞 H Ω 𝓛 : Type} [Fintype 𝒞] [DecidableEq 𝒞]
       refine le_antisymm (h1.trans (le_of_eq ?_)) measureReal_nonneg
       refine h2.trans ?_
       simp
-    exact measureReal_eq_zero_iff.1 h3
+    exact (measureReal_eq_zero_iff (measure_ne_top _ _)).1 h3
   have hall : ∀ᵐ ω ∂M.μ, ∀ c, ω ∉ {ω | M.X 0 ω ∈ Sec c} ∩ {ω | ∃ s ∈ Icc 0 M.T, M.X s ω ∉ Sec c} :=
     ae_all_iff.2 fun c => measure_eq_zero_iff_ae_notMem.1 (hz c)
   filter_upwards [hall] with ω hω t ht

@@ -116,8 +116,7 @@ theorem proof_6_4 : claim_6_4 := by
       ⟨fun h u v hu hv => ?_, fun h x => ?_⟩⟩
     · rw [← hu, hQ, ← hv, h, inner_zero_right]
     · have h1 := h (Q (Ham (P x))) (P x) (hQi _) (hPi _)
-      rw [← hQi, hQ, hQi] at h1
-      exact inner_self_eq_zero.1 h1
+      exact inner_self_eq_zero.1 (by rw [← hQ, hQi]; exact h1)
   · intro 𝒞 H _ _ _ _ ħ R Ham q hħ hH
     have e1 : ∀ d y, ∑ e, (q e : ℂ) • R.P e (R.P d y) = (q d : ℂ) • R.P d y := by
       intro d y
@@ -357,7 +356,11 @@ theorem rabi_comm {ħ ω : ℝ} (hħ : 0 < ħ) (hω : 0 < ω) :
     exact (pow_left_inj₀ (norm_nonneg _) (by positivity) two_ne_zero).1 h1
   refine ContinuousLinearMap.opNorm_eq_of_bounds ha.le (fun v => (hn v).le) fun N _ hN => ?_
   have h1 := hN (EuclideanSpace.single 0 1)
-  rw [hn, EuclideanSpace.norm_single, norm_one, mul_one, mul_one] at h1
+  have h2 : ‖(EuclideanSpace.single 0 1 : EuclideanSpace ℂ (Fin 2))‖ ^ 2 = 1 := by
+    rw [norm2]; simp
+  have h3 : ‖(EuclideanSpace.single 0 1 : EuclideanSpace ℂ (Fin 2))‖ = 1 := by
+    rw [← Real.sqrt_sq (norm_nonneg _), h2, Real.sqrt_one]
+  rw [hn, h3, mul_one, mul_one] at h1
   exact h1
 
 variable {Ω : Type} [MeasurableSpace Ω] {ω : ℝ}

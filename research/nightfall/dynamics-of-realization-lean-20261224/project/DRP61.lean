@@ -157,8 +157,9 @@ noncomputable def redS (v : Joint S Ref A) : Matrix S S ℂ :=
 
 theorem instr_apply {j : Fin n} (z : A j) (U : Matrix (S × A j) (S × A j) ℂ)
     (B : Matrix (A j) (A j) ℂ) (hB : Bᴴ = B) (σ : Matrix S S ℂ) (s s' : S) :
-    instr z U B σ s s' = ∑ y, ∑ s₁, ∑ s₂, (onReg B * U) (s, y) (s₁, z) * σ s₁ s₂ *
-      star ((onReg B * U) (s', y) (s₂, z)) := by
+    instr z U B σ s s' = ∑ y, ∑ s₁, ∑ s₂,
+      (onReg B * U : Matrix (S × A j) (S × A j) ℂ) (s, y) (s₁, z) * σ s₁ s₂ *
+        star ((onReg B * U : Matrix (S × A j) (S × A j) ℂ) (s', y) (s₂, z)) := by
   have h1 : (onReg B : Matrix (S × A j) (S × A j) ℂ)ᴴ = onReg B := by
     unfold onReg
     rw [Matrix.conjTranspose_kronecker, Matrix.conjTranspose_one, hB]
@@ -269,8 +270,8 @@ theorem instr_smul {j : Fin n} (z : A j) (U : Matrix (S × A j) (S × A j) ℂ)
     (B : Matrix (A j) (A j) ℂ) (c : ℂ) (σ : Matrix S S ℂ) :
     instr z U B (c • σ) = c • instr z U B σ := by
   ext s s'
+  show instr z U B (c • σ) s s' = c * instr z U B σ s s'
   unfold instr
-  rw [Matrix.smul_apply]
   simp only [Matrix.smul_kronecker, Matrix.mul_smul, Matrix.smul_mul, Matrix.smul_apply,
     smul_eq_mul, Finset.mul_sum]
 
@@ -289,7 +290,12 @@ theorem compose_add (σ : Matrix S S ℂ) (k : ℕ) :
   | m + 1 => by
     have ih := compose_add σ k m
     show compose z U Q e k _ (m + 1) = compose z U Q e 0 σ ((k + m) + 1)
-    simp only [compose, ih, Nat.zero_add]
+    unfold compose
+    by_cases h : k + m < n
+    · have h' : 0 + (k + m) < n := by omega
+      have hf : (⟨0 + (k + m), h'⟩ : Fin n) = ⟨k + m, h⟩ := Fin.ext (Nat.zero_add _)
+      rw [dif_pos h, dif_pos h', ih, hf]
+    · rw [dif_neg h, dif_neg (by omega), ih]
 
 end Compose
 
@@ -303,7 +309,7 @@ variable {n : ℕ} {S Ref E Ω : Type} [Fintype S] [DecidableEq S] [Fintype Ref]
 /-- The joint state at the start of stage `k` (at the end of the protocol for `k = n`). -/
 noncomputable def StableProtocol.Φ : ℕ → Joint S Ref A
   | 0 => WithLp.toLp 2 fun i => if i.2.2 = P.z then P.Ψ (i.1, i.2.1) else 0
-  | k + 1 => if h : k < n then (P.stage ⟨k, h⟩).ψ (P.stage ⟨k, h⟩).T else P.Φ k
+  | k + 1 => if h : k < n then (P.stage ⟨k, h⟩).ψ (P.stage ⟨k, h⟩).T else StableProtocol.Φ k
 
 theorem StableProtocol.start_eq : ∀ k (h : k < n), (P.stage ⟨k, h⟩).ψ 0 = P.Φ k
   | 0, h => P.start h
@@ -330,7 +336,7 @@ theorem StableProtocol.br_fresh (e : Fin n → E) : ∀ k ≤ n, ∀ (i : Fin n)
     have hne : i ≠ ⟨k, hk⟩ := fun h => by
       have := congrArg Fin.val h
       simp at this; omega
-    rw [P.br_fresh e k (Nat.le_of_succ_le hk) i (Nat.le_of_succ_le hi), mul_zero]
+    rw [StableProtocol.br_fresh e k (Nat.le_of_succ_le hk) i (Nat.le_of_succ_le hi), mul_zero]
     show Function.update a ⟨k, hk⟩ x i ≠ P.z i
     rw [Function.update_of_ne hne]; exact ha
 
@@ -347,7 +353,7 @@ theorem StableProtocol.br_red (e : Fin n → E) : ∀ k ≤ n, redS (P.br e k) =
   | k + 1, hk => by
     rw [P.br_succ e k hk, stage_step ⟨k, hk⟩ (P.z ⟨k, hk⟩) _ _ (P.Q_herm _ _) _
       (P.br_fresh e k (Nat.le_of_succ_le hk) ⟨k, hk⟩ le_rfl),
-      P.br_red e k (Nat.le_of_succ_le hk)]
+      StableProtocol.br_red e k (Nat.le_of_succ_le hk)]
     show _ = compose P.z P.U P.Q e 0 P.ρ (k + 1)
     simp only [compose, Nat.zero_add]
     rw [dif_pos hk]; rfl
@@ -410,7 +416,7 @@ theorem StableProtocol.persist (j : Fin n) : ∀ᵐ ω ∂P.μ, ∀ t ∈ Icc 0 
       refine le_antisymm (h1.trans (le_of_eq ?_)) measureReal_nonneg
       refine h2.trans ?_
       simp
-    exact measureReal_eq_zero_iff.1 h3
+    exact (measureReal_eq_zero_iff (measure_ne_top _ _)).1 h3
   have hall : ∀ᵐ ω ∂M.μ, ∀ c, ω ∉ {ω | M.X 0 ω ∈ Sec c} ∩ {ω | ∃ s ∈ Icc 0 M.T, M.X s ω ∉ Sec c} :=
     ae_all_iff.2 fun c => measure_eq_zero_iff_ae_notMem.1 (hz c)
   rw [show M.μ = P.μ from P.stage_μ j] at hall
@@ -429,7 +435,7 @@ theorem StableProtocol.carry : ∀ k (hk : k < n), ∀ᵐ ω ∂P.μ, ∀ i : Fi
     obtain rfl : i = ⟨0, hk⟩ := Fin.ext (Nat.le_zero.1 hi)
     rfl
   | k + 1, hk => by
-    filter_upwards [P.carry k (Nat.lt_of_succ_lt hk), P.handover k hk,
+    filter_upwards [StableProtocol.carry k (Nat.lt_of_succ_lt hk), P.handover k hk,
       P.persist ⟨k + 1, hk⟩] with ω h1 h2 h3 i hi
     rcases Nat.lt_or_ge i.1 (k + 1) with hlt | hge
     · have hle : i.1 ≤ k := Nat.lt_succ_iff.1 hlt
