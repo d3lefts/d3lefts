@@ -195,10 +195,39 @@ theorem contr_flagSwap : Contr flagSwap := by
   simp
   ring
 
+/-- A real diagonal two-by-two operator. -/
+def diag2 (a b : ℝ) : Matrix (Fin 2) (Fin 2) ℂ := !![(a : ℂ), 0; 0, (b : ℂ)]
+
+theorem diag2_zero (a b : ℝ) : diag2 a b *ᵥ ![1, 0] = ![(a : ℂ), 0] := by
+  funext i; fin_cases i <;> simp [diag2, Matrix.mulVec, dotProduct]
+
+theorem diag2_one (a b : ℝ) : diag2 a b *ᵥ ![0, 1] = ![0, (b : ℂ)] := by
+  funext i; fin_cases i <;> simp [diag2, Matrix.mulVec, dotProduct]
+
+theorem diag2_law (a b : ℝ) : (diag2 a b * ketbra ![1, 0] * (diag2 a b)ᴴ).trace.re = a * a ∧
+    (diag2 a b * ketbra ![0, 1] * (diag2 a b)ᴴ).trace.re = b * b := by
+  unfold ketbra
+  rw [kraus_vecMulVec, kraus_vecMulVec, diag2_zero, diag2_one, Matrix.trace_vecMulVec,
+    Matrix.trace_vecMulVec]
+  constructor <;> simp [dotProduct, Fin.sum_univ_two]
+
+theorem diag2_sq (a b : ℝ) : (diag2 a b)ᴴ * diag2 a b = !![((a * a : ℝ) : ℂ), 0; 0, ((b * b : ℝ) : ℂ)] := by
+  ext i j
+  rw [Matrix.mul_apply]
+  fin_cases i <;> fin_cases j <;>
+    simp [diag2, Fin.sum_univ_two, Matrix.conjTranspose_apply]
+
+theorem diag2_cross (a b : ℝ) : diag2 a b * (Matrix.vecMulVec ![1, 0] (star ![0, 1]) +
+    Matrix.vecMulVec ![0, 1] (star ![1, 0])) * (diag2 a b)ᴴ =
+      !![0, ((a * b : ℝ) : ℂ); ((a * b : ℝ) : ℂ), 0] := by
+  rw [Matrix.mul_add, Matrix.add_mul, kraus_vecMulVec, kraus_vecMulVec, diag2_zero, diag2_one]
+  ext i j
+  rw [Matrix.add_apply, Matrix.vecMulVec_apply, Matrix.vecMulVec_apply]
+  fin_cases i <;> fin_cases j <;> simp [mul_comm]
+
 /-- The instrument that saturates both bounds. -/
 noncomputable def satK (D : ℝ) (e : Bool) (_ : Unit) : Matrix (Fin 2) (Fin 2) ℂ :=
-  if e then !![((√((1 + D) / 2) : ℝ) : ℂ), 0; 0, ((√((1 - D) / 2) : ℝ) : ℂ)]
-  else !![((√((1 - D) / 2) : ℝ) : ℂ), 0; 0, ((√((1 + D) / 2) : ℝ) : ℂ)]
+  if e then diag2 (√((1 + D) / 2)) (√((1 - D) / 2)) else diag2 (√((1 - D) / 2)) (√((1 + D) / 2))
 
 theorem sat_facts {D : ℝ} (h0 : 0 ≤ D) (h1 : D ≤ 1) :
     ((√((1 + D) / 2) : ℝ) : ℂ) * ((√((1 + D) / 2) : ℝ) : ℂ) = ((1 + D) / 2 : ℝ) ∧
@@ -215,9 +244,13 @@ theorem sat_law {D : ℝ} (h0 : 0 ≤ D) (h1 : D ≤ 1) :
     recLaw (satK D) ![0, 1] true = (1 - D) / 2 ∧ recLaw (satK D) ![0, 1] false = (1 + D) / 2 := by
   have a1 : √((1 + D) / 2) * √((1 + D) / 2) = (1 + D) / 2 := Real.mul_self_sqrt (by linarith)
   have a2 : √((1 - D) / 2) * √((1 - D) / 2) = (1 - D) / 2 := Real.mul_self_sqrt (by linarith)
-  refine ⟨?_, ?_, ?_, ?_⟩ <;>
-  · simp [recLaw, krausMap, ketbra, satK, Matrix.trace, Matrix.mul_apply, Fin.sum_univ_two,
-      Matrix.vecMulVec_apply, Matrix.conjTranspose_apply, a1, a2]
+  have e : ∀ v b, recLaw (satK D) v b = (satK D b () * ketbra v * (satK D b ())ᴴ).trace.re := by
+    intro v b; simp [recLaw, krausMap]
+  have d1 := diag2_law (√((1 + D) / 2)) (√((1 - D) / 2))
+  have d2 := diag2_law (√((1 - D) / 2)) (√((1 + D) / 2))
+  rw [a1, a2] at d1 d2
+  rw [e, e, e, e]
+  exact ⟨d1.1, d2.1, d1.2, d2.2⟩
 
 theorem proof_10_2 : claim_10_2 := by
   refine ⟨fun m n E 𝒜 _ _ _ _ _ _ _ K v w hK hvw =>
@@ -227,11 +260,17 @@ theorem proof_10_2 : claim_10_2 := by
   have hK : InstrComplete (satK D) := by
     unfold InstrComplete
     simp only [Fintype.sum_bool, Finset.univ_unique, Finset.sum_singleton]
+    have b1 : √((1 + D) / 2) * √((1 + D) / 2) = (1 + D) / 2 := Real.mul_self_sqrt (by linarith)
+    have b2 : √((1 - D) / 2) * √((1 - D) / 2) = (1 - D) / 2 := Real.mul_self_sqrt (by linarith)
+    simp only [satK, if_true, Bool.false_eq_true, if_false, diag2_sq, b1, b2]
+    have e : ((((1 + D) / 2 : ℝ) : ℂ)) + (((1 - D) / 2 : ℝ) : ℂ) = 1 := by push_cast; ring
     ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [satK, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply, f1, f2]
-    · ring
-    · ring
+    rw [Matrix.add_apply]
+    fin_cases i <;> fin_cases j
+    · simpa using e
+    · simp
+    · simp
+    · simpa [add_comm] using e
   have ho : OrthoPair (![1, 0] : Fin 2 → ℂ) ![0, 1] := by
     refine ⟨?_, ?_, ?_⟩ <;> simp [dotProduct, Fin.sum_univ_two]
   have hD : recTV (satK D) ![1, 0] ![0, 1] = D := by
@@ -251,19 +290,16 @@ theorem proof_10_2 : claim_10_2 := by
       flagOut (satK D) (ketbra (phaseKet (-1) ![1, 0] ![0, 1])))).trace =
       ((2 * √(1 - D ^ 2) : ℝ) : ℂ) := by
     rw [flagOut_eq, flagOut_eq, ← krausMap_sub, ketbra_diff, ← flagOut_eq]
-    have f3' : ((√((1 + D) / 2) : ℝ) : ℂ) * ((√((1 - D) / 2) : ℝ) : ℂ) =
-        ((√(1 - D ^ 2) / 2 : ℝ) : ℂ) := by rw [← Complex.ofReal_mul, f3]
     have hentry : ∀ e, krausMap (satK D e) (Matrix.vecMulVec ![1, 0] (star ![0, 1]) +
         Matrix.vecMulVec ![0, 1] (star ![1, 0])) =
         !![0, ((√(1 - D ^ 2) / 2 : ℝ) : ℂ); ((√(1 - D ^ 2) / 2 : ℝ) : ℂ), 0] := by
       intro e
-      ext i j
-      cases e <;> fin_cases i <;> fin_cases j <;>
-        simp [krausMap, satK, Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMulVec_apply,
-          Matrix.conjTranspose_apply] <;>
-        first
-        | (rw [f3']; push_cast; ring)
-        | (rw [mul_comm, f3']; push_cast; ring)
+      have e1 : ∀ X, krausMap (satK D e) X = satK D e () * X * (satK D e ())ᴴ := by
+        intro X; simp [krausMap]
+      rw [e1]
+      cases e
+      · exact (diag2_cross _ _).trans (by rw [mul_comm, f3])
+      · exact (diag2_cross _ _).trans (by rw [f3])
     simp only [flagOut, hentry]
     simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Fintype.sum_prod_type,
       Fin.sum_univ_two, Fintype.sum_bool, flagSwap, Matrix.of_apply, Matrix.blockDiagonal_apply]

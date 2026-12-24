@@ -48,7 +48,7 @@ theorem cw_bij : Function.Bijective (cw hUC) := by
       have : (Submodule.Quotient.mk x : Cosets C U) =
           Submodule.Quotient.mk (Submodule.Quotient.mk x : Cosets C U).out :=
         (Quotient.out_eq (Submodule.Quotient.mk x : Cosets C U)).symm
-      exact (Submodule.Quotient.eq _).1 this
+      exact (Submodule.Quotient.eq (U.submoduleOf C)).1 this
     refine ⟨(Submodule.Quotient.mk x, ⟨_, hx⟩), Subtype.ext ?_⟩
     simp [cw]
 
@@ -80,18 +80,24 @@ theorem codeMarg_pinch (X : Matrix C C ℂ) (γ : Cosets C U) (S : Finset (Fin n
       show (Submodule.Quotient.mk (cw hUC (δ, u)) : Cosets C U) ≠ γ
       rw [cw_mk]; exact hδ
     · simp
-  rw [codeMarg_apply, codeMarg_apply, hsum]
+  rw [codeMarg_apply, codeMarg_apply]
+  simp only [hp]
+  rw [hsum]
   · refine Finset.sum_congr rfl fun u _ => ?_
     rw [hsum]
     · refine Finset.sum_congr rfl fun v _ => ?_
-      rw [hp, if_pos ⟨cw_mk hUC (γ, u), cw_mk hUC (γ, v)⟩]
+      rw [if_pos (show (Submodule.Quotient.mk (cw hUC (γ, u)) : Cosets C U) = γ ∧
+        (Submodule.Quotient.mk (cw hUC (γ, v)) : Cosets C U) = γ from
+          ⟨cw_mk hUC (γ, u), cw_mk hUC (γ, v)⟩)]
       have c1 : ∀ (w : U) (i : Fin n), (cw hUC (γ, w)).1 i = γ.out.1 i + w.1 i := fun _ _ => rfl
       simp only [c1, ez, ec, piece, Matrix.of_apply]
     · intro y hy
-      rw [hp, if_neg fun h => hy h.2, ite_self]
+      rw [if_neg (show ¬ ((Submodule.Quotient.mk (cw hUC (γ, u)) : Cosets C U) = γ ∧
+        (Submodule.Quotient.mk y : Cosets C U) = γ) from fun h => hy h.2), ite_self]
   · intro x hx
     refine Finset.sum_eq_zero fun y _ => ?_
-    rw [hp, if_neg fun h => hx h.1, ite_self]
+    rw [if_neg (show ¬ ((Submodule.Quotient.mk x : Cosets C U) = γ ∧
+        (Submodule.Quotient.mk y : Cosets C U) = γ) from fun h => hx h.1), ite_self]
 
 theorem pinch_zero_iff (X : Matrix C C ℂ) (γ : Cosets C U) (S : Finset (Fin n)) :
     codeMarg C S (pinch C U γ X) = 0 ↔ codeMarg U S (piece hUC X γ) = 0 := by
@@ -101,7 +107,8 @@ theorem pinch_zero_iff (X : Matrix C C ℂ) (γ : Cosets C U) (S : Finset (Fin n
     have := congrFun (congrFun h fun i => p i + γ.out.1 i) fun i => q i + γ.out.1 i
     rw [codeMarg_pinch hUC] at this
     have e : ∀ a b : ZMod 2, a + b + b = a := by decide
-    simpa only [e] using this
+    simp only [e] at this
+    exact this
   · intro h
     ext p q
     rw [codeMarg_pinch hUC, h]; rfl
@@ -341,8 +348,16 @@ theorem proof_9_4 : claim_9_4 := by
   refine ⟨r1, r2, r3, ?_, ?_, ?_, hRank_eq _ (Mk_star C k), hRank_eq _ (MkU_star C U k),
     hRank_eq _ h0⟩
   · rw [r3, r2]
-  · rw [r3, r1, hsplit, hgain]; push_cast; ring
-  · rw [r2, r1, hsplit, hgain]; push_cast; ring
+  · rw [r3, r1, hsplit, hgain]
+    show ((m * _ + loss : ℕ) : ℤ) = _
+    generalize ∑ᶠ b ∈ (U : Set (Wd n)), nChar U k b = x
+    generalize ∑ᶠ b ∈ (U : Set (Wd n)), nChar C k b = y
+    push_cast; ring
+  · rw [r2, r1, hsplit, hgain]
+    show _ = ((m * _ : ℕ) : ℤ) - _
+    generalize ∑ᶠ b ∈ (U : Set (Wd n)), nChar U k b = x
+    generalize ∑ᶠ b ∈ (U : Set (Wd n)), nChar C k b = y
+    push_cast; ring
 
 /-! ### Examples 9.5 and 9.6 -/
 
@@ -373,7 +388,7 @@ theorem nChar_zero (V : Submodule (ZMod 2) (Wd n)) :
 theorem fsum_zero (V W : Submodule (ZMod 2) (Wd n)) :
     ∑ᶠ b ∈ (V : Set (Wd n)), nChar W 0 b = 1 := by
   rw [finsum_eq_single _ 0 fun b hb => by rw [(nChar_zero W).2 b hb]; exact finsum_zero,
-    finsum_pos V.zero_mem, (nChar_zero W).1]
+    finsum_eq_if, if_pos (show (0 : Wd n) ∈ (V : Set (Wd n)) from V.zero_mem), (nChar_zero W).1]
 
 theorem proof_9_6 : claim_9_6 := by
   intro n C U hUC
@@ -422,9 +437,10 @@ theorem nChar_exU (b : Wd 2) (hb : b = ![0, 0] ∨ b = ![1, 0]) : nChar exU 1 b 
     rw [goodChars_eq]
     apply Set.Subset.antisymm
     · rintro _ ⟨a, -, rfl⟩
-      rw [e0]
       have h2 : ∀ z : ZMod 2, z = 0 ∨ z = 1 := by decide
-      rcases h2 (a 0) with h | h <;> rw [h] <;> simp
+      rcases h2 (a 0) with h | h
+      · left; rw [e0 a, h]
+      · right; rw [Set.mem_singleton_iff, e0 a, h]
     · have w1 : jointWt ![0, 0] b ≤ 1 := by rcases hb with rfl | rfl <;> decide
       have w2 : jointWt ![1, 0] b ≤ 1 := by rcases hb with rfl | rfl <;> decide
       rintro _ (rfl | rfl)
@@ -466,9 +482,10 @@ theorem proof_9_5 : claim_9_5 := by
   obtain ⟨r1, r2, r3, -⟩ := proof_9_4 2 ⊤ exU 1 le_top
   rw [s1, finsum_mem_coe_finset, Finset.sum_insert (by decide), Finset.sum_insert (by decide),
     Finset.sum_insert (by decide), Finset.sum_singleton, t00, t10, t01, t11] at r1
+  rw [s3] at r3
   rw [card_cosets_ex, s2, finsum_mem_coe_finset, Finset.sum_insert (by decide),
     Finset.sum_singleton, u00, u10] at r2 r3
-  rw [s3, finsum_mem_coe_finset, Finset.sum_insert (by decide), Finset.sum_singleton, t01,
+  rw [finsum_mem_coe_finset, Finset.sum_insert (by decide), Finset.sum_singleton, t01,
     t11] at r3
   refine ⟨?_, card_cosets_ex, t00, t10, t01, t11, u00, u10, r1, r2, r3⟩
   ext x
