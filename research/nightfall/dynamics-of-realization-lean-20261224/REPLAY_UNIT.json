@@ -6,7 +6,7 @@
     "DRP4",
     "DRP7",
     "DRP8",
-    "DRProbe"
+    "DRP9"
   ],
   "declarations": [
     "Nightfall.Realization.proof_3_1",
@@ -24,6 +24,9 @@
     "Nightfall.Realization.proof_7_6",
     "Nightfall.Realization.proof_5_2",
     "Nightfall.Realization.proof_8_1",
-    "Nightfall.Realization.proof_8_2"
+    "Nightfall.Realization.proof_8_2",
+    "Nightfall.Realization.proof_9_1",
+    "Nightfall.Realization.proof_9_2",
+    "Nightfall.Realization.proof_9_3"
   ]
 }

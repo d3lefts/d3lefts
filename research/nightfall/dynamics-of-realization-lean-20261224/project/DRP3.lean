@@ -156,7 +156,7 @@ theorem HistTree.finite_branch (T : HistTree S) : Finite T.Branch := by
   refine Finite.of_injective (β := T.Omega [] T.N)
     (fun ω => ⟨ω.1, (T.mem_Omega T.node_nil).2 ⟨ω.2.2, by simpa using ω.2.1⟩⟩) ?_
   intro a b hab
-  exact Subtype.ext (congrArg Subtype.val hab)
+  exact Subtype.ext (congrArg (fun x : T.Omega [] T.N => x.1) hab)
 
 theorem HistKernel.w_append {T : HistTree S} (K : HistKernel T) (h u : List S) :
     K.w (h ++ u) = K.w h * K.cp h u := by
@@ -423,6 +423,8 @@ theorem ex_node2 (i : Bool) : exTree.Node [i, false] := by
 theorem ex_node3 (i j : Bool) : exTree.Node [i, false, j] :=
   (exTree.node_snoc_iff (h := [i, false])).2 ⟨ex_node2 i, by simp [exTree], by simp [exTree]⟩
 
+theorem ex_len (i j : Bool) : [i, false, j].length = exTree.N := rfl
+
 theorem ex_branch (ω : exTree.Branch) : ∃ i j, ω.1 = [i, false, j] := by
   obtain ⟨l, hn, hl⟩ := ω
   have hl : l.length = 3 := hl
@@ -442,14 +444,6 @@ theorem ex_w3 (i j : Bool) :
 theorem ex_w2 (i : Bool) : exKernel.w [i, false] = 1 / 2 := by
   simp [HistKernel.w, HistKernel.cp, exKernel]
 
-theorem ex_atom (i j : Bool) : exKernel.law {ω | ω.1 = [i, false, j]} =
-    ENNReal.ofReal (1 / 2 * (if i = j then 1 / 4 else 3 / 4)) := by
-  rw [← ex_w3, ← exKernel.law_singleton ⟨[i, false, j], ex_node3 i j, rfl⟩]
-  congr 1
-  ext ω
-  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
-  exact ⟨fun h => Subtype.ext h, fun h => by rw [h]⟩
-
 /-- The law of the example, as a sum over its four branches. -/
 theorem ex_law (P : List Bool → Prop) [DecidablePred P] :
     (exKernel.law {ω | P ω.1}).toReal =
@@ -459,29 +453,40 @@ theorem ex_law (P : List Bool → Prop) [DecidablePred P] :
   have := exTree.finite_branch
   have := Fintype.ofFinite exTree.Branch
   have := exKernel.isProb
-  let b : Bool × Bool → exTree.Branch := fun p => ⟨[p.1, false, p.2], ex_node3 p.1 p.2, rfl⟩
+  let b : Bool × Bool → exTree.Branch := fun p =>
+    exTree.mkB [p.1, false, p.2] (ex_node3 p.1 p.2) (ex_len p.1 p.2)
   have hset : ({ω | P ω.1} : Set exTree.Branch) =
       ((Finset.univ.filter fun p : Bool × Bool => P (b p).1).map
         ⟨b, fun p q h => by
-          have := congrArg Subtype.val h
-          simp only [b, List.cons.injEq, and_true, true_and] at this
+          have : [p.1, false, p.2] = [q.1, false, q.2] := congrArg (fun x : exTree.Branch => x.1) h
+          simp only [List.cons.injEq, and_true, true_and] at this
           exact Prod.ext this.1 this.2⟩ : Finset exTree.Branch) := by
     ext ω
     obtain ⟨i, j, h⟩ := ex_branch ω
     constructor
     · intro hP
       simp only [Finset.coe_map, Set.mem_image, Finset.mem_coe, Finset.mem_filter]
-      exact ⟨(i, j), ⟨Finset.mem_univ _, by simpa [b, ← h] using hP⟩, Subtype.ext h.symm⟩
+      exact ⟨(i, j), ⟨Finset.mem_univ _, by
+        show P [i, false, j]
+        rw [← h]; exact hP⟩, Subtype.ext h.symm⟩
     · simp only [Finset.coe_map, Set.mem_image, Finset.mem_coe, Finset.mem_filter]
       rintro ⟨p, hp, rfl⟩
       exact hp.2
+  have hb : ∀ p, (exKernel.law {b p}).toReal = 1 / 2 * (if p.1 = p.2 then 1 / 4 else 3 / 4) := by
+    intro p
+    rw [exKernel.law_singleton]
+    show (ENNReal.ofReal (exKernel.w [p.1, false, p.2])).toReal = _
+    rw [ex_w3, ENNReal.toReal_ofReal (by split_ifs <;> norm_num)]
   rw [hset, ← sum_measure_singleton, ENNReal.toReal_sum (fun _ _ => measure_ne_top _ _),
-    Finset.sum_map, Finset.sum_filter, Fintype.sum_prod_type]
-  simp only [Function.Embedding.coeFn_mk, exKernel.law_singleton, b, ex_w3, Fintype.sum_bool]
-  simp only [reduceIte, Bool.true_eq_false, Bool.false_eq_true]
-  rw [ENNReal.toReal_ofReal (by norm_num), ENNReal.toReal_ofReal (by norm_num)]
+    Finset.sum_map]
+  refine (Finset.sum_congr rfl fun p _ => hb p).trans ?_
+  rw [Finset.sum_filter, Fintype.sum_prod_type]
+  simp only [Fintype.sum_bool]
+  show (((if P [true, false, true] then _ else _) + (if P [true, false, false] then _ else _)) +
+    ((if P [false, false, true] then _ else _) + (if P [false, false, false] then _ else _)) :
+      ℝ) = _
   norm_num
-  ring_nf
+  ring
 
 theorem cond_toReal {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) {s t : Set Ω}
     (hs : MeasurableSet s) :
