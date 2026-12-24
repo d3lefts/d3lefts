@@ -15,6 +15,29 @@ set_option linter.unusedSectionVars false
 
 namespace Nightfall.RealCond
 
+section Generic
+
+variable {K : Type} [Field K] {E : Type} [AddCommGroup E] [Module K E]
+
+theorem eq_zero_of_dual (t : E) (h : ∀ g : Module.Dual K E, g t = 0) : t = 0 :=
+  (Module.forall_dual_apply_eq_zero_iff K t).mp h
+
+theorem split_functional (A B : Submodule K E) (g : Module.Dual K E)
+    (h : ∀ t ∈ A ⊓ B, g t = 0) : ∃ g₁ g₂ : Module.Dual K E, g = g₁ + g₂ ∧
+      (∀ t ∈ A, g₁ t = 0) ∧ ∀ t ∈ B, g₂ t = 0 := by
+  have hann : g ∈ (A ⊓ B).dualAnnihilator := (Submodule.mem_dualAnnihilator _).mpr h
+  rw [Subspace.dualAnnihilator_inf_eq] at hann
+  obtain ⟨g₁, h₁, g₂, h₂, rfl⟩ := Submodule.mem_sup.mp hann
+  exact ⟨g₁, g₂, rfl, (Submodule.mem_dualAnnihilator _).mp h₁,
+    (Submodule.mem_dualAnnihilator _).mp h₂⟩
+
+theorem restrict_surjective (A : Submodule K E) (d : Module.Dual K A) :
+    ∃ g : Module.Dual K E, ∀ t : A, g t.1 = d t := by
+  obtain ⟨g, hg⟩ := LinearMap.exists_extend d
+  exact ⟨g, fun t => congrArg (fun f : A →ₗ[K] K => f t) hg⟩
+
+end Generic
+
 variable {K : Type} [Field K] [DecidableEq K] [Infinite K] {σ ι : Type} [Fintype σ]
   [DecidableEq σ] [Fintype ι] [DecidableEq ι]
 
@@ -113,18 +136,16 @@ theorem formOf_mem_iff {Φ : (σ → K) →ₗ[K] (ι → K)} (hΦ : Function.In
     rw [LinearMap.sub_apply, h2 t htZ, sub_zero] at h3
     exact h3
   · intro hg
-    have hann : g ∈ (moments r (codeQuot Φ W : Set (QuotSpace Φ W)) ⊓
-        moments r (localSet K (siteVec Φ W) r)).dualAnnihilator :=
-      (Submodule.mem_dualAnnihilator _).mpr hg
-    rw [Subspace.dualAnnihilator_inf_eq] at hann
-    obtain ⟨g₁, h₁, g₂, h₂, rfl⟩ := Submodule.mem_sup.mp hann
+    obtain ⟨g₁, g₂, rfl, h₁, h₂⟩ := @split_functional K _ (⨂[K] _ : Fin r, QuotSpace Φ W) _ _
+      (moments r (codeQuot Φ W : Set (QuotSpace Φ W)))
+      (moments r (localSet K (siteVec Φ W) r)) g hg
     have hz : formOf r (redMap Φ W) g₁ = 0 :=
-      (formOf_eq_zero_iff r _ g₁).mpr ((Submodule.mem_dualAnnihilator _).mp h₁)
+      (formOf_eq_zero_iff r _ g₁).mpr h₁
     have hadd : formOf r (redMap Φ W) (g₁ + g₂) =
         formOf r (redMap Φ W) g₁ + formOf r (redMap Φ W) g₂ :=
       map_add (formMap r (redMap Φ W)) g₁ g₂
     rw [hadd, hz, zero_add]
-    exact formOf_mem_certIdeal Φ W r g₂ ((Submodule.mem_dualAnnihilator _).mp h₂)
+    exact formOf_mem_certIdeal Φ W r g₂ h₂
 
 /-- **Saturation criterion.** `J_r(W) = I(W)^r` iff `D` and `Z'_r` have no nonzero common
 `r`-th moment. -/
@@ -135,7 +156,7 @@ theorem certIdeal_eq_pow_iff {Φ : (σ → K) →ₗ[K] (ι → K)} (hΦ : Funct
   · intro h
     rw [Submodule.eq_bot_iff]
     intro t ht
-    refine (Module.forall_dual_apply_eq_zero_iff K t).mp fun g => ?_
+    refine @eq_zero_of_dual K _ (⨂[K] _ : Fin r, QuotSpace Φ W) _ _ t fun g => ?_
     refine (formOf_mem_iff hΦ W r g).mp ?_ t ht
     rw [h]
     have := formOf_mem (redMap Φ W) r g
@@ -175,8 +196,13 @@ theorem defect_pairing {Φ : (σ → K) →ₗ[K] (ι → K)} (hΦ : Function.In
       exact hf
     obtain ⟨g, hg⟩ := exists_formOf _ r hf' hh
     exact ⟨g, Subtype.ext hg⟩
-  let R := (commonMoments Φ W r).dualRestrict
-  have hR : Function.Surjective R := Subspace.dualRestrict_surjective
+  let R : Module.Dual K (⨂[K] _ : Fin r, QuotSpace Φ W) →ₗ[K]
+      Module.Dual K (commonMoments Φ W r) := (commonMoments Φ W r).dualRestrict
+  have hR : Function.Surjective R := by
+    intro d
+    obtain ⟨g, hg⟩ := @restrict_surjective K _ (⨂[K] _ : Fin r, QuotSpace Φ W) _ _
+      (commonMoments Φ W r) d
+    exact ⟨g, LinearMap.ext hg⟩
   have hker : LinearMap.ker A ≤ LinearMap.ker R := by
     intro g hg
     have h0 : formOf r (redMap Φ W) g = 0 := congrArg Subtype.val (LinearMap.mem_ker.mp hg)
