@@ -205,9 +205,8 @@ theorem mk_tmul_one_eq_zero_iff (H K : Ideal R) (r : R) :
 
 theorem exists_mk_tmul_one (H K : Ideal R) (t : (R ⧸ K) ⊗[R] (R ⧸ H)) :
     ∃ r : R, (Ideal.Quotient.mk K r) ⊗ₜ[R] (1 : R ⧸ H) = t := by
-  refine TensorProduct.induction_on t ?_ ?_ ?_
-  · exact ⟨0, by rw [map_zero, TensorProduct.zero_tmul]⟩
-  · intro x y
+  induction t with
+  | tmul x y =>
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
     obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective y
     refine ⟨b * a, ?_⟩
@@ -218,7 +217,9 @@ theorem exists_mk_tmul_one (H K : Ideal R) (t : (R ⧸ K) ⊗[R] (R ⧸ H)) :
       rw [Algebra.smul_def, mul_one]
       rfl
     rw [h1, TensorProduct.smul_tmul, h2]
-  · rintro x y ⟨a, rfl⟩ ⟨b, rfl⟩
+  | add x y hx hy =>
+    obtain ⟨a, rfl⟩ := hx
+    obtain ⟨b, rfl⟩ := hy
     exact ⟨a + b, by rw [map_add, TensorProduct.add_tmul]⟩
 
 /-- `R/(I ∩ J) → R/I ⊕ R/J`. -/
