@@ -2,7 +2,7 @@
 
 Lean proofs of statements used in *Real Conditions, Possibilities, and Probabilities* (in preparation).
 
-Devin J. Wright conceived and directed the research, coordinated the AI systems used, and reviewed the work. Claude assisted with the mathematics and wrote the Lean proofs in the `RC*` files.
+Devin J. Wright conceived and directed the research, coordinates the AI systems used, and reviews the work. Claude assisted with the mathematics and wrote the Lean proofs in the `RC*` files.
 
 - `project/RCStatements.lean`: the exact statements, one `claim…` proposition per result.
 - `project/RCMain.lean`: a proof of each statement.
