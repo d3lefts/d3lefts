@@ -68,7 +68,7 @@ theorem svd_data (A : Matrix m n ℂ) : ∃ (U : Matrix n n ℂ) (μ : n → ℝ
     exact this
   refine ⟨U, hH.eigenvalues, h1, h2,
     fun i => (Matrix.posSemidef_conjTranspose_mul_self A).eigenvalues_nonneg i, ?_, rfl⟩
-  rw [hs]
+  refine (congrArg (fun M => Uᴴ * M * U) hs).trans ?_
   calc Uᴴ * (U * Matrix.diagonal (fun i => (hH.eigenvalues i : ℂ)) * Uᴴ) * U
       = (Uᴴ * U) * Matrix.diagonal (fun i => (hH.eigenvalues i : ℂ)) * (Uᴴ * U) := by
         simp only [Matrix.mul_assoc]

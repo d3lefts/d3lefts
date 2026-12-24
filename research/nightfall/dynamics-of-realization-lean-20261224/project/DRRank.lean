@@ -45,18 +45,17 @@ theorem rank_sector {D F J : Type} [Fintype D] [Fintype J] [AddCommGroup F] [Mod
     intro g
     let Y : (Σ j, A j) → ℂ := fun p => (Fintype.card (A p.1) : ℂ)⁻¹ *
       ∑ ψ : G p.1, g ⟨p.1, ψ⟩ * ψ.1 (-p.2)
-    refine ⟨Matrix.of fun x y => Function.extend pos Y 0 (x, y), ?_⟩
+    let Z : Matrix D D ℂ := Matrix.of fun x y => Function.extend pos Y 0 (x, y)
+    refine ⟨Z, ?_⟩
     funext i
     obtain ⟨j, χ⟩ := i
     rw [hNX]
-    have h1 : ∀ v, (Matrix.of fun x y => Function.extend pos Y 0 (x, y))
-        (pos ⟨j, v⟩).1 (pos ⟨j, v⟩).2 = Y ⟨j, v⟩ := by
+    have h1 : ∀ v, Z (pos ⟨j, v⟩).1 (pos ⟨j, v⟩).2 = Y ⟨j, v⟩ := by
       intro v
-      rw [Matrix.of_apply]
+      show Function.extend pos Y 0 (pos ⟨j, v⟩) = _
       exact hpos.extend_apply Y 0 ⟨j, v⟩
     have hc : (Fintype.card (A j) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
-    calc ∑ v, χ.1 v * (Matrix.of fun x y => Function.extend pos Y 0 (x, y))
-        (pos ⟨j, v⟩).1 (pos ⟨j, v⟩).2
+    calc ∑ v, χ.1 v * Z (pos ⟨j, v⟩).1 (pos ⟨j, v⟩).2
         = ∑ v, ∑ ψ : G j, (Fintype.card (A j) : ℂ)⁻¹ * (g ⟨j, ψ⟩ * (χ.1 v * ψ.1 (-v))) := by
           refine Finset.sum_congr rfl fun v _ => ?_
           rw [h1]
@@ -351,9 +350,11 @@ theorem ker_marg (V : Submodule (ZMod 2) (Wd n)) (k : ℕ) (X : Matrix V V ℂ) 
             show x.1 i + b.1 i = v i
             rw [hb2, hx], fun i hi => by
             show x.1 i = x.1 i + b.1 i
-            rw [hb1 i hi, add_zero]⟩, if_pos (funext fun i => (e2 _ _).2 (hx i))]
+            rw [hb1 i hi, add_zero]⟩, if_pos (show (fun i : S => x.1 i + u i) = 0 from
+            funext fun i => (e2 _ _).2 (hx i))]
           field_simp
-        · rw [if_neg fun h => hx h.1, if_neg fun h => hx fun i => (e2 _ _).1 (congrFun h i)]
+        · rw [if_neg fun h => hx h.1, if_neg (show ¬ (fun i : S => x.1 i + u i) = 0 from
+            fun h => hx fun i => (e2 _ _).1 (congrFun h i))]
           simp
       simp only [hcond]
       rw [← Finset.mul_sum, Finset.sum_comm]

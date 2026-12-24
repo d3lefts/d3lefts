@@ -9,7 +9,8 @@
     "DRP9",
     "DRTrace",
     "DRRank",
-    "DRP10"
+    "DRP10",
+    "DRP94"
   ],
   "declarations": [
     "Nightfall.Realization.proof_3_1",
@@ -35,6 +36,9 @@
     "Nightfall.Realization.proof_10_2",
     "Nightfall.Realization.proof_10_3",
     "Nightfall.Realization.proof_10_5",
-    "Nightfall.Realization.proof_10_6"
+    "Nightfall.Realization.proof_10_6",
+    "Nightfall.Realization.proof_9_4",
+    "Nightfall.Realization.proof_9_6",
+    "Nightfall.Realization.proof_9_5"
   ]
 }
