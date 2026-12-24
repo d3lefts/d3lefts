@@ -146,7 +146,7 @@ theorem proof_5_1 : claim_5_1 := by
     · refine contOn_fsum _ fun d _ => ?_
       unfold curr
       refine continuousOn_const.mul (Complex.continuous_im.comp_continuousOn ?_)
-      refine ContinuousOn.inner ℂ hψ ((R.P c).continuous.comp_continuousOn (hc.clm_apply
+      refine ContinuousOn.inner hψ ((R.P c).continuous.comp_continuousOn (hc.clm_apply
         ((R.P d).continuous.comp_continuousOn hψ)))
     · intro s hs
       rw [(ac_integral h.time.le (quad_ac h.ac (R.P c)) (h.born_deriv (R := R) c)).2 0 s le_rfl

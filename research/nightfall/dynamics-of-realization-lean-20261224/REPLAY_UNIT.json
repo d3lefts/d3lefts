@@ -4,12 +4,17 @@
   "modules": [
     "DRP5",
     "DRP6",
-    "DRP61"
+    "DRP61",
+    "DRP12"
   ],
   "declarations": [
     "Nightfall.Realization.proof_5_5",
     "Nightfall.Realization.proof_6_2",
     "Nightfall.Realization.proof_6_3",
-    "Nightfall.Realization.proof_6_1"
+    "Nightfall.Realization.proof_6_1",
+    "Nightfall.Realization.proof_5_6",
+    "Nightfall.Realization.proof_6_4",
+    "Nightfall.Realization.proof_6_5",
+    "Nightfall.Realization.proof_8_8"
   ]
 }
