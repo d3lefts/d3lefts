@@ -1,5 +1,5 @@
 import Nightfall.RCPP.LinearPowers
-import Mathlib.LinearAlgebra.PiTensorProduct
+import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 import Mathlib.LinearAlgebra.Multilinear.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
@@ -11,6 +11,9 @@ Structure package, applied to the coordinate forms of `Φ`. -/
 
 open scoped TensorProduct
 open MvPolynomial Nightfall.Composition
+
+set_option linter.deprecated false
+set_option linter.unusedSectionVars false
 
 namespace Nightfall.RealCond
 

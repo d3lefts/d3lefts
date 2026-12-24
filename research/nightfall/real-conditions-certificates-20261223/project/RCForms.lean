@@ -5,6 +5,9 @@ import RCTensor
 open scoped TensorProduct
 open MvPolynomial Nightfall.Composition
 
+set_option linter.deprecated false
+set_option linter.unusedSectionVars false
+
 namespace Nightfall.RealCond
 
 section Forms

@@ -2,7 +2,9 @@
  "id": "real-conditions-certificates",
  "directory": "research/nightfall/real-conditions-certificates-20261223",
  "modules": [
-  "RCMoments"
+  "RCMoments",
+  "RCExt",
+  "RCExamples"
  ],
  "declarations": [
   "Nightfall.RealCond.distance_bound"

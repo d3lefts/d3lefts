@@ -9,6 +9,9 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 open scoped TensorProduct
 open Finset
 
+set_option linter.deprecated false
+set_option linter.unusedSectionVars false
+
 namespace Nightfall.RealCond
 
 section Polar
@@ -89,9 +92,8 @@ variable {K : Type} [Field K] {V : Type} [AddCommGroup V] [Module K V]
 
 theorem tpow_mem_symPow (r : ℕ) (L : Submodule K V) {x : V} (hx : x ∈ L) :
     tpow K r x ∈ symPow r L := by
-  refine ⟨⟨PiTensorProduct.tprod K fun _ => ⟨x, hx⟩, ?_⟩, fun e => ?_⟩
-  · rw [PiTensorProduct.map_tprod]
-    rfl
+  refine ⟨⟨PiTensorProduct.tprod K fun _ => (⟨x, hx⟩ : L), ?_⟩, fun e => ?_⟩
+  · exact (PiTensorProduct.map_tprod (fun _ : Fin r => L.subtype) fun _ => (⟨x, hx⟩ : L)).trans rfl
   · unfold tpow
     exact PiTensorProduct.reindex_tprod e (fun _ => x)
 

@@ -10,6 +10,9 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 open scoped TensorProduct RealInnerProductSpace
 open Nightfall.Composition
 
+set_option linter.deprecated false
+set_option linter.unusedSectionVars false
+
 namespace Nightfall.RealCond
 
 section General

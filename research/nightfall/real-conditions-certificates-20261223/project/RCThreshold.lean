@@ -7,6 +7,9 @@ import Mathlib.LinearAlgebra.Quotient.Basic
 open scoped TensorProduct
 open MvPolynomial Nightfall.Composition
 
+set_option linter.deprecated false
+set_option linter.unusedSectionVars false
+
 namespace Nightfall.RealCond
 
 variable {K : Type} [Field K] [DecidableEq K] {σ ι : Type} [Fintype σ] [DecidableEq σ] [Fintype ι]
