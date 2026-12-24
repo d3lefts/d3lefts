@@ -49,7 +49,7 @@
   "statement_sources": {
     "RCStatements": "0a84be75d421565c9fdc51bb05db8df385c1d33026f4ab0d0f97678794e84bac",
     "RCQuantumModels": "b77a03deae41f36042ccb845e3273de0d91a041ac21ffff4935bf9ef79e027f0",
-    "RCModels": "f7bac8416f4a98b1385a4cef6e61944c925a018355a56aac8620c540c78a66e5",
+    "RCModels": "6de14a5c7b920b76268f189b61bba9480620b5cc31d6dab3406aa8e578f10e21",
     "RCDefs": "fd99d073598bc73444e8a8827278bbd15364d131629d538eca42ce1005521e16",
     "Nightfall.RCPP.LinearPowers": "cdb226dd9ea69bca5f4fe0684950097875ec34f6c6e0b89eff367338876100f5",
     "Nightfall.RCPP.TopDegree": "78e8fa2f40f1a2f660ab4e73f83379c6771378dc31ce8242a395c3ec57fe9469",

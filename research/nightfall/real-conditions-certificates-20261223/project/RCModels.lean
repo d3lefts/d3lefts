@@ -1,5 +1,5 @@
 import RCDefs
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fintype.Option
 import Mathlib.Data.Fintype.Sum
 import Mathlib.Data.Fintype.Prod

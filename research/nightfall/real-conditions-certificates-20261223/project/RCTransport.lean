@@ -130,11 +130,11 @@ theorem ConfigMorphism.map_defect (T : ConfigMorphism Φ W Φ' W') (r : ℕ) :
     exact ⟨powMap_moments r _ T.map_code ht'.1, powMap_moments r _ (T.map_localSet r) ht'.2⟩
   · exact powMap_injOn r T.toMap _ T.injOn t ht'.1
 
-theorem finrank_le_of_injOn {E E' : Type} [AddCommGroup E] [Module K E] [AddCommGroup E']
-    [Module K E'] [Module.Finite K E'] (f : E →ₗ[K] E') (P : Submodule K E) (P' : Submodule K E')
+theorem finrank_le_of_injOn {F E E' : Type} [Field F] [AddCommGroup E] [Module F E] [AddCommGroup E']
+    [Module F E'] [Module.Finite F E'] (f : E →ₗ[F] E') (P : Submodule F E) (P' : Submodule F E')
     (h : ∀ t ∈ P, f t ∈ P' ∧ (f t = 0 → t = 0)) :
-    Module.finrank K P ≤ Module.finrank K P' := by
-  let g : P →ₗ[K] P' := f.restrict fun t ht => (h t ht).1
+    Module.finrank F P ≤ Module.finrank F P' := by
+  let g : P →ₗ[F] P' := f.restrict fun t ht => (h t ht).1
   refine LinearMap.finrank_le_finrank_of_injective (f := g) ?_
   rw [injective_iff_map_eq_zero]
   intro t ht
