@@ -71,6 +71,7 @@ def claim_6_5 : Prop :=
   ∀ (Ω : Type) [MeasurableSpace Ω] (ω : ℝ) (M : Model (Fin 2) (EuclideanSpace ℂ (Fin 2)) Ω),
     0 < ω → M.T = 2 * Real.pi / ω → M.R.P = cellP → (∀ t, M.Ham t = rabiH M.ħ ω) →
     M.ψ 0 = EuclideanSpace.single 0 1 →
+    (∀ t ∈ Icc 0 M.T, NonCounterflow (curr M.ħ M.R (M.Ham t) (M.ψ t)) fun c d => M.F c d t) →
     (∀ t ∈ Icc 0 M.T, bornW M.R (M.ψ t) 1 = Real.sin (ω * t / 2) ^ 2 ∧
       commInt M.ħ M.Ham (cellP 0) t = ω * t / 2 ∧
       M.F 1 0 t = max (ω / 2 * Real.sin (ω * t)) 0) ∧

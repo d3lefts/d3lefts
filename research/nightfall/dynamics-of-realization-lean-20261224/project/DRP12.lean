@@ -437,10 +437,12 @@ theorem rabi_born (hP : M.R.P = cellP) (hH : ∀ t, M.Ham t = rabiH M.ħ ω)
     Real.norm_eq_abs, sq_abs, norm_zero]
   ring
 
-theorem rabi_flux (hP : M.R.P = cellP) (hH : ∀ t, M.Ham t = rabiH M.ħ ω)
+theorem rabi_flux (hP : M.R.P = cellP)
+    (hmin : ∀ t ∈ Icc 0 M.T, NonCounterflow (curr M.ħ M.R (M.Ham t) (M.ψ t)) fun c d => M.F c d t)
+    (hH : ∀ t, M.Ham t = rabiH M.ħ ω)
     (h0 : M.ψ 0 = EuclideanSpace.single 0 1) {t : ℝ} (ht : t ∈ Icc 0 M.T) :
     M.F 1 0 t = max (ω / 2 * Real.sin (ω * t)) 0 := by
-  have h1 := noncounter_pos (curr_anti (M.coh.herm t) (M.ψ t)) (M.traffic t ht)
+  have h1 := noncounter_pos (curr_anti (M.coh.herm t) (M.ψ t)) (hmin t ht)
   have h2 : M.F 1 0 t = posPart' (curr M.ħ M.R (M.Ham t) (M.ψ t)) 1 0 := congrFun (congrFun h1 1) 0
   rw [h2]
   show max (curr M.ħ M.R (M.Ham t) (M.ψ t) 1 0) 0 = _
@@ -464,7 +466,7 @@ end Rabi
 
 theorem proof_6_5 : claim_6_5 := by
   refine ⟨fun H _ _ _ ħ T Ham ψ P h hc hP hPi h0 => leak_limit h hc hP hPi h0, ?_⟩
-  intro Ω _ ω M hω hT hP hH h0
+  intro Ω _ ω M hω hT hP hH h0 hmin
   haveI := M.prob
   have hħ := M.coh.hbar
   have hπ := Real.pi_pos
@@ -476,7 +478,7 @@ theorem proof_6_5 : claim_6_5 := by
   have hhalf : Real.pi / ω ∈ Icc 0 M.T := by
     rw [hT]; exact ⟨by positivity, by gcongr; linarith⟩
   have hTm : M.T ∈ Icc 0 M.T := ⟨M.coh.time.le, le_rfl⟩
-  refine ⟨fun t ht => ⟨rabi_born hP hH h0 ht, hcomm t, rabi_flux hP hH h0 ht⟩, ?_, ?_, ?_, ?_⟩
+  refine ⟨fun t ht => ⟨rabi_born hP hH h0 ht, hcomm t, rabi_flux hP hmin hH h0 ht⟩, ?_, ?_, ?_, ?_⟩
   · have h1 : Tendsto (fun t : ℝ => Real.sinc (ω * t / 2) ^ 2) (𝓝[>] 0) (𝓝 1) := by
       have hc : Continuous fun t : ℝ => Real.sinc (ω * t / 2) ^ 2 :=
         (Real.continuous_sinc.comp (by fun_prop)).pow 2
@@ -506,7 +508,7 @@ theorem proof_6_5 : claim_6_5 := by
         ∫ s in (0:ℝ)..M.T, max (ω / 2 * Real.sin (ω * s)) 0 := by
       refine intervalIntegral.integral_congr fun s hs => ?_
       rw [uIcc_of_le M.coh.time.le] at hs
-      exact rabi_flux hP hH h0 hs
+      exact rabi_flux hP hmin hH h0 hs
     have hcont : Continuous fun s : ℝ => max (ω / 2 * Real.sin (ω * s)) 0 := by fun_prop
     rw [h1, ← intervalIntegral.integral_add_adjacent_intervals
       (hcont.intervalIntegrable 0 (Real.pi / ω)) (hcont.intervalIntegrable (Real.pi / ω) M.T)]

@@ -90,6 +90,9 @@ structure StableProtocol [MeasurableSpace Ω] where
   /-- the record word carried by a configuration label of stage `j`: only entries `≤ j` matter -/
   lab : ∀ j, 𝒞 j → Fin n → E
   commute : ∀ (j : Fin n) e t v, (stage j).Ham t (recP Q e j v) = recP Q e j ((stage j).Ham t v)
+  /-- the representative is record-preserving: no symmetric residual across prior records -/
+  residual : ∀ (j : Fin n), ∀ t ∈ Icc 0 (stage j).T, ∀ c d, (∃ i < j, lab j c i ≠ lab j d i) →
+    min ((stage j).F c d t) ((stage j).F d c t) = 0
   acts : ∀ (j : Fin n) e, recP Q e j ((stage j).ψ (stage j).T) =
     ext j (U j e) (recP Q e j ((stage j).ψ 0))
   refines : ∀ (j : Fin n) c v, recP Q (lab j c) (j + 1) ((stage j).R.P c v) = (stage j).R.P c v
@@ -170,6 +173,7 @@ def claim_6_3 : Prop :=
       (∀ h k, h ≠ k → ∀ x, Rec h (Rec k x) = 0) →
       (∀ c x, Rec (lab c) (M.R.P c x) = M.R.P c x) → (∀ c x, M.R.P c (Rec (lab c) x) = M.R.P c x) →
       (∀ s ∈ Icc 0 M.T, ∀ h x, M.Ham s (Rec h x) = Rec h (M.Ham s x)) →
+      (∀ s ∈ Icc 0 M.T, ∀ c d, lab c ≠ lab d → min (M.F c d s) (M.F d c s) = 0) →
       (∀ c ∉ S, ∀ d ∈ S, lab c ≠ lab d) →
       (∀ s ∈ Icc 0 M.T, ∀ c ∉ S, ∀ d ∈ S, M.F c d s = 0) ∧
         M.μ.real {ω | ∃ s ∈ Icc 0 t, M.X s ω ∉ S} = 0

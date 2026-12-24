@@ -364,7 +364,8 @@ theorem StableProtocol.refine_low (j : Fin n) (e : Fin n → E) (c : P.𝒞 j) (
 theorem StableProtocol.no_traffic (j : Fin n) {r : ℝ} (hr : r ∈ Icc 0 (P.stage j).T)
     {c d : P.𝒞 j} (h : ∃ i < j, P.lab j d i ≠ P.lab j c i) : (P.stage j).F c d r = 0 := by
   have hcd : c ≠ d := by rintro rfl; obtain ⟨i, _, hi⟩ := h; exact hi rfl
-  refine (P.stage j).no_cross hr hcd fun x => ?_
+  refine (P.stage j).no_cross hr hcd (fun x => ?_)
+    (P.residual j r hr c d (by obtain ⟨i, hi, hi'⟩ := h; exact ⟨i, hi, Ne.symm hi'⟩))
   set y := (P.stage j).Ham r ((P.stage j).R.P d x) with hy
   -- the image stays in the record sector of `d`
   have h1 : recP P.Q (P.lab j d) j y = y := by

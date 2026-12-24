@@ -105,8 +105,13 @@ structure JumpProcess [MeasurableSpace Ω] (T : ℝ) (q : 𝒞 → 𝒞 → ℝ 
 
 end Process
 
+/-- A nonnegative current-matching representative, zero at zero-weight labels. -/
+def Represents {𝒞 : Type} (J F : 𝒞 → 𝒞 → ℝ) (p : 𝒞 → ℝ) : Prop :=
+  (∀ c d, 0 ≤ F c d) ∧ (∀ c, F c c = 0) ∧ (∀ c d, c ≠ d → F c d - F d c = J c d) ∧
+    ∀ c d, p c = 0 ∨ p d = 0 → F c d = 0
+
 /-- **C-1 to C-4** on one time interval: a coherent state with its Born weights and currents, a
-fine traffic satisfying elementary non-counterflow, a jump process with the resulting rates and the
+fine current-matching traffic that vanishes at zero-weight labels, a jump process with the resulting rates and the
 Born initial law, and uniqueness of the forward equation from that law. -/
 structure Model (𝒞 H Ω : Type) [Fintype 𝒞] [DecidableEq 𝒞] [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [MeasurableSpace Ω] where
@@ -117,7 +122,8 @@ structure Model (𝒞 H Ω : Type) [Fintype 𝒞] [DecidableEq 𝒞] [NormedAddC
   ψ : ℝ → H
   coh : IsCoherent ħ T Ham ψ
   F : 𝒞 → 𝒞 → ℝ → ℝ
-  traffic : ∀ t ∈ Icc 0 T, NonCounterflow (curr ħ R (Ham t) (ψ t)) fun c d => F c d t
+  traffic : ∀ t ∈ Icc 0 T,
+    Represents (curr ħ R (Ham t) (ψ t)) (fun c d => F c d t) (bornW R (ψ t))
   μ : Measure Ω
   prob : IsProbabilityMeasure μ
   X : ℝ → Ω → 𝒞

@@ -215,6 +215,7 @@ theorem proof_6_2 : claim_6_2 := by
     rw [ContinuousLinearMap.adjoint_inner_right, hb, map_smul, map_smul, inner_smul_right,
       ← hQi (U t (b i)), ← hQs, inner_self_eq_norm_sq_to_K, hQi]
     norm_cast
+    rw [← Complex.ofReal_mul, Complex.ofReal_re]
   rw [htrace]
   refine (Finset.sum_le_sum fun i _ => hterm i).trans ?_
   rw [← Finset.sum_mul, hsum, one_mul]
@@ -245,7 +246,9 @@ theorem JumpProcess.traffic_int (h : JumpProcess T q μ X) {c d : 𝒞} (hcd : c
   refine h1.congr (Eventually.of_forall fun r => ?_)
   show ∫ ω, q c d r * (if X r ω = d then (1 : ℝ) else 0) ∂μ = _
   rw [integral_const_mul, ind_eq (X r) d, integral_indicator (h.meas r d), setIntegral_const,
-    smul_eq_mul, mul_one, pm_univ]
+    smul_eq_mul, mul_one]
+  show _ = q c d r * pm μ X univ d r
+  rw [pm_univ]
 
 /-- The traffic out of `S`. -/
 noncomputable def cross (q : 𝒞 → 𝒞 → ℝ → ℝ) (μ : Measure Ω) (X : ℝ → Ω → 𝒞) (S : Finset 𝒞)
@@ -346,7 +349,7 @@ theorem JumpProcess.grid_out (h : JumpProcess T q μ X)
         push_neg at this
         obtain ⟨j, hj, hj'⟩ := this
         exact ⟨j, Nat.lt_succ_iff.1 (Finset.mem_range.1 hj), hj'⟩
-    have h2 := (measureReal_mono hsub).trans (measureReal_union_le _ _)
+    have h2 := (measureReal_mono (μ := μ) hsub).trans (measureReal_union_le _ _)
     rw [← intervalIntegral.integral_add_adjacent_intervals
       (h.cross_int S le_rfl (hτ N) (hle.trans hN)) (h.cross_int S (hτ N) hle hN)]
     linarith
@@ -451,17 +454,18 @@ theorem Model.cross_eq {𝒞 H Ω : Type} [Fintype 𝒞] [DecidableEq 𝒞] [Nor
   haveI := M.prob
   rw [pm_univ, M.born hr, M.rate_mul hr hcd]
 
-/-- No traffic between labels whose record projectors differ and commute with `H`. -/
+/-- No traffic between labels with vanishing Hamiltonian block and no symmetric residual. -/
 theorem Model.no_cross {𝒞 H Ω : Type} [Fintype 𝒞] [DecidableEq 𝒞] [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [MeasurableSpace Ω] (M : Model 𝒞 H Ω) {r : ℝ} (hr : r ∈ Icc 0 M.T)
-    {c d : 𝒞} (hcd : c ≠ d) (h : ∀ x, M.R.P c (M.Ham r (M.R.P d x)) = 0) : M.F c d r = 0 := by
-  obtain ⟨h1, h2⟩ := (M.traffic r hr).2.2 c d hcd
-  have : curr M.ħ M.R (M.Ham r) (M.ψ r) c d = 0 := by
+    {c d : 𝒞} (hcd : c ≠ d) (h : ∀ x, M.R.P c (M.Ham r (M.R.P d x)) = 0)
+    (hS : min (M.F c d r) (M.F d c r) = 0) : M.F c d r = 0 := by
+  have h1 : M.F c d r - M.F d c r = curr M.ħ M.R (M.Ham r) (M.ψ r) c d :=
+    (M.traffic r hr).2.2.1 c d hcd
+  have h2 : curr M.ħ M.R (M.Ham r) (M.ψ r) c d = 0 := by
     unfold curr; rw [h]; simp
-  rw [this] at h1
+  rw [h2] at h1
   have h3 : M.F d c r = M.F c d r := by linarith
-  rw [h3] at h2
-  simpa using h2
+  rwa [h3, min_self] at hS
 
 theorem proof_6_3 : claim_6_3 := by
   intro 𝒞 H Ω _ _ _ _ _ _ M S h0 t ht
@@ -491,10 +495,10 @@ theorem proof_6_3 : claim_6_3 := by
     rw [hae, ← hI]
     exact M.jump.exit_le (fun c d _ => M.q_nonneg c d) S ht
   refine ⟨le_min measureReal_le_one hmain, ?_⟩
-  intro 𝓗 Rec lab horth hl hr hcomm hlab
+  intro 𝓗 Rec lab horth hl hr hcomm hres hlab
   have hF : ∀ s ∈ Icc 0 M.T, ∀ c ∉ S, ∀ d ∈ S, M.F c d s = 0 := by
     intro s hs c hc d hd
-    refine M.no_cross hs (fun e => hc (e ▸ hd)) fun x => ?_
+    refine M.no_cross hs (fun e => hc (e ▸ hd)) (fun x => ?_) (hres s hs c d (hlab c hc d hd))
     rw [← hl d x, hcomm s hs, ← hr c, horth _ _ (hlab c hc d hd), map_zero]
   refine ⟨hF, le_antisymm (hmain.trans (le_of_eq ?_)) measureReal_nonneg⟩
   have : ∫ s in (0:ℝ)..t, ∑ c ∈ Sᶜ, ∑ d ∈ S, M.F c d s = ∫ _s in (0:ℝ)..t, (0:ℝ) := by

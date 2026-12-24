@@ -100,6 +100,23 @@ theorem curr_zero {A : H →L[ℂ] H} (x : H) (c d : 𝒞) (h : bornW R x d = 0)
   unfold curr
   rw [h1]; simp
 
+/-- Elementary non-counterflow is one of the representatives. -/
+theorem noncounter_rep {A : H →L[ℂ] H} (hA : ∀ x y, inner ℂ (A x) y = inner ℂ x (A y)) {x : H}
+    {F : 𝒞 → 𝒞 → ℝ} (h : NonCounterflow (curr ħ R A x) F) :
+    Represents (curr ħ R A x) F (bornW R x) := by
+  refine ⟨h.1, h.2.1, fun c d hcd => (h.2.2 c d hcd).1, fun c d h0 => ?_⟩
+  by_cases hcd : c = d
+  · rw [hcd]; exact h.2.1 d
+  obtain ⟨h1, h2⟩ := h.2.2 c d hcd
+  have hJ : curr ħ R A x c d = 0 := by
+    rcases h0 with h0 | h0
+    · rw [curr_anti hA, curr_zero _ _ _ h0, neg_zero]
+    · exact curr_zero _ _ _ h0
+  rw [hJ] at h1
+  have h3 : F d c = F c d := by linarith
+  rw [h3] at h2
+  simpa using h2
+
 theorem IsCoherent.born_deriv (h : IsCoherent ħ T Ham ψ) (c : 𝒞) :
     ∀ᵐ t, t ∈ Ioo 0 T → HasDerivAt (fun s => bornW R (ψ s) c)
       (∑ d ∈ Finset.univ.erase c, curr ħ R (Ham t) (ψ t) c d) t := by
@@ -170,13 +187,7 @@ theorem Model.rate_mul {t : ℝ} (ht : t ∈ Icc 0 M.T) {c d : 𝒞} (hcd : c �
   split_ifs with h
   · exact div_mul_cancel₀ _ h.ne'
   · have h0 : bornW M.R (M.ψ t) d = 0 := le_antisymm (not_lt.1 h) (bornW_nonneg _ _ _)
-    obtain ⟨h1, h2⟩ := (M.traffic t ht).2.2 c d hcd
-    rw [curr_zero _ _ _ h0] at h1
-    have h3 : M.F d c t = M.F c d t := by linarith
-    have h2' : M.F c d t * M.F d c t = 0 := h2
-    rw [h3] at h2'
-    have h4 : M.F c d t = 0 := by simpa using h2'
-    rw [h4, zero_mul]
+    rw [(M.traffic t ht).2.2.2 c d (Or.inr h0), zero_mul]
 
 theorem Model.born_forward : IsForward M.T M.q M.p := by
   intro c
@@ -188,7 +199,7 @@ theorem Model.born_forward : IsForward M.T M.q M.p := by
   have hd' : d ≠ c := Finset.ne_of_mem_erase hd
   have ht' : t ∈ Icc 0 M.T := ⟨hts.1.le, hts.2.le⟩
   rw [M.rate_mul ht' hd'.symm, M.rate_mul ht' hd']
-  exact ((M.traffic t ht').2.2 c d hd'.symm).1.symm
+  exact ((M.traffic t ht').2.2.1 c d hd'.symm).symm
 
 theorem Model.born [FiniteDimensional ℂ H] {t : ℝ} (ht : t ∈ Icc 0 M.T) (c : 𝒞) :
     M.μ.real {ω | M.X t ω = c} = M.p c t := by
