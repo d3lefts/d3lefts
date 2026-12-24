@@ -51,7 +51,7 @@ theorem gap : claimGap := by
 
 theorem momentDuality : claimMoments := by
   intro K _ _ σ ι _ _ _ _ Φ W r
-  exact ⟨fun hr => codeDefect_eq Φ W hr, fun Y t => mem_moments_iff r Y t,
+  exact ⟨fun hr => defect_eq_moments _ _ hr, fun Y t => mem_moments_iff r Y t,
     fun _ hΦ => certIdeal_eq_pow_iff hΦ W r⟩
 
 theorem distanceBound : claimDistanceBound := by
