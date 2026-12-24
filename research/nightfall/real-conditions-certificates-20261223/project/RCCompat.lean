@@ -11,8 +11,10 @@ theorem IsHomogeneous.eval_smul {R σ : Type*} [CommSemiring R] {F : MvPolynomia
   refine Finset.sum_congr rfl fun d hd => ?_
   have hdeg : ∑ i ∈ d.support, d i = n := by
     have h := hF (mem_support_iff.mp hd)
-    rw [← h, ← Finsupp.degree_eq_weight_one]
-    rfl
+    have h' : d.degree = n := by
+      rw [← h, Finsupp.degree_eq_weight_one]
+      rfl
+    rwa [Finsupp.degree_apply] at h'
   simp only [Pi.smul_apply, smul_eq_mul, mul_pow, Finset.prod_mul_distrib,
     Finset.prod_pow_eq_pow_sum, hdeg]
   ring
