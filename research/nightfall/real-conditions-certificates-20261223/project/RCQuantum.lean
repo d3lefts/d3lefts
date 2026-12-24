@@ -1,4 +1,5 @@
 import RCExt
+import RCQuantumModels
 import SWMain
 import Nightfall.Flagship.PointThreshold
 
@@ -62,9 +63,6 @@ section Binary
 
 variable {σ ι : Type} [Fintype σ] [DecidableEq σ] [Fintype ι] [DecidableEq ι]
 
-/-- The code `C = Φ(F_2^σ)`. -/
-abbrev binCode (Φ : (σ → ZMod 2) →ₗ[ZMod 2] (ι → ZMod 2)) : Code ι := LinearMap.range Φ
-
 theorem weight_eq_wt (z : Word ι) : weight z = wt z := by
   unfold weight wt diffSites
   congr
@@ -94,11 +92,6 @@ theorem map_lt_binCode {Φ : (σ → ZMod 2) →ₗ[ZMod 2] (ι → ZMod 2)} (h�
       exact ⟨x, rfl⟩
     obtain ⟨y, hy, hyx⟩ := hm
     exact hx (hΦ hyx ▸ hy)
-
-/-- Dephasing across the cosets of `U`. -/
-noncomputable def cosetDephase (U : Code ι) (M : Op ι) : Op ι := by
-  classical
-  exact fun x y => if x - y ∈ U then M x y else 0
 
 theorem cosetDephase_supported {C U : Code ι} {M : Op ι}
     (hM : codeSupported (C : Set (Word ι)) M) :

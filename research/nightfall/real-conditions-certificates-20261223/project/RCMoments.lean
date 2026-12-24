@@ -28,10 +28,6 @@ theorem tpow_zero_vec {r : ℕ} (hr : 1 ≤ r) : tpow K r (0 : V) = 0 := by
   have h := tpow_smul r (0 : K) (0 : V)
   rwa [zero_smul, zero_pow (by omega), zero_smul] at h
 
-/-- `P / J ≅ O` by the identity on representatives, for subspaces `J, P, O` of one space. -/
-def QuotientIs (P J O : Submodule K V) : Prop :=
-  ∃ e : (↥P ⧸ J.submoduleOf P) ≃ₗ[K] O, ∀ t : P, (e (Submodule.Quotient.mk t) : V) = t
-
 theorem quotientIs_of_eq {P J O : Submodule K V} (hJ : J = ⊥) (hO : P = O) :
     QuotientIs P J O := by
   subst hO
@@ -89,16 +85,6 @@ end Obstruction
 section Real
 
 variable {V : Type} [AddCommGroup V] [Module ℝ V]
-
-/-- `K_φ(Y)`: nonnegative combinations of the powers `y^{⊗r}`, `y ∈ Y`. -/
-def posMoments (r : ℕ) (Y : Set V) : Set (⨂[ℝ] _ : Fin r, V) :=
-  {t | ∃ (κ : Type) (_ : Fintype κ) (b : κ → ℝ) (z : κ → V), (∀ l, 0 ≤ b l) ∧ (∀ l, z l ∈ Y) ∧
-    t = ∑ l, b l • tpow ℝ r (z l)}
-
-/-- `t` is the `r`-th moment of a finitely supported probability law on `Y`. -/
-def IsLawMoment (r : ℕ) (Y : Set V) (t : ⨂[ℝ] _ : Fin r, V) : Prop :=
-  ∃ (κ : Type) (_ : Fintype κ) (p : κ → ℝ) (y : κ → V), (∀ l, 0 ≤ p l) ∧ ∑ l, p l = 1 ∧
-    (∀ l, y l ∈ Y) ∧ t = ∑ l, p l • tpow ℝ r (y l)
 
 theorem exists_odd_root {r : ℕ} (hr : Odd r) (a : ℝ) : ∃ c : ℝ, c ^ r = a := by
   have h0 : r ≠ 0 := by

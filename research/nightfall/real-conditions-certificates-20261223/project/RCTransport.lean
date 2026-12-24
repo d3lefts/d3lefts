@@ -15,11 +15,6 @@ variable {K : Type} [Field K] [DecidableEq K] {σ ι σ' ι' : Type} [Fintype σ
   [DecidableEq σ] [Fintype ι] [DecidableEq ι] [Fintype σ'] [DecidableEq σ'] [Fintype ι']
   [DecidableEq ι']
 
-/-- `T^{⊗r}`; on symmetric tensors this is `Sym^r(T)`. -/
-noncomputable def powMap {V V' : Type} [AddCommGroup V] [Module K V] [AddCommGroup V']
-    [Module K V'] (r : ℕ) (T : V →ₗ[K] V') : (⨂[K] _ : Fin r, V) →ₗ[K] ⨂[K] _ : Fin r, V' :=
-  PiTensorProduct.map fun _ => T
-
 theorem powMap_tpow {V V' : Type} [AddCommGroup V] [Module K V] [AddCommGroup V'] [Module K V']
     (r : ℕ) (T : V →ₗ[K] V') (x : V) : powMap r T (tpow K r x) = tpow K r (T x) :=
   PiTensorProduct.map_tprod (fun _ : Fin r => T) fun _ => x
@@ -61,16 +56,6 @@ theorem powMap_injOn {V V' : Type} [AddCommGroup V] [Module K V] [AddCommGroup V
   intro t ht h0
   rw [← hS t ht, h0, map_zero]
 
-/-- A morphism of quotient configurations: a linear map sending every site vector to a multiple
-of a site vector and `D` into `D'`, injective on `D`. -/
-structure ConfigMorphism (Φ : (σ → K) →ₗ[K] (ι → K)) (W : Submodule K (σ → K))
-    (Φ' : (σ' → K) →ₗ[K] (ι' → K)) (W' : Submodule K (σ' → K)) where
-  toMap : QuotSpace Φ W →ₗ[K] QuotSpace Φ' W'
-  site : ι → ι'
-  map_site : ∀ i, ∃ c : K, toMap (siteVec Φ W i) = c • siteVec Φ' W' (site i)
-  map_code : ∀ y ∈ codeQuot Φ W, toMap y ∈ codeQuot Φ' W'
-  injOn : ∀ y ∈ codeQuot Φ W, toMap y = 0 → y = 0
-
 section Transport
 
 variable {Φ : (σ → K) →ₗ[K] (ι → K)} {W : Submodule K (σ → K)}
@@ -87,8 +72,7 @@ theorem ConfigMorphism.map_localSet (T : ConfigMorphism Φ W Φ' W') (r : ℕ) :
     refine Submodule.span_le.mpr ?_
     rintro _ ⟨i, hi, rfl⟩
     obtain ⟨c, hc⟩ := T.map_site i
-    show T.toMap (siteVec Φ W i) ∈ _
-    rw [hc]
+    rw [SetLike.mem_coe, Submodule.mem_comap, hc]
     exact Submodule.smul_mem _ _ (Submodule.subset_span
       ⟨T.site i, by exact_mod_cast Finset.mem_image_of_mem _ hi, rfl⟩)
   exact hle hy
@@ -146,19 +130,25 @@ theorem ConfigMorphism.map_defect (T : ConfigMorphism Φ W Φ' W') (r : ℕ) :
     exact ⟨powMap_moments r _ T.map_code ht'.1, powMap_moments r _ (T.map_localSet r) ht'.2⟩
   · exact powMap_injOn r T.toMap _ T.injOn t ht'.1
 
-theorem ConfigMorphism.finrank_defect_le (T : ConfigMorphism Φ W Φ' W') (r : ℕ) :
-    Module.finrank K (codeDefect Φ W r) ≤ Module.finrank K (codeDefect Φ' W' r) := by
-  let f : codeDefect Φ W r →ₗ[K] codeDefect Φ' W' r :=
-    (powMap r T.toMap).restrict fun t ht => (T.map_defect r t ht).1
-  refine LinearMap.finrank_le_finrank_of_injective (f := f) ?_
+theorem finrank_le_of_injOn {E E' : Type} [AddCommGroup E] [Module K E] [AddCommGroup E']
+    [Module K E'] [Module.Finite K E'] (f : E →ₗ[K] E') (P : Submodule K E) (P' : Submodule K E')
+    (h : ∀ t ∈ P, f t ∈ P' ∧ (f t = 0 → t = 0)) :
+    Module.finrank K P ≤ Module.finrank K P' := by
+  let g : P →ₗ[K] P' := f.restrict fun t ht => (h t ht).1
+  refine LinearMap.finrank_le_finrank_of_injective (f := g) ?_
   rw [injective_iff_map_eq_zero]
   intro t ht
-  exact Subtype.ext ((T.map_defect r t.1 t.2).2 (congrArg Subtype.val ht))
+  exact Subtype.ext ((h t.1 t.2).2 (congrArg Subtype.val ht))
+
+theorem ConfigMorphism.finrank_defect_le (T : ConfigMorphism Φ W Φ' W') (r : ℕ) :
+    Module.finrank K (codeDefect Φ W r) ≤ Module.finrank K (codeDefect Φ' W' r) :=
+  @finrank_le_of_injOn K _ (⨂[K] _ : Fin r, QuotSpace Φ W) (⨂[K] _ : Fin r, QuotSpace Φ' W')
+    _ _ _ _ inferInstance (powMap r T.toMap) _ _ (T.map_defect r)
 
 /-- The certificate threshold does not increase. -/
 theorem ConfigMorphism.tau_le (T : ConfigMorphism Φ W Φ' W') (hΦ : Function.Injective Φ)
     (hΦ' : Function.Injective Φ') (hW : W ≠ ⊤) : tau Φ' W' ≤ tau Φ W := by
-  haveI : Infinite K := CharZero.infinite K
+  have : Infinite K := CharZero.infinite K
   have hW' := T.target_proper hΦ hW
   have h := (le_tau_iff_defect hΦ' hW' _).mp (le_refl (tau Φ' W'))
   rw [le_tau_iff_defect hΦ hW, Submodule.eq_bot_iff]
@@ -168,5 +158,15 @@ theorem ConfigMorphism.tau_le (T : ConfigMorphism Φ W Φ' W') (hΦ : Function.I
   exact h2 h1
 
 end Transport
+
+/-- A linear map pushes the moment of a law on `Y` to the moment of a law on `Y'`. -/
+theorem isLawMoment_map {V V' : Type} [AddCommGroup V] [Module ℝ V] [AddCommGroup V']
+    [Module ℝ V'] (r : ℕ) (T : V →ₗ[ℝ] V') {Y : Set V} {Y' : Set V'} (h : ∀ y ∈ Y, T y ∈ Y')
+    {t : ⨂[ℝ] _ : Fin r, V} (ht : IsLawMoment r Y t) : IsLawMoment r Y' (powMap r T t) := by
+  obtain ⟨κ, hκ, p, y, hp, h1, hy, rfl⟩ := ht
+  refine ⟨κ, hκ, p, fun l => T (y l), hp, h1, fun l => h _ (hy l), ?_⟩
+  rw [map_sum]
+  refine Finset.sum_congr rfl fun l _ => ?_
+  rw [map_smul, powMap_tpow]
 
 end Nightfall.RealCond

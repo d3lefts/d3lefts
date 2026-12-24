@@ -102,12 +102,6 @@ theorem map_idealOf {Φ : (σ → K) →ₗ[K] (ι → K)} (hΦ : Function.Injec
     rw [eval_linForm, LinearMap.comp_apply, Submodule.mkQ_apply,
       (Submodule.Quotient.mk_eq_zero Y).mpr hw, map_zero]
 
-/-- The intersection of the restricted ideals over the edit supports. -/
-noncomputable def restrictedInter (Φ : (σ → K) →ₗ[K] (ι → K)) (W : Submodule K (σ → K))
-    (r : ℕ) : Ideal (MvPolynomial σ K) :=
-  ⨅ S : {S : Finset ι // S.card < r},
-    Ideal.map (aeval (coordForm Φ)) (idealOf (wordSpace Φ W ⊔ siteSpace K S.1))
-
 /-- **Lemma 3.1(a).** The intersection of the restricted ideals is the ideal of `N_r`. -/
 theorem restrictedInter_eq {Φ : (σ → K) →ₗ[K] (ι → K)} (hΦ : Function.Injective Φ)
     (W : Submodule K (σ → K)) (r : ℕ) :

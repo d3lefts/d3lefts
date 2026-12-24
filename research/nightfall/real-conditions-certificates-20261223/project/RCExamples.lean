@@ -172,27 +172,6 @@ section FourTwoTwo
 
 variable (K : Type) [Field K]
 
-/-- The [4,3,2] even-weight code with generators 1111, 1100, 0110. -/
-def evenCode : (Fin 3 → K) →ₗ[K] (Fin 4 → K) where
-  toFun a := ![a 0 + a 1, a 0 + a 1 + a 2, a 0 + a 2, a 0]
-  map_add' a b := by
-    funext i
-    fin_cases i <;> simp <;> ring
-  map_smul' c a := by
-    funext i
-    fin_cases i <;> simp <;> ring
-
-/-- The message subspace encoding the span of 1111. -/
-def evenSpace : Submodule K (Fin 3 → K) where
-  carrier := {a | a 1 = 0 ∧ a 2 = 0}
-  zero_mem' := ⟨rfl, rfl⟩
-  add_mem' := by
-    rintro a b ⟨h1, h2⟩ ⟨h3, h4⟩
-    exact ⟨by rw [Pi.add_apply, h1, h3, add_zero], by rw [Pi.add_apply, h2, h4, add_zero]⟩
-  smul_mem' := by
-    rintro c a ⟨h1, h2⟩
-    exact ⟨by rw [Pi.smul_apply, h1, smul_zero], by rw [Pi.smul_apply, h2, smul_zero]⟩
-
 theorem evenCode_apply (a : Fin 3 → K) :
     evenCode K a = ![a 0 + a 1, a 0 + a 1 + a 2, a 0 + a 2, a 0] := rfl
 
@@ -366,40 +345,6 @@ end FourTwoTwo
 section Gap
 
 variable {K : Type} [Field K] {q : ℕ}
-
-/-- The pairs `i < j`. -/
-abbrev Pairs (q : ℕ) : Type := {p : Fin q × Fin q // p.1 < p.2}
-
-/-- Site vectors: all `e_i` and all `e_i + e_j`. -/
-def gapVec (K : Type) [Field K] (q : ℕ) : Fin q ⊕ Pairs q → (Fin q → K) :=
-  Sum.elim (fun i => Pi.single i 1) fun p => Pi.single p.1.1 1 + Pi.single p.1.2 1
-
-/-- The code realizing the configuration `(gapVec, K δ)`. -/
-def gapCode (δ : Fin q → K) : (Option (Pairs q) → K) →ₗ[K] (Fin q ⊕ Pairs q → K) where
-  toFun a := Sum.elim (fun i => a none * δ i - ∑ p : Pairs q, a (some p) * gapVec K q (Sum.inr p) i)
-    fun p => a (some p)
-  map_add' a b := by
-    funext s
-    cases s with
-    | inl i =>
-      simp only [Sum.elim_inl, Pi.add_apply, add_mul, Finset.sum_add_distrib]
-      ring
-    | inr p => rfl
-  map_smul' c a := by
-    funext s
-    cases s with
-    | inl i =>
-      simp only [Sum.elim_inl, Pi.smul_apply, smul_eq_mul, RingHom.id_apply, mul_sub,
-        Finset.mul_sum, mul_assoc]
-    | inr p => rfl
-
-/-- The messages with vanishing first coordinate. -/
-def gapSpace (K : Type) [Field K] (q : ℕ) : Submodule K (Option (Pairs q) → K) :=
-  LinearMap.ker (LinearMap.proj none)
-
-/-- `δ` lies outside every span of fewer than `q` sites. -/
-def Generic (δ : Fin q → K) : Prop :=
-  ∀ S : Finset (Fin q ⊕ Pairs q), S.card < q → δ ∉ Submodule.span K (gapVec K q '' (S : Set _))
 
 theorem mem_gapSpace {a : Option (Pairs q) → K} : a ∈ gapSpace K q ↔ a none = 0 := Iff.rfl
 

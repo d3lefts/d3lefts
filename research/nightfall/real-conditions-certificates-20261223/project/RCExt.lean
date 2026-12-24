@@ -12,26 +12,6 @@ namespace Nightfall.RealCond
 variable {F K : Type} [Field F] [Field K] [Algebra F K] {σ ι : Type} [Fintype σ]
   [DecidableEq σ] [Fintype ι] [DecidableEq ι]
 
-/-- A vector over `F`, read over `K`. -/
-def baseVec (F K : Type) [Field F] [Field K] [Algebra F K] {τ : Type} (x : τ → F) : τ → K :=
-  fun k => algebraMap F K (x k)
-
-/-- `Φ ⊗ K`: the same generator matrix over `K`. -/
-def extCode (K : Type) [Field K] [Algebra F K] (Φ : (σ → F) →ₗ[F] (ι → F)) :
-    (σ → K) →ₗ[K] (ι → K) where
-  toFun a i := ∑ k, a k * algebraMap F K (Φ (Pi.single k 1) i)
-  map_add' a b := by
-    funext i
-    simp only [Pi.add_apply, add_mul, Finset.sum_add_distrib]
-  map_smul' c a := by
-    funext i
-    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum, mul_assoc]
-
-/-- `W ⊗ K`. -/
-def extSpace (K : Type) [Field K] [Algebra F K] (W : Submodule F (σ → F)) :
-    Submodule K (σ → K) :=
-  Submodule.span K (baseVec F K '' (W : Set (σ → F)))
-
 theorem extCode_baseVec (Φ : (σ → F) →ₗ[F] (ι → F)) (x : σ → F) :
     extCode K Φ (baseVec F K x) = baseVec F K (Φ x) := by
   funext i

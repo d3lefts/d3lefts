@@ -1,4 +1,5 @@
 import RCForms
+import RCModels
 import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-! # Duality between the nonreduced defect and the common moments
@@ -40,11 +41,6 @@ end Generic
 
 variable {K : Type} [Field K] [DecidableEq K] [Infinite K] {σ ι : Type} [Fintype σ]
   [DecidableEq σ] [Fintype ι] [DecidableEq ι]
-
-/-- The common `r`-th moments of signed laws on `D` and on `Z'_r`. -/
-noncomputable def commonMoments (Φ : (σ → K) →ₗ[K] (ι → K)) (W : Submodule K (σ → K)) (r : ℕ) :
-    Submodule K (⨂[K] _ : Fin r, QuotSpace Φ W) :=
-  moments r (codeQuot Φ W : Set (QuotSpace Φ W)) ⊓ moments r (localSet K (siteVec Φ W) r)
 
 theorem codeDefect_eq (Φ : (σ → K) →ₗ[K] (ι → K)) (W : Submodule K (σ → K)) {r : ℕ}
     (hr : (r.factorial : K) ≠ 0) : codeDefect Φ W r = commonMoments Φ W r :=
