@@ -36,6 +36,18 @@ All names are in the namespace `Nightfall.GeometryOfStatistics`. The proposition
 | Corollary 12.3 | `certify` | certification from local expectation values | Hamiltonian |
 | Proposition 12.4 | `recovery` | the phase is recovered from the marginals | Hamiltonian |
 
+Two additions that are not numbered in draft v0.4:
+
+| Addition | Lean name | Content | Unit |
+|---|---|---|---|
+| Lower bound for the factor in 13.3 | `factorLaw`, `factorNeeded` | for even r > 0 and k ≥ 1, every constant c with TV ≤ c·T_k at order k is at least (1 − 2^(−r)) 2^(r/2) (2^k − 1)^(−1/2) | Factor |
+| same, case (a) | `factorSimplex` | the simplex code [2^r − 1, r], r ≥ 2, has classical order 3; there c ≥ (1 − 2^(−r)) 2^(r/2) / √7 for even r | Factor |
+| same, case (b) | `factorCopies` | m ≥ 3 copies of the [7,3,4] simplex code have length n = 7m and classical order m; there c ≥ (1 − 2^(−3m)) 2^(n/7) for even m | Factor |
+| Pass/fail test for a phase state | `passFail` | one random local term per copy; (n + r) log(1/δ)/ε copies suffice for fidelity 1 − ε, and the phase state always passes | PassFail |
+
+In `certify` and `passFail` the measurement outcomes are random variables whose means are the
+quantum expectation values; that rule enters as a hypothesis on the outcomes.
+
 No result from the literature is assumed.
 
 ## What checked them
@@ -49,9 +61,11 @@ found only `propext`, `Classical.choice` and `Quot.sound`.
 | Exact | `REPLAY_UNIT_EXACT.json` | `GSExactStatements` | 8 | [51427762145](https://github.com/d3lefts/d3lefts/actions/runs/51427762145) | `46f3b7b1` |
 | Classical | `REPLAY_UNIT_CLASSICAL.json` | `GSClassicalStatements` | 3 | [51428911383](https://github.com/d3lefts/d3lefts/actions/runs/51428911383) | `6c03f44c` |
 | Hamiltonian | `REPLAY_UNIT_HAMILTONIAN.json` | `GSHamiltonianStatements` | 7 | [51431812624](https://github.com/d3lefts/d3lefts/actions/runs/51431812624) | `178fa592` |
+| Factor | `REPLAY_UNIT_FACTOR.json` | `GSFactorStatements` | 4 | [51485299627](https://github.com/d3lefts/d3lefts/actions/runs/51485299627) | `a71b7356` |
+| PassFail | `REPLAY_UNIT_PASSFAIL.json` | `GSPassFailStatements` | 1 | [51486283799](https://github.com/d3lefts/d3lefts/actions/runs/51486283799) | `a71b7356` |
 
-Those commits are on the branch `claude/project-thread-xpuib5`. The modules of each unit are
-byte-identical here.
+The first three commits are on the branch `claude/project-thread-xpuib5`; the modules of those
+units are byte-identical here.
 
 A run checks the Lean statements. Whether they say what the manuscript prints has to be read
 side by side.
