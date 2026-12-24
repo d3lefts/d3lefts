@@ -25,6 +25,8 @@ No classical result is assumed by the new files.
 | Thm 2.1, dimension count: the summands sit in distinct left degrees and have dimension dim·dim | `finrank_tens`, `tens_le_leftDegree`, `iSupIndep_leftDegree`, `finrank_biSup_range`, `finrank_initForms_obstruction_block` | same, finitely many message variables |
 | Thm 2.1 as stated (γ_r = dim (J_r)_r): for linear codes on cones J_r is closed under homogeneous components, so (J_r)_r = in_r J_r and Γ_{A×B} = Γ_A Γ_B | `homClosed_vanishingIdeal`, `isCone_editChain`, `homClosed_map_aeval`, `homClosed_obstruction`, `initForms_eq_homogeneousPart`, `finrank_topPart_obstruction_block` | infinite field, linear codes, A and B cones (e.g. subspaces, or all messages) |
 
+Replay totals (`bash verify_all.sh`): Calculus 300, unification 253, Calculus Part III 106, Geometry of Statistics 283 (31 controls), Real Conditions 88 (21 controls).
+
 Not in Lean: Lemma 1.1 (c) in the form J_r ⊆ I(W)^r (the Calculus package has J_r ⊆ I(W)^(r), `obstruction_le_diffPow`; I(W)^(r) = I(W)^r for a linear W is standard and not formalized, so the closing criterion takes J_r ⊆ P as a hypothesis); Lemma 1.1 (a), Thm 1.2 (3) duality, Prop 1.3, Prop 1.4, Thm 3.1, Thm 3.1′ (a),
 Thm 3.3, Prop 4.1. Negative controls: blindness with |A| ≤ k+1 (same proof; omega fails on the off-by-one);
 blindness claimed at the relative distance on `supp g`; obstruction claimed to vanish on the collision locus of budget r+1; the support statement for odd exponents; invariant spread-r polynomials claimed to vanish on Z_{r+1}; pointwise spread claimed with (r+1)-fold products; the initial-form law with the origin dropped from B; lowest components claimed to multiply one degree higher; the series law with the right degree unshifted; Thm 2.1 with the cone hypothesis on B dropped; degree-r certificates claimed to have spread r+1; Lemma 1.1 (b) with additive closure of Y dropped; face separation without nonnegativity on Z; the Markov bound claimed twice as strong; the realization kernel claimed to be N(A) alone.
@@ -49,3 +51,24 @@ Negative controls 16 (splitting without the difference condition) and 17 (detect
 | Theorem 3.2(2) with no containment hypothesis | `obstruction_eq_pow_vanishingIdeal_iff` |
 Negative controls 18 (I(W)^(r+1)) and 19 (cone without additive closure) are rejected.
 `bash verify_rcpp.sh`: 84 names on the standard axioms, 19 negative controls rejected.
+
+## Pass 8 (23 Dec 2026): one replay with the companion developments
+The package now carries the Lean developments of *The Geometry of Statistics* (v7 package, SHA-256 770fdbcf…: `Nightfall/Statistics/`, `pr1386/`, `AuditGoS.lean`, `NegativeGoS1–31`, `verify_gos.sh`, renamed from `AuditStatistics`, `NegativeStat`, `verify_statistics.sh`) and of *The Calculus of Structure*, second edition, Part III (ed2 package, SHA-256 4e61e244…: `Nightfall/ClassicalStatistics/`, the extra `Nightfall/Flagship/` files, `AuditCoS2.lean`, `NegativeCoS2Stat1–7`, `verify_cos2_statistics.sh`, `verify_flagship.sh`). Their files are byte-identical copies; the shared base files were identical already. `bash verify_all.sh` runs all four replays.
+
+| Real Conditions result | Lean declaration |
+|---|---|
+| Cor 4.3(a) odd order: every defect realized by two probability laws | `Nightfall.ClassicalStatistics.odd_moment_realized` (Calculus 2nd ed.) |
+| Thm 4.7, σ = max d_rel over proper W (hyperplane form) | `Nightfall.Statistics.lowSpan_eq_top_iff` (Geometry of Statistics) |
+| Thm 4.7, K(ψ_ζ) ≥ σ for every phase | `Nightfall.SpanWeight.span_le_detOrder` (PR 1386 files carried by GoS) |
+| Thm 5.2, dim N_k = Σ_b (|C| − n_k(b)) | `Nightfall.Statistics.Dimension.finrank_Nk` (GoS) |
+| Thm 5.2, N_k = 0 iff k ≥ η*; faithful order | `Nightfall.Statistics.Mixed.invisible_zero_iff`, `faithful_order` (GoS) |
+| Thm 5.2, b = 0 term (classical determination) | `Nightfall.ClassicalStatistics.determined_iff` (Calculus 2nd ed.) |
+| Cor 5.4, d_rel(W) = q(W) | `Nightfall.RCPP.Quantum.coherence_order_iff` (new) |
+| Prop 6.4, exact positive operator separation | `Nightfall.RCPP.PSD.psd_face`, `psd_mul_compl_eq_zero` (new) |
+Negative controls 20 (zero weights allowed) and 21 (coherence order without U) are rejected.
+`bash verify_rcpp.sh`: 88 names on the standard axioms, 21 negative controls rejected.
+
+Replay totals (`bash verify_all.sh`): Calculus 300, unification 253, Calculus Part III 106, Geometry of Statistics 283 (31 controls), Real Conditions 88 (21 controls).
+
+Not in Lean: Lemma 2.4 (scalar extension), Lemma 3.1(a), Thm 3.2(3) and Thm 4.1 (the dual space O_r), Prop 3.4, Cor 3.5, Thm 3.7,
+Prop 6.3, the gentle-measurement bound of Prop 6.4, Prop 6.5 (Tor), Examples 3.6 and 4.6 (exact checkers).
