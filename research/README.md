@@ -8,6 +8,7 @@ Start with the [paper shelf](../papers/README.md) for the research corpus and th
 | [Research unification](nightfall/FLAGSHIP_UNIFICATION_20261223.md) | Shared mechanisms and developing synthesis |
 | [Structural Transition Theory — symbolic saturation](nightfall/structural-transition-theory-20261222/README.md) | Effective symbolic-ideal classification, degree-preserving compiler, sharp five-node saturation and arithmetic/quantum transfers |
 | [Flagship extension — symbolic edit powers](nightfall/recoverability-symbolic-edit-20261222/README.md) | Radical and finite locus bounds, exact singular redundancy transition |
+| [Magic Scraper — evidence-first acquisition](nightfall/external-methods/magic-scraper-20261225/README.md) | Source-pinned workflow for scoped collection, field provenance, resumability and validation |
 | [WinRust and lifecycle recoverability](nightfall/external-methods/winrust-20261222/README.md) | Pinned source audit, mod signature, rollback metadata theorem and independent exact tests |
 | [Arithmetic Tensor Geometry — recovered intake](nightfall/external-methods/arithmetic-tensor-geometry-20261222/README.md) | Four hashed originals, theorem dependencies, exact checks and conditional transfer audit |
 | [Anthropic crypto-notes — complete source intake](nightfall/external-ingestions/2026-12-22_ANTHROPIC_CRYPTO_NOTES.md) | 223 pinned note directories, formal-scope triage, independent finite tests and mathematical transfers |
