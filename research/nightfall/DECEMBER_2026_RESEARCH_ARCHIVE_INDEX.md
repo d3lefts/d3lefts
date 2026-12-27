@@ -21,6 +21,8 @@ Retained source manifests verify only exact selected archive members, not absent
 
 - [Editions 20–22 and priority/review evidence](flagship-editions-20-22-20261227/README.md): 293 exact original text members selected from seven verified source packages, including 21.1 and 22, author-side Lean receipts, independent Edition 20 audit and fresh Edition 22 core replay; source index and original manifest identities retained. Publication status unchanged.
 
+- [Edition 22 covering-array transversal law](edition22-covering-array-transversals-20261227/README.md): exact tier-box hitting number and stronger necessary price-certificate bound, independently enumerated five-grid example (2673), and sharp-regime classification; price optimum outside the index-one regime remains unproved.
+
 ## December external intake index — 36 dated source notes
 
 - [2026-12-05 MIYAMOTO ABC](external-ingestions/2026-12-05_MIYAMOTO_ABC.md)
