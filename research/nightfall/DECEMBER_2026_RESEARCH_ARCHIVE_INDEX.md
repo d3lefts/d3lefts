@@ -13,6 +13,8 @@ Snapshot through December 26, 2026 Central / December 27 UTC. This is an index o
 
 Retained source manifests verify only exact selected archive members, not absent binaries or a full theorem build. Historical proof-package receipts and fresh independent computational checks remain different evidence classes. Original drafts and external materials keep attribution and rights boundaries. No private conversation transcripts, credentials, internal research statements, or unrelated dependencies are archived here.
 
+- [Derived Determination: arithmetic recovery, prime-local price and tensor defects](derived-determination-20261227/README.md): written mathematical working note; prime-local optimal report price with geometric-sieve lift, fixed-catalog multicover, graded tensor/Tor obstruction pricing, exact finite witnesses. Independent supplemental review pending; no global novelty or fresh Lean certification claim.
+
 ## December external intake index — 35 dated source notes
 
 - [2026-12-05 MIYAMOTO ABC](external-ingestions/2026-12-05_MIYAMOTO_ABC.md)
