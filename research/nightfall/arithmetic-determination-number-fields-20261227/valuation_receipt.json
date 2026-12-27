@@ -1,0 +1,20 @@
+{
+  "orderCases": 6372,
+  "powerCases": 6372,
+  "powerStrict": 2098,
+  "pairedCases": 10404,
+  "strictPaired": 1602,
+  "witness": {
+    "a": [
+      1,
+      0
+    ],
+    "b": [
+      1,
+      0
+    ],
+    "q": 3,
+    "lhs": 1,
+    "rhs": 2
+  }
+}
