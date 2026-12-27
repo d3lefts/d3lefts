@@ -101,6 +101,8 @@ Retained source manifests verify only exact selected archive members, not absent
 
 - [General multi-erasure stability](general-multi-erasure-stability-20261227/README.md): every near-extremal minimum high-demand proof has a maximizing common core and disjoint residuals up to o(N) rows. Exact paired-core rank loss, matching-based purchase bound, independent review and 1,146 finite controls.
 
+- [Coverage rank and field bundling threshold obstruction](coverage-rank-bundling-20261227/README.md): exact rank for disjoint mixed demands; minimal two-quartet rank-two counterexample and exact independent finite checker.
+
 ## Explicit unresolved boundaries
 
 Unidentified screenshot provenance and unavailable W02–W11 definitions, adelic claims exceeding the sourced Bost–Connes mathematics, the exact controlled-discovery screenshot edition, and the later Nielsen revision remain unresolved. The dated notes preserve the legitimate extracted identities and the missing source boundaries rather than reconstructing unknown material. Reported external theorem proofs, source-axiom assumptions and informal-to-formal correspondence were not all independently replayed in this archival pass. This archive does not imply an exhaustive worldwide priority search. The full original source packages remain separately retained; for published versions, DOI and checksum records are authoritative.

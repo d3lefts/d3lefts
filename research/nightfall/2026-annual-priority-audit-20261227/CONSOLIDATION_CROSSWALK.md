@@ -24,3 +24,7 @@ The defensible novelty is the degree-two variance exponent **uniform over produc
 Recommended precise related-work statement: At degree two, the optimal variance exponent already known on the uniform Boolean cube is achieved for arbitrary product laws with a constant independent of both alphabet size and the coordinate laws.
 
 The original annual report TeX remains unchanged. These source locators and proof-comparison statements support accurate reconciliation; they do not certify worldwide priority.
+
+## New flagship: field realization boundary
+
+The 129-page *The Cost of Determination* already incorporates the general stability law. [Rank-two threshold obstruction and exact disjoint-group rank criterion](../coverage-rank-bundling-20261227/README.md) offers a short replacement for the final paragraph of p. 124, preserving the bridge from (38.4) to Theorem 39.1. The general result is retained as companion evidence, not additional editorial material.
