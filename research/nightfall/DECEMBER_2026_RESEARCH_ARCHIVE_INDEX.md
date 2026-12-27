@@ -33,6 +33,8 @@ Retained source manifests verify only exact selected archive members, not absent
 
 - [Completed Edition 23 archival source and independent replay](edition23-complete-source-20261227/README.md): 136 exact original selected text files, 153 original manifest hashes verified, core and boundary replay plus two clutter enumeration controls passed. Theorem 18 resolves every tier-two demand, superseding earlier partial bounds. The focused review of Theorem 20 identifies Caro–Tuza (1989) as direct antecedent to its critical-row bound and dense construction, not to the full consecutive-demand ratio and stability theorem.
 
+- [Multi-erasure extremal law](multi-erasure-extremal-law-20261227/README.md): new sharp fixed-h asymptotic for H₁/Hₕ, maximizing common-core phase transitions, general q<h two-sided bounds, and a minimal-price-rise construction. 53 finite catalogues, 16,128 critical witnesses, 304 suspension identities and separate analytical review; targeted priority comparison only.
+
 ## December external intake index — 36 dated source notes
 
 - [2026-12-05 MIYAMOTO ABC](external-ingestions/2026-12-05_MIYAMOTO_ABC.md)
