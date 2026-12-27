@@ -2,6 +2,8 @@
 
 Independent research extension of Edition 23, Theorem 20 (the one-step price-certification ratio). Fixed-demand asymptotics, unit-cost distinct reports. 2026-12-27. This is a new mathematical extension, not a claim of worldwide priority or prizeworthiness.
 
+**Later closure:** the previously open general fixed q<h case is now exact. See [complete exterior-algebra proof](../general-multi-erasure-extremal-law-20261227/README.md). The original results below are preserved as historical evidence.
+
 ## Statement
 
 For a nonempty family of required rows on N labeled reports with each row of size at least h, let C_d be its minimum d-hit purchase size; H_d is the minimum cardinality of a row subfamily with the same C_d. Define R_N(q,h) as the maximum H_q/H_h over all such families, for fixed positive integers q<h. Write B_N=binom(N,floor(N/2)) and p(s,q)=2^{-s} sum_{i=q}^s binom(s,i).
