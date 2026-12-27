@@ -29,6 +29,8 @@ The exact result is conditional on the manuscript's physical minimal-row charact
 
 ## Theorem 20 — targeted analytical review and priority correction
 
+The ratio statement is subsumed by the [general fixed-demand law](../general-multi-erasure-extremal-law-20261227/README.md). The separate near-extremal adjacent-demand stability theorem remains in force and is not a consequence of the general ratio proof. Preserve its original proof.
+
 The new ratio compares H_q/H_(q+1) for the same fixed finite distinct-label hypergraph with unit price and fixed q. The proof is a sharp asymptotic equivalent and structural stability statement, not an exact finite maximum or bound uniform in variable q. Its diagonal-qubit realization does not assert a quantum advantage.
 
 I checked the lower construction, both critical-row indispensability arguments, completion counts, density-to-core upper lemma and stability derivation in pp. 53–58. The main reasoning appears sound with its stated hypotheses. In the upper lemma, the constant cutoff and residual disjointness make the core bounded independently of N for fixed epsilon and fixed q. Near equality, near-full density of K-subsets containing that core ensures every bounded-size row contains it, and a maximum matching of overlaps outside the core yields o(N) exceptions. This is a focused mathematical review, not new Lean or outside human verification.

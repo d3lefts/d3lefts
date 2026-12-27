@@ -1,0 +1,24 @@
+# Consolidation crosswalk: proof-cost stability and quadratic influence
+
+December 27, 2026. Companion source evidence for the fully consolidated flagship, not editorial prose for inclusion in the manuscript.
+
+## Preserve both proof-cost theorems
+
+The [general fixed-demand law](../general-multi-erasure-extremal-law-20261227/README.md) supersedes the **ratio statement** of Edition 23, Theorem 20: for each fixed q<h,
+
+    max H_q/H_h ~ (B_N/N) 2^(1−q) max_{1≤a≤h−q} 2(h−q+1−a)(1−2^(−a)),
+
+even under the minimum price increase h−q. In the adjacent case h=q+1 the coefficient is 2^(1−q). Retain Edition 23's separate adjacent-demand stability proof (pp. 53–58, [source archive](../edition23-complete-source-20261227/README.md)): at asymptotic equality, all but o(N) rows of a shortest higher-demand proof have a common q-label core and pairwise disjoint remainders, with the stated fixed-q hypotheses. The new general exterior rank argument proves the ratio, not this stability conclusion for arbitrary jumps. Do not remove the adjacent stability result or infer a general stability theorem. 
+
+## Quadratic influence: exactly what extends the literature
+
+The defensible novelty is the degree-two variance exponent **uniform over product measures and finite alphabet sizes**, not attaining exponent two for fair bits for the first time. The normalization is I_i=(1/2) E[(f(X)−f(X with independent replacement of coordinate i))²]. For fair signs this is E[(f(x)−f(x with coordinate i flipped))²/4]. Take f in [−1,1].
+
+- Defant, Mastyło and Pérez, [§4.1(ii), equation (50) and its conclusion, pp. 22–23](https://arxiv.org/pdf/1706.03670#page=22), explicitly obtain exponent two in variance for fair bits at fixed degree.
+- Filmus, Hatami, Keller and Lifshitz, [Theorem 3.3, p. 5](https://arxiv.org/pdf/1404.3396#page=5), gives total L1 half-flip influence at most d², hence 4 for degree two. This and sharp L1 Khintchine already imply max I_i≥Var(f)²/32 for fair bits. Indeed the half-flip derivative is, in magnitude, an affine linear form in independent fair signs. Randomizing its constant term by one extra independent sign leaves the distribution of its absolute value unchanged (by symmetry of the other signs). Thus sqrt(I_i)≤sqrt(2) E|D_i f|. Parseval gives Var(f)≤sum I_i≤sqrt(max I_i) sum sqrt(I_i)≤4sqrt(2 max I_i). No new fair-bit priority or coefficient optimality claim. A separate exact integer enumeration [checker](check_fair_quadratic.js) confirms the inequality for every linear/quadratic coefficient vector in {−1,0,1} in dimensions 1–4 after affine range normalization, 59,808 cases including four constant functions. This does not verify the arbitrary-product theorem.
+- Girish, Mittal, Nehoran and Raz [Proposition 4.7 and Remarks 4.4–4.5](https://arxiv.org/html/2609.35327v1#S4) compare fixed nondegenerate biased product laws and heterogeneous biases bounded away from extremes; the degree blowup depends on the smallest bias. This is not a universal bias- and alphabet-independent degree-two bound.
+- For comparison with general-degree results, [Turturean v1](https://arxiv.org/abs/2611.09773v1) uses a different degree dependence/variance exponent tradeoff. Do not infer an advance in the general-degree problem from the quadratic result.
+
+Recommended precise related-work statement: At degree two, the optimal variance exponent already known on the uniform Boolean cube is achieved for arbitrary product laws with a constant independent of both alphabet size and the coordinate laws.
+
+The original annual report TeX remains unchanged. These source locators and proof-comparison statements support accurate reconciliation; they do not certify worldwide priority.

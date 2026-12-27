@@ -17,3 +17,7 @@ No Zenodo submission, claim of worldwide priority, or independent Lean build.
 ## Fresh replay
 
 Executed the exact original package using CHECK_UB=1 sh reproduce.sh. All expected outputs matched byte-for-byte, including the optional undefined-behavior-sanitized shuffle executable. [Fresh receipt](FRESH_REPLAY.log). Counts remain 107,782 shuffle paths (302 +107,480), 925 nonnegative interpolation coefficients, 10,220 three-clock-pair rank cases, nine exhaustive proof-price examples, and exact arithmetic checks. This independently repeats the shipped checks, not proof of each full theorem or of their originality.
+
+## Subsequent consolidation evidence
+
+- [Consolidation crosswalk](CONSOLIDATION_CROSSWALK.md): exact all-fixed-demand ratio with retained adjacent-demand stability, and fair-bit versus arbitrary-product quadratic influence priority scope.

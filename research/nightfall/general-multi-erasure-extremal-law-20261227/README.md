@@ -2,6 +2,8 @@
 
 December 27, 2026. Extension of [Edition 23, Theorem 20](../edition23-complete-source-20261227/) and the [earlier multi-erasure law](../multi-erasure-extremal-law-20261227/). This closes the previously unresolved general (q>1, h>q+1) leading constant by a constrained exterior-algebra rank argument.
 
+**Consolidation scope:** this extends the adjacent-demand ratio in Edition 23, Theorem 20, but does not supersede its separate near-extremal stability theorem. Retain the latter in the adjacent case; see the [consolidation crosswalk](../2026-annual-priority-audit-20261227/CONSOLIDATION_CROSSWALK.md).
+
 ## Theorem
 
 For a nonempty family of distinct subsets (rows) of an N-label universe I, each of size at least h, define C_d as the minimum number of labels meeting every row in at least d labels. Let H_d be the minimum size of a row subfamily with the same C_d. For *fixed* integers 1 ≤ q < h, put B_N = binom(N, floor(N/2)) and R_N(q,h) = max H_q/H_h over these families.
