@@ -17,7 +17,7 @@ Retained source manifests verify only exact selected archive members, not absent
 
 - [Arithmetic determination over number fields](arithmetic-determination-number-fields-20261227/README.md): exact one-report local/global price correction, ideal-class tensor-price periodicity, quadratic unit-minor boundary, and Edition 21.1 reconciliation of surviving modules, edit ideals and paired composition. Exact number-field and valuation checks archived; independent written review and priority assessment pending.
 
-## December external intake index — 35 dated source notes
+## December external intake index — 36 dated source notes
 
 - [2026-12-05 MIYAMOTO ABC](external-ingestions/2026-12-05_MIYAMOTO_ABC.md)
 - [2026-12-06 DEEPMIND FORMAL PAPERS](external-ingestions/2026-12-06_DEEPMIND_FORMAL_PAPERS.md)
@@ -55,6 +55,7 @@ Retained source manifests verify only exact selected archive members, not absent
 - [2026-12-26 TAMND PHYSICS 3.0](external-ingestions/2026-12-26_TAMND_PHYSICS3.md)
 
 - [2026-12-27 OPENAI MATH 387 (December 25 release)](external-ingestions/2026-12-27_OPENAI_MATH_387.md)
+- [2026-12-27 REVA](external-ingestions/2026-12-27_REVA.md)
 
 ## Additional already-indexed external-methods and transfer work
 
