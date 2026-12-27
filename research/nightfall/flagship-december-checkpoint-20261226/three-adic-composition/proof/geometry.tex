@@ -1,0 +1,89 @@
+\npage{02}{GEOMETRY}{Three digits write a cube}
+\begingroup\fontsize{11.25}{14.02}\selectfont\setlength{\parskip}{4.8pt}
+Let \(\X=\Z_3^3\). Here \(\Z_3\) denotes the 3-adic integers, the compatible residues modulo all powers of three. Each coordinate is an infinite string of trits written \emph{least} significant first. Two points agree through level \(n\) if they agree modulo \(3^n\) on all three axes. Their distance is \(3^{-n}\) when \(n\) is their longest common prefix. Identical points have distance zero. A level-\(n\) cell has \(27\) children and normalized Haar measure \(27^{-n}\).
+
+\sub{Theorem 1 \quad Composition and its minimum}
+For \(a\in\{0,1,2\}\) let the writer \(G_a\) rotate the three coordinates and insert one trit. Direct substitution gives
+\[
+ G_a(x,y,z)=(3z+a,x,y),\qquad
+ (G_a\circ G_b\circ G_c)(u)=(a,b,c)+3u.
+\]
+With \(d_j\in\{0,1,2\}^3\), the finite word \(w=d_0\cdots d_{n-1}\) therefore represents the map
+\[
+ C_w(u)=r(w)+3^n u,\qquad r(w)=\sum_{j=0}^{n-1}3^j d_j .
+\]
+The address of a cell includes its depth. For example \((000)\) and the empty word have the same residue and different depths. Concatenation satisfies
+\[
+ C_{wv}=C_w\circ C_v,\qquad r(wv)=r(w)+3^{|w|}r(v).
+\]
+The earlier operation is outermost in the address map. The actual channel applies the earlier operation first, so its ordinary composition order is reversed. Every prefix cell occurs exactly once at its depth. Infinite words give unique points by nested residues.
+
+\textbf{Lower bound.} Suppose nonempty compositions must realize every first-level cell map and each available writer has measurable image of measure at most \(1/3\). Every such composition lands in the image of its outermost writer. Those images must cover \(\X\), hence there must be at least three. Each \(G_a\) has image \(x\equiv a\bmod 3\) and attains the bound. \done
+
+\sub{How the minimum changes}
+Permit an address shift \(B(x,y,z)=(x+1,y,z)\). Now \(B^a\circ G_0=G_a\), so two maps suffice. One cannot generate all cell maps since its powers commute, while \(u\mapsto3u\) and \(u\mapsto(1,0,0)+3u\) do not. Likewise, interleaving all coordinate digits into a single stream preserves the full code at the cost of three ticks per layer.
+
+\note{\textbf{A concrete address.} Apply the ordered pairs \(12,13,23,23,13\). Their cells are \(120,102,012,012,102\). The residue is \((85,38,240)\bmod 243\). The viewer evaluates it by composing writers from the right. The checker sums powers of three independently.}
+
+\sub{From a word to an arbitrary finite control tree}
+For a general program, serialize a call node by writing 1, the two ordered wire indices, then its quiet and click subtrees. Write a leaf as 0, an output label, the number of live outputs and their ordered indices. Encode each integer \(k\) as \(1^k0\). Read the tree recursively, stopping at the end of its root. Group the string in threes with trailing zero padding. Each triple is one cell of \(C_w\). A fixed parser therefore covers every finite tree at variable length. This is a second, serialized format. The direct format on page 3 spends exactly one cell on each local action.
+
+\par\endgroup
+\npage{03}{ACTION}{Eighteen physically distinct choices}
+For a digit vector \(d=(a,b,c)\), compute \(g=a+b+c\bmod 3\) and the roles \(r=(a,b,c-g\bmod 3)\). Their sum is zero modulo 3. They are either all equal or a permutation of \(0,1,2\). A permutation assigns each wire a role. The port marked 1 comes first, the port marked 2 comes second, and 0 stays idle. Equal triples \(000,111,222\) mean wait, emit zero or emit one.
+\[
+\begin{array}{c|ccc}
+g&0&1&2\\\hline
+\text{run condition}&\text{always}&\text{flag is quiet}&\text{flag is click}
+\end{array}
+\]
+A skipped call leaves the wires unchanged. In an \emph{open slot} the tester supplies the input flag, three qubits and, optionally, an untouched reference. It can inspect all output wires. The \(18\) guarded pair calls are precisely the cells with \(a\ne b\).
+
+\sub{The instrument}
+On the ordered basis \(00,01,10,11\) the two Kraus operators are
+\[
+ A=R\oplus z\oplus 0,\quad B=\ket{00}\bra{11},\quad
+ R=\frac12\begin{pmatrix}1+i&1-i\\1-i&1+i\end{pmatrix},
+ \quad z=\frac{-3+4i}{5}.
+\]
+Here \(A\) means quiet and \(B\) means click. We have \(R^2=X\), the bit flip, and \(A^\dagger A+B^\dagger B=I\). The operation measures joint occupation, resets a detected pair and acts coherently on the quiet subspace. One ideal realization extends the isometry \(\psi\mapsto A\psi\otimes\ket0+B\psi\otimes\ket1\) to a unitary with a blank internal detector bit, then measures that bit. We count the packaged instrument. A reusable detector consumes reset resources.
+
+\sub{Lemma 2 \quad Every pair of calls has distance one}
+Use half the trace norm of the output difference, maximized over tests. If the guards differ, choose a flag that activates just one and input \(111\). If two active calls use different unordered pairs, put ones on exactly the first pair. That pair clicks. The other pair leaves a one on its spectator, while the first call outputs \(000\).
+
+For opposite orders on the same active pair, restrict to the quiet basis \(00,01,10\). Write \(U=R\oplus z\) and \(S\) for the swap, and set \(L=U^\dagger S U S\). Multiplication gives
+\[
+ \det(tI-L)=(t-1)(t^2+3t/10+1).
+\]
+The conjugate roots have real part \(-3/20\). In an orthonormal eigenbasis choose a pure input with squared coefficients \(3/23,10/23,10/23\), respectively. Its output overlap is \(\langle L\rangle=0\). Thus a suitable test separates each pair perfectly. \done
+
+\footnotehint{The tester may depend on both candidates. The lemma gives 153 pairwise comparisons. It never calls for one measurement identifying all 18 alternatives. The last comparison uses the outgoing quantum state.}
+
+\npage{04}{WIDTH}{When the third coordinate is necessary}
+\begingroup\fontsize{11.25}{14.02}\selectfont\setlength{\parskip}{4.8pt}
+\sub{Theorem 3 \quad A sharp rate and error threshold}
+A programmer specifies any word of \(n\) open calls from Lemma 2. A fixed decoder receives \(d\) ternary streams for \(n\) ticks and \(b\) fixed extra trit positions independent of \(n\). All target-dependent information, including any choice of decoder settings, passes through those trits. The code is deterministic. The decoder may use private randomness independent of the target. Score the largest single-slot operational error for any word, slot and input. Each slot may be tested separately with its own input flag.
+
+If the error is strictly below \(1/2\), no two words can share a message. Pick a differing slot, test the two targets there, and apply the triangle inequality to the decoder's common output. The two errors sum to at least one. Hence
+\[
+                       18^n\le 3^{dn+b},\qquad
+                       d\ge\lceil\log_3 18\rceil=3
+\]
+for a family serving arbitrarily large \(n\). Three streams suffice with no start-up allowance by the code on page 3. The lower bound even allows a decoder to see the entire message before acting.
+
+With two streams, encode the unordered pair in one trit and the guard in another. Use a fair coin for orientation. The decoded channel is the midpoint of the two candidates. Its distance from either is \(1/2\). This proves optimality for the single-slot loss. Errors of entire sequences can accumulate. \done
+
+\textbf{Stability.} If each implemented action is within \(\delta\) of its specified channel, pair distances are at least \(1-2\delta\). The three-stream lower bound survives for error below \(1/2-\delta\) relative to those implementations. For a given \(b\), two streams already fail at any \(n\) with \(2^n>3^b\).
+
+\sub{Geometry of the distinction}
+The six unguarded digits each sum to 3 over the ordinary integers. Their infinite paths satisfy
+\[
+                    x+y+z=3\sum_{k\ge0}3^k=-3/2\quad\text{in }\Z_3.
+\]
+Two coordinates already determine the third. A diagram of their real ternary fractions lies on the plane of sum \(3/2\). Guards free the last digit. At each level the first two digits can be any unequal pair, and the last is arbitrary.
+
+For a fixed alphabet of \(m\) allowed cells the level-\(n\) set consists of \(m^n\) disjoint balls of diameter at most \(3^{-n}\). Its Hausdorff dimension is \(\log_3 m\). The cover gives the upper bound. The uniform product measure of each occupied level-\(n\) ball is \(m^{-n}\), so every cover has total diameter to that power at least one, using the ultrametric ball of each nonempty piece. This proves the lower bound.
+
+\note{\textbf{Six, eighteen, twenty-seven.} The dimensions are \(\log_3 6\), \(1+\log_3 6\) and \(3\). Only the middle calculation needs the pairwise physical tests for its interpretation as a communication requirement. The unrestricted cube also holds classical commands.}
+\footnotehint{A closed three-wire run with its own past flag may merge histories. Its lower bound need not equal the open-slot bound. An encoder with extra analog settings or target-dependent randomized messages is outside this counting proof.}
+\par\endgroup

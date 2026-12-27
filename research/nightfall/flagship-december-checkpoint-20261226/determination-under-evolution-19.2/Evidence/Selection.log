@@ -1,0 +1,2 @@
+PASS 60 rational models, 615 fixed menu comparisons, 867 threshold/price cases including infeasible targets
+PASS nonconvex control. Exact nonlinear error 0 vs affine error 1/2.

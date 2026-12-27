@@ -1,0 +1,9 @@
+PASS slots 0 to 8, all 512 marginals, 478 eligible words, six incomparable strips
+PASS 262144 adjoint support cases representing 134217728 Pauli cases by multiplicity
+PASS eligible sizes [(0, 1), (1, 9), (2, 36), (3, 84), (4, 126), (5, 126), (6, 78), (7, 18)]
+strip 63 RERERERRRRRR
+strip 219 RERRRERRRERR
+strip 365 RRERRRERRRER
+strip 438 ERRRERRRERRR
+strip 455 RRRRERERERRR
+strip 504 ERRRRRRRERER

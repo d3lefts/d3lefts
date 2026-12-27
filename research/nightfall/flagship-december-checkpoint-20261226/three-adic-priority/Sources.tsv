@@ -1,0 +1,27 @@
+reference	topic	review_basis	comparison	url
+1	STP=BQP	preprint text	Universal pair-measurement computing with mixed qubits. Global spin symmetry distinguishes extraction of an external-frame zero.	https://pmc.ncbi.nlm.nih.gov/articles/PMC10684540/
+2	Quantum synchronizing words	published text	Conclusion describes approximate three-call reset and arbitrary real pure qutrit preparation. Two distinct channels.	https://doi.org/10.1088/1367-2630/ae16ca
+3	Minimum quantum word length	preprint text	Theorem 11 varies channels and obtains unbounded lengths on qutrits.	https://arxiv.org/abs/2603.00861
+4	Protocols with auxiliary letters	abstracts	Qubit encodings of letters and channel models for reset.	https://arxiv.org/abs/2504.01106
+5	Quantum measurement occurrence	preprint text	The matrix-product zero criterion is prior art. The short controlled search has a different input and objective.	https://arxiv.org/abs/1111.3965
+6	Two-qubit Zeno control	article text	Threshold measurement and small rotations are established.	https://doi.org/10.1103/PhysRevA.77.062339
+7	Multiqubit Zeno gates	preprint text plus companion abstract	Mechanism and control precedent. Does not establish this particular dirty-input compiler.	https://arxiv.org/abs/2211.05988
+8	Elementary gates	abstract and synthesis statement	Reduction to one-qubit unitaries and controlled operations.	https://arxiv.org/abs/quant-ph/9503016
+9	Multidimensional wavelets	preprint text	The matrix immediately before Lemma 6 gives the exact linear part in reversed coordinates.	https://arxiv.org/pdf/1105.1524#page=6
+10	p-adic mathematics review	text	Display (2.7) and bibliography 11 independently identify the matrix and 2010 publication.	https://arxiv.org/abs/1705.04758
+11	Automata and p-adic compatibility	preprint text	Classical connection between causal digit maps and compatible maps.	https://arxiv.org/abs/1112.5089
+12	Self-similar p-adic sets	preprint and abstract	Related dimension theory. The fixed alphabet calculation follows directly by cylinder count.	https://arxiv.org/abs/2307.07375
+13	Quantum channel discrimination	book text	Theorem 3.55. The sector-specific spectral calculation is supplied in the report.	https://cs.uwaterloo.ca/~watrous/TQI/TQI.double.pdf
+14	Subgroups of SO(3)	article text	Established classification work on perpendicular finite-order rotations. The instrument application has a short independent proof.	https://web.ma.utexas.edu/users/radin/papers/subgroups.pdf
+15	Information theory	lecture notes	Lecture 12 Theorem 1 and course notes chapter 8. The new bounds require a conditional flag signature and symmetry over words.	https://web.stanford.edu/class/ee376a/files/scribes/Lecture12.pdf
+16	Barycentric programming	indexed preprint text	A randomized classical averaged-channel comparison in the smooth unitary case. Different target and cost.	https://arxiv.org/abs/2611.02441
+17	Counting complexity and quantum computation	chapter text	Page 10 gives the finite palette obstruction through finitely generated fields.	https://cse.sc.edu/~fenner/papers/cc-and-q.pdf#page=10
+18	Error-free circuits	publisher abstract	Item ii excludes a general family of exact QFTs under its hypotheses. Full text unavailable via this route.	https://www.sciencedirect.com/science/article/pii/S0304397504008151
+19	Classical randomness in measurements	preprint text	Extremality and classical mixtures of measurements.	https://arxiv.org/abs/quant-ph/0408115
+20	Deterministic programming	preprint text	Orthogonality of program states under a different exact programming model.	https://arxiv.org/abs/1412.0419
+21	Local discrimination	preprint text	Theorem 8 with n=1, d=2 implies the balanced error lower bound.	https://arxiv.org/pdf/2011.13063#page=14
+22	Entangled-state verification	preprint text	Section IV gives a homogeneous verification effect with second eigenvalue 1/3 for d=2.	https://arxiv.org/abs/1901.09772
+23	Compactness of states	preprint text	Page 2 states the finite-rank tightness characterization.	https://arxiv.org/pdf/quant-ph/0408176#page=2
+24	Constrained channel norms	abstract	Context for the energy-constrained metric. The elementary cutoff estimate is proved directly in the supplement.	https://arxiv.org/abs/1706.00361
+25	Quasi-local bounds	abstract	Broader Lieb–Robinson setting. Finite-time truncation is standard with suitable interaction assumptions.	https://arxiv.org/abs/1810.02428
+26	Stone–Weierstrass	theorem statement	The real unital separating algebra on the compact joint probe image is dense.	https://sites.math.washington.edu/~toro/Courses/20-21/525/03-03-2021.pdf

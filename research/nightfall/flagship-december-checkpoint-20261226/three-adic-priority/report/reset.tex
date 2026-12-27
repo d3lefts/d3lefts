@@ -1,0 +1,22 @@
+\npage{05}{Review extension B \quad / \quad Theorem 4}{Reset costs hold at every unit phase}
+\textbf{Claim with a finite certificate.} Use three uninitialized wires, no replacements, arbitrary ordered pair calls, conditional stopping and an outcome-dependent choice of output wires. All inputs are allowed, including correlations. For every fixed $|z|=1$ the sharp worst-case call counts are as follows.
+
+{\small\sffamily
+\begin{tabularx}{\linewidth}{@{}lclY@{}}
+\toprule
+\textbf{Guaranteed event}&\textbf{Count}&\textbf{Quiet word in time order}&\textbf{Possible quiet rows}\\\midrule
+One clean zero & 5 & \texttt{12 13 23 23 13} & $0,1,2,3$\\
+Two clean zeros & 7 & \texttt{12 13 23 23 13 13 23} & $0,1$\\
+At least one click & 10 & \texttt{12 31 23 23 31 21 32 32 21 13} & none\\
+\bottomrule
+\end{tabularx}\par}
+Stop on a click and retain the reset pair. Otherwise the product of quiet matrices has the row restrictions above as polynomial identities. The first bit is the most significant. On $I/8$ the quiet probabilities are $3/8,1/4,0$ at every unit phase. A pure output factors from the rest. On only two wires the uniform mixture on $00,01,10$ stays invariant for both port orders, never clicks and has no pure marginal.
+
+\sub{Why the lower bound covers a continuum}
+Every policy has just one all-quiet path. At length $d$ multiply its matrix by $2^d$, giving entries in $\Z[i][z]$. To guarantee a set of zero wires, all entries of all rows having a one on any requested wire must vanish. To force a click every entry must vanish. A nonzero forbidden entry permits an input violating the guarantee. This is a constrained Kraus-product test. \refn{5}
+
+Fix the first call to $12$ by relabeling and include the empty word. Test every singleton through depth four, every pair at depths five and six, and the entire matrix at depths seven through nine. A failed singleton excludes its supersets. A nonzero monomial in a forbidden row settles that target for all $z\ne0$.
+
+Otherwise remove each nonzero entry's initial power of $z$. Reduce its coefficients modulo a prime with a specified image of $i$. Require gcd of degree zero and preservation of the degree of at least one entry. A common nonzero complex root would give a positive-degree common factor over $\mathbb Q(i)$, primitive over $\Z[i]$ by Gauss's lemma. The retained leading coefficient forces that factor's degree to survive reduction, a contradiction.
+
+\note{\bd{Replayed.} Of $2{,}015{,}540$ representatives, $28{,}660$ needed the gcd check. Both $(p,i)=(65537,256)$ and $(20021,3823)$ resolved every case. The two runs share code. A separate symbolic tensor calculation checks the three witnesses.}

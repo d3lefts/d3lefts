@@ -1,0 +1,37 @@
+Key	Study	Reader pages	Observation	Optimization	Certification
+R01	00	18-27	All marginal reports through order k	Minimize worst-case absolute error of the target	Match estimators to pairs with one common admissible record
+R02	00	19-20	Commuting code flips restricted to each region	Calculate optimal risk over character laws	Measure the local characters and construct code states attaining all distances
+R03	00	21-23	Equal records through five sites	Maximize separation at fixed rectangle mean	Use the triangle of means and the endpoint matrices
+R04	00	24-25	Product-basis dephasing of code witnesses	Retain the full risk with a separable promise	Squeeze each distance between measurement and contractivity bounds
+R05	00	25	All regions containing no full target term	Retain the bound with three row pairs	Strip projector and sharp common-report pair
+R06	00	26	Individual rectangle or strip reports	Classify layouts that match the full bound	Strict signed perturbation for every failing selection
+R07	00	27	Separable product components in the computational code	Determine which flips can retain nonzero expectation	A varying bit in a support box forces a unit word
+R08	00	28-29	Finite blocks of affine information with stated norm errors	Minimize acquisition cost at a given scalar error	Dual support, joint separation test and graph extension
+R09	00	29-30	Channel means or general report contributions	Discard redundant scores and classify the remaining reports	Spectral diameter formula, dependence elimination and a nonconvex control
+R10	00	31-32	478 literal regions and nine separating demands	Find all minimum-size layouts	Three disjoint demands and four region choices per line
+R11	00	33	Prices for each region	Minimize total acquisition cost	Directed cut at zero noise and a full parallel family below saturation at positive noise
+R12	00	34	Survivors, calibrated signal and arbitrary damaged blocks	Preserve accuracy under s erasures and t corruptions	Split conflicting reports and require one plus s plus twice t hits
+R13	00	35	Distinct regions for the square under failures	Retain the failure-free optimum at minimum report count	Count available strip and singleton copies and exhibit saturating families
+N01	04	195-197	Edit blocks and their local equations	Find the order at which repair fails	Compare product ideals and orders along arcs
+N02	04	197-204	Overlapping or composed edit budgets	Determine when the bound saturates	Test the stated gap and transversal hypotheses
+N03	01	39-40	Labelled phase families and retained regions	Classify attainable determination and recovery parameters	Use trace equalities and phases from sums of squares
+N04	01	41-42	Scalar comparisons under explicit charges	Transfer optimal witness and search costs	Simulate each comparison while preserving its charge and label
+N05	03	168	Polynomial collisions at powers	Decide eventual injectivity over the stated field	Apply the effective finite classification and the diagonal test
+N06	08	321-327	Tensor-code marginals and noise model	Locate the geometry and coherence thresholds	Check surviving differences and their span
+N07	06	271-274	Local label and phase information	Separate determination from logical recovery	Use the compatible disc and exact decoder
+N08	05	239-240	Visibility on nested subsets	Realize prescribed monotone curves	Construct amplitudes and compare the complementary reduced states
+N09	G	6-8	Compressed local observables and coordinate forms	Identify the support and product thresholds	Matrix units, spanning differences and minimum-weight evaluation
+N10	10	354-358	Continued squared lengths after reordered advances	Recover the local defect at minimum pair count	Projected response, interpolation and rank loss
+N11	10	362-370	Natural metric jets and positive-density scalar data	Determine admissible metric laws and realize local transport	Rigidity proof, constitutive inversion and a short graph tube
+N12	10	382-386	Relations on the restricted field domain	Determine when the formal product descends	Flat ideals and separation of partial diagonals
+N13	10	387-394	Formal series and numerical clock observables	Locate the positive state domains	Leading-coefficient positivity and a smaller numerical representation
+N14	09	332-339	Simultaneous wave and spatial actions	Test existence of a finite positive numerical state	Derived regularity, unbounded derivative order and positive controls
+N15	10	417-418	Coupled classical and formal material records	Determine which requirements can coexist	Separate the classical domain, formal algebra and sharp-time obstruction
+N16	02	128-138	Affine questions, outcome charges and error tolerance	Compare search, verification and optimization prices	Combine feasible procedures with lower bounds for the same tests
+N17	07	287-288	Adaptive observations and permitted phase families	Identify gains from branching and phase choice	Compare explicit constructions with restricted lower bounds
+N18	G	12	Common index in factored expressions	Decide whether a proposed shortcut respects the cost model	Expand cross terms and count the correction steps
+N19	10	375-381	Selected clock flows and local bracket hypotheses	Preserve selected advances or remove specified obstruction terms	Use a symplectic orbit or the stated cochain contraction within its scope
+N20	10	406-412	Cauchy regions and finite-thickness records	Test the reach of physical transport and time-slice agreement	Check causal completeness and the explicit algebraic hypotheses
+N21	10	413-416	Populations, visibility and relative phases	Bound allowed noise for the specified channel	Use the stated population, timing and channel restrictions
+N22	10	344-349	Present labels, marginals and directed flows	Determine what survives evolution and coarse graining	Continuation quotient, kernel test and cancellation law
+N23	G	14	Projected first-jet responses with a known line at decoding	Select a list before or after calibration	Coordinate recovery, a lost direction and a universal list of probes

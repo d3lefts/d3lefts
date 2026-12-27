@@ -1,0 +1,535 @@
+{
+  "schema": "nightfall.zenodo-community-records.v1",
+  "observed_utc": "2026-12-27",
+  "repository_head": "c082d75805f7b01aed0b3e23088262bf6b1ce0eb",
+  "source": "https://zenodo.org/api/communities/nightfall-research/records?size=25&sort=newest",
+  "community": "nightfall-research",
+  "returned_record_count": 17,
+  "record_count": 17,
+  "preprint_count": 16,
+  "proposal_count": 1,
+  "canonical_designation": "Historical 13-record flagship designation in papers/flagship-corpus.json remains unchanged; this is an additive live publication register, not a flagship redesignation.",
+  "scope": "Latest public community records as returned by the API, not all versions or all account records. The unauthenticated name search returned the 17 plus one public archive outside the community; private, unpublished, draft and alternate-author metadata records not inspected.",
+  "other_public_author_record": {
+    "record_id": 24900939,
+    "title": "NIGHTFALL / PHASESHIFT — Independent Research Archive",
+    "publication_date": "2026-12-06",
+    "metadata_version": "nightfall-research-2026-12-06",
+    "url": "https://zenodo.org/records/24900939",
+    "doi": "10.5281/zenodo.24900939",
+    "files": [
+      {
+        "name": "d3lefts/d3lefts-nightfall-research-2026-12-06.zip",
+        "checksum": "md5:e76e6bd27ee437782c5005ba4e103657"
+      }
+    ],
+    "community_member_observed": false,
+    "scope": "Returned in public exact creator-name query, absent from current community result; independently direct API record observed published."
+  },
+  "draft_boundary": "Newer internal manuscripts not in returned public community or exact creator-name public results are not classified as published here. This snapshot contains public records only, not reserved DOI identifiers or private drafts.",
+  "records": [
+    {
+      "record_id": 25578564,
+      "title": "Branch to Find, Magic to Hide: Exact Prices for Adaptive Retrieval and Local Memory",
+      "publication_date": "2026-12-23",
+      "doi": "10.5281/zenodo.25578564",
+      "concept_doi": "10.5281/zenodo.25079018",
+      "url": "https://zenodo.org/records/25578564",
+      "metadata_version": null,
+      "resource_type": {
+        "title": "Preprint",
+        "type": "publication",
+        "subtype": "preprint"
+      },
+      "status": "published",
+      "community_member_observed": true,
+      "canonical_13_corpus_id": null,
+      "files": [
+        {
+          "name": "Branch_to_Find_Magic_to_Hide_v2_3.pdf",
+          "checksum": "md5:196e3cb254d8d70c166b756341b75a78",
+          "size_bytes": 566057
+        }
+      ],
+      "verification_scope": "Published record metadata and archive file checksum as reported by Zenodo API; not a new proof review, proof receipt, or proof of matching local source.",
+      "repository_anchor": "research/nightfall/2026-12-23-branch-magic-v2.3-draft/README.md",
+      "repository_pdf": {
+        "path": "research/nightfall/2026-12-23-branch-magic-v2.3-draft/Branch_to_Find_Magic_to_Hide_v2.3.pdf",
+        "md5": "196e3cb254d8d70c166b756341b75a78",
+        "status": "Git blob hash independently matches Zenodo metadata"
+      }
+    },
+    {
+      "record_id": 25568388,
+      "title": "The Calculus of Structure",
+      "publication_date": "2026-12-23",
+      "doi": "10.5281/zenodo.25568388",
+      "concept_doi": "10.5281/zenodo.25568387",
+      "url": "https://zenodo.org/records/25568388",
+      "metadata_version": null,
+      "resource_type": {
+        "title": "Preprint",
+        "type": "publication",
+        "subtype": "preprint"
+      },
+      "status": "published",
+      "community_member_observed": true,
+      "canonical_13_corpus_id": null,
+      "files": [
+        {
+          "name": "The_Calculus_of_Structure_2026-12-23.pdf",
+          "checksum": "md5:c73296b4b32013a40fe92e395f358cb5",
+          "size_bytes": 666611
+        }
+      ],
+      "verification_scope": "Published record metadata and archive file checksum as reported by Zenodo API; not a new proof review, proof receipt, or proof of matching local source.",
+      "repository_anchor": "research/nightfall/FLAGSHIP_UNIFICATION_20261223.md"
+    },
+    {
+      "record_id": 25438789,
+      "title": "Effective Finite Structural Classification: Torsion Cosets, High Powers and Polynomial Injectivity over Number Fields",
+      "publication_date": "2026-12-20",
+      "doi": "10.5281/zenodo.25438789",
+      "concept_doi": "10.5281/zenodo.25438788",
+      "url": "https://zenodo.org/records/25438789",
+      "metadata_version": null,
+      "resource_type": {
+        "title": "Preprint",
+        "type": "publication",
+        "subtype": "preprint"
+      },
+      "status": "published",
+      "community_member_observed": true,
+      "canonical_13_corpus_id": null,
+      "files": [
+        {
+          "name": "NIGHTFALL_EFSC_Final.pdf",
+          "checksum": "md5:4c2084b739b4ba7bcc2bb1348c5eb2e8",
+          "size_bytes": 322678
+        }
+      ],
+      "verification_scope": "Published record metadata and archive file checksum as reported by Zenodo API; not a new proof review, proof receipt, or proof of matching local source.",
+      "repository_anchor": "research/nightfall/2026-12-22-reconciliation/FINDINGS.md"
+    },
+    {
+      "record_id": 24917114,
+      "title": "You Are Living in a Computer Simulation: A Mathematical Theory of Global Self-Projection",
+      "publication_date": "2026-12-07",
+      "doi": "10.5281/zenodo.24917114",
+      "concept_doi": "10.5281/zenodo.24917113",
+      "url": "https://zenodo.org/records/24917114",
+      "metadata_version": null,
+      "resource_type": {
+        "title": "Preprint",
+        "type": "publication",
+        "subtype": "preprint"
+      },
+      "status": "published",
+      "community_member_observed": true,
+      "canonical_13_corpus_id": null,
+      "files": [
+        {
+          "name": "GSP_Revised.pdf",
+          "checksum": "md5:549dc4f2c060e847f31328526ed0d6e5",
+          "size_bytes": 521140
+        }
+      ],
+      "verification_scope": "Published record metadata and archive file checksum as reported by Zenodo API; not a new proof review, proof receipt, or proof of matching local source.",
+      "repository_anchor": "research/nightfall/2026-12-06-global-self-projection/REPOSITORY_CUSTODY.md"
+    },
+    {
+      "record_id": 24706943,
+      "title": "Geometry Before Coherence: Sharp Reconstruction Thresholds, Decoherence Transitions, and Spectral Prices in Tensor-Code States",
+      "publication_date": "2026-12-01",
+      "doi": "10.5281/zenodo.24706943",
+      "concept_doi": "10.5281/zenodo.24706942",
+      "url": "https://zenodo.org/records/24706943",
+      "metadata_version": null,
+      "resource_type": {
+        "title": "Preprint",
+        "type": "publication",
+        "subtype": "preprint"
+      },
+      "status": "published",
+      "community_member_observed": true,
+      "canonical_13_corpus_id": "gbc",
+      "files": [
+        {
+          "name": "Geometry_Before_Coherence_v4.2.pdf",
+          "checksum": "md5:ef4059c4787e859a362764c81d99e124",
+          "size_bytes": 387815
+        }
+      ],
+      "verification_scope": "Published record metadata and archive file checksum as reported by Zenodo API; not a new proof review, proof receipt, or proof of matching local source."
+    },
+    {
+      "record_id": 24707136,
+      "title": "Causal Spectral Projection: Spectral Geometry, Equilibrium Dynamics, and Quantum Geometric Fluctuations",
+      "publication_date": "2026-12-01",
+      "doi": "10.5281/zenodo.24707136",
+      "concept_doi": "10.5281/zenodo.24707135",
+      "url": "https://zenodo.org/records/24707136",
+      "metadata_version": null,
+      "resource_type": {
+        "title": "Preprint",
+        "type": "publication",
+        "subtype": "preprint"
+      },
+      "status": "published",
+      "community_member_observed": true,
+      "canonical_13_corpus_id": "csp",
+      "files": [
+        {
+          "name": "CSP_v8.0.pdf",
+          "checksum": "md5:cfe013b019c32cd27a8ebeb1b2d70632",
+          "size_bytes": 660622
+        }
+      ],
+      "verification_scope": "Published record metadata and archive file checksum as reported by Zenodo API; not a new proof review, proof receipt, or proof of matching local source."
+    },
+    {
+      "record_id": 24707248,
+      "title": "Causal Observation under Correlated Inputs: Shared Information, Influence and Feedback",
+      "publication_date": "2026-12-01",
+      "doi": "10.5281/zenodo.24707248",
+      "concept_doi": "10.5281/zenodo.24707247",
+      "url": "https://zenodo.org/records/24707248",
+      "metadata_version": null,
+      "resource_type": {
+        "title": "Preprint",
+        "type": "publication",
+        "subtype": "preprint"
+      },
+      "status": "published",
+      "community_member_observed": true,
+      "canonical_13_corpus_id": "causal",
+      "files": [
+        {
+          "name": "Causal_Observation_v2.1.pdf",
+          "checksum": "md5:1bc791163489935e1dddf466d83f6f75",
+          "size_bytes": 465048
+        }
+      ],
+      "verification_scope": "Published record metadata and archive file checksum as reported by Zenodo API; not a new proof review, proof receipt, or proof of matching local source."
+    },
+    {
+      "record_id": 24704392,
+      "title": "Nonadaptive Classical Simulation of Tensor-Character Oracles via Nullity Spectral Projection",
+      "publication_date": "2026-12-01",
+      "doi": "10.5281/zenodo.24704392",
+      "concept_doi": "10.5281/zenodo.24704391",
+      "url": "https://zenodo.org/records/24704392",
+      "metadata_version": null,
+      "resource_type": {
+        "title": "Preprint",
+        "type": "publication",
+        "subtype": "preprint"
+      },
+      "status": "published",
+      "community_member_observed": true,
+      "canonical_13_corpus_id": "tensor",
+      "files": [
+        {
+          "name": "NIGHTFALL_Tensor_Character_v4.0.pdf",
+          "checksum": "md5:2ef2e9569b7184f56a455e6211cab44e",
+          "size_bytes": 437276
+        }
+      ],
+      "verification_scope": "Published record metadata and archive file checksum as reported by Zenodo API; not a new proof review, proof receipt, or proof of matching local source."
+    },
+    {
+      "record_id": 24522932,
+      "title": "Staged Wyner Simulation and Tensor-Code Representation Obstructions",
+      "publication_date": "2026-11-25",
+      "doi": "10.5281/zenodo.24522932",
+      "concept_doi": "10.5281/zenodo.24522931",
+      "url": "https://zenodo.org/records/24522932",
+      "metadata_version": null,
+      "resource_type": {
+        "title": "Preprint",
+        "type": "publication",
+        "subtype": "preprint"
+      },
+      "status": "published",
+      "community_member_observed": true,
+      "canonical_13_corpus_id": "staged",
+      "files": [
+        {
+          "name": "NIGHTFALL_Paper_VI_v1.4.pdf",
+          "checksum": "md5:9a58eea1daa779d48acb16114ecba0f6",
+          "size_bytes": 537299
+        }
+      ],
+      "verification_scope": "Published record metadata and archive file checksum as reported by Zenodo API; not a new proof review, proof receipt, or proof of matching local source."
+    },
+    {
+      "record_id": 24699759,
+      "title": "Exact Forcing Thresholds for Consecutive Four- and Five-Shuffles in Permutations: Multiscale Certificates via Comparison Posets",
+      "publication_date": "2026-12-01",
+      "doi": "10.5281/zenodo.24699759",
+      "concept_doi": "10.5281/zenodo.24699758",
+      "url": "https://zenodo.org/records/24699759",
+      "metadata_version": null,
+      "resource_type": {
+        "title": "Preprint",
+        "type": "publication",
+        "subtype": "preprint"
+      },
+      "status": "published",
+      "community_member_observed": true,
+      "canonical_13_corpus_id": "shuffle",
+      "files": [
+        {
+          "name": "Exact_Shuffle_Thresholds_v2_4.pdf",
+          "checksum": "md5:34c4cec487c424b59ca61017ef394052",
+          "size_bytes": 438813
+        }
+      ],
+      "verification_scope": "Published record metadata and archive file checksum as reported by Zenodo API; not a new proof review, proof receipt, or proof of matching local source."
+    },
+    {
+      "record_id": 24671292,
+      "title": "Localized Structural Information and Adaptive Spectral Restoration",
+      "publication_date": "2026-11-30",
+      "doi": "10.5281/zenodo.24671292",
+      "concept_doi": "10.5281/zenodo.24671291",
+      "url": "https://zenodo.org/records/24671292",
+      "metadata_version": null,
+      "resource_type": {
+        "title": "Preprint",
+        "type": "publication",
+        "subtype": "preprint"
+      },
+      "status": "published",
+      "community_member_observed": true,
+      "canonical_13_corpus_id": "asr",
+      "files": [
+        {
+          "name": "NIGHTFALL_ASR_v4.3_Publication.pdf",
+          "checksum": "md5:95196672c01a42f9558ff926fb259504",
+          "size_bytes": 513005
+        }
+      ],
+      "verification_scope": "Published record metadata and archive file checksum as reported by Zenodo API; not a new proof review, proof receipt, or proof of matching local source."
+    },
+    {
+      "record_id": 24536165,
+      "title": "An Architecture of Knowing: Fundamental Limits of Observation, Representation, and Adaptive Decision-Making in Complex Systems",
+      "publication_date": "2026-11-25",
+      "doi": "10.5281/zenodo.24536165",
+      "concept_doi": "10.5281/zenodo.24536164",
+      "url": "https://zenodo.org/records/24536165",
+      "metadata_version": null,
+      "resource_type": {
+        "title": "Proposal",
+        "type": "publication",
+        "subtype": "proposal"
+      },
+      "status": "published",
+      "community_member_observed": true,
+      "canonical_13_corpus_id": "architecture",
+      "files": [
+        {
+          "name": "An_Architecture_of_Knowing_Prospectus_v0.7.pdf",
+          "checksum": "md5:790abb611432d394a729dd015719a43c",
+          "size_bytes": 375153
+        }
+      ],
+      "verification_scope": "Published record metadata and archive file checksum as reported by Zenodo API; not a new proof review, proof receipt, or proof of matching local source."
+    },
+    {
+      "record_id": 24521630,
+      "title": "Beyond Common Information: Classical Simulation of Quantum Queries via Additive Fiber Multiplicity",
+      "publication_date": "2026-11-25",
+      "doi": "10.5281/zenodo.24521630",
+      "concept_doi": "10.5281/zenodo.24521629",
+      "url": "https://zenodo.org/records/24521630",
+      "metadata_version": null,
+      "resource_type": {
+        "title": "Preprint",
+        "type": "publication",
+        "subtype": "preprint"
+      },
+      "status": "published",
+      "community_member_observed": true,
+      "canonical_13_corpus_id": "fiber",
+      "files": [
+        {
+          "name": "Beyond_Common_Information_Paper_V_v2.1.pdf",
+          "checksum": "md5:986bde5b00453ba1aa3f52e57b509f8f",
+          "size_bytes": 583511
+        }
+      ],
+      "verification_scope": "Published record metadata and archive file checksum as reported by Zenodo API; not a new proof review, proof receipt, or proof of matching local source."
+    },
+    {
+      "record_id": 24521007,
+      "title": "Exact Adaptive Phase Retrieval Over Finite Fields: Rank-Phase Decomposition and Optimal Query Packing",
+      "publication_date": "2026-11-25",
+      "doi": "10.5281/zenodo.24521007",
+      "concept_doi": "10.5281/zenodo.24521006",
+      "url": "https://zenodo.org/records/24521007",
+      "metadata_version": null,
+      "resource_type": {
+        "title": "Preprint",
+        "type": "publication",
+        "subtype": "preprint"
+      },
+      "status": "published",
+      "community_member_observed": true,
+      "canonical_13_corpus_id": "finite-phase",
+      "files": [
+        {
+          "name": "Exact_Adaptive_Phase_Retrieval_publication.pdf",
+          "checksum": "md5:cb9f018a967375e08190fcdbd5ca06ff",
+          "size_bytes": 530357
+        }
+      ],
+      "verification_scope": "Published record metadata and archive file checksum as reported by Zenodo API; not a new proof review, proof receipt, or proof of matching local source."
+    },
+    {
+      "record_id": 24518260,
+      "title": "Adaptivity, Continuity, and the Exact Limits of Real Phase Retrieval",
+      "publication_date": "2026-11-25",
+      "doi": "10.5281/zenodo.24518260",
+      "concept_doi": "10.5281/zenodo.24518259",
+      "url": "https://zenodo.org/records/24518260",
+      "metadata_version": null,
+      "resource_type": {
+        "title": "Preprint",
+        "type": "publication",
+        "subtype": "preprint"
+      },
+      "status": "published",
+      "community_member_observed": true,
+      "canonical_13_corpus_id": "real-phase",
+      "files": [
+        {
+          "name": "nightfall_phase_retrieval_v7.pdf",
+          "checksum": "md5:da6c63f0afd5bf568dc8784964e5c042",
+          "size_bytes": 594947
+        }
+      ],
+      "verification_scope": "Published record metadata and archive file checksum as reported by Zenodo API; not a new proof review, proof receipt, or proof of matching local source."
+    },
+    {
+      "record_id": 24516569,
+      "title": "Quadratic Influence Beyond the Boolean Cube: A Bias-Free, Exponent-Two Bound on Product Probability Spaces",
+      "publication_date": "2026-11-24",
+      "doi": "10.5281/zenodo.24516569",
+      "concept_doi": "10.5281/zenodo.24516568",
+      "url": "https://zenodo.org/records/24516569",
+      "metadata_version": null,
+      "resource_type": {
+        "title": "Preprint",
+        "type": "publication",
+        "subtype": "preprint"
+      },
+      "status": "published",
+      "community_member_observed": true,
+      "canonical_13_corpus_id": "quadratic",
+      "files": [
+        {
+          "name": "nightfall_q2_v0.7.pdf",
+          "checksum": "md5:a96017181c04344f7857219ee3372312",
+          "size_bytes": 514482
+        }
+      ],
+      "verification_scope": "Published record metadata and archive file checksum as reported by Zenodo API; not a new proof review, proof receipt, or proof of matching local source."
+    },
+    {
+      "record_id": 24511398,
+      "title": "Dimension-Free Classical Simulation Under Correlated Inputs: Wyner Common-Information Bounds and Query-Local Representations",
+      "publication_date": "2026-11-24",
+      "doi": "10.5281/zenodo.24511398",
+      "concept_doi": "10.5281/zenodo.24511397",
+      "url": "https://zenodo.org/records/24511398",
+      "metadata_version": null,
+      "resource_type": {
+        "title": "Preprint",
+        "type": "publication",
+        "subtype": "preprint"
+      },
+      "status": "published",
+      "community_member_observed": true,
+      "canonical_13_corpus_id": "wyner",
+      "files": [
+        {
+          "name": "nightfall_wyner_v0.7.pdf",
+          "checksum": "md5:70fedf87d39f9a23d768d9aca1cf247b",
+          "size_bytes": 628730
+        }
+      ],
+      "verification_scope": "Published record metadata and archive file checksum as reported by Zenodo API; not a new proof review, proof receipt, or proof of matching local source."
+    }
+  ],
+  "historical_public_record": {
+    "record_id": 25079019,
+    "publication_date": "2026-12-11",
+    "title": "Branch to Find, Magic to Hide: Exact Prices for Adaptive Retrieval and Local Memory",
+    "metadata_version": "2.2",
+    "doi": "10.5281/zenodo.25079019",
+    "concept_doi": "10.5281/zenodo.25079018",
+    "url": "https://zenodo.org/records/25079019",
+    "files": [
+      {
+        "name": "Branch_to_Find_Magic_to_Hide_v2(5).pdf",
+        "checksum": "md5:d062e69f877375994427a2090604ad0f"
+      }
+    ],
+    "repository_pdf": "research/nightfall/2026-12-10-branch-magic-v2/manuscript/Branch_to_Find_Magic_to_Hide_v2.pdf",
+    "status": "Direct API observed published; repository PDF hash independently matches. Earlier version not included in latest-record community search count."
+  },
+  "repository_pdf_audit": {
+    "scope": "All 11 .pdf paths in pinned default Git tree; no fresh proof replay. MD5 compared to Zenodo API archive metadata; source archives not assumed identical.",
+    "matching_latest_record_count": 1,
+    "matching_historical_version_count": 1,
+    "other_current_latest_pdfs": "No exact MD5 match among these 11 Git PDFs; their archival publication files are externally available from the verified Zenodo record URLs, and source or proof records may exist separately.",
+    "pdfs": [
+      {
+        "path": "papers/finite-product-influence/Bias_Free_Aaronson_Ambainis_All_Product_Spaces_v6.pdf",
+        "md5": "cc976845308965b5daca41e64892445d"
+      },
+      {
+        "path": "papers/finite-product-influence/NIGHTFALL_Beyond_Boolean_Cube_v9_2.pdf",
+        "md5": "66067bf158dcaa7a5a203c8699399f42"
+      },
+      {
+        "path": "papers/finite-product-influence/Wright_Influence_Product_Spaces.pdf",
+        "md5": "437ec5a20a4e15b38a16c5d58cab422e"
+      },
+      {
+        "path": "papers/forrelation-mixture-obstruction/Companion_Forrelation_Product_Mixture_v0_1.pdf",
+        "md5": "036172d0cbb8b556b69848728adc55d3"
+      },
+      {
+        "path": "papers/sharp-influence-backdoors/Sharp_Influence_Quadratic_Backdoors_and_Cubic_Observation.pdf",
+        "md5": "1611ac9848f7bf8a86f7cd0250f0af8e"
+      },
+      {
+        "path": "papers/specialized-complexity/Specialized_Complexity_Manuscript.pdf",
+        "md5": "f3fe4285d94dd548fd919409121a9a67"
+      },
+      {
+        "path": "research/nightfall/2026-11-certificate-engine/Wright_Certificate_Engine_v2.pdf",
+        "md5": "bc3b7924f39c34b4c9a65305d30e3b1b"
+      },
+      {
+        "path": "research/nightfall/2026-12-10-branch-magic-v2/manuscript/Branch_to_Find_Magic_to_Hide_v2.pdf",
+        "md5": "d062e69f877375994427a2090604ad0f"
+      },
+      {
+        "path": "research/nightfall/2026-12-10-branch-magic-v2/manuscript/original/Branch_to_Find_Magic_to_Hide_original.pdf",
+        "md5": "2616e4024de79158e16333dcfabe4f21"
+      },
+      {
+        "path": "research/nightfall/2026-12-23-branch-magic-v2.3-draft/Branch_to_Find_Magic_to_Hide_v2.3.pdf",
+        "md5": "196e3cb254d8d70c166b756341b75a78"
+      },
+      {
+        "path": "research/nightfall/observation-unification/manuscript/observation_cost_correlated_sources.pdf",
+        "md5": "ed705d6f2fd4c84ac292630e70f9911c"
+      }
+    ]
+  }
+}

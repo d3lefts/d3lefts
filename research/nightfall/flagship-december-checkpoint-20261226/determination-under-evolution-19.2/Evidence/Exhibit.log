@@ -1,0 +1,3 @@
+PASS v24.24.0 193 mean records and 5410 error labels. Presets and selectors ran against a DOM test double. Layout is outside this test.
+PASS all 32768 layouts at 0 and 1/6, all 541 strip tolerances, and 21640 values across the four state classes.
+PASS 9936 report-price and failure cases against independent capacity bounds

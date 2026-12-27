@@ -1,0 +1,17 @@
+\par\vspace{1pt}\begin{minipage}{.255\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.12,baseline=(current bounding box.center)]
+\draw[line] (-1.25,0)--(1.26,0) (0,-1.25)--(0,1.26);
+\pgfmathsetmacro{\ang}{acos(1/(2*sqrt(2)))}
+\draw[line width=2pt,line] (0,0) circle(1);
+\draw[teal,line width=2.5pt] ({45+\ang}:1) arc[start angle={45+\ang},end angle={405-\ang},radius=1];
+\draw[slate,densely dashed,thin] ({45+\ang}:1)--({405-\ang}:1);
+\fill[ink] (-.6,.8) circle (2.55pt);
+\fill[copper] (240:1) circle (2.55pt);
+\node[anchor=east,inner sep=1.5pt,font=\footnotesize] at (-.69,.87) {$z_0$};
+\node[anchor=east,inner sep=1.5pt,font=\footnotesize] at (-.59,-.95) {$z_3$};
+\node[anchor=west,inner sep=1pt,font=\footnotesize] at (1.02,0) {$1$};
+\end{tikzpicture}
+\end{minipage}\hfill\begin{minipage}{.718\linewidth}
+\bd{Perfect orientation tests.} The teal arc includes both the draft phase $z_0=(-3+4i)/5$ and the order-three phase $z_3=e^{4\pi i/3}$. Its endpoints satisfy $\Re z+\Im z=1/2$. The reset costs stay constant around the entire circle.
+\end{minipage}\par

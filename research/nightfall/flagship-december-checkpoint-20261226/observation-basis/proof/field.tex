@@ -1,0 +1,69 @@
+\npage{09}{A PHYSICAL TEST}{Reading a smooth material field}
+The material system supplies an independent test in which a decoder may use strictly more information than the target. This avoids relying on the unrestricted control table of page 2 or on the exact-fibre requirement of page 7.
+
+\sub{The physical domain and the added measurement rule}
+Take the three-torus in Study 10, Theorem 11.3 (reader p. 369). Freeze the metric, its momentum and the scalar momentum at an interior record. The strict cone is open. Varying the scalar field \(\phi\) alone therefore leaves a nonempty open set \(U\) in \(E=C^\infty(\mathbb T^3,\R)\). Fix a smooth positive volume \(dx\) to represent test densities. Among the local observables (15.1) on reader p. 382 are all the readings
+\[
+                    L_f(\phi)=\int f(x)\phi(x)\,dx,\qquad f\in E.
+\]
+
+A primitive family supplies real probes \(P_p:U\to\R\) with a setting \(p\) in a \(\sigma\)-compact metric space. Each probe is continuously differentiable along finite-dimensional affine subspaces, with
+\[
+         dP_p(\phi)[h]=\int G(p,\phi)(x)h(x)\,dx.               \tag{4}
+\]
+Require \(P_p(\phi)\) jointly continuous and \(G\) jointly continuous into \(E\), with its topology of uniform convergence of every derivative. Smooth finite-jet integrals with parameters continuous in the smooth density topology satisfy (4) by integration by parts. The hypotheses also allow nonlinear probes. A finite tuple may be read one coordinate at a time.
+
+The controller can choose the next probe and setting by \emph{any} function of the answers so far. The only access to \(\phi\) is through such probes. A deterministic program must halt after finitely many answers at each input. Neither a uniform length bound nor continuity of the decoder is imposed.
+
+\sub{Theorem 7 \quad / \quad Adaptive field recovery}
+The least number of these families allowing exact recovery of every \(L_f\) on \(U\) is \(\dd\). The conclusion remains true if the requested outputs must instead have exactly the same fibres as the individual \(L_f\).
+
+\textbf{Why start with linear probes?} Along the history of one fixed input, a controller using only linear probes chooses a finite list of profiles. A sufficiently small change of the field annihilated by those profiles keeps every answer fixed. Therefore the target profile must lie in their span. For nonlinear probes this reasoning at a prescribed input can fail. For example \(x\mapsto\|x\|^2\) has derivative zero at the origin yet isolates it there. The next page constructs a history where derivatives do give the necessary information.
+
+\footnotehint{Equation (4) is a measurement model imposed for this test. A full field as one output, point sampling by delta distributions, and arbitrary smooth profiles supplied as free settings are different resources.}
+
+\npage{10}{ADAPTIVE RECOVERY}{A regular path through the answers}
+\textbf{Lemma 8.} There is a compact \(K\subset U\), independent of the protocol and target, such that any protocol recovering \(L_f\) has a terminating history realized at some \(\phi_*\in K\) with
+\[
+                f\in\spec\{G_i(p_i,\phi_*):i\text{ queried along this history}\}. \tag{5}
+\]
+Here the probes on the history are fixed when taking their derivatives.
+
+\textbf{A compact set with enough directions.} Choose \(\phi_0\in U\). Scale a countable sequence with dense linear span in \(E\), for instance the real trigonometric modes, by strictly positive weights so that
+\[
+       \Phi(t)=\phi_0+\sum_{j\ge1}t_j v_j,\qquad t\in[-1,1]^{\N},
+\]
+converges uniformly in every smooth seminorm and stays in \(U\). Make the \(j\)-th term summably small in the first \(j\) seminorms and in the finite list defining an interior neighbourhood. Then \(\Phi\) is continuous for the product topology. Its compact image is \(K\).
+
+\textbf{Keep a compact graph of inputs giving the same answers.} Initially use the full coefficient box. After any finite history retain a nonempty compact graph on which every past answer is fixed. Some \(r\) selected answers have invertible derivative matrix in \(r\) pivot coordinates. Solve for these pivots continuously in terms of the free coordinates, which range over a product of nondegenerate closed intervals. The graph is \(C^1\) on finite coordinate slices. These properties hold initially with no pivots.
+
+The next probe is fixed across this graph. If constant, keep the graph. Otherwise, points reached from the box centre by finitely many interior coordinate changes are dense. On one such finite slice the restricted probe is nonconstant. On an interior segment a partial derivative in a free coordinate is nonzero somewhere. Record the answer there. Adding that coordinate as a pivot makes the enlarged matrix invertible by the Schur complement.
+
+Shrink to a new compact graph in the old one. Explicitly, on the old graph let \(w\) be the new pivot and \(z\) the remaining parameters. For the new equation \(H(w,z)=0\), choose two nearby interior bounds on \(w\) with opposite signs of \(H\) and keep \(H_w\) of fixed nonzero sign between them. These properties persist on a product neighbourhood of \(z\) by continuity and compactness of the pivot interval. Derivatives in fixed free directions are continuous by (4) and inversion of the old pivot matrix. Take a closed subbox there. The unique root is continuous by compactness and \(C^1\) on finite slices by ordinary implicit differentiation.
+
+\textbf{Stop.} An infinite history would give nested nonempty compact subsets of the original box. An input in their intersection would never halt. Thus the chosen history terminates. On its graph \(L_f\) is constant. At the free-coordinate centre, subtract a linear combination of the \(r\) differentials from \(dL_f\) to kill its pivot components. The residual kills all free graph tangents too. Each is a free \(v_j\) plus pivot terms, so the residual kills the dense span of all \(v_j\). Continuity and nondegeneracy of integration give (5). \done
+
+\npage{11}{PROOF OF THEOREM 7}{The exact price of smooth profiles}
+\textbf{Necessity.} For \(\kappa\) families, all finite linear combinations on the right of (5) lie in a union of at most \(\max(\aleph_0,\kappa)\) compact subsets of \(E\). Indeed, choose a finite list of families, then compact setting sets from their countable covers. Let the common field point range over \(K\) and the coefficients over bounded closed boxes. Equation (4) gives a continuous map of that compact product.
+
+If all smearings are recoverable, these compact subsets cover \(E\). For each compact set \(B\) form the sequence of integers
+\[
+              b_B(n)=1+\Big\lceil\sup_{g\in B}\|\partial_1^n g\|_\infty\Big\rceil,
+              \qquad n\ge1 .
+\]
+They must dominate all sequences. Here are details avoiding any assumption of analyticity.
+
+\sub{A smooth function exceeding prescribed derivative sizes}
+Given a sequence \(a(n)\) of positive integers choose disjoint small coordinate balls in a single chart, with centres \(x_n\). Let \(\psi_n\) be a bump supported in the unit ball equal near zero to \(x_1^n/n!\). Set
+\[
+       g_n(x)=a(n)r_n^n\psi_n((x-x_n)/r_n).
+\]
+Make \(r_n>0\) small enough for support in its own ball and \(\|g_n\|_{C^{n-1}}\le2^{-n}\). This is possible since each derivative of order \(k<n\) brings the factor \(r_n^{n-k}\). The series \(\sum_n g_n\) converges in every fixed \(C^k\) norm, and its \(n\)-th derivative in the first direction at \(x_n\) equals \(a(n)\). Thus a covering \(B\) containing this sum has \(b_B(n)>a(n)\) for every \(n\). Necessarily \(\kappa\ge\dd\).
+
+\textbf{Sufficiency.} As on page 8 use a size-\(\dd\) family of pointwise bounds and take the profile sets
+\[
+             B_b=\{f:\|f\|_{C^n}\le b(n)\text{ for all }n\ge1\}.
+\]
+They are compact in \(E\) by Arzelà--Ascoli in each order and diagonal selection. A uniform bound on the next derivatives gives equicontinuity. Limits on successive orders are compatible. They cover all \(E\). For each \(B_b\) take the family \(P_f=L_f\) with \(f\in B_b\). Its derivative profile is \(f\). The continuous Cantor parametrization and gap interpolation of page 8 work in every smooth seminorm, so one real setting per family suffices. \done
+
+\note{\textbf{Role of the topology.} Uniform smooth control on compact parameter sets is essential to this proof. The instruction that takes an entire arbitrary \(f\in E\) as free data would evaluate any requested smearing in one call. The smooth profile space cannot be covered by countably many compact settings continuously in that topology.}

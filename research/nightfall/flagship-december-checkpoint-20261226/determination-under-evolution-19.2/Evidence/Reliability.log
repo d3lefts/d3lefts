@@ -1,0 +1,5 @@
+PASS received-word intersections for 0 to 7 blocks including excess failure budgets
+PASS q=1..24 exact [3, 6, 9, 12, 15, 18, 21, 24, 33, 42, 51, 60, 69, 78, 87, 96, 105, 114, 123, 132, 141, 150, None, None]
+PASS q=1..24 positive noise below saturation [3, 6, 9, 12, 15, 18, 21, 24, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None]
+PASS 1750 first-jet triple ranks over 50 line choices and all 21 pair-loss controls
+Finite checks only. The universal-line proof is algebraic.

@@ -1,0 +1,142 @@
+batch	surface	query
+a1	web	"single" "two-qubit measurement" universal computation only one fixed operation mixed states any input reversible reset universal quantum computing
+a1	web	"single quantum instrument" "universal" quantum computation gate universal primitives without initialization
+a2	web	single fixed two qubit universal gate "measurement" "uninitialised" qubits nonunitary universal computing arbitrary state ancilla initialization reset
+a2	web	quantum computing one interaction gate with readout reset "single" ancilla controlled computation no initialized qubits threshold
+a3	web	quantum computing universal "threshold measurements" Zeno qubit gate |11> projections local rotations universality Nori control schemes
+a3	web	quantum Zeno gate two control qubits ancilla |11> blockade Zeno tripartite threshold measurement entangling two qubits bus controlled phase interaction free
+a4	web	"single measurement" universal quantum computation theory universality two qubit measurement limit uninitialized state universality anyons
+a4	web	"one measurement" universal quantum computation primitive any qubits non-destructive universality single two-body measurement qubits
+b1	web	"quantum" "synchronizing" short word synchronizing quantum automata reset state preparation one pure qubit arbitrary unknown ancilla
+b1	web	finite time stabilization pure state feedback repeated identical instrument measurement channels nilpotent product quantum reset uninitialized
+b2	web	measurement occurrence quantum mortality problem Kraus operators matrix product length impossible outcomes quantum measurement finite sequence Eisert Müller
+b2	web	quantum instrument "synchronizing" minimum length reset entangled state algebra quantum finite automata
+b3	web	QFT impossible exact infinite family finite gate set Fourier transform arbitrary order finitely generated field algebraic numbers exact "Nishimura"
+b3	web	finite gate set impossibility exact QFT p-th roots of unity field finitely generated extensions exact number quantum circuits RUS
+b4	web	"finite gate set" "projective measurements" exact synthesis adaptive quantum computation arbitrary roots of unity finitely generated field gates
+b4	web	exact quantum computation class EQP finite gate set algebraic numbers degree quantum measurements adaptive circuits impossibility
+b5	web	perfect discrimination of two unitary operators single use numerical range origin orthogonal output trinary relative gate Acin D Ariano
+b5	web	simulating quantum measurements projective extremal continuous random mixture rank one projective simulable POVMs classical randomness
+b6	web	"quantum synchronizing words" "universal" channels qubit quantum reset "arbitrary" 2026 Stempin Wójcik Grudka
+b6	web	"quantum resetting protocols based on synchronizing words" Marcin exact
+b7	web	"single" "two-qubit" "instrument" universal gate ensemble of mixed qubits initial state reset "quantum synchronizing" logic architecture uncontrolled single instrument quantum computer
+b7	web	"universal quantum computation" "single two-qubit" measurement arbitrary state measurement-based non-unitary single fixed qubit operation 2026
+b8	web	"exact synthesis" "finite set" "field" gate set finite extension QFT circuits Nishimura Ozawa finitely generated transcendence
+b8	web	"Large Fourier transforms" Kitaev finite gate set "roots of unity" measurements finitely generated field exact implementations
+b9	web	"quantum computation" finitely generated field algebraic elements exact projective measurement adaptive quantum finite protocols impossible arbitrary classical randomness
+b9	web	"perfect non-local quantum computation" field extensions real algebraic transcendence bounds exact qubit measurements orthogonal
+c1	web	"quantum synchronizing words" "qutrit" reset "unitary" nonunitary channels quantum synchronizing automata exact state reset following Gawron 2026
+c1	web	"quantum synchronizing words" qubit extension arbitrary qubits quantum computers gates reset "qutrit" 2026
+c2	web	"single" "quantum instrument" universality arbitrary state computation fixed binary outcomes universal reset input universal computational primitive Zeno
+c2	web	"two observables" universal computation fewest number quantum measurement instruments single projection compressed single fixed measurement universal finite instruments
+c3	web	"Uniformity of quantum circuit families for error-free algorithms" proof Nishimura Ozawa section 4 theorem 4 finitely generated quantum Fourier transforms PDF
+c3	web	"finite set" exact circuits "roots of unity" finitely generated field measurement unitaries arbitrary gates quantum computing Aaronson gate set arbitrary gates arithmetic obstruction algebraic degree
+c4	web	"quantum" "single" binary measurement universal quantum channel synthesis Lloyd Viola fixed two outcome ancilla instrument universal quantum operations minimal resources preparation
+c4	web	universal family binary weak quantum measurements implement arbitrary channel feedback decompositions Oreshkov Andersson Oi quantum instruments binary tree
+d1	web	"universal" "single" measurement two-qubit operation unitary measurement universality "arbitrary input" uninitialised qubits projective two qubit quantum information calculation Rudolph Virmani control initialisation primitives
+d1	web	MOQC single observable family lower bound measurement only universal quantum computation tradeoff Perdrix Kada one observable two-body arxiv
+d2	web	quantum measurement controlled dissipation "finite time" state preparation without initialization all inputs Ticozzi Viola dead beat stabilization finite-time feedback time optimal purification
+d2	web	quantum qubits impure arbitrary ancilla initialization without initialization "reset" quantum measurement single two-qubit interaction
+d3	web	site:arxiv.org Zeno entangling gate ancilla bus blockade multi-control pulse ground state spin remote "Zeno" double control ancilla conditional phase flip controlled phase gate photons absorbers Kwiat
+d3	web	"ancilla" "Zeno" quantum interaction free gate controlled phase based on quantum interrogation bus single photon two atoms entangling repeated cycles phase gate mediated probe controls
+d4	web	"quantum Zeno" "ancillary" two qubit "bus" weak rotations ancilla phase gate cos^n phase -1 absorber probe Rydberg entanglement three qubits interaction-free controlled-Z
+d4	web	Zeno effect quantum interrogation interaction free gate quantum shutter Kwiat π phase shift photon atom absorbers controlled-phase quantum two memories
+lt1	literature	two-qubit gate quantum computation single fixed measurement universality mixed ancilla programmable universal computational primitive reset
+lt2	literature	Kraus matrix product zero word shortest length quantum instruments quantum synchronizing words
+lt3	literature	Zeno projective gates controlled phase ancilla bus qubit blockade phase gate strong threshold measurement
+lt4	literature	exact finite gate set projective measurements roots of unity field extension quantum exact synthesis circuits adaptive measurements
+lt5	literature	programming quantum measurement channels approximate quantum processor orthogonal programs distinguishable unitaries epsilon dimension lower bound
+g1	web	"p-adic" digit interleaving isometry from Zp^n to Zp space cylinder symbolic dynamics automata causal Anashin compatible digits p-adic Peano Monna map
+g1	web	p-adic self similar digit set Hausdorff dimension Hausdorff measure selfsimilar path set Abram Lagarias maps multiplication by p digits ultrametric balls
+g2	web	"p-adic" finite automata "1-Lipschitz" letter synchronous transducers p-adic integers Anashin theorem functions
+g2	web	p-adic multidimensional interleaving digits p-adic coordinates map cartesian product Zp coding map p-adic space isometric interleaving wavelet dilation A matrix p-adic integer expansive matrix determinant p companion
+g3	web	wavelets dilation operator cyclic shift coordinates multiplied by p on Q_p^d p-adic multidimensional wavelets expanse dilation A Kozyrev Khrennikov "matrix" p-adic vector
+g3	web	"quincunx" p-adic dilation matrix Qp cyclic permutation coordinate by p equivalent shift 3 dimensional digits Riesz basis
+g4	web	noncommutative coding theory "free monoid" prefix contractions digits p-adic shifts Cuntz isometries Cantor space prefix maps generators cylinders ternary tree semigroup
+g5	web	multidimensional ultrametric p adic wavelets matrix dilation Kozyrev Khrennikov Shelkovich General Ulrametric matrix dilation shift example arxiv anisotropic
+g5	web	p-adic dilation matrix cycle multidimensional norm wavelet quincunx "matrix" Khrennikov Kozyrev 2010 balls translation deformed
+s1	web	Quantum Černý complexity binary words quantum synchronizing words 2026 "Unbounded" length exact minimum quantum channels reset qutrit
+s2	web	"p-adic" vector iterated function systems "A" digit set matrix p expansivity coset representatives primitive shift wavelet anisotropic application
+s2	web	p-adic plane fractal set symbols Hausdorff dimension N^s self-similar disjoint p adic space Cantor Hutchinson Moran
+s3	web	perfect distinguishability programs quantum channels programmable processor Heinosaari Tukiainen sharp observables unitaries orthogonality no-programming Nielsen Chuang lower classical processor
+s4	web	quantum computation one fixed non unitary gate qubit reset uninitialized ancillary states universal with single non equivalence 2026 POVMs arbitrary coupling measurement-only quantum computation resources
+d5	web	site:arxiv.org local quantum operations distinguishing maximally entangled states from orthogonal complement minimum error Pallister Zhu Hayashi maximally entangled verification optimal separable P + I isotropic operator 1/4
+d5	web	LOCC minimax error distinguishing maximally entangled state from orthogonal states composite hypotheses Matthews Winter Hayashi singlet testing non locality 1/4
+e1	web	"rate distortion" M-ary uniform source Hamming distance log m H(D) log m-1 Fano symmetrization binary codes lecture notes
+e1	web	classical random access code classical shared randomness lower bound Hamming balls Ambainis Nayak shared randomness k-ary worst-case codes
+e2	web	"worst-case" "shared randomness" rate distortion classical random access code Hamming distortion expected distortion Fano inequality random access codes shared randomness coding bound n into m bits
+e2	web	approximate quantum processor programming channels compress quantum channel diamond distance rate distortion directly cover packing entropy lower bounds
+e3	web	discrimination unitary quantum operations functions "convex hull" numerical range theorem orthogonal output Acin Duan perfect discrimination one shot angular distance unitary channels Watrous
+e4	web	"information theory" Fano inequality conditional entropy error probability m-ary messages MIT notes Robert Gallager web primary classic Fano entropy bound
+e4	web	source coding rate distortion Hamming q-ary uniform source log2(q-1) rate distortion equation textbook symmetric D Shannon
+e5	web	"compactness" "finite-rank" projections Holevo Shirokov generalized ensembles quantum states compactness criterion 2005
+e5	web	compactness criterion sets states projections quantum trace norm Shirokov finite-dimensional approximations infinite dimensions uniform approximation channel compact states energy constrained diamond
+e6	web	Matthews Winter separable measurements verify maximally entangled states Zhu Hayashi optimal verification local projective qubits white noise hypothesis testing separable
+e6	web	Minimax separable binary measurement projector approximation Bell state local operations worst case verification 1/4 operator norm
+e7	web	Fano inequality with side information q ary random coding rate distortion Hamming discrete uniform alphabet coding Theorem Cover Thomas lecture notes
+e7	web	quantum random access code bound Nayak Fano inequality information-theoretic shared randomness lower bound q-ary
+e8	web	quantum circuits universal interaction free measurement logic gates Zeno parity controlled phase control qubit weak rotations gate postselection Huang Moore 2008
+e8	web	fixed Kraus operator universal quantum gate reset dissipative measurement outcomes "quantum synchronizing" measurement-only architecture one instrument bare qubit universal
+e9	web	single instrument universal quantum computation two-body quantum instrument Kraus operators no ancilla quantum computer universal dissipative gates programmable two qubit measurement gap 2026 reset
+e9	web	fixed nonprojective measurement universal computing one measurement universal quantum computability post-measurement update reset unknown ancilla two qubit only
+e10	web	compactness theorem finite family quantum effects approximate uniform all normal states qubit infinite composite quasi-local algebra conditional expectation trace norm K compact finite-rank weak topology
+e10	web	separable restriction uniform metric unit ball dual implies compact operator Schauder total boundedness dual restriction Banach space
+h6	web	"rate distortion" "Hamming" uniform q ary source log m 1 random codebook Hamming distance sphere MIT lecture notes Shannon covering lossless coding
+h6	web	Lecture lossy compression random codebook rate distortion distortion bit flip Cover chapter 10 Hamming source Gaussian Stanford
+h7	web	optimal local test Bell state operator norm distance separable approximating projector binary POVM worst case error "1/4" Matthews Winter testing maximally entangled hypothesis LOCC verification tradeoff Cheng
+h8	web	quantum channels finite set of gates cannot "exactly" measurements roots of unity finite field QFT arbitrary phases Las Vegas exact preparation randomized postselection adaptive algorithm Nishimura Ozawa
+h8	web	finite gate sets exact sharp observable simulation projective measurement classical randomization rank 1 projective arbitrary phase exact universal
+h9	web	"quantum synchronizing words" tensor network shortest length qubit pairs minimal reset measured instruments Kraus 2026 2025 arXiv
+h9	web	quantum reset words action "pure" finite termination quantum automata synchronization reset quantum gates measurement wires partial subsystem dissipative universal computation
+h10	web	"p-adic" multidimensional "dilation" interleaving digits cyclic shift Albeverio Kozyrev Vladimirov 3-adic ternary data streams space filling curves automata digits
+h11	web	general quantum instruments realization from single fixed instrument two-qubit measurements only universality programmability arbitrary instrument approximation adaptive operation measurements weak measurement universal ancilla
+h11	web	one two body measurement universal measurement only computing universality reset addressable adaptive arbitrary external quantum inputs deterministic ancilla-free Oreshkov Andersson
+h14	web	Bell maximally entangled quantum state verification "minimax" type I and type II error separable LOCC hypothesis testing Hayashi Matthews Winter mixed state orthogonal complement linear bound
+h14	web	Matthews Winter distillation hypothesis testing LOCC asymptotic maximally entangled pure state and its orthogonal complement type 2 errors isotropic Cheng
+h15	web	"quantum computation" universal single measurement identical 2-qubit ancilla reset repeat qubit known input approximation uninitialized measurement-only gate different two-body Perdrix Leung state transfer RUS
+h15	web	single entangling "single measurement" two qubit universal computation measurement based measurement only without initialisation generalized Kraus operation quantum gate uncontrollable qubits
+h16	web	"synchronizing" quantum "word" shortest Kjos-Hanssen Stempin gates Kraus words reset 2026 site:arxiv.org
+h16	web	quantum automata synchronizable uninitialized "adaptive" instrument Kraus synchronizing sequences purification channel reset syndrome universal automaton
+h17	web	"compactness" "all effects" quantum states separability metric uniform convergence gliding hump bounded sequence trace class weak sequential compactness uniform tightness quantum finite models
+h17	web	"diamond" "compact" Shirokov convergence compact subset states finite dimension approximation quantum channel compactness criteria trace preserving
+h21	web	quantum coding simulation randomized universal channel compression shared randomness "channel simulation" classical input quantum channel average channel universal simulation cost one shot random access code arbitrary quantum channels programming gate set
+h21	web	universal "programming" approximate quantum processors classical program quantum channel simulators deterministic programming lower bound orthogonal programs Nielsen Chuang coding
+h22	web	strongest exact implementation "finite gate" exact preparation bases adaptive quantum measurements exact finite gates achievability quantum channel preparation Clifford T Kliuchnikov Yard RUS finite rank observable
+h22	web	exact quantum computation finite gate set finitely generated field order QFT theorem Nishimura Ozawa Fenner notes number field
+i2	web	universal single qubit gate finite order two rotations perpendicular axes rational multiples pi Radin Sadun Clifford plus phase gate rotations SO3 finite subgroups Clifford universality non Clifford z gate sqrt X
+i2	web	Clifford gates plus arbitrary non Clifford Z rotation Ry pi/2 quantum computing single qubit gates finite order universal Clifford cyclotomic Pauli rotations
+i3	web	"Quantum Černý complexity of binary words" arxiv Kjos quantum channels shortest synchronizing words quantum reset 2609.40154
+i3	web	finite length reset using Kraus channels quantum synchronizing words "measurements" binary measurement 2026 arxiv reset to pure state with fixed instrument switching ordered pairs
+i4	web	arXiv quantum reset and preparing real qutrit states with two non-resetting channels exact erratum Grudka quantum synchronizing words DOI correction
+i4	web	measurement-only universal computation threshold two qubits without initialization one fixed measurement universal gate set measurement only two qubit single measurement teleportation singlet triplet postselection loss Levy
+i5	web	"quantum" "single instrument" "universal" computation universal quantum operations instrument resource Kraus semigroup quantum circuits all channels two qudit gate no ancilla state preparation arxiv 2026
+i5	web	"quantum computation" "uninitialized ancillas" no initialized qubits threshold entangling Zeno measurements dirty scratch arbitrary state ancilla universal gate
+i7	web	Radin Sadun "Subgroups of SO(3)" generated by rotations of finite order perpendicular axes 1998 paper pdf
+i7	web	Radin Sadun "Perpendicular axes" dense SO(3) rotations finite groups generators rotations quarter turn pi/2
+i8	web	Counting complexity and quantum computation "There can be no fixed" Fenner Fortnow QFT book chapter Counting complexity quantum computation fenner SC Chapter counting book pdf
+i8	web	Nishimura Ozawa uniform circuits gates exact 332 2005 title non-uniform finite gate sets QFT
+i9	web	"quantum computation" "single" "singlet/triplet" two qubit measurements universal only unknown physical input state state preparation no initial state arbitrary qubit quantum channel one Kraus unknown ancilla
+i9	web	"Quantum computation" one fixed entangling measurement uninitialized qubits measurement only "universal" threshold gates 2026 qubits simple measurements quantum instrument reset arbitrary states
+i10	web	"projective measurements" "single" quantum measurement two qubits universal approximating Kraus operators functions instruments deterministic channels universal set minimal universal no state preparation two qubit observable binary gate prepare unknown computation one measurement no ancilla
+i11	web	"measurement" "quantum synchronizing words" "universal" reset universal quantum computation qutrits Grudka "gates"
+i11	web	"universal quantum" channel "synchronizing" arbitrary quantum gate computation "resetting" Wójcik channels universal state preparation 2026 qutrits single instrument
+i13	web	"Counting complexity and quantum computation" fenner chapter encyclopedia chapter author Fenner Steven counting quantum computation textbook
+i13	web	"Counting complexity and quantum computation" Fenner book CSC
+i14	web	site:arxiv.org "quantum instrument" "universal" single measurement adaptive two qubit Kraus no initialized qubits non-unitary gate universal measurement quantum circuits reset
+i14	web	site:arxiv.org "pairwise" "measurement-only" universal computation one entangling two qubit measurement pair singlet A single observable repeated Zeno controlled phase universal one threshold detector qubits
+i15	web	"compactness criterion" "trace-class" quantum states compactness uniform finite rank tightness trace class operators diagonal tails separability space of all functions projections compact states
+i15	web	"Stone-Weierstrass" continuous functions compact separates points algebra approximation theorem lecture pdf mathematics
+Sa	SciSpace	Can a single fixed binary two-qubit quantum operation with measurement and state update implement universal quantum computation using uninitialized ancillary qubits?
+Sb	SciSpace	What is known about exact preparation of pure qubits from arbitrary mixed quantum registers by repeated use of a fixed quantum instrument with a reset outcome?
+Sc	SciSpace	Which results exclude exact finite-gate realization of quantum Fourier transforms of arbitrary prime order or arbitrary projective measurements with classical feedback?
+Sd	SciSpace	What prior work studies quantum computation by repeated two-qubit threshold measurements and small single-qubit rotations in the quantum Zeno effect?
+j1	web	"квантовые синхронизирующие слова" сброс кубитов квантовых каналов квантовых автоматов
+j1	web	многомерные p-адические всплески матрица растяжения Козырев Албеверио сдвиг
+j2	web	量子计算 单一 两比特 测量 通用量子计算 测量 量子复位 未初始化 辅助量子比特
+j2	web	量子同步字 量子信道 复位 制备 量子同步自动机 qutrits
+j3	web	kwantowe słowa synchronizujące reset kubitów automaty kanały uniwersalne obliczenia kwantowe Poznań Wójcik
+j3	web	obliczenia kwantowe pojedynczy pomiar uniwersalny bez inicjalizacji kubitów reset pomiar kwantowy
+j4	web	"quantum synchronizing" "qubits" reset site:arxiv.org shortest word synchronization quantum automata Stempin 2026 universal set
+j4	web	"exact" "quantum synchronizing" channels resetting subspace site:doi.org OR site:aps.org OR site:acm.org OR site:ieeexplore.ieee.org OR site:iopscience.iop.org
+j5	web	quantum universal computing measurement single two qubit reset unknown ancilla Kraus post measurement universal uninitialized pair "measurement" site:patents.google.com
+j5	web	site:patents.google.com quantum uninitialized ancillary qubit reset universal quantum computation two qubit operation only universal quantum measurement pair Zeno

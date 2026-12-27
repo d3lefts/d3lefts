@@ -1,0 +1,12 @@
+depth words one_zero two_zeros forced_click
+0 1 0 0 0
+1 6 0 0 0
+2 36 0 0 0
+3 216 0 0 0
+4 1296 0 0 0
+5 7776 60 0 0
+6 46656 804 0 0
+7 279936 7152 36 0
+8 1679616 55440 564 0
+9 10077696 399324 6504 0
+PASS exhaustive exact lower bounds through depth nine and ten-call word

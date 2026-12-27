@@ -1,0 +1,19 @@
+\npage{09}{Extended systems \quad / \quad Theorems 8--10}{What finite access can determine}
+\sub{One target on all normal states}
+In the countable register with vacuum reference, keep the first $k$ sites and replace the tail by zeros via $\Pi_k$. For a channel $\Phi$ with finite-dimensional output, the draft identifies three equivalent conditions. There are bounded finite approximations, every pullback of a matrix unit is in the operator-norm closure of the local algebra, and $\Phi\Pi_k\to\Phi$ in reference-assisted distance.
+
+This is a clean operational formulation of norm locality. The adjoints $\Pi_k^*$ are contractions fixing every fixed local observable eventually. If all $D^2$ output matrix units have pullback error at most $\delta$, expanding a norm-one reference test in blocks bounds its expectation error by $D^2\delta$. Finite-time locality estimates for bounded finite-range interactions belong to the existing Lieb--Robinson framework. \refn{25}
+
+\sub{One prefix size for every target on a promised set}
+For a set $K$ of normal states, the decisive property is compactness of its trace-norm closure. Uniformly small tails outside finite-rank projections are a classical compactness criterion. \refn{23} With a number-energy promise and coherent access to low bits, the draft's purification estimate gives $2\sqrt{E/2^k}$, capped at one. Shirokov supplies the wider energy-constrained channel setting. \refn{24}
+
+The most interesting formulation here is the reverse test using \emph{separability of the entire binary effect family} in the pseudometric
+\[
+ d_K(E,F)=\sup_{\rho\in K}|\tr(\rho(E-F))|.
+\]
+If mass escapes, successive disjoint finite blocks can capture more than $3\eta/4$ of selected states while later blocks hold less than $\eta/4$. The projections onto all unions of those blocks give an uncountable $\eta/2$-separated family by the first differing block. No exact prior statement with all three operational conditions was located. The proof uses elementary compactness and diagonal arguments.
+
+\sub{Classical readings}
+For jointly readable continuous probes on a compact Hausdorff space, pass to their joint image. A continuous target constant on its fibres descends continuously to that compact image. The real Stone--Weierstrass theorem then gives uniform approximation by polynomials in finitely many coordinates. \refn{26} The draft's finite-cover proof usefully handles margins and quantization of the readings.
+
+\note{\bd{Physical limit.} The necessity proof for all ideal effects includes arbitrary subsets of the integers. For a restricted laboratory class, the target-by-target access theorem is the defensible test of feasibility.}

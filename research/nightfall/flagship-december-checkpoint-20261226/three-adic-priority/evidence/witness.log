@@ -1,0 +1,8 @@
+PASS orientation polynomial for formal z with conjugate z = 1/z
+PASS fourth power and instrument completeness
+PASS length 5 possible rows [0, 1, 2, 3] quiet probability on I/8 3/8
+PASS length 7 possible rows [0, 1] quiet probability on I/8 1/4
+PASS length 10 possible rows [] quiet probability on I/8 0
+PASS 18 signatures, 6 have A=0, conditional B alphabet sizes 3,2,2,2
+PASS product trace is the real part of the one-qubit phase
+PASS order-three example, draft orientation and z=1 control

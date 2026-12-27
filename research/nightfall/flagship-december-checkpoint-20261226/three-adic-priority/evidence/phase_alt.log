@@ -1,0 +1,16 @@
+prime 20021 image of i 3823
+witness length 5 possible row mask 15
+witness length 7 possible row mask 3
+witness length 10 possible row mask 0
+depth fixed_first any_monomial some_nonmono_rows gcd_checked unresolved
+0 1 1 0 0 0
+1 1 1 0 0 0
+2 6 6 0 0 0
+3 36 36 0 0 0
+4 216 216 10 4 0
+5 1296 1296 110 4 0
+6 7776 7771 1177 53 0
+7 46656 46524 9580 132 0
+8 279936 277774 76492 2162 0
+9 1679616 1653311 566290 26305 0
+PASS words 2015540 gcd_checked 28660 unresolved 0

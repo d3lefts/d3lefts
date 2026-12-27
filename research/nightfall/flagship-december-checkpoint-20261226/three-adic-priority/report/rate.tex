@@ -1,0 +1,24 @@
+\npage{06}{Review extension C \quad / \quad Proposition 3.1}{Shared randomness changes the cost}
+Keep the draft phase, or any phase with $c(z)\le0$. Let $e_*$ be the infimum asymptotic worst-slot error with two streams, a fixed extra allowance $b$, block decoding, an independent shared seed and randomized messages. Score the channel \emph{after averaging} for each fixed word and slot. With $h(u)=-u\log u-(1-u)\log(1-u)$ in nats, define $l,r\in(0,1/2)$ by
+\[
+ 3h(l)+l(\log 3+\tfrac13\log 2)=\log 2,\qquad
+ h(r)+r\log17=\log2 .
+\]
+\note{\bd{Proposed bounds.}\quad $0.05309<l\le e_*\le r<0.11716$.\quad The draft proves $1/340\le e_*\le1/4$. The two roots need not coincide.}
+
+\sub{Converse using the spectator wire}
+Choose a uniform word $X^n$ of independent symbols. Write $Y$ for the message and shared seed. The message bound gives $H(X^n\mid Y)\ge n\log2-b\log3$. Each symbol has a signature $(A,B,O)$. Input $111$ with flags zero and one in separate tests. Record $0$ for unchanged or the index of the surviving one. These are $A$ and $B$. They identify guard and unordered pair. The bit $O$ supplies orientation.
+
+Given $Y$, the decoded channel predicts each flag response with mean error at most $e$ by the operational guarantee. With $A,B$ supplied, the orientation test predicts $O$ with the same error bound. These are separate hypothetical guesses. The bound holds conditional on each true symbol, averaged over $Y$ given that symbol. No reuse of a quantum sample is required.
+
+For $e\le1/2$, Fano's inequality \refn{15} gives $H(A\mid Y)\le h(e)+e\log3$. Given $A=0$ there are three possible $B$ values. Otherwise there are two. Replace invalid guesses by allowed ones. As $\Pr(A=0)=1/3$,
+\[
+ H(B\mid A,Y)\le h(e)+\tfrac e3\log2,\qquad H(O\mid A,B,Y)\le h(e).
+\]
+Sum over slots by subadditivity and divide by $n$ to obtain the lower bound in the limit.
+
+\sub{Achievability by a shared random codebook}
+Draw $9^n$ uniform words independently. Send the index of the nearest word in Hamming distance, breaking ties by index. A radius $\lfloor un\rfloor$ ball has volume $V\ge\exp(n[h(u)+u\log17]+o(n))$. The miss probability is at most $\exp(-V/2^n)$, tending to zero for $r<u<1/2$. Independent relabeling symmetry and coordinate permutations give the same mean mismatch for every target and slot. Convexity bounds averaged channel error by that mismatch. Let $u\downarrow r$. \refn{15}
+
+\input{intervals}
+\mini{The interval gives mathematical bounds on the unknown optimum. For randomized classical programs in a smooth unitary model see \refn{16}.}

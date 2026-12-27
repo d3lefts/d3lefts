@@ -1,0 +1,413 @@
+\input{design}
+\newcommand{\seriesname}{DETERMINATION UNDER EVOLUTION}
+\newcommand{\shorttitle}{Devin J. Wright \quad / \quad Collected research \enspace 19.2}
+\hypersetup{pdftitle={Determination Under Evolution},pdfsubject={An introduction to the collected NIGHTFALL research}}
+\newcommand{\jump}[3]{\href{https://reader.invalid/go/#1/#2}{#3}}
+\newcommand{\route}[3]{\jump{#1}{#2}{\sffamily\bfseries #3\,\(\rightarrow\)}}
+\newcommand{\nextstudy}[1]{\vfill\halfline{\sffamily\small #1}}
+\newcommand{\tocrow}[5]{\jump{#1}{1}{\textsf{\bfseries #1}}&\jump{#1}{1}{\textsf{\bfseries #2}}\newline {\small #3}&\jump{#1}{#4}{\small\textsf{#5}}\\[4pt]}
+\newcommand{\br}[1]{\textcolor{copper}{\large\sffamily\bfseries #1}}
+\begin{document}\setup
+\pdfbookmark[0]{Determination Under Evolution}{p01}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1cm,y=1cm]
+\fill[ink] (current page.south west) rectangle (current page.north east);
+\begin{scope}[shift={(current page.south west)}]
+\fill[aqua] (2.35,26.81) rectangle (2.66,27.12);
+\node[anchor=west,text=white,inner sep=0pt] at (2.98,26.965){\caps{NIGHTFALL \quad RESEARCH}};
+\node[anchor=east,text=gold,inner sep=0pt] at (18.65,26.965){\caps{COLLECTED EDITION \enspace / \enspace 19.2}};
+\draw[slate] (2.35,26.18)--(18.65,26.18);
+\node[anchor=north west,text=white,align=left,inner sep=0pt] at (2.27,24.82){
+\fontsize{53}{59}\selectfont\bfseries Determination};
+\node[anchor=north west,text=white,inner sep=0pt] at (2.27,22.85){\fontsize{51}{57}\selectfont\bfseries Under Evolution};
+\node[text=aqua,anchor=west,inner sep=0pt] at (2.35,19.85){\fontsize{16}{19}\selectfont\sffamily What can a record tell us about the world that made it?};
+\foreach \u/\label in {0/{Four sites},1/{Four sites},2/{Six sites}}{
+\begin{scope}[shift={({2.35+6.11*\u},11.35)}]
+\foreach \x in {0,1,2}\foreach \y in {0,1,2}
+  \draw[slate,line width=.75pt,rounded corners=2pt] (1.4*\x,1.4*\y) rectangle ++(1.19,1.19);
+\ifnum\u=0 \foreach \x/\y in {0/2,1/2,0/0,1/0}{\fill[aqua,rounded corners=2pt] (1.4*\x,1.4*\y) rectangle ++(1.19,1.19);}\fi
+\ifnum\u=1 \foreach \x/\y in {1/0,2/0,1/1,2/1}{\fill[aqua,rounded corners=2pt] (1.4*\x,1.4*\y) rectangle ++(1.19,1.19);}\fi
+\ifnum\u=2 \foreach \x/\y in {0/2,1/2,0/0,2/0,1/1,2/1}{\fill[gold,rounded corners=2pt] (1.4*\x,1.4*\y) rectangle ++(1.19,1.19);}\fi
+\node[text=white,font=\sffamily\large] at (2,-.63) {\label};
+\end{scope}}
+\node[white] at (7.41,13.37){\Huge\(\times\)};
+\node[white] at (13.52,13.37){\Huge\(=\)};
+\node[anchor=north west,align=left,text=white,inner sep=0pt,text width=16.2cm] at (2.35,9.1){\fontsize{15}{20}\selectfont\raggedright Two four-site flips multiply to a six-site flip. How accurately can smaller records predict the missing correlation? Once we know the answer, how many reports do we actually need?\par};
+\draw[slate] (2.35,4.24)--(18.65,4.24);
+\node[anchor=west,text=white,inner sep=0pt] at (2.35,3.28){\fontsize{18}{20}\selectfont\bfseries Devin J. Wright};
+\node[anchor=east,text=gold,inner sep=0pt] at (18.65,3.28){\caps{26 DECEMBER 2026}};
+\node[anchor=west,text=aqua,inner sep=0pt] at (2.35,2.38){\sffamily Mathematics \enspace / \enspace Quantum information \enspace / \enspace Mathematical physics};
+\end{scope}
+\end{tikzpicture}\null
+\fontsize{11.8}{14.7}\selectfont\npage{02}{RESEARCH BRIEF}{The cheapest way to know}
+Suppose you can buy 478 reports. How many do you need to preserve the best prediction they jointly allow? For one nine-qubit experiment, the answer is three.
+
+\sub{Observation}
+The qubits form a square. We want the mean of six Pauli \(X\) products, each omitting one cell in every row and column. The eligible regions are precisely those containing none of the six complete products. Two mixtures of product states agree on every one of those regions. Their answers differ by \(8/9\).
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily]
+\draw[line,line width=1.1pt] (0,0)--(14,0);
+\draw[teal,line width=2pt] (2,0)--(12,0);
+\foreach \x/\v/\q in {2/{-1/3}/{State I},7/{1/9}/{Best estimate},12/{5/9}/{State II}}{
+\fill[teal] (\x,0) circle(3.3pt);\node[above=5pt,ink] at (\x,0) {\Large\(\v\)};\node[below=5pt,slate] at (\x,0){\small \q};}
+\foreach \x in {2,7}{\draw[copper,<->] (\x,-1.1)--++(5,0) node[midway,fill=white]{\(\mathbf{4/9}\)};}
+\end{tikzpicture}
+\end{center}
+\sub{Optimization}
+Request the full matrix on each pair of rows. Each report covers three rectangles. The probability that all three signs are positive gives an estimate of the missing mean. With trace-distance allowance \(\varepsilon\) per report, the best worst-case error for those three reports and for all 478 is the same,
+\[
+ \min\{4/9+2\varepsilon/3,\,2/3\}.
+\]
+For \(0\le\varepsilon<1/3\) three is the minimum. At saturation even the empty menu suffices. Reports count supplied matrices. The number of experimental shots is a separate question.
+
+\sub{Certification}
+Theorem 8 of Study 00 turns the example into a general design problem. For a finite menu with compact convex joint data, a scalar target and bounded norm errors, the least price of retaining full accuracy equals the least price of the report blocks used by any optimal affine certificate. Each pair of inputs too far apart in target value supplies a necessary separation test.
+
+In the square, three such tests cannot share a report. In material gravity, losing a common spatial direction forces a third fixed pair of clock advances. The same test of distinguishability explains why the two systems need different redundancy when reports fail.
+
+\note{\textbf{NIGHTFALL applies its method to its own discovery.} Guide pages 13--16 connect the selection theorem to the square, the clock problem and the other studies. The complete proof begins on page 12 of \emph{The Price of a Missing Correlation}.}
+\vfill\mini{Devin J. Wright \enspace / \enspace AI-assisted research draft awaiting independent proof review.}
+
+\normalsize\npage{03}{NAVIGATION}{A reader's guide to the evidence}
+Each title opens a paper. The right column opens a specific argument. The strip below each collected page returns here. Page references count from the first PDF page of each source.
+\par\smallskip
+\begin{tabularx}{\linewidth}{@{}p{9mm}Yp{28mm}@{}}
+\toprule
+\bd{ID}&\bd{Study and central question}&\bd{First stop}\\\midrule
+\tocrow{00}{The Price of a Missing Correlation}{When do three reports do the work of 478?}{12}{p. 12 / cost}
+\tocrow{01}{Observation, Optimization and Certification}{When can the same parameter control three different tasks?}{3}{p. 3 / orders}
+\tocrow{02}{Optimization and Certification}{How much more does discovery cost than verification?}{6}{p. 6 / prices}
+\tocrow{03}{Effective Finite Structural Classification}{When does a finite list capture every large-power collision?}{2}{p. 2 / capture}
+\tocrow{04}{The Calculus of Structure}{How do edit certificates compose under a shared budget?}{18}{p. 18 / product}
+\tocrow{05}{A Structural Theory of Recoverability}{Which visibility curves can one fixed code support?}{13}{p. 13 / curves}
+\tocrow{06}{(Now You See Me) Now You Don't}{When does knowing one state leave a qubit unrecoverable?}{4}{p. 4 / disc}
+\tocrow{07}{Branch to Find, Magic to Hide}{What can a branching reader or a nonstabilizer phase change?}{18}{p. 18 / phases}
+\tocrow{08}{Geometry Before Coherence}{How early does the geometry appear in the marginal data?}{3}{p. 3 / tensor}
+\tocrow{09}{Spatial Motion and a Single Wave Generator}{Which simultaneous actions can have a positive state?}{2}{p. 2 / stretch}
+\tocrow{10}{Conditional Realism, version 18}{How do continued records test time order and gravity?}{78}{p. 78 / synthesis}
+\bottomrule
+\end{tabularx}
+
+\sub{Three routes through the volume}
+\route{G}{13}{The report theorem}\quad\route{00}{15}{478 to three}\quad\route{G}{14}{The clock example}
+
+\route{01}{5}{Start with the equivalence} \quad Follow the private-block loss into the three tasks. Study 04 gives the underlying product law for edit ideals.
+
+\route{09}{6}{Start with the dimension boundary} \quad Read the positive examples first, then test where the joint proof uses two directions in space.
+
+\nextstudy{\route{G}{12}{Checks} \hfill\route{G}{15}{Mathematics in three questions}\hfill\route{G}{16}{Physics in three questions}}
+
+\fontsize{11.55}{14.6}\selectfont\npage{04}{THE COMMON QUESTION}{What survives a change of record?}
+Let \(D:X\to Y\) record what is available about a state, and let \(T:X\to Z\) be the question. On the attained records a correct rule exists exactly when
+\[
+ D(x)=D(x')\quad\Longrightarrow\quad T(x)=T(x').
+\]
+For a scalar target on compact fibres the smallest worst-case absolute error is half the largest (or supremal) fibre range. The two extreme answers give the lower bound. Their midpoint supplies a rule. This elementary fact is the starting point of Study 00. Under evolution the path used to reach a record matters too.
+
+\sub{1 \enspace Predictive closure}
+Let \(U_\gamma\) carry initial states along an admitted process \(\gamma\) between instants \(s,t\). The condition for a single rule on the records is
+\[
+ D_t U_\gamma=\widetilde U_{t,s}D_s
+ \qquad\text{for every admitted path with those endpoints.}
+\]
+One can refine today's labels by retaining every future response, or coarsen them by identifying outputs that the required path agreements force together. Study 10, Theorem 1.1 gives the extremal constructions on their respective domains. A common continuation is useful precisely because equality of two current outputs need not survive the next intervention.
+
+\sub{2 \enspace Recovering a current}
+For a linear matrix record \(M\) and desired current \(\mathcal J_H\), exact linear recovery requires and suffices that \(\ker M\subseteq\ker\mathcal J_H\) on the Hermitian space. Necessity on physical states follows by small opposite traceless perturbations about a full-rank state on the support, when the record includes trace. Sufficiency is factorization on the image. Study 10, Theorem 3.1 computes the requisite order for the recorded code marginals.
+
+\sub{3 \enspace Traffic hidden by cancellation}
+For an antisymmetric current \(J\), write \(J_+\) for its positive part and let \(\pi_*\) sum edges across coarse cells. Opposite flows of \(3\) and \(2\) leave net current \(1\), hiding two units each way. The excess is
+\[
+ \Gamma_\pi(J)=\pi_*(J_+)-(\pi_*J)_+,\qquad
+ \Gamma_{\sigma\pi}(J)=\sigma_*\Gamma_\pi(J)+\Gamma_\sigma(\pi_*J).
+\]
+The second identity follows by inserting the intermediate positive part. The rule choosing zero excess at elementary resolution is an additional selection principle. A net-current record alone cannot determine symmetric traffic.
+
+\nextstudy{\route{10}{5}{Continuation} \qquad \route{10}{9}{Current criterion} \qquad \route{10}{10}{Cancellation}}
+
+\npage{05}{A PROVED TRANSLATION}{One loss in three experiments}
+A proposed repair has a private block of \(r\) entries. A nonzero entry counts as a failure. Among \(M\) alternatives, write \(v(z)=\min_j|\operatorname{supp}z_j|\). Over a fixed real number field, let the observer ask only scalar affine equality questions. A zero answer costs one unit, and any nonzero answer costs zero. For integer \(0\le u<r\), Study 01, Theorem B gives a single rational phase memory and, for each tolerance, a polynomial comparison family with
+\[
+ v(z)\le u\quad\Longleftrightarrow\quad Q(z)\le b+u
+       \quad\Longleftrightarrow\quad z\in\operatorname{Bad}(F_{\cdot,u}).
+\]
+Here \(Q\) is the minimum size of a region decoding an unknown qubit, \(b\) the baseline of the chosen support, and \(\operatorname{Bad}\) means failure of injectivity at \emph{every} positive input power. The encoded plus state has determination order \(K=b\), while \(Q=b+v\).
+
+\sub{Why the parameter sets match}
+For the fixed labelled supports in Theorem A, write \(K=b+J\), \(Q=b+L\), with \(0\le J\le L\le m\). Attainability by the stated rational phases is equivalent to algebraicity of every \(\{J\ge s\}\) and \(\{L<s\}\). In the first test all relevant partial cross traces vanish. In the second, some retained region has equal complementary density matrices for the two labels. Clearing nonvanishing denominators gives equations. Conversely let \(f_s,g_s\) be sums of squares defining the two sets. As the sets are disjoint, the ratio
+\[
+ (f_s+i g_s)/(f_s-i g_s)
+\]
+is defined everywhere on the parameter domain. The block construction uses this phase to implement the two tests. The arithmetic direction uses the effective power-sum input specified in Study 03. The statement concerns number-field points under the given promises.
+
+\sub{The price survives an interface change}
+A positive certificate needs \(r-u\) equalities. Optimal accepting-path charge for recognition and worst-case charge for certified optimization both equal \(1+M(r-u-1)\). Public comparisons in the tagged polynomial construction simulate scalar tests with the same answers and charges, preserving the alternative label and required interval. The charge counts neither tomography shots nor elementary gates.
+
+\note{\textbf{Ten alternatives.} Let \(r=4\) and \(u=1\). Three equalities certify success. The exact search charge is \(21\). Doubling the number of alternatives raises it to \(41\) while the same support size still suffices for the memory.}
+\nextstudy{\route{01}{3}{Theorem A} \qquad \route{01}{5}{Theorem B} \qquad \route{02}{6}{Block costs} \qquad \route{03}{2}{Arithmetic inputs}}
+
+\npage{06}{COMPOSITION}{Five ways to read the same code}
+On a binary linear code \(C\), let an observer see all marginals on at most \(k\) coordinates. The same support carries five different mathematical objects. The distinction is visible even in a square with nine sites.
+\sub{What the data identify}
+\textbf{1. Equivalence classes.} On the classical support connect two words when they agree outside an allowed region. A function common to the complementary views is constant along every edge, hence on components. Conversely a component label factors through each complementary view.
+
+\textbf{2. Linear span.} Compress the local observables to the code subspace and take their linear span. A matrix entry \(|x\rangle\langle y|\) can contribute only if the changed sites are inside the region. Equality of records means equality on this span.
+
+\textbf{3. Algebra.} Allow products of the compressed operators. A chain of matrix units can connect endpoints invisible to any single allowed region. Expectation values of the factors alone need not determine the product expectation.
+
+\textbf{4. Product length.} For \(C_L=[3,2,2]^{\otimes L}\) at the minimum weight \(d=2^L\), the least number of allowed changes between distinct words is the binary tensor rank of their coefficient difference. Each move adds a rank-one tensor. A shortest rank decomposition gives the reverse construction.
+
+\sub{What the certificates retain}
+\textbf{5. Edit ideals.} The parameter-space ideal \(J_r\) records polynomial certificates surviving any \(r-1\) coordinate edits. Under block encodings, Study 04 proves
+\[
+ J_r(A\times B)=\sum_{i+j=r}J_i(A)J_j(B).
+\]
+The order along an arc turns this into a minimum of sums. At a point with coordinate forms \(\ell_i\), products of \(r\) distinct indexed forms generate \(\mathfrak m^r\) precisely through the minimum distance. To see the positive direction, deleting fewer than \(d\) coordinates leaves a spanning family. Successively expand each linear factor using indices not yet chosen. For failure at \(d+1\), evaluate at a minimum-weight vector. Every such product vanishes, while a suitable \((d+1)\)-st power does not.
+
+\note{Identification with the point edit ideal uses an infinite field, obtained for this purpose by extending the binary field. The point threshold multiplies under tensor products. The archived subspace counterexamples show why the point hypothesis matters.}
+\nextstudy{\route{04}{18}{Product law} \qquad \route{04}{20}{Arc orders} \qquad \route{10}{7}{Transitions} \qquad Registry note, sections A--G}
+
+\npage{07}{RECOVERY}{Knowing one state and decoding a qubit}
+An encoder maps a logical basis to two disjoint label halves. Set \(K\) to the least order at which all marginals determine the encoded plus state among arbitrary density matrices. Set \(Q\) to the least size of one region from which a channel can recover every encoded input. One target uses a collection of observations. The other uses a physical subsystem.
+
+\sub{A sharp range and a design rule}
+On the isolated eighteen-site support of Study 06, all four pairs in \(\{6,7\}^2\) occur. Sharing a label across \(m\ge2\) blocks changes the structure. On \(17m+1\) sites, exactly the integer pairs
+\[
+                5m+1\le K\le Q\le6m+1
+\]
+occur. Write \(\nu_k=2F_k-1\) in the labelled model, where \(F_k\) is the best entanglement fidelity using \(k\) sites. In the product-phase family on the shared support, the curves over the transition interval are exactly the nondecreasing log-concave profiles ending at one, with leading zeros allowed.
+
+\begin{center}
+\begin{tikzpicture}[x=1.7cm,y=2.2cm,font=\sffamily\small]
+\draw[line] (0,0)--(5.2,0);\draw[line] (0,1)--(5.2,1);
+\foreach \x/\v/\n in {0/0/b,1/.2/{b+1},2/.2/{b+2},3/.85/{b+3},4/.9/{b+4},5/1/{b+5}}{
+ \draw[line] (\x,0)--(\x,\v);\node[below,slate] at (\x,0){\(\n\)};}
+\draw[very thick,teal] (0,0)--(1,.2)--(2,.2)--(3,.85)--(4,.9)--(5,1);
+\foreach \x/\y in {0/0,1/.2,2/.2,3/.85,4/.9,5/1}{\fill[teal] (\x,\y) circle (2.6pt);}
+\node[left,slate] at (0,1){\(\nu=1\)};\node[above,copper] at (1,.2){\(K\)};
+\node[above,copper] at (5,1){\(Q\)};
+\end{tikzpicture}
+\end{center}
+\mini{Example on the universal support of Study 05. Visibility \(0,1/5,1/5,17/20,9/10,1\) violates log-concavity at the second \(1/5\). Its first positive and first perfect values locate \(K,Q\).}
+
+Study 05, Theorem 4.4 constructs a different support on fewer than \(8m\) sites for each \(m\ge2\). On that support every nondecreasing curve on the baseline interval ending at one occurs. One nested chain of regions suffices. This distinguishes restrictions imposed by a phase ansatz from those imposed by the record itself.
+
+\sub{A boundary imposed by the allowed operations}
+Study 07 exhibits a binary \([22,7,5]\) support on which the worst stabilizer phase needs order nine but a general phase needs ten. Gluing through one bit amplifies these orders to \(9m\) and \(10m\). The same study separates continuous dependence on earlier observations from a reader allowed a branch.
+
+\nextstudy{\route{06}{1}{Order pairs} \qquad \route{05}{13}{All visibility curves} \qquad \route{07}{3}{Phase cost}}
+
+\npage{08}{THE NINE-SITE TEST}{A product can reach an invisible entry}
+Return to the square on the cover. Label the sixteen valid configurations by even binary arrays \(x\). The only nonzero differences are the nine four-corner rectangles and the six complements of permutations. The two rectangles on the cover intersect in one cell, which cancels in the product because \(X^2=I\).
+
+\sub{Counting what a local reader can see}
+Each rectangle meets every nonzero difference. Indeed, two rectangles share a row and a column, and a permutation cannot cover all four corners of a rectangle. Thus the four bits in a rectangle already identify the word \emph{within the code}. Local matrix units on that rectangle compress to the individual diagonal units, and to the units joining words that differ on that rectangle. No other off-diagonal differences survive tracing out the complement through order five.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Yrl@{}}
+\toprule
+\bd{Available information on the code}&\bd{Dimension}&\bd{Count}\\\midrule
+All four- or five-site observables, linearly&160&\(16(1+9)\)\\
+Products of two compressed four-site observables&256&\(16^2\)\\
+All six-site observables, linearly&256&\(16(1+9+6)\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Every six-site difference is a sum of two rectangles, by permuting the cover example. Multiplication of matrix units through the intermediate word gives the second row. Reading a product expectation therefore requires information beyond the first row.
+
+\sub{Turning the dimension gap into a prediction}
+On the code, place \(1/16\) on every diagonal entry, \(a/16\) on the rectangle differences and \(t/16\) on the six-site differences. Positivity is equivalent to
+\[
+  1+9a+6t\ge0,\qquad 1+a-2t\ge0,\qquad 1-3a+2t\ge0 .
+\]
+The missing expectation \(t\) now varies over a calculable interval. At \(a=1/9\) its width is \(8/9\). This is a sharp diameter, since simultaneous measurement of the commuting flips places \emph{any} state's two means in this same triangle.
+
+\note{\textbf{Separate the assumptions.} Dephasing each qubit in the \(X\) basis preserves the full error curve. The resulting mixtures of product states can leave the code. If both promises are imposed, a product vector supported on the code has only one computational word, so every nontrivial flip has mean zero.}
+\nextstudy{\route{00}{2}{Error curve} \qquad \route{00}{9}{Sign lotteries} \qquad \route{00}{15}{Worked design} \qquad \route{08}{9}{Dephasing}}
+
+\npage{09}{MATERIAL CLOCKS}{How order leaves a trace in length}
+Suppose a reduced record contains a three-metric \(q\), its momentum \(p\) and matter data. A material clock at each label advances by a scalar profile \(n\). The structural input is a weight-one generator
+\[
+ H(n)=\int n\,H(e,y,s)\,d^3x,\qquad
+ y=q^{ij}j_i j_j,\qquad s=\sqrt{\det q}.
+\]
+The energy \(e\) and momentum \(j_i\) are those of gravity and ordinary matter, excluding the reference fluid. This ansatz ties the generators to the dynamical law. In the canonical construction the reference constraints fix the missing stress. Solving at fixed material labels gives the reduced Hamiltonian and leaves the ordinary brackets on the record.
+
+\sub{The experiment before the field equation}
+Interchange advances \(n,m\) and follow both orders by the same tilt \(\ell\), with \(\ell=0\) at the event. Let \(D\) take a spatial gradient. The mixed squared-length response along \(u\) has the form \(4D\ell(u)\,C(n,m)(u)\). Project off the measured momentum line, or use the identity if the momentum vanishes. With \(a\) the unknown jet functional of Study 10, equation (6.4), the data become
+\[
+ P C(n,m)=a[m]\,P Dn-a[n]\,P Dm .
+\]
+The projection removes the nuisance term along \(j\). Varying the tilt and readout directions makes this a finite inverse problem. For first jets the dimension is four. Two pairs chosen after line calibration suffice. Three fixed pairs work for every line, and both numbers are optimal in the stated model.
+
+\note{\textbf{A universal choice.} In local coordinates \(X,Y,Z\), take the jets of
+\(\ (Y-\lambda X,\ Z-\lambda^2X+\lambda)\ \) for \(\lambda=-1,0,1\). With \(e_0\) erased pairs and \(t_0\) arbitrarily corrupted pairs the sharp fixed count becomes \(3+e_0+2t_0\) using distinct nodes. This counts profile pairs with the required continuation data.}
+
+\sub{From vanishing defects to a metric}
+On the stated open domain the test detects the clock bracket. Its vanishing gives agreement of formal coefficients. Actual agreement requires unique smooth transport on the comparison region, and is restricted to admitted homotopies when necessary. With independent matter variations and the natural-density and regularity conditions of Theorems 7.2 and 9.1, the metric law takes Einstein form up to a canonical momentum shift. This step builds on the geometrodynamics of Kucha\v{r} and Hojman--Kucha\v{r}--Teitelboim.
+\nextstudy{\route{10}{15}{Equivalence} \qquad \route{10}{17}{Optimality} \qquad \route{10}{23}{Rigidity} \qquad \route{10}{30}{Actual graphs}}
+
+\npage{10}{QUANTIZATION}{Which relations survive the product?}
+In the causal material example \(e<-\sqrt y\) in units \(c=1\). The fluid has positive density, chemical potential \(\mu=\rho'(\nu)>0\) and \(0<\nu\mu'/\mu\le1\), with the vacuum normalization of Study 10. The inverse constitutive law supplies data for a smooth short-time Einstein--Euler--scalar development. Small spacelike reading graphs in the material tube evaluate the same solution. The construction accommodates pressure and vorticity. The reading rate is \(u(T)=\mu\), which need not be constant.
+
+\sub{Why the formal product needs a descent proof}
+On an open canonical field domain \(U\), let \(\mathcal L\) consist of constants and smooth integrated finite-jet densities. Products of these give actual multilocal functions \(\mathcal A\). The unital symmetric algebra on \(\mathcal L\) maps onto \(\mathcal A\) by multiplication \(m\). Smooth functions on a restricted domain can obey relations. If a formal multiplication depends on the choice of expression for a function, it cannot describe that record.
+
+Let \(I_z\) consist of local functions flat at \(z\), including vanishing value, and let \(\rho_z\) project each symmetric factor modulo \(I_z\), identifying the constant with the unit. Study 10, Lemma 15.4 and Theorem 15.1 give the key identity
+\[
+                   \ker m=\bigcap_{z\in U}\ker\rho_z .
+\]
+Differentiating a product gives kernels on partial diagonals. Separating their contributions by partitions identifies the vanishing symmetric tensors at each record. Flat functions form a Lie ideal. Each projection therefore respects the Poincaré--Birkhoff--Witt product, and the intersection is a two-sided ideal.
+
+\sub{What exact commutation gives}
+The descended Hermitian product satisfies
+\[
+ [F,B]_\star=i\hbar\{F,B\},\qquad F\in\mathcal L,\quad B\in\mathcal A .
+\]
+Exact commutation for local generators is a feature of the chosen product. The proof that it acts on the actual smooth-function quotient is the substantive descent step. The material clocks commute by the classical bracket. A different local bracket needs the additional compatibility conditions of the correction theorem.
+
+\note{\textbf{Two kinds of positivity.} Ordered formal states can have a prescribed compactly supported classical probability as leading coefficient. At fixed real \(\hbar\ne0\), a faithful numerical state exists on the clock and spatial momentum subalgebra. The next question is whether it extends.}
+\nextstudy{\route{10}{41}{Correction} \qquad \route{10}{43}{PBW descent} \qquad \route{10}{50}{Formal states} \qquad \route{10}{53}{Numerical states}}
+
+\npage{11}{THE EXTENSION TEST}{The sharp-time obstruction}
+On a spatial ball, take Hermitian canonical scalar fields \(X(f),P(g)\) with
+\([X(f),P(g)]=i\hbar\int fg\,dx\,\mathbf1\) and commuting like fields. Assume real compactly supported smooth tests, a fixed real \(\hbar\ne0\), and inner actions \(\delta_T=[T,\cdot]/(i\hbar)\) on the same polynomial domain. The wave operator \(A\) has smooth, strictly elliptic principal part.
+\[
+\begin{array}{c|cc}
+ &X(f)&P(g)\\\hline
+\delta_{J(\eta)}&X(\operatorname{div}(\eta f))&P(\eta\cdot\nabla g)\\
+\delta_{H_s}&-P(f)&X(Ag)
+\end{array}
+\]
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Ycc@{}}
+\toprule
+\bd{Positive examples for the displayed actions}&\bd{One dimension}&\bd{Two or more}\\\midrule
+Free wave alone&Yes&Yes\\
+Spatial transport alone&Yes&Yes\\
+Spatial transport and free wave together&Yes&No\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The joint positive example uses the massless field on a circle including its zero mode. In higher dimensions one localized volume-preserving stretch, a countable family of localized translations and one wave action already exclude every normalized positive functional finite on all words. The exclusion allows the variable elliptic coefficients of Study 09.
+
+\sub{The proof in three moves}
+\textbf{Local continuity.} Positivity and the translation actions force continuity of the field seminorms on a smaller box. Positivity on the canonical fields in isolation would not justify this step.
+
+\textbf{Growth of differential order.} In the box the stretch acts as \(E=x_1\partial_1-x_2\partial_2\). With \(L=-[E,A]/2\), Jacobi generates actions taking \(P(g)\) to \(X(L^rg)\) for every \(r\). The coefficient of \(-\partial_1^2\) in \(L\) is positive near the origin.
+
+\textbf{One bound for all powers.} A Baire argument gives a common derivative order on normalized bilinear forms. Oscillatory tests of frequency \(k\) then force a nonzero leading term of size \(k^{2r}\) to be bounded by \(O_r(k^{r+m+b})\) with \(m,b\) fixed. Choose \(r>m+b\).
+
+\note{The extra requirement is simultaneous inner implementation of these actions with a single finite positive state. The coordinate wave generator is an element of the large sharp-time algebra. It need not equal a material-clock Hamiltonian.}
+\nextstudy{\route{09}{3}{Continuity} \qquad \route{09}{4}{Jacobi and Baire} \qquad \route{09}{6}{Positive controls} \qquad \route{10}{78}{Application}}
+
+\normalsize\npage{12}{VERIFICATION}{How to examine the claims}
+Edition 19.2 revises this guide and Study 00. The ten source papers remain intact. The claim index pairs local and collected pages with proof references. The selection and square checks were rerun. Other studies retain their earlier receipts.
+
+\sub{Checks and their limits}
+\begin{tabularx}{\linewidth}{@{}p{36mm}Y@{}}\toprule
+\bd{Material}&\bd{Check and boundary}\\\midrule
+Selection & Rational calculations agree on 615 menus. Five new Lean lemmas verify selection and counting under explicit inputs. Theorem 8's extension step remains a paper proof.\\[4pt]
+Nine sites & Checks cover 512 subsets, \(2^{15}\) layouts at two tolerances and 16 price schedules. Thirteen Lean lemmas cover arithmetic and support steps.\\[4pt]
+Structure & The two audit files check 300 and 253 named declarations. All 39 designated negative controls are rejected. The source retains its named classical input hypotheses.\\[4pt]
+Finite studies & Fourteen replay groups match the archived outputs. The optimization driver also passes separately. Their overlapping computations count once as evidence.\\[4pt]
+Continuum & The two source PDFs rebuild byte for byte. The six Lean modules check 101 named declarations on standard axioms. The functional-analytic arguments and the gravity and sharp-time theorems require a written-proof review.\\
+\bottomrule\end{tabularx}
+
+\sub{What transfers across fields}
+The archived unification note gives the point-code theorem. The Kintali and Pei comparison instead concerns a shared index. Multiplying separate sums introduces cross terms, which must be removed at a counted cost. Their external bounds remain their own.
+
+\sub{A useful adversarial reading}
+Check whether any five-site report distinguishes the endpoint matrices. Try to replace one side of the clock projection with an uncalibrated pair. Then locate the exact step where a putative numerical state must admit the product of two unbounded generators. These tests address the three distinct issues of indistinguishability, measurement design and the domain of a state.
+
+\note{Devin J. Wright is the author of the NIGHTFALL program. The manuscripts and this edition disclose AI assistance. Computational replay and kernel checking complement independent mathematical review. This collection makes no claim of external acceptance or priority clearance.}
+\nextstudy{\route{G}{13}{The report theorem} \hfill \route{G}{3}{Return to the study index}}
+\normalsize\npage{13}{SYNTHESIS}{Optimizing our own discovery}
+The square on the cover comes from Study 08. Study 00 computes how much uncertainty remains when the complete target terms are unavailable. Study 02 supplies another question. If we must retain that accuracy, what is the cheapest experiment?
+
+\sub{Observation \enspace / \enspace Find the competing explanations}
+A report is a whole reduced matrix on one region. Its error is at most \(\varepsilon\) in trace distance. Two states can share a report exactly when their reduced matrices are within \(2\varepsilon\). An observer seeking error at most \(b\) must separate every pair whose target values differ by more than \(2b\). Each such pair specifies which reports can separate it.
+
+\sub{Optimization \enspace / \enspace Price the evidence}
+For a finite report menu with compact convex joint report and scalar target data, Theorem 8 gives an exact identity. Take independent bounded norm errors, allowing exact reports. For any monotone cost, the least price of a fixed menu attaining \(b\) is the least cost of the reports with nonconstant contributions in a qualifying affine estimate. At the best possible \(b\), minimize over \emph{all} optimal estimates. The report blocks used by one convenient estimator may be redundant.
+
+\sub{Certification \enspace / \enspace Match both bounds}
+In the square, three full row pairs give a joint-probability estimator with sharp error \(\min(4/9+2\varepsilon/3,2/3)\). Three incompatible demands on the reports give the lower bound below saturation. Each demand comes from a pair of states. No allowed region resolves two of the three pairs. One must therefore buy at least three reports.
+
+\begin{center}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+\bd{Unit prices, \(0\le\varepsilon<1/3\)} &\bd{Required}&\bd{Optional}&\bd{Unused}\\\midrule
+Individual regions out of 478&0&24&454\\\bottomrule
+\end{tabular*}
+\end{center}
+Each of the six strips has four possible reporting regions. The two parallel arrangements therefore give \(2\cdot4^3=128\) optimal triples. No individual report is indispensable. Every successful design still costs at least three.
+
+\note{\textbf{What changes with prices?} Make a strip four times as expensive as a single rectangle. Nine singles now win at zero noise. Any positive noise below saturation makes three strips the cheapest way to retain the full guarantee.}
+\nextstudy{\route{00}{12}{Theorem 8}\quad\route{00}{15}{The square}\quad\route{00}{17}{Prices}\quad\route{00}{19}{Missing reports}}
+
+\npage{14}{PHYSICAL APPLICATION}{Why the clocks also need three}
+There is a precise connection between report selection and the material clock experiment. Both require enough reports to separate incompatible inputs. The reasons the number is three are different. The square has a covering constraint. The clock problem loses a direction under projection.
+
+\sub{Observation \enspace / \enspace What is a report?}
+Use Study 10, equation (6.5), at a point. The signal \(a\) is a linear functional on the four-dimensional space of first jets. One report is the entire vector
+\[
+ L_{n,m,P}a = a[m]\,P Dn - a[n]\,P Dm .
+\]
+The projection \(P\) off the momentum line is known to the decoder. If the momentum vanishes, use the identity. Restrict \(a\) to a closed unit ball. Exact recovery there is equivalent to injectivity on the whole signal space, since a nonzero kernel vector can be scaled into the ball.
+
+\sub{Optimization \enspace / \enspace When is the line known?}
+For any candidate finite list, apply Theorem 8 to the four coordinates at each fixed \(P\), with zero tolerances. One buys the union of the reports supporting the four linear reconstructions. A list chosen before calibration must support a reconstruction for \emph{every} line. Decoders may vary with the measured line. This is the last clause of Theorem 11.
+
+\sub{Certification \enspace / \enspace A rank loss and its repair}
+One pair has rank at most two. With \(P\) fixed choose jets \(u,v\) with independent projected gradients. Complete them to a basis using \(f_1,f_2\) in the kernel of two independent gradient readouts. The pairs \((u,v)\) and \((u+f_1,v+f_2)\) recover all four values. With two pairs fixed in advance, align the removed direction with a nonzero gradient of either pair. One pair drops to rank at most one. If there are no nonzero gradients the list already fails.
+
+The three profile pairs on guide page 9 work for every line by Study 10, Theorem 6.1. Its Theorem 6.2 supplies lists for which any three survive. Under \(s\) known erasures and \(t\) arbitrary replacements, deleting \(s+2t\) entries must still leave three. Thus the exact fixed count is \(3+s+2t\). The square instead needs \(3(1+s+2t)\) while its strip copies last.
+
+\note{This application uses the projected linear inverse problem with arbitrary first-jet signals, exact calibration and the specified continuation data. A particular gravitational law may restrict the signals. No count of laboratory trials is inferred.}
+\nextstudy{\route{10}{17}{Line projection}\quad\route{10}{19}{Robust list}\quad\route{00}{18}{General deletion test}}
+
+\newcommand{\maprow}[5]{\jump{#1}{#2}{\bfseries\sffamily #1}& #3 & #4 & #5\\[5pt]}
+\newcommand{\maphead}{\toprule\bd{ID}&\bd{Observation}&\bd{Optimization}&\bd{Certification}\\\midrule}
+\npage{15}{THREE QUESTIONS}{Mathematics and quantum information}
+For every result, specify the record, the objective and the evidence that decides the claim. Here optimization includes a sharp feasibility threshold. Select a study number to inspect the relevant argument. The package index gives each claim its own three entries.
+
+\begingroup\small\renewcommand{\arraystretch}{1.10}
+\begin{tabularx}{\linewidth}{@{}lYYY@{}}
+\maphead
+\maprow{00}{3}{Local matrices and a scalar Pauli target}{Minimize the worst absolute error}{Character laws attain all the local distances.}
+\maprow{00}{12}{A finite menu of bounded-error reports}{Preserve an accuracy guarantee at minimum cost}{Use a supported affine rule and separating pairs.}
+\maprow{01}{3}{Labelled phase supports and public comparisons}{Match thresholds in three different experiments}{Translate witnesses and preserve the charge of each test.}
+\maprow{02}{1}{A transcript of allowed observations}{Price finding a witness and verifying one}{A search strategy and a lower bound count the same outcomes.}
+\maprow{02}{29}{Finite observations of an autoconvolution}{Bound the hidden objective from the record}{Finite windows and their recovery estimates control the gap.}
+\maprow{03}{2}{Coincidences of polynomial values at powers}{Decide which exponents allow injectivity}{An effective threshold reduces large powers to a finite test.}
+\maprow{04}{18}{Local equations for permitted edits}{Find the first obstruction to repair}{Products of ideals and orders on arcs certify the threshold.}
+\maprow{05}{13}{Visibility on a nested sequence of regions}{Realize a prescribed recovery curve}{One support carries every allowed monotone profile.}
+\maprow{06}{4}{Local data of a labelled logical state}{Find when the state is determined and when a qubit decodes}{A compatible disc and an explicit decoder separate the two tasks.}
+\maprow{07}{18}{Earlier tests, permitted branches and phase choices}{Compare continuous and branching recovery}{Upper constructions and hidden phases certify the separation.}
+\maprow{08}{3}{Low-order marginal geometry on a code}{Find the order at which coherence is determined}{Spanning differences and surviving matrix entries give the test.}
+\bottomrule\end{tabularx}\endgroup
+\vfill\mini{These categories organize evidence across the volume. The hypotheses of Theorem 8 must be checked separately for any application.}
+\nextstudy{\route{G}{16}{Physical systems}\hfill\route{G}{3}{Study index}}
+
+\npage{16}{THREE QUESTIONS}{Physics and dynamical records}
+For a physical model the objective can be a compatibility question. Specify the admissible motions or algebras before asking what can be inferred. Formal products, numerical states and actual evolutions have separate tests.
+
+\begingroup\small\renewcommand{\arraystretch}{1.10}
+\begin{tabularx}{\linewidth}{@{}lYYY@{}}
+\maphead
+\maprow{10}{5}{A present record and future responses}{Find the least refinement preserving predictions}{Indistinguishability under all admitted continuations fixes the quotient.}
+\maprow{10}{9}{Recorded marginals and a proposed current}{Determine which currents are recoverable}{Kernel inclusion gives the test. Opposite flows expose hidden traffic.}
+\maprow{10}{15}{Length readings after two clock orders}{Recover the order defect and test its vanishing}{A common tilt turns the missing bracket into a recorded coefficient.}
+\maprow{10}{17}{A projected first-jet signal}{Minimize profile pairs before or after calibration}{Rank loss excludes two fixed pairs. Three universal pairs suffice.}
+\maprow{10}{23}{A natural canonical law on the stated jet domain}{Classify laws compatible with the bracket}{The rigidity proof fixes the Einstein form under its regularity conditions.}
+\maprow{10}{30}{Positive-density fluid and scalar data}{Realize admissible short clock histories}{Constitutive inversion and local hyperbolic evolution give a graph tube.}
+\maprow{10}{36}{Finite clock orbits and their response}{Retain selected commuting advances}{The embedded sector realizes them. The full local identity exceeds finite rank.}
+\maprow{10}{43}{Relations among actual local functionals}{Decide whether the formal product descends}{Flat ideals and partial diagonals prove relation preservation.}
+\maprow{10}{48}{Formal signs and numerical clock states}{Locate the domain on which positivity holds}{Separate ordered series from positive states on a smaller algebra.}
+\maprow{09}{2}{Simultaneous spatial and wave actions}{Test common-domain state existence}{Continuity and differential order give the obstruction. Separate actions have controls.}
+\maprow{10}{67}{Data localized in spacetime regions}{Test transport and algebraic access}{Cauchy completeness and stated perturbative assumptions limit the claim.}
+\maprow{10}{74}{Clock visibility and population records}{Bound allowable noise and loss of coherence}{Channel hypotheses determine which bounds apply.}
+\bottomrule\end{tabularx}\endgroup
+\nextstudy{\route{G}{13}{Report selection}\hfill\route{G}{14}{Clock application}\hfill\route{G}{3}{Study index}}
+\end{document}
+

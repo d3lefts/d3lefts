@@ -1,0 +1,610 @@
+\input{design}
+\newcommand{\seriesname}{QUANTUM INFORMATION \enspace / \enspace 03}
+\newcommand{\shorttitle}{The price of a missing correlation \quad / \quad Devin J. Wright}
+\hypersetup{pdftitle={The Price of a Missing Correlation},pdfsubject={Exact minimax estimation from noisy quantum marginals}}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\TV}{\operatorname{TV}}\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\R}{\mathbb R}\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathbb F_2}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\w}{\operatorname{wt}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\cA}{\mathcal A}\newcommand{\cB}{\mathcal B}
+\begin{document}\setup\fontsize{11.6}{14.7}\selectfont
+\pdfbookmark[0]{The price of a missing correlation}{p01}
+\eyebrow{RESEARCH NOTE \quad / \quad REVISION 3}
+{\fontsize{25}{30}\selectfont\bfseries The price of a missing correlation\par}
+{\Large\color{teal} Optimal recovery and the minimum cost of observation\par}
+\vspace{3pt}\byline\par\halfline
+\textbf{Abstract.} Which reports can we drop without worsening the best prediction? For compact convex joint data and a scalar target, the cheapest fixed menu meeting a prescribed error is the cheapest support of an affine certificate meeting it. Equivalently, it must separate every pair whose target values are too far apart. We derive the full error curve for a nine-qubit correlation and then optimize the reports used to estimate it. Among 478 eligible regions, three suffice and, below saturation, two never do. The obstruction already occurs for fully separable states. We also give sharp report counts with erasures and arbitrary corruptions.
+
+\sub{The experiment}
+For a set \(b\) of sites, write \(X_b=\prod_{i\in b} X_i\), with \(X_i\) Pauli \(X\) on site \(i\). A \(3\times3\) binary array with even rows and columns has one of three forms. It is empty, a rectangle of four corners, or the complement of a permutation matrix. Denote the nine rectangles by \(\cA\) and the six complements by \(\cB\).
+
+\begin{center}
+\begin{tabular}{@{}c@{\quad}l@{\qquad\qquad}c@{\quad}l@{}}
+\fourgrid & \(\displaystyle A=\frac19\sum_{b\in\cA}X_b\) & \sixgrid & \(\displaystyle T=\frac16\sum_{b\in\cB}X_b\)\\
+&\mini{Measured by order four}&&\mini{Target at order six}
+\end{tabular}
+\end{center}
+Set \(a=\tr(\rho A)\) and \(t=\tr(\rho T)\). For each \(S\) with \(|S|\le k\), the reader receives a density matrix \(\widehat\rho_S\) such that
+\[
+ D(\widehat\rho_S,\rho_S)\le\eps,\qquad
+ D(\alpha,\beta)=\tfrac12\|\alpha-\beta\|_1 .
+\]
+The state \(\rho\) is arbitrary. Define \(R_k(\eps)\) as the infimum over all estimators of the maximum absolute error in \(t\) over admissible state and report pairs. The error is per marginal. Reports need not be consistent with each other.
+
+\note{\textbf{A first answer.} With perfect four-site data, return \(\displaystyle\frac{1+9a}{18}\).
+At \(a=1/9\), the exact same collection of local density matrices can give \(t=-1/3\) or \(5/9\). The estimator splits the difference. Even complete five-site data cannot improve the worst case.}
+
+\vfill\mini{Theorem 1 gives the error curve. Theorem 8 on page 12 gives the general selection law.}
+
+\npage{02}{RESULT}{The complete error curve}
+\textbf{Theorem 1.} For \(0\le\eps\le1\) the table holds for unrestricted states, for fully separable states and for states supported on the span of the sixteen even arrays, considered separately. Consistency of the reports with a single state may be required in each case. For separable states supported on that span, \(R_k=0\) for all \(k,\eps\).
+\begin{center}
+\renewcommand{\arraystretch}{1.42}
+\begin{tabularx}{\linewidth}{@{}p{22mm}Yl@{}}
+\toprule
+\bd{Sites \(k\)}&\bd{Minimax absolute error \(R_k(\eps)\)}&\bd{First reaches \(2/3\)}\\\midrule
+\(0,1,2,3\)&\(2/3\)&\(0\)\\
+\(4,5\)&\(\min\{4/9+\eps,\ 2/3\}\)&\(2/9\)\\
+\(6\)&\(\min\{2\eps,\ 2/3\}\)&\(1/3\)\\
+\(7\)&\(\min\{2\eps,\ 16/45+4\eps/5,\ 2/3\}\)&\(7/18\)\\
+\(8\)&\(\min\{2\eps,\ 2/9+\eps,\ 2/3\}\)&\(4/9\)\\
+\(9\)&\(\min\{4\eps/3,\ 2/3\}\)&\(1/2\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{1mm}
+\begin{center}
+\begin{tikzpicture}[x=24cm,y=6.15cm,font=\sffamily\small]
+\foreach \y/\n in {0/0,0.222222/{2/9},0.444444/{4/9},0.666667/{2/3}}{
+\draw[line] (0,\y)--(.535,\y);\node[left,slate] at (0,\y){\(\n\)};}
+\foreach \x/\n in {0/0,0.111111/{1/9},0.222222/{2/9},0.333333/{1/3},0.444444/{4/9},0.5/{1/2}}{
+\draw[line] (\x,0)--(\x,.666667);\node[below,slate] at (\x,0){\(\n\)};}
+\draw[slate,dashed,thick] (0,.666667)--(.534,.666667);
+\draw[copper,very thick] (0,.444444)--(.222222,.666667);
+\draw[ink,very thick] (0,0)--(.333333,.666667);
+\draw[teal,very thick] (.296296,.592593)--(.388889,.666667);
+\draw[blue!55!black,densely dashed,very thick] (.222222,.444444)--(.444444,.666667);
+\draw[slate,thick] (0,0)--(.5,.666667);
+\foreach \x/\n/\co in {.222222/{4,5}/copper,.333333/6/ink,.388889/7/teal,.444444/8/blue!55!black,.5/9/slate}{
+\fill[\co] (\x,.666667) circle (2pt);\node[above=3pt,\co] at (\x,.666667){\(\n\)};}
+\node[anchor=west,slate] at (0,.739){Error};
+\node[below=15pt,slate] at (.255,0){Trace-distance allowance per marginal \(\eps\)};
+\end{tikzpicture}
+\end{center}
+\mini{Each label identifies a curve at the point where it reaches the constant-estimate error. Orders six through eight share their initial segment. At larger error the additional sites help.}
+
+\sub{What a higher order buys}
+With no noise, order six is enough to evaluate \(T\) directly. At \(\eps=1/3\), reading each six-site term separately gives the same worst-case guarantee as ignoring the record. The optimal seven-, eight- and nine-site errors are then \(28/45\), \(5/9\) and \(4/9\). Joint events on larger regions put tighter bounds on the mean. All estimates below use bounded observables on the supplied matrices.
+
+\vfill\mini{The horizontal axis describes perturbations of density matrices. A sampling or detector model would require a separate calibration.}
+
+\npage{03}{GENERAL METHOD}{From qubits to a finite probability law}
+Let \(C\le\F^n\). The commuting operators \(X_b\), \(b\in C\), have simultaneous eigenvalues indexed by the characters \(\chi\in\widehat C=\operatorname{Hom}(C,\{\pm1\})\). Consider any real linear combination \(G=\sum_{b\in C}g_b X_b\), with spectrum function \(g(\chi)=\sum_b g_b\chi(b)\). Let \(\mathcal S\) be any family of reported regions. Write
+\[
+ C_S=\{b\in C:\supp b\subseteq S\},\qquad
+ r_S:\widehat C\longrightarrow\widehat{C_S},\qquad r_S(\chi)=\chi|_{C_S}.
+\]
+Here \(r_{S*}p\) is the distribution of the restricted character. For laws \(p,q\) on a finite set, \(\TV(p,q)=\|p-q\|_1/2\).
+
+\textbf{Theorem 2 (exact reduction).} For a common error allowance \(\eps\) on the reported regions, the minimax error for \(\tr(\rho G)\) equals
+\[
+ \frac12\max_{p,q\ \mathrm{probability\ laws}}
+ \left\{ \langle g,p-q\rangle:
+ \TV(r_{S*}p,r_{S*}q)\le 2\eps\quad(S\in\mathcal S)\right\}.
+ \tag{1}
+\]
+Every pair in (1) has code-supported realizations attaining its listed distances on \emph{all} regions simultaneously. In particular the lower bound can use consistent reports.
+
+\sub{Proof}
+For fixed reports, the feasible states form a compact convex set if nonempty. The possible target values form a closed interval. Its midpoint minimizes the maximum absolute loss. Two states share a report exactly when their marginal distances are at most \(2\eps\) on every reported region. Necessity is the triangle inequality. Sufficiency follows by reporting the marginals of the average state. This proves the half-diameter formula on states.
+
+The joint law \(p\) of the \(X_b\) in a state has target \(\langle g,p\rangle\). For every \(S\), measurement of the commuting \(X_b\) with \(b\in C_S\) has law \(r_{S*}p\). Total variation is bounded by trace distance, as any event in the measurement is a quantum effect. Thus (1) is an upper bound.
+
+For the converse form
+\[
+ |\chi\rangle=|C|^{-1/2}\sum_{x\in C}\chi(x)|x\rangle,\qquad
+ \rho_p=\sum_{\chi} p(\chi)|\chi\rangle\langle\chi|.
+\]
+Then \(X_b|\chi\rangle=\chi(b)|\chi\rangle\). Partition \(C\) into cosets of \(C_S\). Tracing out \(S^c\) kills precisely the cross terms between different cosets. Within a coset, the character differs from its restriction only by an overall sign in the amplitude. The reduced state depends only on \(r_S(\chi)\). Distinct restrictions have orthogonal supports, since some \(X_b\) on \(S\) separates their eigenvalues. The trace norm of the difference of these mixtures is therefore the sum of the absolute differences of the restricted weights. This attains (1). \done
+
+\npage{04}{CERTIFICATES}{What an optimal estimate measures}
+Read a function \(f_S\) on \(\widehat{C_S}\) as the eigenvalues assigned to the outcomes of the local joint measurement. Let \(\osc f=\max f-\min f\).
+
+\textbf{Corollary 3 (dual formula).} The value in (1) also equals
+\[
+ \min_{c\in\R,\,f_S}
+ \left(\left\|g-c-\sum_{S\in\mathcal S} f_S\circ r_S\right\|_\infty
+       +\eps\sum_{S\in\mathcal S}\osc f_S\right).
+ \tag{2}
+\]
+An affine rule attains the optimum. Return \(c\) plus the sum of the means of the \(f_S\) under their reported local measurements.
+
+\textbf{Proof.} A change of at most \(\eps\) in total variation moves each mean by at most \(\eps\osc f_S\). The remaining term is a uniform bound on the bias. Conversely write \(\mu=(p-q)/2\) in (1). Exactly the signed vectors of mass zero and \(\ell^1\)-norm at most one occur, since the positive and negative parts can be doubled and completed by a common law of the remaining mass. The local constraints are \(\|r_{S*}\mu\|_1\le 2\eps\).
+Introduce variables \(z_S=r_{S*}\mu\) and multipliers \(f_S\) for the equalities, and \(c\) for zero mass. Maximizing the resulting linear forms on the separate norm balls gives the sup norm term plus \(2\eps\sum_S\|f_S\|_\infty\). Finite linear programming duality applies by feasibility and boundedness. Center each \(f_S\) at its midrange and absorb the constants in \(c\) to obtain (2). \done
+
+\sub{Returning to the square}
+The first \(2\times2\) entries determine an even array by parity completion. The nine rectangles are the outer products \(uv^{\mathsf T}\) of nonzero two-bit vectors in this parametrization. Characters have the form \((-1)^{\langle M,x\rangle}\) for \(2\times2\) binary matrices \(M\) and entrywise pairing. For a fixed nonzero \(u\), summing over nonzero \(v\) gives \(3\) if \(M^{\mathsf T}u=0\), and \(-1\) otherwise. Subtract the sum and the identity contribution from the full character sum to obtain the six-site column.
+\begin{center}
+\begin{tabular}{@{}ccrrcc@{}}
+\toprule
+\bd{Rank} & \bd{Count}&\bd{Four sum}&\bd{Six sum}&\bd{\(a\)}&\bd{\(t\)}\\\midrule
+0&1&9&6&1&1\\
+1&9&1&\(-2\)&\(1/9\)&\(-1/3\)\\
+2&6&\(-3\)&2&\(-1/3\)&\(1/3\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every nine-qubit state yields a convex combination of these three points. Conversely each vertex is realized by a character state. The triangle of means already gives the global estimate \(1/3\), with error at most \(2/3\). To prove sharpness for the entire record, we still have to compare \emph{matrices} on all reported regions.
+
+\npage{05}{IDENTICAL RECORDS}{The whole interval at fixed data}
+In the computational basis of the sixteen even arrays put
+\[
+ (\rho_{a,t})_{x,y}=\frac1{16}
+ \begin{cases}
+ 1&x=y,\\
+ a&x+y\in\cA,\\
+ t&x+y\in\cB .
+ \end{cases}
+ \tag{3}
+\]
+The matrices act as zero off this span. They have means \(a,t\). The preceding character table diagonalizes (3). The eigenvalues, multiplied by sixteen, are \(1+9a+6t,\ 1+a-2t,\ 1-3a+2t\). Thus the admissible region is exactly
+\[
+ -\tfrac13\le a\le1,\qquad
+ \max\left\{-\frac{1+9a}{6},\,\frac{3a-1}{2}\right\}\le t\le\frac{1+a}{2}.
+ \tag{4}
+\]
+\begin{center}
+\begin{tikzpicture}[x=6.3cm,y=4.2cm,font=\sffamily\small]
+\draw[line] (-.45,0)--(1.12,0) node[right,slate]{\(a\)};
+\draw[line] (0,-.42)--(0,1.13) node[above,slate]{\(t\)};
+\fill[teal!10] (-.333333,.333333)--(.111111,-.333333)--(1,1)--cycle;
+\draw[teal,very thick] (-.333333,.333333)--(.111111,-.333333)--(1,1)--cycle;
+\draw[ink,dashed,thick] (-.333333,-.111111)--(1,.555556) node[below right]{\(L(a)\)};
+\draw[copper,line width=1.8pt] (.111111,-.333333)--(.111111,.555556);
+\foreach \y in {-.333333,.555556}{\fill[copper] (.111111,\y) circle (2.7pt);}
+\fill[ink] (.111111,.111111) circle(2pt);
+\node[left] at (-.333333,.333333){\((-1/3,1/3)\)};
+\node[right] at (1,1){\((1,1)\)};
+\node[below right,copper] at (.111111,-.333333){\((1/9,-1/3)\)};
+\node[above left,copper] at (.111111,.555556){\((1/9,5/9)\)};
+\draw[slate,thin] (.111111,.32)--(.53,.17);\node[right,slate,fill=white,inner sep=1pt] at (.53,.17){Length \(8/9\)};
+\end{tikzpicture}
+\end{center}
+\mini{The vertical segment shows the largest possible ambiguity. The dashed line gives one uniform estimator. Its largest vertical error is \(4/9\) at all three vertices.}
+
+\sub{Why every matrix in a vertical slice agrees}
+The partial trace of \(|x\rangle\langle y|\) onto \(S\) vanishes unless \(x+y\) is supported in \(S\). At order four or five, all six-site entries in (3) disappear. At fixed \(a\), every \(t\) in (4) therefore yields \emph{identical full reports}. For these records, any competing state must give the same \(a\), so the triangle proves that no other value of \(t\) is possible. This also proves the zero-noise claims for orders four and five, since \(L(a)=(1+9a)/18\) has bias at most \(4/9\).
+
+\textbf{A preparation example.} Start with the uniform superposition and apply a dephasing channel multiplying each one-bit off-diagonal by \(\gamma\in[0,1]\). Its true values are \(a=\gamma^4\) and \(t=\gamma^6\). For \(\gamma=1/2\) the actual value is \(1/64\). A reader given only the four-site marginals must allow every value from \(-25/96\) to \(17/32\). Knowing the preparation law changes the inference problem.
+
+\npage{06}{UPPER BOUNDS}{Reading joint events}
+We now prove the noisy upper bounds of Theorem 1. Choose the rule giving the smallest guarantee for the known tolerance. The constant rule \(1/3\) is always available. For \(k\ge4\), let \(\widehat a\) average the nine reported rectangle expectations. Every Pauli product has range two, so \(|\widehat a-a|\le2\eps\). Returning \(L(\widehat a)\) costs at most \(4/9+\eps\). For \(k\ge6\), reading the six terms of \(T\) gives error at most \(2\eps\).
+
+\sub{Seven sites}
+Omit two cells in different rows and different columns. The retained region contains exactly two rectangles \(r,r'\) and one six-set \(b=r+r'\), where addition is symmetric difference. For example, omit the first two diagonal cells. A surviving rectangle must omit either row one and column two or row two and column one. Their difference is the complement of the main diagonal. All eighteen choices are equivalent under permutations.
+
+On this region measure the projector
+\[
+ \Pi_7=\tfrac14(I+X_r)(I+X_{r'})=\tfrac14(I+X_r+X_{r'}+X_b).
+\]
+Average over the eighteen regions. Transitivity within each family gives the true probability \(p_7=(1+2a+t)/4\). Its reported value \(\widehat p_7\) has error at most \(\eps\). Use
+\[
+ \widehat t_7=(4\widehat p_7-1+2/9)/5 .
+\]
+With true data the output is \(t/5+4L(a)/5\). Consequently its total error is at most \(16/45+4\eps/5\).
+
+\sub{Eight sites}
+Omit a single cell. Two permutations contain it, leaving two six-sets \(b,b'\) inside the region. Their difference is a rectangle. Average the joint \(+1\) projector \((I+X_b)(I+X_{b'})/4\) over the nine regions. This time \(p_8=(1+a+2t)/4\). Use
+\[
+ \widehat t_8=(4\widehat p_8-1+1/9)/4 .
+\]
+At the true distribution this equals \((t+L(a))/2\). Its guarantee is \(2/9+\eps\).
+
+\sub{Nine sites}
+Read \(T\) directly from the full matrix. The table on page 4 gives its spectral range \(1-(-1/3)=4/3\). For a Hermitian observable, subtracting the midrange times the identity bounds the expectation error by its range times \(D\). This gives \(4\eps/3\).
+
+\note{\textbf{Why the slopes change.} A joint probability moves by at most \(\eps\). A single sign expectation can move by \(2\eps\). Joint projectors exchange some exact-data bias for a smaller response to noise.}
+
+\npage{07}{LOWER BOUNDS}{One pair for every noise level}
+Fix \(0\le d\le4/3\) and put \(h=\max(0,2d-16/9)\). Compare two members of (3),
+\[
+ (a_-,t_-)=(1/9,-1/3),\qquad
+ (a_+,t_+)=(1/9+h,-1/3+d).
+ \tag{5}
+\]
+Both lie in (4). The second rises vertically until \(d=8/9\) and then follows the upper edge to \((1,1)\). Throughout, \(0\le h\le 2d/3\).
+
+\sub{An exact local trace norm}
+For each region \(S\), set \(G=C_S\), and for a character \(\psi\) of \(G\) let \(u_\psi,v_\psi\) be its sums over the contained rectangles and six-sets. Fourier inversion on \(G\) gives the two restricted laws in Theorem 2 as \((1+a u_\psi+t v_\psi)/|G|\). Hence the distance equals
+\[
+ D_S=\frac{1}{2|G|}\sum_{\psi\in\widehat G}|h u_\psi+d v_\psi|.
+ \tag{6}
+\]
+The table lists every nontrivial type. A superscript in square brackets counts repeated pairs. The final column uses \(0\le h\le2d/3\).
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lYl@{}}\toprule
+\bd{Contained sets \((4,6)\)}&\bd{Character sums \((u,v)\)}&\bd{Distance}\\\midrule
+\(1,0\)&\((1,0),(-1,0)\)&\(h/2\)\\
+\(0,1\)&\((0,1),(0,-1)\)&\(d/2\)\\
+\(3,0\)&\((3,0),(-1,0)^{[3]}\)&\(3h/4\)\\
+\(2,1\)&\((2,1),(-2,1),(0,-1)^{[2]}\)&\(\max\{d/2,(2h+d)/4\}\)\\
+\(5,2\)&\((5,2),(-1,0)^{[4]},(1,-2)^{[2]},(-3,2)\)&\(d/2+h/4\)\\
+\(9,6\)&\((9,6),(1,-2)^{[9]},(-3,2)^{[6]}\)&\((36d-18h)/32\)\\
+\bottomrule\end{tabularx}\end{center}
+Two rectangles have union of size at least six. On six sites a six-set contains no rectangle, and two contained rectangles force a full \(2\times3\) or \(3\times2\) strip. On seven sites the omitted pair is aligned (a strip remains) or unaligned (the case on page 6). A single omitted cell imposes one independent condition on the four-bit message. The resulting eight-element group has two six-sets, which are independent. Each choice of their two signs occurs twice. The total sum on the seven nonzero elements is \(7\) for the trivial character and \(-1\) otherwise. Subtracting the six-set contributions gives the fifth row. The groups of order two and four give the first four rows by the same counting rule. The last row is the full spectrum from page 4.
+
+\mini{At nine sites choose a different pair, on the straight segment between the extreme vertices. The next page gives the distance and completes the matching bounds.}
+
+\npage{08}{ATTAINMENT}{Matching the estimates}
+Let \(D_k=\max_{|S|\le k}D_S\). For \(k\le8\) take (5). For \(k=9\), keep the same starting point and use \(h=2d/3\), which stays on the straight segment from \((1/9,-1/3)\) to \((1,1)\). Substitution in (6) gives
+\[
+\begin{array}{c|l}
+ k&D_k\\ \hline
+0\text{--}3 &0\\
+4,5& h/2\\
+6& d/2\\
+7& \max(d/2,5d/4-8/9)\\
+8& \max(d/2,d-4/9)\\
+9& 3d/4 .
+\end{array}
+\]
+On the last row the trace distance of the whole state dominates each marginal by contractivity. At order seven, \(3h/4\le d/2\). At order eight the extra term \(h/4\) in (6) gives the stated maximum.
+
+When \(D_k\le2\eps\), the marginals of the midpoint of the two global density matrices form a common admissible report. Every rule has error at least \(d/2\) on one of the two inputs. Choose the largest such \(d\le4/3\) in each row. For instance at order seven the three bounds on \(d/2\) are \(2/3\), \(2\eps\) and \(16/45+4\eps/5\). Solving the remaining linear inequalities gives exactly the other rows on page 2. The estimators on page 6 attain these lower bounds. This proves the unrestricted and code-supported cases. \done
+
+\sub{The same bounds without entanglement}
+\textbf{Theorem 4.} In Theorem 2 every pair \(p,q\) has a second realization by fully separable states diagonal in a common product basis. All reported distances are still attained simultaneously. The two realizations can have different local matrices.
+
+\textbf{Proof.} Dephase \(\rho_p,\rho_q\) independently on each site in the Pauli \(X\) basis. Denote this channel by \(\mathcal D\). Each output is a probability mixture of product eigenstates. The channel fixes every \(X_b\) in the Heisenberg picture, so all target expectations and joint sign laws survive. On any region \(S\), partial trace commutes with this local dephasing. Measuring the contained products gives the lower bound below and contractivity gives the upper bound,
+\[
+ \TV(r_{S*}p,r_{S*}q)
+ \le D\big((\mathcal D\rho_p)_S,(\mathcal D\rho_q)_S\big)
+ \le D\big((\rho_p)_S,(\rho_q)_S\big).
+\]
+The extremes coincide by Theorem 2. The midpoint is itself fully separable and supplies consistent reports. This proves the assertion at every noise level. \done
+
+\note{\textbf{What the result isolates.} For this class of targets the hardest prediction problems already occur in probability distributions of classical signs. Entanglement is unnecessary. The loss comes from discarding joint outcomes across regions.}
+
+\npage{09}{CONSTRUCTION}{Two lotteries on nine signs}
+For \(s\in\{\pm1\}^9\), set \(s_b=\prod_{i\in b}s_i\), \(r(s)=\sum_{b\in\cA}s_b\) and \(v(s)=\sum_{b\in\cB}s_b\). Draw a string and prepare the product of its nine \(X\)-eigenstates. The law obtained by dephasing (3) is
+\[
+ P_{a,t}(s)=2^{-9}\big(1+a\,r(s)+t\,v(s)\big).
+ \tag{7}
+\]
+Indeed \(\langle s_X|x\rangle=2^{-9/2}s_x\). Each difference of codewords occurs sixteen times in the sum for \(\langle s_X|\rho_{a,t}|s_X\rangle\). Every character extends to \(2^{9-4}=32\) sign strings by extending a basis of the code. This multiplies the multiplicities on page 4 by 32.
+
+\sub{A recipe with 288 equally likely tickets per preparation}
+Take \(a=1/9\), \(t_-=-1/3\), \(t_+=5/9\). The last two columns give the probability of \emph{each} string of that type. A string with probability \(1/96\) gets three tickets.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}crcc@{}}
+\toprule
+\bd{Sums \((r,v)\)}&\bd{Strings}&\bd{\(P_-\) per string}&\bd{\(P_+\) per string}\\\midrule
+\((9,6)\)&32&0&\(1/96\)\\
+\((1,-2)\)&288&\(1/288\)&0\\
+\((-3,2)\)&192&0&\(1/288\)\\\bottomrule
+\end{tabular*}
+\end{center}
+The supports have sizes 288 and 224 and are disjoint. Reading all nine signs together distinguishes the preparations with certainty. The table also gives
+\( (T-(I+9A)/18)^2=(16/81)I \), a direct certificate of the upper bound.
+
+\sub{Exactly which records agree?}
+The law difference is \(2^{-9}(8/9)v(s)\). Summing out one missing sign kills a monomial containing it. Conversely a contained six-set has mean difference \(8/9\) by sign orthogonality. The diagonal reduced matrices thus agree exactly on regions containing no member of \(\cB\). There are 382 such regions through size five, including the empty set, 78 at size six and 18 at size seven. Two omitted sites block every complement precisely when they share a row or column. These 478 together still leave error \(4/9\) at zero noise.
+
+\textbf{Corollary 5.} For the 478 regions containing no target term the sharp error is
+\(\min\{4/9+2\eps/3,2/3\}\). Three reports suffice.
+
+\textbf{Proof.} Use the three strips formed by pairs of full rows, each containing three rectangles. In a strip two rectangle signs multiply to the third. The probability that all are positive, averaged over strips, is \(p=(1+3a)/4\). Substitute \((4\widehat p-1)/3\) for \(a\) in \(L\). The error in the estimated probability is at most \(\eps\). This costs at most \(2\eps/3\) beyond the bias. The constant rule remains available. For (5), every allowed region has distance at most \(3h/4\) by (6), attained on each strip. Imposing \(3h/4\le2\eps\) and maximizing \(d/2\) gives the claimed bound. \done
+
+\npage{10}{OPTIMAL REGIONS}{Which three reports suffice?}
+Consider any selection of the 478 regions containing no six-site target term. A strip means two complete rows or two complete columns. A strip is available when it lies in a reported region. The same convention applies to rectangles.
+
+\textbf{Theorem 6.} Among these selections the following conditions are necessary and sufficient to attain the error in Corollary 5. The statements hold for each state class of Theorem 1 separately, excluding the joint promise.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}p{36mm}Y@{}}\toprule
+\bd{Per-region error}&\bd{What must be available}\\\midrule
+\(\eps=0\)&Every rectangle.\\
+\(0<\eps<1/3\)&All three row strips or all three column strips.\\
+\(\eps\ge1/3\)&No reports needed.\\\bottomrule
+\end{tabularx}
+\end{center}
+Below saturation three reports are necessary. At that minimum the only choices, up to extra sites, are the two parallel families.
+
+\textbf{Proof.} Sufficiency follows from \(L\), Corollary 5 and the constant rule. Every allowed region contains at most three rectangles. If two are present they share two corners, since otherwise their difference would be a contained six-set. Their union is a strip, giving a third rectangle. The nine rectangles are indexed by a row pair and a column pair. A strip covers one line in this \(3\times3\) index array. An absent row line and an absent column line leave their intersection uncovered. Hence covering by strips requires one full parallel family. Covering nine entries with just three reports also requires three disjoint lines.
+
+\sub{A strict loss certificate for every failing selection}
+For \(\eps<1/3\) suppose a needed rectangle \(u\) is missing, or, at positive noise, is in no available strip. Take (5) with \(h=8\eps/3\), \(d=8/9+4\eps/3\). Write the signed half-difference of the two sign laws as a density \(m=(hr+dv)/2\) relative to uniform measure. Put
+\[
+ m'=m+\lambda(s_u+v/18),\qquad
+ \lambda=\begin{cases}1/2&\eps=0,\\
+ \min\{2\eps/3,(1-3\eps)/2\}&\eps>0.\end{cases}
+\]
+By the three rows on page 9, \(\operatorname{sign}m=(3v-1-r)/8\) and
+\(|m|\ge 8(1-3\eps)/9\). The perturbation is at most \(4\lambda/3\), so signs persist. Sign orthogonality gives
+\(\mathbb E[(\operatorname{sign}m)(s_u+v/18)]=-1/8+18/144=0\).
+Thus \(m'\) has mean zero and \(\mathbb E|m'|=\mathbb E|m|=1\) by disjointness. Twice its positive and negative parts give probability densities.
+
+Every reported region loses \(v\). If it sees \(u\), that is its sole rectangle and the new distance is \(h/2+\lambda\le2\eps\). Other distances are unchanged. Yet
+\(\mathbb E[m'v/6]=d/2+\lambda/18\), a strict increase in the lower bound. These are product-basis mixtures. For code support, take their character laws and apply Theorem 2, which can only decrease the distances. \done
+
+
+\npage{11}{STATE RESTRICTIONS}{When both promises hold}
+A state supported on a code \(C\) has its range in the span of the computational words \(|x\rangle\), \(x\in C\). A fully separable state is a convex mixture of products of one-site pure states. Theorem 4 lets us insist on either property separately. Their intersection is more restrictive.
+
+\textbf{Proposition 7.} Put \(I_C=\{i:e_i\in C\}\), where \(e_i\) is the single-bit word at \(i\). Under both promises, keep only terms \(g_b X_b\) with \(\supp b\subseteq I_C\) and replace each reported region \(S\) by \(S\cap I_C\). The sharp error is exactly (1) on the full binary cube of these remaining sites.
+
+\textbf{Proof.} Every positive-weight pure component of a supported mixture is supported too. Its squared norm outside the code contributes a nonnegative summand to a zero sum. A product vector's computational support is a Cartesian box. If both bits occur at site \(i\), two words of that box differ only there. Their binary sum is \(e_i\in C\). Thus outside \(I_C\) each component has fixed computational bits. Any flip meeting those sites has zero expectation in that component and hence in the mixture.
+
+The observer can trace those sites out of each report without increasing its error. Conversely any distribution of product \(X\)-eigenstates on \(I_C\) can be extended with \(|0\rangle\) everywhere else. Every computational word in the resulting support belongs to \(C\) by linearity. This extension preserves every regional distance. Apply Theorem 4 on the remaining cube to obtain the matching lower bound. \done
+
+\note{\textbf{Nine sites.} The minimum nonzero weight is four. There are no free sites. A separable state supported on the code is a mixture of computational words, so \(t=0\) even without a report. This completes Theorem 1.}
+
+\sub{From predicting a correlation to choosing the reports}
+NIGHTFALL's \emph{Observation, Optimization and Certification} suggests a second question. Once we know the sharp prediction error, how much must we spend to attain it?
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}p{30mm}Y@{}}\toprule
+\bd{Observation}&Which inputs can still produce the same report?\\
+\bd{Optimization}&Which collection of reports is cheapest at the required error?\\
+\bd{Certification}&Which estimator attains that error, and which pairs rule out cheaper collections?\\\bottomrule
+\end{tabularx}
+\end{center}
+\note{\textbf{The distinction that matters.} Three strips preserve the best guarantee for \(t\). A reader given only those strips generally cannot reconstruct the other 475 matrices. The price comparison is specific to the question asked.}
+
+\vfill\mini{Theorem 8 starts on page 12. The worked example begins on page 15.}
+
+\npage{12}{REPORT SELECTION}{The price of an accuracy guarantee}
+Let \(I\) be a finite menu. Each possible input \(x\) has a real target \(g(x)\) and ideal reports \(A_i(x)\) in finite-dimensional real normed spaces \(Y_i\). Assume that the joint image
+\[
+ K=\{(g(x),(A_i(x))_{i\in I}):x\text{ possible}\}
+\]
+is nonempty, compact and convex. Identify inputs with these vectors and write \(g,A_i\) for coordinate projections. This covers continuous affine data on compact convex state spaces. Choose \(U\subseteq I\) before seeing the input. Each received \(y_i\) obeys \(\|y_i-A_i x\|_i\le e_i\) with fixed \(e_i\ge0\). Allow all such tuples, or a restriction admitting the common midpoint whenever two inputs are within \(2e_i\) on every chosen coordinate.
+
+Write \(R(U)\) for the least worst-case absolute error among all rules on those reports. Let \(c:2^I\to[0,\infty)\) be any inclusion-monotone cost with \(c(\varnothing)=0\). For linear scores \(f_i\in Y_i^*\) define
+\[
+ \begin{split}
+ B(f)&=\tfrac12\osc_K\!\left(g-\sum_i f_i A_i\right)
+                +\sum_i e_i\|f_i\|_{i,*},\\
+ S(f)&=\{i:f_i\ne0\},\qquad
+ \osc_K u=\max_K u-\min_K u .
+ \end{split}\tag{8}
+\]
+A constant contribution on \(K\) may always be dropped and absorbed into an intercept. For any pair let
+\(E(x,x')=\{i:\|A_i x-A_i x'\|_i>2e_i\}\).
+
+\sub{Theorem 8 \enspace / \enspace Minimum report cost}
+For any \(b\ge0\), the following descriptions of the cost agree. The minimum over an empty family is \(+\infty\).
+\[
+\begin{aligned}
+ \min_{U:\,R(U)\le b} c(U)
+ &=\min_{f:\,B(f)\le b} c(S(f))\\
+ &=\min\left\{c(U):U\cap E(x,x')\ne\varnothing
+                   \ \text{whenever } |g(x)-g(x')|>2b\right\}.
+\end{aligned}\tag{9}
+\]
+In fact a menu works precisely when it contains the support of a qualifying score, equivalently when it separates every pair above the threshold.
+
+\note{\textbf{The full-accuracy case.} For \(b=R(I)\) and unit prices, the fewest reports retaining the full guarantee equal the fewest active report blocks in \emph{any optimal certificate},
+\[
+ \min_{R(U)=R(I)}|U|=\min_{f\in\arg\min B}|S(f)|.
+\]
+One must optimize over the entire set of optimal scores.}
+
+The same formula prices a permitted loss of accuracy. Put \(b=R(I)+\delta\) with \(\delta\ge0\). It is then legitimate to use a cheaper score whose error exceeds the global minimum by at most \(\delta\). This is a static design problem. It assigns no price to computing a certificate or to adapting the next measurement to earlier answers.
+
+\npage{13}{PROOF OF THEOREM 8}{Where the certificate comes from}
+\textbf{1. Pairs.} For any received tuple take the midpoint of the extreme feasible target values, using infimum and supremum if necessary. Two inputs can share a tuple exactly when their ideals differ by at most \(2e_i\) on \(U\). The triangle inequality proves necessity and the common midpoint proves sufficiency. Thus
+\[
+ R(U)=\tfrac12\max_{x,x'\in K:\,U\cap E(x,x')=\varnothing}
+             |g(x)-g(x')|. \tag{10}
+\]
+This proves the pair criterion, even without convexity. Strict inequalities in (9) and in the definition of \(E\) retain pairs on the correct side of the tolerance.
+
+\textbf{2. Scores.} Put \(V=\operatorname{span}(K-K)\) and \(D=(K-K)/2\). This symmetric compact convex body is the unit ball of a norm on \(V\), including the trivial case \(V=0\). For linear \(u\), \(\|u\|_{D,*}=\osc_K(u)/2\) by subtraction. The estimator \(\sum_{i\in U}f_i(y_i)\) plus the midrange on \(K\) of \(g-\sum f_iA_i\) has error at most \(B(f)\). We show equality is achievable.
+
+Separate the exact indices \(Z=\{i\in U:e_i=0\}\) and \(P=U\setminus Z\). On \(N=V\cap\bigcap_{i\in Z}\ker A_i\), embed \(z\) by
+\[
+ z\longmapsto (z,(A_i z)_{i\in P}),\quad
+ \|(v,(w_i))\|=\max\{\|v\|_D,\ \max_{i\in P}\|w_i\|_i/e_i\}.
+\]
+Omit the second maximum if \(P\) is empty. On this graph the functional returning \(g(z)\) has norm \(R(U)\) by (10). Extend it without increasing its norm by Hahn--Banach. Write the extension as \(u(v)+\sum_{i\in P}f_i(w_i)\). Independent choices in the product unit ball give
+\[
+ \|u\|_{D,*}+\sum_{i\in P} e_i\|f_i\|_{i,*}=R(U).
+\]
+On \(V\) the residual \(g-u-\sum_{i\in P}f_iA_i\) vanishes on \(N\). It therefore factors through the joint exact map \((A_i)_{i\in Z}\). Extend the induced linear form on its image to the product to obtain the remaining scores. Equation (8) now has value \(R(U)\).
+
+\textbf{3. Selection.} Extend a qualifying score on \(U\) by zeros to \(I\). Conversely a full score supported in \(U\) gives the stated estimator using only \(U\). Therefore
+\(R(U)=\min_{S(f)\subseteq U} B(f)\). Monotonicity of cost gives (9), including nonadditive prices. All feasible minima are attained since only finitely many supports occur. \done
+
+\sub{Quantum reports without a commutativity assumption}
+For all finite-dimensional density matrices take \(g(\rho)=\tr(G\rho)\) and channel outputs \(\Phi_i(\rho)\) with trace-distance errors. Center each report by a fixed trace-one matrix. On trace-zero differences with norm \(\|\cdot\|_1/2\) the dual norm of a Hermitian score \(F\) is its spectral width \(w(F)\). Subtract the spectral midpoint for the upper bound and use the difference of extreme eigenstates for equality. Thus (8) becomes
+\[
+ B=\tfrac12 w\Big(G-\sum_i\Phi_i^*(F_i)\Big)+\sum_i e_i w(F_i).
+\]
+Scalar multiples of the identity are inactive. No common eigenbasis is required.
+
+\npage{14}{CONSEQUENCES}{What can be discarded?}
+\textbf{Corollary 9 (rank bound).} Write
+\[
+ r=\dim\operatorname{span}\{\,f_i A_i|_V:i\in I,\ f_i\in Y_i^*\,\}.
+\]
+Every feasible threshold has a cheapest design of at most \(r\) reports. In fact one can delete blocks from any certificate and rescale those left until their nonzero contributions on \(V\) are independent, without worsening the bound.
+
+\textbf{Proof.} Discard contributions zero on \(V\). Given a nonzero dependence \(\sum_i a_i f_iA_i|_V=0\) on the remaining blocks, replace \(f_i\) by \((1+t a_i)f_i\). Until the first coefficient reaches zero, the oscillation stays fixed and the penalty changes linearly with slope \(\sum_i a_i e_i\|f_i\|_{i,*}\). Choose a direction with nonpositive change and a finite first zero. With both signs of \(a_i\) either direction reaches a zero. With just one sign move toward smaller factors. Delete the vanished blocks and repeat. Monotonicity preserves minimal cost if the starting certificate was cheapest. \done
+
+This bound can be sharp. On \([-1,1]^r\) take exact coordinate reports and the target \(\sum_j x_j\). Omitting any coordinate leaves error at least one. There is no universal bound of three reports.
+
+\sub{A report can have one of three roles}
+Fix a feasible threshold. Among the cheapest menus retain those minimal under inclusion, so free additions cannot change the interpretation. Each report is \emph{required} in all of them, \emph{optional} in some but not all, or \emph{unused} in every such design. These roles are relative to the target, prices and tolerance. By (9) they can be read from the inclusion-minimal cheapest qualifying supports.
+
+\textbf{Control.} With two identical exact reports of a variable \(x\in[-1,1]\) and target \(x\), both reports are optional. Both can appear in a single optimal score of weights \(1/2,1/2\). Each can be deleted alone, but deleting both destroys exactness.
+
+\sub{Why the convexity hypothesis matters}
+Take three possible joint vectors \((g,A)=(1,-1),(0,0),(1,1)\) with an exact scalar report. The nonlinear rule \(A^2\) has zero loss. Every affine rule has error at least \(1/2\), since its value at zero is the average of its endpoint predictions. The pair criterion still works. The affine support assertion would fail for this nonconvex model.
+
+\sub{A noncommuting control}
+For one qubit let \(x,z\) be Pauli \(X,Z\) means and predict \((x+z)/\sqrt2\). Supply separate scalar reports of the two means, each with absolute error at most \(\eta\). On the Bloch disk, (10) maximizes \((x+z)/\sqrt2\) subject to \(|x|,|z|\le\eta\), giving \(\min(1,\sqrt2\eta)\). Keeping only \(x\) gives \((\eta+\sqrt{1-\eta^2})/\sqrt2\) for \(0\le\eta<1/\sqrt2\), by maximizing on the upper semicircle. Both reports are required there. This concerns expectations on the same state, with separate preparations allowed.
+
+\npage{15}{WORKED EXAMPLE}{NIGHTFALL optimizes its own design}
+Study 08 supplies a square code. The first part of this paper determines the price of a missing correlation on that square. Now use Theorem 8 to optimize which records to request. Fix the menu of 478 regions containing none of the six target terms. The cost is one per full marginal, with separate trace-distance tolerance \(\eps\).
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\bd{Contained rectangles}&\bd{Regions}&\bd{Distinct nonempty patterns}\\\midrule
+None &328&0\\
+One &126&9\\
+Three, forming a strip &24&6\\\midrule
+Total &478&15\\\bottomrule
+\end{tabular*}
+\end{center}
+A strip can be read from its six cells or by adding any one of three others. Each rectangle lies in \(1+5+10+6=22\) eligible regions. The final six arise by omitting two aligned cells from the cross of five outside the rectangle. Eight of the 22 contain one of its two strips, leaving fourteen single-rectangle regions. Thus \(9\cdot14=126\).
+
+\sub{A certificate using three reports}
+\begin{center}
+\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}ccc@{}}
+\gridmark{.58cm}{0/2,1/2,2/2,0/1,1/1,2/1}&
+\gridmark{.58cm}{0/2,1/2,2/2,0/0,1/0,2/0}&
+\gridmark{.58cm}{0/1,1/1,2/1,0/0,1/0,2/0}\\
+\mini{Rows A and B}&\mini{Rows A and C}&\mini{Rows B and C}
+\end{tabular*}
+\end{center}
+Use the probability \(p_j\) of three positive rectangle signs on strip \(j\). Equation (2) is the probability-law form of (8). A linear score on a simplex has dual norm equal to its oscillation on differences measured in total variation. The score
+\[
+ \widehat t=-\tfrac19+\tfrac29(\widehat p_1+\widehat p_2+\widehat p_3)
+\]
+has bias at most \(4/9\) and noise penalty \(3(2\eps/9)\). For each strip the event is a projector, so this bound holds for every reported density matrix. Corollary 5 gives the matching pair for the full menu. Below \(\eps=1/3\) this is therefore an optimal certificate with three active blocks. At or above that threshold the constant \(1/3\) is optimal.
+
+\vfill\mini{The next page proves the matching minimum count and distinguishes physical regions from the patterns they reveal.}
+
+\npage{16}{THE LOWER CERTIFICATE}{Why two reports always lose}
+Assume \(0\le\eps<1/3\) and set \(b=4/9+2\eps/3\). Index rectangles by row pair and column pair. For each rectangle \(u\), the perturbation in Theorem 6 gives a pair of sign states with half-gap \(b+\lambda/18>b\). Its separating set \(E_u\) in the 478-region menu is exactly
+\[
+ \begin{cases}
+ \{\text{regions containing }u\},&\eps=0,\\
+ \{\text{regions containing a strip through }u\},&0<\eps<1/3 .
+ \end{cases}
+\]
+Indeed, regions missing \(u\) keep their previous distance at most \(2\eps\). For a lone \(u\) the distance becomes \(h/2+\lambda\). At positive noise, for a strip through \(u\) it becomes \(3h/4+\lambda/2\). Its three sign coefficients are \(h/2+\lambda,h/2,h/2\), with \(\lambda\le h/2\) at positive noise. At zero noise either kind of observation containing \(u\) detects a change.
+
+\begin{center}
+\begin{tikzpicture}[x=1.02cm,y=.77cm,font=\sffamily\small]
+\foreach \j/\t in {0/12,1/13,2/23}{\node[slate] at (\j,1){\t};}
+\foreach \i/\t in {0/AB,1/AC,2/BC}{\node[slate] at (-.85,-\i){\t};}
+\foreach \i in {0,1,2} \foreach \j in {0,1,2}{
+ \ifnum\i=\j\fill[teal,rounded corners=2pt] (\j-.43,-\i-.43) rectangle (\j+.43,-\i+.43);
+ \node[white] at (\j,-\i){\(u_{\i}\)};
+ \else\fill[mist,rounded corners=2pt] (\j-.43,-\i-.43) rectangle (\j+.43,-\i+.43);\fi}
+\node[anchor=west,align=left,text width=8.4cm,slate] at (3.3,-.65){Rows label pairs of physical rows. Columns label pairs of physical columns. A strip covers a line of this array, so it can separate at most one of the three highlighted pairs of states.};
+\end{tikzpicture}
+\end{center}
+The three diagonal rectangles give disjoint separating sets. Equation (9) requires a hit on each, proving the lower bound of three. The nine sets together suffice by Theorem 6. The quantum lower witnesses are separable. Passing to their character states can only shrink the separating sets and proves the same lower bound under the code promise alone.
+
+\sub{Two shapes, 128 actual triples}
+A three-report optimum covers all nine rectangles with three disjoint lines. These must all be rows or all be columns. Each line has four different reporting regions. Thus there are \(2\cdot4^3=128\) optimal triples. Among the 478 individual reports, zero are required, 24 optional and 454 unused at unit cost. At saturation the unique cheapest menu is empty.
+
+\note{\textbf{What has been saved.} The number of supplied matrices falls from 478 to three for this prediction. The result does not bound the experimental shots needed to prepare or estimate them.}
+
+\npage{17}{PRICES AND SCOPE}{When nine reports cost less than three}
+\textbf{Proposition 10 (unequal prices).} Suppose prices are additive and positive. Write \(a_i,b_j\) for the cheapest available regions carrying row strip \(i\) or column strip \(j\), and \(w_{ij}\) for the cheapest region carrying just rectangle \(ij\). Let \(L,M\) be the chosen sets of row and column indices. The minimum cost preserving the full 478-region guarantee is
+\[
+ \begin{cases}
+ \displaystyle\min_{L,M}\left(\sum_{i\in L}a_i+\sum_{j\in M}b_j+
+          \sum_{i\notin L,\,j\notin M}w_{ij}\right),&\eps=0,\\[3pt]
+ \displaystyle\min\left(\sum_i a_i,\sum_j b_j\right),&0<\eps<1/3,\\
+ 0,&\eps\ge1/3.
+ \end{cases}\tag{11}
+\]
+\textbf{Proof.} The nine separation requirements on page 16 suffice. At zero error buy the cheapest single report for each intersection left uncovered by strips. Equivalently take a directed minimum cut with arcs from the source to row \(i\), from row \(i\) to column \(j\), and from column \(j\) to the sink of capacities \(a_i,w_{ij},b_j\). The rows on the sink side and columns on the source side are \(L,M\). Positive noise below saturation requires a full parallel family. \done
+
+\note{With single rectangles priced at one and strips at four, the optimum costs nine at zero noise, twelve at any positive noise below saturation, and zero thereafter. The target accuracy changes continuously while its minimum acquisition cost jumps.}
+
+\sub{Two objectives can select different experiments}
+If all reports cost one unit, the cheapest design also uses the fewest reports. The same conclusion fails when the observer has different prices for four-site and six-site measurements. With the illustrative prices above, the zero-noise design spends nine units on nine single reports. The first positive error forces at least one complete family of three strips. That costs twelve units. This discontinuity concerns the price of \emph{retaining the best available accuracy} as the noise changes.
+
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrl@{}}\toprule
+\bd{Tolerance}&\bd{Fewest reports}&\bd{Least cost}&\bd{Cheapest pattern}\\\midrule
+\(0\)&3&9&Nine singles\\
+\(1/6\)&3&12&Three strips\\
+\(1/3\)&0&0&Empty\\\bottomrule
+\end{tabular*}
+\end{center}
+
+\vfill\mini{Next we keep the acquisition rule fixed but allow some of the acquired matrices to be lost or corrupted.}
+
+\npage{18}{RELIABILITY}{Which observations must survive?}
+Keep a fixed menu \(U\) and the per-report norm bounds. Allow at most \(s\) announced erasures and at most \(t\) unannounced arbitrary replacements among surviving blocks. Each block is read once. Clean blocks may independently take any value in their error balls. For physical matrix reports, intersect each ball with its convex space of valid reports. Impose no global consistency condition on the received tuple.
+
+\sub{Theorem 11 \enspace / \enspace Robust selection}
+Set \(q=1+s+2t\). A scalar target can be estimated with worst-case error at most \(b\) in this model if and only if
+\[
+ |U\cap E(x,x')|\ge q\quad\text{whenever}\quad |g(x)-g(x')|>2b .
+ \tag{12}
+\]
+Equivalently, after \emph{every} deletion of at most \(q-1\) reports, the remainder suffices at error \(b\) in the original clean model. Under the convex hypotheses of Theorem 8, each such remainder must contain the support of a score with \(B(f)\le b\). Different remainders may use different scores.
+
+\textbf{Proof.} If a pair can yield the same received tuple, at most \(s\) of its separating reports were erased. Every surviving separator must be corrupted on at least one side, consuming at most \(2t\) more. Conversely, given at most \(s+2t\) separators, erase as many of them as necessary up to \(s\), then split the remaining separators into two sets of size at most \(t\). On the first set use the ideal readings of the first input and on the other use the second input's readings. On all nonseparators use the common midpoint. Both inputs can produce this tuple. Taking the midpoint of the extreme compatible targets as in (10) proves (12).
+
+A separating set fails (12) precisely when a permitted deletion can remove all its hits. Apply (9) to each surviving menu. The proof never asks the observer to locate the corrupted reports. \done
+
+\sub{Several targets or a calibrated observer}
+For a finite vector target with maximum-coordinate loss, apply (12) to every coordinate. Coordinatewise midpoints yield a valid vector estimate in the ambient output space. If a calibration parameter is revealed to the decoder after the menu is fixed, the condition must hold for every parameter, using pairs \emph{within} each calibration. The scores may depend on the parameter and coordinate. The menu must work for all of them.
+
+\note{In the absence of erasures and corruptions the minimum cost for simultaneous targets is the least price of a union of qualifying supports, one per coordinate and calibration. This follows by taking their union in (9).}
+
+\npage{19}{RELIABILITY ON THE SQUARE}{How far can redundancy take us?}
+Use distinct regions among the 478. We ask for the fewest reports that still attain the \emph{clean} full-menu error \(b=\min(4/9+2\eps/3,2/3)\), even after the losses on page 18. Infinite cost means that the clean guarantee can no longer be retained.
+
+\textbf{Corollary 12.} With \(q=1+s+2t\) the minimum number is
+\[
+ N_\eps(q)=
+ \begin{cases}
+ 0& \eps\ge1/3,\\
+ 3q&0\le\eps<1/3,\quad 1\le q\le8,\\
+ 9q-48&\eps=0,\quad 9\le q\le22,\\
+ +\infty&\text{otherwise}.
+ \end{cases}\tag{13}
+\]
+\textbf{Proof.} Every surviving clean design must meet the nine requirements on page 16. By Theorem 11 each requirement must therefore be covered \(q\) times, and that suffices. A strip report covers three requirements and a single-rectangle report covers at most one. Thus at least \(3q\) reports are necessary.
+
+Each of the six strips has four distinct reporting regions. Use these to make four disjoint copies of the row family and four of the column family, where disjointness refers to the lists of reports. Any \(q\le8\) of the eight families attain the bound. With positive noise below saturation, each requirement has just eight usable regions. A ninth cover is impossible.
+
+At zero noise, fourteen additional regions serve each single rectangle. If \(n\) reports include \(m\) strip reports, they supply at most \(n+2m\le n+48\) hits. For \(q>8\) one needs \(n\ge9q-48\). Take all 24 strip reports and \(q-8\) singles for each rectangle. This attains equality through \(q=22\), the total number of regions containing a given rectangle. At saturation return the constant. \done
+
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+\bd{Failure allowance}&\bd{\(q\)}&\bd{Exact}&\bd{\(0<\eps<1/3\)}\\\midrule
+No failures &1&3&3\\
+One announced loss &2&6&6\\
+One arbitrary replacement &3&9&9\\
+Eight announced losses &9&33&Infeasible\\
+Twenty-one announced losses &22&150&Infeasible\\\bottomrule
+\end{tabular*}
+\end{center}
+\mini{The last line uses every informative region. The other 328 reports cannot separate the nine witness pairs. This count would change if repetitions were independently purchasable.}
+
+\npage{20}{CONTEXT AND CHECKS}{What the comparison establishes}
+\sub{Three related lines of work}
+The square comes from the tensor code of [1]. Bounded-error optimal recovery [2] and symmetric marginal compatibility [3] address related estimation questions. The proof uses a general compact convex joint image and permits exact as well as imperfect reports. Quoting one interval for a particular record would not suffice to establish the global optimum.
+
+Classical indistinguishability [4,5] and stabilizer access structures [6] supply important precedents. Here both a code-supported construction and a separable construction attain the relevant local distances. Only one of these properties is imposed at a time in the positive-error examples.
+
+Test cover [7] separates pairs. Geng, Xie and Modarresi [8, Thm.~5] relate the support of sparse optimal multipliers to essential scenarios under a nondegeneracy hypothesis. Theorem 8 links the same design question to the support of an implementable estimator and to the pairs separated at a specified loss. It allows duplicate reports, nonunique optima and monotone prices. The deletion argument in Theorem 11 uses the familiar error-and-erasure distance principle. Study 10 [9, Thm.~6.2] uses this principle for the material clock inverse problem. The collected guide explains the correspondence.
+
+\sub{Verification scope}
+The archive includes a rational reconstruction of the nine-site error curve, sign histograms on every region, layout and price enumeration, independent primal and dual calculations on small convex models, and a check of the loss thresholds. The two Lean files prove selected algebraic, support and selection lemmas. Fixed-menu duality is an input to the formal selection argument. Its analytic proof, the physical interpretation and the general results of this note remain subject to independent review.
+\halfline
+
+{\fontsize{9.4}{11.5}\selectfont\raggedright
+[1] D. J. Wright, \emph{Geometry Before Coherence}, v4.1, Thms. 1 and 9 (2026).\\
+{}[2] M. Ettehad and S. Foucart, \href{https://arxiv.org/abs/2004.00192}{\emph{Instances of Computational Optimal Recovery: Dealing with Observation Errors}} (2020).\\
+{}[3] A. Aloy, M. Fadel and J. Tura, \href{https://arxiv.org/abs/2001.04440}{\emph{The quantum marginal problem for symmetric states}} (2020).\\
+{}[4] A. Bogdanov, Y. Ishai, E. Viola and C. Williamson, \href{https://eccc.weizmann.ac.il/report/2015/182/revision/1/download/}{\emph{Bounded Indistinguishability and the Complexity of Recovering Secrets}}, Thm. 1.1 (2016).\\
+{}[5] X. Huang and E. Viola, \href{https://www.khoury.northeastern.edu/home/viola/papers/Huang-Viola-degree-weight.pdf}{\emph{Approximate Degree-Weight and Indistinguishability}}, Def. 1.11 (2020).\\
+{}[6] R. Matsumoto, \href{https://www.lebesgue.fr/sites/default/files/proceedings_WCC/WCC_2019_paper_2.pdf}{\emph{Classical access structures of ramp secret sharing based on quantum stabilizer codes}}, WCC (2019), Prop. 9 and Remark 11.\\
+{}[7] K. M. J. de Bontridder et al., \href{https://pure.tue.nl/ws/files/2021610/559540.pdf}{\emph{Approximation algorithms for the test cover problem}}, SPOR 2002--10.\\
+{}[8] X. Geng, L. Xie and M. S. Modarresi, \href{https://arxiv.org/abs/1910.07672}{\emph{Computing Essential Sets for Convex and Non-convex Scenario Problems}}, arXiv:1910.07672, Thm. 5.\\
+{}[9] D. J. Wright, \emph{Conditional Realism}, v18 (2026), Thms. 6.1 and 6.2.\par}
+\vfill\mini{NIGHTFALL research draft. AI assisted the derivation, writing and verification code.}
+\end{document}

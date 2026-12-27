@@ -1,0 +1,80 @@
+\npage{10}{ACQUISITION}{Which extended observations compile?}
+A processor cannot manufacture access to its source. Here is a necessary and sufficient condition on a target that can be checked without a gate search.
+
+\sub{Theorem 8 \quad Finite access to a countable register}
+Use the incomplete tensor product of countably many qubits with reference state \(\ket0\) at each site, equivalently the Hilbert space with basis the finite-excitation bit strings. Work with normal input states. Each bounded finite program may touch an arbitrary finite set of sites and finitely many scratch wires. The output is a finite classical label and a finite quantum register. For a channel \(\Phi\), the following are equivalent at uniform accuracy over all input states and references.
+
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item For each positive tolerance a finite program of Theorem 6 attains it.
+\item Every pulled-back output matrix unit \(\Phi^*(E_{ij})\) is an operator-norm limit of operators supported on finite sets of sites.
+\item \(d(\Phi,\Phi\Pi_k)\to0\), where \(\Pi_k\) keeps the first \(k\) qubits and replaces the tail by zeros. Here \(d\) uses all states.
+\end{enumerate}
+
+\textbf{Proof.} A bounded finite-branching program touches a finite union of supports. Its pullbacks are local. Convergence in \(d\) gives norm convergence of Hermitian pullbacks by testing on all vector states, then of matrix units by splitting real and imaginary parts. For the second implication \(\Pi_k^*\) is contractive and eventually fixes any finite-support operator. It therefore converges to the identity on the stated norm closure.
+
+To see why references pose no gap, expand any norm-one output--reference test as \(\sum E_{ij}\otimes T_{ij}\), with \(\|T_{ij}\|\le1\). If the largest pullback difference is \(\delta\) and the output dimension is \(D\), the test error is at most \(D^2\delta\). This gives the third condition. Finally \(\Phi\Pi_k\) factors through a finite register. Compile that finite channel by Theorem 6. The tail replacement is just a definition of the finite target. It requires no operations on infinitely many wires. \done
+
+\sub{A two-sided error estimate for restricted input sets}
+When \(\Pi_k K\subset K\), let \(e_k\) be the optimal \(d_K\) error using only the first \(k\) sites. Any candidate \(\Psi\) factors through that prefix and satisfies \(\Psi\Pi_k=\Psi\). Thus
+\[
+                \tfrac12 d_K(\Phi,\Phi\Pi_k)\le e_k
+                    \le d_K(\Phi,\Phi\Pi_k).
+\]
+The first bound is the triangle inequality at the actual and tail-replaced inputs. The second compiles the finite factor to arbitrarily small additional error.
+
+\footnotehint{An open test of a remote lab may require a different access map. On a single-excitation promise, a scan for the occupied site halts almost surely. Its parity output has error at least \(1/2\) for any bounded finite-site substitute, by putting the excitation on unseen sites of opposite parity.}
+
+\npage{11}{PHYSICAL MECHANISMS}{Local dynamics and finite energy}
+\sub{A finite propagation estimate}
+Consider a finite-site detector after evolution for time \(t\) on a graph of qubits. Let the time-independent Hamiltonian have terms on vertices or edges, each of norm at most \(J\), with at most \(r\) terms incident on each site. Use units \(\hbar=1\). For a norm-one detector observable on \(s\ge1\) sites and an arbitrary reference, expand the finite-volume Heisenberg evolution in nested commutators.
+
+The next term must meet the support already reached, and it adds at most one site. Commuting once costs at most \(2J\) in norm. At order \(\ell\) the total is bounded by
+\[
+          \frac{|t|^\ell}{\ell!}(2Jr)^\ell s(s+1)\cdots(s+\ell-1)
+          =\binom{s+\ell-1}{\ell}(2Jr|t|)^\ell .
+\]
+Truncating the graph to radius \(L\) around the support leaves all orders through \(L\) unchanged. For \(2Jr|t|<1\), the norm difference is bounded by twice the tail of this convergent series. The estimate is uniform in the enclosing volume. For longer finite times, divide time into finitely many short pieces. Work backwards from the detector, choosing each next finite radius for the current finite support. Norm preservation adds the errors. This proves the locality required by Theorem 8 for these detectors whenever the dynamics represents the stated evolution, including its local-observable limit. See [5] for general locality results.
+
+\sub{A separate reason that all finite-output tests can work}
+Label the number basis by \(n=0,1,\ldots\), with energy \(n\) and coherent access to the first \(k\) low binary digits. The binary encoding is a physical assumption. Given \(\operatorname{Tr}(\rho\,\hat n)\le E\), the weight above the cutoff \(2^k-1\) is at most \(p=\min(1,E/2^k)\). A purified input and its normalized low projection differ by at most \(\sqrt p\) in half trace norm. The low projection is fixed by \(\Pi_k\). Contractivity and the triangle inequality give, for every channel,
+\[
+                       d_K(\Phi,\Phi\Pi_k)\le 2\sqrt p .
+\]
+The bound is trivial at \(p=1\). Its square-root scaling cannot be improved uniformly across tests. Take \(u=\min(p,1/2)\) and the two states \(\sqrt{1-u}\ket0\pm\sqrt u\ket{2^k}\). Their accessible prefixes agree. Projection onto \((\ket0+\ket{2^k})/\sqrt2\) separates their probabilities by \(2\sqrt{u(1-u)}\). One error must be at least \(\sqrt{u(1-u)}\).
+
+\note{\textbf{A boundary case.} Without an energy or locality promise the vacuum test already fails. The states \(\ket0\) and \(\ket{2^k}\) defeat every fixed prefix. The experiment can still approximate many individual local targets.}
+
+\footnotehint{A fixed energy bound with finite-dimensional low-energy spectral projections and an accessible spectral encoding supplies similar finite cutoffs. The existence of a binary basis in an abstract separable Hilbert space alone supplies no laboratory coupling to it.}
+
+\npage{12}{UNIFORM LIMITS}{When every finite-output target fits}
+\sub{Theorem 9 \quad Compactness is the dividing line}
+On the countable register of Theorem 8, let \(K\) be any nonempty set of admissible input states. The following are equivalent.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item The closure of \(K\) is compact in trace norm.
+\item For every \(\epsilon>0\), some finite prefix suffices to approximate \emph{every} ideal finite-output instrument to error \(\epsilon\) on \(K\). The subsequent circuit may depend on the target.
+\item A countable family of tests is dense among all ideal binary effects for the distance \(\sup_{\rho\in K}|\tr(\rho(E-F))|\).
+\end{enumerate}
+
+\textbf{Compactness gives one cutoff.} Let \(P_k\) project onto the first \(2^k\) number states. The continuous tail weights \(\tr((I-P_k)\rho)\) decrease to zero on the compact closure, hence uniformly by a finite subcover. The projected purification argument on page 11 bounds all errors by twice the square root of the largest tail weight, with any reference. Choose the cutoff first and spend the remaining error on the finite circuit. Every finite word or tree over the single fixed instrument has a finite encoding, which proves the third assertion.
+
+\textbf{Escaping probability makes a separated family.} Conversely, uniform decay of the tail weights would imply total boundedness. The normalized low projections would lie in a compact finite-dimensional state space and uniformly approximate the original states. Trace class is complete. If the first assertion fails, choose \(\eta>0\) so that beyond every finite cutoff some state has tail mass greater than \(\eta\).
+
+Build successive finite disjoint intervals \(I_j\) of basis indices and states \(\rho_j\in K\). Start beyond the preceding interval. Take a state with more than \(\eta\) mass in the remaining tail. End the new interval far enough out that the mass beyond it is less than \(\eta/4\). Then \(I_j\) has mass greater than \(3\eta/4\) in \(\rho_j\).
+
+For each subset of the positive integers form the diagonal projection onto the union of its selected intervals. If two subsets first differ at \(j\), their earlier contributions cancel on \(\rho_j\), and later intervals can offset less than \(\eta/4\). Their test distance exceeds \(\eta/2\). This uncountable separated family rules out a countable dense set. \done
+
+\note{\textbf{Scope of necessity.} The last construction ranges over all mathematical binary projections, including choices of subsets with no finite description. The theorem for individual physically specified targets is Theorem 8. Finite-time local detectors can satisfy that criterion on a noncompact state space.}
+\npage{13}{THE FLAGSHIP}{Finite readings and controlled limits}
+\sub{Theorem 10 \quad A criterion for classical observation}
+Let \(K\) be a compact Hausdorff preparation space. Suppose a specified set of jointly readable continuous real probes can be measured on the same record at any finite accuracy, with uniformly bounded error at the requested scale. A finite controller can store finite labels and apply a finite lookup table. A continuous scalar target \(f\) is uniformly approximable exactly when it agrees on pairs indistinguishable by every available probe.
+
+Necessity follows by running the same possible replies on an indistinguishable pair. The error model permits the exact probe values as replies before rounding. For sufficiency, fix \(\epsilon>0\). The compact set of pairs with \(|f(x)-f(y)|\ge\epsilon\) is covered by open sets where a particular probe differs by more than a particular positive margin. Select a finite subcover and the smallest margin \(\eta\). If there is no such pair a constant suffices. Measure the chosen probes to error below \(\eta/4\) and bin with widths below \(\eta/2\). Their ranges are bounded. Equal transcripts then exclude a target difference of \(\epsilon\). Select one representative per occupied cell and round its value with a further small error. Starting with a smaller tolerance absorbs rounding. \done
+
+On a compact family of smooth scalar fields on the three-torus, Fourier coefficients separate points. The criterion applies if a calibrated, addressable family of Fourier measurements with this access is available. It does not turn an arbitrary smearing into a free control setting. For individual linear readings and \(\|\phi\|_2\le B\), replacing \(f\) by a finite Fourier polynomial \(p\) costs at most \(B\|f-p\|_2\), plus the sum of coefficient magnitudes times their respective measurement errors.
+
+\sub{Continuous outcomes and adaptive controllers}
+A compact real pointer can be rounded to mesh \(\eta\). Every subsequent test with operator norm Lipschitz constant one in the pointer changes expectation by at most \(\eta\), even retaining the conditional quantum state and reference. Integrate the pointwise norm error against the positive state-valued outcome measure. This proves a controlled limit when the bin instruments themselves can be acquired. Total variation gives a different answer. A continuous uniform law and any finite grid law have distance one.
+
+A deterministic streaming rule on \(\X\) is causal with zero look-ahead exactly when common input prefixes force equally long common output prefixes, equivalently when it is 1-Lipschitz in the prefix metric. Through depth \(n\) its table is finite, and zero-padding after \(n\) gives uniform error at most \(3^{-n}\). The complete infinite rule can still be noncomputable. See [7] for the automata setting.
+
+\footnotehint{For the nine-site example, a program realizing a marginal can be reused on fresh preparations. The three selected reports out of 478 answer an estimation problem. Neither their number nor the required sampling budget follows from the number of address axes.}

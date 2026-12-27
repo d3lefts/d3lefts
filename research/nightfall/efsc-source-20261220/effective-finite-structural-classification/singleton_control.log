@@ -1,0 +1,1 @@
+PASS: zero row accepted, constant one rejected by exhaustive singleton enumeration

@@ -1,0 +1,3 @@
+# Independent AI-assisted finite replay · 27 December 2026 UTC
+
+A separate NIGHTFALL worker ran the unchanged `check_december.py` source (SHA-256 `bcf3a6d69af22a1338535f4973de83815d064040cd7d5d94615e798b25a24d48`) against the included fixtures. Fresh JSON was byte-identical to `december_results.json`, SHA-256 `7a2044514f0c3e082d16b431f990e37e872194011380bda78f6dc726670f5852`. Total: 17,863 exact bounded checks, zero failures, including three explicit negative controls; all category counts in the original JSON matched. This is a separate computational replay of the same checker, not an independent alternative proof implementation, fresh Lean kernel receipt, specialist peer review, or deployed safety assessment.

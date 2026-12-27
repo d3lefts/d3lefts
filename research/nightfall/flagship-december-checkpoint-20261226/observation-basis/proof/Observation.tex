@@ -1,0 +1,75 @@
+\input{design}
+\newcommand{\seriesname}{OBSERVATION \enspace / \enspace 19.2}
+\newcommand{\shorttitle}{How many operations generate a record? \quad / \quad Research draft 1}
+\hypersetup{pdftitle={How many operations generate a record?},pdfsubject={Exact generation, recoding and the cost of the observation language}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\Eq}{\operatorname{Eq}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\spec}{\operatorname{span}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\pg}[2]{\hyperlink{p#1.0}{\textsf{#2}}}
+\newcommand{\footnotehint}[1]{\vfill\mini{#1}}
+\renewcommand{\byline}{\textsf{\bfseries For Devin J. Wright}\hfill{\sffamily\small 26 December 2026}}
+\begin{document}\setup\fontsize{11.5}{14.55}\selectfont
+\pdfbookmark[0]{How many operations generate a record?}{p01}
+\eyebrow{DETERMINATION UNDER EVOLUTION \quad / \quad PROOF SUPPLEMENT 1}
+{\fontsize{24.2}{29}\selectfont\bfseries How many operations generate a record?\par}
+{\Large\color{teal} A finite minimum and two obstructions in the continuum\par}
+\vspace{4pt}\byline\par\halfline
+
+The nine-site experiment needs three marginal reports to match the accuracy of all 478 eligible reports below the noise threshold. How many different instructions are needed to \emph{generate} those reports? Two suffice. A rotation moves a chosen site to a fixed port. A reset removes that site's information. Reusing these instructions generates every marginal on any number of equal sites.
+
+A different task genuinely needs three. Give a device one register with \(n\ge4\) possible labels and ask it to realize \emph{every} grouping of those labels by a word of fixed transformations. A cycle, a swap and a merger suffice. Two cannot do it. Give the device one spare label and two suffice again. \pg{12}{Theorem 9} proves the same sharp minimum for attaining optimal estimation error after a finite reading.
+
+\note{\textbf{The universal conjecture fails.} Study 07 of the flagship allows more distinguishable observation protocols than any finite instruction list with real program data can describe. Even after removing arbitrary branch rules, continuous readings resist every countable collection of continuously adjustable instruction types.}
+
+\sub{What the minimum counts}
+\begin{tabularx}{\linewidth}{@{}Y>{\raggedright\arraybackslash}p{37mm}l@{}}\toprule
+\bd{Observation task}&\bd{Minimum}&\bd{Proof}\\\midrule
+All branching records on an interval and a bit, with the controller included in a finite description
+&\(2^{\cc}\) symbols if arbitrary controllers may be named&\pg{02}{p. 2}\\
+All partitions of \(n\ge4\) labels in one serial register
+&3, or 2 with one spare&\pg{03}{pp. 3--4}\\
+All marginal channels on equal sites in a fixed register, \(n\ge2\)
+&2 channels&\pg{05}{p. 5}\\
+All continuous scalar readings on the interval
+&\(\dd\) regular families&\pg{06}{pp. 6--8}\\
+All smooth linear scalar smearings on an open material chart
+&\(\dd\) regular families&\pg{09}{pp. 9--11}\\\bottomrule
+\end{tabularx}
+
+\footnotehint{Here \(\cc=|\R|\). The dominating number \(\dd\) is uncountable and at most \(\cc\). Each row specifies its own resources. References to the flagship use its collected reader pagination.}
+
+\npage{02}{THE FLAGSHIP'S INTERFACE}{A record that defeats any real code}
+Study 07, Definition 3.1 (reader pp. 290--291), permits a continuous scalar measurement chosen as a function of earlier answers. In its branching class the selection function is arbitrary. The complete list of answers is the transcript. This quantifier alone settles the unrestricted question.
+
+\sub{Equality of records}
+For a map \(D:X\to Y\) write \(\Eq(D)=\{(x,x'):D(x)=D(x')\}\). Two observations carry the same distinctions when these relations agree. Equivalently their attained values differ by a bijective relabelling. To \emph{recover} \(D\) from \(P\) only requires \(\Eq(P)\subseteq\Eq(D)\). The latter permits extra information. Any exact numerical generator must at least reproduce the distinctions.
+
+\sub{Theorem 1 \quad / \quad A two-reading diagonal}
+Let \(I=[0,1]\) and \(X=I\times\{0,1\}\), a compact metric space. No catalogue with at most \(\cc\) entries realizes all branching transcript relations on \(X\). This includes every fixed finite instruction library with finite or countable program descriptions over an alphabet of size at most \(\cc\), even allowing exact real constants. A program must specify all control decisions, possibly by a rule.
+
+\textbf{Proof.} For each \(A\subseteq I\), first read \(x\) on input \((x,b)\). If \(x\in A\), read \(b\), otherwise read the constant zero. Each of the three possible scalar probes is continuous. The transcript is
+\[
+      T_A(x,b)=(x,\mathbf 1_A(x)b).
+\]
+It separates \((x,0)\) and \((x,1)\) exactly for \(x\in A\). The \(2^{\cc}\) choices give distinct kernels. More directly, enumerate the proposed records as \(P_x\), padding with duplicates. Put
+\[
+           A=\{x:P_x(x,0)=P_x(x,1)\}.
+\]
+At its own index every \(P_x\) makes the opposite decision from \(T_A\). This is the diagonal checked in Lean. Countable descriptions cannot help since \(\cc^{\aleph_0}=\cc\). \done
+
+For finite descriptions with \(\kappa\) named instructions and real parameters the catalogue has size at most \(\max(\kappa,\cc)\). Therefore \(\kappa\ge2^{\cc}\). Conversely there are at most \(2^{\cc}\) finite real-vector-valued transcripts on this \(X\). Naming one instruction per transcript attains this formal minimum. It is a catalogue bound with no effectiveness guarantee.
+
+\note{\textbf{What if selection is free?} The bit example then uses just three probes. The choice of the entire set \(A\) resides in the controller. Page 7 gives an obstruction for continuous readings even with that control freedom when the transcript must have exactly the requested fibres.}
+\input{finite}
+\input{interval}
+\input{field}
+\input{close}
+\end{document}

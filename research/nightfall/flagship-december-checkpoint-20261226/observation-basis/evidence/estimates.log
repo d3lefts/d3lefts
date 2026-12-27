@@ -1,0 +1,2 @@
+PASS 26442 Lipschitz targets through 9 cells [1, 2, 5, 15, 52, 203, 877, 4140, 21147]
+PASS all 15 by 256 terminal answers for four cells, unique optima and discrete gap

@@ -1,0 +1,12 @@
+PASS two sign lotteries, 288 vs 224 strings, TV 1, gap 8/9 and squared residual 16/81
+PASS three row strips, projector identity on all 512 outcomes
+PASS all 512 subset laws including 381 nonempty through five and the empty subset
+Equal laws by size 0 through 9: [1, 9, 36, 84, 126, 126, 78, 18, 0, 0]
+PASS moved-ticket negative control detected on one site
+PASS distance chord broken 0 8/9
+PASS distance chord broken 8/9 32/27
+PASS distance chord broken 32/27 4/3
+PASS distance chord straight 0 4/3
+PASS all 19683 nine-site boxes, 16 contained and every one a singleton
+PASS all 67 linear codes in four bits, including free coordinates
+PASS 3-strip and 478-region maxima agree along every distance chord

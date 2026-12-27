@@ -1,0 +1,14 @@
+BFS 1 symbols 1 pairs with repetition 1 partitions hist [(1, 1)]
+PASS all predictions for 1 universal pairs 1
+BFS 2 symbols 10 pairs with repetition 2 partitions hist [(1, 3), (2, 7)]
+PASS all predictions for 2 universal pairs 7
+BFS 3 symbols 378 pairs with repetition 5 partitions hist [(1, 21), (2, 78), (3, 123), (4, 120), (5, 36)]
+PASS all predictions for 3 universal pairs 36
+BFS 4 symbols 32896 pairs with repetition 15 partitions hist [(1, 300), (2, 1390), (3, 3450), (4, 7356), (5, 4608), (6, 6456), (7, 3240), (8, 1776), (9, 3024), (11, 288), (12, 1008)]
+PASS all predictions for 4 universal pairs 0
+PASS clean returns 2 inputs 4 maps
+PASS clean returns 3 inputs 27 maps
+PASS clean returns 4 inputs 256 maps
+PASS clean returns 5 inputs 3125 maps
+PASS clean returns 6 inputs 46656 maps
+PASS spare-symbol compiler on 2 through 100 and 512 inputs

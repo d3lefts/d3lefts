@@ -1,0 +1,9 @@
+Rational exceptional coefficients: -2, -1, -1/2, 0, 1/2, 1, 2
+Section 7 and referee cubic, grid images: [(-1, 8), (-1, 3), (-1, 0), (0, 2), (0, 0), (0, 4), (1, 8), (1, 3), (1, 0)] [-2, -3, -6, 1, 0, -1, 6, 3, 2]
+Laurent identities: P2(T,T^2)=P2(T,T^4)=0 and G(T,T)=G(T,T^-1)=2T.
+Q(i), V={i}: root indices for n=1,2,3,0 modulo 4: [{1}, set(), {3}, set()]
+Q(i) trace candidates: 25 orders: [1, 2, 4, 4]
+Q(zeta_3) trace candidates: 45 orders: [1, 2, 3, 3, 6, 6]
+c=3: default outer tower index 342, cited index 324, optional level-1 index 240.
+Quadratic audit: 31 primitive rows, 506 off-diagonal directions, each forcing a sign-grid collision.
+All checks passed.

@@ -1,0 +1,4 @@
+PASS 478 literal menus of size one, pattern multiplicities 328, 9 x 14, 6 x 4
+PASS both regimes, two shapes, 128 optimal triples and 0 required, 24 optional, 454 unused
+PASS all 32768 type selections at 16 price schedules vs 64 cuts and parallel-family formula
+PASS 12906 local sign histograms, nine separating sets, disjoint diagonal lower bounds at 0, 1/6, 3/10

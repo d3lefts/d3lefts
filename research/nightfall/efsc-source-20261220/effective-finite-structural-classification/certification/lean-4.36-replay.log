@@ -1,0 +1,902 @@
+##[group]Run set -o pipefail
+[36;1mset -o pipefail[0m
+[36;1mbash "$SRC/replay_e2e.sh" "$RUNNER_TEMP/abc-lean" 2>&1 | tee e2e.log[0m
+shell: /usr/bin/bash -e {0}
+env:
+  ELAN_TOOLCHAIN: leanprover/lean4:v4.36.0
+  SRC: research/nightfall/flagship-v03-verification/e2e
+##[endgroup]
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking FiniteClassification
+FiniteClassification.lean:44:0: warning: automatically included section variable(s) unused in theorem `Nightfall.FiniteClassification.grouped_periodic`:
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.FiniteClassification.grouping_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.zero_iff_grouped_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.grouped_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.zero_test_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.injective_iff_of_collision_equiv' does not depend on any axioms
+'Nightfall.FiniteClassification.signature_eq_iff_tasks' depends on axioms: [propext]
+'Nightfall.FiniteClassification.exists_iff_finite_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.injective_iff_finite_no_collision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking ArithmeticHeightBridge
+ArithmeticHeightBridge.lean:18:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Arithmetic.torsion_matrix_height_zero`:
+  [DecidableEq B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ArithmeticHeightBridge.lean:44:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'Nightfall.Arithmetic.torsion_matrix_height_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Arithmetic.grouped_height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Arithmetic.grouped_non_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniformCapture
+UniformCapture.lean:30:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.binomialLocus_sound`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+UniformCapture.lean:54:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.uniform_grouping`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+UniformCapture.lean:96:28: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+UniformCapture.lean:96:32: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+UniformCapture.lean:96:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+UniformCapture.lean:214:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+UniformCapture.lean:211:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.numberField_torsion_power`:
+  [NumberField K]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+UniformCapture.lean:227:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.monomialValue_ne_zero`:
+  [NumberField K]
+  [Fintype I]
+  [DecidableEq I]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [Fintype I] [DecidableEq I] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+UniformCapture.lean:233:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.monomialValue_power`:
+  [NumberField K]
+  [Fintype I]
+  [DecidableEq I]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [Fintype I] [DecidableEq I] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.Flagship.numberField_torsion_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.monomialValue_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.uniform_polynomial_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.binomialLocus_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.uniform_grouping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.uniform_binomial_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.unpowered_equations_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AffineCapture
+AffineCapture.lean:31:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.activeTerms_power`:
+  [NumberField K]
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+AffineCapture.lean:38:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.sum_activeTerms`:
+  [NumberField K]
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+AffineCapture.lean:93:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.affineMonomial_power`:
+  [NumberField K]
+  [Fintype I]
+  [DecidableEq I]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [Fintype I] [DecidableEq I] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.Flagship.exists_uniform_affine_polynomial_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.Flagship.mem_rootTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.activeTerms_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.sum_activeTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.uniform_affine_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.affineMonomial_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.uniform_affine_polynomial_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TraceEnumeration
+TraceEnumeration.lean:15:0: warning: automatically included section variable(s) unused in theorem `Nightfall.FiniteClassification.trace_root_mul_integral`:
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+TraceEnumeration.lean:22:0: warning: automatically included section variable(s) unused in theorem `Nightfall.FiniteClassification.trace_root_mul_bound`:
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+TraceEnumeration.lean:46:0: warning: automatically included section variable(s) unused in theorem `Nightfall.FiniteClassification.fromTrace_eq`:
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+TraceEnumeration.lean:54:0: warning: automatically included section variable(s) unused in theorem `Nightfall.FiniteClassification.trace_gram_system`:
+  [FiniteDimensional ℚ K]
+  [DecidableEq I]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℚ K] [DecidableEq I] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.FiniteClassification.trace_gram_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.mem_traceRoots_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CauchyTrace
+CauchyTrace.lean:72:0: warning: automatically included section variable(s) unused in theorem `Nightfall.FiniteClassification.generator_integral_from_monic_relation`:
+  [Algebra ℚ K]
+  [FiniteDimensional ℚ K]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] [FiniteDimensional ℚ K] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.FiniteClassification.exists_integral_dominance_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.FiniteClassification.powerBasis_traceRoots_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking TraceGramInverse
+'Nightfall.FiniteClassification.traceGram_mul_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.traceCandidate_repr_from_checked_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TraceGramInverse.lean:54:0: warning: automatically included section variable(s) unused in theorem `Nightfall.FiniteClassification.traceGram_powerBasis_companion`:
+  [FiniteDimensional ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.FiniteClassification.traceGram_powerBasis_companion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking PrimeWitness
+PrimeWitness.lean:30:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PrimeWitness.lean:36:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PrimeWitness.lean:50:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'Nightfall.FiniteClassification.primeLaurent_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.not_torsion_primeLaurent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.exists_uniform_prime_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.free_torus_exclusions_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DiagonalWitness
+'Nightfall.FiniteClassification.diagonal_torus_feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.diagonal_torus_feasible_iff_finite_candidates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking DiagonalSearch
+'Nightfall.FiniteClassification.diagonalCandidates_nonempty_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.FiniteClassification.exists_complete_diagonal_root_list' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking IntegerMatrixTransport
+'Nightfall.FiniteClassification.torus_matrix_transport_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UnitTorusTransport
+'Nightfall.FiniteClassification.unit_torus_matrix_transport_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking TraceRealization
+TraceRealization.lean:11:8: warning: automatically included section variable(s) unused in theorem `_private.TraceRealization.0.Nightfall.FiniteClassification.orderOf_le_candidate_card`:
+  [CharZero K]
+  [Algebra ℚ K]
+  [FiniteDimensional ℚ K]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] [Algebra ℚ K] [FiniteDimensional ℚ K] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.FiniteClassification.orderOf_le_trace_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.diagonalCandidates_trace_nonempty_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.FiniteClassification.checked_cert_unit_torus_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.mem_traceTorsionFilter_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.torsion_pow_trace_card_factorial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking CertifiedRealization
+CertifiedRealization.lean:18:0: warning: automatically included section variable(s) unused in theorem `Nightfall.FiniteClassification.diagonal_unitLaurent_inl`:
+  [Fintype Z]
+  [DecidableEq D]
+  [DecidableEq Z]
+  [CharZero K]
+  [Algebra ℚ K]
+  [FiniteDimensional ℚ K]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  Z] [DecidableEq D] [DecidableEq Z] [CharZero K] [Algebra ℚ K] [FiniteDimensional ℚ K] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CertifiedRealization.lean:29:0: warning: automatically included section variable(s) unused in theorem `Nightfall.FiniteClassification.diagonal_unitLaurent_inr`:
+  [Fintype Z]
+  [DecidableEq D]
+  [DecidableEq Z]
+  [CharZero K]
+  [Algebra ℚ K]
+  [FiniteDimensional ℚ K]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  Z] [DecidableEq D] [DecidableEq Z] [CharZero K] [Algebra ℚ K] [FiniteDimensional ℚ K] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CertifiedRealization.lean:33:0: warning: automatically included section variable(s) unused in theorem `Nightfall.FiniteClassification.unitLaurent_split`:
+  [Fintype J]
+  [DecidableEq I]
+  [DecidableEq D]
+  [CharZero K]
+  [Algebra ℚ K]
+  [FiniteDimensional ℚ K]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  J] [DecidableEq I] [DecidableEq D] [CharZero K] [Algebra ℚ K] [FiniteDimensional ℚ K] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.FiniteClassification.certified_torus_trace_decision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.FiniteClassification.certified_torus_trace_decision_from_original_rhs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking SupportAssembly
+'Nightfall.FiniteClassification.monomial_on_assembled_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking PolynomialSignatureBridge
+PolynomialSignatureBridge.lean:107:0: warning: automatically included section variable(s) unused in theorem `Nightfall.FiniteClassification.injective_iff_feasible_residue`:
+  [DecidableEq Sig]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Sig] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PolynomialSignatureBridge.lean:129:0: warning: automatically included section variable(s) unused in theorem `Nightfall.FiniteClassification.collision_of_feasible_residue`:
+  [DecidableEq Sig]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Sig] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.FiniteClassification.certified_monomial_signature_decision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.FiniteClassification.unitLaurent_monomialDifference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.FiniteClassification.monomial_ratio_system_iff_laurent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.FiniteClassification.injective_iff_feasible_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.FiniteClassification.collision_of_feasible_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.FiniteClassification.eventual_injectivity_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EffectiveThreshold
+EffectiveThreshold.lean:45:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.integral_embedding_height_le`:
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+EffectiveThreshold.lean:84:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.height_sum_majorant`:
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+EffectiveThreshold.lean:133:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.effectiveThreshold_pos`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+EffectiveThreshold.lean:141:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.effectiveThreshold_height_bounds`:
+  [DecidableEq K]
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.Flagship.cauchyB_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.powerBasis_generator_height_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.coordinateHeight_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.computed_affine_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerBasisDiscriminant
+PowerBasisDiscriminant.lean:13:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.abs_discr_le_powerBasis`:
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PowerBasisDiscriminant.lean:50:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.powerBasis_discr_majorant`:
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.Flagship.abs_discr_le_powerBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.computed_discr_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SplitCosets
+SplitCosets.lean:25:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.torusPoint_apply`:
+  [NumberField K]
+  [DecidableEq K]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [DecidableEq K] [DecidableEq D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SplitCosets.lean:30:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.torusPoint_surjective`:
+  [NumberField K]
+  [DecidableEq K]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [DecidableEq K] [DecidableEq D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SplitCosets.lean:68:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.row_values_torsion`:
+  [NumberField K]
+  [DecidableEq K]
+  [Fintype D]
+  [DecidableEq D]
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [DecidableEq K] [Fintype D] [DecidableEq D] [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SplitCosets.lean:98:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.row_agreement_of_smith`:
+  [NumberField K]
+  [DecidableEq K]
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [DecidableEq K] [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.Flagship.numberField_torsion_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.binomial_split_coset_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PolynomialInput
+PolynomialInput.lean:24:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.eval_systemTerms`:
+  [NumberField K]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PolynomialInput.lean:61:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.polynomialThreshold_pos`:
+  [NumberField K]
+  [DecidableEq K]
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [DecidableEq K] [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.Flagship.eval_systemTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.affine_system_computed_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.computedRootTable_eq_rootTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.affine_system_computed_roots_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AffineCosets
+AffineCosets.lean:115:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.affine_active_support`:
+  [NumberField K]
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+AffineCosets.lean:149:39: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'Nightfall.Flagship.fixed_support_binomial_cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.affine_support_binomial_cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.affine_polynomial_split_coset_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CosetConsequences
+CosetConsequences.lean:11:8: warning: automatically included section variable(s) unused in theorem `_private.CosetConsequences.0.Nightfall.Flagship.point_nsmul_apply`:
+  [NumberField K]
+  [DecidableEq K]
+  [Fintype D]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [DecidableEq K] [Fintype D] [DecidableEq D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CosetConsequences.lean:14:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.torusPoint_pow`:
+  [NumberField K]
+  [DecidableEq K]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [DecidableEq K] [DecidableEq D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CosetConsequences.lean:24:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.nsmul_mod_torsion`:
+  [NumberField K]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CosetConsequences.lean:176:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.assemble_supportedUnits`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.Flagship.affine_polynomial_all_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.splitCoset_power_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.affine_polynomial_finite_alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.affine_polynomial_unpowered_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerCollisionDichotomy
+'Nightfall.PoweredClosure.collision_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.PoweredClosure.coordinate_power_collision_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PowerCollisionDichotomy.lean:172:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PowerCollisionDichotomy.lean:169:0: warning: automatically included section variable(s) unused in theorem `Nightfall.PoweredClosure.numberField_torsion_annihilates`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PowerCollisionDichotomy.lean:181:0: warning: automatically included section variable(s) unused in theorem `Nightfall.PoweredClosure.eval_polynomialCollisionSystem_iff`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.PoweredClosure.numberField_polynomial_collision_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking FrozenCollisionEndpoint
+FrozenCollisionEndpoint.lean:19:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.coefficientCoordinates_sound`:
+  [DecidableEq K]
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FrozenCollisionEndpoint.lean:26:86: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FrozenCollisionEndpoint.lean:26:86: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Nightfall.Flagship.coefficientCoordinates_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.presented_affine_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.polynomial_injectivity_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PoweredDensity
+'Nightfall.PoweredClosure.powerGrid_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.PoweredClosure.laurent_eval_eq_zero_of_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.PoweredClosure.param_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.PoweredClosure.eval_eq_zero_of_param_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.PoweredClosure.powered_param_affineClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PoweredCosets
+PoweredCosets.lean:130:0: warning: automatically included section variable(s) unused in theorem `Nightfall.PoweredClosure.poweredNormalImage_eq`:
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PoweredCosets.lean:153:0: warning: automatically included section variable(s) unused in theorem `Nightfall.PoweredClosure.normalInputs_periodic`:
+  [Fintype D]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] [DecidableEq D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.PoweredClosure.torsion_power_image_gcd' depends on axioms: [propext, Quot.sound]
+'Nightfall.PoweredClosure.admissible_iff_has_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.PoweredClosure.fixed_root_periodic' depends on axioms: [propext, Quot.sound]
+'Nightfall.PoweredClosure.affineClosure_poweredPieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.PoweredClosure.poweredPieces_closure_gcd_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.PoweredClosure.poweredNormalImage_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.PoweredClosure.poweredNormalImage_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.PoweredClosure.normalInputs_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SplitCosetClosure
+SplitCosetClosure.lean:17:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.SplitCoset.decode_char`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SplitCosetClosure.lean:30:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.SplitCoset.decode_all`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SplitCosetClosure.lean:41:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.SplitCoset.decode_pow`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SplitCosetClosure.lean:64:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.SplitCoset.decode_param`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.Flagship.SplitCoset.decode_param' depends on axioms: [propext, Classical.choice, Quot.sound]
+SplitCosetClosure.lean:116:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.SplitCoset.decode_fixed_congr`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SplitCosetClosure.lean:127:8: warning: automatically included section variable(s) unused in theorem `_private.SplitCosetClosure.0.Nightfall.Flagship.tpoint_pow`:
+  [NumberField K]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [DecidableEq D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SplitCosetClosure.lean:153:46: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+SplitCosetClosure.lean:169:41: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+SplitCosetClosure.lean:206:8: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+'Nightfall.Flagship.SplitCoset.powered_points_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.SplitCoset.powered_affineClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+SplitCosetClosure.lean:226:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.affinePad_param`:
+  [NumberField K]
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SplitCosetClosure.lean:274:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.affineClosure_finite_family`:
+  [NumberField K]
+  [Fintype D]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [Fintype D] [DecidableEq D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.Flagship.SplitCoset.supported_powered_affineClosure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.Flagship.affineClosure_finite_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FrozenClosureEndpoint
+FrozenClosureEndpoint.lean:16:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.supported_powers_assemble`:
+  [NumberField K]
+  [DecidableEq K]
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [DecidableEq K] [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.Flagship.presented_affine_poweredClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IntegerDiagonalExistence
+'Nightfall.FiniteClassification.exists_integer_diagonal_bases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+IntegerDiagonalExistence.lean:166:36: warning: This simp argument is unused:
+  Ne.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Nightfall.FiniteClassification.integer_matrix_diagonal_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking IntegerDiagonalSearch
+'Nightfall.FiniteClassification.validDiagonal_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.produceDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExactCosetAssembly
+ExactCosetAssembly.lean:76:0: warning: automatically included section variable(s) unused in theorem `Nightfall.FiniteClassification.decodedCoset_as_param`:
+  [DecidableEq I]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] [DecidableEq D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ExactCosetAssembly.lean:99:0: warning: automatically included section variable(s) unused in theorem `Nightfall.FiniteClassification.traceCandidatesByInverse_eq`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ExactCosetAssembly.lean:124:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ExactCosetAssembly.lean:132:10: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ExactCosetAssembly.lean:113:0: warning: automatically included section variable(s) unused in theorem `Nightfall.FiniteClassification.mem_unitTraceRoots`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ExactCosetAssembly.lean:155:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'Nightfall.FiniteClassification.unitLaurent_equation_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.FiniteClassification.decodedCoset_as_param' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.mem_unitTraceRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.unitTraceRoots_card_annihilates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.FiniteClassification.traceCandidatesByInverse_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.checkedCosetLabels_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ComputableCosetCatalogue
+ComputableCosetCatalogue.lean:13:0: warning: automatically included section variable(s) unused in theorem `Nightfall.FiniteClassification.unitLaurent_reindex`:
+  [CharZero K]
+  [Algebra ℚ K]
+  [FiniteDimensional ℚ K]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] [Algebra ℚ K] [FiniteDimensional ℚ K] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.FiniteClassification.producedCatalogue_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PresentedRootTable
+PresentedRootTable.lean:22:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PresentedRootTable.lean:26:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'Nightfall.FiniteClassification.findDominatingBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.presentedRootTable_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.FiniteClassification.presentedUniversalOrder_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.FiniteClassification.presentedTorsionCard_annihilates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.FiniteClassification.presentedTorsionCard_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PresentedGram
+PresentedGram.lean:49:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PresentedGram.lean:49:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PresentedGram.lean:20:0: warning: automatically included section variable(s) unused in theorem `Nightfall.FiniteClassification.companionQ_eq`:
+  [FiniteDimensional ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PresentedGram.lean:40:16: warning: This simp argument is unused:
+  hl.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PresentedGram.lean:51:16: warning: This simp argument is unused:
+  hne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi, Ne.symm hne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Nightfall.FiniteClassification.rationalInverse_presentedGram_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking PresentedBinomial
+'Nightfall.FiniteClassification.presentedBinomialCatalogue_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking RetainedLabelCatalogue
+RetainedLabelCatalogue.lean:16:0: warning: automatically included section variable(s) unused in theorem `Nightfall.FiniteClassification.labelExponentMatrix_apply`:
+  [CharZero K]
+  [Algebra ℚ K]
+  [FiniteDimensional ℚ K]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] [Algebra ℚ K] [FiniteDimensional ℚ K] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.FiniteClassification.unionLabelCatalogue_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExecutableCatalogue
+'Nightfall.Flagship.mem_presentationRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.executableTorusCatalogue_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.binomialLocus_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExecutableSupport
+ExecutableSupport.lean:28:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.activeTerms_assemble`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ExecutableSupport.lean:61:39: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'Nightfall.Flagship.executableSupportedCatalogue_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ClosedBinomialLocus
+ClosedBinomialLocus.lean:19:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.eval_plainMonomial`:
+  [NumberField K]
+  [DecidableEq K]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [DecidableEq K] [DecidableEq D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ClosedBinomialLocus.lean:35:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.eval_labelPolynomial`:
+  [Fintype I]
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.Flagship.chart_subset_of_power_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.rational_split_chart_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExecutableAffineEndpoint
+ExecutableAffineEndpoint.lean:22:0: warning: automatically included section variable(s) unused in theorem `Nightfall.Flagship.eval_presentationPolynomial`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.Flagship.executable_arbitrary_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.executable_affine_all_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExecutableTorsionOrder
+ExecutableTorsionOrder.lean:31:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'Nightfall.Flagship.presentationRoots_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CatalogueSoundness
+CatalogueSoundness.lean:20:0: warning: automatically included section variable(s) unused in theorem `Nightfall.FiniteClassification.LaurentPiece.points_ne_zero`:
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.Flagship.executable_supported_phase_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SplitChartMembership
+SplitChartMembership.lean:26:39: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'Nightfall.Flagship.SplitCoset.holds_iff_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GeometricCoverageEndpoint
+GeometricCoverageEndpoint.lean:25:39: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'Nightfall.Flagship.executable_catalogue_exact_torsion_locus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.executable_catalogue_sound_on_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Flagship.executable_catalogue_covers_every_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FrozenFlagship
+FrozenFlagship.lean:76:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'Nightfall.Flagship.frozen_flagship' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS axiom audit: ('Nightfall.Flagship.computed_affine_capture', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.computed_discr_bound', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.binomial_split_coset_classification', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.eval_systemTerms', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.computedRootTable_eq_rootTable', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.affine_system_computed_roots_capture', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.affine_polynomial_split_coset_capture', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.PoweredClosure.numberField_polynomial_collision_dichotomy', 'propext,\n Classical.choice,\n Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.SplitCoset.supported_powered_affineClosure', 'propext,\n Classical.choice,\n Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.affineClosure_finite_family', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.mem_presentationRoots', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.executableTorusCatalogue_exact', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.binomialLocus_reindex', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.rational_split_chart_subset', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.presentationRoots_card', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.executable_supported_phase_ne_zero', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.SplitCoset.holds_iff_chart', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.frozen_flagship', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.executable_catalogue_exact_torsion_locus', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.executable_affine_all_inputs', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.executable_arbitrary_affine', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.executableSupportedCatalogue_exact', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.presented_affine_poweredClosure', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.polynomial_injectivity_dichotomy', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.affine_polynomial_all_inputs', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.affine_polynomial_finite_alphabet', 'propext, Classical.choice, Quot.sound')
+PASS axiom audit: ('Nightfall.Flagship.affine_polynomial_unpowered_periodic', 'propext, Classical.choice, Quot.sound')
+Negative.lean:4:61: error: unsolved goals
+⊢ ∃ a b, ∑ x ∈ {0} with a x = 0, ↑(b x) = 0 ∧ 1 = ↑(b 0)
+Negative.lean:4:61: error: unsolved goals
+PASS: rational-point capture endpoint and negative control

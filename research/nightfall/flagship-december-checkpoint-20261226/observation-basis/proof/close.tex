@@ -1,0 +1,101 @@
+\npage{12}{THE POSITIVE RESULT}{Three operations after a finite reading}
+The finite theorem applies directly to the estimation question in Study 00. Suppose a fixed sensor \(Q:X\to\{0,\ldots,n-1\}\) attains every label. Its cells are \(X_i=Q^{-1}(i)\). The device of page 3 now processes the observed label. Its program and an injective numerical naming of its final labels may depend on the target and the sensor. Only the final label counts as output.
+
+\sub{Theorem 9 \quad / \quad Exact optimal estimation}
+For every bounded real target \(g\), a cycle, a swap and a merger suffice to attain the least worst-case absolute error available from \(Q\). For \(n\ge4\) this library size is minimal already for all unit-Lipschitz targets on \([0,1]\) when \(Q\) reports the interval of a fixed partition into \(n\) intervals of positive length. One extra working label drops the minimum to two.
+
+\textbf{Upper bound.} Put \(l_i=\inf_{X_i} g\), \(u_i=\sup_{X_i}g\) and \(c_i=(l_i+u_i)/2\). A returned value \(y_i\) on that cell has worst possible error
+\[
+ \sup_{x\in X_i}|g(x)-y_i|
+     =\tfrac12(u_i-l_i)+|y_i-c_i|.
+\]
+Hence the optimal error is \(\tfrac12\max_i(u_i-l_i)\). Generate the partition \(i\sim j\) if \(c_i=c_j\) by Theorem 2, then assign the distinct centres as numerical labels. This recursion uses one merger for each reduction in the number of classes. For one or two original labels the smaller libraries on page 3 suffice.
+
+\textbf{Sharpness.} Prescribe any partition of the labels. Write \(h\) for the smallest interval length. Take \(r=h/12\) and choose \(c_i\in(-r/2,r/2)\) equal exactly on the desired blocks. On each interval linearly join these four values at its endpoints and trisection points,
+\[
+                       0,\quad c_i-r,\quad c_i+r,\quad 0.
+\]
+The endpoints fit together. The absolute slopes are at most \(6r/h\le1\). Each cell has radius \(r\), even with half-open boundaries. Thus every optimal estimate must return \emph{exactly} \(c_i\) on every cell. Injectivity of the final naming forces the requested partition. All partitions are necessary, so pages 3--4 give both minima. \done
+
+\note{\textbf{Why exact attainment matters.} With unrestricted distinct real names one can perturb coincident answers by arbitrarily little and use the identity register. The lower bound concerns attaining the optimum. On a fixed output grid of spacing \(\Delta\) containing the centres, any incorrect answer instead costs at least \(r+\Delta\) on its cell.}
+
+\footnotehint{Both the acquisition of \(Q\) and the computation of the list of numerical centres are separate costs. Allowing free many-to-one naming would give the device an uncharged merger.}
+
+\npage{13}{WORKED EXAMPLE}{One sensor, fifteen optimal partitions}
+On four equal cells of the unit interval put \(r=1/48\). The graph below uses centres \((-3,1,-3,3)/384\). On each cell the two interior vertices are displaced from its centre by \(r=8/384\). Heights are shown in multiples of \(1/384\).
+
+\begin{center}
+\begin{tikzpicture}[x=1.02cm,y=.146cm,>=Stealth,font=\sffamily\small]
+\foreach \i/\c in {0/-3,1/1,2/-3,3/3}{
+\pgfmathsetmacro{\a}{3*\i}
+\fill[mist] (\a,\c-8) rectangle (\a+3,\c+8);
+\draw[copper,dashed,thick](\a,\c)--(\a+3,\c);
+\draw[teal,line width=1.25pt](\a,0)--(\a+1,\c-8)--(\a+2,\c+8)--(\a+3,0);
+\fill[teal](\a+1,\c-8)circle(1.65pt);\fill[teal](\a+2,\c+8)circle(1.65pt);
+\node[ink] at (\a+1.5,14){\(c_{\i}=\c\)};}
+\foreach \x in {0,3,6,9,12}{\draw[line](\x,-12)--(\x,12);}
+\draw[slate](0,0)--(12,0);
+\foreach \x/\t in {0/0,3/{1/4},6/{1/2},9/{3/4},12/1}{\node[slate,below] at (\x,-12){\(\t\)};}
+\foreach \y in {-8,0,8}{\node[slate,left] at (0,\y){\(\y\)};}
+\end{tikzpicture}\par
+\mini{Teal shows the target. The dashed levels are the only optimal answers. Cells 0 and 2 must agree.}
+\end{center}
+Any device attaining the optimum must realize the partition
+\(\{\{0,2\},\{1\},\{3\}\}\). Changing only the four centres forces any of the fifteen partitions. Even with an arbitrary final injective dictionary, each two-letter library misses at least three partitions. Which partitions it misses depends on its generators.
+
+\sub{Physical realization of the same lower bound}
+In a \(2n\)-dimensional space allow the orthogonal preparations \(|i,\pm\rangle\). The sensor reads only \(i\). Give a diagonal observable the eigenvalues \(c_i\pm r\) on these preparations. Every answer for a retained label then faces the same two endpoints, forcing its centre at optimum. The observable may be kept within \([-1,1]\). The promised inputs are the individual basis preparations. They can be product states of a label register and a sign bit.
+
+\sub{The exact bridge to increasing resolution}
+For a compact metric domain let \(Q_j\) be finite sensors and \(\delta_j\) the supremum of their within-cell diameters. If \(\omega_g\) is the modulus of continuity of \(g\), then
+\[
+        R_{Q_j}(g)\le\tfrac12\omega_g(\delta_j),\qquad
+        \sup_{\operatorname{Lip}(g)\le1} R_{Q_j}(g)=\delta_j/2 .
+\]
+The distance to one point of a nearly diametral pair proves sharpness. Thus \(\delta_j\to0\) gives uniform recovery of every continuous scalar target in the limit. Conversely, if diameters fail to shrink, choose same-cell pairs bounded apart along a subsequence and pass to limiting points \(x\ne y\). Distance to \(x\) is one fixed continuous target with persistent error.
+
+\footnotehint{The instruction patterns can be reused at each register size. This is a sequence of finite estimators. The sensor, the register size and the limit cannot be silently removed from the resource count.}
+
+\npage{14}{INTERPRETATION}{What the flagship can claim}
+\sub{Observation}
+Study 07 supplies a scalar function to the reader. A field experiment supplies a smearing profile. An instruction accepting an arbitrary observation \(D\) and returning \(D(x)\) moves the choice of experiment into its argument.
+
+\sub{Optimization}
+Count the distinct instructions, the steps producing one output, the reports for a target and the available register labels separately. All four numbers can differ.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Yp{51mm}@{}}\toprule
+\bd{If the specification changes}&\bd{What changes in the proof}\\\midrule
+A spare register label becomes available.&Two maps simulate all three instructions.\\
+The controller can name any subset for free.&The controller carries the table of page 2.\\
+One may read extra information and decode it freely.&The identity reading defeats the interval obstruction.\\
+Every smooth field profile is an allowed parameter.&The parameter space need no longer be \(\sigma\)-compact.\\
+The exact finite optimum becomes an infimum over nearly equal names.&The forced equality of names on page 12 can disappear.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\sub{Certification}
+For a finite serial device check the orbits of its first possible collisions. For a continuous reader check the resolution of whole compact setting families. For the material field check which smooth derivatives can occur together on a regular history. These are different ways of testing the distinctions a proposed device can realize.
+
+\note{\textbf{A precise replacement for the conjecture.} Three fixed transformations generate every grouping of at least four finite labels in one register without spare capacity. They suffice to implement the optimal scalar midrange rule on the sensor's cells, and all three are necessary in the worst case. The unrestricted observation classes in the flagship have no such finite exact basis under the specified programming rules.}
+
+\footnotehint{The three questions on reader pp. 15--16 organize the research. They impose no limit on the number of operations or measurements.}
+
+\npage{15}{SOURCES AND VERIFICATION}{How to check the argument}
+\sub{Primary internal sources}
+D. J. Wright, \emph{Determination Under Evolution}, collected edition 19.2 (26 December 2026). Reader p. 4 fixes record comparison. Study 00, pp. 25--35, gives the 478-report task. Study 07, pp. 286 and 290--293, specifies branching, continuous readers and the machine interpretation. Study 10, pp. 343--346, 369 and 382, supplies the quotient, material domain and local observable class. The extra programming and topology assumptions in this supplement are explicit choices.
+
+\sub{Earlier results and distinctions}
+{\fontsize{10.5}{13.3}\selectfont\raggedright
+[1] G. M. S. Gomes and J. M. Howie, \href{https://doi.org/10.1017/S0305004100066780}{On the ranks of certain finite semigroups of transformations}, \emph{Math. Proc. Cambridge Philos. Soc.} 101 (1987), 395--403. The three-generator result for the full transformation monoid predates this note. Here the separate lower bound uses kernels only.\par
+[2] P. M. Higgins, \href{https://doi.org/10.1017/S0017089516000045}{Embedding in a finite 2-generator semigroup}, \emph{Glasgow Math. J.} 59 (2017), 61--75. The finite embedding literature motivates keeping track of extra state. Page 4 gives explicit words on one extra label.\par
+[3] Z. Feng and P. Gartside, \href{https://arxiv.org/abs/0909.4563}{Minimal Size of Basic Families}, arXiv:0909.4563. In their representation arbitrary continuous univariate outer functions are available. The continuous program model on page 6 accounts for the families supplying such functions.\par
+[4] W. Brian, \href{https://doi.org/10.1017/jsl.2023.20}{Partitioning the real line into Borel sets}, \emph{J. Symbolic Logic} 89 (2024), 549--568. For context on the dominating number and compact covers. The staircase proof directly treats identification of fibres.\par
+[5] F. Cabello Sánchez, \href{https://matematicas.unex.es/~fcabello/files/printable/46.pdf}{On continuous surjections from Cantor set}, \emph{Extracta Math.} 19 (2004), 335--337. The opening recalls the compact metric space parametrization used on pages 8 and 11.\par
+[6] D. Krieg, E. Novak and M. Ullrich, \href{https://arxiv.org/abs/2412.06468}{How many continuous measurements are needed to learn a vector?}, arXiv:2412.06468. Their approximation question counts adaptive calls. Here we price the library available across targets.\par
+[7] IBM Quantum Learning, \href{https://eu-de.quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/quantum-channels/representations-of-channels}{Channel representations}, section on complete depolarization. Page 5 uses a standard channel as a primitive.\par}
+\sub{Evidence boundary}
+The companion archive contains the proof source, 478 words, exact finite enumerators and 13 checked Lean statements. These include the diagonal, nesting, a chain estimate, a transcript lemma and the forced midpoint. The continuous staircase construction, the field argument, the full finite orbit criterion and the quantum channel proof are written mathematics. They remain candidates for independent specialist review. The literature comparison supplies context, without a global priority claim.
+
+\footnotehint{Research draft prepared with AI assistance in derivation, source checks, implementation and writing. No external endorsement or publication is implied.}
+

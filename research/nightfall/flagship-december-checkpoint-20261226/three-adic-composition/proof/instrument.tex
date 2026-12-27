@@ -1,0 +1,102 @@
+\npage{06}{PREPARATION}{Three unknown wires are enough}
+A scratch wire is supplied in an unknown state. Scratch wires can even be entangled with each other. The experiment may choose ordered pairs, observe the click bit, relabel output wires and discard unused wires. A clean wire must be exactly \(\ket0\) for every input. No clean state is supplied to this routine.
+
+\sub{Theorem 4 \quad Three sharp worst-case costs}
+Stop on the first click and take the two reset wires. Otherwise continue down the indicated quiet word. Subscripts give the ordered wire numbers, read from left to right.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lYcr@{}}
+\toprule\bd{Required result}&\bd{Word}&\bd{Calls}&\bd{Quiet weight}\\\midrule
+One clean wire&\(12\ 13\ 23\ 23\ 13\)&5&\(3/8\)\\
+Two clean wires&\(12\ 13\ 23\ 23\ 13\ 13\ 23\)&7&\(1/4\)\\
+A click&\(12\ 31\ 23\ 23\ 31\ 21\ 32\ 32\ 21\ 13\)&10&0\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The last column uses the maximally mixed input on three wires. Each guarantee holds for \emph{all} inputs. A detected pair factors out as \(\ket{00}\). A guaranteed zero on the quiet branch also factors out by purity. Ignoring the internal transcript leaves untouched external systems with their original marginal.
+
+\textbf{Five and seven.} After \(12,13\), the only quiet component with first bit 1 is \(100\). Two uses of \(23\) send it to \(101\), killed by the next \(13\). Other components retain first bit 0. On that sector the double \(23\) has already excluded \(011\). The double \(13\) flips the third bit. Thus the only possible second-bit-one component becomes \(011\) and the final \(23\) kills it. For the ten-call word the successive quiet image dimensions are
+\[
+                          6,\ 5,\ 4,\ 4,\ 3,\ 2,\ 2,\ 2,\ 1,\ 0 .
+\]
+The zero product is also checked symbolically in \texttt{Triadic.lean}.
+
+\textbf{Lower bounds.} On any adaptive tree there is only one path with no clicks. For its word set \(M=A_{i_\ell j_\ell}\cdots A_{i_1 j_1}\). A wire is certified zero exactly when all rows of \(M\) carrying a one there vanish. A click is forced exactly when \(M=0\). The integer traversal on page 14 rules out every shorter word, even allowing a final choice of output wires. Discarded wires can be retained unused for the test.
+
+With only two wires, the maximally mixed state on \(00,01,10\) stays there under either order and never clicks. Neither marginal is pure. One wire cannot call the device. Hence three scratch wires are necessary as well as sufficient for this stand-alone task. \done
+
+\footnotehint{The wire count concerns memory initially in the lab, with no replacements. The time bounds concern this specific instrument. At five and seven calls, the identity of the clean wires can depend on the observed click location.}
+
+\npage{07}{COHERENT CONTROL}{A gate from the quiet branch}
+Each subsequent routine may request fresh clean wires using page 6. To obtain a fair coin, prepare \(\ket0\), apply \(R\) and read it in the computational basis as below.
+
+\sub{One-qubit operations}
+With a blank on the first port, the second receives \(R\) exactly and the blank stays zero. Two uses make \(X\), so we can prepare a one. A data qubit on the first port and a one on the second give an exact computational-basis reading. A click means one. The first wire ends at zero in either case. With a zero on the second port, four uses on the data--blank pair yield
+\[
+                          D=\diag(1,z^4)
+\]
+on the data and return the blank. The intermediate quiet rotations cannot cause a click since they keep the first bit zero on that component.
+
+The number \(z\) has infinite order. Otherwise \(z+z^{-1}=-6/5\) would be a rational algebraic integer and hence an integer. Positive powers of \(D\) are dense in the phase circle by irrational rotation. Conjugating by \(R\) and \(R^{-1}=R^3\) gives rotations about a perpendicular Bloch axis. Euler angles give arbitrary one-qubit unitaries to any prescribed accuracy up to a global phase.
+
+\sub{Lemma 5 \quad An entangling operation without postselection}
+Take two data wires and a bus initialized to zero. Use \(N\ge3\) rounds. Each round rotates the bus through \(\theta=\pi/N\) by the real matrix with first column \((\cos\theta,\sin\theta)^T\) and second column \((-\sin\theta,\cos\theta)^T\). Then test each data wire as first port against the bus as second port, four calls per test. Stop on a click and use a fixed fallback output of the correct size.
+
+On a quiet test, \(A^4=\diag(1,1,z^4,0)\). With data \(00\) the bus completes its rotation to \(-\ket0\). With any other data string, each round removes the bus-one amplitude and multiplies the surviving amplitude by \(\cos\theta\) times \(z^4\) for each data one. After correcting the known one-wire phases, the quiet branch returns the bus to zero with Kraus matrix
+\[
+ K=\diag(-1,h,h,h),\qquad h=\cos^N(\pi/N).
+\]
+Let \(V=\diag(-1,1,1,1)\). For any input including a reference, half the trace-norm error of the quiet term is at most \(\|K-V\|=1-h\), by expanding the difference on both sides. The entire fallback term contributes at most \((1-h^2)/2\). Therefore the trace-preserving experiment has error
+\[
+              (1-h)+(1-h^2)/2\ \le\ 2(1-h)\ \le\ \pi^2/N .
+\]
+The last step uses \(1-c^N\le N(1-c)\) for \(0\le c\le1\). The next page budgets the synthesis of all assumed rotations. \done
+
+\footnotehint{A finite round uses eight threshold calls in addition to the synthesized rotation. The power \(z^{4N}\) on each data one can be removed to arbitrary accuracy with positive powers of \(D\). A fallback can retain the two data wires in their disturbed state. No branch is discarded.}
+
+\npage{08}{UNIVERSALITY}{One instrument on finite registers}
+\sub{Theorem 6 \quad A positive tolerance suffices}
+Assume finite programs can address either order of any pair of available wires, retain qubits, use finitely many extra uninitialized wires, discard systems and perform finite classical control. The instrument on page 3 alone approximates any finite-outcome completely positive instrument between finite qubit registers. The guarantee holds \emph{uniformly}, preserving the quantum output, reported label and correlations with any reference.
+
+For precision, package the branches as a channel \(\Phi(\rho)=\sum_j\ket j\bra j\otimes\Phi_j(\rho)\). Use the loss
+\[
+ d_K(\Phi,\Psi)=\tfrac12\sup_{\rho_{AR}:\,\rho_A\in K}
+      \big\|((\Phi-\Psi)\otimes\id_R)(\rho_{AR})\big\|_1 .
+\]
+Here \(K\) denotes the allowed input states, initially all of them, and the reference \(R\) is arbitrary. Any later channel contracts this loss.
+
+\textbf{Construction.} Choose Kraus operators \(L_{j\ell}\) for the desired branches. The map
+\[
+              \ket v\ \longmapsto\ \sum_{j,\ell}\ket{j,\ell}\otimes L_{j\ell}\ket v
+\]
+is an isometry since \(\sum L_{j\ell}^\dagger L_{j\ell}=I\). Pad dimensions with blank wires and complete orthonormal bases to extend it to a unitary. Read \(j\) and discard the unused environment. The extension also accommodates known finite-dimensional encodings; a physical encoder for an external source remains a separate requirement.
+
+Conjugating \(V\) by flips on both data wires gives controlled \(Z\). Conjugating the target by Hadamards gives controlled \(X\). One-qubit gates and controlled \(X\) synthesize the finite unitary by the decomposition of Barenco et al. [1]. Use Lemma 5 for each entangling gate.
+
+\textbf{An explicit budget.} With \(m>0\) entangling gates choose \(N\ge\max(3,\lceil2m\pi^2/\epsilon\rceil)\). Allocate a combined operator-norm error at most \(\epsilon/2\) to all one-qubit rotations, including bus and phase corrections. Dilation and the triangle inequality bound the channel error of a rotation by its operator error up to global phase. Replacing operations one at a time adds their bounds because all intervening channels are contractions. If \(m=0\), only rotation errors occur. \done
+
+\note{Given computable target gates and an accuracy, enumeration with certified strict upper bounds finds a phase word by density. Existence for arbitrary ideal matrices gives no algorithm to read unspecified real entries. A word of \(L\) uses with per-call error \(\delta\) in the same complete norm has an additional bound \(L\delta\) for composable memoryless implementations. A fixed hardware error floor may prevent convergence.}
+\footnotehint{The minimum number of instrument types of any kind here is one. With zero calls the controller receives no information about its quantum input. Three working wires alone need not hold an arbitrary target register.}
+
+\npage{09}{EXACTNESS}{A binary test beyond any fixed list}
+\begingroup\fontsize{11.25}{14.02}\selectfont\setlength{\parskip}{4.8pt}
+\sub{Theorem 7 \quad Exact coverage fails even with random choices}
+Consider a finite library of finite-dimensional instruments with finite outcome sets. Include in it all supplied quantum states and any fixed encoders. Allow wiring, classical feedback, arbitrary independent classical randomness and countably many possible finite histories. Require termination with probability one on every input. There is a sharp binary qubit measurement, specified by an integer prime, which the device cannot realize exactly.
+
+\textbf{The finitely generated coefficient field.} Let \(F\subset\mathbb C\) be the field generated over \(\mathbb Q\) by all matrix entries of the primitive quantum maps and their conjugates. Use unnormalized branches. Products, tensoring, partial traces and evaluation of effects of fixed finite histories stay inside \(F\). Random choices can give external nonnegative scalar weights to such histories. No new quantum matrix is supplied as a free setting.
+
+There is a finite transcendence basis \(T\) such that \([F:\mathbb Q(T)]=D<\infty\). If an algebraic \(\alpha\) belongs to \(F\), its degree over \(\mathbb Q\) is at most \(D\). Indeed \(T\) stays algebraically independent over the algebraic extension \(\mathbb Q(\alpha)\), so clearing denominators preserves linear independence of the powers of \(\alpha\) below its degree. Pick a prime \(p>D+1\). Then \(\zeta=\exp(2\pi i/p)\) has degree \(p-1\) by the shifted cyclotomic Eisenstein argument. Thus \(\zeta\notin F\).
+
+\textbf{Extremality blocks classical mixing.} Ask for the yes effect
+\[
+                  P=\frac12\begin{pmatrix}1&\bar\zeta\\ \zeta&1\end{pmatrix}.
+\]
+If realized, \(P=\sum_h c_h E_h\) with \(c_h\ge0\), \(E_h\ge0\) and entries of each \(E_h\) in \(F\). Fixing the random tape first and grouping identical finite yes histories gives this countable sum, even when the random tape has a continuous law. On the kernel of \(P\) every positive-weight term must vanish. Hence a nonzero such \(E_h\) has rank one on the line of \(P\) and is a positive scalar multiple of \(P\). Its lower-left to upper-left entry ratio equals \(\zeta\), contradicting field membership. \done
+
+\sub{Which exact target is physical?}
+A tunable phase shifter and a basis measurement specify this test in the ideal finite-dimensional model. The theorem applies to a target class containing all these tests. A device whose admitted targets are precisely its own finite words has a different exact question. No experiment certifies equality of an angle to infinitely many digits.
+
+\sub{Control experiment \quad Removing the interaction}
+Give the lab only one-site instruments, product scratch and classical communication. Every binary yes effect \(E\) on two qubits is separable, by summing the positive product effects of the leaves. For the Bell projector \(P_+\) onto \((\ket{00}+\ket{11})/\sqrt2\), product vectors give \(p=\tr(P_+E)\le\tr(E)/2\). If \(\|E-P_+\|\le e\), then \(1-e\le p\le3e\) by bounding the trace on the three orthogonal directions. Thus \(e\ge1/4\). Choose equiprobably among checking equal \(X\), opposite \(Y\), equal \(Z\) and always rejecting. Its effect \((I+2P_+)/4\) attains \(1/4\).
+
+\footnotehint{The coefficient argument uses just one two-outcome measurement. A free analog rotation, input-dependent random source, infinite-dimensional program state or operation defined only at an infinite terminal time changes the library.}
+\par\endgroup

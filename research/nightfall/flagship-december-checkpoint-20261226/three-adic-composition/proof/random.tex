@@ -1,0 +1,20 @@
+\npage{05}{RANDOMIZED PROGRAMS}{Can a random encoder do better?}
+It can. In this page's model, the decoder sees the complete message before the tests. The target-dependent encoder may randomize, and the two parties can share a random seed. The seed is independent of the target. Only the encoded trits can convey information about the target. Error is measured on the \emph{averaged} channel in each open slot.
+
+\sub{Proposition 3.1 \quad Three streams still win at high accuracy}
+Two streams can achieve error at most \(1/4\) with a constant number of extra trits. They cannot achieve any fixed error \(\epsilon<1/340\) for arbitrarily long words, even with unlimited shared randomness. Three streams achieve zero error. The bounds for two randomized streams are not claimed to be sharp.
+
+\textbf{Upper bound.} Pad to a multiple of four. Choose one of the four positions uniformly, using the same position in every block, and omit it. For each block encode its other three actions using \(18^3=5832<9^4=6561\) messages. Send the omitted position once using two trits if needed. The decoder supplies a fixed fallback in each missing slot. Any specified slot is exact with probability \(3/4\), and its error is at most one otherwise. Averaging costs at most \(1/4\). Padding and the common choice cost at most eight extra trits.
+
+\textbf{Lower bound.} For every unordered pair of actions fix one perfect distinguishing test from Lemma 2. Fix a shared seed and a message. In each slot, subject the resulting channel in turn to the 153 tests, including the decoder's private randomness in that channel. For candidate \(a\) let \(L_a\) be the sum of the probabilities of voting against it in its 17 tests. Then \(L_a+L_b\ge1\) for \(a\ne b\) by their common test. Decode the unique candidate with \(L_a<1/2\) if present and choose an arbitrary candidate otherwise.
+
+For the true action, the mean of each loss is at most \(\epsilon\) by the averaged-channel guarantee. Thus the chance of incorrectly decoding the symbol is at most \(34\epsilon\). The expected number of errors in the word is at most \(34\epsilon n\). The probability of at most \(n/10\) mistakes is therefore at least \(1-340\epsilon>0\).
+
+For each fixed shared seed there are at most \(3^b9^n\) decoded words. Each covers at most
+\[
+ \sum_{j\le n/10}\binom nj17^j\ \le\ (1+17/153)^n153^{n/10}
+          =\left((10/9)153^{1/10}\right)^n
+\]
+targets within that radius, by weighting the binomial expansion with \(153^{-j}\). The base is strictly below two. Even after averaging over seeds the covered fraction of the \(18^n\) equiprobable targets tends to zero. This contradicts the positive lower bound. \done
+
+\footnotehint{Each test is a separate mathematical comparison of channels. The decoder needs no ability to reuse a physical sample. The distinction between randomized and deterministic messages matters even when each decoded action is itself allowed to be random.}

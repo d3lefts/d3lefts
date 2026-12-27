@@ -1,0 +1,3 @@
+PASS eps 0 all 32768 layouts, 13009 optimal, two optimal triples, strict penalty at least 1/36 otherwise
+PASS eps 1/6 all 32768 layouts, 7680 optimal, two optimal triples, strict penalty at least 1/162 otherwise
+PASS integer tickets on all 478 regions per witness. Other tolerances follow from the written inequalities.

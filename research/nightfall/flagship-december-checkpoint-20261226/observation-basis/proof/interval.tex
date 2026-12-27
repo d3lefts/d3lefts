@@ -1,0 +1,76 @@
+\npage{06}{CONTINUOUS READINGS}{Counting adjustable instructions}
+A real setting can encode infinitely many bits. Counting the real settings alone cannot settle the continuous problem. We instead count how many \emph{families} of settings suffice when the output changes continuously with the setting and input.
+
+\sub{The programming rule}
+Take \(I=[0,1]\). Each instruction is a jointly continuous function of finitely many real inputs and a setting in a \(\sigma\)-compact metric space, meaning a countable union of compact sets. Any finite number of arbitrary real constants is allowed. Finite circuits may copy wires, use a result again and make tuples. The choice of a circuit and its settings is specific to the requested observation. No limit is an instruction. Count the distinct instruction families in the library, irrespective of the number of uses.
+
+Two extensions of the rule will be considered separately. One allows an arbitrary policy choosing the next continuous circuit after reading the preceding transcript, with all readings visible. The other allows just the final output to be visible and permits countably many closed pieces with a circuit on each. Finite comparison trees with equality and strict inequalities between continuous quantities fall in the latter model because open subsets of \(I\) are countable unions of closed sets. The same holds for countable trees with finite terminating paths.
+
+\sub{Theorem 6 \quad / \quad The exact continuous minimum}
+For all continuous scalar readings \(f:I\to\R\), the least library size is the dominating number
+\[
+ \dd=\min\{|B|: B\subseteq\N^{\N},\
+      \forall a\in\N^{\N}\ \exists b\in B\ \exists k\ \forall n\ge k,\ a(n)\le b(n)\}.
+\]
+This holds for exact numerical values and even for the same fibres. The lower bound holds in each extension above. It already holds for continuous nondecreasing surjections of \(I\) onto \(I\). For the upper bound each instruction needs only one real setting in \(I\).
+
+\textbf{Two elementary facts.} For a list \(b_1,b_2,\ldots\), the sequence \(a(n)=1+\max_{j\le n}b_j(n)\) escapes every listed bound eventually. Thus \(\dd>\aleph_0\). Also \(\dd\le\cc\) by taking all sequences. We index positive scales by \(n\ge1\).
+
+For a library of size \(\kappa\), there are at most \(\max(\aleph_0,\kappa)\) finite circuit shapes with instruction names. For each shape the outputs lie in a countable union of compact families in the uniform metric. Indeed settings and constants range over a countable union of compact products, and evaluation on each such product times \(I\) is uniformly continuous. Include all finite output dimensions.
+
+\note{\textbf{Proof plan.} Each compact family has a uniform resolution at every scale. Choose a continuous reading that concentrates its changes into intervals too short for those resolutions while staying exactly constant between them.}
+
+\npage{07}{PROOF OF THEOREM 6}{A staircase that defeats a library}
+Suppose \(\kappa<\dd\). For each compact output family \(K\) on page 6 choose a positive integer sequence \(b_K\) so that for every \(g\in K\)
+\[
+       |u-v|\le1/b_K(n) \quad\Longrightarrow\quad
+              \|g(u)-g(v)\|\le 4^{-n}.                         \tag{2}
+\]
+Compactness gives equicontinuity, for instance by a finite uniform net. There are fewer than \(\dd\) sequences. Choose \(a\) so that for \emph{each} \(K\), \(a(n)>b_K(n)\) infinitely often. The good levels may depend on \(K\).
+
+\sub{A single continuous witness}
+Start with \(I\) of length \(\ell_0=1\). In each interval keep its two closed end intervals of length \(\ell_n=\min(\ell_{n-1}/4,1/(1+a(n)))\). Assign the \(2^n\) surviving intervals, in order, the successive dyadic ranges of length \(2^{-n}\). Interpolate linearly on those intervals and constantly across gaps. Deeper stages stay within each assigned range and preserve its endpoint values. The uniform limit \(f\) is continuous and nondecreasing, runs from zero to one and is constant on every closed gap. Let \(C\) be the intersection of the surviving sets.
+\begin{center}
+\begin{tikzpicture}[x=11.9cm,y=1.15cm]
+\foreach \x/\y in {0/0,0.1875/0.25,0.75/0.5,0.9375/0.75}{
+\fill[mist] (\x,0) rectangle ++(.0625,1.1);
+\draw[teal,line width=1.45pt](\x,\y)--++(.0625,.25);}
+\draw[copper,line width=1.05pt](.0625,.25)--(.1875,.25) (.25,.5)--(.75,.5) (.8125,.75)--(.9375,.75);
+\draw[slate](0,-.07)--(1,-.07);
+\node[left,slate,font=\scriptsize] at (0,0){0};\node[right,slate,font=\scriptsize] at (1,1){1};
+\end{tikzpicture}\par
+\mini{Two levels with quarter-length children. Copper gaps identify endpoints exactly.}
+\end{center}
+\textbf{The key estimate.} Inside any level-\(j\) interval with endpoints \(u,v\), suppose \(g\in K\) agrees on the two ends of every intervening gap. At a good level \(n>j\) telescope across the \(2^{n-j}\) descendants. The gaps cost zero and (2) bounds the remaining jumps. Thus
+\[
+                  \|g(u)-g(v)\|\le 2^{n-j}4^{-n}\longrightarrow0. \tag{3}
+\]
+Since \(f(v)-f(u)=2^{-j}\), no such \(g\) has the same fibres even on this part of \(C\).
+
+\textbf{Visible history.} A continuous first reading coarser than \(f\) must be constant. Indeed (3) collapses every interval's endpoints, and the gaps are constant. These values determine the whole function by continuity. After a constant answer the policy selects a fixed next circuit. Induction makes the whole transcript constant, even for arbitrary choices from previous answers.
+
+\textbf{Hidden history with closed pieces.} A countable closed cover of the compact space \(C\) has a member with relative interior by Baire's theorem. That member contains \(C\) inside some surviving interval. All its descendant gap endpoints belong to the same piece, so (3) contradicts equality of fibres there. This argument requires no continuity of the final relabelling. \done
+
+\npage{08}{PROOF OF THEOREM 6}{What makes the bound sharp}
+The staircase proves a lower bound even if only distinctions matter. We now give an upper bound for the stronger task of returning the actual values.
+
+\sub{A cover by compact families}
+Take a dominating family of size \(\dd\). Close it under all finite alterations, without changing its size. Now each positive integer sequence is bounded at every index by a member \(b\). Use the families
+\[
+ K_{b,m}=\big\{f\in C(I,\R): \|f\|_\infty\le m,\
+ |s-t|\le1/b(n)\ \Longrightarrow\ |f(s)-f(t)|\le 2^{-n}
+ \ \text{for all }n\ge1\big\},
+\]
+using positive \(b(n)\) and integers \(m\ge1\). They are uniformly closed, bounded and equicontinuous. They are compact by Arzelà--Ascoli. Uniform continuity of each \(f\) supplies its sequence of resolutions, so the families cover \(C(I,\R)\).
+
+For each nonempty family take a continuous surjection from the usual Cantor set onto it [5]. On every complementary interval interpolate linearly between the endpoint functions in the uniform norm. This gives a continuous map \(p\mapsto f_p\) on \(I\). Indeed, along a sequence of shrinking gaps the two endpoint values tend to the same limit, and at a fixed gap ordinary linear interpolation is continuous. The map \((p,x)\mapsto f_p(x)\) is one jointly continuous instruction. One such instruction per family returns all the requested readings. This proves the upper bound. \done
+
+\sub{Three controls on the conclusion}
+\textbf{Free policy.} On the interval the same \(\dd\) families can generate arbitrary branching transcripts if the controller is supplied for free. For each possible chosen reading, fix a family and setting producing it. The policy selects those names. The lower bound is still forced by a single staircase transcript. Charging the policy gives the different problem on page 2.
+
+\textbf{Free decoding.} If observing extra information is allowed and every decoder is free, reading \(x\) once suffices to recover any \(f(x)\). For a staircase, that reading distinguishes points the staircase identifies. It changes the record, which can change privacy, cost and future predictions. Superposition results that allow arbitrary outer functions [3] use a related convention.
+
+\textbf{Changing exactness.} With real constants, fan-out and the instruction \((x,y,a)\mapsto xy+a\), Horner evaluation generates all polynomials. Uniform approximation then follows by the Weierstrass theorem. Turning a chosen approximating sequence into an exact value would require a limit rule and access to the sequence.
+
+\note{The upper bound counts distinct continuous families. A setting may be an exact real with infinite precision. No finite code, decidable selection algorithm or physical realization of every such family is assumed.}
+

@@ -1,0 +1,3 @@
+Cubic control: its Laurent identity does not force a grid collision.
+Active coordinates 1: 15 partitions, 8 infeasible, 2 diagonal, 5 off diagonal, all with a forced collision. Integer realizations and collision certificates checked.
+Active coordinates 2: 115975 partitions, 115174 infeasible, 7 diagonal, 794 off diagonal, all with a forced collision. Integer realizations and collision certificates checked.

@@ -1,0 +1,22 @@
+\npage{04}{Review extension A \quad / \quad Lemma 2 and Theorem 3}{Exactly when the third stream matters}
+Allow any fixed $|z|=1$ in the instrument on page 2. Each open call selects one of six ordered pairs and one of three guards (always, flag zero, flag one). A tester provides the flag and input and keeps all output wires. Use maximal half trace distance, including a possible reference. Define
+\[
+ c(z)=\frac{\Re z+\Im z-1/2}{2},\qquad
+ \Delta(z)=\sqrt{1-\max(0,c(z))^2}.
+\]
+\note{\bd{Proposed exact formula.} With deterministic encoding and a decoder allowed private randomness, the optimal worst-slot error with two ternary streams is $\Delta(z)/2$ whenever $2^n>3^b$. Here $b$ is the number of extra trits. The draft's $1/2$ threshold holds precisely for $\Re z+\Im z\le 1/2$.}
+
+\sub{Channel comparison}
+Different guards separate on $\ket{111}$ with a flag activating just one. For different active unordered pairs put ones on just one pair. That pair resets to zero, whereas the other leaves a one on a spectator. These distances equal one.
+
+Opposite orders of the same pair have the same click map. On the quiet space let $U=R\oplus z$, let $S$ interchange $01,10$, and put $L=U^\dagger SUS$. Direct multiplication gives
+\[
+ \det(tI-L)=(t-1)\bigl(t^2-2c(z)t+1\bigr).
+\]
+Only the quiet input block contributes to the difference, so concentrating all mass there is optimal. For a pure input with any reference, the overlap is $\tr(\rho L)$ with $\rho$ its pair marginal. Its range is the convex hull of the eigenvalues, attained even without a reference by choosing squared amplitudes. \refn{13} The nearest point to zero has modulus $\max(0,c(z))$. The pure-state distance formula gives $\Delta(z)$. The draft phase has $c=-3/20$.
+
+\sub{From distances to messages}
+There are $18^n$ target words and at most $9^n3^b$ messages. A collision forces error at least $\Delta(z)/2$ in a differing slot by the triangle inequality. Sending the unordered pair and guard and tossing a fair coin for orientation attains this bound. Three streams specify the call exactly. At $z=1$ the two-stream error drops to $\sqrt{15}/8$.
+
+\input{arc}
+\mini{The comparisons allow a separate probe for each pair of candidate channels. They do not provide a single measurement identifying all 18. Closed feedback histories, in which a tester cannot supply an arbitrary flag, pose a separate question.}

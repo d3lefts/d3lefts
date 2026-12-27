@@ -1,0 +1,21 @@
+\npage{02}{Quantum control \quad / \quad Theorems 4 and 6}{What one instrument buys}
+\textbf{Count the hardware accurately.} A call applies the ordered two-qubit instrument
+\[
+ A=R\oplus z\oplus0,\quad B=\ket{00}\langle11|,\qquad
+ R=\tfrac12\begin{pmatrix}1+i&1-i\\1-i&1+i\end{pmatrix},\quad
+ z=(-3+4i)/5 .
+\]
+The two effects test joint occupation. The state update rotates on the quiet branch and resets on a click. Reusing a detector requires a ready internal state. The controller can address either port order, react to the result, retain data, discard wires and relabel outputs. These resources belong in every comparison.
+
+\sub{One measurement already gives universal computation}
+Rudolph and Virmani prove $\mathrm{STP}=\mathrm{BQP}$ from a singlet/triplet measurement on pairs and a supply of maximally mixed qubits. \refn{1} This is a direct precedent for the broad slogan. A symmetry argument identifies a meaningful difference.
+
+Starting with maximally mixed qubits, every STP outcome map commutes with a common $SU(2)$ rotation. Conditioning, choosing another pair, relabeling and discarding preserve this invariance by induction. Every nonzero branch has single-qubit marginals $I/2$ after normalization. Extracting a bare $\ket0$ in a fixed external frame therefore requires some further resource in that model. NIGHTFALL supplies the frame in the update itself. Here the output must work on previously supplied data, including entanglement with a reference.
+
+\sub{Reset and preparation already share channels}
+Grudka et al.\ use two non-resetting channels to bring an arbitrary qutrit close to a pure state in three operations and approximate arbitrary real pure qutrits. \refn{2} Kjos-Hanssen and Lakshmanan study exact synchronizing words whose minimum lengths grow without bound as the channels vary. \refn{3} Stempin et al.\ use auxiliary letter qubits. \refn{4} Each comparison changes the allowed operations, the success condition or both. The sharp claim here fixes the instrument, the three-wire memory and the requested partial output. In particular a click may determine which two wires are returned.
+
+\sub{How the remaining operations fit}
+Threshold and Zeno control have substantial precedents. \refn{6} \refn{7} The specific economy comes from using $A^4=\operatorname{diag}(1,1,z^4,0)$ for phase and bus operations alike. Ordinary unitary synthesis, an isometric dilation and basis readout then give the finite-instrument claim. \refn{8}
+
+\note{\bd{Resource boundary.} The construction controls approximation error at finite size. A polynomial overhead theorem, an experimental demonstration and a fault-tolerance threshold would each require separate evidence.}

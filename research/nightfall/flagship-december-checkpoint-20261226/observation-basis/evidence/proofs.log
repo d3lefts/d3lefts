@@ -1,0 +1,7 @@
+PASS 1 codes 2 collision tables
+PASS 2 codes 16 collision tables
+PASS 3 codes 512 collision tables
+PASS 4 codes 65536 collision tables
+PASS the full branching example through 11 possible first readings
+PASS 6141 exact interval chains with nested end points, three shrink schedules, depth 10
+PASS 64 exact pairs for adaptive affine probes and the critical-point control

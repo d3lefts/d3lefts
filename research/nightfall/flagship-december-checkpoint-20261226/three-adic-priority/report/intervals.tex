@@ -1,0 +1,10 @@
+\par\smallskip\bd{Asymptotic error with two randomized streams}\par
+\begin{tikzpicture}[x=.052\linewidth,y=.46cm,font=\sffamily\footnotesize]
+\foreach \u/\v in {0/0,3.6/5,7.2/10,10.8/15,14.4/20,18/25}{
+\draw[line] (\u,.42)--(\u,2.08);
+\node[text=slate] at (\u,.02){\v\%};}
+\draw[slate!70,line width=3.5pt] ({72/340},1.8)--(18,1.8);
+\draw[teal,line width=4pt] ({72*.05309},.82)--({72*.11716},.82);
+\node[fill=white,text=slate,anchor=west] at (1.2,1.8) {Draft};
+\node[text=teal,anchor=west] at (8.7,.85){Review bounds};
+\end{tikzpicture}

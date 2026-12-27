@@ -1,0 +1,21 @@
+\npage{08}{Exactness \quad / \quad Theorem 7 and Bell control}{Which impossibility claims survive?}
+\sub{A sharp binary effect is enough}
+Nishimura and Ozawa established a zero-error obstruction for quantum Fourier transforms of arbitrary order in finitely generated uniform circuit families. Fenner states the underlying coefficient-field argument directly. \refn{17} \refn{18} Extremality under classical randomization is also established in quantum measurement theory. \refn{19} Deterministic programmable detectors have related orthogonality results under different programming assumptions. \refn{20}
+
+The draft combines two of these ideas in a useful small target. Include every supplied quantum state, map and encoder in a finite list. Their entries and conjugates generate a field $F$ of finite type over $\mathbb Q$. For a transcendence basis $T$, set $D=[F:\mathbb Q(T)]$. Algebraic elements of $F$ have degree at most $D$, since adjoining algebraically independent variables preserves their degree. For a prime $p>D+1$, put $\zeta=e^{2\pi i/p}$. Its degree is $p-1$, so $\zeta\notin F$.
+
+Any unnormalized finite yes-history has an effect $E_h\ge0$ with entries in $F$. Allow independent random tapes and termination almost surely. Grouping tapes by their countably many finite histories would require
+\[
+ P=\frac12\begin{pmatrix}1&\bar\zeta\\ \zeta&1\end{pmatrix}
+      =\sum_h c_h E_h,\qquad c_h\ge0 .
+\]
+Every positively weighted term vanishes on $\ker P$ by positivity. Any nonzero such effect must have entry ratio $(E_h)_{21}/(E_h)_{11}=\zeta$. No allowed history can do this. The argument needs the unnormalized branches, since conditioning can introduce denominators and classical mixtures can introduce arbitrary real weights.
+
+For the draft instrument alone the coefficient field is contained in $\mathbb Q(i)$, so $p=5$ works. For the order-three variant it is contained in $\mathbb Q(i,\sqrt3)$, so $p=7$ works. This assumes ordinary wiring and classical feedback with no additional quantum resource.
+
+\ibox{Priority assessment.}{The concise contribution is the rank-one history argument for a fixed input dimension and unrestricted classical mixing. Treat it as a focused extension. A freely tunable phase or quantum program changes the premise.}
+
+\sub{The Bell error follows from an existing trade-off}
+For a maximally entangled qubit pair $P_+$ against $(I-P_+)/3$, Cheng, Winter and Yu's Theorem 8 gives minimum type-II error $(1-\alpha)/3$ at type-I allowance $\alpha$. \refn{21} Uniform operator error $e$ bounds both, hence $e\ge(1-e)/3$. The homogeneous local verification effect with spectrum $1,1/3,1/3,1/3$ from the verification literature, accepted with probability $3/4$, gives $(I+2P_+)/4$ and error $1/4$. \refn{22}
+
+\mini{Keep this as a control experiment for removing the interaction. The precise single-copy number follows by balancing known errors.}

@@ -1,0 +1,5 @@
+'ReportSelection.works_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReportSelection.cost_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReportSelection.full_accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReportSelection.pair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReportSelection.disjoint_floor' depends on axioms: [propext, Classical.choice, Quot.sound]

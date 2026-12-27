@@ -1,0 +1,50 @@
+\input{design}
+\newcommand{\seriesname}{Priority review \enspace / \enspace 19.2}
+\newcommand{\shorttitle}{Three-adic composition \enspace / \enspace Literature and proof audit \enspace / \enspace 26 Dec 2026}
+\hypersetup{pdftitle={Three-adic composition -- global priority review},pdfauthor={NIGHTFALL Research -- AI-assisted technical review}}
+\newcommand{\refn}[1]{\hyperlink{ref#1}{\textsf{\footnotesize[#1]}}}
+\newcommand{\itemref}[4]{\par\noindent\hypertarget{ref#1}{}\hangindent=2.3em\makebox[2.3em][l]{\color{teal}\textsf{\bfseries #1}}\href{#2}{\textbf{#3}} #4\par}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\Id}{\mathbb I}
+\newcommand{\ud}{\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ibox}[2]{\par\textsf{\bfseries\color{copper}#1}\hspace{.45em}#2\par}
+\begin{document}\setup
+\fontsize{11.4}{14.25}\selectfont
+\pdfbookmark[0]{Priority verdict}{verdict}
+\eyebrow{01 \quad / \quad Determination under Evolution \quad / \quad Proof supplement 2}
+{\fontsize{29}{33}\selectfont\bfseries Three-adic composition\par}
+{\fontsize{17}{20}\selectfont\color{teal} Where the strongest priority claim lies\par}
+\byline\par\vspace{4pt}\halfline\vspace{3pt}
+\textbf{Lead with the instrument and its exact resource costs.} The closest studies separately establish a universal pair measurement, reset and preparation with common channels, and short-word questions for quantum automata. I found no source combining the specific ordered two-qubit update, optimal partial resets on three unknown wires and approximation of instruments on external registers under the same controls. \refn{1} \refn{2} \refn{3}
+
+\note{\bd{Proposed headline.} One fixed two-outcome instrument produces one clean wire in five calls, two in seven, and guarantees a click in ten. Each worst-case cost is optimal with three initial scratch wires and no replacements. The same device can approximate arbitrary finite qubit instruments given enough addressable memory and classical control.}
+\sub{Priority by result}
+{\small\sffamily
+\begin{tabularx}{\linewidth}{@{}p{.245\linewidth}p{.207\linewidth}Y@{}}
+\toprule
+\textbf{Supplement} & \textbf{Assessment} & \textbf{What merits emphasis}\\\midrule
+Thms.\ 4, 6 \enspace pp.\ 6--8 & Strongest candidate & Sharp costs for a specified update, with a direct compiler for external quantum data.\\
+Lemma 2, Thm.\ 3\newline pp.\ 3--4 & Specific construction & Pair-dependent tests for 18 calls. Standard counting then gives the stream threshold.\\
+Prop.\ 3.1 \enspace p.\ 5 & Bounds improved & A flag-dependent test gives a sharper converse. Random block coding improves the upper bound.\\
+Thm.\ 7 \enspace p.\ 9 & Focused extension & A single binary effect defeats mixing over almost surely finite branches. The underlying field argument has clear antecedents.\\
+Thms.\ 8--10\newline pp.\ 10--13 & Useful synthesis & Separate uniform access to one target from uniform access to the entire ideal class.\\
+Thm.\ 1 \enspace p.\ 2 & Direct precursor & An earlier wavelet dilation gives the linear map exactly, after coordinate reversal. \refn{9}\\
+\bottomrule
+\end{tabularx}\par}
+\sub{What changed during this review}
+Pages 4--7 give proposed extensions to the phase range, the reset certificate and randomized coding. These are additions to the saved draft. The original 12,093,235-word search and 11 Lean statements replayed. The additional phase certificate covers the continuum through polynomial identities. Independent specialist review is still needed.
+
+\mini{Scope \enspace Research draft 1 of \emph{Three-adic composition}, 15 pages, with its saved source archive. This assessment covers the supplement and its relationship to the flagship. It confers no global precedence, publication date or patent clearance.}
+\input{precedents}
+\input{geometry}
+\input{phase}
+\input{reset}
+\input{rate}
+\input{finite}
+\input{exact}
+\input{extended}
+\input{sources}
+\end{document}

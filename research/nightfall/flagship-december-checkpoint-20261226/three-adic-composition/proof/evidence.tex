@@ -1,0 +1,63 @@
+\npage{14}{CERTIFICATE}{What the checks establish}
+\sub{Exact traversal of the three-wire experiment}
+Scale each quiet matrix by 10. For pair \(ij\) and three-bit output index \(b\), let \(b'\) flip bit \(j\). If the current matrix has rows \(m_b\), its updated row is
+\[
+ m'_b=\begin{cases}
+  (5+5i)m_b+(5-5i)m_{b'}& b_i=0,\\
+  (-6+8i)m_b& b_i=1,\ b_j=0,\\
+  0 & b_i=b_j=1 .
+ \end{cases}
+\]
+Here the imaginary unit in a coefficient is distinguished from the wire subscript. Start with the identity. At each node check the nonzero rows, then visit all six children. This gives an exhaustive lower-bound certificate without any pruning or zero tolerance.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\bd{Calls}&\bd{Words}&\bd{One or more clean}&\bd{Two or more}&\bd{Forced click}\\\midrule
+0--4&1,555&0&0&0\\
+5&7,776&60&0&0\\
+6&46,656&804&0&0\\
+7&279,936&7,152&36&0\\
+8&1,679,616&55,440&564&0\\
+9&10,077,696&399,324&6,504&0\\\bottomrule
+\end{tabular}
+\end{center}
+The columns count clean output wires on the quiet path. The count is \(12{,}093{,}235\) words including the empty one. At depth \(d\) each scaled amplitude has modulus at most \(10^d\) by contractivity. Through the separate ten-step witness even the intermediate integer operations have magnitude below \(10^{12}\). Signed 64-bit arithmetic suffices.
+
+\sub{Independent calculations within the package}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule\bd{File}&\bd{Scope}\\\midrule
+\texttt{exhaust.cpp}&The full traversal above and a ten-step annihilating word.\\
+\texttt{check\_model.py}&A separate tensor calculation, orientation spectrum and probe, Zeno recurrences, 729 address products, and browser traces on 22 prefixes.\\
+\texttt{Triadic.lean}&Eleven algebraic statements including the writer law, the three quiet-product identities and scalar error inequalities.\\
+\texttt{build\_solid.py}&Binary 3D model with \(18^3=5{,}832\) distinct positions and \(69{,}984\) outward triangles.\\\bottomrule
+\end{tabularx}
+
+\footnotehint{The Lean checks use the usual foundational axioms. They do not formalize the traversal, channel universality, operational packing or access theorems in full. The lab uses exact integer arithmetic for branch weights. Its visible coordinates are a rendering.}
+
+\npage{15}{CONTEXT}{Prior work and interpretation}
+\sub{What is being compared}
+Universal computation from very small sets of operations has substantial precedents. Rudolph and Virmani [2] obtain universal quantum computation from singlet/triplet measurements and maximally mixed qubits. Their rotational symmetry is a virtue of that model. Here the instrument chooses a basis, updates the surviving state coherently and resets on a click. The target is simulation of a specified instrument on external input wires, including their correlations with a reference. The device itself contains a detector, a coherent interaction and a source of dissipation.
+
+Threshold detection and the Zeno route to entanglement precede this construction [3,4]. The particular question here is whether the same fixed pair map can supply its own scratch preparation, phase control, entangling routine and readout, and how many ternary coordinates the guarded actions require. The exact costs refer only to the displayed map. The larger question of priority would require a separate study.
+
+\sub{Sources and comparisons}
+\begingroup\small\setlength{\parskip}{5.2pt}
+[1] A. Barenco et al. \emph{Elementary gates for quantum computation}. Phys. Rev. A 52, 3457 (1995). \href{https://arxiv.org/abs/quant-ph/9503016}{quant-ph/9503016}. Finite unitary decomposition used on page 8.
+
+[2] T. Rudolph and S. S. Virmani. \emph{The two-qubit singlet/triplet measurement is universal for quantum computing given only maximally-mixed initial states}. Nature Communications (2023). \href{https://doi.org/10.1038/s41467-023-43481-y}{doi.org/10.1038/s41467-023-43481-y}.
+
+[3] X.-B. Wang, J. Q. You and F. Nori. \emph{Quantum entanglement via two-qubit quantum Zeno dynamics}. Phys. Rev. A 77, 062339 (2008). \href{https://doi.org/10.1103/PhysRevA.77.062339}{doi.org/10.1103/PhysRevA.77.062339}.
+
+[4] E. Blumenthal et al. \emph{Demonstration of universal control between non-interacting qubits using the Quantum Zeno effect}. \href{https://arxiv.org/abs/2108.08549}{arXiv:2108.08549}. Experimental context for the mechanism.
+
+[5] B. Nachtergaele, R. Sims and A. Young. \emph{Quasi-locality bounds for quantum lattice systems, Part I}. \href{https://arxiv.org/abs/1810.02428}{arXiv:1810.02428}. Locality beyond the elementary estimate on page 11.
+
+[6] M. E. Shirokov. \emph{Energy-constrained diamond norms and their use in quantum information theory}. \href{https://arxiv.org/abs/1706.00361}{arXiv:1706.00361}. Context for the reference-sensitive metric.
+
+[7] V. Anashin. \emph{Automata finiteness criterion in terms of van der Put series of automata functions}. \href{https://arxiv.org/abs/1112.5089}{arXiv:1112.5089}. Causal streams and \(p\)-adic maps.
+
+[8] V. Kliuchnikov and J. Yard. \emph{A framework for exact synthesis}. \href{https://arxiv.org/abs/1504.04350}{arXiv:1504.04350}. Arithmetic constraints on exact gate synthesis.
+\endgroup
+
+\footnotehint{Developed for D. J. Wright's \emph{Determination Under Evolution}, collected reader 19.2, Studies 00, 07 and 10, and the first observation supplement. AI-assisted proofs, exposition and software. No external referee review or hardware certification is asserted.}
