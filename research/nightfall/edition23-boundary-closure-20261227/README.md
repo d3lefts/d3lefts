@@ -6,8 +6,8 @@
 
 | Demand q | Price-certificate result |
 |---|---|
-| 319489 | 3159 ≤ h_price ≤ 4373 (new strict upper; exact minimum open) |
-| 319490–319492 | 3159 ≤ h_price ≤ 4374 (exact minimum open) |
+| 319489 | 3402 ≤ h_price ≤ 4373 (new strict upper; exact minimum open) |
+| 319490–319492 | 3402 ≤ h_price ≤ 4374 (exact minimum open) |
 | 319493–1323007 | h_price = 4374 (both formerly unresolved high cases now closed) |
 | 1323008 | h_price = 2673 (terminal-tier theorem; exact) |
 
@@ -22,6 +22,10 @@ For q=H−d, d=1,2, replace the nine removed cells in a deficient slice by ten d
 ## New initial-tier rounding and deletion-minimality
 
 [Proof and exact replay](rounding/README.md). If a balanced certificate W0 has cap λ for marginal/later labels and ≥λ+t hits per earlier label, then delete t witnesses. For excess r above earlier-tier demand, aggregate hits and integer cost give a price lower bound P_early+rc−floor(rt/λ), exactly the required price if rt<λ. At λ=2,r=t=1, this proves an upper certificate size 4373 at q=319489. Exact graph checks certify all 153 two-deletion perfect matchings, 18 one-deletion Hamilton cycles and 180 directed cross-slice adjacency degrees. Any further deletion fails for this specific W0; the other three lower-end demands require all W0. In general balanced OA18 slices, connected nonbipartite regularity gives a perfect 2-matching after a single deletion, so the simple deletion trick cannot close r=2..4.
+
+## Stronger low-end slice theorem
+
+[13-word exhaustive proof](ca13/README.md): 70,720,515 completed normalized thirteen-word covering arrays checked, plus 30,303 three-column and 5,963,100 four-column constructive prefix pruning checks. Every 13-word array admits a cover by ≤8 two-coordinate cells, excluding every 13-word fixed-x slice for the four low demands. Hence all four global lower bounds improve to 3402; the upper bounds and exact plateau/terminal values are unchanged.
 
 ## Further structural restrictions on low-end certificates
 
