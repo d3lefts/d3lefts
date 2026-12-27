@@ -1,0 +1,3 @@
+Sympy 1.14.0
+PASS: exact PG and comoving metric transforms; regular determinant; three-slope graph inversion; mass recovery from tilt; horizon spacelike graph criterion; Killing surface gravity; Ricci flatness in PG and static charts; Kretschmann invariant.
+Kretschmann = 48*M**2/r**6 ; horizon value = 3/(4*M**4)

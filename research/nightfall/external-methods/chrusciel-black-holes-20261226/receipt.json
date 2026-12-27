@@ -1,0 +1,28 @@
+{
+  "source_url": "https://homepage.univie.ac.at/piotr.chrusciel/teaching/Black%20Holes/BlackHolesVienna.pdf",
+  "source_title": "Geometry of Black Holes",
+  "source_author": "Piotr T. Chruściel",
+  "source_revision": "July 2018; dated 2018-08-15",
+  "retrieved": "2026-12-27 UTC (2026-12-26 local)",
+  "source_pdf_pages": 350,
+  "checker": "SymPy 1.14.0; exact symbolic; PASS",
+  "raw_source_excluded_from_archive": true,
+  "files": {
+    "source.pdf": {
+      "bytes": 7184152,
+      "sha256": "50cd4aa99775ea841b1cca1c721e71624f1c62bf5402bf8fe3212daeab4a94ef"
+    },
+    "schwarzschild_check.py": {
+      "bytes": 3125,
+      "sha256": "006632be5c29cad91eeb371c27d6d7c70ca7f311c9b4c8eff84281b297c02cac"
+    },
+    "schwarzschild_check.log": {
+      "bytes": 314,
+      "sha256": "1d33cd4dcdf3dec580325c1a14ca89e3adebed70767ad5f54ea6de9ed897d65f"
+    },
+    "CHRUSCIEL_BLACK_HOLES_INTAKE.md": {
+      "bytes": 10265,
+      "sha256": "1b1a2aeeb334321a67efdcfd463044bc2378b785a364cd66b5c105888e7529a0"
+    }
+  }
+}

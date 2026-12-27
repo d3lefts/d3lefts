@@ -13,7 +13,7 @@ Snapshot through December 26, 2026 Central / December 27 UTC. This is an index o
 
 Retained source manifests verify only exact selected archive members, not absent binaries or a full theorem build. Historical proof-package receipts and fresh independent computational checks remain different evidence classes. Original drafts and external materials keep attribution and rights boundaries. No private conversation transcripts, credentials, internal research statements, or unrelated dependencies are archived here.
 
-## December external intake index — 30 dated source notes
+## December external intake index — 31 dated source notes
 
 - [2026-12-05 MIYAMOTO ABC](external-ingestions/2026-12-05_MIYAMOTO_ABC.md)
 - [2026-12-06 DEEPMIND FORMAL PAPERS](external-ingestions/2026-12-06_DEEPMIND_FORMAL_PAPERS.md)
@@ -45,6 +45,7 @@ Retained source manifests verify only exact selected archive members, not absent
 - [2026-12-26 RICHTARIK CONVEX OPTIMIZATION RH](external-ingestions/2026-12-26_RICHTARIK_CONVEX_OPTIMIZATION_RH.md)
 - [2026-12-26 OPENFRONTIER 10K](external-ingestions/2026-12-26_OPENFRONTIER_10K.md)
 - [2026-12-26 MAPSYNTH](external-ingestions/2026-12-26_MAPSYNTH.md)
+- [2026-12-26 CHRUSCIEL BLACK HOLES](external-ingestions/2026-12-26_CHRUSCIEL_BLACK_HOLES.md)
 
 ## Additional already-indexed external-methods and transfer work
 
