@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15
+\usepackage[a4paper,left=23.5mm,right=23.5mm,top=25mm,bottom=23mm,headheight=24pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage{booktabs,tabularx,graphicx,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{112A41}\definecolor{teal}{HTML}{006B65}
+\definecolor{slate}{HTML}{455D71}\definecolor{mist}{HTML}{EAF4F2}
+\definecolor{line}{HTML}{C5D7DA}\definecolor{copper}{HTML}{9D441D}
+\definecolor{gold}{HTML}{EAB567}\definecolor{aqua}{HTML}{77DDC7}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={NIGHTFALL Research},pdfdisplaydoctitle=true,bookmarksopen=false}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus .5pt minus .5pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.26}
+\setlength{\emergencystretch}{1.4em}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\footrulewidth}{.45pt}
+\newcommand{\caps}[1]{{\sffamily\bfseries\fontsize{8.7}{10}\selectfont\textls[105]{#1}}}
+\newcommand{\mini}[1]{{\sffamily\small\color{slate}#1}}
+\newcommand{\bd}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\headone}[1]{{\bfseries\fontsize{24}{28}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{6pt}{\color{teal}\sffamily\bfseries\large #1\par}\nobreak}
+\newcommand{\eyebrow}[1]{\par{\color{copper}\caps{#1}}\par\vspace{1pt}}
+\newcommand{\note}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-20pt}\color{ink}\raggedright #1\end{minipage}}\endgroup\par}
+\newcommand{\npage}[3]{\clearpage\pdfbookmark[0]{#3}{p#1}\eyebrow{#1 \quad / \quad #2}\headone{#3}}
+\newcommand{\halfline}{\par{\color{line}\hrule height .6pt}\par}
+\newcommand{\byline}{\textsf{\bfseries NIGHTFALL Research}\hfill{\sffamily\small 27 December 2026}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\caps{NIGHTFALL \enspace / \enspace RESEARCH}}\fancyhead[R]{\color{teal}\caps{\seriesname}}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}\shorttitle}\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\newcommand{\gridmark}[2]{\begin{tikzpicture}[x=#1,y=#1,baseline=-0.5ex]
+\foreach \x in {0,...,2} \foreach \y in {0,...,2}{\draw[draw=line,thin,rounded corners=.55pt] (\x,\y) rectangle ++(.84,.84);}
+\foreach \x/\y in {#2} {\fill[teal,rounded corners=.55pt] (\x,\y) rectangle ++(.84,.84);}
+\end{tikzpicture}}
+\newcommand{\fourgrid}{\gridmark{.45cm}{0/2,1/2,0/0,1/0}}
+\newcommand{\sixgrid}{\gridmark{.45cm}{0/2,1/2,0/1,2/1,1/0,2/0}}
+\newcommand{\setup}{\color{ink}\setlength{\abovedisplayskip}{9.0pt}\setlength{\belowdisplayskip}{9.0pt}\setlength{\abovedisplayshortskip}{6.0pt}\setlength{\belowdisplayshortskip}{6.0pt}\linespread{1.055}\selectfont}
+
+\newcommand{\seriesname}{Distinguishability}
+\newcommand{\shorttitle}{Recovery, Optimization, and Certification \enspace / \enspace Edition 23}
+\hypersetup{pdftitle={NIGHTFALL | Recovery, Optimization, and Certification},pdfauthor={Devin J. Wright | NIGHTFALL Research},pdfsubject={A unified theory of distinguishability},bookmarksopen=true,bookmarksopenlevel=0}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\p}[1]{\hyperlink{page.#1}{p.\,#1}}
+\newcommand{\st}[1]{\textsf{\bfseries\color{copper}#1}\enspace}
+\newcommand{\sr}[1]{\hfill\textsf{\footnotesize\color{teal}#1}}
+\newcommand{\pf}{\textit{Proof.}\enspace}
+\newcommand{\qedx}{\hfill$\square$}
+\newcommand{\reg}[1]{\hyperlink{page.61}{\textsf{[Z#1]}}}
+\newcommand{\zen}[2]{\href{https://zenodo.org/records/#1}{#2}}
+\newcommand{\refnote}[1]{\par\vfill\halfline\mini{#1}\par}
+\newcommand{\pp}[3]{\clearpage\pdfbookmark[1]{#3}{entry#1}\eyebrow{#1 \quad / \quad #2}\headone{#3}\typeout{ROC-PAGE #1 = \thepage}}
+\newcommand{\sectionstart}[2]{\clearpage\pdfbookmark[0]{#2}{tier#1}}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\histo}[4]{\fill[#4] (#1,0) rectangle ++(#2,#3);}
+\newcommand{\start}{\setup\fontsize{12.35}{16.45}\selectfont\raggedbottom\setlength{\parskip}{8.35pt plus .2pt minus .5pt}}
+\renewcommand{\headrule}{\hbox to \headwidth{\color{line}\leaders\hrule height .6pt\hfill}}
+\renewcommand{\footrule}{\hbox to \headwidth{\color{line}\leaders\hrule height .6pt\hfill}}

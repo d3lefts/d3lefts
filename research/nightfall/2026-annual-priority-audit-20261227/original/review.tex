@@ -1,0 +1,163 @@
+\input{layout.tex}
+\renewcommand{\seriesname}{2026 \enspace / \enspace Priority review}
+\renewcommand{\shorttitle}{Devin J. Wright's research programme \enspace / \enspace Comparison as of 27 December 2026}
+\hypersetup{pdftitle={NIGHTFALL | Ten results from 2026},pdfauthor={OpenAI ChatGPT | Research assistance for NIGHTFALL},pdfsubject={Primary-source comparisons, exact checks and evidence limits}}
+\newcommand{\lit}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\arx}[2]{\lit{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\itemr}[3]{\textcolor{copper}{\bfseries #1}&\textbf{#2}& #3\\[5pt]}
+\newcommand{\tagr}[2]{\sub{#1 \enspace #2}}
+\newcommand{\paper}[1]{\textsf{\small\color{slate}#1}\par}
+\begin{document}
+\setup\fontsize{11.6}{15.25}\selectfont\raggedbottom\setlength{\parskip}{7pt}
+\npage{01}{Year in review \quad / \quad 27 December 2026}{Ten results worth defending}
+\mini{Devin J. Wright \enspace / \enspace NIGHTFALL \qquad Literature comparison and exact checks by ChatGPT}
+\note{\bd{The previous ranking favoured the latest manuscript.} Three earlier results belong near the top. They concern how much a single input matters, when patterns must repeat, and when classical queries can predict quantum output.}
+\smallskip
+\begingroup\fontsize{10.95}{13.8}\selectfont\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}p{.041\linewidth}p{.261\linewidth}Y@{}}
+\toprule
+&\bd{Question}&\bd{What NIGHTFALL adds}\\[3pt]\midrule
+\itemr{01}{Polynomial collisions \ \p{2}}{A finite test decides whether raising every input to the same power can ever make a polynomial map one-to-one over a number field.}
+\itemr{02}{Influential inputs \ \p{2}}{The best possible exponent for functions built from pairs survives arbitrarily rare inputs and unlimited alphabet sizes.}
+\itemr{03}{Repeated patterns \ \p{3}}{Exact lengths forcing four or five matching interleaved groups are \textbf{20} and \textbf{31}. One fewer can fail in each case.}
+\itemr{04}{Cost of proof \ \p{3}}{Buying protection against one more erasure can make proving the price almost exponentially easier. The largest drop is determined to leading order.}
+\itemr{05}{Quantum queries \ \p{4}}{The number of classical readings needed to predict an acceptance probability can scale linearly with shared information. Some families require it.}
+\itemr{06}{Fields at one instant \ \p{4}}{A precise list of wave and spatial motions is incompatible with any positive state on the full product algebra in two or more spatial dimensions.}
+\itemr{07}{Lost signs \ \p{5}}{For a real vector recovered up to sign, choosing directions freely takes $n+1$ readings. Continuous choices take $2n-1$.}
+\itemr{08}{Quantum products \ \p{5}}{A formal product respects all the identities between the specified local field observables, even on restricted open sets.}
+\itemr{09}{Quantum memory \ \p{6}}{On one 18-qubit support, changing phases can reverse which task needs more sites. The two tasks are identifying a state and recovering a qubit.}
+\itemr{10}{Material clocks \ \p{6}}{Three fixed pairs of clock schedules expose a first-order defect. Calibration before choosing the pairs reduces the count to two.}
+\bottomrule
+\end{tabularx}
+\endgroup
+\sub{One result the ranking would otherwise hide}
+The November projection bound predates a December paper giving the same upper estimate plus a matching lower bound. The dated comparison on \p{7} explains exactly which part the earlier record supports.
+
+\refnote{Rank reflects the mathematical advance over the closest work located, scope and checkability. It is a judgment within the records recovered through 27 December. Page 7 records a dated overlap and the coverage limits.}
+
+\npage{02}{Arithmetic and probability}{Where the claim gets stronger}
+\tagr{01}{One test for infinitely many powers}
+\paper{\zen{25438789}{Effective Finite Structural Classification} \enspace / \enspace Reader 283--293, Theorems 1--2 and Corollary 6}
+\textbf{Earlier work.} The Alpöge--Anonymous--Claude programme, in Sernau's development, supplies the crucial \lit{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Corollaries/PowerSum/LowerBound.lean}{power-sum noncancellation theorem} and the \lit{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}{example $x^n+3y^n$ over the rationals}. \arx{0704.1747}{Aliev--Smyth} and \arx{0911.2594}{Leroux} treat families of roots of unity and their computation.
+
+\textbf{The advance.} Given a polynomial map $F$ over a number field $K$, compute a finite catalogue of collision families, including cases with zero coordinates. Beyond one computable cutoff the catalogue captures every collision of $F(x_1^n,\ldots,x_d^n)$, uniformly over the inputs. If one positive exponent works, then beyond the cutoff success is equivalent to being coprime to the number of roots of unity in $K$. Otherwise the catalogue gives collisions for every exponent.
+
+\textbf{A useful boundary.} For two rational inputs and total degree at most two, test only the nine inputs in $\{-1,0,1\}^2$. Distinct outputs there suffice for eventual success at odd powers. The cubic $G(x,y)=2x+(y-x)(xy-1)$ separates all nine, yet the inputs $(2,2)$ and $(2,1/2)$ collide after every power. The evidence package checks this identity symbolically. The general classification relies on the imported theorem.
+\halfline
+\tagr{02}{A rare input can still matter}
+\paper{\zen{24516569}{Quadratic Influence Beyond the Boolean Cube} \enspace / \enspace Reader 601--614, Theorems 1.1 and 1.4}
+\textbf{Earlier work.} \arx{1706.03670}{Defant, Masty\l o and P\'erez} had exponent two for fair bits at fixed degree. \arx{2611.09773}{Turturean} treats every degree. For arbitrary finite product laws, \lit{https://github.com/anaxia-research/ddd/blob/v1.0.0/preprintInfluenceBounds/main.tex}{Bhattacharjee's November theorem} has variance exponent $5/2$ and a penalty depending on alphabet size. Its influence convention is twice NIGHTFALL's.
+
+\textbf{The advance.} For $|f|\le1$ built from single inputs and pairs of independent inputs, some coordinate has influence at least $\operatorname{Var}(f)^2/105.42$ in the finite case. Influence is half the mean squared change under independent replacement. The supremum obeys this bound on arbitrary products. Neither alphabet size nor rare outcomes weaken it. Averaging $n$ fair signs gives variance $1/n$ and influence $1/n^2$, so the exponent is optimal. The constant may improve.
+\refnote{A fresh exact check of the interpolation inequality found 37 rectangles and 925 nonnegative coefficients. This verifies the numerical lemma. The unrestricted higher-degree exponent question lies outside this result.}
+
+\npage{03}{Combinatorics and certification}{Two sharp limits}
+\tagr{03}{Patterns forced by every ordering}
+\paper{\zen{24699759}{Exact Forcing Thresholds for Consecutive Four- and Five-Shuffles} \enspace / \enspace Reader 756--761}
+\textbf{The problem.} In a list of distinct numbers, find a consecutive stretch that splits into $k$ interleaved subsequences. Each must have the same relative order and contain at least two entries. For example, $(1,4,2)$ and $(3,6,5)$ both go from smallest to largest to middle.
+
+\textbf{Earlier work.} \lit{https://publications.mfo.de/bitstream/handle/mfo/4113/OWR_2024_06.pdf?sequence=4}{Bevan, Elvey Price and Felsner} used overlapping windows for increasing or decreasing \emph{pairs}. They established acyclicity through five groups and reported a longest five-group pair avoider of length 43. NIGHTFALL also computes the pair-only thresholds.
+
+\begingroup\small\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+\bd{Groups}&\bd{Pairs only}&\bd{Any length}&\bd{Longest avoider}&\bd{Window paths}\\\midrule
+Four &26&\textbf{20}&19&302\\
+Five &44&\textbf{31}&30&107,480\\\bottomrule
+\end{tabularx}\endgroup
+
+\textbf{Fresh check.} I rebuilt the window graph from all $8!$ and $10!$ orderings. Each remaining path fixes enough comparisons to certify a partition. Triples suffice on all 302 four-group paths and 107,472 five-group paths. The other eight close with quadruples in this test. All 24 and 55 eligible stretches of the two shorter witnesses fail. The counts refer to paths, each of which can represent many orderings.
+\halfline
+\tagr{04}{A higher price can need a much shorter proof}
+\paper{Recovery, Optimization, and Certification, Edition 23 \enspace / \enspace Theorem 20, Reader 53--58}
+Each requirement lists reports that distinguish a pair of possibilities. Buy the fewest reports meeting every requirement at least $q$ times. The proof size $H_q$ counts the fewest requirements that still force that minimum price. \arx{1910.07672}{Minimum optimum-preserving subsets} and \arx{2109.06042}{multiple hitting sets} were already studied.
+
+\textbf{The advance.} On the same $N$ reports, for fixed $q\ge1$, the largest possible ratio is
+\[
+ \max\frac{H_q}{H_{q+1}}\ \sim\ \frac{2^{1-q}}{N}\binom{N}{\lfloor N/2\rfloor}.
+\]
+This holds even when the price rises by just one. Near the maximum, deleting a vanishing fraction of the stronger proof leaves rows sharing the same $q$ reports and otherwise disjoint. This counts witnesses, with unit costs and feasible demand $q+1$.
+\refnote{One replayed example uses seven reports. The price rises from four to five and its shortest proof drops from nineteen requirements to three. Nine such finite checks test the construction. The asymptotic upper bound is analytic.}
+
+
+\npage{04}{Quantum information and quantum fields}{Which assumptions changed?}
+\tagr{05}{Estimating a quantum answer from correlated data}
+\paper{\zen{24511398}{Dimension-Free Classical Simulation} \enspace / \enspace Reader 577--600, Theorems 1.1--1.3}
+\textbf{Earlier work.} \arx{2611.09773}{Turturean} resolved the influential-variable conjecture on the uniform Boolean cube. \arx{2609.35327}{Girish, Mittal, Nehoran and Raz} treated fixed-bias bits and uniform fixed-weight inputs. Product laws are only one way inputs can be structured.
+
+\textbf{The advance.} Allow any known joint distribution on finitely many finite-valued inputs. Measure their dependence by $C_W$, the least information a hidden variable must share with the input to make the coordinates independent once that variable is known. A deterministic classical procedure reads original coordinates. It never gets to see the hidden variable.
+
+For fixed quantum query count, accuracy and allowed failure probability, $O(1+C_W)$ readings suffice to estimate the quantum algorithm's acceptance probability on most inputs. Some constant-query examples require order $C_W$ readings, even with both accuracy and failure probability fixed at $1/4$. The \zen{24522932}{staged result} improves the dependence on degree and error.
+
+\textbf{Limit.} This is a worst-case cap on the number of readings for an average-case accuracy promise. It gives no comparable bound for running time or for simulating every input. A large $C_W$ can overestimate the cost of an individual problem.
+\halfline
+\tagr{06}{What cannot act at one instant}
+\paper{Spatial motion and a single wave generator \enspace / \enspace Reader 447--455, Theorem 1.1}
+\textbf{Earlier work.} \arx{hep-th/9811222}{Torre--Varadarajan} found failures of unitary evolution between generic slices in a Fock representation. \arx{hep-th/9908011}{Helfer} studied implementation in Hadamard representations. \arx{2405.01201}{Thiemann} addresses the spatial representation problem.
+
+\textbf{The advance.} In spatial dimension at least two, assume a scalar field and its momentum obey the exact canonical commutation relations at fixed nonzero $\hbar$. Ask for one wave generator, a localized volume-preserving stretch and specified local translations to act by their exact commutators with these fields. No normalized positive state can assign finite expectations to \emph{every} product in this algebra. Positivity and the translation laws imply local continuity on a smaller box. It needs no preferred vacuum.
+
+\textbf{Boundary.} One spatial dimension admits a massless example on the circle. The obstruction requires simultaneous operations on one common domain. It does not exclude observables smeared in time, a lone wave action or every quantum theory of gravity.
+\refnote{The two results answer different questions. Row 05 concerns classical access to a probability. Row 06 concerns existence of a numerical state with prescribed algebraic actions.}
+
+\npage{05}{Measurement and algebra}{Two restrictions that matter}
+\tagr{07}{The cost of choosing measurements continuously}
+\paper{\zen{24518260}{Adaptivity, Continuity, and the Exact Limits of Real Phase Retrieval} \enspace / \enspace Reader 719--739}
+\textbf{The problem.} To recover a real vector $x$ up to a global sign, each measurement returns the square of a linear reading. You may choose the next measurement using all earlier answers.
+
+\textbf{Earlier work.} \lit{https://eurasip.org/Proceedings/Ext/SampTA2013/papers/p564-ehler.pdf}{Ehler and Kunis} give an adaptive procedure using $n+\ell-1$ readings when $\ell$ coordinates are nonzero. \arx{1307.7176}{Fickus et al.} distinguish almost-everywhere recovery from recovery of every input. The fixed-frame threshold $2n-1$ is established. I could verify only the abstract of \lit{https://doi.org/10.1137/1.9781611976014.9}{Charikar, Wu and Ye} on discrete signals.
+
+\textbf{The advance.} For every $n\ge2$, unrestricted adaptive choices take exactly $n+1$ measurements. Requiring the \emph{oriented measurement vector} to depend continuously on attainable answers raises the minimum to $2n-1$. These counts agree at $n=2$. Continuity of a measurement as a function of $x$ alone would be a weaker condition.
+
+\textbf{One short of the threshold.} When $r\le\|x\|\le R$ with $0\le r<R$, at $2n-2$ readings the best worst-case error up to sign is exactly $(R-r)/2$. A continuous adaptive procedure achieves it. Fixed frames approach the same value but none achieves it. The sharp continuity and attainment comparison carries the strongest priority claim here.
+\halfline
+\tagr{08}{A formal quantum product on actual field functions}
+\paper{Conditional Realism \enspace / \enspace Reader 498--502, Theorem 15.1 and Lemma 15.4}
+\textbf{Earlier work.} The \arx{1509.09160}{Gutt or PBW product} is established. \arx{1110.5232}{Fredenhagen and Rejzner, Theorem 3.1}, identify products of normalized local observables on an unrestricted configuration space. \arx{1202.5575}{Whitney quantization} provides a finite-dimensional precedent for using flat functions.
+
+\textbf{The advance.} On a restricted open set, two nonzero local observables can multiply to zero everywhere. NIGHTFALL identifies \emph{all} polynomial relations of the admitted integrated observables using their derivatives at each record. It shows the PBW construction respects those relations. Two sums of ordinary products representing the same function therefore give the same element under the symmetrized map.
+
+\textbf{Limit.} The field domain is open in smooth canonical coordinates, with unrestricted tangent variations. The classical bracket is carried over exactly when one entry is local. This is a power-series construction. Convergence and positive numerical states at a fixed $\hbar$ require separate arguments.
+\refnote{The common-domain obstruction on page 4 explains why one cannot infer a physical representation of the entire sharp-time algebra from the formal product on this page.}
+
+\npage{06}{Two inverse problems}{What does a local reading reveal?}
+\tagr{09}{Knowing a state and recovering a qubit}
+\paper{Local determination and recovery of a logical qubit \enspace / \enspace Reader 387--401, Theorem 1}
+\textbf{Earlier work.} \arx{1503.05421}{Wu et al.} study how local data determine a stabilizer state. \arx{quant-ph/9901025}{Cleve, Gottesman and Lo} study recovery of quantum secrets from shares. The distinction between state identification and decoding is familiar.
+
+\textbf{The advance.} Keep the same 18-qubit support and change only the phases. Let $K$ be the smallest size up to which \emph{all} local density matrices together identify one distinguished state among all states. Let $Q$ be the fewest sites in \emph{one} retained region from which a decoder recovers every encoded qubit.
+
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}crl@{}}\toprule
+\bd{$K$}&\bd{$Q$}&\bd{What the same support permits}\\\midrule
+6 & 6 & Both tasks have threshold six.\\
+6 & 7 & Identifying the state needs smaller regions.\\
+7 & 6 & Decoding needs a smaller region.\\
+7 & 7 & Both tasks have threshold seven.\\\bottomrule
+\end{tabular}\end{center}
+Sharing a bit across $m\ge2$ blocks gives exactly the integer pairs $5m+1\le K\le Q\le 6m+1$ on $17m+1$ sites. For this family, the gap can grow with the memory size. Each threshold counts region size under its own information rules.
+\halfline
+\tagr{10}{Exposing a disagreement between clock orders}
+\paper{Conditional Realism \enspace / \enspace Reader 470--474, Theorems 5.1 and 6.1 \enspace / \enspace Summary on p.\ 34}
+\textbf{Earlier work.} \arx{gr-qc/9409001}{Brown and Kucha\v{r}} construct commuting material clocks. \arx{gr-qc/9601038}{Markopoulou} gives the density equation. \arx{1805.10673}{Clock compass} methods already recover gravitational information from clocks.
+
+\textbf{The advance.} Reverse two local clock advances, then apply the same further advance to both histories. The change in squared lengths reveals the unknown order defect. In the four-parameter first-order model, two schedule pairs suffice, and are necessary, if the momentum direction is calibrated first. Three fixed pairs are necessary and sufficient when the design must work for every direction.
+
+\textbf{Limit.} The count is in pairs of schedules. The displayed experiment uses eighteen scalar coefficient fields plus first-order data. It assumes the stated local clock Hamiltonian and covariance laws. Nothing in this count makes three a universal number of operations in physics.
+\refnote{Fresh check. All 10,220 tested triples and directions gave full rank, including directions chosen to reduce the rank of two individual pairs. The general all-direction proof is in Theorem 6.1.}
+
+\npage{07}{Attribution and scope}{The earlier result worth dating}
+\sub{11 November \enspace / \enspace Deterministic row projections}
+\textbf{One clear overlap.} For a consistent linear system, repeatedly project onto the equation whose hyperplane is farthest away. Start at zero. The \lit{https://github.com/d3lefts/d3lefts/blob/21628d4b82089818bfa372a744be24c783cb557c/research/nightfall/2026-11-kaczmarz-logfree/PROOF.md}{NIGHTFALL commit dated 11 November} contains a deterministic bound below $n/\varepsilon^2$ projections to reach residual $\|Ay-b\|\le\varepsilon\|A\|_{\rm op}\|x_*\|$, where $Ax_*=b$ and $A$ has $n$ columns. It bounds the first successful iterate. The sharper multiplier is $\|A\|_F^2/\|A\|_{\rm op}^2$ in place of $n$.
+
+\textbf{What predates it.} \lit{https://www.auai.org/uai2016/proceedings/papers/77.pdf}{Nutini et al.} already gave the rule and exact decrease identity. \arx{2207.03388}{Steinerberger's 2023 estimate} included a logarithm. An \arx{2610.25469}{October 2026 randomized result}, Corollary 2, already implies the same order of growth for existence. \lit{https://hexagonmath.org/2612.04726v1}{Lavault's 20 December preprint} gives the deterministic bound and adds a matching-order lower bound. The repository date supports early documentation of the upper bound. It cannot settle first discovery or establish who saw whose work.
+
+\textbf{Why the argument is short.} The decrease in squared distance to $x_*$ at step $t$ is the largest squared normalized row residual. It dominates their average weighted by squared row norms, namely $\|Ay_t-b\|^2/\|A\|_F^2$. Summing the decreases proves the bound directly.
+\halfline
+\sub{What else moved down}
+\textbf{Edition 23.} I gave less weight to simultaneous endpoint constructions, the nine-qubit example about future observations and the block example separating search from verification. The proof-cost law on page 3 has a sharp general converse. The names recovery, optimization and certification organize the work. They do not themselves establish priority.
+
+\textbf{Numerical records.} The December reconciliation recorded 97 merged submissions out of 126, including consolidations. The \lit{https://github.com/teorth/optimizationproblems/blob/main/constants/1b.md}{minimum-overlap ledger} credits NIGHTFALL's bounds and lists subsequent stronger upper witnesses. Counting merges as independent discoveries would overstate the record.
+\halfline
+\sub{Scope of the comparison}
+I matched all 17 entries in the \lit{https://zenodo.org/communities/nightfall-research/records}{Zenodo collection} to the Edition 23 reader by title and subject. I also screened the recovered September material, October's 40 dossiers, the November claim catalogue and December research records. Coverage before September is incomplete. Later working copies can differ from public releases.
+\refnote{This targeted international literature search carries no independent referee verdict. A theorem in a manuscript, a reproduced calculation and an established priority date are separate claims. The evidence archive records sources and checks.}
+\end{document}

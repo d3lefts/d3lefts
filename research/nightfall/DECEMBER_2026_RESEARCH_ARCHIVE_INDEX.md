@@ -35,6 +35,8 @@ Retained source manifests verify only exact selected archive members, not absent
 
 - [Multi-erasure extremal law](multi-erasure-extremal-law-20261227/README.md): new sharp fixed-h asymptotic for H₁/Hₕ, maximizing common-core phase transitions, general q<h two-sided bounds, and a minimal-price-rise construction. 53 finite catalogues, 16,128 critical witnesses, 304 suspension identities and separate analytical review; targeted priority comparison only.
 
+- [2026 annual priority audit and independent reconciliation](2026-annual-priority-audit-20261227/README.md): 19 original evidence members and 17 manifest checks, 115 source queries, independent default plus UBSan replay passed; adds checksum-pinned phase retrieval comparator, multi-erasure theorem link and exact projection-chronology scope. No exhaustive annual or worldwide priority claim.
+
 ## December external intake index — 37 dated source notes
 
 - [2026-12-05 MIYAMOTO ABC](external-ingestions/2026-12-05_MIYAMOTO_ABC.md)

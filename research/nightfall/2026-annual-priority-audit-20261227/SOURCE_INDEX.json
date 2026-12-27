@@ -1,0 +1,109 @@
+{
+  "archive_name": "NIGHTFALL_2026_Priority_Evidence.zip",
+  "archive_size": 37008,
+  "sha256": "59231d4d5355d9158e0093f36b1cc935b0c8e206d602f92c9ad0b6ce3a223335",
+  "zip_crc_pass": true,
+  "original_members": 19,
+  "verified_manifest_entries": 17,
+  "pdf_name": "NIGHTFALL_2026_Priority_Review.pdf",
+  "retrieved_pdf_size": 373598,
+  "retrieved_pdf_sha256": "90670158f99aa38fd96981b1565507255889e35ac0ec90e81f6b72e3f19aa594",
+  "author_pre_upload_sha256": "9a2722ed1d58bce7b1e26275af2cd286bcb5e58fb0c6eba5e9fd5145474b2b06",
+  "files": [
+    {
+      "member": "NIGHTFALL_2026_Priority_Evidence/README.md",
+      "size": 6942,
+      "sha256": "ffbdc6282055aaa2a5d33d9366ae27567c2754eca716fd1a5f7ebf6014ab89de"
+    },
+    {
+      "member": "NIGHTFALL_2026_Priority_Evidence/REVIEW.sha256",
+      "size": 101,
+      "sha256": "9dc4b7c1fe2247eb9103a578d7469fc15ce4ccc70997119df16ec38f8e6e6fad"
+    },
+    {
+      "member": "NIGHTFALL_2026_Priority_Evidence/SHA256SUMS",
+      "size": 1317,
+      "sha256": "1a6d57a8d11efbdbcb951992c5d0e9623d0b3496461f26a2804c1002a455aa09"
+    },
+    {
+      "member": "NIGHTFALL_2026_Priority_Evidence/audit.log",
+      "size": 1050,
+      "sha256": "3aabb0385021a91d47bda28b70c0faa4c9d7ad11959074ecbbdbc49c3bce5a5f"
+    },
+    {
+      "member": "NIGHTFALL_2026_Priority_Evidence/audit.py",
+      "size": 4367,
+      "sha256": "b33183abd0b94bf91804777610b3ac17e6cbb58b87ba54a7bf8f0673e5a2a1ec"
+    },
+    {
+      "member": "NIGHTFALL_2026_Priority_Evidence/clock_check.log",
+      "size": 130,
+      "sha256": "221e7eb2b8fe3bf817429506f5ff434f123a9f96a610d513d39483ab966c1406"
+    },
+    {
+      "member": "NIGHTFALL_2026_Priority_Evidence/clock_check.py",
+      "size": 1725,
+      "sha256": "8f5224d5393ef87f21a010fd10f3e80f569392ea94ccba811a876494f381d349"
+    },
+    {
+      "member": "NIGHTFALL_2026_Priority_Evidence/git.csv",
+      "size": 2431,
+      "sha256": "601f6c814f818ce4799806e25158ec4f247e6a04022931ec8e420aad1f439cda"
+    },
+    {
+      "member": "NIGHTFALL_2026_Priority_Evidence/inventory.csv",
+      "size": 3347,
+      "sha256": "619f489f24837e3c018978a76f388a4986d39cd9245d8bbeed542da004d6f68c"
+    },
+    {
+      "member": "NIGHTFALL_2026_Priority_Evidence/layout.tex",
+      "size": 4946,
+      "sha256": "7aac4857b92f3074496d89a17bfbbd4862e7ae3fc7dcec188447273adcd94664"
+    },
+    {
+      "member": "NIGHTFALL_2026_Priority_Evidence/links.csv",
+      "size": 3235,
+      "sha256": "12fdc8cf822ec3a4693d71b5a314247e3f01b36b55d531ce57c41af5768130b7"
+    },
+    {
+      "member": "NIGHTFALL_2026_Priority_Evidence/reproduce.sh",
+      "size": 645,
+      "sha256": "f9ef9f602a46a71d38dbca46ec6f2ad7b4a542ba6f16734e17f5c6f6c98c2d2e"
+    },
+    {
+      "member": "NIGHTFALL_2026_Priority_Evidence/review.tex",
+      "size": 21319,
+      "sha256": "f9958413741dffe06f2a23653eb007fa5072d964525e3d5ff971471708f0e3c2"
+    },
+    {
+      "member": "NIGHTFALL_2026_Priority_Evidence/scope.md",
+      "size": 1392,
+      "sha256": "5ecaff6ce532a42fcdc8eeb69d770a11a878512e70833a2ed1d3d6f8ab647ca1"
+    },
+    {
+      "member": "NIGHTFALL_2026_Priority_Evidence/searches.csv",
+      "size": 17301,
+      "sha256": "38b1c252a969142e0802204e05954d9ef5ecf21fd91aeaae70750492b1482c36"
+    },
+    {
+      "member": "NIGHTFALL_2026_Priority_Evidence/shuffle.cpp",
+      "size": 5131,
+      "sha256": "0131c8ecbe94f3afb1875d29ca9aa55b9e1a9ba0cf9ed16d07454fe88c781ec2"
+    },
+    {
+      "member": "NIGHTFALL_2026_Priority_Evidence/shuffle.log",
+      "size": 395,
+      "sha256": "6d96b11ff44e1b0f1964aa8d58c6440c6163a9410c5782dec46dae6a01be2826"
+    },
+    {
+      "member": "NIGHTFALL_2026_Priority_Evidence/sources.csv",
+      "size": 7702,
+      "sha256": "ad3dc08007003288030c7120098eb5cde539837b307d486ba3c3865f0266d567"
+    },
+    {
+      "member": "NIGHTFALL_2026_Priority_Evidence/ubsan.log",
+      "size": 395,
+      "sha256": "6d96b11ff44e1b0f1964aa8d58c6440c6163a9410c5782dec46dae6a01be2826"
+    }
+  ]
+}

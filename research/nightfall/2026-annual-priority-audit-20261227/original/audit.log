@@ -1,0 +1,14 @@
+Rational linear grid exceptions -2 -1 -1/2 0 1/2 1 2
+Cubic on the nine points [-2, -3, -6, 1, 0, -1, 6, 3, 2]
+Laurent identities G(t,t) = G(t,t^-1) = 2t confirmed identically
+Influence interpolation 37 boxes 925 coefficients 921 positive; cover area 1 ; C2 < 105.42
+Mean of fair signs: variance squared = max influence, n=1..9
+Catalogue (q,n,m) (1, 4, 3) prices and shortest witness counts [(3, 7), (4, 2)]
+Catalogue (q,n,m) (1, 5, 3) prices and shortest witness counts [(3, 8), (4, 2)]
+Catalogue (q,n,m) (1, 6, 4) prices and shortest witness counts [(4, 19), (5, 3)]
+Catalogue (q,n,m) (2, 4, 3) prices and shortest witness counts [(4, 7), (5, 2)]
+Catalogue (q,n,m) (2, 5, 3) prices and shortest witness counts [(4, 8), (5, 2)]
+Catalogue (q,n,m) (2, 6, 4) prices and shortest witness counts [(5, 19), (6, 3)]
+Catalogue (q,n,m) (3, 4, 3) prices and shortest witness counts [(5, 7), (6, 2)]
+Catalogue (q,n,m) (3, 5, 3) prices and shortest witness counts [(5, 8), (6, 2)]
+Catalogue (q,n,m) (3, 6, 4) prices and shortest witness counts [(6, 19), (7, 3)]
