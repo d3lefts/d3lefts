@@ -4,6 +4,8 @@ December 27, 2026. Companion source evidence for the fully consolidated flagship
 
 ## Preserve both proof-cost theorems
 
+**Subsequent closure:** the [general stability proof](../general-multi-erasure-stability-20261227/README.md) now extends the adjacent stability conclusion to all fixed q<h. It is a separate theorem, derived through paired-core rank loss and overlap-matching repair; both the ratio and stability conclusions belong in the final consolidation.
+
 The [general fixed-demand law](../general-multi-erasure-extremal-law-20261227/README.md) supersedes the **ratio statement** of Edition 23, Theorem 20: for each fixed q<h,
 
     max H_q/H_h ~ (B_N/N) 2^(1−q) max_{1≤a≤h−q} 2(h−q+1−a)(1−2^(−a)),

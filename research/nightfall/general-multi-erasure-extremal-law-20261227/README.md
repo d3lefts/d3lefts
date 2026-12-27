@@ -4,6 +4,8 @@ December 27, 2026. Extension of [Edition 23, Theorem 20](../edition23-complete-s
 
 **Consolidation scope:** this extends the adjacent-demand ratio in Edition 23, Theorem 20, but does not supersede its separate near-extremal stability theorem. Retain the latter in the adjacent case; see the [consolidation crosswalk](../2026-annual-priority-audit-20261227/CONSOLIDATION_CROSSWALK.md).
 
+**Subsequent extension:** the [general stability theorem](../general-multi-erasure-stability-20261227/README.md) now establishes the near-extremal sunflower structure for every fixed q<h as well. The ratio proof below is preserved intact.
+
 ## Theorem
 
 For a nonempty family of distinct subsets (rows) of an N-label universe I, each of size at least h, define C_d as the minimum number of labels meeting every row in at least d labels. Let H_d be the minimum size of a row subfamily with the same C_d. For *fixed* integers 1 ≤ q < h, put B_N = binom(N, floor(N/2)) and R_N(q,h) = max H_q/H_h over these families.
