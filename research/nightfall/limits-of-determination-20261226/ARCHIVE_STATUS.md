@@ -1,0 +1,3 @@
+# Repository archive status · December 26, 2026
+
+This is the exact author-review text source and reproducibility material of The Limits of Determination, not a Zenodo release or new Lean E2E receipt. The generated reference PDF SHA-256 is `42ad2b1f0804bc19ea27a87e50202a7bd1b1d5d37d07cec15495b354501cd0a2` and author-review source ZIP SHA-256 is `509cf5790e72ad84b0e71c0fe3842a3918010b77cefd2d69d07f1fb6b50a1435`. Source in this directory can be compiled as described in README.md. Published record identifiers, priority descriptions and formal proof status are unchanged. The earlier collected-edition hash and source lineage appear in the manuscript and README.

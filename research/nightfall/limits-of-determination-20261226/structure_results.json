@@ -1,0 +1,36 @@
+{
+  "tensor_codes": [
+    {
+      "L": 2,
+      "sites": 9,
+      "nonzero_codewords": 15,
+      "min_weight": 4,
+      "max_weight": 6,
+      "information_sets": 15,
+      "triple_checks": 84,
+      "embedding_dimension": 4
+    },
+    {
+      "L": 3,
+      "sites": 27,
+      "nonzero_codewords": 255,
+      "min_weight": 8,
+      "max_weight": 18,
+      "information_sets": 255,
+      "triple_checks": 2925,
+      "embedding_dimension": 6
+    },
+    {
+      "L": 4,
+      "sites": 81,
+      "nonzero_codewords": 65535,
+      "min_weight": 16,
+      "max_weight": 54,
+      "information_sets": 65535,
+      "triple_checks": 85320,
+      "embedding_dimension": 8
+    }
+  ],
+  "phase_threshold_profiles": 1092,
+  "result": "PASS"
+}

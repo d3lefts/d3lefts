@@ -1,0 +1,4 @@
+PASS inhomogeneous elliptic operator, [A,L] nonzero, 24 mixed pairs through power 4, rotation and sign controls
+PASS circle linear actions from quadratic words including zero modes 676
+PASS signed Fourier pairs 6400 opposite signs 3200 unbalanced control breaks all opposite cancellations
+PASS inverse-frame derivative, paired weights, 6 Jacobian moments, omission control
