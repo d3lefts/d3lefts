@@ -1,0 +1,343 @@
+{
+  "upstream": {
+    "repo": "openai/math",
+    "commit": "0364b3e06d1c3b91010358658966a9ae79491f15",
+    "history_sha": "13684188e0a38dd9a8992050bc096cd588cbab35",
+    "scope_sha": "c902b5d1ca18dcd7abcde5ff32f7bfaff85b013a"
+  },
+  "readme_tex": [
+    {
+      "directory": "Artin-holomorphy-and-positive-interpolation-December-25-2026",
+      "readme_blob": "f62b47fca989e4a85d34dad093f701f6d1e46d52",
+      "tex_blob": "150187d2bddedcc400914f9dac387408685ea3b3",
+      "tex_read": "lines 1–250"
+    },
+    {
+      "directory": "Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026",
+      "readme_blob": "e9656f33a325e04476644f31d5bd79c79646a5cc",
+      "tex_blob": "baa17b301af694e34f6e3032f66b90453b97f398",
+      "tex_read": "lines 1–250"
+    },
+    {
+      "directory": "Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026",
+      "readme_blob": "124d88d419a7edc640e45a4ec10fbfff5fcdccec",
+      "tex_blob": "bdfac3df54f55721de97467202f0b5dab6b65a49",
+      "tex_read": "full retrieval; selected theorem inspected"
+    },
+    {
+      "directory": "Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026",
+      "readme_blob": "fabec4a51eb2267b8faccaebc485f4c2694c0310",
+      "tex_blob": "2bc8c0d47f29281f403e5f0e48dc1db8e278096f",
+      "tex_read": "lines 1–250"
+    },
+    {
+      "directory": "The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026",
+      "readme_blob": "1d6eb3d674afe17f047457a9ec941ece65032984",
+      "tex_blob": "c2e7f91dee94b879909ed21b8987f74675427d92",
+      "tex_read": "lines 1–250"
+    },
+    {
+      "directory": "Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026",
+      "readme_blob": "c16f592cc9ff7a5da5af8382d5cd9800530158d8",
+      "tex_blob": "e5ba830c4f0ee7cac46b789e0b441135cdc68199",
+      "tex_read": "lines 1–250"
+    },
+    {
+      "directory": "The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026",
+      "readme_blob": "7850cffd926c61dcdea3b84f751c4109d7891ee2",
+      "tex_blob": "4f3fe301e3ea1b321aff947c9361c4feff58fe99",
+      "tex_read": "lines 1–250"
+    },
+    {
+      "directory": "Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026",
+      "readme_blob": "8ba19a22e142edab4348fda840ff32ac96f7295d",
+      "tex_blob": "d6233cb0052760910fae4065ac45b66799f2b460",
+      "tex_read": "lines 1–250"
+    }
+  ],
+  "comparator": [
+    {
+      "name": "NumberFieldBSD",
+      "config_blob": "4ef38c0048aace24057b145f387aeb6a8a604f34",
+      "config": {
+        "challenge_module": "ComparatorChallenges.NumberFieldBSD",
+        "solution_module": "OAI.AlgebraicGeometry.AbelianVariety.BirchSwinnertonDyer",
+        "theorem_names": [
+          "OAI.AlgebraicGeometry.AbelianVariety.birchSwinnertonDyer"
+        ],
+        "definition_names": [],
+        "permitted_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "enable_nanoda": false
+      },
+      "challenge_blob": "9def5259b3d47525b1ad6841790dbe6d875de410",
+      "solution_blob": "6b6e662ee941641bf45289dee643b98a0167270e",
+      "challenge_terminal_present": true,
+      "solution_terminal_present": true
+    },
+    {
+      "name": "AbelianVarietyLFunctionNonvanishing",
+      "config_blob": "5b7944159fbd214dc96a81d91e078b72e1e2489d",
+      "config": {
+        "challenge_module": "ComparatorChallenges.AbelianVarietyLFunctionNonvanishing",
+        "solution_module": "OAI.AlgebraicGeometry.AbelianVariety.LFunctionNonvanishing",
+        "theorem_names": [
+          "OAI.AlgebraicGeometry.AbelianVariety.exists_hasseWeilLFunction_and_nonvanishing"
+        ],
+        "definition_names": [],
+        "permitted_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "enable_nanoda": false
+      },
+      "challenge_blob": "449f5bb7fb1b40139dd45784af2e191de3c22aec",
+      "solution_blob": "fce8c1388f46bed3b108437866aafe0bda0158e0",
+      "challenge_terminal_present": true,
+      "solution_terminal_present": true
+    },
+    {
+      "name": "StrongBSD",
+      "config_blob": "90c7981233a5b4b653cff573c767acc4f77434d7",
+      "config": {
+        "challenge_module": "ComparatorChallenges.StrongBSD",
+        "solution_module": "OAI.NumberTheory.EllipticCurve.BSD.MinimalEquation",
+        "theorem_names": [
+          "OAI.NumberTheory.EllipticCurve.BSD.strong_bsd"
+        ],
+        "definition_names": [],
+        "permitted_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "enable_nanoda": false
+      },
+      "challenge_blob": "33ae176bb407cab59ef944c658bd198a4d292b4d",
+      "solution_blob": "49828b1e9871925bbe6e785fe4a1fbf4de720889",
+      "challenge_terminal_present": true,
+      "solution_terminal_present": true
+    },
+    {
+      "name": "FCStrongBSD",
+      "config_blob": "deb167e064f81c6e1b7f468677adcfd4744fa0cd",
+      "config": {
+        "challenge_module": "ComparatorChallenges.FCStrongBSD",
+        "solution_module": "OAI.NumberTheory.EllipticCurve.BSD.FormalConjectures",
+        "theorem_names": [
+          "WeierstrassCurve.Affine.Rat.strongBSD"
+        ],
+        "definition_names": [],
+        "permitted_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "enable_nanoda": false
+      },
+      "challenge_blob": "8e8fb579779532b81b3d2144a49ec14d38d9b9c5",
+      "solution_blob": "c81cd58ead35364b0967d7ced98da51fb6145042",
+      "challenge_terminal_present": true,
+      "solution_terminal_present": true
+    },
+    {
+      "name": "EllipticCurveRiemannHypothesis",
+      "config_blob": "8e970992832b57ac02de74d67ea6388c0c010c2a",
+      "config": {
+        "challenge_module": "ComparatorChallenges.EllipticCurveRiemannHypothesis",
+        "solution_module": "OAI.NumberTheory.EllipticCurve.LSeries.CriticalLine",
+        "theorem_names": [
+          "OAI.NumberTheory.EllipticCurve.LSeries.riemann_hypothesis"
+        ],
+        "definition_names": [],
+        "permitted_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "enable_nanoda": false
+      },
+      "challenge_blob": "3446ef3b80d51e05a0101630f7d7a10c9f3a09d1",
+      "solution_blob": "803b97813395fc158b2d4c41b9189b9dbae9c88a",
+      "challenge_terminal_present": true,
+      "solution_terminal_present": true
+    },
+    {
+      "name": "ConjugateEigenformRanks",
+      "config_blob": "b83d7cd490a73978d816bdba74b7ffacd93aceda",
+      "config": {
+        "challenge_module": "ComparatorChallenges.ConjugateEigenformRanks",
+        "solution_module": "OAI.NumberTheory.BirchSwinnertonDyer.ConjugateEigenformRanks",
+        "theorem_names": [
+          "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.Flute.conjugate_eigenform_ranks"
+        ],
+        "definition_names": [],
+        "permitted_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "enable_nanoda": false
+      },
+      "challenge_blob": "9e83843197a3a6fb9dc71f7746b780cd0e291a00",
+      "solution_blob": "2795ebcbbb6114e5e5682d399e7f0f030f218e35",
+      "challenge_terminal_present": true,
+      "solution_terminal_present": true
+    },
+    {
+      "name": "EquivariantBSDRank",
+      "config_blob": "44d9fa1fc54576f18f4decdb69d071dac94f13d6",
+      "config": {
+        "challenge_module": "ComparatorChallenges.EquivariantBSDRank",
+        "solution_module": "OAI.NumberTheory.BirchSwinnertonDyer.EquivariantBSDRank",
+        "theorem_names": [
+          "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P7.equivariant_bsd_rank"
+        ],
+        "definition_names": [],
+        "permitted_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "enable_nanoda": false
+      },
+      "challenge_blob": "092df1c8eb2248dffa1cfb6904a50cd6aa26552c",
+      "solution_blob": "c3e177a434d6921f1e5ba397062034d1932062df",
+      "challenge_terminal_present": true,
+      "solution_terminal_present": true
+    },
+    {
+      "name": "SatoTate",
+      "config_blob": "9b7fcb41d8eef522d68a99bdbfe47cc3d59cb342",
+      "config": {
+        "challenge_module": "ComparatorChallenges.SatoTate",
+        "solution_module": "OAI.NumberTheory.BirchSwinnertonDyer.SatoTate",
+        "theorem_names": [
+          "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sato.Equidistribution.sato_tate"
+        ],
+        "definition_names": [],
+        "permitted_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "enable_nanoda": false
+      },
+      "challenge_blob": "5b6fe410894d293a26a7014a7f0d4935f8b68982",
+      "solution_blob": "085d0cc460041eb5a25399c709c9dcac79e76309",
+      "challenge_terminal_present": true,
+      "solution_terminal_present": true
+    },
+    {
+      "name": "MonodromyIndependence",
+      "config_blob": "78ed649be482e9f62521eabca84f2782f1531019",
+      "config": {
+        "challenge_module": "ComparatorChallenges.MonodromyIndependence",
+        "solution_module": "OAI.NumberTheory.BirchSwinnertonDyer.MonodromyIndependence",
+        "theorem_names": [
+          "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Monodromy.monodromy_independence"
+        ],
+        "definition_names": [],
+        "permitted_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "enable_nanoda": false
+      },
+      "challenge_blob": "2ae4297296d7003ecb1185fab1f06d336fbc7629",
+      "solution_blob": "6830d1d83f6ca7cfdf8b78f0a2ad068bb4aeae33",
+      "challenge_terminal_present": true,
+      "solution_terminal_present": true
+    },
+    {
+      "name": "PrescribedSha",
+      "config_blob": "9963c09b85caa77834ad280cd251603e78cb27f5",
+      "config": {
+        "challenge_module": "ComparatorChallenges.PrescribedSha",
+        "solution_module": "OAI.NumberTheory.BirchSwinnertonDyer.PrescribedSha",
+        "theorem_names": [
+          "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Abelian.prescribed_sha"
+        ],
+        "definition_names": [],
+        "permitted_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "enable_nanoda": false
+      },
+      "challenge_blob": "23d193cd8988eb24e98b717515e009d95fc7c6a0",
+      "solution_blob": "166029799e1fc88c3ac7ba0e45f89f6a2e3c343c",
+      "challenge_terminal_present": true,
+      "solution_terminal_present": true
+    },
+    {
+      "name": "KatoMainConjecture",
+      "config_blob": "3eb924fd5db3020d519422e909cb0b16b03344cb",
+      "config": {
+        "challenge_module": "ComparatorChallenges.KatoMainConjecture",
+        "solution_module": "OAI.NumberTheory.BirchSwinnertonDyer.KatoMainConjecture",
+        "theorem_names": [
+          "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Kato.kato_main_conjecture"
+        ],
+        "definition_names": [],
+        "permitted_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "enable_nanoda": false
+      },
+      "challenge_blob": "ac2671531896251ec31bed56e50e90476b21a297",
+      "solution_blob": "f41e22ac5b8029b136c5d65c02a454bbb80892ae",
+      "challenge_terminal_present": true,
+      "solution_terminal_present": true
+    }
+  ],
+  "metadata": [
+    [
+      "lean/formalization.yaml",
+      "326f0583796c0e44be9bb0380703565c15d42566"
+    ],
+    [
+      "lean/lean-toolchain",
+      "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5"
+    ],
+    [
+      "lean/lake-manifest.json",
+      "96a8aea368379c8c445bd622c6b98fde7659f45e"
+    ],
+    [
+      "preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/README.md",
+      "748c8e5819a9dd99d76f6a4850664c483c769ff4"
+    ],
+    [
+      "lean/ComparatorChallenges/README.md",
+      "c1ac131559880e759c28caf79905ba4fe6194eb7"
+    ]
+  ],
+  "observed_workflow_runs": {
+    "push": 0,
+    "pull_request": 0
+  },
+  "independent_check": {
+    "cyclic_map_checks": 144,
+    "model_identities": 249900,
+    "stable_plateaus": 5226,
+    "negative_control": "PASS",
+    "scope": "finite abelian group length model, not SAC/Galois/BSD proof"
+  },
+  "scope": "Static source-interface verification only. No transitive kernel replay, actual comparator receipt, axiom audit, PDF-byte custody or specialist referee.",
+  "independent_representation_check": {
+    "S3_profiles": 125,
+    "C2_squared_profiles": 256,
+    "omission_controls": 3,
+    "cyclic_tensor_checks": 8771,
+    "scope": "finite rational-character inversion and tensor invariants; no BSD proof"
+  }
+}

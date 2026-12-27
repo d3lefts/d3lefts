@@ -13,7 +13,7 @@ Snapshot through December 26, 2026 Central / December 27 UTC. This is an index o
 
 Retained source manifests verify only exact selected archive members, not absent binaries or a full theorem build. Historical proof-package receipts and fresh independent computational checks remain different evidence classes. Original drafts and external materials keep attribution and rights boundaries. No private conversation transcripts, credentials, internal research statements, or unrelated dependencies are archived here.
 
-## December external intake index — 34 dated source notes
+## December external intake index — 35 dated source notes
 
 - [2026-12-05 MIYAMOTO ABC](external-ingestions/2026-12-05_MIYAMOTO_ABC.md)
 - [2026-12-06 DEEPMIND FORMAL PAPERS](external-ingestions/2026-12-06_DEEPMIND_FORMAL_PAPERS.md)
@@ -50,6 +50,8 @@ Retained source manifests verify only exact selected archive members, not absent
 - [2026-12-26 TAMND MATH 3.0](external-ingestions/2026-12-26_TAMND_MATH3.md)
 - [2026-12-26 TAMND PHYSICS 3.0](external-ingestions/2026-12-26_TAMND_PHYSICS3.md)
 
+- [2026-12-27 OPENAI MATH 387 (December 25 release)](external-ingestions/2026-12-27_OPENAI_MATH_387.md)
+
 ## Additional already-indexed external-methods and transfer work
 
 - [Polynomial arithmetic and observation](external-methods/polynomial-arithmetic-observation-20261208/README.md): MathOverflow 21003 and 9731, Poonen, Bresciani, Rawson, Xiao–Yamagishi and Xiao. Historical initial status preserved; the Dec14 Alpöge corpus note now reconciles the newer reported source verification.
@@ -63,6 +65,8 @@ Retained source manifests verify only exact selected archive members, not absent
 - [Left To Solve intake](left-to-solve/INTAKE_20261205.md) and [outbound inventory](left-to-solve/OUTBOUND_INVENTORY_20261205.md): source platform and finite checks; no implied registration or submit action.
 - [Family 386 arithmetic local/global](external-methods/arithmetic-local-global-20261219/README.md), [ABC Lean](external-methods/abc-lean-20261218/README.md), [Laver reflection](external-methods/laver-reflection-20261218/README.md), [representation fibers](external-methods/representation-fibers-20261218/README.md), [Anthropic crypto notes](external-methods/anthropic-crypto-notes-20261222/README.md).
 - [December 22 transfer ledger](2026-12-22-reconciliation/TRANSFER_LEDGER.md): OpenAI convolution, Mira locality, Davis/Ruzsa and plateaued Fourier, and perfect Mondrian lifting. The new [Davis recount](external-ingestions/2026-12-17_DAVIS_CODEX_REFRESH.md) and [Mondrian exact check](external-ingestions/2026-12-17_PERFECT_MONDRIAN.md) supplement rather than overwrite that historical evidence. [DeepMind formal-papers](external-ingestions/2026-12-06_DEEPMIND_FORMAL_PAPERS.md) likewise crosslinks [issue 1362](https://github.com/d3lefts/d3lefts/issues/1362).
+
+- [Family 387 finite arithmetic layers and cyclic-rank report design](external-methods/arithmetic-local-global-20261227/README.md): December 27 intake; source-pinned static interface audit and independent finite checks, no upstream proof replay.
 
 ## Explicit unresolved boundaries
 

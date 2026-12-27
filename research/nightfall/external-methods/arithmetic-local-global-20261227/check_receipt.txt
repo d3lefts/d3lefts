@@ -1,0 +1,14 @@
+Independent exact finite checks (2026-12-27; Python standard library).
+
+$ python check_finite_layers.py
+cyclic-map checks: 144; model identities: 249900; stable plateaus: 5226; generic plateau negative control PASS
+
+$ python check_artin_transfer.py
+S3 multiplicity/rank inversion: 125 pass
+S3 omitted report 0 (0, 1, 1) (1, 0, 0) same retained (Fraction(1, 1), Fraction(1, 1))
+S3 omitted report 1 (0, 1, 0) (1, 0, 0) same retained (1, Fraction(1, 1))
+S3 omitted report 2 (0, 0, 1) (1, 1, 0) same retained (2, Fraction(1, 1))
+C2^2 multiplicity/rank inversion: 256 pass
+cyclic tensor fixed-part counts: 8771 pass
+
+No arithmetic comparison, BSD theorem, external Lean replay, or novelty validated by these finite checks.
