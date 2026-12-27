@@ -25,6 +25,8 @@ Retained source manifests verify only exact selected archive members, not absent
 
 - [Edition 22 priority audit and independent exchange extension](edition22-priority-audit-20261227/README.md): 26 original members retained from 28, all 27 original manifest hashes verified, four fresh script replays; preserves 201 author searches and 22 comparisons. Independent integer trades extend the conditional 4,374-pair exact price proof to 1,003,513 of 1,003,520 five-grid tier-two demands. Seven boundary demands remain open. No new publication or global priority verdict.
 
+- [Edition 23 terminal-tier law and exact boundary](edition23-terminal-tier-20261227/README.md): terminal-tier covering arrays with minimum distance k−j give exact price-certificate size; at q=1,323,008 the five-grid optimum is 2,673 rather than 4,374. All 759,375 geometric boxes replayed; six boundary demands remain unresolved by these sources.
+
 ## December external intake index — 36 dated source notes
 
 - [2026-12-05 MIYAMOTO ABC](external-ingestions/2026-12-05_MIYAMOTO_ABC.md)

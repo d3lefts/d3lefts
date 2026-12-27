@@ -1,0 +1,7 @@
+PASS tier 0 boxes 7776 hit range 11 11
+PASS tier 1 boxes 58320 hit range 3 4
+PASS tier 2 boxes 174960 hit range 1 2
+PASS tier 3 boxes 262440 hit range 0 1
+PASS tier 4 boxes 196830 hit range 0 1
+PASS tier 5 boxes 59049 hit range 0 1
+PASS terminal demand 1323008 price 2411679744 certificate pairs 2673 distance histogram {3: 20, 4: 35}
