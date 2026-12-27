@@ -1,0 +1,254 @@
+\clearpage\normalsize\tightmath
+\partstart{II}{Effective finite structural classification}{Power maps and polynomial collisions}
+\section{When does a polynomial admit an injective power?}\label{ar1}
+Given a polynomial map $F$ over a number field, can one decide whether $x\mapsto F([n]x)$ is injective for \emph{some} positive integer $n$? Theorem~\ref{thm:injectivity} answers this question by a finite test on the collision variety. An off-diagonal torsion coset obstructs every exponent, even those below the effective cutoff. Otherwise every sufficiently large exponent coprime to the torsion order works. The test compares supports, phases and integer exponent rows without searching through the exponents below the cutoff.
+
+For scalar or vector maps of two variables and total degree at most two, testing the finite torsion grid already suffices. The scalar cubic in Proposition~\ref{prop:cubic} shows exactly where that shortcut can fail. We give the low-degree argument separately in Section~\ref{ar7}.
+
+The restriction to coordinatewise powers strengthens along divisibility chains, while the heights of the input points remain unrestricted. It is therefore not obvious that one can capture all sufficiently high-powered solutions by a single finite object. The result below identifies that object as the union of the rational torsion translates of split subtori contained in the given set, stratified by coordinate support.
+
+The classical theory of torsion cosets and binomial equations already supplies geometric classification and enumeration methods \cite{ES,AS,Leroux}. Our use of that machinery is downstream of the effective arithmetic noncancellation result in \cite{Sernau}. The additional assertion is uniform control of high powers, with an explicit cutoff and consequences for periodicity, solvability and injectivity. The construction uses no bound on the heights of the input variables. Leroux \cite[Theorem 1.1 and Section 3.2]{Leroux} already uses partitions of vanishing sums and exponent differences for torsion-point computation. Here the powered points may have infinite order. Uniform noncancellation forces them onto the same finite union for every sufficiently large exponent. Poonen \cite[Theorem 1.1 and Remark 1.7]{Poonen} treats conditional existence of polynomial injections and records Cornelissen's conditional result for the coefficient $3$. Our question fixes the map in advance. Related polynomial-injectivity questions motivate the applications \cite{Pasten,SernauInjective}.
+
+The argument has three stages. First, divide the monomial values into torsion-ratio classes and apply the uniform power-sum theorem to their representatives. Second, encode all vanishing grouped coefficients as finitely many binomial systems and diagonalize the integer exponent matrices. Third, use the resulting free and fixed torus coordinates to determine which pieces are accessible by an $n$th power. This also gives a finite criterion for whether a polynomial map admits any injective power.
+
+\section{High powers and rational torsion cosets}\label{ar2}
+Write $\pow n z=(z_1^n,\ldots,z_s^n)$ for $n\ge1$, and $T_K=\{0\}\cup\muK$. The roots of unity form a finite cyclic group of order $q$. A coordinate support $S$ has stratum $U_S$, on which precisely the coordinates in $S$ are nonzero. Deleting zeros identifies $U_S$ with a split torus of rank $|S|$ (rank zero means a point). A rational torsion coset in $U_S$ means a translate $\tau H$ of a connected split subtorus by $\tau\in\muK^S$, regarded as an algebraic subset over $K$. Closures and containment on a support are relative to $U_S$ unless an ambient affine closure is specified. We distinguish a torsion translate having a rational torsion representative from a geometric torsion translate over $\overline K$. Write $C(K)=\bigcup_S C_S(K)$.
+\begin{thm}[Effective high-power rigidity]\label{thm:rigidity}
+Given a number field $K=\mathbb Q(\theta)$ presented by an integral primitive generator and its monic minimal polynomial, together with exact power-basis coordinates for the coefficients of fixed polynomials $P_1,\ldots,P_r\in K[Z_1,\ldots,Z_s]$ defining $V$, one can compute a positive integer $N$ and finite unions $C_S$ of rational torsion cosets in $U_S$ with these properties:
+\begin{enumerate}
+\item $C_S$ is exactly the union of all rational torsion cosets contained in $V\cap U_S$.
+\item For every $z\in K^s$ and every $n\ge N$,
+\[
+\pow n z\in V(K)\quad\Longleftrightarrow\quad \pow n z\in C_{\supp z}(K).
+\]
+\item For $n\ge N$, the relative Zariski closure of $V(K)\cap\pow n(U_S(K))$ is a computable subunion of $C_S$, determined by $\gcd(n,q)$. For $\gcd(n,q)=1$, it is all of $C_S$. The ambient affine closure of $V(K)\cap\pow n(K^s)$ is the finite union of the ambient closures of the eligible cosets on all supports.
+\item The exact unpowered solution sets $\{z\in K^s:\pow n z\in V(K)\}$ agree for $n,m\ge N$ with $n\equiv m\pmod q$. The powered rational-point sets need not agree, even for equal residues.
+\item For $n\ge N$, the system $P_j(\pow n z)=0$ for all $j$ has a $K$-rational solution if and only if it has one with $z\in T_K^s$. This statement concerns solvability of the equations alone, not off-diagonal feasibility.
+\end{enumerate}
+\end{thm}
+\begin{thm}[Polynomial injectivity dichotomy]\label{thm:injectivity}
+Let $d\ge1$ and $F:K^d\to K^\ell$ be a polynomial map, and apply Theorem~\ref{thm:rigidity} to $V=\{(X,Y):F(X)=F(Y)\}$. Write $\Delta=\{(X,Y):X=Y\}$. Some positive exponent $n$ makes $F\circ\pow n$ injective over $K$ if and only if $C=\bigcup_S C_S$ lies in $\Delta$. In that case, for every $n\ge N$,
+\[
+ F\circ\pow n\text{ is injective}\quad\Longleftrightarrow\quad \gcd(n,q)=1.
+\]
+If $C\not\subseteq\Delta$, an algorithm constructs distinct inputs giving a collision for every positive $n$, including those below $N$.
+\end{thm}
+These results concern fixed coefficient and monomial data, uniformly over all input points, without a height restriction on those points. They do not decide arbitrary polynomial systems at exponent 1 and make no practical worst-case time claim.
+
+\section{Uniform arithmetic input and explicit cutoff}\label{ar3}\label{sec:cutoff}
+For a nonzero vector $v$ over $K$, use the absolute logarithmic projective height
+\[
+ h(v)=\frac1D\sum_{w\in M_K}[K_w:\Q_{w_0}]\log\max_i|v_i|_w,
+ \qquad D=[K:\Q].
+\]
+Here $w_0$ is the place of $\Q$ below $w$. Absolute values extend the usual real or $p$-adic ones, with $|p|_p=p^{-1}$ and ordinary complex modulus at complex places. Complex places thus carry weight two. The product formula gives invariance under common scaling. The height of an element $a$ means $h(1,a)$.
+
+\paragraph{Imported noncancellation theorem \cite{Sernau}.}
+For integers $s\ge0$ put
+\[
+ \tau(s)=2^{\,2^{s(s+1)}},\qquad \delta(s)=2^{s+1}.
+\]
+The first function controls the field degree and growth estimates, and the second bounds the number of summands. Take $t\ge0$ integral, $D\le\tau(t)$ and $1\le b\le\delta(t)$. Let $\beta_1,\ldots,\beta_b\in K^\times$ satisfy $\beta_i/\beta_j\notin\muK$ for every $i\ne j$, and let $0\ne\gamma\in K^b$. For real $A\ge0$ and integer $n\ge0$ the implication is
+\[
+ \left.
+ \begin{aligned}
+ A&\ge\max\{\log|D_K|,\ \tau(t+5)^b(1+h(\gamma))\},\\
+ n&\ge A\cdot 2^{\tau(t+14)}
+ \end{aligned}\right\}
+ \quad\Longrightarrow\quad
+ \sum_{i=1}^b\gamma_i\beta_i^n\ne0 .
+\]
+Here $D_K$ is the field discriminant. No height of a base $\beta_i$ occurs. This specialization of the upstream theorem is the arithmetic input on which the cutoff depends. The source derives noncancellation from its effective subspace theorem via Witt vanishing. Its number-field construction supplies the required small interpolants, so no conjectural $abc$ or Riemann-hypothesis premise enters this application. Section~\ref{ar8} identifies the formal dependencies.
+
+Write the integral primitive element presentation as
+\[
+ \theta^D+\sum_{k=0}^{D-1}c_k\theta^k=0,
+ \qquad c_k\in\Z,\quad D=[K:\Q].
+\]
+Every number field admits such a presentation (multiply a primitive element by a suitable integer). Take the union of the monomial supports of the input equations, indexed by $1\le i\le m$, and express their coefficients as
+\[
+ a_{ji}=\sum_{k=0}^{D-1}r_{jik}\theta^k,\qquad r_{jik}\in\Q.
+\]
+Missing monomials have coefficient zero. Define the following integer majorants, writing $r_{jik}=u_{jik}/v_{jik}$ in lowest terms with $v_{jik}>0$:
+\begin{align*}
+ B_0&=1+\sum_{k=0}^{D-1}|c_k|,\\
+ H_{ji}&=\sum_{k=0}^{D-1}
+     \bigl(\max\{|u_{jik}|,v_{jik}\}+k B_0+2\bigr),\\
+ L&=(2B_0)^{2D^2},\\
+ t&=\max\{D,m\},\\
+ A&=1+L+\tau(t+5)^m\left(1+m+\sum_{j,i}H_{ji}\right),\\
+ N&=A\cdot 2^{\tau(t+14)}.
+\end{align*}
+One may take a maximum with the corresponding bound from any alternative finite monomial presentation, as in the combined Lean endpoint. The growth-scale dimension estimate at $t$ covers both $D$ and $m$.
+
+To justify the majorants, the Cauchy bound controls every conjugate of $\theta$ by $B_0$, and integrality controls its nonarchimedean contributions. Hence its absolute logarithmic height is at most $B_0$. The height inequalities for products and sums, with $\log 2\le2$, bound the absolute logarithmic height of $a_{ji}$ by $H_{ji}$. The power-basis discriminant is the squared Vandermonde product of the conjugates. Each difference has absolute value at most $2B_0$, and the field discriminant divides the power-basis discriminant up to the square of the lattice index. Thus $\log|D_K|\le L$.
+
+On a given support let $I$ index its surviving monomials, and let their true torsion-ratio partition have $b$ blocks. Its grouped coefficient vector in row $j$ has entries
+\[
+ \gamma_{jB}=\sum_{i\in B}a_{ji}\xi_i^n,\qquad \xi_i\in\muK.
+\]
+The grouping matrix has entries zero or roots of unity, so its projective height is zero. Indeed, at an archimedean place the absolute row sum is at most $|I|$, so $\max_B|\gamma_{jB}|_w\le |I|\max_i|a_{ji}|_w$. At a finite place the ultrametric inequality gives the same estimate with factor one. The archimedean local degrees sum to $D$. Summing the logarithms, then adjoining a coordinate $1$ and bounding the affine height by the sum of individual heights, gives
+\[
+ h(\gamma_j)\le \log |I|+h((a_{ji})_{i\in I})
+ \le m+\sum_{j,i} H_{ji}
+\]
+whenever the vector is nonzero. The bound $A$ consequently covers every support, block count and exponent residue, since $b\le |I|\le m$. The empty monomial list gives identically zero equations and is handled directly. A zero grouped row requires no noncancellation estimate. Thus $N$ is positive and uniform in the original point. The integer can be kept in symbolic form. We make no practical complexity claim.
+
+\section{Finite coset construction}\label{ar4}
+\begin{lem}[Binomial decomposition]\label{lem:snf}
+On $(K^*)^u$, a system $z^{a_j}=\eta_j$, with $a_j\in\Z^u$ and $\eta_j\in\muK$, is effectively a finite union of rational torsion cosets as a set of $K$-points. All retained cosets lie in its algebraic zero locus.
+\end{lem}
+\begin{proof}
+Let $M$ have rows $a_j$. Compute unimodular integer matrices $U,W$ with $UMW=D$ rectangular diagonal, having positive pivots $d_i$ for $1\le i\le h$. Check integer inverses and identities. Canonical Smith divisibility is unnecessary. In the certified producer, encode all possible finite diagonal data (including the row and column index bijections and integer inverses) by natural numbers, search in increasing code order, and return the first datum passing the exact identities. Existence follows from the integer diagonal-basis theorem, so the search terminates. This deliberately simple total procedure is not a complexity-optimized Smith normal form algorithm. The substitution $z=y^W$ and invertible row operations give $y^D=\eta^U$. Every zero row requires right side 1. Each pivot solution $y_i^{d_i}=(\eta^U)_i$ is torsion, because a positive power of $y_i$ is torsion. Enumerate those roots in $\muK$. Each choice fixes the first $h$ coordinates and leaves the remaining ones free. The result is a translate of a coordinate subtorus by a torsion point. The unimodular monomial map sends it to one in the original coordinates. Components with no $K$-point are omitted. Every retained component satisfies the equations over $\overline K$ as well. Empty matrices and $u=0$ obey the same rules.
+\end{proof}
+
+\paragraph{Effective roots.}
+Choose a positive integer $B$ with $\sum_k|c_k|B^k\le B^D$. This search terminates since $B_0$ satisfies the inequality. Every conjugate has modulus at most $B$. Otherwise a modulus $R>B$ would give $1\le\sum_k|c_k|R^{k-D}<\sum_k|c_k|B^{k-D}\le1$ when some $c_k$ is nonzero, and the all-zero case is immediate. The trace Gram matrix $G_{ij}=\operatorname{Tr}_{K/\Q}(\theta^{i+j})$ is invertible because the extension is separable. Its entries are computed as traces of powers of the rational companion matrix of the monic relation, and its inverse by the determinant and adjugate. For every root of unity $\zeta$, the integers
+\[
+ t_j=\operatorname{Tr}_{K/\Q}(\zeta\theta^j),\qquad |t_j|\le DB^j
+\]
+determine its coordinates $G^{-1}t$. Let $E$ be the finite set of field elements reconstructed from this entire integer box. Every root of unity belongs to $E$. If $\zeta$ has order $a$, its $a$ distinct powers also belong to $E$, so $a\le |E|$. Therefore
+\[
+ \muK=\{z\in E:z^{|E|!}=1\}.
+\]
+The certified trace-box algorithm computes $q$ by counting the retained elements without a root-of-unity oracle. For orientation, the classical estimate $\varphi(a)^2\ge a/2$ also gives $a\le2D^2$ for a root of unity of degree at most $D$, but is not required by this algorithm.
+
+\paragraph{Construction of $C_S$.} Restrict every $P_j$ to $U_S$ and use the combined list of distinct surviving monomials $m_i$ (including the constant when present), with padded coefficient rows $a_{ji}$. Enumerate partitions and phases $\eta_i\in\muK$, normalized to 1 at each block representative $b(B)$. Retain exactly the choices with
+\begin{equation}\label{eq:cancel}
+ \sum_{i\in B}a_{ji}\eta_i=0\qquad\text{for all }j,B.
+\end{equation}
+Impose only the equations
+\begin{equation}\label{eq:ratio}
+ m_i(Z)/m_{b(B)}(Z)=\eta_i\qquad(i\in B).
+\end{equation}
+These are integer Laurent rows even if one monomial is constant. Lemma~\ref{lem:snf} yields a finite list of cosets. Their union defines $C_S$. The implementation equivalently enumerates all representative maps and torsion phase assignments with zero grouped sums. Normalization and idempotence need not be imposed, since the resulting ratio equations still imply the original polynomials. Merging blocks preserves their zero sum, so no between-block exclusions are necessary. Every solution of \eqref{eq:ratio} satisfies every $P_j=0$ by \eqref{eq:cancel}, so all retained cosets lie in $V$.
+
+\paragraph{Completeness of the torsion-coset locus.} Conversely let $\tau H$ be a rational torsion coset contained in $V\cap U_S$. Restrict $m_i$ to it as $m_i(\tau)\chi_i$, where $\chi_i$ is a character of $H$. Group indices by equality of these characters. Distinct characters are linearly independent in the Laurent coordinate ring. Thus $\sum_{i\in B}a_{ji}m_i(\tau)=0$ for every row and block. Dividing by $m_{b(B)}(\tau)\ne0$ gives \eqref{eq:cancel} with $\eta_i=m_i(\tau)/m_{b(B)}(\tau)\in\muK$. The entire coset satisfies \eqref{eq:ratio}. Its $K$-points belong to the computed union by the lemma. As $H$ is split and $K$ infinite, these points are Zariski dense. Indeed, after clearing negative powers, a polynomial vanishing on the full product of copies of $K^\times$ is zero by induction in the variables. The computed union is relatively closed, hence contains the entire coset. This proves Theorem~\ref{thm:rigidity}(1). The list need not be irredundant or maximal.
+
+\paragraph{Uniform capture.} For $z\in U_S(K)$ group $m_i(z)$ by torsion ratio and write $m_i(z)=b_B\xi_i$, $\xi_i\in\muK$. Distinct representatives have nontorsion ratios. Monomials commute with powering:
+\[
+ P_j(\pow n z)=\sum_B b_B^n\sum_{i\in B}a_{ji}\xi_i^n.
+\]
+For $n\ge N$, if every $P_j(\pow n z)=0$, noncancellation implies that every grouped coefficient vanishes, row by row. The assignment $\eta_i=\xi_i^n$ satisfies \eqref{eq:cancel}, and $\pow n z$ satisfies \eqref{eq:ratio}. Hence $\pow n z\in C_S(K)$. The reverse inclusion holds for every positive $n$ because $C_S\subseteq V$. This proves Theorem~\ref{thm:rigidity}(2). The unpowered point need not belong to $V$.
+
+\section{Periodic closures and finite-alphabet solvability}\label{ar5}
+In the diagonal coordinates of any retained coset the first $h$ coordinates equal fixed roots $\zeta_i\in\muK$, and the others are free. The monomial transformation commutes with powering. Intersection of the coset with $\pow n(U_S(K))$ is nonempty precisely when every $\zeta_i\in\muK^n$: an $n$-th root in $K$ of a torsion element must itself be torsion. When feasible this intersection is Zariski dense in the coset, since each free coordinate ranges independently over the infinite set $(K^*)^n$. A nonzero Laurent polynomial cannot vanish on the whole product, by induction on the number of variables. For $n\ge N$, the relative closure is therefore the subunion of exactly the cosets satisfying the root condition. Since $\muK$ is cyclic of order $q$, its subgroup of $n$-th powers depends only on $\gcd(n,q)$, and all cosets qualify when $\gcd(n,q)=1$. This proves (3) on each stratum. For the ambient assertion, the powered set is a finite union over the supports and the accessible pieces. The closure of a finite union is the union of its closures, giving the stated formula even when a larger-support coset acquires boundary points on a smaller support.
+For the unpowered sets, fix $z$, its support and its torsion grouping. The grouped sums in the uniform capture proof depend only on $n\bmod q$, proving (4). The powered rational-point sets themselves need not repeat. For $V=\mathbb A^1_{\mathbb Q}$ and distinct positive odd exponents $n<m$, $2^n$ is an $n$-th power but not an $m$-th power in $\mathbb Q$ (by its $2$-adic valuation).
+
+For example, over $\Q(i)$ the equation $z^n=i$ has the unique solution $i$ for $n\equiv1\pmod4$ and $-i$ for $n\equiv3\pmod4$. Thus the gcd alone cannot determine the input set. 
+
+In any feasible component, choose torsion $n$-th roots of its fixed coordinates and set the other unpowered coordinates to 1. Transform back and reinsert zeros. The result is an unpowered witness in $T_K^s$. The witness preserves support, proving Theorem~\ref{thm:rigidity}(5). The converse follows from inclusion. Equivalently the powered variables need only be tested on $\{0\}\cup\muK^n$. This finite existence test does not in general decide off-diagonal feasibility.
+
+\paragraph{Worked example.}
+Over $\Q$, take $P(X,Y)=X^2-Y^2$. On the full support, neither term can cancel alone. The unique two-term block requires $X^2/Y^2=1$. Its exponent row $(2,-2)$ becomes $(2,0)$ in coordinates $u=X/Y$, $v=Y$. The two pivot roots give the cosets $X=Y$ and $X=-Y$, with $v$ free and nonzero. The empty support contributes the origin, and neither singleton support contributes a point.
+
+Here $q=2$. For odd $n$, both signs occur as $n$th powers in $\Q^\times$, so the relative closure contains both cosets. For even $n$, only $u=1$ is accessible, leaving the diagonal. In fact these conclusions hold for every $n\ge1$ in this example, since $x^{2n}=y^{2n}$ over $\Q$ is equivalent to $x=\pm y$. The unpowered set thus stays fixed even as the powered closure changes.
+
+\section{Collision dichotomy and all-exponent witnesses}\label{ar6}
+Apply the construction to $P_j(X,Y)=F_j(X)-F_j(Y)$ on $2d$ coordinates. For $n\ge N$ the exact collision set is $\{(x,y):\pow n(x,y)\in C(K),\ x\ne y\}$. The diagonal condition here is on the unpowered inputs.
+
+If $\gcd(n,q)>1$, a nontrivial $n$-th root of unity supplies distinct inputs with identical powered coordinates ($d\ge1$). If $C\subseteq\Delta$ and $\gcd(n,q)=1$, any collision above the threshold has $\pow n x=\pow n y$. Coordinatewise powering is injective on $K$ for these exponents, since equality of nonzero powers implies an $n$-th root of unity and zero has unique preimage. A coprime exponent above $N$ always exists.
+
+Suppose now that $\tau H\not\subseteq\Delta$. If supports differ, every point of the coset is off-diagonal. If they agree, some coordinate functions differ because the coset is not contained in $\Delta$. Their index belongs to the common nonzero support, since both functions vanish outside it. Their ratio is therefore defined everywhere on the coset and has the form $\omega\prod_j t_j^{e_j}$ and is not identically 1. If all $e_j=0$ then $\omega\ne1$. Otherwise distinct positive rational primes $p_j$ for the free parameters give a positive rational product $\prod_jp_j^{ne_j}\ne1$ for every $n\ge1$, by unique factorization. It is not torsion, so multiplication by $\omega$ cannot make it 1. There is consequently an explicit $h\in H(K)$ for which $\tau h^n$ is off-diagonal for every positive $n$, including rank zero. For coprime $n$, choose $k_n$ with $nk_n\equiv1\pmod q$. Then $(\tau^{k_n}h)^n=\tau h^n\in V(K)$. The two unpowered halves are distinct because their powers differ. This gives a collision with no lower bound on $n$. Together with the noncoprime case it proves Theorem~\ref{thm:injectivity}. Decide whether $C\subseteq\Delta$ by comparing supports and every coordinate monomial on each computed coset. Equality requires equal torsion coefficients and equal exponent rows. No infinite search is involved.
+
+\section{Concrete consequences and sharp scope}\label{ar7}
+\begin{cor}[Univariate test]\label{cor:univariate}
+Let $f:K\to K^\ell$ be a polynomial map in one variable. Some positive exponent makes $f(t^n)$ injective if and only if $f$ is injective on $T_K$. In that case all sufficiently large coprime exponents work. Otherwise no positive exponent works.
+\end{cor}
+\begin{proof}
+The constant case is immediate. Choose a nonconstant component $g$ of degree $a\ge1$. A rational torsion coset in the two-coordinate torus has $X=\alpha\prod t_i^{u_i}$, $Y=\beta\prod t_i^{v_i}$ with $\alpha,\beta\in\muK$. If contained in $f(X)=f(Y)$, specialization of all parameters to 1 gives $f(\alpha)=f(\beta)$, so the finite-value hypothesis forces $\alpha=\beta$. Specialize each parameter in turn, setting the others to 1. If just one exponent is zero, the Laurent identity for $g$ is impossible. If exponents have opposite signs, the positive-degree leading term on one side cannot be matched. If both are positive, compare highest degrees $au_i=av_i$. If both are negative, compare lowest degrees. Thus $u_i=v_i$ in every case, and the coset is diagonal. On a support with just one nonzero coordinate the phase at parameter 1 gives equality with $f(0)$, impossible by hypothesis. Both coordinates zero is diagonal. Conversely distinct $a,b\in T_K$ with $f(a)=f(b)$ give an off-diagonal rank-zero coset. Apply Theorem~\ref{thm:injectivity}.
+\end{proof}
+For $K=\Q$, the test is precisely pairwise distinctness of $f(-1),f(0),f(1)$. The asymptotic qualification matters since $f(t)=t^2+3t$ passes this test but $f(0)=f(-3)$.
+
+\begin{prop}[A scalar cubic obstruction]\label{prop:cubic}
+Over $\Q$, the cubic $G(x,y)=2x+(y-x)(xy-1)$ is injective on $\{-1,0,1\}^2$, but $G\circ[n]$ fails to be injective for every positive $n$.
+\end{prop}
+\begin{proof}
+In the order $-1,0,1$ for both the rows $x$ and columns $y$, the values are
+\[
+ \begin{pmatrix}-2&-3&-6\\1&0&-1\\6&3&2\end{pmatrix}.
+\]
+They are distinct. Yet $G(t,t)=G(t,t^{-1})=2t$ for $t\ne0$. Taking $t=2^n$ gives the same output from the powered images of $(2,2)$ and $(2,1/2)$ for every $n\ge1$.
+\end{proof}
+
+\begin{cor}[The bivariate degree boundary]\label{cor:quad}
+Let $F:K^2\to K^\ell$ have total degree at most two in every component. Some positive power makes $F\circ[n]$ injective if and only if $F$ is injective on $T_K^2$. Proposition~\ref{prop:cubic} makes the degree bound sharp over $\Q$ even for scalar output.
+\end{cor}
+\begin{proof}
+A grid collision yields an off-diagonal torsion point on its support. Conversely suppose $F$ separates the grid and a rational torsion coset of the collision variety is off the diagonal in the sense of not being contained in it. At parameter values all equal to $1$ its two halves are grid points with the same image. Thus the supports and phases coincide. If only one coordinate is active, the univariate argument applied on that axis forces equality, and the empty support is trivial.
+
+With both coordinates active, select a parameter on which the exponent rows of the halves differ and set the others to $1$. Absorb the common phases by scaling the variables, which permutes the grid. Subtract the constant term. We obtain
+\[
+ P(x,y)=Ax+By+Cx^2+Dxy+Ey^2,\quad
+ P(t^a,t^b)=P(t^c,t^d),\qquad (a,b)\ne(c,d)
+\]
+as a Laurent identity with vector coefficients (here $D$ denotes the mixed coefficient). Comparing opposite grid points on the axes and the two diagonals, then the endpoints of each outer row and column, gives
+\[
+ A,\ B,\ A\pm B,\ A\pm D,\ B\pm D\ne0.
+\]
+For opposite signs, both linear exponents survive, since the mixed exponent lies strictly between them. For a pair with only one nonzero sign, the nonzero power nearest zero survives with coefficient $A,B,A+B,A+D$ or $B+D$. Thus the two pairs exhibit the same set of nonzero signs, including the empty case.
+
+\emph{One sign.} Inverting $t$ if necessary, make the entries nonnegative. Evaluating at zero identifies the positions of the zero exponents by grid injectivity. If one variable is identically $1$, the other exponents agree by degree on that nonconstant line. For positive entries, the lowest coefficient is $A,B$ or $A+B$, according to which entry is smaller or whether they tie. These three vectors are distinct, so the minimum and its position agree. After cancelling the terms in the shared variable, unequal remaining exponents would leave the smaller linear exponent uncancelled.
+
+\emph{Mixed signs.} Invert $t$ to arrange $a>0>b$. If $c>0>d$, the highest exponent is $a$ or $2a$ according as $C=0$ or $C\ne0$, with the same multiplier on $c$. The lowest exponent likewise gives $b=d$. Otherwise $c<0<d$. If $C,E$ are both zero or both nonzero, the extremes force $a=d$ and $b=c$. The mixed terms then cancel and comparison at $a$ gives $A=B$, impossible. In the remaining case, interchanging variables and sides if needed gives $C\ne0$, $E=0$. The extremes give $d=2a$ and $b=2c$. Only the mixed term on the right can match the coefficient $A$ at exponent $a$, forcing $D=A$, again impossible. Theorem~\ref{thm:injectivity} now applies.
+\end{proof}
+
+\paragraph{Rational diagonal linear maps.} For $F(x,y)=x+cy$, the seven-exception classification is recovered. At large odd exponents group the four signed terms by torsion ratios, that is, by equal absolute values. The coefficient in a block is $a+cb$, with $a,b\in\{0,\pm1,\pm2\}$. If $c$ is outside $\{0,\pm1/2,\pm1,\pm2\}$, cancellation forces $a=b=0$ in every block, hence each respective pair of coordinates agrees. If $c$ is exceptional, unequal torsion-grid inputs already have equal values. For $c=0$ use the unused coordinate, and otherwise write $c$ as a ratio of nonzero differences from $\{-1,0,1\}$. This recovers qualitatively the $c=3$ case of the upstream corpus \cite{SernauInjective}.
+
+\paragraph{A smaller sufficient cutoff for $c=3$.}
+Write $T(k)=2^{2^{2^k}}$. With $\theta=0$ over $\Q$, the collision row $(1,3,-1,-3)$ gives $B_0=1$, $L=4$, $m=4$ and $\sum H_{ji}=16$. At level $t$ the cutoff is
+\[
+ N_t=A_t\cdot 2^{\tau(t+14)},\qquad A_t=5+21\tau(t+5)^4.
+\]
+The default choice $t=4$ gives $N_4=A_4\cdot T(342)$. The specialized result of \cite{SernauInjective} gives injectivity for every odd $n\ge T(324)$. We can lower this sufficient threshold by applying the general noncancellation theorem of \cite{Sernau} at level $1$, since $\delta(1)=4$ and $\tau(1)=16$. Thus every odd $n\ge N_1$ suffices, where
+\[
+ N_1=\bigl(5+21\tau(6)^4\bigr)\cdot T(240)<T(241)<T(324).
+\]
+Indeed, $\tau(6)^4=2^{2^{44}}$, so $A_1<2^{2^{45}}<T(240)$. Moreover,
+$\log_2(T(240)^2)=2^{1+2^{240}}<2^{2^{241}}=\log_2 T(241)$.
+
+\section{What the archived arithmetic formalization covers}\label{ar8}\label{sec:verification}
+\subsection{The earlier Lean result}
+The main formal declaration in \texttt{FrozenFlagship.lean} \cite{FinalReplay} is\par\smallskip\centerline{\texttt{Nightfall.Flagship.frozen\_flagship}}\smallskip\noindent It takes a number field with a power basis, an exact monic integral relation for its generator, and an arbitrary finite family of multivariate polynomials. It proves that there exists a finite monomial presentation representing the input polynomials exactly. Given the coefficient rows and exponent vectors, the formal definitions compute the threshold, the root table and the catalogue on each support. The combined theorem also proves coverage of all rational split torsion charts, periodicity, support-preserving finite-alphabet solvability, the affine powered-closure formula and the injectivity dichotomy. In the collision clause the threshold is computed from the collision system.
+
+The formalization represents split charts by their $K$-points and defines affine closure by polynomial vanishing. The table identifies the principal declarations and their source files.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Mathematical step & Lean source / declaration \\
+\midrule
+Integer threshold & \texttt{EffectiveThreshold.lean}, \texttt{PowerBasisDiscriminant.lean} \\
+Complete root table, $q$ & \texttt{PresentedRootTable.lean}, \texttt{PresentedGram.lean}, \texttt{ExecutableTorsionOrder.lean} \\
+Total diagonal producer, finite charts & \texttt{IntegerDiagonalSearch.lean}, \texttt{ComputableCosetCatalogue.lean} \\
+Arbitrary polynomial input and capture & \texttt{ExecutableAffineEndpoint.lean}, \texttt{executable\_arbitrary\_\allowbreak affine} \\
+Exact rational torsion locus & \texttt{GeometricCoverageEndpoint.lean}, \texttt{executable\_catalogue\_exact\_\allowbreak torsion\_locus} \\
+Periodicity and alphabet & \texttt{CosetConsequences.lean}, \texttt{FrozenCollisionEndpoint.lean} \\
+Powered affine closure & \texttt{FrozenClosureEndpoint.lean}, \texttt{presented\_affine\_\allowbreak poweredClosure} \\
+Collision dichotomy & \texttt{FrozenCollisionEndpoint.lean}, \texttt{polynomial\_injectivity\_\allowbreak dichotomy} \\
+Combined theorem & \texttt{FrozenFlagship.lean}, \texttt{frozen\_flagship} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The arithmetic input is \texttt{PowerSum.\allowbreak dotProduct\_pow\_ne\_zero} from \cite{Sernau}. The functions $\tau$ and $\delta$ are the size and dimension functions of \texttt{GrowthScale.slowest}. The import \nolinkurl{New.WittVanishing.Range} supplies the small-interpolants instance.
+
+\clearpage The earlier arithmetic manuscript \cite{efsc} supplies the source and receipt. The archived Lean 4.36.0 run \cite{FinalReplay} rebuilt 45 downstream modules against cached arithmetic dependencies and audited 27 declarations. The combined theorem depends transitively on exactly \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, including the arithmetic result used in the proof. The Mathlib revision is \nolinkurl{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
+
+\subsection{Scope of the formalization}
+The combined Lean declaration gives the ambient affine closure as a finite union of closures of accessible split charts. It also proves the existential collision dichotomy using periodicity and composition of power maps. The relative closure formula in Section~\ref{ar5}, the diagonal criterion and constructive all-exponent witnesses in Section~\ref{ar6}, and the low-degree classification and improved cutoff in Section~\ref{ar7} have separate paper proofs beyond that declaration.
+
+\paragraph{Supplementary computations.}
+For the quadratic identity in Corollary~\ref{cor:quad}, the ten Laurent exponent slots admit $115{,}975$ set partitions. Exact enumeration yields 794 realizable off-diagonal patterns with both coordinates active and five further patterns in the single-coordinate calculation. For each, the supplementary data give integer combinations of the grouped coefficient equations equalling a difference of two distinct grid evaluations. These computations provide a second check of the Laurent argument.
+
+\subsection{Reading the formal claim in this paper}
+The archived declaration takes a power basis and a monic relation with integer coefficients as explicit inputs. It quantifies over polynomial systems in finitely many variables. The exponent cutoff for the injectivity clause is computed for the collision system. The release log records a deliberately false constant-equation goal and the expected rejection. The negative control checks that the replay can distinguish failure from success.
+
+The present comparison uses the formal arithmetic input at fixed coefficients. For a parameter family, the polynomial slot argument in Section~\ref{sec:arith} below performs a separate mathematical step. The finite list of candidate identities is independent of the parameter even though the height cutoff for a given map can depend on its coefficients.
+
+\lead{Two quantifier orders}
+The uniform cutoff in Theorem~\ref{uniformorders} is applied to \emph{fixed equations in the parameters}. It governs $z\mapsto [h]z$. In contrast, if $F_z$ is first specialized and one asks for the first injective power of its inputs, no common cutoff for these varying coefficients is implicit. For example take $F_z(X)=X(X-z)$ over $\QQ$. For $z=2^n$ the two inputs $0,2$ collide after the $n$th power. Yet the images of $-1,0,1$ are distinct, so Corollary~\ref{cor:univariate} gives an injective power for each such fixed $z$. In the next construction the catalogue detects identities that persist across all powers.
+
+\lead{Reproduction}
+The supplement retains the pinned external source identifier, the downstream modules, workflow, log and axiom audit. The finite Python checks in this revision reproduce the elementary examples and the partition witnesses. They do not recompile the Lean proof. The archived formalization predates the new results linking parameter sets, observation costs and recovery profiles.

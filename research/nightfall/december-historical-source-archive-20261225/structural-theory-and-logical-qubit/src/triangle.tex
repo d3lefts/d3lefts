@@ -1,0 +1,32 @@
+\psection{All coupled curves on two blocks}\label{triangle}
+\begin{thm}[Two-block region]\label{fulltwo}
+On $D_2$ and $E_2$, the unrestricted triples $(\nu_b,\nu_{b+1},\nu_{b+2})$ are precisely $(y,x,1)$ with $0\le y\le x\le1$. Products give exactly the part $y\le x^2$.
+\end{thm}
+\begin{proof}
+It remains to fill $x^2\le y\le x$. Use the local real half states $U,V,T$ of Theorem~\ref{constant} with shift $81$. On label one put $p=T/V$ entrywise on the common support. This is a balanced sign since $\langle V,T\rangle=0$. Denote the second block's sign by $q$. Use the product of the $U$ states on label zero. On label one multiply the amplitudes of the product of the $V$ states by an arbitrary table $Z(p,q)$ of four unit complex numbers. Shared labels are included only once.
+
+Let $r(p)=\mathbb E_q Z(p,q)$, $c(q)=\mathbb E_p Z(p,q)$ with uniform independent signs. We claim
+\[
+       \nu_b=|\mathbb E Z|,\qquad
+       \nu_{b+1}=\max\{\mathbb E|r(p)|,\mathbb E|c(q)|\}.
+\]
+Indeed, expand $Z$ in $1,p,q,pq$. At a minimum support the term with the local sign gives the cross operator from $U$ to $T$, which vanishes. The term without it has norm at most one, attained on the chosen shift. This proves the first identity. With one extra site, at least one block is still at minimum in any contributing region. If it is the second block, the surviving first-block vector has entries $V r(p)$, up to the conjugation in an outer product. A local support of size at most the minimum plus one contains at most one cross shift, as in Proposition~\ref{coupled}. Thus at most one label-zero word pairs with each label-one word. The trace norm is at most the sum of the absolute contributions, namely $\mathbb E|r(p)|$. Extending a minimum shift to full rank makes the paired rows and columns distinct, attaining this sum. Exchange the blocks for $c$.
+
+Take $Z(p,q)=\exp(i\alpha(p+q)+i\beta pq)$ for $0\le\alpha,\beta\le\pi/2$. The two means have the same absolute average, giving
+\begin{align*}
+ x&=\tfrac12\big(|\cos(\alpha+\beta)|+|\cos(\alpha-\beta)|\big)
+      =\max\{\cos\alpha\cos\beta,\sin\alpha\sin\beta\},\\
+ y^2&=\cos^4\alpha\cos^2\beta+\sin^4\alpha\sin^2\beta .
+\end{align*}
+Fix $0<x<1$ and set $\cos\alpha=x/\cos\beta$. Increase $\beta$ continuously from zero to
+\[
+ \beta_*=\begin{cases}
+ \tfrac12\arcsin(2x),& x\le1/2,\\
+ \arccos x,& x>1/2 .
+ \end{cases}
+\]
+Throughout, $\cos\beta\ge x$ and $\sin\beta\cos\beta\le x$, so $\alpha+\beta\le\pi/2$ and the first term in the maximum stays active. Initially $y=x^2$. At the endpoint either $\alpha+\beta=\pi/2$ or $\alpha=0$, both giving $y=x$. Continuity supplies every intervening value. The boundary cases $x=0,1$ already occur for products.
+\end{proof}
+
+\lead{A consequence for more blocks}
+Whenever $0\le s<t$ and $2t-s\le m$, the two coordinates $(\nu_{b+s},\nu_{b+t})$ also fill the triangle. Use $s$ hidden singletons, two groups of size $t-s$ and fully visible remaining blocks. Apply the table above to the two \emph{products} of signs within the groups. Positive visibility first requires upgrading each hidden singleton. A term containing a group sign then vanishes unless each member gets at least one extra site. At $b+t$ this uses all remaining upgrades, exactly one per member. The paired-word proof applies separately in each member, with full rank attainable simultaneously. Hence the two displayed means are unchanged. This includes every consecutive pair strictly before the endpoint.

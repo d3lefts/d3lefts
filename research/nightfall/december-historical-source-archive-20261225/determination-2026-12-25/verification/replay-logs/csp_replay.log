@@ -1,0 +1,6 @@
+PASS: equilibrium rank 10; difference rank 9; metric kernel
+PASS: fixed-volume coefficient, de Sitter and Einstein-static expansions (pi factored out)
+PASS: Legendre coefficients, all benchmark ratios, sum rule, mode counts
+PASS: Hermitian CCR, Euclidean ordering, covariance and squeezes
+PASS: thermal occupation, fixed-energy spreading witness (entropy proof in text)
+PASS: scale optimum and bound

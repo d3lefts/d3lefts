@@ -1,0 +1,26 @@
+PASS largest ambiguity is twice the distance to the record 2.965954 2.965954
+PASS GHZ phase: invisible to every observable on fewer than all parties, ambiguity 2 on all of them
+PASS a finite record closes after at most d^2 - dim S steps dimensions 2 3 4 5 6 7 8 9
+PASS closed algebraic record, finite dimension: distinguishability constant
+PASS a record that is not closed can gain distinguishability (witness of missing information) 0.176
+PASS closed record evolving by a channel never gains distinguishability
+PASS several clocks: the consistent subspace is found 3
+PASS inside it the order of the clocks is invisible, outside it is not
+PASS three boosts: sum of squares 2|d|^2 and decoder
+PASS Einstein residual bounded by the disagreement of an observer and three neighbours, constant one attained
+PASS boost response on the three parts of a symmetric tensor: 6, 2 and 8 6.000000 2.000000 8.000000
+PASS boost response of the residual between 2 and 8, of a field strength exactly 2 2.072 7.106
+PASS quadratic Weyl action of a wave is |box h|^2 (variation 2 box^2 f)
+PASS extra spin-two mode at m^2 = M^2/(4 beta)
+PASS two histories with the same amplitude and rate but different futures
+PASS residues of the two spin-two poles have opposite sign
+PASS on shell the Weyl-squared term is a contact term plus shifts of G and Lambda
+PASS Weyl curvature scalar rescales covariantly onto the calibrated record -0.142127451 -0.142127451
+PASS calibrated action: M^2/2 (R - 2 Lambda) - 3 M^2 B^2 with Lambda = M^2/(16 alpha)
+PASS frame-dragging field: all five components free under the momentum constraint
+PASS energy constraint is solvable outward from a plane
+PASS tidal field from the record equals the electric Weyl tensor
+PASS frame-drag field from the record equals the magnetic Weyl tensor up to orientation sign +1
+PASS momentum constraint is the mixed Ricci component
+PASS uniform recovery bound on energy-bounded states
+structure.py: 25 passed, 0 failed

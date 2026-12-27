@@ -1,0 +1,113 @@
+\section{A sharp-time obstruction in every spatial dimension}\label{sec:states}
+\subsection{The obstruction at fixed Planck constant}
+
+There is first a simple continuity test. On a torus with a real orthonormal smooth Fourier basis let $X_j,P_j$ be the coordinate and momentum modes of one scalar. Write $U_N=\tfrac12\sum_{j=1}^N X_j^2$ and $V_N=\tfrac12\sum_{j=1}^N P_j^2$. The cylindrical Weyl formula gives exactly
+\begin{equation}\label{eq:cutoffpbw}
+ U_N\star V_N=U_NV_N+\frac{i\hbar}{2}\sum_{j=1}^N X_j P_j
+                         -\frac{\hbar^2}{8}N .
+\end{equation}
+Each matching Hessian contributes one to the trace. On smooth fields the two symbols converge pointwise to the corresponding local quadratic integrals, whose PBW product has zero second-order coefficient. No coefficientwise jointly continuous product agreeing with these cylindrical Weyl products can have both limits in a topology in which constants retain their ordinary topology. This test leaves open changes of the identification of cutoff symbols with continuum observables.
+
+A stronger obstruction uses no topology on the proposed state. Work with one scalar canonical pair in a coordinate ball $O$ of positive dimension. Let $f,g,a$ be real smooth tests compactly supported there, with densities trivialized by $\dd x$. Put
+\[
+ X(f)=\int f\phi\,\dd x,\quad P(g)=\int g\pi\,\dd x,\qquad
+ U(a)=\tfrac12\int a\phi^2\,\dd x,\quad V(a)=\tfrac12\int a\pi^2\,\dd x .
+\]
+The coordinate metric in the next test just specifies the coefficients of a quadratic observable. Choose $\chi$ equal to one on a smaller open ball $O_0\Subset O$, and set
+\[
+       R=\tfrac12\int\chi|\nabla\phi|^2\,\dd x,\qquad A=-\Delta .
+\]
+At a fixed $\hbar\in\R\setminus\{0\}$ write $d_T B=[T,B]/(i\hbar)$.
+
+\begin{theorem}[No positive state on the full sharp-time algebra]\label{thm:nostate}
+Let a unital complex $*$-algebra contain Hermitian $X(f),P(g)$, real linear in the tests, satisfying
+\[
+ [X(f),P(g)]=i\hbar\int fg\,\dd x\ \mathbf{1},\qquad
+ [X(f),X(g)]=[P(f),P(g)]=0 .
+\]
+Suppose it contains Hermitian elements acting as follows on the indicated fields.
+\begin{equation}\label{eq:threeactions}
+\begin{array}{c|cc}
+ & X(f)& P(g)\\\hline
+ d_{U(a)}&0& X(ag)\\
+ d_{V(a)}&-P(af)&0\\
+ d_R&0&X(Ag)
+\end{array}
+\end{equation}
+The last row is required only inside $O_0$. Then there is no complex-valued normalized positive functional finite on every element. In particular there is no unital Hilbert-space $*$-representation on a nonzero common invariant domain. This applies to the polynomial PBW algebra of Theorem~\ref{thm:smoothpbw} specialized at this $\hbar$.
+\end{theorem}
+
+The hypothesis concerns the actions on linear fields alone. The mutual commutators of the three quadratic families need no prescribed central terms. We prove the local regularity needed for the contradiction, without assuming distributional correlation functions, a Gaussian state, a Hamiltonian spectrum or a chosen vacuum.
+
+\begin{proof}
+Assume such a state $\omega$ exists. Write $\|B\|_\omega^2=\omega(B^*B)$. Positivity gives Cauchy--Schwarz and the triangle inequality. For Hermitian elements
+\begin{equation}\label{eq:normcomm}
+       |\omega([S,T])|\le 2\|S\|_\omega\|T\|_\omega .
+\end{equation}
+Set $D(f,g)=(X(f)P(g)+P(g)X(f))/2$. For $Y=X$ or $P$ put $C_Y(u,v)=\omega(Y(u)Y(v))$, a real positive semidefinite symmetric form. From the first two rows of \eqref{eq:threeactions},
+\begin{align}
+ |\hbar|\,|C_X(u,av)|&\le2\|U(a)\|_\omega\|D(u,v)\|_\omega,\label{eq:locbound}\\
+ |\hbar|\,|C_P(u,av)|&\le2\|V(a)\|_\omega\|D(v,u)\|_\omega.\nonumber
+\end{align}
+For a closed ball $K$ strictly inside $O_0$, let $E_K$ be the Fréchet space of smooth tests supported in $K$, with increasing seminorms $p_m$ given by the maximum of absolute derivatives through order $m$.
+
+\pp{Step 1. One fixed slot} For each $u$ and either $Y$, every nonempty open subball contains a closed ball $K$ with interior on which $v\mapsto C_Y(u,v)$ is continuous on $E_K$. Otherwise choose disjoint open balls with closures inside a common compact subball, and inside each a smaller closed ball $K_j$ with interior. Take $a_j$ supported in the $j$th open ball and equal to one on $K_j$. Let $T_j$ be $U(a_j)$ or $V(a_j)$ as appropriate. Discontinuity on each $E_{K_j}$ permits $v_j$ supported there with
+\[
+    p_j(v_j)\le2^{-j},\qquad
+    |\hbar|\,|C_Y(u,v_j)|>2j(1+\|T_j\|_\omega).
+\]
+Indeed a linear functional bounded on any such neighbourhood is continuous. The sum $v=\sum_j v_j$ is a single smooth compact test with $a_jv=v_j$. Equation~\eqref{eq:locbound} forces the norm of one fixed $D(u,v)$ or $D(v,u)$ to exceed every $j$. No sum of operators has been taken.
+
+\pp{Step 2. A continuous field seminorm on a ball} Write $\nu(v)=\|Y(v)\|_\omega$. Every open subball contains a closed ball with interior on which $\nu$ is continuous. Suppose otherwise. Start inside the offending open ball. At stage $i$ take a proper smaller closed ball leaving an open ball unused. Since $\nu$ is unbounded on every neighbourhood of zero in its test space, choose $v_i$ in the smaller closed ball satisfying
+\[
+       \nu(v_i)>i+2+\sum_{j<i}\nu(v_j),\qquad p_i(v_i)\le2^{-i}.
+\]
+Impose also the finitely many earlier smallness requirements specified below. In the unused open ball apply Step 1 with $u=v_i$. Obtain a closed ball $K_i$ and constants $c_i\ge1,m_i$ with $|C_Y(v_i,w)|\le c_i p_{m_i}(w)$ on $E_{K_i}$. Continue inside $\operatorname{int}K_i$, requiring $c_i p_{m_i}(v_j)\le2^{-j}$ at every later stage $j>i$.
+
+For $v=\sum_j v_j$ the smooth tail $w_i=\sum_{j>i}v_j$ belongs to $E_{K_i}$ and $|C_Y(v_i,w_i)|\le1$. Only the previously established single-slot continuity is used. By splitting $v$ into the finite prefix, $v_i$ and this one tail, Cauchy--Schwarz gives
+\[
+   \nu(v)\ge \frac{|C_Y(v_i,v)|}{\nu(v_i)}
+      \ge\nu(v_i)-\sum_{j<i}\nu(v_j)-1/\nu(v_i)>i .
+\]
+This contradicts finiteness. Apply Step 2 first for $X$, then for $P$ inside the resulting ball. On one $E_K$ both seminorms are continuous. In particular $\|P(g)\|_\omega\le C p_b(g)$ for some $C,b$.
+
+\pp{Step 3. Iterating the gradient action} Let $V=V(\chi)$ and $Z=d_R V$. Jacobi gives
+\[
+       d_Z X(f)=-X(Af),\qquad d_ZP(g)=P(Ag).
+\]
+Take $R_1=R$ and $R_{r+1}=-\tfrac12 d_Z R_r$. These are Hermitian and, by induction on $r\ge1$,
+\[
+       d_{R_r}X(f)=0,\qquad d_{R_r}P(g)=X(A^r g).
+\]
+Indeed $[d_Z,d_{R_r}]P(g)=-2X(A^{r+1}g)$. All differentiated tests stay in $E_K$. Only finite words have been used.
+
+\pp{Step 4. One order bound for every power} The bilinear forms
+\[
+       B_r(f,g)=\frac{C_X(f,A^rg)}{1+\|R_r\|_\omega}
+             \qquad(f,g\in E_K)
+\]
+are continuous for each $r$ by Step 2. Equations~\eqref{eq:normcomm} and \eqref{eq:threeactions} applied through Step 3 bound $|B_r(f,g)|$ by $2\|D(f,g)\|_\omega/|\hbar|$ independently of $r$. The closed sets where every $|B_r|\le n$, $n\in\mathbb N$, cover $E_K\times E_K$. By Baire one contains an open rectangle. Subtracting the four corner values bounds the forms by $4n$ on a product of neighbourhoods of zero. Scaling gives a common $m$ such that
+\begin{equation}\label{eq:commonorder}
+       |C_X(f,A^rg)|\le C_r p_m(f)p_m(g)\qquad(r\ge1).
+\end{equation}
+The constants $C_r$ may grow arbitrarily fast. The order $m$ is fixed.
+
+\pp{Step 5. High frequencies} Choose $0\ne\psi\in C^\infty_c(\operatorname{int}K)$ real and $g_k=\psi\cos(kx_1)$. Fix an integer $r>m+b$. Then
+\[
+ p_m(g_k)=O(k^m),\quad p_m(A^rg_k)=O_r(k^{2r+m}),\qquad
+ \int g_k A^r g_k\,\dd x=\tfrac12 k^{2r}\int\psi^2\,\dd x+O_r(k^{2r-1}).
+\]
+The leading term differentiates the oscillation only. Integrate the double frequency by parts. With $f=A^rg_k$, \eqref{eq:commonorder} gives $\|X(f)\|_\omega=O_r(k^{r+m})$. The canonical relation and \eqref{eq:normcomm} now imply
+\[
+     0<c_r k^{2r}\le |\hbar|\left|\int g_k A^rg_k\,\dd x\right|
+            \le 2\|X(A^rg_k)\|_\omega\|P(g_k)\|_\omega
+            \le C'_r k^{r+m+b}
+\]
+for all large $k$, an impossibility. In particular take $r=m+b+1$ and $k=k_0 n$ with $k_0$ large and $n\ge1$. After absorbing powers of $k_0$ into the constants the lower bound has one extra power of $n$.
+
+A unit vector in a common invariant representation domain would give such a state. The polynomial product of Theorem~\ref{thm:smoothpbw} specializes since finite words involve finite powers of $\hbar$. All three rows follow there from \eqref{eq:pbwexact}, the last by integration by parts on the support of the test.
+\end{proof}
+
+\pp{Scope} Earlier obstructions include Hamiltonians in locally Fock-like representations \cite{Helfer}, unitary change of Cauchy surface \cite{TV}, and Fock constructions for renormalized powers of white noise \cite{AB}. The argument here uses the exact equal-time actions in \eqref{eq:threeactions}. Scalar shifts of the quadratic generators change none of them. Spacetime smearings, observables defined only as forms on different domains, and products changing those actions fall outside this result. Formal series cannot in general be evaluated at a nonzero numerical parameter. Theorem~\ref{thm:formalstates} concerns the ordered series ring, where the numerical bounds used in Steps 1 and 4 are unavailable.
+
+The simultaneous use of first and second powers already leads to negative norms under Fock assumptions \cite[Sec.~6]{Sniady}. A larger class of Gaussian states is treated in \cite[Thm.~5.1]{ABF}. Here the extra hypothesis is differential. The generator of gradient energy acts on linear fields on the same domain. This permits a contradiction without specifying the state's correlations. Central changes to quadratic--quadratic commutators leave the iterated adjoint actions on linear fields unchanged.

@@ -1,0 +1,2 @@
+PASS actual clock law: unprojected terms [3/4, 0, 3/4] recovered signal [{a0: 0, a1: 3, a2: 0, a3: -3}]
+PASS all coordinate polynomial residuals vanish

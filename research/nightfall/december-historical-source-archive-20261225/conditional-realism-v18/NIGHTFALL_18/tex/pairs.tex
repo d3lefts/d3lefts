@@ -1,0 +1,106 @@
+\section{Recovering the order defect}\label{sec:pairs}
+\subsection{The length identity}
+The derivative of $p$ in $H$ occurs through $j$. With $N_i=2H_yj_i$, variation at frozen coefficients gives
+\begin{equation}\label{eq:tilt}
+ \delta_\ell q_{ij}=\ell Q_{ij}+N_i\partial_j\ell+N_j\partial_i\ell,\qquad
+ Q_{ij}=H_e\,\frac{\partial e}{\partial p^{ij}}+(\Lie_{N^\sharp}q)_{ij}.
+\end{equation}
+The Lie term comes from $\Mom(\ell N^\sharp)$. Hold the test functions fixed during every differentiation, including when they were designed using the initial record.
+
+Because $H$ is a density, $\{\Mom(\eta),\Ham(n)\}=\Ham(\eta^i\partial_i n)$. Applying Jacobi to \eqref{eq:bracket} gives $W(\eta^i\partial_i n,m)+W(n,\eta^i\partial_i m)$ for $\{\Mom(\eta),W\}$. Reverse the arguments in the second term and localize in $\eta$ to get
+\begin{equation}\label{eq:jac}
+ \{j_i,W(n,m)\}=\partial_i n\,A[m]-\partial_i m\,A[n].
+\end{equation}
+This identity retains even a prospective central bracket term which comparing ordinary Hamiltonian vector fields alone might miss.
+
+Fix a point and let $D$ denote the gradient map there. For $\ell=0$ at that point the measured coefficient on a direction $u$ is
+\begin{align}
+ \mathcal R(u)&=[\delta_m,\delta_n]\delta_\ell q(u,u)
+       =\{\delta_\ell q(u,u),W(n,m)\}=4D\ell(u)\,C(n,m)(u),\label{eq:read}\\
+ C(n,m)&=Dn\,a[m]-Dm\,a[n]+j\,b(n,m),\notag\\
+ a[m]&=H_y A[m],\qquad b(n,m)=\{H_y,W(n,m)\}.\label{eq:obs}
+\end{align}
+Indeed pullback of the final observable puts the first operation on the left. The coefficient of $abc$ is the commutator acting on the continued length. Now use \eqref{eq:tilt}, \eqref{eq:jac} and the product rule. No assumption about the hidden change of $H_y$ has entered.
+
+\pp{A single component} For any $m$ choose a unit $u$ in $\ker j\cap\ker Dm$, possible in three dimensions even at rest. Take $Dn(u)=D\ell(u)=1$. Equation \eqref{eq:read} gives $\mathcal R(u)=4H_y A[m]$. This already proves that agreement of lengths after every common continuation forces the whole bracket to vanish.
+
+\pp{One chart} To measure $C$ everywhere use the two continuations $\ell=X$ and $\ell=1$. At each point subtract $X(x)$ times the second coefficient from the first. This is a tilt because \eqref{eq:read} is linear in the continuation before imposing its zero value. The directions $\partial_X,\partial_X+\partial_Y,\partial_X+\partial_Z$ all pair to one with $\dd X$ and determine $C$. The identical subtraction in the first-order variation \eqref{eq:tilt} yields $N$, hence the line of $j$ or the fact that it vanishes. Profiles are cut off on a larger patch. Thus the three pairs in \eqref{eq:triple} use eighteen scalar coefficient fields plus the first-order data. The same three directions work throughout the chart. A fixed design can even test vanishing of all the mixed coefficients without first calculating $N$.
+
+\subsection{The finite inverse problem}
+Let $V$ be the space of scalar $r$-jets at a point, with $r\ge1$ odd and at least the order of $A$. Then $D:V\to\R^3$ is onto in coordinates, and
+\[
+ d=\dim V=\binom{r+3}{3}
+\]
+is even since $(r+3)(r+1)$ is divisible by eight. Every jet is represented by a compactly supported smooth profile. Define $P$ to be orthogonal projection off the measured momentum line in a fixed coordinate inner product, or the identity when $j=0$. Each pair gives the projected vector
+\begin{equation}\label{eq:project}
+ P C(n,m)=a[m]P Dn-a[n]P Dm .
+\end{equation}
+Only $a$ has to be a functional of the $r$-jet. The omitted term $b$ can depend on higher jets of the chosen representatives.
+
+\begin{theorem}[Optimal pair counts]\label{thm:finite}
+For arbitrary $a\in V^*$ one can recover $a$ from the data \eqref{eq:project} using $d/2$ profile pairs chosen after the line is known. A list of $d/2+1$ pairs can be fixed before the line is known and used for every line. Both counts are minimal for this linear observation model. For $r=1$ the universal list is \eqref{eq:triple}. The fixed design admits a bounded linear inverse on its image uniformly over the line for the chosen norms.
+\end{theorem}
+\begin{proof}
+\emph{Calibrated design.} Choose two independent components of $PD$ and lifts $u,v$ of the two coordinate vectors for those components. Let $f_1,\ldots,f_{d-2}$ be a basis of the kernel of the two components. Use $(u,v)$ and all pairs
+\[
+ (u+f_{2i-1},v+f_{2i}),\qquad 1\le i\le d/2-1 .
+\]
+The two chosen components give $a[m]$ and $-a[n]$. The list spans $V$. Conversely, each pair accesses only two scalar values of $a$.
+
+\emph{Cost of fixing the probes.} If $d/2$ pairs are fixed, their $d$ entries must already span $V$. Take the unknown line along a nonzero gradient of any entry. Its pair now has rank at most one, so the full map has rank less than $d$. The argument concerns arbitrary $a$ in \eqref{eq:project}. It also applies if the raw vector is given with an arbitrary unknown alternating nuisance $b$ and the line known to the decoder. In the only potentially successful case the entries form a basis, so the nuisance on these distinct basis pairs can be prescribed independently.
+
+\emph{A universal list.} Put $k=d/2+1$ and choose distinct real $t_i$, $1\le i\le k$. Prescribe
+\begin{equation}\label{eq:grad}
+ Dn_i=(-t_i,1,0),\qquad Dm_i=(-t_i^2,0,1).
+\end{equation}
+Use nonzero weights $w_i=1/\prod_{l\ne i}(t_i-t_l)$. Comparing the coefficient of $T^{k-1}$ in Lagrange interpolation of $1$ and $T$ gives $\sum w_i=\sum t_i w_i=0$ since $k\ge3$. Choose the $2k$ jets to span $V$ with relations
+\begin{equation}\label{eq:mom}
+ \sum_i w_i n_i=0,\qquad \sum_i w_i(t_i n_i-m_i)=0 .
+\end{equation}
+For existence, start with $2k$ formal basis vectors and quotient by these two independent relations. The gradients \eqref{eq:grad} respect both and span $\R^3$. The quotient and $V$ have equal dimension and carry surjections to the same three-space. Identify their kernels by any isomorphism and match lifts of a basis. This constructs the jets.
+
+\emph{Decoding.} Write $x_i=a[n_i]$, $y_i=a[m_i]$. For an invisible signal and a nonzero line spanned by $(A,B,C_0)$ we have for some scalars $z_i$
+\begin{equation}\label{eq:lean}
+ (t_i^2 x_i-t_i y_i,\ y_i,\ -x_i)+(A,B,C_0)z_i=0 .
+\end{equation}
+If $j=0$ the first vector vanishes directly. Otherwise \eqref{eq:lean} implies
+\[
+ x_i=C_0z_i,\qquad y_i=-Bz_i,\qquad
+ (A+B t_i+C_0t_i^2)z_i=0 .
+\]
+At most two indices remain. With just one, \eqref{eq:mom} kills both unknowns. With two, say $i,l$, the quadratic has two distinct roots so $C_0\ne0$ and $-B/C_0=t_i+t_l$. Then $y_i=(t_i+t_l)x_i$ and the same holds for $l$. The two moment equations reduce to
+\[
+ \begin{pmatrix}w_i&w_l\\-t_l w_i&-t_i w_l\end{pmatrix}
+ \binom{x_i}{x_l}=0.
+\]
+Its determinant is $w_iw_l(t_l-t_i)\ne0$. All values vanish and the jets span. This also gives a decoder by solving the full-rank linear system for nonzero data.
+
+\emph{Uniformity.} The smallest singular value of the projected measurement matrix depends continuously on a unit vector along the line. It is positive on the compact sphere, hence has a positive minimum $\sigma_*$. Including the unprojected case cannot decrease it. Least-squares inversion changes the answer by at most $\|\Delta(PC)\|/\sigma_*$ for fixed projection. This statement concerns additive data error with exact calibration. Close to rest the estimation of the line itself may be ill-conditioned. Appendix~\ref{sec:check} gives an explicit bound for the three pairs.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\foreach \x/\lab/\ii in {0/{-1}/1,4.5/{0}/2,9/{1}/3}{
+\begin{scope}[xshift=\x cm]
+\node[ink] at (1.3,1.73) {$\lambda=\lab$};
+\draw[teal,thick,->] (.1,.1)--(1.45,1.16) node[above,font=\small]{$Dn_{\ii}$};
+\draw[teal,thick,->] (.1,.1)--(2.23,.1) node[right,font=\small]{$Dm_{\ii}$};
+\draw[slate!60] (1.45,1.16)--(3.58,1.16)--(2.23,.1);
+\ifnum\ii=2
+\draw[ochre,very thick,->] (.1,.1)--(.45,-.7);
+\node[teal,font=\footnotesize\sffamily] at (1.65,-1.1){two coefficients};
+\else
+\draw[ochre,very thick,->] (.1,.1)--(1.8,.1);
+\node[ochre,font=\footnotesize\sffamily] at (1.65,-1.1){one combination};
+\fi
+\end{scope}}
+\end{tikzpicture}
+\caption{A worst case for three pairs. The orange line is $(-1,0,1)$, viewed in three schematic gradient planes. It coincides with $Dm$ in the outer two and lies outside the middle plane. The two relations in \eqref{eq:mom} resolve the missing values.}\label{fig:pair}
+\end{figure}
+
+\pp{The affine case} For $r=1$ take $t=-1,0,1$, weights proportional to $(1,-2,1)$. The profiles in \eqref{eq:triple} satisfy both relations as functions. They span all affine functions since $n_0=Y$, $m_0=Z$, $n_{-1}-n_1=2X$ and $m_1-m_{-1}=2$. Their first jets therefore span at every point. Dropping the offsets would lose the constant. For larger $r$, fixed polynomial representatives at a chart centre still work on a smaller patch by the uniform singular-value bound and continuity.
+
+\pp{Scope of the lower bound} The signal in the proof ranges over arbitrary jet functionals. Even formal skew-adjointness alone allows this at a point. In local coordinates, operators $f\partial^I-(f\partial^I)^*$ of odd order with locally constant $f$ give the odd derivative coefficients. For an even multi-index order $|J|<r$, take $I=J+e_1$ and $f=X-X(x)$. At $x$ only the term $(J_1+1)\partial^J$ remains. The possible Poisson brackets of a specific constitutive family may form a smaller class.
+
+If all the mixed lengths vanish at all initial records, Theorem~\ref{thm:finite} yields $H_y A=0$ everywhere. Thus $W=0$ by \eqref{eq:H}. The reverse implication uses vanishing as a functional on the open record domain, which makes its derivatives vanish as well. A zero of $A$ at a single point need not annul the nuisance in \eqref{eq:obs}.

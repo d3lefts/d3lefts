@@ -1,0 +1,2 @@
+PASS positive-word arc span and same-linear-record purity control
+PASS 256 candidate boundary covariances: 96 exact PSD lifts, 160 inconsistent cut equations

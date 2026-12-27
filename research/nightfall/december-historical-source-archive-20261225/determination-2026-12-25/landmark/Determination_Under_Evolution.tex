@@ -1,0 +1,808 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{\usepackage{times}\pdfmapfile{+times-local.map}}
+\usepackage{xcolor,hyperref,graphicx,booktabs,array,enumitem}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Determination Under Evolution},pdfauthor={Devin J. Wright}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{principle}[theorem]{Principle}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Span}{\operatorname{span}}\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}\newcommand{\rank}{\operatorname{rank}}\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\dd}{\mathrm d}\newcommand{\CW}{C_{\mathrm W}}\newcommand{\Ob}{\operatorname{Ob}}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}\linespread{1.08}
+\setlist{topsep=3pt,itemsep=2pt}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{2.75cm}
+{\Huge\bfseries Determination Under Evolution\par}
+\vspace{0.8cm}
+{\Large An Operational Theory of Information,\\ Realization, and Geometry\par}
+\vspace{2.2cm}
+{\large Devin J. Wright\par}
+Independent researcher\par
+\vfill
+25 December 2026\par
+\end{titlepage}
+\pagenumbering{roman}
+\section*{Abstract}
+Physical determination is invariance of a target over the admissible realizations of an observation. Its compatibility with evolution specifies the information that must survive a change of conditions. We develop this principle into a quantitative calculus of structure, selection, and physical response. Uniform high-power rigidity gives a finite arithmetic classification of polynomial collisions. Positive determination gives exact quantum marginal orders, sharp stability and certification, including a strict and amplifiable stabilizer--nonstabilizer separation. Continuous and branching retrieval have different exact topological costs. The optimal inverse-SLD tensor constant shows why locally visible information can be exponentially suppressed in a joint quantum estimation problem. Under dephasing, the reconstructible geometry of a tensor-code state remains fixed while its exact determination order and spectral price change at opposite endpoints.
+
+The extraction of information has its own resource laws: predictive memory, conditional common information and dynamical closure decompose exactly in finite linear networks. Common-information simulation, sharp tensor-fibre multiplicity and degree-sensitive observation supply complementary query bounds. Operational saturation and composition recover complex matrix cones and quantum instruments; on this geometry a current determines a positive traffic fibre, whose resolution changes obey an exact cancellation law. Historical first exit admits a sharp rank-dependent bound, and fixed-H current recovery has an exact observation threshold.
+
+In calibrated Lorentzian geometry, twenty smooth nonnegative clock-normalized corner probes in three timelike frames recover the full local Riemann tensor, optimally for the stated linear interface. Modular restriction and boost responses give quantitative recovery bounds; a gravitating material clock fixes conformal scale. Local endpoint consistency then determines the relative coefficients of the canonical two-derivative Einstein--Proca--clock generator through four off-shell tests. These results unite finite information reconstruction, realized histories, effective mechanics, and geometric determination. The universal agreement closure supplies the largest admissible sector and the least autonomous record. A symmetry-reduced four-dimensional cylindrical quantum model then reconstructs its coherent-state metric from a radial derivative of relative entropy, with an exactly solvable gravitational back-reaction. Exact gravity discriminators classify the complete local visibility region for non-entangling two-level mediation, the observable covariance cone for internally compared clocks, and the stronger noise requirements under independent clock advances. The interacting microscopic implementation without symmetry is specified as a distinct mathematical condition. The companion develops the proofs, finite constructions and verification material.
+
+\clearpage\setcounter{tocdepth}{1}\tableofcontents\clearpage\pagenumbering{arabic}
+\section{The problem of physical determination}
+The existence of an admissible configuration is not identical to the existence of a definite event. A theory describing physical structure must say which differences distinguish its admissible configurations, which event occurs, and which constraints that event establishes on later evolution. These are distinct questions answered within one conditional operation.
+
+Let $X_c$ be a space of admissible informational realizations under an established condition $c$. Write $M_c:X_c\to Y_c$ for an interface of physically available data and $L_c:X_c\to Z_c$ for a target. No fixed global configuration space is required: an event may replace $c$ by a new condition whose permissible information space is different.
+
+\begin{definition}[Determination and conditional evolution]
+The target is determined by an interface when
+\[
+ M_c(x)=M_c(y)\quad\Longrightarrow\quad L_c(x)=L_c(y).
+\]
+Equivalently it factors through $M_c(X_c)$. A transformation $U:X_c\to X_{c'}$ induces evolution of the determined description if and only if
+\begin{equation}\label{eq:primitive}
+ M_{c'}U=\widetilde U M_c
+\end{equation}
+on admissible inputs. A realized extension $h\mapsto h(a,e)$ appends a definite outcome and establishes its succeeding condition; its probabilities are weights on the possible extensions, not valuations of them all at once.
+\end{definition}
+
+Equation~\eqref{eq:primitive} unifies the problems investigated here without equating their answers. Invariance of a fibre concerns what is known or physically fixed, not necessarily a hidden-state reconstruction. A scalar history, a coherent quantum current, and a spacetime curvature tensor can all be targets of the same factorization test. An observation may fail to determine a wave function yet determine its currents; a local record may retain a geometric property that a high-order marginal fails to identify. The distinction between target and information space is essential.
+
+\paragraph{Four questions.}
+\begin{center}\small
+\begin{tabular}{@{}p{.25\linewidth}p{.66\linewidth}@{}}
+\toprule
+Question & Mathematical form \\
+\midrule
+What is admissible? & Linear and algebraic obstruction, edit certificates, positive realization. \\
+What is determined? & Quotient response, exact marginal orders, spectral and topological identification. \\
+What can be obtained? & Query-local recovery, statistical risk, representation and extraction cost. \\
+What becomes physical? & Definite histories, conservation, calibrated geometry and local dynamical compatibility. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We call this framework \textit{Conditional Realism}. This architecture does not treat probability or observation as a second selector independent of realization. A physical law supplies the admissible operations and their conditions. The mathematical work classifies what such laws can determine, where extra physical data enter, and what survives a change of resolution. We retain the distinction between a mathematical reconstruction of the operator geometry and a physical selection of its particular Hamiltonian.
+
+\section{The common calculus: structure, ambiguity and transport}
+\subsection{Exact linear determination and its stability}
+Let $D:E\to B$ be a surjective linear observation between finite-dimensional real normed spaces, $K=\ker D$, and $L:E\to Y$ a linear target. The ambiguity on an unrestricted fibre is exactly $L(K)$. For a subspace $\mathcal T$ of permissible variations define the observed uncertainty body
+\[
+ \mathcal U_\tau=L\{v\in\mathcal T\cap K:\norm v\le\tau\}.
+\]
+
+\begin{theorem}[Exact conditional response]\label{thm:response}
+For each $w\in Y^*$,
+\begin{equation}\label{eq:duality}
+ h_{\mathcal U_\tau}(w)=\tau\operatorname{dist}_*(L^*w,\im D^*+\mathcal T^\perp).
+\end{equation}
+The same quantity is the minimax absolute error of estimating $w(Lv)$ from $Dv$ on the radius-$\tau$ ball of $\mathcal T$, attained by a linear estimate. In the normalized quantum-state model, with trace norm, the maximal ambiguity of a single Hermitian observable $A$ is exactly $2\operatorname{dist}_\infty(A,\mathcal S)$ for accessible operator system $\mathcal S\ni I$.
+\end{theorem}
+\begin{proof}
+The annihilator of $\mathcal T\cap K$ is $\mathcal T^\perp+\im D^*$. Hahn--Banach gives the quotient dual norm and a nearest representative. Opposite variations in the kernel have identical data, proving the lower bound on any estimator. A nearest representative $D^*a+t$ gives the matching estimator $a(Dv)$. For density operators, every traceless Hermitian difference of trace norm two is a difference of normalized positive states by Jordan decomposition; smaller differences are obtained by convex mixing. This gives the factor two.
+\end{proof}
+For normal states on a von Neumann algebra the same result holds for weak$^*$-closed self-adjoint $\mathcal S$, by predual quotient duality. This is essential because locally accessible observables need not form an algebra: products of accessible measurements are not automatically accessible.
+
+\begin{theorem}[Transport of the invisible directions]\label{thm:transport}
+For observations $D,D'$ intertwined by $T_E,T_B$, let $s,s'$ be normalized sections. Writing $e=s(b)+r$ with $r\in K$, one obtains
+\[
+ r'=T_Kr+\Delta_T(b),\qquad
+ \Delta_T=T_Es-s'T_B,\qquad
+ \Delta_{UT}=U_K\Delta_T+\Delta_U T_B .
+\]
+For $b\in\ker T_B$, the class $[\Delta_T(b)]$ in $\operatorname{coker}T_K$ is the connecting map in the kernel--cokernel exact sequence. Thus it is independent of the chosen lift.
+\end{theorem}
+\begin{proof}
+Subtract the chosen representative after evolving, then insert and subtract the intermediate lift in the two-step evolution. On $\ker T_B$, changing a lift adds an element of $\im T_K$; the resulting class vanishes exactly when a lift can be corrected by an element of $K$ to belong to $\ker T_E$. The exact sequence is the usual snake lemma.
+\end{proof}
+The cocycle is used below twice: for transport of positive traffic and for consistency of determined responses. For finite linear transformations $A_1,\ldots,A_n$, the additional directions lost at stage $j$ are
+\[
+ \ker(A_j\cdots A_1)/\ker(A_{j-1}\cdots A_1)
+ \cong\im(A_{j-1}\cdots A_1)\cap\ker A_j.
+\]
+For a change of observation interface neither invisibility nor recoverability need be monotone.
+
+A nonlinear target requires the actual feasible fibre. The vector-space criterion is sufficient but not generally necessary for restricted positive or algebraic families. For example two states in distinct admissible connected components can collide under a nonlinear observation even when its differential is locally injective.
+
+\subsection{Algebraic and positive determination}
+For a feature map $\phi$ and configuration sets $A,B$, define
+\[
+ \Ob_\phi(A,B)=\frac{\Span\phi(A)\cap\Span\phi(B)}{\Span\phi(A\cap B)} .
+\]
+It measures a common representation with no common underlying realization. Equivalently it is the space of relations on $A\cup B$ modulo relations internal to $A$ and $B$. Exact transport under linear representation maps separates destroyed and newly created obstructions.
+
+For an encoding $\Phi$ of a feasible set $A$ let $Z_r(A)$ be the set reachable by at most $r-1$ coordinate edits and $J_r=\Phi^*I(Z_r(A))$ the generated obstruction ideal. The block composition theorem under block-separated encoders is
+\begin{equation}\label{eq:certificate}
+ J_r(A\times B)=\sum_{i+j=r}J_i(A)J_j(B),\qquad J_0=K[\mathbf x].
+\end{equation}
+Indeed the edited product is the union of $Z_i(A)\times Z_j(B)$ for $i+j=r+1$; adapted bases of the two descending ideal flags turn its intersection of sums into the displayed convolution, before pullback. This identifies edit certification as a graded form of determination.
+
+In linear code specializations the equality $J_r=I^r$ may fail by collisions beyond a relative distance or by a nonreduced defect at or below that distance. Positivity is another independent restriction: a signed moment representation may be algebraically feasible without representing a positive realization. The parity separation law, obstruction transport and Tor description of the ideal defect specify these differences; the technical companion gives the exact hypotheses. Characteristic-two linear codes used for vanishing ideals are extended to an infinite field; binary statistical realizations are not conflated with that algebraic encoding.
+
+A particularly transparent specialization will recur. If $\tau$ is a lattice automorphism of order two and $D=1-\tau$, then for $\tau j=-j$ the positive fibre is
+\begin{equation}\label{eq:positive}
+ \{f\ge0:Df=j\}=j^++(\ker D\cap E_+).
+\end{equation}
+A positive intertwining map $T$ sends the least representative to a representative with residual
+\[
+ Tj^+-(Tj)^+=Tj^+\wedge Tj^- .
+\]
+These identities follow from positive and negative parts in a vector lattice. On directed pairs, they identify the additional two-way activity caused by grouping configurations, independently of the particular microscopic law.
+
+\section{Arithmetic rigidity and exact identification}
+The preceding linear calculus has a nonlinear arithmetic counterpart. Let $K$ be a fixed number field, $\mu(K)$ its finite cyclic torsion group, $q=|\mu(K)|$; write $[n]x=(x_i^n)_i$.
+
+\begin{theorem}[Uniform high-power rigidity]\label{thm:arithmetic}
+Given a fixed polynomial system defining $V\subset\mathbb A_K^s$, there are an effectively computable cutoff $N$ and a finite catalogue $\mathcal C_S$ of rational torsion translates of split subtori on each coordinate support $S$. For every $n\ge N$ and every $x\in K^s$,
+\[
+ [n]x\in V(K)\iff[n]x\in\bigcup_{C\in\mathcal C_{\supp x}}C(K).
+\]
+These are exactly the torsion-coset loci contained in the respective strata. The exact high-power unpowered loci depend on $n\bmod q$; the powered Zariski closures depend on $\gcd(n,q)$. Fixed-system solvability at such an exponent reduces to the alphabet $\{0\}\cup\mu(K)$.
+\end{theorem}
+\begin{proof}[Mechanism]
+On a fixed support write each polynomial as $\sum_i a_{ji}m_i$. Partition monomial values at an input into torsion-ratio classes $m_i(x)=\beta_B\zeta_i$. Then
+\[
+ P_j([n]x)=\sum_B\beta_B^n\Big(\sum_{i\in B}a_{ji}\zeta_i^n\Big).
+\]
+Uniform effective power-sum noncancellation from the Alp\"oge--Anonymous--Claude corpus, in Sernau's formulation \cite{Alpoge}, makes every grouped coefficient vanish beyond a coefficient-dependent cutoff, independent of input height. Enumerate these finite phase partitions. The resulting monomial-ratio equations are binomial systems; unimodular integer diagonalization gives their torsion translates, using the classical torsion-enumeration mechanism \cite{Leroux}. The reverse implication follows from vanishing of each grouped coefficient. On every eligible translate the free powered coordinates are Zariski dense. Root accessibility in the fixed phase coordinates therefore gives the two periodicity assertions. The companion records the explicit field-height threshold and constructive algorithms.
+\end{proof}
+
+\begin{corollary}[An all-exponent decision]
+For a fixed polynomial map $F:K^d\to K^\ell$, some positive exponent makes $F\circ[n]$ injective if and only if the rational torsion cosets returned for $F(x)=F(y)$ lie in the diagonal. If they do, all sufficiently large exponents coprime to $q$ work. If not, every positive exponent fails, even those below $N$.
+\end{corollary}
+The last assertion follows because an off-diagonal coset has a Zariski dense intersection with the powered torus for every coprime exponent; a noncoprime exponent has a torsion collision independently. This is a fixed-map decision, rather than the existence of an unspecified polynomial injection \cite{Poonen}. For maps in two variables the torsion-grid collision test is already sufficient through total degree two; a scalar cubic supplies a counterexample to that simpler test. Torsion cosets, not just a torsion grid, are required in general.
+
+For an infinite subgroup $G\le K^\times$, restrict to physically admissible phases or positive spectral ratios in $G^r$. Given rational observation and target maps $M,T$ without poles on this set, the same catalogue makes input determination under $M([n]x)$ eventually periodic modulo $|\mu(K)\cap G|$; determination of $T([n]x)$ depends only on the corresponding gcd. If $G$ is torsion-free the decisions stabilize. In a fixed eigenbasis this covers Laurent polynomial coherent phases and positive modular spectral powers. It does not substitute arithmetic integers for continuous physical time.
+
+The exact criterion is not itself a stability theorem. The qutrit family
+\[
+ \psi(z)=\frac{1}{\sqrt3}(1,z,z^2),\quad
+ M(z)=(x,y(x-1/3)),\quad T(z)=y,\quad z=x+iy\in S^1
+\]
+is injective on $\Q(i)\cap S^1$, but the two real-circle points $(1\pm 2\sqrt2 i)/3$ coincide under $M$ and differ in target by $4\sqrt2/3$. Approximate algebraic inputs approach this collision. Compactness gives the general criterion: for a dense arithmetic subset of a compact physical space and continuous data and target, vanishing-error ambiguity is the maximum ambiguity on an exact fibre of the full space. This is the necessary stability bridge from arithmetic to physical observations.
+
+\section{An operational geometry of quantum information}
+Finite history weights induce continuation rows and a predictive quotient. Their span gives a real positive cone with a unit effect and admitted positive conditional maps. An order isomorphism between each interior state interval and the effect interval, together with one symmetric positive pairing, makes this a homogeneous self-dual cone. These operational hypotheses belong to the family of steering and Jordan reconstructions \cite{BGW,BWJ}; they are not consequences of bare conditionality.
+
+\begin{theorem}[Complex sectors under local sufficiency]\label{thm:complex}
+Assume finite predictive rank, reciprocal saturation, local tomography for the composites including self-composites, coherent regrouping of independent systems, and ancilla-positivity of admitted event maps. Then the reconstructed cone is a direct sum
+\[
+ E\simeq\bigoplus_i\operatorname{Herm}_{n_i}(\C)_+ .
+\]
+With consistent complex orientations the composite is the usual complex tensor product sectorwise; probabilities have the trace pairing, admitted instruments are completely positive, and continuous normalized reversible transformations within a sector have commutator generator $-i[H,\rho]/\hbar$.
+\end{theorem}
+\begin{proof}[Deductive architecture]
+Koecher--Vinberg gives Euclidean Jordan algebras. Local sufficiency of an arbitrary direct-sum composite identifies simple pair sectors of multiplicative ranks and dimensions: positive product frames occupy their Peirce-one faces, and exhaust the composite dimension. The Jordan rank--dimension classification applied to self-pairs forces complex matrix sectors, with the one-dimensional classical case included. The sectorwise result and compatible tripartite orientation are available independently in \cite{OU,AOU}. Coherent regrouping makes the relative signs transitive through a nonclassical reference sector. Aligning the signs gives ordinary complex composites. Positivity on an input-sized ancilla is the Choi criterion; continuous reversibility excludes transpose automorphisms and gives inner derivations. The companion supplies the reciprocal-saturation and positive-face argument.
+\end{proof}
+Thus the information geometry is reconstructed under explicit operational laws. It selects neither the universe's Hamiltonian nor a unique microscopic history, and does not require that a nonclassical sector exists. Incompatible observables are retained as noncommuting operators; a definite event does not assign simultaneous Boolean values to them all.
+
+\subsection{Exact quantum determination and certification}
+For a nonzero binary linear code $C\le \F_2^n$, let $\sigma(C)$ be the least maximum weight of a spanning set and $h_D=\sigma(C^\perp)$. Write
+\[
+ \psi_\zeta=|C|^{-1/2}\sum_{x\in C}\zeta(x)|x\rangle,\quad |\zeta(x)|=1.
+\]
+The determination order $K(\psi)$ is the least body order for which the complete family of marginals determines $\psi$ among \emph{all} density operators. A code is reached when it admits a spanning set of words of weight at most $\sigma$ each of whose supports contains an information set (equivalently meets every nonzero codeword).
+
+\begin{theorem}[Exact order and stability]\label{thm:phase}
+Every phase state has $K\ge\sigma$. On a nonzero reached code,
+\[
+ K(\psi_\zeta)=\max(\sigma,h_D)=
+ \begin{cases}3,&\text{three-active-coordinate }[3,2,2]\text{ code},\\
+ \sigma,&\text{otherwise}.
+ \end{cases}
+\]
+There is an explicit frustration-free parent Hamiltonian of $n$ projector terms, supported on at most $k_0=\max(\sigma,h_D)$ sites per term, unique ground state $\psi_\zeta$, exact gap one. In particular
+\[
+ 1-\langle\psi_\zeta,\rho\psi_\zeta\rangle\le nD_k(\rho,\psi_\zeta)
+\]
+for $k\ge k_0$, with $D_k$ the largest $k$-body trace distance.
+\end{theorem}
+Below the spanning weight choose a nontrivial sign character trivial on the short-word span. Multiplying the phases by that character gives an orthogonal state with the same marginals. Above it, reached supports allow the conditional phase-shift operators to be implemented locally; dual constraints enforce the code support. The gap controls every ambient density matrix, not just code states. The dual nonbinding lemma and the exceptional even-parity pattern are specific conclusions of the code calculus.
+
+\begin{theorem}[Single-qubit certification readout]
+If $C$ is intersecting, $M=|C|$, there is a single-qubit adaptive verification protocol whose rejection operator is exactly
+\[
+ \mathcal R=\frac{M}{2M-1}\big(I-|\psi_\zeta\rangle\langle\psi_\zeta|\big).
+\]
+Consequently rejection frequency $r$ estimates fidelity through $F=1-(2-1/M)r$.
+\end{theorem}
+For a minimal support $g$, read the complement in the computational basis. The remaining two compatible codewords can be compared by an equatorial Pauli measurement with the phase set by the observed complement. Averaging phase-compatible local settings cancels off-code coherences. A nontrivial character is negative on exactly $M/2$ of the $M-1$ nonzero words of an intersecting code. Mixing this test with the code-support test at probability $1/(2M-1)$ equalizes the two nonzero rejection eigenvalues. The companion gives the exact protocol for arbitrary codes too. Homogeneous verification operators and GHZ verification have precedents; the uniform arbitrary-phase support construction and its spectrum supply the extension.
+
+\subsection{Geometry, phase and an amplifiable separation}
+The following two families reveal distinctions not visible from a spanning-weight bound alone.
+
+\begin{theorem}[Geometry before coherence]\label{thm:gbc}
+Let $C_L=[3,2,2]^{\otimes L}$, $L\ge2$, with equal-amplitude phase states and dephasing $\mathcal D_\lambda$ multiplying each one-site off-diagonal entry by $\lambda\in[0,1]$. Under the uniform relabeled code model the diagonal marginals of order three determine the labeled Hamming graph $K_3^{\square L}$ but order two does not. Its square-root graph metric has least Euclidean embedding dimension $2L$. The quantum determination order of $\omega_{\theta,\lambda}=\mathcal D_\lambda^{\otimes 3^L}(\rho_{\theta})$ is
+\[
+ k_{\rm UDA}(\omega_{\theta,\lambda})=
+ \begin{cases}2^L,&\lambda=1,\\2\cdot3^{L-1},&0\le\lambda<1.\end{cases}
+\]
+For canonical phases, any compatible additive spectral tensor price at a fixed placement has
+\[
+ P(\widehat\omega_{0,\lambda})=
+ \begin{cases}2P(T_L),&0<\lambda\le1,\\P(T_L),&\lambda=0,\end{cases}
+\]
+where $T_L$ is the code tensor, $\widehat\omega$ the density operator regarded as a tensor of local operator spaces. The price is not a physical gate count.
+\end{theorem}
+\begin{proof}[Opposite transitions]
+A triple is an even-parity line precisely when its three pure binary tensor rows sum to zero. Pairs are independent. Thus computational-basis marginal geometry is independent of dephasing. For $\lambda<1$ the code block has entries $M^{-1}\zeta(c)\overline{\zeta(e)}\lambda^{h(c,e)}$. This is a phase conjugate of a scaled principal submatrix of
+$\left(\begin{smallmatrix}1&\lambda\\\lambda&1\end{smallmatrix}\right)^{\otimes 3^L}$, positive definite on the code space. Faithful-state determination therefore needs the largest codeword weight $2\cdot3^{L-1}$, whereas the pure endpoint has order $2^L$. For $\lambda>0$ the local operator-space maps are invertible and preserve every such tensor price by mutual restriction. At zero the canonical density tensor reduces to the code tensor, while at one it reduces to two copies. The price drops only at the other endpoint. This is a discontinuity of exact invariants of a continuous state family, not a thermodynamic phase transition.
+\end{proof}
+
+\begin{theorem}[Magic and local memory]
+There exists a binary $[22,7,5]$ code with worst stabilizer-phase determination order $9$ and worst arbitrary-phase order $10$. The index-two coherence hiding condition is exactly the off-diagonal Knill--Laflamme condition between the two conditional code states; the coset label itself is accessible on one physical qubit. In the stipulated diagonal third-level gate model the least hiding T-count is $9$; restricting instead to CCZ phase polynomials requires three CCZ gates. Gluing gives $[22m,6m+1,5]$ codes with orders $9m$ and $10m$.
+\end{theorem}
+The certificate is an explicit seven-generator code and forced character-kernel system. Stabilizer orders are computed from dual generators and the symplectic constraints; general phases require the quotient correlation matrix and the higher-order phase certificates. The two models are operationally different even at identical code support. The technical companion specifies the code, the witness and the gate model.
+
+\subsection{Exact quantum statistical hiding}
+Marginal determination asks whether two compatible states agree on a target. A different problem is the optimal amount of statistical information in a physical ensemble of states. For a prior $p_x$, encoded density matrices $\rho_x$, and real target $f(x)$, put
+\[
+ b=\mathbb E\rho_X,\quad A=\mathbb E[(f(X)-\mathbb E f)\rho_X],\quad
+ J_b(H)=(bH+Hb)/2 .
+\]
+For faithful $b$, the maximal single-copy Bayesian squared-error gain is $Q_b(A)=\Tr(AJ_b^{-1}A)$: the spectral measurement of $J_b^{-1}A$ attains it by the Personick quadratic-risk argument. In a product ensemble the geometry of the inverse Jordan operators need not tensorize.
+
+\begin{theorem}[Sharp quantum tensor comparison]\label{thm:sld}
+For faithful finite-dimensional average states $b_i$ with condition numbers $\kappa_i$, the largest positive constant in the operator inequality on Hilbert--Schmidt space
+\[
+ J_{\otimes_i b_i}^{-1}\succeq C_d(\kappa)\bigotimes_i J_{b_i}^{-1}
+\]
+is
+\[
+ \boxed{C_d(\kappa)=2^{1-d}\frac{\prod_i(1+\kappa_i)}{1+\prod_i\kappa_i}.}
+\]
+There are physical locally prepared ternary qubit ensembles and real targets of interaction degree $d$ attaining this bound in scalar joint Bayesian gain. For a Hermitian simple-tensor contrast the factor one suffices; binary centered local contrast spaces therefore avoid this additional tensor penalty.
+\end{theorem}
+\begin{proof}
+In product eigenmatrix units the ratio of inverse eigenvalues is $2^{1-d}\prod_i(1+r_i)/(1+\prod_i r_i)$ with local ratios $r_i\in[\kappa_i^{-1},\kappa_i]$. Writing $r_i=e^{u_i}$, the reciprocal ratio is $\cosh(\sum_i u_i/2)/\prod_i\cosh(u_i/2)$. Orientation alignment maximizes this expression for fixed $|u_i|$, and increasing an aligned $u_i\ge0$ cannot decrease it: the logarithmic derivative is $\tfrac12[\tanh(\sum u_j/2)-\tanh(u_i/2)]$. Thus simultaneous extremal eigenpairs attain the constant. For Hermitian simple tensors, the local reversal symmetries give both orientations with equal squared coefficient; the convex reciprocal inequality averaged over these orientations gives the factor one. The physical saturation construction uses local ternary phases; the optimal measurement follows by spectral measurement of the inverse Jordan contrast, as above.
+\end{proof}
+
+In particular prepare for each independent uniform $x_i\in\{0,1,2\}$ the pure local qubit
+$\sqrt{3/4}|0\rangle+\sqrt{1/4}\,e^{2\pi ix_i/3}|1\rangle$ and estimate
+$f(x)=\Re e^{2\pi i\sum_i x_i/3}$. The local SLD gap is $a=3/8$ and the global optimum is
+\[
+ \boxed{G_d=\frac{(3/16)^d}{(3/4)^d+(1/4)^d}.}
+\]
+It is attained by a three-outcome joint GHZ measurement on the two extreme tensor basis states and their complement. Proper register subsets have zero gain. The ratio to $a^d\operatorname{Var} f$ is $2^{d+1}/(3^d+1)$, decaying exponentially despite the fixed positive local gap. This is a physical difference between classical and quantum access, not a claim about arbitrary query complexity. The explicit finite-complex-POVM endpoint has a source-specific formal receipt; the full operator comparison uses the written spectral proof.
+
+\section{Retrieval: the cost of determining a state}
+\subsection{The exact price of continuous selection}
+Let $X$ be compact metric, with scalar readouts in $C(X,\R)$. A reader selects the next function from its previously acquired values. A continuous reader uses selections continuous into $C(X,\R)$ with its uniform norm. A branching reader may choose discontinuously, while every individual readout remains continuous in $x$.
+
+\begin{theorem}[Continuous readers are questionnaires]\label{thm:retrieval}
+For the full continuous readout class, continuous adaptation and fixed questionnaires have the same exact cost $\operatorname{emb}(X)$, the least Euclidean embedding dimension. At every reading budget $m$ and ambient recovery space $Z\supset X$, their common optimal worst error is
+\[
+ \inf_{\Phi\in C(X,\R^m)}\;\sup_{y\in\Phi(X)}\operatorname{rad}_Z\Phi^{-1}(y).
+\]
+For any finite-dimensional compact metric $X$ of covering dimension $k$ the branching cost lies in $[k,k+1]$ (with the trivial zero-reading singleton convention). For $k\ge1$ it equals $k+1$ if $\check H^k(X;\mathbb Z_2)\ne0$. Finite polyhedra admit one final branch after a generic linear prefix; the van Kampen--Flores complexes attain the sharp prefix/menu separation.
+\end{theorem}
+\begin{proof}[Continuous part]
+The evaluation map $C(X,\R)\times X\to\R$ is continuous. Induction in the history therefore makes every continuous transcript a continuous map to $\R^m$. Its coordinates are a fixed full-class questionnaire with identical decoder error. Conversely any such questionnaire is available without adaptation. Exact recovery is therefore equivalent to an embedding of the compact domain. For fixed transcript the infimal recovery error is the worst fibre radius. The branching bounds follow from covering dimension and the cohomological obstruction to uniformly zero-dimensional fibres; the finite-menu construction and lower certificates are developed in the companion.
+\end{proof}
+Thus a reduction of the description of possible histories does not automatically lower cost for every class of interventions. The result also distinguishes a sharp retrieval theorem from the general observation that a Markov chain can be represented by its predictive state.
+
+For squared-linear phase retrieval over any infinite field of characteristic not two, unrestricted causal policies recover $x\in K^n$ modulo global sign with exactly $n+1$ readings for $n\ge2$; fixed universal designs require and achieve $2n-1$. Finite-field packing changes the count according to extension degree and the phase group: over $\F_9$ the k coordinate squares followed by $\lfloor k/2\rfloor$ legal signed-linear squared rows give an adaptive upper bound $k+\lfloor k/2\rfloor$, whereas the fixed lower bound is $2k-1$. These are exact same-oracle comparisons. On the reals continuous choice of oriented squared-linear rows loses the unrestricted discontinuous advantage: the optimal budget is $2n-1$ in the stated continuous model. For $2n-2$ reads on an annulus of radii $0<r<R$, a continuous two-batch strategy attains worst projective error $(R-r)/2$; fixed strategies approach the same infimum without attaining it. This illustrates the importance of the condition-update rule, not a failure of the linear complement property.
+
+\subsection{Dimension-free statistical extraction}
+Let $X$ have independent (possibly heterogeneous) coordinates, let $P_i$ average the $i$-th coordinate, and define Efron--Stein interaction degree via the orthogonal components of $\prod_{i\in S}(I-P_i)\prod_{i\notin S}P_i$. Influence here is $I_i=\mathbb E\operatorname{Var}_{X_i} f$, one half of the squared resampling difference.
+
+\begin{theorem}[Bias-free quadratic influence]\label{thm:q2}
+For bounded real degree-two $f$ under independent product laws, with $V=\operatorname{Var}(f)$ and $|f|\le B$, there is a universal coefficient $C_2<105.42$ such that
+\[
+ V^2\le C_2 B^2\max_i I_i .
+\]
+The stronger coefficient below $95.07$ is available on the pure-quadratic subclass; the unrestricted exponent is sharp and the unrestricted constant is at least $4$. No atom floor or alphabet-size factor is required.
+\end{theorem}
+The proof uses source-law conditional sections, a weighted pair-interaction cover, Hilbert fourth moments and an exact scalar interpolation certificate. The main all-product endpoint has a pinned formal verification receipt. The underlying all-degree product theorem extends Turturean's influence mechanism \cite{Turturean}; on the Boolean cube it recovers the earlier conjecture-bound regime, not an independent first solution. Quadratic extraction can use the exact posterior drift to obtain a query bound linear in inverse mean-square tolerance; rank-controlled vector estimates and spectral restoration give further forms, in the companion.
+
+For dependent finite sources let
+\[
+ \CW(\nu)=\inf_Z I(X;Z),\qquad X\sim\nu,
+ \quad (X_i)_i\text{ independent conditional on }Z .
+\]
+This is multivariate Wyner common information with the specified coordinate interface. The quantity is not total entropy nor the number of product mixture components.
+
+\begin{theorem}[Simulation under correlated inputs]\label{thm:wyner}
+For a finite-alphabet source $\nu$, a $[0,1]$-valued degree-$d$ function, $s>\CW(\nu)$ and $0<\tau\le1$, there is a deterministic original-coordinate tree of depth $q$ satisfying
+\[
+ \Pr(|f-t|>\epsilon)\le\frac{A_d(\tau)+sB_d(\tau)}q+\frac{\tau}{\epsilon^2},
+ \quad A_d=O(d^8\tau^{-5/2}),\quad B_d=O(d^{24}\tau^{-15/2}).
+\]
+In particular $O(d^{24}\epsilon^{-15}\delta^{-17/2}(1+\CW))$ queries suffice. For a standard finite-symbol $T$-query quantum algorithm its scalar acceptance has degree at most $2T$. At fixed small error and fixed query order the linear dependence on $\CW$ is worst-case sharp, even when total entropy and log support grow far faster than $\CW$.
+\end{theorem}
+The proof combines a finite mixture reduction for arbitrary measurable latents, a product-law influence estimate after introducing the latent label, and a two-potential tree. At each branch either conditional variance decreases or the remaining latent information decreases by its conditional KL cost. Both charges are summable, yielding the bound. This is a statement about coordinate queries approximating an acceptance function, not classical running time or the production of a quantum state.
+
+When $X=\Phi(Z)$ is within total variation $\zeta$ of the source, each observed coordinate depends on at most $b$ latent coordinates, and each latent coordinate is recoverable with at most $r$ actual observed reads, every depth-$q$ latent tree can be compiled into depth $rq$. The target degree becomes at most $bd$ and error probability increases by at most $\zeta$. Duplicating $N$ independent fair bits gives $\CW(X)=N\log2$ but $\CW(Z)=0$, with $b=r=1$. Exact raw common information is therefore insufficient to characterize the cost of a task on its own. On a uniform affine code $a+V\subset\F_q^m$, with $r$ coordinate unit vectors contained in $V$, the exact invariant is
+\[
+ \CW(X)=(\dim V-r)\log q.
+\]
+Any positive-weight product component must be supported in the affine code. A nonfree coordinate cannot vary inside such a component; conversely, fixing all nonfree coordinates leaves a product rectangular fibre. This proves the equality.
+
+\subsection{Information in a finite dynamical network}
+The same conditional product structure determines memory overhead, not just query cost. Consider a deterministic linear network over $\F_q$ with state $X=(X_i)_i$, update $X\mapsto AX$ on the declared directed graph, and original linear record $BX$. Let $W$ be the row space generated by every $BA^j$. Set $P_i=W|_{X_i}$, $p_i=\dim P_i$, and let $V_i$ be the least local row space containing the local records and closed under every incoming block pullback, $v_i=\dim V_i$. Write $Y$ for the centralized predictive label (a basis of $W$).
+
+\begin{theorem}[Three-tier memory identity]\label{thm:memory}
+Measured in field symbols, the exact centralized, distributed record-only, and distributed homomorphic memory costs are respectively
+\[
+ M_{\rm central}=\dim W,\qquad M_{\rm rec}=\sum_i p_i,\qquad M_{\rm hom}=\sum_i v_i.
+\]
+For uniform initialization,
+\begin{equation}\label{eq:memory}
+ \boxed{M_{\rm hom}=M_{\rm central}+\CW(X\mid Y)+\sum_i(v_i-p_i),}
+\end{equation}
+where $\CW$ is in base-$q$ units and conditionally factors the local blocks.
+\end{theorem}
+\begin{proof}
+Centralized equivalence is equality on $W$. Two values of a local block are equivalent in all product contexts precisely if their difference annihilates $P_i$. The weak local realization stores $Q_i X_i$ for a basis projection $Q_i$ and uses a linear right inverse for each $Q_i$ to simulate record histories; compatibility of the centralized kernel ensures unchanged records at every tick. Homomorphic closure additionally requires all incoming block pullbacks, yielding the least $V_i$. Conditional on $Y$, the uniform distribution is uniform on an affine translate of the centralized kernel $K$. A product component inside this fibre can vary each block only by $K_i=K\cap X_i$; hence the label modulo $\bigoplus K_i$ is fixed inside every product component. Its entropy lower bounds conditional common information, and conditioning on it realizes uniform products of the private block kernels. The dimension difference is $\sum p_i-\dim W$, proving the formula.
+\end{proof}
+The common-information term is therefore the exact extra memory for local record reproduction. The last term measures local dynamical closure, not necessarily the cheapest arbitrary distributed implementation. Context resets or scalar interventions can distinguish the architectures; the allowed intervention interface is part of the statement. No inference about a literal computational substrate of spacetime is made.
+
+\subsection{Tensor fibres and representation-free extraction}
+A complementary mechanism avoids common-information cost altogether on certain structured sources. Consider observed binary signs $(-1)^{\langle a_i,z\rangle}$ where the $a_i$ are distinct nonzero pure tensors of depth $L$ over fixed local binary dimension. A subset of labels has the same latent Fourier frequency as its binary sum; many supports may have the same frequency. The following theorem separates observation cost from generation cost.
+
+\begin{theorem}[Nullity spectral projection and sharp fibre growth]\label{thm:nullity}
+A degree-at-most-$d$ polynomial bounded on the independent sign cube admits a primitive-support representative on a binary linear character source with ambient sup norm at most $\exp(O(d^2))$. The projection preserves its restriction exactly and retains only linearly independent label supports. For distinct nonzero pure tensors of depth $L$ the largest frequency fibre of primitive supports of size at most $d$ is $O_{q,d}(L^{d-1})$, with sharp exponent on the full pure-tensor family. Hence an original-coordinate nonadaptive tree approximates the bounded target with
+\[
+ O_{q,d}\bigl(L^{d-1}/(\epsilon^2\delta)\bigr)
+\]
+queries, and a fixed-$T$ coherent sign-oracle acceptance has sufficient exponent $2T-1$.
+\end{theorem}
+The triangular nullity operator preserves frequency, decreases dependence, and admits a degree-only projection polynomial. The primitive-fibre estimate then follows by tensor circuit support rigidity and counting the positions at which a minimal reference decomposition changes. A root-influence truncation on the restricted representative controls the squared error by Parseval and the fibre multiplicity. The sharpness is for the fibre exponent, not an optimality assertion about the query bound.
+
+For the recursively generated ternary binary row family $R_L=\{e_0,e_1,e_0+e_1\}^{\otimes L}$ one also has the exact subspace bound
+\[
+ |R_L\cap W|\le(\dim W)^{\log_2 3}.
+\]
+Three tensor slices have pairwise dimensions summing to at most $\dim W$; convexity and $2^{\log_2 3}=3$ close the induction. The full space realizes equality $3^L=(2^L)^{\log_2 3}$. Finally, if two finite laws agree on all atom marginals up to order $\max(2d,d+q)$, the squared risk of every degree-$d$ finitely decomposed target and every $q$-local mutually exclusive leaf estimator agrees exactly: expanding $\mathbb E f^2-2ft+t^2$ shows the required local moments. Thus a change of source can preserve an actual costed observation task without preserving all microscopic information.
+
+\section{Coherent dynamics and definite histories}
+Quantum information supports complex alternatives; definite compatible events supply actual history labels. The realization law must respect the coherent dynamics without identifying the Born distribution with a complete specification of microscopic paths.
+
+For a time-dependent density operator $\rho$ with $i\hbar\dot\rho=[H,\rho]$ and a fixed resolution $\{P_c\}$, put
+\[
+ p_c=\Tr(P_c\rho),\qquad J_{cd}=\frac{2}{\hbar}\Im\Tr(P_cHP_d\rho).
+\]
+The current is antisymmetric and $\dot p_c=\sum_d J_{cd}$. A choice of nonnegative expected directed traffic $F_{cd}$, interpreted as $d\to c$, obeys current matching when $F_{cd}-F_{dc}=J_{cd}$. The standard-current classification \cite{DGTZ} supplies exactly
+\[
+ \boxed{F=J_++S,\qquad S=S^T\ge0.}
+\]
+This is Eq.~\eqref{eq:positive}; $J_+$ is the unique least nonnegative representative and minimizes the total instantaneous intensity. Equivariance alone, which fixes divergences rather than individual signed edge currents, allows even more freedom. In particular reversibility of coherent information does not itself force elementary non-counterflow.
+
+For admissible measurable residuals $S$, of finite integrated total traffic and vanishing at zero-probability incident states, the rates
+\[
+ \lambda(c\mid d)=\frac{F_{cd}}{p_d}
+\]
+on positive weights define a unique finite-resolution path law starting with the Born distribution. Its one-time law is $p(t)$ and its expected event count is the total integrated traffic. A node of $p_d$ is left almost surely: from $\dot p_d\ge-\Lambda_d p_d$ the probability of still waiting is bounded by $p_d(t)/p_d(s)$. Integrability controls the expected jump count. This extends the usual minimal-rate path construction \cite{GT} to the indicated symmetric residuals.
+
+A stable-record protocol uses physical event sectors that, once written, cannot mix into incompatible retained record sectors during the subsequent interaction. Under the admissibility and stability conditions, induction over successive record-writing intervals identifies the recorded path transcript with the ordinary instrument transcript. The record is updated by the same transition extending the history. There is no separate arbitrary linking axiom for such protocols. Neither equivalence of record weights nor global coherent reversibility determines whether fine unrecorded histories can be read nondestructively.
+
+\subsection{A sharp historical first-exit bound}
+Suppose initially $p_P=1$ on a union of fine sectors $P$, with $Q=I-P$ and $E_P(t)$ the probability of having ever left $P$ by $t$. Let $a(u)=\norm{QH(u)P}/\hbar$, $I_P=\int_0^t a(u)\dd u$, $r$ bound the smaller side's number of fine sectors and the cross-block rank, and $R_S$ be the integrated symmetric traffic across the cut.
+
+\begin{theorem}[Born population and historical exit]\label{thm:exit}
+For admissible current matching,
+\[
+ p_Q(t)\le E_P(t)\le
+ \min\left(1,\frac{p_Q(t)}2+R_S+
+ \int_0^t\sqrt{r(u)}a(u)\norm{P\psi_u}\norm{Q\psi_u}\dd u\right)
+\]
+for a pure coherent trajectory (with purification for mixed states). Consequently
+\[
+ E_P(t)\le \min\bigl(1,(1+\sqrt r)I_P^2/2+R_S\bigr).
+\]
+The rank dependence and coefficient are attained to leading order for $r=4^k$ by a Walsh family under minimal traffic.
+\end{theorem}
+\begin{proof}[Mechanism and sharpness]
+First exit is bounded by the expected number of outward crossings. The difference of outward and inward traffic is $\dot p_Q$; absolute cross-edge currents sum to at most $2\sqrt{r(u)}a(u)\norm{P\psi_u}\norm{Q\psi_u}$ by the cross-block norm/rank estimate. The instantaneous population is bounded by the squared interaction action, and integrating its amplitude gives the second inequality. In the flat-sign Walsh construction, the two blocks evolve as $u\cos t$ and $-iu\sin t$ with the normalized Hadamard coupling fixing $u$. The minimal-traffic hazard yields
+\[
+ p_Q(t)=\sin^2t,\qquad E_P(t)=1-\cos^{1+\sqrt r}t
+\]
+before the first zero. Thus the coefficient is sharp as $t\downarrow0$. The exact result distinguishes accumulated history from occupation, even when all ordinary one-time probabilities are identical.
+\end{proof}
+
+\subsection{Which observations determine a current?}
+For a binary code with basis labels $x$, let $B_H$ be the set of differences $b\ne0$ for which some $H_{x,x+b}\ne0$. A realized coset record pinches the density operator into cosets of $U\le C$. The remaining allowed observations are flagged marginals, with the block label retained.
+
+\begin{theorem}[Fixed-H exact recovery]\label{thm:current}
+All currents are recoverable from a full-order coset record exactly when $B_H\subset U$. For such a record the least sufficient marginal order is
+\[
+ k_J=\max_{(b,\alpha)\text{ relevant}}\ \min_{a\in\alpha}|\supp a\cup\supp b|,
+ \qquad \alpha\in\F_2^n/U^\perp.
+\]
+A class is relevant for the coherent edge $b$ when $\alpha\cdot b=1$ and its Hamiltonian coupling has nonzero real part somewhere, or $\alpha\cdot b=0$ and its coupling has nonzero imaginary part somewhere. The finest compatible coset record is $U_*=\Span B_H$, and minimizes the order among compatible coset records.
+\end{theorem}
+To see the filter, expand the block entries $\rho_{x,x+b}$ into Walsh characters of $x$ on each coset. Hermiticity makes parity-even coefficients real and parity-odd ones imaginary. The current takes the imaginary part of the product with the Hamiltonian matrix element. A marginal detects a character exactly at the support union weight of a Pauli representative. The criterion is necessary as well as sufficient, because an invisible relevant character provides opposite Hermitian perturbations of the maximally mixed state. The same decoder and Eq.~\eqref{eq:duality} give sharp error bodies at intermediate orders.
+
+\subsection{Resolution, hidden activity and mechanical motion}
+A surjection $\pi$ of fine configurations onto coarse ones sums cross-block currents and traffic (discarding internal edges). The least representative is generally not preserved.
+
+\begin{theorem}[Traffic cancellation cocycle]
+If $F=J_++S$, then
+\[
+ S_{\rm coarse}=\pi_*S+\Gamma_\pi(J),\qquad
+ \Gamma_\pi(J)=\pi_*J_+-(\pi_*J)_+\ge0.
+\]
+For a second coarsening $\sigma$, $\Gamma_{\sigma\pi}(J)=\sigma_*\Gamma_\pi(J)+\Gamma_\sigma(\pi_*J)$. Thus apparently reciprocal coarse traffic can arise from unidirectional fine traffic.
+\end{theorem}
+This is the positive-lattice identity of Section~2 and the transport theorem applied to the least representative. The formula distinguishes inherited from aggregation-induced activity even if both are invisible to net-current observations.
+
+Within homogeneous edge-local current matching, the whole family is
+$F^\alpha=J_++\alpha|J|$, $\alpha\ge0$. Born equivariance, independent-product composition and stable-record transcript laws hold for every member under the stated assumptions; only $\alpha=0$ is elementary non-counterflow. Equality of recorded statistics does not select it. The first-order two-time fine-configuration law and the sharper first-exit family distinguish these laws on an appropriate nondisturbing interface. These are exact independence statements relative to the operational premises. Counting events cannot by itself specify volume: any nonnegative linear count invariant under addition of symmetric traffic is identically zero. A prescribed Poisson event intensity instead imposes its own feasible symmetric-degree budgets.
+
+There is also a constructive mechanical regime. On a fine mesh, the realized generator
+\[
+ (\mathcal L f)(d)=\sum_c\lambda(c\mid d)(f(c)-f(d))
+quad\text{has drift}\quad b(d)=\sum_c\lambda(c\mid d)(x_c-x_d).
+\]
+Its quadratic variation rate is $A(d)=\sum_c\lambda(c\mid d)(x_c-x_d)(x_c-x_d)^T$. Explicit finite Hermitian-current realizations of prescribed bounded Lipschitz divergence-free fields have drift approaching the field, variance rate vanishing, and uniform-in-time mean-square path error of order the mesh spacing on a bounded interval. For a $C^2$ Hamiltonian on a flat symplectic torus this yields Hamiltonian motion as the concentrated limit. The proof uses finite-volume divergence balance, an antisymmetric Hermitian coupling, martingale maximal inequalities and Gronwall. This is a controlled representation of specified classical motions by the same realization generator, not yet selection of a particular classical Hamiltonian.
+
+\section{Closure as a physical law}
+\subsection{Autonomy and agreement}
+A physical record is more than a function that factors through a single evolution. Conditional Realism imposes both autonomy and agreement for all physical processes between instants of internal clocks. Let $\gamma:\tau_1\to\tau_2$ be a composable process with $U_{\beta\gamma}=U_\beta U_\gamma$. The closure condition is
+\begin{equation}\label{eq:closure}
+ \boxed{D\,U_\gamma=\widetilde U_{\tau_2,\tau_1}D\quad\text{for every such }\gamma.}
+\end{equation}
+The lower arrow is independent of which process joins the two instants. The clock and the metric used to compare it are entries of the record, not external time or background data.
+
+\begin{theorem}[Universal determination closure]\label{thm:closure}
+For a realization structure as above, define $X^\circ$ by
+\[
+ D(U_\beta U_\gamma U_\alpha x)=D(U_\beta U_{\gamma'}U_\alpha x)
+\]
+for every composable past $\alpha$, continuation $\beta$, and same-endpoint processes $\gamma,\gamma'$. Define $x\sim y$ if $D(U_\alpha x)=D(U_\alpha y)$ for every common future process. Then $X^\circ$ is preserved and its quotient $D^\circ(x)=[x]$ satisfies \eqref{eq:closure}. Any preserved subset with a closed record refining $D$ is contained in $X^\circ$ and its record determines $D^\circ$.
+\end{theorem}
+This is simultaneously the maximal admissible subset and the least autonomous refinement there. To prove it, absorb any first process into $\alpha$; then agreement after arbitrary $\beta$ ensures equality in the continuation quotient. Conversely, a closed refining record has identical determined extensions for all same-endpoint processes, hence satisfies all the defining tests. Refinement forces equality on every continuation. The two repairs are logically distinct. Autonomy alone does not establish agreement.
+
+The finite-dimensional observable analogue is the stable span $\sum_{j\ge0}(L^*)^jS$ for a specified generator $L$ and observation span $S$, stabilized by at most $d^2-\dim S$ additions in dimension $d$. This is the usual dynamical tomography/Krylov criterion \cite{Peruzzo}. The universal construction also allows relations between process words, not merely separate evolutions.
+
+If a closed quantum record is a von Neumann algebra invariant forward under an automorphism semigroup, its normal-state relative entropy cannot increase by data processing on the restricted image. In finite dimension injective endomorphisms of that algebra are onto, so irreversible loss of distinguishability of this particular type requires a proper inclusion or infinite-dimensional limit. This is a statistical distinguishability law; it neither posits thermodynamic entropy as an additional physical substance nor assigns an entropy to a single realized proposition.
+
+For finitely many quantum clock readings $\tau_i$ and self-adjoint clock energies $H_i$ independent of readings, a joint multi-time Schr\"odinger equation has compatible solutions precisely on the invariant subspace on which all the commutators vanish (for bounded matrices; for unbounded energies the required common invariant domains and strong commutation must be specified). A nonzero scalar central commutator eliminates that subspace. For reading-dependent energies the curvature of the connection $\partial_i+iH_i/\hbar$ replaces the commutator. A closed multi-clock quantum geometry thus has a flat internal-time connection on its physical states.
+
+\section{Calibrated quantum geometry}
+\subsection{Modular restriction and geometric response}
+There are two ways in which restricted data become geometric. State-preserving conditional expectations characterize exact recoverability when a subalgebra is modular invariant (Takesaki--Petz \cite{Takesaki,Petz}). A half-sided modular inclusion admits a positive translation generator; its algebraic commutation relation fixes a direction of inclusion \cite{Wiesbrock,AZ}. For a reconstructed wedge, energy-bounded states permit uniform quantitative transfer of bounded response decoders from finite codes to a continuum under asymptotic intertwining and compact-energy hypotheses \cite{FL}. In such circumstances inaccessible modular energy and recovery loss can be measured by the same quotient norm as current recovery. A normalized finite record $P$ erases a modular response with exact radius
+\[
+ \operatorname{dist}_\infty(K,\{P\}')=\norm{(I-P)KP}=\norm{[K,P]}.
+\]
+If a holographically calibrated area variation is $4G\hbar$ times the modular-energy change, its erased radius is $4G\hbar\norm{[K,P]}$. This factor is an interface calibration, not an identity between every modular Hamiltonian and physical area.
+
+The two operators $H,K$ together describe an event's dynamical and geometric prices. Their joint uncertainty, rather than separate marginal radii, is the exact convex support law~\eqref{eq:duality}. The rank-dependent historical exit estimate bounds realized instability of a record; the modular commutator bounds its lost area response. For a projector moved along both directions the subspace curvature is $P[[H,P],[K,P]]P$ up to sign. A real torsion-free frame identifies such record curvature with the Riemann tensor of its induced distinguishability metric. Pure event families give a phase-covariant torsion-free response frame, and a common antiunitary reversal can make the frame real. That metric must still be physically calibrated. The AdS one-particle construction and normalized heat-kernel event families provide controlled examples, not a universal background derivation.
+
+Causally identical conformal nets may retain equivalent abstract modular data while the corresponding metrics have different Ricci tensors. A physical clock or other scale-sensitive response is therefore indispensable. Let a scalar material clock $T$ satisfy $h^{ab}T_aT_b=-1$ on a regular timelike branch. In a known conformal class $[g]$ this fixes
+\[
+ h=(-g^{ab}T_aT_b)g.
+\]
+The normalization is invariant under rescaling the representative $g$. A pressureless clock realized by a physical dust action contributes its own stress; it is not an outside observer.
+
+\subsection{Twenty positive spectral probes recover all curvature}\label{sec:csp}
+The local Einstein residual is only one aspect of the geometry. The full curvature, including the free gravitational field, can be determined in a calibrated spectral observation model without assuming an Einstein equation.
+
+At a point $p$ in four-dimensional smooth Lorentzian spacetime fix a unit future timelike vector $u$ and a unit spacelike $n\perp u$. Take the small causal diamond with tips $\exp_p(\pm su)$, label its corner by the initial null sky at the past tip, and use $k=u+n$. The corner density per unit initial solid angle has expansion
+\begin{equation}\label{eq:corner}
+ j_c(s,u,n)=s^2+s^4L(u,n)+O(s^5),\qquad
+ L(u,n)=\frac23 R(u,n,u,n)-\frac16\operatorname{Ric}(k,k).
+\end{equation}
+The result is classical and off-shell. To obtain it, the normal-coordinate world function for $x=\lambda k$ and $y=2su$ has leading curvature correction $-R(x,y,x,y)/3$ to the flat squared interval. Solving its null root gives $\lambda=s+s^3R(u,n,u,n)/3+O(s^4)$. The affine null density is $\lambda^2-\lambda^4\operatorname{Ric}(k,k)/6+O(\lambda^5)$, giving \eqref{eq:corner}. Its mean is $-R/18$ in each frame; angular dependence has harmonic degrees at most two.
+
+Let $m_{u,f}(s)$ be a calibrated accessible spectral-area mean for a smooth weight $f\ge0$ of mean one on the sky. Its physical correspondence hypothesis is $m_{u,f}(s)-\langle f j_c\rangle=o(s^4)$, using a common clock and orientation calibration. The two-scale decoder
+\[
+ \widehat L_f=\frac{m_{u,f}(2s)-4m_{u,f}(s)}{12s^4}
+\]
+has error at most $3Cs+[e(2s)+4e(s)]/(12s^4)$ with the uniform fifth-order remainder bound $Cs^5$ and the displayed mean errors.
+
+\begin{theorem}[Dimension-optimal positive curvature tomography]\label{thm:probe}
+In an oriented orthonormal tetrad use the bivector basis $(01,02,03,23,31,12)$. Omit the redundant curvature-matrix entry $(2,5)$ (zero-based) by the Bianchi identity. Use the three clock frames
+\[
+ u_0=u,\quad u_1=(5u+3e_1)/4,\quad u_2=(5u+3e_2)/4 .
+\]
+In each local frame let directions $d_0,\ldots,d_8$ be $+e_1,-e_1,+e_2,-e_2,+e_3,-e_3$ and $(3e_i+4e_j)/5$ for $(i,j)=(1,2),(1,3),(2,3)$. Use indices
+\begin{center}\small
+\begin{tabular}{@{}lc@{}}\toprule
+Frame & Directions \\ \midrule
+$u_0$ & $0,1,2,3,4,5,6,7,8$\\
+$u_1$ & $0,2,3,4,6,7,8$\\
+$u_2$ & $0,2,4,7$\\
+\bottomrule\end{tabular}\end{center}
+For each indicated direction $n_0$, replace the point test by the normalized positive angular weight
+\[
+ f_{n_0}(n)=\frac{75}{28}(n\cdot n_0+1/5)^2.
+\]
+The twenty coefficients $L_f$ determine every algebraic Riemann component. The exact inverse in this basis has induced $\ell_\infty$ norm $217/2$, so
+\[
+ \norm{\widehat R-R}_\infty\le\frac{217}{2}
+ \left(3Cs+\frac{e(2s)+4e(s)}{12s^4}\right).
+\]
+Twenty coefficients and three frames are minimal for universal recovery within this linear fourth-order corner interface.
+\end{theorem}
+\begin{proof}
+Each point row is given by \eqref{eq:corner} in the bivector basis; exact rational elimination gives determinant $-1536/48828125$ and inverse norm $155/4$. For the positive probes, harmonic reproduction gives $L_f=(5/14)L(n_0)+(9/14)m$ with $m=-R/18$. The first six point values average to $m$, so the transformation is $P=(5/14)I+(9/14)\mathbf1 w^T$, $w=(1/6,\ldots,1/6,0,\ldots,0)$. It is invertible with determinant $(5/14)^{19}$; exact multiplication gives the stated inverse norm. The companion gives the explicit matrix certificate and independent reconstruction. The algebraic Riemann space has dimension twenty. Each frame supplies at most nine harmonic degrees of freedom, and all have the same monopole; two frames span at most seventeen. The constructed three-frame design attains rank twenty.
+\end{proof}
+
+This is a geometric inverse theorem with an explicit physical correspondence; it does not prove the existence of the twenty observables in an arbitrary interacting gravitational net. It supplies an operational requirement, numerical error tolerance, and exact reconstruction independently of gravitational field equations.
+
+The affine null interface is narrower. Nine angular coefficients reconstruct trace-free Ricci from the quartic affine-area deficit, while the scalar part is invisible. In an Einstein neighborhood the sixth-order term resolves squared Weyl tidal strength. Its sky function determines Bel--Robinson information and the pointwise Weyl tensor up to duality, including Petrov root multiplicities. The duality kernel arises from constant rotation of the trace-free screen tidal matrix, which preserves the optical Jacobi determinant. Clock-normalized corners avoid that kernel through their direction-dependent affine endpoints.
+
+This calculation also separates reconstruction from dynamics. Put $E_{ij}=C(u,e_i,u,e_j)$ and $S=\operatorname{Ric}-Rg/4$. Then
+\[
+ L(u,n)=-R/18-S_{0i}n_i/3+
+ (2E_{ij}/3-S^{\rm TF}_{ij}/2)n_in_j.
+\]
+In an Einstein curvature the deviation from the isotropic coefficient is $2E(n,n)/3$. A geometric stationarity condition on a weighted coefficient is therefore compatible with every Einstein curvature if and only if its weight is quadrupole-free. Imposing uncorrected stationarity on all angular reconstruction weights would incorrectly eliminate tidal curvature. An equilibrium law with compensating contributions must be distinguished from the richer interface used to determine geometry.
+
+\section{Dynamical gravity from endpoint consistency}
+\subsection{Why a local law must preserve the clocks' geometry}
+A clock comparison fixes a smooth Lorentzian causal class and a metric scale. On a spacelike section with induced metric $q_{ij}$, advances of proper time with lapses $n,m$ act normally. Their two orders differ by the tangential displacement
+\begin{equation}\label{eq:shift}
+ \xi^i=q^{ij}(n\partial_jm-m\partial_j n).
+\end{equation}
+Differentiating the orthogonality and unit norm of the section normal gives $\delta_n u=q^{ij}\partial_i n\,e_j$. This second-order effect is geometric: its coefficient is the metric entry of the record. Endpoint consistency through order $st$ therefore imposes the hypersurface-deformation relation. The geometric derivation and classical canonical reconstruction machinery are due to Teitelboim and Hojman--Kucha\v r--Teitelboim \cite{Teit,HKT}. The question here is which coefficients, and which records, make the actual determined evolutions agree.
+
+Take canonical pairs $(q_{ij},p^{ij})$, $(\varphi,\pi)$, $(B_i,\Pi^i)$, with momenta density weight one. Let $R_q$ be the intrinsic scalar curvature, $p=q_{ij}p^{ij}$, $F_{ij}=\partial_iB_j-\partial_j B_i$. The class under consideration has scalar, metric and massive vector, at most two derivatives in a term, quadratic momentum dependence of the following form, and no matter coupling to derivatives of the metric:
+\begin{align}
+ e={}&\frac{a_1p_{ij}p^{ij}+a_2p^2}{\sqrt q}+a_3p+
+ \sqrt q(a_4R_q+a_5)+\frac{s_1\pi^2}{2\sqrt q}
+ +\sqrt q\left(\frac{s_2}2|\nabla\varphi|^2+V(\varphi)\right)\notag\\
+ &+\frac{b_1\Pi_i\Pi^i+b_4(\partial_i\Pi^i)^2}{2\sqrt q}
+ +\sqrt q\left(\frac{b_2}4F_{ij}F^{ij}+\frac{b_3}2 B_iB^i\right),\label{eq:energy}
+\end{align}
+where $a_1\ne0$ and the physical wave branch has positive kinetic energies after calibration. In particular different fields need not initially have the same characteristic speed. The tangential generator is $D[\xi]=\int \xi^ij_i$, where
+\[
+ j_i=g_i+\pi\partial_i\varphi+\Pi^kF_{ik}-B_i\partial_k\Pi^k,\qquad
+ g_i=-2\nabla_k p^k{}_i.
+\]
+For $H[n]=\int n e$, direct functional differentiation gives
+\begin{equation}\label{eq:bracket}
+ \{H[n],H[m]\}=\int\xi^i(j_i+\Delta_i)\dd^3x.
+\end{equation}
+\[
+\begin{aligned}
+ \Delta_i={}&-(1+a_1a_4)g_i-2a_4(a_1+2a_2)\sqrt q\,\partial_i(p/\sqrt q)\\
+ &+(s_1s_2-1)\pi\partial_i\varphi+(b_1b_2-1)\Pi^kF_{ik}\\
+ &-(b_3b_4-1)B_i\partial_k\Pi^k .
+\end{aligned}
+\]
+This form makes the coefficient defects operational: in the earlier metric--vector subclass two metric and two vector loop tests isolate the four relative coefficient defects; here a scalar test adds the common propagation-speed defect. Independence follows by evaluating locally supported configurations in which each indicated density can be varied separately, and is not inferred from agreement on an already constrained solution.
+
+\begin{theorem}[Endpoint law and constraint]\label{thm:law}
+For the class~\eqref{eq:energy}, agreement of $q,\varphi,B$ under the two orders of clock advance at a configuration with nontrivial scalar gradient, vector and field strength forces
+\begin{equation}\label{eq:coeff}
+ \boxed{a_1a_4=-1,\quad a_2=-a_1/2,\quad s_1s_2=b_1b_2=b_3b_4=1.}
+\end{equation}
+These relations suffice for agreement of these configuration entries throughout the class. On this coefficient locus the remaining metric momentum defect after subtracting the geometric displacement is
+\[
+ \delta p^{ij}=-\xi^{(i}j^{j)}.
+\]
+The largest subset preserved by all the ideal advances on which \emph{all} canonical entries agree is the usual constraint surface $e=0$, $j_i=0$. With positive normalizations the induced effective equations are Einstein--scalar--Proca with independent coupling and potential calibrations.
+\end{theorem}
+\begin{proof}
+The functional derivatives of \eqref{eq:bracket} with respect to $p^{ij},\pi,\Pi^i$ yield the tangential variations of $q,\varphi,B$. Taking $n=1$ and varying the trace-free and trace Hessian of $m$ independently fixes $a_1a_4,a_2$. The scalar and vector variations fix the remaining products: the derivative of $\xi$ controls the longitudinal term and a nonzero curl controls the transverse term. Under \eqref{eq:coeff}, $\{H[n],H[m]\}=D[\xi]$. Since $\xi$ depends on $q$, its variation with respect to the metric creates the additional metric momentum term above; the other canonical entries have no such term. Agreement for all $\xi$ gives $j=0$. Preservation under all advances, using the tangential--normal bracket, then gives $e=0$. Conversely the standard deformation brackets preserve these constraints. After shifting the pure linear-trace momentum term and normalizing the scalar and vector, the Hamiltonian is the Einstein--Hilbert and canonical matter Hamiltonian; the Gauss and Codazzi identities express the constraints as the normal components of Einstein's equation.
+\end{proof}
+
+Thus the gravitational generator and common characteristic cone are consequences of the stated comparison law \emph{within the canonical class}. The two statements are different: coefficient selection follows from comparing configuration responses, and admissibility of the canonical data follows from preservation of momentum agreement. Higher-derivative terms, nonminimal couplings, different canonical degrees of freedom, and matter content are not classified by this two-derivative result.
+
+There are sharp finite geometric tests of the residual. For $Q=\operatorname{Ric}(h)-\kappa T$, write $Q=\left(\begin{smallmatrix}a&v^T\\v&C\end{smallmatrix}\right)$ in an orthonormal frame with $h=\operatorname{diag}(-1,1,1,1)$. For the three infinitesimal boost matrices $L_i$, put $\mathcal B_iQ=L_i^TQ+QL_i$. Their joint kernel is exactly the metric line, and
+\[
+ 2\operatorname{dist}_F(Q,\R h)^2\le \sum_i\norm{\mathcal B_i Q}_F^2\le
+ 8\operatorname{dist}_F(Q,\R h)^2 .
+\]
+The constants are sharp on the spatial trace-free and scalar quotient sectors; the vector and Weyl components have corresponding finite boost decoders. Conservation and the Bianchi identity imply that vanishing of the quotient residual at every point forces the Einstein equation with constant cosmological term. This is a finite, calibrated residual certificate valid at arbitrary curvature amplitude, rather than a uniform bound over unbounded observer rapidities.
+
+\subsection{Gravitating clocks and the exact internal-time bracket}
+Weightless comparison imposes the constraint because a metric-dependent displacement cannot be an ordinary Hamiltonian vector field on a freely specifiable unconstrained geometry: its contraction with the symplectic form has exterior derivative containing $\int\delta\xi^k\wedge\delta j_k$, generically nonzero. A material clock is different. Its own momentum and energy participate in the constraint. For dust clocks labelled by their worldlines, the total energy/momentum constraint gives the positive clock weight on the physical branch
+\[
+ w=\sqrt{e^2-q^{ij}j_i j_j},\qquad e<0,
+\]
+where $e,j$ refer to the other fields and geometry. This is the Brown--Kucha\v r deparametrized dust Hamiltonian mechanism \cite{BK}. Rather than impose zero energy on these other records, the constraint now determines the gravitating clock density.
+
+Let $h_c=\operatorname{sgn}(e)w$ denote the local internal-clock Hamiltonian density, $C[n]=\int n h_c$. On the open timelike domain where $w^2>0$, direct calculation yields
+\begin{equation}\label{eq:clockbracket}
+ \boxed{\{C[n],C[m]\}=\int(n\partial_i m-m\partial_i n)
+ \frac{e^2}{w^2}q^{ik}\Delta_k\dd^3 x.}
+\end{equation}
+
+\begin{theorem}[Internal-clock coefficient selection]\label{thm:clock}
+In the class~\eqref{eq:energy}, equality of internal-clock flows for all same-endpoint processes (locally wherever smooth evolution exists) is equivalent to the vanishing of the five coefficient defects~\eqref{eq:coeff} on the open timelike domain. On the physical $e<0$ branch, the gravitating dust density $w$ is conserved along the corresponding internal-time flow. The resulting effective field equation includes the stress tensor of the clocks.
+\end{theorem}
+\begin{proof}[Closure test]
+The normal and mixed brackets give \eqref{eq:clockbracket}, with derivatives of the metric-dependent structure functions included. The five independent densities may be tested off-shell in the open timelike domain; unrestricted lapse pairs separate their smeared vector density. Equality of Hamiltonian vector fields allows only a locally constant bracket, and covariance under observer displacements excludes a nonzero invariant vector density in this canonical class. Hence flatness forces $\Delta=0$, which is exactly \eqref{eq:coeff}; the reverse follows by the same bracket. Hamiltonian flows then commute and preserve $h_c$, so the weight is conserved at each clock. The dust reconstruction yields the Einstein equation with clock stress added. The detailed computation and variant clock brackets are in the companion.
+\end{proof}
+If the clock sector has a different fixed limiting speed, the products in \eqref{eq:coeff} correspondingly select that speed for all fields. Clock calibration fixes a unit; a common causal cone is what the coefficient test establishes. $G$, $\Lambda$, masses and potentials remain physical calibrations. Gauge-invariant conformal scale, the massive Weyl vector sector and controlled curvature-square effective corrections can be included through the separately specified Weyl reduction; gauge covariance alone does not prove an anomaly-free quantum measure.
+
+Equation~\eqref{eq:clockbracket} reformulates the gravity problem in the unified language of closed recorded evolution. A microscopic gravitational quantum realization would require regulated internal clock-energy operators whose commutators vanish on the physical sector or whose reading-dependent connection is flat, with a controlled semiclassical limit realizing this bracket. Compact-energy reconstruction bounds certify the transfer of specified bounded observables; finite-dimensional exact representations of the noncompact deformation subalgebra cannot be substituted for a controlled expanding-core construction. The latter is the outstanding full four-dimensional quantum problem.
+
+
+\subsection{Calibration and independent geometric responses}
+The scale-sensitive variables of a positive Weyl compensator $\chi$ of weight $-1$ are $h=(\chi/M)^2g$ and $B=\omega-\dd\log(\chi/M)$. The classical Weyl-quadratic reduction of
+$\alpha R_W^2-\beta C^2-F^2/(4\epsilon^2)$ on the positive auxiliary-scalar branch gives
+\[
+ \frac{M^2}{2}(R(h)-2\Lambda)-\frac{F^2}{4\epsilon^2}-3M^2B^2-\beta C(h)^2,
+ \qquad \Lambda=M^2/(16\alpha).
+\]
+This reduction is known. The determination condition makes an additional distinction: the Weyl-square correction with $\beta\ne0$ carries extra independent linearized spin-two data beyond the metric and its first-time-derivative record. Its fourth-order wave equation $\Box(M^2/4-\beta\Box)\gamma=0$ permits two different modes with identical initial amplitude and first derivative. The leading two-derivative record is therefore not autonomous for the unrestricted higher-derivative model. It must be enlarged, or restricted to a controlled effective branch. With $\beta=0$, the Weyl sector has calibrated parameters $\alpha,\epsilon$, $8\pi G=M^{-2}$ and vector mass $\sqrt6\,\epsilon M$; other matter parameters and their values are not obtained from closure.
+
+The condition also distinguishes which aspects of geometry must be observed. Relative to a normal observer, write the second fundamental form as $K_{ij}=(\theta/3)q_{ij}+\sigma_{ij}$. The electric and magnetic Weyl tensors give trace-free tidal and differential frame-drag responses. On the positive dust-clock branch, arbitrary values of $\theta$, the trace-free shear, electric and magnetic tensors, and any positive dust rest density can be realized independently at a point of a regular local initial record. To see this, prescribe $K$ and its derivatives in normal spatial coordinates: the trace-free symmetrized curl determines the magnetic tensor independently of the momentum divergence; prescribe the spatial Ricci trace-free part to give the electric tensor, and choose the scalar curvature to satisfy the energy density fixed by the clock. The strict timelike inequalities persist on a sufficiently small neighborhood. Lapse calibration is independent of these local data. This is a local initial-data statement, not an assertion that gravity's components decouple during propagation.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.26\linewidth}p{.62\linewidth}@{}}\toprule
+Phenomenon & Local determining response\\\midrule
+Attraction & Ricci focusing of freely falling volumes (with initial expansion and shear specified).\\
+Tides & Electric Weyl and matter contributions to geodesic deviation.\\
+Time dilation & Proper-time comparison in the calibrated metric.\\
+Frame dragging & Magnetic Weyl and observer-dependent angular-momentum geometry.\\
+Gravitational waves & Propagating electric and magnetic curvature data; the reduced example below.\\
+Expansion & Trace of the extrinsic curvature, with its energy constraint.\\\bottomrule
+\end{tabular}
+\end{center}
+Consequently the word gravity is not one scalar observable: each response can require a different component of the same determined geometry.
+
+
+\section{A solvable gravitational quantum sector}
+There is a concrete interacting reduced example in four dimensions, stronger than a formal assertion that quantum information and geometry share the same vocabulary. Consider Einstein--Rosen cylindrical waves of one polarization and massless scalar matter, with periodic axial coordinate $Z$ of period $\ell$:
+\[
+ ds^2=e^{2(\nu-\psi)}(-dT^2+dR^2)+e^{2\psi}dZ^2+R^2 e^{-2\psi}d\theta^2.
+\]
+Let $G_3=G/\ell$, $\Phi_1=\psi/\sqrt{4\pi G_3}$, $\Phi_2=\sqrt\ell\,\varphi$, and
+$\mathcal E=(1/2)\sum_i[(\partial_T\Phi_i)^2+(\partial_R\Phi_i)^2]$.
+The radial sector reduces exactly to two axisymmetric massless free fields in $2+1$ dimensional auxiliary flat geometry, with
+\[
+ \partial_R\nu=8\pi G_3R\mathcal E,\quad
+ \partial_T\nu=8\pi G_3R\sum_i\partial_T\Phi_i\partial_R\Phi_i,quad
+ \nu=4G_3\int_0^R 2\pi r\mathcal E\dd r.
+\]
+The reduced canonical quantization is established by Kucha\v r, Ashtekar--Pierri and Barbero--Garay--Villase\~nor \cite{Kuchar,AP,BGV}; the conserved wave equations give consistent reduced constraint identities as quadratic forms after normal ordering. With radial labels fixed by symmetry-orbit area, allowed smooth spacelike radial embeddings induce a unique field-algebra evolution; in the class with unitary implementation the implementing unitary is fixed up to phase \cite{CV}. Arbitrary relabelings of embeddings need not have this property.
+
+The energy of asymptotic proper-time clocks is the nonlinear bounded function of auxiliary free energy
+\[
+ H=(1-e^{-4G_3H_0})/(4G_3),\qquad
+ H(x+y)=H(x)+H(y)-4G_3H(x)H(y).
+\]
+This is gravitational coupling in exact reduced time evolution, even though the fields in auxiliary $T$ evolve linearly. Back-reaction in this model is encoded by the integrated energy constraint; this is not a quantization of unrestricted metric components.
+
+\begin{theorem}[Geometry from relative entropy in the reduced sector]\label{thm:metricinfo}
+For a coherent radial field state with profile $(\Phi_1,\Phi_2)$, let $S_R(T)$ be its relative entropy to the vacuum restricted to the disk of radius $R$ in the auxiliary free-field picture. Then
+\begin{equation}\label{eq:metricinfo}
+ \boxed{\nu(T,R)+\tfrac12\psi^2+2\pi G\varphi^2
+ =\frac{2G_3\hbar}{\pi R}\frac{\partial}{\partial R}(R S_R(T)).}
+\end{equation}
+The corresponding quadratic-form expectation identity for general states uses modular energy rather than relative entropy alone. Coherent reference-profile comparisons determine the field Cauchy data by polarization and hence recover the classical metric of the coherent profile.
+\end{theorem}
+\begin{proof}
+For the massless scalar the geometric modular flow of a disk and coherent-state entropy formula \cite{HL,LM} give
+\[
+ \hbar S_R=\int_{r<R}\left[
+  2\pi\frac{R^2-r^2}{2R}\mathcal E
+  +\frac{\pi}{2R}\sum_i\Phi_i^2
+ \right]\dd^2x .
+\]
+The axial symmetry sector separates into the angular-zero-mode factor. Multiplying by $R$ and differentiating the first term yields $2\pi R E_R$, where $E_R$ is the integrated radial energy; the square-field term gives $\pi^2R\sum_i\Phi_i(R)^2$. Use $\nu=4G_3E_R$ and the field normalization. Arbitrary coherent displacements have a positive quadratic relative-entropy form; values against independent references polarize it. The identity is exact for the stated coherent profiles, rather than a linear metric perturbation. It does not turn $\langle e^{2\nu}\rangle$ in an arbitrary state into $e^{2\langle\nu\rangle}$.
+\end{proof}
+A radial oscillator discretization with coupling matrix $2(1-J)$, where $J$ is the orthonormal Legendre Jacobi matrix, supplies an exact infinite-chain vacuum and computable finite-segment covariance. Its segmented relative-entropy response reconstructs the profile of the Weber--Wheeler cylindrical pulse; the discretization error for the reported radii falls quadratically with lattice spacing. This is an explicit calculable case of back-reacted geometry from a statistical response. It depends on the reduced theory and the calibrated auxiliary disk modular operator; it is not evidence that arbitrary geometric quantum states are coherent or that their nonlinear metric is determined by one relative entropy.
+
+\begin{figure}[ht]\centering
+ \includegraphics[width=.83\linewidth]{wave_information.pdf}
+ \caption{Metric function in the symmetry-reduced Einstein--Rosen pulse, compared with a radial oscillator segment relative-entropy reconstruction. Curves: exact classical solution; points: sixteen sites per pulse width. Source-defined computational benchmark, not a new physical hardware experiment.}
+\end{figure}
+
+\section{Operational tests of classical and quantum geometry}\label{sec:gravitytests}
+Endpoint agreement does not by itself require quantum geometry. A model of a classical metric responding to quantum matter must, however, confront a precise restriction. Let a classical geometry be a standard Borel variable, jointly distributed with a quantum system by positive operator-valued measures of total trace one. If evolution is affine in these joint states, a sharp later geometry for every pure matter state at a fixed initial geometry cannot depend on the matter state. Indeed, each event of the later geometry has an effect $0\le E\le I$ on matter, and the continuous function $\langle\psi,E\psi\rangle$ takes only the values zero and one on the connected unit sphere. It is constant. Countably many separating events determine the definite geometry. An invertible affine evolution with affine inverse preserves pure joint states and therefore has the same obstruction. Matter-dependent sharp response and such reversibility cannot coexist in this classical-quantum representation.
+
+A noisy response can preserve endpoint agreement. In the Newtonian two-clock limit set $\chi=G/(c^4r)$, where $r$ is the clocks' separation and $H_1,H_2$ their internal Hamiltonians. Their coupling is $-\chi H_1H_2$. The diagonal clock generators commute even when supplemented by timing noise. The classical measurement-and-feedback models of Kafri--Taylor--Milburn and Khosla--Altamirano supply important precedents \cite{gravKTM,gravKA}. We now determine exactly what positive and non-entangling responses can reproduce.
+
+\subsection{Exact compatibility of measured gravitational visibilities}
+In the energy-preserving two-level approximation a channel is a Schur multiplier $\rho\mapsto M\circ\rho$, with $M\succeq0$ and unit diagonal. Prepare each clock in a local superposition while the other occupies a definite level. Its conditional coherence has a visibility $v_i\in[0,1]$ and a phase difference $\theta_i$. Remove common local phases and define
+\[
+ a=v_1e^{i\theta_1/2},\qquad b=v_2e^{i\theta_2/2},\qquad
+ P=\max\{|a+b|,|a+\bar b|\},\quad
+ Q=\max\{|a-b|,|a-\bar b|\}.
+\]
+\begin{theorem}[Exact classical visibility region]\label{thm:gravity-vis}
+A non-entangling, population-preserving two-qubit channel consistent with these four local coherence observations exists if and only if
+\begin{equation}\label{eq:vis-exact}
+ \boxed{P+Q\le2.}
+\end{equation}
+For $0\le\theta_1,\theta_2\le\pi$ this becomes
+$|a+b|+|a-\bar b|\le2$.
+For a common phase $\theta$, it is equivalently
+\[
+ (1-v_1)(1-v_2)\ge v_1v_2\sin^2(\theta/2).
+\]
+In particular, equal visibilities obey $v\le(1+|\sin(\theta/2)|)^{-1}$, and this boundary is attained by a separable channel.
+\end{theorem}
+\begin{proof}[Proof outline]
+The four measured edges of $M$ are $M_{00,10}=a$, $M_{01,11}=\bar a$, $M_{00,01}=b$, and $M_{10,11}=\bar b$. Non-entangling evolution implies $M/4$ is separable, because it is the output on the product state $|++\rangle$. Conversely if $M/4$ is separable, its product-vector decomposition yields diagonal product Kraus operators. For two qubits, separability is equivalent to positive partial transpose (PPT) \cite{gravHHH}. Twirl both bits simultaneously, preserving the edges and PPT. The two complementary corners $x,y$ become real. In the even and odd parity blocks the combined positivity conditions are $(1+x)(1+y)\ge P^2$ and $(1-x)(1-y)\ge Q^2$. Arithmetic--geometric means give $P+Q\le2$; conversely choose $x=y=(P-Q)/2$ and both conditions hold. The equal-phase product form follows by squaring after subtraction of $v_1+v_2$.
+\end{proof}
+This is an exact completion of four measured coherences rather than just one necessary inequality. A phase response outside the region cannot be produced by any non-entangling Schur channel, regardless of its correlated noise or memory at the terminal time. It does not rule out classical-metric models admitting entanglement or population transfer. The common-phase symmetric problem and related LOCC simulation tests have important antecedents \cite{gravFV,gravLPP}; the exact unequal-edge completion makes the measurement interface explicit.
+
+\subsection{The internal-clock covariance cone}
+For $N$ clocks let $V$ be their real timing covariance rate and $\beta_{ij}=\hbar G/(c^4r_{ij})$. The model has generator
+\[
+ \dot\rho=-\tfrac i\hbar[\textstyle\sum_i H_i-\sum_{i<j}(\beta_{ij}/\hbar)H_iH_j,\rho]
+ -\tfrac1{2\hbar^2}\sum_{ij}V_{ij}[H_i,[H_j,\rho]].
+\]
+For a bipartition $S|S^c$ put $(A_S)_{ij}=\beta_{ij}(1_{i\in S}-1_{j\in S})$. Every clock has at least two distinct internal energies. Positivity of the partial transpose of the correlation matrix for every time is equivalent to the Hermitian matrix inequality $V+iA_S\succeq0$. The equivalence follows by the conditional-positivity criterion for exponential kernels: after partial transpose, its zero-sum quadratic form has coefficient matrix $DVD\pm iA_S$ with $D_i=\pm1$; the distinct local energies make the coordinate test surjective. For two clocks this gives $V_{11}V_{22}-V_{12}^2\ge\beta_{12}^2$.
+
+There is no absolute clock outside the physical record. Let $L$ have full row rank $N-1$ and $L\mathbf1=0$, so that $C=LVL^T$ is the observable covariance rate of independent differences.
+\begin{theorem}[Exact projected covariance cone]\label{thm:gravity-cov}
+The closure of the set of relational rates of all-cut PPT clock dynamics is
+\begin{equation}\label{eq:clock-projection}
+ \boxed{\left\{C=C^T:\ C+iLA_SL^T\succeq0\ \text{for every nontrivial cut }S\right\}.}
+\end{equation}
+Every strictly feasible rate is realized by some finite common-mode noise. For three clocks, take difference observables $T_1-T_2$ and $T_2-T_3$, with covariance rate $C$. Then the closed compatibility region is exactly $C\succeq0$ and
+\[
+ \det C\ge B^2,\qquad B=\max_{ij}\beta_{ij}-\min_{ij}\beta_{ij}.
+\]
+Thus at time $t$, writing $T_i$ for the random timing errors and $\delta T_{ij}$ for their difference standard deviations, the observable discriminator is
+\[
+ \delta T_{12}^2\delta T_{23}^2-
+ \operatorname{Cov}(T_1-T_2,T_2-T_3)^2 \ge t^2B^2.
+\]
+The product lower bound $\delta T_{12}\delta T_{23}\ge tB$ is sharp as an infimum. There is no positive relational lower bound for two clocks; the equilateral three-clock case likewise has no positive bound.
+\end{theorem}
+\begin{proof}[Proof outline]
+Necessity is compression by $L$. For sufficiency augment the rows of $L$ by $\mathbf1^T/\sqrt N$ to an invertible $T$. Choose transformed covariance $\operatorname{diag}(C,\lambda)$. For strict feasibility all cut blocks $C+iLA_SL^T$ are positive definite, so a sufficiently large finite $\lambda$ dominates every Schur-complement term. Replacing $C$ by $C+\varepsilon I$ gives the closure assertion even at singular boundaries. In dimension two the compressed antisymmetric matrices have off-diagonal entries $\beta_{12}-\beta_{13}$, $\beta_{23}-\beta_{12}$ and $\beta_{13}-\beta_{23}$ up to sign. Their positive-semidefinite inequalities reduce to the determinant bound. Choosing $C=B I$ and then taking positive regularization establishes sharpness.
+\end{proof}
+This distinguishes common drift, which the record cannot observe, from irreducible relational noise. All-cut PPT is a necessary criterion for a fully non-entangling many-clock mediator and not, in general, sufficient for multipartite separability. With two clocks the isolated absolute-noise bound $\delta T_1\delta T_2\ge \hbar Gt/(c^4r)$ is mass-independent but extraordinarily small; at one millimetre over one year the geometric mean is about $1.7\times10^{-34}$ seconds. The finite visibility interface is a separate, experimentally more accessible target in gravitational phase protocols.
+
+\paragraph{Independent advances are a stronger condition.}
+Commuting Markovian generators for independent nonnegative readings $t_i$ produce additive covariance and coupling matrices. Endpoint consistency holds even when a single generator is entangling; PPT on the entire positive reading cone holds exactly when the matrix inequality holds separately for each generator and each cut. In the two-clock model with each generator coupling $-\chi H_1H_2/2$ but dephasing only its own clock, equal advances can satisfy the global two-clock bound. The ray of unequal advances $u(s,t)$, $u\ge0$, is PPT throughout precisely when
+\[
+ st,v_1v_2\ge\beta_{12}^2(s+t)^2/4,
+\]
+where $v_i$ here denotes a timing variance rate, not the finite visibility above. At $v_1v_2=\beta_{12}^2$ only equal nonzero advances qualify. A fully non-entangling realization for independently variable clocks must distribute sufficient noise across both clocks per generator; in the two-level model this is achieved by splitting any admissible total covariance equally between the two. Hence independent endpoint agreement constrains, but does not uniquely decide, the microscopic ontology.
+
+\section{Empirical and mathematical status}
+The experimental part of the theory can be interrogated at the interface of a specific determined target. On the Tuna-9 superconducting device, ten circuits of 1,024 shots each estimated two three-qubit GHZ phase fidelities through the rejection identity. The reported fidelities were $0.742$ and $0.759$, above the genuine tripartite entanglement threshold under trusted measurements and stable preparation. Two-qubit correlations on one pair partly revealed the phase, a preparation/readout imperfection rather than ideal GHZ behavior; the fidelity certificate remained valid. These data corroborate the operational implementation of the certification identity, not a deviation from quantum mechanics. Nonstabilizer phase-state and graded-locality tests would probe the additional code results more directly.
+
+The flagship's main mathematical accomplishments fit one chain. A conditional system can be quotiented to its smallest autonomous record and restricted to its largest agreement domain. Linear, positive and arithmetic calculus quantify its exact ambiguities. Quantum-coherent alternatives can be reconstructed under reciprocal saturation and composition, and their operational determination is governed by the same target-fibre criterion. Retrieval and extraction quantify the cost of actually obtaining that determination. Coherent current admits a classified family of definite histories with exact transport and sharp historical bounds. At the physical scale, continuous clocks and calibrated record geometry turn endpoint agreement into specific local field-equation constraints; the symmetry-reduced cylindrical theory supplies a concrete reduced quantum implementation. The gravity tests then distinguish classes of admissible physical dynamics by a complete finite visibility region and an observable relational-noise cone, rather than by a stipulated classical or quantum label.
+
+The physical frontier is now expressible in the same notation as the finite theorems: construct a four-dimensional interacting gravitational code with well-defined calibrated geometric targets, actual local clocks and their compatible quantum generators, and prove the necessary flatness and continuum estimates on its admissible states. The mathematical theory specifies tests of that construction, not an assertion that every quantum spacetime has already been constructed. Exact mathematical recovery does not enforce field dynamics until the relevant comparison law is physically satisfied. Conversely, the coefficient tests show that in the stated canonical class that law is far more restrictive than merely reproducing quantum instrument statistics.
+
+The technical companion contains the extended proofs, precise hypotheses, source-defined examples, computational inputs and certificate correspondence. The finite code, arithmetic, graph and transport results include machine-checked components and full source theorem receipts where available; the continuum Jordan, geometric and physical constructions are written proofs with attributed mathematical input. Neither a receipt for a finite sublemma nor a numerical falsification suite is a substitute for formal verification of the entire analytic theorem. The contribution is the exact web of determination and recovery laws across these interfaces, without conflating the status of the separate physical hypotheses.
+
+\section*{Data and verification availability}
+The companion and its reproducibility archives include the arithmetic, quantum, retrieval, statistical, spectral, traffic and geometric calculations, complete source versions and their separate verification status. Source-level certificates are indexed by theorem; mathematical arguments not fully formalized remain explicitly distinguished. AI assistance was substantive in developing, checking and drafting this research. The original processor histograms and circuit metadata are preserved. The theory uses established results where appropriate; citations and the exact-source companion locate the derivations without reproducing entire background developments.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{Alpoge} L. Alp\"oge, Anonymous and Claude, effective power-sum noncancellation, \href{https://math.mit.edu/~drew/alpoge-anon-claude/release/}{formal source release}; A. Sernau, \href{https://math.mit.edu/~drew/abc-lean/bridges/index.html}{arithmetic bridges}.
+\bibitem{Leroux} L. Leroux, Computing the torsion points of a variety defined by lacunary polynomials, \href{https://arxiv.org/abs/0911.2594}{arXiv:0911.2594}.
+\bibitem{Poonen} B. Poonen, Multivariable polynomial injections on rational numbers, \href{https://arxiv.org/abs/0902.3961}{arXiv:0902.3961}.
+\bibitem{BGW} H. Barnum, C. Gaebler and A. Wilce, Ensemble steering, weak self-duality, and the structure of probabilistic theories, \href{https://arxiv.org/abs/0912.5532}{arXiv:0912.5532}.
+\bibitem{BWJ} H. Barnum and A. Wilce, Local tomography and the Jordan structure of quantum theory, \href{https://arxiv.org/abs/1202.4513}{arXiv:1202.4513}.
+\bibitem{OU} K. Ono and S. Umekawa, Bayesian retrodiction singles out quantum theory, \href{https://arxiv.org/html/2612.22818v1}{arXiv:2612.22818v1}, Lemma S5.27, Proposition S5.29 and S5.33--34.
+\bibitem{AOU} H. Arai, K. Ono and S. Umekawa, Entropic derivations of composition rule, spectrality, and quantum theory from intersubjective observables, \href{https://arxiv.org/html/2612.11629v1}{arXiv:2612.11629v1}.
+\bibitem{Turturean} D. Turturean, A proof of the Aaronson--Ambainis conjecture, \href{https://arxiv.org/abs/2611.09773}{arXiv:2611.09773}.
+\bibitem{DGTZ} D. D\"urr, S. Goldstein, R. Tumulka and N. Zanghi, Quantum Hamiltonians and stochastic jumps, \emph{Commun. Math. Phys.} \textbf{254} (2005), 129--166. \href{https://arxiv.org/abs/quant-ph/0303056}{arXiv:quant-ph/0303056}.
+\bibitem{GT} H.-O. Georgii and R. Tumulka, Global existence of Bell's time-inhomogeneous jump process for lattice quantum field theory, \href{https://arxiv.org/abs/math/0312294}{arXiv:math/0312294}.
+\bibitem{Peruzzo} M. Peruzzo, T. Grigoletto and F. Ticozzi, Reconstructing quantum states and expectations via dynamical tomography, \href{https://arxiv.org/abs/2509.24636}{arXiv:2509.24636}.
+\bibitem{Takesaki} M. Takesaki, Conditional expectations in von Neumann algebras, \emph{J. Funct. Anal.} \textbf{9} (1972), 306--321.
+\bibitem{Petz} D. Petz, Sufficient subalgebras and the relative entropy of states of a von Neumann algebra, \emph{Commun. Math. Phys.} \textbf{105} (1986), 123--131.
+\bibitem{Wiesbrock} H.-W. Wiesbrock, Half-sided modular inclusions of von Neumann algebras, \emph{Commun. Math. Phys.} \textbf{157} (1993), 83--92.
+\bibitem{AZ} H. Araki and L. Zsid\'o, Extension of the structure theorem of Borchers and its application to half-sided modular inclusions, \emph{Rev. Math. Phys.} \textbf{17} (2005), 491--543.
+\bibitem{FL} T. Faulkner and M. Li, Asymptotically isometric codes for holography, \href{https://arxiv.org/abs/2211.12439}{arXiv:2211.12439}.
+\bibitem{Teit} C. Teitelboim, How commutators of constraints reflect the spacetime structure, \emph{Ann. Phys.} \textbf{79} (1973), 542--557.
+\bibitem{HKT} S. A. Hojman, K. Kucha\v r and C. Teitelboim, Geometrodynamics regained, \emph{Ann. Phys.} \textbf{96} (1976), 88--135.
+\bibitem{BK} J. D. Brown and K. Kucha\v r, Dust as a standard of space and time in canonical quantum gravity, \href{https://arxiv.org/abs/gr-qc/9409001}{arXiv:gr-qc/9409001}.
+\bibitem{Kuchar} K. Kucha\v r, Canonical quantization of cylindrical gravitational waves, \emph{Phys. Rev. D} \textbf{4} (1971), 955--986.
+\bibitem{AP} A. Ashtekar and M. Pierri, Probing quantum gravity through exactly soluble midi-superspaces I, \href{https://arxiv.org/abs/gr-qc/9606085}{arXiv:gr-qc/9606085}.
+\bibitem{BGV} J. F. Barbero G., I. Garay and E. J. S. Villase\~nor, Exact quantization of Einstein--Rosen waves coupled to massless scalar matter, \emph{Phys. Rev. Lett.} \textbf{95} (2005), 051301.
+\bibitem{CV} D. H. J. Cho and M. Varadarajan, Functional evolution of quantum cylindrical waves, \href{https://arxiv.org/abs/gr-qc/0605065}{arXiv:gr-qc/0605065}.
+\bibitem{HL} P. D. Hislop and R. Longo, Modular structure of the local algebras associated with the free massless scalar field theory, \emph{Commun. Math. Phys.} \textbf{84} (1982), 71--85.
+\bibitem{LM} R. Longo and G. Morsella, The massless modular Hamiltonian, \href{https://arxiv.org/abs/2012.00565}{arXiv:2012.00565}.
+\bibitem{gravKTM} D. Kafri, J. M. Taylor and G. J. Milburn, A classical channel model for gravitational decoherence, \emph{New J. Phys.} \textbf{16} (2014), 065020, \href{https://arxiv.org/abs/1401.0946}{arXiv:1401.0946}.
+\bibitem{gravKA} K. Khosla and N. Altamirano, Detecting gravitational decoherence with clocks, \emph{Phys. Rev. A} \textbf{95} (2017), 052116, \href{https://arxiv.org/abs/1611.09919}{arXiv:1611.09919}.
+\bibitem{gravHHH} M. Horodecki, P. Horodecki and R. Horodecki, Separability of mixed states: necessary and sufficient conditions, \emph{Phys. Lett. A} \textbf{223} (1996), 1--8.
+\bibitem{gravFV} T. Feng and V. Vedral, Testing non-classical gravitational phase dynamics under strong dephasing, \href{https://arxiv.org/abs/2611.12229}{arXiv:2611.12229}.
+\bibitem{gravLPP} L. Lami, J. S. Pedernales and M. B. Plenio, Testing the quantumness of gravity without entanglement, \emph{Phys. Rev. X} \textbf{14} (2024), 021022, \href{https://arxiv.org/abs/2302.03075}{arXiv:2302.03075}.
+\end{thebibliography}
+\end{document}

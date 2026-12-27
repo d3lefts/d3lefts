@@ -1,0 +1,30 @@
+\subsection{What the witness guarantees}
+\begin{prop}\label{witness}
+With $M\ge2$ unguarded rows of common length $m$, any affine tree returning an exact minimum-support row must receive at least $m$ vanishing answers on the zero input, even if no value is requested.
+\end{prop}
+\begin{proof}
+Suppose the zero leaf names row $i$. Vary only that row. Fewer than $m$ vanishing tests leave a line through zero in their common kernel. Each nonvanishing test excludes at most one point of the line. A nonzero surviving row reaches the same leaf while every competing row has loss zero.
+\end{proof}
+Thus at $u=m-1$ the one-charge interval of Theorem~\ref{thm:main} has a strict advantage for $m\ge2$. Its row is optimal for the truncated counts, and its true loss and the optimum both belong to the reported interval. The two losses need not coincide.
+
+\lead{The three quantities side by side}
+For $M\ge2$ disjoint singleton alternatives, $m\ge2$, $1\le r\le m$, and $u=r-1$, the joint calculation is
+\[
+ \boxed{\quad e_r^{\rm unrestricted}=Mr,\qquad
+ e_r^{\rm product}=M\binom{r+1}{2},\qquad W_{r-1}=1+M(m-r).\quad}
+\]
+For instance on \eqref{elem} with two rows of length three there are thirteen sites. Both phase classes realize $K=10-d$ and $Q=10$ everywhere. At seven sites the best generic powers are six and twelve. At width two, one charged answer suffices to enclose $K$, while an exact minimizer needs at least three by Proposition~\ref{witness}.
+
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Edges on four rows & Width & Interval cost & Unrestricted & Product\\
+\midrule
+$13,14,23,24$ & $2l$ & $2+4(l-1)$ & $2r$ & $r(r+1)$\\
+$13,14,23$ & $2l$ & $2+3(l-1)$ & $2r$ & $r(r+1)$\\
+$12,13,14$ & $2l$ & $2+4(l-1)$ & $r$ & $r(r+1)/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $13$ denotes $\{1,3\}$ and $l=m-r+1$. The last two columns are the least generic exponents. These comparisons keep both the coefficient field $\R$ and the observation rule fixed.
+

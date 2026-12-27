@@ -1,0 +1,4 @@
+PASS gram.json 60 monomial coefficients, 12 positive exact pivots, gain > 1/4
+PASS gram_fine.json 60 monomial coefficients, 12 positive exact pivots, gain > 126239/500000
+PASS witness ratio squared 1198457733401697/18800636295159355 strictly between the squared endpoints
+PASS removing the central pair permits a nonzero null signal

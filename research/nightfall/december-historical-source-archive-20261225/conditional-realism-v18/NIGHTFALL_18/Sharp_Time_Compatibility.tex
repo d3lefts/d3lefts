@@ -1,0 +1,34 @@
+\input{tex/house}
+\renewcommand{\shortname}{SHARP-TIME FIELDS}
+\hypersetup{pdftitle={Spatial motion and a single wave generator},pdfsubject={Positivity and the sharp-time scalar commutation relations}}
+\newcommand{\co}{C^\infty_c}
+\newcommand{\ad}{\delta}
+\newcommand{\p}{\partial}
+\newcommand{\HHs}{H_{\rm s}}
+\newcommand{\no}[1]{\lVert #1\rVert_\omega}
+\begin{document}
+\thispagestyle{first}
+\pdfbookmark[0]{Spatial motion and a single wave generator}{sharp}
+\noindent\smallcap{NIGHTFALL RESEARCH}\hfill{\color{slate}\sffamily\footnotesize MATHEMATICAL PHYSICS \quad / \quad 2}
+\par\vspace{1.2mm}{\color{teal}\hrule height 1.1pt}\vspace{7mm}
+{\fontsize{29}{33}\selectfont\bfseries\color{ink}Spatial motion and a single\\wave generator\par}
+\vspace{1.8mm}{\fontsize{16}{20}\selectfont\color{teal}Positivity of canonical scalar fields at one time\par}
+\vspace{5mm}{\large\bfseries Devin J. Wright}\quad{\sffamily\small\color{slate}Independent researcher}\par
+\vspace{6mm}
+\smallcap{Abstract}\par
+Consider the equal-time canonical commutation relations of a scalar field. Can spatial transport and wave evolution both act by commutators on one domain? In two or more spatial dimensions we exclude every normalized positive functional finite on all words under a single wave action, one localized volume-preserving stretch and a countable family of localized translations. The wave operator may have smooth variable coefficients. The proof derives local continuity from the translation actions, generates arbitrarily high differential orders by Jacobi, and obtains a conflicting common bound by Baire's theorem. Each action separately has a positive realization in every dimension. For the full spatial row we use a reducible representation over frames. On the circle the free massless field realizes both rows, including all smooth wave lapses. This settles the dimension boundary for the displayed actions.
+\par\vspace{3mm}
+\smallcap{The question of implementation}\par
+Generic changes of Cauchy surface can fail to act unitarily in a given Fock representation \cite{TV}. Instantaneous stress energies can fail to define suitable Hamiltonians \cite{Helfer}. Simultaneous linear and quadratic white noise has its own positivity obstructions \cite{Sniady,ABF}. Here only the actions of the composites on the two linear fields are specified. The no-go argument leaves the state, representation and composite--composite commutators free. It does not require any finite time evolution. Conversely, a positive construction must control every finite word, including products of unbounded operators.
+\par\medskip
+\pp{Reading the paper} Theorem~\ref{thm:wave} gives the obstruction, Lemma~\ref{lem:spatialcontinuity} isolates the continuity argument and Theorem~\ref{thm:compat} gives the complete table for the flat scalar rows. All statements refer to the common algebra described below.
+\clearpage
+\input{tex/wave}
+\input{tex/wavecontrols}
+\pp{Verification and credit} This paper shares its proof text with Section 19 of \emph{Conditional Realism}, version 18. The accompanying code tests the differential commutators, mode cancellations and Jacobian placement. The domain and continuity arguments require the written proofs. The one-dimensional endpoint and spatial-only question were emphasized in referee correspondence. AI assistance contributed to mathematical development, checks and writing.
+\begingroup\small
+\begin{thebibliography}{9}
+\input{tex/sharprefs}
+\input{tex/comparisonrefs}
+\end{thebibliography}\endgroup
+\end{document}

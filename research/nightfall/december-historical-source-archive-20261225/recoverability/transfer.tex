@@ -1,0 +1,55 @@
+\section{From algebraic edits to physical recovery}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small, every node/.style={align=center}, x=1cm]
+\node[draw,rounded corners=1pt,minimum width=2.7cm,minimum height=1.1cm] (A) at (0,0) {$A,B\subset\mathbb R^p$\\base predicates};
+\node[draw,rounded corners=1pt,minimum width=3.0cm,minimum height=1.1cm] (B) at (4.25,0) {$Z_r,U_r\subset\mathbb R^P$\\edit cylinders};
+\node[draw,rounded corners=1pt,minimum width=2.7cm,minimum height=1.1cm] (C) at (8.65,0) {$I(Z_r),F_r$\\real ideals};
+\node[draw,rounded corners=1pt,minimum width=2.7cm,minimum height=1.1cm] (D) at (8.65,-2) {$v_r\asymp\|F_r\|$\\phase encoder};
+\node[draw,rounded corners=1pt,minimum width=3.0cm,minimum height=1.1cm] (E) at (4.25,-2) {$K,Q,e_r$\\thresholds and orders};
+\draw[->] (A)--node[above] {$\Phi$} (B);
+\draw[->] (B)--node[above] {ideals} (C);
+\draw[->] (C)--node[right] {phases} (D);
+\draw[->] (D)--node[above] {readout} (E);
+\end{tikzpicture}
+\caption{The unconditional transfer. Exact field traces are retained by interpolation; ideal generators govern local visibility.}
+\end{figure}
+
+\begin{thm}[Edit-chain transfer]\label{bridge_main}
+Let $k\subset\R$ be a number field, $A\subset\R^p$ a nonempty proper real algebraic set defined over $k$, and $B\subset\R^p$ a disjoint real algebraic set defined over $k$ (possibly empty). Fix $m\ge2$. For $P=p+m-1$, use the evaluation map $\Phi$ of Theorem~\ref{mds} and put
+\[
+ Z_r=E_{r-1}^{\mathbb R}(\Phi(A)),\qquad
+ U_r=E_{m-r}^{\mathbb R}(\Phi(B))\quad (1\le r\le m).
+\]
+There is a single flat phase encoder with rational entries in the $P$ hidden parameters and no real poles, on at most
+\[
+ 2m+1+2\max\{m,\lceil\log_2(P+1)\rceil\}
+\]
+qubits, whose deficit-$r$ visibility $v_r=\nu_{b+m-r}$ has $\{v_r=0\}=Z_r$, $\{v_r=1\}=U_r$, and whose thresholds are (\ref{desired_orders}) with the lifted sets. At every $a_0\in\Phi(A)$ and every real analytic arc $\gamma$ based there, simultaneously for all deficits, the encoder attains the least admissible signal order
+\begin{equation}\label{arc_bridge}
+ \ord_0(v_r\circ\gamma)=\min_{f\in I(Z_r)}\ord_0(f\circ\gamma).
+\end{equation}
+The traces on $k^P$ are exactly the $k$-rational edit neighborhoods of $\Phi(A\cap k^p)$ and $\Phi(B\cap k^p)$. Cylinder systems and interpolation maps are computable over $k$; exact real vanishing ideals and phase coefficients are computable over the effective field of real algebraic numbers (with $i$ adjoined for phases), not necessarily over $k$ itself.
+\end{thm}
+\begin{proof}
+Theorem~\ref{mds} gives algebraic chains, disjointness for paired levels, and exact traces. Nonemptiness and properness hold by the same theorem. Apply Theorem~\ref{arcs} on the elementary support, using (\ref{ideals}) as generating tuples. Its proof supplies the rational phase table in (\ref{phase}), both endpoint predicates, the local norm comparisons, and the stated site bound. The threshold identities follow because $K$ is the first positive visibility and $Q$ the first unit visibility on this support. The compression of generators in Lemma~\ref{compress} is effective: find a polynomial relation by finite-dimensional linear algebra, then choose a rational direction at which its lowest nonzero homogeneous part does not vanish, by enumeration. Iterate as in that proof. These choices, real radical/ideal computations and explicit phase arithmetic are finite; no efficiency claim is implicit. On real arcs the minimum is infinite for an identically zero germ. The exact rational trace does not require $k$-points of the base locus to be Zariski dense.
+\end{proof}
+
+The theorem applies with $B=\varnothing$ when only the failure chain is prescribed. If $A$ is empty or full, its bad predicate is constant and a constant phase choice gives the corresponding zero/positive endpoint; the proper-chain arc comparison is the nontrivial case treated here. Separation over $k$ alone is insufficient when the real extensions intersect. The theorem is an exact realization statement, not an algorithm for inverting a polynomial map or a claim of efficient physical preparation. A conditional arithmetic specialization appears in Section~\ref{arithmetic}.
+
+\begin{ex}[A nonlinear transfer with exact rational lifts]\label{lift_example}
+For the hyperbola of Example~\ref{hyperbola} take $p=m=2$, $P=3$ and $t_i=0,1,2$. The lift is $(x,x+y,x+2y)$. For ambient coordinates $(u,v,w)$, the unedited set has equations $w-2v+u=0$ and $u(v-u)-1=0$. The radius-one set is the union of three hypersurfaces
+\[
+ u(v-u)-1=0,\quad u(w-u)-2=0,\quad (2v-w)(w-v)-1=0 .
+\]
+They are obtained by interpolating respectively from $(u,v),(u,w),(v,w)$, including the factor of two in the second equation. This union is proper and contains all genuinely one-edit neighbors. Its equations hold over both fields; witnesses are rational whenever $(u,v,w)$ is rational. The pole-free construction realizes both zero levels; the elementary support needs nine qubits with baseline $b=5$ and full recovery by seven. On a codeword the first positive visibility is at seven for a bad parameter and at five for a good parameter. Outside the code, a point at distance one but not zero has determination order six. Thus the lifted representation produces a genuine intermediate budget despite the impossibility in the original two coordinates.
+
+The upper bound in Corollary~\ref{arc_compare} is sharp here. Each of the three hypersurface polynomials is, up to a nonzero scalar and an invertible linear coordinate change, $ab-1$. Its real vanishing ideal is principal: substitution $b=1/a$ reduces vanishing on the cylinder to a Laurent polynomial identity, with kernel generated by $ab-1$. The three irreducible polynomials are pairwise nonassociate (the first omits $w$, the second omits $v$, and the third omits $u$), so their principal ideals intersect in their product. On the embedded arc the three polynomials restrict to $xy-1$, $2(xy-1)$ and $xy-1$. Thus $e_1=\alpha$ and $e_2=3\alpha$ on every embedded analytic arc, with the usual convention for infinity. In particular the rate inflation is intrinsic to the exact lifted edit predicate; merely increasing the quantum support cannot improve it within rational families with the same failure set.
+\end{ex}
+
+
+\begin{cor}[Physical hypersurface orders]
+Under the hypotheses of Theorem~\ref{deepest}, the physical encoder of Theorem~\ref{bridge_main} attains the order $N_g\alpha$ at deepest deficit. When $P\ge rp$ it attains $r\alpha$ at deficit $r$, simultaneously with the other ideal-optimal orders. Neither bound can be improved by any pole-free rational phase family with the same zero chain.
+\end{cor}
+\begin{proof}Apply \eqref{arc_bridge} to Theorems~\ref{deepest} and \ref{intermediate}.\end{proof}

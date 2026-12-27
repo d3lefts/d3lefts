@@ -1,0 +1,35 @@
+PASS the exchange turns a x b into b x a
+PASS Hamiltonian-noise part of the defect is even, noise-noise and Hamiltonian parts are odd
+PASS control: without irreducibility the exchange can fail
+PASS the sum of a transition and its reverse is twice the mixed part, for any noise, any Hamiltonians and any further derivation
+PASS it needs no product of operators at one side: only the terms l A dl and dl A l enter
+PASS the diagonal of this equation detects every component of nonzero weight [25 random triples of cubic polynomials]
+PASS scalars pass: u v, w^2 and w u v
+PASS R_ZZ and R_thth are a common factor times the wave equation
+PASS R_TT, R_RR, R_TR contain no exponential, are linear in nu and quadratic in psi
+PASS with (11.2) and the wave equations these components vanish, every term being linear or quadratic in the fields
+PASS linear x cubic and quadratic x quadratic: commutator = i hbar x bracket, no ordering term
+PASS control: cubic x cubic does have an ordering term, so higher orders need Theorem 14.3
+PASS finite cutoff: identical invariant multisets for opposite momenta, asymmetric half-ball fails
+PASS exact at order zero implies exact at every order
+PASS control: not exact at order zero, not exact later
+PASS coupled wave equations: sources in a slab of two steps generate all of them; one step is not enough [rank 96 of 96; 80]
+PASS the gradient term of the field is the clock term, plus two terms with the factor 1/m^2
+PASS dust at rest has the energy density 2n for every mass m, so that G keeps its value; sqrt(n) exp(-imt) would give 2 m^2 n
+PASS control: at finite m the field equation leaves the coherent states (spin 1, residual 1/4), so the fluid is a limit only
+PASS three internal spins J: beta = -J sum cos(theta_i) d phi_i, and the last term grows like J only
+PASS every equation of state rho(nu) gives one potential v(n) with the same density of clocks, energy density, pressure and sound
+PASS its small waves: sound of the equation of state for a convex potential, sqrt(m^2 + k^2) - m instead of zero for dust [deviation 2e-06]
+PASS control: a concave potential, as sound faster than light would need, has growing waves
+PASS clocks that swirl: density, velocity and the reading of every labelled clock approach those of free fall and proper time as 1/m [errors 0.0056, 0.0044, 0.0023 at m = 60, half of those at m = 30; vorticity 0.21]
+PASS control: without the internal state the clocks would be at rest [speed up to 0.25]
+PASS the field of fixed length: rho + P = nu rho', readings advance at rho' = sqrt X, sound at the speed of light
+PASS the kernel with one contraction converges to the momentum density as the cutoff is removed [4.2e-02 1.1e-02 2.7e-03 6.8e-04]
+PASS control: without the exchange of the two advances it does not
+PASS homotopy for one argument: alpha P = 1, and 1 - P alpha moves a source into the slab
+PASS homotopy for two arguments: the kernel changes by P of explicit kernels and ends in the slab
+PASS control: the retarded inverse alone leaves sources that reach the end of time
+PASS the noise form vanishes for the quantum interaction and not for the classical channel
+PASS unit visibilities with a phase lie outside the classical region, and the state is entangled [purity 0.903]
+PASS relative quantum correction to Newton's law at 1 mm [3.41e-64]
+quantum.py: 34 passed, 0 failed

@@ -1,0 +1,90 @@
+lean/ConditionalRealism.lean:332:67: warning: Variable name `hv0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hv0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+lean/ConditionalRealism.lean:332:81: warning: Variable name `hw0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+lean/ConditionalRealism.lean:332:95: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ConditionalRealism.closed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.autonomy_not_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.agreement_not_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.core_invariant' does not depend on any axioms
+'ConditionalRealism.core_agreement' does not depend on any axioms
+'ConditionalRealism.core_autonomy' does not depend on any axioms
+'ConditionalRealism.core_universal' does not depend on any axioms
+'ConditionalRealism.boost_defect_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.boost_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.einstein_from_neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.clock_core_invariant' depends on axioms: [propext, Quot.sound]
+'ConditionalRealism.clock_core_commutes' depends on axioms: [propext, Quot.sound]
+'ConditionalRealism.disk_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.one_quantum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.energy_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.kinetic_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.clock_core_largest' depends on axioms: [propext, Quot.sound]
+'ConditionalRealism.no_state_with_cnumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.metric_from_information' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.energy_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.einstein_residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.finite_closed_record_reversible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.sharp_effect_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.edge_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.common_phase_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.only_equal_advances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.closed_noise_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.ray_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.closed_noise_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.closed_stress_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.classical_metric_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.response_requires_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.least_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.deformed_exact' does not depend on any axioms
+'ConditionalRealism.slice_evolution' depends on axioms: [propext, Quot.sound]
+'ConditionalRealism.same_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.lengths_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.tilt_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.metric_of_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.energy_of_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.perfect_fluid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.rest_weight_needs_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.no_smooth_evolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.region_ellipse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.all_reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.tilt_of_lapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.weighted_clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.sound_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.no_frame_independent_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.boost_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.same_speed_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.matter_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.clock_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.clock_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.convex_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.concave_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.tilt_is_a_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.no_hidden_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.curvForm_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.curvForm_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.three_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.four_form_polarization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.einstein_kinetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.one_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.rest_energy_over_inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.fluid_is_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.tiltAlong_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.quadratic_form_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalRealism.no_constraint_on_rates' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,502 @@
+\section{Staged recovery and representation-sensitive simulation}\label{comp:staged}
+\begingroup
+\let\CW\relax
+\newcommand{\CW}{C_{\mathrm W}}
+\let\Var\relax
+\newcommand{\Var}{\operatorname{Var}}
+\let\TV\relax
+\newcommand{\TV}{\operatorname{TV}}
+\let\E\relax
+\newcommand{\E}{\mathbb E}
+\let\Prb\relax
+\newcommand{\Prb}{\mathbb P}
+\let\F\relax
+\newcommand{\F}{\mathbb F}
+\let\supp\relax
+\newcommand{\supp}{\operatorname{supp}}
+\let\Qcl\relax
+\newcommand{\Qcl}{Q_{\mathrm{cl}}}
+\let\MSE\relax
+\newcommand{\MSE}{\operatorname{MSE}}
+\let\one\relax
+\newcommand{\one}{\mathbf 1}
+
+\subsection{Introduction and main results}
+Classical simulation of quantum acceptance probabilities under correlated inputs can be analyzed by two distinct mechanisms. Common-information bounds charge for a latent variable that renders the source conditionally product, while additive-fiber bounds exploit collisions of sums of character labels. The former apply to arbitrary finite input laws; the latter can be much sharper on structured character sources. The companion papers \cite{staged:W,staged:Q,staged:V} develop these mechanisms. This paper asks whether a favorable exact latent representation closes the gap, and whether the general common-information guarantee itself can be sharpened.
+
+The first answer is negative for a natural tensor family, within the precise class of static, recoverable representations defined below. The second is positive: the same common-information parameter supports substantially improved accuracy and failure exponents. The two assertions are compatible. The representation obstruction also forces doubly exponential explicit mixture size at low locality-recovery cost. Reference-law domination and block decoding give contrasting positive mechanisms, developed below. A stronger sufficient bound need not characterize optimal query complexity, even after optimizing its representation.
+
+\subsection{Model}
+Let $\Omega=\prod_{i=1}^n A_i$, where the alphabets are nonempty and finite, and $X\sim\nu$ on $\Omega$. A function has interaction degree at most $d$ if it is a sum of functions each depending on at most $d$ coordinates. In every simulation result the range condition $0\le f\le1$ holds on the entire product, not merely the support of $\nu$. A query reveals one original coordinate symbol. We allow a nonuniform deterministic tree depending on $\nu$ and $f$, with real-valued leaf outputs and a worst-case depth cap. For $0<\varepsilon,\delta\le1$, $\Qcl(\nu,f;\varepsilon,\delta)$ denotes the minimum depth allowing error greater than $\varepsilon$ with probability at most $\delta$ (allowing randomized trees does not weaken our upper bounds). All information quantities use natural logarithms.
+
+\begin{definition}[Multivariate Wyner common information]
+For a finite source law $\nu$, let
+\[
+\CW(\nu)=\inf_{W:\, X_i\text{ conditionally independent given }W} I(W;X).
+\]
+The auxiliary variable is unrestricted, including nonfinite latents. We use the general-latent definition of \cite[Definition 2.1]{staged:W} throughout.
+\end{definition}
+
+\begin{definition}[Exact query-local representation]
+A representation consists of a finite product alphabet $\prod_{j\in J} B_j$, a latent law $\mu$ on it and a deterministic map $\Phi$ to $\Omega$ with $\Phi_*\mu=\nu$. Each output coordinate depends on at most $b$ latent coordinates, and each latent coordinate is recovered on $\supp\mu$ by a deterministic observed-coordinate tree of worst-case depth at most $r$. We take $b,r$ to be positive integers. The representation score is $br(1+\CW(\mu))$. All recovery queries are paid original-coordinate queries. This is the exact ($\zeta=0$) case of \cite[Theorem 1.4]{staged:W}.
+\end{definition}
+
+\subsection{Principal theorems}
+For $L\ge1$, let $E=\F_2^2$, $V_L=E^{\otimes L}$, and let $R_L$ consist of all nonzero pure tensors with $L$ nonzero local factors. The source is indexed by $a\in R_L$: for uniform $s\in V_L^*$ the reading is $X_a=s(a)$, or equivalently its sign $(-1)^{s(a)}$.
+
+\begin{theorem}[Tensor representation obstruction]\label{staged:thm:intro-obstruction}
+The binary evaluation code on $R_L$ has length $3^L$, dimension $2^L$ and minimum distance $2^L$. Every exact query-local representation of its uniform law satisfies
+\begin{equation}\label{staged:eq:headline-info}
+\CW(\mu)\ge\max\{0,2^L-br(3/2)^L\}\log2,
+\end{equation}
+\begin{equation}\label{staged:eq:headline-score}
+br(1+\CW(\mu))\ge (4/3)^L.
+\end{equation}
+At fixed tolerances with $0<\varepsilon^2\delta<1/4$, every specified sufficient budget obtained from the Wyner representation theorem of \cite{staged:W} or the explicit staged budget below has an exponential lower scale in $L$. In contrast, \cite[Corollary 6.4]{staged:V} gives sufficient original-label budgets $O(L/(\varepsilon^2\delta))$ and $O(L^3/(\varepsilon^2\delta))$ for one and two quantum queries, respectively, in its character-oracle model.
+\end{theorem}
+
+\begin{theorem}[Common-information simulation with quadratic staging]\label{staged:thm:intro-sim}
+For any finite source law $\nu$ and globally $[0,1]$-valued function $f$ of interaction degree at most $d\ge1$, there exists a deterministic original-coordinate tree $t$ with
+\[
+\E_\nu (f(X)-t(X))^2\le\tau
+\]
+using at most
+\begin{equation}\label{staged:eq:main-mse}
+O\bigl(d^6\tau^{-3/2}+d^6\CW(\nu)\tau^{-3}\bigr)
+\end{equation}
+queries for $0<\tau<1/4$. If $d\le2$, the budget is
+\begin{equation}\label{staged:eq:main-q2}
+O\bigl(\tau^{-1}+\CW(\nu)\tau^{-3}\bigr).
+\end{equation}
+The implicit constants are absolute. The bounds can be capped by reading all original coordinates. For $\tau\ge1/4$, the unconditional mean suffices without queries. Degree zero also requires no queries.
+\end{theorem}
+
+\begin{corollary}[Probability-error and quantum forms]\label{staged:cor:intro}
+For $0<\varepsilon,\delta\le1$,
+\begin{align}
+\Qcl(\nu,f;\varepsilon,\delta)
+&=O\bigl(d^6\varepsilon^{-3}\delta^{-3/2}
++d^6\CW(\nu)\varepsilon^{-6}\delta^{-3}\bigr),\label{staged:eq:prob}\\
+\Qcl(\nu,f;\varepsilon,\delta)
+&=O\bigl(\varepsilon^{-2}\delta^{-1}
++\CW(\nu)\varepsilon^{-6}\delta^{-3}\bigr),\qquad d\le2.\label{staged:eq:probquad}
+\end{align}
+For scalar acceptance probabilities of $T\ge1$ queries to the finite-symbol coordinate oracle, the first bound applies with $d=2T$, and the second applies when $T=1$.
+\end{corollary}
+
+\subsection{Finite latent reduction and representation entropy}\label{staged:sec:entropy}
+\begin{lemma}[Finite optimal mixture]\label{staged:lem:finite}
+The infimum defining $\CW(\nu)$ is attained by a finite mixture of product laws.
+\end{lemma}
+\begin{proof}
+The space $\mathcal P$ of product probability laws on $\Omega$ is compact. The map $P\mapsto(P,H(P))$ is continuous, using $0\log0=0$. Its image has compact convex hull in finite-dimensional Euclidean space, by Carath\'eodory's theorem. Any admissible auxiliary variable induces a mixing law on $\mathcal P$, and its barycenter in this convex hull has first coordinate $\nu$ and last coordinate $H(X\mid W)$. Conversely any such finite convex combination gives an admissible conditional-product extension. The fiber above $\nu$ is nonempty (point masses suffice) and compact. Maximize its entropy coordinate, then represent the maximizer by a finite convex combination. This minimizes $H(\nu)-H(X\mid W)$. This is the finite reduction in \cite[Section 5.2]{staged:W}.
+\end{proof}
+
+\begin{theorem}[Distance--locality entropy bound]\label{staged:thm:general-code}
+Let $S\subseteq\{0,1\}^n$ be a nonempty finite code of minimum pairwise Hamming distance at least $D>0$. Let $\nu$ be any law supported on $S$. For every exact query-local representation,
+\begin{equation}\label{staged:eq:general-code}
+\CW(\mu)\ge\max\{0,H(\nu)-(bnr/D)\log2\}.
+\end{equation}
+If $\nu$ is uniform on a binary linear $[n,k,D]$ code, $H(\nu)=k\log2$.
+\end{theorem}
+\begin{proof}
+Let $Z\sim\mu$ and $X=\Phi(Z)$. Recovery of every latent coordinate from the observed word implies that $\Phi$ is injective on $\supp\mu$. Its restriction is a bijection onto $\supp\nu$, so $H(Z)=H(X)=H(\nu)$. Fix dependency sets $S_i\subseteq J$ for $\Phi_i$, of cardinality at most $b$. The total number of incidences $(i,j)$ with $j\in S_i$ is at most $bn$.
+
+By Lemma~\ref{staged:lem:finite}, use a finite conditional-product decomposition of $\mu$ with label $W$. For any positive-weight component its support is a nonempty Cartesian rectangle contained in $\supp\mu$. A latent coordinate is active in that rectangle if its marginal support has at least two symbols. Vary one active coordinate $j$, keeping every other coordinate fixed within the rectangle. The two latent tuples map to distinct codewords by injectivity. Their images differ in at least $D$ observed coordinates, each of which must depend on $j$. Thus every active coordinate requires at least $D$ incidences and there are at most $bn/D$ active coordinates in any rectangle.
+
+A binary-input recovery tree of depth at most $r$ has at most $2^r$ leaves, including early termination. Its output range on $\supp\nu$ therefore has at most $2^r$ distinct symbols, regardless of the nominal latent alphabet. An active coordinate contributes conditional entropy at most $r\log2$; inactive coordinates contribute zero. Conditional independence gives
+\[
+H(Z\mid W=w)\le(bnr/D)\log2.
+\]
+Average over the positive-weight components, subtract from $H(Z)$, and minimize the information. Nonnegativity of mutual information gives the maximum with zero. No uniformity or linearity was needed before the last assertion.
+\end{proof}
+
+\subsection{An explicit tensor family}\label{staged:sec:tensor}
+\begin{lemma}[Exact tensor-code parameters]\label{staged:lem:distance}
+The linear evaluation code $C_L=\{(s(a))_{a\in R_L}:s\in V_L^*\}$ has parameters $[3^L,2^L,2^L]_2$.
+\end{lemma}
+\begin{proof}
+Over $\F_2$, the nonzero factors of a nonzero pure tensor are unique. Indeed, if two such tensors agree, contract every factor except one against linear functionals taking value one on the respective factors of the first tensor. The first contraction is a nonzero local factor. Equality forces every contracted scalar from the second tensor to equal one, and its remaining factor to equal that of the first tensor. Repeat for each position. This gives $|R_L|=3^L$. The standard basis tensors belong to $R_L$ and span $V_L$, so evaluation is injective and the code dimension is $2^L$.
+
+For $L=1$, every nonzero linear functional on $E$ takes the value one at exactly two of the three nonzero vectors. For $L>1$, slice $s$ along the two basis vectors of the last factor, obtaining functionals $s_0,s_1$ on $V_{L-1}$. Its three evaluation blocks are those of $s_0,s_1,s_0+s_1$. If $s\ne0$, at least two of these functionals are nonzero. By induction each nonzero block has weight at least $2^{L-1}$, so the full weight is at least $2^L$. Conversely, take a tensor product of nonzero local linear functionals. Its evaluation is one exactly when all $L$ local evaluations are one, in precisely $2^L$ positions. This attains the lower bound. Linearity identifies minimum nonzero weight with minimum pairwise distance.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{staged:thm:intro-obstruction}, entropy and score]
+The evaluation map sends a uniform functional to the uniform code law by injectivity. Apply Theorem~\ref{staged:thm:general-code} with the parameters of Lemma~\ref{staged:lem:distance} to obtain \eqref{staged:eq:headline-info}. Put $t=br\ge1$, $c=(3/2)^L$, and $x=2^L/c=(4/3)^L$. If $t\ge x$ then the score is at least $x$ by nonnegativity. Otherwise, since $c\log2\ge1$ (strict Jensen for $u\mapsto1/u$ on $[1,2]$ gives $\log2>2/3$),
+\[
+\CW(\mu)\ge c(x-t)\log2\ge x-t.
+\]
+Consequently $t(1+\CW(\mu))\ge t+\CW(\mu)\ge x$. This proves \eqref{staged:eq:headline-score}.
+\end{proof}
+
+\subsection{Sufficient-budget separation}
+For the identity representation $b=r=1$, the ambient code has $\CW(\nu)=2^L\log2$: any product component supported on the code must be a point mass since $D\ge2$, and conditioning on the word attains that entropy. This also follows from the affine-code identity in \cite[Proposition 7.1]{staged:V}. The score infimum is thus between $(4/3)^L$ and $1+2^L\log2$; we do not identify the optimal representation or the exact exponential rate.
+
+For fixed degree $d\ge1$ and fixed $0<\varepsilon,\delta<1$ with $\varepsilon^2\delta<1/4$, the representation theorem in \cite{staged:W} uses the pulled-back degree parameter $d_{\Phi}=bd$. Its sufficient numerical budget is
+\[
+r\left\lceil \frac{2(A_{d_{\Phi}}(u)+sB_{d_{\Phi}}(u))}{\delta}\right\rceil,
+\qquad u=\varepsilon^2\delta/2,\quad s>\CW(\mu),
+\]
+where the positive constants of \cite[(1)--(3)]{staged:W} satisfy $A_{d_{\Phi}}(u)=\Theta_u(d_{\Phi}^2(d_{\Phi}+1)^6)$ and $B_{d_{\Phi}}(u)=\Theta_u(d_{\Phi}^6(d_{\Phi}+1)^{18})$. In particular both are bounded below by positive tolerance-dependent multiples of $b$. The budget is therefore at least a positive constant times $rb(1+\CW(\mu))$, even when optimizing $s$ down to $\CW(\mu)$. Capping it by the full-read budget $3^L$, or by the exact basis budget $2^L$, does not remove the exponential lower scale.
+
+The explicit sufficient budgets of Theorems~\ref{staged:thm:explicit} and \ref{staged:thm:mean} below, transferred by Corollary~\ref{staged:cor:transfer} with $d$ replaced by $d_{\Phi}$ and the depth multiplied by $r$, have the same property at fixed $u<1/4$: their energy terms grow at least linearly in $b$ and their information terms at least linearly in $b\CW(\mu)$. The special degree-two branch requires $bd\le2$, hence $b\le2$ and yields the same conclusion with absolute constant factors. This is a statement about these formulas, not about all possible uses of common information.
+
+For the same tensor source, the additive-fiber result \cite[Corollary 6.4]{staged:V} gives $O(L/(\varepsilon^2\delta))$ original-label queries for one quantum query and $O(L^3/(\varepsilon^2\delta))$ for two. It covers scalar acceptance in its binary character oracle, including the stated arbitrary complex two-query model. We invoke that theorem rather than reprove its Hilbert-frame and tensor-circuit ingredients. The signs and bits are coordinatewise bijections, so their query costs and representation scores coincide. This completes the separation in Theorem~\ref{staged:thm:intro-obstruction}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity (fixed tolerances) & Dependence on $L$\\
+\midrule
+Observed coordinates & $3^L$\\
+Exact basis budget & $2^L$\\
+Ambient common information (nats) & $2^L\log2$\\
+All exact static representation scores & $\ge(4/3)^L$\\
+One-query additive-fiber sufficient budget & $O(L)$\\
+Two-query additive-fiber sufficient budget & $O(L^3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The last two rows are upper bounds; the fourth row is a lower bound on a representation score, not on the optimal query cost. No obstruction for arbitrary TV-approximate or task-dependent local representations is proved here.
+
+\subsection{Latent projection and an observable-query dichotomy}\label{staged:sec:projection}
+For a product law $P$, write $X^{(j)}$ for independent resampling of coordinate $j$, and
+\[
+I_j^P(g)=\tfrac12\E_P(g(X)-g(X^{(j)}))^2.
+\]
+We use the following inputs. For $|g|\le1$, degree at most $d\ge1$ and positive variance $u$, \cite[Lemma 3.1]{staged:W} gives an influence at least $c_0d^{-6}u^{5/2}$, with $c_0=\sqrt{3/12500}/\pi^6$. The fractional-row bound \cite[Lemma 3.2]{staged:W} gives, for every $x$ and globally $[0,1]$-valued $g$, weights $\ell_i(x)\ge0$ such that
+\begin{equation}\label{staged:eq:rows}
+\sum_i \ell_i(x)\le K_d=\pi^2d^2/2,
+\qquad |g(x)-g(y)|\le\sum_{i:x_i\ne y_i}\ell_i(x).
+\end{equation}
+In degree two, \cite[Theorem 1.1]{staged:Q} gives $\Var(g)^2\le C_2 B^2\max_i I_i^P(g)$ for $|g|\le B$ on the product support, with
+\[
+C_2=\left(2(1+\sqrt2)\sqrt3+\frac{11901}{6250}\right)^2<105.42.
+\]
+For convenience put $C_*=106$; centering a $[0,1]$-valued quadratic yields an influence at least $4u^2/C_*$.
+
+Consider any finite product mixture $\sum_\theta\pi_\theta P_\theta$, with component coordinate laws $p_{\theta j}$. Let $q_j=\sum_\theta\pi_\theta p_{\theta j}$. Independently across coordinates draw seeds $U_j=(R_j,(Y_{\theta j})_\theta)$ with $R_j\sim q_j$, $Y_{\theta j}\sim p_{\theta j}$ and
+\[
+\Prb(R_j\ne Y_{\theta j})=\TV(p_{\theta j},q_j).
+\]
+Such a seed is constructed by sampling a common reference letter $R_j$ and then conditional kernels from a maximal coupling for each label. At zero reference mass assign arbitrary kernels. Independently of the seeds, draw $\Theta\sim\pi$. For the bounded section $g$, let
+\[
+G(\theta,U)=g(Y_\theta(U)),\qquad F(U)=\E_\Theta G(\Theta,U).
+\]
+The law of $G$ equals that of $g(X)$ in the mixture. For fixed $\theta$, each original cylinder term becomes a function of the same seed-coordinate subset. Averaging over $\theta$ preserves the degree-$d$ subspace, so $F$ is globally $[0,1]$-valued and has degree at most $d$. Total variance gives
+\begin{equation}\label{staged:eq:varsplit}
+v=\Var(g(X))=\Var_U(F)+\Lambda,
+\qquad \Lambda=\E_U\Var_\Theta(G).
+\end{equation}
+
+\begin{lemma}[Projection contraction]\label{staged:lem:contraction}
+For each coordinate $j$, $I_j(F)\le\sum_\theta\pi_\theta I_j^{P_\theta}(g)$.
+\end{lemma}
+\begin{proof}
+Independently resample seed $U_j$. The difference $F(U)-F(U^{(j)})$ is the label-average of the corresponding differences of $G(\theta,\cdot)$. Jensen's inequality for the square and integration yield the claimed upper bound, because at each fixed label the resampled pair of $Y_\theta$ vectors has exactly the original independent-coordinate resampling law under $P_\theta$.
+\end{proof}
+
+\begin{lemma}[Small independent switches]\label{staged:lem:switch}
+If coordinate pairs $(B_i,D_i)$ are independent across $i$ and $\Prb(B_i\ne D_i)\le\eta\le1/2$, then for globally $[0,1]$-valued $g$ of degree at most $d$,
+\[
+\E(g(B)-g(D))^2\le4d^2\eta.
+\]
+\end{lemma}
+\begin{proof}
+For $\eta=0$ the claim is immediate. Otherwise write each pair law $\rho_i=(1-\eta)\sigma_i+\eta\lambda_i$, where $\sigma_i$ is the normalized restriction to the diagonal and $\lambda_i$ is a probability law. This is possible since the diagonal mass is at least $1-\eta>0$. Interpolate the independent pair laws by $(1-u)\sigma_i+u\lambda_i$ for $u\in[0,1]$. The resulting expectation $p(u)$ of the squared difference has degree at most $2d$: each term of the squared difference depends on at most $2d$ pair coordinates, and the expectation of such a term is a polynomial of that degree or less in $u$. Also $0\le p(u)\le1$ and $p(0)=0$. Applying Markov's polynomial inequality to $2p((z+1)/2)-1$ on $[-1,1]$ gives $|p'(u)|\le(2d)^2$. Integrate up to $u=\eta$. This is the sharper written coefficient already exhibited in the proof of \cite[Lemma 4.1]{staged:W}; the earlier Lean-linked bound there retained $64d^2\eta$.
+\end{proof}
+
+\begin{lemma}[Rare-switch estimate]\label{staged:lem:rare}
+If $\Prb_\Theta(\TV(p_{\Theta j},q_j)>\eta)\le w$ for every coordinate, then
+\[
+\Lambda\le\E(G-g(R))^2\le(\sqrt{K_dw}+2d\sqrt\eta)^2.
+\]
+\end{lemma}
+\begin{proof}
+The first inequality follows from conditional least squares, since $F=\E(G\mid U)$ and $g(R)$ is a function of $U$. For each label let $S_\theta=\{j:\TV(p_{\theta j},q_j)>\eta\}$, and let $Z_\theta$ be the reference vector with only the letters in $S_\theta$ replaced by $Y_\theta$. At a fixed seed vector, \eqref{staged:eq:rows} and the unit range bound imply
+\[
+\E_\Theta(g(R)-g(Z_\Theta))^2
+\le\sum_j \ell_j(R)\Prb_\Theta(j\in S_\Theta)\le K_dw.
+\]
+For each fixed label, the pairs $(Z_{\theta j},Y_{\theta j})$ are independent across coordinates; they agree on $S_\theta$, and elsewhere differ with probability at most $\eta$. Lemma~\ref{staged:lem:switch} bounds the second squared norm by $4d^2\eta$, also after averaging labels. Minkowski's inequality in $L^2(\Theta,U)$ gives the conclusion.
+\end{proof}
+
+\begin{theorem}[Energy--information dichotomy]\label{staged:thm:dichotomy}
+If $v>0$ at a positive-probability posterior history $h$ (including the empty root history), there is an unread original coordinate $j$ for which at least one of
+\begin{equation}\label{staged:eq:dichotomy}
+\sum_\theta\pi_\theta I_j^{P_\theta}(g)\ge a v^p,
+\qquad I(\Theta;X_j\mid h)\ge \beta v^3
+\end{equation}
+holds, where all mixture weights and coordinate laws in the displayed alternatives are posterior at $h$. In general one may take
+\[
+p=5/2,\quad a=2^{-5/2}c_0d^{-6},\quad
+\beta=(2916K_dd^4)^{-1}.
+\]
+For $d\le2$, one may instead take $p=2$, $a=1/C_*$ (and the same formula for $\beta$).
+\end{theorem}
+\begin{proof}
+If $\Var_U(F)\ge v/2$, apply the product influence estimate to $F$; in the quadratic case apply the quadratic theorem to $F-1/2$. Lemma~\ref{staged:lem:contraction} transfers the influence to an original coordinate with the asserted energy bound. Otherwise $\Lambda>v/2$. Set $w=v/(18K_d)$ and $\eta=v/(18d^2)$. Since $v\le1/4$, the parameters are admissible. If every coordinate satisfied the rarity hypothesis of Lemma~\ref{staged:lem:rare}, it would give $\Lambda\le(\sqrt{v/18}+2\sqrt{v/18})^2=v/2$, a contradiction. Hence some $j$ has rarity probability greater than $w$, and $\E_\Theta\TV(p_{\Theta j},q_j)^2>w\eta^2$. The mixture formula for mutual information and Pinsker's inequality in nats give
+\[
+I(\Theta;X_j\mid h)\ge2\E_\Theta\TV(p_{\Theta j},q_j)^2
+>2w\eta^2=\beta v^3.
+\]
+The positive-weight component marginals are dominated by the mixture marginal, so there are no undefined positive-mass KL terms. Either alternative is strictly positive, and thus cannot select an ignored (already queried) coordinate if the argument is restricted to the unread product.
+\end{proof}
+
+\begin{lemma}[Projected mean-increment alternative]\label{staged:lem:meanalt}
+For a product law $P$ write $L_j^P(g)=\E|g(X)-g(X^{(j)})|$. At a positive-variance history some unread original coordinate $j$ satisfies at least one of
+\[
+\sum_\theta\pi_\theta L_j^{P_\theta}(g)\ge \alpha_d v^{3/2},
+\qquad I(\Theta;X_j\mid h)\ge\beta v^3,
+\qquad \alpha_d=\frac{1}{12\,2^{3/2}K_d^2},
+\]
+with $\beta$ as in Theorem~\ref{staged:thm:dichotomy}.
+\end{lemma}
+\begin{proof}
+The actual finite-product theorem \texttt{ProductInfluence.mean\_increment} in \cite{staged:MeanSrc} assumes normalized nonnegative coordinate masses, a real function, fractional rows $\ell(x)$ satisfying the all-pairs inequality and total row mass at most $K$, and positive variance. It concludes that some coordinate satisfies
+\[
+\Var(F)^3\le144K^4 L_j(F)^2.
+\]
+It does not require a minimum atom mass or a degree hypothesis directly. Our finite independent seeds have normalized product law, and the globally bounded degree-$d$ function $F$ has rows of mass at most $K_d$ by \eqref{staged:eq:rows}. Heterogeneous finite alphabets can equivalently be embedded in one finite alphabet, extending the function by coordinatewise retractions and assigning zero mass to the extra symbols. Thus the theorem applies without a seed limit or discretization. If $\Var(F)\ge v/2$, nonnegativity of $L_j(F)$ gives $L_j(F)\ge\alpha_d v^{3/2}$. The same resampling coupling used in Lemma~\ref{staged:lem:contraction}, now with Jensen for absolute value, gives $L_j(F)\le\sum_\theta\pi_\theta L_j^{P_\theta}(g)$. If $\Var(F)<v/2$, the rare-switch and Pinsker argument in Theorem~\ref{staged:thm:dichotomy} gives the information alternative unchanged. Positivity forces the chosen coordinate to be unread. This verifies the source hypotheses that the earlier Route~1 note \cite{staged:RouteExp} left to a finite-seed or infinite-product bridge. The inequality itself is inherited; this complete projected alternative with the sharper switching constants is a written composition.
+\end{proof}
+
+\subsection{Staged drift and deterministic query budgets}\label{staged:sec:stages}
+Fix a finite optimal mixture from Lemma~\ref{staged:lem:finite} with $J_0=I(\Theta;X)=\CW(\nu)$. At a positive-probability transcript $h$ of a deterministic tree, the event of reaching $h$ is exactly the cylinder specified by its observed symbols. The unread coordinates therefore remain independent conditional on the label and transcript, with unchanged component marginals on unread coordinates. Write $g_h$ for the section of $f$, and define
+\begin{align*}
+v(h)&=\Var(f(X)\mid h),\\
+P(h)&=\E_{\Theta\mid h}\sum_{i\,\mathrm{unread}} I_i^{P_\Theta}(g_h),\\
+J(h)&=I(\Theta;X_{\mathrm{unread}}\mid h).
+\end{align*}
+The influence sum on a finite product satisfies $\sum_i I_i(g)=\sum_{S\ne\varnothing}|S|\|g_S\|_2^2$ by the orthogonal Hoeffding decomposition. Since degree is at most $d$, $P(h)\le d\,v(h)$ by total variance.
+
+\begin{lemma}[Exact query drift]\label{staged:lem:drift}
+For the child transcript $h'$ obtained by querying unread coordinate $j$,
+\begin{align*}
+P(h)-\E[P(h')\mid h]&=\E_{\Theta\mid h}I_j^{P_\Theta}(g_h),\\
+J(h)-\E[J(h')\mid h]&=I(\Theta;X_j\mid h).
+\end{align*}
+In particular the two potentials are nonnegative supermartingales in the conditional-expectation sense, as is $v(h)$.
+\end{lemma}
+\begin{proof}
+Within each label, independence implies that resampling any coordinate $i\ne j$ commutes with taking the average of the squared resampling difference over the observed $j$-symbol. The $j$-influence vanishes on the section. Sum the identities and average labels, using the tower property for posterior weights. The second identity is the mutual-information chain rule. Nonnegativity and total variance give the stated supermartingale properties. No pointwise decrease of posterior variance is asserted.
+\end{proof}
+
+At each positive-variance node choose a coordinate by Theorem~\ref{staged:thm:dichotomy}, using a fixed deterministic ordering and choice of alternative when there is a tie. The policy uses the known law, target, and transcript, not the sampled label or seeds. Freeze histories at variance zero or after exhausting the coordinates; impossible histories terminate arbitrarily within the depth cap.
+
+\begin{theorem}[Explicit staged depth]\label{staged:thm:explicit}
+Use $a,p,\beta$ from Theorem~\ref{staged:thm:dichotomy}, let $0<\tau<1/4$, and let $N$ be the least nonnegative integer with $2^{-N}/4\le\tau$. There exists a deterministic original-coordinate estimator with mean squared error at most $\tau$ and depth at most
+\begin{equation}\label{staged:eq:explicit}
+N+\frac{4^p d}{a(1-2^{-(p-1)})}\tau^{-(p-1)}
++\frac{64\CW(\nu)}{\beta(1-2^{-3})}\tau^{-3}.
+\end{equation}
+The actual integer depth may also be capped by $n$.
+\end{theorem}
+\begin{proof}
+Let $H_t$ denote the frozen transcript at depth $t$, $V_t=\E v(H_t)$, and let $A_t,B_t$ denote histories at which the next query uses the energy and information alternatives. The two events partition the positive-variance histories. Freeze both potentials on terminated paths; their variance is zero. Over any block of $m\ge1$ levels starting at depth $s$, telescoping Lemma~\ref{staged:lem:drift} and using \eqref{staged:eq:dichotomy} give
+\begin{align*}
+\sum_{t=s}^{s+m-1}\E[v(H_t)^p\one_{A_t}]&\le dV_s/a,\\
+\sum_{t=s}^{s+m-1}\E[v(H_t)^3\one_{B_t}]&\le J_0/\beta.
+\end{align*}
+The information term uses the expected residual information at block start, at most $J_0$. Let a level be uniform on the block and draw its transcript. By H\"older's inequality on this joint probability space, and monotonicity of $V_t$ in expectation,
+\begin{equation}\label{staged:eq:block}
+V_{s+m}\le\frac{1}{m}\sum_{t=s}^{s+m-1}V_t
+\le\left(\frac{dV_s}{am}\right)^{1/p}
++\left(\frac{J_0}{\beta m}\right)^{1/3}.
+\end{equation}
+In particular the second term vanishes if $J_0=0$; the argument does not divide by it.
+
+Put $u_j=2^{-j}/4$, so $V_0\le u_0$. For $0\le j<N$ use a block of length
+\[
+m_j=\left\lceil\max\left\{1,\frac{4^p d u_j^{1-p}}{a},
+\frac{64J_0}{\beta u_j^3}\right\}\right\rceil.
+\]
+If the starting expected variance is at most $u_j$, each term of \eqref{staged:eq:block} is at most $u_j/4$, hence the ending variance is at most $u_{j+1}$. Inductively the final expected variance is at most $u_N\le\tau$. For $x,y\ge0$, $\lceil\max\{1,x,y\}\rceil=\max\{1,\lceil x\rceil,\lceil y\rceil\}\le1+x+y$. Apply this to each block length. Summing the geometric series, using $u_{N-1}>\tau$, gives \eqref{staged:eq:explicit}. Output the posterior mean at every leaf, which is in $[0,1]$. Its squared risk is exactly the final expected posterior variance. The policy never repeats a read coordinate, and exhaustion allows exact output, so the integer depth is also at most $n$.
+\end{proof}
+
+\subsection{A single-block mean-increment budget}\label{staged:sec:mean}
+\begin{theorem}[Explicit general-degree mean-square depth]\label{staged:thm:mean}
+For the model of Theorem~\ref{staged:thm:intro-sim}, let $0<\tau<1/4$, $K_d=\pi^2d^2/2$ and $\alpha_d,\beta$ be as in Lemma~\ref{staged:lem:meanalt}. A deterministic original-coordinate tree achieves squared risk at most $\tau$ at depth at most
+\begin{equation}\label{staged:eq:mean-budget}
+\left\lceil\max\left\{1,\frac{2^{3/2}K_d}{\alpha_d\tau^{3/2}},\frac{8\CW(\nu)}{\beta\tau^3}\right\}\right\rceil
+=\left\lceil\max\left\{1,96K_d^3\tau^{-3/2},\frac{8\CW(\nu)}{\beta\tau^3}\right\}\right\rceil .
+\end{equation}
+As before the depth can be capped by the number of original coordinates.
+\end{theorem}
+\begin{proof}
+Replace the squared-influence potential by
+\[
+A(h)=\E_{\Theta\mid h}\sum_{j\,\mathrm{unread}}L_j^{P_\Theta}(g_h).
+\]
+The fractional rows imply $|g_h(x)-g_h(x^{(j)})|\le \ell_j(x)$ when one coordinate changes, including when it does not change. Summing and integrating shows $0\le A(h)\le K_d$. In particular its initial expectation is at most $K_d$. For any legal query, the exact drift argument of Lemma~\ref{staged:lem:drift} works with absolute differences in place of squared differences: given the label, average the section increment over the revealed letter; the other coordinate increments survive in expectation, and the queried increment disappears. The tower property reweights the labels. Thus $A(h)-\E[A(h')\mid h]=\E_{\Theta\mid h}L_j^{P_\Theta}(g_h)$. The nonnegative information potential $J(h)$ has the same exact drift as before.
+
+Use Lemma~\ref{staged:lem:meanalt} at each positive-variance history, with a deterministic tie rule and zero-variance/exhaustion freezing. Let $A_t,B_t$ now denote the events of selecting the mean-increment and information alternatives. Telescoping across a single block of $q\ge1$ rounds gives
+\[
+\sum_{t=0}^{q-1}\E[v(H_t)^{3/2}\one_{A_t}]\le K_d/\alpha_d,
+\qquad
+\sum_{t=0}^{q-1}\E[v(H_t)^3\one_{B_t}]\le\CW(\nu)/\beta .
+\]
+Apply H\"older on the probability space of a uniform round and its transcript and use expected variance monotonicity, exactly as in \eqref{staged:eq:block}. This yields
+\[
+V_q\le\left(\frac{K_d}{q\alpha_d}\right)^{2/3}
++\left(\frac{\CW(\nu)}{q\beta}\right)^{1/3}.
+\]
+The two terms are at most $\tau/2$ under \eqref{staged:eq:mean-budget}; when $\CW=0$ the second term is zero. The posterior mean minimizes squared risk and has risk $V_q$. Zero-probability branches may terminate arbitrarily, and no branch repeats a read coordinate. Since $K_d^3=\Theta(d^6)$ and $\beta^{-1}=2916K_dd^4=\Theta(d^6)$, the asserted general-degree order follows. The single-block mean-increment budget avoids the extra factor $d$ in the earlier squared-energy stage budget. It does not replace the stronger quadratic staging branch, which has $\tau^{-1}$ rather than $\tau^{-3/2}$ energy cost.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{staged:thm:intro-sim} and Corollary~\ref{staged:cor:intro}]
+For general degree use Theorem~\ref{staged:thm:mean}. The earlier squared-energy estimate \eqref{staged:eq:explicit} independently gives $O(d^7\tau^{-3/2}+d^6\CW(\nu)\tau^{-3})$ and is retained as a distinct proof mechanism. In degree two substitute $a=1/C_*$, $p=2$ and $d\le2$ in \eqref{staged:eq:explicit}; the logarithmic number of stages is absorbed by the energy term. This yields \eqref{staged:eq:main-mse}--\eqref{staged:eq:main-q2}. Taking $\tau=\varepsilon^2\delta$ and applying Markov's inequality to squared error proves \eqref{staged:eq:prob}--\eqref{staged:eq:probquad}, with the zero-query case if $\tau\ge1/4$. For a finite-symbol $T$-query quantum algorithm, expand each oracle as a sum of operators multiplied by single-coordinate symbol indicators. The amplitude paths depend on at most $T$ coordinates each, and pairing two paths in the terminal effect gives interaction degree at most $2T$. The acceptance probability is globally in $[0,1]$. This is the polynomial-method bridge of \cite[Section 9]{staged:W}. Substitute $d=2T$.
+\end{proof}
+
+\begin{corollary}[Paid representation transfer]\label{staged:cor:transfer}
+Suppose a query-local representation has $\TV(\nu,\Phi_*\mu)=\zeta$ (with exact recovery on $\supp\mu$). Apply Theorem~\ref{staged:thm:mean} (or Theorem~\ref{staged:thm:explicit} when $bd\le2$) to $f\circ\Phi$ using degree parameter $d_{\Phi}=bd$ and information $\CW(\mu)$, and multiply the depth by $r$. The compiled estimator has squared risk at most $\tau+\zeta$ under $\nu$ and probability-error bound $\delta+\zeta$ when the latent risk is at most $\varepsilon^2\delta$.
+\end{corollary}
+\begin{proof}
+A cylinder term on at most $d$ observed coordinates pulls back to a term on at most $bd$ latent coordinates. The pulled-back target is globally $[0,1]$-valued. Replace every latent query by its given recovery tree, including arbitrary outputs on off-support histories, keeping the worst-case depth cap. Under $\Phi_*\mu$ the recovered answers match the actual latent input. The clipped estimator has squared loss in $[0,1]$, and the failure indicator also lies in $[0,1]$, so changing law costs at most $\zeta$ in either expectation. This is the compilation mechanism of \cite[Theorem 1.4]{staged:W} with the new depth bound.
+\end{proof}
+
+\subsection{A direct quadratic-cover transfer}\label{staged:sec:cover}
+For completeness we record a second, simpler synthesis, which improves the original stopping proof of \cite{staged:W} but is quantitatively weaker than the staged theorem. In degree two use the lifted function $G(\Theta,U)$ of Section~\ref{staged:sec:projection} without projecting the label. Each lifted term uses at most two seed coordinates and the label. Thus every Hoeffding interaction of order at least three meets the singleton cover $\{\Theta\}$. The high-order-cover theorem \cite[Corollary 7.1]{staged:Q}, applied to $G-1/2$, yields
+\begin{equation}\label{staged:eq:cover}
+\max_c I_c(G)\ge\frac{4\Var(G)^2}{(1+\sqrt{C_2})^2}.
+\end{equation}
+The reciprocal coefficient is approximately $1/31.74$; the factor four comes from the squared half-range.
+
+\begin{theorem}[Covered quadratic stopping bound]\label{staged:thm:cover}
+For a globally $[0,1]$-valued quadratic $f$, $0<u\le1$, $s>\CW(\nu)$, $q\ge1$ integral and $\varepsilon>0$, set
+\[
+K_2=2\pi^2,\quad\gamma=\frac{4u^2}{(1+\sqrt{C_2})^2},\quad
+\eta_{\rm cov}=\frac{\gamma}{2048},\quad w_0=\frac{\gamma}{16K_2}.
+\]
+There is an original-coordinate deterministic tree of depth at most $q$ satisfying
+\[
+\Prb_\nu(|f-t|>\varepsilon)\le
+\frac{K_2/(2\gamma)+s/(\eta_{\rm cov}^2w_0)}{q}+\frac{u}{\varepsilon^2}.
+\]
+Consequently $\Qcl=O(\varepsilon^{-12}\delta^{-7}(1+\CW(\nu)))$.
+\end{theorem}
+\begin{proof}
+For a current mixture section of variance greater than $u$, \eqref{staged:eq:cover} identifies a lifted coordinate with influence at least $\gamma$. If it is a seed coordinate $j$, its influence is the posterior mean of $I_j^{P_\theta}(g)$. Define $L_j^P(g)=\E_P|g(X)-g(X^{(j)})|$. The unit range gives $L_j^P(g)\ge2I_j^P(g)$, so the posterior mean absolute increment is at least $2\gamma$.
+
+If the influential coordinate is the label, suppose for contradiction that every unread $j$ satisfies $\E_\Theta\TV(p_{\Theta j},q_j)^2<\eta_{\rm cov}^2w_0$. Then the rarity probabilities are at most $w_0$ by Markov. Using the original squared switching bound \cite[Lemma 4.2]{staged:W}, and comparing two independent label outcomes at fixed seeds to the same reference, we have
+\begin{align*}
+I_\Theta(G)&\le2\E(G-g(R))^2\\
+&\le4Kw_0+256(2)^2\eta_{\rm cov}=3\gamma/4<\gamma,
+\end{align*}
+a contradiction. Thus some original coordinate has posterior mean squared TV at least $\eta_{\rm cov}^2w_0$.
+
+Let $L(h)$ be the posterior mean sum of unread absolute increments; $L(\varnothing)\le K_2$ by the fractional rows. Its expected drop upon querying $j$ is exactly the posterior mean $L_j$, by the same independence and tower argument as Lemma~\ref{staged:lem:drift}. The expected drop in residual information $J$ is at least the posterior mean squared TV (indeed Pinsker gives twice this). While variance exceeds $u$, the potential $L/(2\gamma)+J/(\eta_{\rm cov}^2w_0)$ therefore has expected decrease at least one. Choose a finite mixture with information at most $s$ and stop at variance at most $u$ or exhaustion, freezing stopped histories. Telescoping the nonnegative potential shows the expected number of pre-stop queries truncated at $q$ is at most $K_2/(2\gamma)+s/(\eta_{\rm cov}^2w_0)$. Unfinished paths contribute $q$ steps, so their probability is at most this budget divided by $q$. Output conditional means on stopped paths and arbitrary clipped values otherwise. The former have conditional failure probability at most $u/\varepsilon^2$. Summing proves the inequality. Choose $u=\varepsilon^2\delta/2$ and $s=1+\CW(\nu)$; the two budget terms scale as $u^{-2}$ and $su^{-6}$ respectively, proving the stated order.
+\end{proof}
+The same argument applies to a one-query acceptance function and transfers through representations of locality one. It is included as a direct bridge between the earlier papers, not as the strongest simulation theorem. Earlier degree-preserving QW+ work \cite{staged:QW} proposed a stopping bound with information charge of order $s u^{-3}$. That revised candidate was not an end-to-end Lean result: its archived PR was closed unmerged after a failed full-terminal check, and the PR also preserves an older $u^{-6}$ candidate. The present written proof establishes its own estimates; Section~\ref{staged:sec:stages} uses expected-variance accounting to remove the additional stopping-time loss in the failure tolerance.
+
+
+\subsection{Representation complexity and alternative simulation routes}\label{staged:sec:extensions}
+This section combines the preceding theorems with earlier NIGHTFALL locality, mixture and decoding results \cite{staged:Local,staged:Boundary,staged:Affine,staged:Block}. We distinguish new deductions from previously archived theorems, and count explicit mixture components rather than implicit sampler complexity.
+
+\subsection{Explicit mixture size and complementary locality bounds}
+\begin{corollary}[Tensor mixture cardinality]\label{staged:cor:mixture}
+For an exact query-local representation of $C_L$, every finite product-mixture decomposition of its latent law with $K$ positive-weight components satisfies
+\[
+K\ge 2^{\max\{0,2^L-br(3/2)^L\}}.
+\]
+In particular, if $br\le \tfrac12(4/3)^L$, then $K\ge 2^{2^{L-1}}$.
+\end{corollary}
+\begin{proof}
+The component index $W$ is a feasible Wyner auxiliary, hence $\CW(\mu)\le I(Z;W)\le H(W)\le\log K$. Combine this with \eqref{staged:eq:headline-info} and exponentiate. The stated threshold leaves at least $2^{L-1}$ in the exponent. The general information-to-cardinality implication is formalized in \cite{staged:Boundary}; its tensor composition is a deduction from Theorem~\ref{staged:thm:intro-obstruction}.
+\end{proof}
+This is a lower bound on the number of entries in an explicit product-mixture table, not on the size of a circuit generating the law, the number of random bits needed to sample the observed word, or the optimal number of queries. Indeed the tensor code is sampled by $2^L$ independent secret bits and a linear evaluation map.
+
+A complementary theorem in \cite{staged:Local} uses the satisfiability coding lemma (the PPZ counting mechanism) rather than minimum-distance incidence counting. For a uniform binary linear $[n,k,D]$ code with $D\ge2$, dual distance $D^\perp$, and an exact query-local representation satisfying $br\le D^\perp-2$, it gives
+\begin{equation}\label{staged:eq:ppz}
+\CW(\mu)\ge \max\{0,k-n+n/r\}\log2.
+\end{equation}
+Here the coordinate projections onto at most $D^\perp-1$ positions are surjective, and $D\ge2$ makes the support isolated under one-coordinate edits. The encoder composed with the recovery trees is the identity on the full cube: each output's query trace together with that output has size at most $br+1$, so any disagreement could be reproduced on a codeword by full projection. The preimage of a positive product rectangle under recovery has an exclusion witness of size at most $r$ at every excluded word and is an isolated subset of the code. The PPZ support bound in \cite{staged:Local} caps its size by $2^{n-n/r}$. Recovery and encoding give a bijection of this preimage with the component support, yielding the entropy cap and \eqref{staged:eq:ppz}. The full counting proof is in \cite{staged:Local}, with a named kernel receipt; the code specialization here is a paper-level consequence. Unlike Theorem~\ref{staged:thm:general-code}, this requires a dual-distance hypothesis. The tensor family has three-term parity checks, so the incidence theorem is the relevant tool for its broader locality range.
+
+\subsection{Robustness for isolated ambient supports}
+\begin{theorem}[Robust explicit mixtures; archived result \cite{staged:Boundary}]\label{staged:thm:robust}
+Let $S$ be a nonempty finite subset of a finite categorical product with no two distinct points differing in exactly one coordinate, and let $\nu$ be supported on $S$. If $\rho$ is a mixture of $K$ product distributions and $\TV(\nu,\rho)\le\zeta<1/2$, then the sum of the $K$ largest atom masses of $\nu$ (or all masses if fewer) is at least $1-2\zeta$. In particular, for uniform $\nu$ on $S$,
+\[
+K\ge(1-2\zeta)|S|.
+\]
+\end{theorem}
+\begin{proof}
+Sort each marginal of a product component in nonincreasing order $p_1\ge\cdots\ge p_m$, put $p_{m+1}=0$, and select its first symbol as a mode. The weights $\lambda_j=j(p_j-p_{j+1})$ are nonnegative and sum to one. A mixture with these weights of the uniform laws on the first $j$ symbols assigns mass $\sum_{j\ge i}\lambda_j/j=p_i$ to symbol $i$. Taking products represents the component as a mixture of uniform rectangles all containing its chosen joint mode $a$. In a nonsingleton rectangle, choose a coordinate with at least two allowed symbols. Each fiber varying that coordinate contains at most one $S$-point, hence at most half the rectangle mass lies in $S$. In a singleton rectangle the mass of $S\setminus\{a\}$ is zero. Averaging gives $\rho_j(S\setminus\{a_j\})\le\rho_j(S^c)$ for each component. With $A$ the set of at most $K$ modes, $\rho(S\setminus A)\le\rho(S^c)\le\zeta$ and $\nu(S\setminus A)\le2\zeta$. Thus $\nu(A)\ge1-2\zeta$.
+\end{proof}
+For the raw tensor law, $|C_L|=2^{2^L}$ and $D\ge2$, giving $K\ge(1-2\zeta)2^{2^L}$. This allows leakage outside the ambient code. It does not prove robustness for arbitrary approximate local encoders or approximate recovery. The archived proof \cite{staged:Boundary} reports 198,233 exact isolated-support/product-law cases, not a universal computational proof. For comparison, Ahmed, Fan, Venkateswara and Patterson \cite[Theorem 2 and Appendix D.5]{staged:Ahmed} prove that approximating the uniform even-parity law on $n$ bits requires at least $(1-3\zeta)2^{n-1}$ product components for $\zeta<1/3$. Their statement and argument were retrieved from an indexed full-text copy. The present off-mode mass inequality improves this particular bound to $(1-2\zeta)2^{n-1}$ for $\zeta<1/2$ and applies to arbitrary isolated categorical supports. The mode method has earlier antecedents, including \cite{staged:MM,staged:Montufar}; common-information lower bounds on nonnegative rank are established in \cite{staged:BJLP}. This is a comparison with a specific stated theorem, not a claim of global priority or optimality.
+
+\subsection{Exact block-syndrome information}
+\begin{theorem}[Fixed block grouping; archived result \cite{staged:Boundary}]\label{staged:thm:syndrome}
+Let $X$ be uniform on a binary linear code $C=\ker H$. Partition its coordinates into nonempty blocks $B_j$, and regard each block word $Z_j=X|_{B_j}$ as one categorical coordinate. Write $h=\operatorname{rank}H$ and $h_j=\operatorname{rank}H_{B_j}$. Then, for $s=\sum_j h_j-h$,
+\[
+\CW(Z)=s\log2,\qquad K_{\rm exact}=2^s,
+\qquad K_{\rm approx}(\zeta)\ge(1-2\zeta)2^s.
+\]
+The last bound concerns arbitrary product mixtures on the block alphabet with total variation error at most $\zeta<1/2$.
+\end{theorem}
+\begin{proof}
+Set $Y_j=H_{B_j}Z_j$ and $W_j=\operatorname{im}H_{B_j}$. The sum map $\prod_j W_j\to\operatorname{im}H$ is surjective, so its kernel $V$ has dimension $s$. Every tuple in $V$ has exactly $\prod_j 2^{|B_j|-h_j}$ preimages in $C$. Thus $Y$ is uniform on $V$, and given $Y$ the blocks are independent uniform affine fibers. The set $V$ is isolated, since changing just one syndrome violates their zero sum. Every product component of an exact block mixture pushes forward to a product law supported in $V$, hence a point mass. The component index determines $Y$, forcing information at least $H(Y)=s\log2$; conditioning on $Y$ attains it and gives $2^s$ components. The cardinality lower bound follows from $I\le\log K$. For approximate mixtures, the coordinatewise syndrome pushforward preserves product components and contracts total variation. Apply Theorem~\ref{staged:thm:robust} to uniform $V$.
+\end{proof}
+If every block has size less than $D$, then $H_{B_j}$ has full column rank, since otherwise a nonzero codeword would be supported in that block. Hence $s=n-h=k$. In particular, blocks of size less than $2^L$ cannot reduce the tensor code's common information at all. For a prescribed maximum block size, minimizing the sum of block ranks is therefore a concrete restricted representation optimization problem. The affine-code identity $\CW=(k-f)\log q$ for a uniform affine $q$-ary code with $f$ free coordinate axes (\cite{staged:Affine,staged:V}) is a related exact invariant, not a new claim here.
+
+\subsection{Dominating-reference staged simulation}
+\begin{corollary}[Reference-law transfer]\label{staged:cor:domination}
+Suppose probability laws $\nu,\rho$ on the same finite product satisfy $\nu(x)\le M\rho(x)$ everywhere for $M\ge1$. Under the global range and degree assumptions of Theorem~\ref{staged:thm:intro-sim}, the target-law squared risk can be made at most $\tau$ at query depth
+\[
+O\left(d^6(M/\tau)^{3/2}+d^6\CW(\rho)(M/\tau)^3\right),
+\]
+and, for $d\le2$, at depth $O(M/\tau+\CW(\rho)M^3/\tau^3)$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{staged:thm:intro-sim} under $\rho$ at risk $\tau/M$. For any nonnegative loss $\ell$, summing the domination inequality yields $\E_\nu\ell\le M\E_\rho\ell$. The same original-coordinate tree therefore achieves the desired risk under $\nu$. The loss-transfer mechanism and the earlier product-simulation specialization are archived and kernel-checked in \cite{staged:Boundary}; the staged version is a new paper-level composition.
+\end{proof}
+For the uniform even-parity law on $n\ge2$ bits, every product component supported on the parity code is a point mass, so $\CW(\nu)=(n-1)\log2$. Yet the fair product law dominates it with $M=2$, and has zero Wyner information. Every globally bounded quadratic target therefore admits an $O(\tau^{-1})$ bound independent of $n$. This refutes a universal converse requiring query cost to grow with raw $\CW$ for all such sources. More generally a uniform binary code of codimension $c$ has domination factor $2^c$ relative to the uniform cube. This is useful for low codimension, not an effective tensor-code bound in general. One can take the minimum over reference-law bounds, the exact representation budgets, and any available task-specific bound; these are distinct sufficient guarantees.
+
+\subsection{A positive decoding example from phase retrieval}
+The archived eight-state block construction \cite{staged:Block} gives a contrasting regime. For the eight real signal classes modulo sign represented by $(0,1),(1,-2),(1,0),(1,2),(3,-2),(3,2),(2,1),(2,3)$, measure squared inner products with $(1,0),(0,1),(1,1),(1,-1)$. Every triple determines the quadratic features $(x_1^2,2x_1x_2,x_2^2)$: the four three-row minors have absolute values $1,1,2,2$. No depth-two adaptive decoder distinguishes all eight states, by the explicit first-branch ambiguity witnesses in \cite{staged:Block}. The optimal exact recovery cost is therefore three sensor queries. Because any three readings identify the state, distinct four-letter words differ in at least two coordinates. For $B$ independent uniform blocks, the ambient law is isolated and has $\CW=3B\log2$; the decoded block variables are independent, with $\CW=0$. Each raw sensor depends on one decoded block and recovery costs three original queries. Thus Corollary~\ref{staged:cor:transfer} yields, for raw degree-$d$ targets, a paid depth $O(3d^6\tau^{-3/2})$, or $O(3\tau^{-1})$ in degree two, independently of $B$. The same statement applies to block-local scalar quantum acceptance with degree at most $2T$ in the decoded variables, under the specified oracle model in \cite{staged:Block}. This is an application of the staged theorem to a prior construction, not a general continuous phase-retrieval theorem or a coherent intensity-hardware claim.
+
+\subsection{Further staged extensions}\label{staged:sec:further}
+\subsection{One transcript for many targets}
+The shared-information stopping theorem of \cite{staged:Shared} uses one residual information budget across a predetermined target family. The following extension retains that property in the staged mean-square setting.
+\begin{theorem}[Shared staged simulation]\label{staged:thm:shared}
+Let $f_1,\ldots,f_m$ be globally $[0,1]$-valued on the same finite product, with degrees at most $d_i\ge1$. For each target use constants $a_i,p_i,\beta_i$ of Theorem~\ref{staged:thm:dichotomy}, and put $\beta_*=\min_i\beta_i$. For $0<\tau<1/4$, there is one deterministic original-coordinate tree, with vector leaf output, for which every target has mean squared error at most $\tau$, at depth at most
+\[
+\sum_{i=1}^m\frac{4^{p_i}d_i}{a_i(1-2^{-(p_i-1)})}\tau^{-(p_i-1)}
++\frac{64\CW(\nu)}{\beta_*(1-2^{-3})}\tau^{-3}.
+\]
+In particular for $m$ quadratic targets the depth is $O(m\tau^{-1}+\CW(\nu)\tau^{-3})$; for arbitrary degrees it is $O(\sum_i d_i^7\tau^{-3/2}+(\max_i d_i)^6\CW(\nu)\tau^{-3})$.
+\end{theorem}
+\begin{proof}
+Use a single optimal finite mixture. For every target define $v_i,P_i$ as in Section~\ref{staged:sec:stages}; $J$ is common. All expected potentials and expected variances $V_i$ are nonincreasing under every legal query by Lemma~\ref{staged:lem:drift}. Begin a stage with all $V_i\le u$, and select a target with $V_i>u/2$ if one exists. Selection is made from the known distribution of transcripts at that level, with a fixed tie rule, not from an unknown input. At each positive-variance history use its dichotomy; at zero variance leave the path idle for this round. An idle path may be queried later, unless all coordinates have been exhausted. In this description a round may cost zero or one query along any path, and is represented by a deterministic tree with no-op rounds omitted. Each target's expected potentials remain nonincreasing under such idle rounds.
+
+For the chosen target, $\E[v_i\one_A]+\E[v_i\one_B]=V_i>u/2$. One summand is greater than $u/4$. If it is the energy summand, Jensen (or H\"older) gives an expected drop of $P_i$ at least $a_i(u/4)^{p_i}$; otherwise the information drop is at least $\beta_*(u/4)^3$. Classify the round accordingly, choosing either if both qualify. Every energy-class round charged to target $i$ uses its own nonnegative potential, initially at most $d_i u$ in expectation. Every information-class round uses the same nonnegative $J$, initially at most $\CW(\nu)$ in expectation. Thus the number of active rounds in this stage cannot exceed
+\[
+\sum_i \frac{4^{p_i}d_i}{a_i}u^{1-p_i}+\frac{64\CW(\nu)}{\beta_*u^3}.
+\]
+If any target still exceeded $u/2$ the rule would yield another charged round, contradicting the bound once its integer limit is reached. Hence all targets reach $u/2$. Repeat from $u=1/4$ along the geometric sequence used in Theorem~\ref{staged:thm:explicit}, summing the displayed costs. At final leaves each posterior mean has risk $V_i\le\tau$. Exhaustion makes all risks zero. Removing no-op rounds cannot increase depth, which is also capped by $n$. Substituting the constants proves the claimed orders.
+\end{proof}
+A recipient may choose any predetermined target after the common transcript is observed. Individual MSE bounds do not by themselves give an equally strong simultaneous guarantee; Markov and a union bound yield $\Prb(\exists i:|f_i-t_i|>\varepsilon_i)\le\sum_i\tau/\varepsilon_i^2$. This is a new staged composition, not the kernel-certified arithmetic-only theorem of \cite{staged:Shared}. The private energy cost cannot generally be removed: independent fair-bit targets $f_i(X)=X_i$ require information about distinct unread bits despite zero common information.
+
+\begin{corollary}[Shared mean-increment budget]\label{staged:cor:sharedmean}
+For $m$ targets of degrees $d_i\ge1$, one deterministic transcript has squared risk at most $\tau$ for every target at depth
+\[
+O\left(\sum_i d_i^6\tau^{-3/2}+(\max_i d_i)^6\CW(\nu)\tau^{-3}\right).
+\]
+For a mixed family one can replace each private quadratic term by $O(\tau^{-1})$, retaining the displayed common-information order.
+\end{corollary}
+\begin{proof}
+Use one optimal latent mixture. At each round, choose a target whose expected variance exceeds $\tau$, if any; this choice is a deterministic function of the known distribution of the current tree's histories. At its positive-variance histories use Lemma~\ref{staged:lem:meanalt}; idle elsewhere. For the chosen target, either the mean-increment contribution to its expected variance exceeds $\tau/2$, or the information contribution does (or both are at least $\tau/2$). Jensen gives a drop in its private absolute-increment potential of at least $\alpha_{d_i}(\tau/2)^{3/2}$ in the first case, or in the common information potential of at least $\beta_*(\tau/2)^3$ in the second, where $\beta_*=\min_i\beta_i$. Each private potential is initially at most $K_{d_i}$ and remains nonnegative and nonincreasing in expectation under every query. The shared information potential starts at most $\CW(\nu)$. Counting charged rounds as in Theorem~\ref{staged:thm:shared} gives an upper bound $\sum_i K_{d_i}/[\alpha_{d_i}(\tau/2)^{3/2}]+8\CW(\nu)/(\beta_*\tau^3)$; exhausted paths have zero variance. Output all posterior means. For a mixed family first run the quadratic-only staged policy of Theorem~\ref{staged:thm:shared}, then the single-block policy on the remaining targets from the existing transcripts. Each earlier risk cannot increase in expectation. The residual information is bounded by the same initial information, so the two phases cost at most two constant multiples of the one common-information order, independent of the number of targets. This is a paper-level composition, not a new kernel result.
+\end{proof}
+
+\subsection{Finite numbers of arbitrary measurable coordinates}
+\begin{corollary}[Measurable-alphabet lift]\label{staged:cor:measurable}
+For finitely many arbitrary measurable coordinate spaces, suppose the source has a supplied conditional-product probability-kernel representation of finite mutual information. Let $C_{\rm meas}$ be the infimum over such representations. For a measurable globally $[0,1]$-valued target admitting a measurable cylinder-sum decomposition of degree at most $d$, the orders of Theorem~\ref{staged:thm:intro-sim} hold with $C_{\rm meas}$ in place of $\CW$. Each read may return the bin of a fixed finite measurable partition of the queried coordinate.
+\end{corollary}
+\begin{proof}
+Use the finite-product discretization of \cite{staged:Measurable}. For completeness, finite information gives absolute continuity of each joint $(W,X_i)$ law with respect to $P_W\otimes P_{X_i}$. Jointly measurable Radon--Nikodym derivatives supply replacement coordinate kernels, normalized outside exceptional latent rows; for each fixed coordinate event they agree almost everywhere with the given kernels. Equality of the resulting joint laws follows on rectangles and hence on the product sigma algebra, so $\nu\ll\lambda=\bigotimes_i P_{X_i}$. Finite product partitions approximate $f$ in $L^1(\lambda)$ by the density of rectangle-simple functions. Their conditional averages $g$ are bounded in $[0,1]$, and the cylinder decomposition (or its bounded anchored inclusion--exclusion version) shows that $g$ preserves degree. Null bins can be discarded and retracted arbitrarily. Absolute continuity and boundedness make $\|f-g\|_{L^2(\nu)}$ arbitrarily small. Choose it at most $\sqrt\tau/2$.
+
+Choose a representation of information at most $C_{\rm meas}+\tau^2$; the discretized bin law has Wyner information at most this by data processing. Apply the finite staged theorem at squared risk $\tau/4$ to $g$ on the bin alphabet. The extra information slack contributes at most order $d^6\tau^{-1}$ (order $\tau^{-1}$ in degree two), absorbed by the energy term. Minkowski gives $\|f-t\|_{L^2(\nu)}\le\sqrt\tau$. Each bin query costs one original read. This gives the claimed rates for $0<\tau<1/4$; the trivial cases are unchanged.
+\end{proof}
+The restriction to finitely many coordinates and to a cylinder-sum degree notion is substantive. As \cite{staged:Measurable} notes, a countably infinite Bernoulli mixture with bias $1/2\pm a$ has a tail statistic identifying its one-bit label almost surely and invariant under finite edits, but distinguishing the two biases from finite observations takes order $a^{-2}$ queries at fixed nontrivial error. Thus a naive finite-edit degree extension is false. The measurable lift above is a paper-level deduction, not a Lean certificate or effective partition-construction guarantee.
+
+
+\endgroup

@@ -1,0 +1,18 @@
+\psection{What a mixed target can certify}\label{mixed}
+Say that a marginal record detects genuine multipartite entanglement if every compatible global state lies outside $\calB$. The least such order is the detection length in the terminology of \cite{Shi}. For mixed states one usually cannot identify this length just by establishing entanglement of the target.
+
+\begin{cor}[Detection and determination]\label{detect}
+Assume \eqref{connect} and internal determination \eqref{ready} at $L=\min\{k:\nu_k>0\}$. Every logical state $\rho(p,z)$ with $z\ne0$ has determination length and genuine multipartite entanglement detection length both equal to $L$.
+\end{cor}
+\begin{proof}
+Positivity forces $0<p<1$. The dual checks and Fourier inversion in Theorem~\ref{disc} now give diagonals $p/|H|$ and $(1-p)/|H|$ on the respective halves. Normalize the Gram rows by the corresponding square roots and remove their target phases. Within either half the recovered entries still saturate the Cauchy--Schwarz inequality, forcing a single unit vector there. Thus the only remaining choice is an off-diagonal entry $z'$ with $|z'|^2\le p(1-p)$.
+
+A visible block is $z'M_S$, so at order $L$ it fixes $z'=z$. Theorem~\ref{ent} gives distance $|z|>0$ to $\calB$. At every smaller order $\rho(p,0)$ is compatible and separable across the label cut.
+\end{proof}
+
+\lead{Why the rank hypothesis is exact}
+For a given support and physical label, identity~\eqref{geom} holds for every phase and every logical state if and only if \eqref{connect} holds. Sufficiency is Theorem~\ref{ent}. If a cut fails the inequality, its projected ranks sum to $r$ by injectivity. The image embeds into the product of the two projections with equal cardinality, so it is the whole product. The uniform coherent state factors across that cut. Its distance to $\calB$ is zero although $p=z=1/2$.
+
+\lead{Reading the signal}
+For two logical states with the same $p$ and different $z,z'$, their largest local trace distance through order $k$ is $|z-z'|\nu_k$. For the constant-signal construction, the distance to the dephased competitor is $a|z|$ at every intermediate order. In particular the balanced target $R(w)=\rho(1/2,w/2)$ has concurrence $|w|$, global distance $|w|/2$ to the biseparable set and distance $a|w|/2$ to the dephased record at these orders. The last comparison is with a specified competitor. It does not minimize a local distance over the entire biseparable set.
+

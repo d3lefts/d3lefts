@@ -1,0 +1,45 @@
+\section{Determination under evolution}\label{sec:principle}
+Suppose two routes bring a set of clocks to precisely the same readings. At that instant every ruler gives the same length on the two routes. Now advance both sets of clocks in the same way. If a length changes differently, the first comparison missed something real about the motion. The choice of a continuation turned a hidden difference into an observable one.
+
+This is the central experiment of conditional realism. Its abstract question applies equally to a coded message, a quantum state and a spatial geometry. A condition specifies what may occur, a record specifies what can be distinguished, and an evolution specifies which distinctions can become accessible. A realization supplies the particular event and the conditions from which its successors are taken \cite{NightDUE}. Predictions about a realized history require a law for this last step.
+
+\input{tex/relations}
+
+\subsection{The two directions of closure}
+Let $D^+$ be the record of all labelled future observations, including the present one. Let $D^-$ be the closed coarsening just constructed. Write $D_1\succeq D_2$ when $D_2$ factors through $D_1$. Work with total composable processes in this paragraph. Denote the retained domain in the first construction by $X^\circ$.
+
+\begin{theorem}[Continuation and order]\label{thm:closure17}
+On $X^\circ$ the least closed refinement is $D^+|_{X^\circ}$. On the entire space the greatest closed coarsening is $D^-$. On any preserved domain, using the constructions there, the following are equivalent.
+\begin{enumerate}[(a)]
+\item $D$ is autonomous and all parallel processes agree on it.
+\item $D^+\succeq D\succeq D^-$ are equal up to a change of attained labels.
+\item Equal present records imply equal future records along each path, and no continuation distinguishes the outputs of a parallel pair from a common input.
+\end{enumerate}
+If future observations separate states, continued agreement is equality of the actual parallel evolutions.
+\end{theorem}
+\begin{proof}
+The two universal properties were proved above. Autonomy means that equal $D$ implies equal $D^+$. Agreement together with autonomy makes every generating pair of $D^-$ a pair of equal $D$ values. This proves (a) implies (b). An identity continuation recovers the present, and every generator of $D^-$ is identified, giving (c). Use the identity continuation in (c) for agreement. Finally a separating $D^+$ is injective.
+\end{proof}
+
+There are two decisions here. A restriction can remove initial states for which a later comparison fails. A coarsening can keep the states but give up the distinguishing observations. In a Hamiltonian experiment with a complete canonical record we ask instead what law makes those two decisions unnecessary.
+
+\subsection{How much response is missing?}
+On a finite-dimensional real normed variation space $E$, let $D$ and $L$ be linear observations and targets. Let $\mathcal T$ be the subspace of allowed variations and $\rho>0$. For the ambiguity body $\mathcal U=L\{v\in\mathcal T\cap\ker D:\|v\|\le\rho\}$ the support function is
+\begin{equation}\label{eq:radius17}
+ h_{\mathcal U}(w)=\rho\,\dist_*(L^* w,\im D^*+\mathcal T^\perp).
+\end{equation}
+Indeed the subspace on the right annihilates precisely $\mathcal T\cap\ker D$. The extension theorem for linear functionals gives the norm of the restriction as the distance to its annihilator. Opposite vectors in the invisible ball give the same input to any estimator. A nearest representative $D^*a+t$ gives the matching linear estimate $a(Dv)$ for the scalar target. This is a minimax result on the entire radius-$\rho$ ball in $\mathcal T$.
+
+For a Hermitian observable $A$ and accessible real linear space $S$ containing the identity, the largest difference between its means over two density matrices with the same $S$ data is $2\dist_\infty(A,S)$. Indeed any traceless Hermitian trace-norm-two difference is a difference of states by its positive and negative parts. Smaller differences follow by mixing. For a projection $P$ and the Hermitian block algebra commuting with it,
+\[
+ \dist_\infty(A,\{P\}')=\|(1-P)AP\|=\|[A,P]\|.
+\]
+Compression bounds every approximation from below, and deleting the off-diagonal blocks attains the bound. Thus the same norm controls the missing response of a Hamiltonian and that of a calibrated area observable. A calibration relating area to a modular generator is additional physical data.
+
+\pp{Predictive memory} For a unital finite-dimensional quantum evolution with Heisenberg generators $L_i$, start with the real observable space $S$ and iterate
+\[
+ S_0=S,\qquad S_{j+1}=S_j+\sum_i L_i S_j .
+\]
+At stabilization this is the least invariant span containing the readouts. The exponential series proves sufficiency and derivatives at zero prove necessity. There are at most $d^2-\dim S$ strict increases for $d$ levels. Each increase counts responses which the preceding observations could not predict. Section~\ref{sec:qorbit} gives the descending calculation for a record that must also forget the order.
+
+\pp{A bridge to the clock experiment} Let $Q$ be an output and $\delta_n$ the derivative of an advance. To third mixed order a pair interchange followed by a common advance tests a commutator on $\delta_\ell Q$, up to the choice of subtraction order. The extension from $Q$ to its first responses is the first step of this span construction. For general systems it may reveal little. In the spatial problem a momentum identity makes this step enough to recover an initially unknown bracket.

@@ -1,0 +1,12 @@
+PASS correlators satisfy P = V X
+PASS correlator against direct integration
+PASS disk formula, field at rest relative errors -0.0073 -0.0019 -0.00047
+PASS rejected: disk formula without the square of the field, at rest
+PASS disk formula, field moving relative errors 0.0058 0.0014 0.00036
+PASS disk formula, field constant relative errors -0.00061 -0.00015 -3.8e-5
+PASS rejected: disk formula without the square of the field, constant
+PASS metric function at T = 0 from relative entropies largest error 0.0016 0.00041 0.0001 for 4, 8, 16 sites per width
+PASS metric function at T = 1 from relative entropies largest error 0.0052 0.0014 0.00036 for 4, 8, 16 sites per width
+PASS metric function at T = 2 from relative entropies largest error 0.018 0.0045 0.0011 for 4, 8, 16 sites per width
+PASS field recovered from relative entropies between coherent states
+information.py: 11 passed, 0 failed

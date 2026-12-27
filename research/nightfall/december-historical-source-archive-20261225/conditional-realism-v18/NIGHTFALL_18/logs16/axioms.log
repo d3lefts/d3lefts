@@ -1,0 +1,4 @@
+PASS LocalContinuity 8 named Lean declarations, standard axioms only
+PASS Continuum 6 named Lean declarations, standard axioms only
+PASS ClockPairs 3 named Lean declarations, standard axioms only
+PASS ConditionalRealism 72 named Lean declarations, standard axioms only

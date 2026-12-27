@@ -1,0 +1,114 @@
+\subsection{The positive side of the boundary}
+Keep the canonical fields in every case. Write \emph{spatial} for the full first row of \eqref{actions} and \emph{wave} for the second row with $A=-\Delta$. Existence means a representation by symmetric operators on a common invariant dense domain, hence a positive normalized state finite on every word. We impose no further identities among composite fields. The constructions use $\hbar>0$. Complex conjugation gives the opposite sign.
+
+\Needspace{49mm}
+\begin{theorem}[Compatibility of the two actions]\label{thm:compat}
+For the local scalar relations the following existence table holds.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Actions required in addition to the CCR & $d=1$ & $d\ge2$\\\midrule
+Wave alone & yes & yes\\
+Spatial alone & yes & yes\\
+Spatial and wave together & yes & no\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row the positive example in dimension one also allows all smooth wave lapses. For $d\ge2$ the negative entry already holds with the spatial subfamily in Theorem~\ref{thm:wave}.
+\end{theorem}
+
+We give constructions on tori and restrict the tests to a coordinate ball, using a sufficiently large period when necessary. The two higher-dimensional positive entries need not use equivalent representations.
+
+\pp{Wave alone in every dimension} Use real orthonormal Fourier modes. Take a Schr\"odinger particle for the constant mode and harmonic oscillators for all other modes, with frequencies $\lambda_j=\sqrt{\operatorname{eig}_j(-\Delta)}$. The normal-ordered generator is
+\[
+ \tfrac12 P_0^2+\sum_{j\ne0}\hbar\lambda_j a_j^\dagger a_j .
+\]
+Use the algebraic tensor product of the zero-mode Schwartz space and finite-particle vectors with rapidly decreasing mode coefficients in each sector. Creation by a smooth smearing adds a rapidly decreasing sequence, annihilation contracts one, and the generator multiplies each oscillator sector by the sum of its occupied frequencies times $\hbar$. These operations preserve the domain. The oscillator and particle identities give the wave row and the CCR.
+
+\pp{Both rows on the circle} This is the massless scalar on the cylinder, a known exceptional case of functional evolution \cite{TVcircle}. We spell out the common domain for the infinitesimal question. Take period $2\pi$, $e_n(x)=e^{inx}/\sqrt{2\pi}$, $[q_0,p_0]=i\hbar$ and independent oscillators $a_n$ for all signed nonzero integers. Use
+\begin{align*}
+ \phi &=q_0 e_0+\sum_{n\ne0}\sqrt{\hbar/(2|n|)}
+        (a_n e_n+a_n^\dagger e_{-n}),\\
+ \pi &=p_0 e_0-i\sum_{n\ne0}\sqrt{\hbar|n|/2}
+        (a_n e_n-a_n^\dagger e_{-n}).
+\end{align*}
+The linear smearings are $X(f),P(g)$. Their CCR include the constant Fourier mode. On the domain just described use
+\[
+ J(\eta)=\tfrac12\int\eta:\!(\pi\phi'+\phi'\pi)\!:\,\dd x,\qquad
+ H_{\rm s}(b)=\tfrac12\int b:\!(\pi^2+(\phi')^2)\!:\,\dd x .
+\]
+Normal ordering moves nonzero-mode creators to the left. The zero-mode momentum is an ordinary Schr\"odinger operator. This avoids any assumption of a normalizable zero-energy vector.
+
+For $nm\ne0$ put $\sigma_n=\operatorname{sgn}n$. The symmetrized coefficients of $a_n^\dagger a_m^\dagger$ in the ordered double sums are respectively
+\begin{align*}
+ &\frac{\hbar}{4}\sqrt{|nm|}\,(\sigma_n+\sigma_m)
+    \int\eta e_{-n}e_{-m}\,\dd x,\\
+ &-\frac{\hbar}{4}\sqrt{|nm|}\,(1+\sigma_n\sigma_m)
+    \int b e_{-n}e_{-m}\,\dd x .
+\end{align*}
+Opposite signs give zero. Otherwise $|n+m|=|n|+|m|$, so the pair coefficients decay faster than every power of $|n|+|m|$. The annihilation kernels have the same property. The mixed kernels are bounded for every $N$ by
+$C_N(1+|n|+|m|)(1+|n-m|)^{-N}$. They act continuously on rapidly decreasing sequences by $1+|n|\le(1+|m|)(1+|n-m|)$. The remaining terms are multiples of $p_0^2$ or products of $p_0$ with rapidly decreasing linear smearings. Each operator preserves the stated domain and is symmetric there.
+
+Commute finite Fourier cutoffs with a linear smearing and remove the cutoffs on the domain. The estimates above control every Schwartz seminorm, including after one more linear smearing. The contractions give $[\pi(x),X(f)]=-i\hbar f(x)$ and $[\phi'(x),P(g)]=i\hbar g'(x)$. Integrating by parts yields
+\begin{align*}
+ \ad_{J(\eta)} X(f)&=X((\eta f)'),&
+ \ad_{J(\eta)}P(g)&=P(\eta g'),\\
+ \ad_{H_{\rm s}(b)}X(f)&=-P(bf),&
+ \ad_{H_{\rm s}(b)}P(g)&=-X((bg')').
+\end{align*}
+Taking $b=1$ proves the joint entry in dimension one. Possible central terms in commutators of two composite operators are immaterial to these four actions.
+
+\subsection{Spatial motion with the original scalar and density weights}
+For volume-preserving motion alone there is a short construction. On symmetric Fock space over $L^2(M,\dd x)$ use the canonical white-noise fields $Q(u),\Pi(v)$ with pairing $\int uv$. For a real test $u$ take
+\[
+ Q(u)=\sqrt{\hbar/2}\big(a^\dagger(u)+a(u)\big),\qquad
+ \Pi(u)=i\sqrt{\hbar/2}\big(a^\dagger(u)-a(u)\big).
+\]
+Volume-preserving pullbacks are unitary and their second quantization differentiates on finite sectors with smooth coefficients. Both test actions are $\eta\cdot\nabla$ there. This case alone supplies a positive control for the restricted symmetry of Theorem~\ref{thm:wave}.
+
+For general diffeomorphisms the two test weights differ. Thiemann \cite{Thiemann} discusses half-densities, volume-preserving motion and the distinction between operators and forms. A single fixed white-noise covariance has the wrong transformation law for the two weights together. We allow the frame of the covariance to vary, using a larger, reducible representation.
+
+\pp{Two external inputs} Let $M$ be a compact flat torus. We use the following results about diffeomorphism groups.
+\begin{enumerate}[(i),leftmargin=6mm]
+\item The quasi-invariant measure construction of Shavgulidze \cite{Shav}, also treated by Shimomura \cite{Shim}, supplies a Borel measure class on a finite-regularity diffeomorphism group $Y=\mathrm{Diff}^k(M)$, $k>1$ sufficiently large, quasi-invariant under left composition by the identity component of $\mathrm{Diff}^s(M)$ for a sufficiently large finite $s>k$. Use a probability $\mu$ in this class. A nonzero $\sigma$-finite representative can be reweighted by a strictly positive integrable function.
+\item By Shimomura's smooth-vector theorem \cite{Shim}, on a compact manifold a unitary representation of the smooth identity component extending continuously to finite $C^s$ regularity has dense smooth vectors. We use repeated strong derivatives along smooth flows.
+\end{enumerate}
+The loss of regularity between $s$ and $k$ is allowed. No invariant volume on the infinite-dimensional smooth diffeomorphism group is assumed.
+
+\pp{The representation} On $\mathcal H=L^2(Y,\mu;\mathcal F)$, where $\mathcal F$ is the preceding Fock space, define
+\[
+ (U_\varphi\psi)(F)=
+ \left(\frac{\dd (L_\varphi)_*\mu}{\dd\mu}(F)\right)^{1/2}
+ \psi(\varphi^{-1}\circ F),\qquad L_\varphi F=\varphi\circ F .
+\]
+The Radon--Nikodym chain rule gives a unitary representation. It is strongly continuous for the finite $C^s$ group. Indeed the action on the separable metric parameter space is Borel. Conditional expectations of the Radon--Nikodym derivative on increasing finite partitions generating its Borel sets are Borel in $\varphi$ and converge in $L^1(\mu)$ for each $\varphi$. Their square roots converge in $L^2$. Thus matrix coefficients on bounded simple vectors are Borel and so are all matrix coefficients by density. A Borel homomorphism from a Polish group to the unitary group of a separable Hilbert space in the strong topology is continuous. For this last step, a small symmetric neighbourhood in the target has countably many translates by image points covering the image. Its inverse image is nonmeagre and has the Baire property, so the difference set contains a neighbourhood of the identity.
+
+Write $j_F=|\det DF|$. In the fibre at $F$ set
+\begin{equation}\label{eq:frame18}
+ X(f)_F=Q\big(j_F(f\circ F)\big),\qquad
+ P(g)_F=\Pi(g\circ F).
+\end{equation}
+The pairing is exactly $\int j_F(f\circ F)(g\circ F)\,\dd x=\int fg\,\dd x$ at every $F$. A change of variables is the reason for the single Jacobian factor. For $\varphi_t$ the flow of $\eta$, take
+\[
+ J(\eta)=-i\hbar\,\left.\frac{\dd}{\dd t}\right|_0 U_{\varphi_t}.
+\]
+Conjugating a multiplication field by $U_\varphi$ replaces $F$ by $\varphi^{-1}\circ F$. For $X$ this replaces $f$ by $j_{\varphi^{-1}}(f\circ\varphi^{-1})$, and for $P$ it replaces $g$ by $g\circ\varphi^{-1}$. Their derivatives are $-\operatorname{div}(\eta f)$ and $-\eta\cdot\nabla g$. The minus sign in $J$ therefore gives the first row of \eqref{actions}.
+
+\pp{A common invariant domain} To justify the differentiation and all products used above, set
+\[
+ r(F)=\int_M j_F^2\,\dd x .
+\]
+Take smooth vectors for $U$ with bounded particle number and essential support in $r\le R$ for some finite $R$ depending on the vector. Their union $\mathcal D$ is a linear space. Particle projections commute with $U$. Smooth cutoffs $\chi(r)$ of bounded support preserve smooth vectors, because
+\[
+ r(\varphi^{-1}\circ F)=\int_M
+             (j_{\varphi^{-1}}\circ F)^2 j_F^2\,\dd x
+\]
+is locally comparable to $r(F)$ near the identity. In any smooth finite-parameter family of $\varphi$, derivatives of each positive order of this expression are bounded by a parameter-local constant times $r(F)$. The cutoffs and their derivatives vanish outside a common region $r(F)\le R'$ near the identity. Taylor's formula with the next derivative bounded uniformly therefore gives smoothness of the conjugated cutoff in operator norm. Smooth cutoffs tending boundedly to one and the particle projections converge strongly to the identity. Input (ii) now gives density of $\mathcal D$.
+
+Strong derivatives along flows preserve smooth vectors by differentiating their orbit maps with one extra group variable. They preserve the particle bound. They also preserve the support bound, since the supports of the difference quotients lie in $r\le(1+o(1))R$ as $t\to0$. Each derivative is skew-symmetric there before multiplication by $-i\hbar$.
+
+For a field acting on at most $N$ particles, the creation and annihilation bounds give operator norms at most $C_{N,\hbar}\sqrt{r(F)}\|f\|_\infty$ for $X(f)$ and $C_{N,\hbar}\sqrt{\operatorname{vol}M}\|g\|_\infty$ for $P(g)$. To act on a vector of $\mathcal D$, insert on the right the particle projection and a smooth cutoff identically one on its support. These bounded operators with the field applied have smooth conjugation orbits in operator norm. Indeed all parameter derivatives of the transformed tests above are bounded uniformly on $M$, and the same field bounds apply on the common cutoff region. The product rule on the orbit of a smooth vector proves that the resulting vector is smooth. Its particle bound increases by at most one and its support is unchanged. Thus the fields preserve $\mathcal D$ and are symmetric by fibrewise adjunction. These estimates also justify the differentiated conjugation formulas.
+
+Every finite word is consequently defined on $\mathcal D$. A unit vector there gives a normalized positive functional with all word moments finite. This proves the remaining entry of Theorem~\ref{thm:compat}.\hfill$\square$
+
+\pp{Scope} This construction uses auxiliary frames and allows a non-invariant state. It does not produce an invariant vacuum, a realization by a fixed quadratic expression in the linear fields, or the wave generator on the same domain. Requiring the wave row as an inner action in addition to the spatial row is exactly the inconsistent combination for the table in $d\ge2$. On the circle the gradient and momentum terms in the wave energy occur in a fixed proportion. Their opposite-sign pair kernels cancel. The full polynomial algebra also requires the two terms separately, for which this cancellation is lost.\ifdefined\NewClockPaper\ The larger algebra is excluded even in dimension one by Theorem~\ref{thm:nostate}.\fi

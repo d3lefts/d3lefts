@@ -1,0 +1,5 @@
+column count, reflection, basis costs, small-case tests, last m 18 21 [8, 9, 10, 7, 7, 7] [23, 27] 4096
+column count, reflection, basis costs, small-case tests, last m 22 25 [7, 7, 7, 8, 8, 8] [14, 20] 4096
+global branch strings through twelve blocks 16360
+rotation eigenvector checks 198
+positive tests including equality, rejected continuations 200 800

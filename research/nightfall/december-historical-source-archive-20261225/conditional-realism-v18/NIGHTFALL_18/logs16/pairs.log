@@ -1,0 +1,5 @@
+PASS r=1, d=4: 3 double planes, 3 single planes, 3 other cases, 3 deletion controls
+PASS r=3, d=20: 55 double planes, 11 single planes, 3 other cases, 11 deletion controls
+PASS 372 chart and direction tests with explicit affine profiles
+PASS constant subtraction and three squared lengths
+PASS repeated-plane control

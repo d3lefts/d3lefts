@@ -1,0 +1,10 @@
+PASS d=2: all 3 traceless Hermitian basis directions
+PASS d=3: all 8 traceless Hermitian basis directions
+PASS d=4: all 15 traceless Hermitian basis directions
+PASS d=5: all 24 traceless Hermitian basis directions
+PASS d=6: all 35 traceless Hermitian basis directions
+PASS d=7: all 48 traceless Hermitian basis directions
+PASS d=8: all 63 traceless Hermitian basis directions
+PASS d=9: all 80 traceless Hermitian basis directions
+PASS d=10: all 99 traceless Hermitian basis directions
+PASS 375 exact basis-direction reconstructions

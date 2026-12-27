@@ -1,0 +1,9 @@
+PASS tilt: only scalar matrices. Jacobi projected to j-perp has rank 4/4 in 3D, 2/3 in 2D
+PASS d=3: fourth forms rank 126/126, nullity 0
+PASS d=4: fourth forms rank 714/715, nullity 1
+PASS both local clock branches solve (7.2), h_tt=-1 on the rest branch and +1 on the other
+PASS isolated luminal density: n'(1)=0, (mu^2)'(1)=2, v'' ~ 16/(r-1)^2. Regularization check passed
+PASS autonomy and path independence coexist with non-affine dynamics if respect for mixtures is removed
+PASS 20 exact channel data sets, including degenerate edges. All 600 principal minors nonnegative
+PASS classical auxiliary action, pressure, enthalpy and Hessian determinants
+PASS Ricci correction to the trace-free relative acceleration with anisotropic stress

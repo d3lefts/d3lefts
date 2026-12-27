@@ -1,0 +1,57 @@
+\section{A flat-space test of local classical response}\label{sec:flat}
+A central classical record and a quantum observable algebra satisfy a constraint independent of the field equations. Let $\cG$ generate a unital completely positive Markov evolution on the hybrid algebra. On a common product domain define
+\[
+ \D(A,B)=\cG(A^*B)-\cG(A^*)B-A^*\cG(B).
+\]
+The operator Schwarz inequality for the channel, differentiated at zero, gives $\D(A,A)\ge0$. In a state $\omega$ the resulting form satisfies Cauchy--Schwarz. For a self-adjoint central function $F$ of the metric and a self-adjoint matter observable $K$,
+\begin{align}
+ \D(F,K)-\D(K,F)&=[K,\cG(F)],\notag\\
+ |\omega([K,\cG(F)])|^2&\le4\omega(\D(F,F))\,\omega(\D(K,K)).\label{e:classical}
+\end{align}
+Indeed the equal terms $\cG(FK)=\cG(KF)$ cancel, as do $F\cG(K)$ and $\cG(K)F$. If matter has zero defect and states separate the commutator, every such response commutes with matter. In an irreducible matter fibre it is a scalar there. This allows dependence on the classical variables and externally specified parameters. It excludes a nonscalar matter operator in the drift. Compare the hybrid trade-offs of \cite{GGS,OSSW}.
+
+\subsection{Testing the matter noise}
+Work at a flat background, $c=1$. Assume a vacuum representation with joint spectrum $H\ge|\mathbf P|$, unique zero-energy vacuum $\Omega$, and boosts about each spatial point. Assume the vacuum is separating for bounded local operators \cite{RS}. For a finite family of bounded self-adjoint operators $\ell_j$ localized in bounded regions use spatial translates $\ell_j(x)$ and
+\[
+ \delta_n=\frac i\hbar[\En_{\rm m}(n),\,\cdot\,],\qquad
+ \cN_n A=-\tfrac12\sum_j\int n(x)[\ell_j(x),[\ell_j(x),A]]\,\dd^3x .
+\]
+This is translation-homogeneous memoryless Lindblad noise \cite{Lindblad}. Signed tests describe linear combinations of generator densities.
+
+Specify the following regularity and defect assumptions.
+\begin{enumerate}[(a)]
+\item All compact-lapse commutators $\delta_n\ell_j(x)$ on a common invariant core extend boundedly. They depend locally and continuously on $n$, with norm controlled by finitely many derivatives on a fixed translated neighbourhood. Affine lapse germs give the time and centred boost derivations there. Assume weak measurability, finite $\|H^{1/2}\ell_j\Omega\|$ and the boost generator domain for $\ell_j\Omega$.
+\item After subtracting the required spatial displacement, the matter order defect at this background is the sum of a bounded inner derivation, the mixed map $[\delta_n,\cN_m]-[\delta_m,\cN_n]$, and $[\cN_n,\cN_m]$. Use the bounded expansions obtained by commuting $\delta$ through the noise factors on the core. Assume this identity on a weakly dense unital $*$-algebra of bounded matter observables, with normal extensions. In particular there is no additional mixed contribution from varying the classical coefficients.
+\end{enumerate}
+
+\begin{theorem}[Vacuum test]\label{th:flat}
+Under these hypotheses vanishing of the order defect for every compact pair forces each $\ell_j$ to be scalar, and hence $\cN_n=0$. If this is the entire matter noise and the classical variance in \eqref{e:classical} is finite, the drift of every tested classical function is scalar in the matter fibre.
+\end{theorem}
+\begin{proof}
+First separate the mixed term. For a sum or integral $\sum a_r A b_r$ with integrable norm products, vanishing on the dense algebra extends to all bounded $A$ by normality and bounded strong approximation. Testing on rank-one $A=|\xi\rangle\langle\eta|$ gives
+$\sum\langle u,a_r\xi\rangle\langle\eta,b_r v\rangle=0$ for all vectors. Exchanging vector pairs gives vanishing of the reversed sum $\sum b_r A a_r$. This exchange reverses compositions and negates a commutator. Thus a double commutator with identical factors is fixed. The mixed term is a sum of symmetric pairs of double commutators with factors $\ell,\delta\ell$, hence fixed. The noise commutator and the inner derivation change sign. Adding the exchanged identity isolates the mixed term.
+
+For a unit vector $b$, put $P_+=H+b\cdot\mathbf P$ and $A=P_+(\varepsilon+P_+)^{-1}$ with $\varepsilon>0$. This bounded operator annihilates $\Omega$ and is invariant under translations. In the mixed term evaluated in the vacuum the outer terms of each double commutator vanish. What remains is
+\[
+ 0=\operatorname{Re}\sum_j\int
+ \langle(n(x)\delta_m-m(x)\delta_n)\ell_j(x)\Omega,A\ell_j(x)\Omega\rangle\,\dd^3x .
+\]
+Here and below take the real part after summation. Choose $n=\chi(x/R)$ for a nonzero compact smooth cutoff and $m=(b\cdot x)n$. At the integration point $x$ the combined lapse at $x+u$ equals
+\[
+ n(x)m(x+u)-m(x)n(x+u)=n(x)^2\, b\cdot u+O(R^{-1}).
+\]
+On the fixed translated support the remainder has this bound in every required seminorm. Divide by $R^3$, translate back and cancel $\int\chi^2$. The result is $\sum_j\operatorname{Re}\langle\mathsf k\ell_j\Omega,A\ell_j\Omega\rangle=0$, where $\mathsf k$ differentiates the centred boost.
+
+The boost fixes $\Omega$ and scales $P_+$ by $e^{\pm t}$. Differentiating the bounded spectral function in the boosted matrix element therefore gives, up to one common sign,
+\[
+ 0=\tfrac12\sum_j\left\langle\ell_j\Omega,
+      \frac{\varepsilon P_+}{(\varepsilon+P_+)^2}\ell_j\Omega\right\rangle .
+\]
+All summands are nonnegative and the multiplier vanishes only at zero. Hence the spectral support of each vector lies in $\ker P_+$. Repeat for $-b$. Now $\ell_j\Omega\in\ker H=\mathbb C\Omega$, so separation makes $\ell_j$ scalar. Apply \eqref{e:classical} for the last assertion.
+\end{proof}
+
+For non-Hermitian jumps exchange need not fix the mixed term. The vacuum calculation still works for the usual Lindblad form if vanishing of the mixed part is established separately, with the same domain control for adjoints. A positive-frequency annihilator with compactly smeared test function is unbounded and generally not affiliated with the local algebra of that region. Smearing alone does not put it in this theorem. Nonlocal response, temporal memory and untested friction laws are outside the calculation.
+
+\pp{A distinct point-field test} Suppose a finite real family of Hermitian point polynomials modulo constants has noise tensor $Q=\sum\ell_j\otimes\ell_j$. If a separate tilt calculation requires $(B\otimes1+1\otimes B)Q=0$ for every boost generator $B$ in a finite Lorentz tensor representation, then only boost scalars survive. Indeed $e^{tB}$ preserves $Q$ and hence its range with a positive inner product there. The finite tensor boost is real diagonalizable in a null frame. An isometry for all $t$ can have only weight zero. All boosts then vanish on the range and their brackets give the rotations.
+
+This algebraic requirement permits a scalar. For instance a jump proportional to a free scalar $\varphi(x)$ has vacuum heat density proportional to $\int\dd^3p$, since its one-particle amplitude squared carries $1/(2\omega_p)$ and the energy supplies $\hbar\omega_p$. It fails the finite-heat test. Neither the tensor implication nor this example classifies general distributional generators.

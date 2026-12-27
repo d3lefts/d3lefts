@@ -1,0 +1,92 @@
+\section{From length agreement to a metric}\label{sec:form}
+
+\subsection{Why affine profiles suffice at low order}
+The presence of $\partial p$ in the clock density might suggest a third derivative of the test function in $A$ even for the Einstein law. The displacement algebra cancels that term. Define
+\[
+ \zeta_i=n\partial_i m-m\partial_i n,\qquad \xi^i=q^{ij}\zeta_j .
+\]
+At the record under consideration, freeze the coefficients in the first variation,
+\[
+ \delta\Ham(n)=\delta\ee(\nu)+\delta\Mom(\eta)+\delta\Sigma_n,\quad
+ \nu=nH_e,\; \eta^i=2nH_y j^i,\quad
+ \delta\Sigma_n=\int n(-H_y j^ij^j+sH_sq^{ij}/2)\delta q_{ij}.
+\]
+Here $\delta$ denotes an arbitrary variation. For the second profile use primes. The two terms involving $\ee$ and $\Sigma$ cancel since the derivative with respect to $p$ is ultralocal. The remaining contributions to $W-\{\ee(\nu),\ee(\nu')\}$ have a common factor $\zeta_i j^i$ in the integral,
+\[
+\begin{array}{rl}
+ \ee\ \text{and}\ \Mom & 2eH_eH_y,\\
+ \Mom\ \text{and}\ \Mom &4yH_y^2,\\
+ \Mom\ \text{and}\ \Sigma & -4yH_y^2+2sH_sH_y .
+\end{array}
+\]
+Indeed $\{\Mom(\eta),\ee(\nu')\}=\ee(\eta^i\partial_i\nu')$ and the displacement bracket uses $[\eta,\eta']$. For the last line contract $n\Lie_{\eta'}q-m\Lie_\eta q$ with the coefficient of $\delta q$ above. Derivatives of the common coefficients cancel in each antisymmetrization. Differentiating the scaling relation gives $eH_e+2yH_y+sH_s=H$. Thus
+\begin{equation}\label{eq:decomp}
+ W=\{\ee(nH_e),\ee(mH_e)\}
+    +\int 2H_y(H-2yH_y)\zeta_i j^i .
+\end{equation}
+The first bracket uses frozen smearings, including their spatial dependence.
+
+\begin{proposition}[Order of the unknown operator]\label{prop:degree}
+For each canonical pair let $r_i,s_i$ bound its coordinate and momentum derivative orders in $e$, with zero for undifferentiated or absent entries. The order of $A$ is at most the largest odd integer no greater than $\max(1,\max_i(r_i+s_i))$.
+\end{proposition}
+\begin{proof}
+An Euler derivative differentiates the smearing at most the derivative order of the corresponding variable. In the bracket integrate by parts to put every test derivative on $m$. The orders add. Multiplication by the frozen $H_e$ cannot increase the test order. The other term of \eqref{eq:decomp} is first order. A scalar skew-adjoint differential operator has vanishing even-order leading symbol, since formal adjunction multiplies that symbol by $(-1)^r$.
+\end{proof}
+In particular a second-order metric law with no derivatives of $p$ and first-order matter pairs has $r=1$, $d=4$. This proves the applicability of \eqref{eq:triple} before any gravitational equation is chosen.
+
+\subsection{Building an event form}
+If $W=0$, the Hamiltonian derivations commute. Formally one may commute them coefficientwise. For actual flows let $z$ denote the transported record along a deformation of paths $\tau(s,t)$, so $z_t=X_{\tau_t}(z)$ with $X_n$ the Hamiltonian field. Differentiation shows that $b=z_s-X_{\tau_s}(z)$ obeys $b_t=(DX_{\tau_t})b$. Linearity cancels the mixed derivatives of $\tau$ and commutation cancels the remaining inhomogeneous term. At the fixed initial endpoint $b=0$. Uniqueness makes the final record independent of $s$. This proves (ii) implies (iii) on the domains in Section~\ref{sec:result}.
+
+For an intrinsic geometric argument use only commutation and the tilt law \eqref{eq:tilt}. Take $n(x)=m(x)=0$ and write $\odot$ for symmetrized tensor product with factor $1/2$. Then
+\[
+ (\delta_m N)\odot Dn=(\delta_n N)\odot Dm.
+\]
+If $Dm=0$ this forces $\delta_m N=0$. Hence $\delta_m N=T Dm$ for a linear map $T$. In components the symmetry says $T_i{}^k\delta_j^l+T_j{}^k\delta_i^l$ is invariant under $k\leftrightarrow l$. Contract $j,l$ to obtain $3T=(\Tr T)I$. Write $T=h_{tt}I$. Commuting a second time on $N$ now gives $(\delta_n h_{tt})Dm=(\delta_m h_{tt})Dn$. Independent gradients and linearity force $\delta_n h_{tt}=0$ on tilts.
+
+Set
+\begin{equation}\label{eq:h}
+ h_{ti}=N_i-h_{tt}\tau_i,\qquad
+ h_{ij}=q_{ij}-N_i\tau_j-N_j\tau_i+h_{tt}\tau_i\tau_j.
+\end{equation}
+As $\delta_n\tau_i=\partial_i n$, tilt changes cancel in these expressions. Each component therefore descends along graphs joined while holding $(x,\tau(x))$ fixed. On a convex domain the straight interpolation does this. Direct substitution gives $h(E_i,E_j)=q_{ij}$. The coefficients of that polynomial in $\tau_i$ determine $h$ uniquely from any open range of slopes. Conversely a single event form gives equal lengths after every common continuation. Full record agreement also gives those lengths. Together with Section~\ref{sec:pairs} this proves the four-way equivalence.
+
+\subsection{The sign of time}
+Since $\delta_n j_i=H\partial_i n$, the tilt of $N$ obeys
+$(h_{tt}-2HH_y)Dn=2j\,\delta_n H_y$. Choose a gradient outside the span of $j$. Hence
+\begin{equation}\label{eq:sign}
+ h_{tt}=2HH_y,\qquad h_{tt}-N_iN^i=-\gamma H_e^2,\qquad
+ \gamma=-2H_y(H-2yH_y)/H_e^2 .
+\end{equation}
+As $H_e\ne0$, \eqref{eq:decomp} gives for arbitrary fixed $\nu,\nu'$
+\begin{equation}\label{eq:deform}
+ \{\ee(\nu),\ee(\nu')\}=\int\gamma j^i(\nu\partial_i\nu'-\nu'\partial_i\nu).
+\end{equation}
+Bracket with $q_{ij}(x)$ at a point where both smearings vanish. The left side is zero by Jacobi and the absence of $\partial p$ in $e$. On the right the only derivatives of $p$ occur in $j$ and $y$. In normal coordinates the derivative of the test covector at the point is the antisymmetric matrix
+$K_{ik}=\partial_i\nu\,\partial_k\nu'-\partial_i\nu'\,\partial_k\nu$.
+The part differentiating $j$ directly gives its zero symmetric part. Differentiating $\gamma$ through $y$ gives a nonzero numerical multiple of $\gamma_y(Kj)\odot j$. For $j\ne0$ choose $Kj\ne0$. Thus $\gamma_y=0$, extending to rest by continuity and free variations of $\partial p$. Homogeneity and the fibre condition give $\gamma=\gamma(e/s)$. At rest $2HH_y<0$ on the physical branch. Consequently the normal square in \eqref{eq:sign} is negative throughout that branch. Spatial positivity gives Lorentzian signature.
+
+\subsection{One deformation constant}
+\begin{theorem}[Separation by matter]\label{thm:split}
+Suppose $e=e_{\rm g}(q,\partial q,\ldots,p)+e_{\rm m}(q,\text{matter jets})$, with no derivatives of the metric in $e_{\rm m}$. Suppose a variation of matter at fixed geometry changes $e_{\rm m}$ to first order on a dense subset. Then agreement is equivalent to the simultaneous identities
+\begin{equation}\label{eq:Q}
+ \{\ee(n),\ee(m)\}=c^2\Mom(\xi),\qquad
+ c^2H_e^2+2H_y(H-2yH_y)=0
+\end{equation}
+for one constant denoted $c^2$, positive on the physical branch.
+\end{theorem}
+\begin{proof}
+Cross brackets between the two energies cancel since the factors containing the metric momentum and the matter dependence on the metric contain no derivatives of those two variables. Extract the coefficient of $\nu\partial_i\nu'$ after integration by parts in \eqref{eq:deform}. It reads
+\[
+ \mathcal A^i(q,p)+\mathcal B^i(q,\text{matter})
+   =2\gamma(e/s)(g^i+j_{\rm m}^i),\qquad g_i=-2\nabla_kp^k{}_i .
+\]
+The arguments on the left include jets. Vary $\partial p$ at fixed $p$ and fixed metric jets. This changes $g^i$ arbitrarily and leaves $e/s$ fixed. Thus $\delta\mathcal A^i=2\gamma\,\delta g^i$. Neither side's geometric factors change when we now vary matter. Taking $\delta g^i\ne0$ gives $\gamma'(e/s)\delta e_{\rm m}=0$. By density, continuity and connectedness the coefficient is constant. No nonvanishing assumption on $\partial e/\partial p$ was used. The converse follows from \eqref{eq:decomp}.
+\end{proof}
+
+In vacuum the normalization is free. On a positive interval for $\gamma$ choose $g(z)=b+\int_{z_*}^z c/\sqrt{\gamma(v)}\,\dd v$ for $c>0$. Replace $e$ by $s g(e/s)$, composing $H$ with the inverse on the image domain. The derivative $g'>0$ preserves the signs of $H_e,H_y$, and the clock value is unchanged. Choose $b$ locally to retain negative energy if required. Cross terms from varying $s$ cancel. The transformed coefficient is $g'^2\gamma=c^2$. Regularity for rigidity must be checked for this normalized density.
+
+\pp{The known equation and the inverse problem} In units $c=1$ put $z=e/s$, $r=y/s^2$, $K(z,r)=H/s$. Then \eqref{eq:Q} reads
+\[
+ \tfrac12 K K_r=r K_r^2-\tfrac14 K_z^2 .
+\]
+This is exactly the weight-one case of Markopoulou's equation \cite[Eq.~(28)]{Markopoulou}. Her construction starts with the normal deformation law. Here the length experiment and independent matter variations determine the normal bracket together with this equation. Kouletsis \cite{Kouletsis} supplies an inverse matter realization using a scalar and a multiplier. Our labels keep the spatial momentum of a vortical fluid. The isentropic action used below is Brown's \cite[Eq.~(6.10)]{Brown93} in the present variables.

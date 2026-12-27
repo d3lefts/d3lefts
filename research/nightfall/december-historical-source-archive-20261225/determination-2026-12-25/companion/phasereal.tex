@@ -1,0 +1,494 @@
+\section{Real phase retrieval: exact adaptive, continuous and noisy determination}\label{comp:phasereal}
+\begingroup
+\let\R\relax
+\newcommand{\R}{\mathbb R}
+\let\K\relax
+\newcommand{\K}{\mathbb K}
+\let\F\relax
+\newcommand{\F}{\mathbb F}
+\let\norm\relax
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\let\abs\relax
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\let\ip\relax
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\let\dpm\relax
+\newcommand{\dpm}{d_{\pm}}
+\let\RP\relax
+\newcommand{\RP}{\mathbb{RP}}
+\let\prref\relax
+\newcommand{\prref}[1]{\href{https://github.com/d3lefts/d3lefts/pull/#1}{PR~\##1}}
+\let\runref\relax
+\newcommand{\runref}[1]{\href{https://github.com/d3lefts/d3lefts/actions/runs/#1}{run~#1}}
+
+\subsection{Measurement model and algebraic thresholds}
+\subsection{Causal protocols}
+For a domain $D\subseteq\K^n$, a deterministic protocol of length $m$ consists of functions $a_j:H_{j-1}\to\K^n$, where
+\begin{equation}\label{phasereal:eq:history}
+T_0(x)=(),\qquad T_j(x)=\big(T_{j-1}(x),(a_j(T_{j-1}(x))\cdot x)^2\big),
+\qquad H_j=T_j(D).
+\end{equation}
+Here $a\cdot x=\sum_i a_ix_i$ is the bilinear coordinate pairing. Recovery means $T_m(x)=T_m(y)$ implies $y=\pm x$. Fixed rows are independent of history. A continuous oriented-row protocol over $\R$ has $a_j$ continuous on the Euclidean subspace $H_{j-1}$; no extension to unattained prefixes is required. We permit zero rows and impose a fixed length. In a real model, a continuous normalization $a\mapsto a/\max(1,\norm a)$ can be implemented by undoing the known scale at each stage, so upper bounds can use rows of norm at most one; the lower bounds do not require normalization unless noise is present. Equivalently, all our explicit noiseless real constructions can be normalized directly.
+
+Write $[x]=\{x,-x\}$ and $\dpm(x,y)=\min\{\norm{x-y},\norm{x+y}\}$ for the metric on sign classes. Its triangle inequality follows by choosing signs separately for the two successive differences and applying the Euclidean triangle inequality. For a decoder $\Phi$ of transcripts into the quotient, its worst-case error on $D$ is $\sup_{x\in D}\dpm(x,\Phi(T_m(x)))$, using any representative of the decoder output. An equal-transcript pair at distance $L$ forces error at least $L/2$.
+
+\begin{theorem}[Sharp algebraic counts]\label{phasereal:thm:algebra}
+Let $\K$ be an infinite field of characteristic different from two and $n\ge2$. On $\K^n$, unrestricted causal squared-linear recovery requires exactly $n+1$ readings, while fixed squared-linear recovery requires exactly $2n-1$ readings.
+\end{theorem}
+\begin{proof}
+First read the $n$ coordinate squares. For each attained data vector $d$, the set $X_d=\{x:x_i^2=d_i\ \forall i\}$ is finite, since each polynomial $X^2-d_i$ has at most two roots. For each pair $x,y\in X_d$ with $x\ne\pm y$, the linear forms $a\mapsto a\cdot(x-y)$ and $a\mapsto a\cdot(x+y)$ are nonzero. Choose a row outside their finitely many zero hyperplanes. Such a row exists over an infinite field: restrict to $(1,t,\ldots,t^{n-1})$ and avoid the finite set of roots of the resulting nonzero polynomials. A choice can be made once for every $d$, depending only on $d$. This final square separates all sign classes of $X_d$, proving the upper bound. No square-root branch or hidden signed signal is passed to the policy.
+
+For the adaptive lower bound, it suffices to exclude a length-$n$ policy (shorter policies can be padded by zero rows). Freeze all $n$ rows along a true transcript of an input $x$. If the resulting square matrix has a nonzero kernel vector $v$, then $x+v$ and $x-v$ have all the same frozen linear responses as $x$. At least one is not equal to $\pm x$ because $2v\ne0$. Equality of the frozen squared responses implies equality of the actual causal transcripts by induction on the stages. Thus any singular frozen matrix yields failure.
+
+If the first row is zero, every frozen matrix is singular. Otherwise $a_1\ne0$, so there exists a signal with $a_1\cdot x=1$. Consider the second row selected at this first squared response of $1$. If these two rows are dependent, every frozen matrix along a signal with first linear response $1$ is singular. If independent, choose $x$ solving the two equations $a_1\cdot x=a_2(1)\cdot x=1$. A singular frozen matrix is already handled. If the frozen matrix is invertible, replace only the first linear response of $x$ by its negative and solve for $y$ with that altered response vector. Since the second response is nonzero and unchanged, $y\ne\pm x$. All frozen squares agree, so the causal transcripts agree. This excludes $n$ queries.
+
+For a fixed design of at most $2n-2$ rows, partition the rows into two groups of at most $n-1$ each. Choose nonzero $u,v$ annihilated by the respective groups; $u+v$ and $u-v$ have the same squares and are not sign equivalent. For the upper bound, take $2n-1$ Vandermonde rows with distinct parameters in $\K$. Any $n$ rows of this $(2n-1)\times n$ matrix form an invertible Vandermonde matrix, since their nodes are distinct. Equality of squared readings implies every row annihilates $x-y$ or $x+y$, and one of these two groups contains at least $n$ rows. Thus one of $x-y,x+y$ vanishes. Over $\R$ this is the familiar full-spark complement-property argument \cite{phasereal:BCE}.
+\end{proof}
+
+For $n=1$ the minimum is one reading on the full field, not $n+1$. No efficiency or regularity of the finite-hyperplane choice is required by Theorem~\ref{phasereal:thm:algebra}. Section~\textup{(source \cite{src:phasereal})} records its source-exact Lean counterpart.
+
+\subsection{A first obstruction to continuous selection}
+The following restricted statement isolates the continuity problem in a simple architecture. The universal theorem in the next section is stronger.
+\begin{proposition}[Coordinate-first obstruction]\label{phasereal:prop:coordinate}
+Suppose $n\ge3$ and the first $n$ readings are the coordinate squares. A single additional squared-linear row cannot universally recover the signal if its first two coefficients are continuous along the attained path $(t^2,(1-t)^2,1,0,\ldots,0)$, $0\le t\le1$.
+\end{proposition}
+\begin{proof}
+Let $c_i(t)$ denote the coefficients of the final row. At $t=0$, recovery of the two active signs forces $c_2(0)\ne0$ (otherwise a flip of the second coordinate is invisible). Similarly $c_1(1)\ne0$. The continuous function $t\abs{c_1(t)}-(1-t)\abs{c_2(t)}$ has opposite strict signs at the endpoints. At an interior zero choose signs of the first two coordinates with magnitudes $t,1-t$ so their contributions cancel; this is also possible if both contributions vanish. Flipping both these coordinates leaves the last linear response unchanged, with the third coordinate fixed to $1$. The two signals differ and are not global negatives. Their coordinate squares agree, and their last readings agree.
+\end{proof}
+The restriction in Proposition~\ref{phasereal:prop:coordinate} matters: it alone says nothing about protocols that adapt before the coordinate squares have been read.
+
+\begin{theorem}[Coordinate-square prefix with arbitrary continuous continuation]\label{phasereal:thm:coordinateBU}
+Let $n\ge2$ and $0\le k\le n-2$. The map
+\[
+ z\longmapsto (z_1^2,\ldots,z_n^2,G(z)),\qquad G:\R^n\to\R^k\ \text{continuous},
+\]
+cannot distinguish all sign classes. The continuation need not be even, quadratic, or rank one. The bound is sharp: $n-1$ additional fixed squared-linear readings suffice.
+\end{theorem}
+\begin{proof}
+Take $u=e_n$ and $v$ on the unit sphere $S^{n-2}$ in the first $n-1$ coordinates. The signals $u+v$ and $u-v$ have identical coordinate squares and are distinct modulo sign. The continuous map $v\mapsto G(u+v)-G(u-v)$ is odd, so the ordinary Borsuk--Ulam theorem (padding the target by zeros if necessary) supplies a zero. For $k=0$ this is immediate. For the upper bound, extend the coordinate rows by $n-1$ generic rows to a full-spark frame: the finitely many required determinants are nonzero polynomials in the new row entries, so a simultaneous nonzero choice exists. The complement property gives recovery.
+\end{proof}
+Proposition~\ref{phasereal:prop:coordinate} retains a weaker, local regularity hypothesis for the single-final-row architecture; its Lean certificate does not cover Theorem~\ref{phasereal:thm:coordinateBU}.
+
+\subsection{A topological obstruction from genuine prefixes}\label{phasereal:sec:topology}
+\subsection{Two independent sign characters}
+Let $G=(\mathbb Z/2)^2$ act on pairs $(u,v)$ by independent sign flips. A pure $U$-character coordinate changes sign under the first flip but not the second; a pure $V$-character coordinate has the opposite parity.
+\begin{lemma}[Published zero theorems]\label{phasereal:lem:zeros}
+Every continuous map on $S^{n-1}\times S^{n-1}$ with $p$ pure $U$ and $q$ pure $V$ coordinates has a zero if $0\le p,q\le n-1$. On the Stiefel manifold $V_{n,2}$ of orthonormal ordered pairs, the same conclusion holds for $p\le n-1$ and $q\le n-2$.
+\end{lemma}
+\begin{proof}
+For the product, pad the two blocks with identically zero coordinates to lengths $n-1,n-1$ and use \cite[Remark~2.7]{phasereal:CCFH}. For $V_{n,2}$, pad to lengths $n-1,n-2$ and use \cite[Theorem~1.1]{phasereal:CCFH} with $k=2$. The two sign actions are precisely those of the cited representations.
+\end{proof}
+For clarity, the product case also follows from a direct characteristic-class calculation. The free action has quotient $\RP^{n-1}\times\RP^{n-1}$. The map is a section of $L_U^{\oplus p}\oplus L_V^{\oplus q}$, with $L_U,L_V$ the pullbacks of the tautological real line bundles. The mod-two cohomology ring of this quotient (not of the product of spheres) is $\F_2[\alpha,\beta]/(\alpha^n,\beta^n)$; its highest nonzero monomial is $\alpha^{n-1}\beta^{n-1}$. The top Stiefel--Whitney class of the bundle is $\alpha^p\beta^q\ne0$ for $0\le p,q\le n-1$. A nowhere-zero section would force that class to vanish. This is the standard bundle argument, not a new topological assertion.
+
+\subsection{The causal reduction}
+\begin{lemma}[Genuine-prefix symmetrization]\label{phasereal:lem:prefix}
+Let $D\subseteq\R^n$ be sign invariant, and let the oriented causal row protocol be continuous on its attainable histories in $D$. Let $X\subseteq\R^n\times\R^n$ be a sign-flip-invariant set with its subspace topology, such that $u+v,u-v\in D$ throughout $X$. No connectedness of $D$ is needed, and zero rows are allowed. Partition the $m$ stages into $U,V$. There is a continuous map on $X$ with $|U|$ pure $U$ and $|V|$ pure $V$ coordinates whose every zero gives $T_m(u+v)=T_m(u-v)$.
+\end{lemma}
+\begin{proof}
+Continuity of $T_j$ follows recursively from \eqref{phasereal:eq:history}, since $T_{j-1}$ is a continuous map into its image with the subspace topology. Similarly $T_j(-x)=T_j(x)$ by induction. Define the averaged true-prefix row
+\begin{equation}\label{phasereal:eq:average}
+ b_j(u,v)=\tfrac12\left[a_j(T_{j-1}(u+v))+a_j(T_{j-1}(u-v))\right].
+\end{equation}
+Both histories in this formula are genuine. Either independent flip of $u$ or $v$ exchanges the histories, possibly after negating their signals, so $b_j$ is invariant under both flips. At a $U$-stage put $g_j=\ip{b_j}{u}$; at a $V$-stage put $g_j=\ip{b_j}{v}$. These are continuous and have the required characters.
+
+At a common zero, assume inductively that the two true prefixes agree up to stage $j-1$. Then their actual next rows are equal and hence equal to $b_j$. The new readings differ by
+\[
+ (b_j\cdot(u+v))^2-(b_j\cdot(u-v))^2
+ =4(b_j\cdot u)(b_j\cdot v)=0.
+\]
+The induction begins with the empty prefix and proves the claim. If neither $u$ nor $v$ vanishes, the inputs are not equal modulo sign.
+\end{proof}
+
+\begin{remark}[Relation to the virtual-history proof]
+An alternative construction extends the continuous rows from the compact attained history sets of the compact signal domain by Tietze extension. At a $U$-stage the virtual history appends $(a_j\cdot v)^2$ and the obstruction is $a_j\cdot u$; at a $V$-stage interchange $u,v$. The virtual histories are even in each variable, so the same separate-character zero theorem applies. At the zero the virtual and actual histories agree by induction. This route needs the extension because intermediate virtual histories need not be attainable. Lemma~\ref{phasereal:lem:prefix} eliminates that step and is the proof used here.
+\end{remark}
+The symmetrization in \eqref{phasereal:eq:average} is central. It never evaluates the controller on a history not attainable in $D$. In particular, no global extension, continuity of a decoder, or regularity of a choice of representatives of signal sign classes is needed.
+
+\begin{theorem}[Unknown norm: sharp threshold and separated collision]\label{phasereal:thm:annulus}
+For $n\ge2$ and $0\le r<R$, every continuous oriented causal protocol on $D_{r,R}$ using at most $2n-2$ squared-linear readings has equal-transcript signals at distance $R-r$ in the sign quotient. Exactly $2n-1$ readings are necessary and sufficient for universal recovery on $D_{r,R}$ and on $\R^n$.
+\end{theorem}
+\begin{proof}
+Set $\rho_+=(R+r)/2$ and $\rho_-=(R-r)/2$. Take $u\in \rho_+S^{n-1}$ and $v\in \rho_-S^{n-1}$. Both $u+v,u-v$ belong to $D_{r,R}$ by the triangle and reverse triangle inequalities. Split the stages into two groups of at most $n-1$ each. Apply Lemma~\ref{phasereal:lem:prefix} on the product of these two spheres and then Lemma~\ref{phasereal:lem:zeros} after rescaling to unit spheres. The resulting common transcript has
+\[
+ \dpm(u+v,u-v)=2\min\{\norm u,\norm v\}=R-r>0.
+\]
+The fixed full-spark upper bound follows from Theorem~\ref{phasereal:thm:algebra}. Restricting a protocol on $\R^n$ to any such annulus preserves its history-relative continuity, giving the full-space lower bound.
+\end{proof}
+
+\begin{theorem}[Known norm: sharp threshold]\label{phasereal:thm:sphere}
+On $S_R$ for $R>0$, every continuous oriented causal protocol using at most $2n-3$ readings has an equal-transcript orthogonal pair of radius $R$. Exactly $2n-2$ readings are necessary and sufficient.
+\end{theorem}
+\begin{proof}
+Take $(e,f)\in V_{n,2}$ and $u=Re/\sqrt2$, $v=Rf/\sqrt2$. Then $u\pm v$ both have norm $R$ and are orthogonal. Allocate at most $n-1$ stages to $U$ and $n-2$ to $V$, and apply Lemmas~\ref{phasereal:lem:prefix} and \ref{phasereal:lem:zeros} on $V_{n,2}$. This gives a collision with $\dpm(u+v,u-v)=\sqrt2 R$.
+
+For sufficiency, take a full-spark $(2n-1)\times n$ real matrix $A$ and form $B=A(A^\top A)^{-1/2}$. This is a full-spark Parseval frame, $B^\top B=I$. After omitting one row, the omitted squared reading is $R^2$ minus the sum of the retained readings. Recover using all $2n-1$ readings. Every row has norm at most one.
+\end{proof}
+For $n=1$ no observation is needed on a known positive sphere. A known zero norm similarly gives a single sign class in every dimension. The omitted-reading construction is related to earlier norm-assisted phase retrieval (see \cite{phasereal:Bahmanpour}); our focus is the matching causal lower bound.
+
+\subsection{Exact noiseless minimax recovery}\label{phasereal:sec:minimax}
+\subsection{An annulus just below the threshold}
+For $0\le r<R$ let $E_m^{\mathrm{cont}}(r,R)$ denote the infimum worst-case sign-quotient error of continuous oriented causal protocols with $m$ readings and arbitrary decoders on $D_{r,R}$. Define $E_m^{\mathrm{fix}}(r,R)$ similarly for fixed rows. The target of the decoder may be all of $\R^n/\{\pm1\}$, or restricted to the domain; the following annular result holds either way.
+\begin{theorem}[Sharp annular minimax and adaptive attainment]\label{phasereal:thm:minimax}
+For $n\ge2$, $0\le r<R$, and $m=2n-2$,
+\begin{equation}\label{phasereal:eq:minimax}
+ E_m^{\mathrm{cont}}(r,R)=E_m^{\mathrm{fix}}(r,R)=\frac{R-r}{2}.
+\end{equation}
+The continuous adaptive infimum is attained by a two-batch protocol. No fixed protocol attains its infimum. These assertions hold also with row norms at most one.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{phasereal:thm:annulus} and the quotient triangle inequality give the common lower bound. We establish the fixed upper infimum, then an attaining adaptive design, and finally fixed nonattainment.
+
+\emph{Fixed frames approaching the infimum.} Write $W=e_n^\perp$. Choose $2n-2$ distinct real parameters $t_i$, and for $\varepsilon>0$ take rows
+\[
+ A_i^\varepsilon=(1,t_i,\ldots,t_i^{n-2},\varepsilon t_i^{n-1}).
+\]
+Each $n$-row submatrix (if present) is invertible. Every $n-1$-row submatrix has kernel spanned by $(-\varepsilon V_I^{-1}w_I,1)$, where $V_I$ is its square Vandermonde matrix in the first $n-1$ columns and $w_I=(t_i^{n-1})_{i\in I}$. Thus every vector in one of these kernel lines satisfies $\norm{P_W z}\le\eta_\varepsilon\norm z$, with $\eta_\varepsilon=\varepsilon\max_I\norm{V_I^{-1}w_I}\to0$. If $x,y$ with $x\ne\pm y$ have equal readings, set $u=(x+y)/2$, $v=(x-y)/2$. Each row annihilates $u$ or $v$. Neither vector can have $n$ vanishing row pairings; hence the rows partition into groups of $n-1$, each annihilating its corresponding vector. Therefore
+\[
+ \norm{P_W x}\le\eta_\varepsilon(\norm u+\norm v)\le\sqrt2 R\eta_\varepsilon.
+\]
+The same estimate applies to every member of any nonsingleton quotient fiber. Decode singleton fibers exactly, and every other fiber to $[((R+r)/2)e_n]$. Choose the representative of $x$ with nonnegative last coordinate. Then $\norm{x-\norm x e_n}^2\le2\norm{P_W x}^2$ (by expanding both sides). The error is at most $(R-r)/2+2R\eta_\varepsilon$. Normalize each row if desired; its kernel and its equal-reading relation are unchanged. Let $\varepsilon\downarrow0$.
+
+\emph{An attaining adaptive design.} Put $d=n-1$, $w_j=3^{j-1}$ for $1\le j\le d$, $K=\sum_{j=1}^d w_j$, and $\lambda=[2R(K+1)]^{-1}$. First read $x_j^2$ for $j\le d$, obtaining $m_j=\abs{x_j}$. In a second batch read with the $d$ rows
+\begin{equation}\label{phasereal:eq:ternary}
+ a_i=e_i+\lambda\sum_{\substack{1\le j\le d\\j\ne i}}\frac{m_i^2w_j}{\max(m_i,m_j)}e_j+\frac{\lambda m_i^2}{4R}e_n,
+ \qquad 1\le i\le d.
+\end{equation}
+At $0/0$ set the coefficient to zero. The quotient $m_i^2/\max(m_i,m_j)$ is bounded by $m_i$, which proves continuity at its only possible singularity. The row depends only on the first batch and is continuous on the attained histories. Its $i$th coordinate is one, so unit normalization is continuous and its known scale can be undone.
+
+If some $m_i>0$, select an index $i$ of smallest positive magnitude \emph{in the decoder}, and orient $x$ so $x_i=m_i$. Writing $L_i=a_i\cdot x$ for the unnormalized response, we have
+\[
+ |L_i-m_i|\le\lambda m_i^2\left(\sum_{j\ne i}w_j\frac{|x_j|}{\max(m_i,m_j)}+\frac{|x_n|}{4R}\right)
+ \le\lambda m_i^2(K+1/4)<m_i/2.
+\]
+The strict inequality follows from $0<m_i\le R$ and the definition of $\lambda$. Thus $L_i>0$ before taking a square root. If the recorded second-batch reading is $q_i=L_i^2$, or has been rescaled back to this value after normalization, the decoder computes $(\sqrt{q_i}-m_i)/(\lambda m_i^2)$. For every nonzero $x_j$, $j\ne i$, minimality gives $\max(m_i,m_j)=m_j$; zero coordinates contribute zero. Substitution into \eqref{phasereal:eq:ternary} gives
+\begin{equation}\label{phasereal:eq:ternarydecode}
+ \sum_{j\ne i,\ j\le d} 3^{j-1}\operatorname{sgn}(x_j)+\frac{x_n}{4R}.
+\end{equation}
+Here $\operatorname{sgn}(0)=0$. The last term is in $[-1/4,1/4]$. Nearest-integer rounding recovers the integer sum, and its unique balanced-ternary digits recover the signs of all the other nonzero first-batch coordinates. Uniqueness follows, for example, by reducing the difference of two digit expansions modulo three and iterating; each difference digit is in $\{-2,-1,0,1,2\}$. If the computed number is $h$ and its nearest integer is $N$, the remaining coordinate is exactly $x_n=4R(h-N)$. Thus every off-axis signal is recovered exactly. The axis is the sole ambiguous quotient fiber, has radii in $[r,R]$, and is decoded to its midpoint radius. This proves attainment with error $(R-r)/2$. The minimum-selection and rounding operations belong to decoding, not row selection.
+
+\emph{No fixed design attains the infimum.} If the rows have a common nonzero kernel vector $e$ of unit norm, pick a unit $w\perp e$. The two orthogonal radius-$R$ signals $R(w+e)/\sqrt2$, $R(w-e)/\sqrt2$ have equal readings, giving error at least $R/\sqrt2>(R-r)/2$. Otherwise the rows span $\R^n$. Split them into two groups of $n-1$. Their kernels contain nonparallel unit vectors $u,v$: failure to choose such a pair would mean both kernels equal the same line, contrary to full span. Set $a=(R+r)/2$, $b=(R-r)/2$. Both $au+bv,au-bv$ have norms strictly between $r$ and $R$ because $\abs{\ip u v}<1$ and $ab>0$. Their readings agree and their quotient distance is $2b=R-r$. Multiplying both by the same factor slightly greater than one keeps both inside the annulus, preserves their equality of readings, and strictly increases their distance. The worst-case error of that fixed design is therefore strictly greater than $(R-r)/2$.
+\end{proof}
+
+This is an attainment separation, not a strict separation of the two infimum values. It remains valid even when the fixed-frame decoder is allowed arbitrary outputs and unlimited computation. The adaptive construction uses exact arithmetic, and its decoding sensitivity may be large for small positive anchors; no uniform noise stability follows from its noiseless optimality. The numerical complement property and worst-case stability analysis in \cite{phasereal:SavingPhase,phasereal:BalanWang} concern fixed sensing ensembles; our comparison instead optimizes reconstruction error below the universal injectivity threshold.
+
+\subsection{One fewer measurement on a known sphere}
+\begin{theorem}[Sharp sphere minimax]\label{phasereal:thm:sphererisk}
+On $S_R$, $n\ge2$, with $2n-3$ readings the minimum worst-case error over continuous oriented causal protocols is $R/\sqrt2$ if decoder outputs are unrestricted, and $R\sqrt{2-\sqrt2}$ if outputs must belong to $S_R/\{\pm1\}$. Fixed rows attain both values.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{phasereal:thm:sphere} supplies a common transcript for orthogonal signals of norm $R$. The triangle inequality gives the first lower bound. For a common radius-$R$ output $z$, Bessel's inequality implies at least one of its two absolute inner products with these signals is at most $R^2/\sqrt2$. The corresponding quotient error is at least $R\sqrt{2-\sqrt2}$.
+
+For attainment, read a fixed full-spark frame with $2(n-1)-1$ rows on $W=e_n^\perp$, embedded in $\R^n$. This recovers $w=P_Wx$ up to sign. The known norm determines $t=\sqrt{R^2-\norm w^2}$. The quotient fiber has at most two classes represented by $w+te_n$ and $w-te_n$. Choose representatives with nonnegative inner product, so their angle is at most $\pi/2$. Decode to their midpoint, or to its radial normalization to $S_R$. The first has error at most $R/\sqrt2$; the second has error at most $R\sqrt{2-\sqrt2}$ by the half-angle formula. Singleton fibers can be decoded exactly.
+\end{proof}
+
+\subsection{Extensions of the causal obstruction}
+\subsection{Even readouts of odd sensors}
+\begin{theorem}[Two-bin obstruction]\label{phasereal:thm:block}
+Suppose stage $j$ uses a jointly continuous map $A_j(h,x)\in\R^{k_j}$, odd in $x$ for each attainable history $h$, and reads $\phi_j(h,A_j(h,x))$, where $\phi_j$ is continuous and even in its second argument. Histories and readouts are finite-dimensional real vectors. If the stages can be divided into two groups such that the sums of the $k_j$ in each group are at most $n-1$, the protocol cannot universally recover on $D_{r,R}$ for $r<R$. There is an equal-transcript pair at quotient distance $R-r$.
+\end{theorem}
+\begin{proof}
+Choose $u,v$ on the comparison spheres from Theorem~\ref{phasereal:thm:annulus}, and write $x_\pm=u\pm v$, $h_\pm=T_{j-1}(x_\pm)$. The transcripts are continuous and even by induction. At a $U$-stage take the $k_j$ coordinates of
+\[
+ A_j(h_+,x_+)+A_j(h_-,x_-),
+\]
+and at a $V$-stage take those of $A_j(h_+,x_+)-A_j(h_-,x_-)$. Under the flip of $u$, the candidates exchange and both change sign; under the flip of $v$, they exchange without changing sign. Oddness of $A_j$ therefore gives respectively the pure $U$ and pure $V$ characters. The two bin capacities permit Lemma~\ref{phasereal:lem:zeros}. At a simultaneous zero, induct on the prefixes: if $h_+=h_-=h$, the two sensor outputs at a $U$-stage are negatives, and at a $V$-stage they are equal. Evenness of $\phi_j(h,\cdot)$ then gives equal readings. The two signals have quotient distance $R-r$ by the choice of radii.
+\end{proof}
+This includes linear blocks $A_j(h,x)=B_j(h)x$, amplitude measurements, even saturating responses and squared norms of odd sensor outputs. The obstruction concerns the sum of sensor dimensions in each bin, not merely the number of scalar outputs. No matching upper bound for an arbitrary even detector is asserted. The corresponding Stiefel result follows with bin capacities $n-1,n-2$.
+
+\subsection{Multiway ambiguity on a sphere}
+The same reasoning can use more than two independent signs. Let $2\le k\le n$ and $m$ satisfy
+\begin{equation}\label{phasereal:eq:multiway}
+ \sum_{j=1}^k\max\{0,m-(n-j)\}\le m.
+\end{equation}
+Then any length-$m$ continuous oriented protocol on $S_R$ has a transcript containing the $2^{k-1}$ distinct sign classes
+\[
+ x_s=\frac R{\sqrt k}\sum_{j=1}^k s_j u_j,\quad s_j\in\{-1,1\},\quad (u_1,\ldots,u_k)\in V_{n,k}.
+\]
+Indeed, assign each stage one surviving component, assigning component $j$ at least $\max(0,m-(n-j))$ stages. Average the actual next row over all $2^k$ prefixes of these candidate signals. Every independent sign flip permutes the candidates, so the row average is invariant. Impose annihilation of all components except the assigned survivor at each stage. Component $j$ has at most $n-j$ constraints in its pure character. Pad the blocks and apply \cite[Theorem~1.1]{phasereal:CCFH}. At a zero, all prefixes start equal. If they agree through stage $\ell-1$, then all actual stage-$\ell$ rows equal their average $b_\ell$. If the survivor at that stage is $j_\ell$, the imposed constraints give $b_\ell\cdot u_j=0$ for every $j\ne j_\ell$. Hence each candidate has next squared reading $(R^2/k)(b_\ell\cdot u_{j_\ell})^2$, independently of its sign vector. This establishes the next common prefix and completes the induction. All candidates have norm $R$ and are distinct modulo common sign except for the sign-paired duplicates.
+
+For any decoder output $z$, there exists a sign vector with $\abs{\sum_j s_j\ip{u_j}{z}}\le\max_j\abs{\ip{u_j}{z}}\le\norm z$: greedily choose each next sign opposite to the running sum. Thus its error squared is at least $R^2+\norm z^2-2R\norm z/\sqrt k$. Minimizing over the output norm gives $R\sqrt{1-1/k}$, or $R\sqrt{2-2/\sqrt k}$ for sphere-valued estimates. These lower bounds are not claimed sharp for $k>2$.
+
+\subsection{Oriented rows versus physical detectors}\label{phasereal:sec:projector}
+A nonzero rank-one quadratic detector can be represented by $Q=aa^\top$. For unit $a$, $Q$ is a rank-one orthogonal projector and is unchanged under $a\mapsto-a$. Thus continuity of a projector $Q(h)$ does not in general imply continuity of a choice of oriented representative. This distinction is essential to the scope of the main theorem.
+
+\begin{proposition}[Global lift and full-rank prefixes]\label{phasereal:prop:lift}
+If every normalized rank-one projector selector is continuous on the entire nonnegative history orthant, then the sharp recovery threshold on $\R^n$ is $2n-1$. More generally, if the first $j\le n$ chronological oriented rows are linearly independent at every attainable prefix, their attained history space on $\R^n$ is the entire nonnegative orthant of dimension $j$.
+\end{proposition}
+\begin{proof}
+A continuous map from the contractible orthant to $\RP^{n-1}$ lifts through the double cover $S^{n-1}\to\RP^{n-1}$ to a continuous unit row. This follows from the covering-space homotopy lifting property. Apply Theorem~\ref{phasereal:thm:annulus} to the lifted rows; fixed projectors realize the upper bound. For the prefix claim, argue inductively. If every nonnegative length-$(j-1)$ history is attainable, the chronological rows evaluated along any specified length-$j$ nonnegative target $y$ exist and have full row rank. Solve $a_i(y_{<i})\cdot x=\sqrt{y_i}$ for $i\le j$. That $x$ follows the specified history by causal induction. The one-stage base follows in the same way from a nonzero row.
+\end{proof}
+
+\begin{theorem}[Full-rank causal prefix conjugacy]\label{phasereal:thm:conjugacy}
+On $\R^n$, suppose the first $n$ oriented row selectors are continuous and the chronological rows at every attained prefix are linearly independent. The signed causal reading map
+\[
+ \Phi(x)_j=a_j(T_{j-1}(x))\cdot x,\qquad 1\le j\le n,
+\]
+is an odd homeomorphism of $\R^n$; the squared transcript is its coordinatewise square. Consequently no $k\le n-2$ further continuous scalar outputs, of any form, can complete universal sign recovery.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{phasereal:prop:lift} gives $H_j=[0,\infty)^j$ for $j\le n$. For $z\in\R^n$, let $A(z)$ have row $j$ equal to $a_j(z_1^2,\ldots,z_{j-1}^2)$. It is continuous, even in $z$, and invertible everywhere. Define $\Psi(z)=A(z)^{-1}z$, a continuous odd map. At $x=\Psi(z)$ the first signed reading is $z_1$. Inductively the earlier squared readings are $z_i^2$, so the actual next row is row $j$ of $A(z)$ and the signed reading is $z_j$. Thus $\Phi\Psi=\mathrm{id}$. Conversely, with $z=\Phi(x)$ the actual rows form $A(z)$ and $A(z)x=z$, so $\Psi\Phi=\mathrm{id}$. Compose any continuous continuation with $\Psi$ and apply Theorem~\ref{phasereal:thm:coordinateBU}; odd bijectivity preserves distinct sign classes.
+\end{proof}
+
+\begin{corollary}[Necessary prefix degeneration]\label{phasereal:cor:rankloss}
+Any normalized rank-one projector protocol on $\R^n$ whose selectors are continuous on attainable histories and that recovers every sign class with fewer than $2n-1$ readings must both contain a nonliftable selector and fail chronological independence somewhere within its first $n$ readings.
+\end{corollary}
+\begin{proof}
+If all selectors lifted, Theorem~\ref{phasereal:thm:annulus} would forbid recovery. If the first $n$ measurement lines were everywhere independent, their histories would be full orthants: for each target prefix choose representatives of the corresponding independent lines and solve the linear system with signed outputs $\sqrt{y_i}$, then check the actual history inductively. Each of these first $n$ projectors therefore has a continuous unit lift on its attained orthant. Apply Theorem~\ref{phasereal:thm:conjugacy} to this lifted prefix. All remaining physical outputs are continuous functions of $x$, regardless of whether their selectors lift, giving the contradiction. Protocols of fewer than $n$ readings already fail by Theorem~\ref{phasereal:thm:algebra}.
+\end{proof}
+
+\begin{proposition}[Contractibility of two-reading histories]\label{phasereal:prop:contractible}
+Let $Q_1$ be any fixed positive semidefinite real matrix, and let $f:[0,\infty)\times\R^n\to\R$ be continuous and even in its signal argument. The attained history space of
+\[
+ x\longmapsto (t,f(t,x)),\qquad t=x^\top Q_1x,
+\]
+is contractible. In particular the first three selectors of every continuous normalized rank-one projector protocol on $\R^n$ admit continuous unit-row lifts, without an independence assumption.
+\end{proposition}
+\begin{proof}
+For $Q_1\ne0$ choose $z$ with $z^\top Q_1z=1$ and set $q(t)=f(t,\sqrt t\,z)$. For $t>0$ the first level set is homeomorphic to $S^{\ell-1}\times\R^{n-\ell}$, where $\ell=\operatorname{rank}Q_1$. If $\ell\ge2$ it is connected; if $\ell=1$ its two components are exchanged by negation and have equal images under $f(t,\cdot)$. At $t=0$ the level set is a linear kernel. Hence every vertical fiber of the history space is an interval containing $q(t)$. The homotopy
+\[
+ (t,y)\longmapsto(t,(1-\lambda)y+\lambda q(t)),\quad 0\le\lambda\le1,
+\]
+stays within the attained space and strongly retracts it to the graph of $q$, a copy of the half-line. If $Q_1=0$, the history is an interval in the vertical line, since $f(0,\R^n)$ is connected. For normalized rank-one first and second detectors this applies with $f(t,x)=x^\top Q_2(t)x$. The domains of the first three selectors are a point, a half-line and the contractible two-reading history, respectively. Contract each domain to a point and use the covering homotopy property of $S^{n-1}\to\RP^{n-1}$ to lift the projector field; no closedness or local path-connectedness of the attained space is assumed.
+\end{proof}
+
+\begin{proposition}[Sharp onset of nonliftability]\label{phasereal:prop:holonomy}
+For every $n\ge2$ there is a normalized rank-one detector protocol whose fourth selector is continuous on its attained histories but has no continuous oriented row lift. Stage four is the earliest possible such defect. Under an everywhere-independent first $n$-row prefix the earliest possible stage instead is $n+2$, and this bound is also attained.
+\end{proposition}
+\begin{proof}
+It suffices to construct the first three readings in $\R^2$. Write $h=(x_1^2,x_2^2)$, and put
+\[
+ g(h)=(h_1-2)^2+(h_2-2)^2-1,\qquad a_3(h)=\frac{(1,g(h))}{\sqrt{1+g(h)^2}}.
+\]
+The attained third-history space is the union of two closed connected graph sheets $G_\pm$ over $[0,\infty)^2$, with third coordinates
+\[
+ F_\pm(h)=\frac{(\sqrt{h_1}\pm g(h)\sqrt{h_2})^2}{1+g(h)^2}.
+\]
+Every history lies on a sheet and every sheet point is attained. Their overlap consists exactly of the axes and the circle $g=0$, because $F_+(h)-F_-(h)=4g(h)\sqrt{h_1h_2}/(1+g(h)^2)$. On that circle, $|h_i-2|\le1$ for $i=1,2$, so both $h_i\ge1$. Put $\tau(h)=\min(1,h_1,h_2)$, $v(t)=(\cos(\pi t),\sin(\pi t))$, and $P(t)=v(t)v(t)^\top$. On $G_+$ choose $P(0)$ and on $G_-$ choose $P(\tau(h))$. At the axes $\tau=0$ and on the circle $\tau=1$, so the two definitions agree. Closed pasting gives a continuous projector selector on the whole attained space.
+
+A continuous unit lift on $G_+$ must be constant $e_1$ or $-e_1$, so fix its overall sign to be $e_1$. On the connected sheet $G_-$ any lift has the form $\epsilon v(\tau(h))$ with a constant $\epsilon\in\{-1,1\}$. At an axis overlap compatibility forces $\epsilon=1$, and at the circle overlap it forces $\epsilon=-1$, a contradiction. Padding all three sensing rows and the fourth projector by zeros in the remaining coordinates realizes the same three-reading history and fourth-stage obstruction in every dimension. Proposition~\ref{phasereal:prop:contractible} proves earliest-stage optimality. For the full-rank-prefix version, first read all $n$ coordinate squares and use the same row supported on the first two coordinates for reading $n+1$. The attained space is the product of the preceding two-sheet space with $[0,\infty)^{n-2}$. Pull back the projector and embed its matrix in the first two coordinates. A lift on the product would restrict to a lift on the slice with all extra coordinates zero, which is impossible.
+\end{proof}
+For prefixes of full chronological rank, Proposition~\ref{phasereal:prop:lift} gives a continuous lift through stage $n+1$, proving the second earliest-stage bound. Neither construction claims universal recovery below the oriented threshold. The next subsection uses the first three lifts even when later selectors are nonliftable.
+
+\begin{remark}[Sharp distance from oriented implementations]\label{phasereal:prop:gap}
+Let $H$ be a nonempty topological space and $P:H\to\RP^{n-1}$ a continuous normalized rank-one projector field with no continuous unit lift. Then
+\[
+ \inf_{a\in C(H,\R^n)}\sup_{h\in H}\norm{P(h)-a(h)a(h)^\top}_{\mathrm{op}}=1.
+\]
+The equality still holds if $a$ is required to have unit norm. For a continuous nonzero rank-one field $Q=\lambda P$ with $\lambda(h)>0$, every continuous row field has some history with operator error at least $\lambda(h)$.
+\end{remark}
+\begin{proof}
+If $Q(h)a(h)$ were nonzero for all histories, its continuous normalization would be a unit lift of $P$. Therefore there is a history with $Qa=0$. A unit range vector $v$ of $Q$ is perpendicular to $a$, so $(Q-aa^\top)v=\lambda v$. This proves the lower bound. For normalized $P$ a zero row attains one; any constant unit row gives a difference of two orthogonal projection matrices with operator norm at most one, since both lie between zero and the identity in Loewner order, and hence attains one as well.
+\end{proof}
+This is a quantitative obstruction to representing a detector field, not directly a lower bound on the error for signals consistent with any particular history. A maximizing test vector for the operator norm need not be an attainable signal at that history.
+
+
+\subsection{Mixed characters and a sharp projector threshold}
+A squared-linear stage with a continuous oriented row admits either pure character in Lemma~\ref{phasereal:lem:prefix}; any continuous even scalar output admits a mixed character. Combining these choices avoids requiring a lift at every stage.
+
+\begin{theorem}[Hybrid pure and mixed obstruction]\label{phasereal:thm:mixed}
+Let $n\ge2$ and $0\le r<R$. Consider a continuous, globally even length-$m$ transcript on $D_{r,R}$, with $m=2n-2$. Suppose that at least $\ell$ of its stages are squared-linear readings with continuous oriented row selectors on their attainable histories. The other stages may be arbitrary continuous even scalar functions of the signal, including continuous causal symmetric quadratic detectors. If nonnegative integers $p,q$ satisfy $p,q\le n-1$, $p+q\le\ell$, and
+\begin{equation}\label{phasereal:eq:mixedparity}
+ \binom{2n-2-p-q}{n-1-p}\equiv1\pmod 2,
+\end{equation}
+then there are distinct sign classes with equal transcripts at quotient distance $R-r$. In particular no such protocol recovers universally. The same lower bound holds on $\R^n$ by restriction. 
+\end{theorem}
+\begin{proof}
+Take $u\in ((R+r)/2)S^{n-1}$ and $v\in ((R-r)/2)S^{n-1}$, so $x_\pm=u\pm v$ belong to the domain. Assign $p$ of the oriented stages to pure $U$ and $q$ others to pure $V$, using the actual-prefix average $b_j$ of \eqref{phasereal:eq:average}. At every remaining stage use the mixed coordinate
+\[
+ g_j(u,v)=T_j(x_+)_{j}-T_j(x_-)_{j}.
+\]
+The full transcript is continuous and even, so either independent sign flip exchanges the two outputs and negates $g_j$. For a symmetric quadratic detector one may alternatively use $u^\top \overline Q_j v$, where $\overline Q_j$ averages its matrices at the two genuine prefixes. This has the same mixed character; at equal prefixes its zero makes the difference of readings $4u^\top Q_jv$ vanish. The direct output difference also permits nonquadratic even outputs.
+
+The resulting equivariant map defines a section over $\RP^{n-1}\times\RP^{n-1}$ of the sum of $p$ copies of $L_U$, $q$ copies of $L_V$, and $h=2n-2-p-q$ copies of $L_U\otimes L_V$. By the first Stiefel--Whitney class of the tensor product and Whitney's product formula, its top class is
+\[
+ \alpha^p\beta^q(\alpha+\beta)^h
+ =\binom{h}{n-1-p}\alpha^{n-1}\beta^{n-1}
+\]
+in $\F_2[\alpha,\beta]/(\alpha^n,\beta^n)$. Condition \eqref{phasereal:eq:mixedparity} makes this nonzero. Thus the section has a zero. At that zero, induct on the stage. A pure coordinate gives equality of the next readings once the prefixes agree, as in Lemma~\ref{phasereal:lem:prefix}; a mixed output difference gives equality directly. All actual transcripts therefore agree. The quotient distance is $2\min(\norm u,\norm v)=R-r$.
+\end{proof}
+
+\begin{corollary}[Exact normalized-projector counts in an infinite family]\label{phasereal:cor:projectormixed}
+For $n=2^k+1$ or $n=2^k+2$, $k\ge0$, the exact universal recovery threshold on $\R^n$ for continuous normalized rank-one projector selectors on attainable histories is $2n-1$. In particular the six-versus-seven problem in $\R^4$ has answer seven. In dimensions $n=2^k+1$ the same exact threshold holds for continuous rank-at-most-one PSD detectors, allowing zero gain. More generally, for $n=2^k+1$ the obstruction applies after just one fixed squared-linear reading, even if every other output is an arbitrary continuous even scalar function; for $n=2^k+2$ it applies after the first three normalized rank-one stages (or all available stages if fewer than three). 
+\end{corollary}
+\begin{proof}
+It suffices to exclude length $2n-2$; any shorter protocol can be padded by constant fixed normalized rank-one detectors. Proposition~\ref{phasereal:prop:contractible} lifts the first three normalized rank-one selectors, or all available selectors when fewer than three, on their full-space attainable histories. In the notation $a=n-1$, the binomial in \eqref{phasereal:eq:mixedparity} is odd exactly when the binary expansions of $a-p$ and $a-q$ have no common $1$ bit. Indeed the factorization $(1+z)^h=\prod_{j:h_j=1}(1+z^{2^j})$ over $\F_2$ gives this no-carry condition.
+
+For $a=2^k$ choose $(p,q)=(1,0)$, so $a-1$ and $a$ have disjoint bits. For $a=2^k+1$ with $k\ge1$, choose $(p,q)=(2,1)$, giving $2^k-1$ and $2^k$; the case $k=0$ already has $a=2$. The required number of oriented stages is at most three. In dimension four one may also choose $(p,q,h)=(3,0,3)$, for which the class is $\alpha^3(\alpha+\beta)^3=\alpha^3\beta^3\ne0$. Apply Theorem~\ref{phasereal:thm:mixed} on a positive-width annulus after restriction of the full-space protocol. A fixed full-spark normalized frame supplies the upper bound in the projector model. In the broader even-continuation class the same fixed construction is admissible. For $n=2^k+1$ the single pure stage required by $(p,q)=(1,0)$ can be the fixed first detector of any rank-at-most-one PSD protocol: every such matrix factors as $aa^\top$, including the zero matrix. Every later actual output is continuous and even by causal composition, and hence can be assigned the mixed character. This proves the zero-gain and one-oriented-stage assertions, without assuming subsequent lifts.
+\end{proof}
+
+\begin{remark}[Exact coverage of the three-lift certificate]\label{phasereal:rem:mixedcoverage}
+The listed dimensions are exactly those for which \eqref{phasereal:eq:mixedparity} can hold at $m=2n-2$ with $p+q\le3$. To see necessity, write $a=2^k+c$ with $0\le c<2^k$. At least one of $a-p,a-q$ must lose its highest bit, so at least one of $p,q$ is at least $c+1$. Thus $c\le2$. If $c=2$, the only possible choices up to swapping are $p=3,q=0$, for which $(2^k-1)$ and $(2^k+2)$ share bit $1$ (necessarily $k\ge2$). Hence $c=0$ or $1$, as in the corollary. With at most one pure stage the exact coverage is $n=2^k+1$: the all-mixed central binomial coefficient is even for $a\ge1$, and the one-pure condition is $(a-1)\mathbin{\&}a=0$ in binary notation, equivalent to $a$ being a power of two. Through $n=32$ the three-lift covered dimensions are $2,3,4,5,6,9,10,17,18$. Outside this family, failure of the certificate is not evidence of a recovering protocol. In particular the unrestricted projector threshold for $n=7,8$ is not decided here. The earlier necessary rank-degeneration and nonliftability conditions still apply in uncovered dimensions.
+\end{remark}
+The zero criterion itself also follows directly from \cite[Remarks~2.7--2.9]{phasereal:CCFH}: remove the pure summands using their recurrence (2), then apply their mixed-character binomial recurrence (3). The all-mixed assignment at $n=4,m=6$ gives the even coefficient $\binom63=20$ and vanishing top class, consistent with the general even quadratic embedding of Section~3.3. The improvement comes from the available pure coordinates, not from a new topological zero theorem.
+
+\paragraph{Arbitrary even outputs.} The all-mixed class also gives a lower bound at smaller budgets without any rank-one stages. If $L$ is the least power of two with $L\ge n$, then $(\alpha+\beta)^m\ne0$ in the truncated ring for $m<L$: the power $L-1$ has all binomial coefficients odd and contains the surviving monomial $\alpha^{L/2-1}\beta^{L/2}$, and nonvanishing descends to lower powers. Thus every continuous even map from $\R^n$ to $\R^m$ with $m<L$ identifies distinct sign classes, by applying the mixed output-difference argument on comparison spheres. This is a sufficient obstruction, not an exact embedding threshold.
+
+\begin{proposition}[Earliest orientation defect with zero gain]\label{phasereal:prop:zerogain}
+For continuous PSD detector selectors of rank at most one on the full-space attainable histories, the first two selectors always admit continuous row factorizations $Q=aa^\top$. For every $n\ge2$, a third selector can fail to admit such a factorization.
+\end{proposition}
+\begin{proof}
+The first matrix is constant. The first history is either a point or the half-line. For the second selector, the set where its trace is positive is a relatively open union of intervals (or a point). On each component its normalized projector has a continuous unit lift by the double cover. Multiply each lift by the square root of the trace, and set the row equal to zero on the remaining histories. The resulting row is continuous at every zero of the trace, since its norm tends to zero there, independently of the chosen signs.
+
+For sharpness read the first two coordinate squares in $\R^2$, with history $h\in[0,\infty)^2$. Set $z=(h_1-2,h_2-2)$, $\rho=\norm z$, and use
+\[
+ Q_3(h)=\frac{1}{2(1+\rho)}
+ \begin{pmatrix}\rho+z_1&z_2\\z_2&\rho-z_1\end{pmatrix}.
+\]
+Its eigenvalues are $0$ and $\rho/(1+\rho)$, so it is continuous, positive semidefinite and has rank at most one, vanishing at $(2,2)$. On the circle $z=(\cos\theta,\sin\theta)$ its range is the line of $(\cos(\theta/2),\sin(\theta/2))$. Any continuous factorization restricted to that circle would give a continuous unit lift by normalization. Such a lift must keep a constant sign relative to the displayed vector along $0\le\theta\le2\pi$, which reverses sign at the identified endpoints. This is impossible. Padding the detector by zeros preserves the example in every higher dimension.
+\end{proof}
+This is an onset result, not a construction attaining a smaller recovery count. The one-pure-stage obstruction above holds even when this earlier orientation defect is allowed.
+
+\subsection{Bounded intensity noise: a sharp-order law in fixed dimension}\label{phasereal:sec:noise}
+Here we change the model explicitly. We begin on the ball $D_{0,R}$ and then treat positive-width annuli and known-radius spheres. Each row has norm at most one and is defined on all possible noisy prefixes. We require continuity only on the attainable histories of the same policy when the noise is identically zero; no continuity away from those histories is needed. The observed stage output is $z_j=(a_j(z_{<j})\cdot x)^2+e_j$ with adversarial $|e_j|\le\sigma$. The decoder is arbitrary. Let $E_m(n,R;\sigma)$ be the infimum worst-case quotient error, allowing the policy to depend on the known noise budget. The corresponding noiseless lower bounds apply by restriction. The positive error floor and the noise-dependent choice of frames distinguish this question from fixed-frame inverse stability \cite{phasereal:SavingPhase,phasereal:BalanWang}. Lattimore and Hao \cite{phasereal:BanditPhase} study adaptive squared-linear sensing with stochastic bandit rewards and regret objectives; here the criterion is worst-case sign-quotient reconstruction under bounded adversarial errors at a fixed reading budget. We first prove a general geometric amplification of any large exact collision.
+\begin{lemma}[Collision inflation]\label{phasereal:lem:inflate}
+Let $n\ge2$ and $R>0$. Suppose a causal protocol with row norms at most one has an exact collision $x,y\in D_{0,R}$ with $\dpm(x,y)\ge R$. For $0<\sigma\le R^2/64$ it has a noisy collision at distance at least $R\sqrt{1+\sigma/(2R^2)}$. Continuity is not needed for this implication.
+\end{lemma}
+\begin{proof}
+Scale to $R=1$, $s=\sigma/R^2$. Exchange signals and choose signs so that $a=\norm x\ge b=\norm y$, $c=\ip x y\ge0$. Then $2c\le a^2+b^2-1\le b^2$. If $b^2\le1-s$ and $b>0$, replace $y$ by $y'=b'y/b$ with $b'=\sqrt{b^2+s}$. The squared quotient distance increases by
+\[
+ s-2c(b'/b-1)\ge s-b(b'-b)=b'(b'-b)\ge s/2.
+\]
+The other squared distance satisfies $\norm{x+y'}^2=\norm{x+y}^2+s+2c(b'/b-1)\ge\norm{x+y}^2+s$, and $\ip{x}{y'}\ge0$, so the quotient minimum has the claimed increase. For every row $q$ with $\norm q\le1$, the squared reading changes by at most $(s/b^2)(q\cdot y)^2\le s$. When $b=0$, we have $a=1$. Choose $y'$ orthogonal to $x$ with squared norm $\norm{y'}^2=s$ (that is, $\norm{y'}=\sqrt{s}$). Both signals remain in the unit ball, and $\dpm(x,y')^2=1+s$. Every row with $\norm q\le1$ satisfies $(q\cdot y')^2\le s$, so the same noise budget suffices.
+
+If $b^2>1-s$, we may suppose the original squared distance is less than $1+s/2$. Then $c>1/2-5s/4\ge123/256$, and the angle $\theta$ between $x,y$ satisfies $0<\cos\theta\le1/2$, $\sin\theta\ge\sqrt3/2$. Rotate $y$ away from $x$ through $\phi=s/2$ in their span, preserving its norm. Since $\cos\theta\ge c>123/256$ and $\phi\le1/128$, $\cos(\theta+\phi)>0$ (use $\cos\phi\ge1-\phi^2/2$ and $\sin\phi\le\phi$). The squared quotient distance increases by at least
+\[
+ 2ab\sin\theta\sin\phi\ge 2(1-s)(\sqrt3/2)(3\phi/4)\ge (315/512)s>s/2.
+\]
+Here $\sin\phi\ge3\phi/4$ on the stated interval and $\sqrt3\ge5/3$. Since $\norm{y'-y}\le\phi$, every unit-bounded row's intensity changes by at most $2\phi=s$.
+
+Let $h$ be the original common noiseless transcript. Use zero noise on $x$ and errors $h_j-(a_j(h_{<j})\cdot y')^2$ on $y'$. Induction forces the observed transcripts to coincide with $h$; the per-row bounds make these errors admissible. Rescaling completes the proof.
+\end{proof}
+
+\begin{theorem}[Noisy lower bound and two-dimensional sharp exponent]\label{phasereal:thm:noise}
+For every $n\ge2$ and $0<\sigma\le R^2/64$,
+\begin{equation}\label{phasereal:eq:noiselower}
+ E_{2n-2}(n,R;\sigma)\ge\frac R2\sqrt{1+\frac{\sigma}{2R^2}}\ge\frac R2+\frac{\sigma}{12R}.
+\end{equation}
+For $n=2$ and $0<\sigma\le R^2/1024$, a fixed two-row design attains error at most $R/2+18\sigma/R$. Thus the excess above $R/2$ is $\Theta(\sigma/R)$ in dimension two, with the same order for fixed and continuous adaptive protocols.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{phasereal:thm:annulus} supplies a noiseless collision of distance $R$; apply Lemma~\ref{phasereal:lem:inflate} and the quotient triangle inequality. The second inequality uses $\sqrt{1+t}\ge1+t/3$ for $0\le t\le3$.
+
+For the upper bound scale to $R=1$, let $s=\sigma/R^2\le1/1024$, $\beta=2\sqrt s$, $\delta=4\sqrt s$, and choose fixed rows $(1,0)$ and $(1,\beta)/\sqrt{1+\beta^2}$. For any observed transcript let $F$ be its feasible fiber in the disk with representatives $x_1\ge0$. If some $x\in F$ has $x_1\le\delta$, then all $y\in F$ satisfy $y_1^2\le18s$. Return $[(0,1/2)]$. The quotient error is bounded by $\sqrt{y_1^2+(|y_2|-1/2)^2}\le\sqrt{1/4+18s}\le1/2+18s$.
+
+Otherwise all first coordinates in the fiber exceed $\delta$. Choose representatives with $x_1,y_1>\delta$ (the same global-sign convention for every signal). The first measurement gives $|x_1^2-y_1^2|\le2s$; dividing by $x_1+y_1>2\delta$ yields $|x_1-y_1|\le s/\delta\le1/128$. Put $A=x_1+\beta x_2$ and $B=y_1+\beta y_2$. Because $|x_2|,|y_2|\le1$ and $\beta=\delta/2$, each exceeds $\delta/2$, so $A+B\ge\delta$, and $|A^2-B^2|\le2s(1+\beta^2)\le17s/8$. Consequently $|A-B|\le17s/(8\delta)$, and
+\[
+ \beta|x_2-y_2|\le |A-B|+|x_1-y_1|\le\frac{25s}{8\delta},\qquad |x_2-y_2|\le\frac{25}{64}.
+\]
+Return any feasible representative. Its error on that fiber is at most $51/128<1/2$. Rescale to obtain the bound.
+\end{proof}
+\subsection{Polynomial interpolation and the all-dimensional upper bound}
+\begin{theorem}[Sharp fixed-dimension noise exponent]\label{phasereal:thm:allnoise}
+For each fixed $n\ge2$ there is an explicit finite constant $C_n$ such that, for $0<\sigma\le R^2/64$,
+\[
+ \frac{\sigma}{12R}\le E_{2n-2}(n,R;\sigma)-\frac R2\le C_n\frac{\sigma}{R}.
+\]
+The upper bound is realized by a decoder with normalized fixed rows chosen using the known noise budget. Thus the same $\Theta_n(\sigma/R)$ excess-error order holds for both fixed and continuous adaptive protocols. In dimension two Theorem~\ref{phasereal:thm:noise} gives the better explicit constant $18$ for $\sigma\le R^2/1024$.
+\end{theorem}
+\begin{proof}
+The lower bound is \eqref{phasereal:eq:noiselower}. For the upper bound scale to $R=1$ and put $s=\sigma/R^2$, $\epsilon=\sqrt{s}$, $d=n-1$, $m=2d$. Choose nodes $t_i=i/m$, $0\le i<m$, and unit rows $a_i=v_i/\norm{v_i}$ where
+\[
+ v_i=(1,t_i,\ldots,t_i^{d-1},\epsilon t_i^d).
+\]
+For $x=(u_0,\ldots,u_{d-1},\xi)$ set $P_x(z)=\sum_{k=0}^{d-1}u_k z^k+\epsilon \xi z^d$. Its coefficient Euclidean norm equals $\norm{x}_\epsilon=(\norm{u}^2+\epsilon^2\xi^2)^{1/2}$; the intensity at node $i$ is $P_x(t_i)^2/N_i^2$, where $N_i^2=\norm{v_i}^2\le n$.
+
+Let $x,y$ belong to the same feasible noisy fiber in the unit ball, and set $p=(x+y)/2$, $q=(x-y)/2$. Since their exact intensities differ by at most $2s$, the factorization of the difference of squares gives
+\[
+ |P_p(t_i)P_q(t_i)|\le ns/2.
+\]
+Write $H=P_pP_q$, and let $h_m$ be its coefficient of degree $m$ (possibly zero). Then $|h_m|=|\epsilon^2p_dq_d|\le s$, since $\norm p,\norm q\le1$ (indices here are zero-based). With $W(z)=\prod_{i=0}^{m-1}(z-t_i)$, the polynomial $J=H-h_mW$ has degree at most $m-1$ and agrees with $H$ at every node. Let $V_{ik}=t_i^k$ ($0\le i,k<m$) and $S_m=\sum_{i,k}|(V^{-1})_{ki}|$. Interpolation gives $\norm{J}_{\mathrm{coeff},1}\le(n/2)S_m s$. Since $\norm W_{\mathrm{coeff},1}\le2^m$,
+\[
+ \norm H_{\mathrm{coeff},2}\le A_n s,\qquad A_n=(n/2)S_m+2^m.
+\]
+Here and below the subscript $\mathrm{coeff}$ denotes a norm on polynomial coefficients.
+
+For polynomials $P,Q$ of degrees at most $d$, one has the classical product inequality
+\[
+ \norm{PQ}_{\mathrm{coeff},2}\ge 4^{-d}\norm P_{\mathrm{coeff},2}\norm Q_{\mathrm{coeff},2}.
+\]
+Indeed for a nonzero polynomial $F$ of degree $e$, Mahler measure $\mathcal M(F)$ is the leading coefficient magnitude times the product of $\max(1,|\zeta|)$ over its roots $\zeta$. The elementary symmetric-function estimate gives $\norm F_{\mathrm{coeff},2}\le\norm F_{\mathrm{coeff},1}\le2^e\mathcal M(F)$. Jensen's formula and Parseval give $\mathcal M(F)\le\norm F_{\mathrm{coeff},2}$; multiplicativity of $\mathcal M$ gives the displayed inequality. Zero factors are immediate, and degree drops only strengthen the estimate. Consequently
+\begin{equation}\label{phasereal:eq:anisotropic}
+ \norm p_\epsilon\norm q_\epsilon\le M_n s,\qquad M_n=4^d A_n.
+\end{equation}
+
+Define $K_n=16\max(1,M_n)$ and $C_n=K_n^2$. If the feasible fiber contains a point $x$ with $\norm{x_W}>K_n\epsilon$, where $x_W$ is its projection onto the first $d$ coordinates, return $[x]$. For every feasible $y$, change its sign if necessary so $\norm p_\epsilon\ge\norm q_\epsilon$. This preserves feasibility. Since $x=p+q$, we have $\norm p_\epsilon\ge\norm x_\epsilon/2>K_n\epsilon/2$. By \eqref{phasereal:eq:anisotropic}, $\norm q_\epsilon<2M_n\epsilon/K_n$, and $\norm q\le\norm q_\epsilon/\epsilon$. Thus $\dpm(x,y)\le2\norm q<4M_n/K_n\le1/4$.
+
+Otherwise all points in the fiber satisfy $\norm{x_W}\le K_n\epsilon$. Return $[e_n/2]$. The squared quotient error for every feasible $x$ is at most
+\[
+ \norm{x_W}^2+(|x_n|-1/2)^2\le K_n^2s+1/4.
+\]
+Taking square roots gives at most $1/2+K_n^2s$. These branches exhaust the nonempty feasible fibers, and rescaling proves the theorem.
+\end{proof}
+The constants are explicit but not optimized: for $n=5$ the nodes above give $K_5=5949106176$. The sharp statement concerns the exponent at each fixed dimension, not dimension-uniform constants. The frames depend on the declared noise level and become nearly coplanar as $\sigma\downarrow0$; no assertion is made for a single uniformly stable frame or an efficient decoder.
+
+\subsection{Positive inner radius and known-radius spheres}
+For a fixed domain $D$, denote the noisy minimax error under the same row and continuity assumptions by $E_m(D;\sigma)$. A superscript $S$ restricts decoder outputs to $S_R$ when the input is on that sphere. In all estimates below, the upper bounds use fixed normalized rows and arbitrary decoders, and the lower bounds apply to the entire continuous causal class.
+
+\begin{theorem}[Annular noise law]\label{phasereal:thm:annnoise}
+Fix $n\ge2$ and $0<r<R$. As $\sigma/R^2\downarrow0$ at fixed $r/R$,
+\[
+ E_{2n-2}(D_{r,R};\sigma)-\frac{R-r}{2}
+ =\Theta_{n,r/R}(\sigma/R).
+\]
+The same order holds for fixed designs, permitted to depend on the noise budget.
+\end{theorem}
+\begin{proof}
+For the upper bound use the polynomial frame of Theorem~\ref{phasereal:thm:allnoise} in scaled coordinates $R=1$, and let $w=1-r/R>0$. The anisotropic product estimate \eqref{phasereal:eq:anisotropic} is unchanged upon restricting the feasible fiber to the annulus. In its two-branch decoder replace $K_n$ by any $K\ge\max(1,8M_n/w)$. In the away-axis branch the error is at most $4M_n/K\le w/2$. In the near-axis branch let $b=\norm{x_W}\le K\sqrt{s}$ with $s=\sigma/R^2$. For sufficiently small $s$, $b\le r/R=:\lambda$. Then the axial magnitude belongs to $[\sqrt{\lambda^2-b^2},1]$, and $\lambda-\sqrt{\lambda^2-b^2}\le b^2/\lambda$. Returning $[(1+\lambda)e_n/2]$ has squared error at most
+\[
+ b^2+\left(w/2+b^2/\lambda\right)^2=w^2/4+O_{n,\lambda}(s).
+\]
+Since $w>0$ is fixed, taking square roots and restoring scale gives the upper estimate.
+
+For the lower bound use a variation of the genuine-prefix collision proof. Put $w=R-r$, $S=(R^2+r^2)/2$, $P_0=(R^2-r^2)/4$, $\eta=\sigma/R^2$. For unit directions $u,v$, put $t=|u\cdot v|$, $P=\min(S/2,P_0/t)$, interpreting $P=S/2$ at $t=0$. Choose the unique ordered positive radii $a\ge b>0$ with $a^2+b^2=S$, $ab=P$. These radii are continuous in $t$ and invariant under both sign flips. The candidates $x=au+bv$ and $y=au-bv$ lie in the annulus because their squared norms are $S\pm2ab(u\cdot v)$ and $Pt\le P_0$. Apply the pure-character genuine-prefix proof to these candidates, annihilating one of the unit directions at each stage. Its symmetry and induction are unchanged by the invariant radii. The product-sphere zero supplies an exact collision, of quotient distance $2b$.
+
+If $1-t\ge\eta/8$, then $P-P_0\ge P_0\eta/8$ for sufficiently small $\eta$: in the uncapped case this follows from $1/t-1\ge1-t$, and in the capped case from $S/2-P_0=r^2/2>0$. On $[0,\sqrt{S/2}]$ the increasing function $f(b)=b\sqrt{S-b^2}$ has derivative at most $R$. Since $f(w/2)=P_0$, we get $2b\ge w+P_0\eta/(4R)$. This exact collision already gives a noisy minimax lower excess of order $\sigma/R$ at fixed $r/R$.
+
+Otherwise change a sign of a direction and exchange candidates if needed so $u\cdot v=t\ge0$. For small $\eta$ the cap is inactive, and $\norm x=R$, $\norm y=r$. The angle $\theta$ between $x$ and $y$ tends to zero as $t\to1$ at fixed radius ratio, since $x\cdot y=a^2-b^2\to Rr$. At every original common row $l$ one direction is annihilated. Hence $|l\cdot y|\le R\norm{u-v}<\sqrt\sigma/2$. Rotate $y$ away from $x$ through $\phi=\sqrt\sigma/(4r)$ at its fixed radius $r$; if the pair is parallel choose any plane containing it. The displacement is at most $\sqrt\sigma/4$. At each original common row the intensity changes by at most
+\[
+ 2(\sqrt\sigma/2)(\sqrt\sigma/4)+(\sqrt\sigma/4)^2=5\sigma/16.
+\]
+Thus the original noiseless transcript is replayable for the rotated signal with admissible compensating errors. For sufficiently small $\eta$ one has $\theta+\phi<\pi/2$ and $\cos\theta\ge1/2$. The squared quotient distance increases by at least $2Rr\cos\theta(1-\cos\phi)=\Omega_{r/R}(\sigma)$, using $1-\cos\phi\ge\phi^2/4$ for small $\phi$. Both distances are bounded by $2R$, and the original distance is at least $w$, so the new distance is at least $w+\Omega_{r/R}(\sigma/R)$. The quotient triangle inequality gives the required lower excess. All sufficient small-noise thresholds and constants may depend on the fixed radius ratio.
+\end{proof}
+
+\begin{theorem}[Spherical noise laws]\label{phasereal:thm:spherenoise}
+For each fixed $n\ge2$, at $m=2n-3$ and as $\sigma/R^2\downarrow0$,
+\[
+ \begin{aligned}
+ E_m(S_R;\sigma)-R/\sqrt2&=\Theta_n(\sigma/R),\\
+ E_m^S(S_R;\sigma)-R\sqrt{2-\sqrt2}&=\Theta_n(\sigma/R).
+ \end{aligned}
+\]
+Both upper orders are attained using fixed rows, which in this case may be independent of $\sigma$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{phasereal:thm:sphere} gives an orthogonal radius-$R$ collision pair for the noiseless policy. Every point of the sphere within ambient distance $\sigma/(2R)$ of either collision point can follow their original common transcript, since each normalized row changes intensity by at most $2R$ times that displacement; the compensating errors replay the common prefixes. Let the decoder's output on this transcript be $z\ne0$ and put $v=z/\norm z$. By Bessel's inequality at least one collision point has absolute cosine with $v$ at most $1/\sqrt2$. Orient it to have nonnegative cosine and rotate it away from $v$ by $\phi=\sigma/(2R^2)$, stopping at the equator if necessary. This stays within the indicated cap. For small $\phi$ its new absolute cosine is at most $c_\phi=(\cos\phi-\sin\phi)/\sqrt2$. Consequently its squared error is at least
+\[
+ R^2+\norm z^2-2R\norm z\,c_\phi.
+\]
+Minimizing over $\norm z$ gives $R^2(1-c_\phi^2)$, or $2R^2(1-c_\phi)$ for sphere-valued output. A zero output has error $R$ in the unrestricted class. The two square-root bounds exceed their noiseless values by positive multiples of $R\phi$ for sufficiently small $\phi$ (their derivatives at $0$ are strictly positive). This proves both lower orders.
+
+For the upper bounds let $W=e_n^\perp$ and choose a normalized full-spark frame with $2n-3$ rows in $W$, which phase retrieves that $(n-1)$-dimensional space. For feasible $x,y$ set $u=P_Wx$, $v=P_Wy$. The linear map $L(H)=(a_i^\top H a_i)_i$ on symmetric matrices on $W$ has positive minimum Euclidean norm on the compact set of Frobenius-unit matrices with at most one positive and at most one negative eigenvalue. Indeed every such matrix has the form $uu^\top-vv^\top$ by spectral decomposition, and a kernel element of this form must vanish by sign injectivity. Hence, for points in a common noisy fiber,
+\[
+ \norm{uu^\top-vv^\top}_F\le C_n\sigma,\qquad
+ |\norm u^2-\norm v^2|\le \sqrt{n-1}\,C_n\sigma.
+\]
+If $\norm v\ge R/\sqrt2$, then for sufficiently small noise $\norm u\ge\norm v/2$. Choose signs so the cosine $c$ between $u,v$ is nonnegative, and set $a=\norm u$, $b=\norm v$. The identity
+\[
+ \norm{uu^\top-vv^\top}_F^2=(a^2-b^2)^2+2a^2b^2(1-c^2)
+\]
+and $\norm{u-v}^2=(a-b)^2+2ab(1-c)$ give $\dpm(u,v)=O_n(\sigma/R)$. If instead $|y_n|\ge R/\sqrt2$, then the known radius and the squared-norm bound give $\big||x_n|-|y_n|\big|=O_n(\sigma/R)$ by division by $|x_n|+|y_n|$.
+
+Take any feasible reference $y$. Output whichever of $P_Wy$ and $|y_n|e_n$ has larger norm, so the retained component has norm at least $R/\sqrt2$. The discarded component of each feasible $x$ has squared norm at most $R^2/2+O_n(\sigma)$; the retained component agrees with the reference up to sign to $O_n(\sigma/R)$. Orthogonality bounds the squared quotient error by $R^2/2+O_n(\sigma)$. For sphere-valued outputs normalize the selected nonzero component to radius $R$. Its absolute cosine with any feasible $x$ is at least $1/\sqrt2-O_n(\sigma/R^2)$: in the horizontal case use the quotient estimate against $P_Wy$, and in the vertical case the axial magnitude estimate. The squared error is then at most $(2-\sqrt2)R^2+O_n(\sigma)$. Taking square roots proves the upper orders.
+\end{proof}
+
+\subsection{High-noise erasure}
+\begin{remark}[Universal noise floor and exact saturation]\label{phasereal:rem:erasure}
+For any finite budget $m$ and any normalized causal protocol (even without continuity), the ball error satisfies
+\[
+ E_m(n,R;\sigma)\ge\min(R,\sqrt{2\sigma}),\qquad n\ge2.
+\]
+In particular $E_m(n,R;\sigma)=R$ if $\sigma\ge R^2/2$. To prove this, set $\rho=\min(R,\sqrt{2\sigma})$ and force the common observed transcript $(\sigma,\ldots,\sigma)$ for every $\norm x\le\rho$ by choosing $e_j=\sigma-(a_j(h_{<j})\cdot x)^2$ on that prefix. The intensity lies in $[0,2\sigma]$, so every error is admissible and induction gives the same transcript. For its decoder output $[z]$, choose $x\perp z$ with $\norm x=\rho$. Then $\dpm(x,z)=\sqrt{\rho^2+\norm z^2}\ge\rho$. The zero decoder gives error at most $R$, proving saturation. This does not assert that $R^2/2$ is the first saturation point for each budget.
+\end{remark}
+
+
+\endgroup

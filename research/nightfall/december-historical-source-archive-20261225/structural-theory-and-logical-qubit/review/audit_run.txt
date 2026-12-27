@@ -1,0 +1,17 @@
+PASS local 18 (5, [5, 11], 3, 7, 6, True) characters 16384
+PASS local 22 (5, [9, 15], 3, 8, 9, True) characters 16384
+PASS alternating rows [38, 5, 51, 16, 12, 5, 0] flip counts [24, 24, 24, 24, 24, 24, 32]
+PASS parity polynomial = 1, blocks 1 symmetric entries 28
+PASS parity polynomial = 1, blocks 2 symmetric entries 91
+PASS parity polynomial = 1, blocks 3 symmetric entries 190
+PASS cubic classes 11811 signatures 10969 exclusion of <=2
+PASS indexed six-sets 194432 homogeneous survivors 6 half totals [8, 8, 8, 8, 8, 8]
+PASS actual trace 35 sites, k 11 eligible 49 best (a+b sqrt(2))/4096 (960, 1088) ties 36
+PASS actual trace 35 sites, k 12 eligible 1302 max = 1/sqrt(2), ties 700 radicands [2, 4, 8, 16, 20, 32]
+PASS classical spanning and complement support, region 17399809678 k 13
+PASS actual trace 44 sites, k 18 eligible 49 best (a+b sqrt(2))/4096 (960, 1088) ties 36
+PASS actual trace 44 sites, k 19 eligible 1386 max = 1/sqrt(2), ties 770 radicands [2, 4, 8]
+PASS classical spanning and complement support, region 243164832375 k 20
+PASS sharpness support, counts [8, 8, 8, 8] minimum distance 8, pair separates, smaller distance control
+PASS Bloch inverse samples 771
+PASS referee calculations

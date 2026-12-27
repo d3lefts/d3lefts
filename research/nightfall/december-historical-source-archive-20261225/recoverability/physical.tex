@@ -1,0 +1,135 @@
+\section{Visibility and decoding on binary supports}\label{quantum}
+Let $c:V=\F^r\hookrightarrow\F^n$ be linear, $C=c(V)$, and $|\zeta(x)|=1$. Choose a nonzero coordinate functional $h$ of $c$. Measuring its physical site reads the bit $t=h(x)$. Write
+\[
+ \ket{u_t}=2^{-(r-1)/2}\!\!\sum_{h(x)=t}\zeta(x)\ket{c(x)},\quad
+ W\ket t=\ket{u_t},\qquad \ket{\psi_\zeta}=W\ket{+}.
+\]
+The states $u_0,u_1$ have disjoint supports. Their relative phase carries information that the label alone cannot reveal.
+
+\lead{Determination}
+$K=K(\zeta)$ is the least $k$ for which the marginals of $\psi_\zeta$ on all sets of at most $k$ sites determine its density matrix among \emph{all} density matrices. The data are exact. This is uniqueness among all states (UDA) applied to local data \cite{LPW,Chen}. Shi et al.~\cite{Shi} compare determination with entanglement detection length. Since $\psi_\zeta$ itself is independent of the choice of label $h$, so is $K$. The decoding task can change with $h$.
+
+\lead{Recovery}
+$Q=Q_h(\zeta)$ is the least size of a \emph{single} set $S$ for which some quantum channel $\mathcal D$ satisfies
+\[
+ \mathcal D\big(\tr_{\bar S}W\rho W^\dagger\big)=\rho
+ \quad\text{for every qubit state }\rho.
+\]
+The decoder knows the encoding. Only decoding promises an input in the logical span.
+
+\psection{How much of the qubit survives?}\label{visibility}
+For a set $S$ of retained sites put
+\begin{equation}
+ M_S=\tr_{\bar S}\op{u_0}{u_1},\qquad
+ \vis(S)=\|M_S\|_1,\qquad
+ \vis_k=\max_{|S|\le k}\vis(S).
+ \label{vis}
+\end{equation}
+We call $\vis_k$ the visibility at order $k$. With the unsquared fidelity convention, $\vis(S)$ is the fidelity between the two states on $\bar S$ obtained from $u_0,u_1$ \cite[Lemma 3.21 and Theorem 3.22]{Watrous}. Indeed it is the maximum of $|\bra{u_1}(U_S\otimes I)\ket{u_0}|$ over unitaries on $S$, by trace norm duality. Thus $0\le\vis(S)\le1$ and enlarging $S$ cannot decrease visibility.
+
+The maximally mixed-input formula and polar-controlled decoder below also appear in \cite[Section 5.1]{kanno}. We include the argument and the worst-input conclusion for the present model.
+\begin{prop}[Optimal decoding]\label{decoder}
+For $k\ge1$, the best entanglement fidelity for a maximally mixed logical input, optimized over $|S|\le k$ and all decoders on $S$, is
+\[
+                  F_k=\frac{1+\vis_k}{2}.
+\]
+The same value holds when the input is chosen adversarially after the decoder is fixed. In particular $Q=\min\{k:\vis_k=1\}$.
+\end{prop}
+\begin{proof}
+Use the Stinespring representation of channels \cite{Watrous} to represent a decoder as an isometry followed by a partial trace. We use the overlap with the input purification as entanglement fidelity \cite{Schumacher}. On the maximally entangled input $\ket{\Phi}=(\ket{00}+\ket{11})/\sqrt2$, the overlap after decoding has two diagonal contributions, each at most $1/4$. Its remaining part is
+\[
+          \tfrac12\operatorname{Re}\bra0\mathcal D(M_S)\ket1
+          \ \le\ \tfrac12\|M_S\|_1.
+\]
+The adjoint of a channel is unital and completely positive, hence contracts the operator norm. The maximally mixed input is a legal adversarial choice, so this also bounds the worst-input optimum.
+
+Fix a physical site $a$ carrying $h$. If $a\notin S$, tracing it out kills $M_S$. For $k\ge1$ we may therefore choose a maximizing $S$ containing $a$, even when $\vis_k=0$. Write $\ket{u_t}=\ket t_a\ket{w_t}$. Then $M_S=\op01_a\otimes B$, where $B=\tr_{\bar S}\op{w_0}{w_1}$. Choose a unitary $U$ on $S\setminus\{a\}$ with $\tr(UB)=\|B\|_1$. Apply $U$ conditional on label zero, then keep only $a$. The resulting channel preserves the diagonal and multiplies the off-diagonal entries by $\vis_k$. Equivalently it sends $\rho$ to
+\[
+                  F_k\rho+(1-F_k)Z\rho Z .
+\]
+For an input with marginal $\rho$ its entanglement fidelity is $F_k+(1-F_k)|\tr(\rho Z)|^2$. Its minimum is $F_k$ and the maximally mixed input attains it. At unit visibility the decoder is exact. Conversely an exact decoder has unit entanglement fidelity.
+\end{proof}
+
+For $0<\epsilon<1/2$ write $\qe=\min\{k\ge1:\nu_k\ge1-2\epsilon\}$. This is the least size at which the optimal worst-input entanglement fidelity reaches $1-\epsilon$.
+
+\input{decoder_stability}
+
+\psection{Recovery in channel distance}\label{diamond}
+Write $\mathcal N_S(\rho)=\tr_{\bar S}W\rho W^\dagger$. The adversary may hold a reference of arbitrary size. For a difference of channels we use one half of its diamond norm, the maximum trace distance between their outputs on an input with such a reference.
+
+\begin{cor}[Common optimum]\label{channel}
+For $k\ge1$ we have
+\begin{align*}
+ \max_{|S|\le k,\mathcal D}\min_{\rho} F_e(\rho,\mathcal D\mathcal N_S)
+   &=\max_{|S|\le k,\mathcal D}F_e(I/2,\mathcal D\mathcal N_S)=\frac{1+\nu_k}{2},\\
+ \min_{|S|\le k,\mathcal D}\tfrac12\|\mathcal D\mathcal N_S-\mathrm{id}\|_\diamond
+   &=\frac{1-\nu_k}{2}.
+\end{align*}
+One region and one decoder attain all three optima.
+\end{cor}
+\begin{proof}
+The first line is Proposition~\ref{decoder}. Send half of the Bell state through any candidate channel, keep the reference and test the projector onto the original Bell state. Its acceptance probabilities differ from those for the identity by at least $1-F_k$. For the decoder just constructed the channel differs from the identity by $(1-F_k)(Z(\cdot)Z-\mathrm{id})$. The half diamond distance between two channels is at most one. This proves both bounds with the same decoder.
+\end{proof}
+
+\lead{Which data have been used?}
+For any single set $S$ containing the label, the same proof gives the optimum with $\nu(S)$ in place of $\nu_k$. A region missing the label loses every off-diagonal term, and its populations may also be indistinguishable. The equality above optimizes over sets. It does not give the same formula for each label-free set.
+
+\psection{When does visible coherence determine the state?}\label{internal}
+Write $a_j\in V^*$ for the columns of $c$, so $c(x)_j=a_j(x)$. For $g\in V$ put $I_g=\supp c(g)$ and $U_S=\ran\{a_j:j\in S\}$. A Pauli $X^{c(g)}Z^d$ acts on $\ket{c(x)}$ by shifting $x$ to $x+g$ with sign $(-1)^{\lambda(x)}$, where $\lambda=\sum_jd_ja_j$. Its minimum support cost for prescribed $g,\lambda$ and the cost of seeing all characters are
+\[
+ s(g,\lambda)=\min\{|S|:I_g\subseteq S,\ \lambda\in U_S\},\qquad
+ \eta(g)=\max_{\lambda\in V^*}s(g,\lambda).
+\]
+Every site is counted once. The Pauli expectations through weight $k$ are equivalent to the full record of $k$-site and smaller marginals. A shift outside $C$ has zero expectation on the code span. Raw products $XZ$ may be multiplied by a known phase to make them Hermitian.
+
+Let $H=\ker h$, and let $h_D$ be the least weight bound for a generating set of $C^\perp$, with $h_D=0$ for the zero space. Define
+\begin{equation}
+ k\ge\max\{h_D,\eta(0)\},\qquad
+ H=\ran\{g\in H:\eta(g)\le k\}. \label{ready}
+\end{equation}
+We will say the halves are internally determined at $k$ when \eqref{ready} holds. Put $L=\min\{k:\vis_k>0\}$ and write
+\[
+ R(z)=W\,\frac12\begin{pmatrix}1&z\\\bar z&1\end{pmatrix}W^\dagger,\qquad |z|\le1 .
+\]
+
+\begin{thm}[Disc or point]\label{disc}
+Assume \eqref{ready}. The states compatible with the marginals of $R(1)$ are exactly the disc $\{R(z):|z|\le1\}$ for $k<L$ and the singleton $\{R(1)\}$ for $k\ge L$. If \eqref{ready} holds at $L$, then $K=L\le Q$.
+\end{thm}
+\begin{proof}
+The target has expectation one on a generating set of short dual $Z$ checks. Positivity confines any competitor to their common positive eigenspace, the span of the code basis. For each $g$ with $\eta(g)\le k$, the record contains the full Walsh transform of the entries $\rho_{x,x+g}$. Inversion fixes them at their target values. In particular, $g=0$ fixes each diagonal entry at $2^{-r}$.
+
+Write $\rho_{xy}=r_xr_y^\dagger$ with row vectors $r_x$. On every recovered edge the normalized rows $2^{r/2}\overline{\zeta(x)}r_x$ and $2^{r/2}\overline{\zeta(y)}r_y$ have inner product one, so they agree. By \eqref{ready} the vectors are therefore constant on each half. With the diagonal fixed, only the inner product of two normalized vectors remains free. This gives the necessary form $R(z)$.
+
+For any $S$ containing the label, $M_S$ maps the label-one space to the orthogonal label-zero space. The corresponding block of the marginal of $R(z)$ is $zM_S/2$. Thus a single nonzero $M_S$ fixes $z$. If all vanish, every $R(z)$ works. In particular $R(0)$ and $R(1)$ agree below $L$ even before \eqref{ready} holds, which gives the lower bound on $K$.
+\end{proof}
+\lead{Distinguishability within the disc}
+The same block decomposition gives an exact identity for any $k$ and $|z|,|z'|\le1$,
+\[
+ \max_{|S|\le k}\tfrac12\|\tr_{\bar S}(R(z)-R(z'))\|_1
+       = \tfrac12|z-z'|\vis_k .
+\]
+The two off-diagonal blocks have the same singular values. Without the label both vanish. A small positive visibility amplifies marginal errors in the inverse map. In the full state space the minimax trace-distance error for a compatible disc is $1/2$. Its endpoints $R(1)$ and $R(-1)$ are orthogonal and its centre is at distance $|z|/2$ from $R(z)$.
+
+\psection{Two thresholds read from the columns}\label{thresholds}
+Call $g$ with $h(g)=1$ a cross shift. Define the half sum
+\begin{equation}
+ A(g,\lambda)=|H|^{-1}\sum_{x\in H}(-1)^{\lambda(x)}
+                 \zeta(x)\overline{\zeta(x+g)}.
+ \qquad L=\min_{h(g)=1,\ A(g,\lambda)\ne0}s(g,\lambda).
+ \label{half}
+\end{equation}
+Indeed $A(g,\lambda)$ is $\bra{u_1}X^{c(g)}Z^d\ket{u_0}$. The Pauli operators on $S$ span its matrix algebra, so $M_S\ne0$ exactly when some such matrix element is nonzero there. This proves the formula for $L$.
+
+Two support parameters bound the first and last transitions of \eqref{vis}. Put
+\[
+ d_h=\min_{h(g)=1}|I_g|,\qquad
+ a_h=\min_{h(g)=1}\bigl(|I_g|+r-\dim U_{I_g}\bigr).
+\]
+Here $a_h$ is the smallest size of a region containing a cross shift and spanning $V^*$. Starting with $I_g$, one may add independent columns until the span is full.
+
+\begin{prop}[Spanning cross regions]\label{generic}
+For all phases, $d_h\le L\le Q\le a_h$.
+\end{prop}
+\begin{proof}
+A nonzero cross term requires two opposite-label words agreeing on the discarded sites, so some $I_g$ with $h(g)=1$ is retained. Conversely, if the retained columns also span $V^*$, the substring identifies the message. A diagonal unitary removes the phases. The shift by $c(g)$ then exchanges the two halves, attaining unit visibility by trace duality.
+\end{proof}

@@ -1,0 +1,7 @@
+sites, order, regions, matrix positions, tight sets 35 11 49 50176 [1]
+sites, order, regions, matrix positions, tight sets 35 12 1302 2035712 [50, 50]
+sites, order, regions, matrix positions, tight sets 44 18 49 50176 [1]
+sites, order, regions, matrix positions, tight sets 44 19 1386 2207744 [55, 55]
+interpolation tests, product and plateau endpoints 5149 100 199
+small-x invalid continuation rejected
+eligible group allocations with repeated budgets through eight blocks 980

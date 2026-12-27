@@ -1,0 +1,4 @@
+paired orders, including exterior probes 1080
+priced vectors, node comparisons, false positives if only X=2 625 42500 92
+local phases, retained supports per phase, entries 24 14 10752
+nonuniformity witnesses, accidental exponents 100 100

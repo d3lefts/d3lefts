@@ -1,0 +1,7 @@
+'Unified.predictive' does not depend on any axioms
+'Unified.leastRefinement' does not depend on any axioms
+'Unified.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified.firstActive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified.waveSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified.degenerateSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified.differentiatedGrowth' depends on axioms: [propext, Quot.sound]

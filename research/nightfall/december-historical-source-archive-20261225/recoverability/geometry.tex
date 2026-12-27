@@ -1,0 +1,108 @@
+\section{Algebraic control of local recovery}\label{geometry}
+From now on a phase family has entries rational in $z\in\R^p$, with complex coefficients and denominators nowhere zero on real parameter space. We prescribe real algebraic sets
+\[
+ \varnothing\ne Z_1\subseteq\cdots\subseteq Z_m\subsetneq\R^p,\qquad
+ U_1\supseteq\cdots\supseteq U_m,\quad Z_j\cap U_j=\varnothing .
+\]
+Require $\{v_j=0\}=Z_j$ and $\{v_j=1\}=U_j$, where $v_j=\nu_{b+m-j}$. Write $\asymp_a$ for two-sided comparison by positive constants near $a$. Put
+\[
+ d(z)=\#\{j:z\notin Z_j\},\qquad h(z)=\#\{j:z\in U_j\}.
+\]
+Thus $0\le h\le d\le m$. The required orders are $K=b+m-d$ and $Q=b+m-h$. The failure and perfect-recovery sets of a rational family are algebraic. Failure means all relevant cross entries vanish. Unit visibility requires equal discarded states on at least one region. Both are finite tests after clearing denominators.
+
+\begin{thm}[Simultaneous local optimum]\label{arcs}
+Let $F_j$ be a finite generating tuple of $I(Z_j)$. Every admissible rational family satisfies $v_j=O_a(\|F_j\|_\infty)$ near each $a\in Z_1$. A single flat rational family realizes both chains and satisfies
+\[
+                   v_j\asymp_a\|F_j\|_\infty
+              \qquad (a\in Z_1,\ 1\le j\le m).
+\]
+It suffices to use $2m+1+2\max\{m,\lceil\log_2(p+1)\rceil\}$ sites, or the support of Theorem~\ref{all} with $N$ any power of two at least $\max(m,p+1)$. For the synchronized supports the construction requires compressed tuples of length at most $31$, guaranteed for $p\le31$. On every real analytic arc $\gamma$ based in $Z_1$ the simultaneous least orders equal
+$\min_{f\in I(Z_j)}\ord_0(f\circ\gamma)$, allowing infinity.
+\end{thm}
+\begin{ex}[One signal, three behaviors]
+For the cusp $x^2=y^3$ the polynomial $x^2-y^3$ generates its real vanishing ideal: division in $x$ leaves $A(y)+xB(y)$, and substitution $(s^3,s^2)$ separates even and odd powers. The generic order is two, the order on $(t^3+t^5,t^2)$ is eight, and on $(t^3,t^2)$ it is infinite.
+\end{ex}
+\subsection{A common calculation on three supports}\label{model}
+In addition to $\cU_{m,N}$ and the synchronized lists we use the elementary support
+\begin{equation}\label{elem}
+    \left(t^{[m+1]}, (x_j,y_j,y_j+t)_{j=1}^m\right),
+    \qquad b=2m+1,\qquad n=4m+1 .
+\end{equation}
+The elementary arrangement has one pair per block initially:
+\[
+\underbrace{t,\ldots,t}_{m+1}\quad
+\underbrace{(x_1,y_1,y_1+t)}_{\text{block }1}\quad
+\cdots\quad\underbrace{(x_m,y_m,y_m+t)}_{\text{block }m}.
+\]
+All private bits are independent. More generally give block $j$ a string of $d_j\ge1$ independent $y$ bits, each paired with its translate by $t$. Then $b=m+1+\sum_j d_j$, $n=2m+1+2\sum_j d_j$. Every cross word changes the labels and one bit per pair. Pair relations and label repetitions generate the dual with checks of weight at most three. Each individual private $x$ flip changes one column; each private $y$ flip changes two independent columns (the two members of its pair). In each case these columns extend to a basis of size $1+m+\sum_j d_j=b$. These flips span $\ker h$, proving \eqref{ready} at $b$. Keeping all labels, all second members and all $x$ spans. For product phases let $q_j$ be the best local cross norm on one member of every pair in block $j$, with the label. One extra site, $x_j$, suffices for unit norm with all second members retained. The tensor argument of Theorem~\ref{curve} gives the same product rule.
+
+We use a selector $\lambda$ on label-one words with values $0,\ldots,d_{\rm sel}$ of positive probability. There are uniform independent signs $p_1,\ldots,p_m$, independent of $\lambda$. The flat branch $U$ on zero has a translate $V$ on one by a chosen minimum shift. Our branches are $U,VZ$ with $Z=Z(p,\lambda)$ a phase table, acting entrywise. Write $\chi_j=p_1\cdots p_j$.
+\begin{lem}[Product visibility]\label{prodvis} For a table $\prod_i \omega_i^{(1-p_i)/2}$, $|\omega_i|=1$, the visibility at deficit $r$ is the product of the $r$ largest numbers $|(1+\omega_i)/2|$.
+\end{lem}\begin{lem}[Cancellation]\label{cancelvis} At deficit $r$ a table $\chi_m B(p_1,\ldots,p_{r-1},\lambda)$ has zero cross operator on every allowed region. For $r=1$ on the synchronized lists require $B$ to be independent of $\lambda$.
+\end{lem}\begin{lem}[Readable correlation]\label{readvis} A chosen region at deficit $r$ gives, for every function $D$ of modulus at most one,
+\begin{equation}\label{corr}
+           v_r\ge\left|\E\,Z(p,\lambda)D(p_{r+1},\ldots,p_m,\lambda)\right|.
+\end{equation}
+\end{lem}\begin{proof}[Proof of the three lemmas] On \eqref{elem} and \eqref{usupport} take constant amplitudes for $U,V$, $p_i=(-1)^{x_i}$ and the shift flipping only the labels and second members. Use the string of $y$ bits as selector. Retain the labels, second members and $x_{r+1},\ldots,x_m$. Averaging over unread bits gives Lemma~\ref{prodvis} on the elementary support by the product rule, and Proposition~\ref{conditional} gives it on $\cU_{m,N}$. In every possible cross region of the given size some $x_i$ with $i\ge r$ is unread, giving Lemma~\ref{cancelvis}. Pairing the matrix with the shift weighted by the readable function $D$ gives Lemma~\ref{readvis} by trace duality, up to conjugating the entire scalar.
+
+\par\noindent\textit{Synchronized supports.} On the synchronized lists take $D_m$ for $m\ge2$, $E_m$ for $m\ge1$ and use $U,V,p$ of Section~\ref{sec:allpairs} blockwise. Expand a factor as $(1+\omega_i)/2+(1-\omega_i)p_i/2$. At a minimum the second term disappears, while shift 81 attains the modulus of the first. This proves Lemma~\ref{prodvis}. Use as selector the retained label-one substring on the first block at that chosen minimum, or any partition of its 32 possible values. The label-one half has $64$ words. The linear restriction has $32$ outputs, so each fibre is a translate of a kernel of size two. At the chosen shift the matched $U,V$ contributions have the same positive weight. Replacing $V$ by $T=pV$ multiplies the two contributions by their respective signs. The corresponding $U,T$ entry is zero, forcing the two signs to be opposite in each fibre. Thus the selector is independent of $p$. For Lemma~\ref{cancelvis} some block among $r,\ldots,m$ is at minimum cost. When $r>1$ this block is free of the selector and carries the hidden vector $T$. For $r=1$ the extra hypothesis gives the same conclusion. For Lemma~\ref{readvis} upgrade precisely the suffix blocks and weight the matching shift by $D$. The selector need only be readable on this chosen region.\end{proof}
+
+\subsection{A perturbation that preserves both chains}
+Choose real polynomials $f_{j1},\ldots,f_{j,d_{\rm sel}}$ vanishing on $Z_j$, padding with zeros. Choose nonnegative polynomials $H_j,G_j$ with zero sets exactly $Z_j,U_j$ using sums of squares. For the empty set take one. Define
+\begin{align}
+ \omega_j&=\frac{H_j+iG_j}{H_j-iG_j},&
+ \delta_j&=\frac{G_j^2}{H_j^2+G_j^2},&
+ \Delta&=\prod_j\delta_j,\label{safety}\\
+ w_{j\lambda}&=\frac{\Delta f_{j\lambda}}{8m(1+f_{j\lambda}^2)}\quad(\lambda>0),&
+ w_{j0}&=0,& C(w)&=\frac{1+iw}{1-iw}.\nonumber
+\end{align}
+Use the table
+\begin{equation}\label{phase}
+ \boxed{\displaystyle Z(p,\lambda)=\prod_{j=1}^m \omega_j^{(1-p_j)/2}
+                     \prod_{j=1}^m C(\chi_j w_{j\lambda}).}
+\end{equation}
+The selector value zero tests the unperturbed factors. Disjointness of the paired sets keeps all denominators nonzero.
+
+\begin{lem}\label{preserve}
+The table \eqref{phase} realizes the prescribed zero and unit sets everywhere on each support whenever there are enough selector values.
+\end{lem}
+\begin{proof}
+If $d<r$, every index $j>d$ has $\omega_j=-1$ and $w_{j\lambda}=0$. The table has the form of Lemma~\ref{cancelvis} with constant residual when $d=0$. For $1\le r\le d$, first use deficit $d$. Restrict \eqref{corr} to $\lambda=0$ and remove the suffix factors by a conjugate weight. The result has modulus $\Pr(\lambda=0)\prod_{j\le d}|(1+\omega_j)/2|>0$. Monotonicity gives positivity at $r$.
+
+Unperturbed local factors have modulus $\sqrt{1-\delta_j}$. On $U_1$ all perturbations vanish and exactly $h$ local factors equal one. Off $U_1$ we have $\Delta>0$. Each intermediate unperturbed visibility is at most $\sqrt{1-\Delta}\le1-\Delta/2$. Since $|C(w)-1|\le2|w|$ and $|w_{j\lambda}|\le\Delta/(16m)$, telescoping bounds the uniform change of phase by $\Delta/8$. This bounds the change of each cross norm by trace-norm contraction and the rank-one norm formula. Every intermediate visibility stays strictly below one.
+\end{proof}
+
+\subsection{A bound uniform in the direction of approach}
+Put $M_r=\max_{j\ge r,\ell\ge1}|f_{j\ell}|$ and $B_r=\max_{j\ge r}H_j$. At every $a\in Z_1$ there are constants $c,C>0$ such that locally
+\begin{equation}\label{sandwich}
+                    cM_r-CB_r\le v_r\le C(M_r+B_r).
+\end{equation}
+Indeed $G_i(a)>0$, $\Delta(a)=1$ and $|\omega_i+1|=O(H_i)$ near $a$. Replace $\omega_i$ by $-1$ for $i\ge r$ and drop all perturbations with those indices. The new table has zero cross operator by Lemma~\ref{cancelvis}. The uniform error is $O(B_r+M_r)$, proving the upper bound.
+
+For the lower estimate replace the same $\omega_i$ but retain all perturbations, at cost $O(B_r)$. The modified table has the form
+\[
+       \chi_m\, A(p_1,\ldots,p_{r-1},\lambda)\prod_{i\ge r} C(\chi_i w_{i\lambda}),
+\]
+with $A$ tending uniformly to one. For $j\ge r,\ell\ge1$ use $D=\one_{\lambda=\ell}\chi_m\chi_j$ in \eqref{corr}. The suffix sign is readable. Triangular inversion makes $\chi_1,\ldots,\chi_m$ independent even conditional on $\lambda$. Writing $\theta_{i\ell}=2\arctan w_{i\ell}$, the resulting absolute correlation is
+\[
+ \Pr(\lambda=\ell)\,|\E(A\mid\lambda=\ell)|\,
+ |\sin\theta_{j\ell}|\prod_{\substack{i\ge r\\i\ne j}}\cos\theta_{i\ell}.
+\]
+The expectation and cosines are bounded away from zero locally. The sine is comparable to $|f_{j\ell}|$. Maximize and restore the error. Keeping the earlier factors inside $A$ prevents a possibly larger error from the levels $i<r$.
+
+\begin{lem}[Reduction to the parameter dimension]\label{compress}
+For a polynomial tuple $F$ in $p$ real variables there are at most $p$ real linear combinations $f$ of its entries such that $\|f\|_\infty\asymp\|F\|_\infty$ whenever $\|F\|_\infty$ is sufficiently small.
+\end{lem}
+\begin{proof}
+If there are $q>p$ entries they satisfy a nonzero polynomial relation $P(F)=0$. Indeed monomials through degree $d$ in the entries number on the order of $d^q$ while their expansions lie in a space of dimension $O(d^p)$. Let $P_h$ be the lowest nonzero homogeneous part. Every limiting direction of nonzero $F(z)$ as $F(z)\to0$ lies in $\{P_h=0\}$ on the unit sphere, by dividing the relation by $\|F(z)\|_2^h$. Choose $v$ with $P_h(v)\ne0$ and project linearly to $q-1$ coordinates with kernel $\R v$. Failure of the lower bound arbitrarily close to zero would yield a limiting unit direction in that kernel by compactness. The upper bound is immediate. Repeat on the projected tuple and use equivalence of finite-dimensional norms.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{arcs}]
+Real and imaginary parts of each cross entry at deficit $j$ have numerators in $I(Z_j)$. Express them as polynomial combinations of $F_j$. Coefficients and reciprocal denominators are locally bounded. The finite number of entries and regions and norm comparison give the universal upper bound.
+
+Take the $f_{j\ell}$ from Lemma~\ref{compress} and use $H_j=\sum_{f\in F_j} f^2$ with the original generators. Then $B_r=O(M_r^2)$ locally and $M_r\to0$ at each common failure point. Absorb the quadratic error in \eqref{sandwich}. Since $I(Z_i)\subseteq I(Z_r)$ for $i\ge r$, the generator argument gives $M_r\asymp_a\|F_r\|_\infty$. Lemma~\ref{preserve} supplies both exact chains. The simplex index gives $N$ choices. On the elementary support use $\max(m,\lceil\log_2(p+1)\rceil)$ independent $y$ bits in total, at least one per block. Combine unused indices with zero. On the synchronized lists the same proof works for $p\le31$, or whenever the needed tuples have length at most $31$.
+
+On a real analytic arc $\gamma$, the order of $v_j$ is the exponent $e$ for which $v_j(\gamma(t))=\Theta(|t|^e)$, with order infinity for a zero germ. This order exists because $v_j$ is comparable to the largest modulus of finitely many analytic entries, which has their minimum order. Polynomial combinations cannot have lower order. This proves simultaneous attainment.
+\end{proof}
+
+Fix $a\in Z_1$. For a generic direction $w$, outside a proper algebraic subset depending on the family, define $e_j$ by $v_j(a+tw)=\Theta(|t|^{e_j})$. The next classification works with just two selector values even if $p$ is large.

@@ -1,0 +1,21 @@
+\psection{More than two logical sectors}\label{sectors}
+Suppose a single physical register stores a logical label $a=1,\ldots,d$. Write $W\ket a=\ket{u_a}=\ket a\ket{w_a}$ with normalized $w_a$. One register counts as one site. For a target $WGW^\dagger$ and $k\ge1$, assume the data force the diagonal label blocks of every compatible state to be $p_a\op{u_a}{u_a}$, where $p_a=G_{aa}$. We give a sufficient condition below.
+
+Draw an edge $ab$ when $a\ne b$ and $M_{ab,S}=\tr_{\bar S}\op{u_a}{u_b}\ne0$ for some $|S|\le k$. Label-free sets make no edges. The following statement separates completion of a matrix from correction of a channel.
+
+\begin{thm}[Observation graph]\label{graph}
+The compatible states are precisely $W G' W^\dagger$, where $G'\succeq0$ has diagonal $p$ and agrees with $G$ on each edge. For a pure target, uniqueness holds exactly when the graph induced on the positive populations is connected. A set $S$ containing the label recovers the entire logical qudit exactly if and only if $\|M_{ab,S}\|_1=1$ for every pair in that \emph{same} set.
+\end{thm}
+\begin{proof}
+A positive matrix kills a vector of zero quadratic form. Applying this in each diagonal block leaves support in the span of the $u_a$. The label isolates the $ab$ block $G'_{ab} M_{ab,S}$, so each edge fixes one entry and all other off-diagonal entries disappear from the data.
+
+Write $G=cc^\dagger$. On the positive populations divide row $a$ of a Gram factor by $c_a$. The resulting unit vectors coincide along each edge by equality in Cauchy--Schwarz. Connectivity forces rank one with the prescribed phases. If there are two or more components, deleting cross-component entries is a different positive completion. This is the noiseless connectivity argument of phase synchronization \cite{singer}, with positivity excluding higher-rank competitors.
+
+For the last assertion unit trace norm is equivalent to identical complementary diagonal states by purification fidelity. All complementary cross terms vanish. Exact correction follows from the erasure criterion \cite{KL}. Explicitly, align each purification to the first by a unitary on the retained sites other than the label, controlled by that label, then discard the aligned system. Necessity follows by restricting any exact decoder to each pair.
+\end{proof}
+
+\lead{A sufficient internal test}
+Over a prime field use a linear code with label $h$ and flat phased vectors on its fibres. Require short dual checks, sufficient character coverage for zero shift and a generating set of $\ker h$ with all characters visible as in \eqref{ready}. Use the characters $\exp(2\pi i\lambda(x)/d)$ for $d$ prime. Fourier inversion fixes the diagonals and within-fibre edge entries. For $p_a>0$ their moduli equal $p_a/|\ker h|$, saturating the Gram bound along generators. Each diagonal block is forced. For zero populations positivity suffices. The same conclusion holds for nonprime labels whenever the stated diagonal-block hypothesis is verified directly.
+
+\lead{Three sectors}
+Let a three-level label select the binary words $00,01,11$ on two other sites. For a pure target with all populations positive, the two label--bit marginals force the three diagonal blocks, since each conditional bit is pure. The observation graph at order two is a path. No one-site record sees an edge, so $K=2$. Every omitted bit distinguishes some pair, hence $Q=3$.

@@ -1,0 +1,35 @@
+\section{What a finite reading time changes}\label{sec:window}
+Sharp-time symbols refer to the data on an ideal spatial slice. An experimental average has a duration. The distinction can be computed on a single observable without choosing a theory of measurement for interacting gravity. Quadratic fields and the role of time averaging are discussed in \cite{FFtime}. Here we use the same vacuum control as in Appendix~\ref{sec:check} and calculate the cost of shortening its time window.
+
+\begin{proposition}[A finite-duration observable with a singular limit]\label{prop:window}
+Consider a free real scalar of mass $m>0$ on the flat torus of side $2\pi$ in three spatial dimensions. Let $\hbar>0$ and choose a real even nonnegative $g\in C_c^\infty(\R)$ of integral one. Put $g_\epsilon(t)=g(t/\epsilon)/\epsilon$ and $\widehat g(s)=\int g(t)e^{ist}\dd t$. For every $\epsilon>0$ the observable
+\[
+ U_\epsilon=\tfrac12\int g_\epsilon(t)\int_{\mathbb T^3}:\!\phi(t,x)^2\!:\,\dd^3x\,\dd t
+\]
+is symmetric on a common invariant smooth finite-particle domain with the linear smearings and the free energy. The vacuum $\Omega_0$ gives a positive state on this algebra. Its variance satisfies
+\begin{equation}\label{eq:window}
+ \lim_{\epsilon\downarrow0}\epsilon\,\|U_\epsilon\Omega_0\|^2
+ =\frac{\pi\hbar^2}{4}\int_0^\infty|\widehat g(s)|^2\,\dd s>0 .
+\end{equation}
+The positive object here is the state. A normal-ordered square need not be a positive operator.
+\end{proposition}
+\begin{proof}
+Use real orthonormal modes. The list of frequencies, with real multiplicities, is $\omega_k=(|k|^2+m^2)^{1/2}$ for $k\in\mathbb Z^3$. In such a listing the two real modes of each nonzero frequency pair are counted separately. Normal order relative to the free vacuum. Integrate the finite sums first. Orthogonality gives the limit
+\[
+ U_\epsilon=\sum_k\frac{\hbar}{4\omega_k}
+ \big[\widehat g(2\epsilon\omega_k)(a_k^{*2}+a_k^2)+2a_k^*a_k\big].
+\]
+On vectors with finitely many particle sectors and rapidly decreasing mode coefficients in each, the pair term adds or contracts a rapidly decreasing sequence on the equal-mode diagonal. The number term is a bounded multiplier in each fixed sector. These actions preserve the domain and are adjoint there as prescribed. Finite moments follow for every finite word. The mean vanishes and orthogonality of the two-particle modes gives
+\[
+ \|U_\epsilon\Omega_0\|^2=\frac{\hbar^2}{8}
+ \sum_k \frac{|\widehat g(2\epsilon\omega_k)|^2}{\omega_k^2}.
+\]
+After multiplication by $\epsilon$ this is a Riemann sum with mesh $\epsilon$ for the integral of $|\widehat g(2|x|)|^2/|x|^2$ times $\hbar^2/8$. Convergence on bounded annuli is uniform, and rapid decay controls the tail. Near zero the single zero mode contributes $O(\epsilon/m^2)$. Grouping the remaining terms in shells of unit lattice thickness bounds their total inside $|x|<\delta$ by $O(\delta+\epsilon)$, since a shell of radius $j$ contains $O((j+1)^2)$ points. The radial integral gives \eqref{eq:window}, positive since $\widehat g(0)=1$.
+\end{proof}
+
+The change of algebra can be read off directly. In a single mode write $X_k,P_k$ for the canonical pair and $z_k=\widehat g(2\epsilon\omega_k)$. Then
+\[
+ \ad_{U_\epsilon}P_k=\tfrac{1+z_k}{2}X_k,\qquad
+ \ad_{U_\epsilon}X_k=-\tfrac{1-z_k}{2\omega_k^2}P_k .
+\]
+At each fixed mode the sharp row returns as $\epsilon$ tends to zero, but $\|U_\epsilon\Omega_0\|$ diverges. The two limiting operations disagree already for this simple family. A positive representation of a spacetime record must specify how the clock acts on such a family. The calculation supplies a test of that specification in a free theory.

@@ -1,0 +1,8 @@
+'LocalContinuity.noEscape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalContinuity.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalContinuity.oneSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalContinuity.fieldBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalContinuity.fromCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalContinuity.fieldContinuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalContinuity.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalContinuity.positivityToContinuity' depends on axioms: [propext, Classical.choice, Quot.sound]

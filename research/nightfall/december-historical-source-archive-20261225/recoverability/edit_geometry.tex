@@ -1,0 +1,162 @@
+\section{Coordinate edits and the evaluation lift}\label{bridge}
+\subsection{Edit neighborhoods and extremal thresholds}
+
+For $a,a'\in L^p$, with $L=k$ or $\mathbb R$, let $\edit(a,a')=|\supp(a-a')|$. For $A\subset L^p$, set $d_m(a,A)=\min\bigl(\{m\}\cup\{\edit(a,a'):a'\in A\}\bigr)$ and denote a radius-$s$ edit neighborhood by $E_s^L(A)$. It is exactly
+\begin{equation}\label{edit_proj}
+ E_s^L(A)=\bigcup_{|S|=s}\pi_{\bar S}^{-1}(\pi_{\bar S}(A)),
+ \qquad 0\le s\le p,
+\end{equation}
+where $\pi$ forgets the edited coordinates. The equality follows by selecting the changed set and enlarging it to $s$ positions. For $s>p$ use $s=p$. These are existential projections, not in general algebraic images.
+
+A threshold $T$ has unit edit variation if $|T(z)-T(z^\prime)|\le1$ whenever the inputs differ in one coordinate. Summing along a shortest path makes it $1$-Lipschitz for $\edit$. For two prescribed sets $A,B\subset\mathbb R^p$, the extremal desired orders, with allowed variation one per single-coordinate edit, are
+\begin{equation}\label{desired_orders}
+ K(z)=b+m-d_m(z,A),\qquad Q(z)=b+d_m(z,B).
+\end{equation}
+The lower bound on $K$ follows from $K=b+m$ on $A$ and the upper bound on $Q$ from $Q=b$ on $B$ along shortest edit paths. They are compatible if $\edit(a,b')\ge m$ for every $a\in A,b'\in B$ (otherwise $K>Q$ at a boundary point). With separation, the corresponding zero and unit chains at deficits $r=1,\ldots,m$ are
+\begin{equation}\label{chains}
+ Z_r=E_{r-1}^{\mathbb R}(A),\qquad U_r=E_{m-r}^{\mathbb R}(B).
+\end{equation}
+These are nested in opposite directions; $Z_r\cap U_r=\varnothing$ by the triangle inequality. The desired thresholds alone do not prescribe all intermediate signal values.
+
+\begin{prop}[Algebraic realizability criterion]\label{criteria}
+For rational pole-free phase families on the supports of Theorem~\ref{arcs}, exact realization of the prescribed zero and unit chains in (\ref{chains}) requires every set in both chains to be real algebraic. Conversely, if each is real algebraic, $\varnothing\ne Z_1$ and $Z_m\ne\mathbb R^p$, and the chains are disjoint as above, a single such phase family realizes them and attains the ideal-optimal local orders at every point of $Z_1$.
+\end{prop}
+\begin{proof}
+For a fixed region, zero cross norm is equivalent to vanishing of all real and imaginary parts of the cross entries. These are rational functions with no real poles. Zero optimized visibility is the conjunction of finitely many such conditions. Unit visibility for a region is equivalent to equality of the complementary discarded states, using the unsquared fidelity identity in Section~\ref{visibility}. The unit set of the optimized visibility is a finite union over regions. On clearing denominators, both are real algebraic. The converse is Theorem~\ref{arcs}; its hypotheses are precisely the nesting, disjointness and proper nonempty failure conditions.
+\end{proof}
+
+\begin{ex}[Persistent collision does not imply edit algebraicity]\label{hyperbola}
+Let $F_{(x,y)}(T)=(xy-1)T$ over $k=\mathbb Q$. The arithmetic bad locus is $xy=1$. Editing one coordinate reaches the hyperbola exactly when $(x,y)\ne(0,0)$, both over $\mathbb R$ and over $\mathbb Q$. For $m=2$ the second failure level is the punctured plane; it is not closed even in the Euclidean topology. No pole-free rational quantum phase family, on any finite support, has this as its exact zero-visibility set. Its real Zariski closure is the entire plane, so merely taking an algebraic closure destroys the nonzero signal at the origin. This obstruction also holds for equality on $\mathbb Q^2$, since continuity forces vanishing at the origin from rational points.
+\end{ex}
+
+Real Zariski closure gives the smallest algebraic enlargement. Ideal comparison applies to the enlarged chains if they remain disjoint and proper. Rational lifting is a separate issue. The projection of $y^2=x$ contains $x=2$ over $\mathbb R$ but not over $\Q$.
+
+For real algebraic input, quantifier elimination computes the semialgebraic sets in \eqref{edit_proj} and tests equality with their real Zariski closures, whose ideals follow by real/S-radical methods \cite{realalg,realrad}.
+
+\subsection{The evaluation lift}
+
+\begin{lem}[Erasure principle \cite{MS77}]\label{erasure}
+For an injective linear encoder $E:F^p\to F^n$ over a field with $p\ge1$, the minimum distance $\delta$ is the least weight of a nonzero codeword. A deletion destroys injectivity exactly when it contains such a support. After fewer than $\delta$ specified deletions, invert on the image and extend linearly over $F$. Thus $n-\delta+1\ge p$ by dimension. Evaluation at $n$ distinct points of polynomials of degree below $p$ attains equality by the root bound.
+\end{lem}
+
+\begin{thm}[Algebraic edit lift]\label{mds}
+Let $p\ge1$, $m\ge2$ and $P=p+m-1$. Choose distinct $t_1,\ldots,t_P\in k$ and the linear embedding
+\begin{equation}\label{embed}
+ \Phi(a)_i=\sum_{h=0}^{p-1}a_{h+1}t_i^h .
+\end{equation}
+Let $A\subset\mathbb R^p$ be the real zero locus of an explicitly given finite tuple of polynomials over $k$. For $0\le s<m$:
+\begin{enumerate}
+\item $E_s^\mathbb R(\Phi(A))$ is algebraic, with an effectively computable system over $k$;
+\item its trace on $k^P$ equals $E_s^k(\Phi(A\cap k^p))$;
+\item for $a\in\mathbb R^p$, $d_m(\Phi(a),\Phi(A))=0$ on $A$ and $m$ off $A$. The same holds over $k$.
+\end{enumerate}
+If $A,B$ are disjoint real algebraic sets, then their lifted sets are edit-separated by at least $m$. If $A$ is nonempty and proper, every one of its lifted neighborhoods of radius below $m$ is nonempty and proper. The length $P$ is the least possible for a linear embedding that distinguishes \emph{every} pair of distinct parameters after deleting any $m-1$ coordinates.
+\end{thm}
+\begin{proof}
+By the erasure principle, $\Phi$ has distance $P-p+1=m$ over both $k$ and $\mathbb R$.
+For $|S|=s$, choose a deterministic subset $J\subset\bar S$ of size $p$ and let $L_J$ send $z\in\mathbb R^P$ to the coefficient vector interpolating its $J$ coordinates. This linear map is defined over $k$. Define the cylinder
+\begin{equation}\label{cylinder}
+ C_S(A)=\{z:L_J z\in A,\quad z_i-\Phi(L_J z)_i=0\quad(i\in\bar S\setminus J)\}.
+\end{equation}
+If $z$ agrees on $\bar S$ with a point of $\Phi(A)$, that point's parameter must be $L_Jz$; conversely the equations furnish this very witness, with only the coordinates in $S$ edited. Thus the edit neighborhood is $\bigcup_{|S|=s} C_S(A)$. Each cylinder is algebraic, and finite unions are algebraic, e.g. via products of equations. For $z\in k^P$, the interpolated parameter lies in $k^p$ by the Vandermonde inverse. This proves the rational trace claim without any arithmetic projection oracle.
+
+The minimum distance bound proves the distance dichotomy on the image and separation for disjoint sets. Each cylinder is a proper real algebraic subset when $A$ is proper, since $L_J$ is surjective. A finite union of proper real algebraic sets cannot fill $\mathbb R^P$: multiply one nonzero polynomial per component. Nonemptiness is inherited from $A$. Conversely, tolerating every deletion of $m-1$ sites requires distance at least $m$, so Singleton gives $P\ge p+m-1$.
+\end{proof}
+
+Distinct codewords are separated by at least $m$. Intermediate thresholds occur off the image, where cylinders for different edit sets can overlap.
+
+\begin{rem}[The changed metric]
+On encoded parameters the distance to $\Phi(A)$ is either zero or at least $m$; the capped distance is thus zero or $m$. Intermediate levels arise at perturbed encodings. This is a new edit metric, not a realization of the nonclosed original chain.
+\end{rem}
+\subsection{Vanishing ideals}
+For a real algebraic set $D$ write $I(D)$ for its vanishing ideal in the relevant real polynomial ring. Let $G_A$ be a generating tuple of $I(A)$. For $|S|<m$, the following formula is exact:
+\begin{equation}\label{ideals}
+ I(C_S(A))=\bigl(\{g\circ L_J:g\in G_A\},             \{z_i-\Phi(L_Jz)_i:i\in\bar S\setminus J\}\bigr),
+ \quad
+ I(E_s^\mathbb R(\Phi(A)))=\bigcap_{|S|=s}I(C_S(A)).
+\end{equation}
+Indeed the change of variables from $z$ to its interpolated parameters, the free edited coordinates and the residuals on $\bar S\setminus J$ is invertible and linear. In these variables the set is $A\times\mathbb R^s\times\{0\}$. Reduce a vanishing polynomial modulo the residuals, then compare coefficients in the free coordinates. All coefficients must belong to $I(A)$. The union formula for vanishing ideals follows directly. Thus no elimination approximation is needed for the lift. If the base tuple defines $A$ but does not generate $I(A)$, one must first compute the real radical; using the raw defining tuple may give incorrect optimal orders.
+
+Effective real algebraic coefficients suffice for this calculation. Compute the real radical over the real algebraic numbers and form the intersections by polynomial ideal arithmetic. Its extension to $\mathbb R$ gives the real vanishing ideal: for each finite degree, evaluation vectors at real algebraic points span the same space after extension as evaluation vectors at all real points. Otherwise a larger rank could be witnessed by a nonzero evaluation minor, an existential formula over real algebraic coefficients, contradicting the real closed field transfer principle. This gives equality of degree slices, hence of ideals. The rational-lift statement, by contrast, concerns $k$ itself and uses only the explicit $k$-linear inverse.
+
+\subsection{Orders along encoded arcs}\begin{cor}[Signal-order comparison on encoded arcs]\label{arc_compare}
+Let $\gamma$ be a real analytic arc in the original parameter space based at $a_0\in A$. Set $\alpha=\min_{f\in I(A)}\ord_0(f\circ\gamma)$, and let $e_r=\min_{f\in I(Z_r)}\ord_0(f\circ\Phi\circ\gamma)$, with $Z_r=E_{r-1}^{\R}(\Phi(A))$. Theorem~\ref{bridge_main} realizes these orders. Then
+\[
+ \alpha\le e_r\le {P\choose r-1}\alpha,\qquad e_1=\alpha .
+\]
+If the arc lies in $A$ as a germ all orders are infinite.
+\end{cor}
+\begin{proof}
+Write $J_r=\Phi^*I(Z_r)$ for the restricted ideal, where $\Phi^*$ is surjective. Since $\Phi(A)\subseteq Z_r$, $J_r\subseteq I(A)$. Moreover, selecting arbitrary elements of $I(A)$ for the different edit sets and multiplying their interpolated pullbacks gives
+\[
+ I(A)^{\binom{P}{r-1}}\subseteq J_r\subseteq I(A).
+\]
+The right inclusion gives the lower bound. If $\alpha$ is finite choose $f\in I(A)$ attaining it, e.g. one generator. For every set $S$ of size $r-1$ choose its interpolation map $L_J$. The product of $f\circ L_J$ over all such $S$ vanishes on the union of cylinders and restricts on the embedded arc to $(f\circ\gamma)^{\binom P{r-1}}$. This gives the upper bound. At $r=1$ the binomial coefficient is one. The zero-germ case follows directly from containment.
+\end{proof}
+
+
+\subsection{Hypersurfaces: exact extremal orders}
+\begin{thm}[Deepest-deficit order]\label{deepest}
+Let $A=\{g=0\}\subset\R^p$, with $g$ irreducible over $\R$ and $I(A)=(g)$. For $|S|=m-1$ put $g_S=g\circ L_{\bar S}$ and let $N_g$ count the association classes among these polynomials. Then $I(Z_m)$ is generated by the product of one representative per class, and
+\[
+ e_m=N_g\alpha,\qquad \alpha=\ord_0(g\circ\gamma).
+\]
+If $g$ is invariant under no nonzero translation, $N_g=\binom P{m-1}$ for every choice of distinct nodes.
+\end{thm}
+\begin{proof}
+At radius $m-1$ no residual equations remain, so each cylinder has ideal $(g_S)$ by \eqref{ideals}. The surjective linear interpolation map extends the polynomial ring by free variables and preserves irreducibility. In the unique factorization domain $\R[z]$, their intersection is precisely the product of distinct principal prime factors. Each factor restricts to $g$ on the code; this proves the order, including infinite order for a zero germ.
+For different $S,T$, choose $i\in\bar S\setminus\bar T$. The polynomial $g_T$ omits $z_i$, whereas
+$\partial_i g_S=\nabla g(L_{\bar S}z)\cdot L_{\bar S}e_i$. The nonzero vector $L_{\bar S}e_i$ is the coefficient vector of a Lagrange basis polynomial. If the derivative were identically zero, surjectivity and characteristic zero would make $g$ invariant under translation along that vector. Thus $g_S$ involves $z_i$ and is not associate to $g_T$.
+\end{proof}
+
+\begin{thm}[Intermediate-deficit order and disjoint interpolation]\label{intermediate}
+Under the hypersurface hypotheses of Theorem~\ref{deepest}, for every $1\le r\le m$,
+\[
+ (g)^{\binom P{r-1}}\subseteq J_r\subseteq (g)^r,\qquad
+ r\alpha\le e_r\le\binom P{r-1}\alpha.
+\]
+If $P\ge rp$, then $J_r=(g)^r$ and $e_r=r\alpha$.
+\end{thm}
+\begin{proof}
+Let $F\in I(Z_r)$. For $a\in A$ and any coordinate set $S$ of size at most $r-1$, the affine space $\Phi(a)+\operatorname{span}\{e_i:i\in S\}$ lies in $Z_r$. Every mixed partial derivative of $F$ of total order at most $r-1$ therefore vanishes at $\Phi(a)$, since its differentiation uses at most $r-1$ coordinates. The chain rule gives the same vanishing on $A$ for every partial derivative of $h=F\circ\Phi$ of total order below $r$.
+
+If $h\ne0$, write $h=g^q u$, with $g\nmid u$. Since $I(A)=(g)$, $q\ge1$. If $q<r$, choose a coordinate derivative $D$ for which $Dg\notin(g)$; such a derivative exists because $g$ is nonconstant and the characteristic is zero. Modulo $(g)$, Leibniz's rule gives $D^q h=q!(Dg)^q u$, which is nonzero as $(g)$ is prime. This contradicts vanishing on $A$. Hence $q\ge r$ and $J_r\subseteq(g)^r$. The other inclusion follows from Corollary~\ref{arc_compare}.
+
+If $P\ge rp$, choose $r$ disjoint $p$-element node sets $J_1,\ldots,J_r$. At most $r-1$ edits leave one set untouched, so $\prod_{i=1}^r(g\circ L_{J_i})\in I(Z_r)$. It restricts to $g^r$ on the code, proving equality.
+\end{proof}
+
+\begin{ex}[Parabola and translation symmetry]\label{parabola}
+For $g(a,b)=b-a^2$, $p=2$, $m=3$ and nodes $0,1,2,3$, Theorems~\ref{deepest} and \ref{intermediate} give $(e_1,e_2,e_3)=(\alpha,2\alpha,6\alpha)$ on every encoded arc. In lifted coordinates $z_1,\ldots,z_4$ the explicit certificate for the middle order is
+\[
+ (z_2-z_1-z_1^2)\bigl(z_4-z_3-(3z_3-2z_4)^2\bigr).
+\]
+It vanishes on all four radius-one cylinders and restricts to $g^2$. The exact Gröbner calculation in the accompanying checker independently recovers $J_2=(g^2)$.
+For the hyperbola with $p=m=2$, Theorem~\ref{deepest} gives $e_2=3\alpha$. In contrast, for $g=a_1$, with nodes $0,1,2$, two interpolants are both $z_1$ and $N_g=2$; with nodes $1,2,3$ the three interpolants are pairwise nonassociate and $N_g=3$.
+\end{ex}
+
+\begin{rem}
+If $g$ is squarefree and reducible with $I(A)=(g)$, the deepest-deficit proof applies to its individual irreducible factors, with the product over distinct association classes of their interpolants. The resulting order is the sum of the individual base orders weighted by their respective class counts. For intermediate deficits without enough disjoint interpolation sets the precise restricted ideal remains a separate question.
+\end{rem}
+\subsection{Certification cost and information loss}
+
+For any algebraic set $A$ given by a tuple $g$ of maximum degree $D$ in the base parameters (use $D\ge1$), a single nonnegative polynomial for the radius-$s$ lifted predicate is
+\begin{equation}\label{membership}
+ H_s(z)=\prod_{|S|=s}\left(
+   \sum_{g_i\in g}g_i(L_Jz)^2+
+   \sum_{i\in\bar S\setminus J}(z_i-\Phi(L_Jz)_i)^2
+                    \right).
+\end{equation}
+Its degree is at most $2D\binom Ps$, and its zero set over the reals is exactly the edit neighborhood. When applied to a finite union, the degree includes the cost of producing its defining tuple. For membership an explicit positive witness is $S$, the interpolated parameter, exact coefficient/template equalities and the agreement of retained coordinates. A negative witness may exhibit a nonzero summand in each factor, giving a finite exact verification procedure. This does not imply that finding a small certificate, or evaluating the composed polynomials, is cheap.
+
+\begin{prop}[Finite-depth affine equality trees versus polynomial tests]\label{certificate}
+If arbitrary exact scalar polynomial equality tests are permitted, testing the nested predicates $H_s=0$ in increasing $s$ finds the capped distance with at most $m$ tests and at most one vanishing answer. Binary search uses at most $\lceil\log_2(m+1)\rceil$ tests without the one-charge guarantee. For a pair of chains the corresponding upper bounds add. For unrestricted real affine scalar equality tests there are polynomial families for which no finite-depth tree can decide even the unedited persistent-collision predicate, although one degree-two equality test suffices. The latter statement also holds on rational parameters.
+\end{prop}
+\begin{proof}
+The capped distance takes $m+1$ possible values, and the predicates are exactly the threshold comparisons. A first vanishing answer fixes the increasing-scan output; absence of any vanishing answer gives the cap. Binary search follows by splitting consecutive possible outputs. For the separation take $F_{(x,y)}(T)=(y-x^2)T$. The bad set is the parabola. A real affine equality not identically zero meets this parabola in at most two points. In any finite-depth binary tree, only finitely many tests occur. Choose a rational point on the parabola avoiding their finite intersections (ignore identically zero queries). Its path uses only nonvanishing answers to the nontrivial tests. The same finite collection of inequalities holds in an open neighborhood, which contains rational points off the parabola. These points follow the identical path, a contradiction. The polynomial test $y-x^2=0$ is exact. Restricting a finite affine tree on the linearly lifted coordinates to $\Phi(k^2)$ again yields affine queries, so the impossibility persists on the code.
+\end{proof}
+
+An attainable signal can therefore have infinite affine search cost. Even for arrangements, identical spectra can have different finite adaptive costs (Corollary~\ref{distinct}).
+
+\begin{rem}[Computational scope]
+For each specified retained $p$-set, interpolation is linear algebra (a polynomial number of field operations, e.g. $O(p^3)$ for inversion). The number of edit sets is $\binom Ps$ and the explicit cylinder list can be combinatorial in size. Computing exact real vanishing ideals can require expensive real-radical and elimination procedures; no polynomial-time claim is made. Section~\ref{arithmetic} has a further conditional, extremely large cutoff.
+\end{rem}

@@ -1,0 +1,49 @@
+\subsection{Testing agreement of the entire state}\label{sec:two}
+If all expectations matter, what is the cost of detecting the discarded directions? Fix a pair of clocks, restore $\hbar$ and put $L_i=i[H_i,\cdot]/\hbar$, $F=i[H_i,H_j]/\hbar^2$. Compare the two orders on a state $\rho$ and a Hermitian observable $O$ using
+\[
+ R_{s,t}=\frac{\Tr\rho\,(e^{sL_i}e^{tL_j}-e^{tL_j}e^{sL_i})O}{st},
+ \qquad R_F(\rho,O)=\lim_{s,t\downarrow0}R_{s,t}=\Tr\rho\,i[F,O].
+\]
+This uses short-time response as in Hamiltonian learning \cite{ZYLB}. The unknown here is a pair commutator.
+
+\begin{theorem}[Two readouts]\label{thm:tworeads}
+For $d\ge2$, two fixed norm-one observables and $d^2-1$ scalar mixed coefficients suffice to reconstruct $F$. Both counts are minimal for fixed readouts and scalar linear coefficient tests. The decoder below has Euclidean-to-Frobenius norm at most $K_d=\sqrt{9(d-1)^2+d-1}$.
+\end{theorem}
+\begin{proof}
+Put $g=2/(d-1)$, $a_c=-1+g(c-1)$, $b=1/\sqrt{d-1}$. Take $A=\operatorname{diag}(a_c)$ and $B=b\sum_{a<d}(e_a e_d^*+e_d e_a^*)$. The latter exchanges $e_d$ and the normalized sum of the other basis vectors and vanishes on their orthogonal complement. For every $a<c$ prepare $(e_a+e_c)/\sqrt2$ and $(e_a+i e_c)/\sqrt2$. Call their responses with $A$ respectively $u_{ac},v_{ac}$. The two expectations read the real and negative imaginary parts of the off-diagonal of $i[F,A]$, which has zero diagonal. Thus
+\[
+ F_{ac}=-(v_{ac}+iu_{ac})/(a_c-a_a).
+\]
+Write $E$ for the recovered off-diagonal part. Use the second preparation $\rho^I_{ad}$ for $a<d$ with $B$, obtaining $w_a$. Then
+\[
+ r_a=(R_E(\rho^I_{ad},B)-w_a)/b=F_{aa}-F_{dd},\qquad
+ F_{dd}=-d^{-1}\sum_{a<d}r_a .
+\]
+
+For the bound let $U,V,W$ be the Euclidean norms of the three input errors. The off-diagonal error $E'$ has norm at most $\sqrt{2(U^2+V^2)}/g$. The correction in $r_a$ from this error equals
+\[
+ b^{-1} R_{E'}(\rho^I_{ad},B)=
+ \sum_{c<d}\Im E'_{cd}-\Im E'_{ad}-\sum_{c<d,\ c\ne a}\Re E'_{ac}.
+\]
+The diagonal decoder appends zero and subtracts the mean. It contracts norms and takes the all-ones input to a vector of norm less than one. Cauchy--Schwarz and $\sum_{m\ge1}m^{-2}\le2$ bound the first sum by $\sqrt2 U/g$ and the middle vector by $U/g$. The last vector has norm at most $2\sqrt2 V/g$ by applying the same estimate on both sides of each row and counting each pair twice. Adding the errors gives at most $3(d-1)\sqrt{U^2+V^2}+\sqrt{d-1}W$, hence the stated bound.
+
+Every traceless Hermitian signal is possible. Diagonalize it and use a discrete Fourier basis in those coordinates to make its diagonal zero. For the resulting $Q$ choose a diagonal $D$ with distinct real entries and Hermitian $K$ with zero diagonal and $K_{ac}=-i\hbar^2Q_{ac}/(D_a-D_c)$ off the diagonal. Then $i[D,K]/\hbar^2=Q$. Thus even an adaptive scalar procedure needs $d^2-1$ coefficients on its all-zero branch, since fewer have a nonzero common kernel. One fixed observable always commutes with some nonzero traceless Hermitian matrix.
+\end{proof}
+
+\pp{Actual positive durations} Let $\operatorname{osc}(F)$ denote spectral diameter and $h_i=\operatorname{osc}(H_i)/\hbar$. The norm of $i[F,\cdot]$ on Hermitian observables is $\operatorname{osc}(F)$ by centering the spectrum and testing an exchange of extreme eigenvectors. Twice integrating the derivative of a conjugation gives
+\[
+ [e^{sL_i},e^{tL_j}]=\int_0^s\!\int_0^t
+ e^{(s-u)L_i}e^{(t-v)L_j}[L_i,L_j]e^{vL_j}e^{uL_i}\,\dd v\,\dd u .
+\]
+All four factors around the bracket are isometries. Subtracting the bare bracket inside the integrand by telescoping, and using $\|e^{uL_i}-1\|\le u h_i$, bounds each unit-readout bias by $(s h_i+t h_j)\operatorname{osc}(F)$. If the normalized measurement errors have total Euclidean norm at most $\epsilon$, the reconstructed $\widehat F$ therefore gives
+\[
+ \|F\|_F\le\frac{\|\widehat F\|_F+K_d\epsilon}
+ {1-\sqrt{2(d^2-1)}K_d(s h_i+t h_j)}
+\]
+when the denominator is positive, since $\operatorname{osc}(F)\le\sqrt2\|F\|_F$.
+
+Finally for any two words with the same totals $T_i$, a unit observable has discrepancy at most
+\[
+ \min\left\{2,\ \sum_{i<j}T_iT_j\operatorname{osc}(F_{ij})\right\}.
+\]
+Refine the two words by the union of their breakpoints in each clock's own accumulated time. The same increments now occur in both. Sort one order into the other by adjacent swaps of inverted increments. Each pair crosses at most once. The double integral bounds its cost by the product of the two durations times the corresponding spectral diameter. Summation proves the claim. These norm bounds refer to the full matrix record. A nonzero $F$ need not act on the closed record of Theorem~\ref{th:orbit}.

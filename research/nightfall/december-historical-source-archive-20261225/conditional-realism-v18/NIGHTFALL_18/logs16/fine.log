@@ -1,0 +1,18 @@
+PASS tilt of the clock energy is Q, tilt of H_y is half the y-derivative of Q
+PASS norm of the normal part of an advance is -c^2 H_e^2 exactly when Q = 0
+PASS a perfect fluid with any equation of state solves Q = 0
+PASS pressure -H_s/H_e, velocity 2 H_y j/H_e and (rho+P) gamma^2 = H_e/(2 s H_y)
+PASS (7.12): the change from (density, gamma^2) to (e, y) degenerates only at the speed 1/c_s
+PASS H_e = gamma/rho' and H_y = 1/(2 s nu gamma rho'^2), so density and gamma are functions of H_e and H_y
+PASS change of the lapse under a tilt: X H_e = -2 H_e H_y j, for every clock energy with Q = 0
+PASS without dependence on the spacing of the clocks, Q = c^2 (h - 2z h')(h + 2(1-z) h'), so H^2 = const (e^2 - c^2 y)
+PASS several fields with couplings that depend on the scalars: the bracket contains the matrix products s1 s2, b1 b2 and b3 b4
+PASS outside the class: a scalar with the Lagrangian X^2 closes with speed 1, although its waves travel at 1/sqrt(3)
+PASS Lemma 6.3: divergence and gradient of the trace are independent functions of the first derivatives of p
+PASS exact inhomogeneous dust universe: the record of a tilted instant returns the four-dimensional metric [largest tilt 0.13, deviation 7e-19]
+PASS Q = 0: dust
+PASS Q = 0: stiff fluid (massless scalar)
+PASS Q = 0: radiation
+grid 24,  4 steps: metric of events agrees to 9.1e-07, recorded lengths differ by 2.6e-02
+grid 24,  8 steps: metric of events agrees to 5.9e-08, recorded lengths differ by 2.6e-02
+grid 24, 16 steps: metric of events agrees to 3.8e-09, recorded lengths differ by 2.6e-02

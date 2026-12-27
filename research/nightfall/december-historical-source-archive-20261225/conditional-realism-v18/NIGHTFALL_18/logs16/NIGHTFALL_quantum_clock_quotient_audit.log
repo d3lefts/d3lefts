@@ -1,0 +1,4 @@
+PASS full 16-dimensional record reduces exactly to four B-Paulis
+PASS incomplete {I,X_B} record loses X_B because its Y_B rotation was unrecorded
+PASS microscopic clock energies do not commute
+PASS induced clock generators commute on the closed record

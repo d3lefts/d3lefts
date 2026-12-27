@@ -1,0 +1,35 @@
+\subsection{An explicit stability bound for the three pairs}\label{sec:stability}
+For the fixed design use the Euclidean norm of $u=(a[1],a[X],a[Y],a[Z])$, with the same chart throughout. On the output use the sum of squared coordinate norms of the three projected covectors under a square root. Write $M_tu=a[m_t]Dn_t-a[n_t]Dm_t$. The least gain over all known projection directions is
+\[
+ \sigma_*=\min_{\|l\|=\|u\|=1}\left(\sum_{t=-1,0,1}\|l\times M_tu\|^2\right)^{1/2}.
+\]
+The cross product with a unit vector has the same norm as projection off its span.
+
+\begin{proposition}[Calibrated error bound]\label{p:gain}
+For \eqref{eq:triple}, $0.252478<\sigma_*<0.252479$. Thus in these coordinates the least-squares reconstruction amplifies additive error in the projected data by less than four.
+\end{proposition}
+\begin{proof}
+Lift to the twelve coordinates $z_{ik}=l_i u_k$ in row order. Let $B$ be the $9\times12$ integer matrix whose column $(i,k)$ stacks $e_i\times M_t e_k$ over the three nodes. Define symmetric $T_{ij,kr}$ by
+\[
+ z^{\sf T}T_{ij,kr}z=2(z_{ik}z_{jr}-z_{ir}z_{jk}),\qquad i<j,\quad k<r.
+\]
+Each vanishes on the lift. Enumerate both index pairs lexicographically, the line pair first. Take $D=10^8$ and
+\[
+ N=\begin{pmatrix}
+ -17017239&0&-21763460&-17896497&0&21321718\\
+ 0&20892719&0&0&-6135142&0\\
+ 3564696&0&4385812&27241417&0&-28311309
+ \end{pmatrix}.
+\]
+With $\lambda=0.252478$ the matrix
+\[
+ B^{\sf T}B+D^{-1}\sum N_{ij,kr}T_{ij,kr}-\lambda^2 I
+\]
+is positive definite. Here is a reproducible integer check. Multiply by $D$ times the reduced denominator of $\lambda^2$. Starting with $p=1$, take the current first entry $w$ as pivot and replace the remaining block $A$ with $(wA-cc^{\sf T})/p$ for the off-diagonal column $c$, then put $p=w$. All twelve pivots are positive. The script \texttt{checks/conditioning.py} performs these exact divisions and checks all sixty polynomial coefficients of the correction. Evaluating on $z$ proves the strict lower bound since $\|z\|=\|l\|\|u\|$.
+
+For the other direction normalize the two vectors
+\[
+ l=(10000,22314,12412),\qquad u=(-7474,-4213,-3777,3483).
+\]
+Direct substitution gives squared gain $1198457733401697/18800636295159355 < (0.252479)^2$. The inverse norm bound follows. Errors in estimating the direction $l$ or in extracting the mixed derivatives are separate.
+\end{proof}

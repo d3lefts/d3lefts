@@ -1,0 +1,54 @@
+\section{What gravitates when the clocks have weight}\label{sec:physics}
+Use the shifted momentum of \eqref{eq:einstein} and suppress the bar. The divergence-free shift leaves $j_i$ unchanged. Take $c=1$, $\kappa=\alpha/2$ and $\Lambda=\kappa\beta$. Neither coupling is determined by order agreement. In the usual positive-energy normalization $\kappa=8\pi G$.
+
+\begin{theorem}[Clock stress]\label{thm:fluid}
+On a smooth physical flow satisfying Theorems~\ref{thm:main}, \ref{thm:split} and \ref{thm:rigid} with agreement and $H_e>0$, $w=-H>0$, the event metric satisfies
+\begin{equation}\label{eq:field}
+ G_{ab}+\Lambda h_{ab}=\kappa(T_{ab}+C_{ab}),\qquad
+ C_{ab}=(\rho+P_{\rm f})u_a u_b+P_{\rm f}h_{ab}.
+\end{equation}
+Here $u$ is the future unit tangent at fixed label. Relative to the instant with unit normal $u_0$, the clock energy density is $-e/s$, its spatial momentum density is $j_i/s$, its velocity is $v^i=2H_yj^i/H_e$, and $P_{\rm f}=-H_s/H_e$. The weight $w$ is conserved pointwise at fixed label.
+\end{theorem}
+\begin{proof}
+For matter use its canonical stress components in the normal frame,
+\[
+ T(u_0,u_0)=e_{\rm m}/s,\quad T(u_0,E_i)=j_{{\rm m}i}/s,\quad
+ T^{ij}_{\rm spatial}=-2s^{-1}\partial e_{\rm m}/\partial q_{ij}.
+\]
+For familiar covariant fields these are the ordinary stress projections. For general split laws the following calculation shows their tensor consistency.
+
+Remove the shift of \eqref{eq:LS} in the metric equation. With $K_{ij}=\nabla_i(u_0)_j$ one obtains $2K_{ij}=\partial e_{\rm g}/\partial p^{ij}$ and $p^{ij}=s(K^{ij}-Kq^{ij})/(2\kappa)$. Thus
+\[
+ e_{\rm g}/s=(K_{ij}K^{ij}-K^2-R+2\Lambda)/(2\kappa),
+ \qquad g_i/s=-(\nabla_jK^j{}_i-\partial_iK)/\kappa .
+\]
+Gauss and Codazzi identify these with the normal residuals, so \eqref{eq:field} requires $C(u_0,u_0)=-e/s$ and $C(u_0,E_i)=-j_i/s$. The latter has the opposite sign from the spatial momentum measured by $u_0$.
+
+For lapse $L$ the gravitational Legendre transform is $Ls(R+K_{ij}K^{ij}-K^2-2\Lambda)/(2\kappa)$ up to the shift and boundary terms. Thus the usual ADM spatial equations \cite{ADM} apply with the frozen lapse and shift in \eqref{eq:LS}, except for the last metric variation in the proof of \eqref{eq:decomp}. At reading rate $n$ it adds to $\dot p^{ij}$ the term
+\[
+ n(H_yj^ij^j-\tfrac12sH_s q^{ij})
+  =\tfrac12 nH_e s\left[(\rho+P_{\rm f})\Gamma^2v^i v^j+P_{\rm f}q^{ij}\right],
+ \qquad (\rho+P_{\rm f})\Gamma^2=\frac{H_e}{2sH_y}.
+\]
+Indeed $v^i=N^i/H_e$ by \eqref{eq:LS}, and $1-v^2=-2HH_y/H_e^2>0$ by \eqref{eq:Q}, so $\Gamma^2=(1-v^2)^{-1}$. The momentum and energy are then $(\rho+P_{\rm f})\Gamma^2v_i=j_i/s$ and $(\rho+P_{\rm f})\Gamma^2-P_{\rm f}=-e/s$. The energy equality uses Euler homogeneity and \eqref{eq:Q}. In particular $\rho+P_{\rm f}=w/(sH_e)$.
+
+For completeness, $W=0$ gives $\delta_n H=0$ pointwise by arbitrary further smearing. On tilts at $x$, write $X^k$ for the coefficient of $\partial_k n$. From \eqref{eq:tilt}, $\delta_n j_i=H\partial_i n$ and $\delta_nH=0$,
+\[
+ X^k s=2sH_yj^k,\quad X^ky=2(H-2yH_y)j^k,\quad
+ X^k e=2(H_e+eH_y)j^k.
+\]
+Differentiating the clock equation and Euler relation yields $X^k H_y=0$, $X^k H_e=-2H_eH_y j^k$ and $X^kH_s=-2H_sH_y j^k$. For example the last two follow by applying $X^k$ to the first derivatives of $H$ and eliminating $sH_{s e},sH_{s s}$ by Euler differentiation. Thus $P_{\rm f}$ and $\rho+P_{\rm f}$ have no tilt variation. With $u$ tangent to fixed labels, $C$ descends to events. The remaining stress is the difference of tensors in \eqref{eq:field}.
+\end{proof}
+
+\subsection{Energy of an isolated clock}
+An extra constitutive condition is needed to identify the reading with proper time. Suppose $H$ has no explicit $s$ dependence, $e<0$ and the regular branch reaches rest. Restore $c>0$. Homogeneity gives $H=e f(z)$, $z=c^2y/e^2$. Equation \eqref{eq:Q} factors as
+\[
+ c^2(f-2zf')\big(f+2(1-z)f'\big)=0.
+\]
+The first factor in parentheses is $H_e\ne0$. Integrating the other gives $f=A\sqrt{1-z}$ on the rest branch. Calibrate the reading to set the positive constant $A$ to one. If $\mathfrak n\,\dd^3x$ counts identical clocks, their number per proper volume is $\mathfrak n/s$. The individual energies and momenta are $E=-e/\mathfrak n$, $E_0=w/\mathfrak n$ and $p_i^{\rm clock}=j_i/\mathfrak n$. Thus
+\[
+ H=-\sqrt{e^2-c^2y},\qquad E^2=E_0^2+c^2 q^{ij}p_i^{\rm clock}p_j^{\rm clock}.
+\]
+By \eqref{eq:h} and \eqref{eq:sign}, $h_{tt}=-c^2$ and $h_{ti}=c^2(j_i+w\tau_i)/w$. The variation of $j_i+w\tau_i$ at fixed label is $(H+w)\partial_i n=0$. Hence $\partial_t h_{ti}=0$ and all $\Gamma^a_{tt}$ vanish. The calibrated clock reads proper time along a geodesic. The disconnected solution $H=-\sqrt{c^2 y-e^2}$ instead gives $h_{tt}=+c^2$. The rest hypothesis matters.
+
+\input{tex/curve}

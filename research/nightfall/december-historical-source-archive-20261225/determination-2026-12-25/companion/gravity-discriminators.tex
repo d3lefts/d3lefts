@@ -1,0 +1,143 @@
+\section{Classical-quantum geometry: exact operational discriminators}\label{comp:gravity-discriminators}
+A classical metric need not violate endpoint agreement, but its ability to respond to quantum matter is constrained by the observed information. The following results classify two distinct interfaces: finite conditional coherence and covariance of internal clock differences.
+
+\subsection{Sharp response and reversibility}
+Let $Z$ be a standard Borel space, $\mathcal H$ a complex Hilbert space, and joint states countably additive positive trace-class-valued measures on $Z$ with total trace one.
+\begin{theorem}[Classical sharp-response obstruction]\label{comp:sharp-response}
+For a trace-norm-continuous affine evolution, if every pure matter state at a fixed initial $z$ yields a definite later geometry, that later geometry is independent of the matter state. If evolution is bijective with affine inverse, the later classical geometry of a pure joint input is a function of the initial classical geometry alone.
+\end{theorem}
+\begin{proof}
+For a Borel output set $B$, the probability $f_B(\rho)$ of that set conditional on the initial classical value $z$ is affine and bounded in $[0,1]$. It extends linearly to the real trace class and hence has an effect $0\le E_B\le I$ with $f_B(\rho)=\Tr(E_B\rho)$. Definiteness makes the continuous function $\langle\psi,E_B\psi\rangle$ take values in $\{0,1\}$ on the connected unit sphere. Thus it is constant. A countable separating family of Borel sets exists since $Z$ is standard Borel; it identifies the same definite output for every pure matter input. An affine bijection preserves extreme points. A state whose classical marginal is not a point mass can be split over a measurable set of marginal probability strictly between zero and one; a point-supported state is extreme exactly when its quantum factor is rank one. Pure joint inputs therefore have pure outputs, and the first assertion applies.
+\end{proof}
+A prescription that responds to an ensemble decomposition instead of its density operator evades this proof by giving up the stated autonomous affine evolution. A noisy classical variable can respond to matter. This does not exclude all classical-metric theories, especially those with nonlocal noise that can generate entanglement \cite{gravOSSW,gravBPSBO}.
+
+\subsection{Exact completion of conditional coherence observations}
+A CPTP map preserving every energy-basis population for every input is a Schur multiplier: applying the Kraus representation to each basis projection gives $\sum_r|(K_r)_{ji}|^2=0$ for $j\ne i$, so all Kraus operators are diagonal. Their coefficients yield the correlation matrix $M_{ij}=\sum_r(K_r)_{ii}\overline{(K_r)_{jj}}$, with $M\succeq0$ and unit diagonal. Conversely a Gram factorization gives the corresponding diagonal Kraus representation.
+
+For two-level systems use the basis $00,01,10,11$. Removing common local phases, write
+\[
+ a=v_1e^{i\theta_1/2},\quad b=v_2e^{i\theta_2/2},\quad
+ M_{00,10}=a,\ M_{01,11}=\bar a,\ 
+ M_{00,01}=b,\ M_{10,11}=\bar b ,
+\]
+with $v_i\in[0,1]$. The corners connecting $00$ to $11$ and $01$ to $10$ are unobserved.
+\begin{theorem}[Two-qubit edge completion]\label{comp:vis-exact}
+Define $P=\max\{|a+b|,|a+\bar b|\}$ and $Q=\max\{|a-b|,|a-\bar b|\}$. The following are equivalent:
+\begin{enumerate}
+\item a population-preserving channel consistent with the four measured coherences is non-entangling on product states;
+\item there is a unit-diagonal completion with $M\succeq0$ and $M^\Gamma\succeq0$, where $\Gamma$ transposes the second qubit;
+\item $P+Q\le2$.
+\end{enumerate}
+A valid separable completion in the feasible case has both unknown corners equal to $k=(P-Q)/2$.
+\end{theorem}
+\begin{proof}
+The output on the product vector $|++\rangle$ equals $M/4$, so (1) implies (2). Conversely by the two-qubit Peres--Horodecki theorem \cite{gravHHH}, $M/4$ is separable. Absorb nonnegative weights into product vectors in a decomposition $M=\sum_r a_ra_r^*\otimes b_rb_r^*$. The Schur map has product diagonal Kraus operators $\operatorname{diag}(a_r)\otimes\operatorname{diag}(b_r)$, normalized by the unit diagonal. Every separable input remains separable.
+
+Let $X$ be the bit flip. Simultaneously flip both bits and average the original matrix and $(X\otimes X)M(X\otimes X)$; this preserves measured edges, positivity and PPT. It replaces both unknown corners by real numbers $x,y$, yielding
+\[
+ M=\begin{pmatrix}
+ 1&b&a&x\\ \bar b&1&y&\bar a\\
+ \bar a&y&1&\bar b\\ x&a&b&1
+ \end{pmatrix}.
+\]
+The orthonormal parity basis
+\[
+ (|00\rangle+|11\rangle)/\sqrt 2,\quad (|01\rangle+|10\rangle)/\sqrt 2,\quad
+ (|00\rangle-|11\rangle)/\sqrt 2,\quad (|01\rangle-|10\rangle)/\sqrt 2
+\]
+has even block with diagonals $1+x,1+y$ and upper-right entry $b+a$, and odd block with diagonals $1-x,1-y$ and entry $b-a$. Partial transpose replaces $b$ by $\bar b$ and interchanges $x,y$. The joint positivity conditions are precisely $x,y\in[-1,1]$ and
+\[
+ (1+x)(1+y)\ge P^2,\qquad (1-x)(1-y)\ge Q^2.
+\]
+By arithmetic--geometric means, with $k=(x+y)/2$, $1+k\ge P$ and $1-k\ge Q$, so $P+Q\le2$. Conversely choose $x=y=(P-Q)/2$ when $P+Q\le2$; this lies in $[-1,1]$ and satisfies both conditions.
+\end{proof}
+When $0\le\theta_1,\theta_2\le\pi$, the two maxima select $|a+b|$ and $|a-\bar b|$. Projecting the first term onto its phase bisector yields the weaker necessary condition
+\[
+ |a-\bar b|+(v_1+v_2)\cos[(\theta_1-\theta_2)/4]\le2.
+\]
+The newer condition is strictly stronger in general: the datum $(v_1,v_2,\theta_1/\pi,\theta_2/\pi)=(0.2,0.9,0.3,0.9)$ has slack $0.0394612$ in the projection inequality but $-0.0107727$ in the exact condition. For equal phase $\theta$, $P=v_1+v_2$ and $Q^2=(v_1-v_2)^2+4v_1v_2\sin^2(\theta/2)$, making the region exactly
+\[
+ (1-v_1)(1-v_2)\ge v_1v_2\sin^2(\theta/2).
+\]
+For equal visibilities this becomes $v\le1/(1+|\sin(\theta/2)|)$. With independent local dephasing the symmetric bound improves to $v\le\sqrt{1+\sin^2(\theta/2)}-|\sin(\theta/2)|$; the completion theorem permits arbitrary compatible correlations. The four edge observations are accessible through local superpositions and definite partner-level preparations, without measuring entanglement. Population transfer, extraneous phase sources and instrumental drift must be bounded separately. The result is a sharp terminal-channel completion, not an assertion that every feasible matrix is a time-homogeneous LOCC process. Feng and Vedral \cite{gravFV} analyze a related symmetric diagonal-PPT optimization and construct finite-round feedback protocols. Lami, Pedernales and Plenio \cite{gravLPP} formulate distinct LOCC simulation inequalities without requiring entanglement of the chosen probes. The present theorem gives the complete unequal-edge compatibility test.
+
+\subsection{PPT for a continuum of clock readings}
+Let $N$ clocks have finite discrete energy sets with at least two distinct levels each. Set $\beta_{ij}=\hbar G/(c^4r_{ij})$ for $i\ne j$, $\beta_{ii}=0$, and let $V$ be a real symmetric timing covariance rate. Consider
+\begin{equation}\label{comp:clock-generator}
+ \mathcal L\rho=-\frac i\hbar\left[\sum_i H_i-\sum_{i<j}\frac{\beta_{ij}}{\hbar}H_iH_j,\rho\right]
+ -\frac1{2\hbar^2}\sum_{ij}V_{ij}[H_i,[H_j,\rho]].
+\end{equation}
+Define $E(z)=\sum_i z_i-\sum_{i<j}(\beta_{ij}/\hbar)z_i z_j$ on vectors of joint eigenenergies. Then the channel correlation kernel is the entrywise exponential of $tK$ with
+\[
+ K(z,z')=-\frac i\hbar(E(z)-E(z'))-\frac1{2\hbar^2}(z-z')^TV(z-z').
+\]
+For a cut $S|S^c$ define $(A_S)_{ij}=\beta_{ij}(1_{i\in S}-1_{j\in S})$.
+\begin{theorem}[Exact PPT semigroup criterion]\label{comp:all-cut}
+The evolution is PPT-preserving across the cut $S$ for all $t\ge0$ if and only if $V+iA_S\succeq0$. In particular for all-cut PPT the condition is required for every nontrivial $S$.
+\end{theorem}
+\begin{proof}
+For a finite Hermitian kernel $K$ with diagonal zero, entrywise exponentials are positive at all nonnegative times precisely when $\sum_{z,z'}\bar c_z K(z,z')c_{z'}\ge0$ on $\sum_zc_z=0$. Necessity follows from differentiation at zero. For sufficiency, center the kernel at a fixed base point $z_0$:
+$B(z,z')=K(z,z')-K(z,z_0)-K(z_0,z')+K(z_0,z_0)$.
+Conditional positivity gives $B\succeq0$. The entrywise exponential of $tB$ is positive by the power series and Schur product theorem. Diagonal scaling and phase factors restore positivity for $K$.
+
+Partial transpose exchanges $z_j$ and $z_j'$ for $j\notin S$. Terms of $K^\Gamma$ depending on only one of the two arguments vanish on the zero-sum quadratic form. With $D=\operatorname{diag}(1_{i\in S}-1_{i\notin S})$ the remaining coefficient of $z_i z'_j$ is $\hbar^{-2}(DVD\pm iA_S)_{ij}$. The functions $1,z_1,\ldots,z_N$ on the product spectrum are independent by varying each coordinate individually. Thus the vector $\sum_zc_z z$ runs over the complex $N$-space subject to $\sum_zc_z=0$. The criterion is $DVD\pm iA_S\succeq0$. Since $DA_SD=-A_S$ and $V$ is real, congruence and conjugation give $V+iA_S\succeq0$. Positivity of the transposed correlation kernel implies preservation of the PPT cone by Schur multiplication. Necessity can also be observed by inputting a product of equal-amplitude local states, whose output is the normalized correlation matrix. For general multipartite systems PPT need not be sufficient for complete separability.
+\end{proof}
+For two clocks the determinant condition is $V_{11}V_{22}\ge V_{12}^2+\beta_{12}^2$ and their absolute timing deviations satisfy
+\[
+ \delta T_1\delta T_2\ge \beta_{12}t=\frac{\hbar Gt}{c^4r}=t_P^2\frac{ct}{r},\qquad t_P^2=\frac{\hbar G}{c^5}.
+\]
+This contains the symmetric measurement-feedback clock bound of Kafri--Taylor--Milburn and Khosla--Altamirano \cite{gravKTM,gravKA}. The mass-independent absolute noise constraint is distinct from the relational interface considered next.
+
+\subsection{Exact projection onto internal clock comparisons}
+Let $L\in\mathbb R^{(N-1)\times N}$ have full row rank and $L\mathbf1=0$. The observable covariance rate is $C=LVL^T$. Define $B_S=LA_SL^T$ and $T=\begin{pmatrix}L\\\mathbf1^T/\sqrt N\end{pmatrix}$, an invertible matrix. Write
+\[
+ TA_ST^T=\begin{pmatrix}B_S&a_S\\-a_S^T&0\end{pmatrix},\qquad
+ TVT^T=\begin{pmatrix}C&b\\b^T&\lambda\end{pmatrix}.
+\]
+\begin{theorem}[Relational covariance projection and finite-boundary criterion]\label{comp:relational-cov}
+The closure of $\{LVL^T: V=V^T,\ V+iA_S\succeq0\ \text{for all }S\}$ equals
+\[
+ \mathcal Q=\{C=C^T:K_S(C)=C+iB_S\succeq0\ \text{for all }S\}.
+\]
+Every strictly feasible $C$ has a finite lift. A possibly singular $C\in\mathcal Q$ has a finite lift if and only if one real vector $b$ satisfies $b+ia_S\in\operatorname{ran}K_S(C)$ for all cuts. Then every
+\[
+ \lambda\ge\max_S(b+ia_S)^*K_S(C)^+(b+ia_S)
+\]
+gives a valid lift, where $+$ denotes the Moore--Penrose inverse.
+\end{theorem}
+\begin{proof}
+Congruence by $T$ identifies the original inequalities with
+\[
+ \begin{pmatrix}K_S(C)&b+ia_S\\(b+ia_S)^*&\lambda\end{pmatrix}\succeq0.
+\]
+A positive block matrix has positive leading block and off-diagonal column in its range: any nonzero kernel component gives a negative two-dimensional compression. On the range, complete the square; the remaining scalar must dominate the quadratic form in the pseudoinverse. Conversely those range and scalar conditions give positivity of the full block by the same completion. For strictly feasible $C$, set $b=0$ and choose $\lambda$ above the maximum of the finitely many Schur-complement terms. For $C\in\mathcal Q$ regularize $C+\varepsilon I$ and apply this construction. Compression shows necessity, and since $\mathcal Q$ is closed this proves equality of the projected closure. The common-clock variance needed may diverge as $\varepsilon\downarrow0$; finite attainability is exactly the range criterion.
+\end{proof}
+\begin{corollary}[Sharp three-clock discriminator]\label{comp:three-cov}
+For three clocks let $L$ have rows $(1,-1,0)$ and $(0,1,-1)$. The closed compatibility region is exactly
+\[
+ C\succeq0,\qquad \det C=C_{11}C_{22}-C_{12}^2\ge B^2,\qquad
+ B=\max\{\beta_{12},\beta_{13},\beta_{23}\}-\min\{\beta_{12},\beta_{13},\beta_{23}\}.
+\]
+At time $t$, with $T_i$ the random timing errors and $\delta T_{ij}$ their difference standard deviations, this gives $\delta T_{12}^2\delta T_{23}^2-\operatorname{Cov}(T_1-T_2,T_2-T_3)^2\ge t^2B^2$. The weaker product bound $\delta T_{12}\delta T_{23}\ge tB$ is an exact infimum. Both the two-clock and equilateral three-clock cases have zero relational infimum.
+\end{corollary}
+\begin{proof}
+The compressed skew entries for the three single-clock cuts are respectively $\beta_{12}-\beta_{13}$, $\beta_{23}-\beta_{12}$ and $\beta_{13}-\beta_{23}$, up to orientation. The Hermitian two-by-two determinant test reduces each inequality to $\det C$ at least the square of that entry, giving the claimed maximum and exact closure. Choosing $C=B I$ followed by arbitrarily small positive regularization gives a finite lift for every regularized member and approaches the product infimum. A two-clock comparison has a one-dimensional compressed skew matrix, hence it vanishes; equilateral three clocks also have all compressed skew matrices zero. A zero observable covariance may require divergent common-mode noise and is not asserted to be attained at finite size.
+\end{proof}
+The determinant bound resolves the observable covariance rather than just independent error bars. Every quantity on the left is a measurement of differences, not of an absolute clock. It is a necessary constraint on a fully non-entangling mediator, and an exact PPT cone within the Markovian diagonal model.
+
+\subsection{Endpoint agreement versus independent classical advances}
+Suppose that each independently variable nonnegative clock reading has a diagonal generator with covariance $V^{(i)}$ and skew cut matrices $A_S^{(i)}$. The generators commute, so evolution is independent of the order of these advances. For a reading vector $t_i$ the coefficients add linearly.
+\begin{proposition}[Directional clock-noise condition]\label{comp:directional-noise}
+PPT for all nonnegative reading vectors is equivalent to $V^{(i)}+iA_S^{(i)}\succeq0$ for every coordinate generator and cut. If two clocks split the interaction equally between their generators but each generator supplies only its own local noise, the ray of reading vectors $u(s,t)$, $u\ge0$, is PPT for every $u$ exactly when
+\[
+ st v_1v_2\ge\frac{\beta_{12}^2}{4}(s+t)^2 .
+\]
+Here $v_i$ are local timing covariance rates. At the minimum equal-reading rate $v_1v_2=\beta_{12}^2$, only equal nonzero advances qualify. A PPT dynamics on the whole positive cone can instead split any admissible total covariance equally between the generators, along with the interaction.
+\end{proposition}
+\begin{proof}
+Restrict to each coordinate ray and apply Theorem~\ref{comp:all-cut} for necessity; nonnegative sums of positive semidefinite matrices give sufficiency. The two-clock split gives covariance $\operatorname{diag}(sv_1,tv_2)$ and cross-coupling rate $(s+t)\beta_{12}/2$, so the determinant criterion is exactly the displayed inequality. Substitution of the minimum equal-reading noise and the inequality $4st\le(s+t)^2$ give $s=t$. Splitting an admissible total covariance and interaction preserves the positivity inequality in each generator. In the two-level case positivity of the correlation partial transpose is equivalent to separability.
+\end{proof}
+Thus commuting clock advances alone are not a discriminator. A genuinely independent non-entangling clock dynamics requires distributed directional noise, rather than dephasing only its own local clock. The ray criterion pertains to all scales along a time-homogeneous evolution; an isolated large-time endpoint may be PPT even if its ray fails at short times. None of these results assumes that noisy full four-dimensional local clock densities commute; that microscopic construction remains distinct.
+
+\subsection{Verification}
+The supplied version-three source contains six verification programs, including the new classical-gravity checks. The independent checker in the archive verifies parity block spectra, explicit completions and impossible observations; compares the boundary against complex semidefinite optimization; and tests relational covariance lifts and deliberately under-bound variants. These are computational checks of the written proofs; the new analytic results are not claimed as Lean-certified.

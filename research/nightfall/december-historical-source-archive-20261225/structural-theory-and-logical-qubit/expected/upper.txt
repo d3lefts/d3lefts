@@ -1,0 +1,2 @@
+cubic passes 896 single-sign mutation passes 868
+parity passes 896 single-sign mutation passes 868

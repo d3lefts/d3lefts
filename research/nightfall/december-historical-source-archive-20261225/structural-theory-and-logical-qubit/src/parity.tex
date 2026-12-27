@@ -1,0 +1,32 @@
+\lead{What the obstruction must do}
+A stabilizer couples the private messages through a single symmetric bilinear form $B$. To obtain unit visibility at the minimum order we must find a choice of minimum shifts such that the induced character vanishes on \emph{every} missing direction. A separate choice for each diagonal block of $B$ would ignore interactions with the other blocks. The next lemma handles all these interactions at once.
+
+\psection{An odd number of simultaneous choices}
+Let $V_j$ be finite-dimensional binary vector spaces, possibly of different dimensions. For each $1\le j\le m$ take a finite indexed family $(g_{ji},v_{ji})$ in $V_j^2$, with repetitions permitted. In bases of these spaces assume
+\[
+ |I_j|\equiv1\pmod2,\qquad \sum_{i\in I_j}v_{ji}=0,\qquad
+ A_j=\sum_{i\in I_j}g_{ji}v_{ji}\T
+                 \quad\text{is alternating}.
+\]
+Here alternating means symmetric with zero diagonal. This condition is invariant under simultaneous change of coordinates. Write $e_j$ for insertion into the $j$th summand.
+
+\begin{lem}[Parity for different local lists]\label{parity}
+Suppose $U\subseteq\bigoplus_j V_j$ is a subspace containing every tuple $g=(g_{j i_j})_j$ and every $e_jv_{ji}$. For any symmetric bilinear form $B$ on $U$, an odd number of indexed choices $(i_1,\ldots,i_m)$ satisfy
+\[
+                   B(g,e_jv_{j i_j})=0\qquad(1\le j\le m).
+\]
+\end{lem}
+\begin{proof}
+Extend $B$ by placing a complement in its radical. Write $B_{\ell j}$ for its blocks and abbreviate $g_j=g_{j i_j}$ and $v_j=v_{j i_j}$. The parity is
+\[
+ \sum_{i_1,\ldots,i_m}\prod_j
+ \left(1+g_j\T B_{jj}v_j+\sum_{\ell\ne j}g_\ell\T B_{\ell j}v_j\right).
+\]
+Keep the first two terms together. Choosing a cross term draws an arrow $j\to\ell$. Each factor emits at most one arrow. An emitting vertex with no incoming arrow sums to zero since only $v_j$ depends on its index there. Thus every emitting vertex must receive an arrow. Their number equals the total number of arrows, forcing in-degree and out-degree one on each active vertex. The rest are isolated.
+
+An isolated vertex contributes one since $\tr(B_{jj}A_j^\mathsf{T})=0$. Each index on a cycle occurs twice. Summation contracts the two appearances to $A_j$ or its transpose. This gives a trace alternating the corresponding $A_j$ and edge matrices. Reversal transposes these matrices and reverses the product, leaving the trace fixed. Reverse the long cycle containing the least vertex on any cycle of length at least three. This is a fixed-point-free involution. A two-cycle contributes $\tr(M\T A_i M A_j)=0$, since $M\T A_i M$ is symmetric and $A_j$ alternating. Only the edgeless term survives.
+\end{proof}
+
+\lead{Application to both local lists}
+In the subspace with common last bit, use \eqref{pairs} in each block. The missing directions have last bit zero, so all the required insertions belong to that subspace. The character $B(g,\cdot)$ furnished by the lemma annihilates the minimum-support kernel. It therefore belongs to $U_{I_g}$. Its half sum has modulus one. Thus $L=Q=b$ even for $D_1$, and $K=b$ when \eqref{ready} holds at $b$. The equal-list argument originates in \cite{branch}.
+

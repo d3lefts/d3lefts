@@ -1,0 +1,102 @@
+declaration	source	line	receipt	dependencies
+ConditionalRealism.closed_iff	lean/ConditionalRealism.lean	73	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.autonomy_not_enough	lean/ConditionalRealism.lean	101	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.agreement_not_enough	lean/ConditionalRealism.lean	119	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.core_invariant	lean/ConditionalRealism.lean	133	logs/legacy.log	none
+ConditionalRealism.core_agreement	lean/ConditionalRealism.lean	138	logs/legacy.log	none
+ConditionalRealism.core_autonomy	lean/ConditionalRealism.lean	144	logs/legacy.log	none
+ConditionalRealism.core_universal	lean/ConditionalRealism.lean	150	logs/legacy.log	none
+ConditionalRealism.boost_defect_sq	lean/ConditionalRealism.lean	167	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.boost_decoder	lean/ConditionalRealism.lean	171	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.einstein_from_neighbours	lean/ConditionalRealism.lean	176	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.einstein_residual_bound	lean/ConditionalRealism.lean	181	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.kinetic_selection	lean/ConditionalRealism.lean	190	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.clock_core_invariant	lean/ConditionalRealism.lean	211	logs/legacy.log	propext, Quot.sound
+ConditionalRealism.clock_core_commutes	lean/ConditionalRealism.lean	216	logs/legacy.log	propext, Quot.sound
+ConditionalRealism.clock_core_largest	lean/ConditionalRealism.lean	220	logs/legacy.log	propext, Quot.sound
+ConditionalRealism.no_state_with_cnumber	lean/ConditionalRealism.lean	229	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.disk_response	lean/ConditionalRealism.lean	240	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.metric_from_information	lean/ConditionalRealism.lean	264	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.energy_composition	lean/ConditionalRealism.lean	274	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.one_quantum	lean/ConditionalRealism.lean	279	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.energy_bounded	lean/ConditionalRealism.lean	284	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.finite_closed_record_reversible	lean/ConditionalRealism.lean	291	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.sharp_effect_constant	lean/ConditionalRealism.lean	298	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.edge_completion	lean/ConditionalRealism.lean	319	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.common_phase_region	lean/ConditionalRealism.lean	332	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.only_equal_advances	lean/ConditionalRealism.lean	341	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.closed_noise_weight	lean/ConditionalRealism.lean	362	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.tiltAlong_eq	lean/ConditionalRealism.lean	397	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.ray_tilt	lean/ConditionalRealism.lean	400	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.closed_noise_ray	lean/ConditionalRealism.lean	418	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.closed_stress_noise	lean/ConditionalRealism.lean	430	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.classical_metric_response	lean/ConditionalRealism.lean	453	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.response_requires_noise	lean/ConditionalRealism.lean	459	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.least_heat	lean/ConditionalRealism.lean	466	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.exchange	lean/ConditionalRealism.lean	481	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.deformed_exact	lean/ConditionalRealism.lean	499	logs/legacy.log	none
+ConditionalRealism.slice_evolution	lean/ConditionalRealism.lean	512	logs/legacy.log	propext, Quot.sound
+ConditionalRealism.same_speed	lean/ConditionalRealism.lean	521	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.lengths_suffice	lean/ConditionalRealism.lean	530	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.tilt_invariant	lean/ConditionalRealism.lean	541	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.metric_of_events	lean/ConditionalRealism.lean	548	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.signature	lean/ConditionalRealism.lean	554	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.energy_of_motion	lean/ConditionalRealism.lean	559	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.perfect_fluid	lean/ConditionalRealism.lean	595	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.rest_weight_needs_speed	lean/ConditionalRealism.lean	602	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.no_smooth_evolution	lean/ConditionalRealism.lean	610	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.region_ellipse	lean/ConditionalRealism.lean	642	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.one_bit	lean/ConditionalRealism.lean	669	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.all_reached	lean/ConditionalRealism.lean	682	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.tilt_of_lapse	lean/ConditionalRealism.lean	704	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.weighted_clocks	lean/ConditionalRealism.lean	712	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.sound_fold	lean/ConditionalRealism.lean	718	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.no_frame_independent_rate	lean/ConditionalRealism.lean	730	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.boost_response	lean/ConditionalRealism.lean	749	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.same_speed_matrix	lean/ConditionalRealism.lean	760	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.matter_wave	lean/ConditionalRealism.lean	771	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.clock_potential	lean/ConditionalRealism.lean	783	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.clock_sound	lean/ConditionalRealism.lean	788	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.convex_sound	lean/ConditionalRealism.lean	798	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.concave_grows	lean/ConditionalRealism.lean	804	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.tilt_is_a_number	lean/ConditionalRealism.lean	824	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.no_hidden_order	lean/ConditionalRealism.lean	834	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.curvForm_square	lean/ConditionalRealism.lean	876	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.curvForm_injective	lean/ConditionalRealism.lean	881	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.three_squares	lean/ConditionalRealism.lean	897	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.four_form_polarization	lean/ConditionalRealism.lean	920	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.einstein_kinetic	lean/ConditionalRealism.lean	945	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.one_constant	lean/ConditionalRealism.lean	954	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.rest_energy_over_inertia	lean/ConditionalRealism.lean	961	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.fluid_is_scalar	lean/ConditionalRealism.lean	973	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.quadratic_form_zero	lean/ConditionalRealism.lean	989	logs/legacy.log	propext, Classical.choice, Quot.sound
+ConditionalRealism.no_constraint_on_rates	lean/ConditionalRealism.lean	998	logs/legacy.log	propext, Classical.choice, Quot.sound
+ClockPairs.response	lean/ClockPairs.lean	15	logs/clockpairs.log	propext, Classical.choice, Quot.sound
+ClockPairs.parent	lean/ClockPairs.lean	19	logs/clockpairs.log	propext, Classical.choice, Quot.sound
+ClockPairs.weighted_unique	lean/ClockPairs.lean	26	logs/clockpairs.log	propext, Classical.choice, Quot.sound
+Continuum.wordAction	lean/Continuum.lean	22	logs/continuum.log	propext
+Continuum.diagonal	lean/Continuum.lean	42	logs/continuum.log	propext, Classical.choice, Quot.sound
+Continuum.allOrders	lean/Continuum.lean	48	logs/continuum.log	propext, Classical.choice, Quot.sound
+Continuum.fourCorners	lean/Continuum.lean	66	logs/continuum.log	propext, Classical.choice, Quot.sound
+Continuum.orderContradiction	lean/Continuum.lean	74	logs/continuum.log	propext, Classical.choice, Quot.sound
+Continuum.commonOrder	lean/Continuum.lean	90	logs/continuum.log	propext, Classical.choice, Quot.sound
+LocalContinuity.noEscape	lean/LocalContinuity.lean	29	logs/localcontinuity.log	propext, Classical.choice, Quot.sound
+LocalContinuity.large	lean/LocalContinuity.lean	98	logs/localcontinuity.log	propext, Classical.choice, Quot.sound
+LocalContinuity.oneSlot	lean/LocalContinuity.lean	108	logs/localcontinuity.log	propext, Classical.choice, Quot.sound
+LocalContinuity.fieldBound	lean/LocalContinuity.lean	124	logs/localcontinuity.log	propext, Classical.choice, Quot.sound
+LocalContinuity.fromCutoff	lean/LocalContinuity.lean	163	logs/localcontinuity.log	propext, Classical.choice, Quot.sound
+LocalContinuity.fieldContinuity	lean/LocalContinuity.lean	183	logs/localcontinuity.log	propext, Classical.choice, Quot.sound
+LocalContinuity.quadratic	lean/LocalContinuity.lean	213	logs/localcontinuity.log	propext, Classical.choice, Quot.sound
+LocalContinuity.positivityToContinuity	lean/LocalContinuity.lean	237	logs/localcontinuity.log	propext, Classical.choice, Quot.sound
+Unified.predictive	lean/Unification.lean	16	logs/unification.log	none
+Unified.leastRefinement	lean/Unification.lean	22	logs/unification.log	none
+Unified.cancellation	lean/Unification.lean	31	logs/unification.log	propext, Classical.choice, Quot.sound
+Unified.firstActive	lean/Unification.lean	37	logs/unification.log	propext, Classical.choice, Quot.sound
+Unified.waveSplit	lean/Unification.lean	45	logs/unification.log	propext, Classical.choice, Quot.sound
+Unified.degenerateSplit	lean/Unification.lean	50	logs/unification.log	propext, Classical.choice, Quot.sound
+Unified.differentiatedGrowth	lean/Unification.lean	54	logs/unification.log	propext, Quot.sound
+SpatialWave.strain	lean/SpatialWave.lean	19	logs/spatialwave.log	propext, Classical.choice, Quot.sound
+SpatialWave.diagonal	lean/SpatialWave.lean	26	logs/spatialwave.log	propext, Classical.choice, Quot.sound
+SpatialWave.arbitraryOrder	lean/SpatialWave.lean	34	logs/spatialwave.log	propext, Classical.choice, Quot.sound
+SpatialWave.oppositeModes	lean/SpatialWave.lean	54	logs/spatialwave.log	propext, Classical.choice, Quot.sound
+SpatialWave.sameDirection	lean/SpatialWave.lean	59	logs/spatialwave.log	propext, Classical.choice, Quot.sound

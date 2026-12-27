@@ -1,0 +1,117 @@
+\section{A faithful product for smooth local observables}\label{sec:pbw}
+
+Fix a spatial slice $\Sigma$ of positive dimension, compact without boundary for definiteness. Work on a nonempty open set $\mathcal U$ of smooth canonical records in a field chart. Write $z$ for a record and $j^r_xz$ for its derivatives through order $r$ at $x$. Tests may be confined to the interior of a coordinate patch. A real local observable has the form
+\begin{equation}\label{eq:locF}
+             F(z)=c+\int_\Sigma f(x,j_x^r z),
+\end{equation}
+with a smooth density on the relevant open jets, compact spatial support and finite $r$ depending on $F$. Include sums of these expressions. Write $L$ for the vector space of the \emph{functions} so obtained, $u\in L$ for the constant function one, and $\mathcal A$ for finite sums of finite pointwise products of members of $L$. We can also take germs by restricting to smaller open neighbourhoods of a fixed record.
+
+The first derivative of $F$ is integration against its smooth Euler derivative. Consequently the canonical bracket contracts smooth densities and fields, and maps $L\times L$ into $L$. All canonical directions can be varied locally in $\mathcal U$. We use a fixed linear chart of fields and dual momentum densities. In particular we impose no residual equation on their tangent vectors.
+
+\begin{theorem}[Smooth descent of the PBW product]\label{thm:smoothpbw}
+On $\mathcal A_{\mathbb C}[[\hbar]]$ there is an associative unital Hermitian deformation $\star$ of pointwise multiplication with the canonical classical limit. The underlying module is the formal series module of the actual functions on $\mathcal U$. For $F,G\in L$ and $B\in\mathcal A$,
+\begin{equation}\label{eq:pbwexact}
+  F\star G=FG+\tfrac{i\hbar}{2}\{F,G\},\qquad
+  [F,B]_\star=i\hbar\{F,B\}.
+\end{equation}
+The product is natural under canonical spatial relabelings, restricts to smaller open record domains, and is ordinary multiplication across disjoint spatial regions. For polynomial symbols in finitely many linear smearings it is the Weyl product. All statements hold also for germs.
+\end{theorem}
+
+For a Lie algebra of local generators, symmetrization makes the commutator of two generators precisely their Lie bracket times $i\hbar$. The classical commutation of the clocks is therefore an input to their quantum commutation. The issue is faithfulness to classical relations. Poincaré--Birkhoff--Witt (PBW) symmetrization gives a product on a symmetric algebra \cite{GuttPBW}. Functions on a restricted field domain can satisfy extra relations. Even when the canonical Poisson bracket respects them, higher terms of a proposed product need their own justification.
+
+Two earlier approaches use an enveloping algebra with further relations on first-order symbols \cite{Stoy} and an explicit variational deformation formula \cite{Kis}. Here we use the ordinary canonical bracket of integrated densities. Our question is whether PBW multiplication descends through the kernel of evaluation on an open set. The answer will use the full field derivatives of a relation at each record.
+
+\subsection{A smooth relation and its analytic counterpart}
+
+Pointwise evaluation gives a surjection
+\[
+    m:S_u(L):=\Sym(L)/(u-1)\longrightarrow\mathcal A.
+\]
+Fredenhagen and Rejzner prove the corresponding multiplication isomorphism on an unrestricted configuration space \cite[Theorem 3.1]{FRmult}. Their proof combines jets of different configurations by a partition of unity. Such a combination can leave an open set defined by derivative inequalities.
+
+\begin{example}[A zero product on an open set]\label{ex:flat}
+In a convex coordinate ball around zero take a scalar $\phi$ and nonnegative smooth bumps $\psi,\theta$ supported in the unit ball and in $(1,2)$, respectively, positive at $0$ and $3/2$, respectively. Set $a_j=2^{-j}$, $b_j=a_j^3$ for $j\ge1$ and put
+\[
+ f(x,t)=\sum_{j\ge1}e^{-1/a_j^2}\psi(x/b_j)\theta(t/a_j),\qquad
+ F_\pm=\int f(x,\pm\phi(x))\,\dd x .
+\]
+Choose coordinates large enough to contain the supports. Every differentiated series converges uniformly, since differentiating costs only powers of $a_j^{-1}$. Each sign can be activated alone by arbitrarily small constant fields. Thus $F_+,F_-$ are linearly independent modulo constants even as germs at zero. Yet on $\|\nabla\phi\|_\infty<1$ simultaneous activation would require a difference greater than $a_j+a_k$ over distance at most $b_j+b_k$. Hence $F_+F_-=0$. Their abstract symmetric product is nonzero. The same example uses deviations from a fixed background scalar.
+\end{example}
+
+There is a useful case in which freeness does survive. Take germs at $z_0$ with densities smooth in the base and fibre analytic on a common neighbourhood of the reference jets for each finite list, with spatial derivatives fibre analytic there. For example one may require locally uniform holomorphic extension in the fibre variables and smooth dependence in the base.
+
+\begin{proposition}[Analytic germs]\label{prop:anfree}
+For this class $m$ is injective. Each finite list independent modulo constants has a joint image with interior on every sufficiently small open record neighbourhood.
+\end{proposition}
+\begin{proof}
+For $F_1,\ldots,F_k$ in the list, consider the $k$-component columns of Euler derivatives in each field component, at each point and at nearby jets in a small convex fibre neighbourhood. They span $\R^k$. A fixed annihilator would give a linear combination with zero derivative on a convex neighbourhood of $z_0$, hence a constant germ.
+
+Select $k$ independent columns. Move repeated spatial points slightly apart, moving the jet deviations in local coordinates. Smoothness preserves the determinant. Multiply all the deviations by $t$. The determinant is analytic on a neighbourhood of the segment $0\le t\le1$ and nonzero at one, so is nonzero for arbitrarily small positive $t$. With the points now fixed, disjoint Taylor polynomials times cutoffs realize the jets. The resulting records converge smoothly to $z_0$ as $t$ tends to zero. At a record with independent columns, use normalized bumps of shrinking support in the selected components as tangent vectors. Their derivative columns converge to the chosen ones. The ordinary inverse function theorem on the resulting $k$-dimensional affine slice gives the interior claim. A vanishing polynomial must vanish identically. Reduce an arbitrary finite list to a basis modulo constants.
+\end{proof}
+
+\subsection{Separating the coincidence sets}
+
+We now drop analyticity. At $z\in\mathcal U$ let $I_z\subset L$ consist of functions flat at $z$, meaning zero value and zero field derivatives of all orders there. This is a Lie ideal. Indeed derivatives of the Euler derivative of a flat functional vanish as smooth sections, by pairing with an arbitrary final test variation. The canonical bracket and all its derivatives then vanish by the product rule. Define
+\[
+      \rho_z:S_u(L)\longrightarrow S_{\bar u}(L/I_z)
+\]
+by the quotient on each factor. The right side is a symmetric algebra with its constant generator set to one. The bar denotes passage to the quotient.
+
+\begin{lemma}[Relations at a single record]\label{lem:diagonal}
+For each $P\in S_u(L)$,
+\[
+  \rho_z P=0\quad\Longleftrightarrow\quad
+       m(P)\text{ is flat at }z.
+  \qquad\text{Consequently}\qquad
+  \ker m=\bigcap_{z\in\mathcal U}\ker\rho_z .
+\]
+\end{lemma}
+\begin{proof}
+The kernel of the symmetric quotient is the ordinary ideal generated by $I_z$. Products containing a flat factor are flat. For the converse represent $P$ by a polynomial $p$ in a finite column $F=(F_1,\ldots,F_k)$ of local factors. Set $a=F(z)$.
+
+For $N\ge1$ the $N$th field derivative of $p(F)$ is a sum over partitions $\pi$ of $\{1,\ldots,N\}$. The term on variations $v_1,\ldots,v_N$ is
+\begin{equation}\label{eq:partition}
+ T_\pi=D^{|\pi|}p(a)
+     \left[\,\dd^{|B|}F(z)[v_i:i\in B]\ :\ B\in\pi\,\right].
+\end{equation}
+Regard it as a kernel on $\Sigma^N$. Each block derivative of a local functional is an integral of a smooth coefficient times derivatives of its variations at one common point. Thus $T_\pi$ is supported on the partial diagonal $\Delta_\pi$ where coordinates agree within each block. Locally it is a finite sum of normal derivatives of delta functions with \emph{smooth} coefficients along $\Delta_\pi$. Indeed use one point in each block as base, the differences as normal coordinates, and integrate tangential derivatives by parts. Different blocks involve disjoint variables. This uses tensor products of distributions, never multiplication of distributions on the same variables. Compare the diagonal description of local derivatives in \cite{BDLR}.
+
+By flatness the sum of these kernels is zero. Testing on products suffices by the density of sums of decomposable tests. We show each kernel is zero separately. First restrict to all points distinct, where only the discrete partition contributes. Descend in block count. At a point with exactly the equalities of $\pi$, any other contributing partition must strictly refine $\pi$, and its term has already been removed. Hence $T_\pi$ vanishes near the stratum of exact equalities. In normal coordinates one can prescribe the finite normal Taylor coefficients of a test function independently. Each smooth coefficient therefore vanishes on that stratum. The stratum is dense in $\Delta_\pi$ because the spatial dimension is positive. Continuity gives vanishing everywhere. In particular no extra term supported only on a deeper diagonal can hide in $T_\pi$.
+
+Let $V\subset\R^k$ be the span of all columns $\dd^sF(z)[v_1,\ldots,v_s]$, $s\ge1$. Given any list of such columns, use disjoint blocks of the indicated sizes in \eqref{eq:partition}. By multilinearity $D^b p(a)$ vanishes on $V^b$ for every $b\ge1$, and $p(a)=0$. Equivalently the polynomial $p(a+v)$ on $V$ vanishes. The only linear relations among the centred generators $F_i-a_i u$ in $L/I_z$ are exactly $V^\perp$. Choosing a basis of their span identifies their formal joint coordinate space with $V$. Hence this polynomial identity says precisely $\rho_z P=0$. Taking all $z$ proves the last assertion, since vanishing of a function on an open set implies flatness there.
+\end{proof}
+
+\subsection{The product and its action}
+\begin{proof}[Proof of Theorem~\ref{thm:smoothpbw}]
+Complexify and work initially over $\mathbb C[\hbar]$. For a Lie space $L$ as above, form the enveloping algebra with relations
+\[
+      FG-GF=i\hbar\{F,G\},\qquad u=1 .
+\]
+An ordered vector space basis including $u$ gives a PBW basis before setting $u=1$. Centrality of $u$ makes this first algebra a free module over the polynomial ring in $u$ with the complementary ordered monomials as basis. Setting $u=1$ leaves those monomials free. Equivalently, symmetrization
+\[
+ \mathsf S(F_1\cdots F_k)=\frac{1}{k!}\sum_{\sigma\in S_k}
+                  F_{\sigma(1)}\cdots F_{\sigma(k)}
+\]
+is a module isomorphism from $S_u(L)_{\mathbb C}[\hbar]$ to this central reduction. It respects $u=1$ because a central factor can be moved through every word. Pull back multiplication by $\mathsf S$.
+
+This construction commutes with every Lie map preserving the constant. In particular each $\rho_z$ intertwines the products, since $I_z$ is a Lie ideal. Its kernel is a two-sided ideal for the pulled-back product. By Lemma~\ref{lem:diagonal} their intersection is exactly the classical relation ideal, coefficient by coefficient. We can therefore set
+\begin{equation}\label{eq:actualproduct}
+ m(P)\star m(R)=m\!\left(\mathsf S^{-1}\big(\mathsf S(P)\mathsf S(R)\big)\right).
+\end{equation}
+This is independent of both presentations. The argument also proves that all coefficients of a product with a symbol flat at $z$ are flat there. It applies on every smaller open domain. For germs perform each finite computation on a common neighbourhood and then restrict.
+
+At order zero this is ordinary multiplication. Reversal of words, conjugation of scalars and fixing real generators and $\hbar$ define an involution, which symmetrization takes to ordinary conjugation. Symmetrizing two factors gives the first formula in \eqref{eq:pbwexact}. For a single generator acting by commutator on a word the Leibniz rule sums the brackets at each position. Averaging gives the second formula. On arbitrary symbols the first-order commutator is the canonical bracket by the derivation rule in both arguments. Thus division of a commutator by $i\hbar$ is regular. Completing in $\hbar$ gives precisely $\mathcal A_{\mathbb C}[[\hbar]]$ without torsion. An extra independent formal parameter may be adjoined.
+
+Spatial transformations act by Lie isomorphisms between the corresponding domains. Disjoint local supports give zero cross brackets, so symmetrization factors between the two commuting families. On linear smearings the bracket is central. For such $X,Y$ the formal generating identity
+\[
+      \exp(X)\star\exp(Y)=
+        \exp(X+Y)\exp\!\left(\tfrac{i\hbar}{2}\{X,Y\}\right)
+\]
+follows from the central commutator formula, with auxiliary variables marking each smearing. Extracting polynomial coefficients gives Weyl multiplication.
+\end{proof}
+
+The construction uses a product on finite multilocal expressions. Its coefficient of order $r$ has algebraic differential order at most $r$ in each slot. To see this, temporarily put $X,Y$ in the local Lie algebra with auxiliary scalar variables. The Baker--Campbell--Hausdorff series for their product of exponentials has at positive order $j$ Lie words of length $j+1$ containing both letters. After the factor $\exp(X+Y)$ is removed, the order-$r$ coefficient has degree at most $r$ in each letter. Polarization means that at most $r$ factors from either monomial are selected, with the others multiplying unchanged. Thus $r+1$ successive commutators with ordinary multiplication operators vanish in either slot. This identity descends under $m$. It asserts no continuity for a topology of singular kernels.
+
+\pp{Why the dimension matters} With just one canonical pair at a point, a local generator for $x^2$ would equal the product of two linear $x$'s. The first formula in \eqref{eq:pbwexact} for $x^2,p^2$ would then miss the Weyl term $-\hbar^2/2$. In the continuum $\int f\phi^2$ and $(\int f\phi)^2$ are different functions for a nonzero smooth test. The separation of coincidence sets is what allows the two multiplication rules to coexist.
+
+\pp{Descent} The product before quotienting is the Gutt product \cite{Gutt83,GuttPBW}. Flat ideals also enter quantization of Whitney functions in finite dimension \cite{PPT}. Here Lemma~\ref{lem:diagonal} identifies the full relation space of the actual multilocal functions by intersecting kernels over records. The exact commutator in \eqref{eq:pbwexact} requires a local integrated generator in one slot. Imposing it for both slots ranging over arbitrary polynomial products would be a different quantization requirement \cite{Gotay}.

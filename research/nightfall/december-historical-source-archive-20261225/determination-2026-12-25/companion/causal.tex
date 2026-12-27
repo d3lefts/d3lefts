@@ -1,0 +1,307 @@
+\section{Causal observation and feedback}\label{comp:causal}
+\begingroup
+\let\E\relax
+\newcommand{\E}{\mathbb E}
+\let\Var\relax
+\newcommand{\Var}{\operatorname{Var}}
+\let\Inf\relax
+\newcommand{\Inf}{\operatorname{Inf}}
+\let\TV\relax
+\newcommand{\TV}{\operatorname{TV}}
+\let\CW\relax
+\newcommand{\CW}{C_{\mathrm W}}
+\let\KL\relax
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\let\norm\relax
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\let\one\relax
+\newcommand{\one}{\mathbf 1}
+
+\subsection{Introduction and main result}\label{causal:sec:intro}
+A classical observer of a correlated input may need to answer many questions rather than estimate a single fixed function. Its next task may depend on the observations already made, and some coordinates may not yet be available. Reapplying a single-task simulation theorem at every deadline pays for the same correlations repeatedly. Conversely, the interaction degree of a target is not always an informative measure of its observation cost: a function can have arbitrarily high degree while changing only a small amount under every coordinate replacement.
+
+The central result of this paper addresses both problems. It uses a single residual mutual-information potential throughout the entire observation process, while allowing different local mechanisms for the private variation of successive tasks. The new mechanism is a bound on the variation of product-law means in terms of the coordinate oscillations of the target and the total variation between component marginals. It permits an inverse-mean-square-tolerance information charge, rather than the cubic inverse tolerance arising in the earlier degree-based switching argument \cite{causal:WrightStaged,causal:StagedNote}. This is a new bound for a different structural class, not an improvement of the cubic term for all low-degree functions.
+
+Let $X=(X_1,\ldots,X_n)$ have a known law $\nu$ on a finite product $\Omega=\prod_i\Omega_i$. All alphabets are nonempty. The multivariate Wyner common information, in nats, is
+\begin{equation}\label{causal:eq:CW}
+ \CW(\nu)=\inf I(\Theta;X),\qquad
+ \mathcal L(X\mid\Theta)=\bigotimes_{i=1}^n p_{\Theta i}.
+\end{equation}
+The infimum is over extensions of the actual source law. Wyner introduced the two-variable notion in \cite{causal:Wyner}. The latent variable is a proof device and is never an available query.
+
+Let $J_1\subseteq\cdots\subseteq J_h\subseteq[n]$ be deterministic release sets. At stage $t$, the target $f_{t,H}:\prod_{i\in J_t}\Omega_i\to[0,1]$ is selected by a specified deterministic function of the paid history $H$ at entry. It remains fixed during that stage. A query reveals one previously unread coordinate in $J_t$ and costs one unit. Previously revealed values are retained. The observer knows the law and the selection rules; computation is not charged. All bounds on functions below hold on the full indicated product, including points of zero source mass.
+
+For a function $g$, write
+\[
+ D_i(g)=\max_{x,y:\,x_{-i}=y_{-i}}|g(x)-g(y)|,
+ \qquad D(g)=\sum_i D_i(g).
+\]
+A function has interaction degree at most $d$ if it is a sum of terms each depending on at most $d$ coordinates.
+\begin{definition}[Two admissible task profiles]\label{causal:def:profiles}
+At stage $t$, one of the following profiles is fixed before the process begins; the target itself may depend on entry history.
+\begin{itemize}
+\item A guarded-oscillation profile $(r_t,A_t)$: for every possible selected target there is a known set of at most $r_t$ released coordinates such that, after fixing their values in any way, the resulting section $g$ satisfies $D(g)\le A_t$.
+\item A degree profile $d_t\ge1$: every possible selected target has interaction degree at most $d_t$.
+\end{itemize}
+A target admitting both profiles may use either. A constant target has zero cost and may be omitted from the estimates.
+\end{definition}
+Fix $0<\tau_t<1/4$. Let $\mathcal G$ and $\mathcal D$ be the sets of stages assigned the guarded and degree profiles. Write $c_0=\sqrt{3/12500}/\pi^6$, $K_d=\pi^2d^2/2$, and, for each degree profile, set
+\begin{equation}\label{causal:eq:constants}
+ (p_t,a_t)=\begin{cases}
+ (2,1/106),&d_t\le2,\\
+ (5/2,2^{-5/2}c_0d_t^{-6}),&d_t>2,
+ \end{cases}\qquad b_t=(2916K_{d_t}d_t^4)^{-1}.
+\end{equation}
+Define the private and shared coefficients
+\begin{align}
+ L_t&=\begin{cases}
+ r_t+\lfloor A_t^2/(2\tau_t)\rfloor,&t\in\mathcal G,\\
+ \displaystyle\frac{2d_t}{a_t}\left(1+\frac{1}{1-2^{-(p_t-1)}}\right)\tau_t^{1-p_t},&t\in\mathcal D,
+ \end{cases}\label{causal:eq:private}\\
+ B_t&=\begin{cases}A_t^2/\tau_t,&t\in\mathcal G,\\
+ 1/(b_t\tau_t^3),&t\in\mathcal D.
+ \end{cases}\label{causal:eq:shared}
+\end{align}
+The following theorem is the main result. Its guarded portion and the mixed-profile combination are established in this paper; the degree portion uses the product influence inputs specified in Section~\ref{causal:sec:degree}.
+\begin{theorem}[Causal mixed-profile simulation]\label{causal:thm:main}
+There exists a deterministic causal policy that estimates each selected target by its conditional mean at the corresponding deadline, has posterior variance at most $\tau_t$ almost surely at every deadline, and makes a total of $N\le n$ original-coordinate queries, with
+\begin{equation}\label{causal:eq:main}
+ \E N\le Q:=\sum_{t=1}^h L_t+\CW(\nu)\max_{1\le t\le h}B_t.
+\end{equation}
+For any nonnegative integer $m$, a capped deterministic policy makes at most $\min(m,n)$ queries. If $Y_t$ is its estimate of its own selected target $F_t=f_{t,H}(X_{J_t})$, then, with $\beta=\min(1,Q/(m+1))$,
+\begin{align}
+ \E(F_t-Y_t)^2&\le \tau_t+(1/4-\tau_t)\beta,\label{causal:eq:cap}\\
+ \Pr\{\exists t:|F_t-Y_t|>\epsilon_t\}
+ &\le\min\left(1,\beta+\sum_t\tau_t/\epsilon_t^2\right)\quad(\epsilon_t>0).\label{causal:eq:prob}
+\end{align}
+In particular, the information term is paid once, even when subsequent targets depend on the previous estimates and observations.
+\end{theorem}
+For all-guarded stages the bound is exactly of the form
+\[
+ O\left(\sum_t(r_t+A_t^2/\tau_t)+\CW(\nu)\max_t A_t^2/\tau_t\right).
+\]
+For all-degree stages it recovers the earlier staged causal proposal \cite{causal:CausalNote}. For mixed stages the choice of profile can be optimized before execution by minimizing the explicit right side of \eqref{causal:eq:main} over all available uniform profiles. The profile choice is not itself charged as an observation. All statements concern query complexity, not the time needed to evaluate posterior probabilities or find the optimal mixture.
+
+\subsection{Posterior mixtures and a common budget}\label{causal:sec:mixture}
+We first fix a minimizing finite mixture for \eqref{causal:eq:CW}. To see that such a mixture exists, map each product law $P$ to $(P,H(P))$, with $H$ denoting Shannon entropy. This is a continuous map from a compact set to a finite-dimensional real vector space; its convex hull is compact by Carath\'eodory's theorem. On the fiber with first coordinate $\nu$, maximize the second coordinate. The fiber is nonempty, since point masses are product laws. The maximizer has a finite convex representation and minimizes $H(\nu)-\E H(P_\Theta)$. Any admissible auxiliary variable yields a barycenter in that same convex hull, so the optimization over finite mixtures loses nothing. Fix such an extension for the proof.
+
+At a positive-probability paid transcript $u$, let $U$ be the set of unread coordinates and $\pi_\theta(u)$ the posterior mass of the latent label. The event of reaching $u$ is a cylinder fixing the revealed values: query choices, task selections, deadline outputs and releases are deterministic functions of already observed values and give no additional observation. Thus the unread variables remain conditionally independent given $\Theta$ and $u$. A posterior section of the current target depends only on released unread variables.
+\begin{lemma}[Global information drift]\label{causal:lem:drift}
+Let $\mathcal J(u)=I(\Theta;X_U\mid u)$. If the next query reveals $X_i$, with child transcript $u'$, then
+\begin{equation}\label{causal:eq:info}
+ \mathcal J(u)-\E[\mathcal J(u')\mid u]= I(\Theta;X_i\mid u).
+\end{equation}
+Over the complete finite policy the sum of the expected conditional information gains of all queries is at most $\CW(\nu)$.
+\end{lemma}
+\begin{proof}
+Apply the mutual-information chain rule with the unread vector ordered as $(X_i,X_{U\setminus\{i\}})$. The second conditional term in the chain rule is exactly the expected child potential. Stages and task changes do not alter the unread vector or reveal any additional values. The initial potential is $\CW(\nu)$, every potential is nonnegative, and there are at most $n$ queries. Telescoping over the finite tree, treating stopped paths as frozen, proves the assertion.
+\end{proof}
+
+\subsection{The oscillation mechanism}\label{causal:sec:osc}
+The proof here requires neither bounded degree nor binary coordinates. At a given posterior omit the transcript from the notation and let $g$ be its section. Write $P_\theta=\bigotimes_i p_{\theta i}$ on the released unread variables, $q_i=\E_\Theta p_{\Theta i}$, and $P_0=\bigotimes_i q_i$. Put $v=\Var(g(X))$, $w=\E_\Theta\Var_{P_\Theta}(g)$ and $z=\Var_\Theta(\E_{P_\Theta}g)$. Then $v=w+z$.
+\begin{lemma}[Private variation and product-mean contrast]\label{causal:lem:osc}
+If $D_i=D_i(g)$ and $D=\sum_iD_i$, then
+\begin{align}
+ w&\le\tfrac14\sum_i D_i^2,\label{causal:eq:privateosc}\\
+ z&\le D\sum_i D_i\E_\Theta\TV(p_{\Theta i},q_i)^2
+ \le\tfrac{D}{2}\sum_iD_i I(\Theta;X_i)\label{causal:eq:latentosc}\\
+ &\le \tfrac{D^2}{2}\max_i I(\Theta;X_i).\notag
+\end{align}
+Empty sums and the corresponding maximum are zero.
+\end{lemma}
+\begin{proof}
+Under any component product law, the Efron--Stein inequality bounds the variance by the sum of the coordinate resampling influences $\Inf_i^P(g)=\E_P\Var(g\mid X_{-i})$. Each conditional range is at most $D_i$, so its variance is at most $D_i^2/4$. Average over the components.
+
+For the second assertion, compare the expectation under $P_\theta$ with that under $P_0$. Replace one marginal at a time. For fixed other coordinates, the difference of means under two laws on coordinate $i$ is at most $D_i$ times their total variation (half their $\ell^1$ distance); this follows also from a maximal coupling. Therefore
+\[
+ |\E_{P_\theta}g-\E_{P_0}g|\le\sum_i D_i\TV(p_{\theta i},q_i).
+\]
+Variance is no larger than mean square about any constant, so the weighted Cauchy--Schwarz inequality gives the first inequality in \eqref{causal:eq:latentosc}. Pinsker's inequality in nats, $2\TV(p,q)^2\le\KL(p\Vert q)$, and $I(\Theta;X_i)=\E_\Theta\KL(p_{\Theta i}\Vert q_i)$ give the second. Every positive-weight component is dominated by its mixture marginal; zero masses cause no exceptional terms. The maximum bound follows by summation. If $D=0$, the section is constant on the full product and both variances are zero.
+\end{proof}
+The two inequalities have different roles. Private variation depends on the squared oscillation envelope, whereas latent variation depends on the linear envelope weighted by information. In particular, querying coordinates of large oscillation controls the first term without any degree restriction. If the remaining target is still uncertain, the second term forces a paid observation with a definite information gain.
+\begin{proposition}[Guarded stage]\label{causal:prop:guard}
+For a stage of profile $(r,A)$ and tolerance $\tau$, there is a deterministic within-stage policy with posterior variance at most $\tau$ at exit. At most $r+\lfloor A^2/(2\tau)\rfloor$ of its queries are guard or large-oscillation queries. Every other query has conditional information gain strictly greater than $\tau/A^2$, when $A>0$. If $A=0$, only the guards need be queried.
+\end{proposition}
+\begin{proof}
+Read any unread guards. If $A=0$, the resulting section is constant. Otherwise, compute the oscillations $D_i$ of the section and query every remaining coordinate whose oscillation exceeds $2\tau/A$. There are at most $\lfloor A^2/(2\tau)\rfloor$ such coordinates because their sum is at most $A$. The choice is made from the section after guards, not from latent data. Restricting a function to a further coordinate value cannot increase any surviving oscillation, so at all subsequent transcripts
+\[
+ \sum_i D_i\le A,\quad \max_i D_i\le2\tau/A,\quad
+ w\le\tfrac14\sum_iD_i^2\le\tau/2.
+\]
+When $v>\tau$, Lemma~\ref{causal:lem:osc} gives $z>\tau/2$ and hence $\max_i I(\Theta;X_i)>\tau/A^2$. A sufficient choice is to maximize the label-average squared total variation in the first bound of \eqref{causal:eq:latentosc}: Pinsker gives the same information threshold for that coordinate. Use this latter rule, resolving ties in a fixed order, to select an unread released coordinate. Repeat while $v>\tau$. This is a deterministic policy, as the component posterior is computable from the known law and actual transcript. Once all released coordinates have been read, $v=0$, so the procedure terminates. No pathwise monotonicity of posterior variance is needed.
+\end{proof}
+\begin{corollary}[One target, deterministic depth]\label{causal:cor:fixed}
+For a single guarded target of profile $(r,A)$ and $0<\tau<1/4$, there exists a deterministic original-coordinate tree with mean-square error at most $\tau$ and depth at most
+\begin{equation}\label{causal:eq:fixed}
+ \min\left\{n,\ r+\left\lfloor\frac{A^2}{2\tau}\right\rfloor+\left\lceil\frac{A^2\CW(\nu)}{\tau}\right\rceil\right\}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Read the guards and the large-oscillation coordinates as in Proposition~\ref{causal:prop:guard}. If $A=0$, stop. Otherwise, after these queries the private variance is at most $\tau/2$ at every transcript and remains so. If $\CW=0$, the source mixture has zero residual information almost surely, hence the latent contrast in \eqref{causal:eq:latentosc} vanishes and no further query is needed.
+
+For $\CW>0$, take $b=\lceil A^2\CW/\tau\rceil$ further rounds; at each round query a coordinate maximizing the label-average squared total variation, freezing paths if all relevant coordinates have been read. At such a frozen path the variance is zero. Let $V_j$ be the expected posterior variance just before round $j+1$, for $0\le j\le b$, and let $G_j$ be its expected information gain. The first bound in \eqref{causal:eq:latentosc} and Pinsker for the selected coordinate imply $V_j\le\tau/2+(A^2/2)G_j$ for $j<b$. Expected posterior variance is nonincreasing under observation of a fixed target, by total variance. Consequently
+\[
+ V_b\le b^{-1}\sum_{j=0}^{b-1}V_j
+ \le\tau/2+\frac{A^2\CW}{2b}\le\tau.
+\]
+Lemma~\ref{causal:lem:drift} applies also when the starting transcript after the guard phase is random. Each coordinate is read at most once. The conditional mean at a leaf attains its posterior variance as squared-error risk.
+\end{proof}
+The depth result avoids converting an expected query bound into a worst-case depth by Markov's inequality. In the correlated case it provides an information term proportional to $\tau^{-1}$ without any additional failure parameter. The coefficient $A$ need not be small merely because the target has low degree.
+
+\subsection{The degree mechanism}\label{causal:sec:degree}
+We give the imported low-degree argument explicitly to show how it fits the same budget. The only non-elementary inputs specific to the degree mechanism are the finite-product influence and fractional-row bounds in \cite[Lemmas 3.1--3.2]{causal:WrightWyner} and the quadratic influence theorem in \cite[Theorem 1.1]{causal:WrightQ}. The following normalizations are used: if $|g|\le1$ and its degree is at most $d\ge1$, then on any finite product law
+\begin{equation}\label{causal:eq:prod}
+ \max_i\Inf_i^P(g)\ge c_0d^{-6}\Var_P(g)^{5/2}.
+\end{equation}
+For $0\le g\le1$, each point $x$ has a nonnegative fractional row $(a_i(x))$ of total mass at most $K_d$, satisfying $|g(x)-g(y)|\le\sum_{i:x_i\ne y_i}a_i(x)$ for all $y$. For degree at most two, centering $g$ by $1/2$ in the quadratic bound yields
+\begin{equation}\label{causal:eq:quad}
+ \max_i\Inf_i^P(g)\ge4\Var_P(g)^2/106.
+\end{equation}
+The value 106 is a conservative rational upper bound for the coefficient $105.41624\ldots$. Turturean's original general-degree theorem is for the uniform cube \cite{causal:Turturean}; the native finite-product versions above are the cited companion inputs.
+\begin{lemma}[Degree dichotomy, from \cite{causal:StagedNote}]\label{causal:lem:degree}
+For a posterior section $g$ with $0\le g\le1$, interaction degree at most $d$ and variance $v>0$, some original unread coordinate $i$ satisfies either
+\begin{equation}\label{causal:eq:dichotomy}
+ \E_\Theta\Inf_i^{P_\Theta}(g)\ge a v^p
+ \quad\hbox{or}\quad I(\Theta;X_i)\ge b v^3,
+\end{equation}
+where $(p,a,b)$ are as in \eqref{causal:eq:constants}.
+\end{lemma}
+\begin{proof}
+Couple each component marginal $p_{\theta i}$ maximally to $q_i=\E_\Theta p_{\Theta i}$. Realize all these couplings for a fixed $i$ using one reference $R_i\sim q_i$ and conditional draws $(Y_{\theta i})_\theta$ given $R_i$. Take the resulting finite seeds $U_i$ independently across coordinates and independently of the latent label. Thus for each fixed label $Y_\theta\sim P_\theta$ and $\Pr(Y_{\theta i}\ne R_i)=\TV(p_{\theta i},q_i)$. Set $G(\theta,U)=g(Y_\theta)$ and $F(U)=\E_\Theta G(\Theta,U)$. Then
+\[
+ v=\Var_U(F)+\E_U\Var_\Theta(G)=:\Var_U(F)+\ell.
+\]
+Because each coordinate of $Y_\theta$ is a function of the corresponding seed alone, $F$ has degree at most $d$ and range in $[0,1]$. By Jensen applied to independent resampling of seed $i$, $\Inf_i(F)\le\E_\Theta\Inf_i^{P_\Theta}(g)$. If $\Var_U(F)\ge v/2$, \eqref{causal:eq:prod} or \eqref{causal:eq:quad} proves the first alternative.
+
+Otherwise $\ell>v/2$. We use the elementary small-switch estimate: if coordinate pairs $(B_i,D_i')$ are independent across $i$ and each pair disagrees with probability at most $\eta\le1/2$, then
+\begin{equation}\label{causal:eq:switch}
+ \E\bigl(g(B)-g(D')\bigr)^2\le4d^2\eta.
+\end{equation}
+Indeed, for $\eta>0$ each pair law decomposes as $(1-\eta)$ times a law on the diagonal plus $\eta$ times a probability law. Interpolate each pair mixture by replacing $\eta$ with $s\in[0,1]$. The expected squared difference is a polynomial of degree at most $2d$, lies in $[0,1]$ throughout this interval, and vanishes at zero. Markov's polynomial inequality, after rescaling both intervals to $[-1,1]$, bounds its derivative in absolute value by $4d^2$. Integrate to $\eta$; the case $\eta=0$ is immediate.
+
+Suppose $\Pr_\Theta\{\TV(p_{\Theta i},q_i)>\eta\}\le w_0$ for every $i$. Replace $R_i$ by $Y_{\theta i}$ only on those large-switch coordinates, producing $Z_\theta$. The fractional-row bound at $R$, together with $|g(R)-g(Z_\theta)|\le1$, gives
+\[
+ \E_{\Theta,U}(g(R)-g(Z_\Theta))^2\le K_dw_0.
+\]
+The label is independent of the seeds, so the probability of belonging to the large-switch set can be averaged against each row weight at the fixed reference point. For a fixed label the pairs $(Z_{\theta i},Y_{\theta i})$ are independent across coordinates and disagree with probability at most $\eta$. Applying \eqref{causal:eq:switch}, Minkowski's inequality, and conditional least-squares optimality of $F$ gives
+\[
+ \ell\le\E(G-g(R))^2\le(\sqrt{K_dw_0}+2d\sqrt\eta)^2.
+\]
+Choose $w_0=v/(18K_d)$ and $\eta=v/(18d^2)$. They are admissible since $v\le1/4$, and the right side is $v/2$. This contradicts $\ell>v/2$. Some coordinate therefore has squared total variation exceeding $w_0\eta^2$ in label-average. Pinsker gives $I(\Theta;X_i)>2w_0\eta^2=v^3/(2916K_dd^4)$, establishing the second alternative.
+\end{proof}
+\begin{lemma}[Private energy drift]\label{causal:lem:energy}
+Within one fixed degree-$d$ stage, define
+\[
+ \mathcal P(u)=\E_{\Theta\mid u}\sum_{i\ \mathrm{released,unread}}\Inf_i^{P_\Theta}(g_u),
+\]
+where $g_u$ is the section of that stage's selected target. Then $0\le\mathcal P(u)\le d\,v(u)$ and, for a legal query $i$,
+\[
+ \mathcal P(u)-\E[\mathcal P(u')\mid u]=\E_{\Theta\mid u}\Inf_i^{P_\Theta}(g_u).
+\]
+\end{lemma}
+\begin{proof}
+For each product component the orthogonal Hoeffding expansion gives $\sum_i\Inf_i(g)=\sum_{S\ne\varnothing}|S|\norm{g_S}_2^2\le d\Var(g)$. Averaging and total variance give the cap. Given the label, conditioning on the queried coordinate and averaging its value preserves every other resampling influence in expectation, by independence. Only the queried influence disappears. Averaging over the posterior label gives the exact drift by the tower property.
+\end{proof}
+\begin{proposition}[Degree stage]\label{causal:prop:degree}
+For a degree stage with tolerance $\tau$, the expected number of its energy-type queries is at most the degree expression $L_t$ in \eqref{causal:eq:private}. Every information-type query has conditional information gain at least $b\tau^3$. At exit the posterior variance is at most $\tau$ almost surely.
+\end{proposition}
+\begin{proof}
+Use thresholds $s_0=1/4$ and $s_j=\max(2^{-j}/4,\tau)$ up to the first $s_j=\tau$. During phase $j$, apply Lemma~\ref{causal:lem:degree} while the posterior variance exceeds $s_j$; call the query energy-type if the first alternative is used and information-type otherwise. At phase entry $\mathcal P\le d s_{j-1}$. Every energy-type query has expected drop at least $a s_j^p$, and all other queries have nonnegative expected drop. Stopped finite-tree telescoping, conditionally on the phase entry, gives expected energy-type count at most $d s_{j-1}/(a s_j^p)$. These phases terminate because a complete observation of the released coordinates gives zero variance. The information-type query lower bound is $b\tau^3$. Sum the phase bounds and use $s_{j-1}\le2s_j$; all but possibly the final threshold are dyadic, so
+\[
+ \sum_j\frac{d s_{j-1}}{a s_j^p}
+ \le\frac{2d}{a}\left(1+\frac{1}{1-2^{-(p-1)}}\right)\tau^{1-p}.
+\]
+The estimate holds for every entry history and hence also unconditionally. Individual posterior variances may increase during a phase; only its stopping value is used at the next phase entry.
+\end{proof}
+
+\subsection{Composition, truncation and quantum targets}\label{causal:sec:composition}
+\begin{proof}[Proof of Theorem~\ref{causal:thm:main}]
+At each stage, run Proposition~\ref{causal:prop:guard} or Proposition~\ref{causal:prop:degree} according to its assigned profile. Each stage terminates and meets its posterior variance threshold. The expected number of private queries is bounded by $\sum_t L_t$. Let $B=\max_t B_t$. If $B=0$ there are no information-type queries. Otherwise every information-type query, in either profile, contributes at least $1/B$ to the conditional information drift. All other queries contribute nonnegatively. Lemma~\ref{causal:lem:drift} therefore bounds the expected number of information-type queries by $B\CW(\nu)$. This proves \eqref{causal:eq:main}.
+
+To enforce a pathwise budget $m$, use the same policy until its next requested query would exceed the cap; thereafter make no new queries, and at every deadline output the posterior mean of the target selected by the actual capped history. Couple the uncapped and capped policies on the same input. Their histories agree up to the attempted excess query. The probability of any abort is at most $\Pr(N\ge m+1)\le\beta$. At any deadline, whether an abort has occurred before that deadline is measurable from the actual history. Before abort the posterior risk is at most $\tau_t$; afterward it is at most $1/4$ since the actual selected target lies in $[0,1]$. Integrating gives \eqref{causal:eq:cap}, including the case where later selections differ between the two policies. For the simultaneous probability bound, on the no-abort event all estimates and targets agree with the uncapped policy. Apply a union bound and conditional Markov to the uncapped policy (without conditioning on future non-abort), and add the abort probability. This gives \eqref{causal:eq:prob}.
+\end{proof}
+
+\subsection{Finite adaptive instruments}
+The previous section handles scalar functions; quantum instruments provide one important source of admissible degree profiles. We state the interface precisely to avoid free postselection or a stronger quantum-state claim.
+\begin{proposition}[Instrument acceptance degree]\label{causal:prop:instrument}
+Let a finite quantum instrument tree have input-independent initial density of trace one, finite input-independent completely positive outcome maps whose sum at each instrument node is trace preserving, and terminal effects $0\le E_a\le I$. Its only input-dependent operations are controlled unitary queries
+\[
+ O_x=\sum_{i\in J}P_i\otimes U_i(x_i),
+\]
+where the address projectors are mutually orthogonal and sum to identity, and $U_i(x_i)$ are unitary. If every root-to-leaf path uses at most $T$ such queries, the total acceptance probability has interaction degree at most $2T$ and lies in $[0,1]$ on the full product.
+\end{proposition}
+\begin{proof}
+For each recorded history $a$ let $\rho_a(x)$ be its unnormalized branch density. Let $\mathcal V_d$ be the space of matrix-valued sums of functions depending on at most $d$ coordinates. Fixed linear maps preserve $\mathcal V_d$. Expanding $O_x\rho_a(x)O_x^*$ over address pairs shows that a query sends $\mathcal V_d$ into $\mathcal V_{d+2}$. Induction from the constant initial density gives $\rho_a\in\mathcal V_{2T}$ at all leaves. The acceptance probability is the sum of $\operatorname{Tr}(E_a\rho_a(x))$ over the leaves; the range follows from positivity and conservation of total trace. Branches of zero probability require no special normalization. This is the finite unnormalized-branch form of the quantum polynomial method \cite{causal:BBCMW,causal:InstrumentNote}.
+\end{proof}
+A history-selected instrument may depend on the classical entry transcript but, once selected, must be fixed as a function of the original released variables. Proposition~\ref{causal:prop:instrument} applies separately to every selected tree. Therefore Theorem~\ref{causal:thm:main} permits instrument acceptance targets with degree profile $d=2T$ alongside guarded classical targets, charging the same global information potential. Constant zero-query instrument targets have zero cost. For a standard finite-symbol query oracle, deferred measurement also leads to the ordinary circuit version of the degree statement; we do not claim the degree lemma as a new quantum polynomial method. The new conclusion is its placement in the mixed causal bound. The observer estimates a scalar acceptance probability, not the internal measurement record or a postselected state. Unbounded stopping, quantum input sources and continuous outcomes are not covered.
+
+\subsection{Structural scope and feedback}\label{causal:sec:classes}
+\subsection{Full fractional rows and diminishing differences}
+The guarded profile can hold for functions of unbounded degree. We recover a useful sufficient condition from the guarded-row research note \cite{causal:GuardNote}. Say that a function on a finite product has full-row cost at most $K$ if for each $x$ there exist nonnegative $a_i(x)$ of total mass at most $K$ with $|f(x)-f(y)|\le\sum_{i:x_i\ne y_i}a_i(x)$ for every $y$. Restricting a function to any section preserves this upper bound.
+\begin{proposition}[Diminishing-difference envelopes]\label{causal:prop:dr}
+Suppose that, after fixing at most $r$ guards, each resulting section $g$ is a function on a product of finite chains with decreasing differences, possibly after coordinate reversals depending on the guard values. If the original function has full-row cost at most $K$, then the following guarded profiles are valid: $A=K$ for nondecreasing sections; $A=2K$ for arbitrary binary sections; and $A=4K$ for arbitrary finite-chain sections.
+\end{proposition}
+\begin{proof}
+Decreasing differences means that every increment between two ordered values of one coordinate is nonincreasing in each other coordinate. For a nondecreasing section the maximum oscillation of each coordinate is attained by the change from its minimum to maximum value at the common minimal corner. Every full row there must pay the sum of these singleton changes; hence $D(g)\le K$. For a binary section the increment is sandwiched between its two extreme-context increments. Its absolute maximum is bounded by the sum of their absolute values; the two corner rows pay the two sums, giving $2K$. For an arbitrary chain, the increment between any two values is again sandwiched between those at the two extreme contexts. At either extreme context the range of the one-coordinate slice is at most twice its maximum absolute change from the corresponding extreme anchor. Summing these two anchored bounds gives $4K$. Coordinate reversals preserve oscillations and the full-row constraint. Apply the argument to every guard section.
+\end{proof}
+For example, on $\{0,1\}^n$, the function
+\[
+ g(x)=1-\prod_{i=1}^n\left(1-\frac{x_i}{2n}\right)
+\]
+has exact interaction degree $n$ (its full multilinear coefficient is nonzero), range bounded away from zero as $n\to\infty$, and $D(g)\le1/2$. Its guarded profile has $r=0$ and $A=1/2$ for every $n$ and every source law. The theorem thus gives a dimension-independent bound at fixed $\CW$ and accuracy even as degree grows. More generally, guard coordinates may select among many different high-order functions, provided all sections have a uniform oscillation envelope. The guard values must actually be read. No theorem here asserts that every bounded full-row cost admits a dimension-independent guard count or envelope. The fixed-global-guard obstruction in \cite{causal:GuardNote} rules out that general premise for unnormalized sums.
+
+\subsection{Closed-loop observation}
+Let a scalar system with state in $[0,1]$ evolve by
+\[
+ s_{t+1}=F_t(s_t,u_t,\xi_{t+1}),\qquad u_t=\pi_t(s_t).
+\]
+The initial state and innovations are functions of the finite input coordinates, released no later than their use. Assume the reference and approximate-control trajectories stay in $[0,1]$ for all inputs and admissible controls. Suppose $F_t$ is Lipschitz in state and control with constants $L_{s,t}$ and $L_{u,t}$ uniformly in the innovation, and $\pi_t$ is Lipschitz with constant $L_{\pi,t}$. For every possible fixed past control sequence, require that the resulting state pullback to the released coordinates admits a uniform profile from Definition~\ref{causal:def:profiles}. This condition concerns the state pullback, not just the local update map.
+\begin{corollary}[Causal closed-loop tracking]\label{causal:cor:feedback}
+Run the causal policy with the state pullback under its own past controls as its target, obtaining estimates $\widehat s_t$, then apply control $\widehat u_t=\pi_t(\widehat s_t)$. Let $e_t=\sqrt{\tau_t+(1/4-\tau_t)\beta}$ for the capped policy of Theorem~\ref{causal:thm:main}, or $e_t=\sqrt{\tau_t}$ for the uncapped policy. Put $\rho_t=L_{s,t}+L_{u,t}L_{\pi,t}$ and $c_t=L_{u,t}L_{\pi,t}$. With the same innovations and initial condition in the reference and approximate-control systems,
+\begin{equation}\label{causal:eq:feedback}
+ \norm{\widehat s_t-s_t}_2\le e_t+\sum_{j<t}c_j e_j\prod_{j<k<t}\rho_k.
+\end{equation}
+If $\rho_t\le\rho<1$, $c_t\le c$ and $e_t\le e$, the right side is at most $e(1+c/(1-\rho))$, uniformly over the horizon. No extra shared-information charge is incurred for changing controls.
+\end{corollary}
+\begin{proof}
+Write $z_t$ for the true state reached under the observer's past controls. At stage entry these controls are determined by the paid transcript, so the pullback $X\mapsto z_t(X)$ with the past controls frozen is an admissible selected target. The theorem bounds $\norm{\widehat s_t-z_t}_2\le e_t$. Pointwise, the two trajectories satisfy
+\[
+ |z_{t+1}-s_{t+1}|\le\rho_t|z_t-s_t|+c_t|\widehat s_t-z_t|.
+\]
+Apply Minkowski and iterate from $z_1=s_1$. A final triangle inequality yields \eqref{causal:eq:feedback}; the contraction bound follows from the geometric series. The argument uses no independence between successive innovations or errors. It is a same-innovation closed-loop tracking statement, not approximate bisimulation of arbitrary control systems.
+\end{proof}
+The hypotheses are nonempty, for instance for affine stable updates driven by averages of released innovation blocks, with nonnegative state, control and innovation coefficients summing to at most one. For fixed controls the state pullbacks are affine and hence have degree one. Bounded-oscillation nonlinear state pullbacks can instead use the guarded profile. The tracking estimate is a mean-square consequence of the observation theorem; stability propagates observation error rather than supplying a separate information resource.
+
+\subsection{Two lower bounds}\label{causal:sec:lower}
+The private and shared dependence in Corollary~\ref{causal:cor:fixed} cannot both be removed. The following separate witnesses leave open the optimal joint dependence on $\CW$ and $\tau$.
+\begin{proposition}[Inverse tolerance is necessary]\label{causal:prop:meanlower}
+Let $X_1,\ldots,X_k$ be independent fair bits, and $f(X)=k^{-1}\sum_iX_i$. Then $D(f)=1$ and $\CW=0$. For every deterministic adaptive tree of depth at most $m\le k$ and every leaf estimator, its mean-square error is at least $(k-m)/(4k^2)$. In particular at tolerance $\tau=1/(8k)$ one needs at least $k/2=1/(16\tau)$ queries.
+\end{proposition}
+\begin{proof}
+Every leaf fixes at most $m$ bits; the remaining bits are still independent and fair. The posterior variance of their contribution is at least $(k-m)/(4k^2)$. Conditional means minimize squared error. Integrate over leaves. The formula is attained by reading any $m$ distinct coordinates and averaging the unseen coordinates under their prior.
+\end{proof}
+\begin{proposition}[Linear common information is necessary at fixed tolerance]\label{causal:prop:cwlower}
+For every even integer $k\ge2$, there exist a binary source of length $n=16k$ and a globally $[0,1]$-valued function $f$ with $D(f)\le4$ and $\CW=k\log2$ such that every deterministic adaptive tree of depth $m<k/2$ has mean-square error at least $3/16$. Thus for tolerance $1/8$ the query depth is at least $\CW/(2\log2)$.
+\end{proposition}
+\begin{proof}
+Choose an $n\times k$ binary matrix $M$ with $\operatorname{wt}(Mz)\ge n/4$ for every nonzero $z\in\mathbb F_2^k$. Such a matrix exists: take independent uniform binary rows, so for a fixed nonzero $z$ the weight has binomial distribution with mean $n/2$. The Hoeffding tail bound gives probability at most $e^{-n/8}$ of weight below $n/4$. A union bound over fewer than $2^k$ vectors is less than one for $n=16k$. The matrix is injective. Let $X=MZ$ for uniform $Z$.
+
+On the code $\mathcal C=\operatorname{im}M$ set $f(Mz)=(1+(-1)^{q(z)})/2$, where $q(z)=\sum_{i=1}^{k/2}z_i z_{i+k/2}$ over $\mathbb F_2$. This function has a globally bounded extension of coordinate oscillation at most $4/n$ per coordinate: define on all binary words
+\[
+ f(x)=\min\left(1,\ \min_{c\in\mathcal C}\{f(c)+(4/n)d_H(x,c)\}\right).
+\]
+The code distance ensures the expression agrees with the original values on the code. Each distance function is $1$-Lipschitz in Hamming distance, and taking a minimum and clipping preserve the Lipschitz constant. Hence $D(f)\le4$.
+
+The support of any positive-weight product component in a mixture representing the uniform code law is a product rectangle contained in $\mathcal C$. A rectangle with more than one word contains a pair at distance one, contradicting the code distance. Thus each component is a point mass; $H(X\mid\Theta)=0$ and $\CW=H(X)=k\log2$.
+
+A transcript of at most $m$ original-coordinate queries is a system of linear parity equations in $Z$, even for an adaptive tree: at a given leaf the query labels are fixed by that leaf's history. Every positive-probability leaf is a uniform affine subspace $z_0+U$ with $\dim U\ge k-m$. The polar form of $q$, $B(v,w)=q(v+w)-q(v)-q(w)$, is nondegenerate and alternating on $\mathbb F_2^k$. Squaring the bias of $(-1)^q$ on this affine space and changing variables yields
+\[
+ \left|\E_{v\in U}(-1)^{q(z_0+v)}\right|^2
+ \le \frac{|U\cap U^\perp|}{|U|}\le 2^{k-2\dim U}\le 2^{-k+2m}.
+\]
+For the first inequality, the inner average over $v$ of $(-1)^{B(v,w)}$ is zero unless $w\in U\cap U^\perp$; the remaining phase has absolute value one. The dimension of $U^\perp$ is $k-\dim U$ by nondegeneracy. If $m<k/2$, the squared bias is at most $1/4$, so the conditional variance of the binary target is at least $(1-1/4)/4=3/16$ at every leaf. Integrating proves the lower bound for every estimator.
+\end{proof}
+The quadratic sign construction uses a standard bent function and a standard Hamming-Lipschitz extension; the point here is that the witness has a constant global oscillation envelope while the source has exactly computable Wyner information. It does not prove that the product $\CW/\tau$ is jointly necessary.
+
+
+\endgroup

@@ -1,0 +1,65 @@
+\section{What survives in a history}\label{sec:hist}
+A determination law for a state can leave open a determination law for motion. For a Hamiltonian $H$ and orthogonal alternatives $\sum_c P_c=1$, let $i\hbar\dot\rho=[H,\rho]$. With fixed projectors and $\hbar>0$ set
+\[
+ p_c=\Tr(P_c\rho),\qquad
+ J_{cd}=\frac2\hbar\Im\Tr(P_c H P_d\rho).
+\]
+Then $J_{cd}=-J_{dc}$ and $\dot p_c=\sum_d J_{cd}$. The following results concern three distinct questions. Can one recover the current from the record? How does a positive history realize it? Which features survive a reduction in resolution?
+
+\subsection{The current left undetermined by a marginal}
+Let $C\le\mathbb F_2^n$ be a binary linear code, $U\le C$ and retain the label of the coset $x+U$ together with its unnormalized reduced matrices on every set of at most $k$ sites. The corresponding linear observation is $M_{k,U}$. The target $\mathcal J_H$ is the whole list of currents on the individual computational basis edges. Write $B_H$ for the nonzero differences $b$ with $H_{x,x+b}\ne0$ somewhere in the code. All statements refer to all input density matrices supported on $\mathcal H_C$.
+
+\begin{theorem}[Exact recovery of a prescribed current]\label{thm:current}
+Recovery is possible precisely when $\ker M_{k,U}\subseteq\ker\mathcal J_H$ on Hermitian matrices. At full order this is equivalent to $B_H\subseteq U$. When that inclusion holds, the least sufficient order is
+\begin{equation}\label{eq:current17}
+ k_J=\max_{b,\alpha\ {\rm relevant}}\ \min_{a\in\alpha}
+          |\operatorname{supp}a\cup\operatorname{supp}b|,
+ \qquad \alpha\in\mathbb F_2^n/U^\perp ,
+\end{equation}
+with empty maximum zero. For $b\in B_H$ retain odd $\alpha\cdot b$ when some coupling on the difference has nonzero real part, and even $\alpha\cdot b$ when some coupling has nonzero imaginary part. The finest compatible coset record has $U=\Span B_H$, and this choice minimizes the required order among compatible coset records.
+\end{theorem}
+\begin{proof}
+Linear factorization suffices. Conversely, any kernel witness is traceless by normalization and gives two nearby positive states on opposite sides of the maximally mixed code state. If an edge crosses cosets its coherence disappears upon pinching. Choose its phase to change that current. When every edge is internal the full flagged blocks suffice.
+
+Within a fixed coset, take characters of the entries $x\mapsto\rho_{x,x+b}$ in translated coordinates. Hermiticity gives $\overline{\widehat\rho_b(\alpha)}=(-1)^{\alpha\cdot b}\widehat\rho_b(\alpha)$. A flip by $b$ times a sign character $a$ has support the union in \eqref{eq:current17}. Its expectation reads that coefficient up to a known phase. Conversely the Pauli basis on each support supplies only these coefficients, since a compressed flip must join two words in the block. Thus the minimum in \eqref{eq:current17} is the exact cost of one coefficient. A missing relevant character, inserted together with the Hermitian reverse edge in the corresponding block, changes a current. An irrelevant one contributes zero by the parity rule. Finally enlarging $U$ merges blocks and refines the character classes modulo $U^\perp$ into smaller sets of representatives. All lifts of a relevant character remain relevant, proving monotonicity.
+\end{proof}
+
+The same proof counts all accessible real parameters. With the flags included the rank is the number of cosets times the number of pairs $(b,\alpha)$ with $b\in U$ of cost at most $k$. A character at odd parity contributes one imaginary parameter, an even one contributes one real parameter. At $k=n$ the missing entries are the intercoset coherences. Equation~\eqref{eq:radius17} measures the largest effect a missing direction can have on any linear combination of currents.
+
+\subsection{Realization and cancellation}
+A nonnegative traffic $F_{cd}$ from $d$ to $c$ realizes the current when $F_{cd}-F_{dc}=J_{cd}$. For positive populations it yields the jump rate $F_{cd}/p_d$. At a zero population impose zero outgoing traffic. For the minimal choice this follows from positivity of $\rho$, which kills the corresponding coherences. On a finite time interval with a defined nonexplosive process these rates reproduce the one-time populations by the forward equation \cite{DGTZ}.
+
+\begin{proposition}[Current and history]\label{prop:cancel}
+All such nonnegative traffic is $F=J_++S$, where $S$ is symmetric and entrywise nonnegative, with diagonal traffic omitted. For a partition $\pi$ sum over edges connecting distinct blocks, discarding internal ones. Then
+\begin{align}
+ S_{\pi}&=\pi_*S+\Gamma_\pi(J),&
+ \Gamma_\pi(J)&=\pi_*J_+-(\pi_*J)_+\ge0,\label{eq:cancel}\\
+ \Gamma_{\sigma\pi}(J)&=\sigma_*\Gamma_\pi(J)+\Gamma_\sigma(\pi_*J).\nonumber
+\end{align}
+The least traffic is unique. Among edge-local laws depending only on the current with the same positively homogeneous scalar rule on every oriented edge, the solutions are $F_{cd}=[J_{cd}]_++\alpha|J_{cd}|$ with $\alpha\ge0$.
+\end{proposition}
+\begin{proof}
+On each edge subtract the smaller of the two nonnegative entries. The remainder is exactly the positive part in each orientation. The excess after summation is the minimum of the two sums of opposite positive parts. It is symmetric and nonnegative. Add and subtract $\sigma_*(\pi_*J)_+$ to obtain the composition formula. For the scalar rule $f$, $f(1)-f(-1)=1$. Homogeneity on the two half-lines leaves just $\alpha=f(-1)$.
+\end{proof}
+
+For example, fine currents $+3$ and $-2$ across one cut give a coarse current of one. With minimal fine traffic the coarse fluxes are three and two, so two units of activity in each direction are invisible in the net flow. Even perfect determination of $J$ leaves the choice of $S$ open. Exclusion of simultaneous opposite elementary flows selects $S=0$ as a physical postulate. A sum over the number of events cannot by itself measure a geometric volume if additions of symmetric traffic are observationally invisible.
+
+\pp{The general transport identity} Let $D:E\to B$ denote a linear record, $s$ a possibly nonlinear section and $x=s(b)+v$. A linear change of conditions $T$ covering $T_B$ sends the hidden part to $T v+\Delta_T(b)$ with $\Delta_T=T s-s'T_B$. For successive maps $T,U$,
+\[
+  \Delta_{UT}=U\Delta_T+\Delta_U T_B.
+\]
+This follows by inserting the intermediate representative $Us'T_B$. Taking the antisymmetric part as $D$ and $J_+$ as section gives \eqref{eq:cancel}. The same distinction between a transported representative and the representative chosen after transport will matter for finite clock sectors in Section~\ref{sec:nested}.
+
+\subsection{An observable difference between occupation and escape}
+For a pure state initially in an alternative $P$ made of basis configurations, put $Q=1-P$, $a(t)=\|QH_tP\|/\hbar$, $I=\int_0^t a(s)\,\dd s$, and bound the cross-block rank by $r$. Let $R_S$ be the integrated symmetric traffic from $P$ to $Q$. Then
+\[
+ p_Q(t)\le I^2,\qquad
+ \Pr(\text{first exit by }t)\le\min\{1,(1+\sqrt r)I^2/2+R_S\}.
+\]
+Indeed $\|Q\psi_t\|\le I$ by variation of constants for the diagonal blocks. The sum of the absolute crossing currents is at most $2\sqrt r\,a(t)\|P\psi_t\|\|Q\psi_t\|$ by Cauchy--Schwarz over matrix entries and the rank bound for the Frobenius norm. The outgoing positive part is half the sum of this absolute current and $\dot p_Q$. Integrate and bound first exit by expected outward crossings.
+
+For a sharp comparison take $r=4^j$ and the orthogonal symmetric matrix $W=((A-2I_4)/2)^{\otimes j}$, where $A$ is the $4\times4$ all-ones matrix. Its row sum is one and every absolute entry is $1/\sqrt r$. Use $W$ as both off-diagonal blocks of $H/\hbar$, zero diagonal blocks and a uniform unit vector $u$ in $P$. Then $\psi_t=(u\cos t,-iu\sin t)$. Until $\pi/2$, each starting site has total minimal outgoing rate $(1+\sqrt r)\tan t$, since the sum of the positive entries in a column is $(1+\sqrt r)/2$. Integration gives
+\[
+ p_Q(t)=\sin^2 t,\qquad \Pr(\text{first exit by }t)=1-\cos^{1+\sqrt r}t .
+\]
+The same one-time occupation law can therefore conceal different histories. The next question concerns the information that must be identified when the order of clock advances itself is forgotten.

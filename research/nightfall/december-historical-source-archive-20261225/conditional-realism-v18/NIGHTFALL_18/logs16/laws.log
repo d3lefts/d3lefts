@@ -1,0 +1,34 @@
+PASS forty terms, c^2 = +1.0: the laws that close are the cosmological constant, Einstein, and five renamings of the momentum [dimension 7, next singular value 9e-06 against 1e-13]
+PASS forty terms, c^2 = -0.7: the laws that close are the cosmological constant, Einstein, and five renamings of the momentum [dimension 7, next singular value 9e-06 against 7e-14]
+PASS c^2 = 0: every term without derivatives of the metric closes, and otherwise only renamings [dimension 19 = 15 + 4]
+PASS laws that do not close: curvature squared, kinetic coefficient 1/3, fourth powers of the rate, square root of the rate, curvature times rate, not a gradient
+PASS the identity (6.13) behind step 1 of the proof holds for Lagrangians of any form [exp(R/5+v.v) 8e-10, Ric.v.v 6e-13, lapRic.v 3e-12, R sqrt(1+v.v) 5e-10]
+PASS three dimensions of space: the symmetric form in four arguments vanishes, and it determines Phi; in two dimensions neither holds
+PASS a tilt changes H_y by -gamma_y H_e^2, so commuting advances need gamma_y = 0
+PASS with a constant c^2 the pressure -H_s/H_e and rho + P = -H/(s H_e) are the same on all instants
+PASS rho + P from the inertia: H_e/(2 s H_y) times 1 - v^2/c^2 is -H/(c^2 s H_e)
+PASS clocks with their own energy: at rest c^2 = E_0/m with 1/2m = dE/d(p^2) at fixed weight
+PASS without matter: a function of the energy density used in its place multiplies gamma by the square of its derivative
+PASS a scalar closes when its Lagrangian is any function of X = (rate^2 - c^2 |grad|^2)/2
+PASS equations of motion obtained by differentiation agree with finite differences of the clock energies
+PASS the relation {E(n),E(m)} = J(xi) holds for four laws of different form [largest deviation 2e-14]
+PASS and fails for six others [smallest deviation 1e-02]
+PASS closure and one metric of events: Born-Infeld scalar, clocks: dust [order leaves 2e-08, metric of an event changes by 2e-08]
+PASS closure and one metric of events: Born-Infeld scalar, clocks: stiff fluid [order leaves 1e-08, metric of an event changes by 2e-09]
+PASS closure and one metric of events: matter that feels curvature, clocks: dust [order leaves 2e-05, metric of an event changes by 4e-06]
+PASS closure and one metric of events: matter that feels curvature, clocks: stiff fluid [order leaves 1e-05, metric of an event changes by 1e-06]
+PASS closure and one metric of events: four derivatives of the metric, clocks: dust [order leaves 2e-08, metric of an event changes by 1e-08]
+PASS closure and one metric of events: four derivatives of the metric, clocks: stiff fluid [order leaves 1e-08, metric of an event changes by 2e-09]
+PASS closure and one metric of events: Einstein and Klein-Gordon, clocks: dust [order leaves 2e-08, metric of an event changes by 2e-08]
+PASS closure and one metric of events: Einstein and Klein-Gordon, clocks: stiff fluid [order leaves 2e-08, metric of an event changes by 2e-09]
+PASS neither closure nor a metric of events: curvature squared added [order leaves 1e-01, metric of an event changes by 2e-03]
+PASS neither closure nor a metric of events: fourth power of the momentum added [order leaves 4e-01, metric of an event changes by 8e-02]
+PASS neither closure nor a metric of events: Born-Infeld scalar with its own speed [order leaves 5e-02, metric of an event changes by 5e-04]
+PASS neither closure nor a metric of events: curvature coupling without its partner terms [order leaves 1e+00, metric of an event changes by 1e-02]
+PASS neither closure nor a metric of events: a function of Einstein's energy, with matter [order leaves 4e-01, metric of an event changes by 5e-02]
+PASS neither closure nor a metric of events: Galilean matter [order leaves 2e-01, metric of an event changes by 2e-03]
+PASS clocks whose rate depends on the matter at their place close as well [2e-08, 2e-08]
+PASS clocks whose rate depends on the curvature do not [2e-01, 2e-01]
+PASS evolved along three processes: one Lorentzian metric at common events for three laws outside the class [Born-Infeld scalar 6e-09, lengths differ by 6e-03; matter that feels curvature 9e-06, lengths differ by 2e-02; four derivatives of the metric 6e-09, lengths differ by 6e-03]
+PASS and none for two others [curvature squared added 7e-04; fourth power of the momentum added 1e-02]
+laws.py: 33 passed, 0 failed

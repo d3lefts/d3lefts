@@ -1,0 +1,11 @@
+name = "ConditionalRealism"
+version = "1.0.0"
+defaultTargets = ["ConditionalRealism"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "ConditionalRealism"

@@ -1,0 +1,15 @@
+PASS energy cone gap
+PASS primitive chart
+PASS energy chart
+PASS dE/da
+PASS dE/db
+PASS clock law
+PASS inverse root
+PASS pressure derivative threshold
+PASS acoustic determinant
+PASS constant expansion curved slice
+PASS fold and Jordan controls
+PASS pullback canonical sign and nondegeneracy
+PASS Moyal coefficients, metric translation and non-affine negative control
+PASS outside-span witness, residual 512/2205
+PASS 105 positive-offset triple/intersection cases in one four-profile span

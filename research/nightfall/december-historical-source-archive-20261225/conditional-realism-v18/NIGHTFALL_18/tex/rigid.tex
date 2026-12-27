@@ -1,0 +1,73 @@
+\section{Rigidity of the metric Hamiltonian}\label{sec:rigid}
+We now use the normal bracket. The split in Theorem~\ref{thm:split} implies that
+\begin{equation}\label{eq:G}
+ \{\ee_{\rm g}(n),\ee_{\rm g}(m)\}
+       -c^2\int \xi^i g_i,\qquad g_i=-2\nabla_j p^j{}_i ,
+\end{equation}
+has zero variation with respect to $p$. Even this weaker identity is enough. Kucha\v r \cite{Kuchar74} obtained ADM uniqueness for a metric representation of the hypersurface deformation law by a functional Legendre transformation. We use his method. Our input at this stage is the momentum variation of the bracket defect in \eqref{eq:G}. The inference of the bracket from measured continuations in Sections~\ref{sec:result}--\ref{sec:form} is a separate step. The argument below uses two variations and a polarization in three dimensions in place of a momentum expansion.
+
+\begin{theorem}[Metric rigidity]\label{thm:rigid}
+Let $e_{\rm g}$ be a smooth natural weight-one density of a positive metric, its finite jets and the undifferentiated symmetric momentum on a connected open jet domain. Suppose $c^2\ne0$ and \eqref{eq:G} has zero $p$ variation for all compactly supported $n,m$. For metric jets above second order assume the momentum Hessian invertible. Then \eqref{eq:G} vanishes. Locally a canonical shift $\bar p^{ij}=p^{ij}-G^{ij}[q]$ by a closed divergence-free natural one-form gives
+\begin{equation}\label{eq:einstein}
+ \boxed{\displaystyle
+ e_{\rm g}=\frac{\alpha}{s}
+ \left(\bar p_{ij}\bar p^{ij}-\frac12\bar p^2\right)
+ -\frac{c^2}{\alpha}s R+s\beta .}
+\end{equation}
+Here $\bar p=q_{ij}\bar p^{ij}$, $R$ is scalar curvature and $\alpha\ne0,\beta$ are constant on the connected domain.
+\end{theorem}
+\begin{proof}
+First work on a regular patch. Appendix~\ref{app:regular} supplies regularity for order at most two. Set $v_{ij}=\partial e_{\rm g}/\partial p^{ij}$. At fixed metric jets the inverse function theorem gives a smooth inverse on a product neighbourhood. All variations can be made inside that chart. Define $L=p^{ij}v_{ij}-e_{\rm g}$ there. Then $L_v=p$ and the linearization $\mathsf D L[u]$ in the metric at fixed $v$ is minus that of $e_{\rm g}$ at fixed $p$.
+
+Use $\int\xi^i g_i=\int p^{ij}(\Lie_\xi q)_{ij}$. The cross-gradient terms in the symmetrized derivative of $\xi$ cancel. Hence
+\begin{equation}\label{eq:L}
+ \int\left(n\,\mathsf D L[mv]-m\,\mathsf D L[nv]
+  +2c^2 L_{v_{kl}}(n\nabla_k\nabla_l m-m\nabla_k\nabla_l n)\right)
+\end{equation}
+is independent of $v$. Indices here and below are paired using the integrated contraction of a weight-zero tensor with a weight-one dual density. In local components, if $T[u]^A=\sum_I T^{AB,I}\partial_Iu_B$, then $(T^*w)^B=\sum_I(-\partial)_I(T^{AB,I}w_A)$, where $A,B$ index symmetric pairs. Covariant derivatives reverse order and include the density connection. Compact supports remove boundary terms.
+
+\pp{Two variations} Put $M=L_{vv}$, $T=\mathsf D(L_v)$ and $\mathsf R=T-T^*$. In the second variation in $w,u$, terms where one derivative hits the explicit $v$ inside $mv$ or $nv$ are
+\[
+ \int n\big(u\cdot T[mw]+w\cdot T[mu]\big)-(n\leftrightarrow m).
+\]
+Moving derivatives off $u$ leaves $n\mathsf R[mw]-m\mathsf R[nw]$. All other terms are algebraic in $w,u$. Taking $n=1$ locally and using arbitrary $u$ gives
+\begin{equation}\label{eq:R}
+ [\mathsf R,m]w
+ =-\left(\mathsf D M[mv]-m\mathsf D M[v]+2c^2
+                  \frac{\partial M}{\partial v_{kl}}\nabla_k\nabla_l m\right)w .
+\end{equation}
+Symmetry of the third velocity derivative is used here. If $\mathsf R$ has order $d\ge2$, the left side contains $d$ times its principal coefficient contracted with $\partial m$ and $\partial^{d-1}w$. Independent jets force this coefficient to vanish. Descending gives order at most one, so $[\mathsf R,m]=\mathsf R^k\partial_km$.
+
+If $M$ involves metric derivatives of order $r\ge3$, the coefficient of $\partial^{r-1}m$ in $\mathsf D M[mv]$ contains $r M_{q_{,I}}\partial v$ with indices symmetrized. Lower orders contribute no $\partial v$ to that coefficient. For $r>3$ the coefficient must vanish. For $r=3$ it is fixed by the Hessian term of \eqref{eq:R}, which contains no derivatives of $v$. Since $\partial v$ is independent in the Legendre chart, the top derivative of $M$ is zero. Thus $M$ has order at most two.
+
+\pp{The dimension-dependent step} Natural second-order tensors can be evaluated in geodesic normal coordinates. The metric second derivatives there are determined by curvature, which in dimension three is determined by Ricci. Hence $M=M(q,\Ric,v)$. Suppress its two original symmetric pairs. Put $\Phi^{mn}=\partial M/\partial R_{mn}$ and $U^{cd,kl}=\partial M/\partial q_{cd,kl}$. The Ricci principal part gives
+\begin{equation}\label{eq:U}
+ U^{cd,kl}=-\tfrac12\left[
+ \Phi^{cd}q^{kl}+\Phi^{kl}q^{cd}
+ -\tfrac12(\Phi^{ck}q^{dl}+\Phi^{cl}q^{dk}+\Phi^{dk}q^{cl}+\Phi^{dl}q^{ck})\right].
+\end{equation}
+This exchanges the last two pairs freely. The first two exchange by symmetry of $M$. For the remaining exchange use the vanishing order-two coefficient of $\mathsf R$. Higher coefficients of $T$ are independent of $v$ since differentiating them gives higher jet derivatives of $M$, already zero. Their adjoints, even after derivatives fall on those coefficients, are independent of the full $v$ jet. Differentiate the order-two identity in $v$. The order-two principal adjoint transposes the output and input pairs. This exchanges the first and third pairs of $U$. Thus $U$ is a symmetric four-linear form on symmetric matrices.
+
+By \eqref{eq:U} the form vanishes when two arguments equal the same square $k\otimes k$. Any symmetric matrix in three dimensions is a signed sum of three such squares. In four copies of the same matrix every expanded term repeats a square. The diagonal polynomial vanishes, so polarization gives $U=0$. Contracting \eqref{eq:U} with $q_{kl}$ gives $-(\Phi^{cd}+q^{cd}\Tr_q\Phi)/2$, which forces $\Phi=0$ by tracing again. Thus $M=M(q,v)$ and the difference of metric variations in \eqref{eq:R} vanishes. Independent second derivatives of $m$ and $c^2\ne0$ give $M_v=0$.
+
+\pp{The potential} Locally $L=L_0+G^{ij}v_{ij}+\tfrac12v\cdot M(q)v$. We can compare degrees in \eqref{eq:L} on any open patch of velocities without including the origin. Let $\mathcal V(n)=\delta\int nL_0/\delta q$. The degree-one part contracts $v$ against
+\[
+ m\mathcal V(n)-n\mathcal V(m)+2c^2 M^{kl,\cdot}
+       (n\nabla_k\nabla_l m-m\nabla_k\nabla_l n).
+\]
+Set $m=1$ locally to get $\mathcal V(n)-n\mathcal V(1)=2c^2M^{kl,\cdot}\nabla_k\nabla_l n$. At highest positive order $r$ the coefficient of $\partial_I n$ is $(-1)^r\partial L_0/\partial q_{,I}$. Hence only second jets or lower occur, and the second-jet coefficient depends on $q$ alone. Injectivity in \eqref{eq:U} makes $L_0$ affine in Ricci. The natural symmetric coefficient is a constant multiple of $s q^{ij}$. Even with orientation a single alternating tensor cannot contract metrics and one symmetric Ricci tensor to a pseudoscalar. Thus $L_0=s(aR+b)$. Varying the curvature density gives
+\[
+ \mathcal V(n)^{ij}-n\mathcal V(1)^{ij}
+   =a s(\nabla^i\nabla^j n-q^{ij}\Delta n),\qquad
+ 2c^2 M^{ij,kl}=a s(q^{i(k}q^{l)j}-q^{ij}q^{kl}).
+\]
+
+\pp{The linear term} Put $\Omega=\mathsf D G-(\mathsf D G)^*$. Degree two gives $\int n v\cdot\Omega[mv]=0$ for all tests and velocities. The order of $\Omega$ is at most one by \eqref{eq:R}, since $M$ has no metric derivatives. The first-order coefficient is symmetric in the two pairs by skew adjunction. Localize with $n$ and choose $m=0$ at the point with arbitrary gradient. The resulting zero quadratic form in $v$ makes that coefficient zero.
+
+The remaining multiplication tensor is antisymmetric in its two pairs and represents, up to sign, the exterior derivative of the one-form $G$ on metrics. It is closed. If its highest metric jet order were $r\ge2$, closure would make the cyclic sum of $\int\mathsf D\Omega[x](u,w)$ zero. Integrating off $x$, the first term alone contains $\partial u\,\partial^{r-1} w$ with coefficient $\pm r$ times the top jet derivative of $\Omega$. Independent jets kill this coefficient. Descend and use normal coordinates to eliminate first derivatives. No tensor made from $q$ alone is symmetric within each pair and antisymmetric between the two pairs. Therefore $\Omega=0$.
+
+On a star-shaped chart a primitive is $\int_0^1\!\int (q-\hat q)\cdot G[\hat q+t(q-\hat q)]\,\dd t$, with compact variations. Thus the shift is canonical. Infinitesimal covariance and Cartan's formula make the contraction $\int G^{ij}(\Lie_\eta q)_{ij}$ locally constant on metric space for each fixed compact $\eta$. Its density after integration by parts is consequently independent of the metric and invariant under local diffeomorphisms. No nonzero covector density is invariant under all such changes. Hence $\nabla_iG^{ij}=0$, also annihilating the degree-zero term in \eqref{eq:L} at the evaluated $\xi[q]$.
+
+Finally $\bar p^{ij}=as(v^{ij}-q^{ij}\Tr_q v)/(2c^2)$, with $a\ne0$ by regularity. Taking the Legendre transform yields \eqref{eq:einstein} with $\alpha=c^2/a$, $\beta=-b$. On overlaps the momentum Hessian fixes $\alpha$, the linear term fixes $G$ and the remainder fixes $\beta$. The constants therefore agree along chains of regular charts. Appendix~\ref{app:regular} completes the extension.
+\end{proof}
+Four independent squares in dimension four do not force a repetition. Indeed the polarized determinant survives this particular test. Higher-dimensional representations require a separate analysis \cite{TZ}.

@@ -1,0 +1,13 @@
+Weyl design det -177147/12500 rank 10
+Full curvature design det -301989888/48828125 rank 20
+Mean identity and de Sitter coefficient PASS
+100 exact rational tensor recovery controls PASS
+corner-only cumulative rank, frame -1 : 9
+corner-only cumulative rank, frame 0 : 16
+corner-only cumulative rank, frame 1 : 20
+corner-only determinant -1536/48828125
+corner-only design [(-1, (1, 0, 0)), (-1, (-1, 0, 0)), (-1, (0, 1, 0)), (-1, (0, -1, 0)), (-1, (0, 0, 1)), (-1, (0, 0, -1)), (-1, (3/5, 4/5, 0)), (-1, (3/5, 0, 4/5)), (-1, (0, 3/5, 4/5)), (0, (1, 0, 0)), (0, (0, 1, 0)), (0, (0, -1, 0)), (0, (0, 0, 1)), (0, (3/5, 4/5, 0)), (0, (3/5, 0, 4/5)), (0, (0, 3/5, 4/5)), (1, (1, 0, 0)), (1, (0, 1, 0)), (1, (0, 0, 1)), (1, (3/5, 0, 4/5))]
+corner-only infinity norm inverse 155/4
+positive smooth design determinant -1171875/11672468669822098432 rank 20
+positive smooth design infinity norm inverse 217/2
+100 positive-probe exact tensor controls PASS

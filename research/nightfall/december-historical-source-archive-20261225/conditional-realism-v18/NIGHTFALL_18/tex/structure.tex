@@ -1,0 +1,51 @@
+\section{Structure, statistics and observable order}\label{sec:structure}
+A record admits several operations with different costs. One may take linear combinations of available means. One may also request a new experiment, or repeatedly compose transformations. Multiplication of numerical means is always possible, but the mean of an operator product may require new data. This difference explains why the same code can have a low-order geometry and a high-order quantum state.
+
+\subsection{The physical inputs to the statistical model}
+Here is one route from observations to the finite matrix model used below. For finite-dimensional histories, identify preparations when they give the same probabilities for all future words. The span of the resulting evaluation rows carries the cone of nonnegative mixtures and the normalization functional $u$. Use a closed, pointed, generating state cone, and suppose $u$ is an interior point of the dual cone. We specify where the additional operational conditions enter \cite{BGW,BWJ}.
+
+\pp{Reciprocity} Let $V$ be the state space and $E=V^*$. Assume that for each normalized interior $a$, a positive map $D_a:E\to V$ sends $u$ to $a$ and maps the allowed effects onto the whole order interval $[0,a]$. At one reference point suppose $b(f,g)=g(D_{a_0}f)$ is symmetric positive semidefinite even on signed effects. Scaling the interval about zero shows that $D_a$ maps the positive cone onto the state cone. It is surjective on the spans, hence invertible. Its inverse is positive, so the effect interval is exhausted. Products $D_aD_{a_0}^{-1}$ and scalings establish homogeneity. Invertibility makes $b$ nondegenerate, hence positive definite, and $b$ identifies the cone with its dual.
+
+\pp{Composition} Use the finite-dimensional homogeneous self-dual cone classification. The following explicit composition condition suffices for the numerical field of a simple sector. Assume that its repeated self-composites remain simple and have multiplicative rank and dimension. If the rank and dimension are $r,m$ with $r\ge2$, the ratios for repeated squaring are $(m/r^2)^{2^j}$. At rank $s\ge4$ the simple Jordan list gives dimensions $s(s+1)/2,s^2,s(2s-1)$, so every such ratio lies between $1/2$ and $2$. Consequently $m=r^2$. Inspecting the rank-two spin factors and the rank-three exceptional case leaves the complex Hermitian cone, with the four-dimensional spin factor equal to the complex two-level system. Rank one is classical. This argument explicitly uses the composition condition. It is stronger input than the existence of a predictive quotient.
+
+Choose the usual complex tensor identifications, compatible across groupings, with the trace pairing. Positivity of a branch even with arbitrary untouched ancillas is complete positivity. The finite-dimensional model thus has density operators, effects and completely positive instruments. The remaining proofs also apply if this model is taken directly as input.
+
+\subsection{What a product of allowed observations adds}
+For $C\subset\{0,1\}^n$ let $\mathcal H_C$ have computational basis indexed by $C$. Compress the observables on at most $k$ sites to this space. Let $S_k$ be their complex linear span and $\mathcal B_k$ the unital algebra they generate. Join distinct $x,y\in C$ when their Hamming distance is at most $k$. Call the connected components $C_a$.
+
+\begin{theorem}[Components of accessible transitions]\label{thm:component}
+For $k\ge1$,
+\[
+ \mathcal B_k=\bigoplus_a\operatorname{End}(\mathcal H_{C_a}).
+\]
+Its centre consists of the functions constant on each component. These are precisely the functions determined by the complement of \emph{every} set of at most $k$ sites. For a binary linear code the components are cosets of the span $V_k$ of its words of weight at most $k$.
+\end{theorem}
+\begin{proof}
+A local matrix element is zero unless the words agree outside its support. Products stay within components. Multiplying the one-site diagonal tests isolates any vertex projector. Sandwiching a flip on the difference set between two such projectors gives its edge matrix unit. Multiplication along paths gives the whole block. A function seen from every complement agrees on every edge and therefore throughout each component. Conversely agreement on components suffices on each complement fibre. Paths in a linear code add the allowed differences.
+\end{proof}
+
+For a linear code, put $\sigma(C)=\min\{k:V_k=C\}$. Rephasing each component independently preserves the $k$-body data. For equal-amplitude character states the ambiguity is exact. Their expectations on a flip by $b\in C$ are the character values at $b$. Thus the characters have equal data precisely when their ratio is trivial on $V_k$. Below $\sigma$ one can choose distinct such characters, which are orthogonal. Whole-state recovery can still cost more, since the starting span need not contain products along paths.
+
+\subsection{A common threshold with two meanings}
+Use a full-column-rank linear encoder with rows $\ell_i$ over a field. Write $\mathfrak m$ for the ideal of the origin in the parameter polynomial ring. For $r\ge1$ let $J_r$ be the ideal generated by products of $r$ distinct indexed rows. A product certifies the origin against fewer than $r$ edited sites, since at least one factor is unchanged. This is the point case of the edit filtration \cite{NightCore}.
+
+\begin{proposition}[Point threshold and tensor law]\label{prop:point}
+Writing $d$ for the minimum nonzero word weight,
+\[
+ J_r=\mathfrak m^r\quad\Longleftrightarrow\quad r\le d,\qquad
+ d(C\otimes C')=d(C)d(C').
+\]
+\end{proposition}
+\begin{proof}
+After deletion of fewer than $d$ rows the remaining forms span the dual. Expand a product of arbitrary linear forms one factor at a time in those rows, excluding all indices already used on that term. This gives every homogeneous degree-$r$ monomial for $r\le d$. For $r>d$ all generators vanish at a parameter of minimum nonzero word weight, unlike some $r$th power. A nonzero array in the tensor code has a nonzero column and hence at least $d(C)$ nonzero rows of weight at least $d(C')$. A product of minimum words attains the bound.
+\end{proof}
+
+\begin{example}[A geometry visible before the phase]\label{ex:geometry}
+Let $C_L$ be the $L$th tensor power of the binary even-parity code of length three. In a generator matrix the sites are the nonzero pure tensors with each factor one of the three nonzero binary pairs. Pair projections of a uniform codeword are uniform. A triple has even parity precisely when the three columns sum to zero. The sum of two distinct pure tensors is pure only if they differ in one factor. Indeed flatten at a differing factor and two differing factors would give matrix rank two. The triples therefore recover all lines of the Hamming graph on $\{1,2,3\}^L$. For $L\ge2$ pair data cannot recover the labelling under arbitrary permutations.
+
+The minimum words of the base span it and therefore tensor minimum words span $C_L$. Thus $d=\sigma=2^L$. The edit threshold and the character recovery order agree in this family. The metric graph is visible at order three, even when those two thresholds are exponentially larger. Nothing in the proof equates the edit threshold for an arbitrary subspace with the determination order of an arbitrary state.
+\end{example}
+
+\pp{From character data to pure states} For $L\ge2$ the same $2^L$ suffices for every equal-amplitude phase state on $C_L$ among arbitrary density operators. The line-parity checks force support on the code, since their nonnegative failure probabilities vanish and the axis constraints define the tensor product. The latter follows by choosing a basis in each ambient factor adapted to its code and intersecting the allowed tensor slots. Any two nonzero words have intersecting supports. Induct on $L$ by writing a codeword as three lower-level slices summing to zero. At least two slices are nonzero, so two words have a common nonzero slice, and induction applies.
+
+If $b$ is a minimum word, the projection to its support is injective on $C_L$ by intersection. The marginal on that support therefore determines every diagonal entry and every entry $\rho_{x,x+b}$. For the target their magnitudes saturate the positive matrix inequality $|\rho_{xy}|^2\le\rho_{xx}\rho_{yy}$. In a Gram representation neighbouring vectors are proportional with prescribed phases. Connectivity propagates this constraint to the full matrix. Conversely below $2^L$ all off-diagonal terms disappear, so a diagonal mixture agrees. At $L=1$ one must also test the three-site support constraint. For example the uniform pure even and odd superpositions agree on every pair. This is the distinction between support and coherence that will reappear in a dynamical record.

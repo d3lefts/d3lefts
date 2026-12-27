@@ -1,0 +1,4 @@
+symmetric matrices, negative controls with even count 32768 16384
+18 sites, minimal rows 8 four-site sign checks 64
+22 sites, minimal rows 8 four-site sign checks 64
+binary word triples with a three-level label and (K,Q)=(2,3) 4

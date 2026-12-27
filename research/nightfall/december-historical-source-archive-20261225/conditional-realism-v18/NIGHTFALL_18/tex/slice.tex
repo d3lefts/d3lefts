@@ -1,0 +1,83 @@
+\section{What a Cauchy neighbourhood determines in perturbation theory}\label{sec:bv}
+Let $M$ be the full globally hyperbolic spacetime of a fixed on-shell background. Let $N\subset M$ be a causally convex open set containing a closed strip between two ordered smooth Cauchy surfaces $\Sigma_-<\Sigma_+$ of $M$. We spell out the version of the time-slice argument used here, following the free kernel method of Chilian and Fredenhagen \cite{CF} and the gauge-fixed framework of Brunetti, Fredenhagen and Rejzner \cite{BFR}. The restriction to finite polynomial degree at each free coefficient matters for the argument \cite{HRV}.
+
+\subsection{A free complex and its homotopy}
+Use a finite graded multiplet. For field smearings $f\in E_g$ and antifield smearings $u\in F_g$ write $l(f)$ and $a(u)$ for generators of ghost degrees $g,g-1$ and antifield numbers $0,1$. The spaces are compact test sections of the corresponding bundles, with density factors in the pairing. Use the graded transpose convention in which, for $P:F_g\to E_g$, $B:E_g\to E_{g+1}$ and $B':F_g\to F_{g+1}$,
+\[
+\begin{array}{c|cc}
+ & l(f)&a(u)\\\hline
+ \delta &0&l(Pu)\\
+ \gamma &l(B f)&-a(B'u)
+\end{array}
+\quad B^2=(B')^2=0,\qquad BP=PB'.
+\]
+Assume these local operators give the free differential $s_0=\delta+\gamma$. Both parts have degree $+1$, with the sign in the antifield column giving anticommutation. Kernels are graded symmetric compact distributions in $r$ slots whose wavefront sets avoid all-future and all-past causal tuples, allowing zero components in either tuple.
+
+Assume $P$ has two-sided retarded and advanced Green operators $G_{\rm r},G_{\rm a}:E_g\to F_g^{\rm smooth}$ with causal supports. Require their primed wavefront relations to lie in the diagonal and null propagation relations, both covectors nonzero, preserving time orientation on causal covectors. This formulation permits differential operators applied to wave propagators and local terms in the inverse matrix. It places a condition on the gauge-fixed system, including any clock fields.
+
+Take smooth $\chi$ zero up to $\Sigma_-$ and one from $\Sigma_+$ onwards. Define
+\[
+ \alpha=(1-\chi)G_{\rm r}+\chi G_{\rm a}:E_g\to F_g,\qquad
+ \theta=1-P\alpha=[P,\chi](G_{\rm r}-G_{\rm a}).
+\]
+The two Green tails are cut between compact sources and Cauchy surfaces. Global hyperbolicity makes the resulting supports compact. The support of $\theta$ on a test lies inside the strip. For a source in $N$, every point of the retained retarded part lies between that source and $\Sigma_+$ on a causal curve, hence is in $N$. The past argument uses $\Sigma_-$. Thus the following maps work on both complexes:
+\[
+\begin{array}{c|cc}
+ &l(f)&a(u)\\\hline
+ k\ (-1)&a(\alpha f)&0\\
+ R\ (0)&l(\theta f)&0 .
+\end{array}
+\]
+On fields $(\delta k+k\delta)l(f)=l(P\alpha f)$. On antifields it is $a(\alpha Pu)=a(u)$ because $\alpha P=1$. Hence $\delta k+k\delta=1-R$ and $R$ commutes with $\delta$.
+
+Let $D_r$ be the sum of $\delta$ on each slot and set
+\[
+ K_r=\sum_{j=1}^r R^{\otimes(j-1)}\otimes k\otimes 1^{\otimes(r-j)} .
+\]
+On $v_1\otimes\cdots\otimes v_r$ both odd insertions in slot $j$ carry $(-1)^{\sum_{i<j}|v_i|}$. Distinct-slot terms in $D_rK_r+K_rD_r$ cancel because exchanging the two odd operations changes sign and $R$ commutes with $\delta$. Same-slot signs square to one. Consequently
+\[
+ D_rK_r+K_rD_r=\sum_j R^{\otimes(j-1)}\otimes(1-R)\otimes1^{\otimes(r-j)}
+             =1-R^{\otimes r}.
+\]
+Average $K_r$ over conjugation by graded permutations. The right side is unchanged, so the averaged operator descends to symmetric kernels. In degree zero take $K_0=0$.
+
+For a distribution $f(y,z)$ on several slots the kernel product $G(x,y)f(y,z)$ exists by the wavefront product rule. A singularity of the first factor has nonzero $x$ component, whereas the second has zero there. The $y$ integration is proper over the compact source projection. A surviving nonzero output $x$ covector comes from the corresponding input $y$ covector by the specified relation. For a zero output $x$ covector the input $y$ covector must be zero. A singular Green covector alone cannot survive the integration since its $y$ component is nonzero. Thus a forbidden output tuple would require a forbidden input tuple. These operations extend the identities to the stated kernels by distributional pairing. Differential operators and smooth multipliers preserve the wavefront restrictions.
+
+It follows that extension $i$ from $N$ to $M$ is a $\delta$-homotopy equivalence. The reverse chain map takes $R^{\otimes r}$ with values in $N$, using the same cutoff on both complexes. To restore $\gamma$, take the cone with differential $(b,a)\mapsto(s_0 b+ia,-s_0 a)$. Use the original, unshifted ghost degree plus antifield number as a filtration index on each summand. The $\delta$-cone part preserves it, including the off-diagonal $i$, and $\gamma$ raises it by one. A closed element's lowest component is $\delta$-cone exact. Subtract the full differential of a primitive in that index, then repeat. At each finite polynomial degree the index has finite range. The full free cone is therefore acyclic. No commutation of $k$ with $\gamma$ was required.
+
+\subsection{The interacting statement}
+\begin{theorem}[Conditional time-slice transfer]\label{th:bv}
+Assume the preceding free complex and propagator hypotheses. For $\mathcal R=\mathbb C[[\hbar,\lambda]]$, $I=(\hbar,\lambda)$ assume
+\begin{enumerate}[(i)]
+\item the interacting complexes $C(O)$, $O=N,M$, are separated, complete and topologically free over $\mathcal R$, with the free reductions above. Renormalized products and all coefficient operations are defined on the admitted kernels within the respective regions,
+\item the quantum differentials $\hat s$ are continuous square-zero degree-one derivations reducing to $s_0$,
+\item a continuous differential graded algebra map $j:C(N)\to C(M)$ reduces to $i$.
+\end{enumerate}
+Then $H^k(j)$ is an isomorphism for all $k$, formally and modulo each $I^p$, $p\ge1$. In particular $H^0(j)$ identifies the observable algebras, with involution when compatible.
+\end{theorem}
+\begin{proof}
+Take $K^n=C(M)^n\oplus C(N)^{n+1}$ and $d(b,a)=(\hat s_M b+ja,-\hat s_N a)$. Split the acyclic free cone over $\mathbb C$ by choosing complements to its cycles in each degree. Invert $d_0$ from each complement onto the cycles in the next degree, and extend the inverse by zero on its complement. This gives $d_0 h_0+h_0 d_0=1$. Extend coefficientwise. For $d=d_0+d'$ put
+\[
+ U=dh_0+h_0d=1+T,\qquad T=d'h_0+h_0d',\qquad
+ h=h_0\sum_{r\ge0}(-T)^r .
+\]
+Each $T$ raises total order by at least one. The sum at any coefficient is finite. Since $d^2=0$ we have $dU=Ud$, whence $dh+hd=1$ \cite{Crainic}. This works in every indicated quotient too. Only the adic topology enters the splitting.
+
+If $b$ is closed then $(b,0)$ is a boundary, so $b=\hat s_M x+ja$ with $a$ closed. Conversely if $a$ is closed and $ja=\hat s_M x$, then $(-x,a)$ is a cycle. Its primitive makes $a$ exact by the second component. This proves surjectivity and injectivity. Multiplication passes through by (iii).
+\end{proof}
+
+For slab inclusions $\iota_i=H^0(j_i)$ the forward change of slab representatives is $\iota_2^{-1}\iota_1$. Adjacent inverses cancel at every total order, with formal composition using the finite convolution of coefficients in each bidegree. The pullback on labelled observations in Section~\ref{sec:transport} goes in the reverse direction. A state on the history algebra, if available, restricts by composition with $\iota_i$.
+
+\pp{Material localization} In an oriented chart of four scalar fields $X^a$ with invertible background $X_0$, take a smooth compact $f$ with compact background preimage inside the chart. An example is
+\[
+ O^{ab}_f=\int_M f(X)\,g^{\mu\nu}\partial_\mu X^a\partial_\nu X^b\,X^*(\dd^4X).
+\]
+The classical diffeomorphism variation is an integrated Lie derivative of a compact top form. Expansion in $X-X_0$ gives coefficients supported in $X_0^{-1}(\operatorname{supp}f)$. One may choose a test inside any positive-width band $|X^0-\tau(X^i)|<\epsilon$. This is a family of smearings. A sharp metric operator at a reading does not follow.
+
+\pp{Where an anomaly argument would enter} The obstruction at lowest nonzero order must satisfy a consistency equation. If $s=s_0+\sum_{i\ge1}\lambda^i s_i$, lifting a local representative to a full cocycle modulo divergences requires solving
+\[
+ s_0 a_r+\dd b_r=-\sum_{i=1}^r s_i a_{r-i}
+\]
+at every higher order. An exact full representative $a=s c+\dd b$ can be removed at the offending order only if the counterterm $-c$ is admissible and the renormalization respects the required background identities. The local classifications for pure gravity and Einstein--Yang--Mills systems with matter \cite{BBHgrav,BBH} concern full local BRST classes. A lowest-order class alone supplies neither this lift nor split independence \cite{TTZ}. For an Abelian gauge field, $F\wedge F$ and $\operatorname{tr}(R\wedge R)$ are charge-conjugation even. The Abelian ghost is odd because $sA=\dd C$. Thus candidates multiplying these densities by $C$ are odd if the renormalization preserves charge conjugation. No parity assumption follows from orientation-preserving covariance.
+
+We leave (i)--(iii) for the interacting gravitational theory as explicit hypotheses. The transfer supplies neither positive states on general backgrounds nor the independent evolution identity \eqref{e:bridge}. Even a nilpotent differential on a smaller class would leave the stated kernel and product problem open.

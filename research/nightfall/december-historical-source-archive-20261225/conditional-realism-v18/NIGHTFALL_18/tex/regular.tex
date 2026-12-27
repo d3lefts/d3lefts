@@ -1,0 +1,47 @@
+\section{Why second-order laws are regular}\label{app:regular}
+Here we prove invertibility of the momentum Hessian using the bracket identity alone. Its failure on an open set would impose relations on the metric rates. The first and second derivatives of the lapse impose incompatible requirements on those relations.
+
+\begin{lemma}\label{lem:regular}
+Under the naturality, compact-test and connected-domain hypotheses of Theorem~\ref{thm:rigid}, for $c^2\ne0$ and metric jet order at most two, $W_p=\partial v/\partial p$ is invertible everywhere.
+\end{lemma}
+\begin{proof}
+Write $e_{\rm g}=e_{\rm g}(q,\Ric,p)$ using normal coordinates. The locally constant rank locus is open dense. Indeed in any open subset a maximal rank is attained, and a witnessing minor stays nonzero nearby unless the rank is identically zero there.
+
+Suppose a constant rank patch has nullity $k>0$. Apply the constant rank theorem to $(q,\Ric,p)\mapsto(q,\Ric,v)$. Locally there are $k$ equations $\chi^B(q,\Ric,v)=0$ with independent gradients $z_B=\partial_v\chi^B$. The symmetry of $W_p$ identifies these gradients with a basis of its kernel. Vary \eqref{eq:G} in the momentum direction $f z_B$ for arbitrary compact $f$. This preserves $v$ to first order. The untransformed bracket is
+$\int(n\mathsf D e_{\rm g}[mv]-m\mathsf D e_{\rm g}[nv])$
+at fixed momentum. Its varying coefficient uses $z_B\cdot\mathsf Dv=-\mathsf D\chi^B$ on the surface, with the right side at fixed $v$. No derivative of the zero rate variation remains. Thus, with $\kappa_*=-2c^2$,
+\[
+ n\mathsf D\chi^B[mv]-m\mathsf D\chi^B[nv]
+   =\kappa_* (n\nabla_k\nabla_lm-m\nabla_k\nabla_ln)z_B^{kl}.
+\]
+Set $S_B^{ab,kl}=\partial\chi^B/\partial q_{ab,kl}$. Formula \eqref{eq:U} gives symmetry under exchange of pairs. At a normal-coordinate origin the first-jet coefficient of Ricci vanishes. Set $n=1$ there as a germ. The coefficients of first and second derivatives of $m$ are respectively
+\begin{equation}\label{eq:surface}
+ S_B^{ab,kl}\partial_l v_{ab}=0,\qquad
+ S_B^{ab,kl}v_{ab}=\kappa_* z_B^{kl}.
+\end{equation}
+The arguments are component identities in the chosen frame.
+
+Vary each $\partial_l p$ separately. The corresponding $\partial_l v$ ranges over a translate of $\operatorname{im} W_p$. For each $B,k,l$ the first pair of $S_B$ annihilates that image. Hence for unique coefficients
+\[
+ S_B^{ab,kl}=\sum_A \rho_{BA}^{kl}z_A^{ab}.
+\]
+Differentiate $\chi^A=0$ spatially. At the origin $z_A\cdot\partial_l v=-\chi^A_{\Ric}\cdot\partial_l\Ric$. Substitute in the first equation of \eqref{eq:surface}. All coefficients depend only on jets through order two and $p$. Vary the third metric jet by $x_lx_cx_d t_{ab}$ for arbitrary covector $x$ and symmetric tensor $t$. This is a genuine metric variation, so no independent variation of constrained curvature jets has been assumed. Contract the remaining index with $x_k$. Writing $\rho(x)=\rho^{kl}x_kx_l$ yields
+\[
+ 0=\sum_A \rho(x)_{BA} S_A^{ab,cd}x_cx_d t_{ab}
+   =\sum_D(\rho(x)^2)_{BD}(z_D\cdot t).
+\]
+Independence gives $\rho(x)^2=0$, hence zero trace. Polarization gives $\sum_B\rho_{BB}^{kl}=0$. By pair symmetry both arguments of $S_B$ lie in the span of the $z_A$. Write
+$\rho_{BA}^{kl}=\sum_C\sigma_B^{AC}z_C^{kl}$ with $\sigma_B^{AC}=\sigma_B^{CA}$. The second equation of \eqref{eq:surface} now says
+\[
+ \sum_A\sigma_B^{AC}(z_A\cdot v)=\kappa_*\delta_{BC}.
+\]
+Trace over $B,C$. The left side vanishes since $\sum_B\sigma_B^{BA}=0$. The right side is $\kappa_*k$, a contradiction.
+
+We have proved regularity on an open dense set. Choose a connected component $U$ of the regular locus. The regular proof of Theorem~\ref{thm:rigid} gives there
+\[
+ (W_p)_{ij,kl}=\frac{2\alpha}{s}
+ \left(q_{i(k}q_{l)j}-\tfrac12q_{ij}q_{kl}\right)
+\]
+with one nonzero $\alpha$. At any limit point interior to the full domain the metric stays positive, and the same formula holds by continuity. Relative to lowering indices the trace multiplier is $-1/2$ and the trace-free multiplier $1$. Thus that point has a connected regular neighbourhood meeting $U$ and belongs to $U$. The component is relatively closed as well as open. Connectedness proves the assertion and removes the possibility of distinct constants on different components.
+\end{proof}
+At $c^2=0$ the conclusion fails. For example $(q_{ij}p^{ij})^2/s$ has zero bracket and a rank-one rate map.

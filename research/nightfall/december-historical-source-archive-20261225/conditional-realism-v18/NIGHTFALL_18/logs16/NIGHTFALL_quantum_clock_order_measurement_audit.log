@@ -1,0 +1,12 @@
+exact scaled-probe determinants
+d=2 |det|=2
+d=3 |det|=12
+d=4 |det|=576
+d=5 |det|=414720
+d=6 |det|=7166361600
+d=7 |det|=4334215495680000
+d=8 |det|=125824009525788672000000
+floating checks by group (decoder, stability, realizability, finite bias, a posteriori, schedule): [360, 360, 360, 360, 360, 360]
+max reconstruction error 2.7507102702838787e-15
+max stability ratio 0.295517548068263 max finite bias ratio 0.4681737089870449 max schedule ratio 0.5664808893172989
+PASS

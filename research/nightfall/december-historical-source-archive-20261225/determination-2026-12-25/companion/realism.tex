@@ -1,0 +1,572 @@
+\section{Relational clock dynamics and the closed cylindrical quantum sector}\label{comp:realism}
+\begingroup
+\let\Tr\relax
+\newcommand{\Tr}{\operatorname{Tr}}
+\let\R\relax
+\newcommand{\R}{\mathbb R}
+\let\norm\relax
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\let\Obs\relax
+\newcommand{\Obs}{\mathcal S}
+\let\En\relax
+\newcommand{\En}{\mathcal E}
+\let\Mo\relax
+\newcommand{\Mo}{\mathcal J}
+\let\Ut\relax
+\newcommand{\Ut}{\widetilde U}
+\let\Lie\relax
+\newcommand{\Lie}{\mathcal L}
+\let\tide\relax
+\newcommand{\tide}{\mathsf E}
+\let\drag\relax
+\newcommand{\drag}{\mathsf H}
+\let\ce\relax
+\newcommand{\ce}{\mathsf h}
+\let\Too\relax
+\newcommand{\Too}{\mathcal T_{00}}
+\let\Toi\relax
+\newcommand{\Toi}{\mathcal T_{01}}
+
+\subsection{Possibility and determination}
+Let $X$ be the set of admissible realizations and $D:X\to Y$ the record. A property is a map $T:X\to Z$. It is \emph{determined} when $D(x)=D(y)$ implies $T(x)=T(y)$, which is the same as the existence of a unique $r:D(X)\to Z$ with $T=r\circ D$. The question is about fibres and not about hidden states: $T$ may be determined while the realization behind the record is not.
+
+In quantum theory $X$ is a set of states and the record consists of expectation values. The distance between a property and determination is then a number.
+\begin{theorem}[Ambiguity of a quantum property]\label{realism:thm:duality}
+Let $S$ be a real vector space of Hermitian $d\times d$ matrices containing $1$, whose expectations are recorded, and let $A$ be Hermitian. Put $\operatorname{dist}(A,S)=\min_{s\in S}\norm{A-s}$ in operator norm. Then
+\[
+ \max\bigl\{|\Tr(\rho-\sigma)A|:\ \rho,\sigma\text{ states with equal records}\bigr\}=2\operatorname{dist}(A,S).
+\]
+No function of the record predicts $\Tr\rho A$ with worst-case error below $\operatorname{dist}(A,S)$, and the nearest $s\in S$ attains this value.
+\end{theorem}
+\begin{proof}
+For equal records $|\Tr(\rho-\sigma)A|=|\Tr(\rho-\sigma)(A-s)|\le2\norm{A-s}$. Conversely, duality of the operator and trace norms gives a Hermitian $X$ with $\norm X_1=1$, $\Tr Xs=0$ on $S$ and $\Tr XA=\operatorname{dist}(A,S)$. Since $1\in S$, its positive and negative parts have trace $\frac12$, and $\rho=2X_+$, $\sigma=2X_-$ attain the bound. A predictor must fail by half the gap on one of these two states, and $|\Tr\rho A-\Tr\rho s|\le\norm{A-s}$ gives the last claim.
+\end{proof}
+The space $S$ is not closed under multiplication, and the difference matters.
+\begin{example}[Facts and phases]\label{realism:ex:ghz}
+Let $|\pm\rangle_n=(|0\cdots0\rangle\pm|1\cdots1\rangle)/\sqrt2$ on $n$ carriers. Observables on single carriers generate the full matrix algebra under multiplication. Yet $|+\rangle_n$ and $|-\rangle_n$ have the same expectation for every observable that omits at least one carrier, while the product of all flips gives $+1$ and $-1$. The sign is therefore at distance one from the record of all proper subsets, although it lies in the algebra which that record generates. The bit, in contrast, is determined by each carrier separately. We shall call a property determined many times over a \emph{fact}, and one that only all carriers determine jointly a \emph{phase}.
+\end{example}
+Determination can also hold because states are positive, or because the realizations have an arithmetic structure. These cases are treated in \cite{realism:Reality,realism:DUE,realism:EFSC} and are not needed below.
+
+\subsection{Evolution and closure}\label{realism:sec:closure}
+\begin{definition}
+A \emph{realization structure} consists of instants $\tau$; for each instant a set $X_\tau$ of realizations and a record $D:X_\tau\to Y_\tau$; and processes $\gamma:\tau_1\to\tau_2$, containing the trivial ones and closed under composition, which act by maps $U_\gamma:X_{\tau_1}\to X_{\tau_2}$ with $U_{\beta\gamma}=U_\beta U_\gamma$ and $U_1=1$.
+\end{definition}
+\begin{theorem}[Closure]\label{realism:thm:closure}
+\textnormal{(a)} The closure condition \textup{(source \cite{src:realism})} holds if and only if the structure has autonomy, $D(x)=D(y)\Rightarrow D(U_\gamma x)=D(U_\gamma y)$, and agreement, $D(U_\gamma x)=D(U_{\gamma'}x)$ whenever $\gamma,\gamma'$ join the same instants. The induced evolution is then unique, with $\Ut_{\tau_3,\tau_2}\Ut_{\tau_2,\tau_1}=\Ut_{\tau_3,\tau_1}$ and $\Ut_{\tau,\tau}=1$.
+
+\textnormal{(b)} Let $X^\circ$ be the set of realizations $x$ with
+\[
+ D(U_\beta U_\gamma U_\alpha x)=D(U_\beta U_{\gamma'}U_\alpha x)
+\]
+for all composable $\alpha,\beta$ and all $\gamma,\gamma'$ that join the same instants. Write $x\sim y$ when $D(U_\alpha x)=D(U_\alpha y)$ for every $\alpha$. Processes preserve $X^\circ$ and $\sim$, and the record $D^\circ(x)=[x]$ on $X^\circ$ satisfies the closure condition.
+
+\textnormal{(c)} This closure is universal. Let $X'\subseteq X$ be preserved by all processes and let $D'$ be a record on $X'$ that determines $D$ and satisfies the closure condition. Then $X'\subseteq X^\circ$, and $D'$ determines $D^\circ$.
+\end{theorem}
+\begin{proof}
+(a) Necessity is immediate. Given both properties, define $\Ut_{\tau_2,\tau_1}D(x)=D(U_\gamma x)$ with any $\gamma$; autonomy and agreement make this independent of $x$ and $\gamma$. Composition and uniqueness follow because $D$ is onto its image.
+(b) If $x\in X^\circ$, then $U_\alpha x\in X^\circ$ by absorbing $\alpha$ in the first process, and $x\sim y$ gives $U_\gamma x\sim U_\gamma y$ in the same way. For $x\in X^\circ$ the definition with trivial $\alpha$ says $U_\gamma x\sim U_{\gamma'}x$. Both conditions of (a) hold for $D^\circ$.
+(c) Let $x\in X'$. Closure of $D'$ gives $D'(U_\beta U_\gamma U_\alpha x)=\Ut'\,\Ut'\,D'(U_\alpha x)=D'(U_\beta U_{\gamma'}U_\alpha x)$, and $D'$ determines $D$, so $x\in X^\circ$. If $D'(x)=D'(y)$, then $D'(U_\alpha x)=D'(U_\alpha y)$ for all $\alpha$, hence $x\sim y$.
+\end{proof}
+Neither half of the condition can be dropped. A bit that may or may not be flipped between the same two instants is autonomous without agreement. A bit that is recorded only at the later instant has agreement without autonomy.
+
+The theorem says that a failure of closure has exactly two repairs. One can record more, until the record is autonomous, or admit less, until the processes agree. In physics the first repair produces a \emph{state} and the second a \emph{constraint}. The smallest state and the largest constrained set are unique.
+
+For a finite quantum system the first repair ends after a bounded number of steps.
+\begin{theorem}[Finite closure]\label{realism:thm:finite}
+Let $L$ generate, in the Heisenberg picture, a trace-preserving quantum Markov evolution of a $d$-dimensional system, let $S\ni1$ be the recorded observables and $S_j=S+LS+\dots+L^jS$. The record of the smallest autonomous refinement is $S_m$ for some $m\le d^2-\dim S$. The original record is autonomous if and only if $LS\subseteq S$.
+\end{theorem}
+\begin{proof}
+The spaces $S_j$ increase, and equality at one step implies invariance under $L$, hence under $e^{tL}$. The dimension bound gives $m$. An autonomous refinement must contain $e^{tL}S$ for all $t\ge0$, by Theorem~\ref{realism:thm:duality} applied to $e^{tL}s$, hence all derivatives at $t=0$.
+\end{proof}
+For example, a qubit recorded only through $Z$ and evolving under $H=X/2$ is not autonomous; adding $Y$ closes it. Under $H=Z/2$ the original record is already closed.
+
+Closure is also stable. If the maps $\Ut$ do not increase distances between records and each of $N$ consecutive steps satisfies \textup{(source \cite{src:realism})} up to $\epsilon$, then the whole evolution satisfies it up to $N\epsilon$, by the triangle inequality at each step.
+\subsection{Entropy}\label{realism:sec:entropy}
+The information a record carries is its power to distinguish realizations. For normal states $\omega,\sigma$ on a von Neumann algebra $\mathcal A$ it is measured by Araki's relative entropy $S(\omega\|\sigma)$ \cite{realism:Araki}.
+\begin{theorem}[Information under closure]\label{realism:thm:entropy}
+Let the record be the restriction of states to a von Neumann algebra $\mathcal A$, and let the evolution be a semigroup of unitaries $U_t$, $t\ge0$, with $\omega_t(a)=\omega(U_t^*aU_t)$. Suppose the record is closed on all normal states. Then $\alpha_t(a)=U_t^*aU_t$ maps $\mathcal A$ into itself, and
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[(a)] $S(\omega_t|_{\mathcal A}\,\|\,\sigma_t|_{\mathcal A})$ does not increase with $t$;
+\item[(b)] if $\alpha_t(\mathcal A)\ne\mathcal A$, some pairs of states with different records at time $0$ have equal records at time $t$;
+\item[(c)] if $\mathcal A$ has finite dimension, then $\alpha_t(\mathcal A)=\mathcal A$ and all relative entropies are constant;
+\item[(d)] if $U_t$ has a positive generator $P$ and an invariant vector that is cyclic and separating for $\mathcal A$, then $\alpha_t(\mathcal A)=\mathcal A$ for some $t>0$ only when $P=0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+If $a\in\mathcal A$ is Hermitian and $\alpha_t(a)\notin\mathcal A$, some Hermitian normal functional $f$ vanishes on $\mathcal A$ and not on $\alpha_t(a)$. Since $f(1)=0$, its positive and negative parts have equal norm, and after normalization they are two states with equal records at time $0$ and different records at time $t$. This contradicts autonomy, so $\alpha_t(\mathcal A)\subseteq\mathcal A$. The map $\alpha_t$ is an isomorphism onto its image, hence $S(\omega_t|_{\mathcal A}\|\sigma_t|_{\mathcal A})=S(\omega|_{\alpha_t(\mathcal A)}\|\sigma|_{\alpha_t(\mathcal A)})$, which is at most $S(\omega|_{\mathcal A}\|\sigma|_{\mathcal A})$ by monotonicity \cite{realism:Araki,realism:Uhlmann}. The semigroup law gives (a). If the inclusion is proper, the same construction with a functional that vanishes on $\alpha_t(\mathcal A)$ and not on $\mathcal A$ gives (b). An injective linear map of a finite-dimensional space is onto, which gives (c). For (d), Borchers' theorem \cite{realism:Borchers,realism:Wiesbrock} gives $\Delta^{is}U_t\Delta^{-is}=U_{e^{\mp2\pi s}t}$. If $\alpha_t(\mathcal A)=\mathcal A$ for one $t>0$, this holds for all $t$; then $U_t$ commutes with the modular group, so $U_t=U_{e^{\mp2\pi s}t}$ for all $s$ and $P=0$.
+\end{proof}
+Equality in (a) for a pair with faithful $\sigma$ means that the earlier records can be recovered from the later ones by a channel \cite{realism:Petz}. Three consequences deserve emphasis.
+
+First, an arrow of time cannot come from reversible evolution of a finite closed record. It needs a record that keeps shrinking inside an infinite algebra, as for observers outside a horizon, where case (d) applies, or restricted access.
+
+Second, restricted access is the everyday case. When a bit is copied to $n+1$ carriers, $\alpha|0\rangle+\beta|1\rangle\to\alpha|0\cdots0\rangle+\beta|1\cdots1\rangle$, Example~\ref{realism:ex:ghz} shows that every carrier determines the bit and no proper subset determines the phase. Whoever has lost a single carrier cannot undo the copying. The formation of a fact is irreversible relative to access, although the evolution of the whole is reversible. This is a possible mechanism for the direction of time; it is not claimed to be the only one.
+
+Third, the theorem supplies a test. If the power of a record to distinguish two preparations ever increases, the record is not closed, and something outside it is returning information. The increase is the usual sign of memory effects in open quantum systems \cite{realism:BLP}.
+
+\subsection{Time}\label{realism:sec:time}
+Let $\Obs$ be a three-dimensional connected manifold whose points label observers, each with a clock. An \emph{instant} is a function $\tau:\Obs\to\R$, the list of all readings. A \emph{process} from $\tau_1$ to $\tau_2$ is a path of such functions: the clocks are advanced by amounts $n(x)\ge0$, together or one after another, in any order. An external time is the special case in which only constant functions are allowed. With many clocks, two instants are joined by many processes, and agreement becomes a condition with content.
+
+In quantum mechanics several clocks give several Schr\"odinger equations, one for each reading \cite{realism:PW,realism:BK}. Their solvability is Theorem~\ref{realism:thm:closure} in linear form.
+\begin{theorem}[Several quantum clocks]\label{realism:thm:qclocks}
+Let $\ce_1,\dots,\ce_N$ be Hermitian operators on a finite-dimensional space $\mathcal H$, the energies conjugate to the readings $\tau_1,\dots,\tau_N$. The system
+\[
+ i\hbar\,\partial\psi/\partial\tau_j=\ce_j\psi ,\qquad j=1,\dots,N,\qquad \psi(0)=\psi_0
+\]
+has a solution if and only if $\psi_0$ lies in $\mathcal H^\circ$, the largest subspace that is invariant under all $\ce_j$ and on which all commutators vanish. In particular $\mathcal H^\circ=\mathcal H$ if and only if the clock energies commute. If some commutator $[\ce_i,\ce_j]$ of operators on an invariant domain is a nonzero multiple of the identity, then $\mathcal H^\circ=0$.
+\end{theorem}
+\begin{proof}
+The space $\mathcal H^\circ=\{\psi:[\ce_i,\ce_j]\,w\psi=0\text{ for all products }w\text{ of the }\ce_k\}$ is invariant, the commutators vanish on it, and it contains every subspace with these properties. If $\psi(\tau)$ is a solution, equality of mixed derivatives gives $[\ce_i,\ce_j]\psi(\tau)=0$, and further derivatives at $\tau=0$ give $\psi_0\in\mathcal H^\circ$. Conversely $e^{-i\sum\tau_j\ce_j/\hbar}\psi_0$ solves the system on $\mathcal H^\circ$. If a commutator equals $c\,1$ with $c\neq0$, no nonzero vector is annihilated by it.
+\end{proof}
+When the energies depend on the readings themselves, the commutators are replaced by the curvature $i\hbar(\partial_i\ce_j-\partial_j\ce_i)+[\ce_j,\ce_i]$. In all cases closure says that the evolution over the space of instants is \emph{flat}.
+\part{Geometry and gravity}
+\subsection{Geometry in the record}\label{realism:sec:geometry}
+\subsection{How clocks are compared}
+The second postulate about records is that they contain the geometry by which their clocks are compared. At an instant, neighbouring observers are separated by distances $q_{ij}\,dx^idx^j$, measured in units in which light travels one unit of distance per unit of clock time. Around an instant this is a Lorentzian metric $h_{ab}$ of signature $(-+++)$ with induced metric $q_{ij}$, and an ideal clock advances along the unit normal $u$ of its instant.
+\begin{lemma}[Two orders of advance]\label{realism:lem:orders}
+Advance the clocks by $s\,n$ and then by $t\,m$, or by $t\,m$ and then by $s\,n$, for functions $n,m$ on $\Obs$. To order $st$ both processes reach the same instant, but the observers arrive displaced along it. The order ``$n$ first'' leads to the position of the order ``$m$ first'' shifted by $-st\,\xi$, where
+\begin{equation}\label{realism:eq:xi}
+ \xi^i=q^{ij}\,(n\,\partial_jm-m\,\partial_jn).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $X:\Obs\to$ spacetime embed the instant. Differentiating $u\cdot\partial_iX=0$ and $u\cdot u=-1$ along the advance $\delta X=nu$ gives $\delta_nu=q^{ij}\partial_in\,\partial_jX$, up to the acceleration of the normal geodesics, which vanishes. The mixed second derivatives of the two processes are $m\,\delta_nu$ and $n\,\delta_mu$ plus a common term. Their difference is $q^{ij}(m\,\partial_in-n\,\partial_im)\partial_jX=-\xi^j\partial_jX$.
+\end{proof}
+\begin{figure}[h]
+\centering\includegraphics[width=.86\textwidth]{figures/orders.pdf}
+\caption{Two orders of advancing clocks, computed in flat spacetime with exaggerated steps. Both orders reach the same instant, up to third order in the steps, and the observers arrive displaced along it by the amount of Lemma~\ref{realism:lem:orders}.}\label{realism:fig:orders}
+\end{figure}
+Agreement for ideal clocks therefore means equality of records \emph{up to this displacement}. The displacement is computed with the metric $q$, and $q$ is itself an entry of the record. Everything that follows comes from this circumstance.
+
+\subsection{The record and the class of laws}
+The record at an instant consists of the metric $q_{ij}$, a scalar $\varphi$, a vector $B_i$ and their momenta $p^{ij},\pi,\Pi^i$, smooth fields on $\Obs$ with the canonical brackets. The momenta are densities of weight one, $R$ is the curvature scalar of $q$, $F_{ij}=\partial_iB_j-\partial_jB_i$ and $\sqrt q=\sqrt{\det q}$. Displacement of observers along a vector field $\xi$ is generated by $\Mo(\xi)=\int\xi^ij_i\,d^3x$ with
+\begin{equation}\label{realism:eq:j}
+ j_i=g_i+\pi\,\partial_i\varphi+\Pi^kF_{ik}-B_i\,\partial_k\Pi^k,\qquad g_i=-2\nabla_kp^k{}_i ,
+\end{equation}
+so that $\{f,\Mo(\xi)\}=\Lie_\xi f$ for every entry $f$ and fixed $\xi$. We call $j_i$ the \emph{momentum density} of the record.
+
+An advance by $n$ is generated by $\En(n)=\int n\,e\,d^3x$, where the \emph{energy density} $e$ is a local function of the record. The class $\mathfrak L$ of laws considered here has at most two derivatives in each term, is quadratic in momenta without derivatives of $p$ or $\pi$, and couples matter to the metric without derivatives of the metric:
+\begin{align}
+ e={}&\tfrac1{\sqrt q}\bigl(a_1\,p_{ij}p^{ij}+a_2\,p^2\bigr)+a_3\,p+\sqrt q\,(a_4R+a_5)
+ +\tfrac{s_1}{2\sqrt q}\pi^2+\sqrt q\bigl(\tfrac{s_2}2|\nabla\varphi|^2+V(\varphi)\bigr)\notag\\
+ &+\tfrac{b_1}{2\sqrt q}\Pi_i\Pi^i+\tfrac{b_4}{2\sqrt q}(\partial_i\Pi^i)^2+\sqrt q\bigl(\tfrac{b_2}4F_{ij}F^{ij}+\tfrac{b_3}2B_iB^i\bigr),\qquad p=q_{ij}p^{ij},\quad a_1\ne0 .\label{realism:eq:e}
+\end{align}
+The constants $a_i,s_i,b_i$ and the potential $V$ are arbitrary. In particular each field may propagate at its own speed, and covariance of the dynamics in spacetime is not assumed.
+\begin{proposition}[Bracket of two advances]\label{realism:prop:bracket}
+For every law in $\mathfrak L$, with $\xi$ from \eqref{realism:eq:xi},
+\begin{gather*}
+ \{\En(n),\En(m)\}=\int\xi^i\,(j_i+\Delta_i)\,d^3x,\\
+ \begin{aligned}\Delta_i={}&-(1+a_1a_4)\,g_i-2a_4(a_1+2a_2)\sqrt q\,\partial_i\bigl(p/\sqrt q\bigr)+(s_1s_2-1)\,\pi\,\partial_i\varphi\\&+(b_1b_2-1)\,\Pi^kF_{ik}-(b_3b_4-1)\,B_i\,\partial_k\Pi^k.\end{aligned}
+\end{gather*}
+Moreover $\{\Mo(\eta),\En(n)\}=\En(\Lie_\eta n)$ and $\{\Mo(\eta),\Mo(\zeta)\}=\Mo([\eta,\zeta])$.
+\end{proposition}
+The computation is in Appendix~\ref{realism:app:brackets}. The five terms of $\Delta$ measure five independent ways in which a law can fail to treat all clocks alike.
+\subsection{Gravity as a theorem}\label{realism:sec:gravity}
+\subsection{Weightless clocks: the law and the constraint}
+\begin{theorem}[The metric selects the law and its momentum imposes the constraint]\label{realism:thm:law}
+Let agreement of weightless clocks mean that the records obtained in two orders of advance are equal, to order $st$, up to the displacement of Lemma~\ref{realism:lem:orders}.
+
+\textnormal{(a)} For a law in $\mathfrak L$, suppose that the entries $q$, $\varphi$ and $B$ agree for all advances $n,m$ at one record on which $\nabla\varphi$, $B$ and $F$ do not vanish identically. Then
+\begin{equation}\label{realism:eq:star}
+ \boxed{\;a_1a_4=-1,\qquad a_2=-\tfrac12a_1,\qquad s_1s_2=b_1b_2=b_3b_4=1.\;}
+\end{equation}
+Conversely, \eqref{realism:eq:star} implies agreement of $q,\varphi,B$ at every record.
+
+\textnormal{(b)} Under \eqref{realism:eq:star} every entry agrees at every record, with one exception. After the displacement is taken into account, the two values of the metric momentum differ, per unit $st$, by
+\begin{equation}\label{realism:eq:defect}
+ \delta p^{ij}=-\,\xi^{(i}j^{\,j)},\qquad j^{\,i}=q^{ik}j_k .
+\end{equation}
+
+\textnormal{(c)} Under \eqref{realism:eq:star} the largest set of records that is preserved by all processes, and on which all entries agree, is
+\[
+ \{\,e=0,\ j_i=0\,\}.
+\]
+\end{theorem}
+\begin{proof}
+By the Jacobi identity the difference between the two orders is, for every entry $f$, $-\{f,\{\En(n),\En(m)\}\}$ per unit $st$. Agreement requires it to equal $-\Lie_\xi f$. Proposition~\ref{realism:prop:bracket} gives the functional derivatives with respect to the momenta:
+\begin{align*}
+ \{q_{ij},\{\En(n),\En(m)\}\}&=-a_1a_4\,(\Lie_\xi q)_{ij}+2a_4(a_1+2a_2)\,q_{ij}\nabla_k\xi^k,\\
+ \{\varphi,\{\En(n),\En(m)\}\}&=s_1s_2\,\Lie_\xi\varphi,\\
+ \{B_i,\{\En(n),\En(m)\}\}&=b_1b_2\,\xi^kF_{ki}+b_3b_4\,\partial_i(\xi^kB_k),\qquad \Lie_\xi B_i=\xi^kF_{ki}+\partial_i(\xi^kB_k).
+\end{align*}
+With $n=1$, $\xi=\nabla m$, and $(\Lie_\xi q)_{ij}=2\nabla_i\nabla_jm$ takes any symmetric value at a point. The trace-free part of the first line gives $a_1a_4=-1$ and the trace gives $a_1+2a_2=0$. The other lines give the remaining conditions, using a $\xi$ that vanishes at the point with nonzero gradient for $b_3b_4$. This proves (a). Under \eqref{realism:eq:star}, $\Delta=0$ and the bracket is $\Mo(\xi)$ with $\xi$ depending on $q$ through \eqref{realism:eq:xi}. Hence $\{f,\Mo(\xi)\}=\Lie_\xi f+\int\{f,\xi^k\}j_k$. The last term vanishes unless $f=p^{ij}$, for which $\{p^{ij},\xi^k\}=-\partial\xi^k/\partial q_{ij}=q^{k(i}\xi^{j)}$. This proves (b). If all entries agree for all $n,m$, then $\xi^{(i}j^{j)}=0$ for all $\xi$, so $j=0$. If this persists along every advance, $0=\{\Mo(\eta),\En(n)\}=\int e\,\eta^i\partial_in$ for all $\eta,n$, so $e=0$. Conversely the brackets of Proposition~\ref{realism:prop:bracket} preserve $\{e=0,j=0\}$ when $\Delta=0$.
+\end{proof}
+The two halves of the closure condition thus divide the work. The metric, scalar and vector fix the constants of the law. The momentum of the metric then fixes which records are possible. In terms of physical comparison, observers who disagree only about the order of their clocks agree on distances and on matter. They disagree on the rate at which distances change, by an amount proportional to the momentum density.
+
+\begin{corollary}[Einstein's equation]\label{realism:cor:einstein}
+Put $\kappa=\frac12a_1$, $b_1=\epsilon^2$ and $b_3=\mu^2$ with positive signs, which make the energies of all waves positive, and scale $\varphi$ so that $s_1=1$. Let $a_3=0$ by the canonical change $p^{ij}\to p^{ij}+\mathrm{const}\cdot\sqrt q\,q^{ij}$, which shifts $a_5=\Lambda/\kappa$. Along every process that starts in the set of Theorem~\ref{realism:thm:law}(c), the metric and fields satisfy
+\begin{equation}\label{realism:eq:einstein}
+ \boxed{\;G_{ab}+\Lambda h_{ab}=\kappa\,T_{ab},\qquad \Box\varphi=V'(\varphi),\qquad \nabla_aF^{ab}=\epsilon^2\mu^2B^b,\;}
+\end{equation}
+with $T_{ab}$ the stress tensor of $-\frac12(\partial\varphi)^2-V-\frac1{4\epsilon^2}F^2-\frac{\mu^2}2B^2$, and every such spacetime arises in this way. For the normal $u$ of an instant and a frame $e_i$ of it,
+\begin{equation}\label{realism:eq:residuals}
+ \frac{\kappa\,j_i}{\sqrt q}=-\bigl(G-\kappa T\bigr)(u,e_i),\qquad
+ \frac{\kappa\,e}{\sqrt q}=-\bigl(G+\Lambda h-\kappa T\bigr)(u,u).
+\end{equation}
+\end{corollary}
+\begin{proof}
+With \eqref{realism:eq:star}, $\En(n)+\Mo(\xi)$ is the Hamiltonian form of \eqref{realism:eq:einstein} with lapse $n$ and shift $\xi$, in which $p^{ij}=\frac{\sqrt q}{2\kappa}(K^{ij}-Kq^{ij})$, $K_{ij}=\nabla_iu_j$, and $e$ and $j_i$ are the normal components \eqref{realism:eq:residuals} by the Gauss and Codazzi identities.
+\end{proof}
+The residual that the closure condition sends to zero is the residual of Einstein's equation. Agreement among a few neighbours is enough to certify it.
+\begin{corollary}[Three neighbours]\label{realism:cor:neighbours}
+At an event let $Q=\operatorname{Ric}(h)-\kappa T$, let $Q_u=(Q(u,e_i))_i$, and let $\delta_k$ be the defect \eqref{realism:eq:defect} for the advances $1$ and $x^k$, multiplied by $\kappa/\sqrt q$. Then $\delta_k=e_k\odot Q_u$ (symmetrized product) and
+\[
+ \sum_{k=1}^3\norm{\delta_k}_F^2=2|Q_u|^2,\qquad Q_u=\tfrac12\sum_k\delta_ke_k .
+\]
+If $\partial_i$ denotes the change under an infinitesimal boost of the observer in direction $i$, then
+\[
+ \min_\lambda\norm{Q-\lambda h}_F^2\le\sum_k\norm{\delta_k}_F^2+\tfrac12\sum_{i,k}\norm{\partial_i\delta_k}_F^2 ,
+\]
+with equality when $Q(u,u)=-\frac13\sum_iQ(e_i,e_i)$. If an observer and three neighbours in relative motion find no defect, then $Q=\lambda h$. If this holds in a connected region and the matter equations hold, then Einstein's equation holds there with a constant $\Lambda$.
+\end{corollary}
+\begin{proof}
+The first statements follow from \eqref{realism:eq:residuals}, $\norm{e_k\odot v}_F^2=\frac12(|v|^2+v_k^2)$ and $\sum_k(e_k\odot v)e_k=2v$. A boost in direction $i$ changes $Q(u,e_j)$ by $Q(e_i,e_j)+Q(u,u)\delta_{ij}$. With $a=Q(u,u)$, the choice $\lambda=-a$ gives $\norm{Q-\lambda h}_F^2=2|Q_u|^2+\sum_{ij}(Q_{ij}+a\delta_{ij})^2$, which is the right side, and $\lambda=-a$ is the minimizer exactly when $\sum_iQ_{ii}+3a=0$. If the right side vanishes, $Q=\lambda h$, and the contracted Bianchi identity with $\nabla^aT_{ab}=0$ makes $\lambda-\frac12R$ constant.
+\end{proof}
+
+\subsection{No closed theory of a freely specifiable geometry}
+One may ask whether another law, outside $\mathfrak L$, would allow every record. For weightless clocks none does.
+\begin{theorem}[A restriction is unavoidable]\label{realism:thm:nogo}
+Let advances be generated by arbitrary functionals $\En(n)$ of the record, local or not. There is no open set of records on which all entries agree for even one pair of advances with $\xi\neq0$.
+\end{theorem}
+\begin{proof}
+On such a set the commutator of two Hamiltonian vector fields, which is Hamiltonian, would equal the vector field $f\mapsto-\Lie_{\xi}f$ with $\xi=\xi[q]$. A Hamiltonian field preserves the symplectic form $\Omega$. For the second field $V$, $d\iota_V\Omega$ is, up to sign, the two-form $\int\delta\xi^k\wedge\delta j_k$. On a variation $\delta_1$ of $q$ alone and a variation $\delta_2$ of $p$ alone it takes the value
+\[
+ \int\delta_1\xi^k\,\delta_2j_k\,d^3x=\int\delta_2p^{ij}\,(\Lie_{\delta_1\xi}q)_{ij}\,d^3x .
+\]
+This vanishes for all $\delta_2p$ only if $\delta_1\xi^k=-q^{ki}\xi^j\delta_1q_{ij}$ is a Killing field of $q$. Where $\xi\ne0$ one can choose $\delta_1q$ so that $\delta_1\xi$ is nonzero with support in a small ball, and no Killing field has this property.
+\end{proof}
+The same computation with commutators in place of brackets shows that the assignment $q\mapsto\Lie_{\xi[q]}q$, $p\mapsto\Lie_{\xi[q]}p$ does not preserve $[q,p]=i\hbar$. In a quantum theory whose record contains $q$ and $p$, agreement of weightless clocks can hold only on a restricted set of states. On a fixed background $\delta\xi=0$, the obstruction disappears, and matter agrees at every record with no constraint. Gravity is what agreement costs when the geometry is part of the record.
+
+\subsection{Clocks with weight: closure in internal time}
+A clock that belongs to reality has energy, and energy is an entry of the balance. Give the observers clocks of rest-energy density $w(x)>0$ that interact with everything else only through the geometry. A cloud of such clocks moving through an instant with momentum density $-j_i$ has energy density $\sqrt{w^2+q^{ij}j_ij_j}$. The bracket of two advances of this cloud closes in the same way as that of the other matter \cite{realism:BK}. Theorem~\ref{realism:thm:law}(c), applied to the complete record, therefore says that the total energy and momentum densities vanish:
+\begin{equation}\label{realism:eq:weight}
+ e+\sqrt{w^2+q^{ij}j_ij_j}=0,\qquad\text{that is,}\qquad w=\sqrt{e^2-q^{ij}j_ij_j}\ ,\quad e<0 .
+\end{equation}
+Here $e$ and $j$ belong to geometry and matter. The constraint no longer restricts them. It states what the clocks weigh.
+
+Brown and Kucha\v r \cite{realism:BK} showed that the clock readings $\tau(x)$ and the labels of the clocks can serve as time and space coordinates. The \emph{relational record} consists of $q,p,\varphi,\pi,B,\Pi$ as functions of the observer at the instant when the clocks read $\tau$. An advance of the readings by $n$ is generated by $\int n\,\ce$, where the \emph{clock energy} is $\ce=-w$. No displacement occurs, because each observer is identified by a clock.
+\begin{theorem}[Closure in internal time]\label{realism:thm:clocks}
+For a law in $\mathfrak L$, let $\ce=\operatorname{sgn}(e)\sqrt{e^2-q^{ij}j_ij_j}$ generate the advance of the clock readings on the open set $\mathcal D$ of records with $e^2>q^{ij}j_ij_j$. The following are equivalent.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[(a)] The relational record satisfies the closure condition \textup{(source \cite{src:realism})} for all instants $\tau_1,\tau_2$ and all processes that join them.
+\item[(b)] The clock energies commute: $\{\ce(x),\ce(y)\}=0$ for all observers $x,y$.
+\item[(c)] The law satisfies \eqref{realism:eq:star}.
+\end{enumerate}
+Then $\Ut_{\tau_2,\tau_1}=\Phi_{\tau_2-\tau_1}$ with $\Phi_{\sigma+\sigma'}=\Phi_\sigma\Phi_{\sigma'}$ wherever the evolution exists, every record in $\mathcal D$ is admissible, and the weight $w(x)$ of each clock is conserved under every process. For $e<0$ the resulting spacetime satisfies \eqref{realism:eq:einstein} with the stress $\rho\,u_au_b$ of the freely falling clocks added to $T_{ab}$, where $\rho=w/\sqrt q$ on an instant orthogonal to them.
+\end{theorem}
+\begin{proof}
+With $\Delta$ from Proposition~\ref{realism:prop:bracket}, Appendix~\ref{realism:app:brackets} derives
+\begin{equation}\label{realism:eq:hh}
+ \Bigl\{\int n\,\ce,\int m\,\ce\Bigr\}=\int\frac{e^2}{w^2}\,(n\,\partial_im-m\,\partial_in)\,q^{ik}\Delta_k\;d^3x .
+\end{equation}
+The flows commute if and only if these brackets are locally constant on $\mathcal D$. Then the vector density $\frac{e^2}{w^2}q^{ik}\Delta_k$ is the same for all records in a connected component, in particular for records that differ by a displacement of the observers. A vector density invariant under all displacements vanishes, so the brackets vanish and (a) is equivalent to (b). Since $n,m$ are arbitrary, (b) is equivalent to $\Delta=0$ on $\mathcal D$. The five densities in $\Delta$ are independent there: at a point each can be nonzero while the others vanish, with $p^{ij}$ large and nearly homogeneous so that $e^2>q^{ij}j_ij_j$. Hence (b) is equivalent to \eqref{realism:eq:star}. Commuting flows depend only on the total advance, which gives $\Phi$, and $\{w(x),\int n\,\ce\}=0$. The last statement is the Hamiltonian form of Einstein's equation with incoherent dust \cite{realism:BK}.
+\end{proof}
+This is the closure condition in the form in which it was stated. Time is a commutative group, the additive group of clock advances $\sigma:\Obs\to\R$, and it acts on the determined reality. The clocks, geometry, matter and vector all take part, none is an external reference, and the only records excluded are those in which a clock would have to outrun light or carry negative weight. Within $\mathfrak L$, Einstein's law is exactly the condition that makes the clocks commute.
+
+\begin{example}[A homogeneous universe]\label{realism:ex:frw}
+Let $q_{ij}=a^2\delta_{ij}$ with all other entries homogeneous, and let the clocks advance together. The momentum density vanishes, $w=-e$ is constant in time, and \eqref{realism:eq:residuals} reads
+\[
+ 3\,\frac{\dot a^2}{a^2}=\kappa\Bigl(\rho_{\rm matter}+\frac w{a^3}\Bigr)+\Lambda .
+\]
+This is Friedmann's equation. Its dust term is the weight of the clocks that keep cosmic time.
+\end{example}
+The conclusion does not depend on the kind of clock.
+\begin{proposition}[Every kind of clock]\label{realism:prop:anyclock}
+Let clocks of another kind have the energy $\ce=H(e,y,\sqrt q)$, $y=q^{ij}j_ij_j$, with $H$ smooth, $H(\lambda e,\lambda^2y,\lambda\sqrt q)=\lambda H(e,y,\sqrt q)$ and $H_e\neq0$; subscripts denote partial derivatives. For every law in $\mathfrak L$
+\begin{equation}\label{realism:eq:anyclock}
+ \Bigl\{\int n\,\ce,\int m\,\ce\Bigr\}=\int(n\,\partial_im-m\,\partial_in)\,q^{ik}\Bigl[H_e^2\,\Delta_k+\bigl(H_e^2+2H_y(H-2yH_y)\bigr)j_k\Bigr]d^3x .
+\end{equation}
+\textnormal{(a)} If the clock is a massless scalar field, $\ce=-\bigl[\sqrt q\,(\sqrt{e^2-y}-e)\bigr]^{1/2}$ \cite{realism:KR}, the second term vanishes and closure is equivalent to \eqref{realism:eq:star}.
+
+\textnormal{(b)} If the clocks are those of Theorem~\ref{realism:thm:clocks} but with limiting speed $c_k$ instead of $1$, closure holds if and only if
+\[
+ a_2=-\tfrac12a_1,\qquad -a_1a_4=s_1s_2=b_1b_2=b_3b_4=c_k^2 .
+\]
+\end{proposition}
+The proof is in Appendix~\ref{realism:app:brackets}. Part (b) shows what is fixed and what is a convention. The unit of speed is a convention. That gravity, the scalar and the vector all have the limiting speed of the clocks is a consequence of closure.
+
+For geometry alone, the number of derivatives need not be restricted. If $e$ is any local density of $q$ and $p$ without derivatives of $p$, the computation in Appendix~\ref{realism:app:brackets} shows that (a) in Theorem~\ref{realism:thm:clocks} is equivalent to $\{\En(n),\En(m)\}=\Mo(\xi)$, and Kucha\v r's uniqueness theorem \cite{realism:Kuchar74} then leaves Einstein's law with arbitrary $G$ and $\Lambda$.
+
+If the weight of the clocks tends to zero at bounded speed relative to the instant, \eqref{realism:eq:weight} gives $e\to0$ and $j\to0$, and Theorem~\ref{realism:thm:law}(c) is recovered.
+
+\subsection{Consequences}
+\emph{Degrees of freedom.} The constraints leave two polarizations of the metric, one for $\varphi$ and three for $B$.
+
+\emph{One light cone.} The conditions $s_1s_2=b_1b_2=-a_1a_4=1$ say that scalar, vector and gravitational waves travel at the limiting speed of the clocks.
+
+\emph{Gauge fields.} For a massless vector, $b_3=b_4=0$, the entry $B$ agrees up to the gradient $\partial_i(\xi^kB_k)$. The record then contains $B$ only modulo gradients, which is gauge invariance. Teitelboim treated the nonabelian case along the same lines \cite{realism:Teitelboim80}. A mass without the term $(\partial_i\Pi^i)^2$ is excluded.
+
+\emph{Horizons.} Along a null geodesic through a small surface element with zero expansion and shear, the area density $a$ satisfies $\ddot a=-\operatorname{Ric}(k,k)\,a=-\kappa T(k,k)\,a$. If the modular response of matter is that of a boost, $\ddot s=\frac{2\pi}{\hbar}T(k,k)$ per unit area \cite{realism:BW,realism:Jacobson95}, then $\eta\,\ddot a/a+\ddot s=0$ holds for every null $k$ exactly when
+\[
+ \eta=\frac{2\pi}{\hbar\kappa}=\frac1{4G\hbar}.
+\]
+The balance that earlier work \cite{realism:Reality,realism:DUE} assumed is now a consequence, and with the stated temperature it fixes the area coefficient.
+\subsection{Calibration}\label{realism:sec:calibration}
+\subsection{Scale is a relation}
+Distances and clock readings presuppose a unit, and a unit is not external either. Let $g_{ab}$ be a metric known only up to a local change of scale, $\omega_a$ a connection that compares standards at neighbouring events, and $\chi>0$ a field that sets the local standard. Under a change of scale
+\[
+ g_{ab}\mapsto e^{2\sigma}g_{ab},\qquad \omega_a\mapsto\omega_a-\partial_a\sigma,\qquad \chi\mapsto e^{-\sigma}\chi .
+\]
+The combinations that do not depend on the choice are
+\begin{equation}\label{realism:eq:calibrated}
+ h_{ab}=(\chi/M)^2g_{ab},\qquad B_a=\omega_a-\partial_a\log(\chi/M),\qquad F=dB=d\omega ,
+\end{equation}
+where $M$ is a fixed reference, that is, a choice of unit. These are the entries of the record. The vector $B$ compares two ways of carrying a standard. A length carried by the connection and a length referred to $\chi$ differ along a path by the factor $\exp(-\int B)$, and around a loop by $\exp(-\int F)$.
+
+\begin{theorem}[Two pure numbers]\label{realism:thm:scale}
+Consider the scale-invariant actions quadratic in the curvature of $(g,\omega)$, up to the Euler density and parity-odd terms,
+\[
+ I=\int\!\sqrt{-g}\Bigl[\alpha\,R_W^2-\beta\,C_{abcd}C^{abcd}-\frac1{4\epsilon^2}F^2\Bigr],\qquad R_W=R(g)-6\nabla\!\cdot\omega-6\,\omega^2,\quad\alpha>0,
+\]
+with $C$ the Weyl tensor, on the branch $R_W>0$.
+
+\textnormal{(a)} Up to a boundary term, in the calibrated variables \eqref{realism:eq:calibrated},
+\[
+ I=\int\!\sqrt{-h}\Bigl[\frac{M^2}2\bigl(R(h)-2\Lambda\bigr)-\frac1{4\epsilon^2}F^2-3M^2B^2-\beta\,C^2\Bigr],\qquad \Lambda=\frac{M^2}{16\alpha}.
+\]
+
+\textnormal{(b)} The calibrated record, consisting of $h$, $B$ and their momenta at an instant, is autonomous if and only if $\beta=0$.
+
+\textnormal{(c)} For $\beta=0$ the theory is \eqref{realism:eq:einstein} with $\kappa=8\pi G=M^{-2}$ and a vector of mass $m=\sqrt6\,\epsilon M$. Its only pure numbers are $\alpha=M^2/16\Lambda$ and $\epsilon$. Newton's constant is the unit.
+\end{theorem}
+\begin{proof}
+(a) Replace $\alpha R_W^2$ by $2\alpha sR_W-\alpha s^2$ with an auxiliary field $s$ of weight $-2$, whose equation is $s=R_W$. Put $\chi^2=4\alpha s$ and use the unique scale in which $\chi=M$. The coefficient of $R(h)$ is $M^2/2$, the potential is $M^4/16\alpha$, the divergence is a boundary term and $-6\omega^2$ gives $-3M^2B^2$. The other terms are scale-invariant in four dimensions. This reduction is known \cite{realism:Ghilencea}.
+(b) For $\beta=0$ the momenta are those of Section~\ref{realism:sec:geometry} with $b_3=\mu^2=6M^2$, and Theorem~\ref{realism:thm:law} applies. For $\beta\ne0$ consider transverse traceless waves $\gamma_{ij}$ short compared with $\Lambda^{-1/2}$. Their quadratic action is $\frac{M^2}8\gamma\Box\gamma-\frac\beta2(\Box\gamma)^2$, with equation
+\[
+ \Box\Bigl(\frac{M^2}4-\beta\Box\Bigr)\gamma_{ij}=0 .
+\]
+Four time derivatives occur. The solution $\gamma\propto\cos\Omega t-\cos\bigl(\sqrt{\Omega^2+M^2/4\beta}\;t\bigr)$ has $\gamma=\dot\gamma=0$ at $t=0$ and $\ddot\gamma\ne0$, so it has the same record as empty space at that instant and a different future.
+(c) Read off the constants.
+\end{proof}
+Each half of the closure condition therefore has a separate task. The theory with $\beta\neq0$ is covariant and passes the test of agreement on a larger record, but it fails autonomy on the calibrated one. The additional spin-two mode, whose residue has the opposite sign to that of the graviton, is excluded because the state of the geometry is the geometry and its rate. As a small correction the term is harmless: to first order in $\beta$, modulo the Euler density, the field equations turn it into a contact interaction of matter,
+\[
+ C^2\simeq2\kappa^2\bigl(T_{ab}T^{ab}-\tfrac13T^2\bigr)+\tfrac43\kappa\Lambda T-\tfrac83\Lambda^2 .
+\]
+
+Clocks whose rates are set by $\chi$ agree when they are brought together again. The vector $B$ would make standards depend on their history, but it is massive, and its influence is confined to distances of order $1/m$.
+
+\subsection{What remains to be calibrated}
+The theory fixes the form of the law and leaves the following to measurement: the positive sign of $G$ and of the energies of matter; the unit $M$, or $G$; the ratio $\alpha=M^2/16\Lambda$; the coupling $\epsilon$; the mass and potential of $\varphi$; and $\hbar$. The observed cosmological constant corresponds to $\alpha\sim10^{119}$, which the theory accommodates and does not explain. It also does not say why a given list of matter fields is realized.
+
+\subsection{Gravity is not a monolith}\label{realism:sec:sectors}
+Gravity is the dynamics of one entry of the record, but that entry has many parts. Relative to an observer $u$ at an instant, with $K_{ij}=\nabla_iu_j=\frac13\theta q_{ij}+\sigma_{ij}$, the geometry consists of the lapse $n$, the expansion $\theta$, the shear $\sigma_{ij}$, the trace-free symmetric \emph{tidal field} and \emph{frame-drag field}
+\[
+ \tide_{ij}=\Bigl[R_{ij}+\theta K_{ij}-K_{ik}K^k{}_j-\tfrac12\kappa S_{ij}\Bigr]^{\mathrm{tf}},\qquad
+ \drag_{ij}=\varepsilon_{kl(i}\nabla^kK^l{}_{j)} ,
+\]
+which are the electric and magnetic parts of the Weyl tensor \cite{realism:Nichols}, and the Ricci tensor, which \eqref{realism:eq:einstein} ties to the energy density $\rho$, momentum density and stress $S_{ij}$ of matter and clocks. Table~\ref{realism:tab:phenomena} assigns the familiar phenomena to these parts.
+
+\begin{table}[h]
+\footnotesize\centering
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{23mm} >{\raggedright\arraybackslash}p{52mm} >{\raggedright\arraybackslash}p{38mm} Y@{}}
+\toprule
+Phenomenon & Exact quantity in the record & What governs it & Occurs alone in\\
+\midrule
+Attraction & volume $V$ of a small free cloud at relative rest, $\ddot V/V=-\operatorname{Ric}(u,u)$ & $\operatorname{Ric}(u,u)=\frac\kappa2(\rho+S^k{}_k)-\Lambda$ & uniform dust at the moment of largest size\\[2pt]
+Tidal forces & relative acceleration $-\tide_{ij}x^j$, which preserves volume & curvature and shear of the instant & free fall from rest outside a static body\\[2pt]
+Time dilation & ratio of proper times $n_1/n_2$, $\nabla\log n=$ acceleration & choice of observers and $\nabla^2n$ & accelerated clocks in flat spacetime\\[2pt]
+Frame dragging & relative precession of gyroscopes $\drag_{ij}x^j$ & $\nabla_jK^j{}_i-\nabla_iK=\kappa T(u,e_i)$: momentum as source & data with $\drag\ne0=\tide$ at an event\\[2pt]
+Waves & propagating pair $(\tide,\drag)$ with two polarizations & $\dot{\tide}=\operatorname{curl}\drag$, $\dot{\drag}=-\operatorname{curl}\tide$ for weak fields & plane waves, $\operatorname{Ric}=0$\\[2pt]
+Expansion & $\theta$ & $\frac13\theta^2=\kappa\rho+\Lambda+\frac12\sigma^2-\frac12R$ & expanding observers in flat spacetime\\
+\bottomrule
+\end{tabularx}
+\caption{Six gravitational phenomena as parts of one record. The vectors $x^j$ are small separations from the observer.}\label{realism:tab:phenomena}
+\end{table}
+\begin{theorem}[Independent parts]\label{realism:thm:sectors}
+Let $\Lambda\in\R$. For any number $\theta$, any symmetric trace-free $\sigma_{ij},\tide_{ij},\drag_{ij}$ and any $\rho>0$ there is an admissible record, with freely falling clocks of rest density $\rho$ as the only matter, that has these values at a given event for the observer at rest with the clocks. The lapse and its gradient can be chosen freely in addition. Hence none of these quantities is determined by the others.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{realism:thm:clocks} every record with $e<0$ and $e^2>q^{ij}j_ij_j$ is admissible, so it suffices to choose $q$ and $K$ near the event $x=0$. Let $K_{ij}=\frac13\theta\delta_{ij}+\sigma_{ij}+x^kk_{kij}$, where $k_{kij}$ lies in the spin-two part of the derivatives of a symmetric tensor. This part occurs once, it has no traces, and the symmetrized curl maps it isomorphically onto trace-free symmetric matrices, so $\drag$ is arbitrary and $j_i=0$ at $x=0$. Let $q_{ij}=\delta_{ij}-\frac13r_{ikjl}x^kx^l$, whose Ricci tensor at $x=0$ is any prescribed symmetric matrix. Choose its trace-free part to give $\tide$, with $S_{ij}=0$, and its trace to be $2\kappa\rho+2\Lambda-\frac23\theta^2+\sigma_{ij}\sigma^{ij}$. Then $e/\sqrt q=-\rho$ at $x=0$ by \eqref{realism:eq:residuals}, and the inequalities hold in a neighbourhood.
+\end{proof}
+The same values, with $\rho=0$, can be realized in vacuum: the four constraints can be solved outward from a surface through the event by the Cauchy--Kovalevskaya theorem, with the prescribed derivatives at the event as data.
+
+The reconstruction calculus of \cite{realism:Reality,realism:DUE} reads such parts separately. With the three infinitesimal boosts $\mathcal B_i$ of an observer, a symmetric tensor $Q$ is determined up to a multiple of $h$, with $2\operatorname{dist}(Q,\R h)^2\le\sum_i\norm{\mathcal B_iQ}_F^2\le8\operatorname{dist}(Q,\R h)^2$, and a field strength $F$ with $\sum_i\norm{\mathcal B_iF}_F^2=2\norm F_F^2$.
+
+There is therefore no single quantity ``gravity'' to be appended to quantum theory. There is a record with a metric, and a law, forced by closure, under which its parts evolve.
+\part{Quantum realization}
+\subsection{Quantum closure}\label{realism:sec:quantum}
+A quantum theory is closed when its record algebra carries clock energies $\hat{\ce}(x)$ that commute, or, when they depend on the readings, that define a flat evolution over the space of instants (Theorem~\ref{realism:thm:qclocks}). Whatever such a theory is in detail, its classical limit is fixed.
+\begin{corollary}[Commuting clocks imply Einstein's law]\label{realism:cor:limit}
+Let operators $\hat{\ce}(n)$ represent the functionals $\int n\,\ce$ of Theorem~\ref{realism:thm:clocks} for some law in $\mathfrak L$, in the sense that $\frac1{i\hbar}[\hat{\ce}(n),\hat{\ce}(m)]$ has expectation values converging to $\{\int n\,\ce,\int m\,\ce\}$ at every record in $\mathcal D$ on suitable states as $\hbar\to0$. If the commutators vanish, or are of smaller order than $\hbar$, the law satisfies \eqref{realism:eq:star}.
+\end{corollary}
+\begin{proof}
+The bracket vanishes on $\mathcal D$, and Theorem~\ref{realism:thm:clocks} applies.
+\end{proof}
+The condition can be tested in any proposed model, and approximate closure has a controlled meaning.
+\begin{proposition}[Clock-order test]\label{realism:prop:test}
+Let $\ce_1,\ce_2$ be self-adjoint with $\norm{[\ce_1,\ce_2]}\le c$. Advancing the first clock by $a$ and the second by $b$ in the two orders gives states whose expectations of any record observable $A$ differ by at most $2|ab|\,c\,\norm A/\hbar^2$.
+\end{proposition}
+\begin{proof}
+With $U=e^{-ia\ce_1/\hbar}$ and $V=e^{-ib\ce_2/\hbar}$, Duhamel's formula gives $\norm{[\ce_1,V]}\le|b|c/\hbar$ and then $\norm{UV-VU}\le|ab|c/\hbar^2$. The two states differ in norm by at most this amount.
+\end{proof}
+In a model with a cutoff the commutator has to be small on states of bounded energy, and the certificate has to survive the limit in which the cutoff is removed. The following estimate from \cite{realism:DUE} controls this step for codes that reconstruct a continuum algebra, such as those of Faulkner and Li \cite{realism:FL}.
+\begin{theorem}[Uniform recovery at bounded energy]\label{realism:thm:uniform}
+Let $H\ge0$ have finite-rank spectral projections $P_L=1_{[0,L)}(H)$ on $\mathcal H$. Let $V_N:\mathcal H\to\mathcal K_N$ be bounded with $V_N^*V_N\to1$ weakly, $C=\sup_N\norm{V_N}$, and let $\beta_N$ be unital completely positive maps with $(\beta_N(A)V_N-V_NA)\psi\to0$ for every $\psi$. Put $E_N=V_N^*\beta_N(A)V_N-A$. For all density operators with $\Tr\rho H\le E$,
+\[
+ |\Tr\rho E_N|\le\norm{P_LE_NP_L}+2(C^2+1)\norm A\sqrt{E/L},
+\]
+and the right side becomes arbitrarily small, uniformly on this set, by choosing first $L$ and then $N$ large.
+\end{theorem}
+\begin{proof}
+$\norm{E_N}\le(C^2+1)\norm A$, and $E_N\to0$ weakly, hence in norm on the finite-dimensional range of $P_L$. Since $\Tr\rho(1-P_L)\le E/L$, one has $\norm{\rho-P_L\rho P_L}_1\le2\sqrt{E/L}$.
+\end{proof}
+A linear decoder of norm $c$ turns errors $\delta_j$ of the components of a record into an error of at most $c\,(\sum\delta_j^2)^{1/2}$. For the residual of Corollary~\ref{realism:cor:neighbours}, $c=1/\sqrt2$.
+
+Two exact examples are known to us. In two dimensions the chord description of the double-scaled SYK model has one clock at each end of space, and the two clock energies commute, $[H_L,H_R]=0$ \cite{realism:LinStanford}. The geometry between the ends, its constant curvature and its response to matter follow from this pair \cite{realism:Reality}. In four dimensions the sector of the next section has a continuum of clocks, matter and back-reaction.
+
+\subsection{An exactly closed four-dimensional sector}\label{realism:sec:sector}
+Consider spacetimes with cylindrical symmetry and one polarization, containing a massless scalar $\varphi$:
+\begin{equation}\label{realism:eq:er}
+ ds^2=e^{2(\nu-\psi)}(-dT^2+dR^2)+e^{2\psi}dZ^2+R^2e^{-2\psi}d\theta^2 ,
+\end{equation}
+with $\nu,\psi,\varphi$ functions of $T,R$, regular on the axis, and $Z$ periodic with period $\ell$. Put $G_3=G/\ell$ and
+\[
+ \Phi_1=\frac{\psi}{\sqrt{4\pi G_3}},\qquad\Phi_2=\sqrt\ell\,\varphi,\qquad
+ \Too=\tfrac12\sum_i\bigl[(\partial_T\Phi_i)^2+(\partial_R\Phi_i)^2\bigr],\qquad \Toi=\sum_i\partial_T\Phi_i\,\partial_R\Phi_i .
+\]
+These are the waves of Einstein and Rosen with matter. Their quantization is due to Kucha\v r, Ashtekar and Pierri, and Barbero, Garay and Villase\~nor \cite{realism:Kuchar71,realism:AP,realism:BGV}. We collect what is needed and state it as a realization of the closure condition.
+\begin{theorem}[Exact closure with back-reaction]\label{realism:thm:sector}
+\textnormal{(a)} The metric \eqref{realism:eq:er} and $\varphi$ solve Einstein's equation with $\Lambda=0$ if and only if $\Phi_1,\Phi_2$ are axisymmetric solutions of the wave equation in flat three-dimensional spacetime and
+\begin{equation}\label{realism:eq:nu}
+ \partial_R\nu=8\pi G_3R\,\Too,\qquad\partial_T\nu=8\pi G_3R\,\Toi .
+\end{equation}
+Thus $\nu(T,R)=4G_3E_R(T)$, where $E_R=\int_0^R\Too\,2\pi r\,dr$ is the energy of the fields within $R$.
+
+\textnormal{(b)} The coordinates belong to the record: $2\pi R\ell$ is the area of the symmetry orbits, and $dT$ is the dual of $dR$. Every curve $T=\tau(R)$ with $|\tau'|<1$ is an instant. An advance of the readings by $n(R)$ is generated by $\int n\,\ce\,dR$ with
+\begin{equation}\label{realism:eq:hsector}
+ \ce=2\pi R\sum_i\frac{\frac12(P_i^2+\Phi_i'^2)-\tau'P_i\Phi_i'}{1-\tau'^2},\qquad P_i=\frac{\Pi_i}{2\pi R},
+\end{equation}
+where $\Phi_i(R)$ is the field on the instant. The closure condition holds for all instants, all processes and all records.
+
+\textnormal{(c)} In the Fock representation of $\Phi_1,\Phi_2$, two processes that join the same instants induce the same evolution of the field operators. For smooth instants with $\tau'$ of compact support away from the axis this evolution is unitary \cite{realism:CV}, and two implementing unitaries differ by a phase, which no expectation value records. With normally ordered $\Too$ and $\Toi$, equations \eqref{realism:eq:nu} hold as identities of quadratic forms and are compatible: $\partial_T\partial_R\nu=\partial_R\partial_T\nu$ has no anomalous term.
+
+\textnormal{(d)} The energy conjugate to the proper time $t$ of distant clocks is
+\begin{equation}\label{realism:eq:H}
+ H=\frac{1-e^{-4G_3H_0}}{4G_3},\qquad 0\le H<\frac1{4G_3},
+\end{equation}
+where $H_0$ is the energy of the free fields. If two parts carry free energies $x$ and $y$, their energies compose as $H(x+y)=H(x)+H(y)-4G_3H(x)H(y)$. An annihilation operator evolves as
+\[
+ e^{iHt/\hbar}a_i(k)e^{-iHt/\hbar}=\exp\Bigl[-\frac{it}\hbar\,e^{-4G_3H_0}\,\frac{1-e^{-4G_3\hbar k}}{4G_3}\Bigr]a_i(k).
+\]
+
+\textnormal{(e)} Every state of the Fock space is admissible, and the residual of Einstein's equation vanishes on it at all times under the interacting evolution $e^{-iHt/\hbar}$.
+\end{theorem}
+\begin{proof}
+(a) is a direct computation of the Ricci tensor. In particular $\operatorname{Ric}=\kappa\,\partial\varphi\,\partial\varphi$ holds in all components once \eqref{realism:eq:nu} and the wave equations hold, and \eqref{realism:eq:nu} is integrable by the wave equations. For (b), $R$ is a harmonic function of the two-dimensional metric, and $T$ is its conjugate. Rewriting $\int 2\pi R\,\frac12\sum(\dot\Phi_i^2-\Phi_i'^2)$ along a family of instants gives \eqref{realism:eq:hsector}. The fields on an instant fix a unique solution of the wave equation, so the record on a later instant does not depend on the process. In (c) the field operators satisfy the same linear equation. A unitary that implements a given automorphism of an irreducible field algebra is unique up to a phase. Conservation of the normally ordered energy tensor of a free field is exact. For (d), the metric at large $R$ is $e^{2\nu_\infty}(-dT^2+dR^2)$ with $\nu_\infty=4G_3H_0$, so $dT/dt=e^{-4G_3H_0}=dH/dH_0$. The other formulas follow from $a_i(k)\,g(H_0)=g(H_0+\hbar k)\,a_i(k)$. (e) is (c) with the constraints solved identically.
+\end{proof}
+In the coordinate $T$ the fields are free, which is why the sector can be solved. In the time of physical clocks they interact. The frequency of each quantum depends on the energy of all others, energies do not add, and there is a largest energy. The interaction is purely gravitational and is included exactly.
+
+The labels matter in (c). Cho and Varadarajan \cite{realism:CV} proved that evolution between instants is unitary when observers are labelled by their radius $R$, and that generic displacements of the labels along an instant are not. The quantum theory closes when observers are identified by an entry of the record.
+
+\subsection{Geometry from information}\label{realism:sec:information}
+\subsection{The metric as a derivative of relative entropy}
+Let $\omega_\Phi$ be the coherent state with classical profile $\Phi=(\Phi_1,\Phi_2)$, and let $S_R(T)$ be its relative entropy to the vacuum on the algebra of the disk $r<R$ at time $T$.
+\begin{theorem}[Metric from information]\label{realism:thm:info}
+\textnormal{(a)} In the sector of Theorem~\ref{realism:thm:sector},
+\begin{equation}\label{realism:eq:info}
+ \boxed{\;\nu(T,R)+\tfrac12\psi^2+2\pi G\varphi^2=\frac{2G_3\hbar}{\pi}\,\frac1R\,\frac{\partial}{\partial R}\bigl(R\,S_R(T)\bigr).\;}
+\end{equation}
+
+\textnormal{(b)} For every state the same identity holds between expectation values, with normally ordered squares on the left and $S_R$ replaced by the expectation of the modular energy
+\[
+ K_R=\frac1\hbar\int_{r<R}\Bigl[2\pi\,\frac{R^2-r^2}{2R}\,{:}\Too{:}+\frac{\pi}{2R}\sum_i{:}\Phi_i^2{:}\Bigr]d^2x .
+\]
+
+\textnormal{(c)} The relative entropies between coherent states determine $\Phi_i$ and $\partial_T\Phi_i$ in the disk. Together with \eqref{realism:eq:info} they determine all components of the four-dimensional metric.
+\end{theorem}
+\begin{proof}
+The modular group of a disk for the massless free field is geometric \cite{realism:HislopLongo}, and Longo and Morsella \cite{realism:LM} computed the relative entropy of a coherent state. For two space dimensions, where the field has scaling dimension $\frac12$, their formula gives
+\[
+ \hbar S_R=\int_{r<R}\Bigl[2\pi\frac{R^2-r^2}{2R}\,\Too+\frac\pi{2R}\sum_i\Phi_i^2\Bigr]d^2x .
+\]
+The two fields contribute additively, and the axisymmetric modes form an independent factor. Multiplying by $R$ and differentiating,
+\[
+ \hbar\,\partial_R(RS_R)=2\pi R\,E_R+\pi^2R\sum_i\Phi_i(R)^2 .
+\]
+Equation \eqref{realism:eq:info} follows from $\nu=4G_3E_R$ and $2\pi G_3\sum\Phi_i^2=\frac12\psi^2+2\pi G\varphi^2$. The same differentiation of quadratic forms gives (b). For (c), the relative entropy of $\omega_\Phi$ and $\omega_{\Phi'}$ is $S_R[\Phi-\Phi']$ with a positive definite quadratic form, and the values for a complete set of reference profiles $\Phi'$ determine $\Phi$ by polarization.
+\end{proof}
+The metric in \eqref{realism:eq:er} depends exponentially on $\nu$ and $\psi$, so \eqref{realism:eq:info} is not a linearized statement. It is exact at any strength of the field. Geometry at radius $R$ is fixed by how well the wave can be distinguished from the vacuum inside each disk. The principles of entropy and geometry are two readings of one record.
+
+\subsection{A chain of oscillators that computes a spacetime}
+Equation \eqref{realism:eq:info} can be tested with finitely many degrees of freedom. Take oscillators at radii $j-\frac12$, $j=1,2,\dots$, with
+\begin{equation}\label{realism:eq:chain}
+ H_{\rm chain}=\tfrac12\sum_jp_j^2+\tfrac12\sum_jj\Bigl(\frac{x_j}{\sqrt{j-\frac12}}-\frac{x_{j+1}}{\sqrt{j+\frac12}}\Bigr)^2 ,\qquad x_j=\sqrt{2\pi r_j}\,\Phi(r_j),\quad p_j=\sqrt{2\pi r_j}\,P(r_j).
+\end{equation}
+This is the axisymmetric field on a lattice of unit spacing, and it has an exact vacuum.
+\begin{proposition}[Legendre chain]\label{realism:prop:chain}
+The coupling matrix of \eqref{realism:eq:chain} is $2(1-J)$, where $J$ is the matrix of multiplication by $x\in[-1,1]$ in the orthonormal Legendre polynomials. For $\hbar=1$ and $l,m=0,1,\dots$ labelling the sites $r=l+\frac12$, $m+\frac12$, the vacuum correlations of the infinite chain are
+\[
+ \langle x_lx_m\rangle=c_{lm}\sum_k\begin{pmatrix}l&m&k\\0&0&0\end{pmatrix}^{\!2},\qquad
+ \langle p_lp_m\rangle=-4c_{lm}\sum_k\frac{1}{(2k-1)(2k+3)}\begin{pmatrix}l&m&k\\0&0&0\end{pmatrix}^{\!2},
+\]
+with $c_{lm}=\sqrt{(l+\frac12)(m+\frac12)}$ and Wigner's $3j$ symbols.
+\end{proposition}
+\begin{proof}
+The diagonal entries are $\frac{(j-1)+j}{j-1/2}=2$ and the off-diagonal entries are $-j/\sqrt{j^2-\frac14}$, minus twice the recurrence coefficients of the Legendre polynomials. Hence $\langle x_lx_m\rangle=\frac12\int(2-2x)^{-1/2}\hat P_l\hat P_m\,dx$ and $\langle p_lp_m\rangle=\frac12\int(2-2x)^{1/2}\hat P_l\hat P_m\,dx$ with $\hat P_l=\sqrt{l+\frac12}\,P_l$. Insert $(2-2x)^{-1/2}=\sum_kP_k$ and $(2-2x)^{1/2}=-4\sum_kP_k/((2k-1)(2k+3))$, and expand $P_lP_m$ in Legendre polynomials.
+\end{proof}
+The relative entropies of the segment of the first $n$ oscillators follow from these matrices without further approximation. We applied \eqref{realism:eq:info}, with a centred difference in $R$, to the pulse $\psi=2A\operatorname{Re}\,[(a-iT)^2+R^2]^{-1/2}$ of Weber, Wheeler and Bonnor \cite{realism:WW,realism:Bonnor}, for which
+\[
+ \frac{\nu}{\nu_\infty}=\frac12\Bigl[1+\frac{R^2-T^2-a^2}{\sqrt D}-\frac{2a^2R^2\,[(a^2+R^2-T^2)^2-4a^2T^2]}{D^2}\Bigr],\quad D=(a^2+R^2-T^2)^2+4a^2T^2 ,
+\]
+and $\nu_\infty=A^2/a^2$. Figure~\ref{realism:fig:information} compares the result with the exact metric function, and Table~\ref{realism:tab:errors} shows that the error falls as the square of the lattice spacing. Omitting the term with $\Phi_i^2$ destroys the agreement.
+\begin{figure}[h]
+\centering\includegraphics[width=.84\textwidth]{figures/information.pdf}
+\caption{The metric function of an exact gravitational pulse at three times. Lines: solution of Einstein's equation. Symbols: equation \eqref{realism:eq:info} applied to relative entropies of segments of a chain of oscillators with 16 sites per width $a$.}\label{realism:fig:information}
+\end{figure}
+\begin{table}[h]
+\small\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Sites per width $a$ & $T=0$ & $T=a$ & $T=2a$\\
+\midrule
+4 & 0.0016 & 0.0052 & 0.018\\
+8 & 0.00041 & 0.0014 & 0.0045\\
+16 & 0.00010 & 0.00036 & 0.0011\\
+\bottomrule
+\end{tabular}
+\caption{Largest error of $\nu/\nu_\infty$ from relative entropies at $R/a=1,\frac32,2,\frac52,3$.}\label{realism:tab:errors}
+\end{table}
+
+\subsection{The seven principles in one model}
+The sector realizes every principle of Table~\textup{(source \cite{src:realism})}. The possibilities are the states of a Fock space. The record is the fields and the metric on an instant. Processes are advances of clocks along arbitrary axisymmetric instants. The instants are read from the geometry through $R$ and its conjugate $T$. The power to distinguish states inside a disk is $S_R$. The geometry is \eqref{realism:eq:er}, and it is computed from $S_R$. Gravity is \eqref{realism:eq:nu} and \eqref{realism:eq:H}, and it holds on every state at every time.
+\part{Status}
+
+\subsection{Two brackets}\label{realism:app:brackets}
+\subsection{Two advances of weightless clocks}
+In \eqref{realism:eq:e} the momentum $p$ enters the metric part without derivatives, and $q$ enters the matter parts without derivatives. The cross brackets between metric and matter parts are therefore integrals of densities proportional to $nm-mn=0$, and three separate brackets remain.
+
+\emph{Scalar.} $\delta\En(n)/\delta\varphi=-\partial_i(n\sqrt q\,s_2\nabla^i\varphi)+n\sqrt qV'$ and $\delta\En(m)/\delta\pi=ms_1\pi/\sqrt q$. The potential term is symmetric in $n,m$. Integration by parts gives $s_1s_2\int\xi^i\pi\,\partial_i\varphi$.
+
+\emph{Vector.} Here
+\[
+ \frac{\delta\En(n)}{\delta B_j}=-\partial_i(n\sqrt q\,b_2F^{ij})+n\sqrt q\,b_3B^j,\qquad
+ \frac{\delta\En(m)}{\delta\Pi^j}=\frac{mb_1\Pi_j}{\sqrt q}-\partial_j\Bigl(\frac{mb_4\,\partial_k\Pi^k}{\sqrt q}\Bigr).
+\]
+The products give, in order, $b_1b_2\int\xi^i\Pi^kF_{ik}$; zero for $b_2b_4$, because $\partial_i\partial_j(n\sqrt qF^{ij})=0$; zero for $b_3b_1$ by symmetry; and $-b_3b_4\int\xi^iB_i\partial_k\Pi^k$.
+
+\emph{Metric.} The variation of $\int n\sqrt qR$ with respect to $q_{ij}$ is $\sqrt q\,[-n(R^{ij}-\frac12Rq^{ij})+\nabla^i\nabla^jn-q^{ij}\nabla^2n]$. Only the terms with derivatives of $n$ survive antisymmetrization:
+\begin{align*}
+ a_4\!\int m(\nabla^i\nabla^jn-q^{ij}\nabla^2n)&\bigl(2a_1p_{ij}+2a_2p\,q_{ij}+a_3\sqrt q\,q_{ij}\bigr)-(n\leftrightarrow m)\\
+ &=-a_1a_4\int p^{ij}(\Lie_\xi q)_{ij}+2a_4(a_1+2a_2)\int p\,\nabla_i\xi^i .
+\end{align*}
+Here $m\nabla_i\nabla_jn-n\nabla_i\nabla_jm=-\nabla_{(i}\xi_{j)}$ was used, and the term with $a_3$ is proportional to $\int\sqrt q\,(m\nabla^2n-n\nabla^2m)=0$. Finally $\int p^{ij}(\Lie_\xi q)_{ij}=\int\xi^ig_i$ and $\int p\,\nabla_i\xi^i=-\int\xi^i\sqrt q\,\partial_i(p/\sqrt q)$. The sum of the three brackets is Proposition~\ref{realism:prop:bracket}. The brackets with $\Mo$ express that $e$ is a scalar density of weight one and that $\Mo$ generates displacements.
+
+\subsection{Two advances of clocks with weight}
+Let $\ce=H(e,y,s)$ with $y=q^{ij}j_ij_j$ and $s=\sqrt q$ as in Proposition~\ref{realism:prop:anyclock}. At a given record the differential of $\int n\,\ce$ is that of
+\[
+ \En(\nu)+\Mo(\eta)+\Sigma_n,\qquad \nu=nH_e,\quad\eta^i=2nH_yj^i,\quad\delta\Sigma_n=\int n\,\sigma^{ij}\,\delta q_{ij},
+\]
+where $\sigma^{ij}=-H_yj^ij^j+\frac12sH_sq^{ij}$, $\nu,\eta$ are held at their values at that record and $\Sigma_n$ depends on $q$ only. Primes denote the same objects with $m$. Proposition~\ref{realism:prop:bracket} gives, with $\zeta_i=n\,\partial_im-m\,\partial_in$,
+\begin{align*}
+ \{\En(\nu),\En(\nu')\}&=\int H_e^2\,\zeta_i\,(j^i+\Delta^i),\\
+ \{\En(\nu),\Mo(\eta')\}+\{\Mo(\eta),\En(\nu')\}&=\int e\,(\eta^i\partial_i\nu'-\eta'^i\partial_i\nu)=\int2eH_eH_y\,\zeta_ij^i,\\
+ \{\Mo(\eta),\Mo(\eta')\}&=\int4yH_y^2\,\zeta_ij^i,\\
+ \{\Mo(\eta),\Sigma_m\}+\{\Sigma_n,\Mo(\eta')\}&=\int\sigma^{ij}\bigl(n\Lie_{\eta'}q-m\Lie_\eta q\bigr)_{ij}=\int\bigl(-4yH_y^2+2sH_sH_y\bigr)\zeta_ij^i .
+\end{align*}
+The brackets of $\En(\nu)$ with $\Sigma_m$ and of $\Sigma_n$ with $\En(\nu')$ cancel, because $e$ contains $p$ without derivatives and both are the integral of $nm$ times the same density. The sum is $\int\zeta_i\{H_e^2\Delta^i+[H_e^2+2H_y(eH_e+sH_s)]j^i\}$. Homogeneity gives $eH_e+2yH_y+sH_s=H$, and \eqref{realism:eq:anyclock} follows.
+
+For the clocks of Theorem~\ref{realism:thm:clocks}, $H=\mp\sqrt{e^2-y}$ has $H_e^2=e^2/w^2$ and $H_e^2+2H_y(H-2yH_y)=0$, which is \eqref{realism:eq:hh}. The same holds for the scalar clock, as one checks with $Z=\sqrt{e^2-y}-e$, for which $Z^2-2\sqrt{e^2-y}\,Z-y=0$. For $H=-\sqrt{e^2-c_k^2y}$ the second bracket in \eqref{realism:eq:anyclock} is $(1-c_k^2)H_e^2$. Since $j_k$ is the sum of the same densities that appear in $\Delta_k$, the integrand vanishes identically exactly for the constants in Proposition~\ref{realism:prop:anyclock}(b).
+
+The computation uses only that $e$ is a scalar density without derivatives of $p$. For such a density in general, $\int H_e^2\zeta_i(j^i+\Delta^i)$ is replaced by $\{\En(\nu),\En(\nu')\}$, and for the clocks of Theorem~\ref{realism:thm:clocks} the bracket of clock energies vanishes for all $n,m$ exactly when $\{\En(\nu),\En(\nu')\}=\Mo(\xi)$ for all $\nu,\nu'$.
+
+
+\endgroup

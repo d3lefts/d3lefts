@@ -1,0 +1,66 @@
+\subsection{The full three-block region}
+The part above the split boundary can be filled by controlling both conditional means of one four-entry phase table.
+
+\begin{lem}\label{angle}
+For $0\le u\le v\le1$ and $uv\le y\le u$ there is a unimodular table on independent signs $P,Q$ with
+\[
+       |\E Z|=y,\qquad \E_P|\E_QZ|=u,\qquad \E_Q|\E_PZ|=v .
+\]
+\end{lem}
+\begin{proof}
+At $y=uv$ take independent factors $e^{i\alpha P+i\beta Q}$ with $\cos\alpha=v$, $\cos\beta=u$. This covers $u=0$ and $v=1$. For the other cases vary $v\le t\le1$ and put
+\[
+ Z=e^{i(\alpha P+\beta Q+\theta PQ)},\qquad
+ \cos\alpha=v/t,\quad\cos\beta=u/t,\quad\cos\theta=t
+\]
+with angles in $[0,\pi/2]$. Write $A=\sin\alpha$, $B=\sin\beta$, $S=\sin\theta$. The constant Walsh coefficient gives
+\[
+ Y(t)^2=|\E Z|^2=(uv/t)^2+A^2B^2S^2,\qquad
+ Y(t)^2-u^2=A^2(B^2S^2-u^2).
+\]
+The row and column mean moduli, averaged over their indices, are $\max(u,BS)$ and $\max(v,AS)$. Indeed these average $|\cos(\beta\pm\theta)|$ and $|\cos(\alpha\pm\theta)|$, respectively.
+
+Since $Y(1)=uv$ and $Y(v)=u$, choose $t$ with $Y(t)=y$ for $uv<y<u$. Then $t>v$ and the second identity forces $BS<u$. Also $AS\le BS$, giving both desired maxima. At $y=u>uv$ take a converging subsequence of the angle triples as the target increases to $u$. Continuity preserves the three means. This avoids any assumption about the signs of the cosines at $t=v$. This is an existence construction with real angles; no rational parametrization of all triples is asserted.
+\end{proof}
+
+\begin{thm}[Three synchronized blocks]\label{triple}
+On either $D_3$ or $E_3$ of Section~\ref{codes}, the possible triples $(\nu_b,\nu_{b+1},\nu_{b+2})=(y,u,v)$ are exactly
+\[
+                       0\le y\le u\le v\le1.
+\]
+A phase that factors into a singleton and a pair conditional on the label exists exactly when $y\le uv$. Three independent factors suffice exactly when $u^2\ge yv$ and $v^2\ge u$.
+\end{thm}
+\begin{proof}[Proof of Theorem~\ref{triple}]
+Use $P=p_1$, $Q=p_2p_3$. Reading only $p_2$ or $p_3$ leaves both signs uniform. Reading $p_1$ and one other sign leaves $Q$ uniform. Reading $p_2,p_3$ determines $Q$. The three-block conditional-mean formula above and Lemma~\ref{angle} therefore give exactly $(y,u,v)$ when $uv\le y\le u$. Corollary~\ref{splitthree} gives the rest of the region and the split criterion. Theorem~\ref{curve} and the log-concavity criterion give the independent-block claim.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=6.3cm,y=4.1cm,font=\small]
+\fill[black!8] (0,0)--(.8,.8)--(.8,.64)--cycle;
+\fill[black!20] (0,0)--(.8,.64)--(.8,0)--cycle;
+\fill[black!42] (0,0) plot[domain=0:.64,samples=50] (\x,{1.25*\x*\x})--(.64,0)--cycle;
+\draw[linecol] (0,.8)--(.8,.8)--(.8,0);
+\draw[ink,->] (0,0)--(.9,0) node[right] {$u$};
+\draw[ink,->] (0,0)--(0,.93) node[above] {$y$};
+\draw[copper,very thick] (0,0)--(.8,.8);
+\draw[teal,thick] (0,0)--(.8,.64);
+\draw[teal,thick] (0,0) plot[domain=0:.64,samples=50] (\x,{1.25*\x*\x})--(.64,0);
+\node[below] at (.64,0){$v^2$};\node[below] at (.8,0){$v$};
+\node[left] at (0,.8){$v$};\node[below left] at (0,0){$0$};
+\node[rotate=33,above,text=copper] at (.46,.46){$y=u$};
+\foreach \y/\col in {.71/black!8,.44/black!20,.17/black!42}{
+\filldraw[fill=\col,draw=linecol] (1.00,\y) rectangle ++(.05,.07);}
+\node[anchor=west,align=left] at (1.09,.738){Every split fails\\[-2pt]{\scriptsize $uv<y\le u$}};
+\node[anchor=west,align=left] at (1.09,.47){A pair and a singleton suffice\\[-2pt]{\scriptsize $y\le uv$}};
+\node[anchor=west,align=left] at (1.09,.20){Individual factors suffice\\[-2pt]{\scriptsize $u\le v^2,\quad y\le u^2/v$}};
+\end{tikzpicture}}
+\caption{The three-block region at $v=4/5$. The darkest subset lies inside the split region. The upper band is attained by Lemma~\ref{angle}.}
+\end{figure}
+
+\begin{cor}
+On $D_m,E_m$ any three consecutive intermediate orders $b+s,b+s+1,b+s+2$ with $s+3\le m$ admit every monotone triple, with zero below the first and one above the last.
+\end{cor}
+\begin{proof}
+Add $s$ hidden singletons and $m-s-3$ fully visible ones. Every nonzero allocation spends at least $s$ extra sites on the hidden factors. Upgrading exactly these leaves the original three-block optimization at the indicated orders.
+\end{proof}

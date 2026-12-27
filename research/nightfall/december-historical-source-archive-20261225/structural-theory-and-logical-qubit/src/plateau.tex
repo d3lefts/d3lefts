@@ -1,0 +1,92 @@
+\psection{A fixed signal across the entire recovery gap}\label{plateau}
+The intermediate values carry operational information lost by the pair $(K,Q)$. For example the value in \eqref{counter} is $(15+17\sqrt2)/64\simeq0.61002548$, about $22.0051\%$ above $1/2$. In fact there is an exact upper envelope. We start with the construction proposed in the revision report \cite{review}.
+
+\begin{thm}[Constant visibility]\label{constant}
+On $D_m$ for $m\ge2$ and $E_m$ for $m\ge1$, every $a\in(0,1)$ admits a flat phase with
+\[
+      \nu_k=\begin{cases}
+            0&k<b,\\
+            a& b\le k<b+m,\\
+            1& k\ge b+m.
+            \end{cases}
+\]
+Consequently $K=b$, $Q=b+m$, and $\qe=b+m$ whenever $a<1-2\epsilon$. The same visibility formula holds on $D_1$, where internal determination at six is unavailable.
+\end{thm}
+\begin{proof}
+Take the real phase $\prod_j(-1)^{f(x_j,t)}$. Call its two normalized halves $U,T$. Theorem~\ref{curve} gives zero visibility on every set of size below $b+m$. Thus each individual matrix $\tr_{\bar S}\op UT$ vanishes there. Choose a minimum cross shift $g$, let $V=X^{c(g)}U$ and use the encoding
+\[
+                 u_0=U,\qquad u_1=aV+i\sqrt{1-a^2}\,T .
+\]
+The two real vectors $V,T$ have equal absolute amplitudes on the same half. The factor $i$ removes the mixed term in every squared modulus. Hence this is still a flat phase. Also $V$ is orthogonal to $T$, since their inner product is the expectation of a supported shift between $U$ and $T$ on $I_g$.
+
+For $|S|<b+m$, the reduced cross operator is $a\tr_{\bar S}\op UV$. The latter partial trace before scaling has norm at most one, with equality on $I_g$ by the shift exchanging $U$ and $V$. No smaller set contains a cross word. At $b+m$ a spanning cross region works by Proposition~\ref{generic}. These three observations give the formula. The order statements use \eqref{ready} at $b$.
+\end{proof}
+
+\lead{One angle suffices}
+Use mask 81 in each block, whose private part is 17. On label one multiply the translated sign by $\exp(i\varphi(-1)^{P})$, where $\cos\varphi=a$, $0<\varphi<\pi/2$, and
+\[
+     P=\bigoplus_{j=1}^m \big(f(x_j,1)+f(x_j+17,0)\big).
+\]
+Here addition of masks is binary. Each summand is a directional difference of a binary cubic, hence has degree at most two. The endpoint choices $a=0,1$ give respectively the hidden and fully visible alternatives, with an immaterial phase on the one half.
+
+\psection{Sharp envelopes and one changed amplitude}\label{envelope}
+\begin{cor}[Two observed orders]\label{envelopes}
+For $0\le s<t<m$ fix $x=\nu_{b+t}\in[0,1]$. Then the maximal earlier visibility $\nu_{b+s}$ is
+\[
+  \begin{array}{ll}
+      x^{(m-s)/(m-t)} &\text{for products of single-block phases},\\
+      x &\text{for unrestricted phases}.
+  \end{array}
+\]
+Every value from zero to the first maximum occurs for products. In particular, for two blocks the unrestricted upper envelope is $\Gamma(x)=x$.
+\end{cor}
+\begin{proof}
+Use log-concavity between indices $s$ and $m$, where the last value is one. For equality take all $q_j=x^{1/(m-t)}$. To decrease the first value, replace the first $t$ factors by the same number between zero and $x^{1/(m-t)}$. The later value stays fixed. Without the product restriction, monotonicity gives the upper bound and Theorem~\ref{constant} attains it, including the endpoints.
+\end{proof}
+For $m=2$ the product region lies below $y=x^2$ and the unrestricted boundary is $y=x$. At $x=1/\sqrt2$ the phase in \eqref{counter} lies strictly between them. The next argument fills the region between the boundaries.
+
+\subsection*{An exact gap with almost perfect decoding}
+For the synchronized ranges, Proposition~\ref{generic} gives $(K,Q)=(b,b+m)$ for almost every phase. Even if one varies only $\zeta(0)$ there are at most $14m+1$ exceptions. Every cross region smaller than $b+m$ has at least one of the $7m$ private directions of Section~\ref{couplings} in its kernel. The proof needs only those directions.
+
+Start with the uniform phase and change $\zeta(0)$ to $\tau\ne1$. Write $N=2^{6m}$ and $D=2^m$. For each missed direction $v$ the complementary $X^{c(v)}$ expectation is $1-2(1-\operatorname{Re}\tau)/N$ on $u_0$ and one on $u_1$. This proves $Q=b+m$. At a minimum cross support there is one cross shift, and each retained fibre has size $D$. Translation bijects the occupied rows and columns. All entries sum $D$ equal contributions except the one summing $D-1+\tau$. Hence
+\[
+                \nu_b=1-\frac{D-|D-1+\tau|}{N}\ge1-\frac2N .
+\]
+Thus $K=b$, and even the least favourable sign $\tau=-1$ gives $F_b=1-2^{-6m}$. On 35 sites the optimum at order eleven is $4095/4096$. Theorem~\ref{constant} preserves exactly these orders while allowing a fixed fidelity of $4/5$ through order twelve on the same support.
+
+\input{triangle}
+\psection{Classification at a prescribed error}\label{fixsec}
+Fix $0<\epsilon<1/2$ and $\gamma=1-2\epsilon$. Consider the synchronized families in Theorem~\ref{constant}. The first signal and the cost of reaching the target fidelity need not determine one another.
+
+\begin{thm}[Every attainable quadruple]\label{fixed}
+The exact possibilities for $(K,\qe,Q,\nu_K)=(b+j,b+d,b+\ell,w)$ are
+\[
+ 0\le j\le d\le\ell\le m,\quad j,d,\ell\in\ZZ,\qquad
+ w\in\begin{cases}
+      \{1\}& j=\ell,\\
+      [\gamma,1)&j=d<\ell,\\
+      (0,\gamma)&j<d\le\ell .
+     \end{cases}
+\]
+\end{thm}
+\begin{proof}
+The necessity follows from monotonicity and the three thresholds $>0$, $\ge\gamma$ and $=1$.
+
+Partition the private blocks into groups, and multiply group phases conditional on the common bit. With the label retained, the reduced cross term factors as in Theorem~\ref{curve}. Each group of size $p$ can contribute a prescribed factor $a\in[0,1]$ until it receives $p$ extra sites, when it contributes one by Theorem~\ref{constant}. The unique physical label on $D_m$ costs one in total. We use only the visibility assertion on an isolated block.
+
+Use $j$ hidden singleton groups and $m-\ell$ fully visible singletons. If $j=\ell$, this suffices. If $j=d<\ell$, add a group of size $\ell-j$ with factor $w$. Now suppose $j<d$. Choose
+\[
+ v=1\quad(\ell=d),\qquad \max\{\gamma,w/\gamma\}<v<1\quad(\ell>d).
+\]
+Give a group of size $d-j$ factor $w/v$ and, when present, one of size $\ell-d$ factor $v$. At the first positive order the product is $w$. Before the $d-j$ group can be upgraded, every nonzero allocation has product at most $w/v<\gamma$. At $d$ upgrades the first group and hidden singletons can be complete, leaving $v\ge\gamma$. All $\ell$ upgrades are necessary and sufficient for one.
+\end{proof}
+
+\lead{Sharp restriction for single-block products}
+For $j<d$, log-concavity between $j$ and $\ell$ implies
+\[
+ w^{(\ell-d+1)/(\ell-j)}\le\nu_{b+d-1}<\gamma,\qquad
+ w<\gamma^{(\ell-j)/(\ell-d+1)} .
+\]
+For the supremum take $j$ zeros, $\ell-j$ equal factors approaching $\gamma^{1/(\ell-d+1)}$ from below and the rest ones. Sufficiently close to the limit the crossing occurs at $d$. In particular a full fixed-error gap forces $w<\gamma^m$ for products, while every $0<w<\gamma$ works with coupling.
+
+\input{uniform}

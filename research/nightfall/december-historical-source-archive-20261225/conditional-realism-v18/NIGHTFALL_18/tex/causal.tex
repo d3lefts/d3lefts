@@ -1,0 +1,92 @@
+\section{An open class of gravitating clocks with pressure}\label{sec:causal}
+The general equivalence in Theorem~\ref{thm:main} separates the bracket calculation from the existence of smooth histories. We now give a class in which actual histories can be constructed. Its material law is a global graph inside the local classification of Theorem~\ref{thm:curve}. Use $c=1$ and $\kappa>0$.
+
+\subsection{The full energy cone}
+Let the isentropic law $\rho(\nu)$ be smooth for $\nu>0$, continuous at zero, and satisfy
+\begin{equation}\label{eq:causal}
+ \rho(0)=0,\qquad \mu=\rho'(\nu)>0,\qquad
+ 0<\sigma=\frac{\nu\mu'}{\mu}\le1,\qquad P_{\rm f}=\nu\mu-\rho .
+\end{equation}
+For example $\rho=C\nu^{1+\sigma_0}$ with $C>0$, $0<\sigma_0\le1$ has $P_{\rm f}=\sigma_0\rho$. The reading rate per unit proper time is $C(1+\sigma_0)\nu^{\sigma_0}$. It changes as the clock material is compressed.
+
+\begin{theorem}[Global material inverse]\label{thm:cone}
+For a fixed spatial metric the map
+\begin{equation}\label{eq:fluidmap}
+ E=\nu\mu\Gamma^2-P_{\rm f},\qquad b_i=\nu\mu\Gamma^2v_i,\qquad
+ \Gamma=(1-|v|_q^2)^{-1/2}
+\end{equation}
+is a diffeomorphism from $\nu>0,\ |v|_q<1$ onto $E>|b|_q$. With $(E,b_i)=(-e/s,j_i/s)$ the unique positive momentum $P=s\nu\Gamma$ defines a smooth weight-one law $H=-P$ on $e<-\sqrt y$, $s>0$, $y\ge0$, including rest. It satisfies
+\[
+ H_e=\Gamma/\mu,\qquad H_y=1/(2P\mu^2),\qquad
+ H_e^2+2H_y(H-2yH_y)=0 .
+\]
+\end{theorem}
+\begin{proof}
+The increasing $\mu$ is bounded near zero and bounded below by a positive constant above any fixed positive density. Thus $\rho$ increases from zero to infinity and $P_{\rm f}$ tends to zero at zero. View the pressure as $p(x)$ at rest energy $x$. Since $p'=\sigma$, $0<p(x)\le x$ for $x>0$. Put $b=|b|_q$ and $v=|v|_q$. Then $E-b=(\rho-P_{\rm f}v)/(1+v)>0$.
+
+Given $E>b$, solve for $x$ on $[0,E]$ using
+\[
+ f(x)=x+\frac{b^2}{E+p(x)}-E,\qquad
+ f(0)<0,\quad f(E)\ge0,\quad f'(x)\ge1-b^2/E^2>0
+\]
+on the positive interval. There is a single root, strictly positive and smooth in $(E,b^2)$ by the implicit function theorem. Set $\nu=\rho^{-1}(x)$ and $v_i=b_i/(E+p(x))$. The root equation gives $(E+p)(1-v^2)=x+p=\nu\mu$, which verifies both equations, including at $b_i=0$.
+
+With $a=P/s$ the differential from \eqref{eq:firstlaw} is $\dd E=(\mu/\Gamma)\dd a+v\,\dd b$ along a fixed direction. Thus $F=sE$ in $(P,Y=s^2b^2,s)$ has $F_P=\mu/\Gamma$, $F_Y=1/(2s\nu\mu\Gamma^2)$ and $F_s=-P_{\rm f}$. Apply \eqref{eq:inverse} and use $H-2yH_y=-P\Gamma^2$. The formula for $H$ is homogeneous because $E$ and $b^2$ are scale invariant. The statement about the full cone concerns $H$. The inverse chart of $F$ only needs its physical image.
+\end{proof}
+
+\begin{proposition}[Boost regularity]\label{prop:boost}
+At a positive density with $\mu>0$, regularity of both charts $(a,b_i)$ and $(E,b_i)$ at every subluminal velocity is equivalent to $\sigma\le1$. Requiring also causal, strongly hyperbolic Euler dynamics in density and velocity gives exactly $0<\sigma\le1$.
+\end{proposition}
+\begin{proof}
+Use a signed radial component $v$. By \eqref{eq:det} and $\dd E=(\mu/\Gamma)\dd a+v\,\dd b$ the two radial Jacobians in $(\nu,v)$ are
+\[
+ \nu\mu\Gamma^5(1-\sigma v^2),\qquad
+ \nu\mu^2\Gamma^4(1-\sigma v^2).
+\]
+Transverse variations have positive momentum multiplier $\nu\mu\Gamma^2$. The radial factor vanishes at a subluminal speed precisely for $\sigma>1$.
+
+Write $r=\log\nu$. The continuity and momentum equations read
+\[
+ u^a\partial_a r+\nabla_a u^a=0,\qquad
+ u^a\nabla_a u_b+\sigma(\delta_b{}^a+u_bu^a)\partial_a r=0.
+\]
+Use a comoving orthonormal frame on the tangent space of the unit hyperboloid and multiply the first row by $\sigma$ for $\sigma>0$. The symmetric principal matrix is
+\[
+ \begin{pmatrix}\sigma\xi_0&\sigma\vec\xi^{\,\sf T}\\
+ \sigma\vec\xi&\xi_0 I_3\end{pmatrix},\qquad \xi_0=u^a\xi_a .
+\]
+It is positive definite when $\xi_0>0$ and $\xi_0^2>\sigma|\vec\xi|^2$. Thus every timelike covector with the chosen sign works under \eqref{eq:causal}. In other smooth velocity coordinates the symmetric form pulls back by congruence. For the unscaled system the longitudinal block along a rest-frame unit direction is $\left(\begin{smallmatrix}0&1\\ \sigma&0\end{smallmatrix}\right)$. Its speeds are $\pm\sqrt{\sigma}$, with two additional transverse advected modes. Negative $\sigma$ gives nonreal speeds, zero gives a nonzero nilpotent block, and $\sigma>1$ is acausal. The zero case concerns these Eulerian variables. Dust has other formulations.
+\end{proof}
+
+\subsection{From free canonical data to a material tube}
+Couple the reference action of Section~\ref{sec:curve} to
+\[
+ \int\sqrt{-h}\left[\frac{R(h)-2\Lambda}{2\kappa}
+                    -\frac12 h^{ab}\partial_a\varphi\,\partial_b\varphi\right]\dd^4x .
+\]
+The scalar $\varphi$ is independent of the reference fields. Holding $J^a$ fixed in a metric variation gives $\delta\nu=\nu(h_{ab}+u_a u_b)\delta h^{ab}/2$, reproducing the stress in \eqref{eq:field}. A smooth Euler solution lifts to potentials even with vorticity. Prescribe invertible material labels on an initial slice and advect them. Set $T=0$ there, solve $u(T)=\mu$, and choose the advected $W_A$ so that $\theta=\dd T+W_A\dd Z^A$ initially agrees tangentially with $-\mu u^\flat$. Both forms contract to $\mu$ with $u$. Also $\iota_u\dd\theta=0$ by advection, and $\iota_u\dd(-\mu u^\flat)=0$ by the Euler momentum equation. Cartan's formula gives the same Lie derivative $\dd\mu$ for both. Their difference stays zero. On a compact slice the labels take values in a copy of the initial manifold and $W_A\dd Z^A$ uses its cotangent coordinates.
+
+\begin{theorem}[Short-time graph realization]\label{thm:tube}
+On a compact boundaryless three-manifold the smooth reduced records $(q,p,\varphi,\pi)$ with $e<-\sqrt y$ form a nonempty open domain. The domain contains a nonempty open subset with $\pi$ nowhere zero. For the action above and \eqref{eq:causal}, each record admits a short smooth Einstein--Euler--scalar development in material coordinates. All sufficiently small smooth reading graphs in a $C^1$ neighbourhood of zero induce records from this one development. Their derivatives along smooth paths are the Hamiltonian advances of \eqref{eq:H}, and their values agree at common profiles. This construction is smooth in any fixed finite smooth family of initial data and graphs after shrinking the common tube.
+\end{theorem}
+\begin{proof}
+Use the Einstein density \eqref{eq:einstein} with $\alpha=2\kappa$, $\beta=\Lambda/\kappa$ and no shift of momentum. The scalar contributes $e_{\rm m}=\pi^2/(2s)+s|\nabla\varphi|^2/2$, $j_{{\rm m}i}=\pi\partial_i\varphi$. For any smooth positive $q$ set $K_{ij}=kq_{ij}$, $p^{ij}=-skq^{ij}/\kappa$ with constant $k$, and take constant $\varphi$, $\pi=s\pi_0$ with $\pi_0\ne0$. Then $j=0$ and
+\[
+ e/s=(\Lambda-3k^2-R(q)/2)/\kappa+\pi_0^2/2 .
+\]
+Compactness bounds $R(q)$. Choose $|k|$ large. The uniform strict inequalities are open in the topology controlling the four variables respectively in $C^2,C^1,C^1,C^0$, hence on smooth data. For every record in the cone Theorem~\ref{thm:cone} gives the fluid variables. The four constraints are solved by $P=-H$, $P_A=-j_A$ initially. This allows small local jet variations of the reduced variables.
+
+For clarity the normal bracket can be checked directly. The scalar variational pair $-\partial_i(ns\nabla^i\varphi),n\pi/s$ yields its displacement. The gravitational test derivatives come from the curvature variation. Contracting its Hessian minus trace with $p_{ij}-p q_{ij}/2$ cancels the trace and leaves
+\[
+ 2\int p^{ij}(n\nabla_i\nabla_jm-m\nabla_i\nabla_jn)=\int \xi^ig_i .
+\]
+Mixed terms cancel. Equations \eqref{eq:decomp} and \eqref{eq:Q} therefore give strong commutation on the open cone.
+
+For existence use the local symmetric-hyperbolic Cauchy theorem \cite{Kato}, with the relativistic Euler and gravitational formulations compared in \cite{Walton,CBY}. Use a wave-map gauge relative to a smooth background connection, compatible initial gauge data and the standard first-order reduction of the metric and scalar wave equations. The stresses contain fluid variables and first scalar derivatives. The connection coefficients in Euler are metric first-derivative variables. Thus no off-diagonal derivatives of the first-order unknowns enter the principal matrix. The wave blocks have positive time matrices on the chosen spacelike slice, and the Euler block has the symmetrizer just exhibited. Positivity and separation from vacuum are uniform initially by compactness. Local smooth existence and uniqueness apply. Stress conservation and the contracted Bianchi identity give the homogeneous wave equation for the gauge constraint with zero initial data by the solved constraints. The reduction constraints propagate by their defining first-order equations.
+
+For finite-dimensional smooth data families choose a common high Sobolev bound on a small closed parameter ball. The corresponding uniform local existence time persists for smooth data by propagation of higher regularity. Parameter difference quotients solve linear symmetric-hyperbolic systems with sources from differentiated coefficients. The energy estimate in one lower Sobolev norm gives their convergence to the linearized solution by applying it to the difference, using the higher norm bound. Iterate, allowing a derivative loss at each differentiation and starting with sufficiently many smooth derivatives for each fixed order. Sobolev embedding then gives smooth dependence on these parameters. This argument does not require differentiability of a solution map into its highest input Sobolev norm.
+
+Lift to potentials as above. Initially $\dd T$ vanishes on all slice tangents and $u(T)>0$, so it is timelike. The material flow and monotonicity of $T$ give a uniform product tube after shortening the development. Small $C^1$ graphs are spacelike. On each graph $E>|b|_q$ by Theorem~\ref{thm:cone}, and the variational reduction \eqref{eq:LS} gives exactly the claimed derivative. The identity is linear in graph velocity. It extends from positive velocities to arbitrary smooth ones by subtracting two positive variations at the same graph. Equal final graphs give equal data.
+\end{proof}
+
+Geometric uniqueness applies up to gauge, fixed here by the material coordinates. Changing the initial reading surface by a label function $f(Z)$ permits $T\mapsto T-f(Z)$, $W_A\mapsto W_A+\partial_A f$, preserving the potential form. Thus restarting on a nearby graph gives the same local graph evaluations while the tube remains admissible. For signed schedules this proves an actual family of solutions. It does not assert uniqueness among all possible solutions of an independently posed zero-lapse canonical PDE. The development need not extend through shocks, vacuum boundaries or failure of the labels.

@@ -1,0 +1,26 @@
+\subsection{Forward advances, missing pairs and corrupted readings}\label{sec:robust}
+A pair block consists of its whole projected covector, with the line calibrated correctly. Costs below count pairs. A known erasure specifies a missing block. A corruption can change any component of a block without revealing its location.
+
+\begin{theorem}[Fixed lists with losses]\label{thm:loss}
+For the even-dimensional model of Theorem~\ref{thm:finite}, recovery after $e_0$ erasures and $t_0$ arbitrary corruptions requires and suffices to use
+\[
+ k=d/2+1+e_0+2t_0
+\]
+fixed pairs. They can all be chosen nonnegative with nonnegative common continuations. For $d=4$ any $k$ distinct nodes in the affine design work.
+\end{theorem}
+\begin{proof}
+Put $h=d/2$. For every choice of $h$ surviving pairs there is a line for which they fail, by the lower bound in Theorem~\ref{thm:finite}. Any shorter list also fails. If at most $h$ pairs remain after deleting $e_0+2t_0$, two signals can therefore agree except on those deleted blocks. Erase up to $e_0$ differing blocks and partition the other differences into two sets of size at most $t_0$. Choosing one signal's values on each set makes the observation compatible with both signals.
+
+For sufficiency choose $V$-valued polynomials $N(T),D_0(T)$ of degree at most $h-1$ with
+\[
+ DN(T)=(-T,1,0),\qquad DD_0(T)=(0,T,-1)
+\]
+whose $2h$ coefficient vectors form a basis of $V$. To construct them, map the formal coefficient basis to its prescribed gradients. This surjection has a kernel of dimension $d-3$. Identify the kernel with $\ker D$ and match lifts of the three basis vectors as before. At a node $t$ take
+\[
+ n_t=N(t),\qquad m_t=tN(t)-D_0(t).
+\]
+These have gradients \eqref{eq:grad}. Any $h+1$ nodes span $V$ by polynomial interpolation, since both $N(t)$ and $D_0(t)$ can be read from a pair. Their own Lagrange weights annihilate both polynomials and give exactly \eqref{eq:mom}. The proof of Theorem~\ref{thm:finite} therefore recovers the signal from any $h+1$ intact pairs. Two candidates agreeing with all but $t_0$ of the nonerased blocks agree on at least $h+1$ blocks, hence coincide. This is an existence and uniqueness decoder. A finite search over discarded blocks suffices. The least singular value has a positive common lower bound over all these finite survivor sets and all lines.
+
+For $h=2$ take $N(T)=Y-TX$, $D_0(T)=T(Y-1)-Z$. For forward operations add constants $B,C$ to every first and second profile before applying one common nonnegative cutoff. This changes $N$ by $B$ and $D_0$ by $TB-C$, preserving the degree bounds. The determinant of the coefficient basis is a polynomial in $B,C$ nonzero at zero. It cannot vanish on the entire open set of offsets large enough for positivity on the cutoff support. In the affine case the basis $Y+B,-X,-Z-C,Y+B-1$ is independent for all offsets. For higher jets work on a sufficiently small patch by continuity. Finally use continuations $L+X$ and $1$ with the same cutoff and $L$ large. Subtract $(L+X(x))$ times the second result in the data at $x$. All mixed derivatives can be taken from the positive side.
+\end{proof}
+The inverse norm depends on the profile normalization. Proposition~\ref{p:gain} uses the unshifted chart basis. After the offsets use the translated coordinates $Y+B,Z+C$ for the same bound in that basis. The time taken to extract derivatives and errors in line calibration are separate resources.

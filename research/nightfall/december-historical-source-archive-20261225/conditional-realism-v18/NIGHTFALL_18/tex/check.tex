@@ -1,0 +1,41 @@
+\section{Proofs and reproducibility}\label{sec:check}
+\subsection{An exact noncommuting example}
+A control with a real constitutive law tests whether the projection actually removes a hidden term. Take
+\[
+ e=q_{ij}p^{ij}-2s,\quad H=e+\eta y/s,\quad\eta=1/2,\qquad
+ q_{ij}=\delta_{ij},\quad p=0,\quad \varphi=Z-X,\quad \pi=1
+\]
+on a coordinate neighbourhood. Here $p=0$ means the entire metric momentum vanishes. The scalar contributes $j=\pi\,\dd\varphi=(-1,0,1)$ but has no term in $e$. The condition for Theorem~\ref{thm:split} is deliberately absent. We have $e=-2,y=2,H=-1$. Since $\{\ee(n),\ee(m)\}=0$, equation \eqref{eq:decomp} gives
+\[
+ W=\int\zeta_i U^i,\qquad U^i=2(\eta/s)(e-\eta y/s)j^i.
+\]
+On the flat germ $U=-3j$ is constant. Thus $A[m]=2U\cdot Dm$ and $a[m]=3\partial_Xm-3\partial_Zm$.
+
+For affine profiles the shift in $\{q,W\}$ is $V^k=\partial(\zeta_iU^i)/\partial j_k$. Its divergence is zero since the coefficient matrix is symmetric and $\partial_k\zeta_i$ is antisymmetric. The explicit $e$ dependence gives $\Tr\{q,W\}=6\eta\,\zeta_i j^i$. Hence $b=\{H_y,W\}=-3\eta^2\zeta_i j^i$. At the origin the nuisance values of the three pairs are $(3/4,0,3/4)$. Both outer gradient planes contain $j$. Solving the projected system recovers the jet row $(0,3,0,-3)$ in value and coordinate derivative order. The control exercises the simultaneous loss in Figure~\ref{fig:pair}.
+
+The script \texttt{checks/direct\_flow.py} also differentiates the four raw canonical field equations before evaluating the flat record. The calculation reproduces every tensor entry for the three pairs, a non-affine pair and a repeated-profile control.
+
+\input{tex/gain}
+\subsection{Coverage of the checks}
+The new finite-matrix test constructs the quotient by row reduction and checks projected ranks over the rationals, without implementing the two-moment proof. It covers all $3$ and $55$ double-plane intersections for $r=1,3$, their single-plane cases, and $372$ affine chart and line choices. Each deletion has a tested rank-deficient direction. A separate calculation obtains ranks $126/126$ and $714/715$ for the repeated-square constraints on symmetric fourth forms in dimensions three and four.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{31mm}Y@{}}
+\toprule
+Written result & Kernel-checked part\\\midrule
+Theorem~\ref{thm:finite} & \texttt{ClockPairs.weighted\_unique} proves the homogeneous implication from \eqref{eq:mom} and \eqref{eq:lean} for any finite real array with distinct nodes and nonzero weights. \texttt{response} checks the single-direction cancellation.\\[3pt]
+Proposition~\ref{prop:parent} & \texttt{ClockPairs.parent} checks the inverse clock equation after clearing the nonzero derivative.\\[3pt]
+Sections \ref{sec:form} and \ref{sec:rigid} & \texttt{tilt\_is\_a\_number}, \texttt{metric\_of\_events}, \texttt{signature}, \texttt{three\_squares}, \texttt{four\_form\_polarization}, \texttt{einstein\_kinetic} check algebraic steps.\\[3pt]
+Sections \ref{sec:physics} and \ref{sec:ideal} & \texttt{perfect\_fluid}, \texttt{sound\_fold}, \texttt{boost\_decoder}, \texttt{einstein\_from\_neighbours} cover component identities.\\
+\bottomrule\end{tabularx}
+\end{center}
+The robust design was separately tested on $2\,361$ finite rank instances. On seven positively offset affine nodes a second computation tested 105 triples and double intersections. Symbolic differentiation checks both fluid Jacobians, the acoustic determinant and the initial energy on curved slices. A two-mode polynomial test exercises translation, the affine momentum identity and a cubic counterexample outside its derivative bound. These are algebraic controls on the written constructions.
+
+The full geometric reduction, spanning construction, lower bounds and field-theoretic theorems require written proofs. None of Theorems 1.1, 6.5, 7.1, 11.1, 13.5 or 14.3 of version 12 is formalized in full in Lean. The inventory records 72 inherited checks, three on the clock experiment, six on the continuum arguments, eight on abstract continuity and seven on the links among these results and five on the sharper wave obstruction and its circle control. The nine Python programs include exploratory models outside this article. Grid agreement does not establish existence or convergence.
+
+The continuum scripts compare the partition formula with direct differentiation and test the PBW, Weyl and gradient identities. In \texttt{Continuum.lean}, \texttt{wordAction} checks a commutator on words, \texttt{diagonal} and \texttt{allOrders} verify the recursion from Jacobi, \texttt{commonOrder} gives the Baire bound from the stated test-space assumptions, and \texttt{fourCorners} and \texttt{orderContradiction} check two inequalities. The separation of partial diagonals and the field instantiation of the continuity lemma have written proofs.
+
+\input{tex/pbwchecks}
+
+\input{tex/audit17}
+\pp{Attribution} Devin J. Wright developed the research programme. AI assistance contributed to calculations, proofs, code, formalization, literature comparisons and writing. The NIGHTFALL research notes and referee correspondence supplied the fluid realization, clock sectors, independent matter variations, boundary controls and sharp-time tests. Source histories and the scope of the verification accompany the manuscript.

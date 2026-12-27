@@ -1,0 +1,28 @@
+\subsection{Detecting a first continuum anomaly}\label{sec:lift}
+Section~\ref{sec:pbw} will construct a continuum product. First consider a test that also applies to other products. For the latter, assume a single regular deformation algebra of classical symbols on the open record domain, with no additional quotient in the meaning of zero. Let $I=(\hbar,\lambda)$ in the formal coefficient ring. Require a separated formal series module with continuous ring-bilinear Lie bracket $\llbracket\, ,\,\rrbracket$ reducing to the Poisson bracket modulo $I$. For a normalized star commutator the division by $i\hbar$ must be regular. Assume all of the following.
+\begin{enumerate}[(i)]
+\item The reading-independent generators $K(n),J(\eta)$ are linear in their tests. Their classical terms and the classical metric symbol are the ones used in \eqref{eq:tilt}.
+\item The exact identity $\llbracket J(\eta),K(n)\rrbracket=K(\eta\cdot\dd n)$ holds for every compact test.
+\item $W(n,m)=\llbracket K(n),K(m)\rrbracket=\int n A[m]$ has local finite-order differential coefficients at each formal order. Local classical symbols can be recovered by arbitrary smearing.
+\end{enumerate}
+
+\begin{theorem}[First nonzero order]\label{thm:anomaly}
+Let $\delta_n f=\llbracket f,K(n)\rrbracket$. Suppose $W\in I^k$ for all pairs. If $[\delta_m,\delta_n]\delta_\ell q(u,u)$ vanishes modulo $I^{k+1}$ on the universal list of Section~\ref{sec:pairs} for the largest test order at total degree $k$, then $W\in I^{k+1}$ for all pairs. Thus the hierarchy of length tests is equivalent to formal commutation. One fixed list works throughout if the orders have a common bound.
+\end{theorem}
+\begin{proof}
+For a coefficient $\alpha$ of total degree $k$ let $w_\alpha$ denote the corresponding coefficient of $W$. Every lower coefficient vanishes as a function on the open record domain. Hence for regular $F$,
+\[
+ [\llbracket F,W\rrbracket]_\alpha=\{F_0,w_\alpha\}.
+\]
+Jacobi and (ii) give $\llbracket J(\eta),W(n,m)\rrbracket=W(\eta\cdot\dd n,m)+W(n,\eta\cdot\dd m)$. Taking this coefficient and localizing yields
+\[
+ \{j_i,w_\alpha\}=\partial_i n\,A_\alpha[m]-\partial_i m\,A_\alpha[n].
+\]
+Apply the coefficient rule again with $F=\delta_\ell q(u,u)$. On tilts the result is \eqref{eq:read} with signal $H_y A_\alpha$ and nuisance $\{H_y,w_\alpha\}$. Only the classical product rule has been used. Theorem~\ref{thm:finite} forces $A_\alpha=0$. Repeat from $k=0$ and use separation. The converse is Jacobi. This argument also detects a prospective central anomaly because (ii) constrains its smearing dependence.
+\end{proof}
+
+\pp{Removing a defect under an extra hypothesis} A test for vanishing is distinct from a construction of corrections. For one formal variable $z$, suppose a bracket defect first occurs at order $r>0$. Write $X_n=\{\,\cdot\,,\Ham(n)\}$ and use the abelian cochain differential $\dd_X$ obtained by alternating these commuting derivatives. Jacobi at order $r$ gives $\dd_X w_r=0$. Replacing $K(n)$ by $K(n)+z^r b(n)$ changes that coefficient to $w_r-\dd_X b$. In a star-shaped clock-coordinate chart with invariant coordinate held fixed, the ordinary radial primitive is
+\[
+ b_\Theta(n)=\int_0^1 t\, w_{r,t\Theta}(\Theta,n)\,\dd t .
+\]
+Indeed $\dd_X b$ integrates the derivative in $t$ of $t^2 w_{r,t\Theta}$, by closedness. If the symbol class contains these primitives at every step, this removes the defects recursively. The same calculation works coefficientwise at fixed total order. To preserve (ii) the corrections must also satisfy the corresponding covariance identities, possibly with momentum corrections. The nonlocal chart alone gives no such guarantee. The Cauchy-algebra transfer in \emph{Quantum Records} supplies neither this primitive in a local class nor the full identity (ii).

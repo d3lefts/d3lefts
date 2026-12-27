@@ -1,0 +1,49 @@
+\section{A canonical origin for material time}\label{sec:parent}
+Why is the full reduced record unconstrained? It is useful to solve the inverse problem of constructing material reference fields for a given $H$. The construction is local in phase space. It uses \eqref{eq:Q} only for first-class consistency.
+
+Introduce a reading $T$, three material coordinates $Z^A$ with invertible Jacobian and their conjugate densities $P,P_A$. Define
+\begin{equation}\label{eq:constr}
+ k_i=P\,\partial_i T+P_A\partial_iZ^A,\quad Y=q^{ij}k_i k_j,\quad
+ \mathcal C_i=j_i+k_i,\quad\mathcal C=e+F(P,Y,s).
+\end{equation}
+Choose $F$ implicitly by $H(-F,Y,s)=-P$. The inverse function theorem gives a unique nearby branch since $H_e\ne0$. Scaling makes $F$ a density of weight one. At the corresponding arguments,
+\begin{equation}\label{eq:inverse}
+ F_P=1/H_e,\qquad F_Y=H_y/H_e,\qquad F_s=H_s/H_e .
+\end{equation}
+In particular the clock material has a specific dependence on its gradients. Four independent scalar fields with an arbitrary Hamiltonian need not realize it.
+
+\begin{proposition}[Inverse construction]\label{prop:parent}
+If the normal bracket in \eqref{eq:Q} holds, its companion clock equation is equivalent to
+\[
+ 2F_Y(PF_P+2YF_Y)=c^2 .
+\]
+The constraints \eqref{eq:constr} are then first class. On their regular branch the gauge $T=\tau$, $Z^A=x^A$ leaves the canonical brackets of the other fields unchanged and gives reduced Hamiltonian $\Ham(\dot\tau)$.
+\end{proposition}
+\begin{proof}
+The algebraic equivalence follows from \eqref{eq:inverse} and $P=-H$. Write $L^\alpha=(T,Z^A)$, $P_\alpha=(P,P_A)$ and $V^i=2F_Y k^i$. For $F[n]=\int n F$ the variational derivatives are
+\[
+ \frac{\delta F[n]}{\delta L^\alpha}=-\partial_i(nV^iP_\alpha),\qquad
+ \frac{\delta F[n]}{\delta P_\alpha}
+   =n(F_P\delta^\alpha_0+V^i\partial_iL^\alpha).
+\]
+Antisymmetrization leaves $\int\zeta_iV^i(PF_P+V^j k_j)$. The mixed brackets with $e$ cancel since only the undifferentiated metric in $F$ and undifferentiated metric momentum in $e$ contribute. Thus the normal bracket is $c^2\int\xi^i\mathcal C_i$. The others follow directly because $\mathcal C_i$ generates simultaneous displacements.
+
+First solve $\mathcal C_i=0$. This gives $k=-j$, $Y=y$, so the normal equation fixes $P=-H$. Then $P_A=-(\partial Z)^{-1}{}^i{}_A(j_i+P\partial_iT)$. The pullback of the canonical one-form at fixed $\tau,x$ has no material term because $\delta T=\delta Z^A=0$. On a moving graph the action instead acquires $\int P\dot\tau=-\int H\dot\tau$. The spatial labels are fixed in this calculation, even when the metric changes.
+
+For a check use lapse $L$ and shift $S^i$ in the parent system. The label equations give $S^i=-LV^i$, and then $\dot T=LF_P$. Consequently
+\begin{equation}\label{eq:LS}
+ L=\dot\tau H_e,\qquad S^i=\dot\tau\,2H_yj^i.
+\end{equation}
+These solve the gauge-preservation equations uniquely and reproduce the shift in \eqref{eq:tilt}.
+\end{proof}
+
+This reduction explains both the count of six free metric pairs and the absence of a second displacement correction. The four constraints remove the four reference pairs. Their energy and momentum remain in the balance equations. For a normal displacement with no material labels, the conclusion changes in Section~\ref{sec:ideal}.
+
+\subsection{Positive dust}
+Use $c=1$. Brown--Kucha\v r dust \cite[eqs.\ (3.18)--(3.19), (4.6)--(4.9)]{BK} supplies a check with an independently specified material Hamiltonian. With rest density $M>0$ the normal term before extremization is
+\[
+ \frac{P^2}{2sM}+\frac{sM}{2}\left(1+\frac{Y}{P^2}\right).
+\]
+Solving for $M$ gives $F=\sqrt{P^2+Y}$ and $M=P^2/(sF)$. The inverse condition holds since $PF_P+2YF_Y=F$ and $2F_Y=1/F$. On $P>0,e<0$ one obtains $P=\sqrt{e^2-y}$ and $H=-P$.
+
+The lapse per reading is $F/P$, the shift is $j^i/P$, and their ratio is the velocity $j^i/F$ relative to the normal. The Lorentz factor is $F/P$. Thus $M(F/P)^2=F/s=-e/s$ is the dust energy per proper volume. Multiplication by the velocity gives $j^i/s$. With the convention $T(n,e_i)$ for a covariant stress component, the corresponding component has the opposite sign. The signs and density factors follow from the same branch of the two constraints.

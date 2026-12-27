@@ -1,0 +1,3 @@
+PASS 30 direct vs partition expansions through order six, 1390 terms
+PASS distinct-support controls, omitting split terms breaks 25 cases
+PASS 1024 scaled support inequalities

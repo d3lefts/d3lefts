@@ -1,0 +1,7 @@
+Running audit_revision.py
+PASS audit_run.txt c24696eb99db75f3d0af4f4a19038b7af19ba605c7763d4f59269c8f66193dc6
+Running plateau_check.py
+PASS plateau_run.txt 9e821e694b776abf8dd589777634a57c7080ce9156a26b12c3336fc103d81190
+Running uniform_check.py
+PASS uniform_run.txt bd01af38f9b746ba1a6ba2d8ce09ce3d6f7405887f424933a3b38131a200d2b1
+All three referee checks reproduced the archived output.

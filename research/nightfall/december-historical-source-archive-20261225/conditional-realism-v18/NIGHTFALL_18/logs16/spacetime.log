@@ -1,0 +1,42 @@
+PASS tilt of the clock energy is Q, tilt of H_y is half the y-derivative of Q
+PASS norm of the normal part of an advance is -c^2 H_e^2 exactly when Q = 0
+PASS a perfect fluid with any equation of state solves Q = 0
+PASS pressure -H_s/H_e, velocity 2 H_y j/H_e and (rho+P) gamma^2 = H_e/(2 s H_y)
+PASS (7.12): the change from (density, gamma^2) to (e, y) degenerates only at the speed 1/c_s
+PASS H_e = gamma/rho' and H_y = 1/(2 s nu gamma rho'^2), so density and gamma are functions of H_e and H_y
+PASS change of the lapse under a tilt: X H_e = -2 H_e H_y j, for every clock energy with Q = 0
+PASS without dependence on the spacing of the clocks, Q = c^2 (h - 2z h')(h + 2(1-z) h'), so H^2 = const (e^2 - c^2 y)
+PASS several fields with couplings that depend on the scalars: the bracket contains the matrix products s1 s2, b1 b2 and b3 b4
+PASS outside the class: a scalar with the Lagrangian X^2 closes with speed 1, although its waves travel at 1/sqrt(3)
+PASS Lemma 6.3: divergence and gradient of the trace are independent functions of the first derivatives of p
+PASS exact inhomogeneous dust universe: the record of a tilted instant returns the four-dimensional metric [largest tilt 0.13, deviation 7e-19]
+PASS Q = 0: dust
+PASS Q = 0: stiff fluid (massless scalar)
+PASS Q = 0: radiation
+PASS one metric of events, clocks: dust, c^2 = 1.0 [metric agrees to 4e-07, recorded lengths differ by 3e-02, signature -+++]
+PASS one metric of events, clocks: dust, c^2 = 1.3 [metric agrees to 2e-06, recorded lengths differ by 3e-02, signature -+++]
+PASS one metric of events, clocks: stiff fluid (massless scalar), c^2 = 1.0 [metric agrees to 4e-08, recorded lengths differ by 6e-03, signature -+++]
+PASS one metric of events, clocks: stiff fluid (massless scalar), c^2 = 1.3 [metric agrees to 2e-07, recorded lengths differ by 7e-03, signature -+++]
+PASS one metric of events, clocks: radiation, c^2 = 1.0 [metric agrees to 5e-08, recorded lengths differ by 1e-02, signature -+++]
+PASS one metric of events, clocks: radiation, c^2 = 1.3 [metric agrees to 2e-07, recorded lengths differ by 1e-02, signature -+++]
+PASS no metric of events: clocks with Newtonian kinetic energy [mismatch 2e-02 against 4e-07]
+PASS no metric of events: clocks whose energy ignores motion [mismatch 2e-03 against 4e-07]
+PASS no metric of events: clocks with another limiting speed than the fields [mismatch 1e-03 against 4e-07]
+PASS no metric of events: a scalar with its own speed [mismatch 5e-05 against 4e-07]
+PASS no metric of events: a vector with its own speed [mismatch 1e-04 against 4e-07]
+PASS no metric of events: gravity with its own speed [mismatch 7e-04 against 4e-07]
+PASS no metric of events: another kinetic coefficient [mismatch 1e-03 against 4e-07]
+PASS one metric of events with a massless vector and Gauss's law [metric agrees to 4e-07]
+PASS no metric of events: a massless vector without Gauss's law [mismatch 2e-04 against 4e-07]
+PASS Einstein's equation for the reconstructed metric, clocks: dust [residual 6e-07, curvature 1.2, clocks 1.7, scalar 0.05, largest pressure 0.00]
+PASS Einstein's equation for the reconstructed metric, clocks: radiation [residual 3e-07, curvature 0.9, clocks 0.6, scalar 0.03, largest pressure 0.80]
+PASS Einstein's equation for the reconstructed metric, clocks: stiff fluid (massless scalar) [residual 2e-07, curvature 0.7, clocks 1.8, scalar 0.03, largest pressure 2.42]
+PASS changing any single constant, or the energy of the clocks, shows in the recorded lengths alone [closed 3e-06, altered at least 2e-04]
+PASS c^2 < 0 also closes, and the metric of events is then Riemannian [disagreement 2e-06, signature ++++]
+PASS c^2 > 0: waves on a homogeneous record stay bounded and obey the wave equation [deviation 4e-05]
+PASS c^2 < 0: they grow like exp(k t/a), so no evolution depends smoothly on the record [growth at k = 6: 5.6; per wave number 0.40, limit 0.43]
+PASS sound among the clocks (radiation, stiff fluid) follows the linear equations with c_s^2 = dP/drho and stays bounded [deviation 6e-06, 2e-05]
+PASS c_s^2 = -1/2: density waves grow the faster the shorter they are, so no evolution depends smoothly on the record [growth at k = 1..6: 0.55 0.74 1.11 1.73 2.75 4.41]
+PASS a clock at rest with weight needs c^2 != 0
+PASS degenerate case c^2 = 0: H = e sqrt(y)/sqrt(q) is an admitted clock energy, satisfies (7.2), has no weight at rest, and its form of events is degenerate
+spacetime.py: 41 passed, 0 failed

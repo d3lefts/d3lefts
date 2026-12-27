@@ -1,0 +1,129 @@
+\subsection{The cost of learning the thresholds}\label{sec:price}
+The observer learns a threshold by equality tests on the hidden parameter. For the row score, the interval $[L,U]$ for $d$ reflects to $[b+m-U,b+m-L]$ for $K$. Work over an infinite field $k$, taking $k=\R$ for the physical interpretation. Let $B_u$ denote the set of feasible parameters with minimum loss at most $u$.
+
+We write $M$ for the number of alternatives, $r_i$ for row lengths, $X_z$ for feasible choices, $F_z$ for their losses and $v$ for the minimum loss. The cost differs from ordinary depth and from leaf counts in linear decision trees \cite{bl}.
+
+Put $S=k^n$. A test asks whether an affine scalar form vanishes. Its zero branch is charged one and its nonzero branch zero. Trees are finite, deterministic and correct on all of $S$. The dictionary includes all scalar affine forms. Coordinate scans give upper bounds even against this larger dictionary.
+The charge counts equations accumulated on a path. Nonvanishing answers remove hyperplanes from the current affine space, whereas an independent vanishing answer lowers its dimension. Repeated vanishing answers are still charged. This convention distinguishes the width of a single certificate from the cost of locating one.
+
+\lead{Static width $C(B)$}A positive certificate list is a finite disjunction of conjunctions of zero tests defining $B$. Its width is the largest number of tests in one conjunction. Minimize this over all such lists. The number of conjunctions is a different resource.
+
+\lead{Adaptive recognition $A(B)$}Minimize the maximum number of zero answers on an accepting path realized by some input in $B$. The tree must reject every other input. Its charge on those inputs is outside this maximum.
+
+\lead{Certified optimization $\gap_u$}For nonnegative finite losses and $u\ge0$, a leaf must either establish infeasibility or return a public label $w$ and numbers $L,U$ satisfying
+\begin{equation}\label{eq:leaf}
+ w\in X_z,\qquad 0\le L\le v(z)\le F_z(w)\le U,\qquad U-L\le u
+\end{equation}
+for every $z$ reaching it. Minimize the maximum charge over \emph{all} inputs. We call this $\gap_u$. Leaf validity is semantic. We charge no bits or arithmetic for writing the label, checking the tree or producing an explanation of its correctness. 
+
+The trivial predicates have zero recognition cost and width. Missing finite procedures cost $+\infty$. We write $C_u=C(B_u)$ and $A_u=A(B_u)$. The same $u$ is an absolute target in $B_u$ and an interval width in $\gap_u$. These are different specifications.
+
+\subsection{A lower bound for adaptive search}\label{sec:lower}
+A finite union of proper affine subspaces cannot cover an affine space over an infinite field, by multiplying their nonzero defining forms. Let $R=k[x_1,\ldots,x_n]$. Write $I_B$ for the intersection of the component ideals of an arrangement, and $\cdim B=\max\{i:H^i_{I_B}(R)\ne0\}$. We set $\cdim\varnothing=-\infty$ and $\cdim k^n=0$. We use the \v Cech computation of local cohomology \cite{stacks,agz,pw}. Tensoring $[R\to R_f]$ over generators $f$ in degrees zero and one shows that the result commutes with localization and field extension. It depends only on the radical and vanishes above the generator count.
+
+\begin{thm}[Width and adaptive obstruction]\label{thm:cd}
+For a nonempty affine arrangement with irredundant components $L_i$,
+\[
+ C(B)=\max_i\operatorname{codim} L_i\ \le\ \cdim B\ \le\ A(B).
+\]
+Over an algebraically closed field, $\cdim B\le\poly(B)$ holds for any closed algebraic set, where polynomial tests can be arbitrary scalar polynomials.
+\end{thm}
+\begin{proof}
+Independent defining equations give the width upper bound. Each $L_i$ is covered by the clause spaces and hence lies in one of them by finite noncoverage. That clause space in turn lies in a component. Irredundancy forces equality, proving the lower bound on width.
+
+Localize at the prime of a component of codimension $c$. All other components disappear. In adapted coordinates the resulting ring is $k(L_i)[y_1,\ldots,y_c]_{(y)}$. In top \v Cech degree the class of $1/(y_1\cdots y_c)$ survives. Any multiplier outside $(y)$ has nonzero constant term, and the other terms miss at least one denominator. Independence of Laurent monomials proves nonvanishing. The case $c=0$ is immediate.
+
+Extend an affine tree to $\bar k$. A mistaken accepting path would provide a point of its equality space avoiding both its excluded hyperplanes and every component. A mistaken rejecting path would provide a point of the equality space in some component avoiding the exclusions. In either case Gaussian elimination over $k$ parametrizes the relevant nonempty affine equality space over $k$, including the chosen component equations in the rejecting case. Each forbidden set pulls back to a proper affine subset, as witnessed by the point over $\bar k$. Finite noncoverage gives the same mistake over $k$. The same argument shows that no new path charge appears. The field extension is faithfully flat.
+
+At a node let $J$ be generated by the zero tests already received and let $S=R_g$ invert the product of previous nonzero tests, now over the closed field. Bound $\cdim_S((I_B+J)S)$ by the largest \emph{whole-path} charge of any accepting descendant, using $-\infty$ for an empty set. At a rejecting leaf the support is empty. At an accepting leaf it equals $V(J)$ in this open set. The Nullstellensatz and the generator count give both assertions. For a test $f$ put $I=(I_B+J)S$. Exactness of
+\[
+ H^i_{I+(f)}(S)\longrightarrow H^i_I(S)\longrightarrow H^i_{IS_f}(S_f)
+\]
+propagates the bound from the two children. At the root this gives the result. The argument on the closed field already allows polynomial tests. An accepting leaf with empty path locus may be relabelled rejecting before taking the maximum. The Lean proof gives a second argument using supported cochains in an injective resolution \cite{stacks}.
+\end{proof}
+
+\subsection{Disjoint variables and shared feasibility}
+\begin{lem}[Two operations]\label{lem:product}
+Suppose $P,Q$ are nonempty proper arrangements on disjoint variables with cohomological dimensions $a,b$. Regard them as cylinders in the product. Then
+\[
+ \cdim(P\cap Q)=a+b,\qquad \cdim(P\cup Q)=a+b-1.
+\]
+\end{lem}
+\begin{proof}
+The intersection ideal is the sum up to radical. The tensor product over $k$ of the two \v Cech complexes has last nonzero cohomology in degree $a+b$ by K\"unneth. The Mayer--Vietoris sequence contains
+\[
+ H^i_{P\cap Q}\longrightarrow H^i_P\oplus H^i_Q
+ \longrightarrow H^i_{P\cup Q}\longrightarrow H^{i+1}_{P\cap Q}
+ \longrightarrow H^{i+1}_P\oplus H^{i+1}_Q .
+\]
+Here subscripts denote supports in the product. At $i=a+b-1$ the final term vanishes since $a,b\ge1$, giving a surjection onto a nonzero group. Above this degree both neighboring terms of the union vanish. This includes $a=1$ or $b=1$.
+\end{proof}
+In particular a mandatory block $y\in k^s$ constrained by $y=0$ adds $s$ to the cohomological dimension of a private predicate on disjoint variables. It also adds $s$ to the width, by the description of the components. For $s=0$ there is no condition to impose.
+\subsection{Exact tolerance and the cost of a witness}\label{sec:main}
+Let $z=(y,x_1,\ldots,x_M)$ with $y\in k^s$, $x_i\in k^{r_i}$, $M,r_i\ge1$ and $s\ge0$. If $y\ne0$ there is no feasible choice. Otherwise choose any $i$ with loss $d_i=|\supp x_i|$. Thus $v=\min_i d_i$ on feasible inputs.
+
+\begin{thm}[Shared residual threshold]\label{thm:main}
+For integer $u\ge0$ put $t_i=(r_i-u)_+$. If all $t_i>0$, then
+\begin{equation}\label{eq:main}
+ C_u=s+\max_i t_i,\qquad \cdim B_u=A_u=\gap_u=s+1+\sum_{i=1}^M(t_i-1).
+\end{equation}
+If any $t_i=0$, all four quantities equal $s$. The same adaptive and optimization costs hold for polynomial tests over algebraically closed fields. The width always refers to affine certificates.
+\end{thm}
+\lead{Why a second lower bound is needed}On inputs with optimum zero, \eqref{eq:leaf} forces $U\le u$. An input with optimum between one and $u$ could produce the same interval. Thus a narrow interval by itself need not decide whether a perfect choice exists. We will restrict the inputs so that no intermediate value occurs.
+
+\lead{The two roles of tolerance}To decide $B_u$ one may have to inspect all $r_i$ entries of a block to find $t_i$ zeros. To produce an interval, the method below need only inspect the first $t_i$ entries. A nonzero among them leaves the exact threshold unresolved, but still supplies a lower bound on the loss. The procedures share a worst charge while learning different facts.
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+\begin{proof}
+Suppose first that all $t_i>0$. A block passes exactly when at least $t_i$ entries vanish. Its maximal components each set $t_i$ specified coordinates to zero. They have codimension $t_i$ and scanning until $t_i$ zeros or certain failure has accepting cost at most $t_i$. Theorem~\ref{thm:cd} forces its cohomological dimension to equal $t_i$. Components from distinct blocks are incomparable since their nonempty requirements use disjoint variables. This proves the width formula. Lemma~\ref{lem:product} gives the stated cohomological dimension after taking the union and imposing $y=0$. Test $y$ first, then try blocks in order. A failed block costs at most $t_i-1$, and a successful one costs $t_i$. This proves the recognition assertion.
+
+\lead{Upper bound for the interval}Read $y$ first and report infeasibility on the first nonzero answer. In each private block fix any $t_i$ entries and let $e_i$ count their nonzeros. Then
+\[
+ e_i\le d_i\le e_i+u.
+\]
+Compute $e_i$ in order, stopping if $e_i=0$. Otherwise finish every block. In either case an index $i_*$ minimizing the inspected counts and $e_*=\min_i e_i$ are known.  The interval $[e_*,e_*+u]$ with witness $i_*$ satisfies \eqref{eq:leaf}. Every positive $e_i$ cost at most $t_i-1$ and at most one zero score cost $t_i$. The bound applies on every input.
+
+\lead{Lower bound for the interval}For each block choose distinct $\alpha_{i1},\ldots,\alpha_{ir_i}\in k$. Replace $x_i$ by
+\begin{equation}\label{eq:eval}
+ \big(p_i(\alpha_{i1}),\ldots,p_i(\alpha_{ir_i})\big),
+ \qquad p_i(T)=\sum_{j=0}^{t_i-1}b_{ij}T^j .
+\end{equation}
+The hidden variables are now $y$ and the coefficient vectors $b_i$. The evaluation case of the erasure principle (Section~\ref{erasure}) gives the weight gap either $d_i=0$ or $d_i\ge r_i-t_i+1=u+1$.  Keep each test after linear substitution. Accept precisely the feasible leaves with $U\le u$. By \eqref{eq:leaf} the resulting tree recognizes
+\[
+ y=0\quad\text{and}\quad b_i=0\ \text{for some }i.
+\]
+Its accepting charge cannot exceed the original all-input charge. The recognition calculation just proved, at threshold zero on lengths $t_i$, gives exactly the right side of \eqref{eq:main}. The substitution preserves polynomial as well as affine tests. The lower bound even holds if one only requests a valid interval for $v$ and a feasibility decision.
+
+If $t_i=0$ for some $i$, choose it and return $[0,u]$ on feasible inputs. Both tasks still decide $y=0$, which costs $s$ by Theorem~\ref{thm:cd}. The width and dimension follow directly.
+\end{proof}
+\lead{Unequal private thresholds}The recognition calculation uses only $1\le t_i\le r_i$. It therefore also handles independently specified zero quotas in every block. The interval assertion uses a single common tolerance.
+
+\subsection{Overlapping alternatives with equal signal spectra}\label{ferrers}
+Apply the score of Section~\ref{hyper} to a Ferrers hypergraph \cite{ns}. There are $s$ parts of lengths $n_j$ and the edges are tuples in a nonempty coordinatewise down-set $\cD\subseteq\prod_{j=1}^s[n_j]$, selecting one vertex in each part. Each vertex carries a private row of length $m$. Write $S_{\max}=\max_{i\in\cD}\sum_j i_j$ and $l=m-u$ for integer $0\le u<m$.
+
+\begin{thm}[Three costs for ordered overlap]\label{ferrersprice}
+The static width of $\{d\le u\}$ is $sl$. Its cohomological dimension, optimal accepting charge and optimal worst charge of width-$u$ estimation with or without a witness all equal
+\[
+                            s+(l-1)S_{\max} .
+\]
+The visibility exponents for the same score are given by Theorem~\ref{blocking}.
+\end{thm}
+\begin{proof}
+Each maximal component fixes $l$ coordinates at zero in each of $s$ distinct rows, giving the width. Fix an edge $i$ and restrict to an open set on which all coordinates of rows beyond the prefix $i_j$ in each part are nonzero. The remaining edges form the full prefix box. The pass locus becomes the intersection over parts of the unions of the corresponding row pass loci. By Lemma~\ref{lem:product} and Theorem~\ref{thm:main} its cohomological dimension is $\sum_j(1+i_j(l-1))$. Localization inverted only variables outside these prefixes, so their Laurent extension preserves nonvanishing. Taking a maximizing edge proves the recognition lower bound. For estimation use the polynomial evaluation substitution \eqref{eq:eval} in every row. Each row score is then zero or at least $u+1$. An interval of width $u$ must distinguish the zero optimum, giving the same lower bound by the prefix argument on length-$l$ rows with tolerance zero.
+
+For recognition start with the all-ones pointer tuple. Scan each newly selected row until $l$ zeros are found or passing is impossible, and cache its pass/fail result. A row retained when another pointer advances is not read again. If a row fails, advance its pointer. A removed tuple containing that row cannot pass, and tuples with larger indices in the other positions share the same failure. Stop at a passing tuple or on leaving the down-set.
+
+For optimization count the nonzeros on a fixed set of $l$ entries of each visited row, caching results. Record the best maximum and its witness. Stop at zero, or advance one pointer attaining the current maximum. Every still eligible tuple removed by the step contains that row and cannot beat the recorded value. Leaving the down-set exhausts the possibilities. Each true row score differs from its truncated score by at most $u$, so the best recorded value and that value plus $u$ enclose both the minimum and the witness score.
+
+For either scan, let $i$ be the last valid tuple. Passed-over rows cost at most $l-1$ each, since they failed or had positive truncated score. At most $s$ current rows can cost $l$. The total is at most $s+(l-1)\sum i_j$.
+\end{proof}
+
+\begin{cor}[Equal exponents, unequal search costs]\label{distinct}
+Take the two-by-two grid of alternatives and delete its upper corner $(2,2)$ in one instance. Both families have transversal number two, as witnessed by a whole part and by the disjoint edges $(1,2),(2,1)$. The two entire sets of attainable exponent sequences coincide in both phase classes. Their width-$u$ charges differ by $m-u-1$.
+\end{cor}
+\begin{proof}
+The maximum index sums are four and three. Apply Theorems~\ref{blocking} and~\ref{ferrersprice}. Both static widths equal $2(m-u)$.
+\end{proof}
+
+Conversely the same price can accompany different spectra. The full two-by-two grid and the three-edge star with part lengths one and three both have $s=2,S_{\max}=4$. The star has transversal number one. Hence even all tolerance prices together need not determine the best signal exponents.
+

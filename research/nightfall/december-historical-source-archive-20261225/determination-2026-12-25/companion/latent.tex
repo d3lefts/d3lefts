@@ -1,0 +1,509 @@
+\section{Latent dependence and deterministic observation}\label{comp:latent}
+\begingroup
+\let\E\relax
+\newcommand{\E}{\mathbb E}
+\let\Prb\relax
+\newcommand{\Prb}{\mathbb P}
+\let\CW\relax
+\newcommand{\CW}{C_{\mathrm W}}
+\let\TV\relax
+\newcommand{\TV}{\operatorname{TV}}
+\let\Var\relax
+\newcommand{\Var}{\operatorname{Var}}
+\let\KL\relax
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\let\supp\relax
+\newcommand{\supp}{\operatorname{supp}}
+\let\cl\relax
+\newcommand{\cl}{Q_{\mathrm{cl}}}
+
+\subsection{Introduction}
+Which properties of an input distribution can support a superpolynomial quantum advantage in query complexity? The uniform-distribution simulation problem, made precise by Aaronson and Ambainis \cite{latent:aa}, connects this question to the influences of bounded low-degree polynomials. Turturean's proof \cite{latent:turturean} establishes the influence inequality on the uniform Boolean cube. This paper studies the simulation question when the input coordinates may be correlated, and asks how much shared information is sufficient to control the classical query cost.
+
+\subsection{The conjecture and its distributional extension}
+The folklore simulation conjecture discussed in \cite{latent:aa} asks whether the acceptance probability of a $T$-query quantum algorithm on uniformly random Boolean inputs can be approximated to additive error $\epsilon$ on a $1-\delta$ fraction of inputs with a classical query budget polynomial in $T,1/\epsilon,1/\delta$. Aaronson and Ambainis reduced the question to a polynomial lower bound on the largest coordinate influence of a bounded low-degree function with nonnegligible variance. Turturean's theorem provides such a bound. For a general law, the coordinates may share information that is invisible to the product-space formulation. Our question is whether a bound on this shared information, rather than on the number of coordinates or on total entropy, suffices for a dimension-free simulation theorem.
+
+\subsection{Results}\label{latent:sec:results}
+Let $I$ be a finite coordinate set, $\mathcal A$ a nonempty finite alphabet, and $X\sim\nu$ a law on $\Omega=\mathcal A^I$. A function has interaction degree at most $d$ if it is a sum of functions each depending on at most $d$ coordinates. A query reads one original coordinate. Write $\cl(\nu,f;\epsilon,\delta)$ for the minimum worst-case depth of a randomized decision tree whose additive-error failure probability is at most $\delta$. All logarithms are natural. The common information $\CW(\nu)$ is the infimum of $I(W;X)$ over auxiliary variables $W$ rendering all the coordinates conditionally independent. We give the full definitions in Section~\ref{latent:sec:notation}.
+
+For $d\ge1$ and $0<\tau\le1$, define the constants
+\begin{align}
+ K_d&=\frac{\pi^2 d^2}{2},&
+ \gamma&=\sqrt{\frac{3\tau^5}{12500\,[\pi^2(d+1)^2]^6}},\\
+ \eta&=\frac{\gamma}{512d^2},&w_0&=\frac{\gamma}{16K_d},\\
+ A_d(\tau)&=\frac{K_d}{2\gamma},&B_d(\tau)&=\frac{1}{\eta^2w_0}=\frac{16K_d(512d^2)^2}{\gamma^3}.
+\end{align}
+
+\begin{theorem}[Common-information simulation]\label{latent:thm:main}
+For every law $\nu$ on $\mathcal A^I$, every $[0,1]$-valued function of degree at most $d\ge1$, every $0<\tau\le1$, $\epsilon>0$, integer $q\ge1$, and $s>\CW(\nu)$, there exists a deterministic decision tree $t$ of worst-case depth at most $q$ such that
+\begin{equation}\label{latent:eq:main}
+ \Prb_\nu(|f(X)-t(X)|>\epsilon)\le
+ \frac{A_d(\tau)+sB_d(\tau)}{q}+\frac{\tau}{\epsilon^2}.
+\end{equation}
+\end{theorem}
+For $0<\epsilon,\delta\le1$, choose $\tau=\epsilon^2\delta/2$ and $s=1+\CW(\nu)$, and take $q\ge 2(A_d+sB_d)/\delta$. Expanding the constants gives
+\begin{equation}\label{latent:eq:poly}
+ \cl(\nu,f;\epsilon,\delta)
+ =O\left(d^{24}\epsilon^{-15}\delta^{-17/2}(1+\CW(\nu))\right).
+\end{equation}
+Indeed $A_d=O(d^8\tau^{-5/2})$ and $B_d=O(d^{24}\tau^{-15/2})$. The degree-zero case requires no queries. Neither dimension nor alphabet cardinality nor total input entropy occurs in (\ref{latent:eq:poly}).
+
+
+\begin{remark}
+The constants in (\ref{latent:eq:main}) match the Lean formalization. Section~\ref{latent:sec:potential} proves the decision-tree bound, and Section~\ref{latent:sec:general} also proves that $s=\CW(\nu)$ is admissible. The auxiliary finite-product estimates used in the proof appear in Section~\ref{latent:sec:product} and Appendix~\ref{latent:app:foundations}.
+\end{remark}
+
+\begin{corollary}[Correlated-input quantum simulation]\label{latent:cor:quantum}
+Let $p_Q(x)$ be the acceptance probability of a $T$-query quantum algorithm with standard finite-symbol coordinate access. For every finite input law $\nu$, a deterministic classical coordinate-query tree approximates $p_Q(X)$ to accuracy $\epsilon$ except on a $\delta$ fraction of inputs, with depth
+\[
+ O\big((\max\{1,T\})^{24}\epsilon^{-15}\delta^{-17/2}(1+\CW(\nu))\big).
+\]
+Every admissible query-local representation also yields the bound of Theorem~\ref{latent:thm:transfer} with $d=\max\{1,2T\}$.
+\end{corollary}
+
+\begin{remark}
+The corollary applies to the finite-symbol oracle specified in Section~\ref{latent:sec:quantum}, where the polynomial method gives interaction degree at most $2T$. The proof is given there.
+\end{remark}
+
+\begin{theorem}[Sharpness at fixed degree and error]\label{latent:thm:sharp}
+There exist laws $\nu_m$ on finite Boolean products and globally $[0,1]$-valued acceptance functions $f_m$ of constant-query quantum algorithms for which $\CW(\nu_m)\to\infty$ and
+\[
+\cl(\nu_m,f_m;1/4,1/4)=\Theta(\CW(\nu_m)).
+\]
+The laws can additionally be chosen so that $H(\nu_m)/\CW(\nu_m)$ and $\log|\supp\nu_m|/\CW(\nu_m)$ both diverge.
+\end{theorem}
+
+
+\begin{remark}
+The construction in Section~\ref{latent:sec:sharp} has interaction degree two. The tightness concerns the linear dependence on common information at fixed degree and error parameters.
+\end{remark}
+
+\begin{theorem}[Query-local representation transfer]\label{latent:thm:transfer}
+Let $Z\sim\mu$ on $\mathcal A^J$ and let $\Phi:\mathcal A^J\to\mathcal A^I$ be deterministic. Assume each observed coordinate $\Phi_i$ depends on at most $b$ latent coordinates, and each $Z_j$ is recoverable on $\supp\mu$ from $\Phi(Z)$ by a deterministic tree of observed-query depth at most $r\ge1$. Set $\zeta=\TV(\nu,\Phi_*\mu)$ and $D=\max\{1,bd\}$. Under the hypotheses on $f,\tau,\epsilon,q$ in Theorem~\ref{latent:thm:main}, for every $s>\CW(\mu)$ there exists a deterministic observed-coordinate tree $\widehat t$ of depth at most $rq$ with
+\begin{equation}\label{latent:eq:transfer}
+ \Prb_\nu(|f(X)-\widehat t(X)|>\epsilon)\le
+ \frac{A_D(\tau)+s B_D(\tau)}{q}+\frac{\tau}{\epsilon^2}+\zeta.
+\end{equation}
+\end{theorem}
+Different finite latent and observed alphabets can be embedded into a common alphabet using the coordinatewise retractions described in Section~\ref{latent:sec:notation}, without changing the original query costs. The recovery trees are a part of the representation, not free access to a latent oracle. In Proposition~\ref{latent:prop:duplicate} (Section~\ref{latent:sec:representation}) we give an exact family where $\CW(\nu)=N\log 2$, $\CW(\mu)=0$, $b=r=1$ and $\zeta=0$.
+
+
+\begin{remark}
+Section~\ref{latent:sec:representation} proves the theorem by a degree-preserving locality calculation and an explicit compilation of latent queries into observed queries. The example in that section separates the two information-dependent guarantees without increasing the interaction degree or per-query recovery cost.
+\end{remark}
+
+The natural-law application in Section~\ref{latent:sec:natural} proves that the Gaussian-sign Forrelation law has common information at least $N\phi(\sqrt{2/\pi})$, where $\phi$ is the fair-bit entropy deficit defined there. This is distinct from the existential tightness construction. Section~\textup{(source \cite{src:latent})} exhibits a limitation of static representation scores; Section~\textup{(source \cite{src:latent})} develops a moment-relaxed information profile.
+
+\subsection{Notation and definitions}\label{latent:sec:notation}
+\subsection{Finite product alphabets and query trees}
+Let $I$ be finite, $\mathcal A$ a nonempty finite alphabet, $\Omega=\mathcal A^I$, and $X\sim\nu$ a probability law on $\Omega$. Coordinate laws may assign zero mass to symbols. Different finite alphabets can be embedded in a common alphabet by coordinatewise retractions, preserving interaction degree and the query model. We state the results for a common alphabet.
+
+A function $f:\Omega\to[0,1]$ has interaction degree at most $d$ if it belongs to the real linear span of cylinder indicators $\prod_{i\in S}\mathbf 1\{x_i=a_i\}$ with $|S|\le d$. Equivalently, it is a sum of functions depending on at most $d$ coordinates each. The bound on $f$ is global, including outside the support of $\nu$. A classical decision tree reads one original coordinate per query and outputs a real number. Write $\cl(\nu,f;\epsilon,\delta)$ for the least worst-case depth of a randomized tree with failure probability $\Prb(|t(X)-f(X)|>\epsilon)\le\delta$, averaged over input and internal randomness. A deterministic tree suffices for our upper bounds. All logarithms are natural. We use $0\log0=0$ and $\TV(P,Q)=\frac12\sum_x|P(x)-Q(x)|$ on finite spaces. Conditional laws, expectations and potentials are evaluated only on events of positive probability. Zero-probability branches of a decision tree have arbitrary leaf outputs and do not enter its distributional error; they still obey its depth cap.
+
+\subsection{Common information}\begin{definition}[Multivariate Wyner common information]
+\label{latent:def:cw}
+Define
+\[
+\CW(\nu)=\inf_{W:\,X_i\text{ conditionally independent given }W} I(W;X).
+\]
+The infimum ranges over joint extensions of the given law $\nu$. Equivalently, let $\mathcal P$ be the compact set of product laws on $\Omega$. Then
+\[
+\CW(\nu)=\inf_{\rho:\,\int_{\mathcal P} P\,d\rho(P)=\nu}
+\left[H(\nu)-\int_{\mathcal P}H(P)\,d\rho(P)\right],
+\]
+where $\rho$ is a Borel probability law. In particular $0\le\CW(\nu)\le H(\nu)$; for a product law, $\CW=0$.
+\end{definition}
+\subsection{The product-space foundation}\label{latent:sec:product}
+We use two finite-product results proved in the NIGHTFALL development \cite{latent:nf317,latent:nf970}, extending Turturean's mechanism \cite{latent:turturean}. For a product law $P$, write $X^{(j)}$ for $X$ with its $j$-th coordinate independently resampled from its marginal. Define
+\[
+ I_j^P(g)=\tfrac12\E_P(g(X)-g(X^{(j)}))^2,\qquad
+ L_j^P(g)=\E_P|g(X)-g(X^{(j)})|.
+\]
+The first is the Efron--Stein influence. If $0\le g\le1$, then the resampling difference $\Delta=g(X)-g(X^{(j)})$ obeys $|\Delta|\le1$ and $\Delta^2\le|\Delta|$. Taking expectations gives $2I_j^P(g)\le L_j^P(g)$.
+
+\begin{lemma}[Product influence]\label{latent:lem:inf}
+For a finite product law $P$ and $|G|\le1$ of interaction degree at most $D\ge1$, if $\Var_P(G)>0$, then some coordinate satisfies
+\[
+ 3\Var_P(G)^5\le12500(\pi^2D^2)^6 I_j^P(G)^2.
+\]
+\end{lemma}
+The proof, given in Appendix~\ref{latent:app:influence}, adapts Turturean's level-integration, third-moment and averaging argument to arbitrary product measures. Its coefficient is $\sqrt{15}/(250\pi^6)$, compared with $\sqrt{15}/(500\pi^4)$ in \cite[Theorem 1.1]{latent:turturean}. Under the same normalization (on uniform bits $I_j^P$ is one quarter of the squared flip difference in expectation), the product-law coefficient is smaller by the factor $\pi^2/2$. We retain the coefficient of the formal declaration \texttt{product\_influence}.
+
+\begin{lemma}[Fractional rows]\label{latent:lem:rows}
+If $g:\Omega\to[0,1]$ has degree at most $d$, then for every $x$ there exist nonnegative weights $a_i(x)$ satisfying
+\[
+ \sum_i a_i(x)\le K_d,\qquad |g(x)-g(y)|\le\sum_{i:x_i\ne y_i}a_i(x)\quad(\forall y\in\Omega).
+\]
+Consequently $L^P(g):=\sum_j L_j^P(g)\le K_d$ for every product law.
+\end{lemma}
+The proof in Appendix~\ref{latent:app:rows} extends the covering/packing argument in Turturean's proof using a categorical selector that shares probability mass among competing replacement symbols. The coefficient for $[0,1]$ follows by applying the $[-1,1]$ row bound to $2g-1$. For completeness, the increment consequence is immediate: $|g(X)-g(X^{(j)})|\le a_j(X)$, and summing expectations gives the claim. Rows are preserved by restrictions, or equivalently can be reapplied to any degree-$d$ section. The exact statements and proofs are archived in \texttt{ProductInfluence.lean}, \texttt{ProductRowBound.lean}, and \texttt{ProductSimulation.lean} \cite{latent:nf317,latent:nf970}.
+
+\subsection{Latent switching and an observable-query dichotomy}\label{latent:sec:dichotomy}
+The critical step is to turn a possibly influential unobserved latent label into an actual oracle-coordinate query. We first work with a finite mixture $\nu=\sum_{\theta\in\mathcal T}\pi_\theta P_\theta$ of product laws $P_\theta=\bigotimes_j p_{\theta j}$. Here $\mathcal T$ is the finite label set and $\Theta$ denotes the random label. At a transcript, the same notation denotes posterior mixture weights and the current section $g$; coordinates already fixed can be retained as ignored coordinates. Put $q_j=\sum_\theta\pi_\theta p_{\theta j}$.
+
+For each coordinate $j$, choose a seed $U_j=(R_j,(Y_{\theta j})_\theta)$ whose reference marginal is $q_j$, whose component marginals are $p_{\theta j}$, and for which
+\[
+ \Prb(Y_{\theta j}\ne R_j)=\TV(p_{\theta j},q_j).
+\]
+Such a simultaneous coupling exists: for each $\theta$, choose a maximal pair coupling of $q_j$ and $p_{\theta j}$. First sample the reference letter $R_j$ from $q_j$, then sample each $Y_{\theta j}$ from its conditional distribution in the pair coupling, independently across labels given $R_j$. The conditional kernels can be assigned arbitrarily where $q_j$ vanishes, since those letters are never drawn. Choose the seeds independently across coordinates, and independently of a label $\Theta\sim\pi$. Write $R=(R_j)_j$ and $Y_\theta=(Y_{\theta j})_j$.
+
+\begin{lemma}[Small coordinatewise perturbations]\label{latent:lem:small}
+If the pairs $(U_i,V_i)$ are independent across $i$, and $\Prb(U_i\ne V_i)\le\eta\le1/2$ for every $i$, then for $0\le g\le1$ of interaction degree at most $d$,
+\[
+ \E(g(U)-g(V))^2\le64d^2\eta.
+\]
+\end{lemma}
+\begin{proof}
+The displayed coefficient is the one in the certified declaration \texttt{pair\_fooling} \cite{latent:nf970}. Here is a direct real-polynomial proof (with slack in that coefficient). If $\eta=0$, all pairs agree almost surely. Otherwise let $\rho_i$ be the pair law and $m_i$ its diagonal mass, so $m_i\ge1-\eta>0$. Let $\sigma_i$ be its normalized diagonal restriction and put
+\[
+ \lambda_i=\frac{\rho_i-(1-\eta)\sigma_i}{\eta}.
+\]
+The numerator is nonnegative and has mass $\eta$, so $\lambda_i$ is a probability law. For $u\in[0,1]$ set $\rho_i(u)=(1-u)\sigma_i+u\lambda_i$, and define
+\[
+ F(u)=\E_{\bigotimes_i\rho_i(u)}(g(U)-g(V))^2.
+\]
+On the pair alphabet, $g(U)-g(V)$ has interaction degree at most $d$; squaring gives degree at most $2d$. Each cylinder expectation under the interpolated product law is a product of at most $2d$ affine functions of $u$. Thus $F$ is a real polynomial of degree at most $2d$, $0\le F(u)\le1$, and $F(0)=0$. Apply Markov's inequality to $2F((v+1)/2)-1$, bounded in absolute value by one on $[-1,1]$. Its derivative at $v$ equals $F'((v+1)/2)$, so $\sup_{u\in[0,1]}|F'(u)|\le(2d)^2$. Hence $F(\eta)\le4d^2\eta\le64d^2\eta$. Since $\rho_i(\eta)=\rho_i$, the desired bound follows. We retain $64d^2\eta$ and the ensuing source-exact constants throughout, rather than substituting the smaller coefficient of this written argument.
+\end{proof}
+
+\begin{lemma}[Rare large switches]\label{latent:lem:key}
+Suppose that, for every unqueried coordinate $j$,
+\[
+ \Prb_{\Theta\sim\pi}\big(\TV(p_{\Theta j},q_j)>\eta\big)\le w_0.
+\]
+If $g$ is a degree-$d$ section with values in $[0,1]$, then
+\begin{equation}\label{latent:eq:key}
+ \E_{\Theta,U}(g(R)-g(Y_\Theta))^2\le 2K_dw_0+128d^2\eta.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Work on the remaining (unqueried) coordinates; equivalently, delete the coordinates on which the section is invariant. For each $\theta\in\mathcal T$, let $S_\theta=\{j:\TV(p_{\theta j},q_j)>\eta\}$ in this remaining set. Form $Z_\theta$ by replacing $R_j$ by $Y_{\theta j}$ precisely on $S_\theta$. Here $a_j(R)$ is the $j$-th weight in the fractional row of Lemma~\ref{latent:lem:rows}, evaluated at the reference draw $R$. Since the difference of two values of $g$ has magnitude at most one,
+\begin{align*}
+ \E_{\Theta}(g(R)-g(Z_\Theta))^2
+ &\le\sum_j a_j(R)\Prb_{\Theta}(j\in S_\Theta)\\
+ &\le w_0\sum_j a_j(R)\le K_dw_0
+\end{align*}
+for each fixed seed vector. In the second switch, from $Z_\theta$ to $Y_\theta$ for fixed $\theta$, pairs are independent across coordinates. They agree on $S_\theta$, and outside $S_\theta$ each mismatch has probability at most $\eta$. Lemma~\ref{latent:lem:small} bounds the expected squared difference by $64d^2\eta$. Average over $\Theta$, then use $(a+b)^2\le2a^2+2b^2$ to obtain (\ref{latent:eq:key}).
+\end{proof}
+
+\begin{lemma}[Observable-query dichotomy]\label{latent:lem:crux}
+If $\Var_\nu(g)>\tau$, there exists an unqueried coordinate $j$ satisfying at least one of
+\begin{align}
+ \sum_\theta\pi_\theta L_j^{P_\theta}(g)&\ge2\gamma,\label{latent:eq:inc}\\
+ \sum_\theta\pi_\theta\TV(p_{\theta j},q_j)^2&\ge\eta^2 w_0.\label{latent:eq:tv}
+\end{align}
+\end{lemma}
+\begin{proof}
+Consider the function $G(\theta,u)=g(Y_\theta(u))$ on the product of the label and independent seed spaces. Its distribution equals that of $g$ under the mixture. Each cylinder term of $g$ depending on at most $d$ coordinates becomes a function of those seed coordinates and the single label. Thus $G$ has degree at most $d+1$ and takes values in $[0,1]$. By Lemma~\ref{latent:lem:inf} and $\Var(G)>\tau$, some coordinate $c$ satisfies
+\[
+ I_c(G)\ge\sqrt{\frac{3\Var(G)^5}{12500[\pi^2(d+1)^2]^6}}\ge\gamma,
+\]
+with $\gamma$ as defined in Section~2.
+
+If that coordinate is a seed $j$, its influence is exactly $\sum_\theta\pi_\theta I_j^{P_\theta}(g)$, by resampling the seed with the label fixed. The increment comparison gives (\ref{latent:eq:inc}). Ignored coordinates have zero influence.
+
+If the influential coordinate is the label, let $\Theta'$ be an independent copy of $\Theta$, independent also of the seed vector $U$. Resampling the label while holding the seeds fixed gives
+\begin{align*}
+ I_{\mathrm{label}}(G)
+ &=\tfrac12\E_{\Theta,\Theta',U}(g(Y_\Theta)-g(Y_{\Theta'}))^2\\
+ &\le\E(g(Y_\Theta)-g(R))^2+\E(g(R)-g(Y_{\Theta'}))^2\\
+ &=2\E(g(R)-g(Y_\Theta))^2.
+\end{align*}
+The inequality is $(a+b)^2\le2a^2+2b^2$, and the last equality uses identical label distributions. If (\ref{latent:eq:tv}) failed for every unqueried $j$, Markov's inequality would imply the hypothesis of Lemma~\ref{latent:lem:key}. The label influence would then be at most
+\[
+ 2(2K_dw_0+128d^2\eta)=3\gamma/4<\gamma,
+\]
+a contradiction. This proves the dichotomy without charging a query to the latent label.
+\end{proof}
+
+\subsection{The residual-information potential and the main theorem}\label{latent:sec:potential}
+At a reachable positive-probability transcript $h=(A,x_A)$, $A$ is the set of distinct coordinates already queried and $x_A$ their observed values. For a fixed deterministic tree the event of reaching that transcript is exactly the cylinder $\{X_A=x_A\}$: all inputs in the cylinder follow the same preceding query choices. Let $p(h)=\nu(X_A=x_A)>0$. Bayes' rule gives
+\[
+ \pi_h(\theta)=\frac{\pi_\theta\prod_{i\in A}p_{\theta i}(x_i)}{p(h)}.
+\]
+Write $g_h$ for the restriction of $f$ and $P_\theta$ for its component product law on the remaining coordinates. For every $\theta$ with $\pi_h(\theta)>0$, the conditional law of the remaining coordinates given $h,\Theta=\theta$ is precisely this product law. Zero posterior labels can be retained with weight zero. The conditional variance is $\Var(f(X)\mid h)$. Define the two nonnegative potentials
+\begin{align}
+ \mathcal L(h)&=\sum_\theta\pi_h(\theta)L^{P_\theta}(g_h),\\
+ \mathcal I(h)&=I(\Theta;X_{I\setminus A}\mid X_A=x_A).
+\end{align}
+In contrast to $H(\Theta\mid h)$, the second potential subtracts the entropy of the latent label that cannot be resolved even by reading all the remaining coordinates. At the root, $\mathcal I(\varnothing)=I(\Theta;X)$.
+
+Let $h'$ be the child transcript obtained by querying an unqueried coordinate $j$. Conditional independence within each component and the resampling definition of $L^P$ give
+\begin{equation}\label{latent:eq:incdrop}
+ \mathcal L(h)-\E[\mathcal L(h')\mid h]
+ =\sum_\theta\pi_h(\theta)L_j^{P_\theta}(g_h).
+\end{equation}
+Indeed, the $j$-th increment disappears, and each other increment is preserved on average under the conditional product law; posterior weights average back to the current weights. The chain rule for mutual information gives the second exact identity
+\begin{equation}\label{latent:eq:idrop}
+ \mathcal I(h)-\E[\mathcal I(h')\mid h]
+ =I(\Theta;X_j\mid h)
+ =\sum_\theta\pi_h(\theta)\KL(p_{\theta j}\Vert q_j).
+\end{equation}
+Here $q_j(a)=\sum_\theta\pi_h(\theta)p_{\theta j}(a)$ is the posterior marginal of the queried coordinate. Child expectations sum only over symbols $a$ with $q_j(a)>0$, weighted by $q_j(a)$. In the KL sum we omit all terms with $\pi_h(\theta)=0$ rather than forming $0\cdot\infty$. For positive posterior weight, $q_j(a)\ge\pi_h(\theta)p_{\theta j}(a)$, so the relative entropy is finite and terms with $p_{\theta j}(a)=0$ contribute zero. Pinsker's inequality (with natural logarithms) gives $\KL(p\Vert q)\ge2\TV(p,q)^2\ge\TV(p,q)^2$ \cite{latent:ct}; we use the weaker inequality to match the formal constants. Thus the information drop dominates the squared-distance expression in (\ref{latent:eq:tv}).
+
+Define $\Psi(h)=\mathcal L(h)/(2\gamma)+\mathcal I(h)/(\eta^2 w_0)$. Both terms are nonnegative and nonincreasing in conditional expectation under any query. Whenever the posterior variance exceeds $\tau$, Lemma~\ref{latent:lem:crux} supplies a coordinate with
+\begin{equation}\label{latent:eq:drift}
+ \Psi(h)-\E[\Psi(h')\mid h]\ge1.
+\end{equation}
+The initial budget satisfies
+\[
+ \Psi(\varnothing)\le A_d(\tau)+I(\Theta;X)B_d(\tau).
+\]
+This is the central information accounting identity of the proof. It removes dependence on the cardinality or entropy of the latent label without requiring the tree to observe that label.
+
+\subsection{Decision-tree construction and truncation}
+Starting from the root, stop whenever the conditional variance is at most $\tau$ and output the conditional mean. Otherwise query a coordinate supplied by Lemma~\ref{latent:lem:crux}. Truncate after $q$ queries, outputting the conditional mean also at truncated leaves. Zero-probability branches may terminate arbitrarily. The queries and outputs are determined by the law and the function; hence this defines a deterministic tree.
+
+Let $N_q$ be the number of queries made. Freeze the transcript after termination and denote the resulting level-$\ell$ transcript by $H_\ell$ for $0\le\ell\le q$. By (\ref{latent:eq:drift}), the expected potential drop between levels $\ell$ and $\ell+1$ is at least $\Prb(N_q>\ell)$. Telescoping and using nonnegativity gives
+\[
+ \E N_q=\sum_{\ell=0}^{q-1}\Prb(N_q>\ell)
+ \le\Psi(\varnothing)-\E\Psi(H_q)\le\Psi(\varnothing).
+\]
+Let $B$ be the event that the terminal transcript has conditional variance greater than $\tau$. By the stopping rule, $B\subseteq\{N_q=q\}$, hence $\Prb(B)\le\E N_q/q$. Write $E=\{|f(X)-t(X)|>\epsilon\}$. On every positive-probability terminal leaf $h$ outside $B$, Chebyshev gives $\Prb(E\mid h)\le\tau/\epsilon^2$. Summing these conditional errors with their leaf probabilities gives $\Prb(E\cap B^c)\le(\tau/\epsilon^2)\Prb(B^c)\le\tau/\epsilon^2$. Consequently $\Prb(E)\le\Prb(B)+\Prb(E\cap B^c)$, and
+\begin{equation}\label{latent:eq:finite}
+ \Prb(|f(X)-t(X)|>\epsilon)\le
+ \frac{A_d(\tau)+I(\Theta;X)B_d(\tau)}{q}+\frac{\tau}{\epsilon^2}.
+\end{equation}
+The bound also implies a dependence on $\log |\mathcal T|$ by $I(\Theta;X)\le H(\Theta)\le\log|\mathcal T|$, but (\ref{latent:eq:finite}) is stronger.
+
+\subsection{Arbitrary auxiliary variables}\label{latent:sec:general}
+To remove the finite-mixture assumption, identify a product law $P$ with its probability vector on $\Omega$. The map $P\mapsto(P,H(P))$ is continuous on the compact set of product laws, including its boundary where some probabilities vanish. Its image is compact in finite-dimensional Euclidean space, so its convex hull is compact by Carath\'eodory's theorem. For any Borel mixing law $\rho$, the barycenter $(\nu,\int H(P)d\rho(P))$ lies in this convex hull and is a finite convex combination of image points. Hence there is a finite mixture with exactly the same observed law and the same conditional entropy, and therefore the same mutual information. Conversely, each finite mixture is admissible in the Borel formulation. The infima coincide. Point masses show that the set of decompositions is nonempty. Moreover the fiber of the compact convex hull above the fixed vector $\nu$ is compact and nonempty. Maximizing its entropy coordinate attains the infimum defining common information, with a finite mixture by Carath\'eodory.
+
+Applying (\ref{latent:eq:finite}) to a minimizing finite mixture proves the bound with $s=\CW(\nu)$, hence also Theorem~\ref{latent:thm:main} as stated with strict slack $s>\CW(\nu)$. The equality-endpoint argument is a paper-level strengthening of the stated formal terminal. The reduction does not approximate the input law or introduce a dependence on the number of mixture components.
+
+\subsection{Worst-case sharpness}\label{latent:sec:sharp}
+We now establish Theorem~\ref{latent:thm:sharp}. The underlying quantum/classical separation is imported from Girish and Servedio \cite[Theorem 4]{latent:girish}; our contribution is the distributional sparsification and the resulting common-information comparison.
+
+\begin{lemma}[Finite hard-law sparsification]\label{latent:lem:sparse}
+Let a Boolean promise problem on $m$ input bits admit a law $\lambda$ under which every deterministic Boolean-output depth-$q$ tree succeeds with probability at most $2/3$. Then there is a law $\nu$ supported on at most
+\[
+ L=\left\lceil 288(\log D+1)\right\rceil,\qquad
+ D=m^{2^q-1}2^{2^q},
+\]
+promise inputs under which every such tree succeeds with probability at most $17/24$. In particular $H(\nu)\le\log L=O(q+\log\log(2m))$.
+\end{lemma}
+\begin{proof}
+Pad every tree to full binary depth $q$ using repeated queries if necessary, preserving its outputs. The resulting syntactic class has size at most $D$ by choosing one of $m$ coordinates at each internal node and a Boolean label at each leaf. Draw $L$ independent samples from $\lambda$. For any fixed tree, Hoeffding's inequality \cite{latent:hoeffding} bounds the probability that its empirical success exceeds its true success by more than $1/24$ by $\exp(-L/288)$. A union bound over all $D$ trees is at most $e^{-1}<1$. Therefore some fixed empirical law satisfies the desired simultaneous success bound. Its support has at most $L$ elements, even if samples repeat. Finally, the syntactic tree count satisfies $\log D\le (2^{q})\log(2m)$, which implies the entropy estimate.
+\end{proof}
+
+For even $k$ tending to infinity, take the extremal Forrelation promise on $m=2^{k+1}$ signs. Girish and Servedio prove exact one-query quantum solvability with their combined query interface and a randomized classical bit-query lower bound $\widetilde\Omega(2^{k/4})$ \cite{latent:girish}. For clarity, write $M=2^k$, let $a,b\in\{-1,1\}^M$ be the two sign tables, and let $H_M$ be the normalized Walsh--Hadamard matrix. The promise is $a^{\mathsf T}H_M b/M\in\{-1,1\}$. In the ordinary combined coordinate oracle, the address is $(c,i)$ with $c\in\{0,1\}$ and the phase is $a_i$ for $c=0$ and $b_i$ for $c=1$. This is one standard bit query using phase kickback. On a uniform superposition of addresses, a single such query produces $(|0\rangle|a\rangle+|1\rangle|b\rangle)/\sqrt2$, where $|a\rangle=M^{-1/2}\sum_i a_i|i\rangle$ and similarly for $|b\rangle$. Apply $H_M$ on the second branch and measure the control in the Hadamard basis. The probability of the plus outcome is
+\[
+ f_m(a,b)=\frac12\left(1+\frac{a^{\mathsf T}H_M b}{M}\right).
+\]
+This is globally in $[0,1]$ by Cauchy--Schwarz, is Boolean on the promise, and has interaction degree at most two directly. If one counts separate coherently controlled accesses to the two tables, the combined query consists of two controlled phase accesses; the displayed acceptance polynomial is unchanged. Thus we need only a fixed degree, and can take $d=2$ in the sharpness argument. Choose $q=\lfloor 2^{k/8}\rfloor$, below the lower bound for sufficiently large $k$. By finite minimax there is a promise law $\lambda$ with success at most $2/3$ for every depth-$q$ deterministic classifier. Apply Lemma~\ref{latent:lem:sparse} to obtain $\nu$ with entropy $O(q+\log(k+1))=O(q)$ for the specified exponential choice of $q$.
+
+If a depth-$q$ acceptance estimator is accurate to $1/4$, thresholding its output at $1/2$ correctly classifies the promised input. Consequently its failure probability is at least $7/24$ under $\nu$. The same statement holds for randomized estimators by averaging their deterministic trees. In particular $\cl(\nu,f_m;1/4,1/4)>q$.
+
+The point-mass decomposition gives $\CW(\nu)\le H(\nu)=O(q)$. Together with $\cl>q$, this already proves the lower bound $\cl=\Omega(\CW(\nu))$ on this family. To prove divergence of common information and the matching upper bound, apply Theorem~\ref{latent:thm:main} with $\epsilon=1/4$, $\tau=1/128$ and budget $q$. For every $s>\CW(\nu)$ its deterministic estimator must satisfy
+\[
+ \frac7{24}\le\frac{A_d(\tau)+s B_d(\tau)}q+\frac18.
+\]
+Letting $s$ decrease to $\CW(\nu)$ yields
+\begin{equation}\label{latent:eq:converse}
+ \CW(\nu)\ge\frac{q/6-A_d(\tau)}{B_d(\tau)}=\Omega(q).
+\end{equation}
+Here $d=2$ is fixed. It follows that $\CW(\nu)=\Theta(q)$, and the forward bound at fixed error gives $\cl=O(1+\CW(\nu))$. Together with $\cl>q$, this proves the asserted worst-case tightness. The hard-law lower bound was obtained independently of the simulation theorem, so the converse argument is not circular.
+
+\subsection{Entropy and support padding}
+Let $U_N$ be $N$ independent fair bits independent of $X\sim\nu$, and put $\nu'=\nu\otimes U_N$ and $f'(x,u)=f(x)$. Then
+\begin{equation}\label{latent:eq:pad}
+ \CW(\nu')=\CW(\nu),\qquad
+ \cl(\nu',f';\epsilon,\delta)=\cl(\nu,f;\epsilon,\delta).
+\end{equation}
+For the first equality, any admissible latent for $X$ extends by independent fair bits with the same mutual information. Conversely any admissible latent for $(X,U_N)$ is admissible for $X$ and has mutual information at least $I(W;X)$ by data processing. Taking infima proves both directions. For the second equality, a tree can ignore the padding; conversely an estimator on the padded input can sample the independent padding privately and answer those queries locally. This preserves the joint error law and does not increase the number of genuine original-bit queries. The deterministic optimum is also unchanged, by fixing a padding string with failure no greater than the average. The quantum algorithm ignores the padded addresses.
+
+However $H(\nu')=H(\nu)+N\log2$ and $\log|\supp\nu'|=\log|\supp\nu|+N\log2$. Choosing $N=q^2$ proves the final assertion of Theorem~\ref{latent:thm:sharp}. The separation concerns the total entropy and support size of the given oracle law, rather than task-dependent entropy after eliminating irrelevant coordinates.
+
+\subsection{Representation-sensitive simulation}\label{latent:sec:representation}
+\begin{proof}[Proof of Theorem~\ref{latent:thm:transfer}]
+Let $g=f\circ\Phi$. Every observed cylinder indicator of degree at most $d$ becomes a function of the union of the latent coordinate sets used by at most $d$ observed coordinates. This union has cardinality at most $bd$. Expanding that function in latent cylinder indicators proves $\deg g\le bd$, and global boundedness is immediate.
+
+Apply Theorem~\ref{latent:thm:main} to $g$ under $\mu$ with degree parameter $D$. Replace each latent query at a node of the resulting tree by the corresponding observed-coordinate recovery tree. Continue along the branch indexed by the recovered latent value. The compiled tree $\widehat t$ has depth at most $rq$ on every observed input, including inputs off the supported image. For $z\in\supp\mu$, induction along the tree yields $\widehat t(\Phi(z))=t(z)$. Therefore its failure probability under $\Phi_*\mu$ equals the failure probability of the latent tree under $\mu$. The definition of total variation bounds the increase in this event probability under $\nu$ by $\zeta$. This proves (\ref{latent:eq:transfer}).
+\end{proof}
+
+For any $\delta>\zeta$, choose $0<\tau<\epsilon^2(\delta-\zeta)$ with $\tau\le1$, then select
+\[
+ q=\max\left\{1,\left\lceil\frac{A_D(\tau)+sB_D(\tau)}{\delta-\zeta-\tau/\epsilon^2}\right\rceil\right\}.
+\]
+Optimizing $rq$ over admissible representations yields a representation-sensitive upper bound. For example, with $s=1+\CW(\mu)$ and $\tau=\epsilon^2(\delta-\zeta)/2$, the cost is
+\[
+ O\big(r\,D^{24}\epsilon^{-15}(\delta-\zeta)^{-17/2}(1+\CW(\mu))\big)
+\]
+for $0<\epsilon\le1$ and $0<\delta-\zeta\le1$.
+
+\begin{proposition}[Exact unbounded representation gap]\label{latent:prop:duplicate}
+Let $Z_1,\ldots,Z_N$ be independent fair bits and $X=(Z_1,\ldots,Z_N,Z_1,\ldots,Z_N)$. For the duplication map $\Phi$, we have
+\[
+ \CW(X)=N\log2,\qquad\CW(Z)=0,\qquad b=r=1,\quad\zeta=0.
+\]
+For each bounded observed target of degree at most $d$, the representation theorem consequently gives an information-dependent depth bound independent of $N$, with the same degree and accuracy parameters.
+\end{proposition}
+\begin{proof}
+The latent variables are independent and can each be recovered by reading their first occurrence. For any admissible latent $W$ rendering all $2N$ observed coordinates conditionally independent, each duplicate pair is almost surely equal. A product probability law supported on the two-point diagonal of a Boolean square must be a point mass: two positive diagonal atoms would force off-diagonal mass. Thus every duplicate pair is conditionally deterministic, simultaneously for all $N$ pairs, and $H(X\mid W)=0$. Hence $I(W;X)=H(X)=N\log2$. The point-mass decomposition attains this value. The other identities follow directly, and Theorem~\ref{latent:thm:transfer} applies with $D=d$ for $d\ge1$.
+\end{proof}
+
+The ratio of the direct ambient-information bound to the transferred bound grows without bound in $N$ at fixed degree and error. This exact gap concerns the guarantees supplied by the theorem. In particular, common information is not invariant under even a trivial, query-recoverable re-encoding; the duplicate bits need not be queried twice. The example illustrates why the query cost of accessing a representation, rather than its information alone, belongs in a simulation principle.
+
+\subsection{A natural hard law: Gaussian-sign Forrelation}\label{latent:sec:natural}
+The hard laws in Section~\ref{latent:sec:sharp} are deliberately sparsified. Here we consider a standard distribution directly. Write
+\[
+ \phi(t)=\tfrac12[(1+t)\log(1+t)+(1-t)\log(1-t)],\qquad
+ \psi(u)=\phi(\sqrt u),\quad 0\le u\le1.
+\]
+We use the binary entropy $h_2(p)=-p\log p-(1-p)\log(1-p)$ in nats. The even function $\phi$ satisfies
+\begin{equation}\label{latent:eq:psi-series}
+ \psi(u)=\sum_{\ell\ge1}\frac{u^\ell}{2\ell(2\ell-1)}.
+\end{equation}
+This follows by integrating the power series for $\phi'(t)=\operatorname{arctanh}(t)$, and extends to the endpoint by monotone convergence. In particular $\psi$ is increasing and convex on $[0,1]$.
+
+\begin{proposition}[Orthogonal correlation and common information]\label{latent:prop:orthogonal}
+Let $F,G\in\{-1,1\}^N$ each be marginally uniform on the sign cube, $U$ an orthogonal real $N\times N$ matrix, and $P$ their joint law. Put $c=\E_P[F^{\mathsf T}U^{\mathsf T}G]/N\ge0$. Then
+\begin{equation}\label{latent:eq:orthogonal}
+ \CW(P)\ge N\psi(c).
+\end{equation}
+If $Q$ is any law with $\TV(Q,P)\le\xi\le1/2$, then
+\begin{equation}\label{latent:eq:orthogonal-tv}
+ \CW(Q)\ge N\psi((c-2\xi)_+)-\xi N\log2-h_2(\xi).
+\end{equation}
+For an exact coordinate-product decomposition of either law with $M$ components, $\log M$ is at least its common information.
+\end{proposition}
+\begin{proof}
+Under $Q$ (including $Q=P$), take any auxiliary $W$ rendering all coordinates conditionally independent and write $a=\E[F\mid W]$, $b=\E[G\mid W]$. By conditional independence, orthogonality and the arithmetic--geometric mean inequality,
+\[
+ N\E_Q[S]\le\tfrac12\E_Q(\|a\|_2^2+\|b\|_2^2),\qquad S=F^{\mathsf T}U^{\mathsf T}G/N.
+\]
+Since $|S|\le1$, the mean under $Q$ is at least $c-2\xi$. One of the two blocks, say $F$ after interchanging the roles if necessary, satisfies $\E_Q\|a\|_2^2\ge N(c-2\xi)_+$. Conditional entropy additivity gives
+\[
+ I_Q(W;F)=H_Q(F)-N\log2+\sum_i\E_Q\psi(a_i^2).
+\]
+Jensen's inequality for \emph{$\psi$}, not merely for $\phi$, lower-bounds the sum by $N\psi((c-2\xi)_+)$. For the exact law $H_P(F)=N\log2$. In the perturbed case, the marginal TV distance is at most $\xi$, and entropy continuity gives $H_Q(F)\ge N\log2-\xi N\log2-h_2(\xi)$. Data processing gives $I_Q(W;F,G)\ge I_Q(W;F)$; take the infimum over $W$. For a finite component label $W$, $I(W;F,G)\le H(W)\le\log M$.
+\end{proof}
+
+For the entropy-continuity step we use the following elementary bound, also useful below: on a finite $\mathcal X\times\mathcal Y$, laws at TV distance at most $\xi\le1/2$ have conditional entropies $H(X\mid Y)$ differing by at most $\xi\log|\mathcal X|+h_2(\xi)$. Indeed, split each law into the same common part of weight $1-\rho$, $\rho$ their TV distance, and a residual law of weight $\rho$. Conditional entropy differs from the weighted conditional entropies of these parts by a term $I(X;B\mid Y)\in[0,h_2(\rho)]$ for the mixing flag $B$. Subtraction proves the bound, using monotonicity in $\rho\le\xi$. Taking $Y$ constant gives the unconditional case.
+
+\subsection{Gaussian signs and the distinguishing law}
+Let $Z\sim\mathcal N(0,I_N)$, $F=\operatorname{sgn} Z$, $G=\operatorname{sgn}(UZ)$, and call the joint law $P_U$. Both blocks are uniform sign vectors. For centered standard Gaussians of correlation $v$, the expected sign product is $(2/\pi)\arcsin(v)$: represent the two variables as projections of an isotropic planar Gaussian onto unit vectors at angle $\arccos(v)$, and count the angular sectors where their signs disagree. Therefore
+\[
+ c_U=\frac{2}{\pi N}\sum_{i,j}U_{ji}\arcsin(U_{ji})\ge\frac2\pi,
+\]
+by $v\arcsin(v)\ge v^2$ and orthogonality. For normalized Walsh--Hadamard $U$, this equals $a_N=(2\sqrt N/\pi)\arcsin(1/\sqrt N)$. If $P_0$ is the independent uniform law on both blocks, the balanced distinguishing law $\nu_N=(P_U+P_0)/2$ has $c=c_U/2$. Proposition~\ref{latent:prop:orthogonal} gives the explicit bounds
+\[
+ \CW(P_U)\ge N\psi(2/\pi),\qquad \CW(\nu_N)\ge N\psi(1/\pi).
+\]
+The coefficients are approximately $0.36574636$ and $0.16890334$, respectively. At $\xi=0.01$, the TV bound has linear coefficient approximately $0.34522550$ and subtracted constant approximately $0.05600153$. The exact expressions in (\ref{latent:eq:orthogonal})--(\ref{latent:eq:orthogonal-tv}) specify the inequalities without rounding.
+
+For Walsh--Hadamard $U$, the Gaussian distinguishing theorem of Aaronson and Ambainis \cite[Theorem 11]{latent:aafor} gives an adaptive randomized lower bound $\Omega(\sqrt N/\log N)$ for distinguishing the real Gaussian source $(Z,UZ)$ from independent real Gaussian coordinates. A sign-query algorithm can be implemented in that real oracle by querying and taking the sign at each requested coordinate, preserving every adaptive transcript. Thus the same lower bound applies to distinguishing $P_U$ and $P_0$ with constant bias. The degree-two acceptance function $f=(1+S)/2$ has expectations differing by $c_U/2\ge1/\pi$. If a clipped estimator $t\in[0,1]$ has additive-error failure at most $\delta$ under $\nu_N$, then $\E_{\nu_N}|f-t|\le\epsilon+\delta$, so its two expectations differ by at least $1/\pi-2(\epsilon+\delta)$. For sufficiently small fixed $\epsilon,\delta$, outputting a Bernoulli variable of mean $t$ distinguishes with constant bias. Hence approximation under this natural law requires $\Omega(\sqrt N/\log N)$ queries. Theorem~\ref{latent:thm:main} alone implies the corresponding lower bound on $1+\CW(\nu_N)$; the direct information argument above is stronger. This is a natural example, not the tightness construction of Theorem~\ref{latent:thm:sharp}.
+
+\subsection{Exponential component counts}
+Information-theoretic lower bounds for nonnegative rank are established in \cite{latent:braunpokutta,latent:braunjainleepokutta}; lower bounds on Wyner common information for continuous variables are developed in \cite{latent:sulalower}. Here the specific orthogonal sign-correlation inequalities yield bounds for the Gaussian-sign source and its coordinate-product decompositions. The companion product-mixture analysis \cite{latent:nf886} provides two complementary inequalities. For a mixture of $M$ two-block products, internal dependence within each block is permitted. Let $r_i=\E[F_i(U^{\mathsf T}G)_i]\ge2/\pi$. As $\E[(U^{\mathsf T}G)_i^2]=1$, Cauchy--Schwarz gives $\E[\E(F_i\mid G)^2]\ge r_i^2$. Equation~\eqref{latent:eq:psi-series}, Jensen, and independence of the $F_i$ imply
+\[
+ I(F;G)\ge\sum_i I(F_i;G)\ge\sum_i\phi(r_i)\ge N\phi(2/\pi).
+\]
+Conditional independence of the two blocks given the component label bounds $I(F;G)\le\log M$. For a perturbed law at TV distance $\xi$, conditional and unconditional entropy continuity bound the decrease in $I(F;G)$ by $2\xi N\log2+2h_2(\xi)$. For the narrower class of fully coordinate-product mixtures of the exact law, a stronger count bound holds: in a positive-weight component of weight $w$, uniformity of each original block marginal gives $w\prod_i(1+|a_i|)\le1$ and $w\prod_j(1+|b_j|)\le1$, by evaluating its most likely block atoms. As $\log(1+|t|)\ge t^2\log2$ for $|t|\le1$, both squared norms are at most $-\log w/\log2$. Averaging the orthogonal correlation inequality over components gives $\log M\ge Nc_U\log2\ge (2\log2/\pi)N$. The stronger exact count bound does not by itself bound $\CW$ from below.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.38\linewidth}p{.36\linewidth}r@{}}
+\toprule
+Quantity & Linear coefficient (exact expression) & Approx.\\
+\midrule
+Exact block-product $\log M$ & $\phi(2/\pi)$ & $0.219201$\\
+Exact coordinate-product $\log M$ & $(2\log2)/\pi$ & $0.441271$\\
+Exact coordinate $\CW(P_U)$ & $\psi(2/\pi)$ & $0.365746$\\
+Balanced law $\CW(\nu_N)$ & $\psi(1/\pi)$ & $0.168903$\\
+TV $1\%$, block-product $\log M$ & $\phi(2/\pi)-0.02\log2$ & $0.205338$\\
+TV $1\%$, coordinate $\CW(Q)$ and $\log M$ & $\psi(2/\pi-0.02)-0.01\log2$ & $0.345225$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two perturbed bounds subtract respectively $2h_2(0.01)$ and $h_2(0.01)$ from the linear terms. The exact $0.441271$ count coefficient is stronger than the new common-information consequence for exact coordinate mixtures; the latter directly measures the resource in the simulation theorem and improves the robust coordinate-product guarantee. The block-product bounds address a broader class and are retained. All these bounds concern the unconditioned Gaussian-sign law or its specified perturbations, not a separately promise-conditioned source.
+
+\subsection{Quantum query consequence}\label{latent:sec:quantum}
+\begin{proof}[Proof of Corollary~\ref{latent:cor:quantum}]
+For a standard finite-symbol oracle with a coordinate address register, each query has the operator form $O_x=\sum_{i,a}\mathbf 1\{x_i=a\}\,|i\rangle\langle i|\otimes U_a$ for fixed symbol operations $U_a$. Each matrix entry has interaction degree at most one, so each query increases the degree of amplitudes by at most one. Products of indicators referring to the same coordinate can be reduced to a single indicator or zero. Inter-query unitaries do not increase degree; the Born rule gives acceptance probability of degree at most $2T$ after $T$ queries. This is the usual polynomial method \cite{latent:beals}, expressed in the matching coordinate-query model. Padding or embedding the alphabet does not grant additional oracle access.
+
+Apply Theorem~\ref{latent:thm:main} with $d=\max\{1,2T\}$ and (\ref{latent:eq:poly}); the representation-dependent assertion follows from Theorem~\ref{latent:thm:transfer} with the same degree parameter.
+\end{proof}
+
+
+\subsection{Proofs of the finite-product foundations}\label{latent:app:foundations}
+We give the categorical extension of the row bound and the product-measure influence argument. The combinatorial input is Turturean's Boolean antipodal inequality \cite[Theorem 4.3]{latent:turturean}; the proof below spells out the transfer and all subsequent real-function estimates.
+
+\subsection{Categorical fractional rows}\label{latent:app:rows}
+First let $|f|\le1$ and $\deg f\le d$. Fix $x\in\Omega$. We prove that its fractional row cost is at most $\pi^2d^2$. The argument extends the Boolean fractional-certificate and Chebyshev amplification approach of \cite{latent:lovettzhang,latent:agarwalbendavid,latent:turturean} to categorical coordinates, for which competing replacement symbols must share the selector mass.
+
+We use an elementary Boolean endpoint estimate: if $G:\{0,1\}^B\to[-1,1]$ has degree at most $D$, then
+\[
+ \sum_{b\in B}|G(e_b)-G(0)|\le4D^2.
+\]
+Indeed, partition the coordinates by the sign of $G(e_b)-G(0)$. For either sign class $S$, let $F_S(u)$ be the expectation of $G$ when bits of $S$ are independent Bernoulli$(u)$ and all other bits are zero. Its degree is at most $D$ and $|F_S|\le1$ on $[0,1]$. Its derivative at zero is $\sum_{b\in S}(G(e_b)-G(0))$. Markov's inequality, rescaled from $[-1,1]$, bounds its absolute value by $2D^2$. Sum over the two sign classes.
+
+Consider any finite list $(y^b)_{b\in B}$ of replacement inputs (repetitions allowed) with at most $N$ replacements differing from $x$ at any given coordinate. For Boolean $w=(w_b)_{b\in B}$ define
+\[
+ t_{i,a}(w)=\sum_{b:y_i^b=a,\ y_i^b\ne x_i}w_b,
+ \qquad t_i(w)=\sum_a t_{i,a}(w).
+\]
+Choose an integer $\ell\ge1$ with $N(1-\cos(\pi/\ell))\le2$, put $c=1-\cos(\pi/\ell)$, and use the Chebyshev polynomial $T_\ell$ to define
+\[
+ H(t)=\tfrac12(1-T_\ell(1-ct)),\qquad H(t)=t Q(t).
+\]
+The latter identity defines a polynomial $Q$ of degree at most $\ell-1$ because $H(0)=0$. Also $H(1)=1$ and $0\le H(t)\le1$ on $[0,N]$. At each coordinate use the categorical probability vector
+\[
+ P_i(a;w)=\mathbf1\{a=x_i\}(1-H(t_i(w)))+t_{i,a}(w)Q(t_i(w)).
+\]
+If $t_i=0$, the second term vanishes. If $t_i>0$, $Q(t_i)=H(t_i)/t_i\ge0$. The entries sum to one and each is a polynomial of degree at most $\ell$ in $w$. This selector allocates the mass of a switch among the proposed symbols, rather than presuming that all proposals agree.
+
+Define $G(w)=\E_{\bigotimes_i P_i(\cdot;w)}f$. Each cylinder of $f$ uses at most $d$ coordinates and its expectation is a product of at most $d$ entries of the selector, so $G$ has Boolean degree at most $d\ell$. It is bounded by one in absolute value, $G(0)=f(x)$, and $G(e_b)=f(y^b)$ since $H(1)=1$ and only the $b$-th replacement is active. The endpoint estimate gives
+\begin{equation}\label{latent:eq:appblock}
+ \sum_b |f(x)-f(y^b)|\le4d^2\ell^2.
+\end{equation}
+
+To pass to fractional packing, write $D(x,y)=\{i:x_i\ne y_i\}$ and let $\kappa_y\ge0$ satisfy $\sum_{y:i\in D(x,y)}\kappa_y\le1$ for every $i$. Discard $y=x$, whose payoff is zero. For an integer $M\ge1$, put $R=M^{2}$ and replicate each $y$ exactly $\lfloor R\kappa_y\rfloor$ times. The incidence cap is $N=R=M^{2}$. Take $\ell=\lceil\pi M/2\rceil$; $1-\cos v\le v^2/2$ gives $Nc\le2$. By (\ref{latent:eq:appblock}),
+\[
+ \sum_y \lfloor R\kappa_y\rfloor |f(x)-f(y)|\le4d^2\lceil\pi M/2\rceil^2.
+\]
+Divide by $R=M^{2}$ and let $M\to\infty$. The sum is finite, and the right side tends to $\pi^2d^2$, so every feasible packing has payoff at most this value. Finite linear-programming duality for the covering constraints $\sum_{i\in D(x,y)}a_i\ge|f(x)-f(y)|$, $a_i\ge0$, gives a feasible row of cost at most $\pi^2d^2$. The covering problem is feasible (e.g., weights two) and bounded below; the discarded empty constraint is vacuous. Applying this to $2g-1$ and dividing the weights by two proves Lemma~\ref{latent:lem:rows}. The increment bound follows by the single-coordinate row inequality.
+
+\subsection{Product-measure influence}\label{latent:app:influence}
+Let $P$ be an arbitrary finite product law, and write $X,Y$ for independent draws. A real function $h$ has rows of cost $K$ if at every point there are weights $a_i(x)\ge0$ with $\sum_i a_i(x)\le K$ and $|h(x)-h(y)|\le\sum_{i\in D(x,y)}a_i(x)$. No bound on $h$ is required for the following argument. Define $L_j=L_j^P(h)$, $I_j=I_j^P(h)$ as in Section~\ref{latent:sec:product}, and $L=\sum_j L_j$.
+
+\paragraph{Antipodal transfer.} For a Boolean function $g$ with fractional rows $\lambda_i(x)$ (sum over every disagreement leading to the opposite value is at least one), and positive weights $w_i$, Turturean's antipodal inequality gives the following product-law version:
+\begin{equation}\label{latent:eq:appanti}
+ \E\left[\frac{\mathbf1\{g(X)=1,g(Y)=0\}}{\sum_{i\in D(X,Y)}w_i\lambda_i(X)\lambda_i(Y)}\right]
+ \le\sum_i\frac{\Prb(g(X)=1,g(X^{(i)})=0)}{w_i}.
+\end{equation}
+Here and below a noncrossing pair contributes zero, not a quotient with a zero denominator. To see (\ref{latent:eq:appanti}), fix a pair $x,y$ and restrict $g$ to the Boolean mask cube selecting $x_i$ or $y_i$ at each coordinate. Pull back the row entries, setting the entry to zero where $x_i=y_i$, while retaining the strictly positive external weights $w_i$. They remain valid rows because an opposite-value mask pair induces an opposite-value original pair and its original disagreement set is exactly the mask disagreement set intersected with $D(x,y)$. Apply \cite[Theorem 4.3]{latent:turturean} to that cube, divide by $2^{|I|}$, and average over $X,Y$. For each fixed mask $u$, the selected word $X^u$ and its complementary word $Y^u$ are obtained by swapping coordinate pairs in $(X,Y)$; their joint law remains $P\otimes P$, including when atoms coincide. The antipodal sum therefore has the left-hand expectation in (\ref{latent:eq:appanti}). The boundary count divided by $2^{|I|}$ counts masks oriented from one to zero in direction $i$; for each mask this corresponds exactly to replacing $X_i^u$ by $Y_i^u$. Its expectation is the resampling probability on the right. Theorem 4.3 also gives denominator positivity for a crossing pair (use the all-zero mask). This proves (\ref{latent:eq:appanti}). The argument uses no minimum atom mass.
+
+\paragraph{Level integration.} For real $h$, let $g_t=\mathbf1\{h>t\}$. Its rows can be taken as $\lambda_i(x)=a_i(x)/|h(x)-t|$ whenever $h(x)\ne t$, and all ones at equality. For an opposite-value pair the real row inequality implies validity. Set $C_w(x,y)=\sum_{i\in D(x,y)}w_i a_i(x)a_i(y)$. If $h(x)>h(y)$, choosing a level strictly between their values proves $C_w(x,y)>0$ via the antipodal positivity assertion. For almost every level, insert the rows in (\ref{latent:eq:appanti}) and integrate over $t$. The integral over $h(y)<t<h(x)$ of $(h(x)-t)(t-h(y))$ is $(h(x)-h(y))^3/6$. On the right, the crossing interval has length $(h(X)-h(X^{(i)}))_+$; exchangeability of the resampled pair makes its expectation $L_i/2$. Hence
+\begin{equation}\label{latent:eq:appintegral}
+ \E\left[\frac{(h(X)-h(Y))_+^3}{C_w(X,Y)}\right]
+ \le3\sum_i L_i/w_i.
+\end{equation}
+All sums are finite and the level integrals are bounded-interval integrals; equality levels do not affect them.
+
+\paragraph{Removing the weights.} Put $M=\max_i L_i$ (if there are no coordinates, variance is zero). For a level $r$, restrict (\ref{latent:eq:appintegral}) to $O=\{x:h(x)>r\}$ and $N=\{y:h(y)\le r\}$ of positive $P$-mass. If either mass is zero the desired third-moment estimate is trivial. Set $A_i(x)=a_i(x)/(h(x)-r)^3$ for $x\in O$, $B_i(y)=a_i(y)$ for $y\in N$. Both row sums $A_\Sigma(x),B_\Sigma(y)$ are strictly positive by comparison with a point on the opposite side. For every positive $w$ the restriction gives
+\[
+ \sum_{x\in O,y\in N}\frac{P(x)P(y)}{\sum_{i\in D(x,y)}w_i A_i(x)B_i(y)}\le 3M\sum_i w_i^{-1}.
+\]
+For clarity, the weight-removal argument is as follows. Let $S_A=\sum_O P(x)/A_\Sigma(x)$ and $S_B=\sum_N P(y)/B_\Sigma(y)$. Draw $x,y$ independently with probabilities proportional to these summands, and set $u_i=\E[A_i(x)/A_\Sigma(x)]$, $v_i=\E[B_i(y)/B_\Sigma(y)]$. Both vectors sum to one. Dropping the disagreement restriction increases the normalized denominator; Jensen's inequality for the reciprocal then lower-bounds the left side by $S_AS_B/(\sum_i w_i u_i v_i)$. Thus
+\[
+ S_AS_B\le3M\left(\sum_i w_i u_i v_i\right)\left(\sum_i w_i^{-1}\right).
+\]
+Take $w_i=(u_i v_i+\xi)^{-1/2}$ and let $\xi\downarrow0$. The product tends to $(\sum_i\sqrt{u_i v_i})^2\le1$ by Cauchy--Schwarz. Since $A_\Sigma(x)\le K/(h(x)-r)^3$ and $B_\Sigma(y)\le K$, we obtain
+\begin{equation}\label{latent:eq:appthird}
+ \E[(h(X)-r)_+^3]\,\Prb(h(X)\le r)\le3K^2M.
+\end{equation}
+This is the product-law form of the third-moment argument in \cite[Sections 5 and 7]{latent:turturean}.
+
+\paragraph{Median and averaging.} At a median $r$, both tail probabilities (with equality included) are at least $1/2$. Apply (\ref{latent:eq:appthird}) to $h$ and $-h$ to obtain $\E|h-r|^3\le12K^2M$. Lyapunov's inequality and the least-squares property of the mean give
+\begin{equation}\label{latent:eq:appmedian}
+ \Var_P(h)^3\le144K^4 M^2.
+\end{equation}
+Write $V=\Var_P(h)>0$. Then $L>0$. Average $h$ over the coordinates in $R=\{j:5L I_j<2V L_j\}$, obtaining $h_R$. Averaging over a coordinate loses variance equal to its Efron--Stein influence, and averaging does not increase any other influence or mean absolute increment (Jensen). Repeated averaging therefore loses at most $\sum_{j\in R} I_j\le2V/5$, so $\Var(h_R)\ge3V/5$. Rows remain of cost at most $K$: average the original rows over the same resampled symbol on both arguments, then iterate. The averaged function ignores $R$.
+
+Apply (\ref{latent:eq:appmedian}) to $h_R$ to find $j\notin R$ with positive increment and $(3V/5)^3\le144K^4 L_j(h_R)^2\le144K^4 L_j^2$. Since $j\notin R$, $2V L_j\le5L I_j$. Combining yields
+\[
+ 3V^5\le12500 K^4 L^2 I_j^2\le12500 K^6 I_j^2,
+\]
+where $L\le K$ follows by summing the single-coordinate row inequalities. For $|h|\le1$ of degree at most $d$, the preceding subsection supplies $K=\pi^2d^2$. This is exactly Lemma~\ref{latent:lem:inf}. The argument also handles degenerate coordinate laws, since all expectations use their actual masses.
+
+
+\endgroup

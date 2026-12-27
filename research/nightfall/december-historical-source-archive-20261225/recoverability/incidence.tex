@@ -1,0 +1,47 @@
+\section{Overlapping alternatives, exponents and prices}\label{hyper}
+Let $\mathcal H$ be a nonempty family of nonempty subsets of a finite vertex set. Discard edges containing other edges, since a larger alternative cannot improve the minimum. Give each vertex $v$ a row of $m$ real entries $z_v$. Define
+\[
+ d(z)=\min_{E\in\mathcal H}\max_{v\in E}|\supp z_v|,
+ \quad Z_r=\{d<r\},\qquad
+ \tau=\min\{|T|:T\cap E\ne\varnothing\ \text{for all }E\in\mathcal H\}.
+\]
+Here $\tau$ is the transversal number. The distance to the union of the zero-row alternatives is measured by the maximum number of edits in any one row. Indeed to zero the rows of $E$ requires exactly their largest support size in this metric. For singleton alternatives this agrees with ordinary coordinate edit distance to the union.
+
+\begin{thm}[Signal exponents from transversals]\label{blocking}
+On the supports of Theorem~\ref{opt} at $a=0$ prescribe $K=b+m-d$ and $Q=b+m$. Except for a single singleton edge, the full unrestricted and product spectra are respectively
+\begin{align*}
+ &e_1\le\cdots\le e_m,\qquad e_r\ge r\tau,\\
+ &e_0=0,\qquad e_r-e_{r-1}\ \text{nondecreasing in }r,\qquad
+                       e_r-e_{r-1}\ge r\tau .
+\end{align*}
+All exponents are integers. In particular the two simultaneous minima at budget $b+m-r$ are $r\tau$ and $\binom{r+1}{2}\tau$. For one singleton edge the product increments need only be positive and nondecreasing.
+\end{thm}
+\begin{proof}
+A monomial vanishes on $Z_r$ precisely if the rows in which it uses at least $r$ distinct variables meet every edge. Otherwise choose a missed edge and set all unused coordinates in those rows to zero. Restriction to a coordinate flat simply deletes monomials, so polynomial vanishing is equivalent to termwise vanishing. A minimum transversal with $r$ variables chosen in each row realizes $\alpha_0(Z_r)=r\tau$.
+
+For the product obstruction fix $1\le j\le m$. For each edge $E$ choose exactly $j$ positions in each of its rows and set them to zero. Call the resulting flat $L$. At a generic point of $L$ the score is $m-j$, so exactly $j$ factors vanish identically on $L$. Call their index set $S(L)$. Whenever $d$ is still $m-j$ at a generic point of $L\cap L'$, both index sets must coincide.
+
+First suppose $|E|\ge2$. Change the chosen positions in just one row of $E$. On the intersection, a different row of $E$ still has support $m-j$ generically. Every other edge uses a row outside $E$, hence has maximum $m$. The comparison shows that $S(L)$ is independent of the positions for this edge. Next compare distinct edges using the same $j$ positions in each shared row. On the intersection every row in the union generically has support $m-j$, every other row has support $m$, and the score is $m-j$. This compares all edges. If an edge is a singleton and there is another edge, they are disjoint by minimality. Comparison through that other edge therefore also removes the dependence on the singleton's positions.
+
+There is consequently a common set of $j$ indices for each $j$. Nesting the prescribed zeros makes these sets a chain. At arbitrary $z$ with $d=m-j$, a minimizing edge supplies a flat of this kind containing $z$. Its $j$ indices exhaust the zeros at $z$. Thus the local zero sets must be $Z_1,\ldots,Z_m$ up to permutation. Theorem~\ref{opt} gives the increment constraints by sorting, and realizes any permitted increments in their indicated order. For one singleton edge use its $m$ individual coordinate hyperplanes as the $B_i$. Each has initial degree one, the smallest possible.
+\end{proof}
+
+
+\subsection{Signed arcs and unequal rates}
+Suppose we are outside the single singleton exception. For any analytic arc $\gamma$ through zero let $\lambda_{vi}=\ord_0\gamma_{vi}$, allowing infinity. Write $s_v(j)$ for the sum of the $j$ smallest weights in a row. Put
+\[
+        D_j=\min_{T\text{ meets every edge}}\sum_{v\in T}s_v(j).
+\]
+\begin{cor}
+The least orders on $\gamma$ are $D_r$ for unrestricted phases and $\sum_{j\le r}D_j$ for products. One family in each class attains these values for all arcs simultaneously on the elementary support with $\lceil\log_2(p+1)\rceil$ private pairs per block. Here $p$ is the total number of scalar parameters. The enlarged support uses $\lceil\log_2(p+1)\rceil$ selector bits per block for independent local constructions, unlike the single global selector in Theorem~\ref{arcs}. Arbitrary compatible unit sets are allowed.
+\end{cor}
+\begin{proof}
+The monomial generators choose $j$ coordinates in every row of a minimal transversal. Their minimum order is $D_j$, with no sign restriction. Use Theorem~\ref{arcs}. In a product the chain of local zero sets is forced. Use the one-block comparison just proved with the natural unit sets. As $D_j$ is nondecreasing the largest $r$ signals have total order $\sum_{j\le r}D_j$.
+\end{proof}
+
+Two selector values suffice on the original supports for arcs whose nonzero coordinates have positive leading coefficients for $t>0$. Let $E_j$ be the elementary symmetric polynomial of degree $j$. Use
+\[
+  f_j(z)=\sum_{T\text{ minimal transversal}}\prod_{v\in T} E_j(z_v),
+   \qquad H_j(z)=f_j\big((z_{vi}^2)_{vi}\big).
+\]
+These have orders $D_j,2D_j$ without cancellation, and $H_j$ has zero set exactly $Z_j$. Apply \eqref{sandwich} and its one-block version. If $D_r=\infty$ the arc stays in $Z_r$.

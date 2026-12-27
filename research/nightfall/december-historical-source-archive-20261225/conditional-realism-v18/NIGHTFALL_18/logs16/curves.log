@@ -1,0 +1,14 @@
+PASS vertical branch equation
+PASS vertical branch density
+PASS vertical branch rest energy
+PASS vertical chemical potential derivative
+PASS stiff branch equation
+PASS stiff density
+PASS turning chart direct determinant
+PASS turning point stays regular
+PASS turning conserved energy derivative
+PASS turning conserved current derivative
+PASS turning clock equation
+PASS same density
+PASS distinct rest energies
+13 exact chart and degeneracy checks passed.

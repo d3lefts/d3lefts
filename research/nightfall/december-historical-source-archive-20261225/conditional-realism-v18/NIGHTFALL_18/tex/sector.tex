@@ -1,0 +1,73 @@
+\section{A Cauchy calculation for cylindrical waves}\label{sec:waves}
+Use $c=1$, $\kappa=8\pi G$ and $\Lambda=0$. Consider polarized Einstein--Rosen waves with a massless scalar $\varphi$, regular axis and a periodic coordinate $Z$ of period $\ell$. We use the reduction and quantization of \cite{Kuchar71,AP,BGV}. The areal radius is read from the area $2\pi R\ell$ of an orbit. Its conjugate time $T$ in the orbit plane is fixed up to convention and origin. Put
+\begin{align*}
+ \dd s^2&=e^{2(\nu-\psi)}(-\dd T^2+\dd R^2)+e^{2\psi}\dd Z^2+R^2e^{-2\psi}\dd\theta^2,\\
+ G_3&=G/\ell,\qquad \Phi_1=\psi/\sqrt{4\pi G_3},\qquad\Phi_2=\sqrt\ell\,\varphi .
+\end{align*}
+For these geometric readings the reduced equations are
+\begin{equation}\label{e:er}
+ \partial_T^2\Phi_i=R^{-1}\partial_R(R\partial_R\Phi_i),\quad
+ \nu_R=8\pi G_3R\,\Too,\qquad \nu_T=8\pi G_3R\,\Toi ,
+\end{equation}
+where $\Too=\tfrac12\sum_i(\Phi_{i,T}^2+\Phi_{i,R}^2)$ and $\Toi=\sum_i\Phi_{i,T}\Phi_{i,R}$. In particular $\nu(T,R)=4G_3 E_R$ with $E_R=2\pi\int_0^R r\Too\,\dd r$. Both fields source the metric.
+
+\begin{proposition}[Cauchy transport]\label{p:er}
+Let $T=\tau(R)$ be smooth as a radial graph, $|\tau'|<1$, and require $R\pm\tau(R)\to+\infty$ as $R\to\infty$. The change of graph implements \eqref{e:bridge} on smeared polynomial field data for the radial Hamiltonian below. The corresponding Weyl pullbacks depend only on endpoints.
+\end{proposition}
+\begin{proof}
+An inextendible future causal curve in the auxiliary plane has strictly increasing $T-\tau(R)$, with $R\le |T|+C$. The two limits give opposite signs at the ends because $T$ runs over the real line. The graph is Cauchy. For one field write $\phi=\Phi(\tau(R),R)$ and
+\[
+ \Pi=2\pi R(\Phi_T+\tau'\Phi_R),\qquad P=\Pi/(2\pi R).
+\]
+The data map $E_\tau$ from smooth spacelike-compact radial solutions to regular compact Cauchy data is bijective by wave well-posedness. It is symplectic by the conserved wave current, with zero flux at the regular axis and spatial infinity. Regularity at zero is inherited from smooth Cartesian data.
+
+Vary the graph by $n$. Inverting the two equations for $\phi'$ and $P$, and using the wave equation, gives
+\[
+ \delta_n\phi=n\frac{P-\tau'\phi'}{1-\tau'^2},\qquad
+ \delta_n\Pi=\partial_R\!\left[2\pi Rn\frac{\phi'-\tau'P}{1-\tau'^2}\right].
+\]
+For the second identity differentiate the pullback, including the term $n'\Phi_R$ from the flux. These are exactly the canonical equations obtained by varying
+\[
+ H_\tau[n]=\int_0^\infty 2\pi Rn
+   \frac{(P^2+\phi'^2)/2-\tau'P\phi'}{1-\tau'^2}\,\dd R .
+\]
+Sum over the two fields. Thus an independent local generator agrees with differentiating the solution presentation. Linear evolution preserves the canonical commutation relations, so the same calculation holds on smeared generators of the polynomial algebra. For Weyl symbols labelled by symplectic test data, $L_\tau(W_\tau(f))=W_{\rm sol}(E_\tau^{-1}f)$. Therefore
+\[
+ \beta_{2,1}(W_2(f))=W_1(E_1 E_2^{-1} f).
+\]
+This equality requires no operator-norm differentiation of Weyl symbols.
+\end{proof}
+
+\pp{A missed wave} If $R+\tau(R)<s_0$, take a nonnegative nonzero $f\in C_c^\infty((s_0,\infty))$. The average
+\[
+ \Phi(T,x)=\frac1{2\pi}\int_0^{2\pi} f(T-x\cdot(\cos\theta,\sin\theta))\,\dd\theta
+\]
+solves the wave equation and vanishes with its derivatives on the graph. Yet $\Phi(T,0)=f(T)$. This example belongs to the larger class of smooth finite-energy solutions. Indeed at fixed $T$ the angular average is $\pi^{-1}\int f(u)(R^2-(T-u)^2)^{-1/2}\dd u$ for sufficiently large $R$, so its time and space derivatives decay at least as $R^{-2}$. Reverse time for the other bound. Spacelikeness alone misses data in this class.
+
+\pp{Representation} For fixed radial labels and $\tau'$ compactly supported in $(0,\infty)$ the embedded surface is flat near the axis and outside a finite annulus. This is the half-parametrized embedding of Cho and Varadarajan \cite[Sec.~III]{CV}. Smooth compact support away from zero and $|\tau'|<1$ give their square-integrable Bogoliubov mixing kernel. This Hilbert--Schmidt condition permits a unitary implementation from a flat slice. Compose through that slice for two such graphs. Two implementations differ by a phase in the irreducible representation. The algebraic map above survives for more general Cauchy graphs without a unitary claim.
+
+Use normal ordering in the flat auxiliary $T$ vacuum throughout, with matrix elements on finite-particle vectors with smooth compact momentum wave functions away from zero. In these forms the differentiated mode sums between two such vectors have compact external momenta. Wick subtraction removes internal contractions. The product rule and the wave equations give $\partial_T(R{:}\Too{:})=\partial_R(R{:}\Toi{:})$, so the reconstruction of $\nu$ is compatible. This form identity does not define exponentials of a point metric.
+
+For asymptotically vanishing $\psi$ the clock at infinity instead has $\dd T/\dd t=e^{-4G_3 H_0}$ with $H_0=E_\infty$. The physical Hamiltonian with vacuum energy zero is the bounded spectral function
+\[
+ h(H_0)=\frac{1-e^{-4G_3H_0}}{4G_3},\qquad
+ h(x+y)=h(x)+h(y)-4G_3h(x)h(y).
+\]
+Its supremum $1/(4G_3)$ is approached at infinite auxiliary energy. This nonlinear composition concerns distant proper time. Graph evolution above uses $T$.
+
+\subsection{What the disk determines}
+For smooth radial coherent data in the domain of the massless disk formula \cite{HislopLongo,LM}, denote their vacuum relative entropy by $S_R$. Use the two full planar fields with radial displacements. Rotation modes split the vacuum and disk data, so only the radial factor changes. In two spatial dimensions the scaling dimension is $1/2$. On coherent profiles the vacuum-subtracted expectation of the local quadratic form
+\[
+ K_R=\hbar^{-1}\int_{r<R}\left[\pi\frac{R^2-r^2}{R}{:}\widehat{\Too}{:}
+            +\frac{\pi}{2R}\sum_i{:}\widehat\Phi_i^2{:}\right]\dd^2x
+\]
+is $S_R$. In the corresponding classical integral the unhatted fields denote the displacement. Normal ordering fixes the vacuum value at zero, including the term that survives at the boundary. Multiplying by $R$ and differentiating gives
+\[
+ \hbar\,\partial_R(RS_R)=2\pi R E_R+\pi^2R\sum_i\Phi_i(R)^2 .
+\]
+It follows that
+\[
+ \nu+\tfrac12\psi^2+2\pi G\varphi^2
+       =\frac{2G_3\hbar}{\pi R}\partial_R(RS_R).
+\]
+The vacuum comparison alone is even in the fields. Comparing with labelled coherent references instead gives the same quadratic form on differences, by simultaneous displacement. Polarization against a dense set then fixes both field and velocity data on the disk, since the quadratic form is strictly positive on nonzero interior data. This recovers the metric of the coherent profile.

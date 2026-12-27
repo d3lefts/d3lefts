@@ -1,0 +1,38 @@
+\psection{Short certificates and exact enumeration}\label{lists}
+The following lists use the site order in Section~\ref{codes}, numbering from one. For the two choices of starting label, each row meets the preceding union and contributes a minimal relation. Repeated physical columns correspond to separate sites.
+
+\begin{center}
+\begin{tabular}{@{}cll@{}}\toprule
+Step & $D_1$, starting at site $18$ & $C_{22}$, starting at site $14$\\\midrule
+1& $1,3,13,18$ & $1,3,12,14$\\
+2& $1,2,8,9$ & $1,2,9,10$\\
+3& $1,7,12,15$ & $1,13,17,21$\\
+4& $2,4,14,18$ & $2,4,6,11$\\
+5& $3,7,11,16$ & $3,15,18,20$\\
+6& $5,7,10,18$ & $7,8,12,16$\\
+7& $4,6$ & $3,6,19,22$\\
+8& $7,9,17$ & $1,5,9,14$\\\bottomrule
+\end{tabular}
+\end{center}
+XOR each row's masks to get zero. For a four-element row, nonzero distinct masks and zero total exclude every smaller relation. The two-element row consists of equal nonzero masks. No nontrivial cut avoids splitting at least one of these rows. This supplies \eqref{connect} without enumerating cuts.
+
+\subsection*{The two directions of the gate proof}
+The supplementary scripts \texttt{upper.py} and \texttt{lower.py} test the constructions and the exclusions separately. Counts below refer to the search organized by subspaces and by completing a sorted five-set.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Stage & Count\\\midrule
+Unordered triples of nonzero masks & $333\,375$\\
+Independent triples before identifying bases & $330\,708$\\
+Three-dimensional spaces / distinct signatures & $11\,811$ / $10\,969$\\
+Target signatures / signatures also in the target translate & $0$ / $0$\\
+Five-sets examined in the seven $Y_i$ & $1\,409\,632$\\
+Indexed zero-sum six-sets & $194\,432$\\
+Valid homogeneous completions with multiplicity / distinct & $12$ / $6$\\
+Completions with the required odd sum & $0$\\
+Four-point tests per upper witness & $896$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Limits of the construction}
+Fixed zero sites preserve both determination maxima because a pure marginal forces a product factor. For $n\ge35$, padding with $m=\lfloor(n-1)/17\rfloor$ thus gives $\max_{C\le\F^n}\mu(C)\ge m$ and a normalized lower limit at least $1/17$. Such padding destroys \eqref{connect}. The optimal ratio and additivity of the upper costs $3j$ and $9j$ for attaining order $b+j$ remain open here.
+

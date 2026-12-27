@@ -1,0 +1,12 @@
+triples, independent, spaces, signatures, target, translate intersection
+333375 330708 11811 10969 0 0
+index, five-sets, zero-sum six-sets, completions
+1 201376 27776 2
+2 201376 27776 2
+3 201376 27776 2
+4 201376 27776 2
+5 201376 27776 0
+6 201376 27776 2
+7 201376 27776 2
+totals, distinct, odd survivors 1409632 194432 12 6 0
+sum of half-sizes -> distinct counts [(8, 6)]

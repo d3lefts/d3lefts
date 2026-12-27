@@ -1,0 +1,60 @@
+\section{A curvature measurement after reconstruction}\label{sec:corner}
+The bracket of two advances and the curvature of spacetime are different quantities. The former vanishes in the material model even in a region containing a gravitational wave. We now give an independent measurement of the latter. The measurement presupposes the spacetime metric and calibrated durations. No field equation is needed \cite{NightCSP}.
+
+\subsection{A clock fixes the endpoint}
+For a smooth four-dimensional Lorentzian metric take a unit future timelike vector $u$ at $p$ and two tips $p_\pm=\exp_p(\pm s u)$ in a convex normal neighbourhood. Here $s$ denotes a proper-time half-duration. Transport the frame to the past tip. Label each outgoing ray by its unit spatial direction $n$ there, put $k=u+n$, and take the corner of the past and future light cones. Write $j_c$ for its area per unit initial solid angle. The curvature convention is fixed by the normal-coordinate expansion below.
+
+\begin{proposition}[Directional corner area]\label{prop:corner}
+Uniformly on the sky in a fixed frame, the expansion at $p$ is
+\[
+ j_c(s,u,n)=s^2+s^4 L(u,n)+O(s^5),\qquad
+ L(u,n)=\tfrac23 R(u,n,u,n)-\tfrac16\Ric(k,k).
+\]
+\end{proposition}
+\begin{proof}
+Use normal coordinates at $p_-$. The future tip is $y=2su$ and a ray point is $x=\lambda k$. Twice the world function is
+\[
+ g_0(x-y,x-y)-R(x,y,x,y)/3+O(s^5).
+\]
+Indeed substitute $g_{ab}(z)=g_{0,ab}-R_{acbd}z^cz^d/3+O(|z|^3)$ into the energy of the straight segment. The curvature contraction is constant along it by antisymmetry. The perturbed geodesic differs from the segment by $O(s^3)$ on the unit parameter interval, and the flat first variation is zero. Setting the expansion equal to zero gives
+\[
+ 0=-4s^2+4s\lambda-\tfrac43s^2\lambda^2 R(u,n,u,n)+O(s^5).
+\]
+After division by $s^2$ the root $\lambda/s=1$ is simple. Hence $\lambda=s+s^3 R(u,n,u,n)/3+O(s^4)$. In a parallel screen the Jacobi matrix has expansion $\lambda I-\lambda^3 R_{\perp k\perp k}/6+O(\lambda^4)$ from its initial values $0,I$ and the Jacobi equation. Its determinant is $\lambda^2-\lambda^4\Ric(k,k)/6+O(\lambda^5)$. Angular derivatives of the endpoint add null components orthogonal to the screen. Substitution gives the result. Moving the curvature to $p$ costs $O(s^5)$ and compactness of the sky gives uniformity.
+\end{proof}
+
+A fixed affine cut would retain only the Ricci term at this order. The change in affine endpoint of the clock-normalized corner makes the directional Weyl term accessible. For a material clock the conversion to proper time must use its rate, for example $u(T)=\mu$ on the pressure branch. The tips here are on a geodesic and need not lie on one pressured fluid line.
+
+\subsection{A finite positive angular design}
+Write $\langle\cdot\rangle$ for normalized spherical average. In each frame use the directions indexed from zero
+\[
+ +e_1,-e_1,+e_2,-e_2,+e_3,-e_3,\quad
+ (3e_1+4e_2)/5,\ (3e_1+4e_3)/5,\ (3e_2+4e_3)/5.
+\]
+The spatial axes in a boosted frame are boosted by the same transformation as $u$. For each selected $n_0$ average with the normalized nonnegative function $f(n)=75(n\cdot n_0+1/5)^2/28$.
+
+\begin{center}
+\begin{tabular}{@{}llr@{}}\toprule
+Time axis&Direction indices&Cumulative rank\\\midrule
+$u$&$0,1,2,3,4,5,6,7,8$&9\\
+$(5u+3e_1)/4$&$0,2,3,4,6,7,8$&16\\
+$(5u+3e_2)/4$&$0,2,4,7$&20\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Twenty coefficients in three frames]\label{thm:twenty}
+The twenty numbers $L_f=\langle f L\rangle$ determine the algebraic Riemann tensor. Both counts are minimal for universal recovery in this linear fourth-order model. The induced maximum-coordinate norm of the inverse is $217/2$ in the basis below.
+\end{theorem}
+\begin{proof}
+In bivector order $(01,02,03,23,31,12)$ retain the lexicographic upper triangle of the symmetric curvature matrix except entry $(2,5)$ in zero-based indices. By Bianchi this entry is minus the sum of $(0,3)$ and $(1,4)$. For each of the twenty basis matrices $T$ form $R_T(a,b,c,d)=(a\wedge b)^T T(c\wedge d)$ in that ordering. Each point row is given by Proposition~\ref{prop:corner} with $\Ric(k,k)=\sum_\mu g_{\mu\mu}R_T(e_\mu,k,e_\mu,k)$ in the reference tetrad.
+
+The sky function has degrees at most two and monopole $m=-R_{\rm scal}/18$ by $\langle n_i n_j\rangle=\delta_{ij}/3$. Both the first and second nonconstant harmonic components are multiplied by $5/14$ under the averaging, by the second moment and $\langle n_1^4\rangle=1/5$. Thus $L_f=(5/14)L(n_0)+(9/14)m$. The first six point values average to $m$. For the point matrix $M$ set $w=(1/6,\ldots,1/6,0,\ldots,0)^T$ with six nonzero entries. Rational elimination gives
+\[
+ \det M=-\frac{1536}{48828125},\quad
+ M_+=\left(\tfrac5{14}I+\tfrac9{14}\mathbf1 w^T\right)M,\quad
+ \max_i\sum_j|(M_+^{-1})_{ij}|=\frac{217}{2}.
+\]
+The certificate and separate fraction-based elimination are in \texttt{checks/curvature/}. The dimension is twenty. Two frames supply at most $9+9-1=17$ independent coefficients because they share their monopole.
+\end{proof}
+
+\pp{Finite resolution} For weighted means $m_f(s)$ measured within $e(s)$ of $\langle f j_c\rangle$, the estimate $(m_f(2s)-4m_f(s))/(12s^4)$ has error at most $3Cs+(e(2s)+4e(s))/(12s^4)$ when the geometric remainders are bounded by $Cs^5$. Multiply by $217/2$ for the coordinate inverse. Applying this to a proposed quantum area measurement requires a correspondence with those calibrated means at the specified accuracy. Positivity of angular weights supplies no such measurement by itself.

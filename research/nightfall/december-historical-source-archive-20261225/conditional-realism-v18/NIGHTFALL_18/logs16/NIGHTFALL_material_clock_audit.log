@@ -1,0 +1,14 @@
+PASS energy first differential: nu
+PASS energy first differential: v
+PASS energy first differential: s
+PASS closure PDE
+PASS density Euler
+PASS recovered rest density
+PASS recovered first law: nu
+PASS recovered first law: v
+PASS recovered first law: s
+PASS primitive-conserved Jacobian
+PASS dust dispersion
+PASS stiff clock positive square root
+PASS stiff clock momentum
+13 exact symbolic identities passed.

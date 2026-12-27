@@ -1,0 +1,5 @@
+'SpatialWave.strain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpatialWave.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpatialWave.arbitraryOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpatialWave.oppositeModes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpatialWave.sameDirection' depends on axioms: [propext, Classical.choice, Quot.sound]

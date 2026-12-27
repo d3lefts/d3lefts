@@ -1,0 +1,36 @@
+\section{Two realizations of the same failure sets}\label{transport}
+Two elementary constructions realize the same arrangement without the uniform power-sum estimate.
+
+\begin{prop}[Two exact realizations]\label{realize}
+Let $B=\bigcup_{i=1}^M\{\ell_i(z)=0\}$, where $\ell_i$ are vectors of real affine forms. There is a linear map in the powered variables, with coefficients affine in $z$, that is noninjective after every positive coordinatewise power precisely on $B$. There is also a finite modulation of a prime-zeta series such that $B$ means that at least one designated group of logarithmic sources is entirely removable. At designated sources, normalized monodromy tests read the individual equations.
+\end{prop}
+\begin{proof}
+Take the map $F_z(X)=(X_i\ell_i(z))_i$ with disjoint output groups. If a column vanishes, the corresponding basis vector collides with zero after every power. Otherwise $F_z$ is injective at exponent one. For the empty union take the identity. This argument also works over any real number field.
+
+Assign a different prime $q$ to each scalar equation $a_q(z)=0$. Write $P(w)=\sum_p p^{-w}$ for $\Re w>1$. Use the deformation
+\[
+ A_z(s)=\sum_p\big((p-1)^{-s}-p^{-s}\big)
+     +s\sum_{q}\frac{\mu(q)}q(a_q(z)-1)\log\zeta_{\rm R}(q(s+1)),
+       \qquad\Re s>0.
+\]
+Here $\zeta_{\rm R}$ is the Riemann zeta function, $\mu$ is the M\"obius function, and the second sum is finite. Taylor expansion of each prime term gives $sP(s+1)$ plus a function holomorphic on $\Re s>-1$, since the remainder is $O(p^{-\Re s-2})$ on compact sets. Euler-product inversion gives \cite{Froberg,asr}
+\[
+           P(w)=\sum_{n\ge1}\frac{\mu(n)}n\log\zeta_{\rm R}(nw).
+\]
+Indeed expand the logarithm on $\Re w>1$ and sum the divisor coefficients. Near $w=1/q$ the tail converges normally, by exponential decay of $\log\zeta_{\rm R}(nw)$ for large $n$. Continue the finitely many other terms locally along paths avoiding their zeros and poles. The only singular term at this positive real point is $n=q$ since $\zeta_{\rm R}$ has no positive real zero. For $0<x<1$ the alternating series gives $(1-2^{1-x})\zeta_{\rm R}(x)=\eta(x)>0$, and for $x>1$ the defining series is positive. Its pole gives $-\log(w-1/q)$ plus a holomorphic germ. With $\mu(q)=-1$ the monodromy around $s=1/q-1$ divided by $2\pi i s$ is $a_q(z)/q$. A whole group is removable exactly when the corresponding vector vanishes.
+\end{proof}
+
+For a finite list of arrangements, attach the tag equation $\sigma-i=0$ to every component of arrangement $i$, using a public parameter $\sigma$ excluded from the observations and edits. This realizes all the levels $Z_j,U_j$ with a single map and a single deformation. Substitution of the tag recovers the required sets. For the coordinate arrangements designate each row coordinate needed in the scans. If necessary, extra readouts may be placed outside the tested groups. Every designated source test is affine. Hence the same lower bounds and the same coordinate upper bounds hold in that dictionary. This statement assumes exact equality access to normalized monodromy. It assigns no numerical continuation or measurement cost.
+
+\subsection{Nonlinear analytic transfer and equality of signal orders}\label{analytic_bridge}
+The monodromy calculation also holds for arbitrary polynomial coefficients with distinct prime labels.
+
+\begin{cor}[A logarithmic readout of the same predicates]\label{monodromy_transfer}
+For the lifted chains in Theorem~\ref{bridge_main}, compute generating tuples $F_r$ of $I(Z_r)$ and finite defining tuples for $U_r$. There exists a single finite modulation of the shifted prime-zeta deformation in which the designated source groups for $Z_r,U_r$ are removable exactly on those sets. Moreover, if $a_0\in Z_1$, the supremum of the absolute normalized monodromy readouts for the $Z_r$ group is comparable near $a_0$ to the optimal visibility $v_r$ of Theorem~\ref{bridge_main}. In particular the two signals have identical orders on every real analytic arc through $a_0$.
+\end{cor}
+\begin{proof}
+Assign distinct primes to the finitely many scalar tuple entries $a_q(z)$. Use the same finite modulation in Proposition~\ref{realize}; for fixed $z$ its local expansion at each designated prime pole is unchanged, and normalized monodromy is exactly $a_q(z)/q$. A group is removable precisely when every coefficient in it vanishes. For the groups attached to $I(Z_r)$, the maximum modulus of these finitely many readouts is comparable globally to $\|F_r(z)\|_\infty$, with constants depending on the chosen prime labels. The local sandwich of Theorem~\ref{arcs} makes the latter comparable to $v_r(z)$ near every point in $Z_1$. The equivalence of orders, including zero germs, is immediate.
+\end{proof}
+
+The transfer preserves vanishing orders. Source queries are now polynomial, so the separation in Proposition~\ref{certificate} applies.
+\par This is an optional analytic realization. Exact monodromy tests are an abstract observation oracle, not a numerical procedure or a gate-complexity comparison. No cost estimate for analytic continuation is implied.

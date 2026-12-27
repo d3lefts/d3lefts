@@ -1,0 +1,5 @@
+PASS 968 rational graph slopes and two failure controls
+exact: 2 constitutive Jacobians, first law differential, and homogeneous H equation pass
+exact: homogeneous canonical kinetic-energy identity passes
+PASS 5 exact Moyal identities
+PASS 280 Koszul homotopy polynomial basis identities

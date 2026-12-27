@@ -1,0 +1,60 @@
+\subsection{The material law is a curve}\label{sec:curve}
+The perfect-fluid formula describes a stress tensor. It leaves a constitutive question. Must each clock assign just one rest energy to a given proper density? The answer is local near rest. Away from rest there is a more general description.
+
+Set $c=1$ and use the inverse energy of Section~\ref{sec:parent}. Write
+\[
+ a=P/s>0,\qquad b=\sqrt{Y}/s,\qquad f(a,b)=F/s.
+\]
+At rest use the smooth even extension in signed $b$. The speed in the current direction is $v=f_b=2\sqrt Y F_Y$ for $b\ge0$, and $f_a=F_P$. Use $\Gamma=(1-v^2)^{-1/2}$.
+
+\begin{theorem}[Local constitutive curves]\label{thm:curve}
+On $P>0$, $F_P,F_Y>0$, the clock equation in Proposition~\ref{prop:parent} is locally equivalent to a regular parametrized curve
+\[
+ (\nu(t),\mu(t),\rho(t)),\qquad \nu,\mu>0,\quad \rho'=\mu\nu',\quad
+ (\nu',\mu')\ne(0,0).
+\]
+Precisely, the curve and speed provide the chart
+\begin{equation}\label{eq:curve}
+ a=\nu\Gamma,\qquad b=\nu\mu\Gamma^2 v,\qquad f=\rho+bv .
+\end{equation}
+Its sole local invertibility condition is
+\begin{equation}\label{eq:det}
+ \det\frac{\partial(a,b)}{\partial(t,v)}
+  =\nu\mu\Gamma^5\left(\nu'-\nu\frac{\mu'}{\mu}v^2\right)\ne0.
+\end{equation}
+The curve germ is determined up to reparametrization. At rest it is a graph over proper density $\nu$, with $\dd\rho/\dd\nu=\mu$ and pressure $P_{\rm f}=\nu\mu-\rho$.
+\end{theorem}
+\begin{proof}
+The clock equation gives $1-v^2=2P F_P F_Y>0$ and $a f_a v=b(1-v^2)$. Define
+\[
+ \nu=a/\Gamma,\qquad\mu=\Gamma f_a,\qquad \rho=f-bv .
+\]
+These imply \eqref{eq:curve}, also at $b=0$. Homogeneity gives $-F_s=a f_a+bv-f=\nu\mu-\rho$. Direct differentiation now gives the isentropic first law
+\begin{equation}\label{eq:firstlaw}
+ \dd\rho=f_a\,\dd a-b\,\dd v
+     =\mu\left(\Gamma^{-1}\dd a-a\Gamma v\,\dd v\right)=\mu\,\dd\nu .
+\end{equation}
+
+Taking an exterior derivative gives $\dd\mu\wedge\dd\nu=0$. The rank of $(\nu,\mu)$ is at most one. If both differentials vanished, \eqref{eq:curve} would make $\dd a,\dd b$ multiples of $\dd v$, impossible on their own coordinate patch. The rank is therefore exactly one. By the constant rank theorem there is a local curve parameter $t$, and \eqref{eq:firstlaw} makes $\rho$ a function of it as well. Since $(a,b)$ are recovered from $(t,v)$ the chain rule forces invertibility. Differentiation yields \eqref{eq:det}. At rest this forces $\nu'\ne0$.
+
+Conversely, differentiating \eqref{eq:curve} with $\rho'=\mu\nu'$ gives $\dd f=(\mu/\Gamma)\dd a+v\,\dd b$. Hence $F_P=\mu/\Gamma$ and $F_Y=1/(2s\nu\mu\Gamma^2)$ give the clock equation. At rest reflection in $v$ gives even $f$ in $b$ by local uniqueness. Smooth even functions are smooth in $b^2$ up to zero. Finally $F_P>0$ supplies $H$ by inversion. The definitions recover the original curve from $f$.
+\end{proof}
+
+When $t=\nu$ the Jacobian factor is $1-c_s^2 v^2$ with $c_s^2=\nu\,\dd\log\mu/\dd\nu$. It stays positive at every subluminal speed if $0\le c_s^2\le1$. For stiff matter $\rho=\nu^2/2$, elimination gives $f=(a^2+b^2/a^2)/2$ for $0\le b<a^2$. Equivalently $P^2=s(\sqrt{e^2-y}-e)$ on this branch.
+
+\begin{example}[A smooth clock where the density turns]
+Take $\nu=1+t^2$, $\mu=2+t$ and $\rho=\rho_0+2t^2+2t^3/3$ near zero, with $\rho_0>0$. The determinant at $(t,v)=(0,3/5)$ is $-1125/1024$. Thus the clock is smooth there. The two parameters $t$ and $-t$ give the same density and rest energies differing by $4t^3/3$. There is no single local function $\rho(\nu)$ across this turn. This is a moving patch. It makes no claim of continuation to rest or of causal sound propagation.
+\end{example}
+
+\pp{Recovering an action} On a graph patch one may check the dictionary by the isentropic velocity-potential action \cite{Brown93,BrownMarolf}. For a future timelike vector density $J^a$ use
+\[
+ S_{\rm ref}=\int\left[-\sqrt{-h}\,\rho(\nu)+J^a(\partial_aT+W_A\partial_a Z^A)\right]\dd^4x,
+ \qquad \nu=\sqrt{-h_{ab}J^aJ^b}/\sqrt{-h}.
+\]
+Here $-h$ under a square root denotes $-\det h_{ab}$. Varying the current gives $\dd T+W_A\dd Z^A=-\mu u^\flat$ with $J^a=\sqrt{-h}\nu u^a$. The other variations give $\partial_aJ^a=0$, $u(Z^A)=u(W_A)=0$, so $u(T)=\mu$. The reading rate per unit proper time is the chemical potential. With $u=\Gamma(u_0+v)$ in vector notation,
+\[
+ P=J^0=s\nu\Gamma,\qquad P_A=PW_A,\qquad k_i=-P\mu\Gamma v_i.
+\]
+Insert $J^i=P(Lv^i-S^i)$ in the action. Its spatial term is $(Lv^i-S^i)k_i$, so the Hamiltonian density is $L(s\rho-v^ik_i)+S^ik_i=LF+S^ik_i$. This recovers the parent of Section~\ref{sec:parent} after the geometry has been reconstructed.
+
+\pp{A singular potential coordinate} On a graph take $n=\nu/(2\mu)$, $V=\rho-\nu\mu/2$. Then $n'=(1-c_s^2)/(2\mu)$ and $V'=\mu^2 n'$. With $\mu=\exp(2-4/(1+\nu))$, $c_s^2=4\nu/(1+\nu)^2$ reaches one only at $\nu=1$. If $V=\mathcal V(n)$ for a twice continuously differentiable function, then $\mathcal V'(n)=\mu^2$ by continuation and $\mathcal V''(n)n'=(\mu^2)'$. At $\nu=1$ this says $0=2$. A smooth material chart can therefore survive loss of this potential coordinate.

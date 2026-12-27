@@ -1,0 +1,18 @@
+EXACT d=1 a=3/8 V=I=1/2 quantum_gain=3/16 normalized_ratio=1
+EXACT d=2 a=3/8 V=I=1/2 quantum_gain=9/160 normalized_ratio=4/5
+EXACT d=3 a=3/8 V=I=1/2 quantum_gain=27/1792 normalized_ratio=4/7
+EXACT d=4 a=3/8 V=I=1/2 quantum_gain=81/20992 normalized_ratio=16/41
+EXACT d=5 a=3/8 V=I=1/2 quantum_gain=243/249856 normalized_ratio=16/61
+EXACT d=6 a=3/8 V=I=1/2 quantum_gain=729/2990080 normalized_ratio=64/365
+EXACT d=7 a=3/8 V=I=1/2 quantum_gain=2187/35848192 normalized_ratio=64/547
+EXACT d=8 a=3/8 V=I=1/2 quantum_gain=6561/430047232 normalized_ratio=256/3281
+PASS: exact root-of-unity filter and formulas d=1..8
+MATRIX d=1 gain=0.1875 predicted=0.1875
+MATRIX d=2 gain=0.05625 predicted=0.05625
+MATRIX d=3 gain=0.0150669642857 predicted=0.0150669642857
+MATRIX d=4 gain=0.00385861280488 predicted=0.00385861280488
+MATRIX d=5 gain=0.000972560194672 predicted=0.000972560194672
+MATRIX d=6 gain=0.000243806185788 predicted=0.000243806185788
+PASS: direct matrices, noncommuting pure qubits, local Gram d<=6
+PASS: 600 independently sampled Hermitian tensor inequality models; min ratio=1.00000001588
+ALL CHECKS PASS

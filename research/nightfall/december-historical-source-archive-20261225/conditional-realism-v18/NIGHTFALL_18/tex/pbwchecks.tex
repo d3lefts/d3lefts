@@ -1,0 +1,17 @@
+\clearpage
+\subsection{Controls for the continuum argument}
+\input{tex/vacuumtest}
+\pp{Three calculations to reproduce}
+Run \texttt{bash replay.sh --core} from the extracted source directory. Each new calculation uses integers, fractions or exact symbolic arithmetic.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Program in \texttt{checks/} & Independent comparison and failure control\\\midrule
+\texttt{diagonals.py} & Differentiate products of finite exponential sums directly and by set partitions. Across 30 cases through order six the two expansions agree. Omitting split partitions changes 25 cases.\\[3pt]
+\texttt{pbw.py} & Order words from either end for the Lie algebra of the integrated linear and quadratic scalar densities. Check symmetrization against 190 direct Weyl products. The commutator of the two cubic cylindrical powers has a nonzero third-order term.\\[3pt]
+\texttt{positive.py} & Compute the iterated actions on linear smearings using matrices with non-diagonal blocks. Reversing the sign in the recursion fails. An oscillator check reproduces the vacuum projections above and detects the truncation error at the top level.\\
+\bottomrule\end{tabularx}
+\end{center}
+
+The partition tests use finite quadrature to check the chain rule. A finite set of sites does not have the dense distinct-point strata of Lemma~\ref{lem:diagonal}. Likewise a finite set of modes cannot prove the high-frequency contradiction. The tests isolate algebraic steps where errors would change the result.

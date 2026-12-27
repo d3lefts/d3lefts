@@ -1,0 +1,3 @@
+flats 801 off-diagonal 794 undetected 0
+flats 7 off-diagonal 5 undetected 0
+cubic grid [[-2, -3, -6], [1, 0, -1], [6, 3, 2]]

@@ -1,0 +1,91 @@
+\section{Visibility and relative timing}\label{sec:tests}
+A test for the ability to create entanglement asks a different question from locality of a generator. The first calculation below uses just a single channel. The next two use Markov generators. In all three, a limit on intrinsic added noise must be distinguished from radiation, entanglement with unobserved modes, vacuum fluctuations and environmental decoherence. Multiplicative evolution of a complete record does not prevent any of these effects on a subsystem.
+
+\subsection{Two conditional coherences}
+Consider two two-level systems and a channel preserving all four joint energy populations for every input. Assume that, up to local phases, the coherence factors of the first system conditioned on the second are $a,\bar a$, and those of the second conditioned on the first are $b,\bar b$. This assumes equal magnitudes within each conditional pair. Write $a=v_1e^{i\theta_1/2}$, $b=v_2e^{i\theta_2/2}$ for $0\le v_i\le1$. Conservation and nonclassical phase tests are studied in \cite{FMV,FV,LPP}. The equal-visibility, equal-phase boundary and protocol appear in \cite{FV}.
+
+\begin{theorem}[Visibility region]\label{th:vis}
+A channel with the specified data that creates no entanglement from separable inputs exists exactly when, for $x_1+iy_1=a$ and $x_2+iy_2=b$,
+\begin{equation}\label{e:vis}
+ |y_1|+|y_2|\le\sqrt{(1-x_1^2)(1-x_2^2)}.
+\end{equation}
+Every allowed point is reached by shared randomness and one classical bit. For a common phase $\theta_1=\theta_2=\theta$ the condition becomes
+\[
+ (1-v_1)(1-v_2)\ge v_1v_2\sin^2(\theta/2).
+\]
+\end{theorem}
+\begin{proof}
+Testing on a basis state $i$ gives $\sum_j|\langle k|K_j|i\rangle|^2=0$ for $k\ne i$. Thus every Kraus matrix is diagonal. The channel multiplies matrix entries by a positive matrix $M$ with unit diagonal. On a product of equal superpositions it produces $M/4$, so both $M$ and its partial transpose must be positive \cite{HHH}. In the order $00,01,10,11$ the measured upper entries are $M_{12}=b,M_{13}=a,M_{24}=\bar a,M_{34}=\bar b$. Average with a simultaneous bit flip, preserving these entries and making $M_{14}=x,M_{23}=y$ real.
+
+In the symmetric and antisymmetric combinations of complementary bit strings, the blocks have diagonals $1\pm x,1\pm y$ with off-diagonals $a+b,b-a$ up to complex conjugation. Partial transpose interchanges $x,y$ and conjugates $b$. Put
+\[
+ P=\max(|a+b|,|a+\bar b|),\qquad Q=\max(|a-b|,|a-\bar b|).
+\]
+The two determinant tests require $(1+x)(1+y)\ge P^2$ and $(1-x)(1-y)\ge Q^2$. The arithmetic mean bound gives $P+Q\le2$. Conversely $x=y=(P-Q)/2$ works under that bound. The distances from $(x_1,|y_1|+|y_2|)$ to $(\pm x_2,0)$ are $P,Q$ in some order. The ellipse condition is \eqref{e:vis}, including the segment at $|x_2|=1$.
+
+To realize the data let $t=\sqrt{1-x_1^2}$ and $\cos g=x_2$. On system one measure with the two diagonal Kraus matrices $2^{-1/2}\operatorname{diag}(\sqrt{1\pm t},\sqrt{1\mp t})$. Send the outcome to system two and apply the phase $\pm g$. The first coherence becomes $|x_1|$, corrected to $x_1$ by a local sign. The second is multiplied by $x_2\pm it\sin g$ depending on the first level. Reversing the phase and switching the measuring party gives all four vertices of the diamond \eqref{e:vis} at fixed real parts. Mix them with shared randomness. A collapsed diamond requires just the real multipliers. For common phase, $P=v_1+v_2$ and $Q^2=(v_1-v_2)^2+4v_1v_2\sin^2(\theta/2)$. Square $Q\le2-P$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.61\linewidth]{figures/region.pdf}
+\caption{Allowed pairs of visibilities at a common phase. For $\theta=\pi/3$ and $v_1=0.8$, the largest compatible $v_2$ is $0.5$. The boundary uses no Markov assumption.}
+\end{figure}
+
+\pp{A Markov diffusion comparison} Let the generator $\cG$ and its conjugate by partial transpose $\cG^\Gamma$ both generate completely positive unital semigroups. Assume the common domain contains the moments below, with $\cG(p_i)=F_i=-\partial_i V$ for two masses and a position potential. Let $W_i$ be the expectation of $\D(p_i,p_i)$ in a product state. Transpose the second system in position space. It reverses $p_2$ and preserves the force functions. In the transposed state the two diagonal defects remain $W_i$, by transposing the symmetrized force products. The antisymmetric difference of the mixed defects is
+\[
+ [p_2,F_1]+[p_1,F_2]=2i\hbar\partial_1\partial_2 V .
+\]
+Hence $W_1W_2\ge\hbar^2|\langle\partial_1\partial_2V\rangle|^2$ by Cauchy--Schwarz. In the Newtonian tidal approximation the absolute eigenvalues of the mixed Hessian have ratios $2,1,1$ in units $Gm_1m_2/r^3$. Applying the arithmetic mean bound to $W_1/(2m_1)+W_2/(2m_2)$ and summing gives at least $4\hbar G\sqrt{m_1m_2}/r^3$ in added kinetic diffusion power in that approximation. This concerns the diffusion term. See \cite{KTM,Angeli,FFMC} for related bounds.
+
+\subsection{Which timing covariances can be realized?}
+Consider a finite collection of stationary clocks, each with at least two distinct levels, and a Gaussian Markov dephasing law with real covariance rate $V$. Up to local energies use the Newtonian coupling \cite{CGB,KA}
+\[
+ \dot\rho=\frac{i}{\hbar^2}\sum_{i<j}\beta_{ij}[H_iH_j,\rho]
+     -\frac1{2\hbar^2}\sum_{ij}V_{ij}[H_i,[H_j,\rho]],
+ \qquad \beta_{ij}=\frac{\hbar G}{c^4r_{ij}}>0.
+\]
+Here $H_i$ is the local energy. Call a covariance admissible if the channel preserves positivity under partial transpose for every cut at all times. This is a necessary test for local classical communication. We use no converse interpretation for many parties. Put $(A_S)_{ij}=\beta_{ij}(1_S(i)-1_S(j))$, with zero diagonal.
+
+\begin{lemma}[Cut test]\label{lem:cut}
+Admissibility is equivalent to $V+iA_S\ge0$ for every $S$, including the empty set.
+\end{lemma}
+\begin{proof}
+Index basis states by energy lists $z$. In a cut, conjugation by partial transpose exchanges $z_j,z'_j$ outside $S$ in the multiplier $\exp(tQ(z,z'))$. For a positive multiplier this gives a positive Schur map, and necessity follows already by using the product of uniform superpositions. A Hermitian array $Q$ has entrywise positive semidefinite exponentials for all $t\ge0$ precisely when it is positive on zero-sum vectors. Differentiate at zero for necessity. For sufficiency subtract a reference row and column and add back the common corner. The resulting positive array has positive entrywise exponential by the Schur product theorem. Restoring the removed terms amounts to diagonal congruence.
+
+On zero-sum vectors only cross terms in $z,z'$ survive. With $D_{ii}=2\,1_S(i)-1$, the noise gives $DVD/\hbar^2$ and the interaction gives $iA_S/\hbar^2$ up to sign. Varying one level at a time makes the vector $\sum_z c_z z$ arbitrary with $\sum_z c_z=0$. Conjugate by $D$ and use $DA_SD=-A_S$ and complex conjugation to obtain the test.
+\end{proof}
+
+Let $L$ have independent rows spanning the differences of readings. Set $e=\mathbf1/\sqrt N$, $C=LVL^{\sf T}$ and, for each cut,
+\[
+ K_S=C+iLA_SL^{\sf T},\qquad a_S=LA_S e .
+\]
+Only $C$ is observed if all clocks share an unobserved common time.
+
+\begin{theorem}[Finite covariance and the three-clock boundary]\label{th:finiteq}
+The closure of attainable $C$ is given by $K_S\ge0$ for every cut. Within that set, finite realization is equivalent to the existence of one real column $r$ such that
+\begin{equation}\label{e:range}
+ r+i a_S\in\ran K_S\qquad\text{for every }S.
+\end{equation}
+For three clocks take $L$ with rows $(1,-1,0)$ and $(0,1,-1)$. Let $B\ge0$ be the range of $\beta_{12},\beta_{13},\beta_{23}$. At time $t>0$ the infimum of the product of the standard deviations of these two differences is $Bt$. It is attained by a finite admissible covariance exactly when all three couplings are distinct.
+\end{theorem}
+\begin{proof}
+Use the invertible row transformation $(L\,;\, e^{\sf T})$ on both sides of the cut test. The blocks are $K_S$, $r+ia_S$ and a real bottom entry $u$, where $r=LVe$ and $u=e^{\sf T}Ve$. A zero direction in the top block must annihilate the cross column. On its range, completing the square gives the remaining condition
+\[
+ u\ge (r+ia_S)^* K_S^+(r+ia_S)
+\]
+with the inverse on the range and zero on the kernel. A single $u$ can exceed the maximum for finitely many cuts. This proves \eqref{e:range}. Replacing $C$ by $C+\epsilon I$ always admits a finite lift with $r=0$. Necessity for the closure follows by compression and continuity.
+
+For singleton cuts $j=1,2,3$ the upper off-diagonal entries of $LA_jL^{\sf T}$ are
+\[
+ (d_1,d_2,d_3)=(\beta_{12}-\beta_{13},\ \beta_{23}-\beta_{12},\ \beta_{13}-\beta_{23}).
+\]
+Complements conjugate the conditions. Hence the closed region is $C\ge0$, $\det C\ge B^2$, with $B=\max_j|d_j|$. The product is $t\sqrt{C_{11}C_{22}}$. For $B>0$ equality requires $C=\operatorname{diag}(p,B^2/p)$ with $p>0$. Only cuts with $|d_j|=B$ are singular. Denote $a_{\{j\}}$ by $a_j$. The range is spanned by $(p,-id_j)^{\sf T}$, so each singular singleton requires
+\[
+ r=\big(-p(a_j)_2/d_j,\ d_j(a_j)_1/p\big)^{\sf T}.
+\]
+For three distinct couplings one singleton fixes $r$ and all other tests follow. With precisely two equal couplings there are two singular singletons with opposite $d_j$. Their requirements force $a_j+a_k=0$. Yet $\sum a_i=0$ and the remaining vector is nonzero. Indeed the remaining clock connects to the others with equal positive coupling $\beta$, so its vector is $\sqrt3\beta L e_i$ for coordinate vector $e_i$.
+
+If $B=0$, all $K_S=C$ and the three $a_i=\sqrt3\beta L e_i$ span the difference plane. Their imaginary parts in \eqref{e:range} force $C$ positive definite. Thus zero is an infimum only. In every unattained case a bounded sequence of full covariances approaching the infimum would have a convergent subsequence yielding attainment. The required full noise is unbounded.
+\end{proof}
+
+For two clocks the difference space is one-dimensional and $LA_SL^{\sf T}=0$. The nonzero $a_S$ again forbids zero relative variance at finite cost. The bound on observable differences and the existence of a finite common-mode variance are separate questions.

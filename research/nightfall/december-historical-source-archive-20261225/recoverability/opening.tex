@@ -1,0 +1,55 @@
+\begin{abstract}
+We study recovery through the sets where an observation loses information, the orders at which the surviving signal vanishes, and the cost of certifying the resulting thresholds. An evaluation-code lift makes capped coordinate-edit neighborhoods of real algebraic sets algebraic and preserves their number-field traces. We compute their vanishing ideals and construct a single quantum phase encoder attaining the least admissible signal orders simultaneously. For irreducible hypersurfaces we give an exact deepest-deficit formula and an intermediate-deficit multiplicity bound, sharp when sufficiently many disjoint interpolation sets exist. Separately, we realize every monotone $m$-stage visibility profile on fewer than $8m$ qubits, resolve optimal decoder loss by singular direction, and distinguish adaptive certification costs for arrangements with identical signal exponents. Arithmetic specializations are conditional on a uniform power-sum estimate; the geometric, quantum and certification results do not use that estimate.
+\end{abstract}
+\maketitle
+\section{Introduction}\label{foundation}
+An observation $O$ determines a target $T$ exactly when $T$ is constant on the fibers of $O$. This elementary criterion suggests three questions: which inputs become indistinguishable, how much information survives near a locus of indistinguishability, and how many observations are needed to certify the surviving information? The answers need not coincide. We study them for coordinate edits, logical qubits and exact equality queries.
+
+The common mechanism is erasure: a surviving set of coordinates determines the input if its restriction is injective. For polynomial evaluation this is the classical Reed--Solomon minimum-distance argument \cite{rs,MS77}; for the paired quantum construction it ensures that discarded coordinates match a unique mixture index; for affine certification it supports a row-score separation. The first mechanism allows us to turn a generally nonclosed edit neighborhood into an algebraic one without changing the field of its witnesses. The second produces arbitrary monotone recovery profiles. The third counts the observations required to distinguish alternatives.
+
+\subsection{Main results}
+The principal contribution is the joint realization and optimality theorem (Theorems~\ref{arcs} and \ref{bridge_main}): a single finite flat rational phase encoding realizes prescribed nested real algebraic zero- and unit-visibility loci at successive retention budgets, and attains the lower vanishing orders dictated by the real vanishing ideals simultaneously along every analytic arc through the common failure locus. The evaluation lift supplies a class of such loci with exact field traces and computable ideals.
+\begin{enumerate}
+\item Theorem~\ref{mds} gives an optimal-length evaluation lift for edit neighborhoods, and \eqref{ideals} computes their exact vanishing ideals. Theorems~\ref{deepest} and \ref{intermediate} identify intrinsic rate inflation in the lifted edit metric. For a parabola with four evaluation sites the three least signal orders are $\alpha,2\alpha,6\alpha$; for the hyperbola with three sites they are $\alpha,3\alpha$.
+\item Proposition~\ref{decoder} and Corollary~\ref{channel} identify the optimum decoder from the cross operator. Theorem~\ref{all} realizes every monotone finite visibility curve on a common support of fewer than $8m$ sites. Theorems~\ref{allpairs} and \ref{triple} describe coupled visibility regions for synchronized blocks and distinguish them from product phases.
+\item Theorem~\ref{arcs} constructs phase families with prescribed nested zero and unit sets and simultaneously optimal local vanishing orders. Theorem~\ref{bridge_main} transfers the exact edit chains to these encoders. The local exponent depends on the real vanishing ideal, not on a chosen defining equation.
+\item Theorems~\ref{thm:cd}, \ref{thm:main} and \ref{ferrersprice} distinguish the cost of locating, enclosing and witnessing a threshold. Corollary~\ref{distinct} exhibits distinct costs for identical signal exponents.
+\end{enumerate}
+The arithmetic construction in Section~\ref{arithmetic} provides a further source of real algebraic inputs only under the stated power-sum hypothesis. Section~\ref{transport} gives an optional analytic realization; its exact normalized monodromy observations are an oracle, not a numerical recovery algorithm. No arithmetic or analytic input is needed for the preceding results.
+
+\subsection{Dependencies and scope}
+The evaluation code is a classical tool, not a novelty claim. The transfer through the exact real ideals, their restricted powers, the optimal quantum phase realization and the comparison with adaptive certification are the focus here. The proof of the quantum optimum uses the trace norm and fidelity identities (see \cite{Watrous,Schumacher}); the certification obstruction uses arrangement topology and local cohomology \cite{bl,stacks,agz,pw}. Related NIGHTFALL constructions are acknowledged in the respective sections; the paper supplies the arguments used here.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.31\linewidth}X@{}}
+\toprule
+Result & Inputs and status\\\midrule
+Edit lift; ideal and arc bounds & Linear interpolation and real algebraic geometry; unconditional.\\
+Decoder; profiles; coupled phases & Finite-dimensional quantum mechanics and explicit binary supports; unconditional.\\
+Algebraic phase realization and transfer & Ideals and support calculations; unconditional.\\
+Adaptive certification & Exact scalar query model and local cohomology; unconditional.\\
+Torsion-coset classification; parameter extraction & Finite coset computation unconditional; high-power conclusions require (PS); explicit cutoff additionally requires quantitative (PS).\\
+Analytic transfer & Local complex analysis; exact equality cost statements assume oracle access.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Relation to prior work}
+Quantum secret sharing specifies authorized and forbidden subsets \cite{cleve,gottesman,matsumoto}; our readable physical label already exposes logical populations, so zero coherence visibility is not secrecy. Ramp schemes and approximate reconstructability \cite{matsumoto,ouyang} motivate graded access, whereas Theorem~\ref{all} prescribes the entire best-region coherence profile on one fixed binary support, not the recovery guarantees of every subset. Programmable access structures with a helper \cite{chitambar} concern remote selection of authorized families; our parameter-dependent rational phase construction does not implement that protocol. The local-determination robustness theorem of Yu et al.\ \cite{yu} controls reconstruction error from perturbed marginals of a fixed target, whereas our orders measure the surviving signal as the encoder varies. The trace-norm decoder identity and polar-controlled construction in Proposition~\ref{decoder} also occur in Kanno and Soda \cite[Section 5.1]{kanno}; we use this identity as machinery, with a self-contained derivation, rather than claim priority for it. General approximate correction and environment-assisted coherence recovery provide further context \cite{beny,miatto}.
+
+Arc orders of ideals and differential descriptions of symbolic powers have classical antecedents \cite{teissier,des}; the new use here is the simultaneous physical attainment of the real-ideal orders and their transfer through the explicit edit cylinders. Products of defining forms for arrangements \cite{bps} are related to the ideal calculations, and Boolean zero-answer decision-tree complexity \cite{zerodepth} precedes the charge convention used here. Our certification comparison concerns exact affine equality queries, accepting paths and the specified algebraic arrangements, rather than general Boolean query complexity. Multivariate quantum signal processing \cite{qsp} addresses polynomial circuit transformations, not the joint prescription of retained-budget recovery loci. The site bounds here are not gate or query complexity bounds. To our knowledge, these results do not supply the joint realization and ideal-optimality conclusion of Theorems~\ref{arcs} and \ref{bridge_main}.
+
+The synchronized binary lists build on \cite{branch,geomcoh}; the conditional arithmetic classification develops \cite{efsc}, and the optional logarithmic readout follows \cite{asr}. The present paper gives the arguments used in its own observation models.
+
+\subsection{Notation}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}X@{}}
+\toprule Symbol & Meaning\\\midrule
+$k,\;\mathbb R$ & Number field, and the real field; in quantum budget subscripts $k$ is instead an integer.\\
+$p,P,m,r$ & Base dimension, lift length, edit cap (or number of private bits), deficit.\\
+$\Phi,L_J,Z_r,U_r$ & Evaluation embedding, interpolation map, zero and unit loci.\\
+$I(A),J_r,\alpha,e_r$ & Real vanishing ideal, restricted ideal, base and lifted orders.\\
+$K,Q,b,\nu_k$ & Determination and recovery orders, baseline, visibility at retained budget $k$.\\
+$N,D,M$ & Mixture size and deletion parameter in Section~\ref{universal}; arithmetic cutoff, field degree and monomial count in Section~\ref{arithmetic}.\\
+$C_u,A_u,W_u$ & Certification costs for the specified tolerance and observation model.\\\bottomrule
+\end{tabularx}
+\end{center}

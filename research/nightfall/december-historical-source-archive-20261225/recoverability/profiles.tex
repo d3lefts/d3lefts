@@ -1,0 +1,232 @@
+\section{Synchronized blocks and coupled recovery profiles}\label{codes}
+The synchronized column lists follow \cite{branch,geomcoh}. Identify the elements of $\F^7$ and its dual with masks, least significant bit first. The pairing is the binary dot product. Write $x=(a,b',c',d,e,q,t)$ and $h=64$, so $h(x)=t$. The two multisets of physical columns are
+\begin{align*}
+ D_1:\quad &4,10,24,34,34,34,50,67,77,80,86,91,92,104,109,124,127,\ \mathbf{64},\\
+ C_{22}:\quad &127,126,120,109,104,94,92,91,87,86,77,71,67,\\
+ &64,64,64,36,34,34,26,24,4 .
+\end{align*}
+On a synchronized message $(x_1,\ldots,x_m,t)$ each $x_j$ has six private bits. A column in block $j$ acts on $(x_j,t)$. For $D_m$ repeat the first seventeen columns of $D_1$ in every block and append a single physical copy of $t$. For $E_m$ take the full $C_{22}$ list in each block. In particular $E_1=C_{22}$. The message dimension is $6m+1$ in both families.
+
+\subsection*{Local data}
+The two lists have the same seven minimum shifts crossing $h$. For each such shift $g_i$ the columns on its support span $v_i^\perp$, with $v_i$ as follows.
+\begin{equation}
+\begin{array}{c|rrrrrrr}
+ i&1&2&3&4&5&6&7\\\hline
+ g_i&65&68&72&81&93&98&126\\
+ v_i&1&3&32&60&27&46&43
+\end{array}\label{pairs}
+\end{equation}
+For the finite checks see Section~\ref{verify}.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Quantity & $D_1$ & $C_{22}$\\\midrule
+Dimension / minimum nonzero weight & $7/5$ & $7/5$\\
+Dual generator ranks through weights three and four & $5,11$ & $9,15$\\
+$\eta(0)$ & 3 & 3\\
+Least $k$ with $\ran\{g\in H:\eta(g)\le k\}=H$ & 7 & 8\\
+Minimum cross weight including label sites & 6 & 9\\
+Rank of each minimum support & 6 & 6\\\bottomrule
+\end{tabular}
+\end{center}
+
+The Boolean polynomial below has constant second difference on all seven pairs.
+\begin{gather}
+ f(x)=b'q(d+t)+b'(a+d)(a+e)+c'q(a+e)+at+qt,\label{f}\\
+ f(x)+f(x+g_i)+f(x+v_i)+f(x+g_i+v_i)=1
+      \quad\text{in }\F.\label{diff}
+\end{gather}
+In \eqref{f}--\eqref{diff} all operations are binary. Later $[f]$ denotes the value $0$ or $1$ lifted to an integer. That distinction is essential when the phase angle varies continuously.
+
+\psection{The cost of sharing a label}\label{couplings}
+Set $b=5m+1$ on $D_m$ and $b=9m$ on $E_m$. Every minimum cross shift chooses one $g_{i_j}$ from \eqref{pairs} in each block, with the common bit equal to one. Thus $d_h=b$. At a minimum support the kernel of the retained columns is exactly the span of the $m$ private vectors $e_jv_{i_j}$, where $e_j$ inserts a six-bit vector in block $j$. Indeed $h$ is read there, and the remaining kernel equations separate.
+
+A region containing a cross shift uses at least the local minimum in each private block. If it uses exactly this minimum in a block, $e_jv_{i_j}$ remains in the kernel. Hence a spanning region needs an extra site per block. Conversely one column detecting each $v_{i_j}$ suffices. We obtain
+\begin{equation}
+ d_h=b,\qquad a_h=b+m. \label{bounds}
+\end{equation}
+For $D_m$ the local count excludes the shared site, which costs one globally.
+
+The dual checks through weight four generate the global dual. Satisfying each local set gives a local message, and the label is common by construction on $D_m$. On $E_m$ add weight-two equalities between designated label copies. This characterizes code membership. Any global character splits into local characters by assigning its coefficient of $t$ to one block. The cost at shift zero is at most $3m$. For a private shift in a local spanning set, the cost of realizing every character is at most
+\[
+      7+3(m-1)\le5m+1\quad(D_m,\ m\ge2),\qquad
+      8+3(m-1)\le9m\quad(E_m,\ m\ge1).
+\]
+Thus \eqref{ready} holds at $b$ in the indicated ranges. By Theorem~\ref{disc} and Proposition~\ref{generic}, $b\le K=L\le Q\le b+m$.
+\psection{The full recovery curve for product phases}\label{products}
+\begin{thm}[Product phases]\label{curve}
+Suppose $\zeta(x_1,\dots,x_m,t)=\prod_j\zeta_j(x_j,t)$. Let $q_j$ be the best local visibility on a minimum cross support for $\zeta_j$, including its label. Relabel the blocks so $0\le q_1\le\cdots\le q_m\le1$. Then
+\begin{equation}
+ \vis_k=0\quad(k<b),\qquad
+ \vis_{b+s}=\prod_{j=s+1}^{m}q_j\quad(0\le s\le m).
+ \label{suffix}
+\end{equation}
+Every ordered list of factors in the stated range occurs.
+\end{thm}
+\begin{proof}
+For fixed $t$ the half state is a product over blocks, with one additional factor $\ket t$ on $D_m$. A nonzero cross term requires every label copy to be retained. Partial trace of the outer product then factors, and the trace norm multiplies. On $D_m$ adjoining a separate label matrix $\op01$ to a local factor does not change its norm.
+
+With $s$ extra sites at most $s$ blocks can exceed their minimum. Each such block has visibility at most one, and the others contribute at most their $q_j$. The largest possible product results from upgrading the $s$ smallest factors. On each chosen block add one column to a minimum cross support to get full rank. Proposition~\ref{generic} gives unit visibility there. All other blocks use a maximizing minimum support.
+
+For attainability take $\zeta_j=\exp(i\theta_j[f])$ with $0\le\theta_j\le\pi$. On a minimum local support $I_{g_i}$ the only cross shift it contains is $g_i$. Thus the partial trace pairs $x\in H$ with $x+g_i$. The retained substring identifies $x$ up to $v_i$, so the matrix entries group $x$ with $x+v_i$. Distinct pairs occupy distinct rows and distinct columns. Put $d(x)=[f(x)]-[f(x+g_i)]$. Each pair contributes to the trace norm
+\[
+        \frac1{64}\big|e^{i\theta_j d(x)}+e^{i\theta_j d(x+v_i)}\big|.
+\]
+By \eqref{diff} the two integers have opposite parity, so one is zero and the other is $\pm1$. Summing the $32$ contributions gives $q_j=\cos(\theta_j/2)$ on every minimum support.
+\end{proof}
+\psection{Log-concavity for products}\label{nonproduct}
+For product phases the sequence $w_s=\vis_{b+s}$ is nondecreasing and log-concave, so
+\[
+                 w_s^2\ge w_{s-1}w_{s+1}\qquad(1\le s<m).
+\]
+Indeed $w_{s-1}=q_sw_s$ and $w_s=q_{s+1}w_{s+1}$. Conversely every nondecreasing sequence in $[0,1]$ ending at one with these inequalities occurs. Set $q_s=w_{s-1}/w_s$ when $w_s>0$, and zero otherwise. The resulting factors are ordered and \eqref{suffix} applies.
+
+\subsection{Constant signals and coupled recovery profiles}\label{plateau}
+\begin{thm}[Constant visibility]\label{constant}
+On $D_m$ for $m\ge2$ and $E_m$ for $m\ge1$, every $a\in(0,1)$ admits a flat phase with
+\[
+      \nu_k=\begin{cases}
+            0&k<b,\\
+            a& b\le k<b+m,\\
+            1& k\ge b+m.
+            \end{cases}
+\]
+Consequently $K=b$, $Q=b+m$, and $\qe=b+m$ whenever $a<1-2\epsilon$. The same visibility formula holds on $D_1$, where internal determination at six is unavailable.
+\end{thm}
+\begin{proof}
+Take the real phase $\prod_j(-1)^{f(x_j,t)}$. Call its two normalized halves $U,T$. Theorem~\ref{curve} gives zero visibility on every set of size below $b+m$. Thus each individual matrix $\tr_{\bar S}\op UT$ vanishes there. Choose a minimum cross shift $g$, let $V=X^{c(g)}U$ and use the encoding
+\[
+                 u_0=U,\qquad u_1=aV+i\sqrt{1-a^2}\,T .
+\]
+The two real vectors $V,T$ have equal absolute amplitudes on the same half. The factor $i$ removes the mixed term in every squared modulus. Hence this is still a flat phase. Also $V$ is orthogonal to $T$, since their inner product is the expectation of a supported shift between $U$ and $T$ on $I_g$.
+
+For $|S|<b+m$, the reduced cross operator is $a\tr_{\bar S}\op UV$. The latter partial trace before scaling has norm at most one, with equality on $I_g$ by the shift exchanging $U$ and $V$. No smaller set contains a cross word. At $b+m$ a spanning cross region works by Proposition~\ref{generic}. These three observations give the formula. The order statements use \eqref{ready} at $b$.
+\end{proof}
+\psection{Sharp envelopes and one changed amplitude}\label{envelope}
+\begin{cor}[Two observed orders]\label{envelopes}
+For $0\le s<t<m$ fix $x=\nu_{b+t}\in[0,1]$. Then the maximal earlier visibility $\nu_{b+s}$ is
+\[
+  \begin{array}{ll}
+      x^{(m-s)/(m-t)} &\text{for products of single-block phases},\\
+      x &\text{for unrestricted phases}.
+  \end{array}
+\]
+Every value from zero to the first maximum occurs for products. In particular, for two blocks the unrestricted upper envelope is $\Gamma(x)=x$.
+\end{cor}
+\begin{proof}
+Use log-concavity between indices $s$ and $m$, where the last value is one. For equality take all $q_j=x^{1/(m-t)}$. To decrease the first value, replace the first $t$ factors by the same number between zero and $x^{1/(m-t)}$. The later value stays fixed. Without the product restriction, monotonicity gives the upper bound and Theorem~\ref{constant} attains it for $0<x<1$; at zero use the all-hidden phase, and at one use the translated all-visible phase from its proof.
+\end{proof}
+\psection{Mixed-norm coupling and all pairs of orders}\label{sec:allpairs}
+A block with three extra sites can exceed the half-sign estimate that holds with two extra sites. To bound every allocation of the retained sites, we separate the blocks according to which of these two estimates applies.
+
+Fix a local block, and use its real normalized half states $U,V,T$ from Theorem~\ref{constant} with shift $81$. Write $p=T/V$ entrywise on their common label-one support. The sign $p$ is balanced under the uniform private-word law. Let $\Pi_\pm$ project onto its two sign classes. A local cross region includes the label copies and at least the minimum number of non-label sites (five for the $D$ list and six for the $E$ list). Write $e$ for the number of excess non-label sites. In $D_m$ the one shared label is counted only once globally.
+
+\begin{lem}[Exact local half-sign bound]\label{halfsign}
+For either local list and either sign,
+\[
+ \big\|\tr_{\bar S}|U\rangle\langle\Pi_\pm V|\big\|_1
+ \le\begin{cases}
+  1/2,&0\le e\le2,\\
+  1/\sqrt2,&e\ge3.
+ \end{cases}
+\]
+The upper bound $1/2$ is attained at the chosen minimum shift support extended by one spanning column, and the larger bound is attained already at $e=3$ for the positive sign on both lists. On every minimum cross region $\tr_{\bar S}|U\rangle\langle T|=0$.
+\end{lem}
+\begin{proof}
+The difference of two cross words is a nonzero private word, of weight at least five by the local data. If both cross supports fit in a region with $e\le2$, their symmetric difference has size at most $2e\le4$, a contradiction. So a region at this budget admits at most one cross shift. It pairs each label-one word with at most one label-zero word. The sign-restricted vector contains 32 of the 64 private words, each paired outer product having trace norm $1/64$. The triangle inequality gives $1/2$. At the specified spanning extension those contributions have distinct rows and distinct columns, giving equality. For arbitrary regions partial trace is contractive in trace norm, by duality with $Y\mapsto Y\otimes I$ in operator norm. The original rank-one operator has norm $\|U\|\|\Pi_\pm V\|=1/\sqrt2$. The zero claim follows from Theorem~\ref{curve} at the real hidden local phase.
+
+For attainment of the larger bound it suffices to use the positive sign. With the column order displayed in Section~\ref{codes}, including the final label column of $D_1$, use zero-based site indices and the integer mask $198343$ on $D_1$ and $1637265$ on $C_{22}$. These have respectively eight and nine non-label sites, and all the label copies. The integer matrices $M=64\tr_{\bar S}|U\rangle\langle\Pi_+V|$ satisfy $(MM^*)^2=2MM^*$ and $\tr(MM^*)=64$, so have 32 nonzero singular values equal to $\sqrt2$. Here is a short check. Enumerate $0\le x<64\le y<128$ with positive selector sign on $y$ and equal discarded substrings. Index rows and columns by the retained substrings. In each mask there are $64$ pairs in $64$ distinct rows and $32$ columns, twice in each column. The counts of positive and negative entries are $(40,24)$ and $(56,8)$ respectively. Thus $M^*M=2I_{32}$ on the occupied columns, independently of the signs. The two asserted identities follow by multiplication. For the negative sign the global upper bound suffices below. No assertion of attainment at the same mask for both signs is required.
+\end{proof}
+
+\begin{prop}[Mixed conditional norm for arbitrary budgets]\label{tablered}
+Couple $r$ local blocks by a unimodular table $Z(p_1,\dots,p_r)$, retaining all label copies. The label-zero state has amplitudes $\bigotimes U_j$ and the label-one state has amplitudes $(\bigotimes V_j)Z$. Write $J=\{j:e_j\ge1\}$, $L=\{j:1\le e_j\le2\}$ and $H=\{j:e_j\ge3\}$, so $J=L\sqcup H$. If the region has a cross word, put $g_J=\mathbb E_{p_{J^c}}Z$. Then the coupled factor of the reduced cross operator has norm at most
+\begin{equation}\label{mixednorm}
+    \mathbb E_{p_L}\left(\mathbb E_{p_H}|g_J(p_L,p_H)|^2\right)^{1/2}.
+\end{equation}
+In particular, for $H=\varnothing$ the estimator is $\mathbb E|g_J|$. It is attained when the upgraded blocks extend the chosen minimum support by one spanning column and the others use that minimum support. More generally the displayed mixed norm is attained for that choice on $L$ and $J^c$, with the high-budget blocks $H$ read in their entirety. This last equality does not claim attainment for every prescribed high-budget size.
+\end{prop}
+\begin{proof}
+Expand the table in sign characters. The factors $p_jV_j=T_j$ vanish after reduction at minimum regions whenever a term includes such a sign. Thus the reduced cross operator is unchanged on replacing $Z$ by $g_J$, even if some other regions are large. The reduction factors over the private blocks with the single shared label understood as in Theorem~\ref{curve}.
+
+Split the remaining table into its sign patterns $\sigma$ on $L$. Each contribution has the low-budget tensor factors $\tr|U_j\rangle\langle\Pi_{\sigma_j} V_j|$, of norm at most $1/2$, and the minimum-budget factors of norm at most one. The remaining factor on $H$ is the reduced outer product between $\bigotimes_{j\in H}U_j$ and $(\bigotimes_{j\in H}V_j)g_J(\sigma,p_H)$. The latter vector has norm $(\mathbb E_{p_H}|g_J(\sigma,p_H)|^2)^{1/2}$ by the balanced independent signs. Contractivity bounds its cross norm by that value. The triangle inequality over $\sigma$ gives \eqref{mixednorm}. For the attaining choices above, distinct low-budget sign patterns occupy disjoint rows and columns because the chosen spanning extensions pair each label-one word with one distinct label-zero word along shift 81. The full high-budget factor is an unreduced outer product, the minimum factors have norm one, and trace norms add over the resulting disjoint matrix blocks. This proves attainment.
+\end{proof}
+
+\begin{lem}[An asymmetric table with prescribed mean]\label{constantrow}
+For every $0\le y\le x\le1$ there is a unimodular table $Z(P,Q)$ on two independent uniform signs such that
+\[
+ |\mathbb EZ|=y,\qquad |\mathbb E_Q Z(P,Q)|=a\le x\quad(P=\pm1),\qquad
+ \max\{a,\mathbb E_Q|\mathbb E_P Z(P,Q)|\}=x .
+\]
+In particular the first conditional average has constant modulus, even when it is not the maximizing one.
+\end{lem}
+\begin{proof}
+For $a\in[y,x]$ with $a>0$, take $Z(P,Q)=\exp(i\alpha P+i\beta PQ)$, with $\cos\beta=a$, $\cos\alpha=y/a$, and angles in $[0,\pi/2]$. The row mean is $a e^{i\alpha P}$. Its mean is $y$ and the average column modulus is
+\[
+ c(a)=\max\{y,\sqrt{(1-y^2/a^2)(1-a^2)}\}.
+\]
+Indeed the column means are $\cos(\alpha\pm\beta)$ and the average of their moduli is the maximum of the two products of cosines and sines. If $x>0$ and $c(x)\le x$, set $a=x$. If $c(x)>x$ and $y>0$, then $c(y)=y\le x$. Continuity gives an $a\in[y,x]$ with $c(a)=x$. Equivalently, $a^2$ is the smaller root of $z^2-(1+y^2-x^2)z+y^2=0$, bracketed by $y^2$ and $x^2$. If $y=0$ and $c(x)>x$, take $a=0$, $\beta=\pi/2$, $\sin\alpha=x$. The row means vanish and the column moduli are both $x$. At $x=y=0$ use $Z=PQ$. These choices cover all endpoints.
+\end{proof}
+
+\begin{thm}[All pairs of visibility orders]\label{allpairs}
+On $D_m$ and $E_m$ for every $m\ge2$ and all integers $0\le s<t<m$, the attainable pairs $(\nu_{b+s},\nu_{b+t})$ are exactly
+\[
+                          0\le y\le x\le1 .
+\]
+The construction has the stronger complete profile
+\begin{equation}\label{profilepair}
+\nu_{b+k}=\begin{cases}
+ 0&0\le k<s,\\
+ y&k=s,\\
+ a&s<k<t,\\
+ x&k=t,\\
+ 1&k\ge t+1,
+\end{cases}
+\end{equation}
+where $a$ is supplied by Lemma~\ref{constantrow}. If $t=s+1$ the middle interval is empty. Pairs involving $t=m$ simply have $x=1$ and any earlier value $y\in[0,1]$ occurs by the constant-visibility theorem and its endpoint phases.
+\end{thm}
+\begin{proof}
+Monotonicity gives necessity. For the construction put $d=t-s$. Use $s$ hidden singletons with local phase $T_j$, one coupled block supplying sign $P$, a group of $d$ coupled blocks supplying the product sign $Q$, and $m-t-1$ fully visible singletons with phase $V_j$. Use the asymmetric table of Lemma~\ref{constantrow}. All these phases remain flat. Their label-zero states are the $U_j$.
+
+Every cross region needs the baseline cost $b$. It also needs at least one extra site in each hidden singleton to have a nonzero cross operator. For a budget $b+s+k$ with $0\le k\le d$, at most $k$ extras remain for the coupled groups. Say the singleton is complete if it has an extra site, and the large group is complete if every member has an extra site. A sign term involving an incomplete group disappears by the minimum-block cancellation, regardless of how many sites have been given to other blocks. Before $k=d+1$, both groups cannot be complete.
+
+If neither is complete, the conditional table reduces to its mean of modulus $y$. If only the singleton is complete, it reduces to the row mean, whose modulus is the constant $a$. The mixed bound \eqref{mixednorm} gives $a$ even if that block is given arbitrarily many extra sites: the $L^1$ and $L^2$ norms of a constant-modulus function coincide. If only the large group is complete, necessarily $k=d$ and exactly one extra site has been placed in every one of its $d$ blocks. The table reduction gives at most $c=\mathbb E_Q|\mathbb E_PZ|$. The independent factors have norm at most one. All bounds are attained in their respective cases by using the chosen minimum shift everywhere and upgrading the indicated blocks by one spanning column each, including the hidden blocks. For an intermediate unused budget the observation definition permits fewer than the allowed number of sites. Thus at $k=0$ the maximum is $y$, for $0<k<d$ it is $a\ge y$, and for $k=d$ it is $\max(a,c)=x$. After one further extra site both groups span, so the visibility is one. All other orders follow by monotonicity. This proves \eqref{profilepair}.
+\end{proof}
+
+\begin{cor}[Largest fidelity advantage at matched later visibility]
+Let $p=(m-s)/(m-t)>1$. The largest difference between the optimal earlier fidelities attainable with unrestricted and product phases, at a common later visibility, is
+\[
+ \frac{p-1}{2p}\,p^{-1/(p-1)}.
+\]
+For $s=0$ and $t=m-1$ this tends to $1/2$ as $m$ grows.
+\end{cor}
+\begin{proof}
+By Theorem~\ref{allpairs} and Corollary~\ref{envelopes} the difference is $(x-x^p)/2$. It vanishes at both endpoints and its derivative changes sign from positive to negative at $x=p^{-1/(p-1)}$. Substitution gives the formula. In the stated limit $p=m$ and $\log m/(m-1)\to0$.
+\end{proof}
+\psection{All coupled curves on two blocks}\label{triangle}
+\begin{cor}[Two-block region]\label{fulltwo}
+On $D_2$ and $E_2$, the unrestricted triples $(\nu_b,\nu_{b+1},\nu_{b+2})$ are precisely $(y,x,1)$ with $0\le y\le x\le1$. Products give exactly the part $y\le x^2$.
+\end{cor}
+\begin{proof}
+Use Theorem~\ref{allpairs} with $s=0,t=1,m=2$ and Corollary~\ref{envelopes} for the product restriction.
+\end{proof}
+
+\psection{Three orders and the cost of factorization}
+For $m=3$, Proposition~\ref{tablered} gives for any sign table
+\[
+ \nu_{b+k}=\max_{|J|=k}\mathbb E\left|\mathbb E_{p_{J^c}}Z\right|,
+ \qquad 0\le k\le2,
+\]
+because no coupled block can receive three extra sites at these orders. Theorem~\ref{allpairs} determines each two-coordinate projection. Conditional Jensen allows the maximizing set to have exactly $k$ indices. To examine simultaneous realizability, first impose a split into one independent block and a coupled pair.
+
+\begin{cor}[Exact split-versus-coupled three-block region]\label{splitthree}
+On $D_3,E_3$, consider phases factored into a single-block phase and an arbitrary coupled two-block phase of the flat type used here. Their triples $(w_0,w_1,w_2)=(\nu_b,\nu_{b+1},\nu_{b+2})$ are exactly
+\[
+        0\le w_0\le w_1\le w_2\le1,\qquad w_0\le w_1w_2.
+\]
+\end{cor}
+\begin{proof}
+Write $(a,d,1)$ for the coupled pair's three visibility values, with $0\le a\le d\le1$, and $(c,1)$ for the singleton values. The retained-label factorization multiplies norms. The maximum over distributing the extra sites gives
+\[
+       w_0=ac,\qquad w_1=\max(a,dc),\qquad w_2=\max(d,c).
+\]
+These formulas hold for arbitrary flat phases within the two independent groups, by Theorem~\ref{curve}'s factorization and the universal spanning budgets. In particular $w_1w_2\ge ac$. Conversely write $(y,u,v)=(w_0,w_1,w_2)$ satisfying $y\le uv$. If $v=0$, hide all three blocks. If $v>0$ and $u\le v^2$, choose $c=v$, $d=u/v$, $a=y/v$. Then $a\le u\le d\le v$ and the desired triple follows. If $u>v^2$, choose $a=u$, $d=v$, $c=y/u\le v$. Then $dc\le v^2<u$ and again the triple follows. The two-block region (Corollary~\ref{fulltwo}) and the singleton phase realization give these ingredients, including zero and unit endpoints. 
+\end{proof}

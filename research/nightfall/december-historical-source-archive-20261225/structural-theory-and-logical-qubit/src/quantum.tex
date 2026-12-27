@@ -1,0 +1,506 @@
+\clearpage\normalsize\tightmath
+\partstart{III}{Local determination and quantum recovery}{Local determination and recovery}
+\section{Two questions about one memory}\label{quantum}
+Let $c:V=\F^r\hookrightarrow\F^n$ be linear, $C=c(V)$, and $|\zeta(x)|=1$. Choose a nonzero coordinate functional $h$ of $c$. Measuring its physical site reads the bit $t=h(x)$. Write
+\[
+ \ket{u_t}=2^{-(r-1)/2}\!\!\sum_{h(x)=t}\zeta(x)\ket{c(x)},\quad
+ W\ket t=\ket{u_t},\qquad \ket{\psi_\zeta}=W\ket{+}.
+\]
+The states $u_0,u_1$ have disjoint supports. Their relative phase carries information that the label alone cannot reveal.
+
+\lead{Determination}
+$K=K(\zeta)$ is the least $k$ for which the marginals of $\psi_\zeta$ on all sets of at most $k$ sites determine its density matrix among \emph{all} density matrices. The data are exact. This is the state determination length of Shi et al.~\cite{Shi}.
+
+\lead{Recovery}
+$Q=Q_h(\zeta)$ is the least size of a \emph{single} set $S$ for which some quantum channel $\mathcal D$ satisfies
+\[
+ \mathcal D\big(\tr_{\bar S}W\rho W^\dagger\big)=\rho
+ \quad\text{for every qubit state }\rho.
+\]
+The decoder knows the encoding. We optimize the retained set, with no requirement on other sets of the same size. Only the decoding task promises a state in the logical span.
+
+\begin{thm}[Attainable pairs]\label{main}
+For the codes of Section~\ref{codes} with label $h=t$, the following table gives the complete sets of pairs $(K,Q)$. Here $T(b,m)=\{(b+j,b+\ell):0\le j\le\ell\le m,\ j,\ell\in\mathbb Z\}$.
+\end{thm}
+\begin{center}
+\begin{tabular}{@{}lcll@{}}\toprule
+Code & Sites & All phases & Stabilizer phases\\\midrule
+$D_1$ & $18$ & $\{6,7\}^2$ & $\{(6,6),(7,6)\}$\\
+$D_m,\ m\ge2$ & $17m+1$ & $T(5m+1,m)$ & $\{(5m+1,5m+1)\}$\\
+$E_m,\ m\ge1$ & $22m$ & $T(9m,m)$ & $\{(9m,9m)\}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+
+\lead{Signal and approximation}
+Write $\nu_k$ for twice the best worst-input entanglement fidelity minus one at order $k$ (Section~\ref{visibility}). For $0<\epsilon<1/2$ put
+\[
+    \qe=\min\{k\ge1:\nu_k\ge1-2\epsilon\}.
+\]
+On $D_m$ for $m\ge2$ and $E_m$ for $m\ge1$, $K$ is the first positive signal, and $Q$ the first unit signal. These thresholds alone do not specify the curve. Products have log-concave visibility. A single coupled phase can sustain $\nu_k=3/5$ throughout $b\le k<b+m$. For $\epsilon=1/8$, the best fidelity there is $4/5$, below the required $7/8$. Thus $\qe-K=m$ with no decay of the initial signal. Theorem~\ref{fixed} gives every attainable $(K,\qe,Q,\nu_K)$.
+
+The costs count sites. Estimating the marginals, learning the encoder and synthesizing a decoder are separate tasks. In the opening comparison the phase varies with a hidden parameter. Here the channel may be optimized for the actual encoder.
+\psection{What changes when the blocks share a bit?}
+We call a phase a stabilizer phase if $\psi_\zeta$ is a stabilizer state. Define
+\[
+ K^*(C)=\max_{\zeta}K(\zeta),\qquad
+ K^*_{\Cl}(C)=\max_{\zeta\ \mathrm{stabilizer}}K(\zeta),\qquad
+ \mu(C)=K^*(C)-K^*_{\Cl}(C).
+\]
+The \emph{magic gap} $\mu$ counts extra sites required for determination. The gap $Q-K$ compares two tasks for a \emph{fixed} phase. They can be large for different reasons.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{orders.pdf}\par
+\small\raggedright\textbf{Figure 4.} Each mark represents an attainable pair. Squares indicate the pairs attained by stabilizer states. The horizontal coordinate is $K$ and the vertical coordinate is $Q$. The panels use different numerical origins.
+\end{center}
+
+\noindent The isolated block has $\mu(D_1)=0$. Its stabilizer phases already attain the maximum determination length. Sharing a single physical bit changes this to $\mu(D_m)=m$ for $m\ge2$. For example, on $35$ sites the same support admits $(K,Q)=(11,13)$ and $(13,13)$. In the first case a decoder needs two more sites than the order that certifies the target. In the second case all marginals of order twelve are insensitive to the logical coherence.
+
+\subsection*{Relation to earlier work}
+Wu et al.~\cite{Wu} determine stabilizer states from marginals on generator supports. The low-weight subgroup argument of Van den Nest et al.~\cite{VdN} supplies the complementary obstruction for graph states. Our stabilizer comparison ranges over all stabilizer phases on a prescribed computational support. In particular, a stabilizer phase need not factor across blocks.
+
+The $22$-site construction, its two gate costs, the quotient reduction and the $E_m$ determination interval already appear in \cite{branch}. The shorter support and joint spectrum are developed in \cite{see}. The trace norm calculation has antecedents in coherence recovery \cite{Miatto} and a six-mode channel \cite[Prop.~S19]{PC}. The new questions here concern the full set of attainable thresholds, uniform stability and their dependence on parameters. The constant signal and error estimates build on \cite{review}. The sharp dependence on signal strength and the full two-block region are developed in Sections~\ref{anchorsect} and~\ref{triangle}.
+\psection{How much of the qubit survives?}\label{visibility}
+For a set $S$ of retained sites put
+\begin{equation}
+ M_S=\tr_{\bar S}\op{u_0}{u_1},\qquad
+ \vis(S)=\|M_S\|_1,\qquad
+ \vis_k=\max_{|S|\le k}\vis(S).
+ \label{vis}
+\end{equation}
+We call $\vis_k$ the visibility at order $k$. With the unsquared fidelity convention, $\vis(S)$ is the fidelity between the two states on $\bar S$ obtained from $u_0,u_1$ \cite[Lemma 3.21 and Theorem 3.22]{Watrous}. Indeed it is the maximum of $|\bra{u_1}(U_S\otimes I)\ket{u_0}|$ over unitaries on $S$, by trace norm duality. Thus $0\le\vis(S)\le1$ and enlarging $S$ cannot decrease visibility.
+
+\begin{prop}[Optimal decoding]\label{decoder}
+For $k\ge1$, the best entanglement fidelity for a maximally mixed logical input, optimized over $|S|\le k$ and all decoders on $S$, is
+\[
+                  F_k=\frac{1+\vis_k}{2}.
+\]
+The same value holds when the input is chosen adversarially after the decoder is fixed. In particular $Q=\min\{k:\vis_k=1\}$.
+\end{prop}
+\begin{proof}
+We use the overlap with the input purification as entanglement fidelity \cite{Schumacher}. On the maximally entangled input $\ket{\Phi}=(\ket{00}+\ket{11})/\sqrt2$, the overlap after decoding has two diagonal contributions, each at most $1/4$. Its remaining part is
+\[
+          \tfrac12\operatorname{Re}\bra0\mathcal D(M_S)\ket1
+          \ \le\ \tfrac12\|M_S\|_1.
+\]
+The adjoint of a channel is unital and completely positive, hence contracts the operator norm. The maximally mixed input is a legal adversarial choice, so this also bounds the worst-input optimum.
+
+Fix a physical site $a$ carrying $h$. If $a\notin S$, tracing it out kills $M_S$. For $k\ge1$ we may therefore choose a maximizing $S$ containing $a$, even when $\vis_k=0$. Write $\ket{u_t}=\ket t_a\ket{w_t}$. Then $M_S=\op01_a\otimes B$, where $B=\tr_{\bar S}\op{w_0}{w_1}$. Choose a unitary $U$ on $S\setminus\{a\}$ with $\tr(UB)=\|B\|_1$. Apply $U$ conditional on label zero, then keep only $a$. The resulting channel preserves the diagonal and multiplies the off-diagonal entries by $\vis_k$. Equivalently it sends $\rho$ to
+\[
+                  F_k\rho+(1-F_k)Z\rho Z .
+\]
+For an input with marginal $\rho$ its entanglement fidelity is $F_k+(1-F_k)|\tr(\rho Z)|^2$. Its minimum is $F_k$ and the maximally mixed input attains it. At unit visibility the decoder is exact. Conversely an exact decoder has unit entanglement fidelity.
+\end{proof}
+
+\lead{Interpretation}
+The complementary-channel criterion for erasure correction \cite{KL,BO} has a simple form here. On any retained set containing the label, the complementary cross term is zero. Perfect recovery then requires equality of the complementary diagonal states. A nonzero $M_S$ alone certifies only that some coherence survives. This permits different recovery orders at a fixed $K$.
+
+\lead{Relation to secret sharing}
+A threshold scheme permits reconstruction from \emph{every} set of a given size while hiding the secret from smaller sets \cite{CGLo}. Here $Q$ minimizes over individual sets and one site already reveals the logical populations. Gheorghiu, Looi and Griffiths \cite[Theorems 3--4]{GLG} characterize the information present on subsets of additive graph codes using partial traces. Gheorghiu \cite{ramp} also classifies intermediate subsets for quantum ramp schemes. We vary the phases beyond the stabilizer class and quantify the coherence that survives.
+
+\psection{Recovery in channel distance}\label{diamond}
+Write $\mathcal N_S(\rho)=\tr_{\bar S}W\rho W^\dagger$. The adversary may hold a reference of arbitrary size. For a difference of channels we use one half of its diamond norm, the maximum trace distance between their outputs on an input with such a reference.
+
+\begin{cor}[Common optimum]\label{channel}
+For $k\ge1$ we have
+\begin{align*}
+ \max_{|S|\le k,\mathcal D}\min_{\rho} F_e(\rho,\mathcal D\mathcal N_S)
+   &=\max_{|S|\le k,\mathcal D}F_e(I/2,\mathcal D\mathcal N_S)=\frac{1+\nu_k}{2},\\
+ \min_{|S|\le k,\mathcal D}\tfrac12\|\mathcal D\mathcal N_S-\mathrm{id}\|_\diamond
+   &=\frac{1-\nu_k}{2}.
+\end{align*}
+One region and one decoder attain all three optima.
+\end{cor}
+\begin{proof}
+The first line is Proposition~\ref{decoder}. Send half of the Bell state through any candidate channel, keep the reference and test the projector onto the original Bell state. Its acceptance probabilities differ from those for the identity by at least $1-F_k$. For the decoder just constructed the channel differs from the identity by $(1-F_k)(Z(\cdot)Z-\mathrm{id})$. The half diamond distance between two channels is at most one. This proves both bounds with the same decoder.
+\end{proof}
+
+\lead{Which data have been used?}
+For any single set $S$ containing the label, the same proof gives the optimum with $\nu(S)$ in place of $\nu_k$. A region missing the label loses every off-diagonal term, and its populations may also be indistinguishable. The equality above optimizes over sets. It does not give the same formula for each label-free set.
+
+\lead{A first comparison}
+Let $\gamma=1-2\epsilon$. Then $\qe$ is the first $k$ such that $\nu_k\ge\gamma$, including equality. When a task permits any known logical input, populations alone give only a fidelity of $1/2$ in the worst case. When the task instead certifies a specified state, even a small nonzero signal can remove the last compatible alternative. We next make explicit the condition that confines those alternatives to the encoding.
+
+\lead{Established ingredients}
+Trace norm duality and the equality between a cross norm and complementary fidelity are standard \cite{Watrous}. Panwar and Chaturvedi \cite[Prop.~S19]{PC} optimize Bell fidelity by the same polar alignment for a photon channel, with cross operator $C/3$ in their normalization. Miatto et al.~\cite{Miatto} study coherence recovered by measurement. Here a physical label gives one explicit decoder for every retained set containing it, and hence an exact optimization over locality.
+\psection{When does visible coherence determine the state?}\label{internal}
+Write $a_j\in V^*$ for the columns of $c$, so $c(x)_j=a_j(x)$. For $g\in V$ put $I_g=\supp c(g)$ and $U_S=\ran\{a_j:j\in S\}$. A Pauli $X^{c(g)}Z^d$ acts on $\ket{c(x)}$ by shifting $x$ to $x+g$ with sign $(-1)^{\lambda(x)}$, where $\lambda=\sum_jd_ja_j$. Its minimum support cost for prescribed $g,\lambda$ and the cost of seeing all characters are
+\[
+ s(g,\lambda)=\min\{|S|:I_g\subseteq S,\ \lambda\in U_S\},\qquad
+ \eta(g)=\max_{\lambda\in V^*}s(g,\lambda).
+\]
+Every site is counted once. The Pauli expectations through weight $k$ are equivalent to the full record of $k$-site and smaller marginals. A shift outside $C$ has zero expectation on the code span. Raw products $XZ$ may be multiplied by a known phase to make them Hermitian.
+
+Let $H=\ker h$, and let $h_D$ be the least weight bound for a generating set of $C^\perp$, with $h_D=0$ for the zero space. Define
+\begin{equation}
+ k\ge\max\{h_D,\eta(0)\},\qquad
+ H=\ran\{g\in H:\eta(g)\le k\}. \label{ready}
+\end{equation}
+We will say the halves are internally determined at $k$ when \eqref{ready} holds. Put $L=\min\{k:\vis_k>0\}$ and write
+\[
+ R(z)=W\,\frac12\begin{pmatrix}1&z\\\bar z&1\end{pmatrix}W^\dagger,\qquad |z|\le1 .
+\]
+
+\begin{thm}[Disc or point]\label{disc}
+Assume \eqref{ready}. The states compatible with the marginals of $R(1)$ are exactly the disc $\{R(z):|z|\le1\}$ for $k<L$ and the singleton $\{R(1)\}$ for $k\ge L$. If \eqref{ready} holds at $L$, then $K=L\le Q$.
+\end{thm}
+\begin{proof}
+The target has expectation one on a generating set of short dual $Z$ checks. Positivity confines any competitor to their common positive eigenspace, the span of the code basis. For each $g$ with $\eta(g)\le k$, the record contains the full Walsh transform of the entries $\rho_{x,x+g}$. Inversion fixes them at their target values. In particular, $g=0$ fixes each diagonal entry at $2^{-r}$.
+
+Write $\rho_{xy}=r_xr_y^\dagger$ with row vectors $r_x$. On every recovered edge the normalized rows $2^{r/2}\overline{\zeta(x)}r_x$ and $2^{r/2}\overline{\zeta(y)}r_y$ have inner product one, so they agree. By \eqref{ready} the vectors are therefore constant on each half. With the diagonal fixed, only the inner product of two normalized vectors remains free. This gives the necessary form $R(z)$.
+
+For any $S$ containing the label, $M_S$ maps the label-one space to the orthogonal label-zero space. The corresponding block of the marginal of $R(z)$ is $zM_S/2$. Thus a single nonzero $M_S$ fixes $z$. If all vanish, every $R(z)$ works. In particular $R(0)$ and $R(1)$ agree below $L$ even before \eqref{ready} holds, which gives the lower bound on $K$.
+\end{proof}
+\lead{Distinguishability within the disc}
+The same block decomposition gives an exact identity for any $k$ and $|z|,|z'|\le1$,
+\[
+ \max_{|S|\le k}\tfrac12\|\tr_{\bar S}(R(z)-R(z'))\|_1
+       = \tfrac12|z-z'|\vis_k .
+\]
+The two off-diagonal blocks have the same singular values. Without the label both vanish. A small positive visibility amplifies marginal errors in the inverse map. In the full state space the minimax trace-distance error for a compatible disc is $1/2$. Its endpoints $R(1)$ and $R(-1)$ are orthogonal and its centre is at distance $|z|/2$ from $R(z)$.
+
+
+\input{sectors}
+\psection{Two thresholds read from the columns}\label{thresholds}
+Call $g$ with $h(g)=1$ a cross shift. Define the half sum
+\begin{equation}
+ A(g,\lambda)=|H|^{-1}\sum_{x\in H}(-1)^{\lambda(x)}
+                 \zeta(x)\overline{\zeta(x+g)}.
+ \qquad L=\min_{h(g)=1,\ A(g,\lambda)\ne0}s(g,\lambda).
+ \label{half}
+\end{equation}
+Indeed $A(g,\lambda)$ is $\bra{u_1}X^{c(g)}Z^d\ket{u_0}$. The Pauli operators on $S$ span its matrix algebra, so $M_S\ne0$ exactly when some such matrix element is nonzero there. This proves the formula for $L$.
+
+Two support parameters bound the first and last transitions of \eqref{vis}. Put
+\[
+ d_h=\min_{h(g)=1}|I_g|,\qquad
+ a_h=\min_{h(g)=1}\bigl(|I_g|+r-\dim U_{I_g}\bigr).
+\]
+Here $a_h$ is the smallest size of a region containing a cross shift and spanning $V^*$. Starting with $I_g$, one may add independent columns until the span is full.
+
+\begin{prop}[Varying one phase]\label{generic}
+For every phase,
+\[
+                      d_h\le L\le Q\le a_h .
+\]
+Fix all values of $\zeta$ except $\zeta(0)$. Outside at most $1+2(|H|-1)$ values on the unit circle, $L=d_h$ and $Q=a_h$. When \eqref{ready} holds at $d_h$, this gives $(K,Q)=(d_h,a_h)$.
+\end{prop}
+\begin{proof}
+A nonzero cross term requires a pair of opposite-half words equal on $\bar S$, so $I_g\subseteq S$ for their difference $g$. Conversely, suppose $I_g\subseteq S$ and $U_S=V^*$. The retained substring identifies $x$. A diagonal unitary on $S$ can remove all phases, after which $X^{c(g)}$ exchanges the two half states. This gives a unit-modulus matrix element, hence $\vis(S)=1$.
+
+Fix a minimum cross shift $g$. In $A(g,0)$ only the summand at $x=0$ varies. Thus this coefficient vanishes for at most one choice of $\zeta(0)$.
+
+Now suppose $|S|<a_h$ and $I_g\subseteq S$ for some cross shift. The kernel of $x\mapsto c(x)_S$ contains a nonzero $v$. Necessarily $v\in H$, since $S$ includes the label. The observable $X^{c(v)}$ acts entirely on $\bar S$. Its two diagonal expectations must agree for perfect recovery. The expectation on $u_1$ is fixed, while that on $u_0$ is a constant plus
+\[
+                \frac{2}{|H|}\operatorname{Re}\big(\zeta(0)\overline{\zeta(v)}\big).
+\]
+For a fixed $v$ at most two choices of the phase can give equality. Taking the union over nonzero $v\in H$ proves the bound.
+\end{proof}
+
+\lead{Where the two thresholds coincide}
+For a stabilizer state, every translation $g$ has a stabilizing Pauli lift. The diagonal stabilizers are exactly the dual checks of $C$, of rank $n-r$, and the translation image is contained in $C$ and has rank $r$. The sign character of the lift on $V$ is well defined modulo the dual checks. Multiplying lifts and commuting them gives a symmetric binary bilinear form $B$ with
+\[
+       \zeta(x)\overline{\zeta(x+g)}
+           =\alpha_g(-1)^{B(g,x)},\qquad |\alpha_g|=1 .
+\]
+This also follows from the stabilizer normal form \cite{DM}. A nonzero half sum has modulus one and requires $\lambda=B(g,\cdot)$ or $B(g,\cdot)+h$. Both cost the same since the label belongs to $I_g$. Thus $Q=L=\min_{h(g)=1}s(g,B(g,\cdot))$ even without \eqref{ready}. This is the inner minimum in \cite{branch}, here with a fixed physical label.
+
+\psection{Stability with arbitrary competing states}\begingroup\setlength{\parskip}{2pt}\label{stability}
+Yu et al.~\cite[Theorem 1]{Yu} prove a power law for every state uniquely determined by local marginals. Here we give constants in terms of visible translations. We allow leakage out of the code.
+
+Assume \eqref{ready} and $\nu=\vis_k>0$. Choose a basis $G$ of $H$ with $\eta(g)\le k$. Write $d_g(x)=\zeta(x+g)\overline{\zeta(x)}=\sum_\lambda\widehat d_g(\lambda)(-1)^{\lambda(x)}$ and set
+\[
+  l_g=\sum_\lambda|\widehat d_g(\lambda)|,\qquad
+  B_0=n-r+\sum_{g\in G}\left(l_g+\frac{n-r}{2}(l_g-1)\right).
+\]
+In particular $1\le l_g\le2^{r/2}$ by Fourier inversion and Parseval.
+
+\begin{prop}[Stability for every positive visibility]\label{robust}
+Put $\psi=R(1)$, let $\sigma$ be any state and set $\delta=\max_{|S|\le k}D(\sigma_S,\psi_S)$ in trace distance. With $e=\min(1,B_0\delta)$ both bounds hold.
+\begin{align}
+ D(\sigma,\psi)&\le \sqrt e+\frac{\delta+\sqrt e}{\nu}, \label{sharp}\\
+ D(\sigma,\psi)^2&\le e+\frac{\delta+(1-\nu)e/2+\sqrt{(1-\nu^2)e}}{\nu}. \label{rob}
+\end{align}
+In particular the first bound is $O(\sqrt\delta)$ for fixed data. At unit visibility the second gives $D^2\le e+\delta$.
+\end{prop}
+\begin{proof}
+
+Let $P_C$ project onto the code basis span and $P=WW^\dagger$. The $n-r$ independent short dual checks commute. Each fails with probability at most $\delta$, so $p=\tr((I-P_C)\sigma)\le(n-r)\delta$.
+
+For each $g\in G$, realize every character in $d_g$ by a Pauli of weight at most $k$ with shift $c(g)$. Sum with the Fourier coefficients and take the Hermitian part to get $T_g$. It preserves the code span, has norm at most $l_g$, and there maps $\ket{c(x)}$ to $d_g(x)\ket{c(x+g)}$. On the code these are translations conjugated by the same diagonal unitary. Thus they are commuting involutions with joint positive space $\ran\{u_0,u_1\}$. Since the target expectation is one, $\tr(T_g\sigma)\ge1-2l_g\delta$. The contribution outside the code is at most $l_g p$. Hence
+\[
+ \omega=\tr((I-P)\sigma)
+ \le p+\tfrac12\sum_{g\in G}\tr(P_C(I-T_g)\sigma)
+ \le p+\sum_{g\in G}\big(l_g\delta+(l_g-1)p/2\big)\le e .
+\]
+
+
+When $\omega<1$, put $\tau=P\sigma P/(1-\omega)$. Project a purification and normalize. Its overlap with the original purification is $\sqrt{1-\omega}$, so $D(\sigma,\tau)\le\sqrt\omega$. Pull back the decoder of Proposition~\ref{decoder} on a maximizing $S$ to the whole input, writing $\Lambda$ for partial trace followed by this decoder. Its action on logical Bloch vectors scales the two transverse coordinates by $\nu$ and fixes the third. Hence
+\[
+   \nu D(\tau,\psi)\le D(\Lambda\tau,\Lambda\psi)
+       \le \sqrt\omega+\delta .
+\]
+The first inequality uses the qubit trace distance on two states in the code. The second uses contractivity and the error on $S$. A triangle inequality gives \eqref{sharp}. If $\omega=1$ it is automatic.
+For \eqref{rob} use the contraction $O=\Lambda^\dagger(X)$ supported on $S$. The decoder preserves populations and sends $M_S$ to $\nu\op01$, giving $W^\dagger OW=\nu X$. Since $O^2\le I$, $\|PO(I-P)\|\le\sqrt{1-\nu^2}$. Put $a=\bra{-}W^\dagger\sigma W\ket{-}$. Splitting into the two projection blocks and using Cauchy--Schwarz on the cross term gives
+\[
+ \nu-2\delta\le\tr(O\sigma)
+ \le\nu(1-\omega-2a)+\omega+2\sqrt{(1-\nu^2)\omega(1-\omega)} .
+\]
+Now $D(\sigma,\psi)^2\le1-\tr(\sigma\psi)=\omega+a$ by purifying $\sigma$ and using contractivity of trace distance. Rearranging and using $\omega\le e$ proves \eqref{rob}.
+\end{proof}
+\endgroup
+\input{sharpness}
+\psection{Two local codes and a common label}\label{codes}
+Identify the elements of $\F^7$ and its dual with masks, least significant bit first. The pairing is the binary dot product. Write $x=(a,b',c',d,e,q,t)$ and $h=64$, so $h(x)=t$. The two multisets of physical columns are
+\begin{align*}
+ D_1:\quad &4,10,24,34,34,34,50,67,77,80,86,91,92,104,109,124,127,\ \mathbf{64},\\
+ C_{22}:\quad &127,126,120,109,104,94,92,91,87,86,77,71,67,\\
+ &64,64,64,36,34,34,26,24,4 .
+\end{align*}
+On a synchronized message $(x_1,\ldots,x_m,t)$ each $x_j$ has six private bits. A column in block $j$ acts on $(x_j,t)$. For $D_m$ repeat the first seventeen columns of $D_1$ in every block and append a single physical copy of $t$. For $E_m$ take the full $C_{22}$ list in each block. In particular $E_1=C_{22}$. The message dimension is $6m+1$ in both families.
+
+\subsection*{Local data}
+The two lists have the same seven minimum shifts crossing $h$. For each such shift $g_i$ the columns on its support span $v_i^\perp$, with $v_i$ as follows.
+\begin{equation}
+\begin{array}{c|rrrrrrr}
+ i&1&2&3&4&5&6&7\\\hline
+ g_i&65&68&72&81&93&98&126\\
+ v_i&1&3&32&60&27&46&43
+\end{array}\label{pairs}
+\end{equation}
+The finite calculations used below are collected here. Section~\ref{verify} gives their reproduction.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Quantity & $D_1$ & $C_{22}$\\\midrule
+Dimension / minimum nonzero weight & $7/5$ & $7/5$\\
+Dual generator ranks through weights three and four & $5,11$ & $9,15$\\
+$\eta(0)$ & 3 & 3\\
+Least $k$ with $\ran\{g\in H:\eta(g)\le k\}=H$ & 7 & 8\\
+Minimum cross weight including label sites & 6 & 9\\
+Rank of each minimum support & 6 & 6\\\bottomrule
+\end{tabular}
+\end{center}
+
+Two identities give the obstruction and its solution. First, the matrix $A_0=\sum_i g_i v_i\T$ is alternating, meaning symmetric with zero diagonal. Its row masks are $38,5,51,16,12,5,0$. Moreover $\sum_i v_i=A_0\T h=0$. Second, the Boolean polynomial below has constant second difference on all seven pairs.
+\begin{gather}
+ f(x)=b'q(d+t)+b'(a+d)(a+e)+c'q(a+e+q)+at+c'q+qt,\label{f}\\
+ f(x)+f(x+g_i)+f(x+v_i)+f(x+g_i+v_i)=1
+      \quad\text{in }\F.\label{diff}
+\end{gather}
+In \eqref{f}--\eqref{diff} all operations are binary. Later $[f]$ denotes the value $0$ or $1$ lifted to an integer. That distinction is essential when the phase angle varies continuously.
+
+
+\psection{The cost of sharing a label}\label{couplings}
+Set $b=5m+1$ on $D_m$ and $b=9m$ on $E_m$. Every minimum cross shift chooses one $g_{i_j}$ from \eqref{pairs} in each block, with the common bit equal to one. Thus $d_h=b$. At a minimum support the kernel of the retained columns is exactly the span of the $m$ private vectors $e_jv_{i_j}$, where $e_j$ inserts a six-bit vector in block $j$. Indeed $h$ is read there, and the remaining kernel equations separate.
+
+A region containing a cross shift uses at least the local minimum in each private block. If it uses exactly this minimum in a block, $e_jv_{i_j}$ remains in the kernel. Hence a spanning region needs an extra site per block. Conversely one column detecting each $v_{i_j}$ suffices. We obtain
+\begin{equation}
+ d_h=b,\qquad a_h=b+m. \label{bounds}
+\end{equation}
+For $D_m$ the local count excludes the shared site, which costs one globally.
+
+The dual checks through weight four generate the global dual. Satisfying each local set gives a local message, and the label is common by construction on $D_m$. On $E_m$ add weight-two equalities between designated label copies. This characterizes code membership. Any global character splits into local characters by assigning its coefficient of $t$ to one block. The cost at shift zero is at most $3m$. For a private shift in a local spanning set, the cost of realizing every character is at most
+\[
+      7+3(m-1)\le5m+1\quad(D_m,\ m\ge2),\qquad
+      8+3(m-1)\le9m\quad(E_m,\ m\ge1).
+\]
+Thus \eqref{ready} holds at $b$ in the indicated ranges. By Theorem~\ref{disc} and Proposition~\ref{generic}, $b\le K=L\le Q\le b+m$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Family & Sites & $b$ & Pairs & $\max(Q-K)$ & $\mu$\\\midrule
+$D_1$ & 18 & 6 & 4 & 1 & 0\\
+$D_2$ & 35 & 11 & 6 & 2 & 2\\
+$D_4$ & 69 & 21 & 15 & 4 & 4\\
+$D_8$ & 137 & 41 & 45 & 8 & 8\\\bottomrule
+\end{tabular}
+\end{center}
+The table summarizes Theorem~\ref{main}. The exceptional first row counts the reversed pair. For $m\ge2$ each possible value $K=b+j$ permits $m-j+1$ recovery orders, giving $\binom{m+2}{2}$ pairs. The last column requires controlling all stabilizer couplings.
+
+\input{parity}
+\psection{The full recovery curve for product phases}\label{products}
+\begin{thm}[Product phases]\label{curve}
+Suppose $\zeta(x_1,\dots,x_m,t)=\prod_j\zeta_j(x_j,t)$. Let $q_j$ be the best local visibility on a minimum cross support for $\zeta_j$, including its label. Relabel the blocks so $0\le q_1\le\cdots\le q_m\le1$. Then
+\begin{equation}
+ \vis_k=0\quad(k<b),\qquad
+ \vis_{b+s}=\prod_{j=s+1}^{m}q_j\quad(0\le s\le m).
+ \label{suffix}
+\end{equation}
+Every ordered list of factors in the stated range occurs.
+\end{thm}
+\begin{proof}
+For fixed $t$ the half state is a product over blocks, with one additional factor $\ket t$ on $D_m$. A nonzero cross term requires every label copy to be retained. Partial trace of the outer product then factors, and the trace norm multiplies. On $D_m$ adjoining a separate label matrix $\op01$ to a local factor does not change its norm.
+
+With $s$ extra sites at most $s$ blocks can exceed their minimum. Each such block has visibility at most one, and the others contribute at most their $q_j$. The largest possible product results from upgrading the $s$ smallest factors. On each chosen block add one column to a minimum cross support to get full rank. Proposition~\ref{generic} gives unit visibility there. All other blocks use a maximizing minimum support.
+
+For attainability take $\zeta_j=\exp(i\theta_j[f])$ with $0\le\theta_j\le\pi$. On a minimum local support $I_{g_i}$ the only cross shift it contains is $g_i$. Thus the partial trace pairs $x\in H$ with $x+g_i$. The retained substring identifies $x$ up to $v_i$, so the matrix entries group $x$ with $x+v_i$. Distinct pairs occupy distinct rows and distinct columns. Put $d(x)=[f(x)]-[f(x+g_i)]$. Each pair contributes to the trace norm
+\[
+        \frac1{64}\big|e^{i\theta_j d(x)}+e^{i\theta_j d(x+v_i)}\big|.
+\]
+By \eqref{diff} the two integers have opposite parity, so one is zero and the other is $\pm1$. Summing the $32$ contributions gives $q_j=\cos(\theta_j/2)$ on every minimum support.
+\end{proof}
+
+\lead{Proof of Theorem~\ref{main} for the synchronized families}
+When \eqref{ready} holds at $b$, take $j$ factors equal to zero, $\ell-j$ strictly between zero and one, and $m-\ell$ equal to one. By \eqref{suffix} the first positive and first unit values occur at $b+j$ and $b+\ell$. The bounds in Section~\ref{couplings} exclude all other pairs.
+
+\psection{A recovery curve that requires coupling}\label{nonproduct}
+For product phases the sequence $w_s=\vis_{b+s}$ is nondecreasing and log-concave, so
+\[
+                 w_s^2\ge w_{s-1}w_{s+1}\qquad(1\le s<m).
+\]
+Indeed $w_{s-1}=q_sw_s$ and $w_s=q_{s+1}w_{s+1}$. Conversely every nondecreasing sequence in $[0,1]$ ending at one with these inequalities occurs. Set $q_s=w_{s-1}/w_s$ when $w_s>0$, and zero otherwise. The resulting factors are ordered and \eqref{suffix} applies.
+
+\begin{prop}[Coupled phase]\label{coupled}
+On either two-block family let $f_j=f(x_j,t)$ and $\zeta=i^{[f_1+f_2]}$, where the sum inside brackets is binary. Then
+\begin{equation}
+  (\vis_b,\vis_{b+1},\vis_{b+2})=
+  \left(\frac{15+17\sqrt2}{64},\frac1{\sqrt2},1\right).
+  \label{counter}
+\end{equation}
+In particular $\vis_b>\vis_{b+1}^2$. No product of block phases has this curve.
+\end{prop}
+
+\begin{center}
+\includegraphics[width=.91\linewidth]{profiles.pdf}\par
+\small\raggedright\textbf{Figure 5.} Write $x=\vis_{b+1}$ and $y=\vis_b$. Integer addition in the exponent of $i^{[f_1]+[f_2]}$ gives the boundary point $y=x^2$. Binary addition gives the upper point. The dashed line is the unrestricted maximum.
+\end{center}
+
+\begin{proof}
+A region of size at most $b+1$ contains at most one cross shift. Two distinct cross words there would differ in at most two sites, but a nonzero private shift has weight at least five. Thus, if a shift $g$ is present, the matrix entries come from pairing $x$ with $x+g$ and grouping by retained substring, as in Theorem~\ref{curve}.
+
+At size $b+1$ at least one block uses a minimum support. Pair along its $v_i$. For $F=f_1+f_2$ the two differences $[F(x)]-[F(x+g)]$ along such a pair have opposite parity by \eqref{diff}. Their two powers of $i$ sum to modulus $\sqrt2$. The triangle inequality gives $\vis_{b+1}\le1/\sqrt2$, attained by extending the other minimum support to full local rank.
+
+At size $b$ each fibre has four points. The parity of the difference alternates along each of the two private directions. Thus two terms are $1$, while the two odd terms are $\pm i$. Their signs agree exactly when the two local flips $f_j(x_j,0)+f_j(x_j+v_{i_j},0)$ agree. Indeed the odd vertices are opposite corners, and moving between them flips both local inputs. The normalized modulus is then $1/\sqrt2$, and otherwise $1/2$. Among the $64$ private inputs the seven flip counts are $24,24,24,24,24,24,32$. The maximum agreement probability is $(3/8)^2+(5/8)^2=17/32$. Averaging gives \eqref{counter}, since $\vis_{b+2}=1$ by \eqref{bounds}.
+\end{proof}
+
+
+\input{plateau}
+\psection{The isolated block realizes a square}\label{single}
+For $D_1$ the minimum cross weight is six. The fully visible shifts in $H$ at six span only five dimensions. Internal determination holds at seven. Thus $6\le L\le Q\le7$ and $6\le K\le7$, but the argument giving $K=L$ at six no longer applies.
+
+\begin{center}
+\begin{tabular}{@{}lcccl@{}}\toprule
+Phase & $\vis_6$ & $K$ & $Q$ & Mechanism\\\midrule
+$1$ & $1$ & 6 & 6 & Short translations generate the code\\
+$(-1)^{[x=0]}$ & $31/32$ & 6 & 7 & One amplitude changes sign\\
+$i^{x_1}$ & $1$ & 7 & 6 & A second label hides coherence\\
+$(-1)^f$ & $0$ & 7 & 7 & All seven minimum supports cancel\\\bottomrule
+\end{tabular}
+\end{center}
+Here $x$ is one seven-bit message, $x_1$ is its least significant bit, and $[x=0]$ is the indicator of the zero message. The recovery task uses label $64$ in every row.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+For the constant phase, the translations of weight at most six span $V$. Their $X$ operators and the short dual checks fix a one-dimensional joint positive eigenspace. The cubic row follows from \eqref{suffix} with $q_1=0$.
+
+For the single sign change one of the $32$ pairs in the local trace norm calculation cancels and the other $31$ add, giving $\vis_6=31/32$. To prove $K=6$, put $J=\ker64\cap\ker34$ in mask notation. The shifts $1,39,43,46,59$ have $\eta\le6$ and span $J$. The Gram argument of Theorem~\ref{disc} now gives four unit vectors indexed by cosets $a$ of $J$. The pure $X$ translations cost $s(27,0)=5$ and $s(65,0)=6$. Their expectations in a competitor are
+\[
+    2^{-7}\sum_{a\in V/J}
+       \left(\sum_{x\in a}\zeta(x)\overline{\zeta(x+g)}\right)
+       \langle w_a,w_{a+g}\rangle .
+\]
+The four inner sums are $30,30,32,32$ in some order. All are positive. The target has every inner product equal to one, so equality of real parts forces equality of the vectors along every edge. The two shifts generate $V/J$. Hence all four vectors coincide and the state is unique.
+
+Finally take $\zeta=i^{x_1}$. This is a stabilizer phase, so $Q=6$. To obstruct determination, use the different physical label $h'=34$. The only shift crossing $h'$ of weight at most six is $g=27$, with support columns $34,34,34,80,104$. Its phase derivative is $-i(-1)^{x_1}$. On $\ker h'$ only the characters $1$ and $35=1+34$ can give nonzero half sums. Both belong to the coset
+\[
+ 1+\langle34,80,104\rangle=\{1,27,35,57,75,81,105,115\}.
+\]
+This coset contains no physical column. Adding one site to the five-site support cannot realize either character. Dephasing across $h'$ therefore preserves every marginal through six, giving $K=7$. These four rows exhaust all possibilities, since every stabilizer has $Q=6$.
+\end{proof}
+
+\noindent The decoder in the third row works on inputs promised to lie in the two-dimensional encoding. The alternative state just constructed lies outside that promise. This is why $Q<K$ is possible.
+
+\psection{Entanglement throughout the logical qubit}\label{gme}
+For $n\ge2$, let $\calB$ be the convex hull of the pure states product across some nontrivial bipartition. For a cut $S|\bar S$ put $r_S=\dim U_S$. Assume
+\begin{equation}
+             r_S+r_{\bar S}\ge r+1
+             \qquad(\varnothing\ne S\subsetneq[n]).
+             \label{connect}
+\end{equation}
+Equivalently, the two column spans meet nontrivially on every cut. This hypothesis concerns the support alone. For a pure state define the genuine multipartite concurrence as the minimum of $\sqrt{2(1-\tr\rho_S^2)}$ over the cuts, and extend by the convex roof \cite{Ma}. Exact formulas are also known for physical $X$ matrices \cite{XR}. The states here need not have that sparsity in the computational basis.
+
+\begin{thm}[Exact entanglement]\label{ent}
+Under \eqref{connect}, for any unit phases and physical label, put
+\[
+   \rho(p,z)=W\begin{pmatrix}p&z\\\bar z&1-p\end{pmatrix}W^\dagger,
+   \qquad 0\le p\le1,\quad |z|^2\le p(1-p).
+\]
+Then
+\begin{equation}
+  \min_{\sigma\in\calB}\tfrac12\|\rho(p,z)-\sigma\|_1
+      = |z| = \tfrac12 C_{\GME}(\rho(p,z)).
+  \label{geom}
+\end{equation}
+In particular $R(w)=\rho(1/2,w/2)$ has distance $|w|/2$ and concurrence $|w|$.
+\end{thm}
+\begin{proof}
+Consider a unit vector $\phi=\alpha u_0+\beta u_1$ and put $P=\max(|\alpha|^2,|\beta|^2)$. Each amplitude has squared modulus at most $2^{1-r}P$. For a product unit vector across $S|\bar S$, Cauchy--Schwarz gives
+\[
+ |\langle a,b|\phi\rangle|^2\le
+ 2^{1-r}P\left(\sum_{x\in V}|a_{c(x)_S}|^2\right)
+          \left(\sum_{x\in V}|b_{c(x)_{\bar S}}|^2\right)
+ \le 2^{1+r-r_S-r_{\bar S}}P\le P .
+\]
+Each projected word on $S$ occurs $2^{r-r_S}$ times, and likewise on $\bar S$. The largest squared Schmidt coefficient is thus at most $P$. The remaining spectrum gives purity at most $P^2+(1-P)^2$ by majorization. The single label site attains this bound, since \eqref{connect} makes projection onto its complement injective. The pure concurrence is $2|\alpha\beta|$.
+
+Every vector in a positive ensemble for $\rho(p,z)$ lies in the logical span. The triangle inequality therefore bounds its average concurrence below by $2|z|$. For $p>0$ decompose the logical matrix into the positive rank-one matrix with entries $p,z,\bar z,|z|^2/p$ in row order and a nonnegative multiple of $\op11$. This attains the bound. The case $p=0$ is immediate.
+
+For $z\ne0$ the projector $R(z/|z|)$ has expectation at most $1/2$ on $\calB$ by the product bound with $P=1/2$ \cite{GT}. Its expectation on $\rho(p,z)$ is $1/2+|z|$. This gives the trace-distance lower bound. The state $\rho(p,0)$ is separable across the label cut and attains it.
+\end{proof}
+
+\input{mixed}
+\psection{Exact gate costs for hiding the label coherence}\label{cost}
+Consider one local block with its physical label $64$. Let $d=6$ for $D_1$ or $d=9$ for $C_{22}$. At a minimum cross support the calculation in Theorem~\ref{curve} groups two summands in every nonzero matrix position before cancellation. Thus $\vis_d=0$ if and only if
+\begin{equation}
+ D_{g_i,v_i}\zeta(x):=\zeta(x)\overline{\zeta(x+g_i)}
+     \overline{\zeta(x+v_i)}\zeta(x+g_i+v_i)=-1
+ \quad\text{for every }i,x. \label{hide}
+\end{equation}
+It suffices to impose these identities on $H$, since translation by $g_i$ conjugates them. On $C_{22}$ this is equivalent to $K=10$. On $D_1$ the stabilizer example in Section~\ref{single} shows why the condition $K=7$ alone would be too weak.
+
+We count logical gates before linear encoding, with reversible linear changes and diagonal Cliffords free. The first model charges one per factor $(-1)^{abc}$ for binary linear forms $a,b,c$. In the second model write $\zeta=\exp(\pi i p/4)$,
+\[
+    p(x)=\sum_{y\ne0}c_y[y(x)]\pmod8 .
+\]
+Cost is the minimum number of odd coefficients over representations \cite{AM}. Even coefficients include the diagonal Clifford phases up to a scalar, by $2[u]+2[v]-2[u+v]=4[u][v]$.
+
+\begin{thm}[Local phase costs, cf.~\cite{branch}]\label{gates}
+On either block the minimum cost of $\vis_d=0$ is three CCZ terms in the first model and nine odd parity coefficients in the second.
+\end{thm}
+\begin{proof}
+Write a first-model phase as $\chi(-1)^F$ with $\chi$ diagonal Clifford and $F$ binary cubic. In the notation of Section~\ref{thresholds}, the Clifford contributes the constant sign $(-1)^{B(g_i,v_i)}$ to \eqref{hide}. Write $\Delta_iF$ for the additive four-point difference. Record its seven linear parts and the sum of its seven constants as a binary vector $\sigma(F)$. Quadratics have zero signature. Because $\sum_i B(g_i,v_i)=0$ by alternation of $A_0$, hiding requires the target with only the final bit one.
+
+A product of dependent forms has degree at most two. For independent forms the cubic class depends only on their span, since a basis change has determinant one. Enumerating the $11\,811$ three-dimensional subspaces gives $10\,969$ signatures. The target is absent and translating this set by the target gives a disjoint set. This excludes zero, one and two terms. Equation~\eqref{f} supplies three.
+
+For the second model put $O=\{y:c_y\text{ odd}\}$ and $Y_i=\{y:y(g_i)=y(v_i)=1\}$. The signed additive difference of $[y]$ is zero outside $Y_i$ and $-2+4[y(x)]$ inside. Thus
+\[
+      \bigoplus_{y\in O\cap Y_i}y=0,\qquad
+      \sum_{y\in Y_i}c_y\equiv2\pmod4.
+\]
+Pairing the XOR with $g_i$ gives even cardinality, say $|O\cap Y_i|=2m_i$. Each mask belongs to an even number of $Y_i$ since $y\T A_0y=0$. Substituting $c_y=1_O(y)+2e_y$, dividing by two and summing over $i$ gives $\sum_i m_i$ odd.
+
+An odd $m_i$ cannot equal one, since distinct masks cannot cancel in pairs. If $|O|\le8$, some intersection therefore has size six. Of $194\,432$ indexed zero-sum six-sets, completion with at most two outside masks leaves six distinct candidates satisfying the homogeneous conditions. All give $\sum_i m_i=8$. Conversely take coefficients one on $\{3,17,27,31,32,39,49,85,88\}$, two on $\{119,122\}$ and zero elsewhere. The signed differences are all four modulo eight.
+\end{proof}
+
+\psection{Verification and scope}\label{verify}
+\subsection*{Finite checks}
+Run \texttt{python3 -B replay.py} from the supplement root. Add \texttt{--quantum} to run just the standard-library subset on Python 3.11+. The scripts stop on a failed test. The proofs for general $m$ use the local tables and Lemma~\ref{parity}.
+
+\lead{Visibility and support}
+For fixed $g$, initialize $d(0)=0$ and all other entries to infinity. For each column $a$, update all entries simultaneously by
+\[
+     d_{\rm new}(\lambda)=\min\{d(\lambda),\,d(\lambda+a)+1-[a(g)]\}.
+\]
+After the last column, $s(g,\lambda)=|I_g|+d(\lambda)$. The two terms omit or use the column, which costs nothing extra on the shift support. A second calculation enumerates the sets of added columns by size. Enumerating zero-sum subsets through weight four gives the dual ranks.
+
+For \eqref{connect} one may check all $2^{17}-1$ and $2^{21}-1$ nontrivial unordered cuts of the two local lists. There is also a short certificate. Starting from a label site, adjoin minimal zero-sum sets of columns of size at most four meeting the sites already covered. The replay prints eight such sets for each list. They reach every site. A minimal relation crossing any cut gives a common nonzero vector by summing its terms on either side.
+
+\lead{Recovery curves}
+The physical calculation retains sets containing some cross word. On $D_2$, $49$ sets at size $11$ and $1\,302$ at size $12$ qualify. The counts on $E_2$ at sizes $18$ and $19$ are $49$ and $1\,386$. With the unique cross shift fixed, the kernel of the retained projection specifies which terms contribute to the same matrix entry, up to row and column relabeling. The code accumulates Gaussian integers and compares sums of square roots using exact integers and rational enclosures. It checks \eqref{counter} and all six order pairs on each two-block code. A separate six-site test checks the inequalities in \eqref{rob} for exact rational data.
+
+\lead{Gate enumeration}
+One program generates reduced row echelon bases. A second groups triples by the seven nonzero elements of their span. For the six-sets, one search chooses five increasing masks and forces their XOR as the larger sixth. A second matches the first and last three by their XOR. The scripts check both upper witnesses on all $7\cdot128$ pair-input choices.
+
+\subsection*{Scope of the separation}
+For comparison, suppose every two nonzero words of a binary code intersect in support \cite{tensor}. Write $w$ for the least weight bound generating $C$. For nonzero $g$ the columns on $I_g$ span $V^*$, since an annihilator would give a disjoint word. Thus $\eta(g)=|I_g|$ and $\eta(0)\le w$. At $\max(h_D,w)$ the Gram argument connects all messages. The constant phase attains the bound. Below $w$ dephase between cosets of the short-word span. Below $h_D$ translate the uniform state by a vector outside $C$ orthogonal to all short dual checks. Its short expectations agree since the uniform state's nonzero Pauli expectations have $X$ label in $C$ and $Z$ label in $C^\perp$. Hence $\mu=0$.
+
+\input{certificates}

@@ -1,0 +1,114 @@
+\section{A pure encoding for every monotone profile}\label{universal}
+\begin{lem}[Equal mixtures]\label{alias}
+A probability distribution on at most $N+1$ points is an equally weighted mixture of $N$ distributions each supported on at most two points.
+\end{lem}
+\begin{proof}
+Scale the masses to sum to $N$. If all positive masses are at least one, remove a unit from one of them. There were at most $N$ positive masses. Otherwise take the smallest positive mass $a<1$. The largest remaining mass is at least $(N-a)/N\ge1-a$. Use $a$ and $1-a$ from these two points. In either case the remaining total is $N-1$ with at most $N$ positive masses. Induct, starting with $N=1$. This is the pairing argument of the alias method \cite{devroye}, allowing one more outcome than rows.
+\end{proof}
+Apply the lemma to $w_j-w_{j-1}$ for $0\le j\le m$, with $w_{-1}=0$. Row $y$ puts mass $a_y$ at $h_y$ and $1-a_y$ at $k_y$, where $0\le h_y\le k_y\le m$. For $x\in\F^m$ put $\chi_j(x)=(-1)^{x_1+\cdots+x_j}$, including $\chi_0=1$. Define the phase
+\begin{equation}\label{atom}
+        Z_y(x)=a_y\chi_{h_y}(x)+i\sqrt{1-a_y^2}\,\chi_{k_y}(x).
+\end{equation}
+The real coefficient is $a_y$ itself because it will contribute a trace norm. The imaginary coefficient enforces constant modulus.
+
+\subsection{Keeping the index visible on both sides}
+Take $N=2^g\ge m$, $g\ge1$. Given an injective binary linear map $C:\F^g\to\F^L$ and $a\ge1$ use the words
+\begin{equation}\label{usupport}
+ c(t,x,y)=\left(t^{[a]},x,\big((Cy)_i,(Cy)_i+t\big)_{i=1}^{L}\right),
+ \qquad b=a+L,\quad n=b+m+L .
+\end{equation}
+The superscript denotes repetition. The following schematic separates the repeated physical label, private bits and paired flag coordinates:
+\[
+\underbrace{t,\ldots,t}_{a}\quad
+\underbrace{x_1,\ldots,x_m}_{m}\quad
+\underbrace{((Cy)_1,(Cy)_1+t),\ldots,((Cy)_L,(Cy)_L+t)}_{2L}.
+\]
+ Use phase one on label zero and $Z_y(x)$ on label one. We first specify $C,a$ and then calculate the visibility for any such table.
+
+Let $D$ be zero or a power of two with $D\le N-m$. List each nonzero binary linear form twice. If $D>0$ remove one copy of every nonzero form in a fixed subspace of size $2D$. Denote this support by $\cU_{m,N}$, with the choice of $D$ understood. Put
+\begin{equation}\label{lengths}
+ q=N-D,\qquad
+ L=\begin{cases}2q-2&D=0,\\2q-1&D>0,\end{cases}
+ \qquad b=m+2q,\qquad a=b-L .
+\end{equation}
+In particular $a$ equals $m+2$ or $m+1$. The unpunctured choice $D=0$ is available for any $N$.
+
+\begin{lem}\label{index}
+The map $C$ has minimum distance $q\ge m$. For arbitrary phases on these words, condition \eqref{ready} holds at $b$. No cross word weighs less than $b$. All labels, all second members of pairs and all $x$ bits form a spanning cross region of size $b+m$.
+\end{lem}
+\begin{proof}
+A nonzero change of $y$ affects exactly $N$ entries of the original doubled list. It loses $D$ entries precisely when it acts nontrivially on the deleted subspace. If $D>0$ the changes of weight $q$ are the complement of a proper subspace, hence span. For $D=0$ every nonzero change has weight $q$.
+
+Every cross word changes all labels and one site in each pair. Repetitions and pair parities give checks of weight at most three. On the first members the checks $c_f+c_h=c_{f+h}$ for distinct nonzero forms enforce linearity, since one copy of every form remains. These checks describe the whole code. A column basis has $m+g+1\le b$ sites. Each single $x$-bit shift has one nonzero site; that column extends to a column basis, so its $\eta$ is at most $m+g+1$. A minimum change of $y$ flips $2q$ sites. Their columns span $t$ and all flag coordinates, since the affine hyperplane of forms taking value one on the change spans the full dual. Indeed, fixing one such form $u$, the differences with $u$ exhaust the annihilator of the change, and $u$ supplies the missing dimension. Add all $m$ private bits to get a spanning set of size $b$. The minimum changes generate the flag shifts, and the single $x$-bit shifts generate the remaining private shifts. Together they span $\ker h$. The last assertion follows by flipping only $t$.
+\end{proof}
+
+\begin{prop}[Exact profile of a table]\label{conditional}
+For any map in \eqref{usupport} of minimum distance at least $m$, use phase one on zero and any unimodular $Z_y(x)$ on one. For $0\le j\le m$,
+\[
+ \nu_{b+j}=\max_{|J|\le j}\frac1N\sum_y
+    \left(\E_{x_J}\big|\E_{x_{J^c}}Z_y(x)\big|^2\right)^{1/2}.
+\]
+Each fixed $J$ is realized by the labels, the second member of every pair and $x_J$.
+\end{prop}
+\begin{proof}
+A cross term requires every label and one member of each pair. Keeping $d$ full pairs leaves $d+|J|\le j$. For $j<m$, equality on discarded sites fixes $C(y+y')$ on the $L-d$ singly retained pairs. Since $d<m$, the erasure principle (Lemma~\ref{erasure}) gives either no match or a unique translation $y'=y+\Delta$. Each retained substring identifies its flag, so matches occupy disjoint rows and columns.
+
+Discarded private bits agree in a match. With $e=|J|$ the block has entries $\overline{\E_{x_{J^c}}Z_{y'}(x)}/(N2^e)$, constant down each column indexed by $x_J$. Its rank is at most one. Its trace norm is therefore its Frobenius norm. Summing over flags gives the expression above. Keeping just the second member of every pair forces $\Delta=0$ and attains it. At $j=m$ the same choice with all $x$ gives one, the universal upper bound. This last step needs no injectivity assertion for $d=m$.
+\end{proof}
+
+\begin{thm}[All curves on one support]\label{all}
+For every $m\ge2$ there is a binary linear support on $n<8m$ sites, with baseline $b$ given by \eqref{lengths}, on which the possible curves are precisely
+\[
+ \begin{gathered}
+ \nu_k=0\ (k<b),\quad \nu_{b+j}=w_j\ (0\le j\le m),\quad
+ \nu_k=1\ (k\ge b+m),\\
+ 0\le w_0\le\cdots\le w_m=1 .
+ \end{gathered}
+\]
+One nested chain of regions realizes the optima for every prescribed curve. All flat encoders on this support satisfy $K=\min\{k:\nu_k>0\}$ and $Q=\min\{k:\nu_k=1\}$.
+\end{thm}
+\begin{proof}[Proof of Theorem~\ref{all}]
+For \eqref{atom} the inner norm is zero when $[h_y]\not\subseteq J$, is $a_y$ when $[h_y]\subseteq J$ but $[k_y]\not\subseteq J$, and is one when $[k_y]\subseteq J$. Indeed a character with an unread bit averages to zero. Every row is maximized by $J=[j]$. Its value is its cumulative mass through $j$, so the average is $w_j$. Lemma~\ref{index}, Theorem~\ref{disc} and Proposition~\ref{decoder} give the order assertions. 
+Take the least power $N\ge m$ and the largest permissible $D$. If $N=m$ then $n=6m-2$. Otherwise $D>(N-m)/2$, so $q<(N+m)/2<3m/2$ and $n=2m+4q-1<8m$.
+\end{proof}
+
+\begin{ex}[A curve on 17 sites]
+For $m=3$, $N=4$, $D=1$, the table below uses only phases with rational real and imaginary parts. The same prefix rule optimizes every budget.
+\begin{center}
+\begin{tabular}{@{}ccc rrrr@{}}
+\toprule
+$h_y$&$k_y$&$65a_y$&$k=9$&$10$&$11$&$12$\\\midrule
+0&3&16&16&16&16&65\\
+0&1&25&25&65&65&65\\
+1&3&39&0&39&39&65\\
+2&3&33&0&0&33&65\\\midrule
+\multicolumn{3}{l}{Visibility $\nu_k$}&$41/260$&$6/13$&$153/260$&1\\\bottomrule
+\end{tabular}
+\end{center}
+The four body rows give the conditional norms in units of $1/65$. The final row is the average after rescaling.
+\end{ex}
+
+\begin{cor}[Several error tolerances]
+For $0<\gamma_1<\cdots<\gamma_s=1$ and $0\le j_0\le\cdots\le j_s\le m$ integral, prescribe the first positive order as $b+j_0$ and the first orders reaching $\gamma_i$ as $b+j_i$. These prescriptions are simultaneously attainable.
+\end{cor}
+\begin{proof}
+Use zero before $j_0$. From $j_0$ onward take the largest threshold already due, using $\gamma_1/2$ until the first is due. Apply Theorem~\ref{all}.
+\end{proof}
+
+\subsection{How much does the construction require?}
+
+\begin{prop}[Length within the paired construction]\label{priceindex}
+Consider \eqref{usupport} with any injective linear $C$ and $N\ge2$. The formula of Proposition~\ref{conditional} holds for all tables at all budgets if and only if the minimum distance $\delta$ of $C$ is at least $m$. If $\delta\ge m$ and $K=\min\{k:\nu_k>0\}$ for every flat encoder on the support, then
+\[
+       b\ge 3m,\qquad n\ge 4m+\left\lceil 2m(1-1/N)\right\rceil .
+\]
+In particular $n\ge6m-2$ when $N\ge m$. This last condition is necessary for a mixture of $N$ equally weighted two-point laws to represent every jump distribution. For powers of two $m\ge2$ the construction attains $6m-2$.
+\end{prop}
+\begin{proof}
+Sufficiency used only injectivity after deleting fewer than $m$ entries. If $\delta<m$, double the $\delta$ pairs in the support of a minimum word and keep all labels, all other second members and no $x$ bits. The map to the remaining singly kept coordinates has a kernel of size $s\ge2$. Choose $Z_0=1$ and $Z_y=\chi_m$ for $y\ne0$. The proposed formula at $j=\delta$ gives $1/N$. In the actual matrix, summation over $x$ kills all label-one columns except flag zero. That column matches precisely the $s$ flags in the kernel on label zero, with entries $1/N$. Its norm is $\sqrt{s}/N$.
+
+Now assume $\delta\ge m$ and suppose $b<3m$. On both branches take phase one for $y=0$ and $\chi_m(x)$ for $y\ne0$. Flipping the labels and second members relates the two branches exactly, so $\nu_b=1$. Yet negating the whole $y=0$ sector of the encoded plus state leaves every marginal through $b$ unchanged. Indeed a cross term between that sector and its complement vanishes if any $x$ bit is discarded, because the partial trace pairs the two values of that bit with equal absolute amplitude and opposite character signs. Negation changes only these inter-sector terms. With all $x$ bits retained a same-label term needs at least $m+2\delta$ sites, while a different-label term needs at least $m+b$. Both exceed $b$. The two global density matrices differ, contradicting determination at $b$. Thus $b\ge3m$.
+
+Summing weights of nonzero codewords gives $(N-1)m\le NL/2$, since each nonzero column contributes $N/2$. Use $n=b+m+L$. Finally for fixed pairs of atoms the possible mixtures lie in an affine space of dimension at most $N$. Finitely many such spaces cannot cover the $m$-simplex when $N<m$. Equality for $N=m$ follows from \eqref{lengths}.
+\end{proof}
+The two-point condition concerns the realization method. The lower bound does not rule out shorter supports for a different method, or for a selected family of phases.

@@ -1,0 +1,63 @@
+\subsection{Removing the curvature with local densities}\label{sec:localce}
+The coordinate obtained by solving a Dirichlet problem moves a whole graph. A curvature coefficient only sees finitely many derivatives of a graph at one point. We exploit this distinction to construct a spatially natural primitive.
+
+Use the causal scalar and fluid system of Section~\ref{sec:causal}. Let $\mathcal L$ consist of smooth natural finite-jet densities integrated against compact tests, modulo spatial divergences. Multilinear expressions in tests are differential in each argument. Work over the full strict cone of smooth canonical data on a compact boundaryless slice, with tests localized in a label patch. Write $X_n F=\{F,\Ham(n)\}$, acting by prolongation and leaving profiles fixed. The abelian differential $\dd_X$ alternates these actions, without dividing by the number of slots.
+
+\begin{theorem}[Local correction in a fixed bracket]\label{thm:correct}
+Every natural alternating two-cochain $A$ in this class satisfying $\dd_X A=0$ has a natural primitive $B(n)=\int n b$ with $b$ a finite-jet density. Suppose a fixed regular formal Lie bracket as in Section~\ref{sec:lift} preserves this local differential class coefficientwise, and a spatial quantum momentum map acts on it exactly by the classical spatial action. Then there are natural corrections of positive formal order to all the $\Ham(n)$ simultaneously, giving commuting generators with the same spatial action. For a real bracket on Hermitian symbols the corrections may be Hermitian.
+\end{theorem}
+
+\begin{proof}
+\emph{Separate the event from the graph.}
+Set $T=X_1$ using a constant germ, $\Delta_n=X_n-nT$, $a=j/\mathfrak h$, $g=h_{tt}<0$ and $Q=q-g\,a\otimes a$. In the material chart the mixed metric coefficient is $g a_i$. The metric on a graph of slope $w$ at the same event is
+\[
+             Q+g(a+w)\otimes(a+w).
+\]
+Thus $\Delta_n$ kills $Q,g,\phi,\mathfrak h$, whereas $X_n a=\dd n$ and $Ta=0$. The latter identities use the density action and clock commutation. Put $D_i=\partial_i-a_iT$, where $\partial_i$ is total spatial differentiation. Prolongation gives
+\[
+ [\Delta_n,\partial_i]=(\partial_i n)T,\qquad
+ [\Delta_n,T]=[\Delta_n,D_i]=0 .
+\]
+Use the Christoffel formula of $Q$ with $D$ in place of $\partial$ to define $\nabla^D$. Under time-independent label changes $D$ differentiates transition matrices in the ordinary way. The connection coefficients are killed by $\Delta_n$.
+
+Write $z_r=\operatorname{Sym}(\nabla^D)^{r-1}a$ for $r\ge1$, symmetrizing all slots. These variables and quantities killed by every $\Delta_n$ generate each finite canonical expression using finitely many slots. Indeed recover $q,j$ by substitution, then $e$ by $H_e>0$. Recover $p,\pi$ from
+\[
+ Tq-\mathcal L_{N}q=H_e\,\partial_p e_{\rm g},
+ \qquad T\phi-N^i\partial_i\phi=H_e\,\pi/\sqrt q,
+ \qquad N^i=2H_yj^i .
+\]
+Here $Tq=TQ+(Tg)a\otimes a$. For an invariant component replace $\partial_i$ by $D_i+a_iT$. For derivatives of $a$, moving its distinguished index through the symmetric derivative indices costs derivatives of $\dd a$, which is invariant. The remaining symmetric part equals $z_r$ up to lower derivatives of $a$ multiplied by invariant connection expressions. This triangular recursion works since $T$ kills every ordinary derivative of $a$. It allows vorticity.
+
+\emph{Realize the contraction by graph jets.}
+Fix a point $x$ and take a graph increment $f$ with $f(x)=0$. All invariant components there stay fixed along $t f$. The changes in the $z_r$ at unit parameter are
+\[
+ L_r(f)=\operatorname{Sym}(\nabla^D)^{r-1}\dd f .
+\]
+Indeed $\Delta_f$ commutes with the covariant derivatives, and the coefficients of $L_r$ are invariant. The leading term is the ordinary symmetric derivative of order $r$. For any finite list through $R$ prescribe $L_r(f)=-z_r$ successively. The first slope is $-a$, so the entire segment has induced metric $Q+g(1-t)^2 a\otimes a\ge q$ at $x$.
+
+Here one must justify graphs whose slopes need not be small. In coordinates centred at $x$, take the Taylor polynomial with those derivatives and zero value. Multiply it by a radial cutoff $\chi$ equal to one near zero, supported in a ball of radius $\epsilon$, with $0\le\chi\le1$ and $|r\chi'(r)|\le\delta$. One obtains this by spreading a fixed smooth transition over a sufficiently long interval of $\log r$. The graph height is $O(\epsilon)$ and its slope differs from $-\chi a(x)$ by $O(\epsilon)+O(\delta)|a(x)|$. The segment of admissible slopes at the point has a uniform spacelike margin. Choose $\delta$ and then $\epsilon$ small. By continuity the whole family lies inside the material tube and stays spacelike, including across the cutoff. The induced data remain in the strict cone by Theorem~\ref{thm:cone}. Graph differentiation follows from the same local lapse and shift variation on each spacelike graph as in Theorem~\ref{thm:tube}. This argument uses small height and a positive spacelike margin, without any uniform higher-derivative bound on the cutoff.
+
+Thus scaling all required $z_r$ to zero at fixed invariants respects every identity on the data. Likewise sufficiently small arbitrary changes of the finite list are possible by the same triangular prescription. This proves that partial differentiation in these slots and radial integration descend to expressions with relations. The cutoff realizes a jet only. No cutoff enters the resulting density.
+
+\emph{Contract the differentiated profiles.}
+Encode alternating slots with one odd profile $c$ and its independent odd jets. Let $s=X_c$, $sc=0$, with the usual graded rule, and put $v=s-cT$. Commutativity implies $s^2=v^2=0$. The variables $\xi_r=vz_r=L_r(c)$ replace all positive-order ghost jets by an invertible triangular substitution. With $c$ retained, $v$ acts only by $vz_r=\xi_r$. In independent symmetric components let $h$ apply $\sum z_r\partial_{\xi_r}$ and then integrate its pullback by $(z,\xi)\mapsto(tz,t\xi)$ with measure $\dd t/t$ from zero to one. The graded anticommutator before integration is the Euler operator, hence
+\[
+ vh+hv=1-\operatorname{ev}_{z=\xi=0}.
+\]
+The integrand before division by $t$ vanishes at least linearly. All contractions use matching tensor slots. If $sU=0$ in ghost degree at least two, write $U=U_0+cU_1$ with $c$ absent on the right in the coefficients. Then $vU_0=0$. Subtract $s hU_0$ to leave $cV$ with $vV=0$. Since $V$ still has positive differentiated ghost degree, $cV=s(-c hV)$. This proves exactness before quotienting by divergences.
+
+\emph{Pass to integrated expressions.}
+Let $d_H$ be the horizontal exterior derivative, with signs chosen so $sd_H+d_Hs=0$. A top form of positive ghost degree integrating to zero for all tests is a divergence by polarization, integration by parts in one test and localization. In degrees $p<3$ a closed form of positive ghost degree is horizontally exact, or zero for $p=0$. Indeed polarize and take the principal symbol $P$ in one profile, of order $r$ and covector variable $u$. Closedness gives $u\wedge P=0$. With $\kappa=\sum_i\iota_{\partial_i}\partial_{u_i}$,
+\[
+ \kappa(u\wedge P)+u\wedge\kappa P=(r+3-p)P .
+\]
+This follows by differentiating the wedge factor and counting polynomial and form degrees. Lift $\kappa P/(r+3-p)$ by symmetric covariant derivatives for $q$ and subtract the horizontal derivative. The order drops. At order zero the symbol vanishes. Alternate again in the profiles. These operations are natural.
+
+Represent $A$ by a form $U_3$ of ghost degree two. Integrated closure gives $sU_3=-d_H U_2$. Apply $s$ and repeat the preceding horizontal argument to obtain $sU_p=-d_H U_{p-1}$ down to $sU_0=0$. Each ghost degree is at least two. Starting at the bottom, if $U_{p-1}=sV+d_H W$, then $U_p-d_H V$ is $s$-closed and hence exact. Ascending gives $U_3=sB_3+d_H B_2$. Integrate by parts in the one remaining test to obtain $B(n)$.
+
+Finally Jacobi at the first uncancelled degree makes its curvature coefficient $A$ closed. Adding the corresponding monomial times $B$ changes $A$ to $A-\dd_X B$, with no change below that degree. Naturality and the assumed exact action keep the spatial identity at every step. Take real parts if needed and iterate in the complete formal filtration.
+\end{proof}
+
+\pp{Comparison} Commutation obstructions in degree two appear in quantization of integrable systems \cite{GVS,ST}. The removal of paired variables and their derivatives is familiar from local BRST cohomology \cite[Secs.~2, 8]{BBHReview}. The material argument identifies such pairs on physical graphs. Its additional step is to realize the contracting path while retaining spacelikeness, with the vorticity held fixed.
+
+The classical cohomology conclusion uses the material system alone. The quantum implication requires a bracket defined also on the nonlinear densities produced by the proof. For example, the canonical Moyal formula on regular smeared functionals terminates in the commutator with a quadratic spatial generator, but contractions between two local densities can involve products of diagonal distributions. The next section uses iterated Lie brackets on integrated observables to avoid performing those contractions.

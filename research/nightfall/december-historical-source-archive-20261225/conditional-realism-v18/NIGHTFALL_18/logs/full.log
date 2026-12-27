@@ -1,0 +1,306 @@
+PASS source manifest
+exact scaled-probe determinants
+d=2 |det|=2
+d=3 |det|=12
+d=4 |det|=576
+d=5 |det|=414720
+d=6 |det|=7166361600
+d=7 |det|=4334215495680000
+d=8 |det|=125824009525788672000000
+floating checks by group (decoder, stability, realizability, finite bias, a posteriori, schedule): [360, 360, 360, 360, 360, 360]
+max reconstruction error 2.7507102702838787e-15
+max stability ratio 0.295517548068263 max finite bias ratio 0.4681737089870449 max schedule ratio 0.5664808893172989
+PASS
+PASS tilt: only scalar matrices. Jacobi projected to j-perp has rank 4/4 in 3D, 2/3 in 2D
+PASS d=3: fourth forms rank 126/126, nullity 0
+PASS d=4: fourth forms rank 714/715, nullity 1
+PASS both local clock branches solve (7.2), h_tt=-1 on the rest branch and +1 on the other
+PASS isolated luminal density: n'(1)=0, (mu^2)'(1)=2, v'' ~ 16/(r-1)^2. Regularization check passed
+PASS autonomy and path independence coexist with non-affine dynamics if respect for mixtures is removed
+PASS 20 exact channel data sets, including degenerate edges. All 600 principal minors nonnegative
+PASS classical auxiliary action, pressure, enthalpy and Hessian determinants
+PASS Ricci correction to the trace-free relative acceleration with anisotropic stress
+PASS Einstein and Weyl-squared reductions, with Euler and surface terms accounted for
+PASS lapse constraint, equal ordinary momenta and rates, different extra momenta
+PASS highest-derivative blocks -6 M^2 and determinant 48 beta^2, scale equation gives R=4 Lambda
+Cu N 32 R 3 sites 224 P 2.259995611007535e-15 pairs -
+Cu N 48 R 5 sites 1072 P 2.2673779551730786e-15 pairs -
+Cu N 64 R 8 sites 4320 P 2.2690720915498013e-15 pairs -
+Cu N 96 R 12 sites 14496 P 2.2695797947691865e-15 pairs -
+Si N 32 R 3 sites 456 P 2.1031901646924682e-15 pairs 24.589520493628815
+Si N 48 R 5 sites 2112 P 2.10531702172636e-15 pairs 24.61438671614158
+Si N 64 R 8 sites 8628 P 2.1058402591825463e-15 pairs 24.620504164942894
+Si N 96 R 12 sites 28928 P 2.1059783915043284e-15 pairs 24.622119143756656
+SHA256 a9315b28ddf9bad3cce765a2db7d5b05fb8cb3e1130d0f43db6fdcc201ff38a1
+(0.0, 0.0) (np.float64(0.0), np.float64(8.969019451956744e-17))
+(1.0, 0.6) (np.float64(0.0), np.float64(1.1102230246251565e-16))
+(-1.0, 1.0) (np.float64(2.220446049250313e-16), np.float64(2.220446049250313e-16))
+(0.0, 1j) (np.float64(1.0146536357569526e-17), np.float64(1.7938038903913487e-16))
+(0.25j, (0.6+0.55j)) (np.float64(3.7737351968725e-18), np.float64(6.546139416680338e-17))
+((0.6+0.55j), (-0-0.25j)) (np.float64(1.0104052610941957e-17), np.float64(6.546139416680338e-17))
+PASS equations of motion are the functional derivatives of the energy 21.8989795030 21.8989795026
+PASS bracket formula for twelve arbitrary constants worst relative error 1.8e-15
+PASS configuration record, arbitrary constants 0 max residual 1.8e-09
+PASS configuration record, arbitrary constants 1 max residual 6.7e-10
+PASS configuration record, arbitrary constants 2 max residual 8.2e-10
+PASS order defect of metric commutator 2.252, residual 5.9e-10
+PASS order defect of geometric momentum commutator 0.801, residual 2.2e-09
+PASS order defect of scalar commutator 0.503, residual 2.9e-10
+PASS order defect of scalar momentum commutator 1.353, residual 1.0e-09
+PASS order defect of vector commutator 0.504, residual 1.4e-09
+PASS order defect of vector momentum commutator 1.144, residual 1.1e-09
+PASS without the constraint term the geometric momentum disagrees size 1.178
+PASS rejected: kinetic coefficient -1/3 in place of -1/2 configuration records differ by 1.486
+PASS rejected: curvature sign reversed (no light cone) configuration records differ by 4.504
+PASS rejected: no spatial curvature term configuration records differ by 2.252
+PASS rejected: scalar with its own light cone configuration records differ by 0.101
+PASS rejected: vector with its own light cone configuration records differ by 0.054
+PASS rejected: massive vector without its Gauss term configuration records differ by 0.509
+PASS rejected: curvature-squared term with the same record configuration records differ by 0.040
+PASS a trace term a3 is allowed (canonical change of variables)
+PASS fixed background: matter record agrees although the momentum density is 0.68 residual 1.0e-09
+PASS two-form obstruction equals the relabelling of the metric -2.70269558 -2.70269558
+PASS finite steps, admissible data (Kasner) disagreement 1.8e-02 1.8e-03 2.0e-04, order 3.31 3.14
+PASS finite steps, momentum constraint violated disagreement 3.9e-02 1.1e-02 2.8e-03, order 1.84 1.96
+orders.py: 24 passed, 0 failed
+   energy density between -2.347 and -1.782, smallest c^2-|d|^2 = 3.120, largest |d| = 0.333
+PASS data describe timelike clocks with positive weight
+PASS equations of motion in clock time are the functional derivatives 12.99131745 12.99131745
+PASS clock energies commute bracket -2.0e-13, size of the terms 387.7
+PASS order of clock advances is invisible in every entry of the record largest disagreement 5.5e-06
+PASS the dust clocks advance by the stated proper time
+PASS bracket of clock energies for arbitrary constants largest value 4.026, largest deviation 1.4e-10
+PASS scalar clock: equations of motion 5.24110670 5.24110670
+PASS scalar clock: order of advances is invisible in every entry largest disagreement 1.9e-06
+PASS scalar clock: bracket for arbitrary constants largest value 0.323, largest deviation 2.0e-13
+PASS clocks share the light cone of all fields: common speed closes, different speeds do not disagreement 1.9e-05, 7.0e-01, 7.0e-01
+PASS general bracket for clocks of another kind -3.85548368 -3.85548368
+PASS the weight of every clock is conserved rate 6.7e-07 against 2.3
+PASS homogeneous universe: Friedmann's equation with the weight of the clocks as dust 3.14005917 3.14005917
+PASS rejected: kinetic coefficient -1/3 largest disagreement 3.1e+00
+PASS rejected: vector with its own light cone largest disagreement 1.0e-01
+PASS rejected: mass without the Gauss term largest disagreement 1.6e-01
+PASS rejected: curvature-squared term largest disagreement 1.0e+00
+clocks.py: 17 passed, 0 failed
+PASS forty terms, c^2 = +1.0: the laws that close are the cosmological constant, Einstein, and five renamings of the momentum [dimension 7, next singular value 9e-06 against 1e-13]
+PASS forty terms, c^2 = -0.7: the laws that close are the cosmological constant, Einstein, and five renamings of the momentum [dimension 7, next singular value 9e-06 against 7e-14]
+PASS c^2 = 0: every term without derivatives of the metric closes, and otherwise only renamings [dimension 19 = 15 + 4]
+PASS laws that do not close: curvature squared, kinetic coefficient 1/3, fourth powers of the rate, square root of the rate, curvature times rate, not a gradient
+PASS the identity (6.13) behind step 1 of the proof holds for Lagrangians of any form [exp(R/5+v.v) 8e-10, Ric.v.v 6e-13, lapRic.v 3e-12, R sqrt(1+v.v) 5e-10]
+PASS three dimensions of space: the symmetric form in four arguments vanishes, and it determines Phi; in two dimensions neither holds
+PASS a tilt changes H_y by -gamma_y H_e^2, so commuting advances need gamma_y = 0
+PASS with a constant c^2 the pressure -H_s/H_e and rho + P = -H/(s H_e) are the same on all instants
+PASS rho + P from the inertia: H_e/(2 s H_y) times 1 - v^2/c^2 is -H/(c^2 s H_e)
+PASS clocks with their own energy: at rest c^2 = E_0/m with 1/2m = dE/d(p^2) at fixed weight
+PASS without matter: a function of the energy density used in its place multiplies gamma by the square of its derivative
+PASS a scalar closes when its Lagrangian is any function of X = (rate^2 - c^2 |grad|^2)/2
+PASS equations of motion obtained by differentiation agree with finite differences of the clock energies
+PASS the relation {E(n),E(m)} = J(xi) holds for four laws of different form [largest deviation 2e-14]
+PASS and fails for six others [smallest deviation 1e-02]
+PASS closure and one metric of events: Born-Infeld scalar, clocks: dust [order leaves 2e-08, metric of an event changes by 2e-08]
+PASS closure and one metric of events: Born-Infeld scalar, clocks: stiff fluid [order leaves 1e-08, metric of an event changes by 2e-09]
+PASS closure and one metric of events: matter that feels curvature, clocks: dust [order leaves 2e-05, metric of an event changes by 4e-06]
+PASS closure and one metric of events: matter that feels curvature, clocks: stiff fluid [order leaves 1e-05, metric of an event changes by 1e-06]
+PASS closure and one metric of events: four derivatives of the metric, clocks: dust [order leaves 2e-08, metric of an event changes by 1e-08]
+PASS closure and one metric of events: four derivatives of the metric, clocks: stiff fluid [order leaves 1e-08, metric of an event changes by 2e-09]
+PASS closure and one metric of events: Einstein and Klein-Gordon, clocks: dust [order leaves 2e-08, metric of an event changes by 2e-08]
+PASS closure and one metric of events: Einstein and Klein-Gordon, clocks: stiff fluid [order leaves 2e-08, metric of an event changes by 2e-09]
+PASS neither closure nor a metric of events: curvature squared added [order leaves 1e-01, metric of an event changes by 2e-03]
+PASS neither closure nor a metric of events: fourth power of the momentum added [order leaves 4e-01, metric of an event changes by 8e-02]
+PASS neither closure nor a metric of events: Born-Infeld scalar with its own speed [order leaves 5e-02, metric of an event changes by 5e-04]
+PASS neither closure nor a metric of events: curvature coupling without its partner terms [order leaves 1e+00, metric of an event changes by 1e-02]
+PASS neither closure nor a metric of events: a function of Einstein's energy, with matter [order leaves 4e-01, metric of an event changes by 5e-02]
+PASS neither closure nor a metric of events: Galilean matter [order leaves 2e-01, metric of an event changes by 2e-03]
+PASS clocks whose rate depends on the matter at their place close as well [2e-08, 2e-08]
+PASS clocks whose rate depends on the curvature do not [2e-01, 2e-01]
+PASS evolved along three processes: one Lorentzian metric at common events for three laws outside the class [Born-Infeld scalar 6e-09, lengths differ by 6e-03; matter that feels curvature 9e-06, lengths differ by 2e-02; four derivatives of the metric 6e-09, lengths differ by 6e-03]
+PASS and none for two others [curvature squared added 7e-04; fourth power of the momentum added 1e-02]
+laws.py: 33 passed, 0 failed
+PASS largest ambiguity is twice the distance to the record 2.965954 2.965954
+PASS GHZ phase: invisible to every observable on fewer than all parties, ambiguity 2 on all of them
+PASS a finite record closes after at most d^2 - dim S steps dimensions 2 3 4 5 6 7 8 9
+PASS closed algebraic record, finite dimension: distinguishability constant
+PASS a record that is not closed can gain distinguishability (witness of missing information) 0.176
+PASS closed record evolving by a channel never gains distinguishability
+PASS several clocks: the consistent subspace is found 3
+PASS inside it the order of the clocks is invisible, outside it is not
+PASS three boosts: sum of squares 2|d|^2 and decoder
+PASS Einstein residual bounded by the disagreement of an observer and three neighbours, constant one attained
+PASS boost response on the three parts of a symmetric tensor: 6, 2 and 8 6.000000 2.000000 8.000000
+PASS boost response of the residual between 2 and 8, of a field strength exactly 2 2.072 7.106
+PASS quadratic Weyl action of a wave is |box h|^2 (variation 2 box^2 f)
+PASS extra spin-two mode at m^2 = M^2/(4 beta)
+PASS two histories with the same amplitude and rate but different futures
+PASS residues of the two spin-two poles have opposite sign
+PASS on shell the Weyl-squared term is a contact term plus shifts of G and Lambda
+PASS Weyl curvature scalar rescales covariantly onto the calibrated record -0.142127451 -0.142127451
+PASS calibrated action: M^2/2 (R - 2 Lambda) - 3 M^2 B^2 with Lambda = M^2/(16 alpha)
+PASS frame-dragging field: all five components free under the momentum constraint
+PASS energy constraint is solvable outward from a plane
+PASS tidal field from the record equals the electric Weyl tensor
+PASS frame-drag field from the record equals the magnetic Weyl tensor up to orientation sign +1
+PASS momentum constraint is the mixed Ricci component
+PASS uniform recovery bound on energy-bounded states
+structure.py: 25 passed, 0 failed
+PASS Einstein equation with scalar matter, all components
+PASS rejected: a wrong matter weight in the metric function
+PASS metric function independent of the path of slices
+PASS radial derivative is 8 pi G3 R times the energy density
+PASS time derivative is 8 pi G3 R times the flux
+PASS boundary amplitudes
+PASS metric function from the radial derivative of the disk entropy
+PASS rejected: the same formula without the boundary amplitude
+PASS clock rate at infinity: dH/dH0 = exp(-nu_inf)
+PASS energies compose with a gravitational deficit
+PASS frequency of one quantum in the presence of energy h0
+PASS energy bound
+PASS mode evolution in the proper time of distant observers 4.7e-15
+PASS closed form of the metric function of the pulse 5.15e-17
+PASS evolution between curved instants is generated by the stated energy 0.559604473 0.559604473
+PASS any order of the clocks gives the same record on arbitrary instants 3.1e-07
+PASS rejected: tilt term with the wrong strength 8.5e-01
+PASS an incomplete instant has the record of flat space while the axis later carries a wave field on the instant 0e+00, later 1.00, wave equation 2e-07
+PASS control: a complete instant with the same tilt inside R = 5 records the wave
+sector.py: 19 passed, 0 failed
+PASS correlators satisfy P = V X
+PASS correlator against direct integration
+PASS disk formula, field at rest relative errors -0.0073 -0.0019 -0.00047
+PASS rejected: disk formula without the square of the field, at rest
+PASS disk formula, field moving relative errors 0.0058 0.0014 0.00036
+PASS disk formula, field constant relative errors -0.00061 -0.00015 -3.8e-5
+PASS rejected: disk formula without the square of the field, constant
+PASS metric function at T = 0 from relative entropies largest error 0.0016 0.00041 0.0001 for 4, 8, 16 sites per width
+PASS metric function at T = 1 from relative entropies largest error 0.0052 0.0014 0.00036 for 4, 8, 16 sites per width
+PASS metric function at T = 2 from relative entropies largest error 0.018 0.0045 0.0011 for 4, 8, 16 sites per width
+PASS field recovered from relative entropies between coherent states
+information.py: 11 passed, 0 failed
+PASS a geometry that responds linearly to energy is sharp on eigenstates and random on superpositions
+PASS only the effects 0 and 1 are sharp on every pure state
+PASS response needs noise: joint state positive iff (noise of p)(noise of matter) >= 1/4
+PASS X is a boost for the scalar and the vector
+PASS no component of the stress is a scalar: X^k S(v) = -s1 s2 pi v^{kj} d_j phi
+PASS scalar field: closed noise acts only through the scalars 15 quadratic densities, 2 scalars, rest 2e-10
+PASS Maxwell field: closed noise acts only through the scalars 21 quadratic densities, 2 scalars, rest 2e-09
+PASS two orders of advance: noise in stress or momentum leaves the defect of Theorem 13.4(a) largest defect 1.54, deviation from the formula 2e-06
+PASS two orders of advance: noise in scalars leaves none
+PASS clocks with weight (dust, radiation, stiff fluid): the defect is that of ideal clocks times H_e^2 largest defect 1.570, deviation 6e-08, without the factor 1e-01
+PASS clocks with weight: noise in scalars leaves none
+PASS empty space: momentum left by the order = tilt x heat momentum/(tilt x heat) = 0.9881, 1.0000, 0.9854
+PASS empty space: a bounded reading shows the order as predicted, without friction and with it, at small and large strength reading/prediction = 1.0009, 0.9957, 0.9957, 1.0071
+PASS empty space: with friction, the part of second order in the noise is zero under time reversal or CPT, and not zero without them second-order part/first-order part = 0.0e+00, 9.1e-17, 1.8e+00
+PASS least heat of two masses is 4 hbar G sqrt(m1 m2)/r^3
+PASS equal masses: W1 + W2 >= 4 hbar G m^2/r^3 along the line of centres, the bound of Fabiano et al., and this is half of the heat 4.00000
+PASS moving masses entangle below W1 W2 = (hbar K)^2 and not above
+PASS copper in alternate layers: at least 2e-15 W/kg 2.29e-15 W/kg
+PASS silicon: at least 2.1e-15 W/kg, which breaks 25 Cooper pairs per second and mm^2 on a chip of 0.5 mm 2.11e-15 W/kg, 24.6 pairs
+PASS an attraction smeared over r0 leaves about 0.1 hbar G/r0^3, whatever the lattice 0.139, 0.138, 0.139
+PASS published numbers: about four unpaired electrons in the pads of the best qubit; silicon now releases two thousand times the bound 4.0, 2039
+PASS redshift between two Josephson junctions 7.2 cm apart at 300 microvolt: 2.35e-21 V
+PASS equal clocks: largest visibility is 1/(1+sin(theta/2)) (semidefinite program) -2.3e-09 -2.6e-08 -5.4e-10 -2.4e-10 -1.1e-09 -1.6e-10 -5.1e-11
+PASS without the no-entanglement condition the visibility can be 1
+PASS P + Q <= 2 decides the semidefinite program for unequal phases and visibilities 299 of 299, 182 allowed
+PASS the region is |Im a| + |Im b| <= sqrt((1 - (Re a)^2)(1 - (Re b)^2)) 100000 points
+PASS one measurement and one classical bit reach every point of the region 3006 points, deviation 1e-12
+PASS an earlier necessary condition admits impossible data and excludes no possible ones 191 impossible points admitted
+PASS common phase: product form (1-v1)(1-v2) >= v1 v2 sin^2(theta/2)
+PASS trade-off: v1 = 0.9 at phase 1 leaves v2 at most 0.33 0.3259
+PASS altered bounds with half or twice the phase fail
+PASS noise matrix criterion V + iA_S >= 0 agrees with the partial transpose of the channel 114 of 114
+PASS two clocks at the threshold V1 V2 = beta^2 do not entangle; at 0.9 of it they do
+PASS two clocks alone: common noise makes their disagreement as small as one likes
+PASS two to five clocks: the inside of the cone is realized by a finite noise matrix, the outside is excluded 120 and 90 cases
+PASS three clocks: the cone is det C >= B^2
+PASS the product bound alone admits impossible correlated noise 564 of 2000
+PASS clocks at distances 1, 1, 2: the product 1/2 is approached
+PASS an equilateral triangle gives no bound
+PASS independent advances: positive for all of them iff det V(i) >= (c_i beta)^2 531 cases, 199 allowed
+PASS noise on the advancing clock alone: positive iff s t v1 v2 >= (s+t)^2 beta^2/4 592 cases
+PASS at the least noise: one-sided noise fails for unequal advances, shared noise passes for all
+PASS noisy classical channel: advancing clock 1 or clock 2 first gives the same state
+PASS that channel does not entangle, and it has the full gravitational phase
+PASS independent noise: threshold sqrt(1+sin^2)-sin, stricter than the bound for correlated noise
+INFO sqrt(dT1 dT2) for 1 mm, 1 year: 1.66e-34 s; optical clocks at 1e-18: 3.2e-11 s
+INFO phase for 1e-14 kg, 100 um superpositions along the line of centres, 1 mm apart, per second (leading order in dx/d): 0.001
+INFO theta 0.10  largest classical visibility 0.9524
+INFO theta 0.50  largest classical visibility 0.8017
+INFO theta 1.00  largest classical visibility 0.6759
+INFO theta 1.57  largest classical visibility 0.5858
+classical.py: 45 passed, 0 failed
+PASS the exchange turns a x b into b x a
+PASS Hamiltonian-noise part of the defect is even, noise-noise and Hamiltonian parts are odd
+PASS control: without irreducibility the exchange can fail
+PASS the sum of a transition and its reverse is twice the mixed part, for any noise, any Hamiltonians and any further derivation
+PASS it needs no product of operators at one side: only the terms l A dl and dl A l enter
+PASS the diagonal of this equation detects every component of nonzero weight [25 random triples of cubic polynomials]
+PASS scalars pass: u v, w^2 and w u v
+PASS R_ZZ and R_thth are a common factor times the wave equation
+PASS R_TT, R_RR, R_TR contain no exponential, are linear in nu and quadratic in psi
+PASS with (11.2) and the wave equations these components vanish, every term being linear or quadratic in the fields
+PASS linear x cubic and quadratic x quadratic: commutator = i hbar x bracket, no ordering term
+PASS control: cubic x cubic does have an ordering term, so higher orders need Theorem 14.3
+PASS finite cutoff: identical invariant multisets for opposite momenta, asymmetric half-ball fails
+PASS exact at order zero implies exact at every order
+PASS control: not exact at order zero, not exact later
+PASS coupled wave equations: sources in a slab of two steps generate all of them; one step is not enough [rank 96 of 96; 80]
+PASS the gradient term of the field is the clock term, plus two terms with the factor 1/m^2
+PASS dust at rest has the energy density 2n for every mass m, so that G keeps its value; sqrt(n) exp(-imt) would give 2 m^2 n
+PASS control: at finite m the field equation leaves the coherent states (spin 1, residual 1/4), so the fluid is a limit only
+PASS three internal spins J: beta = -J sum cos(theta_i) d phi_i, and the last term grows like J only
+PASS every equation of state rho(nu) gives one potential v(n) with the same density of clocks, energy density, pressure and sound
+PASS its small waves: sound of the equation of state for a convex potential, sqrt(m^2 + k^2) - m instead of zero for dust [deviation 2e-06]
+PASS control: a concave potential, as sound faster than light would need, has growing waves
+PASS clocks that swirl: density, velocity and the reading of every labelled clock approach those of free fall and proper time as 1/m [errors 0.0056, 0.0044, 0.0023 at m = 60, half of those at m = 30; vorticity 0.21]
+PASS control: without the internal state the clocks would be at rest [speed up to 0.25]
+PASS the field of fixed length: rho + P = nu rho', readings advance at rho' = sqrt X, sound at the speed of light
+PASS the kernel with one contraction converges to the momentum density as the cutoff is removed [4.2e-02 1.1e-02 2.7e-03 6.8e-04]
+PASS control: without the exchange of the two advances it does not
+PASS homotopy for one argument: alpha P = 1, and 1 - P alpha moves a source into the slab
+PASS homotopy for two arguments: the kernel changes by P of explicit kernels and ends in the slab
+PASS control: the retarded inverse alone leaves sources that reach the end of time
+PASS the noise form vanishes for the quantum interaction and not for the classical channel
+PASS unit visibilities with a phase lie outside the classical region, and the state is entangled [purity 0.903]
+PASS relative quantum correction to Newton's law at 1 mm [3.41e-64]
+quantum.py: 34 passed, 0 failed
+PASS tilt of the clock energy is Q, tilt of H_y is half the y-derivative of Q
+PASS norm of the normal part of an advance is -c^2 H_e^2 exactly when Q = 0
+PASS a perfect fluid with any equation of state solves Q = 0
+PASS pressure -H_s/H_e, velocity 2 H_y j/H_e and (rho+P) gamma^2 = H_e/(2 s H_y)
+PASS (7.12): the change from (density, gamma^2) to (e, y) degenerates only at the speed 1/c_s
+PASS H_e = gamma/rho' and H_y = 1/(2 s nu gamma rho'^2), so density and gamma are functions of H_e and H_y
+PASS change of the lapse under a tilt: X H_e = -2 H_e H_y j, for every clock energy with Q = 0
+PASS without dependence on the spacing of the clocks, Q = c^2 (h - 2z h')(h + 2(1-z) h'), so H^2 = const (e^2 - c^2 y)
+PASS several fields with couplings that depend on the scalars: the bracket contains the matrix products s1 s2, b1 b2 and b3 b4
+PASS outside the class: a scalar with the Lagrangian X^2 closes with speed 1, although its waves travel at 1/sqrt(3)
+PASS Lemma 6.3: divergence and gradient of the trace are independent functions of the first derivatives of p
+PASS exact inhomogeneous dust universe: the record of a tilted instant returns the four-dimensional metric [largest tilt 0.13, deviation 7e-19]
+PASS Q = 0: dust
+PASS Q = 0: stiff fluid (massless scalar)
+PASS Q = 0: radiation
+PASS one metric of events, clocks: dust, c^2 = 1.0 [metric agrees to 4e-07, recorded lengths differ by 3e-02, signature -+++]
+PASS one metric of events, clocks: dust, c^2 = 1.3 [metric agrees to 2e-06, recorded lengths differ by 3e-02, signature -+++]
+PASS one metric of events, clocks: stiff fluid (massless scalar), c^2 = 1.0 [metric agrees to 4e-08, recorded lengths differ by 6e-03, signature -+++]
+PASS one metric of events, clocks: stiff fluid (massless scalar), c^2 = 1.3 [metric agrees to 2e-07, recorded lengths differ by 7e-03, signature -+++]
+PASS one metric of events, clocks: radiation, c^2 = 1.0 [metric agrees to 5e-08, recorded lengths differ by 1e-02, signature -+++]
+PASS one metric of events, clocks: radiation, c^2 = 1.3 [metric agrees to 2e-07, recorded lengths differ by 1e-02, signature -+++]
+PASS no metric of events: clocks with Newtonian kinetic energy [mismatch 2e-02 against 4e-07]
+PASS no metric of events: clocks whose energy ignores motion [mismatch 2e-03 against 4e-07]
+PASS no metric of events: clocks with another limiting speed than the fields [mismatch 1e-03 against 4e-07]
+PASS no metric of events: a scalar with its own speed [mismatch 5e-05 against 4e-07]
+PASS no metric of events: a vector with its own speed [mismatch 1e-04 against 4e-07]
+PASS no metric of events: gravity with its own speed [mismatch 7e-04 against 4e-07]
+PASS no metric of events: another kinetic coefficient [mismatch 1e-03 against 4e-07]
+PASS one metric of events with a massless vector and Gauss's law [metric agrees to 4e-07]
+PASS no metric of events: a massless vector without Gauss's law [mismatch 2e-04 against 4e-07]
+PASS Einstein's equation for the reconstructed metric, clocks: dust [residual 6e-07, curvature 1.2, clocks 1.7, scalar 0.05, largest pressure 0.00]
+PASS Einstein's equation for the reconstructed metric, clocks: radiation [residual 3e-07, curvature 0.9, clocks 0.6, scalar 0.03, largest pressure 0.80]
+PASS Einstein's equation for the reconstructed metric, clocks: stiff fluid (massless scalar) [residual 2e-07, curvature 0.7, clocks 1.8, scalar 0.03, largest pressure 2.42]
+PASS changing any single constant, or the energy of the clocks, shows in the recorded lengths alone [closed 3e-06, altered at least 2e-04]
+PASS c^2 < 0 also closes, and the metric of events is then Riemannian [disagreement 2e-06, signature ++++]
+PASS c^2 > 0: waves on a homogeneous record stay bounded and obey the wave equation [deviation 4e-05]
+PASS c^2 < 0: they grow like exp(k t/a), so no evolution depends smoothly on the record [growth at k = 6: 5.6; per wave number 0.40, limit 0.43]
+PASS sound among the clocks (radiation, stiff fluid) follows the linear equations with c_s^2 = dP/drho and stays bounded [deviation 6e-06, 2e-05]
+PASS c_s^2 = -1/2: density waves grow the faster the shorter they are, so no evolution depends smoothly on the record [growth at k = 1..6: 0.55 0.74 1.11 1.73 2.75 4.41]
+PASS a clock at rest with weight needs c^2 != 0
+PASS degenerate case c^2 = 0: H = e sqrt(y)/sqrt(q) is an admitted clock energy, satisfies (7.2), has no weight at rest, and its form of events is degenerate
+spacetime.py: 41 passed, 0 failed
+PASS 249 default checks in nine programs

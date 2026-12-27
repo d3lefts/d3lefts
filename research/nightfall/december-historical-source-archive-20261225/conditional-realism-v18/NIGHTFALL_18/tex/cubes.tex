@@ -1,0 +1,25 @@
+\subsection{Separating formal representations}
+
+Order real formal series by the sign of the first nonzero coefficient \cite{BWGNS}. A formal state is a $\mathbb C[[\hbar]]$-linear functional of unit value on one, real on Hermitian elements and nonnegative on $B^*\star B$. Here we work on an actual open set $\mathcal U$ of smooth fields on a compact slice.
+
+\begin{theorem}[Local families of formal states]\label{thm:formalstates}
+For every record $z$ and every open neighbourhood of $z$ in $\mathcal U$ there is a formal state obtained by coefficientwise averaging over a compact set in that neighbourhood containing $z$. The resulting family separates symbols, and its cyclic representations have faithful direct sum over the formal ring.
+\end{theorem}
+\begin{proof}
+Choose a countable sequence $v_j$ of smooth directions with dense linear span in the field chart. Take positive numbers $\epsilon_j$ so small that
+\[
+       K=\left\{z+\sum_{j\ge1} t_j\epsilon_j v_j:\ -1\le t_j\le1\right\}
+\]
+lies in the prescribed neighbourhood, with uniform convergence in each smooth seminorm. Indeed bound the first $j$ seminorms of the $j$th summand by $2^{-j}$ and require summable bounds small enough for the finitely many seminorms defining a basic neighbourhood. This is a continuous image of a compact product. Give $K$ a probability measure of full support, for example positive summable weights of total one on a countable dense subset.
+
+A smooth symbol vanishing on $K$ is flat at every point of $K$. At points represented by finitely many nonzero parameters all strictly inside their intervals, any finite list of coordinates can be varied both ways. All derivatives in the corresponding directions vanish. Density in the directions and continuity of the multilinear derivatives give all variations. Such points are dense in $K$, so the conclusion holds throughout. Uniqueness of the parameter sequence is unnecessary.
+
+Integrate each coefficient against the measure. If $B=\sum_{j\ge0}\hbar^j B_j$, take the first $k$ with $B_k$ nonzero somewhere on $K$. Lower coefficients are flat there. By the flatness assertion following \eqref{eq:actualproduct}, all terms involving them vanish there to every order. The leading term in the average of $B^*\star B$ is
+\[
+                   \hbar^{2k}
+                         \int_K |B_k|^2\,\dd\mu>0 .
+\]
+If every coefficient vanishes on $K$, the average is zero. The null space consists precisely of symbols vanishing coefficientwise on $K$, a two-sided star ideal. The quotient with inner product $\omega(B^*\star C)$ and left multiplication is thus a cyclic formal pre-Hilbert representation. A nonzero coefficient at any chosen $z$ gives a nonzero action on that cyclic vector. Averages themselves distinguish nonzero symbols by shrinking the neighbourhood around a point where a real or imaginary coefficient has fixed nonzero sign.
+\end{proof}
+
+The sizes of the compact sets, their measures and the chosen directions are auxiliary. No invariant vacuum or preferred representation is asserted. Point evaluation alone would fail the flatness argument. Formal positivity permits coefficients of either sign after the leading one.

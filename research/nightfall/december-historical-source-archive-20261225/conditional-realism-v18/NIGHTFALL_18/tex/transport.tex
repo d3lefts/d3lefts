@@ -1,0 +1,36 @@
+\section{Changing the presentation of a history}\label{sec:transport}
+An algebra may contain enough information to reconstruct a history while saying little about which operations a clock implements. For instance put the matrix algebra of a qubit in every time slab, with identity inclusions. Every inclusion is an isomorphism. Independently assign the two clocks the Pauli generators $X,Z$. Their two orders act differently on some states. Here is the additional test needed to connect the two assertions.
+
+For reading graph $\tau$ let $\iota_\tau:\Alg_\tau\to\Alg$ identify a slab algebra with a history algebra. Let $J_\tau:\cB\to\Alg_\tau$ identify the same physical labels on a common data algebra, and write $L_\tau=\iota_\tau J_\tau$. Assume these are single-valued $*$-isomorphisms, twice differentiable in constant reading directions on a common invariant algebra. We write later observables as observables at an earlier reading.
+
+\begin{proposition}[Test for prescribed generators]\label{th:transport}
+The pullback and labelled state are
+\[
+ \beta_{2,1}=L_1^{-1}L_2,\qquad
+ \omega_2=\omega_1\beta_{2,1},\qquad
+ \omega_j=\omega L_j,\qquad
+ \beta_{3,1}=\beta_{2,1}\beta_{3,2}.
+\]
+Suppose independently specified derivations $D_\tau(n)$ have unique transport. They give this pullback on every path precisely when, on generating data,
+\begin{equation}\label{e:bridge}
+ \partial_n L_\tau(a)=L_\tau(D_\tau(n)a).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Cancel adjacent presentations. Differentiating along a path gives $\dot\beta=\beta L_\tau^{-1}\dot L_\tau$ with initial identity. Differentiating multiplication and involution shows that $\delta_n=L_\tau^{-1}\partial_n L_\tau$ is a $*$-derivation. Equality on generators therefore suffices by uniqueness, and differentiating actual transport proves necessity. In particular
+\[
+ \partial_n\delta_m-\partial_m\delta_n+[\delta_n,\delta_m]=0,
+\]
+since $\partial_n\delta_m=-\delta_n\delta_m+L_\tau^{-1}\partial_n\partial_mL_\tau$. A global presentation fixes holonomy as well. The differential equation alone is local.
+\end{proof}
+
+\begin{example}[A flat connection with noncommuting instantaneous energies]
+On a finite-dimensional space take Hermitian $A,B$ with $[A,B]\ne0$. Set
+\[
+ W=e^{-i\tau^2B/\hbar}e^{-i\tau^1A/\hbar},\quad
+ h_1=e^{-i\tau^2B/\hbar} A e^{i\tau^2B/\hbar},\quad h_2=B .
+\]
+On the kinematical space $L^2(\R^2)\otimes\mathbb C^d$ take $P_i=-i\hbar\partial_i$. Since $i\hbar\partial_i W=h_iW$, the constraints $P_i+h_i=WP_i W^*$ strongly commute on the domains given by unitary conjugation. The solution sections $\psi(\tau)=W(\tau)\psi_0$ carry the inner product obtained by evaluation at any reading. Nonzero sections are not square integrable in the two readings.
+
+For $L_\tau(a)=W^*aW$, \eqref{e:bridge} holds with $D_i(a)=i[h_i,a]/\hbar$. The propagator from $s$ to $t$ is $W(t)W(s)^*$. The term $\partial_2 h_1=-i[B,h_1]/\hbar$ cancels the commutator in the curvature. This mechanism uses explicit reading dependence. Theorem~\ref{th:orbit} assumes constant energies.
+\end{example}

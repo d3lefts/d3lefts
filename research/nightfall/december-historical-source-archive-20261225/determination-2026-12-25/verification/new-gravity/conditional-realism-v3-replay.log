@@ -1,0 +1,8 @@
+checksums: ok
+orders.py: 24 passed, 0 failed
+clocks.py: 17 passed, 0 failed
+structure.py: 24 passed, 0 failed
+sector.py: 17 passed, 0 failed
+information.py: 11 passed, 0 failed
+classical.py: 17 passed, 0 failed
+total: 110 checks passed

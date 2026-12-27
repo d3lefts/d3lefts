@@ -1,0 +1,8 @@
+PASS physical 35 k 11 regions 49 cancelled entries 50176 maximum 3/5, ties 1
+PASS physical 35 k 12 regions 1302 cancelled entries 2035712 maximum 3/5, ties 114
+PASS unit region 23303599744 k 13
+PASS physical 44 k 18 regions 49 cancelled entries 50176 maximum 3/5, ties 1
+PASS physical 44 k 19 regions 1386 cancelled entries 2207744 maximum 3/5, ties 124
+PASS unit region 243164832375 k 20
+PASS allocated grouped profiles 5805
+PASS strict product ceiling cases 8717

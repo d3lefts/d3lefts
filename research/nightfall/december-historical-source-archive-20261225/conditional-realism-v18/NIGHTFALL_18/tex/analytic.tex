@@ -1,0 +1,27 @@
+\subsection{An analytic state centred at a single record}
+The previous theorem uses a fixed domain. To work on analytic germs alone, we give a second construction that depends only on derivatives at the chosen point. Work in the fibre-analytic germ class of Proposition~\ref{prop:anfree} with locally uniform holomorphic extension on compact support. Fix $z_0$, let $\lambda(F)=F(z_0)$ and centre the local generators by subtracting $\lambda(F)$. On their real space $V$ set
+\[
+   b(F,G)=\{F,G\}-B(F,G)1,\qquad B(F,G)=\lambda(\{F,G\}).
+\]
+
+\begin{proposition}[Centred formal state]\label{prop:centred}
+The analytic germ algebra admits a faithful positive formal state with classical limit $\lambda$. The clock-energy inequalities of Theorem~\ref{thm:oneformal} hold whenever $\lambda(\mathsf P(n))>0$.
+\end{proposition}
+\begin{proof}
+Use $t^2=\hbar$ and replace a centred generator by $t y_F$. In the new PBW algebra
+\[
+ [y_F,y_G]=iB(F,G)1+it\,y_{b(F,G)}.
+\]
+Jacobi follows by separating the constant and centred terms in the original Jacobi identity. The substitution preserves brackets and is injective. In symmetric order a monomial of degree $k$ multiplied by $\hbar^r$ moves to degree $2r+k$ in $t$. Distinct original basis monomials at the least such degree remain independent by analytic freeness and PBW. Only finitely many enter at each degree.
+
+Choose a real covariance $C$ for which $C+iB/2$ is strictly positive on the complexification. Here is an explicit choice. A compatible $L^2$ inner product $C_0$ on first Euler derivatives bounds $|B(F,G)|$ by $\sqrt{C_0(F,F)C_0(G,G)}$, by choosing dual norms on canonical pairs. It leaves higher derivatives undetected. Rescale a sequence of directions $v_j$ with dense span, $j\ge1$, to be bounded in every fixed smooth seminorm. With $D_JF=\dd^m F(z_0)[v_{j_1},\ldots,v_{j_m}]$, use
+\[
+ C(F,G)=C_0(F,G)+
+ \sum_{m\ge1}\frac{2^{-m^2}}{(m!)^2}
+ \sum_{J\in\mathbb N_{>0}^m} 2^{-\sum j_i}D_JF\,D_JG .
+\]
+For a fixed finite jet order the directions are uniformly bounded. Cauchy's estimate on polydisks of radii $c_F/m$ gives $|D_J F|\le M_F(m/c_F)^m$. This proves convergence. Zero additional norm forces every derivative to vanish by density, hence the centred germ is zero by analyticity. The first-derivative bound gives nonnegativity of $C_0+iB/2$ on $u+iv$, so the extra sum gives strictness.
+
+At $t=0$ use the Gaussian state of two-point form $C+iB/2$. On the symmetric Fock space of the completion for this form take the sum of creation and annihilation with label $F$. Its commutator is $iB$ and its vacuum has these moments. A nonzero polynomial in symmetric order has a nonzero highest particle component on the vacuum, since the complexified label map is injective. Thus the expectation of its square $a^*a$ is strictly positive. Transfer these same Gaussian moments on symmetric words to the $t$-algebra coefficientwise. If an image starts with $t^d a$, the square starts in expectation with $t^{2d}\omega_0(a^*a)>0$. Odd symmetric moments vanish, so only powers of $t^2$ occur after substitution. An energy insertion contributes $\lambda(\mathsf P(n))$ at leading order. This proves the assertion.
+\end{proof}
+The auxiliary covariance specifies a choice of state. On smooth functions a germ that is flat at the centre would be invisible to this construction. Theorem~\ref{thm:prescribed} detects such functions on a fixed open domain.

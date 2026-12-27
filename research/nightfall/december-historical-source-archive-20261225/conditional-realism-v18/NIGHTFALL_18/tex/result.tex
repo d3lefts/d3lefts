@@ -1,0 +1,57 @@
+\section{A test using lengths alone}\label{sec:result}
+An observer can return to a place without returning to the same state of motion. A field of observers faces the analogous problem. Two schedules of clock advances might end with the same geometry while leaving different momenta or matter fields. How much of this hidden difference must eventually appear in spatial lengths?
+
+We make one extra comparison. After interchanging two advances, tilt both final instants by the same amount. A tilt changes the spatial slope of the reading surface while leaving one observer's reading fixed. The change of a squared length under that tilt measures a component of the clock shift. Its dependence on the preceding order is governed by the transformation law of spatial momentum. This gives an inverse problem with a particularly simple answer in three dimensions.
+
+\subsection{The canonical record}\label{sec:record}
+Let $\Sigma$ be a connected three-manifold of material labels. An instant is a smooth reading profile $\tau:\Sigma\to\R$. At an event $(x,\tau(x))$ its graph has tangents $E_i=\partial_i+\tau_i\partial_t$, where $\tau_i=\partial_i\tau$. There is initially no metric on $\Sigma\times\R$.
+
+On $\Sigma$ use the positive spatial metric $q_{ij}$ and its symmetric conjugate density $p^{ij}$ together with canonical matter pairs. Write $s=\sqrt{\det q}$ and use the canonical Poisson bracket with $\{q_{ij},p^{kl}\}=\delta^k_{(i}\delta^l_{j)}\delta$. All smearings and variations have compact support in the interior. A constant or polynomial germ always has a cutoff. Use natural local expressions under changes of spatial coordinates, without fixed tensors or distinguished orientation. Write
+\begin{equation}\label{eq:inputs}
+ \Mom(\eta)=\int\eta^ij_i,\qquad
+ j_i=-2\nabla_kp^k{}_i+j_{{\rm m}i},\qquad
+ \ee(n)=\int n e,\qquad y=q^{ij}j_i j_j.
+\end{equation}
+Coordinate volume $\dd^3x$ is implicit. Here $\{f,\Mom(\eta)\}=\Lie_\eta f$ on the basic fields for fixed $\eta$. We require $j_{\rm m}$ to contain no metric momenta. The natural density $e$ is smooth in finite jets and contains no derivatives of $p$. No energy or displacement constraint is imposed on this record.
+
+The generator of the advance by $n$ is a structural input,
+\begin{equation}\label{eq:H}
+ \Ham(n)=\int n H(e,y,s),\quad H(\lambda e,\lambda^2 y,\lambda s)=\lambda H(e,y,s),
+ \quad H_e H_y\ne0 .
+\end{equation}
+Material clocks alone do not imply this choice. Section~\ref{sec:parent} constructs a constrained system realizing it. Work on a connected open set of records admitting arbitrary small local jet variations. The density domain is invariant along positive scaling rays. In $z=e/s$, $r=y/s^2$ take the attained $r$-fibres to be intervals, with smooth extension at $r=0$ when applicable. On the physical branch each fibre reaches rest and $H<0<H_y$ there. The two inequalities express positive weight and inertia. For future-directed material motion below we further take $H_e>0$ and $w=-H>0$ throughout.
+
+\subsection{The result}
+Let $\delta_n f=\{f,\Ham(n)\}$ and define the differential operator $A$ by
+\begin{equation}\label{eq:bracket}
+ W(n,m)=\{\Ham(n),\Ham(m)\}=\int n A[m].
+\end{equation}
+A pair comparison uses the coefficient of $abc$ in the difference of the final spatial metrics for schedules $(bm,an,c\ell)$ and $(an,bm,c\ell)$. The last advance is common to both. The result is a tensor field, accessible by squared lengths. Section~\ref{sec:pairs} specifies the tilts and the numbers of observations.
+
+\begin{theorem}[Clock order and the metric of events]\label{thm:main}
+On the comparison domains below, the following are equivalent for every initial record in the indicated open set.
+\begin{enumerate}[(i)]
+\item The mixed squared-length coefficients \eqref{eq:read} vanish at every point for the tilts and spanning directions of Section~\ref{sec:pairs}, using the fixed or calibrated list of Theorem~\ref{thm:finite}. When $A$ has order at most one it suffices on each coordinate patch to take
+\begin{equation}\label{eq:triple}
+ (n_\lambda,m_\lambda)=(Y-\lambda X,\ Z-\lambda^2X+\lambda),
+ \qquad \lambda=-1,0,1 .
+\end{equation}
+\item $W(n,m)=0$ for every pair of profiles.
+\item All entries of the reduced record agree at common endpoints.
+\item For each initial record a single symmetric form $h$ on reached events induces all the spatial metrics $q_{ij}=h(E_i,E_j)$.
+\end{enumerate}
+The form is unique and is Lorentzian on the physical branch. With the split and matter variations in Theorem~\ref{thm:split}, agreement fixes a common deformation constant and the clock equation. Under the regularity hypothesis of Theorem~\ref{thm:rigid}, the gravitational density has Einstein form up to a canonical shift.
+\end{theorem}
+
+\pp{Formal comparison} Work with iterated derivations in finitely many amplitudes at a time. Equality means equality of formal coefficients. The form in (iv) then means compatible Taylor jets at the initial graph. No convergence assertion enters.
+
+\pp{Actual comparison} On a convex open domain of instants assume unique, smoothly parameter-dependent transport for the paths and their deformations, remaining in the record domain, with unique solutions of the linearized equation. On larger domains compare only fixed-endpoint homotopies through such paths. Use the corresponding sheets of path classes and compare graphs through an event only in components joined while fixing that event. A single form on the underlying events follows, for example, with simply connected base, transport throughout, and connected fixed-event fibres. Flatness alone permits holonomy. None of the bracket arguments supplies general smooth-field existence.
+
+\pp{What is counted} The pair counts measure different choices of $(n,m)$ for extracting a local coefficient. They allow derivatives, a common continuation and a tensor readout. Certifying a law requires identities over a domain of records. A finite number of experimental shots on one state does not suffice.
+
+\subsection{Relation to earlier reconstructions}
+Teitelboim obtained the deformation relations by comparing hypersurface evolutions \cite{Teitelboim73}. Kucha\v r and Hojman, Kucha\v r and Teitelboim studied the gravitational representation of that algebra \cite{Kuchar74,HKT}. Related routes use three-space actions or rigidity in a quadratic class \cite{BFO,GS}. Brown and Kucha\v r deparametrized gravity with material dust \cite{BK}, and other commuting combinations and material systems appear in \cite{KR,Markopoulou,BrownMarolf}.
+
+Here the normal bracket is initially unknown. Our test first recovers the bracket of material advances from the variation of lengths. Only afterwards do the split and regularity enter. The finite design uses redundant linear measurements, as in frames robust to erasures \cite{ACM}. Its exceptional measurements are correlated because all projected directions lose the same spatial line. Two weighted relations repair those losses.
+
+Repeated output derivatives are a classical test of observability \cite{HK}. In the present experiment one more output derivative removes all but a common line ambiguity. On the gravitational side, compare the kinetic hypotheses in \cite{FMgrav,GS}. Here the momentum dependence is initially smooth and undifferentiated. The regularity condition for higher metric jets is retained explicitly.

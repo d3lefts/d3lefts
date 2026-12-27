@@ -1,0 +1,135 @@
+\pdfoutput=1
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+latxfont.map}
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[letterpaper,textwidth=6.4in,textheight=8.9in,centering,headsep=15pt]{geometry}
+\usepackage{tikz,graphicx,xcolor,booktabs,tabularx,array}
+\usepackage{enumitem,amssymb,mathtools}
+\usepackage[hidelinks,pdftitle={A Structural Theory of Recoverability},pdfauthor={Devin J. Wright}]{hyperref}
+\urlstyle{same}
+\setlist[enumerate]{leftmargin=*,itemsep=1pt}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\raggedbottom
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{ex}[thm]{Example}
+\colorlet{slate}{black}\definecolor{teal}{gray}{0}\colorlet{mist}{black!4}
+\newcommand{\lead}[1]{\par\textbf{#1}\enspace}
+\newcommand{\capline}[1]{\par{\small\color{slate}#1\par}}
+\newcommand{\displaybox}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathfrak P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cdim}{\operatorname{cd}}
+\newcommand{\ara}{\operatorname{ara}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Ht}{\widetilde H}
+\newcommand{\negind}{\operatorname{ind}_{-}}
+\newcommand{\poly}{A_{\mathrm{poly}}}
+\newcommand{\gap}{W}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tightmath}{\setlength{\abovedisplayskip}{5.5pt}\setlength{\belowdisplayskip}{5.5pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}}
+\newcommand{\sem}{\mathrm{sem}}
+\newcommand{\ver}{\mathrm{ver}}
+\newcommand{\prdim}{\operatorname{pd}}
+\newcommand{\reg}{\operatorname{reg}}
+\newcommand{\indep}{\operatorname{Ind}}
+\newcommand{\wt}{\mathcal B}
+\newcommand{\Sect}{\S}
+\newcommand{\Cq}{\mathcal Q}
+
+\newcommand{\lk}{\operatorname{lk}}
+
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\muK}{\mu(k)}
+\newcommand{\pow}[1]{[#1]}
+\newcommand{\qe}{Q_{\epsilon}}
+\newcommand{\Bad}{\operatorname{Bad}}
+\newcommand{\loss}{\mathsf v}
+\newtheorem{principle}[thm]{Theorem}
+\newcommand{\partstart}[3]{\clearpage\renewcommand{\headername}{#3}\phantomsection\pdfbookmark[0]{#1. #2}{block#1}
+{\sffamily\small\bfseries\color{teal}PART #1\qquad\MakeUppercase{#2}}\par\smallskip}
+\newcommand{\movenext}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{link\thepage}\section*{#1}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\op}[2]{\ket{#1}\!\bra{#2}}
+\newcommand{\GME}{\mathrm{GME}}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\vis}{\nu}
+\newcommand{\Id}{\mathrm{id}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{span}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\psection}[1]{\subsection{#1}}
+\newcommand{\paperdoi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}, arXiv:\nolinkurl{#1}}
+\newcommand{\hd}{\lead}
+\setcounter{tocdepth}{1}
+\definecolor{ink}{RGB}{0,0,0}
+\definecolor{copper}{gray}{0.25}
+\definecolor{linecol}{gray}{0.65}
+\newcommand{\cU}{\mathcal U}
+\newtheorem{theorem}[thm]{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{corollary}[thm]{Corollary}
+\newtheorem{proposition}[thm]{Proposition}
+\newcommand{\IK}{\mathcal I}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\edit}{\operatorname{ed}}
+
+
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{question}[thm]{Question}
+\newtheorem{hypothesis}[thm]{Hypothesis}
+\title[A Structural Theory of Recoverability]{A Structural Theory of Recoverability}
+\author{Devin J. Wright}
+\address{NIGHTFALL Research}
+\urladdr{https://zenodo.org/communities/nightfall-research}
+\date{December 22, 2026}
+\begin{document}
+\input{opening}
+\input{edit_geometry}
+\input{physical}
+\input{universal}
+\input{profiles}
+\input{three}
+\input{geometry}
+\input{generic}
+\input{transfer}
+\input{incidence}
+\input{search}
+\input{witness}
+\input{arithmetic}
+\input{extraction}
+\input{transport}
+\input{closing}
+\input{references}
+\end{document}

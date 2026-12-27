@@ -1,0 +1,3 @@
+PASS 108 matrix actions with sign controls, six Weyl traces
+PASS 17 exact packet polynomials and 1681 pairs of derivative orders
+PASS four two-particle coefficients and truncation failure outside vacuum sector

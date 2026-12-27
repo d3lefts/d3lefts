@@ -1,0 +1,7 @@
+PASS 18 sites, determining sets by size {0: 0, 1: 0, 2: 0, 3: 0, 4: 1}
+PASS observable and group budgets for m=13..1024
+PASS two surviving label-one vertices for m=13,14,15
+PASS 22 sites, determining sets by size {0: 0, 1: 0, 2: 0, 3: 0, 4: 1}
+PASS observable and group budgets for m=13..1024
+PASS two surviving label-one vertices for m=13,14,15
+PASS three target pivots and 500 exact Gram tests, including zero pivots

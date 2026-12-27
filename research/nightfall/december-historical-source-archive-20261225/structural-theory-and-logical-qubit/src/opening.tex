@@ -1,0 +1,50 @@
+\thispagestyle{first}
+\pdfbookmark[0]{Overview}{start}
+{\sffamily\small\bfseries\color{teal}NIGHTFALL\qquad\textcolor{slate}{RESEARCH IN MATHEMATICS}}\par
+\vspace{10pt}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont A Structural Theory of Observation,\\Optimization and Certification\par}
+\vspace{5pt}
+{\sffamily\large\color{teal}Finite classification, polynomial collisions and quantum recovery\par}
+\vspace{10pt}
+{\large Devin J. Wright}\hspace{10pt}{\color{slate}Independent researcher}\par
+\vspace{5pt}\textcolor{teal}{\rule{\linewidth}{1.2pt}}
+
+\subsection*{Abstract}
+Which features of a hidden instance can finite observations determine, and what does it cost to return a witness? We prove an equivalence for parameter families over a real number field. The algebraic sets are precisely the loci of failure of injectivity at every positive power for polynomial families, and precisely the loci where a rationally phased quantum memory permits perfect recovery at a specified first order. More generally we characterize both exact quantum orders as functions of the parameters. Every admissible pair of functions has a product-phase realization. Powering the parameters makes their exact orders uniformly eventually periodic. An approximate order can fail that uniformity.
+
+The proof combines three results. For affine observations, we compute the charges for certificates, adaptive recognition and certified optimization in block models, and analyze failure of homological lower bounds under overlap. For polynomial systems, an effective power-sum theorem gives a finite catalogue of torsion cosets controlling high powers. For a logical qubit, determination uses all marginals through an order against arbitrary competitors. Recovery uses one chosen region and a known encoder.
+
+On $17m+1$ sites with $m\ge2$, put $b=5m+1$. The attainable orders are precisely $b\le K\le Q\le b+m$. On $[b,b+m]$ the product-phase visibilities are exactly the nondecreasing log-concave sequences in $[0,1]$ ending at one, with initial zeros allowed. Two coupled blocks realize every $(y,x,1)$ with $0\le y\le x\le1$. Coupling sustains signal $a$ across the full gap at infidelity $\epsilon$ for $0<a<1-2\epsilon$, with a uniform error bound $O(\sqrt\delta/a)$ for marginal error $\delta$. The $1/a$ dependence is sharp at this exponent.
+
+\displaybox{\textbf{One loss, three readings.}\enspace For the smallest number $v$ of failed conditions among competing repairs, one memory has recovery size $b+v$. A polynomial comparison problem detects $v\le u$. With a common equality interface, finding and certifying a repair has the same optimal charge before and after this translation.}
+\vfill
+\capline{The arithmetic statements use the imported power-sum theorem identified in Part II. The supplement distinguishes the archived Lean result, finite computations and new written proofs.}
+
+\movenext{How to read the results}
+Each part asks what a given record still permits. A positive answer to a decision problem may have a short certificate even when discovering a witness is costly. A physical channel may fail to recover a qubit even when the local data determine one target uniquely. Keeping the observation rule fixed lets us compare the costs without equating them.
+\par\smallskip\begingroup
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{.26\linewidth}Xr@{}}
+\toprule
+Question & \textbf{Result and location} & \textbf{Page}\\\midrule
+\hyperref[joint]{Which sets occur?} & Theorem A characterizes both order functions. Theorems B and C give prices and arithmetic consequences. & \pageref{joint}\\
+\hyperref[sec:model]{I.\quad How costly?} & The information model, interval certificates and the recovery theorem. &\pageref{sec:model}\\
+\hyperref[thm:main]{Private blocks} & Exact charges at every tolerance, followed by ordered and overlapping alternatives. &\pageref{thm:main}\\
+\hyperref[sec:sep]{Shared variables} & Algebraic and topological bounds, equality, and a fixed 52-block separation. &\pageref{sec:sep}\\
+\hyperref[sec:transport]{Evidence} & Simulation, verification costs and finite obstructions for weighted estimates. &\pageref{sec:transport}\\
+\hyperref[sec:contact]{Continuous loss} & Curvature, convolution and convergent finite intervals. &\pageref{sec:contact}\\
+\hyperref[ar1]{II.\quad Which powers?} & A uniform threshold, finite charts, closures and a collision criterion. &\pageref{ar1}\\
+\hyperref[ar7]{Finite shortcuts} & A sharp degree boundary, then the precise formal verification boundary. &\pageref{ar7}\\
+\hyperref[sec:arith]{Comparisons} & Both directions between affine arrangements and failure of polynomial injectivity. &\pageref{sec:arith}\\
+\hyperref[quantum]{III.\quad What survives?} & Determination, quantum channels and completion of a logical density matrix. &\pageref{quantum}\\
+\hyperref[stability]{Stability} & A square-root estimate against all states and a connected example attaining that exponent. &\pageref{stability}\\
+\hyperref[parity]{Composition} & A parity lemma for different local lists, then the complete product visibility curves. &\pageref{parity}\\
+\hyperref[plateau]{Fixed signal} & Constant signals, all two-block curves, fixed-error orders and uniform stability. &\pageref{plateau}\\
+\hyperref[single]{Boundary cases} & Reversed orders, mixed-state entanglement and the two exact gate prices. &\pageref{single}\\
+\hyperref[conclusion]{Evidence and limits} & Computational certificates, open problems and source attribution. &\pageref{conclusion}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\lead{Dependence of the arguments}The opening equivalence uses the later results as lemmas. Each of the three parts proves its own inputs without using the equivalence. The reverse polynomial construction and the quantum results are independent of the power-sum theorem. Within Part II, $K$ denotes a number field. In the quantum results $K$ denotes determination order. We use $k_0$ for the field whenever both occur.
+

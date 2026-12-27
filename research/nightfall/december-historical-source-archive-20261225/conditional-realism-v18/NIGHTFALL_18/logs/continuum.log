@@ -1,0 +1,6 @@
+'Continuum.wordAction' depends on axioms: [propext]
+'Continuum.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Continuum.allOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Continuum.fourCorners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Continuum.orderContradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Continuum.commonOrder' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1107 @@
+\fontsize{11.5}{15.0}\selectfont\tightmath
+\partstart{I}{Optimization and certification}{Optimization and certification}
+\section{What an optimization procedure must return}\label{sec:model}
+Let $z$ be a hidden instance in a public set $S$. Write $X_z$ for its feasible choices and $F_z$ for their losses. The data of a problem include the means of learning about $z$ and the rules for accepting a proposed answer. We write
+\[
+   \cP=(X,F,\mathcal R,\mathcal I,\mathcal O,\mathcal C,\mathcal T).
+\]
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Data & Role in a claim about cost\\ \midrule
+$X,F$ & Specify the witnesses, constraints and objective for every instance.\\
+$\mathcal R$ & Encodes the public data and the input, including precision and preprocessing.\\
+$\mathcal I$ & Specifies the allowed observations and the price of each outcome.\\
+$\mathcal O$ & Specifies how choices are constructed, updated or recovered.\\
+$\mathcal C$ & Specifies evidence for feasibility, upper and lower bounds, and its verifier.\\
+$\mathcal T$ & Specifies changes of representation and how evidence is translated.\\
+\bottomrule
+\end{tabularx}
+\subsection{Attainment, information and proof}
+Define $v(z)=\inf_{w\in X_z} F_z(w)$ with $\inf\varnothing=+\infty$. The threshold problem asks for membership in
+\[
+ B_u=\{z:\exists w\in X_z,\ F_z(w)\le u\}.
+\]
+For a nonattained finite infimum, $z\notin B_{v(z)}$. For example, minimizing $w$ on $(0,1]$ gives value zero and no zero witness. A certified upper endpoint in this paper comes with an actual feasible choice. The lower endpoint asserts an inequality for \emph{every} feasible choice.
+
+A transcript leaves a set $D$ of possible instances. If their values are bounded and finite, the best worst-case error of a scalar estimate is half the diameter of $v(D)$, by the midpoint bound and the triangle inequality \cite{traub}. A witness that must work throughout $D$ can cost more. For a finite menu with a common feasible choice and bounded losses, the narrowest valid interval on $D$ with one witness has width
+\begin{equation}\label{eq:diam}
+ \min_{w\in\bigcap_{z\in D}X_z}\ \sup_{z\in D} F_z(w)
+       -\inf_{z\in D}v(z).
+\end{equation}
+Indeed the extrema force the endpoints and a minimizing label attains them. If two instances exchange the costs $(0,1)$ and $(1,0)$, the value is known exactly, yet the width in \eqref{eq:diam} is one. The cost of proving either endpoint can add a further requirement.
+
+\subsection{Scope of the synthesis}
+The seven entries specify the task and its prices. A classification requires further hypotheses. Sections~\ref{sec:price}--\ref{sec:sep} use equality queries and finite alternatives. Sections~\ref{sec:atlas}--\ref{sec:windows} use weighted averages and finite descriptions of continuous witnesses. The next theorem serves both models. Only equality tests charge zero answers. Parts II and III realize the same finite decisions using algebraic and physical data. We build on \cite{finite,optimization}.
+\newpage
+
+\subsection{Observation, recovery and a lower bound on search}
+\begin{thm}[Observation and recovery]\label{thm:bridge}
+For each feasible instance let $P:X\to Y$ and $R:Y\to X$ map between the feasible sets of two minimization problems with losses $F,H$ and finite infima $v,a$. Suppose
+\[
+ H(Px)\le F(x),\qquad F(Ry)\le \alpha H(y)+\eta,\qquad
+ \alpha\ge1,\quad\eta\ge0 .
+\]
+Then $a\le v\le\alpha a+\eta$. Given a lower bound $\ell\le a$ and a feasible $y$ with $H(y)\le h$, the recovered witness $Ry$ has a certified interval
+\begin{equation*}
+ [\ell,\alpha h+\eta],\qquad
+ \text{width } (h-\ell)+(\alpha-1)h+\eta.
+\end{equation*}
+For a single leaf covering many instances, the same endpoints and the returned label must work on all of them. Passing to a proof system additionally requires checkable evidence for the premises and the translation.
+
+Conversely, suppose a decision problem is mapped into the instance family so that yes inputs have $v\le c$ and no inputs are infeasible or have $v>c+u$. Suppose every pulled-back query can be answered at no increase in charge for each realized answer. Every procedure returning a valid interval of width at most $u$ or establishing infeasibility induces a decision procedure whose accepting cost is at most its all-input cost.
+\end{thm}
+\begin{proof}
+The first inequality gives $a\le H(Px)\le F(x)$ for every $x$. The second gives $v\le F(Ry)\le\alpha H(y)+\eta$ for every $y$. Take infima, then use the supplied $y$ and subtract the endpoints. For the converse, simulate the interval procedure and accept exactly on feasible leaves with upper endpoint at most $c+u$. A yes instance has lower endpoint at most $c$, and a feasible no instance has upper endpoint strictly above $c+u$. The simulation preserves the path bound.
+\end{proof}
+\lead{Finite alternatives}Truncate $u$ coordinates of each block. The same label recovers a solution at additive loss at most $u$. Polynomial evaluation supplies separated inputs for the converse. This proves the disjoint-block formula and extends to ordered choices by a prefix scan (Theorems~\ref{thm:main} and~\ref{thm:ferrers}).
+
+\lead{Arbitrary overlap}For an edge ideal $J_E$ on the original blocks, the lower bound for both adaptive tasks is
+\[
+ \wt_*(t)=\max_E\max_{\beta_{p,S}(J_E)\ne0}
+       \bigg(\sum_{v\in S}t_v-p\bigg).
+\]
+Theorem~\ref{thm:betti} computes the whole multigraded table after expanding quotas. The coefficient field $E$ may differ from the input field. Corollary~\ref{cor:ind} characterizes when this bound reaches the scan cost. Theorems~\ref{thm:vd} and~\ref{thm:class} identify when a search reaches certificate width and when the homological bound fails in low dimension. The fixed family on page~\pageref{sec:large} shows why changing coefficients cannot always close the gap.
+
+\lead{Continuous recovery}In Theorem~\ref{thm:lift}, $P$ records cell masses and $R$ smooths and lifts the array. Here $\eta=0$ and $\alpha$ tends to one. The cost of verifying the lower endpoint remains separate.
+\newpage
+
+\section{Equality tests and positive certificates}\label{sec:price}
+Fix an infinite field $k$ and $S=k^n$. A test asks whether an affine scalar form vanishes. Its zero branch is charged one and its nonzero branch zero. Trees are finite, deterministic and correct on all of $S$. The dictionary includes all scalar affine forms. Coordinate scans give upper bounds even against this larger dictionary.
+
+\lead{Static width $C(B)$}A positive certificate list is a finite disjunction of conjunctions of zero tests defining $B$. Its width is the largest number of tests in one conjunction. Minimize this over all such lists. The number of conjunctions is a different resource.
+
+\lead{Adaptive recognition $A(B)$}Minimize the maximum number of zero answers on an accepting path realized by some input in $B$. The tree must reject every other input. Its charge on those inputs is outside this maximum.
+
+\lead{Certified optimization $\gap_u$}For nonnegative finite losses and $u\ge0$, a leaf must either establish infeasibility or return a public label $w$ and numbers $L,U$ satisfying
+\begin{equation}\label{eq:leaf}
+ w\in X_z,\qquad 0\le L\le v(z)\le F_z(w)\le U,\qquad U-L\le u
+\end{equation}
+for every $z$ reaching it. Minimize the maximum charge over \emph{all} inputs. We call this $\gap_u$. Leaf validity is semantic. We charge no bits or arithmetic for writing the label, checking the tree or producing an explanation of its correctness. Section~\ref{sec:transport} treats such costs separately.
+
+The trivial predicates have zero recognition cost and width. Missing finite procedures cost $+\infty$. We write $C_u=C(B_u)$ and $A_u=A(B_u)$. The same $u$ is an absolute target in $B_u$ and an interval width in $\gap_u$. These are different specifications.
+
+\begin{prop}[Recognition with a label on success]\label{prop:embed}
+For $B=\bigcup_i\bigcap_j\{\ell_{ij}=0\}$, giving choice $i$ loss $\sum_j\one_{\ell_{ij}\ne0}$ recovers $B=B_0$ with the same $C,A$. More generally, suppose each of finitely many labels succeeds on a finite union of affine spaces. For their union $B$, deciding membership and naming a successful label on acceptance costs exactly $A(B)$ even when \emph{every} path is charged. In particular if every label is feasible and the success loci are the zeros of binary losses, then $W_0=A(B_0)$.
+\end{prop}
+\begin{proof}
+Take an optimal tree and stop as soon as all consistent inputs have the same decision. At a yes leaf the equality space $L$ lies in a single witness component. Otherwise the excluded hyperplanes and all component intersections would cover $L$ by finitely many proper affine subsets, impossible over an infinite field by multiplying nonzero defining forms. Use the component's label.
+
+At a mixed node already charged $A(B)$, a yes continuation could take only nonzero branches. Its leaf would have the same equality space as the node, excluding any no input there. Thus all mixed nodes cost less than $A(B)$ so far, and even the last step costs at most one more. Conversely the labelled decision solves recognition. For binary losses any label on rejection has value one. The residual assertion follows by testing whether a sum of indicators vanishes.
+\end{proof}
+The labelling argument uses irreducibility of the affine equality space. Polynomial equality loci can be reducible.
+
+\newpage
+
+\section{A lower bound for adaptive search}\label{sec:lower}
+Let $R=k[x_1,\ldots,x_n]$. Write $I_B$ for the intersection of the component ideals of an arrangement, and $\cdim B=\max\{i:H^i_{I_B}(R)\ne0\}$. We set $\cdim\varnothing=-\infty$ and $\cdim k^n=0$. We use the \v Cech computation of local cohomology \cite{stacks,agz,pw}. Tensoring $[R\to R_f]$ over generators $f$ in degrees zero and one shows that the result commutes with localization and field extension. It depends only on the radical and vanishes above the generator count.
+
+\begin{thm}[Width and adaptive obstruction \cite{finite}]\label{thm:cd}
+For a nonempty affine arrangement with irredundant components $L_i$,
+\[
+ C(B)=\max_i\operatorname{codim} L_i\ \le\ \cdim B\ \le\ A(B).
+\]
+Over an algebraically closed field, $\cdim B\le\poly(B)$ holds for any closed algebraic set, where polynomial tests can be arbitrary scalar polynomials.
+\end{thm}
+\begin{proof}
+Independent defining equations give the width upper bound. Each $L_i$ is covered by the clause spaces and hence lies in one of them by finite noncoverage. That clause space in turn lies in a component. Irredundancy forces equality, proving the lower bound on width.
+
+Localize at the prime of a component of codimension $c$. All other components disappear. In adapted coordinates the resulting ring is $k(L_i)[y_1,\ldots,y_c]_{(y)}$. In top \v Cech degree the class of $1/(y_1\cdots y_c)$ survives. Any multiplier outside $(y)$ has nonzero constant term, and the other terms miss at least one denominator. Independence of Laurent monomials proves nonvanishing. The case $c=0$ is immediate.
+
+Extend an affine tree to $\bar k$. A mistaken accepting path would provide a point of its equality space avoiding both its excluded hyperplanes and every component. A mistaken rejecting path would provide a point of the equality space in some component avoiding the exclusions. In either case Gaussian elimination over $k$ parametrizes the relevant nonempty affine equality space over $k$, including the chosen component equations in the rejecting case. Each forbidden set pulls back to a proper affine subset, as witnessed by the point over $\bar k$. Finite noncoverage gives the same mistake over $k$. The same argument shows that no new path charge appears. The field extension is faithfully flat.
+
+At a node let $J$ be generated by the zero tests already received and let $S=R_g$ invert the product of previous nonzero tests, now over the closed field. Bound $\cdim_S((I_B+J)S)$ by the largest \emph{whole-path} charge of any accepting descendant, using $-\infty$ for an empty set. At a rejecting leaf the support is empty. At an accepting leaf it equals $V(J)$ in this open set. The Nullstellensatz and the generator count give both assertions. For a test $f$ put $I=(I_B+J)S$. Exactness of
+\[
+ H^i_{I+(f)}(S)\longrightarrow H^i_I(S)\longrightarrow H^i_{IS_f}(S_f)
+\]
+propagates the bound from the two children. At the root this gives the result. The argument on the closed field already allows polynomial tests.
+\end{proof}
+\newpage
+\subsection{Disjoint variables and shared feasibility}
+\begin{lem}[Two operations]\label{lem:product}
+Suppose $P,Q$ are nonempty proper arrangements on disjoint variables with cohomological dimensions $a,b$. Regard them as cylinders in the product. Then
+\[
+ \cdim(P\cap Q)=a+b,\qquad \cdim(P\cup Q)=a+b-1.
+\]
+\end{lem}
+\begin{proof}
+The intersection ideal is the sum up to radical. The tensor product over $k$ of the two \v Cech complexes has last nonzero cohomology in degree $a+b$ by K\"unneth. The Mayer--Vietoris sequence contains
+\[
+ H^i_{P\cap Q}\longrightarrow H^i_P\oplus H^i_Q
+ \longrightarrow H^i_{P\cup Q}\longrightarrow H^{i+1}_{P\cap Q}
+ \longrightarrow H^{i+1}_P\oplus H^{i+1}_Q .
+\]
+Here subscripts denote supports in the product. At $i=a+b-1$ the final term vanishes since $a,b\ge1$, giving a surjection onto a nonzero group. Above this degree both neighboring terms of the union vanish. This includes $a=1$ or $b=1$.
+\end{proof}
+In particular a mandatory block $y\in k^s$ constrained by $y=0$ adds $s$ to the cohomological dimension of a private predicate on disjoint variables. It also adds $s$ to the width, by the description of the components. For $s=0$ there is no condition to impose.
+
+\section{Exact tolerance and the cost of a witness}\label{sec:main}
+Let $z=(y,x_1,\ldots,x_m)$ with $y\in k^s$, $x_i\in k^{r_i}$, $m,r_i\ge1$ and $s\ge0$. If $y\ne0$ there is no feasible choice. Otherwise choose any $i$ with loss $d_i=|\supp x_i|$. Thus $v=\min_i d_i$ on feasible inputs.
+
+\begin{thm}[Shared residual threshold]\label{thm:main}
+For integer $u\ge0$ put $t_i=(r_i-u)_+$. If all $t_i>0$, then
+\begin{equation}\label{eq:main}
+ C_u=s+\max_i t_i,\qquad \cdim B_u=A_u=\gap_u=s+1+\sum_{i=1}^m(t_i-1).
+\end{equation}
+If any $t_i=0$, all four quantities equal $s$. The same adaptive and optimization costs hold for polynomial tests over algebraically closed fields. The width always refers to affine certificates.
+\end{thm}
+\lead{Why a second lower bound is needed}On inputs with optimum zero, \eqref{eq:leaf} forces $U\le u$. An input with optimum between one and $u$ could produce the same interval. Thus a narrow interval by itself need not decide whether a perfect choice exists. We will restrict the inputs so that no intermediate value occurs.
+
+\lead{The two roles of tolerance}To decide $B_u$ one may have to inspect all $r_i$ entries of a block to find $t_i$ zeros. To produce an interval, the method on the next page need only inspect the first $t_i$ entries. A nonzero among them leaves the exact threshold unresolved, but still supplies a lower bound on the loss. The procedures share a worst charge while learning different facts.
+\newpage
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+\begin{proof}
+Suppose first that all $t_i>0$. A block passes exactly when at least $t_i$ entries vanish. Its maximal components each set $t_i$ specified coordinates to zero. They have codimension $t_i$ and scanning until $t_i$ zeros or certain failure has accepting cost at most $t_i$. Theorem~\ref{thm:cd} forces its cohomological dimension to equal $t_i$. Components from distinct blocks are incomparable since their nonempty requirements use disjoint variables. This proves the width formula. Lemma~\ref{lem:product} gives the stated cohomological dimension after taking the union and imposing $y=0$. Test $y$ first, then try blocks in order. A failed block costs at most $t_i-1$, and a successful one costs $t_i$. This proves the recognition assertion.
+
+\lead{Upper bound for the interval}Read $y$ first and report infeasibility on the first nonzero answer. In each private block fix any $t_i$ entries and let $e_i$ count their nonzeros. Then
+\[
+ e_i\le d_i\le e_i+u.
+\]
+Compute $e_i$ in order, stopping if $e_i=0$. Otherwise finish every block. In either case a minimizing index $i_*$ and $e_*=\min_i e_i$ are known. Apply Theorem~\ref{thm:bridge} with $P=R$ the identity on choices, $H(i)=e_i$, $\alpha=1$ and $\eta=u$. The interval $[e_*,e_*+u]$ with witness $i_*$ satisfies \eqref{eq:leaf}. Every positive $e_i$ cost at most $t_i-1$ and at most one zero score cost $t_i$. The bound applies on every input.
+
+\lead{Lower bound for the interval}For each block choose distinct $\alpha_{i1},\ldots,\alpha_{ir_i}\in k$. Replace $x_i$ by
+\begin{equation}\label{eq:eval}
+ \big(p_i(\alpha_{i1}),\ldots,p_i(\alpha_{ir_i})\big),
+ \qquad p_i(T)=\sum_{j=0}^{t_i-1}b_{ij}T^j .
+\end{equation}
+The hidden variables are now $y$ and the coefficient vectors $b_i$. A nonzero $p_i$ has at most $t_i-1$ roots, so either $d_i=0$ or $d_i\ge r_i-t_i+1=u+1$. This is the converse in Theorem~\ref{thm:bridge} with $c=0$. Keep each test after linear substitution. Accept precisely the feasible leaves with $U\le u$. By \eqref{eq:leaf} the resulting tree recognizes
+\[
+ y=0\quad\text{and}\quad b_i=0\ \text{for some }i.
+\]
+Its accepting charge cannot exceed the original all-input charge. The recognition calculation just proved, at threshold zero on lengths $t_i$, gives exactly the right side of \eqref{eq:main}. The substitution preserves polynomial as well as affine tests. The lower bound even holds if one only requests a valid interval for $v$ and a feasibility decision.
+
+If $t_i=0$ for some $i$, choose it and return $[0,u]$ on feasible inputs. Both tasks still decide $y=0$, which costs $s$ by Theorem~\ref{thm:cd}. The width and dimension follow directly.
+\end{proof}
+\lead{Unequal private thresholds}The recognition calculation uses only $1\le t_i\le r_i$. It therefore also handles independently specified zero quotas in every block. The interval assertion uses a single common tolerance.
+\newpage
+
+\subsection{Marginal savings and their endpoint}
+For equal private sizes $r$ and $0\le u<r$, Theorem~\ref{thm:main} reads
+\[
+ C_u=s+r-u,\qquad A_u=\gap_u=s+1+m(r-u-1),\qquad
+ A_u-C_u=(m-1)(r-u-1).
+\]
+Increasing $u$ by one within this range removes one equality from the widest certificate and saves $m$ zero answers in search. The step from $r-1$ to $r$ saves only one. In particular the entire final transition is independent of $m$.
+
+\begin{center}
+\begin{minipage}[c]{.52\linewidth}\centering
+\begin{tikzpicture}[x=1.03cm,y=.095cm,font=\sffamily\footnotesize]
+\foreach \j in {0,10,20,30}{\draw[ruleblue,thin] (0,\j)--(4.12,\j);\node[anchor=east,slate] at (-.06,\j){\j};}
+\foreach \i in {0,1,2,3,4}{\node[anchor=north,slate] at (\i,-1){\i};}
+\draw[teal,line width=1.45pt] (0,33)--(1,23)--(2,13)--(3,3)--(4,2);
+\draw[orange,line width=.9pt,dashed] (0,6)--(1,5)--(2,4)--(3,3)--(4,2);
+\foreach \i/\j in {0/33,1/23,2/13,3/3,4/2}{\fill[teal] (\i,\j) circle (2.4pt);}
+\foreach \i/\j in {0/6,1/5,2/4,3/3,4/2}{\draw[orange,fill=white,line width=.8pt] (\i,\j) circle (1.3pt);}
+\node[anchor=west,teal] at (1.45,26){$A_u=\gap_u$};
+\node[orange,anchor=west] at (.05,10){$C_u$};
+\node[slate] at (2,-7){Tolerance $u$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.45\linewidth}\centering
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$u$ & $C_u$ & $A_u=\gap_u$ & $A_u-C_u$\\\midrule
+0 & 6 & 33 & 27\\
+1 & 5 & 23 & 18\\
+2 & 4 & 13 & 9\\
+3 & 3 & 3 & 0\\
+4 & 2 & 2 & 0\\\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+\capline{\textbf{Figure 1.} Exact integer profiles with $m=10$, $r=4$, $s=2$. The lines connect discrete values. At $u=3$ every private block needs only one zero. At $u=4$ the mandatory conditions remain.}
+
+\begin{cor}[Genuinely shared equations]\label{cor:saving}
+Compare $m$ disjoint clauses of sizes $s+r_i$ to clauses with $s$ common equations and $r_i$ private ones. Assume all equations in the first system are independent coordinates and all distinct ones in the second system are independent coordinates. At zero tolerance the two problems have width $s+\max_i r_i$ and the second saves $(m-1)s$ in both $A_0$ and $\gap_0$.
+\end{cor}
+\begin{proof}
+Subtract $s+1+\sum_i(r_i-1)$ from $1+\sum_i(s+r_i-1)$. In the first problem all entries contribute to a clause loss. In the second the shared equalities are mandatory for feasibility.
+\end{proof}
+For the parameters of Figure 1, ten independent six-equation clauses cost 51. With two common equations the cost is 33, a saving of $18/51=6/17$ or about $35.3\%$. These are two different instance spaces. Merely rewriting ten clauses with a common symbol requires a separate argument that the represented quantities coincide.
+
+\lead{What remains expensive}On a path with many nonzero answers the charge can be tiny while the tree examines most coordinates. The simulation result in Section~\ref{sec:transport} explains why even small charges for these answers can change the comparison.
+\lead{Rank alone gives no bound}For the event $B$ that one of $m$ disjoint coordinate pairs vanishes, $M(x,j)=\one_B(x)$ for $j=1,2$ has rank one as a function matrix. Yet $C(B)=2$ and $A(B)=m+1$. Evaluating the single factor already solves recognition. Over $\QQ$ the polynomial $\prod_i(x_{i1}^2+x_{i2}^2)$ tests $B$ in one query. Over $\CC$ it can vanish at a nonzero isotropic pair.
+\newpage
+\section{Composing choices and allowing overlap}\label{sec:gate}
+A finite family $\cH$ of nonempty subsets of a vertex set specifies alternatives. A vertex $v$ carries a private block of $r_v$ coordinates with score $d_v=|\supp x_v|$. Selecting $E\in\cH$ costs $\max_{v\in E}d_v$. We minimize this maximum. Thus a threshold accepts when some allowed set consists entirely of passing blocks. A public witness names its selected set.
+
+More generally each child below may itself be a problem of this kind. A parent chooses a set of children and supplies a witness for each chosen child. The loss is the largest selected loss. Different children at one gate have disjoint variables. The \emph{same} child may occur in several allowed alternatives. In the expanded family every vertex carries its own block, with repeated appearances of the vertex referring to the same data. No shared feasibility variables are included inside a gate. Impose $y=0$ once at the root.
+
+\lead{A separate discovery cost}Under an ordinary value oracle a function on $\{0,1\}^n$ equal to one except at a single hidden zero has known minimum. A proposed witness takes one query to check. Finding it can take $2^n-1$ queries since otherwise two untested points can remain. This comparison counts total queries.
+
+\subsection{Two comparisons for an arbitrary family}
+Assume $t_v=r_v-u\ge1$ and suppress $y$. Write $Z_t$ for the same family on blocks of length $t_v$ with threshold zero. Let $\gap_0(t)$ be the cost of solving the smaller optimization exactly. Then
+\begin{equation}\label{eq:sandwich}
+ A(Z_t)\ \le\ \gap_u(r)\ \le\ \gap_0(t),\qquad
+ A(Z_t)\ \le\ A(B_u(r)).
+\end{equation}
+Indeed \eqref{eq:eval} makes every nonzero score at least $u+1$. A minimum of maxima retains this separation. Both an interval of width $u$ and a decision at $u$ detect the zero problem on the restricted inputs. In the other direction, discard $u$ fixed entries per block. With truncated scores $e_v$, each alternative's cost increases by at most $u$ when the discarded entries are restored. An optimizer of the truncated problem and its exact value $e$ give the original witness and interval $[e,e+u]$. These comparisons apply to arbitrary scalar polynomial trees as well.
+
+\lead{A compositional proof strategy}For each building block below we establish a width $p$ and an integer $a\ge1$ with three properties.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item The threshold locus and its reduced zero locus $Z_t$ both have dimension invariant $\cdim=a$ and certificate width $p$.
+\item Recognition costs at most $a$ on success and $a-1$ on failure.
+\item Exact optimization of the truncated instance returns a minimizing witness at cost at most $a$ for value zero and $a-1$ for positive value.
+\end{enumerate}
+An individual private block has $p=a=t_v$. This follows by scanning for the quota and, separately, by counting all nonzeros in the truncated block. For any composition satisfying these properties, Theorem~\ref{thm:cd} and \eqref{eq:sandwich} force $C_u=p$ and $\cdim B_u=A_u=\gap_u=a$. A shared mandatory block adds $s$ to each result by the same arguments as in Theorem~\ref{thm:main}.
+\newpage
+
+\subsection{Order statistics}
+A gate with $m$ children may select any $h$ of them, $1\le h\le m$. Its optimum is the $h$th smallest child optimum, counting multiplicities. Thus requiring $h$ successful children at a threshold has a precise optimization counterpart. The combinatorial objects are read-once threshold formulas when every leaf appears just once \cite{hnw}.
+
+\begin{thm}[Order statistic rule]\label{thm:gate}
+Suppose the children have the three properties above with parameters $(p_i,a_i)$. Their $h$-of-$m$ gate has the same properties with
+\begin{equation}\label{eq:gate}
+ p=\sum_{i=1}^h p_{(i)},\qquad a=h+\sum_{i=1}^m(a_i-1),
+\end{equation}
+where $p_{(1)}\ge\cdots\ge p_{(m)}$. In particular any finite iteration on disjoint children gives exact costs in the unsaturated range.
+\end{thm}
+\begin{proof}
+All child pass loci $V_i$ are nonempty and proper. For a fixed group of $h$ children the components are products of components of the selected children, with the remaining factors free. Distinct selections impose a proper requirement on a different free factor, so no containment occurs. The largest codimension is the sum of the $h$ largest widths.
+
+Write $T_{h,m}$ for the gate's pass locus, and extend sets to cylinders when necessary. For $h=1$ or $h=m$ the dimension formula follows from Lemma~\ref{lem:product}. For $1<h<m$ split
+\[
+ T_{h,m}=T_{h,m-1}\ \cup\ (T_{h-1,m-1}\cap V_m).
+\]
+Set $b=h+\sum_{i<m}(a_i-1)$. By induction and the tensor product calculation the pieces have dimensions $b$ and $b-1+a_m$. Their intersection is $T_{h,m-1}\cap V_m$, of dimension $b+a_m$. This strictly exceeds the two preceding dimensions. Mayer--Vietoris gives dimension $b+a_m-1=a$ for the union, using the surjection in the preceding degree and vanishing above it. The same calculation applies to the reduced zero problem.
+
+For recognition, evaluate children until $h$ successes or until success becomes impossible. Charge $a_i-1$ for each visited child and one extra for each success. There are at most $h$ extras on success and at most $h-1$ on failure.
+
+For truncated optimization, compute child optima with witnesses, stopping as soon as $h$ of them are zero. Otherwise finish all children and keep the $h$ smallest values and their witnesses. An extra unit is needed only for a zero child. A positive final value therefore needs at most $h-1$ extras.
+\end{proof}
+\lead{Saturation}For order-statistic gates, any child with identically zero truncated score supplies a threshold witness for free. Remove all such children and reduce $h$ by their number. If the new quota is nonpositive, return the required labels from those children. Otherwise apply the rule to the remaining children and restore the free labels. This reduction proceeds from the leaves upward.
+\newpage
+
+\subsection{Ordered overlap}
+Write $[n]=\{1,\ldots,n\}$. There are $d$ ordered parts. A tuple $i=(i_1,\ldots,i_d)$ selects one child $(j,i_j)$ in each part. The allowed tuples form a nonempty down-set $\cD\subseteq\prod_{j=1}^d[n_j]$ in the coordinatewise order. Thus $i\in\cD$ and $i'\le i$ imply $i'\in\cD$. This is a Ferrers hypergraph \cite{ns}. Its objective is
+\[
+ \min_{i\in\cD}\ \max_{1\le j\le d} v_{j,i_j}.
+\]
+The same child can occur across a whole slice of tuples. Its observations are retained when a pointer in a different part changes.
+
+\begin{thm}[Ferrers alternatives]\label{thm:ferrers}
+Suppose the children have disjoint variable sets and the three properties of Section~\ref{sec:gate}, with parameters $(p_{j\ell},a_{j\ell})$. The parent has these properties with
+\begin{equation}\label{eq:ferrers}
+ p=\max_{i\in\cD}\sum_{j=1}^d p_{j,i_j},\qquad
+ a=d+\max_{i\in\cD}\sum_{j=1}^d\sum_{\ell=1}^{i_j}(a_{j\ell}-1).
+\end{equation}
+In particular, for private blocks take $p_{j\ell}=a_{j\ell}=r_{j\ell}-u>0$. Then $C_u=s+p$ and $\cdim B_u=A_u=\gap_u=s+a$ after adding the guard. The equalities for adaptive tasks also hold with polynomial tests over an algebraically closed field.
+\end{thm}
+\begin{proof}
+The width argument for products and incomparable selections in Theorem~\ref{thm:gate} applies word for word. To bound $\cdim$ from below fix $i\in\cD$. In every child with $\ell>i_j$ choose a nonzero polynomial vanishing on its pass locus. Invert their product, using one for the empty product. Every tuple using one of these outside children disappears. All tuples of the box $\prod_j[i_j]$ survive as alternatives, since $\cD$ is downward closed. The remaining predicate is
+\[
+ \bigcap_{j=1}^d \left(\ \bigcup_{\ell=1}^{i_j} V_{j\ell}\ \right).
+\]
+The outside variables now give a nonzero localized polynomial algebra over $k$. Tensoring with it is faithfully flat over the inside ring and preserves nonvanishing. Lemma~\ref{lem:product} gives the dimension of this localization as
+\[
+ \sum_{j=1}^d\left(1+\sum_{\ell=1}^{i_j}(a_{j\ell}-1)\right).
+\]
+Localization cannot increase the top nonvanishing degree. Maximizing proves the lower bound, equally for the reduced zero problem.
+
+For recognition start at $(1,\ldots,1)$. At a valid tuple evaluate its current children, reusing saved results. If all succeed, accept. Otherwise increment the pointer in any failed part. Every remaining tuple using that failed child must fail. The unexamined tuples that could still pass dominate the new pointer tuple. Once it leaves $\cD$, no such tuple remains.
+\newpage
+For optimization, start at the same tuple. Evaluate exact truncated child optima, saving their witnesses. Record the best tuple and its maximum so far. If the current maximum is zero, return that tuple. Otherwise advance \emph{one part attaining the maximum}. Every tuple removed at this step contains the same child, so its maximum is at least the current score. No removed tuple can improve the best score on record. On exit return the recorded tuple and its child witnesses.
+
+For either algorithm let $i$ be the last valid tuple examined. Each visited child lies in its prefix box. Every child already passed over by a pointer failed recognition or had positive truncated value, hence cost at most $a_{j\ell}-1$. At most $d$ current children can require the extra unit. If the procedure ends in rejection or with positive optimum, at least one of the last $d$ does not need it. This gives the two promised upper bounds. Theorem~\ref{thm:cd} now proves equality of the dimensions with $a$.
+\end{proof}
+\subsection{A staircase and a counterexample to counting alternatives}
+\begin{center}
+\begin{minipage}[c]{.39\linewidth}\centering
+\begin{tikzpicture}[x=.84cm,y=.75cm,font=\footnotesize\sffamily]
+\foreach \j in {1,2,3,4}{\foreach \i in {1,2,3,4}{\pgfmathtruncatemacro{\s}{\i+\j}
+\ifnum\s<6\fill[mist] (\i-1,1-\j) rectangle (\i,-\j);\fi
+\draw[ruleblue,thin] (\i-1,1-\j) rectangle (\i,-\j);}}
+\foreach \i in {1,2,3,4}{\node[slate] at (\i-.5,.4){\i};\node[slate] at (-.4,.5-\i){\i};}
+\draw[teal,line width=1.25pt] (0,0) rectangle (3,-2);
+\draw[orange,line width=1pt,->] (.5,-.5)--(1.5,-.5)--(1.5,-1.5)--(2.5,-1.5);
+\fill[orange] (.5,-.5) circle (1.7pt);
+\fill[orange] (2.5,-1.5) circle (1.7pt);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.58\linewidth}
+For $\cD=\{(i,j):i+j\le n+1\}$ and identical child costs $p=a=t$, the largest sum of prefix lengths is $n+1$. Hence, before the guard,
+\[
+  C_u=2t,\qquad A_u=\gap_u=2+(n+1)(t-1).
+\]
+For $n=4$ the shaded staircase contains ten alternatives. The outlined box at $(3,2)$ gives a tight lower bound. The arrows show one possible sequence of valid tuples.
+\end{minipage}
+\end{center}
+\capline{\textbf{Figure 2.} A prefix box used for the lower bound and a possible scan for the upper bound. A pointer move removes one slice of alternatives.}
+
+At $n=2$ the three edges form a four-vertex path, with charge $3t-1$. With $t=1$, the two disjoint end edges alone cost three by Lemma~\ref{lem:product} and a scan. Adding the middle edge makes the charge two, although the width stays two. Thus adding feasible choices can reduce the work of finding a certificate. For general hypergraphs \eqref{eq:sandwich} remains available. The prefix argument requires a down-set and proper child loci. In particular, it cannot discard an outside child that always passes.
+
+\lead{Why the down-set hypothesis matters}For the two disjoint end edges in a $2\times2$ array, put the first at $(1,1)$ and the second at $(2,2)$. A scan that advances in the first part may reach the missing tuple $(2,1)$ and stop, even though $(2,2)$ passes. At the other extreme, filling the entire rectangle allows the two parts to be optimized independently. The proof uses the same downward closure for the stopping rule and for the lower bound on the surviving box.
+\newpage
+\section{When overlap changes the cost of search}\label{sec:sep}
+\lead{One zero set, two optimization costs}The single-choice losses
+$f=\one_{x_1\ne0}$ and $g=f(1+\sum_{j=2}^{m+1}\one_{x_j\ne0})$ have $C_0=A_0=1$ for $m\ge1$. Yet $W_0(f)=1$ and $W_0(g)=m$. For $g$ query $x_1$ first and read the rest only on its free branch. Conversely on $x_1=1$ testing whether the value is one recognizes the $m$-dimensional origin.
+
+\subsection{What an affine tree forces}
+For a complex $K$ on $N$ coordinates put $X_K=\{x:\supp x\in K\}$. It is the union of the coordinate spaces $k^F$ of its facets $F$. Coordinates in no facet still count toward $N$. All topological statements here concern finite complexes. They require no topology on the input field $k$.
+
+\begin{lem}[Connectivity from affine tests]\label{lem:poset}
+Let a tree recognizing $X_K$ have accepting charge $a$ over an infinite field. If $b=N-a\ge2$, then $|K|$ is connected and $\Ht_i(K;E)=0$ for $0\le i\le b-2$ over every field $E$. If $b\ge3$, then $|K|$ is simply connected.
+\end{lem}
+\begin{proof}
+Replace every test having a nonzero constant term by its nonzero branch. For each $x$ some scalar multiple $\lambda x$, $\lambda\ne0$, avoids all these finitely many zeros and preserves support and homogeneous answers. Thus the new tree is correct and costs no more.
+
+Order reachable accepting leaves with zero children first. Write $L_i$ for the intersection of zero kernels at leaf $i$, and $\mathcal E_i$ for the kernels of its nonzero tests. Then $\dim L_i\ge b$. By finite noncoverage, $L_i$ lies in a single facet space, since its complement of finitely many proper subspaces is accepted. Conversely each facet space equals some $L_i$ by the same argument.
+
+Take the poset of positive-dimensional intersections of query kernels and facet spaces, including the ambient space. The complex $C(L)$ of chains below or equal to $L$ is a cone for each such $L$. Set $C(0)=\varnothing$. The union of the $C(L_i)$ equals the union of the facet cones. The latter cover has the same nerve as the facets of $K$, with all nonempty intersections cones, so the union has homotopy type $|K|$ \cite[Theorem 10.6]{bj}. Moreover
+\[
+ C(L_i)\cap\bigcup_{h<i} C(L_h)=\bigcup_{H\in\mathcal E_i} C(L_i\cap H).
+\]
+Indeed the first divergence of an earlier leaf takes an excluded zero branch. Conversely every point in $L_i\cap H$ is accepted and first departs from path $i$ at such a branch. Finite noncoverage puts the whole section in one earlier $L_h$.
+
+After the first leaf this overlap is nonempty. Any $b-1$ or fewer excluded kernels leave positive dimension in $L_i$. The nerve of the right side therefore contains the full $(b-2)$-skeleton of a simplex and is itself a simplex if there are fewer vertices. Its reduced homology vanishes through $b-3$. The nerve theorem and reduced Mayer--Vietoris give the claimed vanishing by induction. For $b\ge3$ the overlap is path connected. Attaching each cone preserves simple connectivity by van Kampen \cite{hatcher}.
+\end{proof}
+\newpage
+\subsection{A complementary obstruction for complex polynomial tests}
+\begin{lem}[Compact support \cite{finite}]\label{lem:complex}
+For a polynomial zero tree on $\CC^n$ recognizing a closed algebraic set $B$ with accepting charge $a$, compactly supported cohomology satisfies $H_c^i(B;E)=0$ for $i<n-a$.
+\end{lem}
+\begin{proof}
+A nonempty principal open subset of $\CC^n$ is smooth affine by the equation $ug=1$. Andreotti--Frankel \cite{af} and Poincar\'e duality imply compactly supported vanishing below $n$. Imposing $z$ equations gives vanishing below $n-z$ by induction. If $Y$ is the previous locus and $Z$ the next zero set, both $Y$ and $Y\setminus Z$ have the preceding bound, since the latter just shrinks the original principal open. Use exactness of
+\[
+ H_c^i(Y;E)\longrightarrow H_c^i(Z;E)\longrightarrow H_c^{i+1}(Y\setminus Z;E).
+\]
+This proves the leaf bound. At each internal node the accepted set splits into a relatively closed zero branch and its open complement. Writing $Y$ for the accepted part of the node and $Z$ for that of its zero child, use the adjacent segment
+\[
+ H_c^i(Y\setminus Z;E)\longrightarrow H_c^i(Y;E)\longrightarrow H_c^i(Z;E).
+\]
+Vanishing of the outer terms implies vanishing at the node. The sets are locally closed and semialgebraic in the complex topology.
+\end{proof}
+For $B=X_\Gamma(\CC)$ the nonnegative real part is a proper retract by coordinatewise absolute value. Both maps are proper since the subset is closed and the norm is preserved. The one-point compactification of this part is the suspension of $|\Gamma|$, with radius the sum of coordinates. Hence $\Ht^j(\Gamma;E)$ injects into $H_c^{j+1}(B;E)$ by proper pullback. This recovers the homological obstruction for complex polynomial tests.
+\subsection{One formula for all coefficient fields}
+For $F\in K$ let $\lk_K F=\{Q: Q\cap F=\varnothing,\ F\cup Q\in K\}$. Use augmented homology, so $\Ht_{-1}(\{\varnothing\};E)=E$. For a proper complex,
+\begin{equation}\label{eq:links}
+ \cdim_E X_K=N-\min_{F\in K,\ p\ge0}
+ \big\{|F|+p:\Ht_{p-1}(\lk_K F;E)\ne0\big\}\ \le\ A(X_K).
+\end{equation}
+Indeed, for the squarefree defining ideal $I$, the dimension theorem and Alexander duality give $\cdim_E X_K=\prdim(E[x]/I)=\reg(I^\vee)$ \cite{pw,bcp}. Here $I^\vee$ has generators on complements of facets. In multidegree $S=[N]\setminus F$ the Koszul strand for $I^\vee$ has wedges on $Q\subseteq S$ exactly when $x_{S\setminus Q}\in I^\vee$, or $F\cup Q\in K$, with $x_U=\prod_{i\in U}x_i$. Signed deletion is the augmented boundary shifted by one \cite{er,fms}. Hence $\beta_{p,S}(I^\vee)=\dim_E\Ht_{p-1}(\lk_K F;E)$. Only squarefree degrees occur by the Taylor resolution. Maximizing $|S|-p$ gives the formula.
+
+Fix the coordinates of $F$ to one. On the remaining $N-|F|$ coordinates the tree recognizes the link. For $p>0$ Lemma~\ref{lem:poset} forces charge at least $N-|F|-p$. For $p=0$ the link tests the origin. This also proves the bound for polynomial tests over $\CC$ by Lemma~\ref{lem:complex} and the retract, using field duality for homology.
+\newpage
+\subsection{A six-coordinate separation at consecutive tolerances}
+Let $\Delta$ consist of all subsets of the following ten triples on six vertices,
+\[
+ 123,\ 124,\ 135,\ 146,\ 156,\ 236,\ 245,\ 256,\ 345,\ 346.
+\]
+This is the classical real projective plane example for squarefree monomial ideals \cite[Example 5.10]{sw}. There are $b\ge1$ disjoint six-coordinate blocks. A witness selects one block and a facet $F$ of $\Delta$, paying the number of nonzeros in that block \emph{outside} $F$. The optimum is the minimum over all $10b$ choices. No guard is imposed.
+\begin{thm}[Two strict gaps]\label{thm:plane}
+For any infinite base field the costs are as follows. The adaptive and interval entries also hold for polynomial tests over $\CC$.
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{$\cdim B_u$} & &\\
+\cmidrule(lr){3-4}
+$u$ & $C_u$ & $\operatorname{char} k\ne2$ & $\operatorname{char} k=2$ & $A_u$ & $\gap_u$\\\midrule
+$0$ & 3 & $2b+1$ & $3b+1$ & $3b+1$ & $3b+1$\\
+$1$ & 2 & $b+1$ & $b+1$ & $b+1$ & $b+1$\\
+$2$ & 1 & 1 & 1 & 1 & 1\\
+$\ge3$ & 0 & 0 & 0 & 0 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+\end{thm}
+\begin{proof}
+At $u=0$ a block passes on $X_\Delta$, of pure codimension three. Each edge belongs to two triangles, every vertex link is a five-cycle and the graph is complete. The oriented triangle boundary on edge rows avoiding vertex 1 has determinant $-2$ (Section~\ref{sec:checks}). Thus $H_2$ vanishes away from characteristic two. In characteristic two the sum of the triangles is a nonzero cycle. Since $6-15+10=1$, $H_1$ and $H_2$ have equal dimension over every field. Formula~\eqref{eq:links} now gives $\cdim_E X_\Delta=3$ or $4$, respectively.
+
+By Lemma~\ref{lem:product} the disjunction has dimension $1+b(\cdim_E X_\Delta-1)$. Taking $E=\FF_2$ in \eqref{eq:links} forces charge $3b+1$ over every infinite input field. Exact optimization detects value zero.
+\lead{Matching scans}Inspect each block until four zeros have occurred or all entries are known. Four zeros guarantee a face since every pair is contained in some facet. A block with positive optimum costs at most three and its scores are then known exactly. Stop at the first zero optimum with its facet or take the best complete block.
+
+The ten complementary triples also cover every pair. Thus at $u=1$ some complementary triple must contain two zeros, equivalent to some block having two zeros. At $u=2$ a single zero suffices. The quota calculation in Theorem~\ref{thm:main} gives the widths, dimensions and recognition costs. Stop when the quota is met, choosing the corresponding facet and returning $[0,u]$. On failure all blocks have been read and yield an exact optimum. For the reverse interval bound use the evaluation construction of \eqref{eq:eval} on each six-vector with coefficient dimension $3-u$. A nonzero polynomial has at most $2-u$ zeros, so every complementary triple costs at least $u+1$. Thus the restricted problem detects a zero block of length $3-u$, as required. For $u\ge3$ any choice works.
+\end{proof}
+\newpage
+\lead{Requiring all blocks}For the product of $b$ copies the width is $3b$ and dimension $b\cdim_E X_\Delta$. Taking $E=\FF_2$ in \eqref{eq:links} gives charge $4b$, matched by scanning all blocks \cite{finite}.
+\begin{cor}[Arithmetical rank of the disjunction]\label{cor:ara}
+Over $\CC$ the least number of polynomial equations defining the zero-tolerance disjunction of $b$ copies is $\ara(I_{B_0})=3b+1$.
+\end{cor}
+\begin{proof}
+Sequential testing gives $\poly(B_0)\le\ara(I_{B_0})$, so Theorem~\ref{thm:plane} gives the lower bound. Sum the squarefree monomials on nonfaces of size $j$ into $q_j$ for $3\le j\le6$. For a nonface support of size $j$ exactly one term of $q_j$ survives. All four vanish on a face. The $3b+1$ coefficients of $\prod_{i=1}^b\big(\sum_{j=3}^6 q_j(x_i)T^{j-3}\big)$ vanish precisely when one factor is identically zero, since $\CC[T]$ is a domain.
+\end{proof}
+
+\subsection{Computing the obstruction before expanding blocks}\label{sec:arbitrary}
+Return to Section~\ref{sec:gate}. Keep the inclusion-minimal alternatives $\cH\ne\varnothing$ on $V=[n]$, all nonempty. Replace any redundant label by a contained edge without increasing loss. Omit guards for now. Give block $v$ length $r_v$ and zero quota $1\le t_v\le r_v$. Write $B(r,t)$ for the event that some edge meets every quota on it, $Z_t=B(t,t)$, $t(S)=\sum_{v\in S}t_v$ and $T=t(V)$.
+
+The support complex $\Gamma$ has facets $V\setminus e$ for $e\in\cH$. Expand each vertex in each facet to all $t_v$ coordinates of its block to obtain $\Gamma[t]$. Then $Z_t=X_{\Gamma[t]}$. Projection summing barycentric coordinates within each block is a homotopy equivalence onto $\Gamma$. A section chooses one coordinate per block, and straight-line interpolation to the section stays in the same expanded facet.
+
+Over a field $E$ put $J_E=(\prod_{v\in e}z_v:e\in\cH)$. Use Betti numbers of the \emph{ideal}, so generators have homological degree zero. Put
+\begin{equation}\label{eq:weighted}
+ \wt_E(t)=\max_{\beta_{p,S}(J_E)\ne0}\big(t(S)-p\big),
+ \qquad \wt_*(t)=\max_{E\ \mathrm{field}}\wt_E(t).
+\end{equation}
+\begin{thm}[Weighted bounds and the full Betti table]\label{thm:betti}
+Over every field $E$ the defining coordinate ideals satisfy
+\[
+ \cdim_E B(r,t)=\cdim_E Z_t=\wt_E(t)
+ = T-\min_{F\in\Gamma,\ p\ge0}\{t(F)+p:\Ht_{p-1}(\lk_\Gamma F;E)\ne0\}.
+\]
+For $L=I_{B(r,t)}^\vee$ and squarefree multidegree $Q$, let $q_v$ count its coordinates in block $v$, $S=\{v:q_v>0\}$ and $\delta=\sum_{v\in S}(q_v-t_v)$. Then
+\begin{equation}\label{eq:table}
+ \beta_{i,Q}(L)=\beta_{i-\delta,S}(J_E)\prod_{v\in S}\binom{q_v-1}{t_v-1}.
+\end{equation}
+The value is zero when an occupied block misses quota or the shifted index is negative. For affine tests on any infinite input field,
+\[
+ C(B(r,t))=\max_{e\in\cH} t(e),\quad A(B(r,t))\ge\wt_*(t),\quad
+ W_u(r)\ge\wt_*(t)\ \text{ if }r_v=t_v+u.
+\]
+Both adaptive bounds hold for polynomial tests over $\CC$. A mandatory block of $s$ equalities adds $s$ to the width, the dimensions and these lower bounds.
+\end{thm}
+\newpage
+\begin{proof}
+A maximal component sets exactly $t_v$ chosen coordinates to zero at each vertex of an edge. Incomparability gives the width by finite noncoverage. Accordingly $L=\sum_{e\in\cH}\prod_{v\in e}V_v$, where $V_v$ is generated by the squarefree degree-$t_v$ monomials in block $v$.
+
+\lead{A direct calculation}In the degree-$Q$ Koszul strand a wedge on $D\subseteq Q$ occurs exactly when $x_{Q\setminus D}\in L$. Thus for some edge $e\subseteq S$ its local wedge degrees $d_v$ satisfy
+\[
+ d_v\le q_v-t_v \qquad(v\in e).
+\]
+The differential is contraction with the functional taking value one on each coordinate. In each occupied block choose a basis with one vector of value one and $q_v-1$ vectors in the kernel. This change preserves every local degree, hence the allowed subspace.
+
+Fix a wedge of $a_v$ kernel vectors in each block. The differential deletes only first vectors, leaving these kernel factors fixed. If $a_v\ne q_v-t_v$ in some occupied block, inserting its first vector never changes eligibility. This summand is zero or has a contractible two-term tensor factor. This also disposes of every subquota block.
+
+Only $a_v=q_v-t_v$ throughout can contribute. The set of first vectors present must avoid some edge in $S$, exactly the degree-$S$ strand for $J_E$. Ordering first vectors before kernel factors gives its usual signs. The shift is $\sum a_v=\delta$, and the number of kernel wedges is $\prod_{v\in S}\binom{q_v-1}{a_v}$. This proves \eqref{eq:table}.
+
+\lead{Read off the costs}Every nonzero term has $|Q|-i=t(S)-(i-\delta)$. Every contributing $S$ occurs already at $q_v=t_v$ on $S$. Thus $\reg L=\wt_E(t)$ for every admissible $r$, in agreement with mixed-product regularity \cite{hmy}. Since $J_E=I_\Gamma^\vee$, the strand calculation in \eqref{eq:links} gives the asserted minimum over links. Formula~\eqref{eq:links} bounds recognition over the input field for every $E$. Apply \eqref{eq:sandwich} to $Z_t$ for optimization. A guard adds $s$ by Lemma~\ref{lem:product} and the same restriction.
+\end{proof}
+\lead{Dependence on tolerance}For $t_v=r_v-u>0$, the maximum in \eqref{eq:weighted} is a decreasing convex function of $u$. Each contributing line has slope $-|S|$. Only characteristic matters for the Betti numbers, so prime fields suffice.
+
+\lead{Beyond homology}If $\lk_\Gamma F$ is connected with nontrivial fundamental group, fix all coordinates in blocks of $F$ to one in $Z_t$. The remaining complex is the expanded link. Lemma~\ref{lem:poset} gives $A(Z_t)\ge T-t(F)-2$ for affine tests.
+\newpage
+\subsection{When a scan is optimal}
+For recognition, inspect a block until its $t_v$th zero or exhaustion. It is bad if it misses quota. For exact optimization at lengths $t$, inspect all entries of each queried block. It is bad if its score is positive. In either procedure a block costs at most $t_v$, with a saving of at least one if bad. A threshold passes, or the truncated value is zero, exactly when the bad set lies in a facet of $\Gamma$. Once a single facet contains every possible bad vertex, its complement gives a valid choice. If all blocks are read, compute the decision or the exact minimum and its label. Use \eqref{eq:sandwich} for the interval.
+
+\lead{Count passes}Write $\Delta_\cH=\indep(\cH)$ for sets containing no edge, and $\alpha$ for their largest size. Stop when the passing vertices contain an edge. At most $\alpha+1$ passes occur, so the unguarded cost is at most
+\[
+ U(t)=1+\alpha+\sum_{v\in V}(t_v-1).
+\]
+\begin{cor}[Saturation of the scan bound]\label{cor:ind}
+For every field $E$ and every positive integer quota vector $t$,
+\[
+ \wt_E(t)=U(t)\quad\Longleftrightarrow\quad
+ \Ht_{\alpha-1}(\Delta_{\cH};E)\ne0 .
+\]
+Consequently $\wt_*(t)=U(t)$ for one positive quota vector if and only if it holds for every such vector, precisely when the indicated group is nonzero over some field. In this case, for $t_v=r_v-u\ge1$ and $s$ mandatory equalities,
+\begin{equation}\label{eq:scan}
+ A_u=\gap_u=s+U(t)=s+1+\alpha+\sum_{v\in V}(t_v-1).
+\end{equation}
+This holds for affine tests over every infinite input field and polynomial tests over $\CC$.
+\end{cor}
+\begin{proof}
+The Stanley--Reisner ideal of $\Delta_{\cH}$ is $J_E$. By Hochster's formula for the ideal \cite[Corollary 7.13]{fms}, a term in \eqref{eq:weighted} requires nonzero reduced homology in degree $j=|S|-p-2$ on $\Delta_{\cH}|_S$. Homology and cohomology have equal dimensions over a field. Since $j\le\alpha-1$ and $t_v\ge1$,
+\[
+ \sum_{v\in S}t_v-p=j+2+\sum_{v\in S}(t_v-1)\le U(t).
+\]
+Equality forces $j=\alpha-1$, even if some vertices of quota one are omitted. A nonzero top cycle on the induced complex stays nonzero in the full complex. There are no $\alpha$-simplices whose boundaries could kill it. This includes $\alpha=0$ with $\Ht_{-1}(\{\varnothing\};E)=E$ in the augmented complex.
+
+Conversely a top class on the full complex gives $\beta_{n-\alpha-1,V}(J_E)\ne0$ and attains $U(t)$. Taking the maximum over fields proves the quota-independent criterion. Check any guard first. Theorem~\ref{thm:betti} and the scans give \eqref{eq:scan}.
+\end{proof}
+For the four-vertex path the field bound of two is attained even though $U=3$.
+
+\lead{Two different losses}For the ten missing triples of $\Delta$ in Theorem~\ref{thm:plane}, both $\Gamma$ and $\Delta_\cH$ equal $\Delta$ by complementarity. With the maximum block loss, the mod-two top class gives $A_u=W_u=T-2$. In other characteristics the empty face gives no homology, vertex links are cycles and all facets are triangles. Thus the minimum in Theorem~\ref{thm:betti} is $2+\min_v t_v$. Theorem~\ref{thm:plane} uses a sum of indicators. Its positive thresholds differ.
+\newpage
+\subsection{Connected scans and the fundamental group}
+Let $r_v=t_v+u$. Call a vertex present if its singleton belongs to $\Gamma$. A missing vertex occurs in every alternative. Write the four affine costs as
+\[
+ a=A(Z_t),\quad w=W_0(t),\quad a_u=A(B(r,t)),\quad w_u=W_u(r).
+\]
+Thus $\wt_*(t)\le a\le a_u$ and $a\le w_u\le w$. A statement that all four costs equal $c$ refers to these four numbers.
+
+\begin{thm}[Connectivity and search]\label{thm:scan}
+Suppose at least two vertices are present. Each of the four costs equals $T-1$ if and only if $\Gamma$ is disconnected. For connected $\Gamma$ all four are at most $T-2$, and all four equal $T-2$ if $\pi_1(|\Gamma|)\ne1$.
+
+For any connected $\Gamma$, $\wt_*(t)=T-2$ if and only if at least one of the following holds. In that case all four costs equal $\wt_*(t)$.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item $H_1(\Gamma;E)\ne0$ for some field $E$.
+\item A vertex of quota one has disconnected link.
+\item A facet has total quota two.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Process missing vertices first, rejecting a failed mandatory quota for recognition. For exact optimization retain their largest score, taking zero for an empty list. The final value is its maximum with the residual optimum, so a residual zero witness suffices whenever available. An alternative with no remaining requirements has residual score zero.
+
+Among present vertices inspect all but one block. If all inspected present blocks passed, a facet containing the last vertex works. Otherwise finish. One skipped or bad block saves one unit. For disconnected $\Gamma$, the empty face contributes $p=1$ in Theorem~\ref{thm:betti}, proving equality.
+
+In the connected case order a rooted spanning tree with children before parents. Check at most the first $m-2$ of the $m$ present vertices. If all $m-2$ pass, the last two are adjacent, so use a facet containing them. At the first failure instead reserve its unqueried parent and inspect the rest. If there is no further bad block, use a facet containing that parent and child. Otherwise finish. In each case at least two blocks are skipped or bad. This proves both upper bounds, hence all four by \eqref{eq:sandwich}.
+
+Nontrivial fundamental group forces $a\ge T-2$ by Lemma~\ref{lem:poset} on $\Gamma[t]$. Equality of the field bound with $T-2$ requires and suffices that $(t(F),p)$ in Theorem~\ref{thm:betti} be $(0,2)$, $(1,1)$ or $(2,0)$ for a contributing link over some field. These give exactly the three conditions.
+\end{proof}
+\lead{Exactly when the gap grows}Fix connected $\Gamma$ with $\pi_1(|\Gamma|)\ne1$. Then $a=\wt_*(t)=w$ exactly under the three alternatives above. Moreover
+\[
+ \sup_{q\ge1}\big(A(Z_{q\mathbf1})-\wt_*(q\mathbf1)\big)=\infty
+ \quad\Longleftrightarrow\quad
+ \Ht_*(\Gamma;E)=0\ \text{ for every field }E .
+\]
+Indeed an empty-face term bounds the gap by $p-2$ for all quotas. Otherwise every contributing $F$ is nonempty and the gap is at least $\min_v t_v-2$. For $q>n$ the gap equals $qf+p-2$ for the lexicographically least contributing pair $(f,p)=(|F|,p)$ over all fields, since $0\le p\le n$.
+\newpage
+\subsection{Exactly when affine search attains certificate width}\label{sec:pure}
+A complex is pure of rank $d$ if all facets have $d$ vertices. A pure complex is \emph{vertex decomposable} \cite{pb} if it is a simplex (including $\{\varnothing\}$), or if some vertex has a pure deletion of rank $d$ and a pure link of rank $d-1$, both vertex decomposable. Deletion keeps all faces avoiding the vertex. Ignore absent coordinates in this definition.
+
+\begin{thm}[Recognition at width]\label{thm:vd}
+For an infinite input field and any pure complex $K$ of rank $d$ on $N$ coordinates,
+\[
+ A(X_K)=N-d \quad\Longleftrightarrow\quad K\text{ is vertex decomposable}.
+\]
+In this case a coordinate tree costs at most $N-d$ on every path.
+\end{thm}
+\begin{proof}
+\lead{Mandatory coordinates}For a nonempty finite union $B$ of linear spaces,
+$A(B\times\{0\}^g)=A(B)+g$. Test the mandatory coordinates first. Conversely homogenize as in Lemma~\ref{lem:poset} and fix them to zero. At each accepting leaf the intersection of zero kernels lies in the mandatory subspace by finite noncoverage. The zero forms therefore span all $g$ mandatory forms. Restriction lowers their rank by $g$, saving at least $g$ charges if each test forced zero by earlier equalities is skipped.
+
+Remove absent coordinates by this identity. A simplex is immediate. At a decomposing vertex test its coordinate. Zero leaves the deletion on $N-1$ coordinates, nonzero the link. Their ranks $d$ and $d-1$ give the asserted all-path charge by induction, including the unit charge for a zero answer. Width supplies the lower bound.
+
+Conversely suppose the accepting cost is $N-d$. Homogenize and let $S$ be the coefficient support of the first nontrivial query. Each accepting equality space is a facet space by dimension. On the zero branch its facet avoids $S$. No facet meets $S$ twice, since a vector on two such coordinates can cancel the query. Every face avoiding $S$ extends to a facet avoiding $S$ by applying the tree to a vector of that support.
+
+Hence $K'=K\setminus S$ is pure of rank $d$. Rejecting the nonzero branch immediately recognizes $K'$ with $S$ forced to zero. Removing those mandatory coordinates gives cost $N-|S|-d$ by the width lower bound. Induction makes $K'$ vertex decomposable. For each $v\in S$, fixing $x_v=1$ recognizes its pure link at charge at most $N-d=(N-1)-(d-1)$. Induction applies again.
+
+Now delete $S$ one vertex at a time. The links stay unchanged since no face meets $S$ twice. A surviving face meeting $S$ extends to its original facet, and one missing $S$ extends inside $K'$. Thus purity persists at every step, proving the converse.
+\end{proof}
+\newpage
+\begin{cor}[One equality forces all four]\label{cor:width}
+For any incidence family with $t(e)=b$ on every edge and $r_v=t_v+u$, the following are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item At least one of $A(Z_t),W_0(t),A(B(r,t)),W_u(r)$ equals $b$.
+\item $\Gamma[t]$ is vertex decomposable.
+\item All four costs and $\wt_*(t)$ equal $b$.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+Every cost is at least $A(Z_t)\ge b$. The expanded facets have rank $T-b$, so Theorem~\ref{thm:vd} gives the first implication.
+
+In a pure vertex decomposable complex any two facets are joined by steps exchanging one vertex. Indeed at a decomposing vertex each incident facet shares its opposite ridge with a deletion facet, and induction connects the latter. Thus a block of length $t_v>1$ occurs in all expanded facets or none. A single exchange cannot change its status.
+
+Ignore blocks in all facets. Blocks in no facet are mandatory in every choice. Test these first, spending at most their total quota $g$. A failed quota rejects recognition. For exact optimization at lengths $t$ read the mandatory blocks completely. A positive maximum there dominates all remaining singleton scores, making any choice optimal.
+
+Otherwise the remaining test is binary. Fix ignored coordinates to zero and remove mandatory coordinates by the identity in Theorem~\ref{thm:vd}. The remaining recognition cost is at most $b-g$, exactly its width. The same theorem provides a coordinate tree of that cost on all paths. For recognition on the original lengths, replace each singleton test by scanning for one zero, with the same charge. For exact optimization a yes leaf gives a containing facet and a no leaf gives value one for every choice. With no remaining condition the value is zero. Now use \eqref{eq:sandwich} and Theorem~\ref{thm:betti}.
+\end{proof}
+
+\lead{A counting obstruction}A pure vertex decomposable complex admits an order of facets in which each new facet meets its predecessors along a union of ridges. List deletion facets first, then the link facets with the removed vertex restored. Their opposite ridges already occur in the deletion, so induction proves the assertion. In a facet $F$ the new faces consist of those containing all $v$ for which $F\setminus\{v\}$ already occurs. Their sum of $(-1)^{|\sigma|}$ vanishes unless every ridge already occurs, when it equals $(-1)^{|F|}$. If every ridge is repeated, the last facet contributes and no cancellation is possible. Hence zero alternating sum including the empty face rules out equality at width in that case.
+
+\lead{Unit quotas in every dimension}\label{prop:unit}When $t=\mathbf1$ every reduced score is binary. Proposition~\ref{prop:embed} and \eqref{eq:sandwich} immediately give
+\[
+ W_u((1+u)\mathbf1)=W_0(\mathbf1)=A(Z_{\mathbf1}).
+\]
+\newpage
+\subsection{A classification through dimension two}
+\begin{thm}[Unit quotas]\label{thm:class}
+Let $\Gamma$ be on $n$ coordinates with no face larger than a triangle. Take $t=\mathbf1$ and $r_v=1+u$ for any integer $u\ge0$. All four adaptive costs are equal to
+\[
+ \begin{cases}
+ n   & \text{no present vertex},\\
+ n-1 & \text{one present vertex or }\Gamma\text{ disconnected},\\
+ n-3 & \Gamma\text{ pure of rank three and vertex decomposable},\\
+ n-2 & \text{otherwise}.
+ \end{cases}
+\]
+The three-way equality $A(Z_t)=\wt_*(t)=W_0(t)$ fails \emph{exactly} when $\Gamma$ is connected, pure of rank three, all vertex links are connected, $H_1(\Gamma;E)=0$ over every field, and $\Gamma$ is not vertex decomposable. In that case the gap is one.
+\end{thm}
+\begin{proof}
+With at most one present vertex there is a single facet and Corollary~\ref{cor:width} applies. Theorem~\ref{thm:scan} settles disconnection, including equality with $\wt_*$. In a connected complex with at least two vertices there is no singleton facet. An edge facet forces width $n-2$, matching the scan. Otherwise every facet is a triangle and Corollary~\ref{cor:width} decides between $n-3$ and $n-2$. For pure rank three the facet terms give $\wt_*\ge n-3$. The only ways to reach $n-2$ are a degree-one class on $\Gamma$ or a disconnected vertex link by Theorem~\ref{thm:betti}. This gives both directions.
+\end{proof}
+
+\lead{Eight vertices suffice}\label{sec:small}Use the following triangulation of the dunce hat \cite[Example 3.7]{hjy}, also discussed in \cite{hachi}. The alternatives are complements of
+\[
+ \begin{gathered}
+ 124,\ 125,\ 145,\ 234,\ 348,\ 458,\ 568,\ 256,\ 236,\\
+ 138,\ 128,\ 278,\ 678,\ 237,\ 137,\ 167,\ 136 .
+ \end{gathered}
+\]
+There are 24 edges, including the star at 1. The oriented triangle boundary on the 17 rows avoiding vertex 1 has determinant $-1$ in lexicographic order. Its rank equals the graph cycle dimension $24-8+1=17$ over every field. Thus $H_1=H_2=0$. The links are connected with vertex counts $(7,7,6,5,5,6,5,7)$ and edge counts $(8,8,7,5,5,6,5,7)$. Each contains a cycle.
+
+Every edge belongs to at least two triangles. Since $1-8+24-17=0$, the counting obstruction on page~\pageref{cor:width} rules out vertex decomposability. Thus
+\[
+ C=\wt_E=\wt_*=5,\qquad A(Z_t)=W_0(t)=A(B(r,t))=W_u(r)=6.
+\]
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Support complex, unit quotas & Width & $\wt_*$ & $A(Z_{\mathbf1})=W_0(\mathbf1)$\\
+\midrule
+Six-vertex projective plane & 3 & 4 & 4\\
+Eight-vertex dunce hat & 5 & 5 & 6\\
+Two attached disks on 52 vertices & 49 & 49 & 50\\
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{All three rows use the minimum of maxima. The first needs the right coefficient field. The second fails the deletion criterion. The third, proved next, has a gap growing with the quotas.}
+\newpage
+\subsection{One fixed incidence family with an unbounded gap}\label{sec:large}
+\begin{thm}[Separation for every positive quota vector]\label{thm:large}
+There is a family of 135 alternatives on 52 blocks, each using 49 blocks, such that for all positive quotas $t_v$, all integers $u\ge0$, $r_v=t_v+u$, every coefficient field $E$ and every infinite input field,
+\[
+ \begin{aligned}
+ \wt_E(t)=\wt_*(t)&=T-2-\min_v t_v,\\
+ A(Z_t)=W_0(t)=A(B(r,t))=W_u(r)&=T-2.
+ \end{aligned}
+\]
+\end{thm}
+\begin{proof}
+Use the complements of the triangles of a connected complex $P$. We show that its fundamental group is nontrivial, its reduced homology vanishes and all vertex links are connected with cycles. Theorem~\ref{thm:scan} then gives the adaptive costs. In Theorem~\ref{thm:betti} the empty face contributes nothing, each vertex gives $t_v+2$, and edges and triangles give at least $\min_v t_v+2$.
+
+\lead{Two disks}Start with cycles $x=(1,2,3,1)$ and $y=(1,4,5,1)$. Attach disks along $w_1=x^2y^{-3}$ and $w_2=x(yx^{-1})^4y$. For each walk of length $m=15,30$, denote successive vertices by $v_i$ modulo $m$. Add fresh inner vertices $b_i$ and a center $c$, including for each step the triangles
+\[
+ \{v_i,v_{i+1},b_{i+1}\},\quad\{v_i,b_i,b_{i+1}\},\quad\{c,b_i,b_{i+1}\}.
+\]
+\begin{center}
+\begin{minipage}[c]{.46\linewidth}
+\centering
+\begin{tikzpicture}[scale=.78,thick]
+\coordinate (a) at (0,0);
+\coordinate (b) at (3.45,0);
+\coordinate (c) at (2.82,1.44);
+\coordinate (d) at (.63,1.44);
+\coordinate (o) at (1.725,3.1);
+\fill[teal!11] (a)--(b)--(c)--cycle;
+\fill[teal!24] (a)--(c)--(d)--cycle;
+\fill[orange!15] (d)--(c)--(o)--cycle;
+\draw[slate] (a)--(b)--(c)--(o)--(d)--(a)--(c)--(d);
+\draw[teal,line width=1.4pt,->] (a)--(b);
+\foreach \p in {a,b,c,d,o} {\fill[ink] (\p) circle (1.6pt);}
+\node[below] at (a) {$v_i$};
+\node[below] at (b) {$v_{i+1}$};
+\node[left] at (d) {$b_i$};
+\node[right] at (c) {$b_{i+1}$};
+\node[above] at (o) {$c$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.5\linewidth}
+\small\textbf{Figure 3.} Adjacent sectors share $v_i,b_i,c$. Only boundary edges are glued to the graph. Every interior edge has a fresh endpoint, and $b_i$ has distinct outer neighbors $v_{i-1},v_i$. Four new edges per step give face counts $(52,186,135)$.
+\end{minipage}
+\end{center}
+\lead{Two certificates}Collapse a spanning tree of the graph. The exponent-sum columns $(2,-3)$ and $(-3,5)$ give cellular boundary determinant one \cite{hatcher}, proving integral acyclicity. Composing right to left, take
+\[
+ X=(1\,2)(3\,4),\qquad Y=(1\,3\,5),\qquad XY=(1\,4\,3\,5\,2).
+\]
+Then $X^2Y^{-3}=1$ and $X(YX^{-1})^4Y=(XY)^5=1$. Thus $\pi_1(|P|)$ has a nontrivial permutation image.
+\lead{Links}Inner vertices and centers have cyclic links. Each visit to an original vertex contributes a path between its incoming and outgoing directions through fresh inner vertices. At vertices 2 through 5 there are only two directions. At 1, $w_1$ joins the two $x$ directions, the two $y$ directions and then the pairs. These paths exhaust the links. Every edge occurs at least twice, so each link has minimum degree two and contains a cycle.
+\end{proof}
+
+For common quota $q$, the gap is $(52q-2)-(51q-2)=q$. This fundamental group argument applies to affine queries. It gives no such claim for polynomial tests.
+\newpage
+\section{Transporting observations and evidence}\label{sec:transport}
+\subsection{The price of a simulated answer}
+Let $g:S'\to S$ be a map of instances and $B'=g^{-1}(B)$. Both problems have binary tests with their own charges. Write $z_T(x),n_T(x)$ for the zero and nonzero counts on an input of the original tree.
+\begin{prop}[Outcome-sensitive simulation]\label{prop:simulation}
+Suppose each target test $q$ has a finite simulator for $q\circ g$ with charge at most $\alpha$ when the simulated answer is zero and $\beta$ otherwise. For every target tree $T$ deciding $B$,
+\[
+ A'(B')\le\max_{x\in B'}\{\alpha z_T(gx)+\beta n_T(gx)\}.
+\]
+If each pulled-back zero set also admits a finite positive certificate list of width $w$, then $C'(B')\le wC(B)$.
+\end{prop}
+\begin{proof}
+Replace each node by the stated simulator and attach its terminal answers to the two original continuations. The path charge is at most the sum of the stated bounds. For a static clause, substitute the positive lists and distribute conjunction over disjunction. Each resulting clause uses at most $w$ tests per original test.
+\end{proof}
+For $\beta=0$ the first inequality gives $A'\le\alpha A$. For $\beta>0$ both counts must come from the same tree and path. Unit simulations with free negative answers and width one in both directions give equality of the corresponding costs. Translating an optimizer also requires a valid return label and valid endpoints on every source leaf. If they translate without further queries, the first bound applies to $\gap$ with a maximum over all inputs.
+
+\lead{Factorization}For a matrix $M(p,q)=\sum_{\ell=1}^d a_\ell(p)b_\ell(q)$ on finite sets, rank is at most $d$. On a Cartesian product its total sum is $\sum_\ell(\sum_p a_\ell(p))(\sum_q b_\ell(q))$. Entrywise multiplication of two such factorizations of lengths $d,e$ yields one of length at most $de$ by expansion. These identities presuppose access to the factors. The rank-one example of Section~\ref{sec:main} shows the consequence of omitting this cost.
+
+\subsection{Resource accounting}
+For fixed encodings let $K_X(U)$ and $K_L(L)$ be the least lengths of accepted upper evidence with witness and lower evidence at the specified levels. Let $V(e)$ be the checking cost of evidence $e$. For a uniform algorithm $D$, write $T_D(n,\eps)$ for the worst cost of returning checked width $\eps$ or better on permitted inputs of size at most $n$. Keep a joint profile for description, observation, construction, proof, verification and translation. Charge common preprocessing once. Declare any advice and the range over which it is amortized.
+
+The optima of these costs can occur in different procedures. For example, labeling a yes leaf in Proposition~\ref{prop:embed} may require a geometric containment calculation offline. No additional observation is needed, but the procedure description must supply the label.
+\newpage
+
+\subsection{Closure and the cost of a change of representation}
+Fix a feasible problem of finite value $v$. Let $U(a)$ be the infimum of upper endpoints supported by constructive evidence of cost at most $a$, and $L(c)$ the supremum of lower endpoints supported by universal evidence of cost at most $c$. Empty collections give $+\infty$ and $-\infty$, respectively. Suppose both kinds of finite evidence exist and any pair can be combined at additive cost. Then the infimal attainable width at total budget $b$ is
+\begin{equation}\label{eq:budget}
+ G(b)=\inf_{a+c\le b}\big(U(a)-L(c)\big).
+\end{equation}
+Indeed every pair uses such an allocation, and the separate extrema can be approached at fixed allocation. When checking shares costs, one must take the infimum over actual pairs directly. The least cost of width at most $\eps$ agrees with inversion at a closed endpoint when the infimum at that budget is attained.
+
+\begin{prop}[Limiting gap and transport]\label{prop:gap}
+Write $U_\infty=\inf_a U(a)$ and $L_\infty=\sup_c L(c)$. Under additive accounting,
+\[
+ \lim_{b\to\infty}G(b)=(U_\infty-v)+(v-L_\infty).
+\]
+If every evidence pair of cost at most $b$ for a problem $Q$ translates into one for $P$ of cost at most $h(b)$ and width at most $\alpha$ times its old width plus $\eta$, with $\alpha,\eta\ge0$, then $G_P(h(b))\le\alpha G_Q(b)+\eta$ for every budget admitting such pairs.
+\end{prop}
+\begin{proof}
+Both limiting errors are nonnegative. Their sum bounds every width below. Given $\eps>0$, approximate each endpoint to within $\eps/2$ at finite budgets and combine them. Monotonicity gives the limit. Translating actual pairs approaching the infimum proves the second assertion.
+\end{proof}
+Two translations compose with budget $h_2(h_1(b))$, multiplier $\alpha_2\alpha_1$ and loss $\alpha_2\eta_1+\eta_2$ by substitution. Exact translations of polynomial length in both directions preserve polynomial evidence bounds under the same input and accuracy conventions. With effectively enumerable evidence and a terminating sound verifier for rational intervals, a vanishing gap makes $v$ computable. Enumerate pairs until one has width below a requested positive rational tolerance. This gives no useful runtime bound by itself.
+
+\lead{Applying Theorem~\ref{thm:bridge}}The gap calculation becomes an evidence reduction once the verifier can check both maps, the surrogate lower bound, the upper witness and the two inequalities. In the finite search, the charge ignores proof length. In Section~\ref{sec:windows} we give a finite lower verifier and a rational witness. The common interval calculation is
+\begin{equation}\label{eq:recover}
+ U-L=(h-\ell)+(\alpha-1)h+\eta.
+\end{equation}
+This equality separates the remaining surrogate gap from the cost in accuracy of recovering a witness. The arithmetic burden of verification depends on which lower proofs are accepted.
+\newpage
+\section{Which lower bounds can one observation prove?}\label{sec:atlas}
+Let $X$ be nonempty, $\Phi(x)=(f_1(x),\ldots,f_m(x))$ and $v=\inf_x\max_{j\le m}f_j(x)$. An atlas $\Lambda=(\lambda^1,\ldots,\lambda^k)$ uses $k$ probability vectors in $\Delta_m$. Its mathematical coverage level is $b(\Lambda)=\inf_x\max_a(\lambda^a)^\top\Phi(x)$. The universal inequality $b(\Lambda)\ge L$ implies $v\ge L$. Whether a proposed proof is accepted is a further question.
+
+\lead{Two levels}For a specified verifier $\mathcal V$ which takes an encoded atlas, a level and evidence $\pi$, define
+\[
+ \begin{aligned}
+ L_k^{\sem}&=\sup_{\Lambda\in(\Delta_m)^k} b(\Lambda),\\
+ L_k^{\ver}&=\sup\{L:\exists\,\Lambda,\pi\quad\mathcal V(\Lambda,L,\pi)=1,\quad|\Lambda|\le k\}.
+ \end{aligned}
+\]
+An empty supremum is $-\infty$. Repeating weights embeds smaller atlases in the semantic class. Soundness means that acceptance implies $b(\Lambda)\ge L$ for the decoded weights. Denote the least atlas sizes covering a specified threshold in the two senses by $k_*^{\sem}(L)$ and $k_*^{\ver}(L)$, allowing infinity. Then
+\begin{equation*}
+ L_k^{\ver}\le L_k^{\sem}\le v,\qquad k_*^{\sem}(L)\le k_*^{\ver}(L).
+\end{equation*}
+
+\lead{Strict loss}For $Y=\Phi(X)=\{(1,0),(0,1)\}$ a weight $(a,1-a)$ covers level $\min(a,1-a)$. The best mathematical level is $1/2$. A sound verifier accepting only coordinate vectors and checking the two inequalities directly has $L_1^{\ver}=0$. At level $1/2$ it needs two weights, while one unrestricted weight suffices.
+
+\lead{When equality follows}Suppose $L_k^{\sem}$ is finite. Equality of the suprema holds exactly when for every $\delta>0$ the verifier accepts some level above $L_k^{\sem}-\delta$ with at most $k$ weights. This does not imply acceptance at the endpoint. For example a verifier that checks rational strict inequalities on the preceding two points can approach $1/2$ with one weight and never accept equality there. Exact agreement of the minimum sizes at a threshold requires acceptance at that threshold with a semantically minimal number of weights.
+
+For finite rational profiles, a verifier that accepts rational weights and checks every row suffices even at the optimum. Assign each row to one of $k$ weights. With the assignment fixed, maximizing the common level is a bounded-above feasible rational linear program in that level and the weights. A rational optimum exists. Maximizing over the finitely many assignments yields $L_k^{\sem}$ since a covering atlas can assign each row to a maximizing weight. Exhausting those assignments may be expensive.
+\newpage
+
+\subsection{The semantic coverage problem}
+In the rest of this section $L_k$ and $k_*$ abbreviate $L_k^{\sem}$ and $k_*^{\sem}$. Every support or stability statement concerns mathematical coverage. A restricted verifier need not admit the replacement weights.
+
+\begin{thm}[Finite obstructions to coverage]\label{thm:atlas}
+For arbitrary nonempty $X$ with real profiles and $k\ge1$,
+\[
+ L_k(X)=\inf_{\varnothing\ne D\subseteq X,\ |D|<\infty} L_k(D),
+ \qquad L_1(X)=\inf_{y\in\conv\Phi(X)}\max_j y_j .
+\]
+For any real $L\le v$ make a hypergraph on $X$ whose edges are sets $D$ of at most $m$ points admitting a probability vector $\mu$ with
+$\max_j\sum_{x\in D}\mu_x f_j(x)<L$.
+Then $k_*(L)$ equals its chromatic number. Equivalently, failure of $k$ weights at $L$ is always witnessed by a finite subset of $X$.
+\end{thm}
+\begin{proof}
+For each $x$ the set of $k$-tuples covering it at $L$ is closed in compact $(\Delta_m)^k$. Thus simultaneous coverage holds exactly when every finite subsystem admits it. Finite subsystems attain their best level by compactness. Applying this at the infimum of their optima proves the first identity and attainment whenever the level is finite. For $k=1$ use finite minimax \cite{sion} on each subsystem and take the infimum. The resulting convex combinations exhaust $\conv\Phi(X)$.
+
+Put $P_x=\{\lambda\in\Delta_m:\lambda^\top\Phi(x)\ge L\}$. A finite family has empty intersection precisely when its minimax value is strictly below $L$. Helly reduces such a witness to at most $m$ sets in dimension $m-1$. Color each point by a weight serving it. Conversely each color class avoiding edges has a common weight by Helly and compactness. This proves the equivalence, in the convex piercing framework of \cite{db}.
+\end{proof}
+The edge inequality is strict since equality permits a common weight. Compact profile sets give a minimum in the single-weight formula.
+\lead{A solvable trade-off}Take $Y=\{e_1,\dots,e_m\}$. A weight supported on at most $s$ entries can cover at most $\min(s,\lfloor1/L\rfloor)$ points for $0<L\le1$. Partitioning into groups of that size and assigning uniform weights meets the bound. Consequently
+\[
+ k_*(L;s)=\left\lceil\frac{m}{\min(s,\lfloor1/L\rfloor)}\right\rceil,
+ \qquad L_k=\frac{1}{\lceil m/k\rceil}\quad(1\le k\le m)
+\]
+where the second formula uses unrestricted support. The true value is one. The obstruction belongs to this specified family of proofs.
+
+\lead{Contacts and description length}On the probability simplex the minimum of $\max_i x_i$ is $1/m$ at the uniform point. All $m$ entries attain the maximum. The inequality $\max_i x_i\ge m^{-1}\sum_i x_i$ nevertheless supplies a proof of fixed form, using only $O(\log m)$ bits for $m$ in a language with indexed sums.
+\newpage
+
+\subsection{Compressing the support of an atlas}
+\lead{Exact support}If the affine dimension of the functions $f_j$ in their real vector space is $r$, any convex combination can be represented using at most $r+1$ entries. When more entries occur, move the weights along a nonzero affine dependence until one vanishes. This preserves the entire weighted function. Iteration is Carath\'eodory's argument.
+
+\lead{Approximate support}Suppose all $f_j$ take values in $[0,1]$, and $N$ balls of radius $\eps/2$ in the profile distance $\|\Phi(x)-\Phi(z)\|_\infty$ cover $X$, with centers in $X$. A weight valid at $L$ admits a replacement valid at $L-\eps$ with support at most
+\[
+ \left\lceil 2\eps^{-2}\log(2N)\right\rceil.
+\]
+Sample this many indices independently from it. Hoeffding's inequality \cite{hoeffding} bounds the chance of missing $L-\eps/2$ at any given center by $1/(2N)$. A union bound and the covering radius prove the assertion, following sparse mixed-strategy arguments \cite{althofer,ly}. This existence argument leaves constructing and checking the cover as separate tasks.
+
+\lead{Stability}Uniform perturbation of the profiles by at most $\delta$ in the sup norm changes every atlas score by at most $\delta$, by convexity and then maximization. Thus $|L_k(\Phi)-L_k(\Psi)|\le\delta$ for finite values and
+\[
+ k_*^\Psi(L-\delta)\le k_*^\Phi(L)\le k_*^\Psi(L+\delta)
+\]
+also under a fixed support cap. The inequalities allow $+\infty$ for an unattainable level.
+
+\section{Descent and the geometry of active constraints}\label{sec:contact}
+The construction operator can depend on how many constraints are active at the candidate. We give two tests for a finite maximum $F=\max_j f_j$. Their conclusions concern local improvement. A global lower-bound proof needs a separate argument.
+
+\begin{prop}[Sparse first-order descent]\label{prop:sparse}
+At a feasible point of $\{x:Ax=b,\ \ell\le x\le u\}$ suppose each $f_j$ is continuously differentiable. Write $G$ for the matrix of active gradient rows. If strict first-order descent is possible, a feasible descent direction exists on at most $\rank\binom{A}{G}$ coordinates.
+\end{prop}
+\begin{proof}
+Given such a direction $d$, impose $Az=0$, $Gz=Gd$ and the signs and support of $d$ allowing zeros. Minimize $\|z\|_1$ there. In the chosen orthant this is a feasible linear program in nonnegative variables with bounded sublevel sets. A basic optimum has at most the stated rank in positive variables. Sign compatibility gives a feasible sufficiently short step. The directional derivative, the largest entry of $Gz$, remains strictly negative.
+\end{proof}
+\newpage
+
+\subsection{One stationary mixture for both index bounds}\label{sec:index}
+For a symmetric form $H$ write $\negind H$ for its number of strictly negative eigenvalues. At a local minimizer $x_*$ on a polyhedron restrict gradients and Hessians to the translation space of its minimal face. Write $I$ for the active indices, $q=|I|$ and $H_j$ for the restricted Hessians.
+
+\begin{thm}[Curvature and contact]\label{thm:curv}\label{prop:index}
+Assume the components are $C^2$ nearby. Let $G$ have the active gradients as rows, $h=\rank G$, $D=\ker G$ and $m$ be the face dimension. There is $\lambda\in\Delta_I$ with $G^\top\lambda=0$ such that $H=\sum_j\lambda_j H_j(x_*)$ is nonnegative on a subspace of $D$ of dimension at least $m-q+1$. Equivalently, for this mixture,
+\[
+ \negind(H|_D)\le q-h-1,\qquad \negind H\le q-1 .
+\]
+\end{thm}
+\begin{proof}
+Choose a small closed ball about $x_*$ in the relative interior of its face, with $F\ge F(x_*)$ and only indices in $I$ able to win. For integers $\ell\to\infty$ minimize
+\[
+ g_\ell(x)=\ell^{-3}\log\sum_{j\in I}\exp(\ell^3 f_j(x))+\ell^{-1}\|x-x_*\|^2 .
+\]
+The first term lies between $F$ and $F+\ell^{-3}\log q$. Thus any minimizer $x_\ell$ satisfies $\|x_\ell-x_*\|^2\le\ell^{-2}\log q$ and is eventually interior. For normalized exponential weights $w_j$ at $x_\ell$,
+\[
+ 0=\sum_jw_j\nabla f_j(x_\ell)+2\ell^{-1}(x_\ell-x_*),\quad
+ 0\preceq\sum_jw_j H_j(x_\ell)+2\ell^{-1}I_m+
+ \ell^3\operatorname{Cov}_w(\nabla f_j(x_\ell)).
+\]
+Choose a subspace of dimension $(m-q+1)_+$ annihilating all $q-1$ gradient differences from a fixed active index at $x_\ell$. The covariance vanishes there. Take a common subsequential limit of weights and orthogonal projections onto these subspaces. The limit projection has the same rank. The first identity gives stationarity. On the limiting subspace all active directional derivatives coincide, so stationarity makes them zero. Thus the subspace lies in $D$. Testing the second inequality on projected vectors and passing to the limit gives $H\ge0$ there. Since $\dim D=m-h$, the index bounds follow. Conversely the restricted bound gives such a subspace by diagonalization.
+\end{proof}
+Centered regular simplex vertices $a_1,\ldots,a_q\in\RR^{q-1}$ give sharpness for $q\ge2$. The maximum of $a_j^\top x-\|x\|^2$ has a strict local minimum at zero, since the maximum linear part dominates $c\|x\|$ for some $c>0$. Every Hessian is $-2I$.
+
+\lead{Quantitative consequence}Suppose on a closed radius-$R$ ball in a face's relative interior all possible winners belong to a set of $q$ indices and every mixture of their Hessians has at least $q$ eigenvalues $\le-\kappa<0$ throughout. Some boundary point improves the center $x_0$ by at least $\kappa R^2/2$. Otherwise choose $0<\alpha<\kappa/2$ so that $\alpha R^2$ exceeds the best boundary decrease. The minimum of $F(x)+\alpha\|x-x_0\|^2$ is interior. Every active mixture still has at least $q$ strictly negative eigenvalues, contradicting the theorem.
+\newpage
+
+\section{Autoconvolution as a test problem}\label{sec:conv}
+For a mass vector $p\in\Delta_N$ indexed from $0$ to $N-1$, extend by zero and put
+\[
+ C_k(p)=\sum_{i+j=k}p_i p_j,\qquad M_N(p)=\max_{0\le k\le2N-2} C_k(p).
+\]
+Here $C_k$ denotes a coefficient, distinct from certificate width. Let $S$ be the positive support, $m_k=|\{i\in S:k-i\in S\}|$ and $I$ the set of maximizing indices. The number $m_k$ counts ordered contributions.
+
+\begin{thm}[Number of active coefficients]\label{thm:contact}
+At a local minimum on the simplex, $q=|I|$ satisfies
+\[
+ q\ge\min_{k\in I}\left\lfloor\frac{m_k}{2}\right\rfloor .
+\]
+If $\max_i p_i\le B/N$, this implies $q\ge\lfloor N^2/(2B^2(2N-1))\rfloor$. The height assumption describes the point, with the full simplex still available for perturbations.
+\end{thm}
+\begin{proof}
+Half a mixture of the active Hessians on $\RR^S$ has entries $a_{i+j}$. Let $k_0$ be the first nonzero coefficient of $a$ and $h=\lfloor m_{k_0}/2\rfloor$. Reflection about $k_0/2$ pairs the contributing indices. Retaining the first and last $h$ indices in increasing order gives the principal block
+\[
+ H=\begin{pmatrix}0&D\\D^\top&E\end{pmatrix}.
+\]
+The smaller indices have all pairwise sums below $k_0$. Reversing columns of $D$ gives a triangular matrix with diagonal $a_{k_0}$. If $h>0$, restricting $H$ to vectors $(-D^{-\top}(E+I_h)z/2,z)$ gives the form $-\|z\|^2$. The mass hyperplane removes at most one of these negative directions. Theorem~\ref{thm:curv} supplies a mixture with $h-1\le q-1$. Finally $\sum_k C_k=1$ and $C_k\le m_k B^2/N^2$ give the estimate at each active index.
+\end{proof}
+\lead{A finite improvement test}Fix $0<R<\min_{i\in S}p_i$. Set $J=\{k:C_k(p)\ge M_N(p)-4R\}$ and $q_R=|J|$. Every gradient has norm at most two on the simplex, since each coefficient matrix is a partial permutation. Thus every winner in the support-face ball belongs to $J$. If $q_R<\min_{k\in J}\lfloor m_k/2\rfloor$, every mixture has at least $q_R$ strictly negative tangent eigenvalues by the proof. Compactness of the weight simplex gives a uniform margin $\kappa_R>0$. The conclusion of Section~\ref{sec:contact} gives a boundary decrease of at least $\kappa_R R^2/2$.
+
+\lead{Signed mass}On the entire hyperplane $\sum p_i=1$ minimize $\max_k|C_k|$ using both signs as components. The maximum is positive, so only one sign is active per maximizing index. The same proof uses signed $a_k$ and the full grid, including zero entries. The bound holds with $m_k$ counted on the full grid and the height assumption $\max_i|p_i|\le B/N$.
+\newpage
+
+\subsection{Moving from the grid to a function}
+\lead{A single peak on the simplex}For $N\ge2$ a unique maximizing coefficient $k$ permits a two-coordinate decrease. If a distinct positive pair $i+j=k$ contributes, move by $\tau(e_i-e_j)$. The change at $k$ is $2\tau(p_j-p_i)-2\tau^2$. Choose a small signed step making the linear term nonpositive. Otherwise $C_k=p_i^2$ with $2i=k$. Every other $p_j<p_i$ by uniqueness. Moving a small mass from $i$ to $j$ has derivative $2(p_{k-j}-p_i)<0$ there. In each case finite slack protects the other coefficients.
+
+\begin{cor}[Plateau on an equal grid]\label{cor:plateau}
+Let $f$ be an equal-grid step function supported in $[0,1]$ of integral one, $B=\|f\|_\infty$, $M=\|f*f\|_\infty$. Suppose it is an $L^\infty$ local minimizer among bounded nonnegative densities there, or in the signed problem among bounded functions of integral one there. Then
+\[
+ \big|\{t\in[0,2]:|(f*f)(t)|=M\}\big|\ \ge\ M/(2B^2)
+\]
+in Lebesgue measure.
+\end{cor}
+\begin{proof}
+Refine the grid by integer factors to length $N$ without changing $f$. At each fixed resolution, sufficiently small perturbations of the mass vector are small in $L^\infty$ after lifting. Cell indicators convolve to triangles, so $f*f$ is piecewise affine with knot values $NC_k(p)$ at $(k+1)/N$ and zero endpoints. An active knot requires at least $MN/B^2$ ordered contributions. Theorem~\ref{thm:contact} or its signed version gives at least $\lfloor MN/(2B^2)\rfloor$ maximizing knots. The fixed maximum set is a finite union of intervals and points. Dividing the knot count by $N$ and taking the limit gives its measure.
+\end{proof}
+\lead{Smooth isolated peaks}There is a complementary perturbation for nonnegative $f\in C_c^2(\RR)$ of unit mass in a fixed compact interval. If every global maximum $t_j$ of $f*f$ has negative second derivative, the peaks are isolated and finite by compactness. For each peak choose distinct paired centers $u_j,v_j=t_j-u_j$ where $f$ is positive. The choices range over open intervals, so finitely many proper affine exclusions avoid all unintended sums equal to a peak. Take disjoint small neighborhoods preserving these conditions.
+
+In the first neighborhood choose a nonzero smooth bump $\phi_j$ and set $h_j(x)=\phi_j(x)-\phi_j(t_j-x)$. Impose $(f*h_j)(t_i)=(f*h_j)'(t_i)=0$ for all $i$. These finitely many homogeneous conditions leave nonzero choices in the infinite-dimensional test-function space. Since $h_j(t_j-x)=-h_j(x)$, the convolution $h_j*h_j$ is even about $t_j$ and has value $-\int h_j^2=-2\int\phi_j^2$ there. For $h=\sum_jh_j$, support separation leaves only this contribution near $t_j$, so $(h*h)'(t_j)=0$. For small nonzero $\tau$, $f+\tau h$ remains admissible. Each peak stays stationary with smaller value, strict concavity persists nearby, and uniform slack persists elsewhere. Hence such $f$ is improvable.
+\newpage
+
+\subsection{The cost of using a single weight}
+\begin{prop}[Finite obstruction]\label{prop:ensemble}
+For $N\ge2$ and $c=1/(2N-1)$,
+\[
+ \max_{\lambda\in\Delta_{2N-1}}\min_{p\in\Delta_N}\sum_k \lambda_k C_k(p)
+    =c<\min_{p\in\Delta_N}M_N(p).
+\]
+Only uniform weights attain the left side.
+\end{prop}
+\begin{proof}
+Give probability $2c$ to each of $(e_i+e_{i+1})/2$, $0\le i<N-1$, and $c/2$ to each endpoint vector $e_0,e_{N-1}$. Each adjacent pair contributes coefficients $(1/4,1/2,1/4)$ beginning at $2i$. The endpoint masses fill the deficits, so the average profile is constant $c$. Every weight has minimum at most $c$, and the uniform weight attains it by mass conservation.
+
+At an attaining weight all ensemble members give $c$. Thus $\lambda_0=\lambda_{2N-2}=c$. On $t e_i+(1-t)e_{i+1}$ the weighted quadratic is minimized at $1/2$. Its derivative there gives $\lambda_{2i}=\lambda_{2i+2}$, and its value gives $\lambda_{2i+1}=c$. Finally $M_N=c$ would require $\big(\sum_i p_i z^i\big)^2=c(1+z+\cdots+z^{2N-2})$. Simple roots on the right rule this out. Compactness gives strict separation.
+\end{proof}
+
+For the one-dimensional continuous problem, lift this ensemble to step densities of heights $Np_i$. The mean convolution is piecewise affine with interior knot values $N/(2N-1)$ and zero endpoint values. Thus its integral against any probability measure is at most $N/(2N-1)$. Sending $N$ to infinity gives a ceiling of $1/2$, attained by averaging uniformly on $[0,2]$. These witnesses have no common height cap. The next argument treats arbitrary orders and dimensions.
+
+\subsection{A uniform separation in every dimension}
+For integers $d\ge1,r\ge2$ let $X_d$ consist of nonnegative $L^2(\RR^d)$ densities of integral one supported on $[0,1]^d$. Set $v_{d,r}=\inf_{f\in X_d}\|f^{*r}\|_\infty$. The output has a continuous representative by $L^2$ translation continuity for the first two factors and convolution with probability densities thereafter. We use it for integration against arbitrary probability measures.
+\begin{thm}[One weighted observation]\label{thm:single}
+Let $a_r$ be the positive solution of $a_r^{(r-1)/r}+a_r=1/\pi$. For Borel probability measures $\lambda$ on $[0,r]^d$,
+\[
+ \sup_{\lambda}\inf_{f\in X_d}\int f^{*r}\dd\lambda
+ =r^{-d},\qquad
+ v_{d,r}\ge r^{-d}\left(1+\frac{a_r}{2-a_r}\right).
+\]
+\end{thm}
+\begin{proof}
+Uniform measure yields the first lower bound by integration. For $0<h<1$ let $f_h$ be uniform on $[0,h]^d$ and translate by $z$ uniform on $[0,1-h]^d$. Its convolution at $t$ becomes $f_h^{*r}(t-rz)$. The mean over $z$ is at most $[r(1-h)]^{-d}$ by change of variables and unit mass. Integrate against $\lambda$ and let $h\downarrow0$ to obtain the ceiling.
+\newpage
+Write $g=f^{*r}$, $M=\|g\|_\infty$, $\delta=r^dM-1$, and let $b$ be the uniform density on $[0,r]^d$. Then $\min(g,b)\ge (r^{-d}/M)g$ on the cube. Hence
+\[
+ D=\|g-b\|_1=2\left(1-\int\min(g,b)\right)\le\frac{2\delta}{1+\delta}.
+\]
+Let $\phi(t)$ be the characteristic function of the first coordinate under $f$, centered by subtracting $1/2$. The corresponding centered output transforms are $\psi=\phi^r$ and $\psi_0(t)=\sin(rt/2)/(rt/2)$. At $t_0=2\pi/r$,
+\[
+ |\phi(t_0)|^r\le D,\qquad |\phi'(t_0)|\le\tfrac12,\qquad
+ |\psi'(t_0)-\psi_0'(t_0)|\le rD/2 .
+\]
+These follow from the zero of $\psi_0$ and the centered support radii. As $|\psi_0'(t_0)|=r/(2\pi)$, differentiation gives
+\[
+ \frac1\pi\le D^{(r-1)/r}+D.
+\]
+The right side increases strictly from zero. Thus $D\ge a_r$ with $0<a_r<1$. Inverting the distance bound and taking the infimum proves the claim.
+\end{proof}
+For $r=2$, $5/16<7/22<1/\pi$ shows $a_2>1/16$, so $v_{d,2}>2^{-d}(32/31)$. The aim is a dimension-uniform separation from the specified certificate class. Tomar \cite{tomar} uses the incompatibility of a simple Fourier zero with a square in the twofold problem. The proof above uses a derivative estimate on the real axis and the sharpened mass comparison proposed in \cite{optimization}.
+
+\begin{cor}[Transfer by marginalization]\label{cor:marginal}
+For integers $1\le j<d$ and $r\ge2$,
+\[
+ r^{j-d}v_{j,r}\le v_{d,r}\le v_{j,r}\,v_{d-j,r}.
+\]
+In particular $v_{d,r}\ge r^{1-d}v_{1,r}$ for all $d\ge1$.
+\end{cor}
+\begin{proof}
+Take the first $j$ coordinates of an input density by integration over the remaining unit cube. Its marginal $p$ has mass one and lies in $L^2$ by Cauchy--Schwarz on fibers of volume one. Marginalization commutes with convolution by Tonelli, so almost everywhere
+\[
+ p^{*r}(x)=\int_{[0,r]^{d-j}} f^{*r}(x,y)\dd y
+ \le r^{d-j}\|f^{*r}\|_\infty.
+\]
+Take essential suprema and infima. The upper bound follows from independent product densities approaching the two infima, since their convolution powers factor and the norms multiply.
+\end{proof}
+\newpage
+\subsection{Carrying a one-dimensional bound to a cube}
+If $p$ has unit mass on $[0,1]$, then $g(x)=2p(2x+1/2)$ has unit mass on $[-1/4,1/4]$, with $g*g(x)=2(p*p)(2x+1)$. A lower bound $c$ for $\|g*g\|_\infty$ for inputs supported on that shorter interval therefore implies $v_{1,2}\ge c/2$ and $v_{d,2}\ge c\,2^{-d}$ by Corollary~\ref{cor:marginal}.
+
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Input for unit mass & Lower bound on $v_{1,2}$ & Lower bound on $2^dv_{d,2}$\\\midrule
+Theorem~\ref{thm:single}, rational consequence & $16/31$ & $32/31$\\
+Ivanisvili--Xie \cite[Theorem 5]{ix} & $0.6401$ & $1.2802$\\
+Tomar \cite[Theorem 1.1]{tomar} & $0.6685$ & $1.337$\\\bottomrule
+\end{tabular}
+\end{center}
+The last two rows apply the cited results with their stated normalization. They illustrate the transfer, with no claim about the current best constant or a fresh replay of those external proofs. The first row follows internally for $r=2$, and the derivative argument also supplies a positive separation for every $r\ge2$.
+
+\section{Closing the gap with finite windows}\label{sec:windows}
+A single weighted average loses information. We now choose a finite family of averages for which the reverse map is explicit. Let $p$ be a probability array on $\{0,\ldots,n-1\}^d$, $c=p^{*r}$ its zero-extended discrete convolution and $K=r(n-1)+1$. For $1\le w\le K$ let $W_a=a+\{0,\ldots,w-1\}^d$, with $a\in\{0,\ldots,K-w\}^d$. Write
+\begin{align}
+ H_{n,w}(p)&=\left(\frac{n}{w+r-1}\right)^d\max_a\sum_{k\in W_a}c_k,
+ & h_{n,w}&=\min_p H_{n,w}(p),\label{eq:score}\\
+ n_+&=n+w-1,
+ &\rho_{n,w}&=\left(\frac{n_+(w+r-1)}{nw}\right)^d.\label{eq:rho}
+\end{align}
+The finite minimum exists by continuity on the simplex. The symbol $H$ avoids confusing a window score with the adaptive charge $A$. Nonnegativity is essential to the comparison below. For example, take signed masses $(2,-1)$ and $r=w=2$. Their convolution is $(4,-4,1)$. The largest complete width-two window has sum zero, but the left boundary window with one zero-padded entry has sum four. Sliding that partial window into the support loses mass.
+\newpage
+
+\begin{thm}[Window averages and a step-function lift]\label{thm:lift}
+There are $(K-w+1)^d$ continuous box averages whose maximum has infimum $b_{n,w}$ over $X_d$, with
+\[
+ h_{n,w}\le b_{n,w}\le v_{d,r}\le\rho_{n,w}h_{n,w}.
+\]
+Every $p$ explicitly yields a density $g_p\in X_d$ with $\|g_p^{*r}\|_\infty\le\rho_{n,w}H_{n,w}(p)$. Rational masses give rational step heights.
+\end{thm}
+\begin{proof}
+Take $p_i$ to be the mass of cell $i$ of the $n$-grid under $f$. If $r$ independent draws have index sum in $W_a$, their sum lies in
+\[
+ Q_a=\prod_{j=1}^d [a_j/n,(a_j+w+r-1)/n]\subseteq[0,r]^d.
+\]
+Thus the window mass is at most $\int_{Q_a} f^{*r}$. Division by the volume gives
+\[
+ H_{n,w}(p)\le\max_a |Q_a|^{-1}\int_{Q_a} f^{*r}\le\|f^{*r}\|_\infty.
+\]
+Taking infima proves the forward bounds.
+
+For recovery let $u_w$ be uniform on $\{0,\ldots,w-1\}^d$ and set $q=p*u_w$, supported on a cube with $n_+$ grid points per side. A window partly outside the support cube of $c$ can be shifted inside that cube without losing any contributing indices, in each coordinate. Nonnegativity and contraction under averaging give
+\[
+ \|q^{*r}\|_{\ell^\infty}\le\|c*u_w\|_{\ell^\infty}
+ \le\frac{(w+r-1)^d}{n^d w^d} H_{n,w}(p).
+\]
+Place $g_p=n_+^d q_i$ on cell $(i+[0,1)^d)/n_+$. With $\chi=\one_{[0,1)^d}$, scaling gives
+\begin{equation}\label{eq:lift}
+  g_p^{*r}(t)=n_+^d\sum_k(q^{*r})_k\,\chi^{*r}(n_+t-k).
+\end{equation}
+The integer translates of $\chi$ sum to one almost everywhere. Convolution with $\chi$ preserves this by Tonelli, so the sum of the translated kernels in \eqref{eq:lift} over the entire lattice is one almost everywhere. This bounds the lifted norm by $n_+^d\|q^{*r}\|_{\ell^\infty}$. This is Theorem~\ref{thm:bridge} with $P$ the cell-mass map, $R(p)=g_p$, $\alpha=\rho_{n,w}$ and $\eta=0$. Applying it to a minimizing array proves the upper bound.
+\end{proof}
+\lead{The best window for this factor}Put $h=(n-1)(r-1)$. The $w$-dependent part of $n\rho_{n,w}^{1/d}$ is $w+h/w$. Its forward difference is $1-h/(w(w+1))$. Hence the minimizing integer widths are precisely those satisfying
+\[
+ (w-1)w\le h\le w(w+1),\qquad 1\le w\le K .
+\]
+For fixed $d,r$, such a width gives $\rho_{n,w}=1+O_{d,r}(n^{-1/2})$. The uniform density gives $v_{d,r}\le1$, so $v_{d,r}-h_{n,w}\le\rho_{n,w}-1$. Additive error $\eps$ uses at most $O_{d,r}(\eps^{-2d})$ box averages. This counts observations separately from the proof of the finite minimum.
+\newpage
+
+\subsection{Finite, rational evidence for both endpoints}
+\begin{cor}[Rational intervals by sharp coordinatewise rounding]\label{cor:grid}
+Set $D=n^d$. Let $m_M$ be the minimum of \eqref{eq:score} on the probability grid of denominator $M\ge1$, and $\theta=1+(D-1)/M$. A minimizing grid vector gives a rational step witness and the interval
+\begin{equation}\label{eq:grid}
+ \frac{m_M}{\theta^r}\le h_{n,w}\le b_{n,w}\le v_{d,r}\le \rho_{n,w}m_M .
+\end{equation}
+The factor $\theta$ is the least constant such that every probability vector $p$ admits a grid vector $q$ with $q_i\le\theta p_i$ for every $i$.
+\end{cor}
+\begin{proof}
+Put $R=M+D-1$. The integers $\lfloor Rp_i\rfloor$ sum to more than $R-D=M-1$. Trim them to total $M$ and divide by $M$. This gives $q\le\theta p$. Every window mass is a homogeneous polynomial of degree $r$ with nonnegative coefficients, so $H_{n,w}(q)\le\theta^r H_{n,w}(p)$. Apply this at a minimizer and use Theorem~\ref{thm:lift} on a grid minimizer. For $p=(M,1,\ldots,1)/R$ any smaller constant forces the last $D-1$ grid entries to vanish and the first below one, which is impossible.
+\end{proof}
+Sharpness concerns coordinatewise domination. The convolution loss can be smaller. The interval ratio is $\rho_{n,w}\theta^r$. The minimizing width above and $M=\lceil D\sqrt n\rceil$ give ratio $1+O_{d,r}(n^{-1/2})$. A checker can enumerate all $\binom{M+D-1}{D-1}$ compositions and compare their rational scores. A shorter proof of the minimum can replace enumeration.
+
+\lead{Semantic and verified levels}At fixed $n,w$ the continuous boxes cover level $b_{n,w}$. A verifier accepting the lower endpoints of \eqref{eq:grid} and their rational weakenings has supremum $h_{n,w}$ as $M$ varies, since $h_{n,w}\le m_M\le\theta^r h_{n,w}$. Its deficit is at most $(\rho_{n,w}-1)h_{n,w}$. For $d=1,r=n=2,w=1$ the score is $\max(p^2,2p(1-p),(1-p)^2)$. Symmetry and the crossing at $1/3$ give $h_{2,1}=4/9$. Every denominator divisible by three realizes it. The lift gives $8/9$, while uniform averaging already proves $v_{1,2}\ge1/2$.
+
+\lead{All bands in every dimension}Put $L_n=\min_p\max_{1\le w\le K} H_{n,w}(p)$ at fixed $d,r$. Aggregating $s$ fine cells per axis into a coarse one sends a coarse window at $a$ into the fine window at $sa$ of width $s(w+r-1)-r+1$. Indeed each index sum gains between $0$ and $r(s-1)$ after scaling by $s$. The physical denominators agree. Hence
+\[
+ L_n\le L_{sn}\le v_{d,r}\le \big(\min_w\rho_{n,w}\big)L_n .
+\]
+For the last step use $h_{n,w}\le L_n$ for every $w$. The same rounding works simultaneously for all bands.
+\newpage
+\section{Checks and limits of the optimization results}\label{sec:checks}
+\subsection{Exact finite checks}
+The archive gives the inputs, programs, outputs and negative controls. Counts below refer to different tests and can overlap. The lower bounds for arbitrary affine and polynomial tests depend on the proofs.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+Calculation & Cases\\\midrule
+Private quotas, order statistics, nested gates & 819, 2,280, 30\\
+Ferrers, composite Ferrers, graph controls & 1,729, 26, 2\\
+Six-vertex thresholds, evaluation minors & 8, 247\\
+Expanded quota loci, overlap search, weighted projective planes & 2,818, 3,128, 2,187\\
+Graph and quota comparisons for scan saturation & 32,736\\
+Full multigraded tables over $\QQ,\FF_2,\FF_3$ & 11,058\\
+Unit quotas through five vertices, $u=1$ through four & 7,082, 189\\
+Mixed quotas at equal width, $u=0,1$ & 583, 63\\
+Marginals, products, rescalings, rational atlas weights & 640, 150, 126, 860\\
+Discrete windows, rounding inputs, sharp witnesses & 2,630, 874, 24\\
+Optimal widths, band refinements, grid comparisons & 410, 2,080, 930\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\lead{Search}For each partial support the minimax programs try every unread coordinate, charging one for zero. Rejected subtrees are ignored only in recognition. Once feasibility is settled, setting all unknown bits to zero minimizes the value and setting all to one maximizes every label's loss. These two completions make \eqref{eq:diam} an exact stopping rule. The eight-vertex tree was replayed on all 256 supports.
+
+\lead{Algebra and topology}The Taylor check groups edge subsets by their union. After tensoring with the residue field a deletion contributes its signed incidence exactly when the union is unchanged. Compare the ranks for expanded generators to \eqref{eq:table}. The two disk certificates include all triangles, a signed determinant and permutations whose products are trivial around every triangle but nontrivial on one loop.
+\subsection{A hand check of the signed minor}
+In the matrix used for Theorem~\ref{thm:plane}, columns one through five have their only nonzero entries $+1$ in rows $1,2,6,9,10$, respectively. Expanding gives sign $(-1)^{28+15}=-1$ and leaves
+\[
+ \begin{pmatrix}
+ 0&-1&1&0&0\\
+ -1&0&-1&0&0\\
+ 0&0&0&1&1\\
+ 1&0&0&0&-1\\
+ 0&1&0&1&0
+ \end{pmatrix}.
+\]
+Only the permutations $(2,3,5,1,4)$ and $(3,1,4,5,2)$ contribute. Each signed product equals one, proving the claimed determinant. The arrangement checker additionally constructs the multigraded complexes for all 64 negative supports over $\QQ$, $\FF_2$ and $\FF_3$.
+
+\newpage
+\subsection{Relation to earlier work}\label{sec:related}
+\lead{Decision trees}Bj\"orner and Lov\'asz \cite{bl} obtain topological bounds on the numbers of yes and no leaves of linear decision trees for real arrangements and hence on depth. Tree rank and guessing complexity \cite{cmp} permit the choice of a preferred branch. Here a scalar equality is always the charged outcome. The maximum for $A$ is over yes paths, and that for $\gap$ is over all outcomes. These conventions are essential to the statements of Theorems~\ref{thm:main} and \ref{thm:ferrers}. Earlier work on read-once threshold formulas \cite{hnw} studies a different randomized query model.
+
+\lead{Simplicial decision trees}Jonsson \cite{jon} studies queries on simplicial complexes. Provan and Billera \cite{pb} introduced the pure decomposition used here. Our necessity argument converts the first arbitrary affine form into a sequence of vertex deletions at minimum charge. The difference between homological and homotopical depth is classical \cite{bp}. We use it to bound charged search on a presentation complex.
+
+\lead{Local cohomology and equations}The \v Cech and arrangement computations belong to a developed theory \cite{stacks,agz,pw}. The exceptional characteristic of the six-vertex example is classical. Singh and Walther \cite[Example 5.10]{sw} record arithmetical rank four in prime characteristic, citing Yan \cite[Example 2]{yan}. Corollary~\ref{cor:ara} gives an explicit list for $b$ disjoint alternatives over $\CC$. For decision trees the lower bound survives branching, and the input field and the topological coefficient field can have different characteristics. We make no priority claim for the underlying monomial-ideal rank computation.
+
+\lead{Ferrers resolutions}For an ordinary Ferrers hypergraph \cite{ns}, Nagel and Reiner \cite[Theorem 3.12]{nr} resolve the edge ideal by a complex of boxes. A nonempty box $S_1\times\cdots\times S_d\subseteq\cD$ contributes at homological degree $\sum_j(|S_j|-1)$ with multidegree supported on the selected vertices. In \eqref{eq:weighted} its contribution becomes
+\[
+ d+\sum_{j=1}^d\sum_{\ell\in S_j}(t_{j\ell}-1).
+\]
+Filling each $S_j$ up to its maximum preserves the box and cannot decrease this weight. This recovers exactly the algebraic prefix expression of Theorem~\ref{thm:ferrers} for private block children. The mixed product and duality formulas \cite{hmy,bcp} explain why this agreement persists at positive quotas. The separate content of the pointer proof is to attain the expression with a search tree, return optimal truncated witnesses and permit further composition of children.
+
+\lead{Second-order conditions}The index bounds in Section~\ref{sec:index} are consistent with the earlier second-order multiplier theory \cite{as,bct} and the rank criterion under the hypotheses of \cite[Theorem 2.1]{hager}. Our direct proof retains the subspace on which the covariance vanishes, giving both estimates at once. The use here is to constrain which antidiagonals can support a stationary mixture and to pass from discrete contact counts to continuous plateaus.
+
+\lead{Autoconvolution}Cloninger and Steinerberger \cite{cs} use bin masses and discretization. Tomar \cite[Section 2]{tomar} writes the twofold all-band relaxation in the half-length convention. With our normalization his discrete value is $2L_n$ in the notation of Section~\ref{sec:windows}. The forward mass comparison is inherited. Theorem~\ref{thm:lift} supplies a return map for every finite candidate with a fixed window width and an explicit loss in dimension $d$ and order $r$. The proof cost of the finite lower bound remains visible in Corollary~\ref{cor:grid}.
+\newpage
+
+\subsection{What the optimization results establish}
+The results compare what can be inferred, what can be returned, and what a selected verifier can establish. In both applications a lower bound is transported through a forward map, and an upper bound returns with a feasible witness. An exact cost requires a further obstruction to cheaper procedures.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.23\linewidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Finite alternatives & Continuous convolution\\\midrule
+Observable data & Scalar equalities about hidden entries & Box averages and a representation by cell masses\\
+Forward comparison & Retain $r_v-u$ coordinates in each block & A sum of cell indices in a window forces a sum of points into a box\\
+Witness recovery & Keep the minimizing label, adding at most $u$ to its loss & Smooth the array and lift it, with multiplier $\rho_{n,w}$\\
+Obstruction & A separated restriction and topology bound the number of zero answers & Every single probability average has a positive limiting shortfall\\
+Certificate & Interval valid for every consistent input, with proof cost uncharged & Rational endpoints checked by enumerating a finite grid\\
+Limitation & The general lower bound need not come with a matching tree & Convergence alone gives no polynomial verification bound\\
+\bottomrule
+\end{tabularx}
+\end{center}
+In particular, the single-weight ceiling concerns what can be covered even semantically. The explicit grid argument closes a gap in a specified effective system. The exact tree equalities concern information cost. The framework lets one ask all three questions of a problem without assuming that their answers have the same units.
+
+\subsection{Remaining questions}
+\lead{Recognition versus optimization}Can $A(Z_t)<W_0(t)$ occur for the minimum of maxima with nonunit quotas? Proposition~\ref{prop:embed} excludes unit quotas. Theorem~\ref{thm:large} rules out using $\wt_*$ alone to identify either cost. A general criterion for attaining $\wt_*$ beyond the cases above is still missing.
+\lead{Pricing the other branch}Give each nonzero answer a positive price. Which optimal trees for the zero-only model remain optimal on an interval of prices? Proposition~\ref{prop:simulation} requires both branch counts for a single procedure.
+
+\lead{Global proof size}Can a family of rational lower certificates for \eqref{eq:score} avoid full simplex enumeration with a proved bound on checking cost? Any such proof can be combined with the same recovery operator.
+
+\newpage

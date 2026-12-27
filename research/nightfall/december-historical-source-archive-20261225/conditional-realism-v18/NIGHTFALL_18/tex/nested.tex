@@ -1,0 +1,28 @@
+\subsection{What survives an enlargement of the experiment}\label{sec:nested}
+Take $V\subset W$ with $r$ new independent profiles $m_a$, keeping the hypotheses of Theorem~\ref{thm:sector} on the enlarged family. Write $h_a(P)=\Ham(m_a)|_{S_V}$. We work with local germs and the same initial record. The distinction between a chosen extension of a symbol and the extension supplied by a physical observable can be made exact.
+
+\begin{proposition}[Relative extension]\label{prop:nest}
+The small symplectic family may be included in a minimal larger one with coordinates $(q,P,y,C)$ and
+\[
+   \Ham(n_i)=P_i,\qquad \Ham(m_a)=C_a,\qquad
+   S_V=\{y=0,\ C=h(P)\},\qquad q|_{S_V}=Q .
+\]
+There is a unital Hermitian Moyal embedding of the small algebra which intertwines all the old translations. No star homomorphism in the reverse direction can have geometric restriction as its classical term.
+\end{proposition}
+\begin{proof}
+Recenter the old $Q$ at the chosen record. The functions $(P,R)$ with $R=C-h(P)$ have independent ambient differentials. Enlarge the Lagrangian section $Q=0$ by $r$ tangent directions with independent $R$ derivatives in a field chart. The ordinary inverse theorem in these parameters gives a section agreeing with the old one at $R=0$. Transporting as in Theorem~\ref{thm:sector} gives the form
+\[
+   \sum_i \dd u_i\wedge\dd P_i+\sum_a\dd v_a\wedge\dd C_a+\beta(P,C).
+\]
+The pullback of $\beta$ to $R=0$ is zero. Contract along $(P,R)\mapsto(P,tR)$ to obtain a primitive whose components all vanish at $R=0$, since the homotopy integrand contains the vector $R$. Add its coefficients in the $\dd P,\dd C$ basis to $u,v$. The resulting Darboux coordinates $q,y$ agree with the old ones on the graph.
+
+Let $D_a f=[f,h_a(P)]_{\star_V}/(i\hbar)$. Take
+\[
+ (If)(q,P,y,C)=\exp\Big(\sum_a y_aD_a\Big) f(q,P).
+\]
+All $D_a$ commute. Their coefficients are $P$-dependent differential operators in $q$ alone. The degree-zero part exponentiates by ordinary translation of $q$ by $\sum_a y_a\partial_P h_a$. At each positive formal order the remaining exponential uses only finitely many terms. This defines a smooth germ without assuming analytic dependence on $q$. Differentiating in $y$ and using the derivation law shows that products are preserved, since both sides solve the same translation equations with equal data at zero, order by order. The $y,C$ bracket terms in the larger product vanish on $C$-independent symbols. Evaluation at $y=0,C=h(P)$ recovers $f$. Also $\partial_{q_i}If=I\partial_{Q_i}f$ and $\partial_{y_a}If=I D_af$. The new physical momentum $C_a$ differs from $Ih_a=h_a(P)$ by $R_a$, which commutes with the image.
+
+For the last assertion $y_a$ and $R_a$ both vanish on the smaller family and their normalized commutator is one. The classical term of a star homomorphism must preserve Poisson brackets. This pair rules out geometric restriction.
+\end{proof}
+
+The lost spatial information has a measured dimension. At the common record let $b_{ai}=\partial_{P_i}h_a$ and $w_a=m_a-\sum_i b_{ai}n_i$. Differentiation of $\Mom_W(\eta)-I\Mom_V(\eta)$ in $y_a$ gives $\int\mathfrak h\,\eta\cdot\dd w_a$ by \eqref{eq:restricted}. Higher Moyal derivatives vanish on the affine momentum expression. With $\eta_b=\operatorname{grad}_0 w_b$ the resulting matrix is a definite signed Gram matrix, since the $w_a$ are independent modulo $V$ and compactly supported. Thus the defect has rank $r$. A chain of compatible translations cannot identify all the actual ambient observables. This is why Section~\ref{sec:pbw} constructs its product directly.

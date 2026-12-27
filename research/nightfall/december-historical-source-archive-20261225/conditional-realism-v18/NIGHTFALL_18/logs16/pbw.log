@@ -1,0 +1,6 @@
+PASS left/right reductions of 3125 words of length five
+PASS exact generator action on 625 words
+PASS 500 associativity triples
+PASS 190 Weyl comparisons and involutions
+PASS cubic cylindrical correction, single-point failure and central contraction
+PASS 2197 spatial actions on Fourier profiles (mixed Jacobi)

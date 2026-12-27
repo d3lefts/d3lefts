@@ -1,0 +1,64 @@
+\section{A second proof of automatic continuity}\label{app:continuity}
+Here we isolate the support argument of Theorem~\ref{thm:nostate}. Two positivity inequalities and local cutoffs suffice. The nested closed sets below let us verify the abstract implication in Lean without representing a quantum field there.
+\subsection{What positivity supplies}
+Let $\omega$ be a normalized positive complex-valued functional, finite on a unital $*$-algebra. Set $\|S\|_\omega^2=\omega(S^*S)$. For real tests $f,g$ in a coordinate ball take Hermitian linear fields $X(f),P(g)$ with the equal-time canonical relations at fixed real $\hbar\ne0$. Take Hermitian local quadratics with the following commutators, where $a$ is a smooth cutoff.
+\[
+ \begin{array}{c|cc}
+ [\,\cdot\,,\,\cdot\,]/(i\hbar)& X(f)&P(g)\\\hline
+ U(a)&0& X(ag)\\
+ V(a)&-P(af)&0
+ \end{array}
+\]
+For instance $U(a),V(a)$ are the smeared half-squares of the two fields in the canonical PBW algebra. Set $B(f,g)=(X(f)P(g)+P(g)X(f))/2$.
+
+For $Y=X$ or $P$ put $C(u,v)=\omega(Y(u)Y(v))$. This is real symmetric because the like fields commute. Positivity of the square of $Y(u)+tY(v)$ gives
+\begin{equation}\label{eq:pos1}
+          0\le C(u,u)+2tC(u,v)+t^2 C(v,v) \qquad(t\in\R).
+\end{equation}
+For $X$ take $(S,T)=(U(a),B(u,v))$. For $P$ take $(S,T)=(-V(a),B(v,u))$. In each case $\omega([S,T])=i\hbar C(u,av)$. Positivity of $(2S/\hbar-itT)^*(2S/\hbar-itT)$ gives
+\begin{equation}\label{eq:pos2}
+      0\le b^2+2tC(u,av)+t^2D(u,v)^2,\quad
+      b=2\|S\|_\omega/|\hbar|,\quad D(u,v)=\|T\|_\omega .
+\end{equation}
+The same $D$ works for every cutoff of a given field. Only $b$ depends on the cutoff. The norm of each $T$ is finite because the state is defined on all products.
+
+\subsection{A local continuity theorem}
+Let $E$ be a complete metrizable additive group with a compatible translation-invariant metric $d$. Let $W_r$ be a family of closed subgroups. Write $i\preceq r$ when $W_i\subseteq W_r$. Suppose $C$ is symmetric and additive in each argument. Assume \eqref{eq:pos1}. For every $u,r$ suppose there exist $i,j\preceq r$ and an additive map $A:E\to E$ equal to the identity on $W_i$ and zero on $W_j$, with \eqref{eq:pos2} for $av=Av$ and some finite $b$ independent of $v$. The finite function $D$ is otherwise arbitrary.
+
+\begin{theorem}[Local continuity]\label{thm:lc}
+For every $o$ there exists $r\preceq o$ such that $Y(v)=\sqrt{C(v,v)}$ is continuous on $W_r$.
+\end{theorem}
+
+\pp{The closed sets} Given any finite function $N:E\to\R$, the following rule cannot hold at every stage. Starting with any $x$, region $r\preceq o$, radius $d_0>0$ and threshold $n\in\mathbb N$, take $v\in W_r$ with $d(v,0)<d_0$ and find $t\preceq r$, $\epsilon>0$ such that
+\begin{equation}\label{eq:escape}
+       N(x+v+w)>n\quad (w\in W_t,\ d(w,0)<\epsilon).
+\end{equation}
+Indeed start from $(x,r,d_0)=(0,o,1)$ and intersect the closed ball with $x+W_r$. After each move take the new centre $x+v$, region $t$, and radius
+\[
+   \min\{2^{-n},\epsilon/2,d_0-d(v,0)\}.
+\]
+The closed sets are nested and the centres are Cauchy. Their limit belongs to every set by completeness and closedness, forcing one finite value to exceed every integer. This uses no continuity of $N$.
+
+\pp{Fix the first argument} For each $u$ and every $o$ there is a subregion on which $|C(u,\cdot)|$ is bounded near zero. Otherwise, with $N(y)=|D(u,y)|$, choose the cutoff $A$ above. Positivity of the quadratic in \eqref{eq:pos2} gives $|C(u,Ay)|\le |b|N(y)$, even if its quadratic coefficient is zero. In $W_i$ select $v$ as small as desired with
+\[
+          |C(u,v)|>|b|(n+N(x)).
+\]
+For $w\in W_j$, subtract $C(u,Ax)$ from $C(u,A(x+v+w))$. The difference is $C(u,v)$, so
+$|C(u,v)|\le |b|(N(x+v+w)+N(x))$. This would give \eqref{eq:escape}. Thus the asserted bound holds. By multiplying the argument by a fixed sufficiently large integer and shrinking the neighbourhood, one may take the bound to be one.
+
+\pp{Recover the diagonal} From \eqref{eq:pos1}, $|C(v,x)|\le Y(v)Y(x)$. If $Y$ were unbounded near zero in every subregion, take $v\in W_r$ as small as desired with $Y(v)>n+Y(x)+2$. Use the preceding bound with first argument $v$ to find $W_t$ on which $|C(v,w)|\le1$ for all sufficiently small $w$. Then
+\[
+ Y(x+v+w)\ge\frac{C(v,x+v+w)}{Y(v)}
+       \ge Y(v)-Y(x)-1/Y(v)>n .
+\]
+
+This is again \eqref{eq:escape}, now with $N=Y$. Hence $Y$ is bounded near zero on some $W_r$. Additivity gives $Y(kv)=kY(v)$ for natural numbers $k$. Cauchy--Schwarz gives $|Y(v)-Y(w)|\le Y(v-w)$. For each desired accuracy multiply the argument by a sufficiently large fixed integer and use continuity of that multiplication in the group. This proves Theorem~\ref{thm:lc}.\hfill$\square$
+
+\subsection{From the abstract theorem back to fields}
+Start with a compact ball $K$ with nonempty interior in the given coordinate region. Let $E$ be the real smooth tests supported in $K$. With $p_m$ the maximum of absolute derivatives through order $m$, a compatible complete invariant metric is
+\[
+         d(f,g)=\sum_{m\ge0}2^{-m-1}\min\{1,p_m(f-g)\}.
+\]
+A Cauchy sequence converges uniformly in every derivative, with support still in $K$. Let $W_r$ consist of tests supported on a smaller closed ball with nonempty interior. These are closed subgroups. Every ball contains two disjoint smaller balls. A smooth cutoff equal to one on the first and zero on the second supplies $Av=av$. Equations \eqref{eq:pos1} and \eqref{eq:pos2} give all the numerical inputs. Apply the theorem first to $X$ and then to $P$ inside the first output ball. Restricting to the second ball preserves the first conclusion.
+
+Consequently on a common ball $\|X(f)\|_\omega$ and $\|P(g)\|_\omega$ are bounded by finite derivative seminorms. This conclusion uses just the two cutoff actions. The gradient energy only enters later, to generate arbitrarily high derivative actions. Those actions, the Baire bound and high-frequency tests give the contradiction at fixed nonzero $\hbar$ in Theorem~\ref{thm:nostate}.

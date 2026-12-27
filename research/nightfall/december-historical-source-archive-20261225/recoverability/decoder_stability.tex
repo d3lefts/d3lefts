@@ -1,0 +1,35 @@
+\subsection{How close must an optimal decoder be to the matching decoder?}\label{stability-decoder}
+The optimum in Proposition~\ref{decoder} depends only on the sum of the singular values. The loss of a particular decoder also records \emph{which} singular directions it fails to match. Fix a retained label and write
+\[
+ B=\sum_i s_i\ket{l_i}\!\bra{r_i},\qquad
+ s_i\ge0,\qquad \nu=\sum_i s_i,\qquad F_*=(1+\nu)/2 .
+\]
+Complete both singular bases across the kernel. Choose a Stinespring isometry $V$ for the decoder \cite{Watrous}. With the output qubit written first, put
+\begin{align*}
+ V\ket{0,l_i}&=\ket0\otimes a_i+\ket1\otimes c_i,\\
+ V\ket{1,r_i}&=\ket0\otimes b_i+\ket1\otimes d_i .
+\end{align*}
+All vectors $a_i,b_i,c_i,d_i$ live in a common environment $\mathcal H_E$. Let $p_t$ be the probability of output $t$ on logical input $t$. Write $F_V$ for the entanglement fidelity at the maximally mixed input.
+
+\lead{Decoder loss identity}
+For every such isometry,
+\begin{equation}\label{eq:decoderloss}
+ 4(F_*-F_V)=(1-p_0)+(1-p_1)+
+ \sum_i s_i\bigl(\|c_i\|^2+\|b_i\|^2+\|a_i-d_i\|^2\bigr).
+\end{equation}
+Indeed, expanding the Bell overlap gives
+$4F_V=p_0+p_1+2\sum_i s_i\operatorname{Re}\langle d_i,a_i\rangle$.
+Since $\|a_i\|^2+\|c_i\|^2=\|d_i\|^2+\|b_i\|^2=1$, the bracket in
+\eqref{eq:decoderloss} equals $2-2\operatorname{Re}\langle d_i,a_i\rangle$.
+Substitution proves the identity. Sending both singular bases to the same orthonormal environment basis while retaining the label makes every term vanish.
+
+\lead{Equality and stability}
+A decoder attains $F_*$ precisely when both populations are correct with probability one and, for each $s_i>0$, the wrong outputs vanish and $a_i=d_i$. In particular, if $F_V\ge F_*-\delta$, then
+\[
+ 1-p_t\le4\delta,\qquad
+ \|c_i\|^2+\|b_i\|^2+\|a_i-d_i\|^2\le \frac{4\delta}{s_i}
+ \quad(s_i>0).
+\]
+For a subspace of singular values at least $\tau>0$, the \emph{sum} of these squared defects is at most $4\delta/\tau$. This estimate is independent of the dimension of the environment. A zero singular value gives no matching constraint, although the population conditions still apply.
+
+For example, let the two weights be $1-\eta$ and $\eta$, with $0<\eta<1/2$. Take orthonormal environment vectors $e_1,e_2$, set $a_i=e_i$, $d_1=e_1$, $d_2=-e_2$, and set $b_i=c_i=0$. Identical two-term Schmidt expansions on the two branches realize the weights. The loss is exactly $\eta$ even though $\|a_2-d_2\|=2$. Thus the dependence on the weight cannot be dropped, and the single-direction bound is sharp.

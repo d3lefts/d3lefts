@@ -1,0 +1,57 @@
+\section{Nullity projection and sharp primitive multiplicities}\label{comp:tensor}
+Let $(a_i)_{i\in I}$ be indexed vectors of a finite binary vector space $V$, and let $x_i(s)=(-1)^{s(a_i)}$ for uniform $s\in V^*$. Denote the resultant uniform sign subgroup by $C$ and its law by $\mu$. For a subset $S\subseteq I$ put $x_S=\prod_{i\in S}x_i$, $\sigma(S)=\sum_{i\in S}a_i$ and $u(S)=|S|-\rk\{a_i:i\in S\}$. Call a support primitive when $u(S)=0$. All polynomial norms refer to the full independent cube, using multilinear continuation off the cube.
+
+\begin{theorem}[Dimension-independent nullity projection]
+For degree at most $d$, there is a linear idempotent $G_d$ with image exactly the primitive-support subspace. It preserves source values and degree; each monomial is mapped to a convex combination of primitive subsets with the same XOR. For $d\geq1$,
+\[
+ G_d=\prod_{j=1}^{d}\left(I+\frac{H}{2^j-1}\right),\qquad
+ \|G_dP\|_\infty\leq W_d\|P\|_\infty,\quad
+ W_d=\prod_{j=1}^{d}\left(1+\frac{2T_d(2)}{2^j-1}\right),
+\]
+where $T_d$ is the Chebyshev polynomial and $H=A-D$, with
+$AP(x)=\mathbb E_{y\in C}P(x+y)$ and $DP(x)=\mathbb E_{y\in C}P(x\cdot(1+y))$.
+Thus $W_d=\exp(O(d^2))$, independent of ambient dimension or rank. Set $W_0=1$.
+\end{theorem}
+\begin{proof}
+Since $\mathbb E y_U=\mathbf 1_{\sigma(U)=0}$, expansion of the two products gives
+\[
+ Hx_S=(1-2^{u(S)})x_S+
+ \sum_{\substack{T\subsetneq S\\\sigma(T)=\sigma(S)}}x_T.
+\]
+The number of proper terms is $2^{u(S)}-1$. A retained proper subset has smaller nullity: $S\setminus T$ is nonempty with XOR zero, so rank subadditivity gives $u(T)\leq u(S)-1$. The $j$th factor annihilates the diagonal of nullity $j$ and, on the layers of nullity at most $j$, its coefficients are nonnegative and sum to one. Apply the commuting factors in descending order. They fix primitive monomials, lower the nullity bound by one, and preserve XOR. The norm estimate follows by multilinear interpolation on the cube and the Chebyshev bound on the scalar polynomial $t\mapsto P(tw/2)$ for any $w\in[-2,2]^I$. Consequently $\|HP\|_\infty\leq 2T_d(2)\|P\|_\infty$, and multiplication yields the stated bound. For distinct nonzero rows and $d\leq2$ the projection is already the identity.
+\end{proof}
+
+For pure binary tensor families $R\subseteq(\mathbb F_2^q)^{\otimes L}$ of distinct nonzero pure tensors, let $Q=2^q-1$, $q\geq2$, and denote by $K_d(R)$ the largest number of primitive supports of cardinality at most $d$ with common XOR.
+\begin{theorem}[Sharp all-degree primitive multiplicity]\label{tensor:multiplicity}
+For $d\geq1$,
+\[
+ K_d(R)\leq \operatorname{Bell}(d+1)
+ \sum_{j=0}^{\min(L,d-1)}\binom Lj
+ \sum_{h=0}^d\binom{dQ^{2d-2}}h.
+\]
+For the full pure tensor family and $L\geq d-1$,
+$K_d(R)\geq \binom L{d-1}$. Thus the maximal multiplicity of the full family is $\Theta_{q,d}(L^{d-1})$ for fixed $q,d$.
+\end{theorem}
+\begin{proof}
+Call a nontrivial restriction connected if it has no rank-additive nonempty partition. Under any site ordering, prefix rank cannot decrease: tensor a basis of old prefixes with their respective nonzero next factors and test with dual basis functionals. If rank is unchanged, expansion in the tensorized basis shows that a row's coefficients are supported on basis rows sharing its next factor. Distinct next factors thus partition the old prefix span into direct subspaces whose projections, tensored with identity on later sites, separate the full rows. Connectedness excludes this. Hence prefix rank strictly increases at each varying site; their number is at most rank minus one.
+
+A circuit $E=B'\sqcup A'$ with both parts nonempty is connected. If $F$ varies on $B'$ and $J$ varies on $E$, process $F$ first: $B'$ has rank $|B'|$ on its prefixes (the other factors are common). The full circuit has rank $|B'|+|A'|-1$; the preceding argument implies $|J\setminus F|\leq |A'|-1$. This is the reference-anchored form of tensor splitting locality (cf. Lovitz--Petrov as cited in \cite{src:tensor}).
+
+Fix a reference primitive support $B$ for a nonzero XOR. The symmetric difference with any other primitive support $A$ decomposes into disjoint binary circuits $E_i$, each meeting both sides. The partition of a subset of $B$ into circuit reference parts has at most $\operatorname{Bell}(d+1)$ possibilities, adjoining a dummy for unused elements. In a fixed partition, the reference-varying union $F=\bigcup_iF_i$ is known. For $J=\bigcup_iJ_i$ one has $|J\setminus F|\leq d-1$ and $|J|\leq2d-2$. Thus there are at most $\sum_{j\leq\min(L,d-1)}\binom Lj$ possible extra site sets, including the empty pattern $A=B$. Each row of $A$ agrees outside $J$ with a reference row. There are at most $dQ^{2d-2}$ candidate rows, giving the remaining factor.
+
+For sharpness choose $d-1$ distinct sites of a fixed pure target. Beginning with its singleton, at each new site split one row's factor $a$ into distinct nonzero $b,c$ with $b+c=a$. All other rows still have factor $a$ at that site. A dependence among the new rows, tested along $b,c$, forces the coefficients of the split copies to coincide and reduces to a dependence among old independent rows. Hence independence and common XOR persist. The final support varies exactly at the selected sites. Different site sets give distinct primitive supports, proving the lower bound.
+\end{proof}
+
+\begin{theorem}[Nonadaptive original-coordinate approximation]
+For arbitrary indexed binary families, let $K_d$ be the primitive-fiber maximum and $P$ a real degree-$d$ polynomial with independent-cube norm at most one. A deterministic nonadaptive estimator with squared risk at most $r>0$ uses at most
+\[
+ \min\left(|I|,\left\lfloor
+ \frac{K_d(2d^2 3^{d-1}W_d)^2}{r}\right\rfloor\right)
+\]
+original-coordinate reads. The pure tensor family therefore admits a sufficient $O_{q,d}(L^{d-1}/(\epsilon^2\delta))$ read bound at error $\epsilon$ and failure $\delta$. For a $T$-query phase-oracle quantum circuit, its acceptance polynomial has degree at most $2T$ and values in $[0,1]$ on the full cube, yielding $O_{q,T}(L^{2T-1}/(\epsilon^2\delta))$.
+\end{theorem}
+\begin{proof}
+Write $g=G_dP=\sum_Sg_S x_S$ and $I_i=\sum_{S\ni i}g_S^2$. The root-influence sum obeys $\sum_i\sqrt{I_i}\leq2d^2 3^{d-1}\|g\|_\infty$: at a vertex separately flip the coordinates with positive and negative increments with probability $t$. The resulting expected polynomial has degree at most $d$ and norm at most $\|g\|_\infty$, so Markov's endpoint inequality gives $\sum_i|g(x^{(i)})-g(x)|\leq4d^2\|g\|_\infty$. Averaging and halving gives the sum of derivative $L^1$ norms. For a sign polynomial $h$ of degree $k$, $\mathbb E h^4\leq 9^k(\mathbb E h^2)^2$ by induction on variables (expand $h=h_0+x_n h_1$ and use Cauchy--Schwarz on the mixed term). H\"older then gives $\|h\|_2\leq 3^k\|h\|_1$. Apply this to the coordinate derivatives, using Parseval.
+Put $\Gamma=2d^2 3^{d-1}W_d$ and $\theta=r/(K_d\Gamma)$; retain coordinates $J=\{i:\sqrt{I_i}\geq\theta\}$. Then $|J|\leq\Gamma/\theta$, and truncating to monomials supported in $J$ omits Fourier energy at most $\sum_{i\notin J}I_i\leq\theta\Gamma$. On the source all monomials with the same XOR coincide, and distinct XOR characters are orthogonal; Cauchy--Schwarz in each primitive fiber bounds squared risk by $K_d\theta\Gamma=r$. Read all coordinates when that is cheaper. Markov's inequality yields the failure bound. Expanding a phase-oracle circuit through its queries gives vector amplitudes of degree at most $T$, hence acceptance probabilities of degree at most $2T$; clipping the estimator to $[0,1]$ cannot increase squared risk.
+\end{proof}
+The tensor multiplicity lower bound is not a classical query lower bound. The ambient independent-cube norm is indispensable in this argument. Further fixed-degree distribution-shift estimates and representation obstructions are in \cite{src:tensor}.

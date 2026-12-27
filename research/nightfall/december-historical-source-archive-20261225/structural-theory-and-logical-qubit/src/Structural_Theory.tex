@@ -1,0 +1,119 @@
+% Self-contained source. Compile twice with pdfLaTeX (a full TeX Live distribution).
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.98in,bottom=0.93in,left=1.02in,right=1.02in,headheight=24pt,headsep=15pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,tabularx}
+\usepackage[expansion=false]{microtype}
+\usepackage{titlesec,fancyhdr,xcolor,tikz,enumitem,graphicx}
+\definecolor{ink}{HTML}{152A3B}
+\definecolor{teal}{HTML}{006C63}
+\definecolor{slate}{HTML}{476073}
+\definecolor{mist}{HTML}{E9F3F1}
+\definecolor{ruleblue}{HTML}{B9CBD1}
+\definecolor{orange}{HTML}{A34C25}
+\usepackage[colorlinks=true,allcolors=teal,pdfauthor={Devin J. Wright},pdftitle={A Structural Theory of Observation, Optimization and Certification},pdfsubject={Finite classification, polynomial collisions and quantum recovery},bookmarksnumbered=true]{hyperref}
+\urlstyle{same}
+\input glyphtounicode
+\pdfgentounicode=1
+\newcommand{\headername}{Three forms of a finite decision}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\run}[1]{{\sffamily\footnotesize\color{slate}#1}}
+\fancyhead[L]{\run{\textbf{NIGHTFALL}\hspace{9pt} / \hspace{7pt}MATHEMATICS}}
+\fancyhead[R]{\run{\headername}}
+\fancyfoot[L]{\run{Devin J. Wright}}
+\fancyfoot[R]{\run{\textbf{\thepage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleblue}\leaders\hrule height 0.45pt\hfill}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\titleformat{\section}{\sffamily\bfseries\fontsize{16}{18}\selectfont\color{ink}}{\textcolor{teal}{\thesection}}{0.75em}{}
+\titleformat{\subsection}{\sffamily\bfseries\fontsize{12.3}{14.2}\selectfont\color{teal}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{11pt plus 3pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt}{3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\newtheoremstyle{paper}{6pt}{5pt}{\normalfont}{}{\bfseries\color{teal}}{.}{.55em}{}
+\theoremstyle{paper}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{ex}[thm]{Example}
+\renewcommand{\proofname}{\textcolor{slate}{\textbf{Proof}}}
+\newcommand{\lead}[1]{\par\textbf{#1.}\enspace}
+\newcommand{\capline}[1]{\par{\small\color{slate}#1\par}}
+\newcommand{\displaybox}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathfrak P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cdim}{\operatorname{cd}}
+\newcommand{\ara}{\operatorname{ara}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Ht}{\widetilde H}
+\newcommand{\negind}{\operatorname{ind}_{-}}
+\newcommand{\poly}{A_{\mathrm{poly}}}
+\newcommand{\gap}{W}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tightmath}{\setlength{\abovedisplayskip}{5.5pt}\setlength{\belowdisplayskip}{5.5pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}}
+\newcommand{\sem}{\mathrm{sem}}
+\newcommand{\ver}{\mathrm{ver}}
+\newcommand{\prdim}{\operatorname{pd}}
+\newcommand{\reg}{\operatorname{reg}}
+\newcommand{\indep}{\operatorname{Ind}}
+\newcommand{\wt}{\mathcal B}
+\newcommand{\Sect}{\S}
+\newcommand{\Cq}{\mathcal Q}
+
+\newcommand{\lk}{\operatorname{lk}}
+
+
+\setlist[enumerate]{leftmargin=*,topsep=3pt,itemsep=2pt}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\muK}{\mu(K)}
+\newcommand{\pow}[1]{[#1]}
+\newcommand{\qe}{Q_{\epsilon}}
+\newcommand{\Bad}{\operatorname{Bad}}
+\newcommand{\loss}{\mathsf v}
+\newtheorem{principle}{Theorem}
+\renewcommand{\theprinciple}{\Alph{principle}}
+\newcommand{\partstart}[3]{\clearpage\renewcommand{\headername}{#3}\phantomsection\pdfbookmark[0]{#1. #2}{block#1}
+{\sffamily\small\bfseries\color{teal}PART #1\qquad\MakeUppercase{#2}}\par\smallskip}
+\newcommand{\movenext}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{link\thepage}\section*{#1}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\op}[2]{\ket{#1}\!\bra{#2}}
+\newcommand{\GME}{\mathrm{GME}}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\vis}{\nu}
+\newcommand{\Id}{\mathrm{id}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{span}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\psection}[1]{\clearpage\section{#1}}
+\newcommand{\paperdoi}[2]{\href{https://doi.org/#1}{#2}}
+\begin{document}
+\color{ink}\tightmath
+\input{opening}
+\input{equivalence}
+\input{optimization}
+\input{arithmetic}
+\input{realization}
+\input{quantum}
+\input{closing}
+\input{references}
+\end{document}

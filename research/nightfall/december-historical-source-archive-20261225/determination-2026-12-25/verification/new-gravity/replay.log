@@ -1,0 +1,9 @@
+PASS 1000 phase pairs: parity decomposition and both partial-transpose blocks.
+PASS 6000 analytic completions: 3964 feasible and 2036 infeasible.
+PASS old inequality admits an impossible datum, a,b,theta1/pi,theta2/pi,old slack,new slack: (0.2, 0.9, 0.3, 0.9, np.float64(0.03946122558753218), np.float64(-0.010772653390883402))
+PASS 1000 equal-response exact product identities.
+PASS 64 independent complex SDPs; maximum boundary error 6.2411588119815065e-09
+PASS 180 random two-to-five-clock geometries: positive finite lifts of projected boundary.
+PASS 150 three-clock determinant boundaries; under-bound false variants rejected.
+All checks passed.
+PASS 1000 directional determinant cases and 100 distributed-noise lifts; one-sided threshold fails unequal advances.

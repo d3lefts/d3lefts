@@ -1,0 +1,8 @@
+PASS d=4, e=0, k=3: 8 full-rank exact witnesses
+PASS d=4, e=1, k=4: 48 full-rank exact witnesses
+PASS d=4, e=2, k=5: 170 full-rank exact witnesses
+PASS d=4, e=3, k=6: 460 full-rank exact witnesses
+PASS d=6, e=1, k=5: 85 full-rank exact witnesses
+PASS d=8, e=2, k=7: 630 full-rank exact witnesses
+PASS d=20, e=1, k=12: 960 full-rank exact witnesses
+PASS 2361 total witnesses

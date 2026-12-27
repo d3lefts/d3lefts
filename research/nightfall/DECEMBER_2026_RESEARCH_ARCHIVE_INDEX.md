@@ -1,0 +1,62 @@
+# December 2026 research archive reconciliation
+Snapshot through December 26, 2026 Central / December 27 UTC. This is an index of the identified December work in the available research archives, repository and authorized conversation intake. It is not a certification, a priority claim, a publication submission or an assertion of exhaustive coverage of inaccessible records.
+
+## Authored research and proof custody
+
+- [December 19.2 flagship checkpoint](flagship-december-checkpoint-20261226/README.md): current assembled source subset, report selection, finite observation basis, three-adic composition and priority supplements. 112 retained exact source-member rows, separately indexed and hash-pinned.
+- [Historical December 25–26 source archive](december-historical-source-archive-20261225/README.md): landmark and technical companion, Conditional Realism v18, Structural Theory and logical-qubit source, optimization/certification v0.4 and recoverability. 314 selected exact source members; preserves written proofs, scoped receipts and crosswalks with historical qualifications.
+- [Effective Finite Structural Classification source archive](efsc-source-20261220/README.md): 60 selected exact source members, including 45-module Lean project and original recorded receipt; no new kernel replay.
+- [Independent synthesis: The Limits of Determination](limits-of-determination-20261226/README.md): source for five theorem families, independent AI-assisted finite checkers and receipts against edition 19.1 (not later 19.2 extensions).
+- [December Agent Safety findings and reproducibility](agent-safety-december-synthesis-20261226/README.md): the 62-page author-review edition's theorem-level additions, 17,863 finite exact checks, original claim map and 18 pinned source records. Separate checker rerun stored with the same archived result hash. The private review-ready edition itself is not published through this record.
+- [December 23 unification checkpoint](FLAGSHIP_UNIFICATION_20261223.md) and [Calculus/tensor proof-source package](flagship-unification-v2-20261223/lean/README_FLAGSHIP.md): earlier already-present theory and verification sources; preserved rather than replaced.
+- [Current public Zenodo register](../../papers/zenodo/community-records-20261227.json): 17 community publications/records (16 preprints, one proposal); separately records public PHASESHIFT archive and historical Branch Magic version. Version-specific DOIs and file checksums from official metadata; does not redesignate the historical canonical 13-record corpus or imply new publication/Lean status. Published PDF binaries are not unnecessarily duplicated from Zenodo.
+
+Retained source manifests verify only exact selected archive members, not absent binaries or a full theorem build. Historical proof-package receipts and fresh independent computational checks remain different evidence classes. Original drafts and external materials keep attribution and rights boundaries. No private conversation transcripts, credentials, internal research statements, or unrelated dependencies are archived here.
+
+## December external intake index — 27 dated source notes
+
+- [2026-12-05 MIYAMOTO ABC](external-ingestions/2026-12-05_MIYAMOTO_ABC.md)
+- [2026-12-06 DEEPMIND FORMAL PAPERS](external-ingestions/2026-12-06_DEEPMIND_FORMAL_PAPERS.md)
+- [2026-12-06 SIMULATION ARGUMENT](external-ingestions/2026-12-06_SIMULATION_ARGUMENT.md)
+- [2026-12-10 DEDUCTIVE REASONING DEPTH](external-ingestions/2026-12-10_DEDUCTIVE_REASONING_DEPTH.md)
+- [2026-12-12 MIRA MATH RELEASE](external-ingestions/2026-12-12_MIRA_MATH_RELEASE.md)
+- [2026-12-12 OPENAI MATH RELEASE](external-ingestions/2026-12-12_OPENAI_MATH_RELEASE.md)
+- [2026-12-14 ALPOGE CORPUS](external-ingestions/2026-12-14_ALPOGE_CORPUS.md)
+- [2026-12-16 ZHANG ECDLP](external-ingestions/2026-12-16_ZHANG_ECDLP.md)
+- [2026-12-17 DAVIS CODEX REFRESH](external-ingestions/2026-12-17_DAVIS_CODEX_REFRESH.md)
+- [2026-12-17 PERFECT MONDRIAN](external-ingestions/2026-12-17_PERFECT_MONDRIAN.md)
+- [2026-12-18 ABC LEAN](external-ingestions/2026-12-18_ABC_LEAN.md)
+- [2026-12-18 BADAPPLE REPRESENTATION](external-ingestions/2026-12-18_BADAPPLE_REPRESENTATION.md)
+- [2026-12-18 LAVER REFLECTION](external-ingestions/2026-12-18_LAVER_REFLECTION.md)
+- [2026-12-19 OPENAI MATH 386](external-ingestions/2026-12-19_OPENAI_MATH_386.md)
+- [2026-12-20 QR TENSOR](external-ingestions/2026-12-20_QR_TENSOR.md)
+- [2026-12-20 WU ECDLP](external-ingestions/2026-12-20_WU_ECDLP.md)
+- [2026-12-21 ARITHMETIC TENSOR GEOMETRY](external-ingestions/2026-12-21_ARITHMETIC_TENSOR_GEOMETRY.md)
+- [2026-12-22 ANTHROPIC CRYPTO NOTES](external-ingestions/2026-12-22_ANTHROPIC_CRYPTO_NOTES.md)
+- [2026-12-22 FERMAT POLYGONAL MULTIPLICITY](external-ingestions/2026-12-22_FERMAT_POLYGONAL_MULTIPLICITY.md)
+- [2026-12-22 HANHIMAKI GAUSSIAN PERIOD](external-ingestions/2026-12-22_HANHIMAKI_GAUSSIAN_PERIOD.md)
+- [2026-12-22 POVEDA ULTIMATE L](external-ingestions/2026-12-22_POVEDA_ULTIMATE_L.md)
+- [2026-12-23 ADELIC ENTROPY](external-ingestions/2026-12-23_ADELIC_ENTROPY.md)
+- [2026-12-25 W01 OPERATORS](external-ingestions/2026-12-25_W01_OPERATORS.md)
+- [2026-12-26 KINTALI NEXP NSUBEXP](external-ingestions/2026-12-26_KINTALI_NEXP_NSUBEXP.md)
+- [2026-12-26 KRIER INTELLIGENCE AS RESOURCE](external-ingestions/2026-12-26_KRIER_INTELLIGENCE_AS_RESOURCE.md)
+- [2026-12-26 MAAZ TENSOR GEOMETRY OPTIMIZATION](external-ingestions/2026-12-26_MAAZ_TENSOR_GEOMETRY_OPTIMIZATION.md)
+- [2026-12-26 WENG HEURISTIC LEARNING](external-ingestions/2026-12-26_WENG_HEURISTIC_LEARNING.md)
+
+## Additional already-indexed external-methods and transfer work
+
+- [Polynomial arithmetic and observation](external-methods/polynomial-arithmetic-observation-20261208/README.md): MathOverflow 21003 and 9731, Poonen, Bresciani, Rawson, Xiao–Yamagishi and Xiao. Historical initial status preserved; the Dec14 Alpöge corpus note now reconciles the newer reported source verification.
+- [Nielsen Hopf/categorical transfer](external-methods/nielsen-hopf-20261203/README.md): v5 primary source; later revision not recovered. No claimed physical unification.
+- [Hodge four-plus-two residual](external-methods/hodge-four-plus-two-residual-20261202/README.md): pinned upstream PR and merged commit with source-reported formal evidence.
+- [Anthropic ISP](external-methods/anthropic-isp-20261202/README.md): pinned repository context and source-reported verification; exact paper-version match unresolved.
+- [Arithmetic Tensor Geometry I & II](external-methods/arithmetic-tensor-geometry-20261222/README.md): direct sites unavailable at intake; owner-supplied PDFs and TeX recovered and hashed. No independent specialist validation or redistribution of restricted source.
+- [WinRust](external-methods/winrust-20261222/README.md) and [flagship extension](external-methods/winrust-20261222/FLAGSHIP_EXTENSION.md): exact pinned static evidence, no Windows execution claim.
+- [Controlled parallel discovery](external-methods/2026-12-08_CONTROLLED_PARALLEL_DISCOVERY.md): screenshot source match is approximate; exact edition unresolved.
+- [Magic-scraper](external-methods/magic-scraper-20261225/README.md): pinned source acquisition/provenance methodology.
+- [Left To Solve intake](left-to-solve/INTAKE_20261205.md) and [outbound inventory](left-to-solve/OUTBOUND_INVENTORY_20261205.md): source platform and finite checks; no implied registration or submit action.
+- [Family 386 arithmetic local/global](external-methods/arithmetic-local-global-20261219/README.md), [ABC Lean](external-methods/abc-lean-20261218/README.md), [Laver reflection](external-methods/laver-reflection-20261218/README.md), [representation fibers](external-methods/representation-fibers-20261218/README.md), [Anthropic crypto notes](external-methods/anthropic-crypto-notes-20261222/README.md).
+- [December 22 transfer ledger](2026-12-22-reconciliation/TRANSFER_LEDGER.md): OpenAI convolution, Mira locality, Davis/Ruzsa and plateaued Fourier, and perfect Mondrian lifting. The new [Davis recount](external-ingestions/2026-12-17_DAVIS_CODEX_REFRESH.md) and [Mondrian exact check](external-ingestions/2026-12-17_PERFECT_MONDRIAN.md) supplement rather than overwrite that historical evidence. [DeepMind formal-papers](external-ingestions/2026-12-06_DEEPMIND_FORMAL_PAPERS.md) likewise crosslinks [issue 1362](https://github.com/d3lefts/d3lefts/issues/1362).
+
+## Explicit unresolved boundaries
+
+Unidentified screenshot provenance and unavailable W02–W11 definitions, adelic claims exceeding the sourced Bost–Connes mathematics, the exact controlled-discovery screenshot edition, and the later Nielsen revision remain unresolved. The dated notes preserve the legitimate extracted identities and the missing source boundaries rather than reconstructing unknown material. Reported external theorem proofs, source-axiom assumptions and informal-to-formal correspondence were not all independently replayed in this archival pass. This archive does not imply an exhaustive worldwide priority search. The full original source packages remain separately retained; for published versions, DOI and checksum records are authoritative.

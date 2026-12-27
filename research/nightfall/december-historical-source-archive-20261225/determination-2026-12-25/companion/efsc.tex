@@ -1,0 +1,71 @@
+\section{Sharp low-degree boundaries of arithmetic rigidity}\label{comp:efsc}
+\begingroup
+\let\Q\relax
+\newcommand{\Q}{\mathbb Q}
+\let\Z\relax
+\newcommand{\Z}{\mathbb Z}
+\let\muK\relax
+\newcommand{\muK}{\mu(K)}
+\let\pow\relax
+\newcommand{\pow}[1]{[#1]}
+\let\supp\relax
+\newcommand{\supp}{\operatorname{supp}}
+
+\subsection{Concrete consequences and sharp scope}
+\begin{corollary}[Univariate test]\label{efsc:cor:univariate}
+Let $f:K\to K^\ell$ be a polynomial map in one variable. Some positive exponent makes $f(t^n)$ injective if and only if $f$ is injective on $T_K$. In that case all sufficiently large coprime exponents work; otherwise no positive exponent works.
+\end{corollary}
+\begin{proof}
+The constant case is immediate. Choose a nonconstant component $g$ of degree $a\ge1$. A rational torsion coset in the two-coordinate torus has $X=\alpha\prod t_i^{u_i}$, $Y=\beta\prod t_i^{v_i}$ with $\alpha,\beta\in\muK$. If contained in $f(X)=f(Y)$, specialization of all parameters to 1 gives $f(\alpha)=f(\beta)$, so the finite-value hypothesis forces $\alpha=\beta$. Specialize each parameter in turn, setting the others to 1. If just one exponent is zero, the Laurent identity for $g$ is impossible. If exponents have opposite signs, the positive-degree leading term on one side cannot be matched. If both are positive, compare highest degrees $au_i=av_i$; if both are negative, compare lowest degrees. Thus $u_i=v_i$ in every case, and the coset is diagonal. On a support with just one nonzero coordinate the phase at parameter 1 gives equality with $f(0)$, impossible by hypothesis. Both coordinates zero is diagonal. Conversely distinct $a,b\in T_K$ with $f(a)=f(b)$ give an off-diagonal rank-zero coset. Apply Theorem~\ref{arith:inject}.
+\end{proof}
+For $K=\Q$, the test is precisely pairwise distinctness of $f(-1),f(0),f(1)$. It is genuinely asymptotic: $f(t)=t^2+3t$ passes this test but $f(0)=f(-3)$.
+
+\begin{proposition}[A scalar cubic obstruction]\label{efsc:prop:cubic}
+Over $\Q$, the cubic $G(x,y)=2x+(y-x)(xy-1)$ is injective on $\{-1,0,1\}^2$, but $G\circ[n]$ fails to be injective for every positive $n$.
+\end{proposition}
+\begin{proof}
+In the order $-1,0,1$ for both the rows $x$ and columns $y$, the values are
+\[
+ \begin{pmatrix}-2&-3&-6\\1&0&-1\\6&3&2\end{pmatrix}.
+\]
+They are distinct. Yet $G(t,t)=G(t,t^{-1})=2t$ for $t\ne0$. Taking $t=2^n$ gives the same output from the powered images of $(2,2)$ and $(2,1/2)$ for every $n\ge1$.
+\end{proof}
+
+\begin{corollary}[The bivariate degree boundary]\label{efsc:cor:quad}
+Let $F:K^2\to K^\ell$ have total degree at most two in every component. Some positive power makes $F\circ[n]$ injective if and only if $F$ is injective on $T_K^2$. Proposition~\ref{efsc:prop:cubic} makes the degree bound sharp over $\Q$ even for scalar output.
+\end{corollary}
+\begin{proof}
+A grid collision yields an off-diagonal torsion point on its support. Conversely suppose $F$ separates the grid and a rational torsion coset of the collision variety is off the diagonal in the sense of not being contained in it. At parameter values all equal to $1$ its two halves are grid points with the same image. Thus the supports and phases coincide. If only one coordinate is active, the univariate argument applied on that axis forces equality, and the empty support is trivial.
+
+With both coordinates active, select a parameter on which the exponent rows of the halves differ and set the others to $1$. Absorb the common phases by scaling the variables, which permutes the grid. Subtract the constant term. We obtain
+\[
+ P(x,y)=Ax+By+Cx^2+Dxy+Ey^2,\quad
+ P(t^a,t^b)=P(t^c,t^d),\qquad (a,b)\ne(c,d)
+\]
+as a Laurent identity with vector coefficients (here $D$ denotes the mixed coefficient). Comparing opposite grid points on the axes and the two diagonals, then the endpoints of each outer row and column, gives
+\[
+ A,\ B,\ A\pm B,\ A\pm D,\ B\pm D\ne0.
+\]
+For opposite signs, both linear exponents survive, since the mixed exponent lies strictly between them. For a pair with only one nonzero sign, the nonzero power nearest zero survives with coefficient $A,B,A+B,A+D$ or $B+D$. Thus the two pairs exhibit the same set of nonzero signs, including the empty case.
+
+\emph{One sign.} Inverting $t$ if necessary, make the entries nonnegative. Evaluating at zero identifies the positions of the zero exponents by grid injectivity. If one variable is identically $1$, the other exponents agree by degree on that nonconstant line. For positive entries, the lowest coefficient is $A,B$ or $A+B$, according to which entry is smaller or whether they tie. These three vectors are distinct, so the minimum and its position agree. After cancelling the terms in the shared variable, unequal remaining exponents would leave the smaller linear exponent uncancelled.
+
+\emph{Mixed signs.} Invert $t$ to arrange $a>0>b$. If $c>0>d$, the highest exponent is $a$ or $2a$ according as $C=0$ or $C\ne0$, with the same multiplier on $c$. The lowest exponent likewise gives $b=d$. Otherwise $c<0<d$. If $C,E$ are both zero or both nonzero, the extremes force $a=d$ and $b=c$. The mixed terms then cancel and comparison at $a$ gives $A=B$, impossible. In the remaining case, interchanging variables and sides if needed gives $C\ne0$, $E=0$. The extremes give $d=2a$ and $b=2c$. Only the mixed term on the right can match the coefficient $A$ at exponent $a$, forcing $D=A$, again impossible. Theorem~\ref{arith:inject} now applies.
+\end{proof}
+
+\paragraph{Rational diagonal linear maps.} For $F(x,y)=x+cy$, the seven-exception classification is recovered. At large odd exponents group the four signed terms by torsion ratios, that is, by equal absolute values. The coefficient in a block is $a+cb$, with $a,b\in\{0,\pm1,\pm2\}$. If $c$ is outside $\{0,\pm1/2,\pm1,\pm2\}$, cancellation forces $a=b=0$ in every block, hence each respective pair of coordinates agrees. If $c$ is exceptional, unequal torsion-grid inputs already have equal values: for $c=0$ use the unused coordinate, and otherwise write $c$ as a ratio of nonzero differences from $\{-1,0,1\}$. This recovers qualitatively the $c=3$ case of the upstream corpus \cite{efsc:SernauInjective}.
+
+\paragraph{A smaller sufficient cutoff for $c=3$.}
+Write $T(k)=2^{2^{2^k}}$. With $\theta=0$ over $\Q$, the collision row $(1,3,-1,-3)$ gives $B_0=1$, $L=4$, $m=4$ and $\sum H_{ji}=16$. At level $t$ the cutoff is
+\[
+ N_t=A_t\cdot 2^{\tau(t+14)},\qquad A_t=5+21\tau(t+5)^4.
+\]
+The default choice $t=4$ gives $N_4=A_4\cdot T(342)$. The specialized result of \cite{efsc:SernauInjective} gives injectivity for every odd $n\ge T(324)$. We can lower this sufficient threshold by applying the general noncancellation theorem of \cite{efsc:Sernau} at level $1$, since $\delta(1)=4$ and $\tau(1)=16$. Thus every odd $n\ge N_1$ suffices, where
+\[
+ N_1=\bigl(5+21\tau(6)^4\bigr)\cdot T(240)<T(241)<T(324).
+\]
+Indeed, $\tau(6)^4=2^{2^{44}}$, so $A_1<2^{2^{45}}<T(240)$. Moreover,
+$\log_2(T(240)^2)=2^{1+2^{240}}<2^{2^{241}}=\log_2 T(241)$.
+
+
+\endgroup

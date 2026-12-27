@@ -1,0 +1,107 @@
+\movenext{The same parameter sets in three problems}
+Fix a number field $k_0\subset\mathbb R$ with its indicated embedding. Parameters range over $z\in k_0^p$. An \emph{algebraic set} here is the common zero set on these points of a finite list of polynomials over $k_0$. We include the empty set and the whole space. We make no claim of deciding arbitrary questions about rational points.
+
+\lead{Arithmetic experiment}Write $[n]x=(x_1^n,\ldots,x_d^n)$ and let $F_z$ be a polynomial map of fixed finite size whose coefficients are polynomials in $z$. Define
+\[
+ \Bad(F)=\{z:\ F_z\circ[n]\text{ fails to be injective on }k_0^d
+                       \text{ for every integer }n\ge1\}.
+\]
+The collision inputs may vary with the exponent. The exponent acts on the inputs of $F_z$.
+
+\lead{Quantum experiment}Use the fixed supports $D_m$ or $E_m$ in Section~\ref{codes} and their physical label. Take $m\ge2$, $b=5m+1$ for $D_m$, or $m\ge1$, $b=9m$ for $E_m$. For each message allow a phase given by a rational function in $k_0(i)(z)$, with a presentation whose denominator is nonzero at every admissible parameter and with modulus one there. The encoder maps the two basis states to the normalized label halves. The order $K$ determines the encoded plus state among all states from all marginals of that order and smaller. The order $Q$ is the smallest size of one region permitting a channel to recover every encoded input.
+\begin{principle}[Exact parameter classification]\label{joint}
+Let $J,L':k_0^p\to\{0,\ldots,m\}$ satisfy $J\le L'$. The following are equivalent.
+\begin{enumerate}
+\item A rational phase family as above has $(K,Q)=(b+J,b+L')$ pointwise.
+\item For $s=1,\ldots,m$, the sets
+\[
+        A_s=\{J\ge s\},\qquad B_s=\{L'<s\}
+\]
+are algebraic.
+\item Each $A_s,B_s$ is a locus $\Bad(F)$, with a separate family allowed for each set.
+\item The orders in the first condition are realized by rational phases that factor over the $m$ blocks conditional on the shared label.
+\end{enumerate}
+The translations from explicit defining data are effective on the stated promises. In particular the sets $\{Q=b\}$, even with $K=b$ identically, are precisely the algebraic sets.
+\end{principle}
+The direction of the inequalities matters. A vanishing cross term delays determination. Coinciding states on the discarded subsystem enable exact decoding. Each is an equality condition.
+
+\lead{What is being classified}The three earlier manuscripts \cite{struct,efsc,see} treat their respective tasks separately. The new assertion here concerns entire functions of one parameter vector on a fixed physical support. The next two theorems ask which observation costs transfer and which decisions have a common arithmetic cutoff. Neither a count of individual order pairs nor a finite catalogue at one parameter gives those conclusions.
+
+\movenext{From marginal equations to a product realization}
+\begin{proof}[Proof of Theorem~\ref{joint}]
+\emph{From phases to equations.} Let $u_0,u_1$ be the two half states. At $k=b+s-1$ the internal determination hypothesis holds by Section~\ref{couplings}. By Theorem~\ref{disc} and Proposition~\ref{decoder},
+\begin{align*}
+ z\in A_s\quad&\Longleftrightarrow\quad
+     \tr_{\bar S}\op{u_0}{u_1}=0\quad\text{for all }|S|\le k,\\
+ z\in B_s\quad&\Longleftrightarrow\quad
+     \tr_S\op{u_0}{u_0}=\tr_S\op{u_1}{u_1}
+         \quad\text{for some } |S|\le k\text{ containing the label}.
+\end{align*}
+In the second line the complementary cross term vanishes because $S$ contains the label. No other set can recover the qubit. Entries of these matrices are sums of phase products divided by the half size. Conjugation fixes $z$ and sends $i$ to $-i$. Clear denominators and take real and imaginary parts. Finite unions and intersections of zero sets are algebraic. This proves the second condition.
+
+\emph{From equations to a product.} Take sums of squares $f_s,g_s$ of defining lists for $A_s,B_s$ respectively. The real embedding is used here. Since $J\le L'$, the two sets are disjoint for the same $s$. With the local Boolean polynomial $f$ in \eqref{f}, give block $s$ the phase
+\[
+ \zeta_s(x_s,t)=
+ \left(\frac{f_s+i g_s}{f_s-i g_s}\right)^{[f(x_s,t)]},
+ \qquad q_s=\frac{f_s}{\sqrt{f_s^2+g_s^2}}.
+\]
+The denominator never vanishes. The phase ratio has nonnegative half-angle cosine $q_s$, which is exactly the local visibility by Theorem~\ref{curve}. There are $J$ zero factors and $m-L'$ unit factors. The remaining factors lie strictly between zero and one. Sorting for the visibility formula requires no sorting in the encoder. Formula~\eqref{suffix} gives exactly the two orders. This proves the fourth condition, which implies the first.
+
+\emph{From equations to collisions and back.} For a nonnegative sum of squares $h(z)$ defining the desired zero set, a single scalar quadratic suffices. Take
+\[
+                  F_z(X)=X^2+(1+h(z))X.
+\]
+The torsion grid with zero is $\{-1,0,1\}$ since $k_0$ is real. Its images $-h(z),0,2+h(z)$ are distinct exactly when $h(z)>0$. Apply Corollary~\ref{cor:univariate}. Conversely, the forward catalogue in Section~\ref{sec:arith} uses Theorem~\ref{thm:injectivity}. Its finite tests are polynomial in the coefficients, so they stay polynomial after substitution. This proves the equivalence with the third condition. For the final assertion take $J=0$ and $L'$ equal to zero on the desired set and one elsewhere.
+\end{proof}
+\lead{What coupling changes}Even a coupled rational encoder can be replaced by a product encoder preserving both exact orders for every parameter. Preserving the full recovery curve is a stronger demand. The rational choice $a=3/5$ in Section~\ref{plateau} disproves it already at two blocks, where Theorem~\ref{fulltwo} determines the entire region.
+
+\movenext{What the equivalence costs}
+Let $M$ alternatives have $r\ge1$ private entries each. Over $k_0$ define
+\[
+ v(z)=\min_{1\le j\le M}|\supp z_j|,\qquad
+ z=(z_1,\ldots,z_M),\quad z_j\in k_0^r .
+\]
+We observe only answers to scalar affine equality tests. A vanishing form costs one, all other answers zero. A positive certificate is a conjunction of equalities in a finite disjunction defining the desired set. Width counts its equalities in the worst case. A certified optimizer must name an alternative and an interval of width at most $u$ containing the optimum and the returned loss on every input reaching its leaf.
+
+\begin{principle}[One memory and a priced comparison]\label{priced}
+Use $D_m$ with $m=\max(2,r)$, or $E_r$ with $m=r$. There is one rational phase family with $K=b$ and $Q=b+v$. For every integer $0\le u<r$ there is an affine-coefficient polynomial family $F_{z,u}$ such that
+\[
+     v(z)\le u \quad\Longleftrightarrow\quad Q(z)\le b+u
+               \quad\Longleftrightarrow\quad z\in\Bad(F_{\cdot,u}).
+\]
+The optimal positive width, accepting-path charge and all-input charge for certified optimization with the original labels are respectively
+\[
+             r-u,\qquad 1+M(r-u-1),\qquad 1+M(r-u-1).
+\]
+They are unchanged if scalar tests are replaced by comparisons of the polynomial map at public input pairs, using the uniform dictionary in Section~\ref{sec:arith}.
+\end{principle}
+\begin{proof}
+For $1\le s\le r$, form $g_s=\prod_{j=1}^M e_s(z_{j1}^2,\ldots,z_{jr}^2)$ with $e_s$ the elementary symmetric polynomial. This vanishes precisely when some block has fewer than $s$ nonzeros. Put $g_s=0$ for $s>r$. Take $f_s=1$ in the construction of Theorem~\ref{joint}. For the arithmetic map use the union of clauses specifying $r-u$ zeros within a block. Theorem~\ref{thm:main} gives the charges. Every comparison is constant or one affine test. The tagged dictionary implements every affine test, preserving each answer and charge after pruning constant tests. This transfers the label and interval requirement as well.
+\end{proof}
+\lead{An example}Ten alternatives with four conditions each at tolerance one give width three and search charge 21. The $69$-site code has $K=21$ and $Q=21+v$. The coincidence of two numbers here carries no general significance. Doubling the number of alternatives increases the charge to 41 and leaves the code size unchanged.
+
+\lead{Access matters}The procedure receives neither the value of $Q$ nor arbitrary marginal measurements. Certified optimization retains the original alternative labels. The theorem prices inference from the specified comparison record. It does not price state preparation, tomography or decoding gates.
+
+\movenext{Uniformity under powers and its limit}
+Now apply powers to the \emph{parameters}. Write $[h]z$ for this operation to distinguish $h$ from the exponent $n$ in the definition of $\Bad(F)$. The coefficients of the parameter equations are fixed when $h$ varies.
+
+\begin{principle}[A common cutoff for exact decisions]\label{uniformorders}
+For any rational encoder family in Theorem~\ref{joint} one can compute $N$ such that the functions
+\[
+ z\longmapsto \big(K([h]z),Q([h]z)\big)
+\]
+are identical for all $h\ge N$ in a fixed residue class modulo $|\mu(k_0)|$. The same holds simultaneously for the lists of retained sets with a nonzero cross matrix and with exact recovery. For the priced family the loss and the set of optimal alternatives are also uniformly eventually periodic.
+\end{principle}
+\begin{proof}
+Use the finite list of polynomial systems for the individual retained sets in the first step of Theorem~\ref{joint}. Apply Theorem~\ref{thm:rigidity} to each, retaining the maximum cutoff. Negation and finite Boolean operations preserve equality of the unpowered solution sets. For the priced family include each individual coordinate zero test. In fact the private support scores there are unchanged by every positive power.
+\end{proof}
+This assertion concerns a given parameter, uniformly over all parameters. It does not identify the images of the power maps at two exponents. For real number fields the residue distinction reduces to parity.
+
+\lead{Sharp limit of the conclusion}Let $F_k$ be the best worst-input entanglement fidelity from one region of at most $k$ sites and $\qe=\min\{k\ge1:F_k\ge1-\epsilon\}$. On a single $E_1$ block take $f_1=1$, $g_1=z$ over $\QQ$. At $b=9$ the visibility on input $z^h$ is $(1+z^{2h})^{-1/2}$. For $\epsilon=1/5$, Proposition~\ref{decoder} gives
+\[
+           Q_{1/5}(z^h)=9 \quad\Longleftrightarrow\quad |z|^h\le 4/3.
+\]
+For every $h\ge1$ choose a rational number strictly between $(4/3)^{1/(h+2)}$ and $(4/3)^{1/h}$. It passes at $h$ and fails at $h+2$. Both exact orders are constant along this orbit. There is no cutoff uniform in the parameter for this approximate decision. Replacing $2$ by any positive period gives the same obstruction.
+
+\lead{What remains finite}The classification uses finite equations for exact decisions, with no bound on how cheaply a decision can be certified. Part I studies that further requirement and shows how a loss bound can survive when exact descriptions are replaced by finite approximations.
+

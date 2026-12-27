@@ -1,0 +1,42 @@
+\section{One faithful formal state on the smooth domain}\label{sec:formal}
+The relation ideal in Lemma~\ref{lem:diagonal} also controls positivity. We will use its pointwise flatness property twice. First it permits a state localized near each classical record. Second, by letting successively smaller formal weights sample a dense family of neighbourhoods, we obtain a single faithful state. Throughout this section $\hbar$ is a formal variable. The slice is compact, and the open domain is a separable Fréchet field chart.
+
+\input{tex/cubes}
+
+\subsection{From separation to faithfulness}\label{sec:oneformal}
+A classical measure with noncompact support can give infinite moments for smooth observables of unrestricted growth. Assigning each compact set a different formal order avoids the need for a common growth condition. In particular we can keep the classical limit in any one prescribed neighbourhood.
+
+\begin{theorem}[A faithful state with positive clock energy]\label{thm:oneformal}
+On the algebra of Theorem~\ref{thm:smoothpbw} there is a normalized formal state $\Omega$ for which
+\[
+    B\ne0\quad\Longrightarrow\quad\Omega(B^*\star B)>0.
+\]
+Its first coefficient may be the compact average of Theorem~\ref{thm:formalstates} in an arbitrarily prescribed neighbourhood. On the branch $\mathfrak h<0$ everywhere, put $\mathsf P(n)=-\Ham(n)$. For every nonzero smooth $n\ge0$,
+\[
+ B\ne0\quad\Longrightarrow\quad\Omega(B^*\star \mathsf P(n)\star B)>0 .
+\]
+Both inequalities are in the ordered series ring. For finite tuples of smooth test functions smearing fixed smooth local densities, all correlation coefficients are continuous multilinear functionals.
+\end{theorem}
+\begin{proof}
+Select the first cube $K_0$ as prescribed. Use a countable dense sequence of centres in the open domain for the remaining cubes $K_j$, and write $\omega_j$ for the corresponding averages. Define
+\begin{equation}\label{eq:mixture}
+ \Omega=(1-\hbar^2)\sum_{j\ge0}\hbar^{2j}\omega_j .
+\end{equation}
+Each coefficient is a finite sum and $\Omega(1)=1$. For $B\ne0$ some coefficient is nonzero on an open set and hence on at least one cube. Write $k_j$ for the first index of a coefficient nonzero somewhere on $K_j$, and use $+\infty$ if none exists. Set $r=\min_j(j+k_j)$. Flatness on each cube shows that the coefficient at order $2r$ of $\Omega(B^*\star B)$ is
+\[
+  \sum_{j+k_j=r}\int_{K_j}|B_{k_j}|^2\,\dd\mu_j>0 .
+\]
+All earlier terms vanish, so the normalization cannot change this sign. With the energy inserted, the integrand gains the strictly positive classical factor $\mathsf P(n)(z)$. This uses the global sign on the domain. It does not impose positivity of every germ that becomes positive after shrinking its neighbourhood.
+
+For fixed finitely many local smearings each coefficient of the product is a finite sum of products of integrated local brackets. Each bracket differentiates the smearing arguments only finitely often. All required field jets and derivatives of the smooth coefficients are bounded on the compact images of $K_j\times\Sigma$ in their jet domains. Consequently for fixed order the integral is bounded by a constant times a product of finitely many test seminorms. Only finitely many $j$ contribute. The argument also permits fixed multilocal insertions between the smearings.
+\end{proof}
+
+The resulting cyclic representation is faithful, since a nonzero element acts nontrivially on the cyclic vector. At a fixed classical order a state supported on one cube may miss observables elsewhere. The order at which the state detects an observable depends on its location and the enumeration. There is no preferred vacuum. Relabeling transports the whole construction, including its chosen cubes and measures.
+
+\pp{Positive transport} Introduce finitely many independent small reading amplitudes $t_i$. With $\delta_n B=[B,\Ham(n)]_\star/(i\hbar)$, the formal map
+\[
+   B\longmapsto \exp\Big(\sum_i t_i\delta_{n_i}\Big) B
+\]
+is a $*$-automorphism over the extended series ring, with inverse obtained by changing the signs. Its pullback preserves state positivity in the iterated order, with the new amplitudes treated as successive infinitesimals. Indeed at each stage the first nonzero amplitude coefficient of a star square has the expectation of the square of its first nonzero symbol. The same holds with the conserved energy insertion. Commuting derivations give addition of schedules. This proof uses formal transport and makes no assertion of convergence at a finite time.
+
+\pp{Why the choice of domain matters} The proof covers actual smooth observables on a fixed open domain. A cube reaching beyond a chosen germ neighbourhood cannot define a state on germs by the same averaging rule. Conversely a single Taylor series at a centre misses flat smooth functions. The two operations of shrinking the domain and taking a classical limit must be specified separately.

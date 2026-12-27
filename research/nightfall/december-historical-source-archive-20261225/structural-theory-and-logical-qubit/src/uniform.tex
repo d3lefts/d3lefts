@@ -1,0 +1,112 @@
+\psection{Uniform stability for every block count}\label{anchorsect}
+\begin{thm}[A uniform estimate]\label{anchor}
+Use Theorem~\ref{constant} with shift $81$ and $0<a<1$. Let $\psi$ be the target projector, $\sigma$ any state and $\delta$ their maximum marginal trace distance through order $b$. Then
+\[
+ D(\sigma,\psi)\le\min\{1,\ r_0+(\delta+r_0)/a\},\qquad r_0=\sqrt{c\delta},
+ \qquad
+ c=\begin{cases}
+ 7 & D_m,\ m\ge4,\ \text{or } E_m,\ m\ge3,\\
+ 27 & D_2,D_3,E_1,E_2.
+ \end{cases}
+\]
+\end{thm}
+\begin{proof}
+We give at most $c$ projective tests, each on at most $b$ sites, fixing the target and confining the state to the two-dimensional logical span. We use successive subspaces. At each step the tests preserve the preceding subspace and commute on it. If $P,P'$ project onto the old and new subspaces, then for the new pass projectors $Q_j$,
+\[
+ P-P'\le\sum_j P(I-Q_j)P\le\sum_j(I-Q_j).
+\]
+The first inequality is the commuting union bound on the old space. Invariance and self-adjointness give the second. Summing the stages bounds the leakage by $c\delta$. Normalized projection and the decoder as in \eqref{sharp} give the assertion. When $c\delta\ge1$ the bound is automatic.
+
+\lead{Two local operations}Separate one physical label and condition on its value. For $E_m$ the other copies stay inside their blocks. Write $U_j,V_j,T_j$ for the local factors of $U,V,T$ from Theorem~\ref{constant}. At label one the two real signs of $V_j,T_j$ on a private word $x$ are
+\[
+ v(x)=(-1)^{f(x+17,0)},\qquad t(x)=(-1)^{f(x,1)},\qquad p(x)=t(x)v(x).
+\]
+Multiplication by $p(x)$ exchanges $V_j$ and $T_j$. Read the four masks in the given order, first bit least significant. Direct substitution gives the negative indices.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+List & Read masks & Indices with negative sign\\\midrule
+$D$ & $80,92,109,127$ & $0,2,3,6,8,12,13,14$\\
+$E$ & $127,109,94,92$ & $1,3,4,7,8,11,12,14$\\\bottomrule
+\end{tabular}
+\end{center}
+There is also a six-site reflection $R_j$ fixing $V_j$ and negating $T_j$. The listed sites are exactly those flipped by the private shift $s$. Their six private columns are independent. With the label given, these sites decode $x$.
+\begin{center}\small
+\begin{tabular}{@{}crl@{}}\toprule
+List & $s$ & Flipped masks\\\midrule
+$D$ & 21 & $4,24,50,67,80,127$\\
+$E$ & 25 & $127,104,91,86,71,67$\\\bottomrule
+\end{tabular}
+\end{center}
+Send $x$ to $x+s$ with multiplier $v(x+s)v(x)$ on the decoded sites. This is an involution. Since $p(x+s)=-p(x)$ on all 64 inputs, the two eigenvalues are as claimed.
+
+\newpage
+\subsection*{Six tests to select the three branches}
+For the first line of the theorem we first confine the state to $\mathcal K=\ran\{U,V,T\}$. Partition the blocks into groups of size at most $w$, taking as few groups as possible, where
+\[
+ w=\lfloor5m/17\rfloor\quad(D_m),\qquad
+ w=\lfloor(9m-1)/22\rfloor\quad(E_m).
+\]
+For each group project onto its product of $U_j$ at label zero and the span of its two products of all $V_j$ or all $T_j$ at label one. This fits in $b$ sites. At label one require equal $R_j$ outcomes across one representative of each group. The latter test on $q$ representatives costs at most $1+6q$ sites and preserves the group subspaces. A test specified only at label one accepts at label zero.
+
+For $D_m$ with $m\ge7$ there are at most five groups, and for $E_m$ with $m\ge3$ at most four. Indeed $5w\ge m$ for $D_m$ by direct inspection through $10$ and the floor bound thereafter. For $E_m$, $4w\ge m$ follows similarly through $6$ and above. One equality test suffices. On $D_4$ take four singleton tests and two equality tests on triples $(1,2,3)$ and $(2,3,4)$. On $D_5,D_6$ combine each singleton test with the condition that its branch agrees with the next $R$ outcome cyclically. At label one its pass projector is
+\[
+ \op{V_j}{V_j}\otimes(I+R_{j+1})/2+
+ \op{T_j}{T_j}\otimes(I-R_{j+1})/2 .
+\]
+These tests commute since each branch line is invariant under the local reflection. Each uses at most $1+17+6=24$ sites. In all cases the tests force exactly the three stated branches.
+
+\lead{One more test selects the encoded state at label one}
+Let $S_j$ be multiplication by $p$ on block $j$, using the six decoded sites for $S_1$ and the four-site table elsewhere. On label one define
+\[
+       D_\varphi=\exp(i\varphi\textstyle\prod_j S_j),\qquad \cos\varphi=a,
+       \quad 0<\varphi<\pi/2 .
+\]
+It rotates $V$ to $u_1$ and preserves $\ran\{V,T\}$. Test the positive eigenspace of $D_\varphi R_1 D_\varphi^\dagger$ there, acting physically by this reflection on the indicated sites and accepting label zero. This uses $1+6+4(m-1)=4m+3\le b$ sites. On $\mathcal K$ the pass space is precisely $\ran\{u_0,u_1\}$. This replaces the reconstruction of a matrix column through a pivot of order $a^2$ in \cite{review} by a direct projection.
+
+\subsection*{The four smaller codes}
+First impose the $n-(6m+1)$ independent dual checks of weight at most four. Partition them into batches of $\lfloor b/4\rfloor$ checks, testing each batch jointly. On the code span impose six private translations per block as on the next page. All tests use at most $b$ sites. The total numbers for $D_2,D_3,E_1,E_2$ are bounded respectively by $23,27,14,20$.
+
+\newpage
+\subsection*{A short translation certificate}
+For a private shift $g$, include the label and all local sites it flips. Complete the private columns there to rank six. The number $d$ of sites needed is one plus the flip count plus six minus the private rank of the flipped list. Use these shifts and costs.
+\begin{center}
+\begin{tabular}{@{}cll@{}}\toprule
+Family & Private basis & Costs $d$ in order\\\midrule
+$D$ & $12,4,33,1,21,35$ & $8,9,10,7,7,7$\\
+$E$ & $24,25,46,27,43,59$ & $7,7,7,8,8,8$\\\bottomrule
+\end{tabular}
+\end{center}
+Write $\xi$ for the whole message and $e_jg$ for insertion in block $j$. On these sites one can read $x_j$ and the label, and implement the codeword permutation for $\xi\mapsto\xi+e_jg$. To implement the conjugated translation multiply first by
+\[
+                         \zeta(\xi+e_jg)\overline{\zeta(\xi)} .
+\]
+On label zero this factor is local. On label one it is
+\[
+ v(x_j+g)v(x_j)
+ \exp\left(i\varphi\big(p(x_j+g)-p(x_j)\big)\prod_{\ell\ne j} p(x_\ell)\right).
+\]
+For the first three $D$ shifts $p(x+g)=p(x)$ identically, so the indicated cost $d$ suffices. For the others, at most $4(m-1)$ more sites suffice. The resulting bounds are $10$ or $7+4(m-1)$ for $D$, and $8+4(m-1)$ for $E$. They fit $b$ in all four cases.
+
+The permutation pairs local patterns with their partners. The multiplier on the reverse step is its complex conjugate. The action is thus a Hermitian involution on the occurring patterns and extends by identity on unused ones. Its positive eigenspace gives one projective test. Restricted to the code, the tests are translations conjugated by one diagonal unitary. They commute there and the listed bases generate all private translations. Their only common positive vectors are linear combinations of the two phased halves, as required.
+\end{proof}
+
+\begin{cor}[Sharp dependence on the signal]\label{conditioning}
+For each admissible block count define $C_m(a)$ to be the least constant with $D(\sigma,\psi)\le C_m(a)\sqrt\delta$ for every state. Uniformly in these counts,
+\[
+ \frac{\sqrt{1-a^2}}{2a}\le C_m(a)\le\frac{1+2\sqrt{27}}a
+       \qquad (0<a\le1/\sqrt5).
+\]
+\end{cor}
+\begin{proof}
+The upper bound follows from Theorem~\ref{anchor} and $\delta\le1$. Put $s=\sqrt{1-a^2}$. In the orthonormal basis $U,V,T$ use the following competitor and difference,
+\[
+  \sigma=\frac12\begin{pmatrix}
+      1&a&0\\ a&3a^2&-ias\\0&ias&1-3a^2
+    \end{pmatrix},
+ \qquad
+  \sigma-\psi=\begin{pmatrix}
+      0&0&is/2\\0&a^2&0\\-is/2&0&-a^2
+    \end{pmatrix}.
+\]
+The trace of $\sigma$ is one. In $2\sigma$ the Schur complement of the first entry has nonnegative diagonal and determinant $a^2(1-5a^2)\ge0$. The $U,T$ cross term vanishes on every observed set by Theorem~\ref{constant}. The remaining difference is $a^2$ times the difference of the two branch projectors, perfectly distinguished by one $R_j$ with the label. Hence $\delta=a^2$ at $b$ and indeed at every order through $b+m-1$. Compression to $U,T$ gives global distance at least $s/2$. Dividing proves the claim.
+\end{proof}

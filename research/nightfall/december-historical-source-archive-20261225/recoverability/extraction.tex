@@ -1,0 +1,41 @@
+\subsection{Effective extraction in parameter space}
+
+Let $k\subset\mathbb R$ be an effectively presented number field, $p,d,\ell\ge1$, and let
+\[
+ F_z(X)=(F_{1,z}(X),\ldots,F_{\ell,z}(X)),\qquad
+ F_{j,z}(X)\in k[z_1,\ldots,z_p,X_1,\ldots,X_d].
+\]
+Write $[n]X=(X_i^n)_i$ and
+\[
+ B_k(F)=\{z\in k^p:F_z\circ[n]\text{ is noninjective on }k^d
+                         \text{ for every }n\ge1\}.
+\]
+
+\begin{thm}[Polynomial parameter extraction, (PS)]\label{extract}
+One can compute polynomials $a_{\alpha j}\in k[z]$ in finitely many groups $\alpha$ such that
+\[
+ A(F)=\bigcup_\alpha\{z\in\mathbb R^p:a_{\alpha j}(z)=0\ \text{for all }j\},
+ \qquad B_k(F)=A(F)\cap k^p .
+\]
+Each group comes with a non-diagonal split torsion-chart template and produces a collision for every positive exponent at every admissible number-field parameter. At every $z\notin B_k(F)$ in $k^p$, there is a computable $N(z)$ such that for every $n\ge N(z)$, $F_z\circ[n]$ is injective if and only if $n$ is odd.
+\end{thm}
+\begin{proof}
+Use the fixed union of monomial slots of $P_j(z;X,Y)=F_{j,z}(X)-F_{j,z}(Y)$, retaining slots even if their coefficient specializes to zero. For each support of $(X,Y)$ discard monomials killed by a zero coordinate. Enumerate partitions of the remaining monomial indices and phases $\eta_i\in\mu(k)=\{-1,1\}$ normalized at each block representative $i_B$. The associated Laurent system is
+\[
+ (X,Y)^{e_i-e_{i_B}}=\eta_i\quad (i\in B).
+\]
+Its coefficients and exponent rows do not depend on the parameter. By the binomial decomposition of Lemma~\ref{lem:snf}, compute the finite rational torsion cosets of solutions, discarding the empty list. A template is retained if at least one resulting coset is not contained in $\{X=Y\}$; this is decided by comparing supports, exponent rows and torsion coefficients. For each retained template take the coefficient sums
+\[
+ a_{\alpha,j,B}(z)=\sum_{i\in B} a_{ji}(z)\eta_i
+\]
+as its defining equations. The disjunction is finite. If no slots survive then the unconstrained torus on that support is the single template, with no equations; if no template is retained the union is empty.
+
+At a zero of all these sums, the selected coset lies in the collision variety by monomial grouping. By Theorem~\ref{thm:injectivity}, this produces collisions for every exponent. Conversely, if no positive exponent is injective, that theorem supplies a rational split torsion coset not contained in the diagonal. Restrict the surviving monomials to that coset, group by equality of characters, and use their linear independence. This produces exactly one of the enumerated zero-sum patterns, whose Laurent system contains the coset and hence has a non-diagonal component. This proves the equality over $k$. The effective threshold and parity claim follow from Theorems~\ref{thm:rigidity}--\ref{thm:injectivity}, specialized to $w_k=2$.
+\end{proof}
+
+A positive certificate gives the split chart, normalized phases, non-diagonality and coefficient equalities. A negative certificate gives one nonzero sum per group. The templates are uniform, but the cutoff must vary. For any odd $n\ge3$, take $F_z(X,Y)=X+zY$ over $\Q$ with $z=2^n$. Then $(2,0)$ and $(0,1)$ collide at exponent $n$, yet Section~\ref{sec:consequences} excludes persistent failure.
+
+
+\begin{cor}[Arithmetic edit chains, (PS)]
+If $A(F)$ is nonempty and proper and $B$ is a disjoint real algebraic set defined over $k$, Theorem~\ref{bridge_main} realizes the lifted edit neighborhoods of the persistent-collision predicate with optimal orders and exact $k$-rational traces.
+\end{cor}

@@ -1,0 +1,33 @@
+\section{An extra momentum at fourth order}\label{app:fourth}
+The following example separates the failure of a record to determine its future from the failure of two processes to agree. Consider
+\[
+ I=\int\!\sqrt{-h}\left[\tfrac{M^2}{2}(R-2\Lambda)-\beta C_{abcd}C^{abcd}\right]\dd^4x,
+ \quad M^2>0,\quad\Lambda>0,\quad\beta\ne0 ,
+\]
+where $C$ is Weyl curvature and $\beta$ here is independent of \eqref{eq:einstein}. For the use of Bianchi I in conformal gravity see \cite{DQS}.
+\begin{proposition}
+The constrained system admits two smooth local histories in the same gauge with equal first ADM data $q_{ij},p^{ij}_{\rm ADM}=M^2s(K^{ij}-Kq^{ij})/2$ and different future spatial metrics. Their additional acceleration momenta differ.
+\end{proposition}
+\begin{proof}
+Keep the lapse on a homogeneous diagonal three-torus,
+\[
+ ds^2=a^2\left[-N^2\dd\eta^2+\sum_i e^{2b_i}(\dd x^i)^2\right],\quad
+ \sum_i b_i=0,\qquad D=N^{-1}\partial_\eta .
+\]
+Spatial translations and separate reflections force homogeneous diagonal equations. The lapse, scale and two shear variations span those components. Removing the conformal scale from the Weyl term gives $\widetilde R=|Db|^2$, $\widetilde{\Ric}^2=|D^2 b|^2+|Db|^4$. These follow from $\widetilde R_{0i0i}=-(D^2b_i+(Db_i)^2)$ and $\widetilde R_{ijij}=Db_iDb_j$ in the orthonormal frame. Using $C^2-{\rm Euler}=2\Ric^2-2R^2/3$ and dropping surface terms gives
+\[
+ L=N\left[-3M^2(Da)^2-M^2\Lambda a^4+
+ \tfrac12M^2 a^2|Db|^2-2\beta|D^2 b|^2-\tfrac43\beta|Db|^4\right].
+\]
+Vary first and then set $N=1$. For primes denoting $\partial_\eta$ the ordinary and extra momenta are
+\[
+ P_a=-6M^2a',\quad P_b=M^2a^2b'-\tfrac{16}3\beta|b'|^2b'+4\beta b''',
+ \qquad P_{b'}=-4\beta b'' .
+\]
+Since $\delta_N(D^2 b)=-2b''\delta N-b'\delta N'$ at unit lapse, the lapse equation sets the conserved energy $a'P_a+b'\cdot P_b+b''\cdot P_{b'}-L$ to zero. Choose the same $a>0$ and the same sign of $a'$ in both histories. Set
+\[
+ b=b'=b'''=0,\qquad b''=\pm r(1,1,-2),\qquad
+ -3M^2(a')^2+M^2\Lambda a^4-12\beta r^2=0.
+\]
+For small $r>0$ the last equation admits a common real $a'$ for either sign of $\beta$. The highest derivative blocks have $L_{a'a'}=-6M^2$ and determinant $48\beta^2$ on the two independent shear accelerations. The remaining equations form a regular local ordinary differential system. Energy conservation propagates the constraint. The scale equation gives $R=4\Lambda$. The acceleration spectra differ even up to permutation. The two histories agree also in $P_a,P_b$ in this boundary convention. Their full Ostrogradsky records are distinguished by $P_{b'}$.
+\end{proof}

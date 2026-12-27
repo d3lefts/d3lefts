@@ -1,0 +1,41 @@
+\subsection{The local degree}
+Let $I(L)$ be the real vanishing ideal of a proper algebraic set $L$ containing $a$. Define
+\[
+ \alpha_a(L)=\min_{0\ne f\in I(L)}\ord_a f .
+\]
+The order is the first nonzero total Taylor degree. Equivalently $\alpha_a$ is the initial degree of the ideal of leading forms at $a$. Multiplication by a denominator nonzero at $a$ preserves that order. For affine arrangements one can compute it by linear algebra. Find the least degree of a nonzero homogeneous form vanishing on the directions of the flats through $a$. Every Taylor part of a polynomial in $I(L)$ vanishes on these directions. Conversely translate the homogeneous form to $a$ and multiply by one affine equation for each nonincident flat, chosen nonzero at $a$. A product of linear equations bounds the homogeneous search by the number of incident flats.
+
+\subsection{A finite assignment of components}
+Use irreducibility in the real Zariski topology on the real points. Assign each irreducible component of each $Z_j$ to any subset of the blocks. Let $B_i$ be the union of the components assigned to block $i$. Independently assign the components of the $U_j$ and let $D_i$ be their unions. Call the assignment admissible if
+\begin{equation}\label{assignment}
+ \#\{i:z\in B_i\}=m-d(z),\quad
+ \#\{i:z\in D_i\}=h(z),\quad B_i\cap D_i=\varnothing
+\end{equation}
+everywhere. The choice $(B_i,D_i)=(Z_i,U_i)$ is admissible. For an affine arrangement test the two counts on each intersection away from the proper subflats, including the ambient stratum. Finite noncoverage and elimination decide which strata occur. We use irreducibility on real points with the real Zariski topology \cite{realalg}. For general algebraic sets the description is finite given the irreducible components and their incidences.
+
+\begin{thm}[Complete spectrum at a failure point]\label{opt}
+On the elementary and synchronized supports of Section~\ref{geometry}, with products understood as conditional-on-label block factorizations as in Theorem~\ref{curve}, the following lists describe all possible generic exponents at $a$.
+\begin{enumerate}
+\item With unrestricted rational phases, the sequences are precisely the integers
+\[
+       e_1\le\cdots\le e_m,\qquad e_j\ge\alpha_a(Z_j).
+\]
+\item For products, choose an admissible assignment and integers $l_i\ge\alpha_a(B_i)$. Arrange them as $l_{(1)}\le\cdots\le l_{(m)}$. The sequences are precisely
+\[
+                    e_r=\sum_{i=1}^r l_{(i)} .
+\]
+\end{enumerate}
+Each sequence is attained by a single family with the prescribed thresholds everywhere. In particular the unrestricted minima are simultaneous. In the product case, optimizing any one budget requires only a finite minimization of partial sums over assignments.
+\end{thm}
+
+\subsection{Why smaller orders are impossible}
+Every real or imaginary entry of each permitted cross matrix at budget $b+m-j$ vanishes on $Z_j$. Clearing denominators gives the lower bound $\alpha_a(Z_j)$. The maximum entry norm and trace norm are comparable in finite dimensions. The finitely many nonzero rational entries have their Taylor orders along a common generic ray, since their leading forms are nonzero off a finite union of proper algebraic sets. At least one entry is nonzero as a function since $Z_j$ is proper. Monotonicity in the retained budget forces $e_1\le\cdots\le e_m$.
+
+For a product let $B_i=\{q_i=0\}$ and $D_i=\{q_i=1\}$ for the local norms of the product rule. Even if the factors are given only pointwise, fixing the private words in the other blocks recovers a rational local phase table up to a unit scalar on each branch. These scalars leave the norms unchanged. Thus the same cross and complement tests make $B_i,D_i$ algebraic. The product rule gives the counts in \eqref{assignment}. Each irreducible component of $Z_j$ lies entirely in at least $m-j+1$ of the $B_i$. Otherwise a point outside the remaining proper closed subsets of that component contradicts the count. At a point $z$ with $d(z)<m$, take a component of $Z_{d(z)+1}$ through $z$. Its identically zero factors already account for all zeros there. Thus every $B_i$ is a union of the stated components. For $h(z)>0$ apply the same argument to a component of $U_{h(z)}$ to obtain all $D_i$. No $B_i$ is the whole space, and all contain $a$. Applying the entry argument locally gives $l_i\ge\alpha_a(B_i)$. Multiplication of the largest $r$ norms adds the smallest $r$ exponents.
+
+\subsection{Attaining each sequence}
+Choose one $f_j\in I(Z_j)$ of order $e_j$ by multiplying an order minimizer by a suitable power of a nonzero centered linear form. Choose $H_j$ to be a sum of squares defining $Z_j$, raised to a power greater than $e_m$. Use \eqref{phase} with the reserved selector value and one active value. In \eqref{sandwich}, $M_r$ has generic order $e_r$ and $B_r$ has higher order. Lemma~\ref{preserve} preserves both thresholds. This also proves the unrestricted assertion on $\cU_{m,N}$ with $N\ge2$.
+
+For products apply this construction blockwise with sets $B_i,D_i$ and order $l_i$. The one-block construction uses only the visibility calculation, so it works also for an isolated $D$ block. Multiplication conditional on the label and the product rule give the asserted sequence. This completes the proof of Theorem~\ref{opt}.
+
+For each fixed assignment the enlarged elementary support also realizes the comparison to the products of the $r$ largest local generator norms. Apply the proof of Theorem~\ref{arcs} separately on each block with at least $p+1$ selector values. The maximum over the finitely many $r$-fold products preserves two-sided comparison.

@@ -1,0 +1,41 @@
+\clearpage\section{From collisions to affine observations and back}\label{sec:arith}
+Over a number field $K$ set $q=|\mu(K)|$ and $[n](x)=(x_i^n)_i$. Call a polynomial map bad if $F\circ[n]$ fails to be injective on $K$-points for every integer $n\ge1$. The following realization shows why a hidden parameter and the kind of access to it must be specified. We restate the construction in \cite{finite}.
+
+\subsection{The forward catalogue}
+For a fixed-degree family with coefficients affine in hidden parameters $z$, the bad locus is a computable finite affine arrangement by Theorem~\ref{thm:injectivity}. The input used from that criterion is as follows. Stratify the collision variety $F(X)=F(Y)$ by zero coordinates. Badness is equivalent to the existence, within a stratum, of a translate of a split subtorus by a $K$-rational torsion point that is not contained in the diagonal. Include dimension zero and reinsert zero coordinates. The translate may itself meet the diagonal.
+
+Indeed one can retain a distinguishing parameter of the torus and set the others to one. If the phases or supports already distinguish the inputs a constant pair suffices. The resulting coordinates are zero or $\xi T^a$, with $\xi\in\mu(K)$ and $a\in\ZZ$. Conversely an identity between two distinct such tuples gives the required translate by the image of the one-dimensional torus.
+
+Enumerate supports, phases and partitions of the full monomial slots on both sides by equal exponent. Include coordinate slots to ensure the two tuples differ. Keep the slots even when a coefficient can specialize to zero. Feasibility is a homogeneous integer linear system with finitely many excluded hyperplanes. Compute its rational kernel, exclude identically forbidden differences, avoid the remaining hyperplanes and clear denominators. In each feasible partition the grouped coefficients must cancel in each output. Their equations are affine in $z$ and give the catalogue. For polynomial coefficients in $z$ the same grouping gives polynomial equations, as used in Theorem~\ref{joint}.
+
+\subsection{An unconditional reverse construction}
+Write $B=\bigcup_{i=1}^m\{z:\ell_{ij}(z)=0,\ 0\le j<r_i\}$ and $P_i(X)=\sum_{j=0}^{r_i-1}\ell_{ij}(z)X^j$. Use nodes $a_h=X^{1+qh}$ for $0\le h<2m$. In $K[X,Y]$ put
+\[
+ \begin{aligned}
+ G&=\prod_h(Y-a_h), &D_h&=\prod_{v\ne h}(a_h-a_v),\\
+ D&=\prod_hD_h, &E_h&=\prod_{v\ne h}(Y-a_v)\prod_{v\ne h}D_v .
+ \end{aligned}
+\]
+Then $E_h(X,a_v)=D\one_{h=v}$. Define
+\[
+ T=\sum_{i=1}^m i(E_{2i-2}+E_{2i-1}),\qquad
+ H_z=\sum_{i=1}^m P_i(X)E_{2i-1},\qquad F_z=(X,G,YG,T,H_z).
+\]
+Only the last output depends on $z$. Equality at any two public input points is constant or one scalar affine test in $z$.
+\newpage
+
+Suppose two distinct inputs have equal outputs. Their first coordinates agree at $x$. Equality of $G$ and $YG$ forces both $G$ values to vanish. If $x$ is zero or torsion, all nodes coincide, which is impossible for distinct inputs. Otherwise all nodes are distinct and $D(x)\ne0$. The tag $T$ selects a single pair. Its final equality is precisely $P_i(x)=0$.
+
+If $z\in B$, some $P_i$ vanishes identically. Take $x=2^n$ and the paired nodes. Both points are coordinatewise $n$th powers and distinct for every $n$. Otherwise the nontorsion nonzero roots of all $P_i$ form a finite set. Each is an $n$th power in $K$ for only finitely many $n$. A nonzero prime-ideal valuation bounds $n$ by divisibility. For a unit, any root is a unit of bounded degree with uniformly bounded conjugates, hence has one of finitely many monic integral minimal polynomials. A repeated root at distinct exponents would give torsion. Thus every sufficiently large $n$ coprime to $q$ avoids these roots and makes $[n]$ injective. This proves the asserted bad locus without the forward criterion.
+
+\subsection{Preserving the price of the comparison}
+The only permitted observation chooses two input points and returns the bit of equality of their output vectors. The four parameter-independent components can be compared in advance. Thus an affine test simulates each comparison at unit charge on equality and zero charge otherwise. Constant nodes can be pruned. Interpolating $P_i$ at $r_i$ distinct integers greater than one implements its component clause at cost $r_i$. Choosing independent component equations preserves width.
+
+For each wanted affine test $\ell(z)=0$ append a tagged pair with polynomial $\ell(z)+X-2$ and recompute the selectors. Such a polynomial is always monic of degree one, so it cannot add a bad component. The comparison at $X=2$ realizes the desired test. Any fixed finite tree can therefore be implemented with its same answers and charges. Installing the tests of an optimal recognition tree proves the existence of a bivariate, five-output realization preserving $C$ and $A$. Finding that optimal dictionary is a separate search. For a residual optimization one can install the tests of its procedure as well, retaining the original public loss labels.
+
+\lead{Uniform dictionary}For $z\in K^N$ set $z_0=1$. Add $N$ free inputs $w$, copied to the output, and $N+1$ tagged pairs indexed by $h=0,\ldots,N$. In the odd slot $j_h$ of each new pair substitute for the old polynomial
+\[
+ z_h+\sum_{i\ne h,\ 0\le i\le N} w_{\nu_h(i)}z_i,
+\]
+where $\nu_h$ numbers the remaining indices from one to $N$. Add the public output $(X-2)\sum_h E_{j_h}$. A collision in a new pair requires $X=2$, inaccessible at sufficiently large powers. On original pairs the added output vanishes at both nodes and $w=0$ preserves every original obstruction. The copied coordinates force a common fiber. Normalizing a nonzero coefficient to one implements any nonconstant affine test at $X=2$ with the other coefficients as $w$. Thus $K^{N+2}\to K^{N+6}$ realizes the full dictionary from the arrangement alone.
+\newpage

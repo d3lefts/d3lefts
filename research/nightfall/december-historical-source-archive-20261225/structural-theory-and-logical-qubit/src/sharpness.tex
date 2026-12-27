@@ -1,0 +1,25 @@
+\psection{The square-root rate can be sharp}\label{sharpness}
+For stabilizer phases $l_g=1$ and $\nu=1$, giving $D(\sigma,\psi)\le\sqrt{n\delta}$. For the product phases of Section~\ref{products} in the ranges of Section~\ref{couplings}, take the private bases constructed there. Each derivative depends on only seven bits, so $l_g\le\sqrt{128}$ and $B_0=O(m^2)$. The factor $1/\nu$ can still grow exponentially.
+
+The square root in \eqref{sharp} can be necessary even on a connected support and even if the visibility is one. This is a statement about competitors outside the logical span. Within that span the decoder alone gives an inverse estimate linear in the error.
+
+\begin{prop}[Sharpness at each positive signal]\label{best}
+For every $\nu\in(0,1]$ there exists a flat phased code on 17 sites satisfying \eqref{ready} at seven and the cut condition \eqref{connect}, with $\nu_7=\nu$. For every $0\le s\le1$ a pure competitor has global trace distance $\sqrt{s}$ and maximum observed distance $s$ through order seven.
+\end{prop}
+\begin{proof}
+Use six message bits $(x_1,\ldots,x_5,t)$. Repeat each private $x_i$ twice and $t$ six times, and append $p=t+\sum_i x_i$ over $\F$. Set $\zeta=\exp(i\theta t x_1)$ with $\theta=2\arccos \nu$.
+
+The ten independent repetition checks and the check summing $p$ with one copy of each message bit generate the dual. The corresponding minimal relations connect every site, giving \eqref{connect} by Section~\ref{verify}. A basis of columns realizes every character at cost at most six at shift zero. Flipping one private bit changes its two copies and the parity, a support of rank two. Four extra sites suffice, proving \eqref{ready}.
+
+The only cross shift through weight seven flips $t$ alone. Retaining its support leaves two matrix positions indexed by the private parity. Within either parity class there are eight private strings for each value of $x_1$. Each entry therefore has modulus $|1+e^{-i\theta}|/4$, giving the asserted norm. In particular $K=7$.
+
+The word $y=(01)^5\,111000\,0$ differs from every codeword at five or more private sites and three or more label sites. Set $\ket\Psi=W\ket+$ and take
+\[
+      \ket{\Psi_s}=\sqrt{1-s}\ket{\Psi}+\sqrt s\ket y .
+\]
+Orthogonality gives global distance $\sqrt s$. All cross terms disappear on every set of at most seven sites since the Hamming distance is at least eight. Every observed distance is at most $s$. Either copy pair of any private bit distinguishes $y$ from the code with certainty, attaining $s$.
+\end{proof}
+
+\lead{A dichotomy for fixed targets}
+Under \eqref{ready} and positive visibility, Theorem~\ref{disc} gives unique determination. Yu et al.~\cite[Corollary 1]{Yu} exclude exponents strictly between $1/2$ and one when linear robustness fails. Together with \eqref{sharp} this leaves a linear estimate or an optimal power exponent $1/2$. The example resolves sharpness for the class. It does not identify the alternative for each phase on a given synchronized family.
+
