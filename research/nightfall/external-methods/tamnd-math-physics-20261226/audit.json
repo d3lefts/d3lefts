@@ -1,0 +1,738 @@
+{
+  "math3": {
+    "export_metadata": {
+      "toolchain": "4.36.0",
+      "schema": 1,
+      "repository": "tamnd/math3-lean",
+      "mathlib": {
+        "rev": "v4.36.0",
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      "dirty": false,
+      "commit": "8907d77219d601b48ccf7c73dca3897daea807e3"
+    },
+    "decls": 10533,
+    "volumes": 57,
+    "status": {
+      "defined": 2618,
+      "proved": 5341,
+      "stated": 2574
+    },
+    "kind": {
+      "definition": 2435,
+      "theorem": 4759,
+      "statement": 1992,
+      "inductive": 55,
+      "structure": 123,
+      "instance": 5,
+      "exercise": 582,
+      "solution": 582
+    },
+    "sorry_flags": 0,
+    "incomplete_flags": 0,
+    "axioms": {
+      "propext": 9575,
+      "Classical.choice": 8787,
+      "Quot.sound": 9390
+    },
+    "source_files_of_export": 1469,
+    "missing_source_files": [],
+    "invalid_export_lines": [
+      {
+        "name": "Math3.A2.fldInvLoop._unary",
+        "lines": [
+          0,
+          0
+        ],
+        "kind": "definition"
+      },
+      {
+        "name": "Math3.D1.bsearch._unary",
+        "lines": [
+          0,
+          0
+        ],
+        "kind": "definition"
+      },
+      {
+        "name": "Math3.F1.euclidAlg._unary",
+        "lines": [
+          0,
+          0
+        ],
+        "kind": "definition"
+      },
+      {
+        "name": "Math3.F1.extEuclidLoop._unary",
+        "lines": [
+          0,
+          0
+        ],
+        "kind": "definition"
+      },
+      {
+        "name": "Math3.N1.psMachinLoop._unary",
+        "lines": [
+          0,
+          0
+        ],
+        "kind": "definition"
+      }
+    ],
+    "label_not_near_range_count": 0,
+    "label_not_near_range_sample": [],
+    "source_lean_files": 1561,
+    "heuristic_token_counts": {
+      "exercise:sorry": 587
+    },
+    "english_md_files": 15145,
+    "prose_scan_available": true,
+    "formal_prose_directives": {
+      "proposition": 7069,
+      "theorem": 5824,
+      "corollary": 1122,
+      "lemma": 1695
+    },
+    "prose_directives_total": 15710,
+    "unique_prose_labels": 15710,
+    "volume_prose_coverage": {
+      "A1": {
+        "total": 173,
+        "proved": 173
+      },
+      "A10": {
+        "total": 241,
+        "proved": 40
+      },
+      "A2": {
+        "total": 201,
+        "proved": 109
+      },
+      "A3": {
+        "total": 176,
+        "proved": 137
+      },
+      "A4": {
+        "total": 186,
+        "proved": 146
+      },
+      "A5": {
+        "total": 160,
+        "proved": 102
+      },
+      "A6": {
+        "total": 211,
+        "proved": 112
+      },
+      "A7": {
+        "total": 219,
+        "proved": 219
+      },
+      "A8": {
+        "total": 131,
+        "proved": 32
+      },
+      "A9": {
+        "total": 195,
+        "proved": 52
+      },
+      "C1": {
+        "total": 132,
+        "proved": 49
+      },
+      "C3": {
+        "total": 149,
+        "proved": 32
+      },
+      "C4": {
+        "total": 208,
+        "proved": 78
+      },
+      "C5": {
+        "total": 124,
+        "proved": 79
+      },
+      "C6": {
+        "total": 128,
+        "proved": 13
+      },
+      "C7": {
+        "total": 70,
+        "proved": 0
+      },
+      "C8": {
+        "total": 155,
+        "proved": 109
+      },
+      "C9": {
+        "total": 144,
+        "proved": 0
+      },
+      "D1": {
+        "total": 213,
+        "proved": 190
+      },
+      "D11": {
+        "total": 133,
+        "proved": 43
+      },
+      "D12": {
+        "total": 137,
+        "proved": 46
+      },
+      "D14": {
+        "total": 210,
+        "proved": 0
+      },
+      "D2": {
+        "total": 179,
+        "proved": 37
+      },
+      "D3": {
+        "total": 226,
+        "proved": 28
+      },
+      "D4": {
+        "total": 152,
+        "proved": 20
+      },
+      "D5": {
+        "total": 193,
+        "proved": 88
+      },
+      "D7": {
+        "total": 195,
+        "proved": 0
+      },
+      "F1": {
+        "total": 133,
+        "proved": 133
+      },
+      "F13": {
+        "total": 42,
+        "proved": 0
+      },
+      "F14": {
+        "total": 175,
+        "proved": 0
+      },
+      "F2": {
+        "total": 176,
+        "proved": 102
+      },
+      "F3": {
+        "total": 123,
+        "proved": 110
+      },
+      "F4": {
+        "total": 30,
+        "proved": 10
+      },
+      "F5": {
+        "total": 167,
+        "proved": 50
+      },
+      "F6": {
+        "total": 167,
+        "proved": 139
+      },
+      "F7": {
+        "total": 172,
+        "proved": 100
+      },
+      "F8": {
+        "total": 74,
+        "proved": 0
+      },
+      "F9": {
+        "total": 240,
+        "proved": 0
+      },
+      "G1": {
+        "total": 137,
+        "proved": 93
+      },
+      "G12": {
+        "total": 205,
+        "proved": 7
+      },
+      "G13": {
+        "total": 222,
+        "proved": 46
+      },
+      "G16": {
+        "total": 110,
+        "proved": 0
+      },
+      "G17": {
+        "total": 232,
+        "proved": 0
+      },
+      "G2": {
+        "total": 204,
+        "proved": 44
+      },
+      "G3": {
+        "total": 193,
+        "proved": 50
+      },
+      "G4": {
+        "total": 219,
+        "proved": 42
+      },
+      "G5": {
+        "total": 248,
+        "proved": 45
+      },
+      "G6": {
+        "total": 183,
+        "proved": 13
+      },
+      "G7": {
+        "total": 221,
+        "proved": 3
+      },
+      "G8": {
+        "total": 218,
+        "proved": 0
+      },
+      "G9": {
+        "total": 212,
+        "proved": 0
+      },
+      "N1": {
+        "total": 227,
+        "proved": 227
+      },
+      "N10": {
+        "total": 169,
+        "proved": 0
+      },
+      "N11": {
+        "total": 204,
+        "proved": 0
+      },
+      "N12": {
+        "total": 152,
+        "proved": 0
+      },
+      "N13": {
+        "total": 182,
+        "proved": 4
+      },
+      "N16": {
+        "total": 209,
+        "proved": 0
+      },
+      "N2": {
+        "total": 157,
+        "proved": 104
+      },
+      "N20": {
+        "total": 224,
+        "proved": 0
+      },
+      "N23": {
+        "total": 103,
+        "proved": 0
+      },
+      "N24": {
+        "total": 61,
+        "proved": 0
+      },
+      "N3": {
+        "total": 219,
+        "proved": 133
+      },
+      "N4": {
+        "total": 147,
+        "proved": 20
+      },
+      "N5": {
+        "total": 227,
+        "proved": 130
+      },
+      "N6": {
+        "total": 176,
+        "proved": 0
+      },
+      "N7": {
+        "total": 203,
+        "proved": 185
+      },
+      "N8": {
+        "total": 153,
+        "proved": 35
+      },
+      "N9": {
+        "total": 154,
+        "proved": 10
+      },
+      "P1": {
+        "total": 161,
+        "proved": 155
+      },
+      "P2": {
+        "total": 164,
+        "proved": 138
+      },
+      "P3": {
+        "total": 193,
+        "proved": 0
+      },
+      "P4": {
+        "total": 177,
+        "proved": 27
+      },
+      "P5": {
+        "total": 178,
+        "proved": 0
+      },
+      "P6": {
+        "total": 78,
+        "proved": 0
+      },
+      "P7": {
+        "total": 104,
+        "proved": 0
+      },
+      "P8": {
+        "total": 187,
+        "proved": 0
+      },
+      "S1": {
+        "total": 14,
+        "proved": 14
+      },
+      "S10": {
+        "total": 58,
+        "proved": 0
+      },
+      "S11": {
+        "total": 19,
+        "proved": 19
+      },
+      "S12": {
+        "total": 113,
+        "proved": 0
+      },
+      "S13": {
+        "total": 41,
+        "proved": 0
+      },
+      "S14": {
+        "total": 61,
+        "proved": 0
+      },
+      "S15": {
+        "total": 81,
+        "proved": 0
+      },
+      "S16": {
+        "total": 157,
+        "proved": 0
+      },
+      "S17": {
+        "total": 129,
+        "proved": 0
+      },
+      "S18": {
+        "total": 97,
+        "proved": 0
+      },
+      "S19": {
+        "total": 81,
+        "proved": 0
+      },
+      "S2": {
+        "total": 52,
+        "proved": 0
+      },
+      "S20": {
+        "total": 105,
+        "proved": 0
+      },
+      "S21": {
+        "total": 68,
+        "proved": 0
+      },
+      "S22": {
+        "total": 78,
+        "proved": 0
+      },
+      "S23": {
+        "total": 76,
+        "proved": 76
+      },
+      "S24": {
+        "total": 132,
+        "proved": 0
+      },
+      "S3": {
+        "total": 54,
+        "proved": 0
+      },
+      "S4": {
+        "total": 33,
+        "proved": 0
+      },
+      "S5": {
+        "total": 26,
+        "proved": 0
+      },
+      "S6": {
+        "total": 31,
+        "proved": 0
+      },
+      "S7": {
+        "total": 54,
+        "proved": 0
+      },
+      "S8": {
+        "total": 26,
+        "proved": 0
+      },
+      "S9": {
+        "total": 55,
+        "proved": 0
+      },
+      "T1": {
+        "total": 153,
+        "proved": 71
+      },
+      "T2": {
+        "total": 190,
+        "proved": 82
+      },
+      "T3": {
+        "total": 206,
+        "proved": 0
+      },
+      "T4": {
+        "total": 147,
+        "proved": 0
+      },
+      "T5": {
+        "total": 213,
+        "proved": 30
+      },
+      "T8": {
+        "total": 207,
+        "proved": 0
+      }
+    },
+    "prose_has_export": 4381,
+    "prose_has_proved_export": 4381,
+    "prose_lean_directive": 4367,
+    "missing_export_sample": [
+      [
+        "A10",
+        "cor:chcx-rows-qis"
+      ],
+      [
+        "A10",
+        "cor:dbcx-exact"
+      ],
+      [
+        "A10",
+        "cor:dbcx-quotient"
+      ],
+      [
+        "A10",
+        "cor:drvf-universal"
+      ],
+      [
+        "A10",
+        "cor:exto-koszul-tor"
+      ],
+      [
+        "A10",
+        "cor:exto-pid"
+      ],
+      [
+        "A10",
+        "cor:grco-annihilate"
+      ],
+      [
+        "A10",
+        "cor:grco-coinduced-acyclic"
+      ],
+      [
+        "A10",
+        "cor:grco-cyclic-algebra"
+      ],
+      [
+        "A10",
+        "cor:grco-kummer"
+      ],
+      [
+        "A10",
+        "cor:grco-sylow"
+      ],
+      [
+        "A10",
+        "cor:grss-inflation-restriction"
+      ]
+    ],
+    "no_proved_export_sample": [
+      [
+        "A10",
+        "cor:chcx-rows-qis"
+      ],
+      [
+        "A10",
+        "cor:dbcx-exact"
+      ],
+      [
+        "A10",
+        "cor:dbcx-quotient"
+      ],
+      [
+        "A10",
+        "cor:drvf-universal"
+      ],
+      [
+        "A10",
+        "cor:exto-koszul-tor"
+      ],
+      [
+        "A10",
+        "cor:exto-pid"
+      ],
+      [
+        "A10",
+        "cor:grco-annihilate"
+      ],
+      [
+        "A10",
+        "cor:grco-coinduced-acyclic"
+      ],
+      [
+        "A10",
+        "cor:grco-cyclic-algebra"
+      ],
+      [
+        "A10",
+        "cor:grco-kummer"
+      ],
+      [
+        "A10",
+        "cor:grco-sylow"
+      ],
+      [
+        "A10",
+        "cor:grss-inflation-restriction"
+      ]
+    ]
+  },
+  "physics3": {
+    "export_metadata": {
+      "toolchain": "4.36.0",
+      "schema": 1,
+      "repository": "tamnd/physics3-lean",
+      "physlib": {
+        "rev": "v4.36.0",
+        "commit": "7d983883c51c3b2519026b9fff4a1d9d6bc44ad2"
+      },
+      "mathlib": {
+        "rev": "v4.36.0",
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      "dirty": false,
+      "commit": "94a54fcfaa616a868a3a137addec8a23ad114ebf"
+    },
+    "decls": 128,
+    "volumes": 3,
+    "status": {
+      "proved": 119,
+      "defined": 7,
+      "stated": 2
+    },
+    "kind": {
+      "theorem": 119,
+      "structure": 2,
+      "statement": 2,
+      "definition": 5
+    },
+    "sorry_flags": 0,
+    "incomplete_flags": 0,
+    "axioms": {
+      "propext": 128,
+      "Classical.choice": 128,
+      "Quot.sound": 128
+    },
+    "source_files_of_export": 27,
+    "missing_source_files": [],
+    "invalid_export_lines": [],
+    "label_not_near_range_count": 0,
+    "label_not_near_range_sample": [],
+    "source_lean_files": 32,
+    "heuristic_token_counts": {},
+    "english_md_files": 0,
+    "prose_scan_available": false,
+    "formal_prose_directives": {},
+    "prose_directives_total": 0,
+    "unique_prose_labels": 0,
+    "volume_prose_coverage": {},
+    "prose_has_export": 0,
+    "prose_has_proved_export": 0,
+    "prose_lean_directive": 0,
+    "missing_export_sample": [],
+    "no_proved_export_sample": []
+  },
+  "physics3_deployed": {
+    "export_metadata": {
+      "toolchain": "4.36.0",
+      "schema": 1,
+      "repository": "tamnd/physics3-lean",
+      "physlib": {
+        "rev": "v4.36.0",
+        "commit": "7d983883c51c3b2519026b9fff4a1d9d6bc44ad2"
+      },
+      "mathlib": {
+        "rev": "v4.36.0",
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      "dirty": false,
+      "commit": "38a9eb379de4a01bb644a4352b6603aa2ad08c54"
+    },
+    "decls": 82,
+    "volumes": 3,
+    "status": {
+      "proved": 73,
+      "defined": 7,
+      "stated": 2
+    },
+    "kind": {
+      "theorem": 73,
+      "structure": 2,
+      "statement": 2,
+      "definition": 5
+    },
+    "sorry_flags": 0,
+    "incomplete_flags": 0,
+    "axioms": {
+      "propext": 82,
+      "Classical.choice": 82,
+      "Quot.sound": 82
+    },
+    "source_files_of_export": 21,
+    "missing_source_files": [],
+    "invalid_export_lines": [],
+    "label_not_near_range_count": 0,
+    "label_not_near_range_sample": [],
+    "source_lean_files": 26,
+    "heuristic_token_counts": {},
+    "english_md_files": 0,
+    "prose_scan_available": false,
+    "formal_prose_directives": {},
+    "prose_directives_total": 0,
+    "unique_prose_labels": 0,
+    "volume_prose_coverage": {},
+    "prose_has_export": 0,
+    "prose_has_proved_export": 0,
+    "prose_lean_directive": 0,
+    "missing_export_sample": [],
+    "no_proved_export_sample": []
+  }
+}

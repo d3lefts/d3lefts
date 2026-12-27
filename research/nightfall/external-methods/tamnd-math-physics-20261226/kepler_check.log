@@ -1,0 +1,3 @@
+SymPy 1.14.0 PASS: eccentricity-energy and effective radial potential algebraic identities.
+Distinct rotated snapshots, mu=r=1:
+(Fraction(-7, 8), Fraction(1, 2), (Fraction(-3, 4), Fraction(0, 1))) (Fraction(-7, 8), Fraction(1, 2), (Fraction(0, 1), Fraction(-3, 4)))

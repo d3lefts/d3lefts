@@ -1,0 +1,35 @@
+{
+  "schema": "https://math2.tamnd.com/schema/node.v1.json",
+  "built": "2026-12-27T03:43:45Z",
+  "commit": "35d5da104f2b90e930cd762570f4d67e50027674",
+  "version": "dev",
+  "count": 29391,
+  "kinds": {
+    "concept": 9260,
+    "statement": 4951,
+    "definition": 7321,
+    "example": 2827,
+    "object": 178,
+    "problem": 279,
+    "counterexample": 108,
+    "conjecture": 176,
+    "topic": 2706,
+    "proof": 1584,
+    "computation": 1
+  },
+  "statement_roles": {
+    "theorem": 3652,
+    "corollary": 67,
+    "proposition": 929,
+    "lemma": 194,
+    "axiom": 16,
+    "fact": 93
+  },
+  "inventory_rows": 254915,
+  "inventory_mentions": 351478,
+  "inventory_open": 97443,
+  "outcome_sum": 254969,
+  "outcome_sum_minus_rows": 54,
+  "checks": "PASS unique/index, kinds/layers, mentions and open; outcome aggregate differs by 54",
+  "graph_status_not_in_index": true
+}

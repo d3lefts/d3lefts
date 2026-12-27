@@ -1,0 +1,5 @@
+Unary closure round sizes: [1, 2, 4, 8, 17, 26, 27, 27]
+Constant 0 term: w(w(x,x),w(w(x,x),w(w(x,x),w(x,w(x,x)))))
+Order reversal term: w(w(w(x,x),w(x,w(x,x))),w(w(x,w(x,w(x,x))),w(w(x,x),w(x,w(x,x)))))
+PASS: 27 unary functions; 19683 binary functions, 177147 truth-table entries
+General arity constructive proof: max over cells of min of corresponding unary selectors.

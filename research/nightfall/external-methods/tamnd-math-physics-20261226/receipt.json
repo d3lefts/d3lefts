@@ -1,0 +1,108 @@
+{
+  "retrieved_utc": "2026-12-27",
+  "math3_handbook_commit": "2f870a620ba8c36a9c0024f009c4f63ac1b25f92",
+  "math3_lean_commit": "8907d77219d601b48ccf7c73dca3897daea807e3",
+  "math2_commit": "35d5da104f2b90e930cd762570f4d67e50027674",
+  "physics3_deployed_handbook_commit": "82cd5236ad86ed7481fc39c54a608487a4aa1e64",
+  "physics3_head_handbook_commit": "9faa35d29d1b74f3bb5bbdfc82ed4170a492c749",
+  "physics3_deployed_lean_commit": "38a9eb379de4a01bb644a4352b6603aa2ad08c54",
+  "physics3_head_lean_commit": "94a54fcfaa616a868a3a137addec8a23ad114ebf",
+  "physics3_ci_success_ids": [
+    50684273961,
+    50817444296
+  ],
+  "kernel_replay_performed": false,
+  "third_party_source_bytes_excluded": true,
+  "inputs": {
+    "EDITION": {
+      "bytes": 792,
+      "sha256": "ddbbcefbb2c787a520c82d1699ff50cb79ce1b5fbb8528000ebb814924f2588c"
+    },
+    "book.json": {
+      "bytes": 9784345,
+      "sha256": "002e7089d787cd23489dcee8da592fca891d6ba28389809f0147552b23e624ca"
+    },
+    "lean.tar.gz": {
+      "bytes": 4537794,
+      "sha256": "110461d27998198fd75d2a51c4a625606d97a4404bc42702b99324756ae88a11"
+    },
+    "math2_home.html": {
+      "bytes": 21313,
+      "sha256": "db65f165e4e21283e396fc0f2d2c89a6e48cc829abcad49e725a4bbe3ed85779"
+    },
+    "math2_nodes.json": {
+      "bytes": 9933759,
+      "sha256": "4d066fe9485b029d0e303bfd49dc90c93a4ffe9ee509df5c882ab299a11fb80b"
+    },
+    "math2_inventory.json": {
+      "bytes": 2081,
+      "sha256": "2d483fbb26c1722d28febe3a1bf26197bb48ed6083650f2f64edf6648af7ecf6"
+    },
+    "physics3_home.html": {
+      "bytes": 11208,
+      "sha256": "cb1319d0898c5b3183a1fae1d1b63e90dbd3521bf87c1650dd6d2cca476db4e3"
+    },
+    "physics_volumes.json": {
+      "bytes": 16101,
+      "sha256": "2729acb3f73f3a99886fb2b44e32b5f8b8ff4f227cde27812161fd8fbd9590ae"
+    },
+    "physics_EDITION": {
+      "bytes": 1310,
+      "sha256": "860fa8406b1941a3c85db4140208aa3c914b88dc61c58feb1c40a0b5b2ca36c1"
+    },
+    "physics_book.json": {
+      "bytes": 144278,
+      "sha256": "3a5ad670bc854b05fc766e62a614580673ef9926b4c69f8bda0312bff21cb3fe"
+    },
+    "physics_lean.tar.gz": {
+      "bytes": 100470,
+      "sha256": "35344eac848cfb07ed1983dc7a83f1ffbf2dc6a344fe2f83455cfd0963b52c3f"
+    },
+    "physics_site_EDITION": {
+      "bytes": 1310,
+      "sha256": "78fbe23d1cc0affaa2db0328904c2443bb4f6a025d427fe546d8a3baaef2cfea"
+    },
+    "physics_site_book.json": {
+      "bytes": 93109,
+      "sha256": "b4bc600343e241920f2244311c7eb987bbcf0a6f27fb1c00211d71f4744e106d"
+    },
+    "physics_site_lean.tar.gz": {
+      "bytes": 85176,
+      "sha256": "aec33156cced4c25020fe48bc40f3323cdccd91a0f7588ec444d52a738664ddc"
+    }
+  },
+  "original_deliverables": {
+    "TAMND_MATH_PHYSICS_INTAKE.md": {
+      "bytes": 14019,
+      "sha256": "ad04f909b73c2b88051e4ef6001f329ba1a09604485d5b60cd0770b777819c6b"
+    },
+    "audit.py": {
+      "bytes": 4622,
+      "sha256": "6d29de8fae119688b16584bfd4d0ffcc721ae436d13f4966b47484dc2112d646"
+    },
+    "audit.json": {
+      "bytes": 13619,
+      "sha256": "3659b723b9da80c7f894860f65bb460f9245ddbaed600263284f7154fb4e30fe"
+    },
+    "ternary_check.py": {
+      "bytes": 1715,
+      "sha256": "a23e3897a091239e5c35e1fa887b5f9d5bdef9b85da769b128e261f08be5e924"
+    },
+    "ternary_check.log": {
+      "bytes": 370,
+      "sha256": "3b342314f751afcaa54944f6f461a7ec4573b21befcd4a4d44c923b3d32d6316"
+    },
+    "kepler_check.py": {
+      "bytes": 900,
+      "sha256": "fc6902d4fbd91131b35218cc4861aba60a654947ead38ae4ee0c22a1e5650888"
+    },
+    "kepler_check.log": {
+      "bytes": 266,
+      "sha256": "34ea52bfd1ee3810683c99779d279ac2593071b9dca86252fa4ce1a86b138a83"
+    },
+    "math2_summary.json": {
+      "bytes": 870,
+      "sha256": "221fadf74198d33fb963a48aaf2b617cec961f9a0b8302e164435f9b3a77bcfb"
+    }
+  }
+}
