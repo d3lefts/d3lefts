@@ -103,6 +103,8 @@ Retained source manifests verify only exact selected archive members, not absent
 
 - [Coverage rank and field bundling threshold obstruction](coverage-rank-bundling-20261227/README.md): exact rank for disjoint mixed demands; minimal two-quartet rank-two counterexample and exact independent finite checker.
 
+- [Growing-demand two-candidate envelope](growing-demand-envelope-20261227/README.md): proof-preserving exact simplification of v3 (3.6), 335,327 exact tests; does not replace the proof of asymptotic equivalence.
+
 ## Explicit unresolved boundaries
 
 Unidentified screenshot provenance and unavailable W02–W11 definitions, adelic claims exceeding the sourced Bost–Connes mathematics, the exact controlled-discovery screenshot edition, and the later Nielsen revision remain unresolved. The dated notes preserve the legitimate extracted identities and the missing source boundaries rather than reconstructing unknown material. Reported external theorem proofs, source-axiom assumptions and informal-to-formal correspondence were not all independently replayed in this archival pass. This archive does not imply an exhaustive worldwide priority search. The full original source packages remain separately retained; for published versions, DOI and checksum records are authoritative.

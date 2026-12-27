@@ -28,3 +28,7 @@ The original annual report TeX remains unchanged. These source locators and proo
 ## New flagship: field realization boundary
 
 The 129-page *The Cost of Determination* already incorporates the general stability law. [Rank-two threshold obstruction and exact disjoint-group rank criterion](../coverage-rank-bundling-20261227/README.md) offers a short replacement for the final paragraph of p. 124, preserving the bridge from (38.4) to Theorem 39.1. The general result is retained as companion evidence, not additional editorial material.
+
+## v3 length audit: exact two-candidate envelope
+
+[Proof-preserving simplification](../growing-demand-envelope-20261227/README.md) of (3.6), pp. 16–19, lets the linear-demand regimes be stated once while retaining the distinct finite, sublinear, cap, and rigidity conclusions. The original v3 proof is unchanged; no arbitrary page target.
