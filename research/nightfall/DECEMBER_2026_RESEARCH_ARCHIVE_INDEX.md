@@ -35,7 +35,7 @@ Retained source manifests verify only exact selected archive members, not absent
 
 - [Multi-erasure extremal law](multi-erasure-extremal-law-20261227/README.md): new sharp fixed-h asymptotic for H₁/Hₕ, maximizing common-core phase transitions, general q<h two-sided bounds, and a minimal-price-rise construction. 53 finite catalogues, 16,128 critical witnesses, 304 suspension identities and separate analytical review; targeted priority comparison only.
 
-## December external intake index — 36 dated source notes
+## December external intake index — 37 dated source notes
 
 - [2026-12-05 MIYAMOTO ABC](external-ingestions/2026-12-05_MIYAMOTO_ABC.md)
 - [2026-12-06 DEEPMIND FORMAL PAPERS](external-ingestions/2026-12-06_DEEPMIND_FORMAL_PAPERS.md)
@@ -90,6 +90,8 @@ Retained source manifests verify only exact selected archive members, not absent
 - [December 22 transfer ledger](2026-12-22-reconciliation/TRANSFER_LEDGER.md): OpenAI convolution, Mira locality, Davis/Ruzsa and plateaued Fourier, and perfect Mondrian lifting. The new [Davis recount](external-ingestions/2026-12-17_DAVIS_CODEX_REFRESH.md) and [Mondrian exact check](external-ingestions/2026-12-17_PERFECT_MONDRIAN.md) supplement rather than overwrite that historical evidence. [DeepMind formal-papers](external-ingestions/2026-12-06_DEEPMIND_FORMAL_PAPERS.md) likewise crosslinks [issue 1362](https://github.com/d3lefts/d3lefts/issues/1362).
 
 - [Family 387 finite arithmetic layers and cyclic-rank report design](external-methods/arithmetic-local-global-20261227/README.md): December 27 intake; source-pinned static interface audit and independent finite checks, no upstream proof replay.
+
+- [2026-12-27 Soltanalian — phase retrieval priority crosswalk](external-ingestions/2026-12-27_SOLTANALIAN_PHASE_RETRIEVAL.md): direct bounded-adaptive comparator; November 25 public NIGHTFALL v7 PDF byte-matches Zenodo metadata; exact model/scope and sphere baseline proof, no global priority claim.
 
 ## Explicit unresolved boundaries
 
