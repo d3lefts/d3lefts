@@ -1,0 +1,20 @@
+\begin{proposition}[The joint price for one announced operation]\label{intervention}
+For the catalogue of initial marginals at tolerance $4/9$ the price with one optional call is
+\[
+ c_{\rm call}(q)=
+ \begin{cases}
+ 3q&1\le q\le6,\\
+ 5q-10&7\le q\le9,\\
+ 9q-48&10\le q\le20,\\
+ 159& q=21,\\
+ 177& q=22,\\
+ +\infty& q>22 .
+ \end{cases}
+\]
+The optimal triples at $q=1$ are exactly the parallel strips each extended by a single site.
+\end{proposition}
+
+\pp{Why the premium returns}
+The original question already forces nine rectangle constraints. A pair of states for a call on opposite corners yields 36 further constraints under symmetry. At $q=1$ they discard the 74 triples containing a bare strip. The remaining 54 cost exactly as much as before. Near exhaustion each extra constraint contains only 20 reports that see any rectangle. The buyer must now add reports that could be ignored in the static problem. In particular the extra cost at $q=22$ is 27.
+
+\applabel{app:call} gives the separating pair, the integer counts at the changes of price and the certificate that an estimator is still readable after any $q-1$ deletions. This last test allows a different estimator for each surviving set, just as in Theorem~\ref{res:2}.

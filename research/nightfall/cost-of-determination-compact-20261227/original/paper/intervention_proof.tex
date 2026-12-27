@@ -1,0 +1,35 @@
+\section{Certificates for an announced operation}\label{app:call}
+Use the single-grid score, the operators $A_z,B$ and the optional call of \loc{23}. We prove Proposition~\ref{intervention}.
+\begin{proof}
+Write $D_z=\operatorname{diag}(1,z)$. Since $A_z=A_1(D_z\otimes I)$ and $B(D_z\otimes I)=zB$, the change is a known local input rotation. It acts inside every marginal containing the first site. Thus it suffices to use $z=1$. The identity question enforces all nine rectangle constraints. These alone yield the asserted lower bounds except at $7,8,9,21,22$.
+
+\pp{A pair of inputs} Number the sites $0$ through $8$ in row order and use the call $0\to4$. Work in the joint $X$ basis of the other seven sites. The lower certificate in \texttt{thresholds.json} gives $128$ Hermitian four by four blocks of an envelope $C$ and $46$ terms for a Hermitian difference $K$. A term $(m,a,b,h)$ denotes $hX_m P_a^{(0)}P_b^{(4)}$, with spectator bit mask $m$ and $(P_0,P_1,P_2,P_3)=(I,X,Y,Z)$. In spectator block $v$ replace $X_m$ by $(-1)^{|m\cap v|}$. Checking every principal minor gives $C\pm K\succeq0$. Direct trace summation gives
+\[
+ \Tr C=101430080,\quad\Tr K=0,\quad
+ \Tr\big(72\Phi_1^*(T)K\big)=3246348288 .
+\]
+Thus the normalized pair $(C\pm K)/\Tr C$ has half-gap $2113508/4754535$. Partial trace retains exactly the Pauli terms supported in the reported set. Taking the orbit under row and column permutations and transpose gives 36 distinct cuts of 23 reports each. Each cut requires $q$ purchased reports. For $q=1$ testing the $2\cdot4^3$ parallel triples against these cuts excludes the 74 with a bare strip. The other 54 pass the upper tests below on each of the 72 calls.
+
+\pp{Lower bounds at the transitions} Count how many static and additional cuts each report meets. The complete tally is
+\[
+\begin{array}{c|rrrrrrrr}
+ \text{static}&3&3&1&1&1&1&0&0\\
+ \text{additional}&12&0&10&4&3&0&3&0\\ \hline
+ \text{reports}&18&6&36&9&36&45&36&292 .
+\end{array}
+\]
+If $a,b$ denote the purchases of the first two types and $j$ the rest, then
+$3(a+b)+j\ge9q$ and $12a+10j\ge36q$. Substituting $0\le a\le18$, $0\le b\le6$ leaves just one cheaper possibility for $7\le q\le9$, namely $(18,2,4)$ at $q=7$. Each additional cut contains six of the first type by symmetry. The last four reports must each have additional degree ten, since $3\cdot10+4<36$. None of the $\binom{36}4=58905$ choices hits all 36 cuts.
+
+Each additional cut contains 20 reports seeing a rectangle. Its three remaining reports form one of the four triples on one of nine disjoint sets of four. All 36 triples occur. On each set one must therefore buy at least two reports for $q=21$ and three for $q=22$. The rectangle price applies separately to the other purchases. This gives $141+18$ and $150+27$.
+
+\pp{Upper bounds} For calls whose ports lie in the same row or column one option is to pull back the static approximant $L$. A rectangle touching the pair can then require both sites. Other options use a supported Hermitian sum $G$ with estimator $G/(18d)$, for a positive integer $d$. For each of the 104 sums in the two certificate files put $H=18\Phi_1^*(T)$ and check, in every spectator block,
+\[
+               32d I\pm(4dH_v-4G_v)\succeq0 .
+\]
+This gives the operator norm bound $4/9$ for arbitrary input states. Including the lower pair, there are $105\cdot128\cdot2\cdot15=403200$ nonempty principal minors.
+
+For a term of support $S$ let $U_S$ consist of all reports containing it. An estimator becomes unreadable when for some required term all of $U_S$ are unavailable. For each estimator choose one such term, take the union of the corresponding $U_S$ and minimize these unions by inclusion. For representatives $0\to1$ and $0\to4$ the numbers of minimal unions are 109 and 241. The lists in \texttt{purchases.csv} meet every transported union at least $q$ times and every rectangle at least $q$ times. Hence after any $q-1$ omissions a readable estimator remains for each question. The clean diameter bound and Theorem~\ref{res:2} now cover replacements too. The independent deletion search checks the surviving supports directly in 42,971 nodes.
+\end{proof}
+
+For noisy marginals with trace distance at most $\epsilon$, a norm-one Pauli expectation changes by at most $2\epsilon$. Summing absolute coefficients in each normalized readout gives a maximum additional error of $(47/24)\epsilon$. The unchanged lower pair proves the interval in \loc{23}. This use of the clean bound allows the surviving readout to depend on the two candidate inputs through the choice of their agreeing reports.

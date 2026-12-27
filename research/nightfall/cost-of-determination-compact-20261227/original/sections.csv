@@ -1,0 +1,60 @@
+division,v3_heading,compact_heading,v3_page,compact_page
+part,I The price of an answer and its proof,I The price of an answer and its proof,4,2
+section,"1 One requirement, three minima","1 One requirement, three minima",4,2
+section,2 Weighted disagreements and optimal purchases,2 Weighted disagreements and optimal purchases,7,3
+section,3 How far the cost of proof can fall,3 How far the cost of proof can fall,13,5
+section,4 Decisions that need more than two witnesses,4 Decisions that need more than two witnesses,20,9
+section,5 The information carried by a proof price,5 The information carried by a proof price,22,10
+part,II The price of local observations,II The price of local observations,24,11
+section,6 A catalogue of exact marginal reports,6 A catalogue of exact marginal reports,24,11
+section,7 Optimal purchases and shortest tests,7 Optimal purchases and shortest tests,28,13
+section,8 The five-grid transition,8 The five-grid transition,32,15
+section,"9 Designs, moments and future questions","9 Designs, moments and future questions",33,15
+part,III Classifying invisible differences,III Classifying invisible differences,36,17
+section,"10 Linear targets, products and phase information","10 Linear targets, products and phase information",36,17
+section,"11 Structure, statistics and observable order","11 Structure, statistics and observable order",37,17
+section,12 Identifying a state and recovering a qubit,12 Identifying a state and recovering a qubit,39,18
+section,13 Universal recovery over abelian groups,13 Universal recovery over abelian groups,43,21
+section,14 A finite description of high-power collisions,14 A finite description of high-power collisions,44,22
+part,IV Choosing a test and continuing a record,IV Choosing a test and continuing a record,48,24
+section,15 Statistical prediction from a record,15 Statistical prediction from a record,48,24
+section,16 The cost of choosing the next test,16 The cost of choosing the next test,48,24
+section,17 Determination under evolution,17 Determination under evolution,51,26
+section,18 What survives in a history,18 What survives in a history,54,27
+section,19 What remains observable after clock orders are identified,19 Observables after identifying clock orders,56,28
+section,20 A measurement after a common advance,20 A measurement after a common advance,59,30
+part,V When every finite list succeeds,V When every finite list succeeds,60,30
+section,21 One wave generator with spatial momentum,21 One wave generator with spatial momentum,60,30
+section,22 Finite commutator tests and their exact variance,22 Finite commutator tests and their exact variance,64,33
+section,23 A field realization of the price and its proof,23 A field realization of the price and its proof,67,35
+part,Study I What counts as an observation?,Study I What counts as an observation?,70,35
+section,24 Predicting from original coordinates,24 Predicting from original coordinates,70,35
+section,25 Restrictions on the instructions,25 Restrictions on the instructions,73,37
+section,26 Certifying a class of inputs at once,26 Certifying a class of inputs at once,76,39
+section,27 Continuous optimization from finite evidence,27 Continuous optimization from finite evidence,77,40
+part,Study II Material clocks and the metric of events,Study II Material clocks and the metric of events,80,41
+section,28 A test using lengths alone,28 A test using lengths alone,80,41
+section,29 Recovering the order defect,29 Recovering the order defect,82,42
+section,30 From length agreement to a metric,30 From length agreement to a metric,86,45
+section,31 A canonical origin for material time,31 A canonical origin for material time,89,46
+section,32 Rigidity of the metric Hamiltonian,32 Rigidity of the metric Hamiltonian,90,47
+section,33 Why second-order laws are regular,33 Why second-order laws are regular,92,48
+section,34 An extra momentum at fourth order,34 An extra momentum at fourth order,94,49
+section,35 What gravitates when the clocks have weight,35 What gravitates when the clocks have weight,94,50
+section,36 An open class of gravitating clocks with pressure,36 An open class of gravitating clocks with pressure,97,51
+section,37 What changes for ideal clocks,37 What changes for ideal clocks,100,53
+section,38 A curvature measurement after reconstruction,38 A curvature measurement after reconstruction,101,54
+part,Study III Clock histories and positive states,Study III Clock histories and positive states,104,55
+section,39 The gravitational histories of a finite family of clocks,39 Gravitational histories of finitely many clocks,104,55
+section,40 A faithful product for smooth local observables,40 A faithful product for smooth local observables,111,59
+section,41 One faithful formal state on the smooth domain,41 One faithful formal state on the smooth domain,115,62
+section,42 What admits a numerical state,42 What admits a numerical state,120,65
+part,Appendices,A–G Proofs and certificates,122,66
+section,A Independent noise on the square,A Independent noise on the square,122,66
+section,B The five-grid exchanges,B The five-grid exchanges,123,66
+section,C Certificates for an announced operation,C Certificates for an announced operation,128,69
+section,D Integral designs and combinations across degrees,D Integral designs and combinations across degrees,130,70
+section,E The torsion grid in two variables,E The torsion grid in two variables,131,71
+section,F Operational assumptions for the matrix model,F Operational assumptions for the matrix model,132,72
+section,G Finite witnesses and computations,G Finite witnesses and computations,133,72
+section,References,References,134,72

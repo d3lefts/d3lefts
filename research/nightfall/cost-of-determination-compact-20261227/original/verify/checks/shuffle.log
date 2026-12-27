@@ -1,0 +1,6 @@
+Avoider length=19 intervals=24 all clear
+k=4 permutations=40320 graph edges=2632 pair-only threshold=26 walks=302
+direct triples=302 transitive triples=0 transitive quadruples=0 verified=302
+Avoider length=30 intervals=55 all clear
+k=5 permutations=3628800 graph edges=132764 pair-only threshold=44 walks=107480
+direct triples=107472 transitive triples=0 transitive quadruples=8 verified=107480

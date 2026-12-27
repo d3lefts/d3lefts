@@ -1,0 +1,111 @@
+number,kind,heading_tex,v3_page,compact_page,source,line,label,normalized_sha256
+1.1,proposition,Transfer of certificates,5,2,paper/framework.tex,28,transfer,c91163fdf62a3b12f556d6895352776206db5c5e88e5575e7401079a7f9c5fb9
+1.2,proposition,From conflicts to certificates,6,2,paper/framework.tex,54,master,58a4174804ac9e0d911b716556cd398f0146e70109915a758549b22e511ff675
+2.1,lemma,,7,3,paper/reports.tex,10,res:1,90a5582aafe9af1fb4c5cac5b9f5e82d7c6c09fb0723d9bd3207c271ab225f6f
+2.2,theorem,recovery,8,3,paper/reports.tex,21,res:2,0d463fdc833dfcc82b9440f1736db13a5db86ad84ff3fbbca11cffe7890b5a17
+2.3,theorem,least weighted description,9,3,paper/reports.tex,33,res:3,86a40aa90db5d5d750c70a5021d53025ef503415fd88303f39f2fac0c136716c
+2.4,theorem,equivalence,9,4,paper/reports.tex,51,res:4,ea094829dc1a9453577f3ce6238db97f08b76ced5dfc38fc1efd198c65432cd5
+2.5,theorem,complete tests,10,4,paper/reports.tex,70,res:5,2a9f4d00a3cb4048905fce225c808a52a9c8b03ab7d093917afb8468fc5db4cf
+2.6,proposition,,11,4,paper/reports.tex,83,res:6,c515940a5c4a8f27e1cac5dd7cfc68d7e62e106d73aeace34f43e20f93a072b8
+2.7,theorem,,11,4,paper/reports.tex,93,res:7,bcdb65cd5eb27b3b4713ab69a7e99422f9d977bbf703d34b68e8bb72004adad8
+2.8,theorem,,12,5,paper/reports.tex,112,res:8,5523af08d76d80c217aea05fd95222618aad499c0a3a5c23ace849c4c347ed7d
+3.1,theorem,Change of demand,13,5,paper/jump.tex,11,mainjump,9539767bba16e351400d78c01b29d7332d16f7a0dcee165adfd21b8f51f5ece1
+3.2,lemma,Restricted set pairs,14,6,paper/jump.tex,63,pairs,5c24c8c4df3d7f7620963c7405e8133092115e351172c4c8d32ba38e875c4a69
+3.3,lemma,,15,6,paper/jump.tex,81,sun,2220363b888b8a86c72a42be0dd3891bf5e5e66bdb75063570155518f556e9f9
+3.4,theorem,Every increase,16,7,paper/jump.tex,127,everyjump,efd2138d351041e7010c13ca615b0b7d5186e4946ad5a76773a9852a4a7f2c18
+3.5,proposition,Several short rows,17,8,paper/jump.tex,154,severalrows,df21a683dcf0e9b983729e07262b849ccab7eeac6a3bdc00406c0d68ca890793
+3.6,theorem,Growing demands,18,8,paper/transition.tex,9,thm:envelope,9c4934e81088d6e6848527ea4e26555b547004fc6a0b27da133ee39a9f7b2f3a
+3.7,corollary,Transition on the square-root scale,19,8,paper/transition.tex,32,cor:window,0dfebe85838459d095e77ddb47fc603f0e29772b10b6c062019fcae78f9fe979
+4.1,theorem,sharp bounds from the clean errors,20,9,paper/conflicts.tex,7,res:15,36d37783d2f1b114a0f5cb4079afcb00e5450e040ffe2c51ae28ddd8868bce26
+4.2,theorem,,21,10,paper/conflicts.tex,29,res:16,ac6921e1329a5b541685ee741e6ad83a817a454a49835194825215cf99e124b4
+5.1,theorem,reverse construction,22,10,paper/conflicts.tex,48,res:17,d93f2fa2ebc8f5206eecac7532bdf6bf4ad0f6b891ced2543fd56196d47d7099
+6.1,theorem,,25,11,paper/grid.tex,54,res:9,e8858fb957085a60bd6e991d4330b4a30b656fbae4c461ea2a945f6a7db2fd6e
+6.2,theorem,Noisy square {\cite{Limits}},26,12,paper/noise.tex,4,noise,8897121227b12bd5c50780ef180ce1520342a160774473a4fea5fc06e2e3c4dd
+6.3,theorem,,26,12,paper/grid.tex,83,res:10,f1392ccfc14f68009c6ad3a088e0e8536d1584d23faea7c2ea00ca805062dfc4
+6.4,proposition,large weight,28,13,paper/grid.tex,137,res:11,31dd4eba8d4f6a94d7d63547d94412e3e8e85c71a5a609dd38ac64c60635fb9c
+7.1,theorem,,28,13,paper/grid.tex,158,res:12,5af5cf65af285d4f7c17bf299d7edc67cf2a86af40f1db245427887833395fbf
+7.2,proposition,The two local menus,29,13,paper/grid.tex,176,prop:216,dcc8113cb765a7365d76e46bd7ac3ce0601408c398d3b58840a18435c6e8bc17
+7.3,theorem,,30,14,paper/grid.tex,207,res:13,4bda4c1c20c571c34724180014cf1cc9f25b12a629378d3409b2b073c78537d8
+7.4,theorem,,30,14,paper/grid.tex,237,res:14,3430c2bcc6dd93f8966573edc1ad3a0d10f730df2c5760bb7a0253ba90268d0a
+8.1,theorem,complete second-tier law,32,15,paper/five.tex,3,res:18,8597a295552bdf491897d3829685b337ff7f707833860c18ecab6d05cbcef3e3
+9.1,corollary,,33,15,paper/five.tex,21,res:19,58cb0e6fc673d940c08d7dd2f2aa0cbb0a315c2b6832a0436eeee32ab4f74001
+9.2,proposition,The joint price for one announced operation,35,16,paper/intervention.tex,1,intervention,75c50630c40ef4c2aa75d96cab5107a69474ae4d88c1509a578a7295e1447f47
+11.1,theorem,Components of accessible transitions,37,17,paper/linear.tex,41,thm:component,78f74da364813597bb8ee4649704ffb80a57a20682b090f48ce0d03f1b4932e7
+11.2,proposition,Point threshold and tensor law,38,18,paper/linear.tex,54,prop:point,432fc93670bab02e9a76ce145df26fa90a17d7c804d64e08e364981a0439f269
+11.3,example,The point threshold and the one-layer exception,39,18,paper/linear.tex,83,ex:geometry,69959149c33fce10d5b27848ac5a3365ed39ecd00ecf65c4557d0274498ca8e9
+12.1,proposition,,39,19,paper/memory.tex,14,decoder,576060f159f7a49e8ea7ec837cada0a495ae304db96d36ce84671eb3f8bae854
+12.2,lemma,Disc or point,40,19,paper/memory.tex,23,disc,72b3ee0e12585ff8b551f2333a3dafc8891a88cdc03aa86801b135c2e6d0d5f1
+12.3,theorem,Four orders on the same eighteen sites,40,19,paper/memory.tex,53,fourorders,18d78f9024bc1dd988f1f9a8f89f073aff5f83c1efec1af543a8e058a96380cb
+12.4,theorem,,41,20,paper/memory.tex,88,sync,ebf157fd387ca35d87238a4452d31833ad756f6443cab4e2f304a4381ab56004
+12.5,theorem,Coupled phases,42,20,paper/memory.tex,105,triangle,c66b62816bcbd1095e05dbd9331b90d558b743146602073089c2944f3770dadd
+13.1,theorem,Integral attainment,44,21,paper/integral.tex,20,res:universal,7c7f5ac78291fceb5730cb05fb89b428da0dd22dcca8ad766d0ea49f67daa009
+14.1,theorem,Uniform capture,45,22,paper/powers.tex,14,powercapture,08897d34d3ebb845a0a7d4ff4e0a246dbe28f2d1fca6e6685d8bf7f428898958
+14.2,corollary,A decision for all exponents,45,22,paper/powers.tex,41,powerinj,df41dcf38e4a2d8bf2f914ce05f57006e3f639d495203331cffa2644a41242e6
+14.3,proposition,,46,22,paper/powers.tex,49,prop:gridcut,2b49982ca44b7649380112cb2dcfe57989d3ba7d3091c64a41cb832895d0ad22
+14.4,theorem,Exact parameter classification {\cite{Three}},46,23,paper/powers.tex,63,param,4ba86b64aa7557a3a0a979f90ea7bc4b6f77f6c111504af8896aa43f1d92fbfa
+14.5,corollary,A common cutoff for decisions and certificates,47,23,paper/powers.tex,99,periodic,01435ae18dd23e422b548525194cf8d35069376195a4cf07c9fa791d5ef59a89
+16.1,theorem,Choice of rows {\cite{W09}},49,24,paper/access.tex,9,realphase,9d2ad272612789dd29fa7f88d0c4bc801750abb679071e59822507b2184a3f2f
+16.2,theorem,Block search {\cite{SOC}},50,25,paper/adaptive.tex,7,blocks,9f9d567d2540a94c56f207203734580b752b72bdc93c491fded77a13c6ff1281
+16.3,theorem,Ferrers alternatives {\cite{SOC}},51,25,paper/adaptive.tex,30,,ce05c410e4c16d8bad72fa0f7019c068a907dd620c9f92d47fb094244326f344
+17.1,theorem,Continuation and order,52,26,paper/evolution.tex,26,thm:closure17,7a7172a8fb549c79a3c7d2400c061e93860682aaf57fad390144e4aa1ee6c5ac
+18.1,theorem,Exact recovery of a prescribed current,54,27,paper/evolution.tex,70,thm:current,a47d727868fe198b71e04499fb87a66684da67c38296b9c1e207ce73da237dab
+18.2,proposition,Current and history,55,27,paper/evolution.tex,90,prop:cancel,6bb61f60a296b75579df556da6a78967d91e0e8cd05e429495aeb643c4ef23e6
+19.1,theorem,Orbit and observable records,56,28,paper/evolution.tex,127,th:orbit,d131341ab6df216b25e52b612968e07118e10b6c953007d4ecf779c31338951e
+19.2,example,Information beyond expectations,57,29,paper/evolution.tex,158,,9360249a759424b65986d26aa7202013330eeb20269e10e4a46fc7a63b553c0e
+19.3,theorem,Two readouts,57,29,paper/evolution.tex,172,thm:tworeads,d3ef61bd0e306addb0867584624d09b08e0c51eebfc55202ccaebeaeb686bebe
+21.1,theorem,A volume-preserving obstruction,60,30,paper/wave.tex,18,thm:wave,7e4893aca609649772d9700b04a741bd95ebb045cb6d5053ad37c16c395c53c2
+21.2,lemma,,61,31,paper/wave.tex,31,lem:spatialcontinuity,cd26b4ad02f6276be90f57171045f4551414836b7f2232a8d1ea3c98de9f1c22
+22.1,theorem,Finite implementation,64,33,paper/finite.tex,4,finiteimpl,50ac640d42d9bde82196289670bd146eaec5d8129ca229937adb4aa7c84fd809
+22.2,theorem,Minimum variance,65,33,paper/finite.tex,30,variance,e66bd0c1a90f20d1682f5d99a483010dd6b1c88565e2dcb241741ef884e2d363
+22.3,corollary,Variance certificates,66,34,paper/finite.tex,70,varcert,150693a1078a77ddafa014af5896cffe35845d69b7d93e27c5be1921a57b71d5
+22.4,theorem,A countable obstruction,66,34,paper/finite.tex,87,countable,c14fdf80ee93befe1fea2c385cc4121a527595c97623c34f6b302abe5fac11da
+23.1,theorem,Realization by local field tests,68,35,paper/closing.tex,4,bundles,2f52986b18bcdedd73c04a744e507505b052ce12a6769e68968bd90b5af16649
+23.2,corollary,Change of demand for a variance threshold,68,35,paper/closing.tex,23,,6caf5452ddd142510a35d61162509e1ca5229a0b50843f16ec70071b1a815745
+24.1,theorem,Quadratic influence {\cite{W02}},70,36,paper/influence.tex,4,quadthm,aa2b5053d0985d5997c6a3445e6582c1456d9b6b376553ffa601521cf98f5fa9
+24.2,theorem,"Original-coordinate simulation {\cite{W01,W04}}",72,36,paper/influence.tex,58,sim,4a8c05a80694cd31210cbb3560dcdf28498bc36eb0217c904c3e836ea80e93a9
+25.1,proposition,Generation of partitions,74,38,paper/instructions.tex,14,partition,cef3247180d2842a82d688884b4c2eed6a9152aaffc52402fb07a8d8cbcf9ae1
+25.2,proposition,Single-slot error,75,38,paper/instructions.tex,31,trit,f4987669b8879e3650b505c88c711468053b1da465dd1c956e528c57ad3d29f1
+25.3,proposition,Batch price {\cite{Authority}},76,39,paper/authority.tex,8,,5eec5634497e1964366714bf229ecde4c4a8b46ca9c7febc72b4b2a75565cd0c
+26.1,theorem,Consecutive shuffles {\cite{W15}},76,39,paper/shuffle.tex,5,shuf,7c437268ad7fdb9c351d7b534599f08fc70639ba6a6963cd024aaa5bbde28ba7
+27.1,theorem,Curvature and contact {\cite{SOC}},78,40,paper/analytic.tex,19,contact,7e84b2a21ee6ae09982abde161f45a7b263e1d4a549b04e439fefeab09a1a014
+27.2,theorem,Window recovery {\cite{SOC}},79,40,paper/analytic.tex,56,window,9030b55c90b06c415651cc7a7ce75d2e09bbe1e1b11861e90aecebf898b0a5a8
+27.3,corollary,A monotone hierarchy,79,41,paper/analytic.tex,76,,d080760afd6d3048c83d7dccbbeea5022610c214ef51df03bee6ea098284b8ff
+28.1,theorem,Clock order and the metric of events,81,41,paper/clocks.tex,29,thm:main,59b3c9b31cf93424a2456858c8e07417b86d370585d0378c15651bcc78df6b5d
+29.1,theorem,Optimal pair counts,83,43,paper/clocks.tex,96,thm:finite,42270f19af7d59518021bcbc8d598854f0bae7d315981ce8316e15c9a5cc7bd8
+29.2,theorem,Fixed lists with losses,85,44,paper/clocks.tex,167,thm:loss,aa3674c695e7b5f7b740bf9134c4f540b658b2a8cd6cae83274452ebc1b8dd38
+29.3,proposition,Calibrated error bound,86,44,paper/clocks.tex,195,p:gain,a55d4e8a309a9126f484f6f11dbf8ba08eb3a55212cdbc77f64263148ffe5cb5
+30.1,proposition,Order of the unknown operator,87,45,paper/clocks.tex,252,prop:degree,9406eb2aab161f45564cab6b2eae03797e419e8bb95b3f342fea37c6babf56d1
+30.2,theorem,Separation by matter,88,46,paper/clocks.tex,289,thm:split,b9441de264ac88600af50e0ab21c6f30b83dc52f8213b2680d3618e00fc82ab4
+31.1,proposition,Inverse construction,89,46,paper/clocks.tex,325,prop:parent,066041cf6008ada363185518eb7e2539a7cb823db4404fc3f9bc94f5e1139de3
+32.1,theorem,Metric rigidity,90,47,paper/clocks.tex,366,thm:rigid,0dd98081706fb2c60c96d1706f8d6c6f8581cbe8436997b658987a66e1edb455
+33.1,lemma,,92,48,paper/clocks.tex,435,lem:regular,4a0eac41ee14fb2301fdac093ae93982f448ca08187013e764603d0fe21d1d7e
+34.1,proposition,,94,49,paper/clocks.tex,487,,69f73ed97c47c75b8a9640ef8becc8dcf01443cbe73c6b8a4dda55dc363ecb11
+35.1,theorem,Clock stress,94,50,paper/clocks.tex,517,thm:fluid,ff4bbca68af49afe77890bbb52621fe54b3ceb8f4b427e27584e4606a700a5b9
+35.2,theorem,Local constitutive curves,96,51,paper/clocks.tex,573,thm:curve,db3513512c301afbc5538bcf8b616c4376061cb9b498228f369d435e5b4d318f
+35.3,example,A smooth clock where the density turns,96,51,paper/clocks.tex,608,,6206c70c1c63245252294e1ea3265d7bc9b98dafc233ba2956be2abd250d9808
+36.1,theorem,Global material inverse,97,51,paper/clocks.tex,636,thm:cone,0a096843e19c001af0a0163357b02c26aaea379fb13460b0bd28175c71a96868
+36.2,proposition,Boost regularity,98,52,paper/clocks.tex,661,prop:boost,13b1d068ab7bb8fb928f0b2189ca2cf497117a99fe03c0122ebc49c4009c76c4
+36.3,theorem,Short-time graph realization,99,52,paper/clocks.tex,693,thm:tube,f65877a3d38cd4704fa8421442238a4cb5ec4621ab72fc9ccfc9a6403e579f0c
+37.1,theorem,Constraint and symplectic obstruction,100,53,paper/clocks.tex,719,thm:ideal,37570d6c61d8208b620b7b8cfbb7be2eba837c18563f04c2834b63e100e8049e
+38.1,proposition,Directional corner area,102,54,paper/clocks.tex,771,prop:corner,3f6175d0ce4e40a054dcf7c53e7d9563c69849a10bc6a85664c42e1e7b49b077
+38.2,theorem,Twenty coefficients in three frames,102,55,paper/clocks.tex,803,thm:twenty,a681a76dfd222bf28fc5ff4c1383ab2cfe41f9ad3eb55637284d06495dcb9263
+39.1,theorem,A minimal symplectic family of histories,104,55,paper/quant.tex,23,thm:sector,f5507c95d72c860ac1a358a01548b1a008aebef58af0584603b9feb2ef888e72
+39.2,theorem,Exact profile span,105,56,paper/quant.tex,57,thm:finiteward,2a3874a22bb94695984a5e1bd428aa4939018c75107f7e13c65cb82b61e4da94
+39.3,corollary,Eight dimensions for the affine experiment,106,56,paper/quant.tex,79,cor:eight,44ba92b153602395ad66c47a68df31c006f7da6f215df9b1932a4c9546142fe9
+39.4,proposition,Relative extension,107,57,paper/quant.tex,96,prop:nest,c017ecab1932b425d32f4b9d27118304412ce039a048517cc86e5344e3d31620
+39.5,theorem,First nonzero order,108,57,paper/quant.tex,130,thm:anomaly,b9af331faa1cfa02a3872dd060ad483c500f22c88d800e2814e4d2f4dafaada0
+39.6,theorem,Local correction in a fixed bracket,109,58,paper/quant.tex,150,thm:correct,5df6e2da39f035fb9b441cc690862728612d6f9f31519b3c8fc1bc6ae3958bd6
+40.1,theorem,Smooth descent of the PBW product,111,59,paper/quant.tex,207,thm:smoothpbw,97516e807b3fc36f92353c425e7ecd8337c799dc47dededff4356b4bf8caad0a
+40.2,example,A zero product on an open set,111,60,paper/quant.tex,225,ex:flat,8a59e3ee2a0005d218943cfc9a484649ab93071fa054ad8c190d3fd6ed9da2bb
+40.3,proposition,Analytic germs,112,60,paper/quant.tex,236,prop:anfree,fa631b8e5e843076263fbaaa75b01d1e3b0e73c8d55302f77f260792c2ef3943
+40.4,lemma,Relations at a single record,112,60,paper/quant.tex,250,lem:diagonal,711bbe46f733bffd5430a42db84fa6e16d9c47c8f805244d1a069f10cdcf08d1
+40.5,corollary,Simultaneous continuum clocks,114,61,paper/quant.tex,317,cor:pbwclocks,0834bbb235a289f8bae5360849edf7bc39dc04212cf880f86235363424a2dfaf
+41.1,theorem,Local families of formal states,115,62,paper/quant.tex,348,thm:formalstates,d69733990856fa470a6bcd0fc277cdefd3c755c9fd25c22a0d2165bc3f4b1ebe
+41.2,theorem,A faithful state with positive clock energy,116,62,paper/quant.tex,373,thm:oneformal,507cb9b6ded6e806285b8c09f9da444b86e1475c73296e2a3f49ec5dadfe6ba3
+41.3,theorem,Prescribed classical probability,117,63,paper/quant.tex,411,thm:prescribed,28d681127f14b36f1161d4fa06c5a1bbeb07dfadb7764bd8fa24d9d34cdcda0d
+41.4,proposition,Centred formal state,119,64,paper/quant.tex,455,prop:centred,cea18f61743bcb1d49b78daa3a44a91f7584781351917b9fb23ad7715c2ea3c2
+42.1,theorem,Faithful numerical clock record,120,65,paper/quant.tex,487,thm:particle,d6de64cf9c6e62bcc9049f5f37a6cdc9380d5ce57dea248fcbc6e97ffc55de9e
+B.1,proposition,,124,67,paper/five_proof.tex,31,res:18.1,a7ae5bb0d9022fada2474b3fa718d1ec453684d08a8db2e9b722d23745467e83
+B.2,lemma,,124,67,paper/five_proof.tex,54,res:18.2,e6eb7a8c276c6b859a9326c47b0beb78053d10590bd784b78dfb9f59185ed672
+B.3,lemma,bridge,126,68,paper/five_proof.tex,106,res:18.3,a5d1de25ded2d4e8973a1ef4f20854f229498f576ead2ca71de39fd3f8dd0399
+B.4,lemma,,127,69,paper/five_proof.tex,140,res:18.4,614efe7aa2f1416082ba85f19e2e7cc2fa4f03c5398971f6c08e00356dc05ffc

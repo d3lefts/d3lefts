@@ -1,0 +1,159 @@
+\section{One wave generator with spatial momentum}\label{sec:wave}
+A scalar field has two natural motions at an instant. A spatial change of coordinates transports its data. The wave equation exchanges the field and its momentum. We ask whether both motions can be commutators with observables in one positive representation. A local change of shape at fixed volume already decides the issue in two or more dimensions.
+
+Fix a coordinate ball $O\subset\R^d$. In a unital complex $*$-algebra let $X(f),P(g)$ be Hermitian, real linear on real $\co(O)$, with like fields commuting and
+\[
+ [X(f),P(g)]=i\hbar\int_O fg\,\dd x\ \mathbf 1,\qquad \hbar\in\R\setminus\{0\}.
+\]
+Write $\ad_T B=[T,B]/(i\hbar)$. For a vector field $\eta$ and a wave operator $A$ consider the following actions by Hermitian elements.
+\begin{equation}\label{actions}
+\begin{array}{c|cc}
+ & X(f)&P(g)\\\hline
+\ad_{J(\eta)} & X(\operatorname{div}(\eta f)) & P(\eta\cdot\nabla g)\\
+\ad_{\HHs} & -P(f) & X(Ag)
+\end{array}
+\end{equation}
+The first row distinguishes the scalar field from its momentum density. The basic second row has $A=-\Delta$. For this choice a classical generator is $\tfrac12\int\chi(\pi^2+|\nabla\phi|^2)$, with $\chi$ equal to one on $O$ and supported in a larger chart. Only its action on the two linear fields will enter.
+
+\begin{theorem}[A volume-preserving obstruction]\label{thm:wave}
+Let $d\ge2$ and $Ag=-\partial_i(a^{ij}(x)\partial_jg)+V(x)g$
+with smooth real coefficients and symmetric positive definite $a$. Assume the wave row of \eqref{actions} for one $\HHs$ and the spatial row for compactly supported divergence-free vector fields. There is no normalized positive functional finite on all words. In fact the spatial row is needed only for one localized trace-free linear deformation and a countable family of localized translations specified below.
+\end{theorem}
+
+A unit vector in a nonzero common invariant Hilbert domain would give just such a state. We assume no vacuum, energy bound, irreducibility, continuity of the field maps or commutator law among the spatial generators. The result concerns the displayed scalar wave action. No identification of $\HHs$ with a nonlinear material clock is required.
+
+Baumann \cite{Baumann} obtains free field equations for relativistic irreducible canonical theories in more than three spatial dimensions under his hypotheses. Torre and Varadarajan \cite{TVhigher} studied unitary implementation of evolution between hypersurfaces in the standard free-field Fock representation. Here the requirements are infinitesimal commutator identities on a common algebra and the state may be chosen freely. It asks for the simultaneous inner actions in \eqref{actions} on the same domain. A free wave generator by itself is consistent in every dimension.
+
+\pp{The spatial fields used} Place the origin in $O$. On a smaller ball use $E=x_1\partial_1-x_2\partial_2 .$
+This is a volume-preserving stretch in two perpendicular directions. It has a compactly supported divergence-free extension by using the first two components $(\partial_2 b,-\partial_1 b)$ for $b=\chi_0 x_1x_2$ with a suitable cutoff $\chi_0$. For each pair of rational balls $B'\Subset B$ in the smaller ball and each coordinate $i$, choose one field supported in $B$ equal to $\partial_i$ near $\overline{B'}$. With $j\ne i$, the components $(\partial_j b,-\partial_i b)$ in the $(i,j)$ plane, for $b=x_j$ near $\overline{B'}$ cut off inside $B$, do this. The proof uses no other spatial actions. The choices of balls and fields can all be made before a state is specified.
+
+\subsection{Local continuity from spatial motion}
+\begin{lemma}\label{lem:spatialcontinuity}
+Suppose a normalized positive state is finite on the words in the canonical fields and just the indicated translations. In every open subball of the translation region there is a closed box $K$ with interior on which both state seminorms $\no{X(f)},\no{P(f)}$ are continuous for the smooth test topology. No wave action is needed.
+\end{lemma}
+\begin{proof}
+Let $\no{B}^2=\omega(B^*B)$. Fix $L=X$ or $P$, a coordinate $i$, and put $Y(v)=L(\p_i v)$, $c(u,v)=\omega(Y(u)Y(v))$, $\nu(v)=\no{Y(v)}$. Positivity gives a real symmetric positive semidefinite form $c$ and $|c(u,v)|\le\nu(u)\nu(v)$. On the Fréchet space $E_K$ of smooth tests supported in a closed interior ball or box $K$, write $p_j$ for the sup norm of derivatives through order $j$, including the function.
+
+\pp{Fixed first argument} For each $u$, every open subball contains a closed ball $K$ with interior on which $c(u,\cdot)$ is continuous on $E_K$. Otherwise choose disjoint open balls with closures inside one compact subball, with smaller closed balls $K_j$ inside them. Take rational balls from the list and the indicated $\eta_j$ supported in the $j$th open ball, equal to $\partial_i$ near $K_j$. Put $J_j=J(\eta_j)$. Discontinuity lets us take $v_j\in E_{K_j}$ with
+\[
+ p_j(v_j)\le 2^{-j},\qquad
+ |\hbar|\,|c(u,v_j)|>j\big(1+\no{J_jY(u)}+\no{J_j}\big).
+\]
+Indeed any bound on such a neighbourhood would give continuity by linearity. Now $v=\sum_{j\ge1}v_j$ is a single smooth compact test. For either field the spatial row gives $\ad_{J_j}L(v)=Y(v_j)$ exactly, since $\eta_j$ is constant on the active support and zero on the others. Cauchy--Schwarz gives
+\begin{align*}
+ |\hbar|\,|c(u,v_j)|
+ &=|\omega(Y(u)[J_j,L(v)])|\\
+ &\le\no{J_j Y(u)}\no{L(v)}
+     +\no{L(v)Y(u)}\no{J_j}.
+\end{align*}
+The two factors involving $v$ are fixed and finite, a contradiction for large $j$. The sum is taken in the test space alone.
+
+\pp{Diagonal bound} Every open subball contains some $K$ on which $\nu$ is continuous. Otherwise $\nu$ is unbounded near zero in every such test space. At stage $i$ work inside the previous ball, reserving an unused open subball. In a disjoint smaller ball take $v_i$ with
+\[
+ p_i(v_i)\le 2^{-i},\qquad
+ \nu(v_i)>i+2+\sum_{j<i}\nu(v_j).
+\]
+Include the finitely many smallness constraints from prior stages. In the unused open subball apply the fixed-argument result to $u=v_i$. Obtain a closed ball $K_i$ with $|c(v_i,w)|\le c_i p_{m_i}(w)$ on $E_{K_i}$. Continue inside $K_i$ requiring $c_i p_{m_i}(v_j)\le2^{-j}$ for all later $j>i$.
+For $v=\sum_{j\ge1}v_j$ the tail $w_i=\sum_{j>i}v_j$ lies in $E_{K_i}$, so $|c(v_i,w_i)|\le1$. Splitting $v$ into its finite prefix, $v_i$ and this tail gives
+\[
+ \nu(v)\ge\frac{c(v_i,v)}{\nu(v_i)}
+ \ge\nu(v_i)-\sum_{j<i}\nu(v_j)-1/\nu(v_i)>i .
+\]
+This contradicts finiteness.
+
+Repeat inside successive balls for both fields and all $d$ directions. All the resulting estimates hold on one closed box $K=\prod_{i=1}^d I_i$ inside the final ball. To pass to undifferentiated tests, choose a real bump $\rho_i$ of integral one in the interior of $I_i$ and set
+\[
+ M_i f=\rho_i(x_i)\int_{\R} f(x_1,\ldots,t,\ldots,x_d)\,\dd t .
+\]
+The difference $(1-M_i)f$ has a primitive in coordinate $i$ obtained by integrating from $-\infty$. It is supported in $K$ since the integral of the difference vanishes. This primitive depends continuously on $f$ in every smooth seminorm by differentiation under the integral on a bounded interval. Telescoping $f-M_1\cdots M_df$ therefore gives
+\[
+ f=\Big(\int f\Big)\prod_i\rho_i+\sum_i\partial_i T_i f ,
+\]
+where the $T_i$ are continuous on $E_K$. The first term needs just one finite field norm for each field. This proves the lemma.
+\end{proof}
+
+\subsection{One spatial deformation produces arbitrary differential orders}
+\begin{proof}[Proof of Theorem~\ref{thm:wave}]
+Let $D$ be the spatial operator for the localized stretch and write $\{S,T\}_*=[S,T]/(i\hbar)$. On the inner ball set
+\[
+ R_1=-\tfrac12\{D,\HHs\}_*,\qquad L=-\tfrac12[E,A].
+\]
+Here $L$ acts on tests. Since both spatial entries are $E$ there, Jacobi gives
+\[
+ \ad_{R_1} X(f)=0,\qquad \ad_{R_1}P(g)=X(Lg).
+\]
+The kinetic entry cancels because the spatial deformation preserves volume. For $A=-\Delta$ the surviving operator is $L=-\partial_1^2+\partial_2^2$. For variable coefficients put $s_1=1,s_2=-1,s_j=0$ otherwise. The coefficient of $-\partial_i\partial_j$ in the symmetric principal matrix of $L$ is
+\[
+ \tfrac12\big((s_i+s_j)a^{ij}-E(a^{ij})\big)
+ \quad\text{for each fixed }i,j .
+\]
+Indeed $[E,\partial_i]=-s_i\partial_i$. The coefficient $\ell(x)$ for $-\partial_1^2$ equals $a^{11}(0)>0$ at the origin. Shrink to an open ball where $\ell>0$. Ellipticity of $L$ in all directions is unnecessary.
+
+Set $Z=\{R_1,\HHs\}_*$ and $R_{r+1}=-\tfrac12\{Z,R_r\}_*$. The elements are Hermitian. The actions of $Z$ on $X(f),P(g)$ are $-X(Lf),P(Lg)$. Thus
+\begin{equation}\label{eq:shearpowers}
+ \ad_{R_r}X(f)=0,\qquad \ad_{R_r}P(g)=X(L^r g),\qquad r\ge1.
+\end{equation}
+For the induction step the two terms in $[\ad_Z,\ad_{R_r}]P(g)$ are $-X(L^{r+1}g)$ and $-X(L^r Lg)$ after subtraction. The calculation does not commute $L$ past $A$.
+
+\pp{One order for all powers} Suppose a state exists. Use Lemma~\ref{lem:spatialcontinuity} inside the region $\ell>0$ and in particular write $\no{P(g)}\le C_0 p_b(g)$ on $E_K$. With $B(f,g)=(X(f)P(g)+P(g)X(f))/2$, the continuous bilinear forms
+\[
+ F_r(f,g)=\frac{\omega(X(f)X(L^r g))}{1+\no{R_r}}\quad(r\ge1)
+\]
+are pointwise bounded by $2\no{B(f,g)}/|\hbar|$ by \eqref{eq:shearpowers} and Cauchy--Schwarz. Continuity for fixed $r$ follows from the field estimates and continuity of $L^r$ on tests. The closed sets on which all $|F_r|\le n$ cover $E_K^2$. By Baire, one contains an open rectangle. Taking the alternating sum of four corner values at $(f_0,g_0),(f_0+u,g_0),(f_0,g_0+v),(f_0+u,g_0+v)$ gives $|F_r(u,v)|\le4n$ on a product neighbourhood of zero. Rescaling gives a single $m$ for all $r$, $|\omega(X(f)X(L^r g))|\le C_r p_m(f)p_m(g).$
+The constants $C_r$ may grow arbitrarily fast.
+
+\pp{Wave packets} Fix $r=m+b+1$. Take $g_k=\psi\cos(kx_1)$ with real $0\ne\psi\in\co(\operatorname{int}K)$. We have $p_m(g_k)=O(k^m)$ and $p_m(L^r g_k)=O_r(k^{2r+m})$. Substituting $f=L^r g_k$ yields $\no{X(L^r g_k)}=O_r(k^{r+m})$. Consequently the canonical commutator gives
+\[
+ |\hbar|\left|\int (L^r g_k)g_k\,\dd x\right|
+ \le2\no{X(L^r g_k)}\no{P(g_k)}
+ \le C'_r k^{r+m+b}.
+\]
+The integral on the left is
+\[
+ \tfrac12 k^{2r}\int\ell(x)^r\psi(x)^2\,\dd x+O_r(k^{2r-1}).
+\]
+Only $2r$ derivatives acting on the oscillation in direction one contribute to that order. Integrating the double-frequency term by parts gives the displayed remainder. The leading coefficient is positive and $2r>r+m+b$, a contradiction.
+\end{proof}
+
+\pp{A variable kinetic coefficient} With the full spatial row the result also covers $\ad_{\HHs}X(f)=-P(\alpha f)$ for smooth $\alpha>0$ and the same elliptic second row. Choose local coordinates $y=F(x)$ with $\det DF=1/\alpha(x)$ by integrating $1/\alpha$ in the first coordinate and keeping the others. In the new chart the scalar smearing $f(y)$ pulls back to $(f\circ F)\det DF$, and the momentum smearing $g(y)$ to $g\circ F$. Thus the kinetic factor becomes one. The new spatial second-order operator pulls back as $(\det DF)^{-1}A(g\circ F)$, with positive principal matrix. It is symmetric by change of variables, so has the required divergence form. This argument uses the translated spatial fields in the new chart.
+
+\pp{If all wave lapses are available} Assume instead the canonical fields and instantaneous generators with
+\[
+ \ad_{H_{\rm s}(a)} X(f)=-P(af),\qquad
+ \ad_{H_{\rm s}(a)} P(g)=X(A_a g),\qquad A_a=-\operatorname{div}(a\nabla).
+\]
+On a ball where $\chi=1$, the bracket $\{H_{\rm s}(\chi),H_{\rm s}(b)\}_*$ gives the spatial row for $\eta=\nabla b$, since $A_b f-A(bf)=\operatorname{div}(f\nabla b)$ and $bAg-A_bg=\nabla b\cdot\nabla g$. Cutoffs of $(x_1^2-x_2^2)/2$ and of $x_i$ give the stretch and translations wherever tested. The transition collars need not preserve volume. In the disjoint-ball proof a collar meets none of the active supports. Thus the lapse family alone with the CCR also gives the contradiction in $d\ge2$.
+
+\subsection{A one-dimensional realization}
+\pp{Both rows on the circle} This is the massless scalar on the cylinder, a known exceptional case of functional evolution \cite{TVcircle}. We spell out the common domain for the infinitesimal question. Take period $2\pi$, $e_n(x)=e^{inx}/\sqrt{2\pi}$, $[q_0,p_0]=i\hbar$ and independent oscillators $a_n$ for all signed nonzero integers. Use
+\begin{align*}
+ \phi &=q_0 e_0+\sum_{n\ne0}\sqrt{\hbar/(2|n|)}
+        (a_n e_n+a_n^\dagger e_{-n}),\\
+ \pi &=p_0 e_0-i\sum_{n\ne0}\sqrt{\hbar|n|/2}
+        (a_n e_n-a_n^\dagger e_{-n}).
+\end{align*}
+The linear smearings are $X(f),P(g)$. Their CCR include the constant Fourier mode. Use $\hbar>0$, with conjugation for the other sign. Take the algebraic direct sum of the particle sectors, with symmetric Schwartz coefficients in the nonzero mode indices and the real zero-mode coordinate jointly. On this dense domain set
+\[
+ J(\eta)=\tfrac12\int\eta:\!(\pi\phi'+\phi'\pi)\!:\,\dd x,\qquad
+ H_{\rm s}(b)=\tfrac12\int b:\!(\pi^2+(\phi')^2)\!:\,\dd x .
+\]
+Normal ordering moves nonzero-mode creators to the left. The zero-mode momentum is an ordinary Schr\"odinger operator. This avoids any assumption of a normalizable zero-energy vector.
+
+For $nm\ne0$ put $\sigma_n=\operatorname{sgn}n$. The symmetrized coefficients of $a_n^\dagger a_m^\dagger$ in the ordered double sums are respectively
+\begin{align*}
+ &\frac{\hbar}{4}\sqrt{|nm|}\,(\sigma_n+\sigma_m)
+    \int\eta e_{-n}e_{-m}\,\dd x,\\
+ &-\frac{\hbar}{4}\sqrt{|nm|}\,(1+\sigma_n\sigma_m)
+    \int b e_{-n}e_{-m}\,\dd x .
+\end{align*}
+Opposite signs give zero. Otherwise $|n+m|=|n|+|m|$, so the pair coefficients decay faster than every power of $|n|+|m|$. The annihilation kernels have the same property. The mixed kernels are bounded for every $N$ by
+$C_N(1+|n|+|m|)(1+|n-m|)^{-N}$. They act continuously on rapidly decreasing sequences by $1+|n|\le(1+|m|)(1+|n-m|)$. The remaining terms are multiples of $p_0^2$ or products of $p_0$ with rapidly decreasing linear smearings. Each operator preserves the stated domain and is symmetric there.
+
+Commute finite Fourier cutoffs with a linear smearing and remove the cutoffs on the domain. The estimates above control every Schwartz seminorm, including after one more linear smearing. The contractions give $[\pi(x),X(f)]=-i\hbar f(x)$ and $[\phi'(x),P(g)]=i\hbar g'(x)$. Integrating by parts yields
+\begin{align*}
+ \ad_{J(\eta)} X(f)&=X((\eta f)'),&
+ \ad_{J(\eta)}P(g)&=P(\eta g'),\\
+ \ad_{H_{\rm s}(b)}X(f)&=-P(bf),&
+ \ad_{H_{\rm s}(b)}P(g)&=-X((bg')').
+\end{align*}
+Taking $b=1$ proves the joint entry in dimension one. Possible central terms in commutators of two composite operators are immaterial to these four actions.

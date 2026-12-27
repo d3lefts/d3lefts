@@ -1,0 +1,122 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,left=17mm,right=17mm,top=17mm,bottom=17mm,headheight=21pt,headsep=4mm,footskip=9mm]{geometry}
+\usepackage{multicol}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs,tabularx,graphicx,xcolor,titlesec,fancyhdr,needspace,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[shortlabels]{enumitem}
+\renewcommand{\rmdefault}{ptm}
+\usepackage{xurl,hyperref}
+
+% Colours
+\definecolor{ink}{HTML}{152C43}\definecolor{teal}{HTML}{086761}\definecolor{slate}{HTML}{475D71}
+\definecolor{light}{HTML}{EDF5F4}\definecolor{ochre}{HTML}{AD4A21}\definecolor{mist}{HTML}{EAF4F2}
+\definecolor{line}{HTML}{C5D7DA}\definecolor{copper}{HTML}{9D441D}
+\definecolor{gold}{HTML}{EAB567}\definecolor{aqua}{HTML}{77DDC7}
+
+% Document data and reproducible PDF output
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfdisplaydoctitle=true,
+ bookmarksnumbered,bookmarksopen,bookmarksopenlevel=0,
+ pdftitle={The Cost of Determination},pdfauthor={Devin J. Wright},
+ pdfsubject={Recovery, optimal experiments and the limits of finite evidence}}
+\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15
+\urlstyle{same}
+
+% Statements and stable cross-references.
+\newtheoremstyle{plaincr}{4pt plus 1pt minus 1pt}{2pt plus 1pt minus 1pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont\bfseries\color{teal}#3}}
+\theoremstyle{plaincr}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\res}[3]{\par\Needspace{4\baselineskip}\refstepcounter{theorem}\label{res:#2}\textbf{\color{ink}#1~\thetheorem#3.}\enspace}
+\newcommand{\uhead}[2]{\subsection{#2}\label{unit:#1}}
+\newcommand{\loc}[1]{\S\ref{unit:#1}}
+\newcommand{\pf}{\textit{Proof.}\enspace}
+\newcommand{\qedx}{\hfill$\square$}
+\newcommand{\st}[1]{\textsf{\bfseries\color{copper}#1}\enspace}
+\newcommand{\reg}[1]{\cite{W#1}}
+
+% Number systems, spaces and operators
+\newcommand{\R}{\mathbb R}\newcommand{\RR}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\FF}{\mathbb F}
+\newcommand{\avg}{\mathbb E}\newcommand{\one}{\mathbf 1}\newcommand{\co}{C^\infty_c}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}\newcommand{\supp}{\operatorname{supp}}\newcommand{\im}{\operatorname{im}}
+\newcommand{\Sym}{\operatorname{Sym}}\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\sgn}{\operatorname{sgn}}\newcommand{\dist}{\operatorname{dist}}\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}\newcommand{\no}[1]{\lVert #1\rVert_\omega}
+\newcommand{\llbracket}{\mathopen{[\mkern-3.2mu[}}\newcommand{\rrbracket}{\mathclose{]\mkern-3.2mu]}}
+\newcommand{\dd}{\mathrm d}\newcommand{\p}{\partial}\newcommand{\ad}{\delta}
+\newcommand{\Lie}{\mathcal L}\newcommand{\lie}{\mathfrak g}
+\newcommand{\Ham}{\mathcal H}\newcommand{\Mom}{\mathcal J}\newcommand{\ee}{\mathcal E}\newcommand{\cE}{\mathcal{E}}
+\newcommand{\HHs}{H_{\rm s}}
+
+% Page rhythm for a single-column mathematical article
+\linespread{.96}\setlength{\parskip}{.85pt plus .45pt minus .4pt}
+\setlength{\parindent}{1.05em}
+\setlength{\emergencystretch}{1.25em}
+\setlength{\tabcolsep}{4.8pt}\renewcommand{\arraystretch}{1.10}
+\raggedbottom\clubpenalty=5000\widowpenalty=6500\displaywidowpenalty=5500
+\setlist{leftmargin=*,topsep=2.2pt,itemsep=.8pt,partopsep=0pt,parsep=0pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\titleformat{\section}{\color{ink}\large\bfseries}{\color{teal}\thesection}{.6em}{}
+\titleformat{\subsection}[runin]{\normalsize\color{teal}\bfseries}{\thesubsection}{.55em}{}[\enspace\textcolor{line}{\rule[.4ex]{.9em}{.65pt}}]
+\titlespacing*{\section}{0pt}{8.5pt plus 1pt minus 1.6pt}{3.5pt}
+\titlespacing*{\subsection}{0pt}{5pt plus 1pt minus .5pt}{.6em}
+\setcounter{tocdepth}{1}
+\makeatletter
+\g@addto@macro\normalsize{%
+\abovedisplayskip 3.5pt plus 1.4pt minus 1.5pt
+\belowdisplayskip 3.5pt plus 1.4pt minus 1.5pt
+\abovedisplayshortskip 1.4pt plus 1pt minus 1pt
+\belowdisplayshortskip 3.1pt plus 1.2pt minus 1pt
+\setlength{\topsep}{3pt plus 1pt minus 1pt}}
+\AtBeginDocument{\normalsize}
+\makeatother
+\setlength{\jot}{1.8pt}
+\newcommand{\pp}[1]{\par\addvspace{2.8pt}\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\sub}[1]{\par\addvspace{3pt}\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\refnote}[1]{\par\noindent{\small\color{slate}#1\par}}
+\newcommand{\note}[1]{\par\noindent{\color{slate}#1\par}}
+
+\newcommand{\smallcap}[1]{{\color{teal}\sffamily\bfseries\footnotesize\textls[95]{#1}}}
+\newcommand{\caps}[1]{{\sffamily\bfseries\fontsize{8.7}{10}\selectfont\textls[105]{#1}}}
+\newcommand{\mini}[1]{{\sffamily\small\color{slate}#1}}
+\newcommand{\bd}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\gridmark}[2]{\begin{tikzpicture}[x=#1,y=#1,baseline=-0.5ex]
+\foreach \x in {0,...,2} \foreach \y in {0,...,2}{\draw[draw=line,thin,rounded corners=.55pt] (\x,\y) rectangle ++(.84,.84);}
+\foreach \x/\y in {#2} {\fill[teal,rounded corners=.55pt] (\x,\y) rectangle ++(.84,.84);}
+\end{tikzpicture}}
+\newcommand{\fourgrid}{\gridmark{.45cm}{0/2,1/2,0/0,1/0}}
+\newcommand{\sixgrid}{\gridmark{.45cm}{0/2,1/2,0/1,2/1,1/0,2/0}}
+
+% Part titles and running heads
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\color{ink}\caps{NIGHTFALL}\enspace\textcolor{line}{/}\enspace\small\itshape The Cost of Determination}
+\fancyhead[R]{\color{teal}\caps{\rightmark}}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Devin J. Wright}
+\fancyfoot[R]{\sffamily\bfseries\small\color{ink}\thepage}
+\renewcommand{\sectionmark}[1]{}\renewcommand{\subsectionmark}[1]{}
+\renewcommand{\headrule}{\hbox to \headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\renewcommand{\footrulewidth}{.3pt}
+\newcommand{\opening}[4]{\par\Needspace{10\baselineskip}\addvspace{10pt}
+\phantomsection\addcontentsline{toc}{part}{#1\texorpdfstring{\enspace}{ }#3}
+\markboth{#2}{#2}
+\noindent{\sffamily\color{ochre}\bfseries\small #4}\enspace
+{\Large\color{ink}\bfseries #3\par}\nobreak\vspace{2.5pt}{\color{teal}\hrule height .75pt}\nobreak\smallskip}
+\newcommand{\groupstart}[3]{\opening{#1}{#2}{#3}{#1}}
+\newcommand{\study}[3]{\opening{Study #1}{#2}{#3}{STUDY #1}}
+\newcommand{\technical}{\appendix\opening{A--G}{PROOFS AND CERTIFICATES}{Proofs and certificates}{APPENDICES}}
+\newcommand{\applabel}[1]{Appendix~\ref{#1}}
+\makeatletter
+\renewcommand*\l@part[2]{\par\addvspace{5.1pt}\begingroup\bfseries\color{ink}\noindent #1\par\endgroup\nobreak\vspace{1.2pt}}
+\renewcommand*\l@section[2]{\vspace{.65pt}\@dottedtocline{1}{0pt}{1.65em}{#1}{#2}}
+\newcommand{\navigation}{\@starttoc{toc}}
+\makeatother
+\newcommand{\morecontents}{\columnbreak}
+

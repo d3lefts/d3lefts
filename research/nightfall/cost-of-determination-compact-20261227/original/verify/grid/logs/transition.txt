@@ -1,0 +1,11 @@
+PASS direct 512-sign table, both orientations, 5 possible flags
+PASS 4/9 floor and all nine strict rectangle cuts
+PASS all 128 triples classified and 72 actual sign-marginal laws, including every extra cell
+PASS same conditional distributions and exact affine crossing at 2/7
+PASS k = 1 flag words 5 maximum errors 8/63 4/9
+PASS k = 2 flag words 25 maximum errors 8/63 4/9
+PASS k = 3 flag words 125 maximum errors 8/63 4/9
+PASS k = 4 flag words 625 maximum errors 8/63 4/9
+PASS k = 5 flag words 3125 maximum errors 8/63 4/9
+PASS k = 6 flag words 15625 maximum errors 8/63 4/9
+PASS 192 disjoint two-grid layers, verified 195-label and 216-label menus at q=65

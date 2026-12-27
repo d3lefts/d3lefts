@@ -1,0 +1,19 @@
+\subsection{When a certificate permits an action}\label{permit}
+A one-sided decision illustrates why the test language matters \cite{Authority}. Let $F(x)$ say whether the intended effect is permitted at the time it takes place. A sound rule depending on record $y$ may permit it exactly on those fibres entirely contained in $\{F=1\}$. Indeed admitting one mixed fibre admits an impermissible case. Granting on every pure positive fibre is therefore the unique largest permissive rule on attained records. With authenticated finite labels, complete decision under erasures and substitutions is possible precisely at opposite-label distance $s+2t+1$ or greater by Lemma~\ref{res:1}.
+
+\pp{A known starting state} For a permitted case $x_0$ consider only pairs $(x_0,x)$ with $F(x)=0$. A minimum-cost set of accurate queries certifying $x_0$ must meet each of their disagreement supports. The same minimum applies to a deterministic tree on its $x_0$ path, since any missed case follows that path. When faults feed a tree with disjoint leaf sets, free binary assignments and a gate firing on at least $q$ of $k$ children, the price of certifying zero at the all-zero input is the sum of the $k-q+1$ smallest child prices. They suffice. With fewer certified zeros the unruled-out child assignments combine on disjoint inputs. For two copies of the same bit feeding an OR gate the sum double-counts the one necessary read.
+
+\pp{Capacity and the time of commitment} Suppose $N$ effects each have a final guard and must all commit together in an all-permitted state. A known subset $U$ of size $R$ needs fresh evidence. For each $i\in U$, permission means $X_i+Y_i=0\bmod r$ with $r\ge2$ and full Cartesian support. Each half can be read at cost $a_i,b_i$, or a direct test can be bought at cost $d_i$. Each operation takes one worker slot. There are $m$ workers for $H$ slots and $g$ guards in a separate final slot. All prices are nonnegative. The source and policy are fixed throughout the interval. The guards are sound, bind each effect to its verified input and mediate every committed effect.
+
+\begin{proposition}[Batch price {\cite{Authority}}]
+Soundness and all-permitted completion are feasible exactly when $g\ge N$ and $mH\ge R$. Write $s_i=a_i+b_i$ and sort $\Delta_i=d_i-s_i$ increasingly. The minimum fresh evidence cost on an all-permitted input is
+\[
+         \sum_{i\in U}s_i+
+         \min_{(2R-mH)_+\le k\le R}\ \sum_{j=1}^k\Delta_{(j)} .
+\]
+\end{proposition}
+\begin{proof}
+Unless both halves or the direct predicate have been read, changing the unread half can defeat permission without changing that accepting transcript. With $k$ direct tests, at least $2R-k$ worker slots are required. At fixed $k$ the cheapest premiums attain the bound by scheduling the indicated reads in arbitrary slots and checking the effects at commitment. One guard per simultaneous effect is required independently.
+\end{proof}
+
+For a changing source, the correct fibre includes every final state reachable from the inspected record by the proposed commitment time. If the same effect is forbidden at one reachable endpoint, the earlier record alone cannot authorize it soundly. Conversely if each admitted transition preserves an invariant on its whole fibre and every unmediated environmental transition preserves it, induction proves the invariant for arbitrary proposals. These statements require the specified completeness of mediation. The observation alone supplies no such guarantee.

@@ -1,0 +1,3 @@
+PASS 66 nonzero binary length-four subspaces, 330 phase/deletion comparisons, 4356 tensor profiles
+PASS 4 additional families, each checked against all two-factor purchases
+PASS rational enclosure for the grid base 845913389346261531/625000000000000000 6767307114770092251/5000000000000000000

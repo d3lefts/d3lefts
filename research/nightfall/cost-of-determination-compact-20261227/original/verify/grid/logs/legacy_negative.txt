@@ -1,0 +1,6 @@
+PASS rejected indefinite envelope at matrix test or supported observable input
+PASS rejected false gap at strict lower gap
+PASS rejected duplicate purchase at menu length
+PASS rejected lost rectangle at static survival
+PASS rejected bad score at matrix test or supported observable input
+PASS rejected static-only triple at insufficient survivors

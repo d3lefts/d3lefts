@@ -1,0 +1,69 @@
+\section{The five-grid transition}\label{five}
+\uhead{41}{The last class shortens the proof}
+\res{Theorem}{18}{ (complete second-tier law)} Buy distinct joint marginal reports of unit cost on five nine-qubit grids as in \loc{17}. Use tolerance $4\lambda/9$ with $0\le\lambda<1/80{,}001$. Set $q=1+s+2t$, $L=b_0+b_1=319{,}488$, $B=b_2=1{,}003{,}520$ and $r=q-L$. Throughout tier $j=2$ the three quantities are
+\[
+\begin{aligned}
+ P_5(q)&=216{,}981{,}504+2{,}187r,\qquad h_{\rm all}=59{,}049,\\
+ h_{\rm price}&=\begin{cases}
+  4{,}373 & r=1,\\
+  4{,}374 & 2\le r\le B-1,\\
+  2{,}673 & r=B .
+ \end{cases}
+\end{aligned}
+\]
+The interval is $319{,}489\le q\le1{,}323{,}008$. Theorems~\ref{res:12} and~\ref{res:13} give the first two formulas. On the last step the price rises by 2,187 and the proof loses 1,701 pairs. The spare class needed for the exchange has disappeared.
+
+\sub{Proof of the third formula}
+By Proposition~\ref{res:6} and \loc{17} take a certificate $W$ of distinct rectangle tuples $(x,y)\in\FF_3^5\times\FF_3^5$. For fixed $x$ the slice $Y_x=\{y:(x,y)\in W\}$ must meet every two-coordinate cell $y_i=a,y_j=b$ by the deletion argument of Theorem~\ref{res:14}. There are 90 cells. An array of 18 words covering each twice lifts to $18\cdot243=4{,}374$ witnesses. At entry rounding permits one deletion. At saturation eleven words suffice if no pattern repeats on three columns. Inside the tier any slice of at most seventeen words allows a cheaper menu by replacing eighteen labels by at most seventeen, or ten by nine, according to inventory. At entry several slices must cooperate. \applabel{app:five} proves the exchanges and counts the remaining 16,420 tables. See \loc{43} for the central range.
+
+\section{Designs, moments and future questions}\label{transition}
+\uhead{50}{Which tiers have the shortest proofs?}
+\res{Corollary}{19}{} For every feasible demand of Theorem~\ref{res:14} the equality cases are exactly
+\[
+   h_{\rm price}=3^{k+j}\quad\Longleftrightarrow\quad
+   j\in\{0,1,k-1,k\}\quad\text{or}\quad(k,j)=(4,2).
+\]
+\pf The constructions and strength-two obstruction are in \loc{22}. If $j\ge3$ and $k\ge j+2$, fix $j-3$ positions in an index-one array and retain five of the remaining columns. We obtain 27 rows, determined by any three positions. Their distance is at least three, so disjoint radius-one balls would occupy $27(1+5\cdot2)=297$ places in a space of size 243.\qedx
+
+This is the ternary index-one classification applied to the price problem. For the general bound compare Bush, as presented in \href{https://www.site.uottawa.ca/~lucia/CA06/TutorialStinson.pdf}{Stinson's tutorial}. The proof above needs no linearity.
+
+\sub{Meeting a box versus proving a price}
+Write $C_j$ for the least number of words in $\FF_3^k$ displaying all patterns on each $j$ columns. Then the fewest tuples meeting every tier-$j$ label number exactly $3^kC_j$. Each fixed $x$ needs such a covering array. Conversely the lift of an optimal array works because a box prescribes $j$ differences. This projection test is a covering-array problem. See \href{https://arxiv.org/abs/1901.05386}{Moura, Raaphorst and Stevens} for covering specified families of columns.
+
+\st{Saturation criterion.} At $q=\sum_{i\le j}b_i$, if some minimum covering array has no repeated pattern on any $j+1$ columns, then $h_{\rm price}=3^kC_j$. Every removed early or marginal label loses at least one hit on its lift. Each unused label restores at most one, exactly as in \loc{42}. This includes $j=k$, with no later useful label.
+
+\note{\bd{Five-grid consequence.} Throughout tier two, the projection test alone always costs $2{,}673$. At every interior demand the extra $1{,}701$ witnesses defend against rearrangements that test several labels together. The physical rows and the family of marginal boxes stay fixed.}
+
+\refnote{The eleven-row covering number is known. See Cohen, Colbourn and Ling, \href{https://cse.unl.edu/~myra/papers/auga.pdf}{the covering-array example}.}
+
+\uhead{51}{Turning moments into purchases}
+Let $s_j$ be the least support size of a probability measure on $\FF_3^k$ with uniform projections on every $j$ columns. Under the conditions of Theorem~\ref{res:14}, for $L=\sum_{i<j}b_i$ and $r=q-L$ we have
+\[
+              3^k C_j\le h_{\rm price}\le 3^k s_j .
+\]
+\pf Give each lifted tuple $(x,x+w)$ weight $3^j p(w)$. Total mass is $c_j$. A tier-$i$ label has mass $3^{j-i}$ if $i<j$ and at most one otherwise, by the projection constraints. Apply the incidence inequality in \loc{20}. The count charges only the actual pairs on the support.\qedx
+
+\sub{When there is enough room to exchange labels}
+For each slice support $Y$ admitting no such measure, separate the uniform moment vector from the convex hull of the cell indicator vectors of $y\in Y$. Strict separation, shifting by an intermediate constant and rational approximation followed by clearing denominators give integers $d_{J,a}$ with
+\[
+    \sum_{J,a}d_{J,a}\one_{\{y_J=a\}}\ge0\quad(y\in Y),
+    \qquad \sum_{J,a}d_{J,a}<0 .
+\]
+Here $|J|=j$. A constant is the sum of the cells on one projection times that constant. Each cell has uniform mean $3^{-j}$, proving the second sign. For empty $Y$ a negative single coefficient works.
+
+Choose one such vector for each deficient support. Let $T$ be the largest sum of absolute coefficients, or zero if there are none. If $r$, $b_j-r$ and the class supply $14^j4^{k-j}$ per fixed all-$x$ shape are all at least $T$, start with an optimal menu containing the negative copies and excluding the positive copies. Trade the labels on this slice according to $d$. The first inequality preserves its witnesses, and the second saves at least one label. Hence every slice must support the measure and $h_{\rm price}=3^k s_j$. This threshold can exceed actual supply.
+
+\st{Rounding at entry.} A simple array of index $a$ has $a3^j$ words and shows every $j$-pattern $a$ times. Delete any $u$ lifted pairs with $ru<a$. All earlier labels still hit at least $a$ retained pairs, and all others at most $a$. Beyond the early cost, the required extra price is at least $\lceil r(ac_j-u)/a\rceil=rc_j$. The first case of Theorem~\ref{res:18} realizes this saving sharply.
+
+\refnote{For background on small supports for uniform projections compare \href{https://arxiv.org/abs/1204.5662}{Austrin and H\aa stad}. A real separation inequality becomes a physical exchange only after the inventory check.}
+
+\uhead{23}{The price of a later choice}
+Keep the initial one-grid reports and the score $T$. The buyer may now be asked for its expectation after one operation on an ordered pair of sites. The pair and phase are announced after purchase. The outcome is forgotten. In basis order $00,01,10,11$ the operation has Kraus matrices
+\[
+ A_z=\tfrac12\begin{pmatrix}1+i&1-i\\1-i&1+i\end{pmatrix}
+       \oplus z\oplus0,\qquad B=|00\rangle\langle11|,\qquad |z|=1 .
+\]
+On the original state the question is the expectation of $\Phi_z^*(T)=A_z^\dagger T A_z+B^\dagger T B$, extending the pair operators by identity. Include the identity program too. Theorem~\ref{res:2} takes the worst gap over same-program pairs.
+
+At tolerance $4/9$ the static price is $p(q)$ in Section~\ref{cartesian}. The extra cost is nonzero only at $q=7,8,9,21,22$, where it is respectively $4,6,2,18,27$. At $q=7$ the call raises the price from 21 to 25. At $q=10$ a common purchase costs 42. Both tasks are infeasible past 22. Independent marginal errors of trace distance at most $\epsilon$ preserve these prices at
+$4/9+(47/24)\epsilon\le b<2{,}113{,}508/4{,}754{,}535$ by the same lower pair and trace duality in \applabel{app:call}.

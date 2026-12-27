@@ -32,3 +32,7 @@ The 129-page *The Cost of Determination* already incorporates the general stabil
 ## v3 length audit: exact two-candidate envelope
 
 [Proof-preserving simplification](../growing-demand-envelope-20261227/README.md) of (3.6), pp. 16–19, lets the linear-demand regimes be stated once while retaining the distinct finite, sublinear, cap, and rigidity conclusions. The original v3 proof is unchanged; no arbitrary page target.
+
+## Compact peer-review baseline
+
+[Archived exact 74-page Compact source and independent replay](../cost-of-determination-compact-20261227/README.md). The real v3-source comparison and full native suite passed. [Preflight](../cost-of-determination-compact-20261227/PREFLIGHT.md) verifies the existing Appendix D.1 hyperlink to Hashimoto et al. Lemma 3.4 and optionally adds formal bibliography metadata; no missing mathematical dependency found.

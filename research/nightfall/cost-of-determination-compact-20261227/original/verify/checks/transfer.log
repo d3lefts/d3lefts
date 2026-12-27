@@ -1,0 +1,6 @@
+packet scaling identity including off-span leakage passed
+mixed False q 1 total 3198 purchases 512 damaged menus 512 accepted 380 cost 4
+mixed False q 5 total 3198 purchases 512 damaged menus 16832 accepted 2 cost 8
+mixed True q 1 total 1514 purchases 512 damaged menus 512 accepted 380 cost 4
+mixed True q 5 total 1514 purchases 512 damaged menus 16832 accepted 2 cost 8
+orthonormal single-mode obstruction confirmed

@@ -1,0 +1,17 @@
+Separated anchors, sizes 1 through 7: 1 2 5 2 1 1 0
+All 12 seeds checked, including the five-anchor extension test
+Bridge seeds: 4096 with full candidate alphabet: 16 survivors: 0
+Every seven opposite three singletons covered by three cells: 792
+No separated groups (1, 1, 1, 7) cell cap 2
+No separated groups (1, 1, 3, 5) cell cap none
+No separated groups (1, 3, 3, 3) cell cap none
+No separated groups (1, 1, 1, 9) cell cap 2
+No separated groups (1, 1, 3, 7) cell cap 2
+No separated groups (1, 1, 5, 5) cell cap 2
+No separated groups (1, 3, 3, 5) cell cap 2
+No separated groups (3, 3, 3, 3) cell cap 2
+No separated groups (1, 1, 11) cell cap 2
+No separated groups (1, 3, 9) cell cap 2
+No separated groups (1, 5, 7) cell cap 2
+No separated groups (3, 3, 7) cell cap 2
+No separated groups (3, 5, 5) cell cap 2

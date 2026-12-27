@@ -1,0 +1,78 @@
+\section{Decisions that need more than two witnesses}\label{higher}
+The acceptable sets $\{0,1\},\{1,2\},\{0,2\}$ meet pairwise but have no common action. Thus pairs suffice for exact discrete outputs and scalar intervals, yet can miss a decision conflict.
+
+\uhead{37}{Conflict size}
+In the product model of \loc{4} let $B_b(x,p)$ be the actions of loss at most $b$. Loss is bounded and nonnegative. At every tolerance, assume each empty intersection for cases with a common message has an empty subintersection of size at most $h\ge2$. The decoder acts separately on each word. Write $D_d(U)$ for the largest clean minimax loss after deleting up to $d$ labels of $U$, and $R_{s,t}(U)$ for minimax loss with $s$ erasures and $t$ replacements.
+
+\res{Theorem}{15}{ (sharp bounds from the clean errors)} Put $d_- =s+\lfloor ht/(h-1)\rfloor$ and $d_+=s+ht$. Then
+\[
+             \boxed{D_{d_-}(U)\le R_{s,t}(U)\le D_{d_+}(U).}
+\]
+Both extremes can be attained for every purchase and every budget simultaneously, for any prescribed increasing clean omission profile. Consequently the minimum prices computed at the two deletion allowances bound the damaged price sharply as well.
+
+\pf Suppose a damaged word has incompatible cases at tolerance $b$. Select $r\le h$ witnessing cases. Delete the erased labels and the union of their replacement locations. At most $s+ht$ labels go. All witnesses share the remaining clean word. This proves the upper implication.
+
+Conversely suppose at most $d_-$ deletions expose an incompatible clean word. Choose $r\le h$ witnesses. Erase up to $s$ of the deleted positions and let $d$ be the number still to fill. Reserve $\max(0,d-t)$ distinct positions for each witness, disjointly. This is possible since $(h-1)d\le ht$. Put that witness's own clean symbols in its reserved positions and fill the rest arbitrarily. Each witness needs at most $t$ replacements. Hence a common incompatible damaged word exists. Taking infima of passing tolerances proves the inequalities.\qedx
+
+The implications hold for feasibility at each tolerance. The two allowances agree for $h=2$ or $t=0$.
+
+\Needspace{7\baselineskip}\uhead{38}{Same clean errors, different prices}
+\st{Proof of sharpness.} Use the jumps $E$ of the prescribed clean profile $g$. Give each an independent hidden symbol $x_E\in\{1,\ldots,h\}$. An action names one symbol to \emph{exclude} at every component. Loss is the largest weight $g(E)$ of a component where the named symbol equals the hidden one, or zero if none. An intersection fails at tolerance $b$ just when all $h$ symbols occur in one component of weight greater than $b$. At most $h$ cases witness failure.
+
+\bd{Lower extreme.} Every label in $E$ reports the entire symbol, packing all its components into one report. A clean purchase leaves exactly the missed jumps unresolved. After the erasures, suppose $m'$ labels of $E$ remain. To keep all $h$ symbols possible, a common receipt must match each at least $m'-t$ times. Thus $(h-1)m'\le ht$. This gives $R_{s,t}\le D_{d_-}$, with equality by Theorem~\ref{res:15}.
+
+\bd{Upper extreme.} Use the same cases, actions and alphabets. Each incident label now reports any symbol \emph{other} than the true one, as in the \href{https://arxiv.org/abs/1802.08396}{$h/(h-1)$ channel}. One hit certifies a safe exclusion. A received symbol costs one change for a candidate equal to it and none for other candidates. All $h$ candidates can coexist exactly when $m'\le ht$, by balancing the counts. When forcing a conflict, fix every other component and its reports. Conversely any conflict projects to a single component. Maximizing over jumps gives $D_{d_+}$ for every budget and purchase. If there are no jumps use zero loss.\qedx
+
+\sub{A deterministic separation} After one replacement, two copies of a trit suffice. If they agree, exclude either other value. If they differ, exclude the third. One copy can be arbitrary. Three equality tests give $100,010,001$, all corruptible to $000$. Thus the prices are two and infinity although every nonempty purchase succeeds without damage. The general construction becomes deterministic by adjoining the independent choices of admissible reports to each case as nuisance coordinates ignored by the loss.
+
+\uhead{39}{Every intermediate allowance occurs}
+\res{Theorem}{16}{} Fix any increasing clean omission profile $g\ge0$, conflict bound $h\ge2$ and integer replacement budget $t\ge0$. For every integer $\lfloor ht/(h-1)\rfloor\le p\le ht$
+there is a single experiment with profile $g$ and $R_{s,t}(U)=D_{s+p}(U)$ for \emph{all} purchases $U$ and erasure budgets $s$. In particular its prices agree at every tolerance and price schedule. The endpoint experiments in \loc{38} work for all $t$ simultaneously.
+
+\pf For each jump $E$ take a hidden symbol in $[h]$ and the exclusion loss in \loc{38}. Permit multiple independent copies of a jump. Give each incident label a width $w_i\in[1,h-1]$ and let it report any $w_i$-subset avoiding the true symbol. Bundle every incident component in the same label. One clean hit allows a safe exclusion. Copies preserve both $g$ and the witness bound $h$.
+
+On surviving hits $S$ a candidate value $v$ requires a change wherever $v$ is listed. Thus all $h$ values can survive some common receipt exactly when
+\[
+                          \sum_{i\in S}w_i\le ht .
+\]
+Necessity follows by summing the counts. For sufficiency, deal consecutive symbols from the repeating sequence $1,\ldots,h$ into blocks of lengths $w_i$. Each is a set, and counts differ by at most one. Keep all other components fixed across the $h$ cases. This proves sufficiency even when one change replaces a whole bundle.
+
+If $|E|\le p$ use unit widths. Otherwise make one copy for each $p$-subset $A\subset E$. On $A$ distribute $M=\min(ht,p(h-1))$ units in widths from 1 to $h-1$, possible since $p\le M$. Use width $h-1$ outside $A$. Any $p$ or fewer survivors lie in some $A$. Any $p+1$ survivors on \emph{every} copy have sum at least $M+h-1>ht$ by the lower bound on $p$. This includes $p=t=0$. Allowing erasures makes a jump vulnerable precisely at $|U\cap E|\le s+p$. Maximizing its weight proves the assertion.\qedx
+
+A single unit jump on more than $ht$ labels separates all these prices at $s=0$. One charged label can bundle many components.
+
+\section{The information carried by a proof price}\label{reverse}
+\uhead{40}{When proof costs recover the question}
+View each purchase below the optimum as a world of score one, against a reference of score zero. Test $E$ returns zero at the reference and indicates $|U\cap E|<q$ in world $U$. Exact recovery is precisely price certification. The converse takes the following form.
+
+\res{Theorem}{17}{ (reverse construction)} For $g:2^I\to[0,\infty)$ increasing, let $\mathcal L$ consist of the empty set and all nonempty jumps. Fix $K>2g(I)$. There exists a unit-demand experiment with candidate pairs indexed by $I$ and one permanent calibration pair hit by every auxiliary label. Write $C(U)$ for the least price satisfying calibration and the pairs indexed by $U$. Then
+\[
+                 \boxed{C(U)=K-g(I\setminus U).}
+\]
+Exactly $|\mathcal L|$ auxiliary labels are necessary and sufficient in this calibrated model.
+
+\pf Give each $B\in\mathcal L$ a label of price $K-g(B)$ hitting calibration and precisely the indices outside $B$. Realize each pair by its own public message and two cases with scores 0 and 1. The label gives the score bit on messages it hits and otherwise zero. Use zero tolerance. Label $\varnothing$ always suffices and any two labels cost more than $K$. Maximize the discount over $B\subseteq I\setminus U$ to get the formula.
+
+Conversely $C(\varnothing)>K/2$ and every singleton hits calibration, so each label costs more than $K/2$. All optima must be singletons. A label missing $B$ has discount at most $g(B)$ by testing $I\setminus B$. Thus every nonempty jump forces a label missing exactly that set. The full list forces one missing nothing.\qedx
+
+Minimizing the price of witnesses $U$ proving $C(U)\ge K-b$ therefore recovers the clean optimization at tolerance $b$. The label $\varnothing$ costs $K-g(\varnothing)$ even for a positive baseline. A shortest list alone loses information. In Section~\ref{framework} deleting $BC$ preserves the proof but changes the verdict on $AD$.
+
+\Needspace{7\baselineskip}\uhead{52}{An easy purchase can cost a hard proof}
+Take a nonempty finite universe $X$ covered by sets $S_i$. Add a report $\star$ of price two and a report of price one for each $x\in X$. Witness $i$ has row $E_i=\{\star\}\cup(X\setminus S_i).$
+Use the two-case message construction of \loc{40}. At unit demand the star is feasible. No singleton $x$ is feasible. Hence the optimum is two. A list proves that price precisely when the corresponding sets $S_i$ cover $X$. Minimizing evidence here is the general finite set-cover problem even though the optimal purchase is given.
+
+\sub{A bound from private counterexamples}
+Assume unit prices, demand $1\le q\le C<\infty$, and largest minimal-row size $a$. Let $W$ be a smallest price proof selected from $\cE_b$. For each $E_i\in W$, some cheaper purchase $V_i$ passes all other retained rows and fails this one, by indispensability. Consequently
+\[
+ |E_i\cap V_i|<q,\qquad |E_i\cap V_\ell|\ge q\ \ (i\ne\ell),
+ \qquad |V_i|\le C-1 .
+\]
+Pad individual sets to sizes $a,C-1$ with fresh private elements. F\"uredi's threshold set-pair bound, as stated in \href{https://www.sciencedirect.com/science/article/pii/S0097316515000047}{Theorem 3.2 of Balogh et al.}, and Proposition~\ref{res:6} give
+\[
+ \left\lceil C/q\right\rceil\ \le\ h_{\rm price}\ \le\
+ \min\!\left\{|\cE_b|,\binom{a+C-2q+1}{a-q+1}\right\}.
+\]
+When $C=q$, any one row forces that price. The bounds then coincide.
+
+\sub{Essential sets}
+The price-preserving subfamily is an essential set in \href{https://staff.polito.it/giuseppe.calafiore/Documenti/Papers/SIAM\%20published\%20version.pdf}{Calafiore's sense}. The reverse construction in \loc{40} can be compared with \href{https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/sagt10cos.pdf}{Meir, Bachrach and Rosenschein} on representing costs by covers. Here the full price function on witness lists recovers a specified error function, with the auxiliary label count fixed by the jumps. A single optimal list discards information.

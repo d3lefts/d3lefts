@@ -1,0 +1,51 @@
+PASS source integrity
+Match {'proposition': 24, 'lemma': 10, 'theorem': 63, 'corollary': 9, 'example': 4}
+Proof and equation checks {'manual': 21, 'proof': 81, 'equation': 59, 'align': 3, 'additional': 2, 'integral_proof': 1, 'five_proof': 1, 'power_proof': 1, 'intervention_proof': 1, 'noise_proof': 1, 'cone': 1, 'refs': 1}
+Explicit labels and bibliographic keys 303
+PASS manuscript comparison
+PASS checks/decisions
+PASS checks/incidence
+PASS checks/windows
+PASS checks/ratios
+PASS checks/families
+PASS checks/private
+PASS checks/increases
+PASS checks/memory
+PASS checks/fock
+PASS checks/calls
+PASS checks/transfer
+PASS checks/shear
+PASS checks/noise
+PASS checks/models
+PASS checks/audit
+PASS checks/clock_check
+PASS checks/clock/conditioning
+PASS checks/shuffle
+PASS checks/shuffle (sanitized)
+PASS catalogue/grid
+PASS catalogue/menu
+PASS catalogue/verify
+PASS catalogue/crosscheck
+PASS catalogue/check_menu
+PASS catalogue/transition
+PASS catalogue/test_transition
+PASS catalogue/profile
+PASS catalogue/arity
+PASS catalogue/certificates
+PASS catalogue/arithmetic
+PASS catalogue/arithmetic (second program)
+PASS intervention/price
+PASS intervention/negative
+PASS intervention/second
+PASS intervention/stability
+PASS explicit failing deletion and matching table for every finite budget
+PASS boundary/profiles
+PASS boundary/calibration
+PASS boundary/reverse
+PASS boundary/tier
+PASS boundary/small
+PASS boundary/decisions
+PASS boundary/star
+PASS boundary/two enumerations of 16420 tables
+PASS 22 field and geometry programs
+PASS full verification suite

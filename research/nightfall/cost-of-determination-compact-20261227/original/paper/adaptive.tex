@@ -1,0 +1,42 @@
+\Needspace{7\baselineskip}\uhead{30}{Who has to find the evidence?}
+An experiment proving a global price and a short certificate for a single successful input have different quantifiers. To measure the latter, let $s$ coordinates be mandatory zeros and let $m$ private blocks have length $r$. A feasible block loses one unit per nonzero entry. The affirmative question asks whether the mandatory coordinates vanish and some block has loss at most $u$, with $0\le u<r$.
+
+Work over an infinite field $k$ with unrestricted coordinates. A query tests a scalar affine form for zero. Its zero answer costs one and its other answer costs zero. All trees are finite and correct on all inputs. Let $C_u$ be the minimum width of a finite union of conjunctions of equalities defining the affirmative set, and $A_u$ the minimum worst charge on accepting paths. For optimization a leaf must establish infeasibility or give a block $i$ and an interval $[L,U]$ with
+$0\le L\le\min_j d_j\le d_i\le U$ and $U-L\le u$ on the whole leaf, where $d_i$ counts nonzero private entries. Let $W_u$ minimize worst charge over all paths. These local resources are distinct from the catalogue prices of Section~\ref{jump}.
+
+\begin{theorem}[Block search {\cite{SOC}}]\label{blocks}
+For integer $0\le u<r$, writing $t=r-u$, the prices are
+\[
+ C_u=s+t,\qquad A_u=W_u=s+1+m(t-1),\qquad A_u-C_u=(m-1)(t-1).
+\]
+\end{theorem}
+\begin{proof}
+A component of the affirmative set requires the mandatory zeros and $t$ specified zeros in one block. No finite union of proper affine subspaces covers an affine space over $k$, so a defining list must include each maximal component. This gives the width. Test the mandatory entries, then scan each block until it passes or cannot pass. A failed block costs at most $t-1$ and a successful one costs $t$. For the interval task test $t$ fixed entries per block. If $e_i$ are the nonzero counts, then $e_i\le d_i\le e_i+u$. Stop at the first $e_i=0$ or exhaust all blocks. The minimum observed count and one minimizing block give the required interval at the same worst charge.
+
+\pp{Lower bound for recognition} For a closed union $B$ of affine subspaces write $\operatorname{cd}(B)$ for the largest index of nonzero local cohomology of the polynomial ring with support in $B$, taking $-\infty$ for the empty support. A tree accepting $B$ has maximum accepting charge at least $\operatorname{cd}(B)$. To see this, extend to an algebraic closure. A path equality space is affine over $k$. Any mistaken accepting path over the closure means it avoids the exclusions and the given components at some point. A mistaken rejecting path does the same after intersecting with one component. Finite noncoverage gives a mistake over $k$ in either case. The same argument preserves path attainability. The cohomology is unchanged in vanishing degree by faithfully flat field extension.
+
+At a node localize at the product of preceding nonzero tests, and add the ideal of the preceding zero tests to the support ideal, writing the result as $I$ in the localized ring $S$. At rejection the support is empty. At acceptance it is defined by the zero tests alone, so its dimension in local cohomology is at most their number by the \v Cech complex. At test $f$, the localization sequence $H^j_{I+(f)}(S)\longrightarrow H^j_I(S)\longrightarrow H^j_{IS_f}(S_f)$
+passes the maximum descendant bound to the node. This proves the assertion at the root.
+
+A single block has cohomological dimension $t$. The scan bounds it above, and localization at a component gives the nonzero top class $1/(x_1\cdots x_t)$ in adapted coordinates. For proper nonempty arrangements on disjoint coordinates of positive cohomological dimensions $a,b$, their intersection has dimension $a+b$ by tensoring the \v Cech complexes. Their union has dimension $a+b-1$ by Mayer--Vietoris, since its group there surjects onto the top group of the intersection and the higher groups vanish. Thus $m$ alternatives cost at least $1+m(t-1)$. The mandatory block adds $s$.
+
+\pp{Lower bound for optimization} In each block substitute $r$ evaluations at distinct field elements of a polynomial with $t$ free coefficients and degree below $t$. A nonzero polynomial gives loss at least $u+1$. A feasible leaf with $U\le u$ now detects exactly a zero polynomial among the blocks. The substituted tests remain affine. Applying recognition at zero tolerance to blocks of length $t$ gives the same lower bound.
+\end{proof}
+For ten blocks of length four, no mandatory coordinates and tolerance one, giving three equalities in the right block proves success. Finding and certifying a choice costs 21 in the worst case. With twenty blocks those figures become 3 and 41.
+
+\subsection{Alternatives sharing observations across a staircase}
+For each part $1\le j\le d$ order a list of private blocks indexed by $\ell$, all on disjoint variables. A choice is a tuple $i$ from a nonempty coordinatewise down-set $D$ of the product of these lists. Its loss is the maximum of the selected block losses. Add the same $s$ mandatory zeros as before. For a common integer tolerance $u$ assume $t_{j\ell}=r_{j\ell}-u>0$ throughout. The same observation can now be used by many choices.
+
+\begin{theorem}[Ferrers alternatives {\cite{SOC}}]
+The three charges are
+\[
+ C_u=s+\max_{i\in D}\sum_{j=1}^d t_{j,i_j},\qquad
+ A_u=W_u=s+d+\max_{i\in D}\sum_{j=1}^d\sum_{\ell\le i_j}(t_{j\ell}-1).
+\]
+\end{theorem}
+\begin{proof}
+Distinct chosen tuples give incomparable components since each selected block requires at least one zero. Their codimensions give the width. Fix $i\in D$. Invert one nonzero polynomial vanishing on the pass set of each block with $\ell>i_j$, for instance the product of its entries. The surviving choices form the entire box below $i$. Its predicate is the intersection over the parts of the union of passing blocks in their respective prefixes. The operations in Theorem~\ref{blocks} give the asserted adaptive lower bound for this box. The localization uses disjoint outside variables, hence the cohomology of the prefix arrangement remains nonzero at its top degree. Localizing cannot raise the top degree of the original support. The same argument after polynomial evaluation in each block forces the interval bound, since an optimum below $u+1$ there is zero.
+
+Start with every pointer at one. For recognition advance a pointer whose block fails and keep the other results. Every remaining successful choice must dominate the new pointer. For optimization use the truncated nonzero counts of Theorem~\ref{blocks}. Remember the best maximum seen and advance one pointer attaining the current maximum, unless it is zero, when we stop. Every discarded choice uses the same advanced block and cannot improve on that maximum. When the pointer leaves $D$, the recorded minimum gives the desired interval and witness. Each passed-over block charged at most $t_{j\ell}-1$, and at most $d$ current blocks can spend the extra unit. Apply the bound to the final valid tuple.
+\end{proof}
+For $D=\{(i,j):i+j\le n+1\}$ and identical $t$, the private charges are $2t$ and $2+(n+1)(t-1)$ despite $n(n+1)/2$ available choices.
