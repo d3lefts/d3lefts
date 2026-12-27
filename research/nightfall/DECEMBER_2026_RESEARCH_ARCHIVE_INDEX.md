@@ -15,6 +15,8 @@ Retained source manifests verify only exact selected archive members, not absent
 
 - [Derived Determination: arithmetic recovery, prime-local price and tensor defects](derived-determination-20261227/README.md): written mathematical working note; prime-local optimal report price with geometric-sieve lift, fixed-catalog multicover, graded tensor/Tor obstruction pricing, exact finite witnesses. Independent supplemental review pending; no global novelty or fresh Lean certification claim.
 
+- [Arithmetic determination over number fields](arithmetic-determination-number-fields-20261227/README.md): exact one-report local/global price correction, ideal-class tensor-price periodicity, quadratic unit-minor boundary, and Edition 21.1 reconciliation of surviving modules, edit ideals and paired composition. Exact number-field and valuation checks archived; independent written review and priority assessment pending.
+
 ## December external intake index — 35 dated source notes
 
 - [2026-12-05 MIYAMOTO ABC](external-ingestions/2026-12-05_MIYAMOTO_ABC.md)
