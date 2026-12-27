@@ -1,0 +1,19 @@
+\input{layout}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arx}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\newcommand{\con}[1]{\textsf{\bfseries\small\color{teal}[\hyperlink{bib#1}{#1}]}}
+\newcommand{\entry}[3]{\par\noindent\hypertarget{bib#1}{\textsf{\bfseries\color{copper}#1}} \enspace\textbf{#2}\enspace #3\par}
+\newcommand{\HP}{h_{\mathrm{price}}}
+\newcommand{\CA}{\operatorname{CAN}}
+\newcommand{\src}[1]{{\color{slate}\small\textsf{#1}}}
+\begin{document}
+\start
+\sectionstart{A}{I. The priority question}
+\input{core}
+\sectionstart{B}{II. Price certificates on grids}
+\input{grid}
+\sectionstart{C}{III. Damage with many-case conflicts}
+\input{helly}
+\sectionstart{D}{IV. Evidence and recommended claims}
+\input{evidence}
+\end{document}

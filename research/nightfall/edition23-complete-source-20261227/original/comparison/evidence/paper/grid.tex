@@ -1,0 +1,93 @@
+\pp{06}{Theorem 14 \quad / \quad The exact question}{When a design proves an optimum}
+Consider $k$ nine-qubit grids. Each label is a joint regional marginal, bought at most once for unit cost. Work at tolerance $4\lambda/9$ in the regime
+\[
+               0\le\lambda<(1+8\cdot10^{k-1})^{-1}.
+\]
+Edition 22, pp.\ 12--18, identifies the minimal pair rows with rectangle tuples
+$d=(x,y)\in\FF_3^k\times\FF_3^k$. One physical pair for $d$ differs exactly on labels containing $d$. Every other relevant pair row contains one of these. This reduction is the physical input to the rest of the argument.
+
+A tier-$i$ label specifies both entries at $i$ positions and one of $x_\ell,y_\ell$ elsewhere. Parallel classes partition all tuples. The class multiplicity and size are
+\[
+ b_i=\binom{k}{i}8^{k-i}14^i,\qquad c_i=3^{k+i}.
+\]
+Let $L=\sum_{i<j}b_i$, $L<q\le L+b_j$. The optimum is
+$P=\sum_{i<j}b_ic_i+(q-L)c_j$. Buying the cheapest $q$ classes attains it. Filling labels by decreasing hits per label gives the matching lower bound.
+
+\sub{Why the two directions have different content}
+Any tier-$j$ label can occur in a price-$P$ purchase. Removing it makes a cheaper purchase, so a certificate $W$ must meet every such box. Hence $|W|\ge c_j$. At equality, fixing $x$ gives $3^j$ words $y$ projecting bijectively on any $j$ coordinates. This is an index-one ternary orthogonal array.
+
+Conversely lift an array $A$ to $W=\{(x,x+w): x\in\FF_3^k,w\in A\}$. Each tier-$i$ label sees $3^{j-i}$ witnesses for $i<j$ and at most one otherwise. A menu of $N$ labels passing the witnesses must satisfy
+\[
+ q c_j\le N+\sum_{i<j} b_i c_i(3^{j-i}-1)
+ \quad\Longrightarrow\quad N\ge P .
+\]
+\refnote{Hypergraph covering arrays \con{13} capture the necessary projections. The finite supply of earlier labels makes a balanced design sufficient to exclude \emph{every} cheaper purchase. The search yielded no direct earlier version of this price characterization.}
+
+\pp{07}{Theorem 14 \quad / \quad Classical consequences}{The equality cases are fully determined}
+The Bush bound \con{14} settles the array-existence part of Theorem 14, even for nonlinear arrays. In its range of finite prices,
+\[
+ \boxed{\ \HP=3^{k+j}\quad\Longleftrightarrow\quad
+  j\in\{0,1,k-1,k\}\ \text{or}\ (k,j)=(4,2).\ }
+\]
+\st{Direct proof.} Use one word, the three constant words, the zero-sum code or the full space, respectively. For $(4,2)$ take $(a,b,a+b,a+2b)$. At strength two, the constant and two independent centered contrasts per column are mutually orthogonal across columns on nine rows. Thus $1+2k\le9$.
+
+If $j\ge3$ and $k\ge j+2$, fix $j-3$ positions and retain five of the remaining columns. We obtain 27 words, any three coordinates determining a word. They have distance at least three, so their disjoint radius-one balls would occupy $27(1+5\cdot2)=297>243$ positions. This is impossible.\qedx
+
+\sub{The exact cost of meeting the marginal boxes}
+Let $\CA(j,k,3)$ be the fewest ternary words on $k$ columns displaying every pattern on every $j$ columns. The minimum just to meet every tier-$j$ box is
+\[
+                       3^k\,\CA(j,k,3).
+\]
+Fixing $x$ gives the lower bound. For the reverse use the same lift as on \p{6}. A box fixes $j$ differences and one coordinate at each remaining site, so a compatible covering word always completes it.
+
+For $k=5,j=2$ the published number is 11 \con{15}. Ten rows would require counts $4,3,3$ in every column. This gives 60 row-pair agreements. Each two-column projection has one duplicate, so for row-pair agreement counts $a$ one obtains
+$\sum a\le \binom{10}{2}+\sum \binom{a}{2}=45+10=55$. Fewer rows can be padded to ten. A checked eleven-word example is in the archive.
+
+\note{\bd{First improvement.} The five-grid lower bound rises from 2,430 in Edition 22 to $243\cdot11=2,673$ throughout the tier. Meeting every box can still leave room for a cheaper menu.}
+
+\pp{08}{Audit extension \quad / \quad Five grids, tier two}{Ten labels out, nine labels in}
+\st{Proposed result.} In the regime of \p{6}, put $k=5$, $L=319{,}488$ and $b_2=1{,}003{,}520$.
+\[
+    \boxed{\quad 319{,}495\le q\le1{,}323{,}002
+              \quad\Longrightarrow\quad \HP=4{,}374.\quad}
+\]
+\st{Lower bound.} For a price proof $W$ fix $x$ and write $W_x=\{y:(x,y)\in W\}$. It meets all two-column cells by \p{6}. If it has fewer than 18 words, some cell has a unique word. Permute coordinates and rename symbols so that this word is $00000$ and its cell is $y_1=y_2=0$.
+
+Use classes that specify all $x$ coordinates and two $y$ coordinates. A cylinder below is one label in the fixed slice. Write $z_i=\one_{\{y_i=0\}}$, $r=\sum_i z_i$. Start with an optimal full-class menu chosen to include the removal classes and omit the addition classes.
+\par\begingroup\fontsize{11.35}{14.5}\selectfont\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+\bd{Action} &\bd{Incidence on the slice}&\bd{Labels}&\bd{Classes}\\\midrule
+Remove & $4 z_1z_2$ from distinct copies & 4&4\\
+Remove & $z_1(1-z_5)+z_2(1-z_5)+z_5(1-z_3)$ &6&3\\
+Add & $(1-z_3)(1-z_4)$ &4&1\\
+Add & $z_1z_3+z_1z_4+z_2z_3+z_2z_4+z_4z_5$ &5&5\\\bottomrule
+\end{tabular*}\par\endgroup
+Each nonzero condition on one coordinate gives two concrete values. Each specified axis pair has $14^2 4^3$ available classes of this orientation. The thirteen chosen classes are disjoint as sets of labels. The range of $q$ lets us reserve seven bought and six unbought classes. Outside the slice nothing changes. Inside, the change in hit count is
+\[
+       \Delta(y)=\tfrac12(r-1)(r-2)-5z_1z_2 .
+\]
+It is nonnegative off that cell. At its unique witness it equals one. The cheaper menu therefore passes all retained witnesses, a contradiction. Every slice has at least 18 words, giving $18\cdot243$ pairs.\qedx
+\note{For example, the term $z_1(1-z_5)$ removes the two labels with $(y_1,y_5)=(0,1)$ or $(0,2)$. Both lie in one purchased class. The four copies of $z_1z_2$ instead have identical incidence and distinct physical labels.}
+\refnote{This sharpens the lower bound for all but six demands at either end of tier two. The matching upper bound holds across the whole tier. This exchange is a proposed extension, separate from the priority of Edition 22.}
+
+\pp{09}{Audit extension \quad / \quad Construction and transfer}{Why 4,374 pairs suffice}
+Use an 18-word strength-two array of index two. Such designs are classical \con{16}. For a reproducible example, take the following six words and add the same trit to every coordinate, using each of the three possible shifts.
+\[
+  \mathtt{00000}\quad \mathtt{00112}\quad \mathtt{01022}\quad
+  \mathtt{01201}\quad \mathtt{02210}\quad \mathtt{02121}
+\]
+Every pair of columns has differences $0,1,2$ twice apiece. The shifts give each ordered pair exactly twice. Lift these words as on \p{6}. Every early label sees $2\cdot3^{2-i}$ witnesses. Each label in tier two sees exactly two, and later labels see at most two. Divide the incidence bound by two to obtain $N\ge P$. The $243\cdot18$ tuples are distinct, completing the proof.
+
+\sub{A more general transfer to weighted designs}
+Let $s_j$ be the smallest support of a probability measure on $\FF_3^k$ uniform on every $j$-coordinate projection. The same lift with mass $3^j p(w)$ on each $(x,x+w)$ gives
+$\HP\le 3^k s_j$. Witnesses remain individual pairs. The weights enter only the lower-bound argument.
+
+There is a converse when the marginal tier has enough bought and unused copies. If a slice $Y$ supports no such measure, the uniform projection vector lies outside the convex hull of the vectors of cell indicators of $y\in Y$. Strict separation, subtracting a constant and clearing denominators give integer coefficients $d_{J,a}$ with
+\[
+ \sum_{J,a}d_{J,a}\one_{\{y_J=a\}}\ge0\ (y\in Y),
+ \qquad \sum_{J,a}d_{J,a}<0 .
+\]
+Here $|J|=j$. Constants are sums of all cells on one $J$. The uniform mean gives the second inequality. Add the positive labels and remove the negative ones, using a separate available class per copy. This is a cheaper menu. Choose one separator for each deficient support and let $T$ be the maximum sum of absolute coefficients. If each shape has $T$ classes available, $q-L\ge T$ and $L+b_j-q\ge T$, the exchange is possible for every deficient slice. Hence $\HP=3^k s_j$ under these sufficient conditions.
+
+\refnote{Convex separation of moment vectors is established \con{17}\con{18}. The extra step realizes a separator by actual distinct reports. This general sufficient threshold can exceed a finite catalogue's supply. Page 8 instead gives explicit usable counts.}

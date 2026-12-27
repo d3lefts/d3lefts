@@ -1,0 +1,7 @@
+PASS archive manifest
+PASS comparison.log
+PASS small.log
+PASS decisions.log
+PASS star.log
+PASS check.log
+PASS 16420 tables, two enumerations and disjoint-trace tests

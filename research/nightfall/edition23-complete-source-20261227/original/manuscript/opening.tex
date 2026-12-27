@@ -1,0 +1,56 @@
+\pp{02}{ABSTRACT}{What does a record settle?}
+{\large Two states can give the same reports and still disagree about the quantity we want. Which reports separate them? What would those reports cost? How many examples of such disagreements would prove the price?}\par
+\halfline
+\textbf{One more required observation can make a price much easier to prove.} With $N$ unit-cost reports, let $H_q$ be the fewest witness pairs needed to certify the optimum when every relevant distinction needs $q$ hits. For fixed $q$, the largest possible ratio satisfies
+\[
+        \max\frac{H_q}{H_{q+1}}\ \sim\ \frac{2^{1-q}}{N}\binom{N}{\lfloor N/2\rfloor}.
+\]
+The same law holds when the price rises by just one. Near equality almost all rows of a shortest proof at the higher demand share a common $q$-set and are disjoint outside it. One diagonal quantum observable realizes the sharp asymptotics.
+
+The common data are sets of distinguishing reports weighted by answer gaps. Under absolute scalar loss, product uncertainty and free decoding, they determine recovery errors, optimal purchases and minimum proofs. Budget decisions recover the weights. For higher-order conflicts we realize every intermediate deletion allowance at fixed replacement budget while preserving any prescribed clean profile.
+
+\sub{A price and two proofs}
+On two grids of nine qubits, require every necessary distinction to survive the loss of 64 reports. Each report is an exact joint marginal. Three numbers describe the optimal experiment at the exact endpoint.
+\begin{center}
+\begin{tabularx}{.97\linewidth}{@{}rY@{}}
+\toprule
+\bd{603} & reports suffice and fewer cannot work.\\
+\bd{27} & pairs of states are necessary and sufficient to rule out every cheaper purchase.\\
+\bd{81} & pairs are necessary and sufficient to decide every purchase, including expensive failures.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The cover shows the 27 pairs. On five grids we solve all 1,003,520 demands in tier two. The last step costs 2,187 more reports and needs 1,701 fewer pairs.
+
+\refnote{Devin J. Wright \enspace / \enspace NIGHTFALL Research \enspace / \enspace 27 December 2026\\
+Edition 23. Research manuscript with reproducible checks. New results await independent review.}
+
+\pp{03}{GUIDE}{One relation, three questions}
+Suppose two possible worlds disagree by more than the tolerated error allows. Each admissible report either separates them or leaves them compatible. List the reports that separate them. This list is one row of a table. Reading down a column tells us which disagreements a report resolves.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.68cm]
+\foreach \a/\b in {0/A,1/B,2/C,3/D} {\node[font=\sffamily\small\bfseries,text=slate] at (\a,0){\b};}
+\foreach \a in {1,2,3}{\node[anchor=east,font=\sffamily\small] at (-.6,-\a){pair \a};\foreach \b in {0,...,3}{\draw[line] (\b,-\a) circle[radius=3pt];}}
+\foreach \a/\b in {0/1,1/1,1/2,2/2,2/3,3/3}{\fill[teal] (\a,-\b)circle[radius=3pt];}
+\draw[copper,rounded corners=3pt] (.68,.43) rectangle (2.32,-3.51);
+\node[anchor=west,text width=7.9cm,align=left,font=\small] at (4.2,-1.55){Buy B and C. Every pair is separated. Two reports are necessary because the first and third rows are disjoint. The middle row matters for a different purchase. A and D would miss it.};
+\end{tikzpicture}
+\end{center}
+\bd{Recovery} fixes the columns and asks which differences remain. \bd{Optimization} fixes the allowed differences and prices the columns needed to eliminate the others. \bd{Certification} selects enough rows to prove a conclusion about those columns. For unit costs in the diagram, two rows prove the price and three describe the whole decision rule.
+
+\sub{Reading paths}
+\begin{tabularx}{\linewidth}{@{}p{26mm}Y@{}}
+\toprule
+\p{4}--11 & \textbf{The equivalence.} Recovery, prices and certificates, with quantum and arithmetic realizations.\\
+\p{12}--23 & \textbf{The experiment.} From 478 labels to three reports. Damage, a change in the target, and exact proof lengths.\\
+\p{24}--30 & \textbf{The mathematical record.} How probability laws, codes, algebra and proof systems refine the relation.\\
+\p{31}--36 & \textbf{The physical record.} Future questions, dynamics, clocks, gravity and the domain of a quantum state.\\
+\p{37}--39 & \textbf{Beyond pairs.} Both sharp bounds and every intermediate damage allowance.\\
+\p{40}--52 & \textbf{The cost of proof.} Reverse construction, exact five-grid law (\p{41}), designs and general transfers.\\
+\p{53}--58 & \textbf{Extremal law.} The largest proof-cost ratio, its stability and a nine-qubit realization.\\
+\p{59}--62 & \textbf{Sources.} Checks, precedents, the publication register and directions to the collected proofs.\\
+\bottomrule
+\end{tabularx}
+\refnote{All three resources can grow. The theorem on p.\,53 concerns proof length measured in pairs.}
+

@@ -1,0 +1,10 @@
+tr C, tr K, tr(72 Phi*(T) K) 101430080 0 3246348288
+lower state pair, terms 46 half-gap 2113508/4754535 > 4/9
+separating reports of representative [229, 231, 237, 341, 343, 349, 355, 359, 363, 367, 373, 381, 397, 399, 429, 461, 463, 469, 471, 483, 485, 487, 493]
+incidences (static, one-call) [((0, 0), 292), ((0, 3), 36), ((1, 0), 45), ((1, 3), 36), ((1, 4), 9), ((1, 10), 36), ((3, 0), 6), ((3, 12), 18)]
+PASS 58,905 four-report tests and all 36 projected triples in nine blocks
+PASS 104 integer upper witnesses and lower envelope, 403200 nonempty principal minors
+representative 0 -> 1 distinct requirement sets 74 minimal failure sets 109
+representative 0 -> 4 distinct requirement sets 117 minimal failure sets 241
+PASS all 22 budgets, identity and 72 ordered calls. Prices
+3 6 9 12 15 18 25 30 35 42 51 60 69 78 87 96 105 114 123 132 159 177

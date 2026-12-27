@@ -1,0 +1,17 @@
+PASS manifest 27 files
+PASS all 168 isotone maps on three labels with values 0, 1, 2 incl. positive baselines
+PASS 810 feasible price and certificate tasks, all three-label clutters, zero prices allowed
+PASS same price, proof and optimum menu BC. AD passes only the second task
+PASS 1024 direct joint receipt risks, two overlapping jumps, h=2..5
+PASS single-component receipt radii, h=2..5 and d=0..6
+PASS 168 profiles, 1344 list costs including empty list, 602 essential-label deletions
+PASS 64824 coverable finite families through four elements at optimum two
+PASS 166800 subfamily correspondences through three elements or up to five sets on four elements
+PASS one-grid catalogue and five-grid tiers [(0, 32768), (1, 286720), (2, 1003520), (3, 1756160), (4, 1536640), (5, 537824)] target interval 319495 1323002
+PASS 11-word covering and 18-word strength-two index-two designs
+PASS lift 2673 tuples, 174960 geometric boxes
+PASS lift 4374 tuples, 241056 geometric boxes
+PASS 243 direct incidence differences [(-5, 8), (-4, 12), (-2, 6), (0, 152), (1, 61), (3, 4)]
+PASS 2430 singleton patterns, all 1003520 price-count identities
+Conditional on the exact exchange and slice proof, 18 x 243 = 4374 for 1003508 interior tier demands.
+PASS four audit replays. These are finite checks only.

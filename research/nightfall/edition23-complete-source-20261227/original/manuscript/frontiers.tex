@@ -1,0 +1,309 @@
+\begingroup
+\fontsize{11.9}{15.72}\selectfont\setlength{\parskip}{7.3pt}
+\pp{39}{V \quad / \quad INTERPOLATION}{Every intermediate allowance occurs}
+\st{Theorem 16.} Fix any increasing clean omission profile $g\ge0$, conflict bound $h\ge2$ and integer replacement budget $t\ge0$. For every integer
+\[
+               \lfloor ht/(h-1)\rfloor\le p\le ht
+\]
+there is a single experiment with profile $g$ and $R_{s,t}(U)=D_{s+p}(U)$ for \emph{all} purchases $U$ and erasure budgets $s$. In particular its prices agree at every tolerance and price schedule. The endpoint experiments on \p{38} work for all $t$ simultaneously.
+
+\pf For each jump $E$ take a hidden symbol in $[h]$ and the exclusion loss on \p{38}. Permit multiple independent copies of a jump. Give each incident label a width $w_i\in[1,h-1]$ and let it report any $w_i$-subset avoiding the true symbol. Bundle every incident component in the same label. One clean hit allows a safe exclusion. Copies preserve both $g$ and the witness bound $h$.
+
+On surviving hits $S$ a candidate value $v$ requires a change wherever $v$ is listed. Thus all $h$ values can survive some common receipt exactly when
+\[
+                          \sum_{i\in S}w_i\le ht .
+\]
+Necessity follows by summing the counts. For sufficiency, deal consecutive symbols from the repeating sequence $1,\ldots,h$ into blocks of lengths $w_i$. Each is a set, and counts differ by at most one. Keep all other components fixed across the $h$ cases. This proves sufficiency even when one change replaces a whole bundle.
+
+If $|E|\le p$ use unit widths. Otherwise make one copy for each $p$-subset $A\subset E$. On $A$ distribute $M=\min(ht,p(h-1))$ units in widths from 1 to $h-1$, possible since $p\le M$. Use width $h-1$ outside $A$. Any $p$ or fewer survivors lie in some $A$. Any $p+1$ survivors on \emph{every} copy have sum at least $M+h-1>ht$ by the lower bound on $p$. This includes $p=t=0$. Allowing erasures makes a jump vulnerable precisely at $|U\cap E|\le s+p$. Maximizing its weight proves the assertion.\qedx
+
+\refnote{For a single jump of weight one with more than $ht$ labels, all these clean-identical experiments have different unit-price thresholds at $s=0$. The construction can have many hidden components. The resource charged here is the number of purchased labels.}
+
+\sectionstart{VI}{VI. The cost of proving a price}
+\pp{40}{VI \quad / \quad RECURSION}{When proof costs recover the question}
+Proposition 6 turns proof design into recovery. Given an optimum, create a reference world of score zero and a world of score one for each cheaper purchase. Test $E$ returns zero at the reference and indicates fewer than $q$ hits on $E$ elsewhere. The verifier recovers the score exactly when its tests rule out every cheaper purchase. We can ask the same question about the cost of those tests.
+
+\st{Theorem 17 (reverse construction).} For $g:2^I\to[0,\infty)$ increasing, let $\mathcal L$ consist of the empty set and all nonempty jumps. Fix $K>2g(I)$. There exists a unit-demand experiment with candidate pairs indexed by $I$ and one permanent calibration pair hit by every auxiliary label. Write $C(U)$ for the least price satisfying calibration and the pairs indexed by $U$. Then
+\[
+                 \boxed{C(U)=K-g(I\setminus U).}
+\]
+Exactly $|\mathcal L|$ auxiliary labels are necessary and sufficient in this calibrated model.
+
+\pf Give each $B\in\mathcal L$ a label of price $K-g(B)$ hitting calibration and precisely the indices outside $B$. Realize each pair by its own public message and two cases with scores 0 and 1. The label gives the score bit on messages it hits and otherwise zero. Use zero tolerance. Label $\varnothing$ always suffices and any two labels cost more than $K$. Maximize the discount over $B\subseteq I\setminus U$ to get the formula.
+
+Conversely $C(\varnothing)>K/2$ and every singleton hits calibration, so each label costs more than $K/2$. All optima must be singletons. A label missing $B$ has discount at most $g(B)$ by testing $I\setminus B$. Thus every nonempty jump forces a label missing exactly that set. The full list forces one missing nothing.\qedx
+
+\sub{What survives the recursion}
+With any witness prices, minimizing the cost of $U$ proving $C(U)\ge K-b$ recovers the original clean optimization at tolerance $b$. The entire restricted-price function matters. With unit costs, rows $AB,BC,CD$ and rows $AB,CD$ admit the same shortest proof $AB,CD$ of price two. Yet purchase $AD$ fails only the first task.
+
+\refnote{For a positive baseline, the always-present label indexed by $\varnothing$ has price $K-g(\varnothing)$. The reverse experiment changes the catalogue. It makes no efficiency claim about encoding an arbitrary profile.}
+
+\pp{41}{VI \quad / \quad FIVE GRIDS}{The last class shortens the proof}
+\st{Theorem 18 (complete second-tier law).} Buy distinct joint marginal reports of unit cost on five nine-qubit grids as on \p{17}. Use tolerance $4\lambda/9$ with $0\le\lambda<1/80{,}001$. Set $q=1+s+2t$, $L=b_0+b_1=319{,}488$, $B=b_2=1{,}003{,}520$ and $r=q-L$. Throughout tier $j=2$ the three quantities are
+\[
+\begin{aligned}
+ P_5(q)&=216{,}981{,}504+2{,}187r,\qquad h_{\rm all}=59{,}049,\\
+ h_{\rm price}&=\begin{cases}
+  4{,}373 & r=1,\\
+  4{,}374 & 2\le r\le B-1,\\
+  2{,}673 & r=B .
+ \end{cases}
+\end{aligned}
+\]
+The first two formulas follow from Theorems 12 and 13. The third uses the finite lemmas on pp.\ 44--49. A witness is a pair of states. A price is a number of labels.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \x/\n/\labelx in {0/4373/1,5.12/4374/{2,\ldots,B-1},10.24/2673/B}{
+\fill[mist,rounded corners=4pt] (\x,0) rectangle ++(4.52,2.52);
+\node[teal] at (\x+2.26,2.03){$r=\labelx$};
+\node[ink,font=\sffamily\Large\bfseries] at (\x+2.26,1.28){\n};
+\fill[line] (\x+.38,.37) rectangle ++(3.76,.19);
+\fill[teal] (\x+.38,.37) rectangle ++({3.76*(\n/4374)},.19);}
+\end{tikzpicture}
+\end{center}
+\bd{One more class.} From $r=B-1$ to $r=B$, the optimum rises by $2{,}187$ reports and its shortest proof loses $1{,}701$ pairs. At capacity, a competing menu can no longer draw on a spare class of the same price. A smaller witness design can then exclude all competitors.
+
+\sub{Proof strategy}
+By Proposition 6 and \p{17}, take a certificate $W$ of distinct rectangle tuples $(x,y)\in\FF_3^5\times\FF_3^5$. Fix $x$. Its slice $Y_x=\{y:(x,y)\in W\}$ must meet each of the 90 two-coordinate cells $y_i=a,y_j=b$, by the deletion argument of Theorem 14. We convert small slices into explicit cheaper menus. At the first demand several slices must cooperate.
+
+\refnote{The interval is $319{,}489\le q\le1{,}323{,}008$. The result concerns the full tier with two point coordinates. The adjacent tiers have their own capacities. The central range also has the short proof on \p{43}.}
+
+\pp{42}{VI \quad / \quad UPPER BOUNDS}{Two arrays and one missing pair}
+For a word set $A\subseteq\FF_3^5$ lift every $w\in A$ to all tuples $(x,x+w)$. A tier-$i$ label sees as many lifted tuples as there are words satisfying its $i$ prescribed differences. The remaining choices of either coordinate fix $x$ uniquely.
+
+\sub{Eighteen words for the interior}
+Add a common trit modulo three to each of the following, using every shift.
+\[
+ \mathtt{00000}\quad\mathtt{00112}\quad\mathtt{01022}\quad
+ \mathtt{01201}\quad\mathtt{02210}\quad\mathtt{02121}
+\]
+For any two columns the six differences show each trit twice. Thus every ordered pair appears twice after shifting. Each label in tiers 0 and 1 hits 18 and 6 lifted tuples respectively. Every remaining label hits at most two. This gives $4{,}374$ witnesses.
+
+Allow also the deletion of a single witness. Write $w$ for the number retained and $N_0=216{,}981{,}504$ for the cost of all early classes. They supply $Lw$ hits. If a menu skips $a$ early labels and adds $b$ others, it can pass only if
+\[
+      Lw-5a+2b\ge (L+r)w,\qquad
+      N_0-a+b\ge N_0+\lceil rw/2\rceil .
+\]
+For $w=4{,}374$ this proves the full price throughout. At $r=1$ rounding gives the same result for $w=4{,}373$.
+
+\sub{Eleven words for saturation}
+\begin{center}\ttfamily
+12020\quad 20022\quad 12112\quad 00011\quad 22101\quad 00100\\
+01122\quad 10202\quad 21210\quad 02221\quad 11001
+\end{center}
+Every two-column pattern occurs and every three-column pattern occurs at most once. At $r=B$ start with all labels through tier two. Each removed label costs at least one witness hit, and each later or empty label restores at most one. The original purchase hits every witness exactly $q$ times, so a cheaper one cannot pass.
+
+\bd{Necessity.} Pad a smaller covering slice to ten words. Each column has counts $4,3,3$, giving 60 agreements over pairs of words. Each column pair has one repeated cell, so $\sum\binom{a}{2}=10$ over agreement counts $a$. Since $a\le1+\binom{a}{2}$, the total is at most $45+10$. Thus at least $11\cdot243$ witnesses are required.\qedx
+
+\pp{43}{VI \quad / \quad THE INTERIOR}{A ten-for-nine exchange}
+\st{Proposition 18.1.} For $7\le r\le B-6$, the lower bound $4{,}374$ has a direct proof. Take a slice with fewer than 18 words. Since all cells are met, some cell contains a unique word. Rename symbols and positions to put that word at $00000$ and its cell at $y_1=y_2=0$.
+
+Use classes specifying every $x$ coordinate and two $y$ coordinates. On this slice each cell is one physical label. There are $14^2\,4^3=12{,}544$ distinct copies of each such partition, since a line of a prescribed orientation has four copies. Write $z_i=\one_{\{y_i=0\}}$ and $a=\sum_i z_i$. Start from all earlier tiers and $r$ marginal classes, reserving seven bought and six unbought classes for these changes.
+
+\begingroup\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}lYrr@{}}\toprule
+\bd{Action}&\bd{Counts on this slice}&\bd{Labels}&\bd{Classes}\\\midrule
+Remove&$4z_1z_2$ from distinct copies&4&4\\
+Remove&$z_1(1-z_5)+z_2(1-z_5)+z_5(1-z_3)$&6&3\\
+Add&$(1-z_3)(1-z_4)$&4&1\\
+Add&$z_1z_3+z_1z_4+z_2z_3+z_2z_4+z_4z_5$&5&5\\\bottomrule
+\end{tabularx}
+\endgroup
+
+The term $z_1(1-z_5)$ removes the labels for $(y_1,y_5)=(0,1),(0,2)$ in one class. In contrast the four identical incidences $z_1z_2$ use distinct copies. Subtracting the first two rows from the last two gives
+\[
+             \Delta(y)=\tfrac12(a-1)(a-2)-5z_1z_2.
+\]
+Off the exceptional cell this is nonnegative for every integer $a$. Inside that cell the unique witness has $a=5$, giving $\Delta=1$. No other slice loses hits. The cheaper purchase still passes every witness, contradicting sufficiency. Thus every slice contains at least 18 words.\qedx
+
+\note{\bd{Where the endpoints enter.} Close to the first demand there may be too few bought classes for this exchange. Close to the last there may be too few unused classes. The two directions call for different ways of rearranging the same cells.}
+
+\pp{44}{VI \quad / \quad THE FIRST DEMANDS}{Covering sixteen words}
+\st{Lemma 18.2.} Any set of at most 16 ternary words of length five is covered by eight two-coordinate cells. Any set of at most 17 can be covered twice by 17 cells, counting repetitions.
+
+\pf Pad to 16 distinct words. Join two if they agree in at least two positions. One cell covers either an edge or a singleton. Three words in one cell will be called a triple. For a graph on $n$ vertices the Tutte--Berge formula gives
+\[
+ n-2\nu=\max_{S}\{\operatorname{odd}(G-S)-|S|\},
+\]
+where $\nu$ is the matching number and $\operatorname{odd}$ counts odd components. We use the small enumerations specified on \p{46}.
+
+\bd{Cuts.} One vertex from each component gives independent anchors. There are at most six. If at least five components remain, every component is a singleton. Indeed any additional vertex sees at most one of five selected anchors. It cannot see just one, and the unique possible vertex seeing none could only be isolated, since there is no second such vertex. Thus cuts requiring five or more components below are impossible. For $s=|S|$ in these cuts the graph has at least $n-(6-d)$ remaining vertices when the required excess of odd components is $d$. In each use this number exceeds six.
+
+\bd{Ten words cost at most six cells.} Four disjoint edges suffice. Otherwise $d\ge4$ forces $s=0$ and four odd components. Their sizes are $(1,1,1,7)$, $(1,1,3,5)$ or $(1,3,3,3)$. The latter two are excluded by \p{46}. In the first case every seven opposite the three singleton anchors fit in three cells. Cover the singletons separately.
+
+\bd{Thirteen words cost at most seven cells.} A triple leaves ten. Without a triple, a matching of six suffices. Otherwise $d\ge3$. At $s=0$ there are three odd components. Merge any even component into an odd one. At $s=1$ there are four odd components. All resulting groups have no cross edges and no triple. The tests on \p{46} exclude all these sizes.
+
+\bd{Sixteen.} A triple leaves thirteen. The case without a triple is proved on \p{45}. Finally pad to 17, choose two words sharing a cell by pigeonhole, and omit first one and then the other. Two eight-cell covers plus the shared cell give two hits everywhere.\qedx
+
+\pp{45}{VI \quad / \quad THE MATCHING ARGUMENT}{Completing an odd component}
+\st{Proof of Lemma 18.2, continued.} Suppose 16 words contain no triple and there is no perfect matching. For a Tutte--Berge cut of size $s$, at least $s+2$ odd components remain. In any fixed two-column projection the nine cells have capacity two. Different components occupy disjoint cells, since a shared cell is an edge.
+
+Exactly $18-(16-s)=s+2$ slots are vacant. Every odd component accounts for at least one, since its occupied cells cannot all be full. Consequently there are exactly $s+2$ odd components. Each has one singly occupied cell in every projection. There are no empty cells and all other cells are full.
+
+\sub{One extra row fills all ten projections}
+In a given odd component each column has exactly one symbol of odd multiplicity. To see this, pair it with any other column and sum the projected counts. The unique singleton cell identifies that odd symbol. These five odd symbols therefore form a word whose every two-coordinate projection lands precisely on the corresponding singleton. Add that word to its component.
+
+We have constructed an 18-row array with index two. Every occupied cell within each component now has both rows there. Initially we allow repeated rows. Fix an indexed row and let $a$ count its agreements with each of the other 17 rows in turn. Each symbol occurs six times per column, and each pair of columns supplies one further matching row. Hence
+\[
+    \sum a=25,\qquad \sum\binom a2=10,\qquad
+    \sum \frac{(a-1)(a-2)}{2}=10-25+17=2 .
+\]
+The last summands are nonnegative integers. Four or more agreements would already contribute at least three, so all rows are distinct.
+
+\sub{Why a split is impossible}
+Within one component a positive symbol multiplicity is even. If it were two, the two rows would have to match in every other column because their projected cells are full within that component. They would coincide. Every positive multiplicity is therefore at least four. Six occurrences cannot be split between two components.
+
+Every symbol in any column occurs together with every symbol of any other column. They must all lie in the same component. This contradicts the existence of at least two odd components and proves the perfect matching assertion.\qedx
+
+\refnote{This part uses only the projection counts and the matching formula. Finite enumeration is used in the smaller residual problems and in the exchange across two slices.}
+
+\pp{46}{VI \quad / \quad FINITE LEMMAS}{Small cuts and bridges}
+\st{Separated groups.} A group is a nonempty set of distinct words. Different groups may have no pair agreeing twice. Choose one anchor per group. Generate independent sets of anchors from $00000$ by adjoining each admissible word and identifying equivalent sets. For every row permutation rename symbols separately in each column by first appearance, sort the columns, and keep the lexicographic minimum. This removes exactly the symmetries of column permutation, symbol relabeling and row permutation. Deleting a row shows inductively that every orbit occurs.
+
+For one through seven anchors the numbers of orbits are $1,2,5,2,1,1,0$. For the unique five-anchor orbit, scanning the other 238 words gives one with zero neighbors and none with one. Assign anchors to groups in every order. Fill each group in increasing word order, excluding the anchors, neighbors of other groups and, where required, a third occurrence in any cell. The following counts refer to possible \emph{size lists} and how many admit a completion.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+\bd{Odd group sizes, in increasing order}&\bd{Lists}&\bd{Feasible}\\\midrule
+Ten in four groups, largest at most five&2&0\\
+Twelve in four groups, no triple&5&0\\
+Thirteen in three groups, no triple&5&0\\\bottomrule
+\end{tabularx}
+\end{center}
+Opposite three anchors the five possible pool sizes are $0,12,6,0,0$. For each of the $\binom{12}7=792$ seven-subsets, branch on the ten cells containing its least remaining word, remove the covered words and recurse. All admit a three-cell cover.
+
+\st{Lemma 18.3 (bridge).} If $A,B\subseteq\FF_3^4$ each show every symbol in every column, some cross pair agrees at least twice.
+
+\pf Otherwise normalize a word of $A$ to $0000$. Pick a word of $B$ with zero in each specified position. Each has no other zero. For all $8^4$ choices retain as candidates for $A$ the words agreeing at most once with each pick. Only 16 lists still show every symbol. Force $0000$ and every unique provider of a column symbol. In all 16 cases the words compatible with these forced rows fail to show every symbol in $B$.\qedx
+
+\refnote{The script \texttt{boundary/small.py} carries out the full finite reductions. The tests do not assume that words within one separated group form a clique.}
+
+\pp{47}{VI \quad / \quad ONE CLASS IN HAND}{Saving one witness, and only one}
+\st{First demand, $r=1$.} Choose an optimal purchase with one tier-two class fixing all $x$ and two $y$ coordinates. On any single slice its nine labels form a partition. Removing the nine and reinserting at most eight cells from Lemma 18.2 rules out $|Y_x|\le16$. Each new cell is a label from a spare class of the required shape.
+
+Suppose $|W|\le4{,}372$. At least two more slices have size 17 than have size above 18, since the total deficit relative to 18 per slice is at least two. Order the 243 row indices cyclically with consecutive words differing in just one coordinate. Start with $0,1,2$. Given a cycle $v_i$ indexed from zero, replace $v_i$ by its three extensions in last-coordinate order $-i,1-i,2-i$ modulo three. Successive blocks meet at the same last trit, including the wrap since the cycle length is divisible by three.
+
+Deleting $b$ heavy slices leaves at most $\max(1,b)$ runs. Thus two size-17 slices are joined by a simple path with only size-18 interiors. Choose consecutive such endpoints within a run.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \x/\a in {0/17,2.7/18,5.4/18,8.1/17}{
+ \fill[mist,rounded corners=2pt] (\x,0) rectangle ++(1.96,1.12);
+ \node[ink] at (\x+.98,.78){\a};\node[teal,font=\sffamily\scriptsize] at (\x+.98,.33){16 left};}
+\foreach \x in {1.68,4.38,7.08}{\draw[copper,very thick] (\x,.56)--++(1.28,0);\fill[copper](\x,.56)circle(2.5pt);\fill[copper](\x+1.28,.56)circle(2.5pt);}
+\node[align=left,anchor=west,text width=4cm,font=\small] at (10.44,.56){Three shared labels\\replace four local ones.};
+\end{tikzpicture}
+\end{center}
+At an edge changing coordinate $j$, prescribe a common $y_j$ symbol. Each endpoint slice restricted to it shows every symbol on each remaining axis, by the two-column covering condition. Lemma 18.3 supplies words agreeing in two more places. Use one label fixing $y_j$ instead of $x_j$, fixing $x$ elsewhere, and fixing both entries at the two further agreements. It covers both chosen witnesses. At an internal vertex choose the outgoing symbol different from the incoming word's value at the outgoing axis. This uses distinct words there.
+
+On $v$ path vertices withdraw $9v$ labels from the original class. After the bridges, 16 designated words per vertex remain. Replace by at most $8v+v-1$ labels. Extra hits outside the path are harmless. Even $9\cdot243-1$ new labels fit the spare copies of any one shape. The saving contradicts sufficiency. Thus $4{,}373$ is exact.\qedx
+
+\pp{48}{VI \quad / \quad THE LAST SPARE CLASS}{Reversing the exchange}
+\st{Interior with room to add.} Let $2\le r\le B-17$. Suppose some slice has at most 17 words. Buy two copies of a class fixing $x$ and two $y$ coordinates. Omit 17 classes reserved for the replacements, then fill the other $r-2$ places arbitrarily. Withdraw both nine-label partitions on this slice. The double cover in Lemma 18.2 restores the two hits per witness with at most 17 labels, a strict saving. Repeated cells use distinct class copies.
+
+\st{Interior with room to remove.} Let $10\le r<B$. If some slice has at most 17 words, use Lemma 18.4 below to select ten cells with disjoint traces on it. Buy those labels' ten separate classes and leave one more class of the same all-$x$ orientation unused. Remove the ten labels on the slice. Each witness loses at most one hit. Add the nine labels on this slice from the unused class. Again there is a saving. Both exchanges leave other slices unchanged.
+
+These intervals overlap and cover the entire interior. Together with pp.\ 42 and 47 this proves Theorem 18 subject to the following finite lemma.
+
+\sub{A packing on a short slice}
+\st{Lemma 18.4.} If $Y\subseteq\FF_3^5$ meets every two-coordinate cell and $|Y|\le17$, ten distinct cells have pairwise disjoint traces on $Y$.
+
+\pf Pad to 17 distinct words. Disjointness persists upon restriction. Mark each word occurring alone in some cell and call the marked set $S$. At least one is marked because nine cells cannot each contain two words. If two marked words agree twice, take the nine cells of that projection and replace their common cell by one singleton cell for each word. This gives ten.
+
+Otherwise $S$ is independent. Each of its $s$ words can supply a singleton trace. Call a cell \emph{plain} when it avoids $S$. Every plain cell contains at least two of the remaining $17-s$ words, since a singleton there would itself be marked. The enumeration on \p{49} finds $10-s$ disjoint plain traces for every possible remainder. Adjoining the $s$ singleton traces finishes the proof.\qedx
+
+\note{\bd{The change at capacity.} The second exchange requires exactly one unused partition. Its disappearance at $r=B$ is why the proof based on eleven words per slice becomes sufficient there.}
+
+\pp{49}{VI \quad / \quad THE FINITE CERTIFICATE}{Checking every remaining table}
+For each independent anchor orbit on \p{46}, enumerate sets $T$ of $17-s$ words outside $S$ hitting every plain cell at least twice. This relaxes the requirement that $S$ be exactly the singleton words. The computation checks disjoint traces only in the plain cells. No numerical optimization tolerance enters the proof.
+
+\sub{A bound that can be verified before branching}
+Assign nonnegative integer weights $w_c$ to the plain cells and zero to the rest. Put $M=\max_v\sum_{c\ni v}w_c$. If $n_c$ words already chosen meet $c$, the remaining budget is
+\[
+ D=(17-s)M-2\sum_c w_c
+ -\sum_{\text{chosen }v}\left(M-\sum_{c\ni v}w_c\right)
+ -\sum_c w_c\max(0,n_c-2).
+\]
+Each added word spends its load deficit and any new excess. This cost never decreases for an unchosen word. A valid completion ends at zero, so discard a branch with negative budget or too few affordable words. At a deficient cell branch on the first incident word still to be selected, excluding all earlier possibilities. If no deficiency remains, enumerate \emph{all} extensions to the required size. At a full table branch over disjoint traces.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{.99\linewidth}{@{}lYrr@{}}\toprule
+\bd{$s$}&\bd{Initial budgets by orbit}&\bd{Tables}&\bd{Failures}\\\midrule
+1, 2&$-4$ and $-2,-5$&0&0\\
+3&$-2,0,-10,-24,-8$&0&0\\
+4&$11{,}960,0$&182&0\\
+5&$35{,}974$&2,762&0\\
+6&$36{,}000$&13,476&0\\\midrule
+&\bd{Total}&16,420&0\\\bottomrule
+\end{tabularx}
+\end{center}
+A second program works directly from residual demand. It chooses all still-needed providers of a deficient cell together, pruning when the best remaining row scores cannot cover the outstanding weighted sum. The two sorted lists agree entry for entry. A separate trace test branches on whether to skip a word or take a trace containing it.
+
+\refnote{These counts fix one representative for each marked set orbit. Completions are labeled, with no further symmetry quotient. The data in \texttt{boundary/d2.in} are checked against the generated orbits. Theorem 18 uses this finite computation.}
+
+\pp{50}{VI \quad / \quad GENERAL DESIGNS}{Which tiers have the shortest proofs?}
+\st{Corollary 19.} For every feasible demand of Theorem 14 the equality cases are exactly
+\[
+   h_{\rm price}=3^{k+j}\quad\Longleftrightarrow\quad
+   j\in\{0,1,k-1,k\}\quad\text{or}\quad(k,j)=(4,2).
+\]
+\pf The constructions and strength-two obstruction are on \p{22}. If $j\ge3$ and $k\ge j+2$, fix $j-3$ positions in an index-one array and retain five of the remaining columns. We obtain 27 rows, determined by any three positions. Their distance is at least three, so disjoint radius-one balls would occupy $27(1+5\cdot2)=297$ places in a space of size 243.\qedx
+
+This is the ternary index-one classification applied to the price problem. For the general bound compare Bush, as presented in \href{https://www.site.uottawa.ca/~lucia/CA06/TutorialStinson.pdf}{Stinson's tutorial}, Theorem 6. The proof above needs no linearity.
+
+\sub{Meeting a box versus proving a price}
+Write $C_j$ for the least number of words in $\FF_3^k$ displaying all patterns on each $j$ columns. Then the fewest tuples meeting every tier-$j$ label number exactly $3^kC_j$. Each fixed $x$ needs such a covering array. Conversely the lift of an optimal array works because a box prescribes $j$ differences. This projection test is a covering-array problem. See \href{https://arxiv.org/abs/1901.05386}{Moura, Raaphorst and Stevens} for covering specified families of columns.
+
+\st{Saturation criterion.} At $q=\sum_{i\le j}b_i$, if some minimum covering array has no repeated pattern on any $j+1$ columns, then $h_{\rm price}=3^kC_j$. Every removed early or marginal label loses at least one hit on its lift. Each unused label restores at most one, exactly as on \p{42}. This includes $j=k$, with no later useful label.
+
+\note{\bd{Five-grid consequence.} Throughout tier two, the projection test alone always costs $2{,}673$. At every interior demand the extra $1{,}701$ witnesses defend against rearrangements that test several labels together. The physical rows and the family of marginal boxes stay fixed.}
+
+\refnote{The eleven-row covering number is known. See Cohen, Colbourn and Ling, \href{https://cse.unl.edu/~myra/papers/auga.pdf}{the covering-array example}, and the sources indexed under 15 in the accompanying comparison ledger.}
+
+\pp{51}{VI \quad / \quad TRANSFER}{Turning moments into purchases}
+Let $s_j$ be the least support size of a probability measure on $\FF_3^k$ with uniform projections on every $j$ columns. Under the conditions of Theorem 14, for $L=\sum_{i<j}b_i$ and $r=q-L$ we have
+\[
+              3^k C_j\le h_{\rm price}\le 3^k s_j .
+\]
+\pf Give each lifted tuple $(x,x+w)$ weight $3^j p(w)$. Total mass is $c_j$. A tier-$i$ label has mass $3^{j-i}$ if $i<j$ and at most one otherwise, by the projection constraints. Apply the incidence inequality on \p{20}. The count charges only the actual pairs on the support.\qedx
+
+\sub{When there is enough room to exchange labels}
+For each slice support $Y$ admitting no such measure, separate the uniform moment vector from the convex hull of the cell indicator vectors of $y\in Y$. Strict separation, shifting by an intermediate constant and rational approximation followed by clearing denominators give integers $d_{J,a}$ with
+\[
+    \sum_{J,a}d_{J,a}\one_{\{y_J=a\}}\ge0\quad(y\in Y),
+    \qquad \sum_{J,a}d_{J,a}<0 .
+\]
+Here $|J|=j$. A constant is the sum of the cells on one projection times that constant. Each cell has uniform mean $3^{-j}$, proving the second sign. For empty $Y$ a negative single coefficient works.
+
+Choose one such vector for each deficient support. Let $T$ be the largest sum of absolute coefficients, or zero if there are none. If $r$, $b_j-r$ and the class supply $14^j4^{k-j}$ per fixed all-$x$ shape are all at least $T$, start with an optimal menu containing the negative copies and excluding the positive copies. Trade the labels on this slice according to $d$. The first inequality preserves its witnesses, and the second saves at least one label. Hence every slice must support the measure and $h_{\rm price}=3^k s_j$. This threshold can exceed actual supply.
+
+\st{Rounding at entry.} A simple array of index $a$ has $a3^j$ words and shows every $j$-pattern $a$ times. Delete any $u$ lifted pairs with $ru<a$. All earlier labels still hit at least $a$ retained pairs, and all others at most $a$. Beyond the early cost, the required extra price is at least $\lceil r(ac_j-u)/a\rceil=rc_j$. The first case of Theorem 18 realizes this saving sharply.
+
+\refnote{For background on small supports for uniform projections compare \href{https://arxiv.org/abs/1204.5662}{Austrin and H\aa stad}. A real separation inequality becomes a physical exchange only after the inventory check.}
+
+\pp{52}{VI \quad / \quad PROOF COMPLEXITY}{An easy purchase can cost a hard proof}
+\sub{Every finite cover occurs at price two}
+Take a nonempty finite universe $X$ covered by sets $S_i$. Add a report $\star$ of price two and a report of price one for each $x\in X$. Witness $i$ has row
+\[
+                 E_i=\{\star\}\cup(X\setminus S_i).
+\]
+Use the two-case message construction of \p{40}. At unit demand the star is feasible. No singleton $x$ is feasible. Hence the optimum is two. A list proves that price precisely when the corresponding sets $S_i$ cover $X$. Minimizing evidence here is the general finite set-cover problem even though the optimal purchase is given.
+
+\sub{A bound from private counterexamples}
+Assume unit prices, demand $1\le q\le C<\infty$, and largest minimal-row size $a$. Let $W$ be a smallest price proof selected from $\cE_b$. For each $E_i\in W$, some cheaper purchase $V_i$ passes all other retained rows and fails this one, by indispensability. Consequently
+\[
+ |E_i\cap V_i|<q,\qquad |E_i\cap V_\ell|\ge q\ \ (i\ne\ell),
+ \qquad |V_i|\le C-1 .
+\]
+Pad individual sets to sizes $a,C-1$ with fresh private elements. F\"uredi's threshold set-pair bound, as stated in \href{https://www.sciencedirect.com/science/article/pii/S0097316515000047}{Theorem 3.2 of Balogh et al.}, and Proposition 6 give
+\[
+ \left\lceil C/q\right\rceil\ \le\ h_{\rm price}\ \le\
+ \min\!\left\{|\cE_b|,\binom{a+C-2q+1}{a-q+1}\right\}.
+\]
+When $C=q$, any one row forces that price. The bounds then coincide.
+
+\sub{How to compare a claim about recursion}
+The price-preserving subfamily is an essential set in \href{https://staff.polito.it/giuseppe.calafiore/Documenti/Papers/SIAM\%20published\%20version.pdf}{Calafiore's sense}. The reverse construction on \p{40} can be compared with \href{https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/sagt10cos.pdf}{Meir, Bachrach and Rosenschein} on representing costs by covers. Here the full price function on witness lists recovers a specified error function, with the auxiliary label count fixed by the jumps. A single optimal list discards information.
+
+\refnote{The three questions recur because a verifier can itself have an observation problem. No fixed number of measurements or minimal instruction alphabet follows from that equivalence.}
+\endgroup

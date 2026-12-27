@@ -1,0 +1,137 @@
+\sectionstart{VII}{VII. The largest possible decrease}
+\begingroup
+\fontsize{11.9}{15.72}\selectfont\setlength{\parskip}{7.3pt}
+\pp{53}{VII \quad / \quad EXTREMAL LAW}{How far can proof cost fall?}
+Hold the catalogue, target, tolerance and unit prices fixed. Increase the required number of distinguishing reports from $q$ to $q+1$. This amounts to requiring protection against one additional located erasure. An optimal purchase must get more expensive. Its shortest proof can lose almost an exponential factor in the number of reports available.
+
+Use $N$ labels and a nonempty family of required rows, with a finite optimum at $q+1$. Let $C_d$ be the minimum purchase size at demand $d$, and $H_d$ the fewest rows that preserve $C_d$. By Proposition 6 these are exactly the scalar price and its shortest pair count. Put $B_N=\binom N{\lfloor N/2\rfloor}$. Maximize $H_q/H_{q+1}$ over all such families, denoting the result by $R_N(q)$.
+
+\st{Theorem 20 (sharp decrease and stability).} For every fixed positive integer $q$, as $N\to\infty$,
+\[
+        \boxed{\displaystyle R_N(q)=(1+o(1))\,2^{1-q}\frac{B_N}{N}.}
+\]
+The same equivalent holds if we impose $C_{q+1}=C_q+1$. A single diagonal observable with one exact marginal per omitted qubit attains the equivalent. All its lower witnesses can be chosen separable.
+
+Moreover, for any sequence attaining the equivalent, let $F$ be \emph{any} shortest proof at $q+1$. Then
+\[
+ C_q=N/2+o(\sqrt N),\qquad |F|\sim C_{q+1}\sim N/2,\qquad
+ H_q\sim 2^{-q}B_N .
+\]
+After deleting $o(N)$ rows of $F$, the remaining rows form a sunflower with a core of exactly $q$ labels. In other words they all contain a common $q$-set, and their parts outside it are pairwise disjoint.
+
+\sub{The question behind the constant}
+The $B_N$ scale comes from counting purchases of a fixed size. The factor $2^{-q}$ arises because a positive fraction of those purchases can survive the stronger proof at the old demand only by nearly always containing a common $q$-set. The denominator counts the rows needed at the higher demand. Pages 54--55 give the construction. Pages 56--58 prove the upper bound and its stability.
+
+\refnote{The theorem measures individual pair witnesses in the verifier of \p{9}. The catalogue may have exponentially many distinct disagreements. Nothing here makes an exponential lower bound on the length of a symbolic proof.}
+
+\pp{54}{VII \quad / \quad CONSTRUCTION}{One common core and two prices}
+Let $I=C\sqcup V$ with $|C|=q$, $|V|=n$. Take $m\ge3$, $n\ge2m-2$, choose distinct $a_1,\ldots,a_m$ in $V$ and $c\in C$. Use exactly these rows
+\[
+ A_i=C\cup\{a_i\},\qquad
+ D_W=(C\setminus\{c\})\cup(V\setminus W)
+       \quad (W\subset V,\ |W|=m-2).
+\]
+They are incomparable. Put $K=q+m-2$.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+\bd{Demand}&\bd{Price}&\bd{Price proof}&\bd{Complete proof}\\\midrule
+$q$&$K+1$&$m+\binom n{m-2}$&$m+\binom n{m-2}$\\
+$q+1$&$K+2$&$m-1$&$m$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\bd{First line.} A size-$K$ purchase passing all $A_i$ must contain $C$. Missing one core label would force all $m$ designated labels, already costing $K+1$. Thus it is $C\cup W$ and fails exactly $D_W$. Conversely $C$ plus any $m-1$ outside labels works. To isolate $A_i$, take $C\setminus\{c\}$ and all designated labels except $a_i$. This costs $K$ and passes all other rows. Every row is indispensable.
+
+\bd{Second line.} Each $A_i$ now forces every one of its labels. Their union passes all $D_W$ and costs $K+2$. Omitting just $a_i$ from the full catalogue isolates $A_i$ since $n\ge2m-2$. Thus the $m$ small rows give the shortest complete test. For price alone take $m-2$ small rows and $D_W$ for their designated set $W$. Those small rows force $C\cup W$, and $D_W$ forces two more labels.
+
+\bd{Why fewer fail.} Suppose a list has $g$ small and $b$ other rows, $g+b\le m-2$. Include $C$ and the $g$ designated labels. Complete to $K+1$ by choosing $d=m-1-g$ more outside labels. Each listed $D_W$ forbids at most $n-m+2$ completions, since failure requires all $m-2$ members of $W$ among the $m-1$ outside labels. Put $u=n-m+1\ge d$. Then
+\[
+     \frac{\binom{u+d}d}{u+1}=\prod_{j=2}^{d}\frac{u+j}{j}
+              \ \ge\ 2^{d-1}> d-1\ge b .
+\]
+At least one completion passes the list, proving the table.\qedx
+
+\pp{55}{VII \quad / \quad REALIZATION}{One observable, no tag register}
+Set $n=N-q$, $m=\lfloor n/2\rfloor+1$. For fixed $q$ the ratio on \p{54} is
+\[
+       \frac{m+\binom n{m-2}}{m-1}
+       \ \sim\ \frac{2^{-q}B_N}{N/2}.
+\]
+Indeed $m-2$ is one below the central index on $n$ labels, and each fixed decrement in the number of labels halves the central binomial coefficient asymptotically.
+
+\sub{The same decrease on physical marginals}
+On $N$ qubits let $Z_S=\prod_{i\in S}Z_i$ and let report $i$ give the full marginal omitting qubit $i$. For the row family $\mathcal E$ of \p{54} take
+\[
+ \begin{aligned}
+ O&=\sum_{E\in\mathcal E} Z_{I\setminus E}\\
+  &=\sum_{j=1}^m Z_{V\setminus\{a_j\}}
+      + Z_c\,[z^{m-2}]\prod_{i\in V}(1+z Z_i).
+ \end{aligned}
+\]
+Here $[z^r]$ extracts a polynomial coefficient. All Pauli terms commute and are distinct and traceless. The compact expression uses no register indexing the rows. Ask for $\tr(\rho O)$ on all density matrices at any absolute tolerance $0\le b<1$.
+
+For row $E$ use the diagonal states $\rho_\pm=2^{-N}(\one\pm Z_{I\setminus E})$. They are uniform mixtures of computational basis strings of opposite parity on the indicated support. Orthogonality gives half-gap one. Partial trace preserves the difference precisely for omitted labels in $E$. Conversely, any two states with different answers disagree on some term, hence on all reports containing its support. Therefore the minimal physical rows are exactly $\mathcal E$. Recover every term by majority of its surviving reports and add. If a bounded-norm observable is preferred, divide $O$ and the tolerance by $|\mathcal E|$.
+
+\note{\bd{Nine qubits.} Take $q=3,n=6,m=4$. A 19-term observable has price six proved by 19 pairs. One further erasure raises the price to seven and cuts the proof to three pairs. The complete test then takes four. These are one-qubit omissions, a different experiment from the regional grid on \p{12}.}
+
+\refnote{Labels remain distinct even if two give equivalent information about the target. A report supplies an exact marginal, and the charged failures occur at labels. These conventions also govern the general upper bound.}
+
+\pp{56}{VII \quad / \quad FORCING A CORE}{Many surviving purchases force a core}
+\st{Lemma 20.1.} Let $q$ be fixed, $K/N\to1/2$ and $F$ a family of $O(N)$ rows, each of size at least $q+1$. Suppose its minimum $(q+1)$-hit purchase has size at least $K+2$. If a fraction at least $\delta>0$ of the $K$-subsets hit every row at least $q$ times, then
+\[
+     |F|\ge K+2-o(N).
+\]
+There exists a $q$-set $C$ such that all but $o(\binom NK)$ of those successful $K$-subsets contain $C$. The core may depend on the catalogue.
+
+\pf Fix $0<\epsilon<1/12$. Choose a constant cutoff $b$ so that all rows larger than $b$ can jointly receive $q+1$ hits using at most $2\epsilon N$ labels. Indeed sample each label with probability $\epsilon$ and repair any deficient row with at most $q+1$ additions. The expected cost is bounded by
+\[
+ \epsilon N+(q+1)|F|\Pr\{\operatorname{Bin}(b,\epsilon)\le q\}.
+\]
+The second term is at most $\epsilon N$ for large fixed $b$. This proves existence. Call the remaining rows small.
+
+\sub{A bounded set meets every small row $q$ times}
+For an increasing event on subsets, its probability under independent sampling at rate $2/3$ is at least its uniform $K$-set probability times $\Pr\{\operatorname{Bin}(N,2/3)\ge K\}$. Condition on sample size and couple by a random ordering. The last factor tends to one. In particular the $q$-hit event has independent probability at least $\delta/2$ for large $N$.
+
+Start with $D=\varnothing$. Among small rows $E$ with $|D\cap E|<q$ choose a maximal disjoint family of residuals $E\setminus D$. If its size is $l$, success requires hitting each residual and has probability at most $(1-3^{-b})^l$ by independence. Thus $l$ is bounded in terms of $b,\delta$. Add their union to $D$. Maximality gives every deficient row at least one new hit. After $q$ rounds $|D|=O_{b,q,\delta}(1)$ and every small row has at least $q$ hits.
+
+One additional label per small row plus the large-row purchase suffices. Hence $K+2\le |D|+|F|+2\epsilon N$. Letting $\epsilon$ decrease after taking the limit proves the size bound.
+
+\pp{57}{VII \quad / \quad UPPER BOUND}{Why the coefficient is exact}
+\st{Completion of Lemma 20.1.} Fix one small $\epsilon$ and the corresponding $D$. Consider the small rows with exactly $q$ hits in $D$. A maximum disjoint collection of their residuals has size $\Omega(N)$. Otherwise its union, of size at most $b$ times the collection size, would supply every missing hit by maximality. Together with $D$ and the large-row purchase this would cost less than $K+2$.
+
+There are only constantly many $q$-sets in $D$. Thus linearly many rows have the same intersection $C$ with $D$ and pairwise disjoint nonempty residuals. If a successful $K$-subset misses any given $c\in C$, it must meet every such residual. Conditional on missing $c$, use the comparison of \p{56} on the remaining $N-1$ labels. The probability of hitting all residuals is at most $(1-3^{-b})^{\Omega(N)}/(1-o(1))$. Sum over the $q$ possible omissions. This proves the core assertion.\qedx
+
+\sub{Upper bound in Theorem 20}
+Now take $K=C_q-1$ and a shortest proof $F$ at demand $q+1$. Its minimum price equals $C_{q+1}\ge K+2$, since deleting one label from a $(q+1)$-hit purchase leaves $q$ hits. Write $T$ for the $K$-subsets passing $F$ at demand $q$. We have
+\[
+ H_q\le\binom NK,\qquad H_q\le |F|+|T|,\qquad |F|\ge(K+2)/(q+1).
+\]
+For the first inequality choose one failed row per $K$-subset. For the second, retain $F$ and add one failed row per survivor. Smaller purchases extend to size $K$. The last inequality is Proposition 6.
+
+It suffices to consider sequences with $H_q/|F|\ge c B_N/N$ for some constant $c>0$. The first and last bounds force $K/N\to1/2$, since outside any fixed central band the binomial loses an exponential factor. Then $|F|=O(N)$ and $H_q=\Omega(B_N)$, so $T$ has positive density. Lemma 20.1 gives $|F|\ge(1/2-o(1))N$ and
+\[
+          |T|\le\binom{N-q}{K-q}+o\left(\binom NK\right)
+             =(2^{-q}+o(1))\binom NK .
+\]
+Combining the bounds proves the claimed equivalent with the construction on \p{55}.\qedx
+
+\pp{58}{VII \quad / \quad STABILITY}{What near equality forces}
+Suppose the ratio achieves $(1+o(1))2^{1-q}B_N/N$. Every leading inequality on \p{57} must then be sharp. In particular
+\[
+ |F|\sim N/2,\qquad H_q\sim |T|\sim2^{-q}B_N,\qquad
+                    \binom NK/B_N\to1.
+\]
+The product of successive binomial ratios forces $|K-N/2|=o(\sqrt N)$. Indeed, by reflection let $K=\lfloor N/2\rfloor-d$. Each step $i=0,\ldots,d-1$ contributes $(\lfloor N/2\rfloor-i)/(\lceil N/2\rceil+i+1)\le \exp(-(2i+1)/(N+1))$. The product is at most $\exp(-d^2/(N+1))$.
+
+\sub{The same labels appear in almost every row}
+Choose the core $C$ of Lemma 20.1. Almost every $K$-set containing $C$ belongs to $T$, by the counts above. For any fixed $b$, every row of size at most $b$ must contain $C$ for all sufficiently large $N$. Otherwise a positive fraction of $K$-sets containing $C$ would avoid all at most $b$ other labels of this row, giving fewer than $q$ hits. This fraction is bounded below because $K/N\to1/2$.
+
+Given $\epsilon>0$ choose $b$ by the large-row argument of \p{56}. Buy $C$, a purchase of at most $2\epsilon N$ for the large rows, and one further hit for each small row. Whenever two small rows intersect outside $C$, one further hit serves both. Let $l$ be the size of a maximal matching of these intersecting pairs, and $M$ the number of large rows. Then
+\[
+      K+2\le C_{q+1}\le q+2\epsilon N+|F|-M-l .
+\]
+Thus $C_{q+1}\sim N/2$ and $M+l\le2\epsilon N+o(N)$. Delete the large rows and both ends of each matched pair. The remaining rows are disjoint outside $C$. For every fixed $\epsilon$ the least deletion count is at most $4\epsilon N+o(N)$, proving stability.\qedx
+
+\refnote{The argument uses the ordinary essential-set and transversal viewpoints. Compare \href{https://arxiv.org/abs/1910.07672}{Geng, Xie and Modarresi} and \href{https://dmtcs.episciences.org/3397}{Stehl\'ik} on critical hypergraphs. The conclusion concerns a change of demand in one fixed catalogue. All limits hold for fixed $q$.}
+\endgroup

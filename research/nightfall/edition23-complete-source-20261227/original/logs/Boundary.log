@@ -1,0 +1,6 @@
+'Nightfall.safeTrit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.oneFails' depends on axioms: [propext]
+'Nightfall.nextWidth' depends on axioms: [propext, Quot.sound]
+'Nightfall.oddEntry' depends on axioms: [propext, Quot.sound]
+'Nightfall.pathSaving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.tierCases' depends on axioms: [propext, Classical.choice, Quot.sound]

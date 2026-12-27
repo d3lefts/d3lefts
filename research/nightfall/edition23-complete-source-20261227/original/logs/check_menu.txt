@@ -1,0 +1,3 @@
+PASS unrestricted 603 distinct eligible pairs 33 24 axis sizes, minimum / maximum hits 65 65
+PASS cartesian 792 distinct eligible pairs 24 33 axis sizes, minimum / maximum hits 72 72
+PASS independent lower bounds for demand 65

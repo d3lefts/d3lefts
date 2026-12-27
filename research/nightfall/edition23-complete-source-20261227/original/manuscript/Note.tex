@@ -1,0 +1,29 @@
+\input{layout}
+\renewcommand{\seriesname}{Theorem 20 \enspace / \enspace Edition 23}
+\renewcommand{\shorttitle}{The cost of proving a price after one more erasure}
+\hypersetup{pdftitle={The largest fall in proof cost after one more erasure},pdfsubject={An extremal law and stability theorem for minimum price certificates}}
+\begin{document}
+\start
+\pdfbookmark[0]{The largest fall in proof cost after one more erasure}{first}
+\eyebrow{DISCRETE MATHEMATICS \qquad / \qquad QUANTUM INFORMATION}
+{\bfseries\fontsize{26}{30}\selectfont The largest fall in proof cost\\after one more erasure\par}
+\textbf{Devin J. Wright}\hfill\mini{NIGHTFALL Research \quad / \quad 27 December 2026}
+\halfline
+A purchase is a set of distinct labels. Each required distinction specifies a row of labels that reveal it. Buy enough labels to meet every row at least $q$ times. After finding an optimal purchase, how many of the rows must one exhibit to prove that no cheaper purchase works?
+
+\note{\bd{A nine-label example.} Let $C=\{1,2,3\}$. Use four rows $C\cup\{i\}$ for $4\le i\le7$. Add every row consisting of $\{2,3\}$ and four elements of $\{4,\ldots,9\}$. At three hits, six labels suffice and all 19 rows are indispensable. At four hits the price rises to seven, yet three rows prove it. Pages 3--4 give the construction and a physical realization.}
+
+\sub{The model and its observation meaning}
+Let $\mathcal E$ be a nonempty family of subsets of $[N]$, each of size at least $q+1$. Define
+\[
+ C_d(\mathcal E)=\min\{|U|:\ |U\cap E|\ge d\quad(E\in\mathcal E)\},\quad
+ H_d=\min\{|\mathcal F|:\ \mathcal F\subseteq\mathcal E,\
+ C_d(\mathcal F)=C_d(\mathcal E)\}.
+\]
+A complete test, in contrast, preserves every feasible and infeasible purchase. All labels cost one. For a scalar score at tolerance $b$, each pair of cases differing by more than $2b$ supplies the row of unequal deterministic reports. A common surviving record after $d-1$ erasures is possible exactly when the purchased row has fewer than $d$ hits. If all rows pass, every surviving score fibre has diameter at most $2b$. Its midpoint achieves error at most $b$. Every finite row family can also be realized directly by giving each row its own public message and two cases of scores zero and one, with the score reported only on its row.
+
+Theorem 20 determines the largest possible ratio $H_q/H_{q+1}$ to relative error tending to zero and characterizes the common labels forced near equality. Its proof is analytic. The numbering follows the full manuscript.
+
+\refnote{Extract from \emph{Recovery, Optimization, and Certification}, Edition 23, pp.\ 53--58, with definitions added here. AI assistance contributed to proof development, testing and writing. This working paper awaits independent review.}
+\input{NoteBody}
+\end{document}

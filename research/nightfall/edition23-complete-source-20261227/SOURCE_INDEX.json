@@ -1,0 +1,938 @@
+{
+  "archive_name": "NIGHTFALL_Proofs_and_Source_23.zip",
+  "archive_bytes": 17734718,
+  "sha256": "4ffe64eba39232edf51686b526f54c9ff359946d151aa69230d46dd25f4042e4",
+  "zip_crc_pass": true,
+  "manifest_entries_checked": 153,
+  "original_members": 154,
+  "files": [
+    {
+      "member": "NIGHTFALL_23/H/BUILD.txt",
+      "size": 665,
+      "sha256": "f8b5b1a0b3a130fe3e680d49497be0382e356ef059695fa1f2d2a83f7b8d2e4b",
+      "retained_path": "original/H/BUILD.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/H/INTEGRATION.md",
+      "size": 4044,
+      "sha256": "6f6c9c653698648fd129af13dd1e41d716c0420de0278088d7fb02b35eb9fb8c",
+      "retained_path": "original/H/INTEGRATION.md"
+    },
+    {
+      "member": "NIGHTFALL_23/H/MANIFEST.sha256",
+      "size": 870,
+      "sha256": "796b27347a4f94a4a98644e97b42e0955a72e538dd975d82a714de22bef8729e",
+      "retained_path": "original/H/MANIFEST.sha256"
+    },
+    {
+      "member": "NIGHTFALL_23/H/NIGHTFALL.docx",
+      "size": 18077,
+      "sha256": "ee5a61daf428d5811bfacc1eb5684c99a76cb82a4bc4a83cf0fec43a45f084f8",
+      "omitted_reason": "binary retained in original ZIP; not duplicated"
+    },
+    {
+      "member": "NIGHTFALL_23/H/NIGHTFALL.md",
+      "size": 11352,
+      "sha256": "e378a0bf93c9699311effa71a28efd0e31c754c593c3cd72fb51abf7cd47c50c",
+      "retained_path": "original/H/NIGHTFALL.md"
+    },
+    {
+      "member": "NIGHTFALL_23/H/NIGHTFALL.pdf",
+      "size": 57251,
+      "sha256": "6e62653dd4aadb988835244e2a80693076abe2d121b4545e6b9af9a51b1e206a",
+      "omitted_reason": "binary retained in original ZIP; not duplicated"
+    },
+    {
+      "member": "NIGHTFALL_23/H/NIGHTFALL.tex",
+      "size": 13770,
+      "sha256": "f48f4ac731f8c03a7b2efbc810b6d0ba20e5b67ab323264f9edab0296faab26a",
+      "retained_path": "original/H/NIGHTFALL.tex"
+    },
+    {
+      "member": "NIGHTFALL_23/H/checker.js",
+      "size": 7233,
+      "sha256": "bb9eec3e8faa517373b18dcf62726892328234776d34cd21e067403920171beb",
+      "retained_path": "original/H/checker.js"
+    },
+    {
+      "member": "NIGHTFALL_23/H/independent.json",
+      "size": 215,
+      "sha256": "5e7bcf5e23c41244c85fc2f338082f0bc3c54f1513fad81bdd01360cc74b85be",
+      "retained_path": "original/H/independent.json"
+    },
+    {
+      "member": "NIGHTFALL_23/H/receipt.json",
+      "size": 21924,
+      "sha256": "025e6fa20d4cdb5aaf3a2003f8d8cdd0d472fcb2254c6ff34407b4a86caedc33",
+      "retained_path": "original/H/receipt.json"
+    },
+    {
+      "member": "NIGHTFALL_23/H/replay.json",
+      "size": 21924,
+      "sha256": "025e6fa20d4cdb5aaf3a2003f8d8cdd0d472fcb2254c6ff34407b4a86caedc33",
+      "retained_path": "original/H/replay.json"
+    },
+    {
+      "member": "NIGHTFALL_23/H/verify.py",
+      "size": 1896,
+      "sha256": "af5dfc8ad89ef724995820836389f9c2a5cdcf53087c89f8bdd1a6379d59d72d",
+      "retained_path": "original/H/verify.py"
+    },
+    {
+      "member": "NIGHTFALL_23/NIGHTFALL_Certificate_Lab_23.html",
+      "size": 24749,
+      "sha256": "dc4fd57677dc0aa299ddf2134d0b7735ccc3d27f3eb1e9e60fe0ba76db38734b",
+      "retained_path": "original/NIGHTFALL_Certificate_Lab_23.html"
+    },
+    {
+      "member": "NIGHTFALL_23/README.md",
+      "size": 7381,
+      "sha256": "e0af79563575da73937623a2c213c14c085da72f3d7141669790782c372e676b",
+      "retained_path": "original/README.md"
+    },
+    {
+      "member": "NIGHTFALL_23/SHA256SUMS",
+      "size": 14284,
+      "sha256": "88bb8198512bd8af49a2d6a826b0e895166419e1b0ef4e47921983f53dd16cd9",
+      "retained_path": "original/ORIGINAL_SHA256SUMS"
+    },
+    {
+      "member": "NIGHTFALL_23/boundary/README.md",
+      "size": 6716,
+      "sha256": "fae31a37d626907b5ef278c6f566f2718799367feb126b41a0b84eeaa241aaa2",
+      "retained_path": "original/boundary/README.md"
+    },
+    {
+      "member": "NIGHTFALL_23/boundary/check.py",
+      "size": 4370,
+      "sha256": "9c466168d4749216f1a7c86a24b7892838b10267c5b7c153ae0076b1390bb5e5",
+      "retained_path": "original/boundary/check.py"
+    },
+    {
+      "member": "NIGHTFALL_23/boundary/clutter.py",
+      "size": 1542,
+      "sha256": "eccb2cd565a98f12f4655286fdd7a35f81db6f9bdde4e122971ef35643ab4fb6",
+      "retained_path": "original/boundary/clutter.py"
+    },
+    {
+      "member": "NIGHTFALL_23/boundary/clutter_direct.py",
+      "size": 1661,
+      "sha256": "188cabdfa7371a301a007a9a6121546f9cccc6df2d10de9e99c686151a57732e",
+      "retained_path": "original/boundary/clutter_direct.py"
+    },
+    {
+      "member": "NIGHTFALL_23/boundary/d2.in",
+      "size": 2204,
+      "sha256": "ad454660a20e3b974a3c78b5bdf4b9d7cfb363cba77f605a9a48a34c552d8206",
+      "retained_path": "original/boundary/d2.in"
+    },
+    {
+      "member": "NIGHTFALL_23/boundary/decisions.py",
+      "size": 2794,
+      "sha256": "c3ed3307ffda1427d455f1154f6c283f15ab8239cd1aef51dffd01d0d7ab187c",
+      "retained_path": "original/boundary/decisions.py"
+    },
+    {
+      "member": "NIGHTFALL_23/boundary/enumerate.cpp",
+      "size": 3000,
+      "sha256": "22adce09d37aaa3a1e7c53fe185f2dcddabbd1b22b56e632689110b1efa68740",
+      "retained_path": "original/boundary/enumerate.cpp"
+    },
+    {
+      "member": "NIGHTFALL_23/boundary/protocol.md",
+      "size": 1949,
+      "sha256": "76028aaa429dc48eb64bc6c2509940703a8df460446cdb6c1cbe71be8319e650",
+      "omitted_reason": "internal exploration protocol"
+    },
+    {
+      "member": "NIGHTFALL_23/boundary/ratio_plan.md",
+      "size": 1678,
+      "sha256": "bbd7507ccf729067286f037f3c10557f1e5665026cbe5a450aaeaeeba11e05d1",
+      "omitted_reason": "internal exploration plan"
+    },
+    {
+      "member": "NIGHTFALL_23/boundary/recount.cpp",
+      "size": 2370,
+      "sha256": "bb2f253589bcf7f5469d5511a3ab1ab168e5644f7d6a53ba1426d9748c3da410",
+      "retained_path": "original/boundary/recount.cpp"
+    },
+    {
+      "member": "NIGHTFALL_23/boundary/small.py",
+      "size": 4368,
+      "sha256": "87a88ac412bf57e5e84d64fea0170c9aa5e9c9f03d1d12dd1098ddb2661cc716",
+      "retained_path": "original/boundary/small.py"
+    },
+    {
+      "member": "NIGHTFALL_23/boundary/star.py",
+      "size": 4198,
+      "sha256": "0833008201c7ed60af47e0d281ec2a9106272a4eb3b8c15c905108718de10093",
+      "retained_path": "original/boundary/star.py"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/NIGHTFALL_20/check/Price.lean",
+      "size": 1743,
+      "sha256": "e5f94ad3702ef960693ec49dd9a390be06f8816b68831b33291ea2bef76c788f",
+      "retained_path": "original/calculations/NIGHTFALL_20/check/Price.lean"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/NIGHTFALL_20/check/negative.py",
+      "size": 1310,
+      "sha256": "0a9f0cb87e29dc9089c5309e0ac1aa3a33dda5370bb4c3374a1a3f43cf84bc2d",
+      "retained_path": "original/calculations/NIGHTFALL_20/check/negative.py"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/NIGHTFALL_20/check/second.py",
+      "size": 6643,
+      "sha256": "29a8cf0d66992cb1a5276b811478b1a813e87fa13f810bed207198cecbafd86a",
+      "retained_path": "original/calculations/NIGHTFALL_20/check/second.py"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/NIGHTFALL_20/check/stability.py",
+      "size": 1030,
+      "sha256": "45a0792957f4ffbe785ffc01921e81da596b3a97cf5deeec8cc636fd446dc775",
+      "retained_path": "original/calculations/NIGHTFALL_20/check/stability.py"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/NIGHTFALL_20/check/table.py",
+      "size": 2007,
+      "sha256": "ee4f7e4ad1373c3f51da76f5f5f722afd2b900f892a31a4bc9da1fd5db2b4c82",
+      "retained_path": "original/calculations/NIGHTFALL_20/check/table.py"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/NIGHTFALL_20/check/thresholds.json",
+      "size": 89032,
+      "sha256": "5e4993c9b3ca83a8947e7d35f9633dbae1bb7a7b2ae946a563ade0410a160ccb",
+      "retained_path": "original/calculations/NIGHTFALL_20/check/thresholds.json"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/NIGHTFALL_20/check/verify.py",
+      "size": 9853,
+      "sha256": "66d3497357f822139c235bb2d8ae5acfc5afac9806650a933d7db5a47363f1bc",
+      "retained_path": "original/calculations/NIGHTFALL_20/check/verify.py"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/NIGHTFALL_20/evidence/purchases.csv",
+      "size": 12522,
+      "sha256": "d54217d175e1119a00f8c26c7519225535f9c15e8de87620f4b44b89c1c0e485",
+      "retained_path": "original/calculations/NIGHTFALL_20/evidence/purchases.csv"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/NIGHTFALL_20/evidence/separating_sets.csv",
+      "size": 9132,
+      "sha256": "7732ae1f7be3a4a57240d9e3cb2a1605265748de88040433b53cf4b8c06e2d77",
+      "retained_path": "original/calculations/NIGHTFALL_20/evidence/separating_sets.csv"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/NIGHTFALL_20/inputs/NIGHTFALL_Future_Observation_Audit/cert.json",
+      "size": 30298,
+      "sha256": "20b166decf1099c79398b399e31f2d234e8ff2e3e4be0c40308cafdcdad30b5c",
+      "retained_path": "original/calculations/NIGHTFALL_20/inputs/NIGHTFALL_Future_Observation_Audit/cert.json"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/library/check_menu.py",
+      "size": 2105,
+      "sha256": "7ab0cf0e9dc372d2d5aeaba760218bec33edd997d23c3ec952c49f34acc75390",
+      "retained_path": "original/calculations/library/check_menu.py"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/library/crosscheck.py",
+      "size": 3887,
+      "sha256": "ddf31ef56e20c28d3799dcfc8045083021cd5bd3a97fe8bd764bc0037ea97bae",
+      "retained_path": "original/calculations/library/crosscheck.py"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/library/grid.py",
+      "size": 2412,
+      "sha256": "4b7ba224864ee4fdd3b122174512371242bb0b527d4f5a431be172f8a4c61e78",
+      "retained_path": "original/calculations/library/grid.py"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/library/menu.py",
+      "size": 1712,
+      "sha256": "602640cc012a73abf6118f62fe96446b17da0beaa122c97d73a7ee103f690550",
+      "retained_path": "original/calculations/library/menu.py"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/library/tables/original_65.json",
+      "size": 5272,
+      "sha256": "0fe6513781043de4db442e55b6314a995b9246393c37906162c70fc104ed87ae",
+      "retained_path": "original/calculations/library/tables/original_65.json"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/library/tables/paired_prices.csv",
+      "size": 12046,
+      "sha256": "d93900f76998dd9c1259f4c96d2725ee1f83c9d656bd36077acbb759aec3997e",
+      "retained_path": "original/calculations/library/tables/paired_prices.csv"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/library/tables/peaks.csv",
+      "size": 785,
+      "sha256": "e5dd816e1790180ae5ac902e00dec0286bd85a7d41226115abba4c541de212cd",
+      "retained_path": "original/calculations/library/tables/peaks.csv"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/library/tables/tiers.csv",
+      "size": 4664,
+      "sha256": "4cbde6182f5bde2ef69b59bd93cf719da77fbb9333724ed8a22bf24add7e61a5",
+      "retained_path": "original/calculations/library/tables/tiers.csv"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/library/tables/witness_65.json",
+      "size": 17487,
+      "sha256": "8bba018c011847d6e76a1b15b8709829a55e6813043dd275a01ee8af9cedb4e2",
+      "retained_path": "original/calculations/library/tables/witness_65.json"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/library/test_transition.py",
+      "size": 4023,
+      "sha256": "844110af6aad4c5b2106aecfd5f67fb878af33a2e390926378bcbd15ee4650a1",
+      "retained_path": "original/calculations/library/test_transition.py"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/library/transition.py",
+      "size": 6377,
+      "sha256": "c05c9dbb7def6f886bc6b7f805ddffe4819978fa86daf9ac840d67f7cdba852c",
+      "retained_path": "original/calculations/library/transition.py"
+    },
+    {
+      "member": "NIGHTFALL_23/calculations/library/verify.py",
+      "size": 6022,
+      "sha256": "e9eefa847a61836d2c55f305e8b719df3fb7b3d911a9a0504f9a9782c7180b17",
+      "retained_path": "original/calculations/library/verify.py"
+    },
+    {
+      "member": "NIGHTFALL_23/checks/arity.py",
+      "size": 3250,
+      "sha256": "276d279e3c9afb9557ed7bd944ce1e62d94261625eb708d1d8e6e6c28e8eff2d",
+      "retained_path": "original/checks/arity.py"
+    },
+    {
+      "member": "NIGHTFALL_23/checks/certificates.py",
+      "size": 7122,
+      "sha256": "1778f735051dc2e8262c1fce52c7110d2a3d16413e35d49cfbd5a4f1797b47a0",
+      "retained_path": "original/checks/certificates.py"
+    },
+    {
+      "member": "NIGHTFALL_23/checks/lab_test.py",
+      "size": 4572,
+      "sha256": "86b9040e833380000721cf5f0f6aa27496949d5b4631c267fd3c72edb39a305e",
+      "retained_path": "original/checks/lab_test.py"
+    },
+    {
+      "member": "NIGHTFALL_23/checks/note.py",
+      "size": 426,
+      "sha256": "ca4b20e9d075be7071df0edefb035b462683fd8d9a06b73ec3fbcd71f6b634da",
+      "retained_path": "original/checks/note.py"
+    },
+    {
+      "member": "NIGHTFALL_23/checks/profile.py",
+      "size": 4836,
+      "sha256": "ff4c47aa5e507ee890ff5bbb2a934fde3953b3d6daabf2c4b1df17caf21e8f1f",
+      "retained_path": "original/checks/profile.py"
+    },
+    {
+      "member": "NIGHTFALL_23/checks/reader_test.py",
+      "size": 2042,
+      "sha256": "46134a2ff610de9ed1d82c16e0ed6cf7a9b69ab1c101d090a8c2bdd449d91708",
+      "retained_path": "original/checks/reader_test.py"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/NIGHTFALL_Priority_Audit_22.pdf",
+      "size": 408186,
+      "sha256": "1111cc15f8431747f6aff3cc35ddbf9e6ee2a4c1e1cd54895a92acd9c8755454",
+      "omitted_reason": "binary retained in original ZIP; not duplicated"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/INPUTS.txt",
+      "size": 372,
+      "sha256": "1fd66f17873b5d80db68a4f53cf507afe6b26cd0864271ef4a9a490c5a3a0b5c",
+      "retained_path": "original/comparison/evidence/INPUTS.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/METHOD.md",
+      "size": 7191,
+      "sha256": "73bcb11ce26cad4f575c6df12e27737dfd5c9b55242bd4a1135e17aaa32fd3b4",
+      "retained_path": "original/comparison/evidence/METHOD.md"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/README.md",
+      "size": 2369,
+      "sha256": "291c6c991523fa6ddffd92a3289a5562a21f3d688d1ec41f282a0ba1edb9ded2",
+      "retained_path": "original/comparison/evidence/README.md"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/SHA256SUMS",
+      "size": 2179,
+      "sha256": "cd3b578c1140e886c5929e584db02e1b1ab57063e1d3c71ee76c4da87260f1b9",
+      "retained_path": "original/comparison/evidence/SHA256SUMS"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/checks/calibration.py",
+      "size": 1286,
+      "sha256": "b86c0ee86b76f2ec9860c9765a23a9c0722edef938148825aa835d22550fd07a",
+      "retained_path": "original/comparison/evidence/checks/calibration.py"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/checks/findca.py",
+      "size": 640,
+      "sha256": "0af1264a242a95c26a21e5adbb1a06fefaf9dc4ab41ef4187fb2abf6b1f4cb6f",
+      "retained_path": "original/comparison/evidence/checks/findca.py"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/checks/profiles.py",
+      "size": 4652,
+      "sha256": "b1d79c12b864565b99dba1444d7c6013dc2c62bdceb1f5e6fc36e105b71cf6b1",
+      "retained_path": "original/comparison/evidence/checks/profiles.py"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/checks/reverse.py",
+      "size": 1253,
+      "sha256": "d818f1293cbec9cefe6731a4af554812c55366b9913b66d26efdee0a145e6041",
+      "retained_path": "original/comparison/evidence/checks/reverse.py"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/checks/tier.py",
+      "size": 4513,
+      "sha256": "425117aef40df5d5d90b5f7b3542e76630ad1c9e3bc03483d3629206dc949b66",
+      "retained_path": "original/comparison/evidence/checks/tier.py"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/discovery.csv",
+      "size": 184591,
+      "sha256": "65768f18c6642a6752f2e67887509e01bb090d6baf147fc52000873597f4893d",
+      "omitted_reason": "uncurated index retained in original ZIP"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/graph.csv",
+      "size": 970,
+      "sha256": "5a1eaa4cb08aeda496735db68c39ed6403f6542617ec4657188ab44a96c8f27b",
+      "retained_path": "original/comparison/evidence/graph.csv"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/logs/calibration.log",
+      "size": 87,
+      "sha256": "477e221ecf858ae71c6a894abc9c4dea6eb0bf09cec370034f70a3b960f82ca0",
+      "retained_path": "original/comparison/evidence/logs/calibration.log"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/logs/profiles.log",
+      "size": 378,
+      "sha256": "3fdabe4d8292445f34f879b34b001c01c9d908162e323362c6bf31505e514de5",
+      "retained_path": "original/comparison/evidence/logs/profiles.log"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/logs/reverse.log",
+      "size": 171,
+      "sha256": "352e764413ade068a4ae1a0d09c7f808d6e93c91e57874acef406c9969773b96",
+      "retained_path": "original/comparison/evidence/logs/reverse.log"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/logs/tier.log",
+      "size": 574,
+      "sha256": "0030b426f828e39592209a1dd4951cab82cb32b0d0f65139bcc50a1b3c22906c",
+      "retained_path": "original/comparison/evidence/logs/tier.log"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/paper/Audit.tex",
+      "size": 762,
+      "sha256": "c94748feaf6613d5fe271ef73a83c20c2ec041962467c3fd863713ab61c89b4b",
+      "retained_path": "original/comparison/evidence/paper/Audit.tex"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/paper/build.sh",
+      "size": 287,
+      "sha256": "3c5fb8cbd96ed7f0733e1db421ee888da8f2d7d6ea012f5ea8ec5cd1654cae3e",
+      "retained_path": "original/comparison/evidence/paper/build.sh"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/paper/core.tex",
+      "size": 11232,
+      "sha256": "77e3c991a0a2bf2e5b09494cb18ad3eb55cafe6e8f323c04867cb216b505ec5a",
+      "retained_path": "original/comparison/evidence/paper/core.tex"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/paper/evidence.tex",
+      "size": 10868,
+      "sha256": "aa0cf505ec663d5e30c5eb720ebbf2f5c4d0da255e98d6ff46a62989bd85feb9",
+      "retained_path": "original/comparison/evidence/paper/evidence.tex"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/paper/grid.tex",
+      "size": 8594,
+      "sha256": "66c592c626b2735ee782eada39d305bc32663b5936d74819da712968251a736e",
+      "retained_path": "original/comparison/evidence/paper/grid.tex"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/paper/helly.tex",
+      "size": 4697,
+      "sha256": "a3a9a4eb1ed230e3eb84a0b96e56d7a587da4d76d329a9345fd90c949a579373",
+      "retained_path": "original/comparison/evidence/paper/helly.tex"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/paper/layout.tex",
+      "size": 4992,
+      "sha256": "31fc2fd7a19ab0f807d814f0f49110218b591532a812888ac7fceb57fa1009e8",
+      "retained_path": "original/comparison/evidence/paper/layout.tex"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/plan.md",
+      "size": 1621,
+      "sha256": "8e26ca461f4f2d9b40975ba6330b5bfbed387dba0102ac1e049c30447e9df6a1",
+      "omitted_reason": "internal search plan"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/queries.csv",
+      "size": 33018,
+      "sha256": "0cc8f6942d080f06ded36c12afcbfc33869b20711d16dab2e4cf9acb41ecf239",
+      "retained_path": "original/comparison/evidence/queries.csv"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/replay.py",
+      "size": 843,
+      "sha256": "f165aee51ecc801a4351585c9d44bafe95a4249548ff07bcc597abfc33eba9db",
+      "retained_path": "original/comparison/evidence/replay.py"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/report.txt",
+      "size": 36227,
+      "sha256": "491e299d7211fb16d2ea54b37f485f8e3c55366c40709b52c503da07cf0121a6",
+      "retained_path": "original/comparison/evidence/report.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/retrievals.csv",
+      "size": 21688,
+      "sha256": "9db7cd32a3fc2def22f091568a3b227cac58e40076e2795a7fd4fadd609beb7f",
+      "retained_path": "original/comparison/evidence/retrievals.csv"
+    },
+    {
+      "member": "NIGHTFALL_23/comparison/evidence/sources.csv",
+      "size": 6407,
+      "sha256": "151e126de41f0ade0321a54ee13e0155686ccbcd36341cf8c2063e1761883dfc",
+      "retained_path": "original/comparison/evidence/sources.csv"
+    },
+    {
+      "member": "NIGHTFALL_23/experiment_h.md",
+      "size": 1025,
+      "sha256": "9d556a01dd5eb6f86639e0b36e78b178e17c7b7f23b5d3c5eea4bcadf50f02b2",
+      "omitted_reason": "internal pre-computation plan"
+    },
+    {
+      "member": "NIGHTFALL_23/lean/Boundary.lean",
+      "size": 1637,
+      "sha256": "5f5577f481d93b8baf3c7340e24bb864ce7ddc7fde0f8df8f7cf5236b582dc66",
+      "retained_path": "original/lean/Boundary.lean"
+    },
+    {
+      "member": "NIGHTFALL_23/lean/Capacity.lean",
+      "size": 1839,
+      "sha256": "a1d66ca4f7ecc26e37bbd2333562a8b451e2df5c6c4f0f5d6fb5abea25c4f1aa",
+      "retained_path": "original/lean/Capacity.lean"
+    },
+    {
+      "member": "NIGHTFALL_23/lean/Distinction.lean",
+      "size": 8609,
+      "sha256": "5e77edbef07a897bef66d81d2d0ab8e62a056f719fc84aee1e1fb0c9262e4574",
+      "retained_path": "original/lean/Distinction.lean"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/Boundary.log",
+      "size": 418,
+      "sha256": "329202854d4c932ca638f140f06eff1d07c49a2aae021be678ab2e967b60242d",
+      "retained_path": "original/logs/Boundary.log"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/arity.txt",
+      "size": 216,
+      "sha256": "0cc5869592d46a955902f895a45d4fd46703773146185184a6865cc6c2cd9199",
+      "retained_path": "original/logs/arity.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/capacity.log",
+      "size": 248,
+      "sha256": "bdffb1d78f2bc04ec9c28e6daafe3a50371cc51c7edc203aa0afb932e83b472c",
+      "retained_path": "original/logs/capacity.log"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/certs.txt",
+      "size": 414,
+      "sha256": "f8a1698e610d33bec49f235aad0272e33070b739739915e994c433eb763e47e1",
+      "retained_path": "original/logs/certs.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/check.log",
+      "size": 703,
+      "sha256": "ecaca5f5b299e18fcefdda0894652a7dcdfd0363e85b3492905f9f6bad3a1b0a",
+      "retained_path": "original/logs/check.log"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/check_menu.txt",
+      "size": 227,
+      "sha256": "d2f578d69247baaa3e4cb7a27ca30480c369275e4d36e50613a798baa703601f",
+      "retained_path": "original/logs/check_menu.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/clutter.log",
+      "size": 829,
+      "sha256": "66a5872e2d2a6b792a56376292e9b70a1c208b59b1ccd29ea7900f41977f6afb",
+      "retained_path": "original/logs/clutter.log"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/clutter_direct.log",
+      "size": 475,
+      "sha256": "f25c1aae0c43b4e2c4b24672e52009f9b9458f57875f5102a949c370c6f1f4b6",
+      "retained_path": "original/logs/clutter_direct.log"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/comparison.log",
+      "size": 1288,
+      "sha256": "6e2115bb3f61e6c7d47d8af3b5748aabf9f535597b3f1ba7f069b03a25edbb57",
+      "retained_path": "original/logs/comparison.log"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/crosscheck.txt",
+      "size": 293,
+      "sha256": "b658348f782feeba5c692bbe3fcb946cc8f2036ca14275ce5533a530ea186327",
+      "retained_path": "original/logs/crosscheck.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/decisions.log",
+      "size": 242,
+      "sha256": "68c77e33a005988c7e4382282a27d3bd7979229ed9fde1096df0dc0e16c1e3d6",
+      "retained_path": "original/logs/decisions.log"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/deliveries.sha256",
+      "size": 435,
+      "sha256": "a1492b29a5aa6995b0526f44c97900f8af87ccd5731eac8d5460feee3ed63922",
+      "retained_path": "original/logs/deliveries.sha256"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/enumerate.log",
+      "size": 143,
+      "sha256": "4d0db963ba0d9e1fa5fbec6b604799cd25b08c2634e1f7678417d639016a428c",
+      "retained_path": "original/logs/enumerate.log"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/grid.txt",
+      "size": 210,
+      "sha256": "1d1c564e0461035c027783aa5f74062cbb3e4a88ad6aedf39b1f17a3869c631b",
+      "retained_path": "original/logs/grid.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/lab.txt",
+      "size": 223,
+      "sha256": "08eff6ee417a004ef1e1e07e03936d8b575167d3ac5973ded583248b9d861749",
+      "retained_path": "original/logs/lab.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/lean.log",
+      "size": 745,
+      "sha256": "67005f887a0398d964ac4d45d5fe76994393358198f25a9cdc6d5fdede9c9997",
+      "retained_path": "original/logs/lean.log"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/legacy_Price.lean.log",
+      "size": 438,
+      "sha256": "b41a6ed0cc36ba712670026d03ca6c67c0216766323875cbaa4fa0271772f61a",
+      "retained_path": "original/logs/legacy_Price.lean.log"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/legacy_negative.txt",
+      "size": 347,
+      "sha256": "fa38c2b13ccf88dfbbe2faa42d14bfaca25b111c14944b87e1c58eaddc2ce7c1",
+      "retained_path": "original/logs/legacy_negative.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/legacy_price.txt",
+      "size": 848,
+      "sha256": "441b46a1be9c2c629280c399eeb84ee5512b73725356b6c54f0ffe26591b96c8",
+      "retained_path": "original/logs/legacy_price.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/legacy_second.txt",
+      "size": 1066,
+      "sha256": "2490396d6d7e58db9e03076c9202d9db09f8ad1775e57253b1cf69a67e4da828",
+      "retained_path": "original/logs/legacy_second.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/legacy_stability.txt",
+      "size": 187,
+      "sha256": "ad731b3d96780d9be34608fcfd6b19f1e82dbe3fd365c99c5e9264bb907a220e",
+      "retained_path": "original/logs/legacy_stability.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/menu.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "original/logs/menu.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/profile.txt",
+      "size": 395,
+      "sha256": "721ad72fcc60138039169134fb2a0c53da533ac91a5f803909cf22199ebdf50b",
+      "retained_path": "original/logs/profile.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/replay23.log",
+      "size": 1069,
+      "sha256": "384ec1348401f5a7092c4112539fe7c118461fa23a3e82cfcce18d70e80f110c",
+      "retained_path": "original/logs/replay23.log"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/small.log",
+      "size": 810,
+      "sha256": "1c2c08da2f39fdd35c9f5e5d4473523975f9f872bf780fa45862bbb5bab29e08",
+      "retained_path": "original/logs/small.log"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/star.log",
+      "size": 670,
+      "sha256": "d662adcfc9c478091f4359abe1898e8a461470852fda34fc36e92cc6fe83dcd4",
+      "retained_path": "original/logs/star.log"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/test_transition.txt",
+      "size": 307,
+      "sha256": "9fc8c5987fe988fcc2e24fbe5930dde43281658e374ced6d36126643de7669fa",
+      "retained_path": "original/logs/test_transition.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/transition.txt",
+      "size": 658,
+      "sha256": "c1b04127c91b3fc5129d780e54ed4ede3471e22370c270c72e8e8a307aae9bbe",
+      "retained_path": "original/logs/transition.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/logs/verify.txt",
+      "size": 640,
+      "sha256": "f41eb55d79f02fc3ea35f2668599898cb156d7340381bf8520f1ab74143f0850",
+      "retained_path": "original/logs/verify.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/Main.tex",
+      "size": 415,
+      "sha256": "1227144b131ad4f335b867ead5c9492096a8e77c5a9ec1b8493e1fb0dead73ac",
+      "retained_path": "original/manuscript/Main.tex"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/Note.tex",
+      "size": 2787,
+      "sha256": "b775c97c8ea967a5ce1fe799c1c9eb1a953970a478bd38777705f7cde56c3be8",
+      "retained_path": "original/manuscript/Note.tex"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/cover.py",
+      "size": 2584,
+      "sha256": "0a51142dd30c1214413d1c6da717d3e0823d9e9fe026712a0ea7d0a2f6fd4fbe",
+      "retained_path": "original/manuscript/cover.py"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/extract.py",
+      "size": 903,
+      "sha256": "5ea1ad022abef94368787c0bb3c036b320d6b7cdbf3afdca0cfc4b405be38387",
+      "retained_path": "original/manuscript/extract.py"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/fonts/DejaVuSans.ttf",
+      "size": 759720,
+      "sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+      "omitted_reason": "binary retained in original ZIP; not duplicated"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/fonts/DejaVu_LICENSE.txt",
+      "size": 3859,
+      "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+      "retained_path": "original/manuscript/fonts/DejaVu_LICENSE.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/fonts/dm-mono/DMMono_400Regular.ttf",
+      "size": 48852,
+      "sha256": "f98ada968dc3b6b2c08d3f5caaf266977df0bfe0929372b93df5a06cf2ace450",
+      "omitted_reason": "binary retained in original ZIP; not duplicated"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/fonts/dm-mono/OFL.txt",
+      "size": 4484,
+      "sha256": "2bada5ea45c3c63b7f1ea1f88ce9672c9e4f0c42b2c3b7378949084fe55a3066",
+      "retained_path": "original/manuscript/fonts/dm-mono/OFL.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/fonts/dm-sans/DMSans_400Regular.ttf",
+      "size": 56344,
+      "sha256": "20ccb90498d8ca511bb0be31a74eccd5f29fbe1161852ef72781b703929e98ec",
+      "omitted_reason": "binary retained in original ZIP; not duplicated"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/fonts/dm-sans/DMSans_700Bold.ttf",
+      "size": 56268,
+      "sha256": "3764a2ce62fa95596c3315c1a0ca379e7cf827ed397c97fc036925b9b20b74dc",
+      "omitted_reason": "binary retained in original ZIP; not duplicated"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/fonts/dm-sans/OFL.txt",
+      "size": 4482,
+      "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1",
+      "retained_path": "original/manuscript/fonts/dm-sans/OFL.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/fonts/lora/Lora_400Regular.ttf",
+      "size": 133888,
+      "sha256": "7ed00e7c9cdf16ab7e2fd2361fe45d4f0b61263cd60aae398b27b7ee08108827",
+      "omitted_reason": "binary retained in original ZIP; not duplicated"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/fonts/lora/Lora_400Regular_Italic.ttf",
+      "size": 139328,
+      "sha256": "be627e595184e8afe521f08da0607eee613f1997d423bc8dadc5798995581377",
+      "omitted_reason": "binary retained in original ZIP; not duplicated"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/fonts/lora/OFL.txt",
+      "size": 4423,
+      "sha256": "1d9a970809ac804b582a6ce7f0ebc4e7fefcbfd7ff6299cad35ee656a21be716",
+      "retained_path": "original/manuscript/fonts/lora/OFL.txt"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/frontiers.tex",
+      "size": 32013,
+      "sha256": "1e4cb58a27abcbcedf318c88c53f1a149c4bb4d6d9590c8fadbb9c4d6ab1cd02",
+      "retained_path": "original/manuscript/frontiers.tex"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/layout.tex",
+      "size": 4946,
+      "sha256": "7aac4857b92f3074496d89a17bfbbd4862e7ae3fc7dcec188447273adcd94664",
+      "retained_path": "original/manuscript/layout.tex"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/opening.tex",
+      "size": 4829,
+      "sha256": "d46671ad903876cfa3222f3616c298849163fe7d7988f7a1dbfbcb9340ecb97a",
+      "retained_path": "original/manuscript/opening.tex"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/ratio.tex",
+      "size": 12574,
+      "sha256": "a572b05ad82cf46067485535f01e259d8fc027afcfbb48cf56a04de4be627af2",
+      "retained_path": "original/manuscript/ratio.tex"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/sources.tex",
+      "size": 16144,
+      "sha256": "885a4b264ca49974142b75ade6b84e0b6cbc69f27cea5cf2d7ac5dcd9dbe48f5",
+      "retained_path": "original/manuscript/sources.tex"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/square.tex",
+      "size": 25120,
+      "sha256": "08535751c97f6a751a8896fd43d942ef2100f7b1d1c1a311d987cf8832098097",
+      "retained_path": "original/manuscript/square.tex"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/structure.tex",
+      "size": 14745,
+      "sha256": "98157cec2a29d5afebef3cab70d59224f0fcec9f56b044ec970434a4e60f01d6",
+      "retained_path": "original/manuscript/structure.tex"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/systems.tex",
+      "size": 13758,
+      "sha256": "393d6b9d10d3ac5513455feda6f121a806e7bc29a97e67c5c1cc407cc0d15a81",
+      "retained_path": "original/manuscript/systems.tex"
+    },
+    {
+      "member": "NIGHTFALL_23/manuscript/theory.tex",
+      "size": 17592,
+      "sha256": "0efeac61c827079b48d068daed09b5ca0ad1fcf72d97e81832a6bb42eeee546d",
+      "retained_path": "original/manuscript/theory.tex"
+    },
+    {
+      "member": "NIGHTFALL_23/preregister.md",
+      "size": 1883,
+      "sha256": "237e374d57aae254fd22432785d2cf9e1c4b8bdae1428a0e8810af86a325ebe3",
+      "omitted_reason": "internal plan"
+    },
+    {
+      "member": "NIGHTFALL_23/reader.py",
+      "size": 2160,
+      "sha256": "fd34528f055376af02426986d2bf8874554f54bc72210e7ac5c6419b39233449",
+      "retained_path": "original/reader.py"
+    },
+    {
+      "member": "NIGHTFALL_23/release/NIGHTFALL_Recovery_Optimization_and_Certification_23.pdf",
+      "size": 789789,
+      "sha256": "e2d2e924adebb7d5cd4a26214886c32a030c39a8524a3debe3e97ed88cee7d3c",
+      "omitted_reason": "binary retained in original ZIP; not duplicated"
+    },
+    {
+      "member": "NIGHTFALL_23/release/NIGHTFALL_The_Cost_of_One_More_Erasure_23.pdf",
+      "size": 304013,
+      "sha256": "db13f3ec2e34181542132c5628d51b625531f6ae8e28ec54de86f3237a8336c8",
+      "omitted_reason": "binary retained in original ZIP; not duplicated"
+    },
+    {
+      "member": "NIGHTFALL_23/replay.sh",
+      "size": 3681,
+      "sha256": "8b15fd12e1d4ea31394122bab00b33b2f097ff2f4110bcf2a6c0a996d99a9d2b",
+      "retained_path": "original/replay.sh"
+    },
+    {
+      "member": "NIGHTFALL_23/retained/NIGHTFALL_Integrated_Reader_21.pdf",
+      "size": 17347957,
+      "sha256": "b91acc26026339c2e234dbf264ada26cf77ac439b43f1bd588df129605dba02f",
+      "omitted_reason": "binary retained in original ZIP; not duplicated"
+    },
+    {
+      "member": "NIGHTFALL_23/retained/proofs.md",
+      "size": 12891,
+      "sha256": "4c3a6c6202450dbd7af159629a6c98627d0d99f16d5f8994dab1f334179afb60",
+      "retained_path": "original/retained/proofs.md"
+    },
+    {
+      "member": "NIGHTFALL_23/retained/register21.csv",
+      "size": 6037,
+      "sha256": "b2ee00141c23366bd4879b9c3200313bfe6a9d3db1ec8fd2118d40737cd92a4e",
+      "retained_path": "original/retained/register21.csv"
+    },
+    {
+      "member": "NIGHTFALL_23/retained/threshold.md",
+      "size": 12833,
+      "sha256": "449f28af2a7631958a81fd20b221c7c3acf2fe937735addd277abb7303e49d01",
+      "retained_path": "original/retained/threshold.md"
+    },
+    {
+      "member": "NIGHTFALL_23/review.md",
+      "size": 6686,
+      "sha256": "4f38a0ff6272a83ee1c9e305d8916b60486bfdd8187405677cb648d8cdc9d82b",
+      "retained_path": "original/review.md"
+    },
+    {
+      "member": "NIGHTFALL_23/review23.md",
+      "size": 6761,
+      "sha256": "a4b6ae0f4596132eaff4c3954332454fa41fb097f396025c48b0642302fdffb4",
+      "retained_path": "original/review23.md"
+    },
+    {
+      "member": "NIGHTFALL_23/tables/price_proofs.json",
+      "size": 27881,
+      "sha256": "65d24ca698ce2f3c8aaa035a729012df5dd615398d3ae87ee964d35697ebe50d",
+      "retained_path": "original/tables/price_proofs.json"
+    },
+    {
+      "member": "NIGHTFALL_23/tables/publications.csv",
+      "size": 3569,
+      "sha256": "8d14e92efc8d7f5e717fd4799010751f126390bd08eadf13f9806d594caf71ae",
+      "retained_path": "original/tables/publications.csv"
+    },
+    {
+      "member": "NIGHTFALL_23/tables/two_grids.csv",
+      "size": 111482,
+      "sha256": "444ef9b1fbe85dd42cc1ce4fa264f3626c443bbb8a80cb34582eccb73995d507",
+      "retained_path": "original/tables/two_grids.csv"
+    }
+  ],
+  "library_pdf_hashes": {
+    "NIGHTFALL_Recovery_Optimization_and_Certification_23.pdf": "4753300777ca321dff6171e862f9cbba1963d429536b6ad239e77522e60ba6fb",
+    "NIGHTFALL_The_Cost_of_One_More_Erasure_23.pdf": "79eb257f6cb8e7f0b636ccaacef5461c3db92be47b9444c0df329d4d982123e7"
+  }
+}

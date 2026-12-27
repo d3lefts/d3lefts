@@ -1,0 +1,3 @@
+PASS 200 projection views across four widths and all 9 two-trit receipts
+PASS 18 exact shared-core examples and 4 responsive layouts
+PASS 484 demands, 1452 menus, direct witness incidence, statuses and four viewport widths

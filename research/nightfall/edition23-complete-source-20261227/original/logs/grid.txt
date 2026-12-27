@@ -1,0 +1,5 @@
+grids 1 peak demand 22 ratio 1
+grids 2 peak demand 287 ratio 1216/733
+grids 3 peak demand 3201 ratio 3280/1717
+grids 4 peak demand 106723 ratio 1997500/755707
+grids 5 peak demand 1300993 ratio 30800000/9726473

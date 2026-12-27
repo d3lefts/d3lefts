@@ -1,0 +1,70 @@
+\pp{12}{Transfer \quad / \quad Limits of the recursive claim}{How far the recursion goes}
+\sub{Every finite cover can occur at price two}
+Take a nonempty universe $X$ covered by sets $S_i$. Add a report $\star$ of price two and a report of price one for each $x\in X$. Witness $i$ has row
+\[
+                 E_i=\{\star\}\cup(X\setminus S_i).
+\]
+Realize these rows by separate public messages with two bit-valued cases, as on \p{4}. Demand one hit per row. The star is feasible. No singleton $x$ is feasible, so the optimum is two. A list of witnesses proves that price precisely when the corresponding $S_i$ cover $X$. Thus even an easy purchase can have general set cover as its minimum-proof problem in this representation. This is the classical complement reduction to empty intersection.
+
+\sub{A reusable upper bound from set pairs}
+Assume unit prices, $1\le q\le C<\infty$, and maximum minimal-row size $a$. Let $W$ be a smallest price proof. For each $E_i\in W$, some cheaper purchase $V_i$ passes all other retained rows and fails this one, by indispensability. Consequently
+\[
+ |E_i\cap V_i|<q,\quad |E_i\cap V_\ell|\ge q\ \ (i\ne\ell),
+ \qquad |V_i|\le C-1 .
+\]
+Pad individual sets to sizes $a,C-1$ with fresh private elements. F\"uredi's threshold version of the set-pair theorem \con{22} and Proposition 6 give
+\[
+ \left\lceil C/q\right\rceil\ \le\ \HP\ \le\
+ \min\!\left\{|\mathcal E|,\binom{a+C-2q+1}{a-q+1}\right\}.
+\]
+If $C=q$, any one row forces $q$ labels and the bound is one. The formula illustrates how classical extremal set theory applies to the verifier. It need not be sharp on a structured catalogue.
+
+\sub{What would change the ranking}
+An earlier construction of both damage laws for an arbitrary fixed profile would change the first assessment. A result on minimum optimum-preserving subfamilies for the same tiered multicover would bear directly on Theorem 14. Both are more stringent tests than a match of terminology.
+\refnote{Three roles of distinguishability can recur on a new instance. The reductions give neither constant cost nor a general three-measurement bound. They provide no unique minimal list of physical witnesses.}
+
+\pp{13}{Source concordance \quad / \quad Recovery and optimization}{Which operations were already known?}
+\begingroup\fontsize{11.8}{15.45}\selectfont\setlength{\parskip}{7pt}
+\entry{01}{E. Novak and H. Wo\'zniakowski.}{\textit{Tractability of Multivariate Problems}, vol.\ I, \S4.1, especially Theorem 4.2 (2008). Worst-case error from local information radii. The real-line radius is half the diameter.}
+\entry{02}{Y. Douek-Pinkovich, T. Raviv and I. Ben-Gal.}{\doi{10.1007/s11750-020-00554-1}{The generalized test collection problem}, \S1. The \href{https://www.eng.tau.ac.il/~talraviv/Publications/GTCP_Sep2019.pdf}{author manuscript} allows several readings per state, installation costs and a separation demand $\alpha$. The scalar tolerance relation in Edition 22 can also compare overlapping score ranges.}
+\entry{03}{D. Dubois, F. Faux, H. Prade and A. Rico.}{\doi{10.1016/j.ijar.2022.05.009}{Qualitative capacities. Basic notions and potential applications} (2022), Definition 5 and equations (2)--(3). Direct match for the least jump table. The authors credit earlier work of Mesiar.}
+\entry{04}{J. Edmonds and D. R. Fulkerson.}{\doi{10.1016/S0021-9800(70)80083-7}{Bottleneck Extrema} (1970). The double-blocker operation on minimal set families already in Edition 22.}
+\entry{05}{G. C. Calafiore.}{\doi{10.1137/090773490}{Random Convex Programs} (2010), Definitions 2.6 and 2.9. Invariant and essential constraint sets concern the objective value. The sampling assumptions belong to the subsequent probability theorems.}
+\entry{06}{X. Geng, L. Xie and M. S. Modarresi.}{\arx{1910.07672}{Computing Essential Sets for Convex and Non-convex Scenario Problems}, Definitions 5--6, equation (10). Solver-relative preservation. Use an exact optimizer for the comparison.}
+\entry{07}{Boolean certificates.}{\href{https://webusers.imj-prg.fr/~alexandros.eskenazis/DACQA.pdf\#page=26}{Decision-tree notes, chapter 7}, definition at the individual input. The input here specifies enabled verifier constraints.}
+\entry{08}{R. Reiter.}{\href{https://www.cs.ru.nl/~peterl/teaching/KeR/reiter.pdf}{A Theory of Diagnosis from First Principles} (1987), Theorem 4.4, Corollary 4.5. Minimal hitting sets of conflicts capture diagnoses. Inclusion minimality differs from shortest length.}
+\entry{09}{E. Gamba, B. Bogaerts and T. Guns.}{\arx{2105.11763}{Efficiently Explaining CSPs with Unsatisfiable Subset Optimization}, \S2. Implicit hitting sets and cost-optimal unsatisfiable subsets. Add the cheaper-price restriction as a hard constraint.}
+\entry{10}{R. Meir, Y. Bachrach and J. S. Rosenschein.}{\href{https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/sagt10cos.pdf}{Minimal Subsidies in Expense Sharing Games}, Lemma 1. See also \href{https://cgi.cse.unsw.edu.au/~tw/meir.pdf}{Meir, Observation 3.8}. One facility per coalition suffices in the general representation.}
+\endgroup
+\refnote{Links lead to the inspected paper or its bibliographic record. Publication and preprint numbering may differ. The search ledger gives the retrieval route for each comparison.}
+
+\pp{14}{Source concordance \quad / \quad Realization and designs}{Prior work behind the array result}
+\begingroup\fontsize{11.9}{15.55}\selectfont\setlength{\parskip}{8pt}
+\entry{11}{M. Iwamoto and D. Gottesman, separate works.}{\href{https://iw-lab.jp/users/mitsugu/research/Thesis/Thesis-iwamoto.pdf}{Iwamoto, General Construction Methods of Secret Sharing Schemes and Visual Secret Sharing Schemes} (2003), chapter 4, cumulative maps. \arx{quant-ph/9910067}{Gottesman, On the Theory of Quantum Secret Sharing}, classical versus quantum secrets. These schemes encode chosen secrets. Theorem 7 asks for the worst error on every input density matrix.}
+\entry{12}{J. von zur Gathen and I. E. Shparlinski.}{\doi{10.1016/j.ipl.2014.07.014}{Circulant graphs and GCD and LCM of subsets} (2015), \S\S2.2 and 2.6. Apply complementary prime incidence to the ordinary cover reduction.}
+\entry{13}{S. Raaphorst and collaborators.}{\doi{10.1002/jcd.21602}{Variable strength covering arrays}. See L. Moura, S. Raaphorst and B. Stevens, \arx{1901.05386}{Upper bounds on the sizes of variable strength covering arrays}, Definition 1.1. On the $2k$ coordinates the edges prescribe all doubled axes and one coordinate on each remaining axis.}
+\entry{14}{K. A. Bush.}{\doi{10.1214/aoms/1177729387}{Orthogonal Arrays of Index Unity} (1952). The bound was checked in \href{https://www.site.uottawa.ca/~lucia/CA06/TutorialStinson.pdf}{D. R. Stinson's Covering Arrays Workshop tutorial}, Theorem 6. Page 7 supplies a self-contained ternary proof.}
+\entry{15}{M. B. Cohen, C. J. Colbourn and A. C. H. Ling.}{\href{https://cse.unl.edu/~myra/papers/auga.pdf}{Constructing Strength Three Covering Arrays with Augmented Annealing}, definition of the covering array number and explicit example $\CA(2,5,3)=11$. This is a source for the value, without a claim of first discovery.}
+\entry{16}{S.-W. Cheng and C. F. J. Wu.}{\href{https://www3.stat.sinica.edu.tw/statistica/oldpdf/A11n31.pdf}{Factor Screening and Response Surface Exploration} (2001), Table 11. An 18-run array with seven ternary factors already suffices by projection. The explicit six starting words on \p{9} are checked directly.}
+\entry{17}{P. Austrin and J. H\aa stad.}{\arx{1204.5662}{On the Usefulness of Predicates}, Theorem 5.1. Separation of a Boolean support from pairwise independence by a quadratic function. Page 9 uses cell indicators over a ternary alphabet.}
+\entry{18}{R. Harman, L. Filov\'a and S. Rosa.}{\doi{10.1007/s11222-024-10527-0}{The polytope of optimal approximate designs} (2024), \S2. Related support questions on a polytope of optimal designs. Compare inclusion-minimal support with minimum cardinality.}
+\endgroup
+\refnote{The explicit trade on \p{8} has unequal numbers of added and removed labels. It need only preserve a lower incidence bound on the proposed proof. A balanced design trade has a different constraint.}
+
+\pp{15}{Source concordance \quad / \quad Coding and verification}{Priority language for the next edition}
+\begingroup\fontsize{11.8}{15.5}\selectfont
+\entry{19}{C. Shangguan and I. Tamo.}{\arx{1911.01502}{Combinatorial list-decoding of Reed--Solomon codes beyond the Johnson radius}, v1, Theorem 1.2 and proof, p.\ 9. See the \doi{10.1137/20M138795X}{published paper}. The balanced partition argument is already there.}
+\entry{20}{C. Bachoc and G. Z\'emor.}{\arx{1002.3024}{Bounds for binary codes relative to pseudo-distances of $k$ points}, Proposition 3.8(i), \S4. Binary tuple disagreement, average radius, enclosing radius and decoding.}
+\entry{21}{S. Bhandari and J. Radhakrishnan.}{\arx{1802.08396}{Bounds on the Zero-Error List-Decoding Capacity of the $q/(q-1)$ Channel}, opening definition. This is the exclusion channel on \p{11}. The variable $q$ in their title denotes alphabet size.}
+\entry{22}{Z. F\"uredi's set-pair theorem.}{Statement checked in \href{https://www.sciencedirect.com/science/article/pii/S0097316515000047}{Intersecting families of discrete structures are typically trivial}, Theorem 3.2. Only the uniform, two-sided special case is needed on \p{12}.}
+\endgroup
+
+\sub{Suggested statement of contribution}
+\emph{We use the same distinguishability data to compute scalar recovery errors, test acquisition budgets and optimize witness lists. For repeated nine-qubit grids, an index-one ternary array characterizes equality in the price-certificate bound. For decisions with conflicts witnessed by at most $h$ cases, we realize both damage envelopes for every prescribed increasing clean profile, simultaneously over purchases and damage budgets.}
+
+\sub{How to read the evidence}
+The archive records 201 search strings, including arXiv full-text queries and supplementary SciSpace discovery. It separates discovery results from source passages used for the comparisons. Searches included earlier terminology for transforms, test collection, essential sets, subadditive games, critical hypergraphs, designs and list decoding. A failed retrieval is logged even if another route succeeded.
+
+The additional calculations check all three-label profiles with values in $\{0,1,2\}$, the cost-two reduction, 1,024 joint risks, and the exchange and incidence counts. The priority judgments depend on the cited statements. Exact finite checks support the proofs but confer no independent review.
+
+\refnote{The new reverse construction, five-grid calculation and shorter exclusion proof are proposals of this audit. The search focused on Edition 22. Earlier companion manuscripts and the full collected reader were outside the comparison. No submission, public disclosure date or worldwide precedence is inferred.}

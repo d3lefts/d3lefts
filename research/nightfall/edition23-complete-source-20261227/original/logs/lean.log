@@ -1,0 +1,10 @@
+'Nightfall.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.blockerTwice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.sameCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.priceProbe' does not depend on any axioms
+'Nightfall.damage' does not depend on any axioms
+'Nightfall.certifyPrice' does not depend on any axioms
+'Nightfall.forcedRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.enoughRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.certificateFromJumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.thresholdCrossing' depends on axioms: [propext, Classical.choice, Quot.sound]

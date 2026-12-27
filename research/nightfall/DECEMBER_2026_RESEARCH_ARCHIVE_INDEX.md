@@ -31,6 +31,8 @@ Retained source manifests verify only exact selected archive members, not absent
 
 - [Edition 23 exact high boundary closure and initial-tier rounding](edition23-boundary-closure-20261227/README.md): 12 normal forms and exact static/dual proofs close q=1323006,1323007 at 4,374; first low demand upper sharpens to 4,373 by rounding, with exact deletion-minimality within one balanced lift. Four low global optima remain open, with updated lower bound 3,402 via exact thirteen-word slice exhaustion; general bicriticality, small-deficit completion and sharp weighted singleton cap also archived. Consolidated source-pinned handoff.
 
+- [Completed Edition 23 archival source and independent replay](edition23-complete-source-20261227/README.md): 136 exact original selected text files, 153 original manifest hashes verified, core and boundary replay plus two clutter enumeration controls passed. Theorem 18 resolves every tier-two demand, superseding earlier partial bounds. The focused review of Theorem 20 identifies Caro–Tuza (1989) as direct antecedent to its critical-row bound and dense construction, not to the full consecutive-demand ratio and stability theorem.
+
 ## December external intake index — 36 dated source notes
 
 - [2026-12-05 MIYAMOTO ABC](external-ingestions/2026-12-05_MIYAMOTO_ABC.md)
