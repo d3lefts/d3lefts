@@ -1,0 +1,6 @@
+(5, 3, 3) candidates 900
+edges 27900
+DONE (5, 3, 3) canonical 6 arrays 0 singleton histogram {} minimum cover histogram {} seconds 1.0293114185333252
+(4, 4, 3) candidates 1296
+edges 64368
+DONE (4, 4, 3) canonical 9 arrays 240 singleton histogram {11: 240} minimum cover histogram {6: 240} seconds 2.391040802001953

@@ -27,6 +27,8 @@ Retained source manifests verify only exact selected archive members, not absent
 
 - [Edition 23 terminal-tier law and exact boundary](edition23-terminal-tier-20261227/README.md): terminal-tier covering arrays with minimum distance k−j give exact price-certificate size; at q=1,323,008 the five-grid optimum is 2,673 rather than 4,374. All 759,375 geometric boxes replayed; six boundary demands remain unresolved by these sources.
 
+- [Edition 23 exact slice exhaustion](edition23-boundary-slice-exhaustion-20261227/README.md): exhaustively enumerates normalized 11- and 12-word strength-two ternary arrays; all six formerly unresolved boundary demands now have necessary lower bound 3,159 (upper 4,374), with exact interior and terminal values unchanged.
+
 ## December external intake index — 36 dated source notes
 
 - [2026-12-05 MIYAMOTO ABC](external-ingestions/2026-12-05_MIYAMOTO_ABC.md)
