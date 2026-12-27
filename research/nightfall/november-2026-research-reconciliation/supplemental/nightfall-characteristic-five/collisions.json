@@ -1,0 +1,11 @@
+{
+  "collision_counts": {
+    "4": 1088,
+    "5": 640,
+    "6": 384,
+    "8": 88
+  },
+  "minimum_opposite_pair_collisions": 4,
+  "normalized_proper_cubes": 88,
+  "translations": 2200
+}

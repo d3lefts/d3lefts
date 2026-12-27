@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "assertions": {
+    "normalization": 9,
+    "variance_benchmark": 9,
+    "actual_leaf_correlation": 9,
+    "star_untouched_pair_lower": 4914,
+    "star_conditional_leaf": 9432,
+    "star_conditional_pair_factor": 3042
+  },
+  "total_assertions": 17415,
+  "strongly_dependent_example": {
+    "m": 3,
+    "t": "3/4",
+    "leaf_leaf_correlation": "9/16",
+    "variance": "175/768",
+    "eta_half_variance": "175/1536"
+  },
+  "interpretation": "Every observer requires E leaf reads >=m/2 to reach eta=(1-t^4)/(2m), even with hub revealed free."
+}

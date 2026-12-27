@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "seed": 20261113,
+  "assertions": {
+    "law_normalizes": 34,
+    "site_structural_Q2": 34,
+    "block_Q2": 34,
+    "local_gap_comparison": 34,
+    "potential_lower": 34,
+    "potential_upper": 34,
+    "block_energy_upper": 34,
+    "exact_potential_descent": 272,
+    "variance_value_of_observation": 272,
+    "dimer_variance_formula": 6,
+    "dimer_influence_formula": 6,
+    "dimer_gamma_sharpness": 6,
+    "pair_spectral_gap_attained": 6,
+    "parity_normalizes": 9,
+    "parity_f_variance": 9,
+    "parity_site_0": 9,
+    "parity_other_sites": 9,
+    "parity_proper_marginals": 27
+  },
+  "total_assertions": 869,
+  "examples": [
+    {
+      "n": 4,
+      "coupling": [
+        "-3/4",
+        "-7/8"
+      ],
+      "variance": "3203/64",
+      "max_influence": "539/64",
+      "variance_over_potential": "6406/2759"
+    },
+    {
+      "n": 4,
+      "coupling": [
+        "-7/8",
+        "7/8"
+      ],
+      "variance": "1619/64",
+      "max_influence": "1005/128",
+      "variance_over_potential": "6476/4755"
+    },
+    {
+      "n": 6,
+      "coupling": [
+        "0",
+        "0",
+        "7/8"
+      ],
+      "variance": "995/16",
+      "max_influence": "101/4",
+      "variance_over_potential": "995/1283"
+    },
+    {
+      "n": 6,
+      "coupling": [
+        "-3/4",
+        "-7/8",
+        "1/4"
+      ],
+      "variance": "495/8",
+      "max_influence": "315/8",
+      "variance_over_potential": "2640/3679"
+    }
+  ],
+  "scope": "Exact finite falsification only; analytical proof in separate note"
+}

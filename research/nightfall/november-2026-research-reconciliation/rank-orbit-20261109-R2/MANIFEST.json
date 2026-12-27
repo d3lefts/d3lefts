@@ -1,0 +1,13 @@
+{
+  "cycle": "NIGHTFALL-20261109-001",
+  "date": "2026-11-09",
+  "status": "internal mathematical candidate, exact calculations checked; global priority and external review pending",
+  "oracle": "K=GF(9), H={+1,-1}, y=(a.dot(x))^2; arbitrary adaptive K-linear a",
+  "verified_numeric_gates": [
+    {"k":8,"excluded_query_budget":11,"prefix":9,"min_orbits":26,"remaining_capacity":25,"valid_rank_histories":255},
+    {"k":15,"excluded_query_budget":21,"prefix":18,"min_orbits":126,"remaining_capacity":125,"valid_rank_histories":130918}
+  ],
+  "constructed_upper_k15": 22,
+  "decoder_tests": {"relative_sign_patterns":16384,"seeded_vectors":4000,"seed":20261109,"zero_vector":true},
+  "limitations": ["no independent outside mathematical review","no Lean formalization","no worldwide originality clearance","not an unrestricted oracle bound","no submission or repository change"]
+}

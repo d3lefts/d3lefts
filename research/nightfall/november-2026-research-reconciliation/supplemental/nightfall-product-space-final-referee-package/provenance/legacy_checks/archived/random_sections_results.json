@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "finite_representative_L2_error": "14/45",
+  "twice_conditional_variance": "14/45",
+  "tail_L2_error": "3/10",
+  "twice_tail_conditional_variance": "3/10"
+}

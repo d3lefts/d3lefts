@@ -1,0 +1,182 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!50!black,citecolor=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{midnight}{HTML}{16223A}
+\definecolor{muted}{HTML}{4C566B}
+\hypersetup{pdftitle={Exact Adaptive Recovery of Finite-Palette Low-Degree Functions on Arbitrary Product Spaces},pdfauthor={NIGHTFALL Research Program},pdfsubject={Technical proof note; unrefereed}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\scriptsize\sffamily NIGHTFALL / RESEARCH NOTE}
+\fancyhead[R]{\scriptsize\sffamily 10 NOVEMBER 2026 / VERSION 0.1}
+\fancyfoot[C]{\scriptsize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Om}{\Omega}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bs}{\operatorname{bs}}
+\newcommand{\degr}{\operatorname{deg}}
+\newcommand{\ind}{\mathbf 1}
+\title{\vspace{-0.6in}\textcolor{midnight}{\Large\bfseries Exact Adaptive Recovery of Finite-Palette\\ Low-Degree Functions on Arbitrary Product Spaces}}
+\author{\normalsize NIGHTFALL Research Program\\[-2pt]\small Technical proof note for independent review}
+\date{\small 10 November 2026 \quad\textbullet\quad Version 0.1}
+\begin{document}
+\maketitle
+\vspace{-0.2in}
+\begin{center}
+\fcolorbox{gray!40}{gray!7}{\parbox{0.91\linewidth}{\footnotesize\textbf{Scope and status.} This note gives a complete proof argument \emph{conditional only on the established finite-Boolean block-sensitivity inequality} $\bs(H)\le \degr(H)^2$. It has not received independent mathematical refereeing, a Lean kernel check, or exhaustive priority clearance. The theorem is an almost-sure existence result, not an efficient learning algorithm.}}
+\end{center}
+
+\begin{abstract}
+For any family of independent probability spaces, possibly with uncountably many indices and non-discrete coordinate alphabets, a measurable function with at most $q$ output values and Hoeffding degree at most $d$ can be determined almost surely by an adaptive procedure observing no more than $(q-1)^2d^3$ individual coordinates. The construction queries a maximal-order nonzero Hoeffding interaction at each step. A maximal-order interaction forces its entire coordinate block to be sensitive almost surely. Disjoint sensitive blocks embed a Boolean cube of controlled degree, so Tal's block-sensitivity--degree inequality bounds the number of iterations. Countable dependence, conditional sections, random hybrid substitutions, and measurable coordinate choices are handled explicitly.
+\end{abstract}
+
+\section{Statement and conventions}
+Let $\{(\Omega_i,\mathcal F_i,\mu_i):i\in J\}$ be arbitrary probability spaces. Write $(\Omega,\mu)=\bigotimes_{i\in J}(\Omega_i,\mu_i)$ and permit completion of the product sigma-algebra. There is no common alphabet, atom-size lower bound, nondegeneracy condition, or restriction on $|J|$.
+
+For a countable product, the \emph{Hoeffding degree} of $f\in L^2(\mu)$ is at most $d$ when
+\begin{equation}\label{eq:anova}
+ f=\sum_{\substack{T\subseteq J\text{ finite}\\|T|\le d}}f_T\quad\text{in }L^2(\mu),
+\end{equation}
+where the components are the mutually orthogonal Efron--Stein (Hoeffding) projections. Equivalently, $f$ belongs to the closed span of functions depending on at most $d$ coordinates. For arbitrary $J$, use the latter definition, and then the countable reduction below.
+
+A \emph{coordinate-observation procedure} may select the next coordinate index measurably using earlier observed coordinate values and full knowledge of $f$ and $\mu$. Reading one complete $\Omega_i$-symbol counts as one observation. It is not required to be computationally implementable from a succinct description of $f$.
+
+\begin{theorem}[Universal finite-palette recovery]\label{thm:main}
+Suppose $f:\Omega\to\{a_1,\ldots,a_q\}\subset\R$ is measurable (possibly modulo completion), its values are distinct, and its Hoeffding degree is at most $d<\infty$. There exists a measurable adaptive coordinate-observation procedure outputting $f(X)$ with probability one after at most
+\[
+ \boxed{\ (q-1)^2d^3\ }
+\]
+observations, where $X\sim\mu$. For $q=1$ or $d=0$, no observations are necessary. In particular, for two-valued $f$, the bound is $d^3$.
+\end{theorem}
+
+The inequality $\bs(H)\le\degr(H)^2$ for Boolean $H$ is the sole external quantitative theorem used below; Tal improved the earlier constant-two estimate of Nisan and Szegedy \cite{TalBound,Wellens}. We do \emph{not} assume a product-space influence theorem.
+
+\section{Measurable reduction and maximal-order interactions}
+
+\begin{lemma}[Countable effective support]\label{lem:count}
+There is a countable $I\subseteq J$ and an $\mathcal F_I$-measurable representative $\widetilde f$ such that $f(X)=\widetilde f(X_I)$ almost surely. Consequently it suffices to prove Theorem~\ref{thm:main} for a countable index set.
+\end{lemma}
+\begin{proof}
+The collection of product-measurable sets depending on countably many coordinates is a sigma-algebra: it contains the finite-coordinate cylinders and is closed under complements and countable unions. Hence it contains the product sigma-algebra. For a real-valued measurable function, take the union of the countable supports of its rational sublevel events. A function measurable for the completed sigma-algebra has an uncompleted measurable version equal to it almost everywhere. This replacement preserves its $L^2$ degree and the almost-sure query target.
+\end{proof}
+
+Fix and enumerate the now-countable $I$. For every finite queried set $A\subseteq I$ and $a\in\Omega_A$, let $f^A_a$ denote the section $y\mapsto f(a,y)$ on $\Omega_{I\setminus A}$. Fubini supplies sections for $\mu_A$-almost every $a$. Let $E_i$ integrate over coordinate $i$ and define $D_S=\prod_{i\in S}(\mathrm{Id}-E_i)$ for finite $S$. These operators are commuting orthogonal projections in $L^2$; their product projects onto functions centered in all coordinates of $S$.
+
+\begin{lemma}[Sections, energies, and selection]\label{lem:selection}
+For every finite $A\subseteq I$, outside a $\mu_A$-null set, $f^A_a$ has Hoeffding degree at most $d$. For every finite $S\subseteq I\setminus A$, the quantity
+\[
+ e_{A,S}(a)=\big\|\Pi_S f^A_a\big\|_{L^2(\mu_{I\setminus A})}^2
+\]
+is measurable in $a$, where $\Pi_S$ is the Hoeffding projection onto the exact interaction $S$. Consequently, on every nonconstant section, one can measurably choose a set $S$ of maximum cardinality for which $e_{A,S}(a)>0$.
+\end{lemma}
+\begin{proof}
+Approximate $f$ in $L^2$ by finite sums of functions each depending on at most $d$ coordinates. For each fixed $A$, select a subsequence converging in conditional $L^2$ for $\mu_A$-almost every $a$ (use Fubini and a summable squared-error subsequence). Every section of an approximant has degree at most $d$ in the remaining variables. Since the degree-at-most-$d$ subspace is closed, the same is true of the limit section.
+
+The projection $\Pi_S f^A_a$ is obtained from conditional integration over the complement of $S$ followed by finitely many operators $\mathrm{Id}-E_i$. Fubini makes its squared norm measurable. The set of finite subsets of the countable $I$ is countable. The section degree therefore takes values in $\{0,1,\ldots,d\}$, and choosing the first $S$ (under a fixed enumeration) of maximal cardinality with positive energy is measurable. All conclusions may be made simultaneous over the countably many $A,S$ by discarding one global null set of prefixes.
+\end{proof}
+
+\begin{lemma}[Maximal interaction forces resampling sensitivity]\label{lem:top}
+Let $g$ be a function on a countable product, with $\degr(g)=k\ge1$. If $S$ satisfies $|S|=k$ and $\Pi_Sg\ne0$, then for almost every $x$,
+\begin{equation}\label{eq:sensitive}
+\mu_S\{u_S:\ g(x_{I\setminus S},u_S)\ne g(x)\}>0.
+\end{equation}
+The same conclusion holds, conditionally almost surely, for every section $g=f^A_a$ whose chosen block $S$ has maximal order.
+\end{lemma}
+\begin{proof}
+Write $g=\sum_{|T|\le k}g_T$ in $L^2$. Applying $D_S$ kills every component not containing $S$. As $|S|=k$, the only surviving component is $g_S$, so
+\begin{equation}\label{eq:top}
+ D_Sg=g_S\qquad\text{in }L^2(\mu).
+\end{equation}
+For almost every choice $x_{I\setminus S}$, Fubini turns \eqref{eq:top} into an identity of functions of $u_S$. The right-hand side is the fixed nonzero function $g_S(u_S)$; therefore the section $u_S\mapsto g(x_{I\setminus S},u_S)$ cannot be almost surely constant. At such a section, independently of the particular attained value $g(x)$, there must be a positive-$\mu_S$ set on which $g$ differs from $g(x)$. This proves \eqref{eq:sensitive}. Apply the argument for each admissible prefix $a$ and use conditional Fubini; there are only countably many possible finite sets $A,S$.
+\end{proof}
+
+\section{From disjoint sensitive blocks to a finite Boolean cube}
+
+\begin{lemma}[Hybrid-cube degree preservation]\label{lem:hybrid}
+Fix disjoint, finite, nonempty coordinate blocks $S_1,\ldots,S_m$. Draw $X\sim\mu$ and, independently, $Y_j\sim\mu_{S_j}$. For $z\in\{0,1\}^m$, let $X^z$ replace the coordinates in $S_j$ by $Y_j$ precisely when $z_j=1$. For almost every $(X,Y_1,\ldots,Y_m)$, the map
+\[
+ h(z)=f(X^z),\qquad z\in\{0,1\}^m,
+\]
+has multilinear degree at most $d$; it also takes values in $\{a_1,\ldots,a_q\}$ at every cube vertex.
+\end{lemma}
+\begin{proof}
+Each $X^z$ has distribution $\mu$, so composition with $X^z$ is an isometry from $L^2(\mu)$ into the joint $L^2$ space. By \eqref{eq:anova}, approximate $f$ by a finite sum $v$ of terms supported on individual coordinate sets of size at most $d$. For fixed $(X,Y)$, any such term $v_T(X^z)$ depends on at most $|T|\le d$ switch bits: a switch bit is relevant only if its block intersects $T$. Hence every multilinear coefficient of degree greater than $d$ vanishes identically for $z\mapsto v(X^z)$.
+
+For each coefficient, the extraction map is a finite alternating sum of vertex evaluations; it is continuous in joint $L^2$ because each vertex pullback is an isometry. Passing to the $L^2$ limit therefore shows that every coefficient of degree greater than $d$ vanishes almost surely. There are finitely many coefficients and vertices for fixed $m$, so these claims hold simultaneously. The finite-palette assertion follows because each of finitely many $X^z$ has law $\mu$.
+\end{proof}
+
+\begin{lemma}[Universal disjoint-block bound]\label{lem:bs}
+Outside one $\mu$-null set, the following holds at every input $x$: if $S_1,\ldots,S_m$ are any pairwise disjoint nonempty finite coordinate sets satisfying
+\[
+\mu_{S_j}\{u_{S_j}:f(x_{I\setminus S_j},u_{S_j})\ne f(x)\}>0
+\qquad(1\le j\le m),
+\]
+then $m\le (q-1)^2d^2$.
+\end{lemma}
+\begin{proof}
+First fix a tuple of blocks. By Lemma~\ref{lem:hybrid} and Fubini, for almost every $x$ the hybrid map has degree at most $d$ for almost every independent tuple of replacements $(u_{S_1},\ldots,u_{S_m})$. Each displayed sensitivity condition gives a positive-measure set of replacements for that block. Their product has positive measure; therefore replacements can be chosen so that all $m$ single-block switches change $f(x)$ \emph{and} the full hybrid cube has degree at most $d$ and palette-valued vertices.
+
+Write $a=f(x)$ and use the Lagrange indicator polynomial
+\[
+ P_a(t)=\prod_{\substack{b\in\{a_1,\ldots,a_q\}\\b\ne a}}\frac{t-b}{a-b}.
+\]
+The Boolean function $H(z)=P_a(h(z))$ has $H(0)=1$, $H(e_j)=0$ for every $j$, and
+$\degr(H)\le(q-1)\degr(h)\le(q-1)d$. Its sensitivity at the origin is at least $m$. Using the established Boolean bound $\bs(H)\le\degr(H)^2$ gives
+\[
+ m\le s(H,0)\le \bs(H)\le\degr(H)^2\le(q-1)^2d^2.
+\]
+There are countably many finite tuples of finite blocks in a countable $I$, so intersecting their full-measure good sets proves the simultaneous assertion.
+\end{proof}
+
+\section{Adaptive recovery and proof of the main theorem}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use Lemma~\ref{lem:count} to work with a countable index set, and fix once and for all an enumeration of its finite subsets. Start with $A=\varnothing$ and repeat:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item Given the previously read values $a=X_A$, form the conditional section $g=f^A_a$.
+\item If $g$ is almost surely constant, output its constant value $\int g\,d\mu_{I\setminus A}$ and stop.
+\item Otherwise let $k=\degr(g)\in\{1,\ldots,d\}$. Choose the first $S\subseteq I\setminus A$ with $|S|=k$ and $\|\Pi_Sg\|_2>0$. Observe the full coordinate values $X_S$, and replace $A$ by $A\cup S$.
+\end{enumerate}
+The procedure and its stopping decision are measurable by Lemma~\ref{lem:selection}. Every queried block has size at most $d$, and the blocks are disjoint because each is chosen outside the previously observed set.
+
+By Lemma~\ref{lem:top} applied conditionally, for almost every underlying $x$ each selected block $S$ is sensitive to resampling \emph{at that same original full input} $x$, in the positive-measure sense of Lemma~\ref{lem:bs}. Countably many possible pairs $(A,S)$ allow a single common full-measure event on which this holds at every stage.
+
+Set $B=(q-1)^2d^2$. If the procedure took $B+1$ rounds at a point in this event, the $B+1$ selected blocks would be disjoint and individually sensitive at that point, contradicting Lemma~\ref{lem:bs}. Thus it stops after at most $B$ rounds, and it has observed at most $dB=(q-1)^2d^3$ coordinates.
+
+On a stopping prefix, the remaining section is constant almost everywhere; Fubini then implies that the output equals the actual $f(x)$ for almost every full input realizing that prefix. Since there are only countably many possible finite queried sets $A$, these almost-sure correctness assertions can again be made simultaneous. Restoring the discarded completion-null set proves the theorem. \qedhere
+\end{proof}
+
+\section{Limits, transfer, and audit conditions}
+\begin{remark}[What this does and does not establish]
+The conclusion is exact \emph{almost-sure} recovery, not pointwise recovery on all null inputs. The output palette must be finite: the Lagrange conversion of an $m$-block hybrid to a Boolean function uses its cardinality $q$. The procedure assumes known distribution and function and may require noncomputable tests of whether an exact Hoeffding energy is positive. It makes no bound on time, tree size, description length, memory, or complexity of reading an individual symbol. Neither an influence lower bound nor the open exponent-$(2,4)$ product-space influence transfer follows from this statement.
+\end{remark}
+\begin{remark}[Infinite relevance is possible despite constant recovery depth]
+Let $K$ be a countably valued independent coordinate and let $(B_k)_{k\ge1}$ be independent nonconstant Bernoulli coordinates. The Boolean $f(K,B_1,B_2,\ldots)=B_K$ has Hoeffding degree at most $2$, may depend on infinitely many coordinates, and is exactly recovered by querying $K$ followed by $B_K$. Thus the theorem cannot in general be replaced by a global finite-junta statement.
+\end{remark}
+\begin{remark}[Review and novelty]
+The ingredients from finite-cube complexity (in particular $\bs(H)\le\degr(H)^2$ and degree-cubed decision-tree methods) are classical \cite{NisanSzegedy,Midrijanis,Wellens}. There is adjacent literature on arbitrary-product decision trees and learning \cite{OSSS,Moakhar}. This note does not assert that the combined arbitrary-product exact-recovery theorem has passed a complete prior-art search. An independent referee should test the countable-support, conditional-degree, hybrid-closure, and null-set intersection steps, particularly if transferring to an unfamiliar sigma-algebra formalization.
+\end{remark}
+
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{NisanSzegedy} N. Nisan and M. Szegedy, ``On the degree of Boolean functions as real polynomials,'' \emph{Computational Complexity} 4 (1994), 301--313.
+\bibitem{TalBound} A. Tal, refinement $\bs(H)\le\degr(H)^2$, as discussed in S. Jukna, ``Sensitivity conjecture (Problem 14.16) solved,'' \url{https://web.vu.lt/mif/s.jukna/boolean/Problem14.16-new.html}.
+\bibitem{Midrijanis} G. Midrijanis, ``On randomized and quantum query complexities,'' arXiv:quant-ph/0501142 (2005); see also the degree-times-block-sensitivity discussion in \url{https://arxiv.org/abs/2209.08042}.
+\bibitem{Wellens} J. Wellens, ``Relationships between the number of inputs and other complexity measures of Boolean functions,'' \emph{Discrete Analysis} 2022:20, \url{https://doi.org/10.19086/da.57741}.
+\bibitem{OSSS} R. O'Donnell, M. Saks, O. Schramm, and R. Servedio, ``Every decision tree has an influential variable,'' FOCS (2005), arXiv:cs/0508071.
+\bibitem{Moakhar} A. S. Moakhar, F. Ghahremani, K. Banihashem, and M. T. Hajiaghayi, ``Decision tree learning on product spaces,'' arXiv:2605.12983 (2026).
+\end{thebibliography}
+\end{document}

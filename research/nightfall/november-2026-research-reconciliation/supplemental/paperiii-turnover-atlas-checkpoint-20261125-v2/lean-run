@@ -1,0 +1,7 @@
+#!/bin/bash
+set -e
+R=${NIGHTFALL_RUNTIME:-/mnt/data/lean-workbench/runtime}
+B=$(cd "$(dirname "$0")" && pwd)/build
+export LEAN_PATH="$B:$R/mathlib-lib:$(printf '%s:' "$R"/packages/*)"
+export LEAN_NUM_THREADS=2
+exec "$R/lean/bin/lean" "$@"

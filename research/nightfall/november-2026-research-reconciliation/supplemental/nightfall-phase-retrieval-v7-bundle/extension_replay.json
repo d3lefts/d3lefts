@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "scope": "finite exact regression checks, not theorem certification",
+  "polynomial": {
+    "constants": [
+      {
+        "n": 2,
+        "S": 5,
+        "M": 36,
+        "K": 576
+      },
+      {
+        "n": 3,
+        "S": 209,
+        "M": 5272,
+        "K": 84352
+      },
+      {
+        "n": 4,
+        "S": 10625,
+        "M": 1364096,
+        "K": 21825536
+      },
+      {
+        "n": 5,
+        "S": 580865,
+        "M": 371819136,
+        "K": 5949106176
+      }
+    ],
+    "interpolation_product_probes": 400,
+    "feasible_pairs": 160,
+    "branches": {
+      "near": 80,
+      "away": 80
+    }
+  },
+  "prefix_inverse_cases": 625,
+  "erasure_transcripts": 182
+}

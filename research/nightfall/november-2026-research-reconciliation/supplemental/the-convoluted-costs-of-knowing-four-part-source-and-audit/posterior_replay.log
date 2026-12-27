@@ -1,0 +1,6 @@
+EXACT_RATIONAL_CHECK_PASSED
+model_floor = 3/4
+risk_by_state_reads = ['1', '1', '3/4']
+state_residual_risk = ['1/4', '1/4', '0']
+cross_posterior_influence = ['1/4', '1/4']
+degree_weighted_potential_before_after_one_read = 1/2 1/4

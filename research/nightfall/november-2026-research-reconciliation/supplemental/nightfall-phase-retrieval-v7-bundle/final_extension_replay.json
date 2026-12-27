@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "scope": "exact finite regression, not theorem certification",
+  "one_lift_dimensions": 8191,
+  "nonlinear_character_checks": 600,
+  "zero_gain_matrix_checks": 200,
+  "spherical_rank_one_identities": 200,
+  "annular_comparison_radii_checks": 200
+}

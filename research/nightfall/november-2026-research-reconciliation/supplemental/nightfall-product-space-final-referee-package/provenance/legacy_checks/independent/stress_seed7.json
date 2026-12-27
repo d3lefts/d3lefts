@@ -1,0 +1,60 @@
+{
+ "cases": 598,
+ "checks[total,failed]": {
+  "bool_lemmaB": [
+   298,
+   0
+  ],
+  "bool_lemmaA_or_7": [
+   298,
+   0
+  ],
+  "bool_lemmaC": [
+   298,
+   0
+  ],
+  "bool_principle8": [
+   298,
+   0
+  ],
+  "bool_thm1": [
+   298,
+   0
+  ],
+  "bool_thmB1": [
+   298,
+   0
+  ],
+  "bool_eq6": [
+   298,
+   0
+  ],
+  "real_lemmaB": [
+   300,
+   0
+  ],
+  "real_lemmaA_or_7": [
+   300,
+   0
+  ],
+  "real_lemmaC": [
+   300,
+   0
+  ],
+  "real_principle8": [
+   300,
+   0
+  ],
+  "real_thm1": [
+   300,
+   0
+  ],
+  "real_eq6": [
+   300,
+   0
+  ]
+ },
+ "failures": [],
+ "lemmaD_worst_ratio": 0.5337433374029169,
+ "rho": 0.5358983848622456
+}

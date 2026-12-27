@@ -1,0 +1,156 @@
+theorem Nightfall.ProductSphereCausal.continuous_actual_transcript : ∀ {n : ℕ} (a : CausalRows n),
+  ReachableContinuous a → ∀ (k : ℕ), Continuous (transcript (amp a) k) :=
+fun {n} a ha k =>
+  Nat.recAux (id continuous_const)
+    (fun j ih =>
+      have hrow := ContinuousOn.comp_continuous (ha j) ih fun x => Exists.intro x rfl;
+      have hread := Continuous.clm_apply hrow continuous_id;
+      have hfull := Continuous.comp List.continuous_cons (Continuous.prodMk (Continuous.pow hread 2) ih);
+      id hfull)
+    k
+'Nightfall.ProductSphereCausal.continuous_actual_transcript' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Nightfall.ProductSphereCausal.continuous_testU : ∀ {n r : ℕ} (a : CausalRows n),
+  ReachableContinuous a → ∀ (i : Fin r), Continuous fun p => testU a r p.1 p.2 i :=
+fun {n r} a ha i =>
+  let T := transcript (amp a) ↑i;
+  have hT := continuous_actual_transcript a ha ↑i;
+  have hplus := Continuous.add continuous_fst continuous_snd;
+  have hminus := Continuous.sub continuous_fst continuous_snd;
+  have hrp := ContinuousOn.comp_continuous (ha ↑i) (Continuous.comp hT hplus) fun p => Exists.intro (p.1 + p.2) rfl;
+  have hrm := ContinuousOn.comp_continuous (ha ↑i) (Continuous.comp hT hminus) fun p => Exists.intro (p.1 - p.2) rfl;
+  have hp := Continuous.clm_apply hrp continuous_fst;
+  have hm := Continuous.clm_apply hrm continuous_fst;
+  id (Continuous.add hp hm)
+'Nightfall.ProductSphereCausal.continuous_testU' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Nightfall.ProductSphereCausal.continuous_testV : ∀ {n r s : ℕ} (a : CausalRows n),
+  ReachableContinuous a → ∀ (i : Fin s), Continuous fun p => testV a r s p.1 p.2 i :=
+fun {n r s} a ha i =>
+  let j := r + ↑i;
+  let T := transcript (amp a) j;
+  have hT := continuous_actual_transcript a ha j;
+  have hplus := Continuous.add continuous_fst continuous_snd;
+  have hminus := Continuous.sub continuous_fst continuous_snd;
+  have hrp := ContinuousOn.comp_continuous (ha j) (Continuous.comp hT hplus) fun p => Exists.intro (p.1 + p.2) rfl;
+  have hrm := ContinuousOn.comp_continuous (ha j) (Continuous.comp hT hminus) fun p => Exists.intro (p.1 - p.2) rfl;
+  have hp := Continuous.clm_apply hrp continuous_snd;
+  have hm := Continuous.clm_apply hrm continuous_snd;
+  id (Continuous.add hp hm)
+'Nightfall.ProductSphereCausal.continuous_testV' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Nightfall.ProductSphereCausal.collision_of_product_sphere_zero_reachable : ∀ (n r s : ℕ),
+  ProductSphereZero n r s →
+    ∀ (a : CausalRows n),
+      ReachableContinuous a →
+        ∃ u v,
+          UnitVec n u ∧
+            UnitVec n v ∧
+              transcript (amp a) (r + s) (u + v) = transcript (amp a) (r + s) (u - v) ∧
+                u + v ≠ u - v ∧ u + v ≠ -(u - v) :=
+fun n r s hBU a ha =>
+  collision_of_product_sphere_zero n r s hBU a (fun i => Continuous.continuousOn (continuous_testU a ha i)) fun i =>
+    Continuous.continuousOn (continuous_testV a ha i)
+'Nightfall.ProductSphereCausal.collision_of_product_sphere_zero_reachable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem Nightfall.ProductSphereCausal.collision_of_product_sphere_zero : ∀ (n r s : ℕ),
+  ProductSphereZero n r s →
+    ∀ (a : CausalRows n),
+      (∀ (i : Fin r), ContinuousOn (fun p => testU a r p.1 p.2 i) (SpherePair n)) →
+        (∀ (i : Fin s), ContinuousOn (fun p => testV a r s p.1 p.2 i) (SpherePair n)) →
+          ∃ u v,
+            UnitVec n u ∧
+              UnitVec n v ∧
+                transcript (amp a) (r + s) (u + v) = transcript (amp a) (r + s) (u - v) ∧
+                  u + v ≠ u - v ∧ u + v ≠ -(u - v) :=
+fun n r s hBU a hcontU hcontV =>
+  Exists.casesOn
+    (hBU (testU a r) (testV a r s) hcontU hcontV (fun u v i x x_1 => testU_flip_left a u v i)
+      (fun u v i x x_1 => testU_flip_right a u v i) (fun u v i x x_1 => testV_flip_left a u v i) fun u v i x x_1 =>
+      testV_flip_right a u v i)
+    fun u h =>
+    Exists.casesOn h fun v h =>
+      And.casesOn h fun hu right =>
+        And.casesOn right fun hv right =>
+          And.casesOn right fun hU hV =>
+            have hstage := fun j hj =>
+              if h : j < r then Or.inl (hU ⟨j, h⟩)
+              else
+                Or.inr
+                  (have hs :=
+                    Decidable.byContradiction fun a => collision_of_product_sphere_zero._proof_1_2 r s j hj h a;
+                  have hr := Decidable.byContradiction fun a => collision_of_product_sphere_zero._proof_1_3 r s j h a;
+                  Eq.mp
+                    (congrFun'
+                      (congrArg Eq (congrFun' (congrFun' (congrFun' (congrArg (comparison (amp a)) hr) u) v) v)) 0)
+                    (hV ⟨j - r, hs⟩));
+            have heq := causal_collision_of_genuine_prefix_zeros (amp a) (amp_add a) (amp_sub a) u v (r + s) hstage;
+            have hu0 := fun hz =>
+              False.elim
+                (Eq.mp
+                  (Eq.trans
+                    (congrFun'
+                      (congrArg Eq
+                        (Eq.trans
+                          (Finset.sum_congr (Eq.refl Finset.univ) fun x a =>
+                            Eq.trans (congrFun' (congrArg HPow.hPow (congrFun' hz x)) 2)
+                              (zero_pow
+                                (of_eq_true
+                                  (Eq.trans (congrArg Not (OfNat.ofNat_ne_zero._simp_1 2)) not_false_eq_true))))
+                          Finset.sum_const_zero))
+                      1)
+                    zero_ne_one._simp_1)
+                  hu);
+            have hv0 := fun hz =>
+              False.elim
+                (Eq.mp
+                  (Eq.trans
+                    (congrFun'
+                      (congrArg Eq
+                        (Eq.trans
+                          (Finset.sum_congr (Eq.refl Finset.univ) fun x a =>
+                            Eq.trans (congrFun' (congrArg HPow.hPow (congrFun' hz x)) 2)
+                              (zero_pow
+                                (of_eq_true
+                                  (Eq.trans (congrArg Not (OfNat.ofNat_ne_zero._simp_1 2)) not_false_eq_true))))
+                          Finset.sum_const_zero))
+                      1)
+                    zero_ne_one._simp_1)
+                  hv);
+            have hne := fun hz =>
+              have htwo :=
+                Trans.trans
+                  (Trans.trans
+                    (of_eq_true (Eq.trans (congrFun' (congrArg Eq (two_smul ℝ v)) (v + v)) (eq_self (v + v))))
+                    (collision_of_product_sphere_zero._abel_1_6 n u v))
+                  (Eq.mpr (id (congrArg (fun _a => _a - (u - v) = 0) hz))
+                    (of_eq_true (Eq.trans (congrFun' (congrArg Eq (sub_self (u - v))) 0) (eq_self 0))));
+              hv0
+                (Or.resolve_left (smul_eq_zero.mp htwo)
+                  (Mathlib.Meta.NormNum.isNat_eq_false (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))
+                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl false)));
+            have hne' := fun hz =>
+              have htwo :=
+                Trans.trans
+                  (Trans.trans
+                    (of_eq_true (Eq.trans (congrFun' (congrArg Eq (two_smul ℝ u)) (u + u)) (eq_self (u + u))))
+                    (collision_of_product_sphere_zero._abel_1_7 n u v))
+                  (Eq.mpr (id (congrArg (fun _a => _a + (u - v) = 0) hz))
+                    (of_eq_true
+                      (Eq.trans
+                        (congrFun'
+                          (congrArg Eq
+                            (Eq.trans
+                              (Eq.trans (congrFun' (congrArg HAdd.hAdd (neg_sub u v)) (u - v))
+                                (sub_add_sub_cancel v u v))
+                              (sub_self v)))
+                          0)
+                        (eq_self 0))));
+              hu0
+                (Or.resolve_left (smul_eq_zero.mp htwo)
+                  (Mathlib.Meta.NormNum.isNat_eq_false (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))
+                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl false)));
+            Exists.intro u (Exists.intro v ⟨hu, ⟨hv, ⟨heq, ⟨hne, hne'⟩⟩⟩⟩)
+'Nightfall.ProductSphereCausal.collision_of_product_sphere_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.ProductSphereCausal.testU_flip_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.ProductSphereCausal.testV_flip_right' depends on axioms: [propext, Classical.choice, Quot.sound]

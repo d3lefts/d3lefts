@@ -1,0 +1,13 @@
+{
+  "N": 3,
+  "auxiliary_selectors": 5,
+  "basepoint_absolute_increment": "25/28",
+  "conflicting_selector_vertices": 8,
+  "engine": "fractions.Fraction",
+  "high_degree_coefficients_zero": 6,
+  "m": 3,
+  "max_nonzero_degree": 3,
+  "passed": true,
+  "scope": "One exact finite instance; does not establish universal cost or limit",
+  "simplex_vertices_checked": 32
+}

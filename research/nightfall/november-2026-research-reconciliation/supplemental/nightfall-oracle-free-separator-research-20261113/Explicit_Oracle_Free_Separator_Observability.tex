@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,hyperref,xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cP}{\mathcal P}
+\begin{document}
+\begin{center}
+{\Large\bfseries Eliminating the Influence Oracle in Separator-Conditioned Quadratic Observation}\par\vspace{5pt}
+{\large Exact ANOVA update calculus, typed computational costs, and replayable prediction certificates}\par\vspace{7pt}
+Devin J. Wright\\NIGHTFALL Independent Research Programme\\\small AI-assisted author-side mathematical research note --- 13 November 2026\\
+\textit{Research continuation to ``Structural Observability After a Small Separator''}
+\end{center}
+\begin{abstract}
+The source separator theorem establishes a dimension-independent number of state reads for bounded quadratic observables under a conditionally block-product law, but its strongest policy assumes an exact conditional-influence oracle. We prove that this oracle can be \emph{eliminated} for explicitly supplied finite rational factor tables and a quadratic source representation: after polynomial-time preprocessing, a block observation updates all influence scores, the conditional prediction, and an exact residual-risk certificate in linear time in the total block-table size. Crucially, centered pair interactions and their energies never change under observation of other independent blocks. The observer is therefore fully executable with separate state-read and arithmetic-work bounds. We give two different theorem premises: the historically pinned Lean finite-product influence bound yields an unconditional (relative to that formal source) inverse-accuracy $\eta^{-3/2}$ observation guarantee, whereas the sharper $\eta^{-1}$ bound remains conditional on the independently unrefereed quadratic Q2 inequality. A separate source-change lemma yields partial certificate reuse. Independent direct-state enumeration tested 240 rational models, 1,200 paths, and 3,570 exact potential-descent instances. All novelty claims are provisional: the ANOVA and graphical-model inference operations are classical; the exact costed composition is a new step in the NIGHTFALL programme, not certified worldwide originality.
+\end{abstract}
+
+\section{Model and cost contract}
+Let $S$ be a supplied observed separator of size $s$ in a finite positive factor-table model. Conditional on its actually observed value $z$, the remaining law is the product of $m$ independent component variables $Y_1,\ldots,Y_m$, with finite state spaces $\mathcal Y_b$ of sizes $L_b\le L$, where $L\le a^k$ for alphabet cap $a$ and maximal component size $k$. Each $Y_b$ may bundle arbitrarily dependent elementary coordinates, including zero-mass component states. A supplied representation of the \emph{section} of the target is
+\begin{equation}
+ f_z(y)=c+\sum_{b=1}^m u_b(y_b)+\sum_{1\le b<c\le m}v_{bc}(y_b,y_c),
+ \qquad |f_z(y)|\le B.\label{eq:model}
+\end{equation}
+A pointwise algebraic degree-two expression in original coordinates can be grouped into this form without increasing degree. We count: (i) physical state-coordinate reads (at most $s+kq$); (ii) exact rational arithmetic on explicit tables; (iii) separate authentication of factor tables, source terms, and an upper-bound certificate $B$. No cost-free posterior inference, influence oracle, or unknown-model evaluation service is assumed. A simple but possibly loose $B$ certificate is $|c|+\sum_b\max|u_b|+\sum_{b<c}\max|v_{bc}|$; finding the \emph{smallest} valid $B$ is a different, generally NP-hard quadratic optimization problem.
+
+For an unread set $U$ and transcript $H$ recording all observed component values, write $f_H$ for the restricted target. Define $\pi_b$ to be the exact, normalized state table of the independent block $Y_b$. Thus $f_H$ has a canonical order-two orthogonal ANOVA decomposition
+\begin{equation}
+ f_H=\mu_H+\sum_{b\in U}h_b^H(Y_b)
+           +\sum_{\{b,c\}\subseteq U}h_{bc}(Y_b,Y_c).\label{eq:anova}
+\end{equation}
+All expectations and norms in this note use the $\pi_b$ product law. Let $E_{bc}=\E h_{bc}^2$, $A_b^H=\E(h_b^H)^2$, and $J_b^H=\E\Var(f_H\mid Y_{U\setminus\{b\}})$.
+
+\section{The exact observation operator}
+\begin{theorem}[Oracle-free quadratic update calculus]\label{thm:update}
+With the explicit model \eqref{eq:model}, the following are exact:
+\begin{align}
+ J_b^H&=A_b^H+\sum_{c\in U\setminus\{b\}}E_{bc},\label{eq:influence}\\
+ V_H:=\Var(f_H)&=\sum_{b\in U}A_b^H+\sum_{\{b,c\}\subseteq U}E_{bc},\label{eq:variance}\\
+ P_H:=\sum_{b\in U}J_b^H&=\sum_{b\in U}A_b^H+2\sum_{\{b,c\}\subseteq U}E_{bc}.
+ \label{eq:potential}
+\end{align}
+For a newly read block $a\in U$ returning $y_a$, its posterior mean updates by
+\begin{equation}
+ \mu_{H,a=y_a}=\mu_H+h_a^H(y_a),\label{eq:mean}
+\end{equation}
+and for every remaining block $b\ne a$,
+\begin{equation}
+ h_b^{H,a=y_a}(y_b)=h_b^H(y_b)+v_{ab}(y_a,y_b)-\E_{Y_b}v_{ab}(y_a,Y_b)
+ -\Big(\E_{Y_a}v_{ab}(Y_a,y_b)-\E v_{ab}\Big).
+ \label{eq:update}
+\end{equation}
+The orientation of $v_{ab}$ is understood symmetrically. Every $h_{bc}$ with $b,c\ne a$ and every $E_{bc}$ is \emph{unchanged}. Consequently, after preprocessing $O(m^2L^2)$ rational arithmetic operations and $O(m^2L^2)$ table storage, all exact influence scores, the conditional prediction, and $V_H$ can be maintained after each observation in $O(mL)$ rational operations. No full joint-state enumeration and no exact influence-oracle call are required.
+\end{theorem}
+\begin{proof}
+Double-center each pair table:
+\[
+ h_{bc}(y_b,y_c)=v_{bc}(y_b,y_c)-\E_{Y_c}v_{bc}(y_b,Y_c)-\E_{Y_b}v_{bc}(Y_b,y_c)+\E v_{bc}.
+\]
+The resulting functions are centered separately in both arguments and therefore orthogonal to all unary terms and all other pair terms. Taking conditional variance on all variables except $Y_b$ proves \eqref{eq:influence}; orthogonality gives \eqref{eq:variance}--\eqref{eq:potential}. Conditional expectation of \eqref{eq:anova} given $Y_a=y_a$ annihilates all unobserved unary and centered pair terms, giving \eqref{eq:mean}. The only changes to the canonical first-order component at $b$ come from converting $v_{ab}$, formerly a two-block term, to its fixed-$y_a$ unary section; its new centered portion is $v_{ab}(y_a,\cdot)-\E_b v_{ab}(y_a,Y_b)$. Subtract the old first-order portion induced by the same pair, $\E_a v_{ab}(Y_a,\cdot)-\E v_{ab}$, yielding \eqref{eq:update}. No unaffected pair table or block law changes. Tabulating the $m(m-1)/2$ pairs, their marginal means and energies costs $O(m^2L^2)$. Each update evaluates one pair slice of length at most $L$ for each surviving block, recenters it and updates its unary norm, in $O(mL)$ total operations. Pair-energy sums are adjusted using stored $E_{ab}$ in $O(m)$ time.\end{proof}
+
+\begin{corollary}[Exact risk passport and drift]\label{cor:passport}
+The tuple containing the authenticated factor/block tables, the quadratic term tables, $\pi_b$, current transcript, $\mu_H$, all $h_b^H$ and $E_{bc}$, and the rational identity \eqref{eq:variance} is an independently replayable \emph{conditional-risk certificate}. The observer may stop whenever the computed $V_H\le\eta$, with an exact mathematical bound on its Bayes squared error at the recorded history, without assuming any Q2 influence inequality. For every next block $a$,
+\begin{equation}
+ \E_{Y_a}P_{H,a=Y_a}=P_H-J_a^H.
+\label{eq:drift}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Everything in the certificate can be recomputed from the source tables using Theorem~\ref{thm:update}. For \eqref{eq:drift}, averaging the square of \eqref{eq:update} over $Y_a$ makes its cross term with $h_b^H$ vanish and contributes $E_{ab}$ as the additional unary energy. Removing the read block deletes $A_a^H$ and two copies of each $E_{ab}$ from the old potential, while the remaining unary energies gain one $E_{ab}$ in expectation. The net change is $-A_a^H-\sum_{b\ne a}E_{ab}=-J_a^H$.\end{proof}
+
+\section{Two nonconflated state-read guarantees}
+\begin{theorem}[Computational realization of the separator observer]\label{thm:budget}
+Assume the model in Section 1, exact rational model inputs, a correct claimed bound $B>0$, and a supplied valid separator. At each round choose a block maximizing the exactly maintained $J_b^H$, then read it. Let $q$ be the number of component reads. The complete exact greedy policy costs
+\begin{equation}
+ N_{\rm state}\le s+kq,
+ \qquad W_{\rm arithmetic}=O(m^2L^2+qmL),\label{eq:invoice}
+\end{equation}
+plus factor-table parsing, conditional normalization at the realized separator value, and source/authenticity verification. It enjoys the following alternative guarantees.
+\begin{enumerate}
+\item \textbf{Historically Lean-backed input theorem.} Using the pinned finite heterogeneous-product inequality $\max J_b\ge c_*V^{5/2}/(B^3 2^6)$, where $c_*=\sqrt{3/12500}/\pi^6$ and $d=2$, the unconditional finite-model bound relative to that imported formalized theorem is
+\[
+ q\le\min\Big\{m,\Big\lceil\frac{2^{19/2}B^3}{3c_*\eta^{3/2}}\Big\rceil\Big\}.
+\]
+\item \textbf{Conditional quadratic improvement.} If the author-side, not yet end-to-end Lean-certified Q2 premise $V^2\le C_2B^2\max J_b$, $C_2=(10+2\sqrt2)^2(1+\sqrt3)^2$, is independently validated, then
+\[
+ q\le\min\Big\{m,\Big\lceil\frac{4C_2B^2}{\eta}\Big\rceil\Big\}.
+\]
+\end{enumerate}
+In both cases the conditional-mean predictor after these reads has mean-square risk at most $\eta$. For any exact stopping transcript, the independently verified actual $V_H$ can justify earlier termination; a worst-case policy bound and a particular transcript certificate are separate claims.
+\end{theorem}
+\begin{proof}
+With independent meta-blocks, $V_H\le P_H\le2V_H$. By \eqref{eq:drift}, $p_t:=\E P_{H_t}$ decreases by the mean chosen influence. For the formally pinned degree-two input theorem and Jensen,
+\[
+ p_t-p_{t+1}\ge\frac{c_*}{B^3 2^6}\E(V_{H_t}^{5/2})
+ \ge\frac{c_*}{2^{17/2}B^3}p_t^{5/2}=a p_t^{5/2}.
+\]
+Convexity of $x\mapsto x^{-3/2}$ gives $p_{t+1}^{-3/2}-p_t^{-3/2}\ge(3/2)a$ while $p_t>0$. Therefore $p_t\le((3/2)at)^{-2/3}$, proving the first displayed cap. In the Q2 case, $p_t-p_{t+1}\ge p_t^2/(4C_2B^2)$, so $p_t\le4C_2B^2/t$ by reciprocal telescoping. In both cases the mean-square risk of the conditional expectation is $\E V_{H_t}\le p_t$; reading all $m$ blocks makes it zero. The operation count is Theorem~\ref{thm:update}.\end{proof}
+
+\paragraph{Why the oracle type matters.} $J_b$ includes hidden pair energies and is generally \emph{not} the immediate expected prediction gain from reading $b$. In fact $\Var(\E[f_H\mid Y_b])=A_b^H$, while $J_b=A_b^H+\sum_{c\ne b}E_{bc}$. A policy that greedily maximizes immediate gain is not the policy proved here; pair interaction energy is transferred into new first-order information after observation.
+
+\section{Incremental verification under model updates}
+\begin{proposition}[Local source-change repair]
+For a newly posed decision problem with the same separator and factor scopes, suppose only one component law $\pi_a$ is revised, while $f_z$ and every other component law remain fixed. All canonical pair tables $h_{bc}$ and energies $E_{bc}$ for pairs with $\{b,c\}\cap\{a\}=\varnothing$ remain valid. Recomputing exactly the changed component law, all pairs incident to $a$, and the induced first-order contributions costs $O(mL^2)$ arithmetic operations (plus local factor-table normalization). The certificate of separator connectivity remains valid; source authentication, upper-bound applicability, and compatibility with any previously observed state must be re-established independently.
+\end{proposition}
+\begin{proof}
+Each pair-centered table depends only on its own two component probability measures. A change in $\pi_a$ therefore cannot affect a pair not incident to $a$. The affected pairs have at most $O(mL^2)$ table entries. The means and first-order components are sums of pairwise marginal contributions; their updated values are obtained by subtracting the former incident-to-$a$ contributions and adding the new ones. This is an explicit dependency-graph repair, not a cryptographic trust claim.\end{proof}
+
+\section{Independent finite audit, limitations and priority}
+The supplied standard-library file \texttt{explicit\_quadratic\_observer.py} implements \eqref{eq:influence}--\eqref{eq:update} in exact \texttt{fractions.Fraction} arithmetic. A \emph{separately written} brute-force oracle in \texttt{audit\_explicit\_observer.py} enumerates the actual product state, recomputes the conditional means, conditional variances, every heat-bath influence and every exact one-step tower identity, with zero-mass component states. In the dated run it checked \textbf{240} independent random table models, \textbf{1,200} random observation paths and \textbf{3,570} independent potential-descent identities with no discrepancy. This validates the finite implementation on those inputs, not the general Q2 inequality, its historical novelty, or source authentication.
+
+Functional ANOVA/Sobol decomposition, pairwise potential tabulation, separator conditioning, and graphical-model variance computations have long histories. Ballester-Ripoll and Leonelli (2022) study exact Sobol-index computation in graphical models; Dechter-style cutset conditioning is classical. The technical addition \emph{within this research programme} is the exact transcript-local update, completed information-cost invoice, and replayable prediction passport for the particular degree-two separator-observability setting. A direct same-oracle literature audit and independent mathematical reconstruction are still required before asserting a new publishable theorem.
+
+\paragraph{Further gate.} The largest missing structural breakthrough remains an oracle-matched theorem for approximate separators or weak dependence that avoids a dependence penalty growing exponentially in the total number of components. The present theorem resolves the \emph{exact-separator computational oracle} gap under an explicit tabular model; it does not solve that wider correlated-system problem.
+
+\begin{thebibliography}{9}
+\bibitem{source} D. J. Wright, \emph{Structural Observability After a Small Separator: A finite-product Q2 transfer, a correlated-star lower bound, and a costed posterior observer}, source manuscript v0.1, Nov. 13, 2026.
+\bibitem{lean} D. J. Wright, \emph{Finite-product bias-independent influence theorem --- proof passport}, NIGHTFALL GitHub, Nov. 10--11, 2026; exact Lean 4.33.0 proof receipt PR \#317, heterogeneity supplement PR \#325.
+\bibitem{turt} D. Turturean, \emph{A proof of the Aaronson--Ambainis conjecture}, arXiv:2611.09773 (2026).
+\bibitem{cutset} R. Mateescu and R. Dechter, \emph{AND/OR Cutset Conditioning}, IJCAI (2005).
+\bibitem{sobol} R. Ballester-Ripoll and M. Leonelli, \emph{Computing Sobol indices in probabilistic graphical models}, \emph{Reliability Engineering \& System Safety} 225 (2022), 108573.
+\bibitem{mixing} F. Koehler, N. Lifshitz, D. Minzer and E. Mossel, \emph{Influences in Mixing Measures}, STOC 2024.
+\end{thebibliography}
+\end{document}

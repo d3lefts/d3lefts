@@ -1,0 +1,212 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor,hyperref,enumitem}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\pa}{\operatorname{pa}}
+\newcommand{\Inf}{\operatorname{Inf}}
+\newcommand{\cQ}{\mathcal Q}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.5em}
+\title{\bfseries Locally Certified Causal Observability:\\[4pt]\large Quadratic Influence, Oracle-Matched Measurement, and Change-Stable Evidence}
+\author{NIGHTFALL research programme\\\small Research directed by Devin J. Wright; AI-assisted mathematical derivation and audits}
+\date{November 13, 2026 --- research draft v0.1; not independently refereed}
+\begin{document}
+\maketitle
+\begin{abstract}
+A correlated state can admit affordable observation without satisfying a global mixing or bounded likelihood-ratio condition. We give an exact local condition on finite Bayesian-network transition tables: each conditional row is a permutation of a fixed innovation law. It is equivalent to a recoverable, independent-noise realization with parent-dependent bijections. With maximum indegree $d$, each innovation can be recovered from at most $d+1$ physical state reads. A bounded task of interaction degree at most two in these innovation coordinates inherits the dimension-free quadratic product influence inequality and an $O((d+1)B^2/\eta)$ physical-read upper bound, \emph{conditional on the existing author-analytic Q2 inequality}. We prove an unconditional additive-task specialization, an exact local score-update theorem with $O(\Delta a^2)$ work per changed noise law, and same-interface physical-read and posterior-sampling lower bounds. A posterior-value algorithm explicitly charges simulation, model draws, model evaluations, and verification. A repeated noisy-read corollary charges sensor unreliability. The representation, additive specialization, and locality identities have independent finite exact-rational falsification; neither the original Q2 theorem nor these combinations are claimed to have received external proof or novelty certification.
+\end{abstract}
+
+\section{Research status and exact question}
+The independent-product Q2 premise used in this paper is
+\begin{equation}\label{eq:Q2}
+ \Var_{\nu}(g)^2\le C_2 B^2\max_i I_i^{\nu}(g),\quad
+ C_2=(10+2\sqrt2)^2(1+\sqrt3)^2 \approx1228.3563,
+\end{equation}
+for $|g|\le B$ and canonical product degree at most two. Here $I_i^{\nu}(g)=\E_{\nu}\Var(g\mid U_{-i})$. The source-preserving finite-product proof is reconstructed analytically in the NIGHTFALL repository, but the one-declaration terminal same-source Lean certificate and independent specialist subsumption review remain open. We state every use of \eqref{eq:Q2} conditionally. The exact causal representation and local-update results below do not depend on that premise. The goal is \emph{affordable observation}, not an unjustified replacement of dependent physical heat-bath influence by independent innovation influence.
+
+\section{A locally checkable dependence certificate}
+Let $D=(V,E_D)$ be a finite DAG of maximum indegree $d$. Every vertex $v$ has a finite state alphabet $A_v$ of cardinality at most $a$ and a conditional table $K_v(x_v\mid x_{\pa(v)})$. Assume the advertised joint law is the Bayesian-network factorization $\mu(x)=\prod_v K_v(x_v\mid x_{\pa(v)})$. The DAG and the list of CPTs, including the absence of hidden additional factors, are \emph{source-trust assumptions}, not consequences of finite table arithmetic.
+
+\begin{theorem}[local permutation criterion]\label{thm:permutation}
+The following are equivalent, separately at every vertex $v$:
+\begin{enumerate}[label=(\roman*)]
+\item All conditional rows $K_v(\cdot\mid z)$ have the same multiset of probabilities, including zero masses.
+\item There is a fixed probability law $p_v$ on $A_v$ and a permutation $\phi_{v,z}:A_v\to A_v$ for each parent configuration $z$ such that
+$K_v(x\mid z)=p_v(\phi_{v,z}^{-1}(x))$.
+\end{enumerate}
+Under these equivalent conditions the triangular map
+\[ X_v=\phi_{v,X_{\pa(v)}}(U_v),\qquad
+ U_v=\phi_{v,X_{\pa(v)}}^{-1}(X_v)
+\]
+is a bijection between full innovation assignments and full physical states, and the $U_v$ are independent with product law $\nu=\bigotimes_v p_v$. An innovation $U_v$ can be recovered with $\le d+1$ physical node reads. Table verification costs
+$O(\sum_v |A_v|^{|\pa(v)|+1}\log |A_v|)$ comparisons, after the $O(|V|+|E_D|)$ acyclicity check.
+\end{theorem}
+\begin{proof}
+A permutation preserves the multiset of row probabilities. Conversely, choose one row as $p_v$ and match equal-valued entries in all other rows by a fixed tie-breaking rule. For a DAG, order vertices topologically. Once predecessor coordinates are known, every $\phi_{v,z}$ is invertible; induction establishes triangular bijectivity. For $x=\phi(u)$,
+$\mu(x)=\prod_v p_v(\phi_{v,x_{\pa(v)}}^{-1}(x_v))=\prod_v p_v(u_v)$.
+The observation and verification bounds follow directly from the local inverse and table sizes.\end{proof}
+\begin{remark}
+This row-permutation recovery criterion is distinct from Pearl's use of \emph{local invertibility} for identifiability of exogenous response-function distributions. It is \emph{not} necessary for a completely general noninvertible functional representation with a larger noise alphabet. Its iff assertion concerns a noise alphabet of the same cardinality and \emph{bijective recovery from node and parent states}. Two binary rows $(9/10,1/10)$ and $(4/5,1/5)$ fail the criterion. This blocks this specific exact recovery construction, not every conceivable observability theorem.
+\end{remark}
+
+\section{Product influence and physical observation are different interfaces}
+A certified task is supplied in fixed innovation coordinates as
+\begin{equation}\label{eq:task}
+ g(u)=c+\sum_{i\in V}g_i(u_i)+\sum_{\{i,j\}\in E_H}g_{ij}(u_i,u_j),
+ \qquad |g(u)|\le B\text{ on the full innovation cube}.
+\end{equation}
+The separate task interaction graph $H$ has maximum degree $\Delta$. The physical observable is $f(x)=g(U(x))$. Degree two is asserted in $U$, \emph{not} in the original physical coordinates $X$.
+\begin{theorem}[quadratic innovation observability, conditional on Q2]\label{thm:q2obs}
+If \eqref{eq:Q2} holds, then for every feasible history of independently recovered innovations
+\[ \max_{i\text{ unread}} I_i^{\nu_h}(g)
+\ge \frac{\Var_{\nu_h}(g)^2}{C_2B^2}.
+\]
+An exact-influence greedy policy whose decisions use only recovered innovations obtains squared prediction error at most $\eta\in(0,B^2]$, using at most
+\[ N_{\mathrm{state}}\le (d+1)\min\!\left\{n,\left\lceil\frac{4C_2B^2}{\eta}\right\rceil\right\}
+\]
+actual physical coordinate reads. This bound contains no total-likelihood, global Dobrushin, alphabet-size, or global support-probability penalty. Exact score computation is \emph{charged separately} in Section~\ref{sec:implementation}.
+\end{theorem}
+\begin{proof}
+Conditioning on recovered innovation values fixes their coordinates but leaves the rest product-distributed. The task degree remains at most two, so \eqref{eq:Q2} applies at every such history. Let $P_h=\sum_{i\text{ unread}}I_i^{\nu_h}(g)$. Product Hoeffding orthogonality gives $V_h\le P_h\le2V_h$. Thus a maximum-influence innovation has $I_i\ge P_h^2/(4C_2B^2)$. Revealing it removes its own potential contribution and preserves the others in conditional expectation: $\E[P_{h,U_i}\mid h]=P_h-I_i$. Jensen and the standard reciprocal recurrence then yield $\E P_q\le4C_2B^2/q$. Since residual Bayes risk $\E V_h\le \E P_h$, the claimed $q$ suffices; if $q=n$ the risk is zero. Each innovation is computed from one node and its at most $d$ parents. Reading these nodes may reveal extra information about other innovations, which the specified policy deliberately ignores. Its reported risk is therefore still valid, and the full physical-history Bayes predictor could only improve it.\end{proof}
+\begin{theorem}[unconditional additive specialization]\label{thm:additive}
+If $g=c+\sum_i g_i(U_i)$, with $|g|\le B$, then reading the $q$ innovations of largest $\Var(g_i(U_i))$ nonadaptively yields exactly
+$\sum_{i>q}\Var(g_i(U_i))\le B^2/(4q)$ for $q<n$, with at most $(d+1)q$ physical reads. This uses no Q2 premise.
+\end{theorem}
+\begin{proof}
+The innovations have Cartesian product support. Hence $\sum_i\operatorname{osc}(g_i)\le2B$ and $\sum_i\sqrt{\Var(g_i)}\le B$ by the range--variance bound. Sorting standard deviations $s_1\ge\cdots$ and setting $t=s_{q+1}$ gives
+$\sum_{i>q}s_i^2\le t(B-qt)\le B^2/(4q)$. Independent additivity gives the exact residual variance.\end{proof}
+
+\section{Incremental influence and proof-certificate maintenance}\label{sec:implementation}
+For $\{i,j\}\in E_H$, let $b_{ij}=g_{ij}-\E_i g_{ij}-\E_jg_{ij}+\E_{ij}g_{ij}$, the separately centered source pair table. Let
+\[r_i(u_i)=g_i(u_i)+\sum_{j\in N_H(i)}\E_{p_j}g_{ij}(u_i,U_j),\quad
+ a_i(u_i)=r_i(u_i)-\E_{p_i}r_i(U_i).\]
+The original-source innovation influence is \emph{exactly}
+\begin{equation}\label{eq:scores}
+ I_i=\E_{p_i}a_i(U_i)^2+\sum_{j\in N_H(i)}\E_{p_i p_j}b_{ij}(U_i,U_j)^2.
+\end{equation}
+\begin{theorem}[local source update and local verification]\label{thm:update}
+Assume the DAG, all recovery permutations $\phi_{v,z}$, the full supported task representation \eqref{eq:task}, and the task interaction graph $H$ remain fixed across versions. If one innovation law $p_k$ changes to another normalized distribution $p'_k$, the source is again exactly an independent-innovation causal model with the same bounded task certificate. Every influence score $I_j$ with $j\not\in\{k\}\cup N_H(k)$ is \emph{unchanged}. After an initial $O((n+|E_H|)a^2)$ arithmetic preprocessing, all changed scores and the task expectation can be updated in $O((\Delta+1)a^2)$ arithmetic and $O((\Delta+1)\log n)$ priority-queue operations.
+
+If the submitted local conditional table is externally supplied rather than generated from the fixed decoder and $p'_k$, a verifier additionally checks at most $O(a^{d+1})$ CPT entries; no other local table needs reevaluation \emph{provided its immutable identity and provenance are trusted}. The same score-locality statement holds when an innovation is observed, by replacing $p_k$ with a point mass.
+\end{theorem}
+\begin{proof}
+Equation~\eqref{eq:scores} follows by separately centering each unary and pair term, using independent orthogonality. Replacing $p_k$ affects (a) $a_k$ and its norm, (b) the pair kernels $b_{kj}$ and their energies, and (c) the singleton table $a_j$ for every $j$ adjacent to $k$. No expression for any other score contains $p_k$. Each touched pair requires $O(a^2)$ arithmetic, and each touched singleton $O(a)$. The recovery bijections and the pullback task remain unchanged by hypothesis, so product factorization and the full-domain bound $B$ remain valid. A point-mass update is exactly conditioning on that innovation.\end{proof}
+\begin{remark}[change-control trust contract]
+A local update certificate assumes an authenticated, complete factor list; immutable proofs/hashes for unchanged factors; a frozen decoder and task program; and a source-version boundary. A Merkle commitment can identify unchanged tables with $O(\log n)$ authentication work, but cryptographic authenticity is an \emph{additional trust assumption}, not a theorem about physical system truth. If the physical state changes during an observation episode, earlier state reads cannot automatically be reused. A decoder edit may change the task's innovation degree globally; then this local-update theorem does not apply.
+\end{remark}
+
+\section{A genuinely priced posterior and model-evaluation interface}\label{sec:posterior}
+When $p_i$ and the complete task tables are given, the preceding algorithm uses no posterior sampling or synthetic source simulation: it pays $O((n+|E_H|)a^2)$ initial arithmetic, $O((\Delta+1)a^2)$ per observed innovation, and physical reads. This is an \emph{explicit-table oracle model}, not a black-box inference claim. Here is a separate sample-only implementation.
+
+Fix evidence $D$ and an independently sampled model parameter $\Theta\sim P(\cdot\mid D)$. Assume the state innovation law is independent of $\Theta$ given $D$; every $g_\Theta$ is bounded in $[-B,B]$ and has interaction degree at most two in the \emph{same fixed innovation coordinates}. Independent posterior draws, exact conditional independent-innovation sampling, and pointwise model evaluations are charged distinct unit costs. Let $m_D(u)=\E_\Theta g_\Theta(u)$.
+
+\begin{lemma}[unbiased cross-model score]\label{lem:score}
+For two independent posterior draws $\Theta_1,\Theta_2$, a shared conditional product sample $U$ and a fresh independent value $U_i'$ replacing coordinate $i$, define
+\[ Z_i=\frac12\bigl(g_{\Theta_1}(U)-g_{\Theta_1}(U^{(i)})\bigr)
+ \bigl(g_{\Theta_2}(U)-g_{\Theta_2}(U^{(i)})\bigr). \]
+Then $\E[Z_i\mid h]=I_i^{\nu_h}(m_D)$ and $|Z_i|\le2B^2$. Each trial costs exactly two posterior draws, four model-value calls, one full synthetic conditional innovation sample, and one additional synthetic coordinate refresh.
+\end{lemma}
+\begin{proof}
+Conditional on the shared innovation pair, independence of the posterior draws factors the expectation into the square of the posterior-mean difference. Independent replacement gives $\frac12\E(m_D(U)-m_D(U^{(i)}))^2=I_i(m_D)$. The bound follows from $|\Delta g_\Theta|\le2B$.\end{proof}
+
+\begin{theorem}[explicit-cost sample-only observer, conditional on Q2]\label{thm:mc}
+Let $K=4C_2B^2$, $0<\eta\le B^2$, and set
+\[q=\min\{n,\lceil4K/\eta\rceil\},\quad
+ \epsilon=\eta^2/(256K),\quad
+ \zeta=\eta^2/(128KB^2),\quad
+ N=\left\lceil\frac{8B^4}{\epsilon^2}\log\frac{2n}{\zeta}\right\rceil,\quad
+ L=\lceil2B^2/\eta\rceil.\]
+At each round, estimate every unread innovation score by $N$ independent copies of Lemma~\ref{lem:score}, then observe a maximizer and finally average $L$ fresh posterior-model/source evaluations to estimate the conditional mean. For a fresh physical task $g_\Theta(U)$, the expected squared error is at most $R_{\rm model}+\eta$, where
+$R_{\rm model}=\E\Var_{\Theta}(g_\Theta(U)\mid U,D)$.
+Its separate charged resources satisfy
+\begin{align*}
+ N_{\rm physical}&\le(d+1)q,\\
+ N_{\rm posterior}&\le 2nqN+L,\\
+ N_{\rm evaluations}&\le 4nqN+L,\\
+ N_{\rm synthetic\ scalar\ draws}&\le(n+1)nqN+nL,
+\end{align*}
+plus the initial CPT, decoder, task and source-provenance verification costs of Theorem~\ref{thm:permutation}. These are conservative bounds; shared sampling and Bernstein batching can improve them. They are not general bit-complexity bounds or matched model-evaluation optima.
+\end{theorem}
+\begin{proof}
+Hoeffding's bound for $Z_i\in[-2B^2,2B^2]$ gives
+$\Pr(|\widehat I_i-I_i|>\epsilon)\le2\exp[-N\epsilon^2/(8B^4)]$.
+A union bound makes the conditional probability that any of the at most $n$ estimates fails at most $\zeta$ per round. Consequently the expected selected true influence is at least $\max I_i-2\epsilon-B^2\zeta$. Writing $p_t=\E P_t$ for the posterior mean's remaining product influence potential, the exact potential drift and Jensen yield
+\[ p_{t+1}\le p_t-\frac{p_t^2}{K}+e,
+ \qquad e=2\epsilon+B^2\zeta=\eta^2/(64K).\]
+Whenever $p_t\ge\eta/2$, the error term is at most $p_t^2/(16K)$; reciprocal telescoping gives $p_q\le\eta/2$ after $q\ge4K/\eta$ rounds, unless the potential has already fallen below $\eta/2$. The actual potential cannot increase in expectation when any real innovation is revealed. The final $L$-sample mean has conditional MSE at most $B^2/L\le\eta/2$. Conditional variance orthogonality adds $R_{\rm model}$. The stated call counts follow by charging every trial and every physical read separately.\end{proof}
+
+\section{Same-interface lower bounds and sharp failure modes}
+\begin{theorem}[physical-coordinate lower bound with genuine dependence]\label{thm:lower}
+For any integers $r,m\ge1$ there exists a locally certified, genuinely dependent $3$-state star source of indegree one, and a rank-$r$ quadratic innovation task with $\|g\|\le B$, whose total variance is $B^2/m$. Even giving the root value to an adaptive observer \emph{for free}, expected prediction risk at most $\eta=B^2/(2m)$ requires at least $rm=rB^2/(2\eta)$ distinct leaf reads. This lower bound holds even with unlimited independent synthetic conditional samples and posterior-model evaluations that do not reveal the hidden realization.
+\end{theorem}
+\begin{proof}
+Take a uniformly random root $Z\in\mathbb Z_3$ and leaves $X_{\ell,j,h}=Z+U_{\ell,j,h}\pmod3$, with independent $U\in\{0,1\}$ fair. Each leaf has uniform $\mathbb Z_3$ marginal but two leaves coincide with probability $1/2$, not $1/3$, so the physical source is dependent. Put $\sigma(0)=1,\sigma(1)=-1$ and
+\[g(U)=\frac{B}{m\sqrt r}\sum_{\ell=1}^r e_\ell\sum_{j=1}^m\sigma(U_{\ell,j,1})\sigma(U_{\ell,j,2}).\]
+The task has norm at most $B$, interaction degree two, and variance $B^2/m$. With $Z$ revealed, one leaf reveals one innovation and no other. An incomplete independent pair contributes $B^2/(r m^2)$ to residual vector variance. At most $R/2$ pairs can have been completed after $R$ distinct leaf reads, including adaptively selected and randomized reads. Therefore risk is at least $B^2/m-B^2\E R/(2rm^2)$, forcing $\E R\ge rm$ at the specified target accuracy. Other independent model/simulation oracles cannot disclose the hidden leaf realization.\end{proof}
+
+\begin{proposition}[sample-only posterior lower bound]\label{prop:posteriorlower}
+Under a posterior-draw-only access model, estimating the full-state posterior mean to additive MSE $\eta$ requires $\Omega(B^2/\eta)$ posterior draws in the worst case, even for a constant (degree-zero) task and with all state coordinates available for free.
+\end{proposition}
+\begin{proof}
+Consider two possible posteriors on $\Theta\in\{-1,1\}$, with $\Pr_\pm(\Theta=1)=1/2\pm\delta$, where $\delta=\sqrt\eta/B\le1/4$, and $g_\Theta\equiv B\Theta$. Their posterior means are $\pm2\sqrt\eta$. An estimator with expected squared error at most $\eta$ under each posterior distinguishes their signs with error at most $1/4$. The KL divergence per draw is
+$2\delta\log((1/2+\delta)/(1/2-\delta))\le16\delta^2$.
+Pinsker and the binary testing bound require $\Omega(1/\delta^2)=\Omega(B^2/\eta)$ draws. Evaluations of already sampled constant models supply no additional information. If the posterior probabilities are supplied explicitly, this lower bound does not apply.\end{proof}
+
+\begin{theorem}[sharp collapse of physical heat-bath influence]\label{thm:heatbath}
+Local invertibility with maximum indegree one and fixed positive conditional probabilities does \emph{not} imply a dimension-free quadratic influence theorem for the original physical heat-bath influences. More precisely, for every $0<\varepsilon<1/2$ and integer $m\ge1$, there is a strictly positive binary-star law satisfying Theorem~\ref{thm:permutation} and a bounded innovation-degree-one observable $f$ such that $\Var_\mu(f)=1$ and
+\[\max_v I_v^{\mu}(f)= I_{\rm root}^{\mu}(f)
+ \le\bigl(2\sqrt{\varepsilon(1-\varepsilon)}\bigr)^m.\]
+For even $m$ this exponential rate is attained from below up to a $\Theta(m^{-1/2})$ factor. Nevertheless, a single physical root read determines $f$ exactly.
+\end{theorem}
+\begin{proof}
+Take a fair root sign $Z$ and independent signs $U_j$ with $\Pr(U_j=-1)=\varepsilon$, and set $X_j=ZU_j$. Every conditional row of each leaf is a permutation of $(1-\varepsilon,\varepsilon)$, and every joint configuration has positive probability. Let $f(Z,X)=Z$. The variance is one. All leaf heat-bath influences vanish because $Z$ itself belongs to their conditioning sigma-algebras. Write $a=1-\varepsilon$, $b=\varepsilon$. For any leaf configuration with $k$ positive coordinates, let $A=a^k b^{m-k}$ and $D=b^k a^{m-k}$ be its conditional likelihoods under $Z=+1$ and $Z=-1$. Its posterior root variance is $4AD/(A+D)^2$ and its configuration probability is $(A+D)/2$. Consequently
+\[I_{\rm root}^{\mu}(f)=
+ 2\sum_{k=0}^m\binom mk\frac{(ab)^m}{a^k b^{m-k}+b^k a^{m-k}}.\]
+Pointwise $2AD/(A+D)\le\sqrt{AD}$, so summing $\sqrt{AD}$ over all leaf configurations yields the upper bound $(2\sqrt{ab})^m$. For even $m$, restricting the sum to $k=m/2$ gives
+\[ I_{\rm root}^{\mu}(f)\ge \binom m{m/2}(ab)^{m/2}
+ =\binom m{m/2}2^{-m}(2\sqrt{ab})^m,
+\]
+which matches the exponential base up to a central-binomial $\Theta(m^{-1/2})$ factor. The innovation $U_{\rm root}=Z$ has influence one and can be learned by the one actual root-state read.\end{proof}
+
+\begin{proposition}[failure under decoder changes]
+Local row-permutation validity \emph{alone}, without a frozen task representation, does not preserve bounded interaction degree under a structural update. For any $n$, there are two binary permutation-row DAG systems differing in just one local decoder and a bounded physical task that has innovation degree one before the edit and innovation degree $n$ afterward.
+\end{proposition}
+\begin{proof}
+Take binary signs $X_1=U_1$, $X_j=X_{j-1}U_j$ for $2\le j<n$, with independent signs $U_j$, fair for $j<n$ and with $\Pr(U_n=1)=3/4$. Initially set $X_n=U_n$, even though $n-1$ is an allowed parent in the graph. Change only the last decoder to $X_n=X_{n-1}U_n$. Both conditional-table rows are permutations of fair-sign masses, hence both pass local recovery checks; the physical target $f(X)=X_n$ changes from $U_n$ to $\prod_{j=1}^nU_j$. No fixed degree-two influence certificate can simply be reused across this decoder change.\end{proof}
+
+\section{Noisy physical measurements and change-stable safety}
+\begin{corollary}[independent repeated-read noise, conditional on Q2]
+Suppose an actual state coordinate is persistent throughout one observation episode and each independent sensor repetition reports its exact categorical value with probability at least $1/2+\kappa$ ($\kappa>0$), conditional on the true state. Let $q=\min\{n,\lceil8C_2B^2/\eta\rceil\}$, $R=(d+1)q$, and
+\[t=\left\lceil\frac1{2\kappa^2}\log\frac{8B^2R}{\eta}\right\rceil.
+\]
+With majority/plurality recovery from $t$ repeated reads per queried state and the exact influence observer at target $\eta/2$, the expected squared error is at most $\eta$, using at most $Rt$ noisy sensor calls. This does not cover correlated, adversarial or drifting measurement errors.
+\end{corollary}
+\begin{proof}
+For a fixed state coordinate the number of correct responses exceeds $t/2$ except with probability at most $e^{-2\kappa^2t}$ by Hoeffding. Couple the noisy observer to the exact observer, with identical decisions until the first misdecoded physical state. A union bound over at most $R$ state positions gives failure probability at most $\eta/(8B^2)$. Squared loss between bounded predictions and target is at most $4B^2$, so this contributes at most $\eta/2$ over the exact target $\eta/2$.\end{proof}
+
+\section{Position relative to known work and unresolved novelty}
+Independent-noise structural causal representations, Boolean/polynomial influence, additive variance selection, and dynamic Bayesian-network inference have established literatures. The special tree innovation model and its sharp additive observation theorem already occur inside NIGHTFALL's prior source record; this manuscript generalizes its \emph{representation scope} to locally invertible multi-parent DAGs and explicitly prices score maintenance and posterior inference. The algebraic local-update identity is elementary once the correct coordinates are chosen. No credible worldwide priority claim follows without a direct comparison to functional structural equation, dynamic Bayesian inference/cache invalidation, and influence-based active sensing results.
+
+\noindent\textbf{Adversarial research gates.} (i) An external specialist must reconstruct scalar Q2 or find a subsuming Banach/decoupling theorem. (ii) The causal DAG source factorization, task program equality, and fixed decoder must be certified, not inferred solely from fitting CPTs. (iii) A stronger result would replace exact local invertibility with an approximately invertible/noisy innovation representation and a quantitative information-loss budget without global accumulation. (iv) The explicit posterior upper and lower bounds currently match \emph{only separately}: state reads have matching $\Theta(rB^2/\eta)$ order, and final posterior mean estimation needs $\Theta(B^2/\eta)$ draws in the sample-only subproblem; an optimal \emph{joint} posterior scoring complexity remains open.
+
+\section*{Exact computation provenance}
+An independent direct-state exact-rational script verifies the triangular factorization, score equality, one-law update locality, and posterior score behavior on 48 finite $3$-state causal DAGs with up to five variables: \textbf{14,977} assertions across 576 conditioning histories. A separate brute-force physical-state enumeration checks all $356$ leaf-read subsets in five scalar/vector models, posterior cross-replica unbiasedness including its zero-actionable-mean variance, and the dependent $\mathbb Z_3$ star: \textbf{817} assertions. These tests are falsification, not a proof or specialist review. The source ZIP includes the exact files and hashes, including a third 624-assertion exact noisy-copy heat-bath audit; the GitHub PR carries only the files actually uploaded there.
+
+\begin{thebibliography}{10}
+\bibitem{Pearl2009} J.~Pearl, \emph{Causality}, 2nd ed., Cambridge University Press, 2009, Chapter 9 (functional/locally invertible structural models).
+\bibitem{Evans2000} W.~Evans, C.~Kenyon, Y.~Peres, L.~Schulman, ``Broadcasting on Trees and the Ising Model,'' \emph{Ann. Appl. Probab.}, 2000.
+\bibitem{Koehler2024} F.~Koehler, N.~Lifshitz, D.~Minzer, E.~Mossel, ``Influences in Mixing Measures,'' \emph{STOC}, 2024.
+\bibitem{IncBN} W.~Li, M.~Chavira, A.~Darwiche, ``Performing Incremental Bayesian Inference by Dynamic Model Counting,'' \emph{AAAI}, 2007 (established incremental-inference precedent).
+\bibitem{Q2repo} NIGHTFALL, ``Q2 Source Preservation without Discrete Owned-Neighbor Reconstruction,'' dated repository research note, 2026; analytic author-side proof, terminal Lean gate open.
+\bibitem{TreeRepo} NIGHTFALL, ``Recoverable Innovations: Sharp Observation of Correlated Trees,'' dated repository research note, 2026; original programme proof record.
+\end{thebibliography}
+\end{document}

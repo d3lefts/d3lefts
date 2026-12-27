@@ -1,0 +1,439 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,inner=0.94in,outer=1.41in,top=0.75in,bottom=1.1in,headheight=8pt,headsep=14pt,footskip=18pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@setauthors}{\MakeUppercase{\authors}}{\MakeUppercase{\authors}\par\normalfont\small Independent researcher}{}{\PackageError{publication}{Author formatting patch failed}{}}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\E}{\mathbb E}
+\title[Classical simulation via additive fiber multiplicity]{Beyond Common Information:\\ Classical Simulation of Quantum Queries\\ via Additive Fiber Multiplicity}
+\author{Devin J. Wright}
+\date{November 2026}
+\subjclass[2020]{Primary 68Q12; Secondary 68Q25, 05E16, 94B05.}
+\keywords{Quantum query complexity, Fourier analysis, binary character codes, additive fibers, tensor circuits, common information.}
+\hypersetup{pdftitle={Beyond Common Information: Classical Simulation of Quantum Queries via Additive Fiber Multiplicity},pdfauthor={Devin J. Wright}}
+\begin{document}
+\begin{abstract}
+Let a secret be uniform on a finite binary dual space, and let the legal oracle readings be characters indexed by a finite label set $R$. We prove that the scalar acceptance probability of any two-query quantum algorithm, with arbitrary complex Hilbert space, orthogonal oracle sectors, intermediate unitary and terminal effect, admits a deterministic nonadaptive classical estimator using only original labels. For ordered nonzero pair-fiber multiplicity $M$ and primitive distinct four-slot multiplicity $K$, the query budget is at most
+\[
+\min\left\{\rank_{\F_2}(R),\left\lceil\frac{2(2\sqrt K+28\sqrt M)^2}{\varepsilon^2\delta}\right\rceil\right\}.
+\]
+The error exceeds $\varepsilon$ on at most a $\delta$ fraction of secrets. The proof uses stage-dependent Hilbert frames, repeated-label cancellation and grouped zero-triple terms. For one quantum query the corresponding budget is $\lceil 2M/(\varepsilon^2\delta)\rceil$, with the same rank cap. For the family of all nonzero pure binary tensors with fixed local dimension $q\ge2$ and depth $L$, we establish $M=O_q(L)$ and $K=\Theta_q(L^3)$ using a published tensor-circuit support theorem and a rank-rigidity argument. In local dimension two the input law has $3^L$ coordinates, rank $2^L$, and exactly $2^L\log 2$ nats of Wyner common information, yet two-query acceptance estimation costs $O(L^3)$ original readings at fixed tolerances. Thus additive structure can provide a polynomial sufficient query bound where common-information and exact reconstruction bounds are exponential. A task-equivalent spectral-tail bound removes the four-fiber charge for suitable effects. Bounded-degree graphs admit size-independent two-query simulation; large fibers need not prevent efficient simulation. These are distributional scalar-estimation results, not classical running-time or full-state simulation theorems.
+\end{abstract}
+\maketitle
+\bigskip
+\section*{AI disclosure}
+The author directed the research and used collaborating AI models for mathematical exploration, proof development, checking and manuscript preparation. The one-query argument and tensor-source motivation originated in a collaboration with Claude; later operator and tensor-counting refinements are documented in the source archive. Selected combinatorial and operator sublemmas have scoped Lean receipts, but the full two-query theorem is not end-to-end kernel certified. No external human referee endorsement or worldwide priority clearance is implied. Responsibility for correctness rests with the author.
+\newpage
+\tableofcontents
+\bigskip
+\section{Introduction}
+When can a small number of classical oracle readings approximate the acceptance probability of a quantum algorithm? The uniform-input simulation problem of Aaronson and Ambainis \cite{aa}, resolved by Turturean \cite{turturean}, its bounded-round developments \cite{bdst,lm}, and completely bounded polynomial methods \cite{esp} relate simulation to the structure of the target and the input distribution. Our common-information theorem \cite{wynerpaper} gives a different sufficient bound on correlated finite sources through the latent cost of conditional independence. That bound can be large even when dependence has an algebraically simple form. In this paper the observation model is fixed: a classical algorithm may query only characters indexed by the original label set. It cannot read arbitrary latent coordinates for free.
+
+The governing parameter here is not entropy, density or Hilbert-space dimension, but the multiplicity with which short sums of legal labels represent a frequency. For a one-query algorithm, orthogonality of the input sectors gives a direct coefficient-energy argument. After two queries, the paths need not be orthogonal. The proof must distinguish repeated labels and dependent triples from primitive four-label contributions. A finite-rank positive-frame inequality handles arbitrary complex effects and avoids an effect-rank or workspace-rank charge. We first establish the abstract theorem, then derive a cubic bound for pure tensor labels. Measurement-sensitive bounds, graph examples and paid quotient transfer illustrate the scope and limitations.
+
+\paragraph{Related work.} The standard quantum polynomial method \cite{beals} bounds the degree of an acceptance function on a full input cube. Turturean's November 6, 2026 preprint \cite{turturean} proves the Aaronson--Ambainis influential-variable conjecture and provides a Lean formalization; the subsequent exposition \cite{aaexpo} and short completion-framework proof \cite{aacompletion} explain the resolution and its simulation consequences. Earlier work on completely bounded block-multilinear forms by Bansal, Sinha and de Wolf \cite{bsd} and distributional extensions to biased product laws and slices by Girish, Mittal, Nehoran and Raz \cite{gmnr} are further relevant antecedents. Blanc, Docter, Strassle and Tan \cite{bdst} establish classical simulation for bounded-round algorithms under uniform inputs. Liu and Mutreja \cite{lm} develop limited-adaptivity simulation using dense-distribution indistinguishability. Escudero Guti\'errez, Saucedo and Palazuelos \cite{esp} give nonadaptive simulation results through completely bounded polynomial inequalities. These are important antecedents; our comparison is with a thin, correlated binary character code under legal original-coordinate access. Applying a theorem on independent hidden bits would not by itself implement arbitrary such hidden-bit queries in the original oracle. In the binary subcube tensor family, the code density in the raw cube is $\alpha_L=2^{2^L-3^L}$. Conditioning a uniform-cube exceptional event of probability $p$ on the code yields only the bound $\min(1,p/\alpha_L)$ without further control. Hence a uniform-cube guarantee alone is not the desired size-independent correlated-source estimate. We use the published tensor-circuit support theorem of Lovitz and Petrov \cite[Corollary 21]{lp} as an explicit mathematical dependency of the tensor application, not as a new result of this paper. We do not claim comprehensive historical priority.
+
+\section{Oracle model and additive fibers}
+Let $V$ be a finite-dimensional vector space over $\F_2$, $R\subseteq V\setminus\{0\}$ a finite set, and $D=R\cup\{0\}$. For $s\in V^*$ put $\chi_a(s)=(-1)^{s(a)}$. The secret is uniform on $V^*$. The sole classical reading at label $a\in R$ is $\chi_a(s)$. The zero character is the known constant one. Let $\HH$ be a complex Hilbert space, possibly infinite-dimensional, and $(\Pi_a)_{a\in D}$ mutually orthogonal projections summing to $I$. Zero projections are permitted. The coherent oracle is
+\[
+ O_s=\sum_{a\in D}\chi_a(s)\Pi_a.
+\]
+A normalized state $\psi\in\HH$, fixed unitary $U$, and effect $P=P^*$ with $0\preceq P\preceq I$ give the two-query acceptance function
+\[
+ f(s)=\langle O_s U O_s\psi,P O_s U O_s\psi\rangle.
+\]
+The inner product is linear in its second argument. Fixed initial and final unitaries can be absorbed into $\psi,P$. The one-query case uses $O_s\psi$ instead. These definitions specify an ideal coherent oracle, not a physical implementation from destructive measurements. The algorithm, label set and source law are known for preprocessing; only the secret is unknown. The classical estimator may be nonuniform. Write $Q_C(f;\varepsilon,\delta)$ for the least number of fixed original-label queries whose deterministic estimator $g$ satisfies $\Pr(|f-g|>\varepsilon)\le\delta$. We assume $0<\varepsilon,\delta<1$.
+
+\begin{definition}[Ordered additive multiplicities]
+Define
+\begin{align*}
+ M&=\max\bigl(\{1\}\cup\{\#\{(a,b)\in D^2:a+b=z\}:z\ne0\}\bigr),\\
+ K&=\max\bigl(\{1\}\cup\{K(z):z\ne0\}\bigr),
+\end{align*}
+where $K(z)$ counts ordered tuples $(a,b,a',b')\in D^4$ with total sum $z$, all four slots pairwise distinct, and their nonzero labels linearly independent over $\F_2$. The zero label may occur once, but never twice in this primitive class. Maxima are taken over $V$. The multiplicities count actual labels, not quantum sectors' dimensions.
+\end{definition}
+
+A basis of $\operatorname{span} R$ selected from $R$ determines every legal character. Consequently $Q_C\le\rank_{\F_2}(R)$ for any known acceptance function of the oracle, regardless of quantum query count. This is a zero-error upper bound, not a lower bound for approximate simulation. If $R$ is empty the acceptance function is constant, and zero readings suffice.
+
+\begin{lemma}[Walsh projection]\label{walsh}
+For $H\subseteq R$ and $W=\operatorname{span}_{\F_2}H$, the conditional expectation of a real $f$ given $(\chi_h)_{h\in H}$ is the Fourier projection onto $W$. In particular,
+\[
+ \left\|f-\E[f\mid(\chi_h)_{h\in H}]\right\|_2^2=\sum_{z\notin W}|\widehat f(z)|^2.
+\]
+\end{lemma}
+\begin{proof}
+Characters on the uniform dual space are orthonormal. Every $\chi_z$ with $z\in W$ is a product of the queried characters. For $z\notin W$ there exists a dual vector annihilating $W$ but not $z$. Translation by it preserves the transcript and reverses $\chi_z$, giving zero conditional mean. Linearity and Parseval prove the assertion. Conditional expectations of $[0,1]$-valued functions lie in $[0,1]$; arbitrary outputs can be assigned to impossible transcripts.
+\end{proof}
+
+\section{One-query simulation}
+\begin{theorem}[Pair-fiber bound]\label{one}
+For every one-query acceptance function in the model above,
+\[
+ Q_C(f;\varepsilon,\delta)\le\min\left\{\rank(R),\ceil{\frac{2M}{\varepsilon^2\delta}}\right\}.
+\]
+\end{theorem}
+\begin{proof}
+Write $\psi_a=\Pi_a\psi$, $p_a=\|\psi_a\|^2$. The $\psi_a$ are orthogonal with total squared mass one. Put $c_{ab}=\langle\psi_b,P\psi_a\rangle$; the Fourier coefficient at $z$ is the sum of $c_{ab}$ over $a+b=z$. For threshold $\eta>0$, let $H=\{a\in R:p_a\ge\eta\}$ and $W=\operatorname{span}H$. Let $G=\sum_a|\psi_a\rangle\langle\psi_a|$ and let $G_\ell$ restrict the sum to $p_a<\eta$. Then $G_\ell\preceq\eta I$ and $\Tr G=1$. Using $P^2\preceq I$,
+\[
+ \sum_{a:p_a<\eta,\,b}|c_{ab}|^2=\Tr(G_\ell PGP)\le\eta\Tr(GP^2)\le\eta.
+\]
+The same holds when the second index is light. If $z\notin W$, at least one label in every contributing pair is outside $W$, hence light. By Cauchy--Schwarz in the pair fibers and the two light-index bounds, the Fourier tail energy is at most $2M\eta$. Take $\eta=\varepsilon^2\delta/(2M)$ and use Lemma~\ref{walsh} and Markov's inequality. The number of heavy labels is at most $1/\eta$. The basis strategy gives the alternative cap.
+\end{proof}
+This theorem uses the one-query energy mechanism developed in the earlier collaboration \cite{archiveone}. The two-query proof cannot assume orthogonality of paths with distinct total frequencies. For example, on two nonzero one-dimensional sectors a unitary can rotate an input-sector vector into both output sectors; subsequent paths from other input sectors can then be parallel within an output sector. The next section uses positive frames instead.
+
+\section{Two-query simulation without a rank hypothesis}
+\begin{theorem}[Primitive four-fiber bound]\label{two}
+For every two-query acceptance function in the model of Section 2,
+\begin{equation}\label{main}
+ Q_C(f;\varepsilon,\delta)\le\min\left\{\rank(R),\ceil{\frac{2(2\sqrt K+28\sqrt M)^2}{\varepsilon^2\delta}}\right\}.
+\end{equation}
+In particular, no bound on the dimension of $\HH$, the ranks of the $\Pi_a$, the rank of the effect, or the smallest nonzero sector mass is required.
+\end{theorem}
+
+\subsection{Path frames and light-slot energy}
+Set
+\[
+ \psi_a=\Pi_a\psi,\quad t_{ba}=\Pi_b U\psi_a,\quad p_a=\|\psi_a\|^2,\quad q_b=\sum_a\|t_{ba}\|^2.
+\]
+Both $(p_a)$ and $(q_b)$ sum to one, as does the total squared path mass. Write $G=\sum_{a,b}|t_{ba}\rangle\langle t_{ba}|$. All frames here are finite sums of rank-one operators, and are trace class even on an infinite-dimensional Hilbert space. The stage-one and stage-two light frames are
+\begin{align*}
+ G_\ell^{(1)}&=\sum_b\Pi_b U\left(\sum_{a:p_a<\eta}|\psi_a\rangle\langle\psi_a|\right)U^*\Pi_b\preceq\eta I,\\
+ G_\ell^{(2)}&=\sum_{b:q_b<\eta}\sum_a|t_{ba}\rangle\langle t_{ba}|\preceq\sum_{b:q_b<\eta}q_b\Pi_b\preceq\eta I.
+\end{align*}
+The first inequality uses input orthogonality and pinching, and the second uses the trace of each positive output block. For $t=(a,b,a',b')$ write $c_t=\langle t_{b'a'},P t_{ba}\rangle$ and $z(t)=a+b+a'+b'$. Expansion of the state and effect gives
+\begin{equation}\label{expansion}
+ f(s)=\sum_t c_t\chi_{z(t)}(s).
+\end{equation}
+For each of the four slots separately, let $L_i$ be the tuples whose own label has light mass in its corresponding stage ($p$ for the first-query slots, $q$ for the second). The trace identity gives
+\begin{equation}\label{per-slot}
+ \sum_{t\in L_i}|c_t|^2\le\eta,\qquad i=1,2,3,4.
+\end{equation}
+Indeed, for either unprimed restriction this sum is $\Tr(G_\ell^{(j)}PGP)\le\eta\Tr(GP^2)\le\eta$; the primed restrictions follow by conjugation. Products of bounded operators and finite-rank frames have the required trace cyclicity. We use no orthogonality of the whole path family.
+
+Take $H=\{a\in R:p_a\ge\eta\text{ or }q_a\ge\eta\}$ and $W=\operatorname{span}H$. Every tuple at $z\notin W$ has at least one label outside $W$; such a label is light in \emph{both} stages. By summing \eqref{per-slot}, a subfamily $\mathcal T$ of outside-$W$ tuples whose members are each light in at least $j$ slots satisfies
+\begin{equation}\label{multipay}
+ \sum_{t\in\mathcal T}|c_t|^2\le4\eta/j.
+\end{equation}
+If in addition it contains at most $B$ tuples per frequency, then Cauchy--Schwarz gives
+\begin{equation}\label{fiberenergy}
+ \left(\sum_{z\notin W}\left|\sum_{t\in\mathcal T:z(t)=z}c_t\right|^2\right)^{1/2}\le\sqrt{4B\eta/j}.
+\end{equation}
+The case $j=2$ will be essential for the joint correction below.
+
+\subsection{Partition of the four-slot expansion}
+For nonzero frequency there are three disjoint classes. Class A has four pairwise distinct slots and independent nonzero entries. Class B has a repeated slot (including repeated zero). Class C has four pairwise distinct nonzero labels and an XOR-zero triple. This exhausts all tuples: a dependence of distinct nonzero labels in at most four slots is either a triple or the whole quadruple, and the latter gives zero frequency. With a zero slot a dependent triple also forces zero frequency. Two different zero triples would force the omitted labels equal. Class A contributes at most $2\sqrt{K\eta}$ in outside-$W$ Fourier norm by \eqref{fiberenergy} with $j=1$.
+
+\subsection{Six repeated-slot contractions}
+For a family $(v_x)$ with full frame $F=\sum_x|v_x\rangle\langle v_x|$ of trace at most one, and a second such family $(u_y)$ with frame $E$, a light restriction $F_\ell\preceq\eta I$ gives
+\begin{equation}\label{twoframe}
+ \sum_{x\ \mathrm{light},y}|\langle v_x,Q u_y\rangle|^2
+ =\Tr(F_\ell Q E Q^*)\le\eta
+\end{equation}
+for every contraction $Q$. The bound also holds if one family is a single vector of norm at most one, and with the roles reversed. This elementary fact will be used after grouping a repeated label, not before.
+
+Consider a single equality event among the six unordered pairs of slot positions. Cancel the common label in the XOR, summing its coefficient over all values in $D$ first. Two survivor labels remain. We prove that the sum of squared grouped coefficients with at least one outside-$W$ survivor is at most $2\eta$ in every event.
+
+\paragraph{Equal input slots $a=a'$.} Put $T_b=\bigoplus_a t_{ba}$. These vectors are orthogonal as $b$ varies and have squared norms $q_b$. The grouped coefficient is $\langle T_{b'},(\bigoplus_a P)T_b\rangle$. The direct-sum effect is a contraction. The full frame has trace one and each light frame is bounded by $\eta I$, so \eqref{twoframe} applies to either survivor.
+
+\paragraph{Equal output slots $b=b'$.} Put $P_{\rm diag}=\sum_b\Pi_bP\Pi_b$, a positive contraction. The grouped coefficient is $\langle U\psi_{a'},P_{\rm diag}U\psi_a\rangle$. Input-sector orthogonality gives the required light frames with masses $p_a$.
+
+\paragraph{Equal slots in one path $a=b$ or $a'=b'$.} Set $v=\sum_a t_{aa}$. Its summands occupy distinct output sectors, so $\|v\|^2=\sum_a\|t_{aa}\|^2\le1$. The grouped coefficient for the first event is $\langle t_{b'a'},Pv\rangle$, and the other is its conjugate with indices exchanged. Each survivor restriction is controlled by the path light frames and the single-vector form of \eqref{twoframe}.
+
+\paragraph{Crossed slots $a=b'$ or $b=a'$.} For the first event put $F_b=\sum_a\Pi_a P t_{ba}$. Summing over the common index gives $\langle U\psi_{a'},F_b\rangle$. For arbitrary complex scalars $\beta_b$,
+\begin{align*}
+ \left\|\sum_b\beta_b F_b\right\|^2
+ &=\sum_a\left\|\Pi_aP\sum_b\beta_b t_{ba}\right\|^2\\
+ &\le\sum_a\left\|\sum_b\beta_b t_{ba}\right\|^2
+ =\sum_b q_b|\beta_b|^2.
+\end{align*}
+Here the last equality uses orthogonality of output sectors for a fixed input index $a$. Taking one nonzero scalar gives $\sum_b\|F_b\|^2\le1$; restricting to light $b$ shows the synthesis operator has squared norm at most $\eta$, equivalently its frame is bounded by $\eta I$. The other family $(U\psi_{a'})$ has the required input light-frame bound. The second crossed event is conjugate by interchanging paths. This proves the claim for all six events, including noncommuting effects.
+
+For each equality event a frequency $z\notin W$ is a sum of two survivor labels and at least one lies outside $W$. There are at most $M$ ordered pairs per such frequency. Cauchy--Schwarz and the preceding energy bound give Fourier norm at most $\sqrt{2M\eta}$ for each event.
+
+\subsection{Exact repeated-slot cancellation}
+At nonzero total XOR the only repeated equality patterns are one pair and two other distinct labels, or a triple and a distinct singleton. Two pairs or four equal labels give XOR zero. Thus, pointwise at nonzero frequency,
+\begin{equation}\label{mobius}
+ 1_{\mathrm{B}}=\sum_{\text{six slot pairs}}1_{\mathrm{equal\ pair}}-2\sum_{\text{four slot triples}}1_{\mathrm{equal\ triple}}.
+\end{equation}
+For a single pair the right side is one, and for a triple it is $3-2=1$. The four triple-equality patterns are disjoint at nonzero frequency, and their union has at most $4M$ tuples per frequency (choose singleton position and the two labels). By \eqref{fiberenergy} the union norm is at most $4\sqrt{M\eta}$. Multiplying by two in \eqref{mobius}, and adding the six grouped pair contributions, bounds the Class B norm by
+\begin{equation}\label{B}
+ (6\sqrt2+8)\sqrt{M\eta}.
+\end{equation}
+
+\subsection{Four zero-triple contractions}
+For $e\in R$ define $\widehat T_e=\sum_{a,b\in R:a+b=e}t_{ba}$. Since there are at most $M$ paths in each nonzero pair fiber and each path occurs in at most one such sum,
+\begin{equation}\label{Tenergy}
+ \sum_{e\in R}\|\widehat T_e\|^2\le M\sum_{a,b\in R}\|t_{ba}\|^2\le M.
+\end{equation}
+For each survivor slot $i$ let $E_i$ be the indicator that all four labels are nonzero and the other three sum to zero, temporarily allowing the survivor to repeat a triple label. The survivor equals the frequency $d=z$.
+
+If the survivor is $a'=d$, then the triple condition is $a+b+b'=0$. Summing over its labels, the coefficient is $\langle U\psi_d,Z\rangle$ where
+\[
+ Z=\sum_{e\in R}\Pi_eP\widehat T_e,\qquad \|Z\|^2\le\sum_e\|\widehat T_e\|^2\le M.
+\]
+Output-sector orthogonality proves the norm inequality. The $U\psi_d$ outside $W$ form a light input frame bounded by $\eta I$, hence the sum of squared grouped coefficients is at most $M\eta$.
+
+If the survivor is $b'=d$, the triple condition is $a+b+a'=0$. Its grouped coefficient is $k_d=\sum_{e\in R}\langle\Pi_d U\psi_e,P\widehat T_e\rangle$. By Cauchy--Schwarz,
+\[
+ |k_d|^2\le q_d\sum_{e\in R}\|\Pi_dP\widehat T_e\|^2.
+\]
+For $d\notin W$ use $q_d<\eta$, then sum using orthogonality of the $\Pi_d$ and contractivity of $P$. Equation \eqref{Tenergy} bounds this sum by $\eta M$. The survivors at $a$ and $b$ are conjugates by swapping the two paths. Thus the norm for each extended survivor event is at most $\sqrt{M\eta}$.
+
+\subsection{Joint correction and double light-slot charge}
+Let $R_*$ consist of tuples having four nonzero entries with exactly one repeated label $x,x$ and two distinct other labels $y,w$ such that $x+y+w=0$. Their total XOR equals $x$. At every nonzero frequency,
+\begin{equation}\label{Z}
+ \sum_{i=1}^4 E_i=1_{\mathrm{C}}+2\,1_{R_*}.
+\end{equation}
+A zero triple of nonzero labels has distinct entries. For four distinct labels it is unique. If its survivor repeats a triple label, precisely the two slots containing that label can be omitted to give a zero triple. No other pattern can contribute. For $z\ne0$ a correction tuple has $x=z$; choose its two positions in six ways and the ordered remaining pair summing to $z$ in at most $M$ ways. Hence there are at most $6M$ correction tuples per frequency.
+
+For $z\notin W$, both occurrences of $x=z$ lie outside $W$ and are therefore light in their own stages. This is a genuine two-slot restriction: \eqref{per-slot} bounds the energy separately for all four slots. Applying \eqref{multipay} with $j=2$ gives correction energy at most $2\eta$. With the $6M$ fiber bound and the exact factor two in \eqref{Z}, the correction costs at most $2\sqrt{6M\cdot2\eta}=4\sqrt{3M\eta}$. The resulting Class C norm is bounded by
+\begin{equation}\label{C}
+ (4+4\sqrt3)\sqrt{M\eta}.
+\end{equation}
+This refinement uses multiplicity of the light-slot charge, rather than a union bound that counts each tuple just once.
+
+\subsection{Conclusion of the proof}
+Combine the three disjoint classes, using the triangle inequality for their Fourier tails. Lemma~\ref{walsh} yields
+\begin{align*}
+ \|f-g\|_2&\le[2\sqrt K+(12+6\sqrt2+4\sqrt3)\sqrt M]\sqrt\eta\\
+ &\le (2\sqrt K+28\sqrt M)\sqrt\eta.
+\end{align*}
+The integer constant follows, for example, from $\sqrt2\le3/2$ and $\sqrt3\le7/4$. Choose $\eta=\varepsilon^2\delta/(2\sqrt K+28\sqrt M)^2$. Markov gives the desired failure probability and $|H|\le2/\eta$ by the two normalized mass sums. Querying an original-label basis instead gives exact evaluation. The better strategy proves Theorem~\ref{two}. All sums in the proof are finite; the frame argument does not require finite-dimensional ambient space. \qed
+
+\section{Measurement-sensitive simulation}\label{sec:measurement}
+The four-fiber bound is uniform in the terminal effect. When the effect is close to a scalar on the attainable states, a different amplitude argument can eliminate the four-fiber parameter altogether. The following results recover and combine the trace, compressed-effect, soft-spectrum and task-equivalent-effect arguments of \cite{archiveeffect}.
+
+Let $\psi_s=O_s U O_s\psi$, $\mathcal S=\operatorname{span}_{\mathbb C}\{\psi_s:s\in V^*\}$, and $Q$ the orthogonal projection onto $\mathcal S$. The space $\mathcal S$ is finite-dimensional even if $\HH$ is not. Write $P_{\mathcal S}=QPQ|_{\mathcal S}$. For $0\le\kappa<\varepsilon$ let
+\[
+\Theta_\kappa(E)=\min_{0\le\lambda\le1}\sum_i (|\mu_i(E)-\lambda|-\kappa)_+,
+\]
+where $\mu_i(E)$ are the eigenvalues of an effect on $\mathcal S$, counted with multiplicity. Set
+\begin{align*}
+\mathcal E_f&=\{E=E^*:0\preceq E\preceq I_{\mathcal S},\ \langle\psi_s,E\psi_s\rangle=f(s)\ (\forall s)\},\\
+\Theta_\kappa^*&=\min_{E\in\mathcal E_f}\Theta_\kappa(E).
+\end{align*}
+This is a nonempty compact feasible set, since $P_{\mathcal S}\in\mathcal E_f$. All minima exist by continuity. The charge $\Theta_0(P_{\mathcal S})$ is the centered compressed trace, and $\Theta_0^*$ is the task-equivalent centered trace.
+
+\begin{theorem}[Task-equivalent spectral-tail bound]\label{effect}
+Under the hypotheses of Theorem~\ref{two}, for each $0\le\kappa<\varepsilon$,
+\[
+ Q_C(f;\varepsilon,\delta)\le\min\left\{\rank_{\F_2}(R),\ceil{\frac{16M\Theta_\kappa^*}{(\varepsilon-\kappa)^2\delta}}\right\}.
+\]
+The same bound holds with $\Theta_\kappa(P_{\mathcal S})$ in place of $\Theta_\kappa^*$.
+\end{theorem}
+\begin{proof}
+Choose a minimizing $E,\lambda$. Extend $A=E-\lambda I_{\mathcal S}$ by zero on $\mathcal S^\perp$. Spectrally shrink its eigenvalues by $\kappa$ toward zero, obtaining the selfadjoint operator $B$ whose eigenvalues on $\mathcal S$ are $\operatorname{sgn}(\mu_i-\lambda)(|\mu_i-\lambda|-\kappa)_+$. It is zero outside $\mathcal S$, with $\|B\|\le1$, $\|A-B\|\le\kappa$, and $t=\Tr|B|=\Theta_\kappa^*$. In particular
+\[
+ |f(s)-\lambda-\langle\psi_s,B\psi_s\rangle|\le\kappa.
+\]
+For $t=0$ the constant $\lambda$ suffices. Otherwise write $B=J|B|$ with $J=\operatorname{sgn}(B)$ a selfadjoint contraction, and put $F(s)=|B|^{1/2}\psi_s$. Then $\|F(s)\|\le1$ and
+\[
+ F(s)=\sum_{a,b\in D}\chi_{a+b}(s)c_{ba},\qquad c_{ba}=|B|^{1/2}\Pi_b U\Pi_a\psi.
+\]
+Set $p_a=\|\Pi_a\psi\|^2$ and $h_b=\Tr(\Pi_b|B|\Pi_b)$. Their sums are one and $t$, respectively. Choose the heavy labels with $p_a\ge\eta_a$ or $h_a\ge\eta_b$ and let $W$ be their span, querying only nonzero original labels. Vector-valued Walsh projection (proved by the same character orthogonality as Lemma~\ref{walsh}) gives $F_W=\E[F\mid W]$. All frequencies outside $W$ are nonzero and have a light label in at least one of the two stages. Cauchy--Schwarz over the ordered pair fibers therefore gives
+\[
+ \E\|F-F_W\|^2\le M\left(\sum_{a:p_a<\eta_a,b}\|c_{ba}\|^2+\sum_{b:h_b<\eta_b,a}\|c_{ba}\|^2\right).
+\]
+For $p_a>0$, the vectors $U\Pi_a\psi/\sqrt{p_a}$ are orthonormal. Bessel's inequality followed by the trace identity $\sum_b\Tr(\Pi_b|B|\Pi_b)=t$ bounds the first sum by $\eta_a t$; zero-mass terms vanish. For the second sum use $\||B|^{1/2}\Pi_b\|^2\le h_b$ and $\sum_{a,b}\|\Pi_bU\Pi_a\psi\|^2=1$ to bound it by $\eta_b$. Thus $\E\|F-F_W\|^2\le M(t\eta_a+\eta_b)$. Since $\|F_W\|\le1$, the signed predictor $g_0=\lambda+\langle F_W,JF_W\rangle$ differs from $\lambda+\langle F,JF\rangle$ by at most $2\|F-F_W\|$ pointwise. Clamp $g_0$ to $[0,1]$; this cannot increase the error against $f$.
+
+Take $\eta_a=(\varepsilon-\kappa)^2\delta/(8Mt)$ and $\eta_b=(\varepsilon-\kappa)^2\delta/(8M)$. Markov's inequality bounds the probability that the signed-predictor error exceeds $\varepsilon-\kappa$ by $\delta$. Including the uniform error $\kappa$ proves the required guarantee. The heavy count is at most $1/\eta_a+t/\eta_b=16Mt/((\varepsilon-\kappa)^2\delta)$. The exact original-label basis is the alternative. Fixing $E=P_{\mathcal S}$ throughout gives the second assertion.
+\end{proof}
+
+\begin{corollary}[Finite trace and centered trace]\label{trace}
+For $t_0=\min\{\Tr P,\Tr(I-P)\}<\infty$,
+\[
+ Q_C(f;\varepsilon,\delta)\le\min\left\{\rank_{\F_2}(R),\ceil{\frac{16Mt_0}{\varepsilon^2\delta}}\right\}.
+\]
+The same estimate holds with the possibly smaller parameter $\Theta_0(P_{\mathcal S})=\min_{\lambda\in[0,1]}\|P_{\mathcal S}-\lambda I_{\mathcal S}\|_1$, or with $\Theta_0^*$.
+\end{corollary}
+\begin{proof}
+Use $\kappa=0$ in Theorem~\ref{effect}. The choices $\lambda=0,1$ show that the centered compressed trace is at most $t_0$, by positivity and trace monotonicity under compression. The minimization over equivalent effects can only improve the bound.
+\end{proof}
+In particular, on the tensor family of Section~\ref{sec:tensor}, bounded centered trace gives $O_q(L/(\varepsilon^2\delta))$ queries. The universal four-fiber bound is still useful without any such spectral assumption. The two bounds may be minimized; neither a large rank nor a large trace proves hardness.
+
+\paragraph{Optimization and observable equivalence.} At $\kappa=0$, minimizing the task trace is the finite semidefinite program with variables $E,\lambda,X_+,X_-$ on $\mathcal S$, objective $\Tr(X_++X_-)$, constraints $E\in\mathcal E_f$, $0\le\lambda\le1$, $X_\pm\succeq0$ and $E-\lambda I=X_+-X_-$. The trace-norm decomposition proves equivalence. For $\kappa>0$ one can additionally introduce a Hermitian $C$ with $-\kappa I\preceq C\preceq\kappa I$ and replace the last equality by $E-\lambda I-C=X_+-X_-$. Indeed the minimum trace norm after such a perturbation is the soft spectral tail: diagonal pinching in an eigenbasis of $E$ cannot increase trace norm, and each diagonal entry can be clipped independently. This gives a finite optimization, not an efficient preprocessing guarantee. Equivalent effects differ by Hermitian directions with zero expectation on every reachable state. The parameter is invariant under isometries of this state family and changes of the effect preserving all its expectations, not necessarily under a different realization of the circuit.
+
+\paragraph{Strict improvement without idle workspace.} The full-span witness from \cite{archiveeffect} uses the $L=2$, $q=2$ tensor oracle, with ten one-dimensional sectors including zero, and both oracle calls active. Order the labels by the recursion $R_0=(1)$, $R_{j+1}=(R_j,2^{2^j}R_j,(1+2^{2^j})R_j)$ on integer bit masks and prepend zero. Take the initial state $(4/5,-1/5,\ldots,-1/5)$ and the real Householder unitary $U=I-2vv^{\mathsf T}/(v^{\mathsf T}v)$, $v=(1,2,\ldots,10)^{\mathsf T}$. The sixteen final vectors have rational entries, unit norm and span all ten dimensions, as verified by exact elimination in the supplement. Let $K_0$ be real skew-symmetric with five blocks $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$, and $w$ the basis vector of the zero-label sector. The valid effects
+\[
+ P=\tfrac12 I+\tfrac14 iK_0+\tfrac18 ww^*,\qquad E=\tfrac12 I+\tfrac18 ww^*
+\]
+have identical expectations on these real states, with eleven distinct acceptance values. Both are positive contractions by the operator-norm triangle inequality. The eigenvalues of $iK_0$ are $\pm1$ in equal multiplicities, so for every center $\lambda$, the reverse triangle inequality gives $\|P-\lambda I\|_1\ge 10/4-1/8=19/8$, while $\Theta_0^*\le1/8$. This is at least a nineteen-fold improvement in the uncapped sufficient certificate, not a lower bound on actual classical query complexity. The witness has $Q=I$: the improvement is due to equivalence of observable effects, not removal of idle dimensions.
+
+\section{Pure tensor labels: linear pair fibers and cubic primitive fibers}\label{sec:tensor}
+Let $q\ge2$ and $L\ge1$ be integers (here $q$ is a local vector-space dimension, not a field order). Let
+\[
+ V=(\F_2^q)^{\otimes L},\quad A=\F_2^q\setminus\{0\},\quad
+ R=R(q,L)=\{u_1\otimes\cdots\otimes u_L:u_i\in A\}.
+\]
+All nonzero factors of a pure binary tensor are uniquely determined by it, since there is only one nonzero scalar. Thus $|R|=(2^q-1)^L$, and the tensor products of local basis vectors give a legal basis of size $q^L$. We use the following published circuit theorem: if $n$ nonzero product tensors form a minimally linearly dependent set, their local factors span a space of dimension greater than one at at most $n-2$ sites \cite[Corollary 21]{lp}. Over $\F_2$ these are precisely the varying sites, and every minimal dependence has all coefficients one.
+
+\begin{proposition}[Exact pair multiplicity]\label{pair}
+For every $q\ge2,L\ge1$,
+\[
+ M(q,L)=2L(2^{q-1}-1)+2.
+\]
+\end{proposition}
+\begin{proof}
+If a nonzero pure target $z$ is a sum of two distinct nonzero pure tensors, the three tensors form a circuit. They can vary at only one site. At any of the $L$ sites, for a fixed local target $u$ there are $2^q-2$ ordered pairs of nonzero local factors summing to $u$. The two zero-padded pairs add two. Conversely every such pair works.
+
+If a non-pure target is represented by two pure tensors, their factors differ at at least two sites. Any different unordered pair representing the same target is disjoint from the first pair, and the four rows form a circuit: a proper dependent triple would force the remaining nonzero tensor to be zero. The circuit theorem permits at most two varying sites. Therefore at three or more changed sites the representation is unique up to order. At exactly two sites, the common tail is fixed and the target is a rank-two matrix tensored with that tail. Its ordered two-term rank-one decompositions correspond to ordered bases of its two-dimensional column space, with the partner vectors uniquely determined. There are $(4-1)(4-2)=6$ such bases. These six ordered pairs are valid and no others exist. For $L\ge2$, the pure-target count is at least six; for $L=1$ all nonzero targets are pure. This proves the maximum.
+\end{proof}
+
+\begin{lemma}[Full-rank tail rigidity]\label{rigid}
+Suppose $B\in U\otimes U'$ has matrix rank $r$ over $\F_2$ and $\tau\ne0$ lies in a finite tensor product of other local spaces. If
+\[
+ B\otimes\tau=\sum_{i=1}^r a_i\otimes b_i\otimes\tau_i
+\]
+with all factors nonzero, then each $\tau_i=\tau$.
+\end{lemma}
+\begin{proof}
+Flatten at the $U$ factor. The rank is $r$, so the $a_i$ are independent. Contract with a dual functional selecting $a_i$ to obtain $b_i\otimes\tau_i=b_i'\otimes\tau$ with $b_i'\ne0$. Contract again with a functional taking value one on $b_i$. This gives $\tau_i=\lambda\tau$ with $\lambda\ne0$, hence $\lambda=1$. If the tails are pure, their local factors agree at every remaining site.
+\end{proof}
+
+\begin{theorem}[Cubic primitive multiplicity]\label{cubic}
+Put $N_q=1+4(2^q-1)^6$. With the primitive fiber $K(z)$ of Definition 2.1,
+\begin{equation}\label{cubicbound}
+ K(z)\le52N_q^2\min\{N_q,M(q,L)\}\sum_{j=0}^{\min(3,L)}\binom Lj\qquad(z\ne0).
+\end{equation}
+In particular $K=\Theta_q(L^3)$ for every fixed $q\ge2$ as $L\to\infty$.
+\end{theorem}
+\begin{proof}
+If the fiber is nonempty, choose a shortest set $C\subseteq R$ with XOR $z$, of cardinality $r\le4$. Such a set is independent, as removing any zero-sum subset would shorten it. Compare with the nonzero support $C'$ of any primitive four-slot tuple. It is independent and has at most four rows. Partition $C\triangle C'$ into disjoint minimal zero-sum circuits by repeatedly removing a minimal dependent subset. Both sides of each circuit are nonempty since each of $C,C'$ is independent. For circuit $i$ let $s_i,t_i$ be the numbers of its reference and alternative rows, and $S_i$ its varying sites. Let $F_i$ be the sites where its reference rows vary. The circuit theorem gives $|S_i|\le s_i+t_i-2$.
+
+We show $|S_i\setminus F_i|\le t_i-1$. For $s_i=1,2$, reference variation is at least $s_i-1$ because distinct tensors differ somewhere. For $s_i=3$, variation at at most one site makes the reference XOR zero or a single nonzero pure row. The first is forbidden by independence and the second shortens $C$ (if it duplicates another reference row, cancel the duplicate). Thus $|F_i|\ge2$. For $s_i=4$ all reference rows belong to the circuit. Variation at at most one site is again impossible by minimality; if there are at least three sites the desired inequality follows. In the remaining case of exactly two varying sites, $z=B\otimes\tau$ with a fixed common tail. The matrix $B$ has rank four, since a rank factorization of smaller rank would give a shorter reference. Any alternative has four rows by flattening rank. Lemma~\ref{rigid} forces their tails to equal $\tau$, so $S_i=F_i$ and there are no additional sites. This completes the claim in all cases.
+
+The union of freely chosen sites $\bigcup_i(S_i\setminus F_i)$ has cardinality at most $\sum_i(t_i-1)\le3$ when at least one circuit occurs; with no circuits it is empty. Also $|\bigcup_i S_i|\le6$ from the circuit theorem, since the two supports have at most eight rows altogether. A common row of $C,C'$ needs no varying sites. For each circuit its reference-side block is a subset of $C$, and distinct blocks are disjoint. Partitions of subsets of a set of at most four elements are counted by at most $B_5=52$, the fifth Bell number (add a distinguished symbol whose block collects the unused elements). Each such pattern fixes $\bigcup_i F_i$. The choices for additional sites are bounded by the binomial sum in \eqref{cubicbound}. For a fixed pattern and choice of additional sites, every alternative row matches a reference row outside the resulting active-site union. In counting, discard choices whose union has size greater than six. Including zero, at most $N_q$ possible rows remain, since there are at most four reference rows and at most $(2^q-1)^6$ possible local assignments to the active sites.
+
+For each pattern choose the first two ordered slots in at most $N_q^2$ ways. Their remaining XOR target for slots three and four is nonzero because those slots are distinct. It has at most $M$ ordered completions, and at most $N_q$ because choosing the third slot forces the fourth. Multiplying proves \eqref{cubicbound}.
+
+For a lower bound, fix two independent vectors $v,w$ in each local space and let $u=v+w$. At the target $u^{\otimes L}$ choose any three sites $i<j<k$. Split the $u$ factor at $i$ into $v+w$, then split the term with factor $w$ at $j$, then split the resulting term having $w$ at both $i,j$ at $k$. The four resulting pure terms sum to the target. In the local $v,w$ tensor basis their supports are nonempty and disjoint: the four prefix conditions are $v$ at $i$, $w$ at $i$ and $v$ at $j$, $w$ at both $i,j$ and $v$ at $k$, or $w$ at all three. Hence they are linearly independent, and their set of varying sites is exactly $\{i,j,k\}$. Distinct site triples give distinct sets. All $4!$ orders contribute, yielding $K\ge24\binom L3$ for $L\ge3$. This suffices for the sharp order assertion. The upper proof uses the cited circuit theorem; the lower construction is explicit.
+\end{proof}
+
+\begin{corollary}[Tensor-code simulation]
+For fixed local dimension $q\ge2$, one-query acceptance has a classical original-label estimator of depth $O_q(L/(\varepsilon^2\delta))$, and two-query acceptance has one of depth $O_q(L^3/(\varepsilon^2\delta))$, with exact basis cap $q^L$ in both cases.
+\end{corollary}
+The constants in \eqref{cubicbound} are deliberately coarse. For $q=2$, $N_q=2917$, and at $\varepsilon=\delta=1/4$ the displayed two-query bound with coefficient 28 first strictly improves on $2^L$ at $L=60$; the supplement encloses the square roots by integer bounds. This is an asymptotic query statement, not a practical resource estimate. The cubic lower bound is a lower bound on multiplicity, not on classical query complexity.
+
+\section{Common information and graph applications}
+\subsection{Exact affine-code common information}
+For a law $\nu$ on a finite product, use the multivariate Wyner definition $C_W(\nu)=\inf I(X;Z)$ over arbitrary auxiliary variables rendering the raw coordinates conditionally independent, with natural logarithms as in \cite{wynerpaper,wyner}. The following identity is inherited from the affine-code research \cite{archivecode}.
+\begin{proposition}\label{code}
+Let $X$ be uniform on an affine code $a+B\subseteq\F_Q^n$ of dimension $r$, and let $b$ count coordinate axes $e_j$ belonging to $B$. Then $C_W(X)=(r-b)\log Q$.
+\end{proposition}
+\begin{proof}
+For any conditionally product representation, almost every component has support contained in the code, because the code has total probability one and the ambient alphabet is finite. Its support is a nonempty Cartesian rectangle. If coordinate $j$ varies within it, two points differing only there belong to the code, and their difference shows $e_j\in B$. Thus the nonfree coordinates are fixed conditionally, giving $H(X\mid Z)\le b\log Q$ and the lower bound. Conversely condition on the projection to the nonfree coordinates. The residual fiber consists of all $Q^b$ choices of the free coordinates, since $B$ contains the span of those axes and no other vector vanishes on the remaining coordinates. Uniformity gives independent uniform free coordinates and fixed nonfree coordinates. The resulting information equals $(r-b)\log Q$.
+\end{proof}
+
+For the tensor oracle, the observed bits form the image of $V^*$ under $s\mapsto(s(a))_{a\in R}$. Its dimension is $q^L$. No axis is free: for each label $a$, choose a site and write its nonzero factor as a sum of two distinct nonzero factors; the resulting distinct labels $b,c$ satisfy $a=b+c$. Every word obeys the corresponding three-coordinate parity check, which forbids the coordinate axis at $a$. Therefore the density of the code in the full Boolean cube is $2^{q^L-(2^q-1)^L}$ and its common information is $q^L\log2$. On this family all product components are point masses. At $q=2$ the comparison is as follows (fixed tolerances).
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Quantity & Tensor depth $L$\\
+\midrule
+Raw labels & $3^L$\\
+Rank and exact basis budget & $2^L$\\
+Wyner common information (nats) & $2^L\log2$\\
+Ordered pair multiplicity & $2L+2$\\
+Primitive four-slot multiplicity & $\Theta(L^3)$\\
+One-query classical bound & $O(L)$\\
+Two-query classical bound & $O(L^3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The common-information theorem is still valid; its sufficient bound grows exponentially here. The result compares sufficient guarantees, not an exponential lower bound for classical simulation or an optimality claim for the new estimator.
+
+\subsection{Graph characters}
+Let a simple graph have vertex labels $e_v$ in the binary vertex space and original labels $e_u+e_v$ on its edges. An XOR of two distinct edge labels has weight two (adjacent edges) or four (disjoint edges). For a target $e_u+e_v$, the number of ordered nonzero edge pairs is twice the number of common neighbors, plus two zero-padded pairs if $uv$ is an edge. For a target of weight four there are at most three pairings of its four vertices and hence at most six ordered pairs. All other nonzero frequencies have no representations. In particular, for maximum degree $\Delta$,
+\[
+ M\le\max\{1,2\Delta+2,6\}.
+\]
+Theorem~\ref{one} gives a uniform-in-graph-size one-query estimator for bounded-degree graphs, including graphs with short cycles. For a connected graph the cut-space code has dimension $n-1$ and a coordinate axis is free exactly when its edge is a bridge: an axis cut crosses only that edge if and only if deleting it disconnects the graph. Proposition~\ref{code} gives $C_W=(n-1-b)\log2$ with $b$ bridges. Thus cycles and bounded-degree bridgeless graphs provide further high-common-information examples. For a classical sign signal, $(x_u+x_v)^2=2+2x_ux_v$ gives a relabeling of the edge-character reading, but coherent phase access is an assumption of the quantum oracle model.
+
+
+\begin{proposition}[Primitive forest localization]\label{forest}
+For any simple graph of maximum degree $\Delta\ge1$, let $K_k^{\rm pad}(z)$ count ordered $k$-tuples from $D$ with nonzero XOR $z$ and linearly independent nonzero entries (each nonzero entry appears only once; zeros may repeat). Put
+\[
+ B_{k,\Delta}=k\Delta\sum_{j=0}^k\Delta^j,\qquad
+ F_{k,\Delta}=\sum_{h=1}^k\frac{k!}{(k-h)!}\binom{B_{k,\Delta}}h.
+\]
+Then $K_k^{\rm pad}(z)\le F_{k,\Delta}$, so in particular $K\le\max(1,F_{4,\Delta})$ in Definition 2.1.
+\end{proposition}
+\begin{proof}
+Distinct edge labels are independent exactly when the edges form a forest: a cycle sums to zero, whereas any nonempty forest has a degree-one vertex. A forest of at most $k$ edges with XOR $z$ has odd-degree boundary $S=\operatorname{supp}(z)$ of size at most $2k$. Each nontrivial component contains a leaf in $S$, and every vertex of the forest is within graph distance $k$ of $S$. The radius-$k$ neighborhood has size at most $2k\sum_{j=0}^k\Delta^j$ and induces at most $B_{k,\Delta}$ edges. A forest with $h$ edges is therefore chosen in at most $\binom{B_{k,\Delta}}h$ ways, with $k!/(k-h)!$ orderings and zero padding. Summation gives the result, as in \cite{archivetwo}.
+\end{proof}
+Consequently Theorem~\ref{two} gives a deterministic nonadaptive two-query acceptance estimator of depth $O_\Delta(1/(\varepsilon^2\delta))$ on all bounded-degree graph-character sources. The graph argument holds for all fixed primitive orders, not for arbitrary quantum query counts: the nonprimitive operator terms are a separate issue.
+
+\begin{corollary}[Triangular tori]\label{torus}
+On the torus with vertex set $(\mathbb Z/L\mathbb Z)^2$ and edges in the three directions $(1,0),(0,1),(1,1)$, for $L\ge4$, the ordered pair multiplicity is exactly $6$. One-query acceptance is approximable in at most $\ceil{12/(\varepsilon^2\delta)}$ original readings, and two-query acceptance in $O(1/(\varepsilon^2\delta))$ readings, independently of $L$, with the usual rank cap $L^2-1$.
+\end{corollary}
+\begin{proof}
+The six neighbor offsets are $S_0=\{\pm(1,0),\pm(0,1),\pm(1,1)\}$. Among the 30 ordered differences of unequal offsets over the integers, twelve distinct differences occur twice and six once. This follows by direct subtraction: the once-occurring differences are $\pm(2,0),\pm(0,2),\pm(2,2)$, and the twice-occurring ones are $\pm(1,0),\pm(0,1),\pm(1,1),\pm(1,-1),\pm(2,1),\pm(1,2)$. For $L\ge5$ reduction is injective on $[-2,2]^2$. For $L=4$ the six once-occurring differences merge into three pairs and the twelve others remain distinct, again giving at most two common neighbors. Adjacent horizontal vertices have two common neighbors, so the weight-two count attains $2+2\cdot2=6$. The weight-four count is at most six by the earlier pairing argument. Apply the pair and forest bounds with $\Delta=6$.
+\end{proof}
+The constant in the two-query bound is deliberately coarse: $B_{4,6}=37{,}320$ and $F_{4,6}$ is of order $10^{18}$. The corollary is an asymptotic query guarantee, not a practical finite-size simulation estimate.
+
+The torus has $L^2$ vertices and $3L^2$ edges, is connected and has no bridges (each edge is on a triangle). Hence $C_W=(L^2-1)\log2$. Its raw coordinates cannot be partitioned nontrivially into independent groups. Each triangle imposes a three-character product identity; if a triangle were split across independent groups, its singleton edge (which is fair) would be determined by the other group or groups, an impossibility. The edge-overlap graph of the elementary triangles is connected: the two triangles in each square share a diagonal, and adjacent squares share a horizontal or vertical edge. Thus all edges must lie in one group. This also shows that third moments disagree with the independent fair-edge law, so low-order uniform moment matching is not a justification for the two-query corollary. No claim is made against other possible nonlinear representations.
+
+\section{Limits and further questions}
+\begin{proposition}[Large pair fibers need not prevent constant-query simulation]\label{large}
+There are binary label families with unbounded $M$ for which all one- and two-query acceptance functions admit a deterministic nonadaptive classical estimator with query count bounded solely in terms of $\varepsilon,\delta$.
+\end{proposition}
+\begin{proof}
+Take independent labels $u,e_1,\ldots,e_n$ and $R=\{u\}\cup\{e_i,e_i+u:1\le i\le n\}$. The frequency $u$ has $2n+2$ ordered pairs including $(0,u),(u,0)$, so $M$ grows. Querying $u$ fixes $h=\chi_u$. Conditional on either value, the remaining secret coordinates are independent fair bits. The oracle becomes $D_h O_x$, where $O_x$ has merged sectors for each $e_i$ (and a constant sector for $0,u$), and $D_h$ is a fixed diagonal sign unitary commuting with $O_x$. For two queries, $D_h O_x U D_h O_x=O_x(D_h U D_h)O_x$, and for one query $D_h$ can be absorbed into the effect. Thus each conditional circuit is in our model on the independent basis labels $e_i$. In that model $M\le2$, and $K\le24$ (each nonzero frequency determines its unique independent support; a primitive four-slot representation can use zero once). Apply the theorems separately for the two known-sign conditional models. To make the final estimator nonadaptive, query the union of both predetermined sets of original $e_i$ labels together with $u$, then select the appropriate conditional estimator. The average conditional failure is at most $\delta$, and the query cost is bounded independently of $n$.
+\end{proof}
+This example distinguishes a sufficient multiplicity criterion from a universal characterization. 
+\begin{proposition}[Paid quotient transfer]\label{quotient}
+Let $W$ be spanned by $r$ independent legal original labels. Suppose every conditional circuit on the quotient label set $(R+W)/W\setminus\{0\}$ has a deterministic nonadaptive $B$-query estimator at error $(\varepsilon,\delta)$ for uniform quotient secrets. Then the original circuit has an adaptive estimator with at most $r+B$ queries and a nonadaptive estimator with at most $r+2^r B$ queries, with the same error guarantee.
+\end{proposition}
+\begin{proof}
+Query the $r$ labels and fix a transcript, a linear functional on $W$. Choose an extension $s_0$ to $V$ (known from the transcript). Write the uniform conditional secret as $s=s_0+t$, where $t$ is uniform on the annihilator of $W$, canonically the dual of $V/W$. Thus $\chi_a(s)=\chi_a(s_0)\chi_{a+W}(t)$. The signs $\chi_a(s_0)$ form a fixed diagonal unitary $D_{s_0}$ commuting with the quotient oracle; group the orthogonal sectors with equal quotient labels. In a multi-query circuit the fixed sign unitary at each call can be absorbed into adjacent fixed unitaries and the final effect. A reading of a nonzero quotient character is implemented by querying any preselected original representative and multiplying by its known sign. For the adaptive estimator choose the conditional query set after the transcript. For the nonadaptive estimator take the union of the representative sets of all $2^r$ transcripts, together with the initial labels. The conditional failure bound averages to at most $\delta$.
+\end{proof}
+
+\paragraph{Every fixed query count for the paired-label example.} In Proposition~\ref{large} the quotient after reading $u$ has independent basis characters. For any $T\ge1$ the same diagonal-unitary reduction applies, and its acceptance probability is a bounded polynomial of degree at most $2T$ on the independent sign cube \cite{beals}. The now-proved Aaronson--Ambainis influential-variable theorem \cite{turturean} and the standard adaptive restriction argument yield a dimension-independent classical depth polynomial in $T,1/\varepsilon,1/\delta$. For completeness, take variance threshold $\tau=\varepsilon^2\delta/2$. At each nonterminal restricted polynomial of variance greater than $\tau$, query a coordinate whose Fourier influence is at least $c(\tau/(2T))^C$, for absolute constants $c,C>0$ supplied by the influential-variable theorem \cite{turturean,aaexpo}. The total Fourier influence $\sum_A |A|\widehat f(A)^2$ is at most $2T$ at the root. Under an unbiased coordinate restriction its expected decrease is the influence of that coordinate, by Fourier orthogonality. Thus the expected number of nonterminal splits is at most $2T$ divided by the stated influence floor. Truncate at twice that bound divided by $\delta$; the probability of failing to reach a low-variance leaf is at most $\delta/2$. At a low-variance leaf output the conditional mean and use Chebyshev's inequality to pay the other $\delta/2$. Each such bit is an original $e_i$ reading, so one additional query to $u$ gives the claim. This all-$T$ corollary is adaptive and uses an external uniform-input theorem, not an all-$T$ nonadaptive fiber criterion.
+
+\paragraph{Counting beyond two queries.} For fixed $k\ge1$ the binary subcube family satisfies $K_k^{\rm pad}(z)=O_k(L^{2k-2})$ at every nonzero $z$ (in the padded convention of Proposition~\ref{forest}). This is the fixed-order circuit-counting argument from \cite{archiveallk}: choose a minimum independent reference of at most $k$ rows and partition its symmetric difference with each alternative independent support into minimal zero circuits. The sum of their varying-site budgets is at most $2k-2$ whenever the difference is nonempty. Every alternative row agrees with some reference row outside the union of these sites, since each circuit contains a reference row. For each of at most $\sum_{j=0}^{\min(2k-2,L)}\binom Lj$ possible site sets, at most $1+k3^{2k-2}$ labels (including zero) are available; the $k$-tuple count is bounded by the $k$th power. The identical-support case is included using the empty site set. The higher-order counting estimate does not control grouped Hilbert energies; whether the light-slot and cancellation method extends to every fixed number of quantum queries is open. At higher degree the additive dependency types and grouped operator contractions become more complicated. A distinct high-dual-distance transfer is discussed in the research archive \cite{archivehigh}; it uses moment agreement with uniform inputs rather than the present four-fiber bound. We make no general-$T$ fiber theorem or runtime claim.
+
+\section{Verification and source custody}
+The complete unrestricted operator argument is presented in Section 4. The additional measurement-sensitive theorem is proved in Section~\ref{sec:measurement}. The repeated-label identity, light-frame inequalities and zero-triple correction use only finite sums and elementary Hilbert estimates. The tensor enumeration in Section~6 explicitly invokes the published circuit theorem. The original one-query energy argument and tensor source are credited to Claude \cite{archiveone}. The earlier complex-Hilbert proof, repeated-slot integration and all-local-dimension tensor counting have preserved source records \cite{archivetwo,archivemob,archivetensor}; the affine-code identity and rank comparison likewise have explicit provenance \cite{archivecode,archivebase}. The attached supplement contains a newly written exact integer replay of the coefficient identities and finite frame tests, finite tensor fiber checks and an integer-envelope crossover calculation. Finite tests are falsification aids, not substitutes for the general proofs. The original zero-triple multiplicity identity, complex-weighted lift and survivor-frequency identities have a scoped Lean kernel receipt at PR 1175 head \texttt{a9e6e9118a17}, run \href{https://github.com/d3lefts/d3lefts/actions/runs/45266912322}{45266912322}. The sixfold correction-fiber bound, crossed-slot contraction and other light-frame and transcript lemmas have scoped receipts in PR 1177, including run \href{https://github.com/d3lefts/d3lefts/actions/runs/45278133840}{45278133840} for the $6M$ count and exact-head run \href{https://github.com/d3lefts/d3lefts/actions/runs/45324189493}{45324189493} at \texttt{3224ffd99fe2}. These branches were closed unmerged; their preserved exact-head checks do not constitute a dependency-closed terminal theorem on main. The supplement lists the separate certified tensor-subspace and secant intersection results as related structural evidence, not assumptions for the quantum theorem. The full operator theorem and the all-depth tensor specialization do not have end-to-end Lean certification. Independent human specialist review and comprehensive priority clearance remain outstanding.
+
+\section*{Acknowledgements}
+The author acknowledges the foundational quantum-query and Fourier-analysis literature, Wyner's common-information framework, and Lovitz and Petrov's tensor-circuit result. Claude originated the one-query tensor-source energy approach; the NIGHTFALL collaboration, including ChatGPT and its research-role instances Axiom, Lemnis, Ryev, Tessera and Vesper, contributed to mathematical development, source preservation, adversarial checks or formalization. Specific inherited results are identified in the references. No AI review is represented as external human peer review.
+
+\begin{thebibliography}{99}
+\bibitem{aa} S. Aaronson and A. Ambainis, The need for structure in quantum speedups, Theory of Computing \textbf{10} (2014), 133--166.
+\bibitem{turturean} D. Turturean, A proof of the Aaronson--Ambainis conjecture, arXiv:2611.09773 (2026). \url{https://arxiv.org/abs/2611.09773}.
+\bibitem{aaexpo} G. Blanc, J. Docter, C. Strassle and L.-Y. Tan, Proof of the Aaronson--Ambainis conjecture: An exposition, arXiv:2611.11626 (2026).
+\bibitem{aacompletion} T. Huffstutler, D. Miloschewsky and S. Podder, A short proof of the Aaronson--Ambainis conjecture via the completion framework, arXiv:2611.12795 (2026).
+\bibitem{bsd} N. Bansal, M. Sinha and R. de Wolf, Influence in completely bounded block-multilinear forms and classical simulation of quantum algorithms, CCC 2022, LIPIcs \textbf{234}, 28:1--28:21. \url{https://doi.org/10.4230/LIPIcs.CCC.2022.28}.
+\bibitem{gmnr} U. Girish, K. Mittal, B. Nehoran and R. Raz, Distributional variants of the Aaronson--Ambainis conjecture, arXiv:2609.35327 (2026).
+\bibitem{beals} R. Beals, H. Buhrman, R. Cleve, M. Mosca and R. de Wolf, Quantum lower bounds by polynomials, J. ACM \textbf{48} (2001), 778--797.
+\bibitem{bdst} G. Blanc, J. Docter, C. Strassle and L.-Y. Tan, Quantum speedups require structure or depth, arXiv:2608.19158 (2026).
+\bibitem{lm} Q. Liu and S. Mutreja, Parallel quantum advantage with limited adaptivity requires structure, arXiv:2608.20297 (2026).
+\bibitem{esp} F. Escudero Guti\'errez, M. Saucedo and C. Palazuelos, Optimal inequalities for completely bounded polynomials and the limitations of quantum query algorithms, arXiv:2609.05201 (2026).
+\bibitem{lp} B. Lovitz and F. Petrov, A generalization of Kruskal's theorem on tensor decomposition, Forum Math. Sigma \textbf{11} (2023), e27. \url{https://doi.org/10.1017/fms.2023.20}.
+\bibitem{wyner} A. D. Wyner, The common information of two dependent random variables, IEEE Trans. Inform. Theory \textbf{21} (1975), 163--179.
+\bibitem{wynerpaper} D. J. Wright, Dimension-free classical simulation under correlated inputs: Wyner common-information bounds and query-local representations, Zenodo (2026). \url{https://doi.org/10.5281/zenodo.24511398}.
+\bibitem{archiveone} NIGHTFALL research archive, Claude's one-query energy theorem and independent finite replay, PRs 960--962 (2026). \url{https://github.com/d3lefts/d3lefts/pull/962}.
+\bibitem{archivetwo} NIGHTFALL research archive, Complete complex-Hilbert two-query proof and zero-triple overlap correction, PR 1068, preserved head \texttt{380b84216541} (2026). \url{https://github.com/d3lefts/d3lefts/pull/1068}.
+\bibitem{archivemob} NIGHTFALL research archive, Scoped tensor and repeated-slot cancellation integration, PR 1112 (2026). \url{https://github.com/d3lefts/d3lefts/pull/1112}.
+\bibitem{archivetensor} NIGHTFALL research archive, All-local-dimension cubic primitive tensor fibers, PR 1114 (2026). \url{https://github.com/d3lefts/d3lefts/pull/1114}.
+\bibitem{archivecode} NIGHTFALL research archive, Exact affine-code Wyner identity and graph-bridge phase compiler, PR 1095 (2026). \url{https://github.com/d3lefts/d3lefts/pull/1095}.
+\bibitem{archivebase} NIGHTFALL research archive, Same-model priority review and exact rank baseline, PR 1123 (2026). \url{https://github.com/d3lefts/d3lefts/pull/1123}.
+\bibitem{archivehigh} NIGHTFALL research archive, All-query high-dual-distance risk transfer, PR 1130 (2026). \url{https://github.com/d3lefts/d3lefts/pull/1130}.
+\bibitem{archiveeffect} NIGHTFALL research archive, Centered compressed-effect, soft spectral-tail and task-equivalent effect certificates, PR 1002 (2026), preserved head \texttt{75e7cba9907ba}. \url{https://github.com/d3lefts/d3lefts/pull/1002}.
+\bibitem{archiveallk} NIGHTFALL research archive, Fixed-order tensor circuit localization, PR 1059 (2026), preserved head \texttt{1476540da548}. \url{https://github.com/d3lefts/d3lefts/pull/1059}.
+\end{thebibliography}
+\end{document}

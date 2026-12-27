@@ -1,0 +1,533 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{listings}
+\usepackage{needspace}
+\usepackage{titlesec}
+\usepackage{setspace}
+\definecolor{night}{HTML}{15304A}
+\definecolor{ink}{HTML}{1D2630}
+\definecolor{muted}{HTML}{5B6875}
+\hypersetup{colorlinks=true,linkcolor=night,urlcolor=night,citecolor=night,pdftitle={Quadratic Influence Without a Bias Floor},pdfauthor={Devin J. Wright}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setstretch{1.045}
+\emergencystretch=3em
+\titleformat{\section}{\large\bfseries\color{night}}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{night}}{\thesubsection}{0.65em}{}
+\renewcommand{\arraystretch}{1.16}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{muted}{NIGHTFALL / Q2}} 
+\fancyhead[R]{\small\textcolor{muted}{Research manuscript v1.0}}
+\fancyfoot[C]{\small\thepage\ / \pageref{LastPage}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Inf}{\operatorname{Inf}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\good}{\textcolor{night}{\textsc{kernel-checked}}}
+\newcommand{\openclaim}{\textcolor{muted}{\textsc{conditional}}}
+\newcommand{\Lean}{\textsc{Lean}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\citetext}[1]{\textit{#1}}
+\lstdefinestyle{lean}{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,rulecolor=\color{muted!35},backgroundcolor=\color{muted!5},columns=fullflexible}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{night} Quadratic Influence Without a Bias Floor\par}
+\vspace{6pt}
+{\large A Universal Variance--Influence Inequality on Finite Product Spaces\par}
+\vspace{10pt}
+{\normalsize Devin J. Wright\par}
+{\small NIGHTFALL Research Program\par}
+\vspace{4pt}
+{\small AI-assisted research and Lean formalization; source-level theorem independently checked by the pinned Lean kernel\par}
+\vspace{6pt}
+{\small November 14, 2026 \quad | \quad Research manuscript, version 1.0 \quad | \quad Not peer reviewed\par}
+\end{center}
+\vspace{7pt}
+\hrule\vspace{9pt}
+\textbf{Abstract.}
+We establish an absolute-constant variance--influence inequality for bounded real-valued functions of Efron--Stein degree at most two under arbitrary finite independent product laws. Neither the number of coordinates, the alphabet cardinality, the nonuniformity of the marginals, nor the presence of zero-mass atoms enters the constant. Under the conditional-variance normalization of influence, if \(B\geq \norm{f}_\infty\), \(V=\Var_\mu(f)\), and \(M=\max_i\Inf_i^\mu(f)\), the theorem is
+\[
+ V^2\ \leq\ \mathsf C_2 B^2 M,
+ \qquad
+ \mathsf C_2 = \left[5\sqrt3+2(1+\sqrt2)(\sqrt{13}-\sqrt3)+8\sqrt{\frac{5\sqrt5-11}{6}}\right]^2
+ \approx 364.5526832774.
+\]
+The proof is constructed over the \emph{original} product distribution. Its ingredients are canonical ANOVA energy identities, a joint two-direction quadratic-switching bound, a source-compatible matching-to-owner amplitude cover, an independent Hilbert-valued fourth-moment estimate, and an exact scalar duality with a golden-ratio parameter. The terminal theorem and the substantial supporting chain have a successful pinned \Lean{} 4.36.0-rc2 compilation with named-declaration axiom audits. We state the sharp limitations of this certificate, distinguish separately proved and conditional coefficient improvements, and compare the theorem with earlier uniform-cube, product-influence, and decoupling literature. The claim of worldwide priority remains subject to an adversarial implication review of classical operator inequalities; the mathematical theorem itself is unconditional in the stated finite-product setting.
+
+\vspace{5pt}\hrule
+\vspace{6pt}
+\textbf{Keywords.} Efron--Stein decomposition; influence; quadratic functions; product measure; Hoeffding decomposition; variance inequality; Hilbert-space moments; formal verification; Lean.
+
+\section{Introduction: why the distribution matters}
+A function of many independent inputs can be globally unpredictable while each individual input appears weak. The Aaronson--Ambainis problem asks whether bounded low-degree structure prevents this influence from being dispersed indefinitely. Much of the foundational theory is formulated on the unbiased Boolean cube. Yet independent inputs in statistical and engineered systems are rarely identical, unbiased bits. A coordinate may have many symbols; one symbol may occur with arbitrarily small probability; different coordinates may follow unrelated probability laws.
+
+Such generality disrupts several standard arguments. In particular, reverse moment comparisons for a centered two-point random variable generally deteriorate as one atom becomes rare. Consequently, moving from the uniform cube to arbitrary product sources is not a matter of replacing a uniform expectation symbol by a weighted one. The original law must remain visible at every projection, conditioning, and influence identity.
+
+Our central result achieves exactly that in degree two. We obtain a fixed positive lower bound on the greatest coordinate influence as a quadratic function of the overall variance, uniformly over all finite independent product distributions. The numerical coefficient is not claimed optimal. The distinctive mechanism is that first-order source sections, second-order pair interactions, and the actual probabilities can be accounted for \emph{simultaneously}, instead of comparing the source to a synthetic uniform distribution.
+
+\subsection{Main result}
+Let \(I\) and \(A\) be nonempty finite sets, and let \(\mu=\bigotimes_{i\in I}\mu_i\) be any probability law on \(A^I\). The individual \(\mu_i\) may differ and may assign probability zero to some symbols. Say that \(f:A^I\to\R\) has \emph{pointwise source degree at most two} if its canonical Efron--Stein components of order exceeding two vanish at every configuration. This includes general bounded quadratic combinations of independently distributed finite categorical inputs, not just Boolean polynomials.
+
+For coordinate \(i\), define conditional-variance influence by
+\begin{equation}\label{eq:influence}
+ \Inf_i^\mu(f)=\E_\mu\!\left[\Var_{Y_i\sim\mu_i}
+ f(X_{-i},Y_i)\right].
+\end{equation}
+Equivalently, \(\Inf_i^\mu(f)=\E_\mu[(f(X)-\E[f(X)\mid X_{-i}])^2]\). Note that \(\E[(f(X)-f(X_{-i},Y_i))^2]=2\Inf_i^\mu(f)\) for an independent resampling \(Y_i\). This factor of two matters in comparisons with the literature.
+
+\begin{theorem}[Universal finite-product Q2 inequality]\label{thm:main}
+Suppose \(f:A^I\to\R\) has pointwise Efron--Stein degree at most two and \(\abs{f(x)}\leq B\) for all \(x\in A^I\), with \(B\geq0\). Put \(V=\Var_\mu(f)\) and \(M=\max_{i\in I}\Inf_i^\mu(f)\). Then
+\begin{equation}\label{eq:main}
+ V^2\leq K_2^2 B^2M,
+ \quad
+ K_2=5\sqrt3+2(1+\sqrt2)(\sqrt{13}-\sqrt3)+8\gamma,
+ \quad
+ \gamma=\sqrt{\frac{5\sqrt5-11}{6}},
+\end{equation}
+so that \(K_2^2=364.552683277395\ldots\). The coefficient is independent of \(\abs I\), \(\abs A\), and the probability masses of all marginals, including arbitrarily small positive masses and zero masses.
+\end{theorem}
+
+\noindent\textbf{Formal certificate.} The exact statement underlying Theorem~\ref{thm:main} is the source-level declaration\par\smallskip\noindent\nolinkurl{Nightfall.Observability.ActualSourceQ2364Terminal.actual_source_q2_364_unconditional}\par\smallskip\noindent its pinned Lean compilation and standard-axiom audit succeeded at repository commit \nolinkurl{a558a4dd7a2f2c7db521658c6d59d204758eb934}, as recorded in merged pull request \#525 \cite{NightfallQ2}.
+
+\subsection{Contributions and boundaries}
+The mathematically verified contributions of this paper are: (i) a law-preserving degree-two variance--influence theorem with a universal coefficient; (ii) a finite quadratic-switch argument giving an integrated \(L^1(L^2)\) section budget of \(5B\); (iii) a source-specific pair-interaction owner cover of total amplitude at most \(8B\); (iv) a Hilbert fourth-moment interpolation that does not assume a lower bound on atom masses; and (v) the exact scalar assembly of these ingredients. Later work has certified a more specialized pure-quadratic coefficient \(100.9462739467\) when all canonical singleton terms vanish; that subclass is discussed separately in Section~\ref{sec:frontier}.
+
+The result is \emph{not} an all-degree solution for arbitrary product laws, a theorem on dependent input distributions, a continuous-state theorem, or a declaration that every previous qualitative low-degree influence result is new. We discuss known special cases and plausible earlier implications in Section~\ref{sec:prior}.
+
+\section{Original-source ANOVA and normalization}\label{sec:setting}
+For every coordinate \(i\), let \(P_i\) average only over coordinate \(i\) with respect to \(\mu_i\). These commuting operators satisfy \(P_i^2=P_i\) on \(L^2(\mu)\). For \(S\subseteq I\), define
+\[
+ \Pi_S=\prod_{i\in S}(\mathrm{Id}-P_i)
+             \prod_{i\notin S}P_i,
+ \qquad f_S=\Pi_S f.
+\]
+In the finite setting the projections are literal finite sums; they require neither absolute continuity nor a density lower bound. The canonical decomposition is \(f=\sum_{S\subseteq I} f_S\), with orthogonality for different \(S\). Source degree at most two means \(f_S\equiv0\) pointwise whenever \(\abs S>2\). Consequently
+\begin{equation}\label{eq:decomp}
+ f(x)=m+\sum_{i\in I}h_i(x_i)+\sum_{\{i,j\}\subseteq I}h_{ij}(x_i,x_j),
+\end{equation}
+where \(m=\E f\), \(h_i=f_{\{i\}}\), and \(h_{ij}=f_{\{i,j\}}\). Each singleton is centered in its own marginal, and each pair kernel is separately centered in both coordinates.
+
+Write \(a_i=\norm{h_i}_{L^2(\mu_i)}\), \(v_{ij}=\norm{h_{ij}}_{L^2(\mu_i\otimes\mu_j)}^2\), and
+\begin{equation}\label{eq:esenergy}
+ V=\sum_i a_i^2+\sum_{i<j}v_{ij},\qquad
+ \Inf_i^\mu(f)=a_i^2+\sum_{j\ne i}v_{ij}.
+\end{equation}
+These are identities, not estimates. They hold even if some atoms have zero mass, because only weighted orthogonality, centering, and finite-sum interchange are used. The corresponding formal source proofs reside in \nolinkurl{ActualSourceVarianceEnergy.lean} and \nolinkurl{ActualSourceInfluenceEnergy.lean}.
+
+We distinguish \(\norm{f}_\infty\), the maximum of \(\abs{f(x)}\) over \emph{all} configurations, from essential supremum. In the presence of zero atoms, the formal theorem assumes the former. A support-only reformulation can be made after choosing an appropriately bounded quadratic representative; it should not silently be identified with the stated pointwise theorem.
+
+\section{Global budgets from bounded quadratic functions}\label{sec:budgets}
+We now isolate two consequences of boundedness that contain no probability-dependent constants. They are central because applying a generic biased hypercontractive inequality would reintroduce an atom-mass parameter.
+
+\subsection{A joint switching bound and the \texorpdfstring{$5B$}{5B} section budget}
+Fix \(x,y\in A^I\). Let \(x\langle\sigma,y\rangle\) be the vector that takes its \(i\)th coordinate from \(y\) if \(\sigma_i=1\), and from \(x\) otherwise. Let \(\sigma\) be uniform on \(\{0,1\}^I\), independently of the original law. Define
+\[
+ \mathcal A(x,y)=2^{-\abs I}\sum_{\sigma\in\{0,1\}^I}f(x\langle\sigma,y\rangle),
+ \qquad
+ D(x,y)=\sum_{i\in I}\bigl[f(x^{i\leftarrow y_i})-f(x)\bigr].
+\]
+The fair mask is an \emph{auxiliary algebraic averaging device}, not a replacement for the source distribution. Since \(f\) is quadratic, the expectation over a switch probability \(t\) is a polynomial of degree at most two. Interpolation at \(t=0,\tfrac12,1\) gives
+\begin{equation}\label{eq:switch}
+ D(x,y)=4\mathcal A(x,y)-3f(x)-f(y).
+\end{equation}
+Subtracting two such identities at a common base configuration \(x\) cancels \(-3f(x)\):
+\[
+ D(x,y)-D(x,z)=4[\mathcal A(x,y)-\mathcal A(x,z)]-[f(y)-f(z)].
+\]
+Each mask average and each endpoint lies in \([-B,B]\). Hence
+\begin{equation}\label{eq:ten}
+ D(x,y)-D(x,z)\leq10B.
+\end{equation}
+For each \(i\), select \(y_i\) and \(z_i\) to maximize and minimize \(a\mapsto f(x^{i\leftarrow a})\). As the alphabet is finite, maximizers exist. The left side of \eqref{eq:ten} is precisely the sum of the coordinate section ranges.
+
+Define the actual source section standard deviation
+\[
+ \sigma_i(x_{-i})=
+ \left(\Var_{Y_i\sim\mu_i}f(x_{-i},Y_i)\right)^{1/2},
+ \qquad u_i=\E_{X_{-i}\sim\mu_{-i}}\sigma_i(X_{-i}).
+\]
+The weighted range--variance estimate gives \(\sigma_i\leq(\max_a f(x^{i\leftarrow a})-\min_a f(x^{i\leftarrow a}))/2\), irrespective of the probability weights. Therefore
+\begin{equation}\label{eq:u-budget}
+ \sum_i\sigma_i(x_{-i})\leq5B\quad\text{for every }x,
+ \qquad\boxed{\sum_i u_i\leq5B.}
+\end{equation}
+The pointwise inequality is useful in its own right. The formal chain is \nolinkurl{QuadraticSwitchDifferenceTen.lean}, \nolinkurl{QuadraticSectionTen.lean}, \nolinkurl{ActualSourceSectionBudgetFive.lean}, and \nolinkurl{ActualSourceIntegratedFive.lean}. Note carefully that \(u_i\), unlike the switching mask, is evaluated with the original \(\mu_i\).
+
+\subsection{The \texorpdfstring{$2(1+\sqrt2)B$}{2(1+sqrt2)B} singleton budget}
+Let \(L(x)=\sum_i h_i(x_i)\) denote the first-order ANOVA sector. Define a source noise operator \(T_t^\mu\) by retaining \(x_i\) with probability \(t\) and otherwise drawing that coordinate independently from \(\mu_i\). By the source decomposition,
+\[
+ T_t^\mu f(x)=m+tL(x)+t^2Q(x),\qquad Q(x)=\sum_{i<j}h_{ij}(x_i,x_j).
+\]
+Every \(T_t^\mu f(x)\) remains within \([-B,B]\) for \(0\leq t\leq1\). For \(\Delta L=L(x)-L(y)\) and \(\Delta f=f(x)-f(y)\), eliminate \(Q(x)-Q(y)\) between the evaluations at \(t\) and \(1\) to obtain
+\[
+ \Delta L=\frac{(T_t^\mu f(x)-T_t^\mu f(y))-t^2\Delta f}{t(1-t)}.
+\]
+Both differences in the numerator are at most \(2B\) in absolute value. Thus \(\abs{\Delta L}\leq2B(1+t^2)/(t(1-t))\). Choosing \(t=\sqrt2-1\) yields
+\begin{equation}\label{eq:Lrange}
+ \sup_{x,y}\abs{L(x)-L(y)}\leq4(1+\sqrt2)B.
+\end{equation}
+Because the singleton functions depend on disjoint coordinates, choosing their maximizers and minimizers gives \(\sum_i\operatorname{range}(h_i)\leq4(1+\sqrt2)B\). Weighted Popoviciu then implies
+\begin{equation}\label{eq:a-budget}
+ \boxed{\sum_i a_i\leq2(1+\sqrt2)B.}
+\end{equation}
+The source-specific proof is \nolinkurl{ActualSourceQ2SharpAdditiveFinal.original_source_sharp_additive_budget}. Both \eqref{eq:u-budget} and \eqref{eq:a-budget} are \emph{unconditional} inputs to Theorem~\ref{thm:main}.
+
+\section{Quadratic interactions as a weighted graph}\label{sec:graph}
+Associate an unordered edge \(\{i,j\}\) to each possible quadratic pair. Its canonical interaction kernel is \(h_{ij}\), with amplitude \(w_{ij}=\max_{a,b}\abs{h_{ij}(a,b)}\). The matrix of pair energies and amplitudes is defined from \emph{the same} source function and marginal laws as in Section~\ref{sec:setting}.
+
+\begin{lemma}[Source matching and endpoint cover]\label{lem:cover}
+For any matching \(\mathcal M\) of disjoint coordinate pairs,
+\begin{equation}\label{eq:match}
+ \sum_{\{i,j\}\in\mathcal M}w_{ij}\leq4B.
+\end{equation}
+Consequently, there exist \(c_i\geq0\) with
+\begin{equation}\label{eq:cover}
+ \sum_i c_i\leq8B,\qquad
+ w_{ij}\leq\max(c_i,c_j)\quad\text{for all }i\ne j.
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof structure]
+The canonical kernel \(h_{ij}\) is an expectation of an oriented four-corner rectangle of \(f\): if \(a',b'\) are independent draws from \(\mu_i,\mu_j\), respectively, then
+\[
+ h_{ij}(a,b)=\E_{a',b'}\bigl[f(a,b,\bar x)-f(a',b,\bar x)
+ -f(a,b',\bar x)+f(a',b',\bar x)\bigr],
+\]
+where the displayed alternating difference is independent of the fixed remaining configuration \(\bar x\) because \(f\) has pointwise degree at most two. Thus \(w_{ij}\) is bounded by the maximum positively oriented rectangle \(\Delta_{ij}\) of \(f\) for that pair.
+
+Fix a matching \(\mathcal M\) and choose rectangle corners attaining each maximum. For every matched edge \(e=\{i,j\}\), independently draw a fair sign \(\epsilon_e\). Construct two random global configurations \(U\) and \(W\): in both, coordinate \(i\) receives the first corner indexed by \(\epsilon_e\); in \(U\), coordinate \(j\) receives the second corner with the \emph{same} sign, whereas in \(W\) it receives the corner with the \emph{opposite} sign. All unmatched coordinates take a fixed common value. Each singleton has the same law in \(U\) and \(W\); for any quadratic interaction across \emph{different} matched edges, its two coordinates are independently selected and therefore have the same joint law. Only an interaction whose two endpoints form one matched edge survives the difference. Consequently
+\[
+ \E f(U)-\E f(W)=\tfrac12\sum_{e\in\mathcal M}\Delta_e
+ \ \geq\ \tfrac12\sum_{e\in\mathcal M}w_e.
+\]
+As both expectations belong to \([-B,B]\), the matching inequality \eqref{eq:match} follows.
+
+For the cover, sort the edges in nonincreasing order of \(w_e\), and greedily choose a matching whenever an edge is disjoint from every previously selected edge. If an edge \(e\) is not selected, one of its endpoints meets a previously chosen edge of weight at least \(w_e\). Assign to each endpoint of every selected edge the selected edge's weight, and assign zero to unmatched vertices. Then \(w_{ij}\leq\max(c_i,c_j)\) for every edge, while \(\sum_i c_i=2\sum_{e\in\mathcal M}w_e\leq8B\). This proves \eqref{eq:cover}. The source-specific finite implementation is \nolinkurl{ActualSourceMatchingCover.lean}, built on the matching-rectangle and weighted greedy-cover declarations.
+\end{proof}
+
+Assign each edge \(\{i,j\}\) to an endpoint whose \(c\)-value is maximal, choosing a fixed tie rule. Write \(J_i\) for the set of \emph{other endpoints} of edges assigned to owner \(i\). The graph is simple, so the neighbors in \(J_i\) are pairwise distinct. This property is essential: each owned term depends on a different original input coordinate and becomes independent under \(\mu\). The ownership mechanism gives an exact partition of pair energies, not an approximate cover.
+
+For each owner \(i\) form the Hilbert space \(H_i=L^2(A,\mu_i)\). For \(j\in J_i\), set
+\[
+ Y_{ij}(X_j)=\left(a\mapsto h_{ij}(a,X_j)\right)\in H_i,
+ \qquad Z_i=\sum_{j\in J_i}Y_{ij}(X_j).
+\]
+The kernels are separately centered, so \(\E Y_{ij}=0\); distinct neighbors make the vectors independent. By \eqref{eq:cover}, \(\norm{Y_{ij}}_{H_i}\leq c_i\) almost surely. Define
+\begin{equation}\label{eq:ownvar}
+ s_i=\E\norm{Z_i}_{H_i}^{2},\quad z_i=\E\norm{Z_i}_{H_i},\quad e_i=a_i^2+s_i.
+\end{equation}
+Orthogonality of independent centered neighbors and the exact graph partition imply
+\begin{equation}\label{eq:owner-energy}
+ \sum_i e_i=V,\qquad 0\leq e_i\leq\Inf_i^\mu(f)\leq M.
+\end{equation}
+This is precisely where the \emph{owner} representation proves useful: the full pair energy is counted exactly once, while each local object is bounded by its own coordinate influence.
+
+\section{The owner moment inequality}\label{sec:moment}
+The key analytic step converts the owner energy \(s_i\) into a first-norm quantity without assuming equal probabilities or a bias floor.
+
+\begin{lemma}[Independent Hilbert fourth moment]\label{lem:fourth}
+Let \(Y_1,\ldots,Y_m\) be independent centered random vectors in a real Hilbert space and suppose \(\norm{Y_j}\leq c\) almost surely. If \(Z=\sum_jY_j\) and \(s=\E\norm Z^2\), then
+\begin{equation}\label{eq:fourth}
+ \E\norm Z^4\leq3s^2+c^2s.
+\end{equation}
+If \(z=\E\norm Z\), then also
+\begin{equation}\label{eq:cubic}
+ \boxed{s^3\leq z^2(c^2s+3s^2).}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set \(v_j=\E\norm{Y_j}^2\), \(q_j=\E\norm{Y_j}^4\), so \(s=\sum_jv_j\). Expanding \(\norm{\sum_jY_j}^4\), using independence and \(\E Y_j=0\) to cancel all terms with an unpaired centered increment, yields
+\[
+ \E\norm Z^4=\sum_jq_j+2\sum_{j<k}v_jv_k
+       +4\sum_{j<k}\E\langle Y_j,Y_k\rangle^2.
+\]
+Since \(q_j\leq c^2v_j\) and \(\E\langle Y_j,Y_k\rangle^2\leq v_jv_k\), we obtain
+\[
+ \E\norm Z^4\leq c^2s+6\sum_{j<k}v_jv_k
+ \leq c^2s+3s^2.
+\]
+For the second assertion, H\"older interpolation applied to the nonnegative scalar \(\norm Z\) gives \(\norm{\norm Z}_{L^2}\leq\norm{\norm Z}_{L^1}^{1/3}\norm{\norm Z}_{L^4}^{2/3}\), equivalently \((\E\norm Z^2)^3\leq(\E\norm Z)^2\E\norm Z^4\). Combine with the preceding fourth moment bound. The finite original-source implementation is \nolinkurl{ActualSourceQ2625Cubic.actual_source_owned_cubic}.
+\end{proof}
+
+The first norm must be compared to the observed coordinate section of the original function. Let \(H_i(X_{-i})=\bigl(a\mapsto f(X_{-i},a)-\E_{Y_i}f(X_{-i},Y_i)\bigr)\in H_i\). Then \(\E\norm{H_i(X_{-i})}=u_i\), and the original-source conditional projection onto the owned neighbor coordinates satisfies
+\[
+ \E[H_i(X_{-i})\mid X_{J_i}]=h_i+Z_i.
+\]
+Conditional Jensen and the triangle inequality yield the two inequalities
+\begin{equation}\label{eq:jensen}
+ \boxed{a_i\leq u_i,\qquad z_i\leq u_i+a_i.}
+\end{equation}
+This statement has an important directionality: the \emph{owned} Hilbert moment is projected \emph{from} the real source section; no moment distribution is substituted by an artificial law. The relevant declaration is \nolinkurl{ActualSourceOwnedProjectedMomentJensen.actual_owned_moment_and_projected_jensen}.
+
+\section{The golden dual and the exact local inequality}\label{sec:scalar}
+The final analytic reduction is deterministic. Let
+\[
+ \tau=\frac{\sqrt5-1}{2},\qquad
+ \gamma=\sqrt{\frac{5\sqrt5-11}{6}}\approx0.1733685321.
+\]
+The formal identity \(3\gamma^2=\tau^5\) and the nonnegative factorization
+\begin{equation}\label{eq:goldfact}
+ 3\gamma^2X^2(X+Y)-Y^2(X-Y)
+   =(Y-\tau X)^2(Y+\tau^3X)\geq0\qquad(X,Y\geq0)
+\end{equation}
+provide a sharp interpolation device. The proof lives in \nolinkurl{Q2625Golden.lean}; the deduction from the cubic moment premise is \nolinkurl{Q2625GoldenTrade.cubic_to_sharp_affine}.
+
+\begin{lemma}[Cubic-to-affine trade]\label{lem:trade}
+If \(s,z,c\geq0\), \(t=\sqrt s\), and \(s^3\leq z^2(c^2s+3s^2)\), then
+\begin{equation}\label{eq:trade}
+ s\leq\sqrt3\,t z+\gamma t c.
+\end{equation}
+\end{lemma}
+\begin{proof}[Proof idea and exact certificate]
+If \(s=0\) the assertion is immediate. Otherwise cancel a positive factor in the cubic hypothesis to obtain \(t^4\leq z^2(c^2+3t^2)\). Put \(X=\sqrt{c^2+3t^2}\) and \(Y=\sqrt3\,t\); then \(X\geq Y\geq0\), \(X^2-Y^2=c^2\), and \(z\geq t^2/X\). The golden factorization \eqref{eq:goldfact} gives
+\[
+ Y^2(X-Y)\leq3\gamma^2X^2(X+Y).
+\]
+If \(X=Y\), then \(c=0\) and the desired estimate follows from \(z\geq t/\sqrt3\). If \(X>Y\), multiply the last inequality by \((X-Y)/(3X^2)\). Since \(Y^2/3=t^2\), this yields
+\[
+ \left[\frac{t(X-Y)}{X}\right]^2\leq
+ \gamma^2(X-Y)(X+Y)=\gamma^2c^2.
+\]
+Both sides of \(t(X-Y)/X\leq\gamma c\) are nonnegative, so the squared inequality proves it. Therefore
+\[
+ t\leq\frac{\sqrt3\,t^2}{X}+\gamma c\leq\sqrt3\,z+\gamma c.
+\]
+Multiplying by \(t\) gives \eqref{eq:trade}. This argument is exact and handles the vanishing cases without approximation; its Lean counterpart is the declaration cited above.
+\end{proof}
+
+\begin{lemma}[Joint-energy site estimate]\label{lem:site}
+Suppose \(a,u,z,s,c\geq0\), \(T\geq0\), \(a\leq u\), \(z\leq u+a\), \(a^2+s\leq T^2\), and the cubic hypothesis of Lemma~\ref{lem:trade} holds. Then
+\begin{equation}\label{eq:site}
+ a^2+s\leq T\left[\sqrt3\,u+(\sqrt{13}-\sqrt3)a+\gamma c\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put \(t=\sqrt s\). Lemma~\ref{lem:trade} and \(z\leq u+a\) give
+\[
+ a^2+s\leq a^2+\sqrt3\,t(u+a)+\gamma t c.
+\]
+Since \(a^2+t^2\leq T^2\), we have \(t\leq T\) and, by Cauchy--Schwarz in \(\R^2\),
+\begin{equation}\label{eq:thirteen}
+ a+2\sqrt3\,t\leq\sqrt{13}\,\sqrt{a^2+t^2}\leq\sqrt{13}\,T.
+\end{equation}
+The difference between the desired right side and the last upper bound factors \emph{exactly} as
+\begin{align*}
+ &T\left[\sqrt3\,u+(\sqrt{13}-\sqrt3)a+\gamma c\right]
+       -\left[a^2+\sqrt3\,t(u+a)+\gamma tc\right]\\
+ &=\sqrt3(T-t)(u-a)+\gamma(T-t)c
+       +a(\sqrt{13}T-a-2\sqrt3t)\geq0.
+\end{align*}
+All terms are nonnegative under the hypotheses and \eqref{eq:thirteen}. This is the exact proof encoded by \nolinkurl{Q2589ScalarSite.joint_energy_cubic_site_589}.
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use the original-source ANOVA decomposition \eqref{eq:decomp} and the source-derived amplitude cover of Lemma~\ref{lem:cover} to construct the owned independent Hilbert sums \(Z_i\). The exact energy decomposition \eqref{eq:owner-energy} gives \(V=\sum_i e_i\) and \(e_i\leq M\). With \(T=\sqrt M\), each owner satisfies the cubic moment estimate of Lemma~\ref{lem:fourth}, the Jensen estimates \eqref{eq:jensen}, and the nonnegativity assumptions of Lemma~\ref{lem:site}. Hence
+\[
+ e_i=a_i^2+s_i\leq \sqrt M\bigl[\sqrt3\,u_i+(\sqrt{13}-\sqrt3)a_i+\gamma c_i\bigr].
+\]
+Summing and using the \emph{unconditional original-source} budgets \eqref{eq:u-budget}, \eqref{eq:a-budget}, and \eqref{eq:cover} gives
+\begin{align*}
+ V=\sum_i e_i
+ &\leq\sqrt M\left[\sqrt3\sum_i u_i
+     +(\sqrt{13}-\sqrt3)\sum_i a_i+\gamma\sum_i c_i\right]\\
+ &\leq B\sqrt M\left[5\sqrt3+2(1+\sqrt2)(\sqrt{13}-\sqrt3)+8\gamma\right]
+   =K_2B\sqrt M.
+\end{align*}
+Because \(V,B,M\geq0\), squaring proves \eqref{eq:main}. The \(M=0\) and \(B=0\) cases are included: the same inequalities force \(V=0\). Nothing in the argument requires a lower bound on \(\mu_i(a)\). This is the same composition as the formal source-only terminal, not an assumption of a generic local moment or section budget.
+\end{proof}
+
+\subsection{What makes the proof source-preserving?}
+The auxiliary fair switching device in Section~\ref{sec:budgets} is used only to derive a deterministic range inequality. The quantities entering the final theorem---\(V\), \(\Inf_i\), \(u_i\), \(a_i\), \(s_i\), \(z_i\)---are all computed from the actual law \(\mu\). This distinction prevents a hidden change of measure from invalidating the claimed bias-independent constant. A parallel failure mode is to assume the owner-neighbor indices are independent merely because they can be enumerated: the graph proof instead establishes that neighbors are distinct and are genuine original coordinates.
+
+\section{Interpretation and finite examples}\label{sec:examples}
+For \(B>0\), rearranging the theorem yields
+\begin{equation}\label{eq:maxinfl}
+ \boxed{\max_i\Inf_i^\mu(f)\geq
+    \frac{\Var_\mu(f)^2}{\mathsf C_2 B^2}.}
+\end{equation}
+This is a structural statement about bounded quadratic interaction systems: nontrivial global variance cannot coexist with arbitrarily small \emph{everywhere} influence once the variance and bound \(B\) are fixed. It is not an inference guarantee from finite data, nor does it assert that the most influential coordinate can be identified without sampling.
+
+\begin{example}[Unbiased pair interaction]
+Let \(X_1,X_2\) be independent uniform signs and \(f(X_1,X_2)=X_1X_2\). Then \(B=1\), \(V=1\), and \(\Inf_1=\Inf_2=1\) in convention \eqref{eq:influence}. The theorem holds with ample slack. The purpose is to fix normalization, not to test sharpness.
+\end{example}
+
+\begin{example}[Arbitrarily rare atoms]
+Let \(X_i\in\{0,1\}\) be independent Bernoulli variables of possibly different parameters \(p_i\), with some parameters arbitrarily close to zero, and take a bounded quadratic expression such as \(f(x)=\sum_{i<j}b_{ij}(x_i-p_i)(x_j-p_j)\). Whenever its global range is bounded by \(B\), the theorem uses the \emph{same} constant \(\mathsf C_2\), whatever the \(p_i\). In particular, no factor \(1/\min_i p_i\) or \(1/\min_i(1-p_i)\) appears. If a parameter is exactly zero, the same weighted identities apply.
+\end{example}
+
+\begin{remark}[Different finite alphabets]
+The pinned Lean terminal is stated using one common finite alphabet type \(A\), with coordinate-dependent probabilities \(\mu_i\). A conventional reduction extends the assertion to a finite family of different nonempty alphabets \(A_i\): embed each \(A_i\) in a common finite alphabet, place the corresponding source mass on the embedded symbols, and extend the degree-two expression using coordinatewise retractions. The variance and conditional-variance influences are unchanged and the global bound \(B\) is preserved. This heterogeneous-alphabet reduction is an elementary mathematical corollary, \emph{not a separately named Lean terminal} in the audit presented here.
+\end{remark}
+
+\section{The sharper frontier: what is and is not proved}\label{sec:frontier}
+It is important not to conflate a proved general theorem with stronger numerical results that hold only under extra hypotheses. As of the date of this manuscript, the repository records the following status matrix.
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.25cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Coefficient} & \textbf{Scope / proof status} & \textbf{Exact additional condition or limitation}\\
+\midrule
+\(364.5526833\) & \good\ / general Q2 & No external section, owner-moment or bias hypothesis; merged source theorem.\\
+\(100.9462739\) & \good\ / pure Q2 & Requires all canonical singleton components to vanish; source-level pure-sector terminal, PR \#546.\\
+\(95.2288523\) & \openclaim\ / pure Q2 & Explicitly assumes the original-source \(29B/6\) section budget; rational switching gives an analytic route, but source-level Lean composition was not certified in the cited run.\\
+\(99.4323858\) & \openclaim\ / general Q2 & Requires a universal shifted Hilbert \(c/5\) premise \emph{and} the source \(29B/6\) section bound; only the scalar implication and finite-owner aggregation are kernel-checked.\\
+\(99.2629850\) & \openclaim\ / general Q2 & Requires the shifted \(c/5\) premise and a sharper \(2(1+\sqrt2)B\) section budget. The old fourth-moment polynomial approach does not certify the first premise.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The present paper's advertised coefficient is the first row, not a conditional improvement masquerading as a final theorem. The \(100.9462739\) pure-sector result is independently meaningful but does not imply that \(99.263\) is valid for arbitrary singleton components.
+
+\subsection{A sharp one-increment probabilistic fact}
+For one centered Hilbert-valued increment \(Y\) with \(\norm Y\leq c\), a deterministic shift \(h\), \(u=\E\norm{h+Y}\), and \(e=\E\norm{h+Y}^2\), Jensen implies \(\norm h\leq u\), while \(\norm{h+Y}\leq\norm h+c\leq u+c\). Thus \(e\leq u(u+c)\). Completing the square shows
+\begin{equation}\label{eq:onejump}
+ \sqrt e\leq\sqrt3\,u+\frac{\sqrt3-\sqrt2}{2}c,
+\end{equation}
+where \((\sqrt3-\sqrt2)/2\approx0.1589186<1/5\) is optimal for this one-increment form. The exact scalar implication has its own passed Lean declarations (PR \#545 and PR \#547). \emph{It does not tensorize automatically to arbitrary independent sums}; such a tensorization is the remaining obstacle to the unrestricted sub-100 approach.
+
+\section{Relationship to the literature}\label{sec:prior}
+The most relevant comparison is not whether prior authors used the phrase ``quadratic variance--influence.'' It is whether an earlier published theorem, possibly combined with established reductions, already yields \eqref{eq:main} with an absolute constant independent of all source laws. We distinguish direct theorem scope from an as-yet-unchecked implication.
+
+\paragraph{Uniform cube low-degree analysis.} Dinur, Friedgut, Kindler and O'Donnell developed strong Fourier-tail and junta results for bounded functions on the uniform discrete cube \cite{DFKO}. Filmus, Hatami, Keller and Lifshitz gave dimension-free total \(L^1\) influence bounds for bounded degree-\(d\) functions on that cube \cite{FHKL}. Combined with degree-two Rademacher moment comparisons, the latter can give a variance-squared influence estimate on the \emph{uniform cube}. We therefore do \emph{not} claim first discovery of a quadratic variance exponent in that special case. The nonuniform source problem is not settled by such an argument because the relevant reverse \(L^1/L^2\) constants can diverge for rare Bernoulli atoms.
+
+\paragraph{General-degree Aaronson--Ambainis proof.} Turturean proved that a bounded function of degree at most \(d\) on the uniform Boolean cube has a coordinate with influence at least \(c\Var(f)^{5/2}/d^6\) \cite{Turturean}. This is a striking theorem for arbitrary degree, but the published theorem statement uses uniform Boolean inputs, and its variance dependence differs from the degree-two theorem here. Our result neither supersedes that theorem in arbitrary degree nor changes its quantum-simulation consequences without further work.
+
+\paragraph{Distributional variants.} Girish, Mittal, Nehoran and Raz established equivalences for fixed-bias Boolean product measures and uniform slices \cite{GMNR}. Fixed-bias equivalence is not by itself a universal constant that remains bounded as the bias approaches zero; it also does not directly handle unrelated categorical marginals. The present theorem addresses this specific degree-two uniformity question.
+
+\paragraph{Broader product-space influence theory.} Keller \cite{Keller} and Grimmett, Janson and Norris \cite{GJN} establish influential-coordinate inequalities for general product spaces, often for Boolean-valued events and with differing notions of influence. Hatami's work on decision trees and influences in product spaces \cite{Hatami} supplies additional structural results. Mossel, O'Donnell and Oleszkiewicz prove an invariance principle for low-influence polynomials under suitable hypotheses \cite{MOO}. These works are substantive antecedents, but their principal statements do not directly assert the bounded \emph{real-valued degree-two, variance-squared, all-laws} inequality \eqref{eq:main} under the present resampling-variance definition.
+
+\paragraph{Operator inequalities and decoupling.} Classical Littlewood--Bohnenblust--Hille, Grothendieck, and decoupling estimates are the serious remaining route by which an earlier theorem might imply our conclusion even without mentioning influences. In particular, quadratic chaos can be represented by bilinear forms, and dimension-free norm comparisons for bilinear forms are well established \cite{deLaPena,Littlewood}. A fully specified reduction preserving \(\norm f_\infty\), the canonical source degree, and the exact source influence normalization would count as valid prior art. The research audit has not produced such a reduction, but it has not proved it impossible either.
+
+\paragraph{Novelty conclusion.} Relative to the sources reviewed, we have not identified a published theorem or verified earlier implication with all of the quantifiers in Theorem~\ref{thm:main}. This supports a \emph{first-known candidate} characterization for the fully distribution-uniform quantitative statement, \emph{not} a universal negative claim about unpublished work or unrecognized consequences of classical analysis. The separate dated adversarial audit appears in \cite{NightfallAudit}.
+
+\section{Formalization, evidence, and reproducibility}\label{sec:formal}
+The theorem was not obtained by fitting a numerical inequality on random examples. The claimed endpoint is an exact finite mathematical statement compiled in the pinned Lean environment, and its dependencies are formal declarations referring to the actual function \(f\) and original coordinate laws \(p\). The formal representation uses one finite alphabet type and a finite index type with probability tables \(p(i,a)\geq0\), \(\sum_a p(i,a)=1\); zero entries are explicitly permitted. It defines variance and influence by literal finite weighted sums.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.65cm}X@{}}
+\toprule
+\textbf{Proof obligation} & \textbf{Source file / representative declaration}\\
+\midrule
+ANOVA orthogonality and Parseval & \nolinkurl{ActualSourceVarianceEnergy.lean}; \nolinkurl{actual_source_variance_es_energy}\\
+Heat-bath influence = canonical energy & \nolinkurl{ActualSourceInfluenceEnergy.lean}; \nolinkurl{original_source_influence_eq_interaction_energy}\\
+Joint switching, section budget \(5B\) & \nolinkurl{QuadraticSwitchDifferenceTen.lean}; \nolinkurl{ActualSourceIntegratedFive.lean}\\
+First-order amplitude \(2(1+\sqrt2)B\) & \nolinkurl{ActualSourceQ2SharpAdditiveFinal.lean}\\
+Matching amplitude \(4B\), cover \(8B\) & \nolinkurl{ActualSourceMatchingCover.lean}\\
+True-source owned Hilbert moments & \nolinkurl{ActualSourceOwnedGraph.lean}; \nolinkurl{ActualSourceOwnedProjectedMomentJensen.lean}\\
+Original-law cubic moment \(s^3\) & \nolinkurl{ActualSourceQ2625Cubic.lean}\\
+Golden scalar and joint-energy site & \nolinkurl{Q2625Golden.lean}; \nolinkurl{Q2589ScalarSite.lean}\\
+Final source theorem with no extra budget hypothesis & \nolinkurl{ActualSourceQ2364Terminal.lean}; \nolinkurl{actual_source_q2_364_unconditional}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Immutable verification anchors.} Repository: \url{https://github.com/d3lefts/d3lefts}. Merged PR: \url{https://github.com/d3lefts/d3lefts/pull/525}. Exact head: \nolinkurl{a558a4dd7a2f2c7db521658c6d59d204758eb934}. Successful run: \url{https://github.com/d3lefts/d3lefts/actions/runs/43644790107}. Compiler pin: Lean \nolinkurl{4.36.0-rc2}; receipt checker validates the source bytes, compiler version, named declarations, and allowed foundational axioms \nolinkurl{Classical.choice}, \nolinkurl{Quot.sound}, and \texttt{propext}. These ordinary Lean foundations do not constitute an extra mathematical axiom for the variance--influence theorem.
+
+\begin{remark}[What a successful CI run establishes]
+A successful pinned named-declaration check establishes that the specified formal statement follows from the imported mathematics and permitted Lean foundations at the pinned source. It does not automatically prove that a paper's prose accurately restates the formal hypotheses, that an external implication is novel, or that every conditional theorem on another branch has been discharged. This manuscript states those distinctions explicitly.
+\end{remark}
+
+\section{Limitations and next mathematical questions}
+Four limitations are material. First, the theorem is degree two; unrestricted higher-order interaction terms need a new operator or induction mechanism, not merely a revised coefficient. Second, the current kernel theorem uses a finite common alphabet. Different finite alphabets have an elementary mathematical reduction (Section~\ref{sec:examples}), but infinite alphabets and infinite products require new measurability and limiting arguments. Third, input coordinates are independent; the theorem does not assert a version for arbitrary dependence, mixing, or latent confounding. Fourth, the constant \(\mathsf C_2\) is not optimized; improving it is a separate problem from proving existence.
+
+The most decisive next questions are: (1) determine the true optimal absolute constant or a sharp lower-bound family; (2) prove or refute the shifted Hilbert \(c/5\) inequality for arbitrary independent centered increments; (3) formalize the finer Bernoulli-switch source section bound and compose it into the original-source theorem; (4) seek a structural extension to controlled dependence; and (5) ask a specialist in Grothendieck and decoupling theory to test whether an earlier result already implies Theorem~\ref{thm:main}.
+
+For systems engineering, the interpretation is narrower than an assurance guarantee: in a bounded quadratic model driven by independent inputs, nontrivial output variance entails a nontrivial coordinate influence. It does not by itself identify the coordinate, certify a sensor, or authorize an autonomous system. Those applications need sampling bounds, model identification, verification, and explicit mission-conditioned risk assumptions.
+
+\section{Conclusion}
+The main theorem establishes that arbitrary bias and alphabet size do not defeat quadratic variance--influence control on finite independent product spaces. Its proof combines a bounded-function switching budget with source-respecting quadratic ownership and a Hilbert fourth-moment dual, then assembles them through an exact local energy inequality. The result is quantitatively explicit and machine-checked at the source level, with no lower mass assumption. More aggressive coefficients and broader domains remain open; neither is necessary for the validity of the theorem established here. The precise distribution-uniform strength, rather than the existence of earlier uniform-cube or qualitative influence results, is the appropriate object of subsequent novelty review.
+
+\appendix
+\section{Proof ingredients in a compact standalone sequence}
+A reader wishing to audit the argument without inspecting implementation details can verify the following implications in order. These are mathematical proof checkpoints, not axioms added to the terminal theorem.
+\begin{enumerate}[leftmargin=*,itemsep=4pt]
+\item \textbf{Canonical source decomposition.} Check \(f=m+\sum h_i+\sum h_{ij}\), component centering, orthogonality, \eqref{eq:esenergy}, and equality between the heat-bath influence \eqref{eq:influence} and a sum of squared canonical components.
+\item \textbf{Joint switching.} For degree two, verify \(D=4\mathcal A-3f(x)-f(y)\). Take a difference at a common base point, obtaining the \(10B\) range sum. Weighted range--variance yields \(\sum u_i\leq5B\).
+\item \textbf{First-sector interpolation.} Apply the source noise polynomial \(m+tL+t^2Q\), compare two points and optimize the two available bounds at \(t=\sqrt2-1\). Deduce \(\sum a_i\leq2(1+\sqrt2)B\).
+\item \textbf{Matching to ownership.} Prove \(\sum_{e\in\mathcal M}w_e\leq4B\) for every matching, convert to a cover \(\sum c_i\leq8B\), and assign each edge to a dominating endpoint. The retained neighbor map must be injective at each owner.
+\item \textbf{Actual-source Hilbert representation.} For each owner, represent its pair interactions as centered independent \(H_i\)-valued terms \(Y_{ij}\), preserving \(\norm{Y_{ij}}\leq c_i\), \(s_i\leq\Inf_i\), and \(V=\sum_i(a_i^2+s_i)\).
+\item \textbf{Moments and Jensen.} Check \(s_i^3\leq z_i^2(c_i^2s_i+3s_i^2)\), \(a_i\leq u_i\), and \(z_i\leq u_i+a_i\).
+\item \textbf{Golden scalar.} Use \eqref{eq:goldfact} to deduce \eqref{eq:trade}; prove \eqref{eq:site} with the explicit nonnegative decomposition in Lemma~\ref{lem:site}.
+\item \textbf{Global aggregation.} Insert the three budgets and square the nonnegative inequality \(V\leq K_2B\sqrt M\).
+\end{enumerate}
+In a source-level proof it is not sufficient to prove these eight abstract statements separately and then invoke them without checking that all of their energies, conditional distributions, pair kernels, and moments originate from the same \((f,\mu)\). That is the main purpose of the actual-source formal modules.
+
+\section{Further exact switching refinements (conditional frontier)}
+For independent Bernoulli masks of probability \(t\in(0,1)\), define \(P_y(t)=\E_\sigma f(x\langle\sigma,y\rangle)\). Degree two means \(P_y(t)=f(x)+tD_y+t^2Q_y\) and \(f(y)=f(x)+D_y+Q_y\), whence
+\[
+ D_y-D_z=\frac{P_y(t)-P_z(t)-t^2[f(y)-f(z)]}{t(1-t)}.
+\]
+At the exact rational parameter \(t=2/5\),
+\begin{equation}\label{eq:rat}
+ 6(D_y-D_z)=25[P_y(2/5)-P_z(2/5)]-4[f(y)-f(z)].
+\end{equation}
+Using \(\abs{P_y(t)}\leq B\) and \(\abs{f(y)}\leq B\) gives the algebraic bound \(D_y-D_z\leq29B/3\). The same maximizer/minimizer and Popoviciu procedure as in Section~\ref{sec:budgets} gives an \emph{analytic} proposed source budget \(\sum_i u_i\leq29B/6\). The scalar identity and conditional owner aggregation have passed named Lean stages in PR \#547, but the full source-to-mask gluing declaration was not part of the cited unconditional Q2 certificate. We therefore do \emph{not} replace \(5B\) by \(29B/6\) in Theorem~\ref{thm:main}.
+
+Combining the rational budget with the \emph{unproved} unrestricted Hilbert inequality \(\sqrt{e_i}\leq\sqrt3\,u_i+c_i/5\) would formally give
+\[
+ \Var(f)^2\leq\left(\frac{29\sqrt3}{6}+\frac85\right)^2B^2M
+ =99.4323858\ldots B^2M<100B^2M.
+\]
+The first failed quartic-envelope attempt at the \(c/5\) step has an exact rational obstruction recorded in PR \#539. A counterexample to that \emph{proof envelope} is not a counterexample to the probabilistic inequality. The stronger exact \(99.262985\) figure would additionally require the sharp original-source section coefficient \(2(1+\sqrt2)\). These are interesting targets, but all remain outside the unconditional conclusion of this manuscript.
+
+\section{Independent-review protocol and provenance table}
+The strongest potential priority objection is an existing operator or decoupling inequality that, after encoding each canonical pair table, entails \(\Var^2\lesssim B^2\max\Inf\) with a constant independent of all law parameters. A decisive review should record: (a) the exact prior theorem and its date, (b) the finite-alphabet and nonuniform-law substitutions, (c) any uniformity loss near zero atoms, (d) the coordinate influence normalization, (e) how additive singleton terms are handled, and (f) whether the reduction preserves the global range bound \(B\).
+
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{2.75cm}X@{}}
+\toprule
+\textbf{Evidence item} & \textbf{Identifier / interpretation}\\
+\midrule
+Main theorem PR & \url{https://github.com/d3lefts/d3lefts/pull/525} (merged)\\
+Pinned source commit & \nolinkurl{a558a4dd7a2f2c7db521658c6d59d204758eb934}\\
+Lean CI & \url{https://github.com/d3lefts/d3lefts/actions/runs/43644790107} (success)\\
+Terminal Lean file & \nolinkurl{research/nightfall/formalization/observability/ActualSourceQ2364Terminal.lean}\\
+Pure-sector certificate & \url{https://github.com/d3lefts/d3lefts/pull/546} (source-only restricted result)\\
+Conditional Q2 targets & \url{https://github.com/d3lefts/d3lefts/pull/539}; \url{https://github.com/d3lefts/d3lefts/pull/540}\\
+Rational-switch scalars & \url{https://github.com/d3lefts/d3lefts/pull/547} (conditional aggregation)\\
+Dated prior-art audit & \url{https://github.com/d3lefts/d3lefts/pull/550} (draft adversarial comparison)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+No assertion of human referee approval, journal acceptance, or verified world priority is made here. The proof and the novelty case are distinct artifacts. The former has a successful machine-checking receipt; the latter is a falsifiable historical proposition exposed for independent criticism.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{3pt}
+\bibitem{AA} S. Aaronson and A. Ambainis, \emph{The Need for Structure in Quantum Speedups}, Theory of Computing \textbf{10} (2014), 133--166. \url{https://arxiv.org/abs/0911.0996}.
+\bibitem{DFKO} I. Dinur, E. Friedgut, G. Kindler, and R. O'Donnell, \emph{On the Fourier tails of bounded functions over the discrete cube}, Israel J. Math. \textbf{160} (2007), 389--412. \url{https://doi.org/10.1007/s11856-007-0068-9}.
+\bibitem{FHKL} Y. Filmus, H. Hatami, N. Keller, and N. Lifshitz, \emph{On the sum of the \(L_1\) influences of bounded functions}, Israel J. Math. \textbf{214} (2016), 167--192. \url{https://arxiv.org/abs/1404.3396}.
+\bibitem{GJN} G. Grimmett, S. Janson, and J. Norris, \emph{Influence in product spaces}, Adv. Appl. Probab. \textbf{48} (2016). \url{https://doi.org/10.1017/apr.2016.46}.
+\bibitem{GMNR} U. Girish, K. Mittal, B. Nehoran, and R. Raz, \emph{Distributional Variants of the Aaronson--Ambainis Conjecture}, arXiv:2609.35327 (2026). \url{https://arxiv.org/abs/2609.35327}.
+\bibitem{Hatami} H. Hatami, \emph{Decision trees and influences of variables over product probability spaces}, Combin. Probab. Comput. \textbf{18} (2009), 357--369. \url{https://doi.org/10.1017/S0963548309009833}.
+\bibitem{Keller} N. Keller, \emph{On the influences of variables on Boolean functions in product spaces}, Combin. Probab. Comput. \textbf{20} (2011), 83--102. \url{https://doi.org/10.1017/S0963548310000234}.
+\bibitem{MOO} E. Mossel, R. O'Donnell, and K. Oleszkiewicz, \emph{Noise stability of functions with low influences: invariance and optimality}, Ann. of Math. \textbf{171} (2010), 295--341. \url{https://annals.math.princeton.edu/2010/171-1/p05}.
+\bibitem{Turturean} D. Turturean, \emph{A proof of the Aaronson--Ambainis conjecture}, arXiv:2611.09773 (2026). \url{https://arxiv.org/abs/2611.09773}.
+\bibitem{deLaPena} V. H. de la Pe\~na, S. Montgomery-Smith, and J. Szulga, \emph{Contraction and decoupling inequalities for multilinear forms and U-statistics}, Ann. Probab. (1994). 
+\bibitem{Littlewood} J. E. Littlewood, \emph{On bounded bilinear forms in an infinite number of variables}, Quart. J. Math. (1930). See later expositions of the \(4/3\)-inequality and Bohnenblust--Hille theory.
+\bibitem{NightfallQ2} D. J. Wright / NIGHTFALL, \emph{Q2 Lean-certified unconditional 364.552683 and 5B section bound}, merged GitHub PR \#525 (2026). \url{https://github.com/d3lefts/d3lefts/pull/525}.
+\bibitem{NightfallAudit} D. J. Wright / NIGHTFALL, \emph{Q2 priority audit: adversarial published-theorem comparisons and novelty threshold}, draft GitHub PR \#550 (2026). \url{https://github.com/d3lefts/d3lefts/pull/550}.
+\end{thebibliography}
+\end{document}

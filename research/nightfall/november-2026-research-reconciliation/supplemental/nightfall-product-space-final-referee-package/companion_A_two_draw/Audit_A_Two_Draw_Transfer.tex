@@ -1,0 +1,68 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,enumitem,xcolor,hyperref}
+\definecolor{ink}{HTML}{183C50}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Audit A: Weighted two-draw transfer},pdfauthor={Devin J. Wright and NIGHTFALL Constellation}}
+\newtheorem{theorem}{Lemma}
+\newtheorem*{imported}{Imported theorem (Turturean, Theorem 4.3)}
+\newtheorem*{claim}{Conditional-cube identity}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\begin{document}
+\begin{center}
+{\small\sffamily\color{ink} NIGHTFALL CONSTELLATION -- AUDIT COMPONENT A}\\[11pt]
+{\LARGE\bfseries Weighted two-draw transfer}\\[5pt]
+{\large A standalone proof reconstruction and exact finite checker}\\[10pt]
+Devin J. Wright\\
+10 November 2026
+\end{center}
+\noindent\textbf{Status.} This dossier is designed for independent review. It reproduces a proof argument and supplies an independently executable finite-instance check. Neither constitutes a Lean proof or human-specialist referee certification. The imported Boolean theorem belongs to Turturean (2026).
+\section*{A1. Claim, domain and normalization}
+Let $\mathcal X=\prod_{i=1}^n\mathcal X_i$ be a finite product, with strictly positive coordinate masses $\mu_i$. Let $g:\mathcal X\to\{0,1\}$ and let $\lambda^x\in[0,\infty)^n$ be a row at every $x$, meaning
+\[
+\sum_{i:x_i\ne y_i}\lambda_i^x\ge1\qquad\text{whenever }g(x)\ne g(y).
+\]
+Let $X,Y$ be independent with law $\mu=\bigotimes_i\mu_i$, and $X^{(i)}=(X_{-i},Y_i)$. For weights $w_i>0$ define
+$s(x,y;w)=\sum_{i:x_i\ne y_i}w_i\lambda_i^x\lambda_i^y$.
+\begin{theorem}[Weighted two-draw product transfer]\label{lem:A}
+For $g(X)=1$ and $g(Y)=0$, $s(X,Y;w)>0$, and
+\begin{equation}\label{eq:two}
+\E\left[\frac{\mathbf1_{\{g(X)=1,g(Y)=0\}}}{s(X,Y;w)}\right]
+\le\sum_{i=1}^n \frac{\Prb(g(X)=1,g(X^{(i)})=0)}{w_i}.
+\end{equation}
+The fraction is interpreted as zero when the indicator vanishes.
+\end{theorem}
+\section*{A2. Imported dependency, stated precisely}
+\begin{imported}
+On a Boolean cube $\{-1,1\}^k$, let $h$ be Boolean and $\eta^u$ a certificate row at every vertex. For $Z=\{u:h(u)=1,h(-u)=0\}$ and $b_j=\#\{u:h(u)=1,h(u^j)=0\}$, for every positive $w$:
+\[
+\sum_{u\in Z}\left(\sum_{j=1}^k w_j\eta_j^u\eta_j^{-u}\right)^{-1}
+\le\sum_{j=1}^k\frac{b_j}{w_j}.
+\]
+The denominators are positive on $Z$. This imported statement, not the product transfer, is covered by the cited Boolean-cube formalization.
+\end{imported}
+Source: David Turturean, \emph{A proof of the Aaronson--Ambainis conjecture}, arXiv:2611.09773v1 (6 November 2026), Theorem 4.3.
+\section*{A3. Proof reconstruction}
+Fix the unordered multiset $P_i=\{X_i,Y_i\}$, repetitions retained, independently for all coordinates. If $P_i=\{a,b\}$ with $a\ne b$, the two orders $(a,b)$ and $(b,a)$ have equal probability $\mu_i(a)\mu_i(b)$ and thus conditional probability $1/2$. On a repeated pair there is no orientation choice. The different coordinate orientations are independent conditional on $P=(P_1,\ldots,P_n)$ because the underlying ordered pair law is a coordinate product.
+
+Let $J_P$ be the unequal coordinates. The conditional law of $X$ is uniform on the $2^{|J_P|}$ vertices of the induced subcube, with $Y$ the antipode of $X$. Restrict each row $\lambda^x$ to $J_P$. If two vertices have different Boolean labels, all coordinates on which their corresponding original words differ lie in $J_P$; hence the restricted vector is a valid cube row. In particular, the imported theorem gives positivity of each antipodal denominator for opposite labels.
+
+\begin{claim}
+For any fixed unordered-pair data $P$, the conditional left side of \eqref{eq:two} equals $2^{-|J_P|}$ times the imported antipodal sum, while the conditional directed crossing probability of $(X,(X_{-i},Y_i))$ equals $2^{-|J_P|}b_i$ for $i\in J_P$ (and zero otherwise).
+\end{claim}
+This follows by associating each orientation to a unique cube vertex. The antipodal pair $(X,Y)$ is counted once, directed from label 1 to label 0. Replacing coordinate $i$ in $X$ with the coordinate from $Y$ flips the $i$th subcube sign, so precisely the $b_i$ directed cube edges contribute. Apply the imported inequality, multiply by $2^{-|J_P|}$, then average over $P$. Since $Y_i$ is independent of $X$, the averaged directed crossing term is exactly $\Prb(g(X)=1,g(X^{(i)})=0)$; it is not twice that probability. This proves \eqref{eq:two}. If $J_P$ is empty, both conditional sides are zero.\hfill$\square$
+\section*{A4. Decisive audit points}
+\begin{enumerate}[leftmargin=*,itemsep=4pt]
+\item Check equal-probability orientations under an arbitrary biased law, including unequal symbols with extremely unequal masses.
+\item Confirm that every restricted row remains a valid certificate on the induced cube and that $w_i$ are fixed before conditioning.
+\item Check the factor $2^{-|J_P|}$ and the \emph{directed} (not total) boundary count.
+\item Test repeated symbol pairs, degenerate one-vertex cubes, and rows with zero coordinates.
+\item Seek counterexamples when independence is removed; the lemma makes no claim then.
+\end{enumerate}
+\section*{A5. Exact checker and expected result}
+Run from this folder: \texttt{python3 check\_exact.py}. No packages are required. It independently constructs rational product laws, point-specific certificate rows, and arbitrary positive rational coordinate weights, and evaluates both sides by exact double sums over product points. The frozen seeded run checks 552 cases involving 7,588 positively directed crossing pairs, with no violated inequality; two nonuniform dictator cases attain equality. Output: \texttt{result.json}. All arithmetic is \texttt{fractions.Fraction}, not floating point.
+
+\noindent\textbf{Scope limit:} These tests do not verify Turturean's imported theorem or establish the universal product inequality, nor do they cover infinite or nonatomic coordinates. The proof still requires line-by-line external review and a separate check of its imported dependency.
+\section*{A6. Mechanism and transfer potential}
+The reusable operation is \emph{conditioning on two independent samples' unordered coordinate pairs to obtain fair antipodal orientations}. An inequality that respects a fixed coordinate weight vector can then be averaged before optimizing weights. A theorem that selects its best coordinate afresh on every subcube does not automatically transfer. The proposed novelty attaches to the weighted, directed version of this transfer and is subject to dated literature review.
+\end{document}

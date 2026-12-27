@@ -1,0 +1,13 @@
+Nonzero-frequency tuple checks across 128 label sets: 69440
+Exact complex physical models: 16 noncommuting: 16 threshold cases: 64 group tests: 640 outside correction tuples: 1332
+Tensor q,L,M,K: 2 1 4 1
+Tensor q,L,M,K: 2 2 6 312
+Tensor q,L,M,K: 2 3 8 1992
+Tensor q,L,M,K: 2 4 10 4176
+Tensor q,L,M,K: 3 1 8 96
+Tensor q,L,M,K: 3 2 14 10752
+Tensor q,L,M,K: 4 1 16 2016
+Tensor q,L,M: 4 2 30
+First strict crossover at eps=delta=1/4: 60
+Ceiling upper enclosure: 996383103248123688 basis: 1152921504606846976
+PASS

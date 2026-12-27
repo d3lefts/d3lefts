@@ -1,0 +1,24 @@
+{
+  "independent_boolean_two_draw": {
+    "comparisons": 2040,
+    "equality_cases": 48,
+    "positive_crossing_pairs_checked": 36864
+  },
+  "independent_mixed_median": {
+    "both_sides_of_median": 33906,
+    "functions_nonconstant_checked": 59040,
+    "largest_cross_ratio": "2/19",
+    "maximizer": [
+      0,
+      -1,
+      1,
+      0,
+      -1,
+      1,
+      0,
+      -1,
+      1
+    ]
+  },
+  "python": "3.13.18"
+}

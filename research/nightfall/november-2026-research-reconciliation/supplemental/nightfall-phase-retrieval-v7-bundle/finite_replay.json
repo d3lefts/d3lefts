@@ -1,0 +1,22 @@
+{
+  "algebra": {
+    "finite_sign_fibers": 360,
+    "sign_classes": 1952
+  },
+  "decoder": {
+    "axis_cases": 37,
+    "off_axis_exact": 5639
+  },
+  "noise": {
+    "away_axis_compatible_pairs": 34,
+    "exact_scalar_guards": 6,
+    "near_axis_compatible_pairs": 78,
+    "radial_cases": 1000,
+    "zero_signal_row_cases": 175
+  },
+  "prefix": {
+    "exact_character_cases": 80
+  },
+  "scope": "exact finite diagnostics, not a theorem proof, independent human review, or Lean replay",
+  "status": "PASS"
+}

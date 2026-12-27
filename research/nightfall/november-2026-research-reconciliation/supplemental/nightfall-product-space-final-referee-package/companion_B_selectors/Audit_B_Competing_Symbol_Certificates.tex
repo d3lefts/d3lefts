@@ -1,0 +1,76 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,enumitem,xcolor,hyperref}
+\definecolor{ink}{HTML}{183C50}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Audit B: Competing-symbol certificate selectors},pdfauthor={Devin J. Wright and NIGHTFALL Constellation}}
+\newtheorem{theorem}{Lemma}
+\newtheorem*{imported}{Imported Boolean sensitivity bound (Filmus--Hatami--Keller--Lifshitz)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\begin{center}
+{\small\sffamily\color{ink} NIGHTFALL CONSTELLATION -- AUDIT COMPONENT B}\\[11pt]
+{\LARGE\bfseries Competing-symbol certificate selectors}\\[5pt]
+{\large A standalone proof reconstruction and exact finite checker}\\[10pt]
+Devin J. Wright\\
+10 November 2026
+\end{center}
+\noindent\textbf{Status.} A reproducible referee packet, not a human-reviewed or Lean-formalized theorem. The key degree-sensitivity inequality is imported from Filmus, Hatami, Keller, and Lifshitz (2016); the Chebyshev replication scheme adapts work of Turturean (2026) and Agarwal--Ben-David (2026).
+\section*{B1. Claim and exact primal--dual formulation}
+Let $\mathcal X=\prod_{i=1}^n\mathcal X_i$ be a finite product and $f:\mathcal X\to[-1,1]$ have ANOVA interaction degree at most $d\ge1$. For a fixed $x\in\mathcal X$, a certificate is $a_i\ge0$ such that $\sum_{i:x_i\ne y_i}a_i\ge|f(x)-f(y)|$ for every $y$. Its minimum cost is the value of the finite linear program
+\[
+\min_{a\ge0}\sum_i a_i\quad\text{s.t.}\quad\sum_{i:x_i\ne y_i}a_i\ge|f(x)-f(y)|\quad(y\ne x).
+\]
+The dual variables $\kappa_y\ge0$ satisfy $\sum_{y:i\in\Delta(x,y)}\kappa_y\le1$ for each $i$, and maximize $\sum_{y\ne x}\kappa_y|f(x)-f(y)|$. Primal feasibility and finite-dimensional strong duality are standard.
+\begin{theorem}[Uniform multialphabet certificate cost]\label{lem:B}
+Every such $f$ has, at every $x$, a fractional certificate of total cost at most $\pi^2d^2/2$, independently of the alphabet sizes and coordinate laws.
+\end{theorem}
+\section*{B2. Imported input}
+\begin{imported}
+If $G:\{-1,1\}^r\to[-1,1]$ has multilinear degree at most $D$, then for every vertex $u$,
+\[
+\sum_{b=1}^{r}|G(u)-G(u^b)|\le2D^2.
+\]
+\end{imported}
+Source: Filmus--Hatami--Keller--Lifshitz, \emph{On the sum of the $L_1$ influences of bounded functions}, Israel J. Math. 214 (2016), Theorem 3.3. The weaker related Chebyshev bound is also discussed by Turturean, arXiv:2611.09773v1, Section 6.
+\section*{B3. Proof reconstruction}
+Fix any dual-feasible $\kappa$. For an integer $N\ge1$, create $r_y=\lfloor N\kappa_y\rfloor$ labelled copies of every replacement word $y\ne x$. There are finitely many such copies; the dual feasibility ensures each physical coordinate is changed by at most $N$ copies. Use selectors $u_b\in\{0,1\}$ for the labelled copies. Write $t_{i,s}$ for the number of selected copies proposing replacement symbol $s\ne x_i$ at coordinate $i$ and $t_i=\sum_{s\ne x_i}t_{i,s}\in\{0,\ldots,N\}$.
+
+Set $m=\lceil\pi\sqrt N/2\rceil\ge2$, $c_m=1-\cos(\pi/m)$, and
+\[
+H_m(t)=\frac{1-T_m(1-c_mt)}{2},\qquad q_m(t)=H_m(t)/t,
+\]
+with the removable value at zero defined polynomially. Here $T_m$ is the Chebyshev polynomial of the first kind. Because
+$Nc_m\le N\pi^2/(2m^2)\le2$, the argument $1-c_mt$ stays in $[-1,1]$ for $0\le t\le N$; hence $0\le H_m(t)\le1$. Further, $H_m(0)=0$ and $H_m(1)=1$ since $T_m(\cos(\pi/m))=\cos\pi=-1$.
+
+For every selector vertex define a probability distribution on each original alphabet by
+\begin{equation}\label{eq:P}
+P_i(x_i)=1-H_m(t_i),\qquad
+P_i(s)=t_{i,s}q_m(t_i)\quad(s\ne x_i).
+\end{equation}
+At $t_i=0$ all replacement probabilities are zero. At $t_i>0$, all replacement probabilities are nonnegative and sum to $H_m(t_i)$, so \eqref{eq:P} is a simplex vector. \emph{Crucially}, it handles incompatible proposals $s\ne s'$ at the same coordinate, allocating their mass proportionally rather than attempting to apply them simultaneously.
+
+Let $Z_i$ be sampled independently from $P_i$ given the selectors and define $G(u)=\E[f(Z)]$. Since $G$ is an expectation of a function in $[-1,1]$, it remains in $[-1,1]$. Each $P_i(s)$ is a polynomial of degree at most $m$ in the Boolean selectors: $t_{i,s}$ has degree one and $q_m(t_i)$ has degree at most $m-1$. Any interaction-degree-$d$ term of $f$ involves at most $d$ original coordinates, therefore after substitution it has selector degree at most $dm$ (after multilinear reduction $u_b^2=u_b$). Thus $\deg G\le dm$.
+
+When no selector is active, $G(0)=f(x)$. When exactly selector $b$ is active, the active proposal has $t_i\in\{0,1\}$ and $H_m(1)=1$, so every proposed change is made exactly: $G(e_b)=f(y^b)$. The imported pointwise sensitivity theorem yields
+\[
+\sum_{y\ne x}\frac{\lfloor N\kappa_y\rfloor}{N}|f(x)-f(y)|
+=\frac1N\sum_b|G(0)-G(e_b)|
+\le\frac{2d^2m^2}{N}.
+\]
+Since $m/\sqrt N\to\pi/2$, the right side tends to $\pi^2d^2/2$ as $N\to\infty$. The left side is a \emph{finite} sum over replacement words, each coefficient tending to $\kappa_y$. There is no convergence claim about the varying-dimensional polynomials $G_N$. Every dual feasible objective is thus bounded; strong duality proves the lemma.\hfill$\square$
+\section*{B4. Decisive audit points}
+\begin{enumerate}[leftmargin=*,itemsep=4pt]
+\item Confirm $m$ and $Nc_m\le2$ uniformly for every positive integer $N$, including $N=1$.
+\item Test multi-symbol conflicts: $t_{i,s}q_m(t_i)$ must be a polynomial, nonnegative on selector vertices, and preserve $\sum_s P_i(s)=1$.
+\item Check the full word replacement at a one-hot selector, not just a single-coordinate change.
+\item Verify that degree $\deg G\le dm$ survives shared selectors appearing in different physical coordinates.
+\item Audit the finite-dimensional LP dual and the scalar-only limit as $N\to\infty$.
+\end{enumerate}
+\section*{B5. Exact checker and expected result}
+Run \texttt{python3 check\_exact.py} in this folder. It builds three 3-symbol coordinates, five labelled replacement words, and $N=m=3$ for which $c_m=1/2$ and every operation is rational. It evaluates all $32$ selector assignments, including $8$ with two incompatible proposals at the same physical coordinate; verifies the simplex identities and one-hot replacement; computes $G$ from a nonconstant degree-one bounded function; and performs exact Boolean M\"obius inversion to confirm all six coefficients of degree greater than $3$ vanish. The basepoint absolute increment is exactly $25/28$, below the imported $2m^2$ limit.
+
+\noindent\textbf{Scope limit:} The checker covers one exact example. It does not prove the $N\to\infty$ argument, the $\pi^2d^2/2$ bound for all finite products, or the source theorem from which the pointwise estimate is imported.
+\section*{B6. Mechanism and transfer potential}
+The reusable operation is a \emph{probability-simplex selector polynomial} that aggregates multiple, incompatible replacement symbols at one coordinate without sacrificing Boolean degree control or the basepoint values. This is the precise candidate extension beyond Boolean-alphabet Chebyshev replication. Priority is not certified by finite tests, the authorial proof, or a bounded literature search.
+\end{document}

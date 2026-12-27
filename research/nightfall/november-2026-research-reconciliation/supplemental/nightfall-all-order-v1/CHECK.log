@@ -1,0 +1,6 @@
+zero-subset/component checks: 40255
+near-mask pair checks: 1684
+arbitrary signed 6-linear terms / patterns: (46656, 6296)
+complex T=3 circuit path pairs / patterns / direct inputs: (4096, 530, 8)
+padding L / raw / active distinct / contracted: [(3, 27, 20, 8), (4, 81, 34, 48), (5, 243, 52, 192), (6, 729, 74, 656), (7, 2187, 100, 2088), (8, 6561, 130, 6432)]
+PASS — exact finite regressions; not a universal proof or independent review

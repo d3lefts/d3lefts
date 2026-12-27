@@ -1,0 +1,9 @@
+torus 4 M 6 K distinct slots 1440
+torus 5 M 6 K distinct slots 1056
+torus 6 M 6
+torus 7 M 6
+primitive forest checks 652
+signed amplitude threshold checks 16 soft trace 9/16
+equivalent effect checks 16 state span 10 distinct values 11 certificate ratio >= 19
+paid quotient representative checks 256
+PASS

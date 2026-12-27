@@ -1,0 +1,10 @@
+Natural poset counts 0..6: [1, 1, 2, 7, 40, 357, 4824]
+Exact model/row checks: 36624 ; ideal-term checks: 711613
+Signed adjacent-coupling example S_2 in [3000000000/1e9,3000000001/1e9]
+Signed adjacent-coupling example S_4 in [14800000000/1e9,14800000001/1e9]
+Signed adjacent-coupling example S_6 in [28727058823/1e9,28727058824/1e9]
+Signed adjacent-coupling example S_10 in [49146501837/1e9,49146501838/1e9]
+Signed adjacent-coupling example S_20 in [72548512706/1e9,72548512707/1e9]
+Signed adjacent-coupling example S_40 in [87434536256/1e9,87434536257/1e9]
+Signed adjacent-coupling example S_80 in [95744168902/1e9,95744168903/1e9]
+All exact checks passed. No asymptotic proof or independent review claimed by this script.

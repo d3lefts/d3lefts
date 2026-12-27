@@ -1,0 +1,11 @@
+src/GenuinePrefixPhase.lean:1:0: warning: 
+'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+'Nightfall.GenuinePrefixPhase.transcript_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.GenuinePrefixPhase.comparison_flip_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.GenuinePrefixPhase.comparison_flip_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.GenuinePrefixPhase.causal_collision_of_genuine_prefix_zeros' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.GenuinePrefixPhase.omitted_intensity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

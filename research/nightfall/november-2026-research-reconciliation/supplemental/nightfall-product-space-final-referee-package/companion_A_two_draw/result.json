@@ -1,0 +1,8 @@
+{
+  "checks": 552,
+  "crossing_pairs": 7588,
+  "dictator_equalities": 2,
+  "engine": "fractions.Fraction",
+  "failures": 0,
+  "seed": 20261110
+}

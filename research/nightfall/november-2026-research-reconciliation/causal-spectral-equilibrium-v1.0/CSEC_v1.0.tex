@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,tabularx,enumitem,fancyhdr,xcolor,hyperref}
+\usepackage[letterpaper,margin=0.88in]{geometry}
+\definecolor{ink}{HTML}{193B50}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,pdftitle={The Causal Spectral Equilibrium Conjecture},pdfauthor={Devin J. Wright}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Causal Spectral Equilibrium}\rhead{\small CSEC / v1.0}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}\theoremstyle{definition}\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\Var}{\operatorname{Var}}\newcommand{\Cov}{\operatorname{Cov}}\newcommand{\Sgen}{S_{\mathrm{gen}}}\newcommand{\D}{D}
+\begin{document}
+\begin{center}
+{\color{ink}\small NIGHTFALL RESEARCH NOTE\par}\vspace{9pt}
+{\LARGE\bfseries The Causal Spectral Equilibrium Conjecture\par}\vspace{6pt}
+{\large A shared variational principle for spectral geometry,\par gravitational equilibrium, and quantum fluctuations\par}\vspace{14pt}
+Devin J. Wright\\Independent researcher\\[8pt]
+27 November 2026 \quad $\cdot$ \quad Version 1.0
+\end{center}
+\begin{abstract}
+Causal Spectral Projection (CSP v7) organizes local curvature reconstruction, conditional Einstein dynamics, and model-dependent quantum fluctuations around a common family of relational corner-area spectra. We formulate a precise conjecture that the equilibrium and fluctuation laws arise from one source-defined generalized-entropy variational problem. A finite-dimensional obstruction shows why simply adding an area expectation to an occupation-constrained entropy changes the Gibbs optimizer. A compatibility theorem gives an exact relative-entropy representation on a common constrained space: fixing the geometric mean area, rather than its eigenvalue, preserves the fluctuation state while permitting geometric variations. An entropy-response identity specifies the correction that must vanish or be absorbed into a derived physical law when the energy or regulator changes. These are regulated mathematical results, not a derivation of the physical constraints. The cutoff shockwave benchmark supplies test ratios, not universal predictions. We identify the nearest prior art and a falsifiable source-algebra research program.
+\end{abstract}
+\textbf{Status.} Research conjecture with analytic finite-model results and author-side exact arithmetic controls. No independent review, Lean certification, publication submission, or worldwide priority clearance is claimed. This note extends rather than replaces CSP v7.0 \cite{csp}.
+
+\section{Problem and scope}
+For a calibrated four-dimensional causal diamond $D$ with relational clock, tip-anchored angular weight $f$ and state $\omega$, CSP studies
+\begin{equation}
+ K_f^A=\widehat A_f/(4G\hbar),\qquad \Gamma_f(t)=\omega(e^{itK_f^A}).
+\end{equation}
+The mean and variance are respectively $-i(\log\Gamma_f)'(0)$ and $-(\log\Gamma_f)''(0)$ when the relevant moments exist. The family spans weights, scales and timelike frames. CSP v7 proves the classical fourth-order directional area coefficient and an explicit 20-coefficient, three-frame curvature inverse; its quantum application requires calibrated correspondence. Jacobson's separate entanglement-equilibrium postulate yields Einstein dynamics under its matter hypotheses \cite{jacobson}. The cutoff shockwave model yields a particular angular covariance, given an auxiliary oscillator Gibbs state \cite{vz,csp}. No one of these statements proves the other two. The area generator is not in general the full modular Hamiltonian; JLMS has a bulk term and a holographic scope \cite{jlms}.
+
+Our objective is to derive the admissible state and geometry variations, the entropy, and the energy constraint from one relational boundary theory without imposing the target field equations in the construction. We address compatibility of the two variational problems first, rather than asserting a new physical law.
+
+\section{A regulated obstruction}
+Use a finite-dimensional Hilbert space, natural logarithms, von Neumann entropy $S(\rho)=-\tr\rho\log\rho$, and Hermitian dimensionless operators $K$ (area) and $N$ (occupation). Fix an interior attainable energy $e$ for which a faithful Gibbs density $\tau_\beta=e^{-\beta N}/Z_\beta$ exists with $\tr\tau_\beta N=e$. The temperature parameter is an auxiliary multiplier, not assumed to be the physical Lorentzian boost temperature.
+\begin{proposition}[Area tilt obstruction]\label{ob}
+On the set of states with $\tr\rho N=e$, the occupation Gibbs state maximizes $S(\rho)+\tr\rho K$ if and only if $K\in\operatorname{span}_{\mathbb R}\{I,N\}$. In particular a nonzero displacement quadrature with off-diagonal matrix elements between occupation eigenspaces fails this criterion.
+\end{proposition}
+\begin{proof}
+At a faithful state, the entropy derivative in a traceless Hermitian direction $X$ is $-\tr X\log\rho$. Every $X$ satisfying $\tr X=\tr NX=0$ is a two-sided feasible tangent at $\tau_\beta$. The entropy derivative there is zero. Thus stationarity of the generalized functional is equivalent to $\tr KX=0$ on that tangent space. Its Hilbert--Schmidt orthogonal complement is the indicated span, even when $N$ is scalar. Conversely on the energy slice such a $K$ has constant expectation, and $S(\tau_\beta)-S(\rho)=D(\rho\Vert\tau_\beta)\ge0$, with equality only at $\tau_\beta$. If a faithful tilted optimum exists it has density proportional to $e^{K-\lambda N}$ by the same first-order calculation. The multiplier $\lambda$ need not equal $\beta$.
+\end{proof}
+A direct generalization replaces $N$ by a finite family of linear constraints: the area must belong to the real span of their operators and $I$, or its differential must be canceled by an additional entropy contribution. This is a necessary tangent-space test on any proposed finite regulator, not a no-go for all gravitational entropy principles.
+
+\section{One functional on a constrained space}
+Let $x$ denote a classical geometry/preparation parameter, including a common clock and relational reference. At fixed $x$, suppose a regulator admits a matter--corner tensor factorization $\mathcal H_m\otimes\mathcal H_c$ and a faithful prescribed matter marginal $\mu_x$. Let $N_x$ be a corner occupation operator and $\tau_x=e^{-\beta_xN_x}/Z_x$ its faithful Gibbs state with $\tr\tau_xN_x=e(x)$. Let $K_x$ be the total dimensionless area operator, which may act on both factors. Set $a(x)=A_{\rm geom}(x)/(4G\hbar)$. Assume $\tr[(\mu_x\otimes\tau_x)K_x]=a(x)$; this is a mean correspondence assumption, not a consequence of entropy maximization.
+Define the admissible fiber
+\begin{equation}\label{fiber}
+ \mathcal F_x=\{\rho\ge0:\tr\rho=1,\ \rho_m=\mu_x,\ \tr\rho(I\otimes N_x)=e(x),\ \tr\rho K_x=a(x)\}.
+\end{equation}
+The common variation space is the union of $(x,\rho)$ with $\rho\in\mathcal F_x$, restricted to fixed geometric volume and any source-defined charges. In this regulated model the trial entropy is $\mathcal S(x,\rho)=\tr\rho K_x+S(\rho)$. We do not assume this equals the physical generalized entropy of a gravitational algebra; the corner entropy must not count the same degrees of freedom twice.
+\begin{theorem}[Constrained compatibility]\label{comp}
+For every $\rho\in\mathcal F_x$,
+\begin{equation}\label{identity}
+ \mathcal S(x,\rho)=a(x)+S(\mu_x)+S(\tau_x)-D(\rho\Vert\mu_x\otimes\tau_x).
+\end{equation}
+Consequently $\rho_x^*=\mu_x\otimes\tau_x$ is the unique maximizer on the fiber, and the optimized entropy is $\mathcal S_*(x)=a(x)+S(\mu_x)+S(\tau_x)$.
+\end{theorem}
+\begin{proof}
+Expand $\log(\mu_x\otimes\tau_x)=\log\mu_x\otimes I+I\otimes(-\beta_xN_x-\log Z_x)$. The marginal and energy constraints yield $D=-S(\rho)+S(\mu_x)+\beta_x e(x)+\log Z_x$. The last two terms equal $S(\tau_x)$. Insert the area constraint; nonnegativity and its equality condition prove the conclusion. The product density is feasible by the correspondence premise. Nonfaithful prescribed matter marginals can be handled by restricting to their support.
+\end{proof}
+The constraints fix a first moment, not a sharp area sector. For example take a two-level corner, $N=\operatorname{diag}(0,1)$, $\tau=\operatorname{diag}(2/3,1/3)$, $K=aI+q\sigma_x$, $a>|q|>0$. At $e=1/3$, $\tr\tau K=a$ and $\Var_\tau K=q^2>0$. Positivity holds exactly in this toy model. An exact CCR oscillator cannot be finite dimensional; the example is an algebraic compatibility witness, not a gravitational representation.
+
+\begin{corollary}[Stability of the compatible optimizer]\label{stab}
+If a state with the prescribed marginal and energy has $|\tr\rho K_x-a(x)|\le\epsilon_A$ and trial entropy at least $\mathcal S_*(x)-\epsilon_S$, then
+\[
+ \|\rho-\rho_x^*\|_1\le\sqrt{2(\epsilon_A+\epsilon_S)}.
+\]
+\end{corollary}
+Indeed the identity before imposing the exact mean gives $D\le\epsilon_A+\epsilon_S$, and quantum Pinsker in natural logarithms gives the bound. For bounded observables this bounds expectation errors by the operator norm times the trace distance. Unbounded area fluctuation estimates need additional moment/tail bounds. This supplies a quantitative target for approximate charge matching, not a physical certification.
+
+\section{Geometry variations and the missing cancellation}
+Assume smooth variation of the regulated operators and states in a fixed-dimensional identification. Differentiating the Gibbs entropy gives the exact identity
+\begin{equation}\label{response}
+ dS(\tau_x)=\beta_x\big(de(x)-\tr(\tau_x\,dN_x)\big).
+\end{equation}
+To see this, $S=\beta e+\log Z$ and $d\log Z=-e\,d\beta-\beta\tr(\tau\,dN)$; the derivative of the trace exponential follows by cyclicity, even when $N$ and $dN$ do not commute. Hence
+\begin{equation}\label{effective}
+ d\mathcal S_*\big|_V=d[a+S(\mu)]\big|_V+\beta(de-\langle dN\rangle_\tau)\big|_V.
+\end{equation}
+If the regulator and $N$ are fixed (or unitarily transported), and the allowed geometric variations preserve $e$, the last term is zero. More generally the source theory must derive this cancellation, prove it is negligible at the leading geometric order, or retain it as a physical correction. An abrupt change of cutoff dimension is not covered by this differential argument.
+
+For the local fixed-volume variation about a maximally symmetric reference, CSP v7 and Jacobson's construction agree at leading order: with fixed ball-volume radius $\ell$, $\delta A|_V=-4\pi\ell^4\delta G(u,u)/15+o(\ell^4)$, and for the conformal matter first law the leading contribution is $\delta S_m=8\pi^2\ell^4\delta\langle T(u,u)\rangle/(15\hbar)+o(\ell^4)$. Thus stationarity, \emph{if} the additional entropy response in (\ref{effective}) vanishes to the required order (with a controlled regulator), recovers the same first-order residual as Jacobson. All observer contractions and the conservation/Bianchi argument, under his hypotheses and reference selection, give the semiclassical Einstein equation with the cosmological integration constant. In vacuum this implies the nine null VSC conditions of CSP v7. This is a conditional reduction; it is not a derivation of equilibrium or a new proof of the full nonlinear Einstein equation.
+
+\clearpage
+\section{The conjecture}
+\begin{conjecture}[Causal Spectral Equilibrium (CSEC)]\label{csec}
+There exists a relational quantum boundary theory of finite causal diamonds in four spacetime dimensions, with a consistent family of regulated observable algebras and states, a geometrically defined volume constraint, physical charges and a renormalized generalized entropy functional, such that a physically distinguished local vacuum is a stationary point under the joint admissible variations and is entropy maximizing along the quantum-state fibers. In a controlled semiclassical correspondence limit:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A common family of calibrated phase-resolved corner-area observables admits the CSP curvature inverse, with sufficient mean-area accuracy and relational orientation calibration.
+\item The geometric first variation at fixed volume and the source-defined charges reduces at leading order to the entanglement-equilibrium variation, with any additional correction proved subleading or canceled, yielding the Einstein equation as the leading semiclassical law. It does not use the target equation as a defining constraint of the off-shell algebra.
+\item The quantum-state extremum determines a positive semidefinite, rotation-covariant angular covariance of the same area observables; the state, energy, and coefficients are derived from the physical algebra and preparation, not fitted to the desired spectrum.
+\item The two reductions arise from the same admissible variation space, entropy accounting, and charge-matching structure. They are compatible under diamond gluing and gauge reduction and admit a controlled regulator/semiclassical limit.
+\end{enumerate}
+\end{conjecture}
+The finite compatibility theorem is one sufficient mechanism, not part of the conjecture's asserted physical factorization. A source theory with correlations, a nontrivial algebraic center, or a semifinite trace may instead implement the corresponding relative-entropy conditions without a literal tensor product. A theory that only assumes two separate equilibrium laws does not establish CSEC. Nor does the mere existence of a functional manufactured to have a prescribed optimum: its entropy and charges must follow from independently specified boundary physics. Causal order is assumed in this version; a pregeometric origin is a separate research problem.
+
+\section{A stronger, separately testable shockwave specialization}
+For angular cutoff $L\ge2$ retain $d=(L+1)^2$ modes, with $N=\sum_{\ell m}a_{\ell m}^\dagger a_{\ell m}$ and $[a_{\ell m},a^\dagger_{\ell' m'}]=\delta_{\ell\ell'}\delta_{mm'}$ on the finite-mode bosonic Fock space. Here the angular cutoff is finite but the occupation space is not. At positive finite mean occupation $e$, the unique normal entropy maximum is $\tau_\beta$ with $e=d/(e^\beta-1)$, $\beta>0$, and common variance factor $\nu=\coth(\beta/2)$. This follows from relative entropy and the partition function; at $e=0$ the vacuum is unique. Infinite angular degeneracy precludes this finite-temperature density and unboundedly increases the entropy at fixed positive occupation, as shown in CSP v7.
+
+If the source also reduces to the pure radial shockwave response, with Lorentzian symmetrized displacement variance proportional to $\nu/[\ell(\ell+1)+1]$, then angular area covariance coefficients $c_\ell$ in the dimensionless $K^A$ normalization have ratios $c_\ell/c_0=1/[\ell(\ell+1)+1]$ for retained modes, provided $c_0>0$. This is a \emph{stronger model specialization}, not required by the general CSEC existence claim. The shape follows from the assumed kernel and common occupation, not from rotational symmetry alone. The positive nonlinear area completion and tip-anchored angular pullback remain necessary physical checks.
+
+For $g_a(n)=3(n\cdot a)^2=1+2P_2(n\cdot a)$, with normalized spherical average, write $V=\Var K^A_{g_a}$, $C_\perp=\Cov(K^A_{g_a},K^A_{g_b})$ for perpendicular $a,b$, and $c_0=\Var K^A_1$. Rotational covariance and linearity give $V=c_0+4c_2/5$, $C_\perp=c_0-2c_2/5$, and
+\begin{equation}
+ V+2C_\perp=3c_0,\qquad (V/c_0,C_\perp/c_0)=(39/35,33/35)\quad\text{(benchmark).}
+\end{equation}
+The unnormalized sum rule survives a sharp total-area sector; normalized ratios do not. The benchmark can fail without falsifying the broader CSEC conjecture, for example if the source selects a different physical covariance. A derived ratio different from $39/35$ must be reported rather than tuned away. No distinctive empirical prediction relative to standard perturbative gravity has yet been established.
+
+\section{Priority boundary (27 November 2026)}
+The standard Gibbs variational principle is classical \cite{jaynes}; the relative-entropy identity, tangent-space criterion, and entropy differential are applications of established mathematical tools. We claim no novelty for those identities in isolation. The proposed contribution is their explicit use to expose and repair a compatibility problem in the CSP spectral architecture and to define a source-algebra test.
+
+\textbf{Equilibrium and ensembles.} Jacobson \cite{jacobson} derives the conditional semiclassical equation from fixed-volume entanglement equilibrium. Jacobson and Visser \cite{jv,jve} study causal-diamond thermodynamics, free conformal energy and gravitational ensembles; their physical temperature conventions are not the positive auxiliary oscillator multiplier used here. Banks, Draper and Farkas \cite{banks} connect Euclidean diamond actions with maximal gravitational entropy. These are close precedents for the variational premise, not results we claim to originate.
+
+\textbf{Algebraic entropy and fluctuations.} Chandrasekaran, Penington and Witten \cite{cpw}, and Jensen, Sorce and Speranza \cite{jss}, relate generalized entropy to gravitational algebras. The latter treats subregions of Einstein gravity in a semiclassical limit. Dong, Harlow and Marolf \cite{dhm} study fixed-area states, distinct from a mean-area constraint. Colin-Ellerin, Lin and Penington \cite{clp} construct gauge-invariant generalized entropy for gravitons in AdS; their modular and gauge analysis is a serious constraint on any proposed entropy accounting. Lashkari and Van Raamsdonk \cite{lvr} relate a second-order relative-entropy metric to gravitational canonical energy in holography, not to arbitrary equal-time area covariance. A noncommuting static response generally uses the Kubo--Mori covariance, which need not equal the symmetrized variance.
+
+\textbf{Diamond fluctuation models.} Verlinde and Zurek \cite{vz} and Li et al. \cite{llcz} precede the angular kernel and observational correlations. Ciambelli, He and Zurek \cite{chz} derive an area-variance bound using a Raychaudhuri-constrained gravitational phase space. Fransen, He and Zurek \cite{fhz} obtain modular moments and geometric fluctuations from a spherically symmetric on-shell diamond partition function. Kowalski-Glikman and Varrin \cite{kv} derive thermal area fluctuations with linear and quadratic contributions in a stretched-horizon model. These works are substantial antecedents to any claim about area-fluctuation thermodynamics. Chandrasekaran's November 2026 preprint \cite{ch} is a particularly relevant source-algebra candidate, but starts by solving vacuum GR constraints; it cannot alone establish a noncircular off-shell derivation. Its physical algebra, entropy and state choices need separate verification.
+
+Search scope: arXiv, journal and institutional records; queries on generalized entropy, causal-diamond ensembles, gravitational corner algebras, angular fluctuations and modular state selection. We checked the original CSP v7 text, original-source abstracts and selected full-text HTML (including the null-cone preprint and spherical-diamond thermodynamics); some comparisons remain abstract-level. No same-scope proof of the four-part CSEC target was identified in this search. No exhaustive priority claim is made.
+
+\section{Research contract and decisive tests}
+\begin{tabularx}{\linewidth}{@{}p{0.26\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Gate & Required evidence \\\midrule
+Source and variations & Specify a finite matched two-corner algebra, dressing, physical charges and admissible variations before choosing a state. Establish off-shell scope. \\
+Entropy accounting & Prove the entropy functional from the algebra or controlled effective theory; rule out double counting of area/edge entropy. \\
+Compatibility & Compute the area derivative on fixed-charge tangents; establish mean matching with nonzero variance or a physical cancellation of the area tilt. \\
+Geometric response & Compute the change of the occupation constraint and operator under fixed-volume variations; derive cancellation or correction in (\ref{effective}). \\
+Fluctuation state & Derive the physical state and covariance including angular label and transverse metric terms. Compare $c_2/c_0$, absolute normalization and fixed-area sectors. \\
+Continuum and prediction & Control cutoff and correspondence errors, charge matching and positivity. Compare a source-derived observable to a specified rival theory under the same preparation. \\\bottomrule
+\end{tabularx}
+
+\textbf{Cheapest decisive experiment.} Construct two matched corners at a finite angular cutoff retaining $\ell=0,2$, with tip reference degrees and independently specified charge operators. Test whether the physical fixed-charge tangent space annihilates the area differential while the area remains nonscalar on feasible states. If not, evaluate the compensating bulk entropy derivative; do not insert a constraint solely to recover the Gibbs state. A fixed-area superselection sector is a negative control, a mean-matched state with nonzero variance a positive algebraic control. Next compute the entropy response (\ref{response}) and covariance with the same physical operators. A failure of the proposed state-selection rule is a result, not grounds to adjust the benchmark after the fact.
+
+\textbf{Audit and stop rule.} First stage is finite algebra only: exact charge commutators, linear tangent projection, positive density and covariance, and direct relative-entropy evaluation. A non-author reviewer should independently rebuild the constraints, attack factorization and the entropy count, and seek a mean-matched counterexample. Stop escalation to physical claims when constraints, gauge invariance, normalization or controlled limits fail. The accompanying rational controls check the toy construction, angular ratios and tangent witness; they are not an independent proof audit. Future Lean work should formalize the finite-dimensional compatibility and obstruction lemmas separately from the physical conjecture.
+
+\textbf{Conclusion.} CSEC is now a precise research target with falsifiable source-specific realizations, with an explicit compatibility mechanism and a precise condition on the missing physical constraints. Its regulated mathematics does not establish a unified physical theory. The decisive task is to derive those constraints and state selection from one relational boundary algebra, and then obtain a distinguishing prediction.
+
+\textbf{Acknowledgments and AI disclosure.} The author directed the NIGHTFALL research program. This note builds on CSP v7, developed with substantial assistance from ChatGPT, Claude, Gemini and Dot. The present formalization and priority comparison were developed with ChatGPT assistance; non-author review of this note remains pending. Responsibility rests with the author.
+
+\clearpage
+\begin{thebibliography}{99}\small
+\bibitem{csp} D. J. Wright, \emph{Causal Spectral Projection: Spectral Geometry, Equilibrium Dynamics, and Quantum Geometric Fluctuations}, v7.0, 26 Nov. 2026, research manuscript.
+\bibitem{jacobson} T. Jacobson, Entanglement Equilibrium and the Einstein Equation, PRL 116, 201101 (2016), \href{https://arxiv.org/abs/1505.04753}{arXiv:1505.04753}.
+\bibitem{jv} T. Jacobson and M. R. Visser, Gravitational Thermodynamics of Causal Diamonds in (A)dS, SciPost Phys. 7, 079 (2019), \href{https://arxiv.org/abs/1812.01596}{arXiv:1812.01596}.
+\bibitem{jve} T. Jacobson and M. R. Visser, Entropy of causal diamond ensembles, SciPost Phys. 15, 023 (2023), \href{https://arxiv.org/abs/2212.10608}{arXiv:2212.10608}.
+\bibitem{banks} T. Banks, P. Draper and S. Farkas, Path Integrals for Causal Diamonds and the Covariant Entropy Principle, PRD 103, 106022 (2021), \href{https://arxiv.org/abs/2008.03449}{arXiv:2008.03449}.
+\bibitem{jaynes} E. T. Jaynes, Information Theory and Statistical Mechanics II, Phys. Rev. 108, 171 (1957), \href{https://doi.org/10.1103/PhysRev.108.171}{DOI}.
+\bibitem{jlms} D. L. Jafferis, A. Lewkowycz, J. Maldacena and S. J. Suh, Relative entropy equals bulk relative entropy, JHEP 06, 004 (2016), \href{https://arxiv.org/abs/1512.06431}{arXiv:1512.06431}.
+\bibitem{cpw} V. Chandrasekaran, G. Penington and E. Witten, Large N algebras and generalized entropy, JHEP 04, 009 (2023), \href{https://arxiv.org/abs/2209.10454}{arXiv:2209.10454}.
+\bibitem{jss} K. Jensen, J. Sorce and A. Speranza, Generalized entropy for general subregions in quantum gravity, JHEP 12, 020 (2023), \href{https://arxiv.org/abs/2306.01837}{arXiv:2306.01837}.
+\bibitem{dhm} X. Dong, D. Harlow and D. Marolf, Flat entanglement spectra in fixed-area states of quantum gravity, JHEP 10, 240 (2019), \href{https://arxiv.org/abs/1811.05382}{arXiv:1811.05382}.
+\bibitem{clp} S. Colin-Ellerin, G. Lin and G. Penington, Generalized entropy of gravitational fluctuations, JHEP 09, 091 (2025), \href{https://arxiv.org/abs/2501.08308}{arXiv:2501.08308}.
+\bibitem{lvr} N. Lashkari and M. Van Raamsdonk, Canonical Energy is Quantum Fisher Information, JHEP 04, 153 (2016), \href{https://arxiv.org/abs/1508.00897}{arXiv:1508.00897}.
+\bibitem{vz} E. Verlinde and K. M. Zurek, Modular fluctuations from shockwave geometries, PRD 106, 106011 (2022), \href{https://arxiv.org/abs/2208.01059}{arXiv:2208.01059}.
+\bibitem{llcz} D. Li, V. S. H. Lee, Y. Chen and K. M. Zurek, Interferometer response to geontropic fluctuations, PRD 107, 024002 (2023), \href{https://arxiv.org/abs/2209.07543}{arXiv:2209.07543}.
+\bibitem{chz} L. Ciambelli, T. He and K. M. Zurek, Quantum area fluctuations from gravitational phase space, JHEP 08, 199 (2025), \href{https://arxiv.org/abs/2504.12282}{arXiv:2504.12282}.
+\bibitem{fhz} K. Fransen, T. He and K. M. Zurek, Thermodynamics of a spherically symmetric causal diamond in Minkowski spacetime, JHEP 12, 125 (2025), \href{https://arxiv.org/abs/2507.22977}{arXiv:2507.22977}.
+\bibitem{kv} J. Kowalski-Glikman and L. Varrin, Quantum geometry from area fluctuations, JHEP 08, 007 (2026), \href{https://arxiv.org/abs/2606.06372}{arXiv:2606.06372}.
+\bibitem{ch} V. Chandrasekaran, An algebraic quantization of gravity from the null cone, \href{https://arxiv.org/abs/2611.34924v1}{arXiv:2611.34924v1} (2026), especially Secs. 3, 4, 5 and 6.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "checks": 2365,
+  "models": 36,
+  "max_m": 3,
+  "sharp_ratio_example_TV": "1/2",
+  "first": [
+    {
+      "m": 1,
+      "z": -1,
+      "t": "1/4",
+      "eps": "1/100",
+      "tv": "255/51232",
+      "R": "101/99",
+      "subsets": 4
+    },
+    {
+      "m": 1,
+      "z": 1,
+      "t": "1/4",
+      "eps": "1/100",
+      "tv": "255/51232",
+      "R": "101/99",
+      "subsets": 4
+    }
+  ],
+  "last": [
+    {
+      "m": 3,
+      "z": -1,
+      "t": "2/3",
+      "eps": "1/4",
+      "tv": "555479/2306016",
+      "R": "3125/243",
+      "subsets": 64
+    },
+    {
+      "m": 3,
+      "z": 1,
+      "t": "2/3",
+      "eps": "1/4",
+      "tv": "555479/2306016",
+      "R": "3125/243",
+      "subsets": 64
+    }
+  ],
+  "scope": "finite exact rational falsification; theorem proof separate"
+}

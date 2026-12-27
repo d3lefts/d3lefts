@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\pat}{\operatorname{pat}}
+\newcommand{\G}{\Gamma_k}
+\title{Exact forcing thresholds for consecutive\\four- and five-shuffles in permutations\\[4pt]\large Multiscale certificates via comparison posets}
+\author{Devin J. Wright\\\small Independent researcher}
+\date{Version 2.1 --- 29 November 2026\\\small Revised preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+A permutation is a $k$-shuffle if its positions partition into $k$ subsequences of a common order type of length at least two. Let $N_k$ be the least length forcing a consecutive factor that is a $k$-shuffle. We prove, by exact finite computation, that $N_4=20$ and $N_5=31$. Our upper bounds extend the short-pattern factor graph of Bevan, Elvey Price and Felsner: its edge-labelled walks determine partial orders, and perfect hypermatchings in forced-pattern hypergraphs certify longer shuffle factors for every realization of a walk. At length 20, all 302 four-shuffle candidate walks are certified using triples. At length 31, 107,472 of 107,480 five-shuffle walks are certified using triples; the other eight require a higher pattern order in this unbranched certificate system, and are certified by quadruples. Those eight walks form two symmetry orbits. Explicit avoiding permutations of lengths 19 and 30 give sharp lower bounds. We prove a gluing lemma, soundness and finite completeness of comparison refinement, and supply executable exact-arithmetic replay code and exceptional certificates. The general unavoidability conjecture is not resolved.
+\end{abstract}
+\noindent\textbf{Keywords:} permutation patterns; consecutive factors; shuffle avoidance; exact cover; partial orders.\\
+\textbf{MSC 2020:} 05A05, 05C70, 68R05.
+\section{Problem and main results}
+Mathilde Bouvel posed the unavoidability question for shuffles at the 2024 Oberwolfach mini-workshop on permutation patterns \cite[p.~287]{owr}. Bevan, Elvey Price and Felsner considered its stronger, pair-pattern version, introduced a factor graph, established acyclicity for $k\leq 5$, and reported the longest five-pair-shuffle avoider to have length 43 \cite{bepf}. The original problem allows arbitrary common patterns of length at least two; the stronger question allows only $12$ and $21$. The two are not equivalent at a fixed length.
+
+For a word $x$ of distinct entries, $\pat(x)$ is the permutation obtained by ranking those entries. A factor is a consecutive interval of positions, whereas the copies within a shuffle may be interleaved.
+\begin{definition}
+A permutation $\pi$ of length $kt$, $t\geq 2$, is a $k$-shuffle if its positions partition into $k$ sets $T_1,\dots,T_k$ of size $t$ such that $\pat(\pi|_{T_i})$ is independent of $i$. Restrictions are read in increasing position order. Write $N_k$ for the least positive integer $N$ for which every permutation in $S_N$ has a consecutive $k$-shuffle factor, and $M_k$ for the analogous least length when only $t=2$ is allowed. Set either quantity to infinity if no such length exists.
+\end{definition}
+The forcing property is monotone in length, because a longer permutation contains a factor of the forcing length. We use minimum forcing length throughout: the greatest avoiding lengths, when finite, are $N_k-1$ and $M_k-1$. Bouvel's report \cite[p.~287]{owr} lists $n_0(2)=6$, $n_0(3)=12$ and $n_0(4)\leq26$, and notes that the examples use factors of length $2k$. Our convention gives $N_2=M_2=6$, $N_3=M_3=12$ (see \S\ref{smallk}), and $M_4=26$. Literally, the least constant in the report's condition $n>n_0(k)$ is $N_k-1$, not $N_k$; the reported small-case numbers agree with minimum forcing lengths rather than least strict cutoffs. Thus $N_4=20$ improves the reported upper bound for four-shuffles even under the literal strict-inequality reading (which gives $N_4\leq27$). The reported pair-only upper bound for five-shuffles is $M_5=44$.
+\begin{theorem}[Exact thresholds]\label{main}
+$N_4=20$ and $N_5=31$. In fact, every permutation of length 20 has a four-shuffle factor of length 8 or 12, and every permutation of length 31 has a five-shuffle factor of length 10, 15 or 20. Moreover $M_4=26$ and $M_5=44$.
+\end{theorem}
+The new exact cases concern the unrestricted problem; the pair-only thresholds are baselines, not competing exact unrestricted results. The proof below is a reduction to exhaustive finite checks with an executable implementation. Our source also reproduces the pair-only thresholds, including the reported value $M_5=44$. The preliminary manuscripts of 11 November 2026 are consolidated here; the present version regenerates the computational results rather than relying solely on their prior receipts.
+\section{From local windows to comparison posets}
+\subsection{The short-pattern graph}
+Fix $k\geq 2$ and $w=2k$. In a permutation $p\in S_w$, let $G^+(p)$ have an edge $ij$ for $i<j$ and $p_i<p_j$, and let $G^-(p)$ have an edge for $i<j$ and $p_i>p_j$. These are complementary graphs.
+\begin{lemma}[Pair matching, \cite{bepf}]\label{pair}
+$p$ is a $k$-shuffle with common pattern $12$ (respectively $21$) exactly when $G^+(p)$ (respectively $G^-(p)$) has a perfect matching.
+\end{lemma}
+\begin{proof}Each edge is one allowed copy of the specified pair pattern. Disjoint edges covering all $2k$ positions are precisely a partition into $k$ such copies.\end{proof}
+The labelled multigraph $\G$ has vertex set $S_{w-1}$. For every $p\in S_w$ failing both matching tests, retain one edge from $\pat(p_1,\ldots,p_{w-1})$ to $\pat(p_2,\ldots,p_w)$ with label $p$. The full label is essential: distinct edges with equal endpoints are not identified. A permutation of length $N\geq w$ avoiding all pair-pattern $k$-shuffles induces a walk of $L=N-w+1$ edges. Conversely, every such walk has a realization, as the following lemma makes explicit.
+\subsection{A gluing lemma}
+Let $W=(p^{(1)},\ldots,p^{(L)})$ be an edge-labelled walk with $L\geq1$ in any overlap graph of standardized length-$w$ patterns, where $w\geq2$. On $[N]$ with $N=w-1+L$, place a directed comparison $i\to j$ when some labelled window specifies $\pi_i<\pi_j$. Denote this relation by $D_W$ and its strict transitive closure by $P_W$.
+\begin{lemma}[Window gluing]\label{glue}
+Every edge-labelled walk in such an overlap graph is realizable by a permutation. In particular $D_W$ is acyclic, and the realizing permutations are exactly the rank assignments associated to linear extensions of $P_W$.
+\end{lemma}
+\begin{proof}
+Realize the first window by its total order on positions. Inductively suppose that the first $a$ windows have been realized in a total order on their positions. The next window shares the last $w-1$ positions of the preceding window, and the walk condition means their relative order agrees. Write the shared positions as $q_1,\ldots,q_{w-1}$ in their current increasing value order. The new label prescribes a rank $r\in\{1,\ldots,w\}$ for the new position among these positions and itself. Insert it in any gap of the old total order after $q_{r-1}$ and before $q_r$, omitting the lower constraint for $r=1$ and the upper constraint for $r=w$. Such a gap exists because the shared positions are ordered as prescribed; intervening nonshared positions do not obstruct insertion. All old comparisons survive and the new window has the prescribed order. Assigning ranks after the last insertion realizes the whole walk. Consequently no cycle can exist in $D_W$. Any realizing permutation respects all its comparisons and their transitive consequences; conversely any linear extension gives exactly the specified total order on every window.\end{proof}
+The gluing argument makes explicit a property underlying the factor-graph equivalence in \cite{bepf}; we do not claim independent historical priority for this observation. Importantly, it does not mean that distant comparisons are fixed: multiple insertion choices may lead to different global permutations. Rather, the walk records a nonempty class of permutations represented exactly by one comparison poset.
+\begin{corollary}\label{mono}
+If $\G$ is acyclic and its longest directed path has $d$ edges, then $M_k=w+d$.
+\end{corollary}
+\begin{proof}A walk of $d$ edges realizes a pair-avoiding permutation of length $w-1+d$, by Lemma~\ref{glue} (if $d=0$, use any permutation of length $w-1$). A permutation of length $w+d$ that avoided all pairs would induce a walk of $d+1$ edges, which is impossible.\end{proof}
+\section{Multiscale pattern certificates}
+\begin{definition}
+For a strict partial order $P$ of values on positions and an interval $I\subseteq[N]$ of length $kt$, let $H(P,I,\tau)$ be the $t$-uniform hypergraph on $I$ consisting of $t$-sets on which every pair is comparable in $P$ and whose resulting relative order is $\tau\in S_t$. A perfect hypermatching consists of $k$ disjoint hyperedges covering $I$. We also use the direct comparison relation $D_W$ in place of $P_W$, requiring all pair comparisons to be present explicitly.
+\end{definition}
+\begin{theorem}[Soundness]\label{sound}
+If $H(P_W,I,\tau)$ has a perfect hypermatching, every permutation realizing $W$ contains a $k$-shuffle on $I$ with common pattern $\tau$. The same statement holds for a matching certified by direct comparisons alone.
+\end{theorem}
+\begin{proof}Every linear extension of $P_W$ gives each hyperedge its specified pattern. A perfect hypermatching partitions the entire interval into those $k$ sets. Direct comparisons are included in the closure, so a direct certificate is also a closure certificate.\end{proof}
+\begin{corollary}[Finite upper certificate]\label{upper}
+For $N\geq 2k$, if every length-$(N-2k+1)$ edge-labelled walk in $\G$ admits a forced hypermatching on some interval of size $kt$, $3\leq t\leq \lfloor N/k\rfloor$, then $N_k\leq N$.
+\end{corollary}
+\begin{proof}A permutation either already contains a short shuffle or induces a walk. Apply Theorem~\ref{sound} to the latter.\end{proof}
+The forced-matching criterion is deliberately stronger than merely asserting that every completion has some shuffle. Different completions may have different shuffle witnesses; a universal certificate fixes both a factor and a partition. Additional comparisons can only enlarge each hypergraph, so an established certificate survives consistent refinement.
+\subsection{Completeness by comparison refinement}
+A proof node represents a partial order extending $P_W$. A node closes if a forced hypermatching is found. Otherwise, choose any incomparable pair $i,j$ and split into the two refinements that impose $i\prec j$ or $j\prec i$ in value order, taking transitive closure. Each refinement is consistent (an incomparable pair cannot create a directed cycle), and the two children partition the parent's linear extensions.
+\begin{theorem}[Finite completeness]\label{complete}
+For $N\geq 2k$, every permutation of length $N$ has a consecutive $k$-shuffle if and only if every length-$(N-2k+1)$ walk in $\G$ admits a finite comparison-refinement tree with all leaves closed by forced hypermatchings on intervals in $[N]$ of length $kt$, $t\geq3$. A tree, when it exists, can be chosen with at most
+\[
+\binom{N-2k+1}{2}
+\]
+splits along each branch.
+\end{theorem}
+\begin{proof}Soundness follows inductively from the partition of linear extensions at each split and Theorem~\ref{sound}. For completeness, refine until a total order is reached; it specifies a unique realizing permutation, which by hypothesis has a shuffle. Its shuffle factor lies in $[N]$ and has length $kt$ with $t\geq2$. The case $t=2$ is impossible because all root labels exclude both pair patterns. Thus $t\geq3$, and all comparisons of the actual shuffle partition are known at the leaf, so a forced hypermatching closes it. Each split removes at least one incomparable pair. Initially all pairs at distance at most $w-1$ are compared by a window. The remaining pairs number $\sum_{d=w}^{N-1}(N-d)=(N-w)(N-w+1)/2$, which is the stated bound.\end{proof}
+This is a finite proof system, not a bound on $N_k$ as $k$ grows: the graph has $(2k-1)!$ states and the refinement tree can be exponentially large. In the exact cases below no branching is needed.
+\section{Exact computation and reproducibility}
+\subsection{Enumeration and independent counting}
+We enumerate $S_{2k}$ lexicographically, retaining an edge only if both pair-matching recursions return false. In a pair graph on a residual set $A$, select its smallest position $i$, and try all neighbors $j\in A\setminus\{i\}$, recursing on $A\setminus\{i,j\}$. The empty set is accepted. Induction on $|A|$ proves this is necessary and sufficient. No heuristic rejection is used.
+
+We count all walks by the recurrence $C_0(v)=1$ and
+\[
+ C_{\ell+1}(v)=\sum_{e:v\to u} C_\ell(u),\qquad B_\ell=\sum_v C_\ell(v).
+\]
+Every edge is counted separately. For the two instances the graphs are acyclic; a depth-first computation with an active-node cycle check returns $d(v)=\max_{e:v\to u}(1+d(u))$, with zero for sinks. The certificate traversal starts from every vertex and enumerates all length-$L$ walks, pruning only if $d(v)$ is smaller than the number of remaining edges. Its leaf count is checked against $B_L$. Thus the pruning cannot discard a qualifying walk, and the independent count cross-checks the traversal.
+\subsection{Exact cover}
+For a window of length $kt$, enumerate every $t$-subset and group those whose comparisons are known by their exact standardized pattern. For each pattern class $\mathcal E$ and residual position set $A$, define
+\[
+ F_{\mathcal E}(\varnothing)=1,\qquad
+ F_{\mathcal E}(A)=\bigvee_{T\in\mathcal E:\ i\in T\subseteq A}F_{\mathcal E}(A\setminus T),\quad i\in A.
+\]
+This recursion is correct for any deterministic choice of $i$ because a perfect cover must use exactly one set containing $i$. In the implementation $i$ minimizes the number of feasible sets among uncovered positions; failed residual sets are memoized separately for each pattern class. The only preliminary filters reject classes with fewer than $k$ sets or whose union does not cover the window. Both are necessary conditions. For a lower-bound witness, we use the full order of the explicit permutation, so the same test is necessary and sufficient, not only sufficient. All consecutive factors of lengths $kt$ with $2\leq t\leq\lfloor N/k\rfloor$ are tested for a witness of length $N$. Rejection of every such factor is equivalent to shuffle avoidance.
+
+The supplied C++17 implementation uses integer pattern ranks and unsigned position masks, with lengths restricted to at most 31. All ordering and cover operations are exact. The accompanying Python program separately checks the exceptional edge labels, overlap, triple exclusion, transitive comparison closure, quadruple partitions and symmetry. It does not independently reconstruct the whole graph. No numerical tolerance, sampling, or probabilistic solver is involved.
+\subsection{Convention checks for \texorpdfstring{$k=2,3$}{k=2,3}}\label{smallk}
+The auxiliary Python script \texttt{check\_small\_k.py} independently enumerates the small factor graphs and applies exact cover to explicit lower witnesses. The longest path lengths in $\Gamma_2$ and $\Gamma_3$ are 2 and 6, respectively, giving $M_2=6$ and $M_3=12$ by Corollary~\ref{mono}. The permutations $(1,4,3,2,5)$ and $(1,11,9,4,5,6,7,8,3,2,10)$ avoid all two- and three-shuffle factors, respectively (2 and 9 eligible factors tested). Since $N_k\leq M_k$, these recover $N_2=M_2=6$ and $N_3=M_3=12$. These are convention checks, not novelty claims.
+\section{Four-shuffles}
+For $k=4$, the replay enumerates $8!=40320$ patterns, retaining 2632 edges on 5040 vertices. The longest path has 18 edges, so $M_4=26$ by Corollary~\ref{mono}. For $N=20$, $L=13$ and $B_{13}=302$. Each of these 302 walks has a forced triple matching on a length-12 interval, using only direct comparisons from length-eight windows. Thus Corollary~\ref{upper} gives $N_4\leq20$.
+
+For the reverse inequality, the following permutation avoids all four-shuffles:
+\[
+\begin{split}
+\pi^{(4)}={}&(1,17,2,4,16,15,14,8,9,10,11,12,7,6,5,13,18,3,19).
+\end{split}
+\]
+The exact-cover test rejects all 12 length-eight, eight length-twelve and four length-sixteen factors. Since these 24 factors exhaust the eligible lengths, $N_4\geq20$. Together the two checks establish $N_4=20$.
+\section{Five-shuffles}
+For $k=5$, all $10!=3628800$ patterns are tested; 132764 edges on 362880 vertices survive. The longest path has 34 edges, recovering $M_5=44$ from \cite{bepf}. At $N=31$, $L=31-10+1=22$; the recurrence in Section 4.1 gives $B_{22}=107480$, matched by the exhaustive traversal. Of these, 107472 admit direct forced triple matchings in length-15 intervals. The eight remaining walks admit forced quadruple matchings in length-20 intervals after transitive closure, proving $N_5\leq31$ by Corollary~\ref{upper}.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrr}\toprule
+Quantity & $k=4$ & $k=5$\\\midrule
+Target length $N$ &20&31\\
+Vertices &5,040&362,880\\
+Admissible labelled edges &2,632&132,764\\
+Longest path (edges) &18&34\\
+Pair-only threshold $M_k$ &26&44\\
+Target walk length (edges) &13&22\\
+Target walks &302&107,480\\
+Closed by direct triples &302&107,472\\
+Additional closures by transitive triples &0&0\\
+Closed by transitive quadruples &0&8\\
+Unclosed walks &0&0\\\bottomrule
+\end{tabular}
+\caption{Regenerated integer certificate profile. The triple-closure check on the eight exceptions is separate from the principal C++ traversal.}\label{profile}
+\end{table}
+\subsection{The exceptional walks}
+The eight walks are not merely failures of a direct-comparison filter. The separate checker exhausts all six triple-pattern classes on each length-15 interval after taking transitive closure and finds no forced triple matching. In this fixed-partition, unbranched proof system, the least available higher certificate order for each of these eight walks is therefore four. This does not assert that every realization lacks a triple shuffle: a realization can contain extra comparisons not shared by all linear extensions.
+
+There is further structure. Reversal of positions sends $W$ to the reversed sequence of reversed edge patterns. Complementation of values sends every label $p$ to the label $w+1-p$ entrywise. Both transformations preserve pair avoidance, transport comparison orders, and preserve existence of a forced hypermatching. They commute and generate a group of order four on walks. The eight exceptional records form exactly two orbits of size four under this action, as checked on the complete edge-label sequences, not only on their certificate patterns. In the traversal indexing of Table~\ref{exceptions}, the orbits are $\{20238,39896,67585,87243\}$ and $\{39895,46863,60618,67586\}$.
+\begin{table}[ht]\centering\small
+\begin{tabular}{rrl}\toprule
+Walk index & Interval start & Common pattern\\\midrule
+20238&1&1432\\39895&11&3214\\39896&12&3214\\46863&2&4123\\60618&2&1432\\67585&12&2341\\67586&11&2341\\87243&1&4123\\\bottomrule
+\end{tabular}
+\caption{Exceptional certificates. Walk indices are one-based traversal indices in the supplied replay, not intrinsic identifiers; full zero-based lexicographic edge-label ranks are recorded in the supplementary text file.}\label{exceptions}
+\end{table}
+For example, walk 20238 admits the partition of $[1,20]$
+\[
+\{3,16,17,18\},\ \{1,2,4,11\},\ \{12,13,19,20\},\ \{5,7,8,14\},\ \{6,9,10,15\}.
+\]
+Its full sequence of 22 window labels, represented by zero-based lexicographic ranks in $S_{10}$, is
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+326903&3301319&323278&3270954&40296&362760\\
+3219120&3215553&3185585&2905655&23639&231119\\
+2045366&2044494&2038584&1992360&1992393&1992545\\
+1993415&1590206&1636407&1636256&\multicolumn{2}{c}{}
+\end{tabular}
+\end{center}
+The decoded labels satisfy all 21 overlap conditions and all 22 pair-avoidance tests; the five sets are disjoint and cover $[1,20]$. All six comparisons in each set are forced after transitive closure, giving pattern $1432$ in every realization. The remaining seven records are supplied in full in \texttt{five\_exceptions.txt}; a checker decodes the ranks, verifies adjacent overlap and short avoidance, builds the comparisons, and checks every tuple's six pair relations and exact coverage. This makes the exceptional case closure inspectable without trusting the search that selected the partitions.
+\subsection{Sharpness}
+The length-30 avoiding permutation is
+\[
+\begin{split}
+\pi^{(5)}={}&(1,26,2,25,24,10,11,12,13,23,22,16,15,14,9,\\
+&17,18,19,20,21,8,7,6,5,27,28,29,4,30,3).
+\end{split}
+\]
+The exact-cover test checks every eligible factor:
+\begin{center}
+\begin{tabular}{lrrrrr}\toprule
+Factor length &10&15&20&25&30\\
+Factors checked &21&16&11&6&1\\
+Shuffle factors &0&0&0&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+All 55 are rejected. Hence $N_5\geq31$, which together with the upper computation proves $N_5=31$ and completes Theorem~\ref{main}.
+\section{Scope and reproducibility status}
+The numerical gaps $M_4-N_4=6$ and $M_5-N_5=13$ identify the role of higher-order patterns: the pair-only graph alone cannot certify the sharp unrestricted lengths. The two-orbit structure of the five-shuffle exceptions and the strict triple-to-quadruple transition suggest a useful target for structural analysis of larger $k$. They do not establish a uniform bound on required pattern order or prove the conjecture in general. Nor does the finite completeness theorem imply efficient certificates. A separate question is whether the forced-pattern calculus can be compressed into a uniform invariant rather than a growing enumeration.
+
+\paragraph{Replay.} The v2.1 supplement provides frozen logs, explicit exceptional certificates and the programs \texttt{replay.cpp}, \texttt{check\_exceptions.py}, \texttt{check\_small\_k.py} and \texttt{run\_all.sh}. The command \texttt{bash run\_all.sh} rebuilds the C++ implementation, checks both cases, compares against frozen outputs, and runs both Python checkers. SHA-256 hashes bind the released packet. The underlying mathematical tests are described above so that another implementation need not import this source. The full author-side C++ replay and separate exception audit were executed on 29 November 2026. For v2.1 the v2.0 core computational sources and frozen outputs are unchanged, and the small-$k$ convention checks and exception check were executed separately. An independent AI review (Claude, communicated by the author on 29 November) reports rebuilding the full computation from the mathematical text alone and reproducing all graph, walk, certificate, orbit and lower-bound results. A second AI review (Gemini) found the framework sound and recommended clarifications and typesetting checks. Their feedback is incorporated here; the independent reconstruction source itself is not included or claimed to have been inspected. No human refereeing or Lean certification is claimed.
+
+\paragraph{Priority and credits.} A targeted public search on 29 November 2026 located the original workshop report but did not identify a competing exact unrestricted threshold. This is not an exhaustive priority determination. The problem and prior factor-graph framework are due to Bouvel and Bevan, Elvey Price and Felsner, respectively. The computational investigation and author-side manuscript were developed in the NIGHTFALL research program under the author's direction with AI-assisted construction and checking. The mathematical and computational content of the two 11 November pre-referee drafts is integrated here, with new replay and proof refinements. The present revision incorporates the two AI reviews. Human specialist review and publication authorization remain separate steps.
+\begin{thebibliography}{9}
+\bibitem{owr} M.~B\'ona, M.~Bouvel, R.~Brignall and J.~Pantone (organizers), \emph{Mini-Workshop: Permutation Patterns}, Oberwolfach Reports \textbf{21} (2024), 273--308. \href{https://doi.org/10.4171/OWR/2024/6}{doi:10.4171/OWR/2024/6}. Bouvel's problem, p.~287.
+\bibitem{bepf} D.~Bevan, A.~Elvey Price and S.~Felsner, \emph{Progress on $k$-shuffle conjecture}, in \emph{Mini-Workshop: Permutation Patterns}, Oberwolfach Reports \textbf{21} (2024), 305.
+\end{thebibliography}
+\end{document}

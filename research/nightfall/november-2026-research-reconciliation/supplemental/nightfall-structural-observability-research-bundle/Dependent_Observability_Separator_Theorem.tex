@@ -1,0 +1,166 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,hyperref,xcolor,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+\setlength{\parskip}{0.35em}\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\I}{\mathcal I}
+\newcommand{\supp}{\operatorname{supp}}
+\title{\textbf{Structural Observability After a Small Separator}\\\large A finite-product Q2 transfer, a correlated-star lower bound, and a costed posterior observer}
+\author{Devin J. Wright\\\small NIGHTFALL Independent Research Programme\\\small AI-assisted analytic research note}
+\date{13 November 2026 \quad Research edition v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We examine observability of a bounded, algebraically quadratic function under a \emph{dependent} finite distribution whose factor graph has a small separating set. Revealing the separator makes the remaining small components conditionally independent, and permits transfer of a dimension-free quadratic variance--influence bound to an adaptive block observer. We derive a state-reading upper bound of $s+O(kB^2/\eta)$, without global Dobrushin mixing or an exponentially large global dependence factor. A strongly dependent star distribution supplies a same-interface $\Omega(B^2/\eta)$ state-read lower bound. For independent interacting blocks we also obtain a site-level influence inequality with a local spectral-gap factor, and an exact dimer construction proving that the inverse-gap dependence is necessary. We specify a posterior-value sampling implementation and local conditional-sampling costs. These results are author-analytic transfer theorems \emph{conditional on} the finite-product Q2 premise; the cutset mechanism and mixing-measure context have substantial classical prior art. Two separately implemented exact-rational audits provide falsification evidence, not universal certification.
+\end{abstract}
+
+\section{Research contract and exact object}
+\textbf{Goal.} Find a locally checkable structural route from dependent observables to affordable prediction, distinguish information gained from the cost of finding an informative observation, and rule out unjustified dimension-free dependence claims. \textbf{Model.} A finite product configuration space $\Omega=\prod_{i\in V}A_i$ with a possibly dependent full-support law $\mu$ and a real function $f$ satisfying $|f(x)|\le B$ and the explicitly algebraic order-two promise
+\begin{equation}\label{eq:order}
+f(x)=a+\sum_i u_i(x_i)+\sum_{i<j}v_{ij}(x_i,x_j).
+\end{equation}
+This is an existence statement about the actual function, not a claim that a correlated law has the classical product ANOVA. Restriction to a smaller coordinate set by pinning cannot increase this algebraic degree.
+
+The conditional-resampling energy is
+\[
+\I_i^{\mu}(f)=\E_\mu\Var_\mu(f(X)\mid X_{V\setminus\{i\}}),
+\]
+whereas the gain from actually \emph{observing} $i$ with current history $h$ is
+$\Var_{\mu_h}(\E[f(X)\mid X_i])$. These coincide neither numerically nor conceptually under general dependence. The accessible oracle must be declared before claiming a read or evaluation bound.
+
+\textbf{Imported premise (finite-product Q2).} We use the NIGHTFALL author-analytic inequality for any finite \emph{independent} product of heterogeneous symbols and globally bounded Hoeffding-degree-two $g$:
+\begin{equation}\tag{Q2}\label{eq:q2}
+\Var(g)^2\le C_2B^2\max_j \I_j(g),\qquad
+C_2=(10+2\sqrt2)^2(1+\sqrt3)^2\approx1228.3563.
+\end{equation}
+The underlying source-preserving matching/noise proof is available in the repository~\cite{wrightq2}. This note establishes implications of this premise, and does not assert a new full Lean certificate or a cleared worldwide priority result.
+
+\section{Independent dependent blocks: site influence and sharp gap}
+Let $\mathcal B$ partition $V$ into blocks with $|b|\le k$ and
+$\mu=\bigotimes_{b\in\mathcal B}\nu_b$. Dependencies \emph{inside} each block are unrestricted. Assume each block satisfies the continuous-time heat-bath Poincare inequality
+\begin{equation}\label{eq:gap}
+\Var_{\nu_b}(g)\le\lambda^{-1}\sum_{i\in b}\E_{\nu_b}\Var_{\nu_b}(g\mid X_{b\setminus\{i\}})
+\quad\text{for all }g,
+\end{equation}
+with $\lambda>0$ shared across blocks.
+\begin{theorem}[Block-to-site structural transfer]\label{thm:block}
+If $f$ obeys \eqref{eq:order} and $|f|\le B$, then
+\begin{equation}\label{eq:block}
+\boxed{\Var_\mu(f)^2\le\frac{k C_2}{\lambda}B^2\max_{i\in V}\I_i^\mu(f).}
+\end{equation}
+No factor exponential in $|V|$, in a global minimum configuration mass, or in the number of blocks is present.
+\end{theorem}
+\begin{proof}
+Treat each block $X_b$ as a single coordinate. Every term in \eqref{eq:order} involves at most two of these supercoordinates, so the block Hoeffding degree of $f$ is at most two. Product Q2 gives $\Var(f)^2\le C_2B^2\max_b\I_b(f)$, with $\I_b(f)=\E\Var(f\mid X_{V\setminus b})$. Condition on the complement of block $b$, apply \eqref{eq:gap} to the resulting function on $b$, and average over the complement. The resulting local conditional-variance terms are exactly $\I_i^\mu(f)$. Hence $\I_b(f)\le\lambda^{-1}\sum_{i\in b}\I_i^\mu(f)\le k\lambda^{-1}\max_i\I_i^\mu(f)$, proving \eqref{eq:block}.
+\end{proof}
+\begin{proposition}[Exact dimer gap and necessary inverse-gap factor]\label{prop:dimer}
+For $-1<t<1$ let $\nu_t(x,y)=(1+txy)/4$ on two fair signs. The optimal constant $\lambda$ in \eqref{eq:gap} is $1-|t|$. For $t\ge0$, $f=(x+y)/2$ has $B=1$ and
+\[
+\Var_{\nu_t}(f)=\frac{1+t}{2},\qquad
+\I_x(f)=\I_y(f)=\frac{1-t^2}{4},\qquad
+\frac{\Var(f)^2}{B^2\max_i\I_i(f)}=\frac{1+t}{1-t}.
+\]
+Thus any universal site-influence bound of the form \eqref{eq:block} must lose at least order $1/\lambda$ even when $k=2$.
+\end{proposition}
+\begin{proof}
+Every two-site function is $a+bx+cy+dxy$. Under $\nu_t$ its variance is $b^2+c^2+2tbc+(1-t^2)d^2$, while the sum of the two site-resampling energies is $(1-t^2)(b^2+c^2+2d^2)$. The inequality $(b^2+c^2+2tbc)\le(1+|t|)(b^2+c^2)$ gives \eqref{eq:gap} with $\lambda=1-|t|$; equality holds for $d=0$, $b=\operatorname{sgn}(t)c$. Substituting $f=(x+y)/2$ yields the displayed values.
+\end{proof}
+\begin{remark}[An informative coordinate need not have large heat-bath influence]
+For this $f$, observing $x$ gains $\Var(\E[f\mid x])=(1+t)^2/4$, whereas the heat-bath influence $\I_x=(1-t^2)/4$. Their ratio is $(1+t)/(1-t)$. As $t\to1$, reading $x$ is very informative even though its conditional-resampling influence tends to zero. Any observer for dependent laws must distinguish these statistics.
+\end{remark}
+
+\section{Separator-mediated observation: no global mixing requirement}
+\begin{theorem}[Cutset-conditioned quadratic observability]\label{thm:cutset}
+Suppose a set $S\subset V$ of size $s$ has the following property: for every positive-probability separator value $z$, the conditional law on $V\setminus S$ factors as $\mu(\cdot\mid X_S=z)=\bigotimes_{b\in\mathcal B}\nu_b^{(z)}$, for a fixed partition $\mathcal B$ of $m$ nonempty components, each of size at most $k$. For every $f$ obeying \eqref{eq:order} and $|f|\le B$, an ideal adaptive observer can predict $f(X)$ with mean-square error at most $\eta>0$, using at most
+\begin{equation}\label{eq:reads}
+\boxed{s+k\min\{m,\lceil4C_2B^2/\eta\rceil\}}
+\end{equation}
+actual state-coordinate reads, provided exact conditional block influence scores may be computed. There is no assumption of global Dobrushin mixing, a global Poincare gap, or a global minimum atom mass.
+\end{theorem}
+\begin{proof}
+First read $S$, costing $s$. Fix the resulting $z$. The conditional law is an independent product on the $m$ block variables, and pinning additional \emph{whole} blocks preserves that structure. The restricted $f$ has block Hoeffding degree at most two by \eqref{eq:order}. For a block-reading history $h$, define $V(h)=\Var_{\mu_h}(f)$ and $P(h)=\sum_{b\text{ unread}}\I_b^{\mu_h}(f)$. Block ANOVA gives $V(h)\le P(h)\le2V(h)$. By \eqref{eq:q2}, $\max_b\I_b^{\mu_h}(f)\ge P(h)^2/(4C_2B^2)$. Reading any maximizing block yields the exact expected potential descent
+\[
+\E[P(h\cup\{X_b\})\mid h]=P(h)-\I_b^{\mu_h}(f),
+\]
+because each other block's conditional variance is preserved in expectation by the tower property and the selected block's term disappears. With $p_t=\E[P(h_t)\mid X_S=z]$, Jensen gives $p_t-p_{t+1}\ge p_t^2/(4C_2B^2)$ until all blocks are revealed. Reciprocal telescoping gives $p_t\le4C_2B^2/t$ for $t\ge1$. Since $V(h_t)\le P(h_t)$, after the specified number of complete-block reads the conditional mean predictor has mean-square error at most $\eta$. The bound holds for every $z$, hence unconditionally. Revealing a block uses at most $k$ site reads.
+\end{proof}
+
+\begin{proposition}[Local conditional sampling and structural certificate]\label{prop:graph}
+Suppose $\mu(x)\propto\prod_{F\in\mathcal F}\psi_F(x_F)$ for positive, explicitly supplied finite factor tables, and every component of the primal graph after removing $S$ has size at most $k$. Then the factorization required by Theorem~\ref{thm:cutset} follows from a graph check. Conditional on the \emph{observed} $z=X_S$, every remaining component's table can be normalized independently, requiring enumeration of at most $a^k$ configurations per component when $\max_i|A_i|\le a$.
+\end{proposition}
+\begin{proof}
+Each factor intersects variables outside $S$ in at most one component, by the definition of the primal-graph components. After fixing $X_S=z$, the unnormalized conditional weight is a product of one factor per component, multiplied by a constant depending only on $z$. Its normalization separates into a product of component partition functions. Connectivity and factor scopes are checkable from the supplied representation. No enumeration over the $a^s$ possible separator values is needed \emph{after} the actual $z$ is observed.
+\end{proof}
+\begin{remark}
+The theorem charges $s$ for reading the separator and $k$ for each whole-component read. It does \emph{not} make the search for an optimal separator free: the supplied cutset is part of the certificate. The check of factor scopes does not, by itself, certify an untrusted factor source or an arbitrary black-box function's degree and uniform bound.
+\end{remark}
+
+\section{A correlated-star lower bound with matched state-query interface}
+\begin{theorem}[Inverse-accuracy optimality despite genuine dependence]\label{thm:lower}
+For each $m\ge1$ and fixed $0<t<1$, let $Z$ be a fair sign and, given $Z=z$, let $X_1,\ldots,X_{2m}$ be independent signs with $\E[X_i\mid Z=z]=tz$. This is a strictly positive pairwise star-graph factor law with $\E[X_iX_j]=t^2$ for $i\ne j$. Let
+\[
+f(X)=\frac1m\sum_{j=1}^mX_{2j-1}X_{2j},\qquad |f|\le1,
+\qquad \Var(f)=\frac{1-t^4}{m}.
+\]
+Any adaptive, randomized coordinate-reading observer achieving mean-square error at most $\eta=(1-t^4)/(2m)$ must read at least $m/2=(1-t^4)/(4\eta)$ leaf coordinates \emph{in expectation}, even if it receives $Z$ at no cost. Hence the $1/\eta$ state-read exponent in Theorem~\ref{thm:cutset} is optimal for a genuinely dependent family with a one-site separator.
+\end{theorem}
+\begin{proof}
+Give $Z$ away for free, strengthening the observer. Conditional on $Z$, the $m$ disjoint leaf pairs are mutually independent, each product $X_{2j-1}X_{2j}$ has conditional mean $t^2$ and conditional variance $1-t^4$. After any adaptive transcript revealing $r$ distinct leaf sites, at least $m-r$ pairs are untouched. Those pairs retain their full conditional variance and are independent of all touched pairs given the transcript. Consequently the Bayes residual risk is at least $(m-r)(1-t^4)/m^2$ (a possibly negative lower bound for $r>m$ causes no problem). Take expectation and compare with the target $\eta$ to obtain $\E r\ge m/2$. Additional computations, randomized stopping, or the free hub cannot improve on the conditional Bayes predictor.
+\end{proof}
+
+\section{Pricing posterior models, conditional samples and evidence}
+Fix evidence $D$ with true hidden model $\Theta$ independent of fresh state $X$ conditional on $D$; assume each model observable $f_\theta$ obeys \eqref{eq:order} and $|f_\theta|\le B$. The posterior mean $m_D=\E[f_\Theta\mid D]$ obeys the same promises. A \emph{posterior-value} call at $x$ returns $f_{\widetilde\Theta}(x)$ for a fresh, independent hidden draw $\widetilde\Theta$ from the declared posterior; it does not reveal the full function description. Let $R_{\rm model}(D)=\E_X\Var(f_\Theta(X)\mid D)$.
+
+\begin{proposition}[Implementable observer, conditional on Q2 and sampled-value semantics]\label{prop:sampled}
+After reading the $s$-site separator and using the block law of Theorem~\ref{thm:cutset}, there is a randomized observer whose expected squared prediction risk is at most $R_{\rm model}(D)+\eta$, with
+\[
+q=\min\{m,\lceil32C_2B^2/(3\eta)\rceil\},\quad N_{\rm state}\le s+kq.
+\]
+For $0<\eta\le B^2$, put
+\[
+\epsilon=\eta^2/(256C_2B^2),\quad \rho=\eta^2/(128C_2B^4),\quad
+r=\left\lceil\frac{8B^4}{\epsilon^2}\log\frac{2m}{\rho}\right\rceil,
+\quad t_*=\lceil 2B^2/\eta\rceil.
+\]
+A conservative accounting is at most $4mqr+t_*$ independent posterior-value/model-evaluation calls, at most $mqr(m+1)+mt_*$ synthetic component samples, and $O(mqr)$ influence-score arithmetic operations apart from oracle evaluation and conditional-table preprocessing. No polynomial time claim is made for a succinct but arbitrary model-evaluation oracle.
+\end{proposition}
+\begin{proof}[Proof sketch, with every oracle identified]
+At a chosen block $b$, draw a synthetic conditional state pair $x,x^{(b)}$ by refreshing $b$. Four independent posterior-value calls yield
+\[
+W_b=\tfrac12(U_1(x)-U_2(x^{(b)}))(U_3(x)-U_4(x^{(b)})),\quad\E W_b=\I_b(m_D),\quad |W_b|\le2B^2.
+\]
+Hoeffding gives $\Pr(|\widehat\I_b-\I_b|>\epsilon)\le2\exp[-r\epsilon^2/(8B^4)]$. A union bound over the $m$ current blocks makes the per-round failure probability at most $\rho$. The chosen block's expected true influence is at least the maximum minus $2\epsilon+\rho B^2$, giving the standard approximate-greedy recursion on the block potential. With the displayed parameters the potential falls to at most $\eta/2$ after $q$ rounds, or to zero if all blocks are revealed. Finally, average $t_*$ independent posterior/completion samples of the remaining state to estimate the Bayes predictor with additional mean-square error at most $\eta/2$. Conditional orthogonality separates model noise, unseen-state variance and final Monte Carlo noise. Synthetic samples generate the paired state inputs and final completions, hence the displayed additional invoice.
+\end{proof}
+
+If the sampling posterior $Q_D$ is within total variation $\delta$ of the true posterior $P_D$, independent draws from $Q_D$ estimate influence for $m_{Q_D}$ rather than $m_{P_D}$. Since $\|m_Q-m_P\|_\infty\le2B\delta$, the actual-risk guarantee becomes $R_{\rm model}(D)+(\sqrt\eta+2B\delta)^2$. This requires independent posterior calls; biased or correlated replicas may violate the cross-product identity.
+
+\textbf{Certificate and trust invoice.} The structural certificate comprises (i) a finite positive factor-table description, (ii) a supplied separator, (iii) a connectivity/component-size check, and (iv) locally normalized conditional block tables at the realized separator value. These checks use local factor information and $a^k$-size component tables. A degree-two representation and bound $B$ must be separately supplied with a checker or trusted; they are not generally easy to infer from black-box model evaluations. Posterior-value validity, authentic observations, and correct implementations are additional explicit trust assumptions. When a local factor changes without creating a new cross-component edge, the separator certificate survives and only affected local conditional tables need updating; changing graph structure or oracle semantics invalidates the corresponding certificate.
+
+\section{Parity obstruction, novelty boundary and next decisive theorem}
+For $n\ge3$ and $0<\varepsilon<1/2$, the full-support parity mixture
+\[\mu_\varepsilon(x)=2^{-n}\left[1+(1-2\varepsilon)\prod_{i=1}^n x_i\right]\]
+has independent fair \emph{every proper marginal}, yet $f(x)=x_1$ has variance one and maximum full-conditional site influence $4\varepsilon(1-\varepsilon)\to0$. Therefore proper-marginal independence, even to order $n-1$, does not guarantee a dimension-free site-influence theorem. This example is outside the bounded-cutset hypothesis unless one pays for an appropriate separating set.
+
+The primary external antecedents are cutset conditioning and local graphical-model inference~\cite{mateescu}, the established mixing-measure influence theory~\cite{klmm}, and spectral-gap/variance tensorization~\cite{chen}. The present proofs are an explicit \emph{Q2-based transfer with priced state observation}, not proof of a worldwide-new law. In particular, they do not resolve the open case of a connected bounded-degree graph with small edge interactions but no small observed separator.
+
+\textbf{Next research target.} Replace exact separation by \emph{certified approximate separation} under locally checkable cross-component influence, and obtain a bound $N_{\rm state}\le\operatorname{poly}(k,1/\gamma,B^2/\eta)$ with no factor exponential in the total number of components or hidden in oracle implementation. Test small Ising chains and cycles using exact rational factor tables after every pinning; require an adversarial same-oracle lower bound and a source-preserving simulation error certificate. A direct appeal to approximate tensorization alone cannot supply the requisite quadratic influence bound.
+
+\section*{Reproducibility and status}
+Two deliberately separate stdlib \texttt{fractions.Fraction} checkers accompany this note: \\[-0.3em]
+\texttt{check\_dependent\_observability\_exact.py} (869 exact assertions) and \\
+\texttt{check\_separator\_star\_exact.py} (17,415 exact assertions). Inputs, full outputs and SHA-256 hashes are retained in the accompanying audit bundle. Both are finite falsifiers, not a proof of the quantifiers in Theorems~\ref{thm:block}--\ref{thm:lower}. This research note has no human non-author referee report, no completed new Lean declaration, and no adjudicated worldwide priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{wrightq2} D. J. Wright, \emph{Q2 Source Preservation Without Discrete Owned-Neighbor Reconstruction}, NIGHTFALL GitHub, 13 Nov 2026. \url{https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/2026-11-quadratic-law-free-audit/Q2_SOFT_OWNERSHIP_SOURCE_NOISE_BRIDGE_20261113.md}.
+\bibitem{klmm} F. Koehler, N. Lifshitz, D. Minzer, E. Mossel, ``Influences in Mixing Measures,'' \emph{STOC} 2024, DOI:10.1145/3618260.3649731.
+\bibitem{chen} X. Chen, W. Feng, Y. Yin, X. Zhang, ``Rapid Mixing of Glauber Dynamics via Spectral Independence for All Degrees,'' \emph{SIAM Journal on Computing}, DOI:10.1137/22M1474734.
+\bibitem{mateescu} R. Mateescu, R. Dechter, ``AND/OR Cutset Conditioning,'' \emph{IJCAI}, 2005, pp. 230--234.
+\end{thebibliography}
+\end{document}

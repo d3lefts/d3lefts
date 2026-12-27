@@ -1,0 +1,17 @@
+'Nightfall.ProductSphereObstruction.sqNorm_plus_minus_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.ProductSphereObstruction.sqNorm_eq_of_mixedDot_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.ProductSphereObstruction.unitVec_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.ProductSphereObstruction.plus_minus_sign_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.ProductSphereObstruction.known_sphere_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nightfall.ProductSphereObstruction.ProductSphereMixedZero (n r s : ℕ) : Prop
+'Nightfall.ProductSphereObstruction.monomial_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.ProductSphereObstruction.mixed_top_coefficient' depends on axioms: [propext, Quot.sound]
+'Nightfall.ProductSphereObstruction.mixedProduct_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.ProductSphereObstruction.mixedDot_flip_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.ProductSphereObstruction.mixedDot_flip_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.ProductSphereObstruction.continuous_mixedDot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nightfall.ProductSphereObstruction.ProductSphereZero (n r s : ℕ) : Prop

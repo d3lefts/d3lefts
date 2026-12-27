@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\RR}{\mathbb R}
+\title{Approximate Separators and Robust Quadratic Observability\\[0.25em]\large A source-preserving perturbation theorem with a connected-graph read lower bound}
+\author{NIGHTFALL Research Programme\\Devin J. Wright\thanks{Analytic construction and finite computational auditing were AI-assisted. This version is an author-side research proof and does not claim independent specialist review or historical priority.}}
+\date{November 13, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive an observation theorem for a bounded quadratic observable on a finite factor graph that need not become disconnected after a small separator is observed. Instead we require that its residual cross-component factor potentials have a locally certified \emph{total log-oscillation} $\Lambda$. Deleting these potentials creates an independent-block reference law. A sharp likelihood-ratio/total-variation lemma gives a dimension-free error floor $4B^2\tanh(\Lambda/4)$, while a bounded-degree-two product influence inequality yields at most $s+k\min\{m,\lceil4C_2B^2/\eta\rceil\}$ actual site reads at this accuracy, assuming exact reference-model block influences. We provide a connected, strictly positive Ising star-plus-path family for which every fully adaptive observer still needs $\Omega(1/\eta)$ real leaf reads. The reduction uses classical cutset conditioning and measure perturbation; the contribution sought is a fully source-accounted structural transfer, not a claim to invent those antecedents. All theorems invoking $C_2$ are conditional on the separately reconstructed Q2 inequality.
+\end{abstract}
+\section{Source model and oracle contract}
+Let $V$ be a finite set of coordinates with finite alphabets and let $\mu$ be a probability distribution given by a finite product of nonnegative factor tables. The observer knows a specified separator $S\subseteq V$, $|S|=s$, and a partition $V\setminus S=B_1\sqcup\cdots\sqcup B_m$ with $|B_j|\le k$. After fixing $S=z$, classify factors as \emph{local} if their remaining scope meets at most one block, and \emph{cross} otherwise. Absorbing all local factors into block laws defines a reference conditional distribution
+\begin{equation}\label{ref}
+\nu_z=\bigotimes_{j=1}^m\nu_{j,z},\qquad
+\mu_z(dx)=\frac{L_z(x)}{\EE_{\nu_z}L_z}\nu_z(dx),\quad
+L_z(x)=\prod_{F\in\mathcal E_\times}\psi_F(z,x).
+\end{equation}
+Assume every cross factor is strictly positive on the reference support and has a locally certifiable range $0<\ell_F\le\psi_F\le u_F$. Define
+\begin{equation}\label{osc}
+R=\prod_{F\in\mathcal E_\times}\frac{u_F}{\ell_F},\qquad
+\Lambda=\log R,\qquad
+\delta=\frac{\sqrt R-1}{\sqrt R+1}=\tanh(\Lambda/4).
+\end{equation}
+These bounds must hold for each feasible observed $z$; they do not require enumeration over all $z$ when factor ranges are uniform. Local factors may impose hard constraints, provided each conditional reference distribution is properly normalized. The local factor tables, their provenance, and the supplied partition are \emph{trusted input}; finding an optimal separator is not free.
+
+A permitted state operation reads one actual coordinate $X_i$, with its realized value. The observer can perform arbitrary computation on the supplied reference factor tables, but an \emph{exact block-influence oracle} is explicitly assumed in the clean read-complexity theorem below. When implementation matters, its sampling, model evaluations, and table operations must be charged separately. The response $f$ is Hilbert-valued with $\|f\|\le B$ on all supported states. Its \emph{algebraic interaction degree} is $\le2$ if $f=a+\sum_i u_i(X_i)+\sum_{i<j}v_{ij}(X_i,X_j)$ on the supported product; grouping coordinates into blocks cannot raise this degree.
+
+\section{Sharp change-of-law certificate}
+\begin{lemma}[Ratio-to-total-variation certificate]\label{tv}
+Let $\rho$ be a probability distribution and let $\sigma=(L/\EE_\rho L)\rho$, with $0<a\le L\le b$. Then
+\[
+\TV(\rho,\sigma)\le\frac{\sqrt{b/a}-1}{\sqrt{b/a}+1}.
+\]
+The constant is attained by a two-point law with $L\in\{a,b\}$ and $\EE_\rho L=\sqrt{ab}$.
+\end{lemma}
+\begin{proof}
+Write $h=\EE_\rho L$. Convexity of $|y-h|$ on $[a,b]$ gives
+$\EE|L-h|\le2(b-h)(h-a)/(b-a)$. Hence
+\[
+\TV(\rho,\sigma)=\frac{\EE|L-h|}{2h}
+\le\frac{(b-h)(h-a)}{h(b-a)}.
+\]
+The last expression is maximized at $h=\sqrt{ab}$, where it has the displayed value. The two-point extremizer realizes equality.
+\end{proof}
+Applied to \eqref{ref}, this gives $\TV(\mu_z,\nu_z)\le\delta$ for every feasible separator observation. This is an elementary sharpened form of the standard likelihood-oscillation perturbation principle, not a priority claim.
+
+\section{Bounded-error observation on a connected source}
+We use the following independent-block theorem as an \emph{imported, author-analytic premise}:
+\begin{equation}\label{q2}
+\Var_\nu(g)^2\le C_2B^2\max_j I_j^\nu(g),\qquad
+C_2=(10+2\sqrt2)^2(1+\sqrt3)^2,
+\end{equation}
+for every bounded scalar Hoeffding-degree-two $g$ on finite independent products, where $I_j^\nu(g)=\EE_\nu\Var_\nu(g\mid X_{-j})$. In particular, the macroblock law \eqref{ref} meets the product premise after observing $S$. For Hilbert output dimension $r$, the independently derived rank-sensitive version replaces $C_2$ by $C_r=C_2/c_r^2$, $c_r=\Gamma(r/2)/(\sqrt\pi\Gamma((r+1)/2))$.
+
+\begin{theorem}[Approximate-separator observability]\label{main}
+Under \eqref{ref}--\eqref{q2}, for any $0<\eta\le B^2$ there exists a sequential actual-coordinate observation policy using at most
+\[
+N_{\rm state}\le s+k\min\left\{m,\left\lceil\frac{4C_2B^2}{\eta}\right\rceil\right\}
+\]
+state-coordinate reads whose prediction $\widehat f$ satisfies
+\begin{equation}\label{risk}
+\EE_\mu|f(X)-\widehat f|^2\le \eta+4B^2\tanh(\Lambda/4).
+\end{equation}
+For Hilbert-valued outputs of rank $r$, replace $C_2$ by $C_r$ and the scalar squared loss by squared Hilbert norm. No global Dobrushin or minimum-configuration-probability assumption is imposed.
+\end{theorem}
+\begin{proof}
+Read the supplied separator $S$ to obtain $z$, then work only with the product reference law $\nu_z$. Each residual conditional observable has block-Hoeffding degree at most two and remains bounded by $B$. Define the remaining macroblock influence potential $P=\sum_{j\text{ unread}}I_j^{\nu_z}(f)$. Degree-two product ANOVA gives $\Var(f)\le P\le2\Var(f)$, and \eqref{q2} gives $\max_j I_j\ge P^2/(4C_2B^2)$. Reading an entire maximizing block produces exact expected drift $\EE[P-P'\mid\text{history}]=I_j$. Therefore, writing $p_q=\EE_{\nu_z}P_q$, Jensen and reciprocal telescoping give $p_q\le4C_2B^2/q$. The reference conditional-mean predictor after $q$ blocks has mean squared risk $\le p_q$; alternatively, observing all $m$ blocks gives risk zero. The claimed number of coordinate reads follows because every block has at most $k$ sites. This policy and its realized prediction are deterministic measurable functions of the actual observed block values (plus permitted internal randomness), independent of which underlying law was used to generate those values.
+
+The predictor is a conditional mean of $f$ under $\nu_z$, so both $f$ and $\widehat f$ have norm at most $B$. Thus their squared difference is in $[0,4B^2]$, even when viewed under the actual law $\mu_z$. Its expectation changes by at most $4B^2\TV(\mu_z,\nu_z)\le4B^2\delta$. This holds for every feasible $z$; averaging over the actual separator law $\mu_S$ gives \eqref{risk}. The Hilbert-valued proof is identical after substituting $C_r$.
+\end{proof}
+
+\begin{corollary}[Two independent approximation errors]\label{posterior}
+Suppose the unknown bounded model response $f_\Theta$ is conditionally independent of the fresh state $X$ given prior evidence $D$, and let both $m_P(x)=\EE_{\Theta\sim P_D}f_\Theta(x)$ and $m_Q(x)=\EE_{\Theta\sim Q_D}f_\Theta(x)$ have degree at most two (for example, every model supported by either posterior is quadratic). If the observer uses an approximate posterior $Q_D$ with $\TV(P_D,Q_D)\le\epsilon$, then under independent posterior-value calls the projected predictor has excess squared error above the true-model noise floor at most
+\[
+\bigl(\sqrt\eta+2B\epsilon\bigr)^2+4B^2\tanh(\Lambda/4).
+\]
+Here $\eta$ is the certified reference-law observation/estimation accuracy, and all evaluation, sampling and verification costs remain distinct resources.
+\end{corollary}
+\begin{proof}
+The true and approximate posterior means differ pointwise by at most $2B\epsilon$. Minkowski's inequality transfers any reference-law $L^2$ approximation of the latter with error $\sqrt\eta$ to the true mean with error at most $\sqrt\eta+2B\epsilon$. After radial clipping to the radius-$B$ ball, changing reference state law to actual state law incurs at most $4B^2\delta$. The irreducible true-model variance separates by conditional orthogonality.
+\end{proof}
+
+\section{A connected same-oracle lower bound}
+\begin{theorem}[Connected star-plus-path frontier]\label{lower}
+Fix $0<t<1$, let $v=1-t^4$, and let $m\ge1$. Let $Z$ be a fair latent hub. Conditional on $Z=z$, let $X_1,\dots,X_{2m}$ have reference independent signs of mean $tz$. Define the \emph{actual connected source} by multiplying the conditional reference weights by the strictly positive path factors $1+\epsilon X_iX_{i+1}$ for $i=1,\dots,2m-1$, then renormalizing, where
+\[\epsilon=\frac{v}{128m^2}>0.\]
+For the bounded, algebraic-degree-two observable
+\[
+f_m(X)=\frac1m\sum_{j=1}^m X_{2j-1}X_{2j},\]
+any randomized fully adaptive coordinate-reading policy, even if it receives $Z$ for free, attaining true squared prediction risk at most $\eta=v/(2m)$ must read at least $m/4=v/(8\eta)$ distinct leaves in expectation.
+\end{theorem}
+\begin{proof}
+The residual graph after observing $Z$ is a positive-interaction path, hence genuinely connected; all source configurations have positive probability. In the independent-leaf reference law, each entirely unobserved pair contributes independent conditional variance $v/m^2$. Even under adaptive stopping, an unread pair remains independent of the observation transcript; observing $r$ distinct leaves can touch at most $r$ pairs. Hence every policy obeys
+\[\mathcal R_\nu\ge\frac{v}{m^2}(m-\EE_\nu r).\]
+The path potential has total log-oscillation $\Lambda=(2m-1)\log\frac{1+\epsilon}{1-\epsilon}$. Since $\epsilon\le1/2$, $\log\frac{1+\epsilon}{1-\epsilon}\le4\epsilon$, and $\tanh(u)\le u$, Lemma~\ref{tv} yields $\delta\le(2m-1)\epsilon\le v/(64m)$.
+
+Without loss of generality clip predictions to $[-1,1]$. Coupling complete source vectors and policy coins gives $|\mathcal R_\mu-\mathcal R_\nu|\le4\delta$ and $|\EE_\mu r-\EE_\nu r|\le2m\delta$ for the same policy. Thus $\mathcal R_\mu\le v/(2m)$ forces
+\[
+\EE_\mu r\ge \frac m2-\frac{4m^2\delta}{v}-2m\delta
+\ge\frac{7m}{16}-\frac1{32}\ge\frac m4.
+\]
+The last inequality holds for every $m\ge1$. This is a lower bound against \emph{all} adaptive policies under the very same real-coordinate read interface used by Theorem~\ref{main}.
+\end{proof}
+
+\section{Hereditary structural influence under the true dependent law}
+The preceding observation theorem works through a reference predictor. A distinct structural consequence concerns the **actual conditional-resampling influences**. The same positive cross-factor contract persists after any history of individual-coordinate observations, so the discrepancy does not accumulate with the number of observations.
+
+\begin{lemma}[Conditional-variance and influence stability]\label{stable}
+For laws $\rho,\sigma$ on the same finite product with $\TV(\rho,\sigma)\le\delta$, and an $H$-valued observable bounded by $B$ under both laws,
+\[
+|\Var_\rho(f)-\Var_\sigma(f)|\le4B^2\delta,
+\qquad |I_i^\rho(f)-I_i^\sigma(f)|\le4B^2\delta,
+\]
+where $I_i^\rho(f)=\EE_\rho\|f-\EE_\rho[f\mid X_{-i}]\|^2$.
+\end{lemma}
+\begin{proof}
+Both variance and coordinate influence are optimal squared-prediction risks, respectively over constant predictors and over functions of $X_{-i}$. Project any candidate predictor into the closed radius-$B$ Hilbert ball; this cannot increase its pointwise squared error to $f$, and it keeps the loss in $[0,4B^2]$. The expected loss of every such candidate changes by at most $4B^2\delta$ between the two laws. Taking infima on both sides proves the result, without comparing their conditional distributions pointwise.
+\end{proof}
+
+\begin{theorem}[Hereditary approximate Q2 under weak cross-factors]\label{hereditary}
+Under the source and Q2 premises of Theorem~\ref{main}, after observing the supplied separator $S$ and **any further individual coordinates**, let $\mu_h$ be the actual conditional source and $\nu_h$ the corresponding reference independent-block conditional source. Write $V_h=\Var_{\mu_h}(f)$ and $M_h=\max_{j\,\mathrm{unread}}I_j^{\mu_h}(f)$. Then
+\begin{equation}\label{approxq2}
+\boxed{\bigl(V_h-4B^2\delta\bigr)_+^2\le C_2B^2\bigl(M_h+4B^2\delta\bigr),\qquad \delta=\tanh(\Lambda/4).}
+\end{equation}
+For Hilbert output dimension $r$, replace $C_2$ by $C_r$.
+\end{theorem}
+\begin{proof}
+Restrict every cross factor $\psi_F$ to the actual observed values. Its maximum/minimum ratio on the remaining support can only decrease, so the ratio certificate remains $R$. Lemma~\ref{tv} gives $\TV(\mu_h,\nu_h)\le\delta$ **for every feasible adaptive history**; no union bound over histories is needed. Lemma~\ref{stable} gives $\Var_{\nu_h}(f)\ge(V_h-4B^2\delta)_+$ and $\max_jI_j^{\nu_h}(f)\le M_h+4B^2\delta$. Apply the original independent-product Q2 inequality to $\nu_h$, which still has independent remaining blocks and degree at most two.
+\end{proof}
+
+This inequality has an additive dependence floor. It is not a positive dimension-free quadratic influence law for every connected Gibbs measure: when the lower variance is comparable to $B^2\sqrt\delta$, the guaranteed coordinate signal may be zero. The exact hereditary structure and locally checkable error budget are the contributions of this reduction; its norm-stability ingredient is elementary.
+
+\section{Verification and novelty boundary}
+A finite, independently written Fraction checker exhaustively evaluated 36 connected rational star-plus-path models and all $2^{2m}$ fixed reading subsets for $m\le3$: 2,365 exact assertions of conditional normalization, sharp ratio-to-TV bounds, prediction risk stability and unobserved-pair risk. A separate exact Bellman implementation evaluated 48 adaptive stopping/reading problems against the \emph{true connected posterior} and passed 13,170 assertions. A third checker exhaustively enumerated 3,636 conditional histories over 20 connected rational models and passed 17,652 exact checks of hereditary variation, influence stability, and inequality~\eqref{approxq2}. These are finite falsifiers, not substitutes for the universal derivations above.
+
+Classical cutset conditioning and Rao--Blackwellization already establish structural inference gains from conditioning on a small set of variables \cite{mateescu,dechter}. Simple likelihood-oscillation perturbation principles likewise precede the present note \cite{doucet}. The paper's scope is the explicit transfer to **Q2-limited coordinate observation**, with all dependence, implementation and source-fidelity payments visible. The general high-temperature connected-influence inequality and a tight posterior-model-evaluation lower bound remain separate, open problems.
+
+\begin{thebibliography}{9}
+\bibitem{mateescu} R. Mateescu and R. Dechter, \emph{AND/OR Cutset Conditioning}, IJCAI (2005), pp. 230--234.
+\bibitem{dechter} B. Bidyuk and R. Dechter, \emph{Cutset Sampling for Bayesian Networks}, JAIR 28 (2007); see also arXiv:1110.2740.
+\bibitem{doucet} A. Doucet, \emph{A Note on the Sensitivity of the Posterior Distribution to the Likelihood Function}, University of Oxford note (2025). \url{https://www.stats.ox.ac.uk/~doucet/doucet_notesensitivityposteriortolikelihood.pdf}.
+\bibitem{q2} NIGHTFALL repository, \emph{Q2 source preservation without discrete owned-neighbor reconstruction}, source version 2026-11-13, \url{https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/2026-11-quadratic-law-free-audit/Q2_SOFT_OWNERSHIP_SOURCE_NOISE_BRIDGE_20261113.md}.
+\end{thebibliography}
+\end{document}

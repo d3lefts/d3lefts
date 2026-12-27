@@ -1,0 +1,35 @@
+{
+  "alphabet_sizes": [
+    2,
+    3,
+    2
+  ],
+  "check": "exhaustive_boolean_2x3x2_nonuniform",
+  "claim": "max_i I_i(g) >= Var(g) / degree(g)^3",
+  "degree_counts": {
+    "0": 2,
+    "1": 10,
+    "2": 334,
+    "3": 3750
+  },
+  "laws": [
+    [
+      "1/7",
+      "6/7"
+    ],
+    [
+      "1/5",
+      "3/10",
+      "1/2"
+    ],
+    [
+      "4/5",
+      "1/5"
+    ]
+  ],
+  "minimum_exact_margin": "0",
+  "minimum_exact_ratio": "1",
+  "scope_warning": "Finite 12-cell enumeration only; not a universal proof.",
+  "tables": 4096,
+  "verified": true
+}

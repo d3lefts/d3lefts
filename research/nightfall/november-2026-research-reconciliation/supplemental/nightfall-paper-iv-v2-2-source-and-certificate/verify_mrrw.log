@@ -1,0 +1,4 @@
+PASS Q=3 lower length coefficient=1767/625 diagonal margin > 2.21307107e-05
+PASS Q=5 lower length coefficient=1217/500 diagonal margin > 3.25130955e-05
+PASS Q=9 lower length coefficient=11031/5000 diagonal margin > 1.38524499e-05
+PASS Q=16 lower length coefficient=10401/5000 diagonal margin > 5.96602085e-06

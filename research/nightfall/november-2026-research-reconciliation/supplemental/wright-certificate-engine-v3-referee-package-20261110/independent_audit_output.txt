@@ -1,0 +1,5 @@
+EXACT-PROBABILITIES + SQRT-FLOAT, distinct implementations
+all inputs: 4 output maps: 14 row sets checked: 14912
+all-pairs tests: 59648
+largest lhs-rhs residual 0.0 violations: 0
+degree-2 exact-recovery counterexample: AND(x1,x2) requires 2 fixed coords vs purported >=3 for d=2

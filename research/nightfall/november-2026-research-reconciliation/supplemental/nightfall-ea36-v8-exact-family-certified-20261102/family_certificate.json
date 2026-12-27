@@ -1,0 +1,27 @@
+{
+  "family": "h_alpha=(1-alpha)*h + alpha*zero_padded_5_cell_box_average(h)",
+  "alpha_range": "[0,1]",
+  "split_alpha_a": "25/34359738368",
+  "split_alpha_b": "1/134217728",
+  "three_lags": [
+    -8633,
+    -23128,
+    14144
+  ],
+  "verified_assertions": [
+    "mass conservation and admissibility",
+    "p1 decreases on [0,a]",
+    "p2 increases on [a,b]",
+    "p3 concave with both endpoints greater than old bound on [b,1]",
+    "p2(a) >= p1(a)",
+    "new exact candidate gain<= upper bound"
+  ],
+  "family_maximum_possible_improvement": "43819781437049166054451380118345/730750818665451459101842416358141509827966271488",
+  "candidate_improvement": "2703093984100625791712209400789/45671926166590716193865151022383844364247891968",
+  "residual_to_family_upper_bound": "570277691439153387056029705721/730750818665451459101842416358141509827966271488",
+  "global_exclusion": false,
+  "scope": "fixed v7 witness, five-cell uniform smoothing, convex mixtures alpha in [0,1]",
+  "family_ceiling_decimal": "5.9965422299595822401839831379851536022782359489334272545926723132E-17",
+  "candidate_gain_decimal": "5.9185022638216537714253479652017601122836031676566992019239831696E-17",
+  "residual_decimal": "7.8039966137928468758635172783393489994632781276728052668689143591E-19"
+}

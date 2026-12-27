@@ -1,0 +1,4 @@
+n=6, couplings=[2, -1, 2, 0, 0, 0]: 4824 labelled posets; S_n=12209/425; 2+2 variation=20371/366270; classical=11743/240570; all suffix inequalities PASS
+n=6, couplings=[5, -2, 1, -1, 2, -1]: 4824 labelled posets; S_n=169387/12; 2+2 variation=134989/2540805; classical=8101/201250; all suffix inequalities PASS
+n=6, couplings=[1, 1, 1, 1, 1, 1]: 4824 labelled posets; S_n=1; 2+2 variation=901/30720; classical=901/30720; all suffix inequalities PASS
+Minkowski 1+1 diamond: exact induced 2+2 probability = 1/24

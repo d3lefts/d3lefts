@@ -1,0 +1,650 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{enumitem,array}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0.35em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Causal Spectral Projection}\rhead{\small CSP / v7.0}\cfoot{\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\E}{\mathcal E}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{\vspace{-1.1cm}\textbf{Causal Spectral Projection}\\[5pt]\large Spectral Geometry, Equilibrium Dynamics,\\[2pt] and Quantum Geometric Fluctuations}
+\author{Devin J. Wright\\[2pt]\small Independent researcher}
+\date{26 November 2026 \quad $\cdot$ \quad Version 7.0 (integrated final preprint)}
+\hypersetup{pdftitle={Causal Spectral Projection: Spectral Geometry, Equilibrium Dynamics, and Quantum Geometric Fluctuations},pdfauthor={Devin J. Wright},pdfsubject={Research manuscript, version 7.0}}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\begin{abstract}
+Causal Spectral Projection (CSP) studies a family of phase-resolved spectral responses of relational corner areas, organized by first moments, equilibrium variations and second cumulants. In a calibrated smooth correspondence geometry, twenty explicitly specified smooth nonnegative angular probes in three timelike frames determine the complete local Riemann tensor from fourth-order clock-normalized corner coefficients; both counts are minimal for this linear interface. Affine null-cone data have a smaller information content: nine coefficients recover trace-free Ricci curvature, while vacuum sixth-order coefficients recover Bel--Robinson and Petrov information and Weyl curvature modulo duality. We characterize the formal optical kernels, give explicit stability estimates, and show that uncompensated weighted geometric stationarity is compatible with all Einstein curvatures exactly for quadrupole-free weights. Fixed-volume geometry connects to Jacobson's entanglement-equilibrium postulate, conditionally giving Einstein dynamics and vacuum spectral consistency. Rotational covariance yields a harmonic fluctuation decomposition, a linearity sum rule and a fixed-area correlation law. In a finite angular-cutoff shockwave oscillator model, phase stationarity and entropy maximization at fixed occupation select a thermal benchmark with spectral ratios $c_\ell/c_0=1/(\ell^2+\ell+1)$ on retained sectors. Canonical squeezes show why the algebra alone cannot select those ratios. We distinguish normalized density covariance from dimensionless area covariance, give conditional probe ratios and a curvature-resolution bound, and formulate a common variational principle as a conjecture. The classical curvature results, correspondence assumptions, physical models and conjectures are distinguished throughout. Physical control, off-shell source-algebra construction, state selection and causal emergence remain open; no completed unification or unique new-physics prediction is claimed.
+\end{abstract}
+\noindent\textbf{Keywords:} quantum gravity; spectral geometry; causal diamonds; curvature tomography; entanglement equilibrium; quantum fluctuations; phase retrieval.
+
+\noindent\textbf{Status.} Integrated final preprint, version 7.0. Author-side proofs and exact finite checks, with non-author AI-assisted critique of v4--v6 (Claude and Gemini). Not externally human-refereed, Lean-certified or experimentally validated. Classical theorems and finite algebra are mathematical results under stated hypotheses; physical inverses are conditional on correspondence and control; fluctuation values are model benchmarks; the common principle is conjectural.
+
+\clearpage\setcounter{tocdepth}{1}{\small\tableofcontents}\clearpage
+\section{Introduction and scope}
+The motivating hypothesis is that observable interference encodes coherent spectral information retained under physically admissible restrictions of quantum observables. We seek a version of this hypothesis that specifies both an observable and a reconstruction map. A projection metaphor alone supplies neither. In particular, a metric on a state space is not necessarily a spacetime metric, and reproducing a metric does not establish its dynamical field equations.
+
+Existing programs already relate geometry and quantum information. Van Raamsdonk connects spacetime connectivity to entanglement \cite{vr}; Ryu--Takayanagi relate boundary entropy to bulk extremal area in holography \cite{rt}; entanglement-wedge reconstruction identifies conditions for recovering bulk operators from boundary subregions \cite{dhw}. Observer-dressed algebras in de Sitter spacetime are developed in \cite{clpw}. CSP does not claim priority for these ideas. Its specific proposed interface is different: phase-resolved spectral responses of relational gravitational corner areas, followed by local inverse maps for metric scale and curvature. We give the map and its error terms rather than asserting that information generically creates geometry.
+
+Chandrasekaran's recent proposal \cite{chandra}, especially Sections 3.5--3.6, 4.1--4.4 and 5.2, supplies a motivating observable and a gluing setting. It starts from constrained four-dimensional vacuum general relativity, not from a pregeometric theory. We do not use its claimed finite-dimensionality, entropy calculation, or one-loop dynamics as lemmas; the present reconstruction is conditional only on a suitable area observable, its boost action, calibration, and a classical correspondence assumption. The preprint has not been independently verified here.
+
+The causal-order objection is essential. The Hawking--King--McCarthy--Malament results identify conformal structure from chronology under appropriate distinguishing and regularity hypotheses \cite{hkm,malament,surya}. Therefore we explicitly separate two ambitions: \emph{CSP-A}, reconstructing scale and metric given a causal/conformal structure; and \emph{CSP-B}, deriving causal structure and dynamics from a pregeometric operational theory. CSP-A now includes conditional metric and curvature inverse theorems and a spectral characterization of vacuum dynamics. CSP-B, the independent derivation of causal order and a quantum vacuum-selection law, remains open. We use signature $(-,+,+,+)$ and set $c=1$.
+\paragraph{Notation and normalization.} $R_{abcd}$ denotes Riemann, $R_{ab}$ Ricci, $R$ scalar curvature, $S_{ab}$ trace-free Ricci, $C_{abcd}$ Weyl, and $\Lambda$ the cosmological term. $\mathcal T$ is the optical screen matrix and $\mathcal B$ the Bel--Robinson tensor; $T$ in Section 2 denotes a continuation map, while $T_q$ is the oscillator quadrature. $r$ is affine radius, $s$ proper-time half-duration, and $\ell$ volume radius when used as a length (a harmonic degree when used as a subscript). $\langle f\rangle=(4\pi)^{-1}\int f\,d\Omega$. $A_f$ denotes total weighted area, $a_f=A_f/(4\pi)$ normalized density; $K_f^A=\widehat A_f/(4G_N\hbar)$. The corresponding covariance strengths are $c_j$ for $K^A$ and $b_j$ for $a$. The symbol $f$ is a weight, not the shockwave Green kernel. We use $\operatorname{Cov}$ for the symmetrized covariance. In geometric statements the Riemann sign is the one used in the Jacobi equation below. The observable family is unified by the area--boost architecture, not by identity of all its operators.
+
+\section{Operational foundations}
+\begin{definition}[Admissible experiments and causal continuation]
+Let $\mathfrak A$ be a unital observable algebra (a finite-dimensional $C^*$-algebra in the finite models below) and let $\mathcal S$ be a designated class of normalized positive states. An admissible experiment is an effect $0\leq E\leq 1$ in a specified accessible subalgebra, together with a physically allowed preparation and control protocol. Let $\mathcal C$ be a family of unital completely positive Heisenberg maps representing available deterministic continuations, including the identity, closed under all compositions within this single algebra, and preserving $\mathcal S$ under state pullback: $\omega\circ T\in\mathcal S$. In a multisector theory these maps must be typed; the following result is restricted to the single-algebra case. Put
+\begin{equation}
+W=\operatorname{span}_{\R}\{T(E):T\in\mathcal C,\ E\in\E\}\subseteq\mathfrak A_{\rm sa},\qquad
+\omega\sim\nu\iff \omega|_W=\nu|_W.
+\end{equation}
+Here $\E$ is the allowed effect set; its choice, not an arbitrary algebraic closure, specifies physical accessibility. Instrument outcomes may be represented by unnormalized completely positive branches with their outcome probabilities; postselected nonlinear updates are not assumed in this definition.
+\end{definition}
+The Born rule $p(E|\omega)=\omega(E)$ is an assumption. Coherent control is an additional assumption, not a consequence of complete positivity. A physically instantiated version must specify charge matching, constraints, reference systems, and admissible controls rather than treating every element of an abstract operator algebra as implementable.
+\begin{proposition}[Continuation quotient and operational metric]
+\textup{[\textsc{Theorem}]} The relation $\sim$ is preserved under every continuation $T\in\mathcal C$. Moreover
+\begin{equation}
+d(\omega,\nu)=\sup_{T\in\mathcal C,E\in\E}|\omega(T(E))-\nu(T(E))|
+\end{equation}
+is a metric on $\mathcal S/{\sim}$, bounded by one, and is nonincreasing under a common admissible continuation that maps $\mathcal S$ into itself.
+\end{proposition}
+\begin{proof}
+Every test belongs to $W$, so the supremum depends only on equivalence classes. Unital positivity ensures every pulled-back effect lies between zero and one. Composition closure implies $T(W)\subseteq W$, and the state pullback assumption ensures the quotient map is defined. The supremum obeys the triangle inequality by applying the scalar triangle inequality to every experiment, and vanishes exactly when the two states agree on the spanning family. Under a common continuation $S$, each test becomes $S\circ T(E)$, a member of the original test family. This proves contraction and equivalence preservation.\end{proof}
+This metric is an operational distance between preparations, not a Lorentzian spacetime interval. It answers the triangle-inequality requirement without conflating the two geometries. Static equivalence can be strictly weaker: on a qubit the states $|+\rangle,|-\rangle$ agree on computational-basis effects, but a Hadamard continuation makes them perfectly distinguishable. A causal theory must retain the continuation-sensitive quotient.
+
+For finite experiments $E_j$ (possibly pulled back by continuations), let $M(X)_j=\tr(E_jX)$ on Hermitian differences in a real subspace $V$ with Hilbert--Schmidt inner product. Then $Q=M^*M$ is positive and $\operatorname{rank}Q\geq (\tr Q)^2/\tr Q^2$ when $Q\neq0$, by Cauchy--Schwarz on its nonzero eigenvalues. Stable reconstruction on $V$ requires the stronger condition $Q\succeq\alpha I_V$ for $\alpha>0$, giving $\norm{X}_2\leq\norm{M(X)}_2/\sqrt\alpha$. Rank coverage alone is insufficient. This finite linear-algebra fact motivates active design of admissible spectral experiments; it does not establish that any such design is gravitationally realizable.
+\section{The gravitational spectral interface}
+In \cite[Secs.~4.2 and 5.2, Eq.~(4.12a) and App.~D.2]{chandra}, a relative corner boost of rapidity $\eta$ acts on intermediate states as $e^{i\eta\hat s/(2\pi)}$, with area variable $\hat s=\hat A/(4G_N\hbar)$. Thus the motivating generator is $\hat A/\kappa$, where $\kappa=8\pi G_N\hbar$. Equation (5.32) of that work bounds a two-sided observable response in terms of the spectral spread of $\hat s$. Our proposed experiment differs: it attempts to recover the complex characteristic function itself, not merely the change in a graviton correlator.
+\begin{definition}[Phase-resolved corner response]
+Given a corner $S$ and positive self-adjoint area $\hat A_S$, assume that an allowed reference-assisted experiment implements a controlled relative boost and a calibrated phase comparison. In a state $\rho$, the ideal complex response is
+\begin{equation}\label{eq:gamma}
+\Gamma_S(\eta)=\tr(\rho e^{i\eta\hat A_S/\kappa})=\int e^{i\eta a/\kappa}\,d\mu_S(a).
+\end{equation}
+The measure $\mu_S$ is the state's probability measure under the spectral resolution of $\hat A_S$. In algebraic settings use the state functional rather than a density matrix, if the exponentials belong to the admissible algebra.
+\end{definition}
+For a standard control qubit initialized in $|+\rangle$, the controlled unitary $|0\rangle\langle0|\otimes I+|1\rangle\langle1|\otimes U$ gives the reduced control matrix with diagonal entries $1/2$ and off-diagonal entries $\overline\Gamma/2,\Gamma/2$. Its $X,Y$ expectations are $\Re\Gamma,\Im\Gamma$ respectively. This is standard Ramsey interferometry \cite{dorner,mazzola}; the novel research question is whether such phase calibration and control are physically admissible for gravitational corners. A simultaneous frame boost that is gauge, or a phase inaccessible because of superselection, cannot implement this experiment. A relative boost acting on intermediate states does not alone establish physical coherent control.
+
+\begin{proposition}[Anchored transition response]\label{prop:anchor}
+\textup{[\textsc{Theorem}]} Let $U_\eta=e^{i\eta\hat A/\kappa}$ and $\alpha_\eta(a)=U_\eta aU_\eta^*$ for an allowed bounded transition operator $a$. If $|i\rangle$ is a normalized area eigenstate of known eigenvalue $A_i$ and $N=\norm{a|i\rangle}^2>0$, then
+\begin{equation}\label{eq:anchor}
+\frac{\langle i|a^*\alpha_\eta(a)|i\rangle}{N}
+=e^{-i\eta A_i/\kappa}\langle\psi|U_\eta|\psi\rangle,
+\qquad |\psi\rangle=\frac{a|i\rangle}{\sqrt N}.
+\end{equation}
+If the real and imaginary parts of the bounded product $a^*\alpha_\eta(a)$ are admissible, their expectations determine the relative area characteristic function. A calibrated $A_i$ then restores the absolute one. With no anchor, the replacement $\hat A\mapsto\hat A+cI$ leaves every $\alpha_\eta$ and hence every such transition correlation unchanged.
+\end{proposition}
+\begin{proof}
+Since $U_\eta^*|i\rangle=e^{-i\eta A_i/\kappa}|i\rangle$, substitution and normalization give (\ref{eq:anchor}). Under a scalar shift, the unitary gains only a scalar phase which cancels in conjugation.\end{proof}
+This alternative follows directly from the structure of \cite[Eqs.~(4.12)--(4.14)]{chandra}, where Fourier smearing of boost-transformed insertions selects final area bands. It uses transition correlations rather than controlled global phase, but still requires accessible Hermitian quadratures, a suitable preparation, and an independently known area anchor. A shift of the area generator may violate other gravitational constraints; the shift obstruction concerns the data of the automorphism alone, not the entire gravitational theory. This alternative supplies a more source-specific candidate implementation of Definition 3.1; it does not prove that the required experiments or the correspondence limit are physical.
+
+For comparison, a two-path state correlated with environment states $|g_L\rangle,|g_R\rangle$ yields a cross term proportional to $\langle g_R|g_L\rangle$. If the alternatives differ by the unitary in (\ref{eq:gamma}), the overlap is the same characteristic function (up to convention). This is the precise link with the original interference hypothesis. It is not evidence for a hidden classical trajectory or a higher-dimensional spatial embedding.
+\begin{proposition}[Spectral identifiability and finite-phase error]\label{prop:phase}
+\textup{[\textsc{Theorem}]} Let $X=\hat A_S/a_0$ for a known reference area $a_0>0$; suppose its spectrum in the measured state is contained in $[0,K]$. Write $\phi(u)=\Gamma_S(\kappa u/a_0)$. The complex function $\phi$ on $\R$ uniquely determines the probability law of $X$. If $|\widetilde\phi(u)-\phi(u)|\leq\epsilon$ for some $u\neq0$, then
+\begin{equation}\label{eq:phaseerror}
+\left|\frac{\Im\widetilde\phi(u)}{u}-\mathbb E X\right|
+\leq \frac{K^3u^2}{6}+\frac{\epsilon}{|u|}.
+\end{equation}
+Also $-(|\phi|^2)''(0)/2=\var(X)$.
+\end{proposition}
+\begin{proof}
+Uniqueness follows from the uniqueness theorem for characteristic functions (or on compact support from moments and polynomial density). Apply $|\sin y-y|\leq |y|^3/6$ under the spectral integral and add the measurement error. For the last identity use independent copies $X,X'$ and $|\phi(u)|^2=\mathbb E e^{iu(X-X')}$; their difference has second moment $2\var(X)$. Bounded support justifies differentiation.\end{proof}
+For $K,\epsilon>0$, the displayed upper bound is minimized over positive $u$ at $u=(3\epsilon/K^3)^{1/3}$ (set $K^3u/3-\epsilon/u^2=0$), with value $(3^{2/3}/2)K\epsilon^{2/3}$. This assumes access to that phase and a uniform error budget; a restricted boost range or phase-dependent calibration error must be included separately. Measuring only visibility does not determine the mean.
+\section{A no-go theorem for intensity-only geometry}
+\begin{theorem}[Homometric spectral shadows]\label{thm:homometric}
+\textup{[\textsc{Theorem}]} Even with both support endpoints fixed, two area distributions on three distinct levels can have identical squared visibilities at every boost, distinct means, and no reflection equivalence. Three levels are minimal for this anchored, non-reflection ambiguity. An equal-weight six-level example also exists.
+\end{theorem}
+\begin{proof}
+First take the probability vectors $(3,19,28)/50$ and $(12,31,7)/50$ on the common support $\{0,1,2\}$. Their unnormalized nonnegative-lag autocorrelations are $(1154,589,84)$ in both cases, so the squared moduli of their characteristic functions are identical. Their means are $3/2$ and $9/10$; they are not reflections. With fixed distinct endpoints and two positive weights $p,1-p$, intensity determines $p(1-p)$, hence the unordered weights. The only ambiguity is reflection. One level with a fixed endpoint has no ambiguity. A common positive shift preserves the example and can avoid zero area. This proves minimality for this specific anchored ambiguity, not for general intensity nonidentifiability (a shift alone already suffices).
+
+For a second, equal-weight example, take equal masses on Bloom's classical homometric sets \cite{bloom}
+\begin{equation}
+L=\{0,1,4,10,12,17\},\qquad R=\{0,1,8,11,13,17\}.
+\end{equation}
+Both lists of positive pairwise differences, with multiplicity, are
+\[1,2,3,4,5,6,7,8,9,10,11,12,13,16,17.\]
+Hence the squared moduli of the characteristic functions, which are Fourier transforms of the signed difference laws, agree at all frequencies. The common endpoints force translation to be zero, and reflection about the common midpoint sends $L$ to $\{0,5,7,13,16,17\}\neq R$. Their means are $44/6$ and $50/6$. Realize each distribution by a diagonal six-dimensional operator and the normalized uniform superposition. Adding a common positive offset or scaling by a positive area unit preserves the obstruction.\end{proof}
+The six-level example is Bloom's 1977 obstruction; the minimal weighted three-level example was supplied in Claude's review of v0.1 and is checked here. Both are instances of standard autocorrelation ambiguity, not a priority claim in phase retrieval. The operational consequence for CSP is explicit: intensity detects difference spectra, not absolute area. Even the full complex response for one area operator cannot identify off-diagonal coherence or multiplicity in a degenerate eigenspace. For example $|+\rangle\langle+|$ and $I/2$ have identical spectral statistics for a diagonal qubit observable. To identify states, additional noncommuting accessible observables or continuations are indispensable.
+\section{Conditional conformal metric reconstruction}
+We now specify the geometry map. The chronological structure and a smooth calibrated representative $g_0$ of its conformal class are given. The unknown classical metric is $g=\Omega^2g_0$, with $\Omega>0$. Neither the identification of events nor the conformal representative is inferred from the boost data. The unknown local scale is the target.
+\begin{theorem}[Local cut reconstruction]\label{thm:cut}
+\textup{[\textsc{Theorem}]} Let $S_{p,r}$ be a family of known smooth compact spacelike two-surfaces of positive $g_0$-area $a_0(p,r)$, contained in neighborhoods shrinking to $p$ as $r\to0$. Assume calibrated phase-resolved responses as in Definition 3.1 and a normalized correspondence error
+\begin{equation}\label{eq:corresp}
+\left|\frac{\tr(\rho_{p,r}\hat A_{p,r})}{a_0(p,r)}-\frac{A_g(S_{p,r})}{a_0(p,r)}\right|\leq e_q(p,r),\quad e_q(p,r)\to0.
+\end{equation}
+Then the classical metric is uniquely determined in its given conformal class by
+\begin{equation}\label{eq:metric}
+\boxed{\quad g(p)=g_0(p)\lim_{r\to0}\frac{\kappa}{i\,a_0(p,r)}\Gamma'_{p,r}(0).\quad}
+\end{equation}
+The derivative exists, for example, under bounded spectral support for each $r$ (or a finite first moment). This formula assumes the phases, cut identifications, and $\kappa$ are calibrated.
+\end{theorem}
+\begin{proof}
+The induced two-metric scales by $\Omega^2$, so its area element scales by $\Omega^2$. The normalized classical area is the $g_0$-area average of $\Omega^2$ over the shrinking surface. By continuity it tends to $\Omega(p)^2$. Equation (\ref{eq:gamma}) gives $\kappa\Gamma'(0)/i=\tr(\rho\hat A)$; the correspondence error tends to zero. Combining proves the formula and uniqueness.\end{proof}
+This theorem separates a purely geometric identity from the physical input (\ref{eq:corresp}). It does not establish that an arbitrary family of cuts is admissible or that the required correspondence holds. In particular, fixed $\hbar$ may impose a lower operational resolution; a classical or semiclassical sequence with $r$ large relative to the quantum scale, rather than literal sub-Planckian measurement, may be required. The limiting procedure is a hypothesis, not a proved continuum limit.
+
+\begin{theorem}[Quantitative causal-diamond inverse]\label{thm:diamond}
+\textup{[\textsc{Theorem}]} On a four-dimensional patch with $g_0=-dt^2+d\mathbf x^2$, let $g=qg_0$, $q=\Omega^2>0$. Consider the causal diamond with tips $(t-r,\mathbf x)$ and $(t+r,\mathbf x)$, whose corner is $S_{p,r}=\{(t,\mathbf x+r\mathbf n):\mathbf n\in S^2\}$. The diamond is assumed to lie inside the patch with no external causal shortcuts. Suppose the spatial Hessian of $q$ on the ball has operator norm at most $H$, normalized area spectrum $X=\hat A/(4\pi r^2)$ lies in $[0,K]$, and (\ref{eq:corresp}) holds. With $u=\eta\,4\pi r^2/\kappa\neq0$, let $\widehat q=\Im\widetilde\Gamma(\eta)/u$. Then
+\begin{equation}\label{eq:bound}
+\boxed{\left|\widehat q-q(p)\right|\leq \frac{Hr^2}{2}+e_q(p,r)+\frac{K^3u^2}{6}+\frac{\epsilon}{|u|}.}
+\end{equation}
+Thus phase-resolved area data determine the conformal metric with an explicit error budget. Two different conformal factors whose values differ by more than the sum of their error budgets at a common point cannot be consistent with the same estimate.
+\end{theorem}
+\begin{proof}
+Positive conformal rescaling preserves null cones and local chronological relations. In the stated chart the reference cut is the indicated sphere of area $4\pi r^2$. Hence
+\begin{equation}\label{eq:mean}
+\frac{A_g(S_{p,r})}{4\pi r^2}=\frac1{4\pi}\int_{S^2}q(t,\mathbf x+r\mathbf n)\,d\omega(\mathbf n).
+\end{equation}
+Taylor expand $q$ along each spatial radius. The first-order term integrates to zero; the remainder in absolute value is bounded by $Hr^2/2$. Add the correspondence and phase errors using Proposition~\ref{prop:phase}. The final claim follows from the triangle inequality.\end{proof}
+The map is coordinate-dependent in its intermediate normalization but recovers a tensor: under a different supplied representative $g'_0=\lambda^2g_0$ and the same physically identified shrinking cuts, the ratio of reference areas tends to $\lambda(p)^2$, so $q' g'_0=qg_0$. Absolute units require a calibrated area unit. Relative metric stability follows pointwise from (\ref{eq:bound}); curvature stability requires additional derivative control, addressed below. Chronological reconstruction results justify the input conformal class only under their own hypotheses. CSP has not derived causal order from quantum data. Small-diamond geometry and curvature expansions already have a substantial literature \cite{gibbons}; the proposed bridge here is the phase-resolved readout and explicit error budget, not the discovery of small-diamond geometry.
+\section{Finite-dimensional model and curved-space test}
+\subsection{A calibrated two-level model}
+Take $q>0$, $a_0=4\pi r^2$, and a two-level area operator with eigenvalues $a_0(3q/4,5q/4)$. Use equal spectral weights. Then $\mathbb E X=q$, $\var(X)=q^2/16$, and the exact response is
+\begin{equation}\label{eq:two}
+\phi(u)=e^{iuq}\cos(uq/4),\qquad |\phi(u)|^2=\cos^2(uq/4).
+\end{equation}
+The calibrated mean phase recovers $q$; contrast alone in this restricted family also carries $q$ through the imposed ratio of gap to mean, but that inference fails for the unrestricted class by Theorem~\ref{thm:homometric}. A constant shift of both eigenvalues leaves contrast unchanged. Equation (\ref{eq:two}) is a synthetic toy, not a quantization of a gravitational diamond. In particular its parameters deliberately encode a target metric; it tests the inverse map, not the emergence of geometry or a prediction of the area spectrum.
+\subsection{Distinguishing two metrics with identical causal order}
+For $t<0$, compare the Minkowski representative with the conformal de Sitter patch
+\begin{equation}
+g_{\mathrm{dS}}=\frac{-dt^2+d\mathbf x^2}{H_0^2t^2},\qquad H_0>0.
+\end{equation}
+Both have the same local causal order. The Minkowski normalized corner area is one; for de Sitter it is exactly $q(t)=1/(H_0t)^2$ for every contained diamond, because the sphere is at constant $t$. Thus the phase slope differentiates the two except at a point where their scale coincides. For example $H_0=1,t=-2$ in chosen units yields $q=1/4$, instead of one. These are classical model predictions for the normalized mean, conditional on (\ref{eq:corresp}); they are not a new departure from general relativity.
+
+The recovered conformal factor also gives the scalar curvature in the smooth conformally flat regime:
+\begin{equation}\label{eq:curv}
+R[g]=-6\Omega^{-3}\Box_0\Omega,\qquad \Box_0=-\partial_t^2+\Delta_{\mathbf x}.
+\end{equation}
+For Minkowski this is zero. For $\Omega=-1/(H_0t)$, $\Box_0\Omega=2/(H_0t^3)$, so $R=12H_0^2$. This checks that the reconstructed metric has the intended nonzero Lorentzian curvature; it does not establish that the de Sitter metric is a solution of the vacuum model without a cosmological constant. De Sitter is used solely as an inverse-geometry control.
+\begin{proposition}[Curvature consistency under resolved noise]
+\textup{[\textsc{Theorem}]} Suppose $\Omega$ is positive and $C^4$ in a conformal Minkowski chart, and estimates of $q$ at the center and eight coordinate neighbors at step $h$ have uniform error $\delta_h=o(h^2)$. If $q\geq q_{\min}>0$ on that neighborhood, then computing $\widehat\Omega=\sqrt{\widehat q}$ and replacing $\Box_0$ by its centered coordinate difference stencil in (\ref{eq:curv}) gives a consistent estimate of $R[g](p)$ as $h\to0$.
+\end{proposition}
+\begin{proof}
+For sufficiently small $h$, estimates are positive and $|\widehat\Omega-\Omega|\leq\delta_h/\sqrt{q_{\min}}$, by factoring the difference of squares. The sum of absolute stencil weights is at most $16/h^2$ in four dimensions. Therefore the perturbation is $o(1)$; the smooth stencil truncation is $O(h^2)$ by Taylor expansion. The factor $\widehat\Omega(p)^{-3}$ tends to $\Omega(p)^{-3}$, proving consistency.\end{proof}
+This shows why mere pointwise metric reconstruction is not enough for a claim about curvature. The error in (\ref{eq:bound}) must decrease faster than $h^2$, e.g. along a suitable multi-scale classical limit. No proof of physical feasibility of those rates is supplied.
+\section{Relative spectral calibration and its limits}\label{sec:relative}
+The anchored correlation in Proposition~\ref{prop:anchor} can be generalized to many transitions. This is a direct application of task-sufficient representation and continuation observability developed in NIGHTFALL \cite{nf1231,nf467}. It is not necessary to assume that all charge sectors can be coherently coupled.
+\begin{theorem}[Relative-area identifiability and sharp noise bound]\label{thm:graph}
+\textup{[\textsc{Theorem}]} Let $a\in\R^N$ be the vector of labeled area eigenvalues in a finite common representation. For every allowed, labeled transition $i\to j$ with nonzero matrix element, suppose the signed boost frequency is resolved. In area units the resulting data are $y=Ba$, where $B$ is the oriented incidence matrix of the transition graph. Then $c^Ta$ is identifiable for arbitrary $a$ if and only if $\sum_{i\in C}c_i=0$ on every connected component $C$. For an identifiable target and Euclidean noise $\|e\|_2\leq\epsilon$, the sharp worst-case absolute error over $a\in\R^N$ is
+\begin{equation}\label{eq:grapherr}
+\inf_g\sup_{a,e}|g(Ba+e)-c^Ta|=\epsilon\|(B^\dagger)^Tc\|_2.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Each edge gives $a_j-a_i$ by the boost automorphism of \cite[Eq.~(4.12a)]{chandra}. The kernel of $B$ consists of componentwise constants; the target is identifiable exactly when $c\perp\ker B$. The minimum-norm estimator is $c^TB^\dagger y$. For the lower bound, take $a=\pm B^\dagger e$ with opposite noise $\mp e$, where $e$ is in the image of $B$ and maximizes the absolute linear response on the radius-$\epsilon$ ball. Both observations equal zero and the target values are opposite. The triangle inequality proves the lower bound for arbitrary estimators. The zero-target case is immediate.
+\end{proof}
+Positivity alone does not eliminate scalar shifts: a large positive common shift can make both indistinguishable examples positive. The exact minimax assertion uses an unbounded real parameter set; bounded prior sets can change the minimax value. Equation~(\ref{eq:grapherr}) does not assume that the transition graph, signed labels or calibration are supplied by gravity. These are separate physical requirements. An absolute target needs an anchor in every component on which the target has nonzero total weight, or additional constraints on the offsets. In particular independent offsets at each cut can conceal even the conformal metric. The matched simultaneous boost gauge cancellation in \cite[Sec.~3.6]{chandra} is within one corner, not a proof of a common offset across radii.
+
+\begin{proposition}[Common-offset multiscale cancellation]\label{prop:offset}
+\textup{[\textsc{Theorem}]} Suppose a physically justified shared reference gives $M(r)=b+qr^2+cr^4+O(r^6)$ at three radii $r,2r,3r$, with unknown common $b$. Then
+\begin{align}
+\widehat q&=\frac{-13M(r)/24+2M(2r)/3-M(3r)/8}{r^2}=q+O(r^4),\\
+\widehat c&=\frac{M(r)/24-M(2r)/15+M(3r)/40}{r^4}=c+O(r^2).
+\end{align}
+Per-reading absolute errors bounded by $\epsilon$ add at most $4\epsilon/(3r^2)$ and $2\epsilon/(15r^4)$ respectively.
+\end{proposition}
+\begin{proof}
+The two weight vectors have moments $(0,1,0)$ and $(0,0,1)$ on the monomials $1,x,x^2$ at $x=1,4,9$. Their absolute sums are $4/3$ and $2/15$. The remainder gives the stated orders.\end{proof}
+An even expansion is essential for the stated bias orders; generic affine null-cone areas have odd powers as well. This proposition applies, for example, to the even spherical expansion in the conformal chart, after accounting for area normalization. It is not a license to assume a shared offset on neighboring cuts. For general null curvature the leading two-scale method below uses calibrated absolute moments, or relative data satisfying the graph criterion for that particular linear combination.
+
+\section{Null spectral curvature: an off-shell inverse}\label{sec:ricci}
+\paragraph{Off-shell starting point.} To test dynamics without circularity, we retain only the kinematic area--boost interface as motivation. The source preprint explicitly uses $R_{ab}\ell^a\ell^b=0$ in Eq.~(3.24) and its reduced constraint (3.25e); its full reduced algebra is therefore not an independently established off-shell quantum theory. We posit a family of boundary algebras, states and boost actions admitting a smooth Lorentzian correspondence limit, including metrics not satisfying Einstein's equations. We do not assert existence of a single interacting, gluing-consistent off-shell completion. Even the kinematic local area density must be promoted to a physically admissible smeared generator; the classical conjugacy in \cite[Secs.~3.2, 3.6, 4.2 and App.~A.2]{chandra} motivates this, but is not a proof of its quantum implementation.
+
+Fix a point $p$, a unit timelike vector, and a normalized future null vector $k=(1,n)$ in its Lorentz frame, $|n|=1$. Let $r$ be affine distance normalized by this frame. In a parallel orthonormal screen, let $J$ be the two-dimensional Jacobi matrix for a regular cone vertex, before caustics. With the curvature sign convention of \cite[Eq.~(3.23)]{chandra},
+\begin{equation}
+J''=-\mathcal T(r)J,\quad J(0)=0,\quad J'(0)=I,\quad \tr\mathcal T(0)=R_{ab}k^ak^b.
+\end{equation}
+Here $\mathcal T$ is the optical tidal matrix. The positive area density $j(r,n)=\det J(r)$ per unit initial solid angle satisfies
+\begin{equation}\label{eq:jacobi}
+j(r,n)=r^2-\frac{r^4}{6}R_{ab}k^ak^b+O(r^5).
+\end{equation}
+Indeed, $J/r=I-r^2\mathcal T(0)/6+O(r^3)$; taking the determinant proves the formula. This geometric identity is off-shell and is classical null-cone geometry \cite{grant,gibbons}.
+
+\begin{definition}[Calibrated angular spectral data]\label{def:angular}
+In this definition the weighted area is unnormalized (solid-angle integral, not spherical mean). For a real smooth angular weight $f$, suppose a self-adjoint smeared area generator $\widehat A_f(r)$ and its calibrated phase response $\Gamma_f(\eta,r)$ are accessible. The signed weight may instead be realized by subtracting two positive-weight mean data. For finite first moment set
+\begin{equation}\label{eq:Mf}
+M_f(r)=\frac{\kappa}{i}\partial_\eta\Gamma_f(0,r),\qquad A_f(r)=\int_{S^2}f(n)j(r,n)\,d\Omega.
+\end{equation}
+Assume a correspondence error $M_f(r)-A_f(r)=o(r^4)$ in a calibrated classical scaling regime. For directional data write $M(r,n)$ for the corresponding density, if it exists and can be recovered with the stated accuracy. A point direction is an idealized datum, not a claim that an unsmeared quantum local operator exists.
+\end{definition}
+The normalization of affine distance and solid angle uses a supplied relational frame in the classical correspondence geometry. In particular it is not the reference coordinate radius used for the conformal inverse in Section~5. These are complementary inverse problems; a physical implementation must identify the two calibrations rather than assume the unknown metric for free.
+
+\begin{theorem}[Two-scale spectral Ricci reconstruction]\label{thm:ricci}
+\textup{[\textsc{Conditional}]} Under Definition~\ref{def:angular} and a smooth correspondence metric, the angular moment of the null Ricci tensor is
+\begin{equation}\label{eq:Q}
+\boxed{\mathcal Q_f=-\lim\frac{M_f(2r)-4M_f(r)}{2r^4}
+=\int_{S^2}f(n)R_{ab}k^ak^b\,d\Omega.}
+\end{equation}
+For normalized weighted means divide both $M_f,A_f$ and the right side by $4\pi$; the result is $\langle f R(k,k)\rangle$. For directional data the corresponding formula gives $\mathcal Q(n)=R_{ab}k^ak^b$. If the classical remainder in Eq.~(\ref{eq:jacobi}), after angular integration, is bounded by $C_fr^5$ at both radii, and the total mean-area errors by $e_f(r),e_f(2r)$, then the finite-scale estimate differs from the target by at most
+\begin{equation}\label{eq:riccierr}
+18C_fr+\frac{e_f(2r)+4e_f(r)}{2r^4}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The leading $r^2$ term cancels. The fourth-order coefficient is $(16-4)(-1/6)=-2$, and the fifth-order remainder is at most $(32+4)C_fr^5$. The error bound and limit follow by division.\end{proof}
+For a fixed $\kappa$, the directional expression is equivalently
+\[ -\lim\frac{\kappa[\Gamma'_{2r,k}(0)-4\Gamma'_{r,k}(0)]}{2ir^4}, \]
+with prime denoting rapidity derivative. If $\kappa$ varies along a semiclassical sequence, the calibrated moment form is the correct one. At each pair of radii the same $\kappa$ and affine calibration are required. With a uniformly bounded normalized spectral range, the phase bound (\ref{eq:phaseerror}) implies a mean-area error of order $r^2(K^3u^2/6+\epsilon/|u|)$ for reference area of order $r^2$. Thus Ricci recovery requires these dimensionless errors to be $o(r^2)$ in fixed length units, not merely $o(1)$.
+
+\subsection{Nine independent observables and stable reconstruction}
+Let $S_{ab}=R_{ab}-Rg_{ab}/4$ be the trace-free Ricci tensor. Since $g(k,k)=0$, $F(n)=\mathcal Q(n)=S_{00}+2S_{0i}n_i+S_{ij}n_in_j$. It has one monopole, three dipoles and five trace-free quadrupoles. The following two inverse maps address different measurement interfaces.
+\begin{theorem}[Minimal directional tomography]\label{thm:nine}
+\textup{[\textsc{Theorem}]} The six directions $n=\pm e_i$ and three directions $n=(e_i+e_j)/\sqrt2$, $i<j$, determine $S$ uniquely. Write $Q_i^\pm=F(\pm e_i)$, $Q_{ij}=F((e_i+e_j)/\sqrt2)$, and
+\begin{equation}
+s_i=(Q_i^++Q_i^-)/2,\qquad v_i=(Q_i^+-Q_i^-)/4.
+\end{equation}
+Then
+\begin{align}\label{eq:nineinverse}
+S_{00}&=\tfrac14(s_1+s_2+s_3),& S_{0i}&=v_i,\\
+S_{ii}&=s_i-S_{00},& S_{ij}&=Q_{ij}-\tfrac12(s_i+s_j)-\sqrt2(v_i+v_j),\quad i<j.\nonumber
+\end{align}
+Nine scalar linear observations are necessary for universal exact recovery on the trace-free symmetric tensor space. For data errors bounded componentwise by $\epsilon$, the sharp individual component error bounds for this inverse are
+\begin{equation}\label{eq:nineerr}
+|\delta S_{00}|\leq\tfrac34\epsilon,\quad |\delta S_{0i}|\leq\tfrac12\epsilon,\quad
+|\delta S_{ii}|\leq\tfrac54\epsilon,\quad |\delta S_{ij}|\leq(1+\sqrt2)\epsilon.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The trace-free condition is $S_{00}=\sum_i S_{ii}$. The axial measurements give $s_i=S_{00}+S_{ii}$ and $v_i=S_{0i}$, hence the first three formulae. The diagonal directions give the last. In the column basis $(S_{11},S_{22},S_{33},S_{01},S_{02},S_{03},S_{12},S_{13},S_{23})$, with rows in the stated pairwise order followed by $12,13,23$, the determinant is $256$: the final block is identity and the axial block reduces via pair sums/differences to $I+\mathbf1\mathbf1^T$ and $2I$. The dimension is nine, proving minimality among scalar linear measurements; no claim about arbitrary nonlinear encodings or experimentally optimal designs. Each stability constant is the absolute row sum of the inverse in raw data coordinates. For example the off-diagonal coefficients on the four axial readings are $-(1\pm\sqrt2)/4$ and the coefficient on $Q_{ij}$ is one; their sum of absolute values is $1+\sqrt2$. Choosing error signs to match an inverse row attains that row bound.\end{proof}
+These improve the looser $7\epsilon/4$ and $(2+\sqrt2)\epsilon$ diagonal and off-diagonal bounds in the parallel derivation. They are not claims of global optimality over direction sets. Equation~(\ref{eq:riccierr}) can be used as the componentwise input error for Eq.~(\ref{eq:nineerr}).
+
+\begin{proposition}[Nine smooth angular moments]\label{prop:angular}
+\textup{[\textsc{Theorem}]} For normalized spherical average $\langle\cdot\rangle$, let $a=R_{00}+\sum_iR_{ii}/3$, $b_i=R_{0i}$ and $C_{ij}=R_{ij}-\delta_{ij}\sum_kR_{kk}/3$. The smooth probes $1,n_i,n_in_j-\delta_{ij}/3$ (five independent quadratic combinations) yield
+\begin{align}
+a&=\langle F\rangle, & b_i&=\tfrac32\langle n_i F\rangle,\\
+C_{ij}&=\tfrac{15}{2}\langle(n_in_j-\delta_{ij}/3)F\rangle.
+\end{align}
+They determine $S$ by $S_{00}=3a/4$, $S_{0i}=b_i$, $S_{ij}=C_{ij}+a\delta_{ij}/4$. The kernel on all symmetric tensors is exactly the metric span.
+\end{proposition}
+\begin{proof}
+Expand $F=a+2b\cdot n+n^TCn$. Odd moments vanish; $\langle n_in_j\rangle=\delta_{ij}/3$ and $\langle n_in_jn_kn_l\rangle=(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk})/15$. Contraction yields the formulae; setting all moments to zero gives $R_{ab}=\lambda g_{ab}$.\end{proof}
+The smooth version avoids postulating direct point-angle access. Its physical burden is the availability of nine weighted relative-boost mean measurements, or differences of positive-weight mean measurements, with controlled correspondence errors. Classical angular harmonics and tensor inversion are not claimed novel.
+
+\section{Complete fourth-order curvature tomography}\label{sec:complete}
+The preceding null inverse does not see the metric-proportional part of Ricci and its leading coefficient does not see Weyl curvature. The remedy is to change the observation interface. An angularly resolved, clock-normalized Alexandrov diamond differs from a fixed-affine light-cone cut: its affine endpoint varies with direction. The endpoint displacement retains a linear Weyl signal that the total corner area averages away. The following result is entirely classical until the specified spectral correspondence is imposed.
+
+\begin{theorem}[Directional corner coefficient]\label{thm:corner}
+\textup{[\textsc{Theorem}]} Let $p$ lie in a smooth four-dimensional Lorentzian spacetime. Fix a unit future timelike vector $u$ at $p$ and a unit vector $n\perp u$. In a sufficiently small convex normal neighborhood take tips $p_\pm=\exp_p(\pm su)$, with proper-time half-duration $s$. Parallel transport the frame to $p_-$ along the axis and label the corner $\partial J^+(p_-)\cap\partial J^-(p_+)$ by the initial sky direction $n$ at $p_-$. With $k=u+n$ and density per unit initial solid angle,
+\begin{equation}\label{eq:corner}
+ j_c(s,u,n)=s^2+s^4 L(u,n)+O(s^5),\quad
+ L(u,n)=\tfrac23 R(u,n,u,n)-\tfrac16\operatorname{Ric}(k,k).
+\end{equation}
+The coefficient is evaluated at $p$ and the remainder is uniform on the sky for a fixed frame and sufficiently small $s$. No Einstein equation is assumed.
+\end{theorem}
+\begin{proof}
+In normal coordinates at the past tip, the future tip is $y=2su$ and the generator point is $x=\lambda k$, with the transported frame used in these expressions. The normal-coordinate world-function expansion with our curvature convention is
+\[2\sigma(x,y)=g(x-y,x-y)-\tfrac13 R(x,y,x,y)+O(s^5)\]
+for $\lambda=O(s)$. To obtain the leading correction, use $g_{ab}(z)=\eta_{ab}-R_{acbd}(0)z^cz^d/3+O(|z|^3)$ in the energy of the straight segment from $x$ to $y$. The first variation of the flat energy vanishes with endpoints fixed, so the perturbed geodesic changes the energy only beyond fourth order. The contraction of the quadratic metric term along that segment is constant by the curvature symmetries and equals $-R(x,y,x,y)/3$. Thus the zero of $\sigma$ satisfies
+\[0=-4s^2+4s\lambda-\tfrac43 s^2\lambda^2R(u,n,u,n)+O(s^5).\]
+After dividing by $s^2$ and setting $z=\lambda/s$, the flat equation has a simple root $z=1$ with derivative $4$. The implicit function theorem (uniformly on the compact sky) gives the nearby intersection
+\[\lambda=s+\tfrac13 s^3R(u,n,u,n)+O(s^4).\]
+Choose the tips and entire construction in a sufficiently small causally convex normal neighborhood, with no conjugate or cut points on these segments. The simple root and compact sky give a smooth regular cut for small positive $s$; the future-directed past-tip rays meet the past cone of the future tip on the local branch. The cut is not a constant-affine sphere. An angular tangent acquires a term $(\partial_n\lambda)k$; this does not change the induced metric because $k$ is null and orthogonal to the angular Jacobi fields. Its density is therefore $j(\lambda,n)$ from (\ref{eq:jacobi}). Substitution gives (\ref{eq:corner}). Replacing curvature at $p_-$ by that at $p$ costs $O(s)$ in the coefficient under parallel transport. This proves the stated error.
+\end{proof}
+The mean and Einstein special case are
+\begin{equation}\label{eq:meanCorner}
+ \langle L(u,n)\rangle=-R/18,\qquad L(u,n)=\tfrac23 E(n,n)-2\Lambda/9\quad(\operatorname{Ric}=\Lambda g),
+\end{equation}
+where $E_{ij}=C(u,e_i,u,e_j)$ is the electric Weyl tensor and $\langle\cdot\rangle$ is normalized spherical mean. Indeed $\langle R(u,n,u,n)\rangle=R_{00}/3$, $\langle\operatorname{Ric}(k,k)\rangle=R_{00}+\sum_iR_{ii}/3$, so the result is $-R/18$. In an Einstein metric the constant-curvature part of $R(u,n,u,n)$ is $-\Lambda/3$. The integrated formula $A_c(s)=4\pi s^2(1-Rs^2/18)+O(s^5)$ agrees with Gibbons--Solodukhin \cite{gibbons}. The constant curvature control is $A_c=4\pi\tanh^2(Hs)/H^2$ for de Sitter with $H^2=\Lambda/3$. The anisotropic term is linear in Weyl, rather than quadratic as in an affine null cut. The sky labels at the past tip are essential; another convention for labeling directions must be calibrated, not silently substituted.
+
+\begin{definition}[Normalized positive corner spectral interface]\label{def:corner}
+For a smooth $f\ge0$ with $\langle f\rangle=1$, define the classical normalized area $a_{u,f}(s)=\langle f(n)j_c(s,u,n)\rangle$. Assume a corresponding self-adjoint normalized area operator $\widehat a_{u,f}(s)$ and admissible calibrated complex response $\Gamma_{u,f}$ with moment $m_{u,f}(s)=\kappa\partial_\eta\Gamma_{u,f}(0,s)/i$. Here the boost parameter or generator is normalized consistently with the factor $1/(4\pi)$ in $a_{u,f}$. Assume $m_{u,f}-a_{u,f}=o(s^4)$ along a specified classical scaling family, using a common orientation, clock and area calibration across the probes. The physical existence of these observables and the error hypothesis are not deduced from the source preprint.
+\end{definition}
+\begin{proposition}[Two-scale corner estimator]\label{prop:cornererror}
+\textup{[\textsc{Theorem}]} Put $L_f=\langle fL\rangle$. If classical remainders are bounded by $Cs^5$ at the two radii and total errors of the mean data by $e(s)$ and $e(2s)$, then
+\begin{equation}\label{eq:cornerestimate}
+ \widehat L_f=\frac{m_{u,f}(2s)-4m_{u,f}(s)}{12s^4},\qquad
+ |\widehat L_f-L_f|\le 3Cs+\frac{e(2s)+4e(s)}{12s^4}.
+\end{equation}
+Consequently the limiting datum is exactly $L_f$ under Definition~\ref{def:corner}.
+\end{proposition}
+\begin{proof}The second-order term cancels, the fourth-order term is multiplied by $16-4=12$, and the fifth-order remainder has size at most $(32+4)Cs^5$.\end{proof}
+
+\subsection{A dimension-optimal design in three frames}
+Use the six bivectors $(01,02,03,23,31,12)$ in a common oriented orthonormal reference tetrad. Let $\mathbf R$ be the lexicographically ordered upper-triangle entries of the symmetric $6\times6$ curvature matrix, omitting entry $(2,5)$ with zero-based indices. The first Bianchi identity sets this entry to $-R_{0,3}-R_{1,4}$ in matrix indices. This is a basis of the 20-dimensional vector space of algebraic curvature tensors. For vectors $a,b$, let $w(a,b)$ consist of the six antisymmetric components $a^ib^j-a^jb^i$ in this ordering. Then $R(a,b,c,d)=w(a,b)^T R_{\rm mat}w(c,d)$; Ricci is the Lorentzian contraction $\sum_\mu\eta_{\mu\mu}R(e_\mu,k,e_\mu,k)$ when evaluated on $(k,k)$.
+
+Use frames with timelike axes $u_0=u$, $u_1=(5u+3e_1)/4$, $u_2=(5u+3e_2)/4$, boosting the corresponding spatial axes by the same Lorentz transformation. In each frame label nine local directions $d_0,\ldots,d_8$:
+\[+e_1,-e_1,+e_2,-e_2,+e_3,-e_3,\quad
+ (3e_1+4e_2)/5,\ (3e_1+4e_3)/5,\ (3e_2+4e_3)/5.\]
+Here the axes in this list are local to the frame. The following table specifies every coefficient, in row order.
+\begin{center}\small
+\begin{tabular}{@{}llrr@{}}\toprule
+Clock frame & Direction indices & Added rank & Total rank\\\midrule
+$u_0$ & $0,1,2,3,4,5,6,7,8$ & 9 & 9\\
+$u_1$ & $0,2,3,4,6,7,8$ & 7 & 16\\
+$u_2$ & $0,2,4,7$ & 4 & 20\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{theorem}[Complete local curvature from directional corners]\label{thm:twenty}
+\textup{[\textsc{Theorem}]} For the specified design let $M$ be the matrix taking $\mathbf R$ to the 20 point coefficients $L(u_j,n_i)$ in (\ref{eq:corner}). Then
+\[\det M=-\frac{1536}{48828125},\qquad \norm{M^{-1}}_{\infty\to\infty}=\frac{155}{4}.\]
+Thus all 20 independent curvature components are recovered by a linear inverse with sharp induced componentwise error amplification $155/4$ for this design and basis. Twenty scalar linear coefficients and at least three clock frames are necessary for universal recovery from this class of fourth-order corner observations; the design attains both lower bounds.
+\end{theorem}
+\begin{proof}
+Each row is obtained from the preceding wedge formula and (\ref{eq:corner}). The entries are rational; exact row elimination in the accompanying \texttt{check\_corner.py} gives the determinant and inverse norm. The separate \texttt{independent\_check.py} constructs each basis tensor and contracts it directly using rational arithmetic, then performs Gauss--Jordan elimination, obtaining the same values. These finite explicit certificates establish invertibility and the norm by maximum absolute row sum. To reproduce the elimination, start with $[M\mid I_{20}]$; in column $j$ choose the first nonzero pivot in rows $j$ through $20$, swap it into row $j$, multiply the determinant accumulator by the pivot (and change sign for a swap), divide the pivot row, and subtract multiples from every other row. The left block is $I_{20}$; the right block is $M^{-1}$. The accompanying \texttt{curvature\_certificate.json} gives both matrices, their inverses and all inverse row sums, verified by exact multiplication on both sides. Dimension gives the 20-coefficient lower bound. For a fixed frame the response is a polynomial of spherical degrees at most two, hence contributes at most nine linear functionals. All frames share the same mean $-R/18$, so $h$ frames have joint rank at most $1+8h$. In particular two frames have rank at most 17. This bound applies also to arbitrarily many linear angular smearings at a fixed frame. Three frames suffice by the construction. No claim of minimal shot count, adaptive nonlinear sensing, or optimal conditioning is made.
+\end{proof}
+
+\subsection{Smooth positive probes suffice}
+Point-local generators need not exist. The degree-two spherical reproducing kernel $K(t)=(15t^2+6t-3)/2$ has minimum $-9/5$. Define
+\begin{equation}\label{eq:positive}
+ f_{n_0}(n)=\frac{K(n\cdot n_0)+9/5}{14/5}=\frac{75}{28}(n\cdot n_0+1/5)^2.
+\end{equation}
+It is smooth, nonnegative and has mean one. By spherical harmonic reproduction (or the second and fourth moments in Proposition~\ref{prop:angular}),
+\[L_f=\tfrac5{14}L(u,n_0)+\tfrac9{14}m,\qquad m=-R/18.\]
+The first six point coefficients average to $m$. Write $w^T=(1/6,\ldots,1/6,0,\ldots,0)$, six nonzero entries, and $P=(5/14)I+(9/14)\mathbf1 w^T$. Then $P\mathbf1=\mathbf1$ and $P$ multiplies $\ker w^T$ by $5/14$, so $\det P=(5/14)^{19}$.
+\begin{theorem}[Positive spectral curvature inverse]\label{thm:positive}
+\textup{[\textsc{Conditional}]} Under the interface of Definition~\ref{def:corner} for the 20 weights in (\ref{eq:positive}) centered at the prescribed frame/direction pairs, define $M_+=PM$. Then
+\begin{equation}\label{eq:positiveinverse}
+\mathbf R=M_+^{-1}\mathbf L_f,\qquad
+\det M_+=-\frac{1171875}{11672468669822098432},\qquad
+\norm{M_+^{-1}}_{\infty\to\infty}=\frac{217}{2}.
+\end{equation}
+In particular with a common uniform remainder bound $C$ and uniform errors $e(s),e(2s)$,
+\[\norm{\widehat{\mathbf R}-\mathbf R}_\infty\le\frac{217}{2}\left(3Cs+\frac{e(2s)+4e(s)}{12s^4}\right).\]
+The full local Riemann tensor, including both Weyl polarizations and scalar curvature, is determined in the calibrated frame in the stated limit. The result is off-shell, with no Ricci-flat or Einstein-neighborhood requirement.
+\end{theorem}
+\begin{proof}The normalized weighted coefficient is $PL$, so the inverse and determinant follow from Theorem~\ref{thm:twenty}. The two exact checkers evaluate the inverse norm of $PM$; the finite-scale estimate follows from Proposition~\ref{prop:cornererror}.\end{proof}
+This is the principal complete-curvature result. It reconstructs curvature, not the metric or topology globally from a single point. It depends on coherent physical controls, common frame identification and calibrated clock durations. Positivity of the classical weight alone does not prove positivity, self-adjointness or accessibility of its quantization. Chandrasekaran's local relative-boost/area-density correspondence motivates the construction, but does not prove this three-frame angular interface. Twenty denotes limiting scalar coefficients, each of which may require many scales and shots. The inverse norm is for the declared coordinate basis, not a Lorentz-invariant metric on curvature space.
+
+\begin{corollary}[Scalar and full Ricci recovery]\label{cor:scalar}
+\textup{[\textsc{Conditional}]} From (\ref{eq:meanCorner}), one total clock-normalized corner coefficient, with the corresponding calibrated total-area mean and $o(s^4)$ correspondence, gives $R$ at fourth order: if $M_c$ is the unnormalized mean,
+\[R=-\frac{3}{8\pi}\lim_{s\to0}\frac{M_c(2s)-4M_c(s)}{s^4}.\]
+Together with the nine null coefficients in Theorem~\ref{thm:nine} this gives $R_{ab}=S_{ab}+Rg_{ab}/4$. Ten independent scalar linear coefficients are necessary on the space of symmetric Ricci tensors for this fourth-order linear inverse. The 20-positive-probe inverse alternatively recovers the same data as well as Weyl.
+\end{corollary}
+
+\section{A conditional spectral characterization of Einstein dynamics}\label{sec:einstein}
+\begin{definition}[Vacuum spectral consistency (VSC)]\label{def:vsc}
+For a putative vacuum geometry, require the calibrated moment difference $M(2r,n)-4M(r,n)=o(r^4)$ for the nine directions in Theorem~\ref{thm:nine} at every point, or the nine analogous weighted conditions in Proposition~\ref{prop:angular}. This is a candidate vacuum-selection condition, not a consequence of the boost algebra. It is weaker than exact flat-space area scaling and permits higher-order tidal focusing.
+\end{definition}
+\begin{theorem}[VSC equivalence in the smooth correspondence class]\label{thm:vsc}
+\textup{[\textsc{Conditional}]} Assume the off-shell correspondence and calibration of Theorem~\ref{thm:ricci} throughout a connected smooth four-dimensional spacetime region. VSC holds if and only if the correspondence metric satisfies $R_{ab}=\Lambda g_{ab}$ for some constant $\Lambda$, equivalently
+\begin{equation}\label{eq:einstein}
+\boxed{G_{ab}+\Lambda g_{ab}=0.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+VSC gives nine vanishing Ricci data, hence $S=0$. The contracted Bianchi identity implies $\nabla_bR/4=\nabla_bR/2$, hence $R$ is constant. Set $\Lambda=R/4$. Conversely, an Einstein metric has $R(k,k)=0$, so (\ref{eq:jacobi}) and the assumed $o(r^4)$ correspondence imply VSC.\end{proof}
+Under Corollary~\ref{cor:scalar}, one calibrated total corner coefficient at one point of the connected Einstein region determines $\Lambda=R/4$. Alternatively, the full fourth-order corner inverse recovers $S$ and $R$ directly. A vacuum with prescribed zero cosmological constant requires the additional scalar condition $R=0$. Requiring $S=0$ pointwise through this new inverse is equivalent to VSC under the same correspondence; imposing it is not an independent dynamical derivation. This is an equivalence, not a noncircular derivation of gravity from quantum mechanics. VSC is presently a spectral restatement of the trace-free vacuum equation in this class. A separate scalar condition is required for $\Lambda=0$. A matter extension would require a conserved stress tensor and a derived replacement $\mathcal Q(n)=8\pi G_N T_{ab}k^ak^b$; the same algebra and Bianchi identity would then yield the Einstein equation with a constant integration term. Neither the stress tensor interface nor that replacement is established here.
+
+\begin{proposition}[Kinematic insufficiency: off-shell countermodel]\label{prop:offshell}
+\textup{[\textsc{Theorem}]} Positivity of area, unitary one-parameter boost composition at each cut, and exact spectral correspondence alone do not imply VSC.
+\end{proposition}
+\begin{proof}
+Consider $g=e^{2bx^1}\eta$ with $b\neq0$ on a neighborhood of the origin. The four-dimensional conformal Ricci transformation yields $R_{ab}k^ak^b=2b^2$ there for $k=(1,1,0,0)$: the second derivatives of $bx^1$ vanish and the metric-proportional terms drop out. For small regular cones, $j(r,n)>0$. On $\mathbb C^2$ take $D=\operatorname{diag}(1/2,3/2)$ and state $I/2$, so $\tr(\rho D)=1$. Define $\widehat A_{r,n}=j(r,n)D$ and $U_{r,n}(\eta)=e^{i\eta\widehat A_{r,n}/\kappa}$. Every generator is positive, composition is exact, and the mean is exactly $j(r,n)$. But the two-scale difference is $-4b^2r^4+O(r^5)$ in the indicated direction, violating VSC. For nonnegative angular weights one can use $\widehat A_f=A_fD$ as well.\end{proof}
+This model is deliberately not a representation of the full constrained gravitational algebra or a gluing theory. It falsifies a deduction from only the stated kinematic assumptions. It does not falsify Chandrasekaran's quantization or an independently specified quantum vacuum. Any proposed Ward identity must use information absent from this countermodel.
+
+\paragraph{The missing quantum principle.} A viable next construction is an off-shell boundary deformation algebra with a specified physical state-selection law, anomaly-controlled gluing and a renormalized null-deformation Ward identity. For example, the classical optical radius $s=\sqrt j$ obeys the twist-free identity $s''/s=-\tfrac12(\sigma_{ab}\sigma^{ab}+R_{ab}k^ak^b)$ wherever $s>0$. In an independently defined quantum model one could seek a vacuum identity whose leading classical coefficient forces the Ricci term to vanish. Simply imposing the vacuum Raychaudhuri constraint, using a reduced action that has already solved it, or dropping quantum shear terms by fiat is circular. Composite-operator domains, subtraction, contact terms, and the semiclassical limit must be specified and checked. Jacobson's thermodynamic and entanglement-equilibrium work and Ciambelli--Freidel--Leigh's quantum null constraints are close precedents \cite{jacobson95,jacobson16,cfl}; a full specialist priority comparison remains open. They cannot be imported as proof of VSC without a source-exact matching of hypotheses.
+
+\section{Vacuum tidal curvature beyond the Einstein constraint}\label{sec:weyl}
+Even when VSC holds, gravitational radiation and Weyl curvature can survive. The next area coefficient provides a nontrivial control. Write $\mathcal T_m$ for the $m$th affine derivative at the vertex. Taylor recursion in the optical ODE gives
+\begin{equation}
+J/r=I-\tfrac{r^2}{6}\mathcal T_0-\tfrac{r^3}{12}\mathcal T_1+r^4(\tfrac{\mathcal T_0^2}{120}-\tfrac{\mathcal T_2}{40})+O(r^5).
+\end{equation}
+\begin{theorem}[Vacuum tidal spectral strength]\label{thm:weyl}
+\textup{[\textsc{Conditional}]} In an Einstein neighborhood, $\tr\mathcal T(r)=0$ along the null ray and $\mathcal T$ is the Weyl optical tidal matrix. The local classical density is
+\begin{equation}\label{eq:weyl}
+j(r,n)=r^2-\frac{r^6}{180}\tr(\mathcal T_0^2)+O(r^7).
+\end{equation}
+If the directional area moment correspondence and readout errors are $o(r^6)$, then
+\begin{equation}\label{eq:weylinv}
+\boxed{\tr(\mathcal T_0^2)=-3\lim\frac{M(2r,n)-4M(r,n)}{r^6}.}
+\end{equation}
+The same identity holds for smeared data with the corresponding angular integral on the left.
+\end{theorem}
+\begin{proof}
+The trace of every affine derivative of $\mathcal T$ vanishes in an Einstein neighborhood. In two dimensions $\det(I+E)=1+\tr E+\det E$ and $\det\mathcal T_0=-\tr(\mathcal T_0^2)/2$. The order-$r^4$ coefficient of $\det(J/r)$ is $\tr(\mathcal T_0^2)/120-\tr(\mathcal T_0^2)/72=-\tr(\mathcal T_0^2)/180$. The two-scale difference multiplies this coefficient by $64-4=60$.\end{proof}
+The Einstein-neighborhood assumption is essential: off-shell, Ricci terms and their derivatives also enter at these orders. Vanishing Ricci at a single point is not enough. For constant $\mathcal T=\operatorname{diag}(w,-w)$, $w>0$, the exact optical area ratio is $\sin(\sqrt w r)\sinh(\sqrt w r)/(wr^2)=1-w^2r^4/90+O(r^8)$, before the first caustic. This supplies a vacuum plane-wave optical control versus Minkowski ($w=0$). It is not an implemented quantum gravity simulation. Swapping the eigenvalues or rotating the screen leaves the constant-model scalar area unchanged; one direction alone does not determine polarization. All angular data recover Weyl modulo duality, as proved in Section~\ref{sec:petrov}; the complete corner inverse in Section~\ref{sec:complete} recovers signed Weyl curvature without that ambiguity.
+
+\section{Null-cone information kernels and spectral Petrov tomography}\label{sec:petrov}
+The full-corner inverse supersedes the need for sixth-order measurements when all three clock frames and angular weights are available. The narrower affine-null interface remains valuable as an independent test and a benchmark for missing observables. This section retains the v3 results (developed with Claude) and adds the off-shell correction, a credited phase-retrieval reduction and Dot's recovered corner coefficient.
+
+\begin{theorem}[Optical factorization and formal duality kernel]\label{thm:factor}
+\textup{[\textsc{Theorem}]} Along an affine null ray in a parallel screen, the optical tidal matrix is
+\[\mathcal T(r)=\mathcal T_C(r)+\tfrac12 S(k,k)I.\]
+Consequently the ray area is determined by this profile through the Jacobi ODE. Its Taylor coefficients depend directly only on the directional jets of $C$ and $S$, not on a separate scalar-curvature jet. They are invariant under a common constant duality rotation $C\mapsto\cos\theta C+\sin\theta\,{}^*C$ of the entire Weyl jet with $S$ fixed. Finite-ray invariance holds whenever the corresponding rotated profile is realized.
+\end{theorem}
+\begin{proof}In the Riemann decomposition (where $\wedge$ is the Kulkarni--Nomizu product) $C+(S\mathbin{\wedge}g)/2+R(g\mathbin{\wedge}g)/24$, contraction on $(k,e_A,k,e_B)$ kills the scalar term and leaves $S(k,k)\delta_{AB}/2$. Parallel transport makes affine derivatives covariant directional derivatives. In a null frame the left dual of a Weyl-type tensor acts on its trace-free symmetric screen matrix by multiplication with the signed screen complex structure $\varepsilon=\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)$. This follows by contracting the volume form with $k,e_A$; the only surviving raised indices are the other screen axis and $k$. For a trace-free symmetric $2\times2$ matrix, $\cos\theta T\pm\sin\theta\varepsilon T$ is conjugation by a rotation of angle $\mp\theta/2$. The same rotation conjugates each coefficient of the formal optical jet and commutes with the Ricci identity term. The ODE transforms $J$ by conjugation with the same constant rotation, preserving the initial data and determinant. For smooth nonanalytic metrics this is a statement about formal Taylor coefficients, not convergence of a Taylor series.\end{proof}
+In Minkowski, de Sitter and anti-de Sitter, $\mathcal T\equiv0$ and $j=r^2$ exactly on the local regular cone. Thus the affine-null interface alone cannot universally recover $\Lambda$. For other metrics, scalar curvature can influence the realizability of the fixed $S,C$ profiles and the relation between different rays or cuts. The theorem is not a claim that arbitrary duality-rotated jets arise from another metric, or that scalar curvature is forever invisible to all multi-vertex data. This scope distinction sharpens v3.
+
+\begin{proposition}[Off-shell sixth-order correction]\label{prop:offweyl}
+\textup{[\textsc{Theorem}]} Let $F(r)=\operatorname{Ric}(k,k)$ along the ray, $D=\tr(\mathcal T_C(0)^2)$. For smooth geometry,
+\begin{equation}\label{eq:offweyl}
+ j(r)=r^2-\frac{F(0)}6r^4-\frac{F'(0)}{12}r^5+
+ \left[\frac{F(0)^2}{90}-\frac{F''(0)}{40}-\frac{D}{180}\right]r^6+O(r^7).
+\end{equation}
+If $c_6$ is the sixth-order coefficient, then $D=2F(0)^2-\tfrac92 F''(0)-180c_6$. The classical squared Weyl tidal strength therefore remains identifiable off-shell if the indicated Ricci derivatives and area coefficient are independently known to sufficient accuracy.
+\end{proposition}
+\begin{proof}In the expansion of $J/r$ in Section~\ref{sec:weyl}, the determinant coefficient at fourth relative order is $\tr(\mathcal T_0^2)/120-\tr(\mathcal T_2)/40+\det(\mathcal T_0)/36$. Substitute $\tr(\mathcal T_0^2)=D+F^2/2$, $\det\mathcal T_0=(F^2-\tr\mathcal T_0^2)/2$, and $\tr\mathcal T_2=F''$.\end{proof}
+Errors in $F(0),F''(0),c_6$ of sizes $\epsilon_F,\epsilon_2,\epsilon_6$ give a bound $4|F(0)|\epsilon_F+2\epsilon_F^2+(9/2)\epsilon_2+180\epsilon_6$ on $D$ error. This does not prove an attainable Ricci-derivative estimation protocol. Under Einstein correspondence one has $F\equiv0$ along the ray and Section~\ref{sec:weyl} is recovered. The next term there is $-r^7(\nabla_k\mathcal B)(k,k,k,k)/720$ where $\mathcal B$ is the Bel--Robinson tensor: the determinant recursion gives $-\tr(\mathcal T_0\mathcal T_1)/180$, and differentiating $\mathcal B(k^4)=2\tr(\mathcal T^2)$ gives the coefficient. For a classical remainder $Cr^7$ and area errors $e(r),e(2r)$, the inverse (\ref{eq:weylinv}) has error at most $396Cr+3[e(2r)+4e(r)]/r^6$.
+
+\begin{theorem}[Bel--Robinson and Petrov reconstruction]\label{thm:petrov}
+\textup{[\textsc{Conditional}]} In a four-dimensional Einstein neighborhood with $o(r^6)$ mean-area correspondence, the angular sixth-order affine-null deficit determines
+\[D(n)=\tfrac12\mathcal B(k,k,k,k),\quad
+\mathcal B_{abcd}=C_{aecf}C_b{}^e{}_d{}^f+{}^*C_{aecf}{}^*C_b{}^e{}_d{}^f.\]
+The 25 real spherical harmonic coefficients of $D$, degrees zero through four, determine $\mathcal B$ linearly. In the given timelike frame, $\langle D\rangle=8W/5$ and $\langle n_iD\rangle=16P_i/15$, with $W=|E|^2+|B|^2=\mathcal B(u^4)$ and $P_i=\mathcal B(u,u,u,e_i)$. The resulting $\mathcal B$ determines the pointwise Weyl tensor modulo duality. Its principal null directions are precisely the zeros of $D$ if $C\ne0$, with zero order twice the corresponding Petrov multiplicity.
+\end{theorem}
+\begin{proof}In a null frame $C(k,\cdot,k,\cdot)$ annihilates $k$, so its contraction with itself reduces to the screen norm. The same is true of the left dual, with equal norm by Theorem~\ref{thm:factor}; hence the factor two. The symmetric trace-free quartic $P(k)=\mathcal B(k^4)$ is Lorentz-harmonic. If it vanishes on the null cone, the real null quadric is Zariski dense in the irreducible complex quadric, so $P$ is divisible by $g(k,k)$. The harmonic Fischer decomposition for the nondegenerate quadratic form (over $\mathbb C$ after a linear change of variables) gives $P=0$. Restricting to $k=(1,n)$ gives a polynomial in harmonics of degrees at most four. Both spaces have dimension 25, proving the linear inverse. Sphere moments and the trace identities give the displayed monopole and dipole, since $\langle\mathcal B(k^4)\rangle=(1+2+1/5)W$ and $\langle n_i\mathcal B(k^4)\rangle=(4/3+4/5)P_i$. In spinor notation $\mathcal B$ is a positive constant times $\Psi\otimes\overline\Psi$, where $\Psi\in\mathbb C^5$ is a symmetric rank-four Weyl spinor. Equality of nonzero rank-one outer products is equivalent to equality modulo a unit complex phase, i.e. Weyl duality \cite{ferrando,penrose}. In stereographic coordinate $z$ the optical scalar has form $D(z)=2|c|^2|p(z)|^2/(1+|z|^2)^4$ with $p$ a polynomial of degree at most four (roots at infinity counted) and $c\ne0$ a known normalization. Principal null directions are the projective roots of the Weyl spinor polynomial; a multiplicity $m$ root yields order $2m$ in its squared magnitude.\end{proof}
+The Petrov types I, II, D, III, N have root multiplicity partitions $1+1+1+1$, $2+1+1$, $2+2$, $3+1$, $4$ respectively; O has $D\equiv0$. The monopole vanishes exactly when $C=0$. In a connected Einstein region with vanishing monopole everywhere, the metric is locally of constant sectional curvature $\Lambda/3$. At nonzero Weyl tensor the physical rank-one Hermitian cone has real dimension nine, hence codimension 16 in the 25-dimensional linear space. In the spinor matrix representation one can test positive semidefiniteness and rank one, including the zero case. This is a consistency test, not 16 globally independent polynomial equations at the cone vertex or a new-physics prediction. The 25 lower bound applies to linear recovery on the full symmetric trace-free rank-four space, not to physical rank-one data.
+
+\begin{corollary}[Sixteen-direction affine-null alternative]\label{cor:sixteen}
+\textup{[\textsc{Theorem}]} With ideal directional sixth-order data, Weyl modulo duality can instead be recovered from 16 directions by applying the polynomial phase-retrieval construction of Pohl, Li and Boche \cite{pohl} to $p$ of degree at most four: nine samples on the unit circle and seven on a smaller concentric circle (as specified in that construction). The known stereographic normalization converts $D$ to squared magnitudes. This is a credited nonlinear inverse and an upper bound, not a claim of optimal measurement count or uniform noise conditioning. It is an alternative for the restricted affine-null interface, not required by Theorem~\ref{thm:positive}.
+\end{corollary}
+
+\subsection{Sixth-order isotropic corner completion of the duality orbit}
+Wang's fixed-duration Alexandrov-diamond result \cite[Eq.~(48)]{wang}, recovered for CSP by Dot, closes the classical Ricci-flat coefficient left open in v3. In four dimensions, set the size ambiguity $X_v=0$ and use Wang's $D_{ijkl}D_{ijkl}=4|E|^2$ to obtain
+\begin{equation}\label{eq:wang}
+ A_c(s)=4\pi s^2+\tfrac{8\pi}{135}|E|^2 s^6+O(s^7).
+\end{equation}
+This uses a Ricci-flat neighborhood and fixed proper-time half-duration. With $o(s^6)$ unnormalized corner mean errors, $|E|^2=(9/32\pi)\lim [M_c(2s)-4M_c(s)]/s^6$ and $|B|^2=5\langle D\rangle/8-|E|^2$. For a fixed representative of the duality orbit let $Z=\tr(E+iB)^2$. Under duality (choosing its sign convention) $Z_\theta=e^{2i\theta}Z$. The additional datum fixes $\Re(e^{2i\theta}Z)=2|E_\theta|^2-W$. For nonzero $Z$ there are four compatible angles modulo $2\pi$ in the interior of the allowed range, two at extrema; for $Z=0$ and nonzero Weyl the circle remains. Since $|E|^2-|B|^2$ is Lorentz invariant, changing the timelike frame does not resolve the ambiguity once $\mathcal B$ is known. An oriented nonzero complex shear datum would fix the residual phase, if physically accessible. The fourth-order angular-corner inverse above resolves all these pointwise ambiguities by retaining signed linear information, with no sixth-order accuracy requirement.
+
+For nonzero $\Lambda$ the isotropic sixth-order extension remains separate and unproved. Constant curvature gives $A_c=4\pi[s^2-2\Lambda s^4/9+17\Lambda^2s^6/405]+O(s^8)$. Adding $8\pi|E|^2s^6/135$ is a candidate for a general Einstein neighborhood, not inferred from the two limiting cases. No such extension is needed for the principal v4 theorem.
+
+\section{Spectral equilibrium and gravitational dynamics}\label{sec:equilibrium}
+Write $K_f^A=\widehat A_f/(4G_N\hbar)$ for the \emph{total} weighted area generator ($\widehat A_f=4\pi\widehat a_f$ on a normalized corner). Its characteristic function is $\omega(e^{itK_f^A})$ with $\eta=2\pi t$. The first cumulant is $-i(\log\Gamma_f)'(0)$ and the second is $-(\log\Gamma_f)''(0)$, when the corresponding moments exist. The logarithm uses the local branch at zero. These are a family of observables across weights, radii and frames, not a single operator. The area term is not the full modular Hamiltonian: the JLMS relation in its holographic setting also includes a bulk modular contribution \cite{jlms}.
+
+\begin{proposition}[Angular decomposition]\label{prop:decomp}
+\textup{[\textsc{Theorem}]} In the frame of Theorem~\ref{thm:corner}, let $S_{ab}=R_{ab}-Rg_{ab}/4$, $E_{ij}=C(u,e_i,u,e_j)$, and $S^{\rm TF}_{ij}=S_{ij}-\delta_{ij}S_{00}/3$. Then
+\begin{equation}\label{eq:decomp}
+ L(u,n)=-R/18-\tfrac13 S_{0i}n_i+(\tfrac23 E_{ij}-\tfrac12 S^{\rm TF}_{ij})n_in_j.
+\end{equation}
+\end{proposition}
+\begin{proof} The curvature decomposition gives $R(u,n,u,n)=E(n,n)+S_{00}/2-S(n,n)/2-R/12$ and $R(k,k)=S_{00}+2S_{0i}n_i+S(n,n)$. Insert in (\ref{eq:corner}); the trace identity $\sum_iS_{ii}=S_{00}$ cancels the remaining $S_{00}$ term.\end{proof}
+\begin{theorem}[Directional equilibrium compatibility]\label{thm:compat}
+\textup{[\textsc{Theorem}]} For algebraic Einstein curvature with $R_{ab}=\Lambda g_{ab}$, set $L_\Lambda=-2\Lambda/9$ and $Q_{ij}(f)=\langle f(n)(n_in_j-\delta_{ij}/3)\rangle$. The geometric stationarity condition $\langle f(L-L_\Lambda)\rangle=0$ is compatible with every such curvature tensor if and only if $Q(f)=0$. A family spanning the five quadrupole directions forces $E=0$ in that frame. Requiring this for every timelike frame forces $C=0$ at the point.
+\end{theorem}
+\begin{proof} By (\ref{eq:decomp}), the weighted deviation is $2E_{ij}Q_{ij}/3$. Every symmetric trace-free $E$ is allowed in the algebraic Weyl space, so its annihilator is zero. If $E_u=0$ for all timelike $u$, the sectional contraction $C(u,v,u,v)$ vanishes for every timelike $u$ and every $v$ (subtract the component parallel to $u$); polynomial continuation and polarization of the algebraic curvature tensor then give $C=0$. In a connected Einstein neighborhood this means constant curvature.\end{proof}
+This is a theorem about uncompensated geometric constraints at fourth order, not a no-go for an angular entropy law including compensating matter or other contributions. Higher harmonics are invisible at this order. The reconstruction family must contain more angular information than the family constrained by this geometric equilibrium condition.
+
+\begin{proposition}[Fixed-volume response]\label{prop:fixedvol}
+\textup{[\textsc{Theorem}]} For a small Alexandrov diamond with proper half-duration $s$, use its local maximal spacelike slice, as in the classical small-diamond expansion \cite[Eqs.~(16)--(17)]{wang}. In four dimensions its leading volume correction is
+\[ V(s)=\tfrac{4\pi}{3}s^3-\tfrac{2\pi}{45}(R-3\operatorname{Ric}(u,u))s^5+O(s^6). \]
+At fixed $V=4\pi\ell^3/3$, the area difference from the flat ball and the normalized directional coefficient are
+\begin{align}
+\Delta A|_V&=-\tfrac{4\pi\ell^4}{15}G(u,u)+O(\ell^5),\\
+L_V(u,n)&=-G(u,u)/15-S_{0i}n_i/3+(2E_{ij}/3-S^{\rm TF}_{ij}/2)n_in_j.
+\end{align}
+\end{proposition}
+\begin{proof} The classical expansion has an order-$s^5$ local coefficient linear in curvature: in rescaled normal coordinates the first metric perturbation is quadratic in $s$ and linear in curvature, and the leading shape displacement of the regular diamond boundary has the same order. For the maximal slice, its first interior variation at the flat stationary slice vanishes; the boundary displacement and metric variation are linear. Rotation invariance of the reference ball implies that a scalar linear curvature contraction can involve only $R$ and $\operatorname{Ric}(u,u)$ (trace-free electric and magnetic Weyl parts have no rotational scalar). This is the structural basis for the two controls, not an inference of a general expansion from examples alone. The cited small-diamond expansion supplies the general coefficient. In de Sitter, $V=4\pi\int_0^{\tanh(Hs)/H}\rho^2(1-H^2\rho^2)^{-1/2}d\rho$ has correction $-14\pi H^2s^5/15$; $R=12H^2$, $\operatorname{Ric}(u,u)=-3H^2$. In the Einstein static universe, $V=4\pi a^3\int_0^{s/a}\sin^2\chi\,d\chi$ has correction $-4\pi s^5/(15a^2)$; $R=6/a^2$, $\operatorname{Ric}(u,u)=0$. These independently check the two coefficients. Invert the volume series: $s=\ell(1+(R-3\operatorname{Ric}(u,u))\ell^2/90)+O(\ell^4)$. Substitute in (\ref{eq:decomp}); only the monopole changes, to $-G(u,u)/15$.\end{proof}
+The coefficient agrees at this order with Jacobson's geodesic-ball construction \cite{jacobson16}; the maximal slice and geodesic ball are not identified beyond this order. The following is a conditional use of that physical principle, not a derivation of it.
+
+\paragraph{Postulate (entanglement equilibrium, following Jacobson).} For first variations about a locally maximally symmetric reference vacuum, impose $\delta(\langle\widehat A\rangle/(4G_N\hbar)+S_{\rm matter})|_V=0$ at every point and in every timelike frame. Assume the appropriate renormalized area coefficient, the matter entanglement first law with the geodesic-ball conformal modular response at leading order, and differentiable correspondence at that order. For nonconformal matter the corresponding additional matter hypothesis is required. These are independent physical assumptions.
+\begin{theorem}[Conditional Einstein chain and finite equilibrium design]\label{thm:equilibrium}
+\textup{[\textsc{Conditional}]} Under the preceding postulate and Jacobson's hypotheses, the leading first-variation equation is the semiclassical Einstein equation relative to the reference, with cosmological term as in Jacobson's argument; in vacuum, VSC follows in the correspondence class of Theorem~\ref{thm:vsc}. For a symmetric residual $H_{ab}=G_{ab}+\Lambda g_{ab}-8\pi G_N\langle T_{ab}\rangle$, ten timelike contractions determine $H$. Nine differences relative to one frame determine $H$ modulo $g$.
+\end{theorem}
+\begin{proof} The geometric entropy variation at fixed volume is $-\pi\ell^4\delta G(u,u)/(15G_N\hbar)$ at leading order. The conformal matter first law gives $8\pi^2\ell^4\delta\langle T(u,u)\rangle/(15\hbar)$: integrate the ball weight $(\ell^2-\rho^2)/(2\ell)$ against $2\pi T(u,u)/\hbar$. Equating yields the linearized local tensor relation, with the reference curvature and scalar term treated as in \cite{jacobson16}. The equilibrium postulate applied locally with that reference prescription yields the Einstein equation under those hypotheses, not an unconditional nonlinear extension from one linearization. Conservation fixes the integration term where the hypotheses hold. For the finite test take $u$, $u_i^\pm=(5u\pm3e_i)/4$ and $u_{ij}=5u/4+3(e_i+e_j)/(4\sqrt2)$, $i<j$. Opposite differences equal $15H_{0i}/4$; sums equal $25H_{00}/8+9H_{ii}/8$. Substitution into the three remaining measurements isolates $H_{ij}$ with nonzero coefficient $9/16$. This proves invertibility. Each contraction of $g$ equals $-1$, and full invertibility implies the nine differences have kernel exactly $\operatorname{span}(g)$. Dimension establishes both linear lower bounds.\end{proof}
+
+\section{Second cumulants: model-independent structure}\label{sec:cov}
+For self-adjoint observables with finite second moments define $\operatorname{Cov}_\omega(X,Y)=\Re\,\omega((X-\omega X)(Y-\omega Y))$ on the common form domain (symmetrized covariance). We do not assume that distinct weighted generators commute. Joint covariance can be recovered from variances of sums by polarization if the corresponding generators and their calibrated responses are available.
+\begin{theorem}[Harmonic covariance]\label{thm:cov}
+\textup{[\textsc{Theorem}]} Suppose the area family is linear in real weights and rotation equivariant, the state is invariant under the full $SO(3)$ acting on past-tip sky labels and fixing the timelike diamond axis, and covariance is a continuous bilinear form on real $L^2(S^2,d\Omega/(4\pi))$. Then
+\[\operatorname{Cov}(K_f^A,K_g^A)=\sum_{\ell\ge0} c_\ell\langle P_\ell f,P_\ell g\rangle,\qquad c_\ell\ge0,\quad \sup_\ell c_\ell<\infty,\]
+where $P_\ell$ is harmonic projection. The same result holds on a finite rotation-invariant angular cutoff space.\end{theorem}
+\begin{proof} The Riesz operator for the continuous symmetric covariance is bounded, self-adjoint and positive, and commutes with the rotation representation. Each real spherical harmonic representation appears once and is absolutely irreducible. Schur's lemma gives a scalar on each sector, positivity and boundedness give the stated inequalities, and $L^2$ convergence gives the sum. Axial $SO(2)$ alone is insufficient.\end{proof}
+\begin{proposition}[Probe identities and fixed-area sectors]\label{prop:probes}
+\textup{[\textsc{Theorem}]} Use $f_a=75(n\cdot a+1/5)^2/28$ and $g_a=3(n\cdot a)^2$. They have mean one; writing $\mathsf P_j$ for Legendre polynomials,
+\begin{align}
+f_a&=1+\tfrac{15}{14}\mathsf P_1(n\cdot a)+\tfrac{25}{14}\mathsf P_2(n\cdot a), & g_a&=1+2\mathsf P_2(n\cdot a),\\
+\operatorname{Cov}(K_{f_a}^A,K_{f_b}^A)&=c_0+\tfrac{75}{196}c_1(a\cdot b)+\tfrac{125}{196}c_2\mathsf P_2(a\cdot b),\\
+\operatorname{Cov}(K_{g_a}^A,K_{g_b}^A)&=c_0+\tfrac45c_2\mathsf P_2(a\cdot b).
+\end{align}
+For an orthonormal triad, $\sum_{i,j}\operatorname{Cov}(K_{g_i}^A,K_{g_j}^A)=9\operatorname{Var}(K_1^A)$ by linearity alone. Under rotation invariance $V+2C_\perp=3c_0$ with $V=\operatorname{Var}(K_{g_a}^A)$ and $C_\perp$ the covariance of perpendicular $g$ probes. If total area is sharp, $c_0=0$ and the normalized ratios to $c_0$ are undefined. For $c_2>0$ the correlation coefficient of the \emph{specified $g_a$ family} is then $\mathsf P_2(a\cdot b)$, not a statement about all dipole-free probes.
+\end{proposition}
+\begin{proof} The displayed expansions follow from $\mathsf P_2(x)=(3x^2-1)/2$. The addition theorem gives $\langle\mathsf P_j(n\cdot a),\mathsf P_j(n\cdot b)\rangle=\mathsf P_j(a\cdot b)/(2j+1)$. Apply Theorem~\ref{thm:cov}. The identity $g_x+g_y+g_z=3$ gives the sum rule directly; $\mathsf P_2(0)=-1/2$ gives the perpendicular case. For fixed area the nonzero equal variances are $4c_2/5$, giving the correlation law.\end{proof}
+The fixed-area possibility is relevant to the incoming preparations of \cite[Secs.~4.2,5.1]{chandra}; it does not show that those preparations have $c_2>0$. An isotropic variance law alone determines only $c_0$.
+
+\section{Shockwave benchmark and state selection}\label{sec:shock}
+\paragraph{Model and conventions.} We adopt a finite angular cutoff $0\le\ell\le L_{\max}$, with real harmonics orthonormal for $d\Omega$ (not normalized measure). In the spherical shockwave model motivated by \cite{vz}, put $d_\ell=\ell(\ell+1)+1$ and $\sigma_\ell=\widetilde\ell_p^2/d_\ell$, with $\widetilde\ell_p^2=8\pi G_N\hbar$ as in the source normalization. The Green function of $\Delta_\Omega-1$ has eigenvalues $-1/d_\ell$. We choose Hermitian $X^u=Z+T_q$, $X^v=-Z+T_q$ and $[X^u,X^v]=-i\sigma_\ell$ per mode; distinct modes commute. Thus $[Z,T_q]=-i\sigma_\ell/2$. The opposite orientation reverses this sign and exchanges the oscillator convention. The positive Fock representation below uses $a=(Z-iT_q)/\sqrt{\sigma_\ell}$, so $[a,a^\dagger]=1$. With $T_q\mapsto iT_q$, $X_E^u=\sqrt{\sigma_\ell}a^\dagger$, $X_E^v=-\sqrt{\sigma_\ell}a$. In the vacuum $\langle X_E^vX_E^u\rangle=-\sigma_\ell$ and $\langle X_E^uX_E^v\rangle=0$. This matches the ordered contraction and annihilator choice of \cite[Eqs.~(30),(32),(33)]{vz}. With the usual commutator order, it implies $[X_E^u,X_E^v]=+\sigma_\ell$, so the negative Green function cannot also be inserted directly into Eq.~(31) with that same ordering. We explicitly choose this consistent oscillator convention; we do not claim all printed source signs or its Euclidean time-ordered expression are identical operator identities. Only symmetrized Lorentzian second moments enter the area benchmark. The spherical source also uses a positive spectral kernel in Eqs.~(55)--(56), whereas Eq.~(47) defines the negative Green function; we use the magnitude, not an inconsistent simultaneous sign assignment. The source's spherical spectrum and cutoff are prior art \cite[Sec.~V]{vz,li}.
+
+\begin{proposition}[Positive covariance and state nonuniqueness]\label{prop:squeeze}
+\textup{[\textsc{Model}]} The oscillator vacuum has $\operatorname{Var}Z=\operatorname{Var}T_q=\sigma_\ell/4$, symmetric cross covariance zero, and covariance of $(X^u,X^v)$ equal to $(\sigma_\ell/2)I$. Boost squeeze $(X^u,X^v)\mapsto(\lambda X^u,\lambda^{-1}X^v)$ changes $\operatorname{Var}Z$ to $\sigma_\ell(\lambda^2+\lambda^{-2})/8$. The independent canonical squeeze $(Z,T_q)\mapsto(r_\ell Z,r_\ell^{-1}T_q)$ changes $\operatorname{Var}Z$ to $r_\ell^2\sigma_\ell/4$ while preserving the algebra, rotational invariance for $r_\ell$ independent of $m$, zero means and minimum uncertainty.\end{proposition}
+\begin{proof} Express $Z=\sqrt{\sigma_\ell}(a+a^\dagger)/2$, $T_q=i\sqrt{\sigma_\ell}(a-a^\dagger)/2$. The vacuum contractions give the variances; the transformation formulas follow by bilinearity and preserve the covariance determinant $\sigma_\ell^2/16$ for $(Z,T_q)$. Each transform is symplectic.\end{proof}
+\begin{proposition}[Relational linear area variation]\label{prop:variation}
+\textup{[\textsc{Theorem}]} On a round corner of radius $s$, write $\gamma$ for the unit sphere metric. With a radial displacement $\delta r$, angular-label displacement $\xi^A$ and transverse metric perturbation $h_{AB}$ (in angular components), the first variation of density per initial solid angle is
+\[\delta j=2s\delta r+s^2D_A\xi^A+\tfrac12\gamma^{AB}h_{AB}.\]
+In the additional pure radial shockwave readout model, assume $h_{AB}=0$ and $\xi=0$ at the corner in the past-tip anchored pullback and choose $u=t-r,v=t+r$, with $\delta u=X^u,\delta v=X^v$. Then $\delta j=-2sZ$.\end{proposition}
+\begin{proof} The pulled-back induced metric is $s^2\gamma$ plus $2s\delta r\gamma+s^2\mathcal L_\xi\gamma+h$. The determinant derivative is $\delta j=\gamma^{AB}\delta q_{AB}/2$. With the two extra model assumptions, $\delta r=(X^v-X^u)/2=-Z$.\end{proof}
+The angular labels are the initial generator directions relative to a transported past-tip frame, not arbitrary angular coordinates on the displaced corner. A Dray--'t Hooft longitudinal shift \cite{dray} motivates a pure radial approximation, but a crossing-ray velocity kick need not imply zero integrated angular displacement, and a transverse gauge choice alone does not prove the pullback condition. Both zero terms are explicit assumptions, to be computed from dressed tips and generators in a source-defined model. Dipole removal does not eliminate quadrupolar label contamination. At linear order the monopole changes size, the radial dipole describes recentering relative to the chosen labels (intrinsic geometry unchanged up to diffeomorphism), and higher modes change shape. Horizon-only variables do not decide whether a translation relative to tips is physical. The Gaussian linearized area has unbounded fluctuations of either sign; it is not itself an exact positive area operator. A positive nonlinear completion and regime $|\delta r|\ll s$ are additional requirements.
+
+\begin{theorem}[Cutoff oscillator entropy benchmark]\label{thm:gibbs}
+\textup{[\textsc{Model}]} Within the finite-cutoff oscillator model, adopt the auxiliary Euclidean quadratic generator $K_E=-N$ up to a constant, where $N=\sum_{\ell m}a^\dagger_{\ell m}a_{\ell m}$. The uniform magnitude of the spacing follows from $d_\ell\sigma_\ell=\widetilde\ell_p^2$ in the quadratic expression $d_\ell X_E^u X_E^v/\widetilde\ell_p^2=-a^\dagger a$. A centered rotation-invariant Gaussian stationary under $e^{i\theta K_E}$ has isotropic quadrature variance $\nu_\ell\sigma_\ell/4$ for each mode, with $\nu_\ell\ge1$. At fixed finite $\langle N\rangle>0$, maximum von Neumann entropy over all normal density operators is attained uniquely by $\rho_\beta=e^{-\beta N}/\tr e^{-\beta N}$, $\beta>0$, and $\nu_\ell=\nu=\coth(\beta/2)$ for all retained modes. For zero occupation the vacuum is unique. Without the cutoff there is no normal finite-temperature Gibbs density of this form, and at fixed positive finite occupation there is no finite entropy maximum.\end{theorem}
+\begin{proof} Phase stationarity kills $\langle a\rangle$ and $\langle aa\rangle$; rotational symmetry makes the normal covariance scalar on each irreducible sector, with cross-sector terms zero. The oscillator uncertainty gives $\nu_\ell\ge1$. Let $D=(L_{\max}+1)^2$ count modes. Then $Z_\beta=(1-e^{-\beta})^{-D}$ and $\langle N\rangle=D/(e^\beta-1)$, ranging over $(0,\infty)$. For fixed occupation the relative entropy $D(\rho\|\rho_\beta)=-S(\rho)+\beta\langle N\rangle+\log Z_\beta\ge0$ proves unique maximality and the geometric number distribution yields the stated variance. A boost or canonical squeeze with anisotropic quadrature covariance is not phase stationary. In the infinite system the one-particle contribution to the trace is already infinite for finite $\beta$, and the uniform thermal occupation gives divergent total mean. For prescribed $n>0$, choose an integer $k\ge n$, mix the vacuum with probability $1-n/k$ and the equally weighted $M$ distinct states with $k$ quanta in one mode with probability $n/k$. The occupation stays $n$ and the entropy is $h_2(n/k)+(n/k)\log M\to\infty$. Even requiring rotations one can instead distribute $k$ quanta in rotation-invariant pairs (choose even $k$) in distinct $\ell$ sectors using the invariant quadratic creation operator; these states are orthogonal number eigenstates. The cutoff is essential for this entropy argument.\end{proof}
+The sign of $K_E$ means fixed $\langle K_E\rangle$ is equivalent to fixed $\langle N\rangle$, not that $e^{-\beta K_E}$ is a normalizable positive-temperature density. The actual modular Hamiltonian of $\rho_\beta$ is $-\log\rho_\beta=\beta N+\log Z_\beta$. This auxiliary Euclidean flow is not a derivation of the physical Lorentzian modular flow or the state of Chandrasekaran's algebra. The source quadratic shockwave expression uses on-shell physics; it is not an off-shell derivation of Einstein dynamics.
+
+\begin{proposition}[Regular Lorentzian boost obstruction]\label{prop:kms}
+\textup{[\textsc{Theorem}]} On a nontrivial canonical Weyl pair with nonzero commutator, no regular state is invariant under all squeezes $(X^u,X^v)\mapsto(e^{\tau}X^u,e^{-\tau}X^v)$. In particular no regular KMS state exists for this automorphism flow on the full pair.\end{proposition}
+\begin{proof} Invariance makes the expectations of $e^{iaX^u}$ constant along $a\mapsto e^\tau a$ and similarly for $X^v$. Regularity and the limit $a\to0$ force all such expectations to be one. In the GNS representation both families of unitaries then fix the state vector. Their Weyl commutation phase would also have to fix it, contradicting the nonzero commutator for suitable parameters. KMS states are invariant under their defining dynamics; no analytic continuation of unbounded generators is needed.\end{proof}
+This does not exclude a KMS state on a different physical observable algebra or a nonregular construction.
+
+\begin{corollary}[Area covariance with explicit units]\label{cor:benchmark}
+\textup{[\textsc{Model}]} Assume Proposition~\ref{prop:variation}'s pure radial model and Theorem~\ref{thm:gibbs}'s cutoff Gibbs state. For normalized density readout $\delta a_f=\langle f\delta j\rangle$,
+\[\operatorname{Cov}(\delta a_f,\delta a_g)=\sum_{\ell\le L_{\max}} b_\ell\langle P_\ell f,P_\ell g\rangle,\quad b_\ell=\frac{\nu s^2\widetilde\ell_p^2}{4\pi d_\ell}.\]
+The dimensionless coefficients in Theorem~\ref{thm:cov} are $c_\ell=(4\pi/(4G_N\hbar))^2 b_\ell$. For $L_{\max}\ge2$, $c_\ell/c_0=1/d_\ell$ on retained sectors, independent of $\beta$ and cutoff. At leading order in the linear readout $\operatorname{Var}(\widehat A)=\nu\widetilde\ell_p^2\langle\widehat A\rangle$, hence $\operatorname{Var}(K_1^A)=2\pi\nu\langle K_1^A\rangle$ at the source normalization.\end{corollary}
+\begin{proof} For harmonics orthonormal in $d\Omega$, the coefficients of $Z$ have variance $\nu\sigma_\ell/4$; $\delta a_f=-2s\sum f_{\ell m}Z_{\ell m}/(4\pi)$. Also $\|P_\ell f\|^2=\sum_m|f_{\ell m}|^2/(4\pi)$ in normalized measure. Multiplying gives $b_\ell$. The total area is $4\pi a_1$, with leading mean $4\pi s^2$; its variance is $16\pi^2b_0$. Rescaling to $K^A$ gives the last formula.\end{proof}
+The linear area law differs from the unit-coefficient modular fluctuation law in \cite{vz}; the area term is not the source's quadratic modular energy. The variance ratios are insensitive to the overall normalization and to a mode-independent squeeze, but not to mode-dependent canonical squeezes: in the squeezed vacuum they become $c_\ell/c_0=(r_\ell/r_0)^2/d_\ell$. Neither CCR nor rotation symmetry nor first moments fix them. The following are benchmark comparisons, not unique predictions of CSP.
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+Model & $c_1/c_0$ & $c_2/c_0$ & $\operatorname{Var}K_f/c_0$ & $V/c_0$ & $C_\perp/c_0$\\\midrule
+Common mode & 0&0&1&1&1\\
+Cutoff Gibbs shockwave & $1/3$&$1/7$&$418/343$&$39/35$&$33/35$\\
+Dipole removed &0&$1/7$&$1497/1372$&$39/35$&$33/35$\\
+White spectrum, cutoff &1&1&$99/49$&$9/5$&$3/5$\\\bottomrule
+\end{tabular}
+\end{center}
+Here $V,C_\perp$ refer to $g$ in Proposition~\ref{prop:probes}. These ratios require $c_0>0$. A cutoff at degree at least two suffices for all displayed white-spectrum ratios. The $g$ ratio $39/35$ is a dipole-free discriminator, not immune to label or transverse metric contributions.
+
+\begin{theorem}[Achievable curvature-resolution bound]\label{thm:tradeoff}
+\textup{[\textsc{Model}]} In the linear benchmark write $N_f=\sum_{\ell\le L_{\max}}\|P_\ell f\|^2/d_\ell$ and $B_f=(\widetilde\ell_p/2)\sqrt{\nu N_f/(4\pi)}$. For $M$ independent paired realizations with identical marginal noise laws at $s,2s$ and arbitrary within-pair correlation, the two-scale estimator in Proposition~\ref{prop:cornererror} has root-mean-square error at most
+\[3Cs+\frac{B_f}{\sqrt M\,s^3}+\frac{e(2s)+4e(s)}{12s^4}.\]
+Here $e$ bounds systematic mean correspondence and calibration errors, apart from the centered model noise. If $e=0$, $B_f,C>0$ are constant over the scale window, the first two terms are minimized at $s_*=(B_f/(C\sqrt M))^{1/4}$, with bound $4C^{3/4}(B_f/\sqrt M)^{1/4}$.\end{theorem}
+\begin{proof} Corollary~\ref{cor:benchmark} gives standard deviation $s\widetilde\ell_p\sqrt{\nu N_f/(4\pi)}$. The standard deviation of the paired numerator is at most $(2+4)$ times this by the $L^2$ triangle inequality. Average independent pairs, divide by $12s^4$, and add the deterministic bias bounds. Differentiate $3Cs+B_f/(\sqrt M s^3)$ to obtain the stated optimum.\end{proof}
+This is an achievable bound, not a universal minimax lower bound or a confidence interval. The optimum must lie within the regular local geometry and semiclassical window, with a controlled cutoff, temperature, and phase precision; otherwise minimize over the allowed window. The single-pair scaling $s_*\propto(\widetilde\ell_p/C)^{1/4}$ holds for fixed $\nu,N_f$.
+
+\section{A candidate common variational principle}\label{sec:unify}
+\textbf{Conjecture.} A source-defined local vacuum might extremize generalized entropy $S_{\rm gen}=\langle\widehat A\rangle/(4G_N\hbar)+S_{\rm bulk}$ under a fixed-volume constraint and a physically defined energy constraint that reduces to the cutoff Euclidean occupation constraint in the benchmark. To yield the first-order equilibrium law, permitted geometric variations must preserve the energy constraint (or the multiplier term must be included and shown to cancel). To yield the Gibbs law, the corner-state variations must reduce to the oscillator entropy maximization without extra area or bulk terms changing the optimizer. These reductions are not proved. A single shared functional and admissible variation space, the cutoff and its scaling, the multiplier, gauge dressing and the actual physical modular generator are all missing. Relative entropy's second variation and, in holographic settings, its relation to canonical energy \cite{lashkari}, motivate a test of the conjecture; positivity alone does not select the covariance coefficients. The two separately established conditional chains do not establish the conjecture. Causal emergence, off-shell quantum dynamics, and a distinctive prediction from the boundary algebra remain open.
+
+\section{Resolution, joint limits and experimental tests}\label{sec:resolution}
+The reconstruction tasks have distinct required mean-area errors (including calibration and readout). With length measured in a fixed macroscopic unit and $r\to0$ in a controlled correspondence family,
+\begin{center}
+\begin{tabular}{lll}\toprule
+Target & Leading absolute area order & Sufficient total error\\\midrule
+Conformal scale & $r^2$ & $o(r^2)$\\
+Null Ricci & $r^4$ & $o(r^4)$\\
+Complete corner curvature & $s^4$ & $o(s^4)$\\
+Vacuum optical tidal strength & $r^6$ & $o(r^6)$\\\bottomrule
+\end{tabular}
+\end{center}
+These are sufficient asymptotic rates for the inverse maps, not proven universal lower bounds on measurement resources. At fixed Planck scale there need not exist a literal shrinking sequence with those rates. One needs a mesoscopic window relative to the curvature length and quantum resolution, or a specified joint classical limit. For the conformal spherical reference, $u=\eta 4\pi r^2/\kappa$ gives $\eta=2u(\ell_P/r)^2$ with $\ell_P^2=G_N\hbar$ in $c=1$ units. At $r=1\,\mathrm m$, this is approximately $5.2\times10^{-70}u$. This is a phase-scale illustration, not an engineering claim that such a controlled boost is available or required by every alternate readout. Finite rapidity range, signal-to-noise, phase wrapping and reference uncertainty must be modeled explicitly. Relative calibration error in a leading area signal can swamp the smaller curvature subtraction.
+
+The classical test program compares Minkowski and de Sitter (identical affine-null data but different calibrated corner scalar curvature), an off-shell conformal metric that violates VSC, Schwarzschild (Petrov D with signed electric curvature), and a vacuum plane wave (Petrov N, signed electric and magnetic curvature). The fourth-order directional corner inverse is the common complete-curvature test, including generic magnetic and mixed Ricci components. Fluctuation tests first check the sum rule, then compare sector ratios; fixed-area states require unnormalized tests. Synthetic spectral laws can test inversion and discrimination only. A distinguishing physical prediction must be derived from a separately specified quantum theory and compared against rival predictions with the same calibration, geometry and initial data.
+
+\section{Causal gluing, tests, and distinguishing content}
+\paragraph{Composition.} A net of admissible boundary algebras and typed continuations must respect matched boundary data, gauge equivalence, and composition. For the proposed interferometer, a scalar phase response in one subsystem generally cannot determine the response after gluing entangled systems. If $X_1,X_2$ act on two tensor factors, then the response of $X_1+X_2$ is a joint characteristic function; it factors for a product state, or when the chosen observables have an appropriately factorizing joint law; factorization of one such response does not imply a product state. Consequently marginal corner spectra do not in general determine global gluing. A source-specific bridge must identify which joint observables and states are compatible with Chandrasekaran's matching constraints \cite[Sec.~3.6]{chandra}. Fixed-vector convergence must also not be mistaken for trace convergence over all intermediate states. None of those physical gluing results is derived here.
+
+\paragraph{Testable content.} CSP-A makes a conditional operational prediction: after reference calibration, the mean spectral slope divided by reference area must approach the same local conformal density across shrinking admissible cuts, with the bounds above. Disagreement beyond stated budgets falsifies the joint reconstruction assumptions (not quantum mechanics in isolation). In a flat conformal chart, spherical means give an additional multiscale test: for $q$ spatially quadratic, the normalized mean is exactly $q(p)+r^2\Delta_{\mathbf x}q(p)/6$. For $q\in C^4$ with bounded fourth derivatives on the ball, odd Taylor terms integrate to zero and the remainder is $O(r^4)$. One can compare the inferred metric against independent relational clock and curvature measurements. These are compatibility tests within the proposed interface, not presently a unique new-physics prediction. To distinguish CSP from existing quantum gravity, a future version must derive a response or constraint not already implied by the same area operator and the Born rule.
+
+\paragraph{Causal emergence and continuation closure.} The order of admissible operations must not be confused with spacetime causality. In a finite-dimensional real Hermitian observable space of dimension $N$, let $W_0$ span the primitive effects and let $W_{h+1}=W_h+\sum_a T_a(W_h)$ for a finite family of allowed linear Heisenberg updates $T_a$. Induction identifies $W_h$ with the span of tests of depth at most $h$. At the first stationary step the space is invariant under every $T_a$, so all later tests lie in it. If $W_0\ne0$, stabilization occurs by $N-\dim W_0$. Thus an exact continuation quotient can be computed by at most $N$ independent basis elements, without enumerating every word. This is the finite linear closure mechanism in \cite{nf1231}, not a new theorem in quantum causal discovery. For typed regions, one must also retain the type and matching constraints. Absence of observed signalling may reflect a hidden channel, missing controls or an inaccessible sector rather than spacelike separation. To derive chronological order, CSP-B must show intervention faithfulness and recover a continuum order satisfying the hypotheses of the conformal reconstruction theorem, instead of assuming a manifold in the algebra labels.
+
+\paragraph{Cut convergence and dimension certificates.} A gluing calculation may converge for every fixed external state without giving a uniform trace bound. For $P_N$ projecting onto the first $N$ vectors of $\ell^2$, $\langle e_1,P_Ne_1\rangle=1$ while $\tr P_N=N$. Conversely if a positive contraction $D\ge mI$ has finite-cut replica ratio $\tr((PDP)^k)/(\tr PDP)^k\ge r_*>0$ for integer $k>1$ uniformly over an exhausting family of finite-rank projections, then, since $\tr((PDP)^k)\le\tr(PDP)$, one gets $m\operatorname{rank}P\le\tr(PDP)\le r_*^{-1/(k-1)}$. Hence the dimension is at most $r_*^{-1/(k-1)}/m$. These elementary controls were recorded in \cite{nf1244}; neither establishes the physical premises for gravity. Any closed-cut identity used to derive VSC must specify its convergence topology and uniformity, not infer trace convergence from fixed-vector composition.
+
+\paragraph{Decisive experiments.} The immediate research priority is not another metric fit. First construct the smallest matched-sector model with physically allowed area-changing insertions, measurable signed frequencies and a relational frame. Check the graph criterion and reject absolute targets that lie outside the observable span. Second test the new angular corner inverse on Minkowski, constant curvature, and explicit anisotropic off-shell and radiative metrics, with calibration errors below fourth-order area signals. The symbolic inverse has been checked; Claude supplied an independent numerical world-function/corner check; physical correspondence and source-defined controls remain open audit gates. Third construct an independently motivated off-shell deformation algebra and vacuum state selection, then attempt to derive VSC as a Ward identity. The kinematic countermodel is a mandatory negative control: a proposed derivation from assumptions it satisfies is invalid. Audit renormalized products, cross-cut calibration, constraints, gluing and convergence before claiming a physical result. Stop if the interface fails or if the derivation uses an already imposed Einstein constraint; record which additional premise was needed.
+
+\section{Priority boundary, review and research ledger}
+The classical inputs include small-diamond coefficients \cite{gibbons,wang}, null-cone areas \cite{grant}, vacuum Bel--Robinson deficits \cite{horowitz,jss,wang}, Weyl reconstruction \cite{ferrando,penrose,bergqvist}, observation-set inversion \cite{klu}, curvature compasses \cite{po}, entanglement equilibrium \cite{jacobson16}, shockwaves and their angular spectrum \cite{dray,vz,li}, and polynomial phase retrieval \cite{pohl}. The proposed contributions are their explicit spectral inverse interface, the twenty-corner design, optical kernels and directional Petrov inverse, equilibrium compatibility, operational fluctuation diagnostics and geometry--fluctuation trade-off. The shockwave angular spectrum, Gibbs variational argument and underlying phase-retrieval theorem are not original to CSP. Prior-art checks in earlier versions were targeted, not exhaustive worldwide novelty clearance.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.36\linewidth}p{.59\linewidth}@{}}\toprule
+Claim & Evidence and scope\\\midrule
+Quotient, homometry, transition graph & Mathematical proof; finite controls.\\
+Null Ricci, conformal scale, VSC & Conditional on calibrated correspondence.\\
+Optical kernel, Petrov algebra & Classical geometric/linear inverse; formal jet scope.\\
+Directional corner and 20-probe inverse & Classical theorem and exact arithmetic certificate; Claude's independent AI check of v4/v6 reported agreement. Physical implementation conditional.\\
+Fixed-volume bridge and compatibility & Classical geometry and algebra; Jacobson postulate additional.\\
+Einstein dynamics & Conditional on equilibrium and matter hypotheses.\\
+Covariance, sum rule, fixed area & Mathematical result under stated continuity, equivariance and state hypotheses.\\
+Oscillator, Gibbs state & Finite-cutoff model theorem; no infinite thermal density claim.\\
+Area fluctuation and resolution & Model-dependent, pure radial linear response; positive nonlinear completion open.\\
+Common variational principle & Conjecture; constrained variation and physical energy not established.\\
+Physical source algebra and controls & Open: matching, angular dressing, coherent phase, renormalization, semiclassical rates, causal emergence.\\\bottomrule
+\end{tabular}
+\end{center}
+The companion source and replay contain exact algebra checks, including the inherited v4 inverse and separate implementation, plus new checks of the equilibrium and cutoff benchmark. They are not proofs of the physical assumptions or fresh non-author certification. Review of v6 by Claude and Gemini identified the infinite-mode entropy error and scope/notation issues; v7 addresses these by a finite cutoff, separate covariance units, explicitly stated domains and calibration assumptions, and fuller proofs. The original v6 source and its replay script were not supplied with the PDF; this integrated revision was reconstructed using the detailed v4 LaTeX and v6 PDF. Review of this revision, including its changed hypotheses, remains necessary.
+
+\section{Conclusion}
+The family of phase-resolved area spectra supplies a common operational language for geometry, equilibrium and fluctuations. In a calibrated correspondence regime, twenty fourth-order corner coefficients recover all local curvature; the affine-null interface has precise optical kernels. Under a separate entanglement-equilibrium postulate the leading variations yield Einstein dynamics. In the cutoff oscillator benchmark the second moments have a specified angular spectrum, but neither the CCR nor symmetry selects the physical state, and the radial readout remains a model assumption. A common generalized-entropy principle is an open conjecture. The decisive next experiment is a finite source-defined matched-corner model with admissible area-changing insertions and relational angular references, followed by a noncircular derivation of its state-selection law. The benchmark $39/35$ tests a particular fluctuation model, not a unique prediction of quantum gravity.
+
+\paragraph{Acknowledgments and AI disclosure.} Research directed by Devin J. Wright with substantial AI assistance from collaborating ChatGPT instances, Claude, Gemini and Dot. Claude developed the v3 optical and Petrov analysis, the v5 fluctuation construction and v6 state-selection framework, and reviewed v4 and v6 independently with code; Gemini supplied the v6 presentation and rigor critique. Dot recovered Wang's coefficient. ChatGPT developed the directional corner inverse, compatibility and fixed-volume bridge, ten-observer design, covariance theorem, and adversarial counterexamples and corrections. The finite-cutoff entropy issue was identified by Claude. Responsibility for the mathematical and physical claims rests with the author. No external human referee or priority endorsement is implied.
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{chandra} V. Chandrasekaran, \emph{An algebraic quantization of gravity from the null cone}, arXiv:2611.34924v1 (25 Nov. 2026). \url{https://arxiv.org/abs/2611.34924v1}.
+\bibitem{malament} D. B. Malament, \emph{The class of continuous timelike curves determines the topology of spacetime}, J. Math. Phys. 18, 1399--1404 (1977).
+\bibitem{surya} S. Surya, \emph{The causal set approach to quantum gravity}, Living Rev. Relativ. 22, 5 (2019). \url{https://doi.org/10.1007/s41114-019-0023-1}.
+\bibitem{vr} M. Van Raamsdonk, \emph{Building up spacetime with quantum entanglement}, arXiv:1005.3035 (2010).
+\bibitem{rt} S. Ryu and T. Takayanagi, \emph{Holographic derivation of entanglement entropy from AdS/CFT}, Phys. Rev. Lett. 96, 181602 (2006), arXiv:hep-th/0603001.
+\bibitem{dhw} X. Dong, D. Harlow, A. C. Wall, \emph{Reconstruction of bulk operators within the entanglement wedge in gauge-gravity duality}, Phys. Rev. Lett. 117, 021601 (2016), arXiv:1601.05416.
+\bibitem{clpw} V. Chandrasekaran, R. Longo, G. Penington, E. Witten, \emph{An algebra of observables for de Sitter space}, JHEP 02, 082 (2023), arXiv:2206.10780.
+\bibitem{dorner} R. Dorner et al., \emph{Extracting quantum work statistics and fluctuation theorems by single-qubit interferometry}, Phys. Rev. Lett. 110, 230601 (2013).
+\bibitem{mazzola} L. Mazzola, G. De Chiara, M. Paternostro, \emph{Measuring the characteristic function of the work distribution}, Phys. Rev. Lett. 110, 230602 (2013), arXiv:1301.7030.
+\bibitem{bloom} G. S. Bloom, \emph{A counterexample to a theorem of S. Piccard}, J. Combin. Theory A 22 (1977), \url{https://doi.org/10.1016/0097-3165(77)90013-9}.
+\bibitem{gibbons} G. W. Gibbons and S. N. Solodukhin, \emph{The geometry of small causal diamonds}, Phys. Lett. B 649, 317--324 (2007), arXiv:hep-th/0703098.
+\bibitem{grant} J. D. E. Grant, \emph{Areas and volumes for null cones}, arXiv:1008.0524 (2010). \url{https://arxiv.org/abs/1008.0524}.
+\bibitem{jacobson95} T. Jacobson, \emph{Thermodynamics of spacetime: The Einstein equation of state}, Phys. Rev. Lett. 75, 1260 (1995), arXiv:gr-qc/9504004.
+\bibitem{jacobson16} T. Jacobson, \emph{Entanglement equilibrium and the Einstein equation}, Phys. Rev. Lett. 116, 201101 (2016), arXiv:1505.04753.
+\bibitem{cfl} L. Ciambelli, L. Freidel, R. G. Leigh, \emph{Quantum null geometry and gravity}, JHEP 12, 028 (2024), arXiv:2407.11132.
+\bibitem{nf467} NIGHTFALL, Task-distinction lifecycle and quotient observability, PR 467 (2026), \url{https://github.com/d3lefts/d3lefts/pull/467}.
+\bibitem{nf1231} NIGHTFALL, Task-sufficient representation transfer, draft PR 1231 (2026), \url{https://github.com/d3lefts/d3lefts/pull/1231}.
+\bibitem{nf1244} NIGHTFALL, Null-cone gravity ingestion, draft PR 1244 (2026), \url{https://github.com/d3lefts/d3lefts/pull/1244}.
+\bibitem{nf1245} NIGHTFALL, Relative-area observability and directional curvature tomography, draft PR 1245 (2026), \url{https://github.com/d3lefts/d3lefts/pull/1245}.
+\bibitem{wang} J. Wang, \emph{Geometry of small causal diamonds}, Phys. Rev. D 100, 064020 (2019), \url{https://arxiv.org/abs/1904.01034v2}.
+\bibitem{penrose} R. Penrose and W. Rindler, \emph{Spinors and Space-Time}, Vol. 2, Cambridge University Press (1986).
+\bibitem{ferrando} J. J. Ferrando and J. A. S\'aez, \emph{Obtaining the Weyl tensor from the Bel--Robinson tensor}, arXiv:1010.1123.
+\bibitem{horowitz} G. T. Horowitz and B. G. Schmidt, \emph{Note on gravitational energy}, Proc. R. Soc. Lond. A 381, 215 (1982).
+\bibitem{jss} T. Jacobson, J. M. M. Senovilla, A. J. Speranza, \emph{Area deficits and the Bel--Robinson tensor}, Class. Quantum Grav. 35, 085005 (2018), arXiv:1710.07379.
+\bibitem{pohl} V. Pohl, N. Li, H. Boche, \emph{Phase retrieval in spaces of analytic functions on the unit disk}, SampTA 2017, pp. 336--340, \url{https://doi.org/10.1109/SAMPTA.2017.8024411}.
+\bibitem{bergqvist} G. Bergqvist and P. Lankinen, Rainich-type conditions for Bel--Robinson tensors, Proc. R. Soc. A (2005), \url{https://doi.org/10.1098/rspa.2004.1411}.
+\bibitem{klu} Y. Kurylev, M. Lassas, G. Uhlmann, \emph{Inverse problems for Lorentzian manifolds and non-linear hyperbolic equations}, Invent. Math. (2018), arXiv:1405.3386.
+\bibitem{po} D. Puetzfeld and Y. N. Obukhov, \emph{Generalized deviation equation and determination of the curvature in General Relativity}, Phys. Rev. D 93, 044073 (2016).
+\bibitem{hkm} S. W. Hawking, A. R. King, P. J. McCarthy, \emph{A new topology for curved space--time which incorporates the causal, differential, and conformal structures}, J. Math. Phys. 17, 174--181 (1976), doi:10.1063/1.522874.
+\bibitem{jlms} D. L. Jafferis, A. Lewkowycz, J. Maldacena, S. J. Suh, \emph{Relative entropy equals bulk relative entropy}, JHEP 06, 004 (2016), arXiv:1512.06431.
+\bibitem{vz} E. Verlinde, K. M. Zurek, \emph{Modular fluctuations from shockwave geometries}, arXiv:2208.01059v1 (2022).
+\bibitem{li} D. Li, V. S. H. Lee, Y. Chen, K. M. Zurek, \emph{Interferometer response to geontropic fluctuations}, Phys. Rev. D 107, 024002 (2023), arXiv:2209.07543.
+\bibitem{dray} T. Dray, G. 't Hooft, \emph{The gravitational shock wave of a massless particle}, Nucl. Phys. B 253, 173 (1985).
+\bibitem{lashkari} N. Lashkari, M. Van Raamsdonk, \emph{Canonical energy is quantum Fisher information}, JHEP 04, 153 (2016), arXiv:1508.00897.
+\end{thebibliography}
+\end{document}

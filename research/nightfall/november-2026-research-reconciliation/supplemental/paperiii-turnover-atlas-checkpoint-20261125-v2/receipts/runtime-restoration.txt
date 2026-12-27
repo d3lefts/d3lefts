@@ -1,0 +1,1 @@
+54 chunks; all SHA-256 matched pinned manifest; 2697099936 bytes; extraction exit 0

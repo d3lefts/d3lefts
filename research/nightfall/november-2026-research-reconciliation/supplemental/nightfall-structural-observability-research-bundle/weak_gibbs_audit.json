@@ -1,0 +1,169 @@
+{
+  "status": "PASS",
+  "exact_checks": 1314,
+  "test_cases": [
+    {
+      "graph": "path",
+      "n": 4,
+      "t": "1/8",
+      "exact_dobrushin_row_sum": "16/65",
+      "max_sampled_Q2_ratio": "840527563668005/1236868439998464",
+      "max_var_over_potential": "12071735/14708736",
+      "max_potential_over_var": "1848512/1051115"
+    },
+    {
+      "graph": "path",
+      "n": 4,
+      "t": "1/4",
+      "exact_dobrushin_row_sum": "8/17",
+      "max_sampled_Q2_ratio": "742581867/961495040",
+      "max_var_over_potential": "1528487/1716960",
+      "max_potential_over_var": "369504/199529"
+    },
+    {
+      "graph": "path",
+      "n": 4,
+      "t": "-1/4",
+      "exact_dobrushin_row_sum": "8/17",
+      "max_sampled_Q2_ratio": "97818859/141557760",
+      "max_var_over_potential": "43111/53760",
+      "max_potential_over_var": "8325/4726"
+    },
+    {
+      "graph": "path",
+      "n": 5,
+      "t": "1/8",
+      "exact_dobrushin_row_sum": "16/65",
+      "max_sampled_Q2_ratio": "39615249283568401/65414643283132416",
+      "max_var_over_potential": "76516718135/108248620032",
+      "max_potential_over_var": "101055854592/55341290615"
+    },
+    {
+      "graph": "path",
+      "n": 5,
+      "t": "1/4",
+      "exact_dobrushin_row_sum": "8/17",
+      "max_sampled_Q2_ratio": "21959012965/29440868352",
+      "max_var_over_potential": "131461/166860",
+      "max_potential_over_var": "35697920/20146581"
+    },
+    {
+      "graph": "path",
+      "n": 5,
+      "t": "-1/4",
+      "exact_dobrushin_row_sum": "8/17",
+      "max_sampled_Q2_ratio": "21548953646897/28552200192000",
+      "max_var_over_potential": "5256825/6943744",
+      "max_potential_over_var": "17469120/9664007"
+    },
+    {
+      "graph": "path",
+      "n": 6,
+      "t": "1/8",
+      "exact_dobrushin_row_sum": "16/65",
+      "max_sampled_Q2_ratio": "672413389092573210289/1012626753300140654592",
+      "max_var_over_potential": "5994379513655/9005114990592",
+      "max_potential_over_var": "67647541248/35873629103"
+    },
+    {
+      "graph": "path",
+      "n": 6,
+      "t": "1/4",
+      "exact_dobrushin_row_sum": "8/17",
+      "max_sampled_Q2_ratio": "9090348477935761/14246030711193600",
+      "max_var_over_potential": "22093251/27783680",
+      "max_potential_over_var": "631144960/334930141"
+    },
+    {
+      "graph": "path",
+      "n": 6,
+      "t": "-1/4",
+      "exact_dobrushin_row_sum": "8/17",
+      "max_sampled_Q2_ratio": "182398948477707/272061347921920",
+      "max_var_over_potential": "1180288223/1612001280",
+      "max_potential_over_var": "99620352/55273987"
+    },
+    {
+      "graph": "cycle",
+      "n": 4,
+      "t": "1/8",
+      "exact_dobrushin_row_sum": "16/65",
+      "max_sampled_Q2_ratio": "58089938022885665/83053518736244119",
+      "max_var_over_potential": "577779427/682961706",
+      "max_potential_over_var": "113826951/64664779"
+    },
+    {
+      "graph": "cycle",
+      "n": 4,
+      "t": "1/4",
+      "exact_dobrushin_row_sum": "8/17",
+      "max_sampled_Q2_ratio": "944145867825/1450580819408",
+      "max_var_over_potential": "89029/106912",
+      "max_potential_over_var": "44814375/23828033"
+    },
+    {
+      "graph": "cycle",
+      "n": 4,
+      "t": "-1/4",
+      "exact_dobrushin_row_sum": "8/17",
+      "max_sampled_Q2_ratio": "154099385853377/137112274957500",
+      "max_var_over_potential": "60674/62451",
+      "max_potential_over_var": "2486475/1492144"
+    },
+    {
+      "graph": "cycle",
+      "n": 5,
+      "t": "1/8",
+      "exact_dobrushin_row_sum": "16/65",
+      "max_sampled_Q2_ratio": "1709409170606432256/2953522107099103001",
+      "max_var_over_potential": "64478135670/90036064349",
+      "max_potential_over_var": "11637262252/6515381535"
+    },
+    {
+      "graph": "cycle",
+      "n": 5,
+      "t": "1/4",
+      "exact_dobrushin_row_sum": "8/17",
+      "max_sampled_Q2_ratio": "342208884800/595414790811",
+      "max_var_over_potential": "46295012/55838925",
+      "max_potential_over_var": "51905385/28607702"
+    },
+    {
+      "graph": "cycle",
+      "n": 5,
+      "t": "-1/4",
+      "exact_dobrushin_row_sum": "8/17",
+      "max_sampled_Q2_ratio": "189196315425/156688266944",
+      "max_var_over_potential": "41564966/49248925",
+      "max_potential_over_var": "141915675/72393293"
+    },
+    {
+      "graph": "cycle",
+      "n": 6,
+      "t": "1/8",
+      "exact_dobrushin_row_sum": "16/65",
+      "max_sampled_Q2_ratio": "556893656676707624392561/916754718719349891681300",
+      "max_var_over_potential": "720315359761/1038690958977",
+      "max_potential_over_var": "43071835050/22794648539"
+    },
+    {
+      "graph": "cycle",
+      "n": 6,
+      "t": "1/4",
+      "exact_dobrushin_row_sum": "8/17",
+      "max_sampled_Q2_ratio": "3613478213606179801/4973262517840569750",
+      "max_var_over_potential": "729937/941346",
+      "max_potential_over_var": "2113690500/1188498301"
+    },
+    {
+      "graph": "cycle",
+      "n": 6,
+      "t": "-1/4",
+      "exact_dobrushin_row_sum": "8/17",
+      "max_sampled_Q2_ratio": "70143883088079025/115633225325361438",
+      "max_var_over_potential": "1566281251/2011422150",
+      "max_potential_over_var": "282295350/154011401"
+    }
+  ],
+  "scope": "Finite exact stress test on connected high-temperature Ising graphs. No universal theorem or certified bounds are inferred."
+}

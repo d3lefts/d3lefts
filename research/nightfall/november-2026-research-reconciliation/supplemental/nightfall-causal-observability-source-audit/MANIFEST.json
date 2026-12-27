@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-13",
+  "files_sha256": {
+    "Local_Causal_Observability.tex": "09d342f2198a948495b7f9cccde843504093fbe029724d75576a099a0ce8fcef",
+    "Local_Causal_Observability.pdf": "e0a2f7be632b487a091dfa404954f9818b2f566e8311e055aaead26165c824b3",
+    "check_local_innovations_exact.py": "b2b175c861f124dc70979a6145af0e1bc3024ef62ce30349739253ac7d006a9d",
+    "check_lower_posterior_exact.py": "d21c85f09eba882a63f67f7321c58a848ebcd09341d24d5697bd80ccfd6fb569",
+    "check_physical_heatbath_obstruction.py": "c75cad635ffd8f6310ab881276830f2aafa20bd1cd20d3c456a0895205417dbb"
+  },
+  "certification_status": "author analytic; exact-finite checkers; original product Q2 separately uncompiled; novelty not cleared; citations corrected"
+}

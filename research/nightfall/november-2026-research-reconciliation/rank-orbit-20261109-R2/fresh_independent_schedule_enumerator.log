@@ -1,0 +1,5 @@
+INDEPENDENT EXHAUSTIVE k=8: 255 valid histories, minimum 26 > capacity 25, argmin=(8, 'IIIIIIDI', 26)
+  per-rank minima: {1: 4782969, 2: 531441, 3: 59049, 4: 6561, 5: 729, 6: 81, 7: 27, 8: 26}
+INDEPENDENT EXHAUSTIVE k=15: 130918 valid histories, minimum 126 > capacity 125, argmin=(14, 'IIIIIIDIIIDIIDIDI', 14)
+  per-rank minima: {1: 22876792454961, 2: 2541865828329, 3: 282429536481, 4: 31381059609, 5: 3486784401, 6: 387420489, 7: 43046721, 8: 4782969, 9: 531441, 10: 59049, 11: 6561, 12: 729, 13: 162, 14: 126, 15: 132}
+PASS: all legal rank histories, exact integer arithmetic

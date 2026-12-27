@@ -1,0 +1,10 @@
+walk 20238: offset 1, pattern 1432, PASS
+walk 39895: offset 11, pattern 3214, PASS
+walk 39896: offset 12, pattern 3214, PASS
+walk 46863: offset 2, pattern 4123, PASS
+walk 60618: offset 2, pattern 1432, PASS
+walk 67585: offset 12, pattern 2341, PASS
+walk 67586: offset 11, pattern 2341, PASS
+walk 87243: offset 1, pattern 4123, PASS
+After closure, triples close 0/8 exceptions.
+Exception orbits under reversal and complement: [4, 4]

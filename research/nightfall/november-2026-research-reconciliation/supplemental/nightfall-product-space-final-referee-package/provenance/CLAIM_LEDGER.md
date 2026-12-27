@@ -1,0 +1,15 @@
+# Claims and status — 10 November 2026
+
+| Component | Statement | Imported dependencies | Current evidence | Priority | Gate to advance |
+|---|---|---|---|---|---|
+| A / Lemma A | Product-law weighted inverse-row inequality for directed crossings | Turturean 2026 Theorem 4.3 | Complete manuscript argument; 552 new exact finite configurations | Candidate transfer mechanism, originality not certified | Independent specialist proof audit; source comparison; Lean formalization |
+| B / Lemma B | Fractional certificate cost at most pi^2 d^2/2 for arbitrary finite alphabets | FHKL 2016 Theorem 3.3; linear-programming duality; Turturean/Agarwal-Ben-David Chebyshev method | Complete manuscript argument; exact conflicting-symbol selector instance | Candidate extension to incompatible replacement symbols; priority not certified | Check all polynomial degrees, simplex and LP dual; formal proof |
+| Main / Theorem 1 | max influence at least c_prod V^(5/2)/d^6 on arbitrary products | A, B, Turturean weight removal, median estimates, resampling, measurable approximation | Complete written proof + predecessor finite tests; no human/Lean review | Candidate law-independent extension; exponents inherited | Independently audit C, D, all-coordinate projection and exact constants |
+| Monotone refinement | d^(-5), and d^(-4) M_d^(-1) bound | Main certificate principle + FHKL | Derived within manuscript | Derived, not independent novelty | Independent cross-check constants and assumptions |
+| Two-valued | max influence >= Var(g)/d^3 | OSSS, degree/block sensitivity, maximal-term decision tree, random sections | Written derivation; prior exact-check archive | Mechanisms established; do not claim theorem as breakthrough | Referee finite-domain generalization and random-section limit |
+| Quantum-query consequences | T^6/T^7 whole-symbol tree bounds under product law | Main/ B, AA, HMP completion framework | Written derivation, predecessor computations | Product setting candidate; uniform-cube exponents already available in prior art | Audit adaptive potential accounting; compare full HMP text |
+| Degree-one bound | max influence >= Var(f)^2 for |f|<=1 and degree 1 | Additivity and Popoviciu variance inequality | Self-contained elementary proof in paper | No originality claim | Standard mathematical review |
+
+**Status key.** Written proof means an argument exists on paper; it is not a machine-checked or third-party certified theorem. Exact instance check establishes only that its listed finite input set passed. No global novelty, publication status or competitive record is claimed.
+
+**Main dependency graph.** Imported antipodal → A → third-moment/median → certificate principle; imported pointwise sensitivity → B and L1 bound; A + B + median + L1 + measurable projection → main theorem. The two-valued output result follows a separate line through OSSS + decision-tree/block-sensitivity + random sections. The query simulations depend on the main product-space mechanisms and additional tree accounting.

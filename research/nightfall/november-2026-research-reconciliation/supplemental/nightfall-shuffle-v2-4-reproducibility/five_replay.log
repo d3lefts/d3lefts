@@ -1,0 +1,9 @@
+k=5 vertices=362880 edges=132764
+longest=34
+DP walks=107480
+walks=107480 triples=107472 quads=8
+lower t=2 windows=21
+lower t=3 windows=16
+lower t=4 windows=11
+lower t=5 windows=6
+lower t=6 windows=1

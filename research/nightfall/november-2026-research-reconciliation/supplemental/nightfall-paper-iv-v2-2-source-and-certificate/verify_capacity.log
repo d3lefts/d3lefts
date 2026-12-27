@@ -1,0 +1,11 @@
+PASS Q=9 signs=2 squared_outputs=4 modulus=t^2-2 capacity_cap=4
+PASS Q=25 signs=3 squared_outputs=8 modulus=t^2-2 capacity_cap=11
+PASS Q=49 signs=4 squared_outputs=16 modulus=t^2-3 capacity_cap=22
+PASS Q=121 signs=5 squared_outputs=32 modulus=t^2-2 capacity_cap=56
+PASS Q=169 signs=6 squared_outputs=64 modulus=t^2-2 capacity_cap=79
+PASS Q=529 signs=7 squared_outputs=128 modulus=t^2-5 capacity_cap=254
+PASS Q=841 signs=8 squared_outputs=256 modulus=t^2-2 capacity_cap=407
+PASS Q=3721 signs=10 squared_outputs=1024 modulus=t^2-2 capacity_cap=1831
+PASS Q=16129 signs=12 squared_outputs=4096 modulus=t^2-3 capacity_cap=8002
+PASS GF(13^3) diamond shield: 512 distinct literal squares
+PASS additive diamond hole for all 72 selected moduli

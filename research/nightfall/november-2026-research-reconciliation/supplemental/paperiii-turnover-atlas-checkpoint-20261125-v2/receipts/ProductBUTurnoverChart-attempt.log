@@ -1,0 +1,25 @@
+src/ProductBUTurnoverChart.lean:22:10: error(lean.unknownIdentifier): Unknown constant `Submodule.finrank_top`
+src/ProductBUTurnoverChart.lean:18:42: error: unsolved goals
+E : Type u_1
+F : Type u_2
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : NormedSpace ℝ E
+inst✝³ : FiniteDimensional ℝ E
+inst✝² : NormedAddCommGroup F
+inst✝¹ : NormedSpace ℝ F
+inst✝ : FiniteDimensional ℝ F
+D : E →L[ℝ] F
+hs : Function.Surjective ⇑D
+hd : Module.finrank ℝ E = Module.finrank ℝ F + 1
+d : E →ₗ[ℝ] F := ↑D
+hr : d.range = ⊤
+hk : Module.finrank ℝ ↥⊤ + Module.finrank ℝ ↥d.ker = Module.finrank ℝ E
+⊢ ∃ l e, ↑e = l.prod D
+'Nightfall.ProductBUTurnoverChart.exists_kernel_coordinate' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.ProductBUTurnoverChart.regular_point_ambient_chart' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

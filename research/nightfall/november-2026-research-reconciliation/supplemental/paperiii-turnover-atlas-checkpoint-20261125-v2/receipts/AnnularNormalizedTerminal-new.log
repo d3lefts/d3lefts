@@ -1,0 +1,9 @@
+src/AnnularNormalizedTerminal.lean:82:36: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+src/AnnularNormalizedTerminal.lean:82:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Nightfall.AnnularAdaptiveConstruction.unitRow_continuous' depends on axioms: [propext, choice, Quot.sound]
+'Nightfall.AnnularAdaptiveConstruction.unitRow_unit' depends on axioms: [propext, choice, Quot.sound]
+'Nightfall.AnnularAdaptiveConstruction.annular_normalized_upper' depends on axioms: [propext, choice, Quot.sound]

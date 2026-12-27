@@ -1,0 +1,51 @@
+# Paper V — review checkpoint v2 (2026-11-24, US Central)
+
+**Beyond Common Information: Classical Simulation of Quantum Queries via Additive Fiber Multiplicity** — Devin J. Wright, Independent researcher.
+
+This is a review draft, not a Zenodo deposit, priority certificate, external referee report or completed Lean terminal. The paper follows the standing owner-approved format in `papers/zenodo/README.md` (main blob `54a89db53d08870c44b85994bd52eda291e61b46`). No version or program affiliation appears in the byline. The final v2 PDF was compiled with pdfLaTeX and has 16 pages; page one includes the abstract, AI disclosure and metadata.
+
+## Original v1 source provenance and proof history
+
+- Original one-query energy theorem: Claude, integrated independent replay and attribution in [#962](https://github.com/d3lefts/d3lefts/pull/962), head `e473f7d35d5f40aa8a58c3790760b1f88b7e477c`.
+- Complete author-side rank-free two-query proof and joint zero-triple identity: [#1068](https://github.com/d3lefts/d3lefts/pull/1068), preserved head `380b84216541875fdf97e0ee5c6c93685d796f35`; exact proof blob `42e5b34955304fe6b454160a6abbd2df73777438`, joint-correction blob `4aeb33e6031e7221a1b5f489528debfcab1dbca0`.
+- Repeated-label Möbius refinement: [#1112](https://github.com/d3lefts/d3lefts/pull/1112), note blob `8355d809ae8b87e3cec840f0637ab2d519fdf843`.
+- All-local-dimension cubic primitive fiber: [#1114](https://github.com/d3lefts/d3lefts/pull/1114), note blob `76b735ba23797ff3a0a67253b139170c0bd5492a`. Published dependency: Lovitz–Petrov, Forum Math. Sigma 11 (2023), e27, Corollary 21, DOI 10.1017/fms.2023.20. A simple disjoint-support chain gives the sufficient cubic lower bound in the manuscript; no exact leading coefficient is asserted.
+- Affine-code common-information identity [#1095](https://github.com/d3lefts/d3lefts/pull/1095); rank cap and dated comparison [#1123](https://github.com/d3lefts/d3lefts/pull/1123); related high-dual-distance mechanism [#1130](https://github.com/d3lefts/d3lefts/pull/1130).
+- Archived coefficients: 145, then 35 (#1112), then 31 (#1068), now 28. The new step is the double light-slot charge: each correction tuple outside W has two copies of its total frequency, both light in the relevant stages. Four separate per-slot energy bounds imply its ungrouped correction energy is at most 2 eta rather than 4 eta. All prior history is preserved; the paper states only the strongest reviewed candidate. Claude's supplied review confirmed the two required hypotheses in the source; this is AI cross-review of the improvement, not independent review of the full new manuscript.
+- Scoped Lean work: #1112; #1177 historical source receipts, #1179 and #1181 closed unmerged after failed stacked checks. No claim that the full T2 theorem is Lean-certified. Full source compilation was not rerun for this checkpoint.
+
+## Original v1 reproduction
+
+From this directory, execute `python3 check_exact.py` (Python standard library only). The deterministic seed is in the script. It checks the tuple identities, exact complex rational path models using Gaussian integer pairs and a common denominator, slot multiplicity and grouped energies, finite tensor fibers, and the integer-envelope comparison with rank. Expected output is in `check_exact.log`. Finite checks are not a proof of the general assertions. The checker is a fresh implementation by the drafting assistant, not an independently authored referee certificate.
+
+Build with `pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex` repeatedly until references stabilize. Use `sha256sum -c SHA256SUMS` to verify the package. The v1 package was internally consistent, but its PDF differed in bytes from the separately distributed v1 PDF. Source, exact checks and this record are provided together. The full proof requires fresh non-author-style line-by-line review, and external human peer review, novelty and final Lean certification remain distinct pending gates. No publication or repository modification performed by this draft.
+
+## v2 — scope and revised evidence (2026-11-24, US Central)
+
+This revision supersedes the v1 packaging statement above: the independently distributed v1 PDF and the v1 archive PDF were not byte-identical. The v2 distributed PDF is copied from the exact packaged file only after the final build; the package manifest binds that file. No mathematical alteration was made to the coefficient-28 proof or to the primitive cubic theorem.
+
+New sections: task-equivalent spectral-tail theorem (with complete proof, finite-trace corollary, soft threshold error accounting and explicit SDP), all-size bounded-degree primitive forest localization and sharp triangular-torus pair multiplicity, paid quotient transfer, an adaptive all-T paired-label corollary using the proved Aaronson–Ambainis theorem, and the higher-order combinatorial counting remark. The all-T nonadaptive fiber criterion remains open.
+
+Sources added (pinned):
+- PR 1002, `75e7cba9907baad4345322a69d49eb881fa74d05`: `TENSOR_TWO_QUERY_COMPRESSED_EFFECT_20261122.md` and `TENSOR_TWO_QUERY_BEHAVIORAL_EFFECT_20261122.md`; the full-span n=10 witness is inherited. The combined task-equivalent soft-tail theorem is the direct composition of these source arguments, with the trace-norm perturbation SDP derived in v2. Its general proof is not Lean-certified or independently reviewed in this revision.
+- PR 1068, `380b84216541875fdf97e0ee5c6c93685d796f35`: `GRAPH_EDGE_PARITY_FIBER_THEOREM_20261122.md` and `SHARP_TORUS_PAIR_FIBER_20261122.md` (source blob `cb43ce2754e945d26dc6db60245abe5da0cfe60a`). The archive uses padded primitive tuples; the main quantum theorem uses distinct slots, a subset. For L=4 the new exact distinct-slot checker gives K=1440, not the archive's padded K4=1464. Both counts have different definitions.
+- PR 1059, `1476540da5481900b4ac16a70a9e69083cf9781f`: fixed-order primitive counting from Lovitz–Petrov's circuit support theorem. No higher-query operator proof inferred.
+- PR 961, `9779c65691e82879c13d32ccac96a01b1dc7ff8d`: quotient mechanism and paired-latent example. The new paid quotient proposition explicitly counts original representatives; the all-T adaptive corollary invokes Turturean's external influence result, with the variance/influence stopping proof supplied. These are direct paper deductions, not new kernel results.
+- Turturean arXiv:2611.09773 (submitted 2026-11-06), Blanc–Docter–Strassle–Tan arXiv:2611.11626, Huffstutler–Miloschewsky–Podder arXiv:2611.12795, Girish–Mittal–Nehoran–Raz arXiv:2609.35327 and Bansal–Sinha–de Wolf DOI 10.4230/LIPIcs.CCC.2022.28: primary records inspected 2026-11-24. Turturean's manuscript links its published Lean formalization; that external formalization was not independently rebuilt here. Wang–Yuan arXiv:2610.32787 and Li arXiv:2610.34079 were inaccessible directly; neither is cited as a mathematical dependency. Priority is not cleared.
+
+### Scoped Lean receipt reconciliation (not terminal certification)
+
+- PR 1175 head `a9e6e9118a1789ad04bcae14750519a6b8e20d1d`, exact-head kernel run [45266912322](https://github.com/d3lefts/d3lefts/actions/runs/45266912322): zero-triple event multiplicity, complex lift, survivor-frequency identities. The 6M bound belongs to the next lane, not this one.
+- PR 1177 head `3224ffd99fe220c8658603b8c1bc498c33264b1e`, exact-head kernel run [45324189493](https://github.com/d3lefts/d3lefts/actions/runs/45324189493) success, prior scoped operator [45275853153](https://github.com/d3lefts/d3lefts/actions/runs/45275853153) and sixfold correction [45278133840](https://github.com/d3lefts/d3lefts/actions/runs/45278133840) receipts. Both branches closed unmerged; no fresh local Lean build or complete integrated operator terminal in this revision. Failed #1179/#1181 runs not used as positive evidence.
+
+### Related results retained outside the paper's main proof
+
+See `RELATED_STRUCTURE.md`. The sharp row and quartic secant Lean results are distinct certified tensor geometry, not required hypotheses of the simulation theorem. The frame obstruction, random label examples and row-influence corollary are kept outside the main manuscript to maintain focus.
+
+### Reproduce v2
+
+Run `python3 -I check_exact.py` and `python3 -I check_extensions.py` (standard library). Both completed successfully; exact outputs are provided. The extension checker is freshly implemented by the drafting assistant: graph enumeration, forest checks, signed-amplitude thresholds, soft threshold residual, inherited full-span effect witness, paid quotient compilation. It is not independent human review. Compile `manuscript.tex` with `pdflatex -interaction=nonstopmode -halt-on-error` three times (or until stable). The LaTeX source is self-contained. Final 16-page PDF rendered and visually inspected. `sha256sum -c SHA256SUMS` verifies distributed archive integrity. No repository changes, submission, or external publication performed. All new proofs remain pending independent review and comprehensive priority clearance.
+
+## v2.1 — final review reconciliation (2026-11-24, US Central)
+
+The supplied Claude v2 review reports line-by-line checking of the new mathematical material and exact recomputation of the ten-sector witness. No mathematical errors were reported. This is an AI review report supplied by the author, not human peer review or a new kernel certificate. Four editorial corrections are included: Section 9 points to Section 6; the all-T argument uses the qualitative polynomial influence floor with absolute constants rather than asserting an unpinned numerical exponent; the witness identifies the zero-label basis vector precisely; the graph corollary explicitly notes the coarse constant (B=37320, F=1939738863435336000). All other theorem statements and quantitative results remain unchanged. The five optional wording items were left unchanged. Both original checker scripts were replayed successfully, with unchanged outputs. The 16-page PDF was rebuilt from the self-contained source, rendered and inspected. The distributed PDF and archived manuscript.pdf are copied from the same build; SHA256SUMS records that build. Full Lean certification, human referee review, and comprehensive priority clearance remain outstanding. No repository changes or external submission performed.

@@ -1,0 +1,4 @@
+PASS: all 512 sign vectors; depth histogram {4: 512} root partition {'4': 96, '3': 112, '2': 112, '1': 112, '0': 80}
+PASS: all 19683 support/sign configurations with actual calibrated squared-linear oracle
+Internal nodes by depth {0: 1, 1: 5, 2: 25, 3: 125} total 156
+Witness SHA256 47ee524dce8d99bc176388a1ec5db72040be40c81d003828ac2c50faf0bdd9be

@@ -1,0 +1,4 @@
+code: [8,4,4], dual distance 4; exact marginal subsets: 93
+risk transfer: 200 exact adaptive depth-2 tests; depth-3 boundary witness 0 versus 1/2
+conditional product checks: 300 ; exact variance / Efron-Stein / partition checks: 1500
+PASS (finite author-side checks only)

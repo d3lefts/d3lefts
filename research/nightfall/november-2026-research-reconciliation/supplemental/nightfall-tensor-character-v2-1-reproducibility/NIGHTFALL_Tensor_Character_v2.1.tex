@@ -1,0 +1,344 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,hyperref}
+\usepackage[letterpaper,textwidth=6.35in,textheight=8.8in,centering]{geometry}
+\raggedbottom
+\hypersetup{hidelinks,pdftitle={Nonadaptive classical simulation of tensor-character oracles via direct componentwise reduction},pdfauthor={Devin J. Wright}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\xor}{\bigoplus}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Inf}{\operatorname{Inf}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\R}{\mathcal R}
+\title[Direct reduction of tensor-character oracles]{Nonadaptive classical simulation of tensor-character oracles via direct componentwise reduction}
+\author{Devin J. Wright}
+\address{Independent researcher}
+\date{30 November 2026. Manuscript v2.1; editorial revision after adversarial AI review.}
+\keywords{Quantum query complexity, tensor codes, matroid connectivity, Boolean Fourier analysis, nonadaptive simulation, common information}
+\begin{document}
+\begin{abstract}
+We study deterministic nonadaptive classical approximation of bounded low-degree polynomials on binary pure-tensor character oracles. For fixed local dimension $q$ and degree $d$, any subset of distinct nonzero pure tensors of depth $L$ admits a linear primitive-support extension with ambient supremum norm $O_{q,d}(L^{\max(d-2,0)})$. The extension maps each monomial to a canonical independent subset with the same XOR. Its direct-sum factorization permits a squarefree logarithm with sign-function coefficients, localized connected operators, and an exact color-separation identity. This removes the recursive circuit-deletion overhead in v1.2. Primitive frequency multiplicity and root-influence truncation give original-coordinate query complexity $O_{q,d}(L^{4d-6}/(\varepsilon^2\delta))$ for $d\ge2$, with the sharper multiplicity exponent $d-1$ retained for $1\le d\le4$. Consequently fixed-$T$ quantum acceptance in the stated coherent sign-oracle model admits a depth exponent $8T-6$ for $T\ge3$, rather than $4T^2/3+O(T)$; the sufficient exponents for $T=1,2$ remain $1,7$. We retain fixed-test-degree distribution-shift transfer and the imported robust obstruction to static query-local Wyner representations. All bounds concern query complexity, not runtime or optimality; no completely bounded norm preservation is assumed. We distinguish classical ingredients, the new reduction, finite checks and the outstanding formal certification.
+\end{abstract}
+\maketitle
+\section{Introduction}
+A bounded polynomial on the independent sign cube can have very different Fourier behavior on a correlated source. In a linear character source, distinct monomial supports may encode the same hidden-secret character. For example, for $q=2$, $L\ge2$, take the full family of pure rows and a pure target $f=u\otimes v_0$. For each pure nonzero tail $v\ne v_0$, the four rows consisting of $f$ and all three $a\otimes v$, $a\in\F^2\setminus\{0\}$, have XOR $f$. Thus degree four already admits $3^{L-1}-1$ such nonprimitive supports. A suitable representative of a polynomial modulo the source relations is essential.
+
+Our previous connected-cluster proof \cite{cluster} first projected onto independent supports and then recursively deleted circuits from the discarded part. At degree $h$ its norm exponent satisfied $e_h=h-2+e_{h-3}$, with $e_h=0$ for $h\le2$. Here the projection and correction become a single monomial map. A minimum-cardinality independent subset of a support with the same XOR can be chosen consistently across all rank-additive splits. The symbol of this map is a sign function, not the scalar independence indicator. Its subset transform and squarefree logarithm retain the connected-support property. The norm cost is therefore that of a single connected-cluster expansion, with no recursive multiplication of costs.
+
+The tensor geometry comes from the splitting theorem of Lovitz and Petrov \cite{lovitz}, and our query terminal uses classical low-degree estimates \cite{filmus,odonnell}. We give self-contained proofs of the required binary locality and scalar norm estimates. The recently posted uniform-cube Aaronson--Ambainis proofs \cite{turturean,completion} (see also the exposition \cite{exposition}) address a different input model. In particular the partial Boolean completion bound of \cite{completion} has inverse-square dependence on domain density; the full $q=2$ tensor code has density $2^{2^L-3^L}$ in the ambient cube. That guarantee does not yield our polynomial-in-$L$ bound, even for Boolean targets. Product-bias and slice variants \cite{variants} also do not directly cover the tensor code. We estimate acceptance probabilities, not only Boolean outputs. The stronger completely bounded polynomial results \cite{cb,bansal} concern additional norm or block structure that our reduction is not shown to preserve.
+
+The representation-versus-observation contrast follows earlier additive-fiber and staged Wyner work \cite{fiber,staged,robust}; the representation obstruction is imported, not a new lower bound on classical query complexity. Table~\ref{tab:comparison} compares sufficient exponents, including the small-degree refinement retained from v1.2. Constants depending on $q,d$ can be large, and no growing-$T$ guarantee or runtime bound is inferred.
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{5pt}\caption{Depth exponents in sufficient query bounds, with common accuracy factor $1/(\varepsilon^2\delta)$.}\label{tab:comparison}
+\begin{tabular}{rrrrr}\toprule
+$T$ & $d=2T$ & Circuit count \cite{deletion} & v1.2 & v2.1\\\midrule
+1&2&2&1&1\\
+2&4&70&7&7\\
+3&6&538&20&18\\
+4&8&3278&32&26\\
+5&10& &48&34\\
+6&12& &66&42\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Model and main results}
+Fix integers $q\ge2$ and $L\ge1$, put $V=(\F^q)^{\otimes L}$ and $Q=2^q-1$. Let $\R$ be any subset of distinct nonzero pure tensors in $V$. Each $a\in\R$ has a unique nonzero factor tuple $(a_1,\ldots,a_L)$ because the binary field has no nontrivial scalar ambiguity. A secret $s\in V^*$ determines the signs $x_a(s)=(-1)^{s(a)}$. Unless otherwise stated $s$ is uniform. One paid query reads one original sign $x_a$. The estimator knows the rows and polynomial but not the secret; arbitrary linear measurements of the secret are not free.
+
+For $S\subseteq\R$, write $x_S=\prod_{a\in S}x_a$ and $\sigma(S)=\xor_{a\in S}a$, with $x_\varnothing=1$ and $\sigma(\varnothing)=0$. A sign function means a real-valued function of the sign variables, not necessarily a function with values in $\{-1,1\}$. Polynomials are real multilinear sign functions on the full independent cube, where $x_a^2=1$; degree and supremum norm refer to that cube. A support is \emph{primitive} if its rows are linearly independent. A circuit is a minimal nonempty dependent support, necessarily of size at least three and XOR zero.
+
+\begin{theorem}[Direct primitive extension]\label{thm:ext}
+For every $h\ge0$ there is a linear idempotent map $G$ from degree-at-most-$h$ polynomials onto their primitive-support subspace, with
+\[
+ G(P)(x(s))=P(x(s)),\qquad \norm{G(P)}\le W_h(q,L)\norm P
+\]
+for every secret. The map is given on monomials by $Gx_S=x_{r(S)}$, where $r(S)$ is the lexicographically first minimum-cardinality subset of $S$ with XOR $\sigma(S)$. The explicit $W_h$ in \eqref{eq:W} satisfies $W_h=1$ for $h\le2$ and $W_h=O_{q,h}(L^{h-2})$ for $h\ge3$. No closure condition on $\R$ is needed.
+\end{theorem}
+For $d\ge1$ define
+\begin{equation}\label{eq:K}
+ K_d(L)=\max\left\{1,\sum_{j=0}^{\min(L,2d-2)}\binom Lj\sum_{u=1}^{d}\binom{dQ^j}{u}\right\}.
+\end{equation}
+For $1\le d\le4$ also put
+\begin{equation}\label{eq:small}
+ K_d^{\rm small}(L)=52\left(\sum_{j=0}^{\min(L,d-1)}\binom Lj\right)\sum_{u=1}^{d}\binom{dQ^{2d-2}}u.
+\end{equation}
+Binomial coefficients outside their range vanish. Let $\widetilde K_d=\min(K_d,K_d^{\rm small})$ for $d\le4$, and $\widetilde K_d=K_d$ otherwise. The bounds are $O_{q,d}(L^{2d-2})$ and $O_{q,d}(L^{d-1})$, respectively.
+\begin{theorem}[Nonadaptive approximation]\label{thm:queries}
+Suppose $d\ge1$, $\deg P\le d$, $\norm P\le1$, and $\varepsilon,\delta>0$. A deterministic nonadaptive original-coordinate estimator $F$ satisfies $\Prb_s(|F-P(x(s))|>\varepsilon)\le\delta$ using at most
+\begin{equation}\label{eq:budget}
+ \min\left\{|\R|,\left\lfloor\frac{\widetilde K_d(L)[2d^2 3^{d-1}W_d(q,L)]^2}{\varepsilon^2\delta}\right\rfloor\right\}
+\end{equation}
+queries. The general exponent of $L$ is $2d-2+2\max(d-2,0)$, hence $4d-6$ for $d\ge2$. For $1\le d\le4$ it improves to $d-1+2\max(d-2,0)$, giving $0,1,4,7$. Degree zero requires no queries.
+\end{theorem}
+\begin{corollary}[Quantum acceptance]\label{cor:quantum}
+Let the oracle be $O_x=P_0+\sum_{a\in\R}x_aP_a$, with mutually orthogonal projectors summing to the identity (including an optional known constant sector $P_0$). For any fixed initial state, input-independent unitaries and final effect $0\le E\le I$, the acceptance probability of a $T$-query circuit is approximated by Theorem~\ref{thm:queries} with $d=2T$. Its sufficient query count for $T\ge3$ is $O_{q,T}(L^{8T-6}/(\varepsilon^2\delta))$, and the exponents for $T=1,2$ are $1,7$. The estimator may be clipped to $[0,1]$.
+\end{corollary}
+\begin{proof}
+On every independent sign assignment $O_x$ is unitary. Expanding the final state through the oracle calls gives a vector polynomial of degree at most $T$ after multilinear reduction. The final effect gives a real acceptance polynomial of degree at most $2T$ and range $[0,1]$ on the full cube \cite{beals}. Purification handles mixed input states. Apply Theorem~\ref{thm:queries}; clipping cannot increase pointwise error. The case $T=0$ is constant.
+\end{proof}
+The model concerns exact coherent sign responses and scalar acceptance estimation, not full-state simulation, approximate hardware, or arbitrary measurements of the secret.
+
+\section{Localization of connected restrictions}
+A set $U$ of more than one row is connected when there is no nonempty proper $A\subset U$ with $\rank A+\rank(U\setminus A)=\rank U$. All connected sets here are restrictions: the rank is that of the rows in the set. A tensor site is varying if its factor is not constant on $U$.
+\begin{lemma}[Connected locality]\label{lem:loc}
+For connected $U$ of size $u>1$, the number of varying sites is at most $\rank U-1\le u-2$.
+\end{lemma}
+This is the binary specialization of the splitting theorem \cite{lovitz}. We recall a direct proof.
+\begin{proof}
+Write $p_{a,j}=a_1\otimes\cdots\otimes a_j$, $p_{a,0}=1$ and $r_j=\rank\{p_{a,j}:a\in U\}$. Then $r_0=1$ and $r_L=\rank U$. Choose indices $B$ forming a basis of the prefix span at $j-1$. The vectors $p_{b,j-1}\otimes b_j$, $b\in B$, are independent by applying the dual basis functional selecting each $b$; hence $r_j\ge r_{j-1}$.
+
+If equality holds, the tensorized basis spans all new prefixes. For any $a$ write its old expansion with coefficients $c_b$ and its new expansion with coefficients $d_b$. Applying the old dual basis functionals gives $c_b a_j=d_b b_j$. Over $\F$ nonzero factors imply $c_b=d_b$, and $c_b\ne0$ requires $a_j=b_j$. Thus the old prefix span splits into basis groups by local factor at site $j$ and each old prefix lies in its own group. If more than one factor occurs, projection onto one group, extended linearly to the ambient prefix space and tensored with identity on the remaining sites, fixes exactly that group of full rows and annihilates its complement. Their spans intersect trivially, contradicting connectivity. Thus every varying site forces a strict increase of prefix rank. Summing proves the first inequality. A connected set with more than one row is dependent, proving the second.
+\end{proof}
+For each fixed set $J$ of varying sites, group $\R$ by its factors outside $J$. The groups are disjoint blocks of at most $Q^{|J|}$ rows. Every connected $u$-set with exact varying set $J$ is inside one such block, and $|J|\le u-2$. This fact controls the cost of local operators, independently of the number of rows.
+
+\section{A signed stochastic block estimate}
+Let disjoint blocks $B$ partition a subset of coordinates. A real linear operator $A_B$ on the functions of signs in $B$ extends by identity on other coordinates; its norm is the induced sup norm on block functions.
+\begin{lemma}[Block sum]\label{lem:block}
+If $A_B1=0$ and $\|A_B\|_{\infty\to\infty}\le a$ for all blocks, then on degree-at-most-$h$ polynomials,
+\begin{equation}\label{eq:block}
+ \left\|\sum_B A_BP\right\|_\infty\le2h^2 a\norm P.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The case $a=0$ is trivial. In the value-coordinate matrix of $A_B$ each row sums to zero. Its positive and negative parts have equal mass $m\le a/2$. Add the same nonnegative row of mass $a/2-m$ to both parts and divide by $a/2$, obtaining stochastic matrices $T_B^+,T_B^-$ with $A_B=(a/2)(T_B^+-T_B^-)$. For either sign the product over disjoint blocks of $(1-t)I+tT_B$ is stochastic for $0\le t\le1$. Evaluated on $P$ at a fixed input, it is a polynomial in $t$ of degree at most $h$: each monomial meets at most $h$ blocks and untouched blocks fix constants. Its absolute value is at most $\norm P$. Its derivative at zero is $\sum_B(T_B-I)P$ at that input. Markov's polynomial inequality rescaled to $[0,1]$ gives $2h^2\norm P$ for each sign. Subtract and multiply by $a/2$.
+\end{proof}
+No bound on the number of blocks or positive entries of the kernels is needed. Individual maps need not preserve degree for this lemma, but the maps composed below will not increase it.
+
+\section{Canonical componentwise reduction}
+\subsection{Support reduction and factorization}
+Fix a total order on the finite row family, used for every restriction. Let $r(S)$ be as in Theorem~\ref{thm:ext}; lexicographic order compares the increasing lists of elements of equal-cardinality subsets. Such a subset exists since $S$ is a candidate. It is primitive: deleting any nonempty zero-XOR subcollection would contradict minimality. For primitive $S$ the only subset with XOR $\sigma(S)$ is $S$ itself. Consequently $Gx_S=x_{r(S)}$ is an idempotent linear map onto the primitive-support subspace, does not increase degree, and agrees with $x_S$ on the source.
+\begin{lemma}[Direct-sum factorization]\label{lem:factor}
+If $U=A\sqcup B$ is a rank-additive split, then for every $S\subseteq U$,
+\[
+ r(S)=r(S\cap A)\sqcup r(S\cap B).
+\]
+\end{lemma}
+\begin{proof}
+The two spans intersect trivially. Equality of the XOR of a candidate $T\subseteq S$ with $\sigma(S)$ holds if and only if the XOR equalities hold separately in each span. Minimum cardinalities add; every global minimizer is the union of componentwise minimizers. Among those unions the earliest element of the symmetric difference between a candidate and the union of the two lexicographic minima must belong to the latter union: this follows from the componentwise lexicographic comparison in the component containing that element. Hence the union is the global lexicographic minimum. The split remains rank additive on restrictions.
+\end{proof}
+The subset property $r(S)\subseteq S$ and the fixed ordering matter. An unrestricted choice of a representative of a frequency outside $S$ is not justified by this argument.
+\subsection{Sign-function symbols and the squarefree logarithm}
+Let $\mathcal A=\mathbb R[x_a:a\in\R]/(x_a^2-1:a\in\R)$, identified with real sign functions under pointwise multiplication. Define
+\begin{equation}\label{eq:mobius}
+ \Phi(S)=x_{S\setminus r(S)},\qquad H(U)=\sum_{V\subseteq U}(-1)^{|U|-|V|}\Phi(V).
+\end{equation}
+Then $\Phi(S)=\sum_{U\subseteq S}H(U)$, $H(\varnothing)=1$, and $\norm{H(U)}\le2^{|U|}$. Every $H(U)$ depends only on $U$; all its Walsh monomials have XOR zero. By Lemma~\ref{lem:factor}, $\Phi$ factors across any rank-additive split on all restrictions. Subset inversion gives $H(V)=H(V\cap A)H(V\cap B)$ for $V\subseteq A\sqcup B$ whenever that split is rank additive.
+
+Work now in the commutative squarefree algebra $\mathcal A[z_a:a\in\R]/(z_a^2:a\in\R)$. With $z_U=\prod_{a\in U}z_a$, put
+\[
+ W=\sum_U H(U)z_U,\qquad \ell(U)=[z_U]\log W.
+\]
+The log and exponential are finite series on the nilpotent augmentation ideal. The constant coefficient of $W$ is one. Expanding the exponential gives
+\begin{equation}\label{eq:exp}
+ H(U)=\sum_{\pi\in\mathcal P(U)}\prod_{B\in\pi}\ell(B),
+\end{equation}
+where $\mathcal P(U)$ denotes set partitions, with empty product one. Each partition into $k$ blocks arises $k!$ times as an ordered tuple, canceled by the exponential coefficient.
+\begin{lemma}[Connected logarithm]\label{lem:log}
+For nonempty $U$, $\ell(U)$ vanishes unless $U$ is connected and $|U|\ge3$. It is a sign function supported on coordinates $U$; for $|U|=u\le h$ its norm is at most $C_h=2^h h^h$.
+\end{lemma}
+\begin{proof}
+Restrict to the variables $z_a$ for $a\in U$. If $U$ splits rank additively, multiplicativity of $H$ on every subset yields $W|_U=W|_A W|_B$. The identity $\log(W|_AW|_B)=\log(W|_A)+\log(W|_B)$ in this commutative nilpotent algebra gives zero coefficient on all of $U$. A singleton or pair is independent, so $\Phi(V)=1$ on all its subsets and every nonconstant coefficient vanishes. Each term of the logarithm on $U$ is a product of $H$ on subsets of $U$, so depends only on those signs and has XOR-zero Walsh terms. On an ordered partition of $U$, the norm of the product of $H$ is at most $2^u$; there are at most $k^u$ ordered partitions with $k$ blocks. Summing the logarithm coefficients in absolute value gives $2^u\sum_{k=1}^u k^{u-1}\le C_h$.
+\end{proof}
+\subsection{The direct operator identity}
+Let $M_Ux_S=\mathbf 1_{U\subseteq S}x_S$. Equivalently $M_U=\prod_{a\in U}(I-F_a)/2$, with $F_a$ the coordinate flip. It is a contraction. Write $A_U=\ell(U)M_U$ for nonempty $U$, where $\ell(U)$ acts by multiplication. Each map kills constants, is local to $U$, has norm at most $C_h$ for $|U|\le h$, and does not increase degree: every selected monomial contains $U$, and multiplication by any Walsh monomial supported on $U$ can only delete its coordinates. For disjoint $U,V$, multiplication by $\ell(U)$ commutes with $M_V$, and the two local operators commute; no such assertion is made for overlapping supports.
+
+By subset inversion and the sign relation $x_S \Phi(S)=x_{r(S)}$,
+\[
+ Gx_S=x_S\sum_{U\subseteq S}H(U),\qquad G=\sum_U H(U)M_U.
+\]
+Using \eqref{eq:exp} and disjoint commutation gives the exact finite operator identity on degree at most $h$:
+\begin{equation}\label{eq:direct}
+ G=I+\sum_{k=1}^{\lfloor h/3\rfloor}\frac{1}{k!}
+ \sum_{\substack{(U_1,\ldots,U_k)\ \text{pairwise disjoint, connected}\\ |U_i|\ge3,\ \sum_i |U_i|\le h}} A_{U_1}\cdots A_{U_k}.
+\end{equation}
+A union larger than $h$ kills every monomial in the domain. The tuples in \eqref{eq:direct} need not be the actual connected components of their union. This is precisely why the logarithm is essential: merely multiplying $H$ over arbitrary disjoint connected restrictions would generally overcount. The log--exp identity accounts for all partitions including those whose union is connected. Unlike the v1.2 recursion, \eqref{eq:direct} already represents the full corrected polynomial, not just the independence projector or one lower-degree correction.
+
+\section{Norm bound by color separation}
+Fix $3\le u\le h$. For connected $U$ of size $u$, group the local operators by their exact varying set $J$ and outside-factor block (Lemma~\ref{lem:loc}). For each fixed $J$ each block sum kills constants and has norm at most $C_h\binom{Q^{u-2}}u$, since the block contains at most $Q^{u-2}$ rows. Applying Lemma~\ref{lem:block} across disjoint blocks and summing over $J$ gives a bound on the operator sum on degree at most $h$:
+\begin{equation}\label{eq:A}
+ A_{h,u}(L)=2h^2 C_h\binom{Q^{u-2}}u\sum_{j=0}^{\min(L,u-2)}\binom Lj.
+\end{equation}
+The same bound holds if all participating $U$ are required to be inside any fixed subset of rows. All the operators preserve or lower degree.
+
+Fix ordered sizes $u_1,\ldots,u_k\ge3$ with $v=\sum_i u_i\le h$. Color each row independently uniformly with $k$ colors. For each $i$ sum the operators $A_U$ over connected $U$ of size $u_i$ contained in color class $i$. The product of these $k$ sums expands into disjoint tuples, since the color classes are disjoint. Any prescribed ordered disjoint tuple appears with probability $k^{-v}$, while overlapping tuples never appear. Thus $k^v$ times the expected product is exactly the ordered disjoint-tuple sum in \eqref{eq:direct}. Successive application of \eqref{eq:A} is legitimate because each factor does not increase degree. Define
+\begin{equation}\label{eq:W}
+ W_h(q,L)=1+\sum_{k=1}^{\lfloor h/3\rfloor}\frac1{k!}
+ \sum_{\substack{u_1,\ldots,u_k\ge3\\v=\sum_i u_i\le h}} k^v\prod_{i=1}^k A_{h,u_i}(L),
+\end{equation}
+with the sum empty for $h\le2$. Then $\norm{G(P)}\le W_h\norm P$. Each term is $O_{q,h}(L^{v-2k})$, and $v-2k\le h-2$. This proves Theorem~\ref{thm:ext}, including the explicit norm bound.
+
+\begin{remark}[Abstract localization criterion]
+The algebra and block estimate apply to any finite family of distinct nonzero binary vectors. Suppose for each $3\le u\le h$ the connected $u$-restrictions are assigned to one of $m_u$ partitions of the rows into disjoint blocks of size at most $b_u$, with each restriction inside a block of its assigned partition. The same argument replaces \eqref{eq:A} by $2h^2C_h\binom{b_u}u m_u$ and gives \eqref{eq:W}. This conditional transfer requires actual localization covers and a separate frequency-multiplicity bound for a query consequence. We do not claim that such covers have small size for arbitrary vector families.
+\end{remark}
+\section{Frequency fibers and the original-coordinate estimator}
+\begin{lemma}[Primitive multiplicity]\label{lem:fiber}
+For any $f\in V$, at most $K_d(L)$ primitive supports of size at most $d$ have XOR $f$, with $K_d$ as in \eqref{eq:K}. For $1\le d\le4$ the bound $K_d^{\rm small}$ in \eqref{eq:small} also holds.
+\end{lemma}
+\begin{proof}
+For $f=0$ the only primitive support is empty. For representable $f\ne0$ fix a shortest representation $B$ of size at most $d$. It is independent. For any other independent representation $A$ of size at most $d$, peel $A\triangle B$ into disjoint minimal zero-sum subsets. Each is a circuit and meets both $A$ and $B$ by independence. By Lemma~\ref{lem:loc} the union $J$ of their varying sites has size at most $|A\triangle B|-2\le2d-2$ when $A\ne B$; take $J=\varnothing$ for $A=B$. Each row of $A$ agrees outside $J$ with some row of $B$ (one in the same circuit, or itself if shared). Given $J$, there are at most $dQ^{|J|}$ eligible rows. Counting supports of size at most $d$ and then choices of $J$ proves \eqref{eq:K}.
+
+For the refinement, count in the full pure-tensor family, which can only increase the count for a restricted family. Choose $B$ shortest in that full family. In each disjoint circuit $E_i$ of $A\triangle B$, set $s_i=|B\cap E_i|$, $t_i=|A\cap E_i|$. Let $J_i$ be the varying sites of $E_i$ and $F_i$ those of its reference part $B\cap E_i$. Then $s_i,t_i\ge1$, $F_i\subseteq J_i$, and $|J_i|\le s_i+t_i-2$. If $s_i=1,2$, distinctness gives $|F_i|\ge s_i-1$. For $s_i=3$, variation in at most one site makes the XOR of the reference part either zero or a single pure tensor. Zero contradicts independence; replacement by a single pure tensor (canceling any repetitions) contradicts shortest length. Thus $|F_i|\ge2$. For $s_i=4$ the same argument gives $|F_i|\ge2$. Whenever $|F_i|\ge s_i-1$, we have $|J_i\setminus F_i|\le t_i-1$.
+
+In the remaining case $s_i=4$, $|F_i|=2$, we have $d=4$ and $B=B\cap E_i$. The target has the form $M\otimes\tau$ with $M$ a matrix on the two varying sites and $\tau$ the common nonzero pure tail (possibly the scalar $1$). The matrix rank is four; a lower rank factorization would give a shorter full-family representation. This case cannot occur for $q\le3$. Flatten at one varying site against all other sites. The flattening has rank four, so $A$ must have exactly four rows, with linearly independent first-site factors $a_j$. Write $M\otimes\tau=\sum_{j=1}^4 a_j\otimes b_j\otimes\tau_j$. Applying the dual functional selecting $a_j$ shows $b_j\otimes\tau_j$ belongs to the subspace of tensors whose tail is proportional to $\tau$. Applying a functional taking $b_j$ to one gives $\tau_j=\tau$ over $\F$. Thus $J_i=F_i$ and the free-site inequality holds in this exceptional case as well.
+
+The reference parts partition a subset of $B$; at most the fifth Bell number, $52$, choices are needed (add one dummy element to mark the unused part). For a fixed pattern, $F=\bigcup_iF_i$ is determined by $B$. The union of additional sites $H=\bigcup_i(J_i\setminus F_i)$ has size at most $\sum_i(t_i-1)\le d-1$. There are at most $\sum_{j\le\min(L,d-1)}\binom Lj$ possible $H$. For each resulting $J=F\cup H$ with $|J|\le2d-2$, there are at most $dQ^{2d-2}$ eligible rows for $A$. This yields \eqref{eq:small}; the empty circuit pattern accounts for $A=B$.
+\end{proof}
+The generic bound was obtained in \cite{deletion,robust}; the low-degree refinement is retained from v1.2 and \cite{rigidity}. The exceptional matrix case is essential: it is not true that every shortest four-row reference varies in at least three sites. For pure targets the order $L^3$ at $d=4$ is attained by the earlier binary four-fiber construction \cite{rigidity}; this is not a lower bound for every target.
+
+\begin{lemma}[Root-influence sum]\label{lem:root}
+For a real degree-at-most-$d$ polynomial $G$ with Walsh coefficients $g_S$, let $I_a=\sum_{S\ni a}g_S^2$. For $d\ge1$,
+\begin{equation}\label{eq:root}
+ \sum_a\sqrt{I_a}\le 2d^2 3^{d-1}\norm G.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At fixed input $x$, set $\Delta_a=G(x^{(a)})-G(x)$, where $x^{(a)}$ flips coordinate $a$. Independently flipping any prescribed subset of coordinates with probability $t$ produces a bounded degree-at-most-$d$ polynomial in $t$ with derivative at zero equal to the sum of their $\Delta_a$. Apply the rescaled Markov inequality separately to positive and negative differences, yielding $\sum_a|\Delta_a|\le4d^2\norm G$. For the half-flip derivative $\partial_aG$ (the difference of the $a=+1$ and $a=-1$ restrictions divided by two), average to get $\sum_a\E|\partial_aG|\le2d^2\norm G$.
+
+For a real sign polynomial $H$ of degree at most $r$, the fourth moment satisfies $\E H^4\le9^r(\E H^2)^2$. Induct on the number of signs simultaneously for all degrees. Degree zero is immediate. Write $H=H_0+x_nH_1$ with degrees at most $r$ and $r-1$, and $a=\E H_0^2$, $b=\E H_1^2$. Induction and Cauchy--Schwarz give
+\[
+ \E H^4\le9^ra^2+6\cdot3^{2r-1}ab+9^{r-1}b^2\le9^r(a+b)^2.
+\]
+Two Cauchy--Schwarz inequalities yield $(\E H^2)^3\le(\E|H|)^2\E H^4$, so $\|H\|_2\le3^r\|H\|_1$. Apply this to the derivative of degree at most $d-1$ and use Parseval $\E(\partial_aG)^2=I_a$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:queries}]
+Take $G=G(P)$ from Theorem~\ref{thm:ext} and write $\Gamma=2d^2 3^{d-1}\norm G$. If $\Gamma=0$, the polynomial is zero; more generally a constant $G$ needs no reads. Otherwise query $J=\{a:\sqrt{I_a}\ge\theta\}$, with $\theta>0$. By Lemma~\ref{lem:root}, $|J|\le \Gamma/\theta$. Let $G_J$ retain exactly the monomials supported on $J$. This is the independent-cube conditional expectation of $G$ onto those coordinates. It is computed from the selected original signs, and
+\[
+ \sum_{S\not\subseteq J}g_S^2\le\sum_{a\notin J}I_a\le\theta \Gamma.
+\]
+On the code $x_S(s)=(-1)^{s(\sigma(S))}$. Distinct frequencies are orthogonal under the uniform secret, even when $\R$ does not span $V$. Since every support in $G$ is primitive, Cauchy--Schwarz in each omitted frequency fiber and Lemma~\ref{lem:fiber} give
+\begin{align*}
+ \E_s(P-G_J)^2&=\E_s(G-G_J)^2\\
+ &=\sum_{f\in V}\left(\sum_{\substack{S\not\subseteq J\\\sigma(S)=f}}g_S\right)^2\\
+ &\le \widetilde K_d(L)\sum_{S\not\subseteq J}g_S^2\le\widetilde K_d(L)\theta \Gamma.
+\end{align*}
+Set $r=\varepsilon^2\delta$, $\theta=r/(\widetilde K_d \Gamma)$. The integer query count is at most $\lfloor\widetilde K_d \Gamma^2/r\rfloor$. If this is no smaller than $|\R|$, read all rows and output $P$ exactly. Markov's inequality for squared loss gives the claimed failure probability; Theorem~\ref{thm:ext} bounds $\Gamma$. All queries are chosen before seeing any responses.
+\end{proof}
+\subsection{Exponent comparison}
+The circuit-count interpolation predecessor \cite{deletion} uses the exponent
+\[
+ 2d-2+2\sum_{h=d,d-3,\ldots;\ h\ge3}(h-2)2^h.
+\]
+The v1.2 connected-cluster proof replaces the summand by $h-2$, giving the norm exponent $e_d=\sum_{h=d,d-3,\ldots;\ h\ge3}(h-2)$. For $d=3k+r$, $0\le r<3$, $e_d=(3k^2+(2r-1)k)/2$. The present direct expansion replaces the entire recurrence by one exponent $\max(d-2,0)$. For $d\ge2$ the new generic query exponent is $4d-6$, versus $2d-2+2e_d$. At $d\le4$ both constructions retain the sharper multiplicity bound. The generic exponent gain first occurs at $d=6$ ($T=3$), and grows quadratically thereafter. Table~\ref{tab:comparison} compares these sufficient expressions, not optimal query counts or actual runtimes.
+
+\section{Distribution shift with a fixed test degree}
+Let $\mu$ be the uniform-secret tensor-character law on the row cube and $\nu$ any law on that cube, including laws outside the code. Define
+\[
+ \Delta_k(\nu,\mu)=\sup_{\substack{0\le f\le1\text{ on the cube}\\\deg f\le k}}|\E_\nu f-\E_\mu f|.
+\]
+\begin{corollary}[Polynomial-loss transfer]\label{cor:transfer}
+For $P$ globally in $[0,1]$, use the estimator of Theorem~\ref{thm:queries} at squared-risk target $r>0$ (replace $\varepsilon^2\delta$ by $r$), clipped to $[0,1]$. Its squared risk under $\nu$ is at most
+\begin{equation}\label{eq:transfer}
+ r+(1+W_d)^2\Delta_{2d}(\nu,\mu).
+\end{equation}
+Alternatively the risk is at most $r+\TV(\nu,\mu)$, or at most $D_0r$ if $\nu\le D_0\mu$ pointwise. The coefficient of $\Delta_{2d}$ is $O_{q,d}(L^{2\max(d-2,0)})$.
+\end{corollary}
+\begin{proof}
+The full-read fallback incurs zero loss on every law. Otherwise the unclipped $G_J$ has degree at most $d$ and norm at most $W_d$ by independent-cube conditional averaging. The zero-influence case can use the constant $G$. Thus $(P-G_J)^2/(1+W_d)^2$ is globally in $[0,1]$ and has degree at most $2d$. Apply the discrepancy definition and then clip, which cannot increase loss. The clipped loss is in $[0,1]$, giving the total-variation and domination alternatives by integration.
+\end{proof}
+If $r=\varepsilon^2\delta-(1+W_d)^2\Delta_{2d}$ is positive, the same probability guarantee follows by Markov. This bounded-loss transfer, from \cite{asr}, has test degree independent of query count and a smaller norm penalty than v1.2 for high degrees. It does not guarantee robustness to every fixed nonzero discrepancy as $L$ grows.
+
+\section{Approximate static representation versus observation}
+We retain the representation obstruction of \cite{robust}, including its proof and precise hypotheses. It concerns static recoverable representations, not arbitrary task-sufficient compression. Entropies are in bits.
+\begin{theorem}[Robust representation obstruction, from \cite{robust}]\label{thm:wyner}
+Let $C$ be a binary code of length $N$, size $M\ge2$ and minimum Hamming distance $D$. Let $X$ be uniform on $C$ and $Z$ any coupled variable on a finite product alphabet. A deterministic encoder $E(Z)$ depends on at most $b$ latent coordinates per output bit. A deterministic recovery map $R(X)$ computes each latent symbol using an original-bit decision tree of depth at most $r_0$. Assume $b,r_0\ge1$ and
+\[
+ \Prb[d_H(E(Z),X)\le t,\ R(X)=Z]\ge1-\eta,\quad 0\le2t<D,\quad0\le\eta<1/2.
+\]
+Put $\Lambda=\min(M,2^{r_0 bN/(D-2t)})$. The multivariate Wyner common information satisfies
+\begin{equation}\label{eq:wyner}
+ C_W(Z)\ge\max\{0,(1-2\eta)\log_2(M/\Lambda)-1\}.
+\end{equation}
+Every finite $K$-component product-mixture representation of $Z$ has $K\ge(1-2\eta)M/\Lambda$.
+\end{theorem}
+Here $C_W(Z)=\inf I(W;Z)$ over auxiliaries making the latent coordinates independent conditional on $W$, allowing general auxiliaries with conditional product kernels \cite{wyner}.
+\begin{proof}
+Let $s_i$ count the output coordinates depending on latent coordinate $i$. Call $i$ heavy if $s_i\ge D-2t$; there are at most $bN/(D-2t)$ heavy coordinates because $\sum_i s_i\le bN$. A latent tuple $z$ is valid if some $x\in C$ satisfies $R(x)=z$ and $d_H(E(z),x)\le t$. This $x=F(z)$ is unique by minimum distance. The joint success event implies validity and $X=F(Z)$; in particular invalidity has probability at most $\eta$.
+
+For any fixed heavy tuple, valid light tuples are isolated: two differing in exactly one light coordinate $i$ would give codewords at distance at most $2t+s_i<D$, hence equal codewords and, by recovery, equal tuples. Under a product law on a finite categorical product, the probability of an isolated set $U$ off a fixed coordinatewise mode $a$ is at most the probability of its complement. Indeed, order each marginal's probabilities $p_j$ decreasingly with fixed ties. The marginal is a mixture of uniform initial segments of size $j$ with weights $j(p_j-p_{j+1})$. Products give uniform rectangles containing $a$. Every nonsingleton rectangle has an axis of length at least two and at most one point of $U$ in each fiber of that axis, so $U$ has fraction at most one half. The singleton rectangle has no points in $U\setminus\{a\}$. Averaging proves the inequality, also when there are no light coordinates.
+
+Condition on a Wyner auxiliary $W=w$ and the heavy tuple. The light product law is independent of the heavy tuple given $w$; use its common joint mode $a(w)$. The isolated-set inequality gives probability at most $\eta$ of a valid tuple with light part different from $a(W)$. Extend the coupling by drawing $X$ from its original conditional law given $Z$ independently of $W$ given $Z$. This preserves $(X,Z)$ and gives $W\to Z\to X$. The joint success event and the light-mode event therefore give probability at least $1-2\eta$ that $X$ belongs to the $W$-dependent list of $F(z)$ with valid $z$ and light tuple $a(W)$. On valid tuples each heavy symbol is in the image of its recovery tree on $C$, of size at most $2^{r_0}$. Thus the list has size at most $\Lambda$.
+
+For miss probability $e\le2\eta$, conditioning on the miss indicator gives $H(X\mid W)\le h_2(e)+(1-e)\log_2\Lambda+e\log_2M$. By data processing, $I(W;Z)\ge I(W;X)\ge(1-e)\log_2(M/\Lambda)-h_2(e)$. Use $h_2(e)\le1$, nonnegativity, and take the infimum. For $K$ discrete components the union of their lists has at most $K\Lambda$ codewords, with uniform mass at least $1-2\eta$, giving the second assertion.
+\end{proof}
+\begin{corollary}[Tensor-code separation]\label{cor:sep}
+Take $q=2$ and the full pure-tensor row family. For fixed $T$ and positive error and failure tolerances, Corollary~\ref{cor:quantum} supplies polynomial-in-$L$ nonadaptive original-coordinate query complexity. In the representation model of Theorem~\ref{thm:wyner}, if $t\le\alpha D$, $0\le\alpha<1/2$, $0\le\eta<1/2$, then
+\begin{align*}
+ C_W(Z)&\ge\max\left\{0,(1-2\eta)\left(2^L-\frac{br_0(3/2)^L}{1-2\alpha}\right)-1\right\},\\
+ K&\ge(1-2\eta)\,2^{\max\{0,\,2^L-br_0(3/2)^L/(1-2\alpha)\}}.
+\end{align*}
+For fixed $\alpha,\eta$ and $br_0$ polynomial in $L$, the information lower bound is $\Omega(2^L)$ whereas the observation upper bound is polynomial in $L$.
+\end{corollary}
+\begin{proof}
+The sign code converted to bits is the $L$-fold tensor power of the binary $[3,2,2]$ code. It has length $3^L$, rank $2^L$ (standard basis tensors occur) and minimum distance $2^L$. For the distance, choose a nonzero slice at the last site: by induction its weight is at least $2^{L-1}$. Every corresponding length-three fiber is nonzero in the local code and has weight at least two. The bound is attained by a product of minimum-weight words. Apply Theorem~\ref{thm:wyner} with $N=3^L$, $M=2^{2^L}$, $D=2^L$ and $D-2t\ge(1-2\alpha)D$. For the asymptotics, $(3/2)^L/2^L=(3/4)^L$.
+\end{proof}
+Distortion is measured relative to minimum distance, not ambient length. The joint recovery and reconstruction event cannot be replaced by marginal success events. This is a separation from the specified static representation method, not a lower bound on classical query complexity. The full-row condition is necessary for the code parameters, not for the upper bound.
+
+\section{Scope and open directions}
+The ingredients of tensor splitting, subset inversion, formal logarithms, Markov's inequality and low-degree influence estimates are established mathematics. The contribution here is the componentwise subset representative and its sign-function logarithmic expansion, which realizes the primitive extension at one cluster cost and yields the linear depth exponent. The conditional localization criterion in Section 6 separates the algebra from the tensor-specific geometry. It does not imply general simulation on arbitrary dependent sources.
+
+The principal remaining quantitative obstacle is the primitive multiplicity $K_d=O_{q,d}(L^{2d-2})$ in general degree. Extending the small-degree bound $O_{q,d}(L^{d-1})$ would give exponent $3d-5$ for $d\ge2$ (with degree one handled separately). A more ambitious approach would choose a canonical representative per frequency, rather than per support, to remove fiber accumulation. This is not covered by Lemma~\ref{lem:factor}: a representative outside its original support can break locality and degree control of the operators. We make no claim that the alternative map has a useful norm bound. Other open problems are completely bounded norm preservation, constants in $q,d$, preprocessing complexity, and stronger nonuniform-secret guarantees.
+
+The prior-art comparison retains the distinctions in v1.2 and was refreshed against abstracts of \cite{lovitz,cb,turturean,completion} on 30 November 2026. These checks are not exhaustive priority clearance or a substitute for expert peer review.
+
+\appendix
+\section{Reproducibility and review status}
+The NIGHTFALL repository is \url{https://github.com/d3lefts/d3lefts}. The v1.2 predecessor is the connected-cluster checkpoint \cite{cluster} (PR \#1257, merge commit \texttt{e5aba25}); the present revision is based on the accompanying direct-component checkpoint v0.1 and \texttt{check\_direct.py}. The fixed seed 20261130 selects binary pure-tensor families at depths 1--4, together with a structured distant-disjoint-triples case. The script uses exact binary elimination, exhaustive minimum-cardinality subset selection, integer Walsh-symbol arithmetic, subset inversion and a distinguished-block recurrence for the logarithm. It checks the connected partition exponential, direct-sum reduction, primitive support, XOR preservation and connected localization. The supplied script was replayed on 30 November 2026 with the following results.
+\par\medskip\noindent Run \texttt{python3 check\_direct.py}; Python standard library only.
+\begin{samepage}
+\noindent SHA-256 of \texttt{check\_direct.py} (split over two lines):
+\begin{center}\small\ttfamily
+2955e843c3d3ad79a1ba52013f91d8235\\
+626ace5674227c634cc79c1c1300c80
+\end{center}
+\end{samepage}
+\begin{table}[ht]
+\centering\caption{Author-side exact finite checks (new direct reduction).}\label{tab:audit}
+\begin{tabular}{lr}\toprule
+Check & Count\\\midrule
+Tensor-row families&41\\
+Primitive reductions&5,776\\
+M\"obius reconstructions&5,776\\
+Connected-log reconstructions&5,776\\
+Symbol code/support checks&5,776\\
+Direct-sum factorizations&5,064\\
+Connected localizations&428\\
+Detected failures&0\\\bottomrule
+\end{tabular}
+\end{table}
+These checks are finite falsification, not proof of the universal norm bound. Claude's independent AI review, as reported by the author, tested 1,656 subsets of up to six rows for $q=2$, $L=2,3$, using both minimum-support and ordered-basis reductions; it reported zero failures of the disconnected-log condition. That review identified the need to state the subset property, component-consistent ties, disjoint commutation and degree nonincrease explicitly. Sections 5--6 address those points. The independent review code is not included and was not independently rerun for this revision.
+
+The earlier finite small-fiber checks of v1.2 remain historical evidence; they report maxima $2,16,84,179$ for $q=2$, $L=1,2,3,4$, and $448$ for $q=3$, $L=2$. They are not necessary for the analytic refinement proof and were not rerun. The earlier separate full-family physical tensor simulation terminal \texttt{physical\_tensor\_simulation} (PR \#1232) has a recorded Lean receipt \cite{physical}; it does not certify the new sign-function logarithm, arbitrary-row-family exponent, or this manuscript. In subsequent adversarial AI reviews of the complete v2.0 manuscript, Gemini recommended acceptance and Claude reported no mathematical errors after independently re-deriving the theorem chain, checking the retained sections and recomputing Table~\ref{tab:comparison}. These reports were supplied by the author. Version 2.1 addresses their editorial recommendations; it does not change the asymptotic claims. No v2.1 Lean receipt or human referee report is asserted. Manuscript-to-declaration coverage, kernel verification and human expert review remain open. No publication or repository merge is represented by this draft.
+
+\section*{Acknowledgments}
+The research builds on the NIGHTFALL tensor-source, additive-fiber, staged representation and spectral restoration program. AI-assisted derivation and finite checking were used; the author credits the parallel ChatGPT and Claude contributions, including Claude's independent algebraic test and critique reported above, the earlier Gemini and Claude reviews of v1.x, and their subsequent full-manuscript v2.0 reviews. Those reviews are not human peer review or formal certification. Responsibility for the claims and attribution rests with the author.
+
+\begin{thebibliography}{99}
+\bibitem{lovitz} B. Lovitz and F. Petrov, \emph{A generalization of Kruskal's theorem on tensor decomposition}, Forum of Mathematics, Sigma 11 (2023), e27. \href{https://doi.org/10.1017/fms.2023.20}{doi:10.1017/fms.2023.20}.
+\bibitem{filmus} Y. Filmus, H. Hatami, N. Keller and N. Lifshitz, \emph{On the sum of the $L_1$ influences of bounded functions}, Israel Journal of Mathematics 214 (2016). \href{https://arxiv.org/abs/1404.3396}{arXiv:1404.3396}.
+\bibitem{odonnell} R. O'Donnell, \emph{Analysis of Boolean Functions}, Cambridge University Press, 2014.
+\bibitem{beals} R. Beals, H. Buhrman, R. Cleve, M. Mosca and R. de Wolf, \emph{Quantum lower bounds by polynomials}, Journal of the ACM 48 (2001), 778--797.
+\bibitem{cb} F. Escudero Guti\'errez, M. Saucedo and C. Palazuelos, \emph{Optimal inequalities for completely bounded polynomials and the limitations of quantum query algorithms}, preprint, 2026. \href{https://arxiv.org/abs/2609.05201}{arXiv:2609.05201}.
+\bibitem{fiber} D. J. Wright, \emph{Beyond Common Information: Classical Simulation of Quantum Queries via Additive Fiber Multiplicity}, preprint, November 2026. NIGHTFALL publication archive; reported Zenodo identifier 10.5281/zenodo.24521630.
+\bibitem{staged} D. J. Wright, \emph{Staged Wyner Simulation and Tensor-Code Representation Obstructions}, preprint, November 2026. Research checkpoint \href{https://github.com/d3lefts/d3lefts/pull/1212}{\#1212}.
+\bibitem{deletion} NIGHTFALL, \emph{All fixed-order classical simulation of tensor-character oracles by normalized circuit deletion; Dependency-reduced all-fixed-order tensor simulation}, November 25, 2026. \href{https://github.com/d3lefts/d3lefts/pull/1229}{PR \#1229}.
+\bibitem{robust} NIGHTFALL, \emph{Robust static Wyner obstruction via code distance and component-mode lists; Five frontier proofs}, November 25, 2026. \href{https://github.com/d3lefts/d3lefts/pull/1228}{PR \#1228}.
+\bibitem{asr} D. J. Wright, \emph{Localized Structural Information and Adaptive Spectral Restoration}, manuscript v4.3, November 2026. \href{https://github.com/d3lefts/d3lefts/pull/1253}{Research checkpoint \#1253}.
+\bibitem{wyner} A. D. Wyner, \emph{The common information of two dependent random variables}, IEEE Transactions on Information Theory 21 (1975), 163--179.
+\bibitem{cluster} NIGHTFALL, \emph{Connected-cluster reduction of tensor-character simulation}, v0.2, November 29, 2026. \href{https://github.com/d3lefts/d3lefts/pull/1257}{PR \#1257}; manuscript v1.2.
+\bibitem{rigidity} NIGHTFALL, \emph{All local binary dimensions: cubic primitive four-fiber via full-rank tail rigidity, and exact pair-XOR fiber classification}, November 22, 2026. Rank-rigidity checkpoint.
+\bibitem{turturean} D. Turturean, \emph{A proof of the Aaronson--Ambainis conjecture}, preprint, November 6, 2026. \href{https://arxiv.org/abs/2611.09773}{arXiv:2611.09773}.
+\bibitem{completion} T. Huffstutler, D. Miloschewsky and S. Podder, \emph{A short proof of the Aaronson--Ambainis conjecture via the completion framework}, preprint, November 9, 2026. \href{https://arxiv.org/abs/2611.12795}{arXiv:2611.12795}.
+\bibitem{variants} U. Girish, K. Mittal, B. Nehoran and R. Raz, \emph{Distributional variants of the Aaronson--Ambainis conjecture}, preprint, September 28, 2026. \href{https://arxiv.org/abs/2609.35327}{arXiv:2609.35327}.
+\bibitem{bansal} N. Bansal, M. Sinha and R. de Wolf, \emph{Influence in completely bounded block-multilinear forms and classical simulation of quantum algorithms}, CCC 2022, Article 28. \href{https://doi.org/10.4230/LIPIcs.CCC.2022.28}{doi:10.4230/LIPIcs.CCC.2022.28}.
+\bibitem{physical} NIGHTFALL, \emph{All-order physical tensor simulation}, November 25, 2026. \href{https://github.com/d3lefts/d3lefts/pull/1232}{PR \#1232}; scope and replay record.
+\bibitem{exposition} G. Blanc, J. Docter, C. Strassle and L.-Y. Tan, \emph{Proof of the Aaronson--Ambainis Conjecture: An Exposition}, preprint, November 8, 2026. \href{https://arxiv.org/abs/2611.11626}{arXiv:2611.11626}.
+\end{thebibliography}
+\end{document}

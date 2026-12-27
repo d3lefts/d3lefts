@@ -1,6 +1,8 @@
 # December 2026 research archive reconciliation
 Snapshot through December 26, 2026 Central / December 27 UTC. This is an index of the identified December work in the available research archives, repository and authorized conversation intake. It is not a certification, a priority claim, a publication submission or an assertion of exhaustive coverage of inaccessible records.
 
+See the companion [November 2026 research archive index](NOVEMBER_2026_RESEARCH_ARCHIVE_INDEX.md) for the expanded historical discovery inventory and source custody.
+
 ## Authored research and proof custody
 
 - [December 19.2 flagship checkpoint](flagship-december-checkpoint-20261226/README.md): current assembled source subset, report selection, finite observation basis, three-adic composition and priority supplements. 112 retained exact source-member rows, separately indexed and hash-pinned.

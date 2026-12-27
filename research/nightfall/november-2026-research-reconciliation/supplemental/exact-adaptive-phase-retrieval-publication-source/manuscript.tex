@@ -1,0 +1,480 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,inner=0.94in,outer=1.41in,top=0.75in,bottom=1.1in,headheight=8pt,headsep=14pt,footskip=18pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\pdfstringdefDisableCommands{\def\F{F}\def\mathbb#1{#1}}
+\usepackage{array,etoolbox}
+\makeatletter
+\patchcmd{\@setauthors}{\MakeUppercase{\authors}}{\MakeUppercase{\authors}\par\normalfont\small Independent researcher}{}{\PackageError{paper4}{Author formatting patch failed}{}}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{A_K}
+\newcommand{\Sg}{S_K}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\title[Finite-field adaptive phase retrieval]{Exact Adaptive Phase Retrieval\\ over Finite Fields:\\ Rank--Phase Decomposition and\\ Optimal Query Packing}
+\author{Devin J. Wright}
+\date{November 2026}
+\subjclass[2020]{Primary 94A12; Secondary 68Q25, 12E20, 94B05.}
+\keywords{Phase retrieval, finite fields, adaptive query complexity, decision trees, intersecting codes, exact computational certificates.}
+\hypersetup{pdftitle={Exact Adaptive Phase Retrieval over Finite Fields},pdfauthor={Devin J. Wright},pdfkeywords={phase retrieval, finite fields, adaptive query complexity}}
+\begin{document}
+\begin{abstract}
+Let $K$ be a finite field of order $Q$, and let $d\geq2$ divide $Q-1$. We study exact adaptive recovery of $x\in K^k$ modulo the group $H$ of $d$th roots of unity, from readings $(a\cdot x)^d$. If $A_{K,d}(k)$ denotes optimal worst-case retrieval depth and $S_{K,d}(m)$ the optimal depth for recovering $m$ phases in $H$ by powered-affine queries, we prove the exact decomposition\[A_{K,d}(k)=k+S_{K,d}(k-1).\] Coordinate-power calibration therefore loses no worst-case query efficiency. The decomposition gives a rank-sensitive counting bound and establishes an asymptotic rate. We distinguish fixed packing after calibration from fully fixed retrieval and obtain the exact full-group endpoint $A_{K,Q-1}(k)=(Q-1)(k-1)+1$ by a grid-covering argument. For squares over $\F_9$, an explicit optimal nine-sign, four-reading packet yields exact counts through dimension sixteen and the rate interval $[1+\log_5 2,13/9]$, eliminating about 89.8\% of the previous interval width. For cubes over $\F_{16}$, previously constructed and exactly replayed phase packets give further exact dimensions and the rate interval $[1+\log_6 3,5/3]$. The nine-sign packet requires branching: fixed packing over $\F_{3^r}$ costs $\lceil m/r\rceil$. Signed-digit and diamond-tiling constructions provide optimal one-reading capacity in infinitely many quadratic fields, and an odd-cycle obstruction proves that eight signs cannot fit in one squared reading over $\F_{529}$ despite the alphabet size. A three-sign packet over $\F_5$ provides another fixed-field advantage. Intersecting-code bounds transfer to fixed designs, including a certified numerical separation coefficient exceeding $0.7617$ over $\F_9$. All results are noiseless query-complexity statements, not running-time bounds.
+\end{abstract}
+\maketitle
+\bigskip
+\section*{AI disclosure}
+Research was directed by the author with AI assistance in mathematical development, search, verification and manuscript preparation. The contribution of previous authors is identified in the references and in the nonadaptive transfer. No external peer-review endorsement is implied.
+\newpage
+\tableofcontents
+\bigskip
+
+\section{Introduction}
+Classical real phase retrieval asks whether squared linear measurements determine an unknown vector up to sign. For fixed measurements the complement property provides the fundamental injectivity criterion \cite{bce}. In an adaptive model, a later measurement may depend on earlier squared readings. Over an infinite field, coefficients can be chosen to distinguish any finite set of remaining sign patterns by avoiding finitely many proper hyperplanes. The infinite-field comparison is treated in the companion preprint \cite[Theorem 2.1]{companion}; we focus on the finite-field case here. Over a fixed finite field, this argument no longer works: the finite range of a squared measurement limits the information that any one reading can carry. The question here is how that limitation determines the optimal query count when the dimension grows but the field does not. We treat arbitrary nontrivial power oracles, including characteristic two; squares over odd fields are the principal example.
+
+In the running example of square oracles, a natural two-stage protocol measures each coordinate square, then recovers the residual signs relative to a nonzero anchor. Over an extension of degree $r$ of an odd prime field, basis packing recovers $r$ relative signs in one further reading. But such a protocol is only an upper bound unless arbitrary interleavings of amplitude and sign measurements can be excluded as a source of improvement. The main theorem resolves this issue exactly. By simulating an arbitrary retrieval protocol on rank-increasing measurements with prescribed square $1$, we reduce its residual cost to a pure sign-recovery decision tree. Consequently, improving the best possible adaptive query count is equivalent to improving phase packing, not to discovering a more complicated calibration architecture. Earlier rank-prefix obstructions by Lemnis and Axiom \cite{rankprior} established several GF(9) optima; the present theorem subsumes those lower-bound mechanisms.
+
+Our second contribution is quantitative. The distinction between simultaneous and adaptive phase-packing rows isolates the effect of branching after calibration. The full multiplicative-group endpoint follows from the classical grid-covering theorem. We also collect explicit signed-digit, sumset-hole and diamond constructions and a structural capacity obstruction from the earlier research archive, proving them in full with their original attribution. These one-reading results complement, but do not replace, the central reduction.  For the fixed field $\F_9$, an explicit nine-sign packet uses four readings rather than the five required by the original basis scheme. Together with the exact reduction this narrows the asymptotic gap and settles the first sixteen dimensions. An additional small construction over $\F_5$ illustrates that extension-field bases are not essential to adaptive packing gains. The connection with intersecting codes is used as a transfer of known nonadaptive bounds, rather than as an independent claim of novelty.
+
+\paragraph{Related work.} Balan, Casazza and Edidin \cite{bce} establish the complement-property characterization of real phaseless measurements. Borello, Schmid and Scotti \cite{bss} give a geometric characterization and asymptotic bounds for linear intersecting codes. Group-frame phase retrieval for affine groups over prime fields \cite{bfo} concerns representations of those groups on real or complex vector spaces, not the squared-linear field-arithmetic oracle studied here. Finite-alphabet phase retrieval \cite{beg} uses finite alphabets in Fourier phase retrieval rather than this adaptive field-valued measurement model. The combinatorial search literature on coin weighing and additive vector reconstruction \cite{choi} is also relevant, but ordinary additive readings expose a sum rather than its square in a fixed field. Separating invariants \cite{kemper,klr} address orbit separation by polynomial functions, rather than minimum adaptive depth under a powered-linear restriction. Vector-space search \cite{hpt} uses subspace-membership queries. Hidden shifted powers and powered polynomial interpolation \cite{bgks,iksss} involve related finite-field power oracles but distinct promised polynomial recovery models. The general rank--phase identity, the nine-sign packet, and the resulting bounds are the present contribution candidates; the full-group equality is a derived application of classical grid covering, with a known matching upper bound in \cite{hpt}; earlier rank-prefix results and finite packets are credited separately. No claim of comprehensive historical priority is made.
+
+\section{Model and elementary bounds}
+Let $K=\F_Q$, let $d\geq2$ divide $Q-1$, and put $H=\{h\in K^*:h^d=1\}$, so $|H|=d$. A legal query selects $a\in K^k$ and observes $(a\cdot x)^d\in K$. All arithmetic is in $K$; there is no absolute value, noise, or access to an unsquared inner product. The target is the orbit $[x]=Hx$, with $[0]=\{0\}$. A deterministic adaptive protocol is a finite decision tree whose rows depend only on earlier readings and whose leaves output orbits. Every signal must be recovered correctly. Its depth is its maximum number of queries on feasible signals. Write $A_{K,d}(k)$ for minimum depth and $F_{K,d}(k)$ for minimum length of a fixed separating design. For squares we omit $d$ and write $A_K,F_K,S_K$ or, when unambiguous, use the field cardinality as subscript. More generally, for any positive integer exponent $e$ set $d=\gcd(e,Q-1)$. Two field elements have equal $e$th powers exactly when they have equal $d$th powers: zero is a separate class, and nonzero fibers are the same cosets of the root subgroup. The two output alphabets are thus bijectively relabeled, so their optimal query complexities coincide. If $d=1$, coordinate powers recover the signal in $k$ queries and fewer cannot attain full rank; the nontrivial case below has $d\geq2$.
+
+\begin{definition}[Phase-packing complexity]
+For $m\geq0$, $S_{K,d}(m)$ is the minimum worst-case depth of a deterministic decision tree recovering $s\in H^m$ using queries
+\begin{equation}\label{eq:affine}
+ (c+a_1s_1+\cdots+a_ms_m)^d,\qquad c,a_i\in K.
+\end{equation}
+Coefficients may depend on earlier readings; $S_{K,d}(0)=0$.
+\end{definition}
+The power image has cardinality $M=1+(Q-1)/d$. There are $1+(Q^k-1)/d$ signal orbits, since nonzero orbits have size $d$. Counting leaves, including early-stopping trees, gives
+\begin{equation}\label{eq:counting}
+ A_{K,d}(k)\geq\ceil{\log_M(1+(Q^k-1)/d)},\qquad
+ S_{K,d}(m)\geq\ceil{\log_M(d^m)}.
+\end{equation}
+The first inequality does not account for the rank that must be acquired on each path.
+
+\section{Exact rank--phase decomposition}
+\begin{theorem}[Rank--phase decomposition]\label{thm:main}
+For every finite field $K$, every $d\geq2$ dividing $|K|-1$, and every $k\geq1$,
+\begin{equation}\label{eq:main}
+\boxed{A_{K,d}(k)=k+S_{K,d}(k-1).}
+\end{equation}
+In particular, some worst-case optimal retrieval protocol begins with all $k$ coordinate powers.
+\end{theorem}
+\begin{proof}
+\emph{Upper bound.} Measure $x_i^d$ for $1\leq i\leq k$. If all readings are zero, return $[0]$. Otherwise choose a supported anchor $t$ and deterministic $d$th roots $u_i$ of the nonzero readings. Put $\lambda=x_t/u_t\in H$, set $s_t=1$, and write $x_i=\lambda u_i s_i$ on the support. On unsupported coordinates set $s_i=1$ as a known dummy phase. Relabel the $k-1$ nonanchor coordinates as input to an optimal phase tree.
+
+For a requested query \eqref{eq:affine}, take $b_i=a_i/u_i$ on supported nonanchor coordinates, $b_i=0$ on unsupported coordinates, and
+\[
+ b_t=\frac{c+\sum_{i\ne t:x_i=0}a_i}{u_t}.
+\]
+All coefficients depend only on the calibration readings and the phase-tree query. Direct substitution gives $b\cdot x=\lambda(c+\sum_{i\ne t}a_i s_i)$. Since $\lambda^d=1$, the actual powered reading equals the phase-tree reading. The phases determine a representative with anchor value $u_t$, giving the claimed upper bound, including $k=1$ and zero signals.
+
+\emph{Lower bound.} Fix a correct retrieval tree $T$ of worst-case depth $D$. Construct a phase-recovery algorithm on hidden input $s\in H^{k-1}$ by simulating $T$. Maintain independent queried rows $b_1,\ldots,b_r$ spanning all earlier rows, and prescribe
+\[
+ w_1=1,\qquad w_j=s_{j-1}\quad (2\leq j\leq k).
+\]
+The simulator need not know the $w_j$ for $j\geq2$. At a requested row $a$, proceed as follows.
+\begin{enumerate}
+\item If $a$ increases rank, append it as $b_{r+1}$ and feed $T$ the answer $1=w_{r+1}^d$, without a phase query.
+\item If $a=0$, answer zero without a phase query.
+\item Otherwise $a$ is dependent and $r\geq1$. Write $a=\sum_{j=1}^r\gamma_j b_j$ and obtain the answer by at most one phase query $(\gamma_1+\sum_{j=2}^r\gamma_j s_{j-1})^d$. Coefficients of not-yet-introduced phases are zero. This applies also before full rank.
+\end{enumerate}
+For each fixed $s$, the affine set
+\[
+ E_r(s)=\{x\in K^k:b_j\cdot x=w_j\ (1\leq j\leq r)\}
+\]
+is nonempty and has cardinality $Q^{k-r}$. Every $x\in E_r(s)$ produces the simulated prefix: at an independent step the new set is contained in the previous one and the new powered reading is one; a dependent step agrees by linearity. Thus every simulated prefix is feasible and its length is bounded by $D$.
+
+At a terminal node rank must be $k$. If $r=0<k$, zero and a nonzero vector have the same readings. If $1\leq r<k$, the set $E_r(s)$ has at least $Q\geq3$ distinct vectors, all with $b_1\cdot x=1$. Two such vectors can be in the same $H$-orbit only if their multiplier is one, since their first prescribed value is one. Correctness rules out either rank deficiency. Exactly $k$ queries therefore increased rank; at most $D-k$ phase queries were required.
+
+The original tree returns an orbit. Its unique representative satisfying $b_1\cdot x=1$ gives the hidden phases by evaluating $b_2,\ldots,b_k$. The simulation is a legal deterministic phase tree, because its row choices and basis updates depend only on observed readings. Hence $S_{K,d}(k-1)\leq D-k$, proving equality.
+\end{proof}
+
+\begin{corollary}[Universal adaptive lower bound]\label{cor:lower}
+With $M=1+(Q-1)/d$,
+\begin{equation}\label{eq:lower}
+ A_{K,d}(k)\geq k+\ceil{(k-1)\log_M d}.
+\end{equation}
+\end{corollary}
+\begin{proof} Apply \eqref{eq:counting} to Theorem~\ref{thm:main}. \end{proof}
+The new asymptotic lower coefficient $1+\log_M d$ exceeds $\log_M Q$ by $\log_M((Q+d-1)/Q)>0$. The lower bound applies to arbitrary legal adaptive architectures.
+
+\begin{corollary}[Existence of an asymptotic rate]\label{cor:rate}
+For each fixed $(K,d)$ the limit $\rho_{K,d}=\lim_{k\to\infty}A_{K,d}(k)/k$ exists and satisfies
+\[
+ \rho_{K,d}=1+\inf_{m\geq1}\frac{S_{K,d}(m)}m\geq1+\log_M d.
+\]
+\end{corollary}
+\begin{proof}
+Run phase trees on disjoint blocks, setting outside coefficients to zero. Then $S_{K,d}(m+n)\leq S_{K,d}(m)+S_{K,d}(n)$. These quantities are finite: a query $(s_i-h)^d$ tests equality with $h\in H$, so at most $d-1$ tests identify each phase. Fekete's lemma and \eqref{eq:main} give the conclusion.
+\end{proof}
+
+\section{Explicit sign packets over small fields}
+\subsection{The basis construction}
+Suppose $K=\F_{p^r}$ with $p$ an odd prime. Choose an $\F_p$-basis $\beta_1,\ldots,\beta_r$. For $b\leq r$ signs, measure
+\[
+ \left(\sum_{i=1}^b\beta_i(1+s_i)\right)^2.
+\]
+The unsquared value has coordinates in $\{0,2\}$. If two such vectors of coordinates yield equal squares, their field values differ by a sign. Equality with positive sign gives the same coordinates by linear independence. Equality with negative sign also gives the same coordinates, because $\{0,2\}\cap\{0,-2\}=\{0\}$ in odd characteristic. Thus a single reading identifies the packet. Splitting into packets gives
+\begin{equation}\label{eq:basis}
+ S_K(m)\leq\ceil{m/r},\qquad A_K(k)\leq k+\ceil{(k-1)/r}.
+\end{equation}
+For $2\leq k\leq r+1$ the exact value is $k+1$ by Theorem~\ref{thm:main} and $S_K(k-1)\geq1$. This is a finite-dimensional regime; for a fixed finite field the linear rate cannot be one by Corollary~\ref{cor:rate}. In characteristic three the one-query packet length is at most $r$: if $m>r$, the coefficient map from $\F_3^m$ to $K$ has a nonzero kernel vector. Every ternary vector is the difference of two sign vectors, so these two signs collide even before powering. The basis construction is therefore optimal for one reading in characteristic three.
+
+\subsection{An optimal nine-sign packet over $\F_9$}
+Write $K=\F_3[t]/(t^2+1)$; $t^2=-1$. There are five possible squared readings. A depth-three tree has at most $125$ leaves, fewer than $2^9=512$. Hence $S_9(9)\geq4$.
+
+\begin{theorem}[Nine signs in four readings]\label{thm:packet}
+$S_9(9)=4$. In particular, the information-counting lower bound is attained for a block of nine signs.
+\end{theorem}
+\begin{proof}[Finite construction certificate]
+The supplementary file \texttt{pack\_n9\_d4.json} specifies a complete depth-four sign-query tree. Each internal node contains ten coefficients in $\F_9$, represented as pairs $(a,b)$ for $a+bt$, and a child for each feasible squared reading. Each leaf contains the index of its unique sign vector, in lexicographic order with $1$ preceding $-1$. The first coefficient is the affine constant. The root row, for example, is
+\[
+ (1+t,\ 0,\ 0,\ 1+t,\ 2t,\ 1,\ 0,\ 0,\ t,\ 1).
+\]
+The branch numbers $0,1,2,3,4$ correspond respectively to squared field values $0,2,1,2t,t$. These are all the squares in $K$. The tree has $1,5,25,125$ internal nodes at successive depths and $512$ leaves. The root partitions the sign vectors into groups of sizes $80,112,112,112,96$ in branch-number order. At every subsequent node the recursive partition is defined by the actual square in $K$ of the requested affine sum.
+
+The finite verification proceeds as follows: start with all $512$ sign vectors, evaluate the requested affine sum using exact arithmetic modulo $3$, square using $t^2=-1$, and partition the current vector set by the resulting field values. Require that the keys of the children agree exactly with the nonempty partition classes. Recurse on each class. Require every terminal class to be a singleton, the leaf index to equal that singleton's index, and the depth never to exceed four. The supplementary checker \texttt{audit\_witness.py} implements this procedure without importing the generator or the other verifier. Its replay verifies every leaf and rejects missing branches, an all-zero corrupted root query, and a corrupted leaf label. An additional forward-simulation checker \texttt{verify\_pack.py} checks all $512$ inputs directly and validates $3^9=19{,}683$ calibrated support/sign configurations in dimension $k=10$, with each of the nine nonanchor coordinates absent or carrying either relative sign, for chosen nonzero roots and a negative global anchor. The arbitrary-root and arbitrary-anchor cases follow from Theorem~\ref{thm:main}, not from sampling.
+
+The immutable witness has SHA-256 digest\footnote{The JSON witness is part of the proof supplement and should accompany any redistribution of the paper. The finite theorem is machine-checkable by elementary exhaustive arithmetic; no probabilistic estimate or search-exhaustion claim is used.}
+\begin{center}\small\ttfamily
+47ee524dce8d99bc176388a1ec5db72040\allowbreak be40c81d003828ac2c50faf0bdd9be.
+\end{center}
+This establishes $S_9(9)\leq4$; the preceding leaf count establishes equality.
+\end{proof}
+
+\paragraph{Construction method.} The witness was found by recursive search over random affine rows. At a node with $d$ remaining readings, any candidate row whose largest output class exceeds $5^{d-1}$ is discarded. Among candidates passing that test, the generator favors small sums of squared class sizes and recursively attempts all children. This is a search heuristic, not a proof of optimality or a complete feasibility algorithm. The proof uses only the explicit tree and counting lower bound; the random search can be removed without affecting its verification.
+
+\subsection{A smaller-field example}
+\begin{proposition}\label{prop:f5}
+Over $\F_5$, $S_5(3)=2$. Consequently $\rho_5\leq5/3$.
+\end{proposition}
+\begin{proof}
+For three signs use the first query $(1+s_1+2s_2+2s_3)^2$. According to whether the reading is $0,1,4$, use as the second affine form respectively $s_1+s_3$, $1+2s_1+s_3$, or $s_1+2s_2+3s_3$, and measure its square. The two readings, in the order of signs $+++ ,++-,+-+,+--,-++,-+-,--+,---$, are
+\[
+ (1,1),(4,0),(4,4),(4,1),(1,0),(0,4),(0,0),(1,4).
+\]
+All eight transcripts are distinct, whereas one reading has at most three values. Repeating the packet and using Corollary~\ref{cor:rate} proves the rate upper bound.
+\end{proof}
+This simple example shows that a nontrivial improvement over the $2k-1$ complement threshold already occurs over a prime field. Over $\F_3$ the same counting lower bound and one-sign basis scheme give $A_3(k)=2k-1$ exactly. This equality concerns the adaptive count and the elementary fixed lower bound, not the actual fixed optimum, which is strictly larger for all sufficiently large $k$ by Section~\ref{sec:fixed}.
+
+\section{Optimal dimensions and asymptotic rates over $\F_9$}
+Write $m=k-1=9b+r$, with $0\leq r<9$. Repeated application of Theorem~\ref{thm:packet} and the two-sign basis packet gives the following two-sided bound.
+\begin{theorem}\label{thm:gf9}
+For all $k\geq1$,
+\begin{equation}\label{eq:gf9}
+ k+\ceil{\log_5(2^{k-1})}\ \leq A_9(k)\ \leq k+4b+\ceil{r/2}.
+\end{equation}
+The asymptotic rate exists and obeys
+\begin{equation}\label{eq:rate}
+\boxed{1+\log_5 2\leq\rho_9\leq13/9.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The lower bound is Corollary~\ref{cor:lower}; the upper bound follows by concatenating packets. Dividing by $k$ and applying Corollary~\ref{cor:rate} proves \eqref{eq:rate}.
+\end{proof}
+The bounds match in every dimension from one through sixteen (Table~\ref{tab:counts}). The first dimension not settled by these bounds is seventeen. Thus $A_9(6)=9$ and $A_9(8)=12$ exclude eight queries in dimension six and eleven queries in dimension eight, regardless of the adaptive measurement architecture. At dimension ten, $A_9(10)=14$, an improvement over the earlier basis upper bound of fifteen.
+
+\begin{table}[ht]
+\centering
+\caption{Exact adaptive counts over $\F_9$ from \eqref{eq:gf9}; the last entry is an unresolved interval. All ceilings can be evaluated by integer comparisons $5^d\geq2^{k-1}$.}\label{tab:counts}
+\begin{tabular}{rrrrrrrrrr}
+\toprule
+$k$&1&2&3&4&5&6&7&8&9\\
+$A_9(k)$&1&3&4&6&7&9&10&12&13\\
+\midrule
+$k$&10&11&12&13&14&15&16&17&\\
+$A_9(k)$&14&16&17&19&20&22&23&24--25&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Numerically, the original signal-counting lower bound and basis-packing upper bound yield $[\log_5 9,3/2]\approx[1.3652124,1.5000000]$. The new interval is $[1.4306766,1.4444444]$. Its width relative to the previous interval is
+\[
+ \frac{13/9-(1+\log_5 2)}{3/2-\log_5 9}\approx0.102145.
+\]
+Thus about $89.79\%$ of the width of the prior interval has been eliminated. This is an improvement in proven bounds, not a claim that the asymptotic optimum itself has been computed. The upper bound is based on a finite packet and does not require tree search on larger dimensions.
+
+\section{Cubic phase packing over $\F_{16}$}
+The general reduction also upgrades the previously archived cubic packets in Paper C and PRs \#243, \#255 and \#252 \cite{f16prior}. We reproduce their coefficients for an entirely specified finite certificate. Use $K=\F_2[z]/(z^4+z+1)$, with integer bit masks encoding polynomial coefficients in increasing degree. Here $d=3$, $H=\{1,6,7\}$, and $M=6$. Each row below includes its affine constant as the first entry.
+
+\begin{proposition}[Inherited cubic packets]\label{prop:f16packet}
+$S_{K,3}(1)=1$, $S_{K,3}(3)=2$, and $S_{K,3}(4)=3$.
+\end{proposition}
+\begin{proof}
+For one phase the row $(1,2)$ has distinct cubes. For three phases, use the first row $(1,2,3,4)$, followed by the row indexed by its cubic reading in Table~\ref{tab:f16rows}. For four phases use the three fixed rows $(14,12,15,3,7)$, $(15,4,9,6,8)$ and $(5,5,3,14,6)$. The supplement \texttt{verify\_f16.py} evaluates the rows on all $27$ and $81$ inputs in $H^3$ and $H^4$, respectively, and checks that all transcripts are distinct. The lower bounds follow from $3>1$, $27>6$ and $81>6^2$. The packet constructions are inherited; the general lower-bound transfer below is new to this manuscript.
+\end{proof}
+\begin{table}[ht]
+\centering
+\caption{The inherited adaptive cubic packet from Tessera PR \#255, independently audited in Ryev PR \#252.}\label{tab:f16rows}
+\begin{tabular}{rcr}\toprule
+First cube & Second row & Fiber size\\\midrule
+0 & $(0,0,0,1)$ & 1\\
+1 & $(1,0,2,8)$ & 5\\
+8 & $(0,1,4,8)$ & 5\\
+10 & $(0,1,2,4)$ & 6\\
+12 & $(0,1,8,4)$ & 5\\
+15 & $(0,1,2,4)$ & 5\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corollary}\label{cor:f16rate}
+For $K=\F_{16}$ and $d=3$, put $U(0)=0$ and, for $m>0$, let $U(m)$ be the minimum packet cost over partitions into blocks of lengths $1,3,4$ of costs $1,2,3$. Then
+\[
+ k+\ceil{(k-1)\log_6 3}\leq A_{K,3}(k)\leq k+U(k-1),
+ \qquad 1+\log_6 3\leq\rho_{K,3}\leq5/3.
+\]
+\end{corollary}
+\begin{proof}
+The lower bound is Corollary~\ref{cor:lower}; the upper bound concatenates the packets with the same anchor. Repeating the three-phase packet gives the asymptotic upper bound. The rate exists by Corollary~\ref{cor:rate}.
+\end{proof}
+\begin{table}[ht]
+\centering
+\caption{Cubic adaptive query counts in $\F_{16}$. Intervals denote unresolved cases; the other counts are exact.}\label{tab:f16counts}
+\begin{tabular}{rrrrrrrr}\toprule
+$k$&1&2&3&4&5&6&7\\
+$A_{K,3}(k)$&1&3&5&6&8&10&11\\\midrule
+$k$&8&9&10&11&12&13&\\
+$A_{K,3}(k)$&13&14--15&16&18&19--20&21&\\\bottomrule
+\end{tabular}
+\end{table}
+In particular the rank--phase lower bound resolves dimensions $6,8,10,11,13$ beyond plain signal counting: their respective exact depths are $10,13,16,18,21$, whereas ordinary counting gives $9,12,15,17,20$. The asymptotic interval is approximately $[1.613147,1.666667]$, compared with $[\log_6 16,5/3]$ from ordinary counting and the inherited packet. These results do not claim a new finite F16 packet or a new Lean receipt for the general theorem.
+
+\section{Fixed phase packing and exact endpoint laws}\label{sec:fixedpack}
+For clarity, write $S^{\rm fix}_{K,d}(m)$ for the minimum number of powered-affine rows that separate $H^m$ when the entire list is fixed before any phase-packing answers are received. In a retrieval protocol these rows may still depend on the coordinate calibration readings, including their chosen roots and support. This is not $F_{K,d}(k)$, which fixes all retrieval rows before seeing any signal measurements. A fixed phase packet gives a special case of an adaptive phase tree, so $S_{K,d}(m)\leq S^{\rm fix}_{K,d}(m)$.
+
+\begin{theorem}[Exact fixed packing in characteristic three]\label{thm:fixed3}
+For $r\geq1$ and $m\geq0$,
+\[
+ S^{\rm fix}_{\F_{3^r},2}(m)=\ceil{m/r}.
+\]
+Consequently the optimal depth of a protocol that first reads all $k$ coordinate squares and then uses a single simultaneous round of mixed rows is $k+\ceil{(k-1)/r}$.
+\end{theorem}
+\begin{proof}
+The upper bound is the basis construction in \eqref{eq:basis}; its rows need no previous packing answers. For the lower bound let $n$ affine forms be fixed. Their unsquared linear part defines an $\F_3$-linear map $L:\F_3^m\longrightarrow K^n$, with target dimension $rn$ over $\F_3$. If $rn<m$, choose a nonzero vector in its kernel. Each element of $\F_3$ is a difference of two elements of $\{1,-1\}$, so that vector equals $s-s'$ for distinct sign vectors $s,s'$. The affine values coincide, hence so do their squares. This rules out $n<\ceil{m/r}$. For the retrieval statement take a full-support calibration fiber (for example all coordinate squares equal to one), anchor the first coordinate, and apply the same argument to the fixed calibrated rows. The upper bound works for every support by Theorem~\ref{thm:main}. This proof was previously recorded for a simultaneous second round in \cite{fixedprior}.
+\end{proof}
+
+Combining Theorem~\ref{thm:fixed3} with Theorem~\ref{thm:packet} yields $S_9(9)=4<5=S^{\rm fix}_{9,2}(9)$. In particular, the nine-sign packet necessarily branches; it is not merely a better choice of fixed rows. The fixed packing rate is exactly $1/2$, whereas the adaptive packing rate is at most $4/9$. At multiples of eighteen the gap satisfies $S^{\rm fix}_{9,2}(18n)-S_9(18n)\geq n$. This separates the advantage of adaptivity \emph{after} calibration from the advantage of calibration over a completely fixed signal-retrieval design.
+
+\begin{proposition}[Fixed versus adaptive cubic packet]\label{prop:fixed16}
+For $K=\F_{16}$ and $d=3$,
+\[
+ S_{K,3}(3)=2<3=S^{\rm fix}_{K,3}(3).
+\]
+\end{proposition}
+\begin{proof}
+The two-query adaptive packet is given in Proposition~\ref{prop:f16packet}. Three fixed single-phase rows suffice. For the matching lower bound, normalize every nonzero affine coefficient row of length four by scaling its first nonzero entry to one. Such scaling multiplies the cube outputs by a nonzero constant and does not alter collisions. There are $(16^4-1)/15=4369$ normalized rows. For each, encode the subset of the $\binom{27}{2}=351$ unordered pairs of distinct inputs in $H^3$ that have equal cubes as a bit mask. The exact finite certificate \texttt{verify\_fixed\_f16.py} enumerates all rows, deduplicates their masks, and checks every pair of masks (including identical masks). There are $439$ distinct masks, and the minimum cardinality of a pairwise intersection is four. Thus every pair of nonzero rows has at least four colliding input pairs. A zero row cannot improve separation. This is the fixed-row obstruction inherited from Tessera's PR \#255 and its separate arithmetic audit, not a newly claimed construction \cite{f16prior}.
+\end{proof}
+
+\begin{theorem}[Full multiplicative-group endpoint]\label{thm:full}
+For every finite field $K$ of order $Q\geq3$ and $d=Q-1$,
+\[
+ S_{K,Q-1}(m)=m(Q-2),\qquad
+ \boxed{A_{K,Q-1}(k)=(Q-1)(k-1)+1.}
+\]
+\end{theorem}
+\begin{proof}
+An affine query is now a membership test for its zero set: its powered output is zero on that set and one elsewhere. Since $H=K^*$, each phase can be identified using $Q-2$ equality tests, with the final untested value inferred. This gives the upper bound.
+
+For the lower bound use an adversary on the grid $G=(K^*)^m$ (the case $m=0$ is immediate). Maintain the nonempty set of candidates. If a queried affine hyperplane does not contain all candidates, answer one and discard candidates on it. Otherwise answer zero, which discards none. Constant affine forms also discard none. At a successful terminal node the remaining set is a singleton, so the hyperplanes discarded on answer one cover every grid point except that survivor. By the Alon--F\"uredi grid-covering theorem \cite{af}, at least $m(Q-2)$ such hyperplanes are necessary. For completeness, multiply their affine defining polynomials to obtain a polynomial $P$ vanishing on the grid except at the survivor, where it is nonzero. Reduce $P$ by the monic univariate polynomials $\prod_{u\in K^*}(X_i-u)$ in each variable, without increasing total degree. The resulting polynomial is the unique interpolant of the grid values with individual degrees at most $Q-2$: uniqueness follows successively from the univariate root bound. It is a nonzero scalar times the product of the $m$ univariate Lagrange indicator polynomials of the survivor. Its total degree is $m(Q-2)$, hence the number of factors in $P$ is at least this large. The rank--phase identity gives the retrieval formula.
+\end{proof}
+
+\paragraph{Relation to projective search.} The zero/nonzero oracle on nonzero signals is exactly membership in a linear hyperplane for a marked projective point. H\'eger, Patk\'os and Tak\'ats \cite[Theorems 1.1 and 1.3, Section 3 of the revised preprint]{hpt} give the upper bound $(Q-1)(k-1)+1$ using hyperplanes, and the exact projective-plane case $A(3,Q)=2Q-1$ (three vector coordinates), in their model allowing all subspaces. This agrees with our full-group formula at $k=3$. Their general lower bound concerns that broader model. The preceding matching lower bound is a consequence of rank--phase decomposition and the classical grid theorem for hyperplane-only queries, including zero as an admissible signal. It is not an assertion of optimality for unrestricted subspace queries or of historical priority. The same lower-bound simulation works for nonzero signals alone if $k\geq2$: rank zero cannot identify a projective point in dimension at least two, and all prescribed positive-rank fibers consist of nonzero signals. Thus the zero-inclusive and projective-only hyperplane optima agree in that range.
+
+\begin{corollary}[Subfield transition]\label{cor:subfield}
+Let $q\geq3$ be a prime power and use exponent $q-1$ over $K=\F_{q^r}$. If $r\geq2$, then
+\[
+ A_{K,q-1}(k)\leq k+\ceil{(k-1)/(r-1)}.
+\]
+In particular $A_{\F_{q^r},q-1}(2)=3$ for $r\geq2$, versus $q$ for $r=1$, and $A_{K,q-1}(k)=k+1$ for $2\leq k\leq r$.
+\end{corollary}
+\begin{proof}
+Here $H=\F_q^*$. Choose an $\F_q$-basis $1,\beta_1,\ldots,\beta_{r-1}$ of $K$. On a packet of $b\leq r-1$ phases query $(1+\sum_{i=1}^b\beta_i s_i)^{q-1}$. The unsquared values are nonzero and two values with equal powers differ by a multiplier $h\in\F_q^*$. Comparing the coefficient of the basis element $1$ forces $h=1$, and then comparing the other coefficients determines each phase. Concatenation and Theorem~\ref{thm:main} prove the upper bound; at least one packing query is necessary for $k\geq2$. The $r=1$ result follows from Theorem~\ref{thm:full}. The two-coordinate subfield-escape result was recorded in \cite{subfieldprior}; this is a direct extension using the same invariant separation mechanism.
+\end{proof}
+
+\section{One-reading capacity and additive geometry}\label{sec:capacity}
+For odd characteristic let $b(p,r)$ be the largest $m$ with $S_{\F_{p^r},2}(m)\leq1$. Thus $b(p,r)$ counts independent binary signs encoded by a \emph{single} affine squared reading, not the limiting rate of a branching tree. The trivial capacity bound is $b(p,r)\leq\lfloor\log_2((p^r+1)/2)\rfloor$. Any explicit $b$-sign packet yields $A_{\F_{p^r},2}(k)\leq k+\ceil{(k-1)/b}$ for $b\geq1$, by concatenation and Theorem~\ref{thm:main}.
+
+\begin{proposition}[Signed-digit packets; Tessera \cite{digitprior}]\label{prop:digits}
+For odd primes $p$ and $r\geq1$, put $u=\lfloor\log_2p\rfloor$, $v=\lfloor\log_2((p-1)/2)\rfloor$, and $w=\lfloor\log_2((p+1)/2)\rfloor$. Then
+\[
+ b(p,r)\geq B(p,r):=\max\{rw,\ v+(r-1)u\}.
+\]
+\end{proposition}
+\begin{proof}
+Use any $\F_p$-basis of the field. In the first construction, on each basis coordinate place $w$ signs with coefficients $1,2,\ldots,2^{w-1}$ and add the constant $2^w-1$. Each coordinate is then one of $0,2,\ldots,2(2^w-1)\leq p-1$, with unique binary representation. This even set meets its negative modulo $p$ only at zero, so equality up to a global sign forces identical input. There are $rw$ signs.
+
+In the second construction place $v$ signs with coefficients $1,2,\ldots,2^{v-1}$ and constant $2^v$ in the first basis coordinate. The resulting odd representatives lie between $1$ and $2^{v+1}-1\leq p-1$; their negatives are even, so the global sign cannot change between distinct codewords. For $v=0$ the first coordinate is the constant one. In each other basis coordinate place $u$ signs with coefficients $1,2,\ldots,2^{u-1}$ and constant zero. These balanced binary sums are distinct modulo $p$: their differences have form $2j$ with $|j|\leq2^u-1<p$, and $2$ is invertible. All coordinates together distinguish $v+(r-1)u$ signs, and squaring preserves distinction. Each list of coefficients is a literal affine $K$-linear form. The two constructions prove the maximum lower bound.
+\end{proof}
+
+\begin{lemma}[Exact translation criterion and a stable shield]\label{lem:hole}
+Let $T=\{\sum_i\epsilon_i w_i:\epsilon_i\in\{0,1\}\}$ be an injective binary subset-sum cube in an odd-characteristic field $K$. Squaring on $c+T$ is injective if and only if $-2c$ is absent from the off-diagonal sumset $\{x+y:x,y\in T,\ x\ne y\}$. In particular, a missing full pair sum $h\notin T+T$ permits $c=-h/2$ and excludes zero as well. Moreover, if $T\subset U$ is such a full-hole cube in an additive $\F_p$-subspace and $W\subset V$ is any injective binary cube in an independent additive subspace, then $(-h/2,0)+(T\times W)$ in $U\oplus V$ has injective squaring.
+\end{lemma}
+\begin{proof}
+Two distinct field elements have the same square precisely when they are negatives; for translated points this is $x+y=-2c$. If the full sumset misses $h$, a diagonal collision with zero is excluded too. In the direct sum an opposite equality would imply $t+t'=h$ in the $U$ component, which is impossible. Independent coordinates ensure the cube itself is injective. To realize any such translated cube on signs, set $a_i=w_i/2$ and $a_0=c+\sum_i w_i/2$; then $a_0+\sum_i a_i s_i=c+\sum_i (1+s_i)w_i/2$. The full-hole mechanism is from Vesper \cite{holeprior}, with the off-diagonal distinction audited by Lemnis and the direct-sum shield by Tessera \cite{shieldprior}. An off-diagonal hole alone need not survive direct-sum extension, since a diagonal pair in the first component can combine with different second components.
+\end{proof}
+
+\begin{theorem}[Capacity-optimal diamond packets; Axiom \cite{diamondprior}]\label{thm:diamond}
+Let $D=2^\ell$ for an integer $\ell\geq2$. For every prime $p\geq3D$ there is a one-reading packet of $2\ell+2$ signs in $\F_{p^2}$. If $3D\leq p\leq4D-1$, then $b(p,2)=2\ell+2$. For every such prime and every extension degree $r\geq2$,
+\[
+ b(p,r)\geq(\ell+1)r,\qquad
+ A_{\F_{p^r},2}(k)\leq k+\ceil{(k-1)/((\ell+1)r)}.
+\]
+The latter inequalities are not claimed to be capacity-optimal for $r>2$.
+\end{theorem}
+\begin{proof}
+Work in $G=(\mathbb Z/p\mathbb Z)^2$ and identify it additively with $\F_{p^2}$ using any $\F_p$-basis. Let $B=\{0,\ldots,D-1\}^2$, $v=(D,D/2)$, $w=(D,-D/2)$, and
+\[
+ T=B\ \cup\ (B+v)\ \cup\ (B+w)\ \cup\ (B+v+w).
+\]
+The explicit binary generators of $T$ are $(2^i,0),(0,2^i)$ for $0\leq i<\ell$, together with $v,w$. The first-coordinate bands of the outer tiles are $[0,D-1]$ and $[2D,3D-1]$, disjoint from the middle band $[D,2D-1]$. In the middle band the second-coordinate intervals are $[D/2,3D/2-1]$ and $[-D/2,D/2-1]$ modulo $p$, disjoint since $p\geq3D$. Thus all four tiles are disjoint and $|T|=4D^2$.
+
+Put $I=\{0,\ldots,2D-2\}$. The exact pair sumset is the union over $a,b\in\{0,1,2\}$ of the nine rectangles
+\[
+ ((a+b)D+I)\times((a-b)D/2+I)\pmod p.
+\]
+Consider the horizontal slice at $y_*=5D/2-1$. If $a+b=0$ or $4$, the vertical range is $I$, which misses $y_*$. For $a+b=1$ or $3$ it is $I\pm D/2$; the positive interval ends at $y_*-1$, and the wrapped negative portion starts at $p-D/2\geq y_*+1$. The remaining unwrapped negative portion is below $y_*$. For $a+b=2$, the case $a=b=1$ again misses; the case $(2,0)$ contains $y_*$ since $D\geq4$; the case $(0,2)$ may contain it after wraparound, but has the identical horizontal interval as $(2,0)$. Therefore the slice is precisely $[2D,4D-2]$ modulo $p$. It misses $x_*=\max(4D-p-1,0)$: if $p<4D$ this is the first residue following the interval's wrapped endpoint (or zero when no wrap occurs), and if $p\geq4D$ the interval misses zero. Hence $h=(x_*,y_*)\notin T+T$.
+
+Apply Lemma~\ref{lem:hole}, with the listed generators and translation $-h/2$. The resulting affine row is explicit and packs $2\ell+2$ signs. For $3D\leq p\leq4D-1$, the square alphabet has size $(p^2+1)/2$ between $4D^2$ and $8D^2$ (strictly below the latter), giving optimality. In fact a qualifying prime exists for every integer $\ell\geq2$: $p=13,29$ cover $\ell=2,3$, respectively. For $\ell\geq4$, Nagura's theorem \cite{nagura} supplies a prime $3D<p<18D/5$, since $3D\geq48$; and $18D/5\leq4D-1$ for $D\geq16$. Thus every such binary packet size $2\ell+2$ occurs as an exact capacity in some quadratic field. For the all-degree statement embed the two-coordinate construction in the first two vectors of any $\F_p$-basis of $\F_{p^r}$. On each of the other $r-2$ directions add the binary weights $1,2,\ldots,2^\ell$; their subset sums are distinct since $2^{\ell+1}\leq p$. The full-hole shield in Lemma~\ref{lem:hole} applies, yielding $2\ell+2+(r-2)(\ell+1)=(\ell+1)r$ signs. This combination extends the earlier shield result for special prime forms \cite{shieldprior}; no quadratic subfield is required, even when $r$ is odd.
+\end{proof}
+
+As a concrete odd-degree example, take $p=13$, $r=3$, $D=4$, with basis $1,t,t^2$ in $\F_{13}[t]/(t^3-2)$ (2 is not a cube modulo 13). The generators in this basis are $1,2,t,2t,4+2t,4-2t, t^2,2t^2,4t^2$. The missing pair sum in the first two coordinates is $2+9t$, so the affine binary translation is $-(2+9t)/2$. These nine signs fit in one reading; $A_{\F_{13^3},2}(10)=11$ by the rank--phase theorem. The supplemental checker verifies all 512 literal squares. This is a witness from the diamond-shield combination, distinct from the original Vesper seed used by Tessera. More generally, for every qualifying quadratic field $A_{\F_{p^2},2}(2\ell+3)=2\ell+4$ exactly.
+
+\begin{theorem}[Odd-cycle obstruction; Axiom \cite{cycleprior}]\label{thm:cycle}
+If a centrally symmetric set $C\subset\F_{p^r}$, for odd prime $p$, has injective squaring, then
+\[
+ |C|\leq 1+p^{r-1}(p-1)/2.
+\]
+In particular $2^{b(p,r)}\leq 1+p^{r-1}(p-1)/2$.
+\end{theorem}
+\begin{proof}
+Write $C=s-C$ and $n=|C|$. If $s=0$, injective squaring forces $C\subseteq\{0\}$. Otherwise $-C=C-s$ and $|C\cap(-C)|\leq1$ since a point in the intersection is accompanied by its negative and only zero is self-negative. Translation by $s$ partitions the additive group into $p^{r-1}$ cycles of length $p$. On a cycle containing $j$ elements of $C$, the number of adjacent occupied pairs is at least $\max(0,2j-p)$ (there are at most $p-j$ occupied vertices with unoccupied successor). For integer $j$ and odd $p$, this is at least $j-(p-1)/2$. Summing gives $1\geq |C\cap(C-s)|\geq n-p^{r-1}(p-1)/2$. Finally an affine sign cube is centrally symmetric, since simultaneous sign negation reflects around its affine constant. Injective squaring on all sign inputs requires the cube to have $2^m$ distinct points. The capacity bound follows.
+\end{proof}
+
+\begin{corollary}[A strict alphabet-capacity obstruction]\label{cor:529}
+$b(23,2)=7$ and $A_{\F_{529},2}(9)=11$.
+\end{corollary}
+\begin{proof}
+The alphabet permits 256 sign words (it has 265 outputs), but Theorem~\ref{thm:cycle} bounds the size of a centrally symmetric squared-injective code by $254$. For a seven-sign witness take $\F_{23}[t]/(t^2-5)$ (5 is a nonsquare), binary generators $1,2,4,8,t,2t,4t$ and translation $4+4t$. The translated rectangle has coordinates $[4,19]\times[4,11]$, so points are distinct and their second coordinates are disjoint from their negatives $[12,19]$ modulo 23. Lemma~\ref{lem:hole} gives the affine row and injectivity. This is the archived witness \cite{cycleprior}. Eight signs thus require at least two readings, and a seven-sign packet followed by one sign gives two. Apply Theorem~\ref{thm:main} at $k=9$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact single-reading binary sign capacities in selected quadratic fields. Each witness is specified by the generator formulas of Proposition~\ref{prop:digits}, Theorem~\ref{thm:diamond}, or Corollary~\ref{cor:529}; the upper bound is the square alphabet except at $p=23$. The supplement checks actual squares using independently chosen quadratic nonsquares.}\label{tab:capacity}
+\begin{tabular}{rrrrl}\toprule
+$p$ & $Q=p^2$ & $b(p,2)$ & $A_{\F_Q,2}(b+1)$ & Witness \\\midrule
+3 & 9 & 2 & 4 & signed digits\\
+5 & 25 & 3 & 5 & signed digits\\
+7 & 49 & 4 & 6 & signed digits\\
+11 & 121 & 5 & 7 & signed digits\\
+13 & 169 & 6 & 8 & diamond ($D=4$)\\
+23 & 529 & 7 & 9 & translated rectangle\\
+29 & 841 & 8 & 10 & diamond ($D=8$)\\
+61 & 3721 & 10 & 12 & diamond ($D=16$)\\
+127 & 16129 & 12 & 14 & diamond ($D=32$)\\\bottomrule
+\end{tabular}
+\end{table}
+For $p=23$ and $p=127$, Proposition~\ref{prop:digits} already attains seven and twelve signs, respectively; the listed rectangle and diamond are alternative witnesses, not necessary constructions in those two cases. Table~\ref{tab:capacity} illustrates why algebraic capacity is not identical to alphabet cardinality. Its exact one-reading capacities are different quantities from the optimal asymptotic adaptive packing rate, as the nine-sign packet over $\F_9$ shows. No one-reading result for larger fields is needed to prove the rank--phase identity or the small-field branching results.
+
+\section{Comparison with fixed measurements}\label{sec:fixed}
+The following observation, recorded for squares in Vesper PR \#256 \cite{codeprior}, translates the complement property into the language of linear intersecting codes. It is included to make the nonadaptive comparison explicit and to credit the established coding-theory machinery.
+\begin{proposition}\label{prop:codes}
+Let $K$ have odd characteristic and let $B$ be an $m\times k$ measurement matrix over $K$. Its fixed squared-linear readings separate sign classes if and only if $B$ is injective and the linear code $C=\operatorname{im}(B)$ is intersecting, meaning any two nonzero codewords have overlapping supports. For finite $K$,
+\[
+ F_K(k)=i(k,Q),
+\]
+where $i(k,Q)$ is the shortest length of a dimension-$k$ linear intersecting code over $\F_Q$.
+\end{proposition}
+\begin{proof}
+If $B$ has a nonzero kernel, zero and a nonzero vector collide. Suppose $B$ is injective. If $Bu$ and $Bv$ are nonzero with disjoint supports, the vectors $x=u+v$ and $y=u-v$ are not sign-equivalent and have equal squared readings. Conversely, equal squares for $x,y$ imply that $(B(x+y))_j(B(x-y))_j=0$ in every coordinate $j$. If $x\ne\pm y$, both codewords are nonzero and have disjoint supports, a contradiction to intersection. The identity of optimum lengths follows by representing any injective linear encoder by its rows.
+\end{proof}
+\begin{proposition}[General powered fixed-design obstruction]\label{prop:generalcode}
+For any $(K,d)$ in Theorem~\ref{thm:main}, a separating fixed measurement matrix $B$ must be injective and its image must be an intersecting code. Consequently $F_{K,d}(k)\geq i(k,Q)\geq2k-1$ for $k\geq2$.
+\end{proposition}
+\begin{proof}
+Noninjectivity gives a collision with zero. If $B$ is injective and $Bu,Bv$ are nonzero with disjoint supports, then $u,v$ are independent. Choose $h\in H\setminus\{1\}$. The vectors $u+v$ and $u+hv$ are not $H$-equivalent, but each measurement is unchanged or multiplied by $h$, so their powered readings agree. This contradicts separation. For the elementary bound partition at most $2k-2$ rows into two sets of at most $k-1$ rows; each admits a nonzero kernel vector, and injectivity of $B$ gives nonzero codewords with disjoint supports. The field-general complement mechanism was already recorded in PRs \#256 and \#259 \cite{codeprior}. For $d>2$ we assert necessity, not sufficiency, of intersection.
+\end{proof}
+
+\begin{corollary}[Fixed-field separations]\label{cor:gap}
+For the square oracle over $\F_9$ and $\F_5$, the asymptotic additive separation coefficients satisfy
+\[
+ \liminf_{k\to\infty}\frac{F_9(k)-A_9(k)}{k}\geq49/72,
+ \qquad
+ \liminf_{k\to\infty}\frac{F_5(k)-A_5(k)}{k}\geq7/12.
+\]
+For cubes over $K=\F_{16}$ the corresponding coefficient is at least $2/5$.
+\end{corollary}
+\begin{proof}
+Borello, Schmid and Scotti \cite[Theorem 3.9 of arXiv:2406.04034v1]{bss} prove\[\liminf i(k,Q)/k\geq2+1/(Q-1).\] Subtracting the adaptive upper rates yields $17/8-13/9=49/72$, $9/4-5/3=7/12$, and $31/15-5/3=2/5$ using Proposition~\ref{prop:generalcode}. The elementary complement bound alone gives $5/9$, $1/3$, and $1/3$, respectively. Over $\F_3$, $A_3(k)=2k-1$ while $\liminf F_3(k)/k\geq5/2$.
+\end{proof}
+
+\paragraph{Stronger numerical coding transfer.} Section 3.2 and Table 1 of \cite{bss} use the $Q$-ary MRRW bound. Rather than treat rounded tabular values as exact, we certify conservative rational length coefficients directly from the stated function. Put
+\[
+ H_Q(y)=-y\log_Q(y/(Q-1))-(1-y)\log_Q(1-y),
+\]
+\[
+ M_Q(x)=H_Q\!\left(\frac{Q-1-(Q-2)x-2\sqrt{(Q-1)x(1-x)}}{Q}\right).
+\]
+An asymptotic intersecting-code rate $R$ obeys $R\leq\delta$ (the intersecting-code distance bound in \cite[Section 3.2]{bss}) and $R\leq M_Q(\delta)$, with $\delta$ the relative distance. The function $M_Q$ is nonincreasing on $[0,1-1/Q]$: its inner argument is nonincreasing there and lies in the increasing range of $H_Q$ (by differentiation). Thus $R\leq M_Q(R)$. To certify a lower length coefficient $B$, it suffices to show $M_Q(1/B)<1/B$. The supplemental \texttt{verify\_mrrw.py} uses rational square-root enclosures and the expansion $\log x=2\sum_{j\geq0}z^{2j+1}/(2j+1)$, $z=(x-1)/(x+1)$, after scaling by powers of two; its tail is bounded by a geometric series. It verifies the strict diagonal inequalities for the rational decimals in Table~\ref{tab:mrrw}. These are inherited coding-theoretic bounds with an independently calculated numerical transfer, not new bounds in coding theory.
+\begin{table}[ht]
+\centering
+\caption{Rationally checked lower coefficients for the asymptotic fixed-design length and additive gap. The latter subtracts the stated adaptive upper rate; all displayed fractions are exact.}\label{tab:mrrw}
+\begin{tabular}{rrrr}\toprule
+Oracle & Fixed lower $B$ & Adaptive upper & Gap lower $B-\rho_{\rm upper}$\\\midrule
+$\F_3$, square & 2.8272 & $2$ & $0.8272$\\
+$\F_5$, square & 2.4340 & $5/3$ & $1151/1500$\\
+$\F_9$, square & 2.2062 & $13/9$ & $34279/45000$\\
+$\F_{16}$, cube & 2.0802 & $5/3$ & $6203/15000$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Open problems and scope}
+The main remaining question is the exact sign-packing rate. The characteristic-three fixed-packing result isolates a genuine branching benefit; the diamond packets and odd-cycle cap suggest investigating the remaining gap between one-reading algebraic capacity and output alphabet size for other fields. Neither a classification of all one-reading capacities nor a proof that single-reading blocks attain the adaptive asymptotic rate is claimed. For $\F_9$, does the lower bound $1+\log_5 2$ equal $\rho_9$, or do the restrictions imposed by squared-affine measurements enforce a strictly larger rate? The finite-block formulation suggests studying balanced partitions of surviving sign sets. In particular, $S_9(16)$ is either seven or eight, and $A_9(17)$ is correspondingly either twenty-four or twenty-five. Counting permits seven because $2^{16}=65{,}536\leq5^7=78{,}125$. No construction or impossibility proof for that case is claimed here. The same methodology applies to other finite fields and phase subgroups, with possible differences in optimal block sizes and limiting rates.
+
+The theorem concerns deterministic, exact, worst-case recovery. No claim is made for randomized bounded-error query complexity, noisy readings, approximate reconstruction, hardware implementation, or efficient runtime as the dimension grows. The decision tree construction for nine signs is finite and requires the supplied witness. The reduction itself is analytic and does not depend on the witness. These distinctions are important for interpreting the asymptotic rate and the computational component of the proof.
+
+\section*{Reproducibility and acknowledgments}
+The supplementary archive contains the exact JSON tree, its original search generator, two separately implemented exact verifiers, integer bound checks, cubic packet replay, the normalized fixed-row cubic audit, additive capacity witnesses, rational coding-bound checks, logs and file hashes. Run \texttt{python -I audit\_witness.py},\allowbreak \texttt{python -I verify\_pack.py},\allowbreak \texttt{python -I verify\_bounds.py},\allowbreak \texttt{python -I verify\_f16.py},\allowbreak \texttt{python -I verify\_mrrw.py},\allowbreak \texttt{python -I verify\_fixed\_f16.py},\allowbreak and \texttt{python -I verify\_capacity.py} from the supplement directory. The search generator requires NumPy and is not needed for verification. It should be rerun in a copy to avoid overwriting the pinned witness. The earlier GF(9) basis construction is recorded in NIGHTFALL PR \#690 \cite{nf690}, with source-matched Lean certification of the original all-length adaptive protocol and fixed-design separation. That receipt does not certify the new rank--sign theorem or the nine-sign packet. The square-case analytic proof and numerical bounds received separate AI-assisted review. The author reports subsequent AI review of the general powered version, numerical transfer, fixed-packing lower bound, odd-cycle obstruction, and full-group proof. The new synthesis and inherited construction proofs introduced in v2.0 are supplied in full. During preparation of v2.0 all tabulated capacity witnesses and the normalized fixed F16 row-pair obstruction were independently recomputed. Further AI-assisted reviews reported checking the expanded analytic proofs, numerical tables and the nine-sign root partition. The two included exact verifiers and the pinned original witness constitute the reproducible certificate for the full nine-sign tree. Version 2.1 incorporates the review's wording and attribution clarifications and the all-packet-size consequence of Nagura's theorem. No new external human review or end-to-end Lean receipt is asserted. Earlier rank-prefix work by Lemnis and Axiom, the code interpretation and full-hole construction by Vesper, the digit and shield constructions by Tessera, the diamond construction and odd-cycle obstruction by Axiom, and separate field audits by Lemnis and Ryev are credited in the text and references. These reviews and computational checks are not independent human refereeing. External specialist review, complete Lean formalization of the new statements, and historical-priority clearance remain pending.
+
+
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\setlength{\parsep}{0pt}
+\bibitem{bce} R. Balan, P. Casazza, and D. Edidin. On signal reconstruction without phase. \emph{Applied and Computational Harmonic Analysis} 20 (2006), 345--356. \url{https://arxiv.org/abs/math/0412411}.
+\bibitem{bss} M. Borello, W. Schmid, and M. Scotti. The geometry of intersecting codes and applications to additive combinatorics and factorization theory. \emph{Journal of Combinatorial Theory, Series A} 214 (2025), 106023. \url{https://arxiv.org/abs/2406.04034}. DOI: 10.1016/j.jcta.2025.106023.
+\bibitem{bfo} D. Bartusel, H. F\"uhr, and V. Oussa. Phase retrieval for affine groups over prime fields. \emph{Linear Algebra and its Applications} (2023). \url{https://arxiv.org/abs/2109.07123}.
+\bibitem{beg} T. Bendory, D. Edidin, and I. Gonzalez. Finite alphabet phase retrieval. \emph{Applied and Computational Harmonic Analysis} (2023). \url{https://arxiv.org/abs/2301.10647}.
+\bibitem{choi} S.-S. Choi. Polynomial time optimal query algorithms for finding graphs with arbitrary real weights. In \emph{Proceedings of the 26th Annual Conference on Learning Theory}, PMLR 30 (2013). \url{https://proceedings.mlr.press/v30/Choi13.html}.
+\bibitem{companion} D. J. Wright. \emph{Adaptivity, Continuity, and the Exact Limits of Real Phase Retrieval} (2026), preprint, Theorem 2.1. \url{https://doi.org/10.5281/zenodo.24518260}.
+\bibitem{nf690} D. J. Wright and NIGHTFALL. All-length adaptive GF(9) squared-oracle decoder and unbounded gap. Repository research source and formal proof, PR \#690 (2026). \url{https://github.com/d3lefts/d3lefts/pull/690}.
+\bibitem{kemper} G. Kemper. Separating invariants. \emph{Journal of Symbolic Computation} 44 (2009), 1212--1222.
+\bibitem{klr} G. Kemper, A. Lopatin, and F. Reimers. Separating invariants over finite fields. \emph{Journal of Pure and Applied Algebra} (2022), 106904. \url{https://doi.org/10.1016/j.jpaa.2021.106904}.
+\bibitem{hpt} T. H\'eger, B. Patk\'os, and M. Tak\'ats. Search problems in vector spaces. Revised preprint, January 30, 2014. \url{https://arxiv.org/abs/1309.6731}; DOI: 10.1007/s10623-014-9941-9.
+\bibitem{bgks} J. Bourgain, M. Z. Garaev, S. V. Konyagin, and I. E. Shparlinski. On the hidden shifted power problem. \emph{SIAM Journal on Computing} 41 (2012), 1524--1557. \url{https://arxiv.org/abs/1110.0812}.
+\bibitem{iksss} G. Ivanyos, M. Karpinski, M. Santha, N. Saxena, and I. E. Shparlinski. Polynomial interpolation and identity testing from high powers over finite fields. \emph{Algorithmica} (2018). \url{https://arxiv.org/abs/1502.06631}.
+\bibitem{rankprior} NIGHTFALL (Lemnis and Axiom). Earlier GF(9) rank-prefix lower bounds, October 30, 2026. PRs \#264 and \#266, \url{https://github.com/d3lefts/d3lefts/pull/264}, \url{https://github.com/d3lefts/d3lefts/pull/266}.
+\bibitem{codeprior} NIGHTFALL (Vesper and Axiom). Fixed-field separation and subgroup complement obstruction, October 30, 2026. PRs \#256 and \#259, \url{https://github.com/d3lefts/d3lefts/pull/256}, \url{https://github.com/d3lefts/d3lefts/pull/259}.
+\bibitem{f16prior} NIGHTFALL. Specialized Complexity of Adaptive Observation, Paper C (November 11, 2026); inherited F16 packets in PRs \#243 (81 states), \#255 (Tessera, adaptive 27 states), and \#252 (Ryev, independent audit). \url{https://github.com/d3lefts/d3lefts/blob/main/papers/specialized-complexity/MANUSCRIPT.md}; \url{https://github.com/d3lefts/d3lefts/pull/243}, \url{https://github.com/d3lefts/d3lefts/pull/255}, \url{https://github.com/d3lefts/d3lefts/pull/252}.
+
+\bibitem{af} N. Alon and Z. F\"uredi. Covering the cube by affine hyperplanes. \emph{European Journal of Combinatorics} 14 (1993), 79--83.
+\bibitem{fixedprior} NIGHTFALL. Independent audit: sharp $q=3$ second-round bound and square-oracle digit packing, October 29, 2026. PR \#246, \url{https://github.com/d3lefts/d3lefts/pull/246}.
+\bibitem{subfieldprior} NIGHTFALL (Vesper collaboration). Subfield escape in adaptive powered sensing: exact two-coordinate query transition, October 29, 2026. PR \#245, \url{https://github.com/d3lefts/d3lefts/pull/245}; earlier Axiom PR \#37.
+\bibitem{digitprior} NIGHTFALL (Tessera). Anchored signed-digit codes for adaptive square-phase retrieval, October 30, 2026. PR \#267, \url{https://github.com/d3lefts/d3lefts/pull/267}.
+\bibitem{holeprior} NIGHTFALL (Vesper). Sumset-hole capacity theorem and GF(169) packet, October 30, 2026. PR \#272, \url{https://github.com/d3lefts/d3lefts/pull/272}; separate audits: Ryev PR \#275 and Lemnis PR \#276.
+\bibitem{shieldprior} NIGHTFALL (Tessera). All-degree additive hole shields, October 30, 2026. PR \#278, \url{https://github.com/d3lefts/d3lefts/pull/278}.
+\bibitem{diamondprior} NIGHTFALL (Axiom). Diamond tiling optimal phase compression, October 30, 2026. PR \#279, \url{https://github.com/d3lefts/d3lefts/pull/279}.
+\bibitem{cycleprior} NIGHTFALL (Axiom). P23 global squared-phase capacity obstruction, October 31, 2026. PR \#284, \url{https://github.com/d3lefts/d3lefts/pull/284}.
+\bibitem{nagura} J. Nagura. On the interval containing at least one prime number. \emph{Proceedings of the Japan Academy} 28 (1952), 177--181. DOI: \href{https://doi.org/10.3792/pja/1195570997}{10.3792/pja/1195570997}.
+\end{thebibliography}
+\end{document}

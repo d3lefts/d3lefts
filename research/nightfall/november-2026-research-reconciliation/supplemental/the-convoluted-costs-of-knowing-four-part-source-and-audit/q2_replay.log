@@ -1,0 +1,20 @@
+{
+  "seed": 20261113,
+  "models": 36,
+  "counts": {
+    "anovas": 950,
+    "source_sections": 9772,
+    "influences": 116,
+    "pointwise_section_budget": 950,
+    "matching_amplitudes": 36,
+    "owned_energy": 116,
+    "conditional_projection": 9772,
+    "fourth_moments": 116,
+    "jensen": 116,
+    "sharper_constant": 36,
+    "exponent_sharp_family": 20
+  },
+  "constant_Q2": "1228.356323837226951065981331615291435188069233335887517642938471020211",
+  "A_additive": "4.828427124746190097603377448419396157139343750753896146353359475981464",
+  "status": "EXACT_IDENTITIES_AND_70_DIGIT_NUMERIC_INEQUALITIES_NOT_THEOREM"
+}

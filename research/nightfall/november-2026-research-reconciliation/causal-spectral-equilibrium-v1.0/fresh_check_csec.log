@@ -1,0 +1,4 @@
+PASS: positive area toy, mean versus sharp area, and two-sided energy-preserving tangent
+PASS: 31 exact correlated diagonal controls of marginal/energy log coefficients
+PASS: 93 cutoff/energy controls of occupation law and dipole-free ratios
+PASS: fixed-volume first-law coefficient ratio 8 (with pi G restored: 8 pi G)

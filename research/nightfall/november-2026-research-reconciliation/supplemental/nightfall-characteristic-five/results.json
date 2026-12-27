@@ -1,0 +1,13 @@
+{
+  "normalized_proper_cubes_r2": 88,
+  "ruled_out_translations_r2": 2200,
+  "witness_sizes_r1_through_r7": [
+    2,
+    8,
+    32,
+    128,
+    512,
+    2048,
+    8192
+  ]
+}

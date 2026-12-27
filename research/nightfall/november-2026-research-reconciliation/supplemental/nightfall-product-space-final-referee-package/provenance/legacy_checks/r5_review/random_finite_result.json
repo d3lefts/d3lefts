@@ -1,0 +1,17 @@
+{
+  "alphabet": [
+    2,
+    3,
+    2
+  ],
+  "certificate_ceiling": 19.739208802178716,
+  "degree_bound": 2,
+  "instances": 300,
+  "lemma_A_cases": 300,
+  "max_certificate_cost": 4.889190354511069,
+  "minimum_lemma_A_slack": -1.1102230246251565e-16,
+  "minimum_main_theorem_lhs_rhs_ratio": 147729.29777539053,
+  "scope_warning": "Small finite random cases and numerical feasibility only; not a proof.",
+  "seed": 20261110,
+  "two_valued_candidate": "max influence >= variance / degree^3"
+}

@@ -1,0 +1,3 @@
+families 41
+{'primitive_reductions': 5776, 'mobius_reconstruction': 5776, 'connected_log_reconstructions': 5776, 'symbol_code_and_support': 5776, 'direct_sum_factorizations': 5064, 'connected_localizations': 428}
+PASS

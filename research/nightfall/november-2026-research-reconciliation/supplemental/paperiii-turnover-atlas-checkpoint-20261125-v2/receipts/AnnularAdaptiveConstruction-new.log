@@ -1,0 +1,17 @@
+src/AnnularAdaptiveConstruction.lean:46:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+src/AnnularAdaptiveConstruction.lean:30:29: warning: Variable name `hR` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hR
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Nightfall.AnnularAdaptiveConstruction.response_eq_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.AnnularAdaptiveConstruction.positive_anchored_response' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nightfall.AnnularAdaptiveConstruction.squared_response_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

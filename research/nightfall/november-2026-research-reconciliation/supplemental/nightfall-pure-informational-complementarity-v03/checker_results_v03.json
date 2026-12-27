@@ -1,0 +1,281 @@
+{
+  "status": "PASS",
+  "tests": [
+    {
+      "r": 2,
+      "noise": "iid_p=0",
+      "net_noise": [
+        "1",
+        "0"
+      ],
+      "zero_error_reads": 1,
+      "reads_delta_1_20": [
+        1
+      ],
+      "contexts_checked": 4,
+      "posterior_exactly_reproduced": true
+    },
+    {
+      "r": 2,
+      "noise": "cancel_p=0",
+      "net_noise": [
+        "1",
+        "0"
+      ],
+      "zero_error_reads": 1,
+      "reads_delta_1_20": [
+        1
+      ],
+      "contexts_checked": 4,
+      "posterior_exactly_reproduced": true
+    },
+    {
+      "r": 2,
+      "noise": "iid_p=1/20",
+      "net_noise": [
+        "181/200",
+        "19/200"
+      ],
+      "zero_error_reads": 2,
+      "reads_delta_1_20": [
+        2
+      ],
+      "contexts_checked": 4,
+      "posterior_exactly_reproduced": true
+    },
+    {
+      "r": 2,
+      "noise": "cancel_p=1/20",
+      "net_noise": [
+        "1",
+        "0"
+      ],
+      "zero_error_reads": 1,
+      "reads_delta_1_20": [
+        1
+      ],
+      "contexts_checked": 4,
+      "posterior_exactly_reproduced": true
+    },
+    {
+      "r": 2,
+      "noise": "iid_p=1/5",
+      "net_noise": [
+        "17/25",
+        "8/25"
+      ],
+      "zero_error_reads": 2,
+      "reads_delta_1_20": [
+        2
+      ],
+      "contexts_checked": 4,
+      "posterior_exactly_reproduced": true
+    },
+    {
+      "r": 2,
+      "noise": "cancel_p=1/5",
+      "net_noise": [
+        "1",
+        "0"
+      ],
+      "zero_error_reads": 1,
+      "reads_delta_1_20": [
+        1
+      ],
+      "contexts_checked": 4,
+      "posterior_exactly_reproduced": true
+    },
+    {
+      "r": 3,
+      "noise": "iid_p=0",
+      "net_noise": [
+        "1",
+        "0",
+        "0"
+      ],
+      "zero_error_reads": 1,
+      "reads_delta_1_20": [
+        1
+      ],
+      "contexts_checked": 9,
+      "posterior_exactly_reproduced": true
+    },
+    {
+      "r": 3,
+      "noise": "cancel_p=0",
+      "net_noise": [
+        "1",
+        "0",
+        "0"
+      ],
+      "zero_error_reads": 1,
+      "reads_delta_1_20": [
+        1
+      ],
+      "contexts_checked": 9,
+      "posterior_exactly_reproduced": true
+    },
+    {
+      "r": 3,
+      "noise": "iid_p=1/20",
+      "net_noise": [
+        "723/800",
+        "77/1600",
+        "77/1600"
+      ],
+      "zero_error_reads": 3,
+      "reads_delta_1_20": [
+        2
+      ],
+      "contexts_checked": 9,
+      "posterior_exactly_reproduced": true
+    },
+    {
+      "r": 3,
+      "noise": "cancel_p=1/20",
+      "net_noise": [
+        "1",
+        "0",
+        "0"
+      ],
+      "zero_error_reads": 1,
+      "reads_delta_1_20": [
+        1
+      ],
+      "contexts_checked": 9,
+      "posterior_exactly_reproduced": true
+    },
+    {
+      "r": 3,
+      "noise": "iid_p=1/5",
+      "net_noise": [
+        "33/50",
+        "17/100",
+        "17/100"
+      ],
+      "zero_error_reads": 3,
+      "reads_delta_1_20": [
+        3
+      ],
+      "contexts_checked": 9,
+      "posterior_exactly_reproduced": true
+    },
+    {
+      "r": 3,
+      "noise": "cancel_p=1/5",
+      "net_noise": [
+        "1",
+        "0",
+        "0"
+      ],
+      "zero_error_reads": 1,
+      "reads_delta_1_20": [
+        1
+      ],
+      "contexts_checked": 9,
+      "posterior_exactly_reproduced": true
+    },
+    {
+      "r": 4,
+      "noise": "iid_p=0",
+      "net_noise": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "zero_error_reads": 1,
+      "reads_delta_1_20": [
+        1
+      ],
+      "contexts_checked": 16,
+      "posterior_exactly_reproduced": true
+    },
+    {
+      "r": 4,
+      "noise": "cancel_p=0",
+      "net_noise": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "zero_error_reads": 1,
+      "reads_delta_1_20": [
+        1
+      ],
+      "contexts_checked": 16,
+      "posterior_exactly_reproduced": true
+    },
+    {
+      "r": 4,
+      "noise": "iid_p=1/20",
+      "net_noise": [
+        "271/300",
+        "29/900",
+        "29/900",
+        "29/900"
+      ],
+      "zero_error_reads": 4,
+      "reads_delta_1_20": [
+        3
+      ],
+      "contexts_checked": 16,
+      "posterior_exactly_reproduced": true
+    },
+    {
+      "r": 4,
+      "noise": "cancel_p=1/20",
+      "net_noise": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "zero_error_reads": 1,
+      "reads_delta_1_20": [
+        1
+      ],
+      "contexts_checked": 16,
+      "posterior_exactly_reproduced": true
+    },
+    {
+      "r": 4,
+      "noise": "iid_p=1/5",
+      "net_noise": [
+        "49/75",
+        "26/225",
+        "26/225",
+        "26/225"
+      ],
+      "zero_error_reads": 4,
+      "reads_delta_1_20": [
+        4
+      ],
+      "contexts_checked": 16,
+      "posterior_exactly_reproduced": true
+    },
+    {
+      "r": 4,
+      "noise": "cancel_p=1/5",
+      "net_noise": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "zero_error_reads": 1,
+      "reads_delta_1_20": [
+        1
+      ],
+      "contexts_checked": 16,
+      "posterior_exactly_reproduced": true
+    }
+  ],
+  "dynamic": {
+    "graph_cases_checked": 4096,
+    "sensor_panels_evaluated": 65536,
+    "property": "exact safe-path read optimum = mission \u2229 forward change closure"
+  },
+  "scope": "Finite exact-rational audit; not independent peer review or Lean certification."
+}

@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "exact_checks": 144,
+  "laws": 3,
+  "functions_per_law": 16,
+  "weight_sets": 3,
+  "maximum_rhs_minus_lhs": "37/56"
+}

@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "checks": 13170,
+  "policies": 48,
+  "examples": [
+    {
+      "m": 1,
+      "t": "1/4",
+      "z": -1,
+      "lambda": "255/2048",
+      "expected_reads": "2",
+      "risk": "0"
+    },
+    {
+      "m": 1,
+      "t": "1/4",
+      "z": -1,
+      "lambda": "255/512",
+      "expected_reads": "0",
+      "risk": "273787583745/275145358849"
+    },
+    {
+      "m": 1,
+      "t": "1/4",
+      "z": -1,
+      "lambda": "255/256",
+      "expected_reads": "0",
+      "risk": "273787583745/275145358849"
+    }
+  ],
+  "scope": "exact optimal Bellman over stop/read action space under connected weak-star Ising model"
+}

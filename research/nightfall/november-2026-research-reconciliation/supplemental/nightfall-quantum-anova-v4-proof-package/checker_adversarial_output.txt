@@ -1,0 +1,5 @@
+BORN-RULE / ADVERSARIAL SEPARABLE-POVM AUDIT
+n=2  joint=0.091428571429  SEP-opt=0.062500000000  random-SEP-max=0.052364593365 ratio=1.46285714
+n=3  joint=0.028239202658  SEP-opt=0.015625000000  random-SEP-max=0.009806138313 ratio=1.80730897
+n=4  joint=0.010614284015  SEP-opt=0.003906250000  random-SEP-max=0.001829013585 ratio=2.71725671
+PASS: 900 randomized separable POVMs, direct quantum source states, independent Lyapunov estimator

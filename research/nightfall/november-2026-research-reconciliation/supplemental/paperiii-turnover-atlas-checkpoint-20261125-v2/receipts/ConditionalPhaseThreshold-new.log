@@ -1,0 +1,27 @@
+theorem Nightfall.ProductSphereCausal.no_continuous_causal_exact_recovery_below : ∀ (n m : ℕ),
+  2 ≤ n →
+    m ≤ 2 * n - 2 →
+      (∀ (r s : ℕ), r < n → s < n → ProductSphereZero n r s) →
+        ∀ (a : CausalRows n), ReachableContinuous a → ¬ExactRecovery a m :=
+fun n m hn hm hBU a ha hrecover =>
+  let r := min m (n - 1);
+  let s := m - r;
+  have hr := id (Decidable.byContradiction fun a => no_continuous_causal_exact_recovery_below._proof_1_1 n m hn a);
+  have hs :=
+    id (Decidable.byContradiction fun a => no_continuous_causal_exact_recovery_below._proof_1_2 n m hn hm hr a);
+  have hsum := id (Decidable.byContradiction fun a => no_continuous_causal_exact_recovery_below._proof_1_3 n m a);
+  Exists.casesOn (collision_of_product_sphere_zero_reachable n r s (hBU r s hr hs) a ha) fun u h =>
+    Exists.casesOn h fun v h =>
+      And.casesOn h fun hu right =>
+        And.casesOn right fun hv right =>
+          And.casesOn right fun htrans right =>
+            And.casesOn right fun hneq hneq' =>
+              have heq :=
+                Eq.mp
+                  (congr (congrArg Eq (congrFun' (congrArg (transcript (amp a)) hsum) (u + v)))
+                    (congrFun' (congrArg (transcript (amp a)) hsum) (u - v)))
+                  htrans;
+              Or.casesOn (hrecover (u + v) (u - v) heq) (fun he => hneq he) fun he => hneq' he
+'Nightfall.ProductSphereCausal.no_continuous_causal_exact_recovery_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

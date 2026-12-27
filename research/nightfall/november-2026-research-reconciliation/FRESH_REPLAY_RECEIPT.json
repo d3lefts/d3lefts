@@ -1,0 +1,82 @@
+[
+  {
+    "package": "finite-support-complex-sequential-growth-v1.1",
+    "script": "check.py",
+    "exit_code": 0,
+    "output_sha256": "373f7056f03f4965aedefa1bb09a17049587ad0389b3e5c06de9eb6c9fc00859",
+    "bytes": 724,
+    "log": "finite-support-complex-sequential-growth-v1.1/fresh_check.log"
+  },
+  {
+    "package": "finite-support-complex-sequential-growth-v1.1",
+    "script": "check_limit.py",
+    "exit_code": 0,
+    "output_sha256": "7dbfd69af9e4a713c8d810aeb7d1be33e7f2a5949eca05b06d9c920e144464cd",
+    "bytes": 146,
+    "log": "finite-support-complex-sequential-growth-v1.1/fresh_check_limit.log"
+  },
+  {
+    "package": "causal-spectral-equilibrium-v1.0",
+    "script": "check_csec.py",
+    "exit_code": 0,
+    "output_sha256": "0fcf26562123d017d17f141307558205b095b1e397e96dbd58bd925adde8c142",
+    "bytes": 320,
+    "log": "causal-spectral-equilibrium-v1.0/fresh_check_csec.log"
+  },
+  {
+    "package": "task-equivalence-converse-obstruction-v0.1",
+    "script": "check.py",
+    "exit_code": 0,
+    "output_sha256": "60edb84f5d2a2c1191cc52ffcf2badc96703fc77127721dba71c7121c07c6dc7",
+    "bytes": 354,
+    "log": "task-equivalence-converse-obstruction-v0.1/fresh_check.log"
+  },
+  {
+    "package": "observational-equivalence-v0.1",
+    "script": "check.py",
+    "exit_code": 0,
+    "output_sha256": "c85926c764df370dcba0fce1338328dc5d11e5bdb78d5df5e264c5188ccfef87",
+    "bytes": 272,
+    "log": "observational-equivalence-v0.1/fresh_check.log"
+  },
+  {
+    "package": "macroscopic-interference-v0.1",
+    "script": "check.py",
+    "exit_code": 0,
+    "output_sha256": "d21b6cb13ccadd2a1ccda87564b40466c39ddf89f16549cdc6b820a4c47140e4",
+    "bytes": 510,
+    "log": "macroscopic-interference-v0.1/fresh_check.log"
+  },
+  {
+    "package": "rank-orbit-20261109-R2",
+    "script": "cycle_002_ceiling_checker.py",
+    "exit_code": 0,
+    "output_sha256": "4041f26a9a240681c68e64826e797d81225fa380573df9524d05ac5aa48d140d",
+    "bytes": 148,
+    "log": "rank-orbit-20261109-R2/fresh_cycle_002_ceiling_checker.log"
+  },
+  {
+    "package": "rank-orbit-20261109-R2",
+    "script": "gf9_upper_decoder.py",
+    "exit_code": 0,
+    "output_sha256": "bd7943ae03a2c0f33b173f3ad15befac83f88a8cd23fdf8deb46d92178d76aa9",
+    "bytes": 119,
+    "log": "rank-orbit-20261109-R2/fresh_gf9_upper_decoder.log"
+  },
+  {
+    "package": "rank-orbit-20261109-R2",
+    "script": "independent_schedule_enumerator.py",
+    "exit_code": 0,
+    "output_sha256": "e2286c62653f06fe108ca5af672cbf60f31c12e3a4fa62059b45c63f65056a9d",
+    "bytes": 580,
+    "log": "rank-orbit-20261109-R2/fresh_independent_schedule_enumerator.log"
+  },
+  {
+    "package": "rank-orbit-20261109-R2",
+    "script": "rank_orbit_formula.py",
+    "exit_code": 0,
+    "output_sha256": "e5c136840ab80aebfa10c067940caf5cfa2d665e4d4e37f0c8b77d43c9e846c5",
+    "bytes": 404,
+    "log": "rank-orbit-20261109-R2/fresh_rank_orbit_formula.log"
+  }
+]

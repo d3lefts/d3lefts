@@ -1,0 +1,57 @@
+[
+  {
+    "filename": "Dependent_Observability_Separator_Theorem.pdf",
+    "sha256": "2f65c14cd8acc5f5d10e24a19276158132801a0a60434e9c41b335ebb5e6b1e6",
+    "bytes": 288132
+  },
+  {
+    "filename": "Dependent_Observability_Separator_Theorem.tex",
+    "sha256": "9dca7fcd6363a2b7bc0f0442efee0e51ecf6cf5943e117be2f6072c30846f6da",
+    "bytes": 19432
+  },
+  {
+    "filename": "check_dependent_observability_exact.py",
+    "sha256": "9f915a2c447bd4047b803bc6f3a22abc046c36f5df67df9c1a68d877948b48f5",
+    "bytes": 6174
+  },
+  {
+    "filename": "check_separator_star_exact.py",
+    "sha256": "2eefae62dc10126fe29cad6989bf8768ea483d43b26fd91bdb5d8f5991e43a8e",
+    "bytes": 2966
+  },
+  {
+    "filename": "check_weak_gibbs_exact.py",
+    "sha256": "3857f860ee42059cd8c88ba051d0e8ce59874001614e06b765d2d9a5b5de3cf6",
+    "bytes": 3551
+  },
+  {
+    "filename": "exact_audit.json",
+    "sha256": "83974a8045fb451b804b79a0073691b06135dc28a53bd8933636e3e5edd0bf5d",
+    "bytes": 1537
+  },
+  {
+    "filename": "star_audit.json",
+    "sha256": "293127d552f194376e3f3704006d791707edf3cf384f1e53ba1027f7b64a2643",
+    "bytes": 565
+  },
+  {
+    "filename": "weak_gibbs_audit.json",
+    "sha256": "6b63d79ab17d3f32b0231d2724534ff2d9e31b4ed58f8390dfadddcf292e13b1",
+    "bytes": 5291
+  },
+  {
+    "filename": "REFEREE_RECONSTRUCTION.md",
+    "sha256": "2f48d681224021a70371bf92eda2eb0eaac6d177bec4fed442e146f89e34e3a4",
+    "bytes": 5416
+  },
+  {
+    "filename": "DISSERTATION_INSERT.md",
+    "sha256": "f8930db360cfa589c7f0844ca8853876dbaca0575f5a293484accc8608c9ba14",
+    "bytes": 2156
+  },
+  {
+    "filename": "README.md",
+    "sha256": "71aaed4c2f76f06ee2b47c57c2445b7e2eb361bf9476d36ccd55f1fa2642d997",
+    "bytes": 1160
+  }
+]

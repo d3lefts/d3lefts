@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "models": 20,
+  "histories": 3636,
+  "exact_checks": 17652,
+  "scope": "All 3^n conditional histories for n=2,4,6 on rational connected Ising-star residuals."
+}

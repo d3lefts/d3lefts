@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "exact finite diagnostics only",
+  "binomial_comparisons": 2542,
+  "dimensions_checked": 8191,
+  "mixed_parity_checks": 360,
+  "quadratic_polarization_checks": 120,
+  "covered_through_32": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    10,
+    17,
+    18
+  ]
+}

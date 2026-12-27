@@ -1,0 +1,663 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr,microtype,booktabs,array}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{183C50}
+\hypersetup{urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdfauthor={Devin J. Wright},
+ pdftitle={Bias-independent influence bounds on product spaces},
+ pdfsubject={Public technical preprint for specialist referee review},
+ pdfkeywords={product spaces, influence, Aaronson-Ambainis, fractional certificates, quantum query complexity}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Wright --- Bias-independent influence on product spaces}
+\rhead{\small\color{ink}Technical preprint -- referee candidate}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{3pt}
+\numberwithin{equation}{section}
+
+% ---------- notation ----------
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Cgen}{c_{\mathrm{prod}}}
+\newcommand{\Cmon}{c_{\mathrm{ord}}}
+\newcommand{\Qd}{\{-1,1\}^{k}}
+\newcommand{\norm}[1]{\lVert #1\rVert_1}
+\newcommand{\Norm}[1]{\lVert #1\rVert}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lem}{Lemma}
+\renewcommand{\thelem}{\Alph{lem}}
+\newtheorem*{imported}{Imported result}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{ink} NIGHTFALL CONSTELLATION \;/\; TECHNICAL PREPRINT / REFEREE CANDIDATE}\\[14pt]
+{\LARGE\bfseries Bias-independent influence bounds on product spaces}\\[7pt]
+{\large Weighted two-draw transfers, competing-symbol certificates, and query consequences}\\[14pt]
+{\normalsize Devin J. Wright}\\[2pt]
+{\small with AI-assisted research through NIGHTFALL Constellation}\\[4pt]
+{\small 10 November 2026 (UTC)}
+\end{center}
+
+\begin{abstract}
+\noindent
+We study coordinate influence for bounded functions of independent inputs that have low interaction (ANOVA) degree, with no lower bound on atom probabilities and no restriction on alphabet sizes. Let $f$ satisfy $|f|\le 1$, have variance $V>0$ and interaction degree at most $d$ on an arbitrary product probability space---heterogeneous, arbitrarily biased, multi-valued, measurable, and possibly indexed by an uncountable set. We prove
+\[
+\max_i I_i(f)\ \ge\ \Cgen\,\frac{V^{5/2}}{d^6},\qquad
+\Cgen=\frac{(8/5)^{3/2}\sqrt{15}}{125\,(4-2\sqrt3)\,\pi^4}\approx 1.2013\times10^{-3},
+\]
+where $I_i$ is the conditional-variance influence; the constant does not depend on the law. For two-valued outputs on the same spaces we record $\max_i I_i(g)\ge V/d^3$, which follows from a disjoint-block sensitivity bound, whole-symbol decision trees built from maximal interaction terms, and the O'Donnell--Saks--Schramm--Servedio inequality. Its ingredients are established, so we treat it as a quantitative corollary, not a new principle. The proofs transfer Turturean's weighted antipodal inequality to product spaces through a two-draw orientation argument, bound fractional certificates with Chebyshev selector polynomials that accommodate competing symbol replacements, and pass from finite to general products by conditional projections and, for two-valued outputs, by range-preserving random sections. Consequences include $d^{-5}$ bounds for monotone functions (with an asymptotically sharper constant from Filmus--Hatami--Keller--Lifshitz) and deterministic whole-symbol classical trees that predict quantum acceptance probabilities on independent finite-symbol inputs with $O(T^6\epsilon^{-3}\delta^{-2})$ and $O(T^7\epsilon^{-3}\delta^{-3/2})$ queries. The Boolean-cube influence theorem, the pointwise sensitivity bounds, and sixth-power Boolean-cube simulations are due to others; we state precisely what is derived here.
+\end{abstract}
+
+\noindent\fcolorbox{ink}{white}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Status.} Complete manuscript proofs are presented. The companion audit dossiers A and B supply separately readable proof reconstructions, exact finite test scripts, and explicit reviewer obligations. No independent human referee or Lean formalization of the product-space arguments has been completed. Finite checks do not certify universal claims; a dated literature search does not establish global priority. AI assistance and dependencies are disclosed in Section~\ref{app:verification}.}}
+
+\medskip
+\noindent\textbf{Keywords:} product probability spaces; influence; interaction degree; fractional certificates; Aaronson--Ambainis conjecture; quantum query complexity; random sections.
+
+{\small\setcounter{tocdepth}{1}\setlength{\parskip}{0pt}\makeatletter\renewcommand{\l@section}{\@dottedtocline{1}{0em}{1.8em}}\makeatother\tableofcontents}
+\bigskip
+
+%=====================================================================
+\section{Introduction}\label{sec:intro}
+%=====================================================================
+
+The Aaronson--Ambainis conjecture~\cite{AA14} asserts that a bounded low-degree polynomial on the uniform Boolean cube has a coordinate of influence polynomial in its variance and inverse degree. It was proved by Turturean~\cite{Tur26}, with the bound $\max_iI_i(f)\gtrsim V^{5/2}/d^6$, following the fractional-certificate program of Lovett and Zhang~\cite{LZ23}. Girish, Mittal, Nehoran and Raz~\cite{GMNR26} showed that analogues for biased product distributions and slices are \emph{equivalent} to the uniform conjecture; their written transfer for biased laws carries an overhead depending on the minimum bias~\cite[Remark~4.4]{GMNR26} and allows heterogeneous biases that are uniformly separated from $0$ and $1$~\cite[Remark~4.5]{GMNR26}.
+
+This paper derives a bias-independent influence bound on arbitrary product spaces, with no minimum atom mass, restriction on alphabet size, or countability or standard-Borel assumption. This is a transfer result: it imports Turturean's weighted antipodal inequality and weight-removal lemma, and the pointwise sensitivity estimate of Filmus--Hatami--Keller--Lifshitz. Its candidate contributions are the weighted two-draw transfer (Lemma~\ref{lem:A}) and the competing-symbol fractional-certificate construction (Lemma~\ref{lem:B}); both are isolated in companion audit dossiers. The exponents $5/2$ and $6$ are inherited from the Boolean-cube theorem, not claimed to be new.
+
+\subsection{Setting}\label{sec:setting}
+Let $(X_i)_{i\in J}$ be independent random variables with law $\mu=\bigotimes_{i\in J}\mu_i$ on the product $\sigma$-algebra (completion allowed). Write $X^{(i)}$ for $X$ with coordinate $i$ replaced by an independent draw from $\mu_i$. For real $f$ with $|f|\le 1$ almost surely put
+\begin{equation}\label{eq:defs}
+V=\V f(X),\qquad I_i(f)=\E\V(f(X)\mid X_{-i})=\tfrac12\E\bigl[(f(X)-f(X^{(i)}))^2\bigr].
+\end{equation}
+\emph{Interaction degree at most $d$} means membership in the $L^2(\mu)$-closed linear span of functions that depend on at most $d$ coordinates. On finite products this is the usual bound on the order of the orthogonal (ANOVA/Efron--Stein) decomposition; on binary coordinates with full support it coincides with multilinear degree. On the uniform Boolean cube $I_i$ agrees with the squared half-flip normalization of~\cite{Tur26}.
+
+\subsection{Main results}\label{sec:main}
+Put
+\[
+\rho=4-2\sqrt3,\qquad H=(8/5)^{3/2},
+\]
+\[
+\Cgen=\frac{H\sqrt{15}}{125\rho\pi^4}=0.0012012506\ldots,\qquad
+\Cmon=\frac{H\sqrt{15}}{125\pi^4}=0.00064374830\ldots.
+\]
+
+\begin{theorem}[Bias-independent influence on product spaces]\label{thm:main}
+Let $d\ge1$, $V>0$, and let $f$ be as above with interaction degree at most $d$. Then the maximum influence is attained and
+\begin{equation}\label{eq:main}
+\max_{i\in J}I_i(f)\ \ge\ \Cgen\,\frac{V^{5/2}}{d^6}.
+\end{equation}
+For finite totally ordered alphabets or real Borel coordinates, a bounded coordinatewise nondecreasing representative additionally satisfies
+\begin{equation}\label{eq:mono}
+\max_{i\in J}I_i(f)\ \ge\ \Cmon\,\frac{V^{5/2}}{d^5}.
+\end{equation}
+For two-symbol coordinates of arbitrary biases,~\eqref{eq:main} holds with $2\Cmon$ in place of $\Cgen$.
+\end{theorem}
+
+\begin{theorem}[Two-valued outputs]\label{thm:bool}
+Let $g$ take values in $\{0,1\}$ on an arbitrary product probability space, with interaction degree at most $d\ge1$ and $V=\V g>0$. Then the maximum influence is attained and
+\begin{equation}\label{eq:B1}
+\max_{i\in J}I_i(g)\ \ge\ \frac{V}{d^3}.
+\end{equation}
+The same holds, after affine rescaling, for any function taking two distinct real values.
+\end{theorem}
+
+The exponent of $V$ is $5/2$ and that of $d$ is $6$ in Theorem~\ref{thm:main}, as in Turturean's Boolean-cube theorem; the contribution is the passage to arbitrary product laws with a uniform constant. Theorem~\ref{thm:bool} improves both exponents, but only for two output values, and it does not improve Theorem~\ref{thm:main}. It is a corollary of established mechanisms (Remark~\ref{rem:osss}); a dictator gives equality.
+
+The further results are:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Monotone refinement} (Corollary~\ref{cor:mono}): $d^5$ may be replaced by $d^4M_d$, where $M_d$ is the optimal monotone Boolean $L_1$-sensitivity; by~\cite{FHKL16} this gains an asymptotic factor $2\pi$ in the constant.
+\item \textbf{Classical prediction of quantum acceptance probabilities} (Section~\ref{sec:queries}): for $T$ queries to $n$ independent finite symbols with known laws, deterministic whole-symbol decision trees of depth $\min\{n,O(T^7\epsilon^{-3}\delta^{-3/2})\}$ (Proposition~\ref{prop:T7}) and $\min\{n,O(T^6\epsilon^{-3}\delta^{-2})+O(\log(1/\epsilon))\}$ (Theorem~\ref{thm:T6}) predict the acceptance probability to within $\epsilon$ except on mass $\delta$, independently of the answer length and of the biases.
+\item \textbf{Sparse inputs.} For independent graph edges of probability $\lambda/n$, Theorem~\ref{thm:main} gives an edge satisfying~\eqref{eq:main} for every bounded graph statistic of interaction degree $d$ and variance $V>0$, with no additional factor involving $n$ or the edge probability (the statistic's own $V$ and $d$ may vary with $n$).
+\end{itemize}
+
+\subsection{Techniques}
+Three mechanisms carry the proofs.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{Two-draw orientation} (Lemma~\ref{lem:A}). Conditioning two independent samples on their unordered coordinate pairs produces a uniformly oriented antipodal pair in a Boolean subcube, for any product law. Turturean's weighted antipodal inequality~\cite[Theorem~4.3]{Tur26} then applies on every subcube, and averaging gives a weighted inequality on the product space with directed crossing probabilities on the right-hand side.
+\item \emph{Selector certificates} (Lemma~\ref{lem:B}). Fractional certificates for degree-$d$ functions on arbitrary alphabets cost at most $\pi^2d^2/2$. The proof replicates dual packings and encodes \emph{competing} replacement symbols at a coordinate as probability vectors built from Chebyshev polynomials, reducing to the pointwise sensitivity bound of~\cite{FHKL16}.
+\item \emph{Projection and section transfers} (Sections~\ref{sec:measurable} and~\ref{sec:boolean}). Conditional projections onto finite partitions preserve degree and do not increase influence; they extend the finite-alphabet bound to measurable and infinite products. For two-valued outputs, conditional expectations destroy the range, so we use random tail sections and random cell representatives, which preserve both the output set and the degree.
+\end{enumerate}
+Theorem~\ref{thm:bool} uses a separate, shorter route on finite products: a disjoint-block bound $\mathrm{bs}\le d^2$, whole-symbol decision trees of depth at most $d\cdot\mathrm{bs}$ built from maximal interaction terms, and the OSSS inequality.
+A two-sided median estimate (Lemma~\ref{lem:C}) and a sharp one-dimensional resampling inequality (Lemma~\ref{lem:D}) improve constants.
+
+\paragraph{Auditable components.} The separately compiled \emph{Companion A: Weighted two-draw transfer} states the imported antipodal input, a proof reconstruction, normalization checks and counterexample tests. \emph{Companion B: Competing-symbol certificate selectors} states the linear-programming dual, the Chebyshev construction, the degree bound and exact finite tests. The two dossiers can be read and executed independently, though Lemma~\ref{lem:B} imports the separate pointwise sensitivity theorem. Passing their programs does not constitute formal proof verification.
+
+\subsection{Relation to prior work}\label{sec:prior}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Boolean cube.} The weighted antipodal inequality, the deterministic weight-removal lemma, the endpoint sensitivity bound and the overall strategy are Turturean's~\cite{Tur26}; the public Lean development covers the Boolean-cube statements, not the product-space arguments here. Expositions and commentary appeared in~\cite{BDST26,Aar26}.
+\item \textbf{Biased laws.} Girish--Mittal--Nehoran--Raz~\cite{GMNR26} prove equivalence of biased-product and slice variants with the uniform conjecture; combined with~\cite{Tur26} this already yields polynomial bounds for biased binary products, with the bias dependence noted above. Theorem~\ref{thm:main} removes the bias dependence and covers multi-symbol and measurable coordinates. Section~\ref{sec:rare} gives a second, weaker derivation for binary coordinates that adapts their gadget composition.
+\item \textbf{Sensitivity inputs.} The pointwise and monotone $L_1$-sensitivity estimates are those of Filmus--Hatami--Keller--Lifshitz~\cite{FHKL16}.
+\item \textbf{Decision trees on product spaces.} O'Donnell--Saks--Schramm--Servedio~\cite{OSSS05} prove influence inequalities for decision trees under general product measures, and Nisan--Szegedy~\cite{NS94} and Midrijanis~\cite{Mid04} relate degree and decision-tree depth on the Boolean cube. Dafni, Filmus, Lifshitz, Lindzey and Vinyals~\cite{DFLLV26} treat complexity measures on finite product domains, including a block-sensitivity reduction. Together these mechanisms give Theorem~\ref{thm:bool} (Remark~\ref{rem:osss}). Grimmett, Janson and Norris~\cite{GJN16} give a general-product-space framework for influence inequalities of the Bourgain--Kahn--Kalai--Katznelson--Linial type; it is not a low-degree theorem.
+\item \textbf{Queries.} Aaronson and Ambainis~\cite{AA14} reduce acceptance-probability prediction to influence bounds. Huffstutler, Miloschewsky and Podder~\cite{HMP26} give a sixth-power simulation of partial Boolean decisions on the uniform cube via a completion framework; together with~\cite{AA14} this already yields a sixth power of $T$ on the uniform cube, and the joint exponents $T^6\epsilon^{-3}\delta^{-2}$ there are also derivable from existing ingredients. We do \emph{not} claim them as new on the uniform cube. (This work is distinct from the four-author framework paper~\cite{HKMP26}.) A full-text comparison with~\cite{HMP26} remains outstanding.
+\end{itemize}
+A dated, bounded literature search (10 November 2026) found no matching theorem with both arbitrary product laws and a law-independent constant. This is not proof of global priority. In particular the full-text source-to-source comparison with~\cite{HMP26} remains an explicit outstanding task. Neither the Boolean-cube theorem nor its Lean development is work of this manuscript.
+
+\subsection{Organization}
+Section~\ref{sec:imported} records the imported Boolean inputs. Sections~\ref{sec:twodraw}--\ref{sec:resample} prove Theorem~\ref{thm:main} on finite products, and Section~\ref{sec:measurable} extends it to general products. Section~\ref{sec:monotone} gives the monotone refinement, Section~\ref{sec:queries} the query consequences, Section~\ref{sec:boolean} Theorem~\ref{thm:bool}, and Section~\ref{sec:rare} an alternative derivation for binary coordinates. Section~\ref{sec:open} lists open questions. Section~\ref{app:verification} records dependencies, verification and limitations, and the companion audit dossiers isolate the two central mechanisms.
+
+%=====================================================================
+\section{Imported Boolean inputs}\label{sec:imported}
+%=====================================================================
+On a finite product let $\Delta(x,y)=\{i:x_i\ne y_i\}$. A \emph{certificate} (or \emph{row}) for a real $f$ at $x$ is a nonnegative vector $a^x$ with $|f(x)-f(y)|\le\sum_{i\in\Delta(x,y)}a_i^x$ for every $y$. Its cost is $\norm{a^x}$. A row for a Boolean function thus covers each change of output by total weight at least one.
+
+\begin{imported}[Antipodal inequality {\cite[Theorem~4.3]{Tur26}}]
+Let $g:\Qd\to\{0,1\}$, choose a row $\lambda^u$ at every vertex, and choose weights $w_i>0$. Write $u^i$ for the flip at $i$, $Z=\{u:g(u)=1,\ g(-u)=0\}$ and $b_i=\#\{u:g(u)=1,\ g(u^i)=0\}$. For each $u\in Z$ the denominator below is positive, and
+\begin{equation}\label{eq:antipodal}
+\sum_{u\in Z}\frac{1}{\sum_i w_i\lambda_i^u\lambda_i^{-u}}\ \le\ \sum_i\frac{b_i}{w_i}.
+\end{equation}
+\end{imported}
+Positivity comes from the overlapping certificates of a pair with different Boolean values~\cite[Lemma~4.1]{Tur26}, following Kulkarni and Tal~\cite{KT16}.
+
+\begin{imported}[Weight removal {\cite[Lemma~5.3]{Tur26}}]
+Let $A,B$ be nonempty finite sets, $\lambda^x,\gamma^y\in[0,\infty)^k$ for $x\in A$, $y\in B$, and $J_{xy}\subseteq[k]$. Suppose that for some $C\ge0$ and every strictly positive $w$ all numbers $s_{xy}(w)=\sum_{i\in J_{xy}}w_i\lambda_i^x\gamma_i^y$ are positive and $\sum_{x\in A,y\in B}s_{xy}(w)^{-1}\le C\sum_iw_i^{-1}$. Then all row norms are positive and
+\begin{equation}\label{eq:wr}
+\Bigl(\sum_{x\in A}\norm{\lambda^x}^{-1}\Bigr)\Bigl(\sum_{y\in B}\norm{\gamma^y}^{-1}\Bigr)\le C.
+\end{equation}
+\end{imported}
+
+\begin{imported}[Pointwise sensitivity {\cite[Theorem~3.3]{FHKL16}}]
+For integers $k,D\ge0$ and $G:\Qd\to[-1,1]$ of degree at most $D$,
+\begin{equation}\label{eq:fhkl}
+\sum_i|G(u)-G(u^i)|\le 2D^2\qquad\text{for every }u.
+\end{equation}
+\end{imported}
+\cite[Lemma~6.3]{Tur26} gives the weaker $4D^2$ at a base point. Averaging~\eqref{eq:fhkl} would discard the uniformity over the base point used in Sections~\ref{sec:certs} and~\ref{sec:resample}.
+
+\begin{remark}[Why the weighted inequality is needed]
+On each random two-point restriction, the headline Boolean influence theorem~\cite[Theorem~1.1]{Tur26} may select a different coordinate; a lower bound on the average of those maxima does not bound a single coordinate's average. The weights in~\eqref{eq:antipodal} can be fixed before drawing the restriction, so we average the boundary terms first and remove the weights afterwards. The alternative argument of Section~\ref{sec:rare} uses only the headline theorem and pays a logarithmic factor.
+\end{remark}
+
+The Lean development of~\cite{Tur26} covers these three statements: its \href{https://github.com/physical-superintelligence/aaronson-ambainis/blob/2a6ceae/notes/PAPER_TO_LEAN.md}{paper-to-Lean map} (revision \texttt{2a6ceae}) lists them as \texttt{AntipodalInequality}, \texttt{abstract\_cs} and \texttt{Row.sum\_abs\_sub\_unit\_le}. Inequality~\eqref{eq:fhkl} is the stronger published input.
+
+%=====================================================================
+\section{The two-draw transfer}\label{sec:twodraw}
+%=====================================================================
+Throughout Sections~\ref{sec:twodraw}--\ref{sec:resample}, all coordinate supports are finite with positive masses (zero-mass symbols can be removed).
+
+\begin{lem}[Weighted inequality on a product]\label{lem:A}
+Let $g$ be Boolean on a finite product, and let $\lambda^x$ be any certificate for $g$ at each point. Given $w_i>0$ put $s_\lambda(x,y;w)=\sum_{i\in\Delta(x,y)}w_i\lambda_i^x\lambda_i^y$. For independent $X,Y\sim\mu$ the denominator is positive on $\{g(X)=1,\ g(Y)=0\}$, and
+\begin{equation}\label{eq:lemA}
+\E\left[\frac{\mathbf1_{\{g(X)=1,\,g(Y)=0\}}}{s_\lambda(X,Y;w)}\right]
+\le\sum_i\frac{\Pr(g(X)=1,\,g(X^{(i)})=0)}{w_i},
+\end{equation}
+where the integrand is zero off the stated event.
+\end{lem}
+
+\begin{proof}
+Condition on each unordered pair of symbols $\{X_i,Y_i\}$, retaining repetitions. An unequal pair $\{a,b\}$ has two orders, each of mass $\mu_i(a)\mu_i(b)$, so the orientations are independent fair signs on the varying coordinates while the other coordinates stay fixed. Thus $(X,Y)$ is a uniformly oriented antipodal pair in a fixed cube; flipping its $i$th sign changes $X$ into $(X_{-i},Y_i)$. For an equal pair this replacement has no effect.
+
+Restrict each row to the varying coordinates. For two vertices of this cube the coordinates on which they differ are exactly their differing symbols, so the restricted rows are valid. Apply~\eqref{eq:antipodal}, divide both sides by the cube size, and average over the unordered pairs. On the left, the differing coordinates of antipodes are exactly the varying coordinates. On the right, the directed boundary count becomes the conditional probability of the directed change at $i$. Averaging returns~\eqref{eq:lemA}, including positivity on the event. A one-vertex cube contributes zero.
+\end{proof}
+
+If $g(x)=\mathbf1_{\{x_j\in E\}}$ for an event $E$ with $0<\mu_j(E)<1$, take every row equal to $e_j$; both sides of~\eqref{eq:lemA} equal $\mu_j(E)(1-\mu_j(E))/w_j$. This checks the directed-edge normalization for every bias.
+
+The two-draw construction follows the product-cell argument of Reimer~\cite{Rei00} and Kahn--Saks--Smyth~\cite{KSS11}. Feng, Yang, Yu and Zhang~\cite{FYYZ26} use a two-point restriction for a Fourier-tail question; here~\eqref{eq:lemA} carries the weighted reciprocals needed for a maximum-influence conclusion.
+
+%=====================================================================
+\section{Certificates with competing replacements}\label{sec:certs}
+%=====================================================================
+\begin{lem}[Certificate cost]\label{lem:B}
+A function $f$ of interaction degree at most $d$ with values in $[-1,1]$ on a finite product has a certificate at every $x$ of cost $K\le\pi^2d^2/2$.
+\end{lem}
+
+\begin{proof}
+At a fixed $x$ the primal linear program minimizes $\sum_ia_i$ over $a_i\ge0$ subject to $\sum_{i\in\Delta(x,y)}a_i\ge|f(x)-f(y)|$ for $y\ne x$. It is feasible (all $a_i=2$) and bounded below by zero. Its dual maximizes $\sum_{y\ne x}\kappa_y|f(x)-f(y)|$ subject to $\kappa_y\ge0$ and $\sum_{y:\,i\in\Delta(x,y)}\kappa_y\le1$ for each $i$. By strong duality it suffices to bound this objective for every feasible packing.
+
+Fix an integer $N\ge1$ and make $\lfloor N\kappa_y\rfloor$ labelled copies of each replacement word $y\ne x$; write $y^b$ for copy $b$. Each coordinate occurs in at most $N$ copies. A Boolean selector $u_b$ activates copy $b$. At coordinate $i$ let $t_{i,s}$ count the activated copies proposing symbol $s\ne x_i$, and $t_i=\sum_{s\ne x_i}t_{i,s}\le N$. Each count is linear in the selectors.
+
+Let $m=\lceil\pi\sqrt N/2\rceil$, $c_m=1-\cos(\pi/m)$ and
+\[
+H_m(t)=\frac{1-T_m(1-c_m t)}2,\qquad q(t)=H_m(t)/t,
+\]
+where $T_m$ is the Chebyshev polynomial and $q$ is the polynomial quotient, extended at $0$. Since $Nc_m\le N\pi^2/(2m^2)\le2$, we have $0\le H_m(t)\le1$ for $0\le t\le N$, and $H_m(0)=0$, $H_m(1)=1$. Define
+\[
+P_i(x_i)=1-H_m(t_i),\qquad P_i(s)=t_{i,s}\,q(t_i)\quad(s\ne x_i).
+\]
+These are probabilities summing to one: if $t_i=0$ all proposed masses vanish, and if $t_i>0$ they share total mass $H_m(t_i)$ in proportion to the proposal counts. Conflicting proposals at a coordinate are therefore allowed.
+
+Given $u$, sample coordinates independently with laws $P_i$, and let $G(u)$ be the expected value of $f$. Then $|G|\le1$, and each $P_i$ is a polynomial of degree at most $m$ in $u$. Expanding each degree-$d$ term of $f$ over its local symbols shows that $G$ has Boolean degree at most $dm$; replacing a power $u_b^j$ by $u_b$ on $\{0,1\}$ only lowers degree. We have $G(0)=f(x)$ and $G(e_b)=f(y^b)$. By~\eqref{eq:fhkl},
+\[
+\sum_{y\ne x}\frac{\lfloor N\kappa_y\rfloor}{N}\,|f(x)-f(y)|
+=\frac1N\sum_b|f(y^b)-f(x)|
+\le \frac{2d^2}{N}\left\lceil\frac{\pi\sqrt N}{2}\right\rceil^2.
+\]
+Each of the finitely many terms on the left converges to $\kappa_y|f(x)-f(y)|$ and the right side converges to $\pi^2d^2/2$. No limit of the polynomials $G_N$ (which live on cubes of varying dimension) is used; the bound $|G_N|\le1$ holds separately for every $N$ because each $P_i$ is a probability vector on the original alphabet.
+\end{proof}
+
+The Chebyshev replication is adapted from~\cite[Section~6]{Tur26} and Agarwal--Ben-David~\cite{ABD26}. The masses $t_{i,s}q(t_i)$ let different copies at one coordinate propose different symbols while preserving the full replacement when exactly one copy is active.
+
+%=====================================================================
+\section{Third moments, medians, and the certificate principle}\label{sec:thirdmoment}
+%=====================================================================
+Write $L_i(f)=2\E|f(X)-f(X^{(i)})|$, $L=\sum_iL_i$, and $M=\max_iL_i$. On the uniform cube, independent resampling flips a bit with probability $1/2$, so $L_i$ agrees with the mean absolute flip increment of~\cite{Tur26}.
+
+\begin{lem}[Third moment]\label{lem:C}
+Let $f$ be real on a finite product with rows $a^x$ of cost at most $K$. For every $r\in\R$,
+\[
+\E[(f-r)_+^3]\,\Pr(f\le r)\le\tfrac32K^2M,\qquad\text{and}\qquad H\,V^{3/2}\le6K^2M.
+\]
+\end{lem}
+
+\begin{proof}
+For $t$ different from the finitely many values of $f$, the vector $a^x/|f(x)-t|$ is a row for $\mathbf1_{f>t}$ at $x$, since crossing the threshold requires a change of at least $|f(x)-t|$. For $f(x)>f(y)$ an intermediate threshold and Lemma~\ref{lem:A} give $s_a(x,y;w)>0$. Apply~\eqref{eq:lemA} at each such threshold and integrate over $t$: since $\int_v^u(u-t)(t-v)\,dt=(u-v)^3/6$ and, by exchangeability, $\E[(f(X)-f(X^{(i)}))_+]=L_i/4$, we get for every $w>0$
+\begin{equation}\label{eq:seven}
+\E\left[\frac{(f(X)-f(Y))_+^3}{s_a(X,Y;w)}\right]\le\tfrac32\sum_i\frac{L_i}{w_i}.
+\end{equation}
+Zero numerators contribute zero; finite sums justify the interchange.
+
+Take $A=\{f>r\}$ and $B=\{f\le r\}$; if either is empty the first claim is trivial. Otherwise keep pairs in $A\times B$, replace $f(x)-f(y)$ by its lower bound $f(x)-r$, and apply weight removal~\eqref{eq:wr} with $J_{xy}=\Delta(x,y)$ and
+\[
+\lambda^x=\frac{a^x}{\mu(x)(f(x)-r)^3},\qquad\gamma^y=\frac{a^y}{\mu(y)}.
+\]
+Each inverse weighted product equals $\mu(x)\mu(y)(f(x)-r)^3/s_a(x,y;w)$, so~\eqref{eq:seven} supplies the hypothesis with $C=3M/2$. The inverse norms are at least $\mu(x)(f(x)-r)^3/K$ and $\mu(y)/K$, which gives the first claim. The same applies to $-f$.
+
+\emph{Both sides of a median.} Fix a median $m$ and put $u=(f-m)_+$, $z=(m-f)_+$ and $C=3K^2M/2$. The first claim gives $\E u^3,\E z^3\le2C$. For $u(x)>0$ and $z(y)>0$ use $(f(x)-f(y))^3=(u(x)+z(y))^3\ge8u(x)^{3/2}z(y)^{3/2}$ and rows $a^x/(\mu(x)u(x)^{3/2})$, $a^y/(\mu(y)z(y)^{3/2})$. Then~\eqref{eq:seven} bounds the sum of inverse products by $(3M/16)\sum_i1/w_i$, and weight removal gives
+\begin{equation}\label{eq:mixed}
+8\,\E u^{3/2}\,\E z^{3/2}\le C,
+\end{equation}
+which is immediate if one side is empty.
+
+For $U$, give each positive value of $u$ twice its probability and put the remaining mass at $0$; define $W$ from $z$ likewise. A median ensures $\Pr(u>0),\Pr(z>0)\le1/2$, so this is well defined and positive moments double: $\E U^3,\E W^3\le4C$. For $C>0$ let $A=\E U^{3/2}/(2\sqrt C)$ and $B=\E W^{3/2}/(2\sqrt C)$. Cauchy--Schwarz gives $A,B\le1$ and~\eqref{eq:mixed} gives $AB\le1/8$. By log-convexity of moments, $\E U^2\le(\E U^{3/2})^{2/3}(\E U^3)^{1/3}\le(4C)^{2/3}A^{2/3}$, and likewise for $W$. Since $(1-A^{2/3})(1-B^{2/3})\ge0$,
+\[
+V\le\E(f-m)^2=\tfrac12(\E U^2+\E W^2)\le\tfrac12(4C)^{2/3}\bigl[1+(AB)^{2/3}\bigr]\le\tfrac58(4C)^{2/3}.
+\]
+Raising to the power $3/2$ gives $HV^{3/2}\le4C=6K^2M$. If $C=0$ both one-sided third moments vanish and $V=0$.
+\end{proof}
+
+\begin{proposition}[Certificate principle]\label{prop:principle}
+On a finite product with $V>0$, without any degree assumption,
+\begin{equation}\label{eq:principle}
+\max_iI_i(f)\ \ge\ \frac{H\sqrt{15}}{125}\,\frac{V^{5/2}}{L\,K^2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $R=\{i:5L\,I_i(f)<2V\,L_i(f)\}$. Lemma~\ref{lem:C} gives $L>0$, and summation gives $\sum_{i\in R}I_i(f)\le2V/5$. For $h=\E[f\mid X_{-R}]$ the product decomposition gives $\V h\ge V-\sum_{i\in R}I_i(f)\ge3V/5$, because the omitted components meet $R$ and $I_i$ sums the variances of components containing $i$. Averaging rows over a shared completion on $R$ and zeroing those entries yields rows for $h$ of cost at most $K$. Jensen gives $L_i(h)\le L_i(f)$, and $L_i(h)=0$ on $R$. Lemma~\ref{lem:C} gives $j\notin R$ with $L_j(h)\ge H(3V/5)^{3/2}/(6K^2)$. Then $I_j(f)\ge2V L_j(f)/(5L)\ge 2VL_j(h)/(5L)$, which is~\eqref{eq:principle}.
+\end{proof}
+
+%=====================================================================
+\section{One resampled coordinate}\label{sec:resample}
+%=====================================================================
+\begin{lem}[One-dimensional resampling]\label{lem:D}
+For i.i.d.\ $Z,Z'$ in $[a,b]$ let $D(Z)=\max\{Z-a,b-Z\}$. Then $\E|Z-Z'|\le\rho\,\E D(Z)$ with $\rho=4-2\sqrt3$, and this constant is optimal.
+\end{lem}
+
+\begin{proof}
+The constant case is immediate; rescale to $[0,1]$. Let $F$ be the distribution function and $u(t)=F(t)$ for $t<1/2$, $u(t)=1-F(t)$ for $t\ge1/2$. Integrating interval indicators,
+\[
+z:=\E|Z-\tfrac12|=\int_0^1u(t)\,dt,\qquad \E|Z-Z'|=2\int_0^1u(t)(1-u(t))\,dt\le2z(1-z),
+\]
+and $\E D(Z)=1/2+z$. With $z_*=(\sqrt3-1)/2$ one has $\rho(1/2+z)-2z(1-z)=2(z-z_*)^2\ge 0$. Mass $z_*$ at each of $0$ and $1$ and the rest at $1/2$ gives $u\equiv z_*$ almost everywhere and equality throughout.
+\end{proof}
+
+\begin{proposition}[Total $L_1$ influence]\label{prop:L}
+Let $f$ have interaction degree at most $d$ with values in $[-1,1]$ on a finite product. Then
+\begin{equation}\label{eq:Lbound}
+L\le 4\rho\,d^2 .
+\end{equation}
+If all coordinates are binary, $L\le2d^2$. If the alphabets are totally ordered and $f$ is coordinatewise nondecreasing, $L\le4d$.
+\end{proposition}
+
+\begin{proof}
+Fix $x$ and, for each $i$, a symbol maximizing the absolute change in coordinate $i$ alone; let $D_i(x)$ be that change. Allowing either $x_i$ or the selected symbol at each coordinate gives a Boolean restriction of degree at most $d$, and~\eqref{eq:fhkl} at $x$ gives $\sum_iD_i(x)\le2d^2$. Conditional on $X_{-i}$, the values $f(X)$ and $f(X^{(i)})$ are i.i.d., and $D_i(X)$ is exactly the larger distance from $f(X)$ to the endpoints of their range. Lemma~\ref{lem:D} gives $L\le2\rho\sum_i\E D_i(X)\le4\rho d^2$.
+
+On a binary coordinate the resampling difference has mean $2p(1-p)$ times the fibre diameter, at most half the diameter, so $L\le 2d^2$.
+
+\emph{Monotone case.} Orient the pairs of Lemma~\ref{lem:A} so that $+1$ selects the larger symbol; the restriction $G$ is then monotone. Give the signs common mean $t$ and let $h(t)=\E_tG$, a polynomial of degree at most $d$ bounded by one on $[-1,1]$. Differentiating the product probabilities at zero and using monotonicity, $h'(0)=\sum_i\E_0[G(B)B_i]=\tfrac12\sum_i\E_0|G(B)-G(B^i)|$, and Bernstein's inequality gives $h'(0)\le d$, as in~\cite[Lemma~3.15]{FHKL16}. Averaging over unordered pairs proves $L\le4d$.
+\end{proof}
+
+\paragraph{Proof of Theorem~\ref{thm:main} on finite products.} Combine Proposition~\ref{prop:principle} with $K\le\pi^2d^2/2$ (Lemma~\ref{lem:B}) and the three bounds of Proposition~\ref{prop:L}: $L\le4\rho d^2$ gives $\Cgen V^{5/2}/d^6$; $L\le 2d^2$ gives $2\Cmon V^{5/2}/d^6$; and $L\le4d$ gives $\Cmon V^{5/2}/d^5$. \qed
+
+%=====================================================================
+\section{Measurable coordinates and infinite products}\label{sec:measurable}
+%=====================================================================
+All statements concern classes in $L^2(\mu)$ rather than pointwise versions of conditional variances. If the product $\sigma$-algebra is completed, every bounded completed-measurable function agrees almost surely with one measurable for the original product $\sigma$-algebra, so completion changes neither $L^2$, the averaging projections, nor their commutation. In particular $I_i(f)=\|f-E_if\|_2^2$, where $E_i$ integrates out coordinate $i$, is an unambiguous scalar. Monotonicity, when invoked, is an assumption about a specified bounded pointwise representative.
+
+\emph{Finitely many general coordinates.} Let $P$ be conditional expectation onto a product of finite coordinate partitions. Then $|Pf|\le1$, and $Pf$ still has degree at most $d$: by independence, a function of the coordinates in $S$ projects to a function of the partition cells in $S$, and approximation with finite-dimensional closedness extends this to the closed span. On $L^2$, $P$ and $E_i$ commute, so $I_i(Pf)=\|P(f-E_if)\|_2^2\le I_i(f)$. Linear combinations of measurable rectangle indicators are dense in product $L^2$ (monotone class theorem); given $\tau>0$ choose one within $\tau$ of $f$, and partitions refining its finitely many coordinate events give $\|Pf-f\|_2\le\tau$. Since $\V(Pf)\to V$, the finite-alphabet bound proves~\eqref{eq:main}.
+
+\emph{Monotone case.} On real Borel coordinates use finite interval partitions with rational cut points, refined so that they generate the Borel $\sigma$-algebra; on finite ordered coordinates use singletons. Two ordered cells of positive mass have their members in the same order, so conditional averaging preserves coordinatewise monotonicity. The projections converge in $L^2$, proving~\eqref{eq:mono}.
+
+\emph{Arbitrary index sets.} For finite $F\subseteq J$ let $f_F=\E[f\mid X_F]$. Cylinder simple functions are dense, so the net $(f_F)$ converges to $f$ in $L^2$; no enumeration of $J$ is needed. The conditional projection onto $F$ maps each cylinder of support size at most $d$ to one supported on $F$ with at most $d$ coordinates, and its bounded linear extension preserves the closed degree-$d$ subspace even when $J$ is uncountable. For $i\in F$, $I_i(f_F)\le I_i(f)$ by commuting projections, and conditional integration preserves a bounded monotone representative. Applying the finite-coordinate result to $f_F$ and passing to the limit proves the bounds with $\sup_i$ in place of $\max_i$.
+
+\emph{Attainment.} For finite $S\subset J$ and finite $F\supseteq S$, orthogonality gives $\sum_{i\in S}I_i(f_F)\le d\V(f_F)$; the $L^2$ limit gives $\sum_{i\in S}I_i(f)\le dV$. Let $s=\sup_iI_i(f)$, which is positive by the bound just proved. The set $\{i:I_i(f)>s/2\}$ has at most $2dV/s$ elements and is nonempty, so its maximum equals $s$. This completes the proof of Theorem~\ref{thm:main}. \qed
+
+\begin{remark}[Independence is essential]
+If two inputs are identical copies of one fair sign and $f(X)=X_1$, then $V=1$ while conditioning on the other variable determines $f$, so both conditional-variance influences vanish.
+\end{remark}
+
+%=====================================================================
+\section{Monotone functions}\label{sec:monotone}
+%=====================================================================
+For $d\ge1$ let $M_d$ be the supremum, over all dimensions and coordinatewise monotone $G:\{-1,1\}^k\to[-1,1]$ of degree at most $d$, of $\frac12\sum_{j}\E_B|G(B)-G(B^j)|$.
+
+\begin{corollary}[Monotone product spaces]\label{cor:mono}
+On every finite or infinite product of totally ordered finite alphabets, and every product of real Borel coordinates, a bounded coordinatewise nondecreasing $f$ of interaction degree at most $d$ and variance $V>0$ satisfies
+\begin{equation}\label{eq:monoMd}
+\max_iI_i(f)\ \ge\ \frac{H\sqrt{15}}{125\pi^4\,d^4M_d}\,V^{5/2}.
+\end{equation}
+Consequently, by~\cite[Lemma~3.15 and Theorem~3.16]{FHKL16},
+\begin{equation}\label{eq:monoasym}
+\max_iI_i(f)\ \ge\ \Bigl(\frac{2H\sqrt{15}}{125\pi^3}+o(1)\Bigr)\frac{V^{5/2}}{d^5}\qquad(d\to\infty).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Condition on the unordered symbol pairs of two i.i.d.\ samples and orient each unequal pair so that $+1$ selects the higher symbol. For every fixed pair collection the induced restriction is monotone, of degree at most $d$, and bounded by one, so its half total $L_1$ sensitivity is at most $M_d$. Averaging over the pair collection gives $L\le4M_d$. With $K\le\pi^2d^2/2$, Proposition~\ref{prop:principle} gives~\eqref{eq:monoMd} on finite products, and Section~\ref{sec:measurable} extends it. Finally $M_d=d/(2\pi)+o(d)$~\cite[Theorem~3.16]{FHKL16}.
+\end{proof}
+
+The leading coefficient in~\eqref{eq:monoasym}, $0.0040448\ldots$, is $2\pi$ times $\Cmon$. Here $o(1)$ refers to the published, dimension-uniform degree asymptotics of~\cite{FHKL16}. This is a derived consequence of the product transfer, not a new Boolean sensitivity result, and no optimality of~\eqref{eq:monoMd}--\eqref{eq:monoasym} is claimed.
+
+%=====================================================================
+\section{Classical prediction of quantum acceptance probabilities}\label{sec:queries}
+%=====================================================================
+\subsection{A potential-function tree}
+
+\begin{proposition}\label{prop:T7}
+Let $0<\epsilon,\delta<1$ and $T\ge1$. Suppose a quantum algorithm makes at most $T$ queries to a table of $n$ independent finite symbols with known laws, through a coherent value oracle. A deterministic classical tree predicts the acceptance probability to additive error $\epsilon$ on inputs of measure at least $1-\delta$, with worst-case number of whole-symbol queries at most
+\begin{equation}\label{eq:T7}
+\min\left\{n,\left\lceil\frac{80}{3\Cgen}\,\frac{T^7}{\delta^{3/2}\epsilon^3}\right\rceil\right\},\qquad\frac{80}{3\Cgen}=22\,199.09\ldots .
+\end{equation}
+For binary inputs of any biases, $2\Cmon$ replaces $\Cgen$ and the prefactor is $20\,712.03\ldots$. The tree may depend on the law and the algorithm, with unrestricted computation between queries.
+\end{proposition}
+
+\begin{proof}
+Write $g\in[0,1]$ for the acceptance probability. A coherent query has the form $A_0+\sum_{i,s}\mathbf1_{X_i=s}A_{i,s}$ for fixed operators; this includes the value oracle, its inverse, controlled queries and coordinate-local phase queries. Each query raises amplitude degree by at most one and input-independent gates preserve it, so $g$ has interaction degree $d\le2T$~\cite{BBCMW01}.
+
+Query, at each node, a coordinate of greatest influence for the restricted function (fixed tie-breaking; constant nodes frozen). The potential $P(g)=\sum_iI_i(g)=\sum_S|S|\,\|g_S\|_2^2$ satisfies $P(g)\le d\V(g)$. A query at $j$ removes $I_j(g)$ in expectation: for $i\ne j$ the average restricted $I_i$ equals $I_i(g)$ by conditioning on $X_j$, and the $j$ term disappears. This is the algorithm of Aaronson and Ambainis~\cite{AA14}. Applying~\eqref{eq:main} to $2g-1$ (variance and influences four times those of $g$) gives $\max_iI_i\ge bV^{5/2}$ with $b=8\Cgen/d^6$ at every node.
+
+Let $v_t,p_t$ be the mean residual variance and potential over nodes at depth $t$. Then $p_t\le dv_t$, $v_t$ is nonincreasing, and Jensen gives $p_t-p_{t+1}\ge bv_t^{5/2}$. Put $\eta=\delta\epsilon^2$ and
+\[
+\Phi(p)=b^{-1}\int_0^p\max\{\eta,u/d\}^{-5/2}\,du .
+\]
+While $v_t>\eta$ the integrand on $[p_{t+1},p_t]$ is at least $b^{-1}v_t^{-5/2}$, so $\Phi(p_t)-\Phi(p_{t+1})\ge1$. Splitting at $d\eta$ gives $\Phi(\infty)=5d/(3b\eta^{3/2})=5d^7/(24\Cgen\eta^{3/2})$, so within the stated depth $v_t\le\eta$. Predicting the conditional mean at the reached node has mean-squared error $v_t$, and Markov's inequality bounds the failure probability by $\delta$. With $d=2T$ this is~\eqref{eq:T7}. Replacing $(\Cgen,d^6)$ by $(\Cmon,d^5)$ gives depth at most $\lceil5d^6/(24\Cmon\eta^{3/2})\rceil$ for any monotone degree-$d$ target in $[0,1]$.
+\end{proof}
+
+For fair bits~\cite[Section~1.3]{Tur26} displays $(4T)^8\epsilon^{-14}\delta^{-8}$; \eqref{eq:T7} has smaller powers. Yamakawa and Zhandry~\cite[Remark~6]{YZ24} allow dependence on the $m$ bits of a random-oracle answer under bit concatenation; here $m$ does not enter the whole-symbol query count (their security-parameter formulation already permits polynomial answer lengths). Building the tree, sampling outputs and finding witnesses are separate computational tasks.
+
+\subsection{Decisions with a gap}
+\begin{lem}[Decision with a gap]\label{lem:E}
+Let $p$ be real on a finite product law with rows of cost at most $K$, and put $B(p)=\sum_i\E[(p(X)-p(X^{(i)}))_+]=L(p)/4$. For $a<b$ label the promises $\{p\le a\}$ by $0$ and $\{p\ge b\}$ by $1$. A deterministic tree mislabels promised inputs of total (unconditioned) mass at most $\eta>0$ with depth at most
+\begin{equation}\label{eq:gap}
+\left\lceil\frac{6K^2B(p)}{(b-a)^3\eta^2}\right\rceil .
+\end{equation}
+Its output on $\{a<p<b\}$ is unconstrained.
+\end{lem}
+
+\begin{proof}
+For $a<t<b$ let $G_t=\mathbf1_{p>t}$ and $J(t)=\sum_iI_i(G_t)$. For Boolean values $I_i(G_t)=\Pr(G_t(X)=1,G_t(X^{(i)})=0)$, and integrating this directed boundary over all $t$ gives $B(p)$. Since $\int_a^b(t-a)(b-t)\,dt=(b-a)^3/6$, some interior $t$ satisfies
+\[
+J(t)\le 6B(p)(t-a)(b-t)/(b-a)^3 .
+\]
+On a finite table one can take $t$ to be a midpoint of a subinterval cut out by the values of $p$: the boundary is constant there and the quadratic weight at the midpoint is at least its average. Fix this $G=G_t$ throughout the tree.
+
+At a transcript let $s_0,s_1$ be the probabilities of the two promised classes under the conditional product law, and suppose both are positive. On the lower and upper classes the real rows divided by $t-a$ and $b-t$ respectively certify $G$, even against inputs outside the promise; restriction preserves these costs. Off the promise, use unit rows on free coordinates. Let $M=\max_iI_i(G)$ at the node. Apply Lemma~\ref{lem:A}, retain upper--lower promised pairs, divide each retained row by its conditional mass, and apply weight removal with $J_{xy}=\Delta(x,y)$ and right-hand side $M\sum_iw_i^{-1}$. The lower bounds on the inverse-norm sums give
+\[
+M\ge s_0s_1(t-a)(b-t)/K^2 .
+\]
+If one class is empty, stop with the other label. Query a free coordinate attaining $M$. For the \emph{same globally fixed} $G$, the potential $\mathcal P(G_\sigma)=\sum_{i\text{ unqueried}}I_i(G_\sigma)$ satisfies the exact averaged identity $\mathcal P(G_\sigma)-\E[\mathcal P(G_{\sigma,X_j})\mid\sigma]=I_j(G_\sigma)$ when $j$ is queried at $\sigma$, so the expected decrements telescope to at most $J(t)$ along the random tree. Let $e_j$ be the expected lesser class mass after $j$ steps (stopped nodes frozen); this is the error of the majority-on-the-promise rule and is nonincreasing. The potential identity of Proposition~\ref{prop:T7}, $s_0s_1\ge\min(s_0,s_1)^2$ and Jensen give $j\,e_j^2(t-a)(b-t)\le K^2J(t)$ after summing expected decrements, and substitution gives~\eqref{eq:gap}.
+\end{proof}
+
+\subsection{From threshold decisions to real precision}
+\begin{theorem}\label{thm:T6}
+Suppose $p\in[0,1]$ has rows of cost at most $K$ and $B(p_\sigma)\le B$ under every restriction to a positive-probability transcript $\sigma$. For $0<\epsilon<1/2$ and $0<\delta<1$ put
+\[
+r=1/\sqrt2,\qquad k=\left\lceil\log_{1/r}\frac1{2\epsilon}\right\rceil,\qquad D=6\left(\frac{3+2\sqrt2}{2}\right)^3=148.496\ldots .
+\]
+There is a deterministic tree of worst-case depth at most
+\begin{equation}\label{eq:T6}
+\min\left\{n,\ k+\left\lceil\frac{DK^2B}{\epsilon^3\delta^2}\right\rceil\right\}
+\end{equation}
+whose prediction has absolute error at most $\epsilon$ outside a set of mass at most $\delta$. (For $\epsilon\ge1/2$ predict $1/2$ without queries.)
+\end{theorem}
+
+\begin{proof}
+Start from $[0,L_0]$ with $L_0=2\epsilon r^{-k}\ge1$; at level $j<k$ the interval has width $L_j=r^jL_0$. With lower endpoint $l$ set $a=l+(1-r)L_j$, $b=l+rL_j$ and gap $g_j=b-a$. A lower answer retains $[l,b]$ and an upper answer $[a,l+L_j]$; both retain the overlap, so correct classification of the two promised extremes keeps every previously covered value. Apply Lemma~\ref{lem:E} afresh under each full transcript's product law, conditioning only on revealed coordinates and never on the success of previous decisions. The probability that a covered value is first lost at a stage is at most the unconditioned probability of a promised misclassification there, averaged over transcripts. Null transcripts may be handled arbitrarily.
+
+Let $S=\sum_{j<k}1/g_j$ and allocate $\eta_j=\delta/(Sg_j)$, so $\sum_j\eta_j=\delta$ and $\sum_jg_j^{-3}\eta_j^{-2}=S^3/\delta^2$. The final interval has width $2\epsilon$, so its midpoint errs by at most $\epsilon$ on surviving inputs, and the ceilings in~\eqref{eq:gap} add at most $k$. The geometric sum gives
+\[
+S=\frac{r(1-r^k)}{2\epsilon(1-r)(2r-1)}<\frac{3+2\sqrt2}{2\epsilon},
+\]
+which proves~\eqref{eq:T6}.
+\end{proof}
+
+\paragraph{Quantum acceptance probabilities.} For interaction degree $d$, Lemma~\ref{lem:B} applied to $2p-1$ gives $K\le\pi^2d^2/4$ under every restriction, and Proposition~\ref{prop:L} gives $B\le\rho d^2/2$ in general, $B\le d^2/4$ for binary inputs, and $B\le d/2$ in the monotone case. With $d\le2T$, \eqref{eq:T6} becomes
+\begin{equation}\label{eq:T6q}
+k+\left\lceil(2\rho\pi^4D)\,T^6\epsilon^{-3}\delta^{-2}\right\rceil,\qquad 2\rho\pi^4D=15\,503.41\ldots .
+\end{equation}
+The binary prefactor is $\pi^4D=14\,464.88\ldots$. A monotone degree-$d$ target has coefficient $D\pi^4/32$ multiplying $d^5\epsilon^{-3}\delta^{-2}$, and Corollary~\ref{cor:mono} improves this to $D\pi^4M_dd^4/(32\epsilon^3\delta^2)$, gaining an asymptotic factor $2\pi$ without changing the growth rate. One may take the smallest of~\eqref{eq:T7}, \eqref{eq:T6q} and $n$. Comparing leading terms only (ignoring $k$, ceilings and the cap $n$), the $T^6$ expression is smaller exactly when $T\sqrt\delta>2\rho\pi^4D\cdot3\Cgen/80=0.69838070\ldots$.
+
+\begin{corollary}[Sparse random graphs]\label{cor:sparse}
+Let the input be a random graph on $v$ vertices whose $n=\binom v2$ edge indicators are independent, with arbitrary edge probabilities (for instance all equal to $\lambda/v$). A quantum algorithm making $T$ adjacency-matrix queries has an acceptance probability that a deterministic classical tree predicts to within $\epsilon$, outside a set of graphs of probability at most $\delta$, using at most
+\[
+\min\Bigl\{n,\ \Bigl\lceil 20\,713\,\frac{T^7}{\delta^{3/2}\epsilon^{3}}\Bigr\rceil,\ k+\Bigl\lceil 14\,465\,\frac{T^6}{\epsilon^{3}\delta^{2}}\Bigr\rceil\Bigr\}
+\]
+adjacency-matrix queries, where $k$ is as in Theorem~\ref{thm:T6} and the last term requires $\epsilon<1/2$. The bound does not depend on $v$ or on the edge probabilities.
+\end{corollary}
+\begin{proof}
+The edge indicators form a product of two-symbol coordinates, so the binary cases of Proposition~\ref{prop:T7} and of~\eqref{eq:T6q} apply.
+\end{proof}
+In the adjacency-list model the input is not a product of independent coordinates, and these results do not apply.
+
+\subsection{Partial functions}
+\begin{proposition}[Product-law completion]\label{prop:completion}
+Let a finite product law assign mass $s>0$ to the domain of a partial binary decision $f$. Suppose each promised $x$ has $\lambda^x\ge0$ of cost at most $C$ with $\sum_{i\in\Delta(x,y)}\min\{\lambda^x_i,\lambda^y_i\}\ge1$ for every opposite-label pair (the classical adversary formulation of~\cite{HMP26}). For $0<\xi<1$, a deterministic tree is correct on at least a $1-\xi$ fraction of the promised mass, with depth at most
+\begin{equation}\label{eq:completion}
+\min\left\{n,\left\lceil6C^3/(s\xi)^2\right\rceil\right\}.
+\end{equation}
+\end{proposition}
+The uniform binary form, with an unspecified constant, is~\cite[Theorem~2]{HMP26}.
+
+\begin{proof}
+The constant-label case needs no queries. Let $A_b$ be the set with label $b$, and
+\[
+d_x(z)=\sum_{i\in\Delta(x,z)}\lambda_i^x,\qquad h(z)=\min\Bigl\{1,\min_{x\in A_1}d_x(z)\Bigr\}.
+\]
+Then $h=0$ on $A_1$, and $h=1$ on $A_0$ because $d_x(z)+d_y(z)\ge1$ for opposite labels (each differing coordinate contributes at least the smaller weight). If $h(z)<1$ and $x$ is a minimizer, changing symbol $i$ raises $h$ by at most $\lambda_i^x$; exchangeability then gives $B(h)\le C$. For $0<t<1$, the indicator of $\{h>t\}$ has rows on $A_1$ of cost at most $C/t$ and on $A_0$ of cost at most $C/(1-t)$: if $h(z)>t$ then $d_x(z)>t$ for every $x\in A_1$, and if $h(z)\le t$ a minimizing $x\in A_1$ gives $d_y(z)\ge1-t$ for $y\in A_0$. The proof of Lemma~\ref{lem:E} uses only bounded costs on the two promised classes, so it applies with endpoints $0,1$, $B(h)\le C$, $K=C$ and error $s\xi$; then reverse the output labels.
+\end{proof}
+
+\paragraph{Attribution.} Aaronson and Ambainis~\cite[Theorem~7.3]{AA14} reduce real acceptance prediction to gapped decisions on the uniform cube. Huffstutler, Miloschewsky and Podder~\cite[Theorem~2]{HMP26} give a sixth power of quantum query complexity for partial decisions there; their Appendix~A, Theorem~7 gives an influence bound of order $V^{12}/d^{12}$. Their partial-function theorem, existing low-degree certificate bounds and an elementary overlapping-threshold reduction can also yield $O(T^6\epsilon^{-3}\delta^{-2})$ on the uniform cube; we do not claim that exponent triple as new there. What may be new is the quantitative guarantee for heterogeneous product laws and whole-symbol alphabets, conditional on Lemmas~\ref{lem:A}, \ref{lem:B} and~\ref{lem:E}. Our transfer integrates the real target's boundary directly, rebuilds the tree under each full transcript, and allocates the failure budget across successively narrower overlapping intervals.
+
+%=====================================================================
+\section{Two-valued outputs}\label{sec:boolean}
+%=====================================================================
+This section proves Theorem~\ref{thm:bool}. Unlike Theorem~\ref{thm:main}, the proof does not go through Lemmas~\ref{lem:A}--\ref{lem:D}. On finite products it combines three ingredients: a disjoint-block sensitivity bound, a whole-symbol decision tree built from maximal interaction terms, and the O'Donnell--Saks--Schramm--Servedio (OSSS) inequality. Lemma~\ref{lem:F} then transfers the bound to general products. Each ingredient has close Boolean-cube or general-domain precedents~\cite{NS94,Mid04,DFLLV26,OSSS05}. What we record is the explicit, law-independent constant $1$ for whole-symbol coordinates, together with its measurable extension.
+
+\subsection{Finite products}
+Let $\Omega=\prod_{i=1}^n\Omega_i$ be a finite product of finite alphabets with positive masses. For $g:\Omega\to\{0,1\}$ and an input $x$, let $\mathrm{bs}(g,x)$ be the largest number of pairwise disjoint nonempty blocks $B_j\subseteq[n]$ for which some $y^{(j)}$ has $\Delta(x,y^{(j)})\subseteq B_j$ and $g(y^{(j)})\ne g(x)$, and put $\mathrm{bs}(g)=\max_x\mathrm{bs}(g,x)$. These combinatorial quantities do not depend on the (positive) masses.
+
+\begin{proposition}[Disjoint-block bound]\label{prop:bs}
+If $g:\Omega\to\{0,1\}$ has interaction degree at most $d$, then $\mathrm{bs}(g)\le d^2$.
+\end{proposition}
+\begin{proof}
+Fix $x$ and disjoint sensitive blocks $B_1,\dots,B_b$ with witnesses $y^{(j)}$. Define $G:\{0,1\}^b\to\{0,1\}$ by using the symbols of $y^{(j)}$ on $B_j$ when $u_j=1$, the symbols of $x$ on $B_j$ when $u_j=0$, and $x$ elsewhere. Because the blocks are disjoint, a term of $g$ depending on at most $d$ coordinates becomes a function of at most $d$ selectors, so $\deg G\le d$. Since $G(0)=g(x)$ and $G(e_j)=g(y^{(j)})\ne g(x)$, inequality~\eqref{eq:fhkl} applied to $2G-1$ at $u=0$ gives $2b\le2d^2$.
+\end{proof}
+
+\begin{proposition}[A maximal interaction term is sensitive everywhere]\label{prop:maxterm}
+Let $g$ be real and nonconstant on a finite product with orthogonal decomposition $g=\sum_Tg_T$, and let $S\neq\emptyset$ be inclusion-maximal with $g_S\not\equiv0$. Then for every input $x$ some $y$ agreeing with $x$ outside $S$ has $g(y)\ne g(x)$.
+\end{proposition}
+\begin{proof}
+Fix the coordinates outside $S$ at arbitrary values. In the resulting function on $\Omega_S$, the full $S$-interaction component receives contributions only from terms $g_T$ with $T\supseteq S$; for $T\not\supseteq S$ the restricted term depends only on $T\cap S\subsetneq S$. By maximality only $T=S$ remains, so this component is $g_S\not\equiv0$ and the restriction is nonconstant. Hence every base point on $\Omega_S$ has a replacement (of positive mass) that changes the value.
+\end{proof}
+
+\begin{proposition}[Whole-symbol decision trees]\label{prop:depth}
+A function $g:\Omega\to\{0,1\}$ of interaction degree at most $d\ge1$ has a deterministic whole-symbol decision tree of depth
+\[
+D(g)\le d\cdot\mathrm{bs}(g)\le d^3 .
+\]
+\end{proposition}
+\begin{proof}
+At a nonconstant node, choose $S$ by Proposition~\ref{prop:maxterm} for the restricted function and query all coordinates of $S$ ($|S|\le d$; restriction does not increase interaction degree). Follow the path of a fixed input $x$. The sets queried in successive rounds are pairwise disjoint, and by Proposition~\ref{prop:maxterm} the set queried in each round contains a block that changes the restricted function at $x$, that is, a sensitive block of $g$ at $x$ itself (earlier queried coordinates are fixed to their values in $x$). Thus the path has at most $\mathrm{bs}(g,x)$ rounds of at most $d$ queries each. Proposition~\ref{prop:bs} finishes the proof. This is the whole-symbol, product-space form of the maximal-monomial route to $D\le\mathrm{bs}\cdot\deg$ on the Boolean cube~\cite{Mid04}.
+\end{proof}
+
+\begin{imported}[OSSS inequality {\cite{OSSS05}}]
+Let $T$ be a deterministic decision tree computing $g\in\{0,1\}$ on a product probability space, and let $\delta_i$ be the probability that $T$ queries coordinate $i$. Then
+\begin{equation}\label{eq:osss}
+\V(g)\le\sum_i\delta_i\,I_i(g).
+\end{equation}
+\end{imported}
+In~\cite{OSSS05} the output is $f=2g-1\in\{-1,1\}$, $\V f=4\Pr[f=1]\Pr[f=-1]$, and the influence is twice the probability that rerandomizing coordinate $i$ changes $f$; both sides are therefore four times those of~\eqref{eq:osss}. A dictator gives equality.
+
+\paragraph{Proof of Theorem~\ref{thm:bool} on finite products.} Since $\sum_i\delta_i$ is the expected number of queries, it is at most $D(g)$, and~\eqref{eq:osss} with Proposition~\ref{prop:depth} gives $\V(g)\le D(g)\max_iI_i(g)\le d^3\max_iI_i(g)$. \qed
+
+\subsection{Range-preserving transfer to general products}
+Conditional expectation onto a finite partition preserves degree but turns a Boolean function into a real one, so it cannot transfer~\eqref{eq:B1}. Random sections avoid this.
+
+\begin{lem}[Range-preserving approximation]\label{lem:F}
+Let $J$ be any index set and $f$ a bounded function of interaction degree at most $d$ on $\bigotimes_{i\in J}\mu_i$, taking values almost surely in a finite set $S\subset\R$. For every $\eta>0$ there are a finite $F\subset J$, finite coordinate partitions on $F$, and an $S$-valued finite-cell function $h$ of degree at most $d$ whose pullback $\widetilde h$ satisfies $\Norm{f-\widetilde h}_{L^2(\mu)}<\eta$. No countability or standard-Borel assumption is needed.
+\end{lem}
+\begin{proof}
+Choose a product-measurable representative of $f$. Cylinder functions are dense in $L^2$, so there is a finite $F$ with $\E\V(f(X)\mid X_F)<\eta_1^2$. Sample an independent tail $Y_{J\setminus F}$. For almost every tail the section $f_Y(x_F)=f(x_F,Y_{J\setminus F})$ takes values in $S$ and lies in the closed degree-$d$ subspace on $F$: approximate $f$ in $L^2$ by finite sums of terms of support size at most $d$, pass to a rapidly convergent subsequence, use Fubini to get $L^2(\mu_F)$ convergence for almost every tail, and use closedness. Given $X_F$, the tails $X_{J\setminus F}$ and $Y_{J\setminus F}$ are conditionally independent copies, so
+\begin{equation}\label{eq:B5}
+\E_Y\Norm{f(X)-f_Y(X_F)}_{L^2(X)}^2=2\E\V(f(X)\mid X_F)<2\eta_1^2 .
+\end{equation}
+Choose a tail with small error and the stated range and degree properties.
+
+For $f_Y$ choose finite partitions $\mathcal P_i$ with $\E\V(f_Y\mid\mathcal P)<\eta_2^2$, and independently sample one representative $Z_{i,C}$ from each positive-mass cell $C\in\mathcal P_i$ under the normalized restriction of $\mu_i$. For cell labels $a=(a_i)_{i\in F}$ put $h_Z(a)=f_Y(Z_{i,a_i}:i\in F)$. Almost surely all values of $h_Z$ lie in $S$, and since a degree-$d$ function of finitely many coordinates is (up to a null set) a finite sum of terms in at most $d$ coordinates, $h_Z$ has degree at most $d$. Conditional on the cells of $X_F$, its value at $X_F$ and the sampled representatives are i.i.d., so
+\begin{equation}\label{eq:B6}
+\E_Z\Norm{f_Y(X_F)-h_Z(\mathcal P(X_F))}_{L^2(X_F)}^2=2\E\V(f_Y\mid\mathcal P)<2\eta_2^2 .
+\end{equation}
+Select a grid with small error; the triangle inequality with $\eta_1,\eta_2$ small finishes the proof. No conditional expectation is used as the final approximant, so $S$ is preserved exactly.
+\end{proof}
+
+\paragraph{Proof of Theorem~\ref{thm:bool}.} Lemma~\ref{lem:F} gives finite-cell Boolean $h_m$ of degree at most $d$ with pullbacks converging to $g$ in $L^2$. Since $I-E_i$ is an orthogonal projection,
+\[
+\bigl|\sqrt{I_i(g)}-\sqrt{I_i(h_m)}\bigr|\le\Norm{g-h_m}_2,\qquad\bigl|\sqrt{\V g}-\sqrt{\V h_m}\bigr|\le\Norm{g-h_m}_2,
+\]
+uniformly in $i$. Apply the finite-product result to each $h_m$ and pass to the limit, obtaining~\eqref{eq:B1} with a supremum. Attainment follows as in Section~\ref{sec:measurable}, and affine rescaling gives the two-valued form. \qed
+
+\subsection{The certificate route, and scope}
+\begin{remark}[A weaker bound through Lemma~\ref{lem:A}]\label{rem:certroute}
+Repeating Lemma~\ref{lem:B} with range $[0,1]$ (apply~\eqref{eq:fhkl} to $2G-1$) gives certificates of cost $K\le\pi^2d^2/4$ for two-valued $g$. Lemma~\ref{lem:A} with weight removal (rows $a^x/\mu(x)$, $a^y/\mu(y)$ on $\{g=1\}\times\{g=0\}$; the directed crossing probability equals $I_i(g)$) gives $\max_iI_i(g)\ge\V(g)/K^2\ge16\V(g)/(\pi^4d^4)$. This was the two-valued theorem of versions~4.0--6.0. It is implied by~\eqref{eq:B1} for every $d\ge1$ and is kept only as an independent consistency check of the two-draw transfer.
+\end{remark}
+
+\begin{remark}[Scope]\label{rem:osss}
+Version~6.0 claimed that the decision-tree route gives only $V/d^6$ on alphabets with three or more symbols. That was wrong: it used $D\le C\cdot\mathrm{bs}$ in place of the maximal-term argument of Proposition~\ref{prop:depth}, which works for whole-symbol queries on any finite alphabet. Theorem~\ref{thm:bool} is therefore a quantitative consequence of established mechanisms: disjoint-block restriction~\cite{NS94}, maximal-term trees~\cite{Mid04}, the OSSS inequality~\cite{OSSS05}, and general-domain block-sensitivity reductions~\cite[Sections~3--5]{DFLLV26}. We do not present it as a new principle. The exponent~$3$ is not claimed optimal.
+\end{remark}
+
+\subsection{Exact examples}
+For $g(J,X_1,\dots,X_n)=X_J$ with independent fair bits and a selector with probabilities $p_j$,
+\[
+\V(g)=\tfrac14,\qquad I_J(g)=\frac{1-\sum_jp_j^2}{4},\qquad I_{X_j}(g)=\frac{p_j}{4}.
+\]
+For a countably supported selector with every $p_j>0$, this function has interaction degree two in the closed-span sense but depends on infinitely many data coordinates, which is a warning against replacing an infinite-product argument by a finite-junta claim. Exact finite checks of~\eqref{eq:B1}, Propositions~\ref{prop:bs} and~\ref{prop:depth}, the OSSS step, and~\eqref{eq:B5}--\eqref{eq:B6} are listed in Section~\ref{app:verification}.
+
+%=====================================================================
+\section{An alternative derivation for binary coordinates}\label{sec:rare}
+%=====================================================================
+This argument adapts the gadget composition of~\cite[Proposition~4.7]{GMNR26}, using conditional expectations and the Efron--Stein inequality~\cite{ES81} to choose a block length independently of the biases. Its only Boolean influence input is~\cite[Theorem~1.1]{Tur26}. It loses a logarithmic factor but isolates the issue of extremely rare bits.
+
+Represent independent Bernoulli bits as $X_i=\mathbf1_{U_i<p_i}$ with independent uniform $U_i$. Reveal $Z_i$, the first $m$ binary digits of $U_i$, and set $g(Z)=\E[f(X)\mid Z]$. By independence $g$ is a polynomial of degree at most $dm$ in independent fair bits. Let $q_i=\Pr(X_i=1\mid Z_i)$; at most one cell per coordinate has fractional $q_i$, so $\E[q_i(1-q_i)]\le2^{-m}/4$. Conditionally on $Z$, Efron--Stein gives
+\[
+\E\V(f\mid Z)\le\sum_i\E[q_i(1-q_i)]\,\E[(\Delta_if(X_{-i}))^2]\le2^{-m}d^2,
+\]
+where $\Delta_if$ is the difference between the two coordinate values, using independence of $Z_i$ from the other inputs, $|\Delta_if|\le2$, and $\sum_i|\Delta_if|\le2d^2$ from~\eqref{eq:fhkl}. Taking $m=\lceil\log_2(2d^2/V)\rceil$ gives $\V g\ge V/2$.
+
+Each fair-bit influence of $g$ is at most the influence of its block, which is at most $I_i(f)$: with $P=\E[\cdot\mid Z]$ and $E_i$ averaging over $U_i$, $E_iP=PE_i$ and $\|P(f-E_if)\|_2\le\|f-E_if\|_2$. Applying~\cite[Theorem~1.1]{Tur26} to $g$ yields an original coordinate with influence at least $c_{\mathrm{T}}(V/2)^{5/2}/(dm)^6$, where $c_{\mathrm T}$ is the constant of~\cite{Tur26}, independently of the least positive bias. The direct argument of Sections~\ref{sec:twodraw}--\ref{sec:measurable} removes the logarithmic factor and handles symbols of any size.
+
+%=====================================================================
+\section{Quantitative remarks and open questions}\label{sec:open}
+
+\begin{proposition}[Sharp degree-one bound]\label{prop:degreeone}
+If $|f|\le1$ has interaction degree at most one and positive variance on any product probability space, then
+$\max_i I_i(f)\ge(\V f)^2$. Equality is attained for the average of any positive
+number of independent fair signs. This is an elementary special-case refinement;
+no global originality is claimed.
+\end{proposition}
+\begin{proof}
+For finitely many coordinates write $f=c+\sum_i h_i(X_i)$ with each $h_i$
+centered and let $r_i$ be its essential range width. Independence and $|f|\le1$
+imply $\sum_i r_i\le2$, while Popoviciu's inequality gives
+$\sqrt{I_i(f)}=\sqrt{\V h_i}\le r_i/2$. Thus
+$\sum_i\sqrt{I_i(f)}\le1$ and
+$V=\sum_i I_i(f)\le\sqrt{\max_i I_i(f)}$, proving the bound.
+For arbitrary index sets apply this to finite-coordinate conditional projections
+$f_F=\E[f\mid X_F]$; they are bounded, remain degree one, converge to $f$
+in $L^2$, and satisfy $I_i(f_F)\le I_i(f)$. Pass to the limit and use the
+attainment argument of Section~\ref{sec:measurable}. For
+$f=n^{-1}\sum_{i=1}^n X_i$ with independent fair signs, $V=1/n$
+and $I_i=1/n^2$.
+\end{proof}
+
+%=====================================================================
+For fair bits, the coefficient $2\Cmon$ of Theorem~\ref{thm:main} exceeds the strengthened Boolean coefficient described in~\cite[Remark~8.4]{Tur26} by the factor $H=2.0238\ldots$, which comes from the two-sided median estimate~\eqref{eq:mixed}; exponents are unchanged. Quantitative gains of this kind do not establish novelty, and only the scalar constant $\rho$ in Lemma~\ref{lem:D} is claimed sharp.
+
+Open questions:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item The optimal exponents of $V$ and $d$ in Theorem~\ref{thm:main}, on the cube or on general products.
+\item The optimal degree exponent for two-valued outputs on product spaces; Theorem~\ref{thm:bool} gives $3$.
+\item The optimal query exponents in Proposition~\ref{prop:T7} and Theorem~\ref{thm:T6} for product laws, and whether the dependence on $\delta$ in~\eqref{eq:T7} and~\eqref{eq:T6q} can be combined.
+\item A formal (Lean) verification of Lemmas~\ref{lem:A}--\ref{lem:F} and the transfers of Sections~\ref{sec:measurable} and~\ref{sec:boolean}, building on the Boolean formalization of~\cite{Tur26}.
+\end{enumerate}
+
+\appendix
+%=====================================================================
+\section{Dependencies, verification and limitations}\label{app:verification}
+%=====================================================================
+\paragraph{Dependency graph.}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{Imported:} the weighted antipodal inequality and weight-removal lemma~\cite{Tur26}; the pointwise and monotone sensitivity estimates~\cite{FHKL16}; the polynomial method~\cite{BBCMW01}; the Aaronson--Ambainis potential~\cite{AA14}; the OSSS inequality~\cite{OSSS05}.
+\item \emph{Derived here:} Lemma~\ref{lem:A} (two-draw transfer) $\to$ Lemma~\ref{lem:C} and Proposition~\ref{prop:principle}; Lemma~\ref{lem:B} (selector certificates); Lemma~\ref{lem:D} and Proposition~\ref{prop:L}; Section~\ref{sec:measurable} $\to$ Theorem~\ref{thm:main}. Propositions~\ref{prop:bs}, \ref{prop:maxterm}, \ref{prop:depth}, the OSSS inequality and Lemma~\ref{lem:F} $\to$ Theorem~\ref{thm:bool} (independent of Lemmas~\ref{lem:A}--\ref{lem:D}). Lemma~\ref{lem:E} $\to$ Theorem~\ref{thm:T6} and Proposition~\ref{prop:completion}.
+\item A counterexample to any dependency invalidates every result downstream of it.
+\end{enumerate}
+
+\paragraph{Two independently executable companion checks.} Companion A includes an exact rational checker (552 configurations, 7,588 directed crossing pairs, and two dictator equality cases). Companion B includes an exact checker for all 32 selector vertices of a five-selector, three-coordinate, multi-symbol example, including the simplex and degree tests. Both run with only the Python standard library and include frozen JSON results. These are finite-instance checks, not a formalized universal proof.
+
+\paragraph{Exact finite checks (archived evidence).} Standard-library Python scripts using exact rational arithmetic accompany this manuscript. The predecessor archive reports that all four were re-executed successfully:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \texttt{probe\_lemma\_a.py}: 144 exact two-coordinate checks of~\eqref{eq:lemA} (3 laws, 16 functions each, 3 weight sets);
+\item \texttt{boolean\_corollary\_checker.py}: 10 complete rational addressing-function enumerations;
+\item \texttt{random\_sections\_checker.py}: the identities~\eqref{eq:B5} and~\eqref{eq:B6} on finite instances;
+\item \texttt{independent\_audit.py}: 2{,}040 two-draw comparisons over 36{,}864 positive crossing pairs, and the mixed-median step over 59{,}040 nonconstant functions (largest cross ratio $2/19$). (The previous version recorded that this script had timed out; it completed here.)
+\end{itemize}
+
+\paragraph{Archived floating-point stress tests.} A separate floating-point harness, \texttt{stress.py}, written from the statements in this manuscript without reusing the archived code, draws random product laws on two or three coordinates with alphabets of size $2$--$4$. Half the laws have atom masses spread over about four orders of magnitude. It computes LP-optimal certificates at every point and checks Lemma~\ref{lem:A}, inequality~\eqref{eq:seven}, Lemma~\ref{lem:B} and its $[0,1]$-range form (Remark~\ref{rem:certroute}), Lemma~\ref{lem:C}, Proposition~\ref{prop:principle}, the bound~\eqref{eq:Lbound}, Theorem~\ref{thm:main}, and the earlier $16V/(\pi^4d^4)$ two-valued bound, for random Boolean functions and random real functions of prescribed degree. Over two seeds it ran 756 instances and 4{,}912 checks with no failures. Over 20{,}000 random discrete laws, the worst ratio in Lemma~\ref{lem:D} was $0.53374$, against $\rho=0.53590$. Every numerical constant in this paper was recomputed to 40 significant digits.
+
+\paragraph{Archived two-valued checks.} The R5 review bundle exhaustively checks all $4{,}096$ Boolean tables on one nonuniform $2\times3\times2$ product in exact arithmetic (minimum ratio of $\max_iI_i$ to $\V/d^3$ equal to $1$), and runs 300 seeded random LP cases. Both were replayed here. A separate exact-rational harness, \texttt{two\_value\_check.py}, was written independently. On random products of $2$--$4$ coordinates with alphabets of size $2$--$4$, half of them with atom masses differing by a factor of about $10^3$, it computes the exact interaction degree, block sensitivity, optimal whole-symbol decision-tree depth and influences. It checks $\mathrm{bs}\le d^2$, $D\le d\cdot\mathrm{bs}$, the OSSS step $\V\le D\max_iI_i$, and~\eqref{eq:B1}. Over two seeds it ran 3{,}393 nonconstant cases with no violations. The minimum ratio was exactly $1$, attained only in degree-one cases.
+
+\paragraph{What the checks do not show.} Finite tests cannot certify the selector/Chebyshev limit, statements over all product spaces, the measure-theoretic transfers, or the adaptive accounting in Lemma~\ref{lem:E} and Theorem~\ref{thm:T6}. Passing them is a reproducibility and counterexample-search step, not a proof.
+
+\paragraph{Outstanding audit gates.} The results should not be described as externally verified until a non-author has checked: (i) the normalization and row restriction in Lemma~\ref{lem:A}; (ii) the degree and probability-simplex accounting in Lemma~\ref{lem:B}; (iii) the weight-removal and mixed-median constants in Lemma~\ref{lem:C}; (iv) the random-section argument of Lemma~\ref{lem:F} for completed arbitrary products, and the whole-symbol tree of Proposition~\ref{prop:depth}; (v) the adaptive transcript accounting in Lemma~\ref{lem:E} and Theorem~\ref{thm:T6}; and (vi) a full-text comparison with~\cite{HMP26} and a wider search of product-domain literature, including~\cite{DFLLV26}.
+
+\paragraph{AI involvement and authorship.} The research and predecessor manuscripts were developed with AI assistance in problem formulation, hypothesis generation, proof construction, computation, source retrieval and editing, under the direction of the author. Earlier versions were examined by several AI-generated referee reports: one rederived Sections~2--7 of version~1; another audited the ordered and infinite-product arguments of version~2; and a further AI report (Gemini, 10 November 2026 UTC) asked for the measure-theoretic and Chebyshev-limit clarifications now in Sections~\ref{sec:certs} and~\ref{sec:measurable}. None of these is independent human review, and none certified Lemma~\ref{lem:E} or Theorem~\ref{thm:T6}. The author is responsible for the final text, its accuracy and its attributions.
+
+\paragraph{Release status.} This is a locally generated technical preprint and referee candidate. No arXiv submission, DOI, peer-review acceptance or repository upload is asserted. The two companion dossiers are distinct audit artifacts; neither is represented as independent human peer review.
+
+%=====================================================================
+\begin{thebibliography}{99}\small
+\bibitem{Tur26} D.~Turturean, \emph{A proof of the Aaronson--Ambainis conjecture}, 6 Nov 2026, v1. \href{https://arxiv.org/abs/2611.09773v1}{arXiv:2611.09773v1}.
+\bibitem{GMNR26} U.~Girish, K.~Mittal, B.~Nehoran and R.~Raz, \emph{Distributional variants of the Aaronson--Ambainis conjecture}, 28 Sep 2026, v1. \href{https://arxiv.org/abs/2609.35327v1}{arXiv:2609.35327v1}.
+\bibitem{AA14} S.~Aaronson and A.~Ambainis, \emph{The need for structure in quantum speedups}, Theory of Computing 10 (2014). \href{https://arxiv.org/abs/0911.0996}{arXiv:0911.0996}.
+\bibitem{LZ23} S.~Lovett and J.~Zhang, \emph{Fractional certificates for bounded functions}, ITCS 2023. \href{https://eccc.weizmann.ac.il/report/2022/107/}{ECCC TR22-107}.
+\bibitem{KSS11} J.~Kahn, M.~Saks and C.~Smyth, \emph{The dual BKR inequality and Rudich's conjecture}, Combin.\ Probab.\ Comput.\ 20 (2011).
+\bibitem{YZ24} T.~Yamakawa and M.~Zhandry, \emph{Verifiable quantum advantage without structure}, J.\ ACM 71 (2024). \href{https://doi.org/10.1145/3658665}{doi:10.1145/3658665}.
+\bibitem{FHKL16} Y.~Filmus, H.~Hatami, N.~Keller and N.~Lifshitz, \emph{On the sum of the $L_1$ influences of bounded functions}, Israel J.\ Math.\ 214 (2016), 167--192. \href{https://arxiv.org/abs/1404.3396v3}{arXiv:1404.3396v3}.
+\bibitem{FYYZ26} W.~Feng, X.~Yang, Y.~Yu and Y.~Zhang, \emph{Learning $\mathsf{AC}^0$ under locally sampleable graphical models}, 9 July 2026. \href{https://arxiv.org/abs/2607.08303}{arXiv:2607.08303}.
+\bibitem{Rei00} D.~Reimer, \emph{Proof of the van den Berg--Kesten conjecture}, Combin.\ Probab.\ Comput.\ 9 (2000), 27--32.
+\bibitem{ABD26} A.~Agarwal and S.~Ben-David, \emph{Oracle separations for the quantum-classical polynomial hierarchy}, ITCS 2026. \href{https://arxiv.org/abs/2410.19062v2}{arXiv:2410.19062v2}.
+\bibitem{KT16} R.~Kulkarni and A.~Tal, \emph{On fractional block sensitivity}, Chicago J.\ Theoret.\ Comput.\ Sci.\ (2016), article~8.
+\bibitem{ES81} B.~Efron and C.~Stein, \emph{The jackknife estimate of variance}, Ann.\ Statist.\ 9 (1981), 586--596.
+\bibitem{BBCMW01} R.~Beals, H.~Buhrman, R.~Cleve, M.~Mosca and R.~de~Wolf, \emph{Quantum lower bounds by polynomials}, J.\ ACM 48 (2001), 778--797.
+\bibitem{BDST26} G.~Blanc, J.~Docter, C.~Strassle and L.-Y.~Tan, \emph{Proof of the Aaronson--Ambainis conjecture: an exposition}, 7 Nov 2026. \href{https://guyblanc.github.io/AA_Exposition.pdf}{Authors' exposition}.
+\bibitem{Aar26} S.~Aaronson, \emph{Aaronson--Ambainis Conjecture proved!}, Shtetl-Optimized, 8 Nov 2026. \href{https://scottaaronson.blog/?p=10295}{Blog post}.
+\bibitem{HMP26} T.~Huffstutler, D.~Miloschewsky and S.~Podder, \emph{A short proof of the Aaronson--Ambainis conjecture via the completion framework}, manuscript dated 9 Nov 2026. \href{https://github.com/Complexitygarden/complexitygarden.github.io/blob/main/Papers/simple_aa.pdf}{Authors' manuscript}.
+\bibitem{HKMP26} T.~Huffstutler, U.~Kapshikar, D.~Miloschewsky and S.~Podder, \emph{From promises to totality: a framework for ruling out quantum speedups}, MFCS 2026. \href{https://arxiv.org/abs/2603.29256}{arXiv:2603.29256}.
+\bibitem{OSSS05} R.~O'Donnell, M.~Saks, O.~Schramm and R.~Servedio, \emph{Every decision tree has an influential variable}, FOCS 2005, 31--39. \href{https://arxiv.org/abs/cs/0508071}{arXiv:cs/0508071}.
+\bibitem{NS94} N.~Nisan and M.~Szegedy, \emph{On the degree of Boolean functions as real polynomials}, Comput.\ Complexity 4 (1994), 301--313. \href{https://doi.org/10.1007/BF01263419}{doi:10.1007/BF01263419}.
+\bibitem{Mid04} G.~Midrijanis, \emph{Exact quantum query complexity for total Boolean functions}, 2004. \href{https://arxiv.org/abs/quant-ph/0403168}{arXiv:quant-ph/0403168}.
+\bibitem{ABKRT21} S.~Aaronson, S.~Ben-David, R.~Kothari, S.~Rao and A.~Tal, \emph{Degree vs.\ approximate degree and quantum implications of Huang's sensitivity theorem}, STOC 2021. \href{https://arxiv.org/abs/2010.12629}{arXiv:2010.12629}.
+\bibitem{GJN16} G.~Grimmett, S.~Janson and J.~Norris, \emph{Influence in product spaces}, Adv.\ Appl.\ Probab.\ (2016). \href{https://doi.org/10.1017/apr.2016.46}{doi:10.1017/apr.2016.46}; \href{https://arxiv.org/abs/1207.1780}{arXiv:1207.1780}.
+\bibitem{DFLLV26} N.~Dafni, Y.~Filmus, N.~Lifshitz, N.~Lindzey and M.~Vinyals, \emph{Complexity measures on the symmetric group and beyond}, 2026. \href{https://doi.org/10.5070/C6.68665}{doi:10.5070/C6.68665}.
+\end{thebibliography}
+\end{document}

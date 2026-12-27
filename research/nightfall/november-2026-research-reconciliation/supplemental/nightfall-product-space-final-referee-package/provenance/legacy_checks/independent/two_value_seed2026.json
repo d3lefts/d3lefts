@@ -1,0 +1,6 @@
+{
+ "cases": 2993,
+ "violations": [],
+ "min_ratio_maxI_d3_over_V": "1",
+ "tight_examples": 586
+}
