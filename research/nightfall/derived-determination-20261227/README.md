@@ -72,7 +72,7 @@ Theorem 2 depends on the freedom to synthesize new reports with unrestricted int
 
 for each prime p and each nonzero λ∈(D/pD)^*, up to scalar. This has a finite exact formulation. Include torsion primes and, when r>0, all primes dividing any nonzero r×r minor of the finite free-coordinate matrix, plus prime 2. At primes outside this finite set every retained subset has full rational rank exactly when it has full mod-p rank; rank deficiency over Q forces deficiency at every prime. Thus the included constraints suffice, including all deletion patterns. This is a prime-resolved extension of the flagship's report-support program, not an equivalence in its general bounded-error convex model.
 
-**Theorem 3 (rank-one arithmetic menu universality).** Every weighted set-multicover instance with a common integer demand d≥1 is exactly representable as this fixed-menu price with D=Z.
+**Theorem 3 (rank-one arithmetic menu universality).** Every weighted set-multicover instance on a nonempty universe with a common integer demand d≥1 is exactly representable as this fixed-menu price with D=Z.
 
 Proof: assign distinct primes p_j to universe elements j; for a set S_i take the positive integer u_i=∏_{j∉S_i}p_j. At prime p_j a scalar report is nonzero iff j∈S_i. At all other primes every report is nonzero, so their sole constraint |S|≥d is redundant for nonempty universe. Preserve costs. Generation of Z after any d−1 deletions is therefore exactly the multicover condition. ∎
 
@@ -127,3 +127,7 @@ Initial priority search on December 27 covered geometric/Ekedahl sieve, rectangu
 ## 8. Reproducibility
 
 See [checker.js](checker.js) and [receipt.json](receipt.json). Executed in V8 using exact modular arithmetic and BigInt Bareiss determinants; 84,458 exhaustive finite-group indexed families, 24 mixed-group optimal distance-three witnesses with 478 retained-subset integer rank/gcd certificates, nine free-group optimal witnesses with 329 retained subsets, 780 actual Koszul complexes (2,930 graded differentials, 6,930 determinantal-divisor checks), and 209,712 fixed-menu multicover predicates across 69,904 menus. Counts are separate evidence categories, not statistical samples or formal theorem proofs. The all-distance positive-density argument is written mathematics with cited sieve input. The exhaustive checks for (Z/2)^3 run through n=5 and establish its lower bound; the parity-check construction gives the n=6 upper bound. No Lean run or external independent human review here.
+
+## 9. Independent AI-assisted integration review (Dec 27)
+
+Independent reviewer preserved Theorem 2 after inspecting the sieve tail, Singleton exceptions, finite cyclic extension and cofiber signs; explicitly qualified Theorem 3 to a nonempty universe (corrected above). The original checker was replayed byte-for-byte. Additional checks reported: 155,302 cyclic-group families, six binary coding minima, twenty integral surviving triples, and 588 cone-sign coefficients. A standalone reviewed supplement and verification source are retained separately. Recommended integration: Appendix H after §G of the December 23 unification, with cross-references from §B and §F1. No new Lean certification, specialist human referee, worldwide priority clearance or modification to the active flagship asserted.
