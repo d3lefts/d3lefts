@@ -1,0 +1,85 @@
+\section{Continuous optimization from finite evidence}\label{analytic}
+\subsection{What an adaptive projection pays for}
+Consider a consistent real linear system $Ax_*=b$ with $A\ne0$ and start at $y_0=0$. Project onto the row hyperplane at largest distance from the current point, omitting zero rows. The maximum-distance Kaczmarz rule \cite{Nutini} gives for $\varepsilon>0$ a first index $t$ with
+\[
+ \|Ay_t-b\|\le\varepsilon\|A\|_{\rm op}\|x_*\|,\qquad
+ t<\frac{\|A\|_F^2}{\varepsilon^2\|A\|_{\rm op}^2}.
+\]
+Indeed, for $x_*\ne0$ the squared distance decrease to $x_*$ on every unsuccessful step is
+\[
+ \max_{a_i\ne0}\frac{|a_i^\top y-b_i|^2}{\|a_i\|^2}
+ \ \ge\ \frac{\|Ay-b\|^2}{\|A\|_F^2}
+ \ >\ \frac{\varepsilon^2\|A\|_{\rm op}^2\|x_*\|^2}{\|A\|_F^2}.
+\]
+Summing proves the assertion. The zero target already succeeds. The multiplier is at most the rank. See also Lavault \cite{Lavault} for the projection complexity and a matching order lower bound in the square case. A step charges one projection. Locating the maximizing row may inspect the entire system. Charging for inspections changes the experiment in Section~\ref{framework}.
+
+\subsection{One mixture for the active constraints}
+There are two ways in which a finite test can be useful for continuous optimization. Active constraints can rule out a proposed minimizer locally. A finite problem with an explicit return map can also certify global upper and lower bounds.
+
+\begin{theorem}[Curvature and contact {\cite{SOC}}]\label{contact}
+Let $x_*$ locally minimize a finite maximum $F=\max_j f_j$ on a polyhedron, with each $f_j$ of class $C^2$ nearby. Work in the $m$-dimensional translation space of the minimal face. Write $I$ for the active set of size $q$, $G$ for the matrix of active gradients and $h=\rank G$. There is a probability vector $\lambda$ on $I$ with $G^\top\lambda=0$ for which $H=\sum_{j\in I}\lambda_j\nabla^2 f_j(x_*)$ satisfies
+\[
+       \operatorname{ind}_-(H|_{\ker G})\le q-h-1,\qquad
+       \operatorname{ind}_- H\le q-1 .
+\]
+Here the index counts strictly negative eigenvalues.
+\end{theorem}
+\begin{proof}
+On a small closed relative ball on which $F\ge F(x_*)$ and only $I$ can win, minimize
+\[
+ g_\ell(x)=\ell^{-3}\log\sum_{j\in I}\exp(\ell^3 f_j(x))
+                   +\ell^{-1}\|x-x_*\|^2 .
+\]
+The first term lies between $F$ and $F+\ell^{-3}\log q$, so the minimizers $x_\ell$ have squared distance at most $\ell^{-2}\log q$ and are eventually interior. Write $w_j$ for the normalized exponential weights there. Then
+\[
+ 0=\sum_j w_j\nabla f_j+2\ell^{-1}(x_\ell-x_*),\qquad
+ 0\preceq\sum_j w_j\nabla^2 f_j+2\ell^{-1}I_m+
+                 \ell^3\operatorname{Cov}_w(\nabla f_j).
+\]
+The covariance vanishes on any subspace annihilating the gradient differences. Choose such subspaces of dimension $(m-q+1)_+$ and pass to a subsequence of their projections and the weights. The limits give stationarity. On the limiting subspace all active derivatives agree, hence are zero. Passing the Hessian inequality on projected vectors to the limit gives nonnegativity there. The two codimension estimates follow.
+
+For sharpness take centered regular simplex vertices $a_j$ in dimension $q-1$. The maximum of $a_j^\top x-\|x\|^2$ has a strict local minimum at zero, since the maximum linear term dominates a positive multiple of $\|x\|$. Every Hessian equals $-2I$.
+\end{proof}
+
+If at most $q$ specified components can win throughout a closed relative ball of radius $R$ centered at $x_0$, and every mixture of their Hessians has $q$ eigenvalues at most $-\kappa<0$ there, some boundary point improves the center by at least $\kappa R^2/2$. Otherwise choose $0<\alpha<\kappa/2$ so that $\alpha R^2$ exceeds the best boundary decrease. The minimum of $F+\alpha\|x-x_0\|^2$ is interior and still has at least $q$ negative directions for every active mixture, contradicting Theorem~\ref{contact}.
+
+\subsection{Recovering a density from a window certificate}
+For probability densities supported on $[0,1]^d$ write $v_{d,r}=\inf_f\|f^{*r}\|_\infty$ with integer $r\ge2$. Integrating all but one coordinate in the convolution gives $v_{d,r}\ge r^{1-d}v_{1,r}$ since the remaining fibre has volume at most $r^{d-1}$. We now compare the full optimization to a finite polynomial problem.
+
+Let $p$ be a probability array on $\{0,\ldots,n-1\}^d$ and $c=p^{*r}$ its discrete convolution, supported on the cube of side $K=r(n-1)+1$. For $1\le w\le K$ use windows $W_a=a+\{0,\ldots,w-1\}^d$ inside this cube. Put $n_+=n+w-1$ and define
+\[
+ H_{n,w}(p)=\left(\frac{n}{w+r-1}\right)^d\max_a\sum_{k\in W_a}c_k,\enspace
+ h_{n,w}=\min_p H_{n,w}(p),\enspace
+ \rho_{n,w}=\left(\frac{n_+(w+r-1)}{nw}\right)^d.
+\]
+
+\Needspace{27\baselineskip}\begin{theorem}[Window recovery {\cite{SOC}}]\label{window}
+One has $h_{n,w}\le v_{d,r}\le\rho_{n,w}h_{n,w}$. Every finite candidate $p$ yields a step density $g$ with $\|g^{*r}\|_\infty\le\rho_{n,w}H_{n,w}(p)$. Rational inputs give rational step heights.
+\end{theorem}
+\begin{proof}
+Take $p$ to be the cell masses of $f$ on the equal $n$-grid. If the sum of $r$ sample indices is in $W_a$, the sum of their positions lies in the box $\prod_j[a_j/n,(a_j+w+r-1)/n]$. Thus the normalized window mass is bounded by the average of $f^{*r}$ there. This proves the lower bound.
+
+Conversely let $u$ be uniform on $\{0,\ldots,w-1\}^d$ and put $q=p*u$. Since any partly external window can slide inside without losing any contributing indices, nonnegativity and contraction under averaging give
+\[
+ \|q^{*r}\|_{\ell^\infty}\le\|c*u\|_{\ell^\infty}
+ \le \left(\frac{w+r-1}{nw}\right)^d H_{n,w}(p).
+\]
+Use height $n_+^d q_i$ on cell $(i+[0,1)^d)/n_+$. For $\chi=\mathbf1_{[0,1)^d}$ the convolution is
+\[
+           g^{*r}(x)=n_+^d\sum_k(q^{*r})_k\chi^{*r}(n_+x-k).
+\]
+Integer translates of $\chi$ sum to one almost everywhere. Convolution with $\chi$ preserves that identity by Tonelli. The asserted upper bound follows, and applying it to a simplex minimizer proves the comparison.
+\end{proof}
+
+The maximum over windows has smooth polynomial components on the finite simplex. Theorem~\ref{contact} thus tests local optimality on each support face of this same finite problem. It cannot certify the global minimum on its own.
+
+\begin{corollary}[A monotone hierarchy]
+Put $L_n=\min_p\max_{1\le w\le K}H_{n,w}(p)$. For integer $s\ge1$,
+\[
+          L_n\le L_{sn}\le v_{d,r}\le\min_{1\le w\le K}\rho_{n,w} L_n .
+\]
+For fixed $d,r$ the multiplicative gap is $1+O_{d,r}(n^{-1/2})$.
+\end{corollary}
+\begin{proof}
+Aggregate $s$ adjacent fine cells per axis. Every coarse window at $a$ lifts inside the fine window at $sa$ of side $s(w+r-1)-r+1$, since each index sum acquires an offset between zero and $r(s-1)$. The physical denominators agree. Apply the preceding lower comparison simultaneously and the recovery bound to any minimizing array. Taking $w$ near $\sqrt{n(r-1)}$ gives the rate.
+\end{proof}

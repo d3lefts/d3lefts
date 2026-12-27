@@ -1,0 +1,17 @@
+\uhead{28}{Choosing coordinates for a query}
+A score may contain terms that coincide on its input domain. Their coefficients combine before one counts queries.
+If signs have the form $\chi_u(x)=(-1)^{u\cdot x}$ on a binary subspace $C$, then $\chi_u=\chi_v$ there exactly when $u-v\in C^\perp$. Consequently
+\[
+       \sum_u a_u\chi_u\big|_C
+       =\sum_{B\in\FF_2^n/C^\perp}
+                  \left(\sum_{u\in B}a_u\right)\chi_{u_B}\big|_C ,
+\]
+with arbitrary representatives $u_B$. Orthogonality makes the mean square under the uniform law the sum of the squared grouped coefficients. For even parity in length three, $\chi_{001}=\chi_{110}$. Their difference costs zero observations while their sum $2(-1)^{x_3}$ costs one.
+
+\sub{Three ways to control what remains}
+\bd{Fibre multiplicity.} In \reg{03}, a two-query sign model on pure binary tensors of fixed local dimension admits a deterministic nonadaptive simulation using $O(L^3)$ original labels at depth $L$, for fixed accuracy and failure probability. A global shared-information budget need not capture that saving.
+
+\bd{Local rank.} For binary coset mixtures \reg{05} charges new constraints by increments of dual rank. Its least deletion set for the residual rank-density bound is governed by generalized Hamming weights. Its general query guarantee retains an influence hypothesis.
+
+\bd{Projection.} In the tensor-character model of \reg{06}, a polynomial in a nullity operator removes dependent supports while retaining the restricted function. The sharp independent-support multiplicity exponent at fixed degree $d$ is $d-1$, yielding a label bound of order $L^{d-1}/(\varepsilon^2\delta)$ in that model.
+

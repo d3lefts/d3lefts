@@ -1,0 +1,114 @@
+\section{Finite commutator tests and their exact variance}\label{finite}
+Keep the scalar fields, wave operator and divergence-free spatial actions of Theorem~\ref{thm:wave}. Restrict the wave identities to tests in two finite-dimensional real spaces $F,G\subset C_c^\infty(O)$, respectively for the $X$ and $P$ entries. The identities are operator equations on a common invariant domain. Products of unbounded degree are still allowed. The canonical commutators hold for \emph{all} tests.
+
+\begin{theorem}[Finite implementation]\label{finiteimpl}
+Every such prescription has a positive realization. The entire divergence-free spatial row can be kept at once. For $d\ge2$ the system with both wave identities on all tests has no normalized positive state finite on all words. In particular no finite list of the wave tests suffices to witness this failure.
+\end{theorem}
+\begin{proof}
+Take $\hbar>0$, reversing by conjugation for the other sign. Use bosonic Fock space over the complexification of $L^2(O,\mathbb R)$, vacuum $\Omega$ and the algebraic span of finite symmetric products of smooth compact tests. On this domain set
+\[
+ X(f)=\sqrt{\hbar/2}\,(a(f)+a^\dagger(f)),\qquad
+ P(f)=i\sqrt{\hbar/2}\,(a^\dagger(f)-a(f)).
+\]
+For real arguments $[a(f),a^\dagger(g)]=\langle f,g\rangle$. If $D=\eta\cdot\nabla$ for compactly supported divergence-free $\eta$, then $D$ is skew symmetric. The sum of $i\hbar D$ in the particle slots, $i\hbar\,\mathrm d\Gamma(D)$, is symmetric, fixes the vacuum at zero and gives both spatial commutators by the creation and annihilation rules.
+
+Let $U$ be any finite space of real smooth tests containing $F+G+AG$, with orthonormal basis $(e_i)$. For symmetric real matrices $B,C$ on $U$ put
+\begin{equation}\label{BC}
+ H(B,C)=\tfrac12\sum_{i,j}\big[B_{ij}P(e_i)P(e_j)+C_{ij}X(e_i)X(e_j)\big].
+\end{equation}
+Extend the matrices by zero on the complement. The canonical relations give $\ad_H X(f)=-P(Bf)$ and $\ad_H P(g)=X(Cg)$. Thus $B=I_U$ and $C=A_U=\Pi_U A|_U$ suffice. The compression is symmetric by integration by parts and retains $Ag$ exactly. All operators preserve the given domain, so the vacuum supplies every word moment. The final assertion follows from Theorem~\ref{thm:wave}.
+\end{proof}
+
+\subsection{An optimization over all symmetric implementers}
+Hold this representation and its vacuum fixed. The spatial actions add no condition on $H$ beyond the prescribed wave equations. Write $\mathrm{Sym}(M)$ for symmetric matrices supported on a subspace $M$ of $U$, and take orthogonal complements in $U$. Define
+\[
+ \mathcal L=\mathrm{Sym}(F^\perp)+\mathrm{Sym}(G^\perp),\qquad
+ D_0=A_U-I_U .
+\]
+We use the real Hilbert--Schmidt norm. The relation between pair creation and variance is part of the usual theory of bosonic quadratic Hamiltonians \cite{Derezinski}. Here the action is specified on a partial set of field tests.
+
+\begin{theorem}[Minimum variance]\label{variance}
+Among all symmetric invariant-domain implementers on the stated finite-particle domain, including those of unrestricted degree, the minimum is
+\begin{equation}\label{HS}
+ \min_H\operatorname{Var}_\Omega(H)
+ =\frac{\hbar^2}{8}\operatorname{dist}_{\rm HS}(D_0,\mathcal L)^2 .
+\end{equation}
+It is attained by a quadratic implementer and is independent of the chosen $U$. For paired tests $F=G=V$, writing $P_V$ for orthogonal projection and $D=A-I$ on smooth tests, this becomes
+\begin{equation}\label{paired}
+ \frac{\hbar^2}{8}\left(\|P_VD|_V\|_{\rm HS}^2+
+  2\|(1-P_V)D|_V\|_{\rm HS}^2\right).
+\end{equation}
+\end{theorem}
+\begin{proof}
+For \eqref{BC}, the constraints are $B|_F=I|_F$ and $C|_G=A|_G$. The possible $C-B$ form $D_0+\mathcal L$. Centering the operator removes the vacuum component and leaves
+\[
+ (H-\langle H\rangle)\Omega=
+ \tfrac{\hbar}{4}\sum_{ij}(C-B)_{ij}a^\dagger(e_i)a^\dagger(e_j)\Omega .
+\]
+The two contractions give squared norm $\hbar^2\|C-B\|_{\rm HS}^2/8$. Orthogonal projection onto the affine space attains the claimed value.
+
+For the reverse bound center any symmetric implementer $H$ and set $|i\rangle=a^\dagger(e_i)\Omega$. The matrices
+\[
+ T_{ij}=\hbar^{-1}\Re\langle i|H|j\rangle,\qquad
+ M_{ij}=2\hbar^{-1}\Re\langle i|a(e_j)H\Omega\rangle
+\]
+are real symmetric, by symmetry of $H$ and commutativity of the annihilators. Apply the commutators to $\Omega$, project on the one-particle vectors in $U$ and take real parts after dividing the $X$ equation by $\hbar\sqrt{\hbar/2}$ and the $P$ equation by $i\hbar\sqrt{\hbar/2}$. The creation term acting on $H\Omega$ contributes zero after centering. The two equations give
+\[
+           (T-M/2)f=f,\qquad (T+M/2)g=Ag .
+\]
+Consequently $M$ is a feasible difference. The real part of the two-particle component in $\mathrm{Sym}^2 U$ has squared norm $\hbar^2\|M\|_{\rm HS}^2/8$ by the same two contractions. Any other components only increase the norm. This proves \eqref{HS} for every admissible $U$. With paired tests only the block on $V^\perp\times V^\perp$ is free, giving \eqref{paired}.
+\end{proof}
+
+\subsection{A weighted covering problem on the test labels}\label{fieldcover}
+Take an orthonormal catalogue $e_1,\ldots,e_m$ of paired tests. Complete it to an orthonormal basis of a finite $U$ containing their wave images. Set $D_{ij}=\langle e_i,(A-I)e_j\rangle$ on this basis. For $S\subseteq[m]$ let $v(S)$ be the least variance forced by that list. Then
+\begin{equation}\label{fieldhit}
+ \frac{8v(S)}{\hbar^2}
+     =\sum_{i,j:\ i\in S\ \mathrm{or}\ j\in S}|D_{ij}|^2 .
+\end{equation}
+The sum is over ordered indices. An off-diagonal entry and its transpose contribute twice. A diagonal entry contributes once. Thus an entry is exposed if either endpoint is tested. This is an exact reduction to a weighted coverage problem. In particular $v$ is increasing and submodular, since each entry gives a nonnegative multiple of a set-intersection indicator.
+
+\begin{corollary}[Variance certificates]\label{varcert}
+A shortest list of paired tests ruling out every implementer of vacuum variance at most $b$ is a minimum-cardinality set of vertices covering weight strictly greater than $8b/\hbar^2$ in \eqref{fieldhit}. If up to $s$ tests may be erased, replace $v(S)$ by $\min_{T\subseteq S,\ |T|\le s}v(S\setminus T)$. For tests with disjoint supports the weights reduce to $w_i=2\|(A-I)e_i\|^2-|\langle e_i,(A-I)e_i\rangle|^2$, with $8v(S)/\hbar^2=\sum_{i\in S}w_i$.
+\end{corollary}
+\begin{proof}
+The minima are achieved. For disjoint supports, locality gives $\langle e_i,(A-I)e_j\rangle=0$ for $i\ne j$ among the tested functions. In general there is still a contribution from outside their span. Specifically
+\[
+ w_i=2\|(A-I)e_i\|^2-|\langle e_i,(A-I)e_i\rangle|^2 .
+\]
+Summing these weights gives the formula by \eqref{paired}.
+\end{proof}
+
+For a finite matrix illustration, take two orthogonal tests with difference matrix
+$\left(\begin{smallmatrix}1&2\\2&0\end{smallmatrix}\right)$
+and no leakage outside their span force weights $9$ and $8$ separately, and $9$ jointly. With only the first test, compressing to its one-dimensional span would give weight $1$ and would lose the required image of that test.
+
+For a normalized smooth packet $e_k$ proportional to $\psi\cos(kx_1)$, the diagonal coefficient of $A-I$ grows as $c k^2+O(k)$, $c>0$, by integration by parts and ellipticity. Its squared norm is $O(k^4)$. Even a single test therefore forces variance of order $k^4$ in this vacuum. The all-state obstruction uses the separate continuity argument of Theorem~\ref{thm:wave}.
+
+\subsection{How many wave tests can witness impossibility?}
+The lack of an a priori continuity assumption is relevant even to the size of the test family. A countable dense collection need not determine a discontinuous linear operator. The proof below uses only scalar identities with one varying field at a time.
+
+\begin{theorem}[A countable obstruction]\label{countable}
+Fix $d\ge2$ and the hypotheses on $A$ of Theorem~\ref{thm:wave}. Keep the smooth canonical fields on the entire test space and the countable set of spatial generators specified there, acting on all tests. Among lists of wave identities ruling out all normalized positive states finite on words, the least cardinality is $\aleph_0$. A single rejecting list may be chosen before specifying the state.
+\end{theorem}
+\begin{proof}
+The finite lower bound is Theorem~\ref{finiteimpl}. Work inside the ball of positive coefficient $\ell$ in the proof of Theorem~\ref{thm:wave}. For each closed box $K$ with rational endpoints compactly contained there and with nonempty interior, take a countable dense subset of the smooth tests supported in $K$. Such a space is separable by its embedding via all derivatives into a countable product of spaces of continuous functions on $K$. Close the union of these sets under the operators $A,E$ in that proof and under rational linear combinations. The resulting list $\mathcal D$ is countable and these operations preserve support. Require both wave identities on $\mathcal D$.
+
+Suppose a state exists. The spatial argument of Lemma~\ref{lem:spatialcontinuity} gives continuity of the single-field seminorms on some box. Shrink it to a rational box $K$ with interior. The Jacobi calculation of \eqref{eq:shearpowers} is now valid for every $f,g\in\mathcal D$ because it uses only finitely many compositions of $A$ and $E$ for each $r$. With $B(f,g)$ the symmetrized field product used there, we have
+\[
+       \omega([R_r,B(f,g)])=i\hbar\,\omega(X(f)X(L^r g)).
+\]
+We extend this scalar equality to all smooth $f,g$ supported in $K$.
+
+The right side is separately continuous by Cauchy--Schwarz. On the left hold $g$ fixed. Commute the varying $X(f)$ to the extreme right of $R_r B(f,g)$ and the extreme left of $B(f,g)R_r$. Each correction is a fixed moment times a multiple of $\int fg$. The two main terms are bounded in absolute value by $\|X(f)\|_\omega$ times norms of fixed words. With $f$ fixed, move $P(g)$ to the outside in the same way. This proves separate continuity without any continuity hypothesis for the quadratic fields. Density first in $f$ and then in $g$ gives the equality on the entire box for every $r$.
+
+Divide by $1+\|R_r\|_\omega$. The same pointwise bound $2\|B(f,g)\|_\omega/|\hbar|$ now holds on the complete test space of the box. The Baire estimate and the wave-packet contradiction of Theorem~\ref{thm:wave} apply unchanged.
+\end{proof}
+
+The count is for the additional wave equations. It retains the field algebra on all smooth tests. In particular the continuity argument may still form a smooth sum of countably many disjoint packets. Restricting the underlying field algebra itself to countably many symbols would change the problem.
+
+\subsection{The missing compactness hypothesis}
+Let $\mathcal W$ be the words of the free unital $*$-algebra on the generators, before quotienting by any test equations. Include the structural identities throughout. If there were finite constants $b_w$ for $w\in\mathcal W$ such that every finite set of wave tests had a normalized positive solution with $\omega(w^*w)\le b_w$ for all $w$, one solution would satisfy all tests. Indeed $|\omega(w)|\le\sqrt{b_w}$, and the product of the corresponding closed complex discs is compact. Normalization, positivity on squares, the moment bounds and vanishing on every word multiple of each relation are closed conditions in those coordinates. Every finite subfamily is satisfiable. Their intersection gives the desired state. Conversely a global state supplies its own bounds.
+
+In dimension at least two every proposed system of word bounds must therefore fail already on some finite set of tests and some finite list of bounds. The obstruction concerns uniform control as the tests increase. The unconstrained finite problems always have solutions.
+
+A sequential consequence uses Theorem~\ref{countable}. Enumerate its wave tests and choose any state solving the first $n$ for each $n$. Some fixed word $w$ must satisfy $\sup_n\omega_n(w^*w)=\infty$. Otherwise the pointwise suprema would supply bounds for all finite subsets of the rejecting list. This claim allows the offending word to depend on the sequence and permits the state to vary with $n$.

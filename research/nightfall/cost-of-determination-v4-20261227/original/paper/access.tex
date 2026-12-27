@@ -1,0 +1,33 @@
+\section{The cost of choosing the next test}\label{adaptive}
+\uhead{29}{Transcript cost}
+Under a deterministic policy any world agreeing on the labels $U(x)$ queried along the clean path at $x$ reaches the same leaf, by induction on the shared history. For absolute error $b$ a leaf suffices exactly at score diameter at most $2b$. The cost is optimized over admissible trees. Taking their union charges mutually exclusive branches, while pricing one path ignores the search.
+
+\subsection{When a choice must be continuous}
+Measure an unknown $x\in\mathbb R^n$ by $(a\cdot x)^2$. Success identifies $x$ up to a global sign. The row $a$ is a function of earlier readings. In the continuous model the oriented row is continuous on the set of attainable prefixes. The decoding map is unrestricted. Use the distance
+$\operatorname{dist}_{\pm}(x,y)=\min(\|x-y\|,\|x+y\|)$.
+
+\begin{theorem}[Choice of rows {\cite{W09}}]\label{realphase}
+For $n\ge2$ the exact cost on $\mathbb R^n$ is $n+1$ with arbitrary selection and $2n-1$ with continuous selection. On $r\le\|x\|\le R$ with $0\le r<R$, the best continuous worst-case error using $2n-2$ rows is $(R-r)/2$, attained in two batches. No fixed design with that many rows attains this error.
+\end{theorem}
+\begin{proof}
+Coordinate squares leave finitely many sign classes. A final row outside the finite union of hyperplanes orthogonal to candidate sums and differences separates them. For the converse, pad to $n$ rows. At any signal, if the rows of its realized path are singular, adding a suitable multiple of a kernel vector preserves the transcript and changes the class. Otherwise the first row is nonzero and, following a first reading one, the second row is independent of it. Choose a signal with both linear values one. On its full realized path solve the invertible system after reversing only the first linear value. The two signals give the same readings and therefore choose the same rows by induction. They are inequivalent.
+
+For continuous choices let $u,v$ run over spheres of radii $(R+r)/2,(R-r)/2$. The two signals $u+v,u-v$ belong to the annulus. At each stage take the average of its two rows evaluated on their respective actual histories. This average is continuous and invariant under either sign reversal, since opposite signals have the same histories. Split the stages into groups of sizes $p,q\le n-1$. Take inner products of the averaged rows with $u$ in the first group and $v$ in the second. These functions have a common zero. Indeed on the product of two real projective spaces they give a section of the direct sum of $p$ copies of the first tautological line and $q$ of the second. Its top Stiefel--Whitney class is
+$\alpha^p\beta^q\ne0$ in $\mathbb F_2[\alpha,\beta]/(\alpha^n,\beta^n)$, precluding a nowhere-zero section \cite{MS}. The empty list is immediate.
+
+At this zero, induction on the stages gives matching histories. The chosen rows then equal their averages and annihilate one of the two vectors, so the next squares agree. The distance of the two signals modulo sign is $R-r$. This proves the error and exact-count lower bounds. For $2n-1$ fixed rows take a Vandermonde frame with every $n$ rows independent. Equal squares partition the rows into annihilators of a sum and of a difference. One part spans.
+
+\pp{Attaining the error} Write $d=n-1$, $w_j=3^{j-1}$ and $\lambda=[2R(1+\sum_{j=1}^d w_j)]^{-1}$. First measure $x_j^2$ for $j\le d$ and let $m_j=|x_j|$. Take the next $d$ rows to be
+\[
+  a_i=e_i+\lambda\sum_{j\ne i,\,j\le d}
+      \frac{m_i^2 w_j}{\max(m_i,m_j)}e_j
+     +\frac{\lambda m_i^2}{4R}e_n .
+\]
+Set $0/0=0$. The quotient without its weight is at most $m_i$, giving continuity. In decoding choose $i$ with the smallest positive $m_i$ if any, and orient the signal so that $x_i=m_i$. Then $|a_i\cdot x-m_i|\le\lambda m_i^2(\sum w_j+1/4)<m_i/2$. Taking the positive root and subtracting $m_i$, then dividing by $\lambda m_i^2$, gives
+\[
+                 \sum_{j\ne i,\,j\le d} w_j\sgn x_j+x_n/(4R).
+\]
+Round to the nearest integer. The balanced ternary digits specify the remaining signs and the residual gives $x_n$. On the missing axis use its midpoint radius. This attains the stated error.
+
+For fixed rows with common unit kernel vector $e$, the signals $R(w\pm e)/\sqrt2$ for a perpendicular unit $w$ give an error at least $R/\sqrt2$. Otherwise split the rows equally. The two kernels contain nonparallel unit vectors, since a shared line would be a common kernel. Scale them to the two radii used above. Both sum and difference now lie strictly inside the annulus and have equal readings. A small common dilation keeps both inside and increases their separation beyond $R-r$.
+\end{proof}

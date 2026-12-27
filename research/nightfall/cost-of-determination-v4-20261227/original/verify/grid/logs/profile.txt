@@ -1,0 +1,5 @@
+PASS 128 literal common-record tests under erasures and substitutions
+PASS 6651 raw loss tables, jumps, reconstruction, price probes and every damage level
+PASS 65,536 four-label edge families, including empty family and empty edge
+PASS 2106 single-observable clean menus, full diagonal residual norms and partial traces
+PASS 8160 rank-one integer catalogue tests including impossible instances

@@ -1,0 +1,3 @@
+Match {'proposition': 24, 'lemma': 10, 'theorem': 63, 'corollary': 9, 'example': 4}
+Proof and equation checks {'manual': 21, 'proof': 81, 'equation': 59, 'align': 3, 'additional': 2, 'integral_proof': 1, 'five_proof': 1, 'power_proof': 1, 'intervention_proof': 1, 'noise_proof': 1, 'cone': 1, 'refs': 1}
+Explicit labels and bibliographic keys 303

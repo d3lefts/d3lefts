@@ -1,0 +1,139 @@
+\section{Identifying a state and recovering a qubit}\label{memory}
+In a fixed binary encoding \cite{Local,W11}, determination ($K$) uses classical descriptions of many marginals. Decoding ($Q$) must preserve entanglement with a reference using one surviving region.
+
+\subsection{A trace norm and a disc of compatible states}
+Let $c:V=\mathbb F_2^r\hookrightarrow\mathbb F_2^n$ be linear with columns $a_j\in V^*$. Choose a nonzero physical column $h$ and unit phases $\zeta(x)$. Encode a bit $t$ by
+\[
+ u_t=2^{-(r-1)/2}\sum_{h(x)=t}\zeta(x)|c(x)\rangle,\qquad W|t\rangle=u_t.
+\]
+Let $K$ be the least $k$ for which all marginals of size at most $k$ determine $W|+\rangle$ among all density matrices. Let $Q$ be the smallest size of one set $S$ on which a channel decodes every input to $W$. Set
+\[
+ M_S=\Tr_{\bar S}|u_0\rangle\langle u_1|,\quad
+ \nu_k=\max_{|S|\le k}\|M_S\|_1,\quad L=\min\{k:\nu_k>0\}.
+\]
+\begin{proposition}\label{decoder}
+For $k\ge1$ the optimum entanglement fidelity for maximally mixed input and the optimum worst-input entanglement fidelity both equal $(1+\nu_k)/2$. In particular $Q=\min\{k:\nu_k=1\}$.
+\end{proposition}
+\begin{proof}
+For any decoder $\mathcal D$ the two diagonal contributions to the fidelity on a maximally entangled pair are at most $1/4$ each. The others sum to $\Re\langle0|\mathcal D(M_S)|1\rangle/2\le\|M_S\|_1/2$ by duality and operator norm contraction of the unital adjoint. Tracing out the physical label kills $M_S$, so a maximizing set can include the label. Write $M_S=|0\rangle\langle1|\otimes B$. Choose a unitary $U$ with $\Tr(UB)=\|B\|_1$. Apply it conditional on label zero and retain the label. This multiplies the off-diagonals by $\nu_k$, giving a mixture of identity with probability $(1+\nu_k)/2$ and a phase flip otherwise. For reduced input $\rho$ the second branch contributes $|\Tr(\rho Z)|^2$, minimized at zero by the maximally mixed input.
+\end{proof}
+
+Write $I_g=\supp c(g)$ and $U_S=\Span\{a_j:j\in S\}$. Let $\eta(g)$ be the least $k$ such that for \emph{each} $\lambda\in V^*$ some $S\supseteq I_g$ of size at most $k$ has $\lambda\in U_S$. The set $S$ may depend on $\lambda$. Suppose the dual checks of weight at most $k$ generate $c(V)^\perp$, $\eta(0)\le k$, and the $g\in\ker h$ with $\eta(g)\le k$ span $\ker h$.
+
+\begin{lemma}[Disc or point]\label{disc}
+Under these conditions the compatible states are exactly
+\[
+ W\frac12\begin{pmatrix}1&z\\\overline z&1\end{pmatrix}W^*,
+ \quad |z|\le1
+\]
+if $k<L$, and only $z=1$ if $k\ge L$. If the conditions hold at $L$, then $K=L\le Q$.
+\end{lemma}
+\begin{proof}
+The dual Pauli $Z$ checks have expectation one, forcing support on the code span by positivity. The expectations of $X^{c(g)}Z^a$ read the Walsh transform of the entries $\rho_{x,x+g}$ at the character specified by $a$. For $\eta(g)\le k$ the whole transform is available, so inversion fixes these entries. The diagonal is uniform. In a Gram representation the fixed entries saturate Cauchy--Schwarz, hence after removing the target phases the normalized Gram vectors agree along every such edge. They are constant on each half. Only their common inner product $z$ across halves remains. A nonzero $M_S$ fixes it because the label makes the off-diagonal block $zM_S/2$ visible separately. If all $M_S$ vanish, dephasing gives a competitor even without the spanning hypotheses.
+\end{proof}
+
+\subsection{A fixed binary support}
+Identify seven-bit vectors and masks by the binary dot product, low bit first. With $h=64$ the eighteen physical columns are
+\[
+ 4,10,24,34,34,34,50,67,77,80,86,91,92,104,109,124,127,64 .
+\]
+Write $x=(a,b,c,d,e,q,t)$ in that order and form the binary polynomial
+\[
+ f(x)=bq(d+t)+b(a+d)(a+e)+cq(a+e+q)+at+cq+qt.
+\]
+Square brackets around $f$ mean its integer lift in $\{0,1\}$. The seven shifts crossing the label with minimum weight six and the nonzero kernel vectors of their retained columns are
+\[
+\begin{array}{c|rrrrrrr}
+ g_i&65&68&72&81&93&98&126\\
+ v_i&1&3&32&60&27&46&43 .
+\end{array}
+\]
+For each $i$, $\Delta_{g_i}\Delta_{v_i} f=1$ over $\mathbb F_2$. The minimum nonzero weight is five. Checks through four have rank eleven, $\eta(0)=3$, and the internal shifts with $\eta(g)\le7$ span $\ker h$. All these finite facts follow by enumerating the 128 masks. To compute $\eta(g)$ start with $U_{I_g}$ and repeatedly add to the current set its translates by individual columns. The number of rounds to fill $V^*$, plus $|I_g|$, is the required number. The implementation is in \texttt{verify/checks/memory.py}.
+
+\begin{theorem}[Four orders on the same eighteen sites]\label{fourorders}
+The possible pairs are precisely $\{6,7\}^2$. They occur as follows.
+\begin{center}\normalfont
+\begin{tabular}{@{}lccc@{}}\toprule
+Phase $\zeta(x)$ & $\nu_6$ & $K$ & $Q$\\\midrule
+$1$ & $1$ & $6$ & $6$\\
+$(-1)^{[x=0]}$ & $31/32$ & $6$ & $7$\\
+$i^{x_1}$ & $1$ & $7$ & $6$\\
+$(-1)^{f(x)}$ & $0$ & $7$ & $7$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+Coherence requires a cross shift supported in $S$. At seven sites one can add a column detecting $v_i$ to a minimum support. The resulting substring identifies the message. A diagonal unitary there removes the phases and translation by $c(g_i)$ swaps the halves. Thus $\nu_7=1$, and Lemma~\ref{disc} at seven and dephasing below six give both ranges.
+
+At a minimum support there is only one cross shift. The trace pairs $x$ with $x+g_i$ and groups the 64 messages of the zero half into 32 pairs $x,x+v_i$ occupying distinct rows and columns. Each contributes
+\[
+ 2^{-6}\left|\zeta(x)\overline{\zeta(x+g_i)}+
+     \zeta(x+v_i)\overline{\zeta(x+v_i+g_i)}\right|.
+\]
+Constant phases give one in total. The weight-six-or-less translations span $V$, so their $X$ checks and the dual checks fix the uniform state. The cubic phase cancels every pair by the second difference identity. A single sign change cancels exactly one pair per minimum support. In this case shifts $1,39,43,46,59$ with $\eta\le6$ span $J=\ker64\cap\ker34$. The Gram argument leaves four unit vectors on $V/J$. The two visible translations $27,65$ generate this quotient. For each, the sums of phase ratios in the four cosets are $30,30,32,32$ in some order. The target expectation maximizes the weighted sum of real inner products, so all four vectors coincide.
+
+\pp{A perfect decoder before full identification}
+Consider the phase $i^{x_1}$ with $x_1=a$. The shift $68$ flips exactly the columns at positions $1,8,10,12,14,18$, namely
+\[
+                    (4,67,80,91,104,64).
+\]
+Their common kernel is $\{0,3\}$. The shift has low bit zero, so $\zeta(x)=\zeta(x+68)$ for every message. The two terms in each pair above are both one, and the 32 contributions give $32\cdot 2/64=1$. The last column is the physical label. Proposition~\ref{decoder} therefore gives a perfect decoder on those six sites, and the minimum cross weight rules out five.
+
+To test determination, partition the messages instead by physical column $34$. The only shift crossing this split through weight six is $27$, with columns $34,34,34,80,104$. Its phase ratio is a constant times character $1$. That character on the zero half is represented by masks $1$ or $35$. Neither is in the support span even after one additional column, since $1+\langle34,80,104\rangle$ contains no physical column and does not contain zero. Every cross Pauli coefficient on this split vanishes. Dephasing across it preserves the data but changes the state. The alternative lies outside the original logical promise. Thus this same preparation has $Q=6$ and $K=7$.
+\end{proof}
+
+\subsection{Synchronization and the price of coupling}
+Use $m$ private six-bit messages with one common $t$, repeating the first seventeen columns per block and including a single final label $64$. The number of sites is $17m+1$. Put $b=5m+1$.
+
+\begin{theorem}\label{sync}
+For $m\ge2$ the attainable integer pairs are exactly $b\le K\le Q\le b+m$. For phases factoring over blocks conditional on $t$, the curves $w_s=\nu_{b+s}$ are exactly the nondecreasing log-concave sequences in $[0,1]$ ending at one.
+\end{theorem}
+\begin{proof}
+A cross shift needs at least five private sites per block. On a minimum support the kernel is the direct sum of the $m$ corresponding private $v_i$ directions. Adding one detecting column per block suffices to identify the message. Local dual checks generate the global dual since they enforce each local code with the same physical label. A private generating shift of internal cost seven realizes every character at total cost at most $7+3(m-1)\le b$ by treating the other blocks at zero shift. The label coefficient may be assigned to any block. Thus Lemma~\ref{disc} gives $K=L$ and the stated bounds.
+
+Conditional products make the partial trace factor, with multiplicative trace norms. Order the best local minimum-support visibilities $q_1\le\cdots\le q_m$. At most $s$ blocks can receive an extra site. Upgrading the $s$ smallest factors to one is optimal and gives $w_s=\prod_{j>s}q_j$. For $\zeta_j=\exp(i\theta_j[f])$, $0\le\theta_j\le\pi$, the two integer phase differences in each local pair have opposite parity. One is zero and the other is $\pm1$, so $q_j=\cos(\theta_j/2)$. This realizes every factor. Conversely set $q_s=w_{s-1}/w_s$ when the denominator is positive and zero otherwise. Log-concavity orders the factors. Taking $j$ zero factors and $\ell-j$ strictly intermediate ones gives $(K,Q)=(b+j,b+\ell)$.
+\end{proof}
+
+\subsection{A coupled phase outside the product region}
+For $m=2$ use $i^{[f_1+f_2]}$ with binary addition inside the brackets. The three values become
+\[
+              \left(\frac{15+17\sqrt2}{64},\,2^{-1/2},\,1\right).
+\]
+Through $b+1$ sites at most one cross shift fits, since two would differ on at most two positions. One minimum block forces cancellation to modulus $1/\sqrt2$ by pairing along $v_i$, attained by fully resolving the other block. At $b$ each fibre has four points. Two contributions are $1$, and two are $\pm i$. The latter agree precisely when the two local changes along the kernel vectors agree, by the second difference identity. The seven local flip counts on 64 messages are $24,24,24,24,24,24,32$. The largest agreement probability is $(3/8)^2+(5/8)^2=17/32$. Weighting $1/\sqrt2$ and $1/2$ accordingly gives the first entry. It exceeds the square of the second, which excludes every conditional product phase.
+
+\subsection{The full two-block region}\label{couple}
+\begin{theorem}[Coupled phases]\label{triangle}
+For two synchronized blocks the possible triples are exactly $(y,x,1)$ with $0\le y\le x\le1$. Products give precisely $y\le x^2$. For any $m\ge2$ and $0<a<1$ there is a phase with $\nu_k=a$ on $b\le k<b+m$.
+\end{theorem}
+\begin{proof}
+For the last assertion take the real halves $U,T$ of the product of the cubic signs. Theorem~\ref{sync} gives zero visibility below $b+m$. Choose a minimum cross shift $g$ and write $V=X^{c(g)}U$. The signed amplitudes of $V$ and $T$ have the same magnitudes on the same strings. Their inner product vanishes by testing the $U,T$ cross term against the supported shift. Thus $U,aV+i\sqrt{1-a^2}\,T$ are normalized halves with uniform absolute amplitudes. Below $b+m$ only the $V$ term contributes to the partial cross trace. Its unscaled norm is one on $I_g$ by trace duality. Below $b$ all cross traces vanish and at $b+m$ full rank suffices. The constant-visibility construction was proposed in the NIGHTFALL mathematical review credited in \cite{Three}.
+
+For two blocks use the corresponding local $U,V,T$ in each, with shift $81$. The sign $p=T/V$ on the one half is balanced by orthogonality. Write $q$ for the sign in the other block. Give the zero half the product of the two $U$ amplitudes, and the one half the product of the $V$ amplitudes multiplied by an arbitrary table of phases $Z(p,q)$. Average over two independent uniform signs. Then
+\[
+ \nu_b=|\avg Z|,\quad
+ \nu_{b+1}=\max\{\avg_p|\avg_q Z|,\avg_q|\avg_p Z|\}.
+\]
+Indeed at a minimum block the $T$ cross term vanishes, and the $V$ term has norm at most one, attained at the chosen shift. Expand in $1,p,q,pq$. With one upgraded block the other still has minimum size. The surviving upgraded amplitudes are multiplied by the conditional mean. At most one cross shift fits there, so the trace norm is at most the sum of the absolute paired contributions. Extending the chosen shift to full rank gives distinct rows and columns and attains this sum.
+
+Take $Z=\exp(i\alpha(p+q)+i\beta pq)$ for $\alpha,\beta\in[0,\pi/2]$. Direct summation gives
+\[
+ x=\max(\cos\alpha\cos\beta,\sin\alpha\sin\beta),\qquad
+ y^2=\cos^4\alpha\cos^2\beta+\sin^4\alpha\sin^2\beta .
+\]
+At fixed $0<x<1$ set $\cos\alpha=x/\cos\beta$. Increase $\beta$ from zero to $\tfrac12\arcsin(2x)$ if $x\le1/2$ and to $\arccos x$ otherwise. On this interval $\cos\beta\ge x$ and $\sin\beta\cos\beta\le x$, so the first branch gives $x$. At the endpoint $\alpha+\beta=\pi/2$ or $\alpha=0$. Thus $y$ varies continuously from $x^2$ to $x$. Products already supply the rest by Theorem~\ref{sync}.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=5.3cm,y=3.6cm]
+\fill[teal!15] (0,0)--(1,0)--plot[domain=1:0,samples=80](\x,{\x*\x})--cycle;
+\fill[ochre!16] (0,0)--(1,1)--plot[domain=1:0,samples=80](\x,{\x*\x})--cycle;
+\draw[ink] (0,1)--(0,0)--(1,0);\draw[thick,ochre] (0,0)--(1,1);
+\draw[thick,teal] plot[domain=0:1,samples=80](\x,{\x*\x});
+\foreach \v in {0.5,1}{\draw (\v,0)--++(0,-.025)node[below,font=\scriptsize]{$\v$};\draw (0,\v)--++(-.018,0)node[left,font=\scriptsize]{$\v$};}
+\node[below left,font=\scriptsize]at(0,0){$0$};
+\node[below]at(.5,-.12){$\nu_{b+1}$};\node[left]at(-.13,.5){$\nu_b$};
+\fill[ink] (.70711,.610025) circle[radius=2.2pt];
+\draw[slate] (.70711,.610025)--(1.11,.61);
+\node[anchor=west,text width=6.3cm,align=left,font=\small]at(1.14,.61){\textbf{Coupling expands the attainable region.}\\[3pt]The marked triple from the binary sum has $x=1/\sqrt2$ and $y=(15+17\sqrt2)/64$. Products reach the teal region up to $y=x^2$. Coupled phases also fill the band up to $y=x$.};
+\end{tikzpicture}
+\end{center}

@@ -1,0 +1,30 @@
+\section{Certifying a class of inputs at once}\label{shuffle}
+\subsection{Comparison records and forced patterns}
+In a permutation, a consecutive $k$-shuffle is an interval whose positions can be partitioned into $k$ subsequences of a common length $t\ge2$ with identical relative orders. The subsequences themselves need not be consecutive. The test language can certify many permutations with one partial order of comparisons.
+
+\begin{theorem}[Consecutive shuffles {\cite{W15}}]\label{shuf}
+The least lengths forcing a consecutive four-shuffle and five-shuffle are $20$ and $31$, respectively.
+\end{theorem}
+\begin{proof}
+The following witnesses, read across each list, give the lower bounds.
+\[
+\begin{aligned}
+ &(1,17,2,4,16,15,14,8,9,10,11,12,7,6,5,13,18,3,19),\\
+ &(1,26,2,25,24,10,11,12,13,23,22,16,15,14,9,17,18,\\
+ &\hspace{29mm}19,20,21,8,7,6,5,27,28,29,4,30,3).
+\end{aligned}
+\]
+For each possible interval group the $t$-subsets by their pattern. For each group take the least uncovered position, try all remaining subsets containing it and recurse on the complement. An empty remainder accepts. This checks all 24 and 55 intervals respectively with no acceptance.
+
+For the upper bound use the window graph of Bevan, Elvey Price and Felsner for Bouvel's problem \cite{Bouvel}. Set $w=2k$. Enumerate all permutations of length $w$ and discard a window if its positions admit a perfect matching of increasing pairs or of decreasing pairs. Keep each remaining permutation as a distinct edge from its first $w-1$ pattern to its last $w-1$ pattern, labelled by its comparisons. Every avoider of length $n$ gives a walk of $n-w+1$ edges.
+
+Place the comparisons of successive edges on successive windows. A subset with all comparisons known has a forced pattern in every extension. Thus the preceding covering recursion can certify a shuffle common to every realization of the walk. First use only the supplied comparisons for triples. For any unresolved walk take transitive closure, then try triples and quadruples. The entire computation is the following finite tally.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+$k$ & $n$ & Windows & Edges & Walks & Direct triples & Further quadruples\\\midrule
+4&20&40,320&2,632&302&302&0\\
+5&31&3,628,800&132,764&107,480&107,472&8\\\bottomrule
+\end{tabular}
+\end{center}
+No additional triples are needed after closure. For reproducibility, start the walk count at one per vertex and replace each count by the sum over outgoing edges of head counts for $n-w+1$ rounds. The sum matches a separate traversal in \texttt{verify/checks/shuffle.cpp}. The traversal discards a prefix only when its last vertex has no extension to the required length, using longest-path lengths after verifying acyclicity. Every walk has a certificate. Taking an initial segment handles all greater lengths.
+\end{proof}

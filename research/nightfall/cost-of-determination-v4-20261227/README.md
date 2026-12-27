@@ -1,0 +1,11 @@
+# The Cost of Determination — v4 exact source and review custody
+
+Devin J. Wright, NIGHTFALL Research, 27 December 2026. Latest intended peer-review version as of 23:10 UTC: 135 pages, main argument pp. 5–65; generous typography and dedicated title page. No artificial page cap. The active primary is undertaking the end-to-end referee pass; this archive does not assert its conclusion.
+
+Author ZIP: 436,768 bytes, SHA256 6c776537623487c398b1830ad42614d0f733782e968f010002b5645f098f779d. All 188 exact original UTF-8 members are retained in [original/](original/); all ZIP CRCs and 187 SHA256 manifest entries matched. Every original Git blob compared exactly after constructing the v4 tree. No author source edits.
+
+Distributed PDF: 1,254,013 bytes, SHA256 ee471ea1256225301e5842f3453a5d9b4c417bdbbb4f60f01bbf3b6359dc0104, exact match to DISTRIBUTED_PDF.sha256. Clean reference build SHA256 0ed9b1d0989ccd834436b6a6de6acc27cd4f8af932c3525571e6a98eb3a76f73; as in the original README the two files differ by provenance metadata. No independent PDF build in this session.
+
+[Independent comparison receipt](independent_compare.log) verifies all 106 numbered results and four examples, marked proof/equation passages, 303 explicit label/reference keys against the shipped v3 register. The register is byte-identical to the Compact register that was independently reconstructed against the actual v3 author archive. All verification scripts, inputs, expected outputs, verify.sh and requirements.txt are byte-identical to the [previous independently fully replayed Compact](../cost-of-determination-compact-20261227/README.md); 25 of the 188 author files differ from Compact and none are under verify/. Thus the prior exact full native replay (including sanitizer) transfers to the unchanged tests, and v4 source comparison was freshly executed. No fresh repeat of all test stages, no new Lean kernel replay, no human peer review or worldwide priority claim.
+
+[Scoped Sections 21–23 referee supplement](SCOPED_REFEREE.md) preserves the three-way transfer and offers two clarity edits, a precise zero-variance diagnostic and 360 independent exact finite checks. These are companion notes, not edits to the manuscript.

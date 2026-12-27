@@ -1,0 +1,32 @@
+\section{Independent noise on the square}\label{app:noise}
+We prove Theorem~\ref{noise} in the notation of Sections~\ref{signs} and~\ref{noisy}. The noise acts separately on each reported density matrix.
+\begin{proof}
+Put $a=\Tr(\rho\sum_R X_R)/9$. The sign table gives the triangle of possible $(a,t)$ with vertices $(1,1),\allowbreak(1/9,-1/3),\allowbreak(-1/3,1/3)$. In particular ignoring the record costs $2/3$. The estimate $(1+9a)/18$ has bias at most $4/9$, and each rectangle expectation varies by at most $2\epsilon$. Individual forbidden-mask expectations give $2\epsilon$ error once six sites are available. On all nine sites the spectral range of $T$ gives $4\epsilon/3$.
+
+On seven sites take two rectangles with union of size seven and symmetric difference a forbidden mask. Average their commuting joint $+1$ projectors over symmetries to measure $p=(1+2a+t)/4$. On eight sites use two forbidden masks whose symmetric difference is a rectangle to get $p'=(1+a+2t)/4$. Each probability changes by at most $\epsilon$. Evaluating at the three vertices gives
+\[
+  |t-(4p/5-7/45)|\le16/45,\qquad |t-(p'-2/9)|\le2/9 .
+\]
+On a parallel triple, average the joint $+1$ projectors of two independent rectangle signs in each strip. Their product is the third. The average probability $(1+3a)/4$ estimates $a$ within $4\epsilon/3$, giving the last upper bound.
+
+\pp{Realizing all lower pairs} In the product $X$ basis with signs $s_i$ write $u=\sum_R s_R$, $v=\sum_B s_B$, $s_J=\prod_{i\in J}s_i$. At each point of the triangle the law with density $1+au+tv$ relative to uniform signs is nonnegative, by the three types in the sign table. It has the given means. Two true regional marginals have a common noisy report exactly when their distance is at most $2\epsilon$, by the triangle inequality and the midpoint.
+
+Starting from $(1/9,-1/3)$ take a displacement $(h,d)$, $0\le d\le4/3$, where $h=(2d-16/9)_+$ for all rows except $j=9$, for which use $h=2d/3$. These paths stay in the triangle. Marginalization retains precisely the terms supported in the report. Thus the distance on $S$ is
+\[
+          2^{-10}\sum_{s\in\{\pm1\}^9}|h u_S(s)+d v_S(s)| ,
+\]
+with sums restricted to masks in $S$. The maxima in the successive rows of the table are
+\[
+ 0,\quad h/2,\quad d/2,\quad \max(d/2,5d/4-8/9),\quad
+ \max(d/2,d-4/9),\quad 3d/4,\quad 3h/4 .
+\]
+For an explicit finite check sum first by counts of $(u_S,v_S)$ for the 512 subsets. Compare at $d=0,8/9,32/27,4/3$ and the three intervening midpoints, as in \texttt{verify/checks/noise.py}. On each interval the maximum of the distance functions is convex. Equality with the indicated affine piece at the two endpoints and the midpoint implies equality throughout. Maximizing $d/2$ subject to the distance bound proves the table.
+
+The even masks form a binary linear code $C$. Each sign string restricts to a character $\chi$ of $C$. Replace its product state by $|C|^{-1/2}\sum_{x\in C}\chi(x)|x\rangle$. Tracing out $\bar S$ leaves only differences in $C$ supported in $S$, so the reduction depends only on the character there. Distinct restrictions are perfectly distinguished by the contained flips. The product-sign distribution conditioned on a character is uniform on its fibre. Its projection onto $S$ is uniform given the restriction, since the annihilator of the projected kernel consists exactly of those contained masks. Thus the two mixtures give identical distances on every region. This proves both promised versions. Under the two promises together a product vector supported on the code is a computational basis vector, as no single-bit difference is allowed. Every separable mixture supported there has $t=0$.
+
+\pp{Necessity of the layout} At the last-row optimum put $d=8/9+4\epsilon/3$ and $h=8\epsilon/3$. The signed half-difference $Z=(hu+dv)/2$ has uniform mean zero, mean absolute value one and sign $\sgn v$, by the sign table. If rectangle $R$ is seen only singly or missed, perturb to
+\[
+                 Z'=Z+\delta(s_R+v/18)
+\]
+for sufficiently small $\delta>0$. The sign remains unchanged and the absolute mean remains one, since $\avg(\sgn(v)s_R)=-1/8$ and $\avg |v|=9/4$ under uniform signs. The densities $|Z'|\pm Z'$ give a pair. No eligible region retains a term of $v$. Single-rectangle regions have original distance $h/2<2\epsilon$, so every reported distance remains feasible. The half-gap increases by $\delta/18$. At $\epsilon=0$ the same argument applies to a missed rectangle. Consequently at positive nonsaturating noise every rectangle must occur in a strip. In the three by three array indexed by row pairs and column pairs this means covering every cell by full rows or columns. A missing row and a missing column would leave their intersection uncovered. One parallel family is necessary.
+\end{proof}

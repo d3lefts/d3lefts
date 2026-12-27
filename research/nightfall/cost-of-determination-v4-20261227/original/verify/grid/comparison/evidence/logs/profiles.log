@@ -1,0 +1,5 @@
+PASS all 168 isotone maps on three labels with values 0, 1, 2 incl. positive baselines
+PASS 810 feasible price and certificate tasks, all three-label clutters, zero prices allowed
+PASS same price, proof and optimum menu BC. AD passes only the second task
+PASS 1024 direct joint receipt risks, two overlapping jumps, h=2..5
+PASS single-component receipt radii, h=2..5 and d=0..6

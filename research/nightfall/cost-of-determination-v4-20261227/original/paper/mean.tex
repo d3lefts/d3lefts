@@ -1,0 +1,9 @@
+\section{Statistical prediction from a record}\label{stat}
+\uhead{27}{Average loss}
+Given transcript $Y$, let $X,X'$ be conditionally independent posterior draws, in a finite model or whenever regular conditional copies exist. Completing the square, then expanding the difference conditionally, gives for $f\in L^2$
+\[
+   \inf_d\avg (f(X)-d(Y))^2
+   =\avg\,\mathrm{Var}(f(X)\mid Y)
+   =\tfrac12\avg\bigl(f(X)-f(X')\bigr)^2 .
+\]
+By orthogonality an extra report $Z$ reduces the loss by $\avg(\avg[f\mid Y,Z]-\avg[f\mid Y])^2$. For the product of two independent fair signs, either sign alone gives zero gain but both together remove all loss. Thus stopping at zero gain can miss exact recovery. Section~\ref{sec:mixtures} uses influence and information about a latent variable instead.

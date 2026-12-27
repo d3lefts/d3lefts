@@ -36,3 +36,7 @@ The 129-page *The Cost of Determination* already incorporates the general stabil
 ## Compact peer-review baseline
 
 [Archived exact 74-page Compact source and independent replay](../cost-of-determination-compact-20261227/README.md). The real v3-source comparison and full native suite passed. [Preflight](../cost-of-determination-compact-20261227/PREFLIGHT.md) verifies the existing Appendix D.1 hyperlink to Hashimoto et al. Lemma 3.4 and optionally adds formal bibliography metadata; no missing mathematical dependency found.
+
+## v4 live peer-review baseline
+
+[Exact 135-page v4 source custody](../cost-of-determination-v4-20261227/README.md): normalized result/proof comparison freshly passed, all computational evidence byte-identical to independently replayed Compact. No page cap. [Scoped §§21–23 check](../cost-of-determination-v4-20261227/SCOPED_REFEREE.md) retains the field bridge, clarifies erasures and individual missed-mode witnesses; no end-to-end verdict.

@@ -1,0 +1,173 @@
+\section{The five-grid exchanges}\label{app:five}
+We prove the price-proof count in Theorem~\ref{res:18}. A tuple is written $(x,y)$, with both indices in $\mathbb F_3^5$. A slice fixes $x$. Its two-column cells are prescribed values of a pair of coordinates of $y$. The number $L$ counts earlier classes, $B$ counts classes in tier two and $r=q-L$.
+\uhead{42}{Two arrays and one missing pair}
+For a word set $A\subseteq\FF_3^5$ lift every $w\in A$ to all tuples $(x,x+w)$. A tier-$i$ label sees as many lifted tuples as there are words satisfying its $i$ prescribed differences. The remaining choices of either coordinate fix $x$ uniquely.
+
+\sub{Eighteen words for the interior}
+Add a common trit modulo three to each of the following, using every shift.
+\[
+ \mathtt{00000}\quad\mathtt{00112}\quad\mathtt{01022}\quad
+ \mathtt{01201}\quad\mathtt{02210}\quad\mathtt{02121}
+\]
+For any two columns the six differences show each trit twice. Thus every ordered pair appears twice after shifting. Each label in tiers 0 and 1 hits 18 and 6 lifted tuples respectively. Every remaining label hits at most two. This gives $4{,}374$ witnesses.
+
+Allow also the deletion of a single witness. Write $w$ for the number retained and $N_0=216{,}981{,}504$ for the cost of all early classes. They supply $Lw$ hits. If a menu skips $a$ early labels and adds $b$ others, it can pass only if
+\[
+      Lw-5a+2b\ge (L+r)w,\qquad
+      N_0-a+b\ge N_0+\lceil rw/2\rceil .
+\]
+For $w=4{,}374$ this proves the full price throughout. At $r=1$ rounding gives the same result for $w=4{,}373$.
+
+\sub{Eleven words for saturation}
+\begin{center}\ttfamily
+12020\quad 20022\quad 12112\quad 00011\quad 22101\quad 00100\\
+01122\quad 10202\quad 21210\quad 02221\quad 11001
+\end{center}
+Every two-column pattern occurs and every three-column pattern occurs at most once. At $r=B$ start with all labels through tier two. Each removed label costs at least one witness hit, and each later or empty label restores at most one. The original purchase hits every witness exactly $q$ times, so a cheaper one cannot pass.
+
+\bd{Necessity.} Pad a smaller covering slice to ten words. Each column has counts $4,3,3$, giving 60 agreements over pairs of words. Each column pair has one repeated cell, so $\sum\binom{a}{2}=10$ over agreement counts $a$. Since $a\le1+\binom{a}{2}$, the total is at most $45+10$. Thus at least $11\cdot243$ witnesses are required.\qedx
+
+\uhead{43}{A ten-for-nine exchange}
+\res{Proposition}{18.1}{} For $7\le r\le B-6$, the lower bound $4{,}374$ has a direct proof. Take a slice with fewer than 18 words. Since all cells are met, some cell contains a unique word. Rename symbols and positions to put that word at $00000$ and its cell at $y_1=y_2=0$.
+
+Use classes specifying every $x$ coordinate and two $y$ coordinates. On this slice each cell is one physical label. There are $14^2\,4^3=12{,}544$ distinct copies of each such partition, since a line of a prescribed orientation has four copies. Write $z_i=\one_{\{y_i=0\}}$ and $a=\sum_i z_i$. Start from all earlier tiers and $r$ marginal classes, reserving seven bought and six unbought classes for these changes.
+
+\begingroup\small\renewcommand{\arraystretch}{1.22}
+\noindent\begin{tabularx}{\linewidth}{@{}lYrr@{}}\toprule
+\bd{Action}&\bd{Counts on this slice}&\bd{Labels}&\bd{Classes}\\\midrule
+Remove&$4z_1z_2$ from distinct copies&4&4\\
+Remove&$z_1(1-z_5)+z_2(1-z_5)+z_5(1-z_3)$&6&3\\
+Add&$(1-z_3)(1-z_4)$&4&1\\
+Add&$z_1z_3+z_1z_4+z_2z_3+z_2z_4+z_4z_5$&5&5\\\bottomrule
+\end{tabularx}
+\endgroup
+
+The term $z_1(1-z_5)$ removes the labels for $(y_1,y_5)=(0,1),(0,2)$ in one class. In contrast the four identical incidences $z_1z_2$ use distinct copies. Subtracting the first two rows from the last two gives
+\[
+             \Delta(y)=\tfrac12(a-1)(a-2)-5z_1z_2.
+\]
+Off the exceptional cell this is nonnegative for every integer $a$. Inside that cell the unique witness has $a=5$, giving $\Delta=1$. No other slice loses hits. The cheaper purchase still passes every witness, contradicting sufficiency. Thus every slice contains at least 18 words.\qedx
+
+\note{\bd{Where the endpoints enter.} Close to the first demand there may be too few bought classes for this exchange. Close to the last there may be too few unused classes. The two directions call for different ways of rearranging the same cells.}
+
+\uhead{44}{Covering sixteen words}
+\res{Lemma}{18.2}{} Any set of at most 16 ternary words of length five is covered by eight two-coordinate cells. Any set of at most 17 can be covered twice by 17 cells, counting repetitions.
+
+\pf Pad to 16 distinct words. Join two if they agree in at least two positions. One cell covers either an edge or a singleton. Three words in one cell will be called a triple. For a graph on $n$ vertices the Tutte--Berge formula gives
+\[
+ n-2\nu=\max_{S}\{\operatorname{odd}(G-S)-|S|\},
+\]
+where $\nu$ is the matching number and $\operatorname{odd}$ counts odd components. We use the small enumerations specified in \loc{46}.
+
+\bd{Cuts.} One vertex from each component gives independent anchors. There are at most six. If at least five components remain, every component is a singleton. Indeed any additional vertex sees at most one of five selected anchors. It cannot see just one, and the unique possible vertex seeing none could only be isolated, since there is no second such vertex. Thus cuts requiring five or more components below are impossible. For $s=|S|$ in these cuts the graph has at least $n-(6-d)$ remaining vertices when the required excess of odd components is $d$. In each use this number exceeds six.
+
+\bd{Ten words cost at most six cells.} Four disjoint edges suffice. Otherwise $d\ge4$ forces $s=0$ and four odd components. Their sizes are $(1,1,1,7)$, $(1,1,3,5)$ or $(1,3,3,3)$. The latter two are excluded by \loc{46}. In the first case every seven opposite the three singleton anchors fit in three cells. Cover the singletons separately.
+
+\bd{Thirteen words cost at most seven cells.} A triple leaves ten. Without a triple, a matching of six suffices. Otherwise $d\ge3$. At $s=0$ there are three odd components. Merge any even component into an odd one. At $s=1$ there are four odd components. All resulting groups have no cross edges and no triple. The tests in \loc{46} exclude all these sizes.
+
+\bd{Sixteen.} A triple leaves thirteen. The case without a triple is proved in \loc{45}. Finally pad to 17, choose two words sharing a cell by pigeonhole, and omit first one and then the other. Two eight-cell covers plus the shared cell give two hits everywhere.\qedx
+
+\uhead{45}{Completing an odd component}
+\st{Proof of Lemma~\ref{res:18.2}, continued.} Suppose 16 words contain no triple and there is no perfect matching. For a Tutte--Berge cut of size $s$, at least $s+2$ odd components remain. In any fixed two-column projection the nine cells have capacity two. Different components occupy disjoint cells, since a shared cell is an edge.
+
+Exactly $18-(16-s)=s+2$ slots are vacant. Every odd component accounts for at least one, since its occupied cells cannot all be full. Consequently there are exactly $s+2$ odd components. Each has one singly occupied cell in every projection. There are no empty cells and all other cells are full.
+
+\sub{One extra row fills all ten projections}
+In a given odd component each column has exactly one symbol of odd multiplicity. To see this, pair it with any other column and sum the projected counts. The unique singleton cell identifies that odd symbol. These five odd symbols therefore form a word whose every two-coordinate projection lands precisely on the corresponding singleton. Add that word to its component.
+
+We have constructed an 18-row array with index two. Every occupied cell within each component now has both rows there. Initially we allow repeated rows. Fix an indexed row and let $a$ count its agreements with each of the other 17 rows in turn. Each symbol occurs six times per column, and each pair of columns supplies one further matching row. Hence
+\[
+    \sum a=25,\qquad \sum\binom a2=10,\qquad
+    \sum \frac{(a-1)(a-2)}{2}=10-25+17=2 .
+\]
+The last summands are nonnegative integers. Four or more agreements would already contribute at least three, so all rows are distinct.
+
+\sub{Why a split is impossible}
+Within one component a positive symbol multiplicity is even. If it were two, the two rows would have to match in every other column because their projected cells are full within that component. They would coincide. Every positive multiplicity is therefore at least four. Six occurrences cannot be split between two components.
+
+Every symbol in any column occurs together with every symbol of any other column. They must all lie in the same component. This contradicts the existence of at least two odd components and proves the perfect matching assertion.\qedx
+
+\refnote{This part uses only the projection counts and the matching formula. Finite enumeration is used in the smaller residual problems and in the exchange across two slices.}
+
+\uhead{46}{Small cuts and bridges}
+\st{Separated groups.} A group is a nonempty set of distinct words. Different groups may have no pair agreeing twice. Choose one anchor per group. Generate independent sets of anchors from $00000$ by adjoining each admissible word and identifying equivalent sets. For every row permutation rename symbols separately in each column by first appearance, sort the columns, and keep the lexicographic minimum. This removes exactly the symmetries of column permutation, symbol relabeling and row permutation. Deleting a row shows inductively that every orbit occurs.
+
+For one through seven anchors the numbers of orbits are $1,2,5,2,1,1,0$. For the unique five-anchor orbit, scanning the other 238 words gives one with zero neighbors and none with one. Assign anchors to groups in every order. Fill each group in increasing word order, excluding the anchors, neighbors of other groups and, where required, a third occurrence in any cell. The following counts refer to possible \emph{size lists} and how many admit a completion.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+\bd{Odd group sizes, in increasing order}&\bd{Lists}&\bd{Feasible}\\\midrule
+Ten in four groups, largest at most five&2&0\\
+Twelve in four groups, no triple&5&0\\
+Thirteen in three groups, no triple&5&0\\\bottomrule
+\end{tabularx}
+\end{center}
+Opposite three anchors the five possible pool sizes are $0,12,6,0,0$. For each of the $\binom{12}7=792$ seven-subsets, branch on the ten cells containing its least remaining word, remove the covered words and recurse. All admit a three-cell cover.
+
+\res{Lemma}{18.3}{ (bridge)} If $A,B\subseteq\FF_3^4$ each show every symbol in every column, some cross pair agrees at least twice.
+
+\pf Otherwise normalize a word of $A$ to $0000$. Pick a word of $B$ with zero in each specified position. Each has no other zero. For all $8^4$ choices retain as candidates for $A$ the words agreeing at most once with each pick. Only 16 lists still show every symbol. Force $0000$ and every unique provider of a column symbol. In all 16 cases the words compatible with these forced rows fail to show every symbol in $B$.\qedx
+
+\refnote{The script \texttt{verify/grid/boundary/small.py} carries out the full finite reductions. The tests do not assume that words within one separated group form a clique.}
+
+\uhead{47}{Saving one witness, and only one}
+\st{First demand, $r=1$.} Choose an optimal purchase with one tier-two class fixing all $x$ and two $y$ coordinates. On any single slice its nine labels form a partition. Removing the nine and reinserting at most eight cells from Lemma~\ref{res:18.2} rules out $|Y_x|\le16$. Each new cell is a label from a spare class of the required shape.
+
+Suppose $|W|\le4{,}372$. At least two more slices have size 17 than have size above 18, since the total deficit relative to 18 per slice is at least two. Order the 243 row indices cyclically with consecutive words differing in just one coordinate. Start with $0,1,2$. Given a cycle $v_i$ indexed from zero, replace $v_i$ by its three extensions in last-coordinate order $-i,1-i,2-i$ modulo three. Successive blocks meet at the same last trit, including the wrap since the cycle length is divisible by three.
+
+Deleting $b$ heavy slices leaves at most $\max(1,b)$ runs. Thus two size-17 slices are joined by a simple path with only size-18 interiors. Choose consecutive such endpoints within a run.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \x/\a in {0/17,2.7/18,5.4/18,8.1/17}{
+ \fill[mist,rounded corners=2pt] (\x,0) rectangle ++(1.96,1.12);
+ \node[ink] at (\x+.98,.78){\a};\node[teal,font=\sffamily\scriptsize] at (\x+.98,.33){16 left};}
+\foreach \x in {1.68,4.38,7.08}{\draw[copper,very thick] (\x,.56)--++(1.28,0);\fill[copper](\x,.56)circle(2.5pt);\fill[copper](\x+1.28,.56)circle(2.5pt);}
+\node[align=left,anchor=west,text width=4cm,font=\small] at (10.44,.56){Three shared labels\\replace four local ones.};
+\end{tikzpicture}
+\end{center}
+At an edge changing coordinate $j$, prescribe a common $y_j$ symbol. Each endpoint slice restricted to it shows every symbol on each remaining axis, by the two-column covering condition. Lemma~\ref{res:18.3} supplies words agreeing in two more places. Use one label fixing $y_j$ instead of $x_j$, fixing $x$ elsewhere, and fixing both entries at the two further agreements. It covers both chosen witnesses. At an internal vertex choose the outgoing symbol different from the incoming word's value at the outgoing axis. This uses distinct words there.
+
+On $v$ path vertices withdraw $9v$ labels from the original class. After the bridges, 16 designated words per vertex remain. Replace by at most $8v+v-1$ labels. Extra hits outside the path are harmless. Even $9\cdot243-1$ new labels fit the spare copies of any one shape. The saving contradicts sufficiency. Thus $4{,}373$ is exact.\qedx
+
+\uhead{48}{Reversing the exchange}
+\st{Interior with room to add.} Let $2\le r\le B-17$. Suppose some slice has at most 17 words. Buy two copies of a class fixing $x$ and two $y$ coordinates. Omit 17 classes reserved for the replacements, then fill the other $r-2$ places arbitrarily. Withdraw both nine-label partitions on this slice. The double cover in Lemma~\ref{res:18.2} restores the two hits per witness with at most 17 labels, a strict saving. Repeated cells use distinct class copies.
+
+\st{Interior with room to remove.} Let $10\le r<B$. If some slice has at most 17 words, use Lemma~\ref{res:18.4} below to select ten cells with disjoint traces on it. Buy those labels' ten separate classes and leave one more class of the same all-$x$ orientation unused. Remove the ten labels on the slice. Each witness loses at most one hit. Add the nine labels on this slice from the unused class. Again there is a saving. Both exchanges leave other slices unchanged.
+
+These intervals overlap and cover the entire interior. Together with the constructions in \loc{42} and \loc{47} this proves Theorem~\ref{res:18} subject to the following finite lemma.
+
+\sub{A packing on a short slice}
+\res{Lemma}{18.4}{} If $Y\subseteq\FF_3^5$ meets every two-coordinate cell and $|Y|\le17$, ten distinct cells have pairwise disjoint traces on $Y$.
+
+\pf Pad to 17 distinct words. Disjointness persists upon restriction. Mark each word occurring alone in some cell and call the marked set $S$. At least one is marked because nine cells cannot each contain two words. If two marked words agree twice, take the nine cells of that projection and replace their common cell by one singleton cell for each word. This gives ten.
+
+Otherwise $S$ is independent. Each of its $s$ words can supply a singleton trace. Call a cell \emph{plain} when it avoids $S$. Every plain cell contains at least two of the remaining $17-s$ words, since a singleton there would itself be marked. The enumeration in \loc{49} finds $10-s$ disjoint plain traces for every possible remainder. Adjoining the $s$ singleton traces finishes the proof.\qedx
+
+\note{\bd{The change at capacity.} The second exchange requires exactly one unused partition. Its disappearance at $r=B$ is why the proof based on eleven words per slice becomes sufficient there.}
+
+\uhead{49}{Checking every remaining table}
+For each independent anchor orbit in \loc{46}, enumerate sets $T$ of $17-s$ words outside $S$ hitting every plain cell at least twice. This relaxes the requirement that $S$ be exactly the singleton words. The computation checks disjoint traces only in the plain cells. No numerical optimization tolerance enters the proof.
+
+\sub{A bound that can be verified before branching}
+Assign nonnegative integer weights $w_c$ to the plain cells and zero to the rest. Put $M=\max_v\sum_{c\ni v}w_c$. If $n_c$ words already chosen meet $c$, the remaining budget is
+\[
+ D=(17-s)M-2\sum_c w_c
+ -\sum_{\text{chosen }v}\left(M-\sum_{c\ni v}w_c\right)
+ -\sum_c w_c\max(0,n_c-2).
+\]
+Each added word spends its load deficit and any new excess. This cost never decreases for an unchosen word. A valid completion ends at zero, so discard a branch with negative budget or too few affordable words. At a deficient cell branch on the first incident word still to be selected, excluding all earlier possibilities. If no deficiency remains, enumerate \emph{all} extensions to the required size. At a full table branch over disjoint traces.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{.99\linewidth}{@{}lYrr@{}}\toprule
+\bd{$s$}&\bd{Initial budgets by orbit}&\bd{Tables}&\bd{Failures}\\\midrule
+1, 2&$-4$ and $-2,-5$&0&0\\
+3&$-2,0,-10,-24,-8$&0&0\\
+4&$11{,}960,\ 0$&182&0\\
+5&$35{,}974$&2,762&0\\
+6&$36{,}000$&13,476&0\\\midrule
+&\bd{Total}&16,420&0\\\bottomrule
+\end{tabularx}
+\end{center}
+A second program works directly from residual demand. It chooses all still-needed providers of a deficient cell together, pruning when the best remaining row scores cannot cover the outstanding weighted sum. The two sorted lists agree entry for entry. A separate trace test branches on whether to skip a word or take a trace containing it.
+
+\refnote{These counts fix one representative for each marked set orbit. Completions are labeled, with no further symmetry quotient. The data in \texttt{verify/grid/boundary/d2.in} are checked against the generated orbits. Theorem~\ref{res:18} uses this finite computation.}

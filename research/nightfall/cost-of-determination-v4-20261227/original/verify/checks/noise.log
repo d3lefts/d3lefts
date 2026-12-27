@@ -1,0 +1,13 @@
+eligible 478 marginals, maximum distance curve passed
+order 1 10 marginals, maximum distance curve passed
+order 2 46 marginals, maximum distance curve passed
+order 3 130 marginals, maximum distance curve passed
+order 4 256 marginals, maximum distance curve passed
+order 5 382 marginals, maximum distance curve passed
+order 6 466 marginals, maximum distance curve passed
+order 7 502 marginals, maximum distance curve passed
+order 8 511 marginals, maximum distance curve passed
+order 9 512 marginals, maximum distance curve passed
+projector count 18 bias 16/45
+projector count 9 bias 2/9
+all nine strict perturbation directions passed

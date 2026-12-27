@@ -1,0 +1,50 @@
+\section{Integral designs and combinations across degrees}\label{app:integral}
+\subsection{Proof of Theorem~\ref{res:universal}}
+Use the group $D$, the required distance $d$ and the local dimensions $g_p$ of Section~\ref{integral}.
+
+\textbf{Proof.} The criterion gives the lower bound by evaluating the dual space. Write $D=\mathbb Z^r\oplus T$ with $T$ finite. Assume $D\ne0$, as the empty list handles zero. Repeating $G$ generators $d$ times bounds the maximum $n$ by $dG$. Outside torsion primes and $p\le dG$, if $r>0$, evaluation of polynomials of degree below $r$ at $r+d-1$ distinct points attains Singleton. This generic value cannot exceed the bound at a prime attaining $G$. Thus finite searches suffice.
+
+Use $n$-row encoding matrices, padding by zero rows. At each $p\mid |T|$, choose such a matrix with $g_p$ columns. Lift the last $g_p-r$ coordinates rowwise to $T_p$, the primary summand, and prescribe the first $r$ columns modulo $p$. For $r=0$ this finishes the proof. For $d=1,2$ use $G$ invariant-factor generators, appending their sum for $d=2$. These meet Singleton. For $D=\mathbb Z$ repeat a generator $d$ times.
+
+Otherwise $h=n-d+1\ge r+1$. Indeed a torsion prime forces this by Singleton. In the free case $r\ge2$, equality $h=r$ would give a binary systematic code with $d-1$ parity positions. Every unit message must have all parity bits set, so the sum of two has weight two, impossible for $d\ge3$.
+
+\textbf{Tail argument.} In the space of $n\times r$ matrices let $Z$ be the union of loci where some $h$ rows have rank below $r$. Each locus has codimension $h-r+1\ge2$ over every field by the determinantal dimension formula. At a torsion prime, the prescribed free block avoids $Z$ because the full surviving matrix has independent columns. Impose those exact residues by CRT. Elsewhere the bad fraction satisfies
+\[
+ b_p\le \binom nh\left(1-\prod_{j=0}^{r-1}(1-p^{j-h})\right)
+       =O(p^{-(h-r+1)}),\qquad b_p<1
+\]
+where strictness follows from local feasibility. In centered boxes, the density meeting all tests through $B$ beyond the torsion primes is $c\prod_{p\le B,\ p\nmid |T|}(1-b_p)$ with $c=\prod_{p\mid |T|}p^{-nr}$. The upper density lost to larger primes is bounded by the \textbf{unconditional} upper density of matrices reducing into $Z$ at some $p>B$. This tends to zero by the \href{https://arxiv.org/pdf/2009.05862\#page=14}{Ekedahl sieve, Lemma 3.4}. Hence the full density is the positive limiting product. Attach the primary lifts to any good matrix. Enumeration by height with Smith tests on all surviving sets terminates. $\square$
+
+The joint sieve adds finitely many overlapping submatrix conditions to the \href{https://arxiv.org/abs/1803.08785}{rectangular unimodular density problem}. No independence among submatrices is used.
+
+\subsection{The simultaneous comparison}
+
+For cochain maps $f:A\to B$, $g:C\to D'$ of bounded finite free complexes, use $X[1]^i=X^{i+1}$ with negative differential and $\mathrm{Cone}(f)=B\oplus A[1]$ with upper-right entry $f$. Suppress tensor symbols. Take the cone of the map
+\[
+ \mathrm{Cone}\big(AC\xrightarrow{(f,-g)} BC\oplus AD'\big)
+ \xrightarrow{(g,f,0)} BD'.
+\]
+This total cofibre identifies with $\mathrm{Cone}(f)\otimes\mathrm{Cone}(g)$. From the tensor to the displayed double cone, on a summand with shift flags $x,y\in\{0,1\}$ for $A,C$ and unshifted first degree $i$, multiply by $(-1)^{iy+xy}$. Indeed the tensor signs of the two internal maps are $(-1)^x,(-1)^{i-x+y}$ and those of the active $f,g$ edges are $1,(-1)^{i-x}$. Conjugation gives $(-1)^{x+y},(-1)^{x+y+i}$ and $(-1)^y,1$, respectively, as required. This construction compares the homotopy pushout to the final vertex. A cone on $f\otimes g$ is a different construction.
+
+For a complex $E$ put $D_E=\bigoplus_j H^j(E)$. Record free ranks and dimensions of $H^j(E)[p]$ as coefficients of $z^j$ in $R_E,T_{E,p}$, and put $G_{E,p}=R_E+T_{E,p}$. At a fixed prime,
+\[
+ R_{E\otimes^{\mathbf L} F}=R_E R_F,\qquad
+ G_{E\otimes^{\mathbf L} F,p}=G_{E,p}G_{F,p}+z^{-1}T_{E,p}T_{F,p}.
+\]
+
+\subsection{What survives cancellation}
+
+\textbf{Proof of the composition formula.} Split each cochain group onto the next boundary group, which is free. Diagonalize the inclusion of boundaries into cycles in each degree by Smith form. This decomposes the complex into free singletons and scalar pairs, allowing contractible units. Two torsion pairs with cohomology of orders $a,b$ in degrees $i,j$ tensor to the two-generator Koszul complex. A unimodular change reduces the scalars to $(\gcd(a,b),0)$. Thus cyclic groups of that gcd order occur in degrees $i+j$ and $i+j-1$. A free singleton only shifts its partner. Counting summands proves both identities without assuming a canonical splitting of the \href{https://stacks.math.columbia.edu/tag/0H7V}{Künneth sequence}. $\square$
+
+\textbf{Pooled price.} Permit evaluations of an arbitrary homomorphism on $D_E$, including sums across degrees. For rationally acyclic $E_1,\ldots,E_L$, every $R$ vanishes. Iteration and evaluation at $z=1$ give
+\[
+ N(D_{\bigotimes_i^{\mathbf L}E_i};s,t)
+ =\max_p N_p\left(2^{L-1}\prod_i G_{E_i,p}(1),d\right).
+\]
+If reports must stay within a degree, the cost is instead the sum over degrees of their individual optima. An adversary may concentrate the full budget on any one degree, and independent designs suffice.
+
+\textbf{Scalar example.} Place $\mathbb Z\xrightarrow{p^{a_i}}\mathbb Z$ in degrees $0,1$ with $a_i\ge1$. This places the ordinary degree-zero map's cone one degree higher, using shift $[-1]$ up to sign. In the exterior model the differential wedges with the vector of scalars. Change basis to $(p^{\min a_i},0,\ldots,0)$. The remaining $L-1$ exterior generators give
+\[
+ H^j\cong(\mathbb Z/p^{\min a_i})^{\binom{L-1}{j-1}}\quad(1\le j\le L).
+\]
+For $L\ge2$ the alternating sum of lengths vanishes by $(1-1)^{L-1}$, while the error-free count is $2^{L-1}$. At $p=2$, one corruption requires $2^{L-1}+L$ reports for $L\ge3$. Indeed $m\le L-1$ supplies too few points, and $2^{L-1}+L\le2^L-1$ then holds. For $L=1,2$ the counts are $3,5$.

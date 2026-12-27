@@ -1,0 +1,90 @@
+\subsection{A coordinate that carries variance}\label{quad}
+For independent coordinates write $X^{(i)}$ for $X$ with coordinate $i$ independently resampled and put $I_i(f)=\tfrac12\avg(f(X)-f(X^{(i)}))^2$. Interaction degree at most $d$ means a sum of terms each depending on at most $d$ coordinates, with $L^2$ closure on general products. Conditioning on all but $i$ gives $I_i(f)=\avg\operatorname{Var}(f\mid X_{-i})$. It measures what is lost by withholding $i$, whereas observing $i$ first can have zero gain.
+
+\begin{theorem}[Quadratic influence {\cite{W02}}]\label{quadthm}
+On an arbitrary product probability space, if $|f|\le B$ almost surely and its interaction degree is at most two, then
+\[
+  \operatorname{Var}(f)^2\le
+  \big[2\sqrt3(1+\sqrt2)+8\beta\big]^2 B^2\sup_i I_i(f),
+  \qquad \beta=11901/50000 .
+\]
+The coefficient is below $105.42$. The exponent two on the variance cannot be lowered for $B=1$.
+\end{theorem}
+\begin{proof}
+First use finitely many finite alphabets, discarding their null atoms. Write $f-\avg f=\sum_i h_i+\sum_{i<j}h_{ij}$ with the summands centered separately in each argument. This is the orthogonal decomposition obtained by subtracting the constant and the two singleton projections from each two-variable projection.
+
+\pp{Assigning each interaction} Write $b_{ij}=\max|h_{ij}|$. Along a matching, $\sum b_{ij}\le4B$. Indeed take a maximizing entry $(a,b)$ of each pair term. Averaging its rectangle difference
+\[
+ h_{ij}(a,b)-h_{ij}(a',b)-h_{ij}(a,b')+h_{ij}(a',b')
+\]
+over independent primed letters returns the entry. Choose primed letters giving absolute difference at least $b_{ij}$. Compare the equal mixtures on opposite diagonals, ordering the two experiments for positive gain. Use independent matched pairs and leave the other laws fixed. Marginals agree so only matched terms contribute. Their gains sum to at most $2B$ and each is at least $b_{ij}/2$.
+
+Greedily accept disjoint edges by decreasing amplitude. Give both endpoints of each accepted edge its amplitude as $c_i$ and set the unused costs to zero. Assign each rejected edge to an endpoint that blocked it and each accepted edge to either endpoint. Then $\sum c_i\le8B$ and $b_{ij}\le c_i$ for every edge assigned to $i$.
+
+\pp{A pointwise sum} At fixed $x$ put $U_i=h_i+\sum_{j\ne i}h_{ij}(\,\cdot\,,x_j)$ in the centered space $L^2(\mu_i)$, interchanging arguments where needed. Independently switch each coordinate, with probability $t$, to a maximizer of its section through $x$. Repeat with minimizers. The difference of the expected scores is $r(t)=ut+vt^2$, bounded by $2B$ in absolute value, and $u$ is the sum of the section ranges. With $s=\sqrt2-1$,
+\[
+ 2\sum_i\|U_i\|_2\le u=\frac{r(s)-s^2r(1)}{s(1-s)}
+ \le4(1+\sqrt2)B .
+\]
+The first inequality is the variance bound by one quarter of the squared range.
+
+\pp{An interpolation estimate} For independent centered Hilbert vectors $Y_j$ of norm at most $c$, set $Z=\sum Y_j$, $s=\sum\avg\|Y_j\|^2$, $a=\|h\|$ for a fixed vector $h$, $e=a^2+s$, $u=\avg\|h+Z\|$. Then
+\[
+                       \sqrt e\le\sqrt3\,u+\beta c.
+\]
+Indeed $\avg\|Z\|^4\le3s^2+c^2s$ by expansion, since only repeated indices survive and each two-index contribution is at most six times the product of the second moments. Further,
+$|\avg\langle h,Z\rangle\|Z\|^2|\le acs$ by centering. Expansion and H\"older give
+\[
+ e^3\le u^2\avg\|h+Z\|^4
+ \le u^2(3e^2-2a^4+4acs+c^2s).
+\]
+The estimate is immediate for $\sqrt e\le\beta c$. Otherwise put $x=a/\sqrt e$, $v=\beta c/\sqrt e$. On $[0,1]^2$ one has
+\[
+ 3-(1-v)^2\left[3-2x^4+4xv(1-x^2)/\beta+v^2(1-x^2)/\beta^2\right]\ge0.
+\]
+Here is a finite rational certificate of this last inequality. On the current rectangle substitute the increasing affine maps from the unit square, and write $p_{ij}$ for the resulting monomial coefficients. Test all 25 coefficients
+\[
+        b_{kl}=\sum_{i\le k,\,j\le l}p_{ij}
+          \frac{\binom ki\binom lj}{\binom4i\binom4j},\qquad 0\le k,l\le4 .
+\]
+These are coefficients in the tensor Bernstein basis, whose functions are nonnegative and sum to one. If a coefficient is negative bisect both sides and repeat on all four children. Starting at the unit square gives 37 terminal boxes, 921 positive coefficients and four zeros. The exact recursion is in \texttt{verify/checks/audit.py}. Substitution in the moment inequality proves the estimate.
+
+\pp{Summation} Use only terms assigned to $i$ in $U_i$ and retain its singleton. Denote the resulting second moment by $e_i$ and mean norm by $u_i$. Orthogonality gives $\sum e_i=\operatorname{Var} f$ and $e_i\le I_i(f)$. Conditional expectation over the omitted neighbors gives $u_i\le\avg\|U_i\|_2$. Hence
+\[
+ \sum_i e_i\le\sqrt{\max I_i(f)}\sum_i\sqrt{e_i}
+ \le \sqrt{\max I_i(f)}\left(2\sqrt3(1+\sqrt2)B+8\beta B\right).
+\]
+Conditional expectation onto finite coordinate partitions preserves the bound and degree and commutes with averaging out any coordinate. The corresponding influences cannot increase. Such conditional expectations approximate $f$ in $L^2$ by cylinder density, giving the general result. The mean of $n$ independent fair signs has variance $1/n$ and every influence $1/n^2$.
+\end{proof}
+
+\subsection{Replacing a hidden variable by an observable query}
+A distribution $\nu$ on a finite Cartesian product can be a mixture of product laws. Define
+$C_W(\nu)=\inf I(\Theta;X)$ over such representations, using natural logarithms. The infimum is attained by a finite mixture. Indeed the vector consisting of a product law and its entropy ranges over a compact set. Its convex hull records the observed law and the conditional entropy. Maximize the latter at fixed observed law and apply Carath\'eodory's theorem.
+
+\begin{theorem}[Original-coordinate simulation {\cite{W01,W04}}]\label{sim}
+Fix $d\ge1$ and $0<\varepsilon,\delta<1$. For any globally $[0,1]$-valued score $g$ of interaction degree at most $d$, there is a deterministic tree of depth $O_{d,\varepsilon,\delta}(1+C_W(\nu))$ reading original coordinates with
+$\Pr_\nu\{|\widehat g-g|>\varepsilon\}\le\delta$. This order in $C_W$ is necessary already for certain one-query quantum acceptance probabilities at fixed accuracy.
+\end{theorem}
+\begin{proof}
+We use two product estimates from \cite[Lemmas 3.1 and 3.2]{W01}, based on the influence argument of \cite{Turt}. First, at each word $x$ there are $a_j(x)\ge0$ of sum at most $K_d=\pi^2d^2/2$ with $|g(x)-g(y)|\le\sum_{j:x_j\ne y_j}a_j(x)$. Second, if a degree-$D$ score under a product law has variance above $\tau$, some influence is at least
+$\gamma_D=\sqrt{3\tau^5/(12500(\pi^2D^2)^6)}$.
+The quadratic estimate of Theorem~\ref{quadthm} concerns degree two directly. Here introducing a label can increase the degree.
+
+Condition on any reached history. The remaining coordinates have laws $p_{\theta j}$ independent given the posterior label, with mixed marginal $q_j$. In seed $j$, draw $R_j\sim q_j$ and couple each $Y_{\theta j}\sim p_{\theta j}$ maximally to $R_j$, using separate conditional draws given $R_j$. Use independent seeds, independent of $\Theta$. Then $G=g(Y_\Theta)$ has degree at most $d+1$ on this new product, since each original term adds at most the label.
+
+Let $\gamma=\gamma_{d+1}$, $w=\gamma/(16K_d)$ and $\eta=\gamma/(512d^2)$. When the conditional variance exceeds $\tau$, either some coordinate has posterior average product influence at least $\gamma$, or
+\[
+             \avg_\Theta\operatorname{TV}(p_{\Theta j},q_j)^2\ge\eta^2w
+             \quad\text{for some }j .
+\]
+Indeed a seed influence equals the first quantity. If the second alternative fails, the set of coordinates with variation above $\eta$ contains each $j$ with probability at most $w$ over the label. From $R$ change just these coordinates to their coupled values. The expected squared score change is at most $K_dw$ by the weights at $R$ and independence of $R$ and the label. Conditional on the label, the remaining changes are independent pairs with mismatch probabilities at most $\eta$. Write each pair law as $(1-\eta)$ times a diagonal law plus $\eta$ times a probability law. Replacing $\eta$ by $t$ in all mixtures gives a polynomial in $t$ for the expected squared change, of degree at most $2d$, zero at zero and in $[0,1]$ on $[0,1]$. Markov's derivative inequality after rescaling bounds it at $\eta$ by $4d^2\eta$. The label influence is at most $\avg(G-g(R))^2\le2K_dw+8d^2\eta<\gamma$. This proves the dichotomy.
+
+On each node let $L$ be the posterior average of $\sum_j\avg_{p_\theta}|g(X)-g(X^{(j)})|$ over the remaining coordinates. The potential
+\[
+                L/(2\gamma)+I(\Theta;X_{\rm rem})/(\eta^2w)
+\]
+uses the law at that node. Reading the indicated coordinate reduces the expected potential by at least one. For the first term, the read coordinate vanishes, its absolute difference dominates its squared difference and all other terms are preserved in expectation by conditional independence. For the second, the chain rule removes $I(\Theta;X_j)$, which dominates twice the mean squared variation by Pinsker's inequality. Neither term increases in expectation. Initially $L\le K_d$. Stop when variance is at most $\tau=\varepsilon^2\delta/2$. The expected query count is at most the initial potential. Truncating at the ceiling of twice this budget divided by $\delta$ and reporting conditional means gives the claimed bound by Markov and Chebyshev. Impossible branches can terminate immediately. An acceptance probability for $T$ standard oracle queries has degree at most $2T$ by expanding amplitudes and squaring.
+
+\pp{Linear necessity} Take even $k$, $M=2^k$, two sign strings $a,b$ of length $M$ and orthogonally normalized Walsh matrix $H$. The score $(1+a^\top Hb/M)/2$ is obtained by one combined phase query on two branches, applying $H$ on the second and interfering. Under the promise $a^\top Hb/M=\pm1$ the randomized distinction cost is $\widetilde\Omega(2^{k/4})$ by Girish and Servedio \cite{Girish}. Thus for $q=\lfloor 2^{k/8}\rfloor$ and large $k$, minimax gives a law under which every deterministic depth-$q$ binary decision tree succeeds with probability at most $2/3$. Sample
+$L=\lceil288(1+2^q\log(4M))\rceil$ independent inputs from it. There are at most $(4M)^{2^q}$ such trees by padding. Hoeffding's inequality and a union bound give a sample on which all success rates are at most $2/3+1/24$. The empirical law has $C_W\le\log L=O(q)$ by its point-mass decomposition. At $\varepsilon=\delta=1/4$, thresholding an estimate gives success at least $3/4$. Thus depth exceeds $q$, and the upper bound implies $C_W=\Theta(q)$ along this family.
+\end{proof}
