@@ -23,6 +23,12 @@ For q=H−d, d=1,2, replace the nine removed cells in a deficient slice by ten d
 
 [Proof and exact replay](rounding/README.md). If a balanced certificate W0 has cap λ for marginal/later labels and ≥λ+t hits per earlier label, then delete t witnesses. For excess r above earlier-tier demand, aggregate hits and integer cost give a price lower bound P_early+rc−floor(rt/λ), exactly the required price if rt<λ. At λ=2,r=t=1, this proves an upper certificate size 4373 at q=319489. Exact graph checks certify all 153 two-deletion perfect matchings, 18 one-deletion Hamilton cycles and 180 directed cross-slice adjacency degrees. Any further deletion fails for this specific W0; the other three lower-end demands require all W0. In general balanced OA18 slices, connected nonbipartite regularity gives a perfect 2-matching after a single deletion, so the simple deletion trick cannot close r=2..4.
 
+## Further structural restrictions on low-end certificates
+
+- [General bicriticality](rounding/GENERAL_BICRITICALITY.md): any distinct-word index-two OA18 projection graph and any globally two-hit-balanced witness arrangement is bicritical. Exact deletion-minimality follows for all such balanced arrangements, not just the example.
+- [Small-deficit completion](rounding/NEAR_BALANCED_COMPLETION.md): any capacity-two witness arrangement at deficit t≤3 meeting all boxes completes to a distinct global balanced arrangement. Except the one-point rounding improvement for r=1, such small deletions cannot certify the lower demands.
+- [Sharp weighted singleton obstruction](weights/README.md): a deficient slice with one singleton cell and all pair-cell masses ≤2 has weighted total at most 52/3, sharp over unrestricted singleton-allowed supports. This rules out a pure cap-two weighted incidence proof of an improvement at r=3,4, but not more general integer certificates.
+
 ## Earlier source-pinned findings for integration
 
 - [Edition 22 price audit and independent exchange](https://github.com/d3lefts/d3lefts/tree/eb232d47bf9c194ea32324c988c9e11e5ec3af41/research/nightfall/edition22-priority-audit-20261227): calibration reverse theorem, exact repetition/exclusion damage envelope, weighted covering/orthogonal-array price mechanism, original ten-for-nine and additional 13-for-12/16-for-15 local exchanges. Four author audit replays and new integer receipts verified.
