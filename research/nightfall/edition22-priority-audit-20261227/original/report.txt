@@ -1,0 +1,861 @@
+PAGE 1
+NIGHTFALL  / RESEARCH                          PRIORITY AUDIT / EDITION 22
+
+
+
+
+01   /   Research memorandum   /   27 December 2026
+
+What survives the priority search?
+
+Manuscript by Devin J. Wright, NIGHTFALL Research
+
+Recovery, Optimization, and Certification, Edition 22
+
+The strongest claim concerns the whole error profile
+
+The two bounds in Theorem 15 have close coding precedents. Its distinctive feature
+is the order of the quantifiers. Prescribe any increasing clean error profile. Two fixed
+decision systems realize it and attain opposite limits for every purchase and damage
+budget at once. This is the strongest general statement to send for outside review.
+
+
+
+Claim                   Priority assessment                        Read
+
+Theorem 15            Strongest general candidate. Compare the           p. 10–p. 11
+                       simultaneous realizations with known bounds for a
+                          single group of words.
+
+Theorem 14            Strongest concrete candidate. An array              p. 6–p. 9
+                         characterizes the fewest physical pairs that
+                          establish a purchase price.
+
+Recursive equivalence  A useful synthesis with direct prior results for its    p. 2–p. 4
+                    main operations. A short proof alone loses
+                        information.
+
+Theorems 7, 8, 13     The weighted observable is worth highlighting.      p. 5
+                     Prime incidence is established. The exact
+                            certificate count is specific to this catalogue.
+
+
+ A result developed during this audit. For five grids, the argument gives an exact
+  minimum of 4,374 physical pairs across 1,003,508 of the 1,003,520 demands in tier
+  two. Replacing ten labels by nine forces at least two witnesses per projected cell.
+  The argument and its scope appear on p. 8.
+
+
+
+
+
+Assessment of the 42-page private draft. The search found no earlier match for the two full statements under
+
+the same hypotheses. This is a provisional literature judgment. The additional proofs were developed with AI
+
+assistance and still require independent review.
+
+
+Distinguishability  /  Research memorandum  /  27 December 2026                                   1
+
+PAGE 2
+NIGHTFALL  / RESEARCH                          PRIORITY AUDIT / EDITION 22
+
+
+
+
+02   /   Recovery   /  Theorems 2–5
+
+Which data determine one another?
+
+Let I contain m labels. Given a world, every combination of its allowed clean reports is
+possible. Each question has a bounded real score and a public message. A decoder may
+choose its answer separately for each receipt and message. Use absolute loss.
+
+For two admissible cases with the same message let E be the labels where the allowed
+reports are disjoint. Let aE be the supremum of the half-gaps of the scores for this row,
+with missing entries set to zero. Put q = 1 + s + 2t for s located erasures and t arbitrary
+substitutions. Splitting disagreements between the two cases and taking the midpoint
+of the remaining score range give
+
+               rq(U) = max  aE,    g(M) = r1(I \ M) = max aE.
+                          |E∩U|<q                     E⊆M
+
+The radius of the information in a receipt is classical [01]. Costed test collection already
+requires repeated separation between readings of different states [02].
+
+The least table has an exact antecedent
+
+The jump table puts g(E) at a set where it exceeds zero and every proper-subset value,
+and zero elsewhere. Dubois, Faux, Prade and Rico give exactly this least solution and
+the full interval of solutions in Definition 5 and equations (2)–(3) [03]. For a positive
+baseline keep the empty entry separately, subtract g(∅) and normalize by the positive
+range. A constant profile needs only its baseline. Transfer to damaged queries follows
+because |E ∩U| < q is downward closed in E.
+
+What the price oracle actually supplies
+
+With budget m, set prices to 1 on U and m + 1 outside. The affordable purchases are
+precisely the subsets of U. The answer at tolerance b is yes exactly when r1(U) ≤b.
+Varying U, b recovers g.  Conversely g determines feasibility, hence every additive
+minimum. This is an information equivalence with potentially exponential enumeration
+and exact real thresholds.
+
+
+  At a strict threshold g(E) > b, a jump admits a physical pair with this row and
+  half-gap above b. The supremum need not itself be attained. This is how a
+  numerical profile gives actual witnesses.
+
+
+
+
+
+At a fixed tolerance the minimal rows above threshold form a clutter. Expand each demand by deleting fewer
+
+than q labels and minimize by inclusion. The minimal purchases and the expanded tests are mutual blockers [04].
+
+
+Distinguishability  /  Research memorandum  /  27 December 2026                                   2
+
+PAGE 3
+NIGHTFALL  / RESEARCH                          PRIORITY AUDIT / EDITION 22
+
+
+
+
+03   /   Certification   /   Proposition 6
+
+The proof becomes a recovery task
+
+At a fixed tolerance retain the minimal rows E. Each has an actual witnessing pair
+because the relevant supremum strictly exceeds the tolerance.  Suppose a feasible
+purchase of finite price C is exhibited. Let V consist of all cheaper purchases. For E ∈E
+put
+
+        SE = {V ∈V : |V ∩E| < q},      hprice = min{|J| : [ SE = V}.
+                                                        E∈J
+Replacing V by all failing purchases gives hall. Either calculation counts physical pairs
+in this proof system. The verifier may still need exponential time.
+
+Three exact readings of this formula
+
+Optimization.  The selected constraints preserve the full optimum. Calafiore calls a
+smallest such subfamily an essential set. Geng, Xie and Modarresi extend the framework
+to nonconvex problems [05][06].
+
+Certification. On an input mask of enabled rows, ask whether all cheaper purchases
+fail. At the all-ones input a smallest 1-certificate has size hprice. Monotonicity lets
+the verifier turn all unspecified rows off. This is ordinary input certificate complexity
+[07]. Minimal conflicts, hitting sets and optimal unsatisfiable subsets supply related
+algorithms [08][09].
+
+Recovery.  Give a reference world target 0 and every V ∈V target 1. Test E returns
+zero on the reference and 1SE(V ) elsewhere. A test list permits exact recovery precisely
+when it is a cover. The construction can be applied again.
+
+
+ A shortest proof cannot reconstruct the original task. With unit prices and
+  q = 1, compare rows AB, BC, CD with AB, CD. Both optima are two, both admit
+  purchase BC, and both have the same shortest proof AB, CD. Purchase AD fails
+  only the first. The complete pair counts are three and two.
+
+For the two examples take a separate message for each listed row. In that message the
+two world scores are 0 and 1, and exactly the reports in the row distinguish them. Thus
+the example is realizable with deterministic bits at zero tolerance.
+
+
+
+
+
+Proposition 6 measures a shortest witness list given an upper construction. Nothing in the counterexample
+
+contradicts Theorem 4, which retains the complete family of queries.
+
+
+Distinguishability  /  Research memorandum  /  27 December 2026                                   3
+
+PAGE 4
+NIGHTFALL  / RESEARCH                          PRIORITY AUDIT / EDITION 22
+
+
+
+
+04   /   Audit extension   /  A reverse construction
+
+Encoding the entire profile in proof costs
+
+A stronger recursive statement is available if the verifier records the optimum after
+each possible witness list. Here is an exact finite construction with a fixed calibration
+constraint. It is additional to Edition 22.
+
+Claim.  For any nonnegative increasing g on 2I, fix K > 2g(I) and let B contain the
+empty set and every nonempty jump. There is a single unit-demand experiment with
+candidate witnesses indexed by I. Always retain a calibration pair requiring a nonempty
+purchase. If C(U) is the minimum price satisfying that pair and the witnesses U ⊆I,
+then
+
+                        C(U) = K −g(I \ U)  .
+
+The minimum number of auxiliary labels in this model is |B|.
+
+Proof. Give label B ∈B price K −g(B). It hits the calibration pair and the witnesses
+i /∈B. These are real pairs. Use a public message for each witness and one for calibration,
+each with two cases of scores 0 and 1. Include the message in the world. A label returns
+the score bit on messages it hits and zero elsewhere. At zero tolerance this gives exactly
+the required rows.
+
+The empty-set label always suffices. Every two labels cost more than K. An optimal
+singleton has B ⊆I \ U of greatest weight, proving the formula.  Conversely the
+calibration-only optimum forces every single label to cost at least K −g(I) > K/2, since
+each one hits calibration. Thus each optimum is a singleton. A label missing precisely
+B has discount at most g(B) by testing I \ B. Each nonempty jump therefore forces its
+own label. The full list forces one missing nothing.                   □
+
+What this adds to the equivalence
+
+Minimizing the cost of selecting witnesses U that establish C(U) ≥K −b recovers the
+original clean optimization at tolerance b. The construction keeps the baseline and
+allows arbitrary witness prices. It uses a new experiment. The universal calibration is
+essential to the stated size proof.
+
+
+
+
+
+Meir, Bachrach and Rosenschein already represent monotone subadditive costs by weighted covers [10]. Here the
+
+shift makes the restricted-list cost subadditive after one sets its uncalibrated empty value to zero. The efficient
+
+description by jumps is a direct consequence of [03].
+
+
+Distinguishability  /  Research memorandum  /  27 December 2026                                   4
+
+PAGE 5
+NIGHTFALL  / RESEARCH                          PRIORITY AUDIT / EDITION 22
+
+
+
+
+05   /   Other results   /   Scope of the search
+
+Where the physical realization matters
+
+Theorem 7. A single Hermitian observable realizes every increasing weighted omission
+profile on the full state space. For m labels and J > 0 jumps, the construction uses
+m + 1 + ⌈log2 J⌉qubits. For jump E let PE = Z0 Qi/∈E Zi. Use
+
+                 O = X g(E) |E⟩⟨E| ⊗PE.
+                             E
+
+Label i supplies the joint marginal omitting data qubit i. The available terms can be
+evaluated exactly. Orthogonal tags make the norm of the remaining operator the largest
+missed weight. The states with tag E and data (1 ± PE)/2m+1 give the reverse bound.
+
+Monotone access structures and cumulative assignments already realize prescribed pat-
+terns of authorized sets [11]. The distinguishing features here are the numerical minimax
+value at every purchase, arbitrary input density matrices and one fixed observable.
+Exact marginals may carry many numbers. Diagonal input states already force the
+lower bound, so the proof needs no advantage from entanglement.
+
+Theorem 8.  The prime-product encoding uses the complement of a classical set-cover
+reduction to subset LCM, then GCD duality [12]. The useful transfer is the explicit
+pair in each cyclic group and the preservation of all multiplicity demands and both pair
+counts. I would cite the reduction in the theorem itself.
+
+Theorem 13.  At r = 22k −q + 1 the private bare-rectangle tuple forces each of the 9k
+physical rows. In the ordinary meeting language the count becomes
+
+                                  k  k !            22k−i4i !
+           X    9k−i(−12)i                .
+                                i=0   i                r
+
+The coefficient −12 comes from six possible common lines, each correcting a three-point
+overcount by two. The distinction between proof languages is the contribution of this
+example.
+
+
+
+
+
+For k = 2 and q = 65, the respective minima are 27 pairs for price, 81 for all failures, and 81 48464  ordinary tests.
+
+A compact formula for a family is a different proof resource.
+
+
+Distinguishability  /  Research memorandum  /  27 December 2026                                   5
+
+PAGE 6
+NIGHTFALL  / RESEARCH                          PRIORITY AUDIT / EDITION 22
+
+
+
+
+06   /  Theorem 14   /  The exact question
+
+When a design proves an optimum
+
+Consider k nine-qubit grids. Each label is a joint regional marginal, bought at most
+once for unit cost. Work at tolerance 4λ/9 in the regime
+
+                           0 ≤λ < (1 + 8 · 10k−1)−1.
+
+Edition 22, pp. 12–18, identifies the minimal pair rows with rectangle tuples d = (x, y) ∈
+Fk  3 × Fk3. One physical pair for d differs exactly on labels containing d. Every other
+relevant pair row contains one of these. This reduction is the physical input to the rest
+of the argument.
+
+A tier-i label specifies both entries at i positions and one of xℓ, yℓelsewhere. Parallel
+classes partition all tuples. The class multiplicity and size are
+
+                             k !
+                                    bi =     8k−i14i,      ci = 3k+i.
+                                            i
+
+Let L = Pi<j bi, L < q ≤L + bj. The optimum is P = Pi<j bici + (q −L)cj. Buying
+the cheapest q classes attains it. Filling labels by decreasing hits per label gives the
+matching lower bound.
+
+Why the two directions have different content
+
+Any tier-j label can occur in a price-P purchase. Removing it makes a cheaper purchase,
+so a certificate W must meet every such box. Hence |W| ≥cj. At equality, fixing x gives
+3j words y projecting bijectively on any j coordinates. This is an index-one ternary
+orthogonal array.
+
+Conversely lift an array A to W = {(x, x + w) : x ∈Fk3, w ∈A}. Each tier-i label sees
+3j−i witnesses for i < j and at most one otherwise. A menu of N labels passing the
+witnesses must satisfy
+
+                       qcj ≤N + X bici(3j−i −1)  =⇒  N ≥P.
+                                      i<j
+
+
+
+
+
+Hypergraph covering arrays [13] capture the necessary projections. The finite supply of earlier labels makes a
+
+balanced design sufficient to exclude every cheaper purchase. The search yielded no direct earlier version of this
+
+price characterization.
+
+
+Distinguishability  /  Research memorandum  /  27 December 2026                                   6
+
+PAGE 7
+NIGHTFALL  / RESEARCH                          PRIORITY AUDIT / EDITION 22
+
+
+
+
+07   /  Theorem 14   /   Classical consequences
+
+The equality cases are fully determined
+
+The Bush bound [14] settles the array-existence part of Theorem 14, even for nonlinear
+arrays. In its range of finite prices,
+
+                  hprice = 3k+j ⇐⇒   j ∈{0, 1, k −1, k} or (k, j) = (4, 2).
+
+Direct proof.  Use one word, the three constant words, the zero-sum code or the full
+space, respectively. For (4, 2) take (a, b, a + b, a + 2b). At strength two, the constant and
+two independent centered contrasts per column are mutually orthogonal across columns
+on nine rows. Thus 1 + 2k ≤9.
+
+If j ≥3 and k ≥j + 2, fix j −3 positions and retain five of the remaining columns. We
+obtain 27 words, any three coordinates determining a word. They have distance at least
+three, so their disjoint radius-one balls would occupy 27(1 + 5 · 2) = 297 > 243 positions.
+This is impossible.                                    □
+
+The exact cost of meeting the marginal boxes
+
+Let CAN(j, k, 3) be the fewest ternary words on k columns displaying every pattern on
+every j columns. The minimum just to meet every tier-j box is
+
+                                   3k CAN(j, k, 3).
+
+Fixing x gives the lower bound. For the reverse use the same lift as on p. 6. A box fixes
+j differences and one coordinate at each remaining site, so a compatible covering word
+always completes it.
+
+For k = 5, j = 2 the published number is 11 [15]. Ten rows would require counts 4, 3, 3
+in every column. This gives 60 row-pair agreements. Each two-column projection has
+one duplicate, so for row-pair agreement counts a one obtains P a ≤  10 + P  a =                                                                                       2          2
+45 + 10 = 55. Fewer rows can be padded to ten. A checked eleven-word example is in
+the archive.
+
+  First improvement. The five-grid lower bound rises from 2,430 in Edition 22 to
+  243 · 11 = 2, 673 throughout the tier. Meeting every box can still leave room for a
+  cheaper menu.
+
+
+
+
+
+Distinguishability  /  Research memorandum  /  27 December 2026                                   7
+
+PAGE 8
+NIGHTFALL  / RESEARCH                          PRIORITY AUDIT / EDITION 22
+
+
+
+
+08   /   Audit extension   /   Five grids, tier two
+
+Ten labels out, nine labels in
+
+Proposed result.  In the regime of p. 6, put k = 5, L = 319,488 and b2 = 1,003,520.
+
+                  319,495 ≤q ≤1,323,002  =⇒    hprice = 4,374.
+
+Lower bound.  For a price proof W fix x and write Wx = {y : (x, y) ∈W}. It meets
+all two-column cells by p. 6. If it has fewer than 18 words, some cell has a unique word.
+Permute coordinates and rename symbols so that this word is 00000 and its cell is
+y1 = y2 = 0.
+
+Use classes that specify all x coordinates and two y coordinates. A cylinder below is one
+label in the fixed slice. Write zi = 1{yi=0}, r = Pi zi. Start with an optimal full-class
+menu chosen to include the removal classes and omit the addition classes.
+
+Action            Incidence on the slice                      Labels            Classes
+
+Remove            4z1z2 from distinct copies                        4                 4
+Remove            z1(1 −z5) + z2(1 −z5) + z5(1 −z3)                6                 3
+Add                (1 −z3)(1 −z4)                                 4                 1
+Add                z1z3 + z1z4 + z2z3 + z2z4 + z4z5                   5                 5
+
+Each nonzero condition on one coordinate gives two concrete values. Each specified
+axis pair has 14243 available classes of this orientation. The thirteen chosen classes are
+disjoint as sets of labels. The range of q lets us reserve seven bought and six unbought
+classes. Outside the slice nothing changes. Inside, the change in hit count is
+
+                       ∆(y) = 12(r −1)(r −2) −5z1z2.
+
+It is nonnegative off that cell. At its unique witness it equals one. The cheaper menu
+therefore passes all retained witnesses, a contradiction. Every slice has at least 18 words,
+giving 18 · 243 pairs.                                   □
+
+
+  For example, the term z1(1 −z5) removes the two labels with (y1, y5) = (0, 1) or
+  (0, 2). Both lie in one purchased class. The four copies of z1z2 instead have identical
+  incidence and distinct physical labels.
+
+
+
+
+
+This sharpens the lower bound for all but six demands at either end of tier two. The matching upper bound
+
+holds across the whole tier. This exchange is a proposed extension, separate from the priority of Edition 22.
+
+
+Distinguishability  /  Research memorandum  /  27 December 2026                                   8
+
+PAGE 9
+NIGHTFALL  / RESEARCH                          PRIORITY AUDIT / EDITION 22
+
+
+
+
+09   /   Audit extension   /   Construction and transfer
+
+Why 4,374 pairs suffice
+
+Use an 18-word strength-two array of index two. Such designs are classical [16]. For
+a reproducible example, take the following six words and add the same trit to every
+coordinate, using each of the three possible shifts.
+
+                00000  00112  01022  01201  02210  02121
+
+Every pair of columns has differences 0, 1, 2 twice apiece. The shifts give each ordered
+pair exactly twice. Lift these words as on p. 6. Every early label sees 2 · 32−i witnesses.
+Each label in tier two sees exactly two, and later labels see at most two. Divide the
+incidence bound by two to obtain N ≥P. The 243 · 18 tuples are distinct, completing
+the proof.
+
+A more general transfer to weighted designs
+
+Let sj be the smallest support of a probability measure on Fk3 uniform on every j-
+coordinate projection. The same lift with mass 3jp(w) on each (x, x + w) gives hprice ≤
+3ksj.  Witnesses remain individual pairs. The weights enter only the lower-bound
+argument.
+
+There is a converse when the marginal tier has enough bought and unused copies. If a
+slice Y supports no such measure, the uniform projection vector lies outside the convex
+hull of the vectors of cell indicators of y ∈Y . Strict separation, subtracting a constant
+and clearing denominators give integer coefficients dJ,a with
+
+        X dJ,a1{yJ=a} ≥0 (y ∈Y ),  X dJ,a < 0.
+                             J,a                                        J,a
+
+Here |J| = j. Constants are sums of all cells on one J. The uniform mean gives the
+second inequality. Add the positive labels and remove the negative ones, using a separate
+available class per copy. This is a cheaper menu. Choose one separator for each deficient
+support and let T be the maximum sum of absolute coefficients. If each shape has T
+classes available, q −L ≥T and L + bj −q ≥T, the exchange is possible for every
+deficient slice. Hence hprice = 3ksj under these sufficient conditions.
+
+
+
+
+
+Convex separation of moment vectors is established [17][18]. The extra step realizes a separator by actual
+
+distinct reports. This general sufficient threshold can exceed a finite catalogue’s supply. Page 8 instead gives
+
+explicit usable counts.
+
+
+Distinguishability  /  Research memorandum  /  27 December 2026                                   9
+
+PAGE 10
+NIGHTFALL  / RESEARCH                          PRIORITY AUDIT / EDITION 22
+
+
+
+
+10   /  Theorem 15   /   Closest precedents
+
+What erasures say about replacements
+
+Allow any bounded nonnegative loss. At tolerance b each case gives a set of acceptable
+actions. Suppose every empty intersection for a common message has an empty subin-
+tersection of size at most h ≥2, at every tolerance. Let Dd(U) be the largest clean error
+after at most d deletions from U. With s located erasures and t replacements, Theorem
+15 gives
+
+                      Ds+⌊ht/(h−1)⌋(U) ≤Rs,t(U) ≤Ds+ht(U).
+
+
+The left inequality has a direct proof precedent
+
+Suppose deletion creates a conflict of r ≤h cases. After using the available erasures,
+at most d = ⌊ht/(h −1)⌋positions need filling.  For a ≤d such positions, assign
+max(0, a −t) disjoint slots to each witness. This fits since h(a −t) ≤a. Put each
+witness’s own report in its slots. Every witness can reach the same receipt with at most
+t changes.
+
+Shangguan and Tamo, proof of Theorem 1.2 in the cited preprint [19], partition the
+exceptional coordinates among L + 1 words. With L = h −1 their count t + ⌊t/L⌋is
+exactly the smaller extra allowance. The application to word-dependent decisions uses
+the Helly witness in place of a prescribed list size.
+
+The right inequality has a direct counting precedent
+
+A common damaged receipt permits removal of the union of the r replacement sets, at
+most ht positions. The erased positions add s. The witnesses then admit a common
+clean word. In the binary singleton-report setting, Bachoc and Zémor’s generalized
+Hamming distance d and radial distance r satisfy d/h ≤r [20]. The union count works
+over arbitrary alphabets and product report sets.
+
+
+  At h = 2 both counts give s + 2t, explaining why the scalar error profile alone
+  determines every damaged optimum. For h > 2 even identical clean costs for every
+  price vector can leave a range of possible damaged costs.
+
+
+
+
+
+The arguments compare passing and failing directly at each tolerance. Taking infima then gives the risk inequalities.
+
+For general action spaces attainment at an infimum needs separate justification. The extremizers on the next
+
+page are finite and attain their risks.
+
+
+Distinguishability  /  Research memorandum  /  27 December 2026                                  10
+
+PAGE 11
+NIGHTFALL  / RESEARCH                          PRIORITY AUDIT / EDITION 22
+
+
+
+
+11   /  Theorem 15   /   Simultaneous sharpness
+
+One clean profile, two damage laws
+
+The priority candidate.  For every prescribed nonnegative increasing g and h ≥2,
+choose two systems before the purchase or damage budgets are specified. They have
+the same g. One attains the lower bound for every (U, s, t) and the other attains the
+upper bound for every (U, s, t). Thus the same systems work for every price schedule.
+No matched earlier assertion with these quantifiers was found.
+
+A shorter proof with the same hidden variables
+
+Use one hidden symbol xE ∈[h] per jump and one proposed exclusion aE ∈[h]. Loss is
+the maximum g(E) for which aE = xE, or zero if none. At tolerance b failure requires
+all h symbols to remain possible at some component of weight above b. This gives a
+witness of size at most h. Each label packs a symbol for every incident jump. The two
+systems have identical case, message, action and report alphabets.
+
+Repetition.  Each incident label reports xE. On m′ surviving hits all h values remain
+possible for some receipt exactly when h max(0, m′ −t) ≤m′. A balanced word realizes
+this condition.
+
+Exclusion.  Let each incident label report any symbol other than xE. This is the
+support of the classical h/(h −1) channel [21]. A receipt is compatible with xE = v at
+cost equal to the count of v among the m′ symbols. Hence all values remain possible for
+some receipt exactly when m′ ≤ht.
+
+Fix all other components and their outputs when forcing one conflict. Conversely a
+conflict projects to some component, even if entire labels are changed. Erasing up to s
+hits and maximizing over jumps gives exactly the two deletion profiles on p. 10. Either
+clean channel resolves a hit by allowing a safe exclusion. Empty jumps and zero loss
+follow directly.
+
+A direct test.  With one hidden trit and three labels, one substitution leaves a majority
+under repetition. In the exclusion channel a receipt of 012 is one change away from an
+allowed word for each true trit. No common safe exclusion remains.
+
+
+
+
+
+Edition 22 uses deterministic binary tests indexed by all colorings. This simplification uses its product-set model.
+
+A deterministic version puts one nuisance choice per incidence in the world, selecting from the h −1 alternatives.
+
+Pad the repetition worlds the same way. Loss ignores these choices.
+
+
+Distinguishability  /  Research memorandum  /  27 December 2026                                  11
+
+PAGE 12
+NIGHTFALL  / RESEARCH                          PRIORITY AUDIT / EDITION 22
+
+
+
+
+12   /   Transfer   /   Limits of the recursive claim
+
+How far the recursion goes
+
+Every finite cover can occur at price two
+
+Take a nonempty universe X covered by sets Si. Add a report ⋆of price two and a
+report of price one for each x ∈X. Witness i has row
+
+                             Ei = {⋆} ∪(X \ Si).
+
+Realize these rows by separate public messages with two bit-valued cases, as on p. 4.
+Demand one hit per row. The star is feasible. No singleton x is feasible, so the optimum
+is two. A list of witnesses proves that price precisely when the corresponding Si cover X.
+Thus even an easy purchase can have general set cover as its minimum-proof problem in
+this representation. This is the classical complement reduction to empty intersection.
+
+A reusable upper bound from set pairs
+
+Assume unit prices, 1 ≤q ≤C < ∞, and maximum minimal-row size a. Let W be
+a smallest price proof. For each Ei ∈W, some cheaper purchase Vi passes all other
+retained rows and fails this one, by indispensability. Consequently
+
+                |Ei ∩Vi| < q,   |Ei ∩Vℓ| ≥q  (i ̸= ℓ),      |Vi| ≤C −1.
+
+Pad individual sets to sizes a, C −1 with fresh private elements. Füredi’s threshold
+version of the set-pair theorem [22] and Proposition 6 give
+
+                            (    a + C −2q + 1!)
+              ⌈C/q⌉≤hprice ≤min  |E|,                                .
+                                           a −q + 1
+
+If C = q, any one row forces q labels and the bound is one. The formula illustrates how
+classical extremal set theory applies to the verifier. It need not be sharp on a structured
+catalogue.
+
+What would change the ranking
+
+An earlier construction of both damage laws for an arbitrary fixed profile would change
+the first assessment. A result on minimum optimum-preserving subfamilies for the same
+tiered multicover would bear directly on Theorem 14. Both are more stringent tests
+than a match of terminology.
+
+
+
+
+
+Three roles of distinguishability can recur on a new instance. The reductions give neither constant cost nor a
+
+general three-measurement bound. They provide no unique minimal list of physical witnesses.
+
+
+Distinguishability  /  Research memorandum  /  27 December 2026                                  12
+
+PAGE 13
+NIGHTFALL  / RESEARCH                          PRIORITY AUDIT / EDITION 22
+
+
+
+
+13   /   Source concordance   /   Recovery and optimization
+
+Which operations were already known?
+
+01  E. Novak and H. Woźniakowski. Tractability of Multivariate Problems, vol. I, §4.1,
+especially Theorem 4.2 (2008). Worst-case error from local information radii. The real-line
+radius is half the diameter.
+
+02 Y. Douek-Pinkovich, T. Raviv and I. Ben-Gal. The generalized test collection
+problem, §1. The author manuscript allows several readings per state, installation costs
+and a separation demand α. The scalar tolerance relation in Edition 22 can also compare
+overlapping score ranges.
+
+03 D. Dubois, F. Faux, H. Prade and A. Rico. Qualitative capacities. Basic notions
+and potential applications (2022), Definition 5 and equations (2)–(3). Direct match for the
+least jump table. The authors credit earlier work of Mesiar.
+
+04  J. Edmonds and D. R. Fulkerson. Bottleneck Extrema (1970). The double-blocker
+operation on minimal set families already in Edition 22.
+
+05 G. C. Calafiore. Random Convex Programs (2010), Definitions 2.6 and 2.9. Invariant
+and essential constraint sets concern the objective value. The sampling assumptions belong
+to the subsequent probability theorems.
+
+06 X. Geng, L. Xie and M. S. Modarresi. Computing Essential Sets for Convex and
+Non-convex Scenario Problems, Definitions 5–6, equation (10). Solver-relative preservation.
+Use an exact optimizer for the comparison.
+
+07 Boolean certificates. Decision-tree notes, chapter 7, definition at the individual input.
+The input here specifies enabled verifier constraints.
+
+08 R. Reiter. A Theory of Diagnosis from First Principles (1987), Theorem 4.4, Corollary
+4.5. Minimal hitting sets of conflicts capture diagnoses. Inclusion minimality differs from
+shortest length.
+
+09 E. Gamba, B. Bogaerts and T. Guns. Efficiently Explaining CSPs with Unsatisfiable
+Subset Optimization, §2. Implicit hitting sets and cost-optimal unsatisfiable subsets. Add
+the cheaper-price restriction as a hard constraint.
+
+10 R. Meir, Y. Bachrach and J. S. Rosenschein. Minimal Subsidies in Expense Sharing
+Games, Lemma 1. See also Meir, Observation 3.8. One facility per coalition suffices in the
+general representation.
+
+
+
+
+
+Links lead to the inspected paper or its bibliographic record. Publication and preprint numbering may differ. The
+
+search ledger gives the retrieval route for each comparison.
+
+
+Distinguishability  /  Research memorandum  /  27 December 2026                                  13
+
+PAGE 14
+NIGHTFALL  / RESEARCH                          PRIORITY AUDIT / EDITION 22
+
+
+
+
+14   /   Source concordance   /   Realization and designs
+
+Prior work behind the array result
+
+11 M. Iwamoto and D. Gottesman, separate works. Iwamoto, General Construction
+Methods of Secret Sharing Schemes and Visual Secret Sharing Schemes (2003), chapter 4,
+cumulative maps. Gottesman, On the Theory of Quantum Secret Sharing, classical versus
+quantum secrets. These schemes encode chosen secrets. Theorem 7 asks for the worst error
+on every input density matrix.
+
+12  J. von zur Gathen and I. E. Shparlinski. Circulant graphs and GCD and LCM of
+subsets (2015), §§2.2 and 2.6. Apply complementary prime incidence to the ordinary cover
+reduction.
+
+13  S. Raaphorst and collaborators. Variable strength covering arrays. See L. Moura, S.
+Raaphorst and B. Stevens, Upper bounds on the sizes of variable strength covering arrays,
+Definition 1.1. On the 2k coordinates the edges prescribe all doubled axes and one coordinate
+on each remaining axis.
+
+14 K. A. Bush. Orthogonal Arrays of Index Unity (1952). The bound was checked in D.
+R. Stinson’s Covering Arrays Workshop tutorial, Theorem 6. Page 7 supplies a self-contained
+ternary proof.
+
+15 M. B. Cohen, C. J. Colbourn and A. C. H. Ling. Constructing Strength Three
+Covering Arrays with Augmented Annealing, definition of the covering array number and
+explicit example CAN(2, 5, 3) = 11. This is a source for the value, without a claim of first
+discovery.
+
+16 S.-W. Cheng and C. F. J. Wu. Factor Screening and Response Surface Exploration
+(2001), Table 11. An 18-run array with seven ternary factors already suffices by projection.
+The explicit six starting words on p. 9 are checked directly.
+
+17  P. Austrin and J. Håstad. On the Usefulness of Predicates, Theorem 5.1. Separation
+of a Boolean support from pairwise independence by a quadratic function. Page 9 uses cell
+indicators over a ternary alphabet.
+
+18 R. Harman, L. Filová and S. Rosa. The polytope of optimal approximate designs
+(2024), §2. Related support questions on a polytope of optimal designs. Compare inclusion-
+minimal support with minimum cardinality.
+
+
+
+
+
+The explicit trade on p. 8 has unequal numbers of added and removed labels.  It need only preserve a lower
+
+incidence bound on the proposed proof. A balanced design trade has a different constraint.
+
+
+Distinguishability  /  Research memorandum  /  27 December 2026                                  14
+
+PAGE 15
+NIGHTFALL  / RESEARCH                          PRIORITY AUDIT / EDITION 22
+
+
+
+
+15   /   Source concordance   /   Coding and verification
+
+Priority language for the next edition
+
+19  C. Shangguan and I. Tamo. Combinatorial list-decoding of Reed–Solomon codes
+beyond the Johnson radius, v1, Theorem 1.2 and proof, p. 9. See the published paper. The
+balanced partition argument is already there.
+
+20 C. Bachoc and G. Zémor. Bounds for binary codes relative to pseudo-distances of k
+points, Proposition 3.8(i), §4. Binary tuple disagreement, average radius, enclosing radius
+and decoding.
+
+21  S. Bhandari and J. Radhakrishnan. Bounds on the Zero-Error List-Decoding
+Capacity of the q/(q −1) Channel, opening definition. This is the exclusion channel on p. 11.
+The variable q in their title denotes alphabet size.
+
+22  Z. Füredi’s set-pair theorem. Statement checked in Intersecting families of discrete
+structures are typically trivial, Theorem 3.2. Only the uniform, two-sided special case is
+needed on p. 12.
+
+Suggested statement of contribution
+
+We use the same distinguishability data to compute scalar recovery errors, test acquisition
+budgets and optimize witness lists. For repeated nine-qubit grids, an index-one ternary
+array characterizes equality in the price-certificate bound. For decisions with conflicts
+witnessed by at most h cases, we realize both damage envelopes for every prescribed
+increasing clean profile, simultaneously over purchases and damage budgets.
+
+How to read the evidence
+
+The archive records 201 search strings, including arXiv full-text queries and supplemen-
+tary SciSpace discovery. It separates discovery results from source passages used for
+the comparisons. Searches included earlier terminology for transforms, test collection,
+essential sets, subadditive games, critical hypergraphs, designs and list decoding. A
+failed retrieval is logged even if another route succeeded.
+
+The additional calculations check all three-label profiles with values in {0, 1, 2}, the
+cost-two reduction, 1,024 joint risks, and the exchange and incidence counts. The
+priority judgments depend on the cited statements. Exact finite checks support the
+proofs but confer no independent review.
+
+
+
+
+
+The new reverse construction, five-grid calculation and shorter exclusion proof are proposals of this audit. The
+
+ search focused on Edition 22.  Earlier companion manuscripts and the full collected reader were outside the
+
+ comparison. No submission, public disclosure date or worldwide precedence is inferred.
+
+
+ Distinguishability  /  Research memorandum  /  27 December 2026                                  15

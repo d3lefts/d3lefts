@@ -1,0 +1,186 @@
+{
+  "source_zip": {
+    "name": "NIGHTFALL_Priority_Evidence_22.zip",
+    "bytes": 125514,
+    "sha256": "b9b7d87d95ee2384e7feba3c9f6aa644805e2e368910400926788b2b5bfa82a0",
+    "crc_pass": true,
+    "members": 28,
+    "verified_original_manifest_entries": 27
+  },
+  "separate_pdf": {
+    "name": "NIGHTFALL_Priority_Audit_22.pdf",
+    "stored_sha256": "bf060801532c681cd2f9e27069d1effb6200fba92f73267d6236311a2a30495b",
+    "original_author_sha256": "1111cc15f8431747f6aff3cc35ddbf9e6ee2a4c1e1cd54895a92acd9c8755454",
+    "note": "Stored PDF differs from recorded pre-upload bytes; no rebuild claim. Original TeX and text preserved."
+  },
+  "members": [
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/INPUTS.txt",
+      "size": 372,
+      "sha256": "1fd66f17873b5d80db68a4f53cf507afe6b26cd0864271ef4a9a490c5a3a0b5c",
+      "retained_path": "original/INPUTS.txt"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/METHOD.md",
+      "size": 7191,
+      "sha256": "73bcb11ce26cad4f575c6df12e27737dfd5c9b55242bd4a1135e17aaa32fd3b4",
+      "retained_path": "original/METHOD.md"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/README.md",
+      "size": 2369,
+      "sha256": "291c6c991523fa6ddffd92a3289a5562a21f3d688d1ec41f282a0ba1edb9ded2",
+      "retained_path": "original/README.md"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/SHA256SUMS",
+      "size": 2179,
+      "sha256": "cd3b578c1140e886c5929e584db02e1b1ab57063e1d3c71ee76c4da87260f1b9",
+      "retained_path": "original/ORIGINAL_SHA256SUMS"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/checks/calibration.py",
+      "size": 1286,
+      "sha256": "b86c0ee86b76f2ec9860c9765a23a9c0722edef938148825aa835d22550fd07a",
+      "retained_path": "original/checks/calibration.py"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/checks/findca.py",
+      "size": 640,
+      "sha256": "0af1264a242a95c26a21e5adbb1a06fefaf9dc4ab41ef4187fb2abf6b1f4cb6f",
+      "retained_path": "original/checks/findca.py"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/checks/profiles.py",
+      "size": 4652,
+      "sha256": "b1d79c12b864565b99dba1444d7c6013dc2c62bdceb1f5e6fc36e105b71cf6b1",
+      "retained_path": "original/checks/profiles.py"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/checks/reverse.py",
+      "size": 1253,
+      "sha256": "d818f1293cbec9cefe6731a4af554812c55366b9913b66d26efdee0a145e6041",
+      "retained_path": "original/checks/reverse.py"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/checks/tier.py",
+      "size": 4513,
+      "sha256": "425117aef40df5d5d90b5f7b3542e76630ad1c9e3bc03483d3629206dc949b66",
+      "retained_path": "original/checks/tier.py"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/discovery.csv",
+      "size": 184591,
+      "sha256": "65768f18c6642a6752f2e67887509e01bb090d6baf147fc52000873597f4893d",
+      "omitted_reason": "uncurated discovery index"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/graph.csv",
+      "size": 970,
+      "sha256": "5a1eaa4cb08aeda496735db68c39ed6403f6542617ec4657188ab44a96c8f27b",
+      "retained_path": "original/graph.csv"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/logs/calibration.log",
+      "size": 87,
+      "sha256": "477e221ecf858ae71c6a894abc9c4dea6eb0bf09cec370034f70a3b960f82ca0",
+      "retained_path": "original/logs/calibration.log"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/logs/profiles.log",
+      "size": 378,
+      "sha256": "3fdabe4d8292445f34f879b34b001c01c9d908162e323362c6bf31505e514de5",
+      "retained_path": "original/logs/profiles.log"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/logs/reverse.log",
+      "size": 171,
+      "sha256": "352e764413ade068a4ae1a0d09c7f808d6e93c91e57874acef406c9969773b96",
+      "retained_path": "original/logs/reverse.log"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/logs/tier.log",
+      "size": 574,
+      "sha256": "0030b426f828e39592209a1dd4951cab82cb32b0d0f65139bcc50a1b3c22906c",
+      "retained_path": "original/logs/tier.log"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/paper/Audit.tex",
+      "size": 762,
+      "sha256": "c94748feaf6613d5fe271ef73a83c20c2ec041962467c3fd863713ab61c89b4b",
+      "retained_path": "original/paper/Audit.tex"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/paper/build.sh",
+      "size": 287,
+      "sha256": "3c5fb8cbd96ed7f0733e1db421ee888da8f2d7d6ea012f5ea8ec5cd1654cae3e",
+      "retained_path": "original/paper/build.sh"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/paper/core.tex",
+      "size": 11232,
+      "sha256": "77e3c991a0a2bf2e5b09494cb18ad3eb55cafe6e8f323c04867cb216b505ec5a",
+      "retained_path": "original/paper/core.tex"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/paper/evidence.tex",
+      "size": 10868,
+      "sha256": "aa0cf505ec663d5e30c5eb720ebbf2f5c4d0da255e98d6ff46a62989bd85feb9",
+      "retained_path": "original/paper/evidence.tex"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/paper/grid.tex",
+      "size": 8594,
+      "sha256": "66c592c626b2735ee782eada39d305bc32663b5936d74819da712968251a736e",
+      "retained_path": "original/paper/grid.tex"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/paper/helly.tex",
+      "size": 4697,
+      "sha256": "a3a9a4eb1ed230e3eb84a0b96e56d7a587da4d76d329a9345fd90c949a579373",
+      "retained_path": "original/paper/helly.tex"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/paper/layout.tex",
+      "size": 4992,
+      "sha256": "31fc2fd7a19ab0f807d814f0f49110218b591532a812888ac7fceb57fa1009e8",
+      "retained_path": "original/paper/layout.tex"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/plan.md",
+      "size": 1621,
+      "sha256": "8e26ca461f4f2d9b40975ba6330b5bfbed387dba0102ac1e049c30447e9df6a1",
+      "omitted_reason": "internal search planning (primary ZIP preserved)"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/queries.csv",
+      "size": 33018,
+      "sha256": "0cc8f6942d080f06ded36c12afcbfc33869b20711d16dab2e4cf9acb41ecf239",
+      "retained_path": "original/queries.csv"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/replay.py",
+      "size": 843,
+      "sha256": "f165aee51ecc801a4351585c9d44bafe95a4249548ff07bcc597abfc33eba9db",
+      "retained_path": "original/replay.py"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/report.txt",
+      "size": 36227,
+      "sha256": "491e299d7211fb16d2ea54b37f485f8e3c55366c40709b52c503da07cf0121a6",
+      "retained_path": "original/report.txt"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/retrievals.csv",
+      "size": 21688,
+      "sha256": "9db7cd32a3fc2def22f091568a3b227cac58e40076e2795a7fd4fadd609beb7f",
+      "retained_path": "original/retrievals.csv"
+    },
+    {
+      "member": "NIGHTFALL_Priority_Evidence_22/sources.csv",
+      "size": 6407,
+      "sha256": "151e126de41f0ade0321a54ee13e0155686ccbcd36341cf8c2063e1761883dfc",
+      "retained_path": "original/sources.csv"
+    }
+  ]
+}

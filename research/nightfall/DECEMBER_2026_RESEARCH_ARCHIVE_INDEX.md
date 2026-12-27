@@ -23,6 +23,8 @@ Retained source manifests verify only exact selected archive members, not absent
 
 - [Edition 22 covering-array transversal law](edition22-covering-array-transversals-20261227/README.md): exact tier-box hitting number and stronger necessary price-certificate bound, independently enumerated five-grid example (2673), and sharp-regime classification; price optimum outside the index-one regime remains unproved.
 
+- [Edition 22 priority audit and independent exchange extension](edition22-priority-audit-20261227/README.md): 26 original members retained from 28, all 27 original manifest hashes verified, four fresh script replays; preserves 201 author searches and 22 comparisons. Independent integer trades extend the conditional 4,374-pair exact price proof to 1,003,513 of 1,003,520 five-grid tier-two demands. Seven boundary demands remain open. No new publication or global priority verdict.
+
 ## December external intake index — 36 dated source notes
 
 - [2026-12-05 MIYAMOTO ABC](external-ingestions/2026-12-05_MIYAMOTO_ABC.md)

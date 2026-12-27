@@ -1,0 +1,100 @@
+\pp{01}{Research memorandum \quad / \quad 27 December 2026}{What survives the priority search?}
+{\large\itshape Manuscript by Devin J. Wright, NIGHTFALL Research\\[2pt]
+Recovery, Optimization, and Certification, Edition 22}\par\vspace{3pt}
+\halfline
+\sub{The strongest claim concerns the whole error profile}
+The two bounds in Theorem 15 have close coding precedents. Its distinctive feature is the order of the quantifiers. Prescribe \emph{any} increasing clean error profile. Two fixed decision systems realize it and attain opposite limits for every purchase and damage budget at once. This is the strongest general statement to send for outside review.
+
+\begingroup\fontsize{11.4}{14.5}\selectfont
+\begin{tabularx}{\linewidth}{@{}p{.235\linewidth}Yp{.19\linewidth}@{}}
+\toprule
+\bd{Claim} & \bd{Priority assessment} & \bd{Read}\\
+\midrule
+Theorem 15 & Strongest general candidate. Compare the simultaneous realizations with known bounds for a single group of words. & \p{10}--\p{11}\\
+Theorem 14 & Strongest concrete candidate. An array characterizes the fewest physical pairs that establish a purchase price. & \p{6}--\p{9}\\
+Recursive equivalence & A useful synthesis with direct prior results for its main operations. A short proof alone loses information. & \p{2}--\p{4}\\
+Theorems 7, 8, 13 & The weighted observable is worth highlighting. Prime incidence is established. The exact certificate count is specific to this catalogue. & \p{5}\\
+\bottomrule
+\end{tabularx}\endgroup
+
+\note{\bd{A result developed during this audit.} For five grids, the argument gives an exact minimum of \textbf{4,374} physical pairs across 1,003,508 of the 1,003,520 demands in tier two. Replacing ten labels by nine forces at least two witnesses per projected cell. The argument and its scope appear on \p{8}.}
+
+\refnote{Assessment of the 42-page private draft. The search found no earlier match for the two full statements under the same hypotheses. This is a provisional literature judgment. The additional proofs were developed with AI assistance and still require independent review.}
+
+\pp{02}{Recovery \quad / \quad Theorems 2--5}{Which data determine one another?}
+Let $I$ contain $m$ labels. Given a world, every combination of its allowed clean reports is possible. Each question has a bounded real score and a public message. A decoder may choose its answer separately for each receipt and message. Use absolute loss.
+
+For two admissible cases with the same message let $E$ be the labels where the allowed reports are disjoint. Let $a_E$ be the supremum of the half-gaps of the scores for this row, with missing entries set to zero. Put $q=1+s+2t$ for $s$ located erasures and $t$ arbitrary substitutions. Splitting disagreements between the two cases and taking the midpoint of the remaining score range give
+\[
+ r_q(U)=\max_{|E\cap U|<q} a_E,\qquad
+ g(M)=r_1(I\setminus M)=\max_{E\subseteq M} a_E .
+\]
+The radius of the information in a receipt is classical \con{01}. Costed test collection already requires repeated separation between readings of different states \con{02}.
+
+\sub{The least table has an exact antecedent}
+The jump table puts $g(E)$ at a set where it exceeds zero and every proper-subset value, and zero elsewhere. Dubois, Faux, Prade and Rico give exactly this least solution and the full interval of solutions in Definition 5 and equations (2)--(3) \con{03}. For a positive baseline keep the empty entry separately, subtract $g(\varnothing)$ and normalize by the positive range. A constant profile needs only its baseline. Transfer to damaged queries follows because $|E\cap U|<q$ is downward closed in $E$.
+
+\sub{What the price oracle actually supplies}
+With budget $m$, set prices to 1 on $U$ and $m+1$ outside. The affordable purchases are precisely the subsets of $U$. The answer at tolerance $b$ is yes exactly when $r_1(U)\le b$. Varying $U,b$ recovers $g$. Conversely $g$ determines feasibility, hence every additive minimum. This is an information equivalence with potentially exponential enumeration and exact real thresholds.
+
+\note{At a strict threshold $g(E)>b$, a jump admits a physical pair with this row and half-gap above $b$. The supremum need not itself be attained. This is how a numerical profile gives actual witnesses.}
+
+\refnote{At a fixed tolerance the minimal rows above threshold form a clutter. Expand each demand by deleting fewer than $q$ labels and minimize by inclusion. The minimal purchases and the expanded tests are mutual blockers \con{04}.}
+
+\pp{03}{Certification \quad / \quad Proposition 6}{The proof becomes a recovery task}
+At a fixed tolerance retain the minimal rows $\mathcal E$. Each has an actual witnessing pair because the relevant supremum strictly exceeds the tolerance. Suppose a feasible purchase of finite price $C$ is exhibited. Let $\mathcal V$ consist of all cheaper purchases. For $E\in\mathcal E$ put
+\[
+ S_E=\{V\in\mathcal V: |V\cap E|<q\},\qquad
+ \HP=\min\{|J|:\bigcup_{E\in J}S_E=\mathcal V\}.
+\]
+Replacing $\mathcal V$ by all failing purchases gives $h_{\rm all}$. Either calculation counts physical pairs in this proof system. The verifier may still need exponential time.
+
+\sub{Three exact readings of this formula}
+\st{Optimization.} The selected constraints preserve the full optimum. Calafiore calls a smallest such subfamily an essential set. Geng, Xie and Modarresi extend the framework to nonconvex problems \con{05}\con{06}.
+
+\st{Certification.} On an input mask of enabled rows, ask whether all cheaper purchases fail. At the all-ones input a smallest 1-certificate has size $\HP$. Monotonicity lets the verifier turn all unspecified rows off. This is ordinary input certificate complexity \con{07}. Minimal conflicts, hitting sets and optimal unsatisfiable subsets supply related algorithms \con{08}\con{09}.
+
+\st{Recovery.} Give a reference world target 0 and every $V\in\mathcal V$ target 1. Test $E$ returns zero on the reference and $\one_{S_E}(V)$ elsewhere. A test list permits exact recovery precisely when it is a cover. The construction can be applied again.
+
+\note{\bd{A shortest proof cannot reconstruct the original task.} With unit prices and $q=1$, compare rows $AB,BC,CD$ with $AB,CD$. Both optima are two, both admit purchase $BC$, and both have the same shortest proof $AB,CD$. Purchase $AD$ fails only the first. The complete pair counts are three and two.}
+
+For the two examples take a separate message for each listed row. In that message the two world scores are 0 and 1, and exactly the reports in the row distinguish them. Thus the example is realizable with deterministic bits at zero tolerance.
+
+\refnote{Proposition 6 measures a shortest witness list given an upper construction. Nothing in the counterexample contradicts Theorem 4, which retains the complete family of queries.}
+
+\pp{04}{Audit extension \quad / \quad A reverse construction}{Encoding the entire profile in proof costs}
+A stronger recursive statement is available if the verifier records the optimum after \emph{each} possible witness list. Here is an exact finite construction with a fixed calibration constraint. It is additional to Edition 22.
+
+\st{Claim.} For any nonnegative increasing $g$ on $2^I$, fix $K>2g(I)$ and let $\mathcal B$ contain the empty set and every nonempty jump. There is a single unit-demand experiment with candidate witnesses indexed by $I$. Always retain a calibration pair requiring a nonempty purchase. If $C(U)$ is the minimum price satisfying that pair and the witnesses $U\subseteq I$, then
+\[
+             \boxed{\ C(U)=K-g(I\setminus U)\ }.
+\]
+The minimum number of auxiliary labels in this model is $|\mathcal B|$.
+
+\pf Give label $B\in\mathcal B$ price $K-g(B)$. It hits the calibration pair and the witnesses $i\notin B$. These are real pairs. Use a public message for each witness and one for calibration, each with two cases of scores 0 and 1. Include the message in the world. A label returns the score bit on messages it hits and zero elsewhere. At zero tolerance this gives exactly the required rows.
+
+The empty-set label always suffices. Every two labels cost more than $K$. An optimal singleton has $B\subseteq I\setminus U$ of greatest weight, proving the formula. Conversely the calibration-only optimum forces every single label to cost at least $K-g(I)>K/2$, since each one hits calibration. Thus each optimum is a singleton. A label missing precisely $B$ has discount at most $g(B)$ by testing $I\setminus B$. Each nonempty jump therefore forces its own label. The full list forces one missing nothing.\qedx
+
+\sub{What this adds to the equivalence}
+Minimizing the cost of selecting witnesses $U$ that establish $C(U)\ge K-b$ recovers the original clean optimization at tolerance $b$. The construction keeps the baseline and allows arbitrary witness prices. It uses a new experiment. The universal calibration is essential to the stated size proof.
+
+\refnote{Meir, Bachrach and Rosenschein already represent monotone subadditive costs by weighted covers \con{10}. Here the shift makes the restricted-list cost subadditive after one sets its uncalibrated empty value to zero. The efficient description by jumps is a direct consequence of \con{03}.}
+
+\pp{05}{Other results \quad / \quad Scope of the search}{Where the physical realization matters}
+\st{Theorem 7.} A single Hermitian observable realizes every increasing weighted omission profile on the full state space. For $m$ labels and $J>0$ jumps, the construction uses $m+1+\lceil\log_2 J\rceil$ qubits. For jump $E$ let $P_E=Z_0\prod_{i\notin E}Z_i$. Use
+\[
+        O=\sum_E g(E)\,|E\rangle\langle E|\otimes P_E .
+\]
+Label $i$ supplies the joint marginal omitting data qubit $i$. The available terms can be evaluated exactly. Orthogonal tags make the norm of the remaining operator the largest missed weight. The states with tag $E$ and data $(\one\pm P_E)/2^{m+1}$ give the reverse bound.
+
+Monotone access structures and cumulative assignments already realize prescribed patterns of authorized sets \con{11}. The distinguishing features here are the \emph{numerical minimax value} at every purchase, arbitrary input density matrices and one fixed observable. Exact marginals may carry many numbers. Diagonal input states already force the lower bound, so the proof needs no advantage from entanglement.
+
+\st{Theorem 8.} The prime-product encoding uses the complement of a classical set-cover reduction to subset LCM, then GCD duality \con{12}. The useful transfer is the explicit pair in each cyclic group and the preservation of all multiplicity demands and both pair counts. I would cite the reduction in the theorem itself.
+
+\st{Theorem 13.} At $r=22^k-q+1$ the private bare-rectangle tuple forces each of the $9^k$ physical rows. In the ordinary meeting language the count becomes
+\[
+  \sum_{i=0}^k \binom{k}{i}9^{k-i}(-12)^i \binom{22^{k-i}4^i}{r}.
+\]
+The coefficient $-12$ comes from six possible common lines, each correcting a three-point overcount by two. The distinction between proof languages is the contribution of this example.
+
+\refnote{For $k=2$ and $q=65$, the respective minima are 27 pairs for price, 81 for all failures, and $81\binom{484}{64}$ ordinary tests. A compact formula for a family is a different proof resource.}

@@ -1,0 +1,5 @@
+Question,Representation,Mechanism,Construction,Control,Boundary,Transfer
+Scalar recovery,Weighted row table,Subset maxima and qualitative transform,Filter by demand and price,profiles.py,Full tolerance and price access,Complete scalar decisions
+Proof cost,Enabled witness masks,Hit every cheaper alternative,"Binary reference experiment, universal mandatory calibration on reverse",reverse.py and calibration.py,"New auxiliary experiment, nonempty-purchase constraint",Minimum list cost for any recovery bound
+Five grids,Ternary two-axis projections,Price-preserving bounds from weighted arrays and a signed exchange,"Ten for nine, 18-word lift",tier.py,"Small-weight regime, interior class supply",Weighted projection supports with replication
+General losses,Helly conflict receipts,Union of mismatches and balanced partition,Repetition and exclusion channels per jump,profiles.py,"Independent report sets, worst-case replacement",Simultaneously sharp damage laws
