@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIGHTFALL · The cost of a proof</title>
+<style>
+:root{--ink:#0a2436;--navy:#081e30;--paper:#fcfaf4;--green:#006b65;--mint:#88e6cf;--orange:#ffb478;--gray:#455d71;--line:#cbd9d8;--red:#9b371e}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.54 system-ui,sans-serif}main,.top{max-width:1120px;margin:auto;padding:0 40px}header{background:var(--navy);color:var(--paper);padding:26px 0 36px}.brand,.eyebrow,small{font:600 11px/1.55 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em} .brand{display:flex;justify-content:space-between;gap:12px;color:var(--mint);border-bottom:1px solid #385166;padding-bottom:21px}.brand b{letter-spacing:.26em}h1,h2,h3,p{margin:0}h1,h2,h3,.stat strong{font-family:Georgia,serif;font-weight:400;line-height:1.1}h1{margin:27px 0 12px;font-size:clamp(37px,5.6vw,67px);letter-spacing:-.038em}header p{max-width:750px;color:#c6d6db;font-size:17px}main{padding-top:24px;padding-bottom:26px}.bar,.presets,.switch,.keys{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar{gap:18px}.bar label{font-weight:650}.bar input[type=range]{flex:auto;min-width:140px;accent-color:var(--green);cursor:pointer}input[type=number]{width:75px;background:white;border:1px solid #9fb4b5;border-radius:6px;color:var(--ink);padding:8px;font-size:17px;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid #96abae;border-radius:6px;padding:7px 12px;background:transparent;font-size:14px;font-weight:560;transition:background .16s,color .16s}button:hover{background:#e1efe9}button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #cf681c;outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:23px 0 25px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:19px 0}.stat+.stat{border-left:1px solid var(--line);padding-left:11%}.stat{padding-right:8px}.stat strong{display:block;font-size:clamp(30px,5vw,54px);font-variant-numeric:lining-nums;color:var(--green);margin:3px 0 6px}.stat span{font-size:15px;line-height:1.28;display:block}small,.eyebrow{color:var(--gray)}
+.columns{display:grid;grid-template-columns:1fr 1.23fr;gap:38px}.gridbox{color:var(--paper);background:var(--navy);border-radius:12px;padding:21px 26px;align-self:start}.gridbox h2{font-size:26px;margin-bottom:14px}.matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:346px;margin:13px auto}.group{background:#10364b;display:grid;grid-template-columns:repeat(3,1fr);padding:6px;border-radius:6px}.point{border:0;aspect-ratio:1;display:grid;place-items:center;padding:0;position:relative}.point:hover,.point.chosen{background:#284f61}.point::after,.keydot{content:"";display:inline-block;width:27%;border-radius:50%;aspect-ratio:1;background:#7b9caf}.point.used::after{width:57%;background:var(--mint)}.point.lost::after{width:62%;background:var(--orange);border-radius:2px;transform:rotate(45deg)}.point.chosen{outline:1px solid white;outline-offset:-2px}.keys{gap:7px 13px;font-size:12px;color:#dceae9}.keys span{display:flex;align-items:center;gap:6px}.keydot{width:8px}.usedkey{background:var(--mint)}.lostkey{background:var(--orange);transform:rotate(45deg);border-radius:0}.gridbox p{margin-top:14px;color:#c8dcdf;font-size:14px}.explainer{padding-top:4px}.explainer h2{font-size:36px;margin-bottom:14px}.explainer p{margin-top:12px;color:var(--gray)}.switch{margin:16px 0}.summary{background:#f0f4ef;border-radius:9px;padding:15px 18px;margin-top:17px}.summary div{display:flex;gap:8px;justify-content:space-between;border-bottom:1px solid #ccd9d6;padding:7px 0;font-size:15px}.summary div:last-child{border:0}.ok{color:var(--green)}.bad{color:var(--red)}#formula{font:23px/1.35 Georgia,serif;color:var(--green);margin-top:14px}
+details,footer{border-top:1px solid var(--line);padding:18px 0;margin-top:23px}summary{color:var(--green);cursor:pointer;font-weight:650}details p{max-width:860px;margin-top:14px}footer{font-size:13px;color:var(--gray)}.hint{font-size:14px;color:var(--gray);margin:10px 0}
+@media(max-width:805px){main,.top{padding-left:21px;padding-right:21px}.columns{grid-template-columns:1fr;gap:22px}.stat+.stat{padding-left:9px}.stats small{font-size:9px;letter-spacing:.04em}.stat span{font-size:13px}.explainer h2{font-size:31px}.gridbox{padding:19px 17px}.bar{gap:9px}.bar label{font-size:14px}.presets{width:100%}.presets button{flex:1;padding:6px}.brand{font-size:10px}.switch button{flex:1;padding:9px 5px}.matrix{max-width:360px}.bar input[type=range]{min-width:72px}}
+</style></head>
+<body><header><div class="top"><div class="brand"><b>NIGHTFALL</b><span>Research &nbsp; / &nbsp; edition 22</span></div><h1>The cost of a proof</h1>
+<p>Two grids of nine qubits. Each report gives an exact joint marginal. Change the required redundancy, then see how much evidence proves the minimum price.</p></div></header>
+<main>
+<div class="bar"><label for="qty">Demand q</label><input id="qty" type="number" min="1" max="484" value="65" step="1"><input aria-label="Demand" id="q" type="range" min="1" max="484" step="1" value="65">
+<div class="presets" id="presets"></div></div>
+<p class="hint" id="loss"></p>
+<div class="stats" aria-live="polite">
+<div class="stat"><small>Optimization</small><strong id="price"></strong><span>reports to buy</span></div>
+<div class="stat"><small>Certification</small><strong id="proof"></strong><span>pairs to prove the price</span></div>
+<div class="stat"><small>Recovery</small><strong>81</strong><span>pairs to test every menu</span></div>
+</div>
+<div class="columns"><section class="gridbox"><h2>81 pairs of states</h2><div class="keys"><span><i class="keydot usedkey"></i>Price proof</span><span><i class="keydot"></i>Other pair</span><span><i class="keydot lostkey"></i>Too few hits</span></div>
+<div id="matrix" class="matrix" aria-label="Select a pair to inspect"></div>
+<p id="reading"></p><p>Each large cell fixes two omitted row indices. Small dots give the omitted columns. Select any dot to inspect that pair.</p></section>
+<section class="explainer"><h2>Try to defeat the proof</h2>
+<p>Each pair disagrees on a specific rectangle in each grid. A hit means a purchased report contains both rectangles. Every pair needs at least <b id="wanted"></b> hits.</p>
+<div class="switch"><button id="ok">Buy optimally</button><button id="less">Drop one</button><button id="miss">Hide a failure</button></div>
+<div class="summary" aria-live="polite"><div>Reports in this menu <b id="size"></b></div><div>Price witnesses <b id="pstatus"></b></div><div>All 81 pairs <b id="status"></b></div></div>
+<p id="note"></p><p id="formula"></p><p id="why"></p></section></div>
+<details><summary>How the computation works</summary>
+<p>The task is exact recovery of the expectation of (9/5)L ⊗ L, where L is the identity plus the nine rectangle Pauli X products, divided by 18. Inputs may be entangled. A report is one full joint density matrix from a choice of one eligible region on each grid. Each of the 478² labels can be bought once. Acquisition of the matrix itself is outside this price.</p>
+<p>The lab enumerates the eligible regions, builds 22 disjoint classes of useful regions in each grid, and combines them into 484 classes. Every class covers every pair exactly once. Buying the q cheapest classes gives the indicated optimum. Their sizes are 9, 27 and 81. The selected pairs are the matching orthogonal-array certificate of Theorem 14.</p>
+<p>To hide a failure the lab starts with all 228,484 labels. It removes 485 − q labels for one pair, including the one covering only that pair. Every other pair loses at most 484 − q hits. The short proof excludes every cheaper menu, so this example must cost at least the optimum. Once q exceeds 288, all pairs are in the price proof and the two checks always agree.</p>
+<p id="audit"></p></details>
+<footer>Devin J. Wright &nbsp; · &nbsp; NIGHTFALL Research &nbsp; · &nbsp; 27 December 2026<br>Companion to Recovery, Optimization, and Certification, pp. 17–22. Works offline. All report counts use integer arithmetic.</footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), fmt=x=>x.toLocaleString("en-US"), I=[0,1,2], P=I.flatMap(i=>I.map(j=>[i,j])), bits=Array.from({length:9},(_,i)=>1<<i), axis=[ [7,56,448],[73,146,292] ];
+function requireTrue(x){if(!x)throw Error("Incidence check failed");}
+const regions=[], rect=P.map(([i,j])=>511^(axis[0][i]|axis[1][j])),contains=[];
+for(let m=0;m<512;m++){
+ let omit=bits.filter(b=>!(m&b)).reduce((a,b)=>a+b,0);
+ if(!axis.flat().some(L=>bits.filter(b=>b&L&omit).length>=2))continue;
+ regions.push(m);contains[m]=rect.flatMap((r,i)=>(r&m)===r?[i]:[]);
+}
+const groups=[];
+for(const g of axis){
+ groups.push(g.map(m=>511^m));
+ for(let j=0;j<3;j++)groups.push(g.map(m=>(511^m)|bits.filter(b=>m&b)[j]));
+}
+const ones=rect.map((r,i)=>regions.filter(m=>contains[m].length===1&&contains[m][0]===i));
+for(let j=0;j<14;j++)groups.push(ones.map(x=>x[j]));
+requireTrue(regions.length===478&&new Set(groups.flat()).size===150);
+const bundles=groups.flatMap(g=>groups.map(h=>g.flatMap(a=>h.map(b=>contains[a].flatMap(i=>contains[b].map(j=>9*i+j)))))).sort((x,y)=>x.length-y.length);
+const all=bundles.flat(), by=Array.from({length:81},(_,i)=>all.filter(s=>s.includes(i)).sort((a,b)=>a.length-b.length));
+requireTrue(bundles.length===484&&bundles.every(g=>new Set(g.flat()).size===81&&g.flat().length===81)&&by.every(a=>a.length===484));
+const nodes=[],desc=[],order=[];
+let chosen=0,mode="ok",q=65,current;
+function subset(i,j,k,l){
+ const a=(k-i+3)%3,b=(l-j+3)%3;return q<=64?(a===0&&b===0):q<=288?(a===b):true;
+}
+function describe(){
+ el("reading").textContent=desc[chosen]+" · "+current.hit[chosen]+" of "+q+" required hits. "+(current.w[chosen]?"In the price proof.":"Outside the price proof.");
+ nodes.forEach((btn,d)=>btn.classList.toggle("chosen",chosen===d));
+}
+for(const [i,j] of P){
+ const g=document.createElement("div");g.className="group";el("matrix").append(g);
+ for(const [k,l] of P){
+  const d=(3*i+k)*9+3*j+l;order[d]=[i,j,k,l];desc[d]="Rows "+i+j+", columns "+k+l;
+  const b=document.createElement("button");b.className="point";b.onclick=()=>{chosen=d;describe()};nodes[d]=b;g.append(b);
+ }
+}
+function update(){
+ let w=order.map(a=>subset(...a)),h=w.filter(Boolean).length,price=bundles.slice(0,q).reduce((s,g)=>s+g.length,0);
+ let N=price,hit=Array(81).fill(q),why="",note="";
+ if(mode==="less"){
+   let drop=bundles[q-1].at(-1);for(let d of drop)hit[d]--;N--;
+   note="One report from the last purchased class is gone. The short proof catches this cheaper menu. Exactly "+drop.length+" of the 81 pairs now fall short.";
+ }else if(mode==="miss"){
+   let d=w.indexOf(false);if(d===-1)d=0;hit.fill(484);N=478*478-(485-q);
+   for(const a of by[d].slice(0,485-q))for(const u of a)hit[u]--;
+   requireTrue(hit.filter(x=>x<q).length===1);
+   note=h<81?"This expensive menu misses one pair outside the price proof. It passes every short test. It cannot recover the target.":"At this demand every pair is needed to prove the price. Hiding a failure is impossible. Both checks catch the missing pair.";
+ }else note="Each purchased class covers every pair exactly once. The menu attains the required redundancy, and no cheaper one can do so.";
+ const tier=q<=64?0:q<=288?1:2;
+ const bonus=[0,1152,576*8+6048*2][tier];requireTrue(h*q-bonus===price);
+ el("formula").textContent=fmt(q)+" × "+h+(bonus?" − "+fmt(bonus):"")+" = "+fmt(price);
+ why=["Each report hits at most one of the nine selected pairs.","Only 576 reports can hit three selected pairs. All others hit at most one. Their extra capacity is 2 × 576.","All 81 pairs count. The 576 largest reports can hit nine each, and 6,048 more can hit three each. Their extra capacity is 8 × 576 + 2 × 6,048."][tier];
+ el("why").textContent=why;el("note").textContent=note;
+ for(let [key,n] of Object.entries({price,proof:h,size:N,wanted:q}))el(key).textContent=fmt(n);
+ function result(id,x){el(id).textContent=x?"Pass":"Fail";el(id).className=x?"ok":"bad"}
+ result("pstatus",hit.every((n,d)=>!w[d]||n>=q));result("status",hit.every(n=>n>=q));
+ for(const b of document.querySelectorAll(".switch button"))b.setAttribute("aria-pressed",String(b.id===mode));
+ el("qty").value=q;el("q").value=q;
+ el("loss").textContent="Survive "+fmt(q-1)+" erasures, or any pattern with erasures + 2 × replacements ≤ "+fmt(q-1)+".";
+ for(const b of el("presets").children)b.setAttribute("aria-pressed",String(+b.textContent===q));
+ nodes.forEach((b,d)=>{b.className="point"+(w[d]?" used":"")+(hit[d]<q?" lost":"");b.setAttribute("aria-label",desc[d]+", hits "+hit[d]+", "+(w[d]?"selected":"other"))});
+ chosen=Math.max(0,hit.findIndex(x=>x<q));current={hit,w,price,h,N};describe();
+}
+for(const v of [1,64,65,288,289,484]){
+ const b=document.createElement("button");b.textContent=v;b.onclick=()=>{q=v;update()};el("presets").append(b);
+}
+el("q").oninput=e=>{q=+e.target.value;update()};
+el("qty").onchange=e=>{q=Math.min(484,Math.max(1,Math.round(+e.target.value)||1));update()};
+for(const b of document.querySelectorAll(".switch button"))b.onclick=()=>{mode=b.id;update()};
+el("audit").textContent="Checked locally: "+regions.length+" regions, "+bundles.length+" classes and "+fmt(all.length)+" useful joint labels. Every pair has 484 hits in the full catalogue.";
+update();
+</script></body></html>
+

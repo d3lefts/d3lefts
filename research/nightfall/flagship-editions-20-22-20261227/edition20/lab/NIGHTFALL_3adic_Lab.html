@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>3-adic composition · NIGHTFALL</title>
+<style>
+:root{color-scheme:dark;--bg:#08151d;--tile:#0d202b;--stroke:#28404c;--soft:#adc1ca;--t:#6ee4c6;--gold:#ffc777;--lav:#b3adff;--blue:#7fc6fb;--ink:#f2f6f2;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{background:radial-gradient(ellipse at 26% 29%,#102937,transparent 58%),var(--bg);color:var(--ink);margin:0;font:15px/1.5 system-ui,'Segoe UI',sans-serif;min-height:100vh}
+main{max-width:1320px;margin:auto;padding:23px clamp(18px,3.2vw,52px) 30px}
+header,.row,.bar,.smallrow,.keys,.seg{display:flex;align-items:center;gap:10px}
+header,.bar,.smallrow{justify-content:space-between}
+header{padding-bottom:17px;border-bottom:1px solid var(--stroke)}
+.tag,.small,.eyebrow{font:600 11px/1.4 var(--mono);color:var(--soft);letter-spacing:.1em;text-transform:uppercase}
+.logo{letter-spacing:.2em;font-size:12px;font-weight:740}
+.brand{width:31px;height:31px}
+.status{color:var(--t);letter-spacing:.08em}
+button,select,summary{cursor:pointer;font:inherit;color:inherit}
+button,select{border-radius:8px;border:1px solid var(--stroke);background:#102731;padding:8px 11px;font-size:13px;line-height:1.4;transition:background .15s ease}
+button:hover,select:hover{background:#1c3944}
+button:focus-visible,select:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button[aria-pressed=true]{background:#214339;border-color:#66d2b5;color:#9bf7db}
+button:disabled{cursor:default;opacity:.4}
+h1,h2,p{margin:0}
+h1{font:normal clamp(31px,4.1vw,54px)/1.1 Georgia,serif;letter-spacing:-.04em}
+.intro{padding:24px 0 20px;display:flex;align-items:center;justify-content:space-between;gap:1em}
+.intro p{color:var(--soft);margin-top:8px;max-width:64ch;font-size:14px}
+.eq{color:var(--t);font:normal 23px/1.4 Georgia,serif;white-space:nowrap}
+.headformula{border-left:2px solid var(--stroke);padding-left:22px}
+.eq sub{font-size:15px}.math{font-family:Georgia,serif;font-size:17px}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(361px,1fr);gap:16px}
+.tile{background:rgba(12,31,41,.94);border:1px solid var(--stroke);border-radius:18px;overflow:hidden;min-width:0}
+.viewer{display:flex;flex-direction:column}
+.tools{padding:16px;flex-wrap:wrap;gap:8px}
+.seg{gap:3px;padding:3px;border:1px solid var(--stroke);border-radius:10px;background:#091921}
+.seg button{background:transparent;border:1px solid transparent;color:var(--soft);padding:6px 10px;border-radius:6px;font-weight:550}
+.seg button[aria-pressed=true]{background:#203e4a;color:white;border-color:#345866}
+.maincanvas{flex:1;min-height:407px;position:relative;background:radial-gradient(ellipse at 48% 48%,#193847 0%,#0b1e29 69%)}
+canvas{width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+.floating{pointer-events:none;position:absolute;bottom:15px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#c4d2d6;font-size:12px}
+#bubble{font:13px var(--mono);color:var(--gold);padding:6px 10px;border-radius:6px;background:#0a1a24e8;border:1px solid #4b4841}
+.legend{padding:14px 18px;border-top:1px solid var(--stroke);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px;font-size:12px;color:var(--soft)}
+.legend span{display:flex;align-items:center;gap:7px}
+.dot{display:inline-block;width:9px;height:9px;background:var(--t);border-radius:2px}
+.panel{padding:20px 21px}
+h2{font-size:20px;letter-spacing:-.025em;font-weight:600}
+#preset{max-width:100%;font:14px system-ui;padding:10px;flex:1}
+#go{min-width:73px;color:#082720;background:var(--t);font-weight:650;padding:10px 13px}
+#prog{margin:15px 0 13px}
+#steps{display:flex;gap:5px;flex-wrap:wrap}
+#steps button{border:1px solid var(--stroke);min-width:36px;flex:1;max-width:82px;font:600 14px var(--mono);padding:8px 4px;background:#102732;white-space:nowrap}
+#steps button.used{color:var(--t);background:#103431}
+#steps button.active{color:#182028;background:var(--gold);border-color:var(--gold)}
+#steps small{display:block;font-size:10px;opacity:.78;margin-bottom:3px}
+.controlbar{margin-top:11px;justify-content:space-between}
+.eyebrow{color:var(--t)}
+#where{font:12px var(--mono);color:var(--soft)}
+hr{border:0;border-top:1px solid var(--stroke);margin:16px 0}
+.statbox{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:9px 0}
+.axis{padding:9px 12px;border:1px solid #28434f;border-radius:9px;background:#091b25}
+.axis strong{display:block;font:24px/1.2 var(--mono);color:var(--ink);letter-spacing:-.04em}
+.axis span{color:var(--soft);font-size:12px}
+#residue{font:13px/1.45 var(--mono);color:var(--t);overflow-wrap:anywhere}
+#op{color:var(--gold);font:15px var(--mono)}
+#modeText,.hint{font-size:13px;color:var(--soft)}
+#modeText{min-height:2.9em;margin-top:5px}
+.preview{background:#091a22;padding:13px 14px;border-radius:10px;margin-top:13px}
+#outcome{font-size:16px;font-weight:630;margin:7px 0;line-height:1.32}
+#fraction{font:19px var(--mono);color:var(--gold);max-width:50%;overflow-wrap:anywhere;font-size:clamp(12px,1.3vw,18px)}
+.states{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0 8px}
+.states i{border-radius:4px;background:#152a33;color:#81929d;text-align:center;line-height:24px;font:11px/25px var(--mono)}
+.states .live{background:#1f534f;color:#97f1d5}
+#editor{margin-top:10px;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+#cell{flex:1;min-width:0;max-width:100%;width:157px}
+.foot{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0;gap:15px}
+.foot article{padding:19px 19px 20px;border-left:1px solid #31515e;background:linear-gradient(120deg,#122833,transparent);border-radius:0 10px 10px 0}
+.foot p,details p,details li{font-size:14px;color:var(--soft);margin-top:7px}
+.foot h2{font-size:16px}
+details{padding:16px 20px;margin:12px 0;border:1px solid var(--stroke);border-radius:10px}
+details p{max-width:100ch;margin:12px 0}
+a{color:var(--t)}
+#caption{display:none}
+footer{padding:11px 0;color:#91abb4;font:12px/1.6 var(--mono)}
+@media(max-width:970px){.headformula{display:none}.panel{padding:16px}.maincanvas{min-height:360px}.foot{gap:7px}.tools{justify-content:center}.seg button{font-size:12px;padding:6px}}
+@media(max-width:790px){.grid,.foot{grid-template-columns:1fr}.maincanvas{min-height:0;height:clamp(296px,91vw,465px);flex:auto}.intro{padding:19px 0 15px}.intro p{font-size:13px}.headextra{display:none}.legend{padding:10px 13px}.tools{padding:10px;justify-content:space-between}.foot{gap:10px}.floating{bottom:8px;left:12px;right:12px;font-size:11px}.panel{padding:17px}.tile{border-radius:13px}main{padding:15px 13px}.grid{gap:13px}.statbox{gap:5px}#steps button{min-width:38px}#caption{display:block;color:var(--t);font:15px Georgia,serif;margin-top:8px}.axis{padding:8px}#resetview{font-size:12px}.small{font-size:10px}}
+@media(max-width:410px){.tools{justify-content:center}.tag{font-size:10px}.intro p{max-width:35ch}.states i{font-size:10px}.logo{font-size:11px}.legend{font-size:11px}.controlbar button{padding:7px}.softnote{display:none}.axis span{font-size:11px}}
+</style></head><body>
+<main>
+<header><div class="row logo"><svg class="brand" viewBox="0 0 36 36" fill="none" stroke="#6ee4c6" stroke-width="1.65"><path d="M18 2 32 10 32 26 18 34 4 26 4 10Z M4 10 18 18 32 10 M18 18 18 34"/><path stroke="#ffc777" d="M11 6 25 14 25 29 M11 30 11 14 25 6"/></svg>NIGHTFALL<span class="headextra tag"> / Observation lab</span></div><div class="tag status">Interactive model · 01</div></header>
+<div class="intro"><div><h1>3-adic composition</h1><p>Three axes store a sequence of instructions. Rotate the cube, select a cell, then step through the exact three-wire experiment.</p><div id="caption">Gₐ(x, y, z) = (3z + a, x, y)</div></div>
+<div class="headformula"><div class="eyebrow">One level · three trits</div><div class="eq">G<sub>a</sub> ∘ G<sub>b</sub> ∘ G<sub>c</sub> = (a, b, c) + 3 id</div></div></div>
+<div class="grid">
+<section class="tile viewer" aria-label="Interactive cube">
+<div class="bar tools"><div class="seg" id="views"><button data-view="all" aria-pressed="true">27 cells</button><button data-view="guarded" aria-pressed="false">18 calls</button><button data-view="six" aria-pressed="false">6 pairs</button><button data-view="nest" aria-pressed="false">Nested</button></div>
+<div class="row"><button id="spin" aria-pressed="false">Orbit</button><button id="resetview" aria-label="Restore camera">Reset view</button></div></div>
+<div class="maincanvas"><canvas id="cube" tabindex="0" role="img" aria-label="Rotatable 3D diagram. Use arrows to rotate, plus or minus to zoom. All cells can also be selected in the program editor."></canvas>
+<div class="floating"><span id="draglabel">Drag to turn<span class="softnote"> · scroll to zoom</span></span><span id="bubble"></span></div></div>
+<div class="legend" id="legend"></div>
+</section>
+<section class="tile panel">
+<div class="smallrow"><h2>Run a word</h2><span id="where"></span></div>
+<div id="prog" class="row"><select id="preset" aria-label="Example program"><option value="0">One clean wire · 5 calls</option><option value="1">Two clean wires · 7 calls</option><option value="2">Force a click · 10 calls</option><option value="3">Custom word</option></select><button id="go">Play</button></div>
+<div id="steps"></div>
+<div class="row controlbar"><div class="row"><button id="prev" aria-label="Previous step">←</button><button id="next" aria-label="Next step">→</button></div><span class="hint">Select a step to inspect it</span></div>
+<hr>
+<div class="smallrow"><span class="eyebrow" id="address">Active cell</span><span id="op"></span></div>
+<div class="statbox" id="digits"></div>
+<div id="residue"></div><p id="modeText"></p>
+<div class="preview" aria-live="polite"><div class="smallrow"><span class="small">No click so far</span><span id="fraction"></span></div><div class="states" id="states"></div>
+<div id="outcome"></div>
+<p class="hint">The fraction assumes a maximally mixed input. Lit labels mark the computational basis support of the quiet branch. A click always clears the addressed pair.</p></div>
+<div id="editor"><select id="cell" aria-label="Choose an address for editing"></select><button id="replace">Set</button><button id="append">Append</button><button id="remove" title="Remove selected step">Delete</button></div>
+</section>
+</div>
+<div class="foot">
+<article><h2>Write a digit</h2><p class="math">Gₐ(x, y, z) = (3z + a, x, y)</p><p>Applying the three maps from right to left adds one layer. The first step occupies the least significant place on each axis. Keep the length, even when the address ends in zeros.</p></article>
+<article><h2>Read the three axes</h2><p>Add the three cell digits modulo 3 to find the guard. Subtract the guard from the last digit modulo 3. The resulting roles are idle (0), first port (1) and second port (2). Three equal roles give a controller instruction.</p></article>
+<article><h2>Test the third axis</h2><p>The six unconditional pair cells form a plane. Each pair has three possible guards. At one instruction per step, two trits give only nine addresses for 18 distinguishable actions. Three trits suffice.</p></article>
+</div>
+<details><summary>How to explore all 27 cells</summary>
+<p>Each axis has three positions, numbered from zero. Tap a visible cell to replace the selected step. For a hidden cell, use the address selector and Set. Append inserts a cell at the end. Custom words can hold up to 24 instructions in this viewer. Choose a preset to restore it.</p>
+<p>In the 18-call view, every cell with different first and second digits addresses a pair. The other nine cells are reserved for the classical controller. The guard is 0 for always, 1 after a quiet result, and 2 after a click. The initial result is quiet. Equal roles 000, 111, 222 mean wait, emit 0 or emit 1. These instructions leave the result flag unchanged. An instruction behind a false guard does nothing. The displayed test stops at the first click, so after-click instructions are skipped on the all-quiet trace. A controller that continues beyond clicks could use all three guards.</p>
+<p>In the read-only nested view each of the six unconditional pair cells contains six smaller copies. Gold marks the displayed address. The unguarded cells lie on a plane because their three digits always sum to 3. Only the first three levels are drawn at once. Step forward to move the viewing window. This drawing uses gaps and reverses ternary place values so that earlier steps look larger. Distance in the actual 3-adic model depends on the first differing layer.</p>
+</details>
+<details><summary>Why does the width depend on the test?</summary>
+<p>An open test sets the incoming flag and keeps all quantum outputs. Different guards can be separated using 111 on the three wires. Different unordered pairs can be separated by setting exactly one of the pairs to 11. For opposite orders on the same pair, an input superposition in the quiet subspace gives orthogonal outputs. The accompanying proof constructs it.</p>
+<p>There are 18 pairwise perfectly distinguishable choices. The separating test can depend on the two candidates. With deterministic messages, a fixed start-up allowance and one input symbol per step on each ternary stream, two streams eventually force collisions because 18ⁿ outgrows 9ⁿ. Three streams keep pace. More time per step lets one stream carry the same word. A randomized encoder can lower the two-stream error to ¼ with a block code. The paper gives a separate three-stream lower bound for arbitrarily high accuracy.</p>
+<p>The viewer follows a single closed experiment that stops at the first click. Its observable histories can merge. The width proof concerns the open test above.</p>
+</details>
+<details><summary>What is exact in the simulation?</summary>
+<p>On the ordered pair 00, 01, 10, 11, the quiet matrix is block diagonal with blocks √X, (−3+4i)/5, and 0. The two diagonal entries of √X are (1+i)/2 and the off-diagonal entries are (1−i)/2. The click matrix sends 11 to 00 and kills the other three inputs.</p>
+<p>The viewer multiplies the quiet matrices using integer real and imaginary parts scaled by 10 per call. Squared matrix entries give the exact trace weight on the maximally mixed input. A zero row excludes that output on every input. A completely zero matrix forces a click. Quiet-branch zero wires and guaranteed clicks are statements about the ideal instrument. The viewer does not run a quantum processor.</p>
+<p>Three trit writers suffice for the address system. A separate physical construction uses this one joint two-wire instrument on addressed pairs, arbitrary scratch memory and finite classical control. It approximates any finite qubit instrument at a requested nonzero tolerance with a suitable finite word or tree. The three-wire panel demonstrates its initialization routine.</p>
+</details>
+<footer>NIGHTFALL Research &nbsp; / &nbsp; Determination Under Evolution &nbsp; / &nbsp; 26 December 2026</footer>
+</main><script>
+// Ordered binary instrument on three wires. K0 is represented by 10*K0.
+// A program is low trit first. A preview stops on the first click.
+const Lab=(()=>{
+const gname=['Always','After quiet','After click'], ctrl=['Wait','Emit 0','Emit 1'];
+const codomain=Array.from({length:27},(_,i)=>i.toString(3).padStart(3,'0'));
+function decode(word) {
+ if(!/^[012]{3}$/.test(word))throw Error('A cell needs three trits');
+ const d=word.split('').map(Number), g=(d[0]+d[1]+d[2])%3, r=[d[0],d[1],(d[2]+3-g)%3];
+ const pair=r[0]===r[1]?'':String(r.indexOf(1)+1)+String(r.indexOf(2)+1);
+ return {word,d,r,g,pair,gate:pair?pair[0]+' → '+pair[1]:ctrl[r[0]],condition:gname[g]};
+}
+function code(pair,g=0){const r=[0,0,0];r[+pair[0]-1]=1;r[+pair[1]-1]=2;r[2]=(r[2]+g)%3;return r.join('')}
+const actions=codomain.map(decode);
+const presets=['12 13 23 23 13','12 13 23 23 13 13 23','12 31 23 23 31 21 32 32 21 13'].map(x=>x.split(' ').map(y=>code(y)));
+function push(a,[x,y,z]){return [BigInt(a)+3n*z,x,y]}
+function encode(word){
+ let v=[0n,0n,0n];for(let j=word.length-1;j>=0;j--){const s=word[j];for(let i=2;i>=0;i--)v=push(s[i],v)}
+ return v
+}
+function identity(){return Array.from({length:8},(_,i)=>Array.from({length:8},(_,j)=>[BigInt(i===j),0n]))}
+function step(M,ij){
+ const f=1<<(3-Number(ij[0])),s=1<<(3-Number(ij[1]));
+ return M.map((r,i)=>r.map(([a,b],k)=>{
+   if(i&f)return i&s?[0n,0n]:[-6n*a-8n*b,8n*a-6n*b];
+   const [c,d]=M[i^s][k];return [5n*(a-b+c+d),5n*(a+b+d-c)]
+ }))
+}
+function gcd(m,n){while(n){[m,n]=[n,m%n]}return m}
+function trace(word){
+ let matrix=identity(),cost=0,emit='',dead=false;
+ const transcript=[];
+ for(const w of word){
+   const a=decode(w);
+   if(dead||a.g===2){transcript.push(dead?'end':'skip');continue}
+   if(a.pair){matrix=step(matrix,a.pair);cost++;dead=!matrix.some(r=>r.some(([u,v])=>u||v))}
+   else if(a.r[0]!==0){emit+=a.r[0]-1}
+   transcript.push(a.gate);
+ }
+ const norm=matrix.map(row=>row.reduce((x,[a,b])=>x+a*a+b*b,0n));
+ const mass=norm.reduce((a,b)=>a+b),den=8n*100n**BigInt(cost),d=gcd(mass,den);
+ const live=norm.map(x=>x>0n),zeros=[1,2,3].filter(k=>!dead&&!live.some((a,b)=>a&&(b&(1<<(3-k)))));
+ return {frac:String(mass/d)+(den===d?'':'/'+String(den/d)),dead,zeros,live,cost,emit,transcript};
+}
+return {code,decode,actions,presets,push,encode,trace,gname}
+})();
+if(typeof module==='object'&&module.exports)module.exports=Lab;
+
+</script><script>
+'use strict';
+const $=id=>document.getElementById(id), cv=$('cube'), ct=cv.getContext('2d');
+let program=Lab.presets[0].slice(), n=1, view='all', yaw=.63, pitch=.49, scale=1, orbit=false, selected='120',hover='',hit=[],timer=null,drag=null,W,H,D,redraw=true;
+const colors=['#5ad6be','#78bafb','#a69aee'],gold='#ffc16a';
+const labels=['Idle','First port','Second port'];
+function set(id,x){$(id).textContent=x}
+function legend(){
+ const rows=(view==='all'||view==='guarded')?[[colors[0],'Always'],[colors[1],'After quiet'],[colors[2],'After click'],[gold,'Selected']]:
+ view==='six'?[[colors[0],'Ordered pair'],[gold,'Selected'],['#8ca6b5','One role per axis']]:
+ [[colors[0],'Pair addresses'],[gold,'Chosen prefix'],['#8ca6b5','6 × 6 × 6']];
+ $('legend').innerHTML=rows.map(([c,v])=>'<span><b class="dot" style="background:'+c+'"></b>'+v+'</span>').join('');
+}
+function update(){
+ selected=program[n-1];
+ const code=Lab.decode(selected), w=program.slice(0,n), state=Lab.trace(w), steps=$('steps');
+ steps.replaceChildren();
+ program.forEach((w,i)=>{
+  const b=document.createElement('button');b.className=i===n-1?'active':i<n?'used':'';b.innerHTML='<small>'+String(i+1).padStart(2,'0')+'</small>'+w;
+  b.setAttribute('aria-label','Step '+(i+1)+' cell '+w);b.setAttribute('aria-pressed',i===n-1);
+  b.onclick=()=>{stop();n=i+1;update()};steps.append(b)
+ });
+ set('where','STEP '+n+' / '+program.length);
+ $('prev').disabled=n===1;$('next').disabled=n===program.length;$('remove').disabled=program.length===1;$('append').disabled=program.length>=24;
+ set('op',code.condition+' · '+code.gate);set('address','Cell '+selected);
+ $('digits').innerHTML=code.d.map((v,i)=>'<div class="axis"><strong>'+['x','y','z'][i]+' '+v+'</strong><span>'+(code.pair?labels[code.r[i]]:'Control')+'</span></div>').join('');
+ set('residue','('+Lab.encode(w).join(', ')+') mod '+String(3n**BigInt(n)));
+ const last=state.transcript.at(-1);
+ set('modeText',last==='end'?'An earlier call forced a click. This step is unreachable on the quiet trace.':last==='skip'?'Skipped on the quiet trace. This cell needs an earlier click.':code.pair?'Wire '+code.pair[0]+' takes the first port. Wire '+code.pair[1]+' takes the second. Wire '+(code.r.indexOf(0)+1)+' stays idle.':'Controller step. Output so far is '+(state.emit||'empty')+'.');
+ set('fraction',state.frac);
+ $('states').innerHTML=state.live.map((ok,i)=>'<i class="'+(ok?'live':'')+'">'+i.toString(2).padStart(3,'0')+'</i>').join('');
+ set('outcome',state.dead?'A click is guaranteed.':state.zeros.length===0?'No wire is fixed at zero yet.':(state.zeros.length>1?'Wires '+state.zeros.join(' and ')+' are':'Wire '+state.zeros[0]+' is')+' fixed at zero.');
+ $('cell').value=selected;
+ if(view!=='all'&&(!code.pair||(code.g&&view!=='guarded')))changeView('all');
+ hover='';set('bubble',selected+' · '+code.gate);redraw=true
+}
+function stop(){clearInterval(timer);timer=null;set('go','Play')}
+function edit(cell,app=false){
+ stop();if(app){if(program.length>=24)return;program.push(cell);n=program.length}else program[n-1]=cell;
+ $('preset').value='3';update()
+}
+function changeView(mode){view=mode;for(let b of $('views').children)b.setAttribute('aria-pressed',b.dataset.view===mode);hover='';legend();redraw=true}
+for(const a of Lab.actions){const o=document.createElement('option');o.value=a.word;o.textContent=a.word+' · '+a.condition+' · '+a.gate;$('cell').append(o)}
+$('preset').onchange=e=>{stop();const j=+e.target.value;if(j<3){program=Lab.presets[j].slice();n=1}update()};
+$('prev').onclick=()=>{stop();n=Math.max(1,n-1);update()};
+$('next').onclick=()=>{stop();n=Math.min(n+1,program.length);update()};
+$('go').onclick=()=>{
+ if(timer){stop();return}
+ if(n>=program.length){n=1;update()}
+ set('go','Pause');timer=setInterval(()=>{if(n<program.length){n++;update()}if(n===program.length)stop()},1050)
+};
+$('replace').onclick=()=>edit($('cell').value);
+$('append').onclick=()=>edit($('cell').value,true);
+$('remove').onclick=()=>{stop();if(program.length>1){program.splice(n-1,1);n=Math.min(n,program.length);$('preset').value='3';update()}};
+for(const b of $('views').children)b.onclick=()=>changeView(b.dataset.view);
+$('resetview').onclick=()=>{yaw=.63;pitch=.49;scale=1;orbit=false;$('spin').setAttribute('aria-pressed','false');redraw=true};
+$('spin').onclick=()=>{orbit=!orbit;$('spin').setAttribute('aria-pressed',orbit)};
+const small=x=>Math.max(-1.42,Math.min(x,1.42)),zoom=x=>Math.max(.68,Math.min(x,2.4));
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch,e.pointerId];hover='';redraw=true};
+function cursor(e){const box=cv.getBoundingClientRect();return [e.clientX-box.left,e.clientY-box.top]}
+function inside(x,y,P){
+ let v=false;for(let i=0,j=P.length-1;i<P.length;j=i++){
+  let a=P[i],b=P[j];if((a[1]>y)!=(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])v=!v
+ }return v
+}
+function pick(e){if(view==='nest')return '';const [x,y]=cursor(e);for(let j=hit.length-1;j>=0;j--)if(inside(x,y,hit[j].p))return hit[j].w;return ''}
+cv.onpointermove=e=>{
+ if(drag){if(e.pointerId!==drag[4])return;yaw=drag[2]+(e.clientX-drag[0])*.009;pitch=small(drag[3]+(e.clientY-drag[1])*.009);redraw=true}
+ else {let cur=pick(e);if(hover!==cur){hover=cur;redraw=true}}
+};
+cv.onpointerup=e=>{if(!drag)return;let diff=Math.hypot(e.clientX-drag[0],e.clientY-drag[1]);drag=null;if(diff<6){const w=pick(e);if(w)edit(w)}redraw=true};
+cv.onpointercancel=()=>{drag=null};
+cv.onpointerleave=()=>{hover='';redraw=true};
+cv.addEventListener('wheel',e=>{e.preventDefault();scale=zoom(scale*Math.exp(-e.deltaY*.001));redraw=true},{passive:false});
+cv.onkeydown=e=>{
+ const f={ArrowLeft:()=>yaw-=.14,ArrowRight:()=>yaw+=.14,ArrowUp:()=>pitch=small(pitch-.12),ArrowDown:()=>pitch=small(pitch+.12),'+':()=>scale=zoom(scale*1.12),'-':()=>scale=zoom(scale/1.12)}[e.key];
+ if(f){e.preventDefault();f();redraw=true}
+};
+const resize=()=>{W=cv.clientWidth;H=cv.clientHeight;D=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*D);cv.height=Math.round(H*D);ct.setTransform(D,0,0,D,0,0);redraw=true};
+new ResizeObserver(resize).observe(cv);
+function path(P,fill,stroke,w=1) {
+ ct.beginPath();ct.moveTo(P[0][0],P[0][1]);for(let j=1;j<P.length;j++)ct.lineTo(P[j][0],P[j][1]);
+ if(P.length>2)ct.closePath();if(fill){ct.fillStyle=fill;ct.fill()}if(stroke){ct.lineWidth=w;ct.strokeStyle=stroke;ct.stroke()}
+}
+function color(hex,l,alpha=1){return 'rgba('+[1,3,5].map(i=>Math.min(255,Math.round(l*parseInt(hex.slice(i,i+2),16)))).join(',')+','+alpha+')'}
+function textAt(txt,x,y,c,size,bold=false){
+ ct.font=(bold?'bold ':'')+size+'px monospace';ct.textAlign='center';ct.textBaseline='middle';ct.fillStyle=c;ct.fillText(txt,x,y)
+}
+const pairs=Lab.actions.filter(o=>o.pair&&!o.g);
+function draw(){
+ ct.clearRect(0,0,W,H);ct.lineJoin='round';hit=[];
+ const c=Math.cos(yaw),s=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),zaxis=[cp*s,cp*c,sp],sz=Math.min(W/4.95,(H-36)/4.7)*scale;
+ const proj=([x,y,z])=>[W/2+sz*(x*c-y*s),H/2-12+sz*(sp*(x*s+y*c)-cp*z),zaxis[0]*x+zaxis[1]*y+sp*z];
+ const edge=(o,i,v)=>o.map((t,j)=>t+(j===i?v:0));
+ const box=(pos,side,sty)=>{
+   for(let i=0;i<3;i++)for(let u of [-1,1])for(let v of [-1,1]){
+    const p=pos.map((x,j)=>x+side*.5*(j===i?-1:j===(i+1)%3?u:v));path([proj(p),proj(edge(p,i,side))],null,sty,.9);
+   }
+ };
+ const cube=(pos,side,col,opacity,w,light)=>{
+  let k=side/2;
+  for(let i=0;i<3;i++){
+   if(Math.abs(zaxis[i])<.001)continue;
+   let center=edge(pos,i,k*Math.sign(zaxis[i]));
+   let P=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>proj(edge(edge(center,(i+1)%3,u*k),(i+2)%3,v*k)));
+   path(P,color(col,[.62,.82,1][i],opacity),color(col,light?1.5:1.16,light?1:Math.min(.78,opacity+.22)),light?1.55:side<.2?.42:.88);
+   hit.push({p:P,w})
+  }
+ };
+ for(let j=-3;j<=3;j++){
+   path([proj([-1.83,j*.61,-1.6]),proj([1.83,j*.61,-1.6])],null,'#264154',.7);
+   path([proj([j*.61,-1.83,-1.6]),proj([j*.61,1.83,-1.6])],null,'#264154',.7)
+ }
+ box([0,0,0],3,'#43637499');
+ const mark=hover||selected;
+ const list=view==='all'?Lab.actions:view==='guarded'?Lab.actions.filter(v=>v.pair):pairs;
+ let tiles=[];
+ if(view==='nest'){
+  const end=Math.min(program.length,Math.max(3,n)), start=Math.max(0,end-3), trace=program.slice(start,end);
+  let a=0;
+  function place(pos,side,l,prefix){
+   for(const v of pairs){
+    const xyz=v.d.map((u,i)=>pos[i]+(u-1)*side/3);
+    const q=prefix&&v.word===trace[l];
+    const first=l===0?v.word:a;if(!l)a=v.word;
+    if(l===2)tiles.push({pos:xyz,side:side*.276,co:q?gold:first===trace[0]?'#75dec4':'#599abd',alpha:q?1:.89,hot:q,w:first});
+    else place(xyz,.948*side/3,l+1,q)
+   }
+  }
+  place([0,0,0],3,0,true);
+  set('draglabel','Steps '+(start+1)+'–'+end+' · drag to turn');
+  const pre=trace.every(x=>pairs.some(p=>p.word===x));set('bubble',pre?trace.join(' · '):'Only pair words nest');
+ }else{
+  for(const v of list){
+   const hot=mark===v.word,p=v.d.map(i=>i-1),co=hot?gold:colors[v.g];
+   tiles.push({pos:p,w:v.word,side:hot?.88:view==='six'?.82:.755,co,alpha:hot?1:view==='six'?.94:.62,hot})
+  }
+  const v=Lab.decode(mark);set('bubble',list.includes(v)||list.some(t=>t.word===mark)?v.word+' · '+v.gate:'Outside this view');set('draglabel',W<410?'Drag to turn':'Drag to turn · scroll to zoom')
+ }
+ tiles.sort((a,b)=>proj(a.pos)[2]-proj(b.pos)[2]);
+ const focus=tiles.filter(t=>t.hot);
+ 
+ for(let tile of tiles){
+   const {pos,side,co,alpha,w,hot}=tile;
+   const pt=proj(pos);
+   if(hot)continue;
+   const overlap=focus.some(o=>{let u=proj(o.pos);return u[2]<pt[2]&&Math.hypot(u[0]-pt[0],u[1]-pt[1])<sz*side*1.33});
+   cube(pos,side,co,overlap?.14:alpha,w,false)
+ }
+ for(let tile of focus){
+  const {pos,side,co,alpha,w}=tile;cube(pos,side,co,alpha,w,true)
+ }
+ if(view!=='nest'){
+  const T=tiles.filter(t=>t.hot||view==='six').sort((a,b)=>Number(a.hot)-Number(b.hot));
+  for(const tile of T){
+    const [x,y]=proj(tile.pos),wide=W<430?36:43;ct.fillStyle=tile.hot?'#402a10ed':'#0a242aed';ct.fillRect(x-wide/2,y-11,wide,22);
+    textAt(tile.w,x,y+1,tile.hot?'#ffda94':'#e3fff8',W<430?12:14,true)
+  }
+ }else {
+  let first=program[Math.max(0,n-3)];let A=Lab.decode(first);if(A.pair&&!A.g)box(A.d.map(i=>i-1),.99,'#f9c478bf')
+ }
+ let origin=[-1.67,-1.67,-1.61];
+ for(let a=0;a<3;a++){
+  const from=proj(origin),p=proj(edge(origin,a,3.36)),u=proj(edge(origin,a,3.61));
+  if(u[1]<12){u[1]=12;p[1]=24} if(u[1]>H-40){u[1]=H-40;p[1]=H-51}
+  u[0]=Math.max(10,Math.min(W-10,u[0]));
+  path([from,p],null,['#8edccf','#88b9df','#b5a3ed'][a],1.4);
+  textAt(['x','y','z'][a],u[0],u[1],'#d9eaef',14,true)
+ }
+}
+let prev=0;
+function tick(time){if(orbit&&!drag){yaw+=Math.min(40,time-prev)*.00032;redraw=true}prev=time;
+ if(redraw&&W>0){draw();redraw=false}requestAnimationFrame(tick)}
+resize();legend();update();requestAnimationFrame(tick);
+
+
+</script></body></html>

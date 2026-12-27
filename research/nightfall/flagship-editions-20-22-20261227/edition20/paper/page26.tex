@@ -1,0 +1,22 @@
+\npage{26}{Unrestricted programs}{When all 478 reports lose their value}
+Allow every channel from a finite quantum input to a fixed finite output, or any family dense among them in diamond norm. Let $Y$ be a fixed Hermitian output observable. Its spectral width is $w=\lambda_{\max}(Y)-\lambda_{\min}(Y)$. Keep the rule that the program is named after the input reports are bought.
+
+\sub{Theorem 6 \quad The unrestricted limit}
+Let $\Delta(U)$ be the supremum of $\tfrac12\norm{\rho-\sigma}_1$ over all pairs of input states admitting a common received record on $U$. This definition includes noisy reports. Then
+\[
+                       R_{\rm all}(U)=\tfrac12 w\Delta(U).
+\]
+\textit{Proof.} The case $w=0$ is immediate. Otherwise subtract the least eigenvalue and divide by $w$ to obtain an effect. A channel pulls it back to an effect. For a fixed pair, the maximum expectation difference over effects is $\tfrac12\norm{\rho-\sigma}_1$, by splitting the traceless difference into its positive and negative parts.
+
+Conversely measure the positive spectral projector of $\rho-\sigma$ and its complement. Prepare a highest or lowest eigenstate of $Y$ according to that bit. This one channel realizes the full difference for the pair. Both suprema in (1) range freely, so the channel may depend on the pair. Continuity gives the same supremum for a dense family. \hfill$\square$
+
+\sub{One parity that no proper region can see}
+For the square put $V=\{1,\ldots,9\}$. The two separable states
+\[
+                          \rho_\pm=2^{-9}(I\pm Z_V)
+\]
+are uniform on the two opposite parities. They agree on all proper marginals and have orthogonal supports. Thus $\Delta=1$ even for all 478 reports. The extreme eigenvalues of $T$ are $1$ and $-1/3$. The worst-case error is therefore \textbf{$2/3$}, attained by predicting $1/3$ without reading any report. This is a uniform result over interventions. Many individual programs remain predictable.
+
+\note{\bd{The link to universality.} The proof only needs channels that read the missing distinction and write it into the score. Whenever the three-adic compiler approximates all finite instruments with addressable scratch wires and feedback, it supplies those channels in the limit. This conclusion uses that separate compiler claim. Theorems 2--4 use no universality premise and no extra wires.}
+
+\mini{The bound concerns prediction from a classical record. It allows the requested channel to act on the original input in the experiment whose outcome is being predicted. The predictor has only the reports and the program.}

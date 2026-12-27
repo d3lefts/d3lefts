@@ -1,0 +1,29 @@
+{
+  "retrieved": "2026-12-27",
+  "project": "NIGHTFALL Research / private working synthesis 21.1",
+  "community": "https://zenodo.org/communities/nightfall-research/records?q=&l=list&p=1&s=20&sort=newest",
+  "role": "Record identifiers and dates reflect the community listing. Article copies are the saved manuscripts matched by title and subject. No assertion of byte identity with public deposits.",
+  "repository": [
+    {
+      "path": "papers/flagship-corpus.json",
+      "github_blob_sha": "874badc643e481e6e21b328deef99ee54ac35fb5",
+      "url": "https://github.com/d3lefts/d3lefts/blob/main/papers/flagship-corpus.json"
+    },
+    {
+      "path": "papers/publications.json",
+      "github_blob_sha": "be816997ebec9ed2e52f38366245cb4cc9298c51",
+      "url": "https://github.com/d3lefts/d3lefts/blob/main/papers/publications.json"
+    },
+    {
+      "path": "research/nightfall/FLAGSHIP_UNIFICATION_20261223.md",
+      "github_blob_sha": "2610551e4bf1b870f9c82f02f9757f7d017d931e",
+      "url": "https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/FLAGSHIP_UNIFICATION_20261223.md"
+    }
+  ],
+  "external_context": [
+    "https://doi.org/10.1016/j.jsc.2010.06.021",
+    "https://doi.org/10.1016/S0166-218X(02)00449-3",
+    "https://www.math.uni-bielefeld.de/ahlswede/homepage/public/74.pdf"
+  ],
+  "limits": "No third-party assessment, external submission, priority certificate or extension of prior Lean coverage."
+}

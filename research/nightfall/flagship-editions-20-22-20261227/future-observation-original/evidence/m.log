@@ -1,0 +1,3 @@
+PASS crossing update, quiet and reset contributions, 3 interpolation phases
+PASS 2628 program pairs, 32 squared-norm forms, uniform lower bound > 32 at scale 72
+PASS 73 distinct messages required below 1/36, hence 4 fixed-length trits

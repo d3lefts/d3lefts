@@ -1,0 +1,18 @@
+\npage{10}{One intervention \quad / \quad Exact inputs}{Which 54 triples survive?}
+On an ordered pair use the two Kraus matrices from Study B, in the order $00,01,10,11$,
+\[
+ A_z=\tfrac12\begin{pmatrix}1+i&1-i\\1-i&1+i\end{pmatrix}
+       \oplus z\oplus0,\qquad B=\ket{00}\bra{11},\qquad |z|=1 .
+\]
+The unconditional channel is $\Phi_z(\rho)=A_z\rho A_z^\dagger+B\rho B^\dagger$. The rest of the square is untouched. Choose any fixed menu before learning the ordered pair. The decoder is told the pair and the phase. It predicts $\tr(T\Phi_z(\rho))$ or, if no call is requested, $\tr(T\rho)$.
+
+\note{\bd{Theorem 2.} The minimum error using all 478 initial reports is $4/9$. Three reports still suffice and are necessary. Exactly $2\cdot 3^3=54$ triples attain this bound, namely the parallel triples in which every strip has one additional site. For each of the other 74 static optima, some ordered call forces worst-case error at least $122444/267097>4/9$.}
+
+\sub{Proof by exact certificates}
+The identity option imposes the static lower bound and the classification on page 8. For $D_z=\operatorname{diag}(1,z)$, $A_z=A_1(D_z\otimes I)$ and $B(D_z\otimes I)=zB$. Consequently changing the phase is a known one-site input rotation. It preserves report availability and takes a lower-bound pair back by its inverse. Work at $z=1$.
+
+For the upper bound transpose the square if necessary to make the three strips row pairs. A call in one row permits direct evaluation of the post-call $L$ from the strips. Since $\norm{T-L}=4/9$, this suffices. When a rectangle touches this pair, its two rows contain both ports. For a pair in distinct rows, permute rows and columns so the first port is 1 and the second is 4 or 5. The certificate on page 11 handles 4 using bare strips. For 5 it uses the single extra site of the strip omitting row 2, which can be 4, 5 or 6.
+
+For the lower bound, put a bare strip in the position omitting row 2. Pick the first port in row 1 away from the extra site of the strip omitting row 1, if present. Pick a second port in row 2 in another column. Relabel these sites as 1 and 5. The same two states on page 11 agree on every such menu, including any possible extension in row 3. Equation (1) applies even to nonlinear decoders. \hfill$\square$
+
+\mini{The proof uses exact marginal reports for arbitrary states. The one-call optimum under positive clean noise is a separate question.}

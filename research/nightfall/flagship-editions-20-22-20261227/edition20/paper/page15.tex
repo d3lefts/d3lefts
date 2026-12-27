@@ -1,0 +1,24 @@
+\npage{15}{III \quad / \quad Theorem B \quad / \quad Sufficiency}{How to certify every damaged menu}
+The archive supplies a purchase $U_q$ for each $1\le q\le22$. Their sizes are the proposed minima. Each meets every rectangle at least $q$ times. It remains to certify a score after \emph{every} deletion of fewer than $q$ purchased reports for each ordered call.
+
+\sub{Step 1 \quad Verify the possible scores}
+Use the four integer witnesses from page 11 and 100 further scores in \texttt{thresholds.json}. For each, test the two inequalities on page 11 on all $128$ blocks. The $104$ scores and the new lower pair together require
+\[
+                (104+1)\cdot128\cdot2\cdot15=403{,}200
+\]
+nonempty principal minors. Every matrix is Hermitian over Gaussian integers and every tested determinant is real and nonnegative. The phase reduction on page 10 applies to the scores too.
+
+\sub{Step 2 \quad Catalogue the ways to lose a score}
+Row and column permutations and transposition reduce ordered calls to $1\to2$ and $1\to5$. Transport the verified scores, adding the aligned-pair pullback of $L$. For a term support $S$, put $A(S)=\{i:S\subseteq i,\ i\text{ eligible}\}$. Losing every member of $A(S)$ makes that term unavailable. Only inclusion-maximal term supports in a score are needed.
+
+Begin with $\mathcal D_0=\{\varnothing\}$. If $\mathcal S_k$ lists the required supports of score $k$, set
+\[
+ \mathcal D_k=\min_{\subseteq}
+   \{D\cup A(S):D\in\mathcal D_{k-1},\ S\in\mathcal S_k\}.
+\]
+Induction shows these are exactly the minimal sets disabling every score so far. Removing supersets never changes the test for the next union.
+
+\sub{Step 3 \quad Apply the test}
+The two representatives have $74$ and $117$ distinct requirement lists and $109$ and $241$ minimal disabling sets. In every orientation, $|U_q\cap D|\ge q$ for each final $D$. Indeed unpurchased reports are already absent, so disabling every score still costs at least $q$ deletions. Proposition A now proves attainability even with hidden replacements. \hfill$\square$
+
+\mini{This computation establishes sufficiency. The lower bound used actual states and is independent of whether other estimators exist.}

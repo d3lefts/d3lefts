@@ -1,0 +1,31 @@
+\npage{09}{II \quad / \quad Robustness of the static result}{When a matrix is only approximate}
+Give each clean block an independent error at most $\epsilon$ in trace distance $\tfrac12\norm{\cdot}_1$. Before any intervention, the optimum with all $478$ reports, or just three parallel strips, is
+\[
+             R_{\rm static}(\epsilon)=\min\{4/9+2\epsilon/3,\ 2/3\}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=4cm,y=3.55cm,font=\sffamily\small]
+\foreach \x/\c in {0/1,1.23/2,2.46/3}{
+\begin{scope}[shift={(\x,0)},x=.8cm,y=-.8cm]
+\foreach \i in {1,2,3}\foreach \j in {1,2,3}{
+\pgfmathtruncatemacro{\k}{3*(\i-1)+\j}
+\ifnum\i=\c \fill[mist] (\j,\i)rectangle++(.92,.92);\node[slate] at (\j+.46,\i+.46){\k};
+\else \fill[teal] (\j,\i)rectangle++(.92,.92);\node[white] at (\j+.46,\i+.46){\k};\fi}
+\end{scope}}
+\end{tikzpicture}
+
+\mini{The three parallel strips. Each one supplies an entire joint event on three rectangles.}
+\end{center}
+\sub{Upper bound}
+In one strip the three rectangle signs multiply to $+1$. The event that all three are positive has probability $(1+\sum_{R\text{ in strip}}\langle X_R\rangle)/4$. Three strips partition the rectangles, so inserting the three measured probabilities in $L$ costs at most $3\cdot4\epsilon/18$ above the bias $4/9$. Returning the midpoint of the spectral range of $T$ always costs at most $2/3$.
+
+\sub{Lower bound}
+For a sign assignment on nine sites write $r=\sum X_R$, $v=\sum X_B$ for its two eigenvalue sums. Use the diagonal law $2^{-9}(1+a r+t v)$. Its mean target is $t$. Take the two parameter points
+\[
+ (a_-,t_-)=(1/9,-1/3),\qquad
+ (a_+,t_+)=(1/9+8\epsilon/3,\ 5/9+4\epsilon/3).
+\]
+For $0\le\epsilon\le1/3$ the three eigenvalue pairs on page 8 give nonnegative probabilities, normalized by character orthogonality. An eligible marginal loses all $v$ terms. It retains zero, one or three rectangle signs. The uniform average of the absolute sum of three such signs is $3/2$, giving distance at most $3|a_+-a_-|/4=2\epsilon$. Their midpoint is a common report. Half the target gap proves the bound. Monotonicity covers larger $\epsilon$. \hfill$\square$
+
+\mini{The following chapters set the clean error to zero and allow whole reports to fail.}

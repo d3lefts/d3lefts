@@ -1,0 +1,2 @@
+PASS all 512 sign vectors, 10 static half-gaps, 22 constructed static optimal menus, 36 intervention cut identities, middle tuple [(7, 18, 2, 4)]
+PASS positive bands [(7, 4), (8, 6), (9, 2), (21, 18), (22, 27)]

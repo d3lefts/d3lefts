@@ -1,0 +1,22 @@
+\npage{32}{VII \quad / \quad A second application of Proposition A}{Two calibrated pairs or three fixed pairs}
+In the first-order case the signal $a$ is a linear functional on a four-dimensional jet, the value and three first derivatives. Recovering it tests $W=0$ since $H_y\ne0$. The decoder knows the measured spatial line. We ask when the experimenter must know it.
+
+\sub{Two pairs after calibration}
+A pair has rank at most two. Choose two independent components of $PD$ and lifts $u,v$ of the coordinate vectors. Let $f_1,f_2$ span their joint kernel. The pairs $(u,v)$ and $(u+f_1,v+f_2)$ give the four evaluations. With two fixed pairs, a removed line along any one nonzero gradient reduces one pair to rank at most one. The two together cannot recover all four coordinates.
+
+\sub{A list for every line}
+In local coordinates $X,Y,Z$ take three distinct real nodes $t_i$ and the jets
+\[
+         n_i=Y-t_i X,\qquad m_i=Z-t_i^2X+t_i .
+\]
+For a signal in the kernel set $x_i=a[n_i]$, $y_i=a[m_i]$. If the removed line is spanned by $(A,B,C)$, then
+\[
+        (t_i^2x_i-t_i y_i,y_i,-x_i)=-(A,B,C)z_i .
+\]
+Thus $x_i=Cz_i$, $y_i=-Bz_i$ and $(A+Bt_i+Ct_i^2)z_i=0$. At most two nodes remain. At all nodes $x_i$ is affine in $t_i$. With $w_i=1/\prod_{j\ne i}(t_i-t_j)$, the two identities
+\[
+             \sum_i w_i x_i=0,\qquad \sum_i w_i(t_ix_i-y_i)=0
+\]
+follow by interpolation since $t_i n_i-m_i$ is affine too. One remaining node gives zero immediately. For two roots, $C\ne0$ and $y_i$ is a common multiple of $x_i$. The resulting two moment equations are invertible. The jets span the four-space, so the kernel vanishes. With no removed line this follows directly.
+
+\note{Any three nodes work. Proposition A applied coordinate by coordinate therefore gives the exact fixed-list cost $3+s+2t$ pairs for $s$ erasures and $t$ replacements. This counts entire projected reports for arbitrary first-jet signals. Study 10, Theorems 6.1--6.2, treats higher orders.}

@@ -1,0 +1,33 @@
+PASS manifest
+BFS 1 symbols 1 pairs with repetition 1 partitions hist [(1, 1)]
+PASS all predictions for 1 universal pairs 1
+BFS 2 symbols 10 pairs with repetition 2 partitions hist [(1, 3), (2, 7)]
+PASS all predictions for 2 universal pairs 7
+BFS 3 symbols 378 pairs with repetition 5 partitions hist [(1, 21), (2, 78), (3, 123), (4, 120), (5, 36)]
+PASS all predictions for 3 universal pairs 36
+BFS 4 symbols 32896 pairs with repetition 15 partitions hist [(1, 300), (2, 1390), (3, 3450), (4, 7356), (5, 4608), (6, 6456), (7, 3240), (8, 1776), (9, 3024), (11, 288), (12, 1008)]
+PASS all predictions for 4 universal pairs 0
+PASS clean returns 2 inputs 4 maps
+PASS clean returns 3 inputs 27 maps
+PASS clean returns 4 inputs 256 maps
+PASS clean returns 5 inputs 3125 maps
+PASS clean returns 6 inputs 46656 maps
+PASS spare-symbol compiler on 2 through 100 and 512 inputs
+PASS slots 0 to 8, all 512 marginals, 478 eligible words, six incomparable strips
+PASS 262144 adjoint support cases representing 134217728 Pauli cases by multiplicity
+PASS eligible sizes [(0, 1), (1, 9), (2, 36), (3, 84), (4, 126), (5, 126), (6, 78), (7, 18)]
+strip 63 RERERERRRRRR
+strip 219 RERRRERRRERR
+strip 365 RRERRRERRRER
+strip 438 ERRRERRRERRR
+strip 455 RRRRERERERRR
+strip 504 ERRRRRRRERER
+PASS 26442 Lipschitz targets through 9 cells [1, 2, 5, 15, 52, 203, 877, 4140, 21147]
+PASS all 15 by 256 terminal answers for four cells, unique optima and discrete gap
+PASS 1 codes 2 collision tables
+PASS 2 codes 16 collision tables
+PASS 3 codes 512 collision tables
+PASS 4 codes 65536 collision tables
+PASS the full branching example through 11 possible first readings
+PASS 6141 exact interval chains with nested end points, three shrink schedules, depth 10
+PASS 64 exact pairs for adaptive affine probes and the critical-point control

@@ -1,0 +1,28 @@
+\npage{08}{Exact cover costs \quad / \quad Distinct report blocks}{How much redundancy buys}
+For exact prediction with $s$ known erasures and $t$ arbitrary replacements, each demand of Theorem 3 must be covered by $q=1+s+2t$ separately purchased regions. Each region may be purchased at most once. The coefficient of a Pauli string can be read by majority from its surviving copies. Conversely, for a deficient demand use the two witness states, erase up to $s$ distinguishing blocks and split the remaining disagreements between two possible corruptions, each of size at most $t$.
+
+\sub{Theorem 4 \quad The price for the square}
+Write $N_h(q)$ for the fewest eligible regions needed for $L$ at extension $h$. Every unlisted positive $q$ is infeasible, as is $h\ge3$.
+
+{\small\sffamily\begin{tabularx}{\linewidth}{@{}p{.17\linewidth}p{.30\linewidth}Y@{}}
+\toprule
+\textbf{Extension} & \textbf{Required coverage} & \textbf{Minimum number of regions}\\\midrule
+$h=0$ & $1\le q\le22$ & $3\min(q,8)+9\max(q-8,0)$\\
+$h=1$ & $q=1,2,3,4,5,6,7$ & $9,\ 18,\ 27,\ 36,\ 48,\ 60,\ 87$ respectively\\
+$h=2$ & $q=1,2$ & $18,\ 54$ respectively\\\bottomrule
+\end{tabularx}\par}
+
+Here a demand smaller than the maximum size can always be extended to it. For $h=0$ there are 24 reports covering three rectangles each and 126 covering one. Each rectangle has eight triple and fourteen single options. Take complete parallel strip families, then singles. The capacity count matches.
+
+For $h=1$ the 45 five-site demands consist of a rectangle and an extra cell. Call it a corner if the cell is the intersection of the omitted row and column, and an arm otherwise. There are nine corners and 36 arms. Classifying useful reports by (corners, arms) covered gives
+\[
+ \begin{array}{c|rrrrrr}
+ \text{Type} &(1,8)&(1,1)&(1,0)&(0,6)&(0,2)&(0,1)\\
+ \text{Count} &18&36&9&6&36&36.
+ \end{array}
+\]
+No region covers two corners. The nine row-strip extensions cover all demands once. Take all 18 maximal regions for $q=2$, then add one mixed $(1,1)$ report per corner for each of $q=3,4$. Each arm already has four maximal reports. These costs attain $9q$.
+
+For $h=2$, 36 of the 78 demands have only themselves and one maximal report as options. They occur in pairs under each maximum, giving 18 or 54. All other demands have at least two maximal covers. For $h=3$, adding site 1 to the complement of the main diagonal produces an ineligible seven-set containing the rectangle on rows 1 and 2 and columns 1 and 3.
+
+\mini{The short remaining counting argument and executable checks for $q=5,6,7$ follow on page 9.}

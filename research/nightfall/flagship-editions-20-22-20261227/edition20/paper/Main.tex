@@ -1,0 +1,74 @@
+\input{design}
+\newcommand{\seriesname}{Determination under Evolution}
+\newcommand{\shorttitle}{The Price of a Future Observation \enspace / \enspace Edition 20 \enspace / \enspace 26 Dec 2026}
+\hypersetup{pdftitle={Determination Under Evolution | The Price of a Future Observation | Edition 20},pdfauthor={Devin J. Wright | NIGHTFALL Research}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\Ucal}{\mathcal U}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\plabel}[1]{\textsf{\bfseries\color{copper}#1}\ }
+\newcommand{\squareview}[3]{
+\begin{tikzpicture}[x=.45cm,y=-.45cm]
+\foreach \i in {0,...,2}\foreach \j in {0,...,2}
+{\fill[mist,draw=line,rounded corners=.7pt] (\j,\i) rectangle ++(.85,.85);
+\ifnum\i=#1\relax\else\fill[teal,rounded corners=.7pt] (\j,\i) rectangle ++(.85,.85);\fi}
+\fill[copper,rounded corners=.7pt] (#2,#1) rectangle ++(.85,.85);
+\node[white,font=\sffamily\bfseries\scriptsize] at (#2+.425,#1+.425) {#3};
+\end{tikzpicture}}
+\begin{document}\setup\fontsize{11.8}{15.4}\selectfont
+
+\newcommand{\goto}[2]{\hyperlink{p#1.0}{#2}}
+\newcommand{\refstudy}[2]{\textsf{\small\color{slate}Study #1, #2}}
+\pdfbookmark[0]{Determination Under Evolution}{cover}
+\thispagestyle{empty}\null\begin{tikzpicture}[remember picture,overlay]
+\node[inner sep=0pt] at (current page.center){\includegraphics[width=\paperwidth,height=\paperheight]{cover.pdf}};\end{tikzpicture}
+\input{page02}
+\input{page03}
+\input{page04}
+\input{page05}
+\input{page06}
+\input{page07}
+\input{page08}
+\input{page09}
+\input{page10}
+\input{page11}
+\input{page12}
+\input{page13}
+\input{page14}
+\input{page15}
+\input{page16}
+\input{page17}
+\input{page18}
+\input{page19}
+\input{page20}
+\input{page21}
+\input{page22}
+\input{page23}
+\input{page24}
+\input{page25}
+\input{page26}
+\input{page27}
+\input{page28}
+\input{page29}
+\input{page30}
+\input{page31}
+\input{page32}
+\input{page33}
+\input{page34}
+\input{page35}
+\input{page36}
+\input{page37}
+\input{page38}
+\input{page39}
+\input{page40}
+\end{document}

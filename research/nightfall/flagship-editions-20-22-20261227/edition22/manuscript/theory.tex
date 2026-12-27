@@ -1,0 +1,177 @@
+\sectionstart{I}{I. The common structure}
+\pp{04}{I \quad / \quad THE MODEL}{When two worlds share a record}
+Let $I$ be a finite set of $m$ report labels. A purchase $U\subseteq I$ buys each of its labels once. Different labels may supply the same information. A world $x$ in a nonempty space $X$ allows any clean report $y_i\in A_i(x)$, a nonempty set in the alphabet of label $i$. Conditional on $x$, every combination of allowed reports is possible. This is a product of sets, with no probability assumption.
+
+A question $p$ asks for a real score $f_p(x)$. Scores are uniformly bounded. The decoder sees a message $a(p)$ after purchase. A full announcement reveals $p$. A constant message hides the question altogether. Allow all pairs of worlds and questions unless a specified admissible set restricts them.
+
+\sub{The row carried by a pair}
+For two admissible cases $(x,p),(x',p')$ with the same message define
+\[
+ E=\{i\in I:A_i(x)\cap A_i(x')=\varnothing\},\qquad
+ w=\tfrac12|f_p(x)-f_{p'}(x')|.
+\]
+Think of $w$ as the loss forced on one of the two cases if they share a record. An empty $E$ is meaningful. Even the full catalogue can leave a discrepancy.
+
+\st{Lemma 1.} Allow at most $s$ erased positions whose locations are reported and at most $t$ arbitrary replacements among survivors. The pair admits a common received word on $U$ exactly when
+\[
+                      |U\cap E|<q,\qquad q=1+s+2t .
+\]
+\pf Every forced disagreement must be erased or charged to a replacement on one side. Conversely, erase up to $s$ forced disagreements. Split the remaining forced disagreements into two sets of size at most $t$. On each set use a clean report from one side and change the other side to match. Choose a common allowed report elsewhere. The product hypothesis permits those choices simultaneously.\qedx
+
+\note{\bd{Exact reports.} When $A_i(x)=\{D_i(x)\}$, the row is precisely the support of the disagreements between two clean records. Distinct labels are counted even if one physical failure could affect several of them. A correlated failure model needs its own common-record test.}
+
+\pp{05}{I \quad / \quad RECOVERY}{The error of a purchase}
+For any received word and message, let $V$ be the set of compatible scores. A decoder returns a single real number. Its loss is absolute error, maximized over cases and all allowed damage. Write $r_q(U)$ for the infimum of that worst loss. Define the weight table
+\[
+       a_E=\sup\bigl(\{0\}\cup\{w:\text{a same-message pair has row }E\}\bigr).
+\]
+We use a maximum of zero for an empty family of nonnegative numbers.
+
+\st{Theorem 2 (recovery).} For every purchase and damage budget,
+\[
+ \boxed{\displaystyle r_q(U)=\max_{|E\cap U|<q}a_E
+             =\max_{\substack{D\subseteq U\\|D|<q}} r_1(U\setminus D).}
+\]
+\pf Any pair in Lemma 1 forces at least its half-gap. For the reverse inequality, return $(\inf V+\sup V)/2$ on each nonempty compatible set and any value elsewhere. Two elements of $V$ come from a pair in the lemma, so its diameter is at most twice the asserted error. The midpoint attains this bound without requiring extrema in $V$. Finally, $|E\cap U|<q$ precisely when removal of some $D$ of size below $q$ leaves no purchased element of $E$.\qedx
+
+\sub{What exact recovery means}
+At $q=1$, with deterministic reports and a known question, zero error means $f_p$ is constant on each fibre of $D_U$. Equivalently there exists a map $g_p$ on the image with $f_p=g_p\circ D_U$. The proof defines $g_p$ on a fibre by any representative. The record need never identify the world itself.
+
+For instance, let $x$ be $n$ sign coordinates with every sign vector possible. Report $i$ omits just coordinate $i$. For the mean sign, one such report leaves a range of width $2/n$, so the exact best error is $1/n$. Two distinct reports determine the whole vector. With no report the best error is 1.
+
+\sub{The distinction between a common rule and separate rules}
+If any one report may be the sole survivor, the missing-sign estimate still gives error $1/n$. In contrast a single function that every report could evaluate exactly must be invariant under changing any one sign. It is constant, and its best approximation to the mean has error 1. A separate decoder for each surviving record can be strictly better than exact recovery of one approximate surrogate.
+
+\refnote{The midpoint is a decision rule on possible records. Complexity, continuity, measurability and physical implementability of that rule are separate requirements. See \p{11}.}
+
+\pp{06}{I \quad / \quad THE INVARIANT}{Which disagreements matter?}
+For a set $M$ of omitted labels, define its clean error
+\[
+ g(M)=r_1(I\setminus M)=\max_{E\subseteq M}a_E .
+\]
+This nonnegative function increases under inclusion. Call a set $E$ a \emph{jump} if
+\[
+        g(E)>\max\bigl(\{0\}\cup\{g(B): B\subsetneq E\}\bigr).
+\]
+Let $J$ be the family of jumps with their weights $g(E)$. If $g(\varnothing)>0$, the empty set is a jump. Jumps of different weights can be nested.
+
+\st{Theorem 3 (least weighted description).} Among nonnegative tables whose subset maxima equal $g$, the unique least table equals $g$ on $J$ and zero elsewhere. Every such table has that same value on each jump. In particular
+\[
+                 r_q(U)=\max_{\substack{E\in J\\|E\cap U|<q}} g(E).
+\]
+\pf Each entry at $B$ is at most $g(B)$. On a jump all proper subsets fall strictly short, forcing the entry at the jump. For any $M$ with positive value, choose a minimal subset $B\subseteq M$ of equal value. It is a jump. Thus the forced entries suffice. Replacing $M$ by the complements of all surviving purchases in Theorem 2 proves the last formula.\qedx
+
+\sub{A jump can carry a new tolerance}
+Suppose the only positive entries on $\{A,B,C\}$ have weights $a_{\{A\}}=2$, $a_{\{A,B\}}=1$, $a_{\{A,B,C\}}=5$. The middle entry never affects an answer. The other two are essential. At tolerance 3 any single label works. At tolerance 1 the buyer must include A. If one erasure is permitted, the latter demand is infeasible because a single-label row cannot survive it.
+
+\note{\bd{What a weight certifies.} A jump value can be a supremum without an attaining pair. At any strict test $g(E)>b$ there is an actual pair with that row and gap greater than $2b$. Exact numerical weights may require a limiting argument.}
+
+\pp{07}{I \quad / \quad OPTIMIZATION}{A price list can recover the errors}
+Let $\pi_i\ge0$ be label prices. Define
+\[
+ C_q(\pi,b)=\min_{U\subseteq I}\left\{\sum_{i\in U}\pi_i:r_q(U)\le b\right\},
+ \quad b\ge0,\qquad \min\varnothing=+\infty .
+\]
+At any tolerance the buyer must buy at least $q$ elements of every jump with weight greater than $b$. This gives the price from the weighted description by a finite binary covering problem.
+
+\st{Theorem 4 (equivalence).} With the labels fixed, the following data determine one another exactly.
+\begin{enumerate}\setlength\itemsep{1pt}
+\item The clean recovery error for every purchase.
+\item Clean budget decisions at budget $m$ for every assignment of prices $1$ and $m+1$, at every nonnegative tolerance.
+\item The least weighted description of Theorem 3.
+\end{enumerate}
+Each therefore determines every damaged recovery error, every nonnegative additive purchase price and the certificate problems on the next two pages.
+
+\pf Theorem 3 gives the equivalence of the first and third descriptions. The first computes all prices. For each $U$ give price 1 to its elements and $m+1$ to the rest. Precisely the subsets of $U$ fit the budget. Since more observations cannot increase the error,
+\[
+           C_1(\pi^U,b)\le m\quad\Longleftrightarrow\quad r_1(U)\le b .
+\]
+The infimum of the passing tolerances is $r_1(U)$. The identity holds also for empty $U$ and $m=0$.\qedx
+
+\sub{Why variation in prices matters}
+Take two labels. One task requires A alone and another requires B alone. Both have unit optimum 1 under uniform pricing. The two-level test with only A affordable separates the tasks. Recovering a complete profile uses up to $2^m$ assignments and an entire threshold for each. This is an information equivalence, with no claim of polynomial cost.
+
+\refnote{If admissible purchases are restricted, the forward evaluation still works. For the reverse implication one must have access to a sublevel set containing $U$ whose every member is a subset of $U$.}
+
+\pp{08}{I \quad / \quad CERTIFICATION}{The complete obstruction family}
+Fix a tolerance $b$. Keep only inclusion-minimal rows above $b$. Call the resulting family $\cE_b$. It is the same whether computed from the raw pairs, the jumps, or the sets $M$ with $g(M)>b$. Every retained row has an actual witness by Theorem 3.
+
+\st{Theorem 5 (complete tests).} A purchase passes exactly when it takes at least $q$ labels from every $E\in\cE_b$. Equivalently, it meets each member of
+\[
+ \mathcal B_q=\min_{\subseteq}
+    \{E\setminus D:E\in\cE_b,\ D\subseteq E,\ |D|<q\}.
+\]
+This family is uniquely determined by the successful purchases. Each of its members is indispensable in an ordinary list of tests of the form \emph{meet this set}.
+
+\pf The first assertion follows from Theorem 2 and containment. Fewer than $q$ hits can be removed by a single allowed deletion, and conversely. A purchase fails exactly when its complement contains some member of $\mathcal B_q$. Thus $\mathcal B_q$ consists of complements of maximal failures. For each $B\in\mathcal B_q$, the purchase $I\setminus B$ misses $B$ and meets every other member.\qedx
+
+\sub{The reverse operation}
+For a family $\mathcal A$ write $\mathrm b(\mathcal A)$ for all inclusion-minimal sets meeting every member. The minimal passing purchases are $\mathrm b(\mathcal B_q)$. Conversely $\mathrm b(\mathrm b(\mathcal B_q))=\mathcal B_q$. Indeed a set $S$ contains an edge precisely when it meets every minimal passing purchase. If it contains none, its complement passes and contains a minimal passing purchase. Taking minimal $S$ proves the identity, including the empty-family and empty-edge cases.
+
+\note{\bd{Three levels of description.} A single physical pair supplies one row with a demand of $q$. Expanding that demand into ordinary tests can be expensive. A price proof can also discard tests that only exclude costly purchases. These differences are quantified on \p{19}--\p{22}.}
+
+\pp{09}{I \quad / \quad PROOF COST}{How many witnesses buy a proof?}
+A lower certificate is a list of actual same-message pairs of gap greater than $2b$. Its verifier checks the induced $q$-hit constraints. Fix a finite optimum $C=C_q(\pi,b)$ and supply a feasible purchase of that price with a decoder or a separate upper proof. We measure three sizes.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+$h_{\rm price}$ & Fewest pairs whose constraints alone exclude every purchase costing strictly less than $C$.\\
+$h_{\rm all}$ & Fewest pairs whose constraints alone exclude every failing purchase.\\
+$h_{\rm cut}$ & Fewest ordinary meeting tests giving the decision rule, equal to $|\mathcal B_q|$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\st{Proposition 6.} The first two minima may be computed over subfamilies of $\cE_b$. They are invariants of the clean profile, and
+\[
+       h_{\rm price}\le h_{\rm all}\le|\cE_b|,\qquad
+       h_{\rm price}\ge\lceil C/q\rceil\quad\text{for unit prices}.
+\]
+\pf Replace any listed row by a contained minimal row above tolerance. Its actual witness exists and its requirement is at least as strong. Conversely every minimal row has a witness. With unit prices and finite optimum, each retained row has at least $q$ labels. Taking any $q$ from each of $h$ rows gives a purchase of size at most $hq$ passing these tests. An optimality certificate requires $hq\ge C$.\qedx
+
+Equivalently let the universe consist of all cheaper purchases, or all failing purchases respectively. A row covers a purchase when it receives fewer than $q$ hits there. Minimum set cover on these two universes gives the two numbers. This is optimization applied to the verifier's own task. The diagram on \p{3} proves strict inequality is possible even without damage.
+
+\sub{The triad applied to its own proof}
+Treat the cheaper purchases as alternative explanations of the data. The verifier wants to separate each of them from the claimed lower bound. A pair is now a paid observation, and a price certificate is itself a minimum purchase in this second experiment. It need only eliminate alternatives that contradict the conclusion.
+
+\refnote{These counts charge example pairs. They exclude encoding length, verification time, the cost of finding the examples and proof systems that accept symbolic arguments about many pairs at once. At $C=0$ the price list of witnesses is empty.}
+
+\pp{10}{I \quad / \quad REALIZATION}{One observable realizes any profile}
+\st{Theorem 7.} Every nonnegative increasing $g$ on subsets of $m$ labels is a clean error profile of a single Hermitian observable on all density matrices. With $h=|J|>0$, it suffices to use $m+1+\lceil\log_2 h\rceil$ qubits. All damaged errors and certificate counts then agree with the given profile.
+
+\pf Use a register with orthogonal tags $|E\rangle$ for jumps $E$ and data qubits $0,\ldots,m$. Report $i$ is the full marginal on the tag and all data qubits except $i$, for $1\le i\le m$. Define
+\[
+       P_E=Z_0\prod_{i\in I\setminus E} Z_i,\qquad
+       O=\sum_{E\in J}g(E)\,|E\rangle\langle E|\otimes P_E .
+\]
+Here $Z_i$ is Pauli $Z$ on site $i$. Unused tag blocks have score zero. The task asks for $\tr(\rho O)$. A label $i\in E$ supplies the expectation of the entire term indexed by $E$. Sum each supplied term once. The operator left over is block diagonal on orthogonal tags. Its norm is the largest omitted weight, exactly $g(I\setminus U)$, bounding the error even for entangled inputs.
+
+For each $E$, take the two states
+\[
+         |E\rangle\langle E|\otimes
+            \frac{\one\pm P_E}{2^{m+1}} .
+\]
+They are positive and normalized since $P_E$ is a traceless involution. Their half-gap is $g(E)$. Tracing out $i$ kills the difference precisely when $i\notin E$. Their row is exactly $E$. These pairs force the matching lower bound. Theorems 2--5 and Proposition 6 transfer the remaining conclusions. If $J$ is empty use the zero observable.\qedx
+
+\sub{Why the tag matters}
+Without the tag several unseen terms could contribute to the same state, adding their weights. Orthogonal blocks make the worst error the largest hidden weight. The extra qubit 0 keeps every Pauli product traceless even when $E=I$. Neither device presupposes a probability distribution on the inputs.
+
+\note{\bd{The resource is a report.} A full marginal can contain exponentially many entries. The operator description can be equally large. This construction transfers information requirements. It gives no bound on the number of laboratory preparations needed to estimate a marginal.}
+
+\pp{11}{I \quad / \quad REALIZATION}{An integer experiment at one tolerance}
+\st{Theorem 8.} Every fixed family $\cE_b$ has an integer catalogue with the same successful purchases for every $q$ and the same two pair counts. The task is universal exact recovery of an element $x$ of an arbitrary known abelian group, using reports $u_i x$.
+
+\pf For each edge $E$ choose a distinct prime $\ell_E$ and set
+\[
+                     u_i=\prod_{E:\ i\notin E}\ell_E .
+\]
+A clean purchase works over every group precisely when the selected coefficients have gcd 1. Bézout gives a decoder. A common prime gives a collision in the cyclic group of that order. With no reports use gcd zero. For a nonempty family the gcd condition is precisely that every edge is met. Moreover the pair $0,1$ in $\Z/\ell_E$ differs exactly on the labels of $E$. Conversely every unequal pair in a given group has a row containing an edge, because its complement fails. The common-word argument and unique decoding at zero error give the result for all $q$. An empty edge obstructs every purchase. For the empty family take the zero target.\qedx
+
+\sub{How far the pair argument travels}
+Exact recovery of a discrete output also needs only pairs. For a constrained approximate decision a common record may instead require a joint intersection. Three admissible answer sets $\{0,1\},\{1,2\},\{0,2\}$ meet pairwise but have empty intersection. The obstruction then consists of several cases together. For correlated reports one must likewise test compatibility of complete words.
+
+A physical decoder may have to act linearly and completely positively on many inputs at once. Scalar decisions made separately on each fibre need not assemble into such a map. The role of distinguishability is to specify what the record permits. The allowed operation specifies which decisions can be realized.
+
+\bd{Example.} For edges AB, BC and CD from \p{3}, use primes 2, 3 and 5 in order. The catalogue is $(15,5,2,6)$. The reports B and C determine $x$ since $5x-2(2x)=x$. The reports A and D leave an ambiguity modulo three.
+
+\refnote{The integer construction fixes the labels and the tolerance. Appendix H in the collected reader allows arbitrary new integer combinations and proves an arithmetic optimum. The change of allowed reports changes the answer. See \p{26}.}
+

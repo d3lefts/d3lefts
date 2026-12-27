@@ -1,0 +1,6 @@
+'NightfallPrice.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NightfallPrice.catastrophe' depends on axioms: [propext, Quot.sound]
+'NightfallPrice.hit_three' depends on axioms: [propext, Quot.sound]
+'NightfallPrice.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NightfallPrice.scalar_conflict' depends on axioms: [propext, Quot.sound]
+'NightfallPrice.lower_gap' does not depend on any axioms

@@ -1,0 +1,95 @@
+PASS SHA256SUMS.txt 192 files
+PASS opt/SHA256SUMS 54 files
+PASS ar/SHA256SUMS 11 files
+PASS ar/certification/SHA256SUMS 49 files
+PASS qu/SHA256SUMS.txt 17 files
+PASS review/SHA256SUMS.txt 17 files
+PASS opt/checks/run_all.py matches opt/notes/replay.txt
+PASS qu/replay.py matches qu/expected.txt
+PASS review/review_replay.py matches expected/review.txt
+PASS tests/upper.py matches expected/upper.txt
+PASS tests/lower.py matches expected/lower.txt
+PASS tests/structure.py matches expected/structure.txt
+PASS tests/uniform.py matches expected/uniform.txt
+PASS tests/triangle.py matches expected/triangle.txt
+PASS tests/bridge.py matches expected/bridge.txt
+PASS opt/checks/check_figure.cjs matches opt/notes/figure-replay.txt
+PASS ar/checks.py matches ar/checks.log
+PASS ar/partition_check.py matches ar/partition.log
+PASS ar/singleton_control.py matches ar/singleton_control.log
+PASS tests/exact_pattern.py matches expected/exact_pattern.txt
+PASS 14 replay groups. Lean is outside this finite replay.
+PASS: all four ideal memberships of explicit product certificate
+PASS: exact restricted intersection ideal = [a**4 - 2*a**2*b + b**2]
+Therefore e_2 = 2 alpha, and v7's parabola example has optimal orders (alpha,2 alpha,6 alpha).
+Python 3.12.16
+
+ check_thresholds.py 1685ce14ce8ad028003b82b709149252a052f68e0707e3b2264ee41cd7380fc3
+PASS: 819 threshold profiles; exact coordinate-query minimax; negative control PASS
+
+ check_profiles.py dc994973f83afe1aaeb42801517d7e5856055d446f06c57b24cc6500e76b9546
+All 63 nonempty edge families on four vertices, (width,A,W): [((2, 2, 2), 60), ((2, 3, 3), 3)]
+Equal thresholds on a common ambient space: (1, 1, 1) (1, 1, 2)
+PASS {'order': 2280, 'nested': 30, 'Ferrers': 1729, 'composite': 26, 'control': 2, 'projective': 8, 'Vandermonde': 247}
+
+ check_arrangement.py 8ca51ed070c38a3bd474a7ca54ae11916bc48ff38e56dee1aaf613df94a656af
+facets 10 faces incl empty 32 minimal nonfaces 10 signed minor -2
+Cech Q 64 negative supports (degree, dimension): count {(3, 1): 31}
+Cech F2 64 negative supports (degree, dimension): count {(3, 1): 32, (4, 1): 1}
+Cech F3 64 negative supports (degree, dimension): count {(3, 1): 31}
+coordinate-only minimax, factors 1 cost 4
+coordinate-only minimax, factors 2 cost 8
+coordinate-only minimax, block sizes modulo permutations, n<=9 96
+two-copy OR: width 3, coordinate-only cost 7 reduced F2 Betti {4: 1, 5: 2, 6: 1}
+two-copy OR: 4096 indicator inputs over each of Q, F2 and F3 passed
+rational pairs per family 33048 installed tests 81 cross-pair equalities in four-output variant 124
+All referee checks passed.
+
+ check_windows.py bf719f6d12bd73f80fa725fdb82cf4fb2b2fa4ce98f1b489eb6b633a019dbe91
+PASS arrays 360 window instances 2630 including full and boundary windows, grid example, recovery loss and signed controls
+
+ check_overlap.py fdb98c3f0f20c86460fe1d9f302b32e4330e039f6b763b2632c1550fd68f90d4
+PASS {'clutters': 189, 'top classes': 52, 'quota comparisons': 2818, 'top class tree comparisons': 841, 'tree comparisons': 3128}
+Coordinate gaps (A-lower,W-lower) [((0, 0), 3128)]
+PASS field Q weighted projective-plane profiles 729 top multidegrees []
+PASS field 2 weighted projective-plane profiles 729 top multidegrees [(6, 2, 1), (6, 3, 1)]
+PASS field 3 weighted projective-plane profiles 729 top multidegrees []
+PASS total weighted projective-plane rows 2187
+
+ check_transfer.py 6b42db10ce3788584b58fbdcbaaf660bf44a911a6a813a5693b9ecaefc7e9ba4
+PASS marginal comparisons 640 product comparisons 150 rescaled step densities 126 atlas rational weights 860
+
+ check_saturation.py a2bdcd5a5305f2510386bfce88d64c9c365e4116188397d1077105046fcf18be
+PASS controls for degrees -1 and 0, proper tie, path, cone and six vertices
+PASS graphs 1023 top graphs 98 quotas per graph 32 comparisons 32736 saturated rows 3136 strict rows 29600 disagreements 0
+
+ build_complex.py ec1a3e5e9442787ba89b830177d6cf38c7fd5f6c0a11e7a3c08935132a063094
+PASS reproducible complex with 52 vertices and 135 triangles
+
+ check_topology.py 81430de1e71130f6ce5a6fc56a5d58121adb9335554680e7ac6965123752f7e5
+PASS D8 f (8, 24, 17) edge multiplicities [(2, 21), (3, 3)] minor 17 det -1 link cycle ranks [(1, 5), (2, 3)]
+PASS 44 weighted link calculations on 8 vertices
+PASS P52 f (52, 186, 135) edge multiplicities [(2, 180), (7, 3), (8, 3)] minor 135 det -1 link cycle ranks [(1, 47), (6, 2), (7, 2), (12, 1)]
+PASS 88 weighted link calculations on 52 vertices
+PASS flat permutations on 135 triangles, loop image (12)(34), mutation rejected, exposed ridge control
+
+ check_small.py 581dda4f065881bc2c1bb8f7bf4b937de911132e2242baa8ad71d592d8a7d89b
+PASS 8-vertex coordinate costs (6, 6) tree replay 256 inputs, VD false, shellable false, visited subsets 1011
+PASS sphere and disk controls
+PASS 2109 pure families on five labelled coordinates, width attained 1852 strict 257
+
+ check_scans.py fac20b863148dbd6c8b36f40ca5d663297c83110f027780c7a7de8a4eef342e3
+PASS scans 8 vertices 702 inputs [(('interval', 'full'), 638), (('interval', 'pair'), 48), (('interval', 'tail'), 16), (('threshold', 'full'), 605), (('threshold', 'pair'), 72), (('threshold', 'tail'), 25)]
+PASS scans 52 vertices 8754 inputs [(('interval', 'full'), 8338), (('interval', 'pair'), 400), (('interval', 'tail'), 16), (('threshold', 'full'), 8130), (('threshold', 'pair'), 600), (('threshold', 'tail'), 24)]
+
+ check_unified.py 4029c0cf5af98f49230c73ed060af227d457b31cf1d1cf3ed7a866e4c77dab63
+PASS expanded ideal Betti tables {0: 3685, 'mult': 3342, 2: 3685, 3: 3685} plus 3 field-sensitive tables, shift and multiplicity controls
+PASS rank at most three {'absent': 748, 'unit': 7082, 'strict_binary': 0, 'positive tolerance': 189}
+PASS mixed quotas at common width, (tolerance,VD) {(0, True): 352, (1, True): 54, (0, False): 231, (1, False): 9}
+
+ check_dilation.py e22be2582d03aef62bc3ba068e141bf24ef9bb7d6f909e7d5d796ddf71c6fc6d
+PASS exact minimal dilation 874 input vectors, sharp witnesses 24
+PASS minimizing integer windows 410 including ties 58 band refinements 2080
+PASS exact finite lower endpoints against other grids, single and all bands 930
+
+PASS all bundled finite checks

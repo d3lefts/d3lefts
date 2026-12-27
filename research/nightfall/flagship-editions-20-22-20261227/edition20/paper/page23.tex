@@ -1,0 +1,32 @@
+\npage{23}{V \quad / \quad Recursive addresses}{Three digits write a cube}
+Use $\mathbb Z_3^3$, triples of 3-adic integers, with digits listed least significant first. A level-$m$ cell fixes all three residues modulo $3^m$. Distance is $3^{-m}$ when the longest common prefix has depth $m$. The three maps
+\[
+ G_a(x,y,z)=(3z+a,x,y),\quad a=0,1,2,\qquad
+ G_a\circ G_b\circ G_c(u)=(a,b,c)+3u
+\]
+give every one of the 27 children. The linear part is conjugate by coordinate reversal to the cyclic dilation of Albeverio and Kozyrev.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\scriptsize]
+\foreach \level in {0,1,2}{
+\begin{scope}[shift={({4.45*\level},0)}]
+\foreach \x in {0,1,2}\foreach \y in {0,1,2}{
+\fill[mist,draw=white] (\x,\y)rectangle++(.97,.97);
+\node[slate] at (\x+.49,\y+.48){\x\y\level};}
+\ifnum\level=0\fill[teal](1,2)rectangle++(.97,.97);\node[white]at(1.49,2.48){120};\fi
+\node[ink]at(1.5,-.32){$z_0=\level$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\mini{One depth shown in three slices. Address 120 selects one cell. The same 27 choices are available inside every child. The rectangular drawing only depicts the prefix relation.}
+
+\sub{Composition remembers depth}
+For a word $w=d_0\ldots d_{m-1}$ of digit triples put $r(w)=\sum_j3^jd_j$. Its map is $C_w(u)=r(w)+3^m u$. Hence
+\[
+        C_{wv}=C_w\circ C_v,\qquad r(wv)=r(w)+3^{|w|}r(v).
+\]
+The first operation is outermost in the address. Execution of physical channels composes in the opposite order. The empty address and $000$ have equal residue but different depths.
+
+Every nonempty word lands in its outermost writer's image. If each allowed image has normalized measure at most $1/3$, covering the cube requires three writers, attained above. With a shift $B(x,y,z)=(x+1,y,z)$, two suffice since $B^aG_0=G_a$. One cannot suffice as powers commute and distinct child maps need not.
+
+\mini{Study B, Theorem 1. The code describes instructions. Its axes have no assumed connection to the dimension of physical space.}

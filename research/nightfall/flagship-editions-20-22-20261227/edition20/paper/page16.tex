@@ -1,0 +1,47 @@
+\npage{16}{III \quad / \quad Worked design}{What to buy for six losses}
+Suppose the observer expects six announced losses, or three undetected replacements, or two of each. All give $q=7$. Acquire the $18$ seven-site reports omitting a pair in a common row or column. Add the seven six-site reports displayed below.
+
+\begin{center}
+\begin{tikzpicture}[x=.515cm,y=-.515cm,font=\sffamily\scriptsize]
+\expandafter\def\csname site1235671\endcsname{1}\expandafter\def\csname site1235672\endcsname{2}\expandafter\def\csname site1235673\endcsname{3}\expandafter\def\csname site1235674\endcsname{5}\expandafter\def\csname site1235675\endcsname{6}\expandafter\def\csname site1235676\endcsname{7}
+\expandafter\def\csname site1236781\endcsname{1}\expandafter\def\csname site1236782\endcsname{2}\expandafter\def\csname site1236783\endcsname{3}\expandafter\def\csname site1236784\endcsname{6}\expandafter\def\csname site1236785\endcsname{7}\expandafter\def\csname site1236786\endcsname{8}
+\expandafter\def\csname site3456781\endcsname{3}\expandafter\def\csname site3456782\endcsname{4}\expandafter\def\csname site3456783\endcsname{5}\expandafter\def\csname site3456784\endcsname{6}\expandafter\def\csname site3456785\endcsname{7}\expandafter\def\csname site3456786\endcsname{8}
+\expandafter\def\csname site1234591\endcsname{1}\expandafter\def\csname site1234592\endcsname{2}\expandafter\def\csname site1234593\endcsname{3}\expandafter\def\csname site1234594\endcsname{4}\expandafter\def\csname site1234595\endcsname{5}\expandafter\def\csname site1234596\endcsname{9}
+\expandafter\def\csname site1346791\endcsname{1}\expandafter\def\csname site1346792\endcsname{3}\expandafter\def\csname site1346793\endcsname{4}\expandafter\def\csname site1346794\endcsname{6}\expandafter\def\csname site1346795\endcsname{7}\expandafter\def\csname site1346796\endcsname{9}
+\expandafter\def\csname site1234891\endcsname{1}\expandafter\def\csname site1234892\endcsname{2}\expandafter\def\csname site1234893\endcsname{3}\expandafter\def\csname site1234894\endcsname{4}\expandafter\def\csname site1234895\endcsname{8}\expandafter\def\csname site1234896\endcsname{9}
+\expandafter\def\csname site1456891\endcsname{1}\expandafter\def\csname site1456892\endcsname{4}\expandafter\def\csname site1456893\endcsname{5}\expandafter\def\csname site1456894\endcsname{6}\expandafter\def\csname site1456895\endcsname{8}\expandafter\def\csname site1456896\endcsname{9}
+\foreach \idx/\val in {0/123567,1/123678,2/345678,3/123459,4/134679,5/123489,6/145689}{
+\begin{scope}[shift={({4.13*\idx},0)}]
+\foreach \k in {1,...,9}{
+\pgfmathtruncatemacro{\x}{mod(\k-1,3)}
+\pgfmathtruncatemacro{\y}{int((\k-1)/3)}
+\fill[mist](\x,\y)rectangle++(.91,.91);
+\node[slate]at(\x+.455,\y+.455){\k};}
+\foreach \n in {1,...,6}{
+\edef\k{\csname site\val\n\endcsname}
+\pgfmathtruncatemacro{\x}{mod(\k-1,3)}
+\pgfmathtruncatemacro{\y}{int((\k-1)/3)}
+\fill[teal](\x,\y)rectangle++(.91,.91);
+\node[white]at(\x+.455,\y+.455){\k};}
+\node[ink,font=\sffamily\bfseries\scriptsize] at(1.46,3.61){\val};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\mini{Each label lists the six supplied sites in row-major order. The archive stores the same purchase as 25 bit masks. All 25 blocks are bought before the controller names the operation.}
+
+\sub{Using the reports}
+For an announced erasure pattern, retain the undamaged blocks. For the identity, read each rectangle within any surviving covering region and evaluate $L$. For a call, transport the input reports to the representative orientation, apply the known phase rotation and choose any certified score whose terms remain available. One marginal may supply several terms. The score predicts the answer to within $4/9$ for every input.
+
+For hidden replacements, a surviving report might lie. Consider all states fitting the unerased blocks except for at most the allowed number of altered ones. The midpoint of the largest and smallest compatible answers has the same guarantee. In finite dimension each fixed choice of exceptions imposes linear equations on a positive semidefinite trace-one matrix. Enumeration with optimization over those matrices gives a mathematical decoder. The price theorem charges for acquisition and places no runtime bound on this decoder.
+
+\sub{The seventh loss can break the guarantee}
+For the call $9\to5$, erase the seven reports
+\[
+ \texttt{1234679, 1345679, 123489, 1234789, 1235789, 1236789, 1346789}.
+\]
+Reverse the site numbering in the two states of page 13. These seven reports are exactly the purchased ones that distinguish the states. The remaining eighteen agree, yet the half-gap exceeds $4/9$. Restoring any one suffices.
+
+\sub{A useful distinction}
+At $q=7$ one may pay $25$ to predict $T$ approximately after an intervention. To reproduce the particular statistic $L$ exactly after the same intervention costs \textbf{87} reports. A statistic that gives the best worst-case static guarantee can be an expensive object to preserve.
+
+\note{\bd{Next question.} For a sequence of calls, how far can the information needed by a single output term spread? The answer depends on whether intermediate outcomes can affect the next choice or appear in the score.}

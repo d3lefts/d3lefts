@@ -1,0 +1,18 @@
+\npage{05}{The mechanism \quad / \quad Edition 20}{Why the premium comes back}
+Two inputs requiring answers more than $8/9$ apart for one announced program must differ on at least $q$ purchased reports. Otherwise erase up to $s$ of their differences and split the remaining differences into two sets of size at most $t$. On each set replace the reports of one input by those of the other. The same damaged record now requires incompatible answers. This rules out every decoder. Conversely, if every incompatible pair passes the separation test, the possible scalar answers for a received record have diameter at most $8/9$. Their midrange is a valid estimate.
+
+\sub{Forty-five sets of reports suffice to force the optimum}
+Nine pairs impose the requirement to cover each $2\times2$ rectangle $q$ times. Denote their separating sets by $A_i$. A further state pair for one intervention generates 36 distinct sets $C_j$ under grid symmetries. Their sizes are 22 and 23 respectively. The two half-gaps are $8/17$ and $2{,}113{,}508/4{,}754{,}535$, strictly above $4/9$. Count each label by its numbers of memberships in the two families.
+\begin{center}\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Number in $A$ &3&3&1&1&1&1&0&0\\
+Number in $C$ &12&0&10&4&3&0&3&0\\\midrule
+Labels&18&6&36&9&36&45&36&292\\\bottomrule\end{tabular}
+\end{center}
+The rectangle count gives $P_0\ge\max(3q,9q-48)$, since at most 24 reports can count three times. The static menus attain this bound. Each rectangle is contained in only 22 available labels.
+
+\bd{At $q=7,8,9$.} Let $a,b$ count the first two types and $j$ the rest. Then $3(a+b)+j\ge9q$ and $12a+10j\ge36q$. Below $5q-10$ total, the only admissible tuple $(q,a,b,j)$ is $(7,18,2,4)$. Each $C$ sees six of those 18. The last four labels must meet all 36 sets. Each must have degree ten, since $10+10+10+4<36$. The largest of all 58,905 fourfold unions covers 33.
+
+\bd{At $q=10$ through $20$.} Certified menus already attain the static minimum for the enlarged task. At $q=21,22$, each $C$ has only 20 labels that help a rectangle. Its remaining three form a triple. These triples are all four triples in each of nine disjoint four-label blocks. Hitting every triple once or twice costs two or three labels per block. This adds 18 or 27.
+
+\mini{The integer optima of the 45-set problem match the quantum optima because the original upper certificates attain them. The count alone does not certify arbitrary quantum menus.}

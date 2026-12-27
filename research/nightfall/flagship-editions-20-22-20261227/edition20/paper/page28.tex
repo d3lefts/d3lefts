@@ -1,0 +1,24 @@
+\npage{28}{VI \quad / \quad Recoverability}{Knowing a state and recovering a qubit}
+Consider an encoder for two logical basis states, with a physical label distinguishing the halves of its support. Let $K$ be the least order at which the collection of all marginals determines the encoded plus state among arbitrary density matrices. Let $Q$ be the fewest sites in \emph{one} region from which a channel can decode any unknown logical input, preserving entanglement with a reference.
+
+\sub{What changes when the target changes}
+For the labelled encodings of Study 06, let $\nu_k$ denote the largest retained cross-term trace norm on $k$ sites containing the physical label. The optimal entanglement fidelity is $(1+\nu_k)/2$ in the labelled access model. The first nonzero visibility locates determination in the shared construction and perfect visibility locates coherent recovery. The isolated 18-site support instead realizes \emph{all four} pairs in $\{6,7\}^2$. The order of $K,Q$ is a substantive property of a family.
+
+Sharing one label across $m\ge2$ blocks gives a fixed support on $17m+1$ sites with exactly the attainable integer pairs
+\[
+                      5m+1\le K\le Q\le6m+1 .
+\]
+For the product-phase family on this construction the possible transition curves are exactly the nondecreasing log-concave ones ending at one, allowing initial zeros. Coupling phases can violate that constraint.
+
+\begin{center}
+\begin{tikzpicture}[x=1.84cm,y=2.18cm,font=\sffamily\small]
+\foreach \y in {0,.5,1}{\draw[line](-.2,\y)--(5.2,\y);\node[left,slate] at(-.2,\y){$\y$};}
+\draw[teal,very thick](0,0)--(1,.2)--(2,.2)--(3,.85)--(4,.9)--(5,1);
+\foreach \x/\y in {0/0,1/.2,2/.2,3/.85,4/.9,5/1}{\fill[teal](\x,\y)circle(2.8pt);\node[below,slate]at(\x,0){$+\x$};}
+\node[above,copper] at(1,.2){$K$};\node[above,copper] at(5,1){$Q$};
+\end{tikzpicture}
+\end{center}
+
+\mini{Site count above baseline. On a different fixed support, Study 05, Theorem 4.4, realizes every nondecreasing transition ending at one. Here $(1/5)^2<(1/5)(17/20)$ excludes the product-phase rule, even though the curve is realizable.}
+
+\note{\bd{Operational consequence.} A scalar midpoint answers one question. A decoder for a logical qubit must be one physical map that works coherently across inputs.}

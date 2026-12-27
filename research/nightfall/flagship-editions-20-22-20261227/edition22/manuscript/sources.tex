@@ -1,0 +1,155 @@
+\sectionstart{V}{V. Beyond pairs}
+\pp{37}{V \quad / \quad A GENERAL DECISION}{How many cases expose a conflict?}
+For a decision task let $B_b(x,p)$ be all actions with loss at most $b$ in a given case. A record passes if the compatible cases have a common acceptable action. Require that an empty intersection at a common message always has an empty subintersection of at most $h$ cases, $h\ge2$. This is a Helly bound on the acceptance sets. Bounded scalar decisions with absolute loss have $h=2$.
+
+Keep the product report model of \p{4}. Let $D_d(U)$ be the largest clean minimax loss after deleting at most $d$ purchased labels, and $R_{s,t}(U)$ the minimax loss for $s$ erasures and $t$ replacements. Losses are nonnegative and bounded. Decoders can act separately on each received word. Assume the intersection hypothesis at every tolerance.
+
+\st{Theorem 15 (sharp bounds from the clean errors).} Put $d_- =s+\lfloor ht/(h-1)\rfloor$ and $d_+=s+ht$. Then
+\[
+             \boxed{D_{d_-}(U)\le R_{s,t}(U)\le D_{d_+}(U).}
+\]
+Both extremes can be attained for every purchase and every budget simultaneously, for any prescribed increasing clean omission profile. Consequently the minimum prices computed at the two deletion allowances bound the damaged price sharply as well.
+
+\pf Suppose a damaged word has incompatible cases at tolerance $b$. Select $r\le h$ witnessing cases. Delete the erased labels and the union of their replacement locations. At most $s+ht$ labels go. All witnesses share the remaining clean word. This proves the upper implication.
+
+Conversely suppose at most $d_-$ deletions expose an incompatible clean word. Choose $r\le h$ witnesses. Erase up to $s$ of the deleted positions and let $d$ be the number still to fill. Reserve $\max(0,d-t)$ distinct positions for each witness, disjointly. This is possible since $(h-1)d\le ht$. Put that witness's own clean symbols in its reserved positions and fill the rest arbitrarily. Each witness needs at most $t$ replacements. Hence a common incompatible damaged word exists. Taking infima of passing tolerances proves the inequalities.\qedx
+
+\bd{The two counts.} A receipt agreeing with at least $d-t$ entries per witness can be built from disjoint slots when $h\max(0,d-t)\le d$. Solving gives the smaller allowance. In the opposite direction one must discard a union of up to $h$ error sets, each of size at most $t$.
+
+\refnote{This proof also gives the implications directly for pass or fail at the stated tolerance. At $h=2$ the two deletion allowances coincide, explaining the exact coefficient of two in Lemma 1.}
+
+\pp{38}{V \quad / \quad ATTAINMENT}{Same clean errors, different prices}
+\st{Proof of sharpness.} Use the jumps $E$ of the prescribed clean profile $g$. Give each an independent hidden symbol $x_E\in\{1,\ldots,h\}$. An action names one symbol to \emph{exclude} at every component. Loss is the largest weight $g(E)$ of a component where the named symbol equals the hidden one, or zero if none. An intersection fails at tolerance $b$ just when all $h$ symbols occur in one component of weight greater than $b$. At most $h$ cases witness failure.
+
+\bd{Lower extreme.} Every label in $E$ reports the entire symbol, packing all its components into one report. A clean purchase leaves exactly the missed jumps unresolved. After the erasures, suppose $m'$ labels of $E$ remain. To keep all $h$ symbols possible, a common receipt must match each at least $m'-t$ times. Thus $(h-1)m'\le ht$. This gives $R_{s,t}\le D_{d_-}$, with equality by Theorem 15.
+
+\bd{Upper extreme.} For each $E$ make a separate independent component of the same weight for every coloring $c:E\to\{1,\ldots,h\}$. Label $i\in E$ now reports only whether the component equals $c(i)$. Either binary outcome lets us exclude some symbol. Thus the clean profile is still $g$. If $|U\cap E|\le s+ht$, erase up to $s$ hits and use a coloring distributing the rest with at most $t$ per symbol. Fix all other components. An all-zero receipt on this component is compatible with every symbol. This forces $R_{s,t}\ge D_{d_+}$ and proves simultaneous equality. For zero $g$ use constant zero loss.\qedx
+
+\note{\bd{Three cases suffice to see the split.} One hidden trit, three labels, one replacement. With three complete copies a majority determines the trit. With three different equality tests the clean words are $100,010,001$. Each can become $000$, leaving no safe exclusion. In both catalogues every nonempty clean purchase succeeds. The damaged optimum is three in the first and infinite in the second.}
+
+\sub{What the clean price list cannot reveal}
+The trit tasks agree at every clean price and tolerance. They have the same allowed actions and unit penalty for excluding the true trit. Only the way the individual reports divide the cases changes. Once a conflict needs three cases, clean price data can lose information about which damaged records they share.
+
+\refnote{In general the constructions can use very large alphabets and many components. They prove sharpness for the decision model as stated. At $t=0$ clean deletion data always suffice, for every $h$.}
+
+\sectionstart{VI}{VI. Evidence and sources}
+\pp{39}{VI \quad / \quad VERIFICATION}{What the checks establish}
+The text proves the general statements. The accompanying programs challenge the finite steps by distinct calculations. The following counts describe this edition's replay. A passing instance is evidence about the instance.
+
+{\small\renewcommand{\arraystretch}{1.19}
+\begin{tabularx}{\linewidth}{@{}p{34mm}Y@{}}
+\toprule
+\bd{Profile} & 128 literal common-receipt tests, 6,651 weighted tables, all 65,536 four-label families, 2,106 diagonal observable and marginal tests, and 8,160 integer catalogue cases.\\
+\bd{Grid} & 512 sign configurations, both orientations, all 128 optimal one-grid triples. A separate calculation compares 7,225,344 diagonal entries of the two lower mixtures across 576 paired report shapes.\\
+\bd{Proof lengths} & All 484 feasible two-grid demands, the 603-label purchase, the 27-pair proof, 81 private failures and ordinary test counts by a second intersection calculation.\\
+\bd{Later choice} & Replayed the 22 feasible budgets, 72 ordered calls and identity. Six altered certificates were rejected. The earlier six selected price lemmas also replayed.\\
+\bd{Higher conflicts} & 140 endpoint tests, 7,585 three-case catalogue and budget tests, and 112 comparisons of joint tasks with overlapping supports.\\
+\bd{Arithmetic} & Both supplement programs reproduced their stored outputs, including 155,302 cyclic ambient families in the second implementation.\\
+\bottomrule
+\end{tabularx}}
+
+\sub{Formal scope}
+Lean 4.36.0 with Std checked the new files. In \texttt{Distinction.lean}, \texttt{recovery} handles exact deterministic fibre separation. \texttt{priceProbe} takes the budget sublevel as hypothesis. \texttt{blockerTwice}, \texttt{sameCore} and the jump lemmas use a strict rank on inclusions, with natural-number weights for jumps. \texttt{damage} treats residual sets. \texttt{Capacity.lean} constructs the disjoint slots in Theorem 15. The 13 selected axiom reports use only standard axioms or none.
+
+\bd{Failure controls.} The intervention checker rejects an indefinite envelope, an exaggerated gap, a duplicate purchase, a missing rectangle, a corrupted score and a triple adequate only for the static task. The five-column array check exhausts the twelve Latin squares on three symbols after normalizing two columns.
+
+\refnote{These files do not formalize the full minimax, quantum, orthogonal-array, sieve, field-theoretic or dynamical proofs. The archive includes commands, source data, negative controls and the exact scope of each check. Earlier works retain their own verification statements.}
+
+\pp{40}{VI \quad / \quad PRECEDENTS}{Where the arguments start}
+{\fontsize{11.9}{16.25}\selectfont
+\bd{Separation and recovery.} A. Skowron and C. Rauszer,
+\href{https://doi.org/10.1007/978-94-015-7975-9_21}{The Discernibility Matrices and Functions in Information Systems}, develop attribute separation. M. Ettehad and S. Foucart,
+\href{https://doi.org/10.1137/20M1328476}{Instances of Computational Optimal Recovery}, treat observation errors. Theorems 2--4 use worst scalar oscillation, retain all tolerances and invert budget decisions.
+
+\bd{Crossing families.} J. Edmonds and D. R. Fulkerson,
+\href{https://doi.org/10.1016/S0021-9800(70)80083-7}{Bottleneck Extrema}, give the classical blocker relation used on \p{8}. H. Buhrman and R. de Wolf,
+\href{https://homepages.cwi.nl/~rdewolf/publ/other/tcs.pdf}{Complexity Measures and Decision Tree Complexity}, survey certificates for individual inputs. The two pair counts here certify a purchase optimum and an entire decision rule.
+
+\bd{Designs and error correction.} A. S. Hedayat, N. J. A. Sloane and J. Stufken,
+\href{https://doi.org/10.1007/978-1-4612-1478-6}{Orthogonal Arrays}, supply the design language. Theorem 14 identifies the exact equality condition in a particular witness problem. C. Shangguan and I. Tamo,
+\href{https://doi.org/10.1137/20M138795X}{Generalized Singleton Bound and List-Decoding Reed--Solomon Codes}, study related common-ball counting. Theorem 15 treats arbitrary answer intersections with prescribed clean errors.
+
+\bd{Products and arithmetic.} Compare the
+\href{https://doi.org/10.1016/j.jsc.2010.06.021}{product-of-linear-forms method} in coding theory and
+\href{https://doi.org/10.1016/S0166-218X(02)00449-3}{weight hierarchies of product codes}. For the integral matrix tail in Appendix H see the geometric sieve in
+\href{https://arxiv.org/abs/2009.05862}{Hashimoto, Honigs, Lamarche and Vogt}, Lemma 3.4. The supplement supplies the local-to-integral argument.
+
+\bd{Material geometry and field algebras.}
+\href{https://arxiv.org/abs/gr-qc/9304026}{Brown},
+\href{https://arxiv.org/abs/gr-qc/9409001}{Brown and Kucha\v r},
+\href{https://arxiv.org/abs/gr-qc/9601038}{Markopoulou} and
+\href{https://doi.org/10.1016/0003-4916(76)90112-3}{Hojman, Kucha\v r and Teitelboim} establish fluid actions, material time, the density equation and canonical rigidity in their respective settings. The density and current algebra has a direct antecedent in
+\href{https://doi.org/10.1103/PhysRev.165.1857}{Dashen and Sharp}. Compare the
+\href{https://arxiv.org/abs/1509.09160}{Gutt product},
+\href{https://arxiv.org/abs/1110.5232}{multilocal functionals} and
+\href{https://arxiv.org/abs/hep-th/9811222}{Fock implementability of functional evolution}. Studies 09 and 10 state their specific algebraic hypotheses.
+}
+\refnote{Selected references situate the mechanisms. The two earlier priority reports in the reader concern their own editions. No exhaustive priority finding or outside validation of the new claims is asserted.}
+
+\pp{41}{VI \quad / \quad PUBLICATIONS}{The NIGHTFALL research record}
+The register links the \href{https://zenodo.org/communities/nightfall-research}{NIGHTFALL Research community} records by title. Page ranges refer to the collected reader for Edition 22. The last column locates each result in this argument.
+
+\begingroup
+\small\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}lYrr@{}}
+\toprule
+\bd{ID} & \bd{Short title and public record} &\bd{Reader} &\bd{Here}\\
+\midrule
+Z01 & \zen{24511398}{Dimension-Free Simulation under Correlated Inputs} & 557--580 & \p{27}\\
+Z02 & \zen{24516569}{Quadratic Influence Beyond the Boolean Cube} & 581--594 & \p{27}\\
+Z03 & \zen{24521630}{Beyond Common Information} & 595--610 & \p{28}\\
+Z04 & \zen{24522932}{Staged Wyner Simulation} & 611--631 & \p{27}\\
+Z05 & \zen{24671292}{Localized Structural Information} & 632--644 & \p{28}\\
+Z06 & \zen{24704392}{Simulation of Tensor-Character Oracles} & 645--654 & \p{28}\\
+Z07 & \zen{24707248}{Causal Observation under Correlated Inputs} & 655--667 & \p{29}\\
+Z08 & \zen{24917114}{Global Self-Projection} & 668--698 & \p{33}\\
+Z09 & \zen{24518260}{Real Phase Retrieval} & 699--719 & \p{29}\\
+Z10 & \zen{24521007}{Exact Adaptive Phase Retrieval over Finite Fields} & 720--735 & \p{29}\\
+Z11 & \zen{25578564}{Branch to Find, Magic to Hide} & 382--414 & \p{29}\\
+Z12 & \zen{24706943}{Geometry Before Coherence} & 415--426 & \p{25}\\
+Z13 & \zen{25568388}{The Calculus of Structure} & 274--322 & \p{24}\\
+Z14 & \zen{25438789}{Effective Finite Structural Classification} & 263--273 & \p{26}\\
+Z15 & \zen{24699759}{Consecutive Four- and Five-Shuffles} & 736--741 & \p{30}\\
+Z16 & \zen{24707136}{Causal Spectral Projection} & 742--773 & \p{41}\\
+Z17 & \zen{24536165}{An Architecture of Knowing} & 774--804 & \p{41}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\sub{Calibration is part of the experiment}
+Z16 gives a second geometric inverse problem. In its calibrated correspondence regime, twenty smooth angular probes in three timelike frames recover the curvature tensor from fourth-order corner data. The minimal probe and frame counts refer to that linear experiment. As on \p{34}, identifying a response tensor and selecting a dynamical law require different hypotheses. Z17 is the doctoral prospectus that framed the original problem of observation and representation.
+
+\refnote{The register contains 16 preprints and one prospectus by Devin J. Wright. The retained manuscripts are working copies matched by title and subject. Their revision or byte identity with a public deposit has not been assumed.}
+
+\pp{42}{VI \quad / \quad COLLECTED READER}{What the three questions share}
+A record has value relative to an answer. Its unresolved cases determine the best recovery. The sets of reports that resolve them determine the feasible purchases. The failures of those purchases determine what must be exhibited to prove a price. Changing what the observer is allowed to do changes all three calculations together.
+
+At the first nontrivial change of slope on two grids, the buyer needs 603 reports, the price proof needs 27 pairs, and a complete test needs 81. When several cases must be compared at once, Theorem 15 gives sharp upper and lower limits on the damage cost consistent with a clean profile. The size of a conflict is measurable information about the decision problem.
+
+\sub{Reading the collected proofs}
+The companion volume contains this manuscript followed by the works below. Use the outline or the physical page ranges. Earlier studies keep their original internal numbering.
+\begingroup
+\small\renewcommand{\arraystretch}{1.19}
+\begin{tabularx}{\linewidth}{@{}lYr@{}}
+\toprule
+\bd{Part}&\bd{Work}&\bd{Reader}\\
+\midrule
+H & Universal arithmetic recovery & 43--46\\
+21.1 & What a Record Preserves & 47--72\\
+20 & Determination Under Evolution & 73--112\\
+00 & The Price of a Missing Correlation & 113--132\\
+01 & Observation, Optimization and Certification & 133--219\\
+02 & Optimization and Certification & 220--262\\
+03--04 & Finite classification and the calculus of structure & 263--322\\
+05--06 & Recoverability and local quantum determination & 323--381\\
+07--08 & Adaptive retrieval and geometry before coherence & 382--426\\
+09 & Spatial Motion and a Single Wave Generator & 427--435\\
+10 & Conditional Realism, version 18 & 436--526\\
+A--B & Generating a record and three-adic composition & 527--556\\
+Z & Additional manuscripts and prospectus & 557--804\\
+ & Two earlier priority reports & 805--825\\
+\bottomrule
+\end{tabularx}
+\endgroup
+\refnote{Research by Devin J. Wright, NIGHTFALL Research. AI assistance contributed to synthesis, proof development, computational checks and drafting. The earlier manuscripts retain their own credits. This edition is a private research draft.}
+

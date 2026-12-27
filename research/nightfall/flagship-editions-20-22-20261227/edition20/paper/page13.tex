@@ -1,0 +1,32 @@
+\npage{13}{III \quad / \quad Theorem B \quad / \quad Necessity}{One pair that defeats cheap designs}
+For any pair of inputs with a response gap strictly exceeding $8/9$ on one program, let its \emph{separating set} consist of the eligible reports on which it differs. Proposition A requires at least $q$ purchases from that set. The $D+X_R$ witnesses of page 8 impose nine such constraints. Each rectangle has $22$ possible reports.
+
+\sub{A second family of constraints}
+For $1\to5$ at phase $1$ use the 46-term Hermitian $K$ and block matrix $C$ in \texttt{thresholds.json}. These differ from the 61-term witness on page 11. In the same spectator basis the integer tests give
+\[
+\begin{split}
+ C_v\pm K_v&\succeq0,\qquad \tr K=0,\qquad \tr C=101{,}430{,}080,\\
+ \tr\!\big(72\Phi_1^*(T)K\big)&=3{,}246{,}348{,}288.
+\end{split}
+\]
+Thus $(C\pm K)/\tr C$ are density matrices. The half-gap is exactly
+\[
+    \frac{2{,}113{,}508}{4{,}754{,}535}
+             =\frac49+\frac{1{,}144}{14{,}263{,}605}.
+\]
+A report distinguishes the pair precisely when it contains the support of a surviving Pauli term of $K$. Partial trace kills the other terms and the surviving strings are orthogonal. The representative separating set has $23$ members. Permuting rows and columns and transposing gives $36$ distinct sets. The known input phase rotation preserves equality of each marginal, so the same construction works for every phase.
+
+\sub{Two counts for every eligible report}
+Classify a report by the number of rectangle constraints and intervention constraints containing it. Testing all $512$ masks gives the following inventory.
+
+\begin{center}
+\small\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Rectangle count &3&3&1&1&1&1&0&0\\
+Intervention count &12&0&10&4&3&0&3&0\\\midrule
+\textbf{Reports} &18&6&36&9&36&45&36&292\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\mini{For the finite calculation, the file encodes site $i$ by bit $i-1$. The checker builds the sets from the states themselves. A difficult reconstruction algorithm alone could never prove necessity.}

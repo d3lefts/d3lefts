@@ -1,0 +1,75 @@
+PASS NIGHTFALL_20 108 hashes
+PASS NIGHTFALL_3adic_Composition 30 hashes
+PASS NIGHTFALL_3adic_Priority_Audit 30 hashes
+PASS NIGHTFALL_Future_Observation_Audit 35 hashes
+PASS NIGHTFALL_Observation_Basis 22 hashes
+PASS NIGHTFALL_19 169 hashes
+tr C, tr K, tr(72 Phi*(T) K) 101430080 0 3246348288
+lower state pair, terms 46 half-gap 2113508/4754535 > 4/9
+separating reports of representative [229, 231, 237, 341, 343, 349, 355, 359, 363, 367, 373, 381, 397, 399, 429, 461, 463, 469, 471, 483, 485, 487, 493]
+incidences (static, one-call) [((0, 0), 292), ((0, 3), 36), ((1, 0), 45), ((1, 3), 36), ((1, 4), 9), ((1, 10), 36), ((3, 0), 6), ((3, 12), 18)]
+PASS 58,905 four-report tests and all 36 projected triples in nine blocks
+PASS 104 integer upper witnesses and lower envelope, 403200 nonempty principal minors
+representative 0 -> 1 distinct requirement sets 74 minimal failure sets 109
+representative 0 -> 4 distinct requirement sets 117 minimal failure sets 241
+PASS all 22 budgets, identity and 72 ordered calls. Prices
+3 6 9 12 15 18 25 30 35 42 51 60 69 78 87 96 105 114 123 132 159 177
+PASS rejected indefinite envelope at matrix test or supported observable input
+PASS rejected false gap at strict lower gap
+PASS rejected duplicate purchase at menu length
+PASS rejected lost rectangle at static survival
+PASS rejected bad score at matrix test or supported observable input
+PASS rejected static-only triple at insufficient survivors
+PASS three reports 4 slope 7/4 gap over 4/9 33608/2403873 open epsilon bound 134432/16827111
+PASS all budgets 104 slope 47/24 gap over 4/9 1144/14263605 open epsilon bound 9152/223463145
+PASS ports 1 to 5 full 512-dimensional difference, 478 partial traces, 23 separating reports, scaled score 3246348288
+PASS ports 9 to 5 full 512-dimensional difference, 478 partial traces, 23 separating reports, scaled score 3246348288
+PASS worked menu. The seven named deletions are precisely the separating purchases for the reversed pair.
+PASS explicit failing deletion and matching table for every finite budget
+PASS lower and projected block requirements
+PASS independent 4 by 4 spectral tests by integer characteristic polynomials
+PASS 1 1 3 6 6
+PASS 1 2 6 6 12
+PASS 1 3 9 2 14
+PASS 1 4 12 6 31
+PASS 1 5 15 6 58
+PASS 1 6 18 1 62
+PASS 1 7 25 36 206
+PASS 1 8 30 12 254
+PASS 1 9 35 72 650
+PASS 1 10 42 72 1154
+PASS 1 11 51 72 1858
+PASS 1 12 60 72 2714
+PASS 1 13 69 1 2730
+PASS 1 14 78 72 3960
+PASS 1 15 87 72 5217
+PASS 1 16 96 1 5229
+PASS 1 17 105 1 5245
+PASS 1 18 114 1 5271
+PASS 1 19 123 36 6411
+PASS 1 20 132 72 8855
+PASS 1 21 159 72 11203
+PASS 1 22 177 72 13723
+PASS 4 1 3 6 13729
+PASS 4 2 6 6 13741
+PASS 4 3 9 2 13747
+PASS 4 4 12 6 13777
+PASS 4 5 15 6 13825
+PASS 4 6 18 1 13836
+PASS 4 7 25 36 14293
+PASS 4 8 30 12 14468
+PASS 4 9 35 72 15816
+PASS 4 10 42 72 17395
+PASS 4 11 51 72 19243
+PASS 4 12 60 72 21446
+PASS 4 13 69 1 21487
+PASS 4 14 78 72 24496
+PASS 4 15 87 72 27467
+PASS 4 16 96 1 27491
+PASS 4 17 105 1 27532
+PASS 4 18 114 1 27576
+PASS 4 19 123 36 29466
+PASS 4 20 132 72 33850
+PASS 4 21 159 72 38039
+PASS 4 22 177 72 42971
+PASS independent deletion search 42971 nodes

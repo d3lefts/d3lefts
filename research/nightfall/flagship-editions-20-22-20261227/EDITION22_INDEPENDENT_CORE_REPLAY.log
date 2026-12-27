@@ -1,0 +1,12 @@
+PASS archive manifest
+PASS grid.txt
+PASS menu.txt
+PASS verify.txt
+PASS crosscheck.txt
+PASS check_menu.txt
+PASS transition.txt
+PASS test_transition.txt
+PASS profile.txt
+PASS arity.txt
+PASS certs.txt
+PASS arithmetic checks and source archive

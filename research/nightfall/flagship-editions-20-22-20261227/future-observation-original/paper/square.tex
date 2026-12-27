@@ -1,0 +1,23 @@
+\npage{03}{The nine-site experiment}{The static benchmark}
+Number sites $1$ to $9$ by rows of a $3\times3$ square. Let $X_S$ denote Pauli $X$ on each site of $S$ and identity elsewhere. The nine rectangles $\Acal$ are products of two rows with two columns. The six sets $\Bcal$ omit the cells of a permutation matrix. The target $T$ and the estimator observable $L$ are
+\[
+ T=\tfrac16\sum_{B\in\Bcal} X_B,\qquad
+ L=\tfrac1{18}\Big(I+\sum_{R\in\Acal}X_R\Big).
+\]
+A region is eligible if it contains no $B$. Equivalently its omitted cells include two in the same row or column. Indeed a partial permutation extends to a permutation. Thus a maximal eligible report omits an aligned pair. There are 18 such maxima and 478 eligible regions in total.
+
+\sub{Why the error is exactly four ninths}
+In a joint $X$ eigenbasis the possible pairs of sums $(\sum X_R,\sum X_B)$ are $(9,6),(1,-2),(-3,2)$. This is verified by all $512$ sign strings, or by the rank table in Study 00. Hence $18(T-L)$ has values $\pm8$. A strip is two entire rows or two entire columns. Three parallel strips recover every term in $L$.
+
+Write $D=\sum_{B\in\Bcal}X_B$. For Hermitian traceless $K$ the states
+\[
+              \rho_\pm=\frac{|K|\pm K}{\tr|K|}
+\]
+have equal reports wherever the partial trace of $K$ vanishes. Take $K=D$. Every eligible partial trace vanishes. The target half-gap $\tr(TK)/\tr|K|$ equals $4/9$. If a rectangle $R$ is uncovered, take $K=D+X_R$. The half-gap becomes $8/17>4/9$. Both evaluations follow by summing the same $512$ signs. Hence attaining $4/9$ is equivalent to covering all rectangles.
+
+\sub{Why there are 128 static triples}
+Index rectangles by the omitted row and omitted column. An eligible region contains at most three rectangles. Two in one region must share a row pair or column pair, since otherwise their symmetric difference is a target support. Their union then contains the third rectangle on that index line. Covering all nine with three reports requires three disjoint parallel lines.
+
+Each strip can be bought alone or with one of three extra sites from the missing line. There are $2\cdot4^3=128$ triples. No statement here charges for tomography shots.
+
+\mini{This page restates the zero-noise result from Study 00, Theorems 1 and 6. The next page changes the task by allowing a physical intervention after acquisition.}

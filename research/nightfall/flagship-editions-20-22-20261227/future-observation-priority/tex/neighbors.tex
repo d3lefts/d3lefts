@@ -1,0 +1,25 @@
+\npage{04}{Prior art \quad / \quad Six lines of work}{What the nearest results already do}
+\mini{Each linked source addresses part of the problem. The right column identifies the comparison that matters for the proposed priority claim.}
+
+\smallskip
+{\fontsize{10.95}{14.1}\selectfont
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}p{.355\linewidth}@{\hspace{6mm}}Y@{}}
+\toprule
+\bd{Prior result}&\bd{Relation to the nine-site problem}\\\midrule
+\arx{0705.2503}{Cui (2007), Definition 1} and \href{https://cs.vuse.vanderbilt.edu/koutsoxd/www/Publications/p165-abbas.pdf}{Abbas et al.\ (2017), Section 3.2.1}\newline Redundant tests and fault localization
+&Both reduce repeated separation of pairs to set multicover. Abbas et al.\ use $2e+1$ for $e$ faulty sensors. The question here is which pairs of physical states actually force distinct reports at the specified tolerance.\\\addlinespace[9pt]
+\href{https://www.jmlr.org/papers/volume9/krause08b/krause08b.pdf}{Krause et al.\ (2008)} and \arx{1507.07205}{Liu et al.\ (2015)}\newline Robust observation and placement
+&One placement can serve multiple objectives or survive sensor loss. The premium in this study compares \emph{two optimized placements} as the same adversarial budget varies.\\\addlinespace[9pt]
+\arx{quant-ph/0307127}{D'Alessandro (2003)}, \arx{2403.12575}{Grigoletto and Ticozzi (2024)}, \arx{2510.25546}{Grigoletto, Viola and Ticozzi (2025)}\newline Controlled observations
+&Indistinguishability under controls and reduction preserving outputs are established ideas. Minimizing the dimension of a dynamical description has a different resource unit from buying a subset of initial marginals.\\\addlinespace[9pt]
+\arx{2002.08953}{Huang, Kueng and Preskill (2020)}, \arx{2410.15501}{adaptive prediction}, \arx{2606.20003}{minimal settings}\newline Classical shadows
+&Choosing a target after data collection has clear precedent. Sample complexity and the number of randomized measurement bases address statistical estimation. Here each region gives exact matrix data, with whole reports vulnerable to attack.\\\addlinespace[9pt]
+\arx{2408.05730}{Hansenne et al.\ (2024)} and \arx{2601.10059}{Ma et al.\ (2026)}\newline Overlapping tomography
+&Optimize measurement settings to obtain families of reduced states. In the present model those reduced states are the resources. One must bound a future scalar that may have larger support.\\\addlinespace[9pt]
+\arx{2311.06094}{Zambrano et al.}, \arx{2601.10408}{Mortimer et al.}, \arx{2604.05508}{Yu et al.}\newline Incomplete and noisy data
+&These works bound properties from partial data or study stability of state determination. Theorem B combines minimax scalar prediction, optimal region selection and adversarial deletion or replacement across all feasible budgets.\\
+\bottomrule
+\end{tabularx}\par}
+\smallskip
+\mini{The evidence archive indexes the underlying documents. Preprint years indicate the cited version family. The comparison concerns the questions and guarantees examined in the retrieved material.}

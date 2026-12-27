@@ -1,0 +1,68 @@
+\input{design}
+\newcommand{\seriesname}{Determination under Evolution}
+\newcommand{\shorttitle}{The Price of a Future Observation \enspace / \enspace Research note 1 \enspace / \enspace 26 Dec 2026}
+\hypersetup{pdftitle={The Price of a Future Observation},pdfauthor={NIGHTFALL Research -- AI-assisted research note}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\Ucal}{\mathcal U}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\plabel}[1]{\textsf{\bfseries\color{copper}#1}\ }
+\newcommand{\squareview}[3]{
+\begin{tikzpicture}[x=.45cm,y=-.45cm]
+\foreach \i in {0,...,2}\foreach \j in {0,...,2}
+{\fill[mist,draw=line,rounded corners=.7pt] (\j,\i) rectangle ++(.85,.85);
+\ifnum\i=#1\relax\else\fill[teal,rounded corners=.7pt] (\j,\i) rectangle ++(.85,.85);\fi}
+\fill[copper,rounded corners=.7pt] (#2,#1) rectangle ++(.85,.85);
+\node[white,font=\sffamily\bfseries\scriptsize] at (#2+.425,#1+.425) {#3};
+\end{tikzpicture}}
+\begin{document}\setup\fontsize{11.5}{14.5}\selectfont
+\pdfbookmark[0]{The price of a future observation}{cover}
+\eyebrow{01 \quad / \quad Synthesis \quad / \quad Study 00 and the observation supplements}
+{\fontsize{27}{32}\selectfont\bfseries The Price of a Future Observation\par}
+{\fontsize{16}{20}\selectfont\color{teal} Which records survive an intervention?\par}
+\byline\par\vspace{4pt}\halfline\vspace{2pt}
+
+Choose the records now. Someone else chooses an operation later and tells you which one. How much must you have kept to predict the answer? This question puts the nine-qubit square and the three-adic controller in one experiment.
+
+\note{\bd{The main result.} Of the 128 triples that optimally estimate the missing correlation today, exactly \textbf{54} preserve the same worst-case error $4/9$ after any one specified ordered pair call, including the option of doing nothing. All 54 add one site to each of three parallel strips. The result holds for every unit phase.}
+
+\begin{center}
+\begin{tabular}{ccc}
+\squareview{0}{0}{1}&\squareview{1}{1}{5}&\squareview{2}{2}{9}\\[-2pt]
+\mini{Rows 2 and 3}&\mini{Rows 1 and 3}&\mini{Rows 1 and 2}
+\end{tabular}\\[2pt]
+\mini{One surviving triple. Copper marks the extra site in each omitted row.}
+\end{center}
+
+\sub{Two predictions with different prices}
+A fixed formula estimates the target from the original three reports. After one call the observer can adapt the formula to the announced operation and keep the same error with three enlarged reports. Reproducing the original formula's \emph{exact output} on the evolved state takes nine reports. After two prescribed calls it takes eighteen. Page 10 prices the controller message as well.
+
+This difference tests the unifying principle. A record is sufficient relative to a question, the allowed continuations, and an accuracy. Changing any one can change the cheapest record.
+
+\sub{What the numbers count}
+The initial state is arbitrary. A report gives one exact input marginal density matrix from the original 478-region menu. There is no additional access to the unknown state after the program is named. The one-call comparison averages over detector outcomes. The general result also treats feedback and retained outcomes.
+
+\mini{Prepared for Devin J. Wright's NIGHTFALL research program. AI-assisted synthesis, proof development and software. New results are research claims supported by the proofs and supplied certificates, pending independent review. }
+
+\input{record}
+\input{square}
+\input{classification}
+\input{matrix}
+\input{support}
+\input{costs}
+\input{failure}
+\input{robust}
+\input{messages}
+\input{limits}
+\input{sources}
+\end{document}

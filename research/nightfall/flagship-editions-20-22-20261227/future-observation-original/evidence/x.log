@@ -1,0 +1,5 @@
+full matrix PASS upper 3 -1 max error over three phases 0.427908250
+full matrix PASS upper 4 3 max error over three phases 0.444162896
+full matrix PASS upper 4 4 max error over three phases 0.444444444
+full matrix PASS upper 4 5 max error over three phases 0.436259533
+full matrix PASS lower, physical states with matching marginals, half-gap 0.458425216

@@ -1,0 +1,22 @@
+\npage{07}{I \quad / \quad Predictive agreement}{Two ways a record can fail}
+Fix readouts $f$ and allowed state maps $U$. A continuation $w$ is a finite word of maps, including the empty word. Two states have the same predictive record when
+\[
+             x\sim x'\quad\Longleftrightarrow\quad
+ f(U_wx)=f(U_wx')\quad \text{for all } f,w.
+\]
+This is the coarsest equivalence relation that preserves the readouts and survives the allowed operations. Indeed prepending one operation preserves every test in the definition. Any other such equivalence survives each word by induction and therefore identifies only states already equivalent here.
+
+\sub{The first test compares preparations}
+For a proposed record $D$, evolution $U$ descends to its image precisely when $Dx=Dx'$ implies $DUx=DUx'$. Define the induced map by $Dx\mapsto DUx$. For a linear record $M$ and linear propagation $A$ on a vector space, the condition reads $A\ker M\subseteq\ker M$. If only a future scalar $\ell$ matters, the weaker condition is $\ker M\subseteq\ker(\ell A)$.
+
+\sub{The second test compares paths}
+Suppose two histories $\gamma,\eta$ end at the same clock readings. Even when both descend to the record, their induced maps can differ. For equality on the predictive quotient one needs
+\[
+        f(U_wU_\gamma x)=f(U_wU_\eta x)\quad
+           \text{for every }x,f,w.
+\]
+A nonzero difference after just one common continuation already refutes agreement. The material-clock test on page 31 makes this operational by using squared lengths as the readout.
+
+\note{\bd{The role of tolerance.} Exact predictive equality is an equivalence relation. A bound on pairwise response differences usually fails transitivity. For approximate questions we keep the full set of incompatible pairs, including pairs of different programs if the controller must compress the question.}
+
+\mini{The criterion is stated on invariant domains with common available operations. With partial evolution, compare only histories for which the tests are defined and record availability when it is itself observable. Study 10, Sections 1--3, gives the dynamical setting.}

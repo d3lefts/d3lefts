@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Nine sites · NIGHTFALL</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#112a41;background:#f5f6f3;font:16px/1.53 system-ui,sans-serif}
+main,header div,footer{width:min(1060px,92%);margin:auto}header{background:#112a41;padding:24px 0 34px;color:white}
+small,.tag,label{font:700 12px/1.45 system-ui,sans-serif;letter-spacing:1.6px;text-transform:uppercase}
+.tag{color:#006b65}header small{color:#7cdecb;display:flex;justify-content:space-between}header small span{color:#eab567}
+h1,h2{font:normal clamp(32px,4.9vw,54px)/1.12 Georgia,serif;margin:.55em 0 .22em}h2{font-size:clamp(24px,3.3vw,33px)}
+p{margin:.45em 0 .9em}header p{font-size:17px;max-width:810px;color:#e0ebee;margin-bottom:0}section{background:white;border:1px solid #d4dddd;border-radius:12px;padding:clamp(17px,3vw,33px);margin:22px 0}
+.split{display:grid;grid-template-columns:1fr 1.07fr;align-items:center;gap:4.5%}button,input,select{font:inherit;color:inherit}button,select{border:1px solid #becfd0;border-radius:6px;padding:8px 11px;background:white;cursor:pointer;font-weight:600}button:hover,button[aria-pressed=true]{color:white;background:#006b65}
+.buttons{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 23px}label{color:#485a68;letter-spacing:.75px;display:block}
+input[type=range]{width:100%;accent-color:#006b65;margin:10px 0 5px;cursor:pointer;height:22px}output,.mono{font-variant-numeric:tabular-nums}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.metrics div{background:#eef5f3;padding:13px 4px;border-radius:7px;text-align:center;min-width:0}
+.metrics output{display:block;font:normal clamp(23px,3.5vw,37px)/1.5 Georgia,serif;color:#006b65}
+.metrics small{color:#41566b;letter-spacing:.55px;font-size:10px}svg{width:100%;height:auto;display:block}svg text{font-family:system-ui;fill:#395266;font-size:13px}
+.hint,footer,summary{font-size:14px;color:#425969}summary{cursor:pointer;font-weight:600}details{border-top:1px solid #d5dddd;padding-top:16px;margin-top:20px}
+.controls{display:flex;align-items:center;gap:12px;margin:20px 0 15px}#value{font:normal 46px Georgia,serif;color:#006b65}
+thead{font-size:13px;color:#486477}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:6px;text-align:left;border-bottom:1px solid #e3eaeb}
+.active{background:#e1f2ee;font-weight:bold}footer{padding:0 0 26px}footer strong{color:#006b65}
+@media(max-width:760px){.split{display:block}header small{font-size:10px}.metrics{margin-top:12px}#plot{max-width:480px;margin:auto}header{padding:21px 0}section{margin:15px 0}.buttons{font-size:14px}#results{margin-top:14px}}
+select{max-width:100%}.controls{flex-wrap:wrap}.square{width:min(100%,244px);display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:18px auto}
+.square button{aspect-ratio:1;font:normal 22px Georgia,serif;border-radius:12px;background:#f3f6f6;color:#526c77;padding:0}
+.square button[aria-pressed=true]{background:#006b65;color:white}
+.square button[data-hit=true]{background:#a4481e;border-color:#803716;color:white}
+.square button:hover{box-shadow:inset 0 0 0 3px #eab567}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d58649;outline-offset:3px}
+.tickets{font-size:14px;margin:14px 0}.tickets th,.tickets td{padding:6px 3px}.tickets th{font-size:12px}
+#verdict,#optimal{display:block;font:normal clamp(25px,3.6vw,34px)/1.2 Georgia,serif;margin:10px 0;color:#006b65}
+#verdict[data-warn=true],#optimal[data-warn=true]{color:#9d441d}
+.readout{border-left:4px solid #006b65;background:#eef5f3;padding:13px 16px;margin:13px 0;border-radius:0 6px 6px 0}
+.readout p{margin:0}.choices{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}.choices button,.buttons button{font-size:14px}
+#rects{display:grid;grid-template-columns:repeat(3,1fr)}#rects button{padding:6px 3px}
+.cover{font-size:14px;padding:12px 0}.cover output{font-weight:bold}.compact{margin:9px 0}.hint b{color:#006b65}
+@media(max-width:460px){.controls{gap:6px}select{font-size:15px}#rects button{font-size:13px}.square{width:197px}#state{width:100%}.metrics small{letter-spacing:0}}
+</style>
+<header><div><small>NIGHTFALL · Research <span>19.2 · Study 00</span></small>
+<h1>The price of a missing correlation</h1>
+<p>Nine qubits, arranged in a square. You have every reduced state on up to five sites. How well can you predict the average of six larger correlations? Try two preparations that use no entanglement.</p></div></header>
+<main><noscript><style>input,select,.buttons,.controls{display:none}</style><p>This preview shows the widest interval and the order-seven estimate at ε = 1/3. Open the saved file in a browser with JavaScript to use the controls.</p></noscript><section>
+<div class="split"><article>
+<div class="tag">01 &nbsp; / &nbsp; Exact records</div><h2>One record, many answers</h2>
+<p>The horizontal axis is <i>a</i>, the mean over the nine four-corner flips. The vertical axis is <i>t</i>, the mean over the six flips that leave one site untouched in each row and column.</p>
+<label for="mean">Four-site mean &nbsp; <output id="aval">1/9</output></label>
+<input type="range" id="mean" min="-48" max="144" value="16" step="1">
+<div class="buttons"><button data-a="16">Widest gap</button><button data-a="9">Half retention</button><button data-a="144">Pure endpoint</button></div>
+<div class="metrics" aria-live="polite">
+<div><small>Lowest t</small><output id="low">-1/3</output></div>
+<div><small>Midpoint</small><output id="middle">1/9</output></div>
+<div><small>Highest t</small><output id="high">5/9</output></div>
+</div>
+<p id="desc" class="hint"></p></article>
+<div><svg viewBox="0 0 450 370" id="plot" role="img" aria-label="Triangle of feasible four-site and six-site means. The orange vertical slice is the interval at the chosen measurement.">
+<path d="M45 260H415 M137 20V344" stroke="#aec1c5" stroke-width="1"/>
+<path d="M53 186L165 334L389 38Z" fill="#e5f3ef" stroke="#006b65" stroke-width="2.5"/>
+<path d="M53 284.66667L389 136.66667" stroke="#112a41" stroke-width="1.7" stroke-dasharray="5 5"/>
+<text x="34" y="177">−⅓, ⅓</text><text x="151" y="356">⅑, −⅓</text><text x="372" y="27">1, 1</text>
+<text x="423" y="264">a</text><text x="123" y="24">t</text>
+<g id="markers" transform="translate(165 0)"><line id="gap" x1="0" x2="0" y1="334" y2="136.66667" stroke="#b54c19" stroke-width="4"/>
+<circle id="lower" cy="334" r="5.5" fill="#b54c19"/><circle id="upper" cy="136.66667" r="5.5" fill="#b54c19"/>
+<circle id="mid" cy="235.333333" r="4.6" fill="#112a41" stroke="white" stroke-width="1.6"/></g>
+</svg>
+<p class="hint">Every point on the orange segment has a physical realization with exactly the same local density matrices. The dashed line is the uniform predictor (1 + 9a) / 18.</p></div></div>
+<details><summary>How to build the code-supported family</summary><p>Use the sixteen binary arrays with even parity in every row and column as basis labels. Put 1/16 on each diagonal, a/16 wherever two labels differ at four sites, and t/16 wherever they differ at six. The three eigenvalues, before dividing by sixteen, are 1 + 9a + 6t, 1 + a − 2t and 1 − 3a + 2t. Nonnegativity gives the triangle. A partial trace onto any five sites erases every entry that depends on t.</p></details>
+</section>
+<section>
+<div class="tag">02 &nbsp; / &nbsp; Two separable preparations</div>
+<h2>Which sites give the game away?</h2>
+<div class="split"><article>
+<p>Fix the widest gap in the first panel. Draw one of 288 tickets and put each qubit in the indicated + or − eigenstate of Pauli X. The two lotteries use disjoint sets of strings. The question is whether the retained signs have the same distribution.</p>
+<table class="tickets"><thead><tr><th>Sign sums<br>r, v</th><th>Strings</th><th>Tickets per<br>string I</th><th>Tickets per<br>string II</th></tr></thead><tbody>
+<tr><td>9, 6</td><td>32</td><td>0</td><td>3</td></tr>
+<tr><td>1, −2</td><td>288</td><td>1</td><td>0</td></tr>
+<tr><td>−3, 2</td><td>192</td><td>0</td><td>1</td></tr></tbody></table>
+<p class="hint">Multiply signs on each rectangle and sum to get r. Repeat on the six target shapes to get v. Lottery I uses 288 distinct strings and lottery II uses 224. Both have mean r/9 = 1/9. The means of v/6 are −1/3 and 5/9.</p>
+<p><b>478 of 512 regions agree.</b> These include all 382 subsets through five sites counting the empty set, 78 six-site regions and 18 seven-site regions.</p>
+</article>
+<div><div class="square" role="group" aria-label="Retained sites. Toggle to show or hide each position."><button id="cell0" aria-label="Row 1, column 1" aria-pressed="true">A1</button><button id="cell1" aria-label="Row 1, column 2" aria-pressed="true">A2</button><button id="cell2" aria-label="Row 1, column 3" aria-pressed="true">A3</button><button id="cell3" aria-label="Row 2, column 1" aria-pressed="true">B1</button><button id="cell4" aria-label="Row 2, column 2" aria-pressed="true">B2</button><button id="cell5" aria-label="Row 2, column 3" aria-pressed="true">B3</button><button id="cell6" aria-label="Row 3, column 1" aria-pressed="false">C1</button><button id="cell7" aria-label="Row 3, column 2" aria-pressed="false">C2</button><button id="cell8" aria-label="Row 3, column 3" aria-pressed="false">C3</button></div>
+<div class="buttons compact"><button id="strip">Two rows</button><button id="target">Six-site term</button><button id="full">All nine</button><button id="none">Clear</button></div>
+<div class="readout" aria-live="polite"><small><output id="sitecount">6</output> retained · <output id="terms">0</output> of 6 terms</small>
+<output id="verdict">Identical records</output>
+<p>Trace distance &nbsp; <b><output id="tv">0</output></b></p></div>
+<p class="hint">Toggle the sites above. Teal marks a retained site. Copper highlights one complete target term. The display compares both marginal distributions, including every joint outcome.</p>
+</div></div>
+<details><summary>Why a product preparation works</summary><p>Dephasing each site in the X basis fixes every target product. It cannot increase a regional trace distance. Reading the local products still attains the original distance for the code witnesses, so none of these distances decreases. The two realizations can have different local matrices. See Theorem 4.</p></details></section>
+<section><div class="split"><article>
+<div class="tag">03 &nbsp; / &nbsp; Bounded errors</div>
+<h2>What is another site worth?</h2>
+<p>Now allow a trace-distance error ε in each supplied marginal. Compare the smallest worst-case absolute error when every group through the selected size is reported.</p>
+<label for="state">Promise about the state</label>
+<select id="state"><option value="all">Unrestricted</option><option value="sep">Fully separable</option><option value="code">Supported on the code</option><option value="both">Both promises</option></select>
+<p id="about" class="hint" aria-live="polite">Either promise alone preserves the worst case.</p>
+<div class="controls"><label for="sites">Largest group</label><select id="sites"></select></div>
+<label for="noise">Error allowance ε &nbsp; <output id="eval">1/3</output></label>
+<input id="noise" type="range" min="0" max="540" value="180" step="1">
+<div class="buttons"><button data-e="0">Exact</button><button data-e="120">2/9</button><button data-e="160">8/27</button><button data-e="180">1/3</button><button data-e="270">1/2</button></div>
+<label for="value">Guaranteed error at this order</label><output id="value" aria-live="polite">28/45</output>
+<p id="rule" class="hint"></p></article>
+<div id="results"><table><thead><tr><th>Sites</th><th>Exact error</th><th>Decimal</th></tr></thead><tbody id="rows"><tr><td>0–6</td><td>2/3</td><td>0.6667</td></tr><tr class="active"><td>7</td><td>28/45</td><td>0.6222</td></tr><tr><td>8</td><td>5/9</td><td>0.5556</td></tr><tr><td>9</td><td>4/9</td><td>0.4444</td></tr></tbody></table>
+<p class="hint">An error of 2/3 can be achieved without reading any matrix. Error 0 means exact determination of this observable.</p></div></div>
+<details><summary>Why no algorithm can improve the guarantee</summary><p>With both promises the target vanishes. For any of the other three classes, two physical states can have the same report whenever the trace distance between their reduced states is at most 2ε on each allowed group. The report can always be the midpoint state on that group. For a lower bound equal to the error shown, choose d twice that error. Put the first state at (1/9, −1/3). Add d to t and max(0, 2d − 16/9) to a for the second state. At order nine use 2d/3 for the change in a instead. The exact marginal calculation is on pages 7–9 of the note. For the separable case, dephase both inputs in the X basis.</p></details>
+</section>
+<section>
+<div class="tag">04 &nbsp; / &nbsp; Choosing the reports</div>
+<h2>Three reports can do the work of 478</h2>
+<p>Use only groups that contain no complete target term. Each such group reveals either a single rectangle, a strip of three rectangles or none. Try matching the best possible accuracy for those 478 groups. This panel uses unrestricted states. Either single promise gives the same test.</p>
+<div class="split"><article>
+<label>Two full rows or columns</label><div class="choices" role="group" aria-label="Strip reports"><button id="pick0" aria-label="Rows AB" aria-pressed="true">AB</button><button id="pick1" aria-label="Rows AC" aria-pressed="true">AC</button><button id="pick2" aria-label="Rows BC" aria-pressed="true">BC</button><button id="pick3" aria-label="Columns 12" aria-pressed="false">12</button><button id="pick4" aria-label="Columns 13" aria-pressed="false">13</button><button id="pick5" aria-label="Columns 23" aria-pressed="false">23</button></div>
+<label>Individual rectangles · rows and columns</label><div id="rects" class="choices" role="group" aria-label="Rectangle reports"><button id="pick6" aria-label="Rectangle with rows AB and columns 12" aria-pressed="false">AB · 12</button><button id="pick7" aria-label="Rectangle with rows AB and columns 13" aria-pressed="false">AB · 13</button><button id="pick8" aria-label="Rectangle with rows AB and columns 23" aria-pressed="false">AB · 23</button><button id="pick9" aria-label="Rectangle with rows AC and columns 12" aria-pressed="false">AC · 12</button><button id="pick10" aria-label="Rectangle with rows AC and columns 13" aria-pressed="false">AC · 13</button><button id="pick11" aria-label="Rectangle with rows AC and columns 23" aria-pressed="false">AC · 23</button><button id="pick12" aria-label="Rectangle with rows BC and columns 12" aria-pressed="false">BC · 12</button><button id="pick13" aria-label="Rectangle with rows BC and columns 13" aria-pressed="false">BC · 13</button><button id="pick14" aria-label="Rectangle with rows BC and columns 23" aria-pressed="false">BC · 23</button></div>
+<div class="buttons compact"><button id="parallel">Three strips</button><button id="nine">Nine rectangles</button><button id="empty">Clear reports</button></div>
+<p class="hint">AB is a report on rows A and B. AB · 12 uses only columns 1 and 2 of those rows. Extra sites that reveal no further terms do not affect this test.</p>
+</article><div>
+<label for="layoutNoise">Trace-distance allowance ε &nbsp; <output id="leps">1/6</output></label>
+<input type="range" min="0" max="540" value="90" step="1" id="layoutNoise">
+<div class="buttons compact"><button id="clean">Exact</button><button id="moderate">1/6</button><button id="saturated">1/3</button></div>
+<div class="readout" aria-live="polite"><small><output id="nreports">3</output> selected · <output id="coverage">9</output> / 9 rectangles</small>
+<output id="optimal">Optimal selection</output>
+<p>Best with all 478 &nbsp; <b><output id="best478">5/9</output></b></p>
+<p id="reason" class="hint">The three row strips cover all nine rectangles.</p></div>
+<p class="hint">Compare nine rectangles with three strips at zero noise and at 1/6. A lower bound for a failing selection may be smaller than its actual worst-case error.</p>
+</div></div>
+<details><summary>Why the answer changes as soon as noise enters</summary><p>At zero error you can average the individual rectangle means. With noise the joint probability that all three rectangle signs in a strip are positive gives a sharper estimate. The selected reports must contain all three row strips or all three column strips until the constant estimate becomes optimal at ε = 1/3. Theorem 6 gives an explicit pair proving a strict loss for every selection that fails.</p></details>
+</section>
+<section>
+<div class="tag">05 &nbsp; / &nbsp; Optimize the experiment</div>
+<h2>What is the cheapest design that still works?</h2>
+<p>Hold the best error of all 478 undamaged reports fixed. Then price the reports and allow failures. A single-rectangle report costs one unit. Each strip can be supplied by four distinct regions. Each region can be purchased once.</p>
+<div class="split"><article>
+<label for="tol">Clean error per matrix &nbsp; ε = <output id="costeps">0</output></label>
+<input type="range" id="tol" min="0" max="540" value="0">
+<label for="stripprice">Price per strip &nbsp; <output id="unit">4</output></label>
+<input type="range" id="stripprice" min="1" max="6" value="4">
+<label for="lost">Announced losses &nbsp; <output id="erasures">0</output></label>
+<input type="range" id="lost" min="0" max="22" value="0">
+<label for="bad">Unannounced replacements &nbsp; <output id="corrupt">0</output></label>
+<input type="range" id="bad" min="0" max="11" value="0">
+<div class="buttons compact"><button id="zeroCost">Exact · price 4</button><button id="tinyCost">Add a little noise</button><button id="oneBad">One replacement</button><button id="break">Exhaust strips</button></div>
+</article><div>
+<div class="metrics" aria-live="polite"><div><small>Fewest</small><output id="mincount">3</output></div><div><small>At min cost</small><output id="bestcount">9</output></div><div><small>Min cost</small><output id="bestprice">9</output></div></div>
+<p class="hint">The first two columns count matrices. Among designs tied in price, the middle count takes the smallest.</p>
+<div class="readout" aria-live="polite"><small>Target error &nbsp; <output id="cleanrisk">4/9</output></small>
+<p><b><output id="plan">Buy nine individual rectangles.</output></b></p>
+<p id="whycost" class="hint">Exact reports let individual rectangles substitute for strips.</p></div>
+<p class="hint">Try “Add a little noise” after “Exact · price 4”. The cheapest way to preserve the full guarantee jumps from nine to twelve units, even though the fewest reports stay at three.</p>
+</div></div>
+<details><summary>The certificate behind this calculator</summary>
+<p>Observation gives nine requirements, one per rectangle. Each must be separated at least q = 1 + losses + 2 × replacements times. A strip covers three requirements. Below saturation, a single rectangle counts only when clean readings are exact. Above the threshold the constant answer works without data.</p>
+<p>At zero error, choose k full parallel families of three strip reports and q − k sets of nine single-rectangle reports. Each family uses distinct regions. The bounds are 0 ≤ k ≤ 8 and 0 ≤ q − k ≤ 14. At positive error below 1/3 use k = q. If no permitted k exists, the original accuracy is impossible under those failures.</p>
+<p>Why is this optimal? With M strips and J single reports, the coverage condition gives 3M + J ≥ 9q, with M ≤ 24 and J ≤ 126. Minimizing the total price along this boundary selects an endpoint achieved by the families above. Infeasibility concerns retaining the original guarantee. A less accurate estimate may still be possible.</p></details>
+<details><summary>Required, optional or unused?</summary><p>With unit prices, no failures and ε below 1/3, all 128 optimal triples use strips. Each of 24 strip regions appears in some triples and no one region appears in all of them. The other 454 regions are unused in minimum-size designs. The three categories depend on the cost and accuracy requested.</p></details>
+</section>
+<footer><strong>Devin J. Wright · NIGHTFALL</strong> &nbsp; / &nbsp; 26 December 2026 · Research draft with AI assistance.<br>Exact rational labels on the slider grids. The graphic is illustrative. See <em>The Price of a Missing Correlation</em>, especially Theorems 8 and 11 and Corollary 12, for the continuous formulas and proof.</footer></main>
+<script>
+"use strict";
+const by=id=>document.getElementById(id);
+function gcd(a,b){return b?gcd(b,a%b):a}
+function frac(n,d){const g=gcd(Math.abs(n),d);return (n/g)+(d===g?"":"/"+d/g)}
+function updateMean(){
+const j=Number(by("mean").value),a=j/144,lo=Math.max(-144-9*j,9*j-432),hi=432+3*j;
+by("aval").textContent=frac(j,144);by("low").textContent=frac(lo,864);by("high").textContent=frac(hi,864);by("middle").textContent=frac(hi+lo,1728);
+const x=137+252*a,y=k=>260-222*k/864;
+by("markers").setAttribute("transform","translate("+x+" 0)");
+by("gap").setAttribute("y1",y(lo));by("gap").setAttribute("y2",y(hi));
+for (let [name,v] of [["lower",lo],["upper",hi],["mid",(hi+lo)/2]])by(name).setAttribute("cy",y(v));
+by("desc").textContent=j===9?"With retention 1/2 the true mean is 1/64. The local record alone allows this entire interval.":j===16?"Both endpoints have identical records. Their separation is 8/9, forcing worst-case error at least 4/9.":lo===hi?"Here positivity fixes the six-site mean exactly.":"The midpoint is optimal for this exact record. Its guaranteed error is "+frac(hi-lo,1728)+".";
+document.querySelectorAll("[data-a]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.a)===j))}
+function solve(k,n){
+if(by("state").value==="both")return [0,"Return zero. No report is needed."];
+const p=[[1800,"Return the constant 1/3."]];
+if(k>=4)p.push([1200+5*n,"Use the four-site estimate (1 + 9a) / 18."]);
+if(k>=6)p.push([10*n,"Average the six individual six-site flips."]);
+if(k>=7)p.push([960+4*n,"Use the seven-site joint projectors on overlapping rectangles."]);
+if(k>=8)p.push([600+5*n,"Use the eight-site joint projectors on pairs of six-site flips."]);
+if(k>=9)p.push([20*n/3,"Evaluate the target directly on the full density matrix."]);
+return p.sort((a,b)=>a[0]-b[0])[0]}
+function updateNoise(){
+const n=Number(by("noise").value),s=Number(by("sites").value);by("eval").textContent=frac(n,540);
+by("about").textContent=({all:"Either promise alone preserves the entire error curve.",sep:"Mixtures of product X eigenstates attain every worst case.",code:"The code is the span of the sixteen computational arrays with even row and column parity.",both:"The code has no two words one bit apart. Every separable state on it is a mixture of computational words, so the target is zero."})[by("state").value];
+by("rows").replaceChildren();
+for(let i=0;i<=9;i++){
+const [v,rule]=solve(i,n),f=frac(Math.round(v*3),8100);
+let row=by("rows").insertRow();
+for(let t of [i,f,(v/2700).toFixed(4)])row.insertCell().textContent=t;
+if(i===s){row.className="active";by("value").textContent=f;by("rule").textContent=rule}}
+document.querySelectorAll("[data-e]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.e)===n))}
+for(let k=0;k<=9;k++)by("sites").add(new Option(k+(k===1?" site":" sites"),k));by("sites").value=7;
+by("mean").oninput=updateMean;by("noise").oninput=updateNoise;by("sites").onchange=updateNoise;by("state").value="all";by("state").onchange=updateNoise;
+document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{by("mean").value=b.dataset.a;updateMean()});
+document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{by("noise").value=b.dataset.e;updateNoise()});
+// Exact ticket differences for each of the 512 product outcomes.
+const perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+const six=perms.map(p=>511^p.reduce((z,c,i)=>z|(1<<(3*i+c)),0));
+const pop=x=>{let n=0; for(;x;x&=x-1)n++;return n};
+const delta=Array.from({length:512},(_,s)=>six.reduce((v,b)=>v+1-2*(pop(s&b)%2),0)/2);
+function region(mask){
+ const hits=six.filter(b=>(b&mask)===b),w=new Int16Array(512);
+ for(let s=0;s<512;s++) w[s&mask]+=delta[s];
+ const d=w.reduce((u,t)=>u+Math.abs(t),0);
+ for(let i=0;i<9;i++){const tile=by("cell"+i);
+ tile.setAttribute("aria-pressed",!!(mask&(1<<i)));tile.setAttribute("data-hit",!!((hits[0]||0)&(1<<i)))}
+ by("verdict").textContent=d===0?"Identical records":d===576?"Perfectly distinguishable":"Different records";
+ by("verdict").setAttribute("data-warn",d>0);by("sitecount").textContent=pop(mask);by("terms").textContent=hits.length;by("tv").textContent=frac(d,576);return mask
+}
+let mask=region(63);
+for(let i=0;i<9;i++)by("cell"+i).onclick=()=>{mask=region(mask^(1<<i))};
+for(const [id,b] of [["strip",63],["target",six[0]],["full",511],["none",0]])by(id).onclick=()=>{mask=region(b)};
+function layoutFacts(bits,n){
+ let cover=bits>>6;
+ for(let i=0;i<3;i++){
+ if(bits&(1<<i))cover|=7<<(3*i);
+ if(bits&(8<<i))cover|=73<<i}
+ const allRows=(bits&7)===7,allCols=(bits&56)===56;
+ const ok=n>=180||(n===0?cover===511:allRows||allCols);
+ return {ok,allRows,allCols,cover}
+}
+let picks=7;
+function layout(){
+ const n=Number(by("layoutNoise").value);
+ const {ok,allRows,allCols,cover}=layoutFacts(picks,n);
+ for(let i=0;i<15;i++)by("pick"+i).setAttribute("aria-pressed",!!(picks&(1<<i)));
+ by("leps").textContent=frac(n,540);by("nreports").textContent=pop(picks);by("coverage").textContent=pop(cover);
+ by("optimal").textContent=ok?"Optimal selection":"Strictly less accurate";by("optimal").setAttribute("data-warn",!ok);
+ const base=Math.min(19440,12960+36*n);
+ by("best478").textContent=frac(base,29160);
+ const penalty=n===0?810:Math.min(2*n,810-9*n/2);
+ by("reason").textContent=n>=180?"The constant estimate 1/3 is optimal even without a report.":ok?(n===0?"Every rectangle is covered.":allRows?"The three row strips are available.":"The three column strips are available."):(n===0?"A rectangle is missing. ":"No complete parallel family of strips. ")+"Your guaranteed error is at least "+frac(2*base+2*penalty,58320)+".";
+}
+for(let i=0;i<15;i++)by("pick"+i).onclick=()=>{picks^=1<<i;layout()};
+for(const [id,b] of [["parallel",7],["nine",511<<6],["empty",0]])by(id).onclick=()=>{picks=b;layout()};
+by("layoutNoise").oninput=layout;
+for(const [id,n] of [["clean",0],["moderate",90],["saturated",180]])by(id).onclick=()=>{by("layoutNoise").value=n;layout()};
+function solvePrice(j,p,s,t){
+ const q=1+s+2*t;
+ if(j>=180)return {cost:0,count:0,few:0,m:0,l:0};
+ let best=null, few=Infinity;
+ for(let k=0;k<=8;k++){
+   const h=q-k;
+   if(h<0||h>14||(j>0&&h>0))continue;
+   const m=3*k,l=9*h,cost=m*p+l,count=m+l;
+   few=Math.min(few,count);
+   if(!best||cost<best.cost||(cost===best.cost&&count<best.count))best={cost,count,m,l};
+ }
+ return best?{...best,few}:null;
+}
+function costs(){
+ const [j,p,s,t]=["tol","stripprice","lost","bad"].map(k=>Number(by(k).value));
+ const ans=solvePrice(j,p,s,t), q=1+s+2*t;
+ by("costeps").textContent=frac(j,540); by("unit").textContent=p;
+ by("erasures").textContent=s;by("corrupt").textContent=t;
+ by("cleanrisk").textContent=frac(Math.min(540,360+j),810);
+ for(const [id,key] of [["mincount","few"],["bestcount","count"],["bestprice","cost"]])by(id).textContent=ans?String(ans[key]):"—";
+ by("plan").textContent=!ans?"This guarantee is infeasible.":!ans.count?"Use the constant estimate 1/3.":"Buy "+ans.m+" strip reports and "+ans.l+" single-rectangle reports.";
+ by("whycost").textContent=j>=180?"The clean guarantee is already 2/3.":!ans?"Each requirement needs "+q+" hits and has only "+(j===0?22:8)+" usable regions.":"Each requirement needs "+q+(q===1?" hit. ":" hits. ")+(j===0?"Single rectangles and strips both count.":"Only strips can supply these hits.");
+}
+for(const id of ["tol","stripprice","lost","bad"])by(id).oninput=costs;
+for(const [key,tuple] of [["zeroCost",[0,4,0,0]],["tinyCost",[1,4,0,0]],["oneBad",[90,1,0,1]],["break",[90,1,8,0]]]){
+ by(key).onclick=()=>{["tol","stripprice","lost","bad"].forEach((id,i)=>by(id).value=tuple[i]);costs()};
+}
+layout();updateMean();updateNoise();costs()
+</script></html>

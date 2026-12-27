@@ -1,0 +1,26 @@
+Independent lower exact Schur PSD: trace 101430080 0 scaled gap 3246348288 half-gap 2113508/4754535
+Independent lower incidence, 58905 four-column unions, maximum union 33 nine complete triple blocks
+Independent integer Schur tests: 26880 PSD matrices
+Independent actual-menu antichain DP: 1 3 6 orientations; both representatives
+Independent actual-menu antichain DP: 2 6 6 orientations; both representatives
+Independent actual-menu antichain DP: 3 9 2 orientations; both representatives
+Independent actual-menu antichain DP: 4 12 6 orientations; both representatives
+Independent actual-menu antichain DP: 5 15 6 orientations; both representatives
+Independent actual-menu antichain DP: 6 18 1 orientations; both representatives
+Independent actual-menu antichain DP: 7 25 36 orientations; both representatives
+Independent actual-menu antichain DP: 8 30 12 orientations; both representatives
+Independent actual-menu antichain DP: 9 35 72 orientations; both representatives
+Independent actual-menu antichain DP: 10 42 72 orientations; both representatives
+Independent actual-menu antichain DP: 11 51 72 orientations; both representatives
+Independent actual-menu antichain DP: 12 60 72 orientations; both representatives
+Independent actual-menu antichain DP: 13 69 1 orientations; both representatives
+Independent actual-menu antichain DP: 14 78 72 orientations; both representatives
+Independent actual-menu antichain DP: 15 87 72 orientations; both representatives
+Independent actual-menu antichain DP: 16 96 1 orientations; both representatives
+Independent actual-menu antichain DP: 17 105 1 orientations; both representatives
+Independent actual-menu antichain DP: 18 114 1 orientations; both representatives
+Independent actual-menu antichain DP: 19 123 36 orientations; both representatives
+Independent actual-menu antichain DP: 20 132 72 orientations; both representatives
+Independent actual-menu antichain DP: 21 159 72 orientations; both representatives
+Independent actual-menu antichain DP: 22 177 72 orientations; both representatives
+PASS targeted independent lower, upper spectra, all 22 budget survival

@@ -1,0 +1,23 @@
+\npage{09}{Audit result III \quad / \quad How general is the shape?}{Any finite premium sequence is possible}
+\bd{Proposition.} For any $Q\ge1$ and integers $d_1,\ldots,d_Q\ge0$, there is a finite instance of page 7 with $\Delta(q)=d_q$ at every $1\le q\le Q$. The targets commute, and a single optional pair serves the whole instance. The size of the register and the available reports may grow.
+
+\sub{Construct one unit of extra cost at demand $k$}
+Make two sets $A,A'$ of size $Q$ sharing $k$ labels. Each has $Q-k$ private labels. Let $D$ be their union, adding one spare label if $k=Q$. Pick one shared label $r_*$ and set $C=D\setminus\{r_*\}$.
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.58cm,font=\sffamily\small]
+\foreach \x/\t in {0/A,1/A',2/C}{\node[left,teal] at(-.2,-\x){$\t$};}
+\foreach \x/\y in {0/0,1/0,2/0,3/0,0/1,1/1,4/1,5/1,1/2,2/2,3/2,4/2,5/2}{\fill[teal,rounded corners=1pt] (\x,-\y-.30) rectangle ++(.69,.60);}
+\foreach \x/\t in {0/r_*,1/r_2,2/u_1,3/u_2,4/v_1,5/v_2}{\node[slate] at(\x+.345,.85){$\t$};}
+\node[right,align=left,ink] at (6.25,-.68){Example \quad $Q=4$, $k=2$\\Static \quad $1,\ 2,\ 4,\ 6$\\With call \quad $1,\ 3,\ 4,\ 6$};
+\end{tikzpicture}\end{center}
+The static optimum is $q+(q-k)_+$. Indeed each common purchase saves at most one unit over disjoint purchases, and taking as many shared labels as possible attains this bound. The $D$ requirement is automatic.
+
+For $q<k$, buy $q$ shared labels other than $r_*$. At $q=k$, the unique static optimum consists of all $k$ shared labels. It misses the $C$ quota by one. Buying one more label in $C$ repairs it. For $q>k$, the optimal static choice already hits $C$ at least $k-1+2(q-k)\ge q$ times.
+
+\sub{Compose on disjoint label sets}
+For each $k$ take $d_k$ disjoint copies. Use their union of $C$ sets for $B_0$ in the lemma. Each copy has its own $D$ and shares the same two ports through the selector. Costs add because the quotas involve disjoint labels. If all $d_k=0$, take $A=D=C$ of size $Q$. Every case fails beyond $Q$. \hfill$\square$
+
+\sub{What if fractions are allowed?}
+For $k<Q$, the fractional increment at $k$ is $1/2$. Halve the weight on $r_*$ and put $1/2$ on one private label per side. For the lower bound, add the three quotas. Only $k-1$ labels count three times, so $3k\le2\sum x_r+k-1$. At $k=Q$, the two size-$Q$ constraints $A$ and $C$ force every label, including the spare. The increment is one.
+
+\mini{The construction allows arbitrary nonnegative integer premiums because it can add independent copies. It prescribes a difference while the two baseline costs are free to grow. It does not prescribe both absolute curves on a fixed register.}

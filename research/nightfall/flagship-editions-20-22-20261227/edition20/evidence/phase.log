@@ -1,0 +1,15 @@
+PASS SHA256SUMS
+prime 65537 image of i 256
+PASS words 2015540 gcd_checked 28660 unresolved 0
+prime 20021 image of i 3823
+PASS words 2015540 gcd_checked 28660 unresolved 0
+PASS orientation polynomial for formal z with conjugate z = 1/z
+PASS fourth power and instrument completeness
+PASS length 5 possible rows [0, 1, 2, 3] quiet probability on I/8 3/8
+PASS length 7 possible rows [0, 1] quiet probability on I/8 1/4
+PASS length 10 possible rows [] quiet probability on I/8 0
+PASS 18 signatures, 6 have A=0, conditional B alphabet sizes 3,2,2,2
+PASS product trace is the real part of the one-qubit phase
+PASS order-three example, draft orientation and z=1 control
+converse 5309 / 100000 < root < 5310 / 100000 PASS exact integer comparisons
+achievability 11715 / 100000 < root < 11716 / 100000 PASS exact integer comparisons

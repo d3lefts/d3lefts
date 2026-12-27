@@ -1,0 +1,25 @@
+\npage{06}{A general theorem \quad / \quad Finite programs}{How a future question grows}
+Let $F=\sum_S c_S X_S$ be a nonconstant real Pauli sum on $n$ qubits. Let $\mathcal S$ consist of its nonempty supports with $c_S\ne0$. Request the exact expectation of $F$ after at most $d$ calls on the original wires. Each call uses the pair instrument on page 4. Allow any ordered pair and no fresh quantum systems. A deterministic program is specified after the report menu is chosen. In the joint case allow a score multiplied by any event of the outcome history, without dividing by its probability.
+
+\note{\bd{Theorem 3.} A menu of exact input marginals works for every such request precisely when, for each $S\in\mathcal S$, it contains a report covering $S\cup J$ for \emph{each} disjoint $J$ of size at most $h$. The same report may serve many demands.
+\[
+\begin{array}{lr}
+\text{Fixed word, outcomes forgotten}& h=d\\
+\text{Adaptive tree, only final expectation scored}&h=\max(0,2d-1)\\
+\text{Joint event and final score}&h=2d .
+\end{array}
+\]
+The statement holds at every unit phase, even for mixtures of product inputs.}
+
+\sub{Upper bound by backward propagation}
+An unconditional pair channel acts as the identity on observables disjoint from the pair. A term it touches can add at most one site. An individual outcome map can add both endpoints even to a disjoint term. Expanding a joint score by branches gives the third bound. For an adaptive expectation, merge the two outcomes of each last call before propagating back. This saves one site. For $d\ge 1$ a shorter leaf incurs at most $2(d-1)$ additions. Constant terms are harmless since $\mathcal S$ is nonempty.
+
+\sub{Matching witnesses}
+Fix a demand $S\cup J$, $a\in S$ and $k=|J|$. A call with first port $j$ and second port $a$ obeys
+\[
+ \Phi_{j,a}^*(X_a)=\tfrac12(I+Z_j)X_a,\qquad
+ B^\dagger B=\tfrac14(I-Z)\otimes(I-Z).
+\]
+The first identity uses $R^\dagger X R=X$ for the upper block $R$ of $A_z$. For a fixed word, call each $j\in J$ against $a$ once. The coefficient of $X_S Z_J$ in the pullback of $F$ is $c_S2^{-k}$. When $k=0$, request the original score. Page 7 treats the other two cases.
+
+\mini{Containment means that some purchased region includes the entire demand. It is insufficient that the union of several regions covers the sites. Each marginal is a matrix on a fresh preparation.}

@@ -1,0 +1,21 @@
+\npage{07}{Audit result II \quad / \quad A controlled comparison}{One call with commuting targets}
+Can the shape alone distinguish a quantum mechanism? The following construction implements two nested covering tasks using the same two-qubit operation as on page 2. It changes the register, the target and the report regions.
+
+\sub{A general construction}
+Take a finite universe of labels $U$, families of subsets $A_i,D_j$, and a common subset $B_0\subseteq U$. Write $C_j=D_j\cap B_0$. Give each report all selector qubits and port $a$. Include port $b$ precisely on $B_0$. Include the data qubit $x_i$ on $A_i$ and $y_j$ on $D_j$. Tag qubits, whose subsets encode the label in binary, make every region distinct. Their state is unrestricted.
+
+Use one distinct product $X$-basis selector projector $\Pi_i$ or $\Pi'_j$ per index across both families, all mutually orthogonal. The target is
+\[
+               F=\sum_i\Pi_i X_{x_i}+\sum_j\Pi'_j X_a X_{y_j}.
+\]
+The optional operation acts on the single ordered pair $(b,a)$. Multiplying the Kraus matrices on page 2 gives $\Phi_z^*(X_a)=(I+Z_b)X_a/2$ for all phases. Thus $F$ and $\Phi_z^*F$ are diagonal in the same product basis, using $Z$ on $b$ and $X$ elsewhere. Local statistics in this basis determine their expectations.
+
+\note{\bd{Lemma.} For arbitrary inputs and error $0\le\eta<1/2$, static success requires and suffices to hit every $A_i,D_j$ at least $q$ times. The joint task additionally requires and suffices to hit each $C_j$ at least $q$ times.}
+
+\bd{Proof.} Each such cover gives at least $2t+1$ surviving reports for each needed term. A strict majority supplies its exact expectation. The selector is included everywhere, so even correlations between selector and data are retained. Conversely, for a missing quota on $A_i$ or $D_j$, fix the selector in that branch and flip the corresponding $X$ eigenbit, setting $X_a=1$. The static gap is two. For $C_j$, fix selector $j$, set $X_a=1$, and put
+\[
+                          \rho_\pm=(I\pm Z_b X_{y_j})/4
+\]
+on $b,y_j$, with identical independent states on all remaining wires. The one-site marginals agree. Only reports containing both sites distinguish the states. Post-call means are $\pm1/2$, giving gap $1>2\eta$. Page 5 now proves necessity. \hfill$\square$
+
+\mini{Reading only the joint basis probabilities on each region gives the same optima. Every lower-bound state can be diagonal in this basis, and the upper estimates use only its probabilities. The comparison therefore has an exact classical interpretation.}

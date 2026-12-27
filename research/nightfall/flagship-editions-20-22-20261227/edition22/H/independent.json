@@ -1,0 +1,13 @@
+{
+  "cyclic_ambient_families": 155302,
+  "binary_min_lengths": {
+    "2,3": 5,
+    "2,4": 6,
+    "2,5": 8,
+    "3,3": 6,
+    "3,4": 7,
+    "3,5": 10
+  },
+  "Z2_rank_two_d4_triples": 20,
+  "cone_coefficients": 588
+}

@@ -1,0 +1,26 @@
+\npage{07}{Continuation witnesses \quad / \quad Proof of Theorem 3}{What an outcome can reveal}
+For a joint score, pair off as many sites of $J$ as possible and require clicks on all those disjoint pairs. If one site remains, call it against $a$ and ignore that last outcome. Each click contributes a $Z\otimes Z$ coefficient $1/4$. The crossing and disjoint click factors together give $c_S2^{-k}$ with $\lceil k/2\rceil$ calls.
+
+For adaptive control with no reported outcome, reserve one crossing call for odd $k$ and two for positive even $k$. Pair the remaining sites of $J$ and proceed to the reserved calls only if every pair clicked. Otherwise stop. The early-stop contribution from $X_S$ is independent of the reserved sites. It has zero coefficient on $X_SZ_J$. The successful contribution gives $c_S2^{-k}$ using $\lfloor k/2\rfloor+1$ calls.
+
+\textbf{Why the coefficient cannot cancel.} An $X$ on a click-filtered site contributes zero on success. An $X$ on a reserved control site has zero diagonal there under the crossing update, which preserves the control on the quiet branch and resets it to zero on a click. Each such control is used once. Subsequent pullbacks on other sites preserve its zero diagonal blocks. Early termination leaves an untouched reserved site with only $I$ or $X$ there. Terms avoiding $J$ retain their other support on the original wires, and the crossing update fixes identity on the anchor. Only the chosen $X_S$ contributes.
+
+If no purchased region covers $S\cup J$, the two states
+\[
+                   2^{-n}(I\pm X_SZ_J)
+\]
+have identical purchased marginals. They are mixtures of product eigenstates. Their answers differ by $2|c_S|2^{-k}$, proving necessity and a quantitative lower bound for a missing demand. \hfill$\square$
+
+\sub{Application to the original estimate $L$}
+The nonconstant terms of $L$ are the nine rectangles. The table counts the least number of reports from the 478-region menu required to predict the exact score. Program length counts individual calls.
+
+\begin{center}\small\sffamily
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Output requested} & \textbf{0 calls}& \textbf{Up to 1}& \textbf{Up to 2}& \textbf{Up to 3}\\\midrule
+Fixed word, final mean & 3 & 9 & 18 & Impossible\\
+Adaptive, final mean & 3 & 9 & Impossible & Impossible\\
+Joint click event and mean & 3 & 18 & Impossible & Impossible\\\bottomrule
+\end{tabular}\end{center}
+
+\mini{One missing five-site demand already forces error at least $1/36$ in forecasting $L$. This does not contradict Theorem 2. Its decoder need only approximate the separate target $T$.}

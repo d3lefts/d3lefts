@@ -1,0 +1,25 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'NineSites.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSites.bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSites.exact_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSites.estimator_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSites.estimator_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSites.estimator_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSites.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSites.distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSites.box_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSites.residual_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSites.missing_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSites.three_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSites.strip_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReportSelection.works_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReportSelection.cost_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReportSelection.full_accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReportSelection.pair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReportSelection.disjoint_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS v24.24.0 193 mean records and 5410 error labels. Presets and selectors ran against a DOM test double. Layout is outside this test.
+PASS all 32768 layouts at 0 and 1/6, all 541 strip tolerances, and 21640 values across the four state classes.
+PASS 9936 report-price and failure cases against independent capacity bounds
+PASS exact, noisy, corrupted and infeasible price presets
+PASS 512 exact sign distances, layout controls, four promises and narrow-screen interactions
+PASS 143.0.7499.0 offline. Three widths, 193 mean records, 5410 error labels, presets and selector

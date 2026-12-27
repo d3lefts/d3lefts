@@ -1,0 +1,23 @@
+\npage{10}{The two costs together}{How much must the controller say?}
+Suppose a separate controller knows $p$ and sends a deterministic message depending only on $p$. The observer has the purchased record and the message. Both parties know the instrument. We charge for the reports and the fixed-length message separately.
+
+\sub{Theorem 5 \quad A joint selection rule}
+For a finite program set, budget $b$ on the absolute error, and purchase $U$, join $p$ to $q$ when there are preparations $x,x'$ admitting a common record on $U$ with
+\[
+                            |F_p(x)-F_q(x')|>2b .
+\]
+A loop makes the purchase infeasible. Otherwise the minimum message count equals the chromatic number of this graph. Consequently the cheapest purchase for at most $m$ messages is the cheapest loop-free choice with chromatic number at most $m$.
+
+\textit{Proof.} Adjacent programs cannot share a message. Conversely send a proper color. For each color and received record, the union of compatible scalar responses has diameter at most $2b$. Its midpoint rule achieves the budget. \hfill$\square$
+
+\note{\bd{Corollary for the square.} Forecast $L$ after zero or one unconditional call. Fix any known unit phase. Each trit has three values. At every $0\le b<1/36$ the simultaneous minimum is \textbf{nine reports and four trits}. There are 73 choices, including the identity.}
+
+Theorem 3 forces all five-site demands below that tolerance. Nine reports suffice even at zero error once the program is known. For the message lower bound we can use the \emph{same} input for both programs, regardless of how many reports are bought.
+
+Write $z=x+iy$. The Pauli coefficient vector of $72(\Phi_{p,z}^*L-\Phi_{q,z}^*L)$ has the form $u+xv+yw$ since the only quadratic phase factor is $|z|^2=1$. The vectors are recovered at $1,-1,i$. For each distinct pair write its squared norm as
+\[
+                    A+2Bx+2Cy+Dx^2+Ey^2+2Fxy.
+\]
+The integer check in \texttt{messages.py} finds 32 forms across all 2,628 pairs. Each has $D=E$ and $A+D-|F|-32>2\sqrt{B^2+C^2}$. Thus the squared norm exceeds 32. Pauli orthogonality identifies it with the normalized trace of the squared operator, bounded by the squared operator norm. Some input therefore separates the scores by more than $\sqrt{32}/72>2b$. The graph is complete and $27<73\le81$. \hfill$\square$
+
+\mini{Four trits identify a choice on nine sites. Three streams in the supplement address guarded calls on three sites. The alphabets and tasks differ.}

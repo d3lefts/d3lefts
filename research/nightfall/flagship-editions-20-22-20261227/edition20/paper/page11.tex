@@ -1,0 +1,30 @@
+\npage{11}{Proof of Theorem 2 \quad / \quad Finite arithmetic}{A certificate small enough to check}
+Diagonalize the seven untouched sites in the $X$ basis. For each of the $128$ spectator strings $v$ there is a $4\times4$ active-pair block. Let $H=18\Phi_1^*(T)$, and write $H_v$ for a block. The record operators in the certificate are sums of Pauli products on the active pair times $X$ products on spectators. A term is readable if its entire support lies in one purchased report.
+
+\sub{Upper witnesses}
+For each representative below, the file \texttt{cert.json} in the Future Observation archive supplies a Hermitian sum $G$ of readable terms with integer coefficients. The estimator is $\tr(G\rho)/(18d)$. The exact test is
+\[
+                      32d I \ \pm\ (4d H_v-4G_v)\ \succeq\ 0
+                       \quad\text{for every }v .
+\]
+This is precisely $\norm{H-G/d}\le8$. Multiplying by four clears both Kraus denominators. The block test is an operator inequality, so it includes inputs coherent across spectator blocks.
+\begin{center}
+\begin{tabular}{lcrr}
+\toprule
+\textbf{Ordered sites} & \textbf{Needed extra site} & $\boldsymbol{d}$ & \textbf{Pauli terms}\\\midrule
+$1\to4$ & None & 8 & 37\\
+$1\to5$ & 4 & 32 & 37\\
+$1\to5$ & 5 & 8 & 39\\
+$1\to5$ & 6 & 16 & 38\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Lower witness}
+For $1\to5$ the same file gives 61 Pauli terms of $K$ and the blocks of a positive envelope $C$. No region in any failing menu in this labeling contains a whole support of $K$. Thus the two inputs $(C\pm K)/\tr C$ have identical reports. The checks are
+\[
+ C_v\pm K_v\succeq0,\quad \tr K=0,\quad
+ \tr C=17{,}094{,}208,\quad \tr(4HK)=564{,}221{,}952.
+\]
+The target half-gap is $\tr(4HK)/(72\tr C)=122444/267097$. Positivity of the states suffices for the argument. They need not satisfy an additional promise of separability.
+
+\note{\bd{Reproduction.} \texttt{python3 verify.py} uses integer arithmetic, all $15$ nonempty principal minors for each Hermitian test matrix, and explicit square symmetries. It checks $19{,}200$ minors, all $54\cdot72=3{,}888$ surviving menu and port choices, and all 74 exclusions. Site numbers in the data file start at zero.}

@@ -1,0 +1,2406 @@
+{
+  "packages": [
+    {
+      "label": "NIGHTFALL_Research_Package_20.zip",
+      "sha256": "88aceac1d02a3285a7e7a23c6003054224b2006db8837d96abed679efb87ee08",
+      "bytes": 53696929,
+      "zip_members": 109,
+      "manifest_entries": 108,
+      "retained_text_members": 93
+    },
+    {
+      "label": "NIGHTFALL_Future_Observation_Audit.zip",
+      "sha256": "365e15b3426c8c93a54973d22158d851e588949802fe56b221210633aa44f935",
+      "bytes": 483002,
+      "zip_members": 36,
+      "manifest_entries": 35,
+      "retained_text_members": 34
+    },
+    {
+      "label": "NIGHTFALL_Synthesis_21_Source.zip",
+      "sha256": "9c3a1d2e9907af2a6f792988ca09fa62e5c3c093603cb9cc63e1938286b9c7c9",
+      "bytes": 16015901,
+      "zip_members": 60,
+      "manifest_entries": 59,
+      "retained_text_members": 36
+    },
+    {
+      "label": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "sha256": "66233bc752dfaf027b35a407a2c4126267e9ea86327726a4f5259d6abd76b5e5",
+      "bytes": 498534,
+      "zip_members": 35,
+      "manifest_entries": 34,
+      "retained_text_members": 30
+    },
+    {
+      "label": "Edition20_Independent_Finite_Audit_20261227.zip",
+      "sha256": "5e1a5c5a0bd8af546182c022bb6638116c77fe56e9f04335b602fc424513375f",
+      "bytes": 15937,
+      "zip_members": 7,
+      "manifest_entries": null,
+      "retained_text_members": 7
+    },
+    {
+      "label": "NIGHTFALL-Appendix-H.zip",
+      "sha256": "95b626c8be1c457006a303fef8f05174d8835bbc38453e732b9e665a91063c9e",
+      "bytes": 96798,
+      "zip_members": 12,
+      "manifest_entries": 11,
+      "retained_text_members": 9
+    },
+    {
+      "label": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "sha256": "60c1f465ba52cf42cb01d5c363e672e99549968df35b163489a89a0043330124",
+      "bytes": 16085728,
+      "zip_members": 95,
+      "manifest_entries": 94,
+      "retained_text_members": 84
+    }
+  ],
+  "files": [
+    {
+      "path": "edition20/README.md",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/README.md",
+      "sha256": "248c52768ea75b504480e70ba3968537664dad131477f30b81924fa619d0e0e6",
+      "bytes": 6781,
+      "git_blob": "edeca6a1575fd8df94d3bcdab16f0ff1657a740c"
+    },
+    {
+      "path": "edition20/protocol.md",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/protocol.md",
+      "sha256": "2676fcbf30e872e7844c787d44635900b27443672abde15b34d2e63b447d7f54",
+      "bytes": 2574,
+      "git_blob": "74398672c01fa374264917a4515a212196a59ee2"
+    },
+    {
+      "path": "edition20/assemble.py",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/assemble.py",
+      "sha256": "3f897931fea4c3a740e47ab27aabd4e2f096495288109dd868970388c7f8bef1",
+      "bytes": 8075,
+      "git_blob": "2a28adecb1715ea11998d36a96eaa206fafe89c1"
+    },
+    {
+      "path": "edition20/restore.py",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/restore.py",
+      "sha256": "93e2a9b0447575803ad08fa4d787b7d993d8c5c8b696379094c4995f5659f55a",
+      "bytes": 1787,
+      "git_blob": "8b8a99bd7bdd227b2820db0acc26fc10b19c52ef"
+    },
+    {
+      "path": "edition20/replay.sh",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/replay.sh",
+      "sha256": "4820ee1d158d9c0952d4e9a9c96eba6362f0ffea4c1ae3cbd679fd06c71f9376",
+      "bytes": 2166,
+      "git_blob": "073a37eb5537e492f66bf6f20e4b8a721f320634"
+    },
+    {
+      "path": "edition20/check/Price.lean",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/check/Price.lean",
+      "sha256": "e5f94ad3702ef960693ec49dd9a390be06f8816b68831b33291ea2bef76c788f",
+      "bytes": 1743,
+      "git_blob": "f063a9ce8369c05b1cddbd20eea29f6f7d3a94b5"
+    },
+    {
+      "path": "edition20/check/computational.py",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/check/computational.py",
+      "sha256": "c51c97f0f783de6cc00217ad6b2591fa444e436432c0675b488da7b5629215c3",
+      "bytes": 3157,
+      "git_blob": "731333deae3a6d896e58c10e2e89fdd359117c07"
+    },
+    {
+      "path": "edition20/check/lab.py",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/check/lab.py",
+      "sha256": "fb41db9616a96bb766587179c1ecfa9a60b3312a336b04dc88f27f4872880138",
+      "bytes": 1922,
+      "git_blob": "9ba8dfb1847e7e23cf8b259b5dc7a992193f1c0f"
+    },
+    {
+      "path": "edition20/check/negative.py",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/check/negative.py",
+      "sha256": "0a9f0cb87e29dc9089c5309e0ac1aa3a33dda5370bb4c3374a1a3f43cf84bc2d",
+      "bytes": 1310,
+      "git_blob": "78f8b5113c37b884f131224453c0c3a3597ecead"
+    },
+    {
+      "path": "edition20/check/replay_inputs.sh",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/check/replay_inputs.sh",
+      "sha256": "2b103a3c906d259ea84f7bb0d625a3e44e46d24a55c93c44509b3ec5fdf2c5cd",
+      "bytes": 1364,
+      "git_blob": "ba004bc0b48a4922f5ff70a2c5b8823ad09fcf8c"
+    },
+    {
+      "path": "edition20/check/second.py",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/check/second.py",
+      "sha256": "29a8cf0d66992cb1a5276b811478b1a813e87fa13f810bed207198cecbafd86a",
+      "bytes": 6643,
+      "git_blob": "8befb5937ca957f5d956a3e16743c140e88ba977"
+    },
+    {
+      "path": "edition20/check/stability.py",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/check/stability.py",
+      "sha256": "45a0792957f4ffbe785ffc01921e81da596b3a97cf5deeec8cc636fd446dc775",
+      "bytes": 1030,
+      "git_blob": "0b0b426125c82b769ff04cd9c407dae23e5c5a0d"
+    },
+    {
+      "path": "edition20/check/table.py",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/check/table.py",
+      "sha256": "ee4f7e4ad1373c3f51da76f5f5f722afd2b900f892a31a4bc9da1fd5db2b4c82",
+      "bytes": 2007,
+      "git_blob": "fe281194ee12b50b13d236de73034d48930fbe4c"
+    },
+    {
+      "path": "edition20/check/test_lab.py",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/check/test_lab.py",
+      "sha256": "4a2e9af325c981e492d3ec38f65e5e574aa150c6c49db4bf803fcdcc763f7b13",
+      "bytes": 2505,
+      "git_blob": "6d51b060f906b3ed65c974aa38da8a922010c4d7"
+    },
+    {
+      "path": "edition20/check/thresholds.json",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/check/thresholds.json",
+      "sha256": "5e4993c9b3ca83a8947e7d35f9633dbae1bb7a7b2ae946a563ade0410a160ccb",
+      "bytes": 89032,
+      "git_blob": "b9152bd98781d1fe405bd66b1077ea5a3249da07"
+    },
+    {
+      "path": "edition20/check/verify.py",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/check/verify.py",
+      "sha256": "66d3497357f822139c235bb2d8ae5acfc5afac9806650a933d7db5a47363f1bc",
+      "bytes": 9853,
+      "git_blob": "de0209049af7e18a5cab001f42f1ff419e82d1ed"
+    },
+    {
+      "path": "edition20/evidence/Claim_index.tsv",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/Claim_index.tsv",
+      "sha256": "999a335e472fa8bcbec19902cac3a40cd57dc569c347a5f615ccf3a1f57b7947",
+      "bytes": 8612,
+      "git_blob": "f8ce40305e3745544d7ab6140b93bfdf6bf0e50f"
+    },
+    {
+      "path": "edition20/evidence/Readme.md",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/Readme.md",
+      "sha256": "a519e81d5296644b48819d7fc4e415d5ce68c3a8d7f9e801c1f220ec9d4171da",
+      "bytes": 2725,
+      "git_blob": "baa4741d37c94b374ddec1b62ec989fdd6441310"
+    },
+    {
+      "path": "edition20/evidence/Study_index.tsv",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/Study_index.tsv",
+      "sha256": "dc0b1b75dc65f824494b03e794a0291a006493b1bd9eecd2075f76a988269892",
+      "bytes": 2591,
+      "git_blob": "313c15b493eac04ce8fcf7fd68cf4da122669594"
+    },
+    {
+      "path": "edition20/evidence/assembly.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/assembly.log",
+      "sha256": "be101b84307086a5b609bd2d5cd5b5e592f2ec2650f1fc0f957da943f81afc8e",
+      "bytes": 860,
+      "git_blob": "b50e0446982cda5affb57100de13a26969b37be3"
+    },
+    {
+      "path": "edition20/evidence/basis.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/basis.log",
+      "sha256": "c35b6ab73d0e6e823789190e62c46f6e59f08b6c8d29fb6dff3c50cadff4abec",
+      "bytes": 1802,
+      "git_blob": "473603daaf7b3cef9313813cf1a19ea8f950c03e"
+    },
+    {
+      "path": "edition20/evidence/basis_lean.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/basis_lean.log",
+      "sha256": "02e8a1bdd8cc9f25940ba6de7fdf2002e09b57c483aa13568bb754f05a72e1ee",
+      "bytes": 1070,
+      "git_blob": "bd64687427b7e9b2da27af2de528ef23945ebbf2"
+    },
+    {
+      "path": "edition20/evidence/collection_lean.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/collection_lean.log",
+      "sha256": "6b4cd8a93b88e61cf44bd6aefb7a663012fb1918fd3c981eb606960f7301d497",
+      "bytes": 60088,
+      "git_blob": "00c934ea99c280569576bb0dd95b4f4f66a8931e"
+    },
+    {
+      "path": "edition20/evidence/composition.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/composition.log",
+      "sha256": "5672a9d33dd9b4c1ac71562e9b01269df0d0ce7c7f4c1a8da3e4fde64fe79f28",
+      "bytes": 1302,
+      "git_blob": "7a7c5736bbe008e621b72c1ea4a42454cae45044"
+    },
+    {
+      "path": "edition20/evidence/direct.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/direct.log",
+      "sha256": "28d16120ef452a7545c7e53a48890ab65b52736b4c1641db0e602fe577fb47d0",
+      "bytes": 342,
+      "git_blob": "2f23a10bcb215aa886dd2c633a55bafd0da24318"
+    },
+    {
+      "path": "edition20/evidence/extra.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/extra.log",
+      "sha256": "6e4f8066e6a7cdb6a30cb3c846112f2588c21c19181e3e209c2ad5ab057aa954",
+      "bytes": 2202,
+      "git_blob": "a805679615f3cb6a667d06728d76663031138604"
+    },
+    {
+      "path": "edition20/evidence/extraction.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/extraction.log",
+      "sha256": "65c81aeef6eb262869bdccbba97517c8aed7d426e3026b5158203fe5a66c8110",
+      "bytes": 5025,
+      "git_blob": "100c5235011da3173bd4fe386733efa8430cb0c0"
+    },
+    {
+      "path": "edition20/evidence/future.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/future.log",
+      "sha256": "9b2bd387477d10b1f7507bebc307f3075197130f9c058225dfa87c28e26bc138",
+      "bytes": 1798,
+      "git_blob": "8555abde522c41c021a991c7856dcdbef241f879"
+    },
+    {
+      "path": "edition20/evidence/gate_lean.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/gate_lean.log",
+      "sha256": "27cc7340bcb1e1ee82311bcf3235ab1d400dc16567a8ae006f1bc03cbee0c2d1",
+      "bytes": 749,
+      "git_blob": "849e2b1adf261377c4c40ad0626e3bda527708a6"
+    },
+    {
+      "path": "edition20/evidence/inputs.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/inputs.log",
+      "sha256": "81064beb327e9a7048462ce9a5048cde01ae42da4c31a92777e70e0d7f7caeee",
+      "bytes": 211,
+      "git_blob": "ad488f74a3395f65f8935912a6509fab4cdf4fcf"
+    },
+    {
+      "path": "edition20/evidence/lab.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/lab.log",
+      "sha256": "532e6685cf0c0082f2e4f58ea767e95b34e340ffeb2d47f571ba395f76ce8e43",
+      "bytes": 221,
+      "git_blob": "6d16aa45bece201f98a2780e81da8fc5ebd21b75"
+    },
+    {
+      "path": "edition20/evidence/negative.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/negative.log",
+      "sha256": "fa38c2b13ccf88dfbbe2faa42d14bfaca25b111c14944b87e1c58eaddc2ce7c1",
+      "bytes": 347,
+      "git_blob": "f2b97231ebf7872b46032c1400ff29ed28d09b3b"
+    },
+    {
+      "path": "edition20/evidence/phase.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/phase.log",
+      "sha256": "0335d09c222be6be3a26e8dd9f49bd7fd3b955c8ba9069622a08d90856a3f2f4",
+      "bytes": 823,
+      "git_blob": "f9da4556bfd28738f4307b45da7f45368c23393e"
+    },
+    {
+      "path": "edition20/evidence/physics.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/physics.log",
+      "sha256": "a87116b462e4328ad8c255666158d7859e3ad76ac57350cc0fe6a5d52a5e4c09",
+      "bytes": 36294,
+      "git_blob": "a9beb194a98c7ea987458d5211b79a5142044a5b"
+    },
+    {
+      "path": "edition20/evidence/price.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/price.log",
+      "sha256": "441b46a1be9c2c629280c399eeb84ee5512b73725356b6c54f0ffe26591b96c8",
+      "bytes": 848,
+      "git_blob": "712e37e1a87ef71223b180474ec79e7c0d90e3c7"
+    },
+    {
+      "path": "edition20/evidence/price_lean.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/price_lean.log",
+      "sha256": "b41a6ed0cc36ba712670026d03ca6c67c0216766323875cbaa4fa0271772f61a",
+      "bytes": 438,
+      "git_blob": "15143e41e350b2839e30d6be4c9c33a82336187e"
+    },
+    {
+      "path": "edition20/evidence/purchases.csv",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/purchases.csv",
+      "sha256": "d54217d175e1119a00f8c26c7519225535f9c15e8de87620f4b44b89c1c0e485",
+      "bytes": 12522,
+      "git_blob": "495596eaec318e4c1ccb98873a6f93e97ce273a3"
+    },
+    {
+      "path": "edition20/evidence/regenerated.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/regenerated.log",
+      "sha256": "30692720b6ba243450b03ae57b7dee5c250fe300930a02269626afb2ede00bff",
+      "bytes": 2967,
+      "git_blob": "782a9336582f16e492e37c80cbf6024985f57509"
+    },
+    {
+      "path": "edition20/evidence/second.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/second.log",
+      "sha256": "2490396d6d7e58db9e03076c9202d9db09f8ad1775e57253b1cf69a67e4da828",
+      "bytes": 1066,
+      "git_blob": "91e810aa0609d5f38aa88f0d02ba6a9155aeaacd"
+    },
+    {
+      "path": "edition20/evidence/separating_sets.csv",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/separating_sets.csv",
+      "sha256": "7732ae1f7be3a4a57240d9e3cb2a1605265748de88040433b53cf4b8c06e2d77",
+      "bytes": 9132,
+      "git_blob": "0a4254a480a8c99beb692d6454013009464b9003"
+    },
+    {
+      "path": "edition20/evidence/square.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/square.log",
+      "sha256": "79c319961f6ad18105a0fc1e4fa9cdc481172206ffaf7f4023c62dc618d6c340",
+      "bytes": 4058,
+      "git_blob": "19a3a025a7fc6c9ce419ee0f5896300fcdc8188d"
+    },
+    {
+      "path": "edition20/evidence/stability.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/stability.log",
+      "sha256": "ad731b3d96780d9be34608fcfd6b19f1e82dbe3fd365c99c5e9264bb907a220e",
+      "bytes": 187,
+      "git_blob": "43d8254d282535c097dcfe3e3fe8c76588eb69da"
+    },
+    {
+      "path": "edition20/evidence/structural.log",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/evidence/structural.log",
+      "sha256": "3798261eadb1f50c282791395d0544748a9d9cf2b1944c81ff03c3c1b8f2497e",
+      "bytes": 6079,
+      "git_blob": "f0a98c61681bc2f3773386f14ffab5e59b82891a"
+    },
+    {
+      "path": "edition20/lab/NIGHTFALL_3adic_Lab.html",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/lab/NIGHTFALL_3adic_Lab.html",
+      "sha256": "7a50c6931bd6cc520678b28ffde69f1b4805eb845d751d3867fb07ee086fe32d",
+      "bytes": 28430,
+      "git_blob": "ee12a5b6dbb251f3ae4ce3fd0bf1db814e1f2572"
+    },
+    {
+      "path": "edition20/lab/NIGHTFALL_Nine_Sites.html",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/lab/NIGHTFALL_Nine_Sites.html",
+      "sha256": "91846dea97ef7b1304af2b490e8d56f0d7040fcfc23bebf4f0d9227875736557",
+      "bytes": 28253,
+      "git_blob": "1d279675b5172217b392380a7594ed7fcf6eec04"
+    },
+    {
+      "path": "edition20/lab/NIGHTFALL_Observation_Lab_20.html",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/lab/NIGHTFALL_Observation_Lab_20.html",
+      "sha256": "f0224261fe501b983c81351724091bf6db8eedc2d9c52f4ece7b4ab41fcc0340",
+      "bytes": 171510,
+      "git_blob": "3590ebc9b67415c0003c3c2c7f355b0563a9e038"
+    },
+    {
+      "path": "edition20/lab/experiment.tpl",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/lab/experiment.tpl",
+      "sha256": "82b3750468d64e583c50a678008e3d10fdd1ddfaa3c181cc793189c407e0125b",
+      "bytes": 12954,
+      "git_blob": "4125cf6aa4cd3a7714dfa3b4fd3c93b310a35ea5"
+    },
+    {
+      "path": "edition20/paper/Main.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/Main.tex",
+      "sha256": "a8d62edfaad82cdfbcdac0714f166023fa257b858b2415dbd332a4d0ed8f9445",
+      "bytes": 2351,
+      "git_blob": "ec92d570350b25025e6de9957ff6d7815e60e36d"
+    },
+    {
+      "path": "edition20/paper/art.py",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/art.py",
+      "sha256": "6ce4c908a0796d4f7a40f4df58cdf2e2178a5f85a1a67446db0b858cc2d3ac80",
+      "bytes": 3021,
+      "git_blob": "f5615bc27e306c6f8e6651128cad5b950b36010a"
+    },
+    {
+      "path": "edition20/paper/design.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/design.tex",
+      "sha256": "f0977bf76adcda2e99c1eb0281df3ec3c47f5fa4e607831990a39bd0e5accf63",
+      "bytes": 2933,
+      "git_blob": "9781c05c5fc872045e9770de1486274f2282980d"
+    },
+    {
+      "path": "edition20/paper/fonts/dm-mono/OFL.txt",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/fonts/dm-mono/OFL.txt",
+      "sha256": "2bada5ea45c3c63b7f1ea1f88ce9672c9e4f0c42b2c3b7378949084fe55a3066",
+      "bytes": 4484,
+      "git_blob": "01450afc0769581ef9548569b1214d88ee28cd1a"
+    },
+    {
+      "path": "edition20/paper/fonts/dm-sans/OFL.txt",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/fonts/dm-sans/OFL.txt",
+      "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1",
+      "bytes": 4482,
+      "git_blob": "4430b85ac62998e2edb914360f9ebdfe43f4deaa"
+    },
+    {
+      "path": "edition20/paper/fonts/lora/OFL.txt",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/fonts/lora/OFL.txt",
+      "sha256": "1d9a970809ac804b582a6ce7f0ebc4e7fefcbfd7ff6299cad35ee656a21be716",
+      "bytes": 4423,
+      "git_blob": "d0ce7fe062e60eaa92c4af3ee1bebe81c5141b4e"
+    },
+    {
+      "path": "edition20/paper/page02.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page02.tex",
+      "sha256": "9487d5c18d2043fe36f30571198745093c4d7a900cc564ebc0afe4d6c6ac6f0a",
+      "bytes": 2422,
+      "git_blob": "8da0bfd50c1ddcc02c49c68d506f3ede76fd87e7"
+    },
+    {
+      "path": "edition20/paper/page03.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page03.tex",
+      "sha256": "f6cb42451861d7f5542c844f8e0c6ad3d16b879f5b70aa038982ca20484a4eab",
+      "bytes": 2037,
+      "git_blob": "5c8af3c173a522428ea431d1d0535de2fb7dd8cb"
+    },
+    {
+      "path": "edition20/paper/page04.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page04.tex",
+      "sha256": "4e00e01ffc49accb5379743e4698cf860b766faace151d28a6fa0aa437de65bb",
+      "bytes": 2431,
+      "git_blob": "312296387ded25974d7782c75aafd6b9f6a6616b"
+    },
+    {
+      "path": "edition20/paper/page05.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page05.tex",
+      "sha256": "2f3d4ea569124fa7f3ebd2bf310b2a85aad25e87857f8090526d8f7582a89dab",
+      "bytes": 2182,
+      "git_blob": "090d17bfef4ae8cb7e92bec0ea1325f3bda39fae"
+    },
+    {
+      "path": "edition20/paper/page06.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page06.tex",
+      "sha256": "5289282c8c178e37ad6bb18803c8870b9d79e0f87bcf57ea582c7d3c587cfba4",
+      "bytes": 2063,
+      "git_blob": "1573030e47814f55f6a2bfea25ee82a46ea49d6f"
+    },
+    {
+      "path": "edition20/paper/page07.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page07.tex",
+      "sha256": "c188de81422e8baac683276c0fc2b0b8a0d7f2778172b3cf0aee4306db5351a6",
+      "bytes": 2127,
+      "git_blob": "9f611c71aee3e468a271eae2b0f8af91c7f14115"
+    },
+    {
+      "path": "edition20/paper/page08.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page08.tex",
+      "sha256": "b300c9634dba296c56b0974142123ea6885ee96333f47db01566ef077b8db28e",
+      "bytes": 2401,
+      "git_blob": "99ab8c82983df98998deb6f9e135b1069c5b6656"
+    },
+    {
+      "path": "edition20/paper/page09.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page09.tex",
+      "sha256": "b9237db2487469c6463033a2e87c9f17bd75eb3e893ba5841fcc8a7e7abfaace",
+      "bytes": 2198,
+      "git_blob": "1eadd3f39a094ecb407e963b70c54771615ee78c"
+    },
+    {
+      "path": "edition20/paper/page10.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page10.tex",
+      "sha256": "b4a6c8dcb28ab0f69af2d5371e19a2fb1e3144fcd6e9c8c9f8f3122c3a070d41",
+      "bytes": 2410,
+      "git_blob": "5d31f2bfae28abb568e851b353e2e0e458cca3e1"
+    },
+    {
+      "path": "edition20/paper/page11.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page11.tex",
+      "sha256": "82a51d85a7c6d2077ff5c4e2a1769325a03ded951bfd554daa969128086d1c84",
+      "bytes": 2196,
+      "git_blob": "5e38c7968dee8368dc51568f1a76853adbcb4d52"
+    },
+    {
+      "path": "edition20/paper/page12.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page12.tex",
+      "sha256": "ec13ad911e42d41b318ac67f252dacc96edf2737d6cbd27ac583dc685c73e40b",
+      "bytes": 1864,
+      "git_blob": "3dce4eaf0358ecc715f5dd7f73581bbf0d0c2eb0"
+    },
+    {
+      "path": "edition20/paper/page13.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page13.tex",
+      "sha256": "29ef73e9c578900e122534ced15ea59a5aa6bec9604566bbc8bdedb2f225d2ae",
+      "bytes": 2051,
+      "git_blob": "e54e9b8494e44b103423562bef845587cad0866c"
+    },
+    {
+      "path": "edition20/paper/page14.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page14.tex",
+      "sha256": "d1d8e2201405f3966fc802d123621144a93e1f058c359dfb9585bffe41592b2d",
+      "bytes": 2106,
+      "git_blob": "d7c3e84550a2454ed6ecb146979f42271d6662cc"
+    },
+    {
+      "path": "edition20/paper/page15.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page15.tex",
+      "sha256": "a45e2c4e539fd49212eefacb7a0b86a5cccdb8c5d763209239ebd30b3f1c5605",
+      "bytes": 2184,
+      "git_blob": "e4b1ae416bb0f843554aa8bd1b75f9e0c449875d"
+    },
+    {
+      "path": "edition20/paper/page16.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page16.tex",
+      "sha256": "d8db9e2a268af4b87388b6f8ff18269a2930ae278c496f047acb7be376816d83",
+      "bytes": 5169,
+      "git_blob": "e0347a32835fb3b51e57db9a5de380dcfc5926f1"
+    },
+    {
+      "path": "edition20/paper/page17.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page17.tex",
+      "sha256": "2f59d73a706605f66d742d1362a3deb1dd044bab5b8f7a1fecf01c07cf205159",
+      "bytes": 2366,
+      "git_blob": "ece363b5542b129cf981d3cdd1108f8fb5a2636c"
+    },
+    {
+      "path": "edition20/paper/page18.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page18.tex",
+      "sha256": "8d057e11ca2b905081ae81f004be0e8814b8347e2bb7a8db250360991fd9de3c",
+      "bytes": 2574,
+      "git_blob": "607013652a6194bff56381264f2da4a4a6b8381b"
+    },
+    {
+      "path": "edition20/paper/page19.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page19.tex",
+      "sha256": "83de039be538cdc4fada23981c5960d58153e5d59db158d110c60e200c6e2599",
+      "bytes": 2582,
+      "git_blob": "0acdbed92ccc036d8117705c5f850f1b7e3ccd7b"
+    },
+    {
+      "path": "edition20/paper/page20.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page20.tex",
+      "sha256": "de635eb2daae51836693cbe91b11b6bb0808404206176b2786335f905a9a9372",
+      "bytes": 2750,
+      "git_blob": "d1546d5fe7ab4c0ffb9dccc826713b3c4cd8c453"
+    },
+    {
+      "path": "edition20/paper/page21.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page21.tex",
+      "sha256": "2656aa6a795eb1306af4ef01262fc4af9f6c1b3077010cdfc58e5ffbeffe8860",
+      "bytes": 2480,
+      "git_blob": "5aa981248c44dfdceca1c3177b89e006b9d2b9f4"
+    },
+    {
+      "path": "edition20/paper/page22.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page22.tex",
+      "sha256": "430752562b45927bb9b82697673dea5b62ec149c0c1b319ae018274170fd8dc4",
+      "bytes": 2271,
+      "git_blob": "e0427358652df945d20387405887c9f9f2439bec"
+    },
+    {
+      "path": "edition20/paper/page23.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page23.tex",
+      "sha256": "6e6fedf3453315979b259e7b3795002a5548c76d5bafa48f31a64baae1a8a79a",
+      "bytes": 2010,
+      "git_blob": "a06b8c9b7ca45a5d975edbd24d724aef64174615"
+    },
+    {
+      "path": "edition20/paper/page24.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page24.tex",
+      "sha256": "5c3b1e80c33d386c75f555e02a34770e6f07731f397de8866fc086c103f68bd1",
+      "bytes": 2130,
+      "git_blob": "c627bb789efcaa8495c2f91890b2597211fb97af"
+    },
+    {
+      "path": "edition20/paper/page25.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page25.tex",
+      "sha256": "15dddb4f9fcc0e232e4a86a7bdf78280b79a974bb550c21bf7a23d7be3a9fa6e",
+      "bytes": 2289,
+      "git_blob": "69124fae4796b6fc18c3fa26ff091be61163f708"
+    },
+    {
+      "path": "edition20/paper/page26.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page26.tex",
+      "sha256": "e01ef2ab155740805f9f2db945a6e0ccdaa4374f682754d71c5ceb764fb47a90",
+      "bytes": 2574,
+      "git_blob": "d93b9e027a0ad5f09a7064a0b39577b778542b27"
+    },
+    {
+      "path": "edition20/paper/page27.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page27.tex",
+      "sha256": "7b2908fedbe13421883e520593dec23d44078e7e83c65e64a230aac9717c6fd2",
+      "bytes": 2340,
+      "git_blob": "e19c77bfbddf5b6ea35f83704a769c90be78096d"
+    },
+    {
+      "path": "edition20/paper/page28.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page28.tex",
+      "sha256": "8ea9e4cf6d6d8a5bdbf5fed4309fbde8a6aa7c4088609ed3bc884c66bb7fcc38",
+      "bytes": 2274,
+      "git_blob": "09588086f55e383b0de93660395e55cb3c2f1339"
+    },
+    {
+      "path": "edition20/paper/page29.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page29.tex",
+      "sha256": "2dfbca15809fb77497d05cf5ac61082bda1236216161d47a1aa468b16b08ac99",
+      "bytes": 2301,
+      "git_blob": "e1add1532ec389f03bc7b3556659f2856f805fc6"
+    },
+    {
+      "path": "edition20/paper/page30.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page30.tex",
+      "sha256": "bcc44a46392a2702502c6a6fb233ceef6d97c9a906eae30cfdab749a426b0035",
+      "bytes": 2155,
+      "git_blob": "c631d4e813828b04cc88e4658caada44fc029b21"
+    },
+    {
+      "path": "edition20/paper/page31.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page31.tex",
+      "sha256": "315a509b9cc28e2843ff5bb97b35627f2813b08a2465cc56ca6e194259ab4997",
+      "bytes": 2061,
+      "git_blob": "c406396b969462fa6f308471be33e53ed902f1f9"
+    },
+    {
+      "path": "edition20/paper/page32.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page32.tex",
+      "sha256": "2019f70e97f77eb08fe9ba836e213947906be51ff792636d1f1a3bff86748fa6",
+      "bytes": 1965,
+      "git_blob": "1e951be352e40206f0226f3cbe7b21305427c435"
+    },
+    {
+      "path": "edition20/paper/page33.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page33.tex",
+      "sha256": "93ad9688a984cf8cca392786832ecd266f58b881acfc678c226801c35ea4a9c8",
+      "bytes": 2250,
+      "git_blob": "e14e843fa27e696dea2ff3f2a2888521512c0c9e"
+    },
+    {
+      "path": "edition20/paper/page34.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page34.tex",
+      "sha256": "457f82d78836843e87e301305b9d77d44e93d01e8b9208e62cb90750bf855061",
+      "bytes": 2024,
+      "git_blob": "d643453e3d7d80cf7f3e3385808bd7b093df21b5"
+    },
+    {
+      "path": "edition20/paper/page35.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page35.tex",
+      "sha256": "5ea042b08808dc9a231ecfe7a84599f958bcaac54045ee7fdb5e2d670baf1966",
+      "bytes": 2224,
+      "git_blob": "f09a9b708675aec454a0bdfa25d477adbc9327b2"
+    },
+    {
+      "path": "edition20/paper/page36.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page36.tex",
+      "sha256": "f40dcb90497da2dc38b8c2e520eb69a7e78929516653414854ba8b7d0c7940d6",
+      "bytes": 2268,
+      "git_blob": "1f4c12f436056cd122a344a6a7ea633b00b8738d"
+    },
+    {
+      "path": "edition20/paper/page37.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page37.tex",
+      "sha256": "b8195a02c391e223baf3ec3cf865d06d82c3ea2e6ad10f3e8572805856a07503",
+      "bytes": 2361,
+      "git_blob": "bcdc2f6ed6776b311c3ae2e1a5054019d0105074"
+    },
+    {
+      "path": "edition20/paper/page38.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page38.tex",
+      "sha256": "3e4e5f1f139057eb45b34a4768e4ef176c26b7df3a73c659d2143a069b1c4348",
+      "bytes": 2859,
+      "git_blob": "0ea5b46521fd792466c306831ba46f64f19a65cf"
+    },
+    {
+      "path": "edition20/paper/page39.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page39.tex",
+      "sha256": "8aac523587b041e253334ff07ee01dc282ca8b19196ce237a091901a9eb96bd6",
+      "bytes": 2435,
+      "git_blob": "8e2099c3ee49a788f0a1f6d2ecebc7de6236a98d"
+    },
+    {
+      "path": "edition20/paper/page40.tex",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/paper/page40.tex",
+      "sha256": "cad86105bdd9160e30612f1678f1fa690a65cb7260f1518847e46b68e18f11e9",
+      "bytes": 2094,
+      "git_blob": "f0d5696a52c590de37fabade9186abbc1a2f732a"
+    },
+    {
+      "path": "edition20/ORIGINAL_PACKAGE_SHA256SUMS",
+      "archive": "NIGHTFALL_Research_Package_20.zip",
+      "member": "NIGHTFALL_20/SHA256SUMS",
+      "sha256": "9ba527eefdcb47913af7cd0d222e98863be9ca2e680cf590c448a80aef82d4e8",
+      "bytes": 9518,
+      "git_blob": "0d3175134f32df7b86ea1a2cc9e204b64c4ad1aa"
+    },
+    {
+      "path": "future-observation-original/README.md",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/README.md",
+      "sha256": "444951ff91878d5130efd00bd0e230d3ab76f4a0ddefcad41e5d3092d16bc231",
+      "bytes": 4638,
+      "git_blob": "0f7e02bf179fa8e64acb740fbd591b8b24d6196f"
+    },
+    {
+      "path": "future-observation-original/ORIGINAL_PACKAGE_SHA256SUMS",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/SHA256SUMS",
+      "sha256": "2d95a4804ebfb461ebf11f60ad612499f89131495a47360d0d93f80bc5271ab1",
+      "bytes": 2860,
+      "git_blob": "c0a523a353012226e743286f929688984c6e15bd"
+    },
+    {
+      "path": "future-observation-original/basis_pairs.py",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/basis_pairs.py",
+      "sha256": "7df036f900a3e7d13f5f96e2add09509c4d09aafd9c88823fa6921c59ed6e94d",
+      "bytes": 1992,
+      "git_blob": "be98a749955eeab5402264288a39540a6045e1bf"
+    },
+    {
+      "path": "future-observation-original/cert.json",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/cert.json",
+      "sha256": "20b166decf1099c79398b399e31f2d234e8ff2e3e4be0c40308cafdcdad30b5c",
+      "bytes": 30298,
+      "git_blob": "a12d8ac1af7cf5c2458ab2dbdb2606276b5c5b1a"
+    },
+    {
+      "path": "future-observation-original/covers.py",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/covers.py",
+      "sha256": "6de7c9d7ffeb46aaef7d773dbd391a3b6d1b4a094425d20b02fbed2f085f136f",
+      "bytes": 4376,
+      "git_blob": "75fed9873190f37eed7077ad0234ab7992c25577"
+    },
+    {
+      "path": "future-observation-original/crosscheck.py",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/crosscheck.py",
+      "sha256": "3e54437eb37aa18926ed74fe1168e5354993167b276b4177e425931610c6cce6",
+      "bytes": 3010,
+      "git_blob": "4d4648d6b8b0999680babda5d88b35dad325351b"
+    },
+    {
+      "path": "future-observation-original/evidence/c.log",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/evidence/c.log",
+      "sha256": "c811af24c30e959a49db8534ae8a66372dfe842e78a8e5a3175a522846b668af",
+      "bytes": 717,
+      "git_blob": "764b7e8223d0563b23a236338dd6bd24a65207a6"
+    },
+    {
+      "path": "future-observation-original/evidence/m.log",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/evidence/m.log",
+      "sha256": "939772ee55a2f3ea720325a53bcc5163d94d92d27d86a4fc44a643a8dd17ab4b",
+      "bytes": 235,
+      "git_blob": "607b6a640fb86abf5ffd4779e0b56d3d6e414b96"
+    },
+    {
+      "path": "future-observation-original/evidence/neg.log",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/evidence/neg.log",
+      "sha256": "534c0ea7ef30fe3152e185a0c69b038cc364e82cd27ad3a862bbadd9507eae7d",
+      "bytes": 130,
+      "git_blob": "d48bc2f8fcee6c34fd228c3dba2d6d3e0aea854b"
+    },
+    {
+      "path": "future-observation-original/evidence/pairs.log",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/evidence/pairs.log",
+      "sha256": "43bd308b4d32a6f3c9784e03632a91164cb597e0aeb5ec230e83f69b90281004",
+      "bytes": 79,
+      "git_blob": "b670df1c9b3fb41d4eb5c11c24d8714f11735926"
+    },
+    {
+      "path": "future-observation-original/evidence/v.log",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/evidence/v.log",
+      "sha256": "98142747c53fc5935bc2c8669d6a9002925c0836d40c18bd1706b19b2dedd947",
+      "bytes": 700,
+      "git_blob": "a2b2099ca4bcf3331c6d8a561ce633a42c289cbc"
+    },
+    {
+      "path": "future-observation-original/evidence/x.log",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/evidence/x.log",
+      "sha256": "e74fa04fec346b14e240056a05b4174485b7187d6ad59ffbca8d4d8bf859f276",
+      "bytes": 355,
+      "git_blob": "ab4a2c543297a7d5996bf52c1e849a3f028d2baf"
+    },
+    {
+      "path": "future-observation-original/generate.py",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/generate.py",
+      "sha256": "f1dc5b855d60df955ff8bb2cca00e1cf64ee8cdb4c872d969b54cdc196f9a00d",
+      "bytes": 3877,
+      "git_blob": "196349f9f314f4f83eb4bca730a26d808126f270"
+    },
+    {
+      "path": "future-observation-original/inputs.sha256",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/inputs.sha256",
+      "sha256": "0d95c6de3976b9143a9941d70dcf1284b9859acbf52e40ea6f4c972daf3be321",
+      "bytes": 509,
+      "git_blob": "4d17ccbf5abe3d7f3663f6e89f1a930c0bb5c23d"
+    },
+    {
+      "path": "future-observation-original/messages.py",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/messages.py",
+      "sha256": "a88feee3cfdb69266fd213c6a9d94f21c89531e2220bcdc2bbf69091821a59a0",
+      "bytes": 3186,
+      "git_blob": "c6e48fd9c5707b560c823c92810a65a1555ae3ea"
+    },
+    {
+      "path": "future-observation-original/negative.py",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/negative.py",
+      "sha256": "3aa6a5c63568408b1e8128bec5d0cf152e1f137f6ce1649f99f00025183c35cd",
+      "bytes": 1014,
+      "git_blob": "39faddab102aae8d756c8219f358dae0accf1eef"
+    },
+    {
+      "path": "future-observation-original/paper/Bridge.tex",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/paper/Bridge.tex",
+      "sha256": "16a6c69a7142ec8b89f0a205d44fbb5af6e4d37a4d4a99b332febe5bbe449474",
+      "bytes": 3959,
+      "git_blob": "b6f9e608278f715454baf0ad2c8077d078808303"
+    },
+    {
+      "path": "future-observation-original/paper/classification.tex",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/paper/classification.tex",
+      "sha256": "2de810c1c265b74d444332c403d15863f06815113f50f7a3a3afaf63ac3b0be7",
+      "bytes": 2475,
+      "git_blob": "2a9fcb65652ef319494530b294795e5b1851264a"
+    },
+    {
+      "path": "future-observation-original/paper/costs.tex",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/paper/costs.tex",
+      "sha256": "283167bcf3ba6c0c1328a1567f9c31a2c2e1da1fbd8d5dd707fdd2cedba87705",
+      "bytes": 2593,
+      "git_blob": "93ac24d531f823de1afe4ac199343cc7a238a0d6"
+    },
+    {
+      "path": "future-observation-original/paper/design.tex",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/paper/design.tex",
+      "sha256": "f0977bf76adcda2e99c1eb0281df3ec3c47f5fa4e607831990a39bd0e5accf63",
+      "bytes": 2933,
+      "git_blob": "9781c05c5fc872045e9770de1486274f2282980d"
+    },
+    {
+      "path": "future-observation-original/paper/failure.tex",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/paper/failure.tex",
+      "sha256": "56b5203b150bced6ad9365279580f921151e3f03f79b20d93c451134464c6f52",
+      "bytes": 2581,
+      "git_blob": "f92a4ffbffdfde15c1add7f98309919407aea233"
+    },
+    {
+      "path": "future-observation-original/paper/limits.tex",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/paper/limits.tex",
+      "sha256": "cc65c1fb2fa8ddcca92b3c610c8e044fb9bb29817715664af67f814a4c58eff9",
+      "bytes": 2574,
+      "git_blob": "b1582498264997e9481396541f714de53b0eb46a"
+    },
+    {
+      "path": "future-observation-original/paper/matrix.tex",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/paper/matrix.tex",
+      "sha256": "8fc1e42c3abe3b1236e45319c8042576206746800ceda9b1789a2ba32649b378",
+      "bytes": 2175,
+      "git_blob": "a70ec835c67c02de44ca5a055d6c6e2d6cf255cf"
+    },
+    {
+      "path": "future-observation-original/paper/messages.tex",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/paper/messages.tex",
+      "sha256": "8ede79c16090ea0e2da2fdb2204786404fbe33bc5caee522110fd66824b40c09",
+      "bytes": 2487,
+      "git_blob": "0393ffa8b9c54bd975e19f259af442afa648d415"
+    },
+    {
+      "path": "future-observation-original/paper/record.tex",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/paper/record.tex",
+      "sha256": "da0cffcda6c8de6c52ba2cec31fd7bdb2fb7e29fb575440b96a83862c5827f24",
+      "bytes": 2847,
+      "git_blob": "99001acd70ad6ca22237498599400f1dcdc99341"
+    },
+    {
+      "path": "future-observation-original/paper/robust.tex",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/paper/robust.tex",
+      "sha256": "cbad50609c5a99cf8a2b713c948297024b25eb8c1a427b304502ff54e917d86b",
+      "bytes": 2749,
+      "git_blob": "8860fe4ff87e5cf3e8d080c6999a8084ae4a931d"
+    },
+    {
+      "path": "future-observation-original/paper/sources.tex",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/paper/sources.tex",
+      "sha256": "8069d7ef0dfe46197cc94a65e532cc067ed0e52d707b52ac5c4143c503db7fe8",
+      "bytes": 3318,
+      "git_blob": "161125e133a621d039ba16c50907396c7b2c62ef"
+    },
+    {
+      "path": "future-observation-original/paper/square.tex",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/paper/square.tex",
+      "sha256": "26f664839b47241933c4c7f8c06ec05683af8e505b16ca6fd2e350d0b0091902",
+      "bytes": 2347,
+      "git_blob": "47c23d385b2e13420f2316a6fa6dffe5195eb355"
+    },
+    {
+      "path": "future-observation-original/paper/support.tex",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/paper/support.tex",
+      "sha256": "c6a67671ebd7d906e8248e225d56306bc0fda640974f333e2b2a59a67d7016a9",
+      "bytes": 2364,
+      "git_blob": "831532f7bd67d16a7eb16d895a61226f9b0e63d2"
+    },
+    {
+      "path": "future-observation-original/protocol.md",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/protocol.md",
+      "sha256": "9221c669f6d18b558e702313f3860da129c8ba56c5817538a52e713ffeaf696d",
+      "bytes": 2937,
+      "git_blob": "cab107b9dd38a81f0cde6b61c386ac9e04cc8b63"
+    },
+    {
+      "path": "future-observation-original/queries.tsv",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/queries.tsv",
+      "sha256": "5c57696f262b531b8e5af37ab8178cad758a4f1720edf1dcca289d23f039ae3b",
+      "bytes": 3420,
+      "git_blob": "617fc212c28b56cc4981b6d0f207a096a407e0bd"
+    },
+    {
+      "path": "future-observation-original/run.sh",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/run.sh",
+      "sha256": "d638cdc1b453b19e2f3ef32523c8dd104f718d27b981ed10d7f052ff1ceaa51c",
+      "bytes": 857,
+      "git_blob": "c509d1ecc2d87512db0db1bab5a9568e0b170784"
+    },
+    {
+      "path": "future-observation-original/tight.json",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/tight.json",
+      "sha256": "86496306760ed45a43062e4156ad4d44071e5b5642850d5c73d4d02b558c407a",
+      "bytes": 560,
+      "git_blob": "598399d68d0b9915e236320dfa5e988e9cfc59ae"
+    },
+    {
+      "path": "future-observation-original/verify.py",
+      "archive": "NIGHTFALL_Future_Observation_Audit.zip",
+      "member": "NIGHTFALL_Future_Observation_Audit/verify.py",
+      "sha256": "caa92c4c4c707a935b8f3a95741b7ed7593838a77a088c477eec00d2f7b141f7",
+      "bytes": 7419,
+      "git_blob": "50bca71bd64ed984d69f06cd3d4786a45625beb3"
+    },
+    {
+      "path": "edition21.1/README.md",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/README.md",
+      "sha256": "6701f50d028e49cb898421e0013b89ad8e04c8d57eea0499f8997b8b13d913a3",
+      "bytes": 6395,
+      "git_blob": "fc164c17f6e01c8a28a2bb2f8768edc3ff5f5e94"
+    },
+    {
+      "path": "edition21.1/build.log",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/build.log",
+      "sha256": "27fb455f460783c40c7fd0482383547272b3e1ac0622ade31cbe96f063731582",
+      "bytes": 236,
+      "git_blob": "f4ff8aa2ede7a0fe6f880e6b7e92956bd54d37b1"
+    },
+    {
+      "path": "edition21.1/build.py",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/build.py",
+      "sha256": "3fe9ba90da2f07fcea6bcf32f76ae6e86f8185fac8f9cc7a37e361929bf0b7fc",
+      "bytes": 69062,
+      "git_blob": "e7532db349126d0ff7a86429e09d4e42d7f456a6"
+    },
+    {
+      "path": "edition21.1/check_menu.py",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/check_menu.py",
+      "sha256": "7ab0cf0e9dc372d2d5aeaba760218bec33edd997d23c3ec952c49f34acc75390",
+      "bytes": 2105,
+      "git_blob": "cde1a8482eb54551c4d55320ea28efb539995e8d"
+    },
+    {
+      "path": "edition21.1/check_reader.log",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/check_reader.log",
+      "sha256": "579f1ecc4baf3be495e576587ae6be406da978815d19ff6521eb0ce9dcba8764",
+      "bytes": 1659,
+      "git_blob": "0d3e755171df3a240b3641835481aba69fa11f92"
+    },
+    {
+      "path": "edition21.1/check_reader.py",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/check_reader.py",
+      "sha256": "d9b5f842d1fcf6f0b6e2352570e2efafcd3e7a8e6c28942ff2469b0b025dfe67",
+      "bytes": 2342,
+      "git_blob": "206a35f517371c7b94afcf690a69852ca6d28085"
+    },
+    {
+      "path": "edition21.1/crosscheck.log",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/crosscheck.log",
+      "sha256": "b658348f782feeba5c692bbe3fcb946cc8f2036ca14275ce5533a530ea186327",
+      "bytes": 293,
+      "git_blob": "a9d02660ecc10e783a1b19286ab4d60e5f5f847a"
+    },
+    {
+      "path": "edition21.1/crosscheck.py",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/crosscheck.py",
+      "sha256": "ddf31ef56e20c28d3799dcfc8045083021cd5bd3a97fe8bd764bc0037ea97bae",
+      "bytes": 3887,
+      "git_blob": "87bb964087b197c8016e4fb29bd07829bbf8ca57"
+    },
+    {
+      "path": "edition21.1/fonts/DejaVu_LICENSE.txt",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/fonts/DejaVu_LICENSE.txt",
+      "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+      "bytes": 3859,
+      "git_blob": "b3d93a1235a82213fbc451853317c40e62ed9272"
+    },
+    {
+      "path": "edition21.1/fonts/dm-mono/OFL.txt",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/fonts/dm-mono/OFL.txt",
+      "sha256": "2bada5ea45c3c63b7f1ea1f88ce9672c9e4f0c42b2c3b7378949084fe55a3066",
+      "bytes": 4484,
+      "git_blob": "01450afc0769581ef9548569b1214d88ee28cd1a"
+    },
+    {
+      "path": "edition21.1/fonts/dm-sans/OFL.txt",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/fonts/dm-sans/OFL.txt",
+      "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1",
+      "bytes": 4482,
+      "git_blob": "4430b85ac62998e2edb914360f9ebdfe43f4deaa"
+    },
+    {
+      "path": "edition21.1/fonts/lora/OFL.txt",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/fonts/lora/OFL.txt",
+      "sha256": "1d9a970809ac804b582a6ce7f0ebc4e7fefcbfd7ff6299cad35ee656a21be716",
+      "bytes": 4423,
+      "git_blob": "d0ce7fe062e60eaa92c4af3ee1bebe81c5141b4e"
+    },
+    {
+      "path": "edition21.1/grid.log",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/grid.log",
+      "sha256": "1d1c564e0461035c027783aa5f74062cbb3e4a88ad6aedf39b1f17a3869c631b",
+      "bytes": 210,
+      "git_blob": "9df4e9f8a47c3567bbb15b5b67599a8ce35add6a"
+    },
+    {
+      "path": "edition21.1/grid.py",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/grid.py",
+      "sha256": "4b7ba224864ee4fdd3b122174512371242bb0b527d4f5a431be172f8a4c61e78",
+      "bytes": 2412,
+      "git_blob": "d54caf420065f2ae1c8d21fcb16070f540ca3aff"
+    },
+    {
+      "path": "edition21.1/menu.log",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/menu.log",
+      "sha256": "d2f578d69247baaa3e4cb7a27ca30480c369275e4d36e50613a798baa703601f",
+      "bytes": 227,
+      "git_blob": "b79a9330578c21d924291401f3329df7249252c3"
+    },
+    {
+      "path": "edition21.1/menu.py",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/menu.py",
+      "sha256": "602640cc012a73abf6118f62fe96446b17da0beaa122c97d73a7ee103f690550",
+      "bytes": 1712,
+      "git_blob": "0d408e732d5b00a5df52ba5b43dd2f5d97792c2d"
+    },
+    {
+      "path": "edition21.1/proofs.md",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/proofs.md",
+      "sha256": "4c3a6c6202450dbd7af159629a6c98627d0d99f16d5f8994dab1f334179afb60",
+      "bytes": 12891,
+      "git_blob": "8389434b7cc551c000fbfe722e93a3527e0dd44c"
+    },
+    {
+      "path": "edition21.1/provenance.json",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/provenance.json",
+      "sha256": "56a0a22985c650c409d0de5401210098c370ab26dbf3715b2ccaf596a543441e",
+      "bytes": 1436,
+      "git_blob": "4b72518df4046559b82ff5619e31b06e40773170"
+    },
+    {
+      "path": "edition21.1/register.json",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/register.json",
+      "sha256": "20beb58fd8aa90b1a6c47044f9e4bdcdfe03bd9cb70678aefeb6ff7f5e0700e2",
+      "bytes": 7483,
+      "git_blob": "5699a3e9fe73bb2f23a8022ba6166491583a1b2c"
+    },
+    {
+      "path": "edition21.1/requirements.txt",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/requirements.txt",
+      "sha256": "90f2e80e9631a76fe6763c7d4586862b98301d083eeb24140f905cb73540d536",
+      "bytes": 66,
+      "git_blob": "3e13beea6e75c952e88504235eec8e91275cbb73"
+    },
+    {
+      "path": "edition21.1/review.md",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/review.md",
+      "sha256": "1993114486a0f5e4d0c7140d058a839dd0f1d18a300ddb8f10d19eda655ad367",
+      "bytes": 5984,
+      "git_blob": "968a4a66e270c12c019124f3e9b9eebc16a721a6"
+    },
+    {
+      "path": "edition21.1/tables/original_65.json",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/tables/original_65.json",
+      "sha256": "0fe6513781043de4db442e55b6314a995b9246393c37906162c70fc104ed87ae",
+      "bytes": 5272,
+      "git_blob": "458d323afbe8fc9a3b66e1b4d825f4f63ed01720"
+    },
+    {
+      "path": "edition21.1/tables/paired_prices.csv",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/tables/paired_prices.csv",
+      "sha256": "d93900f76998dd9c1259f4c96d2725ee1f83c9d656bd36077acbb759aec3997e",
+      "bytes": 12046,
+      "git_blob": "778637994810a025c01c31b0b6d4fb0d2e19d4ba"
+    },
+    {
+      "path": "edition21.1/tables/peaks.csv",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/tables/peaks.csv",
+      "sha256": "e5dd816e1790180ae5ac902e00dec0286bd85a7d41226115abba4c541de212cd",
+      "bytes": 785,
+      "git_blob": "def7bb5b65fa618c459c4bd699e2bdab61e148f6"
+    },
+    {
+      "path": "edition21.1/tables/register.csv",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/tables/register.csv",
+      "sha256": "b2ee00141c23366bd4879b9c3200313bfe6a9d3db1ec8fd2118d40737cd92a4e",
+      "bytes": 6037,
+      "git_blob": "d0e4c21e470b2f641213138a8e182a7349c6da03"
+    },
+    {
+      "path": "edition21.1/tables/tiers.csv",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/tables/tiers.csv",
+      "sha256": "4cbde6182f5bde2ef69b59bd93cf719da77fbb9333724ed8a22bf24add7e61a5",
+      "bytes": 4664,
+      "git_blob": "b64e8d668f9ebd9c03809d5e7d4120c19b1b5dd5"
+    },
+    {
+      "path": "edition21.1/tables/witness_65.json",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/tables/witness_65.json",
+      "sha256": "8bba018c011847d6e76a1b15b8709829a55e6813043dd275a01ee8af9cedb4e2",
+      "bytes": 17487,
+      "git_blob": "528f8dd1332e70a57aefd59c28ef2ee5a9031e44"
+    },
+    {
+      "path": "edition21.1/test_transition.log",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/test_transition.log",
+      "sha256": "9fc8c5987fe988fcc2e24fbe5930dde43281658e374ced6d36126643de7669fa",
+      "bytes": 307,
+      "git_blob": "f2ba8f6d79fb97e1b95d791c27c08f793c57e396"
+    },
+    {
+      "path": "edition21.1/test_transition.py",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/test_transition.py",
+      "sha256": "844110af6aad4c5b2106aecfd5f67fb878af33a2e390926378bcbd15ee4650a1",
+      "bytes": 4023,
+      "git_blob": "528dd57ca2fa723804b8d21f6065b133db5f44d4"
+    },
+    {
+      "path": "edition21.1/threshold.md",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/threshold.md",
+      "sha256": "449f28af2a7631958a81fd20b221c7c3acf2fe937735addd277abb7303e49d01",
+      "bytes": 12833,
+      "git_blob": "dff87375b57629e20fa90963090709675a0bb566"
+    },
+    {
+      "path": "edition21.1/transition.log",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/transition.log",
+      "sha256": "c1b04127c91b3fc5129d780e54ed4ede3471e22370c270c72e8e8a307aae9bbe",
+      "bytes": 658,
+      "git_blob": "12b08ae748b279c5bbdbb474f0955d11a8f36e26"
+    },
+    {
+      "path": "edition21.1/transition.py",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/transition.py",
+      "sha256": "c05c9dbb7def6f886bc6b7f805ddffe4819978fa86daf9ac840d67f7cdba852c",
+      "bytes": 6377,
+      "git_blob": "dbb5ce68c2accba634ae0f725d5add662d89ab43"
+    },
+    {
+      "path": "edition21.1/verify.log",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/verify.log",
+      "sha256": "f41eb55d79f02fc3ea35f2668599898cb156d7340381bf8520f1ab74143f0850",
+      "bytes": 640,
+      "git_blob": "08c2ad276a84471f0f37557d3a1e49d63713e8c0"
+    },
+    {
+      "path": "edition21.1/verify.py",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/verify.py",
+      "sha256": "e9eefa847a61836d2c55f305e8b719df3fb7b3d911a9a0504f9a9782c7180b17",
+      "bytes": 6022,
+      "git_blob": "c84a57be9246bf23ba4687a827cb78435180b73d"
+    },
+    {
+      "path": "edition21.1/output-hashes.txt",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/output-hashes.txt",
+      "sha256": "40f17df8c9caae343a15871ac0c0467632a934c898f755ccc42aa3c02bef81be",
+      "bytes": 208,
+      "git_blob": "034fa9446b8d69913ed325838b291e357b6bbe0c"
+    },
+    {
+      "path": "edition21.1/ORIGINAL_PACKAGE_SHA256SUMS",
+      "archive": "NIGHTFALL_Synthesis_21_Source.zip",
+      "member": "NIGHTFALL_21/SHA256SUMS",
+      "sha256": "e261e8d229eb197f82ec64bbfa7dcedeb536b43525787c7bd4e83c1e28d149a9",
+      "bytes": 5340,
+      "git_blob": "6fc18bf3cc082eb41220a53c98f7a0a9f7d36502"
+    },
+    {
+      "path": "future-observation-priority/README.md",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/README.md",
+      "sha256": "81233d4a4f3989516ca20dd90b343fc0aea8db4d11e902bf1f467de6f3115db5",
+      "bytes": 3764,
+      "git_blob": "1b52991e288b4d5d3dcaf962f6288024a4ed7bb5"
+    },
+    {
+      "path": "future-observation-priority/ORIGINAL_PACKAGE_SHA256SUMS",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/SHA256SUMS",
+      "sha256": "97b339e0955556044537b9e25612e8c304e7b2a042757d1149231d1b2cf6b760",
+      "bytes": 2976,
+      "git_blob": "952be39dcbdb4faf4f991863b9d6eb4c66234b43"
+    },
+    {
+      "path": "future-observation-priority/curves.csv",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/curves.csv",
+      "sha256": "5fdcbe54747d66501e5874d469288166258c1df8e88f27e48103682c8925afe3",
+      "bytes": 603,
+      "git_blob": "df5283b830ee8a712ce034ffb1fe6f79e15afcda"
+    },
+    {
+      "path": "future-observation-priority/evidence/controls.log",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/evidence/controls.log",
+      "sha256": "0c80f5db10720989dfe95460fa04b42d034309676e9136e2d5819df20087551e",
+      "bytes": 292,
+      "git_blob": "644929c1562e186f2ef9cf44f5e9952dab03f56a"
+    },
+    {
+      "path": "future-observation-priority/evidence/controls.py",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/evidence/controls.py",
+      "sha256": "635f532bd0a04c397ce52175bc6bcde65b1b50869740f569ca8e9fed0c9cfcb9",
+      "bytes": 2863,
+      "git_blob": "36efacdd603fa6dfb5c741e4f8783ea008aa29d7"
+    },
+    {
+      "path": "future-observation-priority/evidence/counts.log",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/evidence/counts.log",
+      "sha256": "70d336be72e25d2485d6f29e7bc8877d2b0300ca8e6402e918c964156aedc374",
+      "bytes": 211,
+      "git_blob": "12301a94f93f51f33ef9dbb38365f5f7c622d189"
+    },
+    {
+      "path": "future-observation-priority/evidence/counts_independent.py",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/evidence/counts_independent.py",
+      "sha256": "0ac99485ae73149f4be460cc8786c8e3610ef3c64d0eb1c79376057667798429",
+      "bytes": 3156,
+      "git_blob": "929574cf86f66dac93879a3fa5b7d2defd935847"
+    },
+    {
+      "path": "future-observation-priority/evidence/cover.log",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/evidence/cover.log",
+      "sha256": "4a5b982c51034aa546c82349922700f33e7901bff23249a6d8f70b4d0d143033",
+      "bytes": 591,
+      "git_blob": "dad5769eda20ed7ca5626f59dd12685a6e533c23"
+    },
+    {
+      "path": "future-observation-priority/evidence/cover.py",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/evidence/cover.py",
+      "sha256": "ef01453d791f7a374c937a3af27d4b41ad93a23f7e65a777a5dac0a9a6f9ee44",
+      "bytes": 5902,
+      "git_blob": "b6d5a56f80064a6beff613fb0c791f576f6c0ccd"
+    },
+    {
+      "path": "future-observation-priority/evidence/ed20_independent_full.py",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/evidence/ed20_independent_full.py",
+      "sha256": "150002c28ba44fcb5a799cb207c1f226a3c439bf9152bbac67b405c9d7c15f1c",
+      "bytes": 7266,
+      "git_blob": "c414e046726d485579395f512a93ec486d4edb68"
+    },
+    {
+      "path": "future-observation-priority/evidence/full.log",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/evidence/full.log",
+      "sha256": "1ff4c8f7ef3e6e58050ef4a74725a064a65302cc06c1a618f86693fca66aebea",
+      "bytes": 2111,
+      "git_blob": "1e6025c5c42090d169ff1135a820e5c0fb399702"
+    },
+    {
+      "path": "future-observation-priority/evidence/purchases.csv",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/evidence/purchases.csv",
+      "sha256": "d54217d175e1119a00f8c26c7519225535f9c15e8de87620f4b44b89c1c0e485",
+      "bytes": 12522,
+      "git_blob": "495596eaec318e4c1ccb98873a6f93e97ce273a3"
+    },
+    {
+      "path": "future-observation-priority/evidence/separating_sets.csv",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/evidence/separating_sets.csv",
+      "sha256": "7732ae1f7be3a4a57240d9e3cb2a1605265748de88040433b53cf4b8c06e2d77",
+      "bytes": 9132,
+      "git_blob": "0a4254a480a8c99beb692d6454013009464b9003"
+    },
+    {
+      "path": "future-observation-priority/evidence/source/NIGHTFALL_20/check/thresholds.json",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/evidence/source/NIGHTFALL_20/check/thresholds.json",
+      "sha256": "5e4993c9b3ca83a8947e7d35f9633dbae1bb7a7b2ae946a563ade0410a160ccb",
+      "bytes": 89032,
+      "git_blob": "b9152bd98781d1fe405bd66b1077ea5a3249da07"
+    },
+    {
+      "path": "future-observation-priority/evidence/source/NIGHTFALL_20/inputs/NIGHTFALL_Future_Observation_Audit/cert.json",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/evidence/source/NIGHTFALL_20/inputs/NIGHTFALL_Future_Observation_Audit/cert.json",
+      "sha256": "20b166decf1099c79398b399e31f2d234e8ff2e3e4be0c40308cafdcdad30b5c",
+      "bytes": 30298,
+      "git_blob": "a12d8ac1af7cf5c2458ab2dbdb2606276b5c5b1a"
+    },
+    {
+      "path": "future-observation-priority/log.md",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/log.md",
+      "sha256": "364d1f7327e84bd9bf411b113a66c739d400bd41083b69907153fa65883565cc",
+      "bytes": 3823,
+      "git_blob": "7d61c344b1c43a1efdc9d1fee8f0cb2436de8e29"
+    },
+    {
+      "path": "future-observation-priority/search_queries.json",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/search_queries.json",
+      "sha256": "5d8e1e9c49a6914e904575fee52846f7b29c11f992373294f8e7944405167937",
+      "bytes": 21009,
+      "git_blob": "bca049d49257e6d860322b77bd62240fad89e052"
+    },
+    {
+      "path": "future-observation-priority/sources.md",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/sources.md",
+      "sha256": "85d528fb2a9fe187d1162d0ba184b074cb952d4cb11f4bfb9efc2a4e0bbbe053",
+      "bytes": 6854,
+      "git_blob": "e81f6ec3f05cfe3e98cd0ef13d18420908c439eb"
+    },
+    {
+      "path": "future-observation-priority/tex/Audit.tex",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/tex/Audit.tex",
+      "sha256": "b46df166cf9beae49962f88ee1b85af3d23455dbed56e8e729ea050d0eadccec",
+      "bytes": 3535,
+      "git_blob": "20fdb5fd75037ac0060874ad0163ac0d0198385d"
+    },
+    {
+      "path": "future-observation-priority/tex/case.tex",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/tex/case.tex",
+      "sha256": "d426a781b5e8d08e998f9d322ab4e99c6125d21ac18c47faedbd148fb2b33f83",
+      "bytes": 2277,
+      "git_blob": "316462c174cbf0e158d76209bb191146bcd34f00"
+    },
+    {
+      "path": "future-observation-priority/tex/commute.tex",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/tex/commute.tex",
+      "sha256": "4d36d9b8057f5581a0d707cb3eaa25e41fe8cf996043d7b6a510bbad9b35d6d8",
+      "bytes": 2543,
+      "git_blob": "564349c335a223ef506b82555452de918321e472"
+    },
+    {
+      "path": "future-observation-priority/tex/cuts.tex",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/tex/cuts.tex",
+      "sha256": "a68dc6c13cb524fbdf38ccf556403c14d52bcae62ca5dea22f2b78ce6956ea33",
+      "bytes": 2488,
+      "git_blob": "e3a3b89c8360f9929ae456afdf38270624a5352d"
+    },
+    {
+      "path": "future-observation-priority/tex/design.tex",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/tex/design.tex",
+      "sha256": "2556c996ca345bbdd95263c2b073672db52239c1fb06f7c837bb75c2f1765bc2",
+      "bytes": 2833,
+      "git_blob": "2b1f547c8169e70bc5dfbcbcb645103afd5e1752"
+    },
+    {
+      "path": "future-observation-priority/tex/frac.tex",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/tex/frac.tex",
+      "sha256": "ab199c970698ef8943c048102395fb3dd2408ce0c57fc33dbfc89c728ea5f023",
+      "bytes": 2386,
+      "git_blob": "c838f7d771c46f2fa1486b15a67746b2d4adbf03"
+    },
+    {
+      "path": "future-observation-priority/tex/match.tex",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/tex/match.tex",
+      "sha256": "77e11da66188d8c89b6955ace86e13be2b86b8c7858ec3957b164b10478c2216",
+      "bytes": 2133,
+      "git_blob": "acf1df6d3a5f190e06775c6bccfff0784e8efc72"
+    },
+    {
+      "path": "future-observation-priority/tex/neighbors.tex",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/tex/neighbors.tex",
+      "sha256": "66458a8ab6a530416c1a6902b6859903514bf3411a614471c864c547a1d7be80",
+      "bytes": 3049,
+      "git_blob": "5c8ec2915b66591b628b3275bf513b76892a7a0f"
+    },
+    {
+      "path": "future-observation-priority/tex/prior.tex",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/tex/prior.tex",
+      "sha256": "50772e9b225242ad5e52909273a6818d7907331868dc7132f4f67223d02841b9",
+      "bytes": 2487,
+      "git_blob": "feb79272d75d257e5e1269eede0a748ba4fb12c3"
+    },
+    {
+      "path": "future-observation-priority/tex/pulse.tex",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/tex/pulse.tex",
+      "sha256": "d68ca4c9f5af578599c8601b73bc7cf64a5a1c74aafdb93b77d699cba21c3b5d",
+      "bytes": 2666,
+      "git_blob": "49ea890c5115140d4c10b2cc33c5d8b77ab4af5d"
+    },
+    {
+      "path": "future-observation-priority/tex/trail.tex",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/tex/trail.tex",
+      "sha256": "6b11ebc8360462c0b8526c778f84783f02bad35373802fd25f409a3eb481ccb7",
+      "bytes": 2613,
+      "git_blob": "43c05bb032f71f67b76ce8b21046f1c9312691f9"
+    },
+    {
+      "path": "future-observation-priority/verify.py",
+      "archive": "NIGHTFALL_Priority_Evidence_20261227.zip",
+      "member": "NIGHTFALL_Priority_Evidence_20261227/verify.py",
+      "sha256": "d8c2c1c75e50d25d51f0a3ad3b366c433a73e0cb040251864897a906ac139b85",
+      "bytes": 2504,
+      "git_blob": "8aaae16b9c2034e657d56eb86de3cba28e20b799"
+    },
+    {
+      "path": "edition20-independent-audit/AUDIT.md",
+      "archive": "Edition20_Independent_Finite_Audit_20261227.zip",
+      "member": "AUDIT.md",
+      "sha256": "35adc71b185f895fd974924dd070f6295d9d15e3434547acae8e336cd9b3f514",
+      "bytes": 5230,
+      "git_blob": "1f9440ecd2e4001f6be537aeba8f15564768a0e1"
+    },
+    {
+      "path": "edition20-independent-audit/ed20_independent_full.py",
+      "archive": "Edition20_Independent_Finite_Audit_20261227.zip",
+      "member": "ed20_independent_full.py",
+      "sha256": "150002c28ba44fcb5a799cb207c1f226a3c439bf9152bbac67b405c9d7c15f1c",
+      "bytes": 7266,
+      "git_blob": "c414e046726d485579395f512a93ec486d4edb68"
+    },
+    {
+      "path": "edition20-independent-audit/counts_independent.py",
+      "archive": "Edition20_Independent_Finite_Audit_20261227.zip",
+      "member": "counts_independent.py",
+      "sha256": "0ac99485ae73149f4be460cc8786c8e3610ef3c64d0eb1c79376057667798429",
+      "bytes": 3156,
+      "git_blob": "929574cf86f66dac93879a3fa5b7d2defd935847"
+    },
+    {
+      "path": "edition20-independent-audit/independent_full.log",
+      "archive": "Edition20_Independent_Finite_Audit_20261227.zip",
+      "member": "independent_full.log",
+      "sha256": "1ff4c8f7ef3e6e58050ef4a74725a064a65302cc06c1a618f86693fca66aebea",
+      "bytes": 2111,
+      "git_blob": "1e6025c5c42090d169ff1135a820e5c0fb399702"
+    },
+    {
+      "path": "edition20-independent-audit/counts_independent.log",
+      "archive": "Edition20_Independent_Finite_Audit_20261227.zip",
+      "member": "counts_independent.log",
+      "sha256": "70d336be72e25d2485d6f29e7bc8877d2b0300ca8e6402e918c964156aedc374",
+      "bytes": 211,
+      "git_blob": "12301a94f93f51f33ef9dbb38365f5f7c622d189"
+    },
+    {
+      "path": "edition20-independent-audit/replay.log",
+      "archive": "Edition20_Independent_Finite_Audit_20261227.zip",
+      "member": "replay.log",
+      "sha256": "89319cf87e415d85ea8bb372a64827926eea9bd4b736900e49dbd2ace674062c",
+      "bytes": 3104,
+      "git_blob": "6e821f8bd77a9916f15fb656e8f8ed51572ff1dd"
+    },
+    {
+      "path": "edition20-independent-audit/inventory.json",
+      "archive": "Edition20_Independent_Finite_Audit_20261227.zip",
+      "member": "inventory.json",
+      "sha256": "fd0d52f5f1c1516e43ff28a0fbedb7b0549c0fb4d78a6af57763f705d575993c",
+      "bytes": 17259,
+      "git_blob": "ae9322098a6909c4a9cc9659773381c0afaa8948"
+    },
+    {
+      "path": "derived-determination-reviewed-supplement/NIGHTFALL.md",
+      "archive": "NIGHTFALL-Appendix-H.zip",
+      "member": "NIGHTFALL.md",
+      "sha256": "e378a0bf93c9699311effa71a28efd0e31c754c593c3cd72fb51abf7cd47c50c",
+      "bytes": 11352,
+      "git_blob": "1e5e034991fd12cd04a2763ccfedd2a0b4bf57f1"
+    },
+    {
+      "path": "derived-determination-reviewed-supplement/NIGHTFALL.tex",
+      "archive": "NIGHTFALL-Appendix-H.zip",
+      "member": "NIGHTFALL.tex",
+      "sha256": "f48f4ac731f8c03a7b2efbc810b6d0ba20e5b67ab323264f9edab0296faab26a",
+      "bytes": 13770,
+      "git_blob": "1327dda2204a244398577475cb5e982fde545575"
+    },
+    {
+      "path": "derived-determination-reviewed-supplement/INTEGRATION.md",
+      "archive": "NIGHTFALL-Appendix-H.zip",
+      "member": "INTEGRATION.md",
+      "sha256": "6f6c9c653698648fd129af13dd1e41d716c0420de0278088d7fb02b35eb9fb8c",
+      "bytes": 4044,
+      "git_blob": "12e92f6d30a28b3fdc858add8bb2032bf2d17ce2"
+    },
+    {
+      "path": "derived-determination-reviewed-supplement/BUILD.txt",
+      "archive": "NIGHTFALL-Appendix-H.zip",
+      "member": "BUILD.txt",
+      "sha256": "f8b5b1a0b3a130fe3e680d49497be0382e356ef059695fa1f2d2a83f7b8d2e4b",
+      "bytes": 665,
+      "git_blob": "ee941f0b3188c6fa7d9bddad6a1bca464be22128"
+    },
+    {
+      "path": "derived-determination-reviewed-supplement/verify.py",
+      "archive": "NIGHTFALL-Appendix-H.zip",
+      "member": "verify.py",
+      "sha256": "af5dfc8ad89ef724995820836389f9c2a5cdcf53087c89f8bdd1a6379d59d72d",
+      "bytes": 1896,
+      "git_blob": "e5c8f3a563b74a8c4e39e7603e439a10d987e51f"
+    },
+    {
+      "path": "derived-determination-reviewed-supplement/independent.json",
+      "archive": "NIGHTFALL-Appendix-H.zip",
+      "member": "independent.json",
+      "sha256": "5e7bcf5e23c41244c85fc2f338082f0bc3c54f1513fad81bdd01360cc74b85be",
+      "bytes": 215,
+      "git_blob": "11a2ebaa1bbc093919f78b42bd29e11c3cb831eb"
+    },
+    {
+      "path": "derived-determination-reviewed-supplement/receipt.json",
+      "archive": "NIGHTFALL-Appendix-H.zip",
+      "member": "receipt.json",
+      "sha256": "025e6fa20d4cdb5aaf3a2003f8d8cdd0d472fcb2254c6ff34407b4a86caedc33",
+      "bytes": 21924,
+      "git_blob": "0b591acd254dc7b2ea6c341c52445043373d04e5"
+    },
+    {
+      "path": "derived-determination-reviewed-supplement/replay.json",
+      "archive": "NIGHTFALL-Appendix-H.zip",
+      "member": "replay.json",
+      "sha256": "025e6fa20d4cdb5aaf3a2003f8d8cdd0d472fcb2254c6ff34407b4a86caedc33",
+      "bytes": 21924,
+      "git_blob": "0b591acd254dc7b2ea6c341c52445043373d04e5"
+    },
+    {
+      "path": "derived-determination-reviewed-supplement/ORIGINAL_PACKAGE_MANIFEST.sha256",
+      "archive": "NIGHTFALL-Appendix-H.zip",
+      "member": "MANIFEST.sha256",
+      "sha256": "796b27347a4f94a4a98644e97b42e0955a72e538dd975d82a714de22bef8729e",
+      "bytes": 870,
+      "git_blob": "98d873105fc7f15394c81caa5ee2ebbaeb7a2fcc"
+    },
+    {
+      "path": "edition22/H/BUILD.txt",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/H/BUILD.txt",
+      "sha256": "f8b5b1a0b3a130fe3e680d49497be0382e356ef059695fa1f2d2a83f7b8d2e4b",
+      "bytes": 665,
+      "git_blob": "ee941f0b3188c6fa7d9bddad6a1bca464be22128"
+    },
+    {
+      "path": "edition22/H/INTEGRATION.md",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/H/INTEGRATION.md",
+      "sha256": "6f6c9c653698648fd129af13dd1e41d716c0420de0278088d7fb02b35eb9fb8c",
+      "bytes": 4044,
+      "git_blob": "12e92f6d30a28b3fdc858add8bb2032bf2d17ce2"
+    },
+    {
+      "path": "edition22/H/MANIFEST.sha256",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/H/MANIFEST.sha256",
+      "sha256": "796b27347a4f94a4a98644e97b42e0955a72e538dd975d82a714de22bef8729e",
+      "bytes": 870,
+      "git_blob": "98d873105fc7f15394c81caa5ee2ebbaeb7a2fcc"
+    },
+    {
+      "path": "edition22/H/NIGHTFALL.md",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/H/NIGHTFALL.md",
+      "sha256": "e378a0bf93c9699311effa71a28efd0e31c754c593c3cd72fb51abf7cd47c50c",
+      "bytes": 11352,
+      "git_blob": "1e5e034991fd12cd04a2763ccfedd2a0b4bf57f1"
+    },
+    {
+      "path": "edition22/H/NIGHTFALL.tex",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/H/NIGHTFALL.tex",
+      "sha256": "f48f4ac731f8c03a7b2efbc810b6d0ba20e5b67ab323264f9edab0296faab26a",
+      "bytes": 13770,
+      "git_blob": "1327dda2204a244398577475cb5e982fde545575"
+    },
+    {
+      "path": "edition22/H/independent.json",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/H/independent.json",
+      "sha256": "5e7bcf5e23c41244c85fc2f338082f0bc3c54f1513fad81bdd01360cc74b85be",
+      "bytes": 215,
+      "git_blob": "11a2ebaa1bbc093919f78b42bd29e11c3cb831eb"
+    },
+    {
+      "path": "edition22/H/receipt.json",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/H/receipt.json",
+      "sha256": "025e6fa20d4cdb5aaf3a2003f8d8cdd0d472fcb2254c6ff34407b4a86caedc33",
+      "bytes": 21924,
+      "git_blob": "0b591acd254dc7b2ea6c341c52445043373d04e5"
+    },
+    {
+      "path": "edition22/H/replay.json",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/H/replay.json",
+      "sha256": "025e6fa20d4cdb5aaf3a2003f8d8cdd0d472fcb2254c6ff34407b4a86caedc33",
+      "bytes": 21924,
+      "git_blob": "0b591acd254dc7b2ea6c341c52445043373d04e5"
+    },
+    {
+      "path": "edition22/H/verify.py",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/H/verify.py",
+      "sha256": "af5dfc8ad89ef724995820836389f9c2a5cdcf53087c89f8bdd1a6379d59d72d",
+      "bytes": 1896,
+      "git_blob": "e5c8f3a563b74a8c4e39e7603e439a10d987e51f"
+    },
+    {
+      "path": "edition22/NIGHTFALL_Certificate_Lab_22.html",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/NIGHTFALL_Certificate_Lab_22.html",
+      "sha256": "acea855fabece9ff8ab2ec4dd09e8cc4adc14ef10792bc9c9477a90f6b67e860",
+      "bytes": 13609,
+      "git_blob": "9aad9c679d5da3c246bdb3fee606677f467137ca"
+    },
+    {
+      "path": "edition22/README.md",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/README.md",
+      "sha256": "c8cff3d271a83c203583664ba61c26dbeb73b6200bebc1145d3a069a728ec275",
+      "bytes": 6075,
+      "git_blob": "048331973dc5f1f22fdbe89b8cc141290f84173c"
+    },
+    {
+      "path": "edition22/calculations/NIGHTFALL_20/check/Price.lean",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/NIGHTFALL_20/check/Price.lean",
+      "sha256": "e5f94ad3702ef960693ec49dd9a390be06f8816b68831b33291ea2bef76c788f",
+      "bytes": 1743,
+      "git_blob": "f063a9ce8369c05b1cddbd20eea29f6f7d3a94b5"
+    },
+    {
+      "path": "edition22/calculations/NIGHTFALL_20/check/negative.py",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/NIGHTFALL_20/check/negative.py",
+      "sha256": "0a9f0cb87e29dc9089c5309e0ac1aa3a33dda5370bb4c3374a1a3f43cf84bc2d",
+      "bytes": 1310,
+      "git_blob": "78f8b5113c37b884f131224453c0c3a3597ecead"
+    },
+    {
+      "path": "edition22/calculations/NIGHTFALL_20/check/second.py",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/NIGHTFALL_20/check/second.py",
+      "sha256": "29a8cf0d66992cb1a5276b811478b1a813e87fa13f810bed207198cecbafd86a",
+      "bytes": 6643,
+      "git_blob": "8befb5937ca957f5d956a3e16743c140e88ba977"
+    },
+    {
+      "path": "edition22/calculations/NIGHTFALL_20/check/stability.py",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/NIGHTFALL_20/check/stability.py",
+      "sha256": "45a0792957f4ffbe785ffc01921e81da596b3a97cf5deeec8cc636fd446dc775",
+      "bytes": 1030,
+      "git_blob": "0b0b426125c82b769ff04cd9c407dae23e5c5a0d"
+    },
+    {
+      "path": "edition22/calculations/NIGHTFALL_20/check/table.py",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/NIGHTFALL_20/check/table.py",
+      "sha256": "ee4f7e4ad1373c3f51da76f5f5f722afd2b900f892a31a4bc9da1fd5db2b4c82",
+      "bytes": 2007,
+      "git_blob": "fe281194ee12b50b13d236de73034d48930fbe4c"
+    },
+    {
+      "path": "edition22/calculations/NIGHTFALL_20/check/thresholds.json",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/NIGHTFALL_20/check/thresholds.json",
+      "sha256": "5e4993c9b3ca83a8947e7d35f9633dbae1bb7a7b2ae946a563ade0410a160ccb",
+      "bytes": 89032,
+      "git_blob": "b9152bd98781d1fe405bd66b1077ea5a3249da07"
+    },
+    {
+      "path": "edition22/calculations/NIGHTFALL_20/check/verify.py",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/NIGHTFALL_20/check/verify.py",
+      "sha256": "66d3497357f822139c235bb2d8ae5acfc5afac9806650a933d7db5a47363f1bc",
+      "bytes": 9853,
+      "git_blob": "de0209049af7e18a5cab001f42f1ff419e82d1ed"
+    },
+    {
+      "path": "edition22/calculations/NIGHTFALL_20/evidence/purchases.csv",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/NIGHTFALL_20/evidence/purchases.csv",
+      "sha256": "d54217d175e1119a00f8c26c7519225535f9c15e8de87620f4b44b89c1c0e485",
+      "bytes": 12522,
+      "git_blob": "495596eaec318e4c1ccb98873a6f93e97ce273a3"
+    },
+    {
+      "path": "edition22/calculations/NIGHTFALL_20/evidence/separating_sets.csv",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/NIGHTFALL_20/evidence/separating_sets.csv",
+      "sha256": "7732ae1f7be3a4a57240d9e3cb2a1605265748de88040433b53cf4b8c06e2d77",
+      "bytes": 9132,
+      "git_blob": "0a4254a480a8c99beb692d6454013009464b9003"
+    },
+    {
+      "path": "edition22/calculations/NIGHTFALL_20/inputs/NIGHTFALL_Future_Observation_Audit/cert.json",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/NIGHTFALL_20/inputs/NIGHTFALL_Future_Observation_Audit/cert.json",
+      "sha256": "20b166decf1099c79398b399e31f2d234e8ff2e3e4be0c40308cafdcdad30b5c",
+      "bytes": 30298,
+      "git_blob": "a12d8ac1af7cf5c2458ab2dbdb2606276b5c5b1a"
+    },
+    {
+      "path": "edition22/calculations/library/check_menu.py",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/library/check_menu.py",
+      "sha256": "7ab0cf0e9dc372d2d5aeaba760218bec33edd997d23c3ec952c49f34acc75390",
+      "bytes": 2105,
+      "git_blob": "cde1a8482eb54551c4d55320ea28efb539995e8d"
+    },
+    {
+      "path": "edition22/calculations/library/crosscheck.py",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/library/crosscheck.py",
+      "sha256": "ddf31ef56e20c28d3799dcfc8045083021cd5bd3a97fe8bd764bc0037ea97bae",
+      "bytes": 3887,
+      "git_blob": "87bb964087b197c8016e4fb29bd07829bbf8ca57"
+    },
+    {
+      "path": "edition22/calculations/library/grid.py",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/library/grid.py",
+      "sha256": "4b7ba224864ee4fdd3b122174512371242bb0b527d4f5a431be172f8a4c61e78",
+      "bytes": 2412,
+      "git_blob": "d54caf420065f2ae1c8d21fcb16070f540ca3aff"
+    },
+    {
+      "path": "edition22/calculations/library/menu.py",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/library/menu.py",
+      "sha256": "602640cc012a73abf6118f62fe96446b17da0beaa122c97d73a7ee103f690550",
+      "bytes": 1712,
+      "git_blob": "0d408e732d5b00a5df52ba5b43dd2f5d97792c2d"
+    },
+    {
+      "path": "edition22/calculations/library/tables/original_65.json",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/library/tables/original_65.json",
+      "sha256": "0fe6513781043de4db442e55b6314a995b9246393c37906162c70fc104ed87ae",
+      "bytes": 5272,
+      "git_blob": "458d323afbe8fc9a3b66e1b4d825f4f63ed01720"
+    },
+    {
+      "path": "edition22/calculations/library/tables/paired_prices.csv",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/library/tables/paired_prices.csv",
+      "sha256": "d93900f76998dd9c1259f4c96d2725ee1f83c9d656bd36077acbb759aec3997e",
+      "bytes": 12046,
+      "git_blob": "778637994810a025c01c31b0b6d4fb0d2e19d4ba"
+    },
+    {
+      "path": "edition22/calculations/library/tables/peaks.csv",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/library/tables/peaks.csv",
+      "sha256": "e5dd816e1790180ae5ac902e00dec0286bd85a7d41226115abba4c541de212cd",
+      "bytes": 785,
+      "git_blob": "def7bb5b65fa618c459c4bd699e2bdab61e148f6"
+    },
+    {
+      "path": "edition22/calculations/library/tables/tiers.csv",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/library/tables/tiers.csv",
+      "sha256": "4cbde6182f5bde2ef69b59bd93cf719da77fbb9333724ed8a22bf24add7e61a5",
+      "bytes": 4664,
+      "git_blob": "b64e8d668f9ebd9c03809d5e7d4120c19b1b5dd5"
+    },
+    {
+      "path": "edition22/calculations/library/tables/witness_65.json",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/library/tables/witness_65.json",
+      "sha256": "8bba018c011847d6e76a1b15b8709829a55e6813043dd275a01ee8af9cedb4e2",
+      "bytes": 17487,
+      "git_blob": "528f8dd1332e70a57aefd59c28ef2ee5a9031e44"
+    },
+    {
+      "path": "edition22/calculations/library/test_transition.py",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/library/test_transition.py",
+      "sha256": "844110af6aad4c5b2106aecfd5f67fb878af33a2e390926378bcbd15ee4650a1",
+      "bytes": 4023,
+      "git_blob": "528dd57ca2fa723804b8d21f6065b133db5f44d4"
+    },
+    {
+      "path": "edition22/calculations/library/transition.py",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/library/transition.py",
+      "sha256": "c05c9dbb7def6f886bc6b7f805ddffe4819978fa86daf9ac840d67f7cdba852c",
+      "bytes": 6377,
+      "git_blob": "dbb5ce68c2accba634ae0f725d5add662d89ab43"
+    },
+    {
+      "path": "edition22/calculations/library/verify.py",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/calculations/library/verify.py",
+      "sha256": "e9eefa847a61836d2c55f305e8b719df3fb7b3d911a9a0504f9a9782c7180b17",
+      "bytes": 6022,
+      "git_blob": "c84a57be9246bf23ba4687a827cb78435180b73d"
+    },
+    {
+      "path": "edition22/checks/arity.py",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/checks/arity.py",
+      "sha256": "276d279e3c9afb9557ed7bd944ce1e62d94261625eb708d1d8e6e6c28e8eff2d",
+      "bytes": 3250,
+      "git_blob": "bacc1e641b2de7f031bc8f8abb14791aa0dc20dc"
+    },
+    {
+      "path": "edition22/checks/certificates.py",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/checks/certificates.py",
+      "sha256": "1778f735051dc2e8262c1fce52c7110d2a3d16413e35d49cfbd5a4f1797b47a0",
+      "bytes": 7122,
+      "git_blob": "f62bdb873010d4504c16902deec140321a93abdd"
+    },
+    {
+      "path": "edition22/checks/lab_test.py",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/checks/lab_test.py",
+      "sha256": "559685870f24fbed657da4c2c57cab718ca0566012e5387a968ab5f962f4d38b",
+      "bytes": 2391,
+      "git_blob": "77975cf8e58e47424e2be2e7c13f39c5a993f8d2"
+    },
+    {
+      "path": "edition22/checks/profile.py",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/checks/profile.py",
+      "sha256": "ff4c47aa5e507ee890ff5bbb2a934fde3953b3d6daabf2c4b1df17caf21e8f1f",
+      "bytes": 4836,
+      "git_blob": "aba97ddfe8c7d856b25179b67cb1f9b30d828ff2"
+    },
+    {
+      "path": "edition22/checks/reader_test.py",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/checks/reader_test.py",
+      "sha256": "f3181a8c1ad1d68ebeba9ad55ce0f931c7a3c94467e826e06444b0b743aa4477",
+      "bytes": 2042,
+      "git_blob": "58f3861b1eab618ef6e9e94e4d93523e6843873e"
+    },
+    {
+      "path": "edition22/experiment_h.md",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/experiment_h.md",
+      "sha256": "9d556a01dd5eb6f86639e0b36e78b178e17c7b7f23b5d3c5eea4bcadf50f02b2",
+      "bytes": 1025,
+      "git_blob": "49f9d36b1839b463ee0b8a5f5a43e3e3d27d8374"
+    },
+    {
+      "path": "edition22/lean/Capacity.lean",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/lean/Capacity.lean",
+      "sha256": "a1d66ca4f7ecc26e37bbd2333562a8b451e2df5c6c4f0f5d6fb5abea25c4f1aa",
+      "bytes": 1839,
+      "git_blob": "e7b41e691559be7589552dbfdcd69af183effb56"
+    },
+    {
+      "path": "edition22/lean/Distinction.lean",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/lean/Distinction.lean",
+      "sha256": "5e77edbef07a897bef66d81d2d0ab8e62a056f719fc84aee1e1fb0c9262e4574",
+      "bytes": 8609,
+      "git_blob": "511ce058305234662d48b7fb4ae457317db799bd"
+    },
+    {
+      "path": "edition22/logs/arity.txt",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/logs/arity.txt",
+      "sha256": "0cc5869592d46a955902f895a45d4fd46703773146185184a6865cc6c2cd9199",
+      "bytes": 216,
+      "git_blob": "3dfe798458416e1859eee40cd1f94f4c10e80a1d"
+    },
+    {
+      "path": "edition22/logs/capacity.log",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/logs/capacity.log",
+      "sha256": "bdffb1d78f2bc04ec9c28e6daafe3a50371cc51c7edc203aa0afb932e83b472c",
+      "bytes": 248,
+      "git_blob": "c3914f68e6c51a94e4d6547752488d761a23f078"
+    },
+    {
+      "path": "edition22/logs/certs.txt",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/logs/certs.txt",
+      "sha256": "f8a1698e610d33bec49f235aad0272e33070b739739915e994c433eb763e47e1",
+      "bytes": 414,
+      "git_blob": "f5b6a4a0762ad533ea390fc925adeed2846a36ad"
+    },
+    {
+      "path": "edition22/logs/check_menu.txt",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/logs/check_menu.txt",
+      "sha256": "d2f578d69247baaa3e4cb7a27ca30480c369275e4d36e50613a798baa703601f",
+      "bytes": 227,
+      "git_blob": "b79a9330578c21d924291401f3329df7249252c3"
+    },
+    {
+      "path": "edition22/logs/crosscheck.txt",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/logs/crosscheck.txt",
+      "sha256": "b658348f782feeba5c692bbe3fcb946cc8f2036ca14275ce5533a530ea186327",
+      "bytes": 293,
+      "git_blob": "a9d02660ecc10e783a1b19286ab4d60e5f5f847a"
+    },
+    {
+      "path": "edition22/logs/grid.txt",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/logs/grid.txt",
+      "sha256": "1d1c564e0461035c027783aa5f74062cbb3e4a88ad6aedf39b1f17a3869c631b",
+      "bytes": 210,
+      "git_blob": "9df4e9f8a47c3567bbb15b5b67599a8ce35add6a"
+    },
+    {
+      "path": "edition22/logs/lab.txt",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/logs/lab.txt",
+      "sha256": "e88b7da7188f5511df345c735a2f5d0862ee739e4048d61229e295caf69e8998",
+      "bytes": 90,
+      "git_blob": "5ddd51e5fc0cdc5f435c646d7276c8b6b6403e97"
+    },
+    {
+      "path": "edition22/logs/lean.log",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/logs/lean.log",
+      "sha256": "67005f887a0398d964ac4d45d5fe76994393358198f25a9cdc6d5fdede9c9997",
+      "bytes": 745,
+      "git_blob": "72798e28fe489d8a15ff7d4d4097461baa518353"
+    },
+    {
+      "path": "edition22/logs/legacy_Price.lean.log",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/logs/legacy_Price.lean.log",
+      "sha256": "b41a6ed0cc36ba712670026d03ca6c67c0216766323875cbaa4fa0271772f61a",
+      "bytes": 438,
+      "git_blob": "15143e41e350b2839e30d6be4c9c33a82336187e"
+    },
+    {
+      "path": "edition22/logs/legacy_negative.txt",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/logs/legacy_negative.txt",
+      "sha256": "fa38c2b13ccf88dfbbe2faa42d14bfaca25b111c14944b87e1c58eaddc2ce7c1",
+      "bytes": 347,
+      "git_blob": "f2b97231ebf7872b46032c1400ff29ed28d09b3b"
+    },
+    {
+      "path": "edition22/logs/legacy_price.txt",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/logs/legacy_price.txt",
+      "sha256": "441b46a1be9c2c629280c399eeb84ee5512b73725356b6c54f0ffe26591b96c8",
+      "bytes": 848,
+      "git_blob": "712e37e1a87ef71223b180474ec79e7c0d90e3c7"
+    },
+    {
+      "path": "edition22/logs/legacy_second.txt",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/logs/legacy_second.txt",
+      "sha256": "2490396d6d7e58db9e03076c9202d9db09f8ad1775e57253b1cf69a67e4da828",
+      "bytes": 1066,
+      "git_blob": "91e810aa0609d5f38aa88f0d02ba6a9155aeaacd"
+    },
+    {
+      "path": "edition22/logs/legacy_stability.txt",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/logs/legacy_stability.txt",
+      "sha256": "ad731b3d96780d9be34608fcfd6b19f1e82dbe3fd365c99c5e9264bb907a220e",
+      "bytes": 187,
+      "git_blob": "43d8254d282535c097dcfe3e3fe8c76588eb69da"
+    },
+    {
+      "path": "edition22/logs/menu.txt",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/logs/menu.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "edition22/logs/profile.txt",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/logs/profile.txt",
+      "sha256": "721ad72fcc60138039169134fb2a0c53da533ac91a5f803909cf22199ebdf50b",
+      "bytes": 395,
+      "git_blob": "4b3c34f449223a067a60d12a827f8c33946ebb9e"
+    },
+    {
+      "path": "edition22/logs/reader.txt",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/logs/reader.txt",
+      "sha256": "d34c922d0d589b1a87e783505537723570fe91a2ff01566844557ceefe8a27fc",
+      "bytes": 331,
+      "git_blob": "62e6d471cf2cea6143b0a57abe02673381467968"
+    },
+    {
+      "path": "edition22/logs/staged_replay.log",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/logs/staged_replay.log",
+      "sha256": "904d6e90171761a9b852cbc6955064378ef95d3ac7209c9c334dc61201088cae",
+      "bytes": 854,
+      "git_blob": "6314a5351f584f39684ca5e7b5445c6f55e8c991"
+    },
+    {
+      "path": "edition22/logs/test_transition.txt",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/logs/test_transition.txt",
+      "sha256": "9fc8c5987fe988fcc2e24fbe5930dde43281658e374ced6d36126643de7669fa",
+      "bytes": 307,
+      "git_blob": "f2ba8f6d79fb97e1b95d791c27c08f793c57e396"
+    },
+    {
+      "path": "edition22/logs/transition.txt",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/logs/transition.txt",
+      "sha256": "c1b04127c91b3fc5129d780e54ed4ede3471e22370c270c72e8e8a307aae9bbe",
+      "bytes": 658,
+      "git_blob": "12b08ae748b279c5bbdbb474f0955d11a8f36e26"
+    },
+    {
+      "path": "edition22/logs/verify.txt",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/logs/verify.txt",
+      "sha256": "f41eb55d79f02fc3ea35f2668599898cb156d7340381bf8520f1ab74143f0850",
+      "bytes": 640,
+      "git_blob": "08c2ad276a84471f0f37557d3a1e49d63713e8c0"
+    },
+    {
+      "path": "edition22/manuscript/Main.tex",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/manuscript/Main.tex",
+      "sha256": "1227144b131ad4f335b867ead5c9492096a8e77c5a9ec1b8493e1fb0dead73ac",
+      "bytes": 415,
+      "git_blob": "0c64d3053f19bad6f2fd03c02cd9223ea1e6b94b"
+    },
+    {
+      "path": "edition22/manuscript/cover.py",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/manuscript/cover.py",
+      "sha256": "27d91a1c528922bd29bb42c9803ebf2cca111f9ae844590eda08e858de7e3df4",
+      "bytes": 2584,
+      "git_blob": "85e2287477780e5e4ca4e97ea3cfbf9e24178bce"
+    },
+    {
+      "path": "edition22/manuscript/fonts/DejaVu_LICENSE.txt",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/manuscript/fonts/DejaVu_LICENSE.txt",
+      "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+      "bytes": 3859,
+      "git_blob": "b3d93a1235a82213fbc451853317c40e62ed9272"
+    },
+    {
+      "path": "edition22/manuscript/fonts/dm-mono/OFL.txt",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/manuscript/fonts/dm-mono/OFL.txt",
+      "sha256": "2bada5ea45c3c63b7f1ea1f88ce9672c9e4f0c42b2c3b7378949084fe55a3066",
+      "bytes": 4484,
+      "git_blob": "01450afc0769581ef9548569b1214d88ee28cd1a"
+    },
+    {
+      "path": "edition22/manuscript/fonts/dm-sans/OFL.txt",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/manuscript/fonts/dm-sans/OFL.txt",
+      "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1",
+      "bytes": 4482,
+      "git_blob": "4430b85ac62998e2edb914360f9ebdfe43f4deaa"
+    },
+    {
+      "path": "edition22/manuscript/fonts/lora/OFL.txt",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/manuscript/fonts/lora/OFL.txt",
+      "sha256": "1d9a970809ac804b582a6ce7f0ebc4e7fefcbfd7ff6299cad35ee656a21be716",
+      "bytes": 4423,
+      "git_blob": "d0ce7fe062e60eaa92c4af3ee1bebe81c5141b4e"
+    },
+    {
+      "path": "edition22/manuscript/layout.tex",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/manuscript/layout.tex",
+      "sha256": "020bfad50fbfe22639401627bff41348aaec48b3934a9da47ddf01ed6c5f6a4e",
+      "bytes": 4946,
+      "git_blob": "5b0129f4c8e2bbe737da411a0cc5816fb4adf68a"
+    },
+    {
+      "path": "edition22/manuscript/opening.tex",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/manuscript/opening.tex",
+      "sha256": "cf624a95ec8c206c45b6e8f85007e7900b5739714fe3b921652cdea0ec060ee7",
+      "bytes": 4879,
+      "git_blob": "641301f396a63130b4efff7d2bb96be5ddd3215c"
+    },
+    {
+      "path": "edition22/manuscript/sources.tex",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/manuscript/sources.tex",
+      "sha256": "6892b4ca7e13969f61690fffbc60a6751e3806700125f5b375cb455c74c2e42c",
+      "bytes": 15571,
+      "git_blob": "315afd6a8488d0f2579b3ce023b272d56ca44e6a"
+    },
+    {
+      "path": "edition22/manuscript/square.tex",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/manuscript/square.tex",
+      "sha256": "2cac99e7b1cd4065913505e6c5f3479cb2a3969a36a2dc904d4c6e96d8558383",
+      "bytes": 25106,
+      "git_blob": "2f2b4236df2df1c09fdfcb6b0045649c1ad02934"
+    },
+    {
+      "path": "edition22/manuscript/structure.tex",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/manuscript/structure.tex",
+      "sha256": "98157cec2a29d5afebef3cab70d59224f0fcec9f56b044ec970434a4e60f01d6",
+      "bytes": 14745,
+      "git_blob": "35245bafa50a523259a6c32f0f11632fed36a24e"
+    },
+    {
+      "path": "edition22/manuscript/systems.tex",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/manuscript/systems.tex",
+      "sha256": "393d6b9d10d3ac5513455feda6f121a806e7bc29a97e67c5c1cc407cc0d15a81",
+      "bytes": 13758,
+      "git_blob": "ae4b979777cf8e450c682634832a64b65945a167"
+    },
+    {
+      "path": "edition22/manuscript/theory.tex",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/manuscript/theory.tex",
+      "sha256": "19026cfbd2d9eefe170ca5aa971ec7ec7427717a6091427ec08666e486e013d6",
+      "bytes": 17175,
+      "git_blob": "0216ca24d011c85e6e2334939c668eba452eff94"
+    },
+    {
+      "path": "edition22/reader.py",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/reader.py",
+      "sha256": "b341ad03c49cf61b314083c6df01b85b4c9c99d56ea210a0c567c06fc8183912",
+      "bytes": 2160,
+      "git_blob": "e2eb598a36a0892a69b650388385efbf6e1405e5"
+    },
+    {
+      "path": "edition22/replay.sh",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/replay.sh",
+      "sha256": "d393193ffc7fef34e471d8dfada426b6549b9564928272fb75ed275cb0f0c409",
+      "bytes": 2519,
+      "git_blob": "648d0dd57ca38c8bfe845d37a2f79edff3d33bfa"
+    },
+    {
+      "path": "edition22/retained/proofs.md",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/retained/proofs.md",
+      "sha256": "4c3a6c6202450dbd7af159629a6c98627d0d99f16d5f8994dab1f334179afb60",
+      "bytes": 12891,
+      "git_blob": "8389434b7cc551c000fbfe722e93a3527e0dd44c"
+    },
+    {
+      "path": "edition22/retained/register21.csv",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/retained/register21.csv",
+      "sha256": "b2ee00141c23366bd4879b9c3200313bfe6a9d3db1ec8fd2118d40737cd92a4e",
+      "bytes": 6037,
+      "git_blob": "d0e4c21e470b2f641213138a8e182a7349c6da03"
+    },
+    {
+      "path": "edition22/retained/threshold.md",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/retained/threshold.md",
+      "sha256": "449f28af2a7631958a81fd20b221c7c3acf2fe937735addd277abb7303e49d01",
+      "bytes": 12833,
+      "git_blob": "dff87375b57629e20fa90963090709675a0bb566"
+    },
+    {
+      "path": "edition22/review.md",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/review.md",
+      "sha256": "4f38a0ff6272a83ee1c9e305d8916b60486bfdd8187405677cb648d8cdc9d82b",
+      "bytes": 6686,
+      "git_blob": "4d3cbe9928b10fe2e6e65e411d50f043bb853ab9"
+    },
+    {
+      "path": "edition22/tables/price_proofs.json",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/tables/price_proofs.json",
+      "sha256": "65d24ca698ce2f3c8aaa035a729012df5dd615398d3ae87ee964d35697ebe50d",
+      "bytes": 27881,
+      "git_blob": "127c090efeb23fb165dedf1cc506f8d11e63fdfb"
+    },
+    {
+      "path": "edition22/tables/publications.csv",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/tables/publications.csv",
+      "sha256": "0eeb7824e5e6428733ccedc26ec70e71c3af1b6540215700f79458a647ca971a",
+      "bytes": 3569,
+      "git_blob": "637667489b4c87752aede2c170dde4c4ea598ad3"
+    },
+    {
+      "path": "edition22/tables/two_grids.csv",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/tables/two_grids.csv",
+      "sha256": "444ef9b1fbe85dd42cc1ce4fa264f3626c443bbb8a80cb34582eccb73995d507",
+      "bytes": 111482,
+      "git_blob": "a7ae2a19e900121bff5b3842d53655fad40ab990"
+    },
+    {
+      "path": "edition22/ORIGINAL_PACKAGE_SHA256SUMS",
+      "archive": "NIGHTFALL_Proofs_and_Source_22.zip",
+      "member": "NIGHTFALL_22/SHA256SUMS",
+      "sha256": "8c0705579bd252b5f06f72258f38484451dcca4a3422af10d40e882dd94d71c6",
+      "bytes": 8719,
+      "git_blob": "a11340df8466c8e779a9c4031f6f7819b7448479"
+    }
+  ]
+}

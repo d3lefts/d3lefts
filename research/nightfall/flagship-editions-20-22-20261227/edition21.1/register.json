@@ -1,0 +1,201 @@
+[
+  {
+    "key": "wyner",
+    "title": "Dimension-Free Classical Simulation Under Correlated Inputs: Wyner Common-Information Bounds and Query-Local Representations",
+    "date": "2026-11-24",
+    "kind": "Preprint",
+    "record": 24511398,
+    "url": "https://zenodo.org/records/24511398",
+    "anchor": "https://github.com/d3lefts/d3lefts/blob/main/papers/zenodo/flagship/manifest.json",
+    "file": "papers/nightfall_wyner_v0.7_release.pdf",
+    "range": null
+  },
+  {
+    "key": "quadratic",
+    "title": "Quadratic Influence Beyond the Boolean Cube: A Bias-Free, Exponent-Two Bound on Product Probability Spaces",
+    "date": "2026-11-24",
+    "kind": "Preprint",
+    "record": 24516569,
+    "url": "https://zenodo.org/records/24516569",
+    "anchor": "https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/publications/q2-product-influence-20261115/README.md",
+    "file": "papers/nightfall_q2_v0.7.pdf",
+    "range": null
+  },
+  {
+    "key": "real-phase",
+    "title": "Adaptivity, Continuity, and the Exact Limits of Real Phase Retrieval",
+    "date": "2026-11-25",
+    "kind": "Preprint",
+    "record": 24518260,
+    "url": "https://zenodo.org/records/24518260",
+    "anchor": "https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/continuous-causal-phase-20261122/README.md",
+    "file": "papers/nightfall_phase_retrieval_v7.pdf",
+    "range": null
+  },
+  {
+    "key": "finite-phase",
+    "title": "Exact Adaptive Phase Retrieval Over Finite Fields: Rank–Phase Decomposition and Optimal Query Packing",
+    "date": "2026-11-25",
+    "kind": "Preprint",
+    "record": 24521007,
+    "url": "https://zenodo.org/records/24521007",
+    "anchor": "https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/rank-phase-local-certificate-20261125/README.md",
+    "file": "papers/Exact_Adaptive_Phase_Retrieval_publication.pdf",
+    "range": null
+  },
+  {
+    "key": "fiber",
+    "title": "Beyond Common Information: Classical Simulation of Quantum Queries via Additive Fiber Multiplicity",
+    "date": "2026-11-25",
+    "kind": "Preprint",
+    "record": 24521630,
+    "url": "https://zenodo.org/records/24521630",
+    "anchor": "https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/paper-v-born-local-certificate-20261125/README.md",
+    "file": "papers/Beyond_Common_Information_Paper_V_v2.1.pdf",
+    "range": null
+  },
+  {
+    "key": "staged",
+    "title": "Staged Wyner Simulation and Tensor-Code Representation Obstructions",
+    "date": "2026-11-25",
+    "kind": "Preprint",
+    "record": 24522932,
+    "url": "https://zenodo.org/records/24522932",
+    "anchor": "https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/paper-vi-publication-20261125/README.md",
+    "file": "papers/NIGHTFALL_Paper_VI_v1.4_certified.pdf",
+    "range": null
+  },
+  {
+    "key": "architecture",
+    "title": "An Architecture of Knowing: Fundamental Limits of Observation, Representation, and Adaptive Decision-Making in Complex Systems",
+    "date": "2026-11-25",
+    "kind": "Prospectus",
+    "record": 24536165,
+    "url": "https://zenodo.org/records/24536165",
+    "anchor": null,
+    "file": "papers/An_Architecture_of_Knowing_Prospectus_v0.7.pdf",
+    "range": null
+  },
+  {
+    "key": "asr",
+    "title": "Localized Structural Information and Adaptive Spectral Restoration",
+    "date": "2026-11-30",
+    "kind": "Preprint",
+    "record": 24671292,
+    "url": "https://zenodo.org/records/24671292",
+    "anchor": "https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/2026-11-task-distinction-engineering/ADAPTIVE_SPECTRAL_RESTORATION_V4.md",
+    "file": "papers/NIGHTFALL_ASR_v4.3_Publication.pdf",
+    "range": null
+  },
+  {
+    "key": "shuffle",
+    "title": "Exact Forcing Thresholds for Consecutive Four- and Five-Shuffles in Permutations: Multiscale Certificates via Comparison Posets",
+    "date": "2026-12-01",
+    "kind": "Preprint",
+    "record": 24699759,
+    "url": "https://zenodo.org/records/24699759",
+    "anchor": "https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/2026-11-four-shuffle/README.md",
+    "file": "papers/Exact_Shuffle_Thresholds_v2_4.pdf",
+    "range": null
+  },
+  {
+    "key": "tensor",
+    "title": "Nonadaptive Classical Simulation of Tensor-Character Oracles via Nullity Spectral Projection",
+    "date": "2026-12-01",
+    "kind": "Preprint",
+    "record": 24704392,
+    "url": "https://zenodo.org/records/24704392",
+    "anchor": "https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/all-order-tensor-physical-20261125/README.md",
+    "file": "papers/NIGHTFALL_Tensor_Character_v4.0.pdf",
+    "range": null
+  },
+  {
+    "key": "causal",
+    "title": "Causal Observation under Correlated Inputs: Shared Information, Influence and Feedback",
+    "date": "2026-12-01",
+    "kind": "Preprint",
+    "record": 24707248,
+    "url": "https://zenodo.org/records/24707248",
+    "anchor": "https://github.com/d3lefts/d3lefts/tree/formalize/causal-observation-v1",
+    "file": "papers/Causal_Observation_v1.pdf",
+    "range": null
+  },
+  {
+    "key": "csp",
+    "title": "Causal Spectral Projection: Spectral Geometry, Equilibrium Dynamics, and Quantum Geometric Fluctuations",
+    "date": "2026-12-01",
+    "kind": "Preprint",
+    "record": 24707136,
+    "url": "https://zenodo.org/records/24707136",
+    "anchor": "https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/2026-11-26-csp-curvature-observability/README.md",
+    "file": "papers/CSP_v7.0.pdf",
+    "range": null
+  },
+  {
+    "key": "gbc",
+    "title": "Geometry Before Coherence: Sharp Reconstruction Thresholds, Decoherence Transitions, and Spectral Prices in Tensor-Code States",
+    "date": "2026-12-01",
+    "kind": "Preprint",
+    "record": 24706943,
+    "url": "https://zenodo.org/records/24706943",
+    "anchor": "https://github.com/d3lefts/d3lefts/blob/main/research/nightfall/geometry-before-coherence/manuscript/Geometry_Before_Coherence_v4.1.tex",
+    "file": "materials/NIGHTFALL_Complete_Reader_20.pdf",
+    "range": [
+      343,
+      354
+    ]
+  },
+  {
+    "key": "self",
+    "title": "You Are Living in a Computer Simulation: A Mathematical Theory of Global Self-Projection",
+    "date": "2026-12-07",
+    "kind": "Preprint",
+    "record": 24917114,
+    "url": "https://zenodo.org/records/24917114",
+    "anchor": null,
+    "file": "papers/Global_Self_Projection(3).pdf",
+    "range": null
+  },
+  {
+    "key": "efsc",
+    "title": "Effective Finite Structural Classification: Torsion Cosets, High Powers and Polynomial Injectivity over Number Fields",
+    "date": "2026-12-20",
+    "kind": "Preprint",
+    "record": 25438789,
+    "url": "https://zenodo.org/records/25438789",
+    "anchor": null,
+    "file": "materials/NIGHTFALL_Complete_Reader_20.pdf",
+    "range": [
+      191,
+      201
+    ]
+  },
+  {
+    "key": "calculus",
+    "title": "The Calculus of Structure",
+    "date": "2026-12-23",
+    "kind": "Preprint",
+    "record": 25568388,
+    "url": "https://zenodo.org/records/25568388",
+    "anchor": null,
+    "file": "materials/NIGHTFALL_Complete_Reader_20.pdf",
+    "range": [
+      202,
+      250
+    ]
+  },
+  {
+    "key": "branch",
+    "title": "Branch to Find, Magic to Hide: Exact Prices for Adaptive Retrieval and Local Memory",
+    "date": "2026-12-23",
+    "kind": "Preprint",
+    "record": 25578564,
+    "url": "https://zenodo.org/records/25578564",
+    "anchor": null,
+    "file": "materials/NIGHTFALL_Complete_Reader_20.pdf",
+    "range": [
+      310,
+      342
+    ]
+  }
+]

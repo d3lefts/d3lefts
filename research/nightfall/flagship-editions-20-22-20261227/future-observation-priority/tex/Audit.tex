@@ -1,0 +1,51 @@
+\input{design}
+\newcommand{\seriesname}{Priority study \enspace / \enspace 27 Dec 2026}
+\newcommand{\shorttitle}{The price of a future observation \enspace / \enspace Edition 20, Theorem B \enspace / \enspace Research note 1.0}
+\hypersetup{pdftitle={The nonmonotonic price of a future observation | Priority study},pdfauthor={NIGHTFALL Research | AI-assisted research note}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\sumalink}{\href{https://www.union-matematica.org.ar/suma2019/files/10-8-037.pdf}{SUMA 2019, p.~1}}
+\newcommand{\webart}{\href{https://doi.org/10.21711/231766362021/rmc484}{Theorem 3.1 (2021)}}
+\newcommand{\poster}{\href{https://www.lawcg.mat.br/lawcg20/posters/lawcg20_posters.pdf\#page=31}{LAWCG 2020 poster}}
+\begin{document}\setup\fontsize{11.85}{15.55}\selectfont
+\pdfbookmark[0]{Verdict}{p01}
+\eyebrow{01 \quad / \quad Global literature check \quad / \quad Quantum information}
+{\bfseries\fontsize{28}{32}\selectfont The price of a future observation\par}
+{\large\sffamily\color{slate}Which part of the nine-qubit result appears new?\par}
+\smallskip
+\halfline
+\sub{The strongest claim is the exact nine-qubit optimum}
+The search found no earlier source deriving the two minimum purchase curves for the same nine sites, marginal restrictions, intervention family and adversarial errors. Their force comes from proving optimality against every decoder while supplying menus that attain it.
+
+\sub{The extra cost can disappear and return}
+A buyer chooses reports before learning which operation will be performed. The bars count how many \emph{additional} reports the buyer needs to preserve that option. Each total cost rises with reliability. The difference between them falls all the way to zero for eleven budgets in a row.
+\begin{center}
+\begin{tikzpicture}[x=.634cm,y=.102cm,font=\sffamily\scriptsize]
+\foreach \v in {0,9,18,27}{\draw[line](.45,\v)--(22.55,\v);\node[left,slate]at(.4,\v){\v};}
+\foreach \x in {1,...,22}{\node[below,slate]at(\x,-.55){\x};\fill[teal](\x,0)circle(1.45pt);}
+\foreach \x/\v in {7/4,8/6,9/2,21/18,22/27}{
+\fill[copper](\x-.33,0)rectangle(\x+.33,\v);
+\node[above,copper,font=\sffamily\bfseries\small]at(\x,\v){\v};}
+\draw[teal,thin] (10,4)--(10,5)--(20,5)--(20,4);
+\node[above,teal]at(15,5.4){Eleven budgets at zero};
+\node[below right]at(22.55,-.55){$q$};
+\end{tikzpicture}
+\end{center}
+\mini{One unit of $q-1$ allows one announced loss. Two units allow one hidden replacement. A report is a full exact marginal. The axis ends at the last feasible budget. At $q=8$, readiness adds six reports to a base of 24. At $q=10$, it adds nothing to a base of 42.}
+
+\note{\bd{A broad claim has a clear precedent.} A formula announced at \sumalink{} already yields the sequence $0,1,0,1$ when two nested cyclic covering tasks are compared. The comparison is derived here. The authors studied domination on graphs.}
+
+\sub{Two checks that change the interpretation}
+Both bands survive fractional covering, so integrality alone cannot explain them. Conversely, a larger system with commuting targets can reproduce every cost in both columns. These are mathematical controls constructed for this study. They isolate what the price curve can establish about the physics.
+
+\mini{Prepared for Devin J. Wright \enspace / \enspace NIGHTFALL Research \enspace / \enspace Provisional assessment}
+\input{case}
+\input{prior}
+\input{neighbors}
+\input{cuts}
+\input{frac}
+\input{commute}
+\input{match}
+\input{pulse}
+\input{trail}
+\end{document}

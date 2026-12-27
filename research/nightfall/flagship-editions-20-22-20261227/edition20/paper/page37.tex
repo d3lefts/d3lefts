@@ -1,0 +1,24 @@
+\npage{37}{VIII \quad / \quad Robustness \quad / \quad New result}{A price that survives small errors}
+The proof of Theorem B has a useful margin. A purchase below the stated minimum fails by a \emph{strictly positive} gap. Every upper witness has finite sensitivity to perturbations. Put the two facts together and a region of the price diagram survives even when the clean reports are only approximate.
+
+\note{\bd{Corollary C.} Allow independent clean trace-distance errors at most $\epsilon$ in addition to $s$ erasures and $t$ replacements. At every tolerance $b$ satisfying
+\[
+             \frac49+\frac{47}{24}\epsilon\ \le b\
+                     <\frac{2{,}113{,}508}{4{,}754{,}535},
+\]
+the two minimum purchases are exactly the two columns of Theorem B, including impossibility for $q\ge23$. The interval is nonempty for $0\le\epsilon<9152/223463145$.}
+
+\sub{Proof}
+The exact lower-bound records are still allowed. Every deficient purchase misses a required separating set after fewer than $q$ deletions. The smaller of the two obstructing half-gaps is the right endpoint above, since $8/17$ is larger.
+
+On the upper side, each term in a certified score $G/(18d)$ has the form $g_\alpha P_\alpha/(18d)$ with $P_\alpha$ a Pauli string of norm one. Read it in any one covering clean report. Trace duality bounds the change by $2\epsilon|g_\alpha|/(18d)$. Ignore the identity coefficient, which needs no data. Direct integer summation over the 104 witnesses gives
+\[
+                 \max_G\frac{\sum_{\alpha\ne I}|g_\alpha|}{9d}
+                              =\frac{47}{24}.
+\]
+For the identity and aligned pullback of $L$, each of nine terms has operator norm at most one and coefficient $1/18$. Their slope is at most one. Unitary input rotations preserve trace distance. Apply Proposition A after each possible deletion. \hfill$\square$
+
+\sub{A wider interval at three reports}
+The four scores on page 11 alone have maximum slope $7/4$. Thus at $q=1$ exactly the same 54 triples work whenever $4/9+7\epsilon/4\le b<122444/267097$. This certifies a price and a set of designs. It does not identify the smallest attainable error at each positive noise level.
+
+\mini{Both endpoints are operational. The lower inequality includes equality. The upper one is strict. The companion computes these margins using rational arithmetic in \texttt{stability.py}.}

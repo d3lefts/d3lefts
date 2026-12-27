@@ -1,0 +1,29 @@
+PASS manifest
+PASS bundled offline viewer matches sources
+depth words one_zero two_zeros forced_click
+0 1 0 0 0
+1 6 0 0 0
+2 36 0 0 0
+3 216 0 0 0
+4 1296 0 0 0
+5 7776 60 0 0
+6 46656 804 0 0
+7 279936 7152 36 0
+8 1679616 55440 564 0
+9 10077696 399324 6504 0
+PASS exhaustive exact lower bounds through depth nine and ten-call word
+PASS Kraus completeness, square root, phase and fourth power
+PASS orientation characteristic polynomial (q - 1)*(10*q**2 + 3*q + 10)/10
+PASS exact probe density, unit trace and zero output overlap
+PASS pair distinctions via guard, support and orientation 108 36 9
+PASS four-way local Bell effect error exactly 1/4
+PASS word 5 residue [85, 38, 240] mod 243 quiet fraction 3/8
+PASS word 7 residue [328, 767, 2184] mod 2187 quiet fraction 1/4
+PASS word 10 residue [33460, 12674, 42438] mod 59049 quiet fraction 0
+PASS browser arithmetic compared to SymPy for 22 prefixes and 729 addresses
+PASS coherent Zeno recurrence on rational rotations, 6 matrix comparisons
+PASS count of exhaustive words through length 9 12093235
+PASS randomized-encoder packing constant and volumes for depths 1 through 60
+PASS self-delimiting control-tree round trips 200
+PASS binary glTF 5832 addresses and 69984 outward triangles
+SHA256 b6418bba54dc5f8ce5416decdf2c8e8cd065974f0cab1ae71377b3b9873f0061

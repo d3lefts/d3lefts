@@ -1,0 +1,11 @@
+extension 0 demands 9 reports per demand -> frequency {22: 9}
+extension 1 demands 45 reports per demand -> frequency {7: 9, 9: 36}
+extension 2 demands 78 reports per demand -> frequency {2: 36, 3: 36, 4: 6}
+extension 3 demands 36 reports per demand -> frequency {0: 18, 1: 18}
+extension 4 demands 9 reports per demand -> frequency {0: 9}
+extension 5 demands 1 reports per demand -> frequency {0: 1}
+h=1 report types (corner, arm) [((0, 0), 337), ((0, 1), 36), ((0, 2), 36), ((0, 6), 6), ((1, 0), 9), ((1, 1), 36), ((1, 8), 18)]
+maximal-region optimum menus at extension one 176
+PASS k=0 prices 3q to 8, then 9q-48 to 22
+PASS k=1 prices 9,18,27,36,48,60,87
+PASS k=2 prices 18,54. Infeasible at extensions 3 through 5.

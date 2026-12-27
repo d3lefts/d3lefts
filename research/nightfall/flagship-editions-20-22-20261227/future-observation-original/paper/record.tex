@@ -1,0 +1,24 @@
+\npage{02}{The common principle}{What must a record preserve?}
+Let $x$ be a preparation and $p$ an admitted program, including the choice of readout. Write $F_p(x)$ for the real response, such as an expectation. The complete object is the table
+\[
+                         (x,p)\longmapsto F_p(x).
+\]
+Rows describe what can be learned about a preparation. Columns describe what a controller can make happen. A measurement setting, an acquired report, a physical instruction and a symbol carrying its address have different prices.
+
+\sub{Theorem 1 \quad Choosing the record before the program}
+Fix a family $\Pcal$ of programs and a finite menu of reports. For a purchased subset $U$, let $Y_U(x)$ be the possible received records. Allow arbitrary classical decoding after $p$ is announced. For bounded real responses the optimal uniform error is
+\[
+ R_{\Pcal}(U)=\frac12
+ \sup_{\substack{x,x'\\Y_U(x)\cap Y_U(x')\ne\varnothing}}\ 
+ \sup_{p\in\Pcal}|F_p(x)-F_p(x')|.                       \tag{1}
+\]
+\textit{Proof.} A common record forces the same prediction for a fixed program, giving the lower bound. At each possible record and program take the midpoint of the infimum and supremum of the compatible answers. This attains the bound. \hfill$\square$
+
+For exact records this is half the diameter of the worst fibre in the metric of future responses, allowing distance zero for different preparations. At zero error the coarsest sufficient record identifies precisely the identical rows. For deterministic state updates, if the program family contains the identity and is closed under prepending an allowed operation, equality survives every such operation. This gives predictive closure. Equality across \emph{different} paths with the same endpoints requires the additional agreement of those columns.
+
+\sub{The certificate and the program}
+When each column meets the compact convex hypotheses of Study 00, Theorem 8, it has an affine certificate. A common purchase at tolerance $b$ must contain the union of the supports of a choice of such certificates, one per column. Minimize cost over those choices. The same menu can therefore serve many future questions with different decoders.
+
+Conversely, a deterministic message that merges two programs cannot approximate both below half their maximum response difference. In the open-slot task the responses include every physical tester. Its 18 guarded calls on three wires are pairwise perfectly distinguishable at $z=(-3+4i)/5$, so $18^n$ words require $18^n$ messages below error $1/2$. At unit rate $9<18\le27$ forces three trit streams. \emph{One} physical instrument generates the calls.
+
+\mini{Equation (1) generalizes the static midpoint argument to a family of announced questions. It does not assert that a jointly physical channel decoder always realizes independent scalar midpoints.}

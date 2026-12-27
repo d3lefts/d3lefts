@@ -1,0 +1,18 @@
+\npage{06}{I \quad / \quad Certificates}{The price of a scalar answer}
+Consider one fixed program. Suppose the possible tuples $(a_1,\ldots,a_m,g)$ of report values and true answer form a nonempty compact convex set $K$ in finite-dimensional real normed spaces. Write $\osc_K u=\max_K u-\min_K u$. In the clean model, independent radii $\epsilon_i$ give
+\[
+ R(U)=\min_{f_i}\left\{\tfrac12\osc_K
+       \Big(g-\sum_{i\in U}f_i(a_i)\Big)
+                  +\sum_{i\in U}\epsilon_i\norm{f_i}_*\right\}.       \tag{3}
+\]
+Here $f_i$ are real linear functionals. Center the residual interval to get the additive constant of an optimal estimate.
+
+\sub{Derivation}
+Let $C$ be the compact convex set of received values and true answers. It is the projection of $K$ enlarged by the independent error balls. The symmetric convex difference body $B=(C-C)/2$ has a norm on its linear span given by the gauge of $B$. The largest $r$ with $(0,r)\in B$ is the midpoint error in (1).
+
+If the vertical line belongs to the span, the height functional on that line has norm $r$. Extend it with the same norm by Hahn--Banach and extend linearly to the ambient space. If the line misses the span except at zero, choose the functional zero on the span and equal to height on the line. In either case it is $g-\sum f_i(a_i)$ on the enlarged coordinates and has supremum $r$ over $B$. Expanding its support function gives (3). Conversely each such affine rule incurs at most its displayed cost. \hfill$\square$
+
+\sub{How to use the formula}
+For fully announced programs, each column can have its own witness. Buy a minimum-cost union of witness supports meeting the common tolerance. With damage, choose witnesses separately for each surviving menu in Proposition A. Lower bounds come from incompatible answers on indistinguishable inputs.
+
+\mini{For density matrices and Hermitian scores with exact marginals, the residual cost is half the spectral width. Identity shifts center it. This explains why the upper checks later use a two-sided operator inequality. See Study 00, Theorem 8.}

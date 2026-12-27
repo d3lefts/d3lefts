@@ -1,0 +1,20 @@
+\npage{24}{V \quad / \quad Programming}{When is the third stream worth paying for?}
+Open a time slot on three wires. A call specifies an ordered pair and one of three guards, always execute, execute on flag zero, or execute on flag one. The tester supplies the flag and input and keeps the output wires. Thus $18$ letters are available. Distance is the largest half trace distance of the two output states, allowing a reference. Error is judged separately in each open slot.
+
+\sub{A phase-dependent price}
+For the instrument of page 10 set
+\[
+ c=\frac{\operatorname{Re}z+\operatorname{Im}z-1/2}{2},
+ \qquad \delta(z)=\sqrt{1-\max\{c,0\}^2}.
+\]
+With a deterministic encoder and private randomness at the decoder, two parallel trit streams for $n$ slots and $b$ extra trits have optimal worst-slot error $\delta(z)/2$ whenever $2^n>3^b$. Three streams give zero error.
+
+\textit{Proof.} Two different guards can be separated perfectly by a flag enabling just one call and the input $111$. For distinct unordered pairs with the same guard, enable both and place ones exactly on one pair. Its reset gives all zeros. The other leaves an untouched one. Opposite orientations share the click map. On the quiet three-dimensional input space let $U=R\oplus z$, where $R$ is the two-dimensional block of $A_z$, and let $S$ exchange $01,10$. Direct multiplication gives
+\[
+       \det(tI-U^\dagger SUS)=(t-1)(t^2-2ct+1).
+\]
+The difference depends only on the quiet block, so one can put all mass there. The smallest overlap modulus is the distance from zero to the convex hull of those three eigenvalues, equal to $\max(c,0)$. Pure-state trace distance gives $\delta(z)$. A reference cannot enlarge that numerical range.
+
+There are more words than messages since $18^n>9^n3^b$. A collision costs at least half the minimum pair distance in a differing slot. Transmit the unordered pair and guard and randomize the orientation uniformly to attain the bound. \hfill$\square$
+
+\note{At $z=(-3+4i)/5$ the error is $1/2$. At $z=1$ it is $\sqrt{15}/8$. The test can depend on the two competing calls. It need not identify all 18 in one experiment.}

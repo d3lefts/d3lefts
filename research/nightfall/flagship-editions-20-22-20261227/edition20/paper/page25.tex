@@ -1,0 +1,22 @@
+\npage{25}{V \quad / \quad Instruments}{From a reset to coherent control}
+Use the two-outcome instrument on page 10. The quiet outcome is $A_z$ and a click resets the pair via $B$. A stock of uninitialized wires, pair addressing, a record of clicks and classical control are resources in addition to the single instrument type.
+
+\sub{Three working wires and no replacements}
+For every fixed unit phase the sharp worst-case lengths on three arbitrary wires, with output wires chosen from the outcome record, are as follows. Each entry $ij$ gives the two ports in execution order.
+
+\begin{center}
+\small\begin{tabular}{@{}lcl@{}}\toprule
+Guarantee & Calls & All-quiet path \\\midrule
+One zero & 5 &\texttt{12 13 23 23 13}\\
+Two zeros & 7 &\texttt{12 13 23 23 13 13 23}\\
+At least one click & 10 &\texttt{12 31 23 23 31 21 32 32 21 13}\\\bottomrule
+\end{tabular}
+\end{center}
+Stop on a click. The quiet products have support in the first four, first two or no output rows respectively. Conversely any policy has a single quiet path. The phase audit tests all shorter paths up to relabeling by ruling out common nonzero polynomial roots of forbidden output entries. It covers $2{,}015{,}540$ representatives. The numerical search alone would not settle every phase.
+
+\sub{A sufficient regime for finite instruments}
+A zero on the first port gives $R$ on the second. Four calls against a blank give $\operatorname{diag}(1,z^4)$ on the first. These rotations generate a dense single-qubit group up to phase when $z^{16}\ne1$, including $z=e^{4\pi i/3}$. For the finite-order argument see the phase audit, page 7.
+
+Rotate a blank auxiliary qubit by the real angle $\pi/N$ each round, then test each of two data wires against it four times. After $N$ rounds and phase correction the quiet matrix on the data is $\operatorname{diag}(-1,h,h,h)$ with $h=\cos^N(\pi/N)$. Keeping a fallback on clicks gives error at most $1-h+(1-h^2)/2\le\pi^2/N$, before rotation synthesis. This supplies an entangling gate. Dilation gives approximation of finite instruments, allowing fresh working wires and feedback.
+
+\mini{Study B and its phase audit give the construction and its bounds. The excluded phases are outside this sufficient argument. Universal approximation requires a resource budget that can grow.}

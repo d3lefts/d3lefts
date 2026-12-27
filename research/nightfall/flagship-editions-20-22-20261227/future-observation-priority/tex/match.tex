@@ -1,0 +1,22 @@
+\npage{08}{Audit result II \quad / \quad A matched comparison}{All 22 pairs of costs can be copied}
+\bd{Proposition.} There is a 62-qubit instance of the construction on page 7, with 478 distinct regions and just one optional ordered pair, whose two price curves agree exactly with page 2. The tolerance can remain $4/9$.
+
+\sub{Reuse the original separating sets}
+Give the labels the names of the 478 original regions. Use the nine sets $A_i$ and the 36 sets $C_j$ from page 5 and define
+\[
+ B_0=\bigcup_{j=1}^{36} C_j,\qquad
+ D_j=C_j\cup(U\setminus B_0).
+\]
+Exactly 135 labels belong to $B_0$. By construction $D_j\cap B_0=C_j$. The 45 mutually exclusive branches need six selector qubits. The two ports, 45 data qubits and nine tag qubits bring the total to 62.
+
+\bd{Enlarged price.} The lemma requires all $A_i,C_j$. Every $D_j$ is redundant here. The lower bound on page 5 applies, and the 22 archived optimal menus meet every quota. Hence the enlarged price is exactly $P_1$.
+
+\bd{Static price.} The $A_i$ imply the original static lower bound. We must attain it while also hitting all $D_j$.
+\begin{itemize}\setlength{\itemsep}{2.5pt}\setlength{\parskip}{0pt}
+\item For $q\le6$, take the corresponding enlarged menu.
+\item At $q=7,8$, take all 18 labels of type $(3,12)$ and one or both parallel triples of type $(3,0)$. Each $A_i$ gets six hits plus one per triple. Every $D_j$ gets six hits plus three per triple.
+\item For $q=9,\ldots,22$, take all 24 labels of rectangle degree three. For each $A_i$, choose $q-8$ of its 14 single-rectangle labels, taking the five of type $(1,0)$ first. These choices are disjoint. Every $D_j$ receives at least $12+9\min(q-8,5)\ge q$ hits.
+\end{itemize}
+The purchase counts are $3q$ or $9q-48$ as required. The same size-22 sets prevent further redundancy. \hfill$\square$
+
+\note{\bd{What this comparison preserves.} Both price columns, the number of labels, the tolerance and the local channel law agree. The new instance was engineered from the original incidence data. It does not simulate the nine-site dynamics or prove that every nine-site menu works whenever it meets the quotas.}

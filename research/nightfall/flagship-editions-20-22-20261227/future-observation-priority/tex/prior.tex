@@ -1,0 +1,22 @@
+\npage{03}{Closest published consequence}{An earlier formula gives the reversal}
+\bd{The reference.} V. A. Leoni, M. P. Dobson and M. I. Lopez Pujato gave the exact web-graph domination formula in \emph{Upla dominaci\'on en grafos webs}, \sumalink. See also Dobson, Leoni and Lopez Pujato, \emph{$k$-tuple and $k$-tuple total dominations on web graphs}, \emph{Matem\'atica Contempor\^anea} 48, 31--41, \webart. Their \poster{} tabulates the radius-four case below.
+
+\sub{Compare the same 15 sites under two specifications}
+Select a subset of a circle of 15 sites. Every cyclic window of length 11 must contain at least $q$ selected sites. The expanded task also imposes this condition on every window of length 9. The shorter windows imply the longer ones. These are closed neighborhoods of radii 5 and 4. For $1\le q\le 9$ the published formula gives
+\[
+        C_0(q)=\lceil15q/11\rceil,\qquad C_1(q)=\lceil15q/9\rceil.
+\]
+\begin{center}\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+$q$&1&2&3&4&5&6&7&8&9\\\midrule
+$C_0$&2&3&5&6&7&9&10&11&13\\
+$C_1$&2&4&5&7&9&10&12&14&15\\
+\textcolor{copper}{$C_1-C_0$}&0&1&0&1&2&1&2&3&2\\\bottomrule
+\end{tabular}\end{center}
+For a direct verification, each purchase occurs in $\ell$ windows of length $\ell$. Counting incidences forces at least $k=\lceil15q/\ell\rceil$ purchases. Buy at site $i$ when $\lfloor(i+1)k/15\rfloor-\lfloor ik/15\rfloor=1$. This periodic binary word has $k$ ones per period and at least $\lfloor\ell k/15\rfloor\ge q$ in every window, by telescoping.
+
+\sub{Give the comparison an observation interpretation}
+Use two layers of 15 classical bits. Report $r$ supplies the layer-zero bits whose length-11 windows contain $r$ and the layer-one bits whose length-9 windows contain $r$. The task is to recover layer zero, with the option to swap the layers before asking. Repetition corrects $s$ losses and $t$ substitutions at $q$ hits per bit. Flipping an undercovered bit proves necessity by the collision argument on page 5. For a single scalar version, include a common index in every report and use arbitrary probability distributions on the index and bits. Predict the mean of the indexed sign. A fixed index and opposite signs give a gap of two, even at tolerance $4/9$.
+
+\note{\bd{Attribution.} Subtracting the costs and giving them a future-choice interpretation are deductions in this audit. The older formula makes the broad phenomenon accessible without the nine-qubit construction.}

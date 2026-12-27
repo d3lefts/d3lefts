@@ -17,6 +17,8 @@ Retained source manifests verify only exact selected archive members, not absent
 
 - [Arithmetic determination over number fields](arithmetic-determination-number-fields-20261227/README.md): exact one-report local/global price correction, ideal-class tensor-price periodicity, quadratic unit-minor boundary, and Edition 21.1 reconciliation of surviving modules, edit ideals and paired composition. Exact number-field and valuation checks archived; independent written review and priority assessment pending.
 
+- [Editions 20–22 and priority/review evidence](flagship-editions-20-22-20261227/README.md): 293 exact original text members selected from seven verified source packages, including 21.1 and 22, author-side Lean receipts, independent Edition 20 audit and fresh Edition 22 core replay; source index and original manifest identities retained. Publication status unchanged.
+
 ## December external intake index — 36 dated source notes
 
 - [2026-12-05 MIYAMOTO ABC](external-ingestions/2026-12-05_MIYAMOTO_ABC.md)

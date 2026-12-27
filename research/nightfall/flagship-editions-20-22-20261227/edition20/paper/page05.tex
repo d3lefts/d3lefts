@@ -1,0 +1,21 @@
+\npage{05}{I \quad / \quad The decision before the question}{How many disagreements survive?}
+A menu has finitely many reports $i$. Preparation $x$ supplies one value $A_i(x)$ per bought report. A clean reading can be anywhere in its closed norm ball of radius $\epsilon_i$. The errors may be chosen independently. Up to $s$ whole reports may disappear, with their positions announced. Any $t$ or fewer surviving blocks can be replaced by arbitrary values. Each block is bought at most once.
+
+\sub{Separation with a message}
+A deterministic controller knows the program and sends a label $c(p)$ independent of the preparation. Set
+\[
+ D_U(x,x')=\{i\in U:\norm{A_i(x)-A_i(x')}>2\epsilon_i\},
+ \qquad q=1+s+2t .
+\]
+\noindent\bd{Proposition A.} With bounded real answers the optimal worst-case error is
+\[
+ \frac12\sup_{\substack{x,x',\,p,p'\\c(p)=c(p')\\|D_U(x,x')|<q}}
+                       |F_p(x)-F_{p'}(x')| .                 \tag{2}
+\]
+In particular, if the program is fully announced, a purchase attains tolerance $b$ precisely when it still attains $b$ with clean balls alone after deleting \emph{any at most $q-1$} purchased blocks.
+
+\textit{Proof.} If a received record is possible on both inputs, every separating block was erased or altered in at least one account. There are at most $s+2t$ such blocks. Conversely erase up to $s$ of the separating blocks and split those left into two groups of size at most $t$. On each group write the first or second true value, so that just one account needs replacement. Every other block accepts its common midpoint. This constructs the shared record. Apply the scalar interval argument of Theorem 1 to the record and label together.
+
+With the program announced, failure means that some pair giving a gap above $2b$ has at most $q-1$ separating blocks. Deleting precisely those blocks is a clean failure. Conversely a clean failure after deletion supplies such a pair. \hfill$\square$
+
+\note{\bd{Why the deletion test helps.} It certifies tolerance to hidden replacements without locating a single bad report. The final rule takes the midpoint over all compatible accounts. A different clean estimate may work after each deletion.}

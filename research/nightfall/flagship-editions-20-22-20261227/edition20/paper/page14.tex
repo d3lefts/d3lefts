@@ -1,0 +1,22 @@
+\npage{14}{III \quad / \quad Theorem B \quad / \quad Counting}{Why the extra cost comes back}
+Let $r$ count purchased reports that contain a rectangle. Each covers at most three, and only $24$ can cover three. All others counted by $r$ cover one. Consequently
+\[
+                 r\ge\max\{3q,9q-48\},\qquad q\le22 .
+\]
+There are eight parallel families of three reports covering all rectangles once, four in each orientation. After taking all eight, add single-rectangle reports independently, up to fourteen per rectangle. This proves the static formula and the common impossibility threshold.
+
+\sub{The middle range}
+Let $a$ count the 18 possible maximal reports, $b$ the six bare strips, and $j$ everything else purchased. The two rows of the inventory imply
+\[
+               3(a+b)+j\ge9q,\qquad 12a+10j\ge36q.
+\]
+For $q=7,8,9$, enumerate $0\le a\le18$, $0\le b\le6$ with $0\le j<5q-10-a-b$. The only surviving tuple $(q,a,b,j)$ is $(7,18,2,4)$.
+
+Every intervention set sees six of the 18 maxima by symmetry, and none of the bare strips. The last four reports must together meet all $36$ sets. All four must have degree ten, since $10+10+10+4<36$. Represent each degree-ten report by the bit vector of its incident sets. None of the $\binom{36}{4}=58{,}905$ fourfold unions is full. This rules out the remaining tuple.
+
+\sub{The last two budgets}
+Each intervention set contains $20$ reports with a rectangle and three without one. Restrict the $36$ sets to those last reports. The resulting triples are exactly all four triples in each of nine disjoint four-element blocks. The checker constructs the blocks by joining co-occurring reports and verifies this equality of families.
+
+At $q=21$ every triple must be hit once, requiring two reports per block. At $q=22$ every triple must be hit twice, requiring three. These purchases are additional to $r$. They give $141+18=159$ and $150+27=177$. All claimed lower bounds now follow.
+
+\mini{One decisive feature is that the last 36 useful reports contribute nothing to the rectangle count. They preserve information that only the later choice can use.}

@@ -1,0 +1,28 @@
+PASS archive manifest
+PASS grid.txt
+PASS menu.txt
+PASS verify.txt
+PASS crosscheck.txt
+PASS check_menu.txt
+PASS transition.txt
+PASS test_transition.txt
+PASS profile.txt
+PASS arity.txt
+PASS certs.txt
+PASS arithmetic checks and source archive
+PASS legacy_price.txt
+PASS legacy_negative.txt
+PASS legacy_second.txt
+PASS legacy_stability.txt
+PASS explicit failing deletion and matching table for every finite budget
+PASS lean.log
+PASS capacity.log
+PASS legacy_Price.lean.log
+PASS lab.txt
+Built 825 pages with 959 outline entries
+PASS 42 pages and 48 outline entries
+PASS 825 pages and 959 outline entries
+PASS 17 publication links and crosswalk
+PASS 42 source pages matching text, rendered pages and 127 destinations
+PASS 4 source pages matching text, rendered pages and 7 destinations
+PASS 779 source pages matching text, rendered pages and 4834 destinations

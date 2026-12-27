@@ -1,0 +1,30 @@
+PASS SHA256SUMS
+PASS static residual and indistinguishable pairs, half-gaps 4/9 and 8/17
+PASS static triple enumeration, 128 triples including 54 fully extended
+PASS upper case 3 -1 scale 8 terms 37 all 128 spectator blocks
+PASS upper case 4 3 scale 32 terms 37 all 128 spectator blocks
+PASS upper case 4 4 scale 8 terms 39 all 128 spectator blocks
+PASS upper case 4 5 scale 16 terms 38 all 128 spectator blocks
+PASS lower pair, Tr(C), Tr(K), Tr(72 Phi*(T) K) 17094208 0 564221952
+certified half-gap 122444/267097 > 4/9
+PASS 19200 principal minors, all integer
+PASS 3888 choice/order combinations and 74 excluded triples
+PASS 128 -> 54, unrestricted states, exact marginals, at most one specified unconditioned call
+extension 0 demands 9 reports per demand -> frequency {22: 9}
+extension 1 demands 45 reports per demand -> frequency {7: 9, 9: 36}
+extension 2 demands 78 reports per demand -> frequency {2: 36, 3: 36, 4: 6}
+extension 3 demands 36 reports per demand -> frequency {0: 18, 1: 18}
+extension 4 demands 9 reports per demand -> frequency {0: 9}
+extension 5 demands 1 reports per demand -> frequency {0: 1}
+h=1 report types (corner, arm) [((0, 0), 337), ((0, 1), 36), ((0, 2), 36), ((0, 6), 6), ((1, 0), 9), ((1, 1), 36), ((1, 8), 18)]
+maximal-region optimum menus at extension one 176
+PASS k=0 prices 3q to 8, then 9q-48 to 22
+PASS k=1 prices 9,18,27,36,48,60,87
+PASS k=2 prices 18,54. Infeasible at extensions 3 through 5.
+PASS crossing update, quiet and reset contributions, 3 interpolation phases
+PASS 2628 program pairs, 32 squared-norm forms, uniform lower bound > 32 at scale 72
+PASS 73 distinct messages required below 1/36, hence 4 fixed-length trits
+PASS rejected bad_upper_norm
+PASS rejected readable_lower_term
+PASS rejected indefinite_envelope
+PASS rejected missing_upper_case

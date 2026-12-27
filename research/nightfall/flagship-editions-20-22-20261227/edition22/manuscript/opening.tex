@@ -1,0 +1,50 @@
+\pp{02}{ABSTRACT}{What does a record settle?}
+{\large Two states can give the same reports and still disagree about the quantity we want. Which reports separate them? What would those reports cost? How many examples of such disagreements would prove the price?}\par
+\halfline
+\textbf{Distinguishability is relative to the question.} The same pairs of states answer all three questions. Give each pair the set of reports that distinguish it and half the difference between its two answers. Keep the largest differences that cannot already be explained by smaller sets. We prove that the remaining weighted sets determine the worst recovery error of every purchase, the least price at every tolerance, and the indispensable obstructions to complete certification. Conversely, clean purchase decisions at two price levels recover the entire weighted family.
+
+For bounded scalar questions this equivalence is exact under absolute loss, independent report uncertainty and arbitrary decoding. It survives located erasures and adversarial substitutions. For more general decisions we give sharp bounds governed by the number of cases needed to expose a conflict. We realize every such finite profile with one quantum observable. At a fixed tolerance we realize the same purchase and proof decisions by integer multiples of a single unknown group element.
+
+\sub{A price and two proofs}
+On two grids of nine qubits, require every necessary distinction to survive the loss of 64 reports. Each report is an exact joint marginal. Three numbers describe the optimal experiment at the exact endpoint.
+\begin{center}
+\begin{tabularx}{.97\linewidth}{@{}rY@{}}
+\toprule
+\bd{603} & reports suffice and fewer cannot work.\\
+\bd{27} & pairs of states are necessary and sufficient to rule out every cheaper purchase.\\
+\bd{81} & pairs are necessary and sufficient to decide every purchase, including expensive failures.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The shorter proof has a structure of its own. For any number of grids we characterize equality in a price-certificate bound by the existence of a ternary orthogonal array. The 27 highlighted points on the cover specify the state pairs that prove the price of 603.
+
+\refnote{Devin J. Wright \enspace / \enspace NIGHTFALL Research \enspace / \enspace 27 December 2026\\
+Edition 22. Research manuscript with proofs, reproducible finite checks and selected Lean lemmas. The new arguments await independent review.}
+
+\pp{03}{GUIDE}{One relation, three questions}
+Suppose two possible worlds disagree by more than the tolerated error allows. Each admissible report either separates them or leaves them compatible. List the reports that separate them. This list is one row of a table. Reading down a column tells us which disagreements a report resolves.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.68cm]
+\foreach \a/\b in {0/A,1/B,2/C,3/D} {\node[font=\sffamily\small\bfseries,text=slate] at (\a,0){\b};}
+\foreach \a in {1,2,3}{\node[anchor=east,font=\sffamily\small] at (-.6,-\a){pair \a};\foreach \b in {0,...,3}{\draw[line] (\b,-\a) circle[radius=3pt];}}
+\foreach \a/\b in {0/1,1/1,1/2,2/2,2/3,3/3}{\fill[teal] (\a,-\b)circle[radius=3pt];}
+\draw[copper,rounded corners=3pt] (.68,.43) rectangle (2.32,-3.51);
+\node[anchor=west,text width=7.9cm,align=left,font=\small] at (4.2,-1.55){Buy B and C. Every pair is separated. Two reports are necessary because the first and third rows are disjoint. The middle row matters for a different purchase. A and D would miss it.};
+\end{tikzpicture}
+\end{center}
+\bd{Recovery} fixes the columns and asks which differences remain. \bd{Optimization} fixes the allowed differences and prices the columns needed to eliminate the others. \bd{Certification} selects enough rows to prove a conclusion about those columns. For unit costs in the diagram, two rows prove the price and three describe the whole decision rule.
+
+\sub{Reading paths}
+\begin{tabularx}{\linewidth}{@{}p{26mm}Y@{}}
+\toprule
+\p{4}--11 & \textbf{The equivalence.} Recovery, prices and certificates, with quantum and arithmetic realizations.\\
+\p{12}--23 & \textbf{The experiment.} From 478 labels to three reports. Damage, a change in the target, and exact proof lengths.\\
+\p{24}--30 & \textbf{The mathematical record.} How probability laws, codes, algebra and proof systems refine the relation.\\
+\p{31}--36 & \textbf{The physical record.} Future questions, dynamics, clocks, gravity and the domain of a quantum state.\\
+\p{37}--38 & \textbf{Beyond pairs.} Sharp bounds when three or more cases can be incompatible together.\\
+\p{39}--42 & \textbf{Sources.} Checks, precedents, the publication register and directions to the collected proofs.\\
+\bottomrule
+\end{tabularx}
+\refnote{The three questions specify what to hold fixed. The number of reports, the number of outcomes and the number of proof witnesses can all grow without bound.}
+

@@ -1,0 +1,5 @@
+# Edition 22 / extension test, pre-computation
+
+Study whether thresholds can depend on the smallest size h of a joint incompatibility witness when reports suffer substitutions. Predict the two sharp additional deletion allowances floor(ht/(h−1)) and ht for any finite monotone omission profile. Alternative failure would be an incompatible receipt with some strict smaller count, or a clean infeasible surviving set not yielding a receipt at the lower allowance.
+
+Before computing, choose a literal receipt search enumerating words with erasures, testing membership in each Hamming ball with no packing formula in the checker. Compare the full-symbol and singleton-bit catalogues. Include the empty edge, t=0, h=2 and a three-label counterexample to scalar extrapolation. Independently enumerate all clean-information partitions on three cases and up to four labels for interior examples. Stop at h=5 for direct enumeration. Proof of arbitrary sizes must be written separately. No independent review or priority assertion.

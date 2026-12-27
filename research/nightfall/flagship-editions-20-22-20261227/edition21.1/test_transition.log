@@ -1,0 +1,4 @@
+PASS 576 paired report shapes, 7225344 individual diagonal entries agree for the two mixtures
+PASS affine threshold from signed state scores at the two endpoints 16/135 16/27
+PASS direct 195 and 216 purchase validation with legal layer partitions
+PASS capacity bounds by complete search of 478 by 478 sizes

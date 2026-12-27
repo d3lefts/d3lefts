@@ -1,0 +1,34 @@
+\npage{02}{The claim under review}{What the buyer pays for}
+Let $\rho$ range over all states of nine qubits on a $3\times3$ square. Each permutation of the columns marks one site in each row and column. Its complement $B$ has six sites. Write $X_B$ for Pauli $X$ on these sites, identity elsewhere. The target and the menu of available regions are
+\[
+ T=\tfrac16\sum_B X_B,\qquad
+ \mathcal U=\{R\subseteq[9]\mid B\nsubseteq R\ \text{for all six }B\}.
+\]
+There are 478 regions, including the empty region. A purchase selects distinct regions. Each supplies the exact initial reduced density matrix $\rho_R$ for one unit of cost. The cost model charges neither copies nor Pauli settings.
+
+\sub{What changes between the two tasks}
+The static task predicts $\tr(T\rho)$. The enlarged task includes that question and every $\tr(T\Phi_z(\rho))$ obtained by one call on any of the $9\cdot8$ ordered pairs. The buyer commits first. The decoder knows the pair and phase $|z|=1$. It receives no outcome. In pair order $00,01,10,11$ the Kraus operators are
+\[
+ A_z=\tfrac12\begin{pmatrix}1+i&1-i\\1-i&1+i\end{pmatrix}
+   \oplus z\oplus 0,\qquad B_* = |00\rangle\langle11|,
+ \qquad \Phi_z(\rho)=A_z\rho A_z^\dagger+B_*\rho B_*^\dagger .
+\]
+The permitted absolute error is $4/9$ for every input and allowed program, with at most $s$ announced erasures and $t$ hidden arbitrary replacements. Put $q=1+s+2t$. The minima over purchases and decoders are as follows.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Demand $q$&Static $P_0$&With the option $P_1$&Premium $\Delta$\\\midrule
+1--6 &$3q$&$3q$&0\\
+7 &21&25&4\\
+8 &24&30&6\\
+9 &33&35&2\\
+10--20 &$9q-48$&$9q-48$&0\\
+21 &141&159&18\\
+22 &150&177&27\\
+23 and above&infeasible&infeasible&undefined\\\bottomrule
+\end{tabular}
+\end{center}
+\bd{A zero price still limits the choice.} With no damage, three of 478 reports suffice for either question. Of the 128 static triples, just 54 retain the option. Equality of minima leaves room for very different sets of optimal designs.
+
+\mini{Source throughout\quad D. J. Wright, \emph{Determination Under Evolution}, Edition 20, 26 December 2026, pp.~8--16. Corollary C on p.~37 gives a sufficient tolerance interval with small clean errors. The comparison here fixes clean error zero.}

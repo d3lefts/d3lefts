@@ -1,0 +1,312 @@
+\sectionstart{II}{II. The nine-qubit experiment}
+\pp{12}{II \quad / \quad THE CATALOGUE}{From 478 reports to three}
+Place nine qubits in a square. For a set $A$ of sites let $X_A$ be the product of Pauli $X$ on $A$ with identities elsewhere. A report gives the exact reduced density matrix on a purchased region. It supplies every Pauli expectation supported there. The input is an arbitrary density matrix.
+\begin{center}
+\begin{tabular}{ccc}
+\fourgrid & \sixgrid & \gridmark{.45cm}{0/2,1/2,2/2,0/1,1/1,2/1}\\
+\mini{Rectangle $R$} &\mini{Forbidden support $B$}&\mini{Strip}\\
+\end{tabular}
+\end{center}
+There are nine rectangles, obtained by omitting one row and one column, and six forbidden supports, the complements of permutation matrices. A region is eligible if it contains no $B$. Ineligible regions omit a partial permutation, giving $\sum_{r=0}^3\binom3r^2 r!=34$ possibilities. Thus $512-34=478$ reports are for sale.
+
+\sub{Which reports carry rectangles?}
+Two distinct rectangles with different omitted rows and columns have a union containing a forbidden support. With the same omitted row or column their union is a full strip and contains three rectangles. An eligible enlargement of a strip adds at most one site. Hence $6(1+3)=24$ regions carry three rectangles. Each fixed rectangle admits $2^5$ supersets before exclusions. In the cross of five remaining sites, the omitted partial permutations have sizes $0,1,2$ with counts $1,5,4$. So 22 supersets are eligible.
+\begin{center}
+\begin{tabularx}{.96\linewidth}{@{}Yrrr@{}}
+\toprule
+Rectangles seen & 3 & 1 & 0\\
+Eligible regions & 24 & $9\cdot22-3\cdot24=126$ & 328\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Three regions cover all rectangles precisely when their strips are parallel and distinct. They admit $2\cdot4^3=128$ unordered choices. We next show why this combinatorial cover solves a problem about an observable outside the measured span.
+
+\pp{13}{II \quad / \quad THE TARGET}{A movable question on fixed reports}
+Write $D=\sum_B X_B$ and define two observables
+\[
+        T=D/6,\qquad L=(\one+\sum_R X_R)/18.
+\]
+On $k\ge1$ disjoint grids buy a tuple of eligible regions, one per grid. A single report is the \emph{joint} marginal on their union. It can contain correlations between grids. For the score use the expectation of
+\[
+ S_k=(9/5)^{k-1}L^{\otimes k},\qquad
+ F_\lambda=(1-\lambda)S_k+\lambda T^{\otimes k},\qquad 0\le\lambda\le1 .
+\]
+The normalization keeps $\norm{S_k}=5/9$ fixed. All these observables are diagonal in the common $X$ basis.
+
+\sub{The one-grid sign table}
+The three rectangle signs in a strip multiply to one. Call a strip active if two signs are negative. Count active strips in any one parallel triple.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+Type & Configurations & $T$ & $L$ & Active\\
+\midrule
+A & 32 & 1 & $5/9$ & 0\\
+B & 288 & $-1/3$ & $1/9$ & 2\\
+C & 192 & $1/3$ & $-1/9$ & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Flip rows and columns until the first row and column are positive. All displayed products are invariant. Each of the 16 remaining binary $2\times2$ matrices $M$ has 32 preimages. Their ranks $0,1,2$ have counts $1,9,6$. Rectangle signs are $(-1)^{u^TMv}$ over the nine pairs of nonzero binary vectors. Summing first over $v$ gives $9,1,-3$ respectively. The nine rectangles and six forbidden masks form all nonzero even-row, even-column masks. Their total character sum is 15 at zero and $-1$ elsewhere. Subtraction gives $T$, and half the number of negative rectangles gives the activity column.
+
+\refnote{Expectations of tensor observables need not factor. The sign table bounds the operator norm on arbitrary joint states, including states entangled across grids.}
+
+\pp{14}{II \quad / \quad RECOVERY}{An error no purchase can remove}
+\st{Theorem 9.} The clean full-catalogue error for $F_\lambda$ is $4\lambda/9$. At this tolerance, every rectangle in each grid must occur in at least $q$ purchased reports. At $q=1$ a Cartesian purchase, formed by taking every combination of separate local menus, has minimum size $3^k$.
+
+\pf Use $S_k$ as the estimator. With at most one grid outside type A its value is that of the exceptional $L$, or $5/9$ if all are A. The table bounds the difference from $T^{\otimes k}$ by $4/9$. With at least two exceptional grids the two absolute values are at most $1/45$ and $1/9$. All terms of $S_k$ are available from a Cartesian purchase of three parallel strips per grid.
+
+For a nonzero traceless Hermitian $K$ on one grid prepare
+\[
+              \rho_\pm=\frac{|K|\pm K}{\tr |K|},
+\]
+putting every other grid in the all-positive sign configuration. The signed half-difference of expectations of $O$ on this grid is $\tr(KO)/\tr |K|$. The other factors reduce the two targets to $L,T$. Write $\tau=\tr/512$ on the one grid.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$K$ & $\tau(|K|)$ & $\tau(KL)$ & half-gap for $L$ & half-gap for $T$\\
+\midrule
+$D$ & $9/4$ & 0 & 0 & $4/9$\\
+$D+X_R$ & $17/8$ & $1/18$ & $4/153$ & $8/17$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Orthogonality gives $\tau(KT)=1$ in both rows. For the second absolute trace use $|D+X_R|=|D|+\mathrm{sign}(D)X_R$ in the sign basis. The mean correction is $-1/8$ by symmetry and the rectangle sums on \p{13}.
+
+Every eligible marginal kills $D$. The second difference survives precisely at regions containing $R$, with half-gap
+\[
+                (1-\lambda)4/153+\lambda\,8/17=4\lambda/9+4/153.
+\]
+Lemma 1 forces $q$ hits there. Three choices are necessary on every local axis by \p{12}, proving the product claim.\qedx
+
+\pp{15}{II \quad / \quad OPTIMIZATION}{When three joint reports suffice}
+\st{Theorem 10.} With no damage, at the best possible error $4\lambda/9$, the minimum is three reports for every $\lambda$ on one grid. For $k\ge2$ it is three exactly for $\lambda\ge 2/7$.
+
+\pf Theorem 9 forces three parallel strips in each grid if only three labels are bought. Match these strips to the same three labels in any order, ignoring optional extra sites. For a joint sign configuration let $m_j$ count grids active at label $j$. Use the expectation of
+\[
+            9G=5-2\sum_{j=1}^3{\bf1}_{m_j>0}
+                       +\frac27\sum_{j=1}^3{\bf1}_{m_j=2}.
+\]
+Every summand is measurable on a single purchased marginal. No joint sampling across different reports is required.
+
+With zero or one exceptional grid $G=S_k$. For two exceptions the four cases at $\lambda=2/7$ are
+\begin{center}
+\begin{tabularx}{.88\linewidth}{@{}Yrr@{}}
+\toprule
+Two exceptional grids & $9G$ & $9F_{2/7}$\\
+\midrule
+BB, same inactive label & $11/7$ & $3/7$\\
+BB, distinct inactive labels & $-5/7$ & $3/7$\\
+BC & $-3/7$ & $-3/7$\\
+CC & $-1/7$ & $3/7$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+With at least three exceptions, either all labels are active somewhere, so $-1\le9G\le-1/7$, or one is never active and $9G=1$. Also $|9F_{2/7}|\le2/21+1/35<1/7$. The scaled error is thus at most $8/7$. At $\lambda=1$ with two or more exceptions we have $|9G|\le11/7$ and $|9F_1|\le1$, giving scaled error below 4. Convexity of absolute loss gives the full interval. The opposite direction follows from the pair on the next page.
+
+\bd{How to read the table.} If the two B grids have the same inactive label, the activity counts are a permutation of $(0,2,2)$. The decoder gives $9G=5-4+4/7=11/7$. With different inactive labels the counts become $(1,1,2)$ and $9G=5-6+2/7=-5/7$. These are the two tight errors at the boundary.
+
+\refnote{The crossing depends on the normalization. For $(1-\theta)L^{\otimes k}+\theta T^{\otimes k}$ at tolerance $4\theta/9$, the crossing is $2c/(5+2c)$ with $c=(5/9)^{k-1}$.}
+
+\pp{16}{II \quad / \quad NECESSITY}{A pair that defeats every triple}
+Fix any candidate triple meeting the projection bound. Transpose grids independently so each uses row strips. Name the row omitted at label $i$ by $i$. To generate type A draw independent fair row signs and column signs and multiply them at each cell. To generate $B_i$ start with that law and flip a uniformly chosen cell of row $i$.
+
+At label $j$ the $B_j$ report has the A law. If $i\ne j$, the law is the same for either retained row containing the flip. Reversing the affected column sign interchanges those two possibilities. An optional extra cell on the omitted row has a fresh uniform sign from its row, including when that cell might have been flipped. Thus the conditional full report law depends only on whether this label is active.
+
+\sub{Match the reports and separate the answers}
+On two grids write BA and AB for a uniform choice of the exceptional index. Write $\mathrm{BB}_{=}$ for a shared uniform index and $\mathrm{BB}_{\ne}$ for uniformly chosen ordered distinct indices. Draw signs and flip locations independently given the indices. Prepare the diagonal mixtures
+\[
+ \rho_+=\tfrac13(\mathrm{AA}+2\mathrm{BB}_{\ne}),\qquad
+ \rho_-=\tfrac13(\mathrm{BB}_{=}+\mathrm{BA}+\mathrm{AB}).
+\]
+For either preparation, at each label the probabilities of activity bits $00,01,10,11$ are $(3,2,2,2)/9$. The conditional laws above prove equality of the three full joint marginals. Append identical positive sign configurations on any further grids.
+
+The table on \p{13} gives a score difference of
+\[
+ \tfrac{16}{135}(1-\lambda)+\tfrac{16}{27}\lambda
+ =\tfrac{16(1+4\lambda)}{135}>\tfrac{8\lambda}{9}
+       \quad\Longleftrightarrow\quad \lambda<2/7 .
+\]
+The pair forces more than the allowed error for every decoder below the stated crossing. This completes Theorem 10.\qedx
+
+\note{The construction chooses its pair after seeing the purchase. One fixed pair need not defeat every conceivable triple. This order of quantifiers is exactly the distinction between a test of one purchase and a certificate of price.}
+
+\pp{17}{II \quad / \quad DAMAGE}{Two exact regimes under damage}
+Throughout this experiment the tolerance remains $4\lambda/9$, including when damage makes that tolerance impossible. All labels have unit cost.
+
+\st{Proposition 11 (large weight).} For $\lambda\ge2/7$ and $1\le q\le24^k/3$, the price is $3q$ and $h_{\rm price}=3$.
+
+\pf Each projected grid needs $9q$ rectangle hits, at most three per report. Split its 24 strip labels into eight parallel triples by orientation and position of the optional extra site. For each of $8^k$ choices of one triple per grid, the $3^k$ tuples split into triples by simultaneous cyclic shift of their indices. Buy any $q$ of these disjoint triples. Discard triples touched by erasures. Of at least $2t+1$ remaining estimates at most $t$ are corrupted, so a median works.
+
+Use three of the pairs $D+X_R$ on one grid, choosing the rectangles with omitted indices $(0,0),(1,1),(2,2)$. No eligible report hits two of them. They alone force $3q$ labels. Proposition 6 proves minimality. Equality in the projected bound requires only strip labels in every grid, so $3q$ is impossible past this range.\qedx
+
+\sub{The exact endpoint and its neighborhood}
+Index the rectangles by omitted row and column. For a tuple $d$ of $k$ rectangles write $E_d$ for the reports containing the tuple. Let $P_d$ be the Pauli product of those rectangles. For
+\[
+                   0\le\lambda<\frac1{1+8\cdot10^{k-1}}
+\]
+the states $(\one\pm P_d)/2^{9k}$ have half-gap $(1-\lambda)/(18\cdot10^{k-1})>4\lambda/9$ and row exactly $E_d$. Conversely every pair above tolerance differs on $S_k$ by the norm bound on \p{14}. It differs on some Pauli term of $S_k$. Extend identity factors of that term to arbitrary rectangles. The pair differs on every report in the resulting $E_d$. The $E_d$ are incomparable since each has a private tuple of bare rectangles. They are exactly the minimal rows.
+
+\bd{A common demand, two prices.} On two grids at $q=65$, the large-weight purchase costs 195. A Cartesian purchase there requires 216 at $\lambda=1$ by the capacity check in Synthesis 21.1. For the exact endpoint the corresponding numbers rise to 603 and 792. Varying the score can change both the optimal design and the cost of restricting its form.
+
+\refnote{In this small-weight regime, $q$ hits per tuple suffice constructively. Recover each term of $S_k$ by a majority of its surviving copies. Pages 18--22 use this regime.}
+
+\pp{18}{II \quad / \quad MULTIPLE COVERING}{The entire purchase curve}
+Each one-grid report covers a line, a point or nothing in the nine-point array of rectangles. The 24 line reports split into eight classes of three parallel lines. The remaining $22-8=14$ reports containing each point alone split into 14 classes of nine, one per point. Each class partitions the array.
+
+\st{Theorem 12.} On $k$ grids, a product class in tier $j$ has $j$ point coordinates and $k-j$ line coordinates. There are
+\[
+ b_j=\binom{k}{j}8^{k-j}14^j\quad\text{classes of size}\quad c_j=3^{k+j}.
+\]
+The minimum price $P_k(q)$ is the sum of the $q$ smallest class sizes with these multiplicities. It is infinite for $q>22^k$.
+
+\pf Each class hits every tuple once, giving the upper bound. Each report in tier $j$ hits $3^{k-j}=9^k/c_j$ tuples. The largest total number of hits from $N$ labels comes from filling the tiers in increasing order of cost per hit. Exactly $q$ full classes in this order reach $q9^k$. Even one fewer label falls short. No tuple has more than $22^k$ labels.\qedx
+
+\sub{If local menus must be chosen separately}
+For a Cartesian purchase a tuple's hit count is the product of its local hit counts. The minimum is attained by independently minimizing in each grid. Hence
+\[
+ D_k(q)=\min_{\substack{1\le r_i\le22\\ \prod_i r_i\ge q}}
+             \prod_i p(r_i),\qquad p(r)=\max(3r,9r-48).
+\]
+At $k=2,q=65$, buying all 64 first-tier classes and one second-tier class costs $64\cdot9+27=603$. A Cartesian purchase costs $p(8)p(9)=792$. To verify the latter, take the smaller demand $r$ from 3 through 8 and use $p(r)p(\lceil65/r\rceil)$. When both demands exceed 8 the cost is at least $33^2$.
+
+\note{The counting argument works whenever labels partition into classes that each cover the same universe exactly once, with equal block sizes within a class. No special property of qubits is used after the rows have been identified.}
+
+\pp{19}{II \quad / \quad COMPLETE CERTIFICATION}{Eighty-one pairs or many more tests}
+\st{Theorem 13.} For every $1\le q\le22^k$ put $r=22^k-q+1$. Then
+\[
+ \begin{split}
+ h_{\rm all}&=9^k,\\
+ h_{\rm cut}&=\sum_{i=0}^k\binom{k}{i}9^{k-i}(-12)^i
+                         \binom{22^{k-i}4^i}{r}.
+ \end{split}
+\]
+As usual, $\binom{n}{r}=0$ when $n<r$.
+
+\pf Start with the full catalogue. For a fixed $d$ omit $r$ of its labels including the private tuple of bare rectangles. Only $d$ fails. Every other tuple loses at most $r-1$ labels. Thus every row is necessary after reducing a pair proof to minimal rows as in Proposition 6. All $9^k$ rows suffice.
+
+The minimal ordinary tests are all distinct $r$-subsets of some $E_d$. They have equal cardinality. To count them without duplication, take an $r$-set of joint labels and look in each coordinate at the intersection of the covered rectangles. That intersection is empty, one point, or a full line. The indicator of a nonempty intersection is
+\[
+             \#\{\text{common points}\}-2\#\{\text{common full lines}\}.
+\]
+Multiply these indicators across coordinates and sum over the $r$-sets. A specified point admits 22 local labels and a specified line admits four. Choosing a line in $i$ coordinates supplies the factor $(6\cdot(-2))^i$ and choosing a point in the others gives $9^{k-i}$. There are $22^{k-i}4^i$ available joint labels. Expansion gives the formula.\qedx
+
+\sub{The price of changing proof language}
+For $k=2,q=65$ only the term $i=0$ survives. The ordinary rule requires
+\[
+       81\binom{484}{64}\ \simeq\ 5.514\cdot10^{82}
+\]
+distinct meeting tests. The physical description needs 81 pairs. Both settle exactly the same purchases. Each physical pair retains the multiplicity requirement as one assertion.
+
+\refnote{For the lower bound we count individual tests. The binomial expression itself is already a short symbolic specification of the entire family.}
+
+\pp{20}{II \quad / \quad PRICE CERTIFICATION}{Orthogonal arrays govern short proofs}
+Let $j$ be the purchased tier at the margin, so $\sum_{i<j}b_i<q\le\sum_{i\le j}b_i$. An index-one ternary orthogonal array of strength $j$ consists of $3^j$ words in $\FF_3^k$ projecting bijectively onto every choice of $j$ coordinates. At strength zero take any one word.
+
+\st{Theorem 14.} The minimum price certificate has at least $3^{k+j}$ pairs. Equality holds if and only if an index-one ternary orthogonal array of strength $j$ on $k$ columns exists.
+
+\pf By Proposition 6 retain a set $W$ of rectangle tuples. Any tier-$j$ label occurs in an optimal purchase by choosing its whole class at the margin. Deleting that label gives a cheaper purchase, so the label must contain a member of $W$. This holds for every tier-$j$ box, which specifies both indices in $j$ grids and either one index in each other grid. Every partition into such boxes has $c_j$ members, proving the bound. At equality each box contains exactly one member of $W$. Fix all row indices, and prescribe any $j$ column indices. The remaining columns complete uniquely, giving the required array.
+
+Conversely let $A$ be such an array. Use the $c_j$ tuples
+\[
+            W=\{((x_i,x_i+w_i))_{i=1}^k:
+                       x\in\FF_3^k,\ w\in A\}.
+\]
+A tier-$i$ box prescribes $i$ differences. Each compatible word determines all row indices uniquely. For $i<j$ there are $3^{j-i}$ compatible words by completing to $j$ prescribed coordinates. At or above tier $j$ there is at most one. Thus $N$ labels passing the retained rows must satisfy
+\[
+    q c_j\ \le\ N+\sum_{i<j} b_i c_i(3^{j-i}-1).
+\]
+Since $c_i3^{j-i}=c_j$, this says $N\ge\sum_{i<j}b_i c_i+(q-\sum_{i<j}b_i)c_j=P_k(q)$. Taking the Pauli pairs on \p{17} proves sufficiency.\qedx
+
+\sub{What a lower witness measures}
+The coefficient $3^{j-i}$ counts selected tuples seen by one earlier label. Every earlier slot can be used only once. Paying one unit per distinct label therefore limits the total extra hits by the finite sum above. If labels could be repeated at will, the proof would lose precisely that capacity bound.
+
+\refnote{The construction crosses every row choice with every array word. The converse extracts an array from any optimal-size witness set. It assumes no linear structure of that set.}
+
+\pp{21}{II \quad / \quad WORKED CERTIFICATE}{The 27 pairs on the cover}
+Set $k=2$, $\lambda=0$ and $q=65$. There are $478^2=228{,}484$ possible reports. A direct prescription uses every tuple of two strip labels, then one class with a point on one grid and a strip on the other. Each tuple of rectangles occurs exactly 65 times. Recover the Pauli expansion by majorities. The cost is $24^2+9\cdot3=603$.
+
+\sub{How to construct the short proof}
+Each large cell of the picture fixes the omitted row indices $x_1,x_2$. Its small dots specify the possible omitted columns $y_1,y_2$. Select the three points for which $y_1-x_1=y_2-x_2$ modulo three. Each selected tuple specifies the two states on \p{17}.
+\begin{center}
+\begin{tikzpicture}[x=.53cm,y=.53cm]
+\foreach \i in {0,1,2}{\foreach \j in {0,1,2}{
+\fill[mist,rounded corners=2pt] (3.3*\j,-3.3*\i) rectangle ++(3,-3);
+\foreach \a in {0,1,2}{\foreach \b in {0,1,2}{
+\pgfmathtruncatemacro{\z}{mod(\a-\i-\b+\j+6,3)}
+\ifnum\z=0\fill[teal] (3.3*\j+.5+\b,-3.3*\i-.5-\a) circle[radius=3.45pt];\else
+\fill[line] (3.3*\j+.5+\b,-3.3*\i-.5-\a) circle[radius=1.6pt];\fi
+}}}}
+\node[anchor=west,align=left,text width=9.3cm,font=\small] at (10.9,-4.8){\bd{Lower bound on reports}\\[3pt]
+Each pair needs 65 hits. Only the 576 strip--strip reports can hit three selected pairs. Every other label hits at most one. Thus $65\cdot27\le N+2\cdot576$, giving $N\ge603$.\\[7pt]
+\bd{Lower bound on pairs}\\[3pt]
+A fixed class of 27 point--strip reports partitions the tuples. Deleting any one from the optimal purchase makes it cheaper. A certificate must hit every part.};
+\end{tikzpicture}
+\end{center}
+\sub{Why a complete test costs more}
+Take an omitted tuple outside the selected 27. Remove 420 of its 484 labels, including its private label, from the entire catalogue. This expensive purchase fails only there. The 27 tests certify the optimum perfectly and accept this failure. Repeating the argument at every omitted tuple forces all 81 pairs.
+
+\bd{A direct incidence check.} Of the $150^2$ joint labels that see a full rectangle tuple, 576 meet three selected pairs, 11,340 meet one and 10,584 meet none. The total number of incidences is $576\cdot3+11{,}340=27\cdot484$. The remaining $478^2-150^2$ labels have zero hits.
+
+\refnote{One can check this instance directly using the 603 label choices, the 27 rectangle tuples and the private label of each of 81 tuples. The finite check builds all three lists and audits their incidences.}
+
+\pp{22}{II \quad / \quad LIMITS}{Where the short proof changes size}
+On two grids the class counts are $64,224,196$. Theorem 14 is sharp in each tier. Take one word, the three constant words, or all nine words respectively. Thus the full proof-length curve is
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Demand & Minimum reports & Price pairs & All pairs\\
+\midrule
+$1$--$64$ & $9q$ & 9 & 81\\
+$65$--$288$ & $576+27(q-64)$ & 27 & 81\\
+$289$--$484$ & $6624+81(q-288)$ & 81 & 81\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[x=.028cm,y=.039cm,font=\sffamily\scriptsize]
+\foreach \u in {9,27,81}{\draw[line] (0,\u)--(484,\u);\node[left,slate]at(0,\u){\u};}
+\draw[copper,line width=1.7pt,dashed](1,81)--(484,81);
+\draw[teal,line width=2pt](1,9)--(64,9)--(64.5,27)--(288,27)--(288.5,81)--(484,81);
+\foreach \u in {1,65,289,484}{\node[below,slate]at(\u,0){\u};}
+\node[copper,anchor=west] at(8,70){All purchases};
+\node[teal,anchor=west] at(90,38){Price only};
+\node[anchor=east,slate] at(484,16){Demand $q$};
+\end{tikzpicture}
+\end{center}
+\sub{A strict obstruction at five grids}
+Any $k$ admits strengths $0,1,k-1,k$ by using one word, constant words, the zero-sum hyperplane or all words. Strength two on four columns is supplied by $(a,b,a+b,a+2b)$ over $\FF_3$, since each pair of forms is independent.
+
+For five columns of strength two on nine rows, the centered functions of each column span a two-dimensional subspace of $\RR^9$. Uniform occurrence of all pairs of symbols makes these five subspaces mutually orthogonal. All are orthogonal to the constants. This would require dimension $1+5\cdot2=11$.
+
+Consequently for $k=5$ in tier 2, fixing the row indices in any certificate leaves at least ten column words. Nine would be an orthogonal array. Thus $h_{\rm price}\ge10\cdot3^5>3^7$. This proves strictness without needing the exact minimum in that case.
+
+\pp{23}{II \quad / \quad FUTURE OBSERVATIONS}{The price of a later choice}
+Keep the initial one-grid reports and the score $T$. The buyer may now be asked for its expectation after one operation on an ordered pair of sites. The pair and phase are announced after purchase. The outcome is forgotten. In basis order $00,01,10,11$ the operation has Kraus matrices
+\[
+ A_z=\tfrac12\begin{pmatrix}1+i&1-i\\1-i&1+i\end{pmatrix}
+       \oplus z\oplus0,\qquad B=|00\rangle\langle11|,\qquad |z|=1 .
+\]
+On the original state the question is the expectation of $\Phi_z^*(T)=A_z^\dagger T A_z+B^\dagger T B$, extending the pair operators by identity. Include the identity program too. Theorem 2 takes the worst gap over same-program pairs.
+
+\sub{A nonmonotone premium}
+At tolerance $4/9$, the static price is $p(q)$ on \p{18}. The finite intervention calculation in Edition 20 gives the following additional cost. Both tasks are infeasible past 22.
+\begin{center}
+\begin{tikzpicture}[x=.603cm,y=.106cm,font=\sffamily\scriptsize]
+\foreach \v in {0,9,18,27}{\draw[line](.45,\v)--(22.55,\v);\node[left,slate]at(.4,\v){\v};}
+\foreach \x in {1,...,22}{\node[below,slate]at(\x,-.4){\x};\fill[teal](\x,0)circle(1.5pt);}
+\foreach \x/\v in {7/4,8/6,9/2,21/18,22/27}{
+\fill[copper](\x-.34,0)rectangle(\x+.34,\v);
+\node[above,copper,font=\sffamily\bfseries\small]at(\x,\v){\v};}
+\node[below right]at(22.55,-.4){$q$};
+\end{tikzpicture}
+\end{center}
+At $q=1$ the price stays three, while just 54 of the 128 optimal triples remain admissible. At $q=7$ the static optimum costs 21 and the expanded question costs 25. By $q=10$ the buyer can meet both requirements for 42. Near exhaustion reports carrying no rectangle become useful. Both price curves increase. Their difference rises, disappears and returns.
+
+Under the independent trace-distance error model of Edition 20, p. 37, these same prices persist at clean error radius $\epsilon$ and score tolerances
+\[
+       4/9+(47/24)\epsilon\le b<2{,}113{,}508/4{,}754{,}535 .
+\]
+The lower witnesses remain admissible. The upper certificate bounds the change of each readable Pauli expectation by trace duality.
+
+\refnote{Edition 20, pp. 10--16, gives the intervention witnesses, incidence bounds and readable Hermitian estimators. The height of each bar depends on those operator calculations. Monotonicity of feasibility alone does not determine it.}
+

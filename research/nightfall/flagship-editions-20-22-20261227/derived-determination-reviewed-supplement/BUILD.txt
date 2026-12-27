@@ -1,0 +1,5 @@
+NIGHTFALL arithmetic supplement | PDF build and replay receipt
+Tectonic 0.17.0, offline using installed TeX Live files as a flat directory bundle with tectonic-format-latex.tex loading xelatex.ini.
+tectonic -C --untrusted -b "$PWD/localtex" --keep-logs arithmetic/NIGHTFALL.tex
+Build exit 0. Four pages. All eight fonts embedded with Unicode maps. No overfull boxes or missing character messages. Warnings for /dev/null at format creation, amsmath atopwithdelims, and unavailable pdftex.map and kanjix.map. No external compiler used.
+Both verification programs rerun and compared byte-for-byte to receipt.json and independent.json successfully. See INTEGRATION.md.

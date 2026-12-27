@@ -1,0 +1,25 @@
+\npage{30}{VI \quad / \quad Determination under evolution}{What moves between records?}
+Let $M$ record a linear family of marginals including normalization on a finite code. Let $J_H$ map a state to its probability currents under a prescribed Hermitian Hamiltonian. In units $\hbar=1$, for basis labels $c,d$ the current into $c$ from $d$ is $J_{cd}=2\,\operatorname{Im}(H_{cd}\rho_{dc})$.
+
+\sub{Current recovery is another separation test}
+\[
+      J_H \text{ is determined by } M
+          \quad\Longleftrightarrow\quad \ker M\subseteq\ker J_H .
+\]
+Sufficiency follows by factoring the linear map. A violating Hermitian difference is traceless and can be added and subtracted in sufficiently small multiples from the maximally mixed code state. The resulting states agree on the record and disagree on current. Study 10, Theorem 3.1, computes the least order of flagged marginals for the binary coset model by counting the supports of the relevant sign and flip characters.
+
+\sub{The ambiguity left by current}
+Write $J_+$ for entrywise positive part. Nonnegative directed traffic with net current $J$ is precisely $F=J_++S$ with $S$ symmetric nonnegative off the diagonal. At zero population disallow outgoing traffic. A partition $\pi$ sums edges across blocks and discards internal ones. Its excess over minimal coarse traffic is
+\[
+ S_\pi=\pi_*S+\Gamma_\pi(J),\quad
+ \Gamma_\pi(J)=\pi_*J_+-(\pi_*J)_+\ \ge0 .
+\]
+This follows by subtraction and subadditivity of positive part. For successive partitions one obtains
+\[
+ \Gamma_{\sigma\pi}(J)=\sigma_*\Gamma_\pi(J)+\Gamma_\sigma(\pi_*J)
+\]
+by inserting the intermediate positive part. The equation records exactly how cancellation accumulates across resolutions.
+
+\note{\bd{Example.} Two fine edges between the same coarse blocks carry net currents $+5$ and $-3$. Minimal fine traffic projects to $5$ forward and $3$ backward. The coarse current is $2$. The excess is $3$ in each direction, even with $S=0$ below.}
+
+\mini{A conserved distribution can fix net transport while leaving many possible histories. The next test asks when changing a history leaves a measurable trace in the geometry itself.}

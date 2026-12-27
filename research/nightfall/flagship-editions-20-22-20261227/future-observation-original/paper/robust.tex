@@ -1,0 +1,14 @@
+\npage{09}{Proof of Theorem 4 \quad / \quad The end of the menu}{Why the cost jumps}
+\sub{Counting the last three cases}
+The coverage types on page 8 follow by testing containment in all $512$ masks. For a corner there are two maxima, four mixed reports and the corner itself. Each mixed report covers an arm of the same rectangle. Each arm belongs to exactly one mixed report, four maxima and one full strip. Here a full strip is a $(0,6)$ report. Reports of types $(0,2)$ and $(0,1)$ can cover arms as well.
+
+\plabel{$q=5$.} Assume at most 47 reports. At least 45 cover corners, leaving at most two without a corner. With $k$ corner reports, if $a$ are maxima, their total with the other corner reports is at most $8a+k-a\le 126+k$ arm incidences. Each remaining report adds at most six. The bound $126+k+6(47-k)$ falls below $180$ for $k\ge46$. At $k=45$ it gives $183$. Missing a maximum costs at least seven incidences. Replacing a full strip by a smaller corner-free report costs at least four. Thus all 18 maxima and two full strips are forced. Exactly five reports cover each corner, so it forgoes at least one of its four mixed reports. Every missed arm must lie on one of the two chosen strips. This would cover the nine rectangle indices with two lines, impossible. With 48, take three parallel strips and omit for each corner a mixed report whose arm is on a chosen strip. All demands are met.
+
+\plabel{$q=6$.} At least $216$ arm incidences are required. Even all maxima and mixed reports give only $180$. A sharper count uses $k\ge54$ corner reports, which supply at most $144+36=180$ arm incidences. Six further strips suffice and are necessary.
+
+\plabel{$q=7$.} All 63 corner reports are forced. Each arm still needs two incidences. At most six further reports cover six arms each. All others cover at most two. Thus 24 more are necessary. Take all six strips and pair the four arms of each rectangle into two pairs, each combining one extra cell in the missing row with one in the missing column. Their unions give eighteen eligible six-sets. \hfill$\square$
+
+\sub{One more way to test the claim}
+Restrict $h=1$, $q=1$ to maximal reports. One must choose a row or column extension for every corner. Of the $2^9$ assignments, \textbf{176} cover all demands. If a row index lacks a row extension, all column extensions are forced by its arms. The transpose gives the analogous exception. Otherwise every row needs a row choice and every column a column choice. Inclusion--exclusion gives $2\cdot7^3-2^9+2=176$.
+
+\mini{The 176 count concerns nine-report menus of maximal regions. The 54 count concerns three-report menus for estimating $T$. The checker \texttt{covers.py} constructs feasible menus for every finite entry in the table.}

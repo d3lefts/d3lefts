@@ -1,0 +1,13 @@
+PASS manifest
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Triadic.three' depends on axioms: [propext]
+'Triadic.join' depends on axioms: [propext]
+'Triadic.counter' depends on axioms: [propext]
+'Triadic.volume_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triadic.twice' depends on axioms: [propext]
+'Triadic.gate_params' depends on axioms: [propext, Quot.sound]
+'Triadic.one_clean' depends on axioms: [propext]
+'Triadic.two_clean' depends on axioms: [propext]
+'Triadic.forced' depends on axioms: [propext]
+'Triadic.zeno_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triadic.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

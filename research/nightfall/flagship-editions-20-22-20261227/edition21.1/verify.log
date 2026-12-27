@@ -1,0 +1,8 @@
+PASS 478 reports, 22 classes, 228484 paired labels, 484 optima, damaged partition rejected
+PASS full Pauli counts 6265 / 96952033 / 83666008 including constants
+PASS independent Cartesian enumeration for k = 1 peak (Fraction(1, 1), 22)
+PASS independent Cartesian enumeration for k = 2 peak (Fraction(1216, 733), 287)
+PASS independent Cartesian enumeration for k = 3 peak (Fraction(3280, 1717), 3201)
+PASS independent Cartesian enumeration for k = 4 peak (Fraction(1997500, 755707), 106723)
+PASS 105 binary product-ideal checks and 11025 tensor subspaces, including all mixed targets
+PASS missing-bit controls, 2 to 9 bits, errors 1/n and 1

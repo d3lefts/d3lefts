@@ -1,0 +1,4 @@
+PASS rejected bad_upper_norm
+PASS rejected readable_lower_term
+PASS rejected indefinite_envelope
+PASS rejected missing_upper_case

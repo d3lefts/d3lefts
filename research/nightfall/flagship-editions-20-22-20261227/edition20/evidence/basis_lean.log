@@ -1,0 +1,15 @@
+PASS manifest
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Observation.read_bit' depends on axioms: [propext]
+'Observation.diagonal' does not depend on any axioms
+'Observation.no_reader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.loss_persists' depends on axioms: [propext]
+'Observation.two_needed' depends on axioms: [propext]
+'Observation.first_loss' does not depend on any axioms
+'Observation.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.countable_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.nobody_decodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.forced_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.exact_partition' depends on axioms: [propext, Classical.choice, Quot.sound]

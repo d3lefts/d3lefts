@@ -1,0 +1,19 @@
+\npage{27}{VI \quad / \quad Information and composition}{A product can reveal an invisible entry}
+Return to the square, now with a promise. The input is supported on the $16$ computational words whose rows and columns have even parity. Its nonzero word differences are the nine rectangles and six permutation complements. A local matrix element between words can survive only if the observed region contains their difference support.
+
+Every rectangle meets every nonzero difference. Indeed two rectangles share at least one corner, and a permutation misses at least two corners of any rectangle. Thus a word is uniquely specified within this code by its four bits on any given rectangle. Local matrix units on that rectangle compress to individual diagonal entries and to entries joining any two words differing precisely there.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+Information available on the code & Count & Dimension\\\midrule
+Linear span through order five & $16(1+9)$ &160\\
+Span of products of two compressed order-four tests &$16^2$&256\\
+Linear span through order six &$16(1+9+6)$&256\\\bottomrule
+\end{tabularx}
+\end{center}
+Each weight-six difference is the sum of two rectangles sharing one corner. For instance $1245$ and $5689$ give $124689$ by cancelling site $5$. Permutations give all examples. A product of two matrix units through the intermediate word reaches this missing entry. Separate knowledge of the expectations of those factors does not give the expectation of their product.
+
+\sub{A common threshold with a different meaning}
+For injective linear parameters with coordinate forms $\ell_i$, let $d$ be the least number of nonzero coordinates on a nonzero input. Products of $r$ distinct indexed forms generate $\mathfrak m^r$ at the origin exactly for $r\le d$. Deleting fewer than $d$ forms leaves a spanning set. Expand one factor at a time, excluding indices already used. For $r>d$, evaluate the homogeneous degree-$r$ pieces at a minimum-weight input. All distinct-index products vanish and some $r$th power does not.
+
+\mini{For $[3,2,2]^{\otimes L}$ the distance is $2^L$. The point interpretation uses an infinite field extension for the polynomial model. See Study 04, Sections 4--7, the edition 19 registry note, and Study 08 for the separate quantum determination threshold.}

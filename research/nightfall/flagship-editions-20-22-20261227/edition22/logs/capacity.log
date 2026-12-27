@@ -1,0 +1,3 @@
+'Nightfall.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.fewerWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.disjointSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
