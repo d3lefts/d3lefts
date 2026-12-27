@@ -51,3 +51,7 @@ Thus equality to the product of individual invariant dimensions holds iff no mat
 **Transfer:** a concrete failure of premature local quotienting, relevant to NIGHTFALL's resource filtrations, tensor closure and correlated recovery. It is a standard Schur/averaging mechanism, not a priority claim or a new result about all tensor filtration laws.
 
 [Independent checker](check_artin_transfer.py) exhausts 125 S3 and 256 C2² multiplicity profiles, exhibits three omitted-report witnesses and checks 8,771 cyclic label-pair tensor identities. Both checker contributions were independently executed in this intake; they are finite tests, not full formal theorem certification.
+
+## Deeper determination crosswalk
+
+[Loss, tensor amplification, point edit saturation, and invisible graded cohomological defects](SAC_NIGHTFALL_DETERMINATION_CROSSWALK.md): directly identifies finite SAC capacity with target ambiguity, relates zero capacity under erasures to NIGHTFALL's certified point obstruction ideal, and traces the arithmetic determinant obstruction through SAC II and IV. Includes 172,978 additional exact finite cases; separate from the first intake and no upstream Lean replay claim.
