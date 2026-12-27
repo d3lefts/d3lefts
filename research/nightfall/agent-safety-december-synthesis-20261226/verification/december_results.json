@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "change_radius_corner": 108,
+    "decentralized_veto_pairs": 16,
+    "explicit_negative_controls": 3,
+    "heterogeneous_permission_price": 7464,
+    "joint_epoch_sensor": 28,
+    "product_target_distance": 225,
+    "target_edit_distance": 4256,
+    "threshold_tree_recurrence": 648,
+    "tree_survival": 5115
+  },
+  "scope": "finite exact abstract fixtures; no kernel or deployment claim",
+  "total": 17863
+}

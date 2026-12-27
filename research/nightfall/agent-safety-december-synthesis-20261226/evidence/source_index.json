@@ -1,0 +1,164 @@
+[
+  {
+    "filename": "00_ArbitraryAgentSafety.lean",
+    "path": "research/nightfall/formalization/agent_safety/ArbitraryAgentSafety.lean",
+    "ref": "0adc44d890864e5053c1d6911399e73cfa6020f3",
+    "sha": "c0e42b193a383f7e4f7ec43728806483f9b3bf68",
+    "bytes": 5783,
+    "verified_git_blob": true,
+    "archive_sha256": "a335fffdddfeb81124159794db8c0289ad3afedc65c659946190d5f7da4f1397"
+  },
+  {
+    "filename": "01_BOUNDED_EVIDENCE_SPARSIFICATION_20261113.md",
+    "path": "research/nightfall/projects/change-stable-safety/BOUNDED_EVIDENCE_SPARSIFICATION_20261113.md",
+    "ref": "dc3f8a69f26e2e9279141bd6e1bfa1953a47e90c",
+    "sha": "40189d9ad434b1ba6de0a041233ab5c7905a5a08",
+    "bytes": 5732,
+    "verified_git_blob": true,
+    "archive_sha256": "79487bc696383cc82fefa5b5f7119c653ee8d30428a8773d6eac25264143487b"
+  },
+  {
+    "filename": "02_RANDOMIZED_CHECKING_COROLLARY_20261113.md",
+    "path": "research/nightfall/projects/change-stable-safety/RANDOMIZED_CHECKING_COROLLARY_20261113.md",
+    "ref": "dc3f8a69f26e2e9279141bd6e1bfa1953a47e90c",
+    "sha": "7e5341cae88b16b6cb541304e836ca20fb8796e7",
+    "bytes": 3715,
+    "verified_git_blob": true,
+    "archive_sha256": "d283a141aae65cdb220eda443a941e6d914eee3c6dcc39928d8a5aa8e05b3701"
+  },
+  {
+    "filename": "03_TREE_CONVEX_CERTIFICATES_20261113.md",
+    "path": "research/nightfall/projects/change-stable-safety/TREE_CONVEX_CERTIFICATES_20261113.md",
+    "ref": "dc3f8a69f26e2e9279141bd6e1bfa1953a47e90c",
+    "sha": "5c1811260eb96ca5e95067204ceaa4e9036c6a87",
+    "bytes": 13187,
+    "verified_git_blob": true,
+    "archive_sha256": "907588b0e6cfebdc88d9250ecf575325db0642b19bec2ca6fb66bfa57fb1785c"
+  },
+  {
+    "filename": "04_TRUSTED_QUERY_LOWER_BOUND_20261113.md",
+    "path": "research/nightfall/projects/change-stable-safety/TRUSTED_QUERY_LOWER_BOUND_20261113.md",
+    "ref": "dc3f8a69f26e2e9279141bd6e1bfa1953a47e90c",
+    "sha": "b3034adbc2bfa322da70a02dd9b4b89bfa138a95",
+    "bytes": 5024,
+    "verified_git_blob": true,
+    "archive_sha256": "7667a54fc6b25d7f74ce0f91e6f64398430f42c1f8c59f91385a4a063cba3cb4"
+  },
+  {
+    "filename": "05_JOINT_RISK_AND_SAFETY_PHASE_DIAGRAM_20261112.md",
+    "path": "research/nightfall/2026-11-information-cost-dissertation/JOINT_RISK_AND_SAFETY_PHASE_DIAGRAM_20261112.md",
+    "ref": "840e08eaa22d1e7f77f81459953d3f158151dbd2",
+    "sha": "8758a0a111e37731e6645319c4417c03c65bd689",
+    "bytes": 15971,
+    "verified_git_blob": true,
+    "archive_sha256": "0e7f83cee6ed7a0a436103cbfbca67af05c8d236a71d4da292583c2f843cdf32"
+  },
+  {
+    "filename": "06_LifecycleOptimalAuthority.lean",
+    "path": "research/nightfall/formalization/authority/LifecycleOptimalAuthority.lean",
+    "ref": "b00fda33dda05d963e4d036165175518716581f6",
+    "sha": "41cab67680f946e0e8c8bb790cc0e388bb0e41c5",
+    "bytes": 12965,
+    "verified_git_blob": true,
+    "archive_sha256": "a84fd8c60267940c26e99a13328b494d26fd832b6b2bb12c290ee29a70a50b12"
+  },
+  {
+    "filename": "07_THEOREM.md",
+    "path": "research/nightfall/2026-11-price-of-permission/THEOREM.md",
+    "ref": "811027d602dac76339fbec9f89c03b1020f621e8",
+    "sha": "9dd769ed1e3937f6a1d61905f81b69446f956d0a",
+    "bytes": 15372,
+    "verified_git_blob": true,
+    "archive_sha256": "d5562d7a65d56f5cc884eae039e3c0862c2b4e1069cb62c9458d0f42699bf6ab"
+  },
+  {
+    "filename": "08_THEOREM_INTEGRATION_v0_3.md",
+    "path": "research/nightfall/2026-11-price-of-permission/THEOREM_INTEGRATION_v0_3.md",
+    "ref": "811027d602dac76339fbec9f89c03b1020f621e8",
+    "sha": "852766d93622088ce1ef1951cecd262587f1e3f7",
+    "bytes": 20549,
+    "verified_git_blob": true,
+    "archive_sha256": "56e30b3d0f384b17e09ed2d3ebfce8760661e72761d767f4fd09d3cd2f65bfc6"
+  },
+  {
+    "filename": "09_THEOREM.md",
+    "path": "research/nightfall/2026-11-price-of-permission/joint-price/THEOREM.md",
+    "ref": "340d5d213380ab235bf93472e81b96f18a833f29",
+    "sha": "54d7496e7091d17c1ef5f9129a1c10b01f67f656",
+    "bytes": 13844,
+    "verified_git_blob": true,
+    "archive_sha256": "a689e5bbf0a6d554ed5dd46d5b45c793286d1fe893d4c75cf4684795e153c256"
+  },
+  {
+    "filename": "10_MONITORING_COST_EPOCH_THEOREM_v01.md",
+    "path": "research/nightfall/price_permission/MONITORING_COST_EPOCH_THEOREM_v01.md",
+    "ref": "a5bd924de3edbf1067c7e6187e813beaa7868383",
+    "sha": "c72d6535d7a3f8e5d490730d9615ceaa72677c00",
+    "bytes": 12726,
+    "verified_git_blob": true,
+    "archive_sha256": "c450f43cd7403000a83dad74a3002a0b70d5c23e8bb3ada1b715f85b3c1bf45a"
+  },
+  {
+    "filename": "11_SENSOR_EPOCH_SYNERGY_ADDENDUM_V03.md",
+    "path": "research/nightfall/2026-11-compositional-recertification/SENSOR_EPOCH_SYNERGY_ADDENDUM_V03.md",
+    "ref": "9df5dd9b8fa9c5c49003f43a80da9d669a3b15f4",
+    "sha": "21efb6dd793b42fb36080885a4b1f4962a14cad7",
+    "bytes": 4725,
+    "verified_git_blob": true,
+    "archive_sha256": "27f3328c9930a0c490dec54bfb06d96ecd599392b54b025918e77e5d290d0baf"
+  },
+  {
+    "filename": "12_THEOREMS_AND_PROOF_AUDIT_V02.md",
+    "path": "research/nightfall/2026-11-compositional-recertification/THEOREMS_AND_PROOF_AUDIT_V02.md",
+    "ref": "9df5dd9b8fa9c5c49003f43a80da9d669a3b15f4",
+    "sha": "c478ea66105673ec6f909a9e74cacab0aea79e5f",
+    "bytes": 20663,
+    "verified_git_blob": true,
+    "archive_sha256": "99124306df87bd40f3b16471c67a616ffab1369ed19b77830b9f1463a5f7d2b8"
+  },
+  {
+    "filename": "13_THEOREM_SERIES.md",
+    "path": "research/nightfall/projects/ai-safety-peer-review-2026-10-28/THEOREM_SERIES.md",
+    "ref": "main",
+    "sha": "b9acac806181d4d725b417d730d4c37dc8a05a72",
+    "bytes": 5021,
+    "verified_git_blob": true,
+    "archive_sha256": "5a638d22840529c269052df034badfa864ea26a3586fcb0c0e239a01c8d8aad7"
+  },
+  {
+    "filename": "14_EVIDENCE_AND_LIMITATIONS.md",
+    "path": "research/nightfall/projects/ai-safety-peer-review-2026-10-28/EVIDENCE_AND_LIMITATIONS.md",
+    "ref": "main",
+    "sha": "9fb8271b5fc04983a896686e7cac22cc3043c761",
+    "bytes": 4206,
+    "verified_git_blob": true,
+    "archive_sha256": "0d45c7a917037246331890831d8754491d10512d9941ee831321dafeff8565a9"
+  },
+  {
+    "filename": "15_2026-12-26_KRIER_INTELLIGENCE_AS_RESOURCE.md",
+    "path": "research/nightfall/external-ingestions/2026-12-26_KRIER_INTELLIGENCE_AS_RESOURCE.md",
+    "ref": "main",
+    "sha": "e01ef891960383d677e933b7ca83705d5b93f36f",
+    "bytes": 8068,
+    "verified_git_blob": true,
+    "archive_sha256": "fca9d6aaf58fad5f2dfda9777fb6084d9bf2be6ae8eb75c152d90fae12581fd2"
+  },
+  {
+    "filename": "16_2026-12-26_WENG_HEURISTIC_LEARNING.md",
+    "path": "research/nightfall/external-ingestions/2026-12-26_WENG_HEURISTIC_LEARNING.md",
+    "ref": "main",
+    "sha": "887eaa17059862a65642d8f28fcb9a839ed2b9d5",
+    "bytes": 8575,
+    "verified_git_blob": true,
+    "archive_sha256": "5b68285674a1fc39f7cd182d957c47d859ed9137a465bb5e6a7f37cd5c06f3d7"
+  },
+  {
+    "filename": "17_2026-12-26_KINTALI_NEXP_NSUBEXP.md",
+    "path": "research/nightfall/external-ingestions/2026-12-26_KINTALI_NEXP_NSUBEXP.md",
+    "ref": "main",
+    "sha": "9720d5fae322cd9317af6970614e4a82f38c2993",
+    "bytes": 8532,
+    "verified_git_blob": true,
+    "archive_sha256": "258206fb0ee88a8802052060a4b3a0022db4e2cc2b36feffd2d95e6e4e7f8d70"
+  }
+]

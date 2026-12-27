@@ -1,0 +1,14 @@
+claim	paper_locator	evidence_source	status
+October static descent/enforcement/repair	Sections 2-5	legacy/agent-safety-under-abstraction(2).zip; repo_sources/13_THEOREM_SERIES.md	Original analytic proofs; classical ingredients explicitly attributed
+October provenance/history/closure/composition	Sections 6-9	same; repo_sources/14_EVIDENCE_AND_LIMITATIONS.md	Original analytic proofs; October qualified interpretation
+Arbitrary proposal invariant	10.1-10.3	repo_sources/00_ArbitraryAgentSafety.lean; legacy/NIGHTFALL_Agency_Safety_Security_Certification_2026-11-14.md	Abstract prior named receipt; updated prose with explicit effect semantics; no deployment guarantee
+Semantic nominal cost and threshold-tree recertification	11.1-11.2	repo_sources/10_MONITORING_COST_EPOCH_THEOREM_v01.md; 12_THEOREMS_AND_PROOF_AUDIT_V02.md	Written exact proofs; new finite recurrence comparisons
+Adversarial target edit threshold and product consequence	12.1-12.2	December authored proofs; The Calculus of Structure and prior coding context	Written bridge based on classical distance geometry; independent bounded exhaustive checks
+Tree-convex certificate robustness and bounded exceptional subcertificate	12.3-12.4	repo_sources/03_TREE_CONVEX_CERTIFICATES_20261113.md; 01_BOUNDED_EVIDENCE_SPARSIFICATION_20261113.md	Written finite-scope proofs; new independent tree survival comparisons
+Model/state risk split and epoch sensor complementarity	13.1-13.2	repo_sources/05_JOINT_RISK_AND_SAFETY_PHASE_DIAGRAM_20261112.md; 11_SENSOR_EPOCH_SYNERGY_ADDENDUM_V03.md	Written conditional statements; exact rational sensor checks
+Change-invariant authorization radius	13.3	legacy/NIGHTFALL_Change_Invariant_Authority_20261115.zip	Written exact conditional proof; fresh independent rectangular corner tests
+Zero-error randomized verification cost	13.4	repo_sources/02_RANDOMIZED_CHECKING_COROLLARY_20261113.md	Written oracle-specific proof; not a randomized safety exception
+Heterogeneous joint permission price and pre-window cache game	14.1-14.2	legacy/The_Price_of_Permission_v1_1.pdf; repo_sources/09_THEOREM.md	Written exact proof; new independent finite schedule-choice tests
+Poisson retry cost and service stability	14.3	legacy/The_Right_to_Act_v6_2_Full_Evidence_Edition.pdf	Classical renewal and queue derivation under stated assumptions
+Predictive quotient and compositional service safety	15.1-15.2	December written derivations from original descent and effect-time invariant	Written conditional proofs; no fresh kernel claim
+Benchmark and finite evidence	Sections 16-17	repo_sources/14_EVIDENCE_AND_LIMITATIONS.md; verification/december_results.json	Original restricted tests and fresh 17,863 finite exact calibration
