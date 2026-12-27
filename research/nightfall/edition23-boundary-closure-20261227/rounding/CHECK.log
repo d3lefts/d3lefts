@@ -1,0 +1,13 @@
+PASS original tier 0 7776 boxes, hit range 18 18
+PASS original tier 1 58320 boxes, hit range 6 6
+PASS original tier 2 174960 boxes, hit range 2 2
+PASS original tier 3 262440 boxes, hit range 0 1
+PASS original tier 4 196830 boxes, hit range 0 1
+PASS original tier 5 59049 boxes, hit range 0 1
+PASS one removed tier 0 7776 boxes, hit range 17 18
+PASS one removed tier 1 58320 boxes, hit range 5 6
+PASS one removed tier 2 174960 boxes, hit range 1 2
+PASS one removed tier 3 262440 boxes, hit range 0 1
+PASS one removed tier 4 196830 boxes, hit range 0 1
+PASS one removed tier 5 59049 boxes, hit range 0 1
+PASS price certificate q 319489 upper size 4373 price 216983691

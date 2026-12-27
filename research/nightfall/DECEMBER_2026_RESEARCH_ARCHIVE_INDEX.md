@@ -29,6 +29,8 @@ Retained source manifests verify only exact selected archive members, not absent
 
 - [Edition 23 exact slice exhaustion](edition23-boundary-slice-exhaustion-20261227/README.md): exhaustively enumerates normalized 11- and 12-word strength-two ternary arrays; all six formerly unresolved boundary demands now have necessary lower bound 3,159 (upper 4,374), with exact interior and terminal values unchanged.
 
+- [Edition 23 exact high boundary closure and initial-tier rounding](edition23-boundary-closure-20261227/README.md): 12 normal forms and exact static/dual proofs close q=1323006,1323007 at 4,374; first low demand upper sharpens to 4,373 by rounding, with exact deletion-minimality within one balanced lift. Four low global optima remain open. Consolidated source-pinned handoff.
+
 ## December external intake index — 36 dated source notes
 
 - [2026-12-05 MIYAMOTO ABC](external-ingestions/2026-12-05_MIYAMOTO_ABC.md)

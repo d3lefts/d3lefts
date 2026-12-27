@@ -1,0 +1,3 @@
+PASS 153 fixed-slice perfect matchings after two vertex deletions
+PASS all 18 one-deletion fixed-slice Hamilton cycles
+PASS 180 directed unit-coordinate cross-slice adjacency degrees exactly three

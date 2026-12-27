@@ -1,0 +1,13 @@
+BOUND 1 00000 rows >= 53/3 orbit 1
+BOUND 2 00000 01111 rows >= 52/3 orbit 80
+BOUND 2 00000 11111 rows >= 124/7 orbit 32
+BOUND 3 00000 01111 02222 rows >= 87/5 orbit 40
+PACK 3 00000 01111 10122 cells [20, 30, 31, 33, 34, 83, 86] orbit 960
+PACK 3 00000 01111 10222 cells [11, 21, 22, 24, 25, 65, 68] orbit 960
+PACK 3 00000 01111 12222 cells [2, 12, 13, 15, 16, 38, 41] orbit 240
+BOUND 3 00000 11111 22222 rows >= 18 orbit 16
+PACK 4 00000 01111 10122 12201 cells [2, 6, 8, 22, 48, 50] orbit 1920
+PACK 4 00000 01111 10122 22201 cells [2, 4, 5, 15, 16, 38] orbit 3840
+PACK 5 00000 01111 10122 12201 21220 cells [2, 4, 15, 16, 38] orbit 960
+PACK 6 00000 01111 10122 12201 21220 22012 cells [2, 4, 16, 38] orbit 192
+PASS exhaustive singleton-code orbits: 9241 codes, 12 types; all CA<=17 admit packing10.
