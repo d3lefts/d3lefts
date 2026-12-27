@@ -1,0 +1,7 @@
+Brightness complement: all 1024 pixels differ; exact matching means, variance, 3 pyramid bands and grain tensor
+pyramid variances: ['33458816/6561', '1412998400/43046721', '157537163104/282429536481']
+grain common scaled numerator: (1829498880, 4514119680, 649068544)
+brightness pixel RMSE: 147.80054127099805
+Antisymmetric periodic soil-creep model: 100/100 exact conservation checks
+Serialized calibration scalar count: 72
+Reported size ratios in decimal units: 119.56521739130434 329.4117647058824
