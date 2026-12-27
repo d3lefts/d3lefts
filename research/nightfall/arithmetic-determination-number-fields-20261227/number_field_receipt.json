@@ -1,0 +1,1026 @@
+{
+  "quadratics": {
+    "fundamentalDiscriminants": 184,
+    "boundedUnitPairs": 684664,
+    "exceptions": [
+      {
+        "D": -3,
+        "U": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "q": 3
+      },
+      {
+        "D": 5,
+        "U": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            -1
+          ]
+        ],
+        "q": 4
+      }
+    ],
+    "qhist": {
+      "2": 122,
+      "3": 39,
+      "4": 23
+    },
+    "gapFieldCount": 60,
+    "examples": [
+      -299,
+      -291,
+      -283,
+      -267,
+      -259,
+      -251,
+      -235,
+      -227,
+      -219,
+      -211,
+      -203,
+      -195,
+      -187,
+      -179,
+      -163
+    ],
+    "field13": {
+      "residueMin": 3,
+      "exceptionalUnits": []
+    }
+  },
+  "integral": {
+    "cases": 26,
+    "candidates": 95800,
+    "maximalMinorChecks": 914680,
+    "profiles": [
+      {
+        "D": -3,
+        "r": 2,
+        "m": 2,
+        "candidates": 2,
+        "testedMaximalMinors": 12,
+        "passed": 2,
+        "witness": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      },
+      {
+        "D": -3,
+        "r": 2,
+        "m": 3,
+        "candidates": 4,
+        "testedMaximalMinors": 40,
+        "passed": 0,
+        "witness": null
+      },
+      {
+        "D": -3,
+        "r": 2,
+        "m": 4,
+        "candidates": 8,
+        "testedMaximalMinors": 104,
+        "passed": 0,
+        "witness": null
+      },
+      {
+        "D": -3,
+        "r": 3,
+        "m": 2,
+        "candidates": 4,
+        "testedMaximalMinors": 24,
+        "passed": 0,
+        "witness": null
+      },
+      {
+        "D": -3,
+        "r": 3,
+        "m": 3,
+        "candidates": 16,
+        "testedMaximalMinors": 128,
+        "passed": 0,
+        "witness": null
+      },
+      {
+        "D": -3,
+        "r": 3,
+        "m": 4,
+        "candidates": 64,
+        "testedMaximalMinors": 640,
+        "passed": 0,
+        "witness": null
+      },
+      {
+        "D": -3,
+        "r": 4,
+        "m": 2,
+        "candidates": 8,
+        "testedMaximalMinors": 48,
+        "passed": 0,
+        "witness": null
+      },
+      {
+        "D": -3,
+        "r": 4,
+        "m": 3,
+        "candidates": 64,
+        "testedMaximalMinors": 512,
+        "passed": 0,
+        "witness": null
+      },
+      {
+        "D": -3,
+        "r": 4,
+        "m": 4,
+        "candidates": 512,
+        "testedMaximalMinors": 5120,
+        "passed": 0,
+        "witness": null
+      },
+      {
+        "D": 5,
+        "r": 2,
+        "m": 2,
+        "candidates": 6,
+        "testedMaximalMinors": 36,
+        "passed": 6,
+        "witness": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      },
+      {
+        "D": 5,
+        "r": 2,
+        "m": 3,
+        "candidates": 36,
+        "testedMaximalMinors": 360,
+        "passed": 12,
+        "witness": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      },
+      {
+        "D": 5,
+        "r": 2,
+        "m": 4,
+        "candidates": 216,
+        "testedMaximalMinors": 2904,
+        "passed": 0,
+        "witness": null
+      },
+      {
+        "D": 5,
+        "r": 3,
+        "m": 2,
+        "candidates": 36,
+        "testedMaximalMinors": 264,
+        "passed": 12,
+        "witness": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      },
+      {
+        "D": 5,
+        "r": 3,
+        "m": 3,
+        "candidates": 1296,
+        "testedMaximalMinors": 11364,
+        "passed": 12,
+        "witness": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      },
+      {
+        "D": 5,
+        "r": 3,
+        "m": 4,
+        "candidates": 46656,
+        "testedMaximalMinors": 489792,
+        "passed": 0,
+        "witness": null
+      },
+      {
+        "D": 5,
+        "r": 4,
+        "m": 2,
+        "candidates": 216,
+        "testedMaximalMinors": 1536,
+        "passed": 0,
+        "witness": null
+      },
+      {
+        "D": 5,
+        "r": 4,
+        "m": 3,
+        "candidates": 46656,
+        "testedMaximalMinors": 401796,
+        "passed": 0,
+        "witness": null
+      },
+      {
+        "D": 13,
+        "r": 2,
+        "m": 2,
+        "candidates": 0,
+        "testedMaximalMinors": 0,
+        "passed": 0,
+        "witness": null
+      },
+      {
+        "D": 13,
+        "r": 2,
+        "m": 3,
+        "candidates": 0,
+        "testedMaximalMinors": 0,
+        "passed": 0,
+        "witness": null
+      },
+      {
+        "D": 13,
+        "r": 2,
+        "m": 4,
+        "candidates": 0,
+        "testedMaximalMinors": 0,
+        "passed": 0,
+        "witness": null
+      },
+      {
+        "D": 13,
+        "r": 3,
+        "m": 2,
+        "candidates": 0,
+        "testedMaximalMinors": 0,
+        "passed": 0,
+        "witness": null
+      },
+      {
+        "D": 13,
+        "r": 3,
+        "m": 3,
+        "candidates": 0,
+        "testedMaximalMinors": 0,
+        "passed": 0,
+        "witness": null
+      },
+      {
+        "D": 13,
+        "r": 3,
+        "m": 4,
+        "candidates": 0,
+        "testedMaximalMinors": 0,
+        "passed": 0,
+        "witness": null
+      },
+      {
+        "D": 13,
+        "r": 4,
+        "m": 2,
+        "candidates": 0,
+        "testedMaximalMinors": 0,
+        "passed": 0,
+        "witness": null
+      },
+      {
+        "D": 13,
+        "r": 4,
+        "m": 3,
+        "candidates": 0,
+        "testedMaximalMinors": 0,
+        "passed": 0,
+        "witness": null
+      },
+      {
+        "D": 13,
+        "r": 4,
+        "m": 4,
+        "candidates": 0,
+        "testedMaximalMinors": 0,
+        "passed": 0,
+        "witness": null
+      }
+    ]
+  },
+  "finite": {
+    "profiles": 35,
+    "candidates": 2305,
+    "maximalMinorChecks": 26166,
+    "rows": [
+      {
+        "q": 2,
+        "r": 2,
+        "m": 2,
+        "candidates": 0,
+        "checks": 0,
+        "good": 0
+      },
+      {
+        "q": 2,
+        "r": 2,
+        "m": 3,
+        "candidates": 0,
+        "checks": 0,
+        "good": 0
+      },
+      {
+        "q": 2,
+        "r": 2,
+        "m": 4,
+        "candidates": 0,
+        "checks": 0,
+        "good": 0
+      },
+      {
+        "q": 2,
+        "r": 3,
+        "m": 2,
+        "candidates": 0,
+        "checks": 0,
+        "good": 0
+      },
+      {
+        "q": 2,
+        "r": 3,
+        "m": 3,
+        "candidates": 0,
+        "checks": 0,
+        "good": 0
+      },
+      {
+        "q": 2,
+        "r": 3,
+        "m": 4,
+        "candidates": 0,
+        "checks": 0,
+        "good": 0
+      },
+      {
+        "q": 2,
+        "r": 4,
+        "m": 2,
+        "candidates": 0,
+        "checks": 0,
+        "good": 0
+      },
+      {
+        "q": 2,
+        "r": 4,
+        "m": 3,
+        "candidates": 0,
+        "checks": 0,
+        "good": 0
+      },
+      {
+        "q": 2,
+        "r": 4,
+        "m": 4,
+        "candidates": 0,
+        "checks": 0,
+        "good": 0
+      },
+      {
+        "q": 3,
+        "r": 2,
+        "m": 2,
+        "candidates": 1,
+        "checks": 6,
+        "good": 1
+      },
+      {
+        "q": 3,
+        "r": 2,
+        "m": 3,
+        "candidates": 1,
+        "checks": 10,
+        "good": 0
+      },
+      {
+        "q": 3,
+        "r": 2,
+        "m": 4,
+        "candidates": 1,
+        "checks": 13,
+        "good": 0
+      },
+      {
+        "q": 3,
+        "r": 3,
+        "m": 2,
+        "candidates": 1,
+        "checks": 6,
+        "good": 0
+      },
+      {
+        "q": 3,
+        "r": 3,
+        "m": 3,
+        "candidates": 1,
+        "checks": 8,
+        "good": 0
+      },
+      {
+        "q": 3,
+        "r": 3,
+        "m": 4,
+        "candidates": 1,
+        "checks": 10,
+        "good": 0
+      },
+      {
+        "q": 3,
+        "r": 4,
+        "m": 2,
+        "candidates": 1,
+        "checks": 6,
+        "good": 0
+      },
+      {
+        "q": 3,
+        "r": 4,
+        "m": 3,
+        "candidates": 1,
+        "checks": 8,
+        "good": 0
+      },
+      {
+        "q": 3,
+        "r": 4,
+        "m": 4,
+        "candidates": 1,
+        "checks": 10,
+        "good": 0
+      },
+      {
+        "q": 4,
+        "r": 2,
+        "m": 2,
+        "candidates": 2,
+        "checks": 12,
+        "good": 2
+      },
+      {
+        "q": 4,
+        "r": 2,
+        "m": 3,
+        "candidates": 4,
+        "checks": 40,
+        "good": 2
+      },
+      {
+        "q": 4,
+        "r": 2,
+        "m": 4,
+        "candidates": 8,
+        "checks": 110,
+        "good": 0
+      },
+      {
+        "q": 4,
+        "r": 3,
+        "m": 2,
+        "candidates": 4,
+        "checks": 32,
+        "good": 2
+      },
+      {
+        "q": 4,
+        "r": 3,
+        "m": 3,
+        "candidates": 16,
+        "checks": 160,
+        "good": 2
+      },
+      {
+        "q": 4,
+        "r": 3,
+        "m": 4,
+        "candidates": 64,
+        "checks": 702,
+        "good": 0
+      },
+      {
+        "q": 4,
+        "r": 4,
+        "m": 2,
+        "candidates": 8,
+        "checks": 62,
+        "good": 0
+      },
+      {
+        "q": 4,
+        "r": 4,
+        "m": 3,
+        "candidates": 64,
+        "checks": 600,
+        "good": 0
+      },
+      {
+        "q": 4,
+        "r": 4,
+        "m": 4,
+        "candidates": 512,
+        "checks": 5616,
+        "good": 0
+      },
+      {
+        "q": 5,
+        "r": 2,
+        "m": 2,
+        "candidates": 3,
+        "checks": 18,
+        "good": 3
+      },
+      {
+        "q": 5,
+        "r": 2,
+        "m": 3,
+        "candidates": 9,
+        "checks": 90,
+        "good": 6
+      },
+      {
+        "q": 5,
+        "r": 2,
+        "m": 4,
+        "candidates": 27,
+        "checks": 381,
+        "good": 6
+      },
+      {
+        "q": 5,
+        "r": 3,
+        "m": 2,
+        "candidates": 9,
+        "checks": 78,
+        "good": 6
+      },
+      {
+        "q": 5,
+        "r": 3,
+        "m": 3,
+        "candidates": 81,
+        "checks": 948,
+        "good": 6
+      },
+      {
+        "q": 5,
+        "r": 3,
+        "m": 4,
+        "candidates": 729,
+        "checks": 9060,
+        "good": 0
+      },
+      {
+        "q": 5,
+        "r": 4,
+        "m": 2,
+        "candidates": 27,
+        "checks": 258,
+        "good": 6
+      },
+      {
+        "q": 5,
+        "r": 4,
+        "m": 3,
+        "candidates": 729,
+        "checks": 7922,
+        "good": 0
+      }
+    ]
+  },
+  "ideal": {
+    "idealBasis": [
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "generators": [
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        15,
+        1
+      ],
+      [
+        21,
+        1
+      ],
+      [
+        27,
+        1
+      ],
+      [
+        33,
+        1
+      ],
+      [
+        51,
+        1
+      ],
+      [
+        57,
+        1
+      ]
+    ],
+    "relativeNorms": [
+      2,
+      3,
+      7,
+      43,
+      115,
+      223,
+      367,
+      547,
+      1303,
+      1627
+    ],
+    "pairGenerationChecks": 45,
+    "squareIndexIn2R": 1,
+    "periodic": [
+      {
+        "L": 1,
+        "local": 3,
+        "global": 4
+      },
+      {
+        "L": 2,
+        "local": 3,
+        "global": 3
+      },
+      {
+        "L": 3,
+        "local": 3,
+        "global": 4
+      },
+      {
+        "L": 4,
+        "local": 3,
+        "global": 3
+      },
+      {
+        "L": 5,
+        "local": 3,
+        "global": 4
+      },
+      {
+        "L": 6,
+        "local": 3,
+        "global": 3
+      },
+      {
+        "L": 7,
+        "local": 3,
+        "global": 4
+      },
+      {
+        "L": 8,
+        "local": 3,
+        "global": 3
+      },
+      {
+        "L": 9,
+        "local": 3,
+        "global": 4
+      },
+      {
+        "L": 10,
+        "local": 3,
+        "global": 3
+      },
+      {
+        "L": 11,
+        "local": 3,
+        "global": 4
+      },
+      {
+        "L": 12,
+        "local": 3,
+        "global": 3
+      }
+    ]
+  }
+}
