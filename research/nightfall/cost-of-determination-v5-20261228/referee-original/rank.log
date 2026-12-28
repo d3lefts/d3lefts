@@ -1,0 +1,4 @@
+1123 unordered systems with at most ten labels {1: 616, 2: 483, 3: 24}
+9905 rank cases by optimized passing loss {'separable': 9374, 'equality': 125, 'strictly above': 406}
+All obstructions at rank 2 through eight labels [((4, 1), (4, 1))]
+Quartets, ranks 1-4, normalized passing loss: 3/2 1 1/2 0

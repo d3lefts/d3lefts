@@ -1,0 +1,9 @@
+Match {'proposition': 24, 'lemma': 10, 'theorem': 63, 'corollary': 9, 'example': 4}
+Proof and equation checks {'manual': 21, 'proof': 81, 'equation': 59, 'align': 3, 'additional': 2, 'integral_proof': 1, 'five_proof': 1, 'power_proof': 1, 'intervention_proof': 1, 'noise_proof': 1, 'cone': 1, 'refs': 1}
+Explicit labels and bibliographic keys 303
+Match {'proposition': 25, 'lemma': 10, 'theorem': 64, 'corollary': 11, 'example': 4}
+Proof and equation checks {'manual': 21, 'proof': 85, 'equation': 59, 'align': 3, 'additional': 2, 'integral_proof': 1, 'five_proof': 1, 'power_proof': 1, 'intervention_proof': 1, 'noise_proof': 1, 'cone': 1, 'refs': 1}
+Explicit labels and bibliographic keys 322
+Present with original type and number: 110 of 110 v4 entries
+Amended statements: 2.7, 2.8, 7.1, 7.3, 7.4, 23.1
+New statements: 3.8, 23.3, 23.4, 42.2

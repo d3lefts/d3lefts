@@ -1,0 +1,237 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=23mm,right=23mm,top=24.5mm,bottom=23mm,headheight=24pt,headsep=6mm,footskip=12.5mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,tabularx,fancyhdr,mathpazo,xurl,hyperref}
+\definecolor{ink}{HTML}{15283B}\definecolor{teal}{HTML}{086762}
+\definecolor{slate}{HTML}{475D71}\definecolor{mist}{HTML}{EBF4F2}
+\definecolor{line}{HTML}{C5D7DA}\definecolor{copper}{HTML}{9D441D}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,bookmarksopen,pdfdisplaydoctitle=true,
+pdftitle={The Cost of Determination | Referee report on version 5},pdfauthor={ChatGPT},
+pdfsubject={Technical review, section decisions and reproducibility, 27 December 2026}}
+\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .6pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .5pt\hfill}}
+\newcommand{\tagline}[1]{{\fontsize{8.7}{11}\selectfont\sffamily\bfseries\textls[90]{#1}}}
+\fancyhead[L]{\color{teal}\tagline{NIGHTFALL}\hspace{9pt}{\color{slate}\small\textit{The Cost of Determination}}}
+\fancyhead[R]{\color{slate}\tagline{REFEREE REPORT\hspace{9pt} / \hspace{8pt}V5}}
+\fancyfoot[L]{\color{slate}\sffamily\footnotesize 27 December 2026\hspace{8pt}\textcolor{teal}{/}\hspace{8pt}\textit{Technical review for the author}}
+\fancyfoot[R]{\sffamily\footnotesize\color{teal}\bfseries\thepage\quad\textcolor{slate}{/}\quad\pageref*{last}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.4pt}
+\raggedbottom
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\head}[3]{\clearpage\pdfbookmark[0]{#2}{p#1}{\color{teal}\tagline{#3}\par}\vspace{1pt}{\fontsize{24.5}{27}\selectfont\bfseries\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\topic}[1]{\par\addvspace{9pt}{\sffamily\bfseries\color{teal}\fontsize{12.3}{14.4}\selectfont #1\par}\nobreak\vspace{-2.6pt}}
+\newcommand{\notice}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\rubric}[1]{{\sffamily\bfseries\color{copper}#1}\enspace}
+\newcommand{\loc}[1]{{\sffamily\footnotesize\color{slate}#1}}
+\newcommand{\assessment}[5]{\par\noindent\begin{minipage}[t]{.133\linewidth}\raggedright\strut{\bfseries\sffamily\color{teal}#1}\hspace{4pt}\loc{p.\,#2}\\[-.6pt]{\fontsize{9.5}{11}\selectfont\sffamily\bfseries\color{copper}#3}\end{minipage}\hfill\begin{minipage}[t]{.86\linewidth}\raggedright\strut\textbf{#4.} #5\strut\end{minipage}\par}
+\newcommand{\tabletext}{\fontsize{10.3}{12.05}\selectfont\setlength{\parskip}{4.25pt}}
+\newcommand{\subline}[1]{\par\smallskip{\color{line}\hrule height .6pt}\vspace{2pt}{\color{teal}\tagline{#1}\par}\vspace{-3.6pt}}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\s}[1]{\S#1}
+\newcommand{\ssn}[1]{\S\S#1}
+\newcommand{\lab}[1]{\textsf{\textbf{\color{teal}#1}}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\ver}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\nrow}[2]{\textsf{\textbf{\color{teal}#1}} & #2\\[4pt]}
+\begin{document}\color{ink}
+\head{1}{The Cost of Determination}{DECISION \quad / \quad RESEARCH MONOGRAPH}
+{\large\itshape Recovery, optimal experiments and the limits of finite evidence\par}
+{\sffamily\small\color{slate}Devin J. Wright\quad / \quad Version 5\quad / \quad 144 pages\quad / \quad 27 December 2026\par}
+\vspace{4pt}
+\notice{\rubric{Minor revision}I recommend circulation to specialist referees. I would correct the constant mode in the clock-coordinate argument on p.\,107 before publishing a final edition. The correction is local. The four new numbered results withstand review.}
+\topic{What changed the decision}
+The earlier review found a false boundary case, inconsistent weight ranges, a distance normalization that could halve the answer, an incomplete inventory of computational proofs and a question left unanswered at the end. Version 5 fixes those points. The most important improvement is the last one. The scalar wave obstruction now decides whether the numerical clock state can extend to the full polynomial algebra.
+
+The case for publishing the volume rests on a stronger observation than agreement of optimal costs. Each individual witness rules out the same purchases in three experiments. That is why a proof can be transferred intact, including a proof that prices the experiment correctly while missing some failures. The nine-label example shows the distinction. The asymptotic theory explains how large it can become.
+\topic{Answers for the author}
+\begingroup\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}p{.254\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\nrow{Prior findings}{The required mathematical and evidentiary changes are in place. Some suggestions concerning organization, provenance and self-contained arithmetic remain only partly adopted. See p.\,2.}
+\nrow{New results}{Proposition 3.8, Theorem 23.3 and Corollaries 23.4 and 42.2 hold under their stated hypotheses. Pages 4--6 examine the proofs and their limits.}
+\nrow{Additional result}{The two 32-label examples admit exact global maxima. Page 5 gives an argument and explicit extremizers. This deduction belongs to this review and needs separate scrutiny.}
+\nrow{Publication}{One substantive correction and two short clarifications are on p.\,3. Keep the 42 sections and seven appendices. The last two studies merit specialist review in mathematical relativity and field theory.}
+\bottomrule
+\end{tabularx}\endgroup
+\topic{Independence}
+I assisted with the revision. This is an internal technical review with new calculations and a fresh build. It cannot stand in for an unaffiliated referee's opinion. I did not alter the submitted volume.
+
+\head{2}{Disposition of the earlier findings}{CROSS-CHECK \quad / \quad BOTH V4 REPORTS AND THE V3 ASSESSMENT}
+\begingroup\fontsize{10.65}{13.05}\selectfont
+\begin{tabularx}{\linewidth}{@{}p{.236\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Finding}&\textbf{Evidence in v5 and disposition}\\\midrule
+\nrow{R1 \enspace Boundary cases}{\ver{Resolved.} Theorems 2.7 and 2.8 limit the certificate counts to feasible demands. The empty family uses a constant target. A family containing the empty row always fails. The price proof can be empty at zero cost. Theorem 23.1 expressly permits up to $q-1$ erasures of purchased labels. Section 23 keeps the variance test fixed when shortening a proof.}
+\nrow{Grid hypotheses}{\ver{Resolved.} Theorems 7.1, 7.3 and 7.4 now share the rectangle-tuple hypothesis. The marginal application uses $\lambda<(1+8\cdot10^{k-1})^{-1}$. At $k=2$ this stops below $1/81$. At $2/7$ and at one, three reports work for demand one. Those cases fall under Proposition 6.4. The intermediate range is not inferred from these two regimes.}
+\nrow{Channel units}{\ver{Resolved.} Proposition 25.2 takes one half of the trace norm after optimizing over inputs and a finite reference. Opposite directions of the call are distance one apart. Their equal mixture gives error $1/2$.}
+\nrow{R2 \enspace Proof evidence}{\ver{Resolved.} Appendix G separates exhaustive arguments, finite witnesses and tests of general reasoning. It now includes the shuffle walks, the rational Bernstein test, support and rank data, matrix minors, survival search and geometric certificates. The matching file in Appendix B certifies each listed table. Completeness has separate checks.}
+\nrow{R3 \enspace Prior work}{\ver{Resolved for the named comparisons.} Caro--Tuza, Toh\u{a}neanu, Balan--Casazza--Edidin, Defant--Masty\l o--P\'erez, Filmus et al., Wyner and the transformation-semigroup literature now have distinct roles. The geometric and formal sections also identify the earlier calculations they use. This establishes no general priority claim.}
+\nrow{R4 \enspace Scope}{\ver{Resolved as a scope question.} Sections 14 and 21--23 distinguish fixed coefficients, uniform bases, a specified vacuum and a freely chosen state. Studies II and III distinguish local transport, formal positivity and numerical states. The power-sum theorem remains external.}
+\nrow{Ending and extensions}{\ver{Resolved.} Section 42 answers the extension question on the scalar branch. The two-candidate simplification, finite estimates and the threshold obstruction all appear, with the abstract and physical claims distinguished.}
+\bottomrule
+\end{tabularx}\endgroup
+\topic{Which recommendations remain open?}
+The v3 concern about density is partly met by the reading routes, worked transitions and expanded proofs. The requested one-volume format rules out the suggested separate paper in this edition. The v4 proposals to merge \ssn{15, 20} into later sections and relocate \ssn{26, 34} were optional. Short connecting passages make the present order defensible. Dates and versions help identify earlier manuscripts. A precise account of what each study adds to earlier releases would still help a reader evaluating priority. No self-contained replacement of the imported arithmetic theorem is supplied.
+\head{3}{The correction before publication}{CLOCK COORDINATES \quad / \quad ONE COUNTEREXAMPLE AND TWO CLARIFICATIONS}
+\topic{The constant profile survives on a closed slice}
+\loc{Subsection 39.3, p.\,107, final paragraph \quad / \quad This concerns the paragraph after Corollary 39.3.}
+
+On a patch the chosen Dirichlet inverse gives $X_{\mathcal H(n)}\Theta=n$ for compactly supported profiles. On a closed connected slice the mean-zero inverse gives $n-\bar n$, with the mean taken in the fixed auxiliary metric. The text states both facts correctly. It then calls $I(z)=U_{-\Theta(z)}z$ invariant without limiting the action. For a small admissible advance $n$, commutation and the coordinate formula give
+\[
+ \Theta(U_nz)=\Theta(z)+n-\bar n,\qquad
+ I(U_nz)=U_{-\Theta(z)-n+\bar n}U_nz=U_{\bar n}I(z).
+\]
+Thus invariance holds along the mean-zero subgroup. Full invariance would require that constant translation act trivially on the chosen representatives.
+
+\topic{A counterexample inside the stated model}
+Take the actual initial data in the proof of Theorem 36.3 on p.\,99. The scalar is spatially constant, $\pi=s\pi_0$ with $\pi_0\ne0$, and the gravitational momentum is pure trace with large constant coefficient. Then $j=0$ and $\Theta=0$. A short constant advance $n=t$ leaves $\Theta$ zero, whereas
+\[
+ \left.\frac{d}{dt}\right|_{0}\varphi(U_tz)
+   = H_e\,\pi_0 \ne 0 .
+\]
+The shift contribution vanishes and $H_e>0$. Consequently $I(U_tz)=U_tz\ne z=I(z)$ for small nonzero $t$. This example uses the book's own open scalar domain.
+
+\notice{\lab{Suggested replacement.} On a patch use profiles for which the coordinate translates by the full profile. On a closed slice restrict the action to mean-zero profiles. Under the stated local existence assumptions the resulting $I$ is invariant under these advances. For general profiles on a closed slice, $I(U_nz)=U_{\bar n}I(z)$.}
+
+The reconstruction $z=U_{\Theta(z)}I(z)$ still holds wherever these two actions exist. The local proof of Theorem 39.6 uses differentiated profiles and a separate contraction. The proof of Corollary 42.2 uses only local generators. Neither relies on the incorrect global reading of this sentence.
+\topic{Two scope clarifications}
+\rubric{Theorem 14.4, p.\,45}Write $m\ge2$ in the opening line, as in Theorem 12.4. The reference already points there. The proof invokes saturation at $b=5m+1$. Its estimate $7+3(m-1)\le b$ fails at one block. Theorem 12.3 even permits $(K,Q)=(7,6)$ there. The equivalences already assume $J\le L'$. Their intended range is clear from the reference.
+
+\rubric{Proposition 25.3, p.\,76}Specify that a guard may use the acquired transcript and binding data only. If it could inspect the hidden predicate at no cost, a single guard could decide a single fresh effect without any paid read. Under the intended rule, changing an unread half leaves the guard's input fixed, giving exactly the claimed lower bound.
+
+\head{4}{The extremal argument}{SECTIONS 1--3 \quad / \quad WITNESSES, STABILITY AND THE FINITE WINDOW}
+\topic{Where the leading constant comes from}
+At demand $u$ write $C_u$ for the minimum number of labels and $H_u$ for the fewest rows forcing that price. Put $p=q+d$, $K=C_q-1$, $v=N-q+1$ and $a=K-q+1$. The critical-family bound at one demand is the baseline. The new constraint in the ratio problem is that the private failures added to a shortest $p$-proof must pass that entire proof at demand $q$.
+
+\rubric{Lemma 3.2}The Vandermonde kernel has dimension $v$. A diagonal intersection below $q$ makes the corresponding wedge pairing nonzero. Off the diagonal the pairing vanishes. The common core $C$ of size $q-1+r$ therefore cuts the independent wedges down to a space of dimension $\binom va-\binom{v-r}a$. A vector in $U_C\setminus U_E$ produces the stated further loss for a second restriction. This is the step that forces containment of the core in every bounded-size row near equality.
+
+\rubric{Lemma 3.3 and stability}The branching estimate is $O((\sqrt{\log N})^p\sqrt N)=o(N)$ at fixed $p$. Random sampling and repair remove the long rows at sublinear cost. A purchase missing the core threshold must hit every disjoint petal. Its probability tends to zero on an interior layer. In the equality argument the later cutoff on row size is fixed first. A matching outside the core then saves one label per matched pair. Sending the permitted loss to zero leaves a sunflower after discarding $o(N)$ rows. The core size can alternate at a tie.
+\topic{Growing demand and the new finite proposition}
+The capacity bound is $p+a\le C_p\le pH_p$. With $b=N-p$ and $M=\min(b,\lfloor v/2\rfloor)$ the envelope therefore compares $\binom va/(1+\lceil a/p\rceil)$ over $0\le a\le b$. On successive full blocks the factors $\binom va/(a+1)$ and $(jp+1)/(j+1)$ at $a=jp$ are nondecreasing. After the cap the denominator alone increases. This proves the two-candidate identity even when the candidates coincide.
+
+Proposition 3.8 meets the stronger price with $m=1+\lceil a/p\rceil$ initial rows. A uniform anchor followed by a uniform disjoint $a$-set gives a uniform $K$-set. Averaging therefore provides one anchor with at least $\binom va(1-m\eta_a)$ necessary complements. A negative lower estimate is harmless. At $a=b>0$ with $2b\le v$, the complement rows alone suffice. Two disjoint omitted sets force the full catalogue, and every complement has a private failure at demand $q$. This proves the exact ratio $\binom vb/2$ there, including the price-difference restriction. At $b=0$ the ratio is one.
+\topic{Checks that discriminate between the claims}
+The new enumeration checked 10,052 antichain and demand combinations through five labels, including both maxima on the high-demand range. Direct enumeration of all layers matched the two candidates for all 45,760 triples through $N=65$. An exact envelope for an upper bound does not determine the finite maximum in general. The following page resolves the two sizes singled out by the manuscript.
+\head{5}{Exact maxima at 32 labels}{REFEREE DEDUCTION \quad / \quad ADDITIONAL TO THE SUBMITTED VOLUME}
+For $N=32$, $q=1$, the comparison on p.\,19 of v5 determines the size of the stronger proof. The same method, with wider initial rows, determines the ratios themselves. Write $R_{32}(d)=\max H_1/H_{1+d}$ over nonempty feasible families.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$d$&$(a,H_p)$&v5 lower bound&Exact ratio of v5 construction&\textbf{Maximum}\\\midrule
+12&$(16,3)$&$200{,}359{,}161$&$601{,}077{,}487/3$&$\mathbf{200{,}359{,}978}$\\
+13&$(14,2)$&$235{,}714{,}740$&$471{,}429{,}482/2$&$\mathbf{235{,}717{,}681}$\\\bottomrule
+\end{tabular}
+\end{center}
+\topic{Reduction to a small family}
+Set $a=C_1-1$, $m=H_p$, and take a shortest $p$-proof $F$. We have $a+p\le C_p(F)\le mp$, $a\le32-p$ and $H_1\le\binom{32}a$. At $p=13$, $m\le2$ gives at most $173{,}686{,}800$, $m\ge4$ at most $150{,}270{,}097.5$, and $m=3$ away from $a=16$ at most $188{,}574{,}240$. At $p=14$, $m=1$ gives one, $m\ge3$ at most $200{,}360{,}130$ and $m=2$ away from $a=14$ at most $173{,}686{,}800$. The submitted lower bounds exclude all these alternatives.
+
+Let $D$ count the $a$-sets missing at least one member of $F$. Keep $F$ and choose one rejecting row of the full family for each remaining $a$-set. This also rejects every smaller set, hence
+\[
+ H_1\le m+\binom{32}a-D .
+\]
+Equality is attainable for our choices below. Adjoin the complement of every $a$-set hitting all of $F$. Each such set now fails just its own complement. Each initial row also has a private miss. A passing $a$-set for $F$ extended by one point succeeds in the enlarged family. The new rows retain any $p$-purchase of size $a+p$ and have size at least $p$. Since $(m-1)p<a+p$, no shorter $p$-proof is possible.
+
+For the v5 construction at $p=13$, take $[1,13],[14,26],[17,29]$. Exactly one $a$-set misses two rows, giving $D=3\binom{19}{16}-1$. At $p=14$ use disjoint rows, giving $D=2\binom{18}{14}$. Version 5 adjoins \emph{all} complements. The passing sets still force their complements. One exclusive miss per initial row forces at least $m$ further rows, since each complement rejects a single $a$-set. Keeping the initial rows attains equality.
+\topic{Bounds and witnesses}
+\rubric{Three rows}At $p=13$ the total excess of row incidences over union size is at most ten. Otherwise select shared labels until their cumulative savings, one less than the multiplicity of each, reach eleven. This takes at most eleven labels. No row is overfilled. Topping up each row separately costs at most $39-11=28$ labels in total, contradicting $C_p(F)\ge29$. Thus the row sizes sum to at most 42. A row of size 13 alone gives $D\ge\binom{19}{16}=969$. Otherwise all three have size 14 and every pair has union size at least 18, so $D=3\binom{18}{16}=459$. Use the integer intervals $[1,14],[10,23],[19,32]$. Omit one exclusive label from each to attain 29.
+
+\rubric{Two rows}At $p=14$ an intersection would allow 27 labels, so the rows are disjoint. A row of size at most 15 gives $D\ge\binom{17}{14}=680$. Two disjoint 16-sets give $D=2\binom{16}{14}=240$ and price 28. In both constructions the missed sets of different initial rows are disjoint. Substitution gives the stated maxima, also under $C_p=C_1+p-1$.\hfill$\square$
+
+\head{6}{The field extensions}{SECTIONS 21--23 AND 42 \quad / \quad RECONSTRUCTION OF THE PROOFS}
+\topic{Theorem 23.3 and Corollary 23.4 \quad Pass}
+For a partition into groups, put $t_j=m_j-q_j+1$ and $u_j=\min(r,t_j)$. The missed weight of a rank-$r$ coverage score is a nonnegative combination of indicators that individual features were missed. On each group assign equal weight $1/\binom{t_j}{u_j}$ to its $u_j$-subsets. A failed group contributes at least one. A passing group contributes at most $1-u_j/t_j$. This gives sufficiency with the strict separation required in the text.
+
+\topic{A second proof of necessity}
+For necessity there is an alternative argument. Average a putative separator over permutations within groups. It suffices to compare the minimal successes and maximal failures. Normalize the missed-weight threshold to one. A feature crossing groups is hit by every maximal failure, so removing such features only helps separation in the missed-weight formulation. On a maximal failure in group $j$ the total missed weight in that group alone must reach one.
+
+In a symmetric orbit of $v$-features the ratio of missed weight at minimal success to that at this failure is
+\[
+ \frac{\binom{t_j-1}v}{\binom{t_j}v}=1-\frac{v}{t_j}\qquad(1\le v\le t_j).
+\]
+Larger features miss neither layer. A nonnegative mixture cannot beat the smallest ratio, $1-u_j/t_j$. Summing forces $\sum_j(1-u_j/t_j)<1$. Equality fails. This argument supplies a separate check on the manuscript's two probability distributions.
+
+At rank two the first obstruction is $(4,4)$ with both demands one. For $(3,5)$ the sum is $14/15$. For $(4,4)$ it is one, falling to $1/2$ at rank three. The latter is an abstract score. The physical impossibility follows in the opposite direction from Corollary 22.3, since squared matrix entries give nonnegative weights on singletons and pairs. This excludes a threshold with one orthonormal paired test per label in the stated vacuum. It gives no such conclusion for nonorthogonal tests or signed quadratic scores.
+\topic{Corollary 42.2 \quad Pass}
+Take a real cutoff equal to one near the test ball. Compactly supported scalar smearings and the cutoff quadratic energy belong to the allowed local generators. Theorem 40.1 gives an exact Lie action on finite polynomial words under specialization to nonzero real $\hbar$. Integration by parts recovers
+\[
+ \begin{array}{c|cc}
+ &X(f)&P(g)\\\hline
+ \mathrm{ad}_{H_0}&-P(f)&X(-\Delta g)\\
+ \mathrm{ad}_{\mathcal J(\eta)}&X(\operatorname{div}(\eta f))&P(\eta\cdot\nabla g).
+ \end{array}
+\]
+The cutoff derivatives vanish on the tests. Nonscalar terms commute with the linear pair. A normalized positive functional on the full algebra would restrict to one excluded by Theorem 21.1. No invariance of that functional is needed. The restriction argument uses an auxiliary wave generator available in the larger algebra. It does not identify that generator with the material Hamiltonian.
+
+\head{7}{What the main argument needs}{SECTION DECISIONS \quad / \quad PARTS I--V \quad / \quad PP. 5--69}
+\begingroup\tabletext
+\assessment{1--2}{5}{Keep}{Prices and proof languages}{The common damaged word uses independent admissible report sets given a case. The scalar interval argument turns equality of failures into equality of certificate problems at any common prices. The untagged Pauli realization uses nonempty proper rows. The tagged construction handles a general omission profile.}
+\assessment{3}{11}{Core}{Two demands}{The private-purchase argument, second exterior projection and matching outside the core supply a real stability theorem. The fixed-increase and growing-increase arguments use different bounds. Keep both. See pp.\,4--5.}
+\assessment{4--5}{19}{Keep}{Limits and converse}{Three pairwise compatible action sets can have empty intersection. The two deletion allowances properly coincide when $h=2$. Calibration costing more than $K/2$ forces singleton optima in the reverse construction. The cover reduction shows that finding a proof can remain hard after the optimum is known.}
+\assessment{6--7}{23}{Keep}{The grid experiment}{The high-weight estimator and the small-weight tuple law answer different questions. Deleting a marginal-tier label from an optimal class forces each box to meet a certificate. Equality then gives the projection property of the orthogonal array. The repaired ranges make the argument reusable.}
+\assessment{8--9}{31}{Keep}{The last class and the future operation}{At the five-grid boundary the cost increases by 2,187 while the shortest certificate falls by 1,701. The proof needs both exchange arguments. A later choice of operation changes the required observables. Its matrix inequalities and erasure survival are logically separate.}
+\assessment{10--11}{34}{Keep}{Three notions of order}{The tensor formula uses full tensor report blocks and bases adapted to the spans of low-weight differences. The point-ideal identity is credited. The one-layer exception prevents extrapolating an order comparison from a single example.}
+\assessment{12}{37}{Keep}{Determination and decoding}{The labelled qubit makes the decoder meaningful. The four cases at order six on eighteen sites separate the tasks. At two blocks the coupled value $(15+17\sqrt2)/64>1/2$ exceeds the square of the next visibility. The product hypothesis matters.}
+\assessment{13--14}{41}{Keep}{Integral and arithmetic data}{Free design permits simultaneous local conditions. A prescribed catalogue may lack a common optimum. The arithmetic grouping uses finitely many phase choices for fixed coefficients. Its parameter corollary does not require a height bound uniform in specialized coefficients. Repeat the block range on p.\,45.}
+\assessment{15--16}{47}{Keep}{Average loss and adaptive tests}{The two signs justify the short introduction to conditional gain. In the shell problem the averaged rows are evaluated on attainable histories. A common zero then gives the same adaptive path. For the block and Ferrers bounds, the charge counts equalities. The suffix localization leaves a whole prefix box.}
+\assessment{17--18}{50}{Keep}{Continuation and current}{The universal properties use total composable processes. In the flagged record a relevant missing character changes an edge current. Determining that current still permits symmetric traffic. The cancellation identity tracks exactly what aggregation discards.}
+\assessment{19--20}{55}{Keep}{Order of clocks}{The product of arcs supplies a neighbourhood in the analytic subgroup, even without continuity of the record. The two-readout inverse uses $d^2-1$ scalar coefficients. Section 20 earns its short transition by specifying which projected pair measurements are charged.}
+\assessment{21--23}{59}{Core}{The field test}{A separate argument is needed to pass from the finite vacuum variance to a countable obstruction. The three-experiment comparison needs only the finite result. The explicit purchase omitting 6 and the four erasures close the loop to the first example.}
+\endgroup
+
+\head{8}{The three studies}{SECTION DECISIONS \quad / \quad STUDIES I--III \quad / \quad PP. 70--124}
+\begingroup\tabletext
+\assessment{24}{70}{Keep}{Influence and original coordinates}{The fair-cube calculation and the arbitrary-product bound now have distinct claims. Matching and interpolation remove alphabet dependence. For the simulation proof, conditioning on a transcript retains a product law given the latent variable. The truncation budget pays for both variance reduction and information about that variable.}
+\assessment{25}{74}{Clarify}{Instruction models}{The first nonpermutation identifies a pair whose orbit is necessary for generation. The spare-state construction restores original labels. The call normalization is repaired. One sentence about guard access would make the last lower bound unambiguous.}
+\assessment{26}{76}{Retain}{Permutation classes}{The 20 and 31 thresholds are the most independent finite result here. The proof exercises a different certificate, a comparison valid for every input in a class. Keep its one-section treatment and the full enumeration in the archive.}
+\assessment{27}{77}{Keep}{Curvature and approximation}{The limiting subspace annihilates gradient differences. Stationarity makes it annihilate every active gradient. This gives both index bounds. Smoothing the finite convolution by a uniform window supplies an actual density and an upper bound for each finite candidate.}
+\assessment{28--29}{80}{Core}{Length response}{The length experiment presupposes the displayed reduced Hamiltonian form. A measured projection line lets two pairs suffice. A fixed list must handle every line and needs three. The error and erasure counts concern whole vector answers. The forward realization keeps those units.}
+\assessment{30--31}{86}{Keep}{Deformation and parent system}{Varying derivatives of metric momentum changes $g^i$ at fixed energy. Independent matter variation then forces a constant coefficient. The inverse parent construction requires the invertible branch. Formal path comparison and actual transport have separate assumptions.}
+\assessment{32--34}{90}{Keep}{Metric rigidity}{Regular charts come first. The constant-rank contradiction then precludes an open singular region. Continuation needs the connected domain. The fourth-order example identifies an extra canonical momentum outside this argument. It is a useful boundary test.}
+\assessment{35--36}{95}{Keep}{Pressure and existence}{The local constitutive curve can turn at nonzero speed. The global inverse instead uses the sound-speed hypothesis and a strictly monotone scalar equation. Smooth development is local in time. This supplies the open scalar domain needed on p.\,124.}
+\assessment{37--38}{101}{Keep}{Ideal clocks and curvature}{The constraint obstruction distinguishes normals from material displacements. The twenty scalar coefficients and three frames are minimal within the calibrated linear fourth-order model. The inverse norm controls errors only after the geometric remainder and the measurement error are specified.}
+\assessment{39}{105}{Correct}{Restrictions and formal defects}{The finite chart retains selected translations on a $2k$-dimensional symplectic family. The error on p.\,107 lies in the intervening discussion of continuum coordinates. Smearing in Theorem 39.5 and the local contraction in Theorem 39.6 give separate arguments.}
+\assessment{40--41}{112}{Keep}{Actual observables and formal states}{The relation at a record is the key to passing from an abstract product to functions. The positive first-order correction is needed for a point-supported classical limit. Neither formal faithfulness nor a prescribed leading probability implies numerical positivity after evaluation.}
+\assessment{42}{122}{Core}{Numerical extension}{Weighted points separate the highest symbols on the restricted algebra. The full algebra contains further scalar generators with incompatible simultaneous requirements. The last corollary completes the announced question and gives Study III its strongest ending.}
+\endgroup
+
+\head{9}{The proofs that need specialists}{DEPENDENCIES \quad / \quad WHAT THE FINITE CHECKS CANNOT DECIDE}
+\topic{The continuity argument in Theorems 21.1 and 22.4}
+The most serious possible loophole is a state whose field seminorms are discontinuous. In Lemma 21.2 the disjoint supports let the spatial commutator isolate one prescribed derivative of a single smooth sum. This avoids applying the field map termwise to an infinite series. The diagonal step is essential. Continuity with each first argument fixed need not initially hold on a common box. Nested boxes put the entire later tail in a space on which the current first argument is controlled. The contradiction uses a finite prefix and one tail.
+
+After localization the normalized bilinear forms are pointwise bounded. Baire's theorem on a product of complete test spaces gives one common derivative order $m$. Constants may depend on $r$. With $b$ the order controlling the momentum, fixing $r=m+b+1$ before sending the frequency to infinity leaves a strict one-power contradiction. For the countable list only the scalar equality is extended, one variable at a time. The smooth field algebra remains available.
+
+In the finite converse the compression includes $AG$, and the minimum variance is justified by projecting an arbitrary implementer's vacuum vector onto the two-particle sector. The result concerns a fixed vacuum. It cannot replace the preceding state-independent argument.
+\topic{Metric rigidity in Theorem 32.1 and Lemma 33.1}
+The new adjoint calculation supplies the missing explanation for the exchange of the first and third index pairs. Full symmetry then makes the dimension restriction transparent. A symmetric three-dimensional matrix is a signed sum of three rank-one squares. Every term in four copies repeats one, so the diagonal polynomial vanishes and polarization applies.
+
+For the rank argument the third-jet variation is a variation of a metric, respecting curvature identities. The conclusion $\rho(x)^2=0$ implies zero trace. It does not imply zero matrix. The proof uses the trace correctly, obtaining a contradiction with the second surface equation. I would ask a relativity referee to check the regular-chart calculation, its continuation and the solution class used in Theorem 36.3 together.
+\topic{Locality and positivity in Studies II and III}
+Theorem 39.6 needs the full strict cone. The proposed logarithmic cutoff controls height and slope while realizing arbitrary prescribed finite jets at a point. It gives no uniform high-derivative estimate, and the proof uses none. The local argument with differentiated profiles and the descent modulo divergences deserve separate inspection from the finite-dimensional chart.
+
+Lemma 40.4 removes exact partial diagonals in descending block count. Smooth normal coefficients and density on each diagonal exclude a residual distribution concentrated at a deeper intersection. This justifies descent to actual functions. In Theorem 41.3 the first-order covariance correction compensates the Poisson term on functions vanishing on the prescribed support. The translated cubes detect the remaining nonflat directions. Formal leading-order positivity still leaves the numerical problem for \s{42}.
+\notice{\lab{Referee priority.} I would request separate opinions on the extremal stability proof, the automatic continuity step, and the metric and local algebra arguments. I found no further necessary change to these proofs in this pass.}
+
+\head{10}{Evidence and reproducibility}{APPENDICES A--G \quad / \quad REFERENCE CHECKS AND NEW AUDIT}
+\label{last}
+\begingroup\fontsize{10.6}{12.8}\selectfont\setlength{\parskip}{4.6pt}
+\topic{Appendix decisions}
+\begin{tabularx}{\linewidth}{@{}p{.135\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\nrow{A \enspace 125}{Retain the independent-noise interpolation and the states attaining its breakpoints. The error uses the trace norm convention fixed in the main text.}
+\nrow{B \enspace 126}{Keep both exchange arguments. The two searches agree on 16,420 tables. Reconstructed cells give disjoint two-word traces in every table, with counts 182, 2,762 and 13,476 for four, five and six marked words. Larger traces are unnecessary at this step.}
+\nrow{C \enspace 132}{The 403,200 principal-minor tests certify the matrices. The 42,971-node deletion search separately verifies survival. A proof of either fact alone would be insufficient.}
+\nrow{D \enspace 133}{The free-block rank-deficient sets have the required codimension in the sieve regime. The finite union needs no probabilistic independence. The derived-product example correctly retains the shifted torsion summand.}
+\nrow{E \enspace 135}{Laurent extremes, the zero strata and the cubic collision explain where the quadratic grid criterion stops. This appendix does not prove the imported arithmetic estimate.}
+\nrow{F \enspace 136}{Keep as a conditional route to the matrix model. Simplicity and multiplicative ranks and dimensions of repeated composites are explicit inputs.}
+\nrow{G \enspace 137}{The shuffle argument now records the eight exceptional walks at length 31. The rational interpolation certificate has 925 terminal coefficients, four zero. The archive distinguishes these dependencies from controls on analytic arguments.}
+\bottomrule
+\end{tabularx}
+\topic{What actually ran}
+The saved PDF and ZIP were identified by digest. The 205-entry manifest passed. A clean build reproduced the reference PDF byte for byte. The saved PDF carries separate provenance. Both encodings agreed in extracted text, page images at 72 dpi, 626 internal links and 104 external link objects. All 59 contents destinations and 114 numbered entries were located. All 110 v4 entries retain their types and numbers. Six statements changed and four were added.
+
+The six verification stages passed with the sanitized permutation replay and the optional two-file arithmetic source comparison. This checks the pinned declarations statically. It does not compile the external Lean graph. The fresh tests in the audit include the layer counts on p.\,4, 9,905 exact coverage comparisons over 1,123 group systems, 125 equality cases, and 320 finite shear-power identities. For p.\,5 the separate search considered 15,380,937 three-row patterns and 6,545 two-row patterns, testing feasibility by possible omissions. It gave both stated upper bounds.
+\topic{External checks and limits}
+I checked the \href{https://dml.cz/handle/10338.dmlcz/701791}{Caro--Tuza} baseline, the \arx{math/0412411}{real-frame threshold}, the \arx{1706.03670}{fair-cube comparison}, \arx{1404.3396}{Filmus et al., Theorem 3.3}, the \arx{2501.08297}{quadratic threshold comparison} and \href{https://doi.org/10.4230/LIPIcs.ITCS.2026.72}{Girish--Servedio, Theorem 4}. For the product estimates in Theorem 24.2 I checked Lemmas 3.1--3.2 of the author's available Wyner v0.7 copy. The cited Zenodo record was inaccessible in this pass. These targeted checks do not certify all 98 sources or establish priority. The attached audit records the precise inputs, outputs and scope.
+\endgroup
+\end{document}

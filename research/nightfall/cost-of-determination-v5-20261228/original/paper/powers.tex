@@ -1,0 +1,118 @@
+\section{A finite description of high-power collisions}\label{powers}
+Vary the observation by powering the coordinates. We classify the resulting coincidences over a number field uniformly in the height of the input \cite{W14}, then transfer the classification to the phase families of Section~\ref{memory}.
+
+Let $K$ be a number field with finite root-of-unity group $\mu$ of order $w$. Write $[n]x=(x_i^n)_i$. Split affine space into strata according to the coordinates that are nonzero. On a stratum we delete the zero coordinates and use the split torus. A rational torsion coset means a connected split subtorus translated by a point of $\mu^s$ in this torus.
+
+\pp{Arithmetic input} We use the effective power-sum noncancellation theorem of the Alpöge--Anonymous--Claude development in Sernau's formulation \cite{Power}. For fixed $K$ and fixed nonzero coefficient vector $a$, one can compute $N_a$ such that
+\[
+ \sum_{j=1}^b a_j\beta_j^n\ne0
+ \qquad(n\ge N_a,\quad \beta_j\in K^\times,\quad
+           \beta_i/\beta_j\notin\mu\text{ for }i\ne j).
+\]
+Zero entries can be dropped. In the cited formulation the threshold uses a field-degree and term-count level, the field discriminant and a projective height bound on $a$. Its small-interpolants hypothesis is supplied by the number-field construction of that development. The argument below uses exactly the uniformity in the bases. Classical algorithms for torsion points and cosets use binomial systems and vanishing subsums \cite{Aliev,Leroux}.
+
+\pp{Dependence of the cutoff} The power-sum estimate is an external arithmetic theorem. Its coefficient vector remains fixed while the bases vary. For one algebraic set the grouping below creates only finitely many such vectors. For a family $F_z$, specializing $z$ first can change their heights without bound. Pulling back a fixed finite collection of parameter sets by the map $z\mapsto[n]z$ keeps their defining polynomials fixed. This is the uniformity used in Section~\ref{three}.
+
+\pp{A sufficient numerical threshold} In the scale notation of \cite{Power}, choose a level $t$ with $[K:\mathbb Q]\le\tau(t)$ and $b\le\tau_{\rm dim}(t)$. For the absolute logarithmic projective height $h(a)$ take an integer upper bound
+\[
+ A\ \ge\ \max\{\log|\operatorname{disc} K|,\ \tau(t+5)^b(1+h(a))\}.
+\]
+One may take $N_a=2^{\tau(t+14)}A$. Indeed an element of $K^\times$ has finite multiplicative order precisely when it belongs to $\mu$. The hypotheses on the ratios therefore give the nondegeneracy hypothesis of the cited dot-product bound, and the sum is that dot product with the pointwise $n$th power. No estimate of the heights of the bases enters $A$.
+
+\begin{theorem}[Uniform capture]\label{powercapture}
+Given exact defining equations for $Y\subseteq\mathbb A^s_K$, one can compute a threshold $N_0$ and a finite union $\mathcal C$ of rational torsion cosets on the coordinate strata such that
+\[
+ [n]z\in Y(K)\quad\Longleftrightarrow\quad[n]z\in\mathcal C(K)
+ \qquad(z\in K^s,\ n\ge N_0).
+\]
+On each stratum this union equals the union of all rational torsion cosets contained in $Y$. The sets of unpowered solutions are eventually periodic modulo $w$. The relative Zariski closures of the powered solutions depend eventually only on $\gcd(n,w)$.
+\end{theorem}
+\begin{proof}
+On one stratum write the equations with a common monomial list as $\sum_i a_{ji} m_i=0$. Include the constant monomial when needed. Enumerate all partitions into blocks $B$ with a chosen representative $b(B)$ and all phase assignments $\eta_i\in\mu$, normalized to one at the representative. Retain a choice if
+$\sum_{i\in B}a_{ji}\eta_i=0$ for every $j,B$. Impose the binomial equations
+\[
+             m_i/m_{b(B)}=\eta_i\qquad (i\in B).
+\]
+Every solution satisfies the original equations. Smith reduction of the exponent matrix acts by integral monomial changes of coordinates and equations. Check the constant rows and solve each diagonal equation $u^a=\eta$ in $\mu$, since its $K$-rational solutions must be torsion. The other coordinates are free. This gives a finite union, including the cases of a point or an entire stratum. The zero and inconsistent systems are immediate.
+
+Conversely, on a rational torsion coset in $Y$ each monomial restricts to a root of unity times a character of the subtorus. Group equal characters. Their distinct Laurent monomials are independent, so each coefficient sum vanishes. This gives a retained choice. Density of the split subtorus's $K$-points follows by clearing negative powers and using the infinitude of $K$ in each free coordinate. Thus the whole coset is captured.
+
+For a given $z$, group the $m_i(z)$ by torsion ratios and write them as $\beta_B\xi_i$ with $\xi_i\in\mu$ normalized as above. The $j$th equation evaluated at $[n]z$ is
+\[
+ \sum_B \beta_B^n\left(\sum_{i\in B}a_{ji}\xi_i^n\right)=0 .
+\]
+Only finitely many coefficient vectors in parentheses occur over all partitions, phases, equations and strata. Take the maximum cutoff from the arithmetic input over the nonzero vectors, or one for an empty list. For $n$ above it all grouped coefficients must vanish. The assignment $\eta_i=\xi_i^n$ captures $[n]z$, and containment in $Y$ gives the converse.
+
+The grouped coefficients depend only on $n\bmod w$. In diagonal coordinates an $n$th power reaches a component exactly when each fixed phase lies in $\mu^n$. Each free variable then ranges over an infinite set of $n$th powers, giving density as before. The subgroup $\mu^n$ depends only on $\gcd(n,w)$.
+\end{proof}
+
+\begin{corollary}[A decision for all exponents]\label{powerinj}
+Let $F:K^a\to K^b$ be polynomial with $a\ge1$. Compute the catalogue for $F(X)=F(Y)$. If it lies in the diagonal, then $F\circ[n]$ is injective for all sufficiently large $n$ coprime to $w$. Otherwise every positive exponent fails. Noncoprime exponents always fail.
+\end{corollary}
+\begin{proof}
+A nontrivial $n$th root of unity defeats noncoprime powers. For coprime powers the power map is injective, giving the first assertion. For the other direction choose a component $\tau H$ outside the diagonal. Different supports suffice. For equal supports some ratio of corresponding coordinates on the component is $\omega\prod_j t_j^{e_j}$, not identically one. If a nonzero exponent occurs, use distinct positive rational primes as the parameters for $h\in H(K)$. Unique factorization ensures that $\tau h^n$ is off the diagonal for every $n\ge1$. A constant ratio different from one needs no such choice. If $nk=1\bmod w$, the point $\tau^kh$ powers to $\tau h^n$. This constructs a collision even below the cutoff.
+\end{proof}
+
+\subsection{The exact boundary of the torsion grid}
+\begin{proposition}\label{prop:gridcut}
+In two variables, for maps of total degree at most two, an injective power exists precisely when the map separates $(\{0\}\cup\mu)^2$. Degree three can fail over $\mathbb Q$.
+\end{proposition}
+The proof in \applabel{app:grid} compares Laurent exponents on a one-parameter subtorus. Its cubic counterexample separates the whole grid while agreeing on the two input curves $(t,t)$ and $(t,t^{-1})$.
+
+For $F(x,y)=x+cy$ over $\mathbb Q$ the exceptional slopes are $0,\pm1/2,\pm1,\pm2$, obtained from the nontrivial grid differences. A grid test decides existence here. A usable small cutoff is a different arithmetic question.
+
+\subsection{The same parameter sets in three experiments}\label{three}
+Fix a number field $k\subset\mathbb R$ with this embedding. Let $z\in k^a$. An algebraic set means the common zero set on these points of finitely many polynomials over $k$. For a polynomial family $F_z$ with coefficients polynomial in $z$, put
+\[
+ \mathrm{Bad}(F)=\{z:F_z\circ[n]\text{ fails to be injective for every }n\ge1\}.
+\]
+On the synchronized support of Theorem~\ref{sync}, allow arbitrary unit phases rational in $z$ over $k(i)$ with denominators nonzero at every parameter.
+
+\begin{theorem}[Exact parameter classification {\cite{Three}}]\label{param}
+Let $0\le J(z)\le L'(z)\le m$ be integer valued. The following are equivalent.
+\begin{enumerate}[(a)]
+\item Some such phase family has $(K,Q)=(b+J,b+L')$ pointwise.
+\item For each $1\le s\le m$, $A_s=\{J\ge s\}$ and $B_s=\{L'<s\}$ are algebraic.
+\item Every one of these sets has the form $\mathrm{Bad}(F)$ for a possibly different family.
+\item Conditional products of rational phases realize both orders pointwise.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+At $k'=b+s-1$ the internal hypotheses of Lemma~\ref{disc} hold. Thus $A_s$ requires $M_S=0$ for every $|S|\le k'$. For $B_s$, some such $S$ containing the label must have equal complementary reductions of $u_0,u_1$. This is equivalent to $\|M_S\|_1=1$ by trace duality and the unitary equivalence of purifications. Clear denominators, split real and imaginary parts and take finite intersections and unions of zero sets.
+
+Conversely let $f_s,g_s$ be sums of squares defining $A_s,B_s$. They never vanish together since $J\le L'$. Use on block $s$ the phase
+\[
+ \left(\frac{f_s+i g_s}{f_s-i g_s}\right)^{[f(x_s,t)]}.
+\]
+Its minimum-support visibility is $f_s/\sqrt{f_s^2+g_s^2}$. Exactly $J$ factors vanish and $m-L'$ are one. The product formula gives both orders.
+
+For a prescribed zero set of a sum of squares $u$, take $F_z(X)=u(z)X$. At zero no power separates the inputs, and elsewhere exponent one works. Conversely enumerate the partitions, phases and coordinate supports of Theorem~\ref{powercapture} using the fixed monomial list \emph{including} coefficients specializing to zero. The binomial components and whether they lie in the diagonal are independent of $z$. Each off-diagonal choice contributes exactly the polynomial equations making its grouped sums vanish. Corollary~\ref{powerinj} gives the union. No uniform bound over varying coefficient heights is required.
+\end{proof}
+
+\pp{A two-block parameter family}
+Take $m=2$, so $b=11$, and let $z\in\mathbb Q$. Set $J(z)=\mathbf 1_{\{0\}}(z)$ and $L'(z)=2-\mathbf 1_{\{1\}}(z)$. For the two blocks use
+\[
+  (f_1,g_1)=(z^2,1),\qquad (f_2,g_2)=(1,(z-1)^2).
+\]
+At $z=0$ the first visibility is zero and the second is strictly intermediate. At $z=1$ the first is intermediate and the second is one. Elsewhere both lie strictly between zero and one. Ordering the factors in Theorem~\ref{sync} gives
+\[
+ (K,Q)=\begin{cases}
+ (12,13)&z=0,\\
+ (11,12)&z=1,\\
+ (11,13)&z\notin\{0,1\}.
+ \end{cases}
+\]
+The two exceptional tests are exactly the failures of injectivity at every power for $X\mapsto z^2X$ and $X\mapsto (z-1)^2X$, respectively. The first changes determination alone and the second changes decoding alone.
+
+\Needspace{19\baselineskip}
+
+\begin{corollary}[A common cutoff for decisions and certificates]\label{periodic}
+Precompose the parameters with $[n]$. Both orders are eventually periodic uniformly in $z$, with period dividing $|\mu(k)|$. The same is true of every price and both witness counts for any fixed finite case set with fixed targets, costs and rational-function reports over $k(i)$ defined on the parameter space, simultaneously over all demands and tolerances.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{powercapture} to the finitely many defining zero sets, now with the parameters as the variables being powered. For the second assertion use the real and imaginary equations for equality of two values of a report. Their truth values fix the entire disagreement family, including its weights. Taking the largest of finitely many cutoffs proves the simultaneous conclusion. Infeasibility is a possible outcome of the periodic decision.
+\end{proof}
+
+For example, let $v(z)$ be the least number of nonzero coordinates in any of several $m$-coordinate blocks. For every $u$, $\{v\le u\}$ is a finite union of coordinate subspaces. Taking $J=0,L'=v$ produces one memory with fixed determination order $b$ and recovery order $b+v$. Each test $v\le u$ is also a polynomial collision question. This translation preserves the predicate. The cost of finding the block requires a specified query model, as in Part~IV.
+
+Uniformity can fail at an approximate threshold. On one block use $(1+iz)/(1-iz)$ to the same binary phase exponent and give the other blocks constant phase. The visibility at $b$ is $1/\sqrt{1+z^2}$. Requiring it to be at least $1/\sqrt5$ after powering is equivalent to $|z|\le2^{1/n}$. For any proposed period $P>0$ a rational point strictly between $2^{1/(n+P)}$ and $2^{1/n}$ separates the two decisions. Exact algebraic equalities were essential.

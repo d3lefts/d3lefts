@@ -1,0 +1,70 @@
+\section{One requirement, three minima}\label{framework}
+Call a set of labels a \emph{row}. At integer demand $q\ge1$, a purchase must take at least $q$ labels in each row, so each row survives any $q-1$ erasures. A \emph{price proof} is a selection of rows excluding every purchase cheaper than the optimum. A \emph{complete test} excludes every failing purchase. At demand one on four unit-price reports with rows $AB,BC,CD$, buying $BC$ succeeds. The disjoint rows $AB,CD$ prove the price two but accept $AD$. Dropping either outer row permits a singleton. Thus two reports buy the answer, two rows prove its price and all three rows decide every purchase.
+\subsection{Nine labels}\label{realizejump}
+Write $[N]=\{1,\ldots,N\}$. On $I=[9]$ take unit prices, $A=\{1,2,3,4,5\}$ and $B=\{1,2,6,7,8\}$. Add $I\setminus T$ for each triple $T$ meeting both $A$ and $B$. Of 84 triples, four miss each of $A,B$ and none miss both. This gives 78 rows.
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}\toprule
+Demand & Purchases passing & Least cost & Rows in a shortest proof & Shortest proofs\\\midrule
+1 & 380 of 512 & 4 & 78 & 1\\
+5 & 2 of 512 & 8 & 2 & 19\\\bottomrule
+\end{tabular}
+\end{center}
+At demand one every triple fails, as do its subsets. Only $I\setminus A,I\setminus B$ fail among the 382 larger purchases. Each defining triple fails only its complementary six-set. The triples $\{6,7,8\}$ and $\{3,4,5\}$ witness the need for $A$ and $B$ respectively.
+
+At demand five, $A\cup B$ is forced and misses at most one label of any six-set. A single row costs five. Two rows meeting in $r$ labels cost $10-\min(5,r)$, so an optimal pair intersects in two. Two six-sets share at least three labels. Besides $\{A,B\}$ one may pair $A$ with $I\setminus T$ for $T\subset A$ meeting $B$, giving $\binom53-1=9$ choices, and symmetrically nine with $B$. Each of these eighteen mixed pairs forces its five-set and at least three of the other four labels. It accepts exactly three failures, each replacing a required label by 9. Only $\{A,B\}$ decides every purchase.
+
+\subsection{Three experiments with the same failures}\label{trichotomy}
+Fix a nonempty family of nonempty proper rows on $[N]$. With up to $q-1$ erasures, the witness for $E$ rejects precisely $\mathcal D_E(q)=\{S:|S\cap E|<q\}$. Their union is the full failure set.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.197\linewidth}Y Y@{}}\toprule
+Experiment & What one label $i$ buys & Witness for row $E$\\\midrule
+Quantum marginals & The state on all sites except $i$ & Opposite Pauli signs on the complement of $E$\\
+Integer evaluations & A multiple of the unknown group element & A collision in the cyclic group of prime order $\ell_E$\\
+Field variance & Both commutators for each mode whose row contains $i$ & An implementer with the contribution of mode $E$ omitted\\\bottomrule
+\end{tabularx}
+\end{center}
+The respective requirements are expectation error below one, exact recovery over every abelian group, and forcing variance strictly above a fixed threshold in the specified vacuum.
+
+\begin{proposition}[Transfer of certificates]\label{transfer}
+In these realizations, for any common nonnegative prices on the labels, the sets of optimal purchases coincide. For every lower price bound, the very same subfamilies of row witnesses prove it. The same holds for complete tests.
+\end{proposition}
+\begin{proof}
+Write $\pi(S)$ for the purchase price. For any row list $\mathcal F$ and proposed bound $c$, the exact test is
+\[
+   \{S:\pi(S)<c\}\ \subseteq\ \bigcup_{E\in\mathcal F}\mathcal D_E(q).
+\]
+For completeness replace the left side by the union for the full family. Once the prices are fixed, both inclusions and the feasible set depend only on the incidence relation. The constructions establishing that relation are Theorem~\ref{res:8}, Section~\ref{sec:pauli} and Theorem~\ref{bundles}.
+\end{proof}
+All nineteen proofs transfer, including the three false acceptances of each incomplete proof.
+
+\subsection{The decision problem}
+For an experiment $e$ of cost $c(e)$ let $A_e$ be its allowed solutions. Requirement $z\in Z_e$ accepts $B_z(b)\subseteq A_e$, increasing with tolerance $b$. Put
+\[
+ \mathcal S_e(b)=\bigcap_{z\in Z_e}B_z(b),\quad
+ R(e)=\inf\{b\ge0:\mathcal S_e(b)\ne\varnothing\},\quad
+ C(b)=\inf_{\mathcal S_e(b)\ne\varnothing}c(e).
+\]
+An empty infimum is infinite. With nonnegative costs the empty list proves a lower bound of zero. Throughout, $\binom nk=0$ for integers $n\ge0$ and $k\notin\{0,\ldots,n\}$. Success requires $\mathcal S_e(b)\ne\varnothing$, even at $b=R(e)$. A solution may choose actions independently at each record or satisfy a global constraint, as for one channel on all inputs or one state on all words \cite{W17}. For tests $t\in T$ excluding failure sets $L_t$, the cost of proving $C(b)\ge c$ is
+\[
+ H(c,b)=\inf\big\{|J|: J\subseteq T\text{ finite},\quad
+                     \mathcal D_c\subseteq\bigcup_{t\in J} L_t\big\},\qquad \mathcal D_c=\{e:c(e)<c\}.
+\]
+A complete test covers all failures. A successful experiment of cost $c$ proves the reverse inequality.
+
+\begin{proposition}[From conflicts to certificates]\label{master}
+Suppose the decision rule may choose an action independently at each received record $y$. Let $Z_e(y)$ be the cases compatible with that record and let $B_z$ be their sets of acceptable actions. Suppose every empty intersection at a record has an empty subintersection of size at most $h$. Then the following hold.
+\begin{enumerate}[(i)]
+\item An experiment succeeds exactly when no group of at most $h$ incompatible cases admits a common record.
+\item Each such group excludes precisely those experiments giving it some common record. The minimum number of these exclusions covering $\mathcal D_c$ equals the shortest lower certificate in this language.
+\item For a globally constrained solution, if $A_e$ is compact and the individual constraints are closed, every failure has a finite witness. This conclusion alone gives no uniform bound on the number of constraints in that witness.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+At a fixed record choose an action in the intersection, whenever possible. A failure has the asserted subintersection, and any such group precludes a choice at its common record. Union over tests gives (ii). In (iii) the complements of the constraints form an open cover. For lack of a uniform bound take an $n$-element solution set with each of $n$ constraints excluding just one element.
+\end{proof}
+
+\pp{Related problems} Optimal recovery uses the radius of the compatible set \cite{MR}. The induced purchases solve a multiple hitting set problem \cite{VB}. In scenario optimization a smallest subsystem preserving the optimum is an essential set \cite{Geng}. Here the rows stay fixed as the multiplicity varies. The question in Section~\ref{jump} is how far the size of an essential set can fall as demand increases, and which systems come close to that limit.
+
+\pp{Two routes from a failed purchase} Sections~\ref{framework}--\ref{transition} compare prices and proofs. Part~V returns to the same nine labels through the minimum variance of a field generator. Only that calculation enters the transfer. A separate argument asks whether a single positive state can satisfy every wave identity. It will decide the extension question in Section~\ref{sec:num}.
+
+Parts III and IV ask which differences survive an observation, then which can reappear under a later operation. In Study I the cost depends on the questions one may ask. In Study II the observations are lengths after a change of time order. Study III asks which clock histories admit a common representation. These problems share a test for indistinguishability. The stronger transfer in Proposition~\ref{transfer} requires equality of the failure sets witness by witness.

@@ -1,0 +1,21 @@
+\subsection{What noise does to the optimal layout}\label{noisy}
+Take a single grid and ask for $t=\Tr(\rho T)$. For this subsection let $j$ index marginal size. Each purchased marginal can independently deviate from its true value by trace distance at most $\epsilon$, with trace distance equal to half the trace norm. There are no further replacements or erasures.
+
+\begin{theorem}[Noisy square {\cite{Limits}}]\label{noise}
+The minimax absolute error from all reports of size at most $j$ is given below. The last row is a different catalogue, consisting of all eligible regions of any size.
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Reports & Error\\\midrule
+$j\le3$ & $2/3$\\
+$j=4,5$ & $\min(4/9+\epsilon,2/3)$\\
+$j=6$ & $\min(2\epsilon,2/3)$\\
+$j=7$ & $\min(2\epsilon,16/45+4\epsilon/5,2/3)$\\
+$j=8$ & $\min(2\epsilon,2/9+\epsilon,2/3)$\\
+$j=9$ & $\min(4\epsilon/3,2/3)$\\
+Eligible regions & $\min(4/9+2\epsilon/3,2/3)$\\\bottomrule
+\end{tabular}
+\end{center}
+For $0<\epsilon<1/3$ an eligible purchase attains the last row precisely when it contains a parallel family of three strips, allowing each strip to be contained in a larger report. The error table holds separately for fully separable preparations and for states supported on the even-row, even-column code.
+\end{theorem}
+
+The last row depends on the geometry of the reports. A strip reveals the joint signs of two independent rectangles and hence the third. Averaging the corresponding joint projectors reduces the noise term to $2\epsilon/3$. The matching lower pairs and the necessity of this layout are proved in \applabel{app:noise}.

@@ -1,0 +1,4 @@
+k=4 edges=2632 walks=302 first length without pair-only walk=26
+direct triples=302 triples after closure=0 quadruples after closure=0 lower witness length=19 PASS
+k=5 edges=132764 walks=107480 first length without pair-only walk=44
+direct triples=107472 triples after closure=0 quadruples after closure=8 lower witness length=30 PASS

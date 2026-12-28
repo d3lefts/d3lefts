@@ -40,3 +40,7 @@ The 129-page *The Cost of Determination* already incorporates the general stabil
 ## v4 live peer-review baseline
 
 [Exact 135-page v4 source custody](../cost-of-determination-v4-20261227/README.md): normalized result/proof comparison freshly passed, all computational evidence byte-identical to independently replayed Compact. No page cap. [Scoped §§21–23 check](../cost-of-determination-v4-20261227/SCOPED_REFEREE.md) retains the field bridge, clarifies erasures and individual missed-mode witnesses; no end-to-end verdict.
+
+## v5 live baseline and internal referee audit
+
+[Exact v5 source, 144 pages, and standalone referee evidence](../cost-of-determination-v5-20261228/README.md) supersedes v4 as the intended revision target. All 110 prior numbered entries retained and fresh extensions and referee audit passed. [Independent preflight](../cost-of-determination-v5-20261228/INDEPENDENT_PREFLIGHT.md) confirms the closed-slice mean-zero correction and exact 32-label maxima, plus the optimal higher-proof row shape. No manuscript rewrite or publication initiated.

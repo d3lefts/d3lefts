@@ -1,0 +1,5 @@
+PASS all one-grid boundary counts by ordinary inclusion-exclusion
+PASS 603 upper purchase, 27-witness lower and minimality, 81 private failing menus
+PASS 484 two-grid prices and complete boundary counts by intersection inversion
+q=65 expanded clauses 55139267172020194415087303123584441757524915964149527212359484935280425423957273005
+PASS 18 array constructions and 12 Latin squares, no three pairwise orthogonal

@@ -109,6 +109,8 @@ Retained source manifests verify only exact selected archive members, not absent
 
 - [The Cost of Determination — v4](cost-of-determination-v4-20261227/README.md): intended spacious 135-page review edition, 188 exact source files, 187 manifest matches, source comparison passed, all finite evidence unchanged from independently replayed Compact; scoped referee supplement, not publication.
 
+- [The Cost of Determination — v5 and referee audit](cost-of-determination-v5-20261228/README.md): 206 exact author files plus 20 referee files, fresh actual v4 comparison, extensions and internal audit replay; independent scoped correction and exact 32-label extremizers. Draft, not publication.
+
 ## Explicit unresolved boundaries
 
 Unidentified screenshot provenance and unavailable W02–W11 definitions, adelic claims exceeding the sourced Bost–Connes mathematics, the exact controlled-discovery screenshot edition, and the later Nielsen revision remain unresolved. The dated notes preserve the legitimate extracted identities and the missing source boundaries rather than reconstructing unknown material. Reported external theorem proofs, source-axiom assumptions and informal-to-formal correspondence were not all independently replayed in this archival pass. This archive does not imply an exhaustive worldwide priority search. The full original source packages remain separately retained; for published versions, DOI and checksum records are authoritative.

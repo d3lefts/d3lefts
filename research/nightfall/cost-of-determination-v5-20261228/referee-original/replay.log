@@ -1,0 +1,68 @@
+PASS source integrity
+Match {'proposition': 25, 'lemma': 10, 'theorem': 64, 'corollary': 11, 'example': 4}
+Proof and equation checks {'manual': 21, 'proof': 85, 'equation': 59, 'align': 3, 'additional': 2, 'integral_proof': 1, 'five_proof': 1, 'power_proof': 1, 'intervention_proof': 1, 'noise_proof': 1, 'cone': 1, 'refs': 1}
+Explicit labels and bibliographic keys 322
+Present with original type and number: 110 of 110 v4 entries
+Amended statements: 2.7, 2.8, 7.1, 7.3, 7.4, 23.1
+New statements: 3.8, 23.3, 23.4, 42.2
+PASS manuscript comparison
+PASS checks/decisions
+PASS checks/incidence
+PASS checks/windows
+PASS checks/ratios
+PASS checks/families
+PASS checks/private
+PASS checks/increases
+PASS checks/memory
+PASS checks/fock
+PASS checks/calls
+PASS checks/transfer
+PASS checks/shear
+PASS checks/noise
+PASS checks/models
+PASS checks/audit
+PASS checks/clock_check
+PASS checks/clock/conditioning
+PASS checks/shuffle
+PASS checks/shuffle (sanitized)
+PASS catalogue/grid
+PASS catalogue/menu
+PASS catalogue/verify
+PASS catalogue/crosscheck
+PASS catalogue/check_menu
+PASS catalogue/transition
+PASS catalogue/test_transition
+PASS catalogue/profile
+PASS catalogue/arity
+PASS catalogue/certificates
+PASS catalogue/arithmetic
+PASS catalogue/arithmetic (second program)
+PASS intervention/price
+PASS intervention/negative
+PASS intervention/second
+PASS intervention/stability
+PASS explicit failing deletion and matching table for every finite budget
+PASS boundary/profiles
+PASS boundary/calibration
+PASS boundary/reverse
+PASS boundary/tier
+PASS boundary/small
+PASS boundary/decisions
+PASS boundary/star
+PASS boundary/two enumerations of 16420 tables
+PASS 22 field and geometry programs
+PASS extensions/layers
+PASS extensions/brackets
+PASS extensions/audit
+PASS extensions/growing-demand-envelope
+PASS extensions/coverage-rank-bundling
+PASS extensions/second_walks
+PASS disjoint two-word traces in all 16420 tables {4: 182, 5: 2762, 6: 13476}
+PASS exact table identification against v4 enumeration
+PASS marked representatives agree with d2.in
+marked 4 pair-trace matching 182 larger traces needed 0
+marked 5 pair-trace matching 2762 larger traces needed 0
+marked 6 pair-trace matching 13476 larger traces needed 0
+PASS regenerated all matching certificates
+PASS arithmetic source blobs and declarations (static only)
+PASS full verification suite

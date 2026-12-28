@@ -1,0 +1,12 @@
+Matching table sets by anchor orbit: {9: 182, 11: 2762, 12: 13476} total 16420
+Disjoint traces verified by vertex recursion: 16420
+Physical incidence from 512 subsets: 14 point copies, 4 per line, 328 empty
+18 projection ranges [(18, 18), (6, 6), (2, 2), (0, 1), (0, 1), (0, 1)]
+11 projection ranges [(11, 11), (3, 4), (1, 2), (0, 1), (0, 1), (0, 1)]
+Exchange identity on 243 words, Gray cycle, and capacities at all 1003520 demands
+q, price, proof size: 319489 216983691 4373
+q, price, proof size: 319490 216985878 4374
+q, price, proof size: 319495 216996813 4374
+q, price, proof size: 1323002 2411666622 4374
+q, price, proof size: 1323007 2411677557 4374
+q, price, proof size: 1323008 2411679744 2673

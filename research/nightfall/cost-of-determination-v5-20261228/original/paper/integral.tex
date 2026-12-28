@@ -1,0 +1,35 @@
+\section{Universal recovery over abelian groups}\label{integral}
+Knowing $2x$ determines $x$ over the rationals but leaves ambiguity modulo two. We seek a single design valid over every abelian group.
+
+\subsection{The interface and its distance}
+
+Let $L_O,L_T\leq\mathbb Z^m$ be the row groups of trusted observations and desired targets. Set $Q=\mathbb Z^m/L_O$ and $D=(L_T+L_O)/L_O$. For any abelian response group $A$, differences on a nonempty observation fibre are maps $Q\to A$. Target differences are their restrictions to $D$. A report evaluates a lifted target combination $u_i\in D$. Lifts differ by known observations. Charge one unit per indexed evaluation, allowing repetitions and unbounded coefficients. Only supplemental reports suffer up to $s$ located erasures and $t$ arbitrary changes. Put $d=s+2t+1$.
+
+\textbf{Distance criterion.} A list works universally exactly when every deletion of at most $d-1$ entries leaves generators of $D$. Equivalently, at each prime $p$, every nonzero functional on $D/pD$ evaluates nontrivially on at least $d$ entries. The same criterion holds for an arbitrary unknown homomorphism $D\to A$.
+
+\textbf{Proof.} Two strings at distance at most $s+2t$ can be confused by erasing up to $s$ disagreements and splitting the rest into two sets of size at most $t$. The triangle inequality gives the converse. A difference vanishing on generators vanishes on the target. If survivors span $H<D$, the nonzero finitely generated quotient $D/H$ maps onto some $\mathbb F_p$ by the structure theorem. This gives the claimed functional, and any such functional vanishing on the survivors witnesses a proper span.
+
+For the ambient model, embed $\mathbb F_p$ additively in $\mathbb Q/\mathbb Z$. Extend the character of $D$ to $Q$ one generator $x$ at a time. If the current subgroup meets $\mathbb Z x$ in multiples governed by a least positive relation $b x$, choose the value at $x$ to solve $b y=f(bx)$ by divisibility. This respects every relation. In the absence of a relation choose zero. Finitely many generator images have a common denominator $M$, giving a witness in $\mathbb Z/M$ against the zero input on the zero fibre. $\square$
+
+\textbf{Why enlarge the alphabet?} For $D=2\mathbb Z\subset Q=\mathbb Z$, the map $2\mapsto1$ modulo two cannot extend with that alphabet. Its embedding $2\mapsto2$ modulo four extends by $1\mapsto1$. The universal criterion does not imply surjectivity of restriction for each fixed $A$.
+
+\pp{Two optimization problems} If the reports are prescribed, a purchase must meet the rank conditions at all primes with the same indices. If reports may be designed, their residues can be chosen together. The next result concerns that freedom. The fixed-catalogue example below shows why it matters.
+
+\subsection{Simultaneous integral attainment}
+
+Let $g_p=\dim_{\mathbb F_p}D/pD$, $G=\max_p g_p$, and let $N_p(k,d)$ be the shortest length of a linear code of dimension $k$ and distance at least $d$ over $\mathbb F_p$, with $N_p(0,d)=0$.
+
+\res{Theorem}{universal}{ (Integral attainment)} The optimum is $\displaystyle N(D;s,t)=\max_p N_p(g_p,d)$.
+
+Characters give the lower bound prime by prime. For attainment prescribe residues at torsion primes and avoid the rank-deficient loci of all surviving submatrices elsewhere. After the elementary cases these loci have codimension at least two. See \applabel{app:integral}.
+
+\subsection{Design freedom and fixed catalogues}
+
+For $k>0$, $N_p(k,3)=k+m$ for the least $m\ge1$ satisfying $k+m\le(p^m-1)/(p-1)$. A parity check needs nonzero pairwise nonproportional columns. Choose distinct projective points including a basis to attain the bound by \href{https://hyperelliptic.org/tanja/teaching/CCI11/CODING.pdf\#page=41}{shortening Hamming codes}.
+
+With fixed priced indices bought at most once, each projective functional instead imposes demand $d$ on indices it detects. Test torsion primes, 2 and primes dividing any nonzero maximal free minor of size $r$ when $r>0$. Outside these primes any rationally spanning survivors retain rank. Rational deficiency already fails at 2 by projection to the free block.
+
+Every weighted set multicover on a \textbf{nonempty} finite universe with common demand $d$ occurs for $D=\mathbb Z$. Give element $j$ a distinct prime $p_j$ and set $u_i=\prod_{j\notin S_i}p_j$, preserving costs. Prime $p_j$ detects exactly sets containing $j$. Other primes require only $d$ purchases, already forced. For an empty universe that last requirement need not hold. With $m$ singleton sets at unit cost and $d=1$, the global price is $m$ while every local price is one.
+
+\pp{Pooling across degrees}
+There is another choice of catalogue when a complex supplies several groups of targets. One can allow a single observation to combine degrees, or insist that each observation belongs to one degree. In the latter case each degree must tolerate the full damage budget. In the former case the largest local dimension at a prime governs the price. The comparison and the tensor calculation in \applabel{app:integral} give an example with vanishing alternating length and $2^{L-1}$ required reports before damage.

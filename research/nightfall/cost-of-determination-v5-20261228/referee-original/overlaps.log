@@ -1,0 +1,8 @@
+p=13 a=16 m=3 patterns=15380937 feasible=5498266 Cp>=p+a 4920 maximizing patterns=161
+first achieving counts (mask 0 upwards) 0 4 4 10 14 0 0 0
+widths 14 14 14
+best upper numerator 601079934 ratio 601079934/3
+p=14 a=14 m=2 patterns=6545 feasible=2450 Cp>=p+a 15 maximizing patterns=1
+first achieving counts (mask 0 upwards) 0 16 16 0
+widths 16 16
+best upper numerator 471435362 ratio 471435362/2

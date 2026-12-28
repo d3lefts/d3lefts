@@ -1,0 +1,174 @@
+\section{How far the cost of proof can fall}\label{jump}
+Fix a nonempty family $\mathcal E\subseteq 2^{[N]}$ and positive integers $q<p$.
+Assume every row has at least $p$ labels. Write
+\[
+ C_u=\min\{|S|: |S\cap E|\ge u\text{ for all }E\in\mathcal E\},\quad
+ H_u=\min\{|\mathcal F|:\mathcal F\subseteq\mathcal E,\
+ C_u(\mathcal F)=C_u(\mathcal E)\}.
+\]
+Removing $d=p-q$ labels from a successful $p$-purchase gives $C_p-C_q\ge d$. The proof lengths can move in the opposite direction. Put $B_N=\binom N{\lfloor N/2\rfloor}$ and $M_d(x)=\max_{1\le r\le d}(d+1-r)[1-(1-x)^r]$. The first factor counts hits beyond a core of $q-1+r$ labels. The second is the limiting fraction meeting the last $r$ shared labels after fixing the first $q-1$.
+
+\pp{One demand and two} A shortest proof is critical for the $u$-transversal number. Removing any row lowers that number. Caro and Tuza \cite[Theorems 2--3]{CaroTuza} give the classical critical-family bound and the dense construction with a shared $(u-1)$-set. Here the same catalogue must support two different critical subfamilies. The extra restriction on their private failures gives the ratio below, including the structure forced by near equality.
+
+\begin{theorem}[Change of demand]\label{mainjump}
+For fixed $q<p$, write $R_N$ for the maximum of $H_q/H_p$ over the indicated families. Then
+\begin{equation}\label{central}
+ R_N\sim 2^{2-q}M_d(1/2)\,\frac{B_N}{N}.
+\end{equation}
+More generally, prescribe $C_q=K+1$ where $K/N\to x\in(0,1)$. Then
+\begin{equation}\label{slice}
+ \max_{C_q=K+1}\frac{H_q}{H_p}
+ \ \sim\ x^{q-2}M_d(x)\,\frac{\binom NK}{N}.
+\end{equation}
+Both equivalents persist under the additional restriction $C_p=C_q+d$.
+
+For any asymptotically maximizing sequence in \eqref{slice} and any choice $F$ of shortest $p$-proof, there is a maximizer $r=r_N$ of $M_d(x)$ such that, with $h=d+1-r$ and $t=q-1+r$,
+\[
+ C_p\sim K,\qquad |F|\sim K/h,\qquad
+ H_q\sim x^{q-1}[1-(1-x)^r]\binom NK .
+\]
+Deleting $o(N)$ rows of $F$ leaves a sunflower with core size $t$, meaning that all remaining rows contain the same $t$ labels and are pairwise disjoint outside them. In \eqref{central} the same conclusions hold with $x=1/2$ and $K=C_q-1=N/2+o(\sqrt N)$.
+\end{theorem}
+
+\subsection{Optimal core size}
+Adjacent terms of $M_d(x)$ differ by $-1+(1-x)^r[1+(d-r)x]$, decreasing in $r$. At $x=1/2$ the tie occurs at $d=2^{r+1}+r-2$. Hence the maximizing $r$ is determined globally by the successive ties. In particular
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}\toprule
+$d$ & $1,2$ & 3 & $4$--$7$ & 8 & $9$--$16$ & 17 & $18$--$33$\\
+Optimal $r$ & 1 & $1,2$ & 2 & $2,3$ & 3 & $3,4$ & 4\\
+$2M_d(1/2)$ & $d$ & 3 & $3(d-1)/2$ & $21/2$ & $7(d-2)/4$ & $105/4$ & $15(d-3)/8$\\\bottomrule
+\end{tabular}
+\end{center}
+Multiply the last row by $2^{1-q}$ for the leading coefficient. At $q=1,p=5$ two shared labels give $9/2$ against $4$ for one. This comparison concerns the limit.
+
+\subsection{A family attaining every price level in the interior}\label{sunbuild}
+Fix $1\le r\le d$, put $t=q-1+r$, $h=d+1-r$ and write $C=A\sqcup B$ with $|A|=q-1$, $|B|=r$, $|C|=t$.
+Choose a set $L\supset C$ with $|L|=K+1+d$ and put $a=K-q+1$. Then $|L\setminus C|=a+h$. Take $m=\lceil(a+h)/h\rceil$ distinct $h$-subsets $P_i$ covering $L\setminus C$, disjoint except for the overlap needed to fill the last one. This requires only $K\ge q-1$ and $K+1+d\le N$. Take the two families
+\begin{align*}
+ F_i&=C\cup P_i\qquad (1\le i\le m),\\
+ D_W&=[N]\setminus W\quad
+ (W\subseteq [N]\setminus A,\ |W|=a,\ W\cap F_i\ne\varnothing\ \text{for all }i).
+\end{align*}
+Every $F_i$ has size $p$ and the others have size $N-a\ge p$. At demand $p$ the $F_i$ force all of $L$, which passes every $D_W$ since $|L|-a=p$. Hence $C_p=K+1+d$ and $H_p\le m$.
+
+At demand $q$, any $K$-set $S$ passing the $F_i$ must fail a row $D_W$. Indeed if it omits $b$ members of $A$ then $S\setminus A$ has $a+b$ members and at least $b+1$ in each $F_i$. Remove any $b$ to obtain $W$. Now $W\subseteq S$ and $|S\cap D_W|=q-1$. Conversely every $(K+1)$-subset of $L$ passes by deletion. This proves the required price equality.
+
+Each $D_W$ is indispensable at demand $q$. Its private counterexample $A\cup W$ passes every $F_i$ and fails no other $D_{W'}$, since $W'\subseteq A\cup W$ implies $W'=W$. Counting just those $W$ that meet $B$ gives
+\begin{equation}\label{construction}
+ H_q\ \ge\ \binom{N-q+1}a-\binom{N-t}a .
+\end{equation}
+Dividing by $\binom NK$, the right side tends to $x^{q-1}[1-(1-x)^r]$. Since $m\sim K/h$, this is the lower bound of \eqref{slice}. Choosing $K=\lfloor N/2\rfloor$ also gives the lower bound of \eqref{central}.
+
+\subsection{Private failures}
+
+For a minimal proof, deleting one row permits a cheaper purchase that passes every other row. Call it a \emph{private failure} of the deleted row. Recording such purchases bounds the number of rows, even when a full list of failing purchases would be much larger.
+At $q=2,t=3$ and half density, half of all $K$-sets meet the core twice or more, yet at most a limiting fraction $3/8$ can be private failures. We restrict the set-pair argument of Bollobás, Lovász and Füredi \cite{Furedi,Scott}.
+
+\begin{lemma}[Restricted set pairs]\label{pairs}
+Let $S_i,D_i\subseteq[N]$ with $|S_i|=K\ge q$ satisfy
+\[
+ |S_i\cap D_i|<q,\qquad |S_i\cap D_j|\ge q\quad (i\ne j).
+\]
+If $|S_i\cap C|\ge q$ for every $i$, where $|C|=t\ge q$, their number is at most
+$\binom va-\binom{v-r}a$ with $v=N-q+1,\ a=K-q+1,\ r=t-q+1$. This bound is attained. If in addition every $S_i$ meets $E$ at least $q$ times, $|E|=e\ge q$, and $C\not\subseteq E$, subtract at least $\binom{v-(e-q+1)-1}{a-1}$ from the bound.
+\end{lemma}
+\begin{proof}
+In $\mathbb R^N$ let $U$ be the kernel of a $(q-1)\times N$ Vandermonde matrix at distinct real nodes, with no rows when $q=1$. For $T\subseteq[N]$ write $U_T=U\cap\mathbb R^T$ for the part supported on $T$. Its dimension is $(|T|-q+1)_+$ and intersections commute with this operation.
+Choose a nonzero top wedge $z_i$ of $U_{S_i}$ in $\bigwedge^a U$. Wedge multiplication by a top wedge of $U_{D_j}$ annihilates all $z_i$ except $z_j$, by the intersection conditions. Thus the $z_i$ are independent.
+
+Each $z_i$ belongs to the kernel of the exterior projection to $\bigwedge^a(U/U_C)$, since $U_{S_i}\cap U_C\ne0$. This kernel has the indicated dimension. To attain it, fix $A\subset C$ of size $q-1$, take every $a$-set $W$ outside $A$ meeting $C\setminus A$, and use $(A\cup W,[N]\setminus W)$.
+
+For the second restriction choose $u\in U_C\setminus U_E$. Such a vector exists by taking a $q$-set in $C$ containing a missing coordinate. Its unique dependence up to scale uses every coordinate. Extend a basis of $U_E$ by $u$ and then to a basis of $U$. Wedges containing $u$ and avoiding all basis vectors of $U_E$ lie in the first kernel and have independent images modulo $U_E$. They count exactly the stated subtraction.
+\end{proof}
+
+\subsection{A large price forces a repeated intersection}
+\begin{lemma}\label{sun}
+For fixed $q<p$, suppose $|F|=O(N)$, each row has size at least $p$, and $C_p(F)\ge cN$ for some $c>0$. There is a set $C$ of size $t<p$ and a sunflower in $F$ with this core such that
+\[
+ C_p(F)\le(p-t)|F|+o(N).
+\]
+If $K/N\to x\in(0,1)$, all but $o(\binom NK)$ of the $K$-sets satisfying $F$ at demand $q$ meet $C$ at least $q$ times.
+\end{lemma}
+\begin{proof}
+Put $b=\lfloor\sqrt{\log N}\rfloor$ and $l=\lceil N^{1/(2p)}\rceil$. Rows of size above $b$ can be met $p$ times at cost $o(N)$. Sample labels independently at rate $b^{-1/2}$ and repair deficiencies. The expected size is at most
+$N/\sqrt b+p|F|\Pr\{\operatorname{Bin}(b,b^{-1/2})<p\}=o(N)$.
+
+Among rows of size at most $b$, take the smallest core size $t<p$ of a sunflower with $l$ petals, or put $t=p$ if none exists. One can hit every such row $t$ times at total cost $o(N)$. Build a tree rooted at the empty set. At a node $J$ of size $j<t$ take a maximal disjoint collection of residuals $E\setminus J$ over all small rows containing $J$. There are fewer than $l$, for otherwise these rows have core $J$. Branch to $J\cup\{v\}$ for each member $v$ of their union. Every small row containing $J$ continues on some branch. All labels in the tree together number at most $\sum_{i=1}^t(bl)^i=o(N)$ and meet each row $t$ times.
+
+If $t=p$ this contradicts the price assumption. Otherwise add at most $p-t$ labels per small row, proving the price bound. A successful $K$-set with fewer than $q$ hits in $C$ must meet each of the $l$ disjoint petals. For any fixed $y\in(x,1)$, independent sampling at rate $y$ has probability at most
+$\big[1-(1-y)^b\big]^l=o(1)$
+of meeting them all. The uniform $K$-set probability is bounded by this quantity divided by $\Pr\{\operatorname{Bin}(N,y)\ge K\}$ by monotonicity and conditioning on size. The denominator tends to one.
+\end{proof}
+
+\subsection{The upper bound and the structure of equality}
+\begin{proof}[Completion of Theorem~\ref{mainjump}]
+Let $F$ be any shortest $p$-proof. One failed row per $K$-set suffices at $q$ since every smaller set extends to a $K$-set. Conversely $p$ labels per row suffice to pass $F$. Therefore
+\[
+ H_q\le\binom NK,\qquad |F|\ge(K+1+d)/p .
+\]
+On a fixed density slice we need only consider sequences with ratio at least a fixed positive multiple of $\binom NK/N$. Thus $|F|=O(N)$ and $H_q=\Omega(\binom NK)$.
+
+Keep $F$ and adjoin an inclusion-minimal supplement $D_1,\ldots,D_s$ forcing $C_q=K+1$. For each $D_i$ a purchase of size at most $K$ passes all other rows in this list and $F$ at demand $q$. Extend it to size $K$. It must still fail $D_i$, since otherwise the augmented list would not be a proof. The resulting $S_i$ are distinct and have the diagonal failure and cross-success properties of Lemma~\ref{pairs}. Minimality of the supplement suffices here. The combined list need not be a shortest $q$-proof. By Lemma~\ref{sun} all but $o(\binom NK)$ of them meet the core $C$ at least $q$ times. In particular $t\ge q$ because $s\ge H_q-|F|$. With $r=t-q+1$ and $h=p-t$, the two lemmas give
+\begin{align*}
+ H_q&\le |F|+s\le
+ \binom{N-q+1}{K-q+1}-\binom{N-t}{K-q+1}+o\left(\binom NK\right),\\
+ K+1+d&\le C_p\le h|F|+o(N).
+\end{align*}
+Their ratio gives \eqref{slice}. There are only finitely many choices of $r$. In the unrestricted problem any sequence competitive with the central lower bound must satisfy $K/N\to1/2$, since outside a fixed central band the binomial ratio is exponentially small. This proves \eqref{central}.
+
+At asymptotic equality each of the preceding leading inequalities is tight and $r$ maximizes the displayed objective for all sufficiently large $N$. This forces the three equivalents in the theorem. In the unrestricted case also $\binom NK/B_N\to1$. After reflection put $K=\lfloor N/2\rfloor-j$. Multiplying the successive ratios bounds this quotient by $\exp(-j^2/(N+1))$, giving the sharper localization.
+
+For any fixed $b_0$, every row of $F$ of size at most $b_0$ must now contain $C$. Otherwise the second restriction in Lemma~\ref{pairs} would remove a fixed positive fraction of the ambient layer, since all private purchases pass $F$. Given $\epsilon>0$, choose $b_0$ large enough that all larger rows can be supplied $p$ hits for at most $\epsilon N$ labels, by sampling at rate $\epsilon/2$ and repairing as before. Let $M$ count the larger rows. In the graph on the smaller rows joining pairs that intersect outside $C$, choose a maximal matching of size $j$. Buying $C$, meeting the larger rows and sharing one label for each matched pair gives
+\[
+ K+1+d\le C_p\le t+\epsilon N+h(|F|-M)-j .
+\]
+Hence $hM+j\le\epsilon N+o(N)$. Discarding the larger rows and the endpoints of the matching leaves a sunflower. The minimum discarded fraction tends to zero by arbitrariness of $\epsilon$.
+\end{proof}
+
+\subsection{Increases of every size}\label{allincreases}
+Fixing $q-1$ labels in a purchase of size $K$ leaves $a=K-q+1$ choices among $v=N-q+1$. The finite construction and dimension bound hold even for growing $d$.
+
+\begin{theorem}[Every increase]\label{everyjump}
+Let $1\le q<p=q+d$ and $q-1\le K\le N-d-1$. Over the families with $C_q=K+1$,
+\begin{equation}\label{bracket}
+ \max_{1\le r\le d}\ \frac{\binom va-\binom{v-r}a}{1+\lceil a/(d+1-r)\rceil}
+ \ \le\ \max\frac{H_q}{H_p}\ \le\ \frac{\binom va}{1+\lceil a/(q+d)\rceil}.
+\end{equation}
+The lower bound persists when $C_p=C_q+d$ is imposed. Now fix $q$, let $N\to\infty$ and write $R_N(d)$ for the maximum of $H_q/H_{q+d}$ over all families whose rows have at least $q+d$ labels.
+\begin{enumerate}[(i)]
+\item If $d=o(N)$ then $R_N(d)\sim2^{2-q}M_d(1/2)B_N/N$, and \eqref{slice} remains true at each density $x\in(0,1)$. Both are uniform over $1\le d\le\varepsilon_NN$ for any $\varepsilon_N\to0$.
+\item If $d/N\to\delta\in(0,1/2)$ and $1/(2\delta)$ is not an integer, then $R_N(d)\sim 2^{1-q}B_N/\big(1+\lceil 1/(2\delta)\rceil\big)$. If $d/N\to\delta\in(1/2,1)$, then $R_N(d)\sim\frac12\binom{N-q+1}{d+1}$.
+\item For every $N$ and $p>q$, every family satisfies $H_q\le\frac12B_{N-q+1}H_p$. This is asymptotically attained over the choice of $p$. For fixed $q$, along any sequence asymptotically attaining this cap as $N\to\infty$, the shortest proof at the higher demand eventually has exactly two rows.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For the lower bound use Section~\ref{sunbuild}, where no limit was taken. Its family exists for $K+1+d\le N$ and $1\le r\le d$, with $C_q=K+1$, $C_p=K+1+d$, $H_p\le 1+\lceil a/h\rceil$ and $H_q$ bounded by \eqref{construction}.
+
+For $a=0$, one row proves $C_q=q$, so the upper bound is one. For $a\ge1$ let $G$ be a shortest $q$-proof. Each row $D\in G$ has a purchase of at most $K$ labels which passes the other rows and fails $D$. Extended to $K$ labels it still fails $D$. The first paragraph in the proof of Lemma~\ref{pairs} uses no core and gives $H_q=|G|\le\dim\bigwedge^aU=\binom va$. In a shortest $p$-proof $F$ any $p$ labels from each row suffice, so $K+1+d\le C_p\le p|F|$. Since $K+1+d=p+a$, this is the denominator in \eqref{bracket}.
+
+Put $\theta=a/v$. Then $\binom{v-r}a/\binom va\le(1-\theta)^r$, which tends to zero when $r\to\infty$ and $\theta$ is bounded away from zero. Suppose $d\to\infty$ with $d=o(N)$ and choose $r\to\infty$ with $r=o(d)$. Both sides of \eqref{bracket} are then asymptotic to $\binom va\,d/a$ at each fixed density. Purchases with $|\theta-1/2|\ge\varepsilon$ lose a factor exponential in $N$, while the denominators never exceed $N+1$. Therefore $R_N(d)\sim2dB_v/N\sim2^{2-q}dB_N/N$, and the slice has the limit $x^{q-2}d\binom NK/N$. These agree with the claimed expressions because $M_d(x)/d\to1$. If uniformity failed, a violating sequence $d_N$ would have a subsequence that is constant or tends to infinity. The first contradicts Theorem~\ref{mainjump} and the second what was just proved.
+
+For (ii) with $\delta<1/2$ the two ceilings in \eqref{bracket} both equal $\lceil1/(2\delta)\rceil$ once $\theta$ is close to $1/2$ and $r=o(N)$. The remaining densities are again negligible. For $\delta>1/2$ feasibility requires $a\le v-d-1<v/2$, so the upper bound is at most $\frac12\binom v{d+1}$ when $a\ge1$. Taking $a=v-d-1$ and $r\to\infty$ slowly attains it with two rows.
+
+If $C_q>q$ then $a\ge1$ and the denominator in the upper bound is at least two. If $C_q=q$ then $H_q=1$, while $B_v\ge2$ because $v\ge d+1$. This proves the inequality in (iii). For asymptotic equality take $r\to\infty$ with $r=o(\sqrt N)$, $a=\lfloor(v-r)/2\rfloor$ and $d=v-a-1$. Now $a\le d+1-r$, so two rows suffice and $\binom va\sim B_v$. Finally $H_q\le B_v$, so any ratio above $(\frac13+\varepsilon)B_v$ forces $H_p\le2$. A single row would give $C_p=p$, hence $C_q=q$ and $H_q=1$.
+\end{proof}
+
+For $1/4<\delta<1/2$ the construction uses three rows to prove the higher price, while the lower one can require about $2^{1-q}B_N$. The bounds in \eqref{bracket} also allow $q$ to grow. If $d\to\infty$, $d=o(N)$ and $q=o(d)$, the same proof gives $\max H_q/H_p\sim(2d/N)B_{N-q+1}$. Section~\ref{sec:windows} treats the excluded densities in (ii), where a change of order $\sqrt N$ in $d$ can alter the number of rows.
+
+\begin{proposition}[Several short rows]\label{severalrows}
+Fix $q\le K\le N$ and put $a=K-q+1$. Let the rows of a nonempty family $F$ have at least $q$ labels and contain a common set $A$ of $q-1$ labels. Among the systems of Lemma~\ref{pairs} in which every $S_i$ passes $F$ at demand $q$, the largest has exactly as many members as there are $a$-subsets of $[N]\setminus A$ meeting $E\setminus A$ for all $E\in F$.
+
+In particular let $q=1$, $K\ge1$ and $K+p\le N$. With $\tau_K(F)$ the number of $K$-sets meeting every row of $F$,
+\begin{equation}\label{transversals}
+ \max_F\frac{\tau_K(F)}{|F|}\ \le\ \max_{C_1=K+1}\frac{H_1}{H_p}\ \le\ 1+\max_F\frac{\tau_K(F)}{|F|},
+\end{equation}
+where $F$ ranges over the nonempty families with rows of size at least $p$ and $C_p(F)\ge K+p$.
+\end{proposition}
+\begin{proof}
+For $j\notin A$ let $u_j$ span the line $U_{A\cup\{j\}}$ of Lemma~\ref{pairs}. Its $j$th coordinate is nonzero because $U_A=0$. These $v$ vectors form a basis of $U$, and $U_E$ is the span of those with $j\in E\setminus A$. The wedge $z_i$ lies in the kernel of $\bigwedge^aU\to\bigwedge^a(U/U_E)$ for each $E\in F$. In this basis every such kernel is spanned by the wedges whose index set meets $E\setminus A$. Their intersection is spanned by the wedges whose index set meets all of them, which gives the upper bound. The pairs $(A\cup W,[N]\setminus W)$ with $W$ in the indicated list attain it.
+
+Now let $q=1$. If $F$ is a shortest $p$-proof in a family with $C_1=K+1$, then $C_p(F)\ge K+p$. Complete $F$ to a proof at demand one by an inclusion-minimal supplement. The private $K$-sets of the supplement are distinct and meet every row of $F$, so $H_1\le|F|+\tau_K(F)$. If $\tau_K(F)=0$ the lower inequality for this $F$ is automatic. Otherwise start with $F$ and adjoin the complement of each $K$-set counted by $\tau_K(F)$. A cheapest $p$-purchase of $F$ has at least $K+p$ labels, hence at least $p$ in every added row, and $F$ still proves its price. Any set of $K+1$ labels containing a counted $K$-set passes at demand one, no set of $K$ labels does, and every added row is necessary. Thus $H_1\ge\tau_K(F)$ and $H_p\le|F|$.
+\end{proof}
+
+At demand one the extremal problem is therefore a finite optimization over proofs at the higher demand, correct to an additive one. For two rows $C,E$ with $A\subset C\cap E$ and $C\not\subseteq E$, the count replaces the subtraction in Lemma~\ref{pairs} by the exact loss
+$\binom{v-e'}a-\binom{v-c'}a$, where $e'=|E\setminus A|$ and $c'=|(C\cup E)\setminus A|$.

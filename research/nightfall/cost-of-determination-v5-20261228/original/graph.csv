@@ -1,0 +1,45 @@
+section,problem,representation,mechanism,operation,construction,check,limit,transfer
+1-2,Minimax recovery,Allowable received sets,Common record,Erase and split disagreement,Weighted rows,verify/grid/checks/profile.py,Product uncertainty and scalar loss,Proof costs
+1.1,Nine-label example,Unit-cost incidence,Private triples and overlaps of two rows,Compare all purchases against every two-row list,Two small rows with 76 complements,verify/checks/decisions.py,Finite example only,Sections 13 and 23
+1.2 and 23.1,Transfer of proofs,Sets of failed purchases,Equal incidence,Match labels and prices,Pauli signs and prime multiples and wave packets,verify/checks/incidence.py,Individual row witnesses,Choice of proof language
+3,Proof size,Private K-sets,Restricted exterior projection,Keep a shortest stronger proof,Sunflower with complementary rows,verify/checks/private.py,Fixed hits and interior density,Section 23
+3,Every increase,Transversals of short proofs,Dimension count at each finite size,Let the increase grow,Sunflower with few large petals,verify/checks/increases.py,Exact finite bounds and leading terms for fixed q,Section 23
+3.7,Growing demands,Size of a higher-demand proof,Optimize at integer capacities,Shift the layer by a logarithmic amount,Shared labels with a logarithmic core near the centre,verify/checks/windows.py,Fixed q as d diverges,Section 23
+3.7,Changes of proof size,Ratios of successive binomial layers,Compare k and k+1 allowances,Bound both branches near the switch,Two families at the limiting tie,verify/checks/ratios.py,Limit law does not imply a finite tie,Section 23
+4-5,Decision conflicts,Empty action intersections,Bounded conflict size,Combine erasure and replacement,Exclusion games,verify/grid/checks/arity.py,Requires the stated arity,Permission
+6 and A,Noise,Ternary spectral types,Compatible sign laws,Piecewise affine comparison,Joint projectors,verify/checks/noise.py,Independent marginal errors,Operation price
+7-8 and B,Minimum proof,Boxes and ternary words,Projection and simultaneous repair,Separate failed purchases,Marked tables,verify/grid/boundary/check.py,Fixed grid and tier,Price versus decision
+7.2,Two local menus,Capacity of the least covered rectangle,Projection onto each grid,Partition both products into matchings,9 by 24 and 12 by 18,verify/checks/decisions.py,q=65 and the two-grid product score,Announced operations
+9 and C,Later operation,Supported adjoint observables,Missing-term unions,Enumerate certificates,104 Hermitian readouts,verify/grid/calculations/NIGHTFALL_20/check/verify.py,One operation and known phase,Evolving records
+10-11,Geometry,Tensor code,Intersecting supports,Restrict to support,Minimum-weight generators,verify/checks/models.py,Exact marginal data,Logical memory
+12,Quantum coherence,Complementary partial traces,Cancellation,Pair messages,Common-label synchronization,verify/checks/memory.py,Specified binary encoders,Section 14
+13 and D,Universal recovery,Integral row group,Surviving generators,Reduce locally then sieve,Integral design,verify/grid/H/verify.py,Arithmetic examples only,Fixed prime catalogues
+14 and E,High powers,Torsion cosets,Grouped characters,Classify collisions,Finite parameter equations,verify/checks/audit.py,Uniform noncancellation imported,Periodic proof costs
+15,Statistical prediction,Conditional copies,Orthogonal projection,Compare successive conditional means,Two independent signs,paper/mean.tex,Squared integrable target,Study I
+16,Phase retrieval,Attained histories,Independent sign changes,Symmetrize true prefixes,Two continuous batches,paper/access.tex,Oriented continuous rows,Adaptive search
+16,Adaptive certificates,Components of the passing set,Projection and localization,Cover the components,Disjoint blocks and composite tasks,paper/adaptive.tex,Depends on query model,Future records
+17-20,History,Future records,Continuation closure,Take invariant quotient,Classical and quantum records,verify/field/check_quantum_clock_exact.py,Finite checks of specified models,Clock motion
+20,Choice of a profile pair,First jets modulo the measured line,Polynomial interpolation,Compare fixed and adaptive pairs,Three distinct nodes,verify/checks/clock_check.py,One block per profile pair,Study II
+21,Wave obstruction,Common invariant words,Local continuity and Jacobi,Iterate a stretch,High-frequency packets,verify/field/one_generator.py,All smooth tests,Countable obstruction
+22,Minimum variance,One and two particle matrices,Orthogonal projection,Constrain images,Quadratic implementer,verify/checks/fock.py,Fixed representation and vacuum,Weighted coverage
+22,Countable failure,Locally dense invariant list,Separate scalar continuity,Commute varying field outward,Closed countable list,verify/checks/shear.py,Checks algebra only,Compactness criterion
+23,Common proof price,Disjoint field modes,Variance adds by mode,Scale local packets,Paired bundles,verify/checks/transfer.py,Unit bundle cost,Section 3
+24,Influence,Centered pair terms,Greedy matching,Own each pair once,Hilbert interpolation,verify/checks/audit.py,Interaction degree two,Product estimates
+24,Correlated queries,Posterior product mixture,Influence or latent information,Query an observed coordinate,Variance stopping tree,paper/influence.tex,Product lemmas imported,Causal feedback
+25.3,Permission,All permitted fibres,Change one unseen coordinate,Minimize direct-test premiums,Fixed epoch batch,verify/checks/models.py,Complete final guards,Adaptive search
+25,Physical calls,Open slots,Pairwise channel distinction,Count messages,Ternary streams,verify/checks/calls.py,Single-slot loss,Future operations
+26,Shuffles,Window walks,Forced equal patterns,Transitive closure,Comparison exact covers,verify/checks/shuffle.cpp,Four and five groups,Certificate compression
+27,Continuous optimization,Finite window maxima,Discretization with return map,Smooth and lift,Step densities,verify/checks/models.py,Nonnegative inputs,Finite certificates
+28-38,Material clocks,Mixed length derivatives,Projected rank,Calibrated profiles,Three paired probes,verify/checks/clock/conditioning.py,Specified material laws,Geometry reconstruction
+38,Curvature,Angular responses,Bivector matrix,Invert twenty moments,Three boosted frames,verify/field/curvature/independent_check.py,Calibrated fourth order,Geometry
+39-42,Formal states,Symmetric algebra,Flat relation ideals,Separate diagonal supports,Formal product,verify/field/pbw.py,Formal series and finite controls,Positive realization
+F,Matrix model,Order cone,Reversible operations,Compare local composites,Complex matrices,paper/cone.tex,Listed operational hypotheses,Section 11
+3.6,Evaluate the finite envelope,Capacity for a fixed proof size,Monotone binomial quotient,Compare the last full layer and the capped layer,Two adjacent candidate indices,verify/extensions/growing-demand-envelope.js,Only the envelope in general,Square-root transition
+3.8,Finite higher proof size,Restricted layer,Uniform private witness and union bound,Average over the anchor,Initial cover plus complementary rows,verify/extensions/layers.py,All q<p and 0<=a<=N-p. The exact maximum applies on the stated high-demand range,Forced switch at 32 labels
+B.4,Disjoint traces,Graph on unmarked words,Plain cells meeting exactly two words,Check one matching per table,16420 matching certificates,verify/extensions/validate.py,Enumeration completeness checked separately in boundary,Last interior demand
+12.3 and 12.5,Coupled visibility,Binary supports and Walsh sums,All minimum support pairs,Exact comparison of two-term radicals,49 cross-support pairs,verify/extensions/audit.py,Specific coupled phase example,Local decoding
+14.1,Power-sum hypothesis,Projective height and scale,Uniform noncancellation,Compare exact source with pinned identifiers,Two upstream source blobs,verify/extensions/upstream.py,Requires supplied source and is a static check,High-power coincidences
+23.3,A threshold for group demands,Nonnegative covered features,Dual probability comparison,Weight within-group subsets,Exact strict threshold iff sum is below one,verify/extensions/coverage-rank-bundling.js,Disjoint groups. Abstract sufficiency,Single paired test obstruction
+23.4,Smallest obstruction,Two quartets,Stochastic domination on features of size at most two,Check all feature hit probabilities and purchases,Eight rank-three features,verify/extensions/brackets.py,Nonnegative weights only,Bundled tests
+26.1,Sharp shuffle lengths,Window paths,Backward traversal and pattern closure,Check disjoint forced equal patterns,Two shorter avoiders and all extension walks,verify/extensions/shuffle_counts.cpp,Four- and five-shuffles only,Comparison certificates
+42.2,State extension,Scalar canonical pair,Local quadratic wave generator,Restrict a hypothetical state,Exact polynomial commutators,verify/extensions/brackets.py,Finite sign control. The proof uses Theorems 21.1 and 40.1 on the domain of 36.3,Boundary of numerical positivity

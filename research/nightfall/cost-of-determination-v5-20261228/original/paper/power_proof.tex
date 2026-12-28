@@ -1,0 +1,15 @@
+\section{The torsion grid in two variables}\label{app:grid}
+We prove Proposition~\ref{prop:gridcut} using the cosets in Corollary~\ref{powerinj}. The root-of-unity group is denoted by $\mu$.
+\begin{proof}
+A grid collision is already an off-diagonal torsion point. Conversely, on a coset of collisions set every parameter to one. Grid separation forces the same supports and phases on the two sides. With just one active coordinate, a nonconstant component on the axis forces equality of exponents by the leading Laurent degree, including its sign. With both coordinates active, vary one parameter where the exponents differ, absorb the common phases by rescaling, and subtract the constant term. We would have
+\[
+ P(t^a,t^b)=P(t^c,t^d),\qquad P=Ax+By+Cx^2+Dxy+Ey^2
+\]
+with different exponent pairs. Opposite grid points on axes, diagonals and outer rows and columns imply $A,B,A\pm B,A\pm D,B\pm D\ne0$.
+
+The nonzero signs appearing among the two input exponents are visible in the Laurent support. For mixed signs each linear term survives. With a single sign, the nearest nonzero exponent has coefficient $A,B,A+B,A+D$ or $B+D$. Thus signs agree as sets. In the single-sign case invert $t$ to make all entries nonnegative. Evaluation at zero identifies which exponents are zero. A remaining one-variable comparison follows by degree. For positive pairs, the lowest coefficient $A,B$ or $A+B$ identifies the minimum and its positions. After a common variable is cancelled, unequal remaining exponents leave the smaller linear power unmatched.
+
+In the mixed case take $a>0>b$. For $c>0>d$ compare both extremes to get $a=c,b=d$. For $c<0<d$, if $C,E$ are both zero or both nonzero, the extremes give $a=d,b=c$, and comparison after cancelling the mixed terms forces $A=B$. Otherwise exchange variables and sides as necessary so $C\ne0,E=0$. Then $d=2a,b=2c$. Only the right mixed term can match the left linear coefficient at $a$, forcing $D=A$. Both are impossible.
+
+Finally $G(x,y)=2x+(y-x)(xy-1)$ gives values $(-2,-3,-6,1,0,-1,6,3,2)$ in row-major order on $\{-1,0,1\}^2$, yet $G(t,t)=G(t,t^{-1})=2t$. The two inputs $(2,2)$ and $(2,1/2)$ collide after every power.
+\end{proof}

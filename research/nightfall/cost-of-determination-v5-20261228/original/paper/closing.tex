@@ -1,0 +1,86 @@
+\section{A field realization of the price and its proof}\label{endbridge}
+The weighted cover in \eqref{fieldhit} has at most two endpoints per matrix entry. A label can instead specify several paired tests. Each such label is purchased or erased as a unit. The distinction matters even for three labels.
+
+\begin{theorem}[Realization by local field tests]\label{bundles}
+Let $\mathcal E$ be any nonempty finite family of nonempty subsets of $[N]$, with weights $w_E>0$. On any open ball use the scalar wave action $A=-\Delta$ in the fixed vacuum of Theorem~\ref{variance}. There are $N$ finite bundles of paired smooth tests and a scale $\lambda>0$ for which the minimum variance forced by buying labels $S$ is
+\begin{equation}\label{universalcover}
+               v(S)=\lambda\sum_{E:E\cap S\ne\varnothing}w_E .
+\end{equation}
+Let $0<\xi\le\min_E w_E$ and $b=\lambda(\sum_E w_E-\xi)$. The requirement that the minimum variance remain strictly above $b$ after erasing any set of at most $q-1$ purchased labels is equivalent to meeting every $E$ at least $q$ times. At a feasible demand and unit label prices, the purchase price and shortest price proof by individual missed modes are exactly $C_q$ and $H_q$ of Section~\ref{jump}.
+\end{theorem}
+\begin{proof}
+Choose disjoint small balls in the given ball, one per row. Take a real smooth unit $L^2$ bump $\phi$ supported in the unit ball. In a ball centered at $x_E$ use
+$e_E(x)=\rho^{-d/2}\phi((x-x_E)/\rho)$ with $\rho$ less than its radius. Write $a=\|\nabla\phi\|^2$ and $c=\|\Delta\phi\|^2$. Its weight in Corollary~\ref{varcert} is
+\[
+ 2\|(-\Delta-I)e_E\|^2-|\langle e_E,(-\Delta-I)e_E\rangle|^2
+             =(2c-a^2)\rho^{-4}-2a\rho^{-2}+1 .
+\]
+Here $c\ge a^2>0$ by integration by parts and Cauchy--Schwarz. The continuous expression tends to infinity as $\rho$ decreases to zero. For one sufficiently large common scale $\lambda$, choose the separate radii to make these weights $8\lambda w_E/\hbar^2$.
+
+Bundle $i$ prescribes both wave identities on $e_E$ for each $E\ni i$. Repetition imposes the same equation. The distinct functions present after purchase have disjoint supports, so Corollary~\ref{varcert} gives \eqref{universalcover}. Missing even one mode drops the minimum to at most $b$, and all present give a strict excess. A mode is erasable precisely when fewer than $q$ of its labels are present. Consequently the set of purchases excluded by the missed-mode witness $E$ is exactly $\{S:|S\cap E|<q\}$. The two covering problems for proofs agree on every subfamily, proving the last assertion.
+\end{proof}
+
+\Needspace{22\baselineskip}\begin{corollary}[Change of demand for a variance threshold]
+For these experiments with the stated proof language the sharp constants, transition values and stability conclusion of Theorem~\ref{mainjump} apply for every fixed increase in the number of label erasures. The bounds and limits of Theorems~\ref{everyjump} and~\ref{thm:envelope}, including Corollary~\ref{cor:window}, apply to growing increases. In particular there are nine bundles for which the cost rises from four to eight and the shortest proof falls from 78 modes to two as the allowance rises from zero to four erasures.
+\end{corollary}
+\begin{proof}
+Use the rows of Section~\ref{sunbuild}, or those of Section~\ref{realizejump} for the finite claim. The theorem transfers both minima, and conversely every experiment in this class gives a family of rows. The finite layer comparisons of Proposition~\ref{prop:layers} transfer for the same reason. For the nine-label example every individual mode excludes the same set as its row in Section~\ref{realizejump}. In particular all nineteen two-mode proofs are available at demand five.
+\end{proof}
+
+\pp{Cost of bundling} The representation uses $|\mathcal E|$ modes and $\sum_E |E|$ incidences. One orthonormal paired test per label gives degree at most two in the purchase indicators by \eqref{fieldhit}. The triple value $1-(1-x_1)(1-x_2)(1-x_3)$ has nonzero third difference. This rules out universal representation of values. It leaves a sharper question. Can a single threshold on the measured variance implement any specified pass or fail decision?
+
+\pp{A threshold on eight labels} Divide eight labels into quartets $A,B$. Require one hit in each. Theorem~\ref{bundles} realizes this decision using two modes, one attached to each quartet. With one orthonormal paired test per label, even this decision is impossible. To see why, compare a uniformly random pair with one member in each quartet to a fair choice between the full sets $A$ and $B$. Every pair passes and either full quartet fails. The probabilities of hitting a given feature are
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+Purchase & One label & Pair within a quartet & Pair across quartets\\\midrule
+Passing pair & $1/4$ & $1/2$ & $7/16$\\
+Failing quartet & $1/2$ & $1/2$ & $1$\\\bottomrule
+\end{tabular}
+\end{center}
+By \eqref{fieldhit}, each squared matrix entry contributes a nonnegative weight to a feature of size one or two. An endpoint outside the catalogue can only produce a singleton or a zero contribution. The mean for failing purchases is therefore at least the mean for passing purchases. A separating threshold would give the opposite strict inequality.
+
+\pp{The general criterion} A nonnegative coverage score of rank at most $r$ has the form
+\[
+ V(S)=\sum_{1\le |E|\le r} w_E\,\one_{\{S\cap E\ne\varnothing\}},
+ \qquad w_E\ge0.
+\]
+Equivalently, the missed weight is a polynomial of degree at most $r$ in the absence indicators with nonnegative coefficients. For coverage functions see \cite{Coverage}. Chubarian, Joyce and Tur\'an \cite[Theorem~8]{CJT} compare the sizes of positive and general quadratic threshold representations. Here we seek the least allowed feature size for simultaneous group demands.
+
+\begin{theorem}[Coverage rank of disjoint demands]\label{thm:rankgate}
+Fix an integer $r\ge1$. Partition a finite catalogue into nonempty groups $G_j$ of sizes $m_j$ with demands $1\le q_j\le m_j$. Put $t_j=m_j-q_j+1$. The condition $|S\cap G_j|\ge q_j$ for all $j$ is equivalent to $V(S)>b$ for some nonnegative coverage score of rank at most $r$ and some real threshold $b$ if and only if
+\[
+            \sum_j \left(1-\frac{\min(r,t_j)}{t_j}\right)<1 .
+\]
+\end{theorem}
+\begin{proof}
+Write $u_j=\min(r,t_j)$, $a_j=1-u_j/t_j$ and $A_*=\sum_j a_j$. First suppose $A_*<1$. Give each $u_j$-subset of group $j$ weight $1/\binom{t_j}{u_j}$. If the group fails, its absent labels contain at least $\binom{t_j}{u_j}$ such subsets. If it passes, their total missed weight is at most
+\[
+            \binom{t_j-1}{u_j}\big/\binom{t_j}{u_j}=a_j .
+\]
+Thus a purchase passes exactly when the missed weight is below one. Take $b$ equal to total weight minus one.
+
+Now suppose $A_*\ge1$. For a passing purchase choose $q_j$ labels uniformly and independently across groups. For a failing purchase pick a group $j$ with probability $p_j=a_j/A_*$, choose $q_j-1$ labels uniformly there and buy every label elsewhere. A feature crossing groups is always hit under failure. For a feature within group $j$ of size $v\le r$, the probabilities of missing it under failure and success are respectively
+\[
+        p_j\frac{\binom{t_j}v}{\binom{m_j}v},
+        \qquad
+        \frac{\binom{t_j-1}v}{\binom{m_j}v}.
+\]
+Both vanish for $v>t_j$. Otherwise $v\le u_j$ and $p_j\le a_j\le 1-v/t_j$, so the first probability is no larger. Summing against nonnegative weights contradicts strict separation, including at $A_*=1$.
+\end{proof}
+
+\begin{corollary}[Smallest rank-two obstruction for disjoint groups]\label{cor:quartets}
+On at most seven labels every such system of demands has a representation of rank at most two. At eight labels the sole obstruction up to relabelling is the two quartets with one hit each. Its minimum abstract coverage rank is three.
+\end{corollary}
+\begin{proof}
+A positive summand requires $t_j\ge3$. At most two are possible on eight labels. A single summand is below one. Order the two contributing values of $t_j$ increasingly. Unless both are four, the first is three and the second is at most five, giving at most $1/3+3/5<1$. Equality requires both sizes and both $t_j$ to be four. At rank three the two terms then sum to $1/2$.
+\end{proof}
+
+The physical obstruction uses only necessity at rank two. Sufficiency supplies an abstract coverage score, without asserting that its weights arise from a prescribed wave operator. Signed quadratic scores and nonorthogonal tests fall outside this comparison.
+
+\subsection{A common failed purchase}\label{finish}
+For any list $\mathcal F$ the least cost accepted by that list in all three experiments is
+$\min\{\pi(S): S\notin\bigcup_{E\in\mathcal F}\mathcal D_E(q)\}$ by Proposition~\ref{transfer}. In the field experiment, shortening $\mathcal F$ omits witnesses from the \emph{proof}. A purchased label still imposes every equation in its original bundle. The variance functional, the weights and the threshold are fixed. Deleting equations from the experiment itself could change the price.
+
+Take $q=5$ in \S\ref{realizejump}. The proof $A,I\setminus\{1,3,4\}$ accepts $I\setminus\{6\}$ at the correct price eight. Erase $1,2,7,8$. The survivors $\{3,4,5,9\}$ miss exactly $B$. The two sign states then agree on all surviving marginals despite expectations $\pm1$. The surviving multipliers have gcd $\ell_B$, so 0 and 1 yield the same reports modulo $\ell_B$. The least variance drops by $\lambda w_B$, from $78\lambda$ to the threshold $77\lambda$ for unit weights and $\xi=1$. Using $A,B$ excludes this error and its variants omitting 7 or 8 at the same proof length.
+
+\pp{Why a finite witness exists} The variance bound makes a single missed mode decisive. Without that bound every finite list is implementable by Theorem~\ref{finiteimpl}, yet in dimension at least two a countable list excludes a common positive state even if the representation may vary by Theorem~\ref{countable}. Uniform bounds on every word would force simultaneous feasibility by \S\ref{finite}.
