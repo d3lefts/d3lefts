@@ -1,0 +1,8 @@
+Exact arithmetic: digit lengths, K=4 threshold, density exponent, five pair-recursions, class-mass cap and positive reserve PASS
+5000 independent dual-clock comparisons; 2614 successful odd starts <10000; 9997 unrounded finite bands N=4..10000 nonempty
+D(0..3) = [0, 0, 1, 0] ; D(3072) = 541 ; D(10000) = 1696
+N=3072, 541 qualifying starts; 2457 high odd visit occurrences; 136 canonical last-high anchors
+Distinct raw high vertices 834 ; repeated visits removed 1916 ; largest anchor fiber 28
+Anchor fiber histogram {1: 54, 2: 29, 3: 16, 4: 6, 5: 3, 6: 5, 7: 2, 8: 1, 10: 5, 11: 4, 12: 2, 13: 1, 14: 1, 15: 1, 17: 1, 18: 2, 22: 1, 27: 1, 28: 1}
+All 541 pinned source CSV rows independently matched, including exact clocks and odd paths
+Deterministic certificate quotient: 700 graphs, 10552 high-set cases, 10037 anchored first-hit paths, 15813 cut certificates PASS

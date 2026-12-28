@@ -37,7 +37,7 @@ Retained source manifests verify only exact selected archive members, not absent
 
 - [2026 annual priority audit and independent reconciliation](2026-annual-priority-audit-20261227/README.md): 19 original evidence members and 17 manifest checks, 115 source queries, independent default plus UBSan replay passed; adds checksum-pinned phase retrieval comparator, multi-erasure theorem link and exact projection-chronology scope. No exhaustive annual or worldwide priority claim.
 
-## December external intake index — 38 dated source notes
+## December external intake index — 39 dated source notes
 
 - [2026-12-28 Liu — global Langlands functoriality over function fields](external-ingestions/2026-12-28_LIU_GLOBAL_LANGLANDS.md): source-pinned targeted review of the claimed realization theorem, finite test module and singular specialization, E8/3 trace obstruction; [independent elementary controls](external-methods/liu-global-langlands-20261228/finite_test_controls.py). Not a formal proof replay.
 
@@ -78,6 +78,8 @@ Retained source manifests verify only exact selected archive members, not absent
 
 - [2026-12-27 OPENAI MATH 387 (December 25 release)](external-ingestions/2026-12-27_OPENAI_MATH_387.md)
 - [2026-12-27 REVA](external-ingestions/2026-12-27_REVA.md)
+
+- [2026-12-28 Banthia — fast Collatz trajectory density](external-ingestions/2026-12-28_BANTHIA_COLLATZ_DENSITY.md): pinned exact Lean endpoints and ongoing comparator; 541 published trajectories independently matched, 5,000 dual-clock checks, 9,997 finite bands, and deterministic last-boundary certificate quotient checked on 700 finite maps. [Independent controls](external-methods/collatz-density-20261228/independent_checks.py); no independent full Lean replay or Collatz conjecture claim.
 
 ## Additional already-indexed external-methods and transfer work
 
