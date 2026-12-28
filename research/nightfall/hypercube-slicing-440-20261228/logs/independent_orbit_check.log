@@ -1,0 +1,3 @@
+Burnside: 437760 / 1920 = 228 cycle types 12
+BFS: all 170544 multisets, 228 canonical representatives; exact agreement
+orbit size histogram [(16, 2), (80, 7), (160, 21), (192, 1), (240, 10), (320, 19), (480, 53), (960, 92), (1920, 23)]
