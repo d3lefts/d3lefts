@@ -1,0 +1,44 @@
+orbits 27329 max 51200/8192 old 4194 above 7391 kept 6462
+orbits 27329 mass 65766991 cap 51200/8192 eliminated 19938 + 929 kept 6462
+A forms=56 representatives=7
+E forms=168 representatives=24
+B forms=576 representatives=72
+C forms=24 representatives=6
+R forms=184457 representatives=0
+EAA 111 lambda=1/2 checks=10770 words=1115712 max=1843200/196608
+AEE 211 lambda=1/2 checks=86085 words=14802624 max=2506752/196608
+BAA 111 lambda=1/2 checks=38964 words=3758592 max=1851392/196608
+ABE 211 lambda=1/2 checks=564264 words=87229440 max=2482176/196608
+ABB 211 lambda=1/2 checks=1026654 words=146035968 max=2506752/196608
+ABC 211 lambda=1/2 checks=786672 words=248979456 max=2471936/196608
+CAA 111 lambda=1/2 checks=10674 words=2621952 max=1808384/196608
+ACE 211 lambda=1/2 checks=235296 words=80363520 max=2506752/196608
+ACC 211 lambda=2/2 checks=327243 words=181407744 max=2482176/196608
+EEE 111 lambda=2/2 checks=390166 words=111779904 max=1837056/196608
+EEB 111 lambda=2/2 checks=3383100 words=859092480 max=1824768/196608
+EEC 111 lambda=2/2 checks=2017854 words=1011188736 max=1781760/196608
+ECC 111 lambda=2/2 checks=6021288 words=4694925312 max=1737728/196608
+CCC 111 lambda=2/2 checks=9134776 words=10624237568 max=1704960/196608
+PASS
+orbits 27329 max 51200/8192 old 4194 above 7391 kept 6462
+OK 6462 -> 6949440 -> 6104
+OK 6104 -> 5042 -> 1876
+OK 1876 -> 147 -> 38
+Joint counts [18975, 1766, 1465, 99]
+Further orbits 155 fixed 11 edge tests 123
+PASS
+
+real	0m9.246s
+user	0m8.902s
+sys	0m0.328s
+full entries 6949440 directly certified 6943336 colorings 1193201632 left 6104
+Data digest 2945 90057ef335ceff963f53c2f1f41eb342880feef1d9b319ce38fe36a407e578f4
+Alternate tree 6462 sections
+Counts by depth 186734 6137356 49459072 100814617 284529417 337635880 213424880 24920741
+All leaves covered
+recursion by literal costs 1062 linear 3166 other 1876
+single-table checks OK, 38 remaining
+largest raw cap 25/2
+orbit expansion 11768 two-edge tests 144
+assembled 18975 stats {'split': 144, 'after joint test': 1766, 'after one edge': 1465, 'fixed edges': 222}
+AUDIT PASS

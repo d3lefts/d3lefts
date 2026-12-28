@@ -1,0 +1,52 @@
+>>> prefixes
+one- and two-width identities 8 56
+prefix thresholds for J > 32/5: 6 7 8 44/5 48/5 52/5 56/5 12
+rank orders covered 24
+score-gap and color cases 132
+2-planes in dimension 4 35
+PASS
+>>> quartets
+A raw 56 reps by external labels [(1, 6), (2, 1)]
+E raw 168 reps by external labels [(1, 12), (2, 6), (3, 6)]
+B raw 576 reps by external labels [(2, 60), (3, 12)]
+C raw 24 reps by external labels [(4, 6)]
+triples 24033806 words 18067539008
+PASS
+>>> deficits
+ordered type triples 75 minimum 1/10 tight 14
+tight types BAB BBA CAE CAR CEA CRA EAC EAE EAR ECA EEA EER ERA ERE
+physical-error cap at simplex vertices 1/40 3/80 7/160 1/16
+PASS
+>>> witness
+different outputs 11
+3-spaces 155 A 25/4 maximum attained 64
+J values 51/8 103/16 13/2 multiplicity 48
+J values 103/16 103/16 103/16 multiplicity 16
+sum of 32 widths 409/16
+physical S 12911/32768 physical P 45679/131072
+physical choices by reversed descent 8 9 0
+strong occurrences 144 recursive 144 different 4-spaces 16
+triple gain 3/8 exact cyclic probability 7/20
+>>> export
+largest raw cap 25/2
+orbit expansion 11768 two-edge tests 144
+assembled 18975 stats {'split': 144, 'after joint test': 1766, 'after one edge': 1465, 'fixed edges': 222}
+>>> rawmatch
+raw inputs 1876 excluded 1631 remaining 245
+ordered pairs before identification 16073
+glued pairs before reduction 1081049
+matched keys 18975 of 18975 uncovered 0
+distinct 32-row transformations checked 1066
+PASS
+>>> pointwise
+single 109 tight 4 max cap 25/2
+joint 18975 tight 0 test (3) 1766 terminal 1465
+fixed 222 tight 0 max -456125/32
+free 144 tight 0 max -82921/64
+uncovered 0
+PASS
+>>> sensitivity
+perturbed tight certificates rejected 4 values 1/2 1/2 9/8 9/8
+full Python enumeration of ordered edge tests 736
+PASS
+CONTROLE PASS

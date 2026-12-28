@@ -1,0 +1,17 @@
+Section test limit 120 survivors 6462
+Section test limit 123 survivors 6462
+Section test limit 124 survivors 6461
+Only section removed at test 124 ababcdcecfeged
+Table 3 cases 75 minimum 1/10 tight 22
+Tight ordered types BAB BAC BAE BBA BCA BEA CAB CAE CAR CBA CEA CRA EAB EAC EAE EAR EBA ECA EEA EER ERA ERE
+Exact maxima cases 75 minimum 1/10 tight 14
+Tight ordered types BAB BBA CAE CAR CEA CRA EAC EAE EAR ECA EEA EER ERA ERE
+With the integer scaling of pointwise.py, sum -82921/64 mean -82921/128
+First successful attempt 124 weights [25, 26, 3, 1, 25, 26, 49] bound 16/5
+Case 1 second 32/5 main 21701/3392 section 1727 record 13861 basis, phase, reversal ((5, 2, 4, 13), 0, 0)
+Case 2 second 1021/160 main 32/5 section 1727 record 22255 basis, phase, reversal ((4, 2, 5, 10), 0, 0)
+Case 3 second 19/3 main 691/108 section 2100 record 311 basis, phase, reversal ((4, 3, 5, 11), 7, 1)
+Case 4 second 32/5 main 32/5 section 1496 record 840 basis, phase, reversal ((5, 2, 4, 10), 8, 0)
+All four main records and weight vectors verified on disk.
+PASS
+COMPARISON PASS
