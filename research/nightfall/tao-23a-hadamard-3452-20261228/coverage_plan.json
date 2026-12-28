@@ -1,0 +1,5170 @@
+[
+  {
+    "order": 1,
+    "method": "trivial"
+  },
+  {
+    "order": 2,
+    "method": "Sylvester"
+  },
+  {
+    "order": 4,
+    "method": "Paley I",
+    "q": 3,
+    "p": 3,
+    "exponent": 1
+  },
+  {
+    "order": 8,
+    "method": "Paley I",
+    "q": 7,
+    "p": 7,
+    "exponent": 1
+  },
+  {
+    "order": 12,
+    "method": "Paley I",
+    "q": 11,
+    "p": 11,
+    "exponent": 1
+  },
+  {
+    "order": 16,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 8
+  },
+  {
+    "order": 20,
+    "method": "Paley I",
+    "q": 19,
+    "p": 19,
+    "exponent": 1
+  },
+  {
+    "order": 24,
+    "method": "Paley I",
+    "q": 23,
+    "p": 23,
+    "exponent": 1
+  },
+  {
+    "order": 28,
+    "method": "Paley I",
+    "q": 27,
+    "p": 3,
+    "exponent": 3
+  },
+  {
+    "order": 32,
+    "method": "Paley I",
+    "q": 31,
+    "p": 31,
+    "exponent": 1
+  },
+  {
+    "order": 36,
+    "method": "Paley II",
+    "q": 17,
+    "p": 17,
+    "exponent": 1
+  },
+  {
+    "order": 40,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 20
+  },
+  {
+    "order": 44,
+    "method": "Paley I",
+    "q": 43,
+    "p": 43,
+    "exponent": 1
+  },
+  {
+    "order": 48,
+    "method": "Paley I",
+    "q": 47,
+    "p": 47,
+    "exponent": 1
+  },
+  {
+    "order": 52,
+    "method": "Paley II",
+    "q": 25,
+    "p": 5,
+    "exponent": 2
+  },
+  {
+    "order": 56,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 28
+  },
+  {
+    "order": 60,
+    "method": "Paley I",
+    "q": 59,
+    "p": 59,
+    "exponent": 1
+  },
+  {
+    "order": 64,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 32
+  },
+  {
+    "order": 68,
+    "method": "Paley I",
+    "q": 67,
+    "p": 67,
+    "exponent": 1
+  },
+  {
+    "order": 72,
+    "method": "Paley I",
+    "q": 71,
+    "p": 71,
+    "exponent": 1
+  },
+  {
+    "order": 76,
+    "method": "Paley II",
+    "q": 37,
+    "p": 37,
+    "exponent": 1
+  },
+  {
+    "order": 80,
+    "method": "Paley I",
+    "q": 79,
+    "p": 79,
+    "exponent": 1
+  },
+  {
+    "order": 84,
+    "method": "Paley I",
+    "q": 83,
+    "p": 83,
+    "exponent": 1
+  },
+  {
+    "order": 88,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 44
+  },
+  {
+    "order": 92,
+    "method": "explicit"
+  },
+  {
+    "order": 96,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 48
+  },
+  {
+    "order": 100,
+    "method": "Paley II",
+    "q": 49,
+    "p": 7,
+    "exponent": 2
+  },
+  {
+    "order": 104,
+    "method": "Paley I",
+    "q": 103,
+    "p": 103,
+    "exponent": 1
+  },
+  {
+    "order": 108,
+    "method": "Paley I",
+    "q": 107,
+    "p": 107,
+    "exponent": 1
+  },
+  {
+    "order": 112,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 56
+  },
+  {
+    "order": 116,
+    "method": "explicit"
+  },
+  {
+    "order": 120,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 60
+  },
+  {
+    "order": 124,
+    "method": "Paley II",
+    "q": 61,
+    "p": 61,
+    "exponent": 1
+  },
+  {
+    "order": 128,
+    "method": "Paley I",
+    "q": 127,
+    "p": 127,
+    "exponent": 1
+  },
+  {
+    "order": 132,
+    "method": "Paley I",
+    "q": 131,
+    "p": 131,
+    "exponent": 1
+  },
+  {
+    "order": 136,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 68
+  },
+  {
+    "order": 140,
+    "method": "Paley I",
+    "q": 139,
+    "p": 139,
+    "exponent": 1
+  },
+  {
+    "order": 144,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 72
+  },
+  {
+    "order": 148,
+    "method": "Paley II",
+    "q": 73,
+    "p": 73,
+    "exponent": 1
+  },
+  {
+    "order": 152,
+    "method": "Paley I",
+    "q": 151,
+    "p": 151,
+    "exponent": 1
+  },
+  {
+    "order": 156,
+    "method": "explicit"
+  },
+  {
+    "order": 160,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 80
+  },
+  {
+    "order": 164,
+    "method": "Paley I",
+    "q": 163,
+    "p": 163,
+    "exponent": 1
+  },
+  {
+    "order": 168,
+    "method": "Paley I",
+    "q": 167,
+    "p": 167,
+    "exponent": 1
+  },
+  {
+    "order": 172,
+    "method": "explicit"
+  },
+  {
+    "order": 176,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 88
+  },
+  {
+    "order": 180,
+    "method": "Paley I",
+    "q": 179,
+    "p": 179,
+    "exponent": 1
+  },
+  {
+    "order": 184,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 92
+  },
+  {
+    "order": 188,
+    "method": "explicit"
+  },
+  {
+    "order": 192,
+    "method": "Paley I",
+    "q": 191,
+    "p": 191,
+    "exponent": 1
+  },
+  {
+    "order": 196,
+    "method": "Paley II",
+    "q": 97,
+    "p": 97,
+    "exponent": 1
+  },
+  {
+    "order": 200,
+    "method": "Paley I",
+    "q": 199,
+    "p": 199,
+    "exponent": 1
+  },
+  {
+    "order": 204,
+    "method": "Paley II",
+    "q": 101,
+    "p": 101,
+    "exponent": 1
+  },
+  {
+    "order": 208,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 104
+  },
+  {
+    "order": 212,
+    "method": "Paley I",
+    "q": 211,
+    "p": 211,
+    "exponent": 1
+  },
+  {
+    "order": 216,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 108
+  },
+  {
+    "order": 220,
+    "method": "Paley II",
+    "q": 109,
+    "p": 109,
+    "exponent": 1
+  },
+  {
+    "order": 224,
+    "method": "Paley I",
+    "q": 223,
+    "p": 223,
+    "exponent": 1
+  },
+  {
+    "order": 228,
+    "method": "Paley I",
+    "q": 227,
+    "p": 227,
+    "exponent": 1
+  },
+  {
+    "order": 232,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 116
+  },
+  {
+    "order": 236,
+    "method": "explicit"
+  },
+  {
+    "order": 240,
+    "method": "Paley I",
+    "q": 239,
+    "p": 239,
+    "exponent": 1
+  },
+  {
+    "order": 244,
+    "method": "Paley I",
+    "q": 243,
+    "p": 3,
+    "exponent": 5
+  },
+  {
+    "order": 248,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 124
+  },
+  {
+    "order": 252,
+    "method": "Paley I",
+    "q": 251,
+    "p": 251,
+    "exponent": 1
+  },
+  {
+    "order": 256,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 128
+  },
+  {
+    "order": 260,
+    "method": "explicit"
+  },
+  {
+    "order": 264,
+    "method": "Paley I",
+    "q": 263,
+    "p": 263,
+    "exponent": 1
+  },
+  {
+    "order": 268,
+    "method": "explicit"
+  },
+  {
+    "order": 272,
+    "method": "Paley I",
+    "q": 271,
+    "p": 271,
+    "exponent": 1
+  },
+  {
+    "order": 276,
+    "method": "Paley II",
+    "q": 137,
+    "p": 137,
+    "exponent": 1
+  },
+  {
+    "order": 280,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 140
+  },
+  {
+    "order": 284,
+    "method": "Paley I",
+    "q": 283,
+    "p": 283,
+    "exponent": 1
+  },
+  {
+    "order": 288,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 144
+  },
+  {
+    "order": 292,
+    "method": "explicit"
+  },
+  {
+    "order": 296,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 148
+  },
+  {
+    "order": 300,
+    "method": "Paley II",
+    "q": 149,
+    "p": 149,
+    "exponent": 1
+  },
+  {
+    "order": 304,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 152
+  },
+  {
+    "order": 308,
+    "method": "Paley I",
+    "q": 307,
+    "p": 307,
+    "exponent": 1
+  },
+  {
+    "order": 312,
+    "method": "Paley I",
+    "q": 311,
+    "p": 311,
+    "exponent": 1
+  },
+  {
+    "order": 316,
+    "method": "Paley II",
+    "q": 157,
+    "p": 157,
+    "exponent": 1
+  },
+  {
+    "order": 320,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 160
+  },
+  {
+    "order": 324,
+    "method": "explicit"
+  },
+  {
+    "order": 328,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 164
+  },
+  {
+    "order": 332,
+    "method": "Paley I",
+    "q": 331,
+    "p": 331,
+    "exponent": 1
+  },
+  {
+    "order": 336,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 168
+  },
+  {
+    "order": 340,
+    "method": "Paley II",
+    "q": 169,
+    "p": 13,
+    "exponent": 2
+  },
+  {
+    "order": 344,
+    "method": "Paley I",
+    "q": 343,
+    "p": 7,
+    "exponent": 3
+  },
+  {
+    "order": 348,
+    "method": "Paley I",
+    "q": 347,
+    "p": 347,
+    "exponent": 1
+  },
+  {
+    "order": 352,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 176
+  },
+  {
+    "order": 356,
+    "method": "explicit"
+  },
+  {
+    "order": 360,
+    "method": "Paley I",
+    "q": 359,
+    "p": 359,
+    "exponent": 1
+  },
+  {
+    "order": 364,
+    "method": "Paley II",
+    "q": 181,
+    "p": 181,
+    "exponent": 1
+  },
+  {
+    "order": 368,
+    "method": "Paley I",
+    "q": 367,
+    "p": 367,
+    "exponent": 1
+  },
+  {
+    "order": 372,
+    "method": "explicit"
+  },
+  {
+    "order": 376,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 188
+  },
+  {
+    "order": 380,
+    "method": "Paley I",
+    "q": 379,
+    "p": 379,
+    "exponent": 1
+  },
+  {
+    "order": 384,
+    "method": "Paley I",
+    "q": 383,
+    "p": 383,
+    "exponent": 1
+  },
+  {
+    "order": 388,
+    "method": "Paley II",
+    "q": 193,
+    "p": 193,
+    "exponent": 1
+  },
+  {
+    "order": 392,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 196
+  },
+  {
+    "order": 396,
+    "method": "Paley II",
+    "q": 197,
+    "p": 197,
+    "exponent": 1
+  },
+  {
+    "order": 400,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 200
+  },
+  {
+    "order": 404,
+    "method": "explicit"
+  },
+  {
+    "order": 408,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 204
+  },
+  {
+    "order": 412,
+    "method": "explicit"
+  },
+  {
+    "order": 416,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 208
+  },
+  {
+    "order": 420,
+    "method": "Paley I",
+    "q": 419,
+    "p": 419,
+    "exponent": 1
+  },
+  {
+    "order": 424,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 212
+  },
+  {
+    "order": 428,
+    "method": "explicit"
+  },
+  {
+    "order": 432,
+    "method": "Paley I",
+    "q": 431,
+    "p": 431,
+    "exponent": 1
+  },
+  {
+    "order": 436,
+    "method": "explicit"
+  },
+  {
+    "order": 440,
+    "method": "Paley I",
+    "q": 439,
+    "p": 439,
+    "exponent": 1
+  },
+  {
+    "order": 444,
+    "method": "Paley I",
+    "q": 443,
+    "p": 443,
+    "exponent": 1
+  },
+  {
+    "order": 448,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 224
+  },
+  {
+    "order": 452,
+    "method": "explicit"
+  },
+  {
+    "order": 456,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 228
+  },
+  {
+    "order": 460,
+    "method": "Paley II",
+    "q": 229,
+    "p": 229,
+    "exponent": 1
+  },
+  {
+    "order": 464,
+    "method": "Paley I",
+    "q": 463,
+    "p": 463,
+    "exponent": 1
+  },
+  {
+    "order": 468,
+    "method": "Paley I",
+    "q": 467,
+    "p": 467,
+    "exponent": 1
+  },
+  {
+    "order": 472,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 236
+  },
+  {
+    "order": 476,
+    "method": "explicit"
+  },
+  {
+    "order": 480,
+    "method": "Paley I",
+    "q": 479,
+    "p": 479,
+    "exponent": 1
+  },
+  {
+    "order": 484,
+    "method": "Paley II",
+    "q": 241,
+    "p": 241,
+    "exponent": 1
+  },
+  {
+    "order": 488,
+    "method": "Paley I",
+    "q": 487,
+    "p": 487,
+    "exponent": 1
+  },
+  {
+    "order": 492,
+    "method": "Paley I",
+    "q": 491,
+    "p": 491,
+    "exponent": 1
+  },
+  {
+    "order": 496,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 248
+  },
+  {
+    "order": 500,
+    "method": "Paley I",
+    "q": 499,
+    "p": 499,
+    "exponent": 1
+  },
+  {
+    "order": 504,
+    "method": "Paley I",
+    "q": 503,
+    "p": 503,
+    "exponent": 1
+  },
+  {
+    "order": 508,
+    "method": "explicit"
+  },
+  {
+    "order": 512,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 256
+  },
+  {
+    "order": 516,
+    "method": "Paley II",
+    "q": 257,
+    "p": 257,
+    "exponent": 1
+  },
+  {
+    "order": 520,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 260
+  },
+  {
+    "order": 524,
+    "method": "Paley I",
+    "q": 523,
+    "p": 523,
+    "exponent": 1
+  },
+  {
+    "order": 528,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 264
+  },
+  {
+    "order": 532,
+    "method": "explicit"
+  },
+  {
+    "order": 536,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 268
+  },
+  {
+    "order": 540,
+    "method": "Paley II",
+    "q": 269,
+    "p": 269,
+    "exponent": 1
+  },
+  {
+    "order": 544,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 272
+  },
+  {
+    "order": 548,
+    "method": "Paley I",
+    "q": 547,
+    "p": 547,
+    "exponent": 1
+  },
+  {
+    "order": 552,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 276
+  },
+  {
+    "order": 556,
+    "method": "Paley II",
+    "q": 277,
+    "p": 277,
+    "exponent": 1
+  },
+  {
+    "order": 560,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 280
+  },
+  {
+    "order": 564,
+    "method": "Paley I",
+    "q": 563,
+    "p": 563,
+    "exponent": 1
+  },
+  {
+    "order": 568,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 284
+  },
+  {
+    "order": 572,
+    "method": "Paley I",
+    "q": 571,
+    "p": 571,
+    "exponent": 1
+  },
+  {
+    "order": 576,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 288
+  },
+  {
+    "order": 580,
+    "method": "Paley II",
+    "q": 289,
+    "p": 17,
+    "exponent": 2
+  },
+  {
+    "order": 584,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 292
+  },
+  {
+    "order": 588,
+    "method": "Paley I",
+    "q": 587,
+    "p": 587,
+    "exponent": 1
+  },
+  {
+    "order": 592,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 296
+  },
+  {
+    "order": 596,
+    "method": "explicit"
+  },
+  {
+    "order": 600,
+    "method": "Paley I",
+    "q": 599,
+    "p": 599,
+    "exponent": 1
+  },
+  {
+    "order": 604,
+    "method": "explicit"
+  },
+  {
+    "order": 608,
+    "method": "Paley I",
+    "q": 607,
+    "p": 607,
+    "exponent": 1
+  },
+  {
+    "order": 612,
+    "method": "explicit"
+  },
+  {
+    "order": 616,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 308
+  },
+  {
+    "order": 620,
+    "method": "Paley I",
+    "q": 619,
+    "p": 619,
+    "exponent": 1
+  },
+  {
+    "order": 624,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 312
+  },
+  {
+    "order": 628,
+    "method": "Paley II",
+    "q": 313,
+    "p": 313,
+    "exponent": 1
+  },
+  {
+    "order": 632,
+    "method": "Paley I",
+    "q": 631,
+    "p": 631,
+    "exponent": 1
+  },
+  {
+    "order": 636,
+    "method": "Paley II",
+    "q": 317,
+    "p": 317,
+    "exponent": 1
+  },
+  {
+    "order": 640,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 320
+  },
+  {
+    "order": 644,
+    "method": "Paley I",
+    "q": 643,
+    "p": 643,
+    "exponent": 1
+  },
+  {
+    "order": 648,
+    "method": "Paley I",
+    "q": 647,
+    "p": 647,
+    "exponent": 1
+  },
+  {
+    "order": 652,
+    "method": "explicit"
+  },
+  {
+    "order": 656,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 328
+  },
+  {
+    "order": 660,
+    "method": "Paley I",
+    "q": 659,
+    "p": 659,
+    "exponent": 1
+  },
+  {
+    "order": 664,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 332
+  },
+  {
+    "order": 668,
+    "method": "explicit"
+  },
+  {
+    "order": 672,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 336
+  },
+  {
+    "order": 676,
+    "method": "Paley II",
+    "q": 337,
+    "p": 337,
+    "exponent": 1
+  },
+  {
+    "order": 680,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 340
+  },
+  {
+    "order": 684,
+    "method": "Paley I",
+    "q": 683,
+    "p": 683,
+    "exponent": 1
+  },
+  {
+    "order": 688,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 344
+  },
+  {
+    "order": 692,
+    "method": "Paley I",
+    "q": 691,
+    "p": 691,
+    "exponent": 1
+  },
+  {
+    "order": 696,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 348
+  },
+  {
+    "order": 700,
+    "method": "Paley II",
+    "q": 349,
+    "p": 349,
+    "exponent": 1
+  },
+  {
+    "order": 704,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 352
+  },
+  {
+    "order": 708,
+    "method": "Paley II",
+    "q": 353,
+    "p": 353,
+    "exponent": 1
+  },
+  {
+    "order": 712,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 356
+  },
+  {
+    "order": 716,
+    "method": "explicit"
+  },
+  {
+    "order": 720,
+    "method": "Paley I",
+    "q": 719,
+    "p": 719,
+    "exponent": 1
+  },
+  {
+    "order": 724,
+    "method": "Paley II",
+    "q": 361,
+    "p": 19,
+    "exponent": 2
+  },
+  {
+    "order": 728,
+    "method": "Paley I",
+    "q": 727,
+    "p": 727,
+    "exponent": 1
+  },
+  {
+    "order": 732,
+    "method": "explicit"
+  },
+  {
+    "order": 736,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 368
+  },
+  {
+    "order": 740,
+    "method": "Paley I",
+    "q": 739,
+    "p": 739,
+    "exponent": 1
+  },
+  {
+    "order": 744,
+    "method": "Paley I",
+    "q": 743,
+    "p": 743,
+    "exponent": 1
+  },
+  {
+    "order": 748,
+    "method": "Paley II",
+    "q": 373,
+    "p": 373,
+    "exponent": 1
+  },
+  {
+    "order": 752,
+    "method": "Paley I",
+    "q": 751,
+    "p": 751,
+    "exponent": 1
+  },
+  {
+    "order": 756,
+    "method": "explicit"
+  },
+  {
+    "order": 760,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 380
+  },
+  {
+    "order": 764,
+    "method": "explicit"
+  },
+  {
+    "order": 768,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 384
+  },
+  {
+    "order": 772,
+    "method": "explicit"
+  },
+  {
+    "order": 776,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 388
+  },
+  {
+    "order": 780,
+    "method": "Paley II",
+    "q": 389,
+    "p": 389,
+    "exponent": 1
+  },
+  {
+    "order": 784,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 392
+  },
+  {
+    "order": 788,
+    "method": "Paley I",
+    "q": 787,
+    "p": 787,
+    "exponent": 1
+  },
+  {
+    "order": 792,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 396
+  },
+  {
+    "order": 796,
+    "method": "Paley II",
+    "q": 397,
+    "p": 397,
+    "exponent": 1
+  },
+  {
+    "order": 800,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 400
+  },
+  {
+    "order": 804,
+    "method": "Paley II",
+    "q": 401,
+    "p": 401,
+    "exponent": 1
+  },
+  {
+    "order": 808,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 404
+  },
+  {
+    "order": 812,
+    "method": "Paley I",
+    "q": 811,
+    "p": 811,
+    "exponent": 1
+  },
+  {
+    "order": 816,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 408
+  },
+  {
+    "order": 820,
+    "method": "Paley II",
+    "q": 409,
+    "p": 409,
+    "exponent": 1
+  },
+  {
+    "order": 824,
+    "method": "Paley I",
+    "q": 823,
+    "p": 823,
+    "exponent": 1
+  },
+  {
+    "order": 828,
+    "method": "Paley I",
+    "q": 827,
+    "p": 827,
+    "exponent": 1
+  },
+  {
+    "order": 832,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 416
+  },
+  {
+    "order": 836,
+    "method": "explicit"
+  },
+  {
+    "order": 840,
+    "method": "Paley I",
+    "q": 839,
+    "p": 839,
+    "exponent": 1
+  },
+  {
+    "order": 844,
+    "method": "Paley II",
+    "q": 421,
+    "p": 421,
+    "exponent": 1
+  },
+  {
+    "order": 848,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 424
+  },
+  {
+    "order": 852,
+    "method": "explicit"
+  },
+  {
+    "order": 856,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 428
+  },
+  {
+    "order": 860,
+    "method": "Paley I",
+    "q": 859,
+    "p": 859,
+    "exponent": 1
+  },
+  {
+    "order": 864,
+    "method": "Paley I",
+    "q": 863,
+    "p": 863,
+    "exponent": 1
+  },
+  {
+    "order": 868,
+    "method": "Paley II",
+    "q": 433,
+    "p": 433,
+    "exponent": 1
+  },
+  {
+    "order": 872,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 436
+  },
+  {
+    "order": 876,
+    "method": "explicit"
+  },
+  {
+    "order": 880,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 440
+  },
+  {
+    "order": 884,
+    "method": "Paley I",
+    "q": 883,
+    "p": 883,
+    "exponent": 1
+  },
+  {
+    "order": 888,
+    "method": "Paley I",
+    "q": 887,
+    "p": 887,
+    "exponent": 1
+  },
+  {
+    "order": 892,
+    "method": "explicit"
+  },
+  {
+    "order": 896,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 448
+  },
+  {
+    "order": 900,
+    "method": "Paley II",
+    "q": 449,
+    "p": 449,
+    "exponent": 1
+  },
+  {
+    "order": 904,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 452
+  },
+  {
+    "order": 908,
+    "method": "Paley I",
+    "q": 907,
+    "p": 907,
+    "exponent": 1
+  },
+  {
+    "order": 912,
+    "method": "Paley I",
+    "q": 911,
+    "p": 911,
+    "exponent": 1
+  },
+  {
+    "order": 916,
+    "method": "Paley II",
+    "q": 457,
+    "p": 457,
+    "exponent": 1
+  },
+  {
+    "order": 920,
+    "method": "Paley I",
+    "q": 919,
+    "p": 919,
+    "exponent": 1
+  },
+  {
+    "order": 924,
+    "method": "Paley II",
+    "q": 461,
+    "p": 461,
+    "exponent": 1
+  },
+  {
+    "order": 928,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 464
+  },
+  {
+    "order": 932,
+    "method": "explicit"
+  },
+  {
+    "order": 936,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 468
+  },
+  {
+    "order": 940,
+    "method": "explicit"
+  },
+  {
+    "order": 944,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 472
+  },
+  {
+    "order": 948,
+    "method": "Paley I",
+    "q": 947,
+    "p": 947,
+    "exponent": 1
+  },
+  {
+    "order": 952,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 476
+  },
+  {
+    "order": 956,
+    "method": "explicit"
+  },
+  {
+    "order": 960,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 480
+  },
+  {
+    "order": 964,
+    "method": "explicit"
+  },
+  {
+    "order": 968,
+    "method": "Paley I",
+    "q": 967,
+    "p": 967,
+    "exponent": 1
+  },
+  {
+    "order": 972,
+    "method": "Paley I",
+    "q": 971,
+    "p": 971,
+    "exponent": 1
+  },
+  {
+    "order": 976,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 488
+  },
+  {
+    "order": 980,
+    "method": "explicit"
+  },
+  {
+    "order": 984,
+    "method": "Paley I",
+    "q": 983,
+    "p": 983,
+    "exponent": 1
+  },
+  {
+    "order": 988,
+    "method": "explicit"
+  },
+  {
+    "order": 992,
+    "method": "Paley I",
+    "q": 991,
+    "p": 991,
+    "exponent": 1
+  },
+  {
+    "order": 996,
+    "method": "explicit"
+  },
+  {
+    "order": 1000,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 500
+  },
+  {
+    "order": 1004,
+    "method": "explicit"
+  },
+  {
+    "order": 1008,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 504
+  },
+  {
+    "order": 1012,
+    "method": "explicit"
+  },
+  {
+    "order": 1016,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 508
+  },
+  {
+    "order": 1020,
+    "method": "Paley I",
+    "q": 1019,
+    "p": 1019,
+    "exponent": 1
+  },
+  {
+    "order": 1024,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 512
+  },
+  {
+    "order": 1028,
+    "method": "explicit"
+  },
+  {
+    "order": 1032,
+    "method": "Paley I",
+    "q": 1031,
+    "p": 1031,
+    "exponent": 1
+  },
+  {
+    "order": 1036,
+    "method": "explicit"
+  },
+  {
+    "order": 1040,
+    "method": "Paley I",
+    "q": 1039,
+    "p": 1039,
+    "exponent": 1
+  },
+  {
+    "order": 1044,
+    "method": "Paley II",
+    "q": 521,
+    "p": 521,
+    "exponent": 1
+  },
+  {
+    "order": 1048,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 524
+  },
+  {
+    "order": 1052,
+    "method": "Paley I",
+    "q": 1051,
+    "p": 1051,
+    "exponent": 1
+  },
+  {
+    "order": 1056,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 528
+  },
+  {
+    "order": 1060,
+    "method": "Paley II",
+    "q": 529,
+    "p": 23,
+    "exponent": 2
+  },
+  {
+    "order": 1064,
+    "method": "Paley I",
+    "q": 1063,
+    "p": 1063,
+    "exponent": 1
+  },
+  {
+    "order": 1068,
+    "method": "explicit"
+  },
+  {
+    "order": 1072,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 536
+  },
+  {
+    "order": 1076,
+    "method": "explicit"
+  },
+  {
+    "order": 1080,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 540
+  },
+  {
+    "order": 1084,
+    "method": "Paley II",
+    "q": 541,
+    "p": 541,
+    "exponent": 1
+  },
+  {
+    "order": 1088,
+    "method": "Paley I",
+    "q": 1087,
+    "p": 1087,
+    "exponent": 1
+  },
+  {
+    "order": 1092,
+    "method": "Paley I",
+    "q": 1091,
+    "p": 1091,
+    "exponent": 1
+  },
+  {
+    "order": 1096,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 548
+  },
+  {
+    "order": 1100,
+    "method": "explicit"
+  },
+  {
+    "order": 1104,
+    "method": "Paley I",
+    "q": 1103,
+    "p": 1103,
+    "exponent": 1
+  },
+  {
+    "order": 1108,
+    "method": "explicit"
+  },
+  {
+    "order": 1112,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 556
+  },
+  {
+    "order": 1116,
+    "method": "Paley II",
+    "q": 557,
+    "p": 557,
+    "exponent": 1
+  },
+  {
+    "order": 1120,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 560
+  },
+  {
+    "order": 1124,
+    "method": "Paley I",
+    "q": 1123,
+    "p": 1123,
+    "exponent": 1
+  },
+  {
+    "order": 1128,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 564
+  },
+  {
+    "order": 1132,
+    "method": "explicit"
+  },
+  {
+    "order": 1136,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 568
+  },
+  {
+    "order": 1140,
+    "method": "Paley II",
+    "q": 569,
+    "p": 569,
+    "exponent": 1
+  },
+  {
+    "order": 1144,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 572
+  },
+  {
+    "order": 1148,
+    "method": "explicit"
+  },
+  {
+    "order": 1152,
+    "method": "Paley I",
+    "q": 1151,
+    "p": 1151,
+    "exponent": 1
+  },
+  {
+    "order": 1156,
+    "method": "Paley II",
+    "q": 577,
+    "p": 577,
+    "exponent": 1
+  },
+  {
+    "order": 1160,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 580
+  },
+  {
+    "order": 1164,
+    "method": "Paley I",
+    "q": 1163,
+    "p": 1163,
+    "exponent": 1
+  },
+  {
+    "order": 1168,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 584
+  },
+  {
+    "order": 1172,
+    "method": "Paley I",
+    "q": 1171,
+    "p": 1171,
+    "exponent": 1
+  },
+  {
+    "order": 1176,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 588
+  },
+  {
+    "order": 1180,
+    "method": "explicit"
+  },
+  {
+    "order": 1184,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 592
+  },
+  {
+    "order": 1188,
+    "method": "Paley I",
+    "q": 1187,
+    "p": 1187,
+    "exponent": 1
+  },
+  {
+    "order": 1192,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 596
+  },
+  {
+    "order": 1196,
+    "method": "explicit"
+  },
+  {
+    "order": 1200,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 600
+  },
+  {
+    "order": 1204,
+    "method": "Paley II",
+    "q": 601,
+    "p": 601,
+    "exponent": 1
+  },
+  {
+    "order": 1208,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 604
+  },
+  {
+    "order": 1212,
+    "method": "explicit"
+  },
+  {
+    "order": 1216,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 608
+  },
+  {
+    "order": 1220,
+    "method": "explicit"
+  },
+  {
+    "order": 1224,
+    "method": "Paley I",
+    "q": 1223,
+    "p": 1223,
+    "exponent": 1
+  },
+  {
+    "order": 1228,
+    "method": "Paley II",
+    "q": 613,
+    "p": 613,
+    "exponent": 1
+  },
+  {
+    "order": 1232,
+    "method": "Paley I",
+    "q": 1231,
+    "p": 1231,
+    "exponent": 1
+  },
+  {
+    "order": 1236,
+    "method": "Paley II",
+    "q": 617,
+    "p": 617,
+    "exponent": 1
+  },
+  {
+    "order": 1240,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 620
+  },
+  {
+    "order": 1244,
+    "method": "explicit"
+  },
+  {
+    "order": 1248,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 624
+  },
+  {
+    "order": 1252,
+    "method": "Paley II",
+    "q": 625,
+    "p": 5,
+    "exponent": 4
+  },
+  {
+    "order": 1256,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 628
+  },
+  {
+    "order": 1260,
+    "method": "Paley I",
+    "q": 1259,
+    "p": 1259,
+    "exponent": 1
+  },
+  {
+    "order": 1264,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 632
+  },
+  {
+    "order": 1268,
+    "method": "explicit"
+  },
+  {
+    "order": 1272,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 636
+  },
+  {
+    "order": 1276,
+    "method": "explicit"
+  },
+  {
+    "order": 1280,
+    "method": "Paley I",
+    "q": 1279,
+    "p": 1279,
+    "exponent": 1
+  },
+  {
+    "order": 1284,
+    "method": "Paley I",
+    "q": 1283,
+    "p": 1283,
+    "exponent": 1
+  },
+  {
+    "order": 1288,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 644
+  },
+  {
+    "order": 1292,
+    "method": "Paley I",
+    "q": 1291,
+    "p": 1291,
+    "exponent": 1
+  },
+  {
+    "order": 1296,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 648
+  },
+  {
+    "order": 1300,
+    "method": "explicit"
+  },
+  {
+    "order": 1304,
+    "method": "Paley I",
+    "q": 1303,
+    "p": 1303,
+    "exponent": 1
+  },
+  {
+    "order": 1308,
+    "method": "Paley I",
+    "q": 1307,
+    "p": 1307,
+    "exponent": 1
+  },
+  {
+    "order": 1312,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 656
+  },
+  {
+    "order": 1316,
+    "method": "explicit"
+  },
+  {
+    "order": 1320,
+    "method": "Paley I",
+    "q": 1319,
+    "p": 1319,
+    "exponent": 1
+  },
+  {
+    "order": 1324,
+    "method": "Paley II",
+    "q": 661,
+    "p": 661,
+    "exponent": 1
+  },
+  {
+    "order": 1328,
+    "method": "Paley I",
+    "q": 1327,
+    "p": 1327,
+    "exponent": 1
+  },
+  {
+    "order": 1332,
+    "method": "Paley I",
+    "q": 1331,
+    "p": 11,
+    "exponent": 3
+  },
+  {
+    "order": 1336,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 668
+  },
+  {
+    "order": 1340,
+    "method": "explicit"
+  },
+  {
+    "order": 1344,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 672
+  },
+  {
+    "order": 1348,
+    "method": "Paley II",
+    "q": 673,
+    "p": 673,
+    "exponent": 1
+  },
+  {
+    "order": 1352,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 676
+  },
+  {
+    "order": 1356,
+    "method": "Paley II",
+    "q": 677,
+    "p": 677,
+    "exponent": 1
+  },
+  {
+    "order": 1360,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 680
+  },
+  {
+    "order": 1364,
+    "method": "explicit"
+  },
+  {
+    "order": 1368,
+    "method": "Paley I",
+    "q": 1367,
+    "p": 1367,
+    "exponent": 1
+  },
+  {
+    "order": 1372,
+    "method": "explicit"
+  },
+  {
+    "order": 1376,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 688
+  },
+  {
+    "order": 1380,
+    "method": "explicit"
+  },
+  {
+    "order": 1384,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 692
+  },
+  {
+    "order": 1388,
+    "method": "explicit"
+  },
+  {
+    "order": 1392,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 696
+  },
+  {
+    "order": 1396,
+    "method": "explicit"
+  },
+  {
+    "order": 1400,
+    "method": "Paley I",
+    "q": 1399,
+    "p": 1399,
+    "exponent": 1
+  },
+  {
+    "order": 1404,
+    "method": "Paley II",
+    "q": 701,
+    "p": 701,
+    "exponent": 1
+  },
+  {
+    "order": 1408,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 704
+  },
+  {
+    "order": 1412,
+    "method": "explicit"
+  },
+  {
+    "order": 1416,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 708
+  },
+  {
+    "order": 1420,
+    "method": "Paley II",
+    "q": 709,
+    "p": 709,
+    "exponent": 1
+  },
+  {
+    "order": 1424,
+    "method": "Paley I",
+    "q": 1423,
+    "p": 1423,
+    "exponent": 1
+  },
+  {
+    "order": 1428,
+    "method": "Paley I",
+    "q": 1427,
+    "p": 1427,
+    "exponent": 1
+  },
+  {
+    "order": 1432,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 716
+  },
+  {
+    "order": 1436,
+    "method": "explicit"
+  },
+  {
+    "order": 1440,
+    "method": "Paley I",
+    "q": 1439,
+    "p": 1439,
+    "exponent": 1
+  },
+  {
+    "order": 1444,
+    "method": "explicit"
+  },
+  {
+    "order": 1448,
+    "method": "Paley I",
+    "q": 1447,
+    "p": 1447,
+    "exponent": 1
+  },
+  {
+    "order": 1452,
+    "method": "Paley I",
+    "q": 1451,
+    "p": 1451,
+    "exponent": 1
+  },
+  {
+    "order": 1456,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 728
+  },
+  {
+    "order": 1460,
+    "method": "Paley I",
+    "q": 1459,
+    "p": 1459,
+    "exponent": 1
+  },
+  {
+    "order": 1464,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 732
+  },
+  {
+    "order": 1468,
+    "method": "Paley II",
+    "q": 733,
+    "p": 733,
+    "exponent": 1
+  },
+  {
+    "order": 1472,
+    "method": "Paley I",
+    "q": 1471,
+    "p": 1471,
+    "exponent": 1
+  },
+  {
+    "order": 1476,
+    "method": "explicit"
+  },
+  {
+    "order": 1480,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 740
+  },
+  {
+    "order": 1484,
+    "method": "Paley I",
+    "q": 1483,
+    "p": 1483,
+    "exponent": 1
+  },
+  {
+    "order": 1488,
+    "method": "Paley I",
+    "q": 1487,
+    "p": 1487,
+    "exponent": 1
+  },
+  {
+    "order": 1492,
+    "method": "explicit"
+  },
+  {
+    "order": 1496,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 748
+  },
+  {
+    "order": 1500,
+    "method": "Paley I",
+    "q": 1499,
+    "p": 1499,
+    "exponent": 1
+  },
+  {
+    "order": 1504,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 752
+  },
+  {
+    "order": 1508,
+    "method": "explicit"
+  },
+  {
+    "order": 1512,
+    "method": "Paley I",
+    "q": 1511,
+    "p": 1511,
+    "exponent": 1
+  },
+  {
+    "order": 1516,
+    "method": "Paley II",
+    "q": 757,
+    "p": 757,
+    "exponent": 1
+  },
+  {
+    "order": 1520,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 760
+  },
+  {
+    "order": 1524,
+    "method": "Paley I",
+    "q": 1523,
+    "p": 1523,
+    "exponent": 1
+  },
+  {
+    "order": 1528,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 764
+  },
+  {
+    "order": 1532,
+    "method": "Paley I",
+    "q": 1531,
+    "p": 1531,
+    "exponent": 1
+  },
+  {
+    "order": 1536,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 768
+  },
+  {
+    "order": 1540,
+    "method": "Paley II",
+    "q": 769,
+    "p": 769,
+    "exponent": 1
+  },
+  {
+    "order": 1544,
+    "method": "Paley I",
+    "q": 1543,
+    "p": 1543,
+    "exponent": 1
+  },
+  {
+    "order": 1548,
+    "method": "Paley II",
+    "q": 773,
+    "p": 773,
+    "exponent": 1
+  },
+  {
+    "order": 1552,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 776
+  },
+  {
+    "order": 1556,
+    "method": "explicit"
+  },
+  {
+    "order": 1560,
+    "method": "Paley I",
+    "q": 1559,
+    "p": 1559,
+    "exponent": 1
+  },
+  {
+    "order": 1564,
+    "method": "explicit"
+  },
+  {
+    "order": 1568,
+    "method": "Paley I",
+    "q": 1567,
+    "p": 1567,
+    "exponent": 1
+  },
+  {
+    "order": 1572,
+    "method": "Paley I",
+    "q": 1571,
+    "p": 1571,
+    "exponent": 1
+  },
+  {
+    "order": 1576,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 788
+  },
+  {
+    "order": 1580,
+    "method": "Paley I",
+    "q": 1579,
+    "p": 1579,
+    "exponent": 1
+  },
+  {
+    "order": 1584,
+    "method": "Paley I",
+    "q": 1583,
+    "p": 1583,
+    "exponent": 1
+  },
+  {
+    "order": 1588,
+    "method": "explicit"
+  },
+  {
+    "order": 1592,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 796
+  },
+  {
+    "order": 1596,
+    "method": "Paley II",
+    "q": 797,
+    "p": 797,
+    "exponent": 1
+  },
+  {
+    "order": 1600,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 800
+  },
+  {
+    "order": 1604,
+    "method": "explicit"
+  },
+  {
+    "order": 1608,
+    "method": "Paley I",
+    "q": 1607,
+    "p": 1607,
+    "exponent": 1
+  },
+  {
+    "order": 1612,
+    "method": "explicit"
+  },
+  {
+    "order": 1616,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 808
+  },
+  {
+    "order": 1620,
+    "method": "Paley I",
+    "q": 1619,
+    "p": 1619,
+    "exponent": 1
+  },
+  {
+    "order": 1624,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 812
+  },
+  {
+    "order": 1628,
+    "method": "Paley I",
+    "q": 1627,
+    "p": 1627,
+    "exponent": 1
+  },
+  {
+    "order": 1632,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 816
+  },
+  {
+    "order": 1636,
+    "method": "explicit"
+  },
+  {
+    "order": 1640,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 820
+  },
+  {
+    "order": 1644,
+    "method": "Paley II",
+    "q": 821,
+    "p": 821,
+    "exponent": 1
+  },
+  {
+    "order": 1648,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 824
+  },
+  {
+    "order": 1652,
+    "method": "explicit"
+  },
+  {
+    "order": 1656,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 828
+  },
+  {
+    "order": 1660,
+    "method": "Paley II",
+    "q": 829,
+    "p": 829,
+    "exponent": 1
+  },
+  {
+    "order": 1664,
+    "method": "Paley I",
+    "q": 1663,
+    "p": 1663,
+    "exponent": 1
+  },
+  {
+    "order": 1668,
+    "method": "Paley I",
+    "q": 1667,
+    "p": 1667,
+    "exponent": 1
+  },
+  {
+    "order": 1672,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 836
+  },
+  {
+    "order": 1676,
+    "method": "explicit"
+  },
+  {
+    "order": 1680,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 840
+  },
+  {
+    "order": 1684,
+    "method": "Paley II",
+    "q": 841,
+    "p": 29,
+    "exponent": 2
+  },
+  {
+    "order": 1688,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 844
+  },
+  {
+    "order": 1692,
+    "method": "explicit"
+  },
+  {
+    "order": 1696,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 848
+  },
+  {
+    "order": 1700,
+    "method": "Paley I",
+    "q": 1699,
+    "p": 1699,
+    "exponent": 1
+  },
+  {
+    "order": 1704,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 852
+  },
+  {
+    "order": 1708,
+    "method": "Paley II",
+    "q": 853,
+    "p": 853,
+    "exponent": 1
+  },
+  {
+    "order": 1712,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 856
+  },
+  {
+    "order": 1716,
+    "method": "Paley II",
+    "q": 857,
+    "p": 857,
+    "exponent": 1
+  },
+  {
+    "order": 1720,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 860
+  },
+  {
+    "order": 1724,
+    "method": "Paley I",
+    "q": 1723,
+    "p": 1723,
+    "exponent": 1
+  },
+  {
+    "order": 1728,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 864
+  },
+  {
+    "order": 1732,
+    "method": "explicit"
+  },
+  {
+    "order": 1736,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 868
+  },
+  {
+    "order": 1740,
+    "method": "explicit"
+  },
+  {
+    "order": 1744,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 872
+  },
+  {
+    "order": 1748,
+    "method": "Paley I",
+    "q": 1747,
+    "p": 1747,
+    "exponent": 1
+  },
+  {
+    "order": 1752,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 876
+  },
+  {
+    "order": 1756,
+    "method": "Paley II",
+    "q": 877,
+    "p": 877,
+    "exponent": 1
+  },
+  {
+    "order": 1760,
+    "method": "Paley I",
+    "q": 1759,
+    "p": 1759,
+    "exponent": 1
+  },
+  {
+    "order": 1764,
+    "method": "Paley II",
+    "q": 881,
+    "p": 881,
+    "exponent": 1
+  },
+  {
+    "order": 1768,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 884
+  },
+  {
+    "order": 1772,
+    "method": "explicit"
+  },
+  {
+    "order": 1776,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 888
+  },
+  {
+    "order": 1780,
+    "method": "explicit"
+  },
+  {
+    "order": 1784,
+    "method": "Paley I",
+    "q": 1783,
+    "p": 1783,
+    "exponent": 1
+  },
+  {
+    "order": 1788,
+    "method": "Paley I",
+    "q": 1787,
+    "p": 1787,
+    "exponent": 1
+  },
+  {
+    "order": 1792,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 896
+  },
+  {
+    "order": 1796,
+    "method": "explicit"
+  },
+  {
+    "order": 1800,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 900
+  },
+  {
+    "order": 1804,
+    "method": "explicit"
+  },
+  {
+    "order": 1808,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 904
+  },
+  {
+    "order": 1812,
+    "method": "Paley I",
+    "q": 1811,
+    "p": 1811,
+    "exponent": 1
+  },
+  {
+    "order": 1816,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 908
+  },
+  {
+    "order": 1820,
+    "method": "explicit"
+  },
+  {
+    "order": 1824,
+    "method": "Paley I",
+    "q": 1823,
+    "p": 1823,
+    "exponent": 1
+  },
+  {
+    "order": 1828,
+    "method": "explicit"
+  },
+  {
+    "order": 1832,
+    "method": "Paley I",
+    "q": 1831,
+    "p": 1831,
+    "exponent": 1
+  },
+  {
+    "order": 1836,
+    "method": "explicit"
+  },
+  {
+    "order": 1840,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 920
+  },
+  {
+    "order": 1844,
+    "method": "explicit"
+  },
+  {
+    "order": 1848,
+    "method": "Paley I",
+    "q": 1847,
+    "p": 1847,
+    "exponent": 1
+  },
+  {
+    "order": 1852,
+    "method": "explicit"
+  },
+  {
+    "order": 1856,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 928
+  },
+  {
+    "order": 1860,
+    "method": "Paley II",
+    "q": 929,
+    "p": 929,
+    "exponent": 1
+  },
+  {
+    "order": 1864,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 932
+  },
+  {
+    "order": 1868,
+    "method": "Paley I",
+    "q": 1867,
+    "p": 1867,
+    "exponent": 1
+  },
+  {
+    "order": 1872,
+    "method": "Paley I",
+    "q": 1871,
+    "p": 1871,
+    "exponent": 1
+  },
+  {
+    "order": 1876,
+    "method": "Paley II",
+    "q": 937,
+    "p": 937,
+    "exponent": 1
+  },
+  {
+    "order": 1880,
+    "method": "Paley I",
+    "q": 1879,
+    "p": 1879,
+    "exponent": 1
+  },
+  {
+    "order": 1884,
+    "method": "Paley II",
+    "q": 941,
+    "p": 941,
+    "exponent": 1
+  },
+  {
+    "order": 1888,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 944
+  },
+  {
+    "order": 1892,
+    "method": "explicit"
+  },
+  {
+    "order": 1896,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 948
+  },
+  {
+    "order": 1900,
+    "method": "explicit"
+  },
+  {
+    "order": 1904,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 952
+  },
+  {
+    "order": 1908,
+    "method": "Paley I",
+    "q": 1907,
+    "p": 1907,
+    "exponent": 1
+  },
+  {
+    "order": 1912,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 956
+  },
+  {
+    "order": 1916,
+    "method": "explicit"
+  },
+  {
+    "order": 1920,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 960
+  },
+  {
+    "order": 1924,
+    "method": "Paley II",
+    "q": 961,
+    "p": 31,
+    "exponent": 2
+  },
+  {
+    "order": 1928,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 964
+  },
+  {
+    "order": 1932,
+    "method": "Paley I",
+    "q": 1931,
+    "p": 1931,
+    "exponent": 1
+  },
+  {
+    "order": 1936,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 968
+  },
+  {
+    "order": 1940,
+    "method": "explicit"
+  },
+  {
+    "order": 1944,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 972
+  },
+  {
+    "order": 1948,
+    "method": "explicit"
+  },
+  {
+    "order": 1952,
+    "method": "Paley I",
+    "q": 1951,
+    "p": 1951,
+    "exponent": 1
+  },
+  {
+    "order": 1956,
+    "method": "Paley II",
+    "q": 977,
+    "p": 977,
+    "exponent": 1
+  },
+  {
+    "order": 1960,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 980
+  },
+  {
+    "order": 1964,
+    "method": "explicit"
+  },
+  {
+    "order": 1968,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 984
+  },
+  {
+    "order": 1972,
+    "method": "explicit"
+  },
+  {
+    "order": 1976,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 988
+  },
+  {
+    "order": 1980,
+    "method": "Paley I",
+    "q": 1979,
+    "p": 1979,
+    "exponent": 1
+  },
+  {
+    "order": 1984,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 992
+  },
+  {
+    "order": 1988,
+    "method": "Paley I",
+    "q": 1987,
+    "p": 1987,
+    "exponent": 1
+  },
+  {
+    "order": 1992,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 996
+  },
+  {
+    "order": 1996,
+    "method": "Paley II",
+    "q": 997,
+    "p": 997,
+    "exponent": 1
+  },
+  {
+    "order": 2000,
+    "method": "Paley I",
+    "q": 1999,
+    "p": 1999,
+    "exponent": 1
+  },
+  {
+    "order": 2004,
+    "method": "Paley I",
+    "q": 2003,
+    "p": 2003,
+    "exponent": 1
+  },
+  {
+    "order": 2008,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1004
+  },
+  {
+    "order": 2012,
+    "method": "Paley I",
+    "q": 2011,
+    "p": 2011,
+    "exponent": 1
+  },
+  {
+    "order": 2016,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1008
+  },
+  {
+    "order": 2020,
+    "method": "Paley II",
+    "q": 1009,
+    "p": 1009,
+    "exponent": 1
+  },
+  {
+    "order": 2024,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1012
+  },
+  {
+    "order": 2028,
+    "method": "Paley I",
+    "q": 2027,
+    "p": 2027,
+    "exponent": 1
+  },
+  {
+    "order": 2032,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1016
+  },
+  {
+    "order": 2036,
+    "method": "explicit"
+  },
+  {
+    "order": 2040,
+    "method": "Paley I",
+    "q": 2039,
+    "p": 2039,
+    "exponent": 1
+  },
+  {
+    "order": 2044,
+    "method": "Paley II",
+    "q": 1021,
+    "p": 1021,
+    "exponent": 1
+  },
+  {
+    "order": 2048,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1024
+  },
+  {
+    "order": 2052,
+    "method": "explicit"
+  },
+  {
+    "order": 2056,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1028
+  },
+  {
+    "order": 2060,
+    "method": "explicit"
+  },
+  {
+    "order": 2064,
+    "method": "Paley I",
+    "q": 2063,
+    "p": 2063,
+    "exponent": 1
+  },
+  {
+    "order": 2068,
+    "method": "Paley II",
+    "q": 1033,
+    "p": 1033,
+    "exponent": 1
+  },
+  {
+    "order": 2072,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1036
+  },
+  {
+    "order": 2076,
+    "method": "explicit"
+  },
+  {
+    "order": 2080,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1040
+  },
+  {
+    "order": 2084,
+    "method": "Paley I",
+    "q": 2083,
+    "p": 2083,
+    "exponent": 1
+  },
+  {
+    "order": 2088,
+    "method": "Paley I",
+    "q": 2087,
+    "p": 2087,
+    "exponent": 1
+  },
+  {
+    "order": 2092,
+    "method": "explicit"
+  },
+  {
+    "order": 2096,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1048
+  },
+  {
+    "order": 2100,
+    "method": "Paley I",
+    "q": 2099,
+    "p": 2099,
+    "exponent": 1
+  },
+  {
+    "order": 2104,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1052
+  },
+  {
+    "order": 2108,
+    "method": "explicit"
+  },
+  {
+    "order": 2112,
+    "method": "Paley I",
+    "q": 2111,
+    "p": 2111,
+    "exponent": 1
+  },
+  {
+    "order": 2116,
+    "method": "explicit"
+  },
+  {
+    "order": 2120,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1060
+  },
+  {
+    "order": 2124,
+    "method": "Paley II",
+    "q": 1061,
+    "p": 1061,
+    "exponent": 1
+  },
+  {
+    "order": 2128,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1064
+  },
+  {
+    "order": 2132,
+    "method": "Paley I",
+    "q": 2131,
+    "p": 2131,
+    "exponent": 1
+  },
+  {
+    "order": 2136,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1068
+  },
+  {
+    "order": 2140,
+    "method": "Paley II",
+    "q": 1069,
+    "p": 1069,
+    "exponent": 1
+  },
+  {
+    "order": 2144,
+    "method": "Paley I",
+    "q": 2143,
+    "p": 2143,
+    "exponent": 1
+  },
+  {
+    "order": 2148,
+    "method": "explicit"
+  },
+  {
+    "order": 2152,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1076
+  },
+  {
+    "order": 2156,
+    "method": "explicit"
+  },
+  {
+    "order": 2160,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1080
+  },
+  {
+    "order": 2164,
+    "method": "explicit"
+  },
+  {
+    "order": 2168,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1084
+  },
+  {
+    "order": 2172,
+    "method": "explicit"
+  },
+  {
+    "order": 2176,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1088
+  },
+  {
+    "order": 2180,
+    "method": "Paley I",
+    "q": 2179,
+    "p": 2179,
+    "exponent": 1
+  },
+  {
+    "order": 2184,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1092
+  },
+  {
+    "order": 2188,
+    "method": "Paley I",
+    "q": 2187,
+    "p": 3,
+    "exponent": 7
+  },
+  {
+    "order": 2192,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1096
+  },
+  {
+    "order": 2196,
+    "method": "Paley II",
+    "q": 1097,
+    "p": 1097,
+    "exponent": 1
+  },
+  {
+    "order": 2200,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1100
+  },
+  {
+    "order": 2204,
+    "method": "Paley I",
+    "q": 2203,
+    "p": 2203,
+    "exponent": 1
+  },
+  {
+    "order": 2208,
+    "method": "Paley I",
+    "q": 2207,
+    "p": 2207,
+    "exponent": 1
+  },
+  {
+    "order": 2212,
+    "method": "explicit"
+  },
+  {
+    "order": 2216,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1108
+  },
+  {
+    "order": 2220,
+    "method": "Paley II",
+    "q": 1109,
+    "p": 1109,
+    "exponent": 1
+  },
+  {
+    "order": 2224,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1112
+  },
+  {
+    "order": 2228,
+    "method": "explicit"
+  },
+  {
+    "order": 2232,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1116
+  },
+  {
+    "order": 2236,
+    "method": "Paley II",
+    "q": 1117,
+    "p": 1117,
+    "exponent": 1
+  },
+  {
+    "order": 2240,
+    "method": "Paley I",
+    "q": 2239,
+    "p": 2239,
+    "exponent": 1
+  },
+  {
+    "order": 2244,
+    "method": "Paley I",
+    "q": 2243,
+    "p": 2243,
+    "exponent": 1
+  },
+  {
+    "order": 2248,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1124
+  },
+  {
+    "order": 2252,
+    "method": "Paley I",
+    "q": 2251,
+    "p": 2251,
+    "exponent": 1
+  },
+  {
+    "order": 2256,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1128
+  },
+  {
+    "order": 2260,
+    "method": "Paley II",
+    "q": 1129,
+    "p": 1129,
+    "exponent": 1
+  },
+  {
+    "order": 2264,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1132
+  },
+  {
+    "order": 2268,
+    "method": "Paley I",
+    "q": 2267,
+    "p": 2267,
+    "exponent": 1
+  },
+  {
+    "order": 2272,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1136
+  },
+  {
+    "order": 2276,
+    "method": "explicit"
+  },
+  {
+    "order": 2280,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1140
+  },
+  {
+    "order": 2284,
+    "method": "explicit"
+  },
+  {
+    "order": 2288,
+    "method": "Paley I",
+    "q": 2287,
+    "p": 2287,
+    "exponent": 1
+  },
+  {
+    "order": 2292,
+    "method": "explicit"
+  },
+  {
+    "order": 2296,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1148
+  },
+  {
+    "order": 2300,
+    "method": "explicit"
+  },
+  {
+    "order": 2304,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1152
+  },
+  {
+    "order": 2308,
+    "method": "Paley II",
+    "q": 1153,
+    "p": 1153,
+    "exponent": 1
+  },
+  {
+    "order": 2312,
+    "method": "Paley I",
+    "q": 2311,
+    "p": 2311,
+    "exponent": 1
+  },
+  {
+    "order": 2316,
+    "method": "explicit"
+  },
+  {
+    "order": 2320,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1160
+  },
+  {
+    "order": 2324,
+    "method": "explicit"
+  },
+  {
+    "order": 2328,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1164
+  },
+  {
+    "order": 2332,
+    "method": "explicit"
+  },
+  {
+    "order": 2336,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1168
+  },
+  {
+    "order": 2340,
+    "method": "Paley I",
+    "q": 2339,
+    "p": 2339,
+    "exponent": 1
+  },
+  {
+    "order": 2344,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1172
+  },
+  {
+    "order": 2348,
+    "method": "Paley I",
+    "q": 2347,
+    "p": 2347,
+    "exponent": 1
+  },
+  {
+    "order": 2352,
+    "method": "Paley I",
+    "q": 2351,
+    "p": 2351,
+    "exponent": 1
+  },
+  {
+    "order": 2356,
+    "method": "explicit"
+  },
+  {
+    "order": 2360,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1180
+  },
+  {
+    "order": 2364,
+    "method": "Paley II",
+    "q": 1181,
+    "p": 1181,
+    "exponent": 1
+  },
+  {
+    "order": 2368,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1184
+  },
+  {
+    "order": 2372,
+    "method": "Paley I",
+    "q": 2371,
+    "p": 2371,
+    "exponent": 1
+  },
+  {
+    "order": 2376,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1188
+  },
+  {
+    "order": 2380,
+    "method": "explicit"
+  },
+  {
+    "order": 2384,
+    "method": "Paley I",
+    "q": 2383,
+    "p": 2383,
+    "exponent": 1
+  },
+  {
+    "order": 2388,
+    "method": "Paley II",
+    "q": 1193,
+    "p": 1193,
+    "exponent": 1
+  },
+  {
+    "order": 2392,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1196
+  },
+  {
+    "order": 2396,
+    "method": "explicit"
+  },
+  {
+    "order": 2400,
+    "method": "Paley I",
+    "q": 2399,
+    "p": 2399,
+    "exponent": 1
+  },
+  {
+    "order": 2404,
+    "method": "Paley II",
+    "q": 1201,
+    "p": 1201,
+    "exponent": 1
+  },
+  {
+    "order": 2408,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1204
+  },
+  {
+    "order": 2412,
+    "method": "Paley I",
+    "q": 2411,
+    "p": 2411,
+    "exponent": 1
+  },
+  {
+    "order": 2416,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1208
+  },
+  {
+    "order": 2420,
+    "method": "explicit"
+  },
+  {
+    "order": 2424,
+    "method": "Paley I",
+    "q": 2423,
+    "p": 2423,
+    "exponent": 1
+  },
+  {
+    "order": 2428,
+    "method": "Paley II",
+    "q": 1213,
+    "p": 1213,
+    "exponent": 1
+  },
+  {
+    "order": 2432,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1216
+  },
+  {
+    "order": 2436,
+    "method": "Paley II",
+    "q": 1217,
+    "p": 1217,
+    "exponent": 1
+  },
+  {
+    "order": 2440,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1220
+  },
+  {
+    "order": 2444,
+    "method": "explicit"
+  },
+  {
+    "order": 2448,
+    "method": "Paley I",
+    "q": 2447,
+    "p": 2447,
+    "exponent": 1
+  },
+  {
+    "order": 2452,
+    "method": "explicit"
+  },
+  {
+    "order": 2456,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1228
+  },
+  {
+    "order": 2460,
+    "method": "Paley I",
+    "q": 2459,
+    "p": 2459,
+    "exponent": 1
+  },
+  {
+    "order": 2464,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1232
+  },
+  {
+    "order": 2468,
+    "method": "Paley I",
+    "q": 2467,
+    "p": 2467,
+    "exponent": 1
+  },
+  {
+    "order": 2472,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1236
+  },
+  {
+    "order": 2476,
+    "method": "Paley II",
+    "q": 1237,
+    "p": 1237,
+    "exponent": 1
+  },
+  {
+    "order": 2480,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1240
+  },
+  {
+    "order": 2484,
+    "method": "explicit"
+  },
+  {
+    "order": 2488,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1244
+  },
+  {
+    "order": 2492,
+    "method": "explicit"
+  },
+  {
+    "order": 2496,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1248
+  },
+  {
+    "order": 2500,
+    "method": "Paley II",
+    "q": 1249,
+    "p": 1249,
+    "exponent": 1
+  },
+  {
+    "order": 2504,
+    "method": "Paley I",
+    "q": 2503,
+    "p": 2503,
+    "exponent": 1
+  },
+  {
+    "order": 2508,
+    "method": "explicit"
+  },
+  {
+    "order": 2512,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1256
+  },
+  {
+    "order": 2516,
+    "method": "explicit"
+  },
+  {
+    "order": 2520,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1260
+  },
+  {
+    "order": 2524,
+    "method": "explicit"
+  },
+  {
+    "order": 2528,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1264
+  },
+  {
+    "order": 2532,
+    "method": "Paley I",
+    "q": 2531,
+    "p": 2531,
+    "exponent": 1
+  },
+  {
+    "order": 2536,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1268
+  },
+  {
+    "order": 2540,
+    "method": "Paley I",
+    "q": 2539,
+    "p": 2539,
+    "exponent": 1
+  },
+  {
+    "order": 2544,
+    "method": "Paley I",
+    "q": 2543,
+    "p": 2543,
+    "exponent": 1
+  },
+  {
+    "order": 2548,
+    "method": "explicit"
+  },
+  {
+    "order": 2552,
+    "method": "Paley I",
+    "q": 2551,
+    "p": 2551,
+    "exponent": 1
+  },
+  {
+    "order": 2556,
+    "method": "Paley II",
+    "q": 1277,
+    "p": 1277,
+    "exponent": 1
+  },
+  {
+    "order": 2560,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1280
+  },
+  {
+    "order": 2564,
+    "method": "explicit"
+  },
+  {
+    "order": 2568,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1284
+  },
+  {
+    "order": 2572,
+    "method": "explicit"
+  },
+  {
+    "order": 2576,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1288
+  },
+  {
+    "order": 2580,
+    "method": "Paley I",
+    "q": 2579,
+    "p": 2579,
+    "exponent": 1
+  },
+  {
+    "order": 2584,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1292
+  },
+  {
+    "order": 2588,
+    "method": "explicit"
+  },
+  {
+    "order": 2592,
+    "method": "Paley I",
+    "q": 2591,
+    "p": 2591,
+    "exponent": 1
+  },
+  {
+    "order": 2596,
+    "method": "Paley II",
+    "q": 1297,
+    "p": 1297,
+    "exponent": 1
+  },
+  {
+    "order": 2600,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1300
+  },
+  {
+    "order": 2604,
+    "method": "Paley II",
+    "q": 1301,
+    "p": 1301,
+    "exponent": 1
+  },
+  {
+    "order": 2608,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1304
+  },
+  {
+    "order": 2612,
+    "method": "explicit"
+  },
+  {
+    "order": 2616,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1308
+  },
+  {
+    "order": 2620,
+    "method": "explicit"
+  },
+  {
+    "order": 2624,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1312
+  },
+  {
+    "order": 2628,
+    "method": "explicit"
+  },
+  {
+    "order": 2632,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1316
+  },
+  {
+    "order": 2636,
+    "method": "explicit"
+  },
+  {
+    "order": 2640,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1320
+  },
+  {
+    "order": 2644,
+    "method": "Paley II",
+    "q": 1321,
+    "p": 1321,
+    "exponent": 1
+  },
+  {
+    "order": 2648,
+    "method": "Paley I",
+    "q": 2647,
+    "p": 2647,
+    "exponent": 1
+  },
+  {
+    "order": 2652,
+    "method": "explicit"
+  },
+  {
+    "order": 2656,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1328
+  },
+  {
+    "order": 2660,
+    "method": "Paley I",
+    "q": 2659,
+    "p": 2659,
+    "exponent": 1
+  },
+  {
+    "order": 2664,
+    "method": "Paley I",
+    "q": 2663,
+    "p": 2663,
+    "exponent": 1
+  },
+  {
+    "order": 2668,
+    "method": "explicit"
+  },
+  {
+    "order": 2672,
+    "method": "Paley I",
+    "q": 2671,
+    "p": 2671,
+    "exponent": 1
+  },
+  {
+    "order": 2676,
+    "method": "explicit"
+  },
+  {
+    "order": 2680,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1340
+  },
+  {
+    "order": 2684,
+    "method": "Paley I",
+    "q": 2683,
+    "p": 2683,
+    "exponent": 1
+  },
+  {
+    "order": 2688,
+    "method": "Paley I",
+    "q": 2687,
+    "p": 2687,
+    "exponent": 1
+  },
+  {
+    "order": 2692,
+    "method": "explicit"
+  },
+  {
+    "order": 2696,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1348
+  },
+  {
+    "order": 2700,
+    "method": "Paley I",
+    "q": 2699,
+    "p": 2699,
+    "exponent": 1
+  },
+  {
+    "order": 2704,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1352
+  },
+  {
+    "order": 2708,
+    "method": "Paley I",
+    "q": 2707,
+    "p": 2707,
+    "exponent": 1
+  },
+  {
+    "order": 2712,
+    "method": "Paley I",
+    "q": 2711,
+    "p": 2711,
+    "exponent": 1
+  },
+  {
+    "order": 2716,
+    "method": "explicit"
+  },
+  {
+    "order": 2720,
+    "method": "Paley I",
+    "q": 2719,
+    "p": 2719,
+    "exponent": 1
+  },
+  {
+    "order": 2724,
+    "method": "Paley II",
+    "q": 1361,
+    "p": 1361,
+    "exponent": 1
+  },
+  {
+    "order": 2728,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1364
+  },
+  {
+    "order": 2732,
+    "method": "Paley I",
+    "q": 2731,
+    "p": 2731,
+    "exponent": 1
+  },
+  {
+    "order": 2736,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1368
+  },
+  {
+    "order": 2740,
+    "method": "Paley II",
+    "q": 1369,
+    "p": 37,
+    "exponent": 2
+  },
+  {
+    "order": 2744,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1372
+  },
+  {
+    "order": 2748,
+    "method": "Paley II",
+    "q": 1373,
+    "p": 1373,
+    "exponent": 1
+  },
+  {
+    "order": 2752,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1376
+  },
+  {
+    "order": 2756,
+    "method": "explicit"
+  },
+  {
+    "order": 2760,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1380
+  },
+  {
+    "order": 2764,
+    "method": "Paley II",
+    "q": 1381,
+    "p": 1381,
+    "exponent": 1
+  },
+  {
+    "order": 2768,
+    "method": "Paley I",
+    "q": 2767,
+    "p": 2767,
+    "exponent": 1
+  },
+  {
+    "order": 2772,
+    "method": "explicit"
+  },
+  {
+    "order": 2776,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1388
+  },
+  {
+    "order": 2780,
+    "method": "explicit"
+  },
+  {
+    "order": 2784,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1392
+  },
+  {
+    "order": 2788,
+    "method": "explicit"
+  },
+  {
+    "order": 2792,
+    "method": "Paley I",
+    "q": 2791,
+    "p": 2791,
+    "exponent": 1
+  },
+  {
+    "order": 2796,
+    "method": "explicit"
+  },
+  {
+    "order": 2800,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1400
+  },
+  {
+    "order": 2804,
+    "method": "Paley I",
+    "q": 2803,
+    "p": 2803,
+    "exponent": 1
+  },
+  {
+    "order": 2808,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1404
+  },
+  {
+    "order": 2812,
+    "method": "explicit"
+  },
+  {
+    "order": 2816,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1408
+  },
+  {
+    "order": 2820,
+    "method": "Paley I",
+    "q": 2819,
+    "p": 2819,
+    "exponent": 1
+  },
+  {
+    "order": 2824,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1412
+  },
+  {
+    "order": 2828,
+    "method": "explicit"
+  },
+  {
+    "order": 2832,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1416
+  },
+  {
+    "order": 2836,
+    "method": "explicit"
+  },
+  {
+    "order": 2840,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1420
+  },
+  {
+    "order": 2844,
+    "method": "Paley I",
+    "q": 2843,
+    "p": 2843,
+    "exponent": 1
+  },
+  {
+    "order": 2848,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1424
+  },
+  {
+    "order": 2852,
+    "method": "Paley I",
+    "q": 2851,
+    "p": 2851,
+    "exponent": 1
+  },
+  {
+    "order": 2856,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1428
+  },
+  {
+    "order": 2860,
+    "method": "Paley II",
+    "q": 1429,
+    "p": 1429,
+    "exponent": 1
+  },
+  {
+    "order": 2864,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1432
+  },
+  {
+    "order": 2868,
+    "method": "Paley II",
+    "q": 1433,
+    "p": 1433,
+    "exponent": 1
+  },
+  {
+    "order": 2872,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1436
+  },
+  {
+    "order": 2876,
+    "method": "explicit"
+  },
+  {
+    "order": 2880,
+    "method": "Paley I",
+    "q": 2879,
+    "p": 2879,
+    "exponent": 1
+  },
+  {
+    "order": 2884,
+    "method": "explicit"
+  },
+  {
+    "order": 2888,
+    "method": "Paley I",
+    "q": 2887,
+    "p": 2887,
+    "exponent": 1
+  },
+  {
+    "order": 2892,
+    "method": "explicit"
+  },
+  {
+    "order": 2896,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1448
+  },
+  {
+    "order": 2900,
+    "method": "explicit"
+  },
+  {
+    "order": 2904,
+    "method": "Paley I",
+    "q": 2903,
+    "p": 2903,
+    "exponent": 1
+  },
+  {
+    "order": 2908,
+    "method": "Paley II",
+    "q": 1453,
+    "p": 1453,
+    "exponent": 1
+  },
+  {
+    "order": 2912,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1456
+  },
+  {
+    "order": 2916,
+    "method": "explicit"
+  },
+  {
+    "order": 2920,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1460
+  },
+  {
+    "order": 2924,
+    "method": "explicit"
+  },
+  {
+    "order": 2928,
+    "method": "Paley I",
+    "q": 2927,
+    "p": 2927,
+    "exponent": 1
+  },
+  {
+    "order": 2932,
+    "method": "explicit"
+  },
+  {
+    "order": 2936,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1468
+  },
+  {
+    "order": 2940,
+    "method": "Paley I",
+    "q": 2939,
+    "p": 2939,
+    "exponent": 1
+  },
+  {
+    "order": 2944,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1472
+  },
+  {
+    "order": 2948,
+    "method": "explicit"
+  },
+  {
+    "order": 2952,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1476
+  },
+  {
+    "order": 2956,
+    "method": "explicit"
+  },
+  {
+    "order": 2960,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1480
+  },
+  {
+    "order": 2964,
+    "method": "Paley I",
+    "q": 2963,
+    "p": 2963,
+    "exponent": 1
+  },
+  {
+    "order": 2968,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1484
+  },
+  {
+    "order": 2972,
+    "method": "Paley I",
+    "q": 2971,
+    "p": 2971,
+    "exponent": 1
+  },
+  {
+    "order": 2976,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1488
+  },
+  {
+    "order": 2980,
+    "method": "Paley II",
+    "q": 1489,
+    "p": 1489,
+    "exponent": 1
+  },
+  {
+    "order": 2984,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1492
+  },
+  {
+    "order": 2988,
+    "method": "Paley II",
+    "q": 1493,
+    "p": 1493,
+    "exponent": 1
+  },
+  {
+    "order": 2992,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1496
+  },
+  {
+    "order": 2996,
+    "method": "explicit"
+  },
+  {
+    "order": 3000,
+    "method": "Paley I",
+    "q": 2999,
+    "p": 2999,
+    "exponent": 1
+  },
+  {
+    "order": 3004,
+    "method": "explicit"
+  },
+  {
+    "order": 3008,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1504
+  },
+  {
+    "order": 3012,
+    "method": "Paley I",
+    "q": 3011,
+    "p": 3011,
+    "exponent": 1
+  },
+  {
+    "order": 3016,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1508
+  },
+  {
+    "order": 3020,
+    "method": "Paley I",
+    "q": 3019,
+    "p": 3019,
+    "exponent": 1
+  },
+  {
+    "order": 3024,
+    "method": "Paley I",
+    "q": 3023,
+    "p": 3023,
+    "exponent": 1
+  },
+  {
+    "order": 3028,
+    "method": "explicit"
+  },
+  {
+    "order": 3032,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1516
+  },
+  {
+    "order": 3036,
+    "method": "explicit"
+  },
+  {
+    "order": 3040,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1520
+  },
+  {
+    "order": 3044,
+    "method": "explicit"
+  },
+  {
+    "order": 3048,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1524
+  },
+  {
+    "order": 3052,
+    "method": "explicit"
+  },
+  {
+    "order": 3056,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1528
+  },
+  {
+    "order": 3060,
+    "method": "explicit"
+  },
+  {
+    "order": 3064,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1532
+  },
+  {
+    "order": 3068,
+    "method": "Paley I",
+    "q": 3067,
+    "p": 3067,
+    "exponent": 1
+  },
+  {
+    "order": 3072,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1536
+  },
+  {
+    "order": 3076,
+    "method": "explicit"
+  },
+  {
+    "order": 3080,
+    "method": "Paley I",
+    "q": 3079,
+    "p": 3079,
+    "exponent": 1
+  },
+  {
+    "order": 3084,
+    "method": "Paley I",
+    "q": 3083,
+    "p": 3083,
+    "exponent": 1
+  },
+  {
+    "order": 3088,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1544
+  },
+  {
+    "order": 3092,
+    "method": "explicit"
+  },
+  {
+    "order": 3096,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1548
+  },
+  {
+    "order": 3100,
+    "method": "Paley II",
+    "q": 1549,
+    "p": 1549,
+    "exponent": 1
+  },
+  {
+    "order": 3104,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1552
+  },
+  {
+    "order": 3108,
+    "method": "Paley II",
+    "q": 1553,
+    "p": 1553,
+    "exponent": 1
+  },
+  {
+    "order": 3112,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1556
+  },
+  {
+    "order": 3116,
+    "method": "explicit"
+  },
+  {
+    "order": 3120,
+    "method": "Paley I",
+    "q": 3119,
+    "p": 3119,
+    "exponent": 1
+  },
+  {
+    "order": 3124,
+    "method": "explicit"
+  },
+  {
+    "order": 3128,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1564
+  },
+  {
+    "order": 3132,
+    "method": "explicit"
+  },
+  {
+    "order": 3136,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1568
+  },
+  {
+    "order": 3140,
+    "method": "explicit"
+  },
+  {
+    "order": 3144,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1572
+  },
+  {
+    "order": 3148,
+    "method": "explicit"
+  },
+  {
+    "order": 3152,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1576
+  },
+  {
+    "order": 3156,
+    "method": "explicit"
+  },
+  {
+    "order": 3160,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1580
+  },
+  {
+    "order": 3164,
+    "method": "Paley I",
+    "q": 3163,
+    "p": 3163,
+    "exponent": 1
+  },
+  {
+    "order": 3168,
+    "method": "Paley I",
+    "q": 3167,
+    "p": 3167,
+    "exponent": 1
+  },
+  {
+    "order": 3172,
+    "method": "explicit"
+  },
+  {
+    "order": 3176,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1588
+  },
+  {
+    "order": 3180,
+    "method": "explicit"
+  },
+  {
+    "order": 3184,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1592
+  },
+  {
+    "order": 3188,
+    "method": "Paley I",
+    "q": 3187,
+    "p": 3187,
+    "exponent": 1
+  },
+  {
+    "order": 3192,
+    "method": "Paley I",
+    "q": 3191,
+    "p": 3191,
+    "exponent": 1
+  },
+  {
+    "order": 3196,
+    "method": "Paley II",
+    "q": 1597,
+    "p": 1597,
+    "exponent": 1
+  },
+  {
+    "order": 3200,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1600
+  },
+  {
+    "order": 3204,
+    "method": "Paley I",
+    "q": 3203,
+    "p": 3203,
+    "exponent": 1
+  },
+  {
+    "order": 3208,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1604
+  },
+  {
+    "order": 3212,
+    "method": "explicit"
+  },
+  {
+    "order": 3216,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1608
+  },
+  {
+    "order": 3220,
+    "method": "Paley II",
+    "q": 1609,
+    "p": 1609,
+    "exponent": 1
+  },
+  {
+    "order": 3224,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1612
+  },
+  {
+    "order": 3228,
+    "method": "Paley II",
+    "q": 1613,
+    "p": 1613,
+    "exponent": 1
+  },
+  {
+    "order": 3232,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1616
+  },
+  {
+    "order": 3236,
+    "method": "explicit"
+  },
+  {
+    "order": 3240,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1620
+  },
+  {
+    "order": 3244,
+    "method": "Paley II",
+    "q": 1621,
+    "p": 1621,
+    "exponent": 1
+  },
+  {
+    "order": 3248,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1624
+  },
+  {
+    "order": 3252,
+    "method": "Paley I",
+    "q": 3251,
+    "p": 3251,
+    "exponent": 1
+  },
+  {
+    "order": 3256,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1628
+  },
+  {
+    "order": 3260,
+    "method": "Paley I",
+    "q": 3259,
+    "p": 3259,
+    "exponent": 1
+  },
+  {
+    "order": 3264,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1632
+  },
+  {
+    "order": 3268,
+    "method": "explicit"
+  },
+  {
+    "order": 3272,
+    "method": "Paley I",
+    "q": 3271,
+    "p": 3271,
+    "exponent": 1
+  },
+  {
+    "order": 3276,
+    "method": "Paley II",
+    "q": 1637,
+    "p": 1637,
+    "exponent": 1
+  },
+  {
+    "order": 3280,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1640
+  },
+  {
+    "order": 3284,
+    "method": "explicit"
+  },
+  {
+    "order": 3288,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1644
+  },
+  {
+    "order": 3292,
+    "method": "explicit"
+  },
+  {
+    "order": 3296,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1648
+  },
+  {
+    "order": 3300,
+    "method": "Paley I",
+    "q": 3299,
+    "p": 3299,
+    "exponent": 1
+  },
+  {
+    "order": 3304,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1652
+  },
+  {
+    "order": 3308,
+    "method": "Paley I",
+    "q": 3307,
+    "p": 3307,
+    "exponent": 1
+  },
+  {
+    "order": 3312,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1656
+  },
+  {
+    "order": 3316,
+    "method": "Paley II",
+    "q": 1657,
+    "p": 1657,
+    "exponent": 1
+  },
+  {
+    "order": 3320,
+    "method": "Paley I",
+    "q": 3319,
+    "p": 3319,
+    "exponent": 1
+  },
+  {
+    "order": 3324,
+    "method": "Paley I",
+    "q": 3323,
+    "p": 3323,
+    "exponent": 1
+  },
+  {
+    "order": 3328,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1664
+  },
+  {
+    "order": 3332,
+    "method": "Paley I",
+    "q": 3331,
+    "p": 3331,
+    "exponent": 1
+  },
+  {
+    "order": 3336,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1668
+  },
+  {
+    "order": 3340,
+    "method": "Paley II",
+    "q": 1669,
+    "p": 1669,
+    "exponent": 1
+  },
+  {
+    "order": 3344,
+    "method": "Paley I",
+    "q": 3343,
+    "p": 3343,
+    "exponent": 1
+  },
+  {
+    "order": 3348,
+    "method": "Paley I",
+    "q": 3347,
+    "p": 3347,
+    "exponent": 1
+  },
+  {
+    "order": 3352,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1676
+  },
+  {
+    "order": 3356,
+    "method": "explicit"
+  },
+  {
+    "order": 3360,
+    "method": "Paley I",
+    "q": 3359,
+    "p": 3359,
+    "exponent": 1
+  },
+  {
+    "order": 3364,
+    "method": "Paley II",
+    "q": 1681,
+    "p": 41,
+    "exponent": 2
+  },
+  {
+    "order": 3368,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1684
+  },
+  {
+    "order": 3372,
+    "method": "Paley I",
+    "q": 3371,
+    "p": 3371,
+    "exponent": 1
+  },
+  {
+    "order": 3376,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1688
+  },
+  {
+    "order": 3380,
+    "method": "explicit"
+  },
+  {
+    "order": 3384,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1692
+  },
+  {
+    "order": 3388,
+    "method": "Paley II",
+    "q": 1693,
+    "p": 1693,
+    "exponent": 1
+  },
+  {
+    "order": 3392,
+    "method": "Paley I",
+    "q": 3391,
+    "p": 3391,
+    "exponent": 1
+  },
+  {
+    "order": 3396,
+    "method": "Paley II",
+    "q": 1697,
+    "p": 1697,
+    "exponent": 1
+  },
+  {
+    "order": 3400,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1700
+  },
+  {
+    "order": 3404,
+    "method": "explicit"
+  },
+  {
+    "order": 3408,
+    "method": "Paley I",
+    "q": 3407,
+    "p": 3407,
+    "exponent": 1
+  },
+  {
+    "order": 3412,
+    "method": "explicit"
+  },
+  {
+    "order": 3416,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1708
+  },
+  {
+    "order": 3420,
+    "method": "Paley II",
+    "q": 1709,
+    "p": 1709,
+    "exponent": 1
+  },
+  {
+    "order": 3424,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1712
+  },
+  {
+    "order": 3428,
+    "method": "explicit"
+  },
+  {
+    "order": 3432,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1716
+  },
+  {
+    "order": 3436,
+    "method": "explicit"
+  },
+  {
+    "order": 3440,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1720
+  },
+  {
+    "order": 3444,
+    "method": "Paley II",
+    "q": 1721,
+    "p": 1721,
+    "exponent": 1
+  },
+  {
+    "order": 3448,
+    "method": "Kronecker",
+    "a": 2,
+    "b": 1724
+  }
+]

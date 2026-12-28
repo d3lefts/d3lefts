@@ -1,0 +1,2 @@
+PASS 864 orders; {'trivial': 1, 'Sylvester': 1, 'Paley I': 249, 'Kronecker': 310, 'Paley II': 115, 'explicit': 188}
+PASS 413720092 explicit row pairs; two mutated matrices rejected
