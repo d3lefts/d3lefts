@@ -37,7 +37,9 @@ Retained source manifests verify only exact selected archive members, not absent
 
 - [2026 annual priority audit and independent reconciliation](2026-annual-priority-audit-20261227/README.md): 19 original evidence members and 17 manifest checks, 115 source queries, independent default plus UBSan replay passed; adds checksum-pinned phase retrieval comparator, multi-erasure theorem link and exact projection-chronology scope. No exhaustive annual or worldwide priority claim.
 
-## December external intake index — 39 dated source notes
+## December external intake index — 40 dated source notes
+
+- [2026-12-28 Alpöge — fixed vs adaptive global recovery](external-ingestions/2026-12-28_ALPOGE_JACOBIAN_SEPARATION.md): constant Jacobian −2 and triple rational collision; exact fixed scalar separation cost two, adaptive linear cost one, polynomial two-coordinate decoder, and 1,119,969 exhaustive finite-field points in 21 fields. [Exact replay](external-methods/alpoge-observation-20261228/independent_checks.py). Prior collision-unit structure credited; the downstream separation proof awaits specialist review.
 
 - [2026-12-28 Liu — global Langlands functoriality over function fields](external-ingestions/2026-12-28_LIU_GLOBAL_LANGLANDS.md): source-pinned targeted review of the claimed realization theorem, finite test module and singular specialization, E8/3 trace obstruction; [independent elementary controls](external-methods/liu-global-langlands-20261228/finite_test_controls.py). Not a formal proof replay.
 
