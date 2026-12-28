@@ -1,0 +1,14 @@
+30 integers, 435 distinct strict sums, 27405 quadruples, 28 progressions
+demand 1 blocks 1 price, length, count 5 10 1
+demand 1 blocks 2 price, length, count 9 19 1
+demand 1 blocks 3 price, length, count 13 28 1
+states 10 profile repeats at 2 3
+demand 2 blocks 1 price, length, count 8 6 1
+demand 2 blocks 2 price, length, count 14 11 1
+demand 2 blocks 3 price, length, count 21 21 4
+states 13 profile repeats at 3 6
+Demand two: all 39 selector entries, including the 30 outside columns 7, 9, 10, verified
+demand 3 blocks 1 price, length, count 12 5 11
+demand 3 blocks 2 price, length, count 21 9 199
+demand 3 blocks 3 price, length, count 30 13 3507
+states 4 profile repeats at 1 2

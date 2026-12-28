@@ -1,0 +1,23 @@
+\begin{teach}
+\question{What is a report worth if it tells you which report to buy next?}
+
+Let $b,x,y$ be independent fair bits. The desired output is $x$ if $b=0$ and $y$ if $b=1$. Each report gives a single bit and costs one unit. Before looking at any data, the best constant prediction is $1/2$ and its mean squared error is $1/4$.
+
+\lesson{A useful reading with zero immediate gain}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+\node[draw=teal,rounded corners=4pt,fill=light,minimum width=27mm,minimum height=9mm] (t) at (0,0){Read $b$};
+\foreach \x/\bit/\letter in {-3/0/x,3/1/y}{
+\node[draw=teal,rounded corners=4pt,minimum width=27mm,minimum height=9mm](u\bit) at (\x,-1.6){Read $\letter$};
+\draw[->,teal,thick](t)--node[midway,fill=white,inner sep=2pt,text=copper]{$b=\bit$}(u\bit);
+\node[below=.2cm,text=slate] at (u\bit.south){Return $\letter$};}
+\end{tikzpicture}
+\end{center}
+The best prediction given $b$ alone is still $1/2$ in either branch. Yet after the second reading the error is zero. No fixed pair of bits always works. If you omit $x$ or $y$, choose the branch that needs it. If you omit $b$, take $x\ne y$. The adaptive price is exactly two and the fixed price is three.
+
+\lesson{Let the source move}
+Think of $(x,y)$ as the present record and $b$ as a later instruction. The same two recorded bits now suffice for either instruction. Move the choice of $b$ from the source to the laboratory and the information problem changes, even though the formula for the output has stayed the same.
+
+Sections~17--19 ask what must be kept when an entire sequence of operations can follow a measurement. Section~20 begins with a more unusual observation. We exchange the order of two advances, perform one more advance in common, and measure a length. The last step can expose a difference that was invisible immediately after the exchange.
+\end{teach}
+\route{Conditional expectation, linear operators and directional derivatives.}{A continuation is one more test of two histories that agree today.}

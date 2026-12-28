@@ -1,0 +1,3 @@
+src/New/Corollaries/PowerSum/LowerBound.lean 0140aa8724ca0b55715c64ee92081958674abfa7 dbc5f89bd68e83c2b6925d7d3dc06d9b6915fcbbb092a37a1dca0e5ad3924010 13 text fragments
+src/New/WittVanishing/Range.lean 266d2e21d9f6e869fae03554906e0093c29e5841 5c7af9762cc5ab3af930811249b9207e65ebde45ee622ceb641095e96455ac44 2 text fragments
+PASS two pinned source files. Static checks only.

@@ -1,0 +1,8 @@
+labels, nonempty upsets, nested pairs 1 2 3
+labels, nonempty upsets, nested pairs 2 5 14
+labels, nonempty upsets, nested pairs 3 19 148
+labels, nonempty upsets, nested pairs 4 167 7413
+nine-label menu 1 4 1 109
+nine-label menu 5 8 8 3
+Exact primal and dual witnesses on every three-label nested pair and on the path
+Negative control: adding the union to a nonmonotone family can be price-invisible

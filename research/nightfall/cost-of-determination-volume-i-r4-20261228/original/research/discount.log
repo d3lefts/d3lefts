@@ -1,0 +1,13 @@
+Purchases, rows, pairs: 512 78 3003
+19 unit-optimal pairs. False acceptances for each mixed pair exactly the three private omissions.
+price 9 in cents 100 true 800 number of exact pairs 19 all pair costs [(500, 624), (600, 1599), (700, 761), (800, 19)]
+price 9 in cents 99 true 800 number of exact pairs 1 all pair costs [(499, 390), (500, 234), (599, 1440), (600, 159), (699, 747), (700, 14), (799, 18), (800, 1)]
+price 9 in cents 1 true 800 number of exact pairs 1 all pair costs [(401, 390), (500, 234), (501, 1440), (600, 159), (601, 747), (700, 14), (701, 18), (800, 1)]
+price 9 in cents 101 true 800 number of exact pairs 19 all pair costs [(500, 234), (501, 390), (600, 819), (601, 780), (700, 500), (701, 261), (800, 19)]
+All nine single-cent discounts checked. Only discounting 9 reduces the count.
+w [2, 1, 4, 1, 5, 8, 2, 3, 1] optimum 26 exact pairs 1
+w [2, 1, 4, 1, 5, 8, 2, 3, 4] optimum 26 exact pairs 1
+w [2, 1, 4, 1, 5, 8, 2, 3, 5] optimum 26 exact pairs 10
+w [2, 1, 4, 1, 5, 8, 2, 3, 6] optimum 26 exact pairs 10
+w [2, 1, 4, 1, 5, 8, 2, 3, 8] optimum 26 exact pairs 55
+w [2, 1, 4, 1, 5, 8, 2, 3, 18] optimum 26 exact pairs 280

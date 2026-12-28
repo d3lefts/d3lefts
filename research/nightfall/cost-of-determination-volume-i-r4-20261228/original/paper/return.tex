@@ -1,0 +1,32 @@
+\bookpage{CLOSING EXAMPLE}{The copper columns revisited}{bk:return}{CLOSING EXAMPLE}
+\begin{teach}
+Return to the buyer who is willing to pay the full price. In the experiment on the title page the price at demand five is eight. There are nineteen two-row proofs of that price. Hand the buyer the wrong proof and eight dollars may buy a failure. Unlike the nine clock probes of Section~\ref{clock:nine}, this catalogue has failures at the minimum price.
+
+\lesson{Two rows that get the price right}
+Take the first copper row $A$ and the complement $C$ of $\{1,3,4\}$. This triple meets both copper rows, so $C$ belongs to the catalogue. The intersection $A\cap C=\{2,5\}$ has size two. To take five labels in each of $A$ and $C$ therefore costs at least eight.
+
+\begin{center}
+\begin{tikzpicture}[x=.91cm,y=.63cm]
+\foreach \x in {1,...,9}{\node[slate,font=\small\sffamily]at(\x,1){\x};}
+\foreach \y/\l in {0/A,-1/C,-2/B,-3.5/S}{
+\node at(.1,\y){$\l$};
+\foreach \x in {1,...,9}{\fill[line](\x,\y)circle(1.5pt);}}
+\foreach \x in {1,2,3,4,5}\fill[copper](\x,0)circle(3pt);
+\foreach \x in {2,5,6,7,8,9}\fill[teal](\x,-1)circle(3pt);
+\foreach \x in {1,2,6,7,8}\fill[copper](\x,-2)circle(3pt);
+\foreach \x in {1,2,3,4,5,6,7,9}\fill[ink](\x,-3.5)circle(3pt);
+\draw[line](.55,-2.75)--(9.45,-2.75);
+\draw[copper,thick,rounded corners=3pt](7.68,-1.54) rectangle (8.32,-3.97);
+\foreach \y/\l in {0/{five hits},-1/{five hits},-2/{four hits},-3.5/{eight bought}}{\node[right,slate,font=\sffamily\small]at(9.64,\y){\l};}
+\end{tikzpicture}
+\end{center}
+The purchase $S=[9]\setminus\{8\}$ attains that bound. It passes $A$ and $C$ but fails $B$. Replacing $C$ by $B$ leaves the proved price unchanged and repairs the test. The two copper rows force every label from 1 through 8.
+
+\lesson{Make the failure physical}
+Erase labels $1,2,6,7$ from $S$. The surviving purchase $\{3,4,5,9\}$ misses $B$ completely. In the integer experiment all surviving multipliers are divisible by $\ell_B$. In the marginal experiment each surviving report traces out a site carrying the sign for $B$. In the field experiment the mode assigned to $B$ is absent. The same four erasures expose all three failures.
+
+There is a fourth way to see the same failure. Differentiate $\prod_{i\in S}x_i$ once in each of the four erased coordinates. The result $x_3x_4x_5x_9$ can be one with all coordinates of $B$ zero. This is precisely the derivative that prevents the lift in Proposition~\ref{thm:editbridge}.
+
+\colrule
+Put the whole unit price on label 8. The short test then admits a purchase of price zero while the true price is one. This is the largest possible gap in Proposition~\ref{m:repair}. How little would we have to change to expose the same failure?
+\end{teach}

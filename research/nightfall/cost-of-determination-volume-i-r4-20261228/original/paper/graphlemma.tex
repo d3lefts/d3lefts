@@ -1,0 +1,25 @@
+\pp{Lemma on relations between graph jets}
+In the notation of Theorem~\ref{thm:correct}, let $I$ be any finite list of invariant entries used in two local representatives. Include the connection entries needed for their profile derivatives. Suppose the representatives agree pointwise on all admissible records and on all test profiles. Then their pullbacks under
+\[
+        (I,z,c,\xi)\longmapsto (I,tz,c,t\xi), \qquad 0\le t\le1 ,
+\]
+agree. Their derivatives in the symmetric graph slots and the odd profile slots agree there as well. Consequently $h$ acts on the pointwise classes.
+
+\emph{Proof.}
+Take the larger of the two jet orders. At a realized point the fixed-event graphs of the proof give the entire segment $tz$ at fixed $I$. At any one of those graphs the induced metric is strictly positive. Perturb the slope slightly and prescribe the higher derivatives in increasing order. The diagonal of the map from symmetric derivatives of the graph to its increments in $z$ is the identity. The cutoff construction therefore realizes a neighbourhood in the $z$ slots with $I$ unchanged, including at $t=0$. The difference vanishes on this neighbourhood, so all its $z$ derivatives vanish there.
+
+Polarize the odd entries. The ordinary jets of the resulting profiles can be prescribed independently by compactly supported Taylor polynomials with a cutoff. The change to the $\xi$ jets is triangular, so every alternating coefficient of the difference vanishes. This also gives equality after odd differentiation and radial integration. Projection to a shorter list commutes with the substitution. No derivative transverse to the possible values of $I$ has been taken. \hfill$\square$
+
+\pp{A density through both steps}
+Write $\mu=\mathfrak h\,\dd^3x$, $a^i=Q^{ij}a_j$, $b=a^ia_i/2$, $\xi_i=\partial_i c$. Use a local orientation for densities. Consider
+\[
+ U_3=a^i\xi_i c\,\mu+d_H K_2,\qquad
+ K_2=\iota_V\mu,\qquad V^i=b Q^{ij}c\,\xi_j .
+\]
+Here $s\mu=0$, $sa_i=\xi_i$ and $sQ^{ij}=cTQ^{ij}$. Thus $s(a^i\xi_i c)=0$ by $c^2=0$ and $Q^{ij}\xi_j\xi_i=0$. In particular $sU_3=-d_H(sK_2)$. The next form $U_2=sK_2$ is already exact. Ascending from it removes $d_HK_2$. The remaining term has one $a$ and one $\xi$. The radial integral contributes $\int_0^1t\,\dd t=1/2$, giving the primitive $bc\,\mu$. Indeed $s(bc\,\mu)=a^i\xi_i c\,\mu$.
+
+For ordinary profiles this says that $B(n)=\int n b\,\mu$ satisfies
+\[
+       X_m B(n)-X_n B(m)=\int a^i(n\partial_i m-m\partial_i n)\,\mu .
+\]
+The two terms in $mn\,TQ^{ij}$ cancel. The divergence disappears on integration. The lemma applies before that integration, where the two representatives differing by $d_H K_2$ need not agree.

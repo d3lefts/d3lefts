@@ -1,0 +1,4 @@
+# Keep frozen inputs byte-identical, including the mixed line endings in the CSV tables.
+original/** -text
+*.pdf binary
+*.zip binary

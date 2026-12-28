@@ -1,0 +1,6 @@
+p 3 zero minimal 6 with multiple, evaluations 56
+p 3 nonzero minimal 6 with multiple, evaluations 56
+p 4 zero minimal 19 with multiple, evaluations 200
+p 4 nonzero minimal 19 with multiple, evaluations 200
+PASS invalid exponent vector rejected
+PASS Section 11.10, clean value 180 and two replacements on one axis

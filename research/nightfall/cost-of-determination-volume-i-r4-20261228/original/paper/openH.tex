@@ -1,0 +1,24 @@
+\begin{teach}
+\question{What can it mean for an expectation to be positive before a numerical value of $\hbar$ has been chosen?}
+
+A real formal power series has positive sign if its first nonzero coefficient is positive. For example $t^2-100t^3$ is positive in this order. Substitution of $t=1$ would give $-99$. And the series $\sum_{n\ge0}n!\,t^n$ has the same formal sign but diverges for every positive real $t$.
+
+\lesson{A state on two points}
+Let a function on a two-point set be a pair $(f,g)$ of complex formal series. Multiply pointwise, take the conjugate coefficient by coefficient, and put
+\[
+                \omega(f,g)=(1-t)f+tg .
+\]
+The unit has expectation one. For the square of a pair,
+\[
+          \omega\big((f,g)^*(f,g)\big)=(1-t)|f|^2+t|g|^2 .
+\]
+If $f$ begins in degree $r$, the first term begins in degree $2r$ with a positive coefficient. If $g$ begins in degree $s$, the second begins in degree $2s+1$, also positively. Omit a term if its input is zero. Every nonzero pair is detected. This is \emph{faithfulness}.
+
+Taking only the coefficient of degree zero gives all the weight to the first point. That classical state misses $(0,1)$. A state can therefore be faithful as a series even when its classical limit is concentrated at a single point.
+
+\lesson{Which algebra carries the state?}
+For clock histories we must first check that the proposed product respects relations among the actual observables. Only then can we ask for positivity on that algebra. Sections~39--41 develop the formal answer. Section~42 constructs a numerical state on a smaller algebra and tests its extension at fixed nonzero $\hbar$.
+
+Keep track of the domain at each step. Adding one family of observables changes which words must have finite expectations. That change brings back the obstruction from Part~V.
+\end{teach}
+\route{Involutions, formal series, Lie brackets and positive functionals.}{Any numerical extension must survive restriction to the scalar fields of Part~V.}

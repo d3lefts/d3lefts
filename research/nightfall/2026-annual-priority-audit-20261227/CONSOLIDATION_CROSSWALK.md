@@ -44,3 +44,7 @@ The 129-page *The Cost of Determination* already incorporates the general stabil
 ## v5 live baseline and internal referee audit
 
 [Exact v5 source, 144 pages, and standalone referee evidence](../cost-of-determination-v5-20261228/README.md) supersedes v4 as the intended revision target. All 110 prior numbered entries retained and fresh extensions and referee audit passed. [Independent preflight](../cost-of-determination-v5-20261228/INDEPENDENT_PREFLIGHT.md) confirms the closed-slice mean-zero correction and exact 32-label maxima, plus the optimal higher-proof row shape. No manuscript rewrite or publication initiated.
+
+## Volume I, revision 4 · 28 December 2026
+
+[The frozen 229-page volume](../cost-of-determination-volume-i-r4-20261228/README.md) preserves the PDF, the separate companion archive and its [complete source tree](../cost-of-determination-volume-i-r4-20261228/original/). The earlier v4 and v5 entries above refer to preliminary manuscripts. The volume has its own revision sequence. Appendix G identifies the finite checks and their scope.

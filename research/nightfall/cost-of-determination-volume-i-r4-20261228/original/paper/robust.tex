@@ -1,0 +1,33 @@
+\subsection{Changing the number of copies}\label{werner}
+For a quantum memory the choice of decoder couples the tests on the different inputs. A different order of choices arises when one is allowed several copies of a register. A parameter may work for each prescribed copy count and still depend on that count. Here is a quantitative version for the rank-two test associated with qutrit Werner states \cite{NFcopy,BGH,Tomar}.
+
+Set $\Omega=\sum_{i=0}^2|ii\rangle$, $P=|\Omega\rangle\langle\Omega|$, $S=I-P/3$. For a matrix $C$ on $(\mathbb C^3)^{\otimes k}$ of rank at most two and Frobenius norm one use its vectorization across the two parties and put
+\[
+ Q_k(t)=\langle\operatorname{vec}C,(I-tP)^{\otimes k}\operatorname{vec}C\rangle,
+ \qquad B_k=Q_k(1/3),\quad D_k=-Q'_k(1/3).
+\]
+The expectation at $t$ is the test on the partial transpose of $(I-t\,\mathrm{Swap})^{\otimes k}$ before normalization.
+
+\pp{Endpoint inputs} The following implication isolates the small-copy inequalities it uses. Assume $B_2\ge2/9$, $B_3\ge4/27$ for all such matrices and, on three sites, with $a_j$ the average of $\|\Tr_J C\|_F^2$ over the $j$-subsets, assume
+\[
+      2-a_1-a_2+a_3/2\ge0,\qquad
+      1-3a_1/2+3a_2/4-a_3/8\ge0 .
+\]
+The estimates below use these as hypotheses for arbitrary complex rank-two inputs.
+
+\pp{Consequence} Put $b_{3l+s}=(4/27)^l b_s$ for $s=0,1,2$, with $(b_0,b_1,b_2)=(1,1/3,2/9)$, and let $c=7760249/25000000$. For every $k\ge3$ the assumptions imply
+\[
+ Q_k(1/3+c/k)\ \ge\ b_k\left(1-3c-
+        2\sum_{\substack{j\ge3\\j\ {\rm odd}}}\frac{c^j}{j!\,b_j}\right)>0 .
+\]
+Indeed $9B_3-D_3$ is the sum of $2/3$ times the first displayed inequality, $68/9$ times the second and $(2-a_3)/18$. The trace cap $|\Tr C|^2\le2$ follows from the singular values, also giving $B_1\ge1/3$.
+
+The operator $S$ is separable across parties. For a uniform complex unit vector $v$ the average of $|v\rangle\langle v|\otimes(I-|\bar v\rangle\langle\bar v|)$ is $S/4$, by the second moment of the unit sphere. Contraction against each product term preserves Schmidt rank at most two. Thus a lower bound on a group of sites can be applied with $S$ on all spectators. Repeating with groups of three and a possible remainder gives $B_k\ge b_k$. Summing $D_3\le9B_3$ over triples counts each differentiated site $\binom{k-1}{2}$ times, so $D_k\le3kB_k$.
+
+In $(S-(c/k)P)^{\otimes k}$ the even terms are positive. On any $j$ chosen sites, the trace cap and the bound $B_j\ge b_j$ let us dominate the expectation of $P^{\otimes j}$ by $2/b_j$ times that of $S^{\otimes j}$, again with separable spectators. Summing and using $\binom kj\le k^j/j!$ gives the parenthesis times $B_k$. To check its sign, sum through $17$ and bound the remaining subtraction by
+\[
+ \frac{2(3c)^{19}}{19!\,(1-(3c)^2/420)}
+\]
+using $b_j\ge3^{-j}$. The rational result is positive. Only now can we substitute $b_k$ for $B_k$. The parameter tends to $1/3$. No fixed parameter above $1/3$ follows for all copy counts.
+
+\pp{A distinction of quantifiers} This family uses one bound for each number of copies. Section~\ref{finite} will leave the scalar field and its background relations fixed and let the generator vary with a finite list. There the impossibility of a common response has a separate proof.

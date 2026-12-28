@@ -1,0 +1,20 @@
+K, cubic, paired quartic, residual triple 3 20 28 7
+K, cubic, paired quartic, residual triple 4 34 45 20
+K, cubic, paired quartic, residual triple 5 52 66 39
+K, cubic, paired quartic, residual triple 6 74 91 64
+K, cubic, paired quartic, residual triple 7 100 120 95
+K, cubic, paired quartic, residual triple 8 130 153 132
+K, cubic, paired quartic, residual triple 9 164 190 175
+K, cubic, paired quartic, residual triple 10 202 231 224
+p, pool, annihilator dimension 4 (1, 2, 4, 8, 16) 4
+p, pool, annihilator dimension 4 (1, -2, 3, -4, 5) 4
+p, pool, annihilator dimension 5 (1, 2, 4, 8, 16) 5
+p, pool, annihilator dimension 5 (1, -2, 3, -4, 5) 5
+p, pool, annihilator dimension 6 (1, 2, 4, 8, 16, 32) 6
+p, pool, annihilator dimension 6 (1, -2, 3, -4, 5, -6) 6
+p, pool, annihilator dimension 7 (1, 2, 4, 8, 16, 32, 64) 7
+p, pool, annihilator dimension 7 (1, -2, 3, -4, 5, -6, 7) 7
+p, pool, annihilator dimension 8 (1, 2, 4, 8, 16, 32, 64, 128) 8
+p, pool, annihilator dimension 8 (1, -2, 3, -4, 5, -6, 7, -8) 8
+p, pool, annihilator dimension 9 (1, 2, 4, 8, 16, 32, 64, 128, 256) 9
+p, pool, annihilator dimension 9 (1, -2, 3, -4, 5, -6, 7, -8, 9) 9

@@ -1,0 +1,56 @@
+\bookpage{INTRODUCTION}{A first experiment}{fm:first}{INTRODUCTION}
+\begin{teach}
+Four laboratories offer reports $A,B,C,D$ at one dollar apiece. A report can answer more than one question. You have three questions, and you need at least one answer to each. The marks below tell you which reports can answer which questions.
+
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=.72cm]
+\foreach \x/\z in {0/A,1/B,2/C,3/D}{\node[teal,font=\sffamily\bfseries] at (\x,3){\z};}
+\foreach \y/\z in {2/AB,1/BC,0/CD}{
+\node[left,font=\small] at (-.62,\y){$\z$};
+\draw[line](-.5,\y-.5)--(3.5,\y-.5);}
+\foreach \i in {0,...,2}{\foreach \j in {0,...,3}{\fill[line](\j,\i)circle(1.5pt);}}
+\foreach \x/\y in {0/2,1/2,1/1,2/1,2/0,3/0}{\fill[teal](\x,\y)circle(4pt);}
+\draw[copper,thick,rounded corners=3pt](.62,-.34)rectangle (2.38,2.39);
+\draw[copper] (2.38,2.37)--(3.8,2.37);
+\node[right,copper,font=\small\sffamily]at(3.8,2.37){Buy $B$ and $C$};
+\node[right,slate,font=\small,align=left]at(3.8,.8){Read across a row to find\\every way to answer it.};
+\end{tikzpicture}
+\end{center}
+Write $AB$ for the set $\{A,B\}$. A \emph{row} lists alternatives. A \emph{purchase} lists what you take. Both are sets of labels, so the same letters can play either role. In this example the purchase $BC$ meets the row $AB$ at $B$.
+
+\lesson{What should you buy?}
+The purchase $BC$ hits every row. Its cost gives an upper bound of two dollars. To finish the argument, put your finger over the middle row. The first and last rows have no label in common. Every successful plan must therefore pay at least twice. The price is exactly two.
+
+\lesson{What would you show a skeptical buyer?}
+You have just proved the price using two rows. A single row always admits a one-dollar plan. So two is also the least number of rows that can prove the price. The two minima happen to agree, although one counts dollars and the other counts constraints.
+
+\lesson{Which plans would you approve?}
+A colleague buys $AD$. The two rows in your proof both approve. The hidden middle row rejects it. Cover the first row instead and $C$ slips through. Cover the last and $B$ slips through. A test that must catch every failure needs all three rows.
+\end{teach}
+\vfill\figline{Change the prices.}{Charge four dollars each for $B$ and $C$, and one each for $A$ and $D$. Does the two-row proof still work? Keep $AD$ in view on page~\linkpage{fm:gap}.}
+
+\subpage{INTRODUCTION}{One purchase in three laboratories}{fm:other}{INTRODUCTION}
+\begin{teach}
+Keep the rows $AB,BC,CD$. This time the four labels buy very different things. Follow the bad purchase $AD$ through each experiment. The row it misses will remain the same.
+
+\lesson{Recover a number}
+An unknown element $x$ belongs to an abelian group. Assign primes $2,3,5$ to the rows in order. Each laboratory reports a multiple of $x$. Its multiplier is the product of the primes for the rows it misses.
+\[
+\begin{array}{c|cccc}
+  \text{Label}&A&B&C&D\\\hline
+  \text{Report}&15x&5x&2x&6x
+\end{array}
+\]
+With $BC$ compute $5x-2(2x)=x$. With $AD$ both multipliers are divisible by three. In the group of integers modulo three these reports cannot even distinguish zero from one. The prime three identifies the missed row $BC$.
+
+\lesson{Detect a sign}
+Place a qubit at each of the four labels. Laboratory $i$ gives the quantum state of the other three sites. A product of Pauli matrices is detectable from this report if its nonidentity factors all lie in those three sites. Put an $X$ at $A$ and at $D$, the complement of the middle row, and identities elsewhere. Call the product $P$.
+
+The two states $(I+P)/16$ and $(I-P)/16$ have opposite expectations of $P$. Tracing out either $A$ or $D$ kills $P$ because $X$ has trace zero. The purchase $AD$ gives identical reports for these states. Either $B$ or $C$ reveals the sign.
+
+\lesson{Force a contribution to variance}
+Assign one mode to each row. Buying a label imposes the tests for every mode on its rows. With equal weights, Theorem~\ref{bundles} realizes the minimum variance as a positive constant $\lambda$ times the number of distinct modes covered. The purchase $BC$ forces $3\lambda$. The purchase $AD$ forces only $2\lambda$. A strict threshold of $2\lambda$ separates them.
+
+\colrule
+The calculation to remember is the missing middle row. To transfer a proof one must be able to follow \emph{every} missed row in this way. Proposition~\ref{transfer} states the precise condition.
+\end{teach}

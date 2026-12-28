@@ -1,0 +1,975 @@
+{
+  "statements": {
+    "1.1": [
+      "proposition",
+      "c91163fdf62a3b12f556d6895352776206db5c5e88e5575e7401079a7f9c5fb9"
+    ],
+    "1.2": [
+      "proposition",
+      "58a4174804ac9e0d911b716556cd398f0146e70109915a758549b22e511ff675"
+    ],
+    "2.1": [
+      "lemma",
+      "90a5582aafe9af1fb4c5cac5b9f5e82d7c6c09fb0723d9bd3207c271ab225f6f"
+    ],
+    "2.2": [
+      "theorem",
+      "0d463fdc833dfcc82b9440f1736db13a5db86ad84ff3fbbca11cffe7890b5a17"
+    ],
+    "2.3": [
+      "theorem",
+      "86a40aa90db5d5d750c70a5021d53025ef503415fd88303f39f2fac0c136716c"
+    ],
+    "2.4": [
+      "theorem",
+      "ea094829dc1a9453577f3ce6238db97f08b76ced5dfc38fc1efd198c65432cd5"
+    ],
+    "2.5": [
+      "theorem",
+      "2a9f4d00a3cb4048905fce225c808a52a9c8b03ab7d093917afb8468fc5db4cf"
+    ],
+    "2.6": [
+      "proposition",
+      "c515940a5c4a8f27e1cac5dd7cfc68d7e62e106d73aeace34f43e20f93a072b8"
+    ],
+    "2.7": [
+      "theorem",
+      "32c9df8bfe2fef724f00607c1b538eef5513b8179f35c4e1c3bbc6be38caf418"
+    ],
+    "2.8": [
+      "theorem",
+      "281deb14960546f02a9e489b6b3de3c944f72cebbca77ded35a5ae329e4982be"
+    ],
+    "3.1": [
+      "theorem",
+      "9539767bba16e351400d78c01b29d7332d16f7a0dcee165adfd21b8f51f5ece1"
+    ],
+    "3.2": [
+      "lemma",
+      "5c24c8c4df3d7f7620963c7405e8133092115e351172c4c8d32ba38e875c4a69"
+    ],
+    "3.3": [
+      "lemma",
+      "2220363b888b8a86c72a42be0dd3891bf5e5e66bdb75063570155518f556e9f9"
+    ],
+    "3.4": [
+      "theorem",
+      "efd2138d351041e7010c13ca615b0b7d5186e4946ad5a76773a9852a4a7f2c18"
+    ],
+    "3.5": [
+      "proposition",
+      "df21a683dcf0e9b983729e07262b849ccab7eeac6a3bdc00406c0d68ca890793"
+    ],
+    "3.6": [
+      "theorem",
+      "9c4934e81088d6e6848527ea4e26555b547004fc6a0b27da133ee39a9f7b2f3a"
+    ],
+    "3.7": [
+      "corollary",
+      "0dfebe85838459d095e77ddb47fc603f0e29772b10b6c062019fcae78f9fe979"
+    ],
+    "3.8": [
+      "proposition",
+      "820f2bdf2f567c85f2ec20b908ea5ef267fd635578bb95679134bc471480737e"
+    ],
+    "3.9": [
+      "theorem",
+      "94cc449e8b6bf07bf6a514c849c2f249bdd4a91bdd858e62986f69d1901e64f2"
+    ],
+    "4.1": [
+      "theorem",
+      "36d37783d2f1b114a0f5cb4079afcb00e5450e040ffe2c51ae28ddd8868bce26"
+    ],
+    "4.2": [
+      "theorem",
+      "ac6921e1329a5b541685ee741e6ad83a817a454a49835194825215cf99e124b4"
+    ],
+    "5.1": [
+      "theorem",
+      "d93f2fa2ebc8f5206eecac7532bdf6bf4ad0f6b891ced2543fd56196d47d7099"
+    ],
+    "6.1": [
+      "theorem",
+      "e8858fb957085a60bd6e991d4330b4a30b656fbae4c461ea2a945f6a7db2fd6e"
+    ],
+    "6.2": [
+      "theorem",
+      "8897121227b12bd5c50780ef180ce1520342a160774473a4fea5fc06e2e3c4dd"
+    ],
+    "6.3": [
+      "theorem",
+      "f1392ccfc14f68009c6ad3a088e0e8536d1584d23faea7c2ea00ca805062dfc4"
+    ],
+    "6.4": [
+      "proposition",
+      "31dd4eba8d4f6a94d7d63547d94412e3e8e85c71a5a609dd38ac64c60635fb9c"
+    ],
+    "7.1": [
+      "theorem",
+      "56af0f3753c573b02f08637ab9cec57e7c858a0926b38d8f48124b24e2b23c0e"
+    ],
+    "7.2": [
+      "proposition",
+      "dcc8113cb765a7365d76e46bd7ac3ce0601408c398d3b58840a18435c6e8bc17"
+    ],
+    "7.3": [
+      "theorem",
+      "0ceabab25e132294ab90da5db06a3f9ae0d138ac4308ee6c18698df1dd007f6c"
+    ],
+    "7.4": [
+      "theorem",
+      "d4cecf55832c3ad9097c0eae7d5cf54e5d6ea4aab8ba6e7bafb95c520c9a2ed0"
+    ],
+    "8.1": [
+      "theorem",
+      "8597a295552bdf491897d3829685b337ff7f707833860c18ecab6d05cbcef3e3"
+    ],
+    "9.1": [
+      "corollary",
+      "58cb0e6fc673d940c08d7dd2f2aa0cbb0a315c2b6832a0436eeee32ab4f74001"
+    ],
+    "9.2": [
+      "proposition",
+      "75c50630c40ef4c2aa75d96cab5107a69474ae4d88c1509a578a7295e1447f47"
+    ],
+    "11.1": [
+      "theorem",
+      "78f74da364813597bb8ee4649704ffb80a57a20682b090f48ce0d03f1b4932e7"
+    ],
+    "11.2": [
+      "proposition",
+      "432fc93670bab02e9a76ce145df26fa90a17d7c804d64e08e364981a0439f269"
+    ],
+    "11.3": [
+      "example",
+      "69959149c33fce10d5b27848ac5a3365ed39ecd00ecf65c4557d0274498ca8e9"
+    ],
+    "12.1": [
+      "proposition",
+      "576060f159f7a49e8ea7ec837cada0a495ae304db96d36ce84671eb3f8bae854"
+    ],
+    "12.2": [
+      "lemma",
+      "72b3ee0e12585ff8b551f2333a3dafc8891a88cdc03aa86801b135c2e6d0d5f1"
+    ],
+    "12.3": [
+      "theorem",
+      "18d78f9024bc1dd988f1f9a8f89f073aff5f83c1efec1af543a8e058a96380cb"
+    ],
+    "12.4": [
+      "theorem",
+      "ebf157fd387ca35d87238a4452d31833ad756f6443cab4e2f304a4381ab56004"
+    ],
+    "12.5": [
+      "theorem",
+      "c66b62816bcbd1095e05dbd9331b90d558b743146602073089c2944f3770dadd"
+    ],
+    "13.1": [
+      "theorem",
+      "7c7f5ac78291fceb5730cb05fb89b428da0dd22dcca8ad766d0ea49f67daa009"
+    ],
+    "14.1": [
+      "theorem",
+      "08897d34d3ebb845a0a7d4ff4e0a246dbe28f2d1fca6e6685d8bf7f428898958"
+    ],
+    "14.2": [
+      "corollary",
+      "df41dcf38e4a2d8bf2f914ce05f57006e3f639d495203331cffa2644a41242e6"
+    ],
+    "14.3": [
+      "proposition",
+      "2b49982ca44b7649380112cb2dcfe57989d3ba7d3091c64a41cb832895d0ad22"
+    ],
+    "14.4": [
+      "theorem",
+      "946a32400f49de0b654192eb8e0ffd114ad4a48c6b3138bdc742ac632b78e0f7"
+    ],
+    "14.5": [
+      "corollary",
+      "01435ae18dd23e422b548525194cf8d35069376195a4cf07c9fa791d5ef59a89"
+    ],
+    "16.1": [
+      "theorem",
+      "9d2ad272612789dd29fa7f88d0c4bc801750abb679071e59822507b2184a3f2f"
+    ],
+    "16.2": [
+      "theorem",
+      "9f9d567d2540a94c56f207203734580b752b72bdc93c491fded77a13c6ff1281"
+    ],
+    "16.3": [
+      "theorem",
+      "ce05c410e4c16d8bad72fa0f7019c068a907dd620c9f92d47fb094244326f344"
+    ],
+    "17.1": [
+      "theorem",
+      "7a7172a8fb549c79a3c7d2400c061e93860682aaf57fad390144e4aa1ee6c5ac"
+    ],
+    "18.1": [
+      "theorem",
+      "a47d727868fe198b71e04499fb87a66684da67c38296b9c1e207ce73da237dab"
+    ],
+    "18.2": [
+      "proposition",
+      "6bb61f60a296b75579df556da6a78967d91e0e8cd05e429495aeb643c4ef23e6"
+    ],
+    "19.1": [
+      "theorem",
+      "d131341ab6df216b25e52b612968e07118e10b6c953007d4ecf779c31338951e"
+    ],
+    "19.2": [
+      "example",
+      "9360249a759424b65986d26aa7202013330eeb20269e10e4a46fc7a63b553c0e"
+    ],
+    "19.3": [
+      "theorem",
+      "d3ef61bd0e306addb0867584624d09b08e0c51eebfc55202ccaebeaeb686bebe"
+    ],
+    "21.1": [
+      "theorem",
+      "7e4893aca609649772d9700b04a741bd95ebb045cb6d5053ad37c16c395c53c2"
+    ],
+    "21.2": [
+      "lemma",
+      "cd26b4ad02f6276be90f57171045f4551414836b7f2232a8d1ea3c98de9f1c22"
+    ],
+    "22.1": [
+      "theorem",
+      "50ac640d42d9bde82196289670bd146eaec5d8129ca229937adb4aa7c84fd809"
+    ],
+    "22.2": [
+      "theorem",
+      "e66bd0c1a90f20d1682f5d99a483010dd6b1c88565e2dcb241741ef884e2d363"
+    ],
+    "22.3": [
+      "corollary",
+      "150693a1078a77ddafa014af5896cffe35845d69b7d93e27c5be1921a57b71d5"
+    ],
+    "22.4": [
+      "theorem",
+      "c14fdf80ee93befe1fea2c385cc4121a527595c97623c34f6b302abe5fac11da"
+    ],
+    "23.1": [
+      "theorem",
+      "60f4ee23cb31439e0f4fb9b97d2c7cd9a0764876bdeec4fb4e462d58c470f9f0"
+    ],
+    "23.2": [
+      "corollary",
+      "6caf5452ddd142510a35d61162509e1ca5229a0b50843f16ec70071b1a815745"
+    ],
+    "23.3": [
+      "theorem",
+      "ae8027d93b5b2e8a9aedcf3d19f9c0462c7cf0c5bf44c645a12fefe308ba67d1"
+    ],
+    "23.4": [
+      "corollary",
+      "4b36acfea8461da87973328c24d01657e47498f8ab2aa900b70a41989d4abab8"
+    ],
+    "24.1": [
+      "theorem",
+      "aa2b5053d0985d5997c6a3445e6582c1456d9b6b376553ffa601521cf98f5fa9"
+    ],
+    "24.2": [
+      "theorem",
+      "4a8c05a80694cd31210cbb3560dcdf28498bc36eb0217c904c3e836ea80e93a9"
+    ],
+    "25.1": [
+      "proposition",
+      "cef3247180d2842a82d688884b4c2eed6a9152aaffc52402fb07a8d8cbcf9ae1"
+    ],
+    "25.2": [
+      "proposition",
+      "f4987669b8879e3650b505c88c711468053b1da465dd1c956e528c57ad3d29f1"
+    ],
+    "25.3": [
+      "proposition",
+      "0d6d692df6f59fd0d5c6dd16f0055b099e09cd9075748fe72ba7acd609ac2103"
+    ],
+    "26.1": [
+      "theorem",
+      "7c437268ad7fdb9c351d7b534599f08fc70639ba6a6963cd024aaa5bbde28ba7"
+    ],
+    "27.1": [
+      "theorem",
+      "7e84b2a21ee6ae09982abde161f45a7b263e1d4a549b04e439fefeab09a1a014"
+    ],
+    "27.2": [
+      "theorem",
+      "9030b55c90b06c415651cc7a7ce75d2e09bbe1e1b11861e90aecebf898b0a5a8"
+    ],
+    "27.3": [
+      "corollary",
+      "d080760afd6d3048c83d7dccbbeea5022610c214ef51df03bee6ea098284b8ff"
+    ],
+    "28.1": [
+      "theorem",
+      "59b3c9b31cf93424a2456858c8e07417b86d370585d0378c15651bcc78df6b5d"
+    ],
+    "29.1": [
+      "theorem",
+      "42270f19af7d59518021bcbc8d598854f0bae7d315981ce8316e15c9a5cc7bd8"
+    ],
+    "29.2": [
+      "theorem",
+      "aa3674c695e7b5f7b740bf9134c4f540b658b2a8cd6cae83274452ebc1b8dd38"
+    ],
+    "29.3": [
+      "proposition",
+      "a55d4e8a309a9126f484f6f11dbf8ba08eb3a55212cdbc77f64263148ffe5cb5"
+    ],
+    "30.1": [
+      "proposition",
+      "9406eb2aab161f45564cab6b2eae03797e419e8bb95b3f342fea37c6babf56d1"
+    ],
+    "30.2": [
+      "theorem",
+      "b9441de264ac88600af50e0ab21c6f30b83dc52f8213b2680d3618e00fc82ab4"
+    ],
+    "31.1": [
+      "proposition",
+      "066041cf6008ada363185518eb7e2539a7cb823db4404fc3f9bc94f5e1139de3"
+    ],
+    "32.1": [
+      "theorem",
+      "0dd98081706fb2c60c96d1706f8d6c6f8581cbe8436997b658987a66e1edb455"
+    ],
+    "33.1": [
+      "lemma",
+      "4a0eac41ee14fb2301fdac093ae93982f448ca08187013e764603d0fe21d1d7e"
+    ],
+    "34.1": [
+      "proposition",
+      "69f73ed97c47c75b8a9640ef8becc8dcf01443cbe73c6b8a4dda55dc363ecb11"
+    ],
+    "35.1": [
+      "theorem",
+      "ff4bbca68af49afe77890bbb52621fe54b3ceb8f4b427e27584e4606a700a5b9"
+    ],
+    "35.2": [
+      "theorem",
+      "db3513512c301afbc5538bcf8b616c4376061cb9b498228f369d435e5b4d318f"
+    ],
+    "35.3": [
+      "example",
+      "6206c70c1c63245252294e1ea3265d7bc9b98dafc233ba2956be2abd250d9808"
+    ],
+    "36.1": [
+      "theorem",
+      "0a096843e19c001af0a0163357b02c26aaea379fb13460b0bd28175c71a96868"
+    ],
+    "36.2": [
+      "proposition",
+      "13b1d068ab7bb8fb928f0b2189ca2cf497117a99fe03c0122ebc49c4009c76c4"
+    ],
+    "36.3": [
+      "theorem",
+      "f65877a3d38cd4704fa8421442238a4cb5ec4621ab72fc9ccfc9a6403e579f0c"
+    ],
+    "37.1": [
+      "theorem",
+      "37570d6c61d8208b620b7b8cfbb7be2eba837c18563f04c2834b63e100e8049e"
+    ],
+    "38.1": [
+      "proposition",
+      "3f6175d0ce4e40a054dcf7c53e7d9563c69849a10bc6a85664c42e1e7b49b077"
+    ],
+    "38.2": [
+      "theorem",
+      "a681a76dfd222bf28fc5ff4c1383ab2cfe41f9ad3eb55637284d06495dcb9263"
+    ],
+    "39.1": [
+      "theorem",
+      "f5507c95d72c860ac1a358a01548b1a008aebef58af0584603b9feb2ef888e72"
+    ],
+    "39.2": [
+      "theorem",
+      "2a3874a22bb94695984a5e1bd428aa4939018c75107f7e13c65cb82b61e4da94"
+    ],
+    "39.3": [
+      "corollary",
+      "44ba92b153602395ad66c47a68df31c006f7da6f215df9b1932a4c9546142fe9"
+    ],
+    "39.4": [
+      "proposition",
+      "c017ecab1932b425d32f4b9d27118304412ce039a048517cc86e5344e3d31620"
+    ],
+    "39.5": [
+      "theorem",
+      "b9af331faa1cfa02a3872dd060ad483c500f22c88d800e2814e4d2f4dafaada0"
+    ],
+    "39.6": [
+      "theorem",
+      "5df6e2da39f035fb9b441cc690862728612d6f9f31519b3c8fc1bc6ae3958bd6"
+    ],
+    "40.1": [
+      "theorem",
+      "97516e807b3fc36f92353c425e7ecd8337c799dc47dededff4356b4bf8caad0a"
+    ],
+    "40.2": [
+      "example",
+      "8a59e3ee2a0005d218943cfc9a484649ab93071fa054ad8c190d3fd6ed9da2bb"
+    ],
+    "40.3": [
+      "proposition",
+      "fa631b8e5e843076263fbaaa75b01d1e3b0e73c8d55302f77f260792c2ef3943"
+    ],
+    "40.4": [
+      "lemma",
+      "711bbe46f733bffd5430a42db84fa6e16d9c47c8f805244d1a069f10cdcf08d1"
+    ],
+    "40.5": [
+      "corollary",
+      "0834bbb235a289f8bae5360849edf7bc39dc04212cf880f86235363424a2dfaf"
+    ],
+    "41.1": [
+      "theorem",
+      "d69733990856fa470a6bcd0fc277cdefd3c755c9fd25c22a0d2165bc3f4b1ebe"
+    ],
+    "41.2": [
+      "theorem",
+      "507cb9b6ded6e806285b8c09f9da444b86e1475c73296e2a3f49ec5dadfe6ba3"
+    ],
+    "41.3": [
+      "theorem",
+      "28d681127f14b36f1161d4fa06c5a1bbeb07dfadb7764bd8fa24d9d34cdcda0d"
+    ],
+    "41.4": [
+      "proposition",
+      "cea18f61743bcb1d49b78daa3a44a91f7584781351917b9fb23ad7715c2ea3c2"
+    ],
+    "42.1": [
+      "theorem",
+      "d6de64cf9c6e62bcc9049f5f37a6cdc9380d5ce57dea248fcbc6e97ffc55de9e"
+    ],
+    "42.2": [
+      "corollary",
+      "1d78c36ab6359a9b4101c68a69ce897e11d10b0da094ea87ba6c5149aefc74fa"
+    ],
+    "B.1": [
+      "proposition",
+      "a7ae5bb0d9022fada2474b3fa718d1ec453684d08a8db2e9b722d23745467e83"
+    ],
+    "B.2": [
+      "lemma",
+      "e6eb7a8c276c6b859a9326c47b0beb78053d10590bd784b78dfb9f59185ed672"
+    ],
+    "B.3": [
+      "lemma",
+      "a5d1de25ded2d4e8973a1ef4f20854f229498f576ead2ca71de39fd3f8dd0399"
+    ],
+    "B.4": [
+      "lemma",
+      "614efe7aa2f1416082ba85f19e2e7cc2fa4f03c5398971f6c08e00356dc05ffc"
+    ]
+  },
+  "proofs_and_equations": {
+    "manual 2.1": "c42fc19326161feab8c3991d820fd2d34f45e7d19a38a94cdd382e0a7d5a6e5d",
+    "manual 2.2": "327bd3555f3c14170c0f2b7af61424bc9de03b6fe06815aaa21a95e76c582e46",
+    "manual 2.3": "dad8377bcff8f0386601c6847e9d5b6802024c8dc03d2e1f5fa7d36a4ae21640",
+    "manual 2.4": "97c69c5dfecb62d25e5e148f2a32dbd8e6da8662b565924ca19f61e449c9c285",
+    "manual 2.5": "a433dd75980f10b0636c45018c1dba08e9cfa3a941ea449dfb453d203689d5e5",
+    "manual 2.6": "98bf77b354166ab96885255ba0977758cc52883606c0e1e09d7c80e965e909db",
+    "manual 2.7": "d496bfa02c87674bcedcdfc038721dc604e9774ff4bca65a457c074d98eb9c42",
+    "manual 2.8": "fca6c81b832d25aaf929484ba7ebf6c966f89b5ee92e66f822db8ae75cc9e1e9",
+    "manual 4.1": "5d37ea394e8e1531d69e559d6216863573631edeb793091798a5b68fe159bba1",
+    "manual 4.2": "fd4985416bf074250dd7768cbd4623186c3ce6349357176e5573f46b0b8ac56e",
+    "manual 5.1": "3690f11f447316052db34eb30fe46db795720e24568134834230c8861184798b",
+    "manual 6.1": "112751c828a1c50bbb108bc84dc0809cdac870e7fbb6f7e1a029c776a79432ba",
+    "manual 6.3": "1c6967efafea406914574581ca1fb727b9bc6f2dd14aba9936e5c629d462e0e1",
+    "manual 6.4": "40883aba191d3ebd096bb9d5d91a725240e3c755a113d1cf96e49297dc517b47",
+    "manual 7.1": "781d327e022e3c3687cfb800da2794ba2bfb3c6439fed7b17924be0f8a589199",
+    "manual 7.3": "7872747eaad3fae724f2a3f7d9dbcd5235ec2cf63937605d9571e1b56fe8763d",
+    "manual 7.4": "00b344aec2e1a9d21eddfc770568c754e513fca81d84dae78cbc48cfce27a806",
+    "manual 9.1": "8b7b595feaedd685935c8f33e15173c4c7d160a48e046aa361b752650c204704",
+    "manual B.2": "345c0e6bb42736ac47430a123db250ad9fc8f95fa280ff1d8c7e1a3ae0a0e1c6",
+    "manual B.3": "8509e73aff71739859813a1e5df1bc4f451222b5a54c0e585188eae083d23b9d",
+    "manual B.4": "dc906dbfb57b3b5fff22b1414092ddb76fca5371f734f7f7f92e0995429ca8c1",
+    "proof 1": "1f466133bbd1be3611db1755e20462a7e04ba6ffe44bf04516895c963ab2910f",
+    "proof 2": "531ec29171a3eaa2a56c4ed372ad1c341f445a5d00dfdc53af69d046c7939876",
+    "proof 3": "05719fcc31f7c5fb19c2388e35ec5dea4eb798a3b6d6ed53b87e9eab38624397",
+    "proof 4": "6784db9fa341f6a5dcdd8fc4f4df711410e0354f1d0b419ce3201b40f332e922",
+    "proof 5": "fa51b06f89c0ba7c8de8b6f1f021d6564c2eab864a372e1a9e9fba032f56343e",
+    "proof 6": "dbd21b1f7c8016d6f30e3046f3504867ae69b42cd04abd421d36f3358f91c448",
+    "proof 7": "c7505a61e563ea721e530660c072c19ef5c26ee751ca8c5ca0a6459b62416103",
+    "proof 8": "46682cf93f9063a2f406d924d96318d831bcc6db1b4fab01fc48bd80e57f2b8c",
+    "proof 9": "0a00bcc33c26d93c85258931f12f107c279eefc67bb1b0b07e50a937a6fec11d",
+    "proof 10": "97b73b6b9e289fc059f99f6036761f4026c8219a6ec4580693442d1c5c5f3513",
+    "proof 11": "5541688b5552b921f94d1d8721e2bea55a5b3a906dc00b679ffdf5a653d5d0e1",
+    "proof 12": "4b14339a84946c034bbb12f4a75c527bce0ea38de97255304b17eef415bc5902",
+    "proof 13": "b1523dcc5ad7db98cc37e4f2a80b009c45a09364b16a807ed51c14fb0b8c41b8",
+    "proof 14": "609e1b1c071e3cfa1f34ee30610449335c430ee5aa080d7eaccb8d0c7bb5ef86",
+    "proof 15": "8f88b5735f6426816c4933a398fa9dee825bf97000cc3e9a317e9abed5839d37",
+    "proof 16": "e369dffdd933149199e23f98a30f1a328e2ea9652fb3c4f75d4bdd3294ec1af6",
+    "proof 17": "1cc2535994a6480efd82e0a041cbf558e4a72754c25df743284d0a48c38f111a",
+    "proof 18": "481c605cf64a49feb3a0080adcd88e3c68d4026781eb76b8c9937f1207301de9",
+    "proof 19": "9a7203be2d251d3996b5daa07577cdb8276fded1a233f3982f0e7f7726f2ac7e",
+    "proof 20": "dc89906f4922594b128fea5360f93f53f7ab6e49958acacc75e16293863aa0e6",
+    "proof 21": "2172aa104844b5a7789cfb46ed08cd1e12befcf9bacac7fbffc875382b5edd1c",
+    "proof 22": "7fdcafd3f37ea849a7458deef6bde582279df9c94513d7db6f1166a3c6bfa2ed",
+    "proof 23": "6dbd821ef7564407fbad79f50374d9a1eb8c50e1a12d45f39e2b729c31e97cd5",
+    "proof 24": "e7327d22d1543e7a0099f983fb661f600f6c1eec2566e5832d770024cb33550e",
+    "proof 25": "928cb76c857fc64c3521965afe889ef2a70e5f1176f69ab2b551994ce4f9055d",
+    "proof 26": "4f2c5001c49d2dce0e703831e373cba45a0cf845f36b0ade35d1dd4fd7e011e7",
+    "proof 27": "c3a132ef885509c5ad0ef23c3668bae3c745962fc6b8b6aa8fdfc224a5836a84",
+    "proof 28": "ac2ed69b0d2187a991a0dffcd214ef7d9efc1e2e805a2cbd65db52e254fdf561",
+    "proof 29": "17173e3aca209692ead09821bd4165e3b28b5d86d21adfaf55f8b5072db85110",
+    "proof 30": "bfa8fa232f9ae519839db89b631e15f0e10a52a93397b5c085ee88db4c55e389",
+    "proof 31": "45213bbadbb5dc9c7da0bd6998f729fd1a913c6cb0495717fefdd087369eaae9",
+    "proof 32": "cf25184157599f76a5ef807640c3bc1d2e52427bea2f1565ba27414ef178d68c",
+    "proof 33": "1c02d98c1877e11a1a6d713781d819b8cf32f2ab98517384f55f2de160372c5f",
+    "proof 34": "36422b2c462ef09ca4dd6840ed978f894826cacdcdfba9eaebe534f99914a247",
+    "proof 35": "7a024e8cefa6fa89d7ffe208a3dd032317be7deabe45a9f3ef4613ebcefd2445",
+    "proof 36": "a2c20032722c4933cf0e25e64217d089af17cd67eadefd2dddc450bb02c1d036",
+    "proof 37": "aeeb6afb86f4638d7f0e52a1cfe5a61ecbbe3b82c28cb9e5aeb8ddcb4ed8a6bd",
+    "proof 38": "c7c34a658ad31f85c20494a514ed781558ca1b0cb71eb080caf917aebd3a8497",
+    "proof 39": "b0b937799ba9e5d3f3d1d3aa87b94468118363bdf9f97e3e808aebc985f1b356",
+    "proof 40": "dc2ca9ea66d777153b3445dadd58f931648c38d48d1de93132146c5a5b3913a3",
+    "proof 41": "2ad07283aaaad32d2e6a7678c798e90afce538463d4c5081bfbc4050dbdf2652",
+    "proof 42": "0182097e7fd461b9f65709ce0998559d429f7dfbb9b5a685e48fb33a2a087d85",
+    "proof 43": "56825ff5099858ed556d1c1309501e4679a8643386979fe20ac1cd6a2adc5743",
+    "proof 44": "63f73742caadbcda9745d249c001286a8860d14453c2a723fdd047f776e2196f",
+    "proof 45": "7f8766f276ca2f919940d08ab3ddbd567104e366aadf2b6b6010170392b60540",
+    "proof 46": "1331b87d7915bf68c5d7a8b767c13c726f164e1d1a58a11cc7e67445d46ebe01",
+    "proof 47": "90940b1e66323766c3bbd1ebdca3abfa5db1b17ab56ac45ce179e6e3d59145a0",
+    "proof 48": "ab63cc973f33aa344293f10b269954c4b4e53265ee54115738cc27d4dc4219c4",
+    "proof 49": "4424120313ff51c1eb2c707a2511588cef669a7b391b1494a9f32a58a0ae4169",
+    "proof 50": "88463092945c66418b0bfa524a0fadbcda04d1c3ef9f5c8df04e82b0777519f9",
+    "proof 51": "9a0921a5505030970b51bee78c96a782f53bb32cf2fb41e074835f4df222e30e",
+    "proof 52": "881e3995ab057cd5557e0eed3b90304842cadcd6738189faa6d17da09b74289b",
+    "proof 53": "bd3a222379f129d60f27198bc526ed579ccdc27ed63a895b5b6c3f4f72d5d3aa",
+    "proof 54": "d76fcad1931984934ae854ee902eb32d398cc5a4f8e868d918d6e90f526b0354",
+    "proof 55": "3149e83bd51867ce4eeaf98dbaa7d1eb92611566c00741356d32dd9e65ce3d9e",
+    "proof 56": "b4be401df579ce72ac4f8fabad2a47b353f8cbb11eae240467d15bd59f870e9b",
+    "proof 57": "a04b65d62d816fe3296b77dcd2f858b6bd31cd8074ac0b69a2edce3531157b0b",
+    "proof 58": "4168977271a747c6bf87420d46127f90487e81e0335b0d15062d1bdb1ad67c51",
+    "proof 59": "61eca76bcc8a51a243adeb34ee3ab1feb126d081c164fbfe88abd741c6e28086",
+    "proof 60": "7e05090238124ac3cba84cf736c956b5b629dbdbf3c8bdbc98b9aec7c6348081",
+    "proof 61": "16dcfc3250475d712bfeccdda82415ac6a65ab69105dcdfc58d7c848ec59fe96",
+    "proof 62": "0e8c8ba5cf9dc9c25094fc89680a8ddb083e6e938e313bda98da13bf74f75bcb",
+    "proof 63": "06097622a042a82c2076d3f06c26a9283eedc5cb5ceec4ba57aa506d7b5e9855",
+    "proof 64": "578c327c7c3a405a635d833fa05f431fab68ec64ee37ac77d40c3bb40e040e76",
+    "proof 65": "df263b7d49d1031ffc1d6cef625a2445dc8b7159cd38b09e506df6acd05becc3",
+    "proof 66": "3886288f03ad4e3d20d200237019f9a83590e13fc16b7b313a52bc2635d7c84a",
+    "proof 67": "05850d55d8d2b67766a1d315d642822835d0ae93358a67d2ee2bda9fa4c8a3eb",
+    "proof 68": "4bfcb0f5f629c73f8bc65e89e3077bf1e6adfc0f8c12ee1e6e5383a55ae2df02",
+    "proof 69": "b2208c91fe3b9d2cf6787aea34dc7dfcc390bf527d4a241fd4292de481ed40d2",
+    "proof 70": "99f257962e656447c33f2ecc4bf5314c969be53ea95147a79a77c5e239fb212b",
+    "proof 71": "4c7fa5574127ca4d4417ea9cd9dba8d1858be11dbe0fb9ce0daab33d83c15e44",
+    "proof 72": "d7d5b83e8d5f9895f8de901a93bc92009b01fa0adc4ced956c5b61a36bbf0d89",
+    "proof 73": "709335a1b9a1515f5783a88c52b9bab4b30b765033a9173e5d1d2b660db4a5c8",
+    "proof 74": "cc9463e2f9de6491184ef36b225de0e8ce245d28a55d0ca4494f9e0cf6d431bb",
+    "proof 75": "36e27fc220611eef5413ec24329fa946143b60ee4a765a204d840ebfb60ee777",
+    "proof 76": "9a8fb96b5a7d7f4ea829913c58cdde02ac40b5b6844f2bf9a5cb39c5aa6b844e",
+    "proof 77": "ab71f7f4538b7e19f2b38c7715192ee964f1821bad418c52b113add1aecbe6c9",
+    "proof 78": "a66f58aeee7064d3444e6b371d81f4b7d5aed259153e1f0f54cd6e0573147c78",
+    "proof 79": "024d149f6da7aa3365753ac994242acd0906f94c65deedccf3a69736a7ff5081",
+    "proof 80": "a70b0be1b7ce2db8335c67952da7ef2db2d0a0b559d96c8111465de0ce701666",
+    "proof 81": "9b8877ba3e91b7c4e22316b59cb47deb83896f1b113ad3b3e6912034ec853ed0",
+    "proof 82": "861f27bd715d4f0ee3e6ab5c3b4139a0a7e17271e49b8c683a6a3a775e29a47a",
+    "proof 83": "4e0597d013cc6874b124694da81fa1a91d92f71ac1d6fc13c65a41f28cc0b4e3",
+    "proof 84": "ddbd3fe25d1dea790c4b1239120b64aed647ac6cec905c357eff29412ebf9976",
+    "proof 85": "f1f95ce48a03b1ec096a0c09cef78e2d806b977130b67fb20e77567b83641df5",
+    "proof 86": "44cae4d8a918da384a47e95031d3ae27165d3657788bcbc38f6c5f160970f8f4",
+    "equation 1": "d14726d28408c347bd2c6c9ffad2dc88abd44bd363a2969063197beb53cf9ce4",
+    "equation 2": "c9a603a7da4d5434c4c111a9e6ade75a6a672b555ec8dcaf81e6ea41ca1e3f5f",
+    "equation 3": "6586ad7324f98887d03a699b37142089fa4c9bde59ac3b289403fcec00556dd8",
+    "equation 4": "2d8a53188a88bee4dad5b9693b74a293ce066eefe6397e6a7685b737036bab7c",
+    "equation 5": "fc2571578a7744a4a06c504ba4c0ea03e0ea1f54603028556079d92d9df6583d",
+    "equation 6": "e60ddd84adf592ec5218f19c220977c115eb2a3d35c1c9dab2eae691cd928b4e",
+    "equation 7": "201ff5f7d75bcef4542206446cb2c300b7b29f05ac95aaae896219bb387b1d18",
+    "equation 8": "08a19c8d3564230cf8cb7406255ebd38ddfec76801d4e299a2de166936b24af7",
+    "equation 9": "e0ce02325fcc818f56ad9957d58d4b18673241385b87349a9c09620ab56656f0",
+    "equation 10": "e47254bf7c7eb04cf28f6839c1c6b4c3e11f782305ea18cc72bf0a7ef89abcc7",
+    "equation 11": "9c671a753573ab3d10d11f9e42f8a1aab163dd56920e6fd26fe781787973935c",
+    "equation 12": "87d2d0402c8efd98d41f4546aaad21d238d12182224b23483bdf0ecc12459b76",
+    "equation 13": "a11ef6923c5bc7f4be7128d68c50df62ef4e0349564376fe05948625ed6b78f7",
+    "equation 14": "2fcfef700b0cdacab4d9144a174402e385940f5b3239558cca02c0ba2529825e",
+    "equation 15": "43795b99021dfde7f4c4050abeda13e151e5279f355aa65ddffe3ecd5f5be4a7",
+    "equation 16": "1b5828c6a53877b51601c6cb087c936f383848ad37fab0f556712fef4877fee9",
+    "equation 17": "32f199cccbb4ee96d5973b03fba7c2964558017b060b9189e452918287433a59",
+    "equation 18": "28a004e2e3253a29c0e3b938f3c4874134c1fce4d96eb0685d31749562b099dc",
+    "equation 19": "a4eed6446a12a8e95ba74b2f40d0cc5dd6501ff70b50511ff94f3747ecf1c1e0",
+    "equation 20": "d1ee122205d87acddafc73e5d058d9624b250c2771de52aa235a20d52a9501cb",
+    "equation 21": "0d6145508b125d5ff89799cdf6150b7e19f58eff0097e5b895e330d01b7a695b",
+    "equation 22": "88a54a2aabd36dbab0afa79afec738c18b7cb2b9642d75a7f179492a4f0b3631",
+    "equation 23": "bca6f90420addb42d094f1c11704e826f5b7c5e7c1dcffa2dcbd7597a1206c6c",
+    "equation 24": "a45312e1f686256cb88a56b85c4cdb1618f3d54f2cf3c3eacb7ecf4e93c69d2d",
+    "equation 25": "09e7bbfba548a3c26d98658f96e63aa1b2c9923bbdbf6695071ac04f93d2565b",
+    "equation 26": "6396b32bc2cc65ef34b69805343dc9fa3c89ec4a955fbad7c3cc01cacf4588cc",
+    "equation 27": "41c6863c6c8e025a3fdbfe23071222418fdc6c9755fc00d973319c102c926161",
+    "equation 28": "c45e64a875bf30d35c2b2f21f580708e3eb9714e72769db52f5f76720dde1b0e",
+    "equation 29": "30ff3c8f53c03165bb09d1dbfebfdabcb92bee9b2aa0ec35bb7cb5032a933664",
+    "equation 30": "6564fe015a066d95606b879b34a892a2fff4ff5090595b2bd4e5496cc2e98713",
+    "equation 31": "e821de7fa114f1b96a1fa1c414515fd951970431230901ddcf7fd2d7527d9fd6",
+    "equation 32": "3ba130735715c4e38f16dbf9f18961c1eb914747a3e835b2189310612e06b0c8",
+    "equation 33": "bfef383c6e3103ed061aec542f810ee6f571413592f2b3ba9f5f65b20476cce8",
+    "equation 34": "d1aea4b1918df03710f4afc5cf25e29d1034dc9da148fa55f26d6922c6622b41",
+    "equation 35": "c3b37fda03d515cc889f0e1f4441613755bd49b71b28e95ec912da83d5a2b8f6",
+    "equation 36": "433dab413b7ba8faa6ea55e5755e7ecdd354f65220263f035a868d3655a7630a",
+    "equation 37": "34de3906fcb26c9cce923d1434260ddb7c00a9ac9247f1eafefdda8cd52219ad",
+    "equation 38": "e98f244c27e6d117711f1793f37e0c720d2dd5650daebd04075f95629d572cc6",
+    "equation 39": "6dc41334873e9f0cf37188d3eaf591aa2e0723f1876588b53e71c0e9bd7b7125",
+    "equation 40": "14e9bb24cb23fae2093a240d4b1906dd551d0b1b98eb33a6756587fb33f64a7d",
+    "equation 41": "2248aac14f55f41b8894b8e73f3b69fbfde64b2a4b3cabc08754347b0d799f8a",
+    "equation 42": "dca7d40e26d8e56594de25e01e4458468fcd3fb414336eeeea638ef171f93904",
+    "equation 43": "3493bbb75bc5daf4c2447ca97d42604e116746974d5f94dcf9dc1548661c0e12",
+    "equation 44": "89212fe5958836a1d867ab3e5568e26cb252d04c5ce1ef1519420eebd8dc0166",
+    "equation 45": "4083801b877726690c7c33ba1cacb28ad636731e33cab76822133b11051bacc5",
+    "equation 46": "7176ff2c4f2aa3af9cc704eacaf643fd9c82b807504425f779592222cea68731",
+    "equation 47": "b84a3ce3e0ee0ae588c6f632b5f1c1f64f3a8c4d31a80516fdd03a6abd9510a6",
+    "equation 48": "0fc9d915b04077db6841daf5118b78888acedc3d77d28a7105cd395187a7a810",
+    "equation 49": "b3865e7823b728ee36bf147c9074e0dab2f77759e0007878ff9a538f25f14847",
+    "equation 50": "8dc453d7c324b95734cb83e1b616b701309e67396cf37957f45e11e3248ec7c0",
+    "equation 51": "4bcc1a76e45bc4413619efb7f3349109e33db01e4cc673fcffae1d9fc4af29d3",
+    "equation 52": "044dff1399aa72f680b10738ecc9777633174d9add7b387b81a7b65655dc9e9b",
+    "equation 53": "1df3ef3481e830ab1c820a17993fd7d4bc174457309d17af57d71b9d63d7ce35",
+    "equation 54": "fa398e6de0b5ee96ab133a42a9daaa6210c24f9a19c79f5091b8caab515f3c83",
+    "equation 55": "9e053b4d6b88a70c227f1e65c46ff076a744746986c15c1d196d1476b7b02760",
+    "equation 56": "39eed89be0aa50b0a0818836c63aa72b973ab94a001c42cbcdec98b799bf0995",
+    "equation 57": "2f84e8918d924e1b7ff5fe2aca6382f0233a012806ae32b3c843572141b5e922",
+    "equation 58": "7416ee831b7aa54b4091c874fa817172820f6710a94bc0da4a93ea2e0338ba12",
+    "equation 59": "cdcf34f0eb34271691090d59d0197aee12d5442d77dc0845be348e12219283da",
+    "equation 60": "36d75a6de97f76efada29655b628b55d0211a7f42e1af8c0468493201d0b1f9a",
+    "equation 61": "6d29995c0f8150fd1f760946f1c08a18b99e5719559961dedb4306be6ee3d033",
+    "align 1": "9d298cb2a18f90933bd92b9e8cd0cf0c73043c11024a8bf093b7598adaa001fe",
+    "align 2": "5c0a9781a2216da2f05c4970e88564646b30b3ea16f17e12cf2bb52cd8e5d101",
+    "align 3": "080668e84a507ae04c3ebc2413d26a8c650bcfe27a8b6a42eb8054b992d07201",
+    "additional 1": "315e17b397bf07e340984c8384e418a368841cfdef2feba3e228029e4add81d0",
+    "additional 2": "03c142e2430412097445fd86edf7865f37de945c54676c18f50627585907b96f",
+    "integral_proof": "3451fad63522c41c329c5e2ed2e9fccc66ba112a28c342e07e946b5ab7465e3a",
+    "five_proof": "f8dda38256c101ef6adddb591556676ce94cacda73255cf251a5de37c77d8984",
+    "power_proof": "11f320d01c5af868a83f1aa8681f806bf377dbe3c0ff352362d6b34fb8f7ddf9",
+    "intervention_proof": "3aacc02477e531c768fe08e7952b2f19f01577fa03a5ebed4a535cef90b8d43c",
+    "noise_proof": "748c825c5119d70865a0be459d7ceb40caf0c524cbe9b9bed7670d23f32a9c87",
+    "cone": "1eedb29e55680a7ed48b74e942dc31d578353e28d7f9f7977153dc2465fe9c03",
+    "refs": "21ef0e53dc587c0a49edd142d7896af52cb0fa946d8e175f585c13d2b50b784a"
+  },
+  "anchors": [
+    "ACM",
+    "ADM",
+    "Aliev",
+    "Authority",
+    "BBHReview",
+    "BC",
+    "BCE",
+    "BDLR",
+    "BFO",
+    "BGW",
+    "BK",
+    "BWGNS",
+    "BWJ",
+    "BWpositive",
+    "Baumann",
+    "Bouvel",
+    "Brown93",
+    "BrownMarolf",
+    "CBY",
+    "CJL",
+    "CJT",
+    "CaroTuza",
+    "Coverage",
+    "DA",
+    "DGTZ",
+    "DMP",
+    "DQS",
+    "DS68",
+    "Derezinski",
+    "FHKL",
+    "FMgrav",
+    "FRmult",
+    "Furedi",
+    "GS",
+    "GSdiamond",
+    "GVS",
+    "Geng",
+    "Girish",
+    "GoldinSharp",
+    "GomesHowie",
+    "Gotay",
+    "Gutt83",
+    "GuttPBW",
+    "HK",
+    "HKT",
+    "HS",
+    "Helfer",
+    "KR",
+    "Kato",
+    "Kis",
+    "Kouletsis",
+    "Kuchar74",
+    "Lavault",
+    "Leroux",
+    "Limits",
+    "Local",
+    "MR",
+    "MS",
+    "Markopoulou",
+    "Moyal",
+    "NightDUE",
+    "Nutini",
+    "OQEC",
+    "PPT",
+    "Power",
+    "Rutten",
+    "SOC",
+    "ST",
+    "Scott",
+    "Stoy",
+    "Szarek",
+    "TVcircle",
+    "TVhigher",
+    "TZ",
+    "Teitelboim73",
+    "Three",
+    "Toh",
+    "Turt",
+    "VB",
+    "W01",
+    "W02",
+    "W03",
+    "W04",
+    "W05",
+    "W06",
+    "W07",
+    "W08",
+    "W09",
+    "W10",
+    "W11",
+    "W12",
+    "W13",
+    "W14",
+    "W15",
+    "W16",
+    "W17",
+    "Walton",
+    "Wangdiamond",
+    "Wyner",
+    "ZYLB",
+    "actions",
+    "adaptive",
+    "allincreases",
+    "allowance",
+    "analytic",
+    "app:call",
+    "app:checks",
+    "app:cone",
+    "app:five",
+    "app:fourth",
+    "app:grid",
+    "app:integral",
+    "app:noise",
+    "app:regular",
+    "blocks",
+    "bracket",
+    "bundles",
+    "cartesian",
+    "central",
+    "construction",
+    "contact",
+    "cor:eight",
+    "cor:noextend",
+    "cor:pbwclocks",
+    "cor:quartets",
+    "cor:window",
+    "countable",
+    "couple",
+    "decoder",
+    "disc",
+    "e:descend",
+    "endbridge",
+    "eq:G",
+    "eq:H",
+    "eq:L",
+    "eq:LS",
+    "eq:Q",
+    "eq:R",
+    "eq:U",
+    "eq:actualproduct",
+    "eq:bracket",
+    "eq:cancel",
+    "eq:causal",
+    "eq:closure",
+    "eq:constr",
+    "eq:current17",
+    "eq:curve",
+    "eq:decomp",
+    "eq:deform",
+    "eq:det",
+    "eq:einstein",
+    "eq:field",
+    "eq:firstlaw",
+    "eq:fluidmap",
+    "eq:grad",
+    "eq:h",
+    "eq:ideal",
+    "eq:inputs",
+    "eq:inverse",
+    "eq:jac",
+    "eq:lean",
+    "eq:locF",
+    "eq:matter",
+    "eq:misses32",
+    "eq:mixture",
+    "eq:mom",
+    "eq:obs",
+    "eq:particle",
+    "eq:partition",
+    "eq:pbwexact",
+    "eq:pj",
+    "eq:prescribed",
+    "eq:project",
+    "eq:radius17",
+    "eq:read",
+    "eq:restricted",
+    "eq:shearpowers",
+    "eq:sign",
+    "eq:surface",
+    "eq:tilt",
+    "eq:triple",
+    "eq:ward",
+    "eq:zero-mode",
+    "everyjump",
+    "ex:flat",
+    "ex:geometry",
+    "fieldcover",
+    "fieldhit",
+    "fig:pair",
+    "finish",
+    "finite",
+    "finiteimpl",
+    "five",
+    "fourorders",
+    "framework",
+    "grid",
+    "gridsproof",
+    "higher",
+    "integral",
+    "intervention",
+    "jump",
+    "lem:diagonal",
+    "lem:regular",
+    "lem:spatialcontinuity",
+    "linear",
+    "mainjump",
+    "master",
+    "memory",
+    "noise",
+    "noisy",
+    "p:gain",
+    "paired",
+    "pairs",
+    "param",
+    "partition",
+    "periodic",
+    "permit",
+    "powercapture",
+    "powerinj",
+    "powers",
+    "prop:216",
+    "prop:anfree",
+    "prop:boost",
+    "prop:cancel",
+    "prop:centred",
+    "prop:corner",
+    "prop:degree",
+    "prop:gridcut",
+    "prop:layers",
+    "prop:nest",
+    "prop:parent",
+    "prop:point",
+    "quad",
+    "quadthm",
+    "realizejump",
+    "realphase",
+    "reports",
+    "reverse",
+    "sec:allclock",
+    "sec:causal",
+    "sec:constantmode",
+    "sec:corner",
+    "sec:curve",
+    "sec:exact32",
+    "sec:finitelayer",
+    "sec:form",
+    "sec:formal",
+    "sec:hist",
+    "sec:ideal",
+    "sec:lengths",
+    "sec:lift",
+    "sec:localce",
+    "sec:mixtures",
+    "sec:nested",
+    "sec:noextend",
+    "sec:num",
+    "sec:oneformal",
+    "sec:orbits",
+    "sec:pairs",
+    "sec:parent",
+    "sec:pauli",
+    "sec:pbw",
+    "sec:physics",
+    "sec:principle",
+    "sec:program",
+    "sec:qorbit",
+    "sec:record",
+    "sec:result",
+    "sec:rigid",
+    "sec:robust",
+    "sec:stability",
+    "sec:structure",
+    "sec:two",
+    "sec:wave",
+    "sec:windows",
+    "severalrows",
+    "shuf",
+    "shuffle",
+    "signs",
+    "sim",
+    "slice",
+    "stat",
+    "sun",
+    "sunbuild",
+    "sync",
+    "tensor",
+    "th:orbit",
+    "thm:anomaly",
+    "thm:closure17",
+    "thm:component",
+    "thm:cone",
+    "thm:correct",
+    "thm:current",
+    "thm:curve",
+    "thm:envelope",
+    "thm:exact32",
+    "thm:finite",
+    "thm:finiteward",
+    "thm:fluid",
+    "thm:formalstates",
+    "thm:ideal",
+    "thm:loss",
+    "thm:main",
+    "thm:oneformal",
+    "thm:particle",
+    "thm:prescribed",
+    "thm:rankgate",
+    "thm:rigid",
+    "thm:sector",
+    "thm:smoothpbw",
+    "thm:split",
+    "thm:tube",
+    "thm:twenty",
+    "thm:tworeads",
+    "thm:wave",
+    "three",
+    "transfer",
+    "transition",
+    "transversals",
+    "triangle",
+    "trichotomy",
+    "trit",
+    "universalcover",
+    "varcert",
+    "variance",
+    "window",
+    "windowlaw"
+  ]
+}

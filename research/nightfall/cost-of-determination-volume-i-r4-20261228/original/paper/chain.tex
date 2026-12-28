@@ -1,0 +1,127 @@
+\clearpage
+\subsection{A price proof inside a Sidon set}\label{sec:chain}
+In the four-report experiment one constraint could be hidden without changing the price. Can an arithmetic example force every constraint to appear? In a weak Sidon set the sums $x+y$ with $x<y$ are distinct. To make all sums with $x\le y$ distinct, delete a point from every three-term arithmetic progression. Indeed the only remaining type of collision is $x+z=2y$. Buying deletions turns each progression into a row of size three.
+
+For the connection to local differences see Ma and Tang \cite{MaTang}. We use the eleven-point seed and affine map of the reader construction credited to 7bkzb8 in \cite{NFchain}. The additional endpoint is from the thirty-point construction there. Put
+\[
+ D=(0,49,75,83,98,101,117,119,121,159,269),\qquad
+ \phi(x)=101+18x/269.
+\]
+Take $D,\phi(D),\phi^2(D)$ and $-269$, and scale by $269^2$. Each adjacent pair shares two points. Number the seed positions from $0$ to $10$. The nine progression rows within a copy are
+\[
+ \begin{array}{ccc}
+ (0,1,4)&(1,2,5)&(1,3,6)\\
+ (1,9,10)&(2,4,8)&(2,6,9)\\
+ (3,5,7)&(3,8,9)&(6,7,8).
+ \end{array}
+\]
+The extra row is $(-269,0,269)$ before scaling. The arithmetic can be checked by sorting the 435 sums of distinct points, then looking for the doubles of points in the sorted list. The sums are distinct and the matches give exactly the displayed rows in each copy and the extra row. Every four points determine at least five distances, as one can also check on the $\binom{30}4=27{,}405$ quadruples.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\n in {0/1,4/2,8/3}{
+\draw[line,thick,rounded corners=5pt] (\x,-.78) rectangle ++(4,1.56);
+\node[teal,font=\sffamily\small] at (\x+2,.35){Block \n};
+\foreach \k in {0,...,6}{\fill[teal](\x+1.04+.32*\k,-.28)circle(2pt);}}
+\foreach \x in {0,4,8,12}{\foreach \y in {-.3,.3}{\fill[copper](\x,\y)circle(3pt);}}
+\draw[copper] (0,.3)--(-1,0)--(0,-.3);
+\fill[copper](-1,0)circle(3pt);
+\end{tikzpicture}
+\end{center}
+\figline{Thirty labels.}{Each block has seven private labels and two boundary pairs. Positions $5,7$ on its right are positions $0,10$ in the next block. The extra point at left belongs to just one row.}
+
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Demand & Price & Proof & Shortest proofs & Complete\\[-2pt]
+$q$ & $C_q$ & $H_q$ & $N_q$ & $h_{\rm all}$\\\midrule
+1 &13&28&1&28\\
+2 &21&21&4&28\\
+3 &30&13&3,507&13\\\bottomrule
+\end{tabular*}\par
+\smallskip
+
+The largest Sidon subset has $30-13=17$ points. At demand two the price and proof length are both 21, although even a shortest proof misses failures. Any two rows meet in at most one position. Omitting two points of a row therefore exposes that row alone. At demand three a proof must force every label and is automatically complete.
+
+\clearpage
+\subsection{The effect of joining two boundary pairs}\label{chain:proof}
+Use $m\ge1$ abstract copies of the nine rows above, with the indicated identifications and the extra row on the left. The construction has $9m+3$ labels. The arithmetic realization for every length follows in Section~\ref{chain:arithmetic}.
+
+\begin{bridge}[Proof costs along the chain]\label{m:chain}
+Write $m=3j+r$ with $0\le r<3$. For this row system,
+\[
+\begin{array}{c|ccc}
+ q&C_q&H_q&N_q\\ \hline
+ 1&4m+1&9m+1&1\\
+ 2&6m+j+2&5m+5j+1&4^j\binom{2j+r}{r}\\
+ 3&9m+3&4m+1&u_m
+\end{array}
+\]
+where $u_0,u_1,u_2,u_3=1,11,199,3507$ respectively and
+$u_{n+4}=17u_{n+3}+12u_{n+2}-9u_{n+1}-6u_n$ for $n\ge0$.
+\end{bridge}
+
+\pp{Proof by a finite recurrence} A list of retained rows forces some minimum price. Maximizing this price over all lists gives $C_q$, since retaining every row is allowed. Break a tie by minimizing the number of rows. Count all lists with that pair of values. In particular a tied purchase is never counted as another proof.
+
+A pair has four states $0,1,2,3$, the masks for neither, first, second or both purchased. Write $|a|$ for the number of purchased positions. For a subset $F$ of the nine rows form the matrix
+\[
+ M_F(a,b)=\min\{|U|-|b|:\ U\subseteq[0,10]\cap\Z,\ U
+      \text{ has boundaries }a,b,\ |U\cap E|\ge q\ (E\in F)\}.
+\]
+Use $+\infty$ for impossibility. For a prefix of retained rows let $x_a$ be the least price with outgoing pair $a$, excluding the price of that pair. Start with $x_a=0$ if the extra row is dropped. If retained, use $\max(0,q-|a|)$ when this is at most one, and infinity otherwise. The update and final price are
+\[
+             x'_b=\min_a (x_a+M_F(a,b)),\qquad
+             c(x)=\min_b (x_b+|b|).
+\]
+The boundary contains every shared label. Consequently two purchases with the same boundary have exactly the same available continuations.
+
+\pp{Keeping the right ties} Store $s=x-x_3\mathbf1$ and the pair $(x_3,-h)$, where $h$ rows have been retained. At each $s$ keep the lexicographically largest pair and the sum of its multiplicities. This discards no optimum. With a common continuation an additive difference between cost vectors persists unchanged, and so does a difference in row counts. Every list has a unique decomposition into the extra-row choice and its block sublists.
+
+\clearpage
+\subsection{A finite certificate for every chain length}\label{chain:cycle}
+Here are the finite comparisons that close the induction. To reproduce an update for a normalized state $s$, loop over the 512 sublists $F$ and compute $v_b=\min_a(s_a+M_F(a,b))$. Send the old pair plus $(v_3,-|F|)$ to $v-v_3\mathbf1$. Initialize each extra-row choice with multiplicity one. The table gives a repeat of the entire map of states to pairs up to a common translation. Counts are handled below.
+\[
+\begin{array}{c|r|c|c|c}
+ q&\text{states}&\text{lengths compared}&\text{translation}&
+       \text{winning }(s_0,s_1,s_2,s_3)\\\hline
+ 1&10&2,\ 3&(4,-9)&(1,0,0,0)\\
+ 2&13&3,\ 6&(19,-20)&(\infty,1,1,0)\\
+ 3&4 &1,\ 2&(9,-4)&(\infty,\infty,\infty,0)
+\end{array}
+\]
+Translations commute with the update. For $q=2$ the initial pairs $(C_q,H_q)$ at lengths $1$ through $5$ are $(8,6),(14,11),(21,21),(27,26),(33,31)$. For $q=1$ they start at $(5,10),(9,19)$ and for $q=3$ at $(12,5)$. The repeats prove the price and length formulas. At demand one the row count itself forces uniqueness.
+
+\pp{Counting the ties} Order states lexicographically, infinity last. At a step let $W$ have entry $W_{ts}$ equal to the number of sublists from $s$ tied for the winning pair at $t$. This multiplies the column of counts. At demand two write $W_4,W_5,W_6$ for the three steps after length three, $M=W_6W_5W_4$, and $e$ for the row selecting the winning state. The same finite comparison gives
+\[
+ L=\begin{pmatrix}e\\eW_4\\eW_5W_4\end{pmatrix},
+ \quad L_{\{7,9,10\}}=
+ \begin{pmatrix}0&0&1\\0&2&1\\2&4&1\end{pmatrix},
+ \quad LM=\begin{pmatrix}4&0&0\\8&4&0\\12&8&4\end{pmatrix}L .
+\]
+Here the indicated columns are one-based and all others vanish. Acting on the counts at length three gives $(4,12,24)^\top$. Substitution of the binomial formula verifies this recurrence and the first two lengths have one proof each. At demand three the recurring matrix is
+\[
+ \begin{pmatrix}2&1&1&4\\3&1&2&6\\4&2&3&7\\8&3&4&11\end{pmatrix}.
+\]
+Its characteristic polynomial gives the stated recurrence from $n=1$. Directly $u_4=61{,}902$, which gives the step at zero. This completes the induction.\qedx
+
+\refnote{The finite comparisons use only subsets of the eleven positions. Appendix~G gives both a forward computation and a check that counts omissions from the opposite end.}
+
+\clearpage
+\subsection{Why the arithmetic has exactly these rows}\label{chain:arithmetic}
+The localization argument for the reader's seed \cite{seed,seedlocal} permits us to interpret every length of the preceding calculation. Write
+\[
+     D_m=\bigcup_{i=0}^{m-1}\phi^i(D),\qquad
+     B_m=D_m\cup\{-269\}.
+\]
+The points of $D_m$ lie in $[0,269]$ and have denominators dividing powers of 269. Thus if $18u/269$ is an integer for a signed sum $u$ of these points, $u$ is an integer multiple of 269. This follows by clearing denominators and using $\gcd(18,269)=1$.
+
+\pp{The seams} The only integer points of $\phi(D_{m-1})$ are 101 and 119. They are the images of $0,269$. Hence each new block adds nine points. Examine an equality of two pair sums in $D_m=D\cup\phi(D_{m-1})$, allowing repeated summands. Count the terms strictly inside the inner copy, meaning the noninteger terms.
+
+\begin{itemize}
+\item One noninteger term is impossible. With two on opposite sides, their difference would be an integer strictly between $-18$ and $18$ divisible by 18. Thus they cancel.
+\item With two on the same side their sum must be 220, so their preimages sum to 269. In $D_{m-1}$ the only such pair is $0,269$. Indeed a pair with one integer and one noninteger is impossible, two nonintegers sum to less than 238, and the seed itself has only this pair.
+\item With three noninteger terms the remaining point is $101+18u/269$ with $-269<u<538$. It must be 101 or 119, so the entire relation belongs to the inner copy. Four noninteger terms already lie there.
+\end{itemize}
+
+The seed has distinct sums on unequal pairs and the nine displayed progressions, by checking its 55 strict sums. Induction now localizes every nontrivial sum relation. The additional endpoint can contribute only $-269+269=0+0$ by the interval bounds. Thus $B_m$ is weak Sidon with precisely the prescribed triples. The seed triples meet in at most one point per pair. No seed triple contains both incoming positions or both outgoing positions. The same intersection bound therefore holds across the seams and at the extra endpoint. Repetition of a distance on four distinct endpoints would violate weak Sidonicity. Two repetitions on shared endpoints would give two triples inside four points. This proves the five-distance property.
+
+\pp{What the deletion price buys} A maximum Sidon subset of $B_m$ has $(9m+3)-(4m+1)=5m+2$ points. The limiting fraction $5/9$ comes from the original construction. The demand calculation distinguishes the number of deletions from the number of progression constraints needed to force them.

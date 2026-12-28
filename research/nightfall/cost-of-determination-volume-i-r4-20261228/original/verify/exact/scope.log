@@ -1,0 +1,4 @@
+14.4 internal support estimate: first valid m=2, checked 1..1000
+14.1 rational binomial power tests: 3792
+25.3 transcript masks: 1755 slot and price cases: 864 including ties and empty batches
+39.3 weighted cycle profiles: 336 including constant and mean-zero tests and scalar correction

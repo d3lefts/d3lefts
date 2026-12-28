@@ -1,0 +1,4 @@
+PASS 5 12 terms 1066 points 1365
+PASS corrupted integer witness rejected
+PASS 6 14 terms 1699 points 2380
+PASS corrupted integer witness rejected

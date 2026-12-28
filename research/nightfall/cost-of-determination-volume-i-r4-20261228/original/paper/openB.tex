@@ -1,0 +1,30 @@
+\begin{teach}
+\question{Can a collection of local reports answer a question that no one of them can answer alone?}
+
+Imagine nine sites arranged in a square. A laboratory can hand you a report on a region. Once you have the report, every smaller region inside it is free. You need information about each of the nine rectangles formed by choosing two rows and two columns.
+
+\lesson{Pack the rectangles into strips}
+\begin{center}
+\begin{tikzpicture}[x=.62cm,y=.62cm]
+\foreach \k in {0,1,2}{
+\begin{scope}[xshift=\k*4.65cm]
+\foreach \i in {0,1,2}\foreach \j in {0,1,2}{
+\ifnum\j=\k \filldraw[fill=light,draw=line,rounded corners=1.5pt] (\i,\j)rectangle++(.88,.88);
+\else\fill[teal,rounded corners=1.5pt](\i,\j)rectangle++(.88,.88);\fi}
+\node[font=\sffamily\small,slate] at (1.43,-.65){Strip \the\numexpr\k+1\relax};
+\end{scope}}
+\foreach \j in {1,2}\foreach \i in {0,2}{\fill[white](\i+.44,\j+.44)circle(4pt);}
+\end{tikzpicture}
+\end{center}
+\figline{A cover by three strips.}{The four white dots mark one rectangle. Changing the selected columns gives the other two rectangles in the same strip.}
+
+Each strip contains all three column choices for one pair of rows. Three parallel strips therefore suffice. To prove optimality we need a restriction on which larger reports are available. Otherwise we could buy the whole square once.
+
+The catalogue in Section~6 forbids six particular supports and any region containing one. Under this rule an eligible region carries at most three rectangles. The capacity bound of three reports now agrees with the construction.
+
+\lesson{Leave room for a later question}
+A strip may be enlarged by one of the three sites outside it. With two orientations and four choices for each strip, there are $2\cdot4^3=128$ optimal triples for the static rectangle problem. Suppose the laboratory can announce a further operation after the purchase. Section~9 shows that every strip must then have been enlarged. Only $2\cdot3^3=54$ of the triples remain.
+
+The price is still three. Reporting only the price would hide the loss of seventy-four designs.
+\end{teach}
+\route{Partial trace, Pauli products and incidence counting.}{Changing the operation after buying the reports changes which distinctions the record has to preserve.}

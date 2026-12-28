@@ -1,0 +1,4 @@
+Cover-derived maximal incomplete lists: 2
+Positive price vectors tested: 19683 forcing completeness: 9333 ties at threshold: 6561
+Quadratic slope example: alternating signs, cyclic closure and radial factor verified symbolically.
+One-coordinate horizontal example: nonzero divergence with vanishing integral.

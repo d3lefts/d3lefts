@@ -1,0 +1,15 @@
+PASS discount
+PASS radius
+PASS restrictions
+PASS blocks
+PASS diagonals
+PASS direct
+PASS dual
+PASS witness
+PASS check_witness
+PASS erasures
+PASS rational and integer checks
+PASS one-edit dependency
+PASS direct two-edit plane ranks including p=6
+PASS six rank comparisons and rejection of a false full-rank claim
+PASS full

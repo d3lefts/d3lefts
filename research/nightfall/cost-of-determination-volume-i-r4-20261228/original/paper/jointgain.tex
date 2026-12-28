@@ -1,0 +1,26 @@
+\subsection{A prediction invisible on every proper subset}\label{sld:gain}
+The product of fair signs makes one row out of all the labels. There is a quantum version in which the size of the gain, as well as its support, is computable \cite{NFsld}. For a register with average density $b>0$ and score $A=\avg[f(X)\rho_X]$ for a centered real target, put $J_b(Y)=(bY+Yb)/2$. The optimal reduction in mean squared error is
+\[
+                     G=\Tr A J_b^{-1}(A).
+\]
+Indeed, for measurement effects $E_y$ summing to the identity and real estimates $y$, let $Y=\sum yE_y$. Then $\sum y^2E_y-Y^2=\sum(yI-Y)E_y(yI-Y)\ge0$. The gain is at most $2\Tr AY-\Tr bY^2$, with equality for the spectral measurement of $Y$. Completing the square gives $J_b(Y)=A$, the scalar estimation rule of Personick \cite{Personick}. The same inequality holds for integrated effects with finite second moment.
+
+\begin{bridge}[Sharp comparison for product registers]\label{m:sld}
+For faithful density matrices $b_i$ with condition numbers $\kappa_i$,
+\[
+ J_{\otimes_i b_i}^{-1}\succeq
+ \frac{2^{1-d}\prod_{i=1}^d(1+\kappa_i)}{1+\prod_{i=1}^d\kappa_i}
+       \bigotimes_{i=1}^d J_{b_i}^{-1}.
+\]
+The constant is best for each tuple, in Hilbert--Schmidt order.
+\end{bridge}
+\begin{proof}
+Diagonalize each $b_i$. On a tensor matrix unit with local row and column eigenvalues $\alpha_i,\beta_i$, the ratio is $\prod_i\cosh t_i/\cosh(\sum_i t_i)$ where $t_i=\frac12\log(\alpha_i/\beta_i)$. Replacing $t_i$ by $|t_i|$ only decreases it. In the positive orthant its logarithmic derivative is $\tanh t_i-\tanh(\sum_j t_j)\le0$. Pairing maximal with minimal eigenvectors in every factor attains the bound, also on the Hermitian sum with the adjoint.
+\end{proof}
+
+\pp{A physical equality case} Let the $X_i$ be independent uniform trits, $\omega=e^{2\pi i/3}$ and $f=\Re\,\omega^{\sum X_i}$. At site $i$ supply
+\[
+ \rho_{i,x}=\begin{pmatrix}p_i&r_i\omega^{-x}\\r_i\omega^x&q_i\end{pmatrix},
+ \qquad p_i+q_i=1,\quad p_i\ge q_i>0,\quad 0<r_i^2<p_iq_i .
+\]
+Every proper subset has zero score by averaging a missing character. On all sites only the two opposite corner entries of $A$ survive, each equal to $\prod_i r_i/2$. Hence $G=\prod_i r_i^2/(\prod_i p_i+\prod_i q_i)$. The normalized local sine and cosine have orthogonal scores of squared Hilbert--Schmidt norm $r_i^2$, and $J_{b_i}^{-1}$ doubles each. Dividing $G$ by $\operatorname{Var}(f)\prod_i(2r_i^2)$ with $\operatorname{Var}(f)=1/2$ gives the displayed constant. Every gain threshold strictly between zero and $G$ forces every site.

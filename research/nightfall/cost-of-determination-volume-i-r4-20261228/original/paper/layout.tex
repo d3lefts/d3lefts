@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=24.5mm,right=24.5mm,top=26mm,bottom=25mm,headheight=24pt,headsep=7.2mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs,tabularx,graphicx,xcolor,titlesec,fancyhdr,needspace,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[shortlabels]{enumitem}
+\usepackage{mathpazo}
+\usepackage{xurl,hyperref}
+
+% Colours
+\definecolor{ink}{HTML}{15283B}\definecolor{teal}{HTML}{086762}\definecolor{slate}{HTML}{475D71}
+\definecolor{light}{HTML}{EDF5F4}\definecolor{ochre}{HTML}{AD4A21}\definecolor{mist}{HTML}{EAF4F2}
+\definecolor{line}{HTML}{C5D7DA}\definecolor{copper}{HTML}{9D441D}
+\definecolor{gold}{HTML}{EAB567}\definecolor{aqua}{HTML}{77DDC7}
+
+% Document data and reproducible PDF output
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfdisplaydoctitle=true,
+ bookmarksnumbered,bookmarksopen,bookmarksopenlevel=0,
+ pdftitle={The Cost of Determination},pdfauthor={Devin J. Wright},
+ pdfsubject={Recovery, optimal experiments and the limits of finite evidence. Volume I, 2026 research monograph, revision 4}}
+\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15
+\urlstyle{same}
+
+% Statements and stable cross-references.
+\newtheoremstyle{plaincr}{8pt plus 2pt minus 1.5pt}{5pt plus 1pt minus 1pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont\bfseries\color{teal}#3}}
+\theoremstyle{plaincr}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{bridge}{Proposition}
+\renewcommand{\thebridge}{M\arabic{bridge}}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\res}[3]{\par\Needspace{4\baselineskip}\addvspace{6pt}\noindent\refstepcounter{theorem}\label{res:#2}\textbf{\color{ink}#1~\thetheorem#3.}\enspace}
+\newcommand{\uhead}[2]{\subsection{#2}\label{unit:#1}}
+\newcommand{\loc}[1]{\S\ref{unit:#1}}
+\newcommand{\pf}{\par\addvspace{5pt}\noindent\textit{Proof.}\enspace}
+\newcommand{\qedx}{\hfill$\square$}
+\newcommand{\st}[1]{\textsf{\bfseries\color{copper}#1}\enspace}
+\newcommand{\reg}[1]{\cite{W#1}}
+
+% Number systems, spaces and operators
+\newcommand{\R}{\mathbb R}\newcommand{\RR}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\FF}{\mathbb F}
+\newcommand{\avg}{\mathbb E}\newcommand{\one}{\mathbf 1}\newcommand{\co}{C^\infty_c}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}\newcommand{\supp}{\operatorname{supp}}\newcommand{\im}{\operatorname{im}}
+\newcommand{\Sym}{\operatorname{Sym}}\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\sgn}{\operatorname{sgn}}\newcommand{\dist}{\operatorname{dist}}\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}\newcommand{\no}[1]{\lVert #1\rVert_\omega}
+\newcommand{\llbracket}{\mathopen{[\mkern-3.2mu[}}\newcommand{\rrbracket}{\mathclose{]\mkern-3.2mu]}}
+\newcommand{\dd}{\mathrm d}\newcommand{\p}{\partial}\newcommand{\ad}{\delta}
+\newcommand{\Lie}{\mathcal L}\newcommand{\lie}{\mathfrak g}
+\newcommand{\Ham}{\mathcal H}\newcommand{\Mom}{\mathcal J}\newcommand{\ee}{\mathcal E}\newcommand{\cE}{\mathcal{E}}
+\newcommand{\HHs}{H_{\rm s}}
+
+% Text, formulae, and headings
+\linespread{1.055}
+\setlength{\parskip}{2.2pt plus .5pt minus .7pt}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.55em}
+\setlength{\tabcolsep}{5.4pt}\renewcommand{\arraystretch}{1.18}
+\raggedbottom\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=8000
+\setlist{leftmargin=*,topsep=4pt,itemsep=2pt,partopsep=0pt,parsep=0pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\titleformat{\section}{\color{ink}\fontsize{16.5}{20}\selectfont\bfseries\raggedright}{\color{teal}\thesection}{.7em}{}
+\titleformat{\subsection}{\large\color{teal}\bfseries\raggedright}{\thesubsection}{.72em}{}
+\titlespacing*{\section}{0pt}{17pt plus 2pt minus 3pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{4.5pt}
+\setcounter{tocdepth}{1}
+\let\fullsection\section
+\renewcommand{\section}{\par\Needspace{9.7\baselineskip}\fullsection}
+\let\fullsubsection\subsection
+\renewcommand{\subsection}{\par\Needspace{6.6\baselineskip}\fullsubsection}
+\makeatletter
+\g@addto@macro\normalsize{%
+\abovedisplayskip 7.2pt plus 1.6pt minus 2pt
+\belowdisplayskip 7.2pt plus 1.6pt minus 2pt
+\abovedisplayshortskip 3.5pt plus 1.2pt minus 1pt
+\belowdisplayshortskip 5pt plus 1.4pt minus 1pt
+\setlength{\topsep}{5pt plus 1.5pt minus 1pt}}
+\AtBeginDocument{\normalsize}
+\makeatother
+\setlength{\jot}{3.4pt}
+\newcommand{\qhead}[1]{\par\Needspace{3.6\baselineskip}\addvspace{6pt}\noindent{\bfseries\color{ink}#1}\enspace}
+\newcommand{\pp}[1]{\par\Needspace{3.6\baselineskip}\addvspace{6pt}\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\sub}[1]{\par\Needspace{3.6\baselineskip}\addvspace{6pt}\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\refnote}[1]{\par\addvspace{3pt}\noindent{\small\color{slate}#1\par}}
+\newcommand{\note}[1]{\par\addvspace{3pt}\noindent{\color{slate}#1\par}}
+
+
+\newcommand{\smallcap}[1]{{\color{teal}\sffamily\bfseries\footnotesize\textls[95]{#1}}}
+\newcommand{\caps}[1]{{\sffamily\bfseries\fontsize{8.7}{10}\selectfont\textls[105]{#1}}}
+\newcommand{\mini}[1]{{\sffamily\small\color{slate}#1}}
+\newcommand{\bd}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\gridmark}[2]{\begin{tikzpicture}[x=#1,y=#1,baseline=-0.5ex]
+\foreach \x in {0,...,2} \foreach \y in {0,...,2}{\draw[draw=line,thin,rounded corners=.55pt] (\x,\y) rectangle ++(.84,.84);}
+\foreach \x/\y in {#2} {\fill[teal,rounded corners=.55pt] (\x,\y) rectangle ++(.84,.84);}
+\end{tikzpicture}}
+\newcommand{\fourgrid}{\gridmark{.45cm}{0/2,1/2,0/0,1/0}}
+\newcommand{\sixgrid}{\gridmark{.45cm}{0/2,1/2,0/1,2/1,1/0,2/0}}
+
+% Running heads and part openings
+\newcommand{\folio}{\sffamily\bfseries\small\color{ink}\thepage}
+\newcommand{\bookfoot}{\fancyfoot[L]{\sffamily\footnotesize\color{slate}Devin J. Wright}\fancyfoot[R]{\folio}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{slate}\small\itshape The Cost of Determination}
+\fancyhead[R]{\color{teal}\caps{\rightmark}}
+\bookfoot
+\renewcommand{\sectionmark}[1]{}\renewcommand{\subsectionmark}[1]{}
+\renewcommand{\headrule}{\hbox to \headwidth{\color{line}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{opener}{\fancyhf{}\bookfoot\renewcommand{\headrule}{}}
+\newcommand{\partlabel}[1]{{\color{teal}\sffamily\bfseries\fontsize{9.4}{11}\selectfont\textls[150]{#1}}}
+\newcommand{\parttitle}[1]{{\raggedright\color{ink}\fontsize{23}{27}\selectfont\bfseries #1\par}}
+\newcommand{\partline}{\par\vspace{9pt}\noindent{\color{teal}\rule[4pt]{27pt}{1.6pt}}\hspace{5pt}{\color{line}\rule[4.55pt]{\dimexpr\linewidth-32pt}{.5pt}}\par}
+\newcommand{\opening}[4]{\clearpage\thispagestyle{opener}
+\phantomsection\addcontentsline{toc}{part}{#1\texorpdfstring{\enspace}{ }#3}
+\markboth{#2}{#2}
+\noindent\partlabel{#4}\par\vspace{7pt}
+\parttitle{#3}\partline\nopagebreak}
+\newcommand{\groupstart}[3]{\opening{#1}{#2}{#3}{PART #1}}
+\newcommand{\study}[3]{\opening{Study #1}{#2}{#3}{STUDY #1}}
+\newcommand{\technical}{\appendix\opening{A--H}{PROOFS AND CERTIFICATES}{Proofs and certificates}{APPENDICES}}
+\newcommand{\applabel}[1]{Appendix~\ref{#1}}
+\makeatletter
+\renewcommand*\l@part[2]{\par\addvspace{11pt}\begingroup\color{ink}\noindent{\fontsize{12.5}{15}\bfseries\selectfont #1}\par\endgroup\nobreak\vspace{3.5pt}}
+\renewcommand*\l@section[2]{\par\addvspace{3.2pt}\begingroup\noindent
+\def\numberline##1{\makebox[2.2em][l]{\sffamily\small\color{teal}##1}}%
+\hspace*{1.15em}#1\nobreak\hspace{7pt}{\color{line}\leaders\hbox to 4.5pt{\hss.\hss}\hfill}\nobreak\makebox[2.1em][r]{\small\sffamily\color{slate}#2}\par\endgroup}
+\newcommand{\navigation}{\@starttoc{toc}}
+\makeatother
+\newcommand{\contentshead}[2]{\clearpage\thispagestyle{opener}\pdfbookmark[0]{Contents / #1}{#2}
+\noindent\partlabel{CONTENTS}\par\vspace{6pt}\parttitle{#1}\partline}
+\newcommand{\morecontents}{\contentshead{Studies and appendices}{studiescontents}}
+
+\input{bookstyle}
+
+\input{attach}

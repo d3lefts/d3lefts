@@ -1,0 +1,20 @@
+\subpage{CONCLUSION}{A one-cent test}{bk:cent}{CONCLUSION}
+\begin{teach}
+Leave the first eight reports at a dollar each. Mark report 9 down to 99 cents. The price of meeting every row five times is still eight dollars. The buyer has no use for the discount. The author of a proof does.
+
+The purchase $S$ in the diagram costs \$7.99 now. It still passes $A,C$. The other seventeen incomplete pairs also let the buyer substitute report 9 for a required report. Of the nineteen pairs that proved the price, only the copper pair survives.
+
+\lesson{Which rows does the discount force?}
+Write $I=[9]$. At positive prices $w_i$ the true price is $c=\sum_{i=1}^8 w_i$. Consider the nine mixed pairs containing $A$ that proved the unit price. Each forces all of $A$ and three of $\{6,7,8,9\}$. Its six-set contains two members of $A$ and all four outsiders. An optimal buyer omits a most expensive outsider, so the underestimate is
+\[
+     \left(\max_{i\in B\setminus A}w_i-w_9\right)_+ .
+\]
+Exchange $A$ and $B$ for the other nine mixed pairs. In fact \emph{every direct proof of the price, of any length, is complete} precisely when
+\[
+ w_9<\min\left\{\max_{i\in A\setminus B}w_i,\ \max_{i\in B\setminus A}w_i\right\}.
+\]
+To see why, omit row $A$ and drop a most expensive $i\in A\setminus B$ from $I$. The remaining eight labels meet $B$ five times and every six-set at least five times. They cost $c+w_9-w_i<c$ under the displayed condition. Thus $A$ is indispensable. So is $B$, by symmetry, and the two suffice for completeness. If the condition fails, one of the mixed pairs proves the price while admitting a failure, even at equality.
+
+\colrule
+At dollar prices both maxima equal one. A discount $0<\delta<1$ on report 9 alone defeats all eighteen incomplete pairs by exactly $\delta$. The same failure that tied the best purchase now undercuts it.
+\end{teach}

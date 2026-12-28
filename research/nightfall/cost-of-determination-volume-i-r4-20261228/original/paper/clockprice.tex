@@ -1,0 +1,54 @@
+\clearpage
+\subsection{The price of proving a clock design sufficient}\label{clock:price}
+In the inverse problem the unknown is the whole linear response $a$. Choose $N$ distinct nodes in the polynomial design of Theorem~\ref{thm:loss}. The line is reported faithfully to the decoder but is unknown when purchasing pairs. Let $d=2h$, $q=1+e_0+2t_0$ and $N\ge h+q$. A witness specifies a line and two distinct responses. Count one witness per disagreement row, as in Section~\ref{trichotomy}. The same line is used on both sides of each comparison.
+
+\begin{bridge}[The disagreement rows of the clock]\label{m:clock}
+The minimal rows are exactly $[N]\setminus J$ for $|J|=h$. Buying the $h+q$ cheapest labels is optimal for nonnegative prices. At unit prices the shortest proof and the shortest complete test have equal size. Their common value is the fewest $h$-sets needed so that each $(h+q-1)$-set contains one. For first jets $h=2$. Writing $N=uq+v$, $0\le v<q$, this becomes
+\[
+              C_q=q+2,\qquad
+              H_q=h_{\rm all}=(q-v)\binom u2+v\binom{u+1}2 .
+\]
+\end{bridge}
+\begin{proof}
+Every $h$-set $J$ fails at some line by the rank obstruction in Theorem~\ref{thm:finite}. Choose a nonzero kernel response there and compare it with zero. It must differ at every other node, since any $h+1$ suffice at the very same line. Conversely agreement on $h+1$ nodes is impossible for distinct responses. Every other row thus contains a displayed one. Replacing a witness by a contained row only strengthens its exclusions. Erasing and splitting the differing blocks gives the demand $q$.
+
+A size-$k$ purchase has minimum hit count $\max(0,k-h)$. At unit prices every failure is cheaper than the optimum. On the largest failing layer a purchase is rejected by $[N]\setminus J$ exactly when it contains $J$. Rejecting the whole layer catches all its subsets.
+
+For $h=2$ the selected pairs form a graph with independence number at most $q$. Equivalently the missing pairs contain no clique on $q+1$ vertices. In that complement take a vertex of maximum degree $b$. Its neighbourhood has no $q$-clique. At most $(N-b)b$ edges touch the remaining vertices, by the degree bound. Inducting on $q$ starting with an edgeless graph bounds the edge count by that of a complete $q$-partite graph, with one class of size $N-b$. Balancing the class sizes maximizes the count. Selecting the within-class pairs attains the formula.
+\end{proof}
+
+\clearpage
+\subsection{The two nine-label experiments}\label{clock:nine}
+\begin{teach}
+Take nine affine probes. A label buys one projected response to two profiles. The possible direction of the momentum is what makes the lower bound sharp. A proof is allowed to use different adverse directions against different purchases because the design was fixed before that direction was known.
+
+\begin{center}
+\begin{tikzpicture}[x=.85cm,y=.78cm]
+\foreach \k/\l in {0/{One hit},1/{Three hits},2/{Five hits}}{
+\begin{scope}[xshift=4.9cm*\k]
+\foreach \i in {0,...,8}{
+\coordinate (p\i) at ({90-40*\i}:1.78);}
+\foreach \i in {0,...,7}{\foreach \j in {0,...,8}{
+\ifnum\i<\j
+\pgfmathtruncatemacro{\same}{(\k==0)||(\k==1&&int(\i/3)==int(\j/3))||(\k==2&&int(\i/2)==int(\j/2))}
+\ifnum\same=1\draw[teal!72,thick] (p\i)--(p\j);\fi\fi}}
+\foreach \i in {0,...,8}{\fill[white](p\i)circle(4pt);\fill[copper](p\i)circle(2.7pt);}
+\node[ink,font=\sffamily\small] at (0,-2.32){\l};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\figline{Pairs on which two responses agree.}{An edge means the proof keeps the row complementary to its endpoints. At three hits, every four purchased vertices contain a pair from the same group. At five hits the four disjoint edges suffice.}
+\[
+\begin{array}{c|rr|rr}
+ &\multicolumn{2}{c|}{\text{nine clock probes}}&
+   \multicolumn{2}{c}{\text{nine cover reports}}\\
+ q&C_q&H_q&C_q&H_q\\\hline
+ 1&3&36&4&78\\
+ 5&7&4&8&2
+\end{array}
+\]
+At demand five a six-probe failure has to contain both ends of one of the four chosen edges. Avoiding one end of each leaves at most five probes. By contrast the mixed pair on the title-page catalogue can accept a failure of size eight. The difference lies in the largest failing purchases.
+
+\lesson{From a point to a law}
+This count prices recovery of an arbitrary first-jet response at a point. Requiring the resulting order defect to vanish at every point gives a test of the schedules. Extending the test over an open family of initial data gives the variations needed to constrain a Hamiltonian. A single successful reconstruction supplies none of those variations. The change of domain is the essential step in the next three sections.
+\end{teach}

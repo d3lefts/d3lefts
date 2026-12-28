@@ -1,0 +1,4 @@
+p 13 a 16 choices 2744 Cp 29 C1 17 private counts [153, 153, 153] complements 601079931 H1 601079934 Hp 3 ratio 200359978
+largest competing layer or size (cap, layer, size) (Fraction(188574240, 1), 17, 3)
+p 14 a 14 choices 14400 Cp 28 C1 15 private counts [120, 120] complements 471435360 H1 471435362 Hp 2 ratio 235717681
+largest competing layer or size (cap, layer, size) (Fraction(200360130, 1), 16, 3)

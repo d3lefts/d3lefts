@@ -1,0 +1,26 @@
+\begin{teach}
+\question{If you can meet any finite list of requirements, can you meet them all at once?}
+
+Write the inequalities $x\ge1,\ x\ge2,\ldots$ on separate cards. Give a friend as many cards as you like, but only finitely many. The largest number on a card is a solution. No real number works for the entire deck.
+
+\lesson{Where the solutions go}
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=.63cm,>=Latex]
+\foreach \y/\n in {4/1,3/2,2/3,1/4}{
+\draw[line](0,\y)--(6.7,\y);
+\draw[very thick,teal,->](\n,\y)--(6.7,\y);
+\fill[copper](\n,\y)circle(3pt);
+\node[anchor=east,font=\small]at(-.2,\y){$x\ge\n$};}
+\foreach \n in {1,...,6}{\node[slate,font=\small]at(\n,.24){$\n$};}
+\end{tikzpicture}
+\end{center}
+\figline{A decreasing sequence.}{The teal rays are the possible choices after each new card. Every fixed candidate eventually falls to the left of a copper endpoint.}
+
+Now suppose the chosen solutions stay in one bounded interval. A common bound would put all the closed constraints inside a compact set. The finite intersection property would then give a common point.
+
+\lesson{What replaces a bound on a number?}
+A state assigns an expectation to every word in a collection of operators. Positivity requires $\omega(w^*w)\ge0$. If we can bound this quantity separately for every fixed word, uniformly over the finite lists, we recover a compactness argument. There need be no single bound shared by different words.
+
+Theorem~\ref{thm:wave} explains why this is impossible for the specified field and spatial motions in dimension at least two. Section~22 constructs solutions for the finite lists. Section~23 returns to the cover of this book, using variance to price a finite experiment.
+\end{teach}
+\route{Smooth tests, Hilbert spaces, compactness and Baire category.}{The middle row on page~\linkpage{fm:first} will distinguish a finite price proof from a countable complete test.}

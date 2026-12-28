@@ -1,0 +1,910 @@
+\section{A test using lengths alone}\label{sec:result}
+Starting from the event records of \cite{NightDUE}, we ask what the length data alone identify before one assumes a metric dynamics. Equal lengths after two schedules may conceal different momenta or matter fields. In the comparison of Section~\ref{sec:lengths}, a common tilt changes the slope of the reading surface at fixed local reading. The response of squared length measures the clock shift. Spatial momentum then relates this response to the order of the preceding advances. The later curvature experiment assumes an available metric and calibrated proper times.
+
+\pp{What lengths can determine} A length comparison on a single solution tests an order of operations on that solution. Inferring a law requires the comparison on an open set of records. We first specify the Hamiltonian dependence and permitted variations, then derive a condition for a common metric. The inference of the gravitational density also uses the independent matter variations of Section~\ref{sec:form}. The construction of actual short-time solutions comes in Section~\ref{sec:causal}.
+
+\subsection{The canonical record}\label{sec:record}
+Let $\Sigma$ be a connected three-manifold of material labels. An instant is a smooth reading profile $\tau:\Sigma\to\R$. At an event $(x,\tau(x))$ its graph has tangents $E_i=\partial_i+\tau_i\partial_t$, where $\tau_i=\partial_i\tau$. There is initially no metric on $\Sigma\times\R$.
+
+On $\Sigma$ use the positive spatial metric $q_{ij}$ and its symmetric conjugate density $p^{ij}$ together with canonical matter pairs. Write $s=\sqrt{\det q}$ and use the canonical Poisson bracket with $\{q_{ij},p^{kl}\}=\delta^k_{(i}\delta^l_{j)}\delta$. All smearings and variations have compact support in the interior. A constant or polynomial germ always has a cutoff. Use natural local expressions under changes of spatial coordinates, without fixed tensors or distinguished orientation. Write
+\begin{equation}\label{eq:inputs}
+ \Mom(\eta)=\int\eta^ij_i,\qquad
+ j_i=-2\nabla_kp^k{}_i+j_{{\rm m}i},\qquad
+ \ee(n)=\int n e,\qquad y=q^{ij}j_i j_j.
+\end{equation}
+Coordinate volume $\dd^3x$ is implicit. Here $\{f,\Mom(\eta)\}=\Lie_\eta f$ on the basic fields for fixed $\eta$. We require $j_{\rm m}$ to contain no metric momenta. The natural density $e$ is smooth in finite jets and contains no derivatives of $p$. No energy or displacement constraint is imposed on this record.
+
+The generator of the advance by $n$ is a structural input,
+\begin{equation}\label{eq:H}
+ \Ham(n)=\int n H(e,y,s),\quad H(\lambda e,\lambda^2 y,\lambda s)=\lambda H(e,y,s),
+ \quad H_e H_y\ne0 .
+\end{equation}
+Material clocks alone do not imply this choice. Section~\ref{sec:parent} constructs a constrained system realizing it. Work on a connected open set of records admitting arbitrary small local jet variations. The density domain is invariant along positive scaling rays. In $z=e/s$, $r=y/s^2$ take the attained $r$-fibres to be intervals, with smooth extension at $r=0$ when applicable. On the physical branch each fibre reaches rest and $H<0<H_y$ there. The two inequalities express positive weight and inertia. For future-directed material motion below we further take $H_e>0$ and $w=-H>0$ throughout.
+
+\subsection{The result}
+Let $\delta_n f=\{f,\Ham(n)\}$ and define the differential operator $A$ by
+\begin{equation}\label{eq:bracket}
+ W(n,m)=\{\Ham(n),\Ham(m)\}=\int n A[m].
+\end{equation}
+A pair comparison uses the coefficient of $abc$ in the difference of the final spatial metrics for schedules $(bm,an,c\ell)$ and $(an,bm,c\ell)$. The last advance is common to both. The result is a tensor field, accessible by squared lengths. Section~\ref{sec:pairs} specifies the tilts and the numbers of observations.
+
+\begin{theorem}[Clock order and the metric of events]\label{thm:main}
+On the comparison domains below, the following are equivalent for every initial record in the indicated open set.
+\begin{enumerate}[(i)]
+\item The mixed squared-length coefficients \eqref{eq:read} vanish at every point for the tilts and spanning directions of Section~\ref{sec:pairs}, using the fixed or calibrated list of Theorem~\ref{thm:finite}. When $A$ has order at most one it suffices on each coordinate patch to take
+\begin{equation}\label{eq:triple}
+ (n_\lambda,m_\lambda)=(Y-\lambda X,\ Z-\lambda^2X+\lambda),
+ \qquad \lambda=-1,0,1 .
+\end{equation}
+\item $W(n,m)=0$ for every pair of profiles.
+\item All entries of the reduced record agree at common endpoints.
+\item For each initial record a single symmetric form $h$ on reached events induces all the spatial metrics $q_{ij}=h(E_i,E_j)$.
+\end{enumerate}
+The form is unique and is Lorentzian on the physical branch. With the split and matter variations in Theorem~\ref{thm:split}, agreement fixes a common deformation constant and the clock equation. Under the regularity hypothesis of Theorem~\ref{thm:rigid}, the gravitational density has Einstein form up to a canonical shift.
+\end{theorem}
+
+\pp{Formal comparison} Work with iterated derivations in finitely many amplitudes at a time. Equality means equality of formal coefficients. The form in (iv) then means compatible Taylor jets at the initial graph. No convergence assertion enters.
+
+\pp{Actual comparison} On a convex open domain of instants assume unique, smoothly parameter-dependent transport for the paths and their deformations, remaining in the record domain, with unique solutions of the linearized equation. On larger domains compare only fixed-endpoint homotopies through such paths. Use the corresponding sheets of path classes and compare graphs through an event only in components joined while fixing that event. A single form on the underlying events follows, for example, with simply connected base, transport throughout, and connected fixed-event fibres. Flatness alone permits holonomy. None of the bracket arguments supplies general smooth-field existence.
+
+\pp{Counting convention} Each pair permits derivatives, a common continuation and tensor readout. The count concerns local coefficients. A law requires identities on a domain of records.
+
+\subsection{Relation to earlier reconstructions}
+Teitelboim obtained the deformation relations by comparing hypersurface evolutions \cite{Teitelboim73}. Kucha\v r and Hojman, Kucha\v r and Teitelboim studied the gravitational representation of that algebra \cite{Kuchar74,HKT}. Related routes use three-space actions or rigidity in a quadratic class \cite{BFO,GS}. Brown and Kucha\v r deparametrized gravity with material dust \cite{BK}, and other commuting combinations and material systems appear in \cite{KR,Markopoulou,BrownMarolf}.
+
+Here the normal bracket is initially unknown. Our test first recovers the bracket of material advances from the variation of lengths. Only afterwards do the split and regularity enter. The finite design uses redundant linear measurements, as in frames robust to erasures \cite{ACM}. Its exceptional measurements are correlated because all projected directions lose the same spatial line. Two weighted relations repair those losses.
+
+Repeated output derivatives are a classical test of observability \cite{HK}. In the present experiment one more output derivative removes all but a common line ambiguity. On the gravitational side, compare the kinetic hypotheses in \cite{FMgrav,GS}. Here the momentum dependence is initially smooth and undifferentiated. The regularity condition for higher metric jets is retained explicitly.
+
+\section{Recovering the order defect}\label{sec:pairs}
+\subsection{The length identity}
+The derivative of $p$ in $H$ occurs through $j$. With $N_i=2H_yj_i$, variation at frozen coefficients gives
+\begin{equation}\label{eq:tilt}
+ \delta_\ell q_{ij}=\ell Q_{ij}+N_i\partial_j\ell+N_j\partial_i\ell,\qquad
+ Q_{ij}=H_e\,\frac{\partial e}{\partial p^{ij}}+(\Lie_{N^\sharp}q)_{ij}.
+\end{equation}
+The Lie term comes from $\Mom(\ell N^\sharp)$. Hold the test functions fixed during every differentiation, including when they were designed using the initial record.
+
+Because $H$ is a density, $\{\Mom(\eta),\Ham(n)\}=\Ham(\eta^i\partial_i n)$. Applying Jacobi to \eqref{eq:bracket} gives $W(\eta^i\partial_i n,m)+W(n,\eta^i\partial_i m)$ for $\{\Mom(\eta),W\}$. Reverse the arguments in the second term and localize in $\eta$ to get
+\begin{equation}\label{eq:jac}
+ \{j_i,W(n,m)\}=\partial_i n\,A[m]-\partial_i m\,A[n].
+\end{equation}
+This identity retains even a prospective central bracket term which comparing ordinary Hamiltonian vector fields alone might miss.
+
+Fix a point and let $D$ denote the gradient map there. For $\ell=0$ at that point the measured coefficient on a direction $u$ is
+\begin{align}
+ \mathcal R(u)&=[\delta_m,\delta_n]\delta_\ell q(u,u)
+       =\{\delta_\ell q(u,u),W(n,m)\}=4D\ell(u)\,C(n,m)(u),\label{eq:read}\\
+ C(n,m)&=Dn\,a[m]-Dm\,a[n]+j\,b(n,m),\notag\\
+ a[m]&=H_y A[m],\qquad b(n,m)=\{H_y,W(n,m)\}.\label{eq:obs}
+\end{align}
+Indeed pullback of the final observable puts the first operation on the left. The coefficient of $abc$ is the commutator acting on the continued length. Now use \eqref{eq:tilt}, \eqref{eq:jac} and the product rule. No assumption about the hidden change of $H_y$ has entered.
+
+\pp{A single component} For any $m$ choose a unit $u$ in $\ker j\cap\ker Dm$, possible in three dimensions even at rest. Take $Dn(u)=D\ell(u)=1$. Equation \eqref{eq:read} gives $\mathcal R(u)=4H_y A[m]$. This already proves that agreement of lengths after every common continuation forces the whole bracket to vanish.
+
+\pp{One chart} To measure $C$ everywhere use the two continuations $\ell=X$ and $\ell=1$. At each point subtract $X(x)$ times the second coefficient from the first. This is a tilt because \eqref{eq:read} is linear in the continuation before imposing its zero value. The directions $\partial_X,\partial_X+\partial_Y,\partial_X+\partial_Z$ all pair to one with $\dd X$ and determine $C$. The identical subtraction in the first-order variation \eqref{eq:tilt} yields $N$, hence the line of $j$ or the fact that it vanishes. Profiles are cut off on a larger patch. Thus the three pairs in \eqref{eq:triple} use eighteen scalar coefficient fields plus the first-order data. The same three directions work throughout the chart. A fixed design can even test vanishing of all the mixed coefficients without first calculating $N$.
+
+\subsection{The finite inverse problem}
+Let $V$ be the space of scalar $r$-jets at a point, with $r\ge1$ odd and at least the order of $A$. Then $D:V\to\R^3$ is onto in coordinates, and
+\[
+ d=\dim V=\binom{r+3}{3}
+\]
+is even since $(r+3)(r+1)$ is divisible by eight. Every jet is represented by a compactly supported smooth profile. Define $P$ to be orthogonal projection off the measured momentum line in a fixed coordinate inner product, or the identity when $j=0$. Each pair gives the projected vector
+\begin{equation}\label{eq:project}
+ P C(n,m)=a[m]P Dn-a[n]P Dm .
+\end{equation}
+Only $a$ has to be a functional of the $r$-jet. The omitted term $b$ can depend on higher jets of the chosen representatives.
+
+\begin{theorem}[Optimal pair counts]\label{thm:finite}
+For arbitrary $a\in V^*$ one can recover $a$ from the data \eqref{eq:project} using $d/2$ profile pairs chosen after the line is known. A list of $d/2+1$ pairs can be fixed before the line is known and used for every line. Both counts are minimal for this linear observation model. For $r=1$ the universal list is \eqref{eq:triple}. The fixed design admits a bounded linear inverse on its image uniformly over the line for the chosen norms.
+\end{theorem}
+\begin{proof}
+\emph{Calibrated design.} Choose two independent components of $PD$ and lifts $u,v$ of the two coordinate vectors for those components. Let $f_1,\ldots,f_{d-2}$ be a basis of the kernel of the two components. Use $(u,v)$ and all pairs
+\[
+ (u+f_{2i-1},v+f_{2i}),\qquad 1\le i\le d/2-1 .
+\]
+The two chosen components give $a[m]$ and $-a[n]$. The list spans $V$. Conversely, each pair accesses only two scalar values of $a$.
+
+\emph{Cost of fixing the probes.} If $d/2$ pairs are fixed, their $d$ entries must already span $V$. Take the unknown line along a nonzero gradient of any entry. Its pair now has rank at most one, so the full map has rank less than $d$. The argument concerns arbitrary $a$ in \eqref{eq:project}. It also applies if the raw vector is given with an arbitrary unknown alternating nuisance $b$ and the line known to the decoder. In the only potentially successful case the entries form a basis, so the nuisance on these distinct basis pairs can be prescribed independently.
+
+\emph{A universal list.} Put $k=d/2+1$ and choose distinct real $t_i$, $1\le i\le k$. Prescribe
+\begin{equation}\label{eq:grad}
+ Dn_i=(-t_i,1,0),\qquad Dm_i=(-t_i^2,0,1).
+\end{equation}
+Use nonzero weights $w_i=1/\prod_{l\ne i}(t_i-t_l)$. Comparing the coefficient of $T^{k-1}$ in Lagrange interpolation of $1$ and $T$ gives $\sum w_i=\sum t_i w_i=0$ since $k\ge3$. Choose the $2k$ jets to span $V$ with relations
+\begin{equation}\label{eq:mom}
+ \sum_i w_i n_i=0,\qquad \sum_i w_i(t_i n_i-m_i)=0 .
+\end{equation}
+For existence, start with $2k$ formal basis vectors and quotient by these two independent relations. The gradients \eqref{eq:grad} respect both and span $\R^3$. The quotient and $V$ have equal dimension and carry surjections to the same three-space. Identify their kernels by any isomorphism and match lifts of a basis. This constructs the jets.
+
+\emph{Decoding.} Write $x_i=a[n_i]$, $y_i=a[m_i]$. For an invisible signal and a nonzero line spanned by $(A,B,C_0)$ we have for some scalars $z_i$
+\begin{equation}\label{eq:lean}
+ (t_i^2 x_i-t_i y_i,\ y_i,\ -x_i)+(A,B,C_0)z_i=0 .
+\end{equation}
+If $j=0$ the first vector vanishes directly. Otherwise \eqref{eq:lean} implies
+\[
+ x_i=C_0z_i,\qquad y_i=-Bz_i,\qquad
+ (A+B t_i+C_0t_i^2)z_i=0 .
+\]
+At most two indices remain. With just one, \eqref{eq:mom} kills both unknowns. With two, say $i,l$, the quadratic has two distinct roots so $C_0\ne0$ and $-B/C_0=t_i+t_l$. Then $y_i=(t_i+t_l)x_i$ and the same holds for $l$. The two moment equations reduce to
+\[
+ \begin{pmatrix}w_i&w_l\\-t_l w_i&-t_i w_l\end{pmatrix}
+ \binom{x_i}{x_l}=0.
+\]
+Its determinant is $w_iw_l(t_l-t_i)\ne0$. All values vanish and the jets span. This also gives a decoder by solving the full-rank linear system for nonzero data.
+
+\emph{Uniformity.} The smallest singular value of the projected measurement matrix depends continuously on a unit vector along the line. It is positive on the compact sphere, hence has a positive minimum $\sigma_*$. Including the unprojected case cannot decrease it. Least-squares inversion changes the answer by at most $\|\Delta(PC)\|/\sigma_*$ for fixed projection. This statement concerns additive data error with exact calibration. Close to rest the estimation of the line itself may be ill-conditioned. Section~\ref{sec:stability} gives an explicit bound for the three pairs.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\foreach \x/\lab/\ii in {0/{-1}/1,4.5/{0}/2,9/{1}/3}{
+\begin{scope}[xshift=\x cm]
+\node[ink] at (1.3,1.73) {$\lambda=\lab$};
+\draw[teal,thick,->] (.1,.1)--(1.45,1.16) node[above,font=\small]{$Dn_{\ii}$};
+\draw[teal,thick,->] (.1,.1)--(2.23,.1) node[right,font=\small]{$Dm_{\ii}$};
+\draw[slate!60] (1.45,1.16)--(3.58,1.16)--(2.23,.1);
+\ifnum\ii=2
+\draw[ochre,very thick,->] (.1,.1)--(.45,-.7);
+\node[teal,font=\footnotesize\sffamily] at (1.65,-1.1){two coefficients};
+\else
+\draw[ochre,very thick,->] (.1,.1)--(1.8,.1);
+\node[ochre,font=\footnotesize\sffamily] at (1.65,-1.1){one combination};
+\fi
+\end{scope}}
+\end{tikzpicture}
+\caption{A worst case for three pairs. The orange line is $(-1,0,1)$, viewed in three schematic gradient planes. It coincides with $Dm$ in the outer two and lies outside the middle plane. The two relations in \eqref{eq:mom} resolve the missing values.}\label{fig:pair}
+\end{figure}
+
+\pp{The affine case} For $r=1$ take $t=-1,0,1$, weights proportional to $(1,-2,1)$. The profiles in \eqref{eq:triple} satisfy both relations as functions. They span all affine functions since $n_0=Y$, $m_0=Z$, $n_{-1}-n_1=2X$ and $m_1-m_{-1}=2$. Their first jets therefore span at every point. Dropping the offsets would lose the constant. For larger $r$, fixed polynomial representatives at a chart centre still work on a smaller patch by the uniform singular-value bound and continuity.
+
+\pp{Scope of the lower bound} The signal in the proof ranges over arbitrary jet functionals. Even formal skew-adjointness alone allows this at a point. In local coordinates, operators $f\partial^I-(f\partial^I)^*$ of odd order with locally constant $f$ give the odd derivative coefficients. For an even multi-index order $|J|<r$, take $I=J+e_1$ and $f=X-X(x)$. At $x$ only the term $(J_1+1)\partial^J$ remains. The possible Poisson brackets of a specific constitutive family may form a smaller class.
+
+If all the mixed lengths vanish at all initial records, Theorem~\ref{thm:finite} yields $H_y A=0$ everywhere. Thus $W=0$ by \eqref{eq:H}. The reverse implication uses vanishing as a functional on the open record domain, which makes its derivatives vanish as well. A zero of $A$ at a single point need not annul the nuisance in \eqref{eq:obs}.
+
+\Needspace{7\baselineskip}\subsection{Forward advances, missing pairs and corrupted readings}\label{sec:robust}
+A pair block consists of its whole projected covector, with the line calibrated correctly. Costs below count pairs. A known erasure specifies a missing block. A corruption can change any component of a block without revealing its location.
+
+\begin{theorem}[Fixed lists with losses]\label{thm:loss}
+For the even-dimensional model of Theorem~\ref{thm:finite}, recovery after $e_0$ erasures and $t_0$ arbitrary corruptions requires and suffices to use $k=d/2+1+e_0+2t_0$
+fixed pairs. They can all be chosen nonnegative with nonnegative common continuations. For $d=4$ any $k$ distinct nodes in the affine design work.
+\end{theorem}
+\begin{proof}
+Put $h=d/2$. For every choice of $h$ surviving pairs there is a line for which they fail, by the lower bound in Theorem~\ref{thm:finite}. Any shorter list also fails. If at most $h$ pairs remain after deleting $e_0+2t_0$, two signals can therefore agree except on those deleted blocks. Erase up to $e_0$ differing blocks and partition the other differences into two sets of size at most $t_0$. Choosing one signal's values on each set makes the observation compatible with both signals.
+
+For sufficiency choose $V$-valued polynomials $N(T),D_0(T)$ of degree at most $h-1$ with
+\[
+ DN(T)=(-T,1,0),\qquad DD_0(T)=(0,T,-1)
+\]
+whose $2h$ coefficient vectors form a basis of $V$. To construct them, map the formal coefficient basis to its prescribed gradients. This surjection has a kernel of dimension $d-3$. Identify the kernel with $\ker D$ and match lifts of the three basis vectors as before. At a node $t$ take
+\[
+ n_t=N(t),\qquad m_t=tN(t)-D_0(t).
+\]
+These have gradients \eqref{eq:grad}. Any $h+1$ nodes span $V$ by polynomial interpolation, since both $N(t)$ and $D_0(t)$ can be read from a pair. Their own Lagrange weights annihilate both polynomials and give exactly \eqref{eq:mom}. The proof of Theorem~\ref{thm:finite} therefore recovers the signal from any $h+1$ intact pairs. Two candidates agreeing with all but $t_0$ of the nonerased blocks agree on at least $h+1$ blocks, hence coincide. This is an existence and uniqueness decoder. A finite search over discarded blocks suffices. The least singular value has a positive common lower bound over all these finite survivor sets and all lines.
+
+For $h=2$ take $N(T)=Y-TX$, $D_0(T)=T(Y-1)-Z$. For forward operations add constants $B,C$ to every first and second profile before applying one common nonnegative cutoff. This changes $N$ by $B$ and $D_0$ by $TB-C$, preserving the degree bounds. The determinant of the coefficient basis is a polynomial in $B,C$ nonzero at zero. It cannot vanish on the entire open set of offsets large enough for positivity on the cutoff support. In the affine case the basis $Y+B,-X,-Z-C,Y+B-1$ is independent for all offsets. For higher jets work on a sufficiently small patch by continuity. Finally use continuations $L+X$ and $1$ with the same cutoff and $L$ large. Subtract $(L+X(x))$ times the second result in the data at $x$. All mixed derivatives can be taken from the positive side.
+\end{proof}
+The inverse norm depends on the profile normalization. Proposition~\ref{p:gain} uses the unshifted chart basis. After the offsets use the translated coordinates $Y+B,Z+C$ for the same bound in that basis. The time taken to extract derivatives and errors in line calibration are separate resources.
+
+\subsection{Stability of the three pairs}\label{sec:stability}
+For the fixed design use the Euclidean norm of $u=(a[1],a[X],a[Y],a[Z])$, with the same chart throughout. On the output use the sum of squared coordinate norms of the three projected covectors under a square root. Write $M_tu=a[m_t]Dn_t-a[n_t]Dm_t$. The least gain over all known projection directions is
+\[
+ \sigma_*=\min_{\|l\|=\|u\|=1}\left(\sum_{t=-1,0,1}\|l\times M_tu\|^2\right)^{1/2}.
+\]
+The cross product with a unit vector has the same norm as projection off its span.
+
+\begin{proposition}[Calibrated error bound]\label{p:gain}
+For \eqref{eq:triple}, $0.252478<\sigma_*<0.252479$. Thus in these coordinates the least-squares reconstruction amplifies additive error in the projected data by less than four.
+\end{proposition}
+\begin{proof}
+Lift to the twelve coordinates $z_{ik}=l_i u_k$ in row order. Let $B$ be the $9\times12$ integer matrix whose column $(i,k)$ stacks $e_i\times M_t e_k$ over the three nodes. Define symmetric $T_{ij,kr}$ by
+\[
+ z^{\sf T}T_{ij,kr}z=2(z_{ik}z_{jr}-z_{ir}z_{jk}),\qquad i<j,\quad k<r.
+\]
+Each vanishes on the lift. Enumerate both index pairs lexicographically, the line pair first. Take $D=10^8$ and
+\[
+ N=\begin{pmatrix}
+ -17017239&0&-21763460&-17896497&0&21321718\\
+ 0&20892719&0&0&-6135142&0\\
+ 3564696&0&4385812&27241417&0&-28311309
+ \end{pmatrix}.
+\]
+With $\lambda=0.252478$ the matrix
+\[
+ B^{\sf T}B+D^{-1}\sum N_{ij,kr}T_{ij,kr}-\lambda^2 I
+\]
+is positive definite. Here is a reproducible integer check. Multiply by $D$ times the reduced denominator of $\lambda^2$. Starting with $p=1$, take the current first entry $w$ as pivot and replace the remaining block $A$ with $(wA-cc^{\sf T})/p$ for the off-diagonal column $c$, then put $p=w$. All twelve pivots are positive. The script \texttt{verify/checks/clock/conditioning.py} performs these exact divisions and checks all sixty polynomial coefficients of the correction. Evaluating on $z$ proves the strict lower bound since $\|z\|=\|l\|\|u\|$.
+
+For the other direction normalize the two vectors
+\[
+ l=(10000,22314,12412),\qquad u=(-7474,-4213,-3777,3483).
+\]
+Direct substitution gives squared gain $1198457733401697/18800636295159355 < (0.252479)^2$. The inverse norm bound follows. Errors in estimating the direction $l$ or in extracting the mixed derivatives are separate.
+\end{proof}
+
+\input{clockprice}
+\clearpage\section{From length agreement to a metric}\label{sec:form}
+
+\subsection{Why affine profiles suffice at low order}
+The presence of $\partial p$ in the clock density might suggest a third derivative of the test function in $A$ even for the Einstein law. The displacement algebra cancels that term. Define
+\[
+ \zeta_i=n\partial_i m-m\partial_i n,\qquad \xi^i=q^{ij}\zeta_j .
+\]
+At the record under consideration, freeze the coefficients in the first variation,
+\[
+ \delta\Ham(n)=\delta\ee(\nu)+\delta\Mom(\eta)+\delta\Sigma_n,\quad
+ \nu=nH_e,\; \eta^i=2nH_y j^i,\quad
+ \delta\Sigma_n=\int n(-H_y j^ij^j+sH_sq^{ij}/2)\delta q_{ij}.
+\]
+Here $\delta$ denotes an arbitrary variation. For the second profile use primes. The two terms involving $\ee$ and $\Sigma$ cancel since the derivative with respect to $p$ is ultralocal. The remaining contributions to $W-\{\ee(\nu),\ee(\nu')\}$ have a common factor $\zeta_i j^i$ in the integral,
+\[
+\begin{array}{rl}
+ \ee\ \text{and}\ \Mom & 2eH_eH_y,\\
+ \Mom\ \text{and}\ \Mom &4yH_y^2,\\
+ \Mom\ \text{and}\ \Sigma & -4yH_y^2+2sH_sH_y .
+\end{array}
+\]
+Indeed $\{\Mom(\eta),\ee(\nu')\}=\ee(\eta^i\partial_i\nu')$ and the displacement bracket uses $[\eta,\eta']$. For the last line contract $n\Lie_{\eta'}q-m\Lie_\eta q$ with the coefficient of $\delta q$ above. Derivatives of the common coefficients cancel in each antisymmetrization. Differentiating the scaling relation gives $eH_e+2yH_y+sH_s=H$. Thus
+\begin{equation}\label{eq:decomp}
+ W=\{\ee(nH_e),\ee(mH_e)\}
+    +\int 2H_y(H-2yH_y)\zeta_i j^i .
+\end{equation}
+The first bracket uses frozen smearings, including their spatial dependence.
+
+\begin{proposition}[Order of the unknown operator]\label{prop:degree}
+For each canonical pair let $r_i,s_i$ bound its coordinate and momentum derivative orders in $e$, with zero for undifferentiated or absent entries. The order of $A$ is at most the largest odd integer no greater than $\max(1,\max_i(r_i+s_i))$.
+\end{proposition}
+\begin{proof}
+An Euler derivative differentiates the smearing at most the derivative order of the corresponding variable. In the bracket integrate by parts to put every test derivative on $m$. The orders add. Multiplication by the frozen $H_e$ cannot increase the test order. The other term of \eqref{eq:decomp} is first order. A scalar skew-adjoint differential operator has vanishing even-order leading symbol, since formal adjunction multiplies that symbol by $(-1)^r$.
+\end{proof}
+In particular a second-order metric law with no derivatives of $p$ and first-order matter pairs has $r=1$, $d=4$. This proves the applicability of \eqref{eq:triple} before any gravitational equation is chosen.
+
+\subsection{Building an event form}
+If $W=0$, the Hamiltonian derivations commute. Formally one may commute them coefficientwise. For actual flows let $z$ denote the transported record along a deformation of paths $\tau(s,t)$, so $z_t=X_{\tau_t}(z)$ with $X_n$ the Hamiltonian field. Differentiation shows that $b=z_s-X_{\tau_s}(z)$ obeys $b_t=(DX_{\tau_t})b$. Linearity cancels the mixed derivatives of $\tau$ and commutation cancels the remaining inhomogeneous term. At the fixed initial endpoint $b=0$. Uniqueness makes the final record independent of $s$. This proves (ii) implies (iii) on the domains in Section~\ref{sec:result}.
+
+For an intrinsic geometric argument use only commutation and the tilt law \eqref{eq:tilt}. Take $n(x)=m(x)=0$ and write $\odot$ for symmetrized tensor product with factor $1/2$. Then
+\[
+ (\delta_m N)\odot Dn=(\delta_n N)\odot Dm.
+\]
+If $Dm=0$ this forces $\delta_m N=0$. Hence $\delta_m N=T Dm$ for a linear map $T$. In components the symmetry says $T_i{}^k\delta_j^l+T_j{}^k\delta_i^l$ is invariant under $k\leftrightarrow l$. Contract $j,l$ to obtain $3T=(\Tr T)I$. Write $T=h_{tt}I$. Commuting a second time on $N$ now gives $(\delta_n h_{tt})Dm=(\delta_m h_{tt})Dn$. Independent gradients and linearity force $\delta_n h_{tt}=0$ on tilts.
+
+Set
+\begin{equation}\label{eq:h}
+ h_{ti}=N_i-h_{tt}\tau_i,\qquad
+ h_{ij}=q_{ij}-N_i\tau_j-N_j\tau_i+h_{tt}\tau_i\tau_j.
+\end{equation}
+As $\delta_n\tau_i=\partial_i n$, tilt changes cancel in these expressions. Each component therefore descends along graphs joined while holding $(x,\tau(x))$ fixed. On a convex domain the straight interpolation does this. Direct substitution gives $h(E_i,E_j)=q_{ij}$. The coefficients of that polynomial in $\tau_i$ determine $h$ uniquely from any open range of slopes. Conversely a single event form gives equal lengths after every common continuation. Full record agreement also gives those lengths. Together with Section~\ref{sec:pairs} this proves the four-way equivalence.
+
+\subsection{The sign of time}
+Since $\delta_n j_i=H\partial_i n$, the tilt of $N$ obeys
+$(h_{tt}-2HH_y)Dn=2j\,\delta_n H_y$. Choose a gradient outside the span of $j$. Hence
+\begin{equation}\label{eq:sign}
+ h_{tt}=2HH_y,\qquad h_{tt}-N_iN^i=-\gamma H_e^2,\qquad
+ \gamma=-2H_y(H-2yH_y)/H_e^2 .
+\end{equation}
+As $H_e\ne0$, \eqref{eq:decomp} gives for arbitrary fixed $\nu,\nu'$
+\begin{equation}\label{eq:deform}
+ \{\ee(\nu),\ee(\nu')\}=\int\gamma j^i(\nu\partial_i\nu'-\nu'\partial_i\nu).
+\end{equation}
+Bracket with $q_{ij}(x)$ at a point where both smearings vanish. The left side is zero by Jacobi and the absence of $\partial p$ in $e$. On the right the only derivatives of $p$ occur in $j$ and $y$. In normal coordinates the derivative of the test covector at the point is the antisymmetric matrix
+$K_{ik}=\partial_i\nu\,\partial_k\nu'-\partial_i\nu'\,\partial_k\nu$.
+The part differentiating $j$ directly gives its zero symmetric part. Differentiating $\gamma$ through $y$ gives a nonzero numerical multiple of $\gamma_y(Kj)\odot j$. For $j\ne0$ choose $Kj\ne0$. Thus $\gamma_y=0$, extending to rest by continuity and free variations of $\partial p$. Homogeneity and the fibre condition give $\gamma=\gamma(e/s)$. At rest $2HH_y<0$ on the physical branch. Consequently the normal square in \eqref{eq:sign} is negative throughout that branch. Spatial positivity gives Lorentzian signature.
+
+\subsection{One deformation constant}
+\begin{theorem}[Separation by matter]\label{thm:split}
+Suppose $e=e_{\rm g}(q,\partial q,\ldots,p)+e_{\rm m}(q,\text{matter jets})$, with no derivatives of the metric in $e_{\rm m}$. Suppose a variation of matter at fixed geometry changes $e_{\rm m}$ to first order on a dense subset. Then agreement is equivalent to the simultaneous identities
+\begin{equation}\label{eq:Q}
+ \{\ee(n),\ee(m)\}=c^2\Mom(\xi),\qquad
+ c^2H_e^2+2H_y(H-2yH_y)=0
+\end{equation}
+for one constant denoted $c^2$, positive on the physical branch.
+\end{theorem}
+\begin{proof}
+Cross brackets between the two energies cancel since the factors containing the metric momentum and the matter dependence on the metric contain no derivatives of those two variables. Extract the coefficient of $\nu\partial_i\nu'$ after integration by parts in \eqref{eq:deform}. It reads
+\[
+ \mathcal A^i(q,p)+\mathcal B^i(q,\text{matter})
+   =2\gamma(e/s)(g^i+j_{\rm m}^i),\qquad g_i=-2\nabla_kp^k{}_i .
+\]
+The arguments on the left include jets. Vary $\partial p$ at fixed $p$ and fixed metric jets. This changes $g^i$ arbitrarily and leaves $e/s$ fixed. Thus $\delta\mathcal A^i=2\gamma\,\delta g^i$. Neither side's geometric factors change when we now vary matter. Taking $\delta g^i\ne0$ gives $\gamma'(e/s)\delta e_{\rm m}=0$. By density, continuity and connectedness the coefficient is constant. No nonvanishing assumption on $\partial e/\partial p$ was used. The converse follows from \eqref{eq:decomp}.
+\end{proof}
+
+In vacuum the normalization is free. On a positive interval for $\gamma$ choose $g(z)=b+\int_{z_*}^z c/\sqrt{\gamma(v)}\,\dd v$ for $c>0$. Replace $e$ by $s g(e/s)$, composing $H$ with the inverse on the image domain. The derivative $g'>0$ preserves the signs of $H_e,H_y$, and the clock value is unchanged. Choose $b$ locally to retain negative energy if required. Cross terms from varying $s$ cancel. The transformed coefficient is $g'^2\gamma=c^2$. Regularity for rigidity must be checked for this normalized density.
+
+\pp{The known equation and the inverse problem} In units $c=1$ put $z=e/s$, $r=y/s^2$, $K(z,r)=H/s$. Then \eqref{eq:Q} reads
+\[
+ \tfrac12 K K_r=r K_r^2-\tfrac14 K_z^2 .
+\]
+This is exactly the weight-one case of Markopoulou's equation \cite[Eq.~(28)]{Markopoulou}. Her construction starts with the normal deformation law. Here the length experiment and independent matter variations determine the normal bracket together with this equation. Kouletsis \cite{Kouletsis} supplies an inverse matter realization using a scalar and a multiplier. Our labels keep the spatial momentum of a vortical fluid. The isentropic action used below is Brown's \cite[Eq.~(6.10)]{Brown93} in the present variables.
+
+\section{A canonical origin for material time}\label{sec:parent}
+Why is the full reduced record unconstrained? It is useful to solve the inverse problem of constructing material reference fields for a given $H$. The construction is local in phase space. It uses \eqref{eq:Q} only for first-class consistency.
+
+Introduce a reading $T$, three material coordinates $Z^A$ with invertible Jacobian and their conjugate densities $P,P_A$. Define
+\begin{equation}\label{eq:constr}
+ k_i=P\,\partial_i T+P_A\partial_iZ^A,\quad Y=q^{ij}k_i k_j,\quad
+ \mathcal C_i=j_i+k_i,\quad\mathcal C=e+F(P,Y,s).
+\end{equation}
+Choose $F$ implicitly by $H(-F,Y,s)=-P$. The inverse function theorem gives a unique nearby branch since $H_e\ne0$. Scaling makes $F$ a density of weight one. At the corresponding arguments,
+\begin{equation}\label{eq:inverse}
+ F_P=1/H_e,\qquad F_Y=H_y/H_e,\qquad F_s=H_s/H_e .
+\end{equation}
+In particular the clock material has a specific dependence on its gradients. Four independent scalar fields with an arbitrary Hamiltonian need not realize it.
+
+\begin{proposition}[Inverse construction]\label{prop:parent}
+If the normal bracket in \eqref{eq:Q} holds, its companion clock equation is equivalent to
+\[
+ 2F_Y(PF_P+2YF_Y)=c^2 .
+\]
+The constraints \eqref{eq:constr} are then first class. On their regular branch the gauge $T=\tau$, $Z^A=x^A$ leaves the canonical brackets of the other fields unchanged and gives reduced Hamiltonian $\Ham(\dot\tau)$.
+\end{proposition}
+\begin{proof}
+The algebraic equivalence follows from \eqref{eq:inverse} and $P=-H$. Write $L^\alpha=(T,Z^A)$, $P_\alpha=(P,P_A)$ and $V^i=2F_Y k^i$. For $F[n]=\int n F$ the variational derivatives are
+\[
+ \frac{\delta F[n]}{\delta L^\alpha}=-\partial_i(nV^iP_\alpha),\qquad
+ \frac{\delta F[n]}{\delta P_\alpha}
+   =n(F_P\delta^\alpha_0+V^i\partial_iL^\alpha).
+\]
+Antisymmetrization leaves $\int\zeta_iV^i(PF_P+V^j k_j)$. The mixed brackets with $e$ cancel since only the undifferentiated metric in $F$ and undifferentiated metric momentum in $e$ contribute. Thus the normal bracket is $c^2\int\xi^i\mathcal C_i$. The others follow directly because $\mathcal C_i$ generates simultaneous displacements.
+
+First solve $\mathcal C_i=0$. This gives $k=-j$, $Y=y$, so the normal equation fixes $P=-H$. Then $P_A=-(\partial Z)^{-1}{}^i{}_A(j_i+P\partial_iT)$. The pullback of the canonical one-form at fixed $\tau,x$ has no material term because $\delta T=\delta Z^A=0$. On a moving graph the action instead acquires $\int P\dot\tau=-\int H\dot\tau$. The spatial labels are fixed in this calculation, even when the metric changes.
+
+For a check use lapse $L$ and shift $S^i$ in the parent system. The label equations give $S^i=-LV^i$, and then $\dot T=LF_P$. Consequently
+\begin{equation}\label{eq:LS}
+ L=\dot\tau H_e,\qquad S^i=\dot\tau\,2H_yj^i.
+\end{equation}
+These solve the gauge-preservation equations uniquely and reproduce the shift in \eqref{eq:tilt}.
+\end{proof}
+
+This reduction explains both the count of six free metric pairs and the absence of a second displacement correction. The four constraints remove the four reference pairs. Their energy and momentum remain in the balance equations. For a normal displacement with no material labels, the conclusion changes in Section~\ref{sec:ideal}.
+
+\subsection{Positive dust}
+Use $c=1$. Brown--Kucha\v r dust \cite[eqs.\ (3.18)--(3.19), (4.6)--(4.9)]{BK} supplies a check with an independently specified material Hamiltonian. With rest density $M>0$ the normal term before extremization is
+\[
+ \frac{P^2}{2sM}+\frac{sM}{2}\left(1+\frac{Y}{P^2}\right).
+\]
+Solving for $M$ gives $F=\sqrt{P^2+Y}$ and $M=P^2/(sF)$. The inverse condition holds since $PF_P+2YF_Y=F$ and $2F_Y=1/F$. On $P>0,e<0$ one obtains $P=\sqrt{e^2-y}$ and $H=-P$.
+
+The lapse per reading is $F/P$, the shift is $j^i/P$, and their ratio is the velocity $j^i/F$ relative to the normal. The Lorentz factor is $F/P$. Thus $M(F/P)^2=F/s=-e/s$ is the dust energy per proper volume. Multiplication by the velocity gives $j^i/s$. With the convention $T(n,e_i)$ for a covariant stress component, the corresponding component has the opposite sign. The signs and density factors follow from the same branch of the two constraints.
+
+\section{Rigidity of the metric Hamiltonian}\label{sec:rigid}
+We now use the normal bracket. The split in Theorem~\ref{thm:split} implies that
+\begin{equation}\label{eq:G}
+ \{\ee_{\rm g}(n),\ee_{\rm g}(m)\}
+       -c^2\int \xi^i g_i,\qquad g_i=-2\nabla_j p^j{}_i ,
+\end{equation}
+has zero variation with respect to $p$. Even this weaker identity is enough. Kucha\v r \cite{Kuchar74} obtained ADM uniqueness for a metric representation of the hypersurface deformation law by a functional Legendre transformation. We use his method. Our input at this stage is the momentum variation of the bracket defect in \eqref{eq:G}. The inference of the bracket from measured continuations in Sections~\ref{sec:result}--\ref{sec:form} is a separate step. The argument below uses two variations and a polarization in three dimensions in place of a momentum expansion.
+
+\pp{Where the assumptions enter} Read the argument in three stages. On a regular patch the momentum can be traded for the rate $v$, so varying the rate in the Legendre density is legitimate. The absence of derivatives of momentum keeps these variations local in $v$. Two variations isolate an operator and its formal adjoint. Finally the dimension of the spatial metric restricts the dependence on curvature. To see why the last step is special, decompose a symmetric $3$ by $3$ matrix into three signed rank-one squares. In a fourth power of that sum, every term repeats a square. Below it is a differential identity that makes the repeated terms vanish.
+
+For second-order laws the regular patch is justified separately in Section~\ref{app:regular}. At higher metric order the invertibility assumption is part of the statement.
+
+\begin{theorem}[Metric rigidity]\label{thm:rigid}
+Let $e_{\rm g}$ be a smooth natural weight-one density of a positive metric, its finite jets and the undifferentiated symmetric momentum on a connected open jet domain. Suppose $c^2\ne0$ and \eqref{eq:G} has zero $p$ variation for all compactly supported $n,m$. For metric jets above second order assume the momentum Hessian invertible. Then \eqref{eq:G} vanishes. Locally a canonical shift $\bar p^{ij}=p^{ij}-G^{ij}[q]$ by a closed divergence-free natural one-form gives
+\begin{equation}\label{eq:einstein}
+ \boxed{\displaystyle
+ e_{\rm g}=\frac{\alpha}{s}
+ \left(\bar p_{ij}\bar p^{ij}-\frac12\bar p^2\right)
+ -\frac{c^2}{\alpha}s R+s\beta .}
+\end{equation}
+Here $\bar p=q_{ij}\bar p^{ij}$, $R$ is scalar curvature and $\alpha\ne0,\beta$ are constant on the connected domain.
+\end{theorem}
+\begin{proof}
+First restrict to a patch where the momentum Hessian is invertible. Every step through the formula for the Hessian on such a patch uses only this local assumption. For metric order at most two, Lemma~\ref{lem:regular} will exclude open patches of constant positive nullity by working directly in momentum variables. The formula on regular patches will then exclude isolated and other boundary points of the singular locus. Set $v_{ij}=\partial e_{\rm g}/\partial p^{ij}$. At fixed metric jets the inverse function theorem gives a smooth inverse on a product neighbourhood. All variations can be made inside that chart. Define $L=p^{ij}v_{ij}-e_{\rm g}$ there. Then $L_v=p$ and the linearization $\mathsf D L[u]$ in the metric at fixed $v$ is minus that of $e_{\rm g}$ at fixed $p$.
+
+Use $\int\xi^i g_i=\int p^{ij}(\Lie_\xi q)_{ij}$. The cross-gradient terms in the symmetrized derivative of $\xi$ cancel. Hence
+\begin{equation}\label{eq:L}
+ \int\left(n\,\mathsf D L[mv]-m\,\mathsf D L[nv]
+  +2c^2 L_{v_{kl}}(n\nabla_k\nabla_l m-m\nabla_k\nabla_l n)\right)
+\end{equation}
+is independent of $v$. Indices here and below are paired using the integrated contraction of a weight-zero tensor with a weight-one dual density. In local components, if $T[u]^A=\sum_I T^{AB,I}\partial_Iu_B$, then $(T^*w)^B=\sum_I(-\partial)_I(T^{AB,I}w_A)$, where $A,B$ index symmetric pairs. Covariant derivatives reverse order and include the density connection. Compact supports remove boundary terms.
+
+\pp{Two variations} Put $M=L_{vv}$, $T=\mathsf D(L_v)$ and $\mathsf R=T-T^*$. In the second variation in $w,u$, terms where one derivative hits the explicit $v$ inside $mv$ or $nv$ are
+\[
+ \int n\big(u\cdot T[mw]+w\cdot T[mu]\big)-(n\leftrightarrow m).
+\]
+Moving derivatives off $u$ leaves $n\mathsf R[mw]-m\mathsf R[nw]$. All other terms are algebraic in $w,u$. Taking $n=1$ locally and using arbitrary $u$ gives
+\begin{equation}\label{eq:R}
+ [\mathsf R,m]w
+ =-\left(\mathsf D M[mv]-m\mathsf D M[v]+2c^2
+                  \frac{\partial M}{\partial v_{kl}}\nabla_k\nabla_l m\right)w .
+\end{equation}
+Symmetry of the third velocity derivative is used here. If $\mathsf R$ has order $d\ge2$, the left side contains $d$ times its principal coefficient contracted with $\partial m$ and $\partial^{d-1}w$. Independent jets force this coefficient to vanish. Descending gives order at most one, so $[\mathsf R,m]=\mathsf R^k\partial_km$.
+
+If $M$ involves metric derivatives of order $r\ge3$, the coefficient of $\partial^{r-1}m$ in $\mathsf D M[mv]$ contains $r M_{q_{,I}}\partial v$ with indices symmetrized. Lower orders contribute no $\partial v$ to that coefficient. For $r>3$ the coefficient must vanish. For $r=3$ it is fixed by the Hessian term of \eqref{eq:R}, which contains no derivatives of $v$. Since $\partial v$ is independent in the Legendre chart, the top derivative of $M$ is zero. Thus $M$ has order at most two.
+
+\pp{The dimension-dependent step} Natural second-order tensors can be evaluated in geodesic normal coordinates. The metric second derivatives there are determined by curvature, which in dimension three is determined by Ricci. Hence $M=M(q,\Ric,v)$. Suppress its two original symmetric pairs. Put $\Phi^{mn}=\partial M/\partial R_{mn}$ and $U^{cd,kl}=\partial M/\partial q_{cd,kl}$. The Ricci principal part gives
+\begin{equation}\label{eq:U}
+ U^{cd,kl}=-\tfrac12\left[
+ \Phi^{cd}q^{kl}+\Phi^{kl}q^{cd}
+ -\tfrac12(\Phi^{ck}q^{dl}+\Phi^{cl}q^{dk}+\Phi^{dk}q^{cl}+\Phi^{dl}q^{ck})\right].
+\end{equation}
+This exchanges the last two pairs freely. The first two exchange by symmetry of $M$. For the remaining exchange use the vanishing order-two coefficient of $\mathsf R$. Higher coefficients of $T$ are independent of $v$ since differentiating them gives higher jet derivatives of $M$, already zero. Their adjoints, even after derivatives fall on those coefficients, are independent of the full $v$ jet.
+
+For clarity, write $A,B,C,D$ for symmetric index pairs, with $D$ the pair of differentiations in the order-two coefficient. In the notation for $T$ above, that coefficient in $\mathsf R$ is
+\[
+  0=T^{AC,D}-T^{CA,D}+R^{AC,D}_{>2},
+  \qquad T^{AC,D}=\frac{\partial L_{v_A}}{\partial q_{C,D}} .
+\]
+Here $R_{>2}$ collects terms from derivatives falling on higher coefficients of the adjoint. The minus sign precedes the transpose because two integrations by parts have positive sign. Differentiate the identity with respect to $v_B$ at fixed metric jets. The last term drops out and mixed partials give $U^{AB,CD}=U^{CB,AD}$. This exchanges the first and third pairs. Combined with the other two exchanges it makes $U$ a symmetric four-linear form on symmetric matrices.
+
+By \eqref{eq:U} the form vanishes when two arguments equal the same square $k\otimes k$. Any symmetric matrix in three dimensions is a signed sum of three such squares. In four copies of the same matrix every expanded term repeats a square. The diagonal polynomial vanishes, so polarization gives $U=0$. Contracting \eqref{eq:U} with $q_{kl}$ gives $-(\Phi^{cd}+q^{cd}\Tr_q\Phi)/2$, which forces $\Phi=0$ by tracing again. Thus $M=M(q,v)$ and the difference of metric variations in \eqref{eq:R} vanishes. Independent second derivatives of $m$ and $c^2\ne0$ give $M_v=0$.
+
+\pp{The potential} Locally $L=L_0+G^{ij}v_{ij}+\tfrac12v\cdot M(q)v$. We can compare degrees in \eqref{eq:L} on any open patch of velocities without including the origin. Let $\mathcal V(n)=\delta\int nL_0/\delta q$. The degree-one part contracts $v$ against
+\[
+ m\mathcal V(n)-n\mathcal V(m)+2c^2 M^{kl,\cdot}
+       (n\nabla_k\nabla_l m-m\nabla_k\nabla_l n).
+\]
+Set $m=1$ locally to get $\mathcal V(n)-n\mathcal V(1)=2c^2M^{kl,\cdot}\nabla_k\nabla_l n$. At highest positive order $r$ the coefficient of $\partial_I n$ is $(-1)^r\partial L_0/\partial q_{,I}$. Hence only second jets or lower occur, and the second-jet coefficient depends on $q$ alone. Injectivity in \eqref{eq:U} makes $L_0$ affine in Ricci. The natural symmetric coefficient is a constant multiple of $s q^{ij}$. Even with orientation a single alternating tensor cannot contract metrics and one symmetric Ricci tensor to a pseudoscalar. Thus $L_0=s(aR+b)$. Varying the curvature density gives
+\[
+ \mathcal V(n)^{ij}-n\mathcal V(1)^{ij}
+   =a s(\nabla^i\nabla^j n-q^{ij}\Delta n),\qquad
+ 2c^2 M^{ij,kl}=a s(q^{i(k}q^{l)j}-q^{ij}q^{kl}).
+\]
+
+\pp{The linear term} Put $\Omega=\mathsf D G-(\mathsf D G)^*$. Degree two gives $\int n v\cdot\Omega[mv]=0$ for all tests and velocities. The order of $\Omega$ is at most one by \eqref{eq:R}, since $M$ has no metric derivatives. The first-order coefficient is symmetric in the two pairs by skew adjunction. Localize with $n$ and choose $m=0$ at the point with arbitrary gradient. The resulting zero quadratic form in $v$ makes that coefficient zero.
+
+The remaining multiplication tensor is antisymmetric in its two pairs. With the convention $\Omega[u]=\mathsf D G[u]-(\mathsf D G)^*[u]$, pairing with $w$ gives $\int(w\cdot\mathsf D G[u]-u\cdot\mathsf D G[w])$. For commuting variations this is the exterior derivative of the one-form $\int G\cdot\dd q$ evaluated on $u,w$. It is closed by symmetry of the second variation. If its highest metric jet order were $r\ge2$, closure would make the cyclic sum of $\int\mathsf D\Omega[x](u,w)$ zero. Integrating off $x$, the first term alone contains $\partial u\,\partial^{r-1} w$ with coefficient $\pm r$ times the top jet derivative of $\Omega$. Independent jets kill this coefficient. Descend and use normal coordinates to eliminate first derivatives. No tensor made from $q$ alone is symmetric within each pair and antisymmetric between the two pairs. Therefore $\Omega=0$.
+
+On a star-shaped chart a primitive is $\int_0^1\!\int (q-\hat q)\cdot G[\hat q+t(q-\hat q)]\,\dd t$, with compact variations. Thus the shift is canonical. Infinitesimal covariance and Cartan's formula make the contraction $\int G^{ij}(\Lie_\eta q)_{ij}$ locally constant on metric space for each fixed compact $\eta$. Its density after integration by parts is consequently independent of the metric and invariant under local diffeomorphisms. No nonzero covector density is invariant under all such changes. Hence $\nabla_iG^{ij}=0$, also annihilating the degree-zero term in \eqref{eq:L} at the evaluated $\xi[q]$.
+
+Finally $\bar p^{ij}=as(v^{ij}-q^{ij}\Tr_q v)/(2c^2)$, with $a\ne0$ by regularity. Taking the Legendre transform yields \eqref{eq:einstein} with $\alpha=c^2/a$, $\beta=-b$. On overlaps the momentum Hessian fixes $\alpha$, the linear term fixes $G$ and the remainder fixes $\beta$. The constants therefore agree along chains of regular charts. Section~\ref{app:regular} completes the extension.
+\end{proof}
+Four independent squares in dimension four do not force a repetition. Indeed the polarized determinant survives this particular test. Higher-dimensional representations require a separate analysis \cite{TZ}.
+
+\pp{An indexed check on the commutator}
+In the variation leading to \eqref{eq:R}, separate a single term in the second slot. With a sum over $A,B,I$ it gives
+\[
+ \int n w_A T^{AB,I}\partial_I(m u_B)
+     =\int u_B\,m(-\partial)_I(n w_A T^{AB,I}) .
+\]
+The multiplier $m$ comes out intact. Interchanging $m,n$ and adding the terms with $u$ in the first slot gives the coefficient of $u$
+\[
+ nT[mw]+mT^*[nw]-mT[nw]-nT^*[mw].
+\]
+Taking $n=1$ near the support leaves $(T-T^*)[mw]-m(T-T^*)[w]$. This is why derivatives of the coefficients in the formal adjoint must be kept until the two variations have been combined.
+
+\section{Why second-order laws are regular}\label{app:regular}
+Here we prove invertibility of the momentum Hessian using the bracket identity alone. Its failure on an open set would impose relations on the metric rates. The first and second derivatives of the lapse impose incompatible requirements on those relations.
+
+\begin{lemma}\label{lem:regular}
+Under the naturality, compact-test and connected-domain hypotheses of Theorem~\ref{thm:rigid}, for $c^2\ne0$ and metric jet order at most two, $W_p=\partial v/\partial p$ is invertible everywhere.
+\end{lemma}
+\begin{proof}
+Write $e_{\rm g}=e_{\rm g}(q,\Ric,p)$ using normal coordinates. The locally constant rank locus is open dense. Indeed in any open subset a maximal rank is attained, and a witnessing minor stays nonzero nearby unless the rank is identically zero there.
+
+Suppose a constant rank patch has nullity $k>0$. Apply the constant rank theorem to $(q,\Ric,p)\mapsto(q,\Ric,v)$. Locally there are $k$ equations $\chi^B(q,\Ric,v)=0$ with independent gradients $z_B=\partial_v\chi^B$. The symmetry of $W_p$ identifies these gradients with a basis of its kernel. Vary \eqref{eq:G} in the momentum direction $f z_B$ for arbitrary compact $f$. This preserves $v$ to first order. The untransformed bracket is
+$\int(n\mathsf D e_{\rm g}[mv]-m\mathsf D e_{\rm g}[nv])$
+at fixed momentum. Its varying coefficient uses $z_B\cdot\mathsf Dv=-\mathsf D\chi^B$ on the surface, with the right side at fixed $v$. No derivative of the zero rate variation remains. Thus, with $\kappa_*=-2c^2$,
+\[
+ n\mathsf D\chi^B[mv]-m\mathsf D\chi^B[nv]
+   =\kappa_* (n\nabla_k\nabla_lm-m\nabla_k\nabla_ln)z_B^{kl}.
+\]
+Set $S_B^{ab,kl}=\partial\chi^B/\partial q_{ab,kl}$. Formula \eqref{eq:U} gives symmetry under exchange of pairs. At a normal-coordinate origin the first-jet coefficient of Ricci vanishes. Set $n=1$ there as a germ. The coefficients of first and second derivatives of $m$ are respectively
+\begin{equation}\label{eq:surface}
+ S_B^{ab,kl}\partial_l v_{ab}=0,\qquad
+ S_B^{ab,kl}v_{ab}=\kappa_* z_B^{kl}.
+\end{equation}
+The arguments are component identities in the chosen frame.
+
+Vary each $\partial_l p$ separately. The corresponding $\partial_l v$ ranges over a translate of $\operatorname{im} W_p$. For each $B,k,l$ the first pair of $S_B$ annihilates that image. Hence for unique coefficients
+\[
+ S_B^{ab,kl}=\sum_A \rho_{BA}^{kl}z_A^{ab}.
+\]
+Differentiate $\chi^A=0$ spatially. At the origin $z_A\cdot\partial_l v=-\chi^A_{\Ric}\cdot\partial_l\Ric$. Substitute in the first equation of \eqref{eq:surface}. All coefficients depend only on jets through order two and $p$. Vary the third metric jet by $x_lx_cx_d t_{ab}$ for arbitrary covector $x$ and symmetric tensor $t$. This is a genuine metric variation, so no independent variation of constrained curvature jets has been assumed. Contract the remaining index with $x_k$. Writing $\rho(x)=\rho^{kl}x_kx_l$ yields
+\[
+ 0=\sum_A \rho(x)_{BA} S_A^{ab,cd}x_cx_d t_{ab}
+   =\sum_D(\rho(x)^2)_{BD}(z_D\cdot t).
+\]
+The map $t\mapsto(z_D\cdot t)_D$ is onto by independence. Thus $\rho(x)^2=0$ for every $x$. Such a matrix is nilpotent and has zero trace, even though the matrix itself need not vanish. Polarization gives $\sum_B\rho_{BB}^{kl}=0$. By pair symmetry both arguments of $S_B$ lie in the span of the $z_A$. Write
+$\rho_{BA}^{kl}=\sum_C\sigma_B^{AC}z_C^{kl}$ with $\sigma_B^{AC}=\sigma_B^{CA}$. The second equation of \eqref{eq:surface} now says
+\[
+ \sum_A\sigma_B^{AC}(z_A\cdot v)=\kappa_*\delta_{BC}.
+\]
+Trace over $B,C$. The left side vanishes since $\sum_B\sigma_B^{BA}=0$. The right side is $\kappa_*k$, a contradiction.
+
+This excludes every constant-rank patch of positive nullity, hence proves regularity on an open dense set. To pass from that set to the full domain, choose a connected component $U$ of the regular locus. The regular proof of Theorem~\ref{thm:rigid} gives there
+\[
+ (W_p)_{ij,kl}=\frac{2\alpha}{s}
+ \left(q_{i(k}q_{l)j}-\tfrac12q_{ij}q_{kl}\right)
+\]
+with one nonzero $\alpha$. At any limit point interior to the full domain the metric stays positive, and the same formula holds by continuity. Relative to lowering indices the trace multiplier is $-1/2$ and the trace-free multiplier $1$. Thus that point has a connected regular neighbourhood meeting $U$ and belongs to $U$. The component is relatively closed as well as open. Connectedness proves the assertion and removes the possibility of distinct constants on different components.
+\end{proof}
+\pp{The third derivative and the two traces}
+In coordinates $y$ centred at the event, perturb the metric by
+$\delta q_{ab}(y)=t_{ab}(x_i y^i)^3\chi(y)/6$ with $\chi=1$ near zero and of compact support. Its lower jets vanish there. Its third derivative is exactly $t_{ab}x_lx_cx_d$. Small multiples stay in the open patch. This realizes the variation without choosing curvature derivatives independently.
+
+The first trace is on $\rho(x)$. Extracting the quadratic coefficients and then expanding gives
+\[
+  0=\sum_B\rho_{BB}^{kl}
+   =\sum_C\Big(\sum_B\sigma_B^{BC}\Big)z_C^{kl}.
+\]
+Independence kills each inner sum. The second trace contracts the free indices $B,C$ in the velocity identity. Symmetry in the two upper indices now gives
+\[
+  -2c^2 k=\sum_A(z_A\cdot v)\sum_B\sigma_B^{AB}=0 .
+\]
+This last step requires both a positive nullity $k$ and nonzero $c^2$.
+
+At $c^2=0$ the conclusion fails. For example $(q_{ij}p^{ij})^2/s$ has zero bracket and a rank-one rate map.
+
+\section{An extra momentum at fourth order}\label{app:fourth}
+
+The preceding result assumes a prescribed canonical record. A theory with an independent momentum conjugate to a higher time derivative changes that record. The example below identifies the missing variable explicitly.
+The following example separates the failure of a record to determine its future from the failure of two processes to agree. Consider
+\[
+ I=\int\!\sqrt{-h}\left[\tfrac{M^2}{2}(R-2\Lambda)-\beta C_{abcd}C^{abcd}\right]\dd^4x,
+ \quad M^2>0,\quad\Lambda>0,\quad\beta\ne0 ,
+\]
+where $C$ is Weyl curvature and $\beta$ here is independent of \eqref{eq:einstein}. For the use of Bianchi I in conformal gravity see \cite{DQS}.
+\begin{proposition}
+The constrained system admits two smooth local histories in the same gauge with equal first ADM data $q_{ij},p^{ij}_{\rm ADM}=M^2s(K^{ij}-Kq^{ij})/2$ and different future spatial metrics. Their additional acceleration momenta differ.
+\end{proposition}
+\begin{proof}
+Keep the lapse on a homogeneous diagonal three-torus,
+\[
+ ds^2=a^2\left[-N^2\dd\eta^2+\sum_i e^{2b_i}(\dd x^i)^2\right],\quad
+ \sum_i b_i=0,\qquad D=N^{-1}\partial_\eta .
+\]
+Spatial translations and separate reflections force homogeneous diagonal equations. The lapse, scale and two shear variations span those components. Removing the conformal scale from the Weyl term gives $\widetilde R=|Db|^2$, $\widetilde{\Ric}^2=|D^2 b|^2+|Db|^4$. These follow from $\widetilde R_{0i0i}=-(D^2b_i+(Db_i)^2)$ and $\widetilde R_{ijij}=Db_iDb_j$ in the orthonormal frame. Using $C^2-{\rm Euler}=2\Ric^2-2R^2/3$ and dropping surface terms gives
+\[
+ L=N\left[-3M^2(Da)^2-M^2\Lambda a^4+
+ \tfrac12M^2 a^2|Db|^2-2\beta|D^2 b|^2-\tfrac43\beta|Db|^4\right].
+\]
+Vary first and then set $N=1$. For primes denoting $\partial_\eta$ the ordinary and extra momenta are
+\[
+ P_a=-6M^2a',\quad P_b=M^2a^2b'-\tfrac{16}3\beta|b'|^2b'+4\beta b''',
+ \qquad P_{b'}=-4\beta b'' .
+\]
+Since $\delta_N(D^2 b)=-2b''\delta N-b'\delta N'$ at unit lapse, the lapse equation sets the conserved energy $a'P_a+b'\cdot P_b+b''\cdot P_{b'}-L$ to zero. Choose the same $a>0$ and the same sign of $a'$ in both histories. Set
+\[
+ b=b'=b'''=0,\qquad b''=\pm r(1,1,-2),\qquad
+ -3M^2(a')^2+M^2\Lambda a^4-12\beta r^2=0.
+\]
+For small $r>0$ the last equation admits a common real $a'$ for either sign of $\beta$. The highest derivative blocks have $L_{a'a'}=-6M^2$ and determinant $48\beta^2$ on the two independent shear accelerations. The remaining equations form a regular local ordinary differential system. Energy conservation propagates the constraint. The scale equation gives $R=4\Lambda$. The acceleration spectra differ even up to permutation. The two histories agree also in $P_a,P_b$ in this boundary convention. Their full Ostrogradsky records are distinguished by $P_{b'}$.
+\end{proof}
+
+\input{laws}
+\clearpage\section{What gravitates when the clocks have weight}\label{sec:physics}
+Use the shifted momentum of \eqref{eq:einstein} and suppress the bar. The divergence-free shift leaves $j_i$ unchanged. Take $c=1$, $\kappa=\alpha/2$ and $\Lambda=\kappa\beta$. Neither coupling is determined by order agreement. In the usual positive-energy normalization $\kappa=8\pi G$.
+
+\qhead{Which stress is measured?} At a point choose a unit normal $u_0$ and spatial orthonormal axes. For a perfect fluid write $u=\gamma(u_0+v)$ and use $h(u_0,u_0)=-1$. The normal energy is $(\rho+P_{\rm f})\gamma^2-P_{\rm f}$ while the mixed component is $-(\rho+P_{\rm f})\gamma^2v_i$. In particular the energy seen by $u_0$ equals the rest density at $v=0$. In the following proof the normal constraints give the first two projections. The remaining spatial variation is needed to identify the pressure.
+
+\begin{theorem}[Clock stress]\label{thm:fluid}
+On a smooth physical flow satisfying Theorems~\ref{thm:main}, \ref{thm:split} and \ref{thm:rigid} with agreement and $H_e>0$, $w=-H>0$, the event metric satisfies
+\begin{equation}\label{eq:field}
+ G_{ab}+\Lambda h_{ab}=\kappa(T_{ab}+C_{ab}),\qquad
+ C_{ab}=(\rho+P_{\rm f})u_a u_b+P_{\rm f}h_{ab}.
+\end{equation}
+Here $u$ is the future unit tangent at fixed label. Relative to the instant with unit normal $u_0$, the clock energy density is $-e/s$, its spatial momentum density is $j_i/s$, its velocity is $v^i=2H_yj^i/H_e$, and $P_{\rm f}=-H_s/H_e$. The weight $w$ is conserved pointwise at fixed label.
+\end{theorem}
+\begin{proof}
+For matter use its canonical stress components in the normal frame,
+\[
+ T(u_0,u_0)=e_{\rm m}/s,\quad T(u_0,E_i)=j_{{\rm m}i}/s,\quad
+ T^{ij}_{\rm spatial}=-2s^{-1}\partial e_{\rm m}/\partial q_{ij}.
+\]
+For familiar covariant fields these are the ordinary stress projections. For general split laws the following calculation shows their tensor consistency.
+
+Remove the shift of \eqref{eq:LS} in the metric equation. With $K_{ij}=\nabla_i(u_0)_j$ one obtains $2K_{ij}=\partial e_{\rm g}/\partial p^{ij}$ and $p^{ij}=s(K^{ij}-Kq^{ij})/(2\kappa)$. Thus
+\[
+ e_{\rm g}/s=(K_{ij}K^{ij}-K^2-R+2\Lambda)/(2\kappa),
+ \qquad g_i/s=-(\nabla_jK^j{}_i-\partial_iK)/\kappa .
+\]
+Gauss and Codazzi identify these with the normal residuals, so \eqref{eq:field} requires $C(u_0,u_0)=-e/s$ and $C(u_0,E_i)=-j_i/s$. The latter has the opposite sign from the spatial momentum measured by $u_0$.
+
+For lapse $L$ the gravitational Legendre transform is $Ls(R+K_{ij}K^{ij}-K^2-2\Lambda)/(2\kappa)$ up to the shift and boundary terms. Thus the usual ADM spatial equations \cite{ADM} apply with the frozen lapse and shift in \eqref{eq:LS}, except for the last metric variation in the proof of \eqref{eq:decomp}. At reading rate $n$ it adds to $\dot p^{ij}$ the term
+\[
+ n(H_yj^ij^j-\tfrac12sH_s q^{ij})
+  =\tfrac12 nH_e s\left[(\rho+P_{\rm f})\Gamma^2v^i v^j+P_{\rm f}q^{ij}\right],
+ \qquad (\rho+P_{\rm f})\Gamma^2=\frac{H_e}{2sH_y}.
+\]
+Indeed $v^i=N^i/H_e$ by \eqref{eq:LS}, and $1-v^2=-2HH_y/H_e^2>0$ by \eqref{eq:Q}, so $\Gamma^2=(1-v^2)^{-1}$. The momentum and energy are then $(\rho+P_{\rm f})\Gamma^2v_i=j_i/s$ and $(\rho+P_{\rm f})\Gamma^2-P_{\rm f}=-e/s$. The energy equality uses Euler homogeneity and \eqref{eq:Q}. In particular $\rho+P_{\rm f}=w/(sH_e)$.
+
+For completeness, $W=0$ gives $\delta_n H=0$ pointwise by arbitrary further smearing. On tilts at $x$, write $X^k$ for the coefficient of $\partial_k n$. From \eqref{eq:tilt}, $\delta_n j_i=H\partial_i n$ and $\delta_nH=0$,
+\[
+ X^k s=2sH_yj^k,\quad X^ky=2(H-2yH_y)j^k,\quad
+ X^k e=2(H_e+eH_y)j^k.
+\]
+Differentiating the clock equation and Euler relation yields $X^k H_y=0$, $X^k H_e=-2H_eH_y j^k$ and $X^kH_s=-2H_sH_y j^k$. For example the last two follow by applying $X^k$ to the first derivatives of $H$ and eliminating $sH_{s e},sH_{s s}$ by Euler differentiation. Thus $P_{\rm f}$ and $\rho+P_{\rm f}$ have no tilt variation. With $u$ tangent to fixed labels, $C$ descends to events. The remaining stress is the difference of tensors in \eqref{eq:field}.
+\end{proof}
+
+\subsection{Energy of an isolated clock}
+An extra constitutive condition is needed to identify the reading with proper time. Suppose $H$ has no explicit $s$ dependence, $e<0$ and the regular branch reaches rest. Restore $c>0$. Homogeneity gives $H=e f(z)$, $z=c^2y/e^2$. Equation \eqref{eq:Q} factors as
+\[
+ c^2(f-2zf')\big(f+2(1-z)f'\big)=0.
+\]
+The first factor in parentheses is $H_e\ne0$. Integrating the other gives $f=A\sqrt{1-z}$ on the rest branch. Calibrate the reading to set the positive constant $A$ to one. If $\mathfrak n\,\dd^3x$ counts identical clocks, their number per proper volume is $\mathfrak n/s$. The individual energies and momenta are $E=-e/\mathfrak n$, $E_0=w/\mathfrak n$ and $p_i^{\rm clock}=j_i/\mathfrak n$. Thus
+\[
+ H=-\sqrt{e^2-c^2y},\qquad E^2=E_0^2+c^2 q^{ij}p_i^{\rm clock}p_j^{\rm clock}.
+\]
+By \eqref{eq:h} and \eqref{eq:sign}, $h_{tt}=-c^2$ and $h_{ti}=c^2(j_i+w\tau_i)/w$. The variation of $j_i+w\tau_i$ at fixed label is $(H+w)\partial_i n=0$. Hence $\partial_t h_{ti}=0$ and all $\Gamma^a_{tt}$ vanish. The calibrated clock reads proper time along a geodesic. The disconnected solution $H=-\sqrt{c^2 y-e^2}$ instead gives $h_{tt}=+c^2$. The rest hypothesis matters.
+
+\subsection{The material law is a curve}\label{sec:curve}
+The perfect-fluid formula describes a stress tensor. It leaves a constitutive question. Must each clock assign just one rest energy to a given proper density? The answer is local near rest. Away from rest there is a more general description.
+
+Set $c=1$ and use the inverse energy of Section~\ref{sec:parent}. Write
+\[
+ a=P/s>0,\qquad b=\sqrt{Y}/s,\qquad f(a,b)=F/s.
+\]
+At rest use the smooth even extension in signed $b$. The speed in the current direction is $v=f_b=2\sqrt Y F_Y$ for $b\ge0$, and $f_a=F_P$. Use $\Gamma=(1-v^2)^{-1/2}$.
+
+\begin{theorem}[Local constitutive curves]\label{thm:curve}
+On $P>0$, $F_P,F_Y>0$, the clock equation in Proposition~\ref{prop:parent} is locally equivalent to a regular parametrized curve
+\[
+ (\nu(t),\mu(t),\rho(t)),\qquad \nu,\mu>0,\quad \rho'=\mu\nu',\quad
+ (\nu',\mu')\ne(0,0).
+\]
+Precisely, the curve and speed provide the chart
+\begin{equation}\label{eq:curve}
+ a=\nu\Gamma,\qquad b=\nu\mu\Gamma^2 v,\qquad f=\rho+bv .
+\end{equation}
+Its sole local invertibility condition is
+\begin{equation}\label{eq:det}
+ \det\frac{\partial(a,b)}{\partial(t,v)}
+  =\nu\mu\Gamma^5\left(\nu'-\nu\frac{\mu'}{\mu}v^2\right)\ne0.
+\end{equation}
+The curve germ is determined up to reparametrization. At rest it is a graph over proper density $\nu$, with $\dd\rho/\dd\nu=\mu$ and pressure $P_{\rm f}=\nu\mu-\rho$.
+\end{theorem}
+\begin{proof}
+The clock equation gives $1-v^2=2P F_P F_Y>0$ and $a f_a v=b(1-v^2)$. Define
+\[
+ \nu=a/\Gamma,\qquad\mu=\Gamma f_a,\qquad \rho=f-bv .
+\]
+These imply \eqref{eq:curve}, also at $b=0$. Homogeneity gives $-F_s=a f_a+bv-f=\nu\mu-\rho$. Direct differentiation now gives the isentropic first law
+\begin{equation}\label{eq:firstlaw}
+ \dd\rho=f_a\,\dd a-b\,\dd v
+     =\mu\left(\Gamma^{-1}\dd a-a\Gamma v\,\dd v\right)=\mu\,\dd\nu .
+\end{equation}
+
+Taking an exterior derivative gives $\dd\mu\wedge\dd\nu=0$. The rank of $(\nu,\mu)$ is at most one. If both differentials vanished, \eqref{eq:curve} would make $\dd a,\dd b$ multiples of $\dd v$, impossible on their own coordinate patch. The rank is therefore exactly one. By the constant rank theorem there is a local curve parameter $t$, and \eqref{eq:firstlaw} makes $\rho$ a function of it as well. Since $(a,b)$ are recovered from $(t,v)$ the chain rule forces invertibility. Differentiation yields \eqref{eq:det}. At rest this forces $\nu'\ne0$.
+
+Conversely, differentiating \eqref{eq:curve} with $\rho'=\mu\nu'$ gives $\dd f=(\mu/\Gamma)\dd a+v\,\dd b$. Hence $F_P=\mu/\Gamma$ and $F_Y=1/(2s\nu\mu\Gamma^2)$ give the clock equation. At rest reflection in $v$ gives even $f$ in $b$ by local uniqueness. Smooth even functions are smooth in $b^2$ up to zero. Finally $F_P>0$ supplies $H$ by inversion. The definitions recover the original curve from $f$.
+\end{proof}
+
+When $t=\nu$ the Jacobian factor is $1-c_s^2 v^2$ with $c_s^2=\nu\,\dd\log\mu/\dd\nu$. It stays positive at every subluminal speed if $0\le c_s^2\le1$. For stiff matter $\rho=\nu^2/2$, elimination gives $f=(a^2+b^2/a^2)/2$ for $0\le b<a^2$. Equivalently $P^2=s(\sqrt{e^2-y}-e)$ on this branch.
+
+\begin{example}[A smooth clock where the density turns]
+Take $\nu=1+t^2$, $\mu=2+t$ and $\rho=\rho_0+2t^2+2t^3/3$ near zero, with $\rho_0>0$. The determinant at $(t,v)=(0,3/5)$ is $-1125/1024$. Thus the clock is smooth there. The two parameters $t$ and $-t$ give the same density and rest energies differing by $4t^3/3$. There is no single local function $\rho(\nu)$ across this turn. This is a moving patch. It makes no claim of continuation to rest or of causal sound propagation.
+\end{example}
+
+\pp{Recovering an action} On a graph patch one may check the dictionary by the isentropic velocity-potential action \cite{Brown93,BrownMarolf}. For a future timelike vector density $J^a$ use
+\[
+ S_{\rm ref}=\int\left[-\sqrt{-h}\,\rho(\nu)+J^a(\partial_aT+W_A\partial_a Z^A)\right]\dd^4x,
+ \qquad \nu=\sqrt{-h_{ab}J^aJ^b}/\sqrt{-h}.
+\]
+Here $-h$ under a square root denotes $-\det h_{ab}$. Varying the current gives $\dd T+W_A\dd Z^A=-\mu u^\flat$ with $J^a=\sqrt{-h}\nu u^a$. The other variations give $\partial_aJ^a=0$, $u(Z^A)=u(W_A)=0$, so $u(T)=\mu$. The reading rate per unit proper time is the chemical potential. With $u=\Gamma(u_0+v)$ in vector notation,
+\[
+ P=J^0=s\nu\Gamma,\qquad P_A=PW_A,\qquad k_i=-P\mu\Gamma v_i.
+\]
+Insert $J^i=P(Lv^i-S^i)$ in the action. Its spatial term is $(Lv^i-S^i)k_i$, so the Hamiltonian density is $L(s\rho-v^ik_i)+S^ik_i=LF+S^ik_i$. This recovers the parent of Section~\ref{sec:parent} after the geometry has been reconstructed.
+
+\pp{A singular potential coordinate} On a graph take $n=\nu/(2\mu)$, $V=\rho-\nu\mu/2$. Then $n'=(1-c_s^2)/(2\mu)$ and $V'=\mu^2 n'$. With $\mu=\exp(2-4/(1+\nu))$, $c_s^2=4\nu/(1+\nu)^2$ reaches one only at $\nu=1$. If $V=\mathcal V(n)$ for a twice continuously differentiable function, then $\mathcal V'(n)=\mu^2$ by continuation and $\mathcal V''(n)n'=(\mu^2)'$. At $\nu=1$ this says $0=2$. A smooth material chart can therefore survive loss of this potential coordinate.
+
+\section{An open class of gravitating clocks with pressure}\label{sec:causal}
+The general equivalence in Theorem~\ref{thm:main} separates the bracket calculation from the existence of smooth histories. We now give a class in which actual histories can be constructed. Its material law is a global graph inside the local classification of Theorem~\ref{thm:curve}. Use $c=1$ and $\kappa>0$.
+
+\subsection{The full energy cone}
+Let the isentropic law $\rho(\nu)$ be smooth for $\nu>0$, continuous at zero, and satisfy
+\begin{equation}\label{eq:causal}
+ \rho(0)=0,\qquad \mu=\rho'(\nu)>0,\qquad
+ 0<\sigma=\frac{\nu\mu'}{\mu}\le1,\qquad P_{\rm f}=\nu\mu-\rho .
+\end{equation}
+For example $\rho=C\nu^{1+\sigma_0}$ with $C>0$, $0<\sigma_0\le1$ has $P_{\rm f}=\sigma_0\rho$. The reading rate per unit proper time is $C(1+\sigma_0)\nu^{\sigma_0}$. It changes as the clock material is compressed.
+
+\begin{theorem}[Global material inverse]\label{thm:cone}
+For a fixed spatial metric the map
+\begin{equation}\label{eq:fluidmap}
+ E=\nu\mu\Gamma^2-P_{\rm f},\qquad b_i=\nu\mu\Gamma^2v_i,\qquad
+ \Gamma=(1-|v|_q^2)^{-1/2}
+\end{equation}
+is a diffeomorphism from $\nu>0,\ |v|_q<1$ onto $E>|b|_q$. With $(E,b_i)=(-e/s,j_i/s)$ the unique positive momentum $P=s\nu\Gamma$ defines a smooth weight-one law $H=-P$ on $e<-\sqrt y$, $s>0$, $y\ge0$, including rest. It satisfies
+\[
+ H_e=\Gamma/\mu,\qquad H_y=1/(2P\mu^2),\qquad
+ H_e^2+2H_y(H-2yH_y)=0 .
+\]
+\end{theorem}
+\begin{proof}
+The increasing $\mu$ is bounded near zero and bounded below by a positive constant above any fixed positive density. Thus $\rho$ increases from zero to infinity and $P_{\rm f}$ tends to zero at zero. View the pressure as $p(x)$ at rest energy $x$. Since $p'=\sigma$, $0<p(x)\le x$ for $x>0$. Put $b=|b|_q$ and $v=|v|_q$. Then $E-b=(\rho-P_{\rm f}v)/(1+v)>0$.
+
+Given $E>b$, solve for $x$ on $[0,E]$ using
+\[
+ f(x)=x+\frac{b^2}{E+p(x)}-E,\qquad
+ f(0)<0,\quad f(E)\ge0,\quad f'(x)\ge1-b^2/E^2>0
+\]
+on the positive interval. There is a single root, strictly positive and smooth in $(E,b^2)$ by the implicit function theorem. Set $\nu=\rho^{-1}(x)$ and $v_i=b_i/(E+p(x))$. The root equation gives $(E+p)(1-v^2)=x+p=\nu\mu$, which verifies both equations, including at $b_i=0$.
+
+With $a=P/s$ the differential from \eqref{eq:firstlaw} is $\dd E=(\mu/\Gamma)\dd a+v\,\dd b$ along a fixed direction. Thus $F=sE$ in $(P,Y=s^2b^2,s)$ has $F_P=\mu/\Gamma$, $F_Y=1/(2s\nu\mu\Gamma^2)$ and $F_s=-P_{\rm f}$. Apply \eqref{eq:inverse} and use $H-2yH_y=-P\Gamma^2$. The formula for $H$ is homogeneous because $E$ and $b^2$ are scale invariant. The statement about the full cone concerns $H$. The inverse chart of $F$ only needs its physical image.
+\end{proof}
+
+\begin{proposition}[Boost regularity]\label{prop:boost}
+At a positive density with $\mu>0$, regularity of both charts $(a,b_i)$ and $(E,b_i)$ at every subluminal velocity is equivalent to $\sigma\le1$. Requiring also causal, strongly hyperbolic Euler dynamics in density and velocity gives exactly $0<\sigma\le1$.
+\end{proposition}
+\begin{proof}
+Use a signed radial component $v$. By \eqref{eq:det} and $\dd E=(\mu/\Gamma)\dd a+v\,\dd b$ the two radial Jacobians in $(\nu,v)$ are
+\[
+ \nu\mu\Gamma^5(1-\sigma v^2),\qquad
+ \nu\mu^2\Gamma^4(1-\sigma v^2).
+\]
+Transverse variations have positive momentum multiplier $\nu\mu\Gamma^2$. The radial factor vanishes at a subluminal speed precisely for $\sigma>1$.
+
+Write $r=\log\nu$. The continuity and momentum equations read
+\[
+ u^a\partial_a r+\nabla_a u^a=0,\qquad
+ u^a\nabla_a u_b+\sigma(\delta_b{}^a+u_bu^a)\partial_a r=0.
+\]
+Use a comoving orthonormal frame on the tangent space of the unit hyperboloid and multiply the first row by $\sigma$ for $\sigma>0$. The symmetric principal matrix is
+\[
+ \begin{pmatrix}\sigma\xi_0&\sigma\vec\xi^{\,\sf T}\\
+ \sigma\vec\xi&\xi_0 I_3\end{pmatrix},\qquad \xi_0=u^a\xi_a .
+\]
+It is positive definite when $\xi_0>0$ and $\xi_0^2>\sigma|\vec\xi|^2$. Thus every timelike covector with the chosen sign works under \eqref{eq:causal}. In other smooth velocity coordinates the symmetric form pulls back by congruence. For the unscaled system the longitudinal block along a rest-frame unit direction is $\left(\begin{smallmatrix}0&1\\ \sigma&0\end{smallmatrix}\right)$. Its speeds are $\pm\sqrt{\sigma}$, with two additional transverse advected modes. Negative $\sigma$ gives nonreal speeds, zero gives a nonzero nilpotent block, and $\sigma>1$ is acausal. The zero case concerns these Eulerian variables. Dust has other formulations.
+\end{proof}
+
+\subsection{From free canonical data to a material tube}
+Couple the reference action of Section~\ref{sec:curve} to
+\[
+ \int\sqrt{-h}\left[\frac{R(h)-2\Lambda}{2\kappa}
+                    -\frac12 h^{ab}\partial_a\varphi\,\partial_b\varphi\right]\dd^4x .
+\]
+The scalar $\varphi$ is independent of the reference fields. Holding $J^a$ fixed in a metric variation gives $\delta\nu=\nu(h_{ab}+u_a u_b)\delta h^{ab}/2$, reproducing the stress in \eqref{eq:field}. A smooth Euler solution lifts to potentials even with vorticity. Prescribe invertible material labels on an initial slice and advect them. Set $T=0$ there, solve $u(T)=\mu$, and choose the advected $W_A$ so that $\theta=\dd T+W_A\dd Z^A$ initially agrees tangentially with $-\mu u^\flat$. Both forms contract to $\mu$ with $u$. Also $\iota_u\dd\theta=0$ by advection, and $\iota_u\dd(-\mu u^\flat)=0$ by the Euler momentum equation. Cartan's formula gives the same Lie derivative $\dd\mu$ for both. Their difference stays zero. On a compact slice the labels take values in a copy of the initial manifold and $W_A\dd Z^A$ uses its cotangent coordinates.
+
+\begin{theorem}[Short-time graph realization]\label{thm:tube}
+On a compact boundaryless three-manifold the smooth reduced records $(q,p,\varphi,\pi)$ with $e<-\sqrt y$ form a nonempty open domain. The domain contains a nonempty open subset with $\pi$ nowhere zero. For the action above and \eqref{eq:causal}, each record admits a short smooth Einstein--Euler--scalar development in material coordinates. All sufficiently small smooth reading graphs in a $C^1$ neighbourhood of zero induce records from this one development. Their derivatives along smooth paths are the Hamiltonian advances of \eqref{eq:H}, and their values agree at common profiles. This construction is smooth in any fixed finite smooth family of initial data and graphs after shrinking the common tube.
+\end{theorem}
+\begin{proof}
+Use the Einstein density \eqref{eq:einstein} with $\alpha=2\kappa$, $\beta=\Lambda/\kappa$ and no shift of momentum. The scalar contributes $e_{\rm m}=\pi^2/(2s)+s|\nabla\varphi|^2/2$, $j_{{\rm m}i}=\pi\partial_i\varphi$. For any smooth positive $q$ set $K_{ij}=kq_{ij}$, $p^{ij}=-skq^{ij}/\kappa$ with constant $k$, and take constant $\varphi$, $\pi=s\pi_0$ with $\pi_0\ne0$. Then $j=0$ and
+\[
+ e/s=(\Lambda-3k^2-R(q)/2)/\kappa+\pi_0^2/2 .
+\]
+Compactness bounds $R(q)$. Choose $|k|$ large. The uniform strict inequalities are open in the topology controlling the four variables respectively in $C^2,C^1,C^1,C^0$, hence on smooth data. For every record in the cone Theorem~\ref{thm:cone} gives the fluid variables. The four constraints are solved by $P=-H$, $P_A=-j_A$ initially. This allows small local jet variations of the reduced variables.
+
+Check the normal bracket directly. The scalar variational pair $-\partial_i(ns\nabla^i\varphi),n\pi/s$ yields its displacement. The gravitational test derivatives come from the curvature variation. Contracting its Hessian minus trace with $p_{ij}-p q_{ij}/2$ cancels the trace and leaves
+\[
+ 2\int p^{ij}(n\nabla_i\nabla_jm-m\nabla_i\nabla_jn)=\int \xi^ig_i .
+\]
+Mixed terms cancel. Equations \eqref{eq:decomp} and \eqref{eq:Q} therefore give strong commutation on the open cone.
+
+For existence use the local symmetric-hyperbolic Cauchy theorem \cite{Kato}, with the relativistic Euler and gravitational formulations compared in \cite{Walton,CBY}. Use a wave-map gauge relative to a smooth background connection, compatible initial gauge data and the standard first-order reduction of the metric and scalar wave equations. The stresses contain fluid variables and first scalar derivatives. The connection coefficients in Euler are metric first-derivative variables. Thus no off-diagonal derivatives of the first-order unknowns enter the principal matrix. The wave blocks have positive time matrices on the chosen spacelike slice, and the Euler block has the symmetrizer just exhibited. Positivity and separation from vacuum are uniform initially by compactness. Local smooth existence and uniqueness apply. Stress conservation and the contracted Bianchi identity give the homogeneous wave equation for the gauge constraint with zero initial data by the solved constraints. The reduction constraints propagate by their defining first-order equations.
+
+For finite-dimensional smooth data families choose a common high Sobolev bound on a small closed parameter ball. The corresponding uniform local existence time persists for smooth data by propagation of higher regularity. Parameter difference quotients solve linear symmetric-hyperbolic systems with sources from differentiated coefficients. The energy estimate in one lower Sobolev norm gives their convergence to the linearized solution by applying it to the difference, using the higher norm bound. Iterate, allowing a derivative loss at each differentiation and starting with sufficiently many smooth derivatives for each fixed order. Sobolev embedding then gives smooth dependence on these parameters. This argument does not require differentiability of a solution map into its highest input Sobolev norm.
+
+Lift to potentials as above. Initially $\dd T$ vanishes on all slice tangents and $u(T)>0$, so it is timelike. The material flow and monotonicity of $T$ give a uniform product tube after shortening the development. Small $C^1$ graphs are spacelike. On each graph $E>|b|_q$ by Theorem~\ref{thm:cone}, and the variational reduction \eqref{eq:LS} gives exactly the claimed derivative. The identity is linear in graph velocity. It extends from positive velocities to arbitrary smooth ones by subtracting two positive variations at the same graph. Equal final graphs give equal data.
+\end{proof}
+
+Geometric uniqueness applies up to gauge, fixed here by the material coordinates. Changing the initial reading surface by a label function $f(Z)$ permits $T\mapsto T-f(Z)$, $W_A\mapsto W_A+\partial_A f$, preserving the potential form. Thus restarting on a nearby graph gives the same local graph evaluations while the tube remains admissible. For signed schedules this proves an actual family of solutions. It does not assert uniqueness among all possible solutions of an independently posed zero-lapse canonical PDE. The development need not extend through shocks, vacuum boundaries or failure of the labels.
+
+\pp{One parameter derivative in the material tube}
+Here are explicit indices for the dependence used above. In three spatial dimensions take a smooth one-parameter family $u_\lambda$ of initial data for the first-order system. Use the same notation for its developments. On a smaller common time interval take a uniform $H^7$ bound as supplied by the local existence estimate \cite{Kato}. The equation then bounds $\partial_t u_\lambda$ in $H^6$. All coefficient functions are smooth on a compact subset of the strict cone.
+
+For the linearized system, or the difference of two nearby systems, write
+\[
+ A^0\partial_t w+A^i\partial_i w=D w+f,\qquad A^0\ge\gamma\,\mathbf1,\quad\gamma>0 .
+\]
+In the difference equation take the principal matrices at one solution. Use the integral mean value formula on the other terms to put coefficient differences into $D w$. The entries of $D$ use at most first derivatives of the two solutions. For $s=3,4$ one has
+\[
+ \sup_{0\le t\le T}\|w(t)\|_{H^s}
+ \le C_T\left(\|w(0)\|_{H^s}+\int_0^T\|f(t)\|_{H^s}\,\dd t\right).
+\]
+Indeed commute spatial derivatives through order $s$ and pair each equation with the differentiated unknown. Symmetry integrates the principal spatial term by parts. The time energy uses $A^0$ and is equivalent to the squared $H^s$ norm. The commutators contain a derivative of a coefficient and at most $s$ derivatives of $w$. A time derivative there is bounded in $H^{s-1}$ by the equation. The $H^7$ bound controls the requisite coefficient derivatives by Sobolev embedding. Summation in a finite atlas and Gronwall's inequality give the estimate. Reversing time gives the other half of the tube.
+
+For $w=u_{\lambda+h}-u_\lambda$, the $s=4$ estimate gives $O(|h|)$, and the equation gives the same bound for $\partial_t w$ in $H^3$. Subtract the linearized solution from $w/h$. Its initial discrepancy tends to zero. Its source is $O(|h|)$ in $H^3$ because each Taylor remainder before division contains two differences, at most one differentiated, and $H^3$ is an algebra. The $s=3$ estimate proves convergence. This calculation spends one derivative between the difference estimate and the limit.
+
+\section{What changes for ideal clocks}\label{sec:ideal}
+A clock that supplies no material stress is often idealized as following the normal of a prescribed Lorentzian graph. The comparison then involves a spatial displacement. Set $c=1$. Differentiate $u\cdot\partial_i X=0$ and $u\cdot u=-1$ along a normal deformation $\delta_nX=nu$. This gives $\delta_n u=\nabla^i n\,\partial_i X$. Advancing first by $an$, then by $bm$, less the opposite order gives
+\[
+ ab(m\,\delta_nu-n\,\delta_m u)=-ab\,\xi^i\partial_iX
+\]
+to mixed order. The sign is for the order stated here. At this order the embedded surface agrees while the observers have moved along it.
+
+\begin{theorem}[Constraint and symplectic obstruction]\label{thm:ideal}
+Let ideal normal advances be generated by $\ee(n)$. Under the normal bracket of \eqref{eq:Q} with $c=1$, the largest invariant set where every entry agrees to mixed order after accounting for the displacement is $e=j_i=0$. More generally, for arbitrary differentiable Hamiltonians with Hamiltonian commutators, agreement of every entry on an open unconstrained record set is impossible for even one pair with $\xi\ne0$.
+\end{theorem}
+\begin{proof}
+The difference per unit $ab$ is $-\{f,\{\ee(n),\ee(m)\}\}$. Under the given bracket it equals $-\Lie_\xi f-\int\{f,\xi^k\}j_k$. Only the metric momentum feels the second term. Its residual is
+\begin{equation}\label{eq:ideal}
+ \Delta p^{ij}=-\xi^{(i}j^{j)}.
+\end{equation}
+As $\xi$ can take arbitrary values at a point, agreement forces $j=0$. Invariance gives $0=\{\Mom(\eta),\ee(n)\}=\int e\,\eta^i\partial_i n$ for every test, so $e=0$. Conversely the brackets preserve the simultaneous zero set, formally and under smooth constrained transport where defined.
+
+For the second assertion the commutator would have to equal $V:f\mapsto-\Lie_{\xi[q]} f$. Hamiltonian vector fields preserve the symplectic form $\Omega$. Yet $\dd\iota_V\Omega$ is up to overall sign $\int\delta\xi^k\wedge\delta j_k$. Test on a variation $u$ of $q$ and a variation $w$ of $p$. This gives
+\[
+ \int\delta_u\xi^k\,\delta_w j_k=\int w^{ij}(\Lie_{\delta_u\xi}q)_{ij},\qquad
+ \delta_u\xi^k=-q^{ki}u_{ij}\xi^j .
+\]
+If it vanished for all $w$, $\delta_u\xi$ would always be Killing. Choose $u$ supported in a small ball where $\xi\ne0$ so that $\delta_u\xi$ is nonzero. A Killing field that vanishes on an open set of a connected manifold vanishes everywhere by its first-order prolongation along geodesics. This contradiction is independent of locality of the Hamiltonians.
+\end{proof}
+
+The obstruction disappears for material clocks because their shift in \eqref{eq:LS} already preserves the chosen labels. In a dust limit with bounded Lorentz factor and vanishing $w$, both $e$ and $j$ tend to zero. The ideal comparison then identifies the limiting constraint surface.
+
+\subsection{A local residual and a speed check}
+Assume the Einstein Hamiltonian and use the normal projections in Section~\ref{sec:physics}. In an orthonormal frame put $Q=\Ric(h)-\kappa T$, $r_i=Q(u,e_i)$. The three ideal defects for $n=1,m=x^k$ in normal spatial coordinates, multiplied by $\kappa/s$, are $D_k=e_k\odot r$. Hence
+\[
+ r=\tfrac12\sum_k D_k e_k,\qquad \sum_k\|D_k\|_F^2=2|r|^2 .
+\]
+These follow by expanding the symmetrized product. An infinitesimal boost in direction $i$ changes $r_j$ by $Q_{ij}+Q(u,u)\delta_{ij}$. Consequently
+\[
+ \min_\lambda\|Q-\lambda h\|_F^2\le
+ \sum_k\|D_k\|_F^2+\tfrac12\sum_{i,k}\|\partial_i^{\rm boost}D_k\|_F^2 .
+\]
+Indeed the right side is the value at $\lambda=-Q(u,u)$, using the Euclidean component norm in this frame. Vanishing implies $Q=\lambda h$. On a connected region with conserved matter stress the contracted Bianchi identity makes $\lambda-R(h)/2$ constant. This test uses infinitesimally boosted observers, distinct from the material profile pairs of Section~\ref{sec:pairs}.
+
+\pp{Example. Scalar and vector speeds} Take a scalar $\varphi$ with momentum $\pi$ and a covector $B_i$ with momentum $\Pi^i$. Let $F_{ij}=2\partial_{[i}B_{j]}$. Add to \eqref{eq:einstein}
+\begin{equation}\label{eq:matter}
+ e_{\rm m}=\frac{s_1\pi^2+b_1\Pi_i\Pi^i+b_4(\partial_i\Pi^i)^2}{2s}
+ +s\left(\frac{s_2}2|\nabla\varphi|^2+V+\frac{b_2}4F_{ij}F^{ij}+\frac{b_3}2B_iB^i\right),
+\end{equation}
+where $V=V(\varphi)$ and all coefficients are constant. Its displacement density is $\pi\partial_i\varphi+\Pi^k F_{ik}-B_i\partial_k\Pi^k$. In the bracket the scalar derivatives are $ns_1\pi/s$ and $nsV'-\partial_i(ns s_2\nabla^i\varphi)$. The vector derivatives are
+\[
+ \frac{nb_1\Pi_j}{s}-\partial_j\!\left(\frac{nb_4\partial_k\Pi^k}{s}\right),\qquad
+ -\partial_i(ns b_2 F^{ij})+ns b_3 B^j .
+\]
+Antisymmetrization eliminates terms proportional to $nm$, and the double divergence of $ns F^{ij}$ vanishes. Integration by parts therefore multiplies the three momentum terms by $s_1s_2,b_1b_2,b_3b_4$ respectively. All equal $c^2$ by \eqref{eq:Q}. In testing the configuration rates one can localize separate smearings at different points where $\nabla\varphi,F,B$ are nonzero. At the last point take $\xi=0$ with freely prescribed symmetric gradient. The three fields need not be simultaneously nonzero.
+
+This common constant fixes the principal speeds in \eqref{eq:matter}. A nonlinear scalar with Lagrangian $sP(X)$ and $X=(\varphi_n^2-c^2|\nabla\varphi|^2)/2$ instead has momentum $sP_X\varphi_n$ and flux $c^2sP_X\nabla\varphi$. The bracket still uses $c^2$, while the ratio of spatial to temporal principal coefficients on a homogeneous timelike background is $c^2P_X/(P_X+2XP_{XX})$. For $P=X^2$ this is $c^2/3$.
+
+\Needspace{35\baselineskip}
+
+\section{A curvature measurement after reconstruction}\label{sec:corner}
+
+Gibbons and Solodukhin \cite{GSdiamond} and Wang \cite{Wangdiamond} study how small causal diamonds encode curvature through their geometric expansions. Here we retain directional weights on the corner and change the timelike axis. The question is how many calibrated linear responses suffice to invert the fourth-order coefficient.
+The bracket of two advances and the curvature of spacetime are different quantities. The former vanishes in the material model even in a region containing a gravitational wave. We now give an independent measurement of the latter. The measurement presupposes the spacetime metric and calibrated durations. No field equation is needed \cite{W16}.
+
+\Needspace{7\baselineskip}\subsection{A clock fixes the endpoint}
+For a smooth four-dimensional Lorentzian metric take a unit future timelike vector $u$ at $p$ and two tips $p_\pm=\exp_p(\pm s u)$ in a convex normal neighbourhood. Here $s$ denotes a proper-time half-duration. Transport the frame to the past tip. Label each outgoing ray by its unit spatial direction $n$ there, put $k=u+n$, and take the corner of the past and future light cones. Write $j_c$ for its area per unit initial solid angle. The curvature convention is fixed by the normal-coordinate expansion below.
+
+\begin{proposition}[Directional corner area]\label{prop:corner}
+Uniformly on the sky in a fixed frame, the expansion at $p$ is
+\[
+ j_c(s,u,n)=s^2+s^4 L(u,n)+O(s^5),\qquad
+ L(u,n)=\tfrac23 R(u,n,u,n)-\tfrac16\Ric(k,k).
+\]
+\end{proposition}
+\begin{proof}
+Use normal coordinates at $p_-$. The future tip is $y=2su$ and a ray point is $x=\lambda k$. Twice the world function is
+\[
+ g_0(x-y,x-y)-R(x,y,x,y)/3+O(s^5).
+\]
+Indeed substitute $g_{ab}(z)=g_{0,ab}-R_{acbd}z^cz^d/3+O(|z|^3)$ into the energy of the straight segment. The curvature contraction is constant along it by antisymmetry. The perturbed geodesic differs from the segment by $O(s^3)$ on the unit parameter interval, and the flat first variation is zero. Setting the expansion equal to zero gives
+\[
+ 0=-4s^2+4s\lambda-\tfrac43s^2\lambda^2 R(u,n,u,n)+O(s^5).
+\]
+After division by $s^2$ the root $\lambda/s=1$ is simple. Hence $\lambda=s+s^3 R(u,n,u,n)/3+O(s^4)$. In a parallel screen the Jacobi matrix has expansion $\lambda I-\lambda^3 R_{\perp k\perp k}/6+O(\lambda^4)$ from its initial values $0,I$ and the Jacobi equation. Its determinant is $\lambda^2-\lambda^4\Ric(k,k)/6+O(\lambda^5)$. Angular derivatives of the endpoint add null components orthogonal to the screen. Substitution gives the result. Moving the curvature to $p$ costs $O(s^5)$ and compactness of the sky gives uniformity.
+\end{proof}
+
+A fixed affine cut would retain only the Ricci term at this order. The change in affine endpoint of the clock-normalized corner makes the directional Weyl term accessible. For a material clock the conversion to proper time must use its rate, for example $u(T)=\mu$ on the pressure branch. The tips here are on a geodesic and need not lie on one pressured fluid line.
+
+\Needspace{31\baselineskip}
+
+\subsection{A finite positive angular design}
+Write $\langle\cdot\rangle$ for normalized spherical average. In each frame use the directions indexed from zero
+\[
+ +e_1,-e_1,+e_2,-e_2,+e_3,-e_3,\quad
+ (3e_1+4e_2)/5,\ (3e_1+4e_3)/5,\ (3e_2+4e_3)/5.
+\]
+The spatial axes in a boosted frame are boosted by the same transformation as $u$. For each selected $n_0$ average with the normalized nonnegative function $f(n)=75(n\cdot n_0+1/5)^2/28$.
+
+\begin{center}
+\begin{tabular}{@{}llr@{}}\toprule
+Time axis&Direction indices&Cumulative rank\\\midrule
+$u$&$0,1,2,3,4,5,6,7,8$&9\\
+$(5u+3e_1)/4$&$0,2,3,4,6,7,8$&16\\
+$(5u+3e_2)/4$&$0,2,4,7$&20\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Twenty coefficients in three frames]\label{thm:twenty}
+The twenty numbers $L_f=\langle f L\rangle$ determine the algebraic Riemann tensor. Both counts are minimal for universal recovery in this linear fourth-order model. The induced maximum-coordinate norm of the inverse is $217/2$ in the basis below.
+\end{theorem}
+\begin{proof}
+In bivector order $(01,02,03,23,31,12)$ retain the lexicographic upper triangle of the symmetric curvature matrix except entry $(2,5)$ in zero-based indices. By Bianchi this entry is minus the sum of $(0,3)$ and $(1,4)$. For each of the twenty basis matrices $T$ form $R_T(a,b,c,d)=(a\wedge b)^T T(c\wedge d)$ in that ordering. Each point row is given by Proposition~\ref{prop:corner} with $\Ric(k,k)=\sum_\mu g_{\mu\mu}R_T(e_\mu,k,e_\mu,k)$ in the reference tetrad.
+
+The sky function has degrees at most two and monopole $m=-R_{\rm scal}/18$ by $\langle n_i n_j\rangle=\delta_{ij}/3$. Both the first and second nonconstant harmonic components are multiplied by $5/14$ under the averaging, by the second moment and $\langle n_1^4\rangle=1/5$. Thus $L_f=(5/14)L(n_0)+(9/14)m$. The first six point values average to $m$. For the point matrix $M$ set $w=(1/6,\ldots,1/6,0,\ldots,0)^T$ with six nonzero entries. Rational elimination gives
+\[
+ \det M=-\frac{1536}{48828125},\quad
+ M_+=\left(\tfrac5{14}I+\tfrac9{14}\mathbf1 w^T\right)M,\quad
+ \max_i\sum_j|(M_+^{-1})_{ij}|=\frac{217}{2}.
+\]
+The certificate and separate fraction-based elimination are in \texttt{verify/field/curvature/}. The dimension is twenty. Two frames supply at most $9+9-1=17$ independent coefficients because they share their monopole.
+\end{proof}
+
+\pp{Finite resolution} For weighted means $m_f(s)$ measured within $e(s)$ of $\langle f j_c\rangle$, the estimate $(m_f(2s)-4m_f(s))/(12s^4)$ has error at most $3Cs+(e(2s)+4e(s))/(12s^4)$ when the geometric remainders are bounded by $Cs^5$. Multiply by $217/2$ for the coordinate inverse. Applying this to a proposed quantum area measurement requires a correspondence with those calibrated means at the specified accuracy. Positivity of angular weights supplies no such measurement by itself.

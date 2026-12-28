@@ -1,0 +1,10 @@
+1/23: 78 indispensable rows at one, 19 shortest proofs and 1 complete pair at five.
+3: finite brackets and universal cap passed, family/demand triples 135187
+6/7: two grids, three joint labels, lambda 2/7 maximum absolute error 8/63
+6/7: two grids, three joint labels, lambda 1 maximum absolute error 4/9
+12: maximum over 49 minimal-support pairs is (15+17 sqrt(2))/64. Counts of squared magnitude 8: [512, 544]
+19: both readouts invert on every traceless basis direction in dimensions 2 through 7.
+22: ordered coverage weights 9, 8, 9.
+25: reversed quiet channels have the stated characteristic polynomial.
+35: signed Jacobian at the turn is -1125/1024.
+PASS all checks

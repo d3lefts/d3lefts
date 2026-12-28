@@ -1,0 +1,199 @@
+\clearpage
+\subsection{A quadratic that needs two changes on selected axes}\label{ed:mask}
+We prove Theorem~\ref{thm:editmany}. Write $r=e+1\ge3$. A \emph{layer} is a square-free product of $s$ coefficient variables. Its intended order is $s-1$.
+
+\pp{A pair on a block of $p+k$ nodes}
+Let $1\le k\le p$. Fix $i<j$ and a set of coefficient indices $S$ containing $i,j$. For each $0\le a\le p-k$ require
+\[
+  a\le i\ \text{or}\ a>j
+       \quad\Longrightarrow\quad S\cap[a,a+k-1]\ne\varnothing.       \tag{L1}
+\]
+There is a lift of $x_i x_j$ that vanishes on all clean axes and even after one edit of an axis outside $S$.
+
+\pf  In the coordinates of \S\ref{ed:moment} take
+\[
+         x_i x_j+\sum_{u\in S}x_u L_u(y)+Q(y)
+\]
+with linear $L_u$ and quadratic $Q$. Since these are the only low indices used, it suffices to annul the value on every pure fault. The terms with $x_u$, $u\in S$, do not see the clean coordinate of an axis outside $S$. The tail spans degrees through $2k-2$ in $T$ via $Q(Y(T))$. Until adding $Q$ we must therefore kill moments numbered $0,\ldots,p-k$.
+
+Put $g_l=[T^l]g$. Summing the partial fractions of $Z^a/g(Z)$ gives the generating polynomial for $\ev{T^a A_i A_j}$ over all interpolation indices,
+\[
+       \frac{Z^a g(W)-W^a g(Z)}{W-Z}.
+\]
+The coefficient of $Z^i W^j$ is
+$g_{i+j+1-a}(\ind_{a\le i}+\ind_{a\le j}-1)$. It vanishes in the gap $i<a\le j$. For every other moment use (L1) to choose $u\in S$ and cancel its value with the coefficient of $T^{u-a}$ in $L_u(Y(T))$. This affects no other moment since $\ev{T^{a+h}A_u}=\ind_{a+h=u}$ for $h<k$. The residual is in the span supplied by $Q$. \hfill$\square$
+
+\pp{What matters about $S$} A nonzero value on an edited axis costs two edits except on $S$, where the lower bound drops to one. A linear form supported on the complementary coefficient indices vanishes on $S$ and costs at least one edit there.
+
+\clearpage
+\subsection{Assigning disjoint sets of axes to the pairs}\label{ed:colors}
+Take $s=2q$ or $2q+1$, $s\ge5$. On the ordered list $0,\ldots,p-1$ mark the indices of the layer. Match its first $q$ indices $a_1<\cdots<a_q$ with its last $q$ indices in any order. Denote the partner of $a_i$ by $b_i$. Leave the middle mark unpaired in the odd case.
+
+\pp{Construction} Give color $i$ to the two partners. Fill the prefix through $a_q$ from right to left. At $t$ require the $|I_t|$ consecutive positions starting at $t$ to contain precisely the colors
+\[
+                         I_t=\{i:a_i\ge t\}.
+\]
+At a mark the next $|I_t|-1$ positions already contain the other colors by induction. At an unmarked position they carry different members of $I_t$, also by induction. Insert the missing color. Repeat in reverse on the suffix beginning at the earliest right partner. Leave the gap uncolored.
+
+The sets $S_i$ of positions of color $i$ are disjoint. A window of length $q$ starting at $t\le a_i$ contains the initial $|I_t|$ positions and therefore color $i$. For a window starting after $b_i$, apply the reverse construction at its right endpoint. Thus (L1) holds for the $i$th pair with $k=q$. An unpaired variable, if present, is recovered by interpolation from a separate block of $p$ readings.
+
+On any axis at most one factor costs one fewer edit than its degree. Disjoint blocks therefore give order at least $s-1$ at cost
+\[
+                 w_s=\lceil s/2\rceil p+\lfloor s/2\rfloor^2 .
+\]
+\pp{A saving for dense layers}
+Pair from the two ends inward. Then $a_i\le p-s+i-1$ and $b_i\ge s-i$. Use
+\[
+                   k_i=\min(q,p-s+i)
+\]
+instead of $q$ for that pair. If $k_i<q$, every left window in (L1) contains $a_i$, and no right window is required since $p-k_i\le b_i$. Keep only the two partners in that color. All other colors can be left unchanged. Thus the $q^2$ term may be replaced by $\sum_i k_i$. In particular for $s=p$ this extra cost falls to $q(q+1)/2$.
+\pp{The five marked positions of \S\ref{edit:many}} Here $p=11$ and $q=2$. For $(2,7)$ use $S=\{0,2,7,9\}$. For $(3,8)$ use $S=\{1,3,8,10\}$. Every required interval of length two meets the indicated set. Each quadratic uses thirteen readings. Eleven more give $x_5$. This costs 37 readings for a lift of order four.
+
+\clearpage
+\subsection{Balancing a monomial across the layers}\label{ed:balance}
+For a minimal generator of degree $m+r$ lay out all its variable occurrences in groups of equal index. Deal them cyclically to $m$ layers. No group has length above $m$. Thus a layer has no repeat, the sizes differ by at most one, and their orders sum to $r$. Since $m\le r$, every layer has size at least two.
+
+\pp{Small layers}
+Charge $p$ for a pair, $p+3$ for a triple and $2p+3$ for a layer of size four. Two size-two layers together cost just $p+2$ by the one-edit quartic argument, even if their indices overlap.
+
+If there is only one triple, some other block is present and costs at least $p$. Among the combined nodes there are at least $p+1$ distinct nonzero magnitudes. Use at least $p-1$ for the triple, fill its block and then divide the rest. For $l\ge2$ triples, sort $l(p+3)$ nodes by magnitude and distribute cyclically to $l$ blocks. Opposite pairs separate and zero loses at most one magnitude. These choices justify the cubic input of \S\ref{ed:two} even in the worst placement.
+
+\pp{The total cost} Write $s_j$ for the sizes and $z$ for the number of pairs. With $w_3=p+3$, $w_4=2p+3$ and $w_s$ as in \S\ref{ed:colors} for $s\ge5$, we have
+\[
+ T_{r-1}(p)\le
+ \max_{\substack{1\le m\le r\\ r+m\le pm}}\left(
+      \sum_{j:s_j>2} w_{s_j}
+       +\lfloor z/2\rfloor(p+2)+(z\bmod2)\,p\right).                 
+\]
+For each $m$ the expression inside the maximum suffices for that type of generator. The same readings can be reused for the next generator.
+\pp{A uniform estimate}
+If size two occurs then only sizes two and three occur. Pair the size-two layers whenever possible. The cost is bounded by
+\[
+           \lfloor r/2\rfloor(p+3)+(r\bmod 2)p
+                    \le (3p+4)r/4 \qquad (r\ge3).
+\]
+For odd $r$ the slack after multiplication by four is $(p-2)(r-2)+2$.
+For sizes $s\ge3$ the individual inequality $4w_s\le (3p+4)(s-1)$ suffices, with the small-layer charges above. For $s\ge5$ the difference on the right at $p=s$ is $2\lfloor s/2\rfloor-4$, and it is nondecreasing in $p$. This proves
+\[
+                 T_{r-1}(p)\le\left\lfloor(3p+4)r/4\right\rfloor.
+\]
+This reasoning gives a sufficient count. It does not imply that the most expensive of these constructions is necessary.
+
+\clearpage
+\subsection{Bounds for three and four coefficients}\label{ed:parity}
+For $r\ge3$ the following counts suffice on arbitrary real grids.
+\[
+ \boxed{\displaystyle
+ T_{r-1}(3)\le 3r-2(r\bmod2),\qquad
+ T_{r-1}(4)\le\lfloor 7r/2\rfloor .}
+\]
+Equality holds in both formulas at $r=3$.
+
+\pp{Saving the odd pair}
+Use the balanced layers of \S\ref{ed:balance}. In dimension three each layer is a pair or triple. Two pairs cost five readings, a triple costs six. Both have order two. If the number of pairs is odd, group one with a triple if possible. Otherwise group three pairs, available since $r\ge3$. The combined degree is five or six, its order at least three by multiplication in the clean ideals $D_j$. Theorem~\ref{thm:edittwo} therefore supplies a lift on seven readings, even if the factors share indices. This spends seven instead of the nominal nine for order three. One such saving occurs exactly when $r$ is odd.
+
+In dimension four charge $7/2$ per order. Two pairs cost six readings, a triple seven and a size-four layer ten. If an unpaired pair remains, there is no size-four layer by balance. The same grouping gives order three for ten readings. All charges are integral, yielding the floor. \hfill$\square$
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Hidden edits $e$&2&3&4&5&6&7&8&9\\\midrule
+Three coefficients&\textbf{7}&12&13&18&19&24&25&30\\
+Four coefficients&\textbf{10}&14&17&21&24&28&31&35\\\bottomrule
+\end{tabular}
+\end{center}
+The bold entries have matching lower bounds. All later entries are guarantees.
+\pp{Why a triple costs six when $p=3$} In this count the triple is a one-edit target, which is available on any six nodes. The two-edit lift on seven is used only when three units of order must be supplied together.
+
+\pp{Announced losses} For example, at two hidden edits and two announced losses the corresponding universal minima are nine and twelve. Both extra readings are necessary. The adversary can leave precisely the six-node or nine-node grid of \S\ref{ed:witness} if the buyer takes one reading fewer.
+
+\clearpage
+\subsection{Recovering the unpaired variable with fewer readings}\label{ed:sparse}
+For an odd layer $s=2q+1\ge5$, the linear factor in \S\ref{ed:colors} costs $p$ readings. We can replace it by a sum in which each term uses only a few readings. The other blocks may change with the term.
+
+\pp{A smaller linear block} For every integer $q<k\le p$ such a layer lifts at order $s-1$ on
+\[
+                 q(p+k)+2q+\left\lfloor\frac{q(p-s)}{k-1}\right\rfloor+1
+                                                               \tag{L2}
+\]
+readings. One may minimize this expression and the charge in \S\ref{ed:colors}.
+
+\pp{Step 1. Reserve coefficient positions for the pairs}
+Let $h$ be the middle mark. Among the $k-1$ residue classes modulo $k$ other than the class of $h$, choose the $q$ classes with fewest unmarked positions. Retain every position in these classes and all $2q$ paired marks. This gives a set $B$ with
+\[
+        h\notin B,\qquad b=|B|\le 2q+\left\lfloor q(p-s)/(k-1)\right\rfloor .
+\]
+Indeed the mean count of unmarked positions is at most $(p-s)/(k-1)$. Every length-$k$ window contains at least $q$ retained positions.
+
+Color the ordered list $B$ by \S\ref{ed:colors}. For a window beginning at or before $a_i$, its first retained position is at or before $a_i$. If the window reaches $a_i$ this follows from retention of $a_i$, and otherwise all its positions precede $a_i$. The first $q$ retained positions therefore contain color $i$. The reversed argument works for windows after $b_i$. Thus (L1) holds with $k$ for each pair.
+
+\pp{Step 2. Expand the middle coefficient}
+Use any $p$ readings as a basis of linear forms on clean data. Requiring a linear combination to vanish on the $b$ axes in $B$ imposes $b$ independent equations, since those rows of an invertible Vandermonde matrix are independent. Choose $b$ pivot columns. Setting one free variable at a time to one and the others to zero gives a basis of forms each using at most $b+1$ readings. Express $x_h$ in this basis since it vanishes on those axes.
+
+\pp{Step 3. Multiply within each summand} For each summand set aside only its own $b+1$ or fewer readings. On the remaining nodes take $q$ disjoint blocks of size $p+k$ with the masks just constructed. On an axis in $B$ the linear summand needs at least one edit, and the pairs need at least $2q-1$ altogether. On every other axis the pairs alone need $2q$. Thus each product has order $2q$. Summing preserves vanishing and gives the required clean monomial. \hfill$\square$
+
+
+
+\clearpage
+\subsection{An estimate for fixed order}\label{ed:fixed}
+\pp{Using the smaller of the two costs} For each layer take the smaller cost from \S\ref{ed:colors} and, when available, (L2) minimized over $k$. Insert it into the maximum of \S\ref{ed:balance}. The table gives sufficient counts. The two entries in bold are sharp by Theorem~\ref{thm:edittwo}.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Coefficients & 2 edits & 3 edits & 4 edits & 5 edits & 6 edits & 7 edits & 8 edits\\\midrule
+5 & \textbf{13} & 18 & 21 & 26 & 31 & 36 & 39\\
+6 & \textbf{15} & 22 & 24 & 30 & 37 & 44 & 46\\
+8 & 19 & 28 & 33 & 40 & 47 & 56 & 61\\
+10 & 23 & 34 & 39 & 49 & 57 & 68 & 73\\
+20 & 43 & 62 & 69 & 89 & 105 & 124 & 131\\
+100 & 203 & 246 & 309 & 406 & 449 & 509 & 609\\
+\bottomrule
+\end{tabular}
+\end{center}
+\pp{One hundred coefficients and three edits} The only size above four when $r=4$ is five, with $m=1$. Taking $q=2$ and $k=11$ gives $222+4+19+1=246$ instead of $304$. The other possibilities are two triples at cost 206, two pairs with a triple at cost 205, or four pairs at cost 204. These are separate budgets. The same grid may serve all four purposes.
+
+\pp{Corollary} At every fixed $r\ge3$, as $p$ grows,
+\[
+        T_{r-1}(p)\ \le\ \left\lfloor\frac{2r}{3}\right\rfloor p
+                                              +O_r(\sqrt p).
+\]
+For odd $s\ge5$ take $k=1+\lceil\sqrt p\rceil$ in (L2), valid for large $p$ since $s\le r+1$. The cost is $qp+O_r(\sqrt p)$. For even $s\ge6$ \S\ref{ed:colors} gives $qp+O_r(1)$. For $s=3,4$ the leading coefficients are $1,2$. For each $s\ge3$ the coefficient is at most $2(s-1)/3$. Add over the layers and use integrality of the leading coefficient. If size two occurs, \S\ref{ed:balance} instead gives $\lceil r/2\rceil p+O_r(1)$, also sufficient since $\lceil r/2\rceil\le 2r/3$ for $r\ge3$. \hfill$\square$
+
+This is an upper estimate at fixed order. It gives no matching growth lower bound.
+
+\pp{Ground fields} The universal counts of Theorems~\ref{thm:edittwo} and~\ref{thm:editmany} hold over any field of characteristic zero, with nodes and coefficients in that field.
+
+The integer witnesses persist, and all interpolation and polarization steps are algebraic. Replace equal absolute values by equal squares and group opposite pairs consecutively when dealing triples. In \S\ref{ed:four} take five nonzero nodes with distinct squares. The comparison of $H(a,T/a)$ with $H(b,T/b)$ works when $a^3\ne b^3$. The graph of such pairs is connected, since each cube class contains at most three elements and the pool has five. Thus all five polynomials agree. For general $p$, a nonzero odd polynomial with $p-1$ distinct nonzero root squares still has at least $2p-1$ roots. The bound at $2p+3$ uses only this count. The finer reduction at $2p+2$ for $p\ge5$ uses the ordering of real magnitudes and is excluded from this corollary.
+
+\clearpage
+\subsection{When an obstruction survives another edit}\label{ed:propagate}
+There is a converse use of differentiation. Let $1\le l<r$ with $n-l\ge p$. If $H\in J_r(X)$, then
+\[
+ \begin{aligned}
+ H&\in\bigcap_{|B|=l}J_{r-l}(X\setminus B),\\
+ \partial^\gamma H&\in\sum_{|B|=l}J_{r-l}(X\setminus B)
+                                      &&(|\gamma|=l).
+ \end{aligned}                                                   
+\]
+The first assertion tests every deletion separately. The second allows a sum of lifts that use different surviving readings.
+
+\pf  In a lift $F$, expand in the reading variables indexed by $B$. For a clean axis with at most $r-l-1$ changes elsewhere, the readings in $B$ may be set arbitrarily. Every coefficient therefore vanishes on the smaller edited set. Substitute the clean readings back. The coefficients restrict into the smaller ideal, so multiplication and addition give the first assertion.
+
+For a first derivative, the chain rule gives
+\[
+          \partial_{x_i}H=\sum_{t\in X} t^i
+                          (\partial_{z_t}F)\circ\Phi.
+\]
+In each summand expand in $z_t$ alone. Differentiation preserves the coefficient property just proved, so the summand belongs to the ideal with $t$ removed and order reduced by one. Iterate on the resulting summands for higher derivatives. \hfill$\square$
+
+\pp{A missing monomial can force later failures}
+Even without deleting readings, each first partial of $H$ belongs to $J_{r-1}(X)$, since one can vary a further coordinate before differentiating. Suppose a degree-$d$ monomial $M$ lies in $D_r$ and fails to lift. Multiply by $l$ additional variables while keeping each exponent at most $d-r$. The result belongs to $D_{r+l}$ and still fails to lift. Differentiating out those factors would give a nonzero multiple of $M$.
+
+For example, on the positive $p=5,6$ grids of \S\ref{ed:witness} the product on indices $0,1,2,3$ fails. Adjoin $x_4$, then $x_5$ if available. The same grids now give
+\[
+                T_3(5)\ge13,\qquad T_3(6)\ge15,\qquad T_4(6)\ge15 .
+\]
+The exponent cap matters. A square-free product using every variable has no further square-free extension.
+On six nodes the missing $x_0^2x_1^2x_2$ can be multiplied by $x_2$. This gives $T_3(3)\ge7$. For $p=4$ the missing quartic already uses all variables. Its failure at two edits alone supplies no further lower bound by this multiplication.
+
+\endgroup

@@ -1,0 +1,47 @@
+\bookpage{REFERENCE}{Notation by subject}{bk:notation}{NOTATION}
+\begin{teach}\setlength{\parskip}{4.5pt plus .5pt minus .5pt}
+The symbol $q$ denotes demand in a row problem and $q_{ij}$ a spatial metric.
+
+\lesson{Purchases and certificates \quad\mini{Sections 1--9}}
+\newcommand{\notationrow}[2]{\par\noindent\hangindent=31mm\hangafter=1\makebox[31mm][l]{\color{teal}$#1$}#2\par}
+\notationrow{I,\ [N]}{The available labels. The notation $[N]$ means $\{1,\ldots,N\}$.}
+\notationrow{P(J), P_{\rm fin}}{Plans passing a list $J$, and plans passing every finite list with a response allowed to depend on the list.}
+\notationrow{\Delta(P,Q),\ \tau_S^*}{Greatest normalized price error and fractional cost of hitting every repair of $S$ (Proposition~\ref{m:repair}).}
+\notationrow{S,\ U,\ E}{A purchase is $S$ or $U$. A constraint is a row $E$. A hit is a label in their intersection.}
+\notationrow{q,\ s,\ t}{For $s$ erasures and $t$ substitutions require $q=1+s+2t$ disagreements.}
+\notationrow{\mathcal D_E(q)}{The purchases rejected by row $E$ at demand $q$.}
+\notationrow{C_q,\ H_q}{The least number of unit-price labels, and the least number of rows already forcing that price.}
+\notationrow{h_{\rm all}}{The least number of tests needed to reject every failed purchase in the specified language.}
+\notationrow{p,\ d,\ B_N}{The higher demand $p=q+d$, the increase $d$ and the middle binomial coefficient $\binom N{\lfloor N/2\rfloor}$.}
+
+\lesson{Records and evolution \quad\mini{Sections 10--20 and 24--27}}
+\notationrow{W_q}{Linear targets that survive every deletion of fewer than $q$ blocks.}
+\notationrow{J_r(X),D_r,T_e(p)}{Liftable ideal, derivative ideal and universal reading count for $e=r-1$ edits on the $p$ axes.}
+\notationrow{K,\ Q,\ \nu_k}{The first determining order, the first physical decoding order and the best cross-term trace norm at order $k$ in Section~12.}
+\notationrow{J_{cd},\ F_{cd}}{Signed current and nonnegative traffic from alternative $d$ to alternative $c$. Their relation is $J_{cd}=F_{cd}-F_{dc}$.}
+\notationrow{C_u,A_u,W_u}{In the block search of Section~16, certificate width, accepting-path cost and optimization cost. Here $u$ is the allowed loss.}
+\notationrow{\avg[f\mid Y]}{The mean-square optimal prediction of a square-integrable target given the observed record $Y$.}
+\end{teach}
+\subpage{REFERENCE}{Fields, clocks and states}{bk:fieldnotation}{NOTATION}
+\begin{teach}
+\newcommand{\symbolrow}[2]{\par\noindent\hangindent=31mm\hangafter=1\makebox[31mm][l]{\color{teal}$#1$}#2\par}
+\lesson{Local fields \quad\mini{Sections 21--23}}
+\symbolrow{X(f),\ P(g)}{Field and conjugate momentum smeared against real, smooth, compactly supported tests.}
+\symbolrow{\ad_T B}{The derivation $[T,B]/(i\hbar)$. Compare the order of the arguments with the classical convention below.}
+\symbolrow{\Omega,\ v(S)}{The chosen vacuum and the least variance compatible with the tests bought in $S$.}
+\symbolrow{A,\ D=A-I}{The spatial wave operator and its difference from the identity in the paired variance calculation.}
+\symbolrow{\|B\|_{\rm HS}^2}{Sum of squared absolute matrix entries in orthonormal bases. Both orders of an off-diagonal entry contribute.}
+
+\lesson{Material clocks \quad\mini{Sections 28--38}}
+\symbolrow{q_{ij},\ p^{ij}}{The spatial metric and its symmetric momentum density.}
+\symbolrow{e,\ j_i,\ s}{The normal density, spatial momentum density and volume density $s=\sqrt{\det q}$.}
+\symbolrow{n,m,\ell}{Two advance profiles and a common continuation. A tilt at the measured point has zero value there and a prescribed gradient.}
+\symbolrow{D,\ P}{In the inverse problem $D$ extracts a gradient and $P$ projects off the measured momentum line.}
+\symbolrow{H,\ \Ham(n)}{The reduced clock density as a function of the local data, and its integral against $n$.}
+
+\lesson{Histories and positivity \quad\mini{Sections 39--42}}
+\symbolrow{X_F(G)}{The Hamiltonian derivative $\{G,F\}$. The bracket order fixes the signs of the clock translations.}
+\symbolrow{U_n,\ \Theta}{A local advance and the coordinate obtained from the clock response. On a closed slice its translation misses the constant mode.}
+\symbolrow{\star,\ *}{The deformed product and the involution. Formal positivity tests $\omega(a^*\star a)$ by its first nonzero coefficient.}
+\end{teach}
+\input{subject}

@@ -1,0 +1,149 @@
+\clearpage
+\subsection{The purchase that survives the wrong test}\label{edit:purchase}
+For each row of $AB,BC,CD$ on page~\linkpage{fm:first}, set its coordinates to zero. The purchase $AD$ gives the monomial $x_Ax_D$. It vanishes on both outer subspaces. On the middle one it can be one, however many readings we take.
+
+\begin{proposition}[The same price proofs after polynomial evaluation]\label{thm:editbridge}
+Fix nonempty rows on $p$ labels, an integer $r\ge1$ and any $p^2$ distinct nodes. For each subfamily, call a purchase $S$ successful if its monomial $\prod_{i\in S}x_i$ admits a polynomial lift that vanishes after up to $r-1$ edits on the union belonging to that subfamily. This rule preserves every success set of the demand-$r$ experiment, and hence the price, its shortest proofs and its complete tests at all nonnegative prices.
+\end{proposition}
+\begin{proof}
+On row $E$ the least transverse degree is $|S\cap E|$. This gives necessity by Proposition~\ref{m:edit}. For sufficiency the degree is at most $p$, so that proposition applies on the same nodes to every successful purchase. The empty list imposes no condition. Now apply Proposition~\ref{transfer}.
+\end{proof}
+The labels now have a price. How much would the readings themselves cost?
+
+
+\subsection{When moving a reading changes the answer}\label{edit:one}
+From now on the clean exceptional set is the union of the $p$ coefficient axes, $p\ge3$. With node set $X$, write $n=|X|$, $J_r(X)=J_{r,n}$ and $D_r=D_r(A)$. Order $r=e+1$ allows $e$ hidden edits. Choose the test before learning their locations or values. Put
+\[
+ T_e(p)=\min\{n\ge p:J_{e+1}(X)=D_{e+1}\text{ for every }X\text{ of size }n\}.
+\]
+Each target may have its own test. For one edit let $c_3$ be the cubic loss $\dim (D_2)_3-\dim(J_2(X))_3$.
+
+\begin{theorem}[One hidden edit]\label{thm:editone}
+Let $b$ count distinct nonzero absolute values in $X$. The following conditions are necessary and sufficient for $J_2(X)=D_2$.
+\begin{center}
+\upshape\begin{tabular}{@{}ll@{}}
+\toprule
+Number of readings&Condition for equality\\\midrule
+$p$ or $p+1$&Never\\
+$p+2$&$p=3$ and $0\in X$\\
+$p+3$&$b\ge p-1$\\
+$p+4$ or more&Always\\\bottomrule
+\end{tabular}
+\end{center}
+From $p+2$ readings on, only cubics can be missing. At $p+3$ the loss is $\max(0,p-1-b)$. Thus $T_1(p)=p+3$ for $3\le p\le5$ and $T_1(p)=p+4$ for $p\ge6$.
+\end{theorem}
+Replacing zero by five in \S\ref{fiveedit} loses $abc$. Both grids still interpolate every quadratic. Sections~\ref{ed:moment}--\ref{ed:low} compute all missing conditions.
+
+\pp{The cost of one opposite pair} Sample a polynomial with six coefficients at the integers from $-4$ to $4$. Move just the last node.
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.75cm,font=\small]
+\foreach \y in {0,-1}{
+ \draw[line,line width=.8pt](-4.3,\y)--(5.35,\y);
+ \foreach \x in {-4,...,3}{\fill[teal](\x,\y)circle(2.9pt);}
+}
+\foreach \x in {-4,...,5}{\node[slate] at (\x,.62){$\x$};}
+\fill[copper](4,0)circle(3.2pt);
+\fill[copper](5,-1)circle(3.2pt);
+\draw[->,copper,thick,shorten >=6pt,shorten <=6pt](4,0)--(5,-1);
+\draw[slate](5,0)circle(2.6pt);\draw[slate](4,-1)circle(2.6pt);
+\node[anchor=west,text=ink]at(5.65,0){$b=4,\ c_3=1$};
+\node[anchor=west,text=ink]at(5.65,-1){$b=5,\ c_3=0$};
+\end{tikzpicture}
+\end{center}
+On the first grid $x_1x_3x_4-2x_1x_2x_5$ lifts although neither term does. On the second grid both lift separately. A list of forbidden monomials would miss this cancellation. The exact relation is in \S\ref{ed:odd}.
+
+\clearpage
+\subsection{What to buy when a reading may disappear}\label{edit:shop}
+Suppose readings have individual prices. The laboratory announces which readings were erased. Only then must we choose a polynomial able to withstand one further change anywhere in the surviving record. This timing lets us use the actual geometry of the survivors.
+
+\begin{corollary}[The least price with announced erasures]\label{thm:editshop}
+Take a finite catalogue of distinct real nodes at nonnegative prices. Allow at most $a$ announced erasures, then one hidden edit. For $p\ge4$ put $L=p+3+a$. A purchase of fewer than $L$ readings fails to supply all of $D_2$, and any $L+1$ suffice. At $L$, write $m$ for the number of complete opposite pairs and $z$ for the indicator that zero is present. The purchase succeeds exactly as follows.
+\begin{center}
+\upshape\begin{tabular}{@{}ll@{}}
+\toprule
+Coefficients&Condition at $L$\\\midrule
+$4,5$&Always\\
+$6$&$z=0$ or $m\le3$\\
+$\ge7$&$m+z\le4$\\\bottomrule
+\end{tabular}
+\end{center}
+For $p=3$ take $L=5+a$. At $L$ the purchase succeeds exactly when $a=0$ and zero is present. Again fewer readings fail and $L+1$ always suffice.
+\end{corollary}
+\begin{proof}
+For $p\ge4$ a set of $p+3$ survivors fails if and only if it has lost at least five distinct nonzero magnitudes relative to its size. This needs zero with four pairs, or five pairs without zero. These patterns use nine and ten readings respectively. Whenever one fits, complete it arbitrarily to $p+3$ survivors. For three coefficients an adversary allowed even one erasure can leave five nonzero readings from a purchase of size $5+a$. The other assertions follow by Theorem~\ref{thm:editone} and monotonicity.
+\end{proof}
+
+\pp{An exact purchasing rule} Compare the cheapest $L+1$ readings with the cheapest passing $L$, charging infinity for an unavailable choice. Group the catalogue by magnitude. Each nonzero group offers no node, the cheaper node, or both when available. At zero take either none or one. After each group keep the least cost at each count up to $L$, pair count capped at five, and zero bit. Initialize the empty state at zero. Add each available choice to every current state, keeping the smaller cost on a tie of states. This exhausts purchases by their last group. Larger pair counts have the same effect as five. After grouping, the procedure takes $O(L)$ storage and $O(L\,|X_{\rm cat}|)$ arithmetic operations.
+
+\pp{A purchase at the boundary} For $p=6$ and no announced loss, price each integer from $-4$ to $4$ at one dollar. Add node $5$ at two dollars. Nine dollars buy the failing top row of the figure on page~\linkpage{edit:one}. Ten dollars buy the second row. Every cheaper purchase either has too few nodes or is exactly the first row. Thus the minimum is ten dollars even though the minimum count is nine.
+
+
+\clearpage
+\subsection{Two readings can both be wrong}\label{edit:two}
+On the six nodes $1,\ldots,6$ try to build a test that returns $x_0^2 x_1^2 x_2$ on clean quadratic data. It must vanish whenever the signal had at most one nonzero coefficient and two readings were then replaced. The target passes every derivative condition. Nevertheless the test is impossible. Add a seventh distinct reading anywhere and it becomes possible.
+
+\begin{theorem}[Two hidden edits]\label{thm:edittwo}
+On distinct real nodes, $T_2(p)\le 2p+3$. The first four universal minima are
+\[
+\begin{array}{c|rrrr}
+p&3&4&5&6\\\hline
+T_2(p)&7&10&13&15 .
+\end{array}
+\]
+For $p\ge4$ and $n\ge2p+2$, the two ideals $J_3(X)$ and $D_3$ agree in every degree except possibly four. At $2p+2$ a finite linear test decides equality in that degree.
+\end{theorem}
+
+\pp{What a seventh reading buys} For the axes, a clean monomial $x^\alpha$ belongs to $D_r$ exactly when $|\alpha|-\max_i\alpha_i\ge r$. Hence a minimal generator has degree $r+m$, where the maximum exponent $m$ occurs at least twice. Surplus order permits division by a variable. A unique maximum permits division by its own variable. Conversely under the two stated conditions any division decreases the order. In particular $1\le m\le r$. These are the coordinate point cases of the monomial descriptions in \cite{HHTedit,Manteroedit}.
+
+At $r=3$ the minimal list, with distinct indices in each expression, is
+\[
+       x_i x_j x_k x_l,\qquad x_i^2x_j^2x_k,\qquad x_i^3x_j^3.
+\]
+The first shape is absent in three dimensions. At seven nodes we can realize all six remaining generators. For instance a test for the target above takes value $180$ on the readings of $2+3t+5t^2$, yet takes value zero on
+\[
+                        (-10,6,9,12,15,18,88)
+\]
+at $1,\ldots,7$. The middle five readings are those of $3t$. The first and last can be changed arbitrarily.
+
+\qhead{Which order is being measured?} The quintic $x_0^2x_1^2x_2$ has order three because deleting its largest exponent leaves three. At a point of the $x_0$-axis the surviving factor $x_1^2x_2$ records precisely that order. Yet six values of the quadratic still leave this quintic unavailable. The missing direction is detected by an integer identity on the edited planes in \S\ref{ed:witness}.
+
+\pp{How to prove a threshold} A single failing grid gives a lower bound. Success on a grid, even one in general position, gives no universal upper bound. The proof in \S\S\ref{ed:two}--\ref{ed:threeend} uses interpolation for arbitrary nodes and identities in the coefficients of the node polynomial for the two small dimensions. A repeated fault in three slots imposes a derivative condition that a calculation with two pairs alone would miss.
+
+\clearpage
+\subsection{Sharing the work of detecting changes}\label{edit:many}
+A clean product need not be evaluated by recovering each of its factors with the full fault allowance. On one axis a factor may require two changes before it becomes nonzero. On another it may require only one. Assign the axes so that at most one factor can use the saving.
+
+\begin{center}
+\begin{tikzpicture}[x=.97cm,y=.63cm]
+\foreach \i in {0,...,10}{\node[font=\small\sffamily,text=slate] at (\i,1.14) {\i};}
+\foreach \i in {0,2,7,9}{\fill[teal] (\i,0) circle(4.7pt);}
+\foreach \i in {1,3,8,10}{\fill[ink] (\i,0) circle(4.7pt);}
+\foreach \i in {4,5,6}{\draw[line,thick] (\i,0) circle(4.7pt);}
+\foreach \i in {2,3,5,7,8}{\draw[copper,line width=1.1pt] (\i,0) circle(7.5pt);}
+\end{tikzpicture}
+\end{center}
+\figline{Five marked coefficients.}{The copper rings specify $x_2x_3x_5x_7x_8$. The teal positions let the pair $(2,7)$ use one change. The navy positions do the same for $(3,8)$.}
+
+Use separate blocks for the two pairs and for the linear factor $x_5$. On axis 5 the pairs each require two changes. On axis 2 the first needs at least one, the second two, and the linear factor one. In all cases three changes leave a zero factor. Section~\ref{ed:mask} constructs the two quadratics.
+
+\begin{theorem}[Any number of hidden edits]\label{thm:editmany}
+For $r=e+1\ge3$,
+\[
+\begin{aligned}
+ T_{r-1}(p)&\le\left\lfloor(3p+4)r/4\right\rfloor,\\
+ T_{r-1}(3)&\le 3r-2(r\bmod2),\qquad
+ T_{r-1}(4)\le\lfloor7r/2\rfloor .
+\end{aligned}
+\]
+For fixed $r$ and increasing $p$,
+\[
+ T_{r-1}(p)\le\lfloor 2r/3\rfloor p+O_r(\sqrt p).
+\]
+If up to $a$ additional erasures are announced before choosing the test, the exact universal threshold is $T_e(p)+a$.
+\end{theorem}
+The proof in \S\S\ref{ed:mask}--\ref{ed:fixed} groups variables into square-free products. For an odd number of variables one linear factor remains. Expanding it as a sum lets the other blocks use different readings in different summands. With 100 coefficients and three hidden edits this reduces the sufficient count from 304 to 246. The sharp values above two edits remain undetermined here.
+
+\pp{The order of choice} For $e\ge1$ we have $T_e(p)>p$. At $p$ nodes change a single reading of the zero signal to one. The interpolant has at least two nonzero coefficients $x_i,x_j$, since a nonzero monomial has at most one distinct root and $p\ge3$. Then $x_i^r x_j^r\in D_r$ is nonzero on the interpolant, yet a lift must vanish on the same readings as an edited zero.
+
+Discarding $a$ or fewer announced erasures from $T_e(p)+a$ nodes leaves enough to choose a test. By minimality some grid of size $T_e(p)-1$ fails. Append $a$ fresh nodes and erase them. This proves necessity since extra readings can be ignored. The polynomial may depend on the survivors and must withstand every hidden change allowed there.
+

@@ -1,0 +1,17 @@
+p,k 3 2 full row-space comparisons, cubic defects 0 0 0 1
+p,k 3 3 full row-space comparisons, cubic defects 0 0 0 0
+p,k 4 2 full row-space comparisons, cubic defects 2 1 2 2
+p,k 4 3 full row-space comparisons, cubic defects 0 0 0 0
+p,k 5 2 full row-space comparisons, cubic defects 3 3 3 3
+p,k 5 3 full row-space comparisons, cubic defects 0 0 0 0
+p,k 6 2 full row-space comparisons, cubic defects 4 4 4 4
+p,k 6 3 full row-space comparisons, cubic defects 1 0 0 0
+p,k 7 2 full row-space comparisons, cubic defects 5 5 5 5
+p,k 7 3 full row-space comparisons, cubic defects 1 0 0 0
+p,k 8 2 full row-space comparisons, cubic defects 6 6 6 6
+p,k 8 3 full row-space comparisons, cubic defects 2 0 0 0
+All proposed relations annihilate the actual restriction and span its annihilator: 48 cases.
+Weighted sums equal coefficient formula on rational grids: 1553
+Seven-node exception. Signs at rational endpoints: 50 -999/64 24 -1 16369/15625 -26 16960
+Rank of displayed obstruction family for the exception: 2
+PASS dual family and direct plane comparisons

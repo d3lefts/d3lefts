@@ -1,0 +1,45 @@
+\subsection{How much dependence does a reading create?}\label{induce}
+The record in Section~\ref{stat} served a fixed predictor. The same record may change the cost of generating what remains. For example, two independent fair bits cost no shared randomness. Announce their parity. Each posterior now requires a shared bit. The two laboratories know more and the conditional simulation has become more expensive.
+
+For finite blocks $X_i$ let $C_W(X)$ minimize $I(U;X)$ over finite $U$ making the blocks conditionally independent. Use base-two logarithms. For conditional laws take the average of the separate minima. If $Y=\sum_i h_i(X_i)$ for homomorphisms into a finite abelian group, put $H_i=\im h_i$, $T_i=h_i(X_i)$ and $H_0=\sum H_i$. The induced increase \cite{NFcap} satisfies
+\[
+ \sup_{\mathcal L(X)}\{C_W(X\mid Y)-C_W(X)\}
+                =\log_2\frac{\prod_i|H_i|}{|H_0|}.
+\]
+For a product prior, any Cartesian support in one sum fibre fixes every $T_i$, by changing one input at a time. Conversely conditioning on the entire image tuple preserves independence. Thus the posterior cost is $H(T\mid Y)$, at most the logarithm of the size of a sum fibre. Independent uniform inputs attain it. For a general prior first mix over an optimal $U$, then use $(U,T)$ in the posterior. Conditional on $U$ the product argument applies, and $I(U;X\mid Y)=I(U;X)-I(U;Y)$. This proves the upper bound. The diagonal equality test in the opening of Study~I is the two-bit example.
+
+\subsection{Why the kind of question matters}\label{ledger}
+A direct parity reading can create dependence. Reading one original coordinate at a time obeys another law \cite{NFledger,W07}. Fix the generating $U$ once. At a positive-probability history of a deterministic coordinate policy, let $X_i$ denote the unread part of laboratory $i$. All information quantities below are under the conditional law at this history. Restrictions on the coordinates factor across laboratories given $U$. Define
+\[
+ \begin{aligned}
+ J&=I(U;X),& T&=\sum_i H(X_i)-H(X),\\
+ D&=H(X)-\sum_i H(X_i\mid X_{-i}),&
+ R&=J-D=\sum_i I(U;X_i\mid X_{-i}).
+ \end{aligned}
+\]
+The last identity follows by conditional independence. Write $\partial$ for the present value minus its expected value after observing $Z$ in block $i$. By the entropy chain rule
+\[
+ \partial J=I(U;Z),\quad \partial D=I(Z;X_{-i}),\quad
+ \partial T=\sum_{j\ne i}I(Z;X_j),\quad
+ \partial R=I(U;Z\mid X_{-i}).
+\]
+For $D$ the joint entropy loses $H(Z)$, block $i$ loses $H(Z\mid X_{-i})$, and all other conditional terms already condition on $Z$. Subtract from $\partial J$ to get the last equality. Each drop is nonnegative in expectation. These equalities telescope even with early stopping, by padding with empty reads. Reoptimizing $U$ after each observation would change the calculation.
+
+\pp{What the unmeasured registers retain} Let the classical law arise from fixed product measurements on finite quantum registers, with successive reads giving the same full record as a joint read. Write $Q_{-i}$ for all complementary unread registers, and use classical--quantum mutual information after measuring only block $i$. Set
+\[
+ B=\sum_i I(X_i:Q_{-i}),\qquad
+ \delta_i=I(X_i:Q_{-i})-I(X_i:X_{-i}),\qquad
+ B+R=J+T+\sum_i\delta_i .
+\]
+Indeed $T+D=\sum_i I(X_i:X_{-i})$. Each deficit is nonnegative by data processing. When reading $Z$ at $i$, the chain rule gives $\partial\delta_i=I(Z:Q_{-i})-I(Z:X_{-i})$. For $j\ne i$ the drop is $I(X_j:Q_{-j})-I(X_j:ZQ'_{-j})$, where the prime denotes the residual system. The classical chain terms cancel because $Z$ was part of the complementary record. Both differences are nonnegative. For pure conditional states and rank-one full local measurements, the complement conditioned on $X_i$ is pure, so $B$ is the sum of the single-laboratory entropies. Without those hypotheses the information identity itself still applies.
+
+\subsection{Covering the interactions that obstruct prediction}\label{cubichit}
+For $|f|\le B_0$ write $M=\sup_i I_i(f)$ and $K=2\sqrt3(1+\sqrt2)+8\beta$ as in Theorem~\ref{quadthm}. Make every nonzero Hoeffding support of size at least three a row. If $H$ hits them all, conditioning on the complementary coordinates leaves $g$ of degree at most two. Orthogonality gives
+\[
+ \operatorname{Var} f
+ \ \le\ \operatorname{Var}g+\sum_{i\in H}I_i(f)
+ \ \le\ K B_0\sqrt M+|H|M .
+\]
+Indeed a removed summand is charged at least once, retained influences cannot increase and conditional expectation preserves the bound. Thus for cubic scores the unit-demand price on the triples measures exactly how many coordinates one must average away to invoke the quadratic theorem by this method \cite{NFcubic}. It gives no absolute bound on that price.
+
+For the thirty points in Section~\ref{sec:chain}, put a nonzero Walsh coefficient on each progression of three independent sign positions and on no other cubic support. Lower-degree terms are free. Averaging away thirteen positions suffices, and every progression is needed to prove that twelve cannot suffice. The same list that certified an additive extremum now certifies the cost of reducing the interaction order.

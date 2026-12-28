@@ -1,0 +1,4 @@
+p 3 order 3 through 12, maximum assigned charges [7, 12, 13, 18, 19, 24, 25, 30, 31, 36]
+p 4 order 3 through 12, maximum assigned charges [10, 14, 17, 21, 24, 28, 31, 35, 38, 42]
+verified minimal generators 4447
+admissible triples p,r,m 275981

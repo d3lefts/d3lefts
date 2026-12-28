@@ -1,0 +1,48 @@
+\pp{Sharing a mode} Each label in the two quartets calls for just one mode. Can a label ever need several modes when sharing is allowed?
+
+Take three pairs $\{a_0,a_1\}$, $\{b_0,b_1\}$ and $\{c_0,c_1\}$. Require one whole pair. A failure leaves an unbought member of every pair. Thus a purchase passes exactly when it hits all eight triples $T_{ijk}=\{a_i,b_j,c_k\}$, $i,j,k\in\{0,1\}$.
+
+\begin{center}\phantomsection\label{six:plate}
+\begin{tikzpicture}[x=.69cm,y=.414cm]
+\def\triplesix{0/0/2/4,1/0/2/5,2/0/3/4,3/0/3/5,4/1/2/4,5/1/2/5,6/1/3/4,7/1/3/5}
+\foreach \off/\chosen/\heading in {0/{0,1}/{A whole pair},11/{0,2,4}/{One from each pair}}{
+ \begin{scope}[shift={(\off,0)}]
+ \node[font=\small\bfseries,text=teal] at (3.5,1.6) {\heading};
+ \foreach \u in \chosen {\fill[light,rounded corners=1pt] (-.48,-\u-.435) rectangle (7.48,-\u+.435);}
+ \foreach \u/\val in {0/a_0,1/a_1,2/b_0,3/b_1,4/c_0,5/c_1}{
+    \node[font=\small,text=slate] at (-1.1,-\u) {$\val$};}
+ \foreach \j/\a/\b/\c in \triplesix{
+  \foreach \u in {\a,\b,\c} {
+    \fill[line] (\j,-\u) circle (2.55pt);
+    \foreach \v in \chosen{\ifnum\u=\v\relax\fill[copper] (\j,-\u) circle (2.55pt);\fi}
+  }}
+ \foreach \j/\s in {0/000,1/001,2/010,3/011,4/100,5/101,6/110,7/111}
+     \node[text=slate,font=\scriptsize\sffamily] at (\j,-6.18) {\s};
+ \ifnum\off=11\relax\draw[copper,line width=.65pt,rounded corners=1.5pt] (6.575,.55) rectangle (7.425,-5.58);\fi
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+\figline{The same eight triples.}{Copper dots mark purchased incidences. The two labels on the left hit every column. The three on the right miss exactly $T_{111}$.}
+
+\clearpage
+\begin{proposition}[Six labels force a bundle]\label{prop:sixmodes}
+Partition six labels into three pairs. Each label prescribes a subset of a fixed orthonormal family of paired tests in the vacuum of Theorem~\ref{variance}. Modes may be shared. If a strict threshold on the minimum variance recognizes exactly the purchases containing a whole pair, some label must prescribe at least two modes. For the wave operator $A=-\Delta$ there is a realization on every open ball with four modes per label. The minimum abstract coverage rank is three.
+\end{proposition}
+\begin{proof}
+Give the eight triples unit weights in Theorem~\ref{bundles}. Each label belongs to four triples. The minimum variance exceeds $7\lambda$ exactly when all eight are hit. This also gives an abstract score of rank three.
+
+Suppose each label prescribes at most one mode. Each must prescribe one, since adding it to its partner changes failure to success. If distinct labels $i,j$ prescribe the same mode, replace $i$ in its pair by $j$. The resulting set fails. If $j$ is the partner it is a singleton, and otherwise it meets two pairs once each. The union of prescribed modes is unchanged, a contradiction.
+
+The six modes are therefore distinct. By \eqref{fieldhit} their variance score is a nonnegative sum of features that record a hit on one or two labels. Compare a uniformly chosen whole pair with a triple formed by choosing one member of each pair independently and uniformly. The probabilities of hitting a fixed feature are
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+Purchase & One label & Both partners & Two nonpartners\\\midrule
+Whole pair (passes) & $1/3$ & $1/3$ & $2/3$\\
+Triple (fails) & $1/2$ & $1$ & $3/4$\\\bottomrule
+\end{tabular}
+\end{center}
+The triple misses two nonpartners with probability $(1/2)^2$. Thus every feature has at least as large a mean on the sampled failures as on the sampled successes. A strict separating threshold would reverse this inequality. This excludes every nonnegative coverage score of rank at most two and proves both lower bounds.
+\end{proof}
+
+Corollary~\ref{cor:quartets} asks for every group to meet its quota. Here it suffices that one pair be complete. The eight rows in the diagram overlap.
+

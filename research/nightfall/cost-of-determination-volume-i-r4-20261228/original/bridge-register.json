@@ -1,0 +1,37 @@
+[
+ [
+  "algebra",
+  "m:edit",
+  "62d84c83f9a610a05aa7c0fb395810b61fdf7c3d0751cd77642349f5b54171af"
+ ],
+ [
+  "chain",
+  "m:chain",
+  "5269dde06f7374bfbeefdc930357ab55bc5315614c61e812c426b6d3c37d2759"
+ ],
+ [
+  "clockprice",
+  "m:clock",
+  "4f0fb1366bc7e4ea52e5378fad8284f130cc75cb2bce84faa24328f1136064a8"
+ ],
+ [
+  "joint",
+  "m:joint",
+  "a027d71bfcbcaae730c2d075d1918e61bd121467ec0ff6203046a6f2e03deef9"
+ ],
+ [
+  "jointgain",
+  "m:sld",
+  "789d8a183d7a2c7cfbc794d775542436488ac0c93c50f06d34f7783ede1d6fb4"
+ ],
+ [
+  "principle",
+  "m:repair",
+  "913cd5469004f14b9178175ad0576c387e06800c4d57296d12773903e1ee2c69"
+ ],
+ [
+  "principle",
+  "m:finite",
+  "e6105d0e54af50cd04bdc6a7620da62c924783cb546bff29419683b6a50d8068"
+ ]
+]

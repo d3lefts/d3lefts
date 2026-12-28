@@ -1,0 +1,83 @@
+\subsection{How many products recover the algebra?}\label{rankpath}
+An observer who knows each separate mean cannot generally multiply the means to obtain the mean of a product. The following calculation measures the distinction for the component algebra of Theorem~\ref{thm:component}. It also locates the step at which a formal multiplication enters the description of a record \cite{NFspan}.
+
+For a binary linear code $C$, let $\ell_i$ denote evaluation at site $i$. On its basis define
+\[
+ T_{u,\lambda}|x\rangle=(-1)^{\lambda(x)}|x+u\rangle,\qquad
+ D_k=\bigcup_{|S|\le k}
+ \{u\in C:\supp u\subseteq S\}\times\Span_{\FF_2}\{\ell_i:i\in S\}.
+\]
+Write $S_k^{(t)}$ for the span of products of at most $t$ direct observables, including the identity. Then
+\[
+                       \dim S_k^{(t)}=|tD_k|.
+\]
+Indeed distinct shifts give disjoint diagonals, and unequal characters on a diagonal are orthogonal. Compression of Pauli products gives precisely these basis elements up to scalar, or zero. Multiplication adds the two indices up to the sign $(-1)^{\lambda(v)}$ for a second shift $v$. The zero pair allows padding.
+
+\pp{When any two nonzero words overlap} The restriction of $C$ to the support of a nonzero word is injective. On that support the coordinate forms therefore span the whole dual. For a zero shift the same conclusion holds by using any one such support of size at most $k$. Thus if $k$ is at least the distance,
+\[
+ \dim S_k^{(t)}=|C|\,|tW|,\qquad W=\{u\in C:|u|\le k\},\quad t\ge1 .
+\]
+Here $|u|$ is Hamming weight. For $C_L=[3,2,2]^{\otimes L}$ every word has three slices $a,b,a+b$. Any two nonzero words have a common nonzero slice position, so induction gives overlap. A word of weight $2^L$ must have two equal minimum slices and a zero slice. Recursing shows that the minimum words correspond exactly to nonzero decomposable binary tensors.
+
+At $k=2^L$ the allowed sums are therefore precisely the tensors of rank at most $t$. With $M=2^{2^L}$, one reading level has dimension $M(1+3^L)$ while the algebra has dimension $M^2$. At $L=2$ the first two dimensions are 160 and 256 since every binary two-by-two matrix has rank at most two. The equality here concerns the span of products. A price for implementing a product requires a separate rule about operations.
+
+\subsection{What survives an edit away from a point?}\label{editflat}
+An edit changes actual coordinates of a report. Work over $\R$ with a nonempty proper algebraic set $A\subset\R^p$. At $P\ge p$ distinct nodes evaluate the coefficient vector $a$ as the polynomial $\sum_{j=0}^{p-1}a_j t^j$, obtaining $\Phi_P(a)$. Write $J_{r,P}$ for restrictions along $\Phi_P$ of polynomials that vanish on every word within $r-1$ edits of $\Phi_P(A)$. This is an ideal since the restriction map is onto. Define
+\[
+        D_r(A)=\{h:\partial^\alpha h|_A=0\text{ for }|\alpha|<r\}.
+\]
+This is the differential description of the symbolic power of the vanishing ideal in characteristic zero \cite{W13,NFedit,ZN}. We use the derivative criterion directly.
+
+\begin{bridge}[A finite realization of derivative conditions]\label{m:edit}
+One has $J_{r,P}\subseteq D_r(A)$. Every nonzero $h\in D_r(A)$ of degree $d$ belongs to $J_{r,P}$ once $P\ge pd$, with a lift of the same degree. In particular a finite generating set gives a simultaneous bound.
+\end{bridge}
+\begin{proof}
+A derivative of order below $r$ uses fewer than $r$ coordinate directions. The lifted polynomial vanishes on that entire edit plane at every clean point. The chain rule gives the inclusion.
+
+For the converse, invert the evaluation matrices on $d$ disjoint blocks of $p$ nodes, obtaining linear maps $L_j$. Homogenize $h$ to degree $d$ and let $B$ be its symmetric multilinear polarization, normalized by $B(w,\ldots,w)=h(a)$ when $w=(1,a)$. Take
+\[
+       F(z)=B\big((1,L_1z),\ldots,(1,L_dz)\big).
+\]
+On a clean word this restricts to $h$. On an edited word at most $r-1$ slots differ from $w$. Expand by multilinearity. A term using the changes $(0,\delta_j)$ in the slots of $T$ equals
+\[
+       \frac{(d-|T|)!}{d!}\Big(\prod_{j\in T}\partial_{\delta_j}\Big)h(a),
+\]
+as seen by differentiating on the diagonal. Each term vanishes. The lift cannot have smaller degree because the restriction is linear.
+\end{proof}
+
+\pp{The same covering question} For a union of coordinate subspaces indexed by their vanishing coordinates $E$, a monomial $a^\nu$ lies in $D_r$ exactly when $\sum_{i\in E}\nu_i\ge r$ on every row. Different surviving monomials cannot cancel after a fixed derivative and restriction. Minimizing order along a monomial arc thus buys labels with repetition at their arc orders. Restricting exponents to zero or one recovers the original purchase problem.
+
+\subsection{A sharp change at five readings}\label{fiveedit}
+For the three coordinate axes in $\R^3$, write $a,b,c$ for the coefficients and use successive nodes $0,1,\ldots,P-1$. At $r=2$ the three inequalities are the pair sums of exponents being at least two. Hence
+\[
+            D_2=(abc,\ a^2b^2,\ a^2c^2,\ b^2c^2).
+\]
+If all coordinates occur the first generator divides the monomial. Otherwise two exponents must both be at least two. The cubic has no expression as a product of two elements of $(ab,ac,bc)$, whose least degree is four.
+
+\pp{An exact linear calculation} Put $v_s=(i^s)_{0\le i<P}$, $s=0,1,2$, with $0^0=1$. The edited words are the union of the planes spanned by $v_s$ and $e_j$. In degree $d$, form a matrix $A_d$ whose column for $z^\nu$ is the stacked coefficient list of
+\[
+          \prod_{i=0}^{P-1}(i^s u+\one_{i=j}v)^{\nu_i}
+         \quad(0\le s\le2,\ 0\le j<P)
+\]
+in $u^{d-k}v^k$, $0\le k\le d$. Let $R_d$ be restriction to $z_i=a+ib+i^2c$. The number of independent surviving certificates is the rank of the stacked matrix less the first rank. All entries are integers.
+\[
+ \begin{array}{cc|rrr}
+ P&d&\text{columns}&\rank A_d&\rank\binom{A_d}{R_d}\\\hline
+ 4&3&20&20&20\\
+ 5&3&35&34&35\\
+ 5&4&70&50&56
+ \end{array}
+\]
+Elimination gives image dimensions one and six at five nodes, supplying every generator. At four nodes the missing homogeneous cubic cannot be recovered in higher degree. Any three readings interpolate the quadratic, so four readings already tolerate a known erasure.
+
+\pp{A formula for the fifth reading} Take zero and any four distinct nonzero nodes $t_i$. Set $u_i=z_{t_i}-z_0$. Interpolate the four values $u_i$ by
+\[
+       A(u)+B(u)t+C(u)t^2+D(u)t^3 .
+\]
+For the coordinate vectors $e_i$ let $L(u)=\sum_i u_i B(e_i)C(e_i)/D(e_i)$. The denominators are the nonzero leading coefficients of the Lagrange basis. Use
+\[
+             F(z)=z_0\big(B(u)C(u)-D(u)L(u)\big).
+\]
+On clean data $F=abc$. Editing zero changes only the interpolated constant and the prefactor, and $bc$ vanishes on every axis. For an edit elsewhere, either $z_0=0$ or the original signal was constant. In the latter case $u$ is supported at one position and the two products cancel. At $0,\ldots,4$ this formula gives the ten terms of the cubic in the data of Appendix~G.
+
+\qhead{Why use an interpolating cubic?} On clean data the interpolant has degree at most two, so its leading coefficient $D$ is zero. We may therefore subtract $DL$ without changing a single clean answer. Choosing $L$ one coordinate at a time uses that freedom to remove the response to a lone error. Moving the reading at zero destroys the prefactor that protects the two other axes. Theorem~\ref{thm:editone} shows that no alternative formula can compensate for that loss on five nonzero nodes.

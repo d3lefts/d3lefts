@@ -1,0 +1,153 @@
+Abelian groups, universal recovery|fm:other integral
+Acceptable actions, common record|master higher
+Adaptive phase measurements|realphase sec:program
+Advances, order of|sec:qorbit sec:result
+Affine queries, block search|blocks
+Alternative demonstrations|m:joint bk:end
+Annihilator of differences|linear entry:C
+Anomaly, first nonzero order|thm:anomaly
+Batch authorization|permit
+Bilinear forms, reconstruction|sec:form thm:finite
+Binary encodings|memory fourorders
+Block search|blocks
+Bracket, normal deformations|sec:form sec:parent
+Bundles of field tests|bundles prop:sixmodes bk:return
+Calibration, measurement error|p:gain
+Canonical shift|thm:rigid
+Causal clock flow|sec:causal thm:tube
+Certificate, lower price|fm:first transfer
+Chains, proof counts|m:chain chain:cycle
+Clock probes, price proofs|m:clock clock:nine
+Clock stress|thm:fluid
+Closed records|th:orbit
+Code, observation capacity|codebalance
+Common records|unit:4 fm:principle
+Commutator tests|sec:wave finite
+Compactness, uniform bounds|master fm:finite
+Complete tests|realizejump res:5
+Constitutive curves|thm:curve
+Continuity, spatial actions|lem:spatialcontinuity
+Continuous selection|realphase
+Convolution, finite windows|window
+Copies, Werner states|werner
+Coverage rank|thm:rankgate
+Cubic interactions|cubichit sec:chain
+Current, quantum|thm:current
+Curvature, active constraints|contact
+Curvature, spacetime|prop:corner thm:twenty
+Decoder, physical|decoder
+Demand, increase in|mainjump thm:envelope
+Density matrix, local reports|grid
+Derivative orders, uniform control|lem:spatialcontinuity thm:wave
+Determination, logical qubit|disc fourorders
+Diagonal, partial coincidences|lem:diagonal
+Disagreements, weighted|reports unit:6
+Edit ideals|m:edit fiveedit edit:one ed:moment ed:propagate
+Eigenvalues, characteristic speeds|prop:boost
+Erasures and substitutions|res:1 thm:loss edit:shop edit:many
+Event metric|thm:main sec:form
+Exact maxima, 32 labels|thm:exact32
+Exchanges, five grids|five app:five
+Exterior algebra, set pairs|pairs
+Failure sets|trichotomy transfer
+Faithfulness, formal and numerical|entry:H thm:particle
+Fidelity of recovery|decoder
+Finite implementation|finiteimpl
+Finite relaxation|m:finite m:joint
+Five-grid transition|res:18
+Flatness at a record|lem:diagonal
+Formal state|thm:formalstates thm:oneformal
+Gauge, material readings|prop:parent
+Gravitational density|thm:rigid
+Grid, eligible regions|grid entry:B
+Group orbits, clock records|th:orbit
+Hamiltonian, metric rigidity|sec:rigid app:regular
+Higher derivatives, extra momentum|app:fourth
+Histories, observable currents|sec:hist
+Ideal clocks|thm:ideal
+Influence, quadratic|quadthm
+Instructions, generation|partition
+Integral designs|res:universal app:integral
+Interaction, induced|induce ledger
+Intervention, announced|intervention app:call
+Jets, first and higher|sec:lengths sec:pairs
+Joint purchases|cartesian prop:216
+Jumps, omission profile|unit:6
+Kernels of reports|linear entry:C
+Length response|sec:result eq:read
+Local correction of curvature|thm:correct
+Local products, smooth descent|thm:smoothpbw
+Logical qubit|memory
+Marginals, exact|fm:other grid
+Material clocks|sec:parent sec:physics
+Messages, precommitted|precommit
+Minimum variance|variance fieldhit
+Modes, constant|sec:constantmode
+Nine-label catalogue|realizejump bk:return
+Noise on the square|noise app:noise
+Numerical extension|sec:num cor:noextend
+Observation cost, later choice|transition
+Omission profile|unit:6
+Optimal pairs, first jets|thm:finite
+Order of operations|thm:closure17 th:orbit
+Orthogonal arrays|unit:20 app:five
+Palette, finite|finitepalette
+Pauli signs|sec:pauli signs
+PBW product|thm:smoothpbw
+Permutations, consecutive shuffles|shuf
+Point threshold|prop:point
+Polynomial collisions|powercapture powerinj
+Positive state, numerical|thm:particle
+Power sums, external input|powers app:checks
+Prediction, conditional mean|stat sld:gain
+Prediction, joint observables|sld:gain
+Price error, repairs|m:repair bk:end
+Price proof|framework jump bk:cent
+Private witnesses|realizejump thm:exact32
+Product span|rankpath
+Projection off momentum|eq:project entry:G
+Quantum marginals|trichotomy grid
+Quartets, coverage obstruction|thm:rankgate cor:quartets
+Rank, coverage|thm:rankgate prop:sixmodes
+Records under evolution|sec:principle sec:hist
+Recovery error|unit:5
+Rectangle tuples|unit:18
+Regularity at second order|lem:regular
+Repricing a failure|m:repair m:joint bk:cent bk:end
+Residual constant translation|sec:constantmode
+Restriction of states|domainmap cor:noextend
+Scalar branch, obstruction|sec:noextend
+Selection, continuous|realphase
+Shifted grids|knots
+Shuffles|shuffle app:checks
+Sidon sets|sec:chain chain:arithmetic
+Simultaneous tests|fm:finite m:joint
+Spatial motion, stretch|thm:wave
+Square-root window|cor:window
+State, prescribed limit|thm:prescribed
+Stress tensor|thm:fluid
+Sunflower core|mainjump sun
+Tensor products|unit:25 prop:point
+Threshold, strict|bundles thm:rankgate
+Tilt, common continuation|eq:read
+Tilts, probe pairs|clock:price clock:nine
+Torsion cosets|powercapture app:grid
+Traffic and cancellation|sec:hist
+Transfer, witness by witness|fm:other transfer
+Two-candidate formula|sec:windows
+Variance, forced|variance varcert
+Verification programs|app:checks
+Visibility, coupled phases|triangle
+Wave identities|finiteimpl countable
+Weighted purchases|unit:7 fm:gap
+Window recovery|window
+Witness of impossibility|master countable
+Word length|wordtest
+Zero mode, closed slice|sec:constantmode
+Axes, coefficient|edit:one ed:moment ed:colors
+Cubic obstruction|edit:one ed:functional ed:odd
+Hidden edits|edit:purchase edit:one edit:two edit:many app:editdata
+Interpolation, polynomial|fiveedit ed:moment ed:quartic
+Polynomial certificates|edit:purchase edit:shop app:editproof
+Reading thresholds|edit:one edit:two ed:witness ed:fixed
+Six labels, shared modes|six:plate prop:sixmodes

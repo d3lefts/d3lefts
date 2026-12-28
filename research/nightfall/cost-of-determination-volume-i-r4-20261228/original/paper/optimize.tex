@@ -1,0 +1,22 @@
+\subsection{From a candidate grid to a certified bound}\label{knots}
+For the two one-dimensional problems in \cite{NFsum,NFover}, the full list of shifts is continuous. An upper witness becomes finite because the objective is affine between consecutive knots. This is an exact reduction for a chosen step function. The window comparison above was needed to control the opposite direction over arbitrary densities.
+
+On $N$ equal cells of $[0,1]$ take masses $w_i/W$, $W=\sum_iw_i>0$, with nonnegative integer heights $w_i$ indexed from zero. At the sum knot $(k+1)/N$, the self-convolution of the density has value
+\[
+                    \frac{N}{W^2}\sum_{i+j=k}w_iw_j .
+\]
+Each pair of cells contributes a triangular function with its peak at that pair's knot. Thus twice the largest value is the normalized trial value for the autoconvolution convention of \cite{NFsum}.
+
+For the overlap problem on $[-1,1]$ use $N$ equal cells, values $p_i\in[0,1]$ with $\sum p_i=N/2$, and the complementary function $1-p_i$ on those cells. Extend both functions by zero outside. At shifts $2k/N$ the overlap with the second function translated to the right is
+\[
+             \frac{2}{N}\sum_{i-j=k}p_i(1-p_j).
+\]
+One needs both signs of the shift. Reversing the direction changes the reported maximizing index. The same triangular calculation proves that no shift between knots gives a larger value.
+
+\pp{Refinement without changing cell mass} Replace $w_i$ by $w_i+d_i,w_i-d_i$, with $|d_i|\le w_i$. The new total doubles, leaving every parent mass intact. For a chosen affine split $d_i=(a-bi/N)w_i$ before rounding,
+\[
+                (w*d)_k=(a-bk/(2N))(w*w)_k .
+\]
+Exchanging $i$ and $j$ in the sum proves this identity. After rounding, the final witness must be checked with its actual integer heights.
+
+\pp{What an extremal witness excludes} The December constructions use the grid of G.~Du and, for overlap, the work of J.~P.~Samar and E.~N.~Lee. The dated recipes give the normalizations and inputs. A trial grid proves an upper bound by maximizing over all the shifts. To prove a lower bound one must instead exclude every competing density below the target. Checking a few shifts of one density cannot do that job.

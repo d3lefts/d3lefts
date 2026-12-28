@@ -1,0 +1,18 @@
+p4 (-5, -4, -3, -2, -1, 0, 1, 2, 3, 4) clean 35 vanishing 224
+p4 (0, 1, 2, 4, 8, 16, 32, 64, 128, 256) clean 35 vanishing 224
+p4 (-55, -14, -10, -2, 3, 7, 13, 26, 27, 40) clean 35 vanishing 224
+p3 (-3, -2, -1, 0, 1, 2, 3) 00112 clean 21 vanishing 1323
+p3 (-3, -2, -1, 0, 1, 2, 3) 00122 clean 21 vanishing 1323
+p3 (-3, -2, -1, 0, 1, 2, 3) 01122 clean 21 vanishing 1323
+p3 (-3, -2, -1, 0, 1, 2, 3) 111222 clean 28 vanishing 1764
+p3 (-3, -2, -1, 0, 1, 2, 3) 000222 clean 28 vanishing 1764
+p3 (0, 1, 2, 4, 8, 16, 32) 00112 clean 21 vanishing 1323
+p3 (0, 1, 2, 4, 8, 16, 32) 00122 clean 21 vanishing 1323
+p3 (0, 1, 2, 4, 8, 16, 32) 01122 clean 21 vanishing 1323
+p3 (0, 1, 2, 4, 8, 16, 32) 111222 clean 28 vanishing 1764
+p3 (0, 1, 2, 4, 8, 16, 32) 000222 clean 28 vanishing 1764
+p3 (-55, -14, -10, -2, 3, 7, 13) 00112 clean 21 vanishing 1323
+p3 (-55, -14, -10, -2, 3, 7, 13) 00122 clean 21 vanishing 1323
+p3 (-55, -14, -10, -2, 3, 7, 13) 01122 clean 21 vanishing 1323
+p3 (-55, -14, -10, -2, 3, 7, 13) 111222 clean 28 vanishing 1764
+p3 (-55, -14, -10, -2, 3, 7, 13) 000222 clean 28 vanishing 1764

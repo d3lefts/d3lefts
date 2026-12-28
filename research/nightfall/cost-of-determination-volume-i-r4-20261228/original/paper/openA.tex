@@ -1,0 +1,30 @@
+\begin{teach}
+\question{Can the most demanding experiment have the shortest proof?}
+Take six labels and make every triple a row. There are twenty rows. Instead of listing purchases, list the labels left out. A row fails at demand $q$ when it contains at least $4-q$ of the omitted labels.
+
+\lesson{Two ways to leave three labels out}
+\begin{center}
+\begin{tikzpicture}[x=.93cm,y=.82cm]
+\foreach \d/\s/\t in {0/0/{One hit},7.5/1/{Three hits}}{
+\begin{scope}[xshift=\d cm]
+\foreach \i in {1,...,6}{
+\node[circle,inner sep=0pt,minimum size=19pt,draw=teal,text=teal,font=\sffamily]at(\i,0){\i};}
+\foreach \i in {1,2,3}{\node[circle,inner sep=0pt,minimum size=19pt,fill=teal,text=white,font=\sffamily]at(\i,0){\i};}
+\draw[thick,rounded corners=4pt,copper] (3.55,-.55)rectangle(6.45,.55);
+\ifnum\s=1\draw[thick,rounded corners=4pt,copper](.55,-.55)rectangle(3.45,.55);\fi
+\node[slate,font=\sffamily\small] at (3.5,1.05){\t};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\figline{Six labels.}{The filled labels are purchased. On the left only the outlined triple rejects the purchase. On the right the two outlined triples together require every label.}
+
+At demand one, any three omitted labels constitute a missed row. Leaving out just two is safe. Hence $C_1=4$. Every purchase of size three misses exactly one row, its complement. Delete that row and the price drops. Consequently $H_1=20$.
+
+At demand three, each row requires all its members. Even two disjoint triples force all six labels, while one row forces only three. Thus $C_3=6$ and $H_3=2$. Every shortest proof now catches every failure.
+
+\lesson{The middle demand}
+Demand two allows just one omitted label. To prove the price five we must catch all pairs of omissions. A chosen triple catches its three internal pairs. Dividing fifteen pairs by three suggests five triples. But each label has five partners and a triple pairs it with only two at a time. Each label needs three appearances, forcing at least six triples. With pairs $12,34,56$ in cyclic order, join each whole pair to either label of the next pair. These six triples cover all pairs.
+
+The cover has a complication absent here. Two proofs can force the same price while disagreeing on an expensive purchase. Keep that difference in mind when comparing the nineteen pairs in Section~\ref{realizejump}.
+\end{teach}
+\route{Counting, exterior powers and estimates for binomial layers.}{The proof of the price can miss a purchase that an adversary can afford. Repricing measures the loss in Proposition~\ref{m:repair}.}

@@ -1,0 +1,33 @@
+\begin{teach}
+\question{What can you still recover after a report disappears?}
+A source stores a pair $(x,y)$ of real numbers. Three reports give $x$, $y$ and $x+y$. Any two recover the pair. In particular, if the first report is lost, subtract the second from the third.
+
+Replace the third report by another copy of $x$. The full record still determines the pair. Now losing $y$ destroys one coordinate, while losing either copy of $x$ does no harm.
+
+\lesson{Draw the differences that can hide}
+\begin{center}
+\begin{tikzpicture}[x=.94cm,y=.82cm,>=Latex]
+\foreach \s in {0,7.25}{
+\begin{scope}[xshift=\s cm]
+\draw[->,slate](-2.35,0)--(2.35,0)node[right]{$\Delta x$};
+\draw[->,slate](0,-1.36)--(0,1.7)node[above]{$\Delta y$};
+\end{scope}}
+\fill[teal](0,0)circle(3.7pt);
+\draw[very thick,copper](7.25cm,-1.35)--(7.25cm,1.38);
+\fill[copper](7.25cm,0)circle(3pt);
+\node[teal]at(0,-2){$x,\ y,\ x+y$};
+\node[copper]at(7.25cm,-2){$x,\ y,\ x$};
+\end{tikzpicture}
+\end{center}
+\figline{One erasure.}{The hidden differences form the origin on the left and a vertical line on the right. An answer is protected if it is constant along every hidden difference.}
+
+A linear question $f=ax+by$ survives one erasure in the second design precisely when $b=0$. Section~10 identifies this space of questions as an annihilator.
+
+\lesson{Changing the meaning of recovery}
+Section~11 hides the position of a changed reading. Two grids that recover the same coefficients can admit different polynomial tests.
+
+In Section~12 a description of a marginal may identify the qubit state even when no physical channel can recover the qubit.
+
+Over any abelian group the first subtraction still works. Division can fail, since $2x$ vanishes for a nonzero $x$ of order two. Section~13 asks which designs work uniformly over groups.
+\end{teach}
+\route{Dual spaces, finite groups, quantum channels and polynomial rings.}{A decoder may face restrictions beyond determining the answer.}

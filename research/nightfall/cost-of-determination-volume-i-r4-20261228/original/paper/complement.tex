@@ -1,0 +1,20 @@
+
+\subsection{Two records of one code}\label{codebalance}
+Specialize the preceding comparison to a uniform binary linear code $C$ of dimension $r$, partitioned into laboratories $B_i$. Write $r_i(C)$ for the dimension of the words supported entirely in $B_i$. For $D=C^\perp$,
+\[
+ C_W(C)=r-\sum_i r_i(C),\qquad
+ C_W(D)=n-r-\sum_i r_i(D),\qquad
+ C_W(C)+C_W(D)=\sum_i S(\rho_i).
+\]
+Here $\rho_i$ is the local state of the positive uniform superposition on $C$ and the first two terms use the respective uniform classical laws \cite{NFobs}.
+
+Indeed each rectangular support inside $C$ lies in a coset of the direct sum of the single-laboratory subcodes. Fix an input from the rectangle and change one laboratory at a time. The difference is in the relevant subcode. The coset index is therefore available from any latent variable that makes the inputs independent, and is itself sufficient by uniformity. Its entropy gives the first formula, and the second follows by duality.
+
+For the cut $B_i,\overline B_i$, quotient $C$ by the two shortening subcodes on opposite sides. The uniform superpositions of the projected cosets are pairwise orthogonal on either side, yielding a flat Schmidt decomposition. Its entropy is $\dim\operatorname{proj}_{B_i} C-r_i(C)=|B_i|-r_i(D)-r_i(C)$. Summing proves the balance. On the three-bit repetition code in separate laboratories the two common-information costs are one and two. The local entropies add to three. A Hadamard on each qubit exchanges the two pure states. A local change of measurement basis can exchange the two costs while leaving the sum intact.
+
+\subsection{A finite range turns approximation into a stopping rule}\label{finitepalette}
+For an elementary version of the finite-range argument \cite{NFpalette}, let $f$ on a finite Cartesian product have interaction degree at most $d$, range of length $R>0$ and minimum value gap $\delta>0$. A deterministic policy uses at most $d\lfloor 2d^2R/\delta\rfloor$ original coordinates for exact recovery.
+
+Choose a nonzero interaction of largest order in the current restriction, and read all its coordinates. Its top mixed difference is independent of the other coordinates and is nonzero on some box of paired values. Thus for every completion some change inside the chosen block changes the answer. Repeat until constant. On any path the queried blocks are disjoint. At one completed input choose such a change separately for each block. The binary switches that make the changes give a polynomial of degree at most $d$ on the switch cube, since no term of $f$ involves more than $d$ blocks.
+
+Group the switches according to the sign of their individual changes. For one group, activate each switch independently with probability $t$ and average the polynomial. This univariate polynomial has degree at most $d$, range in the same interval and derivative at zero of magnitude at least the group size times $\delta$. Markov's polynomial inequality on $[0,1]$ bounds that derivative by $d^2R$. Adding the two groups and charging at most $d$ coordinates per block proves the bound. The finite product assumption here allows every intermediate change. A promise restricting the possible inputs can invalidate the argument.

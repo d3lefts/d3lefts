@@ -1,0 +1,28 @@
+\begin{teach}
+\question{Can a length detect the order in which two clocks were advanced?}
+
+Suppose two schedules leave the same squared length at a point. A subsequent operation can reveal a difference in the rates at which those lengths change. With the same tilt after each schedule, we can subtract the responses. Here is the small linear problem inside that experiment.
+
+\lesson{A first reconstruction by hand}
+At a point, describe a profile by its value and gradient. In the basis $1,X,Y,Z$ of centred first jets, let $a$ be an unknown linear functional. Suppose a preliminary reading has identified the vertical direction $Z$ as the direction to discard. Project the remaining gradients to the $XY$-plane.
+
+Write $g_f$ for the projected gradient of $f$. One pair of profiles gives the vector
+\[
+             y(n,m)=a(m)g_n-a(n)g_m .
+\]
+Choose $n=X$ and $m=Y$. Because $g_X=(1,0)$ and $g_Y=(0,1)$, a reading of $(5,-2)$ gives $a(Y)=5$ and $a(X)=2$.
+
+Now add a constant to the first profile and a vertical slope to the second. Their projected gradients stay put.
+\[
+\begin{array}{c|cc|c}
+  (n,m)&g_n&g_m&y(n,m)\\ \hline
+  (X,Y)&(1,0)&(0,1)&(5,-2)\\
+  (X+1,Y+Z)&(1,0)&(0,1)&(8,-6)
+\end{array}
+\]
+Subtract the first reading from the second. The difference $(3,-4)$ gives $a(Z)=3$ and $a(1)=4$. We recovered even the coefficient of the discarded direction.
+
+\lesson{Where the physics enters}
+Sections~28--29 derive the formula from length measurements and price the loss of calibration. Inferring a law of motion then needs a family of data on which the experiment can be repeated. Independent variations matter in Sections~30--36. 
+\end{teach}
+\route{Metric jets, Poisson brackets and local differential equations.}{The finite list of pairs tests a response at one point. Rigidity uses the same experiment on an open family of records.}

@@ -1,0 +1,12 @@
+\subsection{How many states can still agree?}\label{orbit:count}
+Return to the quantum record. The product span measures what can be formed from observables. There is also an exact count of alternatives left by the direct record \cite{NFobs}. Consider the uniform positive superposition on $C\subseteq\FF_2^n$, now a binary linear code, with dual $D$. Set $a_k(C)=\dim V_k(C)$ and write
+\[
+              m_k=n-a_k(C)-a_k(D).
+\]
+The largest entropy in bits of a state with the same $k$-site marginals is $m_k$. Among Pauli translates of the pure state, each class giving the same record consists of $2^{m_k}$ mutually orthogonal states.
+
+\pp{Proof} The state is fixed by $X^c$ and $Z^d$ for $c\in C,d\in D$. These commuting generators have $n$ independent signs in total. Expectation one on the generators of weight at most $k$ forces support in their common positive subspace, of dimension $2^{m_k}$ by the trace of its group-average projector. The normalized projector matches all the small marginals. Indeed every Pauli of weight at most $k$ in the full stabilizer has both its shift and phase supported on those sites, hence already belongs to the retained subgroup. Every other Pauli has vanishing expectation in both states. The entropy bound is attained by the projector state. Translations realize every assignment of the $n$ signs by nondegeneracy of the binary pairing. Distinct assignments give orthogonal eigenvectors. Fixing the visible signs leaves exactly $m_k$ free bits.\qedx
+
+\pp{An example at the first layer} On three even-parity sites, $a_2(C)=2$ and $a_2(D)=0$. The two-body data leave a bit. It is the choice of even or odd support in the example above. Products acting on a space in which the support was assumed known cannot decide which support should have been used.
+
+\pp{Where the phase enters} The next section permits arbitrary phases on a fixed support. The separate question of whether all phases are as easy to identify as stabilizer phases has a negative answer in \reg{11}. On the specified $[22,7,5]$ support the worst stabilizer order is nine, while order ten is needed in general. The shared-bit construction there gives orders $9m$ and $10m$ on $22m$ positions. Its promise is about the largest determining order over choices of phase. A physical recovery channel must instead preserve a logical superposition with an external reference.

@@ -1,0 +1,18 @@
+families 7015 demand pairs 10052 parameter sets 35
+finite bounds hold in every set; upper bound attained in 10 of 15 sets with K>=q
+control: understated row capacity violated at 4 sets, first (4, 1, 1, 2)
+collections of short rows 20920 private count equals transversal count
+explicit family solved at all 792 feasible parameter choices up to ten labels
+bounds divided by the stated law (q, N, increase, lower, upper)
+1 1000 31 0.9229 1.1204
+3 1000 31 0.9238 1.1917
+1 10000 100 0.9645 1.0484
+3 10000 100 0.9646 1.0694
+1 100000 316 0.9886 1.0217
+3 100000 316 0.9886 1.0282
+1 1000 300 1.0000 1.0000
+1 1000 200 1.0000 1.0000
+1 1000 120 1.0000 1.0000
+1 10000 3000 1.0000 1.0000
+1 10000 2000 1.0000 1.0000
+1 10000 1200 1.0000 1.0000

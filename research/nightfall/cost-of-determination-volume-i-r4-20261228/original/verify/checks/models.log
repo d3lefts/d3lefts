@@ -1,0 +1,6 @@
+depth 2 triples 84 words 15 weight range 4 6
+depth 3 triples 2925 words 255 weight range 8 18
+depth 4 triples 85320 words 65535 weight range 16 54
+window norm tests 12486
+signed boundary counterexample confirmed
+capacity tests 3710

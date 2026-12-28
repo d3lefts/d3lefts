@@ -1,0 +1,161 @@
+\clearpage
+\subsection{Four obstructions as integer identities}\label{ed:witness}
+Let $X=\{1,\ldots,n\}$, $V=\R^X$, $a_s=(t^s)_{t\in X}$ and let $f_i$ be the unit coordinate vector at $i$. A homogeneous lift of degree $d$ is $F(z)=B(z,\ldots,z)$ for a symmetric $d$-linear form $B$. View $B$ as a linear functional on the degree-$d$ symmetric power of $V$. Identify $a_s$ with the linear form $A_s=\sum_{t=1}^n t^s Z_t$ and $f_i$ with $Z_i$. A valid $B$ kills each product
+\[
+                 A_s^k Z_i^v Z_j^w,\qquad k+v+w=d.               \tag{S1}
+\]
+This is coefficient comparison on each edited plane.
+
+\pp{An obstruction in each dimension} On the following grids the indicated clean tensor is in the span of (S1). The integer expansions are supplied in \texttt{lower.json} and \texttt{wide.json} in \texttt{verify/edits/}.
+\begin{center}
+\begin{tabular}{@{}ccclrr@{}}
+\toprule
+$p$&$n$&$d$&Clean tensor&Terms&Values checked\\\midrule
+3&6&5&$A_0^2 A_1^2 A_2$&252&252\\
+4&9&4&$A_0 A_1 A_2 A_3$&465&495\\
+5&12&4&$A_0 A_1 A_2 A_3$&1,066&1,365\\
+6&14&4&$A_0 A_1 A_2 A_3$&1,699&2,380\\\bottomrule
+\end{tabular}
+\end{center}
+\pp{Proof by integer identities} Each record gives a positive integer $D$, a list $I$ of clean indices, and rows $(s,k,i,v,j,w,c)$ with reading positions counted from zero. It asserts
+\[
+            D\prod_{\ell\in I} A_\ell
+                      =\sum_{\rm rows} c A_s^k Z_{i+1}^v Z_{j+1}^w. \tag{S2}
+\]
+Compare the integers on each vector $Z$ of nonnegative integers summing to $d$. This suffices. On $\sum Z_i=d$, eliminate the final variable. Products $\prod_{i<n}\binom{Z_i}{b_i}$ for $\sum b_i\le d$ have a unit triangular evaluation matrix on that simplex, by increasing total degree. The difference therefore vanishes on the hyperplane. Homogeneity extends the equality everywhere. The value checker uses no matrix reduction. \hfill$\square$
+
+Apply $B$ to (S2). The corresponding clean coefficient must vanish since it is a positive multinomial multiple of the value on the left divided by $D$. Each indicated monomial belongs to $D_3$, proving the four lower bounds of Theorem~\ref{thm:edittwo}. The last two bounds meet $2p+3$, giving $T_2(5)=13$ and $T_2(6)=15$. The next two constructions close the gap for $p=4$ and $p=3$.
+
+The checkers \texttt{verify\_lower.py} and \texttt{verify\_wide.py} test the displayed integer identities. An identity at one fewer node suffices because existing lifts ignore extra readings. The upper bounds require a construction at \emph{every} placement of the nodes.
+
+\clearpage
+\subsection{An alternating form on ten nodes}\label{ed:four}
+In dimension four take ten nodes. In this construction $f_t$ is the unit coordinate vector and $a_i=(t^i)_{t\in X}$ for all indicated powers. The vectors $a_0,\ldots,a_9$ are a basis, and $M=\operatorname{diag}(t:t\in X)$ acts as multiplication by $T$ modulo
+\[
+                 g(T)=\prod_{t\in X}(T-t)=T^n+\sum_{j=1}^n c_j T^{n-j}.
+\]
+The goal is one quartic, $x_0 x_1 x_2 x_3$. A product of four slots chosen from just one axis and two faults always repeats a vector. We arrange for the tensor to vanish on every such repetition.
+
+\pp{Construction} Define an alternating four-form $\Omega$ in the power basis by the table in \S\ref{ed:omega}. For an ordered list of four vectors put
+\[
+ B(v_1,v_2,v_3,v_4)=
+ \sum_{\pi}\operatorname{sgn}(\pi)\,
+   \Omega(M^{\pi_1}v_1,M^{\pi_2}v_2,M^{\pi_3}v_3,M^{\pi_4}v_4),
+                                                                  \tag{S3}
+\]
+where $\pi$ runs over permutations of $0,1,2,3$. Interchanging two slots reverses both signs, so $B$ is symmetric. On coordinate vectors (S3) is the product of $\Omega(f_{t_1},\ldots,f_{t_4})$ and the Vandermonde determinant on $t_1,\ldots,t_4$. In particular a repeated coordinate gives zero.
+
+\pp{The remaining identities} For this table, with $c_1,\ldots,c_{10}$ independent indeterminates,
+\[
+ B(a_s,a_s,a_i,a_j)=0\quad(0\le s<4,\ 0\le i\le j<10),\qquad
+ B(a_0,a_1,a_2,a_3)=1.                                           \tag{S4}
+\]
+For clarity, the normalization is $\Omega_{0246}-2\Omega_{0345}-2\Omega_{1236}=1$. To verify the 220 zero identities expand (S3) by the recurrence in \S\ref{ed:omega}. All coefficients are integers. Thus no division by a function of the grid enters this step.
+
+The power basis spans $V$, so (S4) kills every repetition of the active clean axis. Pigeonholing the four slots proves that $B(z,z,z,z)/24$ vanishes on every edited plane. Its clean restriction is exactly $x_0 x_1 x_2 x_3$.
+Every other minimal generator in this dimension already lifts at ten nodes by \S\ref{ed:two}. Thus $T_2(4)=10$. The table uses the monic coefficients in reverse order, $c_j=g_{n-j}$, allowing the check to take place before any specialization of the roots.
+
+\clearpage
+\subsection{The coefficient table for four slots}\label{ed:omega}
+An index string $ijkl$ gives $\Omega(a_i,a_j,a_k,a_l)$ for $i<j<k<l$. Unlisted entries are zero. The subscripts on $c$ run down from the leading coefficient of $g$, so $c_{10}=g(0)$.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}ll@{\hspace{9mm}}ll@{}}
+\toprule
+Index&Value&Index&Value\\\midrule
+\csname @@input\endcsname editomega.tex 
+\bottomrule
+\end{tabular}
+\end{center}
+\pp{Verification rule} Expand (S3), replacing $M^b a_i$ by $a_{i+b}$ and recursively using $a_m=-\sum_{j=1}^{10}c_j a_{m-j}$ when $m\ge10$. Sort the four indices, applying the sorting sign and setting repeated entries to zero. Collect coefficients of like monomials in the $c_j$. This gives (S4) over the polynomial ring before any node is chosen.
+
+The sorted table has 53 nonzero entries. Its 75 integer terms are also supplied in \texttt{lifts/0123.txt} under \texttt{verify/edits/}. The verifier expands all 24 signed terms of (S3) for each input in (S4).
+
+\clearpage
+\subsection{Symmetric tensors on seven nodes}\label{ed:three}
+Now $p=3$ and $n=7$. In the power basis $a_0,\ldots,a_6$ a scaled fault at node $t$ is
+\[
+ D(t)=\sum_{i=0}^6 D_i(t)a_i,\qquad
+ D_i(T)=\sum_{j=0}^{6-i} c_{6-i-j}T^j,\qquad c_0=1.
+\]
+Here $a_i=(t^i)_{t\in X}$ for $0\le i\le6$ and $f_t$ is the unit coordinate vector. All seven interpolant coefficients are kept without a triangular change. In particular $D(t)=g'(t)f_t$.
+
+For a target $x^\alpha$ of degree $d=5$ or $6$ we use a symmetric tensor $B$ whose entries in this basis are integer polynomials in $c_1,\ldots,c_7$. Denote arbitrary slots by $V$. The following identities suffice.
+\begin{align}
+ B(a_s^{d-2},V,V)&=0,                                                \tag{S5}\\
+ B(D(t)^3,V^{d-3})&=0,                                                \tag{S6}\\
+ B(a_s^{d-3},D(t)^2,V)&=0,                                            \tag{S7}\\
+ B(a_s^{d-4},D(t)^2,D(u)^2)&=0.                                       \tag{S8}
+\end{align}
+Here $s=0,1,2$, and $t,u$ are nodes. Each $V$ slot varies independently. To check sufficiency, expand on $\lambda a_s+\mu f_t+\nu f_u$. A term with at most two fault slots dies by (S5). A triple fault at the same location dies by (S6). Otherwise the only remaining multiplicities are $2+1$ and $2+2$, handled by (S7) and (S8). The triple condition is stronger than required.
+
+\pp{A polynomial certificate}
+For a sorted multi-index $I$, the files in \texttt{verify/edits/lifts/} specify $B_I=B(a_{I_1},\ldots,a_{I_d})$. A line containing $I$, a string $j_1\ldots j_b$, and an integer $h$ adds $h\prod_l c_{j_l}$ to $B_I$. A dash means the constant term. Unlisted entries are zero. The file stem is the sorted target list $P$, with $i$ occurring $\alpha_i$ times.
+
+Only $B_P$ is nonzero on the clean indices $0,1,2$, and it is constant. Thus the polynomial
+\[
+              F(z)=\frac{\prod_i\alpha_i!}{d!\, B_P}\,B(z,\ldots,z)
+\]
+has clean restriction $x^\alpha$ and vanishes on all edited planes by (S5)--(S8).
+
+\clearpage
+\subsection{Five polynomial identities before specialization}\label{ed:tables}
+\pp{Five certificates} The following tensors satisfy (S5)--(S8) for every seven-node set. The data are part of the proof. The integer $B_P$ fixes the normalization in \S\ref{ed:three}.
+\begin{center}
+\begin{tabular}{@{}llllr@{}}
+\toprule
+File in \texttt{lifts/}&Clean target&Entries&Terms&$B_P$\\\midrule
+\csname @@input\endcsname editsizes.tex 
+\bottomrule
+\end{tabular}
+\end{center}
+
+\pp{Verification} Work over $R=\mathbb Z[c_1,\ldots,c_7]$. Every listed monomial in $B_I$ has weight $\sum I-\sum P$ with weight $j$ on $c_j$. Check directly the clean entries and the absence of $d-2$ copies of any clean index. This verifies (S5).
+
+For a sorted list $J$ of length two or three define
+\[
+   m(J)=\frac{|J|!}{\prod_i(\#\{j\in J:j=i\})!},\qquad
+   Q_J(T)=\operatorname{rem}_{g(T)}\prod_{j\in J} D_j(T).
+\]
+For a fixed list $L$ and $b=2,3$, form
+\[
+           C_b(L,T)=\sum_{|J|=b} m(J)\,B_{L\cup J}\,Q_J(T),
+\]
+where the union concatenates and sorts, preserving multiplicities. The sums are over sorted lists with indices from zero through six. In order, the identities to check are
+\begin{align*}
+ C_3(L,T)&=0 &&(|L|=d-3),\\
+ C_2((s^{d-3},i),T)&=0 &&(s<3,\ i<7),\\
+ \sum_{|J|=2}m(J)\,C_2((s^{d-4},J),T)\,Q_J(U)&=0 &&(s<3).
+\end{align*}
+These are exactly (S6)--(S8) in the separate quotient rings for $T,U$. The verifier reduces powers by the monic recurrence and collects integer coefficients. Every coefficient is zero. Specialization to arbitrary distinct real nodes is consequently valid. \hfill$\square$
+
+For exact reproduction, \texttt{verify\_lifts.py} uses integer polynomial remainders. Store each exponent in six bits. An input term has at most 30 factors. Each fault factor has weight at most six, counting a node variable with weight one. Monic reduction preserves weight. At most four such factors enter any product, so no exponent exceeds $30+24=54$. For the alternating form the total index weight is at most $4\cdot9+6$, also below 64. Signed integer coefficients are unrestricted.
+
+\clearpage
+\subsection{Reversal and the node at zero}\label{ed:threeend}
+The three quintics and the two sextics in \S\ref{ed:tables} leave $x_0^3x_1^3$. Its lift can be obtained without another coefficient table.
+
+\pp{No node is zero}
+Replace each node $t$ by $u=1/t$ and report $z'_u=z_t/t^2$. On clean data
+\[
+                 z'_u=x_2+x_1u+x_0u^2 .
+\]
+This change is a permutation followed by nonzero coordinate scalings. It preserves every fault location up to relabeling and takes each clean axis to a clean axis. Apply the lift for $x_1^3 x_2^3$ in the transformed coordinates. Its clean restriction in the original coefficients is $x_1^3x_0^3$.
+
+\pp{Zero is among the nodes}
+Fix distinct nonzero nodes $a,b$. For $t=a,b$ the two readings at $0,t$ give the clean quadratic
+\[
+                    \frac{z_0(z_t-z_0)}{t}
+                         =x_0 x_1+t\,x_0 x_2 .
+\]
+It vanishes on each unedited axis. On the five other nodes lift $x_0^2x_1^2$ against one hidden edit by \S\ref{ed:odd}. Multiply the factors on their disjoint blocks, calling the result $P_t$. A nonzero product on an axis would require one change in the first block and two in the second. Hence both $P_a$ and $P_b$ vanish under any two changes.
+
+The two products use different partitions, which is permitted since each summand vanishes separately. Their combination
+\[
+                   \boxed{\displaystyle \frac{b P_a-aP_b}{b-a}}
+\]
+restricts to $x_0^3x_1^3$. Distinctness suffices for both denominators. In particular, no limiting argument as a node approaches zero is required.
+
+All generators in dimension three now lift at seven readings. The obstruction at six nodes gives $T_2(3)=7$. This completes the proof of Theorem~\ref{thm:edittwo}.
+
+\pp{Evaluation on a chosen grid} The routine \texttt{certificate} in \texttt{verify/edits/lift.py} takes the coefficient count, a list of distinct rational nodes and an exponent vector. It chooses a minimal divisor of the target, evaluates the corresponding lift, then interpolates the remaining multiplier. For a polynomial, add the lifts of its monomials with their given coefficients. For instance, with \texttt{certificate(3, range(1,8), (2,2,1))} the two input lists in Section~\ref{edit:two} give $180$ and $0$. On a damaged single-axis input every summand vanishes. On a general clean input the sum returns the prescribed value. These two properties make no promise to locate or repair edits of a general input.

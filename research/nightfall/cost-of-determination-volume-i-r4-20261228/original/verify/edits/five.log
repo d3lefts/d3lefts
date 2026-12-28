@@ -1,0 +1,4 @@
+PASS clean identity and 15 planes on (0, 1, 2, 3, 4)
+PASS all ten saved coefficients
+PASS clean identity and 15 planes on (0, -4, -1, 1, 4)
+PASS clean identity and 15 planes on (0, 1/2, -2, 7, -9)

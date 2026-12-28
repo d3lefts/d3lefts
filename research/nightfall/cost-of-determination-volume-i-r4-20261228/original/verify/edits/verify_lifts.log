@@ -1,0 +1,8 @@
+0123, dual power-basis repeated-axis checks 220
+00112 entries 342 terms 5432 tensor value 12
+00122 entries 337 terms 5823 tensor value 24
+01122 entries 351 terms 6067 tensor value 12
+111222 entries 677 terms 20007 tensor value 108
+000222 entries 666 terms 18052 tensor value 216
+PASS changed clean coefficient rejected
+PASS changed tail coefficient rejected

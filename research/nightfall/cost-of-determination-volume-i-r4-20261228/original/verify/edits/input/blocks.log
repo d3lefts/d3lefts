@@ -1,0 +1,9 @@
+schedules 30827 individual quadratic lifts 1118
+envelopes 3364
+p 3 costs for 1..8 edits [6, 9, 12, 15, 18, 21, 24, 27]
+p 4 costs for 1..8 edits [7, 11, 14, 18, 22, 25, 29, 33]
+p 5 costs for 1..8 edits [8, 13, 19, 21, 26, 32, 38, 39]
+p 6 costs for 1..8 edits [10, 15, 22, 27, 30, 37, 44, 49]
+p 8 costs for 1..8 edits [12, 19, 28, 33, 41, 48, 56, 61]
+p 10 costs for 1..8 edits [14, 23, 34, 39, 49, 57, 68, 75]
+p 20 costs for 1..8 edits [24, 43, 64, 69, 89, 107, 128, 133]

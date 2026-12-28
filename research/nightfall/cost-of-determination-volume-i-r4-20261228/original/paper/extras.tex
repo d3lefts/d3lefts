@@ -1,0 +1,15 @@
+\subsection{A single message before the request}\label{precommit}
+Suppose that what we buy in advance is a saved message, and a request can arrive later. Consider the four labels again. The hidden data are now three independent bits $x_{AB},x_{BC},x_{CD}$. A request names a row and asks for its bit. For a known request one bit suffices. With no further observation, a message selected before the request must have eight possible values. Any collision between distinct strings fails at the request on which they differ.
+
+In general, on a finite set $X$ a request $i$ provides side information $O_i(x)$ and requires $T_i(x)$. Join $x,x'$ when some request gives the same side information and different targets. By the zero-error colouring argument of Witsenhausen \cite{Wits,NFlife}, the least message alphabet has size $\chi(G)$ for this graph. Every message separates the endpoints of each edge. Conversely a proper colour and the side information leave a constant target on every nonempty fibre, for each request. To restore data after a change, the request can specify the time and the part to be restored. Which histories remain possible at that time is part of the hypothesis.
+
+\pp{One bit can be enough} If each request comes with both other bits, the parity of the three is sufficient. A constant message fails. Compare this with the outcome of the parity test in Section~\ref{induce}. A summary may have a small transmission cost and still leave a dependent conditional law.
+
+\subsection{How far must one look in a history?}\label{wordtest}
+Let an alphabet have $m\ge1$ letters. A scalar series over a field gives a reading $f(w)=u A_{w_1}\cdots A_{w_l}v$ on each word, with matrices of size at most $r$. A fixed record must decide whether the whole series vanishes. If one reading returns one word value, the exact cost \cite{NFsur}, also for an adaptive strategy on the zero input, is
+\[
+                              1+m+\cdots+m^{r-1}.
+\]
+Indeed the span of reachable rows through length $j$ begins with dimension one if $u\ne0$ and, once unchanged, is invariant under right multiplication by every letter. It has stabilized by length $r-1$. The stated readings test the final column against a spanning set. Conversely a series supported on a single word of length $j<r$ has a representation with $j+1$ states. Use one state for each prefix, with a transition only to the next prefix on its required letter. Omit that word and this series follows the all-zero path.
+
+The argument is the finite linear case of Section~\ref{sec:principle}. Here the future tests span a space of dimension at most $r$, yet the observer lacks the matrices needed to choose a basis of words. Reporting the dimension alone would give a misleading price.

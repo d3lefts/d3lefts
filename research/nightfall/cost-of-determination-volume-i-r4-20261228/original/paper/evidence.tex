@@ -1,0 +1,72 @@
+\clearpage
+
+\section{Finite witnesses and computations}\label{app:checks}
+Run \texttt{bash verify.sh} in the companion archive. It checks the manifest, compares the mathematical statements with their register and runs eight stages. A stage name after the command selects that stage. The preliminary computations for the monograph are described below. Paths below are relative to \texttt{verify/}. The file \texttt{graph.csv} at the archive root links the remaining calculations to the claims they test.
+
+\subsection{Exhaustive arguments}
+\pp{Five grids, Theorem~\ref{res:18} and Appendix B} In \texttt{boundary}, the marked orbits and weights in \texttt{grid/boundary/d2.in} supply \texttt{enumerate.cpp} and \texttt{recount.cpp}. The first searches by budget and the second by residual demand. The file \texttt{check.py} compares the two complete lists and checks disjoint traces. A missing orbit, a differing table or a failed packing invalidates the calculation. In \texttt{extensions}, \texttt{validate.py} reconstructs the plain cells used by the matchings in all 16,420 tables, and \texttt{test\_pack.py} regenerates the certificate.
+
+\pp{An announced operation, Proposition~\ref{intervention} and Appendix C} In \texttt{intervention} use the directory \texttt{grid/calculations/NIGHTFALL\_20/}. The inputs are the lower pair, supported observables and matrix witnesses in \texttt{inputs/\allowbreak NIGHTFALL\_Future\_Observation\_Audit/\allowbreak cert.json} and \texttt{check/thresholds.json}. The checks in \texttt{check/} test the strict lower gap, all 403,200 nonempty principal minors in the matrix calculation and survival for each budget. The deletion search in \texttt{second.py} visits 42,971 nodes. A destructive erasure would invalidate the corresponding purchase, independently of the matrix inequalities. The files \texttt{table.py} and \texttt{negative.py} regenerate the purchase and separation tables and test rejection of corrupted evidence.
+
+\pp{Permutations, Theorem~\ref{shuf}} The stage \texttt{proofs} runs \texttt{checks/shuffle.cpp}. A second traversal in \texttt{extensions/shuffle\_counts.cpp} starts from the opposite end. Both verify the avoiding permutations of lengths 19 and 30. At length 20 the 302 walks admit direct triples. At length 31 direct triples handle 107,472 of 107,480 walks. The last eight require quadruples after transitive closure. Either a shuffle in a shorter witness or an unexcluded walk would leave the respective bound uncertified.
+
+\subsection{Exact finite witnesses}
+\pp{Arrays and binary encoders} The \texttt{catalogue} stage regenerates grid menus and transition tables. The program \texttt{checks/noise.py} checks the eligible marginal distances, projector counts and nine perturbations of Appendix A. For Theorem~\ref{fourorders}, \texttt{checks/memory.py} computes the support minima, tests the ranks and checks all 896 second differences. The 49 pairs of minimum cross supports in the coupled example of Section~\ref{memory} are also evaluated in \texttt{extensions/audit.py}. A shorter support or a larger visibility changes the corresponding order or value.
+
+\pp{Interpolation, Theorem~\ref{quadthm}} The rational subdivision in \texttt{checks/audit.py} covers the parameter square by 37 terminal boxes with 25 Bernstein coefficients each. Of the 925 coefficients, 921 are positive and four are zero. A gap in the cover or a negative coefficient would invalidate this certificate for $\beta=11901/50000$.
+
+\pp{Proposition~\ref{p:gain} and Theorem~\ref{thm:twenty}} The checker \texttt{checks/clock/conditioning.py} compares all 60 polynomial coefficients in each supplied Gram identity and requires 12 positive pivots. It also tests the rational upper witness. In the field stage, \texttt{field/\allowbreak curvature/\allowbreak independent\_check.py} reconstructs the two twenty-dimensional maps, tests invertibility and computes the inverse norms $155/4$ and $217/2$ by rational elimination.
+
+\pp{Theorem~\ref{thm:exact32}} The stage \texttt{exact} runs the programs in \texttt{exact/}. For the two surviving layers, \texttt{overlaps.cpp} enumerates the populations of all $2^m$ membership cells of the stronger proof. It tests the price by trying to omit $32-p-a+1$ labels, then counts the passing $a$-sets by inclusion--exclusion. The searches take in $15{,}380{,}937$ ordered patterns for three rows and $6{,}545$ for two. The program \texttt{construction.py} checks the two witnesses by direct selection of $p$ hits per row.
+
+For an independent count, \texttt{equality.cpp} constructs all covers in part~(i) up to relabelling of the ground set, with the rows ordered. It counts purchases by the rows hit and computes the stronger price by retaining the minimum cost at each vector of capped hit counts. There are 161 cover types for three rows and one for two. For each type, counting an extra row by its population in each cell tests all of part~(iii) without listing $2^{32}$ individual subsets. The proof in Section~\ref{sec:exact32} uses no enumeration.
+
+\subsection{Checks on general arguments}
+The program \texttt{checks/decisions.py} checks 512 purchases, 3,003 row pairs and two Cartesian designs of size 216. The programs \texttt{incidence.py} and \texttt{transfer.py} compare the three experiments, while \texttt{windows.py} and \texttt{ratios.py} check finite bounds in Section~\ref{sec:windows}. The latter rounds binomial ratios outwards and compares them with the limit numerically. The stage \texttt{extensions} checks the two-candidate formula in \texttt{growing-demand-envelope.js}, the finite layer construction in \texttt{layers.py} and the group thresholds in \texttt{coverage-rank-bundling.js}. The program \texttt{brackets.py} checks the quartets and scalar commutators on polynomials in finitely many variables. The file \texttt{extensions/six.py} tests all 64 purchases and all 203 partitions of six labels by shared mode, then checks each probability in Proposition~\ref{prop:sixmodes}. The obstruction in Corollary~\ref{cor:noextend} uses the full smooth test space.
+
+In \texttt{exact/}, \texttt{layers.py} compares the two candidates with all layers through $N=65$. The programs \texttt{rank.py} and \texttt{derivations.py} check the group criterion by symmetry and the scalar signs by finite matrices. The tests in \texttt{scope.py} include the support bound, the two-term cutoff, the batch price and the residual constant translation of \eqref{eq:zero-mode} on weighted cycles.
+
+The arithmetic examples in \texttt{grid/H/} use two implementations. The uniform number-field input for Theorem~\ref{powercapture} is imported by reference as specified in Section~\ref{powers}. The replay does not build that upstream Lean project. The general asymptotic, continuity, locality and positivity arguments are analytic.
+
+\subsection{Exact calculations for the joint argument}\label{app:monograph}
+Ten programs in \texttt{research/} run before the eight stages. The stored outputs can also be read without a compiler.
+
+\pp{Prices and repairs} The program \texttt{prices.py} enumerates the 167 nonempty upward closed families on four labels and all 7,413 nested pairs. On three labels it compares the largest price gap to a different calculation. For each false success it mixes repairs to minimize the largest probability of adding any one label. A mixture with that probability at most $b$ guarantees a repair of cost at most $b$ at any normalized prices, by averaging. Matching rational prices give a lower witness. The same computation checks the four-report example. The program tests finite purchases in the simultaneous example. The countable exclusion is Theorem~\ref{countable}.
+
+\pp{Local price changes} The file \texttt{radius.py} checks all eight corners of 653 price boxes on three labels, including equality at the boundary. The file \texttt{discount.py} compares 512 purchases and 3,003 pairs from the cover. Discounting report 9 by a cent leaves one pair at \$8 and eighteen at \$7.99. Discounting any one of the first eight reports instead leaves all nineteen proving the new price.
+
+\pp{Chains} The integers in \texttt{points.txt} are reconstructed by \texttt{chain.py}. The script builds the nine-row transition tables from every subset of eleven labels, compares all normalized states at the induction lengths and checks the count matrices, including the two polynomial identities for the recurrences. The selector comparison covers all 39 entries. The script \texttt{mutants.py} increases each entry in turn and requires rejection in all 39 cases. The reverse calculation in \texttt{chain\_absolute.py} uses omissions, keeps absolute costs and assembles blocks from the other end. It agrees through six blocks at demand two and four blocks at demands one and three.
+
+\pp{Edits and quantum records} The file \texttt{lifts.json} contains four explicit polynomials for Section~\ref{fiveedit}. The script \texttt{edits.py} computes the ranks, checks their restrictions and substitutes each into all fifteen planes. The script \texttt{controls.py} checks the matrix-unit count, ternary character cancellations, the rational remainder in Section~\ref{werner}, image-fibre sizes and cell-splitting calculations. The small-copy inequalities there are premises.
+
+\pp{Clock pairs} The program \texttt{probes.py} forms the four-column response matrices for the affine nodes $0$ through $8$. For each pair it projects off the gradient of the first profile of the first node, chooses a nonzero kernel vector and tests every remaining node. It then independently minimizes the number of edges covering each largest failing layer by branching on an uncovered set. The seven proof lengths are $36,16,9,6,4,3,2$.
+
+\pp{Scope of the records} The file \texttt{coverage.csv} maps the individual deposits and dated repository sources to their roles in this volume. A displayed consequence proved here is distinguished from an estimate used by reference. The finite comparisons cannot establish an analytic continuation, a statement of positivity on all words or a priority claim.
+
+\clearpage
+\subsection{Certificates under hidden edits}\label{app:editdata}
+Run \texttt{bash verify.sh polynomials} at the root of the attachment. Programs in this subsection are relative to \texttt{verify/edits/}. The program \texttt{five.py} expands the interpolation formula of \S\ref{fiveedit}, recovers all ten saved coefficients and tests all fifteen planes on each of three grids.
+
+\pp{One grid that fails} The four lower bounds in \S\ref{ed:witness} use the positive consecutive grids with $6,9,12,14$ readings. Each obstruction expresses a clean product as an integer combination of products on the edited planes, after clearing a positive denominator. The programs \texttt{verify\_lower.py} and \texttt{verify\_wide.py} evaluate both sides on the complete integer simplex. They also require rejection after a coefficient has been altered. The two shorter identities are regenerated from the plane equations. For the other two, \texttt{make\_wide.py} supplies the construction independently of the value test.
+
+\pp{Every placement of the readings} The upper bounds for three and four coefficients use the entries in \texttt{lifts/}. The program \texttt{verify\_lifts.py} performs the reductions in the polynomial ring before any nodes are selected. The table of the alternating form in \S\ref{ed:omega} and the five tensor sizes in \S\ref{ed:tables} are regenerated from these same integers and compared with the printed source. The example of Section~\ref{edit:two} can also be evaluated with \texttt{lift.py} on rational nodes.
+
+\pp{Two calculations of a dimension} The direct matrix in \texttt{input/planes.py} tests every coefficient of a polynomial on every allowed plane. The smaller system in \texttt{input/diagonals.py} enforces pair interpolation in \S\ref{ed:cubic} and both diagonal derivatives in \S\ref{ed:pure}. The resulting dimensions agree where the methods overlap. The one-edit calculations, including the effect of moving one node, are repeated by the programs in \texttt{input/baseline/}.
+
+\pp{Higher orders} The programs \texttt{order\_audit.py} and \texttt{windows.py} test the allocations of readings to factors. The proof for arbitrary orders uses the disjoint sets of coefficient indices in \S\ref{ed:colors}. The counts in \S\ref{ed:parity} beyond two edits are sufficient counts.
+
+\pp{Where the bounds are proved}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Y r@{}}
+\toprule
+Question&Pages\\\midrule
+\go{ed:moment}{Which node sets permit every one-edit lift?}&\linkpage{ed:moment}--\linkpage{ed:low}\\
+\go{ed:two}{What makes the quartic test sufficient?}&\linkpage{ed:two}--\linkpage{ed:ranks}\\
+\go{ed:witness}{Why are the four two-edit minima sharp?}&\linkpage{ed:witness}--\linkpage{ed:threeend}\\
+\go{ed:mask}{How can several factors share the cost?}&\linkpage{ed:mask}--\linkpage{ed:fixed}\\
+\go{ed:propagate}{Which failures persist at a higher order?}&\linkpage{ed:propagate}\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\pp{Source and data for Volume I} The PDF attachment \texttt{NIGHTFALL\_Volume\_I\_R4\_Companion.zip} contains the manuscript source, programs, inputs and expected outputs. Extract it and follow \texttt{READ\_FIRST.md}. The SHA-256 of the attachment is
+\begin{center}\small\ttfamily\kitdigest\end{center}

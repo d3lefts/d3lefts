@@ -1,0 +1,76 @@
+\bookpage{INTRODUCTION}{One response to all the evidence}{fm:principle}{DETERMINATION}
+\begin{teach}
+Fix a plan $S$. A test $t$ specifies a set $B_t(S)$ of admissible responses in a common space $Y_S$. Include any uncharged background conditions in $Y_S$. For a list $J$ of tests from a family $T$, write
+\[
+ \mathcal A_S(J)=\{y\in Y_S:y\in B_t(S)\ \text{for every }t\in J\},
+ \qquad P(J)=\{S:\mathcal A_S(J)\ne\varnothing\}.
+\]
+A longer list can only remove plans. The response is chosen once for the whole list. It may itself be a function.
+
+\lesson{One value on each record}
+Let $z$ denote an observed record. For each possible case $x$ let $Z_S(x)$ be its possible records and $D(x)$ its acceptable decisions. Test $x$ requires a decoder $y$ to satisfy $y(z)\in D(x)$ at every $z\in Z_S(x)$. For arbitrary decoders, existence amounts to
+\[
+       \bigcap_{x:\ z\in Z_S(x)} D(x)\ne\varnothing
+             \qquad\text{at each attainable }z .
+\]
+Choose a value from each intersection. For exact recovery this requires the target to be constant on every set of cases sharing a record. For bounded scalar absolute error the sets are closed bounded intervals and two incompatible endpoints suffice. Section~\ref{higher} gives a decision that needs three cases. If $y$ must be a quantum channel, a continuous map or a single state, the choices at different records are coupled.
+
+\lesson{One list for many plans}
+Put $P=P(T)$ and let $\pi(S)$ be the price. To prove a lower bound $b$ one needs $P(J)\cap\{S:\pi(S)<b\}=\varnothing$. To decide every plan one needs $P(J)=P$. In the four-report example each test simply accepts or rejects the plan. We can take $Y_S$ to be a singleton. In the field experiment $Y_S$ contains choices of fields, generators and a state. One test constrains their joint action.
+
+\colrule
+If two experiments have the same $P(J)$ for each corresponding list, they have the same proof costs. Equality at $J=T$ alone settles the price of the answer. It leaves the cost of proving it open.
+\end{teach}
+
+\subpage{INTRODUCTION}{The price a short test can miss}{fm:gap}{DETERMINATION}
+Let $I$ be a finite nonempty set of labels. Suppose the true passing purchases form a nonempty upward closed family $P\subseteq 2^I$. A shortened test admits a family $Q\supseteq P$. Write $w(S)=\sum_{i\in S}w_i$, $C_w(P)=\min_{U\in P}w(U)$, and normalize nonnegative prices by $\sum_iw_i=1$. The largest underestimate of the price is
+\[
+             \Delta(P,Q)=\max_w\big(C_w(P)-C_w(Q)\big).
+\]
+For $S\in Q\setminus P$, a repair adds $U\setminus S$ for some $U\in P$. The hypergraph of repairs has no empty edge. Give it fractional transversal number
+\[
+ \tau_S^*=\min\left\{\sum_{i\notin S}z_i:\ z_i\ge0,\
+                     \sum_{i\in U\setminus S}z_i\ge1\quad(U\in P)\right\}.
+\]
+\begin{bridge}[Price error and repairs]\label{m:repair}
+With the maximum over an empty family taken as zero,
+\[
+ \boxed{\displaystyle \Delta(P,Q)=\max_{S\in Q\setminus P}1/\tau_S^*.}
+\]
+A fixed list is complete exactly when it proves the right price for every strictly positive price vector.
+\end{bridge}
+\begin{proof}
+Maximize $C_w(P)-w(S)$ jointly over $w$ and $S\in Q$. A true success contributes at most zero. For a false success the expression is
+\[
+       \min_{U\in P}\big(w(U\setminus S)-w(S\setminus U)\big).
+\]
+Move all the weight on $S$ to its nonempty complement. No term decreases. The remaining problem maximizes the least edge weight for a unit total. Dividing a positive least weight into the vector makes a fractional transversal. Normalizing a minimum transversal gives the converse. Finally, a strict gap persists under a small perturbation toward uniform prices, by continuity of finite minima.
+\end{proof}
+
+\pp{The middle row} With $Q$ defined by $AB$ and $CD$, the only false success is $AD$. Either $B$ or $C$ repairs it, so both singleton inequalities bind. The worst error is $1/2$, attained by splitting the unit price between $B$ and $C$. At prices $(1,4,4,1)$ the short test costs two and the real price is five. The normalized gap is $3/10$. Repricing exposes the failure without changing any report.
+
+\pp{The first price change that exposes a failure}\label{book:radius}
+Now allow unnormalized $w>0$ and suppose $Q\supsetneq P$ gives the right price at $w$. For $0\le\epsilon<\min_i w_i$, some change of at most $\epsilon$ per label exposes an error precisely when
+\[
+ \epsilon>\min_{S\in Q\setminus P}\ \max_{U\in P}
+                \frac{w(S)-w(U)}{|S\mathbin{\triangle}U|}.
+\]
+For fixed $S$, \cite[Theorem~14]{BMVedit} gives the radius for a tie on $P\cup\{S\}$ with unit weights. Discount its labels by $\epsilon$ and raise all others by $\epsilon$. Every difference against a true $U$ falls by its maximum $\epsilon|S\mathbin{\triangle}U|$. Each must be strictly negative. Thus arbitrarily small changes suffice exactly when a false success ties the optimum. Page~\linkpage{bk:cent} needs only one discount.
+
+\subpage{INTRODUCTION}{What every finite test can prove}{fm:finite}{DETERMINATION}
+Return to arbitrary response spaces. For the moment the menu $\mathcal S$ of plans is finite. Assume $P=P(T)\ne\varnothing$ and set
+\[
+          P_{\rm fin}=\bigcap_{J\subseteq T,\ |J|<\infty}P(J).
+\]
+Its members can supply a response after any finite list is announced. One response for $T$ puts a plan in $P$. Suppose there is a countable $T_0\subseteq T$ with $P(T_0)=P$. In the field application this last property needs a proof.
+
+\begin{bridge}[Finite price and simultaneous price]\label{m:finite}
+One finite list $J_*$ satisfies $P(J_*)=P_{\rm fin}$ for all prices at once. For any price function $\pi$, put $c_*=\min_{P_{\rm fin}}\pi$ and $c=\min_P\pi$. A lower bound $b\le c$ has a finite proof exactly for $b\le c_*$. For $c_*<b\le c$ the shortest proof has cardinality $\aleph_0$. A complete test is finite exactly when $P_{\rm fin}=P$. Otherwise the minimum size is $\aleph_0$.
+\end{bridge}
+\begin{proof}
+For each plan outside $P_{\rm fin}$ choose one finite rejecting list. Take their finite union. Every selected rejection persists, and no member of $P_{\rm fin}$ fails it. If $b>c_*$, a minimizer in $P_{\rm fin}$ survives every finite list. The countable list $T_0$ suffices for all valid bounds and for completeness.
+\end{proof}
+
+\pp{A consequence for purchases} For an upward closed true family, Proposition~\ref{m:repair} with $Q=P_{\rm fin}$ gives the largest simultaneous price gap. Thus if a finite proof exists for each strictly positive price vector, a single finite test works for all of them. A single price vector can conceal the need for infinitely many tests. We shall see this with $AD$ on page~\linkpage{m:wavepage}.
+
+\pp{Two limits} With infinitely many plans, let plan $n\ge1$ cost zero and fail only test $n$. Add one plan of cost one that always passes. Each failure is individually finite, yet no finite list proves the price. In the other direction, if $Y_S$ is compact and each $B_t(S)$ is closed in it, the finite intersection property gives $P_{\rm fin}=P$ even with infinitely many plans. Section~\ref{finite} identifies a compactness hypothesis in terms of bounds on individual words.

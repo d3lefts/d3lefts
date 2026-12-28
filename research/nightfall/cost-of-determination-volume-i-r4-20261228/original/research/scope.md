@@ -1,0 +1,19 @@
+# Volume I · Evidence and scope
+
+## Source boundary
+
+The mathematical subject is determination from a restricted record. The archival sources run through 27 December 2026. The comparison set includes the 17 works visible in the NIGHTFALL collection, the repository inventory at `c9afff319f108cfdaedc31195acabfb671524143`, two earlier construction notes, and the prior volumes listed in `INPUTS.sha256`. The internal source guide and `coverage.csv` identify how each line of work enters the argument. The repository catalogue also records distinct projects outside this scope.
+
+## Tests and alternatives
+
+1. **A price at every weighting.** Identical decisions on a full list need not determine the minimum proof length. Compare every pair of nested upward closed passing families on at most four labels. If a list falsely accepts a purchase, make the labels outside it cost more than its whole price. This must separate the optima. Dropping upward closure gives a counterexample. On smaller menus the maximum price gap is tested by exact feasible witnesses on opposite sides of the fractional optimization problem.
+2. **A single response.** On a finite menu the plans surviving every finite sublist can be isolated by one finite list. One need not be able to give a simultaneous response. Taking infinitely many plans supplies a counterexample to the finite reduction. Compact response sets with closed constraints give a sufficient condition in the other direction. On the cover, replacing selected tests by an alternative involving the wave identities leaves the true passing family unchanged. The program can check only the two resulting purchase families. The field obstruction is analytic.
+3. **Repeated arithmetic blocks.** The October construction has 30 points and Sidon number 17. Reconstruct the points and test all four-point subsets. For the generalized chain a scalar sequence at a few lengths is inadequate. Compare the entire translated boundary table and the matrices of tied choices. A second calculation uses absolute omission counts and the opposite ordering. The all-length argument requires the finite recurrence identities.
+4. **Fixed clock probes.** The line is unknown until after purchase. In the nine-node design, each pair must have a nonzero response invisible to it, and every third node must detect that response. After this rank test an exact search minimizes the covering families on the largest failed layer. Calibrating the line before purchase changes the problem.
+5. **Text and evidence.** Compare the normalized statements and proof bodies, the 2026 source identities, both PDF encodings and the original cover. Rebuild from the source with its generated index. Replay the ten preliminary programs and seven inherited stages. Undefined-behavior checks cover the shuffle and both exact C++ searches. The two arithmetic source identities are checked separately from any compilation of the external project.
+
+The replay establishes agreement with the stated finite checks. It does not attest the completeness of private holdings, independent human review, publication priority or a formal verification of the volume.
+
+## Repricing and selector integrity
+
+At demand five, test every legal pair at unit prices and with a one-cent discount on each label in turn. Validate the exact formula for the cheapest false success by classifying the three private omissions. For three labels, compare the closed price-box threshold with exhaustive corner enumeration, retaining strictness at equality. To test selector coverage, capture the matrix produced by the demand-two recurrence, increment each of the 39 entries separately, and run the actual comparison on each mutated copy. These checks do not establish a general perturbation formula or a countable obstruction. Those use the arguments in the introduction and Part V.

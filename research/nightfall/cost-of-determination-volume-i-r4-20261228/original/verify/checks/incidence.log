@@ -1,0 +1,3 @@
+demand 1 purchase-loss pairs 512 accepted 380 min price 4
+demand 5 purchase-loss pairs 16832 accepted 2 min price 8
+p. 69 surviving labels [3, 4, 5, 9] only missed row [1, 2, 6, 7, 8]

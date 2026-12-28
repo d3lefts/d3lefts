@@ -1,0 +1,276 @@
+\clearpage
+\markboth{PROOFS AND CERTIFICATES}{POLYNOMIAL CERTIFICATES}
+\section{Polynomial certificates under hidden edits}\label{app:editproof}
+\begingroup
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ev}[1]{\big\langle #1\big\rangle}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Deg}{\operatorname{deg}}
+\newcommand{\remg}{\operatorname{rem}_g}
+For the union of coefficient axes, the differential test in Proposition~\ref{m:edit} is a monomial test. The set of polynomials one can lift need not be a monomial ideal. We compute its missing directions after one edit, construct lifts after two, and then distribute the work across disjoint sets of readings.
+
+Write $x=(x_0,\ldots,x_{p-1})$ and $\Phi(x)_t=\sum_{i<p}x_it^i$ for $t\in X$. Both ideals are graded because the sets on which we impose vanishing are cones. In order one, $J_1(X)=D_1$ by interpolation. In any order, a lift can ignore additional readings. On disjoint blocks, lifts of orders $u,v$ multiply to a lift of order $u+v$. On an axis a nonzero product would require at least $u$ changes on one block and $v$ on the other. Each summand can use its own partition.
+\subsection{Interpolation and the correction equations}\label{ed:moment}
+\pp{Coordinates for a single fault}
+Write $n=|X|$. Set $k=n-p$ and $g(T)=\prod_{t\in X}(T-t)=\sum g_iT^i$. Use the coefficients of the unique interpolant of degree below $n$ as coordinates on reading space. The first $p$ are $x$. Use an invertible triangular change on the last $k$ to obtain coordinates $y$. Clean words have $y=0$. Up to nonzero scaling a fault at $t$ adds the coefficient vector of $g(T)/(T-t)$. In these coordinates that direction is
+\[
+ d(t)=(A_0(t),\ldots,A_{p-1}(t),Y(t)),\quad
+ A_s(t)=\sum_{j\ge0} g_{s+1+j}t^j,\quad Y(t)=(1,t,\ldots,t^{k-1}).
+\]
+Indeed the high entries before the change are monic polynomials of degrees $k-1$ down to zero. Evaluations of forms of degree $d$ in $y$ span all polynomials of degree at most $d(k-1)$ on the nodes, by writing each available exponent as a sum of $d$ exponents between zero and $k-1$.
+
+\pp{Weights for reading out a coefficient}
+Write $\ev{f}=\sum_{t\in X}f(t)/g'(t)$. For $\deg f<n$, Lagrange interpolation gives
+\[
+ \ev{f}=[T^{n-1}]f,\qquad \ev{A_s f}=[T^s]f.
+\]
+For arbitrary $f$ apply these identities to its remainder modulo $g$. In particular $\ev{f t^u}=0$ for $0\le u\le L$ precisely when that remainder has degree at most $n-L-2$. The degree bound suffices. Necessity follows by successively testing the highest remaining coefficient, or by the independence of the first $\min(n,L+1)$ evaluation powers. A negative bound permits only zero.
+
+Fix $k\ge2$ and degree $d=3$ or $4$. Seek a homogeneous $F(x,y)$ with $F(x,0)=H(x)\in (D_2)_d$. Write $\partial_s$ for a low-coordinate derivative. On a plane of edited words expand $F(d(t)+u e_s)$ in $u$. The top coefficient vanishes. The coefficient of $u^{d-1}$ can come only from $x_s^{d-1}$ times a linear form in $y$. This form must vanish on every $Y(t)$ and hence is zero. It remains to impose
+\[
+ F(d(t))=\partial_sF(d(t))=0,\qquad
+ \partial_s^2F(d(t))=0\quad\text{also for }d=4 .
+\]
+Homogeneity makes these tests sufficient on the whole plane.
+
+\clearpage
+\subsection{The obstruction space in degrees three and four}\label{ed:dual}
+\pp{Corrections} Add arbitrary terms $x^\alpha L(y)$ with $|\alpha|\le d-1$, each $\alpha_s\le d-2$, and $L$ homogeneous of degree $d-|\alpha|$. Denote the list of values and derivatives above by $M(F)$. The clean form lifts if and only if every linear functional on that list which kills all corrections also kills $M(H)$. This is the annihilator criterion for the image of a finite matrix.
+
+Using the Lagrange weights above, write such a functional as
+\[
+ \mathcal L(F)=\ev{ V F+\sum_s b_s\partial_s F+
+                         \tfrac12\sum_s c_s\partial_s^2 F}.
+\]
+All evaluations are at $d(t)$. Omit the last sum for cubics. Letters $V,b_s,c_s$ here are arbitrary functions of the nodes, represented by their reduced polynomials. Define
+\[
+ B_s=VA_s+b_s,\qquad C_s=VA_s^2+2b_s A_s+c_s
+\]
+on the nodes. Use $C_s$ only for quartics. The corrections with low parts $1,x_s$, and also $x_s^2$ for quartics, give exactly
+\[
+ \deg V\le n-2-d(k-1),\quad
+ \deg B_s\le n-2-(d-1)(k-1),\quad
+ \deg C_s\le n-2-2(k-1).
+\]
+For $x_sx_t$ with $s<t$ the remaining conditions are
+\[
+ \ev{T^u(B_s A_t+B_t A_s-V A_s A_t)}=0
+ \qquad (0\le u\le (d-2)(k-1)). \tag{E1}
+\]
+Here $T$ denotes the node variable, even when $t$ is used as an index.
+
+The multipliers $V,b_s$ give the following values on square-free clean cubics
+\[
+ L_{ijl}=\ev{B_i A_j A_l+B_j A_i A_l+B_l A_i A_j-2V A_i A_j A_l}
+ \quad (i<j<l). \tag{E2}
+\]
+For $d=3$ the rank of these vectors as the functional varies is $c_3$. For $d=4$ all these values must vanish, since $x_i x_j x_l y_0$ is an allowed correction and $Y_0=1$. The repeated indices are treated in \S\ref{ed:odd}.
+
+Put $K=1+(d-2)(k-1)$, so $\deg B_s\le p-K$. Write $G=gV$ and $V_r=[T^r]V$, with all out-of-range coefficients zero. Throughout this calculation
+\[
+ \deg V\le p-K-1,\qquad \deg G\le 2p-K+1.
+\]
+These inequalities follow from the bounds above. We need only $K=2,3,4$. The index $K$ counts the equations per pair. For cubics it equals $k$, and for quartics with $k=2$ it is three.
+
+\pp{Solution of the pair equations} For $K=2$ any permitted $V$ gives exactly one solution of (E1). For $K=3$ a solution exists precisely when $G$ is odd. For $K=4$ only the zero solution exists. Whenever a solution exists it is unique for fixed $V$ and is given by
+\[
+ [T^a]B_s=\sum_{r\le a}V_r g_{s+a+1-r}-\ind_{a\ge s}G_{s+a+1}
+ \qquad (a\ge0). \tag{E3}
+\]
+
+\clearpage
+\subsection{Solving the pair equations}\label{ed:pair}
+\pf  Lagrange interpolation gives, for $0\le h<n$,
+\[
+ \ev{T^h A_s A_t}
+   = g_{s+t+1-h}\big(\ind_{h\le s}+\ind_{h\le t}-1\big). \tag{E4}
+\]
+Indeed the generating polynomial in $Z,W$ of the left side over $0\le s,t<n$ is
+$(Z^h g(W)-W^h g(Z))/(W-Z)$, by partial fractions for $Z^h/g(Z)$. Comparing coefficients gives (E4).
+
+First allow degree $p-2$ in $B$ and take just $u=0,1$. The square coefficient system is invertible. To see this, a vector in its transposed kernel consists of symmetric zero-diagonal matrices $C,E$ of multipliers for the two equations. The coefficient of $[T^j]B_s$ says
+\[
+ C_{sj}+E_{s,j+1}=0\qquad(0\le j\le p-2).
+\]
+Hence $E_{s,j+1}=E_{s+1,j}$ for $s,j\le p-2$. Every antidiagonal of $E$ is constant and meets its zero diagonal or its zero first off-diagonal. Thus $E=C=0$.
+
+The conditions for $u=0,1$ now determine $B$ in the enlarged degree range. To check the candidate, put $w=s+t-u$. The last term in (E3) occurs in the coefficient of index $t-u$ for $B_s$ exactly when $w\ge2s$. The corresponding term for $B_t$ never occurs, since $s<t$.
+
+In (E3) coefficients above $p-2$ vanish by the bound on $V$. Substitute (E3) into (E1) using (E4). For $s<t$, the two partial sums give the two indicators in (E4) and the subtraction gives the $-1$ whenever $t-u\ge s$. Otherwise the discrepancy is $G_{s+t+1-u}$. This includes negative coefficient indices, whose partial sums are empty. For $u=0,1$ there is no discrepancy.
+
+At $u=2$ adjacent indices require $G_0,G_2,\ldots,G_{2p-4}=0$. Lowering the degree of $B$ by one also requires $G_{2p-2}=0$, from $s=p-1$, $a=p-2$. These are exactly the even coefficients. At $u=3$ adjacent indices further kill $G_1,G_3,\ldots,G_{2p-5}$. Taking $s=p-1$, $a=p-3$ kills $G_{2p-3}$ as well. Thus $G=0$ for $K=4$. \hfill$\square$
+
+\pp{Evaluating the remaining functional} For $0\le i<j<l<p$ it is
+\begin{align*}
+ L_{ijl}={}&\sum_{a=0}^{i-1}G_{i+1+a}g_{j+l+1-a}\\
+ &+\sum_{h=1}^{i+1}g_{i+1-h}
+ \left(\ind_{l-j\le h}G_{j+l+1+h}+
+                 \sum_{r=0}^{h-1}V_r g_{j+l+1+h-r}\right). \tag{E5}
+\end{align*}
+
+\clearpage
+\subsection{The cubic functional and its first nonzero entry}\label{ed:functional}
+\pf Write $D_s=VA_s-B_s$ as an ordinary polynomial. Equation (E3) gives
+$D_s=\sum_{a\ge s} G_{s+a+1}T^a$. On the nodes
+\[
+ -A_i D_j=\sum_{h=1}^{i+1}g_{i+1-h}D_j/T^h
+\]
+by $T^{i+1}A_i=g-\sum_{u=0}^i g_uT^u$. This is a polynomial identity modulo $g$ since $j\ge i+1$. No division by a node is needed. For $h\le i+1$, the coefficient of degree $l$ in $D_j/T^h$ reduced modulo $g$ equals
+\[
+ \ind_{l+h\ge j}G_{j+l+1+h}
+ -\sum_{r\ge j+1+h}V_r g_{j+l+1+h-r}.
+\]
+Indeed the quotient in this division is the polynomial part of $V/T^{j+1+h}$, since the discarded low terms of $G$ have degree at most $2j$ and $j<n$. Add the expression with $j,l$ exchanged. By (E4) the sum is the parenthesis in (E5) plus
+$\ev{V^{[h]}A_j A_l}$, where $V^{[h]}=\sum_{r\ge h}V_rT^{r-h}$. To see the split, put $q=j+l+1+h$. After taking out $\ind_{l-j\le h}G_q$, the coefficient of $V_r g_{q-r}$ left by the two remainders is
+\[
+ 1-\ind_{r>j+h}-\ind_{r>l+h}.
+\]
+It is one for $r<h$. For $r\ge h$ it is exactly the multiplier in (E4) at exponent $r-h$.
+In (E2) use $B_i A_j A_l-A_i(D_j A_l+D_l A_j)$. Now
+\[
+ B_i=\sum_{a<i}G_{i+1+a}T^a-\sum_{h=1}^{i+1}g_{i+1-h} V^{[h]}.
+\]
+The extra terms cancel. The remaining low degrees give the first sum of (E5).
+To see the rank at three extra readings, let $K=3$ and $V\ne0$. Then $G$ is odd of degree $m$ with $n\le m\le2p-3$ and $m\ge7$. Take $j=(m-3)/2$, $l=j+1$ and let $i$ be the least index with $g_i\ne0$. By distinctness $i=0$ or $1$, and $i<j<l<p$. Equation (E5) gives
+\[
+ L_{ijl}=g_i(G_m+V_0g_m)\ne0 .
+\]
+Indeed the extra term when $i=1$ contains $G_2=0$. The parenthesis is $G_m$ for nonconstant $V$ and $2G_m$ for constant $V$. This proves injectivity on the allowed multipliers.
+
+\pp{A direct evaluation of the same entry} For these indices $B_i=-g_i V^*$ with $V^*=(V-V_0)/T$. For $s=j,l$, $A_i D_s=-g_i D_s/T$ modulo $g$ since $T^{i+1}A_i=g-g_iT^i$ and $T^{i+1}$ divides $D_s$. Thus
+\[
+ L_{ijl}/g_i=\ev{(D_j/T)A_l+(D_l/T)A_j-V^* A_j A_l}
+                 =2G_m-(G_m-V_0g_m).
+\]
+The first two terms extract leading coefficients in degrees $l,j$. In the last, $\deg V<j$ and (E4) gives $\sum_{h\ge1} V_hg_{m-h}$. The division is polynomial even for a zero node.
+
+\clearpage
+\subsection{Odd multiples and the effect of moving a node}\label{ed:odd}
+\pp{Cubics with three extra nodes}
+The odd multiples of $g$ are precisely
+\[
+ T\prod_{\rho\in\{|t|:t\in X,\ t\ne0\}} (T^2-\rho^2)\, U(T^2)
+ \qquad(U\in\R[T]).
+\]
+Indeed oddness forces a zero at the origin and at the negative of every root, and the quotient by the displayed odd factor is even. In degree at most $2p-3$ this space has dimension $\max(0,p-1-b)$. Every such multiple has an allowed quotient $V$ since $n=p+3$ and $\deg V\le p-6$ for an odd multiple in that range. The solution in \S\ref{ed:dual} and the injectivity just proved therefore give exactly the dimension claimed.
+
+For four extra nodes use $K=4$ in the pair equations. No obstruction survives. At larger lengths ignore all but $p+4$ readings. Adding a reading cannot destroy a lift, because an edit outside the retained list leaves it clean.
+
+\pp{Quartics already lift with two extra readings}
+Take $d=4$, $n=p+2$. Then $K=3$. The corrections $x_i x_j x_l y_0$ make every $L_{ijl}$ zero. By injectivity, $V=0$ and hence every $B_s$ and every $b_s$ is zero. We still have to rule out second-derivative multipliers. Now $C_s=c_s$ and $\deg C_s\le p-2$.
+
+Apply the functional to $x_s^2 x_t y_u$ for $s\ne t$ and $u=0,1$. Only the second derivative in $x_s$ survives. Its coefficient is
+\[
+ 0=\ev{C_s A_t T^u}=[T^{t-u}]C_s.
+\]
+For each $0\le j\le p-2$ at least one of $t=j,j+1$ differs from $s$. Choosing the corresponding $u$ kills $[T^j]C_s$. Thus every multiplier is zero. The correction map is onto, and every quartic in $D_2$ lifts.
+In all degrees above four, every eligible monomial contains an eligible quartic. Indeed, its support gives either a squared pair or a square-free triple and one further factor. The ideal property completes those degrees. This also proves that every linear form without a constant term annihilates the graded quotient $D_2/J_2(X)$ as soon as $n\ge p+2$.
+
+\pp{An obstruction with five terms} For $p=6$ and a clean cubic $H$ write $h_{ijl}=[x_i x_j x_l]H$. On the grid $-4,\ldots,4$ the entire obstruction within $(D_2)_3$ is the single equation
+\[
+ \boxed{-34560 h_{123}+576 h_{125}+1152 h_{134}
+                 -820 h_{235}+273 h_{345}=0.}
+\]
+For example $x_1x_3x_4-2x_1x_2x_5$ lifts even though neither term lifts separately. The constraint is linear in the coefficients. A list of forbidden monomials alone cannot express it.
+Here $g=T(T^2-1)(T^2-4)(T^2-9)(T^2-16)$. Use $V=1$ in (E5). The coefficient at $134$ is $2g_1=1152$. The file \texttt{witness.json} in \texttt{verify/edits/input/baseline/checks/} expresses the obstruction as 82 rationally weighted coefficients on the edit planes. The checker tests all 165 cubic monomials. For a plane $z_t=u t^s+v\ind_{t=t_0}$ the required coefficients can be recovered by setting $u=1$ and interpolating the cubic in $v$. After moving 4 to 5, the same file gives a 104-term lift for $x_1x_3x_4$. The checker tests the clean identity on $\{0,1,2,3\}^6$ and the vanishing on all 54 planes at four scalar parameters each. Cubic interpolation and homogeneity suffice. To construct a lift directly, take the corrections in \S\ref{ed:dual} as columns of $M$ and solve with right side $-M(H)$.
+
+\clearpage
+\subsection{Exactly two extra readings}\label{ed:lowerone}
+\pp{The cubic loss} Let $n=p+2$. If $0\notin X$, then $c_3=p-2$. If $0\in X$, the complete list is
+\[
+\begin{array}{c|cccc}
+p&3&4&5&\ge6\\\hline
+c_3&0&1&3\text{ or }2&p-2 .
+\end{array}
+\]
+For $p=5$ the loss is two precisely when
+\[
+                 g_2 g_6=2g_1,\qquad g_1 g_4=g_2g_3.                 \tag{E6}
+\]
+
+\pf  Here $K=2$. The pair equations leave $V$ arbitrary of degree at most $p-3$, a space of dimension $p-2$. We determine the kernel of (E2). Suppose $L_{ijl}=0$ for all triples. Let $a$ be the first nonzero index of $g$, either 0 or 1. With $j>a$ and $l>j$, formula (E5) reduces to
+\[
+ 0=\ind_{a=1}G_2g_{j+l+1}
+       + g_a\big(V_0g_{j+l+2}+\ind_{l=j+1}G_{j+l+2}\big). \tag{E7}
+\]
+
+\pp{The two terminal equations} In (E7), the $G_2$ term is present only at $a=1$. The only other surviving coefficient of $g$ in the outer sum of (E5) is $g_a$, which multiplies the term $h=1$. Thus comparing nonadjacent and adjacent pairs isolates a coefficient of $G$ without having to invert the whole table of cubic equations.
+\pp{No zero reading}
+For $p=3$ the only entry is $L_{012}=2g_0V_0$. For $p\ge4$ use $j=1,l=p-1$ in (E7) to force $V_0=0$. Adjacent $j,l$ then force
+$G_5,G_7,\ldots,G_{2p-1}$ to vanish. Assume $V\ne0$, put $r=\deg V$ and $m=n+r$. The degree $m$ is even since $n+1\le m\le2p-1$. In particular $p\ge5$ and $m\ge8$.
+
+Use $i=1$ and $l=j+1$ in (E5) with $j=(m-4)/2$. These indices satisfy $2\le j<l\le p-1$. The equation reads
+\[
+ 0=G_2 g_{m-2}+g_1G_{m-1}+g_0(G_m+V_1g_{m-1}). \tag{E8}
+\]
+The second term is zero. For $p\ge6$, (E5) with $(i,j,l)=(1,2,p-1)$ gives $G_2=0$, since $l-j\ge3$ and $j+l+1=n$. If $p=5$, even $m$ requires $r=1$, so $G_{m-1}=V_1g_{n-1}=0$ and $g_{m-2}=g_{n-1}=0$. In either case the first term vanishes.
+
+The last term equals $g_0G_m$ for $r>1$ and $2g_0G_m$ for $r=1$. Both contradict (E8). Thus the $p-2$ parameters are independent in the absence of a zero reading.
+
+\clearpage
+\subsection{The zero node and the exceptional pair of ranks}\label{ed:zero}
+\pp{A zero reading, $p\ge6$}
+Now $g_0=0$ and $g_1\ne0$. In (E7) take $(j,l)=(2,p-1)$ and then $(2,p-2)$. The first gives $G_2=0$, the second $V_0=0$. Hence $V_1=0$. Adjacent indices give $G_7,G_9,\ldots,G_{2p-1}=0$.
+
+For $V\ne0$ we have $r\ge2$ and $m=n+r$ even, at least ten. Take $i=2$, $j=(m-4)/2$, $l=j+1$ in (E5). Since $G_{m-1}=0$,
+\[
+                    0=G_3g_{m-2}+G_4g_{m-3}+g_1G_m .               \tag{E9}
+\]
+If $p\ge7$, the triple $(2,3,p-1)$ gives $G_4=0$, using $g_0=0$, $V_0=V_1=0$ and $p-4\ge3$. For $p=6$, even $m$ forces $r=2$, and $G_{m-1}=V_2g_{n-1}=0$ gives $g_{m-3}=0$. Thus the middle term always vanishes. The first term is zero for $r>2$ and $g_1 G_m$ for $r=2$. Equation (E9) again contradicts $G_m\ne0$.
+
+\pp{A zero reading in the three small dimensions}
+All triples containing 0 have zero value by (E5). For $p=3$ these are all the triples. For $p=4$ the remaining entry is $L_{123}=g_2V_0+2g_1V_1$ of rank one. For $p=5$, with columns in order $V_0,V_1,V_2$, (E5) gives
+\[
+\begin{array}{c|ccc}
+ &V_0&V_1&V_2\\\hline
+123&2g_1+g_2g_6&2g_1g_6&g_1g_5\\
+124&g_2&g_1&0\\
+134&0&0&g_1\\
+234&g_4&g_3&2g_2
+\end{array}
+\]
+The middle two rows force $V_2=0$ and $V_1=-g_2V_0/g_1$ in the kernel. Substituting into the other two yields exactly (E6). This finishes the calculation at $p+2$. \hfill$\square$
+
+\pp{Both ranks occur over the reals}
+For $X=\{0,1,\ldots,6\}$ the first equality in (E6) fails. For rank two use zero and the roots of
+\[
+               T^6-2T^5-25T^4-24T^3+24T^2+T-1 .
+\]
+At $-3,-5/2,-1,0,2/5,1,7$ its signs are $+,-,+,-,+,-,+$. The six real roots are nonzero and distinct. Multiplying by $T$ gives $g_1=-1$, $g_2=1$, $g_3=24$, $g_4=-24$ and $g_6=-2$, as required. The kernel is spanned by $1+T$. In the second example the roots are specified by rational isolating intervals, so no numerical approximation to them enters the argument.
+
+\clearpage
+\subsection{The lower boundary for one edit}\label{ed:low}
+\pp{Proof of Theorem~\ref{thm:editone}} For $p\ge4$, extend any shorter design to $p+2$ nodes. Full equality there is impossible by \S\S\ref{ed:lowerone}--\ref{ed:zero}. An existing lift would persist, so the shorter design cannot be full either.
+
+For $p=3,n=4$ the correction argument still excludes $x_0^2 y_0$, since the single high coordinate is one on every scaled fault. Consider the cubic $x_0x_1x_2$. The derivative in $x_0$ of a possible lift, evaluated on the fault, must be
+\[
+        A_1 A_2+\alpha A_1+\beta A_2+\gamma .
+\]
+The expression is a monic cubic, since $A_1,A_2$ are monic of degrees two and one. It cannot vanish on all four nodes. Three nodes are excluded by extension.
+
+For $p+3$ nodes, $b\ge\lfloor(p+3)/2\rfloor$ by pairing signs. This meets $p-1$ exactly or better through $p=5$. For $p\ge6$ one can attain the lower bound by opposite pairs and, in odd size, zero. Positive distinct nodes always give full equality at $p+3$. This proves the sharp design and worst-case counts. \hfill$\square$
+
+\pp{An independent matrix construction}
+For each degree-$d$ monomial in the reports, substitute first $z_t=u t^s+v\ind_{t=t_0}$ for all axes and fault positions, then $z_t=\sum x_s t^s$. Stack the coefficients in two matrices $E,R$ respectively. Since the clean image of admissible polynomials is $R(\ker E)$,
+\[
+             \dim (J_2(X))_d=\operatorname{rank}\binom{E}{R}-\operatorname{rank}E .
+\]
+This calculation uses the actual readings and no change to interpolation coordinates.
+\begin{center}\small
+\begin{tabular}{@{}rllrrr@{}}
+\toprule
+$p$&Nodes&$d$&$\operatorname{rank} E$&Stacked rank&Loss\\\midrule
+3&$0,\ldots,4$&3&34&35&0\\
+3&$1,\ldots,5$&3&35&35&1\\
+5&$-3,\ldots,3$&4&112&157&0\\
+6&$-4,\ldots,4$&3&117&136&1\\
+6&$-4,\ldots,3,5$&3&117&137&0\\
+8&$-5,\ldots,5$&3&187&241&2\\
+10&$-6,\ldots,6$&3&273&390&3\\
+\bottomrule
+\end{tabular}\end{center}
+For direct calculations keep only target rows that survive the differential bound. All omitted rows annihilate the kernel of the plane matrix. For arbitrary $r$, one uses a clean axis and up to $r-1$ distinct fault directions on each plane. The target count in degree $d$ is
+\[
+                 [z^d]\big(1+z+\cdots+z^{d-r}\big)^p,\qquad d\ge r+1 .
+\]
+Checking the ranks in degrees $r+1$ through $2r$ is necessary and sufficient by the minimal generators in \S\ref{edit:two}. The derivative criterion is the classical symbolic-power condition. The extra constraint here comes from restriction back to the evaluation space after adding the allowed fault directions. Compare the join with a thickened origin in \cite[Proposition 2.8]{Sulledit} and the coordinate points in \cite{GHMedit}.

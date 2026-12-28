@@ -1,0 +1,10 @@
+% A named file attachment. The PDF has no launch action.
+\immediate\pdfobj stream attr{/Type /EmbeddedFile /Subtype /\pdfescapename{application/zip}} file{NIGHTFALL_Volume_I_R4_Companion.zip}
+\edef\kitstream{\the\pdflastobj\space 0 R}
+\immediate\pdfobj{<< /Type /Filespec /F (NIGHTFALL_Volume_I_R4_Companion.zip)
+  /UF (NIGHTFALL_Volume_I_R4_Companion.zip)
+  /Desc (Volume I, revision 4. Manuscript sources, verification programs, data and expected outputs.)
+  /EF << /F \kitstream >> >>}
+\edef\kitentry{\the\pdflastobj\space 0 R}
+\pdfnames{ /EmbeddedFiles << /Names [(NIGHTFALL_Volume_I_R4_Companion.zip) \kitentry] >> }
+\input{checkid}

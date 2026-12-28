@@ -1,0 +1,286 @@
+\section{A catalogue of exact marginal reports}\label{grid}
+\uhead{12}{From 478 reports to three}
+Place nine qubits in a square. For a set $A$ of sites let $X_A$ be the product of Pauli $X$ on $A$ with identities elsewhere. A report gives the exact reduced density matrix on a purchased region. It supplies every Pauli expectation supported there. The input is an arbitrary density matrix.
+\begin{center}
+\begin{tabular}{ccc}
+\fourgrid & \sixgrid & \gridmark{.45cm}{0/2,1/2,2/2,0/1,1/1,2/1}\\
+\mini{Rectangle $R$} &\mini{Forbidden support $B$}&\mini{Strip}\\
+\end{tabular}
+\end{center}
+There are nine rectangles, obtained by omitting one row and one column, and six forbidden supports, the complements of permutation matrices. A region is eligible if it contains no $B$. Ineligible regions omit a partial permutation, giving $\sum_{r=0}^3\binom3r^2 r!=34$ possibilities. Thus $512-34=478$ reports are for sale.
+
+\qhead{Which reports carry rectangles?}
+Two distinct rectangles with different omitted rows and columns have a union containing a forbidden support. With the same omitted row or column their union is a full strip and contains three rectangles. An eligible enlargement of a strip adds at most one site. Hence $6(1+3)=24$ regions carry three rectangles. Each fixed rectangle admits $2^5$ supersets before exclusions. In the cross of five remaining sites, the omitted partial permutations have sizes $0,1,2$ with counts $1,5,4$. So 22 supersets are eligible.
+\begin{center}
+\begin{tabularx}{.96\linewidth}{@{}Yrrr@{}}
+\toprule
+Rectangles seen & 3 & 1 & 0\\
+Eligible regions & 24 & $9\cdot22-3\cdot24=126$ & 328\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Three regions cover all rectangles precisely when their strips are parallel and distinct. They admit $2\cdot4^3=128$ unordered choices. We next show why this combinatorial cover solves a problem about an observable outside the measured span.
+
+\uhead{13}{A movable question on fixed reports}
+Write $D=\sum_B X_B$ and define two observables
+\[
+        T=D/6,\qquad L=(\one+\sum_R X_R)/18.
+\]
+On $k\ge1$ disjoint grids buy a tuple of eligible regions, one per grid. A single report is the \emph{joint} marginal on their union. It can contain correlations between grids. For the score use the expectation of
+\[
+ S_k=(9/5)^{k-1}L^{\otimes k},\qquad
+ F_\lambda=(1-\lambda)S_k+\lambda T^{\otimes k},\qquad 0\le\lambda\le1 .
+\]
+The normalization keeps $\norm{S_k}=5/9$ fixed. All these observables are diagonal in the common $X$ basis.
+
+\subsection{The signs on one grid}\label{signs}
+The three rectangle signs in a strip multiply to one. Call a strip active if two signs are negative. Count active strips in any one parallel triple.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+Type & Configurations & $T$ & $L$ & Active\\
+\midrule
+A & 32 & 1 & $5/9$ & 0\\
+B & 288 & $-1/3$ & $1/9$ & 2\\
+C & 192 & $1/3$ & $-1/9$ & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Flip rows and columns until the first row and column are positive. All displayed products are invariant. Each of the 16 remaining binary $2\times2$ matrices $M$ has 32 preimages. Their ranks $0,1,2$ have counts $1,9,6$. Rectangle signs are $(-1)^{u^TMv}$ over the nine pairs of nonzero binary vectors. Summing first over $v$ gives $9,1,-3$ respectively. The nine rectangles and six forbidden masks form all nonzero even-row, even-column masks. Their total character sum is 15 at zero and $-1$ elsewhere. Subtraction gives $T$, and half the number of negative rectangles gives the activity column.
+
+The table bounds operator norms even on entangled inputs. No factorization of expectations is required.
+
+\uhead{14}{An error no purchase can remove}
+\res{Theorem}{9}{} The clean full-catalogue error for $F_\lambda$ is $4\lambda/9$. At this tolerance, every rectangle in each grid must occur in at least $q$ purchased reports. At $q=1$ a Cartesian purchase, formed by taking every combination of separate local menus, has minimum size $3^k$.
+
+\pf Use $S_k$ as the estimator. With at most one grid outside type A its value is that of the exceptional $L$, or $5/9$ if all are A. The table bounds the difference from $T^{\otimes k}$ by $4/9$. With at least two exceptional grids the two absolute values are at most $1/45$ and $1/9$. All terms of $S_k$ are available from a Cartesian purchase of three parallel strips per grid.
+
+For a nonzero traceless Hermitian $K$ on one grid prepare
+\[
+              \rho_\pm=\frac{|K|\pm K}{\tr |K|},
+\]
+putting every other grid in the all-positive sign configuration. The signed half-difference of expectations of $O$ on this grid is $\tr(KO)/\tr |K|$. The other factors reduce the two targets to $L,T$. Write $\tau=\tr/512$ on the one grid.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$K$ & $\tau(|K|)$ & $\tau(KL)$ & half-gap for $L$ & half-gap for $T$\\
+\midrule
+$D$ & $9/4$ & 0 & 0 & $4/9$\\
+$D+X_R$ & $17/8$ & $1/18$ & $4/153$ & $8/17$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Orthogonality gives $\tau(KT)=1$ in both rows. For the second absolute trace use $|D+X_R|=|D|+\mathrm{sign}(D)X_R$ in the sign basis. The mean correction is $-1/8$ by symmetry and the rectangle sums in Section~\ref{signs}.
+
+Every eligible marginal kills $D$. The second difference survives precisely at regions containing $R$, with half-gap
+\[
+                (1-\lambda)4/153+\lambda\,8/17=4\lambda/9+4/153.
+\]
+Lemma~\ref{res:1} forces $q$ hits there. Three choices are necessary on every local axis by \loc{12}, proving the product claim.\qedx
+
+\input{noise}
+\uhead{15}{When three joint reports suffice}
+\res{Theorem}{10}{} With no damage, at the best possible error $4\lambda/9$, the minimum is three reports for every $\lambda$ on one grid. For $k\ge2$ it is three exactly for $\lambda\ge 2/7$.
+
+\pf Theorem~\ref{res:9} forces three parallel strips in each grid if only three labels are bought. Match these strips to the same three labels in any order, ignoring optional extra sites. For a joint sign configuration let $m_j$ count grids active at label $j$. Use the expectation of
+\[
+            9G=5-2\sum_{j=1}^3{\bf1}_{m_j>0}
+                       +\frac27\sum_{j=1}^3{\bf1}_{m_j=2}.
+\]
+Every summand is measurable on a single purchased marginal. No joint sampling across different reports is required.
+
+With zero or one exceptional grid $G=S_k$. For two exceptions the four cases at $\lambda=2/7$ are
+\begin{center}
+\begin{tabularx}{.88\linewidth}{@{}Yrr@{}}
+\toprule
+Two exceptional grids & $9G$ & $9F_{2/7}$\\
+\midrule
+BB, same inactive label & $11/7$ & $3/7$\\
+BB, distinct inactive labels & $-5/7$ & $3/7$\\
+BC & $-3/7$ & $-3/7$\\
+CC & $-1/7$ & $3/7$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+With at least three exceptions, either all labels are active somewhere, so $-1\le9G\le-1/7$, or one is never active and $9G=1$. Also $|9F_{2/7}|\le2/21+1/35<1/7$. The scaled error is thus at most $8/7$. At $\lambda=1$ with two or more exceptions we have $|9G|\le11/7$ and $|9F_1|\le1$, giving scaled error below 4. Convexity of absolute loss gives the full interval. The opposite direction follows from the pair in \loc{16}.
+
+\bd{How to read the table.} If the two B grids have the same inactive label, the activity counts are a permutation of $(0,2,2)$. The decoder gives $9G=5-4+4/7=11/7$. With different inactive labels the counts become $(1,1,2)$ and $9G=5-6+2/7=-5/7$. These are the two tight errors at the boundary.
+
+\refnote{The crossing depends on the normalization. For $(1-\theta)L^{\otimes k}+\theta T^{\otimes k}$ at tolerance $4\theta/9$, the crossing is $2c/(5+2c)$ with $c=(5/9)^{k-1}$.}
+
+\uhead{16}{A pair that defeats every triple}
+Fix any candidate triple meeting the projection bound. Transpose grids independently so each uses row strips. Name the row omitted at label $i$ by $i$. To generate type A draw independent fair row signs and column signs and multiply them at each cell. To generate $B_i$ start with that law and flip a uniformly chosen cell of row $i$.
+
+At label $j$ the $B_j$ report has the A law. If $i\ne j$, the law is the same for either retained row containing the flip. Reversing the affected column sign interchanges those two possibilities. An optional extra cell on the omitted row has a fresh uniform sign from its row, including when that cell might have been flipped. Thus the conditional full report law depends only on whether this label is active.
+
+\sub{Match the reports and separate the answers}
+On two grids write BA and AB for a uniform choice of the exceptional index. Write $\mathrm{BB}_{=}$ for a shared uniform index and $\mathrm{BB}_{\ne}$ for uniformly chosen ordered distinct indices. Draw signs and flip locations independently given the indices. Prepare the diagonal mixtures
+\[
+ \rho_+=\tfrac13(\mathrm{AA}+2\mathrm{BB}_{\ne}),\qquad
+ \rho_-=\tfrac13(\mathrm{BB}_{=}+\mathrm{BA}+\mathrm{AB}).
+\]
+For either preparation, at each label the probabilities of activity bits $00,01,10,11$ are $(3,2,2,2)/9$. The conditional laws above prove equality of the three full joint marginals. Append identical positive sign configurations on any further grids.
+
+The table in Section~\ref{signs} gives a score difference of
+\[
+ \tfrac{16}{135}(1-\lambda)+\tfrac{16}{27}\lambda
+ =\tfrac{16(1+4\lambda)}{135}>\tfrac{8\lambda}{9}
+       \quad\Longleftrightarrow\quad \lambda<2/7 .
+\]
+The pair forces more than the allowed error for every decoder below the stated crossing. This completes Theorem~\ref{res:10}.\qedx
+
+The distinguishing pair may depend on the proposed purchase.
+
+\Needspace{7\baselineskip}\uhead{17}{Two exact regimes under damage}
+Throughout this experiment the tolerance remains $4\lambda/9$, including when damage makes that tolerance impossible. All labels have unit cost.
+
+\res{Proposition}{11}{ (large weight)} For $\lambda\ge2/7$ and $1\le q\le24^k/3$, the price is $3q$ and $h_{\rm price}=3$.
+
+\pf Each projected grid needs $9q$ rectangle hits, at most three per report. Split its 24 strip labels into eight parallel triples by orientation and position of the optional extra site. For each of $8^k$ choices of one triple per grid, the $3^k$ tuples split into triples by simultaneous cyclic shift of their indices. Buy any $q$ of these disjoint triples. Discard triples touched by erasures. Of at least $2t+1$ remaining estimates at most $t$ are corrupted, so a median works.
+
+Use three of the pairs $D+X_R$ on one grid, choosing the rectangles with omitted indices $(0,0),(1,1),(2,2)$. No eligible report hits two of them. They alone force $3q$ labels. Proposition~\ref{res:6} proves minimality. Equality in the projected bound requires only strip labels in every grid, so $3q$ is impossible past this range.\qedx
+
+\sub{The exact endpoint and its neighborhood}
+Index the rectangles by omitted row and column. For a tuple $d$ of $k$ rectangles write $E_d$ for the reports containing the tuple. Let $P_d$ be the Pauli product of those rectangles. For
+\[
+                   0\le\lambda<\frac1{1+8\cdot10^{k-1}}
+\]
+the states $(\one\pm P_d)/2^{9k}$ have half-gap $(1-\lambda)/(18\cdot10^{k-1})>4\lambda/9$ and row exactly $E_d$. Conversely every pair above tolerance differs on $S_k$ by the norm bound in \loc{14}. It differs on some Pauli term of $S_k$. Extend identity factors of that term to arbitrary rectangles. The pair differs on every report in the resulting $E_d$. The $E_d$ are incomparable since each has a private tuple of bare rectangles. They are exactly the minimal rows.
+
+For two grids, consider the restriction that we must buy every combination of two local menus. This restriction has a different cost at the two ends of the same score family.
+
+\refnote{In this small-weight regime, $q$ hits per tuple suffice constructively. Recover each term of $S_k$ by a majority of its surviving copies. The joint designs below use this regime.}
+
+\section{Optimal purchases and shortest tests}\label{gridsproof}
+\uhead{18}{The purchase curve for rectangle tuples}
+Each one-grid report covers a line, a point or nothing in the nine-point array of rectangles. The 24 line reports split into eight classes of three parallel lines. The remaining $22-8=14$ reports containing each point alone split into 14 classes of nine, one per point. Each class partitions the array.
+
+\res{Theorem}{12}{} Consider $q$-fold coverage of every rectangle tuple. For the marginal problem this applies at tolerance $4\lambda/9$ when $0\le\lambda<(1+8\cdot10^{k-1})^{-1}$. On $k$ grids, a product class in tier $j$ has $j$ point coordinates and $k-j$ line coordinates. There are
+\[
+ b_j=\binom{k}{j}8^{k-j}14^j\quad\text{classes of size}\quad c_j=3^{k+j}.
+\]
+The minimum price $P_k(q)$ is the sum of the $q$ smallest class sizes with these multiplicities. It is infinite for $q>22^k$.
+
+\pf Each class hits every tuple once, giving the upper bound. Each report in tier $j$ hits $3^{k-j}=9^k/c_j$ tuples. The largest total number of hits from $N$ labels comes from filling the tiers in increasing order of cost per hit. Exactly $q$ full classes in this order reach $q9^k$. Even one fewer label falls short. No tuple has more than $22^k$ labels.\qedx
+
+\stopread{A change of tier}{On two squares there are $8^2=64$ classes at nine reports each. The sixty-fifth hit in every tuple costs a whole class of $27$ reports. Thus $P_2(64)=576$ and $P_2(65)=603$. The count prices a complete menu of joint reports. Below we restrict the shape of the menu itself.}
+
+\subsection{Two ways to buy the same local reports}\label{cartesian}
+A joint purchase may select individual tuples. A Cartesian purchase consists of all tuples in the product of two local menus. At demand $65$ on two grids the four optima are
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Score & Joint & Cartesian & Added reports\\\midrule
+$T\otimes T$ at tolerance $4/9$ & 195 & 216 & 21\\
+$S_2$ at tolerance zero & 603 & 792 & 189\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}[The two local menus]\label{prop:216}
+For $T\otimes T$ the minimum Cartesian size is $216$. Up to order, exactly the size pairs $(9,24)$ and $(12,18)$ attain it.
+\end{proposition}
+\begin{proof}
+Write $a\le b$ for the local sizes. Among $n$ local reports the least-covered rectangle is seen at most
+\[
+        f(n)=\min\{\lfloor n/3\rfloor,\lfloor(n+48)/9\rfloor,22\}
+\]
+times. Indeed, every report sees at most three rectangles, only 24 see three, and the others see at most one. Each rectangle occurs in 22 available reports. Thus Theorem~\ref{res:9} requires $bf(a)\ge65$ and $af(b)\ge65$. Hence $a\ge3$. For $a\ge15$ the product is at least 225. In the remaining range the two inequalities give
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}\toprule
+$a$&3&4&5&6&7&8&9&10&11&12&13&14\\
+Least allowed $b$&150&105&69&51&42&33&24&22&22&18&17&17\\\bottomrule
+\end{tabular}
+\end{center}
+Each entry is the maximum of $a,\lceil65/f(a)\rceil,3u,9u-48$, where $u=\lceil65/a\rceil$. Only the two stated pairs reach the smallest product.
+
+For each strip orientation, group the three bare parallel strips into one triple. Group their enlargements by the position of the extra site along the omitted line. This gives four disjoint triples per orientation. Take $a/3$ and $b/3$ of the eight triples on the respective grids. Index the members of each triple by $\mathbb Z/3$. For a pair of triples the three matchings $i\mapsto i+c$ partition their nine products. Each matching is sufficient without damage by Theorem~\ref{res:10}. The product gives 72 disjoint matchings. Any 65 suffice by the median argument of Proposition~\ref{res:11}, which also gives the joint price $195$.
+\end{proof}
+
+\sub{The exact endpoint}
+For the small-weight regime of \loc{17}, the minimum number of hits on a rectangle tuple factors across a Cartesian menu. Hence
+\[
+ D_k(q)=\min_{\substack{1\le r_i\le22\\ \prod_i r_i\ge q}}
+             \prod_i p(r_i),\qquad p(r)=\max(3r,9r-48).
+\]
+At $k=2,q=65$, buying all 64 first-tier classes and one second-tier class costs $64\cdot9+27=603$. A Cartesian purchase costs $p(8)p(9)=792$. To verify the latter, take the smaller demand $r$ from 3 through 8 and use $p(r)p(\lceil65/r\rceil)$. When both demands exceed 8 the cost is at least $33^2$.
+
+\note{The counting argument works whenever labels partition into classes that each cover the same universe exactly once, with equal block sizes within a class. No special property of qubits is used after the rows have been identified.}
+
+\pp{Which constraints survive} Return to rectangle-tuple coverage. At $k=2,q=1$ it costs nine labels. At $\lambda=1$ only three are needed by Proposition~\ref{res:11}. In the latter experiment a missing tuple alone need not produce two states separated by more than twice the allowed error.
+
+\Needspace{7\baselineskip}\uhead{19}{Eighty-one pairs or many more tests}
+\res{Theorem}{13}{} Under the rectangle-tuple hypothesis of Theorem~\ref{res:12}, for every $1\le q\le22^k$ put $r=22^k-q+1$. Then
+\[
+ \begin{split}
+ h_{\rm all}&=9^k,\\
+ h_{\rm cut}&=\sum_{i=0}^k\binom{k}{i}9^{k-i}(-12)^i
+                         \binom{22^{k-i}4^i}{r}.
+ \end{split}
+\]
+As usual, $\binom{n}{r}=0$ when $n<r$.
+
+\pf Start with the full catalogue. For a fixed $d$ omit $r$ of its labels including the private tuple of bare rectangles. Only $d$ fails. Every other tuple loses at most $r-1$ labels. Thus every row is necessary after reducing a pair proof to minimal rows as in Proposition~\ref{res:6}. All $9^k$ rows suffice.
+
+The minimal ordinary tests are all distinct $r$-subsets of some $E_d$. They have equal cardinality. To count them without duplication, take an $r$-set of joint labels and look in each coordinate at the intersection of the covered rectangles. That intersection is empty, one point, or a full line. The indicator of a nonempty intersection is
+\[
+             \#\{\text{common points}\}-2\#\{\text{common full lines}\}.
+\]
+Multiply these indicators across coordinates and sum over the $r$-sets. A specified point admits 22 local labels and a specified line admits four. Choosing a line in $i$ coordinates supplies the factor $(6\cdot(-2))^i$ and choosing a point in the others gives $9^{k-i}$. There are $22^{k-i}4^i$ available joint labels. Expansion gives the formula.\qedx
+
+\sub{The price of changing proof language}
+For $k=2,q=65$ only the term $i=0$ survives. The ordinary rule requires
+\[
+       81\binom{484}{64}\ \simeq\ 5.514\cdot10^{82}
+\]
+distinct meeting tests. The physical description needs 81 pairs. Both settle exactly the same purchases. Each physical pair retains the multiplicity requirement as one assertion.
+
+\refnote{For the lower bound we count individual tests. The binomial expression itself is already a short symbolic specification of the entire family.}
+
+\uhead{20}{Orthogonal arrays govern short proofs}
+Let $j$ be the purchased tier at the margin, so $\sum_{i<j}b_i<q\le\sum_{i\le j}b_i$. An index-one ternary orthogonal array of strength $j$ consists of $3^j$ words in $\FF_3^k$ projecting bijectively onto every choice of $j$ coordinates. At strength zero take any one word.
+
+\res{Theorem}{14}{} Under the rectangle-tuple hypothesis of Theorem~\ref{res:12}, the minimum price certificate has at least $3^{k+j}$ pairs. Equality holds if and only if an index-one ternary orthogonal array of strength $j$ on $k$ columns exists.
+
+\pf By Proposition~\ref{res:6} retain a set $W$ of rectangle tuples. Any tier-$j$ label occurs in an optimal purchase by choosing its whole class at the margin. Deleting that label gives a cheaper purchase, so the label must contain a member of $W$. This holds for every tier-$j$ box, which specifies both indices in $j$ grids and either one index in each other grid. Every partition into such boxes has $c_j$ members, proving the bound. At equality each box contains exactly one member of $W$. Fix all row indices, and prescribe any $j$ column indices. The remaining columns complete uniquely, giving the required array.
+
+Conversely let $A$ be such an array. Use the $c_j$ tuples
+\[
+            W=\{((x_i,x_i+w_i))_{i=1}^k:
+                       x\in\FF_3^k,\ w\in A\}.
+\]
+A tier-$i$ box prescribes $i$ differences. Each compatible word determines all row indices uniquely. For $i<j$ there are $3^{j-i}$ compatible words by completing to $j$ prescribed coordinates. At or above tier $j$ there is at most one. Thus $N$ labels passing the retained rows must satisfy
+\[
+    q c_j\ \le\ N+\sum_{i<j} b_i c_i(3^{j-i}-1).
+\]
+Since $c_i3^{j-i}=c_j$, this says $N\ge\sum_{i<j}b_i c_i+(q-\sum_{i<j}b_i)c_j=P_k(q)$. Taking the Pauli pairs in \loc{17} proves sufficiency.\qedx
+
+The count uses each label once, bounding the surplus from cheaper tiers. The array extracted from an optimal witness set need not be linear.
+
+\uhead{21}{The 27 pairs that prove the price}
+Take $k=2$, $\lambda=0$ and $q=65$. Among $478^2=228{,}484$ joint labels, buy the $24^2$ strip pairs and one point--strip class of 27. Each rectangle tuple has exactly 65 hits, so majority recovery costs 603. For the proof, choose the 27 tuples with $y_1-x_1=y_2-x_2$ in $\mathbb F_3$ and their pairs from \loc{17}. The incidence counts are
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Selected pairs hit per label & 3 & 1 & 0\\
+Labels carrying a rectangle tuple & 576 & $11{,}340$ & $10{,}584$\\\bottomrule
+\end{tabular}
+\end{center}
+Indeed only strip pairs can hit three. Every other label hits at most one. The total is $27\cdot484$ on $150^2$ useful labels. If $N$ labels hit each selected pair at least 65 times, then $65\cdot27\le N+2\cdot576$, forcing $N\ge603$. Deleting any member of the 27-part class makes the purchase cheaper, so every proof must meet all 27 parts.
+
+For each tuple, remove 420 of its 484 labels from the entire catalogue, including its private label. Every other tuple retains at least $484-419=65$ hits. This purchase fails only at the chosen tuple, forcing all 81 pairs for a complete test.
+
+\uhead{22}{Where the short proof changes size}
+For two grids in the regime of Theorem~\ref{res:12}, the class counts are $64,224,196$. Theorem~\ref{res:14} is sharp in each tier. Take one word, the three constant words, or all nine words respectively. Thus the full proof-length curve is
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Demand & Minimum reports & Price pairs & All pairs\\
+\midrule
+$1$--$64$ & $9q$ & 9 & 81\\
+$65$--$288$ & $576+27(q-64)$ & 27 & 81\\
+$289$--$484$ & $6624+81(q-288)$ & 81 & 81\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{A strict obstruction at five grids}
+Any $k$ admits strengths $0,1,k-1,k$ by using one word, constant words, the zero-sum hyperplane or all words. Strength two on four columns is supplied by $(a,b,a+b,a+2b)$ over $\FF_3$, since each pair of forms is independent.
+
+For five columns of strength two on nine rows, the centered functions of each column span a two-dimensional subspace of $\RR^9$. Uniform occurrence of all pairs of symbols makes these five subspaces mutually orthogonal. All are orthogonal to the constants. This would require dimension $1+5\cdot2=11$.

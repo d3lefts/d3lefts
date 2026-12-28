@@ -1,0 +1,188 @@
+\clearpage
+\subsection{Two hidden edits above degree four}\label{ed:two}
+We prove Theorem~\ref{thm:edittwo}. First we settle the higher degrees. Call a block of $p+3$ nodes good if it has at least $p-1$ nonzero magnitudes. On it any triple of distinct variables lifts at order two. A squared pair has such a lift on any $p+2$ nodes, by \S\ref{ed:odd}. A clean pair requires only $p$ nodes for order one.
+
+Every degree-five monomial in $D_3$ splits into a square-free pair and a square-free triple. Remove one occurrence of each doubled index for the pair and fill from the singletons. For the degree-six minimal generators use a squared pair and a pair. At $2p+3$ readings at least $p+1$ distinct nonzero magnitudes occur. This exceeds the $p-1$ needed for one-edit cubics on a chosen $p+3$ block. The squared pair needs only $p+2$. This settles degrees above four by disjoint products.
+
+\pp{Saving one more reading when $p\ge4$}
+On $2p+2$ nodes the degree-six generator uses blocks of sizes $p+2,p$. To handle degree five, it suffices to span the clean square-free quadratics by quadratics in at most $p-1$ readings vanishing on the clean axes, with a good cubic block in each complement.
+
+For $p\ge5$, take a pool of $p$ nodes with distinct nonzero magnitudes, first choosing one representative of every opposite pair. If there are $p+1$ opposite pairs, take representatives of any $p$ of them. Either way the $p+2$ nodes outside the pool have at least $p$ nonzero magnitudes. Every $(p-1)$-subset of the pool therefore leaves a good block.
+
+\pp{Spanning argument} A functional on clean quadratics gives a symmetric polynomial $H(u,v)$ of degree below $p$ in each variable by acting on $\Phi(x)_u\Phi(x)_v$. It annihilates the indicated local quadratics on a set $B$ exactly when
+\[
+             H(u,v)=P_B(uv)\quad (u,v\in B),\qquad \deg P_B<p .
+\]
+This is the row space of the axis evaluations $(uv)^i$. Two different pool subsets overlap in $p-2$ nodes, yielding at least $2p-5\ge p$ products. Multiply the smallest magnitude by all magnitudes and then the largest by all but the smallest. Hence all the $P_B$ coincide. Every pair belongs to some $B$, so bivariate interpolation on the pool gives $H=P(uv)$ identically. This says exactly that the functional annihilates every square-free quadratic. Duality proves the span. In a sum of these quadratics, multiply each term by the same clean cubic lifted on its own complement. The resulting sum lifts the intended degree-five product.
+
+\pp{Completing the spanning argument at $p=4$} Take a pool of five nodes with distinct nonzero magnitudes. Every triple leaves a good seven-node block, since even seven arbitrary nodes have at least three nonzero magnitudes. Fix two pool nodes $a,b$, and let $P$ interpolate the three values of $H$ at products $a^2,ab,b^2$ in degree at most two. Put $G(T)=(T-a^2)(T-ab)(T-b^2)$.
+
+For each of the three remaining nodes $c$, the polynomial for $\{a,b,c\}$ is $P+\lambda_c G$. Divide $H(a,T)-P(aT)$ and $G(aT)$ by $(T-a)(T-b)$, obtaining linear or constant polynomials $L_a,M_a$. Do likewise for $b$. Thus $L_a M_b-L_b M_a$ vanishes at three points and is identically zero. The two linear denominators have different roots $b^2/a$ and $a^2/b$. It follows that $L_a=\lambda M_a$ and $L_b=\lambda M_b$ for a common constant. Hence $H(a,T/a)=H(b,T/b)$ identically. Vary the pair and interpolate in the first variable to get $H(u,v)=P_*(uv)$. This completes the degree-five proof. Every higher monomial divisible by a square-free quartic contains that quartic times another variable, hence a degree-five product of the type just treated. The remaining generators have already been lifted.
+
+\clearpage
+\subsection{Two possible multiplicities of a pure fault}\label{ed:quartic}
+\pp{A symmetric tensor for the remaining degree}
+Let $B$ be the symmetric four-linear form of the proposed lift. In reading space write $a_i=\Phi(e_i)$ and let $f_t$ be a nonzero multiple of the coordinate vector at $t$. Repetition in an argument denotes repeated slots. Vanishing after two edits is equivalent to
+\begin{align}
+ B(a_i^2,V,V)&=0, & B(a_i,f_t^2,V)&=0, \tag{Q1}\\
+ B(f_t^2,f_u^2)&=0, & B(f_t^3,V)&=0, \tag{Q2}
+\end{align}
+where $V$ denotes arbitrary vectors. Indeed, expand on $\lambda a_i+\mu f_t+\nu f_u$. With two axis slots the other slots are free. With one axis slot some fault repeats. With no axis slot the two possible multiplicity patterns are $2+2$ and $3+1$, allowing the same node twice.
+
+The entries $B(a_i,a_j,a_l,a_m)$ are given by the target. They vanish for repeated indices. We will extend these entries by successively allowing two, three and four slots outside the clean space. At each step the unused entries correct the next equation without disturbing any earlier one.
+
+Use $n=2p+1,2p+2$ or $2p+3$ for the quartic calculation. Put $K=n-p-1$, so $n\le2K+1$, and set
+\[
+ g(T)=\prod_{t\in X}(T-t)=\sum g_jT^j,\quad
+ A_i(T)=\sum_{l\ge0}g_{i+1+l}T^l,\quad Y(T)=(1,T,\ldots,T^K).
+\]
+Use the coefficients of the interpolating polynomial of degree $<n$ as coordinates. The axis vectors become the first $p$ basis vectors. The coefficients of $g(Z)/(Z-t)$ represent $g'(t)$ times the coordinate vector at $t$. Its upper coefficients are monic in $t$ of successive degrees $K,\ldots,0$. A triangular basis change on this complementary space therefore gives
+\[
+        d(T)=\sum_{i=0}^{p-1} A_i(T)a_i+Y(T),\qquad f_t=d(t).
+\]
+An $l$-linear symmetric form on the complement corresponds bijectively to a symmetric polynomial of degree at most $K$ in each of $l$ variables by substitution of $Y$ in every slot.
+
+\pp{Cubic restriction} A polynomial $P(T,U)$ of bidegree at most $(2K,K)$ comes from a symmetric polynomial $Q(T,T,U)$ of separate degree at most $K$ precisely when
+\[
+             \DD P(t)=(\partial_T-2\partial_U)P(t,t)=0
+             \quad\text{as a polynomial in }t.
+\]
+Here and below differentiation precedes diagonal substitution. For the algebraic setting of the repeated-root condition see \cite[Theorem 4.1]{Chipedit}.
+
+\pf  Symmetry gives the identity. The kernel of restriction consists of multiples of the squared Vandermonde in three variables. Symmetry forces each difference to occur twice, and the quotient is symmetric of separate degree at most $K-4$. The dimension of the image is therefore
+\[
+    \binom{K+3}3-\binom{K-1}3=(2K+1)(K+1)-(3K-1).
+\]
+The differential has rank $3K-1$. On $T^iU^j$ it gives $(i-2j)t^{i+j-1}$. The largest possible sum $3K$ has zero coefficient. Each sum from $1$ to $3K-1$ has two or more representations within the degree rectangle and at most one has zero coefficient. Dimensions now agree. \hfill$\square$
+
+\clearpage
+\subsection{Extending the slots containing a clean axis}\label{ed:cubic}
+Start with the prescribed entries of $B$ on four axes. Entries on three different axes and one complementary slot are free. Set every entry with two equal axes to zero, as required by (Q1).
+
+\pp{Two complementary slots} For each $a\ne b$ (here indices denote axes), the choices of $B(a,b,Y(T),Y(U))$ are arbitrary symmetric polynomials of bidegree at most $(K,K)$. Use their diagonals to impose
+\[
+                         B(a,b,d(t),d(t))=0\qquad(t\in X).
+\]
+All polynomials of degree $\le2K$ occur on the diagonal, by splitting each power between two slots and symmetrizing. Interpolation is possible since $n\le2K+1$. Retain the freedom in the off-diagonal entries and in the diagonal multiples of $g$.
+
+\pp{Three complementary slots} Temporarily set the entries with three or four complementary slots to zero. For each axis put
+\[
+ C_a(T,U)=B(a,d(T),d(T),d(U))=g(T) W_a(T,U)+E_a(T,U),
+\]
+using polynomial division in $T$ with $\deg_T E_a<n$. The coefficient of $A_b(U)$ in the axis expansion has zero remainder by the preceding step. Thus $\deg_U E_a\le K$. The missing entries contribute a term $P_a(T,U)$ to $C_a$. Precisely the possible choices killing $C_a(t,U)$ for every node are
+\[
+ P_a=-E_a+g(T)R_a(T,U),\quad
+ \deg R_a\le(2K-n,K),\quad \DD P_a=0.                    \tag{Q3}
+\]
+The two entries of the bound control the separate degrees. A negative partial-degree bound forces the zero polynomial. The cubic restriction in \S\ref{ed:quartic} gives necessity and sufficiency. The choices for distinct axes are independent once the preceding entries have been fixed. These equations impose all of (Q1), since the $d(u)$ at the nodes span $V$.
+
+\pp{The freedom at the upper endpoint}
+For $n=2p+3=2K-1$ the first degree bound for $R_a$ is one. Symmetry gives $\DD C_a=0$, so $\DD E_a=-\DD(gW_a)$. Equation (Q3) first requires
+\[
+                    R_a(t,t)=-W_a(t,t)\qquad(t\in X).     \tag{Q4}
+\]
+We will impose it simultaneously for all axes.
+
+Continue with $n=2p+3$. Diagonals of $R_a$ span degrees through $K+1$. Write $\ev{F}=\sum_{t\in X}F(t)/g'(t)$. By Lagrange interpolation this extracts the coefficient of $T^{n-1}$ from the remainder. Thus a function on the nodes has a representative of degree $\le K+1$ if and only if
+\[
+              \ev{T^i F}=0,\qquad 0\le i\le p-2.
+\]
+Indeed the equations successively kill the highest remaining coefficients. Also $\ev{A_b F}=[T^b]F$ for $\deg F<n$.
+
+\clearpage
+\subsection{The missing moments form a square system}\label{ed:adjust}
+\pp{Pair variations} Vary the entry for $a,b$ by a symmetric $D(T,U)$ with $D(T,T)=g(T)r_{ab}(T)$, where $r_{ab}=u_{ab}+v_{ab}T$. This is allowed since $n+1=2K$. It changes $C_a$ by
+\[
+       A_b(U)g(T)r_{ab}(T)+2A_b(T)D(T,U).
+\]
+After division by $g(T)$ the change in $W_a(t,t)$ equals $3A_b(t)r_{ab}(t)$ up to a polynomial of degree $\le K+1$. To check the factor three, the polynomial part of $A_b(T)D(T,U)/g(T)$ at infinity is that of $T^{-b-1}D(T,U)$, since $A_b/g=T^{-b-1}+O(T^{-n-1})$. On setting $U=T$, the omitted negative powers in $T$ contribute powers at most $K-1$. The full expression becomes $g(T)r_{ab}(T)/T^{b+1}$, differing from $A_b r_{ab}$ only in powers at most zero.
+
+\pp{Invertibility} Dividing by three, the moment changes are
+\[
+                  u_{a i}+v_{a,i+1},\qquad 0\le i\le p-2,
+\]
+where $u,v$ are symmetric with zero diagonal. This square map is invertible. In the kernel $v_{a,i+1}=v_{a+1,i}$ for $a,i\le p-2$. Each antidiagonal is constant and meets the zero diagonal or the zero first off-diagonal, the latter from $u_{ii}=0$. Then $u=v=0$.
+
+The number of inputs and outputs is $p(p-1)$. Thus we can cancel every excess moment of $W_a(t,t)$ simultaneously. Restrictions to the diagonal of polynomials of bidegree $(1,K)$ supply any polynomial through degree $K+1$ by splitting its powers. We may now impose (Q4). The remaining $\DD P_a$ is divisible by $g$. The only possible term of degree $3K$ in $P_a$ is a multiple of $T^{2K}U^K$, killed by $\DD$. Thus the quotient has degree at most $3K-2-n=K-1$. Adding $(T-U)Q(U)$ to $R_a$ preserves (Q4) and changes $\DD P_a$ by $3gQ$. This removes the whole quotient.
+\pp{Why checking two pairs alone is insufficient} After this correction we have dealt with every term having at least one clean slot. Let $B_0$ be the resulting form with pure complementary part zero. If we add a pure complementary quartic, the change in $U(s,t)=B(d(s)^2,d(t)^2)$ has separate degrees at most $2K$. Its grid values control two pairs. The other multiplicity pattern is measured on the diagonal. Differentiating before substituting $s=t$ gives
+\[
+\begin{aligned}
+ U_s(t,t)&=2B(d(t)^3,d'(t)),\\
+ U_{ss}(t,t)-\tfrac12 U_{st}(t,t)&=2B(d(t)^3,d''(t)).
+\end{aligned}
+\]
+The two terms involving $B(d(t)^2,d'(t)^2)$ cancel in the second line. This is why the two equations can be imposed on the same symmetric polynomial.
+
+\clearpage
+\subsection{The pure fault equations}\label{ed:pure}
+Let $B_0$ satisfy (Q1), with its pure complementary quartic still zero. Write $U_0(s,t)=B_0(d(s)^2,d(t)^2)$. The last entries add a symmetric polynomial $L$ of bidegree at most $(2K,2K)$. Write $U=U_0+L$. The required tests on $U$ are
+\[
+ \begin{aligned}
+ U(s,t)&=0 &&(s,t\in X),\\
+ U_s(t,t)&=0,\qquad U_{ss}(t,t)-\tfrac12 U_{st}(t,t)=0 &&(t\in X).
+ \end{aligned}                                                   \tag{Q5}
+\]
+Indeed the last two expressions equal $2B(f_t^3,d'(t))$ and $2B(f_t^3,d''(t))$. They are necessary for (Q2). The restriction argument in \S\ref{ed:restrict} shows that every $L$ is available and these tests suffice.
+
+To see sufficiency, first realize $L$. At node $s$ the polynomial $B(f_s^3,d(t))$ has degree $\le K$ in $t$ by (Q1), since all its axis contributions vanish. By (Q5) it is divisible by $(s-t)^3$. Interpolate the negatives of these quotients in $s$ over the nodes. Their bidegree is at most $(n-1,K-3)$ with $n-1\le3K-3$. The second restriction in \S\ref{ed:restrict} lets a pure complementary correction cancel all these polynomials without changing $U$. Now (Q2) holds.
+
+\pp{Why the last equations always close at $2p+3$}
+First interpolate $-U_0$ on the grid symmetrically. Add to $L$ a term
+\[
+              g(s)R(s,t)+g(t)R(t,s),\qquad\deg R\le(1,2K).
+\]
+The first derivative at a diagonal node changes by $g'R$, evaluated there. The second expression changes by $g''R+g'(2R_s-R_t)$. Interpolate $R(t,t)$ to settle the first derivative. Then add $(s-t)q(t)$ to $R$, changing only the second condition by $3g'(t)q(t)$. Degree $n-1$ in $q$ suffices. Distinct nodes make every $g'(t)$ nonzero.
+
+For $n=2p+1$ or $2p+2$ retain (Q3) and (Q5) as linear equations in all free entries. Any ambiguity in extending $P_a$ disappears from $U_0$ because its three complementary slots occur with a repeated argument. This proves the stated exact quartic test. In particular a residual test using only $U=0$ on the grid would omit the two derivatives arising from the $3+1$ pattern.
+
+\pp{The finite test} Set entries with two equal axes to zero. For each pair of distinct axes $a,b$ first impose $B(a,b,d(t),d(t))=0$ at every $t\in X$ as in \S\ref{ed:cubic}. This interpolation gives $\deg_U E_a\le K$. Retain every free parameter in this interpolation and impose (Q3) and (Q5), including the diagonal derivatives. Equivalently retain the pair equations in the same linear system. A specified clean input lifts exactly when its column lies in the span of the free columns. Test all inputs by adjoining a basis of clean columns and checking whether the rank increases.
+
+\clearpage
+\subsection{Restrictions on two pairs and on a triple}\label{ed:restrict}
+\pp{Two simultaneous restrictions} Let $K\ge3$ and $Z$ be symmetric in four variables, with degree at most $K$ in each. The restriction $Z(s,s,t,t)$ ranges over all symmetric polynomials of bidegree at most $(2K,2K)$. While this restriction is zero, $Z(s,s,s,t)$ ranges over exactly
+\[
+                    (s-t)^3\,\R[s,t]_{\le(3K-3,K-3)} .
+\]
+The first assertion is a binary case of the Brill--Gordan surjectivity theorem \cite[Theorem 1.1]{ACedit}. Here is a direct argument for both restrictions.
+
+\pp{Proof of the first assertion} Write $z=s+t$, $w=st$. The target is the space of polynomials in $z,w$ of ordinary degree at most $2K$. Indeed the displayed monomials $z^i w^j$ with $i+j\le2K$ are independent and their count is the dimension of the symmetric target. Elementary symmetric polynomials restrict, up to constants, to
+\[
+                    1,\quad z,\quad z^2+2w,\quad zw,\quad w^2 .
+\]
+Products of at most two give all monomials through degree four. Obtain $w$ by subtraction, $z^3,z^2w,zw^2$ using $z$, and $w^3$ from $(z^2+2w)w^2-(zw)^2$ divided by two. The leading terms provide degree four. Inductively the degree-two leading terms span $z^2,zw,w^2$, so one more factor gives the two further degrees.
+
+\pp{Proof of the second assertion} Let $R(s,t)=Z(s,s,s,t)$. When $Z(s,s,t,t)=0$, its value and the two derivative identities used in (Q5) give $R(s,s)=R_t(s,s)=R_{tt}(s,s)=0$. Indeed the two derivatives are half the first derivative and half the indicated second derivative combination for the paired restriction. Division by $(s-t)^3$ lowers both degree bounds by three. For $K=3$ use $Z_0=\sum_i(x_i-\bar x)^3$, with $\bar x=\frac14\sum_i x_i$. It vanishes on two pairs and gives a nonzero constant times $(s-t)^3$ on three equal arguments. Substitute $x_i/(1+v x_i)$ and multiply by $\prod_i(1+v x_i)^3$. This is polynomial of separate degree at most three. On $(s,s,s,t)$ the extra factor is $(1+vs)^6$ after cancellation. Extract its seven coefficients.
+
+Suppose the rectangle for the quotient is $[0,a]\times[0,b]$ with $a=3K-3$, $b=K-3$. Multiplication by elementary symmetric functions gives factors proportional to $1,3s+t,s^2+st,s^3+3s^2t,s^3t$. The last supplies all monomials in the enlarged rectangle with $s$-power at least three and positive $t$-power. Apply $3s+t$ to $s^i t^b$ for $i=0,1,2$ and subtract the old terms. This supplies the three low powers on the new top edge. The other factors applied to $s^a$ supply the three new pure powers by subtraction. \hfill$\square$
+\pp{The general bound} The two restrictions prove sufficiency of the last interpolation step. Together with the solution of (Q3) this lifts every square-free quartic at $n=2p+3$. By \S\ref{ed:two} this gives $T_2(p)\le2p+3$. The argument for higher degrees also applies at $2p+2$ when $p\ge4$. The only possible loss there is the rank increase just described.
+
+\clearpage
+\subsection{Exact ranks and the four lower bounds}\label{ed:ranks}
+For fixed degree $d$, put one column for every monomial in the readings. Let $M$ stack the coefficients of its restrictions to $\lambda a_i+\mu f_s+\nu f_t$ over all axes and pairs of distinct nodes. Let $C$ record its clean coefficients after $\Phi$. The image dimension is
+\[
+               \dim (J_r(X))_d=\operatorname{rank}\binom{M}{C}
+                                      -\operatorname{rank} M \qquad(r=3).
+\]
+This is the rank of $C$ on $\ker M$. The calculation can keep only the target rows of $C$ since all other rows already vanish on that kernel. All ranks below are over the rationals, hence unchanged over the reals. Write $X_j=\{j,\ldots,j+n-1\}$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrcrrrrr@{}}
+\toprule
+$p$&$n$&$d$&Grid&Columns&$M$&Stack&$\dim(D_r)_d$&Loss\\\midrule
+3&6&5&$X_1$&252&252&252&3&3\\
+3&7&5&$X_1$&462&441&444&3&0\\
+3&6&6&$X_1$&462&462&462&10&10\\
+3&7&6&$X_1$&924&714&724&10&0\\\midrule
+4&9&4&$X_1$&495&465&465&1&1\\
+4&10&4&$X_1$&715&611&612&1&0\\\midrule
+5&12&4&$X_1$&1365&1066&1069&5&2\\
+5&12&4&$X_0$&1365&1065&1069&5&1\\
+6&14&4&$X_1$&2380&1699&1712&15&2\\
+6&14&4&$X_0$&2380&1698&1712&15&1\\\bottomrule
+\end{tabular}
+\end{center}
+
+\pp{A second calculation} For the last four rows the interpolation test (Q3), (Q5) gives ranks $103,103,145,145$ before the target columns and $105,104,147,146$ afterwards. Here the rank \emph{increase} counts obstructions, since the clean input must be cancelled by the free columns. For $X_1$ two independent obstruction classes are represented by the products on the first four and the last four coefficient indices for $p=5,6$ at $n=2p+2$.
+\pp{How to reproduce the table} Enumerate weakly increasing index strings of length $d$ on $n$ variables. Expand the indicated substitutions by multiplying one factor at a time, collecting coefficients. For each nonempty row take the first nonzero position $j$. If a pivot $u$ is stored there, replace the row $v$ by $(u_jv-v_ju)/\gcd(u_j,v_j)$ and continue. Otherwise retain $v$ as a pivot. Reducing by common integer content preserves the rational span. Count the pivots before and after the clean rows. The implementation is \texttt{verify/edits/input/planes.py}. The reduced calculation is in \texttt{diagonals.py}.
+
+The four positive grids one reading below the asserted minima all fail. The next argument proves these four failures without elimination.

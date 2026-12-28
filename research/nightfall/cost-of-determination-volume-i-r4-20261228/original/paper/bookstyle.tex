@@ -1,0 +1,20 @@
+% Volume navigation. All numbered sections use the original running heads.
+\newcommand{\bookpage}[4]{\clearpage\thispagestyle{opener}\phantomsection\pdfbookmark[0]{#2}{bk.#3}\label{#3}\markboth{#4}{#4}%
+\noindent\partlabel{#1}\par\vspace{7pt}\parttitle{#2}\partline}
+\newcommand{\subpage}[4]{\clearpage\thispagestyle{opener}\phantomsection\pdfbookmark[1]{#2}{bk.#3}\label{#3}\markboth{#4}{#4}%
+\noindent\partlabel{#1}\par\vspace{7pt}\parttitle{#2}\partline}
+\newcommand{\lesson}[1]{\par\addvspace{12pt}\noindent{\color{teal}\large\bfseries #1\par}\nobreak\vspace{2pt}\nobreak}
+\newcommand{\question}[1]{\par\addvspace{9pt}\noindent{\fontsize{14}{18}\selectfont\itshape\color{teal}#1\par}\vspace{5pt}}
+\newcommand{\sidenote}[1]{\par\addvspace{5pt}\noindent{\color{slate}\small #1\par}}
+\newenvironment{teach}{\begingroup\setlength{\parindent}{0pt}\setlength{\parskip}{6.4pt plus 1pt minus 1pt}\fontsize{11.7}{15.6}\selectfont\ignorespaces}{\par\endgroup}
+\newcommand{\route}[2]{\par\vfill\noindent{\color{line}\rule{\linewidth}{.6pt}}\par\nopagebreak
+\noindent\smallcap{TOOLS}\enspace{\small #1}\par\vspace{4pt}\noindent\smallcap{CONNECTION}\enspace{\small #2}\par}
+\newcommand{\linkpage}[1]{\hyperref[#1]{\pageref*{#1}}}
+\newcommand{\go}[2]{\hyperref[#1]{#2}}
+\newcommand{\topic}[2]{\par\addvspace{6pt}\noindent\textsf{\small\bfseries\color{teal}#1}\quad #2\par}
+\newcommand{\unitref}[1]{\hyperlink{section.#1}{\S#1}}
+\newcommand{\figline}[2]{\par\noindent{\small\textsf{\bfseries\color{copper}#1}\enspace\color{slate}#2\par}}
+\newcommand{\stopread}[2]{\par\Needspace{7\baselineskip}\addvspace{8pt}\noindent\smallcap{#1}\enspace #2\par\addvspace{5pt}}
+\newcommand{\trail}[2]{\par\addvspace{5pt}\noindent{\color{teal}\textsf{\small\bfseries #1}}\enspace #2\par}
+\newcommand{\indexline}[2]{\par\noindent\hangindent=1em\hangafter=1 #1\enspace #2\par}
+\newcommand{\colrule}{\par\vspace{6pt}\noindent{\color{line}\rule{\linewidth}{.6pt}}\par}
