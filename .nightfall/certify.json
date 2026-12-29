@@ -1,1 +1,5 @@
-{"unit":".nightfall/units/compiler-typed-smoke.json"}
+{
+  "inventory": "research/nightfall/determination-volume-ii-v03/coverage.json",
+  "mode": "diagnostics",
+  "distribution": "single"
+}
