@@ -62,6 +62,34 @@
       ]
     },
     {
+      "id": "price-regions",
+      "location": "p. 17, all prices and installation sizes",
+      "declarations": [
+        "VolumeII.Frontier.by_size",
+        "VolumeII.Frontier.one_never",
+        "VolumeII.Frontier.regions"
+      ]
+    },
+    {
+      "id": "copy-rule",
+      "location": "p. 27, prospective copying by mission",
+      "declarations": [
+        "VolumeII.CopyRule.continuity_copy",
+        "VolumeII.CopyRule.panel_counts",
+        "VolumeII.CopyRule.prospective"
+      ]
+    },
+    {
+      "id": "inspection-law",
+      "location": "p. 31, uniform private inspection and minimax mean",
+      "declarations": [
+        "VolumeII.Inspection.adaptive_lower",
+        "VolumeII.Inspection.minimax",
+        "VolumeII.Inspection.receipt",
+        "VolumeII.Inspection.uniform_mean"
+      ]
+    },
+    {
       "id": "exception-compression",
       "location": "p. 30, exceptional components and the binomial bound",
       "declarations": [
@@ -182,7 +210,9 @@
       "id": "page-017",
       "location": "Ch. 5, p. 17 · The price at which the design changes",
       "declarations": [
-        "VolumeII.ExactRisk.portfolios"
+        "VolumeII.ExactRisk.portfolios",
+        "VolumeII.Frontier.one_never",
+        "VolumeII.Frontier.regions"
       ]
     },
     {
@@ -263,6 +293,8 @@
       "id": "page-027",
       "location": "Ch. 9, p. 27 · Which results survive a change?",
       "declarations": [
+        "VolumeII.CopyRule.panel_counts",
+        "VolumeII.CopyRule.prospective",
         "VolumeII.ExactRisk.exact_table",
         "VolumeII.ExactRisk.qualification"
       ]
@@ -298,6 +330,9 @@
       "location": "Ch. 10, p. 31 · A surviving record still has to be found",
       "declarations": [
         "VolumeII.Evidence.gap_mean",
+        "VolumeII.Inspection.adaptive_lower",
+        "VolumeII.Inspection.minimax",
+        "VolumeII.Inspection.receipt",
         "VolumeII.Randomization.mean_gap",
         "VolumeII.Randomization.minimax_lower"
       ]
@@ -450,6 +485,8 @@
       "declarations": [
         "GSP.Nine.five_forced",
         "GSP.Nine.lower",
+        "R4.Nine.five",
+        "R4.Nine.forced",
         "VolumeII.Cases.wiring"
       ]
     },
@@ -465,9 +502,12 @@
       "id": "page-052",
       "location": "Ch. 16, p. 52 · The nine preparations",
       "declarations": [
+        "R4.Nine.misses",
+        "R4.Nine.mixedPrice",
         "VolumeII.Plant.continuation_iff",
         "VolumeII.Plant.distinct",
-        "VolumeII.Plant.nine_preparations"
+        "VolumeII.Plant.nine_preparations",
+        "VolumeII.Plant.old_menu"
       ]
     },
     {
@@ -483,7 +523,8 @@
       "location": "Ch. 17, p. 54 · The price of timing an intervention",
       "declarations": [
         "VolumeII.Network.phase_price",
-        "VolumeII.Plant.alignment"
+        "VolumeII.Plant.alignment",
+        "VolumeII.Plant.passive_budget"
       ]
     },
     {
@@ -491,6 +532,7 @@
       "location": "Ch. 17, p. 55 · Sixteen calls or eight",
       "declarations": [
         "VolumeII.Network.announced_price",
+        "VolumeII.Network.motion_with_free_waits",
         "VolumeII.Network.wait_optimal"
       ]
     },
@@ -820,6 +862,15 @@
       ]
     },
     {
+      "id": "support-volumeii-adaptiveorder",
+      "location": "Proof dependencies and finite checks in VolumeII.AdaptiveOrder",
+      "declarations": [
+        "VolumeII.Inspection.adaptive_path",
+        "VolumeII.Inspection.negative_path",
+        "VolumeII.Inspection.order_path"
+      ]
+    },
+    {
       "id": "support-volumeii-adjoint",
       "location": "Proof dependencies and finite checks in VolumeII.Adjoint",
       "declarations": [
@@ -928,6 +979,26 @@
         "VolumeII.Checked.at20",
         "VolumeII.Checked.atControl",
         "VolumeII.Checked.decoder_controls"
+      ]
+    },
+    {
+      "id": "support-volumeii-copyrule",
+      "location": "Proof dependencies and finite checks in VolumeII.CopyRule",
+      "declarations": [
+        "VolumeII.CopyRule.branch_const",
+        "VolumeII.CopyRule.exhaustive",
+        "VolumeII.CopyRule.factor",
+        "VolumeII.CopyRule.independent",
+        "VolumeII.CopyRule.input_channels",
+        "VolumeII.CopyRule.input_prior",
+        "VolumeII.CopyRule.input_signs",
+        "VolumeII.CopyRule.isolated",
+        "VolumeII.CopyRule.omit_continuity",
+        "VolumeII.CopyRule.omit_leaf",
+        "VolumeII.CopyRule.omit_sensor",
+        "VolumeII.CopyRule.reading_sum",
+        "VolumeII.CopyRule.scale_residual",
+        "VolumeII.CopyRule.unconditional_value"
       ]
     },
     {
@@ -1156,6 +1227,16 @@
       ]
     },
     {
+      "id": "support-volumeii-frontier",
+      "location": "Proof dependencies and finite checks in VolumeII.Frontier",
+      "declarations": [
+        "VolumeII.Frontier.crossing",
+        "VolumeII.Frontier.lookup",
+        "VolumeII.Frontier.minima",
+        "VolumeII.Frontier.slopes"
+      ]
+    },
+    {
       "id": "support-volumeii-gspnine",
       "location": "Proof dependencies and finite checks in VolumeII.GSPNine",
       "declarations": [
@@ -1201,6 +1282,19 @@
       "location": "Proof dependencies and finite checks in VolumeII.History",
       "declarations": [
         "VolumeII.History.conservation"
+      ]
+    },
+    {
+      "id": "support-volumeii-inspection",
+      "location": "Proof dependencies and finite checks in VolumeII.Inspection",
+      "declarations": [
+        "VolumeII.Inspection.exchange",
+        "VolumeII.Inspection.first_count",
+        "VolumeII.Inspection.fixed_update",
+        "VolumeII.Inspection.one_first",
+        "VolumeII.Inspection.relabel",
+        "VolumeII.Inspection.total_checks",
+        "VolumeII.Inspection.uniform_mass"
       ]
     },
     {
@@ -1277,7 +1371,6 @@
       "declarations": [
         "VolumeII.Plant.kernel",
         "VolumeII.Plant.local_card",
-        "VolumeII.Plant.old_menu",
         "VolumeII.Plant.onto"
       ]
     },
@@ -1500,10 +1593,6 @@
       "id": "support-volumeii-r4nine",
       "location": "Proof dependencies and finite checks in VolumeII.R4Nine",
       "declarations": [
-        "R4.Nine.five",
-        "R4.Nine.forced",
-        "R4.Nine.misses",
-        "R4.Nine.mixedPrice",
         "R4.Nine.one"
       ]
     },
@@ -1612,7 +1701,6 @@
         "VolumeII.Plant.branch_step",
         "VolumeII.Plant.duration",
         "VolumeII.Plant.one_visit",
-        "VolumeII.Plant.passive_budget",
         "VolumeII.Plant.phase_suffices",
         "VolumeII.Plant.pullback",
         "VolumeII.Plant.rotation",
@@ -2294,7 +2382,45 @@
     "VolumeII.Plant.silent_slot": "VolumeII.RegisterPrice",
     "VolumeII.Plant.widthY_iff": "VolumeII.RegisterPrice",
     "VolumeII.Plant.individual_iff": "VolumeII.RegisterPrice",
-    "VolumeII.Plant.register_price": "VolumeII.RegisterPrice"
+    "VolumeII.Plant.register_price": "VolumeII.RegisterPrice",
+    "VolumeII.Frontier.lookup": "VolumeII.Frontier",
+    "VolumeII.Frontier.minima": "VolumeII.Frontier",
+    "VolumeII.Frontier.by_size": "VolumeII.Frontier",
+    "VolumeII.Frontier.slopes": "VolumeII.Frontier",
+    "VolumeII.Frontier.crossing": "VolumeII.Frontier",
+    "VolumeII.Frontier.regions": "VolumeII.Frontier",
+    "VolumeII.Frontier.one_never": "VolumeII.Frontier",
+    "VolumeII.Inspection.receipt": "VolumeII.Inspection",
+    "VolumeII.Inspection.one_first": "VolumeII.Inspection",
+    "VolumeII.Inspection.exchange": "VolumeII.Inspection",
+    "VolumeII.Inspection.first_count": "VolumeII.Inspection",
+    "VolumeII.Inspection.total_checks": "VolumeII.Inspection",
+    "VolumeII.Inspection.uniform_mass": "VolumeII.Inspection",
+    "VolumeII.Inspection.uniform_mean": "VolumeII.Inspection",
+    "VolumeII.Inspection.relabel": "VolumeII.Inspection",
+    "VolumeII.Inspection.fixed_update": "VolumeII.Inspection",
+    "VolumeII.Inspection.minimax": "VolumeII.Inspection",
+    "VolumeII.CopyRule.exhaustive": "VolumeII.CopyRule",
+    "VolumeII.CopyRule.input_prior": "VolumeII.CopyRule",
+    "VolumeII.CopyRule.input_channels": "VolumeII.CopyRule",
+    "VolumeII.CopyRule.input_signs": "VolumeII.CopyRule",
+    "VolumeII.CopyRule.branch_const": "VolumeII.CopyRule",
+    "VolumeII.CopyRule.omit_sensor": "VolumeII.CopyRule",
+    "VolumeII.CopyRule.omit_leaf": "VolumeII.CopyRule",
+    "VolumeII.CopyRule.omit_continuity": "VolumeII.CopyRule",
+    "VolumeII.CopyRule.isolated": "VolumeII.CopyRule",
+    "VolumeII.CopyRule.factor": "VolumeII.CopyRule",
+    "VolumeII.CopyRule.reading_sum": "VolumeII.CopyRule",
+    "VolumeII.CopyRule.scale_residual": "VolumeII.CopyRule",
+    "VolumeII.CopyRule.unconditional_value": "VolumeII.CopyRule",
+    "VolumeII.CopyRule.independent": "VolumeII.CopyRule",
+    "VolumeII.CopyRule.continuity_copy": "VolumeII.CopyRule",
+    "VolumeII.CopyRule.prospective": "VolumeII.CopyRule",
+    "VolumeII.CopyRule.panel_counts": "VolumeII.CopyRule",
+    "VolumeII.Inspection.negative_path": "VolumeII.AdaptiveOrder",
+    "VolumeII.Inspection.order_path": "VolumeII.AdaptiveOrder",
+    "VolumeII.Inspection.adaptive_path": "VolumeII.AdaptiveOrder",
+    "VolumeII.Inspection.adaptive_lower": "VolumeII.AdaptiveOrder"
   },
   "replay_units": [
     {
@@ -2871,10 +2997,48 @@
         "VolumeII.Plant.silent_slot",
         "VolumeII.Plant.widthY_iff",
         "VolumeII.Plant.individual_iff",
-        "VolumeII.Plant.register_price"
+        "VolumeII.Plant.register_price",
+        "VolumeII.Frontier.lookup",
+        "VolumeII.Frontier.minima",
+        "VolumeII.Frontier.by_size",
+        "VolumeII.Frontier.slopes",
+        "VolumeII.Frontier.crossing",
+        "VolumeII.Frontier.regions",
+        "VolumeII.Frontier.one_never",
+        "VolumeII.Inspection.receipt",
+        "VolumeII.Inspection.one_first",
+        "VolumeII.Inspection.exchange",
+        "VolumeII.Inspection.first_count",
+        "VolumeII.Inspection.total_checks",
+        "VolumeII.Inspection.uniform_mass",
+        "VolumeII.Inspection.uniform_mean",
+        "VolumeII.Inspection.relabel",
+        "VolumeII.Inspection.fixed_update",
+        "VolumeII.Inspection.minimax",
+        "VolumeII.CopyRule.exhaustive",
+        "VolumeII.CopyRule.input_prior",
+        "VolumeII.CopyRule.input_channels",
+        "VolumeII.CopyRule.input_signs",
+        "VolumeII.CopyRule.branch_const",
+        "VolumeII.CopyRule.omit_sensor",
+        "VolumeII.CopyRule.omit_leaf",
+        "VolumeII.CopyRule.omit_continuity",
+        "VolumeII.CopyRule.isolated",
+        "VolumeII.CopyRule.factor",
+        "VolumeII.CopyRule.reading_sum",
+        "VolumeII.CopyRule.scale_residual",
+        "VolumeII.CopyRule.unconditional_value",
+        "VolumeII.CopyRule.independent",
+        "VolumeII.CopyRule.continuity_copy",
+        "VolumeII.CopyRule.prospective",
+        "VolumeII.CopyRule.panel_counts",
+        "VolumeII.Inspection.negative_path",
+        "VolumeII.Inspection.order_path",
+        "VolumeII.Inspection.adaptive_path",
+        "VolumeII.Inspection.adaptive_lower"
       ],
       "statement_module": "Statements",
-      "statement_sha256": "200606c18b25c80252e1ba141342f8f210a10acc128f7f4689570728693df449",
+      "statement_sha256": "ce2d4e0c87fc042c14397e8e5a1afc3047df46998666c7df5dfa6fb7505a68ed",
       "statement_types": {
         "VolumeII.Bench.conclude": "VolumeII.Bench.volumeClaim001",
         "VolumeII.Bench.adversary": "VolumeII.Bench.volumeClaim002",
@@ -3443,13 +3607,53 @@
         "VolumeII.Plant.silent_slot": "VolumeII.Plant.volumeClaim565",
         "VolumeII.Plant.widthY_iff": "VolumeII.Plant.volumeClaim566",
         "VolumeII.Plant.individual_iff": "VolumeII.Plant.volumeClaim567",
-        "VolumeII.Plant.register_price": "VolumeII.Plant.volumeClaim568"
+        "VolumeII.Plant.register_price": "VolumeII.Plant.volumeClaim568",
+        "VolumeII.Frontier.lookup": "VolumeII.Frontier.volumeClaim569",
+        "VolumeII.Frontier.minima": "VolumeII.Frontier.volumeClaim570",
+        "VolumeII.Frontier.by_size": "VolumeII.Frontier.volumeClaim571",
+        "VolumeII.Frontier.slopes": "VolumeII.Frontier.volumeClaim572",
+        "VolumeII.Frontier.crossing": "VolumeII.Frontier.volumeClaim573",
+        "VolumeII.Frontier.regions": "VolumeII.Frontier.volumeClaim574",
+        "VolumeII.Frontier.one_never": "VolumeII.Frontier.volumeClaim575",
+        "VolumeII.Inspection.receipt": "VolumeII.Inspection.volumeClaim576",
+        "VolumeII.Inspection.one_first": "VolumeII.Inspection.volumeClaim577",
+        "VolumeII.Inspection.exchange": "VolumeII.Inspection.volumeClaim578",
+        "VolumeII.Inspection.first_count": "VolumeII.Inspection.volumeClaim579",
+        "VolumeII.Inspection.total_checks": "VolumeII.Inspection.volumeClaim580",
+        "VolumeII.Inspection.uniform_mass": "VolumeII.Inspection.volumeClaim581",
+        "VolumeII.Inspection.uniform_mean": "VolumeII.Inspection.volumeClaim582",
+        "VolumeII.Inspection.relabel": "VolumeII.Inspection.volumeClaim583",
+        "VolumeII.Inspection.fixed_update": "VolumeII.Inspection.volumeClaim584",
+        "VolumeII.Inspection.minimax": "VolumeII.Inspection.volumeClaim585",
+        "VolumeII.CopyRule.exhaustive": "VolumeII.CopyRule.volumeClaim586",
+        "VolumeII.CopyRule.input_prior": "VolumeII.CopyRule.volumeClaim587",
+        "VolumeII.CopyRule.input_channels": "VolumeII.CopyRule.volumeClaim588",
+        "VolumeII.CopyRule.input_signs": "VolumeII.CopyRule.volumeClaim589",
+        "VolumeII.CopyRule.branch_const": "VolumeII.CopyRule.volumeClaim590",
+        "VolumeII.CopyRule.omit_sensor": "VolumeII.CopyRule.volumeClaim591",
+        "VolumeII.CopyRule.omit_leaf": "VolumeII.CopyRule.volumeClaim592",
+        "VolumeII.CopyRule.omit_continuity": "VolumeII.CopyRule.volumeClaim593",
+        "VolumeII.CopyRule.isolated": "VolumeII.CopyRule.volumeClaim594",
+        "VolumeII.CopyRule.factor": "VolumeII.CopyRule.volumeClaim595",
+        "VolumeII.CopyRule.reading_sum": "VolumeII.CopyRule.volumeClaim596",
+        "VolumeII.CopyRule.scale_residual": "VolumeII.CopyRule.volumeClaim597",
+        "VolumeII.CopyRule.unconditional_value": "VolumeII.CopyRule.volumeClaim598",
+        "VolumeII.CopyRule.independent": "VolumeII.CopyRule.volumeClaim599",
+        "VolumeII.CopyRule.continuity_copy": "VolumeII.CopyRule.volumeClaim600",
+        "VolumeII.CopyRule.prospective": "VolumeII.CopyRule.volumeClaim601",
+        "VolumeII.CopyRule.panel_counts": "VolumeII.CopyRule.volumeClaim602",
+        "VolumeII.Inspection.negative_path": "VolumeII.Inspection.volumeClaim603",
+        "VolumeII.Inspection.order_path": "VolumeII.Inspection.volumeClaim604",
+        "VolumeII.Inspection.adaptive_path": "VolumeII.Inspection.volumeClaim605",
+        "VolumeII.Inspection.adaptive_lower": "VolumeII.Inspection.volumeClaim606"
       },
       "statement_sources": {
         "Nightfall": "e276500d977ceb50dfca00e0968311be324214752e0564cb501c3dd005a8761c",
-        "Statements": "200606c18b25c80252e1ba141342f8f210a10acc128f7f4689570728693df449",
+        "OriginalTargets": "ea668e0b91529ea685264cb21a9777283e637afd5819cbbf5db3c454ed79b849",
+        "Statements": "ce2d4e0c87fc042c14397e8e5a1afc3047df46998666c7df5dfa6fb7505a68ed",
         "VolumeII": "c4cd148acba5f72a79141dd73c69c98643b86c2438b872a5b73eb55957d8ab8d",
         "VolumeII.Accept": "7b41c76d374fd1af4900040df66694b853b50c33b28a6a4c770c9c20bc849dfd",
+        "VolumeII.AdaptiveOrder": "f05e32458565e6a2345ca0fb34dd4c7a241ce612d1789f0a7f8b2d6de80e4d7e",
         "VolumeII.Adjoint": "d79eb0b4d5764b016ac2d0868de24610e66a5e2bec889598b92faa0603219b96",
         "VolumeII.Alarm": "b1e44e51787f379358971544dabf9c216e0927333fd251641ce0287e94e4b9da",
         "VolumeII.Allocation": "9d0ee6bccc162fa5a78fe67e05bfdbee881db0a2fed55db98d344f113be62b29",
@@ -3465,6 +3669,7 @@
         "VolumeII.Complete": "50cba2739899ed86bbfe307f52b5d46e0505be7df85e1973af5606918153cf66",
         "VolumeII.Contacts": "122619945da6156db00ddf910ff03c0b292ebe12752703faf80ea61e069a229e",
         "VolumeII.Control": "9c69fab438fadcf8d9ebc0fc073515732732d1e2eaae090ad3a7d8219ac6c7a9",
+        "VolumeII.CopyRule": "0454f721088b7a9c19d913199f1cac87fc25f2c1aa3e89addb54934c9b6e37b3",
         "VolumeII.Covering": "7d16e5c7e35f8b095ce421a103d2ba873f72d6f7a56b8aac8e7c024e9c1ca754",
         "VolumeII.Critical": "ef72bd7fdd362c7b31af1b0ccae4a60d6328d01bab8bce5da513859a58fabd83",
         "VolumeII.Cuts": "075233d2ac769035d98ab0acc0e94e0ae58e7d8b5622c42207cde5aeb37bf6c2",
@@ -3491,10 +3696,12 @@
         "VolumeII.Feedback": "8d4c9c154a8b260ae9a7cc58243fa36a76fec02d02149c3db3548e7b4a338217",
         "VolumeII.FiniteReview": "3975a507e193d76df29caedefb1cb8b48acf412b6c0366f1c452e7b455bcfd3c",
         "VolumeII.Forest": "500308d7301c6848cb35a88c830df0db470abb68c774ebbba23eae5d13760b05",
+        "VolumeII.Frontier": "1b94d7ae7ef53748b394d9df2db706da65cf631990efd790383a9ff352897435",
         "VolumeII.GSPNine": "b6faca7ce090f8a719ba3e0fc14467b89bfec5f7bef1c4aa0523d2e7823f37be",
         "VolumeII.GSPSchedules": "6ec7fb560f737f815010999b32dc5fdd775b40b01c33e4e2e2aa852878798c9f",
         "VolumeII.GraphBacklog": "97ff60ce14ad797efd16ba62c5e1121a28173009e5c22331c56c94d6fbbbf050",
         "VolumeII.History": "50476e70bd278d7df87474c5dd72dd7238d7527a9b5dc5818d1adbb577161dda",
+        "VolumeII.Inspection": "4ecb05f67ee982e9232d22c74e55384e39b2b8623d2fd568a6fe8b76ca1ac39e",
         "VolumeII.Interface": "6bd7373209c69c9132fd181f0ddd31c1837a4f3ce20f309aecc4a7852573866d",
         "VolumeII.Interrogation": "80f6fd4926daf403f9b860d37c29de70106c19dab9355eff77b5c4cdb535f2b9",
         "VolumeII.Inverse": "f95389910fe51bb468ea8da3aa0f416124c351f27a85ec66d6f37512ef59bb2d",
@@ -3509,7 +3716,7 @@
         "VolumeII.Modes": "6f5d74c0abc1bcd5217b547fe5f6cce3f47e8c00ac574cdb78211ee8611fd974",
         "VolumeII.Motion": "7126a7e91e61f99750953d3dc6bec455574f915d0dd46c87d8465f4608296d35",
         "VolumeII.MotionData": "0707bcb303100dd782b124c0199be0922dfbd9f9f099ca26405b15afc3f7ab8d",
-        "VolumeII.MotionUniform": "9d24621e1a61e8bec20ce06b6aa7086b207081db8c0e861074e68a28ae2aaa8a",
+        "VolumeII.MotionUniform": "e0eafa7fe096787a02b5f039bcb73e08c6685815b3215f476369d4d83e209496",
         "VolumeII.Notice": "a8b4e905267154191a2c52cf95fc1c823dec81448200e7dfb64e28e47ec0a6fa",
         "VolumeII.NoticeUniform": "5ea418cad855dac2ca3c3ba9fcfa775a62a070b508e8a54646d6ef9c32fbfb39",
         "VolumeII.Observation": "b2ae9c874b4644aa82e60a8d7046548e959d504926417f9044b679262d6bbf7b",
@@ -3534,7 +3741,7 @@
         "VolumeII.Ranked": "79125ca33cfa5c2ff56a05be3f1e196db7141a364db014c391ceb8076f11188f",
         "VolumeII.RecordRank": "e431861986f0517d5ebcb3dea77ccbf9fde94a8723149a68e9ee506179d2bf6b",
         "VolumeII.Reduction": "db2a86d334708304d3a244d66b333dc8899c1958c79998e743c0264e615bfa0e",
-        "VolumeII.RegisterPrice": "9f8b418a6d8f78c259c05b68c5be60696560ac802a56f0e15b821abe3b183170",
+        "VolumeII.RegisterPrice": "ad0a51818ddeff8fd567c243c4388d44254c53c78073008f9c812cd3ba5691ad",
         "VolumeII.Replay": "20c045b3645e987d8e436444cb09f0ce87e622e84cb73a7cab75c58c0c903062",
         "VolumeII.Reports": "f350e886f5c25a4d91fbeebc38a1925b46e975bd3bf0283a3f406878dffa2b89",
         "VolumeII.RigData": "4241ec56bbc6a8d3da6265ad7ac24192f04f61ddfc9bb12b11066b63b461f808",

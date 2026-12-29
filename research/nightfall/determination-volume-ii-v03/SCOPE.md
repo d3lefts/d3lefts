@@ -4,7 +4,7 @@ Devin J. Wright · NIGHTFALL Research · The Dynamics of Evolving Systems, editi
 
 The reference PDF has SHA-256 `7f3037f0fc8638e0e8b8a2a2d9542da162b56caf80a85b43bdc3707818f407d8`. The earlier local Lean 4.36.0 companion has SHA-256 `6c03bba1c9f1871435e38626ef1979070832256bf0587f043edae448a3be02b3`. This working branch uses the repository's unchanged compiler lock. No paper files or device logs are included.
 
-The review map in coverage.json distinguishes the six numbered results, the page links and the supporting formal lemmas. A page link identifies a theorem used there. The exact formal target of each entry appears in project/Statements.lean. All referenced definitions and original sources are locked as well. The GitHub workflow checks project/Main.lean and the complete import graph. Diagnostics are provisional. A remote proof receipt requires successful fresh kernel replay and the named axiom and type audit.
+The review map in coverage.json distinguishes the six numbered results, the page links and the supporting formal lemmas. A page link identifies a theorem used there. The exact formal target of each entry appears in project/OriginalTargets.lean and project/Statements.lean. All referenced definitions and original sources are locked as well. The GitHub workflow checks project/Main.lean and the complete import graph. Diagnostics are provisional. A remote proof receipt requires successful fresh kernel replay and the named axiom and type audit.
 
 ## Scope of the numbered claims
 

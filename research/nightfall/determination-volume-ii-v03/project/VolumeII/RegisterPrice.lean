@@ -34,11 +34,11 @@ theorem widthY_iff (R : Finset T) (j : J) (d : ℕ) :
   · subst j
     by_cases k : ∃ r ∈ R, r ≠ 0
     · obtain ⟨v,hv,nv⟩ := k
-      rw [widthY,if_pos rfl,if_pos (show ∃ r ∈ R, r ≠ 0 from ⟨v,hv,nv⟩),repair,if_pos rfl]
+      rw [widthY,ite_eq_left rfl,ite_eq_left (show ∃ r ∈ R, r ≠ 0 from ⟨v,hv,nv⟩),repair,ite_eq_left rfl]
       exact ⟨fun a _ _ _ => a,fun p => p v hv nv⟩
-    · rw [widthY,if_pos rfl,if_neg k,repair,if_pos rfl]
+    · rw [widthY,ite_eq_left rfl,ite_eq_right k,repair,ite_eq_left rfl]
       exact ⟨fun _ r a u => (k ⟨r,a,u⟩).elim,fun _ => Nat.zero_le _⟩
-  · rw [widthY,if_neg h,repair,if_neg h]
+  · rw [widthY,ite_eq_right h,repair,ite_eq_right h]
     exact ⟨fun a _ _ _ => a,fun p => p 1 (mem_univ 1) one_ne_zero⟩
 
 theorem individual_iff (R : Finset T) (c : ℕ) (b x y : J → ℕ) :
@@ -83,7 +83,7 @@ theorem individual_iff (R : Finset T) (c : ℕ) (b x y : J → ℕ) :
     refine ⟨congrFun e ⟨0,hc⟩,rfl,?_⟩
     intro r i j m
     by_cases z : r = 0
-    · simp [row,z]
+    · simp [row,pack,z]
     · have hh := (widthY_iff R j _).mp (hy j) r ((calendar R j r).mpr ⟨i,m⟩) z
       have ew : w j = w' j := congrFun (h j) ⟨0,hh⟩
       simp [row,pack,ew]
@@ -91,6 +91,7 @@ theorem individual_iff (R : Finset T) (c : ℕ) (b x y : J → ℕ) :
 def totalWidth (c : ℕ) (b x y : J → ℕ) :=
   c + (∑ j, b j) + (∑ j, x j) + ∑ j, y j
 
+set_option maxHeartbeats 3000000
 theorem register_price (R : Finset T) :
     IsLeast {n | ∃ c b x y, Individual R c b x y ∧ n = totalWidth c b x y}
       (if ∃ r ∈ R, r ≠ 0 then 235 else 234) := by
@@ -111,7 +112,12 @@ theorem register_price (R : Finset T) :
   constructor
   · exact ⟨1,(fun _ => 1),(fun _ => 1),widthY R,(individual_iff ..).mpr
       ⟨le_rfl,fun _ => le_rfl,fun _ => le_rfl,fun _ => le_rfl⟩,rfl⟩
-  · rintro n ⟨c,b,x,y,h,rfl⟩
+  · intro n hn
+    change ∃ c b x y, Individual R c b x y ∧ n = totalWidth c b x y at hn
+    obtain ⟨c,b,x,y,h,hn⟩ := hn
+    rw [hn]
+    change totalWidth 1 (fun _ => 1) (fun _ => 1) (widthY R) ≤ totalWidth c b x y
+    unfold totalWidth
     obtain ⟨a,d,e,f⟩ := (individual_iff ..).mp h
     exact Nat.add_le_add (Nat.add_le_add (Nat.add_le_add a
       (sum_le_sum fun j _ => d j)) (sum_le_sum fun j _ => e j))

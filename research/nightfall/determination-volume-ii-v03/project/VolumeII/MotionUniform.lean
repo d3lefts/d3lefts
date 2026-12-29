@@ -14,8 +14,13 @@ theorem execute_planPhases (h : History) :
   | cons p h ih =>
     simp only [execute, planPhases, List.flatMap_cons, List.map_append,
       List.map_cons, List.flatten_cons, List.map_map] at ih ⊢
-    rw [List.map_append]
-    exact congrArg (fun rest : List T => (p.1.map fun q => (q.1 : T)) ++ rest) ih
+    have append_phases (w v : Cuts.Plan) :
+        planPhases (w ++ v) = planPhases w ++ planPhases v := by
+      induction w with
+      | nil => rfl
+      | cons a w rest => exact congrArg (List.cons (a.1 : T)) rest
+    exact (congrArg (fun rest : List T => planPhases p.1 ++ rest) ih).trans
+      (append_phases p.1 (h.map Prod.fst).flatten).symm
 
 /-- The candidate plan, the pre-call delays and the trailing delay are
 all fixed before the choice of any outage history. -/
