@@ -1,0 +1,8 @@
+{
+  "centered tensor coordinate": 18000,
+  "centered tensor witness": 2000,
+  "lattice zonotope primal/dual": 16842,
+  "rank filtration": 600,
+  "rational exponent inequalities": 9559
+}
+Total 47001 exact checks (counts by category; not a full proof replay)

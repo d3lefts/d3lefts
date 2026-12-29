@@ -1,0 +1,314 @@
+{
+  "repository": "constantterm/gln",
+  "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+  "tree": "67b01c7c25b2ab0d38bded4db7c131a31dd541ce",
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "comparator": {
+    "challenge": "Challenge",
+    "solution": "Results.All",
+    "theorems": 3858,
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "enable_nanoda": false
+  },
+  "verification": "42 fetched raw text files; all computed Git blob IDs and byte counts matched pinned GitHub directory metadata. These are source custody checks, not Lean verification.",
+  "files": [
+    {
+      "path": "Results/Main.lean",
+      "bytes": 38616,
+      "sha256": "599bf0ba865b92d95304347f4a60b05341647eb760510a9b2c9b4d1a0bef1cca",
+      "git_blob": "2656a8af4d243dc204415bd633aab71118518c4c",
+      "git_blob_verified": true
+    },
+    {
+      "path": "Results/Definitions.lean",
+      "bytes": 4042,
+      "sha256": "ad876bfd99454992b0796607c7d9cbe0b6a5a7845fb533d580872ce585e5178e",
+      "git_blob": "538fedee4bd42961ccac35ed9d5303ee883b03bc",
+      "git_blob_verified": true
+    },
+    {
+      "path": "Results/Beyond.lean",
+      "bytes": 1241,
+      "sha256": "3123248fccb7d39abd9b45f56c510debce686fa55212b295001c4a68e28dc6d0",
+      "git_blob": "037987e9b317d168ae7cc07abd02d4ddd1f058bc",
+      "git_blob_verified": true
+    },
+    {
+      "path": "Results/All.lean",
+      "bytes": 180,
+      "sha256": "5e06307a29007d5d3f038dfef0f72e837328d366117ba50e7fd69474e2d4022d",
+      "git_blob": "045bd272daf70bcd20cc291c62c420de16fd23b3",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Signature.lean",
+      "bytes": 13168,
+      "sha256": "270e17bf9d71d25de8587cf5d71cb5d4101556b0cc129ed52b7f11e3aa8534e2",
+      "git_blob": "765993eb952db00a1634e3a7a9ffef3446595797",
+      "git_blob_verified": true
+    },
+    {
+      "path": "lean-toolchain",
+      "bytes": 25,
+      "sha256": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+      "git_blob": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5",
+      "git_blob_verified": true
+    },
+    {
+      "path": "lake-manifest.json",
+      "bytes": 3533,
+      "sha256": "204a869a4f504fc120c8a0a5d3634062f7e1f058826c0095786987bf63ad762e",
+      "git_blob": "92087ee0fd45e8dbeebb55e1f2fd1e64b8a3c5c5",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/Main.lean",
+      "bytes": 6186,
+      "sha256": "06a17a8e388a16ca5bcae21291fbceaee23644cb240cc83a751262ead72f5db0",
+      "git_blob": "22edc1c8b56d78ca2e4357333c334e88f383f606",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/RiemannHypothesisAndCodes.lean",
+      "bytes": 2082,
+      "sha256": "9957a30e2c37dec5fd3c6b391e5d7388abe0a8f6cc4dd815acf199ba80ef7c53",
+      "git_blob": "932d1ba6e21cc2186a1ddd043a93d3823b0aa4c5",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/Defs/Code.lean",
+      "bytes": 2405,
+      "sha256": "5f142bd3538d7686b1431b26a4babb59d6d56368652d5b08f358af26b4bc8e91",
+      "git_blob": "61c0548688bf00da7d8a77700d02829034b03d46",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/Defs/TensorSubobjectAxioms.lean",
+      "bytes": 5898,
+      "sha256": "32b17fa08ec5bdd2d1a2ea53bf284c6d29fa160c47b6fff2e474224b1ca3d312",
+      "git_blob": "dd4354963601acf62fe953c925cb74bff00e4afc",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/Defs/FactorExchange.lean",
+      "bytes": 566,
+      "sha256": "e5578d012de55183d351048b3e3f05daff01110cfddde200a01b34c777ffdee2",
+      "git_blob": "147172efe7a5a7dd492cfd29f65cd987be5fc821",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/Statement/MainTheorems.lean",
+      "bytes": 3268,
+      "sha256": "583bea14e67a75aeb5f3325b6e0b60f5baa1afd493bc90b57e61db3ba6ab68de",
+      "git_blob": "0055cf75fb72e14d297288985cd10568bae86dee",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/Statement/Category.lean",
+      "bytes": 2964,
+      "sha256": "e419355e219db302b32ae2e23113fe006f2c797281437c038241a20e9c7d4778",
+      "git_blob": "e837970cacb4e92d13032fd702b86b711d0745a6",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/Statement/Coherence.lean",
+      "bytes": 5257,
+      "sha256": "fb98c34a6ce1b2aa6092418fd41d286603063636af07ce19a830dc927f0d0d43",
+      "git_blob": "5cfdfc199fe8d6dd4304f05f6563656fab5f4815",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/MotivesFromCodes.lean",
+      "bytes": 2675,
+      "sha256": "ab0a21bd2ca1d2ceafef3daaedd8a2af256ae3affaadcb6e23787aed6a36a452",
+      "git_blob": "a3de4168496064c4027ac7fc241b1ac37348ff97",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/Assembly/RiemannHypothesis.lean",
+      "bytes": 892,
+      "sha256": "f50378ee29bbd3a8205aeb137a6c01c32db3e809dd6a3fa4eacb715589956f0a",
+      "git_blob": "72f43b5d5de4046e8eac92936db156e001704a84",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/Assembly/HypothesisComparison.lean",
+      "bytes": 3985,
+      "sha256": "01323cd26e3fcdcadc974f22e2cb27c5ae04064b560658a0daf19d016d226d6e",
+      "git_blob": "31030c99596448209c6fff5e71ed86759761e089",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/Assembly/CriticalLine.lean",
+      "bytes": 2926,
+      "sha256": "cfe77ab22489ca19b453ff55fec280448e8106e491a1a7f4428776e06ac1966e",
+      "git_blob": "a58a7a986f74a043bdf44f9bd340c2b3aa68e91a",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/Assembly/GatesAndCharges.lean",
+      "bytes": 6045,
+      "sha256": "b18d4cd8adb4701ca657a8ff9cf9ed95786f26b426906e5dd4104ae80666fabc",
+      "git_blob": "67079a8303436b201cee352b108fbcd4ee27bc67",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/Categories/Main.lean",
+      "bytes": 1940,
+      "sha256": "bdda6073705990c2f0309c7a89c0251d60f0b0b3c8e429df72e1567ded582ca1",
+      "git_blob": "d77226228b168079ce8b4452f09958d0347e0f3b",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/Cube/Main.lean",
+      "bytes": 763,
+      "sha256": "e338af78eddeaf2091d2e22730758c1fd5024a4a6e4fe90c8b168b4a460fb13b",
+      "git_blob": "4eed878e9a8624e892d6727d24bab91d754e4cf3",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/Theta/Main.lean",
+      "bytes": 3179,
+      "sha256": "59e824108c0b0bb6dfa6f30174e8617c857117e6ff150292a05d6f5cf36dbdaf",
+      "git_blob": "bc110e0bc338bf8187b4b0adcc7811f1fd84143b",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/Theta/WeilInequality.lean",
+      "bytes": 3451,
+      "sha256": "7e290fe4799d22364e482549e40ef36f5d82985b6aea33fcd34db53b7feb5425",
+      "git_blob": "a0c97a1eff290e42257fe95fffb8fa49ccdfbb4a",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/CostComplexityMeasures/Main.lean",
+      "bytes": 1709,
+      "sha256": "e7cdbe45a6983fb9e7791466e0c3d83b8030c58dd07cd0f1977ff1e4986d7c32",
+      "git_blob": "0aaa2c4a565ca6c632dc2182eb1a60b50d8716a5",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/CostComplexityMeasures/Defs.lean",
+      "bytes": 6843,
+      "sha256": "f92d2900e294416d6039f02ce5a0aa27a84bd8779ad20d16d0beab8b8902b1c0",
+      "git_blob": "c598b0d9f6acf11ea917cf4a28483b0a573f84a5",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/Assembly/CurveTheorems.lean",
+      "bytes": 6369,
+      "sha256": "7529b7494ea35266ca422747df54efe591d690991ec10e92c8d5777f9a8c04c1",
+      "git_blob": "b2c61431a6b23ad2ad4594f20076d002d1d64564",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/CostComplexityMeasures/SupportingFunctionalsPrice/Main.lean",
+      "bytes": 7716,
+      "sha256": "dc9333ced5b58c4663bd80431d8a42ed726bcde0ea0586defc9c8433b4990d40",
+      "git_blob": "8cfae23c45f902705084e040ee7c4bf6c66fdc6d",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/CostComplexityMeasures/SupportingFunctionalsPrice/MainTheorem.lean",
+      "bytes": 8199,
+      "sha256": "3a71406635531cfb5aff0245110d51bbd623562b0391838ace86e9ccfd6c1f58",
+      "git_blob": "0bb474d780f8ce49f0703b584c223ae465e655af",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/CostComplexityMeasures/ApproximateSpans/BohrTransference.lean",
+      "bytes": 10639,
+      "sha256": "515eb7944362c7b1be84aa60dede950c19e42a2aac2184ea5d59ea10d2d4895f",
+      "git_blob": "eb23fc79a95bada5ef48a95b7042aadb3e2a243b",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/CostComplexityMeasures/ApproximateSpans/TensorProduct.lean",
+      "bytes": 3014,
+      "sha256": "9fb6c6c15955b13d7f28bb87a43a67fff4581df2bd662e02f758eb60d5417aea",
+      "git_blob": "a5a0133182d0f2ad4e0262b861955d1fa0110ac0",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/PlanarCrossing/Main.lean",
+      "bytes": 1193,
+      "sha256": "b2a7bc44539e28605887e289e79eda4f83c0d860da6b9aea2887eb1cc1d21661",
+      "git_blob": "4b8d13d224624c96d6b08bb8e5a13c084957d01e",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/PlanarCrossing/Defs.lean",
+      "bytes": 2113,
+      "sha256": "f7ca87c4938e8acf90b78250693eb150cadd136c5328b57d9d1ba34e7bbaff54",
+      "git_blob": "a47fd2c35189496e7cca073688e66c3c499b854c",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/PlanarCrossing/CompressionStatements.lean",
+      "bytes": 7268,
+      "sha256": "9107c590a85a82154811605a16faebf1ea752021143894f8eaabe78876b4174e",
+      "git_blob": "1d29c5ebaadc432cddec65d2e91c0a26ad406242",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/PlanarCrossing/ApproximateSpans.lean",
+      "bytes": 13787,
+      "sha256": "cfeed6f7b4cf03a91d2e1522ea9c9bb22eaa2fd272e24819e07fe6e6f542cf70",
+      "git_blob": "76e8dad71963a7ee5aba8762a097d3b6b7a137f0",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/Theta/Continuity.lean",
+      "bytes": 11456,
+      "sha256": "9bda009084bb72bb1ce9e9044cca2c527291fabeb08b5202d79a3abd211c5f9f",
+      "git_blob": "3cbb4fe07ba772243567f3291ca7e55a26cc39d2",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/Theta/FaithfulCodes.lean",
+      "bytes": 9231,
+      "sha256": "648cd3df3d3be8794538358fe13ef3d9899fa077ef507e59db9ae97b0514d611",
+      "git_blob": "7cad905fc72b198462bbb7a5dd84c5e413b82154",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/Theta/ThetaCode.lean",
+      "bytes": 14508,
+      "sha256": "ad8e2b7b13d8c2d967930c8d9745775100365df3fb2270c3d350f35a3decf83c",
+      "git_blob": "30f0af6585c3d6bd071d867479ea7637dcfd0a79",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/Statement/Curves.lean",
+      "bytes": 5463,
+      "sha256": "2d1604bb711c340049961aeb9f0116a5db6cff7137c97277d5bef03389ac3ced",
+      "git_blob": "ed8b3bec084dc3a75aad6c2eabbc74c6207a753b",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/Foundations/Statement/Codes.lean",
+      "bytes": 4865,
+      "sha256": "45d6867b7efd6c5e62ea725d1840e48e05b98f7ed93e516aa11258c952ca9c5d",
+      "git_blob": "faf7e6c39de64f7d8088831165660db682dc988b",
+      "git_blob_verified": true
+    },
+    {
+      "path": "GaussianModel/FormsAsCovers/Statement.lean",
+      "bytes": 2625,
+      "sha256": "f563d3c842037b13466752bf96ccd625aa4e7e22e16689eec053724ae86fa5f5",
+      "git_blob": "321acf4f0b8339f8e08cc11195b9303399b23df7",
+      "git_blob_verified": true
+    },
+    {
+      "path": "Results/AllFields/TensorMotives/Main.lean",
+      "bytes": 1933,
+      "sha256": "48b5271971fa4326d089b5c99cf1a658705f93e881007af0b467ea39e5c8cec9",
+      "git_blob": "ade672da37c505f41eee268ad3ff9accffd4dbe2",
+      "git_blob_verified": true
+    }
+  ]
+}

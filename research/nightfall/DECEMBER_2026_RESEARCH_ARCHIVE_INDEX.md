@@ -83,6 +83,8 @@ Retained source manifests verify only exact selected archive members, not absent
 
 - [2026-12-28 Banthia — fast Collatz trajectory density](external-ingestions/2026-12-28_BANTHIA_COLLATZ_DENSITY.md): pinned exact Lean endpoints and ongoing comparator; 541 published trajectories independently matched, 5,000 dual-clock checks, 9,997 finite bands, and deterministic last-boundary certificate quotient checked on 700 finite maps. [Independent controls](external-methods/collatz-density-20261228/independent_checks.py); no independent full Lean replay or Collatz conjecture claim.
 
+- [2026-12-29 GLN: planar crossing, cost, arithmetic realization](external-ingestions/2026-12-29_CONSTANTTERM_GLN.md): pinned 42 source files; exact near-span lattice filtration and conditional improvement of the tensor transference exponent 70→15, 47,001 finite controls; no independent full Lean build.
+
 ## Additional already-indexed external-methods and transfer work
 
 - [Polynomial arithmetic and observation](external-methods/polynomial-arithmetic-observation-20261208/README.md): MathOverflow 21003 and 9731, Poonen, Bresciani, Rawson, Xiao–Yamagishi and Xiao. Historical initial status preserved; the Dec14 Alpöge corpus note now reconciles the newer reported source verification.
