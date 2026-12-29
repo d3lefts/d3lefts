@@ -17,6 +17,8 @@ The review map in coverage.json distinguishes the six numbered results, the page
 | 69–75 | Theorem 20.1 gives the six moving-outage prices. The delays precede the history quantifier. Each stationary block disables at most four of eight labels. |
 | 90 | Theorem 24.1 charges 233 plus the smaller of two and the number of restored phases. Initialization, public-clock updates and output use one fixed memory alphabet. |
 
+Pages 30 and 39 use explicit residual selection, finite stabilization and losing certificates. Page 91 prices all 235 physical register messages individually. The outside cost follows from the continuation test and the installed calendar.
+
 The running backlog on p. 44 uses paths from the specified start vertex and permits parallel edges. The bound covers the offered load above service. Proposed interventions, data provenance, external literature, fitted numerical estimates and translation from a device into its model remain separate from the Lean propositions. The supplied synthetic laws, historical observations and decimal test results are fixed inputs. Formal replay alone does not grant an external referee sign-off.
 
 The hydraulic measurements underlying the derived comparisons are from Helwig, Pignanelli and Schütze, [Condition monitoring of hydraulic systems](https://doi.org/10.24432/C5CW21), UCI, 2015, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). NIGHTFALL selected stable cycles, fitted estimators and computed the comparisons.

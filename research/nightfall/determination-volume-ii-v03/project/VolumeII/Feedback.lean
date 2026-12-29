@@ -69,7 +69,7 @@ theorem visits {n : ℕ} (a b : ℕ → X) (h : 0 < n) :
   · exact fun e => ⟨fun q _ => e q,fun q _ => by rw [e q,e (q-n)]⟩
   · rintro ⟨f,r⟩ q
     induction q using Nat.strong_induction_on with
-    | ind q ih =>
+    | _ q ih =>
       by_cases l : q < n
       · exact f q l
       · have e := r q (by omega)

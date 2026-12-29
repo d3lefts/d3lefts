@@ -44,7 +44,7 @@ theorem characterize (h : Pattern) (n : ℕ) (hn : 78 ≤ n) (z w : State) :
     have k : tailK h n (initial z) = tailK h n (initial w) := congrArg (fun p => p.2.val) eq
     intro i l
     induction i using Nat.strong_induction_on with
-    | ind i ih =>
+    | _ i ih =>
       cases i with
       | zero => exact c
       | succ i =>

@@ -14,6 +14,7 @@ theorem execute_planPhases (h : History) :
   | cons p h ih =>
     simp only [execute, planPhases, List.flatMap_cons, List.map_append,
       List.map_cons, List.flatten_cons, List.map_map] at ih ⊢
+    rw [List.map_append]
     exact congrArg (fun rest : List T => (p.1.map fun q => (q.1 : T)) ++ rest) ih
 
 /-- The candidate plan, the pre-call delays and the trailing delay are

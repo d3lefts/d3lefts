@@ -2,6 +2,8 @@ import Nightfall
 import VolumeII.NoticeUniform
 import VolumeII.MotionUniform
 import VolumeII.GraphBacklog
+import VolumeII.FiniteReview
+import VolumeII.RegisterPrice
 
 /-! Frozen targets for Volume II, edition 0.3. Each proposition states the claim
 independently of its proof term. The input lock covers all imported definitions. -/
@@ -3373,3 +3375,84 @@ def volumeClaim558 : Prop :=
     (∃ C, Fits G s C) ↔ NoGain G s
 
 end VolumeII.Dynamics.Graph
+
+-- VolumeII/FiniteReview.lean
+namespace VolumeII.Evidence
+open Finset
+open scoped Classical
+
+-- VolumeII.Evidence.residual_selection
+def volumeClaim559 : Prop :=
+  ∀ (I X V : Type) [Fintype I] (A : I → Finset X) (D : I → Finset V) (T : TreeSupports (fun i : {i : I // (D i).Nonempty} => D i.val)) (s : Finset I) (k : ℕ) (robust : joint_survival I X V A D s k) (J : Finset X) (budget : J.card ≤ k),
+    ∃ p ⊆ s, p.card ≤ k - J.card + 1 ∧
+      ∀ C : Finset V, C.card ≤ k - J.card →
+        ∃ i ∈ p, Disjoint J (A i) ∧ Disjoint C (D i)
+
+-- VolumeII.Evidence.exception_count
+def volumeClaim560 : Prop :=
+  ∀ (X : Type) [Fintype X] (k : ℕ),
+    (∑ J ∈ (univ : Finset (Finset X)).filter (fun J => J.card ≤ k),
+      (k - J.card + 1)) =
+    ∑ n ∈ range (min (Fintype.card X) k + 1),
+      Nat.choose (Fintype.card X) n * (k - n + 1)
+
+-- VolumeII.Evidence.exception_compression
+def volumeClaim561 : Prop :=
+  ∀ (I X V : Type) [Fintype I] [Fintype X] (A : I → Finset X) (D : I → Finset V) (T : TreeSupports (fun i : {i : I // (D i).Nonempty} => D i.val)) (s : Finset I) (k : ℕ) (robust : joint_survival I X V A D s k),
+    ∃ p ⊆ s, joint_survival I X V A D p k ∧
+      p.card ≤ ∑ n ∈ range (min (Fintype.card X) k + 1),
+        Nat.choose (Fintype.card X) n * (k - n + 1)
+
+end VolumeII.Evidence
+
+-- VolumeII/FiniteReview.lean
+namespace VolumeII.Control
+open Finset
+open scoped Classical
+
+-- VolumeII.Control.earlier
+def volumeClaim562 : Prop :=
+  ∀ (H A : Type) (safe : H → Prop) (legal : H → A → Prop) (next : H → A → H → Prop) (h : H) (n m : ℕ) (le : n ≤ m),
+    win safe legal next m h → win safe legal next n h
+
+-- VolumeII.Control.finite_stabilization
+def volumeClaim563 : Prop :=
+  ∀ (H A : Type) [Fintype H] [Fintype A] (safe : H → Prop) (legal : H → A → Prop) (next : H → A → H → Prop),
+    ∃ N : ℕ, ∀ n ≥ N, ∀ h : H, win safe legal next n h ↔
+      ∃ S : Set H, h ∈ S ∧ ∀ x ∈ S, safe x ∧
+        ∃ a, legal x a ∧ ∀ y, next x a y → y ∈ S
+
+-- VolumeII.Control.loss_certificate
+def volumeClaim564 : Prop :=
+  ∀ (H A : Type) (safe : H → Prop) (legal : H → A → Prop) (next : H → A → H → Prop) (n : ℕ) (h : H),
+    refuted H A safe legal next n h ↔ ¬ win safe legal next n h
+
+end VolumeII.Control
+
+-- VolumeII/RegisterPrice.lean
+namespace VolumeII.Plant
+open Finset
+
+-- VolumeII.Plant.silent_slot
+def volumeClaim565 : Prop :=
+  ∀ (n : J → ℕ) (E : ∀ j, T → Fin (n j) → T) (j : J) (h : n j < 1) (k : J),
+    E k (bump j k) = E k 0
+
+-- VolumeII.Plant.widthY_iff
+def volumeClaim566 : Prop :=
+  ∀ (R : Finset T) (j : J) (d : ℕ),
+    widthY R j ≤ d ↔ ∀ r ∈ repair 1 R j, r ≠ 0 → 1 ≤ d
+
+-- VolumeII.Plant.individual_iff
+def volumeClaim567 : Prop :=
+  ∀ (R : Finset T) (c : ℕ) (b x y : J → ℕ),
+    Individual R c b x y ↔
+      1 ≤ c ∧ (∀ j, 1 ≤ b j) ∧ (∀ j, 1 ≤ x j) ∧ (∀ j, widthY R j ≤ y j)
+
+-- VolumeII.Plant.register_price
+def volumeClaim568 : Prop :=
+  ∀ (R : Finset T),
+    IsLeast {n | ∃ c b x y, Individual R c b x y ∧ n = totalWidth c b x y}
+      (if ∃ r ∈ R, r ≠ 0 then 235 else 234)
+
+end VolumeII.Plant
