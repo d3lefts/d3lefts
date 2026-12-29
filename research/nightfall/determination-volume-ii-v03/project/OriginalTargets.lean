@@ -615,7 +615,7 @@ end VolumeII.Covering
 
 -- VolumeII/Critical.lean
 namespace VolumeII.Critical
-open Dual Decoders
+open _root_.VolumeII.Dual Decoders
 open Cases (Row)
 
 -- VolumeII.Critical.profile16
@@ -788,7 +788,7 @@ end VolumeII.Decision
 
 -- VolumeII/Decode16.lean
 namespace VolumeII.Decoders
-open Dual Commands
+open _root_.VolumeII.Dual Commands
 open Cases (Row)
 
 -- VolumeII.Decoders.source16
@@ -803,7 +803,7 @@ end VolumeII.Decoders
 
 -- VolumeII/Decode17.lean
 namespace VolumeII.Decoders
-open Dual Commands
+open _root_.VolumeII.Dual Commands
 open Cases (Row)
 
 -- VolumeII.Decoders.source17
@@ -818,7 +818,7 @@ end VolumeII.Decoders
 
 -- VolumeII/Decode18.lean
 namespace VolumeII.Decoders
-open Dual Commands
+open _root_.VolumeII.Dual Commands
 open Cases (Row)
 
 -- VolumeII.Decoders.source18
@@ -833,7 +833,7 @@ end VolumeII.Decoders
 
 -- VolumeII/Decode19.lean
 namespace VolumeII.Decoders
-open Dual Commands
+open _root_.VolumeII.Dual Commands
 open Cases (Row)
 
 -- VolumeII.Decoders.source19
@@ -848,7 +848,7 @@ end VolumeII.Decoders
 
 -- VolumeII/Decode20.lean
 namespace VolumeII.Decoders
-open Dual Commands
+open _root_.VolumeII.Dual Commands
 open Cases (Row)
 
 -- VolumeII.Decoders.source20
@@ -863,7 +863,7 @@ end VolumeII.Decoders
 
 -- VolumeII/Decode21.lean
 namespace VolumeII.Decoders
-open Dual Commands
+open _root_.VolumeII.Dual Commands
 open Cases (Row)
 
 -- VolumeII.Decoders.source21
@@ -878,7 +878,7 @@ end VolumeII.Decoders
 
 -- VolumeII/DecodeAnnounced.lean
 namespace VolumeII.Decoders
-open Dual Commands
+open _root_.VolumeII.Dual Commands
 open Cases (Row)
 
 -- VolumeII.Decoders.chosenWords
@@ -893,7 +893,7 @@ end VolumeII.Decoders
 
 -- VolumeII/DecodeControl.lean
 namespace VolumeII.Decoders
-open Dual Commands
+open _root_.VolumeII.Dual Commands
 open Cases (Row)
 
 -- VolumeII.Decoders.sourceControl
@@ -2420,7 +2420,7 @@ end VolumeII.Randomization
 
 -- VolumeII/Ranked.lean
 namespace VolumeII.Critical
-open Dual Arrival Commands Decoders Packed
+open _root_.VolumeII.Dual Arrival Commands Decoders Packed
 open Cases (Row)
 open scoped Classical
 

@@ -54,7 +54,8 @@ theorem one_first (n : ℕ) (S : Finset (Fin n)) (ne : S.Nonempty) (r : Rank n) 
     (∑ x ∈ S, first n r S x) = 1 := by
   obtain ⟨x, hx, least⟩ := exists_min_image S r ne
   rw [sum_eq_single_of_mem x hx]
-  · simp [first, least]
+  · simp [first]
+    exact least
   · intro y hy ny
     have no : ¬ (∀ z ∈ S, r y ≤ r z) := fun a =>
       ny (r.injective (le_antisymm (a x hx) (least y hy)))
@@ -149,7 +150,7 @@ theorem relabel (n : ℕ) (B : Finset (Fin n)) (r s : Rank n) :
   apply sum_congr rfl
   intro x _
   have moved (y : Fin n) : s y ∈ insert (s x) (B.map s.toEmbedding)ᶜ ↔
-      y ∈ insert x Bᶜ := by simp [mem_map]
+      y ∈ insert x Bᶜ := by simp
   have e : (∀ z ∈ insert (s x) (B.map s.toEmbedding)ᶜ, r (s x) ≤ r z) ↔
       (∀ y ∈ insert x Bᶜ, (s.trans r) x ≤ (s.trans r) y) := by
     constructor

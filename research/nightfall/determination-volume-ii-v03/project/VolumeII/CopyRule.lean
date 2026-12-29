@@ -133,9 +133,7 @@ theorem factor (t r : ℚ) (s y : ℕ) (g : ℚ → ℚ) (small : s = 4 ∨ s = 
 
 theorem reading_sum (t r : ℚ) (s : ℕ) (small : s = 4 ∨ s = 5) :
     ∑ y ∈ replies s, reading t r s y = 1 := by
-  have a : (0:ℕ).testBit 0 = false := by decide
   have b : (0:ℕ).testBit 2 = false := by decide
-  have c : (1:ℕ).testBit 0 = true := by decide
   have d : (1:ℕ).testBit 2 = false := by decide
   have e : (4:ℕ).testBit 0 = false := by decide
   have f : (4:ℕ).testBit 2 = true := by decide
@@ -143,9 +141,11 @@ theorem reading_sum (t r : ℚ) (s : ℕ) (small : s = 4 ∨ s = 5) :
   have k : (5:ℕ).testBit 2 = true := by decide
   rcases small with rfl|rfl
   · rw [show replies 4 = {0,4} by decide +kernel]
-    simp [reading, branch, ambient, sensor, a, b, e, f, spin] <;> ring
+    simp [reading, branch, ambient, sensor, b, e, f, spin]
+    ring
   · rw [show replies 5 = {0,1,4,5} by decide +kernel]
-    simp [reading, branch, ambient, sensor, a, b, c, d, e, f, g, k, spin] <;> ring
+    simp [reading, branch, ambient, sensor, b, d, f, g, k, spin]
+    ring
 
 theorem scale_residual (w m b c : ℚ) :
     residual (w*m) (w*b) (w*c) = w * residual m b c := by
@@ -155,7 +155,7 @@ theorem scale_residual (w m b c : ℚ) :
   · simp [hm, residual]
   unfold residual
   field_simp
-  <;> ring
+
 
 def unconditional : ℚ :=
   residual (baseline (fun _ => 1)) (baseline id) (baseline (fun x => x^2))
