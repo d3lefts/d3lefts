@@ -35,7 +35,7 @@ Consequences. The finite exact residual obstruction is the quotient by the span 
 
 ## 4. Stronger explicit tensor theorem: exponent 70 → 15
 
-GLN's [ApproximateSpans/TensorProduct.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/CostComplexityMeasures/ApproximateSpans/TensorProduct.lean), theorem near_kronecker, supplies exponent C=70. We derive C=15 under exactly its stated size/height and characteristic-zero assumptions, using its upstream Fourier approximation lemma Hull.near but replacing the downstream conversions. This is an author-side mathematical strengthening; no new Lean proof or independent verification of the upstream Fourier lemma is claimed. The fallback C=47 uses the existing Hull.mem_nearSpan unchanged.
+GLN's [ApproximateSpans/TensorProduct.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/CostComplexityMeasures/ApproximateSpans/TensorProduct.lean), theorem near_kronecker, supplies exponent C=70. We derive C=15 under exactly its stated size/height and characteristic-zero assumptions, using a fresh mathematical derivation of its Fourier approximation lemma Hull.near and replacing the downstream conversions. This is an independently derived written mathematical strengthening, not a new Lean proof. The fallback C=47 uses the existing Hull.mem_nearSpan unchanged.
 
 Write H_h(F,T) when every integer functional annihilating F and bounded by h in coordinate sup-norm also annihilates T. Let m≥2, each index set cardinal and dictionary cardinal ≤m, each dictionary entry bounded by m. Assume H_(m^15)(F,T) and H_(m^15)(G,U) and that dictionary D contains F⊗G. Claim H_m(D,T⊗U).
 
@@ -45,7 +45,17 @@ Suppose every real multiple of a rational vector t is within sup-distance eta of
 
 ### (ii) Use GLN's Fourier lemma at the actual dimensional scale
 
-The source [BohrTransference.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/CostComplexityMeasures/ApproximateSpans/BohrTransference.lean) proves Hull.near: for real x with H_n and eta≥0, if (2n+1)^d < exp(4 eta^2 n), there is an integer z with x−z near F at radius eta. Multiplication by any real scalar preserves H_n for rational-coordinate input. Define
+The source [BohrTransference.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/CostComplexityMeasures/ApproximateSpans/BohrTransference.lean) proves Hull.near: for real x with H_n and eta≥0, if (2n+1)^d < exp(4 eta^2 n), there is an integer z with x−z near F at radius eta. Here is an independent proof of that input in the needed finite-dimensional setting. Since S is rational, its image S/(S∩Z^d) in the standard torus is a compact closed subgroup. Integrate the nonnegative trigonometric polynomial
+
+    K_n(s−x)=∏_{i=1}^d |1+exp(2πi(s_i−x_i))|^(2n)
+
+against its normalized Haar probability. In each coordinate the Fourier support is the integer interval [−n,n] and every coefficient is nonnegative. The Haar integral kills every frequency not annihilating S: translation by an element on which its character is nontrivial multiplies that integral by a scalar unequal to one. For every surviving frequency, H_n says its pairing with x is zero, so the phase is one. The constant coefficient alone gives a lower bound binom(2n,n)^d ≥ (4^n/(2n+1))^d, using the maximal central coefficient of the binomial sum. If no s∈S were within sup-distance eta modulo Z^d of x, for every s some coordinate has distance r>eta to its nearest integer (0≤r≤1/2). Concavity gives sin(πr)≥2r and hence
+
+    |1+exp(2πir)|² = 4 cos²(πr) ≤ 4(1−4r²) ≤ 4 exp(−4r²).
+
+The other factors are at most 4^n. The integral is then at most 4^(nd) exp(−4 eta² n), contradicting the strict parameter condition. Thus the required s and integer z exist. The torus argument therefore checks the GLN lemma as a written proof independently, without asserting its kernel replay.
+
+Multiplication by any real scalar preserves H_n for rational-coordinate input. Define
 
     M=m^5+1, eta=1/(2M), e=1/M, n=floor(m^15).
 
@@ -84,4 +94,4 @@ No outward contact, release, upstream PR, or global priority assertion. The only
 
 ## Evidence receipt
 
-[Source ledger](../external-methods/gln-20261229/source_ledger.json): 42 pinned source files, 234,218 bytes, every computed Git blob ID and size matched the official pinned directory entry. [Exact Python controls](../external-methods/gln-20261229/check_gln_bridge.py), [output](../external-methods/gln-20261229/check_gln_bridge.log): 47,001 categorized exact checks (16,842 independent primal/dual planar-zonotope comparisons; 600 filtration monotonicity controls; 2,000 centered tensor examples with 18,000 coordinates; 9,559 rational parameter instances). These check the algebraic and quantitative ingredients, not the all-dimensional connected-rounding proof, GLN's full Fourier lemma or any later arithmetic theorem. The paper-level derivations above give the general proofs conditional only on the explicitly named upstream lemma in the exponent-15 statement.
+[Source ledger](../external-methods/gln-20261229/source_ledger.json): 42 pinned source files, 234,218 bytes, every computed Git blob ID and size matched the official pinned directory entry. [Exact Python controls](../external-methods/gln-20261229/check_gln_bridge.py), [output](../external-methods/gln-20261229/check_gln_bridge.log): 47,001 categorized exact checks (16,842 independent primal/dual planar-zonotope comparisons; 600 filtration monotonicity controls; 2,000 centered tensor examples with 18,000 coordinates; 9,559 rational parameter instances). These check the algebraic and quantitative ingredients, not the all-dimensional connected-rounding proof, GLN's full Fourier lemma or any later arithmetic theorem. The paper-level derivations above give the general proofs, including an independent Haar/Fourier proof of the original approximation lemma; none of those written proofs is represented as a new Lean kernel receipt.
