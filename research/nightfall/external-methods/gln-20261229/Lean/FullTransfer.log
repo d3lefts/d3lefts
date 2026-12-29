@@ -1,0 +1,11 @@
+FullTransfer.lean:111:0: warning: automatically included section variable(s) unused in theorem `Nightfall.GLN.tensorPair_swap`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Nightfall.GLN.central_binomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.GLN.rounds_of_hull10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.GLN.tensor_asymmetric_reals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.GLN.tensor_asymmetric_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.GLN.hull_tensor_asymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]

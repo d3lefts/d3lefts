@@ -1,0 +1,12 @@
+SharpCos.lean:30:83: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SharpCos.lean:30:83: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+SharpCos.lean:31:58: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Nightfall.GLN.Fourier.cos_le_exp_neg_half_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.GLN.Fourier.cos_sq_le_exp_neg_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.GLN.Fourier.pi_gt_312' depends on axioms: [propext, Classical.choice, Quot.sound]

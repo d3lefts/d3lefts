@@ -1,0 +1,13 @@
+{
+  "gln_repository": "https://github.com/constantterm/gln",
+  "gln_commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+  "source_blobs": {
+    "GaussianModel/Foundations/CostComplexityMeasures/ApproximateSpans/BohrTransference.lean": "eb23fc79a95bada5ef48a95b7042aadb3e2a243b",
+    "GaussianModel/Foundations/CostComplexityMeasures/ApproximateSpans/TensorProduct.lean": "a5a0133182d0f2ad4e0262b861955d1fa0110ac0",
+    "GaussianModel/Foundations/CostComplexityMeasures/Ladders/Defs.lean": "5491577517c931e36b5649c4ed1e4f8190e7d17f",
+    "LICENSE": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+  },
+  "lean_version": "4.34.0",
+  "lean_commit": "293d5d0c0c3f3dded4688b3ccd6a33939ac5102b",
+  "mathlib_commit": "5ed2965256430c3649e86755f9576b54eca72435"
+}

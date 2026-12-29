@@ -1,0 +1,11 @@
+AsymmetricParameters.lean:77:61: warning: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Nightfall.GLN.margin_epsilon_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.GLN.asymmetric_fourier_parameter_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.GLN.central_binomial_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.GLN.epsilon_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.GLN.asymmetric_fourier_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
