@@ -83,7 +83,7 @@ Retained source manifests verify only exact selected archive members, not absent
 
 - [2026-12-28 Banthia — fast Collatz trajectory density](external-ingestions/2026-12-28_BANTHIA_COLLATZ_DENSITY.md): pinned exact Lean endpoints and ongoing comparator; 541 published trajectories independently matched, 5,000 dual-clock checks, 9,997 finite bands, and deterministic last-boundary certificate quotient checked on 700 finite maps. [Independent controls](external-methods/collatz-density-20261228/independent_checks.py); no independent full Lean replay or Collatz conjecture claim.
 
-- [2026-12-29 GLN: planar crossing, cost, arithmetic realization](external-ingestions/2026-12-29_CONSTANTTERM_GLN.md): pinned 42 source files; exact near-span lattice filtration and independently derived written improvement of the tensor transference exponent 70→15, 47,001 finite controls; no independent full Lean build.
+- [2026-12-29 GLN: planar crossing, cost, arithmetic realization](external-ingestions/2026-12-29_CONSTANTTERM_GLN.md): pinned 42 source files; exact near-span lattice filtration and independently derived written improvement of the tensor transference exponent 70→15, 47,001 finite controls; MIT's independently checked proof export and challenge comparison verified, NIGHTFALL extension not kernel-replayed.
 
 ## Additional already-indexed external-methods and transfer work
 
