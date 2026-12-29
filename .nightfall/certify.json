@@ -1,5 +1,5 @@
 {
   "inventory": "research/nightfall/determination-volume-ii-v03/coverage.json",
-  "mode": "receipt",
+  "mode": "diagnostics",
   "distribution": "single"
 }
