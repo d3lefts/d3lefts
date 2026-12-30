@@ -1,0 +1,5 @@
+python-flint 0.8.0 FLINT 3.3.1 precision 128
+a = [0.7354849040109982962983999755752158203 +/- 2.16e-38]
+a coth(a) = [1.1741279630976091125310307437579134550 +/- 8.41e-38]
+d = 1/5000; normalized bound = [5866.639815488045562655153718789567275 +/- 4.65e-34]
+PASS: exact rational overhead <4; rigorous interval bound >5866.

@@ -1,0 +1,1 @@
+Lean 4.36.0, Mathlib 4.36.0. Exact source rebuilt as InverseWindowScalar.olean; exit 0. Independent leanchecker InverseWindowScalar: exit 0. Both named scalar lemmas use only propext, Classical.choice, Quot.sound. The analytic inverse-window theorem and transcendental interval input are separate evidence, not a claim of full end-to-end Lean certification.
