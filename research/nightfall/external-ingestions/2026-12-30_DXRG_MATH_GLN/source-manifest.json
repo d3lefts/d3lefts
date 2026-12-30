@@ -1,0 +1,235 @@
+{
+  "repository": "https://github.com/ProjectDXAI/math",
+  "commit": "fb8786da5117799d90b64585afa036b58f1a3552",
+  "tree": "010e9efd37fa92c43a950ff321d1f1febc5b64d2",
+  "verified_blobs": [
+    {
+      "path": "LICENSE",
+      "size": 1420,
+      "sha": "e9ad1d36bce505748a3d8c9300fcc7f975bee33c",
+      "sha256": "cf4b55df289fcf73e76a84e09991d29e8911728cd79b97d61cd7e1bd44438f65"
+    },
+    {
+      "path": "README.md",
+      "size": 150098,
+      "sha": "2987ba862d0f5256f24a034f32cd3331c7edae30",
+      "sha256": "92fee9c102b6364b8f3638dc177182418ccc6e4f4cc349ed28553bc0e15ed056"
+    },
+    {
+      "path": "certificates/constantterm_gln_challenge_spec_audit.json",
+      "size": 26575,
+      "sha": "bd4d5e45143c72126025d3b3b6fdb519d9279d75",
+      "sha256": "64fb25bda04833fb9147f90fadc93237597c8ce52b0cd1809d13f5c9b05fbe2f"
+    },
+    {
+      "path": "certificates/gln_99gb_export_census_and_rh_cone.json",
+      "size": 5904,
+      "sha": "01e2689d52f00029de1dac0c546792139c420821",
+      "sha256": "36e8af72f14135b496d9dbfbb68b9e6ad32d1c0679d1b90062bffdf3b367c6ec"
+    },
+    {
+      "path": "certificates/gln_export_census/capacity_by_root.tsv",
+      "size": 2612,
+      "sha": "2bc6d0f3a9dd6bd4168ba0d0fbaf8a1c293d4427",
+      "sha256": "02699ca1be154d68ccd854cba07f07dd401b158d349c9927774755da5b270e14"
+    },
+    {
+      "path": "certificates/gln_export_census/cone_sizes.tsv",
+      "size": 7684,
+      "sha": "04976539d53d4a53dac03cdbbaaea6fceb205352",
+      "sha256": "41c3aedbf83ab23dd9ba703a33bb695e346cf2ea024708e49fc939feb9bede3b"
+    },
+    {
+      "path": "certificates/gln_export_census/rh_spine_649_modules.txt",
+      "size": 38027,
+      "sha": "3cf8024d2dc04a6ff5a3993dc573359f47f337d4",
+      "sha256": "9377b259593817c4d6fc193c9754bc8833ce7da1540fa3974ed6f500e0ff1325"
+    },
+    {
+      "path": "lean-toolchain",
+      "size": 25,
+      "sha": "67dcc138cdeb6393eaef1a24819fec47ec4d0f91",
+      "sha256": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+    },
+    {
+      "path": "lean_bundle/constantterm_gln_challenge_spec_audit/Challenge29DAGAndNonVacuityAudit.lean",
+      "size": 9338,
+      "sha": "a054755059d0e80fd0ad23f72da22f32b249ac9b",
+      "sha256": "c0fdd92cb1c0cad27fb5c112da27e9a519afb690bee8dfca5df64e5c5c84fc6d"
+    },
+    {
+      "path": "lean_bundle/constantterm_gln_challenge_spec_audit/ChevalleySplitIwahoriAndAdelicPivot.lean",
+      "size": 12458,
+      "sha": "7524ab1102fe9c1bd25c7a3deb4292e430834485",
+      "sha256": "cc986a6b18a16685f6212957312f3a500cc701c9af5533238f027cb26c062f51"
+    },
+    {
+      "path": "lean_bundle/constantterm_gln_challenge_spec_audit/FontaineMazurWeightsAndAnabelianDichotomy.lean",
+      "size": 11131,
+      "sha": "664afe40093b8c92467e56f8749e86e2445a1247",
+      "sha256": "3030098ce3fc103ac06771fa6681c36ac8695fc2c7fd67ddace3a927619cc536"
+    },
+    {
+      "path": "lean_bundle/constantterm_gln_challenge_spec_audit/GrothendieckKatzFGSpreadAndMatrixLiePCurvature.lean",
+      "size": 10971,
+      "sha": "32a7e49ae6a0dddca22226fda6a50695385cd825",
+      "sha256": "17106a5cfb45dff28150e482a425cecb64da61005512924bdef853f3dbb84245"
+    },
+    {
+      "path": "lean_bundle/constantterm_gln_challenge_spec_audit/JordanBlockPCurvatureSingleZeroCriterion.lean",
+      "size": 7590,
+      "sha": "2280c42ab2c9492f02dc2c327c38758533543894",
+      "sha256": "00aefbc1882fa44273cc0ec67db355e54d93f53a481232ac22bb35f28b911aff"
+    },
+    {
+      "path": "lean_bundle/constantterm_gln_challenge_spec_audit/NdjsonDagConeShardingAndArthurTemperedGap.lean",
+      "size": 12201,
+      "sha": "341a864849660d2ac38065821f182bdc845cb3fd",
+      "sha256": "800a335168cc1a11d707ce815069bfee45265b4fd02703e80f1d124a754087e1"
+    },
+    {
+      "path": "lean_bundle/constantterm_gln_challenge_spec_audit/PCurvatureHigherMatrixAndKatzContraction.lean",
+      "size": 8038,
+      "sha": "6bc2a05007308b2063ca0b8a61ec6213857b166b",
+      "sha256": "45ab24d96c9f2e034be1960acd424ab05afa93dc3449c8dd03d220167dd04088"
+    },
+    {
+      "path": "lean_bundle/constantterm_gln_challenge_spec_audit/SatoTateChebyshevAndArthurRankOneGap.lean",
+      "size": 8093,
+      "sha": "68912d23cfb1872ebf52357d71939f58ecc8cb2c",
+      "sha256": "4a58a558b5a696c1f068808144f3ccd479c378c77bdb44d219d2131114ff7de8"
+    },
+    {
+      "path": "lean_bundle/constantterm_gln_challenge_spec_audit/SelbergWeylRhoLaplaceAndMaassHolomorphic.lean",
+      "size": 9812,
+      "sha": "e0be357265a2383782a609999105f81fa09ad56d",
+      "sha256": "0275d87bde683d13eb5a7ef9b53633e1813c42665d1b4cb7f82fc5c5e4871da6"
+    },
+    {
+      "path": "lean_bundle/constantterm_gln_challenge_spec_audit/ShtukaModularRankAndCupQuaternionicDuality.lean",
+      "size": 11236,
+      "sha": "297ae690cd51d937a58ca2bf61328ecfb28c9cbd",
+      "sha256": "842a5813d4a6fa20e9aa6a977161f26b3d2459fc5b74eb320b1622dbac378a88"
+    },
+    {
+      "path": "lean_bundle/gln_rh_cone_and_arena_capacity/ConRonPersistent31BitArenaLayout.lean",
+      "size": 11901,
+      "sha": "2120bed08bf574822e857b36aa30c48cab549188",
+      "sha256": "1fe91e9cd711904a5c9e1aa33f1ce9ab9fd07a6e60a03a9ac4dc06efad952163"
+    },
+    {
+      "path": "lean_bundle/gln_rh_cone_and_arena_capacity/DisjointSupportContinuousLatticeAndCollapse.lean",
+      "size": 5612,
+      "sha": "49ca54c5c7785de0807f3754a833e717ba80f61b",
+      "sha256": "18f1479f705fc6ea034d76058eed6966da49fc9ee8bf5449166c569cc1b3f41b"
+    },
+    {
+      "path": "lean_bundle/gln_rh_cone_and_arena_capacity/G2WeightZeroDescentAndAbcPolyBridge.lean",
+      "size": 6983,
+      "sha": "33ed68a2ca6008c56a6763b227224d899b23e452",
+      "sha256": "856826af7a7102189d352231f72cc20d0edac28f8e2d0056012aff9cc9f9db62"
+    },
+    {
+      "path": "lean_bundle/gln_rh_cone_and_arena_capacity/OrbitBudgetAndBezoutScaleBalance.lean",
+      "size": 9473,
+      "sha": "1934f760d67c5c58277aa4c21cab61ea776a770c",
+      "sha256": "d0b47210874326c6658ce78f33de1bc1b2bc761be95753a266aeeca0ce977c20"
+    },
+    {
+      "path": "lean_bundle/gln_rh_cone_and_arena_capacity/SO6PointwiseVsGlobalConjugacyObstruction.lean",
+      "size": 6561,
+      "sha": "77cf384babf6b288e943e9998a92bfee919c84a3",
+      "sha256": "053aa95d650a021bef9cc722dee1cdd003805fbd02d72d0ff062f99d3013b007"
+    },
+    {
+      "path": "papers/03_coalescence_fibring_and_tomography/main.tex",
+      "size": 44110,
+      "sha": "0918a71312969bf6181747857a571a8660e82f8d",
+      "sha256": "f984681006a3734f3175160413ee2a6e60000c476e5c35026028a7396d420937"
+    },
+    {
+      "path": "papers/05_amnesic_orchestration/README.md",
+      "size": 3709,
+      "sha": "f86713c7112dd2bb1b2d6993893e330e0fdbbdf7",
+      "sha256": "6dd8f79b5f1345a67934e849b7a98a343b3017cf163b2b521fde2ecf32e19536"
+    },
+    {
+      "path": "papers/05_amnesic_orchestration/main.tex",
+      "size": 59932,
+      "sha": "b092f2511f9d80ad4b12180c96dfd8b20582e964",
+      "sha256": "89cc9d94cf17b27ef3ea5d7675662382b7d15aa23d0249a8f30ebf2e5f278525"
+    },
+    {
+      "path": "papers/25_closed_independent_duality_quotient_matroids_and_edmonds_intersection/README.md",
+      "size": 5718,
+      "sha": "2992dff0e013ec44c29c6cf2a4e764fa105450cb",
+      "sha256": "54708b5038bbf9d035598a39c613d13a0bf11e1535fe5b75bf14ba517254cc75"
+    },
+    {
+      "path": "papers/25_closed_independent_duality_quotient_matroids_and_edmonds_intersection/main.tex",
+      "size": 99000,
+      "sha": "8550fa9d14f19a9c551d4c0d808e50e728fc7a79",
+      "sha256": "de7c01f808b749895dfdeb64c11ac434e1c9b7d333d145a0cfb65f9e9c24f6bd"
+    },
+    {
+      "path": "papers/39_global_langlands_function_fields_audit_and_simplification/README.md",
+      "size": 6075,
+      "sha": "ab1df9657bc479fd67b2d440716faf73bdb46ef9",
+      "sha256": "9188941b5d97c2485a29b27246ddbdadb02cd3823703c5bb11823e69bb625f85"
+    },
+    {
+      "path": "papers/39_global_langlands_function_fields_audit_and_simplification/main.tex",
+      "size": 61067,
+      "sha": "c384b762fcd1ff69bb32aec43dec810d9aa3f70b",
+      "sha256": "df0157bc07595f5b17e73f04edd3e0a9356d811163a98c371e655ec7b2d209fe"
+    },
+    {
+      "path": "papers/40_offdiagonal_quotient_matroid_filtrations_and_shell_refutations/README.md",
+      "size": 2215,
+      "sha": "b6b24950eff473caa81a2c4c6c1ac0d3b273e2be",
+      "sha256": "e51785f52f193392e494d972d4961bbfdca63d3fa2d5215dd4bcaaceafb5b4fb"
+    },
+    {
+      "path": "papers/40_offdiagonal_quotient_matroid_filtrations_and_shell_refutations/main.tex",
+      "size": 66539,
+      "sha": "25a8d833dd13a0d190e32e9787817176142aa398",
+      "sha256": "535450df982b6f25e6e3f5ab31bc0ec01bb385682c3a2fefad2562441e675bc2"
+    },
+    {
+      "path": "papers/42_constantterm_gln_challenge_specification_audit/README.md",
+      "size": 4081,
+      "sha": "b09d7bcf162e059ddd23006ca0e2150279e0b2aa",
+      "sha256": "c11c088a60214e20a5343bff03dee6f483ab39db2274fca18e64ff5906de2fe4"
+    },
+    {
+      "path": "papers/42_constantterm_gln_challenge_specification_audit/main.tex",
+      "size": 67229,
+      "sha": "4bfbb86cd497c36c696a5b50163231b0ca240e5e",
+      "sha256": "535bdc0ae458cf1a4134157a4cf5d8ebc0d95c99862f0a5e3fffa19f87f0eb63"
+    },
+    {
+      "path": "papers/45_gln_rh_cone_decompilation_and_con_ron_arena_capacity/README.md",
+      "size": 6187,
+      "sha": "6d9bb117d6b1ea846f41cf66255212774b576bea",
+      "sha256": "ee50a3d2f651f78fa59e910aba7d16ea79caebd9b82d0173d175889e6ad23966"
+    },
+    {
+      "path": "papers/45_gln_rh_cone_decompilation_and_con_ron_arena_capacity/main.tex",
+      "size": 40238,
+      "sha": "008f1ae91b74d9bb04061abb97c28d52e35363ad",
+      "sha256": "8bee65e5ade6ed8e562190119a71682248a2a7f7269be09edeef79b2f3f9fd51"
+    },
+    {
+      "path": "proof-guide.md",
+      "size": 51588,
+      "sha": "f57ced0b32af1343de399bc0e35b1a92b3c0253b",
+      "sha256": "f9525cdbf5efab2477934f83ea1333757d96c18db9dbcdc8e144573e36b289df"
+    },
+    {
+      "path": "verifiers/constantterm_gln_challenge_spec_receipt.json",
+      "size": 3680,
+      "sha": "605c2f3da8be046889d36841bc12d01f9cd40caa",
+      "sha256": "efe6cf012ebfcffcf7647d69477cab90685531eb549a9221781b998a2e0d506b"
+    }
+  ]
+}

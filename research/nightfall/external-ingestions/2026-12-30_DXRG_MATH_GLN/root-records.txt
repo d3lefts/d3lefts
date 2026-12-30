@@ -1,0 +1,6 @@
+{"const":{"name":749474,"us":[]},"ie":22719215}
+{"def":{"all":[749474],"hints":{"regular":52},"levelParams":[],"name":749474,"safety":"safe","type":0,"value":22719114}}
+{"thm":{"all":[752605],"levelParams":[],"name":752605,"type":22719215,"value":22927370}}
+Root name 752605 = GaussianFoundations.Main.riemann
+Type name 749474 = RiemannHypothesis
+Toolchain bundled con-ron executable SHA256 4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef

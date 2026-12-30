@@ -1,0 +1,44 @@
+THM target GaussianFoundations.Cost.near_kronecker (id=676738)
+752605 GaussianFoundations.Main.riemann
+752597 GaussianFoundations.Join.weilBound
+697567 GaussianFoundations.instFirstChargedBitModelsExist
+695428 GaussianFoundations.Cube.initialChargedBitModelsExist_of_seedClaim
+685341 GaussianFoundations.Cost.nonempty_complexityMeasureFamily
+680059 GaussianFoundations.Cost.Sizes.complexityMeasureFamilyOfSizes
+679343 GaussianFoundations.Cost.Sizes.isComplexityMeasure_limit
+677796 GaussianFoundations.Cost.Sizes.exists_within
+677239 GaussianFoundations.Cost.MLe.mul
+677199 GaussianFoundations.Cost.HasComplexityLe.mul
+677166 GaussianFoundations.Cost.Built.mul
+677107 GaussianFoundations.Cost.Made.mul
+676957 GaussianFoundations.Cost.Made.bilinear
+676830 GaussianFoundations.Cost.HasBoundedExpansion.kronecker
+676738 GaussianFoundations.Cost.near_kronecker
+
+THM target GaussianFoundations.Cost.HasBoundedExpansion.kronecker (id=676830)
+752605 GaussianFoundations.Main.riemann
+752597 GaussianFoundations.Join.weilBound
+697567 GaussianFoundations.instFirstChargedBitModelsExist
+695428 GaussianFoundations.Cube.initialChargedBitModelsExist_of_seedClaim
+685341 GaussianFoundations.Cost.nonempty_complexityMeasureFamily
+680059 GaussianFoundations.Cost.Sizes.complexityMeasureFamilyOfSizes
+679343 GaussianFoundations.Cost.Sizes.isComplexityMeasure_limit
+677796 GaussianFoundations.Cost.Sizes.exists_within
+677239 GaussianFoundations.Cost.MLe.mul
+677199 GaussianFoundations.Cost.HasComplexityLe.mul
+677166 GaussianFoundations.Cost.Built.mul
+677107 GaussianFoundations.Cost.Made.mul
+676957 GaussianFoundations.Cost.Made.bilinear
+676830 GaussianFoundations.Cost.HasBoundedExpansion.kronecker
+
+THM target GaussianFoundations.Cost.HasBoundedExpansion.product (id=679699)
+752605 GaussianFoundations.Main.riemann
+752597 GaussianFoundations.Join.weilBound
+697567 GaussianFoundations.instFirstChargedBitModelsExist
+695428 GaussianFoundations.Cube.initialChargedBitModelsExist_of_seedClaim
+685341 GaussianFoundations.Cost.nonempty_complexityMeasureFamily
+680059 GaussianFoundations.Cost.Sizes.complexityMeasureFamilyOfSizes
+679908 GaussianFoundations.Cost.Sizes.product
+679847 GaussianFoundations.Cost.HasComplexityLe.product
+679750 GaussianFoundations.Cost.Built.each
+679699 GaussianFoundations.Cost.HasBoundedExpansion.product

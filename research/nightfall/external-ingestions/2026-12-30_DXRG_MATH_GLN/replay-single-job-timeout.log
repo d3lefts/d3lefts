@@ -1,0 +1,6 @@
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+
+real	4m0.125s
+user	3m39.745s
+sys	0m17.692s
+EXIT=124
