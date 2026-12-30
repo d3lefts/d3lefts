@@ -1,0 +1,48 @@
+{
+  "id": "volume-ii-fixed-256",
+  "directory": "research/nightfall/determination-volume-ii-v03",
+  "modules": [
+    "FasterFixed"
+  ],
+  "declarations": [
+    "VolumeII.Fixed256.feasible"
+  ],
+  "statement_module": "FixedGoal",
+  "statement_sha256": "06c3064dc9b0ce7fa719e2e4dc3ca5fec09b755b705b8b4cc4a7aec10a17d92a",
+  "statement_types": {
+    "VolumeII.Fixed256.feasible": "VolumeII.Fixed256.goal"
+  },
+  "statement_sources": {
+    "FixedGoal": "06c3064dc9b0ce7fa719e2e4dc3ca5fec09b755b705b8b4cc4a7aec10a17d92a",
+    "VolumeII.Announced": "bb5e0d958eb5818e87fe3dfd20d956d5e055a682179617bcc5674b04471fe228",
+    "VolumeII.Arrival": "4403730531117f590435c73deab544023ec5f0460efab3fcdfb50dff11465745",
+    "VolumeII.Base": "ff87fb91ca199d09d86edc7914256db14be41be9812ab35e47301734944aa98b",
+    "VolumeII.Calendar": "02861b34eafb7736ee664cdf5a7a255d8e726e329a03feeac98bd6a1556481be",
+    "VolumeII.Cases": "45e481e43f91ed9876043e13dbc5f719227235281815315bfaee3cbeb0bf7bd3",
+    "VolumeII.Certificates": "eed7b50da2fe886d3f2881a58150be21d17dda4e2abde559718087686e00710a",
+    "VolumeII.Contacts": "122619945da6156db00ddf910ff03c0b292ebe12752703faf80ea61e069a229e",
+    "VolumeII.Covering": "7d16e5c7e35f8b095ce421a103d2ba873f72d6f7a56b8aac8e7c024e9c1ca754",
+    "VolumeII.Cuts": "075233d2ac769035d98ab0acc0e94e0ae58e7d8b5622c42207cde5aeb37bf6c2",
+    "VolumeII.Deadline": "0d1b4e01301253d563b33194004f47e3dd4e0a0814557177029fea08e451fc84",
+    "VolumeII.Elimination": "1e4bd954e0409202d2bc1b718cc0fdc4fda559df5be0c80ecdc5e66a022a777a",
+    "VolumeII.Equation": "27336fc943fb0c8637dcfe67acf1be530275cccb34c751d9545fa8fd53da6761",
+    "VolumeII.Execution": "912d4fd133f078b54d74dfc61180c4a75bf23f0dcfa1eab973ab9c033b076d79",
+    "VolumeII.Experiment": "2c68acc58f339e13dc4c55381cb65ab0a89b45b7aad4ce9b207bdae629dd5e3b",
+    "VolumeII.Feedback": "8d4c9c154a8b260ae9a7cc58243fa36a76fec02d02149c3db3548e7b4a338217",
+    "VolumeII.Memory": "289579a16e5653ac1d8c324919efb466736aedc924629b1a081057723669ba7e",
+    "VolumeII.Motion": "7126a7e91e61f99750953d3dc6bec455574f915d0dd46c87d8465f4608296d35",
+    "VolumeII.Notice": "a8b4e905267154191a2c52cf95fc1c823dec81448200e7dfb64e28e47ec0a6fa",
+    "VolumeII.Obstruction": "6516f44767c829f446dffd4dcb56b7f71d7562b624eeffff0f28c53fc578f682",
+    "VolumeII.Optimal": "ab0876e6e1a064838516b21e4e8f5cae99f4abdc83ab6baefd223c76bfee211d",
+    "VolumeII.Outage": "2199ca3679bdd203e2abd8e735809a6450c241383d76513bb7fc059f9a5ae6e9",
+    "VolumeII.Packed": "e7ac6c788e71c290dbb694028458809da0bece3a911a51b96998d3a0896c6dbe",
+    "VolumeII.Parity": "dd83de852e4a077e8ca81f842576256d2bde1294ee1c71bc080c8799f43dc765",
+    "VolumeII.Plant": "963ba0062683fb822dece8412f187e42e989876fd0edb7b42918f73fd298a53b",
+    "VolumeII.Reduction": "db2a86d334708304d3a244d66b333dc8899c1958c79998e743c0264e615bfa0e",
+    "VolumeII.Scan": "2469b1b830950580192a2ef9d171e0820036d919338cff18bdb121f3f2d733b3",
+    "VolumeII.Stationary": "065dbefa3b270774b396c203ba9e0e14a2968df77cf6813a858c18c95f20b0c5",
+    "VolumeII.Tests": "177af4ce79225e42ec3b514cf2ad3e813bd037843006cf16f1f31c40ba32cb5e",
+    "VolumeII.Trajectory": "dd29b25c527fe5814614b5c0d0617e6fb904bae1738c4977829b82e7001e34f1",
+    "VolumeII.Waiting": "35add5495e7da105955e0fd7b2cf97b8f6866e379b0ba7648dd35cc4353e5a0d"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "inventory": "research/nightfall/determination-volume-ii-v03/coverage.json",
+  "unit": "research/nightfall/determination-volume-ii-v03/FIXED_UNIT.json",
   "mode": "receipt",
   "distribution": "single"
 }
