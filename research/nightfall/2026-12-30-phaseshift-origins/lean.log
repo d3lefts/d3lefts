@@ -1,0 +1,8 @@
+MonodromyLedger.lean:2:0: warning: 
+'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+'Nightfall.Origins.divisor_sum_impulse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Origins.every_probe_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Origins.triangular_integer_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.Origins.half_threshold_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+k=1, degree=15, tail-norm bound <2: exact PASS
+k=1, degree=29, tail-norm bound <2: exact PASS
+k=1, degree=29, tail-norm bound <2: exact PASS
+k=2, degree=29, tail-norm bound <2: exact PASS
+k=2, degree=29, tail-norm bound <2: exact PASS
+k=2, degree=29, tail-norm bound <2: exact PASS
+k=3, degree=29, tail-norm bound <2: exact PASS
+PASS: 7 exact finite negative-subspace certificates, each valid for arbitrary tails satisfying the stated radius and total weight contract.

@@ -1,0 +1,11 @@
+Exact pinned Lean 4.36.0 target independent kernel replays.
+Command: lake env leanchecker --verbose MODULE
+REPLAY FrozenFlagship
+replaying FrozenFlagship
+EXIT FrozenFlagship 0
+REPLAY PublicationBounds
+replaying PublicationBounds
+EXIT PublicationBounds 0
+REPLAY Solution
+replaying Solution
+EXIT Solution 0
