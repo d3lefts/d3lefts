@@ -1,0 +1,4 @@
+python-flint 0.8.0 FLINT 3.3.1 precision 128
+zeros 1000 count boundary 1420 pairs 499500 minimum rigorous gap lower [3.8548995837393145081050342207825168053e-6 +/- 2.00e-44]
+last zero [1419.4224809459956864659890380799168192 +/- 3.76e-35] delta 1/10000 sum-square exact 310089635001911069/312500000000000 strict normalized C lower 31
+elapsed 11.822 s

@@ -1,0 +1,32 @@
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: parse done: 109531 fold records — 109523 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=15.533s (parse 15.533s)
+con-ron: install 0/109531 basis t=15.533s
+con-ron: install 10000/109531 thm AddMonoidHom.mulLeft._proof_1 t=22.470s
+con-ron: install 20000/109531 thm WithZero.semilatticeSup._proof_3 t=29.000s
+con-ron: install 30000/109531 thm Prod.map_fst t=38.345s
+con-ron: install 40000/109531 thm _private.Mathlib.MeasureTheory.Measure.Restrict.0.MeasureTheory.ae_restrict_iff₀._simp_1_3 t=52.237s
+con-ron: install 50000/109531 thm RCLike.conj_I t=70.246s
+con-ron: install 60000/109531 thm _private.Mathlib.Analysis.Calculus.FDeriv.Pow.0.aux_sum_eq_pow t=91.291s
+con-ron: install 70000/109531 thm IsDedekindDomain.HeightOneSpectrum.instSubtypeMemSubalgebraOfFieldPrimeComplAsIdeal t=108.008s
+con-ron: install 80000/109531 thm _private.Mathlib.Topology.Path.0.Path.map_trans._proof_1_2 t=133.165s
+con-ron: install 90000/109531 thm ProbabilityTheory.Kernel.ext t=146.204s
+con-ron: install 100000/109531 thm GaussianFoundations.Limit.To.le_iff t=211.870s
+con-ron: install done: 109531/109531 declarations installed, 107870 checks pending t=286.347s (install 270.814s)
+con-ron: check 10000/107870 theorem EmbeddingLike.map_eq_zero_iff t=290.805s
+con-ron: check 20000/107870 theorem AddGroupFilterBasis.nhds_eq t=297.947s
+con-ron: check 30000/107870 theorem Lean.Grind.CommRing.Stepwise.unsat_eq t=305.046s
+con-ron: check 40000/107870 theorem uniformity_eq_comap_nhds_zero_swapped t=314.199s
+con-ron: check 50000/107870 definition UniformSpace.Completion.toComplL t=329.096s
+con-ron: check 60000/107870 theorem Matrix.det_smul_of_tower t=343.719s
+con-ron: check 70000/107870 theorem MulEquiv.piCongrRight._proof_2 t=361.569s
+con-ron: check 80000/107870 theorem Filter.instCountableInterFilterCountableGenerate._proof_1 t=388.288s
+con-ron: check 90000/107870 theorem GaussianFoundations.Statement.Hecke.coprime_of_sub t=400.894s
+con-ron: check 100000/107870 theorem Real.cosh_eq_tsum t=439.340s
+con-ron: check done: 107870/107870 t=479.911s (check 193.564s)
+con-ron: done: parse 15.533s, install 270.814s, check 193.564s, 4 workers t=479.913s
+con-ron: accepted 109501 declarations (--verified)
+
+real	8m4.395s
+user	17m4.104s
+sys	0m34.654s
+EXIT=0
