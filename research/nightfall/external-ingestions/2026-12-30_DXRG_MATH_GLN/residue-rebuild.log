@@ -1,0 +1,15 @@
+/tmp/dxrg-intake/ResidueScalar.lean:1:0: warning: 
+'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+/tmp/dxrg-intake/ResidueScalar.lean:40:2: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/dxrg-intake/ResidueScalar.lean:40:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Nightfall.DXRG.star_schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.DXRG.thousand_square_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.DXRG.normalized_C_gt_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.DXRG.crossing_exact_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nightfall.DXRG.separated_weil_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
