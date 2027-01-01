@@ -1,0 +1,30 @@
+# The chromatic number of the Euclidean plane is seven — NIGHTFALL intake
+Date: 2027-01-01. Devin J. Wright / NIGHTFALL Research (AI-assisted).
+
+## Source and verification status
+OpenAI, *The chromatic number of the Euclidean plane is seven*, family release December 9, 2026; PDF updated December 31, 2026, 248 pages.
+Source: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-chromatic-number-of-the-Euclidean-plane-is-seven-December-9-2026/paper.pdf
+PDF SHA-256: 94b692e32940f7e57da8c3af112f0c4b61b4dee55017efe703f54351376d7c75.
+Git blob SHA-1: 01cb6a4c5f19e6f295913f9dfd59749c0e9b6665. All 34 fetched supplement files matched their source Git blob hashes, and all 30 original.sha256 inputs passed. No independent full Rust replay: rustc is unavailable in this environment. The upstream recorded run took 20m40s and concluded OK; that is upstream evidence only.
+
+## Mathematical architecture
+* Theorem 1.1 uses an arbitrary-to-weak-measurable transfer theorem from the prior five-color paper. There is no regularity imposed on an arbitrary coloring.
+* Sections 5–7 replace the measurable fields with a closed cover, local palettes, straddling and interface constraints. Sections 8–12 encode local exclusions in a checked SAT solver and eliminate multiplicity six; the cases with multiplicity four/five feed crown and blocker geometry.
+* Sections 13–27 classify simultaneous angular observations with finite square, ray, sheet and band records. The Band Theorem 27.1 preserves simultaneous representatives of actual geometric configurations; it is a sound overapproximation rather than exact reconstruction of the geometric cover. Corollary 27.2 eliminates multiplicity five. Ribbon Theorem 29.1 restricts changes of signs to six-cycles, yielding wheels and pods.
+* Sections 32–36 use surgery and sampling to obtain an infinite plane skeleton, preserving the label comparison except at designated opposite spokes. Sections 37–42 use two holes, lifts and winding to rule out the absence of a wheel-5.
+* Sections 43–44 transport finitely supported amplitudes over the truncated icosahedron; a nonzero evaluation has a necessarily infinite orbit, whereas the sphere/positive-curvature construction makes it finite. It is a global obstruction, not another local SAT check.
+* Proposition 3.1 gives a Borel 7-color tiling excluding the closed distance interval [a,a*sqrt(7)/2]. Corollary 3.2 yields exact seven-colorability of product slabs when h²+4b²/7≤a². Corollary 4.1 proves existence of a finite seven-chromatic unit graph by compactness but gives no size upper bound. The positive defect-density bounds in Section 4 depend on that unknown witness. Corollary 4.2 extends measurable seven-color obstruction to any dense set of unit directions; arbitrary colorings with rational directions can still be bipartite.
+
+## NIGHTFALL connection
+The finite table certificate separates observer evidence from geometric realization; its core theorem preserves representations of each actual cover through restrictions, joins and forks. This is precisely the distinction between feasible lifted models, finite certification and actual recovery in the NIGHTFALL determination framework. The strongest new contribution is not a restatement of that analogy: below is an independently derived quantitative repair bound on any explicit seven-chromatic finite obstruction.
+
+## New candidate edge lower bound
+O'Neill, Kirkby, Astra and Fable, *Six colours suffice for every unit-distance graph with at most 10,689 vertices or 245,510 edges* (2026-11-24), https://charlesponeill.com/maths-releases/hadwiger-nelson/. Pin df499d7f102b99d02b0d596fc01eeff966f0b902. Their complete wave coloring has p≤2038573446989/500000000000000000 and locked-star excess E(C_v−L_v)≥β deg(v), β=8e−9, Proposition 25. The new inequality below uses the same coloring; no new coloring is claimed.
+
+Let X count monochromatic edges, C_v count same-color neighbors, L_v indicate that all six colors occur in a vertex's neighborhood, and L=Σ L_v. Let G be a non-six-colorable finite planar unit-distance graph (not necessarily planar as an abstract graph). Then X+L≥3 in every full six-color assignment.
+
+Proof: X=0 is impossible. X=1 requires both endpoints locked, since an unlocked endpoint can be recolored to an absent neighbor color. X≥3 is immediate. Suppose X=2 and L=0. If the bad edges meet, recolor their common endpoint to an absent color. If they are disjoint, there must be a nonadjacent pair with one endpoint on each bad edge; otherwise the four vertices form a unit K4, impossible in the Euclidean plane (two unit circles about centers one unit apart intersect in two points at distance sqrt(3), not one). Both selected endpoints are unlocked; recolor them simultaneously to their respective absent neighbor colors. Since they are nonadjacent, no new bad edge can be introduced and both old bad edges are removed. Contradiction. Thus X=2 implies L≥1.
+
+Taking expectations and using Σ C_v=2X gives
+1 ≤ E[(X+L)/3] = E X − (1/3)Σ E(C_v−L_v) ≤ m(p−2β/3).
+This improves upon their Lemma 20 coefficient 1/4 and hence p−β/2. Already β=8e−9 gives m>245590. Independently rerunning the original rigorous ball arithmetic source-box evaluation and optimizing the exact rational Fejér certificate (same enclosure data, thresholds and lemma) gives β≥2011/250000000000=8.044e−9; the unmodified power_certificate function reproduced each of the five thresholds for degrees ≤23, 24, 25, 26 and 27; large-degree native-box bound covers degrees ≥28. The wave quadrature was also rerun. Therefore m>245592, so every unit-distance graph with at most 245592 edges is six-colorable. Strict gain: 82 edges above the published 245510, or 80 with its original β. It is an incremental record gain, not a construction of a seven-chromatic graph or a proof of Theorem 1.1. A fresh priority search found the above comparator; no exhaustive global priority claim. Formal repair lemmas and numerical inequality are Lean-certified, not the full probabilistic argument or upstream star computation in Lean.
