@@ -1,0 +1,424 @@
+diff --git a/lean/OAI/AlgebraicGeometry/Langlands/EtaleTheory/Riemann/SharpClearance.lean b/lean/OAI/AlgebraicGeometry/Langlands/EtaleTheory/Riemann/SharpClearance.lean
+new file mode 100644
+index 0000000..2917dd8
+--- /dev/null
++++ b/lean/OAI/AlgebraicGeometry/Langlands/EtaleTheory/Riemann/SharpClearance.lean
+@@ -0,0 +1,164 @@
++module
++public import OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralOptimizedBound
++@[expose] public section
++noncomputable section
++namespace OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery
++
++def loss (a : ℝ) := (a-1-Real.log a)/(a-1)^2
++
++theorem loss_nonneg {a : ℝ} (ha : 0 < a) : 0 ≤ loss a :=
++  div_nonneg (sub_nonneg.mpr (Real.log_le_sub_one_of_pos ha)) (sq_nonneg _)
++
++theorem loss_compare {a t : ℝ} (ha : 0 < a) (hu : a < 1) (ht : a ≤ t) :
++    t-1-Real.log t ≤ loss a * (t-1)^2 := by
++  let f := fun b x : ℝ => (b-1)*x - Real.log (1+(b-1)*x)
++  let F := fun x : ℝ => f a x * (t-1)^2 - f t x * (a-1)^2
++  have pos (b x : ℝ) (hb : 0 < b) (hx : x ∈ Set.Icc (0:ℝ) 1) : 0 < 1+(b-1)*x := by
++    rcases hx with ⟨l,r⟩
++    rcases eq_or_lt_of_le l with e|e
++    · simp [← e]
++    · nlinarith [mul_pos hb e]
++  have df (b x : ℝ) (hb : 0 < b) (hx : x ∈ Set.Icc (0:ℝ) 1) :
++      HasDerivAt (f b) ((b-1)^2*x/(1+(b-1)*x)) x := by
++    have h := (hasDerivAt_id' x).const_mul (b-1)
++    have h' := h.sub ((h.const_add 1).log (pos b x hb hx).ne')
++    convert h' using 1
++    field_simp [(pos b x hb hx).ne']
++    ring
++  have der (x : ℝ) (hx : x ∈ Set.Icc (0:ℝ) 1) :
++      HasDerivAt F ((a-1)^2*(t-1)^2*x^2*(t-a)/((1+(a-1)*x)*(1+(t-1)*x))) x := by
++    have h := ((df a x ha hx).mul_const ((t-1)^2)).sub
++      ((df t x (ha.trans_le ht) hx).mul_const ((a-1)^2))
++    convert h using 1
++    field_simp [(pos a x ha hx).ne',(pos t x (ha.trans_le ht) hx).ne']
++    ring
++  have mono : MonotoneOn F (Set.Icc (0:ℝ) 1) := by
++    apply monotoneOn_of_deriv_nonneg (convex_Icc _ _)
++    · exact fun x hx => (der x hx).continuousAt.continuousWithinAt
++    · exact fun x hx => (der x (interior_subset hx)).differentiableAt.differentiableWithinAt
++    · intro x hx
++      rw [(der x (interior_subset hx)).deriv]
++      exact div_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (sq_nonneg _) (sq_nonneg _))
++        (sq_nonneg _)) (sub_nonneg.mpr ht)) (mul_pos (pos a x ha (interior_subset hx))
++        (pos t x (ha.trans_le ht) (interior_subset hx))).le
++  have h := mono (Set.left_mem_Icc.mpr zero_le_one) (Set.right_mem_Icc.mpr zero_le_one) zero_le_one
++  simp [F,f,show 1+(a-1)=a by ring,show 1+(t-1)=t by ring] at h
++  rw [loss,div_mul_eq_mul_div,le_div_iff₀ (sq_pos_of_ne_zero (sub_ne_zero.mpr hu.ne))]
++  linarith
++
++theorem factor_floor (w : ℂ) {a : ℝ} (ha : 0 < a) (hu : a < 1)
++    (ht : a ≤ ‖(1:ℂ)-w‖) :
++    Real.exp (-(loss a)*‖w‖^2) ≤ ‖regularizedFactor w‖ := by
++  have h := loss_compare ha hu ht
++  have norm : (‖(1:ℂ)-w‖ - 1)^2 ≤ ‖w‖^2 := by
++    have x := abs_norm_sub_norm_le ((1:ℂ)-w) 1
++    rw [norm_one,sub_right_comm,sub_self,zero_sub,norm_neg] at x
++    simpa using pow_le_pow_left₀ (abs_nonneg _) x 2
++  have eq : ‖(1:ℂ)-w‖^2 = 1-2*w.re+‖w‖^2 := by
++    rw [Complex.sq_norm,Complex.sq_norm]
++    simp [Complex.normSq_apply]
++    ring
++  unfold regularizedFactor
++  rw [norm_mul,Complex.norm_exp,← Real.exp_log (ha.trans_le ht),← Real.exp_add,Real.exp_le_exp]
++  nlinarith [mul_le_mul_of_nonneg_left norm (loss_nonneg ha)]
++
++theorem factor_equality {a : ℝ} (ha : 0 < a) (hu : a < 1) :
++    Real.exp (-(loss a)*‖((1-a : ℝ) : ℂ)‖^2) =
++      ‖regularizedFactor ((1-a : ℝ) : ℂ)‖ := by
++  unfold regularizedFactor
++  rw [norm_mul,Complex.norm_exp,Complex.ofReal_re,Complex.norm_real,Real.norm_eq_abs,
++    abs_of_pos (sub_pos.mpr hu),show (1:ℂ)-((1-a : ℝ) : ℂ) = (a:ℂ) by push_cast; ring,
++    Complex.norm_real,Real.norm_eq_abs,abs_of_pos ha]
++  conv => rhs; lhs; rw [← Real.exp_log ha]
++  rw [← Real.exp_add]
++  congr 1
++  unfold loss
++  rw [show (1-a)^2 = (a-1)^2 by ring,neg_mul,div_mul_cancel₀ _ (pow_ne_zero 2 (sub_ne_zero.mpr hu.ne))]
++  ring
++
++theorem clearance_factor {R δ : ℝ} (hr : 0 < R) (hd : 0 < δ) (z u : ℂ)
++    (hz : ‖z‖ ≤ R) (clear : u ≠ 0 → δ ≤ ‖u⁻¹-z‖) :
++    Real.exp (-(loss (δ/(R+δ)))*R^2*‖u‖^2) ≤ ‖regularizedFactor (z*u)‖ := by
++  have hp := add_pos hr hd
++  have ha := div_pos hd hp
++  have hu : δ/(R+δ) < 1 := (div_lt_one hp).mpr (by linarith)
++  have dist : δ*‖u‖ ≤ ‖(1:ℂ)-z*u‖ := by
++    by_cases h : u = 0
++    · simp [h]
++    have h1 := mul_le_mul_of_nonneg_right (clear h) (norm_nonneg u)
++    rwa [← norm_mul,sub_mul,inv_mul_cancel₀ h] at h1
++  have lo : δ/(R+δ) ≤ ‖(1:ℂ)-z*u‖ := by
++    have h := norm_sub_norm_le (1:ℂ) (z*u)
++    rw [norm_one,norm_mul] at h
++    apply (div_le_iff₀ hp).mpr
++    nlinarith [mul_le_mul_of_nonneg_left dist hr.le,
++      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hz (norm_nonneg u)) hd.le,
++      mul_le_mul_of_nonneg_left h hd.le]
++  apply le_trans _ (factor_floor _ ha hu lo)
++  rw [Real.exp_le_exp,norm_mul,mul_pow,mul_assoc]
++  exact mul_le_mul_of_nonpos_left (mul_le_mul_of_nonneg_right
++    (pow_le_pow_left₀ (norm_nonneg _) hz 2) (sq_nonneg _)) (neg_nonpos.mpr (loss_nonneg ha))
++
++theorem clearance_partial {α : Type*} (s : Finset α) (u : α → ℂ) (z : ℂ)
++    {R δ B : ℝ} (hr : 0 < R) (hd : 0 < δ) (hz : ‖z‖ ≤ R)
++    (clear : ∀ j, u j ≠ 0 → δ ≤ ‖(u j)⁻¹-z‖) (hB : ∑ j ∈ s, ‖u j‖^2 ≤ B) :
++    Real.exp (-(loss (δ/(R+δ)))*R^2*B) ≤ ‖∏ j ∈ s, regularizedFactor (z*u j)‖ := by
++  rw [norm_prod]
++  apply le_trans _ (Finset.prod_le_prod₀ (fun j _ => (Real.exp_pos _).le)
++    (fun j _ => clearance_factor hr hd z (u j) hz (clear j)))
++  rw [← Real.exp_sum,← Finset.mul_sum,Real.exp_le_exp]
++  exact mul_le_mul_of_nonpos_left hB (mul_nonpos_of_nonpos_of_nonneg
++    (neg_nonpos.mpr (loss_nonneg (div_pos hd (add_pos hr hd)))) (sq_nonneg _))
++
++theorem clearance_limit {α : Type*} (u : α → ℂ) (z D : ℂ)
++    {R δ B : ℝ} (hr : 0 < R) (hd : 0 < δ) (hz : ‖z‖ ≤ R)
++    (clear : ∀ j, u j ≠ 0 → δ ≤ ‖(u j)⁻¹-z‖)
++    (hs : Summable (fun j => ‖u j‖^2)) (hB : ∑' j, ‖u j‖^2 ≤ B)
++    (hD : HasProd (fun j => regularizedFactor (z*u j)) D) :
++    Real.exp (-(loss (δ/(R+δ)))*R^2*B) ≤ ‖D‖ := by
++  apply ge_of_tendsto hD.norm
++  exact Filter.Eventually.of_forall (fun s => clearance_partial s u z hr hd hz clear
++    ((hs.sum_le_tsum s (fun _ _ => sq_nonneg _)).trans hB))
++
++theorem attained {R δ : ℝ} (hr : 0 < R) (hd : 0 < δ) :
++    ∃ z u : ℂ, ‖z‖ = R ∧ u ≠ 0 ∧ ‖u⁻¹-z‖ = δ ∧
++      Real.exp (-(loss (δ/(R+δ)))*R^2*‖u‖^2) = ‖regularizedFactor (z*u)‖ := by
++  have hp := add_pos hr hd
++  have ha := div_pos hd hp
++  have hu : δ/(R+δ) < 1 := (div_lt_one hp).mpr (by linarith)
++  let z : ℂ := R
++  let u : ℂ := ((R+δ : ℝ) : ℂ)⁻¹
++  have hz : ‖z‖ = R := by simp [z,Complex.norm_real,abs_of_pos hr]
++  have nz : ((R+δ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hp.ne'
++  refine ⟨z,u,hz,inv_ne_zero nz,?_,?_⟩
++  · simp [u,z,Complex.norm_real,abs_of_pos hd]
++  · have eq : z*u = ((1-δ/(R+δ) : ℝ) : ℂ) := by
++      change (R:ℂ) * ((R+δ : ℝ) : ℂ)⁻¹ = _
++      rw [Complex.ofReal_sub,Complex.ofReal_div,Complex.ofReal_one]
++      field_simp
++      push_cast
++      ring
++    have h := factor_equality ha hu
++    rw [← eq,norm_mul,mul_pow,hz] at h
++    rw [mul_assoc]
++    exact h
++
++theorem strict_margin (a b : ℕ → ℂ) (D P : ℂ) (M : ℕ)
++    (Cs qs Cr qr E : ℝ) (hCs : 0 ≤ Cs) (hCr : 0 ≤ Cr)
++    (hqs : 0 ≤ qs) (hqs1 : qs < 1) (hqr : 0 ≤ qr) (hqr1 : qr < 1)
++    (haS : ∀ n, ‖a n‖ ≤ Cs*qs^n) (haR : ∀ n, ‖a n‖ ≤ Cr*qr^n)
++    (hb : (∑ k ∈ Finset.range (M+1), ‖b k‖) ≤ Real.exp E-1)
++    (hD : HasSum a D)
++    (hP : P = (∑ n ∈ Finset.range (M+1), a n) +
++        ∑ n ∈ Finset.range (M+1), conv a b n)
++    {α : Type*} (u : α → ℂ) (z : ℂ) {R δ B : ℝ}
++    (hr : 0 < R) (hd : 0 < δ) (hz : ‖z‖ ≤ R)
++    (clear : ∀ j, u j ≠ 0 → δ ≤ ‖(u j)⁻¹-z‖)
++    (hs : Summable (fun j => ‖u j‖^2)) (hB : ∑' j, ‖u j‖^2 ≤ B)
++    (prod : HasProd (fun j => regularizedFactor (z*u j)) D)
++    (small : (Cs/(1-qs))*(Real.exp E-1)+Cr*qr^(M+1)/(1-qr) <
++      Real.exp (-(loss (δ/(R+δ)))*R^2*B)) : ‖P-D‖ < ‖D‖ :=
++  lt_of_le_of_lt (optimized_finite_noisy_bound a b D P M Cs qs Cr qr E hCs hCr hqs hqs1 hqr hqr1
++    haS haR hb hD hP) (lt_of_lt_of_le small (clearance_limit u z D hr hd hz clear hs hB prod))
++
++end OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery
+diff --git a/lean/OAI/AlgebraicGeometry/Langlands/EtaleTheory/Riemann/SpectralCoefficientBudget.lean b/lean/OAI/AlgebraicGeometry/Langlands/EtaleTheory/Riemann/SpectralCoefficientBudget.lean
+new file mode 100644
+index 0000000..daa932a
+--- /dev/null
++++ b/lean/OAI/AlgebraicGeometry/Langlands/EtaleTheory/Riemann/SpectralCoefficientBudget.lean
+@@ -0,0 +1,92 @@
++module
++public import Mathlib.Analysis.Complex.Basic
++public import Mathlib.Analysis.Normed.Group.InfiniteSum
++public import Mathlib.Analysis.SpecificLimits.Basic
++import Mathlib.Tactic.Linarith
++public import Mathlib.Algebra.BigOperators.NatAntidiagonal
++public import Mathlib.Analysis.SpecialFunctions.Exp
++
++@[expose] public section
++noncomputable section
++namespace OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery
++open scoped BigOperators
++
++/-- Multivariate convolution mass budget (finite low-order coefficient
++truncation): no extra loss from treating each coefficient separately. -/
++theorem convolution_mass (a b : ℕ → ℝ) (ha : ∀ k, 0 ≤ a k) (hb : ∀ k, 0 ≤ b k)
++    (M : ℕ) :
++    (∑ n ∈ Finset.range (M+1), ∑ ij ∈ Finset.antidiagonal n, a ij.1 * b ij.2) ≤
++      (∑ n ∈ Finset.range (M+1), a n) * (∑ n ∈ Finset.range (M+1), b n) := by
++  classical
++  rw [Finset.sum_sigma',Finset.sum_mul_sum,← Finset.sum_product (Finset.range (M+1)) (Finset.range (M+1)) (fun p => a p.1*b p.2)]
++  apply Finset.sum_le_sum_of_injOn (fun p : Sigma (fun _ : ℕ => ℕ × ℕ) => p.2)
++  · intro p hp q hq eq
++    obtain ⟨hpn,hp⟩ := Finset.mem_sigma.mp hp
++    obtain ⟨hqn,hq⟩ := Finset.mem_sigma.mp hq
++    have hp' := Finset.mem_antidiagonal.mp hp
++    have hq' := Finset.mem_antidiagonal.mp hq
++    have e : p.1 = q.1 := by simpa [eq,hq'] using hp'.symm
++    exact Sigma.ext e (by simpa using eq)
++  · intro p hp
++    obtain ⟨q,hq,rfl⟩ := Finset.mem_image.mp hp
++    obtain ⟨hqn,hq⟩ := Finset.mem_sigma.mp hq
++    have hq' := Finset.mem_antidiagonal.mp hq
++    have hn := Finset.mem_range.mp hqn
++    exact Finset.mem_product.mpr ⟨Finset.mem_range.mpr (by omega),Finset.mem_range.mpr (by omega)⟩
++  · intro p hp
++    exact le_rfl
++  · intro p hp _
++    exact mul_nonneg (ha _) (hb _)
++
++/-- Cauchy coefficient envelope implies a geometric tail bound for every radius
++ratio strictly smaller than one. The analytic source of C is a separate theorem. -/
++theorem geometric_coeff_tail (a : ℕ → ℂ) (C q : ℝ) (hC : 0 ≤ C)
++    (hq : 0 ≤ q) (hq1 : q < 1) (h : ∀ n, ‖a n‖ ≤ C*q^n) (M : ℕ) :
++    Summable (fun n : ℕ => a (M+n)) ∧
++    ‖∑' n : ℕ, a (M+n)‖ ≤ C*q^M/(1-q) := by
++  have hle (n : ℕ) : ‖a (M+n)‖ ≤ (C*q^M)*q^n := by
++    simpa [pow_add,mul_assoc] using h (M+n)
++  have hs := (hasSum_geometric_of_lt_one hq hq1).summable.mul_left (C*q^M)
++  have hn : Summable (fun n : ℕ => ‖a (M+n)‖) :=
++    Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hle hs
++  refine ⟨Summable.of_norm_bounded hs hle,?_⟩
++  calc
++    _ ≤ ∑' n : ℕ, ‖a (M+n)‖ := norm_tsum_le_tsum_norm hn
++    _ ≤ ∑' n : ℕ, C*q^M*q^n := hn.tsum_le_tsum hle hs
++    _ = C*q^M/(1-q) := by rw [tsum_mul_left,tsum_geometric_of_lt_one hq hq1,div_eq_mul_inv]
++
++theorem geometric_coeff_prefix (a : ℕ → ℝ) (C q : ℝ) (hC : 0 ≤ C)
++    (hq : 0 ≤ q) (hq1 : q < 1) (h : ∀ n, a n ≤ C*q^n) (M : ℕ) :
++    (∑ n ∈ Finset.range (M+1), a n) ≤ C/(1-q) := by
++  have hs := (hasSum_geometric_of_lt_one hq hq1).summable.mul_left C
++  calc
++    _ ≤ ∑ n ∈ Finset.range (M+1), C*q^n := Finset.sum_le_sum fun n _ => h n
++    _ ≤ ∑' n : ℕ, C*q^n := hs.sum_le_tsum _ (fun n _ => mul_nonneg hC (pow_nonneg hq _))
++    _ = C/(1-q) := by rw [tsum_mul_left,tsum_geometric_of_lt_one hq hq1,div_eq_mul_inv]
++
++/-- Independent noise factor and determinant coefficient mass multiply.
++This is applicable to a truncated exponential perturbation with coefficient
++majorant exp(S)-1, without the original 2R-per-moment amplification. -/
++theorem spectral_convolution_error (a b : ℕ → ℝ) (ha : ∀ k, 0 ≤ a k) (hb : ∀ k, 0 ≤ b k)
++    (C q E : ℝ) (hq : 0 ≤ q) (hq1 : q < 1)
++    (h : ∀ n, a n ≤ C*q^n) (M : ℕ)
++    (hbMass : (∑ k ∈ Finset.range (M+1), b k) ≤ Real.exp E-1)
++    (hC : 0 ≤ C) :
++    (∑ n ∈ Finset.range (M+1), ∑ ij ∈ Finset.antidiagonal n, a ij.1 * b ij.2) ≤
++      (C/(1-q))*(Real.exp E-1) := by
++  apply (convolution_mass a b ha hb M).trans
++  have hpos : 0 ≤ ∑ k ∈ Finset.range (M+1), b k := Finset.sum_nonneg fun i _ => hb i
++  exact mul_le_mul (geometric_coeff_prefix a C q hC hq hq1 h M) hbMass hpos
++    (div_nonneg hC (by linarith))
++
++/-- Sharp finite algebraic determinant perturbation certificate: if the true
++reference is separated by L and the combined certified error is smaller than L,
++the recovered scalar cannot vanish. Rouché uses this strict margin on contours. -/
++theorem nonvanishing_margin (d p : ℂ) (E L : ℝ) (hE : ‖p-d‖ ≤ E) (hL : L ≤ ‖d‖)
++    (hlt : E < L) : p ≠ 0 ∧ ‖p-d‖ < ‖d‖ := by
++  refine ⟨?_,hE.trans_lt (hlt.trans_le hL)⟩
++  intro hp
++  rw [hp,zero_sub,norm_neg] at hE
++  linarith
++
++end OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery
+diff --git a/lean/OAI/AlgebraicGeometry/Langlands/EtaleTheory/Riemann/SpectralDeterminantGrowth.lean b/lean/OAI/AlgebraicGeometry/Langlands/EtaleTheory/Riemann/SpectralDeterminantGrowth.lean
+new file mode 100644
+index 0000000..bd417e4
+--- /dev/null
++++ b/lean/OAI/AlgebraicGeometry/Langlands/EtaleTheory/Riemann/SpectralDeterminantGrowth.lean
+@@ -0,0 +1,89 @@
++module
++public import OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralCoefficientBudget
++public import Mathlib.Analysis.Complex.Liouville
++public import Mathlib.Analysis.Complex.Trigonometric
++public import Mathlib.Analysis.Complex.Exponential
++
++@[expose] public section
++noncomputable section
++namespace OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery
++open scoped BigOperators
++open Filter Metric
++
++def regularizedFactor (w : ℂ) : ℂ := (1-w)*Complex.exp w
++
++/-- Genus-one regularization has a Gaussian global growth envelope. -/
++theorem regularizedFactor_norm (w : ℂ) : ‖regularizedFactor w‖ ≤ Real.exp (‖w‖^2/2) := by
++  have eq : ‖(1:ℂ)-w‖^2 = 1-2*w.re+‖w‖^2 := by
++    rw [Complex.sq_norm,Complex.sq_norm]
++    simp [Complex.normSq_apply]
++    ring
++  have hb := Real.add_one_le_exp (‖w‖^2-2*w.re)
++  have h1 : ‖(1:ℂ)-w‖^2 ≤ Real.exp (‖w‖^2-2*w.re) := by linarith
++  have h2 : ‖regularizedFactor w‖^2 ≤ (Real.exp (‖w‖^2/2))^2 := by
++    unfold regularizedFactor
++    rw [norm_mul,Complex.norm_exp,mul_pow,← Real.exp_nat_mul,← Real.exp_nat_mul]
++    calc
++      _ ≤ Real.exp (‖w‖^2-2*w.re) * Real.exp (2*w.re) := by
++        apply mul_le_mul_of_nonneg_right h1 (Real.exp_pos _).le
++      _ = Real.exp (2*(‖w‖^2/2)) := by rw [← Real.exp_add]; congr 1; ring
++  exact le_of_pow_le_pow_left₀ two_ne_zero (Real.exp_pos _).le h2
++
++/-- Uniform Gaussian envelope for every finite partial determinant; independent
++of the number of spectral points. -/
++theorem determinant_partial_norm {α : Type*} (s : Finset α) (u : α → ℂ) (z : ℂ)
++    (B : ℝ) (hB : ∑ j ∈ s, ‖u j‖^2 ≤ B) :
++    ‖∏ j ∈ s, regularizedFactor (z*u j)‖ ≤ Real.exp (B*‖z‖^2/2) := by
++  rw [norm_prod]
++  calc
++    _ ≤ ∏ j ∈ s, Real.exp (‖z*u j‖^2/2) :=
++      Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) (fun j _ => regularizedFactor_norm _)
++    _ = Real.exp ((∑ j ∈ s, ‖u j‖^2)*‖z‖^2/2) := by
++      rw [← Real.exp_sum]
++      congr 1
++      simp only [div_eq_mul_inv]
++      rw [Finset.sum_mul,Finset.sum_mul]
++      apply Finset.sum_congr rfl
++      intro j _
++      rw [norm_mul]
++      ring
++    _ ≤ _ := Real.exp_le_exp.mpr
++      (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hB (sq_nonneg _)) (by norm_num))
++
++/-- The same envelope passes to an existing infinite determinant product.
++The only analytic interface needed here is convergence of that product. -/
++theorem determinant_limit_norm {α : Type*} (u : α → ℂ) (z D : ℂ)
++    (B : ℝ) (hs : Summable (fun j => ‖u j‖^2))
++    (hB : ∑' j, ‖u j‖^2 ≤ B)
++    (hD : HasProd (fun j => regularizedFactor (z*u j)) D) :
++    ‖D‖ ≤ Real.exp (B*‖z‖^2/2) := by
++  apply le_of_tendsto hD.norm
++  apply Filter.Eventually.of_forall
++  intro s
++  exact determinant_partial_norm s u z B
++    ((hs.sum_le_tsum s (fun _ _ => sq_nonneg _)).trans hB)
++
++/-- Cauchy gives the precise coefficient envelope used in the optimized-tail
++bound. The holomorphic determinant construction supplies DiffContOnCl. -/
++def taylorCoefficient (f : ℂ → ℂ) (n : ℕ) : ℂ :=
++  iteratedDeriv n f 0 / (n.factorial : ℂ)
++
++theorem cauchy_weighted_coeff (f : ℂ → ℂ) (r R C : ℝ) (hr : 0 < r) (hR : 0 ≤ R)
++    (hf : DiffContOnCl ℂ f (ball 0 r)) (hC : ∀ z ∈ sphere 0 r, ‖f z‖ ≤ C) (n : ℕ) :
++    ‖taylorCoefficient f n‖*R^n ≤ C*(R/r)^n := by
++  have h := Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le n hr hf hC
++  unfold taylorCoefficient
++  rw [norm_div,Complex.norm_natCast,div_pow,div_mul_eq_mul_div]
++  have hfac : 0 < (n.factorial:ℝ) := by positivity
++  have h1 : ‖iteratedDeriv n f 0‖ / (n.factorial : ℝ) ≤ C/r^n := by
++    apply (div_le_iff₀ hfac).2
++    calc
++      _ ≤ n.factorial * C / r^n := h
++      _ = C/r^n*n.factorial := by ring
++  rw [mul_div_assoc] at *
++  calc
++    _ = (‖iteratedDeriv n f 0‖ / (n.factorial:ℝ))*R^n := by ring
++    _ ≤ C/r^n*R^n := mul_le_mul_of_nonneg_right h1 (pow_nonneg hR _)
++    _ = _ := by ring
++
++end OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery
+diff --git a/lean/OAI/AlgebraicGeometry/Langlands/EtaleTheory/Riemann/SpectralOptimizedBound.lean b/lean/OAI/AlgebraicGeometry/Langlands/EtaleTheory/Riemann/SpectralOptimizedBound.lean
+new file mode 100644
+index 0000000..c4c1a22
+--- /dev/null
++++ b/lean/OAI/AlgebraicGeometry/Langlands/EtaleTheory/Riemann/SpectralOptimizedBound.lean
+@@ -0,0 +1,55 @@
++module
++public import OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralDeterminantGrowth
++
++@[expose] public section
++noncomputable section
++namespace OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery
++open scoped BigOperators
++
++/-- Convolution with perturbation coefficient sequence (constant term zero).
++The sequences here are weighted by the evaluation radius, or by z^n. -/
++def conv (a b : ℕ → ℂ) (n : ℕ) : ℂ :=
++  ∑ ij ∈ Finset.antidiagonal n, a ij.1*b ij.2
++
++theorem norm_conv_prefix (a b : ℕ → ℂ) (M : ℕ) :
++    ‖∑ n ∈ Finset.range (M+1), conv a b n‖ ≤
++      ∑ n ∈ Finset.range (M+1), ∑ ij ∈ Finset.antidiagonal n, ‖a ij.1‖*‖b ij.2‖ := by
++  unfold conv
++  apply (norm_sum_le _ _).trans
++  apply Finset.sum_le_sum
++  intro n hn
++  simpa only [norm_mul] using norm_sum_le (Finset.antidiagonal n) (fun ij => a ij.1*b ij.2)
++
++/-- Tunable-radius bound for a truncated noisy Taylor polynomial.
++Use q_s=R/s, C_s=exp(B*s²/2) for noise, and independently q_r=R/r,
++C_r=exp(B*r²/2) for truncation. The perturbation mass exp(E)-1 is exact
++coefficient-majorant input. This removes the forced radius 2R and separates
++the two optimization problems. -/
++theorem optimized_finite_noisy_bound (a b : ℕ → ℂ) (D P : ℂ) (M : ℕ)
++    (Cs qs Cr qr E : ℝ) (hCs : 0 ≤ Cs) (hCr : 0 ≤ Cr)
++    (hqs : 0 ≤ qs) (hqs1 : qs < 1) (hqr : 0 ≤ qr) (hqr1 : qr < 1)
++    (haS : ∀ n, ‖a n‖ ≤ Cs*qs^n) (haR : ∀ n, ‖a n‖ ≤ Cr*qr^n)
++    (hb : (∑ k ∈ Finset.range (M+1), ‖b k‖) ≤ Real.exp E-1)
++    (hD : HasSum a D)
++    (hP : P = (∑ n ∈ Finset.range (M+1), a n) +
++        ∑ n ∈ Finset.range (M+1), conv a b n) :
++    ‖P-D‖ ≤ (Cs/(1-qs))*(Real.exp E-1)+Cr*qr^(M+1)/(1-qr) := by
++  have hnoise := (norm_conv_prefix a b M).trans
++    (spectral_convolution_error (fun n => ‖a n‖) (fun n => ‖b n‖)
++      (fun _ => norm_nonneg _) (fun _ => norm_nonneg _) Cs qs E hqs hqs1 haS M hb hCs)
++  have htail := (geometric_coeff_tail a Cr qr hCr hqr hqr1 haR (M+1)).2
++  have hsplit := hD.summable.sum_add_tsum_nat_add (M+1)
++  rw [hD.tsum_eq] at hsplit
++  have hsplit' : D = (∑ n ∈ Finset.range (M+1), a n) + ∑' n, a (M+1+n) := by
++    rw [← hsplit]
++    congr 1
++    apply tsum_congr
++    intro n
++    rw [Nat.add_comm n]
++  have eq : P-D = (∑ n ∈ Finset.range (M+1), conv a b n) - ∑' n, a (M+1+n) := by
++    rw [hP,hsplit']
++    ring
++  rw [eq]
++  exact (norm_sub_le _ _).trans (add_le_add hnoise htail)
++
++end OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery

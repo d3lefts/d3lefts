@@ -1,0 +1,10 @@
+OAI/AlgebraicGeometry/Langlands/EtaleTheory/Riemann/SpectralCoefficientBudget.lean:43:52: warning: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+SpectralCoefficientBudget build and replay PASS
+SpectralDeterminantGrowth build and replay PASS
+SpectralOptimizedBound build and replay PASS
+SharpClearance build and replay PASS

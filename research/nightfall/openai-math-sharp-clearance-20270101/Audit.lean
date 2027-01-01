@@ -1,0 +1,21 @@
+import OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SharpClearance
+#print axioms OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.loss_nonneg
+#print axioms OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.loss_compare
+#print axioms OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.factor_floor
+#print axioms OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.factor_equality
+#print axioms OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.clearance_factor
+#print axioms OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.clearance_partial
+#print axioms OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.clearance_limit
+#print axioms OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.attained
+#print axioms OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.strict_margin
+#print axioms OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.convolution_mass
+#print axioms OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.geometric_coeff_tail
+#print axioms OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.geometric_coeff_prefix
+#print axioms OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.spectral_convolution_error
+#print axioms OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.nonvanishing_margin
+#print axioms OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.regularizedFactor_norm
+#print axioms OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.determinant_partial_norm
+#print axioms OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.determinant_limit_norm
+#print axioms OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.cauchy_weighted_coeff
+#print axioms OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.norm_conv_prefix
+#print axioms OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.optimized_finite_noisy_bound

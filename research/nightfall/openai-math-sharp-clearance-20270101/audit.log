@@ -1,0 +1,60 @@
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.loss_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.loss_compare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.factor_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.factor_equality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.clearance_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.clearance_partial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.clearance_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.attained' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.strict_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.convolution_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.geometric_coeff_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.geometric_coeff_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.spectral_convolution_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.nonvanishing_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.regularizedFactor_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.determinant_partial_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.determinant_limit_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.cauchy_weighted_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.norm_conv_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.optimized_finite_noisy_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

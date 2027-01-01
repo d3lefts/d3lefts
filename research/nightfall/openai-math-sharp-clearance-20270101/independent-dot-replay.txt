@@ -1,0 +1,77 @@
+Independent Dot replay, 2027-01-01 UTC
+Lean 4.34.1 commit 5045d0056413266e57c625dcd7c365b10e377c52; Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+Archive SHA-256: 817bfde1379691699949ee9db4e2d2ad73022bb8f6d2269682df2eb6d3310797
+Manifest checked; additive patch applied and all four sources byte-matched.
+OAI/AlgebraicGeometry/Langlands/EtaleTheory/Riemann/SpectralCoefficientBudget.lean:43:52: warning: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+SpectralCoefficientBudget build and replay PASS
+SpectralDeterminantGrowth build and replay PASS
+SpectralOptimizedBound build and replay PASS
+SharpClearance build and replay PASS
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.loss_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.loss_compare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.factor_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.factor_equality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.clearance_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.clearance_partial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.clearance_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.attained' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.strict_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.convolution_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.geometric_coeff_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.geometric_coeff_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.spectral_convolution_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.nonvanishing_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.regularizedFactor_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.determinant_partial_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.determinant_limit_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.cauchy_weighted_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.norm_conv_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.Langlands.EtaleTheory.Riemann.SpectralMomentRecovery.optimized_finite_noisy_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Certified new floor > 2^122 times old floor.
+M 30 moments 29 epsilon 2^-60 ratio upper (rounded up, millionths) 966417
+M 31 moments 30 epsilon 2^-58 ratio upper (rounded up, millionths) 679091
